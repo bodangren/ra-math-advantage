@@ -16,6 +16,7 @@ import {
   IM3_TWO_REAL_SOLUTIONS_INDEPENDENT_ACTIVITY_ID,
   IM3_TWO_REAL_SOLUTIONS_WORKED_ACTIVITY_ID,
 } from "../../lib/practice/learning-evidence-pilot";
+import { seedLesson12PracticeV2 } from "./seed_lesson_1_2_practice";
 
 interface SeedLesson2Result {
   lessonId: Id<"lessons">;
@@ -1277,6 +1278,8 @@ export const seedLesson2 = internalMutation({
       twoRealSolutionsIndependentActivityId,
       now,
     );
+
+    await seedLesson12PracticeV2(ctx, lessonId, now);
 
     return {
       lessonId,

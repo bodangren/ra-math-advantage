@@ -1,0 +1,177 @@
+{
+  "lesson-2-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "The source equation is rearranged to zero form, and the worked table and plotted points agree. The rendered preview was checked at 1280 px and 390 px; visual math and representation matched.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "The student must form zero form and the related function, calculate the table, plot the points, identify the root, and state the intercept count and contact type. The rendered preview passed desktop/mobile checks. Targeted grading tests passed correct and plausible incorrect responses; saved signed-in feedback remains unverified.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "This uses a fresh equation and requires the same zero-form, table, graph, root, intercept-count, and contact decisions. The rendered preview passed desktop/mobile checks. Targeted grading tests passed correct and plausible incorrect responses; saved signed-in feedback remains unverified.",
+      "critical": []
+    }
+  },
+  "lesson-2-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "The solution derives 24−x, forms the product equation and zero form, graphs roots 11 and 13, and checks both sum and product. The rendered preview was checked at 1280 px and 390 px; graph, labels, and math matched the authored values.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "The task requires the second number, product equation, zero form, table, plotted points, roots, pair, and both checks. Its prompt and hints leave those values for the student. The rendered preview passed desktop/mobile checks. Targeted grading tests passed correct and plausible incorrect responses; saved signed-in feedback remains unverified.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "The fresh sum 9 and product −36 produce roots −3 and 12; both checks and all table values are correct. The rendered preview passed desktop/mobile checks. Targeted grading tests passed correct and plausible incorrect responses; saved signed-in feedback remains unverified.",
+      "critical": []
+    }
+  },
+  "lesson-2-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "The table and graph match y=−x²+3x+7, with sign changes and intervals (−2,−1) and (4,5). The rendered preview was checked at 1280 px and 390 px; graph, labels, and math matched the authored values.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "For y=x²−4x−1, the outputs 4,−1,−1,4 give intervals (−1,0) and (4,5). It is a fresh problem with a sign-change hint. The rendered preview passed desktop/mobile checks. Targeted grading tests passed correct and plausible incorrect responses; saved signed-in feedback remains unverified.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "For y=x²+2x−4, the outputs 4,−1,−1,4 give intervals (−4,−3) and (1,2). It is fresh and has no Guided hint. The rendered preview passed desktop/mobile checks. Targeted grading tests passed correct and plausible incorrect responses; saved signed-in feedback remains unverified.",
+      "critical": []
+    }
+  },
+  "lesson-2-example-4": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "The worked refinement follows the source through tenths, hundredths, and thousandths. The sign checks and midpoint yield 0.209 and 4.791. The rendered preview was checked at 1280 px and 390 px; the graph and table matched the authored values.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "The student finds integer brackets, enters the table values at hundredths and their midpoints, then selects the nearest hundredths 0.59 and 3.41. The rendered preview passed desktop/mobile checks. Targeted grading tests passed correct and plausible incorrect responses; saved signed-in feedback remains unverified.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "The fresh equation requires integer brackets, hundredth table values, midpoint checks, and roots 0.22 and 2.28. The rendered preview passed desktop/mobile checks. Targeted grading tests passed correct and plausible incorrect responses; saved signed-in feedback remains unverified.",
+      "critical": []
+    }
+  },
+  "lesson-2-example-5": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "For Word item 34, h(t)=−16t²+60t+2, the bounds 3 and 4 have heights 38 and −14. The calculator result is about 3.783; the other zero is about −0.033, before launch; landing is about 3.8 seconds. The rendered preview was checked at 1280 px and 390 px; the model graph and labels matched the authored values.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "The student forms the model, selects bounds, uses the zero tool, reports time and zero height, identifies landing, and rejects the negative zero as before launch. The rendered preview and calculator interaction passed desktop/mobile checks. Targeted grading tests passed correct and plausible incorrect responses; saved signed-in feedback remains unverified.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "The volleyball case is fresh. Its positive root is about 3.12 seconds, so 3.1 is correct; bounds 3 and 4 straddle it, and the other root is before launch. The rendered preview and calculator interaction passed desktop/mobile checks. Targeted grading tests passed correct and plausible incorrect responses; saved signed-in feedback remains unverified.",
+      "critical": []
+    }
+  }
+}

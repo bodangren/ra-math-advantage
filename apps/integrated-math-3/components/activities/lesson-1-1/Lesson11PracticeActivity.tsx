@@ -14,6 +14,8 @@ import {
 import {
   lesson11NumericInput,
   lesson11TableInputs,
+  lessonZeroEstimate,
+  practicePolynomial,
   type Lesson11PublicProps,
 } from "@/lib/activities/lesson-1-1-practice";
 
@@ -68,7 +70,10 @@ export function Lesson11PracticeActivity({
   graph,
   quadraticTable,
   plot,
+  pointCount,
   verification,
+  table,
+  zeroTool,
   onSubmit,
   onComplete,
 }: Props) {
@@ -82,13 +87,17 @@ export function Lesson11PracticeActivity({
   const [sending, setSending] = useState(false);
   const [saved, setSaved] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [zeroResult, setZeroResult] = useState<number | null>();
   const pending = useRef<PracticeSubmissionEnvelope | null>(null);
   const teaching = mode === "teaching";
   const canEdit = !teaching && !sending && !saved && !failed;
   const interactive = Boolean(plot && canEdit);
   const inputs = quadraticTable ? lesson11TableInputs(answers.axis, offsets) : [];
   const independentTable = mode === "practice" && Boolean(quadraticTable);
-  const plotCount = quadraticTable ? 5 : 3;
+  const plotCount = pointCount ?? (quadraticTable ? 5 : 3);
+  const height = zeroTool ? practicePolynomial(answers.height) : undefined;
+  const leftBound = lesson11NumericInput(answers["left-bound"]);
+  const rightBound = lesson11NumericInput(answers["right-bound"]);
   const complete =
     fields.every(({ id: field }) => answers[field]?.trim()) &&
     (!quadraticTable ||
@@ -96,9 +105,13 @@ export function Lesson11PracticeActivity({
         inputs.every((x) => outputs[x]?.trim()) &&
         (!independentTable || inputs.every((_, index) => studentInputs[index]?.trim())))) &&
     (!plot || points.length === plotCount) &&
+    (!zeroTool || typeof zeroResult === "number") &&
     (!verification || showVerification);
   const visibleFields = verification && !showVerification ? fields.slice(0, 1) : fields;
   const update = (field: string, value: string) => {
+    if (zeroTool && ["height", "left-bound", "right-bound"].includes(field)) {
+      setZeroResult(undefined);
+    }
     setAnswers((current) => ({ ...current, [field]: value }));
   };
 
@@ -146,6 +159,14 @@ export function Lesson11PracticeActivity({
             color: color ?? "#a44216",
           })),
           ...throughPoints(points),
+          ...(height
+            ? [
+                {
+                  expression: `(${height[2]})*x^2+(${height[1]})*x+(${height[0]})`,
+                  color: "#12665a",
+                },
+              ]
+            : []),
         ]}
         points={[
           ...(graph.points ?? []).map(({ x, y, label }) => ({
@@ -154,6 +175,7 @@ export function Lesson11PracticeActivity({
             label: label ? pointLabel({ x, y }) : undefined,
           })),
           ...points.map((point) => ({ ...point, label: pointLabel(point) })),
+          ...(typeof zeroResult === "number" ? [{ x: zeroResult, y: 0 }] : []),
         ]}
         readonly={!interactive}
         snapToGrid={interactive}
@@ -210,6 +232,28 @@ export function Lesson11PracticeActivity({
       )}
     </div>
   ));
+  const tableIds = new Set(table?.rows.map(({ fieldId }) => fieldId));
+  const firstTableField = visibleFields.findIndex(({ id: fieldId }) => tableIds.has(fieldId));
+  const primaryInputs = quadraticTable
+    ? fieldInputs.slice(0, 2)
+    : zeroTool
+      ? fieldInputs.filter((_, index) =>
+          ["height", "left-bound", "right-bound"].includes(visibleFields[index].id),
+        )
+      : table && firstTableField >= 0
+        ? fieldInputs.slice(0, firstTableField)
+        : fieldInputs;
+  const finalInputs = zeroTool
+    ? fieldInputs.filter(
+        (_, index) => !["height", "left-bound", "right-bound"].includes(visibleFields[index].id),
+      )
+    : table && firstTableField >= 0
+      ? fieldInputs.filter(
+          (_, index) => index >= firstTableField && !tableIds.has(visibleFields[index].id),
+        )
+      : quadraticTable
+        ? fieldInputs.slice(2)
+        : [];
 
   return (
     <form
@@ -223,7 +267,7 @@ export function Lesson11PracticeActivity({
       <fieldset className="space-y-4" disabled={!canEdit}>
         <legend className="font-semibold">Your responses</legend>
         {verification && showVerification && <LessonMarkdownRenderer content={verification} />}
-        {quadraticTable ? fieldInputs.slice(0, 2) : fieldInputs}
+        {primaryInputs}
         {verification && !showVerification && (
           <button
             type="button"
@@ -314,8 +358,51 @@ export function Lesson11PracticeActivity({
             )}
           </fieldset>
         )}
+        {table && (
+          <table className="w-full max-w-lg border-collapse text-left">
+            <caption className="text-left font-medium">Table of values</caption>
+            <thead>
+              <tr>
+                <th scope="col">Input</th>
+                <th scope="col">Output</th>
+              </tr>
+            </thead>
+            <tbody>
+              {table.rows.map(({ input, fieldId }) => (
+                <tr key={fieldId} className="border-b">
+                  <th scope="row" className="pe-3">
+                    {input}
+                  </th>
+                  <td className="py-2">
+                    {fieldInputs[visibleFields.findIndex((field) => field.id === fieldId)]}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
         {!verification && chart}
-        {quadraticTable && fieldInputs.slice(2)}
+        {zeroTool && (
+          <div className="space-y-2">
+            <button
+              type="button"
+              className="underline"
+              disabled={!height || !Number.isFinite(leftBound) || !Number.isFinite(rightBound)}
+              onClick={() =>
+                setZeroResult(height ? lessonZeroEstimate(height, leftBound, rightBound) : null)
+              }
+            >
+              Find zero in this interval
+            </button>
+            {zeroResult === null && (
+              <p role="status">Use bounds on opposite sides of a crossing.</p>
+            )}
+            {typeof zeroResult === "number" && (
+              <p role="status">The calculator estimates the zero at {zeroResult.toFixed(3)}.</p>
+            )}
+          </div>
+        )}
+        {finalInputs}
       </fieldset>
       <button
         className="rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground disabled:opacity-60"

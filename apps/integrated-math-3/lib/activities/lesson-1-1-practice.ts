@@ -5,6 +5,7 @@ type Point = { x: number; y: number };
 type Quadratic = { a: number; b: number; c: number };
 type ExpectedAnswer = number | string | string[] | { value: number; tolerance: number };
 type Lesson11Field = { id: string; label: string; hint?: string; answer: ExpectedAnswer };
+type PracticeTable = { rows: { input: string; fieldId: string }[] };
 type Lesson11Graph = {
   domain: [number, number];
   range: [number, number];
@@ -20,6 +21,8 @@ export type Lesson11Practice = {
   graph?: Lesson11Graph;
   quadraticTable?: Quadratic;
   verification?: string;
+  table?: PracticeTable;
+  zeroTool?: boolean;
 };
 
 export type Lesson11Example = {
@@ -38,7 +41,10 @@ export type Lesson11PublicProps = {
   graph?: Omit<Lesson11Graph, "expectedPoints">;
   quadraticTable?: Quadratic;
   plot?: boolean;
+  pointCount?: number;
   verification?: string;
+  table?: PracticeTable;
+  zeroTool?: boolean;
 };
 
 export function lesson11ActivityId(exampleNumber: number, mode: Lesson11Mode) {
@@ -46,7 +52,8 @@ export function lesson11ActivityId(exampleNumber: number, mode: Lesson11Mode) {
 }
 
 export function publicLesson11Practice(practice: Lesson11Practice): Lesson11PublicProps {
-  const { prompt, fields, graph, quadraticTable, verification } = practice;
+  const { prompt, fields, graph, quadraticTable, verification, table, zeroTool } = practice;
+  const pointCount = graph?.expectedPoints?.length;
   const publicGraph = graph && {
     domain: graph.domain,
     range: graph.range,
@@ -61,6 +68,9 @@ export function publicLesson11Practice(practice: Lesson11Practice): Lesson11Publ
     ...(quadraticTable ? { quadraticTable } : {}),
     ...(verification ? { verification } : {}),
     ...(quadraticTable || graph?.expectedPoints ? { plot: true } : {}),
+    ...(pointCount && pointCount !== 3 ? { pointCount } : {}),
+    ...(table ? { table } : {}),
+    ...(zeroTool ? { zeroTool } : {}),
   };
 }
 
@@ -75,6 +85,7 @@ function normalize(value: string): string {
     .replace(/∞/g, "infinity")
     .replace(/ℝ/g, "allrealnumbers")
     .replace(/\b(?:usd|dollars)\b|\$|\s+/g, "")
+    .replace(/(\d|[tx])\*\(/g, "$1(")
     .replace(/[.;]+$/, "");
 }
 
@@ -104,8 +115,14 @@ export function lesson11TableInputs(axis: unknown, rawOffsets: unknown): number[
   return [center - large, center - small, center, center + small, center + large];
 }
 
-function polynomial(value: string): number[] | undefined {
-  const rhs = value.replace(/^[a-z]\(x\)=/, "").replace(/(?<=\d),(?=\d{3}(?:\D|$))/g, "");
+export function practicePolynomial(value: unknown): [number, number, number] | undefined {
+  if (typeof value !== "string" || value.length > 240) return;
+  const text = normalize(value);
+  if (text.indexOf("=") !== text.lastIndexOf("=")) return;
+  const rhs = text
+    .replace(/^(?:[a-z](?:\([xt]\))?|0)=|=0$/g, "")
+    .replace(/t/g, "x")
+    .replace(/(?<=\d),(?=\d{3}(?:\D|$))/g, "");
   if (
     !rhs.includes("x") ||
     !/^[+-]?(?:(?:\d+(?:\.\d+)?\*?)?x(?:\^2)?|\d+(?:\.\d+)?)(?:[+-](?:(?:\d+(?:\.\d+)?\*?)?x(?:\^2)?|\d+(?:\.\d+)?))*$/.test(
@@ -113,14 +130,37 @@ function polynomial(value: string): number[] | undefined {
     )
   )
     return;
-  const coefficients = [0, 0, 0];
+  const coefficients: [number, number, number] = [0, 0, 0];
   for (const term of rhs.match(/[+-]?[^+-]+/g) ?? []) {
     const degree = term.endsWith("^2") ? 2 : term.endsWith("x") ? 1 : 0;
     const scalar = term.split("x")[0].replace(/\*$/, "");
     coefficients[degree] +=
       scalar === "-" ? -1 : scalar === "+" || scalar === "" ? 1 : Number(scalar);
   }
-  return coefficients;
+  if (coefficients.every(Number.isFinite)) return coefficients;
+}
+
+export function lessonZeroEstimate(
+  [c, b, a]: [number, number, number],
+  left: number,
+  right: number,
+): number | null {
+  if (!Number.isFinite(left) || !Number.isFinite(right) || left >= right || a === 0) return null;
+  const value = (x: number) => (a * x + b) * x + c;
+  const leftValue = value(left);
+  const rightValue = value(right);
+  if (!Number.isFinite(leftValue) || !Number.isFinite(rightValue)) return null;
+  if (leftValue === 0) return left;
+  if (rightValue === 0) return right;
+  if (Math.sign(leftValue) === Math.sign(rightValue)) return null;
+  for (let i = 0; i < 50; i++) {
+    const midpoint = left + (right - left) / 2;
+    const midpointValue = value(midpoint);
+    if (midpointValue === 0) return midpoint;
+    if (Math.sign(midpointValue) === Math.sign(leftValue)) left = midpoint;
+    else right = midpoint;
+  }
+  return left + (right - left) / 2;
 }
 
 function matches(raw: unknown, expected: ExpectedAnswer): boolean {
@@ -137,8 +177,10 @@ function matches(raw: unknown, expected: ExpectedAnswer): boolean {
       (key.startsWith("x=") && lesson11NumericInput(value) === lesson11NumericInput(key))
     )
       return true;
-    const expectedPolynomial = polynomial(key);
-    const studentPolynomial = expectedPolynomial && polynomial(value);
+    const requiresZeroEquation = /^0=|=0$/.test(key);
+    if (requiresZeroEquation !== /^0=|=0$/.test(value)) return false;
+    const expectedPolynomial = practicePolynomial(key);
+    const studentPolynomial = expectedPolynomial && practicePolynomial(value);
     return (
       !!studentPolynomial &&
       expectedPolynomial.every(

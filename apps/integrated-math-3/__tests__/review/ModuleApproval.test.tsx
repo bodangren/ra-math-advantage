@@ -39,6 +39,42 @@ const catalog: ApprovalCatalog = {
   ],
 };
 
+it("shows each phase's rubric score and unverified checks without recording an approval", () => {
+  const { cases } = catalog;
+  render(
+    <ModuleApproval
+      catalog={{
+        ...catalog,
+        cases: [
+          {
+            ...cases[0],
+            rubricScores: {
+              worked: {
+                marks: ["P", "P", "P", "P", "—"],
+                note: "The graph was checked.",
+                critical: [],
+              },
+              guided: {
+                marks: ["P", "P", "P", "P", "U"],
+                note: "A signed-in submission still needs verification.",
+                critical: [],
+              },
+            },
+          },
+        ],
+      }}
+      initialDecisions={{}}
+      saveDecision={vi.fn()}
+    />,
+  );
+  expect(screen.getByRole("heading", { name: /Luna rubric score · 4\/4/ })).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("tab", { name: /^Guided/ }));
+  expect(screen.getByRole("heading", { name: /Luna rubric score · 4\/5/ })).toBeInTheDocument();
+  expect(screen.getByText("A signed-in submission still needs verification.")).toBeInTheDocument();
+  expect(screen.getByText("Response and grading · Unverified")).toBeInTheDocument();
+  for (const choice of screen.getAllByRole("radio")) expect(choice).not.toBeChecked();
+});
+
 it("shows Worked 1 as math steps with the table before the plot and the range after the plot", () => {
   const [first] = lesson11Examples;
   const { container } = render(

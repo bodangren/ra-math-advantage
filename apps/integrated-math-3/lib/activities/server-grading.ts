@@ -1,5 +1,6 @@
 import { normalizeSeedProps } from "./seed-props";
 import { lesson11Examples } from "../../curriculum/lesson-1-1-revised";
+import { lesson12Examples } from "../../curriculum/lesson-1-2-revised";
 import {
   gradeLesson11Practice,
   lesson11ActivityId,
@@ -528,16 +529,21 @@ export function gradeServerOwnedSubmission(
 ): ServerGradedSubmission {
   if (activity.componentKey === LESSON11_COMPONENT) {
     const mode = envelope.mode === "guided_practice" ? "guided" : "independent";
-    const example = lesson11Examples.find(
-      ({ number }) => lesson11ActivityId(number, mode) === activity.stableActivityId,
-    );
+    const example =
+      lesson11Examples.find(
+        ({ number }) => lesson11ActivityId(number, mode) === activity.stableActivityId,
+      ) ??
+      lesson12Examples.find(
+        ({ number }) =>
+          `math.im3.lesson.1.2.example-${number}.${mode}` === activity.stableActivityId,
+      );
     if (
       !example ||
       !["guided_practice", "independent_practice"].includes(envelope.mode) ||
       envelope.activityId !== activity.id ||
       envelope.status !== "submitted"
     ) {
-      throw new Error("Invalid Lesson 1.1 practice submission");
+      throw new Error("Invalid lesson practice submission");
     }
     const parts = gradeLesson11Practice(example[mode], envelope.answers, mode === "independent");
     return {

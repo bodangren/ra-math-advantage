@@ -1,0 +1,321 @@
+import { lesson12Examples } from "../../curriculum/lesson-1-2-revised";
+import type { Lesson11Example } from "../../lib/activities/lesson-1-1-practice";
+import {
+  LESSON11_COMPONENT,
+  publicLesson11Practice,
+} from "../../lib/activities/lesson-1-1-practice";
+import { convexToJson, v, type Value } from "convex/values";
+import { internalMutation, type MutationCtx } from "../_generated/server";
+import type { Id } from "../_generated/dataModel";
+
+type Example = Lesson11Example;
+type Mode = "worked" | "guided" | "independent";
+
+function sameStoredContent(left: unknown, right: unknown) {
+  return (
+    JSON.stringify(convexToJson(left as Value)) === JSON.stringify(convexToJson(right as Value))
+  );
+}
+
+function phaseType(mode: Mode): "worked_example" | "guided_practice" | "independent_practice" {
+  if (mode === "worked") return "worked_example";
+  return mode === "guided" ? "guided_practice" : "independent_practice";
+}
+
+function phaseTitle(mode: Mode, number: number) {
+  const label = mode === "worked" ? "Worked" : mode === "guided" ? "Guided" : "Independent";
+  return `${label} Example ${number}`;
+}
+
+function workedProps(example: Example): Record<string, unknown> | undefined {
+  if (!example.workedGraph) return undefined;
+  const { expectedPoints: _expectedPoints, ...graph } = example.workedGraph;
+  return { graph };
+}
+
+function practiceProps(example: Example, mode: "guided" | "independent") {
+  return publicLesson11Practice(example[mode]) as Record<string, unknown>;
+}
+
+async function upsertActivity(
+  ctx: MutationCtx,
+  example: Example,
+  mode: Mode,
+  now: number,
+): Promise<Id<"activities">> {
+  const stableActivityId = `math.im3.lesson.1.2.example-${example.number}.${mode}`;
+  const matches = await ctx.db
+    .query("activities")
+    .withIndex("by_stable_activity_id", (q) => q.eq("stableActivityId", stableActivityId))
+    .take(2);
+  if (matches.length > 1) throw new Error(`Duplicate Lesson 1.2 activity ${stableActivityId}`);
+
+  const props =
+    mode === "worked"
+      ? (workedProps(example) ?? { prompt: example.worked })
+      : practiceProps(example, mode);
+  if (matches[0]) {
+    if (
+      matches[0].componentKey !== LESSON11_COMPONENT ||
+      !sameStoredContent(matches[0].props, props) ||
+      matches[0].srsEligible !== false
+    ) {
+      throw new Error(`Lesson 1.2 activity ${stableActivityId} conflicts with authored content`);
+    }
+    return matches[0]._id;
+  }
+
+  return await ctx.db.insert("activities", {
+    componentKey: LESSON11_COMPONENT,
+    displayName: phaseTitle(mode, example.number),
+    description: example.title,
+    props,
+    stableActivityId,
+    srsEligible: false,
+    ...(mode === "worked" ? { learningEvidenceMode: "worked_example" as const } : {}),
+    gradingConfig: { autoGrade: mode !== "worked", partialCredit: true },
+    createdAt: now,
+    updatedAt: now,
+  });
+}
+
+/** Add a published v2 that preserves v1 phases and expands its five Worked phases. */
+export async function seedLesson12PracticeV2(
+  ctx: MutationCtx,
+  lessonId: Id<"lessons">,
+  now = Date.now(),
+): Promise<Id<"lesson_versions">> {
+  const versions = await ctx.db
+    .query("lesson_versions")
+    .withIndex("by_lesson", (q) => q.eq("lessonId", lessonId))
+    .collect();
+  const existing = versions.find((version) => version.version === 2);
+  if (versions.filter((version) => version.version === 2).length > 1) {
+    throw new Error("Lesson 1.2 has duplicate version 2 records");
+  }
+  const lessonVersionId =
+    existing?._id ??
+    (await ctx.db.insert("lesson_versions", {
+      lessonId,
+      version: 2,
+      title: "Solving Quadratic Equations by Graphing",
+      description:
+        "Students find and interpret quadratic zeros through Worked, Guided, and Independent practice.",
+      status: "published",
+      createdAt: now,
+    }));
+  if (existing && existing.status !== "published") {
+    throw new Error("Lesson 1.2 version 2 exists but is not published");
+  }
+
+  const legacy = versions.find(
+    (version) => version.version === 1 && version.status === "published",
+  );
+  if (!legacy) throw new Error("Lesson 1.2 legacy published version is missing");
+  const sourcePhases = await ctx.db
+    .query("phase_versions")
+    .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", legacy._id))
+    .collect();
+  sourcePhases.sort((a, b) => a.phaseNumber - b.phaseNumber);
+  const workedCount = sourcePhases.filter((phase) => phase.phaseType === "worked_example").length;
+  if (workedCount !== lesson12Examples.length) {
+    throw new Error(
+      `Lesson 1.2 has ${workedCount} Worked phases; expected ${lesson12Examples.length}`,
+    );
+  }
+
+  let nextPhaseNumber = 1;
+  for (const sourcePhase of sourcePhases) {
+    if (sourcePhase.phaseType === "worked_example") {
+      const match = /^Worked Example (\d+)$/.exec(sourcePhase.title ?? "");
+      const number = Number(match?.[1]);
+      const example = lesson12Examples.find((candidate) => candidate.number === number);
+      if (!example)
+        throw new Error(`Lesson 1.2 source Worked phase '${sourcePhase.title}' is invalid`);
+      for (const mode of ["worked", "guided", "independent"] as const) {
+        const activityId = await upsertActivity(ctx, example, mode, now);
+        const phaseNumber = nextPhaseNumber++;
+        const title = phaseTitle(mode, number);
+        const matches = await ctx.db
+          .query("phase_versions")
+          .withIndex("by_lesson_version_and_phase", (q) =>
+            q.eq("lessonVersionId", lessonVersionId).eq("phaseNumber", phaseNumber),
+          )
+          .take(2);
+        if (matches.length > 1) throw new Error(`Duplicate Lesson 1.2 v2 phase ${phaseNumber}`);
+        const phaseId =
+          matches[0]?._id ??
+          (await ctx.db.insert("phase_versions", {
+            lessonVersionId,
+            phaseNumber,
+            title,
+            estimatedMinutes: sourcePhase.estimatedMinutes,
+            phaseType: phaseType(mode),
+            metadata: { lesson12Example: number },
+            createdAt: now,
+          }));
+        if (
+          matches[0] &&
+          (matches[0].title !== title ||
+            matches[0].phaseType !== phaseType(mode) ||
+            matches[0].metadata?.lesson12Example !== number)
+        ) {
+          throw new Error(`Lesson 1.2 v2 phase ${phaseNumber} conflicts with authored content`);
+        }
+
+        const sections =
+          mode === "worked"
+            ? [
+                {
+                  sequenceOrder: 1,
+                  sectionType: "text" as const,
+                  content: { markdown: `## ${example.title}\n\n${example.worked}` },
+                },
+                ...(workedProps(example)
+                  ? [
+                      {
+                        sequenceOrder: 2,
+                        sectionType: "activity" as const,
+                        content: { componentKey: LESSON11_COMPONENT, activityId },
+                      },
+                    ]
+                  : []),
+                ...(example.workedAfterGraph
+                  ? [
+                      {
+                        sequenceOrder: workedProps(example) ? 3 : 2,
+                        sectionType: "text" as const,
+                        content: { markdown: example.workedAfterGraph },
+                      },
+                    ]
+                  : []),
+              ]
+            : [
+                {
+                  sequenceOrder: 1,
+                  sectionType: "activity" as const,
+                  content: { componentKey: LESSON11_COMPONENT, activityId },
+                },
+              ];
+        for (const section of sections) {
+          const found = await ctx.db
+            .query("phase_sections")
+            .withIndex("by_phase_version_and_sequence", (q) =>
+              q.eq("phaseVersionId", phaseId).eq("sequenceOrder", section.sequenceOrder),
+            )
+            .take(2);
+          if (found.length > 1)
+            throw new Error(`Duplicate section in Lesson 1.2 v2 phase ${phaseNumber}`);
+          if (!found[0]) {
+            await ctx.db.insert("phase_sections", {
+              phaseVersionId: phaseId,
+              ...section,
+              createdAt: now,
+            });
+          } else if (
+            found[0].sectionType !== section.sectionType ||
+            !sameStoredContent(found[0].content, section.content)
+          ) {
+            throw new Error(
+              `Lesson 1.2 v2 phase ${phaseNumber} section conflicts with authored content`,
+            );
+          }
+        }
+      }
+      continue;
+    }
+
+    const phaseNumber = nextPhaseNumber++;
+    const matches = await ctx.db
+      .query("phase_versions")
+      .withIndex("by_lesson_version_and_phase", (q) =>
+        q.eq("lessonVersionId", lessonVersionId).eq("phaseNumber", phaseNumber),
+      )
+      .take(2);
+    if (matches.length > 1) throw new Error(`Duplicate Lesson 1.2 v2 phase ${phaseNumber}`);
+    const phaseId =
+      matches[0]?._id ??
+      (await ctx.db.insert("phase_versions", {
+        lessonVersionId,
+        phaseNumber,
+        title: sourcePhase.title,
+        estimatedMinutes: sourcePhase.estimatedMinutes,
+        phaseType: sourcePhase.phaseType,
+        createdAt: now,
+      }));
+    if (
+      matches[0] &&
+      (matches[0].title !== sourcePhase.title || matches[0].phaseType !== sourcePhase.phaseType)
+    ) {
+      throw new Error(`Lesson 1.2 v2 phase ${phaseNumber} conflicts with legacy pedagogy`);
+    }
+    const sections = await ctx.db
+      .query("phase_sections")
+      .withIndex("by_phase_version", (q) => q.eq("phaseVersionId", sourcePhase._id))
+      .collect();
+    for (const section of sections) {
+      const found = await ctx.db
+        .query("phase_sections")
+        .withIndex("by_phase_version_and_sequence", (q) =>
+          q.eq("phaseVersionId", phaseId).eq("sequenceOrder", section.sequenceOrder),
+        )
+        .take(2);
+      if (found.length > 1)
+        throw new Error(`Duplicate section in Lesson 1.2 v2 phase ${phaseNumber}`);
+      if (!found[0]) {
+        await ctx.db.insert("phase_sections", {
+          phaseVersionId: phaseId,
+          sequenceOrder: section.sequenceOrder,
+          sectionType: section.sectionType,
+          content: section.content,
+          createdAt: now,
+        });
+      } else if (
+        found[0].sectionType !== section.sectionType ||
+        !sameStoredContent(found[0].content, section.content)
+      ) {
+        throw new Error(`Lesson 1.2 v2 phase ${phaseNumber} conflicts with legacy section content`);
+      }
+    }
+  }
+
+  const standards = await ctx.db
+    .query("lesson_standards")
+    .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", legacy._id))
+    .collect();
+  for (const standard of standards) {
+    const found = await ctx.db
+      .query("lesson_standards")
+      .withIndex("by_lesson_version_and_standard", (q) =>
+        q.eq("lessonVersionId", lessonVersionId).eq("standardId", standard.standardId),
+      )
+      .unique();
+    if (!found) {
+      await ctx.db.insert("lesson_standards", {
+        lessonVersionId,
+        standardId: standard.standardId,
+        isPrimary: standard.isPrimary,
+        createdAt: now,
+      });
+    }
+  }
+  return lessonVersionId;
+}
+
+export const seedLesson12Practice = internalMutation({
+  args: {},
+  returns: v.object({ lessonVersionId: v.id("lesson_versions"), phaseCount: v.number() }),
+  handler: async (ctx) => {
+    const lesson = await ctx.db
+      .query("lessons")
+      .withIndex("by_slug", (q) => q.eq("slug", "module-1-lesson-2"))
+      .unique();
+    if (!lesson) throw new Error("Seed Lesson 1.2 before seeding its v2 practice");
+    const lessonVersionId = await seedLesson12PracticeV2(ctx, lesson._id);
+    const phases = await ctx.db
+      .query("phase_versions")
+      .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", lessonVersionId))
+      .collect();
+    return { lessonVersionId, phaseCount: phases.length };
+  },
+});

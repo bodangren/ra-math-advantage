@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 
-const url = new URL(process.argv[2] ?? "http://127.0.0.1:4177/");
+const args = process.argv.slice(2);
+const urlArgument = args.find((argument) => !argument.startsWith("--"));
+const lessonArgument = args.find((argument) => argument.startsWith("--lesson="));
+const lesson = lessonArgument?.split("=")[1] ?? "1-1";
+assert.ok(["1-1", "1-2"].includes(lesson), "Use --lesson=1-1 or --lesson=1-2.");
+const url = new URL(urlArgument ?? "http://127.0.0.1:4177/");
 const modes = ["worked", "guided", "independent"];
 const requirements = [
   { table: true, graph: true, steps: 5 },
@@ -11,13 +16,43 @@ const requirements = [
   { table: true, steps: 3 },
   { graph: true, steps: 4 },
 ];
+const lesson12Requirements = {
+  1: {
+    worked: { table: true, graph: true },
+    guided: { table: true, graph: true },
+    independent: { table: true, graph: true },
+  },
+  2: {
+    worked: { table: true, graph: true },
+    guided: { table: true, graph: true },
+    independent: { table: true, graph: true },
+  },
+  3: {
+    worked: { table: true, graph: true },
+    guided: { table: true, graph: true },
+    independent: { table: true, graph: true },
+  },
+  4: { worked: { table: true }, guided: { table: true }, independent: { table: true } },
+  5: { worked: { graph: true }, guided: { graph: true }, independent: { graph: true } },
+};
 
 const response = await fetch(new URL("/review/catalog", url));
 assert.ok(response.ok, "The approval catalog is unavailable.");
 const catalog = await response.json();
-const examples = requirements.map((_, index) =>
-  catalog.cases.find((entry) => entry.id === `lesson-1-example-${index + 1}`),
-);
+const examples =
+  lesson === "1-1"
+    ? requirements.map((_, index) =>
+        catalog.cases.find((entry) => entry.id === `lesson-1-example-${index + 1}`),
+      )
+    : catalog.cases.filter((entry) => entry.lesson === 2 && entry.workedSequence);
+assert.ok(examples.length, `The approval catalog has no Lesson ${lesson} examples.`);
+if (lesson === "1-2") {
+  assert.deepEqual(
+    examples.map((entry) => Number(entry.id.match(/example-(\d+)$/)?.[1])).sort(),
+    [1, 2, 3, 4, 5],
+    "The approval catalog must attach Worked Examples 1–5 for Lesson 1-2.",
+  );
+}
 const browser = await chromium.launch({ channel: "chrome" });
 const failures = [];
 let checked = 0;
@@ -27,36 +62,73 @@ try {
     const page = await browser.newPage({ viewport: { width, height: 850 } });
     page.setDefaultTimeout(5000);
     await page.goto(url.href);
+    if (lesson === "1-2") {
+      await page.getByLabel("Lesson", { exact: true }).selectOption("2");
+    }
     const content = page.locator(".approval-content");
-    for (const [index, required] of requirements.entries()) {
-      const number = index + 1;
+    for (const [index, example] of examples.entries()) {
+      const number = lesson === "1-1" ? index + 1 : Number(example.id.match(/example-(\d+)$/)?.[1]);
       for (const mode of modes) {
         try {
-          const example = examples[index];
+          const required =
+            lesson === "1-1" ? requirements[index] : lesson12Requirements[number]?.[mode];
           assert.ok(example?.modes[mode]?.length, "Required phase is missing.");
           await page.getByRole("button", { name: new RegExp(`^Worked ${number} ·`) }).click();
           await page.getByRole("tab", { name: new RegExp(`^${mode}`, "i") }).click();
 
+          const rubric = example.rubricScores?.[mode];
+          if (rubric) {
+            const passed = rubric.marks.filter((mark) => mark === "P").length;
+            const applicable = rubric.marks.filter((mark) => mark !== "—").length;
+            const score = content.getByRole("region", { name: "Rubric score" });
+            await score
+              .getByRole("heading", { name: `Luna rubric score · ${passed}/${applicable}` })
+              .waitFor();
+            await score.getByText(rubric.note, { exact: true }).waitFor();
+          }
+
           if (mode === "worked") {
             const steps = await content
-              .getByRole("heading", { name: /^Step \d+\./ })
+              .getByRole("heading", { name: /^Step \d+[.:]/ })
               .allTextContents();
-            assert.equal(steps.length, required.steps, "A numbered Worked step is missing.");
+            assert.ok(steps.length, "Worked has no numbered steps.");
+            if (lesson === "1-1") {
+              assert.equal(steps.length, required.steps, "A numbered Worked step is missing.");
+            }
             for (const [step, title] of steps.entries()) {
-              assert.ok(
-                title.startsWith(`Step ${step + 1}.`),
+              assert.match(
+                title,
+                new RegExp(`^Step ${step + 1}[.:]`),
                 "The Worked steps are out of order.",
               );
             }
             assert.ok(await content.locator(".katex").count(), "Worked math does not render.");
+            if (lesson === "1-2") {
+              const workedVariants = example.modes.worked;
+              assert.ok(
+                workedVariants.some((variant) => variant.markdown || variant.componentKey),
+                "Worked content is not attached to the example.",
+              );
+            }
           } else {
             const props = example.modes[mode][0].props;
-            assert.ok(props?.fields?.length, "The activity has no response fields.");
-            assert.notEqual(
-              example.modes.guided[0].props.prompt,
-              example.modes.independent[0].props.prompt,
-              "Both practice modes have the same prompt.",
+            assert.ok(
+              props?.fields?.length || props?.table,
+              "The activity has no public response fields or table grouping.",
             );
+            if (lesson === "1-1") {
+              assert.notEqual(
+                example.modes.guided[0].props.prompt,
+                example.modes.independent[0].props.prompt,
+                "Both practice modes have the same prompt.",
+              );
+            } else {
+              assert.notDeepEqual(
+                example.modes.guided[0].props,
+                example.modes.independent[0].props,
+                "Guided and Independent use the same public activity props.",
+              );
+            }
             assert.doesNotMatch(
               JSON.stringify(props),
               /"(answer|expectedPoints)"\s*:/,
@@ -75,14 +147,14 @@ try {
                 "Independent shows Guided hint controls.",
               );
             }
-            if (number === 1) {
+            if (lesson === "1-1" && number === 1) {
               await content
                 .getByLabel("Axis of symmetry", { exact: true })
                 .fill(mode === "guided" ? "2" : "3");
               await content.getByLabel("Offset 1", { exact: true }).fill("1");
               await content.getByLabel("Offset 2", { exact: true }).fill("2");
             }
-            if (number === 6) {
+            if (lesson === "1-1" && number === 6) {
               const verify = content.getByRole("button", { name: "Continue to exact calculation" });
               assert.equal(
                 await content.getByLabel("Exact average rate", { exact: true }).count(),
@@ -93,9 +165,23 @@ try {
               await content.getByLabel("Estimated average rate", { exact: true }).fill("1");
               await verify.click();
             }
-            for (const field of props.fields) {
+            for (const field of props.fields ?? []) {
               await content.getByLabel(field.label, { exact: true }).waitFor();
             }
+            if (lesson === "1-2") {
+              assert.ok(
+                await content.locator("input:not([type=hidden]), textarea, select").count(),
+                "Practice has no visible response fields.",
+              );
+            }
+          }
+
+          for (const phase of Object.values(example.modes)) {
+            assert.doesNotMatch(
+              JSON.stringify(phase.map((variant) => variant.props ?? {})),
+              /"(answer|expectedPoints)"\s*:/,
+              "Public props contain a grading key.",
+            );
           }
 
           const graph = content.getByRole("img", {
@@ -103,9 +189,103 @@ try {
           });
           if (required.graph) await graph.waitFor();
           const table = content.getByRole("table");
-          if (required.table) await table.waitFor();
+          if (required.table) assert.ok(await table.count(), "The required table is missing.");
 
-          if (number === 1 && mode === "worked") {
+          if (lesson === "1-2" && mode !== "worked" && number <= 3) {
+            const tableSpec = example.modes[mode].find((variant) => variant.props?.table)?.props
+              .table;
+            assert.ok(
+              tableSpec,
+              "Practice must expose its typed table through the public table grouping.",
+            );
+            assert.ok(
+              (await table.locator("input").count()) >= tableSpec.rows.length,
+              "The table grouping has no visible typed fields.",
+            );
+            const points = graph.locator("[aria-label^='Point at ']");
+            assert.equal(await points.count(), 0, "The blank practice graph has leaked points.");
+            await graph.focus();
+            await graph.press("ArrowRight");
+            await graph.press("Enter");
+            await points.first().waitFor();
+            await content.getByRole("button", { name: "Clear plotted points" }).click();
+            assert.equal(await points.count(), 0, "Clear plotted points did not clear the graph.");
+          }
+
+          if (lesson === "1-2" && mode !== "worked" && number === 4) {
+            const tableSpec = example.modes[mode].find((variant) => variant.props?.table)?.props
+              .table;
+            assert.ok(
+              tableSpec,
+              "Practice must expose its typed table through the public table grouping.",
+            );
+            assert.ok(
+              (await table.locator("input").count()) >= tableSpec.rows.length,
+              "The table grouping has no visible typed fields.",
+            );
+          }
+
+          if (lesson === "1-2" && mode !== "worked" && number === 5) {
+            const props = example.modes[mode][0].props;
+            assert.equal(props.zeroTool, true, "The height activity has no zero tool.");
+            const fieldsById = new Map(props.fields.map((field) => [field.id, field]));
+            const heightField = fieldsById.get("height");
+            const leftField = fieldsById.get("left-bound");
+            const rightField = fieldsById.get("right-bound");
+            assert.ok(
+              heightField && leftField && rightField,
+              "The height or bounds fields are missing.",
+            );
+            const heightInput = content.getByLabel(heightField.label, { exact: true });
+            const leftInput = content.getByLabel(leftField.label, { exact: true });
+            const rightInput = content.getByLabel(rightField.label, { exact: true });
+            const zeroTool = content.getByRole("button", {
+              name: "Find zero in this interval",
+              exact: true,
+            });
+            assert.ok(
+              await zeroTool.isDisabled(),
+              "The zero tool is active before the model and bounds are entered.",
+            );
+            await heightInput.fill(mode === "guided" ? "h(t)=-16t^2+32t+4" : "h(t)=-16t^2+48t+6");
+            await leftInput.fill("0");
+            await rightInput.fill("1");
+            assert.equal(
+              await zeroTool.isDisabled(),
+              false,
+              "The zero tool is disabled with valid numeric inputs.",
+            );
+            await zeroTool.click();
+            assert.equal(
+              await content
+                .getByRole("status")
+                .filter({ hasText: "Use bounds on opposite sides of a crossing." })
+                .count(),
+              1,
+              "The calculator accepts bounds with the same sign.",
+            );
+            const bounds = mode === "guided" ? ["2", "3"] : ["3", "4"];
+            await leftInput.fill(bounds[0]);
+            await rightInput.fill(bounds[1]);
+            await zeroTool.click();
+            const status = content
+              .getByRole("status")
+              .filter({ hasText: "The calculator estimates the zero at" });
+            await status.waitFor();
+            const statusText = await status.textContent();
+            const result = Number(statusText.match(/at (-?\d+(?:\.\d+)?)/)?.[1]);
+            const expected = mode === "guided" ? 2.118 : 3.12;
+            assert.ok(
+              Number.isFinite(result) && Math.abs(result - expected) < 0.01,
+              `The zero result is incorrect: expected ${expected}, received ${result}.`,
+            );
+            assert.ok(
+              await graph.locator("[aria-label^='Point at ']").count(),
+              "The zero result is not plotted.",
+            );
+          }
+
+          if (mode === "worked" && (lesson === "1-1" ? number === 1 : number <= 3)) {
             const pairs = await table.locator("tbody tr").evaluateAll((rows) =>
               rows.map((row) => {
                 const cells = [...row.cells];
@@ -118,7 +298,12 @@ try {
                 );
               }),
             );
-            assert.equal(pairs.length, 5, "Worked needs five table rows.");
+            const expectedRows = lesson === "1-1" ? 5 : [5, 7, 7][number - 1];
+            assert.equal(
+              pairs.length,
+              expectedRows,
+              "The Worked table has the wrong number of rows.",
+            );
             const labels = await graph
               .locator("[aria-label^='Point at ']")
               .evaluateAll((points) => points.map((point) => point.getAttribute("aria-label")));
@@ -129,6 +314,8 @@ try {
                 .map(Number),
             );
             assert.deepEqual(plotted, pairs, "The table and plotted points differ.");
+          }
+          if (lesson === "1-1" && number === 1 && mode === "worked") {
             const conclusion = content.getByRole("heading", { name: /^Step 5\./ });
             const plotBeforeConclusion = await conclusion.evaluate((heading) =>
               Boolean(
@@ -177,5 +364,5 @@ if (failures.length) {
   process.exitCode = 1;
 }
 console.log(
-  `Passed ${checked}/36 phase and viewport checks. These checks use the approval preview.`,
+  `Passed ${checked} Lesson ${lesson} phase and viewport checks. These checks use the approval preview.`,
 );

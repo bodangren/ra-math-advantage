@@ -26,6 +26,14 @@ const auditLabels = {
   missing: "Missing",
   revised: "Revised for review",
 } as const;
+const rubricCriteria = [
+  "Source objective",
+  "Mathematics",
+  "Representation",
+  "Phase role",
+  "Response and grading",
+];
+const rubricMarkLabels = { P: "Pass", F: "Fail", U: "Unverified", "—": "Inapplicable" } as const;
 
 class PreviewBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
@@ -144,6 +152,7 @@ export function ModuleApproval({
   const isWorkedSequence = example.workedSequence && mode === "worked";
   const previews = isWorkedSequence ? variants : variant ? [variant] : [];
   const audit = example.phaseAudit;
+  const rubric = example.rubricScores?.[mode];
   const findings = [
     ...(example.findings ?? []),
     ...previews.flatMap((preview) => (preview.finding ? [preview.finding] : [])),
@@ -360,6 +369,35 @@ export function ModuleApproval({
                     <ul>
                       {audit.sources.map((source) => (
                         <li key={source}>{source}</li>
+                      ))}
+                    </ul>
+                  </details>
+                </section>
+              )}
+              {rubric && (
+                <section className="approval-phase-audit" aria-label="Rubric score">
+                  <h3>
+                    Luna rubric score · {rubric.marks.filter((mark) => mark === "P").length}/
+                    {rubric.marks.filter((mark) => mark !== "—").length}
+                  </h3>
+                  <p>{rubric.note}</p>
+                  {rubric.critical.length > 0 && (
+                    <>
+                      <h4>Critical defects</h4>
+                      <ul>
+                        {rubric.critical.map((defect) => (
+                          <li key={defect}>{defect}</li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+                  <details>
+                    <summary>Rubric checks</summary>
+                    <ul>
+                      {rubricCriteria.map((criterion, index) => (
+                        <li key={criterion}>
+                          {criterion} · {rubricMarkLabels[rubric.marks[index]]}
+                        </li>
                       ))}
                     </ul>
                   </details>

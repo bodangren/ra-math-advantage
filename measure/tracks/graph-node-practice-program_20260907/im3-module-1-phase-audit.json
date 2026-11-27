@@ -215,7 +215,7 @@
       "objective": "Form a height function, use the calculator zero feature with bounds, and interpret the physically valid positive zero as landing time.",
       "worked": {
         "status": "fails",
-        "finding": "The lesson lists generic zero-feature steps beside y = x² − 3x − 1. It has no height model, left and right bounds, numeric result, or physical interpretation. Show the football example and explain why about 3.15 seconds is the useful root."
+        "finding": "The lesson lists generic zero-feature steps beside y = x² − 3x − 1. It has no height model, left and right bounds, numeric result, or physical interpretation. Show the football model h(t) = −16t² + 60t + 2. Explain why the positive root, about 3.8 seconds, gives the landing time."
       },
       "guided": {
         "status": "missing",

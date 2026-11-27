@@ -85,4 +85,12 @@ node apps/integrated-math-3/review/lint-lesson-1-1.mjs
 
 The lint checks all 18 attached phases at desktop and mobile widths. It checks step numbering, rendered math, required tables and graphs, and agreement between the Worked 1 table and plotted points. It also checks response labels, Guided hint controls, the estimate step before exact verification, and grading keys in public activity data. The source objective tells the lint which formats to require.
 
+Run the same lint for all 15 Lesson 1-2 phases.
+
+```sh
+node apps/integrated-math-3/review/lint-lesson-1-1.mjs --lesson=1-2
+```
+
+Lesson 1-2 checks that the Worked tables and graphs agree in Examples 1–3. It uses the keyboard to plot and clear a point on each practice graph. It checks that the zero tool rejects bounds on the same side of a crossing. It also checks that the tool finds the positive zero for valid bounds and that the report shows the phase score and its notes.
+
 Use the lint output as evidence for the checks it exercised. A reviewer still checks mathematical accuracy, source alignment, and whether a cue does the student's work. Verify saved responses and grades through a signed-in student session.

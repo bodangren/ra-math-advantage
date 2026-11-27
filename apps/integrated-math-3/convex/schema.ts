@@ -224,8 +224,15 @@ const lesson11PracticePropsValidator = v.object({
     }),
   ),
   plot: v.optional(v.boolean()),
+  pointCount: v.optional(v.number()),
   quadraticTable: v.optional(v.object({ a: v.number(), b: v.number(), c: v.number() })),
   verification: v.optional(v.string()),
+  table: v.optional(
+    v.object({
+      rows: v.array(v.object({ input: v.string(), fieldId: v.string() })),
+    }),
+  ),
+  zeroTool: v.optional(v.boolean()),
 });
 
 const activityPropsValidator = v.union(

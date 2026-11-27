@@ -11,6 +11,7 @@ GRAPH = APP / "curriculum/skill-graph/module-1"
 PHASE_AUDIT = (
     APP.parents[1] / "measure/tracks/graph-node-practice-program_20260907/im3-module-1-phase-audit.json"
 )
+LESSON_12_SCORES = PHASE_AUDIT.with_name("im3-lesson-1-2-rubric-scores.json")
 MODES = {
     "worked_example": "worked",
     "guided_practice": "guided",
@@ -203,19 +204,19 @@ def build(seeds, item_review, component_review, ids, revision):
 
         # Keep authored practice with its lesson example. Graph drafts and
         # unattached seed activities remain separate review evidence.
-        if lesson_key == "1-1":
+        if lesson_key in {"1-1", "1-2"}:
             examples_by_number = {number: case for number, case in enumerate(worked_cases, 1)}
             for phase in lesson["phases"]:
                 if phase["phaseType"] not in {"guided_practice", "independent_practice"}:
                     continue
                 mode = MODES[phase["phaseType"]]
-                example_number = int(phase["title"].split()[-1])
-                example = examples_by_number.get(example_number)
+                match = re.fullmatch(r"(?:Guided|Independent) Example (\d+)", phase["title"])
+                example = examples_by_number.get(int(match[1])) if match else None
                 if not example:
                     continue
                 for index, section in enumerate(phase["sections"]):
                     activity = section.get("activity")
-                    if not activity:
+                    if not activity or activity.get("componentKey") != "lesson-1-1-practice":
                         continue
                     activity_id = activity.get("stableActivityId") or (
                         f"lesson-{lesson_number}-phase-{phase['phaseNumber']}-section-{index + 1}"
@@ -228,8 +229,8 @@ def build(seeds, item_review, component_review, ids, revision):
                     )
                     add_variant(example, mode, variant)
                 if example["modes"][mode]:
-                    example["reviewRevision"] = "lesson-1-1-v2"
-                    if any(
+                    example["reviewRevision"] = f"lesson-{lesson_key}-v2"
+                    if lesson_key == "1-1" and any(
                         "### Step 1." in variant.get("markdown", "")
                         for variant in example["modes"]["worked"]
                     ):
@@ -308,7 +309,7 @@ def attach_phase_audit(catalog, audit):
             if not case["modes"][mode] and result["status"] != "missing":
                 raise ValueError(f"{case['id']} has no preview for {mode}.")
         phase_audit = {key: value for key, value in row.items() if key != "id"}
-        if case["id"].startswith("lesson-1-example-") and case.get("reviewRevision"):
+        if case.get("reviewRevision"):
             for mode in MODES.values():
                 if case["modes"][mode]:
                     phase_audit[mode] = {
@@ -319,6 +320,34 @@ def attach_phase_audit(catalog, audit):
                         ),
                     }
         case["phaseAudit"] = phase_audit
+
+
+def attach_lesson_12_scores(catalog, scores):
+    cases = {
+        case["id"]: case
+        for case in catalog["cases"]
+        if case.get("reviewRevision") == "lesson-1-2-v2"
+    }
+    if not cases:
+        return
+    if len(cases) != 5 or cases.keys() != scores.keys():
+        raise ValueError("Lesson 1-2 needs one rubric score record per revised example.")
+    for case_id, phases in scores.items():
+        if phases.keys() != set(MODES.values()):
+            raise ValueError(f"{case_id} needs one rubric score per phase.")
+        for mode, score in phases.items():
+            marks = score["marks"]
+            if (
+                not cases[case_id]["modes"][mode]
+                or len(marks) != 5
+                or not set(marks) <= {"P", "F", "U", "—"}
+                or "—" in marks[:4]
+                or (marks[4] == "—") != (mode == "worked")
+                or not score["note"].strip()
+                or not isinstance(score["critical"], list)
+            ):
+                raise ValueError(f"{case_id} needs a valid {mode} rubric score.")
+        cases[case_id]["rubricScores"] = phases
 
 
 if __name__ == "__main__":
@@ -334,5 +363,6 @@ if __name__ == "__main__":
     revision = args.revision or subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=APP, text=True).strip()
     catalog = build(read(args.seeds), read(args.items), read(args.components), read(args.ids)["entries"], revision)
     attach_phase_audit(catalog, read(args.phase_audit))
+    attach_lesson_12_scores(catalog, read(LESSON_12_SCORES))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n")

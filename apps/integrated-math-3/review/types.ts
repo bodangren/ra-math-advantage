@@ -23,6 +23,12 @@ export type PhaseAudit = Record<ReviewMode, PhaseFinding> & {
   sources: string[];
 };
 
+export interface RubricScore {
+  marks: Array<"P" | "F" | "U" | "—">;
+  note: string;
+  critical: string[];
+}
+
 export interface ReviewVariant {
   id: string;
   label: string;
@@ -43,6 +49,7 @@ export interface ReviewCase {
   source?: string;
   findings?: AuditFinding[];
   phaseAudit?: PhaseAudit;
+  rubricScores?: Partial<Record<ReviewMode, RubricScore>>;
   relatedCases?: string[];
   workedSequence?: boolean;
   reviewRevision?: string;
