@@ -1,0 +1,266 @@
+"""Build the IM3 Module 1 report from a clean seed capture and the item audit."""
+
+import argparse
+import json
+import re
+import subprocess
+from pathlib import Path
+
+APP = Path(__file__).resolve().parents[1]
+GRAPH = APP / "curriculum/skill-graph/module-1"
+MODES = {
+    "worked_example": "worked",
+    "guided_practice": "guided",
+    "independent_practice": "independent",
+}
+LESSONS = (
+    "Graphing Quadratic Functions",
+    "Solving Quadratic Equations by Graphing",
+    "Complex Numbers",
+    "Solving Quadratic Equations by Factoring",
+    "Completing the Square",
+    "Using the Quadratic Formula and the Discriminant",
+    "Quadratic Inequalities",
+    "Systems of Quadratic Equations",
+)
+
+
+def read(path):
+    return json.loads(Path(path).read_text())
+
+
+def empty_modes():
+    return {mode: [] for mode in MODES.values()}
+
+
+def evidence_label(evidence):
+    references = []
+    for source in evidence:
+        path = source.get("file", "")
+        locator = source.get("locator", "")
+        if locator.startswith("Textbook"):
+            label = f"Reveal IM3, {locator.removeprefix('Textbook ')}"
+        elif path.endswith(".docx") and "Int3_" in path:
+            label = f"{Path(path).name}, {locator}"
+        else:
+            continue
+        if label not in references:
+            references.append(label)
+    return " · ".join(references[:4])
+
+
+def finding(record):
+    return {
+        "text": record.get("notes") or record["rationale"],
+        "source": evidence_label(record.get("evidence", [])),
+    }
+
+
+def matches(items, number):
+    for group in items.split(","):
+        ends = group.strip().split("–")
+        if all(part.isdigit() for part in ends) and int(ends[0]) <= number <= int(ends[-1]):
+            return True
+    return False
+
+
+def add_variant(example, mode, variant):
+    variants = example["modes"][mode]
+    if not any(
+        all(other.get(field) == variant.get(field) for field in ("componentKey", "props", "markdown"))
+        for other in variants
+    ):
+        variants.append(variant)
+
+
+def seed_variant(activity, label, variant_id, notes):
+    variant = {
+        "id": variant_id,
+        "label": label,
+        "componentKey": activity["componentKey"],
+        "props": activity["props"],
+    }
+    if notes:
+        variant["finding"] = finding(notes)
+    return variant
+
+
+def build(seeds, item_review, component_review, ids):
+    nodes = {node["id"]: node for node in read(GRAPH / "nodes.json")["nodes"]}
+    blueprints = {item["nodeId"]: item for item in read(GRAPH / "blueprints.json")["blueprints"]}
+    projected = read(GRAPH / "projection/practice-v1-activity-map.json")["activities"]
+    scheduled = json.loads(subprocess.check_output(
+        ["node_modules/.bin/tsx", str(APP / "review/quadratic-formula-variants.ts")],
+        cwd=APP.parents[1],
+        text=True,
+    ))
+    review_by_lesson = {lesson["lesson"]: lesson for lesson in item_review["lessons"]}
+    cases = []
+    component_notes = {row["activityId"]: row for row in component_review["rows"]}
+    for lesson_number, lesson_title in enumerate(LESSONS, start=1):
+        lesson_key = f"1-{lesson_number}"
+        lesson = seeds[lesson_key]
+        audit = review_by_lesson[lesson_key]
+        seed_notes = {row["activityId"]: row for row in audit["activities"]}
+        graph_cases = {}
+        for skill, node in nodes.items():
+            if node["kind"] != "skill" or str(node["metadata"]["lesson"]) != str(lesson_number):
+                continue
+            blueprint = blueprints.get(skill, {})
+            skill_id = ids.get(skill, {}).get("newId") or skill
+            related_sources = [
+                f"Example {nodes[source]['metadata']['exampleNumber']}"
+                for source in blueprint.get("sourceNodeIds", []) if source in nodes
+            ]
+            standards = ", ".join(
+                standard.removeprefix("math.standard.ccss.").upper()
+                for standard in blueprint.get("alignmentNodeIds", [])
+            )
+            relevant = [item for item in audit["practice"] if skill_id in item["skills"]]
+            graph_cases[skill] = {
+                "id": skill,
+                "lesson": lesson_number,
+                "title": nodes[skill]["title"],
+                "skillId": skill_id,
+                "modes": empty_modes(),
+                "source": f"Graph skill · {lesson_title}",
+                "findings": [
+                    {
+                        "text": item["notes"],
+                        "source": f"Int3_01{lesson_number:02}_practice.docx, exercises {item['items']}",
+                    }
+                    for item in relevant
+                ],
+            }
+            if standards or related_sources:
+                graph_cases[skill]["findings"].append({
+                    "text": " · ".join(filter(None, (
+                        f"Textbook source: {', '.join(dict.fromkeys(related_sources))}" if related_sources else "",
+                        f"Common Core: {standards}" if standards else "",
+                    ))),
+                })
+            if not relevant:
+                graph_cases[skill]["findings"].extend(
+                    finding(item) for item in audit["worked"] if skill_id in item["skills"]
+                )
+
+        unplaced = lesson["unplacedActivities"]
+        worked_cases = []
+        for phase in lesson["phases"]:
+            if phase["phaseType"] != "worked_example":
+                continue
+            number = int(phase["title"].split()[-1])
+            notes = [item for item in audit["worked"] if matches(item["items"], number)]
+            markdown = "\n\n".join(
+                section["content"]["markdown"]
+                for section in phase["sections"] if section["content"].get("markdown")
+            )
+            title = re.sub(r"^#+\s*Example \d+\s*:?\s*", "", markdown.splitlines()[0])
+            title = re.sub(r"\$([^$]+)\$", r"\1", title)
+            example = {
+                "id": f"lesson-{lesson_number}-example-{number}",
+                "lesson": lesson_number,
+                "title": f"Worked {number} · {title}",
+                "source": "Lesson Worked example",
+                "modes": empty_modes(),
+                "findings": [finding(note) for note in notes],
+                "relatedCases": [
+                    skill for skill, case in graph_cases.items()
+                    if any(case["skillId"] in note["skills"] for note in notes)
+                ],
+            }
+            if not notes:
+                example["findings"].append({
+                    "text": "The audit did not identify a one-to-one textbook source for this app example.",
+                    "source": f"Reveal IM3 and Int3_01{lesson_number:02}_practice.docx, Lesson {lesson_key}",
+                })
+            if markdown:
+                example["modes"]["worked"].append({"id": "lesson-text", "label": "Lesson explanation", "markdown": markdown})
+            for index, section in enumerate(phase["sections"]):
+                activity = section.get("activity")
+                if activity:
+                    variant_id = activity.get("stableActivityId") or f"activity-{index + 1}"
+                    notes = seed_notes.get(variant_id)
+                    variant = seed_variant(activity, f"Lesson activity · {activity['componentKey']}", variant_id, notes)
+                    add_variant(example, "worked", variant)
+                    skill = activity.get("masteryNodeId")
+                    if skill in graph_cases:
+                        add_variant(graph_cases[skill], "worked", variant)
+            unused_worked = [
+                activity for activity in unplaced
+                if not activity.get("stableActivityId")
+                and activity.get("description") == f"Activity for {phase['title']}"
+            ]
+            for index, activity in enumerate(unused_worked):
+                add_variant(example, "worked", seed_variant(
+                    activity, "Unplaced lesson activity", f"unplaced-{index + 1}", None,
+                ))
+            worked_cases.append(example)
+            for skill in example["relatedCases"]:
+                graph_cases[skill].setdefault("relatedCases", []).append(example["id"])
+
+        for activity in unplaced:
+            skill = activity.get("masteryNodeId")
+            activity_id = activity.get("stableActivityId")
+            if not activity_id or skill not in graph_cases:
+                continue
+            kind = activity_id.removeprefix(f"{skill}.").split(":")[0]
+            if kind in MODES:
+                label = "Seeded activity" if ":" not in activity_id else "Seeded alternate"
+                variant = seed_variant(activity, label, activity_id, seed_notes.get(activity_id))
+                add_variant(graph_cases[skill], MODES[kind], variant)
+                if activity["componentKey"] == "quadratic-formula":
+                    schedule = scheduled[kind]
+                    if schedule[0]["props"] == activity["props"]:
+                        variant["previewSeed"] = schedule[0]["previewSeed"]
+                    for alternate in schedule:
+                        if alternate["props"] != activity["props"]:
+                            alternate["finding"] = finding(seed_notes[activity_id])
+                            graph_cases[skill]["modes"][MODES[kind]].append(alternate)
+
+        for projection in projected:
+            skill = projection["nodeId"]
+            if skill not in graph_cases:
+                continue
+            activity_id = projection["stableActivityId"]
+            variant = {
+                "id": f"projection:{activity_id}",
+                "label": "Graph draft",
+                "componentKey": projection["rendererKey"],
+                "props": projection["props"],
+            }
+            if activity_id in component_notes:
+                variant["finding"] = finding(component_notes[activity_id])
+            add_variant(graph_cases[skill], MODES[projection["mode"]], variant)
+
+        for example in graph_cases.values():
+            if not any(example["modes"].values()):
+                example["findings"].insert(0, {
+                    "text": "Add a practice activity with an exact graph skill binding. The existing lesson source supports the review of the skill.",
+                })
+        primary = f"math.im3.skill.1.{lesson_number}.graph-quadratic-functions"
+        if primary in graph_cases:
+            cases.append(graph_cases.pop(primary))
+        cases.extend(worked_cases)
+        cases.extend(graph_cases.values())
+
+    return {
+        "module": 1,
+        "title": "Quadratic Functions",
+        "revision": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=APP, text=True).strip(),
+        "lessons": [{"number": number, "title": title} for number, title in enumerate(LESSONS, start=1)],
+        "cases": cases,
+    }
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--seeds", required=True)
+    parser.add_argument("--items", required=True)
+    parser.add_argument("--components", required=True)
+    parser.add_argument("--ids", required=True)
+    parser.add_argument("--output", required=True, type=Path)
+    args = parser.parse_args()
+    catalog = build(read(args.seeds), read(args.items), read(args.components), read(args.ids)["entries"])
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n")
