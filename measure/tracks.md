@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   Integrated Math 3 Module 1 approval report: Local review is ready. The report includes all 52 lesson Worked examples, all 30 graph skills, and source-based audit findings. Reviewer decisions are open.
    Integrated Math 3 item alignment: Reviewed 52 lessons, 286 Worked example IDs, 662 Word response groups, and 386 seeded activity sections. Corrected selected modes, generator scope, and mathematical errors. The chart construction responses and remaining exact-skill repairs are open.
    Correct the unified high school graph and the separate Business Math graph. Deliver source-based Worked, Guided, and Independent practice. Implementation is authorized.
    High school practice audit: The review covers 826 saved, seeded, or source records, including 570 placeholders. The report gives reuse, repair, and authoring decisions for `apps/math`. Learner delivery repairs and signed-in verification remain open. Business Math stays separate and reuses shared packages where they fit.
