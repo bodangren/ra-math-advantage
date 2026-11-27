@@ -193,6 +193,41 @@ const discriminantAnalyzerPropsValidator = v.object({
   coefficients: v.optional(v.object({ a: v.number(), b: v.number(), c: v.number() })),
 });
 
+const lesson11PracticePropsValidator = v.object({
+  prompt: v.optional(v.string()),
+  fields: v.optional(
+    v.array(
+      v.object({
+        id: v.string(),
+        label: v.string(),
+        hint: v.optional(v.string()),
+      }),
+    ),
+  ),
+  graph: v.optional(
+    v.object({
+      domain: v.array(v.number()),
+      range: v.array(v.number()),
+      functions: v.optional(
+        v.array(v.object({ expression: v.string(), color: v.optional(v.string()) })),
+      ),
+      points: v.optional(
+        v.array(
+          v.object({
+            x: v.number(),
+            y: v.number(),
+            label: v.optional(v.boolean()),
+          }),
+        ),
+      ),
+      instruction: v.optional(v.string()),
+    }),
+  ),
+  plot: v.optional(v.boolean()),
+  quadraticTable: v.optional(v.object({ a: v.number(), b: v.number(), c: v.number() })),
+  verification: v.optional(v.string()),
+});
+
 const activityPropsValidator = v.union(
   graphingExplorerPropsValidator,
   stepByStepSolverPropsValidator,
@@ -200,6 +235,7 @@ const activityPropsValidator = v.union(
   fillInTheBlankPropsValidator,
   rateOfChangeCalculatorPropsValidator,
   discriminantAnalyzerPropsValidator,
+  lesson11PracticePropsValidator,
 );
 
 const phaseSectionContentValidator = v.union(

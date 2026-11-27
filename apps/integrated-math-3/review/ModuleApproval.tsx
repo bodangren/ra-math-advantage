@@ -24,6 +24,7 @@ const auditLabels = {
   partial: "Partially meets the objective",
   fails: "Fails the objective",
   missing: "Missing",
+  revised: "Revised for review",
 } as const;
 
 class PreviewBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
@@ -107,10 +108,16 @@ function formulaAttemptProps(mode: ReviewMode, equation: unknown, seed?: number)
 interface ModuleApprovalProps {
   catalog: ApprovalCatalog;
   initialDecisions: Decisions;
+  previousDecisions?: Decisions;
   saveDecision: SaveDecision;
 }
 
-export function ModuleApproval({ catalog, initialDecisions, saveDecision }: ModuleApprovalProps) {
+export function ModuleApproval({
+  catalog,
+  initialDecisions,
+  previousDecisions,
+  saveDecision,
+}: ModuleApprovalProps) {
   const [caseIndex, setCaseIndex] = useState(0);
   const [mode, setMode] = useState<ReviewMode>("worked");
   const [variantIndex, setVariantIndex] = useState(0);
@@ -142,6 +149,7 @@ export function ModuleApproval({ catalog, initialDecisions, saveDecision }: Modu
     ...previews.flatMap((preview) => (preview.finding ? [preview.finding] : [])),
   ];
   const currentKey = decisionKey(example.id, mode);
+  const previousDecision = previousDecisions?.[currentKey];
   const current = drafts[currentKey] ?? decisions[currentKey];
   const selected = current?.status ?? "";
   const feedback = current?.feedback ?? "";
@@ -414,6 +422,12 @@ export function ModuleApproval({ catalog, initialDecisions, saveDecision }: Modu
             </div>
 
             <aside className="approval-decision">
+              {previousDecision && (
+                <details className="approval-source">
+                  <summary>Earlier review · {decisionLabels[previousDecision.status]}</summary>
+                  {previousDecision.feedback && <p>{previousDecision.feedback}</p>}
+                </details>
+              )}
               <form
                 aria-label={`${modeLabels[mode]} decision`}
                 onSubmit={(event) => {

@@ -4,11 +4,12 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { Id } from "@/convex/_generated/dataModel";
-import { createServerOwnedSubmissionHandler } from "@/convex/activities";
+import { createServerOwnedSubmissionHandler, submitActivity } from "@/convex/activities";
 import { seedLesson1 } from "@/convex/seed/seed_lesson_1_1";
 import { getLessonProgress, completePhase } from "@/convex/student";
 import { LessonRenderer } from "@/components/lesson/LessonRenderer";
 import { submitIm3PublishedEvidenceHandler } from "@/convex/learningEvidence";
+import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
 import {
   IM3_MASTERY_ADVANTAGE_ACTIVITY_ID,
   IM3_PILOT_NODE,
@@ -111,10 +112,15 @@ function memoryContext() {
   return { ctx: { db, scheduler: { runAfter: async () => undefined } }, rows, table };
 }
 
-async function seededFixture() {
+async function seededFixture(useRevision: 1 | 2 = 1) {
   const store = memoryContext();
   const seed = seedLesson1 as unknown as { _handler(ctx: unknown): Promise<unknown> };
   await seed._handler(store.ctx);
+  const phaseCount = store.table("phase_versions").length;
+  await seed._handler(store.ctx);
+  expect(store.table("phase_versions")).toHaveLength(phaseCount);
+  const practiceRevision = store.table("lesson_versions").find((version) => version.version === 2);
+  if (practiceRevision && useRevision === 1) practiceRevision.status = "archived";
   const studentId = "profiles:student";
   store
     .table("profiles")
@@ -153,6 +159,71 @@ describe("selected Worked lesson consumer", () => {
     graphNode.reviewStatus = "approved";
     graphBlueprint.reviewStatus = "approved";
     createServerOwnedActivitySubmission.mockReset();
+  });
+
+  it("allows the revised Worked phase to finish and requires a graded response for revised practice", async () => {
+    const { ctx, table, studentId } = await seededFixture(2);
+    await expect(completionHandler(ctx, completionArgs(studentId))).resolves.toMatchObject({
+      success: true,
+    });
+    const cases = [
+      {
+        mode: "guided",
+        phaseNumber: 5,
+        axis: 2,
+        vertex: "(2,-3)",
+        range: "y>=-3",
+        table: [1, -2, -3, -2, 1],
+      },
+      {
+        mode: "independent",
+        phaseNumber: 6,
+        axis: 3,
+        vertex: "(3,4)",
+        range: "y<=4",
+        table: [0, 3, 4, 3, 0],
+      },
+    ] as const;
+    const submit = (
+      submitActivity as unknown as {
+        _handler(ctx: unknown, args: unknown): Promise<{ score: number; maxScore: number }>;
+      }
+    )._handler;
+    for (const task of cases) {
+      const args = {
+        ...completionArgs(studentId),
+        phaseNumber: task.phaseNumber,
+        idempotencyKey: `complete-phase-${task.phaseNumber}`,
+      };
+      await expect(completionHandler(ctx, args)).rejects.toThrow("Submit your practice responses");
+      const activity = table("activities").find(
+        (row) => row.stableActivityId === `math.im3.lesson.1.1.example-1.${task.mode}`,
+      );
+      const activityId = activity?._id;
+      const inputs = task.table.map((_, index) => task.axis - 2 + index);
+      const grade = await submit(ctx, {
+        userId: studentId,
+        activityId,
+        idempotencyKey: `attempt-${task.mode}`,
+        submissionData: buildPracticeSubmissionEnvelope({
+          activityId,
+          mode: `${task.mode}_practice`,
+          answers: {
+            axis: `x=${task.axis}`,
+            vertex: task.vertex,
+            domain: "all real numbers",
+            range: task.range,
+            offsets: [1, 2],
+            inputs,
+            table: task.table,
+            plot: inputs.map((x, index) => ({ x, y: task.table[index] })),
+          },
+        }),
+      });
+      expect(grade.maxScore).toBeGreaterThan(5);
+      expect(grade.score).toBe(grade.maxScore);
+      await expect(completionHandler(ctx, args)).resolves.toMatchObject({ success: true });
+    }
   });
 
   it("passes the seeded query projection to the real LessonRenderer acknowledgement client", async () => {

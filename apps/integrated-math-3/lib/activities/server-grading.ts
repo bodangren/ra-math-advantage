@@ -1,4 +1,10 @@
 import { normalizeSeedProps } from "./seed-props";
+import { lesson11Examples } from "../../curriculum/lesson-1-1-revised";
+import {
+  gradeLesson11Practice,
+  lesson11ActivityId,
+  LESSON11_COMPONENT,
+} from "./lesson-1-1-practice";
 import { gradeQuadraticFormulaResponse } from "./quadratic-formula-grader";
 import { getPropsSchema, normalizeSolverAnswer } from "@math-platform/activity-components/schemas";
 import { generateQuadraticFormula } from "@math-platform/math-content";
@@ -520,6 +526,36 @@ export function gradeServerOwnedSubmission(
   activity: ServerOwnedActivity,
   envelope: PracticeSubmissionEnvelope,
 ): ServerGradedSubmission {
+  if (activity.componentKey === LESSON11_COMPONENT) {
+    const mode = envelope.mode === "guided_practice" ? "guided" : "independent";
+    const example = lesson11Examples.find(
+      ({ number }) => lesson11ActivityId(number, mode) === activity.stableActivityId,
+    );
+    if (
+      !example ||
+      !["guided_practice", "independent_practice"].includes(envelope.mode) ||
+      envelope.activityId !== activity.id ||
+      envelope.status !== "submitted"
+    ) {
+      throw new Error("Invalid Lesson 1.1 practice submission");
+    }
+    const parts = gradeLesson11Practice(example[mode], envelope.answers, mode === "independent");
+    return {
+      submissionData: {
+        contractVersion: envelope.contractVersion,
+        activityId: toConvexActivityId(activity.id),
+        mode: envelope.mode,
+        status: "graded",
+        attemptNumber: envelope.attemptNumber,
+        submittedAt: envelope.submittedAt,
+        answers: Object.fromEntries(parts.map(({ partId, rawAnswer }) => [partId, rawAnswer])),
+        parts,
+        ...(envelope.timing ? { timing: envelope.timing } : {}),
+      },
+      score: parts.reduce((total, part) => total + part.score, 0),
+      maxScore: parts.length,
+    };
+  }
   activity = { ...activity, props: normalizeSeedProps(activity.componentKey, activity.props) };
   if (activity.masteryNodeId === IM3_QF_NODE && activity.componentKey === "quadratic-formula") {
     const problem = regenerateQuadraticFormula(activity);

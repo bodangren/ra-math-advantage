@@ -4,6 +4,19 @@ import { describe, expect, it } from "vitest";
 import { GraphingCanvas } from "../components/graphing/GraphingCanvas";
 
 describe("GraphingCanvas function path", () => {
+  it("keeps tick labels inside the chart for a time-series domain away from zero", () => {
+    const { container } = render(
+      <GraphingCanvas domain={[2013, 2023]} range={[60, 100]} width={330} height={400} readonly />,
+    );
+    expect(container.querySelectorAll(".tick-label")).not.toHaveLength(0);
+    for (const label of container.querySelectorAll(".tick-label")) {
+      expect(Number(label.getAttribute("x"))).toBeGreaterThan(0);
+      expect(Number(label.getAttribute("x"))).toBeLessThan(330);
+      expect(Number(label.getAttribute("y"))).toBeGreaterThan(0);
+      expect(Number(label.getAttribute("y"))).toBeLessThan(400);
+    }
+  });
+
   it("places the literal quadratic curve vertex at the plotted vertex pixel", () => {
     const { container } = render(
       <GraphingCanvas

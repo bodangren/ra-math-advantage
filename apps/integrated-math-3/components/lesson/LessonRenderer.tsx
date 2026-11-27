@@ -106,7 +106,12 @@ export function LessonRenderer({
           content: { componentKey: string; activityId: string };
           id: string;
           sequenceOrder: number;
-        } => s.sectionType === "activity",
+        } =>
+          s.sectionType === "activity" &&
+          !(
+            activePhase.phaseType === "worked_example" &&
+            s.content.componentKey === "lesson-1-1-practice"
+          ),
       )
       .map((s) => s.content.activityId);
   }, [activePhase]);

@@ -1,0 +1,116 @@
+import { describe, expect, it } from "vitest";
+import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
+import { lesson11Examples } from "../../curriculum/lesson-1-1-revised";
+import { gradeServerOwnedSubmission } from "../../lib/activities/server-grading";
+import {
+  gradeLesson11Practice,
+  lesson11ActivityId,
+  lesson11TableInputs,
+  publicLesson11Practice,
+  type Lesson11Practice,
+} from "../../lib/activities/lesson-1-1-practice";
+
+const practice: Lesson11Practice = {
+  prompt: "Graph the quadratic.",
+  fields: [
+    { id: "axis", label: "Axis", answer: 2 },
+    { id: "range", label: "Range", answer: ["y >= -3", "[-3, infinity)"] },
+  ],
+  quadraticTable: { a: 1, b: -4, c: 1 },
+  graph: { domain: [-6, 6], range: [-5, 10] },
+};
+
+describe("Lesson 1-1 practice", () => {
+  it("keeps grading keys out of the learner activity", () => {
+    expect(publicLesson11Practice(practice)).toEqual({
+      prompt: practice.prompt,
+      fields: [
+        { id: "axis", label: "Axis" },
+        { id: "range", label: "Range" },
+      ],
+      quadraticTable: practice.quadraticTable,
+      graph: practice.graph,
+      plot: true,
+    });
+  });
+
+  it("accepts different symmetric inputs and checks the computed table and actual plotted points", () => {
+    const findPoints = (offsets: string[]) =>
+      lesson11TableInputs("x=2", offsets).map((x) => ({ x, y: x * x - 4 * x + 1 }));
+    for (const offsets of [
+      ["1", "2"],
+      ["3", "2"],
+    ]) {
+      const points = findPoints(offsets);
+      const raw = {
+        axis: "x = 2",
+        range: "y ≥ −3",
+        offsets,
+        table: points.map((point) => String(point.y)),
+        plot: [...points].reverse(),
+      };
+      expect(gradeLesson11Practice(practice, raw).every((part) => part.isCorrect)).toBe(true);
+      const badPlot = gradeLesson11Practice(practice, { ...raw, plot: points.slice(1) });
+      expect(badPlot.find((part) => part.partId === "plot")?.isCorrect).toBe(false);
+      const badTable = gradeLesson11Practice(practice, {
+        ...raw,
+        table: ["4", ...raw.table.slice(1)],
+      });
+      expect(badTable.find((part) => part.partId === "table")?.isCorrect).toBe(false);
+    }
+    expect(lesson11TableInputs("2", ["2", "2"])).toEqual([]);
+  });
+});
+
+for (const example of lesson11Examples) {
+  for (const mode of ["guided", "independent"] as const) {
+    it(`grades every part for example ${example.number} in ${mode}`, () => {
+      const activityId = "test-lesson-11-activity";
+      const problem = example[mode];
+      const publicProps = publicLesson11Practice(problem) as Record<string, unknown>;
+      expect(JSON.stringify(publicProps)).not.toMatch(/"answer"|"expectedPoints"/);
+      const answers = Object.fromEntries(
+        problem.fields.map(({ id, answer }) => [
+          id,
+          Array.isArray(answer) ? answer[0] : typeof answer === "object" ? answer.value : answer,
+        ]),
+      );
+      if (problem.quadraticTable) {
+        const { a, b, c } = problem.quadraticTable;
+        const offsets = [1, 3];
+        const inputs = lesson11TableInputs(answers.axis, offsets);
+        const points = inputs.map((x) => ({ x, y: a * x ** 2 + b * x + c }));
+        Object.assign(answers, { offsets, inputs, table: points.map(({ y }) => y), plot: points });
+      } else if (problem.graph?.expectedPoints) {
+        Object.assign(answers, { plot: problem.graph.expectedPoints });
+      }
+      if (example.number === 3 && mode === "guided") {
+        answers.model = "15000 + 400x − 40x²";
+      }
+      const activity = {
+        id: activityId,
+        componentKey: "lesson-1-1-practice",
+        stableActivityId: lesson11ActivityId(example.number, mode),
+        props: publicProps,
+      };
+      const envelope = buildPracticeSubmissionEnvelope({
+        activityId,
+        mode: mode === "guided" ? "guided_practice" : "independent_practice",
+        answers,
+      });
+      const grade = gradeServerOwnedSubmission(activity, envelope);
+      expect(grade.score).toBe(grade.maxScore);
+      expect(grade.maxScore).toBeGreaterThan(2);
+      expect(grade.submissionData.status).toBe("graded");
+      const wrong = {
+        ...envelope,
+        answers: {},
+        parts: envelope.parts.map((part) => ({ ...part, score: 1 })),
+      };
+      expect(gradeServerOwnedSubmission(activity, wrong).score).toBe(0);
+      expect(() =>
+        gradeServerOwnedSubmission(activity, { ...envelope, mode: "worked_example" }),
+      ).toThrow();
+    });
+  }
+}

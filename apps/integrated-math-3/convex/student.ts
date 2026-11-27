@@ -1,4 +1,5 @@
 import { normalizeSeedProps } from "../lib/activities/seed-props";
+import { LESSON11_COMPONENT } from "../lib/activities/lesson-1-1-practice";
 import { internalMutation, internalQuery, type QueryCtx } from "./_generated/server";
 import { v, ConvexError, convexToJson } from "convex/values";
 import { Id } from "./_generated/dataModel";
@@ -255,6 +256,7 @@ export const getLessonProgress = internalQuery({
             section.sequenceOrder === LESSON_1_6_QUIZ_SEQUENCE;
           const isSelectedSourceSection =
             lesson.slug === IM3_SELECTED_LESSON_SLUG &&
+            phase.metadata?.lesson11Example === undefined &&
             phase.phaseNumber === IM3_SELECTED_PHASE_NUMBER &&
             section.sectionType === "activity" &&
             section.sequenceOrder === IM3_SELECTED_SECTION_SEQUENCE;
@@ -437,7 +439,9 @@ export const completePhase = internalMutation({
     }
 
     const isSelectedWorkedPhase =
-      lesson.slug === IM3_SELECTED_LESSON_SLUG && phase.phaseNumber === IM3_SELECTED_PHASE_NUMBER;
+      lesson.slug === IM3_SELECTED_LESSON_SLUG &&
+      phase.metadata?.lesson11Example === undefined &&
+      phase.phaseNumber === IM3_SELECTED_PHASE_NUMBER;
     if (isSelectedWorkedPhase) {
       const sections = await ctx.db
         .query("phase_sections")
@@ -471,6 +475,41 @@ export const completePhase = internalMutation({
       });
       if (!acknowledgement?.acknowledged) {
         throw new ConvexError("Selected Worked acknowledgement is required");
+      }
+    }
+
+    if (
+      lesson.slug === IM3_SELECTED_LESSON_SLUG &&
+      typeof phase.metadata?.lesson11Example === "number" &&
+      (phase.phaseType === "guided_practice" || phase.phaseType === "independent_practice")
+    ) {
+      const section = await ctx.db
+        .query("phase_sections")
+        .withIndex("by_phase_version_and_sequence", (q) =>
+          q.eq("phaseVersionId", phase._id).eq("sequenceOrder", 1),
+        )
+        .unique();
+      const activityId =
+        section?.sectionType === "activity" &&
+        "componentKey" in section.content &&
+        section.content.componentKey === LESSON11_COMPONENT
+          ? ctx.db.normalizeId("activities", section.content.activityId)
+          : undefined;
+      const submission =
+        activityId &&
+        (await ctx.db
+          .query("activity_submissions")
+          .withIndex("by_user_activity_attempt_ordinal", (q) =>
+            q.eq("userId", args.userId).eq("activityId", activityId),
+          )
+          .order("desc")
+          .first());
+      if (
+        !submission ||
+        submission.submissionData.status !== "graded" ||
+        submission.submissionData.mode !== phase.phaseType
+      ) {
+        throw new ConvexError("Submit your practice responses before continuing.");
       }
     }
 

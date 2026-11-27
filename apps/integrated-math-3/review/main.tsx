@@ -6,24 +6,47 @@ import "./review.css";
 
 const root = createRoot(document.getElementById("root")!);
 
-const save: SaveDecision = async (exampleId, mode, status, feedback) => {
+async function save(
+  exampleId: Parameters<SaveDecision>[0],
+  mode: Parameters<SaveDecision>[1],
+  status: Parameters<SaveDecision>[2],
+  feedback: string,
+  revision: string,
+) {
   const response = await fetch("/review/decisions", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ exampleId, mode, status, feedback }),
+    body: JSON.stringify({ exampleId, mode, status, feedback, revision }),
   });
   if (!response.ok) throw new Error("Save failed");
-};
+}
 
 async function start() {
-  const [catalog, ledger] = await Promise.all([
+  const [catalog, ledger, previous] = await Promise.all([
     fetch("/review/catalog"),
     fetch("/review/decisions"),
+    fetch("/review/previous-decisions"),
   ]);
-  if (!catalog.ok || !ledger.ok) throw new Error("Report unavailable");
+  if (!catalog.ok || !ledger.ok || !previous.ok) throw new Error("Report unavailable");
   const data: ApprovalCatalog = await catalog.json();
   const existing: Decisions = await ledger.json();
-  root.render(<ModuleApproval catalog={data} initialDecisions={existing} saveDecision={save} />);
+  const earlier: Decisions = await previous.json();
+  const saveDecision: SaveDecision = (exampleId, mode, status, feedback) =>
+    save(
+      exampleId,
+      mode,
+      status,
+      feedback,
+      data.cases.find((example) => example.id === exampleId)?.reviewRevision ?? data.revision,
+    );
+  root.render(
+    <ModuleApproval
+      catalog={data}
+      initialDecisions={existing}
+      previousDecisions={earlier}
+      saveDecision={saveDecision}
+    />,
+  );
 }
 
 start().catch(() => {

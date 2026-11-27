@@ -47,6 +47,11 @@ const DiscriminantAnalyzerActivity = lazy(() =>
     default: m.DiscriminantAnalyzerActivity,
   })),
 );
+const Lesson11PracticeActivity = lazy(() =>
+  import("@/components/activities/lesson-1-1/Lesson11PracticeActivity").then((m) => ({
+    default: m.Lesson11PracticeActivity,
+  })),
+);
 
 // Register all activity types
 registerActivity("fill-in-the-blank", FillInTheBlankActivity);
@@ -56,3 +61,4 @@ registerActivity("comprehension-quiz", ComprehensionQuizActivity);
 registerActivity("rate-of-change-calculator", RateOfChangeCalculatorActivity);
 registerActivity("discriminant-analyzer", DiscriminantAnalyzerActivity);
 registerActivity("quadratic-formula", QuadraticFormulaActivity);
+registerActivity("lesson-1-1-practice", Lesson11PracticeActivity);

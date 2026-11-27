@@ -1,0 +1,223 @@
+export const LESSON11_COMPONENT = "lesson-1-1-practice";
+
+type Lesson11Mode = "worked" | "guided" | "independent";
+type Point = { x: number; y: number };
+type Quadratic = { a: number; b: number; c: number };
+type ExpectedAnswer = number | string | string[] | { value: number; tolerance: number };
+type Lesson11Field = { id: string; label: string; hint?: string; answer: ExpectedAnswer };
+type Lesson11Graph = {
+  domain: [number, number];
+  range: [number, number];
+  functions?: { expression: string; color?: string }[];
+  points?: (Point & { label?: boolean })[];
+  instruction?: string;
+  expectedPoints?: Point[];
+};
+
+export type Lesson11Practice = {
+  prompt: string;
+  fields: Lesson11Field[];
+  graph?: Lesson11Graph;
+  quadraticTable?: Quadratic;
+  verification?: string;
+};
+
+export type Lesson11Example = {
+  number: number;
+  title: string;
+  worked: string;
+  workedGraph?: Lesson11Graph;
+  guided: Lesson11Practice;
+  independent: Lesson11Practice;
+};
+
+export type Lesson11PublicProps = {
+  prompt?: string;
+  fields?: Omit<Lesson11Field, "answer">[];
+  graph?: Omit<Lesson11Graph, "expectedPoints">;
+  quadraticTable?: Quadratic;
+  plot?: boolean;
+  verification?: string;
+};
+
+export function lesson11ActivityId(exampleNumber: number, mode: Lesson11Mode) {
+  return `math.im3.lesson.1.1.example-${exampleNumber}.${mode}`;
+}
+
+export function publicLesson11Practice(practice: Lesson11Practice): Lesson11PublicProps {
+  const { prompt, fields, graph, quadraticTable, verification } = practice;
+  const publicGraph = graph && {
+    domain: graph.domain,
+    range: graph.range,
+    ...(graph.functions ? { functions: graph.functions } : {}),
+    ...(graph.points ? { points: graph.points } : {}),
+    ...(graph.instruction ? { instruction: graph.instruction } : {}),
+  };
+  return {
+    prompt,
+    fields: fields.map(({ id, label, hint }) => ({ id, label, ...(hint ? { hint } : {}) })),
+    ...(publicGraph ? { graph: publicGraph } : {}),
+    ...(quadraticTable ? { quadraticTable } : {}),
+    ...(verification ? { verification } : {}),
+    ...(quadraticTable || graph?.expectedPoints ? { plot: true } : {}),
+  };
+}
+
+function normalize(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/[−–]/g, "-")
+    .replace(/²/g, "^2")
+    .replace(/×/g, "*")
+    .replace(/≥/g, ">=")
+    .replace(/≤/g, "<=")
+    .replace(/∞/g, "infinity")
+    .replace(/ℝ/g, "allrealnumbers")
+    .replace(/\b(?:usd|dollars)\b|\$|\s+/g, "")
+    .replace(/[.;]+$/, "");
+}
+
+export function lesson11NumericInput(value: unknown): number {
+  if (typeof value === "number") return Number.isFinite(value) ? value : NaN;
+  if (typeof value !== "string" || value.length > 240) return NaN;
+  const text = normalize(value)
+    .replace(/^x=/, "")
+    .replace(/(?<=\d),(?=\d{3}(?:\D|$))/g, "");
+  const numeric = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/;
+  const [top, bottom, extra] = text.split("/");
+  if (
+    !numeric.test(top) ||
+    (bottom !== undefined && (!numeric.test(bottom) || !Number(bottom) || extra !== undefined))
+  )
+    return NaN;
+  const n = Number(top) / Number(bottom ?? 1);
+  return Number.isFinite(n) ? n : NaN;
+}
+
+export function lesson11TableInputs(axis: unknown, rawOffsets: unknown): number[] {
+  const center = lesson11NumericInput(axis);
+  if (!Number.isFinite(center) || !Array.isArray(rawOffsets) || rawOffsets.length !== 2) return [];
+  const [small, large] = rawOffsets.map(lesson11NumericInput).sort((a, b) => a - b);
+  if (![small, large].every((n) => Number.isInteger(n) && n >= 1 && n <= 3) || small === large)
+    return [];
+  return [center - large, center - small, center, center + small, center + large];
+}
+
+function polynomial(value: string): number[] | undefined {
+  const rhs = value.replace(/^[a-z]\(x\)=/, "").replace(/(?<=\d),(?=\d{3}(?:\D|$))/g, "");
+  if (
+    !rhs.includes("x") ||
+    !/^[+-]?(?:(?:\d+(?:\.\d+)?\*?)?x(?:\^2)?|\d+(?:\.\d+)?)(?:[+-](?:(?:\d+(?:\.\d+)?\*?)?x(?:\^2)?|\d+(?:\.\d+)?))*$/.test(
+      rhs,
+    )
+  )
+    return;
+  const coefficients = [0, 0, 0];
+  for (const term of rhs.match(/[+-]?[^+-]+/g) ?? []) {
+    const degree = term.endsWith("^2") ? 2 : term.endsWith("x") ? 1 : 0;
+    const scalar = term.split("x")[0].replace(/\*$/, "");
+    coefficients[degree] +=
+      scalar === "-" ? -1 : scalar === "+" || scalar === "" ? 1 : Number(scalar);
+  }
+  return coefficients;
+}
+
+function matches(raw: unknown, expected: ExpectedAnswer): boolean {
+  if (typeof expected === "number") return Math.abs(lesson11NumericInput(raw) - expected) <= 1e-8;
+  if (!Array.isArray(expected) && typeof expected === "object") {
+    return Math.abs(lesson11NumericInput(raw) - expected.value) <= expected.tolerance;
+  }
+  if (typeof raw !== "string" || raw.length > 240) return false;
+  const value = normalize(raw);
+  return [expected].flat().some((answer) => {
+    const key = normalize(answer);
+    if (
+      value === key ||
+      (key.startsWith("x=") && lesson11NumericInput(value) === lesson11NumericInput(key))
+    )
+      return true;
+    const expectedPolynomial = polynomial(key);
+    const studentPolynomial = expectedPolynomial && polynomial(value);
+    return (
+      !!studentPolynomial &&
+      expectedPolynomial.every(
+        (coefficient, index) => Math.abs(coefficient - studentPolynomial[index]) < 1e-8,
+      )
+    );
+  });
+}
+
+function samePoints(raw: unknown, expected: Point[]): boolean {
+  return (
+    Array.isArray(raw) &&
+    raw.length === expected.length &&
+    expected.every((point) =>
+      raw.some(
+        (value: unknown) =>
+          typeof value === "object" &&
+          value !== null &&
+          "x" in value &&
+          "y" in value &&
+          typeof value.x === "number" &&
+          typeof value.y === "number" &&
+          Math.abs(value.x - point.x) <= 1e-8 &&
+          Math.abs(value.y - point.y) <= 1e-8,
+      ),
+    )
+  );
+}
+
+export function gradeLesson11Practice(
+  practice: Lesson11Practice,
+  answers: Record<string, unknown>,
+  requireInputs = false,
+) {
+  const grade = (partId: string, isCorrect: boolean) => ({
+    partId,
+    rawAnswer: answers[partId] ?? "",
+    isCorrect,
+    score: isCorrect ? 1 : 0,
+    maxScore: 1,
+  });
+  const parts = practice.fields.map(({ id, answer }) => grade(id, matches(answers[id], answer)));
+  const quadratic = practice.quadraticTable;
+  let expectedPoints = practice.graph?.expectedPoints;
+  if (quadratic) {
+    const { a, b, c } = quadratic;
+    const axis = -b / (2 * a);
+    const input = lesson11TableInputs(axis, answers.offsets);
+    const correctAxis = Math.abs(lesson11NumericInput(answers.axis) - axis) <= 1e-8;
+    const table = Array.isArray(answers.table) ? answers.table : [];
+    expectedPoints = input.map((x) => ({ x, y: a * x ** 2 + b * x + c }));
+    const studentInputs = Array.isArray(answers.inputs) ? answers.inputs : [];
+    const validInputs =
+      !requireInputs ||
+      (studentInputs.length === 5 &&
+        input.length === 5 &&
+        input.every((x, index) => matches(studentInputs[index], x)));
+    if (requireInputs) parts.push(grade("inputs", correctAxis && validInputs));
+    parts.push(
+      grade("offsets", input.length === 5),
+      grade(
+        "table",
+        correctAxis &&
+          validInputs &&
+          table.length === 5 &&
+          expectedPoints.length === 5 &&
+          expectedPoints.every((point, index) => matches(table[index], point.y)),
+      ),
+    );
+    parts.push(
+      grade(
+        "plot",
+        correctAxis &&
+          validInputs &&
+          expectedPoints.length === 5 &&
+          samePoints(answers.plot, expectedPoints),
+      ),
+    );
+  } else if (expectedPoints) {
+    parts.push(grade("plot", samePoints(answers.plot, expectedPoints)));
+  }
+  return parts;
+}

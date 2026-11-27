@@ -310,21 +310,25 @@ export function GraphingCanvas({
 
     const xStep = (xMax - xMin) / 10;
     const yStep = (yMax - yMin) / 10;
+    const xAxis = Math.max(yMin, Math.min(0, yMax));
+    const yAxis = Math.max(xMin, Math.min(0, xMax));
 
     for (let x = xMin; x <= xMax; x += xStep) {
       if (Math.abs(x) < 0.01) continue;
 
-      const { canvasX, canvasY } = transformDataToCanvas(x, 0, domain, range, w, h);
+      const { canvasX, canvasY } = transformDataToCanvas(x, xAxis, domain, range, w, h);
+      const label = String(Number(x.toFixed(1)));
+      const padding = label.length * 4 + 3;
       labels.push(
         <text
           key={`tick-x-${x}`}
-          x={canvasX}
-          y={canvasY + 20}
+          x={Math.max(padding, Math.min(w - padding, canvasX))}
+          y={Math.max(12, Math.min(h - 3, canvasY + 20))}
           textAnchor="middle"
           className="tick-label"
           style={{ fontSize: "12px", fill: "#6b7280" }}
         >
-          {x.toFixed(1)}
+          {label}
         </text>,
       );
     }
@@ -332,17 +336,19 @@ export function GraphingCanvas({
     for (let y = yMin; y <= yMax; y += yStep) {
       if (Math.abs(y) < 0.01) continue;
 
-      const { canvasX, canvasY } = transformDataToCanvas(0, y, domain, range, w, h);
+      const { canvasX, canvasY } = transformDataToCanvas(yAxis, y, domain, range, w, h);
+      const label = String(Number(y.toFixed(1)));
+      const onRight = canvasX < label.length * 7 + 12;
       labels.push(
         <text
           key={`tick-y-${y}`}
-          x={canvasX - 10}
-          y={canvasY + 5}
-          textAnchor="end"
+          x={onRight ? canvasX + 8 : canvasX - 10}
+          y={Math.max(12, Math.min(h - 17, canvasY + 5))}
+          textAnchor={onRight ? "start" : "end"}
           className="tick-label"
           style={{ fontSize: "12px", fill: "#6b7280" }}
         >
-          {y.toFixed(1)}
+          {label}
         </text>,
       );
     }

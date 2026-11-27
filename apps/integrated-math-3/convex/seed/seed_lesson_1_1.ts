@@ -18,6 +18,7 @@ import {
   rateOfChangeCalculatorSchema,
 } from "@math-platform/math-content";
 import type { SeedActivityContent } from "./types";
+import { seedLesson11PracticeV2 } from "./seed_lesson_1_1_practice";
 import {
   IM3_GUIDED_PRACTICE_ACTIVITY_ID,
   IM3_GUIDED_VARIANT_KEY,
@@ -570,16 +571,16 @@ export async function upsertIm3SelectedPilotSeed(
         .withIndex("by_lesson", (query) => query.eq("lessonId", lesson._id))
         .collect()
     : [];
-  const publishedVersions = lessonVersions
-    .filter((version) => version.status === "published")
-    .sort((left, right) => right.version - left.version);
+  const legacyVersions = lessonVersions.filter(
+    (version) => version.status === "published" && version.version === 1,
+  );
   if (
     !lessonVersion ||
     lessonVersion.status !== "published" ||
     !lesson ||
     lesson.slug !== "module-1-lesson-1" ||
-    publishedVersions[0]?._id !== lessonVersionId ||
-    publishedVersions.filter((version) => version.version === lessonVersion.version).length !== 1
+    legacyVersions[0]?._id !== lessonVersionId ||
+    legacyVersions.length !== 1
   ) {
     throw new Error("Selected IM3 lesson version is invalid");
   }
@@ -4561,19 +4562,14 @@ export const seedLesson1 = internalMutation({
       .query("lesson_versions")
       .withIndex("by_lesson", (q) => q.eq("lessonId", lessonId))
       .collect();
-    const publishedLessonVersions = existingLessonVersions
-      .filter((version) => version.status === "published")
-      .sort((left, right) => right.version - left.version);
+    const publishedLessonVersions = existingLessonVersions.filter(
+      (version) => version.status === "published" && version.version === 1,
+    );
     if (existingLessonVersions.length > 0 && publishedLessonVersions.length === 0) {
       throw new Error("Lesson 1.1 has no published version");
     }
-    if (
-      publishedLessonVersions[0] &&
-      publishedLessonVersions.filter(
-        (version) => version.version === publishedLessonVersions[0].version,
-      ).length !== 1
-    )
-      throw new Error("Lesson 1.1 has duplicate latest published versions");
+    if (publishedLessonVersions.length > 1)
+      throw new Error("Lesson 1.1 has duplicate published version 1 records");
     const existingLessonVersion = publishedLessonVersions[0];
 
     const lessonVersionId: Id<"lesson_versions"> = existingLessonVersion
@@ -5061,6 +5057,8 @@ export const seedLesson1 = internalMutation({
       profitMaximumIndependentActivityId,
       now,
     );
+
+    await seedLesson11PracticeV2(ctx, lessonId, now);
 
     return {
       lessonId,

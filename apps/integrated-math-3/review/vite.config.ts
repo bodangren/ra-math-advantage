@@ -46,8 +46,15 @@ async function serve(req: IncomingMessage, res: ServerResponse) {
   }
 
   const path = join(report, "decisions.json");
-  if (req.url === "/review/decisions" && req.method === "GET") {
-    reply(res, 200, phaseDecisions(catalog, readDecisions(path)));
+  if (
+    (req.url === "/review/decisions" || req.url === "/review/previous-decisions") &&
+    req.method === "GET"
+  ) {
+    reply(
+      res,
+      200,
+      phaseDecisions(catalog, readDecisions(path), req.url === "/review/previous-decisions"),
+    );
     return;
   }
 
@@ -86,6 +93,10 @@ async function serve(req: IncomingMessage, res: ServerResponse) {
   const { exampleId, mode: requestedMode, status, feedback } = submitted;
   const example = catalog.cases.find((item) => item.id === exampleId);
   const mode = reviewModes.find((value) => value === requestedMode);
+  if (example?.reviewRevision && submitted.revision !== example.reviewRevision) {
+    reply(res, 409, { error: "Reload the report to review this revision." });
+    return;
+  }
   if (
     !example ||
     !mode ||
@@ -100,7 +111,7 @@ async function serve(req: IncomingMessage, res: ServerResponse) {
   }
 
   const decisions = readDecisions(path);
-  decisions[`${catalog.revision}:${decisionKey(example.id, mode)}`] = {
+  decisions[`${example.reviewRevision ?? catalog.revision}:${decisionKey(example.id, mode)}`] = {
     status,
     feedback: status === "rejected" ? feedback.trim() : "",
     savedAt: new Date().toISOString(),

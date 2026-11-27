@@ -14,7 +14,7 @@ export interface AuditFinding {
 }
 
 export interface PhaseFinding {
-  status: "meets" | "partial" | "fails" | "missing";
+  status: "meets" | "partial" | "fails" | "missing" | "revised";
   finding: string;
 }
 
@@ -45,6 +45,7 @@ export interface ReviewCase {
   phaseAudit?: PhaseAudit;
   relatedCases?: string[];
   workedSequence?: boolean;
+  reviewRevision?: string;
 }
 
 export interface ApprovalCatalog {
@@ -71,13 +72,19 @@ export function canApprove(variants: ReviewVariant[]): boolean {
   return variants.some((variant) => !variant.blockReason || Boolean(variant.markdown));
 }
 
-export function phaseDecisions(catalog: ApprovalCatalog, stored: Decisions): Decisions {
+export function phaseDecisions(
+  catalog: ApprovalCatalog,
+  stored: Decisions,
+  previous = false,
+): Decisions {
   const phases: Decisions = {};
   const records = Object.entries(stored);
   for (const example of catalog.cases) {
+    if (previous && !example.reviewRevision) continue;
     for (const mode of reviewModes) {
       const phaseKey = decisionKey(example.id, mode);
-      const storedKey = `${catalog.revision}:${phaseKey}`;
+      const revision = previous ? catalog.revision : (example.reviewRevision ?? catalog.revision);
+      const storedKey = `${revision}:${phaseKey}`;
       let decision = stored[storedKey];
       if (!decision) {
         // Older reports saved one decision per preview. Keep those records on disk.

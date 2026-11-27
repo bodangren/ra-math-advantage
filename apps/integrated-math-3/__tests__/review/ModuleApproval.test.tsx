@@ -95,6 +95,21 @@ it("restores feedback for its phase on any version", () => {
   );
 });
 
+it("keeps the earlier review available without applying it to the revised phase", () => {
+  const [first, second] = catalog.cases;
+  const currentCatalog = { ...catalog, cases: [{ ...first, reviewRevision: "new" }, second] };
+  const stored = {
+    "test:quadratic:worked": { status: "rejected", feedback: "Show all steps." },
+    "test:roots:worked": { status: "rejected", feedback: "Retain this review." },
+  } as const;
+  expect(phaseDecisions(currentCatalog, stored)).toEqual({
+    "roots:worked": stored["test:roots:worked"],
+  });
+  expect(phaseDecisions(currentCatalog, stored, true)).toEqual({
+    "quadratic:worked": stored["test:quadratic:worked"],
+  });
+});
+
 it("uses the latest legacy decision for each phase, then gives phase decisions priority", () => {
   const first = { status: "approved", feedback: "", savedAt: "2026-11-27T10:00:00.000Z" } as const;
   const latest = {
@@ -147,7 +162,7 @@ it("shows the complete attached Worked sequence and counts missing lesson practi
   );
   const preview = screen.getByRole("tabpanel");
   expect(preview.textContent).toMatch(
-    /Read the given function\..*teaching component mounted.*State the range\./s,
+    /Read the given function\.[\s\S]*teaching component mounted[\s\S]*State the range\./,
   );
   expect(screen.queryByLabelText("Version")).not.toBeInTheDocument();
   expect(screen.getByText("Guided 0/1 · Independent 0/1")).toBeInTheDocument();

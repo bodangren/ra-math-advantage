@@ -157,7 +157,8 @@ def build(seeds, item_review, component_review, ids, revision):
                 section["content"]["markdown"]
                 for section in phase["sections"] if section["content"].get("markdown")
             ), "")
-            title = re.sub(r"^#+\s*Example \d+\s*:?\s*", "", markdown.splitlines()[0] if markdown else "")
+            heading = re.sub(r"^#+\s*", "", markdown.splitlines()[0] if markdown else "")
+            title = re.sub(r"^Example \d+\s*:?\s*", "", heading)
             title = re.sub(r"\$([^$]+)\$", r"\1", title)
             example = {
                 "id": f"lesson-{lesson_number}-example-{number}",
@@ -195,9 +196,39 @@ def build(seeds, item_review, component_review, ids, revision):
                     skill = activity.get("masteryNodeId")
                     if skill in graph_cases:
                         add_variant(graph_cases[skill], "worked", variant)
+
             worked_cases.append(example)
             for skill in example["relatedCases"]:
                 graph_cases[skill].setdefault("relatedCases", []).append(example["id"])
+
+        # Keep authored practice with its lesson example. Graph drafts and
+        # unattached seed activities remain separate review evidence.
+        if lesson_key == "1-1":
+            examples_by_number = {number: case for number, case in enumerate(worked_cases, 1)}
+            for phase in lesson["phases"]:
+                if phase["phaseType"] not in {"guided_practice", "independent_practice"}:
+                    continue
+                mode = MODES[phase["phaseType"]]
+                example_number = int(phase["title"].split()[-1])
+                example = examples_by_number.get(example_number)
+                if not example:
+                    continue
+                for index, section in enumerate(phase["sections"]):
+                    activity = section.get("activity")
+                    if not activity:
+                        continue
+                    activity_id = activity.get("stableActivityId") or (
+                        f"lesson-{lesson_number}-phase-{phase['phaseNumber']}-section-{index + 1}"
+                    )
+                    variant = seed_variant(
+                        activity,
+                        phase["title"],
+                        activity_id,
+                        seed_notes.get(activity_id),
+                    )
+                    add_variant(example, mode, variant)
+                if example["modes"][mode]:
+                    example["reviewRevision"] = "lesson-1-1-v2"
 
         for activity in unplaced:
             skill = activity.get("masteryNodeId")
@@ -239,7 +270,7 @@ def build(seeds, item_review, component_review, ids, revision):
                     "text": "Add a practice activity with an exact graph skill binding. The existing lesson source supports the review of the skill.",
                 })
         primary = f"math.im3.skill.1.{lesson_number}.graph-quadratic-functions"
-        if primary in graph_cases:
+        if primary in graph_cases and not any(case.get("reviewRevision") for case in worked_cases):
             cases.append(graph_cases.pop(primary))
         cases.extend(worked_cases)
         cases.extend(graph_cases.values())
@@ -271,7 +302,18 @@ def attach_phase_audit(catalog, audit):
                 raise ValueError(f"{case['id']} needs a finding for {mode}.")
             if not case["modes"][mode] and result["status"] != "missing":
                 raise ValueError(f"{case['id']} has no preview for {mode}.")
-        case["phaseAudit"] = {key: value for key, value in row.items() if key != "id"}
+        phase_audit = {key: value for key, value in row.items() if key != "id"}
+        if case["id"].startswith("lesson-1-example-") and case.get("reviewRevision"):
+            for mode in MODES.values():
+                if case["modes"][mode]:
+                    phase_audit[mode] = {
+                        "status": "revised",
+                        "finding": (
+                            f"A revised {mode.title()} preview is now attached to this example. "
+                            "Review the captured phase against the objective and source evidence."
+                        ),
+                    }
+        case["phaseAudit"] = phase_audit
 
 
 if __name__ == "__main__":

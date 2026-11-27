@@ -437,7 +437,7 @@ describe("selected IM3 quadratic seed documents", () => {
       _id: "lesson_versions:duplicate",
     });
     await expect(handler._handler({ db })).rejects.toThrow(
-      "Lesson 1.1 has duplicate latest published versions",
+      "Lesson 1.1 has duplicate published version 1 records",
     );
   });
 
