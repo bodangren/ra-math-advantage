@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   Integrated Math 3 Lesson 1-2 has 15 revised phases in the approval report. Preview lint passed at both viewport widths. Luna scored Worked 4/4 and both practice phases 4/5 for each example. Signed-in practice and saved feedback remain open.
    Integrated Math 3 Module 1 approval report: The objective audit covers all 52 lesson examples and 30 graph skills. Lesson 1-1 has six step-by-step Worked demonstrations and twelve attached practice phases. Preview lint passed all 18 phases at both viewport widths. Signed-in practice verification remains open.
    Integrated Math 3 item alignment: Reviewed 52 lessons, 286 Worked example IDs, 662 Word response groups, and 386 seeded activity sections. Corrected selected modes, generator scope, and mathematical errors. The chart construction responses and remaining exact-skill repairs are open.
    Correct the unified high school graph and the separate Business Math graph. Deliver source-based Worked, Guided, and Independent practice. Implementation is authorized.
