@@ -37,8 +37,9 @@ The user authorized the full plan. Source inventory continues by bounded groups.
 ## Integrated Math 3 Module 1 approval report
 
 - [x] Present one Module 1 example at a time. Include the 52 lesson Worked examples, all 30 graph skills, and the audit findings with source references. Show all three modes and identify missing content. Commit `a2c0e4f`.
-- [x] Save a separate decision for each mode and version. Require feedback for rejection. Restore saved decisions when the reviewer returns. Keep these decisions in the local report directory. Commit `a2c0e4f`.
+- [x] Add local decision storage. Require feedback for rejection. Restore saved decisions when the reviewer returns. Commit `a2c0e4f`.
 - [x] Verify navigation, feedback submission, reload, and the mobile layout in Chrome. Open all 176 authored previews across the eight lessons. Submit five plotted points in Guided practice. Verify the local Guided discriminant check.
+- [x] Save one decision per phase. Keep alternate seed previews. Carry forward saved decisions and feedback. If a phase has several older decisions, show the most recent one and retain the original records. Verified all three saved decisions for Lesson 1-1, item 1a. Commit `dbd8fdd`.
 - [ ] Review the Module 1 examples and submit decisions. Use the decisions to prioritize fixes and new activities.
 
 The local report uses the same activity renderer as the student app. Test submissions go to the preview. Signed-in delivery and server grading still need verification. The report build, app lint, formatting check, and focused tests pass. The full Integrated Math 3 build needs `@openrouter/sdk`. The full type check needs `vinext/types`.
