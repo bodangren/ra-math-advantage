@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 import { ModuleApproval } from "../../review/ModuleApproval";
+import { phaseDecisions } from "../../review/types";
 import type { ApprovalCatalog } from "../../review/types";
 
 vi.mock("@/components/lesson/ActivityRenderer", () => ({
@@ -23,6 +24,7 @@ const catalog: ApprovalCatalog = {
         ],
         guided: [
           { id: "guided-1", label: "Graph draft", componentKey: "graphing-explorer", props: {} },
+          { id: "guided-2", label: "Alternate seed", markdown: "Alternate preview" },
         ],
         independent: [],
       },
@@ -44,9 +46,7 @@ it("opens one example, saves separate decisions, and requires rejection feedback
   expect(screen.getByText("teaching component mounted")).toBeInTheDocument();
   fireEvent.click(screen.getByRole("radio", { name: "Approve" }));
   fireEvent.click(screen.getByRole("button", { name: "Save decision" }));
-  await waitFor(() =>
-    expect(save).toHaveBeenCalledWith("quadratic", "worked", "worked-1", "approved", ""),
-  );
+  await waitFor(() => expect(save).toHaveBeenCalledWith("quadratic", "worked", "approved", ""));
 
   fireEvent.click(screen.getByRole("tab", { name: /Guided/ }));
   expect(screen.getByText("guided component mounted")).toBeInTheDocument();
@@ -57,16 +57,17 @@ it("opens one example, saves separate decisions, and requires rejection feedback
   fireEvent.change(screen.getByRole("textbox", { name: "Feedback" }), {
     target: { value: "Keep the vertex hidden." },
   });
+  fireEvent.change(screen.getByLabelText("Version"), { target: { value: "1" } });
+  expect(screen.getByText("Alternate preview")).toBeInTheDocument();
+  expect(screen.getByRole("textbox", { name: "Feedback" })).toHaveValue("Keep the vertex hidden.");
   fireEvent.click(screen.getByRole("button", { name: "Save decision" }));
   await waitFor(() =>
-    expect(save).toHaveBeenCalledWith(
-      "quadratic",
-      "guided",
-      "guided-1",
-      "rejected",
-      "Keep the vertex hidden.",
-    ),
+    expect(save).toHaveBeenCalledWith("quadratic", "guided", "rejected", "Keep the vertex hidden."),
   );
+  await waitFor(() => expect(screen.getByRole("progressbar")).toHaveValue(2));
+  expect(screen.getByRole("progressbar")).toHaveAttribute("max", "6");
+  fireEvent.change(screen.getByLabelText("Version"), { target: { value: "0" } });
+  expect(screen.getByRole("radio", { name: "Do not approve" })).toBeChecked();
 
   fireEvent.click(screen.getByRole("tab", { name: /Independent/ }));
   expect(screen.getByText("This mode has no authored preview.")).toBeInTheDocument();
@@ -75,19 +76,43 @@ it("opens one example, saves separate decisions, and requires rejection feedback
   expect(screen.getByRole("heading", { name: "Find the roots" })).toBeInTheDocument();
 });
 
-it("restores feedback for its exact mode and variant", () => {
+it("restores feedback for its phase on any version", () => {
   render(
     <ModuleApproval
       catalog={catalog}
       initialDecisions={{
-        "quadratic:worked:worked-1": { status: "rejected", feedback: "Add a labeled axis." },
+        "quadratic:guided": { status: "rejected", feedback: "Add a labeled axis." },
       }}
       saveDecision={vi.fn()}
     />,
   );
+  fireEvent.click(screen.getByRole("tab", { name: /Guided/ }));
+  fireEvent.change(screen.getByLabelText("Version"), { target: { value: "1" } });
   const panel = screen.getByRole("tabpanel");
   expect(within(panel).getByRole("radio", { name: "Do not approve" })).toBeChecked();
   expect(within(panel).getByRole("textbox", { name: "Feedback" })).toHaveValue(
     "Add a labeled axis.",
   );
+});
+
+it("uses the latest legacy decision for each phase, then gives phase decisions priority", () => {
+  const first = { status: "approved", feedback: "", savedAt: "2026-11-27T10:00:00.000Z" } as const;
+  const latest = {
+    status: "rejected",
+    feedback: "Add a labeled axis.",
+    savedAt: "2026-11-27T10:01:00.000Z",
+  } as const;
+  const old = {
+    "test:quadratic:guided:guided-1": first,
+    "test:quadratic:guided:guided-2": latest,
+    "test:roots:independent:missing": latest,
+    "another:quadratic:worked:worked-1": first,
+  };
+  expect(phaseDecisions(catalog, old)).toEqual({
+    "quadratic:guided": latest,
+    "roots:independent": latest,
+  });
+  expect(
+    phaseDecisions(catalog, { ...old, "test:quadratic:guided": first })["quadratic:guided"],
+  ).toEqual(first);
 });

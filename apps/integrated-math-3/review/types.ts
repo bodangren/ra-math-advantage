@@ -47,11 +47,38 @@ export type Decisions = Record<string, ReviewDecision>;
 export type SaveDecision = (
   exampleId: string,
   mode: ReviewMode,
-  variantId: string,
   status: ReviewStatus,
   feedback: string,
 ) => Promise<void>;
 
-export function decisionKey(exampleId: string, mode: ReviewMode, variantId: string): string {
-  return `${exampleId}:${mode}:${variantId}`;
+export function decisionKey(exampleId: string, mode: ReviewMode): string {
+  return `${exampleId}:${mode}`;
+}
+
+export function canApprove(variants: ReviewVariant[]): boolean {
+  return variants.some((variant) => !variant.blockReason || Boolean(variant.markdown));
+}
+
+export function phaseDecisions(catalog: ApprovalCatalog, stored: Decisions): Decisions {
+  const phases: Decisions = {};
+  for (const example of catalog.cases) {
+    for (const mode of reviewModes) {
+      const phaseKey = decisionKey(example.id, mode);
+      const storedKey = `${catalog.revision}:${phaseKey}`;
+      let decision = stored[storedKey];
+      if (!decision) {
+        // Older reports saved one decision per preview. Keep those records on disk.
+        const variants = example.modes[mode];
+        const legacyIds = variants.length ? variants.map((variant) => variant.id) : ["missing"];
+        for (const id of legacyIds) {
+          const legacy = stored[`${storedKey}:${id}`];
+          if (legacy && (!decision || (legacy.savedAt ?? "") > (decision.savedAt ?? ""))) {
+            decision = legacy;
+          }
+        }
+      }
+      if (decision) phases[phaseKey] = decision;
+    }
+  }
+  return phases;
 }

@@ -6,11 +6,11 @@ import "./review.css";
 
 const root = createRoot(document.getElementById("root")!);
 
-const save: SaveDecision = async (exampleId, mode, variantId, status, feedback) => {
+const save: SaveDecision = async (exampleId, mode, status, feedback) => {
   const response = await fetch("/review/decisions", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ exampleId, mode, variantId, status, feedback }),
+    body: JSON.stringify({ exampleId, mode, status, feedback }),
   });
   if (!response.ok) throw new Error("Save failed");
 };

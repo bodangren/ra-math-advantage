@@ -5,6 +5,7 @@ import { generateQuadraticFormula } from "@math-platform/math-content";
 import { gradeQuadraticFormulaResponse } from "@/lib/activities/quadratic-formula-grader";
 import { normalizeSeedProps } from "@/lib/activities/seed-props";
 import {
+  canApprove,
   decisionKey,
   reviewModes,
   type ApprovalCatalog,
@@ -16,6 +17,7 @@ import {
 } from "./types";
 
 const modeLabels = { worked: "Worked", guided: "Guided", independent: "Independent" } as const;
+const decisionLabels = { approved: "Approved", rejected: "Not approved" } as const;
 const componentModes = { worked: "teaching", guided: "guided", independent: "practice" } as const;
 
 class PreviewBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
@@ -127,16 +129,12 @@ export function ModuleApproval({ catalog, initialDecisions, saveDecision }: Modu
   const lesson = catalog.lessons.find((entry) => entry.number === example.lesson);
   const variants = example.modes[mode];
   const variant = variants[variantIndex];
-  const variantId = variant?.id ?? "missing";
-  const currentKey = decisionKey(example.id, mode, variantId);
+  const currentKey = decisionKey(example.id, mode);
   const current = drafts[currentKey] ?? decisions[currentKey];
   const selected = current?.status ?? "";
   const feedback = current?.feedback ?? "";
   const reviewed = Object.keys(decisions).length;
-  const total = catalog.cases.reduce(
-    (count, item) => count + reviewModes.reduce((n, m) => n + Math.max(1, item.modes[m].length), 0),
-    0,
-  );
+  const total = catalog.cases.length * reviewModes.length;
 
   const changeExample = (next: number, nextMode: ReviewMode = "worked") => {
     setCaseIndex(next);
@@ -169,7 +167,7 @@ export function ModuleApproval({ catalog, initialDecisions, saveDecision }: Modu
     setSaving(true);
     setError("");
     try {
-      await saveDecision(example.id, mode, variantId, selected, text);
+      await saveDecision(example.id, mode, selected, text);
       setDecisions((all) => ({ ...all, [currentKey]: { status: selected, feedback: text } }));
       setDrafts((all) =>
         Object.fromEntries(Object.entries(all).filter(([key]) => key !== currentKey)),
@@ -198,7 +196,7 @@ export function ModuleApproval({ catalog, initialDecisions, saveDecision }: Modu
         </div>
         <div className="approval-progress">
           <p>
-            <strong>{reviewed}</strong> of {total} decisions saved
+            <strong>{reviewed}</strong> of {total} phases reviewed
           </p>
           <progress value={reviewed} max={total} aria-label="Report progress" />
         </div>
@@ -227,10 +225,9 @@ export function ModuleApproval({ catalog, initialDecisions, saveDecision }: Modu
           <div className="approval-example-list">
             {catalog.cases.map((item, index) => {
               if (item.lesson !== example.lesson) return null;
-              const done = Object.keys(decisions).filter((key) =>
-                reviewModes.some((m) => key.startsWith(`${item.id}:${m}:`)),
+              const done = reviewModes.filter(
+                (phase) => decisions[decisionKey(item.id, phase)],
               ).length;
-              const count = reviewModes.reduce((n, m) => n + Math.max(1, item.modes[m].length), 0);
               return (
                 <button
                   key={item.id}
@@ -241,7 +238,7 @@ export function ModuleApproval({ catalog, initialDecisions, saveDecision }: Modu
                 >
                   <span>{item.title}</span>
                   <small>
-                    {done}/{count}
+                    {done}/{reviewModes.length}
                   </small>
                 </button>
               );
@@ -272,12 +269,7 @@ export function ModuleApproval({ catalog, initialDecisions, saveDecision }: Modu
           </header>
           <div className="approval-tabs" role="tablist" aria-label="Practice modes">
             {reviewModes.map((item, index) => {
-              const modeVariants = example.modes[item];
-              const keys = (
-                modeVariants.length ? modeVariants.map((val) => val.id) : ["missing"]
-              ).map((variantKey) => decisionKey(example.id, item, variantKey));
-              const count = keys.filter((key) => decisions[key]).length;
-              const rejected = keys.some((key) => decisions[key]?.status === "rejected");
+              const status = decisions[decisionKey(example.id, item)]?.status;
               return (
                 <button
                   key={item}
@@ -302,14 +294,10 @@ export function ModuleApproval({ catalog, initialDecisions, saveDecision }: Modu
                   }}
                 >
                   {modeLabels[item]}
-                  <small
-                    data-status={
-                      rejected ? "rejected" : count === keys.length ? "approved" : "pending"
-                    }
-                  >
-                    {count
-                      ? `${count}/${keys.length} reviewed`
-                      : modeVariants.length
+                  <small data-status={status ?? "pending"}>
+                    {status
+                      ? decisionLabels[status]
+                      : example.modes[item].length
                         ? "Pending"
                         : "Missing"}
                   </small>
@@ -334,7 +322,6 @@ export function ModuleApproval({ catalog, initialDecisions, saveDecision }: Modu
                     disabled={saving}
                     onChange={(event) => {
                       setVariantIndex(Number(event.target.value));
-                      setError("");
                     }}
                   >
                     {variants.map((option, index) => (
@@ -346,7 +333,11 @@ export function ModuleApproval({ catalog, initialDecisions, saveDecision }: Modu
                 </div>
               )}
               {variants.length === 1 && <p className="approval-variant-label">{variant?.label}</p>}
-              <ModePreview key={currentKey} variant={variant} mode={mode} />
+              <ModePreview
+                key={`${currentKey}:${variant?.id ?? "missing"}`}
+                variant={variant}
+                mode={mode}
+              />
               {!variant &&
                 example.relatedCases?.some((key) =>
                   catalog.cases.some((related) => related.id === key && related.modes[mode].length),
@@ -379,13 +370,16 @@ export function ModuleApproval({ catalog, initialDecisions, saveDecision }: Modu
                 }}
               >
                 <fieldset disabled={saving}>
-                  <legend>Your decision</legend>
+                  <legend>Your {modeLabels[mode]} decision</legend>
+                  {variants.length > 1 && (
+                    <p className="approval-source">This decision applies to all versions.</p>
+                  )}
                   <label className="approval-radio">
                     <input
                       type="radio"
                       name={`${id}-decision`}
                       checked={selected === "approved"}
-                      disabled={!variant || (Boolean(variant.blockReason) && !variant.markdown)}
+                      disabled={!canApprove(variants)}
                       onChange={() => edit("approved", "")}
                     />
                     Approve

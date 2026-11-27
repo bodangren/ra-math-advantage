@@ -4,7 +4,14 @@ import { isAbsolute, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
-import { decisionKey, reviewModes, type ApprovalCatalog, type Decisions } from "./types";
+import {
+  canApprove,
+  decisionKey,
+  phaseDecisions,
+  reviewModes,
+  type ApprovalCatalog,
+  type Decisions,
+} from "./types";
 
 const app = fileURLToPath(new URL("../", import.meta.url));
 const report = process.env.IM3_REVIEW_DIRECTORY;
@@ -39,17 +46,8 @@ async function serve(req: IncomingMessage, res: ServerResponse) {
   }
 
   const path = join(report, "decisions.json");
-  const keyPrefix = `${catalog.revision}:`;
   if (req.url === "/review/decisions" && req.method === "GET") {
-    reply(
-      res,
-      200,
-      Object.fromEntries(
-        Object.entries(readDecisions(path))
-          .filter(([key]) => key.startsWith(keyPrefix))
-          .map(([key, value]) => [key.slice(keyPrefix.length), value]),
-      ),
-    );
+    reply(res, 200, phaseDecisions(catalog, readDecisions(path)));
     return;
   }
 
@@ -85,26 +83,24 @@ async function serve(req: IncomingMessage, res: ServerResponse) {
     reply(res, 400, { error: "Invalid decision." });
     return;
   }
-  const { exampleId, mode, variantId, status, feedback } = submitted;
+  const { exampleId, mode: requestedMode, status, feedback } = submitted;
   const example = catalog.cases.find((item) => item.id === exampleId);
-  const variants = example?.modes[reviewModes.find((value) => value === mode) ?? "worked"];
-  const variant = variants?.find((item) => item.id === variantId);
-  const missing = variants?.length === 0 && variantId === "missing";
+  const mode = reviewModes.find((value) => value === requestedMode);
   if (
-    !reviewModes.some((value) => value === mode) ||
-    (!variant && !missing) ||
+    !example ||
+    !mode ||
     !["approved", "rejected"].includes(status) ||
     typeof feedback !== "string" ||
     feedback.length > 4000 ||
     (status === "rejected" && !feedback.trim()) ||
-    (status === "approved" && (!variant || (variant.blockReason && !variant.markdown)))
+    (status === "approved" && !canApprove(example.modes[mode]))
   ) {
     reply(res, 400, { error: "Invalid decision." });
     return;
   }
 
   const decisions = readDecisions(path);
-  decisions[keyPrefix + decisionKey(exampleId, mode, variantId)] = {
+  decisions[`${catalog.revision}:${decisionKey(example.id, mode)}`] = {
     status,
     feedback: status === "rejected" ? feedback.trim() : "",
     savedAt: new Date().toISOString(),
