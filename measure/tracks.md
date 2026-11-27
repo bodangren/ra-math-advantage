@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   Integrated Math 3 item alignment: Reviewed 52 lessons, 286 Worked example IDs, 662 Word response groups, and 386 seeded activity sections. Corrected selected modes, generator scope, and mathematical errors. The chart construction responses and remaining exact-skill repairs are open.
    Correct the unified high school graph and the separate Business Math graph. Deliver source-based Worked, Guided, and Independent practice. Implementation is authorized.
    High school practice audit: The review covers 826 saved, seeded, or source records, including 570 placeholders. The report gives reuse, repair, and authoring decisions for `apps/math`. Learner delivery repairs and signed-in verification remain open. Business Math stays separate and reuses shared packages where they fit.
    Unified high school graph review: The staged graph covers 300 lessons. The review records decisions for all 3,503 Common Core links and all 40 original prerequisites. It retains 29 prerequisites, changes 11 to support, and adds three cross-course prerequisites. The Integrated Math 2 school sources give 121 matching module objectives and two workbook lesson objectives. The review covers 224 skill placements and 403 worked examples. The crosswalk links 600 placements across 94 lessons. Four source-based draft skills are in the staged graph. See the plan for the remaining coverage gaps.

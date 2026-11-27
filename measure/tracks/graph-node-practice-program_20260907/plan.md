@@ -27,6 +27,13 @@ The user authorized the full plan. Source inventory continues by bounded groups.
 - [x] Record which shared components to reuse, repair, or add for `apps/math`. Keep Business Math separate and reuse packages where the contract fits. See [High school practice component audit](./hs-practice-component-audit.md). Commit `3e79825`.
 - [ ] Repair the shared mode and grading paths. Fix the existing learner delivery defects before moving the approved activities into the unified app. Verify the signed-in Worked, Guided, and Independent paths against canonical skill IDs.
 
+## Integrated Math 3 item alignment
+
+- [x] Review all 52 lessons. Record 286 Worked example IDs, 662 Word response groups, and 386 seeded lesson activity sections. Give exact skill proposals or record a scope gap. Trace the component and grade path in the [Integrated Math 3 alignment report](./im3-item-and-component-alignment.md). Commit `42557dd`.
+- [x] Fix the one-real-root Guided mode, polynomial generator skill scope, and the confirmed simulation, tangent, inverse-trig, and confidence interval source errors. Record the 242 focused passing checks. Commit `42557dd`.
+- [ ] Add and grade the required graph construction responses. Start with quadratic points, rational asymptotes and branches, and one-period sinusoidal plots. Test each mode against the exact assigned skill.
+- [ ] Repair the remaining source and binding gaps. Verify existing seeded phases and signed-in delivery before use in the unified app.
+
 ## Phase 1 — Contract and scope definition
 
 - [x] Task 1.1: Refresh the working-tree baseline and assign overlap ownership.
