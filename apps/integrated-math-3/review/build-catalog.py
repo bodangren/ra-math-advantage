@@ -24,6 +24,21 @@ LESSONS = (
     "Systems of Quadratic Equations",
 )
 
+OPENING_FINDINGS = {
+    "math.im3.skill.1.1.graph-quadratic-functions": {
+        "text": "Guided and Independent do not meet the objective for the full example. Both prescribe the x-values and record only table values and points. Guided must help the student find the axis and choose x-values on both sides. Independent must require those choices without prompts. Both must ask for the graph, domain, and range.",
+        "source": "Reveal IM3, printed p. 4, Example 1 · Int3_0101_practice.docx, exercises 1–6 and 27–32",
+    },
+    "lesson-1-example-1": {
+        "text": "Worked splits one objective across two equations and repeats the first graph. Demonstrate the complete process with f(x) = x² + 2x − 3. Find x = −1, choose symmetric x-values, plot the points, and state the domain and range for that graph. Add Guided and Independent phases that require these responses.",
+        "source": "Reveal IM3, printed p. 4, Example 1 · Int3_0101_practice.docx, exercises 1–6 and 27–32",
+    },
+    "lesson-1-example-2": {
+        "text": "Worked displays only the first function. Show how to find its maximum of 5, sketch the second function using its vertex and reflected intercept, then compare 5 with 2. Add Guided and Independent phases that require both extrema and an explanation of the comparison.",
+        "source": "Reveal IM3, printed p. 4, Example 2 · Int3_0101_practice.docx, exercises 7–10 · F-IF.C.9",
+    },
+}
+
 
 def read(path):
     return json.loads(Path(path).read_text())
@@ -85,7 +100,7 @@ def seed_variant(activity, label, variant_id, notes):
     return variant
 
 
-def build(seeds, item_review, component_review, ids):
+def build(seeds, item_review, component_review, ids, revision):
     nodes = {node["id"]: node for node in read(GRAPH / "nodes.json")["nodes"]}
     blueprints = {item["nodeId"]: item for item in read(GRAPH / "blueprints.json")["blueprints"]}
     projected = read(GRAPH / "projection/practice-v1-activity-map.json")["activities"]
@@ -151,18 +166,19 @@ def build(seeds, item_review, component_review, ids):
                 continue
             number = int(phase["title"].split()[-1])
             notes = [item for item in audit["worked"] if matches(item["items"], number)]
-            markdown = "\n\n".join(
+            markdown = next((
                 section["content"]["markdown"]
                 for section in phase["sections"] if section["content"].get("markdown")
-            )
-            title = re.sub(r"^#+\s*Example \d+\s*:?\s*", "", markdown.splitlines()[0])
+            ), "")
+            title = re.sub(r"^#+\s*Example \d+\s*:?\s*", "", markdown.splitlines()[0] if markdown else "")
             title = re.sub(r"\$([^$]+)\$", r"\1", title)
             example = {
                 "id": f"lesson-{lesson_number}-example-{number}",
                 "lesson": lesson_number,
                 "title": f"Worked {number} · {title}",
-                "source": "Lesson Worked example",
+                "source": "Worked sections in the lesson seed",
                 "modes": empty_modes(),
+                "workedSequence": True,
                 "findings": [finding(note) for note in notes],
                 "relatedCases": [
                     skill for skill, case in graph_cases.items()
@@ -174,27 +190,24 @@ def build(seeds, item_review, component_review, ids):
                     "text": "The audit did not identify a one-to-one textbook source for this app example.",
                     "source": f"Reveal IM3 and Int3_01{lesson_number:02}_practice.docx, Lesson {lesson_key}",
                 })
-            if markdown:
-                example["modes"]["worked"].append({"id": "lesson-text", "label": "Lesson explanation", "markdown": markdown})
+            has_text = False
             for index, section in enumerate(phase["sections"]):
+                text = section["content"].get("markdown")
+                if text:
+                    example["modes"]["worked"].append({
+                        "id": f"lesson-text-{index + 1}" if has_text else "lesson-text",
+                        "label": "Lesson explanation",
+                        "markdown": text,
+                    })
+                    has_text = True
                 activity = section.get("activity")
                 if activity:
                     variant_id = activity.get("stableActivityId") or f"activity-{index + 1}"
-                    notes = seed_notes.get(variant_id)
-                    variant = seed_variant(activity, f"Lesson activity · {activity['componentKey']}", variant_id, notes)
-                    add_variant(example, "worked", variant)
+                    variant = seed_variant(activity, f"Lesson activity · {activity['componentKey']}", variant_id, seed_notes.get(variant_id))
+                    example["modes"]["worked"].append(variant)
                     skill = activity.get("masteryNodeId")
                     if skill in graph_cases:
                         add_variant(graph_cases[skill], "worked", variant)
-            unused_worked = [
-                activity for activity in unplaced
-                if not activity.get("stableActivityId")
-                and activity.get("description") == f"Activity for {phase['title']}"
-            ]
-            for index, activity in enumerate(unused_worked):
-                add_variant(example, "worked", seed_variant(
-                    activity, "Unplaced lesson activity", f"unplaced-{index + 1}", None,
-                ))
             worked_cases.append(example)
             for skill in example["relatedCases"]:
                 graph_cases[skill].setdefault("relatedCases", []).append(example["id"])
@@ -206,7 +219,7 @@ def build(seeds, item_review, component_review, ids):
                 continue
             kind = activity_id.removeprefix(f"{skill}.").split(":")[0]
             if kind in MODES:
-                label = "Seeded activity" if ":" not in activity_id else "Seeded alternate"
+                label = "Unattached seed" if ":" not in activity_id else "Unattached alternate seed"
                 variant = seed_variant(activity, label, activity_id, seed_notes.get(activity_id))
                 add_variant(graph_cases[skill], MODES[kind], variant)
                 if activity["componentKey"] == "quadratic-formula":
@@ -244,10 +257,15 @@ def build(seeds, item_review, component_review, ids):
         cases.extend(worked_cases)
         cases.extend(graph_cases.values())
 
+    for example in cases:
+        note = OPENING_FINDINGS.get(example["id"])
+        if note:
+            example["findings"].insert(0, note)
+
     return {
         "module": 1,
         "title": "Quadratic Functions",
-        "revision": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=APP, text=True).strip(),
+        "revision": revision,
         "lessons": [{"number": number, "title": title} for number, title in enumerate(LESSONS, start=1)],
         "cases": cases,
     }
@@ -259,8 +277,10 @@ if __name__ == "__main__":
     parser.add_argument("--items", required=True)
     parser.add_argument("--components", required=True)
     parser.add_argument("--ids", required=True)
+    parser.add_argument("--revision", help="Git revision of the lesson content in the seed capture")
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
-    catalog = build(read(args.seeds), read(args.items), read(args.components), read(args.ids)["entries"])
+    revision = args.revision or subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=APP, text=True).strip()
+    catalog = build(read(args.seeds), read(args.items), read(args.components), read(args.ids)["entries"], revision)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n")

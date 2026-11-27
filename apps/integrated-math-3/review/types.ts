@@ -33,6 +33,7 @@ export interface ReviewCase {
   source?: string;
   findings?: AuditFinding[];
   relatedCases?: string[];
+  workedSequence?: boolean;
 }
 
 export interface ApprovalCatalog {
@@ -61,6 +62,7 @@ export function canApprove(variants: ReviewVariant[]): boolean {
 
 export function phaseDecisions(catalog: ApprovalCatalog, stored: Decisions): Decisions {
   const phases: Decisions = {};
+  const records = Object.entries(stored);
   for (const example of catalog.cases) {
     for (const mode of reviewModes) {
       const phaseKey = decisionKey(example.id, mode);
@@ -68,11 +70,11 @@ export function phaseDecisions(catalog: ApprovalCatalog, stored: Decisions): Dec
       let decision = stored[storedKey];
       if (!decision) {
         // Older reports saved one decision per preview. Keep those records on disk.
-        const variants = example.modes[mode];
-        const legacyIds = variants.length ? variants.map((variant) => variant.id) : ["missing"];
-        for (const id of legacyIds) {
-          const legacy = stored[`${storedKey}:${id}`];
-          if (legacy && (!decision || (legacy.savedAt ?? "") > (decision.savedAt ?? ""))) {
+        for (const [key, legacy] of records) {
+          if (
+            key.startsWith(`${storedKey}:`) &&
+            (!decision || (legacy.savedAt ?? "") > (decision.savedAt ?? ""))
+          ) {
             decision = legacy;
           }
         }

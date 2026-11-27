@@ -34,10 +34,9 @@ class PreviewBoundary extends Component<{ children: ReactNode }, { failed: boole
   }
 }
 
-function ModePreview({ variant, mode }: { variant?: ReviewVariant; mode: ReviewMode }) {
+function ModePreview({ variant, mode }: { variant: ReviewVariant; mode: ReviewMode }) {
   const [attempt, setAttempt] = useState(0);
   const [submitted, setSubmitted] = useState(false);
-  if (!variant) return <p className="approval-empty">This mode has no authored preview.</p>;
   const componentKey = variant.componentKey;
   const hasFormulaAttempt = componentKey === "quadratic-formula" && mode !== "worked";
   const activityProps = componentKey ? normalizeSeedProps(componentKey, variant.props ?? {}) : {};
@@ -129,12 +128,21 @@ export function ModuleApproval({ catalog, initialDecisions, saveDecision }: Modu
   const lesson = catalog.lessons.find((entry) => entry.number === example.lesson);
   const variants = example.modes[mode];
   const variant = variants[variantIndex];
+  const isWorkedSequence = example.workedSequence && mode === "worked";
+  const previews = isWorkedSequence ? variants : variant ? [variant] : [];
+  const findings = [
+    ...(example.findings ?? []),
+    ...previews.flatMap((preview) => (preview.finding ? [preview.finding] : [])),
+  ];
   const currentKey = decisionKey(example.id, mode);
   const current = drafts[currentKey] ?? decisions[currentKey];
   const selected = current?.status ?? "";
   const feedback = current?.feedback ?? "";
   const reviewed = Object.keys(decisions).length;
   const total = catalog.cases.length * reviewModes.length;
+  const lessonExamples = catalog.cases.filter((item) => item.workedSequence);
+  const attachedGuided = lessonExamples.filter((item) => item.modes.guided.length).length;
+  const attachedIndependent = lessonExamples.filter((item) => item.modes.independent.length).length;
 
   const changeExample = (next: number, nextMode: ReviewMode = "worked") => {
     setCaseIndex(next);
@@ -193,6 +201,15 @@ export function ModuleApproval({ catalog, initialDecisions, saveDecision }: Modu
             The report saves review decisions locally. Activity responses do not create student
             grades.
           </p>
+          {lessonExamples.length > 0 && (
+            <p className="approval-source">
+              <strong>Lesson examples with attached practice</strong>{" "}
+              <span>
+                Guided {attachedGuided}/{lessonExamples.length} · Independent {attachedIndependent}/
+                {lessonExamples.length}
+              </span>
+            </p>
+          )}
         </div>
         <div className="approval-progress">
           <p>
@@ -295,10 +312,12 @@ export function ModuleApproval({ catalog, initialDecisions, saveDecision }: Modu
                 >
                   {modeLabels[item]}
                   <small data-status={status ?? "pending"}>
-                    {status
-                      ? decisionLabels[status]
-                      : example.modes[item].length
-                        ? "Pending"
+                    {example.modes[item].length
+                      ? status
+                        ? decisionLabels[status]
+                        : "Pending"
+                      : status
+                        ? `Missing · ${decisionLabels[status]}`
                         : "Missing"}
                   </small>
                 </button>
@@ -313,7 +332,7 @@ export function ModuleApproval({ catalog, initialDecisions, saveDecision }: Modu
             aria-labelledby={`${id}-tab-${mode}`}
           >
             <div className="approval-content">
-              {variants.length > 1 && (
+              {!isWorkedSequence && variants.length > 1 && (
                 <div className="approval-variant">
                   <label htmlFor={`${id}-version`}>Version</label>
                   <select
@@ -332,18 +351,25 @@ export function ModuleApproval({ catalog, initialDecisions, saveDecision }: Modu
                   </select>
                 </div>
               )}
-              {variants.length === 1 && <p className="approval-variant-label">{variant?.label}</p>}
-              <ModePreview
-                key={`${currentKey}:${variant?.id ?? "missing"}`}
-                variant={variant}
-                mode={mode}
-              />
+              {!isWorkedSequence && variants.length === 1 && (
+                <p className="approval-variant-label">{variant?.label}</p>
+              )}
+              {previews.map((preview) => (
+                <ModePreview key={`${currentKey}:${preview.id}`} variant={preview} mode={mode} />
+              ))}
+              {!previews.length && (
+                <p className="approval-empty">
+                  {example.workedSequence
+                    ? `No ${modeLabels[mode]} activity is attached to this lesson example.`
+                    : "This mode has no authored preview."}
+                </p>
+              )}
               {!variant &&
                 example.relatedCases?.some((key) =>
                   catalog.cases.some((related) => related.id === key && related.modes[mode].length),
                 ) && (
                   <div className="approval-related">
-                    <p>Related previews</p>
+                    <p>{example.workedSequence ? "Related graph previews" : "Related previews"}</p>
                     {catalog.cases.map(
                       (related, index) =>
                         example.relatedCases?.includes(related.id) &&
@@ -371,7 +397,7 @@ export function ModuleApproval({ catalog, initialDecisions, saveDecision }: Modu
               >
                 <fieldset disabled={saving}>
                   <legend>Your {modeLabels[mode]} decision</legend>
-                  {variants.length > 1 && (
+                  {!isWorkedSequence && variants.length > 1 && (
                     <p className="approval-source">This decision applies to all versions.</p>
                   )}
                   <label className="approval-radio">
@@ -420,13 +446,10 @@ export function ModuleApproval({ catalog, initialDecisions, saveDecision }: Modu
                 )}
               </form>
 
-              {(variant?.finding || example.findings?.length) && (
+              {findings.length > 0 && (
                 <section className="approval-findings" aria-label="Audit findings">
                   <h3>Audit findings</h3>
-                  {[
-                    ...(variant?.finding ? [variant.finding] : []),
-                    ...(example.findings ?? []),
-                  ].map((finding, index) => (
+                  {findings.map((finding, index) => (
                     <div key={index}>
                       <p>{finding.text}</p>
                       {finding.source && <p className="approval-source">{finding.source}</p>}

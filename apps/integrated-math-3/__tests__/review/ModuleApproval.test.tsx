@@ -106,13 +106,53 @@ it("uses the latest legacy decision for each phase, then gives phase decisions p
     "test:quadratic:guided:guided-1": first,
     "test:quadratic:guided:guided-2": latest,
     "test:roots:independent:missing": latest,
+    "test:roots:worked:unplaced-1": first,
     "another:quadratic:worked:worked-1": first,
   };
   expect(phaseDecisions(catalog, old)).toEqual({
     "quadratic:guided": latest,
     "roots:independent": latest,
+    "roots:worked": first,
   });
   expect(
     phaseDecisions(catalog, { ...old, "test:quadratic:guided": first })["quadratic:guided"],
   ).toEqual(first);
+});
+
+it("shows the complete attached Worked sequence and counts missing lesson practice", () => {
+  const [example] = catalog.cases;
+  render(
+    <ModuleApproval
+      catalog={{
+        ...catalog,
+        cases: [
+          {
+            ...example,
+            workedSequence: true,
+            modes: {
+              worked: [
+                { id: "text", label: "Explanation", markdown: "Read the given function." },
+                ...example.modes.worked,
+                { id: "range", label: "Range", markdown: "State the range." },
+              ],
+              guided: [],
+              independent: [],
+            },
+          },
+        ],
+      }}
+      initialDecisions={{ "quadratic:guided": { status: "rejected", feedback: "Missing" } }}
+      saveDecision={vi.fn()}
+    />,
+  );
+  const preview = screen.getByRole("tabpanel");
+  expect(preview.textContent).toMatch(
+    /Read the given function\..*teaching component mounted.*State the range\./s,
+  );
+  expect(screen.queryByLabelText("Version")).not.toBeInTheDocument();
+  expect(screen.getByText("Guided 0/1 · Independent 0/1")).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("tab", { name: /Guided.*Missing/ }));
+  expect(
+    screen.getByText("No Guided activity is attached to this lesson example."),
+  ).toBeInTheDocument();
 });
