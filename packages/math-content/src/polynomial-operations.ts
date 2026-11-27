@@ -21,18 +21,24 @@ export interface PolynomialOperation {
 /**
  * Generate a polynomial arithmetic problem (add, subtract, or multiply).
  *
- * Determinism: same seed → same output. The operator cycles add → subtract
- * → multiply deterministically based on `Math.abs(seed) % 3`, so three
- * consecutive seeds produce all three operators.
+ * The default operator cycles through addition, subtraction, and multiplication.
+ * A skill-specific request restricts the operator while retaining both operands.
  */
-export function generatePolynomialOperation(options: { seed: number }): PolynomialOperation {
-  const { seed } = options;
+export function generatePolynomialOperation(options: {
+  seed: number;
+  operation?: "add-subtract" | "multiply";
+}): PolynomialOperation {
+  const { seed, operation } = options;
   const rand = seededRandom(seed);
 
   // Cycle the operator deterministically. Using modulo rather than the
   // PRNG keeps the three operator classes guaranteed-visible across a
   // small consecutive seed run.
-  const operator: PolynomialOperator = (["+", "−", "×"] as const)[Math.abs(seed) % 3];
+  let operator: PolynomialOperator = (["+", "−", "×"] as const)[Math.abs(seed) % 3];
+  if (operation === "multiply") operator = "×";
+  if (operation === "add-subtract" && operator === "×") {
+    operator = Math.abs(seed) % 2 === 0 ? "+" : "−";
+  }
 
   // Pick small degrees so the prompts remain tractable.
   const dividendDeg = Math.floor(rand() * 3) + 1; // 1..3

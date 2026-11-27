@@ -217,7 +217,7 @@ export const seedLesson9_6 = internalMutation({
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Example 3 — Graph a Vertical Shift\n\nFor:\n\n`y = tan(1/2 x) - 1`\n\n- period `= 180° / (1/2) = 360°`\n- vertical shift `= -1`\n- midline `= y = -1`\n\nThe graph is shifted down `1` unit.\n\nDomain: all real numbers except `180n°`\n\nRange: all real numbers",
+                "## Example 3 — Graph a Vertical Shift\n\nFor:\n\n`y = tan(1/2 x) - 1`\n\n- period `= 180° / (1/2) = 360°`\n- vertical shift `= -1`\n- midline `= y = -1`\n\nDraw vertical asymptotes at `x = -180°` and `x = 180°`. Plot `(-90°, -2)`, `(0°, -1)`, and `(90°, 0)` on the central branch. Draw the increasing branch and repeat it every `360°`.\n\nDomain: all real numbers except `x = 180° + 360°n` for integers `n`.\n\nRange: all real numbers.",
             },
           },
           {

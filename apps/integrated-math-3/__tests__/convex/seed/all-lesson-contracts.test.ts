@@ -85,6 +85,38 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
   }
   const phases = rows.filter((row) => row.table === "phase_versions");
   expect(new Set(phases.map((row) => row.data.phaseNumber)).size).toBe(phases.length);
+  if (file === "seed_lesson_8_2.ts" || file === "seed_lesson_9_6.ts") {
+    const worked = phases.find((phase) => phase.data.title === "Worked Example 3");
+    const text = rows.find(
+      (row) =>
+        row.table === "phase_sections" &&
+        row.data.phaseVersionId === worked?.id &&
+        row.data.sectionType === "text",
+    )?.data.content.markdown;
+    if (file === "seed_lesson_8_2.ts") {
+      expect(text).toContain("20 spins per run");
+      expect(text).toContain("0.9^20 ≈ 0.1216");
+    } else {
+      expect(text).toContain("180° + 360°n");
+      expect(text).toContain("(0°, -1)");
+    }
+  }
+  if (file === "seed_lesson_9_7.ts") {
+    const learn = phases.find((phase) => phase.data.phaseNumber === 3);
+    const lessonSection = rows.find(
+      (row) => row.table === "phase_sections" && row.data.phaseVersionId === learn?.id,
+    );
+    expect(lessonSection?.data.content.markdown).toContain(
+      "`Arctan x` or `Tan^-1 x`\n  - domain: all real numbers\n  - range: `-pi/2 < y < pi/2`",
+    );
+    const workedQuiz = activities.find(
+      (activity) => activity.data.displayName === "Worked Example 1 - comprehension-quiz",
+    );
+    const rangeQuestion = workedQuiz?.data.props.questions.find((question: { prompt: string }) =>
+      question.prompt.includes("principal range"),
+    );
+    expect(rangeQuestion?.correctAnswer).toBe("-90° < y < 90°");
+  }
   for (const section of rows.filter((row) => row.table === "phase_sections")) {
     expect(phases.some((phase) => phase.id === section.data.phaseVersionId)).toBe(true);
     if (section.data.sectionType === "activity")

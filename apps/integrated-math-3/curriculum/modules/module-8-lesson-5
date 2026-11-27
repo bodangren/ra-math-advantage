@@ -155,7 +155,7 @@ For 95%: [z ≈ 1.96], [E = 1.96 · 4.83 / √10 ≈ 3.00]. Interval: [27.8, 33.
 For 99%: [z ≈ 2.576], [E = 2.576 · 4.83 / √10 ≈ 3.94]. Interval: [26.9, 34.7] minutes.
 
 b. With new data over 20 workdays: [x̄ = 31.1 min] and [s ≈ 6.40 min]. Enrique is late twice. Which confidence level should he pick to avoid being late?
-If he wants to avoid being late, he should use the widest confidence interval (99%) to ensure he accounts for the maximum possible commute time. However, being late twice suggests his actual commute occasionally exceeds even the upper bound of the 99% interval.
+Using the lesson’s normal approximation, the 99% confidence interval for the mean is about [27.4, 34.8] minutes. This interval estimates the mean commute time. It does not give a maximum for a single commute. To plan for an individual day, use the spread of individual times and a suitable upper prediction bound or a well-estimated upper percentile.
 
 13. Karen's kiln concern: She finds it acceptable to discard no more than 10% of fired pieces, but recently discarded 32 out of 205.
 [p̂ = 32/205 ≈ 0.156]

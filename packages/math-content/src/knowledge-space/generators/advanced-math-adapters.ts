@@ -23,17 +23,29 @@ import type { MathGenerator } from "./registry";
 // polynomial-operations adapter
 // ---------------------------------------------------------------------------
 
+const legacyPolynomialOperations = {
+  "math.im3.skill.2.3.add-and-subtract-polynomials": "add-subtract",
+  "math.im3.skill.2.3.multiply-polynomials": "multiply",
+  "math.im3.skill.2.aleks.polynomial-add-subtract": "add-subtract",
+  "math.im3.skill.2.aleks.polynomial-multiplication": "multiply",
+} as const;
+const polynomialOperationsByNode: Partial<Record<string, "add-subtract" | "multiply">> = {
+  ...legacyPolynomialOperations,
+  "math.us-hs.skill.add-and-subtract-polynomials-by-combining-like-terms": "add-subtract",
+  "math.us-hs.concept.polynomial-add-subtract": "add-subtract",
+  "math.us-hs.skill.multiply-polynomials-using-the-distributive-property-and-foi": "multiply",
+  "math.us-hs.concept.polynomial-multiplication": "multiply",
+};
+
 export const polynomialOperationsAdapter: MathGenerator = {
   key: "polynomial-operations",
-  nodeIds: [
-    "math.im3.skill.2.3.add-and-subtract-polynomials",
-    "math.im3.skill.2.3.multiply-polynomials",
-    "math.im3.skill.2.aleks.polynomial-add-subtract",
-    "math.im3.skill.2.aleks.polynomial-multiplication",
-  ],
+  nodeIds: Object.keys(legacyPolynomialOperations),
   description: "Generates polynomial arithmetic problems (add, subtract, multiply).",
   generate: (input: GeneratorInput): GeneratorOutput => {
-    const problem = generatePolynomialOperation({ seed: input.seed });
+    const problem = generatePolynomialOperation({
+      seed: input.seed,
+      operation: polynomialOperationsByNode[input.nodeId],
+    });
 
     const prompt = `Compute (${formatPolynomial(problem.dividend)}) ${problem.operator} (${formatPolynomial(problem.divisor)}).`;
 

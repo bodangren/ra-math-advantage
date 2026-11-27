@@ -17,7 +17,10 @@ import {
   buildIm3PilotSeedDocuments,
   buildIm3MaximumReadingGuidedSeedDocuments,
 } from "@/convex/seed/seed_lesson_1_1";
-import { buildIm3TwoRealSolutionsGuidedSeedDocument } from "@/convex/seed/seed_lesson_1_2";
+import {
+  buildIm3OneRealSolutionGuidedSeedDocument,
+  buildIm3TwoRealSolutionsGuidedSeedDocument,
+} from "@/convex/seed/seed_lesson_1_2";
 import type { ResolvedQueueItem } from "@/convex/queue/queue";
 import {
   registerActivity,
@@ -44,6 +47,8 @@ import {
   IM3_PROFIT_MAXIMUM_NODE,
   IM3_MAXIMUM_READING_GUIDED_ACTIVITY_ID,
   IM3_MAXIMUM_READING_NODE,
+  IM3_ONE_REAL_SOLUTION_GUIDED_ACTIVITY_ID,
+  IM3_ONE_REAL_SOLUTION_NODE,
   IM3_COMPARE_MAXIMUM_GUIDED_ACTIVITY_ID,
   IM3_COMPARE_MAXIMUM_NODE,
   IM3_SYMMETRY_GUIDED_ACTIVITY_ID,
@@ -346,6 +351,46 @@ describe("PracticeCardRenderer", () => {
           activityId: "guided-activity-document",
           mode: "guided_practice",
           answers: { tableValues: GUIDED_POINTS, placedPoints: GUIDED_POINTS },
+        }),
+      );
+    });
+
+    it.each([
+      ["exact one-real-root activity", IM3_ONE_REAL_SOLUTION_NODE, true, "guided"],
+      ["wrong target skill", IM3_TWO_REAL_SOLUTIONS_NODE, true, "practice"],
+      ["ineligible activity", IM3_ONE_REAL_SOLUTION_NODE, false, "practice"],
+    ])("routes %s to the correct mode", (_label, masteryNodeId, srsEligible, expectedMode) => {
+      const activity = buildIm3OneRealSolutionGuidedSeedDocument(0);
+      const onSubmit = vi.fn();
+      const physicalId = "activities:one-real-solution-guided-renderer";
+      render(
+        <PracticeCardRenderer
+          queueItem={createMockQueueItem({
+            componentKey: "graphing-explorer",
+            props: {
+              ...activity.props,
+              activityId: physicalId,
+              stableActivityId: IM3_ONE_REAL_SOLUTION_GUIDED_ACTIVITY_ID,
+              masteryNodeId,
+              srsEligible,
+            },
+          })}
+          currentIndex={0}
+          totalCount={1}
+          onSubmit={onSubmit}
+          onComplete={vi.fn()}
+        />,
+      );
+
+      expect(screen.getByTestId("practice-card-activity")).toHaveAttribute(
+        "data-mode",
+        expectedMode,
+      );
+      fireEvent.click(screen.getByTestId("submit-btn"));
+      expect(onSubmit).toHaveBeenCalledWith(
+        expect.objectContaining({
+          activityId: physicalId,
+          mode: expectedMode === "guided" ? "guided_practice" : "independent_practice",
         }),
       );
     });

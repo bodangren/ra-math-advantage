@@ -19,6 +19,8 @@ import {
   IM3_GUIDED_PRACTICE_ACTIVITY_ID,
   IM3_GRAPH_GUIDED_SEED_2_ACTIVITY_ID,
   IM3_PILOT_NODE,
+  IM3_ONE_REAL_SOLUTION_GUIDED_ACTIVITY_ID,
+  IM3_ONE_REAL_SOLUTION_NODE,
   IM3_TWO_REAL_SOLUTIONS_GUIDED_ACTIVITY_ID,
   IM3_TWO_REAL_SOLUTIONS_NODE,
   IM3_PROFIT_MODEL_GUIDED_ACTIVITY_ID,
@@ -90,6 +92,10 @@ export function PracticeCardRenderer({
     (queueItem.componentKey === "graphing-explorer" &&
       queueItem.props.stableActivityId === IM3_GRAPH_GUIDED_SEED_2_ACTIVITY_ID &&
       queueItem.props.masteryNodeId === IM3_PILOT_NODE &&
+      queueItem.props.srsEligible === true) ||
+    (queueItem.componentKey === "graphing-explorer" &&
+      queueItem.props.stableActivityId === IM3_ONE_REAL_SOLUTION_GUIDED_ACTIVITY_ID &&
+      queueItem.props.masteryNodeId === IM3_ONE_REAL_SOLUTION_NODE &&
       queueItem.props.srsEligible === true) ||
     (queueItem.componentKey === "graphing-explorer" &&
       queueItem.props.stableActivityId === IM3_TWO_REAL_SOLUTIONS_GUIDED_ACTIVITY_ID &&

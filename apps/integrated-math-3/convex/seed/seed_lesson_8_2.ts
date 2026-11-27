@@ -235,7 +235,7 @@ export const seedLesson8_2 = internalMutation({
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Example 3 — Run and Evaluate a Simulation\n\nA health club sells tickets where `1` in `10` wins free training sessions. A customer buys `20` tickets in a row and wins nothing. Determine whether the complaint is legitimate.\n\n### Step 1: Describe the model\n\n- win: `1/10`\n- not win: `9/10`\n\n### Step 2: Define the simulation\n\nUse a spinner:\n\n- winning sector: `10%`\n- losing sector: `90%`\n\nRun `100` trials.\n\n### Step 3: Conduct the simulation\n\nSpin `100` times and record wins.\n\n### Step 4: Analyze and evaluate\n\nIf `11` out of `100` simulations contain a losing streak of at least `20`, the complaint is not legitimate because the outcome is not unlikely.",
+                "## Example 3 — Run and Evaluate a Simulation\n\nA health club sells tickets where `1` in `10` wins free training sessions. A customer buys `20` tickets in a row and wins nothing. Determine whether the complaint is legitimate.\n\n### Step 1: Describe the model\n\n- win: `1/10`\n- not win: `9/10`\n\n### Step 2: Define the simulation\n\nUse a spinner:\n\n- winning sector: `10%`\n- losing sector: `90%`\n\nUse 20 spins per run. Assume the tickets are independent under the stated model.\n\n### Step 3: Conduct the simulation\n\nRepeat the run many times. Count the runs with zero wins. Divide that count by the number of runs.\n\n### Step 4: Analyze and evaluate\n\nThe model gives `0.9^20 ≈ 0.1216` for zero wins in 20 tickets. About 12 in every 100 runs can have zero wins. One such run is consistent with the stated model.",
             },
           },
           {
@@ -250,7 +250,7 @@ export const seedLesson8_2 = internalMutation({
                       "Why might a customer buying 20 tickets and winning nothing still be consistent with a 1-in-10 probability?",
                     options: [
                       "The tickets are biased",
-                      "Multiple simulations show long losing streaks can occur naturally",
+                      "Some runs of 20 tickets have zero wins under the model",
                       "The customer is unlucky",
                       "The store is cheating",
                     ],

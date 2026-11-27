@@ -86,6 +86,39 @@ describe("FR-19 behavioral: generator `result` matches the actual math", () => {
     expect(seen).toEqual(new Set(["+", "\u2212", "\u00d7"]));
   });
 
+  it.each([
+    "math.im3.skill.2.3.add-and-subtract-polynomials",
+    "math.us-hs.skill.add-and-subtract-polynomials-by-combining-like-terms",
+  ])("restricts %s to addition and subtraction", (nodeId) => {
+    const generator = getGenerator("polynomial-operations");
+    const operators = new Set();
+    for (const seed of [0, 1, 2, 3, 4, 5]) {
+      const output = generator.generate({ nodeId, seed, difficulty: 1 });
+      const generic = generatePolynomialOperation({ seed });
+      const { operator } = output.data;
+      expect(["+", "−"]).toContain(operator);
+      if (generic.operator !== "×") expect(operator).toBe(generic.operator);
+      expect(output.expectedAnswer.result).toEqual(
+        (operator === "+" ? addPoly : subtractPoly)(generic.dividend, generic.divisor),
+      );
+      operators.add(operator);
+    }
+    expect(operators).toEqual(new Set(["+", "−"]));
+  });
+
+  it.each([
+    "math.im3.skill.2.3.multiply-polynomials",
+    "math.us-hs.skill.multiply-polynomials-using-the-distributive-property-and-foi",
+  ])("restricts %s to multiplication", (nodeId) => {
+    const generator = getGenerator("polynomial-operations");
+    for (const seed of [0, 1, 2]) {
+      const output = generator.generate({ nodeId, seed, difficulty: 1 });
+      const { dividend, divisor } = generatePolynomialOperation({ seed });
+      expect(output.data.operator).toBe("×");
+      expect(output.expectedAnswer.result).toEqual(multiplyPoly(dividend, divisor));
+    }
+  });
+
   it("polynomial-division seed 1 — dividend equals divisor * quotient + remainder", () => {
     const problem = generatePolynomialDivision({ seed: 1 });
     const computed = addPoly(multiplyPoly(problem.divisor, problem.quotient), problem.remainder);

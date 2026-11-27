@@ -111,7 +111,7 @@ export const seedLesson9_7 = internalMutation({
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Inverse Trigonometric Functions\n\nInverse trigonometric functions return angle measures.\n\nBecause sine, cosine, and tangent are not one-to-one over all real numbers, their domains must be restricted so the inverses are functions. These restricted outputs are called **principal values**.\n\n### Key Concept: Inverse Trigonometric Functions\n\n- `Arcsin x` or `Sin^-1 x`\n  - domain: `-1 <= x <= 1`\n  - range: `-pi/2 <= y <= pi/2`\n- `Arccos x` or `Cos^-1 x`\n  - domain: `-1 <= x <= 1`\n  - range: `0 <= y <= pi`\n- `Arctan x` or `Tan^-1 x`\n  - domain: all real numbers\n  - range: `-pi/2 <= y <= pi/2`",
+                "## Inverse Trigonometric Functions\n\nInverse trigonometric functions return angle measures.\n\nBecause sine, cosine, and tangent are not one-to-one over all real numbers, their domains must be restricted so the inverses are functions. These restricted outputs are called **principal values**.\n\n### Key Concept: Inverse Trigonometric Functions\n\n- `Arcsin x` or `Sin^-1 x`\n  - domain: `-1 <= x <= 1`\n  - range: `-pi/2 <= y <= pi/2`\n- `Arccos x` or `Cos^-1 x`\n  - domain: `-1 <= x <= 1`\n  - range: `0 <= y <= pi`\n- `Arctan x` or `Tan^-1 x`\n  - domain: all real numbers\n  - range: `-pi/2 < y < pi/2`",
             },
           },
         ],
@@ -127,7 +127,7 @@ export const seedLesson9_7 = internalMutation({
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Example 1 — Evaluate Inverse Trigonometric Functions\n\nFind:\n\n`Tan^-1(sqrt(3))`\n\nUse the principal range for tangent, `-90°` to `90°`.\n\nSince:\n\n`tan 60° = sqrt(3)`\n\nwe have:\n\n`Tan^-1(sqrt(3)) = 60° = pi/3`",
+                "## Example 1 — Evaluate Inverse Trigonometric Functions\n\nFind:\n\n`Tan^-1(sqrt(3))`\n\nUse the principal range of inverse tangent, `-90° < y < 90°`.\n\nSince:\n\n`tan 60° = sqrt(3)`\n\nwe have:\n\n`Tan^-1(sqrt(3)) = 60° = pi/3`",
             },
           },
           {
@@ -143,8 +143,8 @@ export const seedLesson9_7 = internalMutation({
                     correctIndex: 0,
                   },
                   {
-                    question: "What is the principal range for tangent?",
-                    options: ["-90° to 90°", "0° to 180°", "-180° to 180°"],
+                    question: "What is the principal range of inverse tangent?",
+                    options: ["-90° < y < 90°", "-90° <= y <= 90°", "0° <= y <= 180°"],
                     correctIndex: 0,
                   },
                 ],
