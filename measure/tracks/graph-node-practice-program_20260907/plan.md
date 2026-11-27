@@ -22,10 +22,10 @@ The user authorized the full plan. Source inventory continues by bounded groups.
 ## Next task — High school practice component audit
 
 - [x] Pin the prerelease graph and ID map. Use commit `af29a758bbc4593b6ba59dbe0cd0bf261df1b258` in `mastery-advantage`, under `math/us-hs/review/prerelease-20261127/`.
-- [ ] Inventory graph skill bindings across Integrated Math 1–3 and AP Precalculus. Trace blueprint and activity records through projection, component registration, generation, grading, and evidence. Report graph skills with missing bindings and app bindings with missing graph IDs.
-  Record the app revision for each inventory. Start with the course `curriculum/skill-graph/` files, the activity-map projector in `packages/knowledge-space-practice`, and the renderer registry in `packages/activity-components`. Verify the paths the app uses at runtime.
-- [ ] Check Worked, Guided, and Independent practice for each binding. Verify that each mode measures the correct skill. Cite the textbook, Word practice set, and applicable standard. Check the AP course guide for AP Precalculus.
-- [ ] Record which components can be reused as they are, which need changes, which duplicate an existing component, and which are missing. Base the shared component set on the verified interactions. Keep Business Math outside the high school app and use shared packages where the same contract applies.
+- [x] Inventory graph skill bindings across Integrated Math 1–3 and AP Precalculus. Reconcile 807 saved activity IDs and 19 additional seed or source records at app revision `6cc7405c1`. Record the projection, rendering, generation, grading, and evidence paths. Commit `3e79825`.
+- [x] Review Worked, Guided, and Independent bindings. Record source evidence, exact-skill findings, checked-in publication restrictions, and focused test failures. The audit uses code, local tests, and existing browser records. Commit `3e79825`.
+- [x] Record which shared components to reuse, repair, or add for `apps/math`. Keep Business Math separate and reuse packages where the contract fits. See [High school practice component audit](./hs-practice-component-audit.md). Commit `3e79825`.
+- [ ] Repair the shared mode and grading paths. Fix the existing learner delivery defects before moving the approved activities into the unified app. Verify the signed-in Worked, Guided, and Independent paths against canonical skill IDs.
 
 ## Phase 1 — Contract and scope definition
 
