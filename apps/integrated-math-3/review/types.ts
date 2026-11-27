@@ -46,6 +46,7 @@ export interface ReviewCase {
   relatedCases?: string[];
   workedSequence?: boolean;
   reviewRevision?: string;
+  phaseReviewRevisions?: Partial<Record<ReviewMode, string>>;
 }
 
 export interface ApprovalCatalog {
@@ -72,6 +73,14 @@ export function canApprove(variants: ReviewVariant[]): boolean {
   return variants.some((variant) => !variant.blockReason || Boolean(variant.markdown));
 }
 
+export function phaseReviewRevision(
+  catalog: ApprovalCatalog,
+  example: ReviewCase,
+  mode: ReviewMode,
+) {
+  return example.phaseReviewRevisions?.[mode] ?? example.reviewRevision ?? catalog.revision;
+}
+
 export function phaseDecisions(
   catalog: ApprovalCatalog,
   stored: Decisions,
@@ -80,24 +89,33 @@ export function phaseDecisions(
   const phases: Decisions = {};
   const records = Object.entries(stored);
   for (const example of catalog.cases) {
-    if (previous && !example.reviewRevision) continue;
     for (const mode of reviewModes) {
       const phaseKey = decisionKey(example.id, mode);
-      const revision = previous ? catalog.revision : (example.reviewRevision ?? catalog.revision);
-      const storedKey = `${revision}:${phaseKey}`;
-      let decision = stored[storedKey];
-      if (!decision) {
-        // Older reports saved one decision per preview. Keep those records on disk.
-        for (const [key, legacy] of records) {
-          if (
-            key.startsWith(`${storedKey}:`) &&
-            (!decision || (legacy.savedAt ?? "") > (decision.savedAt ?? ""))
-          ) {
-            decision = legacy;
+      const current = phaseReviewRevision(catalog, example, mode);
+      const revisions = previous
+        ? [...new Set([example.reviewRevision ?? catalog.revision, catalog.revision])].filter(
+            (revision) => revision !== current,
+          )
+        : [current];
+      for (const revision of revisions) {
+        const storedKey = `${revision}:${phaseKey}`;
+        let decision = stored[storedKey];
+        if (!decision) {
+          // Older reports saved one decision per preview.
+          for (const [key, legacy] of records) {
+            if (
+              key.startsWith(`${storedKey}:`) &&
+              (!decision || (legacy.savedAt ?? "") > (decision.savedAt ?? ""))
+            ) {
+              decision = legacy;
+            }
           }
         }
+        if (decision) {
+          phases[phaseKey] = decision;
+          break;
+        }
       }
-      if (decision) phases[phaseKey] = decision;
     }
   }
   return phases;

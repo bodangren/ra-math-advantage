@@ -116,6 +116,13 @@ function makeContext() {
         rows[table].push(row);
         return row._id;
       },
+      async patch(id: string, update: Record<string, unknown>) {
+        const row = Object.values(rows)
+          .flat()
+          .find((candidate) => candidate._id === id);
+        if (!row) throw new Error("Missing seeded row");
+        Object.assign(row, update);
+      },
     },
   };
   return { ctx, rows };
@@ -226,5 +233,35 @@ describe("Lesson 1.1 published practice seed", () => {
     expect(JSON.stringify(activities)).not.toMatch(/"answer"\s*:/);
     expect(projection.phases.every((phase: any) => phase.phaseId)).toBe(true);
     expect(lessonVersionId).toBe("lesson_versions:new-1");
+  });
+
+  it("updates the original Worked 1 prose in place and preserves its graph", async () => {
+    const { ctx, rows } = makeContext();
+    const versionId = await seedLesson11PracticeV2(ctx as never, "lessons:1" as never, 100);
+    const phase = rows.phase_versions.find(
+      (row) => row.lessonVersionId === versionId && row.title === "Worked Example 1",
+    )!;
+    const sections = () =>
+      rows.phase_sections
+        .filter((row) => row.phaseVersionId === phase._id)
+        .sort((left, right) => left.sequenceOrder - right.sequenceOrder);
+    const [text, graph, final] = sections();
+    text.content = {
+      markdown:
+        "## Graph a quadratic function from a table\n\nFor f(x) = x² + 2x − 3, a = 1 and b = 2. The axis is x = −b/(2a) = −1. Since a > 0, the vertex is a minimum. f(−1) = −4, so the vertex is (−1, −4). Choose offsets 1 and 2 from the axis. The symmetric inputs are −3, −2, −1, 0, and 1. Their outputs are 0, −3, −4, −3, and 0. Plot these points and draw the upward-opening parabola. A quadratic is defined for every real x, so the domain is (−∞, ∞). Its least output is −4, so the range is [−4, ∞).",
+    };
+    rows.phase_sections = rows.phase_sections.filter((row) => row._id !== final._id);
+    await expect(seedLesson11PracticeV2(ctx as never, "lessons:1" as never, 200)).resolves.toBe(
+      versionId,
+    );
+    const [updated, keptGraph, conclusion] = sections();
+    expect(updated._id).toBe(text._id);
+    expect(updated.content.markdown).toContain("### Step 3. Choose symmetric inputs");
+    expect(keptGraph).toBe(graph);
+    expect(conclusion.content.markdown).toContain("### Step 5. State the domain and range.");
+    await expect(seedLesson11PracticeV2(ctx as never, "lessons:1" as never, 300)).resolves.toBe(
+      versionId,
+    );
+    expect(sections()).toHaveLength(3);
   });
 });

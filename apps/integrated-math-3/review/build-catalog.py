@@ -229,6 +229,11 @@ def build(seeds, item_review, component_review, ids, revision):
                     add_variant(example, mode, variant)
                 if example["modes"][mode]:
                     example["reviewRevision"] = "lesson-1-1-v2"
+                    if any(
+                        "### Step 1." in variant.get("markdown", "")
+                        for variant in example["modes"]["worked"]
+                    ):
+                        example["phaseReviewRevisions"] = {"worked": "lesson-1-1-worked-steps"}
 
         for activity in unplaced:
             skill = activity.get("masteryNodeId")

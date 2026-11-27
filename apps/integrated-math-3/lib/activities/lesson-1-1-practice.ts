@@ -26,6 +26,7 @@ export type Lesson11Example = {
   number: number;
   title: string;
   worked: string;
+  workedAfterGraph?: string;
   workedGraph?: Lesson11Graph;
   guided: Lesson11Practice;
   independent: Lesson11Practice;

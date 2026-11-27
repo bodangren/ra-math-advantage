@@ -1,6 +1,11 @@
 import { createRoot } from "react-dom/client";
 import { ModuleApproval } from "./ModuleApproval";
-import type { ApprovalCatalog, Decisions, SaveDecision } from "./types";
+import {
+  phaseReviewRevision,
+  type ApprovalCatalog,
+  type Decisions,
+  type SaveDecision,
+} from "./types";
 import "../app/globals.css";
 import "./review.css";
 
@@ -31,14 +36,11 @@ async function start() {
   const data: ApprovalCatalog = await catalog.json();
   const existing: Decisions = await ledger.json();
   const earlier: Decisions = await previous.json();
-  const saveDecision: SaveDecision = (exampleId, mode, status, feedback) =>
-    save(
-      exampleId,
-      mode,
-      status,
-      feedback,
-      data.cases.find((example) => example.id === exampleId)?.reviewRevision ?? data.revision,
-    );
+  const saveDecision: SaveDecision = async (exampleId, mode, status, feedback) => {
+    const example = data.cases.find((entry) => entry.id === exampleId);
+    if (!example) throw new Error("Example unavailable");
+    await save(exampleId, mode, status, feedback, phaseReviewRevision(data, example, mode));
+  };
   root.render(
     <ModuleApproval
       catalog={data}

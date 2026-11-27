@@ -4,8 +4,46 @@ export const lesson11Examples: Lesson11Example[] = [
   {
     number: 1,
     title: 'Graph a quadratic function from a table',
-    worked:
-      'For f(x) = x² + 2x − 3, a = 1 and b = 2. The axis is x = −b/(2a) = −1. Since a > 0, the vertex is a minimum. f(−1) = −4, so the vertex is (−1, −4). Choose offsets 1 and 2 from the axis. The symmetric inputs are −3, −2, −1, 0, and 1. Their outputs are 0, −3, −4, −3, and 0. Plot these points and draw the upward-opening parabola. A quadratic is defined for every real x, so the domain is (−∞, ∞). Its least output is −4, so the range is [−4, ∞).',
+    worked: String.raw`Graph $f(x)=x^2+2x-3$ by using a table.
+
+### Step 1. Find the axis of symmetry.
+
+For $f(x)=ax^2+bx+c$, the axis is $x=-\frac{b}{2a}$. Here $a=1$ and $b=2$.
+
+$$
+x=-\frac{2}{2(1)}=-1
+$$
+
+### Step 2. Find the vertex.
+
+Substitute the axis value into the function.
+
+$$
+f(-1)=(-1)^2+2(-1)-3=1-2-3=-4
+$$
+
+The vertex is $(-1,-4)$.
+
+### Step 3. Choose symmetric inputs and complete the table.
+
+Start at $x=-1$. Use the inputs one and two units to the left and right of the axis.
+
+| Input $x$ | Substitute into $x^2+2x-3$ | Output $f(x)$ |
+| ---: | :--- | ---: |
+| $-3$ | $9-6-3$ | $0$ |
+| $-2$ | $4-4-3$ | $-3$ |
+| $-1$ | $1-2-3$ | $-4$ |
+| $0$ | $0+0-3$ | $-3$ |
+| $1$ | $1+2-3$ | $0$ |
+
+The inputs $-3$ and $1$ have the same output. The inputs $-2$ and $0$ also have the same output.
+
+### Step 4. Plot the points and draw the parabola.
+
+Plot $(-3,0)$, $(-2,-3)$, $(-1,-4)$, $(0,-3)$, and $(1,0)$. Draw a smooth curve through the five points. The parabola opens upward because $a>0$.`,
+    workedAfterGraph: String.raw`### Step 5. State the domain and range.
+
+You can substitute any real number for $x$, so the domain is $(-\infty,\infty)$. The upward-opening parabola has a minimum of $-4$ at the vertex. Its range is $[-4,\infty)$, or $y\geq -4$.`,
     workedGraph: {
       domain: [-4, 2],
       range: [-5, 2],
@@ -46,8 +84,24 @@ export const lesson11Examples: Lesson11Example[] = [
   {
     number: 2,
     title: 'Compare maxima from graphs and features',
-    worked:
-      'The red graph of f has vertex (3, 5), so its maximum value is 5. Function g has vertex (1, 2) and y-intercept (0, −1). The axis is x = 1. Reflect (0, −1) across the axis to get (2, −1). Both points lie below the vertex, so the blue parabola opens down and has maximum value 2. The maximum of f is greater because 5 > 2.',
+    worked: String.raw`### Step 1. Read the red graph of f.
+
+Its vertex is $(3,5)$. The graph opens down, so its greatest output is the vertex's $y$-coordinate. Thus, the maximum value of $f$ is $5$.
+
+### Step 2. Use the vertex of g.
+
+The vertex of $g$ is $(1,2)$. Its axis of symmetry is $x=1$.
+
+### Step 3. Reflect the y-intercept.
+
+The y-intercept is $(0,-1)$. It is one unit left of the axis. Its reflection is one unit right of the axis, at $(2,-1)$.
+
+### Step 4. Sketch g.
+
+Plot $(1,2)$, $(0,-1)$, and $(2,-1)$. The two points below the vertex show that the parabola opens down. The vertex gives the maximum value of $g$.`,
+    workedAfterGraph: String.raw`### Step 5. Compare the maximum values.
+
+The maximum of $f$ is $5$. The maximum of $g$ is $2$. Since $5>2$, function $f$ has the greater maximum.`,
     workedGraph: {
       domain: [-3, 5],
       range: [-4, 6],
@@ -100,8 +154,39 @@ export const lesson11Examples: Lesson11Example[] = [
   {
     number: 3,
     title: 'Build and maximize a quadratic revenue model',
-    worked:
-      'A ski resort sells 680 passes at 120 dollars each. It expects to sell 20 fewer passes for each increase of 5 dollars. Let x be the number of increases. Use the continuous model for the domain and range. The price is 120 + 5x dollars and sales are 680 − 20x passes. Revenue is P(x) = (120 + 5x)(680 − 20x) = −100x² + 1000x + 81,600. The axis is x = −1000/[2(−100)] = 5. Since a = −100 < 0, the vertex is a maximum. The price is 120 + 5(5) = 145 dollars, and the revenue is P(5) = 84,100 dollars. Sales cannot be negative, so 680 − 20x ≥ 0; with x ≥ 0, the feasible domain is [0, 34]. The endpoint revenues are P(0) = 81,600 and P(34) = 0. The feasible revenue range is [0, 84,100] dollars.',
+    worked: String.raw`A ski resort sells 680 passes for 120 dollars each. For every increase of 5 dollars, it expects to sell 20 fewer passes. Use the continuous model to find the price that gives maximum revenue and the feasible domain and range.
+
+### Step 1. Define the variable and rules.
+
+Let $x$ be the number of price increases. The price is $120+5x$ dollars. The number of passes sold is $680-20x$.
+
+### Step 2. Write the revenue model.
+
+Revenue equals price times sales.
+
+$$P(x)=(120+5x)(680-20x)=-100x^2+1000x+81{,}600$$
+
+### Step 3. Find the maximizing input.
+
+For $P(x)=ax^2+bx+c$, the axis is $x=-\frac{b}{2a}$. Here, $a=-100$ and $b=1000$.
+
+$$x=-\frac{1000}{2(-100)}=5$$
+
+Because $a<0$, the parabola opens down. Its vertex is a maximum.
+
+### Step 4. Find the price and revenue at the maximum.
+
+The price is $120+5(5)=145$ dollars. The maximum revenue is
+
+$$P(5)=(145)(680-20(5))=(145)(580)=84{,}100$$
+
+### Step 5. Find the feasible domain and range.
+
+The number of increases cannot be negative, and sales cannot be negative.
+
+$$x\geq 0,\qquad 680-20x\geq 0,\qquad 0\leq x\leq 34$$
+
+At the endpoints, $P(0)=81{,}600$ and $P(34)=0$. The maximum is $84{,}100$, so the feasible revenue range is $[0,84{,}100]$ dollars.`,
     guided: {
       prompt:
         'A theater sells 500 tickets at 30 dollars each. For each price increase of 2 dollars, it expects to sell 20 fewer tickets. Let x be the number of increases. Use the continuous model for the domain and range. Build the revenue model, find the maximizing x and ticket price, calculate maximum revenue, and state the feasible domain and revenue range.',
@@ -134,8 +219,19 @@ export const lesson11Examples: Lesson11Example[] = [
   {
     number: 4,
     title: 'Find average rate of change from an equation',
-    worked:
-      'Find the average rate for f(x) = −x² + 2x − 1 on [−4, 4]. First calculate f(−4) = −16 − 8 − 1 = −25 and f(4) = −16 + 8 − 1 = −9. Divide the change in output by the change in input. The rate is [−9 − (−25)]/[4 − (−4)] = 16/8 = 2.',
+    worked: String.raw`### Step 1. Find the endpoint outputs.
+
+For $f(x)=-x^2+2x-1$ on $[-4,4]$:
+
+$$f(-4)=-(-4)^2+2(-4)-1=-16-8-1=-25$$
+
+$$f(4)=-(4)^2+2(4)-1=-16+8-1=-9$$
+
+### Step 2. Divide the output change by the input change.
+
+$$\frac{f(4)-f(-4)}{4-(-4)}=\frac{-9-(-25)}{8}=\frac{16}{8}=2$$
+
+The average rate of change is $2$ output units per input unit.`,
     guided: {
       prompt: 'For g(x) = 2x² − 3x + 4 on [−2, 3], calculate both endpoint outputs. Then find the average rate of change over the interval.',
       fields: [
@@ -156,8 +252,26 @@ export const lesson11Examples: Lesson11Example[] = [
   {
     number: 5,
     title: 'Find average rate of change from a table',
-    worked:
-      'Find the average rate of change from x = 2 to x = 5.\n\n| x | f(x) |\n|---:|---:|\n| 2 | 7 |\n| 3 | 12 |\n| 4 | 19 |\n| 5 | 28 |\n\nRead f(2) = 7 and f(5) = 28 from the endpoint rows. The output changes by 28 − 7 = 21 while the input changes by 5 − 2 = 3. The average rate is 21/3 = 7 output units per input unit.',
+    worked: String.raw`### Step 1. Read the endpoint outputs.
+
+| $x$ | $f(x)$ |
+|---:|---:|
+| 2 | 7 |
+| 3 | 12 |
+| 4 | 19 |
+| 5 | 28 |
+
+From the rows for $x=2$ and $x=5$, $f(2)=7$ and $f(5)=28$.
+
+### Step 2. Find the changes.
+
+The output change is $28-7=21$. The input change is $5-2=3$.
+
+### Step 3. Calculate the average rate.
+
+$$\frac{f(5)-f(2)}{5-2}=\frac{21}{3}=7$$
+
+The average rate is $7$ output units per input unit.`,
     guided: {
       prompt: 'Use the table to find the average rate of change of p from x = 1 to x = 5. Identify both endpoint outputs before you calculate the rate.\n\n| x | p(x) |\n|---:|---:|\n| 0 | 3 |\n| 1 | 8 |\n| 2 | 15 |\n| 3 | 24 |\n| 4 | 35 |\n| 5 | 48 |',
       fields: [
@@ -178,8 +292,28 @@ export const lesson11Examples: Lesson11Example[] = [
   {
     number: 6,
     title: 'Estimate and interpret average rate from a graph',
-    worked:
-      'On the footwear graph, spending is 15.72 billion dollars in 2005 and 20.99 billion dollars in 2015. The graph suggests an increase of about 5.5 billion dollars over 10 years, so the estimated average rate is about 0.55 billion dollars per year. The exact calculation is (20.99 − 15.72)/(10 − 0) = 5.27/10 = 0.527 billion dollars per year. Thus, from 2005 to 2015, United States spending on sports footwear increased by an average of 527 million dollars per year.',
+    worked: String.raw`### Step 1. Locate the two years on the graph.
+
+The horizontal axis gives years since 2005. The vertical axis gives United States spending on sports footwear in billions of dollars. Use $x=0$ for 2005 and $x=10$ for 2015.`,
+    workedAfterGraph: String.raw`### Step 2. Estimate the rate from the graph.
+
+Read about $15.5$ billion dollars in 2005 and $21$ billion dollars in 2015. Spending rose by about $5.5$ billion dollars over $10$ years.
+
+$$
+\frac{21-15.5}{10-0}\approx 0.55
+$$
+
+### Step 3. Verify the estimate with the labeled values.
+
+The labels give $15.72$ billion dollars in 2005 and $20.99$ billion dollars in 2015.
+
+$$
+\frac{20.99-15.72}{10-0}=\frac{5.27}{10}=0.527
+$$
+
+### Step 4. Interpret the rate.
+
+From 2005 to 2015, United States spending on sports footwear increased by an average of $0.527$ billion dollars per year. That is $527$ million dollars per year.`,
     workedGraph: {
       domain: [0, 10],
       range: [14, 22],

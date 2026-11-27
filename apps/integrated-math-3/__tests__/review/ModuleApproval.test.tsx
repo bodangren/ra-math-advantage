@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 import { ModuleApproval } from "../../review/ModuleApproval";
+import { lesson11Examples } from "../../curriculum/lesson-1-1-revised";
 import { phaseDecisions } from "../../review/types";
 import type { ApprovalCatalog } from "../../review/types";
 
@@ -37,6 +38,42 @@ const catalog: ApprovalCatalog = {
     },
   ],
 };
+
+it("shows Worked 1 as math steps with the table before the plot and the range after the plot", () => {
+  const [first] = lesson11Examples;
+  const { container } = render(
+    <ModuleApproval
+      catalog={{
+        ...catalog,
+        cases: [
+          {
+            ...catalog.cases[0],
+            workedSequence: true,
+            modes: {
+              ...catalog.cases[0].modes,
+              worked: [
+                { id: "steps", label: "Steps", markdown: first.worked },
+                { id: "plot", label: "Graph", componentKey: "lesson-1-1-practice" },
+                { id: "conclusion", label: "Conclusion", markdown: first.workedAfterGraph },
+              ],
+            },
+          },
+        ],
+      }}
+      initialDecisions={{}}
+      saveDecision={vi.fn()}
+    />,
+  );
+  const section = within(screen.getByRole("tabpanel"));
+  expect(section.getAllByRole("heading", { name: /^Step [1-5]\./ })).toHaveLength(5);
+  const table = section.getByRole("table");
+  expect(within(table).getAllByRole("row")).toHaveLength(6);
+  const plot = section.getByText("teaching component mounted");
+  const range = section.getByRole("heading", { name: /^Step 5\./ });
+  expect(table.compareDocumentPosition(plot) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(plot.compareDocumentPosition(range) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(container.querySelectorAll(".katex").length).toBeGreaterThan(8);
+});
 
 it("opens one example, saves separate decisions, and requires rejection feedback", async () => {
   const save = vi.fn(async () => undefined);
@@ -108,6 +145,17 @@ it("keeps the earlier review available without applying it to the revised phase"
   expect(phaseDecisions(currentCatalog, stored, true)).toEqual({
     "quadratic:worked": stored["test:quadratic:worked"],
   });
+});
+
+it("gives a new revision only to Worked while keeping the practice decision", () => {
+  const [first] = catalog.cases;
+  const entry = { ...first, reviewRevision: "v2", phaseReviewRevisions: { worked: "steps" } };
+  const current = { ...catalog, cases: [entry] };
+  const rejection = { status: "rejected", feedback: "Show the table." } as const;
+  const approval = { status: "approved", feedback: "" } as const;
+  const stored = { "v2:quadratic:worked": rejection, "v2:quadratic:guided": approval };
+  expect(phaseDecisions(current, stored)).toEqual({ "quadratic:guided": approval });
+  expect(phaseDecisions(current, stored, true)).toEqual({ "quadratic:worked": rejection });
 });
 
 it("uses the latest legacy decision for each phase, then gives phase decisions priority", () => {

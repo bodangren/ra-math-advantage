@@ -8,6 +8,7 @@ import {
   canApprove,
   decisionKey,
   phaseDecisions,
+  phaseReviewRevision,
   reviewModes,
   type ApprovalCatalog,
   type Decisions,
@@ -93,10 +94,6 @@ async function serve(req: IncomingMessage, res: ServerResponse) {
   const { exampleId, mode: requestedMode, status, feedback } = submitted;
   const example = catalog.cases.find((item) => item.id === exampleId);
   const mode = reviewModes.find((value) => value === requestedMode);
-  if (example?.reviewRevision && submitted.revision !== example.reviewRevision) {
-    reply(res, 409, { error: "Reload the report to review this revision." });
-    return;
-  }
   if (
     !example ||
     !mode ||
@@ -110,8 +107,13 @@ async function serve(req: IncomingMessage, res: ServerResponse) {
     return;
   }
 
+  const revision = phaseReviewRevision(catalog, example, mode);
+  if (revision !== catalog.revision && submitted.revision !== revision) {
+    reply(res, 409, { error: "Reload the report to review this revision." });
+    return;
+  }
   const decisions = readDecisions(path);
-  decisions[`${example.reviewRevision ?? catalog.revision}:${decisionKey(example.id, mode)}`] = {
+  decisions[`${revision}:${decisionKey(example.id, mode)}`] = {
     status,
     feedback: status === "rejected" ? feedback.trim() : "",
     savedAt: new Date().toISOString(),

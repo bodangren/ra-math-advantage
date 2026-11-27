@@ -7,6 +7,16 @@ import { convexToJson, v, type Value } from "convex/values";
 import { internalMutation, type MutationCtx } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 
+// Exact prose from the first v2 seed. Use it to preserve custom lesson content.
+const initialWorkedV2 = [
+  "For f(x) = x² + 2x − 3, a = 1 and b = 2. The axis is x = −b/(2a) = −1. Since a > 0, the vertex is a minimum. f(−1) = −4, so the vertex is (−1, −4). Choose offsets 1 and 2 from the axis. The symmetric inputs are −3, −2, −1, 0, and 1. Their outputs are 0, −3, −4, −3, and 0. Plot these points and draw the upward-opening parabola. A quadratic is defined for every real x, so the domain is (−∞, ∞). Its least output is −4, so the range is [−4, ∞).",
+  "The red graph of f has vertex (3, 5), so its maximum value is 5. Function g has vertex (1, 2) and y-intercept (0, −1). The axis is x = 1. Reflect (0, −1) across the axis to get (2, −1). Both points lie below the vertex, so the blue parabola opens down and has maximum value 2. The maximum of f is greater because 5 > 2.",
+  "A ski resort sells 680 passes at 120 dollars each. It expects to sell 20 fewer passes for each increase of 5 dollars. Let x be the number of increases. Use the continuous model for the domain and range. The price is 120 + 5x dollars and sales are 680 − 20x passes. Revenue is P(x) = (120 + 5x)(680 − 20x) = −100x² + 1000x + 81,600. The axis is x = −1000/[2(−100)] = 5. Since a = −100 < 0, the vertex is a maximum. The price is 120 + 5(5) = 145 dollars, and the revenue is P(5) = 84,100 dollars. Sales cannot be negative, so 680 − 20x ≥ 0; with x ≥ 0, the feasible domain is [0, 34]. The endpoint revenues are P(0) = 81,600 and P(34) = 0. The feasible revenue range is [0, 84,100] dollars.",
+  "Find the average rate for f(x) = −x² + 2x − 1 on [−4, 4]. First calculate f(−4) = −16 − 8 − 1 = −25 and f(4) = −16 + 8 − 1 = −9. Divide the change in output by the change in input. The rate is [−9 − (−25)]/[4 − (−4)] = 16/8 = 2.",
+  "Find the average rate of change from x = 2 to x = 5.\n\n| x | f(x) |\n|---:|---:|\n| 2 | 7 |\n| 3 | 12 |\n| 4 | 19 |\n| 5 | 28 |\n\nRead f(2) = 7 and f(5) = 28 from the endpoint rows. The output changes by 28 − 7 = 21 while the input changes by 5 − 2 = 3. The average rate is 21/3 = 7 output units per input unit.",
+  "On the footwear graph, spending is 15.72 billion dollars in 2005 and 20.99 billion dollars in 2015. The graph suggests an increase of about 5.5 billion dollars over 10 years, so the estimated average rate is about 0.55 billion dollars per year. The exact calculation is (20.99 − 15.72)/(10 − 0) = 5.27/10 = 0.527 billion dollars per year. Thus, from 2005 to 2015, United States spending on sports footwear increased by an average of 527 million dollars per year.",
+];
+
 type Example = (typeof lesson11Examples)[number];
 type Lesson11Mode = "worked" | "guided" | "independent";
 
@@ -183,6 +193,15 @@ export async function seedLesson11PracticeV2(
                       },
                     ]
                   : []),
+                ...(example.workedAfterGraph
+                  ? [
+                      {
+                        sequenceOrder: activityId ? 3 : 2,
+                        sectionType: "text" as const,
+                        content: { markdown: example.workedAfterGraph },
+                      },
+                    ]
+                  : []),
               ]
             : [
                 {
@@ -206,6 +225,15 @@ export async function seedLesson11PracticeV2(
               ...section,
               createdAt: now,
             });
+          } else if (
+            mode === "worked" &&
+            section.sequenceOrder === 1 &&
+            found[0].sectionType === "text" &&
+            sameStoredContent(found[0].content, {
+              markdown: `## ${example.title}\n\n${initialWorkedV2[number - 1]}`,
+            })
+          ) {
+            await ctx.db.patch(found[0]._id, { content: section.content });
           } else if (
             found[0].sectionType !== section.sectionType ||
             !sameStoredContent(found[0].content, section.content)
