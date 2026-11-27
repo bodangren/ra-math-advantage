@@ -482,7 +482,9 @@ export const completePhase = internalMutation({
       ((lesson.slug === IM3_SELECTED_LESSON_SLUG &&
         typeof phase.metadata?.lesson11Example === "number") ||
         (lesson.slug === "module-1-lesson-2" &&
-          typeof phase.metadata?.lesson12Example === "number")) &&
+          typeof phase.metadata?.lesson12Example === "number") ||
+        (lesson.slug === "module-1-lesson-3" &&
+          typeof phase.metadata?.lesson13Example === "number")) &&
       (phase.phaseType === "guided_practice" || phase.phaseType === "independent_practice")
     ) {
       const section = await ctx.db

@@ -163,6 +163,17 @@ export function lessonZeroEstimate(
   return left + (right - left) / 2;
 }
 
+function normalizeFraction(value: string): string | null {
+  const parts = value.match(/^([+-]?)(\d+)\/([+-]?)(\d+)$/);
+  if (!parts) return null;
+  const [, numeratorSign, rawNumerator, denominatorSign, rawDenominator] = parts;
+  const numerator = rawNumerator.replace(/^0+(?=\d)/, "");
+  const denominator = rawDenominator.replace(/^0+(?=\d)/, "");
+  if (denominator === "0") return null;
+  const negative = numerator !== "0" && (numeratorSign === "-") !== (denominatorSign === "-");
+  return `${negative ? "-" : ""}${numerator}/${denominator}`;
+}
+
 function matches(raw: unknown, expected: ExpectedAnswer): boolean {
   if (typeof expected === "number") return Math.abs(lesson11NumericInput(raw) - expected) <= 1e-8;
   if (!Array.isArray(expected) && typeof expected === "object") {
@@ -177,6 +188,10 @@ function matches(raw: unknown, expected: ExpectedAnswer): boolean {
       (key.startsWith("x=") && lesson11NumericInput(value) === lesson11NumericInput(key))
     )
       return true;
+    if (key.includes("/") && value.includes("/")) {
+      const expectedFraction = normalizeFraction(key);
+      if (expectedFraction) return normalizeFraction(value) === expectedFraction;
+    }
     const requiresZeroEquation = /^0=|=0$/.test(key);
     if (requiresZeroEquation !== /^0=|=0$/.test(value)) return false;
     const expectedPolynomial = practicePolynomial(key);

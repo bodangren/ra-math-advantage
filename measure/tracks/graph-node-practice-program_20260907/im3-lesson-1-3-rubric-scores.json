@@ -1,0 +1,247 @@
+{
+  "lesson-3-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Worked simplifies √−294 to 7i√6 with the factorization and square-free check. Rendered approval report passed desktop and mobile checks for KaTeX, layout, and ordered Worked content.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "√−108 requires largest square factor 36, i, coefficient 6, and radicand 3. The cue leaves factor selection to the student. Rendered approval report passed desktop and mobile checks for response order, labeled blank fields, and phase cues; server tests passed correct and plausible wrong responses. Signed-in feedback, saved grades, and reload remain unverified. Observed UI gap: success shows only “Responses submitted.” and drops score/maxScore, so part-level feedback is not visible. Signed-in persistence and reload remain unverified.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "√−200 is a fresh radical with answers 100, i, 10, and 2. It retains the same decisions without a private hint. Rendered approval report passed desktop and mobile checks for response order, labeled blank fields, and phase cues; server tests passed correct and plausible wrong responses. Signed-in feedback, saved grades, and reload remain unverified. Observed UI gap: success shows only “Responses submitted.” and drops score/maxScore, so part-level feedback is not visible. Signed-in persistence and reload remain unverified.",
+      "critical": []
+    }
+  },
+  "lesson-3-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Worked rewrites both radicals, uses i² = −1, and simplifies the product to −5√6. Rendered approval report passed desktop and mobile checks for KaTeX, layout, and ordered Worked content.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "The factor forms for √−12 and √−10, i², and product parts are correct. The prompt leaves factorization and combination decisions. Rendered approval report passed desktop and mobile checks for response order, labeled blank fields, and phase cues; server tests passed correct and plausible wrong responses. Signed-in feedback, saved grades, and reload remain unverified. Observed UI gap: success shows only “Responses submitted.” and drops score/maxScore, so part-level feedback is not visible. Signed-in persistence and reload remain unverified.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "The √−20 and √−18 product is fresh; its factor forms and −6√10 result are correct. Rendered approval report passed desktop and mobile checks for response order, labeled blank fields, and phase cues; server tests passed correct and plausible wrong responses. Signed-in feedback, saved grades, and reload remain unverified. Observed UI gap: success shows only “Responses submitted.” and drops score/maxScore, so part-level feedback is not visible. Signed-in persistence and reload remain unverified.",
+      "critical": []
+    }
+  },
+  "lesson-3-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Worked isolates x², gives both roots, and checks both in the original equation. Rendered approval report passed desktop and mobile checks for KaTeX, layout, and ordered Worked content.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "For 3x²+27=0, the isolated value is −9 and roots are ±3i; substitution gives zero. The hint leaves the equation-solving steps to the student. Rendered approval report passed desktop and mobile checks for response order, labeled blank fields, and phase cues; server tests passed correct and plausible wrong responses. Signed-in feedback, saved grades, and reload remain unverified. Observed UI gap: success shows only “Responses submitted.” and drops score/maxScore, so part-level feedback is not visible. Signed-in persistence and reload remain unverified.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "5x²+125=0 is fresh and gives x²=−25 and roots ±5i, with both checked. Rendered approval report passed desktop and mobile checks for response order, labeled blank fields, and phase cues; server tests passed correct and plausible wrong responses. Signed-in feedback, saved grades, and reload remain unverified. Observed UI gap: success shows only “Responses submitted.” and drops score/maxScore, so part-level feedback is not visible. Signed-in persistence and reload remain unverified.",
+      "critical": []
+    }
+  },
+  "lesson-3-example-4": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Worked matches real and imaginary parts, solves x=4 and y=7, and checks both parts. Rendered approval report passed desktop and mobile checks for KaTeX, layout, and ordered Worked content.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "For 9+12i=3x+4yi, the matching equations and x=y=3 are correct. The cue identifies what to match but leaves equation formation and solving. Rendered approval report passed desktop and mobile checks for response order, labeled blank fields, and phase cues; server tests passed correct and plausible wrong responses. Signed-in feedback, saved grades, and reload remain unverified. Observed UI gap: success shows only “Responses submitted.” and drops score/maxScore, so part-level feedback is not visible. Signed-in persistence and reload remain unverified.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "The fresh equation gives 5+y=9 and 3x−7=−3, so y=4 and x=4/3. It asks for both matching equations and values. Rendered approval report passed desktop and mobile checks for response order, labeled blank fields, and phase cues; server tests passed correct and plausible wrong responses. Signed-in feedback, saved grades, and reload remain unverified. Observed UI gap: success shows only “Responses submitted.” and drops score/maxScore, so part-level feedback is not visible. Signed-in persistence and reload remain unverified.",
+      "critical": []
+    }
+  },
+  "lesson-3-example-5": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Worked distributes the subtraction sign in the textbook example and also demonstrates the source practice sum; both results are correct. Rendered approval report passed desktop and mobile checks for KaTeX, layout, and ordered Worked content.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "Fresh sum gives 11−5i. The difference gives 2+i, with distributed terms −3 and +2i. The prompt leaves signed-term decisions to the student. Rendered approval report passed desktop and mobile checks for response order, labeled blank fields, and phase cues; server tests passed correct and plausible wrong responses. Signed-in feedback, saved grades, and reload remain unverified. Observed UI gap: success shows only “Responses submitted.” and drops score/maxScore, so part-level feedback is not visible. Signed-in persistence and reload remain unverified.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "Fresh sum gives 10−5i. The difference gives −12+9i, with distributed terms −1 and +5i. It does not repeat Guided's solved values. Rendered approval report passed desktop and mobile checks for response order, labeled blank fields, and phase cues; server tests passed correct and plausible wrong responses. Signed-in feedback, saved grades, and reload remain unverified. Observed UI gap: success shows only “Responses submitted.” and drops score/maxScore, so part-level feedback is not visible. Signed-in persistence and reload remain unverified.",
+      "critical": []
+    }
+  },
+  "lesson-3-example-6": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Worked shows all four products for (2+3i)(4−i), then applies V=CI to the source circuit and gives 31−j volts. Rendered approval report passed desktop and mobile checks for KaTeX, layout, and ordered Worked content.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "The fresh generic product is 14+2i. The fresh circuit product is 5+5j volts. The fields cover both four-term products and the square rule. Rendered approval report passed desktop and mobile checks for response order, labeled blank fields, and phase cues; server tests passed correct and plausible wrong responses. Signed-in feedback, saved grades, and reload remain unverified. Observed UI gap: success shows only “Responses submitted.” and drops score/maxScore, so part-level feedback is not visible. Signed-in persistence and reload remain unverified.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "Fresh generic product is 18−13i. Fresh circuit product is 5+10j volts. Both prompts retain the required multiplication and voltage decisions. Rendered approval report passed desktop and mobile checks for response order, labeled blank fields, and phase cues; server tests passed correct and plausible wrong responses. Signed-in feedback, saved grades, and reload remain unverified. Observed UI gap: success shows only “Responses submitted.” and drops score/maxScore, so part-level feedback is not visible. Signed-in persistence and reload remain unverified.",
+      "critical": []
+    }
+  },
+  "lesson-3-example-7": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Worked multiplies by the conjugate, replaces i², and gives 10/13+15i/13. Rendered approval report passed desktop and mobile checks for KaTeX, layout, and ordered Worked content.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "For 2i/(−4+3i), conjugate is −4−3i, numerator is 6−8i, denominator is 25, and quotient is 6/25−8i/25. Rendered approval report passed desktop and mobile checks for response order, labeled blank fields, and phase cues; server tests passed correct and plausible wrong responses. Signed-in feedback, saved grades, and reload remain unverified. Observed UI gap: success shows only “Responses submitted.” and drops score/maxScore, so part-level feedback is not visible. Signed-in persistence and reload remain unverified.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "For 4i/(1−2i), conjugate is 1+2i, numerator is −8+4i, denominator is 5, and quotient is −8/5+4i/5. Rendered approval report passed desktop and mobile checks for response order, labeled blank fields, and phase cues; server tests passed correct and plausible wrong responses. Signed-in feedback, saved grades, and reload remain unverified. Observed UI gap: success shows only “Responses submitted.” and drops score/maxScore, so part-level feedback is not visible. Signed-in persistence and reload remain unverified.",
+      "critical": []
+    }
+  }
+}

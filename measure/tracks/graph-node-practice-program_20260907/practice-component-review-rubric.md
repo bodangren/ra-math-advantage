@@ -93,4 +93,12 @@ node apps/integrated-math-3/review/lint-lesson-1-1.mjs --lesson=1-2
 
 Lesson 1-2 checks that the Worked tables and graphs agree in Examples 1–3. It uses the keyboard to plot and clear a point on each practice graph. It checks that the zero tool rejects bounds on the same side of a crossing. It also checks that the tool finds the positive zero for valid bounds and that the report shows the phase score and its notes.
 
+Run the same lint for all 21 Lesson 1-3 phases.
+
+```sh
+node apps/integrated-math-3/review/lint-lesson-1-1.mjs --lesson=1-3
+```
+
+Lesson 1-3 verifies display math in each Worked phase and the required response fields in both practice phases. It uses a Guided hint and submits a test response through each practice preview at both viewport widths. Use signed-in tests to verify saved grades and feedback.
+
 Use the lint output as evidence for the checks it exercised. A reviewer still checks mathematical accuracy, source alignment, and whether a cue does the student's work. Verify saved responses and grades through a signed-in student session.

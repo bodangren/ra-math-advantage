@@ -5,7 +5,9 @@ const args = process.argv.slice(2);
 const urlArgument = args.find((argument) => !argument.startsWith("--"));
 const lessonArgument = args.find((argument) => argument.startsWith("--lesson="));
 const lesson = lessonArgument?.split("=")[1] ?? "1-1";
-assert.ok(["1-1", "1-2"].includes(lesson), "Use --lesson=1-1 or --lesson=1-2.");
+const exampleCounts = { "1-1": 6, "1-2": 5, "1-3": 7 };
+assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1, --lesson=1-2, or --lesson=1-3.");
+const lessonNumber = Number(lesson.split("-")[1]);
 const url = new URL(urlArgument ?? "http://127.0.0.1:4177/");
 const modes = ["worked", "guided", "independent"];
 const requirements = [
@@ -35,6 +37,59 @@ const lesson12Requirements = {
   4: { worked: { table: true }, guided: { table: true }, independent: { table: true } },
   5: { worked: { graph: true }, guided: { graph: true }, independent: { graph: true } },
 };
+const lesson13RequiredFields = {
+  1: ["square-factor", "imaginary-unit", "imaginary-coefficient", "radical-factor"],
+  2: [
+    "left-coefficient",
+    "left-radicand",
+    "right-coefficient",
+    "right-radicand",
+    "imaginary-unit-squared",
+    "real-coefficient",
+    "radical-factor",
+  ],
+  3: [
+    "isolated-square",
+    "positive-imaginary-root",
+    "negative-imaginary-root",
+    "root-square-check",
+    "root-check",
+  ],
+  4: ["real-match", "imaginary-match", "x", "y"],
+  5: [
+    "sum-real-part",
+    "sum-imaginary-coefficient",
+    "distributed-real-part",
+    "distributed-imaginary-coefficient",
+    "difference-real-part",
+    "difference-imaginary-coefficient",
+  ],
+  6: [
+    "product-real-term",
+    "product-first-imaginary-term",
+    "product-second-imaginary-term",
+    "product-square-term",
+    "i-square",
+    "real-part",
+    "imaginary-coefficient",
+    "voltage-real-term",
+    "voltage-first-imaginary-term",
+    "voltage-second-imaginary-term",
+    "voltage-square-term",
+    "j-square",
+    "voltage-real-part",
+    "voltage-imaginary-coefficient",
+  ],
+  7: [
+    "conjugate-real-part",
+    "conjugate-imaginary-coefficient",
+    "real-numerator",
+    "imaginary-numerator",
+    "real-denominator",
+    "real-part",
+    "imaginary-coefficient",
+  ],
+};
 
 const response = await fetch(new URL("/review/catalog", url));
 assert.ok(response.ok, "The approval catalog is unavailable.");
@@ -44,13 +99,13 @@ const examples =
     ? requirements.map((_, index) =>
         catalog.cases.find((entry) => entry.id === `lesson-1-example-${index + 1}`),
       )
-    : catalog.cases.filter((entry) => entry.lesson === 2 && entry.workedSequence);
+    : catalog.cases.filter((entry) => entry.lesson === lessonNumber && entry.workedSequence);
 assert.ok(examples.length, `The approval catalog has no Lesson ${lesson} examples.`);
-if (lesson === "1-2") {
+if (lesson !== "1-1") {
   assert.deepEqual(
-    examples.map((entry) => Number(entry.id.match(/example-(\d+)$/)?.[1])).sort(),
-    [1, 2, 3, 4, 5],
-    "The approval catalog must attach Worked Examples 1–5 for Lesson 1-2.",
+    examples.map((entry) => Number(entry.id.match(/example-(\d+)$/)?.[1])).sort((a, b) => a - b),
+    Array.from({ length: exampleCounts[lesson] }, (_, index) => index + 1),
+    `The approval catalog must attach every Worked example for Lesson ${lesson}.`,
   );
 }
 const browser = await chromium.launch({ channel: "chrome" });
@@ -62,8 +117,11 @@ try {
     const page = await browser.newPage({ viewport: { width, height: 850 } });
     page.setDefaultTimeout(5000);
     await page.goto(url.href);
-    if (lesson === "1-2") {
-      await page.getByLabel("Lesson", { exact: true }).selectOption("2");
+    await page.getByRole("heading", { name: "Practice approval", exact: true }).waitFor({
+      timeout: 15000,
+    });
+    if (lesson !== "1-1") {
+      await page.getByLabel("Lesson", { exact: true }).selectOption(String(lessonNumber));
     }
     const content = page.locator(".approval-content");
     for (const [index, example] of examples.entries()) {
@@ -71,7 +129,11 @@ try {
       for (const mode of modes) {
         try {
           const required =
-            lesson === "1-1" ? requirements[index] : lesson12Requirements[number]?.[mode];
+            lesson === "1-1"
+              ? requirements[index]
+              : lesson === "1-2"
+                ? lesson12Requirements[number][mode]
+                : {};
           assert.ok(example?.modes[mode]?.length, "Required phase is missing.");
           await page.getByRole("button", { name: new RegExp(`^Worked ${number} ·`) }).click();
           await page.getByRole("tab", { name: new RegExp(`^${mode}`, "i") }).click();
@@ -103,11 +165,11 @@ try {
               );
             }
             assert.ok(await content.locator(".katex").count(), "Worked math does not render.");
-            if (lesson === "1-2") {
-              const workedVariants = example.modes.worked;
+            if (lesson === "1-3") {
+              assert.ok(steps.length >= 3, "Worked must show each calculation in steps.");
               assert.ok(
-                workedVariants.some((variant) => variant.markdown || variant.componentKey),
-                "Worked content is not attached to the example.",
+                (await content.locator(".katex-display").count()) >= 2,
+                "Worked must display the intermediate math and result.",
               );
             }
           } else {
@@ -168,11 +230,44 @@ try {
             for (const field of props.fields ?? []) {
               await content.getByLabel(field.label, { exact: true }).waitFor();
             }
-            if (lesson === "1-2") {
+            if (lesson !== "1-1") {
               assert.ok(
                 await content.locator("input:not([type=hidden]), textarea, select").count(),
                 "Practice has no visible response fields.",
               );
+            }
+            if (lesson === "1-3") {
+              assert.ok(await content.locator(".katex").count(), "Practice math does not render.");
+              const responseIds = props.fields.map(({ id }) => id);
+              assert.deepEqual(
+                responseIds,
+                lesson13RequiredFields[number],
+                "Required responses are missing or out of order.",
+              );
+              const form = content.getByRole("group", { name: "Your responses" });
+              const submit = content.getByRole("button", { name: "Submit responses" });
+              assert.ok(await submit.isDisabled(), "Practice allows an empty response.");
+              if (mode === "guided") {
+                const hint = form.locator("details").first();
+                await hint.locator("summary").click();
+                assert.ok(await hint.locator("p").isVisible(), "The Guided hint cannot be opened.");
+              }
+              for (const { label } of props.fields) {
+                const response = form.getByLabel(label, { exact: true });
+                assert.equal(
+                  await response.inputValue(),
+                  "",
+                  "A response is filled in before practice.",
+                );
+                await response.fill("-3/2 + 4i");
+                assert.equal(
+                  await response.inputValue(),
+                  "-3/2 + 4i",
+                  "The response loses typed math.",
+                );
+              }
+              await submit.click();
+              await content.getByText("Preview response received.", { exact: true }).waitFor();
             }
           }
 
@@ -285,7 +380,10 @@ try {
             );
           }
 
-          if (mode === "worked" && (lesson === "1-1" ? number === 1 : number <= 3)) {
+          if (
+            mode === "worked" &&
+            ((lesson === "1-1" && number === 1) || (lesson === "1-2" && number <= 3))
+          ) {
             const pairs = await table.locator("tbody tr").evaluateAll((rows) =>
               rows.map((row) => {
                 const cells = [...row.cells];

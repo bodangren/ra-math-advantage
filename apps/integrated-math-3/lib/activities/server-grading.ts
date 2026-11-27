@@ -1,6 +1,7 @@
 import { normalizeSeedProps } from "./seed-props";
 import { lesson11Examples } from "../../curriculum/lesson-1-1-revised";
 import { lesson12Examples } from "../../curriculum/lesson-1-2-revised";
+import { lesson13Examples } from "../../curriculum/lesson-1-3-revised";
 import {
   gradeLesson11Practice,
   lesson11ActivityId,
@@ -536,6 +537,10 @@ export function gradeServerOwnedSubmission(
       lesson12Examples.find(
         ({ number }) =>
           `math.im3.lesson.1.2.example-${number}.${mode}` === activity.stableActivityId,
+      ) ??
+      lesson13Examples.find(
+        ({ number }) =>
+          `math.im3.lesson.1.3.example-${number}.${mode}` === activity.stableActivityId,
       );
     if (
       !example ||

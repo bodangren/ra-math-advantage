@@ -362,7 +362,7 @@
       "objective": "Choose the denominator's complex conjugate. Multiply and simplify to exact a + bi form with a real denominator.",
       "worked": {
         "status": "meets",
-        "finding": "The explanation chooses 1 + i, rationalizes the denominator to 2, and gives 1/2 + (5/2)i. The stepper gives equivalent decimals. Retain the exact fraction in the final display."
+        "finding": "The original lesson shows the method with a different quotient. Restore the Reveal quotient 5i/(3 + 2i), use the conjugate 3 − 2i, and give the exact result 10/13 + (15/13)i."
       },
       "guided": {
         "status": "missing",
