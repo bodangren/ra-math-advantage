@@ -19,6 +19,12 @@ import {
 const modeLabels = { worked: "Worked", guided: "Guided", independent: "Independent" } as const;
 const decisionLabels = { approved: "Approved", rejected: "Not approved" } as const;
 const componentModes = { worked: "teaching", guided: "guided", independent: "practice" } as const;
+const auditLabels = {
+  meets: "Meets the objective",
+  partial: "Partially meets the objective",
+  fails: "Fails the objective",
+  missing: "Missing",
+} as const;
 
 class PreviewBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
@@ -130,6 +136,7 @@ export function ModuleApproval({ catalog, initialDecisions, saveDecision }: Modu
   const variant = variants[variantIndex];
   const isWorkedSequence = example.workedSequence && mode === "worked";
   const previews = isWorkedSequence ? variants : variant ? [variant] : [];
+  const audit = example.phaseAudit;
   const findings = [
     ...(example.findings ?? []),
     ...previews.flatMap((preview) => (preview.finding ? [preview.finding] : [])),
@@ -332,6 +339,24 @@ export function ModuleApproval({ catalog, initialDecisions, saveDecision }: Modu
             aria-labelledby={`${id}-tab-${mode}`}
           >
             <div className="approval-content">
+              {audit && (
+                <section className="approval-phase-audit" aria-label="Phase audit">
+                  <h3>The objective</h3>
+                  <p>{audit.objective}</p>
+                  <h3 data-outcome={audit[mode].status}>
+                    {modeLabels[mode]} · {auditLabels[audit[mode].status]}
+                  </h3>
+                  <p>{audit[mode].finding}</p>
+                  <details>
+                    <summary>Source evidence</summary>
+                    <ul>
+                      {audit.sources.map((source) => (
+                        <li key={source}>{source}</li>
+                      ))}
+                    </ul>
+                  </details>
+                </section>
+              )}
               {!isWorkedSequence && variants.length > 1 && (
                 <div className="approval-variant">
                   <label htmlFor={`${id}-version`}>Version</label>
@@ -446,7 +471,7 @@ export function ModuleApproval({ catalog, initialDecisions, saveDecision }: Modu
                 )}
               </form>
 
-              {findings.length > 0 && (
+              {!audit && findings.length > 0 && (
                 <section className="approval-findings" aria-label="Audit findings">
                   <h3>Audit findings</h3>
                   {findings.map((finding, index) => (

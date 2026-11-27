@@ -8,6 +8,9 @@ from pathlib import Path
 
 APP = Path(__file__).resolve().parents[1]
 GRAPH = APP / "curriculum/skill-graph/module-1"
+PHASE_AUDIT = (
+    APP.parents[1] / "measure/tracks/graph-node-practice-program_20260907/im3-module-1-phase-audit.json"
+)
 MODES = {
     "worked_example": "worked",
     "guided_practice": "guided",
@@ -23,22 +26,6 @@ LESSONS = (
     "Quadratic Inequalities",
     "Systems of Quadratic Equations",
 )
-
-OPENING_FINDINGS = {
-    "math.im3.skill.1.1.graph-quadratic-functions": {
-        "text": "Guided and Independent do not meet the objective for the full example. Both prescribe the x-values and record only table values and points. Guided must help the student find the axis and choose x-values on both sides. Independent must require those choices without prompts. Both must ask for the graph, domain, and range.",
-        "source": "Reveal IM3, printed p. 4, Example 1 · Int3_0101_practice.docx, exercises 1–6 and 27–32",
-    },
-    "lesson-1-example-1": {
-        "text": "Worked splits one objective across two equations and repeats the first graph. Demonstrate the complete process with f(x) = x² + 2x − 3. Find x = −1, choose symmetric x-values, plot the points, and state the domain and range for that graph. Add Guided and Independent phases that require these responses.",
-        "source": "Reveal IM3, printed p. 4, Example 1 · Int3_0101_practice.docx, exercises 1–6 and 27–32",
-    },
-    "lesson-1-example-2": {
-        "text": "Worked displays only the first function. Show how to find its maximum of 5, sketch the second function using its vertex and reflected intercept, then compare 5 with 2. Add Guided and Independent phases that require both extrema and an explanation of the comparison.",
-        "source": "Reveal IM3, printed p. 4, Example 2 · Int3_0101_practice.docx, exercises 7–10 · F-IF.C.9",
-    },
-}
-
 
 def read(path):
     return json.loads(Path(path).read_text())
@@ -257,11 +244,6 @@ def build(seeds, item_review, component_review, ids, revision):
         cases.extend(worked_cases)
         cases.extend(graph_cases.values())
 
-    for example in cases:
-        note = OPENING_FINDINGS.get(example["id"])
-        if note:
-            example["findings"].insert(0, note)
-
     return {
         "module": 1,
         "title": "Quadratic Functions",
@@ -271,16 +253,39 @@ def build(seeds, item_review, component_review, ids, revision):
     }
 
 
+def attach_phase_audit(catalog, audit):
+    rows = audit["examples"] + audit["skills"]
+    by_id = {row["id"]: row for row in rows}
+    expected = {case["id"] for case in catalog["cases"]}
+    if len(by_id) != len(rows) or by_id.keys() != expected:
+        raise ValueError("The phase audit must have one record for every catalog case.")
+
+    status_values = {"meets", "partial", "fails", "missing"}
+    for case in catalog["cases"]:
+        row = by_id[case["id"]]
+        if not row["objective"].strip() or not row["sources"]:
+            raise ValueError(f"{case['id']} needs an objective and source evidence.")
+        for mode in MODES.values():
+            result = row[mode]
+            if result["status"] not in status_values or not result["finding"].strip():
+                raise ValueError(f"{case['id']} needs a finding for {mode}.")
+            if not case["modes"][mode] and result["status"] != "missing":
+                raise ValueError(f"{case['id']} has no preview for {mode}.")
+        case["phaseAudit"] = {key: value for key, value in row.items() if key != "id"}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seeds", required=True)
     parser.add_argument("--items", required=True)
     parser.add_argument("--components", required=True)
     parser.add_argument("--ids", required=True)
+    parser.add_argument("--phase-audit", type=Path, default=PHASE_AUDIT)
     parser.add_argument("--revision", help="Git revision of the lesson content in the seed capture")
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
     revision = args.revision or subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=APP, text=True).strip()
     catalog = build(read(args.seeds), read(args.items), read(args.components), read(args.ids)["entries"], revision)
+    attach_phase_audit(catalog, read(args.phase_audit))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n")

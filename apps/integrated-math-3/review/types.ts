@@ -13,6 +13,16 @@ export interface AuditFinding {
   source?: string;
 }
 
+export interface PhaseFinding {
+  status: "meets" | "partial" | "fails" | "missing";
+  finding: string;
+}
+
+export type PhaseAudit = Record<ReviewMode, PhaseFinding> & {
+  objective: string;
+  sources: string[];
+};
+
 export interface ReviewVariant {
   id: string;
   label: string;
@@ -32,6 +42,7 @@ export interface ReviewCase {
   skillId?: string;
   source?: string;
   findings?: AuditFinding[];
+  phaseAudit?: PhaseAudit;
   relatedCases?: string[];
   workedSequence?: boolean;
 }

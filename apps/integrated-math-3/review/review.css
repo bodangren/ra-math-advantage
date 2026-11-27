@@ -214,6 +214,39 @@
   min-width: 0;
   padding: clamp(15px, 2.5vw, 28px);
 }
+.approval-phase-audit {
+  margin-bottom: 20px;
+  padding: 14px 16px;
+  border: 1px solid var(--review-line);
+  border-radius: 6px;
+  background: var(--review-paper);
+  font-size: 0.9rem;
+}
+.approval-phase-audit h3 {
+  margin: 0 0 4px;
+  font-weight: 700;
+}
+.approval-phase-audit h3[data-outcome] {
+  margin-top: 12px;
+  color: var(--review-accent);
+}
+.approval-phase-audit h3[data-outcome="meets"] {
+  color: var(--review-forest);
+}
+.approval-phase-audit details {
+  margin-top: 9px;
+  color: var(--review-muted);
+  font-size: 0.82rem;
+}
+.approval-phase-audit summary {
+  width: fit-content;
+  cursor: pointer;
+}
+.approval-phase-audit ul {
+  margin: 5px 0 0 17px;
+  list-style: disc;
+  overflow-wrap: anywhere;
+}
 .approval-variant {
   max-width: 460px;
   margin-bottom: 13px;

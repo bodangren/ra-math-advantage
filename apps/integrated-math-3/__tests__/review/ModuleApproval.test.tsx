@@ -156,3 +156,36 @@ it("shows the complete attached Worked sequence and counts missing lesson practi
     screen.getByText("No Guided activity is attached to this lesson example."),
   ).toBeInTheDocument();
 });
+
+it("shows the objective, current phase outcome, and its evidence next to the preview", () => {
+  const [example] = catalog.cases;
+  render(
+    <ModuleApproval
+      catalog={{
+        ...catalog,
+        cases: [
+          {
+            ...example,
+            phaseAudit: {
+              objective: "Find the axis and choose symmetric inputs.",
+              worked: { status: "partial", finding: "Show how to find the axis." },
+              guided: { status: "fails", finding: "Require the student to enter the axis." },
+              independent: { status: "missing", finding: "Add a new equation." },
+              sources: ["Reveal IM3, printed p. 4, Example 1"],
+            },
+          },
+        ],
+      }}
+      initialDecisions={{ "quadratic:worked": { status: "approved", feedback: "" } }}
+      saveDecision={vi.fn()}
+    />,
+  );
+  const audit = within(screen.getByRole("region", { name: "Phase audit" }));
+  expect(audit.getByText("Find the axis and choose symmetric inputs.")).toBeInTheDocument();
+  expect(audit.getByText("Show how to find the axis.")).toBeInTheDocument();
+  expect(audit.getByText("Reveal IM3, printed p. 4, Example 1")).toBeInTheDocument();
+  expect(screen.getByRole("radio", { name: "Approve" })).toBeChecked();
+  fireEvent.click(screen.getByRole("tab", { name: /^Guided/ }));
+  expect(audit.getByText("Require the student to enter the axis.")).toBeInTheDocument();
+  expect(audit.queryByText("Show how to find the axis.")).not.toBeInTheDocument();
+});

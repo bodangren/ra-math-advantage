@@ -1,0 +1,1729 @@
+{
+  "examples": [
+    {
+      "id": "lesson-1-example-1",
+      "objective": "Find the axis of symmetry and vertex. Choose symmetric inputs, calculate their outputs, and graph the quadratic. State its domain and range.",
+      "worked": {
+        "status": "partial",
+        "finding": "The lesson plots the same x² graph twice, then switches to x² + 2x − 3. The final component models the full method for the second rule. Use that one rule throughout. Use (1, 0) for the last point in the printed table."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Attach one phase that guides the student to calculate the axis and vertex, choose symmetric inputs, plot, and state domain and range. The separate graph drafts supply fixed inputs and omit domain and range."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Give a new quadratic. Require the student to choose the inputs, make the table and graph, and state domain and range. Check each response. Separate graph previews collect only parts of the task."
+      },
+      "sources": [
+        "Reveal IM3 printed p. 4, Example 1",
+        "Int3_0101_practice.docx, items 1–6 and 27–32",
+        "CCSS F-IF.C.7a, F-IF.B.5"
+      ]
+    },
+    {
+      "id": "lesson-1-example-2",
+      "objective": "Read one maximum from a graph. Sketch the second parabola from its vertex, intercept, and reflected point. Compare the two maximum values and explain why.",
+      "worked": {
+        "status": "partial",
+        "finding": "The prompt asks for a comparison, but the attached graph shows only f. Demonstrate g by reflecting (0, −1) to (2, −1) across x = 1. Then compare the maxima 5 and 2. The unattached comparison Worked preview already models that sequence."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Attach a task with a graph and a separate vertex-and-intercept description. Guide the student to sketch the second curve and submit both maxima and a reason. The separate comparison draft records only a choice."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Use new functions in different representations. Require both maxima and evidence for the comparison. Keep the reflection step when the given representation requires a sketch."
+      },
+      "sources": [
+        "Reveal IM3 printed p. 4, Example 2",
+        "Int3_0101_practice.docx, items 7–10 and 44–45",
+        "CCSS F-IF.C.9, F-IF.B.4, F-IF.C.7a"
+      ]
+    },
+    {
+      "id": "lesson-1-example-3",
+      "objective": "Build and expand the price-times-sales model. Find and interpret the vertex. State feasible inputs and outputs in context.",
+      "worked": {
+        "status": "partial",
+        "finding": "The first component shows the expansion. The next fills in the maximizing input 5, price $145, and revenue $84,100 without showing the vertex calculation. Add the calculation, why the vertex is a maximum, and the feasible domain and corresponding outputs. Call the amount revenue when no cost is given."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Guide the student to write the price and sales rules, find the maximizing input and price, and determine feasible input/output values. The separate blanks cover the model and maximum only."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Give a new sales context. Require the student to build the model, maximize it, explain the best price, and identify feasible inputs and outputs. Specify whether increases are whole steps or a continuous model."
+      },
+      "sources": [
+        "Reveal IM3 printed p. 5, Example 3",
+        "Int3_0101_practice.docx, items 11–12 and 39–41",
+        "CCSS F-BF.A.1a, F-IF.B.4, F-IF.B.5"
+      ]
+    },
+    {
+      "id": "lesson-1-example-4",
+      "objective": "Evaluate a quadratic at both endpoints. Divide the change in output by the change in input.",
+      "worked": {
+        "status": "meets",
+        "finding": "The calculator displays f(−4) = −25 and f(4) = −9. It applies the difference quotient and shows a rate of 2."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Attach the existing function-based Guided preview. It requests both endpoint outputs, presents the substitution in the quotient, and requests the rate."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Attach the existing function-based Independent preview on its new interval. It requests both endpoint outputs and the rate without step navigation."
+      },
+      "sources": [
+        "Reveal IM3 printed p. 6, Example 4",
+        "Int3_0101_practice.docx, items 13–18",
+        "CCSS F-IF.B.6"
+      ]
+    },
+    {
+      "id": "lesson-1-example-5",
+      "objective": "Read both endpoint outputs from a table and calculate the average rate over the specified interval.",
+      "worked": {
+        "status": "meets",
+        "finding": "The app uses a different table. The stepper identifies 7 and 28 at x = 2 and x = 5. It shows (28 − 7)/(5 − 2) = 7 and interprets the value."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Add a visible table and prompt the student to identify both endpoint outputs before calculating the rate."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Use a new table. Require both endpoint outputs and the rate. Verify that the mode displays the table before the student responds."
+      },
+      "sources": [
+        "Reveal IM3 printed p. 6, Example 5",
+        "Int3_0101_practice.docx, items 19–24",
+        "CCSS F-IF.B.6"
+      ]
+    },
+    {
+      "id": "lesson-1-example-6",
+      "objective": "Estimate a rate from a graph, verify the estimate with exact endpoint values, and state the direction and units in context.",
+      "worked": {
+        "status": "fails",
+        "finding": "The lesson asks for an estimate from a generic parabola, with no worked estimate, algebraic verification, or context. Restore the sports-footwear graph and show the slope estimate, the exact 0.527 billion dollars per year, and its meaning."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Add a labeled context graph. Guide the student to estimate first, use exact points to recalculate, and explain the direction and units. The graph-rate draft lacks the plotted graph and these separate fields."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Give a fresh context graph. Require an estimate, a verified rate, and a sentence with the interval, direction, and units."
+      },
+      "sources": [
+        "Reveal IM3 printed pp. 7–8, Example 6",
+        "Int3_0101_practice.docx, items 25–26, parts a–b",
+        "CCSS F-IF.B.6"
+      ]
+    },
+    {
+      "id": "lesson-2-example-1",
+      "objective": "Rewrite the equation in zero form, make a value table, graph the related function, and identify its single tangent root.",
+      "worked": {
+        "status": "meets",
+        "finding": "The attached Worked example shows the original and zero-form equations, axis x = −2, a completed table, the graph, and the one point where it touches the x-axis."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Attach the one-root preview. Guide the student to write the zero-form equation before plotting and reporting the root. The current preview supplies the related function."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Give a different repeated-root equation. Require the student to form the related function, graph it, and report the single root with an explanation."
+      },
+      "sources": [
+        "Reveal IM3 printed p. 13, Example 1",
+        "Int3_0102_practice.docx, items 3, 5, 8, and 12",
+        "CCSS A-REI.D.11"
+      ]
+    },
+    {
+      "id": "lesson-2-example-2",
+      "objective": "Represent the two numbers as x and sum minus x. Build the product equation, graph the related quadratic, and use its roots to find and verify the pair.",
+      "worked": {
+        "status": "partial",
+        "finding": "The attached example displays x(24 − x) = 143, zero form, a table, graph, and the pair 11 and 13. It skips the derivation of the second number from the sum and does not check the pair against both conditions."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Attach the graphing preview after a prompt that requires the student to write the second number and product equation. The preview currently gives the equation and records only table values, points, and roots."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Give a new sum and product. Require an equation, a graph, and the pair or an explanation that no real pair exists. Check both conditions."
+      },
+      "sources": [
+        "Reveal IM3 printed p. 14, Example 2",
+        "Int3_0102_practice.docx, items 13–14 and 50–53",
+        "CCSS A-CED.A.1, A-REI.D.11"
+      ]
+    },
+    {
+      "id": "lesson-2-example-3",
+      "objective": "Use a table and graph to locate two noninteger roots. Report the consecutive integers that bracket each root.",
+      "worked": {
+        "status": "fails",
+        "finding": "The app calls −1 and 3 approximate roots of x² − 2x − 3 even though both are exact integers. Replace this example with the bracket draft for −x² + 3x + 7. It shows the two intervals (−2, −1) and (4, 5)."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Attach the bracket-response draft. It requests a completed table, plotted points, and both intervals. Add scoring for the interval response in the student path."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Use the distinct bracket-response draft. Require both root intervals and support examples with one exact root. Verify scoring on the assigned activity."
+      },
+      "sources": [
+        "Reveal IM3 printed p. 15, Example 3",
+        "Int3_0102_practice.docx, items 15–17, 20–22, and 35–43",
+        "CCSS A-REI.D.11"
+      ]
+    },
+    {
+      "id": "lesson-2-example-4",
+      "objective": "Use sign changes in a table to bracket roots. Reduce the table increment and report both roots to the requested precision.",
+      "worked": {
+        "status": "fails",
+        "finding": "The stepper substitutes the exact integers −1 and 3. It has no sign-change table or refinement. Restore the table for −x² + 5x − 1 and show how smaller increments yield about 0.209 and 4.791."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Provide a table where both signs change. Guide the student to specify the brackets and refine one, then require the student to repeat the process."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Require both sign changes, refined bracket or table entries, and both roots to the requested precision. The graph-bracket draft uses integer brackets only."
+      },
+      "sources": [
+        "Reveal IM3 printed pp. 15–16, Example 4",
+        "Int3_0102_practice.docx, items 24–26 and 29–32",
+        "CCSS A-REI.D.11"
+      ]
+    },
+    {
+      "id": "lesson-2-example-5",
+      "objective": "Form a height function, use the calculator zero feature with bounds, and interpret the physically valid positive zero as landing time.",
+      "worked": {
+        "status": "fails",
+        "finding": "The lesson lists generic zero-feature steps beside y = x² − 3x − 1. It has no height model, left and right bounds, numeric result, or physical interpretation. Show the football example and explain why about 3.15 seconds is the useful root."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Use a trajectory and guide the student to write the rule, select bounds, estimate the positive zero, and state the landing time with units. The separate context draft omits the interpretation response."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Use a new trajectory. Require the student to identify the relevant zero, give the requested precision and units, and reject a root outside the physical time interval."
+      },
+      "sources": [
+        "Reveal IM3 printed p. 16, Example 5",
+        "Int3_0102_practice.docx, items 33–34 and 56–58",
+        "CCSS A-REI.D.11, F-IF.B.4"
+      ]
+    },
+    {
+      "id": "lesson-3-example-1",
+      "objective": "Factor a negative radicand and use i to give the fully simplified principal square root.",
+      "worked": {
+        "status": "partial",
+        "finding": "The lesson shows √(−16) = 4i. It omits a nonsquare radicand with a square factor. Show how √(−294) becomes 7i√6 and why the radical cannot be reduced further."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Guide the student to extract i, identify the square factor, and enter the reduced radical. Assign a radical expression."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Give a new negative radicand that retains a radical after reduction. Require exact simplified notation."
+      },
+      "sources": [
+        "Reveal IM3 printed p. 21, Example 1",
+        "Int3_0103_practice.docx, items 1–6",
+        "CCSS N-CN.A.1"
+      ]
+    },
+    {
+      "id": "lesson-3-example-2",
+      "objective": "Rewrite the square roots of negative numbers using i. Multiply, replace i² with −1, and simplify the remaining real radical.",
+      "worked": {
+        "status": "partial",
+        "finding": "The lesson shows 3i · 4i = −12. It omits the two radical rewrites and radical reduction. Add √(−10) · √(−15) and show the result −5√6."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Require both imaginary rewrites and the simplified real product. Prompt for the sign that follows from i²."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Give two new imaginary radicals. Require the exact real product in simplest radical form."
+      },
+      "sources": [
+        "Reveal IM3 printed p. 22, Example 2",
+        "Int3_0103_practice.docx, items 7–12",
+        "CCSS N-CN.A.1, N-CN.A.2"
+      ]
+    },
+    {
+      "id": "lesson-3-example-3",
+      "objective": "Isolate the squared term and use the square-root property to obtain both pure imaginary roots.",
+      "worked": {
+        "status": "partial",
+        "finding": "The lesson shows both signs and simplifies to ±5i. The equation is already isolated. Include the original-equation transformation. The graph draft for x² + 81 = 0 demonstrates that step."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Use an equation that requires moving a constant or dividing by the leading coefficient. Ask for the isolated square and both imaginary roots."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Give a new non-isolated equation. Require both distinct roots in exact notation and check that both satisfy it."
+      },
+      "sources": [
+        "Reveal IM3 printed p. 22, Example 3",
+        "Int3_0103_practice.docx, items 13–18",
+        "CCSS N-CN.C.7, A-REI.B.4b"
+      ]
+    },
+    {
+      "id": "lesson-3-example-4",
+      "objective": "Equate real parts and imaginary coefficients, then solve the resulting equations for both variables.",
+      "worked": {
+        "status": "partial",
+        "finding": "The lesson shows which parts to match, but it reads off the two values directly. Restore a case in which both matches require solving linear equations."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Ask the student to write both matching equations first. Then require the values of x and y."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Give a new equality with at least one nontrivial coefficient or constant. Require both equations or evidence of coefficient matching and both values."
+      },
+      "sources": [
+        "Reveal IM3 printed p. 23, Example 4",
+        "Int3_0103_practice.docx, items 19–24",
+        "CCSS N-CN.A.1"
+      ]
+    },
+    {
+      "id": "lesson-3-example-5",
+      "objective": "Add and subtract complex numbers by combining real parts and imaginary coefficients. Distribute the subtraction sign to both parts.",
+      "worked": {
+        "status": "partial",
+        "finding": "The attached example adds (3 + 2i) and (1 + 4i). It omits subtraction and its sign changes. Demonstrate subtracting a negative imaginary term, as the textbook does."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Guide the student to distribute the minus sign and combine the two component types. Include addition and subtraction."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Use a mixed set of new sums and differences. Require each exact result in a + bi form."
+      },
+      "sources": [
+        "Reveal IM3 printed p. 24, Example 5",
+        "Int3_0103_practice.docx, items 25–30",
+        "CCSS N-CN.A.2"
+      ]
+    },
+    {
+      "id": "lesson-3-example-6",
+      "objective": "Multiply two complex binomials. Use i² or j² = −1 and combine like terms. Apply the product in a voltage model where the context calls for it.",
+      "worked": {
+        "status": "partial",
+        "finding": "The lesson demonstrates all four products and obtains 14 − 5i. It omits the source voltage model V = CI, the use of j, and the result in volts. Keep the generic multiplication example and add the applied source case."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Require the four terms, i² or j² substitution, and the combined result. In a circuit item, have the student substitute current and impedance and label the result."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Require an exact product for new complex inputs. Use j and units on a voltage item. Ask students to form the product before simplifying it."
+      },
+      "sources": [
+        "Reveal IM3 printed p. 24, Example 6",
+        "Int3_0103_practice.docx, items 31–34",
+        "CCSS N-CN.A.2"
+      ]
+    },
+    {
+      "id": "lesson-3-example-7",
+      "objective": "Choose the denominator's complex conjugate. Multiply and simplify to exact a + bi form with a real denominator.",
+      "worked": {
+        "status": "meets",
+        "finding": "The explanation chooses 1 + i, rationalizes the denominator to 2, and gives 1/2 + (5/2)i. The stepper gives equivalent decimals. Retain the exact fraction in the final display."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Ask for the conjugate, the real denominator, and the exact real and imaginary parts."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Give a new quotient. Require a valid conjugate or equivalent reasoning and an exact quotient in a + bi form."
+      },
+      "sources": [
+        "Reveal IM3 printed p. 24, Example 7",
+        "Int3_0103_practice.docx, items 35–37",
+        "CCSS N-CN.A.3 (+)"
+      ]
+    },
+    {
+      "id": "lesson-4-example-1",
+      "objective": "Set the equation equal to zero. Factor out the greatest common factor. Find and check both roots.",
+      "worked": {
+        "status": "partial",
+        "finding": "Worked starts with (x + 2)(x + 3) = 0. It finds both roots but skips the greatest common factor, the zero root, and the check. Restore the transformation from 12x² − 2x = x to 3x(4x − 1) = 0."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Add a prompt for the zero form, the greatest common factor, both factors, and both roots. Prompt the student to check both roots in the original equation."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Give a new expanded equation with x on both sides. Require the factorization, both roots including zero, and a check without step prompts."
+      },
+      "sources": [
+        "Reveal IM3, printed p. 27, Example 1",
+        "Int3_0104_practice.docx, exercises 1–3, 36",
+        "Common Core A-REI.B.4b and A-SSE.A.2"
+      ]
+    },
+    {
+      "id": "lesson-4-example-2",
+      "objective": "Set a monic quadratic equation equal to zero. Factor it. Find and check both roots.",
+      "worked": {
+        "status": "partial",
+        "finding": "Worked selects the correct factor pair for x² + 5x + 6 = 0 and uses the zero-product property. The equation already equals zero, and Worked does not check the roots. Restore both steps."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Ask the student to put the equation in zero form, supply the factor pair, solve both linear equations, and verify each root. The graph draft supplies a zero-form equation and gives answer choices."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Use a different expanded equation with a nonzero right side. Require zero form, both factors, both roots, and checks without choices."
+      },
+      "sources": [
+        "Reveal IM3, printed p. 28, Example 2",
+        "Int3_0104_practice.docx, exercises 4–6",
+        "Common Core A-REI.B.4b and A-SSE.B.3a"
+      ]
+    },
+    {
+      "id": "lesson-4-example-3",
+      "objective": "Use a contextual model to form a quadratic equation. Solve it by factoring and explain which root is feasible.",
+      "worked": {
+        "status": "fails",
+        "finding": "Worked solves x² = 9. It gives neither the acceleration model nor a context for choosing a root. Restore the speed conversion, the equation in seconds, both roots, and the reason 11 seconds is the feasible root."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Use a new context. Prompt the student to define the variable, reconcile units where necessary, form and factor the equation, and explain which root is feasible."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Give a new quantity problem. Require the student's equation, factorization, both candidate roots, and the feasible answer with units and a reason."
+      },
+      "sources": [
+        "Reveal IM3, printed pp. 28–29, Example 3",
+        "Int3_0104_practice.docx, exercises 7–8, 39",
+        "Common Core A-CED.A.1 and A-REI.B.4b"
+      ]
+    },
+    {
+      "id": "lesson-4-example-4",
+      "objective": "Set a quadratic with a leading coefficient other than 1 equal to zero. Factor it. Find and check both roots.",
+      "worked": {
+        "status": "partial",
+        "finding": "The attachment completes the factor-by-grouping solution through x = 1/2 and x = −3. The equation already equals zero, and neither section checks the roots. Add a nonzero right side and show both checks."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Prompt the student to write zero form, find the two numbers for splitting the middle term, write the factorization, and check the roots."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Use a different nonmonic equation. Require the student's zero form, factorization, both roots, and checks without choices."
+      },
+      "sources": [
+        "Reveal IM3, printed p. 29, Example 4",
+        "Int3_0104_practice.docx, exercises 9–14, 47",
+        "Common Core A-REI.B.4b and A-SSE.B.3a"
+      ]
+    },
+    {
+      "id": "lesson-4-example-5",
+      "objective": "Convert an equation to a difference of squares. Factor it. Find and check both real roots.",
+      "worked": {
+        "status": "partial",
+        "finding": "The explanation factors 4x² − 9. The attachment changes the expression to an equation and finds ±3/2. Use one equation throughout. Show how to obtain zero form and verify both roots in the original equation."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Ask the student to identify the two squares, give both factors, apply the zero-product property, and check both roots. The graph draft gives step choices and shows its first answer as the problem."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Use a different equation that needs rearrangement. Require zero form, both factors, both roots, and checks."
+      },
+      "sources": [
+        "Reveal IM3, printed p. 30, Example 5",
+        "Int3_0104_practice.docx, exercises 15–20",
+        "Common Core A-REI.B.4b and A-SSE.A.2"
+      ]
+    },
+    {
+      "id": "lesson-4-example-6",
+      "objective": "Recognize a perfect-square trinomial in zero form. Factor it, solve the repeated root, and check it.",
+      "worked": {
+        "status": "partial",
+        "finding": "Worked stops at the expression (x + 5)². Set a perfect-square trinomial equal to zero. Show why its repeated linear factor gives one distinct root. Check the root in the original equation."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Prompt the student to write zero form, identify the squared factor, find the single distinct root, and verify it."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Give a new expanded perfect-square equation. Require the squared factor, the root and its multiplicity, and a check."
+      },
+      "sources": [
+        "Reveal IM3, printed p. 30, Example 6",
+        "Int3_0104_practice.docx, exercises 21–26, 38",
+        "Common Core A-REI.B.4b and A-SSE.A.2"
+      ]
+    },
+    {
+      "id": "lesson-4-example-7",
+      "objective": "Factor a quadratic over the complex numbers. Use the zero-product property and verify both conjugate roots.",
+      "worked": {
+        "status": "fails",
+        "finding": "Worked takes square roots of x² = −4. It obtains and checks ±2i, but it never factors. Show x² + 4 = (x + 2i)(x − 2i). Then set each factor equal to zero and check both roots."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Prompt the student to rewrite the expression as a difference of squares over the complex numbers, enter both linear factors, and solve and check both roots."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Give a new quadratic that factors over the complex numbers. Require the factorization, both conjugate roots, and a check. Accept equivalent exact complex forms."
+      },
+      "sources": [
+        "Reveal IM3, printed p. 30, Example 7",
+        "Int3_0104_practice.docx, exercises 27–32, 35, 37",
+        "Common Core N-CN.C.7 and N-CN.C.8 (+)"
+      ]
+    },
+    {
+      "id": "lesson-5-example-1",
+      "objective": "Factor an expanded perfect-square trinomial. Apply the square-root property and find both rational roots.",
+      "worked": {
+        "status": "partial",
+        "finding": "Worked starts at (x − 2)² = 25 and obtains 7 and −3. Restore x² − 4x + 4 = 25 as the starting equation. Show how to recognize and factor the square before taking roots."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Give an expanded trinomial. Ask the student to write the squared binomial before using both signs and reporting both roots."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Give a different expanded perfect-square equation. Require the factored square and both rational roots without prompts."
+      },
+      "sources": [
+        "Reveal IM3, printed p. 33, Example 1",
+        "Int3_0105_practice.docx, exercises 1–6",
+        "Common Core A-REI.B.4b and A-SSE.A.2"
+      ]
+    },
+    {
+      "id": "lesson-5-example-2",
+      "objective": "Factor an expanded perfect square and apply the square-root property. Give both roots in simplified exact form.",
+      "worked": {
+        "status": "partial",
+        "finding": "Worked correctly simplifies √192 and gives both roots. It starts with (x + 12)² supplied. Restore the factorization of x² + 24x + 144 before applying the square-root property."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Prompt the student to supply the perfect square and identify the square factor of the radicand. Require both simplified exact roots."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Give a new expanded perfect-square trinomial with irrational roots. Require the factored square and both simplified exact roots."
+      },
+      "sources": [
+        "Reveal IM3, printed p. 34, Example 2",
+        "Int3_0105_practice.docx, exercises 7–12",
+        "Common Core A-REI.B.4b and A-SSE.A.2"
+      ]
+    },
+    {
+      "id": "lesson-5-example-3",
+      "objective": "Normalize the equation. Factor the perfect square and use a negative radicand to find both nonreal roots.",
+      "worked": {
+        "status": "partial",
+        "finding": "Worked correctly solves (x − 23)² = −36. It supplies the square and skips the source's division by 2. Start with 2x² − 92x + 1058 = −72, then show both transformations."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Use a new expanded equation with a common coefficient. Prompt the student to divide every term, factor the square, and express both roots with i."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Give a new expanded equation that requires normalization. Require the normalized equation, squared binomial, and both exact conjugate roots."
+      },
+      "sources": [
+        "Reveal IM3, printed p. 34, Example 3",
+        "Int3_0105_practice.docx, exercises 13–18",
+        "Common Core A-REI.B.4b and N-CN.C.7"
+      ]
+    },
+    {
+      "id": "lesson-5-example-4",
+      "objective": "Find the term that completes a monic perfect square. Write the completed expression as a squared binomial.",
+      "worked": {
+        "status": "meets",
+        "finding": "Worked halves −7, squares the result to obtain 12.25, and writes (x − 3.5)². Keep the full equality from the explanation. The attachment alone ends at c = 12.25."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Prompt the student to find half the linear coefficient. Require the missing constant and the squared binomial as separate answers."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Give a new expression with an odd or negative linear coefficient. Ask for the missing constant and an equivalent squared binomial without cues."
+      },
+      "sources": [
+        "Reveal IM3, printed p. 35, Example 4",
+        "Int3_0105_practice.docx, exercises 19–24",
+        "Common Core A-SSE.A.2 and A-REI.B.4a"
+      ]
+    },
+    {
+      "id": "lesson-5-example-5",
+      "objective": "Solve a monic quadratic by adding the same square-completing term to both sides and using the square-root property.",
+      "worked": {
+        "status": "meets",
+        "finding": "Worked uses a different valid equation. It moves the constant, adds 16 to both sides, writes the square, and obtains both exact roots. Keep the full solution sequence."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Ask the student to enter the completing term, the equivalent square equation, and both exact roots. The related graph draft gives choices for each step."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Use a new monic quadratic. Require the square-completion transformation and both exact roots without choices or supplied steps."
+      },
+      "sources": [
+        "Reveal IM3, printed p. 35, Example 5",
+        "Int3_0105_practice.docx, exercises 25–30",
+        "Common Core A-REI.B.4a and A-REI.B.4b"
+      ]
+    },
+    {
+      "id": "lesson-5-example-6",
+      "objective": "Form a quadratic equation from an area condition. Solve it and retain the feasible dimension.",
+      "worked": {
+        "status": "partial",
+        "finding": "Worked correctly rewrites 2x² + 12x + 7 as a square plus a constant. It does not solve an equation or find a usable dimension. Reveal p. 35 points to an online example. Its prompt was unavailable for this check. Word exercise 31 confirms the contextual area, solving, and feasible-dimension actions in the Examples 5–6 practice group."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Guide the student to define a dimension and form a surface-area equation. Require the square, the algebraic roots, and a reason for the usable dimension."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Give a new area constraint. Require the student's equation, square-root or square-completion work as the problem requires, and the feasible dimension with units."
+      },
+      "sources": [
+        "Reveal IM3, printed p. 35, online pointer for Example 6",
+        "Int3_0105_practice.docx, Examples 5–6, exercise 31 (reduced cube surface area 864 square inches)",
+        "Common Core A-CED.A.1, A-REI.B.4b, and F-IF.B.4"
+      ]
+    },
+    {
+      "id": "lesson-5-example-7",
+      "objective": "Normalize a quadratic equation with a leading coefficient other than 1. Complete the square and solve for both real roots.",
+      "worked": {
+        "status": "meets",
+        "finding": "Worked divides by 2, adds 4 to both sides, writes the square, and gives both exact roots. The replacement equation demonstrates the source method."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Require the normalized equation, the square-completing term, the squared form, and both roots. Show the original equation before the student submits the first step."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Use a new nonmonic equation. Require the student to produce the normalized equation, square, and both exact roots without step choices."
+      },
+      "sources": [
+        "Reveal IM3, printed p. 36, Example 7",
+        "Int3_0105_practice.docx, exercises 32–37",
+        "Common Core A-REI.B.4a and A-REI.B.4b"
+      ]
+    },
+    {
+      "id": "lesson-5-example-8",
+      "objective": "Normalize a nonmonic quadratic equation. Complete the square and find both exact conjugate nonreal roots.",
+      "worked": {
+        "status": "partial",
+        "finding": "Worked correctly completes the square and solves x² + 6x + 13 = 0. The replacement starts monic. Restore a nonmonic example and show the normalization before taking the square root of a negative number."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Prompt the student to normalize, write the completed square, interpret the negative radicand with i, and enter both conjugate roots."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Use a fresh nonmonic equation with nonreal roots. Require the square-completion work and both exact conjugates."
+      },
+      "sources": [
+        "Reveal IM3, printed p. 36, Example 8",
+        "Int3_0105_practice.docx, exercises 38–43",
+        "Common Core A-REI.B.4b and N-CN.C.7"
+      ]
+    },
+    {
+      "id": "lesson-5-example-9",
+      "objective": "Convert a quadratic in standard form to vertex form by completing the square, including a leading coefficient of −1.",
+      "worked": {
+        "status": "partial",
+        "finding": "Worked completes a square correctly for y = x² + 10x + 21. It omits the source's negative leading coefficient and the corresponding outside correction. Model factoring out the negative, adding the square term inside, and compensating outside."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Ask the student to factor the leading coefficient, enter the inside square term and outside correction, and write the vertex form. The related graph draft supplies those steps as choices."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Give a new quadratic with a negative leading coefficient. Require the transformation and equivalent vertex form. Add vertex, axis, and extremum fields for the paired Word task."
+      },
+      "sources": [
+        "Reveal IM3, printed p. 37, Example 9",
+        "Int3_0105_practice.docx, exercises 44–49, 65–68",
+        "Common Core F-IF.C.8a and A-SSE.B.3b"
+      ]
+    },
+    {
+      "id": "lesson-5-example-10",
+      "objective": "Complete the square from standard form. State the axis and vertex and classify the extremum.",
+      "worked": {
+        "status": "partial",
+        "finding": "Worked supplies vertex form and reads the axis, vertex, and minimum correctly. Restore Part A. Show how to turn 3x² − 12x + 5 into 3(x − 2)² − 7 before reading those features."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Give a standard-form rule. Prompt the student to find the squared term, then submit vertex form, axis, vertex, and a maximum or minimum with a reason."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Use a new function in standard form. Require its equivalent vertex form, axis, vertex, and extremum without a supplied graph or factored binomial."
+      },
+      "sources": [
+        "Reveal IM3, printed p. 38, Example 10",
+        "Int3_0105_practice.docx, exercises 44–49",
+        "Common Core F-IF.C.8a and A-SSE.B.3b"
+      ]
+    },
+    {
+      "id": "lesson-5-example-11",
+      "objective": "Build a height model from the launch conditions. Complete the square and interpret the axis and vertex with units.",
+      "worked": {
+        "status": "partial",
+        "finding": "Worked builds a fountain rule directly from a given vertex and point. It skips the launch model, the standard-to-vertex-form transformation, and the interpretation. Show how to obtain the peak time and height. Explain equal heights at times symmetric about the axis. Use a < 0 for a maximum."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Prompt the student to use the launch information to build the rule, complete a square, find the axis and vertex, and explain their meaning with units."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Give a different trajectory with initial height and velocity. Require the rule, vertex form, axis, maximum height and time, and an interpretation of symmetry."
+      },
+      "sources": [
+        "Reveal IM3, printed p. 38, Example 11",
+        "Int3_0105_practice.docx, exercises 50–51",
+        "Common Core F-BF.A.1a, F-IF.C.8a, and F-IF.B.4"
+      ]
+    },
+    {
+      "id": "lesson-6-example-1",
+      "objective": "Use the quadratic formula to find both candidate landing times. Explain which time is physically feasible.",
+      "worked": {
+        "status": "meets",
+        "finding": "Both parts are present. Worked identifies the coefficients, substitutes them, obtains approximately 4.4 s and −2.0 s, and rejects the time before launch. Keep the contextual interpretation."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Use a new trajectory. Ask for the target-height equation, the quadratic-formula substitution, both times, and the reason to keep the feasible time. The graph formula forms contain no context field."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Give a different trajectory. Require both formula results and the feasible time with units and a reason. Allow two positive times when the height is reached twice."
+      },
+      "sources": [
+        "Reveal IM3, printed p. 43, Example 1",
+        "Int3_0106_practice.docx, exercises 1–7, particularly 7",
+        "Common Core A-REI.B.4b and F-IF.B.4"
+      ]
+    },
+    {
+      "id": "lesson-6-example-2",
+      "objective": "Use the quadratic formula and simplify both real roots in exact form.",
+      "worked": {
+        "status": "meets",
+        "finding": "Worked shows the coefficients, the formula substitution, the positive discriminant, the reduced radical, and the solution −2 ± √21. Keep the algebraic sequence."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Have the student enter coefficients or their substitution, the discriminant, and both exact roots. Use the existing formula-input candidate once its placement is complete."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Give a new equation in or out of zero form. Require the formula substitution and both simplified exact roots without step choices."
+      },
+      "sources": [
+        "Reveal IM3, printed p. 44, Example 2",
+        "Int3_0106_practice.docx, exercises 8–15",
+        "Common Core A-REI.B.4b"
+      ]
+    },
+    {
+      "id": "lesson-6-example-3",
+      "objective": "Use the quadratic formula with a negative discriminant and give both exact complex conjugates.",
+      "worked": {
+        "status": "meets",
+        "finding": "Worked shows a negative discriminant, rewrites its radical with i, and simplifies the complete conjugate pair. Keep the full calculation."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Ask for the discriminant, its exact imaginary radical, and both conjugate roots. Use a candidate assigned to the nonreal objective."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Give a new quadratic with a negative discriminant. Require both distinct exact conjugates and the method. Keep these answers separate from real-root practice."
+      },
+      "sources": [
+        "Reveal IM3, printed p. 44, Example 3",
+        "Int3_0106_practice.docx, exercises 16–23",
+        "Common Core A-REI.B.4b and N-CN.C.7"
+      ]
+    },
+    {
+      "id": "lesson-6-example-4",
+      "objective": "Calculate the discriminant and classify the number of real roots and their rationality without solving.",
+      "worked": {
+        "status": "meets",
+        "finding": "Worked computes 44 and identifies two irrational roots. The positive nonsquare discriminant supplies the reason. The related graph Worked preview stops at two distinct real roots."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Require the student to compute the discriminant and choose or enter root count and rationality. Ask how the sign and perfect-square test support the answer."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Use new equations with zero and positive discriminants, including a positive perfect square and a positive nonsquare. Require the value, root count, rationality, and reason without solving."
+      },
+      "sources": [
+        "Reveal IM3, printed p. 46, Example 4",
+        "Int3_0106_practice.docx, exercises 24–29, 40–47",
+        "Common Core A-REI.B.4b component"
+      ]
+    },
+    {
+      "id": "lesson-6-example-5",
+      "objective": "Compute the discriminant and use its negative sign to classify the two nonreal roots without solving.",
+      "worked": {
+        "status": "meets",
+        "finding": "Worked computes −200 and correctly identifies two complex roots. Say explicitly that neither root is real and that the two roots are conjugates."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Prompt the coefficient substitution. Require the discriminant, the number of distinct roots, and the classification. Grade the classification as well as the discriminant."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Give an unsignposted new equation. Require the discriminant and the count and type of roots with a sign-based reason. Do not require students to calculate the roots."
+      },
+      "sources": [
+        "Reveal IM3, printed p. 46, Example 5",
+        "Int3_0106_practice.docx, exercises 30–35, 39",
+        "Common Core A-REI.B.4b component and N-CN.C.7"
+      ]
+    },
+    {
+      "id": "lesson-7-example-1",
+      "objective": "Graph an inclusive quadratic inequality in two variables. Draw a solid parabola, test a point off the boundary, and shade the solution region.",
+      "worked": {
+        "status": "fails",
+        "finding": "The app solves x² − 5x + 6 > 0 for one variable. It gives two intervals and shows no shaded coordinate plane. Restore the graph of y ≤ x² − 2x + 8. Test (0, 0) and shade below the solid parabola."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "No attached activity. Ask the student to draw the boundary on a grid, select solid or dashed, substitute a test point, and shade the region. Give feedback at each step."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "No attached activity. Give a new inclusive inequality. Require the plotted boundary, boundary style, test-point check, and correct shaded region."
+      },
+      "sources": [
+        "Reveal IM3 printed p. 51, Example 1",
+        "Int3_0107_practice.docx, Example 1, exercises 1–12",
+        "Common Core A-CED.A.3, constraint representation"
+      ]
+    },
+    {
+      "id": "lesson-7-example-2",
+      "objective": "Graph a strict quadratic inequality in two variables. Select a dashed boundary. Choose a test point off the curve and use its result to shade the correct side.",
+      "worked": {
+        "status": "fails",
+        "finding": "The app uses a sign chart for x² − 5x + 6 > 0. Restore y > −5x² + 10x. Show why (0, 0) lies on the boundary and why the false test at (1, 0) selects the opposite region. Draw the dashed boundary and shade above it."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "No attached activity. Ask for a graph with a dashed boundary. Give feedback on whether the chosen test point lies off the curve and whether it satisfies the inequality. Ask the student to shade the result."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "No attached activity. Give a new strict inequality. Require the graph, boundary style, a valid off-boundary test point, and the shaded solution region."
+      },
+      "sources": [
+        "Reveal IM3 printed p. 52, Example 2",
+        "Int3_0107_practice.docx, Example 1, strict-inequality exercises 2, 5–8, and 11",
+        "Common Core A-CED.A.3, constraint representation"
+      ]
+    },
+    {
+      "id": "lesson-7-example-3",
+      "objective": "Solve a one-variable quadratic inequality by graphing. Mark the zeros and use the portion below the x-axis to report the correct interval and endpoint inclusion.",
+      "worked": {
+        "status": "partial",
+        "finding": "The app correctly solves a different inclusive inequality by factoring and testing signs. It shows no graph and does not demonstrate open endpoints. For the textbook task, draw the graph of x² + x − 6 and show why the solution is the open interval (−3, 2)."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "No attached activity. Guide the student to locate the zeros, mark the interval on a graph, and choose open or closed endpoints. Require the final solution set."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "No attached activity. Give a new strict inequality. Require the student to graph the quadratic and report the corresponding interval and endpoint choices without prompts."
+      },
+      "sources": [
+        "Reveal IM3 printed p. 53, Example 3",
+        "Int3_0107_practice.docx, Examples 3 and 4, exercises 13–18",
+        "Common Core A-CED.A.1, inequality scope, and A-REI.D.11, graph and zero connection"
+      ]
+    },
+    {
+      "id": "lesson-7-example-4",
+      "objective": "Use a parabola to solve a one-variable quadratic inequality with an inclusive upper-side condition. Include the zeros in the solution set.",
+      "worked": {
+        "status": "fails",
+        "finding": "The app substitutes a football example and uses the quadratic formula. Restore the graph of x² − 3x − 4 and show why x ≤ −1 or x ≥ 4. If the football example is kept as an extra, correct its endpoints to about 0.16 and 3.84 seconds and state the flight domain. Add a separate Worked phase for printed Example 5. Build (x+10)(x+5) ≤ 104 and explain why an increase is limited to 0 < x ≤ 3 feet."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "No attached activity. Ask the student to graph a new quadratic, identify the intervals on or above the axis, and explain why the zeros are included. For the separate context task, guide the student to build an area inequality and restrict its solution to feasible values."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "No attached activity. Require the student to graph an unseen inclusive inequality and submit the full solution set. For the separate context task, require the model, feasible interval, and units."
+      },
+      "sources": [
+        "Reveal IM3 printed p. 53, Example 4, and p. 54, Example 5",
+        "Int3_0107_practice.docx, Examples 3 and 4, exercises 13–18. Example 5, exercises 19–20. Football analog, exercise 40.",
+        "Common Core A-CED.A.1 and A-CED.A.3, context and feasible solutions"
+      ]
+    },
+    {
+      "id": "lesson-8-example-1",
+      "objective": "Solve a line–quadratic system by substitution. Isolate a variable in the line, solve the resulting quadratic, and back-substitute to give every ordered pair.",
+      "worked": {
+        "status": "meets",
+        "finding": "The lesson isolates x as y + 1, substitutes it in the quadratic, and back-substitutes both y-values. It gives the correct pairs (1, 0) and (0, −1). Keep the Markdown and the two-equation display."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "No attached activity. Ask the student to isolate a variable, write the substituted equation, solve it, and enter both ordered pairs with feedback."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "No attached activity. Give a fresh line–quadratic system. Require the substituted equation and all ordered pairs. Accept either order for the pairs."
+      },
+      "sources": [
+        "Reveal IM3 printed p. 57, Example 1",
+        "Int3_0108_practice.docx, Examples 1 and 2, exercises 1–9",
+        "Common Core A-REI.C.7"
+      ]
+    },
+    {
+      "id": "lesson-8-example-2",
+      "objective": "Solve a line–quadratic system by elimination. Combine the equations to cancel a variable, solve the resulting quadratic, and give every ordered pair.",
+      "worked": {
+        "status": "partial",
+        "finding": "The app gives the correct pairs (4, 11) and (−3, 4). The Markdown and stepper use substitution under the Elimination heading. Show how adding the equations cancels y and gives x² − x = 12. Keep both back-substitutions."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "No attached activity. Ask the student to rearrange the equations, cancel the variable by addition or subtraction, solve the resulting quadratic, and enter both pairs."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "No attached activity. Give a new system suitable for elimination. Require the eliminated equation and all ordered pairs. Accept valid equivalent forms."
+      },
+      "sources": [
+        "Reveal IM3 printed p. 58, Example 2",
+        "Int3_0108_practice.docx, Examples 1 and 2, exercises 1–9",
+        "Common Core A-REI.C.7"
+      ]
+    },
+    {
+      "id": "lesson-8-example-3",
+      "objective": "Turn a scalar quadratic equation into a line and a parabola. Graph them on the same axes. Use their intersection x-coordinates as the solutions.",
+      "worked": {
+        "status": "partial",
+        "finding": "The app creates the correct system and finds x = 1 and x = 5 by algebra. It does not graph the line and parabola. Show both graphs, mark (1, 5) and (5, 21), and connect the x-coordinates to the original equation."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "No attached activity. Ask the student to enter one equation for each side, graph them together, locate each intersection, and report the original equation's x-solutions."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "No attached activity. Give an unseen quadratic equality. Require two graphs, all intersections as evidence, and the scalar roots as the final answer."
+      },
+      "sources": [
+        "Reveal IM3 printed p. 58, Example 3",
+        "Int3_0108_practice.docx, Example 3, exercises 10–15",
+        "Common Core A-REI.D.11"
+      ]
+    },
+    {
+      "id": "lesson-8-example-4",
+      "objective": "Build a line–quadratic system from a model and a target. Graph it and interpret the intersections or their absence in context.",
+      "worked": {
+        "status": "partial",
+        "finding": "The app gives the correct no-solution result by discriminant. It supplies the target equation, skips the graph, and labels R = 42 in millions. Use hundreds of thousands of dollars. Graph the parabola and the target line to show that the maximum is $4 million and the $4.2 million target is unreachable."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "No attached activity. Guide the student to convert the target to the model's units and write its equation. Ask for the graph and a contextual interpretation of its intersections."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "No attached activity. Give a new model and target. Require the system, graph, all feasible solutions or an explicit no-solution result, and an interpretation with units."
+      },
+      "sources": [
+        "Reveal IM3 printed p. 59, Example 4",
+        "Int3_0108_practice.docx, Example 4, exercises 16–17",
+        "Common Core A-CED.A.2, A-REI.C.7, and A-REI.D.11"
+      ]
+    },
+    {
+      "id": "lesson-8-example-5",
+      "objective": "Graph two quadratic relations on the same axes, including a parabola with a horizontal axis of symmetry. Read every intersection as an ordered pair.",
+      "worked": {
+        "status": "fails",
+        "finding": "The app sets two vertical parabolas equal and stops at the x-values. It draws no graph, includes no sideways parabola, and omits the y-values. Restore the table that computes x from y for the sideways relation. Plot both curves and show (2, 4) and (3, 9)."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "No attached activity. Ask the student to complete a point table for the sideways parabola, plot both relations, and read every intersection. Guide the student on coordinate order."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "No attached activity. Give a new pair with one sideways parabola. Require the graph and the complete set of ordered pairs, with a stated tolerance if estimated from the graph."
+      },
+      "sources": [
+        "Reveal IM3 printed p. 60, Example 5",
+        "Int3_0108_practice.docx, Example 5, exercises 18–23",
+        "Common Core A-REI.D.10, graph points satisfy an equation"
+      ]
+    },
+    {
+      "id": "lesson-8-example-6",
+      "objective": "Solve a two-quadratic system algebraically. Substitute one relation into the other, solve the resulting quadratic, and back-substitute every root to give ordered pairs.",
+      "worked": {
+        "status": "partial",
+        "finding": "The app correctly gets (2, 3) in an alternate case where the squared terms cancel. That case skips solving a resulting quadratic and checking both roots. Restore a case such as the source, with solutions (2, 4) and (−2, 4). Change or remove the attached plot's line–quadratic intersection check."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "No attached activity. Guide substitution between two quadratics. Ask for the reduced equation, both roots, and both back-substituted ordered pairs."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "No attached activity. Give a fresh system whose reduction remains quadratic. Require every ordered pair and allow an explicit no-real-solution result on a suitable variant."
+      },
+      "sources": [
+        "Reveal IM3 printed p. 61, Example 6",
+        "Int3_0108_practice.docx, Example 6, exercises 24–29",
+        "Common Core A-REI.B.4b, solving the reduced quadratic"
+      ]
+    },
+    {
+      "id": "lesson-8-example-7",
+      "objective": "Write the two sides of a quadratic equality as two functions. Graph them together and report the intersection x-coordinates as the roots of the original equation.",
+      "worked": {
+        "status": "fails",
+        "finding": "The app starts with two already-written parabolas and obtains a contradiction after cancellation. It skips the scalar-to-system step and gives no crossing to read. Restore a two-crossing case like the source. Use a two-quadratic graph and show how x = −1/2 and x = 1 come from its two intersections."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "No attached activity. Ask the student to write both functions, plot them, enter all ordered pairs, and extract the scalar roots. Check each step separately."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "No attached activity. Give a fresh equality between two quadratics. Require both functions and graph evidence for all roots. Accept the empty set only when the graphs truly do not meet."
+      },
+      "sources": [
+        "Reveal IM3 printed p. 62, Example 7",
+        "Int3_0108_practice.docx, Example 7, exercises 30–35. Repair the chained equality in exercise 33 before use.",
+        "Common Core A-REI.D.11"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "math.im3.skill.1.1.graph-quadratic-functions",
+      "objective": "Determine the axis and vertex. Choose useful inputs, build a table, and plot a quadratic.",
+      "worked": {
+        "status": "meets",
+        "finding": "The Worked variants show the axis, vertex, centered table, graph, and range. Prefer the textbook-equation draft for the lesson sequence."
+      },
+      "guided": {
+        "status": "partial",
+        "finding": "The preview requires real table and plot responses. It fixes x at −2 through 2. Guide the student to find the axis and choose symmetric inputs."
+      },
+      "independent": {
+        "status": "partial",
+        "finding": "The preview collects table values and points, but supplies the inputs. Require the student to determine the axis and choose inputs in a new example. Attach domain and range when assessing the full lesson objective."
+      },
+      "sources": [
+        "Reveal IM3 printed p. 4, Example 1",
+        "Int3_0101_practice.docx, items 1–6 and 27–32",
+        "CCSS F-IF.C.7a"
+      ]
+    },
+    {
+      "id": "math.im3.skill.1.1.find-and-interpret-the-average-rate-of-change",
+      "objective": "Calculate or estimate an average rate from an equation, table, or graph and interpret it with units when the quantities have a context.",
+      "worked": {
+        "status": "partial",
+        "finding": "The table draft models the rate calculation only. Add a context graph, estimate, verification, and interpretation."
+      },
+      "guided": {
+        "status": "fails",
+        "finding": "The draft supplies graph coordinates as data, but the Guided renderer displays neither a graph nor the data. It asks for endpoint values and a numeric rate. Show the labeled graph and collect the estimate, exact check, and meaning."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Add a new rate task with a visible source and an interpretation with units."
+      },
+      "sources": [
+        "Reveal IM3 printed pp. 6–8, Examples 4–6",
+        "Int3_0101_practice.docx, items 13–26",
+        "CCSS F-IF.B.6"
+      ]
+    },
+    {
+      "id": "math.im3.skill.1.1.calculate-average-rate-of-change-from-an-equation",
+      "objective": "Evaluate a function at the interval endpoints and calculate its difference quotient.",
+      "worked": {
+        "status": "meets",
+        "finding": "The attached calculator displays both outputs and the completed difference quotient."
+      },
+      "guided": {
+        "status": "meets",
+        "finding": "The unattached preview asks for both function values and the rate through distinct steps. Attach it."
+      },
+      "independent": {
+        "status": "meets",
+        "finding": "The unattached preview requests those three quantities for a different function without step navigation. Attach it."
+      },
+      "sources": [
+        "Reveal IM3 printed p. 6, Example 4",
+        "Int3_0101_practice.docx, items 13–18",
+        "CCSS F-IF.B.6"
+      ]
+    },
+    {
+      "id": "math.im3.skill.1.1.calculate-average-rate-of-change-from-a-table",
+      "objective": "Read endpoint outputs from a table and use their difference to calculate the rate.",
+      "worked": {
+        "status": "missing",
+        "finding": "Bind the complete Lesson 1-1 Worked 5 table example to this skill."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Display the table and guide endpoint selection before the quotient."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Provide a new table. Require both endpoint outputs and the rate."
+      },
+      "sources": [
+        "Reveal IM3 printed p. 6, Example 5",
+        "Int3_0101_practice.docx, items 19–24",
+        "CCSS F-IF.B.6"
+      ]
+    },
+    {
+      "id": "math.im3.skill.1.1.estimate-and-verify-average-rate-of-change-from-a-graph",
+      "objective": "Estimate a rate from a graph and verify it with exact endpoint data.",
+      "worked": {
+        "status": "missing",
+        "finding": "The related lesson shows a generic curve. Add a graphical estimate followed by an exact calculation."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Show a chart and ask the student for an estimate first and an exact check second."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Require both an estimate and numerical verification for a fresh graph."
+      },
+      "sources": [
+        "Reveal IM3 printed pp. 7–8, Example 6",
+        "Int3_0101_practice.docx, items 25a and 26a",
+        "CCSS F-IF.B.6"
+      ]
+    },
+    {
+      "id": "math.im3.skill.1.1.interpret-average-rate-of-change-in-context",
+      "objective": "Explain what an average rate means using the measured quantity, interval, direction, and units.",
+      "worked": {
+        "status": "missing",
+        "finding": "Add a contextual explanation of the rate. Use the sports-footwear example or an equivalent context."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Guide the student to convert and use the correct units, then compose the interpretation."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Require a written interpretation of a new rate with the interval, direction, and units."
+      },
+      "sources": [
+        "Reveal IM3 printed pp. 7–8, Example 6",
+        "Int3_0101_practice.docx, items 25b and 26b",
+        "CCSS F-IF.B.6"
+      ]
+    },
+    {
+      "id": "math.im3.skill.1.1.state-the-domain-and-range-of-a-quadratic-from-its-graph",
+      "objective": "State the full domain and the range boundary and direction for a quadratic shown on a graph.",
+      "worked": {
+        "status": "meets",
+        "finding": "The attached Worked component plots the textbook quadratic and states the full domain and the range from the minimum."
+      },
+      "guided": {
+        "status": "partial",
+        "finding": "The preview asks for the range boundary and direction. The hint states the domain and the menu has only one possible answer. Let the student determine both from the graph. Give a hint about projecting the graph onto each axis."
+      },
+      "independent": {
+        "status": "partial",
+        "finding": "The range controls require a direction and boundary. The domain menu supplies the only possible answer. Ask for a domain the student can enter or choose from meaningful options. Score both parts."
+      },
+      "sources": [
+        "Reveal IM3 printed p. 4, Example 1",
+        "Int3_0101_practice.docx, items 1–6",
+        "CCSS F-IF.B.5, F-IF.C.7a",
+        "App GraphingExplorerActivity.tsx, domain_range response"
+      ]
+    },
+    {
+      "id": "math.im3.skill.1.1.identify-a-quadratic-maximum-from-its-graph",
+      "objective": "Read the maximum value as the y-coordinate of the vertex of a downward-opening parabola.",
+      "worked": {
+        "status": "meets",
+        "finding": "The attached graph analysis identifies the vertex (3, 5) and explains that its opening makes it a maximum."
+      },
+      "guided": {
+        "status": "meets",
+        "finding": "The unattached preview asks for the numeric maximum from a graph and gives a targeted hint. Attach it as one response part."
+      },
+      "independent": {
+        "status": "meets",
+        "finding": "The unattached preview asks for the maximum from a new graph without the hint. Attach it as one response part."
+      },
+      "sources": [
+        "Reveal IM3 printed p. 4, Example 2",
+        "Int3_0101_practice.docx, item 7, first graph component",
+        "CCSS F-IF.B.4"
+      ]
+    },
+    {
+      "id": "math.im3.skill.1.1.graph-a-quadratic-from-a-vertex-and-y-intercept-using-symmetry",
+      "objective": "Use the vertex to find the axis. Reflect the y-intercept and graph the parabola through the three points.",
+      "worked": {
+        "status": "meets",
+        "finding": "The unattached Worked preview demonstrates the axis, reflection, points, and correct curve. Attach it to the comparison."
+      },
+      "guided": {
+        "status": "partial",
+        "finding": "The unattached drafts require the three points. Add a response for the symmetry axis and a curve or opening decision so the placement demonstrates the full construction."
+      },
+      "independent": {
+        "status": "partial",
+        "finding": "The unattached drafts request the same three points without the Guided hint. Require the opening and verify the full graph. Keep a new problem separate from Worked."
+      },
+      "sources": [
+        "Reveal IM3 printed p. 4, Example 2",
+        "Int3_0101_practice.docx, item 7, second function component",
+        "CCSS F-IF.C.7a"
+      ]
+    },
+    {
+      "id": "math.im3.skill.1.1.compare-maximum-values-of-quadratic-functions",
+      "objective": "Derive or read each maximum from its representation and justify the comparison.",
+      "worked": {
+        "status": "meets",
+        "finding": "The unattached Worked comparison renders f, demonstrates construction of g, and explains why 5 exceeds 2. Attach it in place of the single-function preview."
+      },
+      "guided": {
+        "status": "partial",
+        "finding": "The unattached Guided renderer hints at how to read both maxima but grades only the selected function. Ask the student to record both maxima and explain the comparison."
+      },
+      "independent": {
+        "status": "partial",
+        "finding": "The unattached Independent renderer grades a choice only. Require both values and a reason with new representations, including a rule and table where appropriate."
+      },
+      "sources": [
+        "Reveal IM3 printed p. 4, Example 2",
+        "Int3_0101_practice.docx, items 7–10 and 44–45",
+        "CCSS F-IF.C.9"
+      ]
+    },
+    {
+      "id": "math.im3.skill.1.1.build-and-simplify-a-quadratic-profit-model-from-context",
+      "objective": "Define the variable, construct price and sales rules, multiply them, and simplify the revenue function.",
+      "worked": {
+        "status": "meets",
+        "finding": "The attached fill-in text demonstrates both rules, their product, and the expansion. Use the term revenue when cost is absent."
+      },
+      "guided": {
+        "status": "partial",
+        "finding": "The unattached blanks preserve the multiplication and collect expanded coefficients, but supply the variable, template, and signs. Ask the student to write both rules before giving a template."
+      },
+      "independent": {
+        "status": "partial",
+        "finding": "The unattached version uses new values but supplies the same template and signs. Require the student to choose the form and write an equivalent expression from the context."
+      },
+      "sources": [
+        "Reveal IM3 printed p. 5, Example 3 Part A",
+        "Int3_0101_practice.docx, items 11a, 39a, and 41a",
+        "CCSS F-BF.A.1a"
+      ]
+    },
+    {
+      "id": "math.im3.skill.1.1.find-and-interpret-the-maximum-of-a-quadratic-profit-model",
+      "objective": "Find the feasible maximizing input and interpret the corresponding price and revenue.",
+      "worked": {
+        "status": "partial",
+        "finding": "The worked fill-in renderer displays the correct input, price, and revenue. It omits the calculation of the axis and the reason the vertex gives the relevant maximum."
+      },
+      "guided": {
+        "status": "partial",
+        "finding": "The unattached task collects all three results from a supplied model. Add support for finding the vertex and require a short explanation of feasibility and meaning."
+      },
+      "independent": {
+        "status": "partial",
+        "finding": "The unattached task collects an input, price, and revenue but asks for no reason. Require the student to justify the vertex and interpret the result in context."
+      },
+      "sources": [
+        "Reveal IM3 printed p. 5, Example 3 Part A",
+        "Int3_0101_practice.docx, items 11b (price), 12a, and 39b–41b",
+        "CCSS F-IF.B.4"
+      ]
+    },
+    {
+      "id": "math.im3.skill.1.1.determine-the-contextual-domain-and-range-of-a-quadratic-model",
+      "objective": "Determine input and output sets allowed by the sales assumptions. Explain their bounds.",
+      "worked": {
+        "status": "missing",
+        "finding": "Add the missing Part B demonstration. State whether price changes are discrete and connect the allowable inputs to their outputs."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Guide the student to use nonnegative demand and input constraints, then find the associated output set."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Give a new sales setting. Require feasible input and output sets and a reason for their bounds."
+      },
+      "sources": [
+        "Reveal IM3 printed p. 5, Example 3 Part B",
+        "Int3_0101_practice.docx, items 11b (domain and range), 12b, and 41a",
+        "CCSS F-IF.B.5"
+      ]
+    },
+    {
+      "id": "math.im3.skill.1.2.interpret-solutions-roots-in-context",
+      "objective": "Find the contextual root or roots and explain what they mean with units and feasibility.",
+      "worked": {
+        "status": "fails",
+        "finding": "The draft uses the correct height polynomial but displays a generic graphing example. Show the positive landing root and explain why the negative root is rejected."
+      },
+      "guided": {
+        "status": "partial",
+        "finding": "The unattached intercept draft asks for graphical intercept work. It does not ask which one is physically useful, give a contextual interpretation, or record units. Add those responses."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Give a new applied quadratic and require a root choice, units, and an explanation of which roots are feasible."
+      },
+      "sources": [
+        "Reveal IM3 printed p. 16, Example 5",
+        "Int3_0102_practice.docx, items 33–34 and 54–58",
+        "CCSS F-IF.B.4, A-REI.D.11"
+      ]
+    },
+    {
+      "id": "math.im3.skill.1.2.solve-quadratic-equations-by-graphing",
+      "objective": "Put the equation in zero form, graph the related quadratic, and determine every real solution or that there is none.",
+      "worked": {
+        "status": "partial",
+        "finding": "The draft plots a related quadratic with a repeated root. It omits the original equation and explicit connection between the intercept and equation solution. Add examples for two roots and no real roots."
+      },
+      "guided": {
+        "status": "partial",
+        "finding": "The intercept draft starts with the related function and asks the student to find intercepts. Ask the student to form the related equation and record every solution or an explicit no-root response."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Add new equations with zero, one, and two real roots. Require a graph and the solution set."
+      },
+      "sources": [
+        "Reveal IM3 printed pp. 13–15, Examples 1–3",
+        "Int3_0102_practice.docx, items 1–12 and 15–23",
+        "CCSS A-REI.D.11"
+      ]
+    },
+    {
+      "id": "math.im3.skill.1.2.solve-a-quadratic-equation-with-one-real-solution-by-graphing",
+      "objective": "Rewrite a quadratic equation, graph its related function, and read its single repeated real root.",
+      "worked": {
+        "status": "meets",
+        "finding": "The attached Worked branch shows the original and rewritten equations, a table and graph, and the tangent root."
+      },
+      "guided": {
+        "status": "partial",
+        "finding": "The unattached preview checks table values, plotted points, and the root and shows a hint. It supplies the rewritten function. Ask the student to produce it."
+      },
+      "independent": {
+        "status": "partial",
+        "finding": "The unattached preview uses a new rule and checks the graph and root. Require the student to rewrite the equation and identify the tangent solution."
+      },
+      "sources": [
+        "Reveal IM3 printed p. 13, Example 1",
+        "Int3_0102_practice.docx, items 3, 5, 8, and 12",
+        "CCSS A-REI.D.11"
+      ]
+    },
+    {
+      "id": "math.im3.skill.1.2.find-two-numbers-with-given-sum-and-product-by-graphing",
+      "objective": "Construct a quadratic from a given sum and product and use a graph to find and check the two numbers.",
+      "worked": {
+        "status": "partial",
+        "finding": "The attached example shows the product equation and the graph. Demonstrate how the sum gives the second factor and check both conditions for the resulting numbers."
+      },
+      "guided": {
+        "status": "partial",
+        "finding": "The unattached draft supplies the related function. It collects a table, plotted points, and the pair. Add student construction of the second factor and product equation."
+      },
+      "independent": {
+        "status": "partial",
+        "finding": "The unattached draft collects the pair and graph on a new problem. Require the model and a check of the given sum and product."
+      },
+      "sources": [
+        "Reveal IM3 printed p. 14, Example 2",
+        "Int3_0102_practice.docx, items 13–14 and 50–53",
+        "CCSS A-CED.A.1, A-REI.D.11"
+      ]
+    },
+    {
+      "id": "math.im3.skill.1.2.estimate-roots-by-graphing",
+      "objective": "Locate and report the two consecutive-integer intervals that contain noninteger graphical roots.",
+      "worked": {
+        "status": "meets",
+        "finding": "The draft models the graph and correctly identifies (−2, −1) and (4, 5). Bind it to the graph-bracketing lesson example. Use a separate table-refinement example for decimal precision."
+      },
+      "guided": {
+        "status": "meets",
+        "finding": "The draft asks for table values, plotted points, and both intervals, with an explicit hint. It has no attached lesson phase or verified student-path grading."
+      },
+      "independent": {
+        "status": "meets",
+        "finding": "The draft uses a different equation and collects the same mathematical responses without the Guided hint. Bind it and verify the grader. Add exact and mixed-root cases where the worksheet requires them."
+      },
+      "sources": [
+        "Reveal IM3 printed pp. 15–16, Examples 3–4",
+        "Int3_0102_practice.docx, items 15–17, 20–22, 24–26, and 29–32",
+        "CCSS A-REI.D.11"
+      ]
+    },
+    {
+      "id": "math.im3.skill.1.3.perform-operations-with-complex-numbers",
+      "objective": "Add, subtract, multiply, and divide complex numbers. Give results in simplified a + bi form.",
+      "worked": {
+        "status": "missing",
+        "finding": "Bind Worked demonstrations for each operation. The lesson has addition, multiplication, and division demonstrations. Add a subtraction with sign changes."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "Assign operation-specific tasks. Guide collection of real and imaginary terms, use of i², or conjugate rationalization as applicable."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Use a mixed set of exact outputs. Include subtraction, multiplication, and division. Check the conjugate or equivalent reasoning in division."
+      },
+      "sources": [
+        "Reveal IM3 printed p. 24, Examples 5–7",
+        "Int3_0103_practice.docx, items 25–37",
+        "CCSS N-CN.A.2, N-CN.A.3 (+)"
+      ]
+    },
+    {
+      "id": "math.im3.skill.1.3.understand-and-use-the-imaginary-unit-i",
+      "objective": "Use i to simplify negative radicals, apply i² = −1, and identify the real and imaginary parts of a complex expression.",
+      "worked": {
+        "status": "partial",
+        "finding": "The draft solves x² + 81 = 0 and shows both roots. Add examples that reduce a non-square radical, use i² to simplify a product, and identify both components."
+      },
+      "guided": {
+        "status": "partial",
+        "finding": "The draft repeats the identical Worked equation. The stepper asks the student to choose supplied transformations. Use a fresh problem and require the simplified radical or imaginary expression."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Add exact response tasks on new negative radicals, products using i², and complex parts. Use a separate solver when both equation roots are the target."
+      },
+      "sources": [
+        "Reveal IM3 printed pp. 21–23, Examples 1–4",
+        "Int3_0103_practice.docx, items 1–24 and 49",
+        "CCSS N-CN.A.1, N-CN.A.2, N-CN.C.7"
+      ]
+    },
+    {
+      "id": "math.im3.skill.1.4.recognize-special-factor-patterns-gcf-trinomials-difference",
+      "objective": "Recognize and construct common-factor, trinomial, and difference-of-squares factorizations.",
+      "worked": {
+        "status": "partial",
+        "finding": "The Worked draft models a real difference of squares. The stepper omits the original equation 81 = x². Add examples that distinguish a common factor, a perfect square, and a difference of squares."
+      },
+      "guided": {
+        "status": "partial",
+        "finding": "The draft only asks the student to choose expressions for a difference of squares. The problem display reveals the first correct expression. Ask the student to name the pattern and produce its factors from an undisclosed mix."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Add unseen expressions that require the student to choose the pattern and produce an equivalent factorization without choices."
+      },
+      "sources": [
+        "Reveal IM3, printed pp. 27–30, Examples 1, 2, 5, and 6",
+        "Int3_0104_practice.docx, exercises 1–6 and 15–26",
+        "Common Core A-SSE.A.2 and A-REI.B.4b"
+      ]
+    },
+    {
+      "id": "math.im3.skill.1.4.solve-quadratic-equations-by-factoring",
+      "objective": "Write a quadratic equation in zero form, construct its factors, and solve and check the roots.",
+      "worked": {
+        "status": "partial",
+        "finding": "The draft shows the zero form, factors, and roots for the textbook trinomial. The stepper omits the original nonzero right side. Show the original equation and verify both roots."
+      },
+      "guided": {
+        "status": "partial",
+        "finding": "The draft shows the first correct factorization as its problem, then uses answer choices for factors and roots. Display the original equation. Require the student to enter factors and roots and to check them."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Use a new real quadratic that needs rearrangement. Require zero form, a factorization, both roots, and checks without answer choices."
+      },
+      "sources": [
+        "Reveal IM3, printed pp. 28–29, Examples 2 and 4",
+        "Int3_0104_practice.docx, exercises 4–6 and 9–14",
+        "Common Core A-REI.B.4b and A-SSE.B.3a"
+      ]
+    },
+    {
+      "id": "math.im3.skill.1.5.connect-completing-the-square-to-vertex-form",
+      "objective": "Rewrite a quadratic in vertex form by completing the square. Read the vertex, axis, and extremum.",
+      "worked": {
+        "status": "meets",
+        "finding": "The draft groups the x terms, factors 3, compensates for the added square term, and then reads the axis, vertex, and minimum. Keep the complete chain and display the original equation before the steps."
+      },
+      "guided": {
+        "status": "partial",
+        "finding": "The draft displays the first correct transformed expression as its problem, repeats the same transformation, and stops after choosing vertex form. Ask for the square term and outside correction. Require vertex, axis, and extremum fields."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Add a new standard-form function with an unsupplied vertex form. Require the square-completion transformation and all three graph features."
+      },
+      "sources": [
+        "Reveal IM3, printed pp. 37–38, Examples 9–10",
+        "Int3_0105_practice.docx, exercises 44–49",
+        "Common Core F-IF.C.8a and A-SSE.B.3b"
+      ]
+    },
+    {
+      "id": "math.im3.skill.1.5.solve-quadratic-equations-by-completing-the-square",
+      "objective": "Use square completion to transform and solve a quadratic equation. Give all distinct roots.",
+      "worked": {
+        "status": "partial",
+        "finding": "The draft shows adding the same term on both sides and both roots. The stepper hides the original equation and starts after moving the constant. Display the original first."
+      },
+      "guided": {
+        "status": "partial",
+        "finding": "The draft covers normalization through both roots with answer choices. Its problem display shows the first correct normalized expression. Require the student to supply the normalized equation, square term, squared form, and roots."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Add a fresh real-root equation that may require normalization. Require the student to produce the square-completion work and exact roots. Route nonreal examples to their own objective."
+      },
+      "sources": [
+        "Reveal IM3, printed pp. 35–36, Examples 5 and 7",
+        "Int3_0105_practice.docx, exercises 25–30 and 32–37",
+        "Common Core A-REI.B.4a and A-REI.B.4b"
+      ]
+    },
+    {
+      "id": "math.im3.skill.1.6.use-the-discriminant-to-determine-the-number-and-type-of-sol",
+      "objective": "Find the discriminant and use its sign and square status to give the number and type of roots.",
+      "worked": {
+        "status": "partial",
+        "finding": "The draft computes 44 and says there are two distinct real roots. It omits the nonsquare test and the irrational classification. Include positive square, positive nonsquare, zero, and negative cases in the skill set."
+      },
+      "guided": {
+        "status": "partial",
+        "finding": "The draft asks for coefficients, a discriminant input, and a classification choice. The choices omit rational versus irrational roots, and the score checks only the discriminant. Validate both outputs and require a reason."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "Add new equations across the discriminant cases. Require its value, root count, type, and reason without solving fully."
+      },
+      "sources": [
+        "Reveal IM3, printed pp. 45–46, classification table and Examples 4–5",
+        "Int3_0106_practice.docx, exercises 24–35",
+        "Common Core A-REI.B.4b component"
+      ]
+    },
+    {
+      "id": "math.im3.skill.1.6.use-the-quadratic-formula-to-solve-equations",
+      "objective": "Set the equation equal to zero. Use the quadratic formula and report each distinct exact root.",
+      "worked": {
+        "status": "partial",
+        "finding": "The draft models the substitution and gives both pumpkin roots. The stepper starts from supplied coefficient values and does not display the equation or the context that explains rejecting the negative root. Attach that prompt to the model."
+      },
+      "guided": {
+        "status": "partial",
+        "finding": "The formula forms ask the student to calculate the discriminant and enter the distinct roots. The stepper alternative offers answer choices and displays its first correct step. Keep the mathematical inputs, add zero form or formula substitution, and attach the real and nonreal cases to their exact objectives."
+      },
+      "independent": {
+        "status": "partial",
+        "finding": "The four draft forms require the discriminant and distinct roots without hints. Every equation already equals zero. Add a new equation that requires the student to establish zero form and show the formula substitution. The nonreal case needs its own objective. Attach the forms to the lesson before counting coverage."
+      },
+      "sources": [
+        "Reveal IM3, printed pp. 43–44, Examples 1–3",
+        "Int3_0106_practice.docx, exercises 1–23",
+        "Common Core A-REI.B.4b and N-CN.C.7"
+      ]
+    },
+    {
+      "id": "math.im3.skill.1.7.graph-quadratic-inequalities-in-two-variables",
+      "objective": "Graph the boundary, choose solid or dashed, test a point off the curve, and shade the solution region.",
+      "worked": {
+        "status": "missing",
+        "finding": "No graph-skill Worked preview. The related Worked examples solve scalar inequalities. Bind demonstrations of both inclusive and strict region graphs."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "No graph-skill activity. Ask the student to draw the parabola, select the boundary style, test a valid point, and shade the corresponding region. Give feedback on each response."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "No graph-skill activity. Give a new inequality. Require the complete graph and a test-point check. Include strict and inclusive forms across variants."
+      },
+      "sources": [
+        "Reveal IM3 printed pp. 51–52, Examples 1 and 2",
+        "Int3_0107_practice.docx, exercises 1–12 and 37–39",
+        "Common Core A-CED.A.3, constraint representation. A-REI.D.12 covers linear inequalities."
+      ]
+    },
+    {
+      "id": "math.im3.skill.1.7.solve-quadratic-inequalities-in-one-variable-by-graphing",
+      "objective": "Graph the related quadratic. Use its position relative to the x-axis to give the complete solution set with correct endpoints.",
+      "worked": {
+        "status": "missing",
+        "finding": "No graph-skill Worked preview. The related Worked examples use a sign chart or the quadratic formula. Bind a graph that shows the zeros, the correct intervals, and the endpoint rule."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "No graph-skill activity. Ask the student to locate the zeros and mark the required x-axis intervals. Give feedback on signs and whether the endpoints are included."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "No graph-skill activity. Ask the student to graph a fresh inequality and submit its complete solution set. Include singleton, empty, and all-real cases across variants."
+      },
+      "sources": [
+        "Reveal IM3 printed p. 53, Examples 3 and 4",
+        "Int3_0107_practice.docx, exercises 13–18, 21–36, and 42–43",
+        "Common Core A-CED.A.1 and A-REI.D.11, inequality and graph components"
+      ]
+    },
+    {
+      "id": "math.im3.skill.1.8.solve-systems-involving-a-linear-and-a-quadratic-equation",
+      "objective": "Solve a line–quadratic system by the requested method and give every real ordered pair. Interpret solutions in context when the problem uses a model.",
+      "worked": {
+        "status": "missing",
+        "finding": "No graph-skill Worked preview. The related substitution lesson example meets its objective. The elimination example uses substitution and the context example omits the graph. Bind complete examples for each method."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "No graph-skill activity. Ask the student for the algebraic reduction or both graphs, then for all ordered pairs. Guide the student on each step. Ask for a contextual interpretation when required."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "No graph-skill activity. Give a new system. Require every real ordered pair or an explicit no-solution answer. When the problem targets a method, require its work."
+      },
+      "sources": [
+        "Reveal IM3 printed pp. 57–59, Examples 1–4",
+        "Int3_0108_practice.docx, exercises 1–17 and 39–41",
+        "Common Core A-REI.C.7"
+      ]
+    },
+    {
+      "id": "math.im3.skill.1.8.solve-systems-of-two-quadratic-equations",
+      "objective": "Solve a system of two quadratic relations graphically or algebraically and give every real ordered pair. Include vertical and sideways parabolas.",
+      "worked": {
+        "status": "missing",
+        "finding": "No graph-skill Worked preview. The related graph example omits the sideways parabola and all y-values. The other plots use a line–quadratic intersection check. Bind a complete two-relation graph and a complete algebraic solution."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "No graph-skill activity. Guide the student through plotting both relations or substituting to reduce the system. Ask for all ordered pairs and give feedback on missing intersections."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "No graph-skill activity. Give a fresh system. Require the complete unordered set of real ordered pairs and the requested graph or algebraic work. Include no, one, and multiple intersections across variants."
+      },
+      "sources": [
+        "Reveal IM3 printed pp. 60–62, Examples 5–7",
+        "Int3_0108_practice.docx, exercises 18–29, 36–38, and 42–47",
+        "Common Core A-REI.D.10 for points on either relation, A-REI.D.11 for equal function outputs. A-REI.C.7 requires a line."
+      ]
+    }
+  ]
+}
