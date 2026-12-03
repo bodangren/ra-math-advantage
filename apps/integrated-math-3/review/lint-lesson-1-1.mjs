@@ -57,6 +57,7 @@ const exampleCounts = {
   "9-4": 6,
   "9-5": 5,
   "9-6": 5,
+  "9-7": 4,
 };
 assert.ok(Object.hasOwn(exampleCounts, lesson), "Choose a lesson listed in exampleCounts.");
 const lessonNumber = Number(lesson.split("-")[1]);
@@ -1188,6 +1189,10 @@ try {
                 assert.ok(positions.length > 1, "The asymptote is not visible.");
                 assert.ok(positions.every((match) => match[1] === positions[0][1]));
               }
+            }
+            if (lesson === "9-7") {
+              const diagram = content.getByRole("img", { name: "Standard-position angle" });
+              await diagram.locator("[data-terminal-side]").waitFor();
             }
           } else {
             const props = example.modes[mode][0].props;

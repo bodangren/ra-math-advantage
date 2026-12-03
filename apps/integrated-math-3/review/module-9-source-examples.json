@@ -424,8 +424,8 @@
         "commonCore": "CCSS HSF-BF.A.1C (component), CCSS F-TF.B.6 (component)",
         "moduleObjective": "IM3-M09-O08",
         "worksheetExercises": "Example 2, problem 13 and Example 2, problem 14",
-        "graphNote": "The local .032 example title is stale. The staged crosswalk identifies it as the principal-angle example. The skill link is lesson-family only. No hard prerequisite edge targets this example.",
-        "skillId": "math.us-hs.skill.find-values-of-angle-measures-by-using-inverse-trigonometric"
+        "graphNote": "The output is a trigonometric ratio. The unified skill for inverse functions and compositions covers this task. The local angle-measure family covers other examples in the lesson.",
+        "skillId": "math.us-hs.skill.evaluate-inverse-trigonometric-functions"
       },
       {
         "number": 3,

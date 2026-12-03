@@ -40,6 +40,7 @@ import { lesson93Examples } from "../../curriculum/lesson-9-3-revised";
 import { lesson94Examples } from "../../curriculum/lesson-9-4-revised";
 import { lesson95Examples } from "../../curriculum/lesson-9-5-revised";
 import { lesson96Examples } from "../../curriculum/lesson-9-6-revised";
+import { lesson97Examples } from "../../curriculum/lesson-9-7-revised";
 import { lesson92Examples } from "../../curriculum/lesson-9-2-revised";
 import { lesson91Examples } from "../../curriculum/lesson-9-1-revised";
 import { lesson85Examples } from "../../curriculum/lesson-8-5-revised";
@@ -907,6 +908,20 @@ export async function seedLesson96PracticeV2(
     title: "Translations of Trigonometric Graphs",
     description: "Students graph, interpret, and model translations of trigonometric functions.",
     examples: lesson96Examples,
+  });
+}
+
+export async function seedLesson97PracticeV2(
+  ctx: MutationCtx,
+  lessonId: Id<"lessons">,
+  now = Date.now(),
+): Promise<Id<"lesson_versions">> {
+  return seedLessonPracticeV2(ctx, lessonId, now, {
+    moduleNumber: 9,
+    lessonNumber: 7,
+    title: "Inverse Trigonometric Functions",
+    description: "Students evaluate inverse trigonometric functions and find angles in context.",
+    examples: lesson97Examples,
   });
 }
 

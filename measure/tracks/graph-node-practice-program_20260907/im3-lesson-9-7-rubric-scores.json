@@ -1,0 +1,142 @@
+{
+  "lesson-9-7-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Uses the principal range, verifies the exact tangent value, converts to radians, and shows the terminal ray.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #1. Uses the principal arccosine range and enters degrees and exact radians. Correct and incorrect grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #2. Finds a negative principal angle and enters both units. Correct and incorrect grades restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-9-7-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Uses the principal angle and Pythagorean identity to find a positive sine value. Draws the principal ray.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #13. Finds the cosine of an inverse-sine angle and rounds to the nearest hundredth. Correct and incorrect grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #14. Finds the cosine of an inverse-tangent angle with its correct sign and precision. Correct and incorrect grades restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-9-7-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows degree mode, evaluates inverse sine, checks the principal range, and draws the negative angle.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #19. Uses inverse sine and gives the principal angle to the nearest hundredth. Correct and incorrect grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #22. Uses inverse cosine to find an obtuse principal angle in degrees. Correct and incorrect grades restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-9-7-example-4": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Identifies the sides, converts miles to feet, and computes the angle of descent. Shows the clockwise viewing ray.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #31. Uses a top-view model to find the symmetric door angle for the required gap. Correct and incorrect grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #32. Computes the angle and the direction east of south. Correct and incorrect grades restored after reload.",
+      "critical": []
+    }
+  }
+}
