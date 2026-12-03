@@ -6,11 +6,14 @@ import re
 import subprocess
 from pathlib import Path
 
+from independent_credit import attach_independent_credit
+
 APP = Path(__file__).resolve().parents[1]
 GRAPH = APP / "curriculum/skill-graph/module-1"
 PHASE_AUDIT = (
     APP.parents[1] / "measure/tracks/graph-node-practice-program_20260907/im3-module-1-phase-audit.json"
 )
+LESSON_11_SCORES = PHASE_AUDIT.with_name("im3-lesson-1-1-rubric-scores.json")
 LESSON_12_SCORES = PHASE_AUDIT.with_name("im3-lesson-1-2-rubric-scores.json")
 LESSON_13_SCORES = PHASE_AUDIT.with_name("im3-lesson-1-3-rubric-scores.json")
 LESSON_14_SCORES = PHASE_AUDIT.with_name("im3-lesson-1-4-rubric-scores.json")
@@ -396,21 +399,12 @@ def attach_phase_audit(catalog, audit):
                         f"A revised {mode.title()} preview is now attached to this example. "
                         "Review the captured phase against the objective and source evidence."
                     )
-                    if case["reviewRevision"] == "lesson-1-4-v2" and mode != "worked":
-                        note += (
-                            " Feedback and saved grades still need a signed-in check. "
-                            "Graph mastery requires an approved skill and activity mapping."
-                        )
                     if case["reviewRevision"] == "lesson-1-5-v2":
                         if case["id"] == "lesson-5-example-6":
                             note += (
                                 " The print edition points to an online example. "
                                 "This preview uses the cube task from Word exercise 31."
                             )
-                        if mode != "worked":
-                            note += " Graph mastery requires an approved skill and activity mapping."
-                    if case["reviewRevision"] in {"lesson-1-6-v2", "lesson-1-7-v2", "lesson-1-8-v2"} and mode != "worked":
-                        note += " Graph mastery requires an approved skill and activity mapping."
                     phase_audit[mode] = {
                         "status": "revised",
                         "finding": note,
@@ -459,6 +453,8 @@ if __name__ == "__main__":
     revision = args.revision or subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=APP, text=True).strip()
     catalog = build(read(args.seeds), read(args.items), read(args.components), read(args.ids)["entries"], revision)
     attach_phase_audit(catalog, read(args.phase_audit))
+    attach_independent_credit(catalog)
+    attach_rubric_scores(catalog, read(LESSON_11_SCORES), "1-1", 6)
     attach_rubric_scores(catalog, read(LESSON_12_SCORES), "1-2", 5)
     attach_rubric_scores(catalog, read(LESSON_13_SCORES), "1-3", 7)
     attach_rubric_scores(catalog, read(LESSON_14_SCORES), "1-4", 7)

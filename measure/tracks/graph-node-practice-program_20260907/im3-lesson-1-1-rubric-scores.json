@@ -1,0 +1,104 @@
+{
+  "lesson-1-example-1": {
+    "worked": {
+      "marks": ["P", "P", "P", "P", "—"],
+      "note": "Reveal p. 4 Example 1 and Word items 1–6 and 27–32 require the axis, vertex, symmetric table, graph, domain, and range. The current Worked phase has numbered math and a complete table whose outputs match the plotted points. The vertex is (−1,−4), and the range is y≥−4. Preview checks passed at 1280 px and 390 px.",
+      "critical": []
+    },
+    "guided": {
+      "marks": ["P", "P", "P", "P", "P"],
+      "note": "The fresh quadratic requires the same table-to-graph actions and domain/range. Desktop and mobile preview checks passed. The signed-in student entered correct and plausible incorrect responses. Scores were 7/7 and 6/7, with per-field feedback and restoration after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": ["P", "P", "P", "P", "P"],
+      "note": "The new quadratic preserves the source objective without copying Guided values. Desktop and mobile preview checks passed. The signed-in student entered correct and plausible incorrect responses. Scores were 8/8 and 7/8, with per-field feedback and restoration after reload.",
+      "critical": []
+    }
+  },
+  "lesson-1-example-2": {
+    "worked": {
+      "marks": ["P", "P", "P", "P", "—"],
+      "note": "Reveal p. 4 Example 2 and Word items 7–10 and 44–45 require reading one maximum, graphing a second parabola from its features, and comparing maxima. The Worked graph and reflected point match the stated functions. The maxima are 5 and 2. Preview checks passed at 1280 px and 390 px.",
+      "critical": []
+    },
+    "guided": {
+      "marks": ["P", "P", "P", "P", "P"],
+      "note": "The p and q task retains the source graph-reading, reflection, graphing, and comparison decisions. Its graph and response controls passed desktop and mobile preview checks. The signed-in student entered correct and plausible incorrect responses. Scores were 6/6 and 5/6, with per-field feedback and restoration after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": ["P", "P", "P", "P", "P"],
+      "note": "The r and s task is fresh and requires the same source decisions. Its graph and response controls passed desktop and mobile preview checks. The signed-in student entered correct and plausible incorrect responses. Scores were 6/6 and 5/6, with per-field feedback and restoration after reload.",
+      "critical": []
+    }
+  },
+  "lesson-1-example-3": {
+    "worked": {
+      "marks": ["P", "P", "P", "P", "—"],
+      "note": "Reveal p. 5 Example 3 and Word items 11–12 and 39–41 require a revenue model, maximum, feasible domain, and range. The numbered work gives P=−100x²+1000x+81,600, a maximum at x=5, price $145, revenue $84,100, and feasible x from 0 to 34. Preview checks passed at 1280 px and 390 px.",
+      "critical": []
+    },
+    "guided": {
+      "marks": ["P", "P", "P", "P", "P"],
+      "note": "The theater model asks the student to form and interpret a fresh revenue model, maximum, feasible domain, and range. Response fields passed desktop and mobile preview checks. The signed-in student entered correct and plausible incorrect responses. Scores were 8/8 and 7/8, with per-field feedback and restoration after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": ["P", "P", "P", "P", "P"],
+      "note": "The museum model is fresh and preserves the modeling objective. Response fields passed desktop and mobile preview checks. The signed-in student entered correct and plausible incorrect responses. Scores were 8/8 and 7/8, with per-field feedback and restoration after reload.",
+      "critical": []
+    }
+  },
+  "lesson-1-example-4": {
+    "worked": {
+      "marks": ["P", "P", "P", "P", "—"],
+      "note": "Reveal p. 6 Example 4 and Word items 13–18 require evaluating both interval endpoints and calculating average rate of change. The Worked endpoint values and rate are correct. Preview checks passed at 1280 px and 390 px.",
+      "critical": []
+    },
+    "guided": {
+      "marks": ["P", "P", "P", "P", "P"],
+      "note": "The g task supplies the interval and leaves both endpoint evaluations and the rate for the student. The response fields passed desktop and mobile preview checks. The signed-in student entered correct and plausible incorrect responses. Scores were 3/3 and 2/3, with per-field feedback and restoration after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": ["P", "P", "P", "P", "P"],
+      "note": "The h task uses a fresh interval and function. The response fields passed desktop and mobile preview checks. The signed-in student entered correct and plausible incorrect responses. Scores were 3/3 and 2/3, with per-field feedback and restoration after reload.",
+      "critical": []
+    }
+  },
+  "lesson-1-example-5": {
+    "worked": {
+      "marks": ["P", "P", "P", "P", "—"],
+      "note": "Reveal p. 6 Example 5 and Word items 19–24 require reading two table values and calculating average rate of change. The completed table values and rate are correct. Preview checks passed at 1280 px and 390 px.",
+      "critical": []
+    },
+    "guided": {
+      "marks": ["P", "P", "P", "P", "P"],
+      "note": "The p table task leaves both endpoint outputs and the rate for the student. Table and response fields passed desktop and mobile preview checks. The signed-in student entered correct and plausible incorrect responses. Scores were 3/3 and 2/3, with per-field feedback and restoration after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": ["P", "P", "P", "P", "P"],
+      "note": "The q table uses fresh values and endpoints while preserving the source objective. Table and response fields passed desktop and mobile preview checks. The signed-in student entered correct and plausible incorrect responses. Scores were 3/3 and 2/3, with per-field feedback and restoration after reload.",
+      "critical": []
+    }
+  },
+  "lesson-1-example-6": {
+    "worked": {
+      "marks": ["P", "P", "P", "P", "—"],
+      "note": "Reveal pp. 7–8 Example 6 and Word items 25–26 require estimating an average rate from a graph, verifying it from values, and interpreting direction and units. The graph estimate and exact rate agree. Preview checks passed at 1280 px and 390 px.",
+      "critical": []
+    },
+    "guided": {
+      "marks": ["P", "P", "P", "P", "P"],
+      "note": "The bicycle-sales graph task requires an estimate, exact verification, and interpretation. The graph and response controls passed desktop and mobile preview checks. The exact rate is 0.2125 million units per year. The signed-in student entered correct and plausible incorrect responses. Scores were 6/6 and 5/6, with per-field feedback and restoration after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": ["P", "P", "P", "P", "P"],
+      "note": "The city-water task is fresh and retains the graph-estimate, verification, and interpretation objective. The graph and response controls passed desktop and mobile preview checks. The exact rate is −1.5 million cubic meters per year. The signed-in student entered correct and plausible incorrect responses. Scores were 6/6 and 5/6, with per-field feedback and restoration after reload.",
+      "critical": []
+    }
+  }
+}

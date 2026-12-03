@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { upsertAuthoredIndependentCredit } from "@/convex/seed/authored_practice_credit";
+import {
+  upsertAuthoredIndependentCredit,
+  withdrawAuthoredIndependentCredit,
+} from "@/convex/seed/authored_practice_credit";
 import { lookupVariantForScheduling } from "@/convex/srs/submissionSrs";
 import type { Id } from "@/convex/_generated/dataModel";
 import type { MutationCtx } from "@/convex/_generated/server";
@@ -47,6 +50,13 @@ function fixture() {
     }),
     insert: async (table: string, record: Row) =>
       rows[table].push({ ...record, _id: table + rows[table].length }),
+    patch: async (id: string, changes: Row) => {
+      const row = Object.values(rows)
+        .flat()
+        .find(({ _id }) => _id === id);
+      if (!row) throw new Error("Missing fixture record");
+      Object.assign(row, changes);
+    },
   };
   const ctx = { db } as unknown as MutationCtx;
   return {
@@ -57,6 +67,31 @@ function fixture() {
 }
 
 describe("authored Independent credit", () => {
+  it("withdraws the former objective and preserves the physical and variant records", async () => {
+    const { ctx, rows, register } = fixture();
+    await withdrawAuthoredIndependentCredit(ctx, stableActivityId, skillId);
+    expect(rows.practice_variants).toHaveLength(0);
+    await register();
+    const [variant] = rows.practice_variants;
+    const [item] = rows.practice_items;
+    await withdrawAuthoredIndependentCredit(ctx, stableActivityId, skillId);
+    await withdrawAuthoredIndependentCredit(ctx, stableActivityId, skillId);
+    expect(rows.practice_variants).toEqual([variant]);
+    expect(variant.objectiveIds).toEqual([]);
+    expect(rows.practice_items).toEqual([item]);
+    expect(await lookupVariantForScheduling(ctx, activityId)).toBeNull();
+  });
+
+  it("keeps a variant with a different objective", async () => {
+    const { ctx, rows, register } = fixture();
+    await register();
+    const before = structuredClone(rows);
+    await expect(
+      withdrawAuthoredIndependentCredit(ctx, stableActivityId, "another-objective"),
+    ).rejects.toThrow();
+    expect(rows).toEqual(before);
+  });
+
   it("registers exactly one ordinary scheduling relation on repeated seeds", async () => {
     const { ctx, rows, register } = fixture();
     await register();

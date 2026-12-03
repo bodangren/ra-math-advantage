@@ -17,9 +17,9 @@
         "P",
         "P",
         "P",
-        "U"
+        "P"
       ],
-      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Guided uses new values and leaves mathematical decisions after a specific cue. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Correct and plausible incorrect grading, signed-in feedback, saved grades, and reload remain unverified. Local server tests passed for correct responses and plausible errors.",
+      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Guided uses new values and leaves mathematical decisions after a specific cue. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Local server tests passed for correct responses and plausible errors. The signed-in app graded a correct response and a response with one error. Individual feedback, the responses, and the grade restored after reload.",
       "critical": []
     },
     "independent": {
@@ -28,9 +28,9 @@
         "P",
         "P",
         "P",
-        "U"
+        "P"
       ],
-      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Independent uses new values, has no Guided hint, and keeps the same core decisions without exposing the Guided answer. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Correct and plausible incorrect grading, signed-in feedback, saved grades, and reload remain unverified. Local server tests passed for correct responses and plausible errors.",
+      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Independent uses new values, has no Guided hint, and keeps the same core decisions without exposing the Guided answer. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Local server tests passed for correct responses and plausible errors. The signed-in app graded a correct response and a response with one error. Individual feedback, the responses, and the grade restored after reload.",
       "critical": []
     }
   },
@@ -52,9 +52,9 @@
         "P",
         "P",
         "P",
-        "U"
+        "P"
       ],
-      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Guided uses new values and leaves mathematical decisions after a specific cue. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Correct and plausible incorrect grading, signed-in feedback, saved grades, and reload remain unverified. Local server tests passed for correct responses and plausible errors.",
+      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Guided uses new values and leaves mathematical decisions after a specific cue. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Local server tests passed for correct responses and plausible errors. The signed-in app graded a correct response and a response with one error. Individual feedback, the responses, and the grade restored after reload.",
       "critical": []
     },
     "independent": {
@@ -63,9 +63,9 @@
         "P",
         "P",
         "P",
-        "U"
+        "P"
       ],
-      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Independent uses new values, has no Guided hint, and keeps the same core decisions without exposing the Guided answer. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Correct and plausible incorrect grading, signed-in feedback, saved grades, and reload remain unverified. Local server tests passed for correct responses and plausible errors.",
+      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Independent uses new values, has no Guided hint, and keeps the same core decisions without exposing the Guided answer. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Local server tests passed for correct responses and plausible errors. The signed-in app graded a correct response and a response with one error. Individual feedback, the responses, and the grade restored after reload.",
       "critical": []
     }
   },
@@ -87,9 +87,9 @@
         "P",
         "P",
         "P",
-        "U"
+        "P"
       ],
-      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Guided uses new values and leaves mathematical decisions after a specific cue. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Correct and plausible incorrect grading, signed-in feedback, saved grades, and reload remain unverified. Local server tests passed for correct responses and plausible errors.",
+      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Guided uses new values and leaves mathematical decisions after a specific cue. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Local server tests passed for correct responses and plausible errors. The signed-in app graded a correct response and a response with one error. Individual feedback, the responses, and the grade restored after reload.",
       "critical": []
     },
     "independent": {
@@ -98,9 +98,9 @@
         "P",
         "P",
         "P",
-        "U"
+        "P"
       ],
-      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Independent uses new values, has no Guided hint, and keeps the same core decisions without exposing the Guided answer. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Correct and plausible incorrect grading, signed-in feedback, saved grades, and reload remain unverified. Local server tests passed for correct responses and plausible errors.",
+      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Independent uses new values, has no Guided hint, and keeps the same core decisions without exposing the Guided answer. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Local server tests passed for correct responses and plausible errors. The signed-in app graded a correct response and a response with one error. Individual feedback, the responses, and the grade restored after reload.",
       "critical": []
     }
   },
@@ -122,9 +122,9 @@
         "P",
         "P",
         "P",
-        "U"
+        "P"
       ],
-      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Guided uses new values and leaves mathematical decisions after a specific cue. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Correct and plausible incorrect grading, signed-in feedback, saved grades, and reload remain unverified. Local server tests passed for correct responses and plausible errors.",
+      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Guided uses new values and leaves mathematical decisions after a specific cue. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Local server tests passed for correct responses and plausible errors. The signed-in app graded a correct response and a response with one error. Individual feedback, the responses, and the grade restored after reload.",
       "critical": []
     },
     "independent": {
@@ -133,9 +133,9 @@
         "P",
         "P",
         "P",
-        "U"
+        "P"
       ],
-      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Independent uses new values, has no Guided hint, and keeps the same core decisions without exposing the Guided answer. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Correct and plausible incorrect grading, signed-in feedback, saved grades, and reload remain unverified. Local server tests passed for correct responses and plausible errors.",
+      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Independent uses new values, has no Guided hint, and keeps the same core decisions without exposing the Guided answer. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Local server tests passed for correct responses and plausible errors. The signed-in app graded a correct response and a response with one error. Individual feedback, the responses, and the grade restored after reload.",
       "critical": []
     }
   },
@@ -157,9 +157,9 @@
         "P",
         "P",
         "P",
-        "U"
+        "P"
       ],
-      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Guided uses new values and leaves mathematical decisions after a specific cue. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Correct and plausible incorrect grading, signed-in feedback, saved grades, and reload remain unverified. Local server tests passed for correct responses and plausible errors.",
+      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Guided uses new values and leaves mathematical decisions after a specific cue. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Local server tests passed for correct responses and plausible errors. The signed-in app graded a correct response and a response with one error. Individual feedback, the responses, and the grade restored after reload.",
       "critical": []
     },
     "independent": {
@@ -168,9 +168,9 @@
         "P",
         "P",
         "P",
-        "U"
+        "P"
       ],
-      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Independent uses new values, has no Guided hint, and keeps the same core decisions without exposing the Guided answer. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Correct and plausible incorrect grading, signed-in feedback, saved grades, and reload remain unverified. Local server tests passed for correct responses and plausible errors.",
+      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Independent uses new values, has no Guided hint, and keeps the same core decisions without exposing the Guided answer. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Local server tests passed for correct responses and plausible errors. The signed-in app graded a correct response and a response with one error. Individual feedback, the responses, and the grade restored after reload.",
       "critical": []
     }
   },
@@ -192,9 +192,9 @@
         "P",
         "P",
         "P",
-        "U"
+        "P"
       ],
-      "note": "For 6(s−3)²=384, s=11 or −5; 11 in is feasible and gives 384 square inches. Guided uses new values and leaves mathematical decisions after a specific cue. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Correct and plausible incorrect grading, signed-in feedback, saved grades, and reload remain unverified. Local server tests passed for correct responses and plausible errors. The worksheet substitute meets its own objective. The exact online objective remains unverified.",
+      "note": "For 6(s−3)²=384, s=11 or −5; 11 in is feasible and gives 384 square inches. Guided uses new values and leaves mathematical decisions after a specific cue. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Local server tests passed for correct responses and plausible errors. The worksheet substitute meets its own objective. The signed-in app graded a correct response and a response with one error. Individual feedback, the responses, and the grade restored after reload.",
       "critical": []
     },
     "independent": {
@@ -203,9 +203,9 @@
         "P",
         "P",
         "P",
-        "U"
+        "P"
       ],
-      "note": "For 6(s−5)²=600, s=15 or −5; 15 in is feasible and gives 600 square inches. Independent uses new values, has no Guided hint, and keeps the same core decisions without exposing the Guided answer. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Correct and plausible incorrect grading, signed-in feedback, saved grades, and reload remain unverified. Local server tests passed for correct responses and plausible errors. The worksheet substitute meets its own objective. The exact online objective remains unverified.",
+      "note": "For 6(s−5)²=600, s=15 or −5; 15 in is feasible and gives 600 square inches. Independent uses new values, has no Guided hint, and keeps the same core decisions without exposing the Guided answer. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Local server tests passed for correct responses and plausible errors. The worksheet substitute meets its own objective. The signed-in app graded a correct response and a response with one error. Individual feedback, the responses, and the grade restored after reload.",
       "critical": []
     }
   },
@@ -227,9 +227,9 @@
         "P",
         "P",
         "P",
-        "U"
+        "P"
       ],
-      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Guided uses new values and leaves mathematical decisions after a specific cue. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Correct and plausible incorrect grading, signed-in feedback, saved grades, and reload remain unverified. Local server tests passed for correct responses and plausible errors.",
+      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Guided uses new values and leaves mathematical decisions after a specific cue. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Local server tests passed for correct responses and plausible errors. The signed-in app graded a correct response and a response with one error. Individual feedback, the responses, and the grade restored after reload.",
       "critical": []
     },
     "independent": {
@@ -238,9 +238,9 @@
         "P",
         "P",
         "P",
-        "U"
+        "P"
       ],
-      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Independent uses new values, has no Guided hint, and keeps the same core decisions without exposing the Guided answer. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Correct and plausible incorrect grading, signed-in feedback, saved grades, and reload remain unverified. Local server tests passed for correct responses and plausible errors.",
+      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Independent uses new values, has no Guided hint, and keeps the same core decisions without exposing the Guided answer. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Local server tests passed for correct responses and plausible errors. The signed-in app graded a correct response and a response with one error. Individual feedback, the responses, and the grade restored after reload.",
       "critical": []
     }
   },
@@ -262,9 +262,9 @@
         "P",
         "P",
         "P",
-        "U"
+        "P"
       ],
-      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Guided uses new values and leaves mathematical decisions after a specific cue. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Correct and plausible incorrect grading, signed-in feedback, saved grades, and reload remain unverified. Local server tests passed for correct responses and plausible errors.",
+      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Guided uses new values and leaves mathematical decisions after a specific cue. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Local server tests passed for correct responses and plausible errors. The signed-in app graded a correct response and a response with one error. Individual feedback, the responses, and the grade restored after reload.",
       "critical": []
     },
     "independent": {
@@ -273,9 +273,9 @@
         "P",
         "P",
         "P",
-        "U"
+        "P"
       ],
-      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Independent uses new values, has no Guided hint, and keeps the same core decisions without exposing the Guided answer. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Correct and plausible incorrect grading, signed-in feedback, saved grades, and reload remain unverified. Local server tests passed for correct responses and plausible errors.",
+      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Independent uses new values, has no Guided hint, and keeps the same core decisions without exposing the Guided answer. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Local server tests passed for correct responses and plausible errors. The signed-in app graded a correct response and a response with one error. Individual feedback, the responses, and the grade restored after reload.",
       "critical": []
     }
   },
@@ -297,9 +297,9 @@
         "P",
         "P",
         "P",
-        "U"
+        "P"
       ],
-      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Guided uses new values and leaves mathematical decisions after a specific cue. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Correct and plausible incorrect grading, signed-in feedback, saved grades, and reload remain unverified. Local server tests passed for correct responses and plausible errors.",
+      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Guided uses new values and leaves mathematical decisions after a specific cue. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Local server tests passed for correct responses and plausible errors. The signed-in app graded a correct response and a response with one error. Individual feedback, the responses, and the grade restored after reload.",
       "critical": []
     },
     "independent": {
@@ -308,9 +308,9 @@
         "P",
         "P",
         "P",
-        "U"
+        "P"
       ],
-      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Independent uses new values, has no Guided hint, and keeps the same core decisions without exposing the Guided answer. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Correct and plausible incorrect grading, signed-in feedback, saved grades, and reload remain unverified. Local server tests passed for correct responses and plausible errors.",
+      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Independent uses new values, has no Guided hint, and keeps the same core decisions without exposing the Guided answer. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Local server tests passed for correct responses and plausible errors. The signed-in app graded a correct response and a response with one error. Individual feedback, the responses, and the grade restored after reload.",
       "critical": []
     }
   },
@@ -332,9 +332,9 @@
         "P",
         "P",
         "P",
-        "U"
+        "P"
       ],
-      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Guided uses new values and leaves mathematical decisions after a specific cue. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Correct and plausible incorrect grading, signed-in feedback, saved grades, and reload remain unverified. Local server tests passed for correct responses and plausible errors.",
+      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Guided uses new values and leaves mathematical decisions after a specific cue. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Local server tests passed for correct responses and plausible errors. The signed-in app graded a correct response and a response with one error. Individual feedback, the responses, and the grade restored after reload.",
       "critical": []
     },
     "independent": {
@@ -343,9 +343,9 @@
         "P",
         "P",
         "P",
-        "U"
+        "P"
       ],
-      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Independent uses new values, has no Guided hint, and keeps the same core decisions without exposing the Guided answer. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Correct and plausible incorrect grading, signed-in feedback, saved grades, and reload remain unverified. Local server tests passed for correct responses and plausible errors.",
+      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Independent uses new values, has no Guided hint, and keeps the same core decisions without exposing the Guided answer. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Local server tests passed for correct responses and plausible errors. The signed-in app graded a correct response and a response with one error. Individual feedback, the responses, and the grade restored after reload.",
       "critical": []
     }
   },
@@ -367,9 +367,9 @@
         "P",
         "P",
         "P",
-        "U"
+        "P"
       ],
-      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Guided uses new values and leaves mathematical decisions after a specific cue. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Correct and plausible incorrect grading, signed-in feedback, saved grades, and reload remain unverified. Local server tests passed for correct responses and plausible errors.",
+      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Guided uses new values and leaves mathematical decisions after a specific cue. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Local server tests passed for correct responses and plausible errors. The signed-in app graded a correct response and a response with one error. Individual feedback, the responses, and the grade restored after reload.",
       "critical": []
     },
     "independent": {
@@ -378,9 +378,9 @@
         "P",
         "P",
         "P",
-        "U"
+        "P"
       ],
-      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Independent uses new values, has no Guided hint, and keeps the same core decisions without exposing the Guided answer. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Correct and plausible incorrect grading, signed-in feedback, saved grades, and reload remain unverified. Local server tests passed for correct responses and plausible errors.",
+      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Independent uses new values, has no Guided hint, and keeps the same core decisions without exposing the Guided answer. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Local server tests passed for correct responses and plausible errors. The signed-in app graded a correct response and a response with one error. Individual feedback, the responses, and the grade restored after reload.",
       "critical": []
     }
   }

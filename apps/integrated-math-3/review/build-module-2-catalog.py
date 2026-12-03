@@ -5,6 +5,8 @@ import json
 import re
 from pathlib import Path
 
+from independent_credit import attach_independent_credit
+
 MODES = {
     "worked_example": "worked",
     "guided_practice": "guided",
@@ -196,6 +198,7 @@ def main():
             if set(scores[case_id]) != set(MODES.values()):
                 raise ValueError(f"A revised phase needs a rubric score: {case_id}.")
             case["rubricScores"] = scores[case_id]
+    attach_independent_credit(catalog)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n")
 

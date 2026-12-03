@@ -17,9 +17,9 @@
         "P",
         "P",
         "P",
-        "U"
+        "P"
       ],
-      "note": "The fresh equation gives zero form 8x²−8x=0, which factors to 8x(x−1)=0, with roots 0 and 1. Both checks give equal sides. The cue leaves factoring and root decisions. Rendered lint passed at desktop and mobile widths. Focused seed and grader tests passed. The student player shows a submission receipt and gives no per-answer feedback. Signed-in saved grades and reload remain unverified.",
+      "note": "The fresh equation gives zero form 8x²−8x=0, which factors to 8x(x−1)=0, with roots 0 and 1. Both checks give equal sides. The cue leaves factoring and root decisions. Rendered lint passed at desktop and mobile widths. Focused seed and grader tests passed. Correct and incorrect responses earned the expected scores. The signed-in app restored the entered responses and both grades after reload.",
       "critical": []
     },
     "independent": {
@@ -28,9 +28,9 @@
         "P",
         "P",
         "P",
-        "U"
+        "P"
       ],
-      "note": "The fresh equation gives zero form 15x²+5x=0, which factors to 5x(3x+1)=0, with roots 0 and −1/3. Both checks give equal sides. This phase has no Guided hint and uses new values. Rendered lint passed at desktop and mobile widths. Focused seed and grader tests passed. The student player shows a submission receipt and gives no per-answer feedback. Signed-in saved grades and reload remain unverified.",
+      "note": "The fresh equation gives zero form 15x²+5x=0, which factors to 5x(3x+1)=0, with roots 0 and −1/3. Both checks give equal sides. This phase has no Guided hint and uses new values. Rendered lint passed at desktop and mobile widths. Focused seed and grader tests passed. Correct and incorrect responses earned the expected scores. The signed-in app restored the entered responses and both grades after reload.",
       "critical": []
     }
   },
@@ -52,9 +52,9 @@
         "P",
         "P",
         "P",
-        "U"
+        "P"
       ],
-      "note": "The fresh equation gives zero form x²+2x−8=0, which factors to (x+4)(x−2)=0, with roots −4 and 2. Both checks give 5. The cue leaves the factor pair and roots to the student. Rendered lint passed at desktop and mobile widths. Focused seed and grader tests passed. The student player shows a submission receipt and gives no per-answer feedback. Signed-in saved grades and reload remain unverified.",
+      "note": "The fresh equation gives zero form x²+2x−8=0, which factors to (x+4)(x−2)=0, with roots −4 and 2. Both checks give 5. The cue leaves the factor pair and roots to the student. Rendered lint passed at desktop and mobile widths. Focused seed and grader tests passed. Correct and incorrect responses earned the expected scores. The signed-in app restored the entered responses and both grades after reload.",
       "critical": []
     },
     "independent": {
@@ -63,9 +63,9 @@
         "P",
         "P",
         "P",
-        "U"
+        "P"
       ],
-      "note": "The fresh equation gives zero form x²+2x−15=0, which factors to (x+5)(x−3)=0, with roots −5 and 3. Both checks give 7. This phase uses new values and no Guided hint. Rendered lint passed at desktop and mobile widths. Focused seed and grader tests passed. The student player shows a submission receipt and gives no per-answer feedback. Signed-in saved grades and reload remain unverified.",
+      "note": "The fresh equation gives zero form x²+2x−15=0, which factors to (x+5)(x−3)=0, with roots −5 and 3. Both checks give 7. This phase uses new values and no Guided hint. Rendered lint passed at desktop and mobile widths. Focused seed and grader tests passed. Correct and incorrect responses earned the expected scores. The signed-in app restored the entered responses and both grades after reload.",
       "critical": []
     }
   },
@@ -87,9 +87,9 @@
         "P",
         "P",
         "P",
-        "U"
+        "P"
       ],
-      "note": "15 mph converts to 22 ft/s. The model 168=22t+t² gives zero form t²+22t−168=0, which factors to (t+28)(t−6)=0, so the feasible time is 6 seconds. The cue leaves conversion and factoring work. Rendered lint passed at desktop and mobile widths. Focused seed and grader tests passed. The student player shows a submission receipt and gives no per-answer feedback. Signed-in saved grades and reload remain unverified.",
+      "note": "15 mph converts to 22 ft/s. The model 168=22t+t² gives zero form t²+22t−168=0, which factors to (t+28)(t−6)=0, so the feasible time is 6 seconds. The cue leaves conversion and factoring work. Rendered lint passed at desktop and mobile widths. Focused seed and grader tests passed. Correct and incorrect responses earned the expected scores. The signed-in app restored the entered responses and both grades after reload.",
       "critical": []
     },
     "independent": {
@@ -98,9 +98,9 @@
         "P",
         "P",
         "P",
-        "U"
+        "P"
       ],
-      "note": "45 mph converts to 66 ft/s. The model 355=66t+t² gives zero form t²+66t−355=0, which factors to (t+71)(t−5)=0, so the feasible time is 5 seconds. This is a fresh problem without a Guided hint. Rendered lint passed at desktop and mobile widths. Focused seed and grader tests passed. The student player shows a submission receipt and gives no per-answer feedback. Signed-in saved grades and reload remain unverified.",
+      "note": "45 mph converts to 66 ft/s. The model 355=66t+t² gives zero form t²+66t−355=0, which factors to (t+71)(t−5)=0, so the feasible time is 5 seconds. This is a fresh problem without a Guided hint. Rendered lint passed at desktop and mobile widths. Focused seed and grader tests passed. Correct and incorrect responses earned the expected scores. The signed-in app restored the entered responses and both grades after reload.",
       "critical": []
     }
   },
@@ -122,9 +122,9 @@
         "P",
         "P",
         "P",
-        "U"
+        "P"
       ],
-      "note": "For 2x²+7x+8=2, the zero form is 2x²+7x+6=0. The split pair is 4 and 3. Grouping gives the factorization (2x+3)(x+2)=0, with roots −3/2 and −2. Both checks give 2. The cue leaves the split and factor decisions. Rendered lint passed at desktop and mobile widths. Focused seed and grader tests passed. The student player shows a submission receipt and gives no per-answer feedback. Signed-in saved grades and reload remain unverified.",
+      "note": "For 2x²+7x+8=2, the zero form is 2x²+7x+6=0. The split pair is 4 and 3. Grouping gives the factorization (2x+3)(x+2)=0, with roots −3/2 and −2. Both checks give 2. The cue leaves the split and factor decisions. Rendered lint passed at desktop and mobile widths. Focused seed and grader tests passed. Correct and incorrect responses earned the expected scores. The signed-in app restored the entered responses and both grades after reload.",
       "critical": []
     },
     "independent": {
@@ -133,9 +133,9 @@
         "P",
         "P",
         "P",
-        "U"
+        "P"
       ],
-      "note": "For 4x²+4x−3=5, the zero form is 4x²+4x−8=0. The split pair is 8 and −4. Grouping gives the factorization 4(x+2)(x−1)=0, with roots −2 and 1. Both checks give 5. The fresh phase has no Guided hint and allows either grouping order. Rendered lint passed at desktop and mobile widths. Focused seed and grader tests passed. The student player shows a submission receipt and gives no per-answer feedback. Signed-in saved grades and reload remain unverified.",
+      "note": "For 4x²+4x−3=5, the zero form is 4x²+4x−8=0. The split pair is 8 and −4. Grouping gives the factorization 4(x+2)(x−1)=0, with roots −2 and 1. Both checks give 5. The fresh phase has no Guided hint and allows either grouping order. Rendered lint passed at desktop and mobile widths. Focused seed and grader tests passed. Correct and incorrect responses earned the expected scores. The signed-in app restored the entered responses and both grades after reload.",
       "critical": []
     }
   },
@@ -157,9 +157,9 @@
         "P",
         "P",
         "P",
-        "U"
+        "P"
       ],
-      "note": "The fresh equation x²=121 gives zero form x²−121=0, which factors to (x−11)(x+11)=0, with roots −11 and 11. Both squares are 121. The cue leaves the factor construction to the student. Rendered lint passed at desktop and mobile widths. Focused seed and grader tests passed. The grader accepts the defined zero-form signs and factor orders. The student player shows a submission receipt and gives no per-answer feedback. Signed-in saved grades and reload remain unverified.",
+      "note": "The fresh equation x²=121 gives zero form x²−121=0, which factors to (x−11)(x+11)=0, with roots −11 and 11. Both squares are 121. The cue leaves the factor construction to the student. Rendered lint passed at desktop and mobile widths. Focused seed and grader tests passed. The grader accepts the defined zero-form signs and factor orders. Correct and incorrect responses earned the expected scores. The signed-in app restored the entered responses and both grades after reload.",
       "critical": []
     },
     "independent": {
@@ -168,9 +168,9 @@
         "P",
         "P",
         "P",
-        "U"
+        "P"
       ],
-      "note": "The fresh equation 144=x² gives zero form x²−144=0, which factors to (x−12)(x+12)=0, with roots −12 and 12. Both sides equal 144. This phase has no Guided hint. Rendered lint passed at desktop and mobile widths. Focused seed and grader tests passed. The grader accepts the defined zero-form signs and factor orders. The student player shows a submission receipt and gives no per-answer feedback. Signed-in saved grades and reload remain unverified.",
+      "note": "The fresh equation 144=x² gives zero form x²−144=0, which factors to (x−12)(x+12)=0, with roots −12 and 12. Both sides equal 144. This phase has no Guided hint. Rendered lint passed at desktop and mobile widths. Focused seed and grader tests passed. The grader accepts the defined zero-form signs and factor orders. Correct and incorrect responses earned the expected scores. The signed-in app restored the entered responses and both grades after reload.",
       "critical": []
     }
   },
@@ -192,9 +192,9 @@
         "P",
         "P",
         "P",
-        "U"
+        "P"
       ],
-      "note": "For 9x²+12x+9=5, the zero form is 9x²+12x+4=0, which factors to (3x+2)²=0. The distinct root is −2/3 with multiplicity 2. The original left side is 5. The cue leaves the middle-term pattern decision. Rendered lint passed at desktop and mobile widths. Focused seed and grader tests passed. The student player shows a submission receipt and gives no per-answer feedback. Signed-in saved grades and reload remain unverified.",
+      "note": "For 9x²+12x+9=5, the zero form is 9x²+12x+4=0, which factors to (3x+2)²=0. The distinct root is −2/3 with multiplicity 2. The original left side is 5. The cue leaves the middle-term pattern decision. Rendered lint passed at desktop and mobile widths. Focused seed and grader tests passed. Correct and incorrect responses earned the expected scores. The signed-in app restored the entered responses and both grades after reload.",
       "critical": []
     },
     "independent": {
@@ -203,9 +203,9 @@
         "P",
         "P",
         "P",
-        "U"
+        "P"
       ],
-      "note": "For 25y²−30y+14=5, the zero form is 25y²−30y+9=0, which factors to (5y−3)²=0. The distinct root is 3/5 with multiplicity 2. The original left side is 5. This fresh phase has no Guided hint. Rendered lint passed at desktop and mobile widths. Focused seed and grader tests passed. The student player shows a submission receipt and gives no per-answer feedback. Signed-in saved grades and reload remain unverified.",
+      "note": "For 25y²−30y+14=5, the zero form is 25y²−30y+9=0, which factors to (5y−3)²=0. The distinct root is 3/5 with multiplicity 2. The original left side is 5. This fresh phase has no Guided hint. Rendered lint passed at desktop and mobile widths. Focused seed and grader tests passed. Correct and incorrect responses earned the expected scores. The signed-in app restored the entered responses and both grades after reload.",
       "critical": []
     }
   },
@@ -227,9 +227,9 @@
         "P",
         "P",
         "P",
-        "U"
+        "P"
       ],
-      "note": "The fresh equation gives zero form x²+100=0, which factors over the complex numbers to (x+10i)(x−10i)=0, with roots −10i and 10i. Both squares equal −100. The cue leaves the imaginary-square and factor decisions. Rendered lint passed at desktop and mobile widths. Focused seed and grader tests passed. The student player shows a submission receipt and gives no per-answer feedback. Signed-in saved grades and reload remain unverified.",
+      "note": "The fresh equation gives zero form x²+100=0, which factors over the complex numbers to (x+10i)(x−10i)=0, with roots −10i and 10i. Both squares equal −100. The cue leaves the imaginary-square and factor decisions. Rendered lint passed at desktop and mobile widths. Focused seed and grader tests passed. Correct and incorrect responses earned the expected scores. The signed-in app restored the entered responses and both grades after reload.",
       "critical": []
     },
     "independent": {
@@ -238,9 +238,9 @@
         "P",
         "P",
         "P",
-        "U"
+        "P"
       ],
-      "note": "The fresh equation gives zero form x²+196=0, which factors over the complex numbers to (x+14i)(x−14i)=0, with roots −14i and 14i. Both squares equal −196. This phase has no Guided hint. Rendered lint passed at desktop and mobile widths. Focused seed and grader tests passed. The student player shows a submission receipt and gives no per-answer feedback. Signed-in saved grades and reload remain unverified.",
+      "note": "The fresh equation gives zero form x²+196=0, which factors over the complex numbers to (x+14i)(x−14i)=0, with roots −14i and 14i. Both squares equal −196. This phase has no Guided hint. Rendered lint passed at desktop and mobile widths. Focused seed and grader tests passed. Correct and incorrect responses earned the expected scores. The signed-in app restored the entered responses and both grades after reload.",
       "critical": []
     }
   }

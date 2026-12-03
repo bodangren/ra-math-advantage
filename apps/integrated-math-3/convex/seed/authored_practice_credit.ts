@@ -1,7 +1,11 @@
+import lessonCredit from "../../curriculum/skill-graph/im3-independent-practice-credit.json";
 import prereleaseSkillTitles from "../../curriculum/skill-graph/prerelease-skill-titles.json";
 import { LESSON11_COMPONENT } from "../../lib/activities/lesson-1-1-practice";
 import type { Id } from "../_generated/dataModel";
 import type { MutationCtx } from "../_generated/server";
+
+const prereleaseIndependentSkills: Readonly<Record<string, string>> = lessonCredit.assigned;
+const withdrawnIndependentSkills: Readonly<Record<string, string>> = lessonCredit.withdrawn;
 
 /** Register the exact objective for a graded course activity. The activity stays outside daily practice. */
 export async function upsertAuthoredIndependentCredit(
@@ -86,4 +90,42 @@ export async function upsertAuthoredIndependentCredit(
       variantLabel: "Independent",
     });
   }
+}
+
+/** Stop awarding a former objective while retaining the practice and its history. */
+export async function withdrawAuthoredIndependentCredit(
+  ctx: MutationCtx,
+  stableActivityId: string,
+  formerSkillId: string,
+): Promise<void> {
+  const variant = await ctx.db
+    .query("practice_variants")
+    .withIndex("by_variantKey", (q) => q.eq("variantKey", stableActivityId))
+    .unique();
+  if (!variant) return;
+  if (
+    variant.componentKey !== LESSON11_COMPONENT ||
+    (variant.legacyProblemFamilyId ?? stableActivityId) !== stableActivityId ||
+    variant.objectiveIds.length > 1 ||
+    variant.objectiveIds.some((id) => id !== formerSkillId)
+  ) {
+    throw new Error(`Conflicting former Independent credit: ${stableActivityId}`);
+  }
+  if (variant.objectiveIds.length) {
+    await ctx.db.patch(variant._id, { objectiveIds: [] });
+  }
+}
+
+export async function configureAuthoredIndependentCredit(
+  ctx: MutationCtx,
+  activityId: Id<"activities">,
+  lessonKey: string,
+  exampleNumber: number,
+): Promise<void> {
+  const exampleKey = `${lessonKey}-${exampleNumber}`;
+  const stableId = `math.im3.lesson.${lessonKey}.example-${exampleNumber}.independent`;
+  const skillId = prereleaseIndependentSkills[exampleKey];
+  const formerSkillId = withdrawnIndependentSkills[exampleKey];
+  if (skillId) await upsertAuthoredIndependentCredit(ctx, activityId, stableId, skillId);
+  else if (formerSkillId) await withdrawAuthoredIndependentCredit(ctx, stableId, formerSkillId);
 }

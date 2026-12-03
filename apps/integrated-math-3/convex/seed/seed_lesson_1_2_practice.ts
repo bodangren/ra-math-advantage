@@ -58,22 +58,7 @@ import { convexToJson, v, type Value } from "convex/values";
 import { internalMutation, type MutationCtx } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 
-import { upsertAuthoredIndependentCredit } from "./authored_practice_credit";
-
-const prereleaseIndependentSkills: Record<string, string> = {
-  "1.5-8": "math.us-hs.skill.solve-quadratic-equations-with-nonreal-roots-by-completing-the-square",
-  "2.4-2": "math.us-hs.skill.divide-polynomials-by-using-long-division",
-  "3.4-3": "math.us-hs.skill.use-the-factor-theorem-to-test-a-linear-factor",
-  "4.4-1": "math.us-hs.skill.graph-and-analyze-square-root-functions",
-  "5.1-3": "math.us-hs.skill.write-equations-for-transformed-exponential-functions-given",
-  "6.4-7": "math.us-hs.skill.construct-logarithmic-models-from-data",
-  "7.4-5": "math.us-hs.skill.distinguish-holes-from-vertical-asymptotes",
-  "8.1-4": "math.us-hs.skill.distinguish-among-sample-surveys-experiments-and-observation",
-  "8.1-6": "math.us-hs.skill.evaluate-conclusions-from-a-study",
-  "8.2-1": "math.us-hs.skill.compare-theoretical-and-experimental-probabilities",
-  "8.2-2": "math.us-hs.skill.determine-whether-models-are-consistent-with-results-from-si",
-  "8.2-3": "math.us-hs.skill.determine-whether-models-are-consistent-with-results-from-si",
-};
+import { configureAuthoredIndependentCredit } from "./authored_practice_credit";
 
 type Example = Lesson11Example;
 type Mode = "worked" | "guided" | "independent";
@@ -1036,10 +1021,8 @@ async function seedLessonPracticeV2(
         ) {
           throw new Error(`${lessonLabel} v2 phase ${phaseNumber} conflicts with authored content`);
         }
-        const skillId = prereleaseIndependentSkills[`${lessonKey}-${number}`];
-        if (mode === "independent" && activityId && skillId) {
-          const stableId = `math.im3.lesson.${lessonKey}.example-${number}.independent`;
-          await upsertAuthoredIndependentCredit(ctx, activityId, stableId, skillId);
+        if (mode === "independent" && activityId) {
+          await configureAuthoredIndependentCredit(ctx, activityId, lessonKey, number);
         }
 
         const sections =

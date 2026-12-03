@@ -6,6 +6,7 @@ import {
 import { convexToJson, v, type Value } from "convex/values";
 import { internalMutation, type MutationCtx } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
+import { configureAuthoredIndependentCredit } from "./authored_practice_credit";
 
 // Exact prose from the first v2 seed. Use it to preserve custom lesson content.
 const initialWorkedV2 = [
@@ -174,6 +175,10 @@ export async function seedLesson11PracticeV2(
             phaseMatches[0].metadata?.lesson11Example !== number)
         ) {
           throw new Error(`Lesson 1.1 v2 phase ${phaseNumber} conflicts with authored content`);
+        }
+
+        if (mode === "independent" && activityId) {
+          await configureAuthoredIndependentCredit(ctx, activityId, "1.1", number);
         }
 
         const sections =

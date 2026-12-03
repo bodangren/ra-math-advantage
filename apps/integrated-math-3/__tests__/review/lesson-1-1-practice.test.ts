@@ -63,7 +63,7 @@ describe("Lesson 1-1 practice", () => {
   });
 
   it("keeps polygon sizes public and grades authored vertices in exact order", () => {
-    const polygonPractice: Lesson11Practice = {
+    const polygonPractice = {
       prompt: "Plot the original polygon and its inverse.",
       fields: [],
       graph: {
@@ -80,7 +80,7 @@ describe("Lesson 1-1 practice", () => {
           { x: 0, y: 1 },
         ],
       },
-    };
+    } satisfies Lesson11Practice;
     const publicProps = publicLesson11Practice(polygonPractice);
     expect(publicProps.graph).toEqual({
       domain: [-1, 2],
@@ -122,7 +122,13 @@ for (const example of lesson11Examples) {
       const answers = Object.fromEntries(
         problem.fields.map(({ id, answer }) => [
           id,
-          Array.isArray(answer) ? answer[0] : typeof answer === "object" ? answer.value : answer,
+          Array.isArray(answer)
+            ? answer[0]
+            : typeof answer === "object"
+              ? "polynomial" in answer
+                ? answer.polynomial
+                : answer.value
+              : answer,
         ]),
       );
       if (problem.quadraticTable) {

@@ -34,7 +34,13 @@ for (const example of lesson12Examples) {
         practice.fields.map(({ id, answer }) => [
           id,
           String(
-            Array.isArray(answer) ? answer[0] : typeof answer === "object" ? answer.value : answer,
+            Array.isArray(answer)
+              ? answer[0]
+              : typeof answer === "object"
+                ? "polynomial" in answer
+                  ? answer.polynomial
+                  : answer.value
+                : answer,
           ),
         ]),
       );
