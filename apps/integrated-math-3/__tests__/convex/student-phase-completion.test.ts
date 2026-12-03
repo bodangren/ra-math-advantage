@@ -194,16 +194,20 @@ describe("student completePhase linked-standard handling", () => {
     createHandlerMock.mockReturnValue({ process: processMock });
   });
 
-  it.each(["guided_practice", "independent_practice"])(
-    "requires a graded Lesson 1-4 submission for the same %s phase",
-    async (phaseType) => {
-      const lessonSlug = "module-1-lesson-4";
+  it.each(
+    [4, 5, 6].flatMap((lessonNumber) =>
+      ["guided_practice", "independent_practice"].map((phaseType) => ({ lessonNumber, phaseType })),
+    ),
+  )(
+    "requires a graded Lesson 1-$lessonNumber submission for the same $phaseType phase",
+    async ({ lessonNumber, phaseType }) => {
+      const lessonSlug = `module-1-lesson-${lessonNumber}`;
       const phaseNumber = 5;
       const options = {
         lessonSlug,
         phaseNumber,
         phaseType,
-        phaseMetadata: { lesson14Example: 1 },
+        phaseMetadata: { [`lesson1${lessonNumber}Example`]: 1 },
         phaseSections: [
           {
             sectionType: "activity",

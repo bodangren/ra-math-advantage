@@ -1,0 +1,177 @@
+{
+  "lesson-6-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Reveal p. 43 pumpkin model: D=960.09, roots ≈4.36 and −1.97 s. Only the positive time is after launch. The work sets h=0, substitutes a, b, c, and interprets both roots. Rendered display passed desktop and mobile preview checks.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "For −16t²+32t+48=0, D=4096, −b=−32, 2a=−32, and roots are −1 s and 3 s. The restriction t≥0 makes 3 s feasible. The fields include the equation, coefficients, formula values, both roots, and time boundary. The hint cues the ground-height equation without giving the answer. Preview and focused grading checks passed. Signed-in grade/save/reload and mastery remain unverified.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "For height 64 ft, the zero-form equation is −16t²+64t−48=0. D=1024, −b=−64, 2a=−32, and roots are 1 s and 3 s. Both satisfy t≥0. This fresh target requires the student to apply the model time restriction. Preview and focused grading checks passed. Signed-in grade/save/reload and mastery remain unverified.",
+      "critical": []
+    }
+  },
+  "lesson-6-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Reveal p. 44 equation: D=84 and √84=2√21, so x=−2±√21. The coefficient identification, formula substitution, radical reduction, and exact roots are correct. Rendered display passed desktop and mobile preview checks.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "For x²−6x−3=0, D=48, √D=4√3, denominator 2, and roots 3±2√3. The fields capture coefficients, discriminant, reduced radical, center, denominator, and signed root coefficients. The cue identifies standard form only. Preview and focused grading checks passed. Signed-in grade/save/reload and mastery remain unverified.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "For 2x²+8x−1=0, D=72, √D=6√2, denominator 4, and roots −2±(3/2)√2. The exact root coefficients and square-free radicand are correct. This is fresh and has no hint. Preview and focused grading checks passed. Signed-in grade/save/reload and mastery remain unverified.",
+      "critical": []
+    }
+  },
+  "lesson-6-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Reveal p. 44 equation: D=−156, √(−156)=2i√39, and roots (−4±i√39)/5. The formula substitution, radical reduction, and conjugate roots are correct. Rendered display passed desktop and mobile preview checks.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "For 2x²+4x+7=0, D=−40, √D=2i√10, denominator 4, and roots −1±(1/2)i√10. The signed imaginary coefficients and square-free radicand are correct. The hint cues i and square factors without giving the values. Preview and focused grading checks passed. Signed-in grade/save/reload and mastery remain unverified.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "For 3x²−12x+17=0, D=−60, √D=2i√15, denominator 6, and roots 2±(1/3)i√15. The exact conjugate roots and response fields agree. This is fresh and has no hint. Preview and focused grading checks passed. Signed-in grade/save/reload and mastery remain unverified.",
+      "critical": []
+    }
+  },
+  "lesson-6-example-4": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Reveal p. 46 equation: D=44, which is positive and not a perfect square, so the equation has two real irrational roots. The work shows the calculation and classification without solving. Rendered display passed desktop and mobile preview checks.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "The equations classify as follows: x²−6x+9 gives D=0 and one repeated real root; x²−5x+6 gives D=1 and two rational real roots; 2x²−4x+1 gives D=8 and two irrational real roots; x²+2x+5 gives D=−16 and two nonreal conjugates with zero real roots. All required discriminant classes are present. The hint prompts sign then square status without supplying a classification. Preview and focused grading checks passed. Signed-in grade/save/reload and mastery remain unverified.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "The equations classify correctly: 3x²+2x−1 has D=16 and two rational real roots; 2x²+2x−1 has D=12 and two irrational real roots; x²+4x+4 has D=0 and one repeated real root; 2x²+2x+3 has D=−20 and two nonreal conjugates with zero real roots. This is fresh and covers all classes without hints. Preview and focused grading checks passed. Signed-in grade/save/reload and mastery remain unverified.",
+      "critical": []
+    }
+  },
+  "lesson-6-example-5": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Reveal p. 46 equation: D=−200, so there are two distinct nonreal complex conjugate roots. The work calculates D and classifies the roots without solving. Rendered display passed desktop and mobile preview checks.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "For 3x²+6x+9=0, D=−72, so there are zero distinct real roots and two nonreal conjugates; D is negative. The prompt asks for the classification but does not disclose it. The hint gives the negative-radicand connection without the answer. Preview and focused grading checks passed. Signed-in grade/save/reload and mastery remain unverified.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "For 4x²−4x+5=0, D=−64, so there are zero distinct real roots and two nonreal conjugates; D is negative. The fresh prompt does not disclose the classification. Preview and focused grading checks passed. Signed-in grade/save/reload and mastery remain unverified.",
+      "critical": []
+    }
+  }
+}

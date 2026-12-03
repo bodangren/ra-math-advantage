@@ -26,7 +26,6 @@ import {
 } from "./activities";
 import {
   lesson16QuizPublicProps,
-  LESSON_1_6_QUIZ_PHASE,
   LESSON_1_6_QUIZ_SEQUENCE,
   LESSON_1_6_QUIZ_SLUG,
 } from "./lib/lesson_1_6_quiz";
@@ -248,12 +247,16 @@ export const getLessonProgress = internalQuery({
             sectionType: section.sectionType,
             content: section.content,
           };
-          const isLesson16QuizLesson =
-            lesson.slug === LESSON_1_6_QUIZ_SLUG && phase.phaseNumber === LESSON_1_6_QUIZ_PHASE;
           const isLesson16QuizSection =
-            isLesson16QuizLesson &&
-            section.sectionType === "activity" &&
+            lesson.slug === LESSON_1_6_QUIZ_SLUG &&
+            phase.phaseType === "discourse" &&
             section.sequenceOrder === LESSON_1_6_QUIZ_SEQUENCE;
+          const isLesson16QuizActivity =
+            lesson.slug === LESSON_1_6_QUIZ_SLUG &&
+            section.sectionType === "activity" &&
+            (isLesson16QuizSection ||
+              (section.content as { componentKey?: unknown }).componentKey ===
+                "comprehension-quiz");
           const isSelectedSourceSection =
             lesson.slug === IM3_SELECTED_LESSON_SLUG &&
             phase.metadata?.lesson11Example === undefined &&
@@ -266,6 +269,15 @@ export const getLessonProgress = internalQuery({
             section.content !== null &&
             !Array.isArray(section.content)
           ) {
+            if (isLesson16QuizActivity && !isLesson16QuizSection) {
+              return {
+                ...originalSection,
+                content: {
+                  activityId: (section.content as { activityId?: unknown }).activityId,
+                  componentKey: "unavailable",
+                },
+              };
+            }
             const projected = await projectDraftActivitySection(
               ctx,
               section.content as Record<string, unknown>,
@@ -273,7 +285,7 @@ export const getLessonProgress = internalQuery({
               isSelectedSourceSection,
             );
             if (projected.handled) return { ...originalSection, content: projected.content };
-            if (isLesson16QuizLesson) return originalSection;
+            if (isLesson16QuizActivity) return originalSection;
           }
           const sectionContent =
             typeof section.content === "object" &&
@@ -488,7 +500,9 @@ export const completePhase = internalMutation({
         (lesson.slug === "module-1-lesson-4" &&
           typeof phase.metadata?.lesson14Example === "number") ||
         (lesson.slug === "module-1-lesson-5" &&
-          typeof phase.metadata?.lesson15Example === "number")) &&
+          typeof phase.metadata?.lesson15Example === "number") ||
+        (lesson.slug === LESSON_1_6_QUIZ_SLUG &&
+          typeof phase.metadata?.lesson16Example === "number")) &&
       (phase.phaseType === "guided_practice" || phase.phaseType === "independent_practice")
     ) {
       const section = await ctx.db

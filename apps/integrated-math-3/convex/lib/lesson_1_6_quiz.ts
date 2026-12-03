@@ -7,7 +7,14 @@ import {
 
 export const LESSON_1_6_QUIZ_SLUG = "module-1-lesson-6";
 export const LESSON_1_6_QUIZ_PHASE = 10;
+export const LESSON_1_6_QUIZ_PHASE_V2 = 20;
 export const LESSON_1_6_QUIZ_SEQUENCE = 2;
+
+export function lesson16QuizPhaseForVersion(version: number): number | null {
+  if (version === 1) return LESSON_1_6_QUIZ_PHASE;
+  if (version === 2) return LESSON_1_6_QUIZ_PHASE_V2;
+  return null;
+}
 
 const privateQuestions = [
   {

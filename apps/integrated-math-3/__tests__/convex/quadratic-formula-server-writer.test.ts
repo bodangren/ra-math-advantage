@@ -30,7 +30,10 @@ import {
 import { getStudentKnowledgeStateHandler } from "@/convex/student/knowledge_state";
 import { submitIm3PublishedEvidenceHandler } from "@/convex/learningEvidence";
 import { gradeLesson16Quiz, isLesson16QuizRequest } from "@/convex/lib/lesson_1_6_quiz";
-import { getLesson16QuizReceiptHandler } from "@/convex/activities";
+import {
+  getLesson16QuizReceiptHandler,
+  loadLesson16QuizAuthority,
+} from "@/convex/activities";
 
 function memoryContext() {
   const rows: Record<string, Array<Record<string, any>>> = {};
@@ -1067,6 +1070,7 @@ describe("Lesson 1.6 quiz request authority", () => {
       _id: "phase_versions:quiz",
       lessonVersionId: "lesson_versions:quiz",
       phaseNumber: 10,
+      phaseType: "discourse",
     });
     f.table("activities").push({
       _id: activityId,
@@ -1189,6 +1193,102 @@ describe("Lesson 1.6 quiz request authority", () => {
     value.answers["zero-discriminant-real-solution-count"] = "unknown";
     value.parts[1].rawAnswer = "unknown";
     expect(isLesson16QuizRequest(value)).toBe(false);
+  });
+
+  it("selects the versioned discourse quiz position and fails closed for unknown versions", async () => {
+    const f = memoryContext();
+    const activityId = "activities:quiz";
+    f.table("lessons").push({ _id: "lessons:quiz", slug: "module-1-lesson-6" });
+    f.table("lesson_versions").push(
+      { _id: "lesson_versions:v1", lessonId: "lessons:quiz", version: 1, status: "published" },
+      { _id: "lesson_versions:v2", lessonId: "lessons:quiz", version: 2, status: "published" },
+    );
+    f.table("phase_versions").push(
+      {
+        _id: "phase_versions:v1",
+        lessonVersionId: "lesson_versions:v1",
+        phaseNumber: 10,
+        phaseType: "discourse",
+      },
+      {
+        _id: "phase_versions:v2",
+        lessonVersionId: "lesson_versions:v2",
+        phaseNumber: 20,
+        phaseType: "discourse",
+      },
+    );
+    f.table("phase_sections").push({
+      _id: "phase_sections:v2-quiz",
+      phaseVersionId: "phase_versions:v2",
+      sequenceOrder: 2,
+      sectionType: "activity",
+      content: { activityId, componentKey: "comprehension-quiz" },
+    });
+    f.table("activities").push({
+      _id: activityId,
+      componentKey: "comprehension-quiz",
+      props: {
+        questions: [
+          {
+            id: "discriminant-purpose",
+            type: "multiple_choice",
+            prompt: "What does the discriminant tell you?",
+            options: [
+              "The sum of the roots",
+              "The number and type of solutions",
+              "The product of the roots",
+              "The axis of symmetry",
+            ],
+            correctAnswer: "The number and type of solutions",
+          },
+          {
+            id: "zero-discriminant-real-solution-count",
+            type: "multiple_choice",
+            prompt: "If D = 0, how many real solutions are there?",
+            options: ["0", "1", "2", "Cannot determine"],
+            correctAnswer: "1",
+          },
+        ],
+      },
+      gradingConfig: { autoGrade: true, partialCredit: true },
+    });
+
+    expect(await loadLesson16QuizAuthority(f.ctx as never, activityId as never)).toMatchObject({
+      _id: activityId,
+    });
+    const projected = await (
+      getLessonProgress as unknown as { _handler(ctx: unknown, args: unknown): Promise<any> }
+    )._handler(f.ctx, { userId: "profiles:quiz", lessonIdentifier: "module-1-lesson-6" });
+    expect(projected.phases).toHaveLength(1);
+    expect(projected.phases[0].phaseNumber).toBe(20);
+    expect(projected.phases[0].sections[0].content.activityProps.questions[0]).not.toHaveProperty(
+      "correctAnswer",
+    );
+
+    f.table("lesson_versions").push({
+      _id: "lesson_versions:v3",
+      lessonId: "lessons:quiz",
+      version: 3,
+      status: "published",
+    });
+    f.table("phase_versions").push({
+      _id: "phase_versions:v3",
+      lessonVersionId: "lesson_versions:v3",
+      phaseNumber: 30,
+      phaseType: "discourse",
+    });
+    f.table("phase_sections").push({
+      _id: "phase_sections:v3-quiz",
+      phaseVersionId: "phase_versions:v3",
+      sequenceOrder: 2,
+      sectionType: "activity",
+      content: { activityId, componentKey: "comprehension-quiz" },
+    });
+    expect(await loadLesson16QuizAuthority(f.ctx as never, activityId as never)).toBeNull();
+    const unknownProjection = await (
+      getLessonProgress as unknown as { _handler(ctx: unknown, args: unknown): Promise<any> }
+    )._handler(f.ctx, { userId: "profiles:quiz", lessonIdentifier: "module-1-lesson-6" });
+    expect(unknownProjection.phases[0].sections[0].content.componentKey).toBe("unavailable");
   });
 });
 

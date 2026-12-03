@@ -15,6 +15,7 @@ LESSON_12_SCORES = PHASE_AUDIT.with_name("im3-lesson-1-2-rubric-scores.json")
 LESSON_13_SCORES = PHASE_AUDIT.with_name("im3-lesson-1-3-rubric-scores.json")
 LESSON_14_SCORES = PHASE_AUDIT.with_name("im3-lesson-1-4-rubric-scores.json")
 LESSON_15_SCORES = PHASE_AUDIT.with_name("im3-lesson-1-5-rubric-scores.json")
+LESSON_16_SCORES = PHASE_AUDIT.with_name("im3-lesson-1-6-rubric-scores.json")
 MODES = {
     "worked_example": "worked",
     "guided_practice": "guided",
@@ -207,7 +208,7 @@ def build(seeds, item_review, component_review, ids, revision):
 
         # Keep authored practice with its lesson example. Graph drafts and
         # unattached seed activities remain separate review evidence.
-        if lesson_key in {"1-1", "1-2", "1-3", "1-4", "1-5"}:
+        if lesson_key in {"1-1", "1-2", "1-3", "1-4", "1-5", "1-6"}:
             examples_by_number = {number: case for number, case in enumerate(worked_cases, 1)}
             for phase in lesson["phases"]:
                 if phase["phaseType"] not in {"guided_practice", "independent_practice"}:
@@ -334,6 +335,16 @@ def attach_phase_audit(catalog, audit):
                 11: "apply-completing-the-square-to-real-world-problems-involving",
             }[example_number]
             case["skillId"] = f"math.us-hs.skill.{skill}"
+        if case.get("reviewRevision") == "lesson-1-6-v2":
+            example_number = int(case["id"].rsplit("-", 1)[-1])
+            skill = {
+                1: "use-the-quadratic-formula-to-solve-equations",
+                2: "use-the-quadratic-formula-to-solve-equations",
+                3: "solve-quadratic-equations-with-nonreal-roots-using-the-quadratic-formula",
+                4: "use-the-discriminant-to-determine-the-number-and-type-of-sol",
+                5: "use-the-discriminant-to-determine-the-number-and-type-of-sol",
+            }[example_number]
+            case["skillId"] = f"math.us-hs.skill.{skill}"
         if case.get("reviewRevision"):
             for mode in MODES.values():
                 if case["modes"][mode]:
@@ -354,6 +365,8 @@ def attach_phase_audit(catalog, audit):
                             )
                         if mode != "worked":
                             note += " Graph mastery requires an approved skill and activity mapping."
+                    if case["reviewRevision"] == "lesson-1-6-v2" and mode != "worked":
+                        note += " Graph mastery requires an approved skill and activity mapping."
                     phase_audit[mode] = {
                         "status": "revised",
                         "finding": note,
@@ -406,5 +419,6 @@ if __name__ == "__main__":
     attach_rubric_scores(catalog, read(LESSON_13_SCORES), "1-3", 7)
     attach_rubric_scores(catalog, read(LESSON_14_SCORES), "1-4", 7)
     attach_rubric_scores(catalog, read(LESSON_15_SCORES), "1-5", 11)
+    attach_rubric_scores(catalog, read(LESSON_16_SCORES), "1-6", 5)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n")

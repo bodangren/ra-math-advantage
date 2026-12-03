@@ -2,6 +2,7 @@ import { lesson12Examples } from "../../curriculum/lesson-1-2-revised";
 import { lesson13Examples } from "../../curriculum/lesson-1-3-revised";
 import { lesson14Examples } from "../../curriculum/lesson-1-4-revised";
 import { lesson15Examples } from "../../curriculum/lesson-1-5-revised";
+import { lesson16Examples } from "../../curriculum/lesson-1-6-revised";
 import type { Lesson11Example } from "../../lib/activities/lesson-1-1-practice";
 import {
   LESSON11_COMPONENT,
@@ -145,12 +146,26 @@ export async function seedLesson15PracticeV2(
   });
 }
 
+export async function seedLesson16PracticeV2(
+  ctx: MutationCtx,
+  lessonId: Id<"lessons">,
+  now = Date.now(),
+): Promise<Id<"lesson_versions">> {
+  return seedLessonPracticeV2(ctx, lessonId, now, {
+    lessonNumber: 6,
+    title: "Using the Quadratic Formula and the Discriminant",
+    description:
+      "Students use the Quadratic Formula and discriminant through Worked, Guided, and Independent practice.",
+    examples: lesson16Examples,
+  });
+}
+
 async function seedLessonPracticeV2(
   ctx: MutationCtx,
   lessonId: Id<"lessons">,
   now: number,
   config: {
-    lessonNumber: 2 | 3 | 4 | 5;
+    lessonNumber: 2 | 3 | 4 | 5 | 6;
     title: string;
     description: string;
     examples: readonly Example[];

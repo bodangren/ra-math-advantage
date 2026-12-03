@@ -164,6 +164,9 @@ function makeSeedContext() {
             .filter((row) => filters.every(([key, value]) => row[key] === value))
             .slice(0, limit);
         },
+        async collect() {
+          return rows(table).filter((row) => filters.every(([key, value]) => row[key] === value));
+        },
       };
       return chain;
     },
@@ -189,7 +192,10 @@ describe("Lesson 1.6 source-worked seed documents", () => {
       memory.ctx,
     );
 
-    const phases = memory.rows("phase_versions");
+    const versionOne = memory.rows("lesson_versions").find((version) => version.version === 1);
+    const phases = memory
+      .rows("phase_versions")
+      .filter((phase) => phase.lessonVersionId === versionOne?._id);
     const sections = memory.rows("phase_sections");
     const markdownByPhase = new Map(
       phases
@@ -253,7 +259,13 @@ describe("Lesson 1.6 discourse quiz seed document", () => {
       memory.ctx,
     );
 
-    const phase = memory.rows("phase_versions").find((candidate) => candidate.phaseNumber === 10);
+    const versionOne = memory.rows("lesson_versions").find((version) => version.version === 1);
+    const phase = memory
+      .rows("phase_versions")
+      .find(
+        (candidate) =>
+          candidate.lessonVersionId === versionOne?._id && candidate.phaseNumber === 10,
+      );
     expect(phase).toBeDefined();
     const section = memory
       .rows("phase_sections")
@@ -297,7 +309,28 @@ describe("Lesson 1.6 discourse quiz seed document", () => {
       expect(question).not.toHaveProperty("question");
       expect(question).not.toHaveProperty("correctIndex");
     }
-    expect(memory.rows("phase_versions")).toHaveLength(11);
+    expect(
+      memory
+        .rows("phase_versions")
+        .filter((candidate) => candidate.lessonVersionId === versionOne?._id),
+    ).toHaveLength(11);
+
+    const versionTwo = memory.rows("lesson_versions").find((version) => version.version === 2);
+    const phasesV2 = memory
+      .rows("phase_versions")
+      .filter((candidate) => candidate.lessonVersionId === versionTwo?._id);
+    expect(phasesV2).toHaveLength(21);
+    const discourseV2 = phasesV2.find((candidate) => candidate.phaseNumber === 20);
+    expect(discourseV2?.title).toBe("Discourse");
+    const quizV2 = memory.rows("phase_sections").find(
+      (candidate) =>
+        candidate.phaseVersionId === discourseV2?._id && candidate.sequenceOrder === 2,
+    );
+    expect(quizV2?.content).toEqual({ activityId, componentKey: "comprehension-quiz" });
+    const quizActivityCount = memory
+      .rows("activities")
+      .filter((candidate) => candidate.componentKey === "comprehension-quiz").length;
+    expect(quizActivityCount).toBe(1);
   });
 });
 
@@ -335,7 +368,10 @@ describe("Lesson 1.6 discriminant Worked seed documents", () => {
     await (seedLesson6 as unknown as { _handler(ctx: unknown): Promise<unknown> })._handler(
       memory.ctx,
     );
-    const phases = memory.rows("phase_versions");
+    const versionOne = memory.rows("lesson_versions").find((version) => version.version === 1);
+    const phases = memory
+      .rows("phase_versions")
+      .filter((phase) => phase.lessonVersionId === versionOne?._id);
     expect(phases).toHaveLength(11);
     for (const [
       number,

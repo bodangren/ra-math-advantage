@@ -11,6 +11,7 @@ import type { MutationCtx } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 import { SeedActivityContent } from "./types";
 import { lesson16QuizPrivateProps } from "../lib/lesson_1_6_quiz";
+import { seedLesson16PracticeV2 } from "./seed_lesson_1_2_practice";
 
 interface SeedLesson6Result {
   lessonId: Id<"lessons">;
@@ -579,6 +580,7 @@ The discriminant is nonzero, so there are two roots. The discriminant is negativ
     }
 
     await upsertIm3QuadraticFormulaDrafts(ctx, now);
+    await seedLesson16PracticeV2(ctx, lessonId, now);
 
     return {
       lessonId,

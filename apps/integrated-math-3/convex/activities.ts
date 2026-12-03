@@ -76,9 +76,9 @@ import {
   gradeLesson16Quiz,
   isExactLesson16QuizProps,
   isLesson16QuizRequest,
-  LESSON_1_6_QUIZ_PHASE,
   LESSON_1_6_QUIZ_SEQUENCE,
   LESSON_1_6_QUIZ_SLUG,
+  lesson16QuizPhaseForVersion,
   validLesson16QuizRow,
 } from "./lib/lesson_1_6_quiz";
 
@@ -502,10 +502,12 @@ export async function loadLesson16QuizAuthority(ctx: QueryCtx, activityId: Id<"a
     .collect();
   const selected = resolveLatestPublishedLessonVersion(versions);
   if (!selected) return null;
+  const selectedQuizPhase = lesson16QuizPhaseForVersion(selected.version);
+  if (selectedQuizPhase === null) return null;
   const phase = await ctx.db
     .query("phase_versions")
     .withIndex("by_lesson_version_and_phase", (q) =>
-      q.eq("lessonVersionId", selected._id).eq("phaseNumber", LESSON_1_6_QUIZ_PHASE),
+      q.eq("lessonVersionId", selected._id).eq("phaseNumber", selectedQuizPhase),
     )
     .unique();
   if (!phase) return null;
@@ -2807,10 +2809,9 @@ export const getLesson16QuizReceipt = internalQuery({
       submissionId: v.id("activity_submissions"),
       score: v.number(),
       maxScore: v.literal(2),
-      answers: v.object({
-        "discriminant-purpose": v.string(),
-        "zero-discriminant-real-solution-count": v.string(),
-      }),
+      // Convex object validator keys must be valid identifiers. The handler
+      // returns these two exact keys only after validLesson16QuizRow checks them.
+      answers: v.record(v.string(), v.string()),
     }),
   ),
   handler: getLesson16QuizReceiptHandler,

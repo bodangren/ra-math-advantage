@@ -5,8 +5,8 @@ const args = process.argv.slice(2);
 const urlArgument = args.find((argument) => !argument.startsWith("--"));
 const lessonArgument = args.find((argument) => argument.startsWith("--lesson="));
 const lesson = lessonArgument?.split("=")[1] ?? "1-1";
-const exampleCounts = { "1-1": 6, "1-2": 5, "1-3": 7, "1-4": 7, "1-5": 11 };
-assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1, 1-2, 1-3, 1-4, or 1-5.");
+const exampleCounts = { "1-1": 6, "1-2": 5, "1-3": 7, "1-4": 7, "1-5": 11, "1-6": 5 };
+assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=1-6.");
 const lessonNumber = Number(lesson.split("-")[1]);
 const url = new URL(urlArgument ?? "http://127.0.0.1:4177/");
 const modes = ["worked", "guided", "independent"];
@@ -122,6 +122,23 @@ const lesson14RequiredFields = {
     "check-negative",
     "check-positive",
   ],
+};
+const formulaInputs = ["discriminant", "negated-b", "denominator"];
+const lesson16RequiredFields = {
+  1: ["target-equation", ...formulaInputs, "time-1", "time-2", "earliest-time"],
+  2: [...formulaInputs, "radical-factor", "radicand", "center", "root-1", "root-2"],
+  3: [
+    ...formulaInputs,
+    "radical-factor",
+    "radicand",
+    "real-part",
+    "positive-imaginary-root",
+    "negative-imaginary-root",
+  ],
+  4: ["zero", "square", "nonsquare", "negative"].flatMap((kind) =>
+    ["d", "count", "type"].map((response) => `${kind}-${response}`),
+  ),
+  5: ["discriminant", "root-count", "root-type", "discriminant-sign"],
 };
 
 const response = await fetch(new URL("/review/catalog", url));
@@ -284,9 +301,13 @@ try {
                   lesson13RequiredFields[number],
                   "Required responses are missing or out of order.",
                 );
-              } else if (lesson === "1-4") {
+              } else if (lesson === "1-4" || lesson === "1-6") {
                 assert.equal(new Set(responseIds).size, responseIds.length, "Response IDs repeat.");
-                for (const id of lesson14RequiredFields[number]) {
+                const requiredIds =
+                  lesson === "1-4"
+                    ? lesson14RequiredFields[number]
+                    : lesson16RequiredFields[number];
+                for (const id of requiredIds) {
                   assert.ok(responseIds.includes(id), `Practice requires a response for ${id}.`);
                 }
               }
