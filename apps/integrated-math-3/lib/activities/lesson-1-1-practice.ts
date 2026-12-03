@@ -1,4 +1,5 @@
 import { matchesFactoredProduct } from "./factored-product-answer";
+import { matchesRationalFunction } from "./rational-function";
 import { matchesExpandedPolynomial } from "./expanded-polynomial-answer";
 import type { ModelFamily } from "./model-family-regression";
 import { matchesLogarithmicFunction } from "./logarithmic-function";
@@ -73,6 +74,8 @@ type Lesson11Graph = {
     label?: string;
   }[];
   logarithmicFunctions?: { fieldId: string }[];
+  rationalFunctions?: { fieldId: string; variable?: string; plot?: boolean }[];
+  rationalAsymptotes?: { fieldId: string; orientation: "vertical" | "horizontal"; axis?: string }[];
   functionTables?: {
     orientation?: "horizontal";
     rows: { input: number; fieldId: string }[];
@@ -188,6 +191,8 @@ export function publicLesson11Practice(practice: Lesson11Practice): Lesson11Publ
     ...(graph.radicalFunctions ? { radicalFunctions: graph.radicalFunctions } : {}),
     ...(graph.exponentialFunctions ? { exponentialFunctions: graph.exponentialFunctions } : {}),
     ...(graph.logarithmicFunctions ? { logarithmicFunctions: graph.logarithmicFunctions } : {}),
+    ...(graph.rationalFunctions ? { rationalFunctions: graph.rationalFunctions } : {}),
+    ...(graph.rationalAsymptotes ? { rationalAsymptotes: graph.rationalAsymptotes } : {}),
     ...(graph.functionTables ? { functionTables: graph.functionTables } : {}),
     ...(graph.polygonSizes ? { polygonSizes: graph.polygonSizes } : {}),
     ...(graph.plotInequality ? { plotInequality: true } : {}),
@@ -240,6 +245,18 @@ export function lesson11NumericInput(value: unknown): number {
     return NaN;
   const n = Number(top) / Number(bottom ?? 1);
   return Number.isFinite(n) ? n : NaN;
+}
+
+export function rationalAsymptoteInput(
+  value: unknown,
+  orientation: "vertical" | "horizontal",
+  axis = orientation === "vertical" ? "x" : "y",
+) {
+  if (typeof value !== "string") return lesson11NumericInput(value);
+  const text = normalize(value);
+  if (!text.includes("=")) return lesson11NumericInput(text);
+  const [name, number, extra] = text.split("=");
+  return name === axis.toLowerCase() && extra === undefined ? lesson11NumericInput(number) : NaN;
 }
 
 function bisectSignChange(
@@ -550,6 +567,12 @@ export function gradeLesson11Practice(
   const logarithmicFields = new Set(
     practice.graph?.logarithmicFunctions?.map(({ fieldId }) => fieldId),
   );
+  const rationalFunctions = new Map(
+    practice.graph?.rationalFunctions?.map(({ fieldId, variable }) => [fieldId, variable ?? "x"]),
+  );
+  const rationalAsymptotes = new Map(
+    practice.graph?.rationalAsymptotes?.map(({ fieldId, ...settings }) => [fieldId, settings]),
+  );
   const rayFields = new Map<string, string>();
   for (const { domainFieldId, showEndpoint } of restrictedFunctions) {
     if (showEndpoint) rayFields.set(domainFieldId, "x");
@@ -577,6 +600,31 @@ export function gradeLesson11Practice(
           actual.size === expected.size &&
           [...expected].every((value) => actual.has(value)),
         ),
+      );
+    }
+    const rationalVariable = rationalFunctions.get(id);
+    if (rationalVariable && (typeof answer === "string" || Array.isArray(answer))) {
+      return grade(
+        id,
+        [answer].flat().some((value) => matchesRationalFunction(raw, value, rationalVariable)),
+      );
+    }
+    const asymptote = rationalAsymptotes.get(id);
+    if (
+      asymptote &&
+      (typeof answer === "string" || typeof answer === "number" || Array.isArray(answer))
+    ) {
+      const actual = rationalAsymptoteInput(raw, asymptote.orientation, asymptote.axis);
+      return grade(
+        id,
+        [answer]
+          .flat()
+          .some(
+            (value) =>
+              Math.abs(
+                actual - rationalAsymptoteInput(value, asymptote.orientation, asymptote.axis),
+              ) <= 1e-8,
+          ),
       );
     }
     const rayVariable = rayFields.get(id);

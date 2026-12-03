@@ -42,8 +42,9 @@ const exampleCounts = {
   "6-5": 3,
   "7-1": 5,
   "7-2": 5,
+  "7-3": 5,
 };
-assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=7-2.");
+assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=7-3.");
 const lessonNumber = Number(lesson.split("-")[1]);
 const lesson18Examples =
   lesson === "1-8" ? (await import("../curriculum/lesson-1-8-revised.ts")).lesson18Examples : [];
@@ -487,7 +488,13 @@ async function checkPolynomialPractice(content, mode, number) {
     const curves = graph.locator(".function-curve");
     const logarithms = practice.graph.logarithmicFunctions?.length ?? 0;
     const asymptotes = logarithms ? (number === 7 && mode === "independent" ? 2 : 1) : 0;
+    const rationalCurves =
+      practice.graph.rationalFunctions?.filter(({ plot }) => plot !== false).length ?? 0;
+    const rationalLines = practice.graph.rationalAsymptotes?.length ?? 0;
+    const rationalBranches = rationalCurves * (lesson === "7-3" && number === 3 ? 1 : 2);
     const referenceCurves =
+      rationalBranches +
+      rationalLines +
       logarithms +
       asymptotes +
       (practice.graph.functions?.length ?? 0) +
@@ -506,7 +513,7 @@ async function checkPolynomialPractice(content, mode, number) {
     const [bottom, top] = practice.graph.range;
     for (const [index, { x, y }] of points.entries()) {
       if (practice.graph.discretePoints && index === points.length - 1) {
-        assert.ok(await submit.isDisabled(), "Practice accepted fewer than six discrete points.");
+        assert.ok(await submit.isDisabled(), "Practice accepted a missing point.");
       }
       if (practice.graph.coordinateEntry) {
         await form.getByLabel("x-coordinate", { exact: true }).fill(String(x));
@@ -586,7 +593,8 @@ async function checkPolynomialPractice(content, mode, number) {
       practice.graph.restrictedFunctions?.length ||
       practice.graph.radicalFunctions?.length ||
       practice.graph.exponentialFunctions?.length ||
-      practice.graph.logarithmicFunctions?.length;
+      practice.graph.logarithmicFunctions?.length ||
+      practice.graph.rationalFunctions?.length;
     const fits =
       Boolean(practice.regression) ||
       (!practice.graph.freePlot &&
@@ -603,6 +611,13 @@ async function checkPolynomialPractice(content, mode, number) {
           "The solid y-axis hides the dashed asymptote.",
         );
       assert.equal(await graph.locator(".point-marker").count(), points.length);
+    }
+    if (lesson === "7-3" && number === 2 && mode === "guided") {
+      assert.equal(
+        await graph.locator(".x-axis").count(),
+        0,
+        "The solid x-axis hides the dashed horizontal asymptote.",
+      );
     }
     const count = referenceCurves + Number(fits || Boolean(practice.familyRegression));
     assert.equal(
@@ -819,6 +834,7 @@ try {
                 "6-5",
                 "7-1",
                 "7-2",
+                "7-3",
               ].includes(lesson)
             ) {
               const overflows = await content
@@ -974,6 +990,25 @@ try {
                 });
                 await graph.locator(".function-curve").first().waitFor();
                 assert.equal(await graph.locator(".function-curve").count(), number === 5 ? 2 : 1);
+              }
+            }
+            if (lesson === "7-3") {
+              if (number === 2 || number === 3) {
+                await content.getByRole("table").waitFor();
+                const graph = content.getByRole("img", {
+                  name: "Completed coordinate plane graph",
+                });
+                assert.equal(
+                  await graph.locator(".function-curve:not([stroke-dasharray])").count(),
+                  2,
+                );
+              }
+              if (number === 4 || number === 5) {
+                const source = content.getByRole("img", { name: /^Reveal Example/ });
+                await source.waitFor();
+                assert.ok(
+                  await source.evaluate((image) => image.complete && image.naturalWidth > 0),
+                );
               }
             }
             if (lesson === "3-1") {

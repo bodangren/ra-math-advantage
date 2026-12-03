@@ -310,6 +310,24 @@ const lesson11PracticePropsValidator = v.object({
         ),
       ),
       logarithmicFunctions: v.optional(v.array(v.object({ fieldId: v.string() }))),
+      rationalFunctions: v.optional(
+        v.array(
+          v.object({
+            fieldId: v.string(),
+            variable: v.optional(v.string()),
+            plot: v.optional(v.boolean()),
+          }),
+        ),
+      ),
+      rationalAsymptotes: v.optional(
+        v.array(
+          v.object({
+            fieldId: v.string(),
+            orientation: v.union(v.literal("vertical"), v.literal("horizontal")),
+            axis: v.optional(v.string()),
+          }),
+        ),
+      ),
       functionTables: v.optional(
         v.array(
           v.object({

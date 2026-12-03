@@ -128,7 +128,10 @@
         "objective": "Determine Excluded Values",
         "graphExampleId": "math.us-hs.example.im3.7.3.010",
         "commonCore": "CCSS HSF-IF.B.5 (component), HSF-IF.C.7d (component)",
-        "moduleObjective": "IM3-M07-O03"
+        "moduleObjective": "IM3-M07-O03",
+        "worksheetExercises": "1, 2, 5, 4, 3, and 6",
+        "skillId": "math.us-hs.skill.graph-reciprocal-functions-by-making-tables-of-values",
+        "graphNote": "Set each denominator equal to zero and retain the excluded value. Earlier rational expressions supply supporting skills. No staged prerequisite edge blocks this lesson."
       },
       {
         "number": 2,
@@ -136,7 +139,10 @@
         "objective": "Identify Asymptotes, Domain, Range, and Intercepts",
         "graphExampleId": "math.us-hs.example.im3.7.3.011",
         "commonCore": "CCSS HSF-IF.C.7d (direct), HSF-IF.B.5 (component)",
-        "moduleObjective": "IM3-M07-O03"
+        "moduleObjective": "IM3-M07-O03",
+        "worksheetExercises": "7 and 8",
+        "skillId": "math.us-hs.skill.graph-reciprocal-functions-by-making-tables-of-values",
+        "graphNote": "Grade the asymptotes separately from the two branches, then confirm each intercept. For these forms the nonzero constant numerator precludes a hole."
       },
       {
         "number": 3,
@@ -144,7 +150,10 @@
         "objective": "Real-World Application",
         "graphExampleId": "math.us-hs.example.im3.7.3.012",
         "commonCore": "CCSS HSF-IF.C.7d (direct), HSF-IF.B.4 (component), HSF-IF.B.5 (component)",
-        "moduleObjective": "IM3-M07-O03"
+        "moduleObjective": "IM3-M07-O03",
+        "worksheetExercises": "11 and 12",
+        "skillId": "math.us-hs.skill.graph-reciprocal-functions-by-making-tables-of-values",
+        "graphNote": "Correct the sign intervals to use the input. Distinguish the algebraic graph from the physical domain. Word exercise 12 uses discrete counts."
       },
       {
         "number": 4,
@@ -152,7 +161,10 @@
         "objective": "Graph Transformed Reciprocal Functions",
         "graphExampleId": "math.us-hs.example.im3.7.3.013",
         "commonCore": "CCSS HSF-IF.C.7d (direct), HSF-BF.B.3 (direct)",
-        "moduleObjective": "IM3-M07-O03"
+        "moduleObjective": "IM3-M07-O03",
+        "worksheetExercises": "14 and mixed exercise 48",
+        "skillId": "math.us-hs.skill.graph-and-write-reciprocal-functions-by-using-transformation",
+        "graphNote": "Use the parent reciprocal and its transformations. Mixed exercise 48 adds a genuine vertical stretch. Earlier parent transformations support this task."
       },
       {
         "number": 5,
@@ -160,7 +172,10 @@
         "objective": "Write Functions from Graphs",
         "graphExampleId": "math.us-hs.example.im3.7.3.014",
         "commonCore": "CCSS HSF-BF.B.3 (direct)",
-        "moduleObjective": "IM3-M07-O03"
+        "moduleObjective": "IM3-M07-O03",
+        "worksheetExercises": "19 and 22",
+        "skillId": "math.us-hs.skill.graph-and-write-reciprocal-functions-by-using-transformation",
+        "graphNote": "Read the dashed asymptotes and marked point from the original Word diagrams. Solve for the scale factor and write the transformed rule."
       }
     ]
   },

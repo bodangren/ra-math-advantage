@@ -1,0 +1,177 @@
+{
+  "lesson-7-3-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Sets each original denominator equal to zero and finds all three excluded values.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercises 1, 2, and 5. Learners calculate all three original denominator zeros. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercises 4, 3, and 6. Learners calculate exclusions with constant and linear denominator terms. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-7-3-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows the table, separate branches, both asymptotes, and both intercepts. Keeps the domain and range exclusions distinct.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 7. Learners enter both asymptotes and all values, then plot four points per branch and identify the intercepts. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 8. Learners enter both asymptotes and all values, then plot four points per branch and identify the intercepts. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-7-3-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Plots both algebraic branches of the current function. Identifies the physical branch and checks signs, symmetry, and end behavior.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 11. Learners write the average-speed rule, place asymptotes with the time and speed variables, and plot the physical branch. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 12. Learners write the average-cost rule and place discrete observations for a positive integer number of computers. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-7-3-example-4": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows the reflection, stretch, shifts, asymptotes, and four anchor points. Uses the printed graph for the two branches.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 14. Learners enter the transformation parameters, both asymptotes, and two points on each branch. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word Mixed Exercise 48. Learners use the stretch factor, both asymptotes, and two points on each branch. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-7-3-example-5": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Reads the two asymptotes and the marked point. Substitutes the givens and solves for the reciprocal function.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 19 and its original graph. Learners enter the shifts, differences from the marked point, and function. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 22 and its original graph. Learners solve for the negative coefficient and graph their entered equation. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  }
+}

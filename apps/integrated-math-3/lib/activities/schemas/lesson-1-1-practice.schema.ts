@@ -95,6 +95,34 @@ export const lesson11PracticePropsSchema = z
           )
           .optional(),
         logarithmicFunctions: z.array(z.object({ fieldId: z.string() }).strict()).optional(),
+        rationalFunctions: z
+          .array(
+            z
+              .object({
+                fieldId: z.string(),
+                variable: z
+                  .string()
+                  .regex(/^[A-Za-z]$/)
+                  .optional(),
+                plot: z.boolean().optional(),
+              })
+              .strict(),
+          )
+          .optional(),
+        rationalAsymptotes: z
+          .array(
+            z
+              .object({
+                fieldId: z.string(),
+                orientation: z.enum(["vertical", "horizontal"]),
+                axis: z
+                  .string()
+                  .regex(/^[A-Za-z]$/)
+                  .optional(),
+              })
+              .strict(),
+          )
+          .optional(),
         functionTables: z
           .array(
             z

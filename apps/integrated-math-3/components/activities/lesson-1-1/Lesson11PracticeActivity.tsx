@@ -20,6 +20,7 @@ import {
   lesson11TableInputs,
   lessonZeroEstimate,
   practicePolynomial,
+  rationalAsymptoteInput,
   type Lesson11PublicProps,
 } from "@/lib/activities/lesson-1-1-practice";
 import {
@@ -51,6 +52,7 @@ import {
 import { parseRadicalFunction } from "@/lib/activities/radical-function";
 import { parseExponentialFunction } from "@/lib/activities/exponential-function";
 import { parseLogarithmicFunction } from "@/lib/activities/logarithmic-function";
+import { parseRationalFunction } from "@/lib/activities/rational-function";
 
 type Props = Lesson11PublicProps & {
   activityId: string;
@@ -267,6 +269,9 @@ export function Lesson11PracticeActivity({
   const radicalFunctions = graph?.radicalFunctions ?? [];
   const exponentialFunctions = graph?.exponentialFunctions ?? [];
   const logarithmicFunctions = graph?.logarithmicFunctions ?? [];
+  const rationalFunctions = graph?.rationalFunctions ?? [];
+  const rationalAsymptotes = graph?.rationalAsymptotes ?? [];
+  const rationalGraph = rationalFunctions.length > 0 || rationalAsymptotes.length > 0;
   const numberLineOnly = interval && !graph?.functions?.length;
   const plotInequality = graph?.plotInequality === true;
   const boundary = answers["boundary-style"];
@@ -289,6 +294,7 @@ export function Lesson11PracticeActivity({
     radicalFunctions.length ||
     exponentialFunctions.length ||
     logarithmicFunctions.length ||
+    rationalGraph ||
     (graph?.functionFields?.length && !graph.fitDegree)
       ? []
       : throughPoints(plotInputs, graph?.fitDegree);
@@ -441,6 +447,34 @@ export function Lesson11PracticeActivity({
   const logarithmicAsymptotes = [
     ...new Set(enteredLogarithms.flatMap((rule) => (rule ? [rule.asymptote] : []))),
   ].filter((x) => graph && x >= graph.domain[0] && x <= graph.domain[1]);
+  const rationalCurves: FunctionPlot[] = rationalFunctions.flatMap(
+    ({ fieldId, variable, plot }, index) => {
+      if (!graph || plot === false) return [];
+      const rule = parseRationalFunction(answers[fieldId], variable);
+      if (!rule) return [];
+      const [left, right] = graph.domain;
+      const cuts = [left, ...rule.excludedInputs.filter((x) => x > left && x < right), right];
+      return cuts.slice(0, -1).map((start, cut) => ({
+        expression: rule.expression,
+        samplingBounds: [start, cuts[cut + 1]],
+        color: curveColors[index % curveColors.length],
+      }));
+    },
+  );
+  const rationalLines: FunctionPlot[] = rationalAsymptotes.flatMap(
+    ({ fieldId, orientation, axis }) => {
+      const value = rationalAsymptoteInput(answers[fieldId], orientation, axis);
+      if (!Number.isFinite(value)) return [];
+      return [
+        {
+          expression: String(value),
+          ...(orientation === "vertical" ? { orientation: "horizontal" as const } : {}),
+          dashed: true,
+          color: "#64748b",
+        },
+      ];
+    },
+  );
   const branchEndpoints = [...exponentialPlots, ...restrictedPlots]
     .flatMap(({ endpoint }) => (endpoint ? [endpoint] : []))
     .sort((a, b) => Number(a.type === "closedEndpoint") - Number(b.type === "closedEndpoint"));
@@ -784,6 +818,8 @@ export function Lesson11PracticeActivity({
               dashed: true,
               color: "#64748b",
             })),
+            ...rationalCurves,
+            ...rationalLines,
             ...tableFunctions,
             ...(selectedFit ? [{ expression: selectedFit.expression, color: "#12665a" }] : []),
             ...(modelFit ? [{ expression: modelFit.expression, color: "#12665a" }] : []),
@@ -1104,46 +1140,52 @@ export function Lesson11PracticeActivity({
       domainFieldId ? [fieldId, domainFieldId] : [fieldId],
     ),
     ...logarithmicFunctions.map(({ fieldId }) => fieldId),
+    ...rationalFunctions.map(({ fieldId }) => fieldId),
+    ...rationalAsymptotes.map(({ fieldId }) => fieldId),
     ...(graph?.horizontalTargetField ? [graph.horizontalTargetField] : []),
   ]);
   const firstResultField = visibleFields.findIndex(
     ({ id: fieldId }) => !constructionIds.has(fieldId),
   );
   const primaryInputs =
-    (restrictedFunctions.length && !table) || polygonMode
-      ? fieldInputs
-      : quadraticTable
-        ? fieldInputs.slice(0, 2)
+    rationalGraph && !table
+      ? fieldInputs.filter((_, index) => constructionIds.has(visibleFields[index].id))
+      : (restrictedFunctions.length && !table) || polygonMode
+        ? fieldInputs
+        : quadraticTable
+          ? fieldInputs.slice(0, 2)
+          : zeroTool
+            ? fieldInputs.filter((_, index) =>
+                ["height", "left-bound", "right-bound"].includes(visibleFields[index].id),
+              )
+            : table && firstTableField >= 0
+              ? fieldInputs.slice(0, firstTableField)
+              : constructionIds.size && firstResultField >= 0
+                ? fieldInputs.slice(0, firstResultField)
+                : graph?.coordinateEntry
+                  ? []
+                  : fieldInputs;
+  const finalInputs =
+    rationalGraph && !table
+      ? fieldInputs.filter((_, index) => !constructionIds.has(visibleFields[index].id))
+      : (restrictedFunctions.length && !table) || polygonMode
+        ? []
         : zeroTool
-          ? fieldInputs.filter((_, index) =>
-              ["height", "left-bound", "right-bound"].includes(visibleFields[index].id),
+          ? fieldInputs.filter(
+              (_, index) =>
+                !["height", "left-bound", "right-bound"].includes(visibleFields[index].id),
             )
           : table && firstTableField >= 0
-            ? fieldInputs.slice(0, firstTableField)
-            : constructionIds.size && firstResultField >= 0
-              ? fieldInputs.slice(0, firstResultField)
-              : graph?.coordinateEntry
-                ? []
-                : fieldInputs;
-  const finalInputs =
-    (restrictedFunctions.length && !table) || polygonMode
-      ? []
-      : zeroTool
-        ? fieldInputs.filter(
-            (_, index) =>
-              !["height", "left-bound", "right-bound"].includes(visibleFields[index].id),
-          )
-        : table && firstTableField >= 0
-          ? fieldInputs.filter(
-              (_, index) => index >= firstTableField && !tableIds.has(visibleFields[index].id),
-            )
-          : quadraticTable
-            ? fieldInputs.slice(2)
-            : constructionIds.size && firstResultField >= 0
-              ? fieldInputs.slice(firstResultField)
-              : graph?.coordinateEntry
-                ? fieldInputs
-                : [];
+            ? fieldInputs.filter(
+                (_, index) => index >= firstTableField && !tableIds.has(visibleFields[index].id),
+              )
+            : quadraticTable
+              ? fieldInputs.slice(2)
+              : constructionIds.size && firstResultField >= 0
+                ? fieldInputs.slice(firstResultField)
+                : graph?.coordinateEntry
+                  ? fieldInputs
+                  : [];
 
   return (
     <form
@@ -1270,7 +1312,9 @@ export function Lesson11PracticeActivity({
             <caption className="text-left font-medium">Table of values</caption>
             <thead>
               <tr>
-                <th scope="col">Input</th>
+                <th scope="col" className="whitespace-nowrap pe-3">
+                  Input
+                </th>
                 <th scope="col">Output</th>
               </tr>
             </thead>

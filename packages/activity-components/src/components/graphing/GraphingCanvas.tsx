@@ -311,15 +311,19 @@ export function GraphingCanvas({
 
     return (
       <>
-        <line
-          x1={0}
-          y1={originY}
-          x2={w}
-          y2={originY}
-          stroke="#374151"
-          strokeWidth={2}
-          className="x-axis"
-        />
+        {!functions.some(
+          ({ orientation, expression, dashed }) => !orientation && expression === "0" && dashed,
+        ) && (
+          <line
+            x1={0}
+            y1={originY}
+            x2={w}
+            y2={originY}
+            stroke="#374151"
+            strokeWidth={2}
+            className="x-axis"
+          />
+        )}
         {!functions.some(
           ({ orientation, expression, dashed }) =>
             orientation === "horizontal" && expression === "0" && dashed,
