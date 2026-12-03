@@ -408,7 +408,15 @@ export function GraphingCanvas({
       const shadePath =
         func.shade &&
         !func.orientation &&
-        generateFunctionShadePath(func.expression, func.shade, domain, range, w, h);
+        generateFunctionShadePath(
+          func.expression,
+          func.shade,
+          domain,
+          range,
+          w,
+          h,
+          func.samplingBounds,
+        );
 
       return (
         <g key={`function-${index}`}>

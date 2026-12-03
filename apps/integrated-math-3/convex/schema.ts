@@ -241,6 +241,7 @@ const lesson11PracticePropsValidator = v.object({
           v.object({
             expression: v.string(),
             samplingBounds: v.optional(v.array(v.number())),
+            label: v.optional(v.string()),
             color: v.optional(v.string()),
             orientation: v.optional(v.literal("horizontal")),
             dashed: v.optional(v.boolean()),
@@ -271,6 +272,15 @@ const lesson11PracticePropsValidator = v.object({
             fieldId: v.string(),
             domainFieldId: v.string(),
             kind: v.union(v.literal("polynomial"), v.literal("squareRoot")),
+          }),
+        ),
+      ),
+      radicalFunctions: v.optional(
+        v.array(
+          v.object({
+            fieldId: v.string(),
+            domainFieldId: v.optional(v.string()),
+            variable: v.optional(v.union(v.literal("x"), v.literal("d"), v.literal("t"))),
           }),
         ),
       ),

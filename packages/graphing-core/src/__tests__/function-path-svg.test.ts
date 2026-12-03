@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { generateFunctionPath } from "../canvas-utils";
+import { generateFunctionPath, generateFunctionShadePath } from "../canvas-utils";
 
 it("plots an x-as-a-function-of-y relation through its sideways vertex", () => {
   const path = generateFunctionPath("(x-6)^2/5+6/5", [0, 5], [0, 10], 500, 500, "horizontal");
@@ -53,4 +53,18 @@ describe("generateFunctionPath SVG coordinates", () => {
   it("keeps legacy sampling when bounds are omitted", () => {
     expect(generateFunctionPath("x", [0, 1], [0, 1], 2, 2)).toBe("M 0,2 L 1,1 L 2,0");
   });
+});
+
+it("clips radical inequality shading to the closed domain endpoint", () => {
+  const path = generateFunctionShadePath(
+    "sqrt(2*(x+2.5))",
+    "below",
+    [-5, 5],
+    [-5, 5],
+    100,
+    100,
+    [-2.5, 5],
+  );
+  expect(path).toMatch(/^M 25,100 L 25,50 L /);
+  expect(path.endsWith("L 100,100 Z")).toBe(true);
 });

@@ -22,8 +22,9 @@ export function getPropsSchema(key: string) {
     : undefined;
 }
 
+export { lesson11PracticePropsSchema };
+
 export {
-  lesson11PracticePropsSchema,
   graphingExplorerSchema,
   stepByStepSolverSchema,
   comprehensionQuizSchema,

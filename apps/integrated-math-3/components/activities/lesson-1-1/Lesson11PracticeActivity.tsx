@@ -39,6 +39,7 @@ import {
   parseClosedDomainRay,
   parseRestrictedInverseExpression,
 } from "@/lib/activities/restricted-inverse-graph";
+import { parseRadicalFunction } from "@/lib/activities/radical-function";
 
 type Props = Lesson11PublicProps & {
   activityId: string;
@@ -242,6 +243,7 @@ export function Lesson11PracticeActivity({
   const interval = graph?.interval;
   const findIntersections = graph?.findIntersections === true;
   const restrictedFunctions = graph?.restrictedFunctions ?? [];
+  const radicalFunctions = graph?.radicalFunctions ?? [];
   const numberLineOnly = interval && !graph?.functions?.length;
   const plotInequality = graph?.plotInequality === true;
   const boundary = answers["boundary-style"];
@@ -260,6 +262,7 @@ export function Lesson11PracticeActivity({
     regression ||
     findIntersections ||
     restrictedFunctions.length ||
+    radicalFunctions.length ||
     (graph?.functionFields?.length && !graph.fitDegree)
       ? []
       : throughPoints(plotInputs, graph?.fitDegree);
@@ -325,6 +328,30 @@ export function Lesson11PracticeActivity({
           expression,
           samplingBounds: [lower, upper],
           color: curveColors[index % curveColors.length],
+        },
+      ];
+    },
+  );
+  const radicalCurves: FunctionPlot[] = radicalFunctions.flatMap(
+    ({ fieldId, domainFieldId, variable }) => {
+      const curve = parseRadicalFunction(answers[fieldId], variable);
+      if (!graph || !curve || (plotInequality && !boundary)) return [];
+      const domain = domainFieldId
+        ? parseClosedDomainRay(answers[domainFieldId], variable)
+        : graph.domain;
+      if (!domain) return [];
+      const lower = Math.max(curve.bounds[0], domain[0], graph.domain[0]);
+      const upper = Math.min(curve.bounds[1], domain[1], graph.domain[1]);
+      if (lower > upper) return [];
+      return [
+        {
+          expression: curve.expression,
+          samplingBounds: [lower, upper],
+          color: "#12665a",
+          ...(plotInequality && boundary ? { dashed: boundary === "dashed" } : {}),
+          ...(plotInequality && boundary && (shade === "above" || shade === "below")
+            ? { shade }
+            : {}),
         },
       ];
     },
@@ -469,6 +496,33 @@ export function Lesson11PracticeActivity({
   const chart = graph && (
     <figure className="space-y-2">
       {graph.instruction && <figcaption>{graph.instruction}</figcaption>}
+      {graph.functions?.some(({ label }) => label) && (
+        <ul aria-label="Curve key" className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+          {graph.functions.map(({ label, color, dashed }, index) =>
+            label ? (
+              <li key={label}>
+                <span
+                  aria-hidden="true"
+                  className="mr-2 inline-block w-5 align-middle"
+                  style={{
+                    borderBottom: `2px ${dashed ? "dashed" : "solid"} ${color ?? curveColors[index % curveColors.length]}`,
+                  }}
+                />
+                {label}
+              </li>
+            ) : null,
+          )}
+          {radicalFunctions.length > 0 && (
+            <li>
+              <span
+                aria-hidden="true"
+                className="mr-2 inline-block w-5 border-b-2 border-[#12665a] align-middle"
+              />
+              Your curve
+            </li>
+          )}
+        </ul>
+      )}
       {plot && !saved && !numberLineOnly && (
         <p className="text-sm">
           {interval
@@ -503,6 +557,7 @@ export function Lesson11PracticeActivity({
             })),
             ...typedFunctions,
             ...restrictedCurves,
+            ...radicalCurves,
             ...tableFunctions,
             ...(selectedFit ? [{ expression: selectedFit.expression, color: "#12665a" }] : []),
             ...(Number.isFinite(target) ? [{ expression: String(target), color: "#1d4ed8" }] : []),
@@ -601,7 +656,7 @@ export function Lesson11PracticeActivity({
           </button>
         </div>
       )}
-      {plotInequality && points.length >= 3 && fitted.length === 0 && (
+      {plotInequality && !radicalFunctions.length && points.length >= 3 && fitted.length === 0 && (
         <p role="status">Select points with different x-values that lie on one parabola.</p>
       )}
       {interval && (
@@ -793,6 +848,9 @@ export function Lesson11PracticeActivity({
   const firstTableField = visibleFields.findIndex(({ id: fieldId }) => tableIds.has(fieldId));
   const constructionIds = new Set([
     ...(graph?.functionFields ?? []),
+    ...radicalFunctions.flatMap(({ fieldId, domainFieldId }) =>
+      domainFieldId ? [fieldId, domainFieldId] : [fieldId],
+    ),
     ...(graph?.horizontalTargetField ? [graph.horizontalTargetField] : []),
   ]);
   const firstResultField = visibleFields.findIndex(

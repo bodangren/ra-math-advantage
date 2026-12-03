@@ -248,30 +248,37 @@ export function generateFunctionShadePath(
   range: [number, number],
   width: number,
   height: number,
+  samplingBounds?: readonly [number, number],
 ): string {
   const [xMin, xMax] = domain;
+  const min = Math.max(xMin, samplingBounds?.[0] ?? xMin);
+  const max = Math.min(xMax, samplingBounds?.[1] ?? xMax);
   if (
     !Number.isFinite(width) ||
     !Number.isFinite(height) ||
     width <= 0 ||
     width > 10000 ||
-    xMax <= xMin ||
+    !Number.isFinite(min) ||
+    !Number.isFinite(max) ||
+    max <= min ||
     range[1] <= range[0]
   )
     return "";
 
   const boundaryY = shade === "above" ? 0 : height;
-  const samples = Math.ceil(width);
+  const samples = Math.ceil((width * (max - min)) / (xMax - xMin));
   const curvePoints: string[] = [];
   for (let index = 0; index <= samples; index++) {
-    const x = xMin + ((xMax - xMin) * index) / samples;
+    const x = min + ((max - min) * index) / samples;
     const y = evaluateFunction(expression, x);
     if (!Number.isFinite(y)) return "";
-    const { canvasY } = transformDataToCanvas(x, y, domain, range, width, height);
+    const { canvasX, canvasY } = transformDataToCanvas(x, y, domain, range, width, height);
     const clippedY = Math.max(0, Math.min(height, canvasY));
-    curvePoints.push(`${(width * index) / samples},${clippedY}`);
+    curvePoints.push(`${canvasX},${clippedY}`);
   }
-  return `M 0,${boundaryY} L ${curvePoints.join(" L ")} L ${width},${boundaryY} Z`;
+  const start = ((min - xMin) / (xMax - xMin)) * width;
+  const end = ((max - xMin) / (xMax - xMin)) * width;
+  return `M ${start},${boundaryY} L ${curvePoints.join(" L ")} L ${end},${boundaryY} Z`;
 }
 
 function clipLineToCanvas(

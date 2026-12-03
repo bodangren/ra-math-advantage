@@ -221,49 +221,77 @@
         "printedPages": "184",
         "objective": "Identify Domain and Range",
         "graphExampleId": "math.us-hs.example.im3.4.4.015",
-        "moduleObjective": "IM3-M04-O05"
+        "moduleObjective": "IM3-M04-O05",
+        "worksheetExercises": "5 and 6",
+        "commonCore": "CCSS F-IF.A.1 and F-IF.C.7b, component coverage",
+        "skillId": "math.us-hs.skill.graph-and-analyze-square-root-functions",
+        "graphNote": "The staged skill has no hard prerequisite edge. It uses earlier work with roots and domain. Exact signed-in mastery credit is pending."
       },
       {
         "number": 2,
         "printedPages": "184",
         "objective": "Graph and Describe Transformations",
         "graphExampleId": "math.us-hs.example.im3.4.4.016",
-        "moduleObjective": "IM3-M04-O05"
+        "moduleObjective": "IM3-M04-O05",
+        "worksheetExercises": "7 and 8",
+        "commonCore": "CCSS F-BF.B.3 and F-IF.C.7b, component coverage",
+        "skillId": "math.us-hs.skill.graph-and-analyze-square-root-functions",
+        "graphNote": "The staged skill has no hard prerequisite edge. It uses earlier work with roots and domain. Exact signed-in mastery credit is pending."
       },
       {
         "number": 3,
         "printedPages": "185",
         "objective": "Analyze a Square Root Function in a Centrifuge Model",
         "graphExampleId": "math.us-hs.example.im3.4.4.017",
-        "moduleObjective": "IM3-M04-O05"
+        "moduleObjective": "IM3-M04-O05",
+        "worksheetExercises": "13 and Mixed exercise 4 (Reveal p. 192 exercise 40)",
+        "commonCore": "CCSS F-BF.A.1a, F-IF.B.4, and F-IF.C.7b",
+        "skillId": "math.us-hs.skill.graph-and-analyze-square-root-functions",
+        "graphNote": "The staged skill has no hard prerequisite edge. It uses earlier work with roots and domain. Exact signed-in mastery credit is pending."
       },
       {
         "number": 4,
         "printedPages": "186",
         "objective": "Graph Radical Inequalities",
         "graphExampleId": "math.us-hs.example.im3.4.4.018",
-        "moduleObjective": "IM3-M04-O05"
+        "moduleObjective": "IM3-M04-O05",
+        "worksheetExercises": "16 and 18",
+        "commonCore": "CCSS F-IF.C.7b, component coverage",
+        "skillId": "math.us-hs.skill.graph-and-analyze-square-root-functions",
+        "graphNote": "The staged skill has no hard prerequisite edge. It uses earlier work with roots and domain. Exact signed-in mastery credit is pending. The staged graph has no exact skill for radical inequalities."
       },
       {
         "number": 5,
         "printedPages": "186",
         "objective": "Cube Root Functions",
         "graphExampleId": "math.us-hs.example.im3.4.4.019",
-        "moduleObjective": "IM3-M04-O06"
+        "moduleObjective": "IM3-M04-O06",
+        "worksheetExercises": "21 and 23",
+        "commonCore": "CCSS F-IF.C.7b and F-BF.B.3, component coverage",
+        "skillId": "math.us-hs.skill.graph-and-analyze-cube-root-functions",
+        "graphNote": "The staged skill has no hard prerequisite edge. It uses earlier work with roots and domain. Exact signed-in mastery credit is pending."
       },
       {
         "number": 6,
         "printedPages": "187",
         "objective": "Compare Functions to Graphs",
         "graphExampleId": "math.us-hs.example.im3.4.4.020",
-        "moduleObjective": "IM3-M04-O06"
+        "moduleObjective": "IM3-M04-O06",
+        "worksheetExercises": "25 and 26",
+        "commonCore": "CCSS F-IF.C.9, direct alignment, and F-IF.C.7b, component coverage",
+        "skillId": "math.us-hs.skill.graph-and-analyze-cube-root-functions",
+        "graphNote": "The staged skill has no hard prerequisite edge. It uses earlier work with roots and domain. Exact signed-in mastery credit is pending. The comparison also uses the square root skill."
       },
       {
         "number": 7,
         "printedPages": "188",
         "objective": "Write Functions from Graphs",
         "graphExampleId": "math.us-hs.example.im3.4.4.021",
-        "moduleObjective": "IM3-M04-O06"
+        "moduleObjective": "IM3-M04-O06",
+        "worksheetExercises": "27 and 28",
+        "commonCore": "CCSS F-BF.B.3, direct alignment, and F-IF.C.7b, component coverage",
+        "skillId": "math.us-hs.skill.graph-and-analyze-cube-root-functions",
+        "graphNote": "The staged skill has no hard prerequisite edge. It uses earlier work with roots and domain. Exact signed-in mastery credit is pending."
       }
     ]
   },

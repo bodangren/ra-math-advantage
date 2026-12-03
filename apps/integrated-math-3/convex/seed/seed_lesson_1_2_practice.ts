@@ -18,6 +18,7 @@ import { lesson35Examples } from "../../curriculum/lesson-3-5-revised";
 import { lesson41Examples } from "../../curriculum/lesson-4-1-revised";
 import { lesson42Examples } from "../../curriculum/lesson-4-2-revised";
 import { lesson43Examples } from "../../curriculum/lesson-4-3-revised";
+import { lesson44Examples } from "../../curriculum/lesson-4-4-revised";
 import type { Lesson11Example } from "../../lib/activities/lesson-1-1-practice";
 import {
   LESSON11_COMPONENT,
@@ -382,6 +383,20 @@ export async function seedLesson43PracticeV2(
     title: "nth Roots and Rational Exponents",
     description: "Students simplify roots, convert between forms, and use rational exponents.",
     examples: lesson43Examples,
+  });
+}
+
+export async function seedLesson44PracticeV2(
+  ctx: MutationCtx,
+  lessonId: Id<"lessons">,
+  now = Date.now(),
+): Promise<Id<"lesson_versions">> {
+  return seedLessonPracticeV2(ctx, lessonId, now, {
+    moduleNumber: 4,
+    lessonNumber: 4,
+    title: "Graphing Radical Functions",
+    description: "Students graph, analyze, and compare square root and cube root functions.",
+    examples: lesson44Examples,
   });
 }
 

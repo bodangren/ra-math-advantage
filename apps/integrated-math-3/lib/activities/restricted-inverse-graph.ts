@@ -83,7 +83,10 @@ export function parseRestrictedInverseExpression(
  * Parse a closed domain ray in inequality or interval notation.
  * Infinite endpoints map to JavaScript infinities for the graph bounds.
  */
-export function parseClosedDomainRay(input: unknown): ClosedGraphBounds | undefined {
+export function parseClosedDomainRay(
+  input: unknown,
+  variable: "x" | "d" | "t" = "x",
+): ClosedGraphBounds | undefined {
   if (typeof input !== "string" || input.length > 80 || input.trim() === "") return undefined;
   const value = input
     .replace(/[−–]/g, "-")
@@ -92,12 +95,12 @@ export function parseClosedDomainRay(input: unknown): ClosedGraphBounds | undefi
     .replace(/∞/g, "infinity")
     .replace(/\s+/g, "")
     .toLowerCase();
-  const atLeast = value.match(new RegExp(`^x>=(${finiteNumber})$`));
+  const atLeast = value.match(new RegExp(`^${variable}>=(${finiteNumber})$`));
   if (atLeast) {
     const lower = Number(atLeast[1]);
     return Number.isFinite(lower) ? [lower, Infinity] : undefined;
   }
-  const atMost = value.match(new RegExp(`^x<=(${finiteNumber})$`));
+  const atMost = value.match(new RegExp(`^${variable}<=(${finiteNumber})$`));
   if (atMost) {
     const upper = Number(atMost[1]);
     return Number.isFinite(upper) ? [-Infinity, upper] : undefined;

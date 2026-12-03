@@ -1,4 +1,5 @@
 import { matchesExpandedPolynomial } from "./expanded-polynomial-answer";
+import { matchesRadicalFunction, parseRadicalFunction } from "./radical-function";
 import { parseClosedDomainRay, parseRestrictedInverseExpression } from "./restricted-inverse-graph";
 
 export { parseExpandedUnivariatePolynomial as expandedPolynomialCoefficients } from "./expanded-polynomial-answer";
@@ -22,6 +23,7 @@ type Lesson11Graph = {
   axisLabels?: [string, string];
   functions?: {
     expression: string;
+    label?: string;
     color?: string;
     orientation?: "horizontal";
     dashed?: boolean;
@@ -41,6 +43,7 @@ type Lesson11Graph = {
     domainFieldId: string;
     kind: "polynomial" | "squareRoot";
   }[];
+  radicalFunctions?: { fieldId: string; domainFieldId?: string; variable?: "x" | "d" | "t" }[];
   functionTables?: {
     orientation?: "horizontal";
     rows: { input: number; fieldId: string }[];
@@ -61,7 +64,9 @@ export type Lesson11Practice = {
   fields: Lesson11Field[];
   graph?: Lesson11Graph;
   quadraticTable?: Quadratic;
-  testPoint?: Quadratic & { relation: "at-least" | "less-than" | "greater-than" };
+  testPoint?: (Quadratic | { radical: string }) & {
+    relation: "at-least" | "less-than" | "greater-than";
+  };
   verification?: string;
   table?: PracticeTable;
   zeroTool?: boolean;
@@ -127,6 +132,7 @@ export function publicLesson11Practice(practice: Lesson11Practice): Lesson11Publ
     ...(graph.horizontalTargetField ? { horizontalTargetField: graph.horizontalTargetField } : {}),
     ...(graph.functionFields ? { functionFields: graph.functionFields } : {}),
     ...(graph.restrictedFunctions ? { restrictedFunctions: graph.restrictedFunctions } : {}),
+    ...(graph.radicalFunctions ? { radicalFunctions: graph.radicalFunctions } : {}),
     ...(graph.functionTables ? { functionTables: graph.functionTables } : {}),
     ...(graph.polygonSizes ? { polygonSizes: graph.polygonSizes } : {}),
     ...(graph.plotInequality ? { plotInequality: true } : {}),
@@ -376,15 +382,18 @@ function testPointChecks(
   if (!graph || !testPoint) return {};
   const x = lesson11NumericInput(answers["test-x"]);
   const y = lesson11NumericInput(answers["test-y"]);
-  const value = (testPoint.a * x + testPoint.b) * x + testPoint.c;
+  const radical = "radical" in testPoint;
+  const value = radical
+    ? (parseRadicalFunction(testPoint.radical)?.evaluate(x) ?? NaN)
+    : (testPoint.a * x + testPoint.b) * x + testPoint.c;
   const valid =
-    Number.isInteger(x) &&
-    Number.isInteger(y) &&
+    (radical
+      ? Number.isFinite(value)
+      : Number.isInteger(x) && Number.isInteger(y) && y !== value) &&
     x >= graph.domain[0] &&
     x <= graph.domain[1] &&
     y >= graph.range[0] &&
-    y <= graph.range[1] &&
-    y !== value;
+    y <= graph.range[1];
   const satisfies =
     testPoint.relation === "at-least"
       ? y >= value
@@ -394,7 +403,11 @@ function testPointChecks(
   return {
     "test-x": valid,
     "test-y": valid,
-    "test-value": valid && matches(answers["test-value"], value),
+    "test-value":
+      valid &&
+      (radical
+        ? Math.abs(lesson11NumericInput(answers["test-value"]) - value) <= 0.01
+        : matches(answers["test-value"], value)),
     "test-satisfies": valid && matches(answers["test-satisfies"], String(satisfies)),
   };
 }
@@ -423,8 +436,18 @@ export function gradeLesson11Practice(
   const radicalFields = new Set(
     restrictedFunctions.filter(({ kind }) => kind === "squareRoot").map(({ fieldId }) => fieldId),
   );
+  const radicalFunctions = new Map(
+    practice.graph?.radicalFunctions?.map(({ fieldId, variable }) => [fieldId, variable ?? "x"]),
+  );
   const parts = practice.fields.map(({ id, answer }) => {
     const raw = answers[id];
+    const radicalVariable = radicalFunctions.get(id);
+    if (radicalVariable && (typeof answer === "string" || Array.isArray(answer))) {
+      return grade(
+        id,
+        [answer].flat().some((value) => matchesRadicalFunction(raw, value, radicalVariable)),
+      );
+    }
     if (domainFields.has(id) && (typeof answer === "string" || Array.isArray(answer))) {
       const actual = parseClosedDomainRay(raw);
       return grade(

@@ -26,6 +26,7 @@ export const lesson11PracticePropsSchema = z
             z
               .object({
                 expression: z.string(),
+                label: z.string().optional(),
                 samplingBounds: z.tuple([z.number(), z.number()]).optional(),
                 color: z.string().optional(),
                 orientation: z.literal("horizontal").optional(),
@@ -59,6 +60,17 @@ export const lesson11PracticePropsSchema = z
                 fieldId: z.string(),
                 domainFieldId: z.string(),
                 kind: z.enum(["polynomial", "squareRoot"]),
+              })
+              .strict(),
+          )
+          .optional(),
+        radicalFunctions: z
+          .array(
+            z
+              .object({
+                fieldId: z.string(),
+                domainFieldId: z.string().optional(),
+                variable: z.enum(["x", "d", "t"]).optional(),
               })
               .strict(),
           )

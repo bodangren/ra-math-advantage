@@ -1,0 +1,247 @@
+{
+  "lesson-4-4-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Derives the radicand condition and evaluates the endpoint to get the least output.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 5. Requires the radicand condition, endpoint, domain, and range. The signed-in app restored both grades and typed responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 6. Requires the negative radical and its maximum output. The signed-in app restored both grades and typed responses.",
+      "critical": []
+    }
+  },
+  "lesson-4-4-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows a value table, the square root graph, and all four transformations.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 7. Requires table values, plotted pairs, and each change to the parent function. The signed-in app restored both grades and the learner’s graph.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 8. Requires the negative square root graph with both shifts and the correct range. The signed-in app restored both grades and the learner’s graph.",
+      "critical": []
+    }
+  },
+  "lesson-4-4-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Builds the centrifuge model, plots its table, and interprets its key features.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses the Word reflex model in exercise 13. Requires the learner’s curve, table, key features, and comparison with the parent. The signed-in app restored both grades and the learner’s graph.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses the Word cyclist task. Requires the model, physical domain, graph, intercepts, and long-term behavior. The signed-in app restored both grades and the learner’s graph.",
+      "critical": []
+    }
+  },
+  "lesson-4-4-example-4": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Graph has a dashed boundary and correct shading starting at x = −2.5. The printed inequality also has solutions at x = −2.5 below the boundary.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 16. Requires the learner’s curve and points, selection of a solid boundary, shading, and an evaluated test point. The signed-in app restored both grades and the learner’s graph.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 18. Requires a dashed boundary, shading, and an evaluated test point. The shaded region starts at x = −7. The signed-in app restored both grades and the learner’s graph.",
+      "critical": []
+    }
+  },
+  "lesson-4-4-example-5": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows all three cube root graphs and tables. At x = −4 the printed second table has the wrong sign. The correct output is 1.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 21. Draws the learner’s scaled cube root through (1, −3), (2, 0), and (3, 3). The signed-in app restored both grades and the learner’s graph.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 23. Requires the reflected cube root, center, table, domain, and range. The signed-in app restored both grades and the learner’s graph.",
+      "critical": []
+    }
+  },
+  "lesson-4-4-example-6": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Compares both radical graphs and explains the index parity. The source graph for q passes through (7, −2) and (10, −4). The correct p(10) rounds to −3.17.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 25. Draws p and requires both graphs’ domains, ranges, intercepts, signs, limits, and root index parity. The signed-in app restored both grades and the learner’s graph.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 26. Compares two square roots with different domain directions and requires evidence for the index parity. The signed-in app restored both grades and the learner’s graph.",
+      "critical": []
+    }
+  },
+  "lesson-4-4-example-7": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Uses the graph to identify an odd index, read the center, calculate the scale, and write the rule.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses the graph in Word exercise 27. Requires the index, coordinates, scale, model, and plotted marks. The signed-in app restored both grades and the learner’s graph.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses the graph in Word exercise 28. The curve passes through (1, 4). The learner must read the graph and find the scale. The signed-in app restored both grades and the learner’s graph.",
+      "critical": []
+    }
+  }
+}

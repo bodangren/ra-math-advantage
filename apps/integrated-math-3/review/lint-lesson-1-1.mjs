@@ -27,8 +27,9 @@ const exampleCounts = {
   "4-1": 6,
   "4-2": 6,
   "4-3": 6,
+  "4-4": 7,
 };
-assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=4-3.");
+assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=4-4.");
 const lessonNumber = Number(lesson.split("-")[1]);
 const lesson18Examples =
   lesson === "1-8" ? (await import("../curriculum/lesson-1-8-revised.ts")).lesson18Examples : [];
@@ -349,13 +350,23 @@ async function checkPolynomialPractice(content, mode, number) {
     await graph.locator(`[aria-label="Point at 0, ${y}"]`).waitFor();
   }
   for (const { label, answer } of practice.fields) {
-    const input = form.getByLabel(label, { exact: true });
-    assert.equal(await input.inputValue(), "");
     const sample = Array.isArray(answer)
       ? answer[0]
       : typeof answer === "object"
         ? (answer.value ?? answer.polynomial)
         : answer;
+    if (practice.graph?.plotInequality) {
+      const choices = form.getByRole("group", { name: label, exact: true }).getByRole("radio");
+      if (await choices.count()) {
+        await form
+          .getByRole("group", { name: label, exact: true })
+          .getByRole("radio", { name: new RegExp(`^${sample}$`, "i") })
+          .check();
+        continue;
+      }
+    }
+    const input = form.getByLabel(label, { exact: true });
+    assert.equal(await input.inputValue(), "");
     await input.fill(String(sample));
   }
   let points = practice.graph?.expectedPoints;
@@ -413,7 +424,8 @@ async function checkPolynomialPractice(content, mode, number) {
     const referenceCurves =
       (practice.graph.functions?.length ?? 0) +
       (practice.graph.functionFields?.length ?? 0) +
-      (practice.graph.restrictedFunctions?.length ?? 0);
+      (practice.graph.restrictedFunctions?.length ?? 0) +
+      (practice.graph.radicalFunctions?.length ?? 0);
     assert.equal(await curves.count(), referenceCurves);
     if (practice.graph.freePlot) {
       assert.equal(await content.getByText(/of \d+ points plotted/).count(), 0);
@@ -428,7 +440,11 @@ async function checkPolynomialPractice(content, mode, number) {
         await form.getByLabel("x-coordinate", { exact: true }).fill(String(x));
         await form.getByLabel("y-coordinate", { exact: true }).fill(String(y));
         await form.getByRole("button", { name: "Plot point", exact: true }).click();
-        await graph.locator(`[aria-label^="Point at ${x}, ${y}."]`).waitFor();
+        await graph
+          .locator(
+            `[aria-label^="Point at ${Number(x.toPrecision(12))}, ${Number(y.toPrecision(12))}."]`,
+          )
+          .waitFor();
         continue;
       }
       const clickX = ((x - left) / (right - left)) * bounds.width;
@@ -455,7 +471,9 @@ async function checkPolynomialPractice(content, mode, number) {
     }
     const fitDegree = practice.graph.fitDegree ?? 2;
     const enteredFunctions =
-      practice.graph.functionFields?.length || practice.graph.restrictedFunctions?.length;
+      practice.graph.functionFields?.length ||
+      practice.graph.restrictedFunctions?.length ||
+      practice.graph.radicalFunctions?.length;
     const fits =
       Boolean(practice.regression) ||
       (!practice.graph.freePlot &&
@@ -470,6 +488,18 @@ async function checkPolynomialPractice(content, mode, number) {
     );
     for (const curve of await curves.all()) {
       assert.match(await curve.getAttribute("d"), /M .+L /);
+    }
+    if (lesson === "4-4" && practice.graph.plotInequality) {
+      assert.equal(
+        await graph.locator(".function-shade").count(),
+        1,
+        "The shaded region is missing.",
+      );
+      assert.equal(
+        Boolean(await curves.first().getAttribute("stroke-dasharray")),
+        mode === "independent",
+        "The boundary does not use the selected style.",
+      );
     }
     if (practice.graph.polygonSizes) {
       const paths = graph.locator(".polygon-line");
@@ -634,7 +664,11 @@ try {
                 "The division layout is missing.",
               );
             }
-            if (["2-4", "2-5", "3-2", "3-3", "3-4", "3-5", "4-1", "4-2", "4-3"].includes(lesson)) {
+            if (
+              ["2-4", "2-5", "3-2", "3-3", "3-4", "3-5", "4-1", "4-2", "4-3", "4-4"].includes(
+                lesson,
+              )
+            ) {
               const overflows = await content
                 .locator(".katex-display")
                 .evaluateAll(
@@ -660,6 +694,14 @@ try {
                 for (const path of await paths.all())
                   assert.match(await path.getAttribute("d"), /Z$/);
               }
+            }
+            if (lesson === "4-4" && number > 1) {
+              const graph = content.getByRole("img", { name: "Completed coordinate plane graph" });
+              const curves = graph.locator(".function-curve");
+              await curves.first().waitFor();
+              assert.equal(await curves.count(), [0, 0, 1, 1, 1, 3, 2, 1][number]);
+              if ([2, 3, 5, 6].includes(number)) await content.getByRole("table").first().waitFor();
+              if (number === 4) await graph.locator(".function-shade").waitFor();
             }
             if (lesson === "3-5") {
               if (number === 2 || number === 3) await content.getByRole("table").first().waitFor();
@@ -742,7 +784,12 @@ try {
             }
             if (lesson !== "1-7") {
               for (const field of props.fields ?? []) {
-                await content.getByLabel(field.label, { exact: true }).waitFor();
+                if (
+                  props.graph?.plotInequality &&
+                  ["boundary-style", "shade-side", "test-satisfies"].includes(field.id)
+                )
+                  await content.getByRole("group", { name: field.label, exact: true }).waitFor();
+                else await content.getByLabel(field.label, { exact: true }).waitFor();
               }
             }
             if (lesson !== "1-1") {
