@@ -338,6 +338,16 @@ const lesson11PracticePropsValidator = v.object({
     }),
   ),
   zeroTool: v.optional(v.boolean()),
+  familyRegression: v.optional(
+    v.object({
+      families: v.array(
+        v.union(v.literal("linear"), v.literal("quadratic"), v.literal("exponential")),
+      ),
+      evaluation: v.object({ axis: v.union(v.literal("x"), v.literal("y")), value: v.number() }),
+      coefficientPlaces: v.optional(v.number()),
+      repeatPoint: v.optional(v.object({ x: v.number(), y: v.number() })),
+    }),
+  ),
   regression: v.optional(
     v.object({
       points: v.array(v.object({ x: v.number(), y: v.number() })),

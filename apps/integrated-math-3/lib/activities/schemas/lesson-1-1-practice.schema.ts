@@ -128,6 +128,18 @@ export const lesson11PracticePropsSchema = z
       .strict()
       .optional(),
     zeroTool: z.boolean().optional(),
+    familyRegression: z
+      .object({
+        families: z
+          .array(z.enum(["linear", "quadratic", "exponential"]))
+          .min(2)
+          .max(3),
+        evaluation: z.object({ axis: z.enum(["x", "y"]), value: z.number() }).strict(),
+        coefficientPlaces: z.number().int().min(0).max(8).optional(),
+        repeatPoint: pointSchema.optional(),
+      })
+      .strict()
+      .optional(),
     regression: z
       .object({
         points: z.array(pointSchema).min(5),

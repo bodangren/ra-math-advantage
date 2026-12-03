@@ -299,17 +299,23 @@
     "examples": [
       {
         "number": 1,
-        "printedPages": "249–250",
+        "printedPages": "249",
         "objective": "Create and Analyze Scatter Plots",
         "graphExampleId": "math.us-hs.example.im3.5.5.026",
-        "commonCore": "CCSS HSS-ID.B.6 (direct), HSF-LE.A.1 (component)"
+        "commonCore": "CCSS HSS-ID.B.6 (direct), HSF-LE.A.1 (component)",
+        "worksheetExercises": "1 and 3",
+        "skillId": "math.us-hs.skill.choose-the-best-function-type-to-model-sets-of-data",
+        "graphNote": "Lesson goal 5h applies. The module opener has no separate objective. Scatter-plot construction supports this action. The exact course skill has no hard prerequisite edge."
       },
       {
         "number": 2,
         "printedPages": "250",
         "objective": "Regression Analysis for Real-World Data",
         "graphExampleId": "math.us-hs.example.im3.5.5.027",
-        "commonCore": "CCSS HSS-ID.B.6a (direct)"
+        "commonCore": "CCSS HSS-ID.B.6a (direct)",
+        "worksheetExercises": "4 and 5",
+        "skillId": "math.us-hs.skill.choose-the-best-function-type-to-model-sets-of-data",
+        "graphNote": "Lesson goal 5h applies. The module opener has no separate objective. Comparable regression and extrapolation support this action. Evidence for exact signed-in graph mastery is pending."
       }
     ]
   }

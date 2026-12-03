@@ -1,4 +1,5 @@
 import { matchesExpandedPolynomial } from "./expanded-polynomial-answer";
+import type { ModelFamily } from "./model-family-regression";
 import { matchesExponentialFunction } from "./exponential-function";
 import {
   matchesRadicalFunction,
@@ -83,6 +84,13 @@ type Lesson11Graph = {
   expectedPoints?: Point[];
 };
 
+type FamilyRegression = {
+  families: ModelFamily[];
+  evaluation: { axis: "x" | "y"; value: number };
+  coefficientPlaces?: number;
+  repeatPoint?: Point;
+};
+
 export type Lesson11Practice = {
   prompt: string;
   fields: Lesson11Field[];
@@ -95,6 +103,7 @@ export type Lesson11Practice = {
   table?: PracticeTable;
   zeroTool?: boolean;
   regression?: { points: Point[]; forecastX: number };
+  familyRegression?: FamilyRegression & { expectedFamily: ModelFamily };
 };
 
 export type Lesson11Example = {
@@ -115,6 +124,7 @@ export type Lesson11PublicProps = {
   plot?: boolean;
   pointCount?: number;
   regression?: Lesson11Practice["regression"];
+  familyRegression?: FamilyRegression;
   verification?: string;
   table?: PracticeTable;
   zeroTool?: boolean;
@@ -128,6 +138,16 @@ export function publicLesson11Practice(practice: Lesson11Practice): Lesson11Publ
   const { prompt, fields, graph, quadraticTable, verification, table, zeroTool, regression } =
     practice;
   const pointCount = graph?.expectedPoints?.length;
+  const familyRegression = practice.familyRegression && {
+    families: practice.familyRegression.families,
+    evaluation: practice.familyRegression.evaluation,
+    ...(practice.familyRegression.coefficientPlaces !== undefined
+      ? { coefficientPlaces: practice.familyRegression.coefficientPlaces }
+      : {}),
+    ...(practice.familyRegression.repeatPoint
+      ? { repeatPoint: practice.familyRegression.repeatPoint }
+      : {}),
+  };
   if (graph?.polygonSizes) {
     const [originalSize, inverseSize] = graph.polygonSizes;
     if (
@@ -178,6 +198,7 @@ export function publicLesson11Practice(practice: Lesson11Practice): Lesson11Publ
     ...(table ? { table } : {}),
     ...(zeroTool ? { zeroTool } : {}),
     ...(regression ? { regression } : {}),
+    ...(familyRegression ? { familyRegression } : {}),
   };
 }
 
@@ -586,6 +607,11 @@ export function gradeLesson11Practice(
     }
     return grade(id, pointChecks[id] ?? matches(raw, answer, functionFields.has(id)));
   });
+  if (practice.familyRegression) {
+    parts.push(
+      grade("model-family", answers["model-family"] === practice.familyRegression.expectedFamily),
+    );
+  }
   const quadratic = practice.quadraticTable;
   let expectedPoints = practice.graph?.expectedPoints;
   if (quadratic) {

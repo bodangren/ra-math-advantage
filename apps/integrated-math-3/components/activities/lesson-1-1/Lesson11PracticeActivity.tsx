@@ -28,6 +28,11 @@ import {
   type LessonPracticeReceipt,
 } from "@/lib/activities/submission";
 import { IntervalSolutionPlot } from "./IntervalSolutionPlot";
+import { ModelFamilyRegressionControls } from "./ModelFamilyRegressionControls";
+import {
+  fitModelFamilyRegression,
+  type ModelFamily,
+} from "@/lib/activities/model-family-regression";
 import {
   polynomialDegrees,
   PolynomialRegressionControls,
@@ -130,6 +135,7 @@ export function Lesson11PracticeActivity({
   table,
   zeroTool,
   regression,
+  familyRegression,
   onSubmit,
   onComplete,
   onSubmissionRestored,
@@ -147,6 +153,8 @@ export function Lesson11PracticeActivity({
   const [draftFits, setFits] = useState<Partial<Record<PolynomialDegree, PolynomialRegression>>>(
     {},
   );
+  const [ranModelFamilies, setRanModelFamilies] = useState<ModelFamily[]>([]);
+  const [evaluatedModel, setEvaluatedModel] = useState(false);
   const [fitDegree, setFitDegree] = useState<PolynomialDegree>();
   const [showEstimate, setShowEstimate] = useState(false);
   const [startedVerification, setShowVerification] = useState(false);
@@ -295,6 +303,47 @@ export function Lesson11PracticeActivity({
       fitDegree)
     : fitDegree;
   const selectedFit = selectedDegree ? fits[selectedDegree] : undefined;
+  const modelFamily = familyRegression?.families.find(
+    (family) => family === answers["model-family"],
+  );
+  const repeatPoint = familyRegression?.repeatPoint;
+  const regressionRows =
+    repeatPoint && points.some(({ x, y }) => x === repeatPoint.x && y === repeatPoint.y)
+      ? [...points, repeatPoint]
+      : points;
+  const modelFits = Object.fromEntries(
+    (saved ? (familyRegression?.families ?? []) : ranModelFamilies).map((family) => [
+      family,
+      fitModelFamilyRegression(regressionRows, family),
+    ]),
+  );
+  const modelFit = modelFamily ? modelFits[modelFamily] : undefined;
+  const modelEvaluation = familyRegression?.evaluation;
+  let modelEstimate: number | null | undefined;
+  if (modelFit && modelEvaluation && (evaluatedModel || saved)) {
+    const { axis, value } = modelEvaluation;
+    const places = familyRegression?.coefficientPlaces;
+    if (axis === "y") {
+      const bounds = graph?.domain;
+      modelEstimate = bounds
+        ? (bisectGraphIntersection(modelFit.evaluate, () => value, bounds[0], bounds[1], bounds)
+            ?.x ?? null)
+        : null;
+    } else if (places !== undefined && modelFit.family !== "exponential") {
+      modelEstimate = modelFit.coefficients.reduceRight(
+        (result, coefficient) => result * value + Number(coefficient.toFixed(places)),
+        0,
+      );
+    } else {
+      modelEstimate = modelFit.evaluate(value);
+    }
+  }
+  const modelMark =
+    typeof modelEstimate === "number" && Number.isFinite(modelEstimate) && modelEvaluation
+      ? modelEvaluation.axis === "x"
+        ? { x: modelEvaluation.value, y: modelEstimate }
+        : { x: modelEstimate, y: modelEvaluation.value }
+      : null;
   const graphX = lesson11NumericInput(coordinate.x);
   const graphY = lesson11NumericInput(coordinate.y);
   const target = graph?.horizontalTargetField
@@ -428,6 +477,7 @@ export function Lesson11PracticeActivity({
           ? !findIntersections || points.length > 0
           : points.length === plotCount)) &&
     (!regression || (polynomialDegrees.every((degree) => fits[degree]) && showEstimate)) &&
+    (!familyRegression || Boolean(modelFit && modelMark)) &&
     (!zeroTool || typeof zeroResult === "number") &&
     (!verification || showVerification);
   const visibleFields = verification && !showVerification ? fields.slice(0, 1) : fields;
@@ -448,6 +498,13 @@ export function Lesson11PracticeActivity({
     }
     setAnswers((current) => ({ ...current, [field]: value }));
   };
+
+  function resetModelComparison() {
+    if (!familyRegression) return;
+    setRanModelFamilies([]);
+    setEvaluatedModel(false);
+    update("model-family", "");
+  }
 
   function addPlotPoint(location: Point) {
     const point = { x: location.x, y: interval ? 0 : location.y };
@@ -662,6 +719,7 @@ export function Lesson11PracticeActivity({
             ...exponentialPlots.map(({ curve }) => curve),
             ...tableFunctions,
             ...(selectedFit ? [{ expression: selectedFit.expression, color: "#12665a" }] : []),
+            ...(modelFit ? [{ expression: modelFit.expression, color: "#12665a" }] : []),
             ...(Number.isFinite(target) ? [{ expression: String(target), color: "#1d4ed8" }] : []),
             ...(!plotInequality
               ? fitted
@@ -693,6 +751,7 @@ export function Lesson11PracticeActivity({
               label: polygonMode ? `polygon-vertex-${index}` : pointLabel(point),
             })),
             ...branchEndpoints,
+            ...(modelMark ? [{ ...modelMark, label: "Model estimate" }] : []),
             ...(testPoint ? [testPoint] : []),
             ...(typeof zeroResult === "number" ? [{ x: zeroResult, y: 0 }] : []),
           ]}
@@ -724,13 +783,14 @@ export function Lesson11PracticeActivity({
               ? undefined
               : addPlotPoint
           }
-          onPointRemove={(label) =>
+          onPointRemove={(label) => {
+            resetModelComparison();
             setPoints((current) =>
               polygonMode && label.startsWith("polygon-vertex-")
                 ? current.slice(0, Number(label.slice("polygon-vertex-".length)))
                 : current.filter((point) => pointLabel(point) !== label),
-            )
-          }
+            );
+          }}
         />
       )}
       {polygonMode && plot && !teaching && polygonSizes && (
@@ -760,7 +820,10 @@ export function Lesson11PracticeActivity({
             type="button"
             className="underline"
             disabled={!interactive || !points.length}
-            onClick={() => setPoints([])}
+            onClick={() => {
+              resetModelComparison();
+              setPoints([]);
+            }}
           >
             Clear plotted points
           </button>
@@ -1150,6 +1213,32 @@ export function Lesson11PracticeActivity({
           </table>
         )}
         {!verification && chart}
+        {familyRegression &&
+          (points.length === plotCount ? (
+            <>
+              <ModelFamilyRegressionControls
+                candidates={familyRegression.families}
+                fits={modelFits}
+                chosenFamily={modelFamily}
+                evaluationConfig={modelEvaluation}
+                coefficientPlaces={familyRegression.coefficientPlaces}
+                computedResult={modelEstimate}
+                onFit={(family) => {
+                  setRanModelFamilies((current) =>
+                    current.includes(family) ? current : [...current, family],
+                  );
+                }}
+                onSelect={(family) => {
+                  update("model-family", family);
+                  setEvaluatedModel(false);
+                }}
+                onEvaluate={() => setEvaluatedModel(true)}
+              />
+              {mark("model-family")}
+            </>
+          ) : (
+            <p>Plot all observations before you run the model fits.</p>
+          ))}
         {regression && (
           <PolynomialRegressionControls
             fits={fits}

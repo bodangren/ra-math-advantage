@@ -1,0 +1,72 @@
+{
+  "lesson-5-5-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows all ten observations and the discrete plot. Uses the left-side leveling and rate of growth to choose a shifted exponential family.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 1 with both negative fractional inputs. Requires all nine points, model family, and evidence from the shape. The signed-in app restored both grades and the submitted plot.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 3. Requires all nine points, model family, and the turning-point evidence. The signed-in app restored both grades and the submitted plot.",
+      "critical": []
+    }
+  },
+  "lesson-5-5-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows all fourteen observations, both curves, and both scales of fit statistics. Evaluates the unrounded printed exponential model and explains its extrapolation.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 4. Requires the six original coordinates, three model fits, selection, the rounded equation, and a year-15 forecast. Selecting the quadratic gives 2,057.02 dollars. The signed-in app restored both grades and the submitted plot.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 5. Requires eleven distinct points and keeps all twelve source observations in the fit. Requires both fits, selection, the linear equation, and the 2.21-hour threshold estimate. The signed-in app restored both grades and the submitted plot.",
+      "critical": []
+    }
+  }
+}

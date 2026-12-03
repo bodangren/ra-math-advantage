@@ -34,8 +34,9 @@ const exampleCounts = {
   "5-2": 4,
   "5-3": 4,
   "5-4": 9,
+  "5-5": 2,
 };
-assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=5-4.");
+assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=5-5.");
 const lessonNumber = Number(lesson.split("-")[1]);
 const lesson18Examples =
   lesson === "1-8" ? (await import("../curriculum/lesson-1-8-revised.ts")).lesson18Examples : [];
@@ -497,6 +498,31 @@ async function checkPolynomialPractice(content, mode, number) {
         .getByText(/Prediction at x/)
         .waitFor();
     }
+    if (practice.familyRegression) {
+      assert.ok(await submit.isDisabled(), "Practice accepts a missing model choice.");
+      const models = form.getByRole("group", { name: "Regression models" });
+      for (const family of practice.familyRegression.families) {
+        await models.getByRole("button", { name: new RegExp(`Run ${family} fit`, "i") }).click();
+      }
+      assert.equal(
+        await models.getByText(/R² on original y-values/).count(),
+        practice.familyRegression.families.length,
+      );
+      assert.equal(await models.getByText(/R² on log y-values/).count(), 1);
+      await models
+        .getByRole("button", {
+          name: new RegExp(`Select ${practice.familyRegression.expectedFamily} model`, "i"),
+        })
+        .click();
+      assert.ok(await submit.isDisabled(), "Practice accepts an unevaluated model.");
+      await models
+        .getByRole("button", { name: /Evaluate selected model|Estimate where selected model/ })
+        .click();
+      await models
+        .getByRole("status")
+        .filter({ hasText: mode === "guided" ? "2057.02" : "2.21" })
+        .waitFor();
+    }
     const fitDegree = practice.graph.fitDegree ?? 2;
     const enteredFunctions =
       practice.graph.functionFields?.length ||
@@ -510,7 +536,7 @@ async function checkPolynomialPractice(content, mode, number) {
         !practice.graph.polygonSizes &&
         (!enteredFunctions || Boolean(practice.graph.fitDegree)) &&
         points.length >= fitDegree + 1);
-    const count = referenceCurves + Number(fits);
+    const count = referenceCurves + Number(fits || Boolean(practice.familyRegression));
     assert.equal(
       await curves.count(),
       count,
@@ -717,6 +743,7 @@ try {
                 "5-2",
                 "5-3",
                 "5-4",
+                "5-5",
               ].includes(lesson)
             ) {
               const overflows = await content
@@ -752,6 +779,14 @@ try {
               assert.equal(await curves.count(), [0, 0, 1, 1, 1, 3, 2, 1][number]);
               if ([2, 3, 5, 6].includes(number)) await content.getByRole("table").first().waitFor();
               if (number === 4) await graph.locator(".function-shade").waitFor();
+            }
+            if (lesson === "5-5") {
+              const graph = content.getByRole("img", { name: "Completed coordinate plane graph" });
+              await content.getByRole("table").first().waitFor();
+              assert.equal(await graph.locator(".point-marker").count(), number === 1 ? 10 : 14);
+              assert.equal(await graph.locator(".function-curve").count(), number === 1 ? 0 : 2);
+              if (number === 2)
+                await content.getByText(/the quadratic model has the higher/).waitFor();
             }
             if (lesson === "5-4" && number === 2) {
               const graph = content.getByRole("img", { name: "Completed coordinate plane graph" });

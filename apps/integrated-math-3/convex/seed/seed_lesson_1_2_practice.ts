@@ -25,6 +25,7 @@ import { lesson51Examples } from "../../curriculum/lesson-5-1-revised";
 import { lesson52Examples } from "../../curriculum/lesson-5-2-revised";
 import { lesson53Examples } from "../../curriculum/lesson-5-3-revised";
 import { lesson54Examples } from "../../curriculum/lesson-5-4-revised";
+import { lesson55Examples } from "../../curriculum/lesson-5-5-revised";
 import type { Lesson11Example } from "../../lib/activities/lesson-1-1-practice";
 import {
   LESSON11_COMPONENT,
@@ -491,6 +492,21 @@ export async function seedLesson54PracticeV2(
     description:
       "Students graph geometric sequences, write and convert formulas, and evaluate finite geometric sums.",
     examples: lesson54Examples,
+  });
+}
+
+export async function seedLesson55PracticeV2(
+  ctx: MutationCtx,
+  lessonId: Id<"lessons">,
+  now = Date.now(),
+): Promise<Id<"lesson_versions">> {
+  return seedLessonPracticeV2(ctx, lessonId, now, {
+    moduleNumber: 5,
+    lessonNumber: 5,
+    title: "Modeling Data",
+    description:
+      "Students use scatter plots to select model families and compare regression fits and predictions.",
+    examples: lesson55Examples,
   });
 }
 
