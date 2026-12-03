@@ -159,7 +159,7 @@
         "P",
         "P"
       ],
-      "note": "Uses Word exercise 17. Requires the shared least common denominator, cleared terms, combined terms, and three excluded values. The signed-in app restored both grades and responses.",
+      "note": "Uses Word exercise 17. Requires the shared least common denominator, cleared terms, final quotient, and three excluded values. The signed-in app restored both grades and responses.",
       "critical": []
     },
     "independent": {
@@ -170,7 +170,7 @@
         "P",
         "P"
       ],
-      "note": "Uses Word exercise 18. Requires the shared least common denominator, both combinations, original denominator zeros, and the nonzero divisor polynomial. The signed-in app restored both grades and responses.",
+      "note": "Uses Word exercise 18. Requires the shared least common denominator, both combinations, final quotient, and original restrictions. The signed-in app restored both grades and responses.",
       "critical": []
     }
   }

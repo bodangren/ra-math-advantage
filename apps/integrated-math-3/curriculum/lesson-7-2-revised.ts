@@ -480,7 +480,7 @@ The original expression requires $x\ne0$ and $y\ne0$. The divisor must be nonzer
 
 The simplified expression is $\frac{2x^2+4y}{x^2y-2y^2}$ with $x,y\ne0$ and $x^2\ne2y$.`,
     guided: {
-      prompt: String.raw`Worksheet #17. Simplify the complex fraction. Find an LCD for the terms in both the numerator and denominator. Clear each term before you combine it. Divide the combined results and state the restrictions from the original expression.
+      prompt: String.raw`Worksheet #17. Simplify the complex fraction. Find an LCD for the terms in both the numerator and denominator. Clear each term before you combine it. Divide the combined results. Type the final quotient as (numerator)/(denominator). State the restrictions from the original expression.
 
 $$\frac{\frac{4}{x+5}+\frac{9}{x-6}}{\frac{5}{x-6}-\frac{8}{x+5}}$$`,
       fields: [
@@ -520,10 +520,23 @@ $$\frac{\frac{4}{x+5}+\frac{9}{x-6}}{\frac{5}{x-6}-\frac{8}{x+5}}$$`,
           "Include zeros of the original denominators and values that make the divisor zero.",
           "numberSet",
         ),
+        field(
+          "guided-17-final-quotient",
+          "#17 final quotient",
+          [
+            "(13x+21)/(73-3x)",
+            "(13x+21)/(-3x+73)",
+            "(21+13x)/(73-3x)",
+            "(21+13x)/(-3x+73)",
+            "(-13x-21)/(3x-73)",
+            "-(13x+21)/(3x-73)",
+          ],
+          "The same least common denominator cancels from the two parts.",
+        ),
       ],
     },
     independent: {
-      prompt: String.raw`Worksheet #18. Simplify the complex fraction. Find an LCD for the terms in the numerator and denominator. Give each cleared term before you combine it. Then state the original restrictions and the reduced result.
+      prompt: String.raw`Worksheet #18. Simplify the complex fraction. Find an LCD for the terms in the numerator and denominator. Give each cleared term before you combine it. Then give the original restrictions and type the final quotient as (numerator)/(denominator).
 
 $$\frac{\frac{5}{x+6}-\frac{2x}{2x-1}}{\frac{x}{2x-1}+\frac{4}{x+6}}$$`,
       fields: [
@@ -566,6 +579,12 @@ $$\frac{\frac{5}{x+6}-\frac{2x}{2x-1}}{\frac{x}{2x-1}+\frac{4}{x+6}}$$`,
           "#18 denominator polynomial that must not be zero",
           { polynomial: "x^2+14x-4" },
         ),
+        field("independent-18-final-quotient", "#18 final quotient", [
+          "(-2x^2-2x-5)/(x^2+14x-4)",
+          "-(2x^2+2x+5)/(x^2+14x-4)",
+          "(2x^2+2x+5)/(-x^2-14x+4)",
+          "(-5-2x-2x^2)/(-4+14x+x^2)",
+        ]),
       ],
     },
   },

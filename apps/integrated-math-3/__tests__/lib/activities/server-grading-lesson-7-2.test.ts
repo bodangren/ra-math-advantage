@@ -85,4 +85,13 @@ describe("Lesson 7.2 server grading", () => {
     });
     expect(result.score).toBe(result.maxScore);
   });
+  it.each([
+    ["guided", "guided-17-final-quotient", "(73-3x)/(13x+21)"],
+    ["independent", "independent-18-final-quotient", "(x^2+14x-4)/(-2x^2-2x-5)"],
+  ] as const)("requires the correctly oriented final quotient in %s", (mode, partId, answer) => {
+    const actual = grade(5, mode, { ...responses(5, mode), [partId]: answer });
+    expect(actual.submissionData.parts.find((part) => part.partId === partId)?.isCorrect).toBe(
+      false,
+    );
+  });
 });
