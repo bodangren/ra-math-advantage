@@ -1,0 +1,177 @@
+{
+  "lesson-2-2-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "The source table changes sign on (0,1) and (2,3). The graph shows the two crossings.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student calculates table values, plots a quartic, and brackets both zeros. A signed-in correct response and a response with one misplaced point restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student constructs a different even-degree graph and uses sign changes to find both intervals. A signed-in correct response and a response with one misplaced point restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-2-2-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "The table and graph show a local maximum near x = −2 and a local minimum near x = 1. The more precise maximum occurs at −5/3.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student plots the values of a new cubic and reads its local maximum and minimum locations. A signed-in correct response and a response with one misplaced point restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "A different cubic requires the student to construct its graph and report both extrema locations. A signed-in correct response and a response with one misplaced point restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-2-2-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "The graph and table support the contextual range, intercepts, and interpretation of both extrema. The explanation corrects the printed formal-range claim.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student constructs a town population graph from exact decimal coordinates and interprets its features in context. A signed-in correct response and a response with one misplaced point restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student constructs a new enrollment graph and interprets its feasible range, extrema, intercepts, symmetry, and trend. A signed-in correct response and a response with one misplaced point restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-2-2-example-4": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Fifteen source observations and four R² values support the quartic fit. Full precision predicts about $3.523 billion.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student plots the nine car sales observations, compares four fits, enters the selected coefficients, and forecasts sales. A signed-in correct response and a response with one misplaced point restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student plots the volunteer data, compares four fits, and uses the selected model to forecast 43.125 hours. A signed-in correct response and a response with one misplaced point restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-2-2-example-5": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "All eleven measurements appear. The secant gives an estimate of 0.0045 G/s. The endpoint calculation gives 0.0043 G/s.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student plots the farm data, estimates the secant slope, and computes and interprets the average decrease. A signed-in correct response and a response with one misplaced point restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student plots the salary data, estimates the rate, computes the endpoint quotient, and interprets the average increase. A signed-in correct response and a response with one misplaced point restored after reload.",
+      "critical": []
+    }
+  }
+}

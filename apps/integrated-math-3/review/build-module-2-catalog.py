@@ -11,9 +11,9 @@ MODES = {
     "independent_practice": "independent",
 }
 EVIDENCE = Path(__file__).with_name("module-2-source-examples.json")
-SCORES = (
+SCORES_DIR = (
     Path(__file__).resolve().parents[3]
-    / "measure/tracks/graph-node-practice-program_20260907/im3-lesson-2-1-rubric-scores.json"
+    / "measure/tracks/graph-node-practice-program_20260907"
 )
 PHASE_TITLE = re.compile(r"(?:Worked|Guided|Independent) Example (\d+)$")
 MODALITY_NAMES = {"worked": "Worked", "guided": "Guided", "independent": "Independent"}
@@ -77,9 +77,9 @@ def build(lessons, evidence, revision):
         lesson_entries.append({"number": lesson_number, "title": lesson["title"]})
         expected = {example["number"] for example in source["examples"]}
         indexed = index_phases(lesson, expected)
-        revised = lesson_number == 1 and lesson["version"] >= 2
+        revised = lesson["version"] >= 2
         if revised and indexed.keys() != {(number, mode) for number in expected for mode in MODES.values()}:
-            raise ValueError("The revised Lesson 2-1 must have all 18 example phases.")
+            raise ValueError(f"The revised Lesson 2-{lesson_number} needs all {3 * len(expected)} example phases.")
 
         for example in source["examples"]:
             number = example["number"]
@@ -91,6 +91,8 @@ def build(lessons, evidence, revision):
             if unavailable:
                 textbook = f"Reveal IM3, printed p. {pages}, online reference for Example {number}"
             worksheet = f"Int3_02{lesson_number:02}_practice.docx"
+            if items := example.get("worksheetExercises"):
+                worksheet += f", exercises {items}"
             case = {
                 "id": case_id,
                 "lesson": lesson_number,
@@ -107,7 +109,7 @@ def build(lessons, evidence, revision):
             if skill_id := example.get("skillId"):
                 case["skillId"] = skill_id
             if revised:
-                case["reviewRevision"] = f"lesson-2-1-v{lesson['version']}"
+                case["reviewRevision"] = f"lesson-2-{lesson_number}-v{lesson['version']}"
             for mode in MODES.values():
                 phase = indexed.get((number, mode))
                 if unavailable and mode == "worked":
@@ -154,18 +156,22 @@ def main():
     parser.add_argument("--revision", default="module-2-source-audit-v1")
     args = parser.parse_args()
     catalog = build(read(args.seeds), read(EVIDENCE), args.revision)
-    if SCORES.is_file():
+    for lesson in catalog["lessons"]:
+        lesson_number = lesson["number"]
+        path = SCORES_DIR / f"im3-lesson-2-{lesson_number}-rubric-scores.json"
+        if not path.is_file():
+            continue
         revised = {
             case["id"]: case
             for case in catalog["cases"]
-            if case.get("reviewRevision") == "lesson-2-1-v2"
+            if case["lesson"] == lesson_number and case.get("reviewRevision")
         }
-        scores = read(SCORES)
+        scores = read(path)
         if revised and set(revised) != set(scores):
-            raise ValueError("A revised Lesson 2-1 case must have a rubric score.")
+            raise ValueError(f"A revised Lesson 2-{lesson_number} case must have a rubric score.")
         for case_id, case in revised.items():
             if set(scores[case_id]) != set(MODES.values()):
-                raise ValueError(f"A revised Lesson 2-1 phase needs a rubric score: {case_id}.")
+                raise ValueError(f"A revised phase needs a rubric score: {case_id}.")
             case["rubricScores"] = scores[case_id]
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n")

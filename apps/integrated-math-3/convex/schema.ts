@@ -258,8 +258,9 @@ const lesson11PracticePropsValidator = v.object({
         ),
       ),
       instruction: v.optional(v.string()),
-      fitDegree: v.optional(v.union(v.literal(3), v.literal(4))),
+      fitDegree: v.optional(v.union(v.literal(1), v.literal(3), v.literal(4))),
       freePlot: v.optional(v.boolean()),
+      coordinateEntry: v.optional(v.boolean()),
       horizontalTargetField: v.optional(v.string()),
       functionFields: v.optional(v.array(v.string())),
       functionTables: v.optional(
@@ -291,6 +292,12 @@ const lesson11PracticePropsValidator = v.object({
     }),
   ),
   zeroTool: v.optional(v.boolean()),
+  regression: v.optional(
+    v.object({
+      points: v.array(v.object({ x: v.number(), y: v.number() })),
+      forecastX: v.number(),
+    }),
+  ),
 });
 
 const activityPropsValidator = v.union(

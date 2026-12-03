@@ -36,6 +36,7 @@ export function GraphingCanvas({
   snapToGrid = false,
   unitGrid = false,
   axisLabels,
+  exactPointLabels = false,
   width = 600,
   height = 600,
   onAnnounce,
@@ -419,7 +420,10 @@ export function GraphingCanvas({
 
       const isVertex = point.type === "vertex";
       const isTest = point.type === "test";
-      const coordinates = `${point.x.toFixed(1)}, ${point.y.toFixed(1)}`;
+      const coordinates = exactPointLabels
+        ? `${Number(point.x.toPrecision(12))}, ${Number(point.y.toPrecision(12))}`
+        : `${point.x.toFixed(1)}, ${point.y.toFixed(1)}`;
+      const labelPadding = (coordinates.length * 6) / 2 + 5;
 
       return (
         <g
@@ -457,8 +461,12 @@ export function GraphingCanvas({
           )}
           {point.label && (
             <text
-              x={canvasX}
-              y={canvasY - 12}
+              x={
+                exactPointLabels
+                  ? Math.max(labelPadding, Math.min(w - labelPadding, canvasX))
+                  : canvasX
+              }
+              y={exactPointLabels ? Math.max(14, canvasY - 12) : canvasY - 12}
               textAnchor="middle"
               className="point-label"
               style={{ fontSize: "11px", fill: "#374151", fontWeight: "500" }}

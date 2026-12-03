@@ -24,6 +24,15 @@ import {
   type LessonPracticeReceipt,
 } from "@/lib/activities/submission";
 import { IntervalSolutionPlot } from "./IntervalSolutionPlot";
+import {
+  polynomialDegrees,
+  PolynomialRegressionControls,
+  type PolynomialDegree,
+} from "./PolynomialRegressionControls";
+import {
+  fitPolynomialRegression,
+  type PolynomialRegression,
+} from "@/lib/activities/polynomial-regression";
 
 type Props = Lesson11PublicProps & {
   activityId: string;
@@ -92,6 +101,7 @@ export function Lesson11PracticeActivity({
   verification,
   table,
   zeroTool,
+  regression,
   onSubmit,
   onComplete,
   onSubmissionRestored,
@@ -103,6 +113,12 @@ export function Lesson11PracticeActivity({
   const [draftOutputs, setOutputs] = useState<Record<number, string>>({});
   const [draftPoints, setPoints] = useState<Point[]>([]);
   const [draftEndpoint, setDraftEndpoint] = useState("");
+  const [coordinate, setCoordinate] = useState({ x: "", y: "" });
+  const [draftFits, setFits] = useState<Partial<Record<PolynomialDegree, PolynomialRegression>>>(
+    {},
+  );
+  const [fitDegree, setFitDegree] = useState<PolynomialDegree>();
+  const [showEstimate, setShowEstimate] = useState(false);
   const [startedVerification, setShowVerification] = useState(false);
   const [sending, setSending] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -178,7 +194,29 @@ export function Lesson11PracticeActivity({
   const shade = answers["shade-side"];
   const testX = lesson11NumericInput(answers["test-x"]);
   const testY = lesson11NumericInput(answers["test-y"]);
-  const fitted = freePlot ? [] : throughPoints(points, graph?.fitDegree);
+  const plotInputs =
+    graph?.fitDegree === 1 && points.length >= 2
+      ? [...points]
+          .sort((a, b) => a.x - b.x)
+          .filter((_, index) => index === 0 || index === points.length - 1)
+      : points;
+  const fitted = freePlot || regression ? [] : throughPoints(plotInputs, graph?.fitDegree);
+  const fits: Partial<Record<PolynomialDegree, PolynomialRegression>> =
+    regression && saved
+      ? Object.fromEntries(
+          polynomialDegrees.flatMap((degree) => {
+            const fit = fitPolynomialRegression(regression.points, degree);
+            return fit ? [[degree, fit] as const] : [];
+          }),
+        )
+      : draftFits;
+  const selectedDegree = saved
+    ? (polynomialDegrees.find((degree) => degree === lesson11NumericInput(answers.degree)) ??
+      fitDegree)
+    : fitDegree;
+  const selectedFit = selectedDegree ? fits[selectedDegree] : undefined;
+  const graphX = lesson11NumericInput(coordinate.x);
+  const graphY = lesson11NumericInput(coordinate.y);
   const target = graph?.horizontalTargetField
     ? lesson11NumericInput(answers[graph.horizontalTargetField])
     : NaN;
@@ -226,6 +264,7 @@ export function Lesson11PracticeActivity({
         inputs.every((x) => outputs[x]?.trim()) &&
         (!independentTable || inputs.every((_, index) => studentInputs[index]?.trim())))) &&
     (!plot || freePlot || points.length === plotCount) &&
+    (!regression || (polynomialDegrees.every((degree) => fits[degree]) && showEstimate)) &&
     (!zeroTool || typeof zeroResult === "number") &&
     (!verification || showVerification);
   const visibleFields = verification && !showVerification ? fields.slice(0, 1) : fields;
@@ -295,6 +334,7 @@ export function Lesson11PracticeActivity({
             })),
             ...typedFunctions,
             ...tableFunctions,
+            ...(selectedFit ? [{ expression: selectedFit.expression, color: "#12665a" }] : []),
             ...(Number.isFinite(target) ? [{ expression: String(target), color: "#1d4ed8" }] : []),
             ...(!plotInequality
               ? fitted
@@ -332,6 +372,7 @@ export function Lesson11PracticeActivity({
             plotInequality ||
             graph.fitDegree ||
             graph.freePlot ||
+            graph.coordinateEntry ||
             (interactive && graph.axisLabels) ||
             graph.horizontalTargetField ||
             graph.functionFields ||
@@ -340,6 +381,7 @@ export function Lesson11PracticeActivity({
             graph.functions?.some(({ shade }) => shade),
           )}
           axisLabels={graph.axisLabels}
+          exactPointLabels={graph.coordinateEntry}
           onPointAdd={addPlotPoint}
           onPointRemove={(label) =>
             setPoints((current) => current.filter((point) => pointLabel(point) !== label))
@@ -408,6 +450,42 @@ export function Lesson11PracticeActivity({
             }}
           >
             Plot endpoint
+          </button>
+        </div>
+      )}
+      {graph.coordinateEntry && plot && !saved && (
+        <div className="flex flex-wrap items-end gap-2">
+          {(["x", "y"] as const).map((axis) => (
+            <label key={axis} className="w-32 space-y-1">
+              <span className="block">{axis}-coordinate</span>
+              <input
+                className={inputClass}
+                inputMode="decimal"
+                value={coordinate[axis]}
+                disabled={!interactive || points.length >= plotCount}
+                onChange={(event) => setCoordinate({ ...coordinate, [axis]: event.target.value })}
+              />
+            </label>
+          ))}
+          <button
+            type="button"
+            className="underline"
+            disabled={
+              !interactive ||
+              points.length >= plotCount ||
+              !Number.isFinite(graphX) ||
+              !Number.isFinite(graphY) ||
+              graphX < graph.domain[0] ||
+              graphX > graph.domain[1] ||
+              graphY < graph.range[0] ||
+              graphY > graph.range[1]
+            }
+            onClick={() => {
+              addPlotPoint({ x: graphX, y: graphY });
+              setCoordinate({ x: "", y: "" });
+            }}
+          >
+            Plot point
           </button>
         </div>
       )}
@@ -493,7 +571,9 @@ export function Lesson11PracticeActivity({
         ? fieldInputs.slice(0, firstTableField)
         : constructionIds.size && firstResultField >= 0
           ? fieldInputs.slice(0, firstResultField)
-          : fieldInputs;
+          : graph?.coordinateEntry
+            ? []
+            : fieldInputs;
   const finalInputs = zeroTool
     ? fieldInputs.filter(
         (_, index) => !["height", "left-bound", "right-bound"].includes(visibleFields[index].id),
@@ -506,7 +586,9 @@ export function Lesson11PracticeActivity({
         ? fieldInputs.slice(2)
         : constructionIds.size && firstResultField >= 0
           ? fieldInputs.slice(firstResultField)
-          : [];
+          : graph?.coordinateEntry
+            ? fieldInputs
+            : [];
 
   return (
     <form
@@ -652,6 +734,22 @@ export function Lesson11PracticeActivity({
           </table>
         )}
         {!verification && chart}
+        {regression && (
+          <PolynomialRegressionControls
+            fits={fits}
+            degree={selectedDegree}
+            forecastX={regression.forecastX}
+            showEstimate={showEstimate || saved}
+            onFit={(degree) => {
+              const result = fitPolynomialRegression(regression.points, degree);
+              if (!result) return;
+              setFits((previous) => ({ ...previous, [degree]: result }));
+              setFitDegree(degree);
+              setShowEstimate(false);
+            }}
+            onEstimate={() => setShowEstimate(true)}
+          />
+        )}
         {zeroTool && (
           <div className="space-y-2">
             <button

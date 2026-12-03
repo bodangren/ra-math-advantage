@@ -26,6 +26,7 @@ export interface GraphingCanvasProps {
   snapToGrid?: boolean;
   unitGrid?: boolean;
   axisLabels?: [string, string];
+  exactPointLabels?: boolean;
   width?: number;
   height?: number;
   /**

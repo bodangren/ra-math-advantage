@@ -6,6 +6,7 @@ import { lesson16Examples } from "../../curriculum/lesson-1-6-revised";
 import { lesson17Examples } from "../../curriculum/lesson-1-7-revised";
 import { lesson18Examples } from "../../curriculum/lesson-1-8-revised";
 import { lesson21Examples } from "../../curriculum/lesson-2-1-revised";
+import { lesson22Examples } from "../../curriculum/lesson-2-2-revised";
 import type { Lesson11Example } from "../../lib/activities/lesson-1-1-practice";
 import {
   LESSON11_COMPONENT,
@@ -201,6 +202,20 @@ export async function seedLesson21PracticeV2(
     title: "Polynomial Functions",
     description: "Students graph and analyze power functions and polynomial functions.",
     examples: lesson21Examples,
+  });
+}
+
+export async function seedLesson22PracticeV2(
+  ctx: MutationCtx,
+  lessonId: Id<"lessons">,
+  now = Date.now(),
+): Promise<Id<"lesson_versions">> {
+  return seedLessonPracticeV2(ctx, lessonId, now, {
+    moduleNumber: 2,
+    lessonNumber: 2,
+    title: "Analyzing Graphs of Polynomial Functions",
+    description: "Students locate zeros and extrema and analyze models and average rates.",
+    examples: lesson22Examples,
   });
 }
 

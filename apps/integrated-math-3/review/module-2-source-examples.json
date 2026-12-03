@@ -54,27 +54,42 @@
       {
         "number": 1,
         "printedPages": "83",
-        "objective": "Use sign changes in a table to locate real zeros. Identify the intervals on the graph."
+        "objective": "Use sign changes in a table to locate real zeros. Identify the intervals on the graph.",
+        "commonCore": "Common Core F-IF.B.4 and F-IF.C.7c, zeros as graph features",
+        "skillId": "math.us-hs.skill.approximate-zeros-by-graphing-polynomial-functions",
+        "worksheetExercises": "1–4"
       },
       {
         "number": 2,
         "printedPages": "84",
-        "objective": "Make a graph from a table. Estimate the x-coordinates of the local extrema."
+        "objective": "Make a graph from a table. Estimate the x-coordinates of the local extrema.",
+        "commonCore": "Common Core F-IF.B.4, extrema as key graph features",
+        "skillId": "math.us-hs.skill.find-extrema-of-polynomial-functions",
+        "worksheetExercises": "5–6"
       },
       {
         "number": 3,
         "printedPages": "85–86",
-        "objective": "Graph the model. Interpret the extrema and domain in context."
+        "objective": "Graph the model. Interpret the extrema and domain in context.",
+        "commonCore": "Common Core F-IF.B.4, F-IF.B.5, and F-IF.C.7c, features and contextual domain",
+        "skillId": "math.us-hs.skill.graph-and-analyze-polynomial-functions",
+        "worksheetExercises": "7–10"
       },
       {
         "number": 4,
         "printedPages": "87",
-        "objective": "Make a scatter plot. Compare polynomial fits and use the quartic model to predict sales."
+        "objective": "Make a scatter plot. Compare polynomial fits and use the quartic model to predict sales.",
+        "commonCore": "Common Core S-ID.B.6a, fit and use a function model",
+        "skillId": "math.us-hs.skill.construct-regression-models-and-evaluate-appropriateness",
+        "worksheetExercises": "11–13"
       },
       {
         "number": 5,
         "printedPages": "88",
-        "objective": "Calculate and interpret the average rate of change from a table."
+        "objective": "Calculate and interpret the average rate of change from a table.",
+        "commonCore": "Common Core F-IF.B.6, estimate, calculate, and interpret average rate of change",
+        "skillId": "math.us-hs.skill.estimate-and-verify-average-rate-of-change-from-a-graph",
+        "worksheetExercises": "14–15"
       }
     ]
   },

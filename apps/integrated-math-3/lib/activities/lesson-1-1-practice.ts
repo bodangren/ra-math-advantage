@@ -19,8 +19,9 @@ type Lesson11Graph = {
   }[];
   points?: (Point & { label?: boolean; type?: "test" })[];
   instruction?: string;
-  fitDegree?: 3 | 4;
+  fitDegree?: 1 | 3 | 4;
   freePlot?: boolean;
+  coordinateEntry?: boolean;
   horizontalTargetField?: string;
   functionFields?: string[];
   functionTables?: {
@@ -46,6 +47,7 @@ export type Lesson11Practice = {
   verification?: string;
   table?: PracticeTable;
   zeroTool?: boolean;
+  regression?: { points: Point[]; forecastX: number };
 };
 
 export type Lesson11Example = {
@@ -65,6 +67,7 @@ export type Lesson11PublicProps = {
   quadraticTable?: Quadratic;
   plot?: boolean;
   pointCount?: number;
+  regression?: Lesson11Practice["regression"];
   verification?: string;
   table?: PracticeTable;
   zeroTool?: boolean;
@@ -75,7 +78,8 @@ export function lesson11ActivityId(exampleNumber: number, mode: Lesson11Mode) {
 }
 
 export function publicLesson11Practice(practice: Lesson11Practice): Lesson11PublicProps {
-  const { prompt, fields, graph, quadraticTable, verification, table, zeroTool } = practice;
+  const { prompt, fields, graph, quadraticTable, verification, table, zeroTool, regression } =
+    practice;
   const pointCount = graph?.expectedPoints?.length;
   const publicGraph = graph && {
     domain: graph.domain,
@@ -86,6 +90,7 @@ export function publicLesson11Practice(practice: Lesson11Practice): Lesson11Publ
     ...(graph.instruction ? { instruction: graph.instruction } : {}),
     ...(graph.fitDegree ? { fitDegree: graph.fitDegree } : {}),
     ...(graph.freePlot ? { freePlot: true } : {}),
+    ...(graph.coordinateEntry ? { coordinateEntry: true } : {}),
     ...(graph.horizontalTargetField ? { horizontalTargetField: graph.horizontalTargetField } : {}),
     ...(graph.functionFields ? { functionFields: graph.functionFields } : {}),
     ...(graph.functionTables ? { functionTables: graph.functionTables } : {}),
@@ -102,6 +107,7 @@ export function publicLesson11Practice(practice: Lesson11Practice): Lesson11Publ
     ...(pointCount && pointCount !== 3 && !graph?.freePlot ? { pointCount } : {}),
     ...(table ? { table } : {}),
     ...(zeroTool ? { zeroTool } : {}),
+    ...(regression ? { regression } : {}),
   };
 }
 

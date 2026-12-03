@@ -45,8 +45,9 @@ export const lesson11PracticePropsSchema = z
           )
           .optional(),
         instruction: z.string().optional(),
-        fitDegree: z.union([z.literal(3), z.literal(4)]).optional(),
+        fitDegree: z.union([z.literal(1), z.literal(3), z.literal(4)]).optional(),
         freePlot: z.boolean().optional(),
+        coordinateEntry: z.boolean().optional(),
         horizontalTargetField: z.string().optional(),
         functionFields: z.array(z.string()).optional(),
         functionTables: z
@@ -83,6 +84,13 @@ export const lesson11PracticePropsSchema = z
       .strict()
       .optional(),
     zeroTool: z.boolean().optional(),
+    regression: z
+      .object({
+        points: z.array(pointSchema).min(5),
+        forecastX: z.number(),
+      })
+      .strict()
+      .optional(),
   })
   .strict();
 

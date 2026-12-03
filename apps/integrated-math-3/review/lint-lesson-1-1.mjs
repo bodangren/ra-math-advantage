@@ -15,13 +15,18 @@ const exampleCounts = {
   "1-7": 5,
   "1-8": 7,
   "2-1": 6,
+  "2-2": 5,
 };
-assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=2-1.");
+assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=2-2.");
 const lessonNumber = Number(lesson.split("-")[1]);
 const lesson18Examples =
   lesson === "1-8" ? (await import("../curriculum/lesson-1-8-revised.ts")).lesson18Examples : [];
-const lesson21Examples =
-  lesson === "2-1" ? (await import("../curriculum/lesson-2-1-revised.ts")).lesson21Examples : [];
+const polynomialExamples =
+  lesson === "2-1"
+    ? (await import("../curriculum/lesson-2-1-revised.ts")).lesson21Examples
+    : lesson === "2-2"
+      ? (await import("../curriculum/lesson-2-2-revised.ts")).lesson22Examples
+      : [];
 const url = new URL(urlArgument ?? "http://127.0.0.1:4177/");
 const modes = ["worked", "guided", "independent"];
 const requirements = [
@@ -310,14 +315,19 @@ async function checkSystemsPractice(content, props, mode, number) {
 }
 
 async function checkPolynomialPractice(content, mode, number) {
-  const practice = lesson21Examples.find((example) => example.number === number)[mode];
+  const practice = polynomialExamples.find((example) => example.number === number)[mode];
   const form = content.getByRole("group", { name: "Your responses" });
   const submit = content.getByRole("button", { name: "Submit responses" });
   assert.ok(await submit.isDisabled());
   for (const { label, answer } of practice.fields) {
     const input = form.getByLabel(label, { exact: true });
     assert.equal(await input.inputValue(), "");
-    await input.fill(String(Array.isArray(answer) ? answer[0] : answer));
+    const sample = Array.isArray(answer)
+      ? answer[0]
+      : typeof answer === "object"
+        ? answer.value
+        : answer;
+    await input.fill(String(sample));
   }
   let points = practice.graph?.expectedPoints;
   if (practice.quadraticTable) {
@@ -354,6 +364,13 @@ async function checkPolynomialPractice(content, mode, number) {
     const [left, right] = practice.graph.domain;
     const [bottom, top] = practice.graph.range;
     for (const { x, y } of points) {
+      if (practice.graph.coordinateEntry) {
+        await form.getByLabel("x-coordinate", { exact: true }).fill(String(x));
+        await form.getByLabel("y-coordinate", { exact: true }).fill(String(y));
+        await form.getByRole("button", { name: "Plot point", exact: true }).click();
+        await graph.locator(`[aria-label^="Point at ${x}, ${y}."]`).waitFor();
+        continue;
+      }
       const clickX = ((x - left) / (right - left)) * bounds.width;
       const clickY = ((top - y) / (top - bottom)) * bounds.height;
       await graph.click({
@@ -362,6 +379,19 @@ async function checkPolynomialPractice(content, mode, number) {
           y: Math.max(1, Math.min(bounds.height - 1, clickY)),
         },
       });
+    }
+    if (practice.regression) {
+      assert.ok(await submit.isDisabled(), "Practice accepts missing regression work.");
+      for (const degree of [1, 2, 3, 4]) {
+        await form.getByRole("button", { name: `Fit degree ${degree}`, exact: true }).click();
+      }
+      const fit = form.getByRole("group", { name: "Polynomial regression" });
+      await fit.getByText(/Selected degree 4/).waitFor();
+      await fit.getByRole("button", { name: /Evaluate at x/ }).click();
+      await fit
+        .getByRole("status")
+        .getByText(/Prediction at x/)
+        .waitFor();
     }
     const count = referenceCurves + (practice.graph.freePlot ? 0 : 1);
     assert.equal(
@@ -508,6 +538,11 @@ try {
               const expectedTables = number === 6 ? 2 : number === 5 ? 0 : 1;
               assert.equal(await content.getByRole("table").count(), expectedTables);
             }
+            if (lesson === "2-2") {
+              const graph = content.getByRole("img", { name: "Completed coordinate plane graph" });
+              await graph.locator(".function-curve").first().waitFor();
+              await content.getByRole("table").first().waitFor();
+            }
           } else {
             const props = example.modes[mode][0].props;
             assert.ok(
@@ -584,7 +619,7 @@ try {
               await checkInequalityPractice(content, props, mode, number);
             } else if (lesson === "1-8") {
               await checkSystemsPractice(content, props, mode, number);
-            } else if (lesson === "2-1") {
+            } else if (lesson === "2-1" || lesson === "2-2") {
               await checkPolynomialPractice(content, mode, number);
             } else if (lessonNumber >= 3) {
               assert.ok(await content.locator(".katex").count(), "Practice math does not render.");
