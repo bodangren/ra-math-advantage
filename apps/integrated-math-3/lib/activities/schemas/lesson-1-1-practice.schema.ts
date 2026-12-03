@@ -20,12 +20,14 @@ export const lesson11PracticePropsSchema = z
       .object({
         domain: z.tuple([z.number(), z.number()]),
         range: z.tuple([z.number(), z.number()]),
+        axisLabels: z.tuple([z.string(), z.string()]).optional(),
         functions: z
           .array(
             z
               .object({
                 expression: z.string(),
                 color: z.string().optional(),
+                orientation: z.literal("horizontal").optional(),
                 dashed: z.boolean().optional(),
                 shade: z.enum(["above", "below"]).optional(),
               })
@@ -43,6 +45,18 @@ export const lesson11PracticePropsSchema = z
           )
           .optional(),
         instruction: z.string().optional(),
+        horizontalTargetField: z.string().optional(),
+        functionFields: z.array(z.string()).optional(),
+        functionTables: z
+          .array(
+            z
+              .object({
+                orientation: z.literal("horizontal").optional(),
+                rows: z.array(z.object({ input: z.number(), fieldId: z.string() }).strict()),
+              })
+              .strict(),
+          )
+          .optional(),
         plotInequality: z.boolean().optional(),
         interval: z
           .object({

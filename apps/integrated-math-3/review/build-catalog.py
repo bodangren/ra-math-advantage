@@ -17,6 +17,7 @@ LESSON_14_SCORES = PHASE_AUDIT.with_name("im3-lesson-1-4-rubric-scores.json")
 LESSON_15_SCORES = PHASE_AUDIT.with_name("im3-lesson-1-5-rubric-scores.json")
 LESSON_16_SCORES = PHASE_AUDIT.with_name("im3-lesson-1-6-rubric-scores.json")
 LESSON_17_SCORES = PHASE_AUDIT.with_name("im3-lesson-1-7-rubric-scores.json")
+LESSON_18_SCORES = PHASE_AUDIT.with_name("im3-lesson-1-8-rubric-scores.json")
 MODES = {
     "worked_example": "worked",
     "guided_practice": "guided",
@@ -223,7 +224,7 @@ def build(seeds, item_review, component_review, ids, revision):
 
         # Keep authored practice with its lesson example. Graph drafts and
         # unattached seed activities remain separate review evidence.
-        if lesson_key in {"1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7"}:
+        if lesson_key in {"1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7", "1-8"}:
             examples_by_number = {number: case for number, case in enumerate(worked_cases, 1)}
             for phase in lesson["phases"]:
                 if phase["phaseType"] not in {"guided_practice", "independent_practice"}:
@@ -374,6 +375,20 @@ def attach_phase_audit(catalog, audit):
                     "text": "The draft graph has no exact skill for modeling and solving a quadratic inequality algebraically in context.",
                     "source": "Reveal IM3 printed p. 54, Example 5",
                 }]
+        if case.get("reviewRevision") == "lesson-1-8-v2":
+            example_number = int(case["id"].rsplit("-", 1)[-1])
+            skill = (
+                "solve-systems-involving-a-linear-and-a-quadratic-equation"
+                if example_number <= 4
+                else "solve-systems-of-two-quadratic-equations"
+            )
+            case["skillId"] = f"math.us-hs.skill.{skill}"
+            if example_number in {3, 7}:
+                case["findings"] = [{
+                    "text": "The draft graph links this task to a systems skill. The task checks how to find the roots of one equation from the intersections.",
+                    "source": "Reveal IM3 printed p. 58, Example 3" if example_number == 3 else
+                              "Reveal IM3 printed p. 62, Example 7",
+                }]
         if case.get("reviewRevision"):
             for mode in MODES.values():
                 if case["modes"][mode]:
@@ -394,7 +409,7 @@ def attach_phase_audit(catalog, audit):
                             )
                         if mode != "worked":
                             note += " Graph mastery requires an approved skill and activity mapping."
-                    if case["reviewRevision"] in {"lesson-1-6-v2", "lesson-1-7-v2"} and mode != "worked":
+                    if case["reviewRevision"] in {"lesson-1-6-v2", "lesson-1-7-v2", "lesson-1-8-v2"} and mode != "worked":
                         note += " Graph mastery requires an approved skill and activity mapping."
                     phase_audit[mode] = {
                         "status": "revised",
@@ -450,5 +465,6 @@ if __name__ == "__main__":
     attach_rubric_scores(catalog, read(LESSON_15_SCORES), "1-5", 11)
     attach_rubric_scores(catalog, read(LESSON_16_SCORES), "1-6", 5)
     attach_rubric_scores(catalog, read(LESSON_17_SCORES), "1-7", 5)
+    attach_rubric_scores(catalog, read(LESSON_18_SCORES), "1-8", 7)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n")

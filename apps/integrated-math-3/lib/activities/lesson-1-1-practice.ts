@@ -9,14 +9,22 @@ type PracticeTable = { rows: { input: string; fieldId: string }[] };
 type Lesson11Graph = {
   domain: [number, number];
   range: [number, number];
+  axisLabels?: [string, string];
   functions?: {
     expression: string;
     color?: string;
+    orientation?: "horizontal";
     dashed?: boolean;
     shade?: "above" | "below";
   }[];
   points?: (Point & { label?: boolean; type?: "test" })[];
   instruction?: string;
+  horizontalTargetField?: string;
+  functionFields?: string[];
+  functionTables?: {
+    orientation?: "horizontal";
+    rows: { input: number; fieldId: string }[];
+  }[];
   plotInequality?: boolean;
   interval?: {
     domain: [number, number];
@@ -70,9 +78,13 @@ export function publicLesson11Practice(practice: Lesson11Practice): Lesson11Publ
   const publicGraph = graph && {
     domain: graph.domain,
     range: graph.range,
+    ...(graph.axisLabels ? { axisLabels: graph.axisLabels } : {}),
     ...(graph.functions ? { functions: graph.functions } : {}),
     ...(graph.points ? { points: graph.points } : {}),
     ...(graph.instruction ? { instruction: graph.instruction } : {}),
+    ...(graph.horizontalTargetField ? { horizontalTargetField: graph.horizontalTargetField } : {}),
+    ...(graph.functionFields ? { functionFields: graph.functionFields } : {}),
+    ...(graph.functionTables ? { functionTables: graph.functionTables } : {}),
     ...(graph.plotInequality ? { plotInequality: true } : {}),
     ...(graph.interval ? { interval: { domain: graph.interval.domain } } : {}),
   };

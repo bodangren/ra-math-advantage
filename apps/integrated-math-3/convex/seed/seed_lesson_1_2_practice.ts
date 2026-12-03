@@ -4,6 +4,7 @@ import { lesson14Examples } from "../../curriculum/lesson-1-4-revised";
 import { lesson15Examples } from "../../curriculum/lesson-1-5-revised";
 import { lesson16Examples } from "../../curriculum/lesson-1-6-revised";
 import { lesson17Examples } from "../../curriculum/lesson-1-7-revised";
+import { lesson18Examples } from "../../curriculum/lesson-1-8-revised";
 import type { Lesson11Example } from "../../lib/activities/lesson-1-1-practice";
 import {
   LESSON11_COMPONENT,
@@ -15,7 +16,7 @@ import type { Id } from "../_generated/dataModel";
 
 type Example = Lesson11Example;
 type Mode = "worked" | "guided" | "independent";
-type LessonNumber = 2 | 3 | 4 | 5 | 6 | 7;
+type LessonNumber = 2 | 3 | 4 | 5 | 6 | 7 | 8;
 
 function sameStoredContent(left: unknown, right: unknown) {
   return (
@@ -173,6 +174,19 @@ export async function seedLesson17PracticeV2(
     description:
       "Students graph quadratic inequalities and use quadratic graphs to solve inequalities.",
     examples: lesson17Examples,
+  });
+}
+
+export async function seedLesson18PracticeV2(
+  ctx: MutationCtx,
+  lessonId: Id<"lessons">,
+  now = Date.now(),
+): Promise<Id<"lesson_versions">> {
+  return seedLessonPracticeV2(ctx, lessonId, now, {
+    lessonNumber: 8,
+    title: "Solving Linear-Nonlinear Systems",
+    description: "Students solve systems with quadratic relations by algebra and graphing.",
+    examples: lesson18Examples,
   });
 }
 

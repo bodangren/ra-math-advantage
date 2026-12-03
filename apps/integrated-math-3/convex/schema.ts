@@ -235,11 +235,13 @@ const lesson11PracticePropsValidator = v.object({
     v.object({
       domain: v.array(v.number()),
       range: v.array(v.number()),
+      axisLabels: v.optional(v.array(v.string())),
       functions: v.optional(
         v.array(
           v.object({
             expression: v.string(),
             color: v.optional(v.string()),
+            orientation: v.optional(v.literal("horizontal")),
             dashed: v.optional(v.boolean()),
             shade: v.optional(v.union(v.literal("above"), v.literal("below"))),
           }),
@@ -256,6 +258,16 @@ const lesson11PracticePropsValidator = v.object({
         ),
       ),
       instruction: v.optional(v.string()),
+      horizontalTargetField: v.optional(v.string()),
+      functionFields: v.optional(v.array(v.string())),
+      functionTables: v.optional(
+        v.array(
+          v.object({
+            orientation: v.optional(v.literal("horizontal")),
+            rows: v.array(v.object({ input: v.number(), fieldId: v.string() })),
+          }),
+        ),
+      ),
       plotInequality: v.optional(v.boolean()),
       interval: v.optional(
         v.object({

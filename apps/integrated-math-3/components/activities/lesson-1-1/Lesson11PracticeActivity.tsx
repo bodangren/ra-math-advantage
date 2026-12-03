@@ -35,6 +35,7 @@ type Props = Lesson11PublicProps & {
 
 const pointLabel = (point: Point) => `(${point.x}, ${point.y})`;
 const inputClass = "w-full rounded-md border border-input bg-background px-3 py-2 text-foreground";
+const curveColors = ["#a44216", "#1d4ed8", "#12665a"];
 const inequalityChoices: Record<string, readonly string[]> = {
   "boundary-style": ["Solid", "Dashed"],
   "test-satisfies": ["True", "False"],
@@ -176,6 +177,31 @@ export function Lesson11PracticeActivity({
   const testX = lesson11NumericInput(answers["test-x"]);
   const testY = lesson11NumericInput(answers["test-y"]);
   const fitted = throughPoints(points);
+  const target = graph?.horizontalTargetField
+    ? lesson11NumericInput(answers[graph.horizontalTargetField])
+    : NaN;
+  const typedFunctions: FunctionPlot[] = (graph?.functionFields ?? []).flatMap((fieldId, index) => {
+    const polynomial = practicePolynomial(answers[fieldId]);
+    if (!polynomial) return [];
+    const [c, b, a] = polynomial;
+    return [
+      { expression: `(${a})*x^2+(${b})*x+(${c})`, color: curveColors[index % curveColors.length] },
+    ];
+  });
+  const tableFunctions: FunctionPlot[] = (graph?.functionTables ?? []).flatMap(
+    ({ rows, orientation }, index) => {
+      const tablePoints = rows.map(({ input, fieldId }) => ({
+        x: input,
+        y: lesson11NumericInput(answers[fieldId]),
+      }));
+      if (!tablePoints.every(({ y }) => Number.isFinite(y))) return [];
+      return throughPoints(tablePoints).map((curve) => ({
+        ...curve,
+        orientation,
+        color: curveColors[index % curveColors.length],
+      }));
+    },
+  );
   const testPoint =
     plotInequality && Number.isFinite(testX) && Number.isFinite(testY)
       ? { x: testX, y: testY, label: `Test point (${testX}, ${testY})`, type: "test" as const }
@@ -261,10 +287,13 @@ export function Lesson11PracticeActivity({
           domain={graph.domain}
           range={graph.range}
           functions={[
-            ...(graph.functions ?? []).map((curve) => ({
+            ...(graph.functions ?? []).map((curve, index) => ({
               ...curve,
-              color: curve.color ?? "#a44216",
+              color: curve.color ?? curveColors[index % curveColors.length],
             })),
+            ...typedFunctions,
+            ...tableFunctions,
+            ...(Number.isFinite(target) ? [{ expression: String(target), color: "#1d4ed8" }] : []),
             ...(!plotInequality
               ? fitted
               : boundary
@@ -297,8 +326,15 @@ export function Lesson11PracticeActivity({
           readonly={!interactive}
           snapToGrid={interactive}
           unitGrid={Boolean(
-            interval || plotInequality || graph.functions?.some(({ shade }) => shade),
+            interval ||
+            plotInequality ||
+            graph.horizontalTargetField ||
+            graph.functionFields ||
+            graph.functionTables ||
+            (graph.functions?.length ?? 0) > 1 ||
+            graph.functions?.some(({ shade }) => shade),
           )}
+          axisLabels={graph.axisLabels}
           onPointAdd={addPlotPoint}
           onPointRemove={(label) =>
             setPoints((current) => current.filter((point) => pointLabel(point) !== label))
@@ -437,6 +473,13 @@ export function Lesson11PracticeActivity({
   });
   const tableIds = new Set(table?.rows.map(({ fieldId }) => fieldId));
   const firstTableField = visibleFields.findIndex(({ id: fieldId }) => tableIds.has(fieldId));
+  const constructionIds = new Set([
+    ...(graph?.functionFields ?? []),
+    ...(graph?.horizontalTargetField ? [graph.horizontalTargetField] : []),
+  ]);
+  const firstResultField = visibleFields.findIndex(
+    ({ id: fieldId }) => !constructionIds.has(fieldId),
+  );
   const primaryInputs = quadraticTable
     ? fieldInputs.slice(0, 2)
     : zeroTool
@@ -445,7 +488,9 @@ export function Lesson11PracticeActivity({
         )
       : table && firstTableField >= 0
         ? fieldInputs.slice(0, firstTableField)
-        : fieldInputs;
+        : constructionIds.size && firstResultField >= 0
+          ? fieldInputs.slice(0, firstResultField)
+          : fieldInputs;
   const finalInputs = zeroTool
     ? fieldInputs.filter(
         (_, index) => !["height", "left-bound", "right-bound"].includes(visibleFields[index].id),
@@ -456,7 +501,9 @@ export function Lesson11PracticeActivity({
         )
       : quadraticTable
         ? fieldInputs.slice(2)
-        : [];
+        : constructionIds.size && firstResultField >= 0
+          ? fieldInputs.slice(firstResultField)
+          : [];
 
   return (
     <form

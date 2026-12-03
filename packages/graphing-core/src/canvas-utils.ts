@@ -10,6 +10,7 @@ export interface Point {
 export interface FunctionPlot {
   expression: string;
   color?: string;
+  orientation?: "horizontal";
   dashed?: boolean;
   shade?: "above" | "below";
 }
@@ -24,6 +25,7 @@ export interface GraphingCanvasProps {
   readonly?: boolean;
   snapToGrid?: boolean;
   unitGrid?: boolean;
+  axisLabels?: [string, string];
   width?: number;
   height?: number;
   /**
@@ -46,6 +48,7 @@ export interface GraphingCanvasProps {
  * @param {[number, number]} range - Y axis [min, max] range
  * @param {number} width - Canvas pixel width
  * @param {number} height - Canvas pixel height
+ * @param {"horizontal"} orientation - Set for x as a function of y
  * @returns {{ canvasX: number; canvasY: number }} - Canvas coordinates (canvasX, canvasY)
  */
 export function transformDataToCanvas(
@@ -156,32 +159,40 @@ export function generateFunctionPath(
   range: [number, number],
   width: number,
   height: number,
+  orientation?: "horizontal",
 ): string {
-  const [xMin, xMax] = domain;
+  const horizontal = orientation === "horizontal";
+  const [min, max] = horizontal ? range : domain;
+  const sampleSize = horizontal ? height : width;
   if (
     !Number.isFinite(width) ||
+    !Number.isFinite(height) ||
     width <= 0 ||
-    width > 10000 ||
-    xMax <= xMin ||
+    height <= 0 ||
+    sampleSize > 10000 ||
+    domain[1] <= domain[0] ||
     range[1] <= range[0]
   )
     return "";
   const points: string[] = [];
   let previous: { x: number; y: number } | null = null;
   let lastEnd: { x: number; y: number } | null = null;
-  const samples = Math.ceil(width);
+  const samples = Math.ceil(sampleSize);
   for (let index = 0; index <= samples; index++) {
-    const x = xMin + ((xMax - xMin) * index) / samples;
-    const y = evaluateFunction(expression, x);
-    if (!Number.isFinite(y)) {
+    const input = min + ((max - min) * index) / samples;
+    const output = evaluateFunction(expression, input);
+    if (!Number.isFinite(output)) {
       previous = null;
       lastEnd = null;
       continue;
     }
+    const x = horizontal ? output : input;
+    const y = horizontal ? input : output;
     const { canvasX, canvasY } = transformDataToCanvas(x, y, domain, range, width, height);
     const current = { x: canvasX, y: canvasY };
     if (previous) {
-      if (Math.abs(current.y - previous.y) >= height) {
+      const jump = horizontal ? Math.abs(current.x - previous.x) : Math.abs(current.y - previous.y);
+      if (jump >= (horizontal ? width : height)) {
         lastEnd = null;
       } else {
         const clipped = clipLineToCanvas(previous, current, width, height);

@@ -35,6 +35,7 @@ export function GraphingCanvas({
   readonly = false,
   snapToGrid = false,
   unitGrid = false,
+  axisLabels,
   width = 600,
   height = 600,
   onAnnounce,
@@ -306,13 +307,13 @@ export function GraphingCanvas({
           strokeWidth={2}
           className="y-axis"
         />
-        {unitGrid && (
+        {(unitGrid || axisLabels) && (
           <g fill="#374151" fontSize="13" fontWeight="600" aria-hidden="true">
             <text x={w - 8} y={Math.max(14, Math.min(h - 8, originY - 8))} textAnchor="end">
-              x
+              {axisLabels?.[0] ?? "x"}
             </text>
             <text x={Math.max(8, Math.min(w - 12, originX + 8))} y={14}>
-              y
+              {axisLabels?.[1] ?? "y"}
             </text>
           </g>
         )}
@@ -379,10 +380,12 @@ export function GraphingCanvas({
     const { width: w, height: h } = canvasSize;
 
     return functions.map((func, index) => {
-      const pathData = generateFunctionPath(func.expression, domain, range, w, h);
+      const pathData = generateFunctionPath(func.expression, domain, range, w, h, func.orientation);
       const color = func.color ?? "#3b82f6";
       const shadePath =
-        func.shade && generateFunctionShadePath(func.expression, func.shade, domain, range, w, h);
+        func.shade &&
+        !func.orientation &&
+        generateFunctionShadePath(func.expression, func.shade, domain, range, w, h);
 
       return (
         <g key={`function-${index}`}>

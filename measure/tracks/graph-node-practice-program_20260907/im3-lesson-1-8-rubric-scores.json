@@ -1,0 +1,247 @@
+{
+  "lesson-8-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "The source system reduces to 2y(y+1)=0. Both back-substitutions give the stated ordered pairs.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student isolates x, solves for two y-values, and checks both pairs in the two original equations. A signed-in full-credit response and a response with one error restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "A new system requires isolation, substitution, factoring, and both coordinate pairs. A signed-in full-credit response and a response with one error restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-8-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Adding the equations cancels y. The reduced equation gives (−3, 4) and (4, 11), and both pairs satisfy the original equations.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student rearranges the equations, eliminates y, and enters both resulting pairs. A signed-in full-credit response and a response with one error restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student eliminates y in a new system. The roots and corresponding coordinates differ from Guided. A signed-in full-credit response and a response with one error restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-8-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "The line and parabola meet at (1, 5) and (5, 21). The intersection x-values solve the original equation.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Two student-entered equations draw the graphs. The student marks the intersections and submits both roots. A signed-in full-credit response and a response with one error restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "New functions and intersection points give roots −1 and 3. The student draws both functions from entries. A signed-in full-credit response and a response with one error restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-8-example-4": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "The revenue curve peaks at 40 hundred-thousands of dollars. The target line at 42 never intersects it.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student converts $3.2 million to 32 model units, plots the resulting target, and identifies two feasible prices. A signed-in full-credit response and a response with one error restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student converts the target units, plots the maximum, and explains the shortfall through the required numerical responses. A signed-in full-credit response and a response with one error restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-8-example-5": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Both tables and full curves show the negative branch of y = x² and the sideways parabola. The intersections are (2, 4) and (3, 9).",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student completes tables for both relations. The entries draw two curves from which the student marks and states the shared points. A signed-in full-credit response and a response with one error restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "New tables draw a vertical and sideways parabola with different intersections. The student supplies all coordinates. A signed-in full-credit response and a response with one error restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-8-example-6": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Substitution reduces the system to x² = 4. Back-substitution gives both points, and the checks show they satisfy both equations.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student writes the substitution equation and gives both coordinate pairs from the reduced quadratic. A signed-in full-credit response and a response with one error restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student solves a fresh system by substitution and finds both coordinate pairs. A signed-in full-credit response and a response with one error restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-8-example-7": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Both quadratic curves are shown. Their intersections at (−1/2, 10) and (1, 7) give the two roots.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student enters both functions, marks every intersection, and reports the roots. A signed-in full-credit response and a response with one error restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "New quadratic functions require the student to build two graphs and find a different pair of roots. A signed-in full-credit response and a response with one error restored after reload.",
+      "critical": []
+    }
+  }
+}

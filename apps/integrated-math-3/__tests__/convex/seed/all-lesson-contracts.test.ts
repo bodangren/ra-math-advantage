@@ -135,6 +135,24 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
     await seed._handler({ db }, {});
     expect(rows).toEqual(firstWrite);
   }
+  if (file === "seed_lesson_1_8.ts") {
+    const published = rows.find((row) => row.table === "lesson_versions" && row.data.version === 2);
+    expect(published?.data.status).toBe("published");
+    const revised = phases.filter((phase) => phase.data.lessonVersionId === published?.id);
+    expect(revised).toHaveLength(27);
+    const authored = revised.filter((phase) => phase.data.metadata?.lesson18Example);
+    expect(authored).toHaveLength(21);
+    expect(authored.map((phase) => phase.data.title)).toEqual(
+      [1, 2, 3, 4, 5, 6, 7].flatMap((number) => [
+        `Worked Example ${number}`,
+        `Guided Example ${number}`,
+        `Independent Example ${number}`,
+      ]),
+    );
+    const firstWrite = structuredClone(rows);
+    await seed._handler({ db }, {});
+    expect(rows).toEqual(firstWrite);
+  }
   if (file === "seed_lesson_8_2.ts" || file === "seed_lesson_9_6.ts") {
     const worked = phases.find((phase) => phase.data.title === "Worked Example 3");
     const text = rows.find(
