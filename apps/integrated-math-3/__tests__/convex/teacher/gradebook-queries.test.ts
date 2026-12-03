@@ -46,6 +46,29 @@ function createMockDb(documents: Record<string, Record<string, unknown>[]>) {
         return {
           collect: () => Promise.resolve([...data]),
           take: (n: number) => Promise.resolve(data.slice(0, n)),
+          order: (direction: "asc" | "desc") => {
+            const ordered = direction === "desc" ? [...data].reverse() : [...data];
+            return {
+              filter: (
+                predicate: (q: {
+                  field: (name: string) => string;
+                  neq: (name: string, value: unknown) => (doc: Record<string, unknown>) => boolean;
+                }) => (doc: Record<string, unknown>) => boolean,
+              ) => ({
+                first: async () =>
+                  ordered.find(
+                    predicate({
+                      field: (name) => name,
+                      neq: (name, value) => (doc) => {
+                        const submission = doc.submissionData as { status?: string };
+                        expect(name).toBe("submissionData.status");
+                        return submission.status !== value;
+                      },
+                    }),
+                  ) ?? null,
+              }),
+            };
+          },
           filter: (
             filterBuilder: (q: {
               eq: (accessor: unknown, value: unknown) => (doc: Record<string, unknown>) => boolean;
@@ -139,6 +162,7 @@ function createMockDb(documents: Record<string, Record<string, unknown>[]>) {
 
   return {
     query: vi.fn((table: string) => makeQuery(table)),
+    normalizeId: vi.fn((_table: string, id: string) => id),
     get: vi.fn((id: string) => {
       for (const table of Object.keys(tables)) {
         const found = tables[table].find((d) => d._id === id);
@@ -630,6 +654,13 @@ describe("getSubmissionDetailHandler", () => {
           createdAt: 1,
         },
       ],
+      phase_sections: [
+        {
+          phaseVersionId: mockPhaseVersionId,
+          sectionType: "activity",
+          content: { activityId: mockActivityId },
+        },
+      ],
       student_progress: [
         {
           _id: "sp1",
@@ -785,7 +816,7 @@ describe("getSubmissionDetailHandler", () => {
     expect(result?.phases[0].spreadsheetData).toEqual({ cells: [["1", "2"]] });
   });
 
-  it("picks the latest practice submission by submittedAt", async () => {
+  it("picks the latest stored practice submission", async () => {
     const mockDb = createMockDb({
       profiles: [teacherProfile, studentProfile],
       lessons: [
@@ -815,6 +846,13 @@ describe("getSubmissionDetailHandler", () => {
           phaseNumber: 1,
           phaseType: "assessment",
           createdAt: 1,
+        },
+      ],
+      phase_sections: [
+        {
+          phaseVersionId: mockPhaseVersionId,
+          sectionType: "activity",
+          content: { activityId: mockActivityId },
         },
       ],
       student_progress: [],
@@ -908,6 +946,13 @@ describe("getSubmissionDetailHandler", () => {
             phaseType: "guided_practice",
           },
         ],
+        phase_sections: [
+          {
+            phaseVersionId: mockPhaseVersionId,
+            sectionType: "activity",
+            content: { activityId: mockActivityId },
+          },
+        ],
         student_progress: [],
         activity_completions: [
           {
@@ -967,6 +1012,94 @@ describe("getSubmissionDetailHandler", () => {
       submissionData: finalData,
     });
     expect(JSON.stringify(result)).not.toContain("PRIVATE_VARIANT");
+  });
+
+  it("finds written responses for the latest published lesson without a completion row", async () => {
+    const written = "Would you use an exercise room if one were available?";
+    const ctx = {
+      db: createMockDb({
+        profiles: [teacherProfile, studentProfile],
+        lessons: [{ _id: mockLessonId, title: "Random Sampling" }],
+        lesson_versions: [
+          { _id: "old-version", lessonId: mockLessonId, version: 1, status: "published" },
+          { _id: mockLessonVersionId, lessonId: mockLessonId, version: 2, status: "published" },
+          { _id: "draft-version", lessonId: mockLessonId, version: 3, status: "draft" },
+        ],
+        phase_versions: [
+          { _id: "old-phase", lessonVersionId: "old-version", phaseNumber: 1 },
+          { _id: mockPhaseVersionId, lessonVersionId: mockLessonVersionId, phaseNumber: 1 },
+          { _id: "draft-phase", lessonVersionId: "draft-version", phaseNumber: 1 },
+        ],
+        phase_sections: [
+          {
+            phaseVersionId: "old-phase",
+            sectionType: "activity",
+            content: { activityId: "old-activity" },
+          },
+          {
+            phaseVersionId: mockPhaseVersionId,
+            sectionType: "activity",
+            content: { activityId: mockActivityId },
+          },
+          {
+            phaseVersionId: "draft-phase",
+            sectionType: "activity",
+            content: { activityId: "draft-activity" },
+          },
+        ],
+        activities: [
+          {
+            _id: mockActivityId,
+            displayName: "Survey design",
+            componentKey: "lesson-1-1-practice",
+          },
+        ],
+        activity_completions: [
+          {
+            _id: "old-completion",
+            studentId: mockStudentId,
+            lessonId: mockLessonId,
+            phaseNumber: 1,
+            activityId: "old-activity",
+          },
+        ],
+        activity_submissions: [
+          {
+            userId: mockStudentId,
+            activityId: "old-activity",
+            submissionData: { answers: { question: "Old" } },
+            submittedAt: 2,
+          },
+          {
+            userId: mockStudentId,
+            activityId: "draft-activity",
+            submissionData: { answers: { question: "Unpublished" } },
+            submittedAt: 3,
+          },
+          {
+            userId: mockStudentId,
+            activityId: mockActivityId,
+            submissionData: { status: "graded", answers: { question: written }, parts: [] },
+            submittedAt: 4,
+          },
+        ],
+      }),
+    } as unknown as QueryCtx;
+
+    const result = await getSubmissionDetailHandler(ctx, {
+      userId: mockTeacherId,
+      studentId: mockStudentId,
+      lessonId: mockLessonId,
+      studentName: "Student One",
+    });
+
+    expect(result?.phases).toHaveLength(1);
+    expect(result?.phases[0].phaseId).toBe(mockPhaseVersionId);
+    expect(result?.phases[0].evidence).toHaveLength(1);
+    expect(result?.phases[0].evidence[0]).toMatchObject({
+      activityId: mockActivityId,
+      submissionData: { answers: { question: written } },
+    });
   });
 });
 

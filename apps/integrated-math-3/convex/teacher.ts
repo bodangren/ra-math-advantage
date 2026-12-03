@@ -2,6 +2,7 @@ import { internalQuery, type QueryCtx } from "./_generated/server";
 import type { Id } from "./_generated/dataModel";
 import { v } from "convex/values";
 import { getAuthorizedTeacher } from "./auth";
+import { buildDeterministicSummary } from "@math-platform/practice-core/error-analysis";
 import {
   assembleCourseOverviewRows,
   type CourseOverviewRow,
@@ -993,112 +994,97 @@ export async function getSubmissionDetailHandler(
   const evidenceByPhaseNumber = new Map<number, SubmissionEvidence[]>();
 
   if (completionRows.length > 0) {
-    const activityIds = completionRows.map((c) => c.activityId);
-    const phaseByActivityId = new Map<string, number>();
-    for (const c of completionRows) {
-      phaseByActivityId.set(c.activityId, c.phaseNumber);
-    }
-
-    const [spreadsheetRows, practiceRows, activityRows] = await Promise.all([
-      ctx.db
-        .query("student_spreadsheet_responses")
-        .withIndex("by_student", (q) => q.eq("studentId", args.studentId))
-        .filter((q) => q.or(...activityIds.map((id) => q.eq(q.field("activityId"), id))))
-        .collect(),
-
-      ctx.db
-        .query("activity_submissions")
-        .withIndex("by_user", (q) => q.eq("userId", args.studentId))
-        .filter((q) => q.or(...activityIds.map((id) => q.eq(q.field("activityId"), id))))
-        .collect(),
-
-      Promise.all(
-        activityIds.map(async (activityId) => [activityId, await ctx.db.get(activityId)] as const),
-      ),
-    ]);
-
-    const activityById = new Map<
-      string,
-      {
-        displayName: string;
-        componentKey: string;
-      }
-    >();
-    for (const [activityId, activity] of activityRows) {
-      if (!activity) continue;
-      activityById.set(String(activityId), {
-        displayName: activity.displayName,
-        componentKey: activity.componentKey,
-      });
-    }
+    const activityIds = completionRows.map((completion) => completion.activityId);
+    const phaseByActivityId = new Map(
+      completionRows.map((completion) => [completion.activityId, completion.phaseNumber]),
+    );
+    const spreadsheetRows = await ctx.db
+      .query("student_spreadsheet_responses")
+      .withIndex("by_student", (q) => q.eq("studentId", args.studentId))
+      .filter((q) => q.or(...activityIds.map((id) => q.eq(q.field("activityId"), id))))
+      .collect();
 
     for (const row of spreadsheetRows) {
       const phaseNum = phaseByActivityId.get(row.activityId);
       const spreadsheetRow = row as SpreadsheetSubmission;
-      if (phaseNum !== undefined && spreadsheetRow.spreadsheetData) {
-        spreadsheetByPhaseNumber.set(phaseNum, spreadsheetRow.spreadsheetData);
+      if (phaseNum === undefined || !spreadsheetRow.spreadsheetData) continue;
 
-        const activity = activityById.get(row.activityId);
-        const evidence: SubmissionEvidence = {
-          kind: "spreadsheet",
-          activityId: row.activityId,
-          activityTitle: activity?.displayName ?? "Spreadsheet activity",
-          componentKey: activity?.componentKey ?? "spreadsheet",
-          submittedAt: new Date(row.updatedAt).toISOString(),
-          spreadsheetData: spreadsheetRow.spreadsheetData,
-        };
-
-        const existingEvidence = evidenceByPhaseNumber.get(phaseNum) ?? [];
-        existingEvidence.push(evidence);
-        evidenceByPhaseNumber.set(phaseNum, existingEvidence);
-      }
-    }
-
-    const latestPracticeByActivity = new Map<string, (typeof practiceRows)[number]>();
-    for (const row of practiceRows) {
-      if (row.submissionData.status === "draft") continue;
-      const current = latestPracticeByActivity.get(row.activityId);
-      if (!current) {
-        latestPracticeByActivity.set(row.activityId, row);
-        continue;
-      }
-
-      if (
-        row.submittedAt > current.submittedAt ||
-        (row.submittedAt === current.submittedAt && row.updatedAt >= current.updatedAt)
-      ) {
-        latestPracticeByActivity.set(row.activityId, row);
-      }
-    }
-
-    for (const [activityId, row] of latestPracticeByActivity.entries()) {
-      const phaseNum = phaseByActivityId.get(activityId);
-      if (phaseNum === undefined) {
-        continue;
-      }
-
-      const activity = activityById.get(activityId);
-      const submissionData = row.submissionData as
-        | PracticeSubmissionEvidence
-        | Record<string, unknown>;
+      spreadsheetByPhaseNumber.set(phaseNum, spreadsheetRow.spreadsheetData);
+      const activity = await ctx.db.get(row.activityId);
       const evidence: SubmissionEvidence = {
-        kind: "practice",
-        activityId,
-        activityTitle: activity?.displayName ?? "Practice submission",
-        componentKey: activity?.componentKey ?? "practice",
-        submittedAt: new Date(row.submittedAt).toISOString(),
-        attemptNumber:
-          typeof submissionData.attemptNumber === "number" ? submissionData.attemptNumber : 1,
-        score: row.score ?? null,
-        maxScore: row.maxScore ?? null,
-        feedback: row.feedback ?? null,
-        submissionData,
+        kind: "spreadsheet",
+        activityId: row.activityId,
+        activityTitle: activity?.displayName ?? "Spreadsheet activity",
+        componentKey: activity?.componentKey ?? "spreadsheet",
+        submittedAt: new Date(row.updatedAt).toISOString(),
+        spreadsheetData: spreadsheetRow.spreadsheetData,
       };
-
       const existingEvidence = evidenceByPhaseNumber.get(phaseNum) ?? [];
       existingEvidence.push(evidence);
       evidenceByPhaseNumber.set(phaseNum, existingEvidence);
     }
+  }
+
+  const sectionsByPhase = await Promise.all(
+    rawPhases.map(async (phase) => ({
+      phaseNumber: phase.phaseNumber,
+      sections: await ctx.db
+        .query("phase_sections")
+        .withIndex("by_phase_version", (q) => q.eq("phaseVersionId", phase._id))
+        .collect(),
+    })),
+  );
+  const practicePhaseByActivityId = new Map<Id<"activities">, number>();
+  sectionsByPhase.sort((a, b) => a.phaseNumber - b.phaseNumber);
+  for (const { phaseNumber, sections } of sectionsByPhase) {
+    for (const section of sections) {
+      if (section.sectionType !== "activity" || !("activityId" in section.content)) continue;
+      const activityId = ctx.db.normalizeId("activities", section.content.activityId);
+      if (activityId && !practicePhaseByActivityId.has(activityId)) {
+        practicePhaseByActivityId.set(activityId, phaseNumber);
+      }
+    }
+  }
+
+  const practiceRows = await Promise.all(
+    [...practicePhaseByActivityId].map(async ([activityId, phaseNumber]) => {
+      const row = await ctx.db
+        .query("activity_submissions")
+        .withIndex("by_user_and_activity", (q) =>
+          q.eq("userId", args.studentId).eq("activityId", activityId),
+        )
+        .order("desc")
+        .filter((q) => q.neq(q.field("submissionData.status"), "draft"))
+        .first();
+      if (!row) return null;
+      const activity = await ctx.db.get(activityId);
+      return { activityId, phaseNumber, row, activity };
+    }),
+  );
+
+  for (const entry of practiceRows) {
+    if (!entry) continue;
+    const { activityId, phaseNumber, row, activity } = entry;
+    const submissionData = row.submissionData as
+      | PracticeSubmissionEvidence
+      | Record<string, unknown>;
+    const evidence: SubmissionEvidence = {
+      kind: "practice",
+      activityId,
+      activityTitle: activity?.displayName ?? "Practice submission",
+      componentKey: activity?.componentKey ?? "practice",
+      submittedAt: new Date(row.submittedAt).toISOString(),
+      attemptNumber:
+        typeof submissionData.attemptNumber === "number" ? submissionData.attemptNumber : 1,
+      score: row.score ?? null,
+      maxScore: row.maxScore ?? null,
+      feedback: row.feedback ?? null,
+      submissionData,
+    };
+
+    const existingEvidence = evidenceByPhaseNumber.get(phaseNumber) ?? [];
+    existingEvidence.push(evidence);
+    evidenceByPhaseNumber.set(phaseNumber, existingEvidence);
   }
 
   const progressByPhaseId = new Map<string, (typeof progressRows)[number]>();
@@ -1141,8 +1127,6 @@ export async function getSubmissionDetailHandler(
 
   let studentErrorSummary = null;
   if (practiceEnvelopes.length > 0) {
-    const { buildDeterministicSummary } = await import("@math-platform/practice-core");
-
     const studentIdMap = new Map<string, string>();
     for (const env of practiceEnvelopes) {
       studentIdMap.set(env.activityId as string, args.studentId);
@@ -1157,7 +1141,7 @@ export async function getSubmissionDetailHandler(
 
   return {
     studentName: args.studentName,
-    lessonTitle: lesson.title,
+    lessonTitle: lessonVersion.title ?? lesson.title,
     phases,
     studentErrorSummary,
   };

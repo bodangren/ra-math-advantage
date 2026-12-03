@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { SubmissionEvidence } from "@math-platform/practice-core/error-analysis";
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import { SubmissionReviewPanel } from "@/components/teacher/SubmissionReviewPanel";
@@ -52,8 +53,12 @@ interface StudentDetail {
 }
 
 interface PageProps {
-  searchParams: Promise<{ id?: string; lesson?: string }>;
+  searchParams: Promise<{ id?: string; lesson?: string; reviewLesson?: string }>;
 }
+
+type LessonReview = {
+  phases: { phaseId: string; title: string; evidence: SubmissionEvidence[] }[];
+};
 
 const STATUS_LABELS: Record<string, string> = {
   "on-track": "On Track",
@@ -74,16 +79,22 @@ const STATUS_COLORS: Record<string, string> = {
  * @param {StudentDetailLesson} lesson - The lesson data including progress metrics.
  * @param {number} index - The lesson's index position in the list.
  * @param {number} scrollTarget - The index of the lesson to highlight as the scroll target.
+ * @param {string} studentId - The authorized student record ID.
+ * @param {LessonReview | null | undefined} review - Submission detail for the selected lesson.
  * @returns {JSX.Element} The lesson card JSX element.
  */
 function LessonCard({
   lesson,
   index,
   scrollTarget,
+  studentId,
+  review,
 }: {
   lesson: StudentDetailLesson;
   index: number;
   scrollTarget: number;
+  studentId: string;
+  review?: LessonReview | null;
 }) {
   const isTarget = index === scrollTarget;
   const progressColor =
@@ -141,7 +152,45 @@ function LessonCard({
           </span>
         )}
       </div>
+      <Link
+        href={`/teacher/students?${new URLSearchParams({ id: studentId, reviewLesson: lesson.id })}#lesson-responses`}
+        aria-label={`Review responses for ${lesson.title}`}
+        aria-current={review !== undefined ? "true" : undefined}
+        className="inline-block text-sm font-medium text-primary underline"
+      >
+        Review responses
+      </Link>
+      {review !== undefined && <LessonResponses review={review} />}
     </div>
+  );
+}
+
+function LessonResponses({ review }: { review: LessonReview | null }) {
+  const phases = review?.phases.filter((phase) => phase.evidence.length > 0);
+  return (
+    <section
+      id="lesson-responses"
+      className="space-y-3 border-t pt-3"
+      aria-label="Lesson responses"
+    >
+      {phases?.length ? (
+        phases.map((phase) => (
+          <div key={phase.phaseId} className="space-y-2">
+            <h4 className="text-sm font-medium">{phase.title}</h4>
+            {phase.evidence.map((evidence) => (
+              <SubmissionReviewPanel
+                key={evidence.activityId}
+                evidence={evidence}
+                errorSummary={null}
+                isOpen
+              />
+            ))}
+          </div>
+        ))
+      ) : (
+        <p className="text-sm text-muted-foreground">No submitted responses for this lesson.</p>
+      )}
+    </section>
   );
 }
 
@@ -152,14 +201,17 @@ function LessonCard({
  *
  * @param {StudentDetail} detail - The student detail data from the server query.
  * @param {number} scrollTarget - The lesson index to scroll to on mount.
+ * @param {{ lessonId: string; detail: LessonReview | null }} review - The selected lesson and its submission detail.
  * @returns {JSX.Element} The student detail view JSX element.
  */
 function StudentDetailView({
   detail,
   scrollTarget,
+  review,
 }: {
   detail: StudentDetail;
   scrollTarget: number;
+  review?: { lessonId: string; detail: LessonReview | null };
 }) {
   if (detail.status !== "success" || !detail.student || !detail.snapshot || !detail.units) {
     return (
@@ -249,14 +301,14 @@ function StudentDetailView({
                   lesson={lesson}
                   index={index}
                   scrollTarget={scrollTarget}
+                  studentId={student.id}
+                  review={review?.lessonId === lesson.id ? review.detail : undefined}
                 />
               ))}
             </div>
           </div>
         ))}
       </div>
-
-      <SubmissionReviewPanel evidence={null} errorSummary={null} />
     </div>
   );
 }
@@ -265,12 +317,12 @@ function StudentDetailView({
  * Teacher students list page showing all enrolled students with
  * progress summaries and a detail panel for the selected student.
  *
- * @param {Promise<{ id?: string; lesson?: string }>} searchParams - URL search params with optional student ID and lesson.
+ * @param {PageProps["searchParams"]} searchParams - Optional student, scroll target, and lesson to review.
  * @returns {JSX.Element} The rendered students page JSX.
  */
 export default async function StudentsPage({ searchParams }: PageProps) {
   const claims = await requireTeacherSessionClaims("/auth/login");
-  const { id: selectedId, lesson: lessonParam } = await searchParams;
+  const { id: selectedId, lesson: lessonParam, reviewLesson } = await searchParams;
 
   const scrollTarget = lessonParam != null ? parseInt(lessonParam, 10) - 1 : -1;
 
@@ -298,6 +350,22 @@ export default async function StudentsPage({ searchParams }: PageProps) {
   }
 
   const showDetail = detail?.status === "success";
+  const reviewStudent = showDetail ? detail?.student : undefined;
+  const reviewTarget =
+    reviewStudent &&
+    detail?.units?.flatMap(({ lessons }) => lessons).find(({ id }) => id === reviewLesson);
+  const review =
+    reviewStudent && reviewTarget
+      ? {
+          lessonId: reviewTarget.id,
+          detail: await fetchInternalQuery(internal.teacher.getSubmissionDetail, {
+            userId: claims.sub,
+            studentId: reviewStudent.id,
+            lessonId: reviewTarget.id,
+            studentName: reviewStudent.displayName ?? reviewStudent.username,
+          }),
+        }
+      : undefined;
 
   return (
     <div className="max-w-5xl mx-auto space-y-8 py-8">
@@ -314,7 +382,7 @@ export default async function StudentsPage({ searchParams }: PageProps) {
 
       {showDetail ? (
         <>
-          <StudentDetailView detail={detail!} scrollTarget={scrollTarget} />
+          <StudentDetailView detail={detail!} scrollTarget={scrollTarget} review={review} />
           <Im3GraphExposureForm
             candidates={exposureCandidates.filter(
               (candidate) => candidate.studentId === selectedId,

@@ -20,6 +20,7 @@ vi.mock("@/lib/convex/server", () => ({
     teacher: {
       getTeacherDashboardData: "teacher.getTeacherDashboardData",
       getTeacherStudentDetail: "teacher.getTeacherStudentDetail",
+      getSubmissionDetail: "teacher.getSubmissionDetail",
     },
     learningEvidence: {
       getIm3GraphTeacherExposureCandidates: "learningEvidence.getIm3GraphTeacherExposureCandidates",
@@ -120,6 +121,81 @@ const mockStudentDetail = {
 describe("StudentsPage", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+  });
+
+  it("shows saved written responses only for the selected lesson", async () => {
+    const { fetchInternalQuery } = await import("@/lib/convex/server");
+    const query = vi.mocked(fetchInternalQuery);
+    query
+      .mockResolvedValueOnce(mockDashboardData)
+      .mockResolvedValueOnce(mockStudentDetail)
+      .mockResolvedValueOnce([])
+      .mockResolvedValueOnce({
+        phases: [
+          {
+            phaseId: "published-phase",
+            title: "Independent Example 3",
+            evidence: [
+              {
+                kind: "practice",
+                activityId: "practice-activity",
+                componentKey: "lesson-1-1-practice",
+                activityTitle: "Independent Example 3",
+                submittedAt: "2026-04-13T10:00:00.000Z",
+                score: 1,
+                maxScore: 1,
+                submissionData: {
+                  answers: {
+                    classification: "Leading",
+                    "independent-10-rewrite": "What is your opinion on bringing lunch from home?",
+                  },
+                  parts: [{ partId: "classification", rawAnswer: "Leading", isCorrect: true }],
+                },
+              },
+            ],
+          },
+        ],
+      });
+
+    const { default: Page } = await import("@/app/teacher/students/page");
+    render(
+      await Page({
+        searchParams: Promise.resolve({ id: "student-1", reviewLesson: "lesson-2" }),
+      }),
+    );
+
+    expect(query).toHaveBeenCalledTimes(4);
+    expect(query).toHaveBeenLastCalledWith("teacher.getSubmissionDetail", {
+      userId: "teacher-1",
+      studentId: "student-1",
+      lessonId: "lesson-2",
+      studentName: "John Doe",
+    });
+    expect(screen.getByText("What is your opinion on bringing lunch from home?")).toBeVisible();
+    expect(
+      screen.getByRole("link", { name: "Review responses for Graphing Quadratics" }),
+    ).toHaveAttribute(
+      "href",
+      "/teacher/students?id=student-1&reviewLesson=lesson-1#lesson-responses",
+    );
+  });
+
+  it("does not query submissions for a lesson outside the selected student's detail", async () => {
+    const { fetchInternalQuery } = await import("@/lib/convex/server");
+    const query = vi.mocked(fetchInternalQuery);
+    query
+      .mockResolvedValueOnce(mockDashboardData)
+      .mockResolvedValueOnce(mockStudentDetail)
+      .mockResolvedValueOnce([]);
+
+    const { default: Page } = await import("@/app/teacher/students/page");
+    render(
+      await Page({
+        searchParams: Promise.resolve({ id: "student-1", reviewLesson: "another-lesson" }),
+      }),
+    );
+
+    expect(query).toHaveBeenCalledTimes(3);
   });
 
   describe("Student list view", () => {
