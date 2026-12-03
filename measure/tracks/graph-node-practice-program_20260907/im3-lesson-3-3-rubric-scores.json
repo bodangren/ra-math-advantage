@@ -1,0 +1,72 @@
+{
+  "lesson-3-3-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Distributes six terms, shows both cancellations, and states why the resulting identity holds.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses the printed Check. Requires all four products and the reasons for the three proof steps. Correct and incorrect grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 6 requires both groups of distributed terms, both canceled monomials, and the simplified sum of cubes. Correct and incorrect grades restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-3-3-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Checks positive lengths and proves that both sides of the Pythagorean equation simplify to the same quartic. Applies the converse.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 9 requires four tile areas, the total area, and the expanded square that proves the claim. Correct and incorrect grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 10 requires the distributed terms, cancellation, both positive lengths, and the conclusion about the area. Correct and incorrect grades restored after reload.",
+      "critical": []
+    }
+  }
+}

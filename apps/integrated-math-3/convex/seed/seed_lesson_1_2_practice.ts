@@ -12,6 +12,7 @@ import { lesson24Examples } from "../../curriculum/lesson-2-4-revised";
 import { lesson25Examples } from "../../curriculum/lesson-2-5-revised";
 import { lesson31Examples } from "../../curriculum/lesson-3-1-revised";
 import { lesson32Examples, quadraticFormLearn } from "../../curriculum/lesson-3-2-revised";
+import { lesson33Examples } from "../../curriculum/lesson-3-3-revised";
 import type { Lesson11Example } from "../../lib/activities/lesson-1-1-practice";
 import {
   LESSON11_COMPONENT,
@@ -292,6 +293,20 @@ export async function seedLesson32PracticeV2(
     description: "Students factor and use quadratic form to solve polynomial equations.",
     examples: lesson32Examples,
     revisedLearn: quadraticFormLearn,
+  });
+}
+
+export async function seedLesson33PracticeV2(
+  ctx: MutationCtx,
+  lessonId: Id<"lessons">,
+  now = Date.now(),
+): Promise<Id<"lesson_versions">> {
+  return seedLessonPracticeV2(ctx, lessonId, now, {
+    moduleNumber: 3,
+    lessonNumber: 3,
+    title: "Proving Polynomial Identities",
+    description: "Students use algebra and geometry to prove polynomial identities.",
+    examples: lesson33Examples,
   });
 }
 

@@ -21,8 +21,9 @@ const exampleCounts = {
   "2-5": 3,
   "3-1": 2,
   "3-2": 7,
+  "3-3": 2,
 };
-assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=3-2.");
+assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=3-3.");
 const lessonNumber = Number(lesson.split("-")[1]);
 const lesson18Examples =
   lesson === "1-8" ? (await import("../curriculum/lesson-1-8-revised.ts")).lesson18Examples : [];
@@ -597,7 +598,7 @@ try {
                 "The division layout is missing.",
               );
             }
-            if (["2-4", "2-5", "3-2"].includes(lesson)) {
+            if (["2-4", "2-5", "3-2", "3-3"].includes(lesson)) {
               const overflows = await content
                 .locator(".katex-display")
                 .evaluateAll(
@@ -606,6 +607,8 @@ try {
                 );
               assert.equal(overflows, 0, "A displayed equation extends past the visible width.");
             }
+            if (lesson === "3-3" && number === 2)
+              await content.getByRole("table").first().waitFor();
             if (lesson === "3-1") {
               const graph = content.getByRole("img", { name: "Completed coordinate plane graph" });
               await graph.locator(".function-curve").first().waitFor();
@@ -691,6 +694,8 @@ try {
             } else if (lesson === "1-8") {
               await checkSystemsPractice(content, props, mode, number);
             } else if (polynomialExamples.length) {
+              if (lesson === "3-3" && number === 2 && mode === "guided")
+                await content.getByRole("table").first().waitFor();
               await checkPolynomialPractice(content, mode, number);
             } else if (lessonNumber >= 3) {
               assert.ok(await content.locator(".katex").count(), "Practice math does not render.");

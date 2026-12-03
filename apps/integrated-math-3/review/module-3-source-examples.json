@@ -113,14 +113,22 @@
         "printedPages": "131",
         "objective": "Prove an identity by expanding one side and canceling like terms.",
         "graphExampleId": "math.us-hs.example.im3.3.3.010",
-        "moduleObjective": "IM3-M03-O04"
+        "moduleObjective": "IM3-M03-O04",
+        "worksheetExercises": "6 (Independent)",
+        "skillId": "math.us-hs.skill.prove-polynomial-identities-and-use-them-to-describe-numeric",
+        "commonCore": "Common Core A-APR.C.4, prove polynomial identities and use them to describe numerical relationships",
+        "graphNote": "The graph binding is staged. Live mastery credit is unverified. Word exercise 4 states a false identity. For x = y = 1, its sides are 9 and 5."
       },
       {
         "number": 2,
         "printedPages": "132",
         "objective": "Use an identity and the converse of the Pythagorean theorem to justify a right triangle.",
         "graphExampleId": "math.us-hs.example.im3.3.3.011",
-        "moduleObjective": "IM3-M03-O04"
+        "moduleObjective": "IM3-M03-O04",
+        "worksheetExercises": "9 (Guided), 10 (Independent)",
+        "skillId": "math.us-hs.skill.prove-polynomial-identities-and-use-them-to-describe-numeric",
+        "commonCore": "Common Core A-APR.C.4, prove polynomial identities and use them to describe numerical relationships",
+        "graphNote": "The graph binding is staged. Live mastery credit is unverified."
       }
     ]
   },
