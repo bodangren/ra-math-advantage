@@ -36,6 +36,7 @@ import { lesson72Examples } from "../../curriculum/lesson-7-2-revised";
 import { lesson73Examples, lesson73ReciprocalLearn } from "../../curriculum/lesson-7-3-revised";
 import { lesson74Examples, lesson74AsymptoteLearn } from "../../curriculum/lesson-7-4-revised";
 import { lesson75Examples } from "../../curriculum/lesson-7-5-revised";
+import { lesson83Examples } from "../../curriculum/lesson-8-3-revised";
 import { lesson82Examples } from "../../curriculum/lesson-8-2-revised";
 import { lesson81Examples } from "../../curriculum/lesson-8-1-revised";
 import { lesson76Examples } from "../../curriculum/lesson-7-6-revised";
@@ -745,6 +746,20 @@ export async function seedLesson82PracticeV2(
     description:
       "Students compare theoretical and experimental probabilities and evaluate claims with simulations.",
     examples: lesson82Examples,
+  });
+}
+
+export async function seedLesson83PracticeV2(
+  ctx: MutationCtx,
+  lessonId: Id<"lessons">,
+  now = Date.now(),
+): Promise<Id<"lesson_versions">> {
+  return seedLessonPracticeV2(ctx, lessonId, now, {
+    moduleNumber: 8,
+    lessonNumber: 3,
+    title: "Analyzing Population Data",
+    description: "Students calculate and compare population means and standard deviations.",
+    examples: lesson83Examples,
   });
 }
 

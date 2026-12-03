@@ -28,6 +28,7 @@ import {
   type LessonActivitySubmitResult,
   type LessonPracticeReceipt,
 } from "@/lib/activities/submission";
+import { PopulationStatisticsTool } from "./PopulationStatisticsTool";
 import { PracticeSimulation } from "./PracticeSimulation";
 import {
   PROBABILITY_SIMULATION_SEED,
@@ -146,6 +147,7 @@ export function Lesson11PracticeActivity({
   regression,
   familyRegression,
   probabilitySimulation,
+  populationStatistics,
   onSubmit,
   onComplete,
   onSubmissionRestored,
@@ -173,6 +175,7 @@ export function Lesson11PracticeActivity({
   const [failed, setFailed] = useState(false);
   const [draftZeroResult, setZeroResult] = useState<number | null>();
   const [draftSimulationSeed, setSimulationSeed] = useState<number>();
+  const [calculatedLists, setCalculatedLists] = useState<Record<string, boolean>>({});
   const pending = useRef<PracticeSubmissionEnvelope | null>(null);
   const teaching = mode === "teaching";
   const [receipt, setReceipt] = useState<LessonPracticeReceipt>();
@@ -571,9 +574,14 @@ export function Lesson11PracticeActivity({
     (!regression || (polynomialDegrees.every((degree) => fits[degree]) && showEstimate)) &&
     (!familyRegression || Boolean(modelFit && modelMark)) &&
     (!probabilitySimulation || Boolean(simulationResult)) &&
+    (!populationStatistics || populationStatistics.every(({ id }) => calculatedLists[id])) &&
     (!zeroTool || typeof zeroResult === "number") &&
     (!verification || showVerification);
-  const visibleFields = verification && !showVerification ? fields.slice(0, 1) : fields;
+  const calculatorIds = new Set(populationStatistics?.map(({ id }) => id));
+  const visibleFields =
+    verification && !showVerification
+      ? fields.slice(0, 1)
+      : fields.filter(({ id }) => !calculatorIds.has(id));
   const update = (field: string, value: string) => {
     if (probabilitySimulation?.requiredFields.includes(field)) setSimulationSeed(undefined);
     if (zeroTool && ["height", "left-bound", "right-bound"].includes(field)) {
@@ -1293,6 +1301,19 @@ export function Lesson11PracticeActivity({
       {verification && chart}
       <fieldset className="space-y-4" disabled={!canEdit}>
         <legend className="font-semibold">Your responses</legend>
+        {populationStatistics && (
+          <PopulationStatisticsTool
+            lists={populationStatistics}
+            answers={answers}
+            canEdit={canEdit}
+            restored={Boolean(receipt)}
+            grades={correctParts}
+            onChange={update}
+            onCalculate={(id, ready) =>
+              setCalculatedLists((current) => ({ ...current, [id]: ready }))
+            }
+          />
+        )}
         {verification && showVerification && <LessonMarkdownRenderer content={verification} />}
         {primaryInputs}
         {verification && !showVerification && (

@@ -48,6 +48,7 @@ const exampleCounts = {
   "7-6": 7,
   "8-1": 7,
   "8-2": 3,
+  "8-3": 3,
 };
 assert.ok(Object.hasOwn(exampleCounts, lesson), "Choose a lesson listed in exampleCounts.");
 const lessonNumber = Number(lesson.split("-")[1]);
@@ -426,6 +427,19 @@ async function checkPolynomialPractice(content, mode, number) {
       await content.getByRole("status", { name: /^Number of / }).waitFor();
     }
     assert.ok(await submit.isEnabled(), "The simulation did not enable submission.");
+  }
+  if (practice.populationStatistics) {
+    assert.ok(await submit.isDisabled(), "Practice accepts a missing calculator run.");
+    for (const { label } of practice.populationStatistics) {
+      await content.getByRole("button", { name: `Run 1-Var Stats for ${label}` }).click();
+    }
+    assert.equal(
+      await content
+        .getByRole("status")
+        .filter({ hasText: "Population standard deviation" })
+        .count(),
+      practice.populationStatistics.length,
+    );
   }
   if (practice.graph?.rationalHoles) {
     const graph = content.getByRole("img", { name: "Completed coordinate plane graph" });
@@ -876,6 +890,7 @@ try {
                 "7-5",
                 "7-6",
                 "8-1",
+                "8-3",
                 "8-2",
               ].includes(lesson)
             ) {
@@ -886,6 +901,16 @@ try {
                     blocks.filter((block) => block.scrollWidth > block.clientWidth + 2).length,
                 );
               assert.equal(overflows, 0, "A displayed equation extends past the visible width.");
+            }
+            if (lesson === "8-3") {
+              const sourceTable = content.getByRole("table").first();
+              await sourceTable.waitFor();
+              const clipped = await sourceTable.evaluate((table) => {
+                const bounds = table.getBoundingClientRect();
+                const viewport = table.closest("article")?.getBoundingClientRect();
+                return viewport && bounds.right > viewport.right + 2;
+              });
+              assert.ok(!clipped, "The source table is wider than its activity.");
             }
             if (lesson === "8-2" && [1, 3].includes(number))
               await content.getByRole("table").first().waitFor();

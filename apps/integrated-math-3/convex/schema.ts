@@ -365,6 +365,7 @@ const lesson11PracticePropsValidator = v.object({
     }),
   ),
   zeroTool: v.optional(v.boolean()),
+  populationStatistics: v.optional(v.array(v.object({ id: v.string(), label: v.string() }))),
   probabilitySimulation: v.optional(
     v.union(
       v.object({

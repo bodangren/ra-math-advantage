@@ -1,3 +1,4 @@
+import { matchesPopulationList, type PopulationStatisticsList } from "./population-statistics";
 import { matchesFactoredProduct } from "./factored-product-answer";
 import { matchesRationalFunction } from "./rational-function";
 import { matchesExpandedPolynomial } from "./expanded-polynomial-answer";
@@ -39,7 +40,7 @@ type Lesson11Field = {
   answer: ExpectedAnswer;
   options?: string[];
   reviewText?: true;
-  answerFormat?: "numberSet" | "factoredProduct" | "variableSet";
+  answerFormat?: "numberSet" | "factoredProduct" | "variableSet" | "numberList";
 };
 type PracticeTable = { rows: { input: string; fieldId: string }[] };
 type Lesson11Graph = {
@@ -122,6 +123,7 @@ export type Lesson11Practice = {
   zeroTool?: boolean;
   regression?: { points: Point[]; forecastX: number };
   familyRegression?: FamilyRegression & { expectedFamily: ModelFamily };
+  populationStatistics?: PopulationStatisticsList[];
   probabilitySimulation?: ProbabilitySimulationSetup & {
     resultBindings: {
       fieldId: string;
@@ -150,6 +152,7 @@ export type Lesson11PublicProps = {
   pointCount?: number;
   regression?: Lesson11Practice["regression"];
   familyRegression?: FamilyRegression;
+  populationStatistics?: PopulationStatisticsList[];
   probabilitySimulation?: ProbabilitySimulationSetup;
   verification?: string;
   table?: PracticeTable;
@@ -244,6 +247,9 @@ export function publicLesson11Practice(practice: Lesson11Practice): Lesson11Publ
     ...(zeroTool ? { zeroTool } : {}),
     ...(regression ? { regression } : {}),
     ...(familyRegression ? { familyRegression } : {}),
+    ...(practice.populationStatistics
+      ? { populationStatistics: practice.populationStatistics }
+      : {}),
     ...(simulation ? { probabilitySimulation: simulation } : {}),
   };
 }
@@ -623,6 +629,7 @@ export function gradeLesson11Practice(
       const actual = sortedVariableList(raw);
       return grade(id, actual !== undefined && actual === sortedVariableList(answer));
     }
+    if (answerFormat === "numberList") return grade(id, matchesPopulationList(raw, answer));
     if (answerFormat === "numberSet") {
       const actual = parseNumberSet(raw);
       const expected = parseNumberSet(answer);

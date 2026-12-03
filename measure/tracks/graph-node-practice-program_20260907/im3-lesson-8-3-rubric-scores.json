@@ -1,0 +1,107 @@
+{
+  "lesson-8-3-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Uses the eight race times to calculate the population mean, sum of squared deviations, variance, standard deviation, and the number of times within one standard deviation.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 1. Calculates and interprets the spread of the eight prices. The signed-in app restored correct and incorrect grades.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 2. Calculates and interprets the spread of the book counts. The signed-in check restored the new interpretation response and full grade. The previous version restored an incorrect grade. Focused tests exercise the final grade.",
+      "critical": []
+    }
+  },
+  "lesson-8-3-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows which calculator list to use and how to read population mean and population standard deviation.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 3. Enters the list and runs 1-Var Stats before recording the rounded results. The signed-in app restored correct and incorrect grades.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 4. Enters all 15 observations and records the rounded population results. The signed-in app restored correct and incorrect grades.",
+      "critical": []
+    }
+  },
+  "lesson-8-3-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Uses both full class lists. Compares which scores are higher and which scores have more spread.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 7. Enters both lists, calculates each pair of statistics, and compares both center and spread. The signed-in app restored correct and incorrect grades.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 8. Compares the populations of two Geometry classes after entering both score lists. The signed-in app restored correct and incorrect grades.",
+      "critical": []
+    }
+  }
+}

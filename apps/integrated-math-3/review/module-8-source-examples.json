@@ -127,7 +127,10 @@
         "objective": "Calculate Standard Deviation from a Table",
         "graphExampleId": "math.us-hs.example.im3.8.3.011",
         "commonCore": "CCSS HSS-ID.A.2 (component)",
-        "moduleObjective": "IM3-M08-O04"
+        "moduleObjective": "IM3-M08-O04",
+        "worksheetExercises": "1 and 2",
+        "skillId": "math.us-hs.skill.describe-distributions-by-finding-their-mean-and-standard-de",
+        "graphNote": "Use the population size as the divisor. The table supports a numeric calculation and an interpretation of spread."
       },
       {
         "number": 2,
@@ -135,7 +138,10 @@
         "objective": "Use Technology to Find Mean and Standard Deviation",
         "graphExampleId": "math.us-hs.example.im3.8.3.012",
         "commonCore": "CCSS HSS-ID.A.2 (component)",
-        "moduleObjective": "IM3-M08-O04"
+        "moduleObjective": "IM3-M08-O04",
+        "worksheetExercises": "3 and 4",
+        "skillId": "math.us-hs.skill.describe-distributions-by-finding-their-mean-and-standard-de",
+        "graphNote": "Enter and calculate from the entire recorded list. Use the population standard deviation on the calculator."
       },
       {
         "number": 3,
@@ -143,7 +149,10 @@
         "objective": "Compare Distributions Using Mean and Standard Deviation",
         "graphExampleId": "math.us-hs.example.im3.8.3.013",
         "commonCore": "CCSS HSS-ID.A.2 (direct), HSS-ID.A.3 (direct)",
-        "moduleObjective": "IM3-M08-O04"
+        "moduleObjective": "IM3-M08-O04",
+        "worksheetExercises": "7 and 8",
+        "skillId": "math.us-hs.skill.describe-distributions-by-finding-their-mean-and-standard-de",
+        "graphNote": "Use separate calculator lists, round to the requested precision, and compare both means and both population standard deviations."
       }
     ]
   },

@@ -163,6 +163,11 @@ export const lesson11PracticePropsSchema = z
       .strict()
       .optional(),
     zeroTool: z.boolean().optional(),
+    populationStatistics: z
+      .array(z.object({ id: z.string(), label: z.string() }).strict())
+      .min(1)
+      .max(2)
+      .optional(),
     probabilitySimulation: z
       .discriminatedUnion("kind", [
         z
