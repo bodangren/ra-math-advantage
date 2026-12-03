@@ -56,6 +56,7 @@ const exampleCounts = {
   "9-3": 5,
   "9-4": 6,
   "9-5": 5,
+  "9-6": 5,
 };
 assert.ok(Object.hasOwn(exampleCounts, lesson), "Choose a lesson listed in exampleCounts.");
 const lessonNumber = Number(lesson.split("-")[1]);
@@ -1175,12 +1176,32 @@ try {
               for (const { x, y } of source.points)
                 await graph.locator(`[aria-label^="Point at ${x}, ${y}"]`).waitFor();
             }
+            if (lesson === "9-6" && number === 3) {
+              const graph = content.getByRole("img", { name: "Completed coordinate plane graph" });
+              const asymptotes = graph.locator(".function-curve[stroke-dasharray]");
+              await asymptotes.nth(1).waitFor({ state: "attached" });
+              assert.equal(await asymptotes.count(), 2);
+              for (const asymptote of await asymptotes.all()) {
+                const path = await asymptote.getAttribute("d");
+                assert.ok(path);
+                const positions = [...path.matchAll(/[ML] (-?\d+(?:\.\d+)?),/g)];
+                assert.ok(positions.length > 1, "The asymptote is not visible.");
+                assert.ok(positions.every((match) => match[1] === positions[0][1]));
+              }
+            }
           } else {
             const props = example.modes[mode][0].props;
             assert.ok(
               props?.fields?.length || props?.table,
               "The activity has no public response fields or table grouping.",
             );
+            if (lesson === "9-6" && number === 5) {
+              const source = content.getByRole("img", {
+                name: mode === "guided" ? /^Worksheet 21 cosine graph/ : /^Worksheet 22 sine graph/,
+              });
+              await source.waitFor();
+              assert.ok(await source.evaluate((image) => image.complete && image.naturalWidth > 0));
+            }
             if (lesson === "1-1") {
               assert.notEqual(
                 example.modes.guided[0].props.prompt,

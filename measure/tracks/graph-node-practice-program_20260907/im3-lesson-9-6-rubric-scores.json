@@ -1,0 +1,177 @@
+{
+  "lesson-9-6-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows the signed horizontal shift and marks five cosine landmarks. States the amplitude, period, domain, and range.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #4. Finds the shifted starting point and completes a cosine cycle with a student-entered midline. Correct and incorrect grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #6. Calculates a left shift and plots the translated cosine curve. Correct and incorrect grades restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-9-6-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows the horizontal shift and vertical change for a sine curve. Plots the resulting landmarks.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #7. Calculates the cosine parameters and constructs a smooth cycle from five points. Correct and incorrect grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #8. Calculates the signed shift and amplitude and plots five new sine landmarks. Correct and incorrect grades restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-9-6-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Explains why tangent has undefined amplitude, gives the zero phase shift, and shows the translated branch and both vertical asymptotes.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #14. Reports the amplitude and both shifts. Enters the asymptotes and three landmarks. Correct and incorrect grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #17. Finds the midline, shift, range, and other features and constructs the shifted sine curve. Correct and incorrect grades restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-9-6-example-4": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Derives the jump-rope model and shows the landmarks that match its initial minimum.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #19. Builds the clock-hand model and graph. Saves the interpretation of the minimum for teacher review. Correct and incorrect grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #20. Chooses a model, plots a cycle, and estimates the depth. The written justification and both grades restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-9-6-example-5": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Reads the extreme values and period from the curve and uses them to derive the equation.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #21. Reads the original cosine graph. The unlabeled ticks continue the one-unit scale. The midline is −3. Correct and incorrect grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #22. Reads the original sine graph and enters the parameters and an equivalent equation. Correct and incorrect grades restored after reload.",
+      "critical": []
+    }
+  }
+}

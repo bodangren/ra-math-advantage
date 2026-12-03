@@ -146,6 +146,7 @@ export type Lesson11Practice = {
   prompt: string;
   fields: Lesson11Field[];
   graph?: Lesson11Graph;
+  trigonometricModel?: { fieldId: string; domain: [number, number] };
   quadraticTable?: Quadratic;
   testPoint?: (Quadratic | { radical: string }) & {
     relation: "at-least" | "less-than" | "greater-than";
@@ -679,6 +680,10 @@ export function gradeLesson11Practice(
   for (const { domainFieldId, variable } of practice.graph?.exponentialFunctions ?? []) {
     if (domainFieldId) rayFields.set(domainFieldId, variable ?? "x");
   }
+  const graph = practice.graph;
+  const trigonometricModel =
+    practice.trigonometricModel ??
+    (graph?.trigModelFieldId ? { fieldId: graph.trigModelFieldId, domain: graph.domain } : undefined);
   const scoredFields = practice.fields.filter(({ reviewText }) => !reviewText);
   const parts = scoredFields.map(({ id, answer, answerFormat }) => {
     const raw = answers[id];
@@ -689,11 +694,10 @@ export function gradeLesson11Practice(
       const actual = sortedVariableList(raw);
       return grade(id, actual !== undefined && actual === sortedVariableList(answer));
     }
-    const graph = practice.graph;
-    if (graph && id === graph.trigModelFieldId) {
+    if (trigonometricModel?.fieldId === id) {
       return grade(
         id,
-        [answer].flat().some((key) => matchesTrigonometricModel(raw, key, graph.domain)),
+        [answer].flat().some((key) => matchesTrigonometricModel(raw, key, trigonometricModel.domain)),
       );
     }
     if (id === practice.graph?.sinusoidMidlineFieldId && typeof raw === "string") {

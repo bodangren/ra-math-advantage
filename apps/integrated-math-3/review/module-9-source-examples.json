@@ -397,7 +397,8 @@
         "commonCore": "CCSS HSF-BF.B.3 (direct)",
         "moduleObjective": "IM3-M09-O07",
         "worksheetExercises": "Example 5, problem 21 and Example 5, problem 22",
-        "graphNote": "Use the staged crosswalk ID. The local graph has lesson-family skills for horizontal and vertical translations; it has no individual example-to-skill bindings. No hard prerequisite edge targets this example."
+        "graphNote": "Worksheet #21 and #22 provide the actual graphs. The staged skill requires students to read the sinusoidal parameters and write an equation. No hard prerequisite edge targets this example.",
+        "skillId": "math.us-hs.skill.write-a-sinusoidal-function-from-its-graph"
       }
     ]
   },
