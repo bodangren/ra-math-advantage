@@ -1,0 +1,247 @@
+{
+  "lesson-6-4-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Converts both printed exponential equations to natural logarithmic form. Preserves the argument and exponent.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercises 1 and 5. Requires both converted equations. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercises 7 and 8 and requires the domain of the translated argument. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-6-4-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Converts both printed natural-log equations to exponential form. Preserves the approximation sign.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercises 10 and 13. Requires both exponent positions. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercises 15 and 16. Requires the approximate exponential equation and numerical estimate. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-6-4-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Uses power, quotient, and product properties and checks the single logarithm numerically.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercises 19 and 22. Requires the intermediate steps and each single logarithm. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercises 25 and 26. Requires the powered arguments, combined expression, and simplified logarithm. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-6-4-example-4": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Isolates the power of e, applies the natural logarithm, and gives the rounded solution.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 28. Requires isolation, applying the inverse, and rounding. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 30. Requires applying the inverse, isolating x, and rounding. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-6-4-example-5": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Isolates the natural log, exponentiates, and checks the original argument.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 34. Requires the domain, exact equation, approximate solution, and argument. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 37. Requires both candidates, the four original-argument signs, and the accepted solution. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-6-4-example-6": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Completes all three cooling actions. Shows which division reverses the inequality.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 40. Requires the balance, exact cutoffs, directions, and minimum principal rounded up to cents. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 41. Requires all model actions, exact cutoffs, and correct rounding. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-6-4-example-7": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Uses the full source table and a fitted ln curve. Distinguishes correlation from determination and shows both mathematical and contextual domains.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 42. Requires all eleven points, the fitted coefficients, original-scale R², extrapolation, and the festival estimate. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 43. Requires all ten points, the decreasing logarithmic fit, original-scale R², and the 30-year extrapolation. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  }
+}

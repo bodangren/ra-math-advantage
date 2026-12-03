@@ -306,9 +306,12 @@ export function Lesson11PracticeActivity({
       fitDegree)
     : fitDegree;
   const selectedFit = selectedDegree ? fits[selectedDegree] : undefined;
-  const modelFamily = familyRegression?.families.find(
-    (family) => family === answers["model-family"],
-  );
+  const modelFamily =
+    familyRegression?.families.length === 1
+      ? saved || ranModelFamilies.length > 0
+        ? familyRegression.families[0]
+        : undefined
+      : familyRegression?.families.find((family) => family === answers["model-family"]);
   const repeatPoint = familyRegression?.repeatPoint;
   const regressionRows =
     repeatPoint && points.some(({ x, y }) => x === repeatPoint.x && y === repeatPoint.y)
@@ -332,7 +335,10 @@ export function Lesson11PracticeActivity({
         ? (bisectGraphIntersection(modelFit.evaluate, () => value, bounds[0], bounds[1], bounds)
             ?.x ?? null)
         : null;
-    } else if (places !== undefined && modelFit.family !== "exponential") {
+    } else if (
+      places !== undefined &&
+      (modelFit.family === "linear" || modelFit.family === "quadratic")
+    ) {
       modelEstimate = modelFit.coefficients.reduceRight(
         (result, coefficient) => result * value + Number(coefficient.toFixed(places)),
         0,
@@ -836,7 +842,10 @@ export function Lesson11PracticeActivity({
             graph.functions?.some(({ shade }) => shade),
           )}
           axisLabels={graph.axisLabels}
-          showPointLabels={logarithmicFunctions.length === 0 || findIntersections}
+          showPointLabels={
+            (logarithmicFunctions.length === 0 || findIntersections) &&
+            (!familyRegression || plotCount <= 8)
+          }
           exactPointLabels={
             graph.exactPointLabels || graph.coordinateEntry || findIntersections || polygonMode
           }

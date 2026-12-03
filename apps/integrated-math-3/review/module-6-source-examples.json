@@ -243,7 +243,10 @@
         "objective": "Write Exponential Equations in Logarithmic Form",
         "graphExampleId": "math.us-hs.example.im3.6.4.018",
         "commonCore": "CCSS HSF-BF.B.5 (direct)",
-        "moduleObjective": "IM3-M06-O01"
+        "moduleObjective": "IM3-M06-O01",
+        "worksheetExercises": "1, 5, 7, and 8",
+        "skillId": "math.us-hs.skill.write-logarithmic-expressions-in-exponential-form-and-write",
+        "graphNote": "The exact natural-base conversion follows the definition of a logarithm."
       },
       {
         "number": 2,
@@ -251,7 +254,10 @@
         "objective": "Write Logarithmic Equations in Exponential Form",
         "graphExampleId": "math.us-hs.example.im3.6.4.019",
         "commonCore": "CCSS HSF-BF.B.5 (direct)",
-        "moduleObjective": "IM3-M06-O01"
+        "moduleObjective": "IM3-M06-O01",
+        "worksheetExercises": "10, 13, 15, and 16",
+        "skillId": "math.us-hs.skill.write-logarithmic-expressions-in-exponential-form-and-write",
+        "graphNote": "The original approximation sign is preserved."
       },
       {
         "number": 3,
@@ -259,7 +265,10 @@
         "objective": "Write as a Single Logarithm",
         "graphExampleId": "math.us-hs.example.im3.6.4.020",
         "commonCore": "CCSS HSF-BF.B.5 (component)",
-        "moduleObjective": "IM3-M06-O03"
+        "moduleObjective": "IM3-M06-O03",
+        "worksheetExercises": "19, 22, 25, and 26",
+        "skillId": "math.us-hs.skill.simplify-expressions-with-natural-logarithms",
+        "graphNote": "The prior power, quotient, and product properties support condensing logarithms."
       },
       {
         "number": 4,
@@ -267,15 +276,21 @@
         "objective": "Solve Equations with Natural Logarithms",
         "graphExampleId": "math.us-hs.example.im3.6.4.021",
         "commonCore": "CCSS HSF-BF.B.5 (direct), HSF-LE.A.4 (component)",
-        "moduleObjective": "IM3-M06-O06"
+        "moduleObjective": "IM3-M06-O06",
+        "worksheetExercises": "28 and 30",
+        "skillId": "math.us-hs.skill.solve-exponential-equations-by-using-natural-logarithms",
+        "graphNote": "Isolate the exponential before applying natural logarithms. The staged course skill has no hard prerequisite edge."
       },
       {
         "number": 5,
         "printedPages": "287",
-        "objective": "Solve Equations with [\\ln] Terms",
+        "objective": "Solve Natural Logarithmic Equations",
         "graphExampleId": "math.us-hs.example.im3.6.4.022",
         "commonCore": "CCSS HSF-BF.B.5 (direct), A-REI.A.1 (component)",
-        "moduleObjective": "IM3-M06-O04"
+        "moduleObjective": "IM3-M06-O04",
+        "worksheetExercises": "34 and 37",
+        "skillId": "math.us-hs.skill.solve-logarithmic-equations-using-properties-of-equality",
+        "graphNote": "Checking the original arguments supports this action. The exact course placement needs verification."
       },
       {
         "number": 6,
@@ -283,7 +298,10 @@
         "objective": "Apply an Exponential Cooling Model",
         "graphExampleId": "math.us-hs.example.im3.6.4.023",
         "commonCore": "CCSS HSF-LE.A.4 (direct), HSF-BF.B.5 (direct), HSF-IF.A.2 (direct)",
-        "moduleObjective": "IM3-M06-O06, IM3-M06-O07"
+        "moduleObjective": "IM3-M06-O06, IM3-M06-O07",
+        "worksheetExercises": "40 and 41",
+        "skillId": "math.us-hs.skill.solve-exponential-equations-by-using-natural-logarithms",
+        "graphNote": "The Worked uses cooling and the assigned practice uses continuous compound interest. The same model actions apply in both contexts."
       },
       {
         "number": 7,
@@ -291,7 +309,10 @@
         "objective": "Use Logarithmic Regression",
         "graphExampleId": "math.us-hs.example.im3.6.4.024",
         "commonCore": "CCSS HSS-ID.B.6a (direct)",
-        "moduleObjective": "IM3-M06-O08"
+        "moduleObjective": "IM3-M06-O08",
+        "worksheetExercises": "42 and 43",
+        "skillId": "math.us-hs.skill.construct-logarithmic-models-from-data",
+        "graphNote": "The exact logarithmic regression skill is placed in AP Precalculus. The IM3 placement still needs verification. The printed page labels correlation r as R². The revised lesson shows both."
       }
     ]
   },

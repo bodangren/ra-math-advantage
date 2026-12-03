@@ -625,7 +625,7 @@ export function gradeLesson11Practice(
     }
     return grade(id, pointChecks[id] ?? matches(raw, answer, functionFields.has(id)));
   });
-  if (practice.familyRegression) {
+  if (practice.familyRegression && practice.familyRegression.families.length > 1) {
     parts.push(
       grade("model-family", answers["model-family"] === practice.familyRegression.expectedFamily),
     );

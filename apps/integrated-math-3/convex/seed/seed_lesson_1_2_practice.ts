@@ -29,6 +29,7 @@ import { lesson55Examples } from "../../curriculum/lesson-5-5-revised";
 import { lesson61Examples } from "../../curriculum/lesson-6-1-revised";
 import { lesson62EqualityLearn, lesson62Examples } from "../../curriculum/lesson-6-2-revised";
 import { lesson63Examples } from "../../curriculum/lesson-6-3-revised";
+import { lesson64Examples, lesson64NaturalLogLearn } from "../../curriculum/lesson-6-4-revised";
 import type { Lesson11Example } from "../../lib/activities/lesson-1-1-practice";
 import {
   LESSON11_COMPONENT,
@@ -556,6 +557,25 @@ export async function seedLesson63PracticeV2(
     description:
       "Students evaluate common logarithms, change bases, and solve equations and inequalities.",
     examples: lesson63Examples,
+  });
+}
+
+export async function seedLesson64PracticeV2(
+  ctx: MutationCtx,
+  lessonId: Id<"lessons">,
+  now = Date.now(),
+): Promise<Id<"lesson_versions">> {
+  return seedLessonPracticeV2(ctx, lessonId, now, {
+    moduleNumber: 6,
+    lessonNumber: 4,
+    title: "Natural Logarithms",
+    description:
+      "Students use natural logarithms to simplify expressions, solve equations, and model data.",
+    examples: lesson64Examples,
+    revisedLearn: {
+      title: "Learn: Simplifying Expressions with Natural Logarithms",
+      markdown: lesson64NaturalLogLearn,
+    },
   });
 }
 

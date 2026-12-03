@@ -133,9 +133,9 @@ export const lesson11PracticePropsSchema = z
     familyRegression: z
       .object({
         families: z
-          .array(z.enum(["linear", "quadratic", "exponential"]))
-          .min(2)
-          .max(3),
+          .array(z.enum(["linear", "quadratic", "exponential", "logarithmic"]))
+          .min(1)
+          .max(4),
         evaluation: z.object({ axis: z.enum(["x", "y"]), value: z.number() }).strict(),
         coefficientPlaces: z.number().int().min(0).max(8).optional(),
         repeatPoint: pointSchema.optional(),

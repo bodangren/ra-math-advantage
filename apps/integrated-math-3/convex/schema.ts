@@ -343,7 +343,12 @@ const lesson11PracticePropsValidator = v.object({
   familyRegression: v.optional(
     v.object({
       families: v.array(
-        v.union(v.literal("linear"), v.literal("quadratic"), v.literal("exponential")),
+        v.union(
+          v.literal("linear"),
+          v.literal("quadratic"),
+          v.literal("exponential"),
+          v.literal("logarithmic"),
+        ),
       ),
       evaluation: v.object({ axis: v.union(v.literal("x"), v.literal("y")), value: v.number() }),
       coefficientPlaces: v.optional(v.number()),

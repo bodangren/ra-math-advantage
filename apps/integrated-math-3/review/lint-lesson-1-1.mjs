@@ -38,8 +38,9 @@ const exampleCounts = {
   "6-1": 8,
   "6-2": 6,
   "6-3": 6,
+  "6-4": 7,
 };
-assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=6-3.");
+assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=6-4.");
 const lessonNumber = Number(lesson.split("-")[1]);
 const lesson18Examples =
   lesson === "1-8" ? (await import("../curriculum/lesson-1-8-revised.ts")).lesson18Examples : [];
@@ -547,19 +548,33 @@ async function checkPolynomialPractice(content, mode, number) {
         await models.getByText(/R² on original y-values/).count(),
         practice.familyRegression.families.length,
       );
-      assert.equal(await models.getByText(/R² on log y-values/).count(), 1);
-      await models
-        .getByRole("button", {
-          name: new RegExp(`Select ${practice.familyRegression.expectedFamily} model`, "i"),
-        })
-        .click();
+      assert.equal(
+        await models.getByText(/R² on log y-values/).count(),
+        Number(practice.familyRegression.families.includes("exponential")),
+      );
+      if (practice.familyRegression.families.length > 1) {
+        await models
+          .getByRole("button", {
+            name: new RegExp(`Select ${practice.familyRegression.expectedFamily} model`, "i"),
+          })
+          .click();
+      }
       assert.ok(await submit.isDisabled(), "Practice accepts an unevaluated model.");
       await models
         .getByRole("button", { name: /Evaluate selected model|Estimate where selected model/ })
         .click();
       await models
         .getByRole("status")
-        .filter({ hasText: mode === "guided" ? "2057.02" : "2.21" })
+        .filter({
+          hasText:
+            lesson === "6-4"
+              ? mode === "guided"
+                ? "469.345"
+                : "624.384"
+              : mode === "guided"
+                ? "2057.02"
+                : "2.21",
+        })
         .waitFor();
     }
     const fitDegree = practice.graph.fitDegree ?? 2;
@@ -797,6 +812,7 @@ try {
                 "6-1",
                 "6-2",
                 "6-3",
+                "6-4",
               ].includes(lesson)
             ) {
               const overflows = await content
@@ -832,6 +848,12 @@ try {
               assert.equal(await curves.count(), [0, 0, 1, 1, 1, 3, 2, 1][number]);
               if ([2, 3, 5, 6].includes(number)) await content.getByRole("table").first().waitFor();
               if (number === 4) await graph.locator(".function-shade").waitFor();
+            }
+            if (lesson === "6-4" && number === 7) {
+              await content.getByRole("table").waitFor();
+              const graph = content.getByRole("img", { name: "Completed coordinate plane graph" });
+              assert.equal(await graph.locator(".function-curve").count(), 1);
+              assert.equal(await graph.locator(".point-marker").count(), 10);
             }
             if (lesson === "6-3" && [3, 6].includes(number)) {
               const graph = content.getByRole("img", { name: "Completed coordinate plane graph" });

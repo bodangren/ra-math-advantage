@@ -19,6 +19,7 @@ const familyLabels: Record<ModelFamily, string> = {
   linear: "Linear",
   quadratic: "Quadratic",
   exponential: "Exponential",
+  logarithmic: "Logarithmic",
 };
 
 function rounded(value: number, places?: number) {
@@ -30,6 +31,12 @@ function rounded(value: number, places?: number) {
 function displayEquation(fit: ModelFamilyRegression, places?: number) {
   if (fit.family === "exponential") {
     return `f(x)\\approx${rounded(fit.scale, places)}\\left(${rounded(fit.growth, places)}\\right)^x`;
+  }
+  if (fit.family === "logarithmic") {
+    const sign = fit.slope < 0 ? "-" : "+";
+    const intercept = rounded(fit.intercept, places);
+    const slope = rounded(Math.abs(fit.slope), places);
+    return `f(x)\\approx${intercept}${sign}${slope}\\ln(x)`;
   }
   const [constant = 0, linear = 0, quadratic = 0] = fit.coefficients;
   const terms = [
@@ -69,7 +76,11 @@ export function ModelFamilyRegressionControls({
   return (
     <fieldset className="w-full min-w-0 space-y-4">
       <legend className="font-medium">Regression models</legend>
-      <p>Run each model fit. Then select a fitted model to use.</p>
+      <p>
+        {candidates.length === 1
+          ? "Fit the logarithmic model. Then evaluate it at the requested value."
+          : "Run each model fit. Then select a fitted model to use."}
+      </p>
       <div className="grid w-full min-w-0 gap-3 sm:grid-cols-2">
         {candidates.map((family) => {
           const fit = fits[family];
@@ -108,7 +119,7 @@ export function ModelFamilyRegressionControls({
               >
                 Run {familyLabels[family].toLowerCase()} fit
               </button>
-              {fit && (
+              {fit && candidates.length > 1 && (
                 <button
                   type="button"
                   className="block min-h-11 underline"

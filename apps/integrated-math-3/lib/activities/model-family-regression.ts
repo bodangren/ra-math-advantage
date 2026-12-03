@@ -1,6 +1,7 @@
+import { fitLogarithmicRegression, type LogarithmicRegression } from "./logarithmic-regression";
 import { fitPolynomialRegression } from "./polynomial-regression";
 
-export type ModelFamily = "linear" | "quadratic" | "exponential";
+export type ModelFamily = "linear" | "quadratic" | "exponential" | "logarithmic";
 
 type RegressionBase = {
   family: ModelFamily;
@@ -30,7 +31,10 @@ export type ExponentialFamilyRegression = RegressionBase & {
   rSquaredLog: number | null;
 };
 
-export type ModelFamilyRegression = PolynomialFamilyRegression | ExponentialFamilyRegression;
+export type ModelFamilyRegression =
+  | PolynomialFamilyRegression
+  | ExponentialFamilyRegression
+  | (RegressionBase & LogarithmicRegression & { family: "logarithmic"; rSquaredLog: null });
 
 function graphNumber(value: number): string {
   return String(value).replace(/e([+-]?\d+)$/, "*10^($1)");
@@ -78,6 +82,11 @@ export function fitModelFamilyRegression(
       rSquaredLog: null,
       evaluate: fit.evaluate,
     };
+  }
+
+  if (family === "logarithmic") {
+    const fit = fitLogarithmicRegression(rows);
+    return fit ? { family, rSquaredLog: null, ...fit } : null;
   }
 
   if (family !== "exponential" || rows.length < 2) return null;
