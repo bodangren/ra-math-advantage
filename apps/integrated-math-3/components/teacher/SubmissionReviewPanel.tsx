@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { WrittenPracticeResponses } from "@/components/teacher/WrittenPracticeResponses";
 import type {
   SubmissionEvidence,
   DeterministicErrorSummary,
@@ -106,6 +107,7 @@ export function SubmissionReviewPanel({
                 )}
               </div>
             ))}
+            <WrittenPracticeResponses evidence={evidence} />
           </div>
         );
       }

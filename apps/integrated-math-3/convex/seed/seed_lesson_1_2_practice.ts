@@ -36,6 +36,7 @@ import { lesson72Examples } from "../../curriculum/lesson-7-2-revised";
 import { lesson73Examples, lesson73ReciprocalLearn } from "../../curriculum/lesson-7-3-revised";
 import { lesson74Examples, lesson74AsymptoteLearn } from "../../curriculum/lesson-7-4-revised";
 import { lesson75Examples } from "../../curriculum/lesson-7-5-revised";
+import { lesson81Examples } from "../../curriculum/lesson-8-1-revised";
 import { lesson76Examples } from "../../curriculum/lesson-7-6-revised";
 import type { Lesson11Example } from "../../lib/activities/lesson-1-1-practice";
 import {
@@ -695,6 +696,39 @@ export async function seedLesson76PracticeV2(
     description:
       "Students solve rational equations and inequalities and check original domains and contexts.",
     examples: lesson76Examples,
+  });
+}
+
+export async function seedLesson81PracticeV2(
+  ctx: MutationCtx,
+  lessonId: Id<"lessons">,
+  now = Date.now(),
+): Promise<Id<"lesson_versions">> {
+  return seedLessonPracticeV2(ctx, lessonId, now, {
+    moduleNumber: 8,
+    lessonNumber: 1,
+    title: "Random Sampling",
+    description:
+      "Students classify samples and studies, identify bias, write survey questions, and evaluate study conclusions.",
+    examples: lesson81Examples,
+    revisedLearn: {
+      title: "Learn: Randomness and Bias",
+      markdown: `## Randomness and Bias
+
+Statistics uses data to answer questions about a population.
+
+### Types of samples
+
+- **Simple random**. Every sample of the same size has the same chance of selection.
+- **Systematic**. Start at a randomly chosen position. Then select every member at a fixed interval.
+- **Self-selected**. Members volunteer.
+- **Convenience**. Select members who are easy to reach.
+- **Stratified**. Divide the population into groups. Take a random sample from each group.
+
+### Bias and precision
+
+A sample frame can leave out members of the target population. Volunteers or nonrespondents can also differ from other members in ways that affect the result. These differences can cause bias. A small sample gives a less precise estimate. Its size alone does not establish bias.`,
+    },
   });
 }
 

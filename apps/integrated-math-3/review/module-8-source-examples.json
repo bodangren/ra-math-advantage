@@ -1,0 +1,248 @@
+[
+  {
+    "lesson": 1,
+    "examples": [
+      {
+        "number": 1,
+        "printedPages": "371",
+        "objective": "Identify and Classify Samples",
+        "graphExampleId": "math.us-hs.example.im3.8.1.001",
+        "commonCore": "CCSS HSS-IC.A.1 (component), HSS-IC.B.3 (component)",
+        "moduleObjective": "IM3-M08-O01",
+        "worksheetExercises": "1 and 2",
+        "graphNote": "The sample and population remain separate. Use the source design and how each subject was selected.",
+        "skillId": "math.us-hs.skill.classify-sampling-methods-and-identify-bias-in-samples-and-s"
+      },
+      {
+        "number": 2,
+        "printedPages": "372",
+        "objective": "Identify Biased and Unbiased Samples",
+        "graphExampleId": "math.us-hs.example.im3.8.1.002",
+        "commonCore": "CCSS HSS-IC.A.1 (component), HSS-IC.B.3 (component)",
+        "moduleObjective": "IM3-M08-O01",
+        "worksheetExercises": "5 and 6",
+        "graphNote": "Small sample size reduces precision. The target and the sample frame determine whether rush-hour coverage creates bias.",
+        "skillId": "math.us-hs.skill.classify-sampling-methods-and-identify-bias-in-samples-and-s"
+      },
+      {
+        "number": 3,
+        "printedPages": "372",
+        "objective": "Identify Biased Survey Questions",
+        "graphExampleId": "math.us-hs.example.im3.8.1.003",
+        "commonCore": "CCSS HSS-IC.B.3 (component)",
+        "moduleObjective": "IM3-M08-O01",
+        "worksheetExercises": "7 and 10",
+        "graphNote": "Grade the diagnosis of each word choice or question structure. Save the neutral rewrites for teacher review.",
+        "skillId": "math.us-hs.skill.classify-sampling-methods-and-identify-bias-in-samples-and-s"
+      },
+      {
+        "number": 4,
+        "printedPages": "373",
+        "objective": "Classify Study Types",
+        "graphExampleId": "math.us-hs.example.im3.8.1.004",
+        "commonCore": "CCSS HSS-IC.B.3 (direct)",
+        "worksheetExercises": "11 and 12",
+        "graphNote": "The module overview has no separate objective for study types. S-IC.B.3 supports the distinction. Observation without contrasting assigned treatments is observational.",
+        "skillId": "math.us-hs.skill.distinguish-among-sample-surveys-experiments-and-observation"
+      },
+      {
+        "number": 5,
+        "printedPages": "373",
+        "objective": "Design a Survey",
+        "graphExampleId": "math.us-hs.example.im3.8.1.005",
+        "commonCore": "CCSS HSS-IC.B.3 (component), HSS-IC.A.1 (component)",
+        "moduleObjective": "IM3-M08-O01, IM3-M08-O07",
+        "worksheetExercises": "15 and 16",
+        "graphNote": "Learners write and save two neutral questions and response sets. The grade covers the objective, population, and measure. Teachers can review saved drafts. The activity shows a student checklist.",
+        "skillId": "math.us-hs.skill.plan-a-sample-survey-with-unbiased-questions"
+      },
+      {
+        "number": 6,
+        "printedPages": "374",
+        "objective": "Draw Conclusions from an Observational Study",
+        "graphExampleId": "math.us-hs.example.im3.8.1.006",
+        "commonCore": "CCSS HSS-IC.B.6 (direct), HSS-IC.B.3 (component)",
+        "moduleObjective": "IM3-M08-O07",
+        "worksheetExercises": "17 and 18",
+        "graphNote": "Word exercise 18 includes the verified five-row data table. Limit the conclusion to association in the observed data.",
+        "skillId": "math.us-hs.skill.evaluate-conclusions-from-a-study"
+      },
+      {
+        "number": 7,
+        "printedPages": "374",
+        "objective": "Identify Bias in an Experiment",
+        "graphExampleId": "math.us-hs.example.im3.8.1.007",
+        "commonCore": "CCSS HSS-IC.B.6 (direct), HSS-IC.B.3 (component), S-ID.C.9 (direct)",
+        "worksheetExercises": "19 and 20",
+        "graphNote": "The module overview has no separate objective for identifying confounding. Assign comparable participants to treatment conditions. Keep other conditions fixed.",
+        "skillId": "math.us-hs.skill.evaluate-conclusions-from-a-study"
+      }
+    ]
+  },
+  {
+    "lesson": 2,
+    "examples": [
+      {
+        "number": 1,
+        "printedPages": "379–380",
+        "objective": "Compare Theoretical and Experimental Probability",
+        "graphExampleId": "math.us-hs.example.im3.8.2.008",
+        "commonCore": "CCSS HSS-IC.A.2 (component)",
+        "moduleObjective": "IM3-M08-O03"
+      },
+      {
+        "number": 2,
+        "printedPages": "380–381",
+        "objective": "Design and Run a Simulation",
+        "graphExampleId": "math.us-hs.example.im3.8.2.009",
+        "commonCore": "CCSS HSS-IC.A.2 (component)",
+        "moduleObjective": "IM3-M08-O02"
+      },
+      {
+        "number": 3,
+        "printedPages": "382",
+        "objective": "Run and Evaluate a Simulation",
+        "graphExampleId": "math.us-hs.example.im3.8.2.010",
+        "commonCore": "CCSS HSS-IC.A.2 (direct)",
+        "moduleObjective": "IM3-M08-O02",
+        "legacyWorkedBlock": "The existing seed tests one fixed block of 20 losses. The printed example tests for a streak anywhere in 100 trials."
+      }
+    ]
+  },
+  {
+    "lesson": 3,
+    "examples": [
+      {
+        "number": 1,
+        "printedPages": "388",
+        "objective": "Calculate Standard Deviation from a Table",
+        "graphExampleId": "math.us-hs.example.im3.8.3.011",
+        "commonCore": "CCSS HSS-ID.A.2 (component)",
+        "moduleObjective": "IM3-M08-O04"
+      },
+      {
+        "number": 2,
+        "printedPages": "389",
+        "objective": "Use Technology to Find Mean and Standard Deviation",
+        "graphExampleId": "math.us-hs.example.im3.8.3.012",
+        "commonCore": "CCSS HSS-ID.A.2 (component)",
+        "moduleObjective": "IM3-M08-O04"
+      },
+      {
+        "number": 3,
+        "printedPages": "390",
+        "objective": "Compare Distributions Using Mean and Standard Deviation",
+        "graphExampleId": "math.us-hs.example.im3.8.3.013",
+        "commonCore": "CCSS HSS-ID.A.2 (direct), HSS-ID.A.3 (direct)",
+        "moduleObjective": "IM3-M08-O04"
+      }
+    ]
+  },
+  {
+    "lesson": 4,
+    "examples": [
+      {
+        "number": 1,
+        "printedPages": "394",
+        "objective": "Classify Random Variables",
+        "graphExampleId": "math.us-hs.example.im3.8.4.014",
+        "commonCore": "CCSS HSS-MD.A.1 (component)",
+        "moduleObjective": "IM3-M08-O05"
+      },
+      {
+        "number": 2,
+        "printedPages": "394–395",
+        "objective": "Construct a Probability Distribution",
+        "graphExampleId": "math.us-hs.example.im3.8.4.015",
+        "commonCore": "CCSS HSS-MD.A.1 (direct)",
+        "moduleObjective": "IM3-M08-O05"
+      },
+      {
+        "number": 3,
+        "printedPages": "395",
+        "objective": "Identify a Misleading Distribution",
+        "graphExampleId": "math.us-hs.example.im3.8.4.016",
+        "commonCore": "CCSS HSS-IC.B.6 (direct)",
+        "moduleObjective": "IM3-M08-O05"
+      },
+      {
+        "number": 4,
+        "printedPages": "397",
+        "objective": "Check Whether Data Fit a Normal Model",
+        "graphExampleId": "math.us-hs.example.im3.8.4.017",
+        "commonCore": "CCSS HSS-ID.A.4 (direct), HSS-ID.A.1 (direct)",
+        "moduleObjective": "IM3-M08-O06"
+      },
+      {
+        "number": 5,
+        "printedPages": "397–398",
+        "objective": "Use the Empirical Rule",
+        "graphExampleId": "math.us-hs.example.im3.8.4.018",
+        "commonCore": "CCSS HSS-ID.A.4 (direct)",
+        "moduleObjective": "IM3-M08-O06"
+      },
+      {
+        "number": 6,
+        "printedPages": "399",
+        "objective": "Calculate a z-Score",
+        "graphExampleId": "math.us-hs.example.im3.8.4.019",
+        "commonCore": "CCSS HSS-ID.A.4 (component)",
+        "moduleObjective": "IM3-M08-O06"
+      },
+      {
+        "number": 7,
+        "printedPages": "399",
+        "objective": "Find Normal Probability with a Table",
+        "graphExampleId": "math.us-hs.example.im3.8.4.020",
+        "commonCore": "CCSS HSS-ID.A.4 (direct)",
+        "moduleObjective": "IM3-M08-O06"
+      },
+      {
+        "number": 8,
+        "printedPages": "400",
+        "objective": "Find Normal Probability with a Calculator",
+        "graphExampleId": "math.us-hs.example.im3.8.4.021",
+        "commonCore": "CCSS HSS-ID.A.4 (direct)",
+        "moduleObjective": "IM3-M08-O06"
+      }
+    ]
+  },
+  {
+    "lesson": 5,
+    "examples": [
+      {
+        "number": 1,
+        "printedPages": "403–404",
+        "objective": "Find Maximum Error for Means",
+        "graphExampleId": "math.us-hs.example.im3.8.5.022",
+        "commonCore": "CCSS HSS-IC.B.4 (component)",
+        "moduleObjective": "IM3-M08-O07"
+      },
+      {
+        "number": 2,
+        "printedPages": "404–405",
+        "objective": "Construct Confidence Intervals for Means",
+        "graphExampleId": "math.us-hs.example.im3.8.5.023",
+        "commonCore": "CCSS HSS-IC.B.4 (component)",
+        "moduleObjective": "IM3-M08-O07"
+      },
+      {
+        "number": 3,
+        "printedPages": "405–406",
+        "objective": "Estimate a Population Proportion",
+        "graphExampleId": "math.us-hs.example.im3.8.5.020",
+        "commonCore": "CCSS HSS-IC.B.4 (component)",
+        "moduleObjective": "IM3-M08-O07"
+      },
+      {
+        "number": 4,
+        "printedPages": "407",
+        "objective": "Evaluate a Population Estimate",
+        "graphExampleId": "math.us-hs.example.im3.8.5.021",
+        "commonCore": "CCSS HSS-IC.B.6 (direct), HSS-IC.B.4 (component)",
+        "moduleObjective": "IM3-M08-O07",
+        "legacyWorkedBlock": "The printed advertised margin and the margin calculated from the stated sample are different. This phase needs the corrected calculation."
+      }
+    ]
+  }
+]

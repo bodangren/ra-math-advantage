@@ -12,6 +12,8 @@ export const lesson11PracticePropsSchema = z
             id: z.string(),
             label: z.string(),
             hint: z.string().optional(),
+            options: z.array(z.string().min(1)).min(2).max(8).optional(),
+            reviewText: z.literal(true).optional(),
           })
           .strict(),
       )

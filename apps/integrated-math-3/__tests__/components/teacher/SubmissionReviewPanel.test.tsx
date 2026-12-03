@@ -98,6 +98,29 @@ describe("SubmissionReviewPanel", () => {
     vi.clearAllMocks();
   });
 
+  it("shows saved survey drafts separately from scored answers", () => {
+    const question = "Would you attend prom?";
+    render(
+      <SubmissionReviewPanel
+        evidence={{
+          ...mockPracticeEvidence,
+          componentKey: "lesson-1-1-practice",
+          submissionData: {
+            answers: { "part-2": "5", "guided-15-item1-question": question },
+            parts: [mockSubmissionData.parts[1]],
+          },
+        }}
+        errorSummary={null}
+        isOpen
+      />,
+    );
+
+    const writing = screen.getByRole("region", { name: "Written responses" });
+    expect(writing).toHaveTextContent(question);
+    expect(writing).not.toHaveTextContent(/correct|incorrect/i);
+    expect(screen.getByText("5")).toBeInTheDocument();
+  });
+
   describe("Review button", () => {
     it("appears for completed activity phases", () => {
       const onOpenReview = vi.fn();

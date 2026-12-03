@@ -64,6 +64,40 @@ describe("lesson practice receipt", () => {
     expect(complete).toHaveBeenCalledOnce();
   });
 
+  it("collects a selected answer and a required written response", async () => {
+    const answer = "Would you use the exercise room?";
+    const submit = vi.fn().mockResolvedValue({
+      answers: { method: "Systematic", question: answer },
+      parts: [{ partId: "method", isCorrect: true }],
+      score: 1,
+      maxScore: 1,
+    });
+    render(
+      <Lesson11PracticeActivity
+        activityId="survey-design"
+        mode="guided"
+        fields={[
+          { id: "method", label: "Sampling method", options: ["Cluster", "Systematic"] },
+          { id: "question", label: "Write a question", reviewText: true },
+        ]}
+        onSubmit={submit}
+      />,
+    );
+
+    const button = screen.getByRole("button", { name: "Submit responses" });
+    fireEvent.change(screen.getByRole("combobox", { name: "Sampling method" }), {
+      target: { value: "Systematic" },
+    });
+    expect(button).toBeDisabled();
+    fireEvent.change(screen.getByLabelText("Write a question"), { target: { value: answer } });
+    fireEvent.click(button);
+
+    expect(await screen.findByText("Score 1 of 1")).toBeVisible();
+    expect(screen.getByLabelText("Write a question")).toHaveValue(answer);
+    expect(screen.getByText("Written response saved.")).toBeVisible();
+    expect(screen.queryByText("Incorrect")).not.toBeInTheDocument();
+  });
+
   it("loads and restores the learner's responses for the same activity", async () => {
     const fetchReceipt = vi
       .spyOn(globalThis, "fetch")

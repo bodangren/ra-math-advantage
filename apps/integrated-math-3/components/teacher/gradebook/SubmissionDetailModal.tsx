@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { WrittenPracticeResponses } from "@/components/teacher/WrittenPracticeResponses";
 import { Dialog } from "@/components/ui/dialog";
 import type {
   SubmissionEvidence,
@@ -346,6 +347,7 @@ function renderPracticeEvidence(evidence: SubmissionEvidence): React.ReactNode {
           )}
         </div>
       ))}
+      <WrittenPracticeResponses evidence={evidence} />
     </div>
   );
 }

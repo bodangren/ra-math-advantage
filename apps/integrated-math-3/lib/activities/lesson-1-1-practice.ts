@@ -33,6 +33,8 @@ type Lesson11Field = {
   label: string;
   hint?: string;
   answer: ExpectedAnswer;
+  options?: string[];
+  reviewText?: true;
   answerFormat?: "numberSet" | "factoredProduct" | "variableSet";
 };
 type PracticeTable = { rows: { input: string; fieldId: string }[] };
@@ -130,7 +132,7 @@ export type Lesson11Example = {
 
 export type Lesson11PublicProps = {
   prompt?: string;
-  fields?: Omit<Lesson11Field, "answer">[];
+  fields?: Omit<Lesson11Field, "answer" | "answerFormat">[];
   graph?: Omit<Lesson11Graph, "expectedPoints">;
   quadraticTable?: Quadratic;
   plot?: boolean;
@@ -206,7 +208,13 @@ export function publicLesson11Practice(practice: Lesson11Practice): Lesson11Publ
   };
   return {
     prompt,
-    fields: fields.map(({ id, label, hint }) => ({ id, label, ...(hint ? { hint } : {}) })),
+    fields: fields.map(({ id, label, hint, options, reviewText }) => ({
+      id,
+      label,
+      ...(hint ? { hint } : {}),
+      ...(options ? { options } : {}),
+      ...(reviewText ? { reviewText } : {}),
+    })),
     ...(publicGraph ? { graph: publicGraph } : {}),
     ...(quadraticTable ? { quadraticTable } : {}),
     ...(verification ? { verification } : {}),
@@ -586,7 +594,8 @@ export function gradeLesson11Practice(
   for (const { domainFieldId, variable } of practice.graph?.exponentialFunctions ?? []) {
     if (domainFieldId) rayFields.set(domainFieldId, variable ?? "x");
   }
-  const parts = practice.fields.map(({ id, answer, answerFormat }) => {
+  const scoredFields = practice.fields.filter(({ reviewText }) => !reviewText);
+  const parts = scoredFields.map(({ id, answer, answerFormat }) => {
     const raw = answers[id];
     if (answerFormat === "factoredProduct" && typeof answer === "string") {
       return grade(id, matchesFactoredProduct(raw, answer));

@@ -228,6 +228,8 @@ const lesson11PracticePropsValidator = v.object({
         id: v.string(),
         label: v.string(),
         hint: v.optional(v.string()),
+        options: v.optional(v.array(v.string())),
+        reviewText: v.optional(v.literal(true)),
       }),
     ),
   ),

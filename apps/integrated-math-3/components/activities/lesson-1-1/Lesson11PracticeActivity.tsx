@@ -1126,16 +1126,44 @@ export function Lesson11PracticeActivity({
         <label className="block font-medium" htmlFor={`${id}-${field.id}`}>
           {field.label}
         </label>
-        <input
-          id={`${id}-${field.id}`}
-          className={inputClass}
-          aria-describedby={correctParts.has(field.id) ? `${id}-grade-${field.id}` : undefined}
-          value={answers[field.id] ?? ""}
-          maxLength={240}
-          onChange={(event) => update(field.id, event.target.value)}
-          readOnly={Boolean(verification && showVerification && field.id === fields[0]?.id)}
-        />
-        {mark(field.id)}
+        {field.options ? (
+          <select
+            id={`${id}-${field.id}`}
+            className={inputClass}
+            aria-describedby={correctParts.has(field.id) ? `${id}-grade-${field.id}` : undefined}
+            value={answers[field.id] ?? ""}
+            onChange={(event) => update(field.id, event.target.value)}
+          >
+            <option value="" disabled>
+              Choose an answer
+            </option>
+            {field.options.map((choice) => (
+              <option key={choice} value={choice}>
+                {choice}
+              </option>
+            ))}
+          </select>
+        ) : field.reviewText ? (
+          <textarea
+            id={`${id}-${field.id}`}
+            className={inputClass}
+            rows={3}
+            value={answers[field.id] ?? ""}
+            maxLength={240}
+            onChange={(event) => update(field.id, event.target.value)}
+          />
+        ) : (
+          <input
+            id={`${id}-${field.id}`}
+            className={inputClass}
+            aria-describedby={correctParts.has(field.id) ? `${id}-grade-${field.id}` : undefined}
+            value={answers[field.id] ?? ""}
+            maxLength={240}
+            onChange={(event) => update(field.id, event.target.value)}
+            readOnly={Boolean(verification && showVerification && field.id === fields[0]?.id)}
+          />
+        )}
+        {field.reviewText && saved ? <span>Written response saved.</span> : mark(field.id)}
         {mode === "guided" && field.hint && (
           <details className="text-sm">
             <summary className="w-fit cursor-pointer">Hint for {field.label}</summary>

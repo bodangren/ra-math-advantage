@@ -46,8 +46,9 @@ const exampleCounts = {
   "7-4": 5,
   "7-5": 5,
   "7-6": 7,
+  "8-1": 7,
 };
-assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=7-6.");
+assert.ok(Object.hasOwn(exampleCounts, lesson), "Choose a lesson listed in exampleCounts.");
 const lessonNumber = Number(lesson.split("-")[1]);
 const lesson18Examples =
   lesson === "1-8" ? (await import("../curriculum/lesson-1-8-revised.ts")).lesson18Examples : [];
@@ -382,12 +383,14 @@ async function checkPolynomialPractice(content, mode, number) {
     const { y } = practice.graph.points[0];
     await graph.locator(`[aria-label="Point at 0, ${y}"]`).waitFor();
   }
-  for (const { label, answer } of practice.fields) {
-    const sample = Array.isArray(answer)
-      ? answer[0]
-      : typeof answer === "object"
-        ? (answer.value ?? answer.polynomial)
-        : answer;
+  for (const { label, answer, reviewText } of practice.fields) {
+    const sample = reviewText
+      ? "What is your preference? Choose yes, no, or not sure."
+      : Array.isArray(answer)
+        ? answer[0]
+        : typeof answer === "object"
+          ? (answer.value ?? answer.polynomial)
+          : answer;
     if (practice.graph?.plotInequality) {
       const choices = form.getByRole("group", { name: label, exact: true }).getByRole("radio");
       if (await choices.count()) {
@@ -400,7 +403,11 @@ async function checkPolynomialPractice(content, mode, number) {
     }
     const input = form.getByLabel(label, { exact: true });
     assert.equal(await input.inputValue(), "");
-    await input.fill(String(sample));
+    if ((await input.evaluate((element) => element.tagName)) === "SELECT") {
+      await input.selectOption(String(sample));
+    } else {
+      await input.fill(String(sample));
+    }
   }
   if (practice.graph?.rationalHoles) {
     const graph = content.getByRole("img", { name: "Completed coordinate plane graph" });
@@ -739,7 +746,8 @@ try {
                 "The Worked steps are out of order.",
               );
             }
-            assert.ok(await content.locator(".katex").count(), "Worked math does not render.");
+            if (lesson !== "8-1" || number === 6)
+              assert.ok(await content.locator(".katex").count(), "Worked math does not render.");
             if (lesson.startsWith("1-") && lessonNumber >= 3) {
               assert.ok(steps.length >= 3, "Worked must show each calculation in steps.");
               assert.ok(
@@ -849,6 +857,7 @@ try {
                 "7-4",
                 "7-5",
                 "7-6",
+                "8-1",
               ].includes(lesson)
             ) {
               const overflows = await content

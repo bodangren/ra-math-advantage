@@ -38,6 +38,7 @@ import { lesson72Examples } from "../../curriculum/lesson-7-2-revised";
 import { lesson73Examples } from "../../curriculum/lesson-7-3-revised";
 import { lesson74Examples } from "../../curriculum/lesson-7-4-revised";
 import { lesson75Examples } from "../../curriculum/lesson-7-5-revised";
+import { lesson81Examples } from "../../curriculum/lesson-8-1-revised";
 import { lesson76Examples } from "../../curriculum/lesson-7-6-revised";
 import {
   gradeLesson11Practice,
@@ -219,6 +220,7 @@ const AUTHORED_LESSON_EXAMPLES: Readonly<Record<string, readonly Lesson11Example
   "7.4": lesson74Examples,
   "7.5": lesson75Examples,
   "7.6": lesson76Examples,
+  "8.1": lesson81Examples,
 };
 const IM3_ONE_REAL_SOLUTION_PART_IDS = ["table_values", "placed_points", "solution"] as const;
 const IM3_TWO_REAL_SOLUTIONS_PART_IDS = ["table_values", "placed_points", "solutions"] as const;
@@ -624,7 +626,17 @@ export function gradeServerOwnedSubmission(
     ) {
       throw new Error("Invalid lesson practice submission");
     }
-    const parts = gradeLesson11Practice(example[mode], envelope.answers, mode === "independent");
+    const practice = example[mode];
+    const writtenAnswers = practice.fields
+      .filter(({ reviewText }) => reviewText)
+      .map(({ id }) => {
+        const text = envelope.answers[id];
+        if (typeof text !== "string" || !text.trim() || text.length > 240) {
+          throw new Error("Invalid written practice response");
+        }
+        return [id, text] as const;
+      });
+    const parts = gradeLesson11Practice(practice, envelope.answers, mode === "independent");
     return {
       submissionData: {
         contractVersion: envelope.contractVersion,
@@ -633,7 +645,10 @@ export function gradeServerOwnedSubmission(
         status: "graded",
         attemptNumber: envelope.attemptNumber,
         submittedAt: envelope.submittedAt,
-        answers: Object.fromEntries(parts.map(({ partId, rawAnswer }) => [partId, rawAnswer])),
+        answers: Object.fromEntries([
+          ...parts.map(({ partId, rawAnswer }) => [partId, rawAnswer] as const),
+          ...writtenAnswers,
+        ]),
         parts,
         ...(envelope.timing ? { timing: envelope.timing } : {}),
       },

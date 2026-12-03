@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { SubmissionDetailModal } from "@/components/teacher/gradebook/SubmissionDetailModal";
 import type {
   SubmissionEvidence,
@@ -147,6 +147,22 @@ vi.mock("@/components/lesson/ActivityRenderer", () => ({
 }));
 
 describe("SubmissionDetailModal", () => {
+  it("shows saved written practice without scoring it", () => {
+    const data = createMockSubmissionDetailData();
+    const evidence = data.phases[2].evidence[0];
+    evidence.componentKey = "lesson-1-1-practice";
+    evidence.submissionData = {
+      ...evidence.submissionData,
+      answers: { "independent-16-item1-question": "Which new dish would you prefer?" },
+    };
+    render(<SubmissionDetailModal data={data} open onOpenChange={() => undefined} />);
+
+    fireEvent.click(screen.getByText("Guided Practice"));
+    const writing = screen.getByRole("region", { name: "Written responses" });
+    expect(writing).toHaveTextContent("Which new dish would you prefer?");
+    expect(writing).not.toHaveTextContent(/correct|incorrect/i);
+  });
+
   beforeEach(() => {
     vi.clearAllMocks();
   });

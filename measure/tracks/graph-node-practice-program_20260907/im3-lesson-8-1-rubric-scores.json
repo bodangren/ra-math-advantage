@@ -1,0 +1,247 @@
+{
+  "lesson-8-1-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Identifies the population and sample, then uses the invitation and volunteer response to distinguish how the sample formed.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 1. Classify the sampling method and distinguish the population from the sample. Correct and incorrect grades restored in the signed-in student app.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 2. Use the fixed interval to classify systematic selection. Correct and incorrect grades restored in the signed-in student app.",
+      "critical": []
+    }
+  },
+  "lesson-8-1-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Distinguishes coverage and a possible stake in a result from the effect of sample size on precision.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 6. Identify which visitors the sample frame excludes. Correct and incorrect grades restored in the signed-in student app.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 5. Evaluate the camper sample within its sampling frame. Correct and incorrect grades restored in the signed-in student app.",
+      "critical": []
+    }
+  },
+  "lesson-8-1-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Identifies the leading descriptions and rewrites the two choices with balanced wording.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 7. Diagnose the double-barreled question and draft two neutral questions. Correct and incorrect grades restored in the signed-in student app. The student app restored the draft. Focused tests show it in both teacher views. Teacher sign-in verification is open.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 10. Identify the leading phrase and draft one neutral question with balanced choices. Correct and incorrect grades restored in the signed-in student app. The student app restored the draft. Focused tests show it in both teacher views. Teacher sign-in verification is open.",
+      "critical": []
+    }
+  },
+  "lesson-8-1-example-4": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Identifies the study purpose and distinguishes observation from treatment assignment.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 12. Classify the observed business-owner groups and identify the sample and target population. Correct and incorrect grades restored in the signed-in student app.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 11. Identify the survey, its purpose, its sample, and its target population. Correct and incorrect grades restored in the signed-in student app.",
+      "critical": []
+    }
+  },
+  "lesson-8-1-example-5": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Models an attendance question and a frequency question with balanced, non-overlapping responses.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 15. Identify objective, population, and measures. Write two survey questions and response sets. Correct and incorrect grades restored in the signed-in student app. The student app restored the draft. Focused tests show it in both teacher views. Teacher sign-in verification is open.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 16. Write two neutral surveys about new menu choices and give balanced response sets. Correct and incorrect grades restored in the signed-in student app. The student app restored the draft. Focused tests show it in both teacher views. Teacher sign-in verification is open.",
+      "critical": []
+    }
+  },
+  "lesson-8-1-example-6": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Compares the observed reaction rates and counts, and explains why the result does not establish a cause.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 17. Calculate the difference in the take rates and choose a conclusion limited to the observed groups. Correct and incorrect grades restored in the signed-in student app.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 18. Calculate both means from the five-row source table and choose a conclusion limited to the observations. Correct and incorrect grades restored in the signed-in student app.",
+      "critical": []
+    }
+  },
+  "lesson-8-1-example-7": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Identifies treatment and control, explains the confound, and shows how to use random assignment.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 19. Choose a control group and use the same morale measure in both groups. Correct and incorrect grades restored in the signed-in student app.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 20. Identify the location confound and choose a study design that separates uniform and location. Correct and incorrect grades restored in the signed-in student app.",
+      "critical": []
+    }
+  }
+}
