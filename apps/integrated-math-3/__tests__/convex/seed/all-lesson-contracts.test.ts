@@ -7,7 +7,36 @@ import { getPropsSchema } from "@/lib/activities/schemas";
 const seedRoot = resolve(import.meta.dirname, "../../../convex/seed");
 const files = readdirSync(seedRoot).filter((file) => /^seed_lesson_\d+_\d+\.ts$/.test(file));
 
+function hasUniquePhaseNumbersByLessonVersion(
+  phases: Array<{ data: Record<string, unknown> }>,
+): boolean {
+  const phaseNumbersByVersion = new Map<unknown, Set<unknown>>();
+  for (const phase of phases) {
+    const lessonVersionId = phase.data.lessonVersionId;
+    const phaseNumbers = phaseNumbersByVersion.get(lessonVersionId) ?? new Set();
+    if (phaseNumbers.has(phase.data.phaseNumber)) return false;
+    phaseNumbers.add(phase.data.phaseNumber);
+    phaseNumbersByVersion.set(lessonVersionId, phaseNumbers);
+  }
+  return true;
+}
+
 it("covers all 52 lesson seeds", () => expect(files).toHaveLength(52));
+
+it("allows repeated phase numbers across versions, but not within one version", () => {
+  expect(
+    hasUniquePhaseNumbersByLessonVersion([
+      { data: { lessonVersionId: "version-1", phaseNumber: 1 } },
+      { data: { lessonVersionId: "version-2", phaseNumber: 1 } },
+    ]),
+  ).toBe(true);
+  expect(
+    hasUniquePhaseNumbersByLessonVersion([
+      { data: { lessonVersionId: "version-1", phaseNumber: 1 } },
+      { data: { lessonVersionId: "version-1", phaseNumber: 1 } },
+    ]),
+  ).toBe(false);
+});
 
 it.each(files)("%s writes valid activities and linked phase sections", async (file) => {
   // The mock stores actual writes. Later seed queries read those writes.
@@ -84,7 +113,7 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
     });
   }
   const phases = rows.filter((row) => row.table === "phase_versions");
-  expect(new Set(phases.map((row) => row.data.phaseNumber)).size).toBe(phases.length);
+  expect(hasUniquePhaseNumbersByLessonVersion(phases), file).toBe(true);
   if (file === "seed_lesson_8_2.ts" || file === "seed_lesson_9_6.ts") {
     const worked = phases.find((phase) => phase.data.title === "Worked Example 3");
     const text = rows.find(
@@ -119,10 +148,12 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
   }
   for (const section of rows.filter((row) => row.table === "phase_sections")) {
     expect(phases.some((phase) => phase.id === section.data.phaseVersionId)).toBe(true);
-    if (section.data.sectionType === "activity")
+    if (section.data.sectionType === "activity") {
+      expect(Object.keys(section.data.content).sort()).toEqual(["activityId", "componentKey"]);
       expect(activities.some((activity) => activity.id === section.data.content.activityId)).toBe(
         true,
       );
+    }
   }
   const [, module, lesson] = file.match(/^seed_lesson_(\d+)_(\d+)\.ts$/)!;
   const heading = readFileSync(

@@ -131,6 +131,7 @@ const stepByStepSolverPropsValidator = v.object({
     v.literal("completing_the_square"),
     v.literal("square_root_property"),
     v.literal("graphing"),
+    v.literal("expression"),
     v.literal("polynomial"),
     v.literal("rate_of_change"),
   ),

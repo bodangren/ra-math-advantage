@@ -1,0 +1,54 @@
+import { z } from "zod";
+
+const pointSchema = z.object({ x: z.number(), y: z.number() }).strict();
+
+export const lesson11PracticePropsSchema = z
+  .object({
+    prompt: z.string().optional(),
+    fields: z
+      .array(
+        z
+          .object({
+            id: z.string(),
+            label: z.string(),
+            hint: z.string().optional(),
+          })
+          .strict(),
+      )
+      .optional(),
+    graph: z
+      .object({
+        domain: z.tuple([z.number(), z.number()]),
+        range: z.tuple([z.number(), z.number()]),
+        functions: z
+          .array(
+            z
+              .object({ expression: z.string(), color: z.string().optional() })
+              .strict(),
+          )
+          .optional(),
+        points: z
+          .array(pointSchema.extend({ label: z.boolean().optional() }).strict())
+          .optional(),
+        instruction: z.string().optional(),
+      })
+      .strict()
+      .optional(),
+    quadraticTable: z
+      .object({ a: z.number(), b: z.number(), c: z.number() })
+      .strict()
+      .optional(),
+    plot: z.boolean().optional(),
+    pointCount: z.number().optional(),
+    verification: z.string().optional(),
+    table: z
+      .object({
+        rows: z.array(z.object({ input: z.string(), fieldId: z.string() }).strict()),
+      })
+      .strict()
+      .optional(),
+    zeroTool: z.boolean().optional(),
+  })
+  .strict();
+
+export type Lesson11PracticeProps = z.infer<typeof lesson11PracticePropsSchema>;

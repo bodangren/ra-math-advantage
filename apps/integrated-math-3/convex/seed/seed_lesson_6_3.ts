@@ -477,7 +477,7 @@ export const seedLesson6_3 = internalMutation({
             sequenceOrder: section.sequenceOrder,
             sectionType: section.sectionType,
             content: {
-              ...activityContent,
+              componentKey: activityContent.componentKey,
               activityId: insertedActivityId,
             },
             createdAt: now,

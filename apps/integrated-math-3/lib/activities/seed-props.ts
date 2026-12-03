@@ -27,8 +27,9 @@ export function normalizeSeedProps(
       props.equation = props.equations.join("; ");
       delete props.equations;
     }
-    const type =
+    let type =
       typeof props.problemType === "string" ? props.problemType.replaceAll("-", "_") : "expression";
+    if (type === "completing_square" || type === "vertex_form") type = "completing_the_square";
     props.problemType = stepByStepSolverSchema.shape.problemType.safeParse(type).success
       ? type
       : "expression";

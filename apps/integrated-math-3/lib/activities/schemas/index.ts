@@ -2,6 +2,7 @@ import {
   quadraticFormulaActivitySchema,
   SCHEMA_REGISTRY as sharedSchemas,
 } from "@math-platform/math-content/schemas";
+import { lesson11PracticePropsSchema } from "./lesson-1-1-practice.schema";
 
 /** Only these activity components are registered in the IM3 renderer. */
 export const SCHEMA_REGISTRY = {
@@ -12,6 +13,7 @@ export const SCHEMA_REGISTRY = {
   "rate-of-change-calculator": sharedSchemas["rate-of-change-calculator"],
   "discriminant-analyzer": sharedSchemas["discriminant-analyzer"],
   "quadratic-formula": quadraticFormulaActivitySchema,
+  "lesson-1-1-practice": lesson11PracticePropsSchema,
 };
 
 export function getPropsSchema(key: string) {
@@ -21,6 +23,7 @@ export function getPropsSchema(key: string) {
 }
 
 export {
+  lesson11PracticePropsSchema,
   graphingExplorerSchema,
   stepByStepSolverSchema,
   comprehensionQuizSchema,
