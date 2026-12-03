@@ -256,6 +256,9 @@ const lesson11PracticePropsValidator = v.object({
       range: v.array(v.number()),
       axisLabels: v.optional(v.array(v.string())),
       rayFromOrigin: v.optional(v.boolean()),
+      sinusoidMidlineFieldId: v.optional(v.string()),
+      radianTicks: v.optional(v.number()),
+      trigModelFieldId: v.optional(v.string()),
       exactPointLabels: v.optional(v.boolean()),
       functions: v.optional(
         v.array(

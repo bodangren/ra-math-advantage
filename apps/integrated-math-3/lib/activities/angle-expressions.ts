@@ -51,3 +51,19 @@ export function readExactTrigonometricValue(input: unknown): number | undefined 
   const value = evaluateFunction(expression, 0);
   return Number.isFinite(value) ? value : undefined;
 }
+
+export function formatRadianTick(value: number, divisionsPerPi: number): string {
+  let numerator = Math.round((value / Math.PI) * divisionsPerPi);
+  if (!numerator) return "0";
+  let denominator = divisionsPerPi;
+  for (let factor = divisionsPerPi; factor > 1; factor--) {
+    if (numerator % factor === 0 && denominator % factor === 0) {
+      numerator /= factor;
+      denominator /= factor;
+      break;
+    }
+  }
+  const sign = numerator < 0 ? "−" : "";
+  const coefficient = Math.abs(numerator) === 1 ? "" : String(Math.abs(numerator));
+  return `${sign}${coefficient}π${denominator === 1 ? "" : `/${denominator}`}`;
+}

@@ -1,3 +1,4 @@
+import { matchesTrigonometricModel } from "./trigonometric-plot";
 import {
   coterminalInDirection,
   readExactTrigonometricValue,
@@ -69,6 +70,9 @@ type Lesson11Graph = {
   range: [number, number];
   axisLabels?: [string, string];
   rayFromOrigin?: boolean;
+  sinusoidMidlineFieldId?: string;
+  radianTicks?: number;
+  trigModelFieldId?: string;
   exactPointLabels?: boolean;
   functions?: {
     expression: string;
@@ -239,6 +243,11 @@ export function publicLesson11Practice(practice: Lesson11Practice): Lesson11Publ
     range: graph.range,
     ...(graph.axisLabels ? { axisLabels: graph.axisLabels } : {}),
     ...(graph.rayFromOrigin ? { rayFromOrigin: true } : {}),
+    ...(graph.radianTicks ? { radianTicks: graph.radianTicks } : {}),
+    ...(graph.sinusoidMidlineFieldId
+      ? { sinusoidMidlineFieldId: graph.sinusoidMidlineFieldId }
+      : {}),
+    ...(graph.trigModelFieldId ? { trigModelFieldId: graph.trigModelFieldId } : {}),
     ...(graph.exactPointLabels ? { exactPointLabels: true } : {}),
     ...(graph.functions ? { functions: graph.functions } : {}),
     ...(graph.points && !graph.polygonSizes ? { points: graph.points } : {}),
@@ -671,6 +680,17 @@ export function gradeLesson11Practice(
     if (answerFormat === "variableSet") {
       const actual = sortedVariableList(raw);
       return grade(id, actual !== undefined && actual === sortedVariableList(answer));
+    }
+    const graph = practice.graph;
+    if (graph && id === graph.trigModelFieldId) {
+      return grade(
+        id,
+        [answer].flat().some((key) => matchesTrigonometricModel(raw, key, graph.domain)),
+      );
+    }
+    if (id === practice.graph?.sinusoidMidlineFieldId && typeof raw === "string") {
+      const value = raw.replace(/^\s*y\s*=\s*/i, "");
+      return grade(id, matches(value, answer, false));
     }
     if (answerFormat === "trigExact" && typeof raw === "string") {
       if (matches(raw, answer, false)) return grade(id, true);

@@ -53,6 +53,7 @@ const exampleCounts = {
   "8-5": 4,
   "9-1": 6,
   "9-2": 7,
+  "9-3": 5,
 };
 assert.ok(Object.hasOwn(exampleCounts, lesson), "Choose a lesson listed in exampleCounts.");
 const lessonNumber = Number(lesson.split("-")[1]);
@@ -576,6 +577,7 @@ async function checkPolynomialPractice(content, mode, number) {
     const referenceCurves =
       rationalBranches +
       rationalLines +
+      Number(Boolean(practice.graph.sinusoidMidlineFieldId)) +
       logarithms +
       asymptotes +
       (practice.graph.functions?.length ?? 0) +
@@ -680,6 +682,7 @@ async function checkPolynomialPractice(content, mode, number) {
       Boolean(practice.regression) ||
       (!practice.graph.freePlot &&
         !practice.graph.discretePoints &&
+        !practice.graph.sinusoidMidlineFieldId &&
         !practice.graph.polygonSizes &&
         (!enteredFunctions || Boolean(practice.graph.fitDegree)) &&
         points.length >= fitDegree + 1);
@@ -700,7 +703,13 @@ async function checkPolynomialPractice(content, mode, number) {
         "The solid x-axis hides the dashed horizontal asymptote.",
       );
     }
-    const count = referenceCurves + Number(fits || Boolean(practice.familyRegression));
+    const count =
+      referenceCurves +
+      Number(
+        fits ||
+          Boolean(practice.familyRegression) ||
+          Boolean(practice.graph.sinusoidMidlineFieldId),
+      );
     assert.equal(
       await curves.count(),
       count,
@@ -731,6 +740,15 @@ async function checkPolynomialPractice(content, mode, number) {
       assert.equal(await paths.count(), 2);
       for (const path of await paths.all()) assert.match(await path.getAttribute("d"), /Z$/);
     }
+  }
+  if (practice.graph?.sinusoidMidlineFieldId) {
+    const graph = content.getByRole("img", { name: "Coordinate plane for graphing" });
+    await graph.locator(".function-curve:not([stroke-dasharray])").first().waitFor();
+    assert.equal(
+      await graph.locator(".function-curve").count(),
+      2,
+      "Expected a midline and one complete sinusoidal curve.",
+    );
   }
   await submit.click();
   await content.getByText("Preview response received.", { exact: true }).waitFor();
@@ -926,6 +944,7 @@ try {
                 "8-5",
                 "9-1",
                 "9-2",
+                "9-3",
                 "8-2",
               ].includes(lesson)
             ) {

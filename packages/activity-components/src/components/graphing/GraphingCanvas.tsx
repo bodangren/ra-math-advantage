@@ -50,6 +50,8 @@ export function GraphingCanvas({
   unitGrid = false,
   axisLabels,
   exactPointLabels = false,
+  xTickStep,
+  formatXTick,
   showPointLabels = true,
   width = 600,
   height = 600,
@@ -253,6 +255,18 @@ export function GraphingCanvas({
     );
   };
 
+  function xTickSpacing(minimum: number, maximum: number, subdivisions: number) {
+    if (
+      xTickStep &&
+      Number.isFinite(xTickStep) &&
+      xTickStep > 0 &&
+      (maximum - minimum) / xTickStep <= 40
+    ) {
+      return { first: Math.ceil(minimum / xTickStep - 1e-9) * xTickStep, step: xTickStep };
+    }
+    return axisSpacing(minimum, maximum, subdivisions, unitGrid);
+  }
+
   const renderGrid = () => {
     const { width: w, height: h } = canvasSize;
     const [xMin, xMax] = domain;
@@ -260,10 +274,10 @@ export function GraphingCanvas({
 
     const gridLines: React.ReactNode[] = [];
 
-    const xTicks = axisSpacing(xMin, xMax, unitGrid ? 30 : 20, unitGrid);
+    const xTicks = xTickSpacing(xMin, xMax, unitGrid ? 30 : 20);
     const yTicks = axisSpacing(yMin, yMax, unitGrid ? 30 : 20, unitGrid);
 
-    for (let x = xTicks.first; x <= xMax; x += xTicks.step) {
+    for (let x = xTicks.first; x <= xMax + (xTickStep ? xTicks.step * 1e-9 : 0); x += xTicks.step) {
       const { canvasX } = transformDataToCanvas(x, 0, domain, range, w, h);
       gridLines.push(
         <line
@@ -359,18 +373,18 @@ export function GraphingCanvas({
 
     const labels: React.ReactNode[] = [];
 
-    const xTicks = axisSpacing(xMin, xMax, xMax - xMin < 1 ? 6 : 10, unitGrid);
+    const xTicks = xTickSpacing(xMin, xMax, xMax - xMin < 1 ? 6 : 10);
     const yTicks = axisSpacing(yMin, yMax, yMax - yMin < 1 ? 6 : 10, unitGrid);
     const tickLabel = (value: number, step: number) =>
       String(Number(value.toFixed(Math.max(1, Math.min(6, Math.ceil(-Math.log10(step)))))));
     const xAxis = Math.max(yMin, Math.min(0, yMax));
     const yAxis = Math.max(xMin, Math.min(0, xMax));
 
-    for (let x = xTicks.first; x <= xMax; x += xTicks.step) {
+    for (let x = xTicks.first; x <= xMax + (xTickStep ? xTicks.step * 1e-9 : 0); x += xTicks.step) {
       if (Math.abs(x) < Math.min(0.01, xTicks.step / 2)) continue;
 
       const { canvasX, canvasY } = transformDataToCanvas(x, xAxis, domain, range, w, h);
-      const label = tickLabel(x, xTicks.step);
+      const label = formatXTick?.(x) ?? tickLabel(x, xTicks.step);
       const padding = label.length * 4 + 3;
       labels.push(
         <text

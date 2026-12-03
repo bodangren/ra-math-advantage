@@ -33,6 +33,8 @@ import {
   areaBetweenNormalBounds,
   normalRegionFromInputs,
 } from "@/lib/activities/statistical-display";
+import { formatRadianTick, readPiMultiple } from "@/lib/activities/angle-expressions";
+import { reconstructSinusoid } from "@/lib/activities/trigonometric-plot";
 import { StandardPositionAngle } from "./StandardPositionAngle";
 import { PopulationStatisticsTool } from "./PopulationStatisticsTool";
 import { PracticeSimulation } from "./PracticeSimulation";
@@ -355,6 +357,7 @@ export function Lesson11PracticeActivity({
     polygonMode ||
     freePlot ||
     graph?.discretePoints ||
+    graph?.sinusoidMidlineFieldId ||
     regression ||
     findIntersections ||
     restrictedFunctions.length ||
@@ -426,8 +429,34 @@ export function Lesson11PracticeActivity({
         ? { x: modelEvaluation.value, y: modelEstimate }
         : { x: modelEstimate, y: modelEvaluation.value }
       : null;
-  const graphX = lesson11NumericInput(coordinate.x);
-  const graphY = lesson11NumericInput(coordinate.y);
+  function plotCoordinate(value: string) {
+    const numeric = lesson11NumericInput(value);
+    if (Number.isFinite(numeric) || !graph?.sinusoidMidlineFieldId) return numeric;
+    const factor = readPiMultiple(value);
+    return factor === undefined ? NaN : factor * Math.PI;
+  }
+  const graphX = plotCoordinate(coordinate.x);
+  const graphY = plotCoordinate(coordinate.y);
+  const midline = graph?.sinusoidMidlineFieldId
+    ? lesson11NumericInput(answers[graph.sinusoidMidlineFieldId]?.replace(/^\s*y\s*=\s*/i, ""))
+    : NaN;
+  const sinusoidPoints = graph?.sinusoidMidlineFieldId ? [...points].sort((a, b) => a.x - b.x) : [];
+  const sinusoid = graph?.sinusoidMidlineFieldId
+    ? reconstructSinusoid(sinusoidPoints, midline, 2)
+    : undefined;
+  const sinusoidalPlots: FunctionPlot[] = [];
+  if (Number.isFinite(midline)) {
+    sinusoidalPlots.push({ expression: String(midline), dashed: true, color: "#64748b" });
+  }
+  if (sinusoid) {
+    const [start, end] = sinusoid.points;
+    const phase = `(2*pi/(${sinusoid.period}))*(x-(${start.x}))`;
+    sinusoidalPlots.push({
+      expression: `(${midline})+(${sinusoid.cosineCoefficient})*cos(${phase})+(${sinusoid.sineCoefficient})*sin(${phase})`,
+      samplingBounds: [start.x, end.x],
+      color: "#12665a",
+    });
+  }
   const target = graph?.horizontalTargetField
     ? lesson11NumericInput(answers[graph.horizontalTargetField]?.replace(/^\s*y\s*=\s*/i, ""))
     : NaN;
@@ -881,6 +910,11 @@ export function Lesson11PracticeActivity({
         </p>
       )}
       {plot && mark("plot")}
+      {graph.sinusoidMidlineFieldId && points.length === 5 && !sinusoid && (
+        <p role="status" className="text-sm">
+          Check the midline and quarter-period spacing of your points.
+        </p>
+      )}
       {polygonSizes && (
         <ul aria-label="Polygon key" className="flex flex-wrap gap-4 text-sm">
           <li>
@@ -903,6 +937,7 @@ export function Lesson11PracticeActivity({
               color: curve.color ?? curveColors[index % curveColors.length],
             })),
             ...typedFunctions,
+            ...sinusoidalPlots,
             ...restrictedPlots.map(({ curve }) => curve),
             ...radicalCurves,
             ...exponentialPlots.map(({ curve }) => curve),
@@ -974,6 +1009,10 @@ export function Lesson11PracticeActivity({
             graph.functions?.some(({ shade }) => shade),
           )}
           axisLabels={graph.axisLabels}
+          xTickStep={graph.radianTicks ? Math.PI / graph.radianTicks : undefined}
+          formatXTick={
+            graph.radianTicks ? (value) => formatRadianTick(value, graph.radianTicks!) : undefined
+          }
           showPointLabels={
             (logarithmicFunctions.length === 0 || findIntersections) &&
             (!familyRegression || plotCount <= 8)

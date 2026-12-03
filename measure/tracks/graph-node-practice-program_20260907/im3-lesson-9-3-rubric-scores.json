@@ -1,0 +1,177 @@
+{
+  "lesson-9-3-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Matches the two unit-circle coordinates to cosine and sine, and draws the radius that locates the point.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #1. Finds the exact cosine and sine of a point in Quadrant II. Correct and incorrect grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #5. Reads and enters both exact coordinates for a new unit-circle point. Correct and incorrect grades restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-9-3-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Locates the special angle in Quadrant III, reads sine and cosine, and finds the four other exact ratios.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #8. Enters all six exact values at a special angle in Quadrant II. Correct and incorrect grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #12. Determines all six exact trigonometric values at a different special angle. Correct and incorrect grades restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-9-3-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows two repetitions of the textbook trapezoid and subtracts the marked radian inputs to find the period.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #16. Reads two matching upward crossings and calculates their exact separation in radians. Correct and incorrect grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #14. Reads the first two maxima to find one complete period of a new curve. Correct and incorrect grades restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-9-3-example-4": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Finds the extrema, midline, period, and five quarter-cycle points. Shows one full cosine cycle from the table.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #20. Calculates the parameters, writes a model, and plots five points with a midline for the pendulum. Correct and incorrect grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #19. Builds the gear model and plots a complete cycle. The grader accepts equivalent sinusoidal expressions. Correct and incorrect grades restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-9-3-example-5": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Separates a full cosine period and finds the exact value at the coterminal angle.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #21. Reduces a negative angle and finds the exact sine. Correct and incorrect grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #22. Reduces a positive angle greater than one revolution and finds the exact sine. Correct and incorrect grades restored after reload.",
+      "critical": []
+    }
+  }
+}

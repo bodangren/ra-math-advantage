@@ -43,6 +43,9 @@ export const lesson11PracticePropsSchema = z
         domain: z.tuple([z.number(), z.number()]),
         range: z.tuple([z.number(), z.number()]),
         rayFromOrigin: z.boolean().optional(),
+        sinusoidMidlineFieldId: z.string().optional(),
+        radianTicks: z.number().int().min(1).max(12).optional(),
+        trigModelFieldId: z.string().optional(),
         axisLabels: z.tuple([z.string(), z.string()]).optional(),
         exactPointLabels: z.boolean().optional(),
         functions: z

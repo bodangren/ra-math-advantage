@@ -36,6 +36,7 @@ import { lesson72Examples } from "../../curriculum/lesson-7-2-revised";
 import { lesson73Examples, lesson73ReciprocalLearn } from "../../curriculum/lesson-7-3-revised";
 import { lesson74Examples, lesson74AsymptoteLearn } from "../../curriculum/lesson-7-4-revised";
 import { lesson75Examples } from "../../curriculum/lesson-7-5-revised";
+import { lesson93Examples } from "../../curriculum/lesson-9-3-revised";
 import { lesson92Examples } from "../../curriculum/lesson-9-2-revised";
 import { lesson91Examples } from "../../curriculum/lesson-9-1-revised";
 import { lesson85Examples } from "../../curriculum/lesson-8-5-revised";
@@ -847,6 +848,20 @@ export async function seedLesson92PracticeV2(
     description:
       "Students evaluate trigonometric ratios, use reference angles, and model right-triangle situations.",
     examples: lesson92Examples,
+  });
+}
+
+export async function seedLesson93PracticeV2(
+  ctx: MutationCtx,
+  lessonId: Id<"lessons">,
+  now = Date.now(),
+): Promise<Id<"lesson_versions">> {
+  return seedLessonPracticeV2(ctx, lessonId, now, {
+    moduleNumber: 9,
+    lessonNumber: 3,
+    title: "Circular and Periodic Functions",
+    description: "Students use the unit circle and build periodic models from measurements.",
+    examples: lesson93Examples,
   });
 }
 

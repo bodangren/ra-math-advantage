@@ -4,6 +4,30 @@ import { describe, expect, it } from "vitest";
 import { GraphingCanvas } from "../components/graphing/GraphingCanvas";
 
 describe("GraphingCanvas function path", () => {
+  it("uses custom horizontal tick spacing and labels for a radian graph", () => {
+    const { container } = render(
+      <GraphingCanvas
+        domain={[-Math.PI / 2, Math.PI * 2 + 0.3]}
+        range={[-2, 2]}
+        width={330}
+        height={300}
+        xTickStep={Math.PI / 2}
+        formatXTick={(value) => `${Math.round((2 * value) / Math.PI)} half-turns`}
+        readonly
+      />,
+    );
+    const horizontalLabels = Array.from(container.querySelectorAll(".tick-label"))
+      .map((label) => label.textContent)
+      .filter((label) => label?.endsWith("half-turns"));
+    expect(horizontalLabels).toEqual([
+      "-1 half-turns",
+      "1 half-turns",
+      "2 half-turns",
+      "3 half-turns",
+      "4 half-turns",
+    ]);
+  });
+
   it("keeps tick labels inside the chart for a time-series domain away from zero", () => {
     const { container } = render(
       <GraphingCanvas domain={[2013, 2023]} range={[60, 100]} width={330} height={400} readonly />,
