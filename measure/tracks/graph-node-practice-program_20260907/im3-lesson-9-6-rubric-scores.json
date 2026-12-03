@@ -124,7 +124,7 @@
         "P",
         "P"
       ],
-      "note": "Word #19. Builds the clock-hand model and graph. Saves the interpretation of the minimum for teacher review. Correct and incorrect grades restored after reload.",
+      "note": "Word #19. Builds the clock-hand model and graph. Saves the interpretation of the minimum for teacher review. Correct and incorrect grades restored after reload. The teacher view showed the saved written response.",
       "critical": []
     },
     "independent": {
@@ -135,7 +135,7 @@
         "P",
         "P"
       ],
-      "note": "Word #20. Chooses a model, plots a cycle, and estimates the depth. The written justification and both grades restored after reload.",
+      "note": "Word #20. Chooses a model, plots a cycle, and estimates the depth. The written justification and both grades restored after reload. The teacher view showed the saved written response.",
       "critical": []
     }
   },

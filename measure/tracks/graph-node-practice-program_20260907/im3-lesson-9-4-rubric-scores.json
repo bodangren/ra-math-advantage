@@ -159,7 +159,7 @@
         "P",
         "P"
       ],
-      "note": "Word #17. Saves numerical responses and a written interpretation for teacher review. Correct and incorrect grades restored after reload.",
+      "note": "Word #17. Saves numerical responses and a written interpretation for teacher review. Correct and incorrect grades restored after reload. The teacher view showed the saved written response.",
       "critical": []
     },
     "independent": {
@@ -170,7 +170,7 @@
         "P",
         "P"
       ],
-      "note": "Word #18. Finds the exact period and contextual range and explains the period and frequency in a saved written response. Correct and incorrect grades restored after reload.",
+      "note": "Word #18. Finds the exact period and contextual range and explains the period and frequency in a saved written response. Correct and incorrect grades restored after reload. The teacher view showed the saved written response.",
       "critical": []
     }
   },

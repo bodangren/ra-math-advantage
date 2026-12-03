@@ -683,7 +683,9 @@ export function gradeLesson11Practice(
   const graph = practice.graph;
   const trigonometricModel =
     practice.trigonometricModel ??
-    (graph?.trigModelFieldId ? { fieldId: graph.trigModelFieldId, domain: graph.domain } : undefined);
+    (graph?.trigModelFieldId
+      ? { fieldId: graph.trigModelFieldId, domain: graph.domain }
+      : undefined);
   const scoredFields = practice.fields.filter(({ reviewText }) => !reviewText);
   const parts = scoredFields.map(({ id, answer, answerFormat }) => {
     const raw = answers[id];
@@ -697,7 +699,9 @@ export function gradeLesson11Practice(
     if (trigonometricModel?.fieldId === id) {
       return grade(
         id,
-        [answer].flat().some((key) => matchesTrigonometricModel(raw, key, trigonometricModel.domain)),
+        [answer]
+          .flat()
+          .some((key) => matchesTrigonometricModel(raw, key, trigonometricModel.domain)),
       );
     }
     if (id === practice.graph?.sinusoidMidlineFieldId && typeof raw === "string") {

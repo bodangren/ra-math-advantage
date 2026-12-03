@@ -19,7 +19,7 @@
         "P",
         "P"
       ],
-      "note": "The student plots five points. The origin test is false and the solution is below the solid curve. The signed-in test verified a correct and an incorrect response, saved points, shading, and score after reload.",
+      "note": "The student plots five points. The origin test is false and the solution is below the solid curve. The signed-in test verified a correct and an incorrect response, saved points, shading, and score after reload. Correct and incorrect signed-in responses showed per-field feedback. The entered work, graph or interval, and grade restored after reload.",
       "critical": []
     },
     "independent": {
@@ -30,7 +30,7 @@
         "P",
         "P"
       ],
-      "note": "The student plots five new points and chooses an integer test point off the boundary. The solution is above the solid curve. The signed-in test verified a correct and an incorrect response, saved points, shading, and score after reload.",
+      "note": "The student plots five new points and chooses an integer test point off the boundary. The solution is above the solid curve. The signed-in test verified a correct and an incorrect response, saved points, shading, and score after reload. Correct and incorrect signed-in responses showed per-field feedback. The entered work, graph or interval, and grade restored after reload.",
       "critical": []
     }
   },
@@ -52,9 +52,9 @@
         "P",
         "P",
         "P",
-        "U"
+        "P"
       ],
-      "note": "The student plots the dashed boundary, chooses an off-curve test point, and shades above the curve. Signed-in feedback and saved grades remain unverified for this phase.",
+      "note": "The student plots the dashed boundary, chooses an off-curve test point, and shades above the curve. Correct and incorrect signed-in responses showed per-field feedback. The entered work, graph or interval, and grade restored after reload.",
       "critical": []
     },
     "independent": {
@@ -63,9 +63,9 @@
         "P",
         "P",
         "P",
-        "U"
+        "P"
       ],
-      "note": "The student checks why the origin is on the boundary, chooses another test point, and shades below the dashed curve. Signed-in feedback and saved grades remain unverified for this phase.",
+      "note": "The student checks why the origin is on the boundary, chooses another test point, and shades below the dashed curve. Correct and incorrect signed-in responses showed per-field feedback. The entered work, graph or interval, and grade restored after reload.",
       "critical": []
     }
   },
@@ -87,9 +87,9 @@
         "P",
         "P",
         "P",
-        "U"
+        "P"
       ],
-      "note": "The student plots the zeros and uses the given parabola to identify the closed interval [−2, 3]. Signed-in feedback and saved grades remain unverified for this phase.",
+      "note": "The student plots the zeros and uses the given parabola to identify the closed interval [−2, 3]. Correct and incorrect signed-in responses showed per-field feedback. The entered work, graph or interval, and grade restored after reload.",
       "critical": []
     },
     "independent": {
@@ -98,9 +98,9 @@
         "P",
         "P",
         "P",
-        "U"
+        "P"
       ],
-      "note": "The student plots the zeros of a downward parabola and identifies the strict interval (1, 3). Signed-in feedback and saved grades remain unverified for this phase.",
+      "note": "The student plots the zeros of a downward parabola and identifies the strict interval (1, 3). Correct and incorrect signed-in responses showed per-field feedback. The entered work, graph or interval, and grade restored after reload.",
       "critical": []
     }
   },
@@ -122,9 +122,9 @@
         "P",
         "P",
         "P",
-        "U"
+        "P"
       ],
-      "note": "The student selects two closed rays with endpoints −4 and 2, then writes their union. Signed-in feedback and saved grades remain unverified for this phase.",
+      "note": "The student selects two closed rays with endpoints −4 and 2, then writes their union. Correct and incorrect signed-in responses showed per-field feedback. The entered work, graph or interval, and grade restored after reload.",
       "critical": []
     },
     "independent": {
@@ -133,9 +133,9 @@
         "P",
         "P",
         "P",
-        "U"
+        "P"
       ],
-      "note": "The student selects the closed interval [2, 4] for a downward parabola, then enters interval notation. Signed-in feedback and saved grades remain unverified for this phase.",
+      "note": "The student selects the closed interval [2, 4] for a downward parabola, then enters interval notation. Correct and incorrect signed-in responses showed per-field feedback. The entered work, graph or interval, and grade restored after reload.",
       "critical": []
     }
   },
@@ -157,9 +157,9 @@
         "P",
         "P",
         "P",
-        "U"
+        "P"
       ],
-      "note": "The student constructs and factors the area inequality, tests interval signs, and plots the endpoints. The greatest increase is 2 feet. Signed-in feedback and saved grades remain unverified for this phase.",
+      "note": "The student constructs and factors the area inequality, tests interval signs, and plots the endpoints. The greatest increase is 2 feet. Correct and incorrect signed-in responses showed per-field feedback. The entered work, graph or interval, and grade restored after reload.",
       "critical": []
     },
     "independent": {
@@ -168,9 +168,9 @@
         "P",
         "P",
         "P",
-        "U"
+        "P"
       ],
-      "note": "The student solves a new area inequality with three sign tests and a number line, then reports the feasible interval (0, 4] feet and the greatest increase. Signed-in feedback and saved grades remain unverified for this phase.",
+      "note": "The student solves a new area inequality with three sign tests and a number line, then reports the feasible interval (0, 4] feet and the greatest increase. Correct and incorrect signed-in responses showed per-field feedback. The entered work, graph or interval, and grade restored after reload.",
       "critical": []
     }
   }

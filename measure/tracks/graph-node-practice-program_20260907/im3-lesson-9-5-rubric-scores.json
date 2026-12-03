@@ -159,7 +159,7 @@
         "P",
         "P"
       ],
-      "note": "Word #17. Saves the model and physical domain for teacher review. Grades the pole locations and points for one mathematical branch. Correct and incorrect grades and plots restored after reload.",
+      "note": "Word #17. Saves the model and physical domain for teacher review. Grades the pole locations and points for one mathematical branch. Correct and incorrect grades and plots restored after reload. The teacher view showed the saved written response.",
       "critical": []
     },
     "independent": {
@@ -170,7 +170,7 @@
         "P",
         "P"
       ],
-      "note": "Word #16. Saves the model and physical domain for teacher review. Grades the full mathematical graph and the properties that describe the distance. Correct and incorrect grades and plots restored after reload.",
+      "note": "Word #16. Saves the model and physical domain for teacher review. Grades the full mathematical graph and the properties that describe the distance. Correct and incorrect grades and plots restored after reload. The teacher view showed the saved written response.",
       "critical": []
     }
   }
