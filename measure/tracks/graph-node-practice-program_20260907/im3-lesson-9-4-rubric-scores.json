@@ -1,0 +1,212 @@
+{
+  "lesson-9-4-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Reads the graph's extrema and the horizontal distance between consecutive minima. Finds amplitude, midline, and period.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #1. Reads all three features from the supplied graph. Correct and incorrect grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #4. Reads amplitude 1, midline 0, and period 180° from the supplied graph. Correct and incorrect grades restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-9-4-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Identifies the coefficients and calculates the amplitude and degree period.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #5. Finds the amplitude and period of a new cosine equation. Correct and incorrect grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #10. Finds both features without the worked procedure. Correct and incorrect grades restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-9-4-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Finds the amplitude and period. Shows five quarter-cycle values in a table and marks them on one sine cycle.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #11. Enters the period, amplitude, midline, and all five points for one sine cycle. Correct and incorrect grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #14. Plots a complete sine cycle for a fractional amplitude. Correct and incorrect grades restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-9-4-example-4": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows a full cosine cycle from the table of five points. The graph marks every quarter period.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #12. Calculates the graph features and plots five cosine landmarks. Correct and incorrect grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #15. Plots a new cosine cycle with the correct scale and period. Correct and incorrect grades restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-9-4-example-5": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Finds the period and frequency and explains both in context. States the contextual domain and range.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #17. Saves numerical responses and a written interpretation for teacher review. Correct and incorrect grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #18. Finds the exact period and contextual range and explains the period and frequency in a saved written response. Correct and incorrect grades restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-9-4-example-6": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Finds the voltage model and shows a five-point cycle table and the graph.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #19. Builds an equivalent cosine model and plots the boat's five quarter-cycle points. Correct and incorrect grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #20. Models signed height relative to the axle, plots five landmarks, and counts eight cycles. Correct and incorrect grades restored after reload.",
+      "critical": []
+    }
+  }
+}

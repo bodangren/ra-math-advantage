@@ -1009,7 +1009,7 @@ export function Lesson11PracticeActivity({
             graph.functions?.some(({ shade }) => shade),
           )}
           axisLabels={graph.axisLabels}
-          xTickStep={graph.radianTicks ? Math.PI / graph.radianTicks : undefined}
+          xTickStep={graph.radianTicks ? Math.PI / graph.radianTicks : graph.xTickStep}
           formatXTick={
             graph.radianTicks ? (value) => formatRadianTick(value, graph.radianTicks!) : undefined
           }

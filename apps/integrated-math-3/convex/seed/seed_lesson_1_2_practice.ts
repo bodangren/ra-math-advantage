@@ -37,6 +37,7 @@ import { lesson73Examples, lesson73ReciprocalLearn } from "../../curriculum/less
 import { lesson74Examples, lesson74AsymptoteLearn } from "../../curriculum/lesson-7-4-revised";
 import { lesson75Examples } from "../../curriculum/lesson-7-5-revised";
 import { lesson93Examples } from "../../curriculum/lesson-9-3-revised";
+import { lesson94Examples } from "../../curriculum/lesson-9-4-revised";
 import { lesson92Examples } from "../../curriculum/lesson-9-2-revised";
 import { lesson91Examples } from "../../curriculum/lesson-9-1-revised";
 import { lesson85Examples } from "../../curriculum/lesson-8-5-revised";
@@ -862,6 +863,20 @@ export async function seedLesson93PracticeV2(
     title: "Circular and Periodic Functions",
     description: "Students use the unit circle and build periodic models from measurements.",
     examples: lesson93Examples,
+  });
+}
+
+export async function seedLesson94PracticeV2(
+  ctx: MutationCtx,
+  lessonId: Id<"lessons">,
+  now = Date.now(),
+): Promise<Id<"lesson_versions">> {
+  return seedLessonPracticeV2(ctx, lessonId, now, {
+    moduleNumber: 9,
+    lessonNumber: 4,
+    title: "Graphing Sine and Cosine Functions",
+    description: "Students analyze, graph, and model periodic situations with sine and cosine.",
+    examples: lesson94Examples,
   });
 }
 

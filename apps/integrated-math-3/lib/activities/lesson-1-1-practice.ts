@@ -72,6 +72,7 @@ type Lesson11Graph = {
   rayFromOrigin?: boolean;
   sinusoidMidlineFieldId?: string;
   radianTicks?: number;
+  xTickStep?: number;
   trigModelFieldId?: string;
   exactPointLabels?: boolean;
   functions?: {
@@ -244,6 +245,7 @@ export function publicLesson11Practice(practice: Lesson11Practice): Lesson11Publ
     ...(graph.axisLabels ? { axisLabels: graph.axisLabels } : {}),
     ...(graph.rayFromOrigin ? { rayFromOrigin: true } : {}),
     ...(graph.radianTicks ? { radianTicks: graph.radianTicks } : {}),
+    ...(graph.xTickStep ? { xTickStep: graph.xTickStep } : {}),
     ...(graph.sinusoidMidlineFieldId
       ? { sinusoidMidlineFieldId: graph.sinusoidMidlineFieldId }
       : {}),
