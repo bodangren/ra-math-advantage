@@ -1,3 +1,4 @@
+import type { LessonActivitySubmitResult } from "@/lib/activities/submission";
 import Image from "next/image";
 import type { PhaseType } from "@math-platform/activity-runtime/phase-types";
 import { PhaseContainer } from "@/components/textbook/PhaseContainer";
@@ -72,8 +73,12 @@ export interface PhaseRendererProps {
   lessonId?: string;
   phaseNumber?: number;
   mode?: "teaching" | "guided" | "practice";
-  onActivitySubmit?: (activityId: string, payload: unknown) => void | Promise<void>;
+  onActivitySubmit?: (
+    activityId: string,
+    payload: unknown,
+  ) => LessonActivitySubmitResult | Promise<LessonActivitySubmitResult>;
   onActivityComplete?: (activityId: string) => void;
+  onActivityRestore?: (activityId: string) => void;
 }
 
 // ── Component ─────────────────────────────────────────────────────────────────
@@ -92,6 +97,7 @@ export function PhaseRenderer({
   mode = "practice",
   onActivitySubmit,
   onActivityComplete,
+  onActivityRestore,
 }: PhaseRendererProps) {
   if (sections.length === 0) {
     return (
@@ -116,6 +122,7 @@ export function PhaseRenderer({
               mode={mode}
               onActivitySubmit={onActivitySubmit}
               onActivityComplete={onActivityComplete}
+              onActivityRestore={onActivityRestore}
             />
           </ContentBlockErrorBoundary>
         ))}
@@ -129,7 +136,7 @@ export function PhaseRenderer({
 /**
  * Renders the appropriate content block for a single section type.
  *
- * @param {{ section: PhaseSection; lessonId?: string; phaseNumber?: number; mode: 'teaching' | 'guided' | 'practice'; onActivitySubmit?: (activityId: string, payload: unknown) => void | Promise<void>; onActivityComplete?: (activityId: string) => void; }} props - Section block configuration.
+ * @param {{ section: PhaseSection; lessonId?: string; phaseNumber?: number; mode: 'teaching' | 'guided' | 'practice'; onActivitySubmit?: (activityId: string, payload: unknown) => LessonActivitySubmitResult | Promise<LessonActivitySubmitResult>; onActivityComplete?: (activityId: string) => void; }} props - Section block configuration.
  * @returns {JSX.Element} A rendered section block.
  */
 function SectionBlock({
@@ -140,14 +147,19 @@ function SectionBlock({
   mode,
   onActivitySubmit,
   onActivityComplete,
+  onActivityRestore,
 }: {
   section: PhaseSection;
   phaseType: PhaseType;
   lessonId?: string;
   phaseNumber?: number;
   mode: "teaching" | "guided" | "practice";
-  onActivitySubmit?: (activityId: string, payload: unknown) => void | Promise<void>;
+  onActivitySubmit?: (
+    activityId: string,
+    payload: unknown,
+  ) => LessonActivitySubmitResult | Promise<LessonActivitySubmitResult>;
   onActivityComplete?: (activityId: string) => void;
+  onActivityRestore?: (activityId: string) => void;
 }) {
   switch (section.sectionType) {
     case "text":
@@ -192,6 +204,7 @@ function SectionBlock({
           }
           onSubmit={handleSubmit}
           onComplete={handleComplete}
+          onSubmissionRestored={onActivityRestore && (() => onActivityRestore(activityId))}
         />
       );
     }

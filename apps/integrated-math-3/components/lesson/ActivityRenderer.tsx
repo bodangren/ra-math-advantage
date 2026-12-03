@@ -1,6 +1,8 @@
 "use client";
 
+import type { LessonActivitySubmitResult } from "@/lib/activities/submission";
 import React, { useCallback, Suspense, useMemo } from "react";
+import { LESSON11_COMPONENT } from "@/lib/activities/lesson-1-1-practice";
 import { getActivityComponent } from "@/lib/activities/registry";
 import { usePracticeTiming } from "@/components/practice-timing";
 import {
@@ -14,8 +16,9 @@ export interface ActivityRendererProps {
   lessonId?: string;
   phaseNumber?: number;
   mode?: "teaching" | "guided" | "practice" | "explore";
-  onSubmit?: (payload: unknown) => void | Promise<void>;
+  onSubmit?: (payload: unknown) => LessonActivitySubmitResult | Promise<LessonActivitySubmitResult>;
   onComplete?: () => void;
+  onSubmissionRestored?: () => void;
   /** Optional activity-specific configuration props (e.g. equation, questions,
    *  template). Forwarded to the registered activity component via spread, so
    *  authored/previewed content reaches the same rendering path a student sees. */
@@ -34,6 +37,7 @@ export function ActivityRenderer({
   mode = "practice",
   onSubmit,
   onComplete,
+  onSubmissionRestored,
   activityProps,
 }: ActivityRendererProps) {
   const isStudentContext = mode !== "teaching";
@@ -76,6 +80,7 @@ export function ActivityRenderer({
           ...(activityProps ?? {}),
           activityId,
           mode,
+          ...(componentKey === LESSON11_COMPONENT ? { key: activityId, onSubmissionRestored } : {}),
           onSubmit: handleSubmit,
           onComplete,
         })}

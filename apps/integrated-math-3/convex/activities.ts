@@ -69,6 +69,7 @@ import {
   IM3_TWO_REAL_SOLUTIONS_NODE,
   IM3_TEACHER_LED_ACTIVITY_ID,
 } from "../lib/practice/learning-evidence-pilot";
+import { LESSON11_COMPONENT } from "../lib/activities/lesson-1-1-practice";
 import { resolveLatestPublishedLessonVersion } from "../lib/progress/published-curriculum";
 import {
   canonicalLesson16QuizRequest,
@@ -2527,7 +2528,16 @@ async function legacySubmitActivityHandler(ctx: MutationCtx, args: LegacySubmiss
     ) {
       throw new Error("idempotency_conflict");
     }
+    const receipt =
+      activity.componentKey === LESSON11_COMPONENT
+        ? lessonPracticeReceipt(
+            existingSubmission.submissionData,
+            existingSubmission.score,
+            existingSubmission.maxScore,
+          )
+        : null;
     return {
+      ...(receipt ? { receipt } : {}),
       id: existingSubmission._id,
       submissionId: existingSubmission._id,
       score: existingSubmission.score ?? 0,
@@ -2654,7 +2664,12 @@ async function legacySubmitActivityHandler(ctx: MutationCtx, args: LegacySubmiss
     }
   }
 
+  const receipt =
+    activity.componentKey === LESSON11_COMPONENT
+      ? lessonPracticeReceipt(storedSubmissionData, graded.score, graded.maxScore)
+      : null;
   return {
+    ...(receipt ? { receipt } : {}),
     id: submissionId,
     submissionId,
     score: graded.score ?? 0,
@@ -2801,6 +2816,48 @@ export const getLesson16QuizReceipt = internalQuery({
   handler: getLesson16QuizReceiptHandler,
 });
 
+const lessonPracticeReceiptValidator = v.object({
+  answers: v.record(v.string(), v.any()),
+  parts: v.array(v.object({ partId: v.string(), isCorrect: v.boolean() })),
+  score: v.number(),
+  maxScore: v.number(),
+});
+
+function lessonPracticeReceipt(
+  submissionData: Doc<"activity_submissions">["submissionData"],
+  score: number | undefined,
+  maxScore: number | undefined,
+) {
+  if (submissionData.status !== "graded" || score === undefined || maxScore === undefined)
+    return null;
+  return {
+    answers: submissionData.answers,
+    parts: submissionData.parts.flatMap(({ partId, isCorrect }) =>
+      typeof isCorrect === "boolean" ? [{ partId, isCorrect }] : [],
+    ),
+    score,
+    maxScore,
+  };
+}
+
+export const getLessonPracticeReceipt = internalQuery({
+  args: { userId: v.id("profiles"), activityId: v.id("activities") },
+  returns: v.union(v.null(), lessonPracticeReceiptValidator),
+  handler: async (ctx, args) => {
+    const activity = await ctx.db.get(args.activityId);
+    if (activity?.componentKey !== LESSON11_COMPONENT) return null;
+    const row = await ctx.db
+      .query("activity_submissions")
+      .withIndex("by_user_and_activity", (q) =>
+        q.eq("userId", args.userId).eq("activityId", args.activityId),
+      )
+      .order("desc")
+      .first();
+    if (!row) return null;
+    return lessonPracticeReceipt(row.submissionData, row.score, row.maxScore);
+  },
+});
+
 /**
  * Authenticated generic lesson path. It stores only server-owned grades. It
  * does not apply mastery effects when an activity has no server rubric.
@@ -2812,6 +2869,8 @@ export const submitActivity = internalMutation({
     submissionData: practiceSubmissionEnvelopeValidator,
     idempotencyKey: v.string(),
   },
-  returns: serverOwnedSubmissionResultValidator,
+  returns: serverOwnedSubmissionResultValidator.extend({
+    receipt: v.optional(lessonPracticeReceiptValidator),
+  }),
   handler: legacySubmitActivityHandler,
 });

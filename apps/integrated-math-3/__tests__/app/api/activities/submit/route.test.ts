@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   fetchInternalMutation: vi.fn(),
+  fetchInternalQuery: vi.fn(),
   requireStudentRequestClaims: vi.fn(),
 }));
 
@@ -11,14 +12,16 @@ vi.mock("@/lib/auth/server", () => ({
 
 vi.mock("@/lib/convex/server", () => ({
   fetchInternalMutation: mocks.fetchInternalMutation,
+  fetchInternalQuery: mocks.fetchInternalQuery,
   internal: {
     activities: {
       submitActivity: "activities:submitActivity",
+      getLessonPracticeReceipt: "activities:getLessonPracticeReceipt",
     },
   },
 }));
 
-import { POST } from "@/app/api/activities/submit/route";
+import { GET, POST } from "@/app/api/activities/submit/route";
 
 const SERVER_LEARNER_ID = "authenticated-im3-learner";
 const FORGED_LEARNER_ID = "forged-browser-learner";
@@ -245,5 +248,46 @@ describe("POST /api/activities/submit", () => {
     await expect(response.json()).resolves.toEqual({
       error: "Idempotency key was already used for a different submission",
     });
+  });
+});
+
+describe("GET /api/activities/submit", () => {
+  const receipt = {
+    answers: { q1: "A", q2: "C" },
+    parts: [
+      { partId: "q1", isCorrect: true },
+      { partId: "q2", isCorrect: false },
+    ],
+    score: 1,
+    maxScore: 2,
+  };
+
+  it("reads a private receipt using the signed-in learner and activity ID", async () => {
+    mocks.requireStudentRequestClaims.mockResolvedValue({ sub: SERVER_LEARNER_ID });
+    mocks.fetchInternalQuery.mockResolvedValue(receipt);
+    const response = await GET(
+      new Request(
+        `http://localhost/api/activities/submit?activityId=activity&userId=${FORGED_LEARNER_ID}`,
+      ),
+    );
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get("Cache-Control")).toBe("private, no-store");
+    await expect(response.json()).resolves.toEqual({ receipt });
+    expect(mocks.fetchInternalQuery).toHaveBeenCalledWith("activities:getLessonPracticeReceipt", {
+      userId: SERVER_LEARNER_ID,
+      activityId: "activity",
+    });
+  });
+
+  it("returns the authentication response before reading a receipt", async () => {
+    mocks.fetchInternalQuery.mockClear();
+    mocks.requireStudentRequestClaims.mockResolvedValue(new Response(null, { status: 401 }));
+    const response = await GET(
+      new Request("http://localhost/api/activities/submit?activityId=activity"),
+    );
+
+    expect(response.status).toBe(401);
+    expect(mocks.fetchInternalQuery).not.toHaveBeenCalled();
   });
 });

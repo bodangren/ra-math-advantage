@@ -1,10 +1,31 @@
 import { NextResponse } from "next/server";
 import { requireStudentRequestClaims } from "@/lib/auth/server";
-import { fetchInternalMutation, internal } from "@/lib/convex/server";
+import { fetchInternalMutation, fetchInternalQuery, internal } from "@/lib/convex/server";
 import {
   practiceSubmissionEnvelopeSchema,
   PRACTICE_CONTRACT_VERSION,
 } from "@math-platform/practice-core/contract";
+
+export async function GET(request: Request) {
+  const claims = await requireStudentRequestClaims(request);
+  if (claims instanceof Response) return claims;
+
+  const activityId = new URL(request.url).searchParams.get("activityId")?.trim();
+  if (!activityId) {
+    return NextResponse.json({ error: "An activity ID is required" }, { status: 400 });
+  }
+
+  try {
+    const receipt = await fetchInternalQuery(internal.activities.getLessonPracticeReceipt, {
+      userId: claims.sub,
+      activityId,
+    });
+    return NextResponse.json({ receipt }, { headers: { "Cache-Control": "private, no-store" } });
+  } catch (error) {
+    console.error("Error loading lesson practice receipt:", error);
+    return NextResponse.json({ error: "Failed to load saved responses" }, { status: 500 });
+  }
+}
 
 /**
  * Handles POST requests to submit a practice activity result.
@@ -55,12 +76,16 @@ export async function POST(request: Request) {
       idempotencyKey,
     });
 
-    return NextResponse.json({
-      success: true,
-      submissionId: result.id,
-      score: result.score,
-      maxScore: result.maxScore,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        submissionId: result.id,
+        score: result.score,
+        maxScore: result.maxScore,
+        ...(result.receipt ? { receipt: result.receipt } : {}),
+      },
+      { headers: { "Cache-Control": "private, no-store" } },
+    );
   } catch (error) {
     if (error instanceof Error && error.message === "idempotency_conflict") {
       return NextResponse.json(

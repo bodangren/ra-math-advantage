@@ -34,9 +34,19 @@ export interface SubmitActivityInput {
   knownMaxScore?: number;
 }
 
+export interface LessonPracticeReceipt {
+  answers: Record<string, unknown>;
+  parts: { partId: string; isCorrect: boolean }[];
+  score: number;
+  maxScore: number;
+}
+
+export type LessonActivitySubmitResult = void | LessonPracticeReceipt;
+
 export interface SubmitActivityResultSuccess {
   success: true;
   submissionId: string;
+  receipt?: LessonPracticeReceipt;
   score?: number;
   maxScore?: number;
   idempotencyKey?: string;
@@ -130,6 +140,17 @@ export async function getSelectedWorkedAcknowledgement(activityId: string): Prom
   }
 }
 
+export async function getLessonPracticeReceipt(
+  activityId: string,
+): Promise<LessonPracticeReceipt | null> {
+  const response = await fetch(
+    `/api/activities/submit?activityId=${encodeURIComponent(activityId)}`,
+  );
+  if (!response.ok) throw new Error("Failed to load saved responses");
+  const { receipt } = await response.json();
+  return receipt ?? null;
+}
+
 /** Submits a practice activity through the generic practice.v1 route. */
 export async function submitActivity(input: SubmitActivityInput): Promise<SubmitActivityResult> {
   const idempotencyKey = input.idempotencyKey?.trim() || undefined;
@@ -174,6 +195,7 @@ export async function submitActivity(input: SubmitActivityInput): Promise<Submit
       submissionId: data.submissionId,
       score: data.score,
       maxScore: data.maxScore,
+      ...(data.receipt ? { receipt: data.receipt } : {}),
       ...(idempotencyKey ? { idempotencyKey } : {}),
     };
   } catch (error) {

@@ -219,6 +219,12 @@ export function LessonRenderer({
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [phases, activePhaseNumber, mode]);
 
+  const markActivityComplete = useCallback((activityId: string) => {
+    setCompletedActivities((previous) =>
+      previous.has(activityId) ? previous : new Set([...previous, activityId]),
+    );
+  }, []);
+
   const handleActivitySubmit = useCallback(
     async (activityId: string, payload: unknown) => {
       if (
@@ -261,9 +267,10 @@ export function LessonRenderer({
       if (!result.success) throw new Error(result.error);
 
       submissionKeys.current.delete(activityId);
-      setCompletedActivities((prev) => new Set([...prev, activityId]));
+      markActivityComplete(activityId);
+      return result.receipt;
     },
-    [mode, workedSource],
+    [markActivityComplete, mode, workedSource],
   );
 
   const deliverEquationWorked = useCallback(async () => {
@@ -435,6 +442,9 @@ export function LessonRenderer({
               phaseNumber={activePhase.phaseNumber}
               mode={mode}
               onActivitySubmit={handleActivitySubmit}
+              onActivityRestore={
+                mode !== "teaching" && !showTeacherPreviewBadge ? markActivityComplete : undefined
+              }
             />
           )}
 
