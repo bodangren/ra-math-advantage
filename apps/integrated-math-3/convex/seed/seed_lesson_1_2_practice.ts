@@ -36,6 +36,7 @@ import { lesson72Examples } from "../../curriculum/lesson-7-2-revised";
 import { lesson73Examples, lesson73ReciprocalLearn } from "../../curriculum/lesson-7-3-revised";
 import { lesson74Examples, lesson74AsymptoteLearn } from "../../curriculum/lesson-7-4-revised";
 import { lesson75Examples } from "../../curriculum/lesson-7-5-revised";
+import { lesson85Examples } from "../../curriculum/lesson-8-5-revised";
 import { lesson84Examples } from "../../curriculum/lesson-8-4-revised";
 import { lesson83Examples } from "../../curriculum/lesson-8-3-revised";
 import { lesson82Examples } from "../../curriculum/lesson-8-2-revised";
@@ -781,6 +782,21 @@ export async function seedLesson84PracticeV2(
     description:
       "Students build distributions, evaluate their shapes, and calculate areas under the normal curve.",
     examples: lesson84Examples,
+  });
+}
+
+export async function seedLesson85PracticeV2(
+  ctx: MutationCtx,
+  lessonId: Id<"lessons">,
+  now = Date.now(),
+): Promise<Id<"lesson_versions">> {
+  return seedLessonPracticeV2(ctx, lessonId, now, {
+    moduleNumber: 8,
+    lessonNumber: 5,
+    title: "Estimating Population Parameters",
+    description:
+      "Students estimate population means and proportions and evaluate confidence interval claims.",
+    examples: lesson85Examples,
   });
 }
 

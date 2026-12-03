@@ -44,6 +44,7 @@ import { lesson72Examples } from "../../curriculum/lesson-7-2-revised";
 import { lesson73Examples } from "../../curriculum/lesson-7-3-revised";
 import { lesson74Examples } from "../../curriculum/lesson-7-4-revised";
 import { lesson75Examples } from "../../curriculum/lesson-7-5-revised";
+import { lesson85Examples } from "../../curriculum/lesson-8-5-revised";
 import { lesson84Examples } from "../../curriculum/lesson-8-4-revised";
 import { lesson83Examples } from "../../curriculum/lesson-8-3-revised";
 import { lesson82Examples } from "../../curriculum/lesson-8-2-revised";
@@ -234,6 +235,7 @@ const AUTHORED_LESSON_EXAMPLES: Readonly<Record<string, readonly Lesson11Example
   "8.2": lesson82Examples,
   "8.3": lesson83Examples,
   "8.4": lesson84Examples,
+  "8.5": lesson85Examples,
 };
 const IM3_ONE_REAL_SOLUTION_PART_IDS = ["table_values", "placed_points", "solution"] as const;
 const IM3_TWO_REAL_SOLUTIONS_PART_IDS = ["table_values", "placed_points", "solutions"] as const;

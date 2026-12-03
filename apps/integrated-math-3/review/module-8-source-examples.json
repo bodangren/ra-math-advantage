@@ -254,27 +254,36 @@
     "examples": [
       {
         "number": 1,
-        "printedPages": "403–404",
+        "printedPages": "403",
         "objective": "Find Maximum Error for Means",
         "graphExampleId": "math.us-hs.example.im3.8.5.022",
         "commonCore": "CCSS HSS-IC.B.4 (component)",
-        "moduleObjective": "IM3-M08-O07"
+        "moduleObjective": "IM3-M08-O07",
+        "worksheetExercises": "1 and 2",
+        "skillId": "math.us-hs.skill.use-sample-data-to-infer-a-population-mean-by-using-confiden",
+        "graphNote": "Use the Reveal confidence-level table and the course formula for maximum error of a mean."
       },
       {
         "number": 2,
-        "printedPages": "404–405",
+        "printedPages": "403–404",
         "objective": "Construct Confidence Intervals for Means",
         "graphExampleId": "math.us-hs.example.im3.8.5.023",
         "commonCore": "CCSS HSS-IC.B.4 (component)",
-        "moduleObjective": "IM3-M08-O07"
+        "moduleObjective": "IM3-M08-O07",
+        "worksheetExercises": "4 and 5",
+        "skillId": "math.us-hs.skill.use-sample-data-to-infer-a-population-mean-by-using-confiden",
+        "graphNote": "Find the maximum error, then compute both interval endpoints around the sample mean."
       },
       {
         "number": 3,
-        "printedPages": "405–406",
+        "printedPages": "406",
         "objective": "Estimate a Population Proportion",
         "graphExampleId": "math.us-hs.example.im3.8.5.020",
         "commonCore": "CCSS HSS-IC.B.4 (component)",
-        "moduleObjective": "IM3-M08-O07"
+        "moduleObjective": "IM3-M08-O07",
+        "worksheetExercises": "7 and 8",
+        "skillId": "math.us-hs.skill.use-sample-data-to-infer-a-population-proportion-by-using-co",
+        "graphNote": "Check the number of successes and failures. State the course assumption before using the formula without finite-population correction."
       },
       {
         "number": 4,
@@ -283,7 +292,10 @@
         "graphExampleId": "math.us-hs.example.im3.8.5.021",
         "commonCore": "CCSS HSS-IC.B.6 (direct), HSS-IC.B.4 (component)",
         "moduleObjective": "IM3-M08-O07",
-        "legacyWorkedBlock": "The printed advertised margin and the margin calculated from the stated sample are different. This phase needs the corrected calculation."
+        "legacyWorkedBlock": "The printed advertised margin and the margin calculated from the stated sample are different. This phase needs the corrected calculation.",
+        "worksheetExercises": "10 and 11",
+        "skillId": "math.us-hs.skill.use-sample-data-to-infer-a-population-proportion-by-using-co",
+        "graphNote": "Distinguish a reported endpoint from the sample estimate. Reject a confidence interval from the course formula when the implied large-count condition fails."
       }
     ]
   }
