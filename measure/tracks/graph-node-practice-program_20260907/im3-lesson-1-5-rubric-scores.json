@@ -1,0 +1,387 @@
+{
+  "lesson-5-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Source action: factor the expanded perfect-square trinomial, use both square-root signs, and give both rational roots. Independent check: (x−2)²=25, so x=7 or −3; both satisfy the original equation. Rendered regular math and numbered Worked steps passed desktop and mobile preview checks (1280 px and 390 px).",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Guided uses new values and leaves mathematical decisions after a specific cue. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Correct and plausible incorrect grading, signed-in feedback, saved grades, and reload remain unverified. Local server tests passed for correct responses and plausible errors.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Independent uses new values, has no Guided hint, and keeps the same core decisions without exposing the Guided answer. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Correct and plausible incorrect grading, signed-in feedback, saved grades, and reload remain unverified. Local server tests passed for correct responses and plausible errors.",
+      "critical": []
+    }
+  },
+  "lesson-5-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Source action: factor the expanded perfect square, simplify the radical, and give both exact roots. Independent check: (x+12)²=192 gives x=−12±8√3. Rendered regular math and numbered Worked steps passed desktop and mobile preview checks (1280 px and 390 px).",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Guided uses new values and leaves mathematical decisions after a specific cue. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Correct and plausible incorrect grading, signed-in feedback, saved grades, and reload remain unverified. Local server tests passed for correct responses and plausible errors.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Independent uses new values, has no Guided hint, and keeps the same core decisions without exposing the Guided answer. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Correct and plausible incorrect grading, signed-in feedback, saved grades, and reload remain unverified. Local server tests passed for correct responses and plausible errors.",
+      "critical": []
+    }
+  },
+  "lesson-5-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Source action: divide the original equation by 2, factor the perfect square, and use the negative radicand. Independent check gives x=23±6i. Rendered regular math and numbered Worked steps passed desktop and mobile preview checks (1280 px and 390 px).",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Guided uses new values and leaves mathematical decisions after a specific cue. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Correct and plausible incorrect grading, signed-in feedback, saved grades, and reload remain unverified. Local server tests passed for correct responses and plausible errors.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Independent uses new values, has no Guided hint, and keeps the same core decisions without exposing the Guided answer. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Correct and plausible incorrect grading, signed-in feedback, saved grades, and reload remain unverified. Local server tests passed for correct responses and plausible errors.",
+      "critical": []
+    }
+  },
+  "lesson-5-example-4": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Source action: find half of −7, square it to obtain c=49/4, and write x²−7x+49/4=(x−7/2)². Rendered regular math and numbered Worked steps passed desktop and mobile preview checks (1280 px and 390 px).",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Guided uses new values and leaves mathematical decisions after a specific cue. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Correct and plausible incorrect grading, signed-in feedback, saved grades, and reload remain unverified. Local server tests passed for correct responses and plausible errors.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Independent uses new values, has no Guided hint, and keeps the same core decisions without exposing the Guided answer. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Correct and plausible incorrect grading, signed-in feedback, saved grades, and reload remain unverified. Local server tests passed for correct responses and plausible errors.",
+      "critical": []
+    }
+  },
+  "lesson-5-example-5": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Source action: move the constant, add 81 to both sides, factor, and give both roots. Independent check gives x=−9±√85. Rendered regular math and numbered Worked steps passed desktop and mobile preview checks (1280 px and 390 px).",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Guided uses new values and leaves mathematical decisions after a specific cue. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Correct and plausible incorrect grading, signed-in feedback, saved grades, and reload remain unverified. Local server tests passed for correct responses and plausible errors.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Independent uses new values, has no Guided hint, and keeps the same core decisions without exposing the Guided answer. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Correct and plausible incorrect grading, signed-in feedback, saved grades, and reload remain unverified. Local server tests passed for correct responses and plausible errors.",
+      "critical": []
+    }
+  },
+  "lesson-5-example-6": {
+    "worked": {
+      "marks": [
+        "U",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "The Reveal text on printed p. 35 points to online Example 6, but that online example is unavailable. Checked-in worksheet exercise 31 confirms a cube with each side reduced by 4 in and new surface area 864 in²; it does not establish that this was the unpublished Reveal example. The lesson labels the exercise as a worksheet substitute. The substitute solves 6(s−4)²=864, yielding s=16 or −8; only 16 in is feasible, and the reduced side is 12 in. Rendered regular math and numbered Worked steps passed desktop and mobile preview checks (1280 px and 390 px). The worksheet substitute meets its own objective. The exact online objective remains unverified.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "U",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "For 6(s−3)²=384, s=11 or −5; 11 in is feasible and gives 384 square inches. Guided uses new values and leaves mathematical decisions after a specific cue. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Correct and plausible incorrect grading, signed-in feedback, saved grades, and reload remain unverified. Local server tests passed for correct responses and plausible errors. The worksheet substitute meets its own objective. The exact online objective remains unverified.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "U",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "For 6(s−5)²=600, s=15 or −5; 15 in is feasible and gives 600 square inches. Independent uses new values, has no Guided hint, and keeps the same core decisions without exposing the Guided answer. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Correct and plausible incorrect grading, signed-in feedback, saved grades, and reload remain unverified. Local server tests passed for correct responses and plausible errors. The worksheet substitute meets its own objective. The exact online objective remains unverified.",
+      "critical": []
+    }
+  },
+  "lesson-5-example-7": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Source action: normalize the nonmonic equation, complete the square, and give both real roots. Independent check gives 9/2 and −3/2. Rendered regular math and numbered Worked steps passed desktop and mobile preview checks (1280 px and 390 px).",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Guided uses new values and leaves mathematical decisions after a specific cue. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Correct and plausible incorrect grading, signed-in feedback, saved grades, and reload remain unverified. Local server tests passed for correct responses and plausible errors.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Independent uses new values, has no Guided hint, and keeps the same core decisions without exposing the Guided answer. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Correct and plausible incorrect grading, signed-in feedback, saved grades, and reload remain unverified. Local server tests passed for correct responses and plausible errors.",
+      "critical": []
+    }
+  },
+  "lesson-5-example-8": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Source action: normalize the nonmonic equation, complete the square, and give both conjugate nonreal roots. Independent check gives 12±i√11. Rendered regular math and numbered Worked steps passed desktop and mobile preview checks (1280 px and 390 px).",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Guided uses new values and leaves mathematical decisions after a specific cue. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Correct and plausible incorrect grading, signed-in feedback, saved grades, and reload remain unverified. Local server tests passed for correct responses and plausible errors.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Independent uses new values, has no Guided hint, and keeps the same core decisions without exposing the Guided answer. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Correct and plausible incorrect grading, signed-in feedback, saved grades, and reload remain unverified. Local server tests passed for correct responses and plausible errors.",
+      "critical": []
+    }
+  },
+  "lesson-5-example-9": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Source action: rewrite a quadratic with leading coefficient −1 in vertex form and compensate for the added square term. Independent check gives y=−(x+6)²+27. Rendered regular math and numbered Worked steps passed desktop and mobile preview checks (1280 px and 390 px).",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Guided uses new values and leaves mathematical decisions after a specific cue. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Correct and plausible incorrect grading, signed-in feedback, saved grades, and reload remain unverified. Local server tests passed for correct responses and plausible errors.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Independent uses new values, has no Guided hint, and keeps the same core decisions without exposing the Guided answer. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Correct and plausible incorrect grading, signed-in feedback, saved grades, and reload remain unverified. Local server tests passed for correct responses and plausible errors.",
+      "critical": []
+    }
+  },
+  "lesson-5-example-10": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Source action: complete the square from standard form, then state axis, vertex, and extremum. Independent check gives y=3(x−2)²−7, axis x=2, vertex (2,−7), minimum −7. Rendered regular math and numbered Worked steps passed desktop and mobile preview checks (1280 px and 390 px).",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Guided uses new values and leaves mathematical decisions after a specific cue. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Correct and plausible incorrect grading, signed-in feedback, saved grades, and reload remain unverified. Local server tests passed for correct responses and plausible errors.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Independent uses new values, has no Guided hint, and keeps the same core decisions without exposing the Guided answer. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Correct and plausible incorrect grading, signed-in feedback, saved grades, and reload remain unverified. Local server tests passed for correct responses and plausible errors.",
+      "critical": []
+    }
+  },
+  "lesson-5-example-11": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Source action: form a height model from launch conditions, complete the square, and interpret the axis and vertex with units. Independent check gives h(t)=−16(t−4)²+257, peak at 4 s and 257 ft; t=2 and 6 give equal heights. Rendered regular math and numbered Worked steps passed desktop and mobile preview checks (1280 px and 390 px).",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Guided uses new values and leaves mathematical decisions after a specific cue. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Correct and plausible incorrect grading, signed-in feedback, saved grades, and reload remain unverified. Local server tests passed for correct responses and plausible errors.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "The authored fresh variant was independently solved; its key fields agree with the algebra and requested result. Independent uses new values, has no Guided hint, and keeps the same core decisions without exposing the Guided answer. Rendered blank labeled fields, phase cues, and preview submission passed desktop and mobile checks (1280 px and 390 px). Correct and plausible incorrect grading, signed-in feedback, saved grades, and reload remain unverified. Local server tests passed for correct responses and plausible errors.",
+      "critical": []
+    }
+  }
+}

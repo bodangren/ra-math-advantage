@@ -31768,7 +31768,7 @@
     },
     {
       "id": "math.im3.edge.m1.061",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.im3.skill.1.4.solve-quadratic-equations-by-factoring",
       "targetId": "math.im3.skill.1.5.solve-quadratic-equations-by-completing-the-square",
       "weight": 0.75,
@@ -31780,11 +31780,11 @@
         "originalWeight": 0.7,
         "weightNormalization": "t5-review-remediation"
       },
-      "rationale": "Factoring is prerequisite understanding for completing the square",
+      "rationale": "Solving by factoring and by completing the square are different methods. Completing the square uses a perfect-square pattern and the Square Root Property.",
       "sourceRefs": [
         {
           "source": "curriculum",
-          "note": "Module 1 lesson sequencing and content dependencies"
+          "note": "Reveal Integrated Math III, printed pp. 35–36, Lesson 1-5, Examples 4, 5, 7, and 8"
         }
       ]
     },

@@ -5,8 +5,8 @@ const args = process.argv.slice(2);
 const urlArgument = args.find((argument) => !argument.startsWith("--"));
 const lessonArgument = args.find((argument) => argument.startsWith("--lesson="));
 const lesson = lessonArgument?.split("=")[1] ?? "1-1";
-const exampleCounts = { "1-1": 6, "1-2": 5, "1-3": 7, "1-4": 7 };
-assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1, 1-2, 1-3, or 1-4.");
+const exampleCounts = { "1-1": 6, "1-2": 5, "1-3": 7, "1-4": 7, "1-5": 11 };
+assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1, 1-2, 1-3, 1-4, or 1-5.");
 const lessonNumber = Number(lesson.split("-")[1]);
 const url = new URL(urlArgument ?? "http://127.0.0.1:4177/");
 const modes = ["worked", "guided", "independent"];
@@ -198,7 +198,7 @@ try {
               );
             }
             assert.ok(await content.locator(".katex").count(), "Worked math does not render.");
-            if (lesson === "1-3" || lesson === "1-4") {
+            if (lessonNumber >= 3) {
               assert.ok(steps.length >= 3, "Worked must show each calculation in steps.");
               assert.ok(
                 (await content.locator(".katex-display").count()) >= 2,
@@ -241,7 +241,7 @@ try {
                 0,
                 "Independent shows Guided hint controls.",
               );
-              if (lesson === "1-4") {
+              if (lessonNumber >= 4) {
                 assert.ok(
                   props.fields.every(({ hint }) => !hint),
                   "Independent includes Guided hints in public props.",
@@ -275,7 +275,7 @@ try {
                 "Practice has no visible response fields.",
               );
             }
-            if (lesson === "1-3" || lesson === "1-4") {
+            if (lessonNumber >= 3) {
               assert.ok(await content.locator(".katex").count(), "Practice math does not render.");
               const responseIds = props.fields.map(({ id }) => id);
               if (lesson === "1-3") {
@@ -284,7 +284,7 @@ try {
                   lesson13RequiredFields[number],
                   "Required responses are missing or out of order.",
                 );
-              } else {
+              } else if (lesson === "1-4") {
                 assert.equal(new Set(responseIds).size, responseIds.length, "Response IDs repeat.");
                 for (const id of lesson14RequiredFields[number]) {
                   assert.ok(responseIds.includes(id), `Practice requires a response for ${id}.`);
@@ -298,7 +298,7 @@ try {
                 await hint.locator("summary").click();
                 assert.ok(await hint.locator("p").isVisible(), "The Guided hint cannot be opened.");
               }
-              const sample = lesson === "1-4" ? "(2x-1)(x+3)=0" : "-3/2 + 4i";
+              const sample = lessonNumber >= 4 ? "(x-3/2)^2=9" : "-3/2 + 4i";
               for (const { label } of props.fields) {
                 const response = form.getByLabel(label, { exact: true });
                 assert.equal(

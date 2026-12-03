@@ -2,6 +2,8 @@ import { normalizeSeedProps } from "../../lib/activities/seed-props";
 import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 import { SeedActivityContent } from "./types";
+import { seedLesson15PracticeV2 } from "./seed_lesson_1_2_practice";
+import { v } from "convex/values";
 
 interface SeedLesson5Result {
   lessonId: Id<"lessons">;
@@ -16,6 +18,12 @@ interface SeedLesson5Result {
  */
 export const seedLesson5 = internalMutation({
   args: {},
+  returns: v.object({
+    lessonId: v.id("lessons"),
+    lessonVersionId: v.id("lesson_versions"),
+    phasesCreated: v.number(),
+    activitiesCreated: v.number(),
+  }),
   handler: async (ctx): Promise<SeedLesson5Result> => {
     const now = Date.now();
     const lessonSlug = "module-1-lesson-5";
@@ -40,8 +48,8 @@ export const seedLesson5 = internalMutation({
 
     const existingLessonVersion = await ctx.db
       .query("lesson_versions")
-      .withIndex("by_lesson", (q) => q.eq("lessonId", lessonId))
-      .first();
+      .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lessonId).eq("version", 1))
+      .unique();
 
     const lessonVersionId: Id<"lesson_versions"> = existingLessonVersion
       ? existingLessonVersion._id
@@ -629,6 +637,7 @@ export const seedLesson5 = internalMutation({
       }
     }
 
+    await seedLesson15PracticeV2(ctx, lessonId, now);
     return {
       lessonId,
       lessonVersionId,

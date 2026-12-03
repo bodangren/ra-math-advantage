@@ -36,21 +36,24 @@ describe('IM3 approved readiness graph boundary', () => {
     expect(graph.edges).toEqual([]);
   });
 
-  it('keeps Lesson 1-2 graphing as support without blocking Lesson 1-4 factoring', () => {
-    const graphing = node('math.im3.skill.1.2.solve-quadratic-equations-by-graphing', 'draft');
-    const factoring = node('math.im3.skill.1.4.solve-quadratic-equations-by-factoring');
+  it.each([
+    ['1.2.solve-quadratic-equations-by-graphing', '1.4.solve-quadratic-equations-by-factoring'],
+    ['1.4.solve-quadratic-equations-by-factoring', '1.5.solve-quadratic-equations-by-completing-the-square'],
+  ])('keeps %s as support without blocking %s', (source, target) => {
+    const priorMethod = node(`math.im3.skill.${source}`, 'draft');
+    const nextMethod = node(`math.im3.skill.${target}`);
     const connectsLessons = (item: { sourceId: string; targetId: string }) =>
-      item.sourceId === graphing.id && item.targetId === factoring.id;
+      item.sourceId === priorMethod.id && item.targetId === nextMethod.id;
     const lessonEdges = loadFullCurriculumGraph().edges.filter(connectsLessons);
     expect(lessonEdges.map((item) => item.type)).toEqual(['supports']);
     expect(moduleOneEdges.edges.filter(connectsLessons).map((item) => item.type)).toEqual(['supports']);
-    expect(srsInput.srsInputs.find((item) => item.nodeId === factoring.id)?.prerequisites).toEqual([]);
+    expect(srsInput.srsInputs.find((item) => item.nodeId === nextMethod.id)?.prerequisites).toEqual([]);
 
     const readiness = projectApprovedReadinessGraph({
-      nodes: [graphing, factoring],
+      nodes: [priorMethod, nextMethod],
       edges: lessonEdges,
     });
-    expect(readiness.nodes.map((item) => item.id)).toEqual([factoring.id]);
+    expect(readiness.nodes.map((item) => item.id)).toEqual([nextMethod.id]);
     expect(readiness.edges).toEqual([]);
   });
 

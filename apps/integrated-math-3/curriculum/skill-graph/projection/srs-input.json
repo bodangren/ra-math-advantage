@@ -281,9 +281,7 @@
       "standards": [
         "math.standard.ccss.hsa-rei-b-4"
       ],
-      "prerequisites": [
-        "math.im3.skill.1.4.solve-quadratic-equations-by-factoring"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
