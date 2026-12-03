@@ -178,6 +178,7 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
     "seed_lesson_2_4.ts": ["lesson24Example", 21, 15],
     "seed_lesson_2_5.ts": ["lesson25Example", 14, 9],
     "seed_lesson_3_1.ts": ["lesson31Example", 11, 6],
+    "seed_lesson_3_2.ts": ["lesson32Example", 27, 21],
   } as const;
   const revision = lessonRevisions[file as keyof typeof lessonRevisions];
   if (revision) {
@@ -189,6 +190,16 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
     expect(revised.filter((phase) => phase.data.metadata?.[exampleKey])).toHaveLength(
       examplePhases,
     );
+    if (file === "seed_lesson_3_2.ts") {
+      const learn = revised.find(
+        (phase) => phase.data.title === "Learn: Solving Polynomial Equations in Quadratic Form",
+      );
+      const text = rows.find(
+        (row) => row.table === "phase_sections" && row.data.phaseVersionId === learn?.id,
+      )?.data.content?.markdown;
+      expect(text).toContain("$2u^2+u+9$");
+      expect(text).toContain("$12u^2-20u+6$");
+    }
     const firstWrite = structuredClone(rows);
     await seed._handler({ db }, {});
     expect(rows).toEqual(firstWrite);

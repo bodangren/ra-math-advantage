@@ -20,25 +20,17 @@ const exampleCounts = {
   "2-4": 5,
   "2-5": 3,
   "3-1": 2,
+  "3-2": 7,
 };
-assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=3-1.");
+assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=3-2.");
 const lessonNumber = Number(lesson.split("-")[1]);
 const lesson18Examples =
   lesson === "1-8" ? (await import("../curriculum/lesson-1-8-revised.ts")).lesson18Examples : [];
-const polynomialExamples =
-  lesson === "2-1"
-    ? (await import("../curriculum/lesson-2-1-revised.ts")).lesson21Examples
-    : lesson === "2-2"
-      ? (await import("../curriculum/lesson-2-2-revised.ts")).lesson22Examples
-      : lesson === "2-3"
-        ? (await import("../curriculum/lesson-2-3-revised.ts")).lesson23Examples
-        : lesson === "2-4"
-          ? (await import("../curriculum/lesson-2-4-revised.ts")).lesson24Examples
-          : lesson === "2-5"
-            ? (await import("../curriculum/lesson-2-5-revised.ts")).lesson25Examples
-            : lesson === "3-1"
-              ? (await import("../curriculum/lesson-3-1-revised.ts")).lesson31Examples
-              : [];
+const polynomialExamples = lesson.startsWith("1-")
+  ? []
+  : (await import(`../curriculum/lesson-${lesson}-revised.ts`))[
+      `lesson${lesson.replace("-", "")}Examples`
+    ];
 const url = new URL(urlArgument ?? "http://127.0.0.1:4177/");
 const modes = ["worked", "guided", "independent"];
 const requirements = [
@@ -605,7 +597,7 @@ try {
                 "The division layout is missing.",
               );
             }
-            if (lesson === "2-4" || lesson === "2-5") {
+            if (["2-4", "2-5", "3-2"].includes(lesson)) {
               const overflows = await content
                 .locator(".katex-display")
                 .evaluateAll(

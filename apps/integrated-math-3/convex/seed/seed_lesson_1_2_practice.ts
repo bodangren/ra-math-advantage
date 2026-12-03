@@ -11,6 +11,7 @@ import { lesson23Examples } from "../../curriculum/lesson-2-3-revised";
 import { lesson24Examples } from "../../curriculum/lesson-2-4-revised";
 import { lesson25Examples } from "../../curriculum/lesson-2-5-revised";
 import { lesson31Examples } from "../../curriculum/lesson-3-1-revised";
+import { lesson32Examples, quadraticFormLearn } from "../../curriculum/lesson-3-2-revised";
 import type { Lesson11Example } from "../../lib/activities/lesson-1-1-practice";
 import {
   LESSON11_COMPONENT,
@@ -279,6 +280,21 @@ export async function seedLesson31PracticeV2(
   });
 }
 
+export async function seedLesson32PracticeV2(
+  ctx: MutationCtx,
+  lessonId: Id<"lessons">,
+  now = Date.now(),
+): Promise<Id<"lesson_versions">> {
+  return seedLessonPracticeV2(ctx, lessonId, now, {
+    moduleNumber: 3,
+    lessonNumber: 2,
+    title: "Solving Polynomial Equations Algebraically",
+    description: "Students factor and use quadratic form to solve polynomial equations.",
+    examples: lesson32Examples,
+    revisedLearn: quadraticFormLearn,
+  });
+}
+
 async function seedLessonPracticeV2(
   ctx: MutationCtx,
   lessonId: Id<"lessons">,
@@ -289,6 +305,7 @@ async function seedLessonPracticeV2(
     title: string;
     description: string;
     examples: readonly Example[];
+    revisedLearn?: { title: string; markdown: string };
   },
 ): Promise<Id<"lesson_versions">> {
   const moduleNumber = config.moduleNumber ?? 1;
@@ -481,6 +498,14 @@ async function seedLessonPracticeV2(
       .withIndex("by_phase_version", (q) => q.eq("phaseVersionId", sourcePhase._id))
       .collect();
     for (const section of sections) {
+      const revision = config.revisedLearn;
+      const content =
+        revision &&
+        sourcePhase.title === revision.title &&
+        section.sectionType === "text" &&
+        section.sequenceOrder === 1
+          ? { markdown: revision.markdown }
+          : section.content;
       const found = await ctx.db
         .query("phase_sections")
         .withIndex("by_phase_version_and_sequence", (q) =>
@@ -494,12 +519,12 @@ async function seedLessonPracticeV2(
           phaseVersionId: phaseId,
           sequenceOrder: section.sequenceOrder,
           sectionType: section.sectionType,
-          content: section.content,
+          content,
           createdAt: now,
         });
       } else if (
         found[0].sectionType !== section.sectionType ||
-        !sameStoredContent(found[0].content, section.content)
+        !sameStoredContent(found[0].content, content)
       ) {
         throw new Error(
           `${lessonLabel} v2 phase ${phaseNumber} conflicts with legacy section content`,

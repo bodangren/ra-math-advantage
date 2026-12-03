@@ -34,49 +34,74 @@
         "printedPages": "124",
         "objective": "Factor the sum and difference of cubes.",
         "graphExampleId": "math.us-hs.example.im3.3.2.003",
-        "moduleObjective": "IM3-M03-O02"
+        "moduleObjective": "IM3-M03-O02",
+        "worksheetExercises": "1–2 (Guided), 4 and 31 (Independent)",
+        "graphNote": "The staged factoring skill covers the general method. The cube identities need explicit scope. Live mastery credit is unverified.",
+        "commonCore": "Common Core A-SSE.A.2, use algebraic structure"
       },
       {
         "number": 2,
         "printedPages": "124",
         "objective": "Factor a polynomial by grouping.",
         "graphExampleId": "math.us-hs.example.im3.3.2.004",
-        "moduleObjective": "IM3-M03-O02"
+        "moduleObjective": "IM3-M03-O02",
+        "worksheetExercises": "8 (Guided), 7 (Independent)",
+        "skillId": "math.us-hs.skill.factor-polynomials-using-gcf-grouping-trinomials-and-differe",
+        "graphNote": "The graph binding is staged. Live mastery credit is unverified.",
+        "commonCore": "Common Core A-SSE.A.2, use algebraic structure"
       },
       {
         "number": 3,
         "printedPages": "124",
         "objective": "Factor completely by using square and cube identities.",
         "graphExampleId": "math.us-hs.example.im3.3.2.005",
-        "moduleObjective": "IM3-M03-O02"
+        "moduleObjective": "IM3-M03-O02",
+        "worksheetExercises": "3 (Guided), 29 (Independent)",
+        "graphNote": "The staged factoring skill covers the general method. The cube identities need explicit scope. Live mastery credit is unverified.",
+        "commonCore": "Common Core A-SSE.A.2, use algebraic structure"
       },
       {
         "number": 4,
         "printedPages": "125",
         "objective": "Factor a polynomial equation and find all roots.",
         "graphExampleId": "math.us-hs.example.im3.3.2.006",
-        "moduleObjective": "IM3-M03-O02"
+        "moduleObjective": "IM3-M03-O02",
+        "worksheetExercises": "13 (Independent)",
+        "skillId": "math.us-hs.skill.solve-polynomial-equations-by-factoring-using-the-zero-produ",
+        "graphNote": "The graph binding is staged. Live mastery credit is unverified.",
+        "commonCore": "Common Core A-SSE.A.2, use algebraic structure; A-APR.B.3, use factors and zeros"
       },
       {
         "number": 5,
         "printedPages": "125",
         "objective": "Build and solve a volume equation. Check the feasible cube dimensions.",
         "graphExampleId": "math.us-hs.example.im3.3.2.007",
-        "moduleObjective": "IM3-M03-O02"
+        "moduleObjective": "IM3-M03-O02",
+        "worksheetExercises": "15 (Guided), 34a–b (Independent)",
+        "skillId": "math.us-hs.skill.solve-polynomial-equations-by-factoring-using-the-zero-produ",
+        "graphNote": "The graph binding is staged. Live mastery credit is unverified.",
+        "commonCore": "Common Core A-SSE.A.2, use algebraic structure; A-APR.B.3, use factors and zeros; A-CED.A.1, model the situation with an equation"
       },
       {
         "number": 6,
         "printedPages": "126",
         "objective": "Write an expression in quadratic form when a substitution works.",
         "graphExampleId": "math.us-hs.example.im3.3.2.008",
-        "moduleObjective": "IM3-M03-O03"
+        "moduleObjective": "IM3-M03-O03",
+        "worksheetExercises": "19–20 (Independent)",
+        "graphNote": "The staged quadratic-form skill requires solving. This task stops at selecting or rejecting a substitution. Live mastery credit is unverified.",
+        "commonCore": "Common Core A-SSE.A.2, use algebraic structure"
       },
       {
         "number": 7,
         "printedPages": "126",
         "objective": "Use quadratic form to solve a polynomial equation over the complex numbers.",
         "graphExampleId": "math.us-hs.example.im3.3.2.009",
-        "moduleObjective": "IM3-M03-O03"
+        "moduleObjective": "IM3-M03-O03",
+        "worksheetExercises": "23 (Independent)",
+        "skillId": "math.us-hs.skill.solve-polynomial-equations-by-writing-them-in-quadratic-form",
+        "graphNote": "The graph binding is staged. Live mastery credit is unverified.",
+        "commonCore": "Common Core A-SSE.A.2, use algebraic structure; A-REI.B.4b, solve a quadratic including nonreal solutions"
       }
     ]
   },

@@ -11,6 +11,7 @@ describe("expanded polynomial answers", () => {
     ["15 + 11*x + x^2", "x²+11x+15"],
     ["a¹²z*b^2/2 − 1/3", "-2/6 + .5b²za^12"],
     ["z − x + 0.25", "1/4 - x + z"],
+    ["400 + 20L + L²", "L^2+20L+400"],
     ["0", "0"],
   ])("accepts %s as %s", (raw, expected) => {
     expect(matchesExpandedPolynomial(raw, expected)).toBe(true);
@@ -33,6 +34,7 @@ describe("expanded polynomial answers", () => {
     ["1 1x", "11x"],
     ["9007199254740993x", "9007199254740992x"],
     ["0.3333333333333333x", "x/3"],
+    ["l²", "L²"],
   ])("rejects %s as %s", (raw, expected) => {
     expect(matchesExpandedPolynomial(raw, expected)).toBe(false);
   });

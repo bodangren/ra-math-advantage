@@ -46,7 +46,7 @@ function readTerms(raw: string): Map<string, Fraction> | null {
 
     const factors = new Map<string, string>();
     while (rest) {
-      const factor = rest.match(/^([a-z])(?:\^(\d+))?/);
+      const factor = rest.match(/^([A-Za-z])(?:\^(\d+))?/);
       if (!factor || factors.has(factor[1])) return null;
       const power = (factor[2] ?? "1").replace(/^0+(?=\d)/, "");
       factors.set(factor[1], power);
@@ -96,7 +96,7 @@ export function parseExpandedUnivariatePolynomial(raw: unknown): number[] | unde
   const coefficients = [0, 0, 0, 0, 0];
   let variable: string | undefined;
   for (const [monomial, fraction] of terms) {
-    const factor = monomial.match(/^([a-z])(\d*)$/);
+    const factor = monomial.match(/^([A-Za-z])(\d*)$/);
     if (monomial && !factor) return;
     const currentVariable = factor?.[1];
     const degree = factor ? Number(factor[2] || 1) : 0;
@@ -112,12 +112,21 @@ export function parseExpandedUnivariatePolynomial(raw: unknown): number[] | unde
   return coefficients;
 }
 
-/** Checks that both answers have exactly one term per monomial, with equal rational coefficients. */
+/** Compares expanded terms and, for equations, preserves the required side of each term. */
 export function matchesExpandedPolynomial(
   raw: unknown,
   expected: string,
   functionForm = false,
 ): boolean {
+  const requiredSides = expected.split("=");
+  if (requiredSides.length === 2) {
+    if (typeof raw !== "string" || raw.length > 512) return false;
+    const inputSides = raw.replace(/(?<=\d),(?=\d{3}(?:\D|$))/g, "").split("=");
+    return (
+      inputSides.length === 2 &&
+      requiredSides.every((side, index) => matchesExpandedPolynomial(inputSides[index], side))
+    );
+  }
   if (typeof raw !== "string" && (typeof raw !== "number" || !Number.isFinite(raw))) return false;
   // Print numeric constants without an exponent marker, which is also a valid variable.
   const input =

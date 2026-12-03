@@ -1,0 +1,247 @@
+{
+  "lesson-3-2-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows a sum and a difference of cubes. Checks the common factor and calculates each remaining factor.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student identifies the cube bases and supplies both factorizations. Correct and incorrect responses restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Requires both cube formulas with two distinct common factors. Correct and incorrect responses restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-3-2-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Regroups the terms and shows which factor each group shares.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Requires factors from both groups and their common trinomial. Correct and incorrect responses restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Requires grouping and a further difference-of-squares factorization. Correct and incorrect responses restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-3-2-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Uses the difference of squares first and then applies both cube formulas.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Requires the common factor, both cubic factors, and their complete factorizations. Correct and incorrect responses restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "A fresh sixth-degree expression requires both factoring steps. Correct and incorrect responses restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-3-2-example-4": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Uses grouping, the difference of squares, and the Zero Product Property to find all three roots.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses the printed Check. Requires factors from both groups and all three solutions. Correct and incorrect responses restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Requires the common power of t, both linear factors, three distinct roots, and the multiplicity of zero. Correct and incorrect responses restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-3-2-example-5": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Builds and solves the volume equation. Checks why only the positive real root gives lengths.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Requires an expanded volume equation, the complex root pair, and both physical lengths. Correct and incorrect responses restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The complete volume equation is required. The grader accepts an equivalent rational coefficient and rejects an expression without equality. Correct and incorrect responses restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-3-2-example-6": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows two valid quadratic substitutions and a case where the powers do not permit one.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Requires a substitution and resulting quadratic, then compares the powers in a different expression. Correct and incorrect responses restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Requires the quadratic form and an exponent comparison that rules out a second case. Correct and incorrect responses restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-3-2-example-7": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Uses quadratic form, substitutes back, and identifies both real and both nonreal roots.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Requires a substitution, both factors, both values of u, and the real and nonreal solutions. Correct and incorrect responses restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Requires the student to choose u and find the radicands for both root pairs. Correct and incorrect responses restored after reload.",
+      "critical": []
+    }
+  }
+}

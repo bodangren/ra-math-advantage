@@ -1,7 +1,10 @@
 import { normalizeSeedProps } from "../../lib/activities/seed-props";
+import { v } from "convex/values";
 import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 import { SeedActivityContent } from "./types";
+import { seedLesson32PracticeV2 } from "./seed_lesson_1_2_practice";
+import { quadraticFormLearn } from "../../curriculum/lesson-3-2-revised";
 
 interface SeedLesson3_2Result {
   lessonId: Id<"lessons">;
@@ -16,6 +19,12 @@ interface SeedLesson3_2Result {
  */
 export const seedLesson3_2 = internalMutation({
   args: {},
+  returns: v.object({
+    lessonId: v.id("lessons"),
+    lessonVersionId: v.id("lesson_versions"),
+    phasesCreated: v.number(),
+    activitiesCreated: v.number(),
+  }),
   handler: async (ctx): Promise<SeedLesson3_2Result> => {
     const now = Date.now();
     const lessonSlug = "module-3-lesson-2";
@@ -40,8 +49,8 @@ export const seedLesson3_2 = internalMutation({
 
     const existingLessonVersion = await ctx.db
       .query("lesson_versions")
-      .withIndex("by_lesson", (q) => q.eq("lessonId", lessonId))
-      .first();
+      .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lessonId).eq("version", 1))
+      .unique();
 
     const lessonVersionId: Id<"lesson_versions"> = existingLessonVersion
       ? existingLessonVersion._id
@@ -333,7 +342,7 @@ export const seedLesson3_2 = internalMutation({
       },
       {
         phaseNumber: 9,
-        title: "Learn: Solving Polynomial Equations in Quadratic Form",
+        title: quadraticFormLearn.title,
         phaseType: "learn" as const,
         estimatedMinutes: 15,
         sections: [
@@ -341,8 +350,7 @@ export const seedLesson3_2 = internalMutation({
             sequenceOrder: 1,
             sectionType: "text" as const,
             content: {
-              markdown:
-                "## Solving Polynomial Equations in Quadratic Form\n\nSome polynomials in $x$ can be rewritten in **quadratic form**.\n\n### Key Concept: Quadratic Form\n\nAn expression in quadratic form can be written as:\n\n$$au^2 + bu + c$$\n\nfor numbers $a$, $b$, and $c$, where $a \\neq 0$ and $u$ is some expression in $x$.\n\n### Examples of Quadratic Form\n\n- $2x^{10} + x^5 + 9 = (2x^5)^2 + (2x^5) + 9$ with $u = 2x^5$\n- $12x^6 - 20x^3 + 6 = 5(6x^3)^2 + 3(6x^3) - 28$ with $u = 6x^3$\n- $9x^6 - 4x^2 - 12$ cannot be written in quadratic form because $x^6 \\neq (x^2)^2$",
+              markdown: quadraticFormLearn.markdown,
             },
           },
         ],
@@ -553,6 +561,7 @@ export const seedLesson3_2 = internalMutation({
       }
     }
 
+    await seedLesson32PracticeV2(ctx, lessonId, now);
     return {
       lessonId,
       lessonVersionId,
