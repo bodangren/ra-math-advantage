@@ -1,3 +1,5 @@
+import type { RadicalVariable } from "./radical-function";
+
 /** A graph interval with closed finite endpoints and optional infinite endpoints. */
 export type ClosedGraphBounds = readonly [lower: number, upper: number];
 
@@ -85,7 +87,7 @@ export function parseRestrictedInverseExpression(
  */
 export function parseClosedDomainRay(
   input: unknown,
-  variable: "x" | "d" | "t" = "x",
+  variable: RadicalVariable = "x",
 ): ClosedGraphBounds | undefined {
   if (typeof input !== "string" || input.length > 80 || input.trim() === "") return undefined;
   const value = input

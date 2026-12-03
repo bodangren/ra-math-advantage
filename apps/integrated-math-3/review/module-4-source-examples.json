@@ -385,49 +385,77 @@
         "printedPages": "203",
         "objective": "Solve Square Root Equations",
         "graphExampleId": "math.us-hs.example.im3.4.6.029",
-        "moduleObjective": "IM3-M04-O09"
+        "moduleObjective": "IM3-M04-O09",
+        "worksheetExercises": "4 and 5",
+        "commonCore": "CCSS HSA-REI.A.2, direct alignment",
+        "skillId": "math.us-hs.skill.solve-radical-equations-by-isolating-the-radical-and-squarin",
+        "graphNote": "Earlier work with roots and graphs supports this example. The staged skill has no hard prerequisite edge. Exact signed-in mastery credit is pending."
       },
       {
         "number": 2,
-        "printedPages": "203",
+        "printedPages": "203–204",
         "objective": "Solve Cube Root Equations",
         "graphExampleId": "math.us-hs.example.im3.4.6.030",
-        "moduleObjective": "IM3-M04-O09"
+        "moduleObjective": "IM3-M04-O09",
+        "worksheetExercises": "10 and 11",
+        "commonCore": "CCSS HSA-REI.A.2, component coverage",
+        "skillId": "math.us-hs.skill.solve-radical-equations-in-one-variable-and-identify-extrane",
+        "graphNote": "Earlier work with roots and graphs supports this example. The staged skill has no hard prerequisite edge. Exact signed-in mastery credit is pending."
       },
       {
         "number": 3,
         "printedPages": "204",
         "objective": "Equations with Multiple Radicals",
         "graphExampleId": "math.us-hs.example.im3.4.6.031",
-        "moduleObjective": "IM3-M04-O09"
+        "moduleObjective": "IM3-M04-O09",
+        "worksheetExercises": "13 and 18",
+        "commonCore": "CCSS HSA-REI.A.2, direct alignment",
+        "skillId": "math.us-hs.skill.solve-radical-equations-in-one-variable-and-identify-extrane",
+        "graphNote": "Earlier work with roots and graphs supports this example. The staged skill has no hard prerequisite edge. Exact signed-in mastery credit is pending."
       },
       {
         "number": 4,
         "printedPages": "204",
         "objective": "Equations with Rational Exponents",
         "graphExampleId": "math.us-hs.example.im3.4.6.032",
-        "moduleObjective": "IM3-M04-O09"
+        "moduleObjective": "IM3-M04-O09",
+        "worksheetExercises": "19 and 20",
+        "commonCore": "CCSS HSA-REI.A.2, direct alignment",
+        "skillId": "math.us-hs.skill.solve-radical-equations-in-one-variable-and-identify-extrane",
+        "graphNote": "Earlier work with roots and graphs supports this example. The staged skill has no hard prerequisite edge. Exact signed-in mastery credit is pending."
       },
       {
         "number": 5,
         "printedPages": "205",
         "objective": "Use a Graphing Calculator",
         "graphExampleId": "math.us-hs.example.im3.4.6.033",
-        "moduleObjective": "IM3-M04-O08"
+        "moduleObjective": "IM3-M04-O08",
+        "worksheetExercises": "23 and 24",
+        "commonCore": "CCSS HSA-REI.D.11 and HSA-REI.A.2, mixed direct and component coverage",
+        "skillId": "math.us-hs.skill.solve-radical-equations-by-graphing-systems-of-equations",
+        "graphNote": "Earlier work with roots and graphs supports this example. The staged skill has no hard prerequisite edge. Exact signed-in mastery credit is pending. This task uses a related function’s zero. The staged systems skill covers a different graph method."
       },
       {
         "number": 6,
         "printedPages": "206",
         "objective": "Use a System of Equations",
         "graphExampleId": "math.us-hs.example.im3.4.6.034",
-        "moduleObjective": "IM3-M04-O08"
+        "moduleObjective": "IM3-M04-O08",
+        "worksheetExercises": "27 and 28",
+        "commonCore": "CCSS HSA-REI.D.11 and HSA-REI.A.2, mixed direct and component coverage",
+        "skillId": "math.us-hs.skill.solve-radical-equations-by-graphing-systems-of-equations",
+        "graphNote": "Earlier work with roots and graphs supports this example. The staged skill has no hard prerequisite edge. Exact signed-in mastery credit is pending."
       },
       {
         "number": 7,
         "printedPages": "206",
         "objective": "Confirm an Orbital-Distance Solution by Graphing",
         "graphExampleId": "math.us-hs.example.im3.4.6.035",
-        "moduleObjective": "IM3-M04-O09, IM3-M04-O08"
+        "moduleObjective": "IM3-M04-O09, IM3-M04-O08",
+        "worksheetExercises": "29 and 30",
+        "commonCore": "CCSS HSA-REI.D.11 and HSA-REI.A.2, component coverage",
+        "skillId": "math.us-hs.skill.apply-solving-radical-equations-to-real-world-problems-invol",
+        "graphNote": "Earlier work with roots and graphs supports this example. The staged skill has no hard prerequisite edge. Exact signed-in mastery credit is pending. Both practice prompts add graph confirmation to the Word contextual task."
       }
     ]
   }

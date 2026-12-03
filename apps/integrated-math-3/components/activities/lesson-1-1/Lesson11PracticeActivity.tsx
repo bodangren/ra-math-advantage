@@ -12,6 +12,7 @@ import {
   type PracticeSubmissionEnvelope,
 } from "@math-platform/practice-core/contract";
 import {
+  bisectGraphIntersection,
   bisectPolynomialIntersection,
   expandedPolynomialCoefficients,
   lesson11NumericInput,
@@ -332,9 +333,12 @@ export function Lesson11PracticeActivity({
       ];
     },
   );
+  const enteredRadicals = radicalFunctions.map(({ fieldId, variable }) =>
+    parseRadicalFunction(answers[fieldId], variable),
+  );
   const radicalCurves: FunctionPlot[] = radicalFunctions.flatMap(
-    ({ fieldId, domainFieldId, variable }) => {
-      const curve = parseRadicalFunction(answers[fieldId], variable);
+    ({ domainFieldId, variable }, index) => {
+      const curve = enteredRadicals[index];
       if (!graph || !curve || (plotInequality && !boundary)) return [];
       const domain = domainFieldId
         ? parseClosedDomainRay(answers[domainFieldId], variable)
@@ -347,7 +351,8 @@ export function Lesson11PracticeActivity({
         {
           expression: curve.expression,
           samplingBounds: [lower, upper],
-          color: "#12665a",
+          color: index === 0 ? "#12665a" : "#a44216",
+          ...(index > 0 ? { dashed: true } : {}),
           ...(plotInequality && boundary ? { dashed: boundary === "dashed" } : {}),
           ...(plotInequality && boundary && (shade === "above" || shade === "below")
             ? { shade }
@@ -395,7 +400,11 @@ export function Lesson11PracticeActivity({
     }
     if (
       findIntersections &&
-      (field === graph?.functionFields?.[0] || field === graph?.horizontalTargetField)
+      (field === graph?.functionFields?.[0] ||
+        field === graph?.horizontalTargetField ||
+        radicalFunctions.some(
+          ({ fieldId, domainFieldId }) => field === fieldId || field === domainFieldId,
+        ))
     ) {
       setPoints([]);
       setIntersectionMessage("");
@@ -421,7 +430,12 @@ export function Lesson11PracticeActivity({
     const coefficients = functionField
       ? expandedPolynomialCoefficients(answers[functionField])
       : undefined;
-    if (!coefficients) {
+    const [firstRadical, secondRadical] = enteredRadicals;
+    if (enteredRadicals.length && enteredRadicals.some((curve) => !curve)) {
+      setIntersectionMessage("Enter the radical function rules first.");
+      return;
+    }
+    if (!firstRadical && !coefficients) {
       setIntersectionMessage("Enter a valid polynomial in the first function field.");
       return;
     }
@@ -442,19 +456,37 @@ export function Lesson11PracticeActivity({
       );
       return;
     }
-    const crossing = bisectPolynomialIntersection(
-      coefficients,
-      crossingTarget,
-      intersectionLower,
-      intersectionUpper,
-      graph.domain,
-    );
-    if (crossing === null) {
+    let crossing: Point | null = null;
+    if (firstRadical) {
+      const evaluateSecond = secondRadical?.evaluate ?? (() => crossingTarget);
+      crossing = bisectGraphIntersection(
+        firstRadical.evaluate,
+        evaluateSecond,
+        intersectionLower,
+        intersectionUpper,
+        graph.domain,
+      );
+    } else if (coefficients) {
+      const x = bisectPolynomialIntersection(
+        coefficients,
+        crossingTarget,
+        intersectionLower,
+        intersectionUpper,
+        graph.domain,
+      );
+      if (x !== null) crossing = { x, y: crossingTarget };
+    }
+    if (!crossing) {
       setIntersectionMessage("These bounds do not straddle a graph crossing.");
       return;
     }
-    const point = { x: crossing, y: crossingTarget };
-    if (points.some(({ x, y }) => Math.abs(x - point.x) < 1e-8 && Math.abs(y - point.y) < 1e-8)) {
+    if (crossing.y < graph.range[0] || crossing.y > graph.range[1]) {
+      setIntersectionMessage("The crossing is outside the graph window.");
+      return;
+    }
+    if (
+      points.some(({ x, y }) => Math.abs(x - crossing.x) < 1e-8 && Math.abs(y - crossing.y) < 1e-8)
+    ) {
       setIntersectionMessage("This crossing is already marked.");
       return;
     }
@@ -462,7 +494,7 @@ export function Lesson11PracticeActivity({
       setIntersectionMessage("This graph has reached its point limit.");
       return;
     }
-    addPlotPoint(point);
+    addPlotPoint(crossing);
     setIntersectionMessage("Crossing marked on the graph.");
   }
 
@@ -521,6 +553,12 @@ export function Lesson11PracticeActivity({
               Your curve
             </li>
           )}
+        </ul>
+      )}
+      {radicalFunctions.length === 2 && (
+        <ul aria-label="Curve key" className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+          <li>Solid line · First function</li>
+          <li>Dashed line · Second function</li>
         </ul>
       )}
       {plot && !saved && !numberLineOnly && (
@@ -613,7 +651,7 @@ export function Lesson11PracticeActivity({
           )}
           axisLabels={graph.axisLabels}
           exactPointLabels={graph.coordinateEntry || findIntersections || polygonMode}
-          onPointAdd={addPlotPoint}
+          onPointAdd={findIntersections && radicalFunctions.length ? undefined : addPlotPoint}
           onPointRemove={(label) =>
             setPoints((current) =>
               polygonMode && label.startsWith("polygon-vertex-")
@@ -747,6 +785,7 @@ export function Lesson11PracticeActivity({
       {findIntersections && plot && !saved && (
         <section aria-label="Find a graph crossing" className="space-y-2">
           <p>Enter two x-bounds around one crossing, then mark it on the graph.</p>
+          <p>The graph tool rounds the crossing coordinates to the nearest hundredth.</p>
           <div className="flex flex-wrap items-end gap-2">
             {([0, 1] as const).map((index) => (
               <label key={index} className="w-36 space-y-1">

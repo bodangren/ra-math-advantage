@@ -1,5 +1,9 @@
 import { matchesExpandedPolynomial } from "./expanded-polynomial-answer";
-import { matchesRadicalFunction, parseRadicalFunction } from "./radical-function";
+import {
+  matchesRadicalFunction,
+  parseRadicalFunction,
+  type RadicalVariable,
+} from "./radical-function";
 import { parseClosedDomainRay, parseRestrictedInverseExpression } from "./restricted-inverse-graph";
 
 export { parseExpandedUnivariatePolynomial as expandedPolynomialCoefficients } from "./expanded-polynomial-answer";
@@ -43,7 +47,7 @@ type Lesson11Graph = {
     domainFieldId: string;
     kind: "polynomial" | "squareRoot";
   }[];
-  radicalFunctions?: { fieldId: string; domainFieldId?: string; variable?: "x" | "d" | "t" }[];
+  radicalFunctions?: { fieldId: string; domainFieldId?: string; variable?: RadicalVariable }[];
   functionTables?: {
     orientation?: "horizontal";
     rows: { input: number; fieldId: string }[];
@@ -244,6 +248,29 @@ export function bisectPolynomialIntersection(
   if (crossing === null) return null;
   const rounded = Math.round(crossing * 100) / 100;
   return Object.is(rounded, -0) ? 0 : rounded;
+}
+
+export function bisectGraphIntersection(
+  first: (input: number) => number,
+  second: (input: number) => number,
+  lower: number,
+  upper: number,
+  domain: readonly [number, number],
+): Point | null {
+  if (
+    ![lower, upper, ...domain].every(Number.isFinite) ||
+    lower < domain[0] ||
+    upper > domain[1] ||
+    lower >= upper
+  ) {
+    return null;
+  }
+  const x = bisectSignChange((input) => first(input) - second(input), lower, upper, true);
+  if (x === null) return null;
+  const y = first(x);
+  if (!Number.isFinite(y)) return null;
+  const round = (value: number) => Math.round(value * 100) / 100 || 0;
+  return { x: round(x), y: round(y) };
 }
 
 export function lesson11TableInputs(axis: unknown, rawOffsets: unknown): number[] {

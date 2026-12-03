@@ -70,7 +70,7 @@ export const lesson11PracticePropsSchema = z
               .object({
                 fieldId: z.string(),
                 domainFieldId: z.string().optional(),
-                variable: z.enum(["x", "d", "t"]).optional(),
+                variable: z.enum(["x", "d", "t", "b", "n", "v"]).optional(),
               })
               .strict(),
           )

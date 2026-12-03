@@ -1,0 +1,247 @@
+{
+  "lesson-4-6-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Isolates the square root, squares both sides, solves the linear equation, and checks the value in the original equation.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 4. Requires the isolated square root, squared equation, candidate, and original check. The signed-in app restored both grades and typed responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 5. Requires the equations and the checked solution set. The signed-in app restored both grades and typed responses.",
+      "critical": []
+    }
+  },
+  "lesson-4-6-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Isolates and cubes the odd root. Substitutes 21/2 and verifies the original equality.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 10. Requires the isolated cube root, cube step, signed candidate, and original check. The signed-in app restored both grades and typed responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 11. Requires the signed cube, candidate, and exact original output. The signed-in app restored both grades and typed responses.",
+      "critical": []
+    }
+  },
+  "lesson-4-6-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Explains the principal-root sign, shows the extraneous candidate, and verifies that the original sides are 5 and 1.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 13. Requires both radical steps, the inconsistent original outputs, and the checked set. The signed-in app restored both grades and typed responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 18. Requires checking a fractional candidate and rejecting it. The signed-in app restored both grades and typed responses.",
+      "critical": []
+    }
+  },
+  "lesson-4-6-example-4": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Uses the sixth power, solves the linear equation, and checks the candidate after substitution.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 19. The 6 is the index, and the radicand is y+2. Requires the exact candidate and original check. The signed-in app restored both grades and typed responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 20. Requires the fourth power, the linear solution, and both original sides. The signed-in app restored both grades and typed responses.",
+      "critical": []
+    }
+  },
+  "lesson-4-6-example-5": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows a related function, value table, graph zero, and exact check.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 23. Requires creating the related function and marking its zero through a valid bracket. The signed-in app restored both grades and the graph mark.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 24. Requires the related function and its negative zero. The signed-in app restored both grades and the graph mark.",
+      "critical": []
+    }
+  },
+  "lesson-4-6-example-6": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Graphs both sides over their individual domains and reads the solution from their crossing.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 27. The graph rejects invalid bounds and marks (1.23, 3.08) for bounds 1 and 2. The signed-in app restored both grades and the graph mark.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 28. Requires the rounded graph crossing and its exact algebraic coordinates. The signed-in app restored both grades and the graph mark.",
+      "critical": []
+    }
+  },
+  "lesson-4-6-example-7": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Checks the Mars distance by solving the radical equation and graphing the model and horizontal line.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 29. Requires the Heron equation, the graph crossing, the missing side, and the evaluated area. The signed-in app restored both grades and the graph mark.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 30. Requires the normalized cubic, exact and rounded radius, and a graph crossing. The graph rounds its marker to two decimal places. The signed-in app restored both grades and the graph mark.",
+      "critical": []
+    }
+  }
+}

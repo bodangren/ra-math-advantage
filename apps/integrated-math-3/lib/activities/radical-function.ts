@@ -1,13 +1,14 @@
 import { parseExpandedUnivariatePolynomial } from "./expanded-polynomial-answer";
 
 type Root = "sqrt" | "cbrt";
+export type RadicalVariable = "x" | "d" | "t" | "b" | "n" | "v";
 
 const decimal = String.raw`(?:\d+(?:\.\d*)?|\.\d+)`;
 const fraction = `${decimal}(?:/${decimal})?`;
 const coefficient = `(?:${fraction}|\\(${fraction}\\))`;
 const beforeRoot = new RegExp(`^(?:([+-]?${fraction})(?=[+-]))?([+-]?)(${coefficient})?\\*?$`);
 const afterRoot = new RegExp(`^(?:/(${decimal}))?([+-]${fraction})?$`);
-const functionHead = /^(?:y|[a-z]\(([xdt])\))=/;
+const functionHead = /^(?:y|[a-z]\(([a-z])\))=/;
 
 function quotient(value: string): number {
   const [numerator, denominator = "1"] = value.replace(/[()]/g, "").split("/");
@@ -15,7 +16,7 @@ function quotient(value: string): number {
 }
 
 /** Parse a scaled and shifted square root or cube root in one variable. */
-export function parseRadicalFunction(input: unknown, variable = "x") {
+export function parseRadicalFunction(input: unknown, variable: RadicalVariable = "x") {
   if (typeof input !== "string" || input.length > 160) return;
   const normalized = input
     .toLowerCase()
@@ -29,7 +30,7 @@ export function parseRadicalFunction(input: unknown, variable = "x") {
   if (head?.[1] && head[1] !== variable) return;
   const expression = normalized.slice(head?.[0].length ?? 0);
   const match = expression.match(/^([^a-z]*)(sqrt|cbrt)\(([^()]*)\)([^a-z]*)$/);
-  if (!match || !["x", "d", "t"].includes(variable)) return;
+  if (!match) return;
   const [, prefix, root, radicand, suffix] = match;
   const prefixParts = prefix.match(beforeRoot);
   const suffixParts = suffix.match(afterRoot);
@@ -73,7 +74,11 @@ export function parseRadicalFunction(input: unknown, variable = "x") {
 }
 
 /** Compare radical models after moving the scale factor inside the radical. */
-export function matchesRadicalFunction(input: unknown, target: string, variable = "x"): boolean {
+export function matchesRadicalFunction(
+  input: unknown,
+  target: string,
+  variable: RadicalVariable = "x",
+): boolean {
   const actual = parseRadicalFunction(input, variable);
   const expected = parseRadicalFunction(target, variable);
   if (!actual || !expected || actual.root !== expected.root || actual.shift !== expected.shift)
@@ -83,6 +88,6 @@ export function matchesRadicalFunction(input: unknown, target: string, variable 
   return actual.coefficients.every((value, i) => {
     const a = value * actual.scale ** index;
     const b = expected.coefficients[i] * expected.scale ** index;
-    return Math.abs(a - b) <= 1e-10 * Math.max(Math.abs(a), Math.abs(b));
+    return Number.isFinite(a) && Math.abs(a - b) <= 1e-10 * Math.max(Math.abs(a), Math.abs(b));
   });
 }

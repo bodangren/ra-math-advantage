@@ -20,6 +20,7 @@ import { lesson42Examples } from "../../curriculum/lesson-4-2-revised";
 import { lesson43Examples } from "../../curriculum/lesson-4-3-revised";
 import { lesson44Examples } from "../../curriculum/lesson-4-4-revised";
 import { lesson45Examples } from "../../curriculum/lesson-4-5-revised";
+import { lesson46Examples } from "../../curriculum/lesson-4-6-revised";
 import type { Lesson11Example } from "../../lib/activities/lesson-1-1-practice";
 import {
   LESSON11_COMPONENT,
@@ -412,6 +413,21 @@ export async function seedLesson45PracticeV2(
     title: "Operations with Radical Expressions",
     description: "Students simplify, combine, multiply, and rationalize radicals.",
     examples: lesson45Examples,
+  });
+}
+
+export async function seedLesson46PracticeV2(
+  ctx: MutationCtx,
+  lessonId: Id<"lessons">,
+  now = Date.now(),
+): Promise<Id<"lesson_versions">> {
+  return seedLessonPracticeV2(ctx, lessonId, now, {
+    moduleNumber: 4,
+    lessonNumber: 6,
+    title: "Solving Radical Equations",
+    description:
+      "Students solve radical equations algebraically and by graphing, and check solutions.",
+    examples: lesson46Examples,
   });
 }
 

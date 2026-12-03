@@ -280,7 +280,16 @@ const lesson11PracticePropsValidator = v.object({
           v.object({
             fieldId: v.string(),
             domainFieldId: v.optional(v.string()),
-            variable: v.optional(v.union(v.literal("x"), v.literal("d"), v.literal("t"))),
+            variable: v.optional(
+              v.union(
+                v.literal("x"),
+                v.literal("d"),
+                v.literal("t"),
+                v.literal("b"),
+                v.literal("n"),
+                v.literal("v"),
+              ),
+            ),
           }),
         ),
       ),
