@@ -199,7 +199,10 @@
         "objective": "Identify Geometric Sequences",
         "graphExampleId": "math.us-hs.example.im3.5.4.017",
         "moduleObjective": "IM3-M05-O06",
-        "commonCore": "CCSS F-IF.A.3 (component), F-BF.A.2 (component)"
+        "commonCore": "CCSS F-IF.A.3 (component), F-BF.A.2 (component)",
+        "worksheetExercises": "1, 2, 5, and 6",
+        "skillId": "math.us-hs.skill.generate-geometric-sequences",
+        "graphNote": "Classification uses successive ratios. The staged skill has no hard prerequisite edge. Exact signed-in mastery credit is pending."
       },
       {
         "number": 2,
@@ -207,7 +210,10 @@
         "objective": "Graph Geometric Sequences",
         "graphExampleId": "math.us-hs.example.im3.5.4.018",
         "moduleObjective": "IM3-M05-O06",
-        "commonCore": "CCSS F-IF.A.3 (component)"
+        "commonCore": "CCSS F-IF.A.3 (component)",
+        "worksheetExercises": "9 and 11",
+        "skillId": "math.us-hs.skill.generate-geometric-sequences",
+        "graphNote": "Graphing the six indexed terms is an exact capability gap. The staged skill has no hard prerequisite edge. Exact signed-in mastery credit is pending."
       },
       {
         "number": 3,
@@ -215,7 +221,10 @@
         "objective": "Find the nth Term of a Geometric Sequence",
         "graphExampleId": "math.us-hs.example.im3.5.4.019",
         "moduleObjective": "IM3-M05-O06",
-        "commonCore": "CCSS F-BF.A.2 (component)"
+        "commonCore": "CCSS F-BF.A.2 (component)",
+        "worksheetExercises": "13 and 14",
+        "skillId": "math.us-hs.skill.generate-geometric-sequences",
+        "graphNote": "Both application tasks use the general sequence skill. The staged skill has no hard prerequisite edge. Exact signed-in mastery credit is pending."
       },
       {
         "number": 4,
@@ -223,7 +232,10 @@
         "objective": "Write a Formula for the nth Term",
         "graphExampleId": "math.us-hs.example.im3.5.4.020",
         "moduleObjective": "IM3-M05-O06",
-        "commonCore": "CCSS F-BF.A.2 (component), HSF-LE.A.2 (component)"
+        "commonCore": "CCSS F-BF.A.2 (component), HSF-LE.A.2 (component)",
+        "worksheetExercises": "16, 17, 19, and 20",
+        "skillId": "math.us-hs.skill.generate-geometric-sequences",
+        "graphNote": "The sequence skill covers writing an explicit term rule. The staged skill has no hard prerequisite edge. Exact signed-in mastery credit is pending."
       },
       {
         "number": 5,
@@ -231,7 +243,10 @@
         "objective": "Convert Between Recursive and Explicit Forms",
         "graphExampleId": "math.us-hs.example.im3.5.4.021",
         "moduleObjective": "IM3-M05-O06",
-        "commonCore": "CCSS F-BF.A.2 (component), F-IF.A.3 (component)"
+        "commonCore": "CCSS F-BF.A.2 (component), F-IF.A.3 (component)",
+        "worksheetExercises": "21–24",
+        "skillId": "math.us-hs.skill.generate-geometric-sequences",
+        "graphNote": "The sequence skill covers both recursive and explicit forms. The staged skill has no hard prerequisite edge. Exact signed-in mastery credit is pending."
       },
       {
         "number": 6,
@@ -239,7 +254,10 @@
         "objective": "Find Geometric Means",
         "graphExampleId": "math.us-hs.example.im3.5.4.022",
         "moduleObjective": "IM3-M05-O06",
-        "commonCore": "CCSS F-BF.A.2 (component)"
+        "commonCore": "CCSS F-BF.A.2 (component)",
+        "worksheetExercises": "25 and 26",
+        "skillId": "math.us-hs.skill.generate-geometric-sequences",
+        "graphNote": "The exact skill for multiple real geometric means is missing. The staged skill has no hard prerequisite edge. Exact signed-in mastery credit is pending."
       },
       {
         "number": 7,
@@ -247,7 +265,10 @@
         "objective": "Real-World Series Applications",
         "graphExampleId": "math.us-hs.example.im3.5.4.023",
         "moduleObjective": "IM3-M05-O08",
-        "commonCore": "CCSS HSA-SSE.B.4 (component)"
+        "commonCore": "CCSS HSA-SSE.B.4 (component)",
+        "worksheetExercises": "29 and 64a–b",
+        "skillId": "math.us-hs.skill.find-sums-of-geometric-series",
+        "graphNote": "Word exercise 29 specifies minutes. The cumulative series uses minutes. The staged skill has no hard prerequisite edge. Exact signed-in mastery credit is pending."
       },
       {
         "number": 8,
@@ -255,7 +276,10 @@
         "objective": "Find the First Term of a Geometric Series",
         "graphExampleId": "math.us-hs.example.im3.5.4.024",
         "moduleObjective": "IM3-M05-O08",
-        "commonCore": "CCSS HSA-SSE.B.4 (component)"
+        "commonCore": "CCSS HSA-SSE.B.4 (component)",
+        "worksheetExercises": "30 and 31",
+        "skillId": "math.us-hs.skill.find-sums-of-geometric-series",
+        "graphNote": "Recovering the first term from a specified finite sum is an exact capability gap. The staged skill has no hard prerequisite edge. Exact signed-in mastery credit is pending."
       },
       {
         "number": 9,
@@ -263,7 +287,10 @@
         "objective": "Find a Geometric Sum in Sigma Notation",
         "graphExampleId": "math.us-hs.example.im3.5.4.025",
         "moduleObjective": "IM3-M05-O08",
-        "commonCore": "CCSS HSA-SSE.B.4 (component)"
+        "commonCore": "CCSS HSA-SSE.B.4 (component)",
+        "worksheetExercises": "34 and 35, with two local lower-index checks",
+        "skillId": "math.us-hs.skill.find-sums-of-geometric-series",
+        "graphNote": "Word exercises start at index 1. The labeled checks require a different lower index. Exact placement for the nonunit lower index is missing. The staged skill has no hard prerequisite edge. Exact signed-in mastery credit is pending."
       }
     ]
   },

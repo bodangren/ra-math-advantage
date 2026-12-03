@@ -24,7 +24,13 @@ type ExpectedAnswer =
   | string[]
   | { value: number; tolerance: number }
   | { polynomial: string };
-type Lesson11Field = { id: string; label: string; hint?: string; answer: ExpectedAnswer };
+type Lesson11Field = {
+  id: string;
+  label: string;
+  hint?: string;
+  answer: ExpectedAnswer;
+  answerFormat?: "numberSet";
+};
 type PracticeTable = { rows: { input: string; fieldId: string }[] };
 type Lesson11Graph = {
   domain: [number, number];
@@ -44,6 +50,7 @@ type Lesson11Graph = {
   instruction?: string;
   fitDegree?: 1 | 3 | 4;
   freePlot?: boolean;
+  discretePoints?: boolean;
   coordinateEntry?: boolean;
   findIntersections?: boolean;
   horizontalTargetField?: string;
@@ -145,6 +152,7 @@ export function publicLesson11Practice(practice: Lesson11Practice): Lesson11Publ
     ...(graph.instruction ? { instruction: graph.instruction } : {}),
     ...(graph.fitDegree ? { fitDegree: graph.fitDegree } : {}),
     ...(graph.freePlot ? { freePlot: true } : {}),
+    ...(graph.discretePoints ? { discretePoints: true } : {}),
     ...(graph.coordinateEntry ? { coordinateEntry: true } : {}),
     ...(graph.findIntersections ? { findIntersections: true } : {}),
     ...(graph.horizontalTargetField ? { horizontalTargetField: graph.horizontalTargetField } : {}),
@@ -376,6 +384,14 @@ function matches(raw: unknown, expected: ExpectedAnswer, functionForm = false): 
   });
 }
 
+function parseNumberSet(raw: unknown): Set<number> | null {
+  if (typeof raw !== "string" || raw.length > 240) return null;
+  const text = raw.trim();
+  const entries = /^\{.*\}$/.test(text) ? text.slice(1, -1) : text;
+  const values = new Set(entries.split(",").map(lesson11NumericInput));
+  return values.has(NaN) ? null : values;
+}
+
 function samePoints(raw: unknown, expected: Point[]): boolean {
   return (
     Array.isArray(raw) &&
@@ -494,8 +510,21 @@ export function gradeLesson11Practice(
   for (const { domainFieldId, variable } of practice.graph?.exponentialFunctions ?? []) {
     if (domainFieldId) rayFields.set(domainFieldId, variable ?? "x");
   }
-  const parts = practice.fields.map(({ id, answer }) => {
+  const parts = practice.fields.map(({ id, answer, answerFormat }) => {
     const raw = answers[id];
+    if (answerFormat === "numberSet") {
+      const actual = parseNumberSet(raw);
+      const expected = parseNumberSet(answer);
+      return grade(
+        id,
+        Boolean(
+          actual &&
+          expected &&
+          actual.size === expected.size &&
+          [...expected].every((value) => actual.has(value)),
+        ),
+      );
+    }
     const rayVariable = rayFields.get(id);
     if (rayVariable && (typeof answer === "string" || Array.isArray(answer))) {
       const actual = parseDomainRay(raw, rayVariable);

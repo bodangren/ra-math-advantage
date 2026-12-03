@@ -1,0 +1,317 @@
+{
+  "lesson-5-4-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Calculates and compares all three successive ratios.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercises 1 and 2. Requires every ratio and both classifications. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercises 5 and 6. Requires every ratio, including the negative common ratio, and both classifications. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-5-4-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows six indexed table rows and six separate plotted points. Shows the domain and range. The table and graph fit at 390 pixels.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 9. Requires six separate points, the table, and both sets. The grade rejects an index of zero. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 11. Requires all six alternating points and both sets. Accepts a fractional value in a set in any order. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-5-4-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Identifies the first amount and Friday as the fifth term. Checks the formula by listing all five terms.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 13. Requires the generation index, model, substitution, and number of names. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 14. Requires the number of 18-month periods and the growth multiplier. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-5-4-example-4": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Uses the first two terms in one case and recovers the first term from a later index in the other.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercises 16 and 19. Supplies both original inputs and requires both rules. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercises 17 and 20. Requires each original rule, including the ratio with a fractional base. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-5-4-example-5": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Converts in both directions and gives the initial term and index limits.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercises 21 and 22. Shows both starting rules and requires both conversions. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercises 23 and 24. Checks both conversions and valid indices with a negative first term. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-5-4-example-6": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Uses the number of ratio steps and finds all four means between the given endpoints.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 25. Asks for both real ratios and checks the completed sequences. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 26. Requires both possible sequences including alternating signs. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-5-4-example-7": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Identifies all six row counts. Substitutes in the finite geometric sum and gives the total.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 29. Restores the exact six minute rows. Checks the 60-minute cumulative height and its target range. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 64a–b. Interprets the initial mileage and percent growth. Requires a ten-week sum. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-5-4-example-8": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Substitutes the sum, term count, and ratio, then isolates the first term.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 30. Checks the finite-sum factor and recovered first term. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 31. Checks the finite-sum factor and first term of one half. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-5-4-example-9": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Counts the terms from index 5 to 12 and finds the first included term before it sums.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 34 and a labeled shifted-index check. Grades the first included term and count. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 35 and a separate shifted-index check. Grades the first included term and count. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  }
+}

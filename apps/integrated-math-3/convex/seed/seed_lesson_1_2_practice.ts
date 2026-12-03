@@ -24,6 +24,7 @@ import { lesson46Examples } from "../../curriculum/lesson-4-6-revised";
 import { lesson51Examples } from "../../curriculum/lesson-5-1-revised";
 import { lesson52Examples } from "../../curriculum/lesson-5-2-revised";
 import { lesson53Examples } from "../../curriculum/lesson-5-3-revised";
+import { lesson54Examples } from "../../curriculum/lesson-5-4-revised";
 import type { Lesson11Example } from "../../lib/activities/lesson-1-1-practice";
 import {
   LESSON11_COMPONENT,
@@ -475,6 +476,21 @@ export async function seedLesson53PracticeV2(
     description:
       "Students simplify expressions with e, graph natural exponential functions, and apply continuous growth.",
     examples: lesson53Examples,
+  });
+}
+
+export async function seedLesson54PracticeV2(
+  ctx: MutationCtx,
+  lessonId: Id<"lessons">,
+  now = Date.now(),
+): Promise<Id<"lesson_versions">> {
+  return seedLessonPracticeV2(ctx, lessonId, now, {
+    moduleNumber: 5,
+    lessonNumber: 4,
+    title: "Geometric Sequences and Series",
+    description:
+      "Students graph geometric sequences, write and convert formulas, and evaluate finite geometric sums.",
+    examples: lesson54Examples,
   });
 }
 

@@ -33,8 +33,9 @@ const exampleCounts = {
   "5-1": 8,
   "5-2": 4,
   "5-3": 4,
+  "5-4": 9,
 };
-assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=5-3.");
+assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=5-4.");
 const lessonNumber = Number(lesson.split("-")[1]);
 const lesson18Examples =
   lesson === "1-8" ? (await import("../curriculum/lesson-1-8-revised.ts")).lesson18Examples : [];
@@ -459,7 +460,10 @@ async function checkPolynomialPractice(content, mode, number) {
     const bounds = await graph.boundingBox();
     const [left, right] = practice.graph.domain;
     const [bottom, top] = practice.graph.range;
-    for (const { x, y } of points) {
+    for (const [index, { x, y }] of points.entries()) {
+      if (practice.graph.discretePoints && index === points.length - 1) {
+        assert.ok(await submit.isDisabled(), "Practice accepted fewer than six discrete points.");
+      }
       if (practice.graph.coordinateEntry) {
         await form.getByLabel("x-coordinate", { exact: true }).fill(String(x));
         await form.getByLabel("y-coordinate", { exact: true }).fill(String(y));
@@ -502,6 +506,7 @@ async function checkPolynomialPractice(content, mode, number) {
     const fits =
       Boolean(practice.regression) ||
       (!practice.graph.freePlot &&
+        !practice.graph.discretePoints &&
         !practice.graph.polygonSizes &&
         (!enteredFunctions || Boolean(practice.graph.fitDegree)) &&
         points.length >= fitDegree + 1);
@@ -711,6 +716,7 @@ try {
                 "5-1",
                 "5-2",
                 "5-3",
+                "5-4",
               ].includes(lesson)
             ) {
               const overflows = await content
@@ -746,6 +752,13 @@ try {
               assert.equal(await curves.count(), [0, 0, 1, 1, 1, 3, 2, 1][number]);
               if ([2, 3, 5, 6].includes(number)) await content.getByRole("table").first().waitFor();
               if (number === 4) await graph.locator(".function-shade").waitFor();
+            }
+            if (lesson === "5-4" && number === 2) {
+              const graph = content.getByRole("img", { name: "Completed coordinate plane graph" });
+              await content.getByRole("table").waitFor();
+              assert.equal(await graph.locator(".point-marker").count(), 6);
+              assert.equal(await graph.locator(".function-curve").count(), 0);
+              assert.equal(await graph.locator(".polygon-line").count(), 0);
             }
             if (lesson === "5-3" && (number === 2 || number === 4)) {
               const graph = content.getByRole("img", { name: "Completed coordinate plane graph" });

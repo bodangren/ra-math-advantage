@@ -272,6 +272,7 @@ export function Lesson11PracticeActivity({
   const fitted =
     polygonMode ||
     freePlot ||
+    graph?.discretePoints ||
     regression ||
     findIntersections ||
     restrictedFunctions.length ||
