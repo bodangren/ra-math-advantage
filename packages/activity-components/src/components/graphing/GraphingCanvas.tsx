@@ -287,6 +287,11 @@ export function GraphingCanvas({
 
     const { canvasX: originX } = transformDataToCanvas(0, 0, domain, range, w, h);
     const { canvasY: originY } = transformDataToCanvas(0, 0, domain, range, w, h);
+    const xTitleY = axisLabels
+      ? originY > h - 40
+        ? 14
+        : h - 8
+      : Math.max(14, Math.min(h - 8, originY - 8));
 
     return (
       <>
@@ -310,7 +315,7 @@ export function GraphingCanvas({
         />
         {(unitGrid || axisLabels) && (
           <g fill="#374151" fontSize="13" fontWeight="600" aria-hidden="true">
-            <text x={w - 8} y={Math.max(14, Math.min(h - 8, originY - 8))} textAnchor="end">
+            <text x={w - 8} y={xTitleY} textAnchor="end">
               {axisLabels?.[0] ?? "x"}
             </text>
             <text x={Math.max(8, Math.min(w - 12, originX + 8))} y={14}>

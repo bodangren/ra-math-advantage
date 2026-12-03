@@ -1,0 +1,177 @@
+{
+  "lesson-3-5-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows the greatest common factor, the Zero Product Property, the nonreal roots, and all multiplicities.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Requires both factors and root counts for a polynomial with a triple real root. Correct and incorrect grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Requires the repeated quadratic factor and the counts for the repeated nonreal pair. Correct and incorrect grades restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-3-5-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Works out both sign-change counts and all possible real and nonreal counts.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Requires both sign sequences and all six valid count combinations. Correct and incorrect grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Requires both sign sequences and four combinations, in the specified order. Correct and incorrect grades restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-3-5-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Uses synthetic substitution and a quadratic quotient. Shows the table, only real crossing, and end behavior.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Requires each synthetic step, remaining roots, end behavior, and the two real crossings. Correct and incorrect grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Requires the real and nonreal roots, the graph crossing, and both ends of the cubic. Correct and incorrect grades restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-3-5-example-4": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Uses the given graph, its three zeros, and the y-intercept to calculate the scale and expand the polynomial.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Requires intercepts and factors from a supplied graph with an exact y-intercept. Correct and incorrect grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "A fresh graph supplies enough visible axis ticks and its y-intercept to determine all coefficients. Correct and incorrect grades restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-3-5-example-5": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows the upward-opening model and its reflection and checks the original prediction at zero price.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Requires both expanded models and both marked break-even points. The known profit at a single year lets the student choose the reasonable model and determine its full positive interval. Correct and incorrect grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Requires the model comparison at zero price, both graph crossings, and the open interval for positive profit. Correct and incorrect grades restored after reload.",
+      "critical": []
+    }
+  }
+}

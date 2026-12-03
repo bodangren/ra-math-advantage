@@ -178,35 +178,54 @@
         "printedPages": "144",
         "objective": "Solve a polynomial equation and state the number and type of roots.",
         "graphExampleId": "math.us-hs.example.im3.3.5.015",
-        "moduleObjective": "IM3-M03-O07, IM3-M03-O08"
+        "moduleObjective": "IM3-M03-O07, IM3-M03-O08",
+        "worksheetExercises": "3 (Guided), 16 (Independent)",
+        "commonCore": "Common Core N-CN.C.9 (+), use the Fundamental Theorem of Algebra; A-APR.B.3, identify zeros",
+        "skillId": "math.us-hs.skill.use-the-fundamental-theorem-of-algebra-to-determine-the-numb",
+        "graphNote": "The graph binding is staged. Live mastery credit is unverified."
       },
       {
         "number": 2,
         "printedPages": "144",
         "objective": "Use Descartes’ Rule of Signs to identify possible root counts.",
         "graphExampleId": "math.us-hs.example.im3.3.5.016",
-        "moduleObjective": "IM3-M03-O07"
+        "moduleObjective": "IM3-M03-O07",
+        "worksheetExercises": "22 (Independent)",
+        "commonCore": "Common Core N-CN.C.9 (+), component for classifying roots",
+        "graphNote": "The staged graph has no exact Descartes’ Rule of Signs skill. Live mastery credit is unverified."
       },
       {
         "number": 3,
         "printedPages": "145–146",
         "objective": "Use synthetic substitution to find all zeros.",
         "graphExampleId": "math.us-hs.example.im3.3.5.017",
-        "moduleObjective": "IM3-M03-O08"
+        "moduleObjective": "IM3-M03-O08",
+        "worksheetExercises": "30 (Independent)",
+        "commonCore": "Common Core A-APR.B.2 and A-APR.B.3, use synthetic substitution and zeros; N-CN.C.7, solve a quadratic over complex numbers",
+        "skillId": "math.us-hs.skill.determine-the-number-and-type-of-roots-of-polynomial-equatio",
+        "graphNote": "The graph binding is staged. Live mastery credit is unverified."
       },
       {
         "number": 4,
         "printedPages": "147",
         "objective": "Write a polynomial function from a graph and its zeros.",
         "graphExampleId": "math.us-hs.example.im3.3.5.018",
-        "moduleObjective": "IM3-M03-O08"
+        "moduleObjective": "IM3-M03-O08",
+        "worksheetExercises": "42 (Independent)",
+        "commonCore": "Common Core A-SSE.A.2 and A-APR.A.1, use algebraic structure and expand the factors",
+        "skillId": "math.us-hs.skill.write-polynomial-equations-given-zeros-or-a-graph-use-zeros",
+        "graphNote": "The graph binding is staged. Live mastery credit is unverified."
       },
       {
         "number": 5,
         "printedPages": "148",
         "objective": "Graph a polynomial function using its zeros and multiplicities.",
         "graphExampleId": "math.us-hs.example.im3.3.5.019",
-        "moduleObjective": "IM3-M03-O08"
+        "moduleObjective": "IM3-M03-O08",
+        "worksheetExercises": "45 (Guided), new practice problem (Independent)",
+        "commonCore": "Common Core A-APR.B.3 and F-IF.C.7c, use zeros to graph a polynomial in context",
+        "skillId": "math.us-hs.skill.write-polynomial-equations-given-zeros-or-a-graph-use-zeros",
+        "graphNote": "The graph binding is staged. Live mastery credit is unverified."
       }
     ]
   }

@@ -14,6 +14,7 @@ import { lesson31Examples } from "../../curriculum/lesson-3-1-revised";
 import { lesson32Examples, quadraticFormLearn } from "../../curriculum/lesson-3-2-revised";
 import { lesson33Examples } from "../../curriculum/lesson-3-3-revised";
 import { lesson34Examples } from "../../curriculum/lesson-3-4-revised";
+import { lesson35Examples } from "../../curriculum/lesson-3-5-revised";
 import type { Lesson11Example } from "../../lib/activities/lesson-1-1-practice";
 import {
   LESSON11_COMPONENT,
@@ -322,6 +323,20 @@ export async function seedLesson34PracticeV2(
     title: "The Remainder and Factor Theorems",
     description: "Students use synthetic substitution to evaluate polynomials and test factors.",
     examples: lesson34Examples,
+  });
+}
+
+export async function seedLesson35PracticeV2(
+  ctx: MutationCtx,
+  lessonId: Id<"lessons">,
+  now = Date.now(),
+): Promise<Id<"lesson_versions">> {
+  return seedLessonPracticeV2(ctx, lessonId, now, {
+    moduleNumber: 3,
+    lessonNumber: 5,
+    title: "Roots and Zeros",
+    description: "Students count and find polynomial roots and use zeros to graph models.",
+    examples: lesson35Examples,
   });
 }
 

@@ -23,8 +23,9 @@ const exampleCounts = {
   "3-2": 7,
   "3-3": 2,
   "3-4": 3,
+  "3-5": 5,
 };
-assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=3-4.");
+assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=3-5.");
 const lessonNumber = Number(lesson.split("-")[1]);
 const lesson18Examples =
   lesson === "1-8" ? (await import("../curriculum/lesson-1-8-revised.ts")).lesson18Examples : [];
@@ -334,6 +335,16 @@ async function checkPolynomialPractice(content, mode, number) {
     );
     assert.equal(await graph.locator("[aria-label^='Point at ']").count(), 0);
   }
+  if (lesson === "3-5" && number === 4) {
+    const graph = content.getByRole("img", { name: "Completed coordinate plane graph" });
+    await graph.locator(".function-curve").waitFor();
+    const ticks = await graph.locator(".tick-label").allTextContents();
+    for (const intercept of practice.fields[0].answer[0].split(",")) {
+      assert.ok(ticks.includes(intercept), `The graph needs the x-axis tick ${intercept}.`);
+    }
+    const { y } = practice.graph.points[0];
+    await graph.locator(`[aria-label="Point at 0, ${y}"]`).waitFor();
+  }
   for (const { label, answer } of practice.fields) {
     const input = form.getByLabel(label, { exact: true });
     assert.equal(await input.inputValue(), "");
@@ -368,7 +379,11 @@ async function checkPolynomialPractice(content, mode, number) {
     const graph = content.getByRole("img", { name: "Coordinate plane for graphing" });
     const curves = graph.locator(".function-curve");
     await curves.first().waitFor({ state: "attached" });
-    assert.equal(await curves.count(), practice.graph.horizontalTargetField ? 2 : 1);
+    const functionCount = practice.graph.functionFields.length;
+    assert.equal(
+      await curves.count(),
+      functionCount + Number(Boolean(practice.graph.horizontalTargetField)),
+    );
     assert.ok(await submit.isDisabled(), "Practice accepts a missing graph marking.");
     const lower = form.getByLabel("Lower x-bound");
     const upper = form.getByLabel("Upper x-bound");
@@ -599,7 +614,7 @@ try {
                 "The division layout is missing.",
               );
             }
-            if (["2-4", "2-5", "3-2", "3-3", "3-4"].includes(lesson)) {
+            if (["2-4", "2-5", "3-2", "3-3", "3-4", "3-5"].includes(lesson)) {
               const overflows = await content
                 .locator(".katex-display")
                 .evaluateAll(
@@ -610,6 +625,16 @@ try {
             }
             if (lesson === "3-3" && number === 2)
               await content.getByRole("table").first().waitFor();
+            if (lesson === "3-5") {
+              if (number === 2 || number === 3) await content.getByRole("table").first().waitFor();
+              if (number >= 3) {
+                const graph = content.getByRole("img", {
+                  name: "Completed coordinate plane graph",
+                });
+                await graph.locator(".function-curve").first().waitFor();
+                assert.equal(await graph.locator(".function-curve").count(), number === 5 ? 2 : 1);
+              }
+            }
             if (lesson === "3-1") {
               const graph = content.getByRole("img", { name: "Completed coordinate plane graph" });
               await graph.locator(".function-curve").first().waitFor();
