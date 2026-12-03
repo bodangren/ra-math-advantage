@@ -53,6 +53,7 @@ export const lesson11PracticePropsSchema = z
         discretePoints: z.boolean().optional(),
         coordinateEntry: z.boolean().optional(),
         findIntersections: z.boolean().optional(),
+        intersectionDigits: z.number().int().min(0).max(6).optional(),
         horizontalTargetField: z.string().optional(),
         functionFields: z.array(z.string()).optional(),
         restrictedFunctions: z

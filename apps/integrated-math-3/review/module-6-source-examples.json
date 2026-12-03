@@ -172,7 +172,10 @@
         "objective": "Evaluate Common Logarithms with a Calculator",
         "graphExampleId": "math.us-hs.example.im3.6.3.012",
         "commonCore": "CCSS HSF-BF.B.5 (component)",
-        "moduleObjective": "IM3-M06-O01"
+        "moduleObjective": "IM3-M06-O01",
+        "worksheetExercises": "1 and 6",
+        "skillId": "math.us-hs.skill.evaluate-and-convert-logarithmic-expressions",
+        "graphNote": "The exact course placement for calculator evaluation is pending."
       },
       {
         "number": 2,
@@ -180,7 +183,10 @@
         "objective": "Apply Common Logarithms to Real-World Problems",
         "graphExampleId": "math.us-hs.example.im3.6.3.013",
         "commonCore": "CCSS HSF-BF.B.5 (direct), HSF-IF.A.2 (direct)",
-        "moduleObjective": "IM3-M06-O04"
+        "moduleObjective": "IM3-M06-O04",
+        "worksheetExercises": "8 and 48",
+        "skillId": "math.us-hs.skill.evaluate-and-convert-logarithmic-expressions",
+        "graphNote": "The Word rate model tests the same conversion direction as Reveal. The exact contextual course placement is pending."
       },
       {
         "number": 3,
@@ -188,7 +194,10 @@
         "objective": "Solve Exponential Equations",
         "graphExampleId": "math.us-hs.example.im3.6.3.014",
         "commonCore": "CCSS HSF-BF.B.5 (direct), HSF-LE.A.4 (component)",
-        "moduleObjective": "IM3-M06-O05"
+        "moduleObjective": "IM3-M06-O05",
+        "worksheetExercises": "9 and 12",
+        "skillId": "math.us-hs.skill.solve-exponential-equations-by-using-common-logarithms",
+        "graphNote": "The Power Property supports moving an exponent. The staged course skill has no hard prerequisite edge."
       },
       {
         "number": 4,
@@ -196,7 +205,10 @@
         "objective": "Solve an Exponential Inequality",
         "graphExampleId": "math.us-hs.example.im3.6.3.015",
         "commonCore": "CCSS HSF-BF.B.5 (component), HSA-CED.A.1 (component)",
-        "moduleObjective": "IM3-M06-O05"
+        "moduleObjective": "IM3-M06-O05",
+        "worksheetExercises": "15 and 32",
+        "skillId": "math.us-hs.skill.solve-exponential-equations-by-using-common-logarithms",
+        "graphNote": "A positive logarithm base above 1 preserves order. The staged graph lacks a separate inequality placement."
       },
       {
         "number": 5,
@@ -204,7 +216,10 @@
         "objective": "Express Logarithms in Terms of Common Logarithms",
         "graphExampleId": "math.us-hs.example.im3.6.3.016",
         "commonCore": "CCSS HSF-BF.B.5 (component)",
-        "moduleObjective": "IM3-M06-O01"
+        "moduleObjective": "IM3-M06-O01",
+        "worksheetExercises": "21 and 26",
+        "skillId": "math.us-hs.skill.evaluate-and-convert-logarithmic-expressions",
+        "graphNote": "Change of base uses a quotient with the same common base. The staged graph does not require a hard link to solving equations."
       },
       {
         "number": 6,
@@ -212,7 +227,10 @@
         "objective": "Use the Change of Base Formula in a Pitch Model",
         "graphExampleId": "math.us-hs.example.im3.6.3.017",
         "commonCore": "CCSS HSA-REI.D.11 (direct), HSF-BF.B.5 (component)",
-        "moduleObjective": "IM3-M06-O04"
+        "moduleObjective": "IM3-M06-O04",
+        "worksheetExercises": "27 and 28",
+        "skillId": "math.us-hs.skill.evaluate-and-convert-logarithmic-expressions",
+        "graphNote": "The change of base property supports plotting a logarithm and a constant. The staged graph has no exact contextual intersection placement."
       }
     ]
   },

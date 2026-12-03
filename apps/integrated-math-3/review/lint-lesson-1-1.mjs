@@ -37,8 +37,9 @@ const exampleCounts = {
   "5-5": 2,
   "6-1": 8,
   "6-2": 6,
+  "6-3": 6,
 };
-assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=6-2.");
+assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=6-3.");
 const lessonNumber = Number(lesson.split("-")[1]);
 const lesson18Examples =
   lesson === "1-8" ? (await import("../curriculum/lesson-1-8-revised.ts")).lesson18Examples : [];
@@ -420,7 +421,9 @@ async function checkPolynomialPractice(content, mode, number) {
     const functionCount =
       (practice.graph.functionFields?.length ?? 0) +
       (practice.graph.radicalFunctions?.length ?? 0) +
-      (practice.graph.exponentialFunctions?.length ?? 0);
+      (practice.graph.exponentialFunctions?.length ?? 0) +
+      (practice.graph.logarithmicFunctions?.length ?? 0) +
+      Number(lesson === "6-3" && number === 6);
     assert.equal(
       await curves.count(),
       functionCount + Number(Boolean(practice.graph.horizontalTargetField)),
@@ -434,11 +437,41 @@ async function checkPolynomialPractice(content, mode, number) {
     await upper.fill(String(left + 0.03));
     await mark.click();
     await form
-      .getByText("These bounds do not straddle a graph crossing.", { exact: true })
+      .getByText(
+        lesson === "6-3" && number === 6
+          ? "Both bounds must be to the right of the vertical asymptote."
+          : "These bounds do not straddle a graph crossing.",
+        { exact: true },
+      )
       .waitFor();
     for (const { x, y } of points) {
       await lower.fill((x - 0.1).toFixed(2));
       await upper.fill((x + 0.1).toFixed(2));
+      await mark.click();
+      await graph.locator(`[aria-label^="Point at ${x}, ${y}."]`).waitFor();
+    }
+    if (lesson === "6-3") {
+      if (number === 2) {
+        assert.ok(
+          (await graph.locator(".tick-label").count()) > 4,
+          "The decimal graph needs scale marks.",
+        );
+        await graph.getByText("0.0525, 0.02222", { exact: true }).waitFor();
+      }
+      const logField = practice.fields.find(
+        ({ id }) => id === practice.graph.logarithmicFunctions[0].fieldId,
+      );
+      await form.getByLabel(logField.label, { exact: true }).fill("log_1(x)");
+      assert.equal(
+        await graph.locator(".point-marker").count(),
+        0,
+        "Changing the rule left a stale mark.",
+      );
+      assert.ok(await submit.isDisabled(), "An invalid base retained a valid crossing.");
+      await form
+        .getByLabel(logField.label, { exact: true })
+        .fill(Array.isArray(logField.answer) ? logField.answer[0] : logField.answer);
+      const { x, y } = points[0];
       await mark.click();
       await graph.locator(`[aria-label^="Point at ${x}, ${y}."]`).waitFor();
     }
@@ -763,6 +796,7 @@ try {
                 "5-5",
                 "6-1",
                 "6-2",
+                "6-3",
               ].includes(lesson)
             ) {
               const overflows = await content
@@ -798,6 +832,13 @@ try {
               assert.equal(await curves.count(), [0, 0, 1, 1, 1, 3, 2, 1][number]);
               if ([2, 3, 5, 6].includes(number)) await content.getByRole("table").first().waitFor();
               if (number === 4) await graph.locator(".function-shade").waitFor();
+            }
+            if (lesson === "6-3" && [3, 6].includes(number)) {
+              const graph = content.getByRole("img", { name: "Completed coordinate plane graph" });
+              const curves = graph.locator(".function-curve");
+              assert.equal(await curves.count(), 2);
+              assert.equal(await graph.locator(".point-marker").count(), 1);
+              assert.match(await curves.last().getAttribute("d"), /M .+L /);
             }
             if (lesson === "6-1") {
               if ([5, 6].includes(number)) await content.getByRole("table").first().waitFor();

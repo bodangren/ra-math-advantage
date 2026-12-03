@@ -23,7 +23,13 @@ type CanvasPolyline = {
 function axisSpacing(min: number, max: number, subdivisions: number, unitGrid: boolean) {
   const span = max - min;
   if (!Number.isFinite(span) || span <= 0) return { step: Infinity, first: Infinity };
-  const step = unitGrid ? Math.max(1, Math.ceil(span / subdivisions)) : span / subdivisions;
+  const rawStep = span / subdivisions;
+  const decimalStep = 10 ** Math.floor(Math.log10(rawStep));
+  const step = !unitGrid
+    ? rawStep
+    : span < 1
+      ? Math.ceil(rawStep / decimalStep) * decimalStep
+      : Math.max(1, Math.ceil(rawStep));
   return { step, first: unitGrid ? Math.ceil(min / step) * step : min };
 }
 
@@ -349,16 +355,18 @@ export function GraphingCanvas({
 
     const labels: React.ReactNode[] = [];
 
-    const xTicks = axisSpacing(xMin, xMax, 10, unitGrid);
-    const yTicks = axisSpacing(yMin, yMax, 10, unitGrid);
+    const xTicks = axisSpacing(xMin, xMax, xMax - xMin < 1 ? 6 : 10, unitGrid);
+    const yTicks = axisSpacing(yMin, yMax, yMax - yMin < 1 ? 6 : 10, unitGrid);
+    const tickLabel = (value: number, step: number) =>
+      String(Number(value.toFixed(Math.max(1, Math.min(6, Math.ceil(-Math.log10(step)))))));
     const xAxis = Math.max(yMin, Math.min(0, yMax));
     const yAxis = Math.max(xMin, Math.min(0, xMax));
 
     for (let x = xTicks.first; x <= xMax; x += xTicks.step) {
-      if (Math.abs(x) < 0.01) continue;
+      if (Math.abs(x) < Math.min(0.01, xTicks.step / 2)) continue;
 
       const { canvasX, canvasY } = transformDataToCanvas(x, xAxis, domain, range, w, h);
-      const label = String(Number(x.toFixed(1)));
+      const label = tickLabel(x, xTicks.step);
       const padding = label.length * 4 + 3;
       labels.push(
         <text
@@ -375,10 +383,10 @@ export function GraphingCanvas({
     }
 
     for (let y = yTicks.first; y <= yMax; y += yTicks.step) {
-      if (Math.abs(y) < 0.01) continue;
+      if (Math.abs(y) < Math.min(0.01, yTicks.step / 2)) continue;
 
       const { canvasX, canvasY } = transformDataToCanvas(yAxis, y, domain, range, w, h);
-      const label = String(Number(y.toFixed(1)));
+      const label = tickLabel(y, yTicks.step);
       const onRight = canvasX < label.length * 7 + 12;
       labels.push(
         <text

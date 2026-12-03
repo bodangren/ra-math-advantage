@@ -1,0 +1,212 @@
+{
+  "lesson-6-3-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Uses the base-10 calculator expression and rounds the displayed value to four places.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 1. Checks the base-10 expression, unrounded display, and rounded value. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 6. Checks the base-10 calculator result and the negative rounded output. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-6-3-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Substitutes the magnitude, converts the common logarithm to a power of 10, and gives the energy in ergs.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 8. Requires the model, conversion, and both parts of the scientific-notation answer. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word mixed exercise 48. Requires the same logarithmic conversion, the annual percentage rate, and a graph crossing check. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-6-3-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Uses the Power Property and division, then shows the graph crossing that checks the algebraic result.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 9. Requires both common logs, the power step, isolation, and the rounded value. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 12. Requires moving the entire linear exponent, solving, and rounding. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-6-3-example-4": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Checks the positive divisor and substitutes zero into both original powers.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 15. Checks the positive divisor, comparison direction, and boundary. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word mixed exercise 32. Requires collecting both variable terms, reversing on division, and checking the original inequality. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-6-3-example-5": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Uses a common-log quotient. Keeps both calculator values before rounding the result.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 21. Requires the base-change expression, both common-log values, and the quotient. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 26. Requires the base-change expression and the negative result. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-6-3-example-6": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows the common-log equivalent system and uses the graph crossing to find the frequency.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 27. Requires scaling the target, changing base, entering both rules, marking the crossing, and reporting 16,000 dollars. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 28. Requires scaling the population, changing base, marking both crossing coordinates, and reporting 2027. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  }
+}

@@ -268,6 +268,7 @@ const lesson11PracticePropsValidator = v.object({
       discretePoints: v.optional(v.boolean()),
       coordinateEntry: v.optional(v.boolean()),
       findIntersections: v.optional(v.boolean()),
+      intersectionDigits: v.optional(v.number()),
       horizontalTargetField: v.optional(v.string()),
       functionFields: v.optional(v.array(v.string())),
       restrictedFunctions: v.optional(

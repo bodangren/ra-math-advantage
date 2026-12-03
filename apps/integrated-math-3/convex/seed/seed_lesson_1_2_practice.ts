@@ -28,6 +28,7 @@ import { lesson54Examples } from "../../curriculum/lesson-5-4-revised";
 import { lesson55Examples } from "../../curriculum/lesson-5-5-revised";
 import { lesson61Examples } from "../../curriculum/lesson-6-1-revised";
 import { lesson62EqualityLearn, lesson62Examples } from "../../curriculum/lesson-6-2-revised";
+import { lesson63Examples } from "../../curriculum/lesson-6-3-revised";
 import type { Lesson11Example } from "../../lib/activities/lesson-1-1-practice";
 import {
   LESSON11_COMPONENT,
@@ -540,6 +541,21 @@ export async function seedLesson62PracticeV2(
       "Students solve logarithmic equations and apply the product, quotient, and power properties.",
     examples: lesson62Examples,
     revisedLearn: { title: "Learn: Logarithmic Equations", markdown: lesson62EqualityLearn },
+  });
+}
+
+export async function seedLesson63PracticeV2(
+  ctx: MutationCtx,
+  lessonId: Id<"lessons">,
+  now = Date.now(),
+): Promise<Id<"lesson_versions">> {
+  return seedLessonPracticeV2(ctx, lessonId, now, {
+    moduleNumber: 6,
+    lessonNumber: 3,
+    title: "Common Logarithms",
+    description:
+      "Students evaluate common logarithms, change bases, and solve equations and inequalities.",
+    examples: lesson63Examples,
   });
 }
 

@@ -508,6 +508,7 @@ export function Lesson11PracticeActivity({
       findIntersections &&
       (field === graph?.functionFields?.[0] ||
         field === graph?.horizontalTargetField ||
+        logarithmicFunctions.some(({ fieldId }) => field === fieldId) ||
         [...radicalFunctions, ...exponentialFunctions].some(
           ({ fieldId, domainFieldId }) => field === fieldId || field === domainFieldId,
         ))
@@ -545,6 +546,7 @@ export function Lesson11PracticeActivity({
       : undefined;
     const [firstRadical, secondRadical] = enteredRadicals;
     const [firstExponential] = enteredExponentials;
+    const [firstLogarithm] = enteredLogarithms;
     if (enteredRadicals.length && enteredRadicals.some((curve) => !curve)) {
       setIntersectionMessage("Enter the radical function rules first.");
       return;
@@ -553,7 +555,12 @@ export function Lesson11PracticeActivity({
       setIntersectionMessage("Enter a valid exponential rule first.");
       return;
     }
-    const evaluateFirst = firstRadical?.evaluate ?? firstExponential?.evaluate;
+    if (logarithmicFunctions.length && !firstLogarithm) {
+      setIntersectionMessage("Enter a valid logarithmic rule first.");
+      return;
+    }
+    const evaluateFirst =
+      firstRadical?.evaluate ?? firstExponential?.evaluate ?? firstLogarithm?.evaluate;
     if (!evaluateFirst && !coefficients) {
       setIntersectionMessage("Enter a valid polynomial in the first function field.");
       return;
@@ -575,6 +582,10 @@ export function Lesson11PracticeActivity({
       );
       return;
     }
+    if (firstLogarithm && intersectionLower <= firstLogarithm.asymptote) {
+      setIntersectionMessage("Both bounds must be to the right of the vertical asymptote.");
+      return;
+    }
     let crossing: Point | null = null;
     if (evaluateFirst) {
       const evaluateSecond = secondRadical?.evaluate ?? (() => crossingTarget);
@@ -584,6 +595,7 @@ export function Lesson11PracticeActivity({
         intersectionLower,
         intersectionUpper,
         graph.domain,
+        graph.intersectionDigits,
       );
     } else if (coefficients) {
       const x = bisectPolynomialIntersection(
@@ -824,12 +836,13 @@ export function Lesson11PracticeActivity({
             graph.functions?.some(({ shade }) => shade),
           )}
           axisLabels={graph.axisLabels}
-          showPointLabels={logarithmicFunctions.length === 0}
+          showPointLabels={logarithmicFunctions.length === 0 || findIntersections}
           exactPointLabels={
             graph.exactPointLabels || graph.coordinateEntry || findIntersections || polygonMode
           }
           onPointAdd={
-            findIntersections && (radicalFunctions.length || exponentialFunctions.length)
+            findIntersections &&
+            (radicalFunctions.length || exponentialFunctions.length || logarithmicFunctions.length)
               ? undefined
               : addPlotPoint
           }
@@ -970,7 +983,10 @@ export function Lesson11PracticeActivity({
       {findIntersections && plot && !saved && (
         <section aria-label="Find a graph crossing" className="space-y-2">
           <p>Enter two x-bounds around one crossing, then mark it on the graph.</p>
-          <p>The graph tool rounds the crossing coordinates to the nearest hundredth.</p>
+          <p>
+            The graph tool rounds the crossing coordinates to {graph.intersectionDigits ?? 2}{" "}
+            decimal places.
+          </p>
           <div className="flex flex-wrap items-end gap-2">
             {([0, 1] as const).map((index) => (
               <label key={index} className="w-36 space-y-1">

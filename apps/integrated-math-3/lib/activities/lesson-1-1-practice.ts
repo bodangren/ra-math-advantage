@@ -55,6 +55,7 @@ type Lesson11Graph = {
   discretePoints?: boolean;
   coordinateEntry?: boolean;
   findIntersections?: boolean;
+  intersectionDigits?: number;
   horizontalTargetField?: string;
   functionFields?: string[];
   restrictedFunctions?: {
@@ -177,6 +178,9 @@ export function publicLesson11Practice(practice: Lesson11Practice): Lesson11Publ
     ...(graph.discretePoints ? { discretePoints: true } : {}),
     ...(graph.coordinateEntry ? { coordinateEntry: true } : {}),
     ...(graph.findIntersections ? { findIntersections: true } : {}),
+    ...(graph.intersectionDigits !== undefined
+      ? { intersectionDigits: graph.intersectionDigits }
+      : {}),
     ...(graph.horizontalTargetField ? { horizontalTargetField: graph.horizontalTargetField } : {}),
     ...(graph.functionFields ? { functionFields: graph.functionFields } : {}),
     ...(graph.restrictedFunctions ? { restrictedFunctions: graph.restrictedFunctions } : {}),
@@ -303,6 +307,7 @@ export function bisectGraphIntersection(
   lower: number,
   upper: number,
   domain: readonly [number, number],
+  digits = 2,
 ): Point | null {
   if (
     ![lower, upper, ...domain].every(Number.isFinite) ||
@@ -316,7 +321,8 @@ export function bisectGraphIntersection(
   if (x === null) return null;
   const y = first(x);
   if (!Number.isFinite(y)) return null;
-  const round = (value: number) => Math.round(value * 100) / 100 || 0;
+  const scale = 10 ** (Number.isInteger(digits) && digits >= 0 && digits <= 6 ? digits : 2);
+  const round = (value: number) => Math.round(value * scale) / scale || 0;
   return { x: round(x), y: round(y) };
 }
 
