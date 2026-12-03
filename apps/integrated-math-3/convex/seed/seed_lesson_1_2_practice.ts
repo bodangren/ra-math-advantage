@@ -30,6 +30,7 @@ import { lesson61Examples } from "../../curriculum/lesson-6-1-revised";
 import { lesson62EqualityLearn, lesson62Examples } from "../../curriculum/lesson-6-2-revised";
 import { lesson63Examples } from "../../curriculum/lesson-6-3-revised";
 import { lesson64Examples, lesson64NaturalLogLearn } from "../../curriculum/lesson-6-4-revised";
+import { lesson65Examples } from "../../curriculum/lesson-6-5-revised";
 import type { Lesson11Example } from "../../lib/activities/lesson-1-1-practice";
 import {
   LESSON11_COMPONENT,
@@ -576,6 +577,21 @@ export async function seedLesson64PracticeV2(
       title: "Learn: Simplifying Expressions with Natural Logarithms",
       markdown: lesson64NaturalLogLearn,
     },
+  });
+}
+
+export async function seedLesson65PracticeV2(
+  ctx: MutationCtx,
+  lessonId: Id<"lessons">,
+  now = Date.now(),
+): Promise<Id<"lesson_versions">> {
+  return seedLessonPracticeV2(ctx, lessonId, now, {
+    moduleNumber: 6,
+    lessonNumber: 5,
+    title: "Using Exponential and Logarithmic Functions",
+    description:
+      "Students build continuous growth and decay models and solve equations and inequalities in context.",
+    examples: lesson65Examples,
   });
 }
 

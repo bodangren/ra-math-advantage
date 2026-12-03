@@ -325,7 +325,10 @@
         "objective": "Model Continuous Population Growth",
         "graphExampleId": "math.us-hs.example.im3.6.5.025",
         "commonCore": "CCSS HSF-LE.A.2 (direct), HSF-LE.A.4 (direct), HSF-LE.B.5 (direct)",
-        "moduleObjective": "IM3-M06-O07"
+        "moduleObjective": "IM3-M06-O07",
+        "worksheetExercises": "2 and mixed exercise 7",
+        "skillId": "math.us-hs.skill.write-and-solve-exponential-growth-equations-and-inequalitie",
+        "graphNote": "The broad growth skill only partially matches the module objective. Continuous-growth model fitting and the strict comparison both need exact practice credit."
       },
       {
         "number": 2,
@@ -333,7 +336,10 @@
         "objective": "Model Continuous Exponential Decay",
         "graphExampleId": "math.us-hs.example.im3.6.5.026",
         "commonCore": "CCSS HSF-LE.A.2 (direct), HSF-LE.A.4 (direct), HSF-LE.B.5 (direct)",
-        "moduleObjective": "IM3-M06-O07"
+        "moduleObjective": "IM3-M06-O07",
+        "worksheetExercises": "3 and mixed exercise 6a and 6c",
+        "skillId": "math.us-hs.skill.write-and-solve-exponential-decay-equations",
+        "graphNote": "Natural-log isolation supports derivation of the half-life rate. The staged decay skill has no hard prerequisite edge."
       },
       {
         "number": 3,
@@ -341,7 +347,10 @@
         "objective": "Use Radiocarbon Dating",
         "graphExampleId": "math.us-hs.example.im3.6.5.027",
         "commonCore": "CCSS HSF-LE.A.4 (direct), HSF-BF.B.5 (direct), HSF-LE.B.5 (component)",
-        "moduleObjective": "IM3-M06-O07"
+        "moduleObjective": "IM3-M06-O07",
+        "worksheetExercises": "4a, 4b, and 5",
+        "skillId": "math.us-hs.skill.write-and-solve-exponential-decay-equations",
+        "graphNote": "The staged decay skill includes inverse decay. The printed decimal error is corrected from 0.0186 to 0.186. The half-life method supports a reasonableness check."
       }
     ]
   }

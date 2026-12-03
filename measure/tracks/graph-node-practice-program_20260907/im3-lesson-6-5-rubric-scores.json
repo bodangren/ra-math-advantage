@@ -1,0 +1,107 @@
+{
+  "lesson-6-5-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Derives the Florida growth rate, finds the target time, and solves the strict two-population comparison. Distinguishes the continuous crossing from the first whole-year observation.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 2. Builds the two models, solves the price target and the strict inequality, then checks both balances on either side of the crossing. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word Mixed Exercise 7. Fits the continuous growth rate, solves the target, and compares both population counts on each side of the crossing. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-6-5-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Derives the continuous decay rate from the Thorium-230 half-life and calculates the mass after 1,500 years.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 3. Finds the decay rate from the given half-life, writes the model, and evaluates it for the given elapsed time. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word Mixed Exercise 6a and 6c. Builds the Rubidium-87 model and solves for elapsed time in billions of years. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-6-5-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Computes the age from the corrected remaining fraction of 0.186. Checks the result by substitution and brackets it by whole half-lives.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercises 4a and 4b. Converts each percentage, solves for two ages, and checks the estimates. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 5. Calculates the age from the remaining percentage and checks both half-life bounds and the model prediction. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  }
+}
