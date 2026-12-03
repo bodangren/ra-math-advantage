@@ -84,8 +84,8 @@ async function capture(seed: Seed) {
 }
 
 const moduleNumber = process.argv[2] ?? "2";
-const lessonCounts = { "2": 5, "3": 5, "4": 6, "5": 5 } as const;
-assert.ok(Object.hasOwn(lessonCounts, moduleNumber), "Use a module number from 2 through 5.");
+const lessonCounts = { "2": 5, "3": 5, "4": 6, "5": 5, "6": 5 } as const;
+assert.ok(Object.hasOwn(lessonCounts, moduleNumber), "Use a module number from 2 through 6.");
 const count = lessonCounts[moduleNumber as keyof typeof lessonCounts];
 const lessons = await Promise.all(
   Array.from({ length: count }, async (_, index) => {

@@ -308,6 +308,7 @@ const lesson11PracticePropsValidator = v.object({
           }),
         ),
       ),
+      logarithmicFunctions: v.optional(v.array(v.object({ fieldId: v.string() }))),
       functionTables: v.optional(
         v.array(
           v.object({

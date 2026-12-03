@@ -50,6 +50,7 @@ import {
 } from "@/lib/activities/restricted-inverse-graph";
 import { parseRadicalFunction } from "@/lib/activities/radical-function";
 import { parseExponentialFunction } from "@/lib/activities/exponential-function";
+import { parseLogarithmicFunction } from "@/lib/activities/logarithmic-function";
 
 type Props = Lesson11PublicProps & {
   activityId: string;
@@ -265,6 +266,7 @@ export function Lesson11PracticeActivity({
   const restrictedFunctions = graph?.restrictedFunctions ?? [];
   const radicalFunctions = graph?.radicalFunctions ?? [];
   const exponentialFunctions = graph?.exponentialFunctions ?? [];
+  const logarithmicFunctions = graph?.logarithmicFunctions ?? [];
   const numberLineOnly = interval && !graph?.functions?.length;
   const plotInequality = graph?.plotInequality === true;
   const boundary = answers["boundary-style"];
@@ -286,6 +288,7 @@ export function Lesson11PracticeActivity({
     restrictedFunctions.length ||
     radicalFunctions.length ||
     exponentialFunctions.length ||
+    logarithmicFunctions.length ||
     (graph?.functionFields?.length && !graph.fitDegree)
       ? []
       : throughPoints(plotInputs, graph?.fitDegree);
@@ -416,6 +419,22 @@ export function Lesson11PracticeActivity({
     };
     return [{ curve, endpoint: ray && domainEndpoint(ray, rule.expression) }];
   });
+  const enteredLogarithms = logarithmicFunctions.map(({ fieldId }) =>
+    parseLogarithmicFunction(answers[fieldId]),
+  );
+  const logarithmicCurves: FunctionPlot[] = enteredLogarithms.flatMap((rule, index) => {
+    if (!rule || !graph || rule.asymptote >= graph.domain[1]) return [];
+    return [
+      {
+        expression: rule.expression,
+        samplingBounds: [Math.max(rule.asymptote, graph.domain[0]), graph.domain[1]],
+        color: curveColors[index % curveColors.length],
+      },
+    ];
+  });
+  const logarithmicAsymptotes = [
+    ...new Set(enteredLogarithms.flatMap((rule) => (rule ? [rule.asymptote] : []))),
+  ].filter((x) => graph && x >= graph.domain[0] && x <= graph.domain[1]);
   const branchEndpoints = [...exponentialPlots, ...restrictedPlots]
     .flatMap(({ endpoint }) => (endpoint ? [endpoint] : []))
     .sort((a, b) => Number(a.type === "closedEndpoint") - Number(b.type === "closedEndpoint"));
@@ -661,6 +680,29 @@ export function Lesson11PracticeActivity({
           <li>Dashed line · Second function</li>
         </ul>
       )}
+      {logarithmicFunctions.length > 0 && (
+        <ul aria-label="Logarithm graph key" className="flex flex-wrap gap-4 text-sm">
+          {logarithmicFunctions.map(({ fieldId }, index) => (
+            <li key={fieldId}>
+              <span
+                aria-hidden="true"
+                className="mr-2 inline-block w-4 border-b-2 align-middle"
+                style={{ borderColor: curveColors[index % curveColors.length] }}
+              />
+              {logarithmicFunctions.length === 1
+                ? "Logarithmic curve"
+                : `Logarithmic curve ${index + 1}`}
+            </li>
+          ))}
+          <li>
+            <span
+              aria-hidden="true"
+              className="mr-2 inline-block w-4 border-b-2 border-dashed border-slate-500 align-middle"
+            />
+            Vertical asymptote
+          </li>
+        </ul>
+      )}
       {(exponentialFunctions.length > 1 ||
         exponentialFunctions.some(({ label, domainFieldId }) => label || domainFieldId)) && (
         <ul aria-label="Learner curve key" className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
@@ -717,6 +759,13 @@ export function Lesson11PracticeActivity({
             ...restrictedPlots.map(({ curve }) => curve),
             ...radicalCurves,
             ...exponentialPlots.map(({ curve }) => curve),
+            ...logarithmicCurves,
+            ...logarithmicAsymptotes.map((x): FunctionPlot => ({
+              expression: String(x),
+              orientation: "horizontal",
+              dashed: true,
+              color: "#64748b",
+            })),
             ...tableFunctions,
             ...(selectedFit ? [{ expression: selectedFit.expression, color: "#12665a" }] : []),
             ...(modelFit ? [{ expression: modelFit.expression, color: "#12665a" }] : []),
@@ -775,6 +824,7 @@ export function Lesson11PracticeActivity({
             graph.functions?.some(({ shade }) => shade),
           )}
           axisLabels={graph.axisLabels}
+          showPointLabels={logarithmicFunctions.length === 0}
           exactPointLabels={
             graph.exactPointLabels || graph.coordinateEntry || findIntersections || polygonMode
           }
@@ -1028,6 +1078,7 @@ export function Lesson11PracticeActivity({
     ...radicalFunctions.flatMap(({ fieldId, domainFieldId }) =>
       domainFieldId ? [fieldId, domainFieldId] : [fieldId],
     ),
+    ...logarithmicFunctions.map(({ fieldId }) => fieldId),
     ...(graph?.horizontalTargetField ? [graph.horizontalTargetField] : []),
   ]);
   const firstResultField = visibleFields.findIndex(

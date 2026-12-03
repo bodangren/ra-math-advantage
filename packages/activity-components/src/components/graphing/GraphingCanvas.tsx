@@ -44,6 +44,7 @@ export function GraphingCanvas({
   unitGrid = false,
   axisLabels,
   exactPointLabels = false,
+  showPointLabels = true,
   width = 600,
   height = 600,
   onAnnounce,
@@ -313,15 +314,20 @@ export function GraphingCanvas({
           strokeWidth={2}
           className="x-axis"
         />
-        <line
-          x1={originX}
-          y1={0}
-          x2={originX}
-          y2={h}
-          stroke="#374151"
-          strokeWidth={2}
-          className="y-axis"
-        />
+        {!functions.some(
+          ({ orientation, expression, dashed }) =>
+            orientation === "horizontal" && expression === "0" && dashed,
+        ) && (
+          <line
+            x1={originX}
+            y1={0}
+            x2={originX}
+            y2={h}
+            stroke="#374151"
+            strokeWidth={2}
+            className="y-axis"
+          />
+        )}
         {(unitGrid || axisLabels) && (
           <g fill="#374151" fontSize="13" fontWeight="600" aria-hidden="true">
             <text x={w - 8} y={xTitleY} textAnchor="end">
@@ -530,7 +536,8 @@ export function GraphingCanvas({
               className={`point-marker ${point.type || ""}`}
             />
           )}
-          {point.label && (
+          {!showPointLabels && <title>{coordinates}</title>}
+          {showPointLabels && point.label && (
             <text
               x={
                 exactPointLabels

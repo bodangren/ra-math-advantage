@@ -15,6 +15,7 @@ MODULE_TITLES = {
     3: "Polynomial Equations",
     4: "Inverses and Radical Functions",
     5: "Exponential Functions",
+    6: "Logarithmic Functions",
 }
 SCORES_DIR = (
     Path(__file__).resolve().parents[3]

@@ -1,0 +1,282 @@
+{
+  "lesson-6-1-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows conversions for positive, negative, and fractional exponents. Identifies the base, argument, and result.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercises 1, 2, and 6. Requires the three positions and each exponential equation. The signed-in app restored both grades and the responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercises 3 and 4 and the printed fractional Check. Requires the positions and each converted equation. The signed-in app restored both grades and the responses.",
+      "critical": []
+    }
+  },
+  "lesson-6-1-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows all three Reveal exponential equations and the correct logarithmic forms. The third uses base 8.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercises 7, 8, and 12. The fractional power in exercise 12 uses base 64. The signed-in app restored both grades and the responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercises 9, 11, and 42. Exercise 42 uses base 7776 and a value of one fifth. The signed-in app restored both grades and the responses.",
+      "critical": []
+    }
+  },
+  "lesson-6-1-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Converts the logarithm to an exponential equation, uses a common base, and solves for the unknown exponent.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 16. Requires the common-base equation, solved exponent equation, and value. The signed-in app restored both grades and the responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 17. Requires the negative exponent and the common-base equation. The signed-in app restored both grades and the responses.",
+      "critical": []
+    }
+  },
+  "lesson-6-1-example-4": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Substitutes the sea-level pressure, divides, converts using base 10, and isolates altitude. Uses the main printed equation.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 23. Requires the division and the contextual logarithmic inverse. The signed-in app restored both grades and the responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 44. Requires the division, logarithmic inverse, and the role of each quantity. The signed-in app restored both grades and the responses.",
+      "critical": []
+    }
+  },
+  "lesson-6-1-example-5": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows a table of anchor coordinates, both curves, the shared asymptote, intercepts, domain, range, and limits.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercises 24 and 26. Requires both entered rules and five distinct points. Accepts an equivalent negative-log rule. The asymptote shows as a dashed line. The signed-in app restored both grades and the responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercises 25 and 27. Requires both rules and all five distinct points. Checks the common graph features and both pairs of limits. The signed-in app restored both grades and the responses.",
+      "critical": []
+    }
+  },
+  "lesson-6-1-example-6": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Maps the three parent coordinates, plots both curves, and identifies the transformed domain and asymptote.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 28. Requires the transformed rule, three points, shifts, multiplier, domain, and asymptote. The signed-in app restored both grades and the responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 29. Requires the negative multiplier, shifts, three points, domain, and asymptote. The signed-in app restored both grades and the responses.",
+      "critical": []
+    }
+  },
+  "lesson-6-1-example-7": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Graphs the translated function and reads the given source curve. Compares the two domains and both end behaviors.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses the Word exercise 32 reference graph. Requires three student-plotted points for the typed rule and limits for both curves. The signed-in app restored both grades and the responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 33. Requires the inferred base, both rules, all eight points, domains, asymptotes, and limits. The signed-in app restored both grades and the responses.",
+      "critical": []
+    }
+  },
+  "lesson-6-1-example-8": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Reads the given ordinate and the parent value. Subtracts to find the shift, then checks the rule.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses the original Word exercise 34 graph. Requires the ordinate at x = 1, the vertical shift, and the rule. The signed-in app restored both grades and the responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses the original Word exercise 36 graph. Requires the ordinate at x = 1, the negative shift, and the rule. The signed-in app restored both grades and the responses.",
+      "critical": []
+    }
+  }
+}

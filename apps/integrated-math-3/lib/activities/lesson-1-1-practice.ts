@@ -1,5 +1,6 @@
 import { matchesExpandedPolynomial } from "./expanded-polynomial-answer";
 import type { ModelFamily } from "./model-family-regression";
+import { matchesLogarithmicFunction } from "./logarithmic-function";
 import { matchesExponentialFunction } from "./exponential-function";
 import {
   matchesRadicalFunction,
@@ -69,6 +70,7 @@ type Lesson11Graph = {
     domainFieldId?: string;
     label?: string;
   }[];
+  logarithmicFunctions?: { fieldId: string }[];
   functionTables?: {
     orientation?: "horizontal";
     rows: { input: number; fieldId: string }[];
@@ -180,6 +182,7 @@ export function publicLesson11Practice(practice: Lesson11Practice): Lesson11Publ
     ...(graph.restrictedFunctions ? { restrictedFunctions: graph.restrictedFunctions } : {}),
     ...(graph.radicalFunctions ? { radicalFunctions: graph.radicalFunctions } : {}),
     ...(graph.exponentialFunctions ? { exponentialFunctions: graph.exponentialFunctions } : {}),
+    ...(graph.logarithmicFunctions ? { logarithmicFunctions: graph.logarithmicFunctions } : {}),
     ...(graph.functionTables ? { functionTables: graph.functionTables } : {}),
     ...(graph.polygonSizes ? { polygonSizes: graph.polygonSizes } : {}),
     ...(graph.plotInequality ? { plotInequality: true } : {}),
@@ -524,6 +527,9 @@ export function gradeLesson11Practice(
       variable ?? "x",
     ]),
   );
+  const logarithmicFields = new Set(
+    practice.graph?.logarithmicFunctions?.map(({ fieldId }) => fieldId),
+  );
   const rayFields = new Map<string, string>();
   for (const { domainFieldId, showEndpoint } of restrictedFunctions) {
     if (showEndpoint) rayFields.set(domainFieldId, "x");
@@ -562,6 +568,12 @@ export function gradeLesson11Practice(
             );
           }),
         ),
+      );
+    }
+    if (logarithmicFields.has(id) && (typeof answer === "string" || Array.isArray(answer))) {
+      return grade(
+        id,
+        [answer].flat().some((value) => matchesLogarithmicFunction(raw, value)),
       );
     }
     const exponentialVariable = exponentialFunctions.get(id);

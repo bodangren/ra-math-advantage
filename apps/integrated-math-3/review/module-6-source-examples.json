@@ -1,0 +1,291 @@
+[
+  {
+    "lesson": 1,
+    "examples": [
+      {
+        "number": 1,
+        "printedPages": "259",
+        "objective": "Write Equations in Exponential Form",
+        "graphExampleId": "math.us-hs.example.im3.6.1.001",
+        "commonCore": "CCSS HSF-BF.B.5 (direct)",
+        "moduleObjective": "IM3-M06-O01",
+        "worksheetExercises": "1, 2, 3, 4, and 6, plus the printed Check on p. 259",
+        "skillId": "math.us-hs.skill.write-logarithmic-expressions-in-exponential-form-and-write",
+        "graphNote": "Rewrite logarithms with the base, argument, and exponent in their correct positions. This staged course skill has no hard prerequisite edge."
+      },
+      {
+        "number": 2,
+        "printedPages": "260",
+        "objective": "Write Equations in Logarithmic Form",
+        "graphExampleId": "math.us-hs.example.im3.6.1.002",
+        "commonCore": "CCSS HSF-BF.B.5 (direct)",
+        "moduleObjective": "IM3-M06-O01",
+        "worksheetExercises": "7, 8, 9, 11, 12, and 42",
+        "skillId": "math.us-hs.skill.write-logarithmic-expressions-in-exponential-form-and-write",
+        "graphNote": "Rewrite powers in logarithmic form. The staged crosswalk maps this action to Common Core HSF-BF.B.5 directly."
+      },
+      {
+        "number": 3,
+        "printedPages": "260",
+        "objective": "Evaluate Logarithmic Expressions",
+        "graphExampleId": "math.us-hs.example.im3.6.1.003",
+        "commonCore": "CCSS HSF-BF.B.5 (direct)",
+        "moduleObjective": "IM3-M06-O01",
+        "worksheetExercises": "16 and 17",
+        "skillId": "math.us-hs.skill.write-logarithmic-expressions-in-exponential-form-and-write",
+        "graphNote": "A common base supports solving the equivalent exponential equation. The staged course skill has no hard prerequisite edge."
+      },
+      {
+        "number": 4,
+        "printedPages": "260–261",
+        "objective": "Find the Inverse of an Exponential Model",
+        "graphExampleId": "math.us-hs.example.im3.6.1.004",
+        "commonCore": "CCSS HSF-BF.B.4a (direct), HSF-BF.B.5 (direct)",
+        "moduleObjective": "IM3-M06-O01",
+        "worksheetExercises": "23 and 44",
+        "skillId": "math.us-hs.skill.find-inverses-of-exponential-and-logarithmic-functions",
+        "graphNote": "The separate inverse skill fits this action. It has no exact placement in Lesson 6-1. The printed sidebar reverses P and h. The revised Worked uses the main solution."
+      },
+      {
+        "number": 5,
+        "printedPages": "262",
+        "objective": "Graph Logarithmic Functions",
+        "graphExampleId": "math.us-hs.example.im3.6.1.005",
+        "commonCore": "CCSS HSF-IF.C.7e (component), HSF-BF.B.5 (direct)",
+        "moduleObjective": "IM3-M06-O02",
+        "worksheetExercises": "24–27",
+        "skillId": "math.us-hs.skill.analyze-logarithmic-function-properties",
+        "graphNote": "Identify the inverse relation between exponential and logarithmic functions first. The staged edge records support. The printed summary on p. 261 has the wrong sign for the increasing curve near zero."
+      },
+      {
+        "number": 6,
+        "printedPages": "263",
+        "objective": "Graph Transformed Logarithmic Functions",
+        "graphExampleId": "math.us-hs.example.im3.6.1.006",
+        "commonCore": "CCSS HSF-IF.C.7e (component), HSF-BF.B.3 (direct)",
+        "moduleObjective": "IM3-M06-O02",
+        "worksheetExercises": "28 and 29",
+        "skillId": "math.us-hs.skill.analyze-logarithmic-function-properties",
+        "graphNote": "Earlier graph translations support this action. The staged edge from finding exponential inverses is a support relation."
+      },
+      {
+        "number": 7,
+        "printedPages": "264",
+        "objective": "Compare Logarithmic Functions",
+        "graphExampleId": "math.us-hs.example.im3.6.1.007",
+        "commonCore": "CCSS HSF-IF.C.9 (direct), HSF-IF.C.7e (component)",
+        "moduleObjective": "IM3-M06-O02",
+        "worksheetExercises": "32 and 33",
+        "skillId": "math.us-hs.skill.analyze-logarithmic-function-properties",
+        "graphNote": "Use the supplied graph as written evidence. The course graph-analysis skill has no separate exact binding for comparison across representations."
+      },
+      {
+        "number": 8,
+        "printedPages": "264",
+        "objective": "Identify Transformations",
+        "graphExampleId": "math.us-hs.example.im3.6.1.008",
+        "commonCore": "CCSS HSF-BF.B.3 (direct)",
+        "moduleObjective": "IM3-M06-O02",
+        "worksheetExercises": "34 and 36",
+        "skillId": "math.us-hs.skill.analyze-logarithmic-function-properties",
+        "graphNote": "Read a parent point and its translated ordinate. The staged course skill covers analyzing the graph. Exact signed-in graph mastery is pending."
+      }
+    ]
+  },
+  {
+    "lesson": 2,
+    "examples": [
+      {
+        "number": 1,
+        "printedPages": "269",
+        "objective": "Solve by Using Exponential Form",
+        "graphExampleId": "math.us-hs.example.im3.6.2.012",
+        "commonCore": "CCSS HSF-BF.B.5 (direct)",
+        "moduleObjective": "IM3-M06-O04"
+      },
+      {
+        "number": 2,
+        "printedPages": "269–270",
+        "objective": "Solve by Equating Logarithm Arguments",
+        "graphExampleId": "math.us-hs.example.im3.6.2.013",
+        "commonCore": "CCSS HSF-BF.B.5 (component), A-REI.A.1 (component)",
+        "moduleObjective": "IM3-M06-O04"
+      },
+      {
+        "number": 3,
+        "printedPages": "271",
+        "objective": "Approximate Logarithms Using Known Values",
+        "graphExampleId": "math.us-hs.example.im3.6.2.009",
+        "commonCore": "CCSS HSF-BF.B.5 (component)",
+        "moduleObjective": "IM3-M06-O03"
+      },
+      {
+        "number": 4,
+        "printedPages": "271",
+        "objective": "Approximate Logarithms Using Known Values",
+        "graphExampleId": "math.us-hs.example.im3.6.2.010",
+        "commonCore": "CCSS HSF-BF.B.5 (component)",
+        "moduleObjective": "IM3-M06-O03"
+      },
+      {
+        "number": 5,
+        "printedPages": "271",
+        "objective": "Approximate a Logarithm with the Power Rule",
+        "graphExampleId": "math.us-hs.example.im3.6.2.011",
+        "commonCore": "CCSS HSF-BF.B.5 (component)",
+        "moduleObjective": "IM3-M06-O03"
+      },
+      {
+        "number": 6,
+        "printedPages": "272",
+        "objective": "Use a Logarithmic Equation to Model Sound",
+        "graphExampleId": "math.us-hs.example.im3.6.2.014",
+        "commonCore": "CCSS HSF-BF.B.5 (direct), HSA-CED.A.1 (direct)",
+        "moduleObjective": "IM3-M06-O04"
+      }
+    ]
+  },
+  {
+    "lesson": 3,
+    "examples": [
+      {
+        "number": 1,
+        "printedPages": "277",
+        "objective": "Evaluate Common Logarithms with a Calculator",
+        "graphExampleId": "math.us-hs.example.im3.6.3.012",
+        "commonCore": "CCSS HSF-BF.B.5 (component)",
+        "moduleObjective": "IM3-M06-O01"
+      },
+      {
+        "number": 2,
+        "printedPages": "278",
+        "objective": "Apply Common Logarithms to Real-World Problems",
+        "graphExampleId": "math.us-hs.example.im3.6.3.013",
+        "commonCore": "CCSS HSF-BF.B.5 (direct), HSF-IF.A.2 (direct)",
+        "moduleObjective": "IM3-M06-O04"
+      },
+      {
+        "number": 3,
+        "printedPages": "278",
+        "objective": "Solve Exponential Equations",
+        "graphExampleId": "math.us-hs.example.im3.6.3.014",
+        "commonCore": "CCSS HSF-BF.B.5 (direct), HSF-LE.A.4 (component)",
+        "moduleObjective": "IM3-M06-O05"
+      },
+      {
+        "number": 4,
+        "printedPages": "279",
+        "objective": "Solve an Exponential Inequality",
+        "graphExampleId": "math.us-hs.example.im3.6.3.015",
+        "commonCore": "CCSS HSF-BF.B.5 (component), HSA-CED.A.1 (component)",
+        "moduleObjective": "IM3-M06-O05"
+      },
+      {
+        "number": 5,
+        "printedPages": "279",
+        "objective": "Express Logarithms in Terms of Common Logarithms",
+        "graphExampleId": "math.us-hs.example.im3.6.3.016",
+        "commonCore": "CCSS HSF-BF.B.5 (component)",
+        "moduleObjective": "IM3-M06-O01"
+      },
+      {
+        "number": 6,
+        "printedPages": "280",
+        "objective": "Use the Change of Base Formula in a Pitch Model",
+        "graphExampleId": "math.us-hs.example.im3.6.3.017",
+        "commonCore": "CCSS HSA-REI.D.11 (direct), HSF-BF.B.5 (component)",
+        "moduleObjective": "IM3-M06-O04"
+      }
+    ]
+  },
+  {
+    "lesson": 4,
+    "examples": [
+      {
+        "number": 1,
+        "printedPages": "285",
+        "objective": "Write Exponential Equations in Logarithmic Form",
+        "graphExampleId": "math.us-hs.example.im3.6.4.018",
+        "commonCore": "CCSS HSF-BF.B.5 (direct)",
+        "moduleObjective": "IM3-M06-O01"
+      },
+      {
+        "number": 2,
+        "printedPages": "286",
+        "objective": "Write Logarithmic Equations in Exponential Form",
+        "graphExampleId": "math.us-hs.example.im3.6.4.019",
+        "commonCore": "CCSS HSF-BF.B.5 (direct)",
+        "moduleObjective": "IM3-M06-O01"
+      },
+      {
+        "number": 3,
+        "printedPages": "286",
+        "objective": "Write as a Single Logarithm",
+        "graphExampleId": "math.us-hs.example.im3.6.4.020",
+        "commonCore": "CCSS HSF-BF.B.5 (component)",
+        "moduleObjective": "IM3-M06-O03"
+      },
+      {
+        "number": 4,
+        "printedPages": "287",
+        "objective": "Solve Equations with Natural Logarithms",
+        "graphExampleId": "math.us-hs.example.im3.6.4.021",
+        "commonCore": "CCSS HSF-BF.B.5 (direct), HSF-LE.A.4 (component)",
+        "moduleObjective": "IM3-M06-O06"
+      },
+      {
+        "number": 5,
+        "printedPages": "287",
+        "objective": "Solve Equations with [\\ln] Terms",
+        "graphExampleId": "math.us-hs.example.im3.6.4.022",
+        "commonCore": "CCSS HSF-BF.B.5 (direct), A-REI.A.1 (component)",
+        "moduleObjective": "IM3-M06-O04"
+      },
+      {
+        "number": 6,
+        "printedPages": "287–288",
+        "objective": "Apply an Exponential Cooling Model",
+        "graphExampleId": "math.us-hs.example.im3.6.4.023",
+        "commonCore": "CCSS HSF-LE.A.4 (direct), HSF-BF.B.5 (direct), HSF-IF.A.2 (direct)",
+        "moduleObjective": "IM3-M06-O06, IM3-M06-O07"
+      },
+      {
+        "number": 7,
+        "printedPages": "289–290",
+        "objective": "Use Logarithmic Regression",
+        "graphExampleId": "math.us-hs.example.im3.6.4.024",
+        "commonCore": "CCSS HSS-ID.B.6a (direct)",
+        "moduleObjective": "IM3-M06-O08"
+      }
+    ]
+  },
+  {
+    "lesson": 5,
+    "examples": [
+      {
+        "number": 1,
+        "printedPages": "295–296",
+        "objective": "Model Continuous Population Growth",
+        "graphExampleId": "math.us-hs.example.im3.6.5.025",
+        "commonCore": "CCSS HSF-LE.A.2 (direct), HSF-LE.A.4 (direct), HSF-LE.B.5 (direct)",
+        "moduleObjective": "IM3-M06-O07"
+      },
+      {
+        "number": 2,
+        "printedPages": "297–298",
+        "objective": "Model Continuous Exponential Decay",
+        "graphExampleId": "math.us-hs.example.im3.6.5.026",
+        "commonCore": "CCSS HSF-LE.A.2 (direct), HSF-LE.A.4 (direct), HSF-LE.B.5 (direct)",
+        "moduleObjective": "IM3-M06-O07"
+      },
+      {
+        "number": 3,
+        "printedPages": "299–300",
+        "objective": "Use Radiocarbon Dating",
+        "graphExampleId": "math.us-hs.example.im3.6.5.027",
+        "commonCore": "CCSS HSF-LE.A.4 (direct), HSF-BF.B.5 (direct), HSF-LE.B.5 (component)",
+        "moduleObjective": "IM3-M06-O07"
+      }
+    ]
+  }
+]

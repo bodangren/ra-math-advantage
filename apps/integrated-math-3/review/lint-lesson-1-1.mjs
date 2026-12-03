@@ -35,8 +35,9 @@ const exampleCounts = {
   "5-3": 4,
   "5-4": 9,
   "5-5": 2,
+  "6-1": 8,
 };
-assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=5-5.");
+assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=6-1.");
 const lessonNumber = Number(lesson.split("-")[1]);
 const lesson18Examples =
   lesson === "1-8" ? (await import("../curriculum/lesson-1-8-revised.ts")).lesson18Examples : [];
@@ -446,7 +447,11 @@ async function checkPolynomialPractice(content, mode, number) {
     const graph = content.getByRole("img", { name: "Coordinate plane for graphing" });
     await graph.waitFor();
     const curves = graph.locator(".function-curve");
+    const logarithms = practice.graph.logarithmicFunctions?.length ?? 0;
+    const asymptotes = logarithms ? (number === 7 && mode === "independent" ? 2 : 1) : 0;
     const referenceCurves =
+      logarithms +
+      asymptotes +
       (practice.graph.functions?.length ?? 0) +
       (practice.graph.functionFields?.length ?? 0) +
       (practice.graph.restrictedFunctions?.length ?? 0) +
@@ -528,7 +533,8 @@ async function checkPolynomialPractice(content, mode, number) {
       practice.graph.functionFields?.length ||
       practice.graph.restrictedFunctions?.length ||
       practice.graph.radicalFunctions?.length ||
-      practice.graph.exponentialFunctions?.length;
+      practice.graph.exponentialFunctions?.length ||
+      practice.graph.logarithmicFunctions?.length;
     const fits =
       Boolean(practice.regression) ||
       (!practice.graph.freePlot &&
@@ -536,6 +542,16 @@ async function checkPolynomialPractice(content, mode, number) {
         !practice.graph.polygonSizes &&
         (!enteredFunctions || Boolean(practice.graph.fitDegree)) &&
         points.length >= fitDegree + 1);
+    if (logarithms) {
+      assert.equal(await graph.locator(".function-curve[stroke-dasharray]").count(), asymptotes);
+      if (number === 5)
+        assert.equal(
+          await graph.locator(".y-axis").count(),
+          0,
+          "The solid y-axis hides the dashed asymptote.",
+        );
+      assert.equal(await graph.locator(".point-marker").count(), points.length);
+    }
     const count = referenceCurves + Number(fits || Boolean(practice.familyRegression));
     assert.equal(
       await curves.count(),
@@ -744,6 +760,7 @@ try {
                 "5-3",
                 "5-4",
                 "5-5",
+                "6-1",
               ].includes(lesson)
             ) {
               const overflows = await content
@@ -779,6 +796,22 @@ try {
               assert.equal(await curves.count(), [0, 0, 1, 1, 1, 3, 2, 1][number]);
               if ([2, 3, 5, 6].includes(number)) await content.getByRole("table").first().waitFor();
               if (number === 4) await graph.locator(".function-shade").waitFor();
+            }
+            if (lesson === "6-1") {
+              if ([5, 6].includes(number)) await content.getByRole("table").first().waitFor();
+              if ([5, 6, 7].includes(number)) {
+                const graph = content.getByRole("img", {
+                  name: "Completed coordinate plane graph",
+                });
+                const curves = graph.locator(".function-curve");
+                assert.equal(await curves.count(), number === 7 ? 2 : 3);
+                assert.equal(await graph.locator(".function-curve[stroke-dasharray]").count(), 1);
+              }
+              if ([7, 8].includes(number)) {
+                const source = content.getByRole("img", { name: /Reveal Example/ });
+                await source.waitFor();
+                assert.ok(await source.evaluate((img) => img.complete && img.naturalWidth > 0));
+              }
             }
             if (lesson === "5-5") {
               const graph = content.getByRole("img", { name: "Completed coordinate plane graph" });

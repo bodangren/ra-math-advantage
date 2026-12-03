@@ -2,6 +2,7 @@ import { normalizeSeedProps } from "../../lib/activities/seed-props";
 import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 import { SeedActivityContent } from "./types";
+import { seedLesson61PracticeV2 } from "./seed_lesson_1_2_practice";
 
 interface SeedLesson6_1Result {
   lessonId: Id<"lessons">;
@@ -40,7 +41,7 @@ export const seedLesson6_1 = internalMutation({
 
     const existingLessonVersion = await ctx.db
       .query("lesson_versions")
-      .withIndex("by_lesson", (q) => q.eq("lessonId", lessonId))
+      .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lessonId).eq("version", 1))
       .first();
 
     const lessonVersionId: Id<"lesson_versions"> = existingLessonVersion
@@ -587,6 +588,8 @@ export const seedLesson6_1 = internalMutation({
         }
       }
     }
+
+    await seedLesson61PracticeV2(ctx, lessonId, now);
 
     return {
       lessonId,

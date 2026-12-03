@@ -35,6 +35,7 @@ export interface GraphingCanvasProps {
   unitGrid?: boolean;
   axisLabels?: [string, string];
   exactPointLabels?: boolean;
+  showPointLabels?: boolean;
   width?: number;
   height?: number;
   /**

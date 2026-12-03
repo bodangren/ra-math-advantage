@@ -93,6 +93,7 @@ export const lesson11PracticePropsSchema = z
               .strict(),
           )
           .optional(),
+        logarithmicFunctions: z.array(z.object({ fieldId: z.string() }).strict()).optional(),
         functionTables: z
           .array(
             z
