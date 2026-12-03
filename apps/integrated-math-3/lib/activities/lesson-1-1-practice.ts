@@ -9,9 +9,21 @@ type PracticeTable = { rows: { input: string; fieldId: string }[] };
 type Lesson11Graph = {
   domain: [number, number];
   range: [number, number];
-  functions?: { expression: string; color?: string }[];
-  points?: (Point & { label?: boolean })[];
+  functions?: {
+    expression: string;
+    color?: string;
+    dashed?: boolean;
+    shade?: "above" | "below";
+  }[];
+  points?: (Point & { label?: boolean; type?: "test" })[];
   instruction?: string;
+  plotInequality?: boolean;
+  interval?: {
+    domain: [number, number];
+    endpoints?: number[];
+    region?: "between" | "outside";
+    closed?: boolean;
+  };
   expectedPoints?: Point[];
 };
 
@@ -20,6 +32,7 @@ export type Lesson11Practice = {
   fields: Lesson11Field[];
   graph?: Lesson11Graph;
   quadraticTable?: Quadratic;
+  testPoint?: Quadratic & { relation: "at-least" | "less-than" | "greater-than" };
   verification?: string;
   table?: PracticeTable;
   zeroTool?: boolean;
@@ -60,6 +73,8 @@ export function publicLesson11Practice(practice: Lesson11Practice): Lesson11Publ
     ...(graph.functions ? { functions: graph.functions } : {}),
     ...(graph.points ? { points: graph.points } : {}),
     ...(graph.instruction ? { instruction: graph.instruction } : {}),
+    ...(graph.plotInequality ? { plotInequality: true } : {}),
+    ...(graph.interval ? { interval: { domain: graph.interval.domain } } : {}),
   };
   return {
     prompt,
@@ -225,6 +240,37 @@ function samePoints(raw: unknown, expected: Point[]): boolean {
   );
 }
 
+function testPointChecks(
+  practice: Lesson11Practice,
+  answers: Record<string, unknown>,
+): Record<string, boolean> {
+  const { graph, testPoint } = practice;
+  if (!graph || !testPoint) return {};
+  const x = lesson11NumericInput(answers["test-x"]);
+  const y = lesson11NumericInput(answers["test-y"]);
+  const value = (testPoint.a * x + testPoint.b) * x + testPoint.c;
+  const valid =
+    Number.isInteger(x) &&
+    Number.isInteger(y) &&
+    x >= graph.domain[0] &&
+    x <= graph.domain[1] &&
+    y >= graph.range[0] &&
+    y <= graph.range[1] &&
+    y !== value;
+  const satisfies =
+    testPoint.relation === "at-least"
+      ? y >= value
+      : testPoint.relation === "greater-than"
+        ? y > value
+        : y < value;
+  return {
+    "test-x": valid,
+    "test-y": valid,
+    "test-value": valid && matches(answers["test-value"], value),
+    "test-satisfies": valid && matches(answers["test-satisfies"], String(satisfies)),
+  };
+}
+
 export function gradeLesson11Practice(
   practice: Lesson11Practice,
   answers: Record<string, unknown>,
@@ -237,7 +283,10 @@ export function gradeLesson11Practice(
     score: isCorrect ? 1 : 0,
     maxScore: 1,
   });
-  const parts = practice.fields.map(({ id, answer }) => grade(id, matches(answers[id], answer)));
+  const pointChecks = testPointChecks(practice, answers);
+  const parts = practice.fields.map(({ id, answer }) =>
+    grade(id, pointChecks[id] ?? matches(answers[id], answer)),
+  );
   const quadratic = practice.quadraticTable;
   let expectedPoints = practice.graph?.expectedPoints;
   if (quadratic) {

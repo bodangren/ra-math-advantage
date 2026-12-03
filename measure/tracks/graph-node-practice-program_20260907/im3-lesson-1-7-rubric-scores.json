@@ -1,0 +1,177 @@
+{
+  "lesson-7-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "The solid parabola includes its boundary. The true test at the origin gives the shaded region below the curve.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student plots five points. The origin test is false and the solution is below the solid curve. The signed-in test verified a correct and an incorrect response, saved points, shading, and score after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student plots five new points and chooses an integer test point off the boundary. The solution is above the solid curve. The signed-in test verified a correct and an incorrect response, saved points, shading, and score after reload.",
+      "critical": []
+    }
+  },
+  "lesson-7-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "The origin is on the boundary. The false test at (1, 0) gives the shaded region above the dashed parabola.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "The student plots the dashed boundary, chooses an off-curve test point, and shades above the curve. Signed-in feedback and saved grades remain unverified for this phase.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "The student checks why the origin is on the boundary, chooses another test point, and shades below the dashed curve. Signed-in feedback and saved grades remain unverified for this phase.",
+      "critical": []
+    }
+  },
+  "lesson-7-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "The curve crosses the x-axis at −3 and 2. The shaded section has open endpoints and gives (−3, 2).",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "The student plots the zeros and uses the given parabola to identify the closed interval [−2, 3]. Signed-in feedback and saved grades remain unverified for this phase.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "The student plots the zeros of a downward parabola and identifies the strict interval (1, 3). Signed-in feedback and saved grades remain unverified for this phase.",
+      "critical": []
+    }
+  },
+  "lesson-7-example-4": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "The graph is on or above the x-axis on two outside rays. The number line includes −1 and 4.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "The student selects two closed rays with endpoints −4 and 2, then writes their union. Signed-in feedback and saved grades remain unverified for this phase.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "The student selects the closed interval [2, 4] for a downward parabola, then enters interval notation. Signed-in feedback and saved grades remain unverified for this phase.",
+      "critical": []
+    }
+  },
+  "lesson-7-example-5": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "The sign table gives the algebraic solution [−18, 3]. Positive increase restricts it to (0, 3] feet.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "The student constructs and factors the area inequality, tests interval signs, and plots the endpoints. The greatest increase is 2 feet. Signed-in feedback and saved grades remain unverified for this phase.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "U"
+      ],
+      "note": "The student solves a new area inequality with three sign tests and a number line, then reports the feasible interval (0, 4] feet and the greatest increase. Signed-in feedback and saved grades remain unverified for this phase.",
+      "critical": []
+    }
+  }
+}

@@ -236,7 +236,14 @@ const lesson11PracticePropsValidator = v.object({
       domain: v.array(v.number()),
       range: v.array(v.number()),
       functions: v.optional(
-        v.array(v.object({ expression: v.string(), color: v.optional(v.string()) })),
+        v.array(
+          v.object({
+            expression: v.string(),
+            color: v.optional(v.string()),
+            dashed: v.optional(v.boolean()),
+            shade: v.optional(v.union(v.literal("above"), v.literal("below"))),
+          }),
+        ),
       ),
       points: v.optional(
         v.array(
@@ -244,10 +251,20 @@ const lesson11PracticePropsValidator = v.object({
             x: v.number(),
             y: v.number(),
             label: v.optional(v.boolean()),
+            type: v.optional(v.literal("test")),
           }),
         ),
       ),
       instruction: v.optional(v.string()),
+      plotInequality: v.optional(v.boolean()),
+      interval: v.optional(
+        v.object({
+          domain: v.array(v.number()),
+          endpoints: v.optional(v.array(v.number())),
+          region: v.optional(v.union(v.literal("between"), v.literal("outside"))),
+          closed: v.optional(v.boolean()),
+        }),
+      ),
     }),
   ),
   plot: v.optional(v.boolean()),

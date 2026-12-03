@@ -929,19 +929,40 @@
       "objective": "Use a parabola to solve a one-variable quadratic inequality with an inclusive upper-side condition. Include the zeros in the solution set.",
       "worked": {
         "status": "fails",
-        "finding": "The app substitutes a football example and uses the quadratic formula. Restore the graph of x² − 3x − 4 and show why x ≤ −1 or x ≥ 4. If the football example is kept as an extra, correct its endpoints to about 0.16 and 3.84 seconds and state the flight domain. Add a separate Worked phase for printed Example 5. Build (x+10)(x+5) ≤ 104 and explain why an increase is limited to 0 < x ≤ 3 feet."
+        "finding": "The app substitutes a football example and uses the quadratic formula. Restore the graph of x² − 3x − 4 and show why x ≤ −1 or x ≥ 4. The football task is a separate Word exercise."
       },
       "guided": {
         "status": "missing",
-        "finding": "No attached activity. Ask the student to graph a new quadratic, identify the intervals on or above the axis, and explain why the zeros are included. For the separate context task, guide the student to build an area inequality and restrict its solution to feasible values."
+        "finding": "No attached activity. Ask the student to use a new quadratic graph, identify the intervals on or above the axis, and include the zeros."
       },
       "independent": {
         "status": "missing",
-        "finding": "No attached activity. Require the student to graph an unseen inclusive inequality and submit the full solution set. For the separate context task, require the model, feasible interval, and units."
+        "finding": "No attached activity. Require the student to use an unseen quadratic graph to solve an inclusive inequality and submit the full solution set."
       },
       "sources": [
-        "Reveal IM3 printed p. 53, Example 4, and p. 54, Example 5",
-        "Int3_0107_practice.docx, Examples 3 and 4, exercises 13–18. Example 5, exercises 19–20. Football analog, exercise 40.",
+        "Reveal IM3 printed p. 53, Example 4",
+        "Int3_0107_practice.docx, Examples 3 and 4, exercises 13–18. Football analog, exercise 40.",
+        "Common Core A-CED.A.1, inequality scope, and A-REI.D.11, graph and zero connection"
+      ]
+    },
+    {
+      "id": "lesson-7-example-5",
+      "objective": "Model an area limit with a quadratic inequality. Solve by factoring and testing intervals. Apply the positive increase restriction and state the greatest feasible increase with units.",
+      "worked": {
+        "status": "missing",
+        "finding": "The prior lesson omitted the garden problem. Show how the area limit gives (x + 10)(x + 5) ≤ 104. Test the three intervals and keep 0 < x ≤ 3 feet."
+      },
+      "guided": {
+        "status": "missing",
+        "finding": "No attached activity. Ask students to build the inequality, find and plot its zeros, test interval signs, and give the feasible increase."
+      },
+      "independent": {
+        "status": "missing",
+        "finding": "No attached activity. Require the model, algebraic solution, feasible interval, and greatest increase for a new garden problem."
+      },
+      "sources": [
+        "Reveal IM3 printed p. 54, Example 5",
+        "Int3_0107_practice.docx, Example 5, exercises 19–20",
         "Common Core A-CED.A.1 and A-CED.A.3, context and feasible solutions"
       ]
     },

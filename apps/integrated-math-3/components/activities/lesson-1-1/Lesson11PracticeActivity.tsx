@@ -23,6 +23,7 @@ import {
   type LessonActivitySubmitResult,
   type LessonPracticeReceipt,
 } from "@/lib/activities/submission";
+import { IntervalSolutionPlot } from "./IntervalSolutionPlot";
 
 type Props = Lesson11PublicProps & {
   activityId: string;
@@ -34,6 +35,15 @@ type Props = Lesson11PublicProps & {
 
 const pointLabel = (point: Point) => `(${point.x}, ${point.y})`;
 const inputClass = "w-full rounded-md border border-input bg-background px-3 py-2 text-foreground";
+const inequalityChoices: Record<string, readonly string[]> = {
+  "boundary-style": ["Solid", "Dashed"],
+  "test-satisfies": ["True", "False"],
+  "shade-side": ["Above", "Below"],
+};
+const intervalChoices: Record<string, readonly string[]> = {
+  region: ["Between", "Outside"],
+  endpoints: ["Open", "Closed"],
+};
 
 function throughPoints(points: Point[]): FunctionPlot[] {
   if (points.length < 3 || new Set(points.map(({ x }) => x)).size !== points.length) return [];
@@ -90,6 +100,7 @@ export function Lesson11PracticeActivity({
   const [draftInputs, setStudentInputs] = useState<Record<number, string>>({});
   const [draftOutputs, setOutputs] = useState<Record<number, string>>({});
   const [draftPoints, setPoints] = useState<Point[]>([]);
+  const [draftEndpoint, setDraftEndpoint] = useState("");
   const [startedVerification, setShowVerification] = useState(false);
   const [sending, setSending] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -157,6 +168,18 @@ export function Lesson11PracticeActivity({
     : draftOutputs;
   const independentTable = mode === "practice" && Boolean(quadraticTable);
   const plotCount = pointCount ?? (quadraticTable ? 5 : 3);
+  const interval = graph?.interval;
+  const numberLineOnly = interval && !graph?.functions?.length;
+  const plotInequality = graph?.plotInequality === true;
+  const boundary = answers["boundary-style"];
+  const shade = answers["shade-side"];
+  const testX = lesson11NumericInput(answers["test-x"]);
+  const testY = lesson11NumericInput(answers["test-y"]);
+  const fitted = throughPoints(points);
+  const testPoint =
+    plotInequality && Number.isFinite(testX) && Number.isFinite(testY)
+      ? { x: testX, y: testY, label: `Test point (${testX}, ${testY})`, type: "test" as const }
+      : null;
   const height = zeroTool ? practicePolynomial(answers.height) : undefined;
   const leftBound = lesson11NumericInput(answers["left-bound"]);
   const rightBound = lesson11NumericInput(answers["right-bound"]);
@@ -184,6 +207,15 @@ export function Lesson11PracticeActivity({
     }
     setAnswers((current) => ({ ...current, [field]: value }));
   };
+
+  function addPlotPoint(location: Point) {
+    const point = { x: location.x, y: interval ? 0 : location.y };
+    setPoints((current) =>
+      current.length >= plotCount || current.some(({ x, y }) => x === point.x && y === point.y)
+        ? current
+        : [...current, point],
+    );
+  }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -215,54 +247,64 @@ export function Lesson11PracticeActivity({
   const chart = graph && (
     <figure className="space-y-2">
       {graph.instruction && <figcaption>{graph.instruction}</figcaption>}
-      {plot && !saved && (
+      {plot && !saved && !numberLineOnly && (
         <p className="text-sm">
-          Select a location on the graph to plot a point. Use arrow keys and Enter to plot with a
-          keyboard.
+          {interval
+            ? "Select each x-intercept on the graph."
+            : "Select a location on the graph to plot a point."}{" "}
+          Use arrow keys and Enter to plot with a keyboard.
         </p>
       )}
       {plot && mark("plot")}
-      <GraphingCanvas
-        domain={graph.domain}
-        range={graph.range}
-        functions={[
-          ...(graph.functions ?? []).map(({ expression, color }) => ({
-            expression,
-            color: color ?? "#a44216",
-          })),
-          ...throughPoints(points),
-          ...(height
-            ? [
-                {
-                  expression: `(${height[2]})*x^2+(${height[1]})*x+(${height[0]})`,
-                  color: "#12665a",
-                },
-              ]
-            : []),
-        ]}
-        points={[
-          ...(graph.points ?? []).map(({ x, y, label }) => ({
-            x,
-            y,
-            label: label ? pointLabel({ x, y }) : undefined,
-          })),
-          ...points.map((point) => ({ ...point, label: pointLabel(point) })),
-          ...(typeof zeroResult === "number" ? [{ x: zeroResult, y: 0 }] : []),
-        ]}
-        readonly={!interactive}
-        snapToGrid={interactive}
-        onPointAdd={(point) =>
-          setPoints((current) =>
-            current.length >= plotCount ||
-            current.some(({ x, y }) => x === point.x && y === point.y)
-              ? current
-              : [...current, { x: point.x, y: point.y }],
-          )
-        }
-        onPointRemove={(label) =>
-          setPoints((current) => current.filter((point) => pointLabel(point) !== label))
-        }
-      />
+      {!numberLineOnly && (
+        <GraphingCanvas
+          domain={graph.domain}
+          range={graph.range}
+          functions={[
+            ...(graph.functions ?? []).map((curve) => ({
+              ...curve,
+              color: curve.color ?? "#a44216",
+            })),
+            ...(!plotInequality
+              ? fitted
+              : boundary
+                ? fitted.map((curve): FunctionPlot => ({
+                    ...curve,
+                    dashed: boundary === "dashed",
+                    ...(shade === "above" || shade === "below" ? { shade } : {}),
+                  }))
+                : []),
+            ...(height
+              ? [
+                  {
+                    expression: `(${height[2]})*x^2+(${height[1]})*x+(${height[0]})`,
+                    color: "#12665a",
+                  },
+                ]
+              : []),
+          ]}
+          points={[
+            ...(graph.points ?? []).map(({ x, y, label, type }) => ({
+              x,
+              y,
+              label: label ? pointLabel({ x, y }) : undefined,
+              type,
+            })),
+            ...points.map((point) => ({ ...point, label: pointLabel(point) })),
+            ...(testPoint ? [testPoint] : []),
+            ...(typeof zeroResult === "number" ? [{ x: zeroResult, y: 0 }] : []),
+          ]}
+          readonly={!interactive}
+          snapToGrid={interactive}
+          unitGrid={Boolean(
+            interval || plotInequality || graph.functions?.some(({ shade }) => shade),
+          )}
+          onPointAdd={addPlotPoint}
+          onPointRemove={(label) =>
+            setPoints((current) => current.filter((point) => pointLabel(point) !== label))
+          }
+        />
+      )}
       {plot && (
         <div className="flex flex-wrap items-center gap-4 text-sm">
           <p>
@@ -278,34 +320,121 @@ export function Lesson11PracticeActivity({
           </button>
         </div>
       )}
+      {plotInequality && points.length >= 3 && fitted.length === 0 && (
+        <p role="status">Select points with different x-values that lie on one parabola.</p>
+      )}
+      {interval && (
+        <IntervalSolutionPlot
+          domain={interval.domain}
+          endpoints={interval.endpoints ?? points.map(({ x }) => x)}
+          region={
+            interval.region ??
+            (answers.region === "between" || answers.region === "outside"
+              ? answers.region
+              : undefined)
+          }
+          closed={
+            interval.closed ?? (answers.endpoints ? answers.endpoints === "closed" : undefined)
+          }
+          onSelect={numberLineOnly && interactive ? (x) => addPlotPoint({ x, y: 0 }) : undefined}
+        />
+      )}
+      {numberLineOnly && plot && !saved && (
+        <div className="flex flex-wrap items-end gap-2">
+          <label className="space-y-1">
+            <span className="block">Endpoint coordinate</span>
+            <input
+              className={inputClass}
+              type="number"
+              min={interval.domain[0]}
+              max={interval.domain[1]}
+              disabled={!interactive || points.length >= plotCount}
+              value={draftEndpoint}
+              onChange={(event) => setDraftEndpoint(event.target.value)}
+            />
+          </label>
+          <button
+            type="button"
+            className="underline"
+            disabled={
+              !interactive ||
+              points.length >= plotCount ||
+              !Number.isInteger(lesson11NumericInput(draftEndpoint)) ||
+              Number(draftEndpoint) < interval.domain[0] ||
+              Number(draftEndpoint) > interval.domain[1]
+            }
+            onClick={() => {
+              addPlotPoint({ x: Number(draftEndpoint), y: 0 });
+              setDraftEndpoint("");
+            }}
+          >
+            Plot endpoint
+          </button>
+        </div>
+      )}
     </figure>
   );
 
   if (teaching) return chart;
 
-  const fieldInputs = visibleFields.map((field) => (
-    <div className="space-y-1" key={field.id}>
-      <label className="block font-medium" htmlFor={`${id}-${field.id}`}>
-        {field.label}
-      </label>
-      <input
-        id={`${id}-${field.id}`}
-        className={inputClass}
+  const fieldInputs = visibleFields.map((field) => {
+    const choices = plotInequality
+      ? inequalityChoices[field.id]
+      : interval
+        ? intervalChoices[field.id]
+        : undefined;
+    return choices ? (
+      <fieldset
+        key={field.id}
         aria-describedby={correctParts.has(field.id) ? `${id}-grade-${field.id}` : undefined}
-        value={answers[field.id] ?? ""}
-        maxLength={240}
-        onChange={(event) => update(field.id, event.target.value)}
-        readOnly={Boolean(verification && showVerification && field.id === fields[0]?.id)}
-      />
-      {mark(field.id)}
-      {mode === "guided" && field.hint && (
-        <details className="text-sm">
-          <summary className="w-fit cursor-pointer">Hint for {field.label}</summary>
-          <p>{field.hint}</p>
-        </details>
-      )}
-    </div>
-  ));
+      >
+        <legend className="font-medium">{field.label}</legend>
+        <div className="flex flex-wrap gap-x-5 gap-y-2">
+          {choices.map((choice) => (
+            <label className="flex items-center gap-2 py-1" key={choice}>
+              <input
+                type="radio"
+                name={`${id}-${field.id}`}
+                value={choice.toLowerCase()}
+                checked={answers[field.id] === choice.toLowerCase()}
+                onChange={(event) => update(field.id, event.target.value)}
+              />
+              {choice}
+            </label>
+          ))}
+        </div>
+        {mark(field.id)}
+        {mode === "guided" && field.hint && (
+          <details className="text-sm">
+            <summary className="w-fit cursor-pointer">Hint for {field.label}</summary>
+            <p>{field.hint}</p>
+          </details>
+        )}
+      </fieldset>
+    ) : (
+      <div className="space-y-1" key={field.id}>
+        <label className="block font-medium" htmlFor={`${id}-${field.id}`}>
+          {field.label}
+        </label>
+        <input
+          id={`${id}-${field.id}`}
+          className={inputClass}
+          aria-describedby={correctParts.has(field.id) ? `${id}-grade-${field.id}` : undefined}
+          value={answers[field.id] ?? ""}
+          maxLength={240}
+          onChange={(event) => update(field.id, event.target.value)}
+          readOnly={Boolean(verification && showVerification && field.id === fields[0]?.id)}
+        />
+        {mark(field.id)}
+        {mode === "guided" && field.hint && (
+          <details className="text-sm">
+            <summary className="w-fit cursor-pointer">Hint for {field.label}</summary>
+            <p>{field.hint}</p>
+          </details>
+        )}
+      </div>
+    );
+  });
   const tableIds = new Set(table?.rows.map(({ fieldId }) => fieldId));
   const firstTableField = visibleFields.findIndex(({ id: fieldId }) => tableIds.has(fieldId));
   const primaryInputs = quadraticTable

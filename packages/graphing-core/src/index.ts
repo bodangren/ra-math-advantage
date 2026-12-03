@@ -7,6 +7,7 @@ export {
   evaluateLinear,
   evaluateQuadratic,
   generateFunctionPath,
+  generateFunctionShadePath,
   snapToGridValue,
   transformCanvasToData,
   transformDataToCanvas,

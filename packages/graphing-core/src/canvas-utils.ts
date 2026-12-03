@@ -4,12 +4,14 @@ export interface Point {
   x: number;
   y: number;
   label?: string;
-  type?: "vertex" | "intercept" | "intersection" | "custom";
+  type?: "vertex" | "intercept" | "intersection" | "custom" | "test";
 }
 
 export interface FunctionPlot {
   expression: string;
-  color: string;
+  color?: string;
+  dashed?: boolean;
+  shade?: "above" | "below";
 }
 
 export interface GraphingCanvasProps {
@@ -21,6 +23,7 @@ export interface GraphingCanvasProps {
   onPointRemove?: (label: string) => void;
   readonly?: boolean;
   snapToGrid?: boolean;
+  unitGrid?: boolean;
   width?: number;
   height?: number;
   /**
@@ -164,21 +167,101 @@ export function generateFunctionPath(
   )
     return "";
   const points: string[] = [];
-  let connected = false;
-  let previousY = 0;
+  let previous: { x: number; y: number } | null = null;
+  let lastEnd: { x: number; y: number } | null = null;
   const samples = Math.ceil(width);
   for (let index = 0; index <= samples; index++) {
     const x = xMin + ((xMax - xMin) * index) / samples;
     const y = evaluateFunction(expression, x);
-    if (!Number.isFinite(y) || y < range[0] || y > range[1]) {
-      connected = false;
+    if (!Number.isFinite(y)) {
+      previous = null;
+      lastEnd = null;
       continue;
     }
     const { canvasX, canvasY } = transformDataToCanvas(x, y, domain, range, width, height);
-    const command = connected && Math.abs(canvasY - previousY) < height ? "L" : "M";
-    points.push(`${command} ${canvasX},${canvasY}`);
-    previousY = canvasY;
-    connected = true;
+    const current = { x: canvasX, y: canvasY };
+    if (previous) {
+      if (Math.abs(current.y - previous.y) >= height) {
+        lastEnd = null;
+      } else {
+        const clipped = clipLineToCanvas(previous, current, width, height);
+        if (clipped) {
+          const [start, end] = clipped;
+          const contiguous =
+            lastEnd && Math.abs(lastEnd.x - start.x) < 0.01 && Math.abs(lastEnd.y - start.y) < 0.01;
+          if (!contiguous) points.push(`M ${start.x},${start.y}`);
+          points.push(`L ${end.x},${end.y}`);
+          lastEnd = end;
+        } else {
+          lastEnd = null;
+        }
+      }
+    }
+    previous = current;
   }
   return points.join(" ");
+}
+
+/** Generates a clipped fill polygon between a function and one canvas edge. */
+export function generateFunctionShadePath(
+  expression: string,
+  shade: "above" | "below",
+  domain: [number, number],
+  range: [number, number],
+  width: number,
+  height: number,
+): string {
+  const [xMin, xMax] = domain;
+  if (
+    !Number.isFinite(width) ||
+    !Number.isFinite(height) ||
+    width <= 0 ||
+    width > 10000 ||
+    xMax <= xMin ||
+    range[1] <= range[0]
+  )
+    return "";
+
+  const boundaryY = shade === "above" ? 0 : height;
+  const samples = Math.ceil(width);
+  const curvePoints: string[] = [];
+  for (let index = 0; index <= samples; index++) {
+    const x = xMin + ((xMax - xMin) * index) / samples;
+    const y = evaluateFunction(expression, x);
+    if (!Number.isFinite(y)) return "";
+    const { canvasY } = transformDataToCanvas(x, y, domain, range, width, height);
+    const clippedY = Math.max(0, Math.min(height, canvasY));
+    curvePoints.push(`${(width * index) / samples},${clippedY}`);
+  }
+  return `M 0,${boundaryY} L ${curvePoints.join(" L ")} L ${width},${boundaryY} Z`;
+}
+
+function clipLineToCanvas(
+  start: { x: number; y: number },
+  end: { x: number; y: number },
+  width: number,
+  height: number,
+): [{ x: number; y: number }, { x: number; y: number }] | null {
+  const dx = end.x - start.x;
+  const dy = end.y - start.y;
+  let enter = 0;
+  let leave = 1;
+  const p = [-dx, dx, -dy, dy];
+  const q = [start.x, width - start.x, start.y, height - start.y];
+
+  for (let index = 0; index < p.length; index++) {
+    if (p[index] === 0) {
+      if (q[index] < 0) return null;
+      continue;
+    }
+    const ratio = q[index] / p[index];
+    if (p[index] < 0) enter = Math.max(enter, ratio);
+    else leave = Math.min(leave, ratio);
+    if (enter > leave) return null;
+  }
+
+  return [
+    { x: start.x + enter * dx, y: start.y + enter * dy },
+    { x: start.x + leave * dx, y: start.y + leave * dy },
+  ];
 }

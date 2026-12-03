@@ -16,6 +16,7 @@ LESSON_13_SCORES = PHASE_AUDIT.with_name("im3-lesson-1-3-rubric-scores.json")
 LESSON_14_SCORES = PHASE_AUDIT.with_name("im3-lesson-1-4-rubric-scores.json")
 LESSON_15_SCORES = PHASE_AUDIT.with_name("im3-lesson-1-5-rubric-scores.json")
 LESSON_16_SCORES = PHASE_AUDIT.with_name("im3-lesson-1-6-rubric-scores.json")
+LESSON_17_SCORES = PHASE_AUDIT.with_name("im3-lesson-1-7-rubric-scores.json")
 MODES = {
     "worked_example": "worked",
     "guided_practice": "guided",
@@ -206,9 +207,23 @@ def build(seeds, item_review, component_review, ids, revision):
             for skill in example["relatedCases"]:
                 graph_cases[skill].setdefault("relatedCases", []).append(example["id"])
 
+        if lesson_key == "1-7" and not any(
+            case["id"] == "lesson-7-example-5" for case in worked_cases
+        ):
+            worked_cases.append({
+                "id": "lesson-7-example-5",
+                "lesson": 7,
+                "title": "Worked 5 · Model and solve a quadratic inequality in context",
+                "source": "Reveal IM3 printed p. 54, Example 5",
+                "modes": empty_modes(),
+                "workedSequence": True,
+                "findings": [],
+                "relatedCases": [],
+            })
+
         # Keep authored practice with its lesson example. Graph drafts and
         # unattached seed activities remain separate review evidence.
-        if lesson_key in {"1-1", "1-2", "1-3", "1-4", "1-5", "1-6"}:
+        if lesson_key in {"1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "1-7"}:
             examples_by_number = {number: case for number, case in enumerate(worked_cases, 1)}
             for phase in lesson["phases"]:
                 if phase["phaseType"] not in {"guided_practice", "independent_practice"}:
@@ -345,6 +360,20 @@ def attach_phase_audit(catalog, audit):
                 5: "use-the-discriminant-to-determine-the-number-and-type-of-sol",
             }[example_number]
             case["skillId"] = f"math.us-hs.skill.{skill}"
+        if case.get("reviewRevision") == "lesson-1-7-v2":
+            example_number = int(case["id"].rsplit("-", 1)[-1])
+            if example_number < 5:
+                skill = (
+                    "graph-quadratic-inequalities-in-two-variables"
+                    if example_number <= 2
+                    else "solve-quadratic-inequalities-in-one-variable-by-graphing"
+                )
+                case["skillId"] = f"math.us-hs.skill.{skill}"
+            else:
+                case["findings"] = [{
+                    "text": "The draft graph has no exact skill for modeling and solving a quadratic inequality algebraically in context.",
+                    "source": "Reveal IM3 printed p. 54, Example 5",
+                }]
         if case.get("reviewRevision"):
             for mode in MODES.values():
                 if case["modes"][mode]:
@@ -365,7 +394,7 @@ def attach_phase_audit(catalog, audit):
                             )
                         if mode != "worked":
                             note += " Graph mastery requires an approved skill and activity mapping."
-                    if case["reviewRevision"] == "lesson-1-6-v2" and mode != "worked":
+                    if case["reviewRevision"] in {"lesson-1-6-v2", "lesson-1-7-v2"} and mode != "worked":
                         note += " Graph mastery requires an approved skill and activity mapping."
                     phase_audit[mode] = {
                         "status": "revised",
@@ -420,5 +449,6 @@ if __name__ == "__main__":
     attach_rubric_scores(catalog, read(LESSON_14_SCORES), "1-4", 7)
     attach_rubric_scores(catalog, read(LESSON_15_SCORES), "1-5", 11)
     attach_rubric_scores(catalog, read(LESSON_16_SCORES), "1-6", 5)
+    attach_rubric_scores(catalog, read(LESSON_17_SCORES), "1-7", 5)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n")

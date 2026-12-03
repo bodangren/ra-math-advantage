@@ -23,21 +23,40 @@ export const lesson11PracticePropsSchema = z
         functions: z
           .array(
             z
-              .object({ expression: z.string(), color: z.string().optional() })
+              .object({
+                expression: z.string(),
+                color: z.string().optional(),
+                dashed: z.boolean().optional(),
+                shade: z.enum(["above", "below"]).optional(),
+              })
               .strict(),
           )
           .optional(),
         points: z
-          .array(pointSchema.extend({ label: z.boolean().optional() }).strict())
+          .array(
+            pointSchema
+              .extend({
+                label: z.boolean().optional(),
+                type: z.literal("test").optional(),
+              })
+              .strict(),
+          )
           .optional(),
         instruction: z.string().optional(),
+        plotInequality: z.boolean().optional(),
+        interval: z
+          .object({
+            domain: z.tuple([z.number(), z.number()]),
+            endpoints: z.array(z.number()).max(2).optional(),
+            region: z.enum(["between", "outside"]).optional(),
+            closed: z.boolean().optional(),
+          })
+          .strict()
+          .optional(),
       })
       .strict()
       .optional(),
-    quadraticTable: z
-      .object({ a: z.number(), b: z.number(), c: z.number() })
-      .strict()
-      .optional(),
+    quadraticTable: z.object({ a: z.number(), b: z.number(), c: z.number() }).strict().optional(),
     plot: z.boolean().optional(),
     pointCount: z.number().optional(),
     verification: z.string().optional(),

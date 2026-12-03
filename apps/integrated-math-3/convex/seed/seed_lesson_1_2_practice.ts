@@ -3,6 +3,7 @@ import { lesson13Examples } from "../../curriculum/lesson-1-3-revised";
 import { lesson14Examples } from "../../curriculum/lesson-1-4-revised";
 import { lesson15Examples } from "../../curriculum/lesson-1-5-revised";
 import { lesson16Examples } from "../../curriculum/lesson-1-6-revised";
+import { lesson17Examples } from "../../curriculum/lesson-1-7-revised";
 import type { Lesson11Example } from "../../lib/activities/lesson-1-1-practice";
 import {
   LESSON11_COMPONENT,
@@ -14,6 +15,7 @@ import type { Id } from "../_generated/dataModel";
 
 type Example = Lesson11Example;
 type Mode = "worked" | "guided" | "independent";
+type LessonNumber = 2 | 3 | 4 | 5 | 6 | 7;
 
 function sameStoredContent(left: unknown, right: unknown) {
   return (
@@ -46,7 +48,7 @@ async function upsertActivity(
   example: Example,
   mode: Mode,
   now: number,
-  lessonNumber: 2 | 3 | 4 | 5,
+  lessonNumber: LessonNumber,
 ): Promise<Id<"activities">> {
   const stableActivityId = `math.im3.lesson.1.${lessonNumber}.example-${example.number}.${mode}`;
   const matches = await ctx.db
@@ -160,12 +162,26 @@ export async function seedLesson16PracticeV2(
   });
 }
 
+export async function seedLesson17PracticeV2(
+  ctx: MutationCtx,
+  lessonId: Id<"lessons">,
+  now = Date.now(),
+): Promise<Id<"lesson_versions">> {
+  return seedLessonPracticeV2(ctx, lessonId, now, {
+    lessonNumber: 7,
+    title: "Quadratic Inequalities",
+    description:
+      "Students graph quadratic inequalities and use quadratic graphs to solve inequalities.",
+    examples: lesson17Examples,
+  });
+}
+
 async function seedLessonPracticeV2(
   ctx: MutationCtx,
   lessonId: Id<"lessons">,
   now: number,
   config: {
-    lessonNumber: 2 | 3 | 4 | 5 | 6;
+    lessonNumber: LessonNumber;
     title: string;
     description: string;
     examples: readonly Example[];
@@ -204,7 +220,22 @@ async function seedLessonPracticeV2(
     .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", legacy._id))
     .collect();
   sourcePhases.sort((a, b) => a.phaseNumber - b.phaseNumber);
-  const workedCount = sourcePhases.filter((phase) => phase.phaseType === "worked_example").length;
+  // Lesson 1.7's fifth textbook example was absent from version 1.
+  const plannedPhases = sourcePhases.flatMap((phase) =>
+    config.lessonNumber === 7 &&
+    phase.phaseType === "worked_example" &&
+    phase.title === "Worked Example 4"
+      ? [
+          phase,
+          {
+            phaseType: "worked_example" as const,
+            title: "Worked Example 5",
+            estimatedMinutes: phase.estimatedMinutes,
+          },
+        ]
+      : [phase],
+  );
+  const workedCount = plannedPhases.filter((phase) => phase.phaseType === "worked_example").length;
   if (workedCount !== config.examples.length) {
     throw new Error(
       `${lessonLabel} has ${workedCount} Worked phases; expected ${config.examples.length}`,
@@ -212,7 +243,7 @@ async function seedLessonPracticeV2(
   }
 
   let nextPhaseNumber = 1;
-  for (const sourcePhase of sourcePhases) {
+  for (const sourcePhase of plannedPhases) {
     if (sourcePhase.phaseType === "worked_example") {
       const match = /^Worked Example (\d+)$/.exec(sourcePhase.title ?? "");
       const number = Number(match?.[1]);

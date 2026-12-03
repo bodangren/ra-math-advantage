@@ -5,8 +5,8 @@ const args = process.argv.slice(2);
 const urlArgument = args.find((argument) => !argument.startsWith("--"));
 const lessonArgument = args.find((argument) => argument.startsWith("--lesson="));
 const lesson = lessonArgument?.split("=")[1] ?? "1-1";
-const exampleCounts = { "1-1": 6, "1-2": 5, "1-3": 7, "1-4": 7, "1-5": 11, "1-6": 5 };
-assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=1-6.");
+const exampleCounts = { "1-1": 6, "1-2": 5, "1-3": 7, "1-4": 7, "1-5": 11, "1-6": 5, "1-7": 5 };
+assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=1-7.");
 const lessonNumber = Number(lesson.split("-")[1]);
 const url = new URL(urlArgument ?? "http://127.0.0.1:4177/");
 const modes = ["worked", "guided", "independent"];
@@ -141,6 +141,108 @@ const lesson16RequiredFields = {
   5: ["discriminant", "root-count", "root-type", "discriminant-sign"],
 };
 
+async function checkInequalityPractice(content, props, mode, number) {
+  const form = content.getByRole("group", { name: "Your responses" });
+  const submit = content.getByRole("button", { name: "Submit responses" });
+  assert.ok(await submit.isDisabled(), "Practice allows an empty response.");
+  const graph = content.getByRole("img", { name: "Coordinate plane for graphing" });
+  const isBoundary = number <= 2;
+  const isAlgebraic = number === 5;
+  const savedFields = new Map([
+    ["boundary-style", number === 2 ? "Dashed" : "Solid"],
+    ["test-satisfies", "True"],
+    ["shade-side", number === 1 && mode === "guided" ? "Below" : "Above"],
+    ["region", number === 4 && mode === "guided" ? "Outside" : "Between"],
+    ["endpoints", number === 3 && mode === "independent" ? "Open" : "Closed"],
+  ]);
+  for (const field of props.fields) {
+    if (savedFields.has(field.id)) {
+      const group = form.getByRole("group", { name: field.label, exact: true });
+      assert.equal(await group.locator("input:checked").count(), 0, "A choice is preselected.");
+      await group.getByRole("radio", { name: savedFields.get(field.id), exact: true }).check();
+    } else {
+      const input = form.getByLabel(field.label, { exact: true });
+      assert.equal(await input.inputValue(), "", "A response is prefilled.");
+      await input.fill(field.id === "test-y" ? "-1" : field.id.startsWith("test-") ? "0" : "1");
+    }
+  }
+  assert.ok(await submit.isDisabled(), "Practice accepts a missing plot.");
+  if (isAlgebraic) {
+    assert.equal(await graph.count(), 0, "Algebraic practice shows a coordinate plane.");
+    const input = content.getByLabel("Endpoint coordinate", { exact: true });
+    const button = content.getByRole("button", { name: "Plot endpoint" });
+    for (const coordinate of [mode === "guided" ? "-21" : "-16", mode === "guided" ? "2" : "4"]) {
+      await input.fill(coordinate);
+      await button.click();
+    }
+  } else {
+    const [left, right] = props.graph.domain;
+    const [bottom, top] = props.graph.range;
+    const scalarRoots = {
+      3: { guided: [-2, 3], independent: [1, 3] },
+      4: { guided: [-4, 2], independent: [2, 4] },
+    };
+    const points = isBoundary
+      ? number === 1 && mode === "independent"
+        ? [
+            [-3, 0],
+            [-2, -3],
+            [-1, -4],
+            [0, -3],
+            [1, 0],
+          ]
+        : number === 2 && mode === "independent"
+          ? [
+              [0, 0],
+              [1, 3],
+              [2, 4],
+              [3, 3],
+              [4, 0],
+            ]
+          : [
+              [-2, 0],
+              [-1, -3],
+              [0, -4],
+              [1, -3],
+              [2, 0],
+            ]
+      : scalarRoots[number][mode].map((x) => [x, 0]);
+    await graph.waitFor();
+    const bounds = await graph.boundingBox();
+    for (const [x, y] of points) {
+      await graph.click({
+        position: {
+          x: ((x - left) / (right - left)) * bounds.width,
+          y: ((top - y) / (top - bottom)) * bounds.height,
+        },
+      });
+    }
+    await graph.locator(".function-curve").first().waitFor();
+    if (isBoundary) {
+      assert.equal(
+        await graph.locator(".function-curve").getAttribute("stroke-dasharray"),
+        number === 2 ? "8 6" : null,
+      );
+      await graph.locator(".function-shade").waitFor();
+      assert.ok(
+        await graph.locator("[aria-label*='Test point']").count(),
+        "The test point is missing.",
+      );
+    }
+  }
+  if (!isBoundary) {
+    const line = content.getByRole("img", { name: /^Selected interval/ });
+    await line.waitFor();
+    assert.equal(await line.locator(".interval-endpoint").count(), 2);
+    await line
+      .locator(savedFields.get("region") === "Outside" ? ".selected-ray" : ".selected-segment")
+      .first()
+      .waitFor({ state: "attached" });
+  }
+  await submit.click();
+  await content.getByText("Preview response received.", { exact: true }).waitFor();
+}
+
 const response = await fetch(new URL("/review/catalog", url));
 assert.ok(response.ok, "The approval catalog is unavailable.");
 const catalog = await response.json();
@@ -222,6 +324,35 @@ try {
                 "Worked must display the intermediate math and result.",
               );
             }
+            if (lesson === "1-7") {
+              if (number <= 4) {
+                const graph = content.getByRole("img", {
+                  name: "Completed coordinate plane graph",
+                });
+                await graph.locator(".function-curve").waitFor();
+                if (number <= 2) {
+                  await graph.locator(".function-shade").waitFor();
+                  assert.equal(
+                    await graph.locator(".function-curve").getAttribute("stroke-dasharray"),
+                    number === 2 ? "8 6" : null,
+                  );
+                }
+              }
+              if (number >= 3)
+                await content.getByRole("img", { name: /^Selected interval/ }).waitFor();
+              if (number === 3) {
+                const endpoints = content.locator(".interval-endpoint");
+                const colors = await endpoints.evaluateAll((nodes) =>
+                  nodes.map((node) => getComputedStyle(node).fill),
+                );
+                assert.deepEqual(
+                  colors,
+                  ["rgb(255, 255, 255)", "rgb(255, 255, 255)"],
+                  "Open endpoints look filled.",
+                );
+              }
+              if (number === 5) await content.getByRole("table").waitFor();
+            }
           } else {
             const props = example.modes[mode][0].props;
             assert.ok(
@@ -283,8 +414,10 @@ try {
               await content.getByLabel("Estimated average rate", { exact: true }).fill("1");
               await verify.click();
             }
-            for (const field of props.fields ?? []) {
-              await content.getByLabel(field.label, { exact: true }).waitFor();
+            if (lesson !== "1-7") {
+              for (const field of props.fields ?? []) {
+                await content.getByLabel(field.label, { exact: true }).waitFor();
+              }
             }
             if (lesson !== "1-1") {
               assert.ok(
@@ -292,7 +425,9 @@ try {
                 "Practice has no visible response fields.",
               );
             }
-            if (lessonNumber >= 3) {
+            if (lesson === "1-7") {
+              await checkInequalityPractice(content, props, mode, number);
+            } else if (lessonNumber >= 3) {
               assert.ok(await content.locator(".katex").count(), "Practice math does not render.");
               const responseIds = props.fields.map(({ id }) => id);
               if (lesson === "1-3") {

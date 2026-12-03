@@ -8,9 +8,17 @@ import {
   transformCanvasToData,
   snapToGridValue,
   generateFunctionPath,
+  generateFunctionShadePath,
 } from "@math-platform/graphing-core/canvas-utils";
 
 export type { Point, FunctionPlot } from "@math-platform/graphing-core/canvas-utils";
+
+function axisSpacing(min: number, max: number, subdivisions: number, unitGrid: boolean) {
+  const span = max - min;
+  if (!Number.isFinite(span) || span <= 0) return { step: Infinity, first: Infinity };
+  const step = unitGrid ? Math.max(1, Math.ceil(span / subdivisions)) : span / subdivisions;
+  return { step, first: unitGrid ? Math.ceil(min / step) * step : min };
+}
 
 /**
  * Render an interactive SVG graphing canvas with point placement and function plotting.
@@ -26,6 +34,7 @@ export function GraphingCanvas({
   onPointRemove,
   readonly = false,
   snapToGrid = false,
+  unitGrid = false,
   width = 600,
   height = 600,
   onAnnounce,
@@ -233,10 +242,10 @@ export function GraphingCanvas({
 
     const gridLines: React.ReactNode[] = [];
 
-    const xStep = (xMax - xMin) / 20;
-    const yStep = (yMax - yMin) / 20;
+    const xTicks = axisSpacing(xMin, xMax, unitGrid ? 30 : 20, unitGrid);
+    const yTicks = axisSpacing(yMin, yMax, unitGrid ? 30 : 20, unitGrid);
 
-    for (let x = xMin; x <= xMax; x += xStep) {
+    for (let x = xTicks.first; x <= xMax; x += xTicks.step) {
       const { canvasX } = transformDataToCanvas(x, 0, domain, range, w, h);
       gridLines.push(
         <line
@@ -252,7 +261,7 @@ export function GraphingCanvas({
       );
     }
 
-    for (let y = yMin; y <= yMax; y += yStep) {
+    for (let y = yTicks.first; y <= yMax; y += yTicks.step) {
       const { canvasY } = transformDataToCanvas(0, y, domain, range, w, h);
       gridLines.push(
         <line
@@ -297,6 +306,16 @@ export function GraphingCanvas({
           strokeWidth={2}
           className="y-axis"
         />
+        {unitGrid && (
+          <g fill="#374151" fontSize="13" fontWeight="600" aria-hidden="true">
+            <text x={w - 8} y={Math.max(14, Math.min(h - 8, originY - 8))} textAnchor="end">
+              x
+            </text>
+            <text x={Math.max(8, Math.min(w - 12, originX + 8))} y={14}>
+              y
+            </text>
+          </g>
+        )}
       </>
     );
   };
@@ -308,12 +327,12 @@ export function GraphingCanvas({
 
     const labels: React.ReactNode[] = [];
 
-    const xStep = (xMax - xMin) / 10;
-    const yStep = (yMax - yMin) / 10;
+    const xTicks = axisSpacing(xMin, xMax, 10, unitGrid);
+    const yTicks = axisSpacing(yMin, yMax, 10, unitGrid);
     const xAxis = Math.max(yMin, Math.min(0, yMax));
     const yAxis = Math.max(xMin, Math.min(0, xMax));
 
-    for (let x = xMin; x <= xMax; x += xStep) {
+    for (let x = xTicks.first; x <= xMax; x += xTicks.step) {
       if (Math.abs(x) < 0.01) continue;
 
       const { canvasX, canvasY } = transformDataToCanvas(x, xAxis, domain, range, w, h);
@@ -333,7 +352,7 @@ export function GraphingCanvas({
       );
     }
 
-    for (let y = yMin; y <= yMax; y += yStep) {
+    for (let y = yTicks.first; y <= yMax; y += yTicks.step) {
       if (Math.abs(y) < 0.01) continue;
 
       const { canvasX, canvasY } = transformDataToCanvas(yAxis, y, domain, range, w, h);
@@ -361,16 +380,30 @@ export function GraphingCanvas({
 
     return functions.map((func, index) => {
       const pathData = generateFunctionPath(func.expression, domain, range, w, h);
+      const color = func.color ?? "#3b82f6";
+      const shadePath =
+        func.shade && generateFunctionShadePath(func.expression, func.shade, domain, range, w, h);
 
       return (
-        <path
-          key={`function-${index}`}
-          d={pathData}
-          fill="none"
-          stroke={func.color}
-          strokeWidth={2}
-          className="function-curve"
-        />
+        <g key={`function-${index}`}>
+          {shadePath && (
+            <path
+              d={shadePath}
+              fill={color}
+              fillOpacity={0.14}
+              stroke="none"
+              className="function-shade"
+            />
+          )}
+          <path
+            d={pathData}
+            fill="none"
+            stroke={color}
+            strokeWidth={2}
+            strokeDasharray={func.dashed ? "8 6" : undefined}
+            className="function-curve"
+          />
+        </g>
       );
     });
   };
@@ -382,25 +415,43 @@ export function GraphingCanvas({
       const { canvasX, canvasY } = transformDataToCanvas(point.x, point.y, domain, range, w, h);
 
       const isVertex = point.type === "vertex";
+      const isTest = point.type === "test";
+      const coordinates = `${point.x.toFixed(1)}, ${point.y.toFixed(1)}`;
 
       return (
         <g
           key={`point-${index}`}
-          onClick={(e) => handlePointClick(point, e)}
-          onKeyDown={(e) => handlePointKeyDown(point, e)}
-          tabIndex={0}
-          aria-label={`Point at ${point.x.toFixed(1)}, ${point.y.toFixed(1)}. Press Delete to remove.`}
-          style={{ cursor: readonly ? "default" : "pointer" }}
+          onClick={isTest ? undefined : (e) => handlePointClick(point, e)}
+          onKeyDown={isTest ? undefined : (e) => handlePointKeyDown(point, e)}
+          tabIndex={isTest ? undefined : 0}
+          aria-label={
+            isTest
+              ? `Test point at ${coordinates}`
+              : `Point at ${coordinates}. Press Delete to remove.`
+          }
+          style={{
+            cursor: readonly || isTest ? "default" : "pointer",
+            pointerEvents: isTest ? "none" : undefined,
+          }}
         >
-          <circle
-            cx={canvasX}
-            cy={canvasY}
-            r={isVertex ? 8 : 6}
-            fill={isVertex ? "#f59e0b" : "#3b82f6"}
-            stroke="#ffffff"
-            strokeWidth={2}
-            className={`point-marker ${point.type || ""}`}
-          />
+          {isTest ? (
+            <path
+              d={`M ${canvasX} ${canvasY - 8} l 8 8 -8 8 -8 -8 z`}
+              fill="#991b1b"
+              stroke="#ffffff"
+              strokeWidth={2}
+            />
+          ) : (
+            <circle
+              cx={canvasX}
+              cy={canvasY}
+              r={isVertex ? 8 : 6}
+              fill={isVertex ? "#f59e0b" : "#3b82f6"}
+              stroke="#ffffff"
+              strokeWidth={2}
+              className={`point-marker ${point.type || ""}`}
+            />
+          )}
           {point.label && (
             <text
               x={canvasX}
@@ -409,7 +460,7 @@ export function GraphingCanvas({
               className="point-label"
               style={{ fontSize: "11px", fill: "#374151", fontWeight: "500" }}
             >
-              {`${point.x.toFixed(1)}, ${point.y.toFixed(1)}`}
+              {isTest ? `Test point (${coordinates})` : coordinates}
             </text>
           )}
         </g>

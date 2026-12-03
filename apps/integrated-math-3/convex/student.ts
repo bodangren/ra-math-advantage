@@ -502,7 +502,8 @@ export const completePhase = internalMutation({
         (lesson.slug === "module-1-lesson-5" &&
           typeof phase.metadata?.lesson15Example === "number") ||
         (lesson.slug === LESSON_1_6_QUIZ_SLUG &&
-          typeof phase.metadata?.lesson16Example === "number")) &&
+          typeof phase.metadata?.lesson16Example === "number") ||
+        typeof phase.metadata?.lesson17Example === "number") &&
       (phase.phaseType === "guided_practice" || phase.phaseType === "independent_practice")
     ) {
       const section = await ctx.db

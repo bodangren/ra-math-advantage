@@ -37,4 +37,59 @@ describe("GraphingCanvas function path", () => {
     expect(vertex?.getAttribute("cy")).toBe("420");
     expect(path?.hasAttribute("transform")).toBe(false);
   });
+
+  it("renders a dashed, shaded boundary and clips a quadratic that crosses the viewport", () => {
+    const { container } = render(
+      <GraphingCanvas
+        domain={[-3, 3]}
+        range={[-2, 2]}
+        width={600}
+        height={400}
+        functions={[{ expression: "x^2", color: "#2563eb", dashed: true, shade: "above" }]}
+        readonly
+      />,
+    );
+
+    const curve = container.querySelector(".function-curve");
+    const shade = container.querySelector(".function-shade");
+    expect(curve?.getAttribute("stroke-dasharray")).toBeTruthy();
+    expect(curve?.getAttribute("d")).toMatch(/^M [^ ]+,0(?: L|$)/);
+    expect(shade?.getAttribute("fill-opacity")).toBeTruthy();
+    expect(shade?.getAttribute("d")).toContain("Z");
+  });
+
+  it("keeps function graphics unchanged when display options are omitted", () => {
+    const { container } = render(
+      <GraphingCanvas
+        domain={[-2, 2]}
+        range={[-2, 2]}
+        width={100}
+        height={100}
+        functions={[{ expression: "x^2", color: "#2563eb" }]}
+        readonly
+      />,
+    );
+
+    expect(container.querySelector(".function-shade")).toBeNull();
+    expect(container.querySelector(".function-curve")?.hasAttribute("stroke-dasharray")).toBe(
+      false,
+    );
+  });
+
+  it("clips a below-region fill to the bottom edge of the chart", () => {
+    const { container } = render(
+      <GraphingCanvas
+        domain={[-3, 3]}
+        range={[-2, 2]}
+        width={600}
+        height={400}
+        functions={[{ expression: "x^2", shade: "below" }]}
+        readonly
+      />,
+    );
+
+    const shade = container.querySelector(".function-shade");
+    expect(shade?.getAttribute("d")).toMatch(/^M 0,400 /);
+    expect(shade?.getAttribute("d")).toMatch(/ L 600,400 Z$/);
+  });
 });

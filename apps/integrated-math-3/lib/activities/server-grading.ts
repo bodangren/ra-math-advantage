@@ -5,6 +5,7 @@ import { lesson13Examples } from "../../curriculum/lesson-1-3-revised";
 import { lesson14Examples } from "../../curriculum/lesson-1-4-revised";
 import { lesson15Examples } from "../../curriculum/lesson-1-5-revised";
 import { lesson16Examples } from "../../curriculum/lesson-1-6-revised";
+import { lesson17Examples } from "../../curriculum/lesson-1-7-revised";
 import {
   gradeLesson11Practice,
   lesson11ActivityId,
@@ -556,6 +557,10 @@ export function gradeServerOwnedSubmission(
       lesson16Examples.find(
         ({ number }) =>
           `math.im3.lesson.1.6.example-${number}.${mode}` === activity.stableActivityId,
+      ) ??
+      lesson17Examples.find(
+        ({ number }) =>
+          `math.im3.lesson.1.7.example-${number}.${mode}` === activity.stableActivityId,
       );
     if (
       !example ||
