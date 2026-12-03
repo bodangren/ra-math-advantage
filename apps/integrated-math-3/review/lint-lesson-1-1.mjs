@@ -43,8 +43,9 @@ const exampleCounts = {
   "7-1": 5,
   "7-2": 5,
   "7-3": 5,
+  "7-4": 5,
 };
-assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=7-3.");
+assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=7-4.");
 const lessonNumber = Number(lesson.split("-")[1]);
 const lesson18Examples =
   lesson === "1-8" ? (await import("../curriculum/lesson-1-8-revised.ts")).lesson18Examples : [];
@@ -398,6 +399,14 @@ async function checkPolynomialPractice(content, mode, number) {
     const input = form.getByLabel(label, { exact: true });
     assert.equal(await input.inputValue(), "");
     await input.fill(String(sample));
+  }
+  if (practice.graph?.rationalHoles) {
+    const graph = content.getByRole("img", { name: "Completed coordinate plane graph" });
+    assert.equal(
+      await graph.locator(".point-marker.openEndpoint").count(),
+      practice.graph.rationalHoles.length,
+    );
+    assert.equal(await graph.locator(".function-curve").count(), 1);
   }
   let points = practice.graph?.expectedPoints;
   if (practice.quadraticTable) {
@@ -835,6 +844,7 @@ try {
                 "7-1",
                 "7-2",
                 "7-3",
+                "7-4",
               ].includes(lesson)
             ) {
               const overflows = await content

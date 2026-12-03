@@ -323,11 +323,16 @@ const lesson11PracticePropsValidator = v.object({
         v.array(
           v.object({
             fieldId: v.string(),
-            orientation: v.union(v.literal("vertical"), v.literal("horizontal")),
+            orientation: v.union(
+              v.literal("vertical"),
+              v.literal("horizontal"),
+              v.literal("slant"),
+            ),
             axis: v.optional(v.string()),
           }),
         ),
       ),
+      rationalHoles: v.optional(v.array(v.object({ xFieldId: v.string(), yFieldId: v.string() }))),
       functionTables: v.optional(
         v.array(
           v.object({

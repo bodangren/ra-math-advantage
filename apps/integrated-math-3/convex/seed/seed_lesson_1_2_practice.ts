@@ -34,6 +34,7 @@ import { lesson65Examples } from "../../curriculum/lesson-6-5-revised";
 import { lesson71Examples } from "../../curriculum/lesson-7-1-revised";
 import { lesson72Examples } from "../../curriculum/lesson-7-2-revised";
 import { lesson73Examples, lesson73ReciprocalLearn } from "../../curriculum/lesson-7-3-revised";
+import { lesson74Examples, lesson74AsymptoteLearn } from "../../curriculum/lesson-7-4-revised";
 import type { Lesson11Example } from "../../lib/activities/lesson-1-1-practice";
 import {
   LESSON11_COMPONENT,
@@ -643,6 +644,25 @@ export async function seedLesson73PracticeV2(
     revisedLearn: {
       title: "Learn: Graphing Reciprocal Functions",
       markdown: lesson73ReciprocalLearn,
+    },
+  });
+}
+
+export async function seedLesson74PracticeV2(
+  ctx: MutationCtx,
+  lessonId: Id<"lessons">,
+  now = Date.now(),
+): Promise<Id<"lesson_versions">> {
+  return seedLessonPracticeV2(ctx, lessonId, now, {
+    moduleNumber: 7,
+    lessonNumber: 4,
+    title: "Graphing Rational Functions",
+    description:
+      "Students graph rational functions, compare graph features, and identify asymptotes and holes.",
+    examples: lesson74Examples,
+    revisedLearn: {
+      title: "Learn: Graphing Rational Functions with Oblique Asymptotes",
+      markdown: lesson74AsymptoteLearn,
     },
   });
 }

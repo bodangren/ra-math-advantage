@@ -75,7 +75,12 @@ type Lesson11Graph = {
   }[];
   logarithmicFunctions?: { fieldId: string }[];
   rationalFunctions?: { fieldId: string; variable?: string; plot?: boolean }[];
-  rationalAsymptotes?: { fieldId: string; orientation: "vertical" | "horizontal"; axis?: string }[];
+  rationalAsymptotes?: {
+    fieldId: string;
+    orientation: "vertical" | "horizontal" | "slant";
+    axis?: string;
+  }[];
+  rationalHoles?: { xFieldId: string; yFieldId: string }[];
   functionTables?: {
     orientation?: "horizontal";
     rows: { input: number; fieldId: string }[];
@@ -193,6 +198,7 @@ export function publicLesson11Practice(practice: Lesson11Practice): Lesson11Publ
     ...(graph.logarithmicFunctions ? { logarithmicFunctions: graph.logarithmicFunctions } : {}),
     ...(graph.rationalFunctions ? { rationalFunctions: graph.rationalFunctions } : {}),
     ...(graph.rationalAsymptotes ? { rationalAsymptotes: graph.rationalAsymptotes } : {}),
+    ...(graph.rationalHoles ? { rationalHoles: graph.rationalHoles } : {}),
     ...(graph.functionTables ? { functionTables: graph.functionTables } : {}),
     ...(graph.polygonSizes ? { polygonSizes: graph.polygonSizes } : {}),
     ...(graph.plotInequality ? { plotInequality: true } : {}),
@@ -614,16 +620,26 @@ export function gradeLesson11Practice(
       asymptote &&
       (typeof answer === "string" || typeof answer === "number" || Array.isArray(answer))
     ) {
-      const actual = rationalAsymptoteInput(raw, asymptote.orientation, asymptote.axis);
+      if (asymptote.orientation === "slant") {
+        return grade(
+          id,
+          [answer]
+            .flat()
+            .some(
+              (value) =>
+                typeof value === "string" &&
+                matchesExpandedPolynomial(raw, value.replace(/^y=/, ""), true),
+            ),
+        );
+      }
+      const { orientation, axis } = asymptote;
+      const actual = rationalAsymptoteInput(raw, orientation, axis);
       return grade(
         id,
         [answer]
           .flat()
           .some(
-            (value) =>
-              Math.abs(
-                actual - rationalAsymptoteInput(value, asymptote.orientation, asymptote.axis),
-              ) <= 1e-8,
+            (value) => Math.abs(actual - rationalAsymptoteInput(value, orientation, axis)) <= 1e-8,
           ),
       );
     }

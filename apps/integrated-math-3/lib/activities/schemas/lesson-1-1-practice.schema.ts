@@ -114,7 +114,7 @@ export const lesson11PracticePropsSchema = z
             z
               .object({
                 fieldId: z.string(),
-                orientation: z.enum(["vertical", "horizontal"]),
+                orientation: z.enum(["vertical", "horizontal", "slant"]),
                 axis: z
                   .string()
                   .regex(/^[A-Za-z]$/)
@@ -122,6 +122,9 @@ export const lesson11PracticePropsSchema = z
               })
               .strict(),
           )
+          .optional(),
+        rationalHoles: z
+          .array(z.object({ xFieldId: z.string(), yFieldId: z.string() }).strict())
           .optional(),
         functionTables: z
           .array(

@@ -271,7 +271,9 @@ export function Lesson11PracticeActivity({
   const logarithmicFunctions = graph?.logarithmicFunctions ?? [];
   const rationalFunctions = graph?.rationalFunctions ?? [];
   const rationalAsymptotes = graph?.rationalAsymptotes ?? [];
-  const rationalGraph = rationalFunctions.length > 0 || rationalAsymptotes.length > 0;
+  const rationalHoles = graph?.rationalHoles ?? [];
+  const rationalGraph =
+    rationalFunctions.length > 0 || rationalAsymptotes.length > 0 || rationalHoles.length > 0;
   const numberLineOnly = interval && !graph?.functions?.length;
   const plotInequality = graph?.plotInequality === true;
   const boundary = answers["boundary-style"];
@@ -463,6 +465,12 @@ export function Lesson11PracticeActivity({
   );
   const rationalLines: FunctionPlot[] = rationalAsymptotes.flatMap(
     ({ fieldId, orientation, axis }) => {
+      if (orientation === "slant") {
+        const coefficients = expandedPolynomialCoefficients(answers[fieldId]);
+        return coefficients?.length === 2
+          ? [{ expression: polynomialPlotExpression(coefficients), dashed: true, color: "#64748b" }]
+          : [];
+      }
       const value = rationalAsymptoteInput(answers[fieldId], orientation, axis);
       if (!Number.isFinite(value)) return [];
       return [
@@ -475,6 +483,13 @@ export function Lesson11PracticeActivity({
       ];
     },
   );
+  const openHoles: Point[] = rationalHoles.flatMap(({ xFieldId, yFieldId }) => {
+    const x = lesson11NumericInput(answers[xFieldId]);
+    const y = lesson11NumericInput(answers[yFieldId]);
+    return Number.isFinite(x) && Number.isFinite(y)
+      ? [{ x, y, type: "openEndpoint", label: pointLabel({ x, y }) }]
+      : [];
+  });
   const branchEndpoints = [...exponentialPlots, ...restrictedPlots]
     .flatMap(({ endpoint }) => (endpoint ? [endpoint] : []))
     .sort((a, b) => Number(a.type === "closedEndpoint") - Number(b.type === "closedEndpoint"));
@@ -854,6 +869,7 @@ export function Lesson11PracticeActivity({
               label: polygonMode ? `polygon-vertex-${index}` : pointLabel(point),
             })),
             ...branchEndpoints,
+            ...openHoles,
             ...(modelMark ? [{ ...modelMark, label: "Model estimate" }] : []),
             ...(testPoint ? [testPoint] : []),
             ...(typeof zeroResult === "number" ? [{ x: zeroResult, y: 0 }] : []),
@@ -1142,6 +1158,7 @@ export function Lesson11PracticeActivity({
     ...logarithmicFunctions.map(({ fieldId }) => fieldId),
     ...rationalFunctions.map(({ fieldId }) => fieldId),
     ...rationalAsymptotes.map(({ fieldId }) => fieldId),
+    ...rationalHoles.flatMap(({ xFieldId, yFieldId }) => [xFieldId, yFieldId]),
     ...(graph?.horizontalTargetField ? [graph.horizontalTargetField] : []),
   ]);
   const firstResultField = visibleFields.findIndex(

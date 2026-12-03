@@ -1,0 +1,177 @@
+{
+  "lesson-7-4-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows the numerator zero, denominator exclusion, degree comparison, and both branches from the source table.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 2. Learners enter the degrees, zero, asymptote, and two table points on each branch. The signed-in app restored both grades and graph entries.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 4. Learners calculate the correct right-branch value 16/5 at x=4 and plot both branches. The signed-in app restored both grades and graph entries.",
+      "critical": []
+    }
+  },
+  "lesson-7-4-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Uses the historical formula as a graphing problem. Compares the full algebraic model with the nonnegative age domain and checks the value at 12.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 5. Learners distinguish algebraic intercepts and limits from discrete month values and the eight-month bill. The signed-in app restored both grades and graph entries.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 7 and the printed unit, cents. Learners graph discrete values and evaluate the cost at six parts. The signed-in app restored both grades and graph entries.",
+      "critical": []
+    }
+  },
+  "lesson-7-4-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Plots g from its table and compares its intercept and asymptotes to h. Corrects the printed y-intercept label.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 9 and its original comparison diagram. Learners plot h and compare three features. The signed-in app restored both grades and graph entries.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 10 and its original comparison diagram. The approximate reference y=0.4 lets learners compare it to their calculated horizontal asymptote y=0.5. The signed-in app restored both grades and graph entries.",
+      "critical": []
+    }
+  },
+  "lesson-7-4-example-4": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows polynomial division, the quotient line, the remainder, and the two branches from the source table.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 11. Learners compute the quotient and remainder, place both asymptotes, and plot both branches. The signed-in app restored both grades and graph entries.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 14. Learners find two zeros and place the vertical asymptote and the quotient line. The signed-in app restored both grades and graph entries.",
+      "critical": []
+    }
+  },
+  "lesson-7-4-example-5": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Factors the numerator and keeps the excluded input after cancellation. Marks the resulting hole with an open circle.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 17. Learners enter the reduced line, original exclusion, and both coordinates of the open point. The signed-in app restored both grades and graph entries.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 22. Learners enter the reduced line and both pairs of hole coordinates in left-to-right order. The signed-in app restored both grades and graph entries.",
+      "critical": []
+    }
+  }
+}

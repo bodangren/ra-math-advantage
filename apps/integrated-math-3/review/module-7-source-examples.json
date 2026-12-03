@@ -188,7 +188,10 @@
         "objective": "Graph a Rational Function with No Horizontal Asymptote",
         "graphExampleId": "math.us-hs.example.im3.7.4.015",
         "commonCore": "CCSS HSF-IF.C.7d (direct)",
-        "moduleObjective": "IM3-M07-O04"
+        "moduleObjective": "IM3-M07-O04",
+        "worksheetExercises": "2 and 4",
+        "skillId": "math.us-hs.skill.graph-and-analyze-rational-functions-with-vertical-and-horiz",
+        "graphNote": "Check the original domain before calling a numerator zero an intercept. The degree comparison rules out a horizontal asymptote."
       },
       {
         "number": 2,
@@ -196,7 +199,10 @@
         "objective": "Real-World Rational Functions",
         "graphExampleId": "math.us-hs.example.im3.7.4.016",
         "commonCore": "CCSS HSF-IF.C.7d (direct), HSF-IF.B.4 (direct), HSF-IF.B.5 (component)",
-        "moduleObjective": "IM3-M07-O04"
+        "moduleObjective": "IM3-M07-O04",
+        "worksheetExercises": "5 and 7",
+        "skillId": "math.us-hs.skill.graph-and-analyze-rational-functions-with-vertical-and-horiz",
+        "graphNote": "Distinguish the full algebraic graph from the physical domain. Use positive integers for the two Word cost models. Reveal specifies cents for exercise 7."
       },
       {
         "number": 3,
@@ -204,7 +210,10 @@
         "objective": "Compare Functions and Graphs",
         "graphExampleId": "math.us-hs.example.im3.7.4.017",
         "commonCore": "CCSS HSF-IF.C.9 (direct), HSF-IF.C.7d (direct)",
-        "moduleObjective": "IM3-M07-O04"
+        "moduleObjective": "IM3-M07-O04",
+        "worksheetExercises": "9 and 10",
+        "skillId": "math.us-hs.skill.graph-and-analyze-rational-functions-with-vertical-and-horiz",
+        "graphNote": "Correct the printed y-intercept label to approximately (0, −2). The two Word images support relative comparisons and do not label exact horizontal asymptotes. The Independent task uses an approximate horizontal reference for the pictured function so the relative comparison has a clear grade."
       },
       {
         "number": 4,
@@ -212,7 +221,10 @@
         "objective": "Graph a Rational Function with an Oblique Asymptote",
         "graphExampleId": "math.us-hs.example.im3.7.4.018",
         "commonCore": "CCSS HSF-IF.C.7d (direct), HSA-APR.D.6 (direct)",
-        "moduleObjective": "IM3-M07-O04"
+        "moduleObjective": "IM3-M07-O04",
+        "worksheetExercises": "11 and 14",
+        "skillId": "math.us-hs.skill.find-slant-asymptotes-by-long-division",
+        "graphNote": "Polynomial long division is a staged prerequisite. The quotient gives the slant line. Rational end behavior supports this method."
       },
       {
         "number": 5,
@@ -220,7 +232,10 @@
         "objective": "Graph Functions with Point Discontinuity",
         "graphExampleId": "math.us-hs.example.im3.7.4.019",
         "commonCore": "CCSS HSF-IF.C.7d (component), HSA-APR.D.6 (component)",
-        "moduleObjective": "IM3-M07-O04"
+        "moduleObjective": "IM3-M07-O04",
+        "worksheetExercises": "17 and 22",
+        "skillId": "math.us-hs.skill.distinguish-holes-from-vertical-asymptotes",
+        "graphNote": "A hole occurs only if cancellation removes every copy of the denominator factor at the excluded input. Factoring to find vertical asymptotes supports this skill."
       }
     ]
   },

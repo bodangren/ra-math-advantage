@@ -72,4 +72,62 @@ describe("rational graph construction", () => {
     fireEvent.change(screen.getByLabelText("Cost rule"), { target: { value: "435+5000/n" } });
     expect(JSON.parse(screen.getByTestId("graph-functions").textContent ?? "[]")).toEqual([]);
   });
+  it("draws an entered slant asymptote as a dashed line", () => {
+    render(
+      <Lesson11PracticeActivity
+        activityId="slant-line"
+        mode="guided"
+        fields={[{ id: "slant", label: "Slant asymptote" }]}
+        graph={{
+          domain: [-5, 8],
+          range: [-10, 20],
+          rationalAsymptotes: [{ fieldId: "slant", orientation: "slant" }],
+        }}
+      />,
+    );
+
+    fireEvent.change(screen.getByLabelText("Slant asymptote"), { target: { value: "y=2x+11" } });
+    const curves = JSON.parse(screen.getByTestId("graph-functions").textContent ?? "[]");
+    expect(curves).toEqual([expect.objectContaining({ expression: "(11)+(2)*x", dashed: true })]);
+  });
+
+  it("marks both entered holes as fixed open points", () => {
+    render(
+      <Lesson11PracticeActivity
+        activityId="two-holes"
+        mode="practice"
+        fields={[
+          { id: "reduced", label: "Reduced rule" },
+          { id: "x1", label: "Hole 1 x" },
+          { id: "y1", label: "Hole 1 y" },
+          { id: "x2", label: "Hole 2 x" },
+          { id: "y2", label: "Hole 2 y" },
+        ]}
+        graph={{
+          domain: [-8, 5],
+          range: [-10, 5],
+          functionFields: ["reduced"],
+          rationalHoles: [
+            { xFieldId: "x1", yFieldId: "y1" },
+            { xFieldId: "x2", yFieldId: "y2" },
+          ],
+        }}
+      />,
+    );
+
+    for (const [label, value] of [
+      ["Reduced rule", "x-1"],
+      ["Hole 1 x", "-5"],
+      ["Hole 1 y", "-6"],
+      ["Hole 2 x", "-3"],
+      ["Hole 2 y", "-4"],
+    ]) {
+      fireEvent.change(screen.getByLabelText(label), { target: { value } });
+    }
+    const points = JSON.parse(screen.getByTestId("graph-points").textContent ?? "[]");
+    expect(points).toEqual([
+      expect.objectContaining({ x: -5, y: -6, type: "openEndpoint" }),
+      expect.objectContaining({ x: -3, y: -4, type: "openEndpoint" }),
+    ]);
+  });
 });
