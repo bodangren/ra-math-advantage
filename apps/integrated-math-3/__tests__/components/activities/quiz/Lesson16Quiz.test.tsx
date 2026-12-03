@@ -29,7 +29,7 @@ it("retries the original ungraded submission and restores both saved selections"
   const view = render(quiz);
   await waitFor(() => expect(screen.getByLabelText("The sum of the roots")).toBeEnabled());
   for (const option of Object.values(answers))
-    fireEvent.click(screen.getByRole("radio", { name: option, exact: true }));
+    fireEvent.click(screen.getByRole("radio", { name: option }));
   fireEvent.click(screen.getByRole("button", { name: "Submit quiz" }));
   fireEvent.click(await screen.findByRole("button", { name: "Try again" }));
   expect(await screen.findByText("Score 1 of 2")).toBeVisible();
@@ -42,5 +42,5 @@ it("retries the original ungraded submission and restores both saved selections"
   render(quiz);
   expect(await screen.findByText("Score 1 of 2")).toBeVisible();
   for (const option of Object.values(answers))
-    expect(screen.getByRole("radio", { name: option, exact: true })).toBeChecked();
+    expect(screen.getByRole("radio", { name: option })).toBeChecked();
 });
