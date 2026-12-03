@@ -1,7 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
-   Integrated Math 3 Lessons 1-5 through 1-7 have 63 revised phases and rubric scores in the approval report. Signed-in checks verified feedback and saved grades in each lesson. The Lesson 1-6 quiz grades and restores answers. Lesson 1-8 authoring is active. Draft graph mastery remains open.
+   Integrated Math 3 Module 1 has 53 revised examples and 159 phases in the approval report. All 14 Lesson 1-8 practice phases passed signed-in correct and incorrect response checks. Earlier lesson verification remains open where recorded in the plan. Lesson 2-1 integration is active. Draft graph mastery remains open.
    Integrated Math 3 Lesson 1-4 has 21 revised phases in the approval report. Preview lint passed 42 checks. Luna scored each Worked phase 4/4 and each practice phase 4/5. Graphing is a support relation for factoring. Graph mastery credit, per-answer feedback, and signed-in grade restoration remain open.
    Integrated Math 3 Lesson 1-3 has 21 revised phases in the approval report. Preview lint passed at both viewport widths. Luna scored each Worked phase 4/4 and each practice phase 4/5. Inline grading feedback and signed-in verification remain open.
    Integrated Math 3 Lesson 1-2 has 15 revised phases in the approval report. Preview lint passed at both viewport widths. Luna scored Worked 4/4 and both practice phases 4/5 for each example. Signed-in practice and saved feedback remain open.

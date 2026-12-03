@@ -1,0 +1,161 @@
+[
+  {
+    "lesson": 1,
+    "examples": [
+      {
+        "number": 1,
+        "printedPages": "74",
+        "objective": "Describe the end behavior of a monomial function and state its domain and range."
+      },
+      {
+        "number": 2,
+        "printedPages": "74",
+        "objective": "Make a table of values. Graph the power function and state its domain and range."
+      },
+      {
+        "number": 3,
+        "printedPages": "75",
+        "objective": "Identify one-variable polynomials. State the degree and leading coefficient."
+      },
+      {
+        "number": 4,
+        "printedPages": "76",
+        "objective": "Evaluate the solar-density model. Graph the function on the given domain."
+      },
+      {
+        "number": 5,
+        "printedPages": "77",
+        "objective": "Count the real zeros on the supplied graph.",
+        "legacyWorkedBlock": "The seed factors a polynomial. The printed task requires a supplied graph."
+      },
+      {
+        "number": 6,
+        "printedPages": "78",
+        "objective": "Graph the first polynomial. Compare its features with the features on the supplied graph.",
+        "legacyWorkedBlock": "The seed names g(x) but supplies no second graph for comparison."
+      }
+    ]
+  },
+  {
+    "lesson": 2,
+    "examples": [
+      {
+        "number": 1,
+        "printedPages": "83",
+        "objective": "Use sign changes in a table to locate real zeros. Identify the intervals on the graph."
+      },
+      {
+        "number": 2,
+        "printedPages": "84",
+        "objective": "Make a graph from a table. Estimate the x-coordinates of the local extrema."
+      },
+      {
+        "number": 3,
+        "printedPages": "85–86",
+        "objective": "Graph the model. Interpret the extrema and domain in context."
+      },
+      {
+        "number": 4,
+        "printedPages": "87",
+        "objective": "Make a scatter plot. Compare polynomial fits and use the quartic model to predict sales."
+      },
+      {
+        "number": 5,
+        "printedPages": "88",
+        "objective": "Calculate and interpret the average rate of change from a table."
+      }
+    ]
+  },
+  {
+    "lesson": 3,
+    "examples": [
+      {
+        "number": 1,
+        "printedPages": "93",
+        "objective": "Identify each polynomial and state its degree."
+      },
+      {
+        "number": 2,
+        "printedPages": "94",
+        "objective": "Add polynomials by combining like terms."
+      },
+      {
+        "number": 3,
+        "printedPages": "94",
+        "objective": "Distribute the negative sign and subtract polynomials by combining like terms."
+      },
+      {
+        "number": 4,
+        "printedPages": "95",
+        "objective": "Use the distributive property to multiply a polynomial by a monomial."
+      },
+      {
+        "number": 5,
+        "printedPages": "95",
+        "objective": "Multiply three binomials and combine like terms.",
+        "legacyWorkedBlock": "The seed multiplies two binomials. The printed example uses three."
+      },
+      {
+        "number": 6,
+        "printedPages": "96",
+        "objective": "The printed page refers to the online example. The online task is unavailable.",
+        "sourceUnavailable": true
+      },
+      {
+        "number": 7,
+        "printedPages": "96",
+        "objective": "Write and add expressions for the volumes of three cake tiers."
+      }
+    ]
+  },
+  {
+    "lesson": 4,
+    "examples": [
+      {
+        "number": 1,
+        "printedPages": "102",
+        "objective": "Divide each term of a polynomial by a monomial."
+      },
+      {
+        "number": 2,
+        "printedPages": "102",
+        "objective": "Use long division to find the quotient with no remainder."
+      },
+      {
+        "number": 3,
+        "printedPages": "102",
+        "objective": "Use long division to report the quotient and the remainder."
+      },
+      {
+        "number": 4,
+        "printedPages": "103–104",
+        "objective": "Use synthetic division to find the quotient and remainder."
+      },
+      {
+        "number": 5,
+        "printedPages": "104",
+        "objective": "Adjust the quotient when the linear divisor has a leading coefficient other than 1."
+      }
+    ]
+  },
+  {
+    "lesson": 5,
+    "examples": [
+      {
+        "number": 1,
+        "printedPages": "109",
+        "objective": "Use Pascal’s Triangle to expand a power of a binomial."
+      },
+      {
+        "number": 2,
+        "printedPages": "110",
+        "objective": "Use the binomial theorem to calculate probabilities in repeated trials."
+      },
+      {
+        "number": 3,
+        "printedPages": "110",
+        "objective": "Expand a binomial with signed terms and coefficients other than 1."
+      }
+    ]
+  }
+]

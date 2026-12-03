@@ -1,0 +1,154 @@
+"""Build the IM3 Module 2 approval catalog from a local seed capture."""
+
+import argparse
+import json
+import re
+from pathlib import Path
+
+MODES = {
+    "worked_example": "worked",
+    "guided_practice": "guided",
+    "independent_practice": "independent",
+}
+EVIDENCE = Path(__file__).with_name("module-2-source-examples.json")
+PHASE_TITLE = re.compile(r"(?:Worked|Guided|Independent) Example (\d+)$")
+MODALITY_NAMES = {"worked": "Worked", "guided": "Guided", "independent": "Independent"}
+
+
+def read(path):
+    return json.loads(path.read_text())
+
+
+def index_phases(lesson, expected):
+    indexed = {}
+    for phase in lesson["phases"]:
+        mode = MODES[phase["phaseType"]]
+        match = PHASE_TITLE.fullmatch(phase["title"])
+        if not match or not phase["title"].startswith(MODALITY_NAMES[mode] + " "):
+            raise ValueError(f"Unrecognized example phase: {phase['title']}")
+        key = (int(match[1]), mode)
+        if key in indexed or key[0] not in expected:
+            raise ValueError(f"Unexpected or duplicate example phase: {phase['title']}")
+        indexed[key] = phase
+    missing_worked = expected - {number for number, mode in indexed if mode == "worked"}
+    if missing_worked:
+        raise ValueError(f"{lesson['title']} is missing Worked examples: {sorted(missing_worked)}")
+    return indexed
+
+
+def phase_variants(case_id, mode, phase):
+    variants = []
+    for index, section in enumerate(phase["sections"], 1):
+        variant_id = f"{case_id}-{mode}-section-{index}"
+        if markdown := section.get("markdown"):
+            variants.append({"id": variant_id, "label": "Lesson explanation", "markdown": markdown})
+        if activity := section.get("activity"):
+            variants.append({
+                "id": activity.get("stableActivityId") or variant_id,
+                "label": phase["title"],
+                "componentKey": activity["componentKey"],
+                "props": activity["props"],
+            })
+    if not variants:
+        raise ValueError(f"Captured phase has no preview: {case_id} {mode}")
+    return variants
+
+
+def block_phase(case, mode, status, detail):
+    case["modes"][mode] = [{
+        "id": f"{case['id']}-{mode}-blocked",
+        "label": "Preview unavailable",
+        "blockReason": detail,
+    }]
+    case["phaseAudit"][mode] = {"status": status, "finding": detail}
+
+
+def build(lessons, evidence, revision):
+    if len(lessons) != 5 or [item["lesson"] for item in evidence] != list(range(1, 6)):
+        raise ValueError("The seed capture must contain all five Module 2 lessons.")
+    lesson_entries = []
+    cases = []
+    for lesson, source in zip(lessons, evidence, strict=True):
+        lesson_number = source["lesson"]
+        lesson_entries.append({"number": lesson_number, "title": lesson["title"]})
+        expected = {example["number"] for example in source["examples"]}
+        indexed = index_phases(lesson, expected)
+        revised = lesson_number == 1 and lesson["version"] >= 2
+        if revised and indexed.keys() != {(number, mode) for number in expected for mode in MODES.values()}:
+            raise ValueError("The revised Lesson 2-1 must have all 18 example phases.")
+
+        for example in source["examples"]:
+            number = example["number"]
+            case_id = f"lesson-2-{lesson_number}-example-{number}"
+            unavailable = example.get("sourceUnavailable", False)
+            pages = example["printedPages"]
+            page_label = "pp." if "–" in pages else "p."
+            textbook = f"Reveal IM3, printed {page_label} {pages}, Example {number}"
+            if unavailable:
+                textbook = f"Reveal IM3, printed p. {pages}, online reference for Example {number}"
+            worksheet = f"Int3_02{lesson_number:02}_practice.docx"
+            case = {
+                "id": case_id,
+                "lesson": lesson_number,
+                "title": f"Worked {number} · {example['objective']}" if not unavailable else (
+                    "Worked 6 · Online source unavailable"
+                ),
+                "source": textbook,
+                "workedSequence": True,
+                "modes": {},
+                "phaseAudit": {"objective": example["objective"], "sources": [textbook, worksheet]},
+            }
+            if revised:
+                case["reviewRevision"] = f"lesson-2-1-v{lesson['version']}"
+            for mode in MODES.values():
+                phase = indexed.get((number, mode))
+                if unavailable and mode == "worked":
+                    substitute = any(
+                        "rectangular sign" in section.get("markdown", "").lower()
+                        for section in (phase["sections"] if phase else [])
+                    )
+                    detail = "The printed page points to an online example. The online example is unavailable."
+                    if substitute:
+                        detail += " The seed uses a local substitute about a rectangular sign."
+                    block_phase(case, mode, "missing", detail)
+                elif not revised and mode == "worked" and example.get("legacyWorkedBlock"):
+                    block_phase(case, mode, "fails", example["legacyWorkedBlock"])
+                elif phase is None:
+                    case["modes"][mode] = []
+                    case["phaseAudit"][mode] = {
+                        "status": "missing",
+                        "finding": f"The published seed has no attached {MODALITY_NAMES[mode]} phase for this example.",
+                    }
+                else:
+                    case["modes"][mode] = phase_variants(case_id, mode, phase)
+                    case["phaseAudit"][mode] = {
+                        "status": "revised" if revised else "partial",
+                        "finding": (
+                            "Review the revised phase against the printed example and worksheet."
+                            if revised else
+                            "This is the published seed preview. Source and phase verification are pending."
+                        ),
+                    }
+            cases.append(case)
+    return {
+        "module": 2,
+        "title": "Polynomials and Polynomial Functions",
+        "revision": revision,
+        "lessons": lesson_entries,
+        "cases": cases,
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--seeds", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--revision", default="module-2-source-audit-v1")
+    args = parser.parse_args()
+    catalog = build(read(args.seeds), read(EVIDENCE), args.revision)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n")
+
+
+if __name__ == "__main__":
+    main()
