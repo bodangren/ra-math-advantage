@@ -49,6 +49,7 @@ const exampleCounts = {
   "8-1": 7,
   "8-2": 3,
   "8-3": 3,
+  "8-4": 8,
 };
 assert.ok(Object.hasOwn(exampleCounts, lesson), "Choose a lesson listed in exampleCounts.");
 const lessonNumber = Number(lesson.split("-")[1]);
@@ -440,6 +441,27 @@ async function checkPolynomialPractice(content, mode, number) {
         .count(),
       practice.populationStatistics.length,
     );
+  }
+  if (practice.chartBuilder) {
+    const type = practice.chartBuilder.kind;
+    const chart = content.getByRole("img", {
+      name: type === "histogram" ? "Your histogram" : "Your probability bars",
+    });
+    await chart.locator("[data-frequency-bar]").first().waitFor();
+    await content.getByRole("table", { name: "Your distribution table" }).waitFor();
+  }
+  if (practice.standardNormalTable) {
+    await content.getByText("Standard normal table", { exact: true }).click();
+    await content.getByRole("cell", { name: "0.5000" }).first().waitFor();
+  }
+  if (practice.normalCdf) {
+    assert.ok(await submit.isDisabled(), "Practice accepts a missing normalcdf calculation.");
+    await content.getByRole("button", { name: "Run normalcdf" }).click();
+    await content
+      .getByRole("status")
+      .filter({ hasText: /^Area / })
+      .waitFor();
+    await content.locator("[data-normal-shade]").waitFor();
   }
   if (practice.graph?.rationalHoles) {
     const graph = content.getByRole("img", { name: "Completed coordinate plane graph" });
@@ -891,6 +913,7 @@ try {
                 "7-6",
                 "8-1",
                 "8-3",
+                "8-4",
                 "8-2",
               ].includes(lesson)
             ) {
@@ -901,6 +924,12 @@ try {
                     blocks.filter((block) => block.scrollWidth > block.clientWidth + 2).length,
                 );
               assert.equal(overflows, 0, "A displayed equation extends past the visible width.");
+            }
+            if (lesson === "8-4" && [2, 3, 4].includes(number)) {
+              await content.getByRole("img", { name: "Source distribution" }).waitFor();
+            }
+            if (lesson === "8-4" && [7, 8].includes(number)) {
+              await content.locator("[data-normal-shade]").waitFor();
             }
             if (lesson === "8-3") {
               const sourceTable = content.getByRole("table").first();

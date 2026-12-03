@@ -1,0 +1,282 @@
+{
+  "lesson-8-4-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Identifies and classifies two variables. Explains the possible values for each.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 1. Identifies and classifies the weekly count and selects an explanation. Correct and incorrect responses and grades restored in the signed-in student app.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 3. Identifies the measured quantity and explains why its range is continuous. Correct and incorrect responses and grades restored in the signed-in student app.",
+      "critical": []
+    }
+  },
+  "lesson-8-4-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Uses the prize counts to make a probability table and a separated bar chart. Calculates the expected prize per winner.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 4. Completes the distribution table and bar chart before finding the expected prize. Correct and incorrect responses and grades restored in the signed-in student app. The chart or shaded result restored with the answers.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Fresh data. Constructs a new distribution and calculates the expected prize from its probabilities. Correct and incorrect responses and grades restored in the signed-in student app. The chart or shaded result restored with the answers.",
+      "critical": []
+    }
+  },
+  "lesson-8-4-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Models the effect of the truncated scale. Explains why the source grouping leaves the salary claim undecided.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 5. Reads the truncated graph and verifies the 0.52 majority probability. Correct and incorrect responses and grades restored in the signed-in student app.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Fresh earnings data. Calculates the claim probability and chooses a correction for the truncated graph. Correct and incorrect responses and grades restored in the signed-in student app.",
+      "critical": []
+    }
+  },
+  "lesson-8-4-example-4": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows the raw data, all bins including the zero-count bin at 12, and the right-skewed histogram.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 6. Builds adjacent bins from the source times and interprets the gap. Correct and incorrect responses and grades restored in the signed-in student app. The chart or shaded result restored with the answers.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Fresh measurement data. Builds a histogram and explains the two peaks. Correct and incorrect responses and grades restored in the signed-in student app. The chart or shaded result restored with the answers.",
+      "critical": []
+    }
+  },
+  "lesson-8-4-example-5": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Applies the Empirical Rule to the middle interval and a one-sided probability.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 7(a)–(b). Finds the middle 99.7% and the single tail past one standard deviation. Correct and incorrect responses and grades restored in the signed-in student app.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 7(c). Finds the start of the upper 2.5% and gives its open-ended range. Correct and incorrect responses and grades restored in the signed-in student app.",
+      "critical": []
+    }
+  },
+  "lesson-8-4-example-6": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Uses the original score, mean, and standard deviation to calculate and interpret z.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 8. Calculates the numerator and rounds z to a thousandth. Correct and incorrect responses and grades restored in the signed-in student app.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercises 9 and 10. Calculates both z-values from their original data. Correct and incorrect responses and grades restored in the signed-in student app.",
+      "critical": []
+    }
+  },
+  "lesson-8-4-example-7": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows the row, column, left-cumulative area, and shaded region.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 11. Reads the table and subtracts its left area from 1. Correct and incorrect responses and grades restored in the signed-in student app.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 13. Reads two cumulative areas and finds the area between the cutoffs. Correct and incorrect responses and grades restored in the signed-in student app.",
+      "critical": []
+    }
+  },
+  "lesson-8-4-example-8": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Standardizes the cutoff, shades the right tail, and shows the calculator inputs and result.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 14(a). Enters both bounds, shades between them, and runs the calculator. Correct and incorrect responses and grades restored in the signed-in student app. The chart or shaded result restored with the answers.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 14(b). Enters the cutoff, shades the right tail, and runs the calculator. Correct and incorrect responses and grades restored in the signed-in student app. The chart or shaded result restored with the answers.",
+      "critical": []
+    }
+  }
+}

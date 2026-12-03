@@ -28,6 +28,11 @@ import {
   type LessonActivitySubmitResult,
   type LessonPracticeReceipt,
 } from "@/lib/activities/submission";
+import { FrequencyChart, NormalCurve, StandardNormalTable } from "./StatisticalDisplays";
+import {
+  areaBetweenNormalBounds,
+  normalRegionFromInputs,
+} from "@/lib/activities/statistical-display";
 import { PopulationStatisticsTool } from "./PopulationStatisticsTool";
 import { PracticeSimulation } from "./PracticeSimulation";
 import {
@@ -148,6 +153,11 @@ export function Lesson11PracticeActivity({
   familyRegression,
   probabilitySimulation,
   populationStatistics,
+  chartBuilder,
+  referenceChart,
+  standardNormalTable,
+  normalCdf,
+  normalRegion,
   onSubmit,
   onComplete,
   onSubmissionRestored,
@@ -175,6 +185,7 @@ export function Lesson11PracticeActivity({
   const [failed, setFailed] = useState(false);
   const [draftZeroResult, setZeroResult] = useState<number | null>();
   const [draftSimulationSeed, setSimulationSeed] = useState<number>();
+  const [calculatedNormal, setCalculatedNormal] = useState(false);
   const [calculatedLists, setCalculatedLists] = useState<Record<string, boolean>>({});
   const pending = useRef<PracticeSubmissionEnvelope | null>(null);
   const teaching = mode === "teaching";
@@ -225,6 +236,23 @@ export function Lesson11PracticeActivity({
     simulationModel && simulationSeed !== undefined
       ? runPracticeSimulation(simulationModel, simulationSeed)
       : undefined;
+  const selectedNormalRegion =
+    normalCdf &&
+    normalRegionFromInputs(
+      lesson11NumericInput(answers[normalCdf.lowerFieldId]),
+      normalCdf.upperFieldId ? lesson11NumericInput(answers[normalCdf.upperFieldId]) : NaN,
+      answers[normalCdf.regionFieldId],
+      normalCdf.mean,
+      normalCdf.standardDeviation,
+    );
+  const readyNormal = Boolean(selectedNormalRegion && (calculatedNormal || receipt));
+  const fixedStatisticsDiagram = referenceChart && (
+    <FrequencyChart
+      axes={referenceChart}
+      heights={referenceChart.heights}
+      label="Source distribution"
+    />
+  );
   const savedOffsets = receipt?.answers.offsets;
   const offsets: [string, string] = Array.isArray(savedOffsets)
     ? [String(savedOffsets[0] ?? ""), String(savedOffsets[1] ?? "")]
@@ -575,6 +603,7 @@ export function Lesson11PracticeActivity({
     (!familyRegression || Boolean(modelFit && modelMark)) &&
     (!probabilitySimulation || Boolean(simulationResult)) &&
     (!populationStatistics || populationStatistics.every(({ id }) => calculatedLists[id])) &&
+    (!normalCdf || readyNormal) &&
     (!zeroTool || typeof zeroResult === "number") &&
     (!verification || showVerification);
   const calculatorIds = new Set(populationStatistics?.map(({ id }) => id));
@@ -584,6 +613,12 @@ export function Lesson11PracticeActivity({
       : fields.filter(({ id }) => !calculatorIds.has(id));
   const update = (field: string, value: string) => {
     if (probabilitySimulation?.requiredFields.includes(field)) setSimulationSeed(undefined);
+    if (
+      normalCdf &&
+      [normalCdf.lowerFieldId, normalCdf.upperFieldId, normalCdf.regionFieldId].includes(field)
+    ) {
+      setCalculatedNormal(false);
+    }
     if (zeroTool && ["height", "left-bound", "right-bound"].includes(field)) {
       setZeroResult(undefined);
     }
@@ -1114,7 +1149,14 @@ export function Lesson11PracticeActivity({
     </figure>
   );
 
-  if (teaching) return chart;
+  if (teaching)
+    return (
+      <>
+        {chart}
+        {fixedStatisticsDiagram}
+        {normalRegion && <NormalCurve region={normalRegion} />}
+      </>
+    );
 
   const fieldInputs = visibleFields.map((field) => {
     const choices = plotInequality
@@ -1269,6 +1311,41 @@ export function Lesson11PracticeActivity({
       }}
     >
       {prompt && <LessonMarkdownRenderer content={prompt} />}
+      {fixedStatisticsDiagram}
+      {chartBuilder && (
+        <FrequencyChart
+          axes={chartBuilder}
+          heights={chartBuilder.resultFieldIds.map((field) => {
+            const value = lesson11NumericInput(answers[field]);
+            return Number.isFinite(value) && value >= 0 ? value : undefined;
+          })}
+          label={chartBuilder.kind === "histogram" ? "Your histogram" : "Your probability bars"}
+          showTable
+        />
+      )}
+      {standardNormalTable && <StandardNormalTable />}
+      {normalCdf && (
+        <section
+          className="space-y-2 rounded-lg border p-3"
+          aria-label="Normal probability calculator"
+        >
+          <p className="text-sm">
+            Enter the score bounds and select the shaded region. Then run normalcdf.
+          </p>
+          <NormalCurve region={selectedNormalRegion} />
+          <button
+            type="button"
+            className="rounded-md border px-3 py-2 text-sm disabled:opacity-50"
+            disabled={!canEdit || !selectedNormalRegion}
+            onClick={() => setCalculatedNormal(true)}
+          >
+            Run normalcdf
+          </button>
+          {readyNormal && selectedNormalRegion && (
+            <p role="status">Area {areaBetweenNormalBounds(selectedNormalRegion).toFixed(5)}</p>
+          )}
+        </section>
+      )}
       {probabilitySimulation && (
         <PracticeSimulation
           setup={probabilitySimulation}

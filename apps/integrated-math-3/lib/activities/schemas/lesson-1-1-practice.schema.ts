@@ -2,6 +2,26 @@ import { z } from "zod";
 
 const pointSchema = z.object({ x: z.number(), y: z.number() }).strict();
 
+const statisticalAxes = {
+  xLabel: z.string(),
+  yLabel: z.string(),
+  minimum: z.number().optional(),
+  maximum: z.number().optional(),
+};
+const discreteStatisticalAxes = {
+  ...statisticalAxes,
+  kind: z.literal("discrete-bar"),
+  categories: z
+    .array(z.union([z.number(), z.string()]))
+    .min(1)
+    .max(20),
+};
+const histogramAxes = {
+  ...statisticalAxes,
+  kind: z.literal("histogram"),
+  binEdges: z.array(z.number()).min(2).max(21),
+};
+
 export const lesson11PracticePropsSchema = z
   .object({
     prompt: z.string().optional(),
@@ -163,6 +183,33 @@ export const lesson11PracticePropsSchema = z
       .strict()
       .optional(),
     zeroTool: z.boolean().optional(),
+    chartBuilder: z
+      .union([
+        z.object({ ...discreteStatisticalAxes, resultFieldIds: z.array(z.string()) }).strict(),
+        z.object({ ...histogramAxes, resultFieldIds: z.array(z.string()) }).strict(),
+      ])
+      .optional(),
+    referenceChart: z
+      .union([
+        z.object({ ...discreteStatisticalAxes, heights: z.array(z.number()) }).strict(),
+        z.object({ ...histogramAxes, heights: z.array(z.number()) }).strict(),
+      ])
+      .optional(),
+    standardNormalTable: z.boolean().optional(),
+    normalCdf: z
+      .object({
+        mean: z.number(),
+        standardDeviation: z.number().positive(),
+        lowerFieldId: z.string(),
+        upperFieldId: z.string().optional(),
+        regionFieldId: z.string(),
+      })
+      .strict()
+      .optional(),
+    normalRegion: z
+      .object({ lower: z.number().optional(), upper: z.number().optional() })
+      .strict()
+      .optional(),
     populationStatistics: z
       .array(z.object({ id: z.string(), label: z.string() }).strict())
       .min(1)

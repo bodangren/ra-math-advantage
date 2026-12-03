@@ -207,6 +207,7 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
     "seed_lesson_8_1.ts": ["lesson81Example", 27, 21],
     "seed_lesson_8_2.ts": ["lesson82Example", 15, 9],
     "seed_lesson_8_3.ts": ["lesson83Example", 14, 9],
+    "seed_lesson_8_4.ts": ["lesson84Example", 31, 24],
   } as const;
   const revision = lessonRevisions[file as keyof typeof lessonRevisions];
   if (revision) {

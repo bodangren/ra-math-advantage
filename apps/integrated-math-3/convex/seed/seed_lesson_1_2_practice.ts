@@ -36,6 +36,7 @@ import { lesson72Examples } from "../../curriculum/lesson-7-2-revised";
 import { lesson73Examples, lesson73ReciprocalLearn } from "../../curriculum/lesson-7-3-revised";
 import { lesson74Examples, lesson74AsymptoteLearn } from "../../curriculum/lesson-7-4-revised";
 import { lesson75Examples } from "../../curriculum/lesson-7-5-revised";
+import { lesson84Examples } from "../../curriculum/lesson-8-4-revised";
 import { lesson83Examples } from "../../curriculum/lesson-8-3-revised";
 import { lesson82Examples } from "../../curriculum/lesson-8-2-revised";
 import { lesson81Examples } from "../../curriculum/lesson-8-1-revised";
@@ -69,9 +70,14 @@ function phaseTitle(mode: Mode, number: number) {
 }
 
 function workedProps(example: Example): Record<string, unknown> | undefined {
-  if (!example.workedGraph) return undefined;
-  const { expectedPoints: _expectedPoints, ...graph } = example.workedGraph;
-  return { graph };
+  const { workedGraph, workedChart, workedNormalRegion } = example;
+  if (!workedGraph && !workedChart && !workedNormalRegion) return undefined;
+  const { expectedPoints: _expectedPoints, ...graph } = workedGraph ?? {};
+  return {
+    ...(workedGraph ? { graph } : {}),
+    ...(workedChart ? { referenceChart: workedChart } : {}),
+    ...(workedNormalRegion ? { normalRegion: workedNormalRegion } : {}),
+  };
 }
 
 function practiceProps(example: Example, mode: "guided" | "independent") {
@@ -760,6 +766,21 @@ export async function seedLesson83PracticeV2(
     title: "Analyzing Population Data",
     description: "Students calculate and compare population means and standard deviations.",
     examples: lesson83Examples,
+  });
+}
+
+export async function seedLesson84PracticeV2(
+  ctx: MutationCtx,
+  lessonId: Id<"lessons">,
+  now = Date.now(),
+): Promise<Id<"lesson_versions">> {
+  return seedLessonPracticeV2(ctx, lessonId, now, {
+    moduleNumber: 8,
+    lessonNumber: 4,
+    title: "Normal Distributions",
+    description:
+      "Students build distributions, evaluate their shapes, and calculate areas under the normal curve.",
+    examples: lesson84Examples,
   });
 }
 

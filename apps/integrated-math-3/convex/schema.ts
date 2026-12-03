@@ -220,6 +220,23 @@ const discriminantAnalyzerPropsValidator = v.object({
   coefficients: v.optional(v.object({ a: v.number(), b: v.number(), c: v.number() })),
 });
 
+const statisticalAxes = {
+  xLabel: v.string(),
+  yLabel: v.string(),
+  minimum: v.optional(v.number()),
+  maximum: v.optional(v.number()),
+};
+const discreteStatisticalAxes = {
+  ...statisticalAxes,
+  kind: v.literal("discrete-bar"),
+  categories: v.array(v.union(v.number(), v.string())),
+};
+const histogramAxes = {
+  ...statisticalAxes,
+  kind: v.literal("histogram"),
+  binEdges: v.array(v.number()),
+};
+
 const lesson11PracticePropsValidator = v.object({
   prompt: v.optional(v.string()),
   fields: v.optional(
@@ -365,6 +382,31 @@ const lesson11PracticePropsValidator = v.object({
     }),
   ),
   zeroTool: v.optional(v.boolean()),
+  chartBuilder: v.optional(
+    v.union(
+      v.object({ ...discreteStatisticalAxes, resultFieldIds: v.array(v.string()) }),
+      v.object({ ...histogramAxes, resultFieldIds: v.array(v.string()) }),
+    ),
+  ),
+  referenceChart: v.optional(
+    v.union(
+      v.object({ ...discreteStatisticalAxes, heights: v.array(v.number()) }),
+      v.object({ ...histogramAxes, heights: v.array(v.number()) }),
+    ),
+  ),
+  standardNormalTable: v.optional(v.boolean()),
+  normalCdf: v.optional(
+    v.object({
+      mean: v.number(),
+      standardDeviation: v.number(),
+      lowerFieldId: v.string(),
+      upperFieldId: v.optional(v.string()),
+      regionFieldId: v.string(),
+    }),
+  ),
+  normalRegion: v.optional(
+    v.object({ lower: v.optional(v.number()), upper: v.optional(v.number()) }),
+  ),
   populationStatistics: v.optional(v.array(v.object({ id: v.string(), label: v.string() }))),
   probabilitySimulation: v.optional(
     v.union(

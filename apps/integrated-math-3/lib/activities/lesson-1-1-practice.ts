@@ -1,3 +1,9 @@
+import type {
+  ChartBuilder,
+  ReferenceChart,
+  NormalArea,
+  NormalCalculatorSetup,
+} from "./statistical-display";
 import { matchesPopulationList, type PopulationStatisticsList } from "./population-statistics";
 import { matchesFactoredProduct } from "./factored-product-answer";
 import { matchesRationalFunction } from "./rational-function";
@@ -124,6 +130,10 @@ export type Lesson11Practice = {
   regression?: { points: Point[]; forecastX: number };
   familyRegression?: FamilyRegression & { expectedFamily: ModelFamily };
   populationStatistics?: PopulationStatisticsList[];
+  chartBuilder?: ChartBuilder;
+  referenceChart?: ReferenceChart;
+  standardNormalTable?: boolean;
+  normalCdf?: NormalCalculatorSetup;
   probabilitySimulation?: ProbabilitySimulationSetup & {
     resultBindings: {
       fieldId: string;
@@ -139,6 +149,8 @@ export type Lesson11Example = {
   worked: string;
   workedAfterGraph?: string;
   workedGraph?: Lesson11Graph;
+  workedChart?: ReferenceChart;
+  workedNormalRegion?: NormalArea;
   guided: Lesson11Practice;
   independent: Lesson11Practice;
 };
@@ -153,6 +165,11 @@ export type Lesson11PublicProps = {
   regression?: Lesson11Practice["regression"];
   familyRegression?: FamilyRegression;
   populationStatistics?: PopulationStatisticsList[];
+  chartBuilder?: ChartBuilder;
+  referenceChart?: ReferenceChart;
+  standardNormalTable?: boolean;
+  normalCdf?: NormalCalculatorSetup;
+  normalRegion?: NormalArea;
   probabilitySimulation?: ProbabilitySimulationSetup;
   verification?: string;
   table?: PracticeTable;
@@ -250,6 +267,10 @@ export function publicLesson11Practice(practice: Lesson11Practice): Lesson11Publ
     ...(practice.populationStatistics
       ? { populationStatistics: practice.populationStatistics }
       : {}),
+    ...(practice.chartBuilder ? { chartBuilder: practice.chartBuilder } : {}),
+    ...(practice.referenceChart ? { referenceChart: practice.referenceChart } : {}),
+    ...(practice.standardNormalTable ? { standardNormalTable: true } : {}),
+    ...(practice.normalCdf ? { normalCdf: practice.normalCdf } : {}),
     ...(simulation ? { probabilitySimulation: simulation } : {}),
   };
 }

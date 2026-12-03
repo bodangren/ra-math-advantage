@@ -165,7 +165,10 @@
         "objective": "Classify Random Variables",
         "graphExampleId": "math.us-hs.example.im3.8.4.014",
         "commonCore": "CCSS HSS-MD.A.1 (component)",
-        "moduleObjective": "IM3-M08-O05"
+        "moduleObjective": "IM3-M08-O05",
+        "worksheetExercises": "1 and 3",
+        "skillId": "math.us-hs.skill.classify-variables-and-analyze-probability-distributions-to",
+        "graphNote": "Use the observed variable and whether its range is countable or continuous."
       },
       {
         "number": 2,
@@ -173,7 +176,10 @@
         "objective": "Construct a Probability Distribution",
         "graphExampleId": "math.us-hs.example.im3.8.4.015",
         "commonCore": "CCSS HSS-MD.A.1 (direct)",
-        "moduleObjective": "IM3-M08-O05"
+        "moduleObjective": "IM3-M08-O05",
+        "worksheetExercises": "4 and fresh practice",
+        "skillId": "math.us-hs.skill.classify-variables-and-analyze-probability-distributions-to",
+        "graphNote": "Use relative frequencies to construct a distribution table and a separated bar chart. The expected-value operation also supports HSS-MD.A.2."
       },
       {
         "number": 3,
@@ -181,7 +187,10 @@
         "objective": "Identify a Misleading Distribution",
         "graphExampleId": "math.us-hs.example.im3.8.4.016",
         "commonCore": "CCSS HSS-IC.B.6 (direct)",
-        "moduleObjective": "IM3-M08-O05"
+        "moduleObjective": "IM3-M08-O05",
+        "worksheetExercises": "5 and fresh practice",
+        "skillId": "math.us-hs.skill.classify-variables-and-analyze-probability-distributions-to",
+        "graphNote": "Use the original upper-bound claim. The source bins imply 0.36 above $40,000 and a range of 0.36 to 0.52 at or above $40,000. Exact boundary counts are unavailable."
       },
       {
         "number": 4,
@@ -189,7 +198,10 @@
         "objective": "Check Whether Data Fit a Normal Model",
         "graphExampleId": "math.us-hs.example.im3.8.4.017",
         "commonCore": "CCSS HSS-ID.A.4 (direct), HSS-ID.A.1 (direct)",
-        "moduleObjective": "IM3-M08-O06"
+        "moduleObjective": "IM3-M08-O06",
+        "worksheetExercises": "6 and fresh construction",
+        "skillId": "math.us-hs.skill.classify-variables-and-analyze-probability-distributions-to",
+        "graphNote": "Count raw data into adjacent bins. The printed source records 14 players who scored zero goals. The histogram is skewed."
       },
       {
         "number": 5,
@@ -197,7 +209,10 @@
         "objective": "Use the Empirical Rule",
         "graphExampleId": "math.us-hs.example.im3.8.4.018",
         "commonCore": "CCSS HSS-ID.A.4 (direct)",
-        "moduleObjective": "IM3-M08-O06"
+        "moduleObjective": "IM3-M08-O06",
+        "worksheetExercises": "7(a)–(c)",
+        "skillId": "math.us-hs.skill.analyze-normally-distributed-variables-by-using-the-empirica",
+        "graphNote": "Use the Empirical Rule on the whole distribution and on a tail."
       },
       {
         "number": 6,
@@ -205,7 +220,10 @@
         "objective": "Calculate a z-Score",
         "graphExampleId": "math.us-hs.example.im3.8.4.019",
         "commonCore": "CCSS HSS-ID.A.4 (component)",
-        "moduleObjective": "IM3-M08-O06"
+        "moduleObjective": "IM3-M08-O06",
+        "worksheetExercises": "8–10",
+        "skillId": "math.us-hs.skill.analyze-standardized-data-and-distributions-by-using-z-value",
+        "graphNote": "Use the original measurement, population mean, and population standard deviation to calculate z."
       },
       {
         "number": 7,
@@ -213,7 +231,10 @@
         "objective": "Find Normal Probability with a Table",
         "graphExampleId": "math.us-hs.example.im3.8.4.020",
         "commonCore": "CCSS HSS-ID.A.4 (direct)",
-        "moduleObjective": "IM3-M08-O06"
+        "moduleObjective": "IM3-M08-O06",
+        "worksheetExercises": "11 and 13",
+        "skillId": "math.us-hs.skill.analyze-standardized-data-and-distributions-by-using-z-value",
+        "graphNote": "Use the left-cumulative table. Subtract areas to find an interval or a right tail."
       },
       {
         "number": 8,
@@ -221,7 +242,10 @@
         "objective": "Find Normal Probability with a Calculator",
         "graphExampleId": "math.us-hs.example.im3.8.4.021",
         "commonCore": "CCSS HSS-ID.A.4 (direct)",
-        "moduleObjective": "IM3-M08-O06"
+        "moduleObjective": "IM3-M08-O06",
+        "worksheetExercises": "14(a) and 14(b)",
+        "skillId": "math.us-hs.skill.analyze-standardized-data-and-distributions-by-using-z-value",
+        "graphNote": "Calculate on learner-entered score bounds. Shade and identify the requested region before reading the area."
       }
     ]
   },
