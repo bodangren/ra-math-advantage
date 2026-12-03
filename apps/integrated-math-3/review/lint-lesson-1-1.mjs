@@ -47,6 +47,7 @@ const exampleCounts = {
   "7-5": 5,
   "7-6": 7,
   "8-1": 7,
+  "8-2": 3,
 };
 assert.ok(Object.hasOwn(exampleCounts, lesson), "Choose a lesson listed in exampleCounts.");
 const lessonNumber = Number(lesson.split("-")[1]);
@@ -383,6 +384,10 @@ async function checkPolynomialPractice(content, mode, number) {
     const { y } = practice.graph.points[0];
     await graph.locator(`[aria-label="Point at 0, ${y}"]`).waitFor();
   }
+  const simulationButton = content.getByRole("button", { name: "Run simulation" });
+  if (practice.probabilitySimulation) {
+    assert.ok(await simulationButton.isDisabled(), "A blank model can start the simulation.");
+  }
   for (const { label, answer, reviewText } of practice.fields) {
     const sample = reviewText
       ? "What is your preference? Choose yes, no, or not sure."
@@ -408,6 +413,19 @@ async function checkPolynomialPractice(content, mode, number) {
     } else {
       await input.fill(String(sample));
     }
+  }
+  if (practice.probabilitySimulation) {
+    assert.ok(await submit.isDisabled(), "Practice accepted a missing simulation.");
+    await simulationButton.click();
+    if (
+      practice.probabilitySimulation.kind === "without-replacement" ||
+      practice.probabilitySimulation.runs > 1
+    ) {
+      await content.getByRole("table", { name: "Simulated outcomes" }).waitFor();
+    } else {
+      await content.getByRole("status", { name: /^Number of / }).waitFor();
+    }
+    assert.ok(await submit.isEnabled(), "The simulation did not enable submission.");
   }
   if (practice.graph?.rationalHoles) {
     const graph = content.getByRole("img", { name: "Completed coordinate plane graph" });
@@ -858,6 +876,7 @@ try {
                 "7-5",
                 "7-6",
                 "8-1",
+                "8-2",
               ].includes(lesson)
             ) {
               const overflows = await content
@@ -868,6 +887,8 @@ try {
                 );
               assert.equal(overflows, 0, "A displayed equation extends past the visible width.");
             }
+            if (lesson === "8-2" && [1, 3].includes(number))
+              await content.getByRole("table").first().waitFor();
             if (lesson === "3-3" && number === 2)
               await content.getByRole("table").first().waitFor();
             if (lesson === "4-1" && number === 3) {

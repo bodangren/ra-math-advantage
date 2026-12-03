@@ -88,7 +88,10 @@
         "objective": "Compare Theoretical and Experimental Probability",
         "graphExampleId": "math.us-hs.example.im3.8.2.008",
         "commonCore": "CCSS HSS-IC.A.2 (component)",
-        "moduleObjective": "IM3-M08-O03"
+        "moduleObjective": "IM3-M08-O03",
+        "worksheetExercises": "1 and 3",
+        "skillId": "math.us-hs.skill.compare-theoretical-and-experimental-probabilities",
+        "graphNote": "Use the equal-outcome model and calculate relative frequency from observed counts."
       },
       {
         "number": 2,
@@ -96,7 +99,10 @@
         "objective": "Design and Run a Simulation",
         "graphExampleId": "math.us-hs.example.im3.8.2.009",
         "commonCore": "CCSS HSS-IC.A.2 (component)",
-        "moduleObjective": "IM3-M08-O02"
+        "moduleObjective": "IM3-M08-O02",
+        "worksheetExercises": "4 and 17",
+        "skillId": "math.us-hs.skill.determine-whether-models-are-consistent-with-results-from-si",
+        "graphNote": "Use the stated outcome ratios to design and run a simulation. The learner compares a fresh run with the probability model."
       },
       {
         "number": 3,
@@ -105,7 +111,10 @@
         "graphExampleId": "math.us-hs.example.im3.8.2.010",
         "commonCore": "CCSS HSS-IC.A.2 (direct)",
         "moduleObjective": "IM3-M08-O02",
-        "legacyWorkedBlock": "The existing seed tests one fixed block of 20 losses. The printed example tests for a streak anywhere in 100 trials."
+        "legacyWorkedBlock": "The existing seed tests one fixed block of 20 losses. The printed example tests for a streak anywhere in 100 trials.",
+        "worksheetExercises": "5 and Mixed 15",
+        "skillId": "math.us-hs.skill.determine-whether-models-are-consistent-with-results-from-si",
+        "graphNote": "Count runs that contain the target event. The printed ticket example distinguishes a fixed 20-ticket block from any 20-loss streak in 100 tickets. The practice includes both identical independent trials and draws without replacement."
       }
     ]
   },

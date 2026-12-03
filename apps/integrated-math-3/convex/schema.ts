@@ -365,6 +365,31 @@ const lesson11PracticePropsValidator = v.object({
     }),
   ),
   zeroTool: v.optional(v.boolean()),
+  probabilitySimulation: v.optional(
+    v.union(
+      v.object({
+        kind: v.literal("bernoulli"),
+        outcome: v.string(),
+        runLabel: v.string(),
+        requiredFields: v.array(v.string()),
+        runs: v.number(),
+        probabilityField: v.string(),
+        probabilityDivisor: v.optional(v.number()),
+        trialsField: v.string(),
+        eventLimitField: v.optional(v.string()),
+      }),
+      v.object({
+        kind: v.literal("without-replacement"),
+        outcome: v.string(),
+        runLabel: v.string(),
+        requiredFields: v.array(v.string()),
+        runsField: v.string(),
+        populationField: v.string(),
+        groupField: v.string(),
+        drawsField: v.string(),
+      }),
+    ),
+  ),
   familyRegression: v.optional(
     v.object({
       families: v.array(

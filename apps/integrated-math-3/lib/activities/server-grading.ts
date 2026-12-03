@@ -1,3 +1,9 @@
+import {
+  PROBABILITY_SIMULATION_SEED,
+  readPracticeSimulation,
+  runPracticeSimulation,
+  simulationAnswer,
+} from "./probability-simulation";
 import { normalizeSeedProps } from "./seed-props";
 import { lesson11Examples } from "../../curriculum/lesson-1-1-revised";
 import { lesson12Examples } from "../../curriculum/lesson-1-2-revised";
@@ -38,10 +44,12 @@ import { lesson72Examples } from "../../curriculum/lesson-7-2-revised";
 import { lesson73Examples } from "../../curriculum/lesson-7-3-revised";
 import { lesson74Examples } from "../../curriculum/lesson-7-4-revised";
 import { lesson75Examples } from "../../curriculum/lesson-7-5-revised";
+import { lesson82Examples } from "../../curriculum/lesson-8-2-revised";
 import { lesson81Examples } from "../../curriculum/lesson-8-1-revised";
 import { lesson76Examples } from "../../curriculum/lesson-7-6-revised";
 import {
   gradeLesson11Practice,
+  lesson11NumericInput,
   LESSON11_COMPONENT,
   type Lesson11Example,
 } from "./lesson-1-1-practice";
@@ -221,6 +229,7 @@ const AUTHORED_LESSON_EXAMPLES: Readonly<Record<string, readonly Lesson11Example
   "7.5": lesson75Examples,
   "7.6": lesson76Examples,
   "8.1": lesson81Examples,
+  "8.2": lesson82Examples,
 };
 const IM3_ONE_REAL_SOLUTION_PART_IDS = ["table_values", "placed_points", "solution"] as const;
 const IM3_TWO_REAL_SOLUTIONS_PART_IDS = ["table_values", "placed_points", "solutions"] as const;
@@ -636,7 +645,32 @@ export function gradeServerOwnedSubmission(
         }
         return [id, text] as const;
       });
-    const parts = gradeLesson11Practice(practice, envelope.answers, mode === "independent");
+    const simulation = practice.probabilitySimulation;
+    const seed = envelope.answers[PROBABILITY_SIMULATION_SEED];
+    let gradedPractice = practice;
+    if (simulation) {
+      if (typeof seed !== "number") throw new Error("Invalid probability simulation seed");
+      const model = readPracticeSimulation(simulation, (field) =>
+        lesson11NumericInput(envelope.answers[field]),
+      );
+      if (!model) throw new Error("Invalid probability simulation model");
+      const result = runPracticeSimulation(model, seed);
+      const statistics = new Map(
+        simulation.resultBindings.map(({ fieldId, statistic, referenceFrequency }) => {
+          const answer = simulationAnswer(model, result, statistic, referenceFrequency);
+          if (answer === undefined) throw new Error("Invalid probability simulation field");
+          return [fieldId, answer] as const;
+        }),
+      );
+      gradedPractice = {
+        ...practice,
+        fields: practice.fields.map((field) => ({
+          ...field,
+          answer: statistics.get(field.id) ?? field.answer,
+        })),
+      };
+    }
+    const parts = gradeLesson11Practice(gradedPractice, envelope.answers, mode === "independent");
     return {
       submissionData: {
         contractVersion: envelope.contractVersion,
@@ -648,6 +682,7 @@ export function gradeServerOwnedSubmission(
         answers: Object.fromEntries([
           ...parts.map(({ partId, rawAnswer }) => [partId, rawAnswer] as const),
           ...writtenAnswers,
+          ...(simulation ? [[PROBABILITY_SIMULATION_SEED, seed] as const] : []),
         ]),
         parts,
         ...(envelope.timing ? { timing: envelope.timing } : {}),

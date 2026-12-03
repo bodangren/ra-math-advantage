@@ -36,6 +36,7 @@ import { lesson72Examples } from "../../curriculum/lesson-7-2-revised";
 import { lesson73Examples, lesson73ReciprocalLearn } from "../../curriculum/lesson-7-3-revised";
 import { lesson74Examples, lesson74AsymptoteLearn } from "../../curriculum/lesson-7-4-revised";
 import { lesson75Examples } from "../../curriculum/lesson-7-5-revised";
+import { lesson82Examples } from "../../curriculum/lesson-8-2-revised";
 import { lesson81Examples } from "../../curriculum/lesson-8-1-revised";
 import { lesson76Examples } from "../../curriculum/lesson-7-6-revised";
 import type { Lesson11Example } from "../../lib/activities/lesson-1-1-practice";
@@ -729,6 +730,21 @@ Statistics uses data to answer questions about a population.
 
 A sample frame can leave out members of the target population. Volunteers or nonrespondents can also differ from other members in ways that affect the result. These differences can cause bias. A small sample gives a less precise estimate. Its size alone does not establish bias.`,
     },
+  });
+}
+
+export async function seedLesson82PracticeV2(
+  ctx: MutationCtx,
+  lessonId: Id<"lessons">,
+  now = Date.now(),
+): Promise<Id<"lesson_versions">> {
+  return seedLessonPracticeV2(ctx, lessonId, now, {
+    moduleNumber: 8,
+    lessonNumber: 2,
+    title: "Using Statistical Experiments",
+    description:
+      "Students compare theoretical and experimental probabilities and evaluate claims with simulations.",
+    examples: lesson82Examples,
   });
 }
 

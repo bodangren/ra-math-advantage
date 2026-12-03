@@ -28,6 +28,12 @@ import {
   type LessonActivitySubmitResult,
   type LessonPracticeReceipt,
 } from "@/lib/activities/submission";
+import { PracticeSimulation } from "./PracticeSimulation";
+import {
+  PROBABILITY_SIMULATION_SEED,
+  readPracticeSimulation,
+  runPracticeSimulation,
+} from "@/lib/activities/probability-simulation";
 import { IntervalSolutionPlot } from "./IntervalSolutionPlot";
 import { ModelFamilyRegressionControls } from "./ModelFamilyRegressionControls";
 import {
@@ -139,6 +145,7 @@ export function Lesson11PracticeActivity({
   zeroTool,
   regression,
   familyRegression,
+  probabilitySimulation,
   onSubmit,
   onComplete,
   onSubmissionRestored,
@@ -165,6 +172,7 @@ export function Lesson11PracticeActivity({
   const [saved, setSaved] = useState(false);
   const [failed, setFailed] = useState(false);
   const [draftZeroResult, setZeroResult] = useState<number | null>();
+  const [draftSimulationSeed, setSimulationSeed] = useState<number>();
   const pending = useRef<PracticeSubmissionEnvelope | null>(null);
   const teaching = mode === "teaching";
   const [receipt, setReceipt] = useState<LessonPracticeReceipt>();
@@ -204,6 +212,16 @@ export function Lesson11PracticeActivity({
         ),
       )
     : draftAnswers;
+  const savedSimulationSeed = receipt?.answers[PROBABILITY_SIMULATION_SEED];
+  const simulationSeed =
+    typeof savedSimulationSeed === "number" ? savedSimulationSeed : draftSimulationSeed;
+  const simulationModel = probabilitySimulation
+    ? readPracticeSimulation(probabilitySimulation, (field) => lesson11NumericInput(answers[field]))
+    : undefined;
+  const simulationResult =
+    simulationModel && simulationSeed !== undefined
+      ? runPracticeSimulation(simulationModel, simulationSeed)
+      : undefined;
   const savedOffsets = receipt?.answers.offsets;
   const offsets: [string, string] = Array.isArray(savedOffsets)
     ? [String(savedOffsets[0] ?? ""), String(savedOffsets[1] ?? "")]
@@ -552,10 +570,12 @@ export function Lesson11PracticeActivity({
           : points.length === plotCount)) &&
     (!regression || (polynomialDegrees.every((degree) => fits[degree]) && showEstimate)) &&
     (!familyRegression || Boolean(modelFit && modelMark)) &&
+    (!probabilitySimulation || Boolean(simulationResult)) &&
     (!zeroTool || typeof zeroResult === "number") &&
     (!verification || showVerification);
   const visibleFields = verification && !showVerification ? fields.slice(0, 1) : fields;
   const update = (field: string, value: string) => {
+    if (probabilitySimulation?.requiredFields.includes(field)) setSimulationSeed(undefined);
     if (zeroTool && ["height", "left-bound", "right-bound"].includes(field)) {
       setZeroResult(undefined);
     }
@@ -692,6 +712,7 @@ export function Lesson11PracticeActivity({
       mode: mode === "guided" ? "guided_practice" : "independent_practice",
       answers: {
         ...answers,
+        ...(simulationSeed !== undefined ? { [PROBABILITY_SIMULATION_SEED]: simulationSeed } : {}),
         ...(quadraticTable ? { offsets, table: inputs.map((x) => outputs[x]) } : {}),
         ...(independentTable ? { inputs: inputs.map((_, index) => studentInputs[index]) } : {}),
         ...(plot ? { plot: points.map(({ x, y }) => ({ x, y })) } : {}),
@@ -1240,6 +1261,19 @@ export function Lesson11PracticeActivity({
       }}
     >
       {prompt && <LessonMarkdownRenderer content={prompt} />}
+      {probabilitySimulation && (
+        <PracticeSimulation
+          setup={probabilitySimulation}
+          result={simulationResult}
+          trialsPerRun={
+            simulationModel?.kind === "bernoulli" ? simulationModel.trialsPerRun : undefined
+          }
+          enabled={
+            canEdit && probabilitySimulation.requiredFields.every((field) => answers[field]?.trim())
+          }
+          onRun={() => setSimulationSeed(crypto.getRandomValues(new Uint32Array(1))[0])}
+        />
+      )}
       {readStatus === "loading" && <p role="status">Loading saved responses…</p>}
       {readStatus === "error" && (
         <div role="alert">

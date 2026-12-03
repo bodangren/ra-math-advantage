@@ -2,6 +2,10 @@ import { matchesFactoredProduct } from "./factored-product-answer";
 import { matchesRationalFunction } from "./rational-function";
 import { matchesExpandedPolynomial } from "./expanded-polynomial-answer";
 import type { ModelFamily } from "./model-family-regression";
+import type {
+  ProbabilitySimulationSetup,
+  ProbabilitySimulationStatistic,
+} from "./probability-simulation";
 import { matchesLogarithmicFunction } from "./logarithmic-function";
 import { matchesExponentialFunction } from "./exponential-function";
 import {
@@ -118,6 +122,13 @@ export type Lesson11Practice = {
   zeroTool?: boolean;
   regression?: { points: Point[]; forecastX: number };
   familyRegression?: FamilyRegression & { expectedFamily: ModelFamily };
+  probabilitySimulation?: ProbabilitySimulationSetup & {
+    resultBindings: {
+      fieldId: string;
+      statistic: ProbabilitySimulationStatistic;
+      referenceFrequency?: number;
+    }[];
+  };
 };
 
 export type Lesson11Example = {
@@ -139,6 +150,7 @@ export type Lesson11PublicProps = {
   pointCount?: number;
   regression?: Lesson11Practice["regression"];
   familyRegression?: FamilyRegression;
+  probabilitySimulation?: ProbabilitySimulationSetup;
   verification?: string;
   table?: PracticeTable;
   zeroTool?: boolean;
@@ -152,6 +164,12 @@ export function publicLesson11Practice(practice: Lesson11Practice): Lesson11Publ
   const { prompt, fields, graph, quadraticTable, verification, table, zeroTool, regression } =
     practice;
   const pointCount = graph?.expectedPoints?.length;
+  let simulation: ProbabilitySimulationSetup | undefined;
+  if (practice.probabilitySimulation) {
+    const { resultBindings: _bindings, ...setup } = practice.probabilitySimulation;
+    simulation = setup;
+  }
+
   const familyRegression = practice.familyRegression && {
     families: practice.familyRegression.families,
     evaluation: practice.familyRegression.evaluation,
@@ -226,6 +244,7 @@ export function publicLesson11Practice(practice: Lesson11Practice): Lesson11Publ
     ...(zeroTool ? { zeroTool } : {}),
     ...(regression ? { regression } : {}),
     ...(familyRegression ? { familyRegression } : {}),
+    ...(simulation ? { probabilitySimulation: simulation } : {}),
   };
 }
 

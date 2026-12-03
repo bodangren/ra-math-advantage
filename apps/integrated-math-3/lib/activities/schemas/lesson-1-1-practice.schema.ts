@@ -163,6 +163,35 @@ export const lesson11PracticePropsSchema = z
       .strict()
       .optional(),
     zeroTool: z.boolean().optional(),
+    probabilitySimulation: z
+      .discriminatedUnion("kind", [
+        z
+          .object({
+            kind: z.literal("bernoulli"),
+            outcome: z.string().min(1),
+            runLabel: z.string().min(1),
+            requiredFields: z.array(z.string()).min(1),
+            runs: z.number().int().min(1).max(1000),
+            probabilityField: z.string().min(1),
+            probabilityDivisor: z.number().positive().optional(),
+            trialsField: z.string().min(1),
+            eventLimitField: z.string().min(1).optional(),
+          })
+          .strict(),
+        z
+          .object({
+            kind: z.literal("without-replacement"),
+            outcome: z.string().min(1),
+            runLabel: z.string().min(1),
+            requiredFields: z.array(z.string()).min(1),
+            runsField: z.string().min(1),
+            populationField: z.string().min(1),
+            groupField: z.string().min(1),
+            drawsField: z.string().min(1),
+          })
+          .strict(),
+      ])
+      .optional(),
     familyRegression: z
       .object({
         families: z
