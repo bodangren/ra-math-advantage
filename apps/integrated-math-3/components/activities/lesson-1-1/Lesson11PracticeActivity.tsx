@@ -271,6 +271,19 @@ export function Lesson11PracticeActivity({
     : draftPoints;
   const showVerification = startedVerification || Boolean(receipt);
   const canEdit = !teaching && !sending && !saved && !failed && readStatus === "ready";
+  const rayPoint = graph?.rayFromOrigin ? (points[0] ?? graph.points?.[0]) : undefined;
+  const terminalRay = rayPoint
+    ? [
+        {
+          points: [
+            { x: 0, y: 0 },
+            { x: rayPoint.x * 1.15, y: rayPoint.y * 1.15 },
+          ],
+          color: "#12665a",
+          label: "Terminal ray",
+        },
+      ]
+    : [];
   const interactive = Boolean(plot && canEdit);
   const inputs = quadraticTable ? lesson11TableInputs(answers.axis, offsets) : [];
   const savedOutputs = receipt?.answers.table;
@@ -941,7 +954,7 @@ export function Lesson11PracticeActivity({
             ...(testPoint ? [testPoint] : []),
             ...(typeof zeroResult === "number" ? [{ x: zeroResult, y: 0 }] : []),
           ]}
-          polylines={polygonPolylines}
+          polylines={[...polygonPolylines, ...terminalRay]}
           readonly={!interactive}
           snapToGrid={interactive}
           unitGrid={Boolean(

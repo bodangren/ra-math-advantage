@@ -1,3 +1,5 @@
+import { evaluateFunction } from "@math-platform/graphing-core/canvas-utils";
+
 const coefficient = "(?:\\d+(?:\\.\\d*)?|\\.\\d+)";
 const piInNumerator = new RegExp(`^([+-]?)(?:(${coefficient})\\*?)?pi(?:/(${coefficient}))?$`);
 const piAfterFraction = new RegExp(`^([+-]?)\\(?(${coefficient})/(${coefficient})\\)?\\*?pi$`);
@@ -35,3 +37,17 @@ export type StandardAngleDrawing = {
 };
 
 export type WorkedStandardAngle = { angle: number; revolutions?: number };
+
+export function readExactTrigonometricValue(input: unknown): number | undefined {
+  if (typeof input !== "string" || input.length > 150) return undefined;
+  const expression = input
+    .toLowerCase()
+    .replace(/√(\d+)/g, "sqrt($1)")
+    .replace(/√\(/g, "sqrt(")
+    .replaceAll("−", "-")
+    .replaceAll("·", "*")
+    .replace(/\s/g, "");
+  if (!/^[\d+*/().-]+$/.test(expression.replaceAll("sqrt(", "("))) return undefined;
+  const value = evaluateFunction(expression, 0);
+  return Number.isFinite(value) ? value : undefined;
+}

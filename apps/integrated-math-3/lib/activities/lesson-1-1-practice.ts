@@ -1,5 +1,6 @@
 import {
   coterminalInDirection,
+  readExactTrigonometricValue,
   readPiMultiple,
   type StandardAngleDrawing,
   type WorkedStandardAngle,
@@ -57,6 +58,7 @@ type Lesson11Field = {
     | "factoredProduct"
     | "variableSet"
     | "numberList"
+    | "trigExact"
     | "piMultiple"
     | "positiveCoterminal"
     | "negativeCoterminal";
@@ -66,6 +68,7 @@ type Lesson11Graph = {
   domain: [number, number];
   range: [number, number];
   axisLabels?: [string, string];
+  rayFromOrigin?: boolean;
   exactPointLabels?: boolean;
   functions?: {
     expression: string;
@@ -235,6 +238,7 @@ export function publicLesson11Practice(practice: Lesson11Practice): Lesson11Publ
     domain: graph.domain,
     range: graph.range,
     ...(graph.axisLabels ? { axisLabels: graph.axisLabels } : {}),
+    ...(graph.rayFromOrigin ? { rayFromOrigin: true } : {}),
     ...(graph.exactPointLabels ? { exactPointLabels: true } : {}),
     ...(graph.functions ? { functions: graph.functions } : {}),
     ...(graph.points && !graph.polygonSizes ? { points: graph.points } : {}),
@@ -667,6 +671,23 @@ export function gradeLesson11Practice(
     if (answerFormat === "variableSet") {
       const actual = sortedVariableList(raw);
       return grade(id, actual !== undefined && actual === sortedVariableList(answer));
+    }
+    if (answerFormat === "trigExact" && typeof raw === "string") {
+      if (matches(raw, answer, false)) return grade(id, true);
+      const value = readExactTrigonometricValue(raw);
+      return grade(
+        id,
+        value !== undefined &&
+          [answer].flat().some((key) => {
+            const authored = readExactTrigonometricValue(key);
+            if (authored === undefined) return false;
+            const usesRadical = typeof key === "string" && /√|sqrt/.test(key);
+            return (
+              (!usesRadical || /√|sqrt/.test(raw.toLowerCase())) &&
+              Math.abs(value - authored) < 1e-9
+            );
+          }),
+      );
     }
     if (answerFormat === "piMultiple") {
       const coefficient = readPiMultiple(raw);

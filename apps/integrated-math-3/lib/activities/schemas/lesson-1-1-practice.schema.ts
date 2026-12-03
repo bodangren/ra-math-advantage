@@ -42,6 +42,7 @@ export const lesson11PracticePropsSchema = z
       .object({
         domain: z.tuple([z.number(), z.number()]),
         range: z.tuple([z.number(), z.number()]),
+        rayFromOrigin: z.boolean().optional(),
         axisLabels: z.tuple([z.string(), z.string()]).optional(),
         exactPointLabels: z.boolean().optional(),
         functions: z

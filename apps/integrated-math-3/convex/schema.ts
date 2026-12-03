@@ -255,6 +255,7 @@ const lesson11PracticePropsValidator = v.object({
       domain: v.array(v.number()),
       range: v.array(v.number()),
       axisLabels: v.optional(v.array(v.string())),
+      rayFromOrigin: v.optional(v.boolean()),
       exactPointLabels: v.optional(v.boolean()),
       functions: v.optional(
         v.array(

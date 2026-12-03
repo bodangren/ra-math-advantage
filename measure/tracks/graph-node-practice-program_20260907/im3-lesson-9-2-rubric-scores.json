@@ -1,0 +1,247 @@
+{
+  "lesson-9-2-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows the two legs and hypotenuse. Evaluates all six ratios from the indicated angle.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 4. Finds the missing hypotenuse and the six exact ratios. Correct and incorrect grades restored in the signed-in app.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 5. Finds the missing radical leg and gives all six exact ratios. Correct and incorrect grades restored in the signed-in app.",
+      "critical": []
+    }
+  },
+  "lesson-9-2-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Uses the given cosine to label the legs and calculate each of the other five ratios.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 7. Uses tangent to recover the opposite and adjacent legs and all five remaining ratios. Correct and incorrect grades restored in the signed-in app.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 10. Uses sine and the Pythagorean theorem to calculate the other ratios. Correct and incorrect grades restored in the signed-in app.",
+      "critical": []
+    }
+  },
+  "lesson-9-2-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Plots the point and terminal ray, computes the radius, and evaluates all six functions.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 16. Plots the point and ray, finds the radius, and evaluates the six ratios. Correct and incorrect grades restored in the signed-in app. The plotted geometry restored with the answers.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 17. Plots in Quadrant III and evaluates the six exact ratios. Correct and incorrect grades restored in the signed-in app. The plotted geometry restored with the answers.",
+      "critical": []
+    }
+  },
+  "lesson-9-2-example-4": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Uses the point on the axis to explain which ratios have zero denominators.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 26. Plots on the negative vertical axis and checks both undefined functions. Correct and incorrect grades restored in the signed-in app. The plotted geometry restored with the answers.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 25. Plots on the positive horizontal axis and checks both undefined functions. Correct and incorrect grades restored in the signed-in app. The plotted geometry restored with the answers.",
+      "critical": []
+    }
+  },
+  "lesson-9-2-example-5": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Uses standard-position and coterminal angles to find two reference angles.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 34. Draws the terminal side, identifies its quadrant, and saves the subtraction. Correct and incorrect grades restored in the signed-in app. The plotted geometry restored with the answers. The saved subtraction is available for teacher review.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 38. Draws the negative angle and finds a positive coterminal angle and a reference angle. Correct and incorrect grades restored in the signed-in app. The plotted geometry restored with the answers.",
+      "critical": []
+    }
+  },
+  "lesson-9-2-example-6": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Finds a special-angle value and uses the quadrant to determine its sign.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 44. Uses the quadrant and 30-degree reference angle to evaluate sine. Correct and incorrect grades restored in the signed-in app.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 41. Reduces the radian angle and evaluates cosine. Correct and incorrect grades restored in the signed-in app.",
+      "critical": []
+    }
+  },
+  "lesson-9-2-example-7": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Models the vertical arm distance and adds it to the shoulder height.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 47. Selects the tangent equation and calculates the ladder distance. Correct and incorrect grades restored in the signed-in app.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 68. Identifies the reference side in each story, chooses its trigonometric model, and calculates both distances. Correct and incorrect grades restored in the signed-in app.",
+      "critical": []
+    }
+  }
+}

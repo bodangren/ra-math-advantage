@@ -36,6 +36,7 @@ import { lesson72Examples } from "../../curriculum/lesson-7-2-revised";
 import { lesson73Examples, lesson73ReciprocalLearn } from "../../curriculum/lesson-7-3-revised";
 import { lesson74Examples, lesson74AsymptoteLearn } from "../../curriculum/lesson-7-4-revised";
 import { lesson75Examples } from "../../curriculum/lesson-7-5-revised";
+import { lesson92Examples } from "../../curriculum/lesson-9-2-revised";
 import { lesson91Examples } from "../../curriculum/lesson-9-1-revised";
 import { lesson85Examples } from "../../curriculum/lesson-8-5-revised";
 import { lesson84Examples } from "../../curriculum/lesson-8-4-revised";
@@ -831,6 +832,21 @@ export async function seedLesson91PracticeV2(
     description:
       "Students draw angles, find coterminal angles, convert units, and calculate arc length.",
     examples: lesson91Examples,
+  });
+}
+
+export async function seedLesson92PracticeV2(
+  ctx: MutationCtx,
+  lessonId: Id<"lessons">,
+  now = Date.now(),
+): Promise<Id<"lesson_versions">> {
+  return seedLessonPracticeV2(ctx, lessonId, now, {
+    moduleNumber: 9,
+    lessonNumber: 2,
+    title: "Trigonometric Functions of General Angles",
+    description:
+      "Students evaluate trigonometric ratios, use reference angles, and model right-triangle situations.",
+    examples: lesson92Examples,
   });
 }
 

@@ -52,6 +52,7 @@ const exampleCounts = {
   "8-4": 8,
   "8-5": 4,
   "9-1": 6,
+  "9-2": 7,
 };
 assert.ok(Object.hasOwn(exampleCounts, lesson), "Choose a lesson listed in exampleCounts.");
 const lessonNumber = Number(lesson.split("-")[1]);
@@ -924,6 +925,7 @@ try {
                 "8-4",
                 "8-5",
                 "9-1",
+                "9-2",
                 "8-2",
               ].includes(lesson)
             ) {
