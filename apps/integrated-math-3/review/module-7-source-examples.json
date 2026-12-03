@@ -248,7 +248,10 @@
         "objective": "Direct Variation",
         "graphExampleId": "math.us-hs.example.im3.7.5.020",
         "commonCore": "CCSS HSA-CED.A.2 (component)",
-        "moduleObjective": "IM3-M07-O05"
+        "moduleObjective": "IM3-M07-O05",
+        "worksheetExercises": "1 and 2",
+        "skillId": "math.us-hs.skill.recognize-and-solve-direct-and-joint-variation-equations",
+        "graphNote": "Use the direct variation model and solve for the constant from the given pair. The staged skill has no hard prerequisites."
       },
       {
         "number": 2,
@@ -256,7 +259,10 @@
         "objective": "Joint Variation",
         "graphExampleId": "math.us-hs.example.im3.7.5.021",
         "commonCore": "CCSS HSA-CED.A.2 (component)",
-        "moduleObjective": "IM3-M07-O06"
+        "moduleObjective": "IM3-M07-O06",
+        "worksheetExercises": "11 and 12",
+        "skillId": "math.us-hs.skill.recognize-and-solve-direct-and-joint-variation-equations",
+        "graphNote": "The worked calculation solves directly for the constant. The printed margin instruction should multiply by −12 in its alternative setup."
       },
       {
         "number": 3,
@@ -264,7 +270,10 @@
         "objective": "Inverse Variation",
         "graphExampleId": "math.us-hs.example.im3.7.5.022",
         "commonCore": "CCSS HSA-CED.A.2 (component)",
-        "moduleObjective": "IM3-M07-O07"
+        "moduleObjective": "IM3-M07-O07",
+        "worksheetExercises": "13 and 15",
+        "skillId": "math.us-hs.skill.recognize-and-solve-inverse-and-combined-variation-equations",
+        "graphNote": "Use a constant product. Keep the denominator variable nonzero."
       },
       {
         "number": 4,
@@ -272,7 +281,10 @@
         "objective": "Combined Variation",
         "graphExampleId": "math.us-hs.example.im3.7.5.023",
         "commonCore": "CCSS HSA-CED.A.2 (component)",
-        "moduleObjective": "IM3-M07-O06, IM3-M07-O07"
+        "moduleObjective": "IM3-M07-O06, IM3-M07-O07",
+        "worksheetExercises": "19 and 20",
+        "skillId": "math.us-hs.skill.recognize-and-solve-inverse-and-combined-variation-equations",
+        "graphNote": "The printed margin reverses the relationship. The model varies directly with b and inversely with c. The overview uses the joint and inverse objectives for combined variation."
       },
       {
         "number": 5,
@@ -280,7 +292,10 @@
         "objective": "Write and Solve a Combined Variation Equation",
         "graphExampleId": "math.us-hs.example.im3.7.5.024",
         "commonCore": "CCSS HSA-CED.A.2 (component)",
-        "moduleObjective": "IM3-M07-O06, IM3-M07-O07"
+        "moduleObjective": "IM3-M07-O06, IM3-M07-O07",
+        "worksheetExercises": "23 and communication exercise 69",
+        "skillId": "math.us-hs.skill.recognize-and-solve-inverse-and-combined-variation-equations",
+        "graphNote": "The Word communication exercise is numbered 62 in print. It assesses two direct factors and an inverse square. The overview has no separate combined variation objective."
       }
     ]
   },

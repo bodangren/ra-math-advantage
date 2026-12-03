@@ -1,0 +1,177 @@
+{
+  "lesson-7-5-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Writes the direct variation model, finds the constant from the given pair, and substitutes the new input.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 1. Learners derive the direct model, constant, and positive result. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 2. Learners find a negative constant and carry the sign through substitution. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-7-5-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Uses both inputs in the joint model and computes the negative target value.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 11. Learners multiply the two independent quantities in the joint model and find the new output. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 12. Learners keep both negative factors in the target substitution. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-7-5-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Uses a constant product. Substitutes the negative new input and finds the positive quotient.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 13. Learners calculate the constant and solve for the new output. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 15. Learners calculate a negative constant and divide by the negative new input. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-7-5-example-4": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Places the direct factor in the numerator and the inverse factor in the denominator. Solves and checks the new value.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 19. Learners include a negative divisor and solve for the missing direct factor. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 20. Learners solve for the inverse variable from the given target values. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-7-5-example-5": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Uses two direct factors and one inverse factor. Derives the gear-speed ratio and rounds at the final step.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 23. Learners compare the wire areas and use the squared radius to calculate the resistance. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word Communication exercise 69, numbered 62 in print. Learners estimate three call counts and explain why a distance of zero is invalid. This practice uses two decimal places for the estimates. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  }
+}
