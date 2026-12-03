@@ -31,6 +31,7 @@ import { lesson62EqualityLearn, lesson62Examples } from "../../curriculum/lesson
 import { lesson63Examples } from "../../curriculum/lesson-6-3-revised";
 import { lesson64Examples, lesson64NaturalLogLearn } from "../../curriculum/lesson-6-4-revised";
 import { lesson65Examples } from "../../curriculum/lesson-6-5-revised";
+import { lesson71Examples } from "../../curriculum/lesson-7-1-revised";
 import type { Lesson11Example } from "../../lib/activities/lesson-1-1-practice";
 import {
   LESSON11_COMPONENT,
@@ -592,6 +593,21 @@ export async function seedLesson65PracticeV2(
     description:
       "Students build continuous growth and decay models and solve equations and inequalities in context.",
     examples: lesson65Examples,
+  });
+}
+
+export async function seedLesson71PracticeV2(
+  ctx: MutationCtx,
+  lessonId: Id<"lessons">,
+  now = Date.now(),
+): Promise<Id<"lesson_versions">> {
+  return seedLessonPracticeV2(ctx, lessonId, now, {
+    moduleNumber: 7,
+    lessonNumber: 1,
+    title: "Multiplying and Dividing Rational Expressions",
+    description:
+      "Students simplify, multiply, and divide rational expressions and keep the original exclusions.",
+    examples: lesson71Examples,
   });
 }
 

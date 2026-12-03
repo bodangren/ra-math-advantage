@@ -1,3 +1,4 @@
+import { matchesFactoredProduct } from "./factored-product-answer";
 import { matchesExpandedPolynomial } from "./expanded-polynomial-answer";
 import type { ModelFamily } from "./model-family-regression";
 import { matchesLogarithmicFunction } from "./logarithmic-function";
@@ -31,7 +32,7 @@ type Lesson11Field = {
   label: string;
   hint?: string;
   answer: ExpectedAnswer;
-  answerFormat?: "numberSet";
+  answerFormat?: "numberSet" | "factoredProduct" | "variableSet";
 };
 type PracticeTable = { rows: { input: string; fieldId: string }[] };
 type Lesson11Graph = {
@@ -422,6 +423,19 @@ function parseNumberSet(raw: unknown): Set<number> | null {
   return values.has(NaN) ? null : values;
 }
 
+function sortedVariableList(raw: unknown): string | undefined {
+  if (typeof raw !== "string" || raw.length > 240) return;
+  const text = raw
+    .trim()
+    .replace(/^\{(.*)\}$/, "$1")
+    .trim();
+  if (!/^[a-z](?:(?:\s*,\s*|\s+)[a-z])*$/i.test(text)) return;
+  return text
+    .split(/\s*,\s*|\s+/)
+    .sort()
+    .join(",");
+}
+
 function samePoints(raw: unknown, expected: Point[]): boolean {
   return (
     Array.isArray(raw) &&
@@ -545,6 +559,13 @@ export function gradeLesson11Practice(
   }
   const parts = practice.fields.map(({ id, answer, answerFormat }) => {
     const raw = answers[id];
+    if (answerFormat === "factoredProduct" && typeof answer === "string") {
+      return grade(id, matchesFactoredProduct(raw, answer));
+    }
+    if (answerFormat === "variableSet") {
+      const actual = sortedVariableList(raw);
+      return grade(id, actual !== undefined && actual === sortedVariableList(answer));
+    }
     if (answerFormat === "numberSet") {
       const actual = parseNumberSet(raw);
       const expected = parseNumberSet(answer);

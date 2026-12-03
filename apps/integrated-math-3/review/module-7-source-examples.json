@@ -1,0 +1,303 @@
+[
+  {
+    "lesson": 1,
+    "examples": [
+      {
+        "number": 1,
+        "printedPages": "311–312",
+        "objective": "Simplify Rational Expressions",
+        "graphExampleId": "math.us-hs.example.im3.7.1.001",
+        "commonCore": "CCSS HSA-APR.D.6 (component), A-SSE.A.2 (direct)",
+        "moduleObjective": "IM3-M07-O01",
+        "worksheetExercises": "4 and 6",
+        "skillId": "math.us-hs.skill.simplify-rational-expressions",
+        "graphNote": "Factoring supports this skill. Preserve the original denominator exclusions after canceling. The staged graph has no hard prerequisite for this example."
+      },
+      {
+        "number": 2,
+        "printedPages": "312",
+        "objective": "Simplify by Factoring Out Minus One",
+        "graphExampleId": "math.us-hs.example.im3.7.1.002",
+        "commonCore": "CCSS HSA-APR.D.6 (component), A-SSE.A.2 (direct)",
+        "moduleObjective": "IM3-M07-O01",
+        "worksheetExercises": "7 and 9",
+        "skillId": "math.us-hs.skill.simplify-rational-expressions",
+        "graphNote": "Factoring supports this skill. Apply the negative factor once. Preserve all original exclusions."
+      },
+      {
+        "number": 3,
+        "printedPages": "313",
+        "objective": "Multiply and Divide with Multiple Variables",
+        "graphExampleId": "math.us-hs.example.im3.7.1.003",
+        "commonCore": "CCSS HSA-APR.D.7 (component), A-SSE.A.2 (component)",
+        "moduleObjective": "IM3-M07-O01",
+        "worksheetExercises": "11–14",
+        "skillId": "math.us-hs.skill.simplify-rational-expressions-by-multiplying-and-dividing",
+        "graphNote": "Exponent properties and factoring support this skill. Use the original product denominator 72xy⁴. The prior lesson seed omitted the division part."
+      },
+      {
+        "number": 4,
+        "printedPages": "314",
+        "objective": "Divide Planter Area Expressions",
+        "graphExampleId": "math.us-hs.example.im3.7.1.004",
+        "commonCore": "CCSS HSA-APR.D.7 (component)",
+        "moduleObjective": "IM3-M07-O01",
+        "worksheetExercises": "17 and 18",
+        "skillId": "math.us-hs.skill.simplify-rational-expressions-by-multiplying-and-dividing",
+        "graphNote": "The printed x³ in the reciprocal denominator conflicts with the given x² and the following factorization. The revision uses x²."
+      },
+      {
+        "number": 5,
+        "printedPages": "314",
+        "objective": "Simplify a Complex Fraction by Dividing",
+        "graphExampleId": "math.us-hs.example.im3.7.1.005",
+        "commonCore": "CCSS HSA-APR.D.7 (component)",
+        "moduleObjective": "IM3-M07-O01",
+        "worksheetExercises": "20 and 23",
+        "skillId": "math.us-hs.skill.simplify-rational-expressions-by-multiplying-and-dividing",
+        "graphNote": "This example assesses division of rational expressions in a complex fraction. The staged complex-fraction skill is linked to this lesson as context and placed in Lesson 7-2. This practice needs an exact binding."
+      }
+    ]
+  },
+  {
+    "lesson": 2,
+    "examples": [
+      {
+        "number": 1,
+        "printedPages": "319",
+        "objective": "Add and Subtract Basic Rational Expressions",
+        "graphExampleId": "math.us-hs.example.im3.7.2.005",
+        "commonCore": "CCSS HSA-APR.D.7 (component)",
+        "moduleObjective": "IM3-M07-O02"
+      },
+      {
+        "number": 2,
+        "printedPages": "320",
+        "objective": "Add and Subtract with Binomial Denominators",
+        "graphExampleId": "math.us-hs.example.im3.7.2.006",
+        "commonCore": "CCSS HSA-APR.D.7 (component), A-SSE.A.2 (component)",
+        "moduleObjective": "IM3-M07-O02"
+      },
+      {
+        "number": 3,
+        "printedPages": "320–321",
+        "objective": "Application Problems",
+        "graphExampleId": "math.us-hs.example.im3.7.2.007",
+        "commonCore": "CCSS HSA-APR.D.7 (component)",
+        "moduleObjective": "IM3-M07-O02"
+      },
+      {
+        "number": 4,
+        "printedPages": "321",
+        "objective": "Simplify a Complex Fraction with Separate Common Denominators",
+        "graphExampleId": "math.us-hs.example.im3.7.2.008",
+        "commonCore": "CCSS HSA-APR.D.7 (component)",
+        "moduleObjective": "IM3-M07-O02"
+      },
+      {
+        "number": 5,
+        "printedPages": "322",
+        "objective": "Simplify a Complex Fraction with One Common Denominator",
+        "graphExampleId": "math.us-hs.example.im3.7.2.009",
+        "commonCore": "CCSS HSA-APR.D.7 (component)",
+        "moduleObjective": "IM3-M07-O02"
+      }
+    ]
+  },
+  {
+    "lesson": 3,
+    "examples": [
+      {
+        "number": 1,
+        "printedPages": "327–328",
+        "objective": "Determine Excluded Values",
+        "graphExampleId": "math.us-hs.example.im3.7.3.010",
+        "commonCore": "CCSS HSF-IF.B.5 (component), HSF-IF.C.7d (component)",
+        "moduleObjective": "IM3-M07-O03"
+      },
+      {
+        "number": 2,
+        "printedPages": "328–329",
+        "objective": "Identify Asymptotes, Domain, Range, and Intercepts",
+        "graphExampleId": "math.us-hs.example.im3.7.3.011",
+        "commonCore": "CCSS HSF-IF.C.7d (direct), HSF-IF.B.5 (component)",
+        "moduleObjective": "IM3-M07-O03"
+      },
+      {
+        "number": 3,
+        "printedPages": "329–330",
+        "objective": "Real-World Application",
+        "graphExampleId": "math.us-hs.example.im3.7.3.012",
+        "commonCore": "CCSS HSF-IF.C.7d (direct), HSF-IF.B.4 (component), HSF-IF.B.5 (component)",
+        "moduleObjective": "IM3-M07-O03"
+      },
+      {
+        "number": 4,
+        "printedPages": "331",
+        "objective": "Graph Transformed Reciprocal Functions",
+        "graphExampleId": "math.us-hs.example.im3.7.3.013",
+        "commonCore": "CCSS HSF-IF.C.7d (direct), HSF-BF.B.3 (direct)",
+        "moduleObjective": "IM3-M07-O03"
+      },
+      {
+        "number": 5,
+        "printedPages": "332",
+        "objective": "Write Functions from Graphs",
+        "graphExampleId": "math.us-hs.example.im3.7.3.014",
+        "commonCore": "CCSS HSF-BF.B.3 (direct)",
+        "moduleObjective": "IM3-M07-O03"
+      }
+    ]
+  },
+  {
+    "lesson": 4,
+    "examples": [
+      {
+        "number": 1,
+        "printedPages": "337–338",
+        "objective": "Graph a Rational Function with No Horizontal Asymptote",
+        "graphExampleId": "math.us-hs.example.im3.7.4.015",
+        "commonCore": "CCSS HSF-IF.C.7d (direct)",
+        "moduleObjective": "IM3-M07-O04"
+      },
+      {
+        "number": 2,
+        "printedPages": "338–339",
+        "objective": "Real-World Rational Functions",
+        "graphExampleId": "math.us-hs.example.im3.7.4.016",
+        "commonCore": "CCSS HSF-IF.C.7d (direct), HSF-IF.B.4 (direct), HSF-IF.B.5 (component)",
+        "moduleObjective": "IM3-M07-O04"
+      },
+      {
+        "number": 3,
+        "printedPages": "339–340",
+        "objective": "Compare Functions and Graphs",
+        "graphExampleId": "math.us-hs.example.im3.7.4.017",
+        "commonCore": "CCSS HSF-IF.C.9 (direct), HSF-IF.C.7d (direct)",
+        "moduleObjective": "IM3-M07-O04"
+      },
+      {
+        "number": 4,
+        "printedPages": "341",
+        "objective": "Graph a Rational Function with an Oblique Asymptote",
+        "graphExampleId": "math.us-hs.example.im3.7.4.018",
+        "commonCore": "CCSS HSF-IF.C.7d (direct), HSA-APR.D.6 (direct)",
+        "moduleObjective": "IM3-M07-O04"
+      },
+      {
+        "number": 5,
+        "printedPages": "342",
+        "objective": "Graph Functions with Point Discontinuity",
+        "graphExampleId": "math.us-hs.example.im3.7.4.019",
+        "commonCore": "CCSS HSF-IF.C.7d (component), HSA-APR.D.6 (component)",
+        "moduleObjective": "IM3-M07-O04"
+      }
+    ]
+  },
+  {
+    "lesson": 5,
+    "examples": [
+      {
+        "number": 1,
+        "printedPages": "347",
+        "objective": "Direct Variation",
+        "graphExampleId": "math.us-hs.example.im3.7.5.020",
+        "commonCore": "CCSS HSA-CED.A.2 (component)",
+        "moduleObjective": "IM3-M07-O05"
+      },
+      {
+        "number": 2,
+        "printedPages": "348",
+        "objective": "Joint Variation",
+        "graphExampleId": "math.us-hs.example.im3.7.5.021",
+        "commonCore": "CCSS HSA-CED.A.2 (component)",
+        "moduleObjective": "IM3-M07-O06"
+      },
+      {
+        "number": 3,
+        "printedPages": "349",
+        "objective": "Inverse Variation",
+        "graphExampleId": "math.us-hs.example.im3.7.5.022",
+        "commonCore": "CCSS HSA-CED.A.2 (component)",
+        "moduleObjective": "IM3-M07-O07"
+      },
+      {
+        "number": 4,
+        "printedPages": "349",
+        "objective": "Combined Variation",
+        "graphExampleId": "math.us-hs.example.im3.7.5.023",
+        "commonCore": "CCSS HSA-CED.A.2 (component)",
+        "moduleObjective": "IM3-M07-O06, IM3-M07-O07"
+      },
+      {
+        "number": 5,
+        "printedPages": "350",
+        "objective": "Write and Solve a Combined Variation Equation",
+        "graphExampleId": "math.us-hs.example.im3.7.5.024",
+        "commonCore": "CCSS HSA-CED.A.2 (component)",
+        "moduleObjective": "IM3-M07-O06, IM3-M07-O07"
+      }
+    ]
+  },
+  {
+    "lesson": 6,
+    "examples": [
+      {
+        "number": 1,
+        "printedPages": "355–356",
+        "objective": "Solve Rational Equations",
+        "graphExampleId": "math.us-hs.example.im3.7.6.025",
+        "commonCore": "CCSS HSA-REI.A.2 (direct)",
+        "moduleObjective": "IM3-M07-O08"
+      },
+      {
+        "number": 2,
+        "printedPages": "356",
+        "objective": "Solve More Complex Rational Equations",
+        "graphExampleId": "math.us-hs.example.im3.7.6.026",
+        "commonCore": "CCSS HSA-REI.A.2 (direct)",
+        "moduleObjective": "IM3-M07-O08"
+      },
+      {
+        "number": 3,
+        "printedPages": "357",
+        "objective": "Solve a Rational Equation for a Mixture",
+        "graphExampleId": "math.us-hs.example.im3.7.6.027",
+        "commonCore": "CCSS HSA-CED.A.1 (direct), HSA-REI.A.2 (component)",
+        "moduleObjective": "IM3-M07-O08"
+      },
+      {
+        "number": 4,
+        "printedPages": "358",
+        "objective": "Solve a Rational Equation for Distance Rates",
+        "graphExampleId": "math.us-hs.example.im3.7.6.028",
+        "commonCore": "CCSS HSA-CED.A.1 (direct), HSA-REI.A.2 (component)",
+        "moduleObjective": "IM3-M07-O08"
+      },
+      {
+        "number": 5,
+        "printedPages": "358",
+        "objective": "Solve a Rational Equation for Work Rates",
+        "graphExampleId": "math.us-hs.example.im3.7.6.029",
+        "commonCore": "CCSS HSA-CED.A.1 (direct), HSA-REI.A.2 (component)",
+        "moduleObjective": "IM3-M07-O08"
+      },
+      {
+        "number": 6,
+        "printedPages": "359",
+        "objective": "Solve a Rational Inequality",
+        "graphExampleId": "math.us-hs.example.im3.7.6.030",
+        "commonCore": "CCSS HSA-CED.A.1 (component)",
+        "moduleObjective": "IM3-M07-O08"
+      },
+      {
+        "number": 7,
+        "printedPages": "360",
+        "objective": "Write and Solve a Rational Inequality in Context",
+        "graphExampleId": "math.us-hs.example.im3.7.6.031",
+        "commonCore": "CCSS HSA-CED.A.1 (direct), HSA-CED.A.3 (component)",
+        "moduleObjective": "IM3-M07-O08"
+      }
+    ]
+  }
+]

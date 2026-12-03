@@ -1,0 +1,177 @@
+{
+  "lesson-7-1-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Factors both source polynomials, cancels the shared factor, and retains all three original exclusions.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 4. Grades the factored numerator and denominator, common factors, reduced terms, and all three exclusions. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 6. Grades the factored quadratics, common numerical and variable factors, reduced terms, and original exclusions. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-7-1-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Factors out negative one before cancellation. Keeps both restrictions from the original denominator.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 7. Grades the negative denominator factor, positive canceled factor, reduced numerator sign, and excluded values. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 9. Grades each factorization and retains the negative sign and all four excluded values. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-7-1-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows both operations. Includes the reciprocal, the complete product denominators, cancellation, and original restrictions.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercises 11 and 13. Grades the two products separately, the reciprocal of the divisor, and all nonzero variables. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercises 12 and 14. Requires both monomial products, the reciprocal, both reduced expressions, and the original exclusions. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-7-1-example-4": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Builds the planter ratio, multiplies by the reciprocal, and checks the original denominator and nonzero divisor.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 17. Grades the factored areas, the reciprocal, the canceled factors, the ratio, and all three excluded values. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 18. Grades the surface area factors, cylinder volume, reduced ratio, and positive radius. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-7-1-example-5": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Converts the complex fraction to division, simplifies it, and checks the original denominators and the divisor.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 20. Grades the factors, reciprocal, common factors, and each source of an excluded value. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 23. Grades both differences of squares, the reciprocal, cancellation, and the two sets of symbolic exclusions. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  }
+}

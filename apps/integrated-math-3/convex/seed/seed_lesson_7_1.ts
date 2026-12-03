@@ -2,6 +2,7 @@ import { normalizeSeedProps } from "../../lib/activities/seed-props";
 import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 import { SeedActivityContent } from "./types";
+import { seedLesson71PracticeV2 } from "./seed_lesson_1_2_practice";
 
 interface SeedLesson7_1Result {
   lessonId: Id<"lessons">;
@@ -485,6 +486,8 @@ export const seedLesson7_1 = internalMutation({
         }
       }
     }
+
+    await seedLesson71PracticeV2(ctx, lessonId, now);
 
     return {
       lessonId,
