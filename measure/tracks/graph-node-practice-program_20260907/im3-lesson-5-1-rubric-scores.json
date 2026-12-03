@@ -1,0 +1,282 @@
+{
+  "lesson-5-1-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Evaluates all seven inputs and plots the table. Reads the domain, range, y-intercept, asymptote, and end behavior.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 3. Requires the value table, six plotted points, exponential rule, and key features. The signed-in app restored both grades and the plotted work.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 4. Requires a new base, five plotted points, and key features. The signed-in app restored both grades and the plotted work.",
+      "critical": []
+    }
+  },
+  "lesson-5-1-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows the reflection, compression, horizontal shift, vertical shift, and graph.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 9. Requires all transformations, the domain and range, table, graph, and asymptote. The signed-in app restored both grades and the plotted work.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercises 6 and 7. Requires two separate graphs, their table entries, and transformations. The signed-in app restored both grades and the plotted work.",
+      "critical": []
+    }
+  },
+  "lesson-5-1-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Reads the vertical shift from the asymptote and y-intercept, then writes the new rule.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses the left graph for Word exercise 11. Its asymptote is y=−3 and its y-intercept is −2. The signed-in app restored both grades and typed responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses the middle graph for Word exercise 12. Its asymptote is y=2 and its y-intercept is 3. The signed-in app restored both grades and typed responses.",
+      "critical": []
+    }
+  },
+  "lesson-5-1-example-4": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Builds the growth model, graphs it in millions of dollars, and converts the 20-year balance to dollars.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 14. Requires the model, growth factor, table, plot, and estimate of 83 members. The signed-in app restored both grades and the plotted work.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 15. Requires the model and its plot to the nearest cent. The estimated price in 2043 is 201.73 dollars. The signed-in app restored both grades and the plotted work.",
+      "critical": []
+    }
+  },
+  "lesson-5-1-example-5": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Compares all five bases with 1 and classifies the growth or decay.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercises 17–19. Requires a base, comparison, and classification for each rule. The signed-in app restored both grades and typed responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercises 20–22. Requires the same decisions with different bases. The signed-in app restored both grades and typed responses.",
+      "critical": []
+    }
+  },
+  "lesson-5-1-example-6": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Completes the decay table and plots its points. Reads the intercept, asymptote, and both ends.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 24. Requires the learner’s decay graph, points, and key features. The signed-in app restored both grades and the plotted work.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 26. Requires the fractional base, its exact table, and full graph features. The signed-in app restored both grades and the plotted work.",
+      "critical": []
+    }
+  },
+  "lesson-5-1-example-7": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Reflects, stretches, and translates the decay function. Shows the transformed graph and asymptote.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 27. Requires the transformations and points on the new graph. The signed-in app restored both grades and the plotted work.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 31. Requires the fractional scale and base and both shifts. The signed-in app restored both grades and the plotted work.",
+      "critical": []
+    }
+  },
+  "lesson-5-1-example-8": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows both branches and compares the actual Reveal graph of g. States both domains and ranges, the minimum, intercepts, and both limits.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses the actual graph in Word exercise 33. Requires both learner branches, endpoint ownership, plotted points, and comparisons. The signed-in app restored both grades and the plotted work.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses the actual graph in Word exercise 34 and the corrected exponential sign from Reveal p. 222. Requires both branches, endpoints, intercepts, and graph comparisons. The signed-in app restored both grades and the plotted work.",
+      "critical": []
+    }
+  }
+}

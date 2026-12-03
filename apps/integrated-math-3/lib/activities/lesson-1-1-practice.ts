@@ -1,10 +1,15 @@
 import { matchesExpandedPolynomial } from "./expanded-polynomial-answer";
+import { matchesExponentialFunction } from "./exponential-function";
 import {
   matchesRadicalFunction,
   parseRadicalFunction,
   type RadicalVariable,
 } from "./radical-function";
-import { parseClosedDomainRay, parseRestrictedInverseExpression } from "./restricted-inverse-graph";
+import {
+  parseClosedDomainRay,
+  parseDomainRay,
+  parseRestrictedInverseExpression,
+} from "./restricted-inverse-graph";
 
 export { parseExpandedUnivariatePolynomial as expandedPolynomialCoefficients } from "./expanded-polynomial-answer";
 
@@ -34,7 +39,7 @@ type Lesson11Graph = {
     shade?: "above" | "below";
     samplingBounds?: [number, number];
   }[];
-  points?: (Point & { label?: boolean; type?: "test" })[];
+  points?: (Point & { label?: boolean; type?: "test" | "openEndpoint" | "closedEndpoint" })[];
   instruction?: string;
   fitDegree?: 1 | 3 | 4;
   freePlot?: boolean;
@@ -46,8 +51,15 @@ type Lesson11Graph = {
     fieldId: string;
     domainFieldId: string;
     kind: "polynomial" | "squareRoot";
+    showEndpoint?: boolean;
   }[];
   radicalFunctions?: { fieldId: string; domainFieldId?: string; variable?: RadicalVariable }[];
+  exponentialFunctions?: {
+    fieldId: string;
+    variable?: string;
+    domainFieldId?: string;
+    label?: string;
+  }[];
   functionTables?: {
     orientation?: "horizontal";
     rows: { input: number; fieldId: string }[];
@@ -137,6 +149,7 @@ export function publicLesson11Practice(practice: Lesson11Practice): Lesson11Publ
     ...(graph.functionFields ? { functionFields: graph.functionFields } : {}),
     ...(graph.restrictedFunctions ? { restrictedFunctions: graph.restrictedFunctions } : {}),
     ...(graph.radicalFunctions ? { radicalFunctions: graph.radicalFunctions } : {}),
+    ...(graph.exponentialFunctions ? { exponentialFunctions: graph.exponentialFunctions } : {}),
     ...(graph.functionTables ? { functionTables: graph.functionTables } : {}),
     ...(graph.polygonSizes ? { polygonSizes: graph.polygonSizes } : {}),
     ...(graph.plotInequality ? { plotInequality: true } : {}),
@@ -466,8 +479,48 @@ export function gradeLesson11Practice(
   const radicalFunctions = new Map(
     practice.graph?.radicalFunctions?.map(({ fieldId, variable }) => [fieldId, variable ?? "x"]),
   );
+  const exponentialFunctions = new Map(
+    practice.graph?.exponentialFunctions?.map(({ fieldId, variable }) => [
+      fieldId,
+      variable ?? "x",
+    ]),
+  );
+  const rayFields = new Map<string, string>();
+  for (const { domainFieldId, showEndpoint } of restrictedFunctions) {
+    if (showEndpoint) rayFields.set(domainFieldId, "x");
+  }
+  for (const { domainFieldId, variable } of practice.graph?.exponentialFunctions ?? []) {
+    if (domainFieldId) rayFields.set(domainFieldId, variable ?? "x");
+  }
   const parts = practice.fields.map(({ id, answer }) => {
     const raw = answers[id];
+    const rayVariable = rayFields.get(id);
+    if (rayVariable && (typeof answer === "string" || Array.isArray(answer))) {
+      const actual = parseDomainRay(raw, rayVariable);
+      return grade(
+        id,
+        Boolean(
+          actual &&
+          [answer].flat().some((value) => {
+            const expected = parseDomainRay(value, rayVariable);
+            return (
+              expected?.closed === actual.closed &&
+              expected.bounds[0] === actual.bounds[0] &&
+              expected.bounds[1] === actual.bounds[1]
+            );
+          }),
+        ),
+      );
+    }
+    const exponentialVariable = exponentialFunctions.get(id);
+    if (exponentialVariable && (typeof answer === "string" || Array.isArray(answer))) {
+      return grade(
+        id,
+        [answer]
+          .flat()
+          .some((value) => matchesExponentialFunction(raw, value, exponentialVariable)),
+      );
+    }
     const radicalVariable = radicalFunctions.get(id);
     if (radicalVariable && (typeof answer === "string" || Array.isArray(answer))) {
       return grade(

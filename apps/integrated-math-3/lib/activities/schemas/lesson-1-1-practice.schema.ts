@@ -41,7 +41,7 @@ export const lesson11PracticePropsSchema = z
             pointSchema
               .extend({
                 label: z.boolean().optional(),
-                type: z.literal("test").optional(),
+                type: z.enum(["test", "openEndpoint", "closedEndpoint"]).optional(),
               })
               .strict(),
           )
@@ -60,6 +60,7 @@ export const lesson11PracticePropsSchema = z
                 fieldId: z.string(),
                 domainFieldId: z.string(),
                 kind: z.enum(["polynomial", "squareRoot"]),
+                showEndpoint: z.boolean().optional(),
               })
               .strict(),
           )
@@ -71,6 +72,21 @@ export const lesson11PracticePropsSchema = z
                 fieldId: z.string(),
                 domainFieldId: z.string().optional(),
                 variable: z.enum(["x", "d", "t", "b", "n", "v"]).optional(),
+              })
+              .strict(),
+          )
+          .optional(),
+        exponentialFunctions: z
+          .array(
+            z
+              .object({
+                fieldId: z.string(),
+                variable: z
+                  .string()
+                  .regex(/^[a-z]$/)
+                  .optional(),
+                domainFieldId: z.string().optional(),
+                label: z.string().optional(),
               })
               .strict(),
           )

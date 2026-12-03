@@ -255,7 +255,9 @@ const lesson11PracticePropsValidator = v.object({
             x: v.number(),
             y: v.number(),
             label: v.optional(v.boolean()),
-            type: v.optional(v.literal("test")),
+            type: v.optional(
+              v.union(v.literal("test"), v.literal("openEndpoint"), v.literal("closedEndpoint")),
+            ),
           }),
         ),
       ),
@@ -272,6 +274,7 @@ const lesson11PracticePropsValidator = v.object({
             fieldId: v.string(),
             domainFieldId: v.string(),
             kind: v.union(v.literal("polynomial"), v.literal("squareRoot")),
+            showEndpoint: v.optional(v.boolean()),
           }),
         ),
       ),
@@ -290,6 +293,16 @@ const lesson11PracticePropsValidator = v.object({
                 v.literal("v"),
               ),
             ),
+          }),
+        ),
+      ),
+      exponentialFunctions: v.optional(
+        v.array(
+          v.object({
+            fieldId: v.string(),
+            variable: v.optional(v.string()),
+            domainFieldId: v.optional(v.string()),
+            label: v.optional(v.string()),
           }),
         ),
       ),

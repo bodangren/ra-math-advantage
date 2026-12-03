@@ -6,6 +6,7 @@ import {
   type FunctionPlot,
   type Point,
 } from "@math-platform/activity-components/graphing";
+import { evaluateFunction } from "@math-platform/graphing-core/canvas-utils";
 import { LessonMarkdownRenderer } from "@math-platform/lesson-renderer";
 import {
   buildPracticeSubmissionEnvelope,
@@ -38,9 +39,12 @@ import {
 } from "@/lib/activities/polynomial-regression";
 import {
   parseClosedDomainRay,
+  parseDomainRay,
   parseRestrictedInverseExpression,
+  type DomainRay,
 } from "@/lib/activities/restricted-inverse-graph";
 import { parseRadicalFunction } from "@/lib/activities/radical-function";
+import { parseExponentialFunction } from "@/lib/activities/exponential-function";
 
 type Props = Lesson11PublicProps & {
   activityId: string;
@@ -53,6 +57,7 @@ type Props = Lesson11PublicProps & {
 const pointLabel = (point: Point) => `(${point.x}, ${point.y})`;
 const inputClass = "w-full rounded-md border border-input bg-background px-3 py-2 text-foreground";
 const curveColors = ["#a44216", "#1d4ed8", "#12665a"];
+const exponentialColors = ["#12665a", "#a44216"];
 const inequalityChoices: Record<string, readonly string[]> = {
   "boundary-style": ["Solid", "Dashed"],
   "test-satisfies": ["True", "False"],
@@ -104,6 +109,12 @@ function polynomialPlotExpression(coefficients: number[]): string {
       : [`(${coefficient})${power === 0 ? "" : `*x${power === 1 ? "" : `^${power}`}`}`],
   );
   return terms.length ? terms.join("+") : "0";
+}
+
+function domainEndpoint(ray: DomainRay, expression: string): Point | null {
+  const y = evaluateFunction(expression, ray.endpoint);
+  if (!Number.isFinite(y)) return null;
+  return { x: ray.endpoint, y, type: ray.closed ? "closedEndpoint" : "openEndpoint" };
 }
 
 export function Lesson11PracticeActivity({
@@ -245,6 +256,7 @@ export function Lesson11PracticeActivity({
   const findIntersections = graph?.findIntersections === true;
   const restrictedFunctions = graph?.restrictedFunctions ?? [];
   const radicalFunctions = graph?.radicalFunctions ?? [];
+  const exponentialFunctions = graph?.exponentialFunctions ?? [];
   const numberLineOnly = interval && !graph?.functions?.length;
   const plotInequality = graph?.plotInequality === true;
   const boundary = answers["boundary-style"];
@@ -264,6 +276,7 @@ export function Lesson11PracticeActivity({
     findIntersections ||
     restrictedFunctions.length ||
     radicalFunctions.length ||
+    exponentialFunctions.length ||
     (graph?.functionFields?.length && !graph.fitDegree)
       ? []
       : throughPoints(plotInputs, graph?.fitDegree);
@@ -310,9 +323,10 @@ export function Lesson11PracticeActivity({
       }));
     },
   );
-  const restrictedCurves: FunctionPlot[] = restrictedFunctions.flatMap(
-    ({ fieldId, domainFieldId, kind }, index) => {
-      const bounds = parseClosedDomainRay(answers[domainFieldId]);
+  const restrictedPlots = restrictedFunctions.flatMap(
+    ({ fieldId, domainFieldId, kind, showEndpoint }, index) => {
+      const ray = showEndpoint ? parseDomainRay(answers[domainFieldId]) : undefined;
+      const bounds = ray?.bounds ?? parseClosedDomainRay(answers[domainFieldId]);
       if (!graph || !bounds) return [];
       const lower = Math.max(bounds[0], graph.domain[0]);
       const upper = Math.min(bounds[1], graph.domain[1]);
@@ -324,15 +338,36 @@ export function Lesson11PracticeActivity({
           ? parseRestrictedInverseExpression(answers[fieldId])?.expression
           : coefficients && polynomialPlotExpression(coefficients);
       if (!expression) return [];
-      return [
-        {
-          expression,
-          samplingBounds: [lower, upper],
-          color: curveColors[index % curveColors.length],
-        },
-      ];
+      const curve: FunctionPlot = {
+        expression,
+        samplingBounds: [lower, upper],
+        color: showEndpoint ? "#a44216" : curveColors[index % curveColors.length],
+        ...(showEndpoint ? { dashed: true } : {}),
+      };
+      return [{ curve, endpoint: ray && domainEndpoint(ray, expression) }];
     },
   );
+  const exponentialPlots = exponentialFunctions.flatMap(
+    ({ fieldId, variable, domainFieldId }, index) => {
+      const rule = parseExponentialFunction(answers[fieldId], variable);
+      if (!graph || !rule) return [];
+      const ray = domainFieldId ? parseDomainRay(answers[domainFieldId], variable) : undefined;
+      if (domainFieldId && !ray) return [];
+      const lower = Math.max(graph.domain[0], ray?.bounds[0] ?? graph.domain[0]);
+      const upper = Math.min(graph.domain[1], ray?.bounds[1] ?? graph.domain[1]);
+      if (lower > upper) return [];
+      const curve: FunctionPlot = {
+        expression: rule.expression,
+        ...(ray ? { samplingBounds: [lower, upper] } : {}),
+        color: exponentialColors[index % exponentialColors.length],
+        ...(index > 0 ? { dashed: true } : {}),
+      };
+      return [{ curve, endpoint: ray && domainEndpoint(ray, rule.expression) }];
+    },
+  );
+  const branchEndpoints = [...exponentialPlots, ...restrictedPlots]
+    .flatMap(({ endpoint }) => (endpoint ? [endpoint] : []))
+    .sort((a, b) => Number(a.type === "closedEndpoint") - Number(b.type === "closedEndpoint"));
   const enteredRadicals = radicalFunctions.map(({ fieldId, variable }) =>
     parseRadicalFunction(answers[fieldId], variable),
   );
@@ -561,6 +596,26 @@ export function Lesson11PracticeActivity({
           <li>Dashed line · Second function</li>
         </ul>
       )}
+      {(exponentialFunctions.length > 1 ||
+        exponentialFunctions.some(({ label, domainFieldId }) => label || domainFieldId)) && (
+        <ul aria-label="Learner curve key" className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+          {exponentialFunctions.map(({ fieldId, label }, index) => (
+            <li key={fieldId}>
+              <span
+                aria-hidden="true"
+                className="mr-2 inline-block w-5 align-middle"
+                style={{
+                  borderBottom: `2px ${index === 0 ? "solid" : "dashed"} ${exponentialColors[index % exponentialColors.length]}`,
+                }}
+              />
+              {label ?? (exponentialFunctions.length > 1 ? `Curve ${index + 1}` : "Your curve")}
+            </li>
+          ))}
+          {restrictedFunctions.some(({ showEndpoint }) => showEndpoint) && (
+            <li>Dashed line · Linear branch</li>
+          )}
+        </ul>
+      )}
       {plot && !saved && !numberLineOnly && (
         <p className="text-sm">
           {interval
@@ -594,8 +649,9 @@ export function Lesson11PracticeActivity({
               color: curve.color ?? curveColors[index % curveColors.length],
             })),
             ...typedFunctions,
-            ...restrictedCurves,
+            ...restrictedPlots.map(({ curve }) => curve),
             ...radicalCurves,
+            ...exponentialPlots.map(({ curve }) => curve),
             ...tableFunctions,
             ...(selectedFit ? [{ expression: selectedFit.expression, color: "#12665a" }] : []),
             ...(Number.isFinite(target) ? [{ expression: String(target), color: "#1d4ed8" }] : []),
@@ -628,6 +684,7 @@ export function Lesson11PracticeActivity({
               ...point,
               label: polygonMode ? `polygon-vertex-${index}` : pointLabel(point),
             })),
+            ...branchEndpoints,
             ...(testPoint ? [testPoint] : []),
             ...(typeof zeroResult === "number" ? [{ x: zeroResult, y: 0 }] : []),
           ]}
@@ -645,6 +702,7 @@ export function Lesson11PracticeActivity({
             graph.horizontalTargetField ||
             graph.functionFields ||
             restrictedFunctions.length ||
+            exponentialFunctions.length ||
             graph.functionTables ||
             (graph.functions?.length ?? 0) > 1 ||
             graph.functions?.some(({ shade }) => shade),
@@ -887,6 +945,9 @@ export function Lesson11PracticeActivity({
   const firstTableField = visibleFields.findIndex(({ id: fieldId }) => tableIds.has(fieldId));
   const constructionIds = new Set([
     ...(graph?.functionFields ?? []),
+    ...exponentialFunctions.flatMap(({ fieldId, domainFieldId }) =>
+      domainFieldId ? [fieldId, domainFieldId] : [fieldId],
+    ),
     ...radicalFunctions.flatMap(({ fieldId, domainFieldId }) =>
       domainFieldId ? [fieldId, domainFieldId] : [fieldId],
     ),
@@ -896,7 +957,7 @@ export function Lesson11PracticeActivity({
     ({ id: fieldId }) => !constructionIds.has(fieldId),
   );
   const primaryInputs =
-    restrictedFunctions.length || polygonMode
+    (restrictedFunctions.length && !table) || polygonMode
       ? fieldInputs
       : quadraticTable
         ? fieldInputs.slice(0, 2)
@@ -912,7 +973,7 @@ export function Lesson11PracticeActivity({
                 ? []
                 : fieldInputs;
   const finalInputs =
-    restrictedFunctions.length || polygonMode
+    (restrictedFunctions.length && !table) || polygonMode
       ? []
       : zeroTool
         ? fieldInputs.filter(

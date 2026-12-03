@@ -21,6 +21,7 @@ import { lesson43Examples } from "../../curriculum/lesson-4-3-revised";
 import { lesson44Examples } from "../../curriculum/lesson-4-4-revised";
 import { lesson45Examples } from "../../curriculum/lesson-4-5-revised";
 import { lesson46Examples } from "../../curriculum/lesson-4-6-revised";
+import { lesson51Examples } from "../../curriculum/lesson-5-1-revised";
 import type { Lesson11Example } from "../../lib/activities/lesson-1-1-practice";
 import {
   LESSON11_COMPONENT,
@@ -428,6 +429,20 @@ export async function seedLesson46PracticeV2(
     description:
       "Students solve radical equations algebraically and by graphing, and check solutions.",
     examples: lesson46Examples,
+  });
+}
+
+export async function seedLesson51PracticeV2(
+  ctx: MutationCtx,
+  lessonId: Id<"lessons">,
+  now = Date.now(),
+): Promise<Id<"lesson_versions">> {
+  return seedLessonPracticeV2(ctx, lessonId, now, {
+    moduleNumber: 5,
+    lessonNumber: 1,
+    title: "Graphing Exponential Functions",
+    description: "Students graph, transform, and compare exponential growth and decay functions.",
+    examples: lesson51Examples,
   });
 }
 

@@ -484,6 +484,9 @@ export function GraphingCanvas({
 
       const isVertex = point.type === "vertex";
       const isTest = point.type === "test";
+      const openEndpoint = point.type === "openEndpoint";
+      const closedEndpoint = point.type === "closedEndpoint";
+      const fixedPoint = isTest || openEndpoint || closedEndpoint;
       const coordinates = exactPointLabels
         ? `${Number(point.x.toPrecision(12))}, ${Number(point.y.toPrecision(12))}`
         : `${point.x.toFixed(1)}, ${point.y.toFixed(1)}`;
@@ -492,19 +495,21 @@ export function GraphingCanvas({
       return (
         <g
           key={`point-${index}`}
-          onClick={isTest ? undefined : (e) => handlePointClick(point, e)}
-          onKeyDown={isTest ? undefined : (e) => handlePointKeyDown(point, e)}
-          tabIndex={isTest || readonly ? undefined : 0}
+          onClick={fixedPoint ? undefined : (e) => handlePointClick(point, e)}
+          onKeyDown={fixedPoint ? undefined : (e) => handlePointKeyDown(point, e)}
+          tabIndex={fixedPoint || readonly ? undefined : 0}
           aria-label={
             isTest
               ? `Test point at ${coordinates}`
-              : readonly
-                ? `Point at ${coordinates}`
-                : `Point at ${coordinates}. Press Delete to remove.`
+              : openEndpoint || closedEndpoint
+                ? `${openEndpoint ? "Open" : "Closed"} endpoint at ${coordinates}`
+                : readonly
+                  ? `Point at ${coordinates}`
+                  : `Point at ${coordinates}. Press Delete to remove.`
           }
           style={{
-            cursor: readonly || isTest ? "default" : "pointer",
-            pointerEvents: isTest ? "none" : undefined,
+            cursor: readonly || fixedPoint ? "default" : "pointer",
+            pointerEvents: fixedPoint ? "none" : undefined,
           }}
         >
           {isTest ? (
@@ -518,9 +523,9 @@ export function GraphingCanvas({
             <circle
               cx={canvasX}
               cy={canvasY}
-              r={isVertex ? 8 : 6}
-              fill={isVertex ? "#f59e0b" : "#3b82f6"}
-              stroke="#ffffff"
+              r={isVertex || openEndpoint ? 8 : closedEndpoint ? 5 : 6}
+              fill={openEndpoint ? "#ffffff" : isVertex ? "#f59e0b" : "#3b82f6"}
+              stroke={openEndpoint ? "#3b82f6" : "#ffffff"}
               strokeWidth={2}
               className={`point-marker ${point.type || ""}`}
             />

@@ -1,5 +1,3 @@
-import type { RadicalVariable } from "./radical-function";
-
 /** A graph interval with closed finite endpoints and optional infinite endpoints. */
 export type ClosedGraphBounds = readonly [lower: number, upper: number];
 
@@ -81,41 +79,46 @@ export function parseRestrictedInverseExpression(
   return { expression: `${translated}${radicalSign}sqrt(${radicand})` };
 }
 
-/**
- * Parse a closed domain ray in inequality or interval notation.
- * Infinite endpoints map to JavaScript infinities for the graph bounds.
- */
-export function parseClosedDomainRay(
-  input: unknown,
-  variable: RadicalVariable = "x",
-): ClosedGraphBounds | undefined {
-  if (typeof input !== "string" || input.length > 80 || input.trim() === "") return undefined;
-  const value = input
+export type DomainRay = {
+  bounds: ClosedGraphBounds;
+  endpoint: number;
+  closed: boolean;
+};
+
+/** Parse an interval or inequality that describes a domain ray. */
+export function parseDomainRay(input: unknown, variable = "x"): DomainRay | undefined {
+  if (typeof input !== "string" || input.length > 80 || !/^[a-z]$/.test(variable)) return;
+  const normalized = input
     .replace(/[−–]/g, "-")
     .replace(/≥/g, ">=")
     .replace(/≤/g, "<=")
     .replace(/∞/g, "infinity")
     .replace(/\s+/g, "")
-    .toLowerCase();
-  const atLeast = value.match(new RegExp(`^${variable}>=(${finiteNumber})$`));
-  if (atLeast) {
-    const lower = Number(atLeast[1]);
-    return Number.isFinite(lower) ? [lower, Infinity] : undefined;
-  }
-  const atMost = value.match(new RegExp(`^${variable}<=(${finiteNumber})$`));
-  if (atMost) {
-    const upper = Number(atMost[1]);
-    return Number.isFinite(upper) ? [-Infinity, upper] : undefined;
-  }
-  const rightRay = value.match(new RegExp(`^\\[(${finiteNumber}),\\+?infinity\\)$`));
-  if (rightRay) {
-    const lower = Number(rightRay[1]);
-    return Number.isFinite(lower) ? [lower, Infinity] : undefined;
-  }
-  const leftRay = value.match(new RegExp(`^\\(-infinity,(${finiteNumber})\\]$`));
-  if (leftRay) {
-    const upper = Number(leftRay[1]);
-    return Number.isFinite(upper) ? [-Infinity, upper] : undefined;
-  }
-  return undefined;
+    .toLowerCase()
+    .replace(/\binf\b/g, "infinity");
+  const range = (edge: string, right: boolean, closed: boolean): DomainRay | undefined => {
+    const endpoint = Number(edge);
+    if (!Number.isFinite(endpoint)) return;
+    return {
+      endpoint,
+      closed,
+      bounds: right ? [endpoint, Infinity] : [-Infinity, endpoint],
+    };
+  };
+  const variableMatch = normalized.match(new RegExp(`^${variable}(>=|<=|>|<)(${finiteNumber})$`));
+  if (variableMatch)
+    return range(variableMatch[2], variableMatch[1].startsWith(">"), variableMatch[1].length === 2);
+  const lower = normalized.match(new RegExp(`^(\\[|\\()(${finiteNumber}),\\+?infinity\\)$`));
+  if (lower) return range(lower[2], true, lower[1] === "[");
+  const upper = normalized.match(new RegExp(`^\\(-infinity,(${finiteNumber})(\\]|\\))$`));
+  if (upper) return range(upper[1], false, upper[2] === "]");
+}
+
+/** Parse a domain ray with a closed finite endpoint. */
+export function parseClosedDomainRay(
+  input: unknown,
+  variable = "x",
+): ClosedGraphBounds | undefined {
+  const ray = parseDomainRay(input, variable);
+  return ray?.closed ? ray.bounds : undefined;
 }

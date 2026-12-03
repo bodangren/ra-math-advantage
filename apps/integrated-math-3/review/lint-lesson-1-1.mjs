@@ -30,8 +30,9 @@ const exampleCounts = {
   "4-4": 7,
   "4-5": 7,
   "4-6": 7,
+  "5-1": 8,
 };
-assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=4-6.");
+assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=5-1.");
 const lessonNumber = Number(lesson.split("-")[1]);
 const lesson18Examples =
   lesson === "1-8" ? (await import("../curriculum/lesson-1-8-revised.ts")).lesson18Examples : [];
@@ -332,6 +333,12 @@ async function checkPolynomialPractice(content, mode, number) {
   const form = content.getByRole("group", { name: "Your responses" });
   const submit = content.getByRole("button", { name: "Submit responses" });
   assert.ok(await submit.isDisabled());
+  if (lesson === "5-1") {
+    const ids = await form
+      .locator("input[id]")
+      .evaluateAll((inputs) => inputs.map((input) => input.id));
+    assert.equal(new Set(ids).size, ids.length, "An answer input appears more than once.");
+  }
   if (practice.graph?.findIntersections) {
     const graph = content.getByRole("img", { name: "Coordinate plane for graphing" });
     assert.equal(
@@ -428,7 +435,8 @@ async function checkPolynomialPractice(content, mode, number) {
       (practice.graph.functions?.length ?? 0) +
       (practice.graph.functionFields?.length ?? 0) +
       (practice.graph.restrictedFunctions?.length ?? 0) +
-      (practice.graph.radicalFunctions?.length ?? 0);
+      (practice.graph.radicalFunctions?.length ?? 0) +
+      (practice.graph.exponentialFunctions?.length ?? 0);
     assert.equal(await curves.count(), referenceCurves);
     if (practice.graph.freePlot) {
       assert.equal(await content.getByText(/of \d+ points plotted/).count(), 0);
@@ -476,7 +484,8 @@ async function checkPolynomialPractice(content, mode, number) {
     const enteredFunctions =
       practice.graph.functionFields?.length ||
       practice.graph.restrictedFunctions?.length ||
-      practice.graph.radicalFunctions?.length;
+      practice.graph.radicalFunctions?.length ||
+      practice.graph.exponentialFunctions?.length;
     const fits =
       Boolean(practice.regression) ||
       (!practice.graph.freePlot &&
@@ -491,6 +500,11 @@ async function checkPolynomialPractice(content, mode, number) {
     );
     for (const curve of await curves.all()) {
       assert.match(await curve.getAttribute("d"), /M .+L /);
+    }
+    if (lesson === "5-1" && number === 8) {
+      const endpoint = mode === "guided" ? "0, 1" : "-1, 1";
+      await graph.locator('[aria-label="Open endpoint at ' + endpoint + '"]').waitFor();
+      await graph.locator('[aria-label="Closed endpoint at ' + endpoint + '"]').waitFor();
     }
     if (lesson === "4-4" && practice.graph.plotInequality) {
       assert.equal(
@@ -681,6 +695,7 @@ try {
                 "4-4",
                 "4-5",
                 "4-6",
+                "5-1",
               ].includes(lesson)
             ) {
               const overflows = await content
@@ -716,6 +731,15 @@ try {
               assert.equal(await curves.count(), [0, 0, 1, 1, 1, 3, 2, 1][number]);
               if ([2, 3, 5, 6].includes(number)) await content.getByRole("table").first().waitFor();
               if (number === 4) await graph.locator(".function-shade").waitFor();
+            }
+            if (lesson === "5-1" && number !== 5) {
+              const graph = content.getByRole("img", { name: "Completed coordinate plane graph" });
+              const curves = graph.locator(".function-curve");
+              await curves.first().waitFor();
+              for (const curve of await curves.all())
+                assert.match(await curve.getAttribute("d"), /M .+L /);
+              if ([1, 2, 4, 6, 7, 8].includes(number))
+                await content.getByRole("table").first().waitFor();
             }
             if (lesson === "4-6" && number >= 5) {
               const graph = content.getByRole("img", { name: "Completed coordinate plane graph" });

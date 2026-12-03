@@ -4,7 +4,14 @@ export interface Point {
   x: number;
   y: number;
   label?: string;
-  type?: "vertex" | "intercept" | "intersection" | "custom" | "test";
+  type?:
+    | "vertex"
+    | "intercept"
+    | "intersection"
+    | "custom"
+    | "test"
+    | "openEndpoint"
+    | "closedEndpoint";
 }
 
 export interface FunctionPlot {

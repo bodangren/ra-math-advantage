@@ -1,0 +1,265 @@
+[
+  {
+    "lesson": 1,
+    "examples": [
+      {
+        "number": 1,
+        "printedPages": "217",
+        "objective": "Graph Basic Exponential Functions",
+        "graphExampleId": "math.us-hs.example.im3.5.1.001",
+        "moduleObjective": "IM3-M05-O01",
+        "commonCore": "CCSS HSF-IF.C.7e (component)",
+        "worksheetExercises": "3 and 4",
+        "skillId": "math.us-hs.skill.graph-exponential-growth-functions",
+        "graphNote": "Exact signed-in mastery credit is pending. Earlier graph reading, exponent, and transformation skills support this example."
+      },
+      {
+        "number": 2,
+        "printedPages": "218",
+        "objective": "Graph Transformed Exponential Functions",
+        "graphExampleId": "math.us-hs.example.im3.5.1.002",
+        "moduleObjective": "IM3-M05-O01",
+        "commonCore": "CCSS HSF-IF.C.7e (component), HSF-BF.B.3 (direct)",
+        "worksheetExercises": "9, 6, and 7",
+        "skillId": "math.us-hs.skill.graph-exponential-growth-functions",
+        "graphNote": "Exact signed-in mastery credit is pending. Earlier graph reading, exponent, and transformation skills support this example."
+      },
+      {
+        "number": 3,
+        "printedPages": "218",
+        "objective": "Write Functions from Graphs",
+        "graphExampleId": "math.us-hs.example.im3.5.1.003",
+        "moduleObjective": "IM3-M05-O01",
+        "commonCore": "CCSS HSF-BF.B.3 (direct)",
+        "worksheetExercises": "11 and 12",
+        "skillId": "math.us-hs.skill.write-equations-for-transformed-exponential-functions-given",
+        "graphNote": "Exact signed-in mastery credit is pending. Earlier graph reading, exponent, and transformation skills support this example."
+      },
+      {
+        "number": 4,
+        "printedPages": "218–219",
+        "objective": "Real-World Exponential Models",
+        "graphExampleId": "math.us-hs.example.im3.5.1.004",
+        "moduleObjective": "IM3-M05-O01",
+        "commonCore": "CCSS HSF-LE.A.2 (direct), HSF-IF.A.2 (direct), HSF-IF.C.7e (component)",
+        "worksheetExercises": "14 and 15",
+        "skillId": "math.us-hs.skill.write-an-exponential-growth-or-decay-model-from-context",
+        "graphNote": "Exact signed-in mastery credit is pending. Earlier graph reading, exponent, and transformation skills support this example. The model evaluation skill also supports the unit conversion and interpretation."
+      },
+      {
+        "number": 5,
+        "printedPages": "219",
+        "objective": "Exponential Growth vs. Decay",
+        "graphExampleId": "math.us-hs.example.im3.5.1.005",
+        "moduleObjective": "IM3-M05-O01 and IM3-M05-O02",
+        "commonCore": "CCSS HSF-LE.A.1c (component)",
+        "worksheetExercises": "17–22",
+        "skillId": "math.us-hs.skill.classify-growth-or-decay-in-an-exponential-model",
+        "graphNote": "Exact signed-in mastery credit is pending. Earlier graph reading, exponent, and transformation skills support this example."
+      },
+      {
+        "number": 6,
+        "printedPages": "219",
+        "objective": "Decay Functions",
+        "graphExampleId": "math.us-hs.example.im3.5.1.006",
+        "moduleObjective": "IM3-M05-O02",
+        "commonCore": "CCSS HSF-IF.C.7e (component)",
+        "worksheetExercises": "24 and 26",
+        "skillId": "math.us-hs.skill.graph-exponential-decay-functions",
+        "graphNote": "Exact signed-in mastery credit is pending. Earlier graph reading, exponent, and transformation skills support this example."
+      },
+      {
+        "number": 7,
+        "printedPages": "220",
+        "objective": "Complex Transformations with Decay",
+        "graphExampleId": "math.us-hs.example.im3.5.1.007",
+        "moduleObjective": "IM3-M05-O02",
+        "commonCore": "CCSS HSF-IF.C.7e (component), HSF-BF.B.3 (direct)",
+        "worksheetExercises": "27 and 31",
+        "skillId": "math.us-hs.skill.graph-exponential-decay-functions",
+        "graphNote": "Exact signed-in mastery credit is pending. Earlier graph reading, exponent, and transformation skills support this example."
+      },
+      {
+        "number": 8,
+        "printedPages": "220",
+        "objective": "Piecewise Functions with Exponential Parts",
+        "graphExampleId": "math.us-hs.example.im3.5.1.008",
+        "moduleObjective": "IM3-M05-O02",
+        "commonCore": "CCSS HSF-IF.C.9 (direct), HSF-IF.C.7b (component), HSF-IF.C.7e (component)",
+        "worksheetExercises": "33 and 34",
+        "skillId": "math.us-hs.skill.graph-piecewise-defined-functions",
+        "graphNote": "Exact signed-in mastery credit is pending. Earlier graph reading, exponent, and transformation skills support this example. Word exercise 34 places the minus sign inside the exponential base. Use the printed correction on p. 222."
+      }
+    ]
+  },
+  {
+    "lesson": 2,
+    "examples": [
+      {
+        "number": 1,
+        "printedPages": "225",
+        "objective": "Solve Exponential Equations",
+        "graphExampleId": "math.us-hs.example.im3.5.2.009",
+        "moduleObjective": "IM3-M05-O03",
+        "commonCore": "CCSS A-SSE.A.2 (direct), A-REI.A.1 (component)"
+      },
+      {
+        "number": 2,
+        "printedPages": "226–227",
+        "objective": "Solve an Exponential Equation by Graphing",
+        "graphExampleId": "math.us-hs.example.im3.5.2.010",
+        "moduleObjective": "IM3-M05-O03",
+        "commonCore": "CCSS HSA-REI.D.11 (direct), HSF-LE.A.2 (component)"
+      },
+      {
+        "number": 3,
+        "printedPages": "228",
+        "objective": "Compound Interest with Multiple Compounding Periods",
+        "graphExampleId": "math.us-hs.example.im3.5.2.011",
+        "moduleObjective": "IM3-M05-O03",
+        "commonCore": "CCSS HSF-IF.A.2 (direct), HSF-LE.B.5 (component)"
+      },
+      {
+        "number": 4,
+        "printedPages": "228",
+        "objective": "Solve Exponential Inequalities",
+        "graphExampleId": "math.us-hs.example.im3.5.2.012",
+        "moduleObjective": "IM3-M05-O04",
+        "commonCore": "CCSS HSA-CED.A.1 (component), A-REI.A.1 (component)"
+      }
+    ]
+  },
+  {
+    "lesson": 3,
+    "examples": [
+      {
+        "number": 1,
+        "printedPages": "233",
+        "objective": "Simplify Expressions with e",
+        "graphExampleId": "math.us-hs.example.im3.5.3.013",
+        "moduleObjective": "IM3-M05-O05",
+        "commonCore": "CCSS N-RN.A.2 (direct)"
+      },
+      {
+        "number": 2,
+        "printedPages": "234",
+        "objective": "Graph Natural Exponential Functions",
+        "graphExampleId": "math.us-hs.example.im3.5.3.014",
+        "moduleObjective": "IM3-M05-O05",
+        "commonCore": "CCSS HSF-IF.C.7e (component), HSF-BF.B.3 (direct)"
+      },
+      {
+        "number": 3,
+        "printedPages": "235",
+        "objective": "Continuous Compounding Applications",
+        "graphExampleId": "math.us-hs.example.im3.5.3.015",
+        "moduleObjective": "IM3-M05-O05",
+        "commonCore": "CCSS HSF-IF.A.2 (direct), HSF-LE.B.5 (component)"
+      },
+      {
+        "number": 4,
+        "printedPages": "236",
+        "objective": "Solve Equations with e Using a Graphing Calculator",
+        "graphExampleId": "math.us-hs.example.im3.5.3.016",
+        "moduleObjective": "IM3-M05-O05",
+        "commonCore": "CCSS HSA-REI.D.11 (direct)"
+      }
+    ]
+  },
+  {
+    "lesson": 4,
+    "examples": [
+      {
+        "number": 1,
+        "printedPages": "240",
+        "objective": "Identify Geometric Sequences",
+        "graphExampleId": "math.us-hs.example.im3.5.4.017",
+        "moduleObjective": "IM3-M05-O06",
+        "commonCore": "CCSS F-IF.A.3 (component), F-BF.A.2 (component)"
+      },
+      {
+        "number": 2,
+        "printedPages": "240",
+        "objective": "Graph Geometric Sequences",
+        "graphExampleId": "math.us-hs.example.im3.5.4.018",
+        "moduleObjective": "IM3-M05-O06",
+        "commonCore": "CCSS F-IF.A.3 (component)"
+      },
+      {
+        "number": 3,
+        "printedPages": "240–241",
+        "objective": "Find the nth Term of a Geometric Sequence",
+        "graphExampleId": "math.us-hs.example.im3.5.4.019",
+        "moduleObjective": "IM3-M05-O06",
+        "commonCore": "CCSS F-BF.A.2 (component)"
+      },
+      {
+        "number": 4,
+        "printedPages": "241",
+        "objective": "Write a Formula for the nth Term",
+        "graphExampleId": "math.us-hs.example.im3.5.4.020",
+        "moduleObjective": "IM3-M05-O06",
+        "commonCore": "CCSS F-BF.A.2 (component), HSF-LE.A.2 (component)"
+      },
+      {
+        "number": 5,
+        "printedPages": "242",
+        "objective": "Convert Between Recursive and Explicit Forms",
+        "graphExampleId": "math.us-hs.example.im3.5.4.021",
+        "moduleObjective": "IM3-M05-O06",
+        "commonCore": "CCSS F-BF.A.2 (component), F-IF.A.3 (component)"
+      },
+      {
+        "number": 6,
+        "printedPages": "242",
+        "objective": "Find Geometric Means",
+        "graphExampleId": "math.us-hs.example.im3.5.4.022",
+        "moduleObjective": "IM3-M05-O06",
+        "commonCore": "CCSS F-BF.A.2 (component)"
+      },
+      {
+        "number": 7,
+        "printedPages": "243",
+        "objective": "Real-World Series Applications",
+        "graphExampleId": "math.us-hs.example.im3.5.4.023",
+        "moduleObjective": "IM3-M05-O08",
+        "commonCore": "CCSS HSA-SSE.B.4 (component)"
+      },
+      {
+        "number": 8,
+        "printedPages": "244",
+        "objective": "Find the First Term of a Geometric Series",
+        "graphExampleId": "math.us-hs.example.im3.5.4.024",
+        "moduleObjective": "IM3-M05-O08",
+        "commonCore": "CCSS HSA-SSE.B.4 (component)"
+      },
+      {
+        "number": 9,
+        "printedPages": "244",
+        "objective": "Find a Geometric Sum in Sigma Notation",
+        "graphExampleId": "math.us-hs.example.im3.5.4.025",
+        "moduleObjective": "IM3-M05-O08",
+        "commonCore": "CCSS HSA-SSE.B.4 (component)"
+      }
+    ]
+  },
+  {
+    "lesson": 5,
+    "examples": [
+      {
+        "number": 1,
+        "printedPages": "249–250",
+        "objective": "Create and Analyze Scatter Plots",
+        "graphExampleId": "math.us-hs.example.im3.5.5.026",
+        "commonCore": "CCSS HSS-ID.B.6 (direct), HSF-LE.A.1 (component)"
+      },
+      {
+        "number": 2,
+        "printedPages": "250",
+        "objective": "Regression Analysis for Real-World Data",
+        "graphExampleId": "math.us-hs.example.im3.5.5.027",
+        "commonCore": "CCSS HSS-ID.B.6a (direct)"
+      }
+    ]
+  }
+]
