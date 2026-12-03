@@ -15,6 +15,7 @@ import { lesson32Examples, quadraticFormLearn } from "../../curriculum/lesson-3-
 import { lesson33Examples } from "../../curriculum/lesson-3-3-revised";
 import { lesson34Examples } from "../../curriculum/lesson-3-4-revised";
 import { lesson35Examples } from "../../curriculum/lesson-3-5-revised";
+import { lesson41Examples } from "../../curriculum/lesson-4-1-revised";
 import type { Lesson11Example } from "../../lib/activities/lesson-1-1-practice";
 import {
   LESSON11_COMPONENT,
@@ -337,6 +338,20 @@ export async function seedLesson35PracticeV2(
     title: "Roots and Zeros",
     description: "Students count and find polynomial roots and use zeros to graph models.",
     examples: lesson35Examples,
+  });
+}
+
+export async function seedLesson41PracticeV2(
+  ctx: MutationCtx,
+  lessonId: Id<"lessons">,
+  now = Date.now(),
+): Promise<Id<"lesson_versions">> {
+  return seedLessonPracticeV2(ctx, lessonId, now, {
+    moduleNumber: 4,
+    lessonNumber: 1,
+    title: "Operations on Functions",
+    description: "Students combine and compose functions and describe domain and range.",
+    examples: lesson41Examples,
   });
 }
 

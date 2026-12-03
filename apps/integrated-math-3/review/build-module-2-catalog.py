@@ -10,7 +10,11 @@ MODES = {
     "guided_practice": "guided",
     "independent_practice": "independent",
 }
-MODULE_TITLES = {2: "Polynomials and Polynomial Functions", 3: "Polynomial Equations"}
+MODULE_TITLES = {
+    2: "Polynomials and Polynomial Functions",
+    3: "Polynomial Equations",
+    4: "Inverses and Radical Functions",
+}
 SCORES_DIR = (
     Path(__file__).resolve().parents[3]
     / "measure/tracks/graph-node-practice-program_20260907"

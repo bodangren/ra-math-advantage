@@ -1,14 +1,4 @@
 import assert from "node:assert/strict";
-import { seedLesson2_1 } from "../convex/seed/seed_lesson_2_1";
-import { seedLesson2_2 } from "../convex/seed/seed_lesson_2_2";
-import { seedLesson2_3 } from "../convex/seed/seed_lesson_2_3";
-import { seedLesson2_4 } from "../convex/seed/seed_lesson_2_4";
-import { seedLesson2_5 } from "../convex/seed/seed_lesson_2_5";
-import { seedLesson3_1 } from "../convex/seed/seed_lesson_3_1";
-import { seedLesson3_2 } from "../convex/seed/seed_lesson_3_2";
-import { seedLesson3_3 } from "../convex/seed/seed_lesson_3_3";
-import { seedLesson3_4 } from "../convex/seed/seed_lesson_3_4";
-import { seedLesson3_5 } from "../convex/seed/seed_lesson_3_5";
 
 type Row = Record<string, unknown> & { _id: string };
 type Seed = { _handler: (context: unknown, args: object) => Promise<unknown> };
@@ -94,10 +84,14 @@ async function capture(seed: Seed) {
 }
 
 const moduleNumber = process.argv[2] ?? "2";
-assert.ok(moduleNumber === "2" || moduleNumber === "3", "Use module number 2 or 3.");
-const seeds =
-  moduleNumber === "2"
-    ? [seedLesson2_1, seedLesson2_2, seedLesson2_3, seedLesson2_4, seedLesson2_5]
-    : [seedLesson3_1, seedLesson3_2, seedLesson3_3, seedLesson3_4, seedLesson3_5];
-const lessons = await Promise.all(seeds.map((seed) => capture(seed as unknown as Seed)));
+const lessonCounts = { "2": 5, "3": 5, "4": 6 } as const;
+assert.ok(Object.hasOwn(lessonCounts, moduleNumber), "Use module number 2, 3, or 4.");
+const count = lessonCounts[moduleNumber as keyof typeof lessonCounts];
+const lessons = await Promise.all(
+  Array.from({ length: count }, async (_, index) => {
+    const key = `${moduleNumber}_${index + 1}`;
+    const seed = (await import(`../convex/seed/seed_lesson_${key}.ts`))[`seedLesson${key}`] as Seed;
+    return capture(seed);
+  }),
+);
 process.stdout.write(JSON.stringify(lessons) + "\n");

@@ -1,0 +1,212 @@
+{
+  "lesson-4-1-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Adds like terms and distributes the subtraction sign to each term before combining.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Requires the sum, the negated second function, and the difference. Correct and incorrect grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Requires the same operations with two fresh functions. Correct and incorrect grades restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-4-1-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows the expanded product, quotient, and original excluded input.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses the printed Check. Cancellation still excludes x = −1. Correct and incorrect grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Requires an expanded product, each part of the quotient, and the excluded input. Correct and incorrect grades restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-4-1-example-3": {
+    "worked": {
+      "marks": [
+        "U",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Uses Word exercise 7 because the original online source is unavailable. Shows the combined model and a discrete graph.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 8. The student calculates and plots both cost points. Correct and incorrect grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Adapts Word exercise 38. The student calculates and plots both enrollment points in thousands. Correct and incorrect grades restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-4-1-example-4": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Traces both sets of lookups and identifies which original inputs fail after composition.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Enters every lookup, both sets of ordered pairs, and both domains and ranges. Correct and incorrect grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "One composition is empty. The student finds it and completes the other composition. Correct and incorrect grades restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-4-1-example-5": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Substitutes in both orders and uses nonzero slope to justify the domain and range.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses the printed Check. The student finds both cubic compositions and their domains and ranges. Correct and incorrect grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 16. The student finds both quadratic compositions and calculates both range bounds from their vertices. Correct and incorrect grades restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-4-1-example-6": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Composes gross revenue with the theater share. Checks both amounts and their units.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Builds the discount and tax composition and calculates the total to the nearest cent. Correct and incorrect grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Builds both orders, calculates the intermediate and final prices, and justifies the lower-price order by comparing both results. Correct and incorrect grades restored after reload.",
+      "critical": []
+    }
+  }
+}

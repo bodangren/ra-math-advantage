@@ -1,0 +1,330 @@
+[
+  {
+    "lesson": 1,
+    "examples": [
+      {
+        "number": 1,
+        "printedPages": "159–160",
+        "objective": "Find the sum and difference of two polynomial functions.",
+        "graphExampleId": "math.us-hs.example.im3.4.1.001",
+        "moduleObjective": "IM3-M04-O01",
+        "worksheetExercises": "5 (Guided), 6 (Independent)",
+        "skillId": "math.us-hs.skill.find-sums-differences-products-and-quotients-of-functions",
+        "commonCore": "Common Core F-BF.A.1b, combine functions; A-APR.A.1, polynomial operations",
+        "graphNote": "The graph binding is staged. Live mastery credit is unverified."
+      },
+      {
+        "number": 2,
+        "printedPages": "160",
+        "objective": "Find the product and quotient of two polynomial functions and identify the excluded input.",
+        "graphExampleId": "math.us-hs.example.im3.4.1.006",
+        "moduleObjective": "IM3-M04-O01",
+        "worksheetExercises": "4 (Independent)",
+        "skillId": "math.us-hs.skill.find-sums-differences-products-and-quotients-of-functions",
+        "commonCore": "Common Core F-BF.A.1b, combine functions; A-APR.A.1, polynomial operations",
+        "graphNote": "The graph binding is staged. Live mastery credit is unverified."
+      },
+      {
+        "number": 3,
+        "printedPages": "160",
+        "objective": "Combine functions in context and graph the result.",
+        "sourceUnavailable": true,
+        "worksheetAnalog": true,
+        "moduleObjective": "IM3-M04-O01",
+        "worksheetExercises": "7 (Worked substitute), 8 (Guided), 38 (Independent adaptation)",
+        "skillId": "math.us-hs.skill.find-sums-differences-products-and-quotients-of-functions",
+        "commonCore": "Common Core F-BF.A.1b, combine functions",
+        "graphNote": "The online original and its exact staged example are unavailable. The Word substitute uses the staged function-operations skill."
+      },
+      {
+        "number": 4,
+        "printedPages": "161",
+        "objective": "Find both compositions from ordered pairs and report their domains and ranges.",
+        "graphExampleId": "math.us-hs.example.im3.4.1.002",
+        "moduleObjective": "IM3-M04-O02",
+        "worksheetExercises": "10 (Guided), 12 (Independent)",
+        "skillId": "math.us-hs.skill.find-compositions-of-functions",
+        "commonCore": "Common Core F-BF.A.1c, compose functions",
+        "graphNote": "The graph binding is staged. Live mastery credit is unverified."
+      },
+      {
+        "number": 5,
+        "printedPages": "161–162",
+        "objective": "Compose formula-defined functions both ways and find their domains and ranges.",
+        "graphExampleId": "math.us-hs.example.im3.4.1.004",
+        "moduleObjective": "IM3-M04-O02",
+        "worksheetExercises": "16 (Independent)",
+        "skillId": "math.us-hs.skill.find-compositions-of-functions",
+        "commonCore": "Common Core F-BF.A.1c, compose functions",
+        "graphNote": "The graph binding is staged. Live mastery credit is unverified."
+      },
+      {
+        "number": 6,
+        "printedPages": "162",
+        "objective": "Compose the ticket revenue and retained revenue functions and interpret the result.",
+        "graphExampleId": "math.us-hs.example.im3.4.1.005",
+        "moduleObjective": "IM3-M04-O02",
+        "worksheetExercises": "17 (Guided), 18 (Independent)",
+        "skillId": "math.us-hs.skill.find-compositions-of-functions",
+        "commonCore": "Common Core F-BF.A.1c, compose functions",
+        "graphNote": "The staged description uses the discount worksheet. The printed Worked example uses the box-office model."
+      }
+    ]
+  },
+  {
+    "lesson": 2,
+    "examples": [
+      {
+        "number": 1,
+        "printedPages": "167",
+        "objective": "Find the Inverse of a Relation",
+        "graphExampleId": "math.us-hs.example.im3.4.2.003",
+        "moduleObjective": "IM3-M04-O03"
+      },
+      {
+        "number": 2,
+        "printedPages": "168",
+        "objective": "Find the Inverse of a Linear Function",
+        "graphExampleId": "math.us-hs.example.im3.4.2.004",
+        "moduleObjective": "IM3-M04-O03"
+      },
+      {
+        "number": 3,
+        "printedPages": "169",
+        "objective": "Find the Inverse of a Quadratic Function (Restricted Domain)",
+        "graphExampleId": "math.us-hs.example.im3.4.2.005",
+        "moduleObjective": "IM3-M04-O03"
+      },
+      {
+        "number": 4,
+        "printedPages": "169",
+        "objective": "Real-World Inverse Functions",
+        "graphExampleId": "math.us-hs.example.im3.4.2.006",
+        "moduleObjective": "IM3-M04-O03"
+      },
+      {
+        "number": 5,
+        "printedPages": "170",
+        "objective": "Verify Inverse Functions",
+        "graphExampleId": "math.us-hs.example.im3.4.2.007",
+        "moduleObjective": "IM3-M04-O03"
+      },
+      {
+        "number": 6,
+        "printedPages": "170",
+        "objective": "Inverses of Geometric Formulas",
+        "graphExampleId": "math.us-hs.example.im3.4.2.008",
+        "moduleObjective": "IM3-M04-O03"
+      }
+    ]
+  },
+  {
+    "lesson": 3,
+    "examples": [
+      {
+        "number": 1,
+        "printedPages": "176",
+        "objective": "Find Roots",
+        "graphExampleId": "math.us-hs.example.im3.4.3.009",
+        "moduleObjective": "IM3-M04-O04"
+      },
+      {
+        "number": 2,
+        "printedPages": "176",
+        "objective": "Simplify Using Absolute Value",
+        "graphExampleId": "math.us-hs.example.im3.4.3.010",
+        "moduleObjective": "IM3-M04-O04"
+      },
+      {
+        "number": 3,
+        "printedPages": "177",
+        "objective": "Convert Between Radical and Exponential Forms",
+        "graphExampleId": "math.us-hs.example.im3.4.3.011",
+        "moduleObjective": "IM3-M04-O04"
+      },
+      {
+        "number": 4,
+        "printedPages": "178",
+        "objective": "Real-World Applications",
+        "graphExampleId": "math.us-hs.example.im3.4.3.012",
+        "moduleObjective": "IM3-M04-O04"
+      },
+      {
+        "number": 5,
+        "printedPages": "178",
+        "objective": "Evaluate Expressions with Rational Exponents",
+        "graphExampleId": "math.us-hs.example.im3.4.3.013",
+        "moduleObjective": "IM3-M04-O04"
+      },
+      {
+        "number": 6,
+        "printedPages": "178",
+        "objective": "Simplify Products and Powers",
+        "graphExampleId": "math.us-hs.example.im3.4.3.014",
+        "moduleObjective": "IM3-M04-O04"
+      }
+    ]
+  },
+  {
+    "lesson": 4,
+    "examples": [
+      {
+        "number": 1,
+        "printedPages": "184",
+        "objective": "Identify Domain and Range",
+        "graphExampleId": "math.us-hs.example.im3.4.4.015",
+        "moduleObjective": "IM3-M04-O05"
+      },
+      {
+        "number": 2,
+        "printedPages": "184",
+        "objective": "Graph and Describe Transformations",
+        "graphExampleId": "math.us-hs.example.im3.4.4.016",
+        "moduleObjective": "IM3-M04-O05"
+      },
+      {
+        "number": 3,
+        "printedPages": "185",
+        "objective": "Analyze a Square Root Function in a Centrifuge Model",
+        "graphExampleId": "math.us-hs.example.im3.4.4.017",
+        "moduleObjective": "IM3-M04-O05"
+      },
+      {
+        "number": 4,
+        "printedPages": "186",
+        "objective": "Graph Radical Inequalities",
+        "graphExampleId": "math.us-hs.example.im3.4.4.018",
+        "moduleObjective": "IM3-M04-O05"
+      },
+      {
+        "number": 5,
+        "printedPages": "186",
+        "objective": "Cube Root Functions",
+        "graphExampleId": "math.us-hs.example.im3.4.4.019",
+        "moduleObjective": "IM3-M04-O06"
+      },
+      {
+        "number": 6,
+        "printedPages": "187",
+        "objective": "Compare Functions to Graphs",
+        "graphExampleId": "math.us-hs.example.im3.4.4.020",
+        "moduleObjective": "IM3-M04-O06"
+      },
+      {
+        "number": 7,
+        "printedPages": "188",
+        "objective": "Write Functions from Graphs",
+        "graphExampleId": "math.us-hs.example.im3.4.4.021",
+        "moduleObjective": "IM3-M04-O06"
+      }
+    ]
+  },
+  {
+    "lesson": 5,
+    "examples": [
+      {
+        "number": 1,
+        "printedPages": "193",
+        "objective": "Simplify Products of Radicals",
+        "graphExampleId": "math.us-hs.example.im3.4.5.022",
+        "moduleObjective": "IM3-M04-O07"
+      },
+      {
+        "number": 2,
+        "printedPages": "194",
+        "objective": "Simplify Quotients with Radicals",
+        "graphExampleId": "math.us-hs.example.im3.4.5.023",
+        "moduleObjective": "IM3-M04-O07"
+      },
+      {
+        "number": 3,
+        "printedPages": "195",
+        "objective": "Add and Subtract Radical Expressions",
+        "graphExampleId": "math.us-hs.example.im3.4.5.024",
+        "moduleObjective": "IM3-M04-O07"
+      },
+      {
+        "number": 4,
+        "printedPages": "195",
+        "objective": "Multiply Radical Expressions",
+        "graphExampleId": "math.us-hs.example.im3.4.5.025",
+        "moduleObjective": "IM3-M04-O07"
+      },
+      {
+        "number": 5,
+        "printedPages": "196",
+        "objective": "Real-World Radical Expressions",
+        "graphExampleId": "math.us-hs.example.im3.4.5.026",
+        "moduleObjective": "IM3-M04-O07"
+      },
+      {
+        "number": 6,
+        "printedPages": "197",
+        "objective": "Divide and Rationalize",
+        "graphExampleId": "math.us-hs.example.im3.4.5.027",
+        "moduleObjective": "IM3-M04-O07"
+      },
+      {
+        "number": 7,
+        "printedPages": "198",
+        "objective": "More Complex Rationalization",
+        "graphExampleId": "math.us-hs.example.im3.4.5.028",
+        "moduleObjective": "IM3-M04-O07"
+      }
+    ]
+  },
+  {
+    "lesson": 6,
+    "examples": [
+      {
+        "number": 1,
+        "printedPages": "203",
+        "objective": "Solve Square Root Equations",
+        "graphExampleId": "math.us-hs.example.im3.4.6.029",
+        "moduleObjective": "IM3-M04-O09"
+      },
+      {
+        "number": 2,
+        "printedPages": "203",
+        "objective": "Solve Cube Root Equations",
+        "graphExampleId": "math.us-hs.example.im3.4.6.030",
+        "moduleObjective": "IM3-M04-O09"
+      },
+      {
+        "number": 3,
+        "printedPages": "204",
+        "objective": "Equations with Multiple Radicals",
+        "graphExampleId": "math.us-hs.example.im3.4.6.031",
+        "moduleObjective": "IM3-M04-O09"
+      },
+      {
+        "number": 4,
+        "printedPages": "204",
+        "objective": "Equations with Rational Exponents",
+        "graphExampleId": "math.us-hs.example.im3.4.6.032",
+        "moduleObjective": "IM3-M04-O09"
+      },
+      {
+        "number": 5,
+        "printedPages": "205",
+        "objective": "Use a Graphing Calculator",
+        "graphExampleId": "math.us-hs.example.im3.4.6.033",
+        "moduleObjective": "IM3-M04-O08"
+      },
+      {
+        "number": 6,
+        "printedPages": "206",
+        "objective": "Use a System of Equations",
+        "graphExampleId": "math.us-hs.example.im3.4.6.034",
+        "moduleObjective": "IM3-M04-O08"
+      },
+      {
+        "number": 7,
+        "printedPages": "206",
+        "objective": "Confirm an Orbital-Distance Solution by Graphing",
+        "graphExampleId": "math.us-hs.example.im3.4.6.035",
+        "moduleObjective": "IM3-M04-O09, IM3-M04-O08"
+      }
+    ]
+  }
+]
