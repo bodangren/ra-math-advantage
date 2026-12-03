@@ -1,5 +1,9 @@
 import { describe, it, expect, vi } from "vitest";
-import { getDailyPracticeQueueHandler, resolveDailyPracticeQueue } from "@/convex/queue/queue";
+import {
+  getDailyPracticeQueueHandler,
+  resolveDailyPracticeQueueResult,
+  resolveDailyPracticeQueue,
+} from "@/convex/queue/queue";
 import {
   buildIm3GuidedPilotSeedDocuments,
   buildIm3PilotSeedDocuments,
@@ -59,27 +63,8 @@ function makeMockCtx(
 
   const cardQueryMock = {
     withIndex: vi.fn().mockReturnValue({
-      collect: vi.fn().mockResolvedValue(
-        cards.map((card) => ({
-          _id: card.cardId as Id<"srs_cards">,
-          studentId: card.studentId as Id<"profiles">,
-          objectiveId: card.objectiveId,
-          variantKey: card.variantKey,
-          stability: card.stability,
-          difficulty: card.difficulty,
-          state: card.state,
-          dueDate: card.dueDate,
-          elapsedDays: card.elapsedDays,
-          scheduledDays: card.scheduledDays,
-          reps: card.reps,
-          lapses: card.lapses,
-          lastReview: card.lastReview ?? undefined,
-          createdAt: new Date(card.createdAt).getTime(),
-          updatedAt: new Date(card.updatedAt).getTime(),
-        })),
-      ),
-      take: vi.fn().mockImplementation((n: number) => {
-        const mapped = cards.map((card) => ({
+      async *[Symbol.asyncIterator]() {
+        yield* cards.map((card) => ({
           _id: card.cardId as Id<"srs_cards">,
           studentId: card.studentId as Id<"profiles">,
           objectiveId: card.objectiveId,
@@ -96,8 +81,7 @@ function makeMockCtx(
           createdAt: new Date(card.createdAt).getTime(),
           updatedAt: new Date(card.updatedAt).getTime(),
         }));
-        return Promise.resolve(mapped.slice(0, n));
-      }),
+      },
     }),
   };
 
@@ -215,6 +199,72 @@ const baseCard: SrsCardState = {
 const mockStudentId = "student-1" as Id<"profiles">;
 
 describe("getDailyPracticeQueueHandler", () => {
+  it("keeps course-only reviews outside the candidate limit and daily quotas", async () => {
+    const publishedKey = "published-family";
+    const draftKeys = Array.from({ length: 100 }, (_, i) => `course-family-${i}`);
+    const { db } = makeMockCtx({
+      cards: [
+        ...draftKeys.map((variantKey) => ({
+          ...baseCard,
+          cardId: variantKey,
+          variantKey,
+          state: "review" as const,
+        })),
+        { ...baseCard, cardId: "published", variantKey: publishedKey },
+      ],
+      policies: [
+        {
+          _id: "policy" as Id<"objective_policies">,
+          standardId: "std" as Id<"competency_standards">,
+          courseKey: "integrated-math-3",
+          priority: 1,
+          policy: "essential",
+        },
+      ],
+      standards: { std: { _id: "std" as Id<"competency_standards">, code: baseCard.objectiveId } },
+      practiceItems: [...draftKeys, publishedKey].map((key) => ({
+        _id: key as Id<"practice_items">,
+        variantKey: key,
+        activityId: key as Id<"activities">,
+        practiceItemId: key,
+        variantLabel: key,
+      })),
+      activities: {
+        ...Object.fromEntries(
+          draftKeys.map((key, i) => [
+            key,
+            {
+              _id: key as Id<"activities">,
+              componentKey: "lesson-1-1-practice",
+              displayName: "Lesson",
+              props: {},
+              srsEligible: false,
+              stableActivityId: `math.im3.lesson.2.4.example-${i + 1}.independent`,
+            },
+          ]),
+        ),
+        [publishedKey]: {
+          _id: publishedKey as Id<"activities">,
+          componentKey: "quiz",
+          displayName: "Published",
+          props: {},
+        },
+      },
+    });
+    const result = await resolveDailyPracticeQueueResult({ db } as never, {
+      studentId: mockStudentId,
+      asOfDate: baseCard.dueDate,
+    });
+    expect(result.items.map((item) => item.card.cardId)).toEqual(["published"]);
+    expect(result).toMatchObject({
+      dueReviewCount: 0,
+      deferredReviewCount: 0,
+      backlog: false,
+      newCardsSuppressed: false,
+      reviewLoad: { dueWithinHorizon: 1 },
+    });
+  });
+
   it("returns empty queue for student with no cards", async () => {
     const { db } = makeMockCtx({ cards: [] });
 

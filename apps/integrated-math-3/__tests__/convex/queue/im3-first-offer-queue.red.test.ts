@@ -616,7 +616,7 @@ function makeCtx(options: QueueFixtureOptions = {}) {
         };
       }
       if (tableName === "srs_cards") {
-        return { take: vi.fn(async () => options.cards ?? []) };
+        return options.cards ?? [];
       }
       if (tableName === "objective_policies") {
         return { take: vi.fn(async () => []) };

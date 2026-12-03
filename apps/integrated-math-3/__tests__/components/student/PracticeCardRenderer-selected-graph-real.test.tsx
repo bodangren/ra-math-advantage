@@ -87,6 +87,7 @@ function selectedQueueContext() {
             filters.every(([field, value]) => (row as Record<string, unknown>)[field] === value),
           );
           return {
+            [Symbol.iterator]: () => selected[Symbol.iterator](),
             collect: async () => selected,
             take: async (count: number) => selected.slice(0, count),
             first: async () => selected[0] ?? null,

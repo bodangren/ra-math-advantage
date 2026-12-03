@@ -1,6 +1,6 @@
 import { internalQuery, type QueryCtx } from "../_generated/server";
 import { v } from "convex/values";
-import { Id } from "../_generated/dataModel";
+import type { Doc, Id } from "../_generated/dataModel";
 import { buildDailyQueueResult, type QueueItem } from "@math-platform/srs-engine";
 import type { ObjectivePracticePolicy, SrsCardState } from "@math-platform/srs-engine";
 import {
@@ -115,6 +115,44 @@ function mapDbCardToContract(card: {
   };
 }
 
+function queueActivityLookup(ctx: QueueDbContext) {
+  const activities = new Map<Id<"activities">, Promise<Doc<"activities"> | null>>();
+  const variants = new Map<string, ReturnType<typeof lookup>>();
+
+  async function lookup(variantKey: string) {
+    const practiceItem = await ctx.db
+      .query("practice_items")
+      .withIndex("by_variantKey", (q) => q.eq("variantKey", variantKey))
+      .first();
+    if (!practiceItem) return null;
+    const activityId = practiceItem.activityId;
+    let activity = activities.get(activityId);
+    if (!activity) {
+      activity = ctx.db.get(activityId);
+      activities.set(activityId, activity);
+    }
+    return { practiceItem, activity: await activity };
+  }
+
+  return (variantKey: string) => {
+    let result = variants.get(variantKey);
+    if (!result) {
+      result = lookup(variantKey);
+      variants.set(variantKey, result);
+    }
+    return result;
+  };
+}
+
+function isCourseOnlyActivity(activity: Doc<"activities"> | null | undefined) {
+  return (
+    activity?.srsEligible === false &&
+    /^math\.im3\.lesson\.[1-9]\d*\.[1-9]\d*\.example-[1-9]\d*\.(guided|independent)$/.test(
+      activity.stableActivityId ?? "",
+    )
+  );
+}
+
 /**
  * Resolves queue items by enriching them with activity component data.
  * @param {QueueDbContext} ctx - The database query context
@@ -126,59 +164,14 @@ export async function resolveQueueItems(
   items: QueueItem[],
   studentId?: string,
   publication?: Parameters<typeof isIm3GraphPilotPublished>[0],
+  lookup = queueActivityLookup(ctx),
 ): Promise<ResolvedQueueItem[]> {
-  const uniqueVariantKeys = [...new Set(items.map((item) => item.card.variantKey))].sort();
-
-  const practiceItemResults = await Promise.all(
-    uniqueVariantKeys.map(async (variantKey) => {
-      const practiceItem = await ctx.db
-        .query("practice_items")
-        .withIndex("by_variantKey", (q) => q.eq("variantKey", variantKey))
-        .first();
-      return { variantKey, practiceItem };
-    }),
-  );
-
-  const practiceItemMap = new Map(
-    practiceItemResults
-      .filter(
-        (r): r is { variantKey: string; practiceItem: NonNullable<typeof r.practiceItem> } =>
-          r.practiceItem !== null,
-      )
-      .map((r) => [r.variantKey, r.practiceItem]),
-  );
-
-  const activityIds = [
-    ...new Set(
-      practiceItemResults
-        .filter((r) => r.practiceItem !== null)
-        .map((r) => r.practiceItem!.activityId),
-    ),
-  ];
-
-  const activityResults = await Promise.all(
-    activityIds.map(async (activityId) => {
-      const activity = await ctx.db.get(activityId);
-      return { activityId, activity };
-    }),
-  );
-
-  const activityMap = new Map(
-    activityResults
-      .filter(
-        (r): r is { activityId: Id<"activities">; activity: NonNullable<typeof r.activity> } =>
-          r.activity !== null,
-      )
-      .map((r) => [r.activityId, r.activity]),
-  );
-
+  const bindings = await Promise.all(items.map((item) => lookup(item.card.variantKey)));
   const resolvedItems: ResolvedQueueItem[] = [];
-  for (const item of items) {
-    const practiceItem = practiceItemMap.get(item.card.variantKey);
-    if (!practiceItem) continue;
-
-    const activity = activityMap.get(practiceItem.activityId);
-    if (!activity) continue;
+  for (const [i, item] of items.entries()) {
+    const binding = bindings[i];
+    if (!binding?.activity || isCourseOnlyActivity(binding.activity)) continue;
+    const { practiceItem, activity } = binding;
 
     const originalSelectedIds = [
       IM3_GUIDED_PRACTICE_ACTIVITY_ID,
@@ -374,10 +367,9 @@ export async function resolveDailyPracticeQueueResult(
   args: { studentId: string; asOfDate?: string },
   publication?: Parameters<typeof isIm3GraphPilotPublished>[0],
 ): Promise<ResolvedDailyPracticeQueue> {
-  const cards = await ctx.db
+  const cards = ctx.db
     .query("srs_cards")
-    .withIndex("by_student", (q) => q.eq("studentId", args.studentId as Id<"profiles">))
-    .take(MAX_CARDS_PER_DAILY_QUEUE);
+    .withIndex("by_student", (q) => q.eq("studentId", args.studentId as Id<"profiles">));
 
   const policyRecords = await ctx.db
     .query("objective_policies")
@@ -424,16 +416,29 @@ export async function resolveDailyPracticeQueueResult(
   };
 
   const now = args.asOfDate ?? new Date().toISOString();
-  // A malformed historic identity is a migration data gap. It is excluded from
-  // live practice instead of making the whole student's queue unavailable;
-  // the comparison telemetry records it before cutover approval.
-  const cardStates = cards.flatMap((card) => {
-    try {
-      return [mapDbCardToContract(card)];
-    } catch {
-      return [];
+  const lookup = queueActivityLookup(ctx);
+  const cardStates: SrsCardState[] = [];
+  const batch: SrsCardState[] = [];
+  async function includeEligibleCards() {
+    const bindings = await Promise.all(batch.map((card) => lookup(card.variantKey)));
+    for (const [i, card] of batch.entries()) {
+      if (!isCourseOnlyActivity(bindings[i]?.activity)) cardStates.push(card);
     }
-  });
+    batch.length = 0;
+  }
+  for await (const card of cards) {
+    try {
+      batch.push(mapDbCardToContract(card));
+    } catch {
+      // Skip historical cards that have no valid scheduling identity.
+      continue;
+    }
+    if (batch.length + cardStates.length === MAX_CARDS_PER_DAILY_QUEUE) {
+      await includeEligibleCards();
+      if (cardStates.length === MAX_CARDS_PER_DAILY_QUEUE) break;
+    }
+  }
+  if (batch.length) await includeEligibleCards();
 
   const queueResult = buildDailyQueueResult(cardStates, policies, config, now);
 
@@ -773,7 +778,13 @@ export async function resolveDailyPracticeQueueResult(
     maxReviewsPerDay: config.maxReviewsPerDay,
     cards: cardStates.map((card) => ({ cardId: card.cardId, dueDate: card.dueDate })),
   });
-  const resolvedItems = await resolveQueueItems(ctx, queueItems, args.studentId, publication);
+  const resolvedItems = await resolveQueueItems(
+    ctx,
+    queueItems,
+    args.studentId,
+    publication,
+    lookup,
+  );
   return {
     items: resolvedItems,
     backlog: queueResult.backlog,
