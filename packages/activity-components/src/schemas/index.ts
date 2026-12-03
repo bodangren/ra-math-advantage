@@ -1,3 +1,4 @@
+import { quadraticFormulaActivitySchema } from "../components/algebraic/quadratic-formula-activity.schema";
 import { z } from "zod";
 import { graphingExplorerSchema } from "./graphing-explorer.schema";
 import { stepByStepSolverSchema } from "./step-by-step-solver.schema";
@@ -26,6 +27,7 @@ import { polynomialInequalitySignChartSchema } from "./polynomial-inequality-sig
 import { polynomialEquationEndBehaviorSchema } from "./polynomial-equation-end-behavior.schema";
 
 export type ActivityComponentKey =
+  | "quadratic-formula"
   | "graphing-explorer"
   | "step-by-step-solver"
   | "comprehension-quiz"
@@ -53,6 +55,7 @@ export type ActivityComponentKey =
   | "polynomial-equation-end-behavior";
 
 export const SCHEMA_REGISTRY: Record<ActivityComponentKey, z.ZodSchema> = {
+  "quadratic-formula": quadraticFormulaActivitySchema,
   "graphing-explorer": graphingExplorerSchema,
   "step-by-step-solver": stepByStepSolverSchema,
   "comprehension-quiz": comprehensionQuizSchema,
@@ -89,6 +92,7 @@ export function getPropsSchema(key: string): z.ZodSchema | undefined {
   return SCHEMA_REGISTRY[key as ActivityComponentKey];
 }
 
+export * from "../components/algebraic/quadratic-formula-activity.schema";
 export * from "./types";
 export * from "./graphing-explorer.schema";
 export * from "./step-by-step-solver.schema";

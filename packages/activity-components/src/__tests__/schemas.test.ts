@@ -139,8 +139,9 @@ describe("discriminantAnalyzerSchema", () => {
 });
 
 describe("SCHEMA_REGISTRY", () => {
-  it("should contain the exact 25 activity keys", () => {
+  it("should contain the exact 26 activity keys", () => {
     expect(Object.keys(SCHEMA_REGISTRY)).toEqual([
+      "quadratic-formula",
       "graphing-explorer",
       "step-by-step-solver",
       "comprehension-quiz",
@@ -171,6 +172,7 @@ describe("SCHEMA_REGISTRY", () => {
 
   it("should have zod schemas for each key", () => {
     const keys: ActivityComponentKey[] = [
+      "quadratic-formula",
       "graphing-explorer",
       "step-by-step-solver",
       "comprehension-quiz",
