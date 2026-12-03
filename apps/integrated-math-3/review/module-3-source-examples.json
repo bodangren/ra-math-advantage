@@ -140,21 +140,33 @@
         "printedPages": "136",
         "objective": "Evaluate a polynomial by synthetic substitution and check by direct substitution.",
         "graphExampleId": "math.us-hs.example.im3.3.4.012",
-        "moduleObjective": "IM3-M03-O05"
+        "moduleObjective": "IM3-M03-O05",
+        "worksheetExercises": "5 (Independent)",
+        "skillId": "math.us-hs.skill.evaluate-functions-by-using-synthetic-substitution",
+        "commonCore": "Common Core A-APR.B.2, evaluation and the Remainder Theorem",
+        "graphNote": "The graph binding is staged. Live mastery credit is unverified."
       },
       {
         "number": 2,
         "printedPages": "136",
         "objective": "Evaluate a polynomial model with the Remainder Theorem.",
         "graphExampleId": "math.us-hs.example.im3.3.4.013",
-        "moduleObjective": "IM3-M03-O05"
+        "moduleObjective": "IM3-M03-O05",
+        "worksheetExercises": "21 (Independent)",
+        "skillId": "math.us-hs.skill.evaluate-functions-by-using-synthetic-substitution",
+        "commonCore": "Common Core A-APR.B.2, evaluation and the Remainder Theorem; F-IF.A.2, evaluate and interpret a function in context",
+        "graphNote": "The graph binding is staged. Live mastery credit is unverified."
       },
       {
         "number": 3,
         "printedPages": "137",
         "objective": "Test a linear factor and factor the remaining quotient.",
         "graphExampleId": "math.us-hs.example.im3.3.4.014",
-        "moduleObjective": "IM3-M03-O06"
+        "moduleObjective": "IM3-M03-O06",
+        "worksheetExercises": "23 (Guided), 27 (Independent)",
+        "skillId": "math.us-hs.skill.use-the-factor-theorem-to-test-a-linear-factor",
+        "commonCore": "Common Core A-APR.B.2, use the remainder to identify a factor",
+        "graphNote": "The staged Factor Theorem skill covers deciding whether a divisor is a factor. Completing the factorization also uses synthetic division and factoring. Live mastery credit is unverified."
       }
     ]
   },

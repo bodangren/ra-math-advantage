@@ -13,6 +13,7 @@ import { lesson25Examples } from "../../curriculum/lesson-2-5-revised";
 import { lesson31Examples } from "../../curriculum/lesson-3-1-revised";
 import { lesson32Examples, quadraticFormLearn } from "../../curriculum/lesson-3-2-revised";
 import { lesson33Examples } from "../../curriculum/lesson-3-3-revised";
+import { lesson34Examples } from "../../curriculum/lesson-3-4-revised";
 import type { Lesson11Example } from "../../lib/activities/lesson-1-1-practice";
 import {
   LESSON11_COMPONENT,
@@ -307,6 +308,20 @@ export async function seedLesson33PracticeV2(
     title: "Proving Polynomial Identities",
     description: "Students use algebra and geometry to prove polynomial identities.",
     examples: lesson33Examples,
+  });
+}
+
+export async function seedLesson34PracticeV2(
+  ctx: MutationCtx,
+  lessonId: Id<"lessons">,
+  now = Date.now(),
+): Promise<Id<"lesson_versions">> {
+  return seedLessonPracticeV2(ctx, lessonId, now, {
+    moduleNumber: 3,
+    lessonNumber: 4,
+    title: "The Remainder and Factor Theorems",
+    description: "Students use synthetic substitution to evaluate polynomials and test factors.",
+    examples: lesson34Examples,
   });
 }
 

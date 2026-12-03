@@ -22,8 +22,9 @@ const exampleCounts = {
   "3-1": 2,
   "3-2": 7,
   "3-3": 2,
+  "3-4": 3,
 };
-assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=3-3.");
+assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=3-4.");
 const lessonNumber = Number(lesson.split("-")[1]);
 const lesson18Examples =
   lesson === "1-8" ? (await import("../curriculum/lesson-1-8-revised.ts")).lesson18Examples : [];
@@ -592,13 +593,13 @@ try {
                 await content.getByText(/original Example 6 is unavailable/).waitFor();
               if (number === 7) await content.getByRole("table").first().waitFor();
             }
-            if (lesson === "2-4" && number >= 2) {
+            if ((lesson === "2-4" && number >= 2) || lesson === "3-4") {
               assert.ok(
                 await content.locator(".mtable").count(),
                 "The division layout is missing.",
               );
             }
-            if (["2-4", "2-5", "3-2", "3-3"].includes(lesson)) {
+            if (["2-4", "2-5", "3-2", "3-3", "3-4"].includes(lesson)) {
               const overflows = await content
                 .locator(".katex-display")
                 .evaluateAll(

@@ -1,0 +1,107 @@
+{
+  "lesson-3-4-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows the missing zero coefficient, every synthetic step, and a direct substitution check.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses the printed Check. Requires all synthetic steps, the function value, and the terms of a direct check. Correct and incorrect grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 5 requires two distinct sets of calculations and checks both results. Correct and incorrect grades restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-3-4-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Converts 2025 to the model input, calculates the synthetic row, and interprets the production estimate.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses the kitten Check. Requires the full synthetic calculation, exact model value, and result to the nearest tenth. Correct and incorrect grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 21 requires both years, both predictions, and the meaning of extrapolation. An equivalent fraction passed for the 2022 result. Correct and incorrect grades restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-3-4-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Tests the factor, uses the zero remainder, and finds both remaining factors.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 23 requires all three products and both remainder and repeated-factor decisions. Correct and incorrect grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 27 requires a factor test, the quotient, and both remaining linear factors. Correct and incorrect grades restored after reload.",
+      "critical": []
+    }
+  }
+}
