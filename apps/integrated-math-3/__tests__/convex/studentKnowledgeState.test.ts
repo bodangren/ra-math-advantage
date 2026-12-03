@@ -10,6 +10,7 @@ import type { Id } from "@/convex/_generated/dataModel";
 
 import { getStudentKnowledgeStateHandler } from "@/convex/student/knowledge_state";
 
+import prereleaseTitles from "@/curriculum/skill-graph/prerelease-skill-titles.json";
 import { studentVisualizationV1Schema } from "@math-platform/knowledge-space-practice";
 
 import { loadFullCurriculumGraph } from "@/lib/curriculum/skill-graph-loader";
@@ -340,5 +341,36 @@ it("retains earned proficiency between entry and exit thresholds on repeated rea
     expect((await read()).reviewDue.map((node) => node.nodeId)).toContain(PILOT_NODE_ID);
   } finally {
     vi.useRealTimers();
+  }
+});
+
+it("shows earned prerelease skills in history without changing readiness or recommendations", async () => {
+  const now = new Date().toISOString();
+  const baseline = await getStudentKnowledgeStateHandler(makeMockCtx() as never, {
+    studentId: STUDENT_ID,
+  });
+  for (const [objectiveId, title] of Object.entries(prereleaseTitles)) {
+    const cards = [1, 2, 3].map((i) =>
+      makeSrsCard({
+        _id: `card-${i}` as Id<"srs_cards">,
+        objectiveId,
+        variantKey: `variant-${i}`,
+        lastReview: now,
+      }),
+    );
+    const variants = cards.map(({ variantKey }) => ({ variantKey, objectiveIds: [objectiveId] }));
+    const read = (srsCards: SrsCardRow[]) =>
+      getStudentKnowledgeStateHandler(makeMockCtx({ srsCards, variants }) as never, {
+        studentId: STUDENT_ID,
+      });
+    expect(await read(cards.slice(0, 1))).toEqual(baseline);
+    const history = await read(cards);
+    expect(history.mastered).toContainEqual(
+      expect.objectContaining({ nodeId: objectiveId, title }),
+    );
+    expect(history.ready).toEqual(baseline.ready);
+    expect(history.nearlyReady).toEqual(baseline.nearlyReady);
+    expect(history.recommendedNext).toEqual(baseline.recommendedNext);
+    expect(history.edges).toEqual(baseline.edges);
   }
 });

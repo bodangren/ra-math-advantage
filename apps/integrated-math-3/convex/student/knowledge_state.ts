@@ -20,6 +20,7 @@ import {
   loadFullCurriculumGraph,
   projectApprovedReadinessGraph,
 } from "../../lib/curriculum/skill-graph-loader";
+import prereleaseSkillTitles from "../../curriculum/skill-graph/prerelease-skill-titles.json";
 import { IM3_QF_NODE } from "../../lib/activities/server-grading";
 import {
   DefaultSrsToKstBridge,
@@ -68,8 +69,8 @@ export async function getStudentKnowledgeStateHandler(
   args: { studentId: Id<"profiles"> },
 ): Promise<StudentVisualizationV1> {
   // 1. Load the full IM3 knowledge-space graph from rollout artifacts
-  const graph = loadFullCurriculumGraph();
-  const readinessGraph = projectApprovedReadinessGraph(graph);
+  const curriculum = loadFullCurriculumGraph();
+  const readinessGraph = projectApprovedReadinessGraph(curriculum);
 
   // 2. Batch-read SRS data (no N+1)
   const [srsCards, srsReviewLogs] = await Promise.all([
@@ -82,6 +83,21 @@ export async function getStudentKnowledgeStateHandler(
       .withIndex("by_student", (q) => q.eq("studentId", args.studentId))
       .collect(),
   ]);
+
+  // The titles come from mastery-advantage af29a758, math/us-hs/review/prerelease-20261127.
+  // Only a learner's stored objectives enter the history calculation. They add no readiness edges.
+  const practiced = new Set(srsCards.map((card) => card.objectiveId));
+  const prereleaseNodes = Object.entries(prereleaseSkillTitles)
+    .filter(([id]) => practiced.has(id) && !curriculum.nodes.some((node) => node.id === id))
+    .map(([id, title]) => ({
+      id,
+      title,
+      kind: "skill" as const,
+      domain: "math.us-hs",
+      reviewStatus: "draft" as const,
+      metadata: {},
+    }));
+  const graph = { nodes: [...curriculum.nodes, ...prereleaseNodes], edges: curriculum.edges };
 
   // 3. Build a map of most recent review timestamp per card from review logs
   const lastReviewByCardId = new Map<string, number>();
