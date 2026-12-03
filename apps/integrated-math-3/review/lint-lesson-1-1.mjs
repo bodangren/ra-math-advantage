@@ -51,6 +51,7 @@ const exampleCounts = {
   "8-3": 3,
   "8-4": 8,
   "8-5": 4,
+  "9-1": 6,
 };
 assert.ok(Object.hasOwn(exampleCounts, lesson), "Choose a lesson listed in exampleCounts.");
 const lessonNumber = Number(lesson.split("-")[1]);
@@ -442,6 +443,12 @@ async function checkPolynomialPractice(content, mode, number) {
         .count(),
       practice.populationStatistics.length,
     );
+  }
+  if (practice.angleDrawing) {
+    const diagram = content.getByRole("slider", { name: "Standard-position angle" });
+    await diagram.locator("[data-terminal-point]").waitFor();
+    if (practice.angleDrawing.revolutionsFieldId)
+      await diagram.locator("[data-angle-turn]").first().waitFor();
   }
   if (practice.chartBuilder) {
     const type = practice.chartBuilder.kind;
@@ -916,6 +923,7 @@ try {
                 "8-3",
                 "8-4",
                 "8-5",
+                "9-1",
                 "8-2",
               ].includes(lesson)
             ) {
@@ -932,6 +940,12 @@ try {
             }
             if (lesson === "8-4" && [7, 8].includes(number)) {
               await content.locator("[data-normal-shade]").waitFor();
+            }
+            if (lesson === "9-1" && [1, 2, 6].includes(number)) {
+              await content
+                .getByRole("img", { name: "Standard-position angle" })
+                .locator("[data-terminal-point]")
+                .waitFor();
             }
             if (lesson === "8-3") {
               const sourceTable = content.getByRole("table").first();

@@ -382,6 +382,10 @@ const lesson11PracticePropsValidator = v.object({
     }),
   ),
   zeroTool: v.optional(v.boolean()),
+  angleDrawing: v.optional(
+    v.object({ angleFieldId: v.string(), revolutionsFieldId: v.optional(v.string()) }),
+  ),
+  displayAngle: v.optional(v.object({ angle: v.number(), revolutions: v.optional(v.number()) })),
   chartBuilder: v.optional(
     v.union(
       v.object({ ...discreteStatisticalAxes, resultFieldIds: v.array(v.string()) }),

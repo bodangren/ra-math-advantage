@@ -36,6 +36,7 @@ import { lesson72Examples } from "../../curriculum/lesson-7-2-revised";
 import { lesson73Examples, lesson73ReciprocalLearn } from "../../curriculum/lesson-7-3-revised";
 import { lesson74Examples, lesson74AsymptoteLearn } from "../../curriculum/lesson-7-4-revised";
 import { lesson75Examples } from "../../curriculum/lesson-7-5-revised";
+import { lesson91Examples } from "../../curriculum/lesson-9-1-revised";
 import { lesson85Examples } from "../../curriculum/lesson-8-5-revised";
 import { lesson84Examples } from "../../curriculum/lesson-8-4-revised";
 import { lesson83Examples } from "../../curriculum/lesson-8-3-revised";
@@ -71,13 +72,14 @@ function phaseTitle(mode: Mode, number: number) {
 }
 
 function workedProps(example: Example): Record<string, unknown> | undefined {
-  const { workedGraph, workedChart, workedNormalRegion } = example;
-  if (!workedGraph && !workedChart && !workedNormalRegion) return undefined;
+  const { workedGraph, workedChart, workedNormalRegion, workedAngle } = example;
+  if (!workedGraph && !workedChart && !workedNormalRegion && !workedAngle) return undefined;
   const { expectedPoints: _expectedPoints, ...graph } = workedGraph ?? {};
   return {
     ...(workedGraph ? { graph } : {}),
     ...(workedChart ? { referenceChart: workedChart } : {}),
     ...(workedNormalRegion ? { normalRegion: workedNormalRegion } : {}),
+    ...(workedAngle ? { displayAngle: workedAngle } : {}),
   };
 }
 
@@ -797,6 +799,21 @@ export async function seedLesson85PracticeV2(
     description:
       "Students estimate population means and proportions and evaluate confidence interval claims.",
     examples: lesson85Examples,
+  });
+}
+
+export async function seedLesson91PracticeV2(
+  ctx: MutationCtx,
+  lessonId: Id<"lessons">,
+  now = Date.now(),
+): Promise<Id<"lesson_versions">> {
+  return seedLessonPracticeV2(ctx, lessonId, now, {
+    moduleNumber: 9,
+    lessonNumber: 1,
+    title: "Angles and Angle Measure",
+    description:
+      "Students draw angles, find coterminal angles, convert units, and calculate arc length.",
+    examples: lesson91Examples,
   });
 }
 

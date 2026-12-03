@@ -1,0 +1,453 @@
+[
+  {
+    "lesson": 1,
+    "examples": [
+      {
+        "number": 1,
+        "printedPages": "418",
+        "objective": "Draw an Angle in Standard Position",
+        "graphExampleId": "math.us-hs.example.im3.9.1.001",
+        "commonCore": "CCSS HSF-TF.A.2 (component)",
+        "moduleObjective": "IM3-M09-O01",
+        "worksheetExercises": "#1 and #4",
+        "graphNote": "The local example-node titles group or shift some revised tasks. Use the staged crosswalk ID and source title. No hard prerequisite edge targets this example.",
+        "skillId": "math.us-hs.skill.draw-angles-in-standard-position-and-identify-coterminal-ang"
+      },
+      {
+        "number": 2,
+        "printedPages": "418",
+        "objective": "Draw an Angle with More Than One Rotation",
+        "graphExampleId": "math.us-hs.example.im3.9.1.002",
+        "commonCore": "CCSS HSF-TF.A.2 (component)",
+        "moduleObjective": "IM3-M09-O01",
+        "worksheetExercises": "#7 and #9",
+        "graphNote": "The local example-node titles group or shift some revised tasks. Use the staged crosswalk ID and source title. No hard prerequisite edge targets this example.",
+        "skillId": "math.us-hs.skill.draw-angles-in-standard-position-and-identify-coterminal-ang"
+      },
+      {
+        "number": 3,
+        "printedPages": "418–419",
+        "objective": "Identify Coterminal Angles",
+        "graphExampleId": "math.us-hs.example.im3.9.1.003",
+        "commonCore": "CCSS HSF-TF.A.2 (component), CCSS HSF-TF.A.4 (component)",
+        "moduleObjective": "IM3-M09-O01",
+        "worksheetExercises": "#16 and #22",
+        "graphNote": "The local example-node titles group or shift some revised tasks. Use the staged crosswalk ID and source title. No hard prerequisite edge targets this example.",
+        "skillId": "math.us-hs.skill.draw-angles-in-standard-position-and-identify-coterminal-ang"
+      },
+      {
+        "number": 4,
+        "printedPages": "420",
+        "objective": "Convert Degrees to Radians",
+        "graphExampleId": "math.us-hs.example.im3.9.1.004",
+        "commonCore": "CCSS HSF-TF.A.1 (component)",
+        "moduleObjective": "IM3-M09-O02",
+        "worksheetExercises": "#34 and #36",
+        "graphNote": "The local example-node titles group or shift some revised tasks. Use the staged crosswalk ID and source title. No hard prerequisite edge targets this example.",
+        "skillId": "math.us-hs.skill.convert-between-degree-and-radian-measures-and-find-arc-leng"
+      },
+      {
+        "number": 5,
+        "printedPages": "420",
+        "objective": "Convert Radians to Degrees",
+        "graphExampleId": "math.us-hs.example.im3.9.1.005",
+        "commonCore": "CCSS HSF-TF.A.1 (component)",
+        "moduleObjective": "IM3-M09-O02",
+        "worksheetExercises": "#49 and #50",
+        "graphNote": "The local example-node titles group or shift some revised tasks. Use the staged crosswalk ID and source title. No hard prerequisite edge targets this example.",
+        "skillId": "math.us-hs.skill.convert-between-degree-and-radian-measures-and-find-arc-leng"
+      },
+      {
+        "number": 6,
+        "printedPages": "420",
+        "objective": "Find Arc Length",
+        "graphExampleId": "math.us-hs.example.im3.9.1.006",
+        "commonCore": "CCSS HSF-TF.A.1 (direct), CCSS G-C.B.5 (component)",
+        "moduleObjective": "IM3-M09-O02",
+        "worksheetExercises": "#52 and #53",
+        "graphNote": "The local example-node titles group or shift some revised tasks. Use the staged crosswalk ID and source title. No hard prerequisite edge targets this example.",
+        "skillId": "math.us-hs.skill.convert-between-degree-and-radian-measures-and-find-arc-leng"
+      }
+    ]
+  },
+  {
+    "lesson": 2,
+    "examples": [
+      {
+        "number": 1,
+        "printedPages": "425",
+        "objective": "Evaluate Trigonometric Functions in a Right Triangle",
+        "graphExampleId": "math.us-hs.example.im3.9.2.007",
+        "commonCore": "CCSS G-SRT.C.6 (component)",
+        "moduleObjective": "IM3-M09-O03",
+        "worksheetExercises": "#4 and #5",
+        "graphNote": "The ID map merges legacy examples 9.2.005 and 9.2.007 into staged .007, and 9.2.006 and 9.2.008 into staged .008. Use staged IDs .007–.013 for this draft. No hard prerequisite edge targets this example.",
+        "skillId": "math.us-hs.skill.find-values-of-trigonometric-functions-for-acute-angles"
+      },
+      {
+        "number": 2,
+        "printedPages": "426",
+        "objective": "Find the Other Trigonometric Ratios",
+        "graphExampleId": "math.us-hs.example.im3.9.2.008",
+        "commonCore": "CCSS G-SRT.C.6 (component)",
+        "moduleObjective": "IM3-M09-O03",
+        "worksheetExercises": "#7 and #10",
+        "graphNote": "The ID map merges legacy examples 9.2.005 and 9.2.007 into staged .007, and 9.2.006 and 9.2.008 into staged .008. Use staged IDs .007–.013 for this draft. No hard prerequisite edge targets this example.",
+        "skillId": "math.us-hs.skill.find-values-of-trigonometric-functions-for-acute-angles"
+      },
+      {
+        "number": 3,
+        "printedPages": "427–428",
+        "objective": "Evaluate Trigonometric Functions from a Point",
+        "graphExampleId": "math.us-hs.example.im3.9.2.009",
+        "commonCore": "CCSS HSF-TF.A.2 (component)",
+        "moduleObjective": "IM3-M09-O03",
+        "worksheetExercises": "#16 and #17",
+        "graphNote": "The ID map merges legacy examples 9.2.005 and 9.2.007 into staged .007, and 9.2.006 and 9.2.008 into staged .008. Use staged IDs .007–.013 for this draft. No hard prerequisite edge targets this example.",
+        "skillId": "math.us-hs.skill.find-values-of-trigonometric-functions-of-general-angles"
+      },
+      {
+        "number": 4,
+        "printedPages": "428",
+        "objective": "Evaluate Trigonometric Functions of Quadrantal Angles",
+        "graphExampleId": "math.us-hs.example.im3.9.2.010",
+        "commonCore": "CCSS HSF-TF.A.2 (component)",
+        "moduleObjective": "IM3-M09-O03",
+        "worksheetExercises": "#26 and #25",
+        "graphNote": "The ID map merges legacy examples 9.2.005 and 9.2.007 into staged .007, and 9.2.006 and 9.2.008 into staged .008. Use staged IDs .007–.013 for this draft. No hard prerequisite edge targets this example.",
+        "skillId": "math.us-hs.skill.find-values-of-trigonometric-functions-of-general-angles"
+      },
+      {
+        "number": 5,
+        "printedPages": "429",
+        "objective": "Find Reference Angles",
+        "graphExampleId": "math.us-hs.example.im3.9.2.011",
+        "commonCore": "CCSS HSF-TF.A.3 (component)",
+        "moduleObjective": "IM3-M09-O03",
+        "worksheetExercises": "#34 and #38",
+        "graphNote": "The ID map merges legacy examples 9.2.005 and 9.2.007 into staged .007, and 9.2.006 and 9.2.008 into staged .008. Use staged IDs .007–.013 for this draft. No hard prerequisite edge targets this example.",
+        "skillId": "math.us-hs.skill.find-values-of-trigonometric-functions-by-using-reference-an"
+      },
+      {
+        "number": 6,
+        "printedPages": "430",
+        "objective": "Use a Reference Angle to Find a Trigonometric Value",
+        "graphExampleId": "math.us-hs.example.im3.9.2.012",
+        "commonCore": "CCSS HSF-TF.A.3 (component), CCSS HSF-TF.A.2 (component)",
+        "moduleObjective": "IM3-M09-O03",
+        "worksheetExercises": "#44 and #41",
+        "graphNote": "The ID map merges legacy examples 9.2.005 and 9.2.007 into staged .007, and 9.2.006 and 9.2.008 into staged .008. Use staged IDs .007–.013 for this draft. No hard prerequisite edge targets this example.",
+        "skillId": "math.us-hs.skill.find-values-of-trigonometric-functions-by-using-reference-an"
+      },
+      {
+        "number": 7,
+        "printedPages": "430",
+        "objective": "Use Trigonometric Functions in Context",
+        "graphExampleId": "math.us-hs.example.im3.9.2.013",
+        "commonCore": "CCSS G-SRT.C.8 (direct), CCSS HSF-TF.A.2 (component)",
+        "moduleObjective": "IM3-M09-O03",
+        "worksheetExercises": "#47 and #68",
+        "graphNote": "The ID map merges legacy examples 9.2.005 and 9.2.007 into staged .007, and 9.2.006 and 9.2.008 into staged .008. Use staged IDs .007–.013 for this draft. No hard prerequisite edge targets this example."
+      }
+    ]
+  },
+  {
+    "lesson": 3,
+    "examples": [
+      {
+        "number": 1,
+        "printedPages": "436",
+        "objective": "Find Sine and Cosine from a Unit-Circle Point",
+        "graphExampleId": "math.us-hs.example.im3.9.3.010",
+        "commonCore": "CCSS HSF-TF.A.2 (component)",
+        "moduleObjective": "IM3-M09-O04",
+        "worksheetExercises": "#1 and #5",
+        "graphNote": "The local module-9 graph has no 9-3 example nodes. It has only the 9f and 9g family skills. Use the exact staged crosswalk ID. Do not create a local example ID from a family ID. No hard prerequisite edge targets this example.",
+        "skillId": "math.us-hs.skill.find-values-of-trigonometric-functions-given-a-point-on-a-un"
+      },
+      {
+        "number": 2,
+        "printedPages": "436–437",
+        "objective": "Find Trigonometric Values at a Special Angle",
+        "graphExampleId": "math.us-hs.example.im3.9.3.011",
+        "commonCore": "CCSS HSF-TF.A.3 (direct), CCSS HSF-TF.A.2 (component)",
+        "moduleObjective": "IM3-M09-O04",
+        "worksheetExercises": "#8 and #12",
+        "graphNote": "The local module-9 graph has no 9-3 example nodes. It has only the 9f and 9g family skills. Use the exact staged crosswalk ID. Do not create a local example ID from a family ID. No hard prerequisite edge targets this example.",
+        "skillId": "math.us-hs.skill.find-values-of-trigonometric-functions-given-a-point-on-a-un"
+      },
+      {
+        "number": 3,
+        "printedPages": "438",
+        "objective": "Identify the Period of a Function",
+        "graphExampleId": "math.us-hs.example.im3.9.3.012",
+        "commonCore": "CCSS HSF-IF.B.4 (component)",
+        "moduleObjective": "IM3-M09-O04",
+        "worksheetExercises": "#16 and #14",
+        "graphNote": "The local module-9 graph has no 9-3 example nodes. It has only the 9f and 9g family skills. Use the exact staged crosswalk ID. Do not create a local example ID from a family ID. No hard prerequisite edge targets this example.",
+        "skillId": "math.us-hs.skill.find-values-of-trigonometric-functions-that-model-periodic-e"
+      },
+      {
+        "number": 4,
+        "printedPages": "438–439",
+        "objective": "Graph a Periodic Model",
+        "graphExampleId": "math.us-hs.example.im3.9.3.013",
+        "commonCore": "CCSS HSF-IF.B.4 (direct), CCSS HSF-TF.B.5 (component)",
+        "moduleObjective": "IM3-M09-O04",
+        "worksheetExercises": "#20 and #19",
+        "graphNote": "The local module-9 graph has no 9-3 example nodes. It has only the 9f and 9g family skills. Use the exact staged crosswalk ID. Do not create a local example ID from a family ID. No hard prerequisite edge targets this example.",
+        "skillId": "math.us-hs.skill.find-values-of-trigonometric-functions-that-model-periodic-e"
+      },
+      {
+        "number": 5,
+        "printedPages": "440",
+        "objective": "Evaluate Expressions Using Periodicity",
+        "graphExampleId": "math.us-hs.example.im3.9.3.014",
+        "commonCore": "CCSS HSF-TF.A.4 (component), CCSS HSF-TF.A.2 (component)",
+        "moduleObjective": "IM3-M09-O04",
+        "worksheetExercises": "#21 and #22",
+        "graphNote": "The local module-9 graph has no 9-3 example nodes. It has only the 9f and 9g family skills. Use the exact staged crosswalk ID. Do not create a local example ID from a family ID. No hard prerequisite edge targets this example.",
+        "skillId": "math.us-hs.skill.find-values-of-trigonometric-functions-that-model-periodic-e"
+      }
+    ]
+  },
+  {
+    "lesson": 4,
+    "examples": [
+      {
+        "number": 1,
+        "printedPages": "446",
+        "objective": "Identify Amplitude and Period from a Graph",
+        "graphExampleId": "math.us-hs.example.im3.9.4.014",
+        "commonCore": "CCSS HSF-IF.B.4 (component), CCSS HSF-IF.C.7E (component)",
+        "moduleObjective": "IM3-M09-O05",
+        "worksheetExercises": "#1 and #4",
+        "graphNote": "Use the staged crosswalk ID. The local node family represents sine/cosine graphing and modeling. No hard prerequisite edge targets this example.",
+        "skillId": "math.us-hs.skill.graph-and-analyze-sine-and-cosine-functions"
+      },
+      {
+        "number": 2,
+        "printedPages": "446",
+        "objective": "Find Amplitude and Period from an Equation",
+        "graphExampleId": "math.us-hs.example.im3.9.4.015",
+        "commonCore": "CCSS HSF-IF.C.7E (component)",
+        "moduleObjective": "IM3-M09-O05",
+        "worksheetExercises": "#5 and #10",
+        "graphNote": "Use the staged crosswalk ID. The local node family represents sine/cosine graphing and modeling. No hard prerequisite edge targets this example.",
+        "skillId": "math.us-hs.skill.graph-and-analyze-sine-and-cosine-functions"
+      },
+      {
+        "number": 3,
+        "printedPages": "446–447",
+        "objective": "Graph a Sine Function",
+        "graphExampleId": "math.us-hs.example.im3.9.4.016",
+        "commonCore": "CCSS HSF-IF.C.7E (direct), CCSS HSF-BF.B.3 (component)",
+        "moduleObjective": "IM3-M09-O05",
+        "worksheetExercises": "#11 and #14",
+        "graphNote": "Use the staged crosswalk ID. The local node family represents sine/cosine graphing and modeling. No hard prerequisite edge targets this example.",
+        "skillId": "math.us-hs.skill.graph-and-analyze-sine-and-cosine-functions"
+      },
+      {
+        "number": 4,
+        "printedPages": "448",
+        "objective": "Graph a Cosine Function",
+        "graphExampleId": "math.us-hs.example.im3.9.4.017",
+        "commonCore": "CCSS HSF-IF.C.7E (direct), CCSS HSF-BF.B.3 (component)",
+        "moduleObjective": "IM3-M09-O05",
+        "worksheetExercises": "#12 and #15",
+        "graphNote": "Use the staged crosswalk ID. The local node family represents sine/cosine graphing and modeling. No hard prerequisite edge targets this example.",
+        "skillId": "math.us-hs.skill.graph-and-analyze-sine-and-cosine-functions"
+      },
+      {
+        "number": 5,
+        "printedPages": "449",
+        "objective": "Find Period, Frequency, Domain, and Range",
+        "graphExampleId": "math.us-hs.example.im3.9.4.018",
+        "commonCore": "CCSS HSF-IF.B.4 (direct), CCSS HSF-IF.C.7E (component)",
+        "moduleObjective": "IM3-M09-O05",
+        "worksheetExercises": "#17 and #18",
+        "graphNote": "Use the staged crosswalk ID. The local node family represents sine/cosine graphing and modeling. No hard prerequisite edge targets this example.",
+        "skillId": "math.us-hs.skill.model-periodic-real-world-situations-with-sine-and-cosine-fu"
+      },
+      {
+        "number": 6,
+        "printedPages": "450",
+        "objective": "Model Periodic Situations",
+        "graphExampleId": "math.us-hs.example.im3.9.4.019",
+        "commonCore": "CCSS HSF-TF.B.5 (direct), CCSS HSF-IF.C.7E (direct)",
+        "moduleObjective": "IM3-M09-O05",
+        "worksheetExercises": "#19 and #20",
+        "graphNote": "Use the staged crosswalk ID. The local node family represents sine/cosine graphing and modeling. No hard prerequisite edge targets this example.",
+        "skillId": "math.us-hs.skill.model-periodic-real-world-situations-with-sine-and-cosine-fu"
+      }
+    ]
+  },
+  {
+    "lesson": 5,
+    "examples": [
+      {
+        "number": 1,
+        "printedPages": "455–456",
+        "objective": "Graph a Tangent Function",
+        "graphExampleId": "math.us-hs.example.im3.9.5.020",
+        "commonCore": "CCSS HSF-IF.C.7E (component), CCSS HSF-BF.B.3 (direct)",
+        "moduleObjective": "IM3-M09-O06",
+        "worksheetExercises": "Example 1, problems #1 and #4",
+        "graphNote": "Staged crosswalk titles control: .021 is the reflected/dilated tangent example, .022 is cosecant, and .023 is cotangent. Worksheet #5 and #6 support amplitude/reflection features, but neither duplicates the textbook rule exactly. No hard prerequisite edge targets this example.",
+        "skillId": "math.us-hs.skill.graph-and-analyze-tangent-functions"
+      },
+      {
+        "number": 2,
+        "printedPages": "457",
+        "objective": "Graph a Tangent Function with Reflection and Vertical Dilation",
+        "graphExampleId": "math.us-hs.example.im3.9.5.021",
+        "commonCore": "CCSS HSF-IF.C.7E (component), CCSS HSF-BF.B.3 (direct)",
+        "moduleObjective": "IM3-M09-O06",
+        "worksheetExercises": "Examples 1 and 2, problems #5 and #6",
+        "graphNote": "Staged crosswalk titles control: .021 is the reflected/dilated tangent example, .022 is cosecant, and .023 is cotangent. Worksheet #5 and #6 support amplitude/reflection features, but neither duplicates the textbook rule exactly. No hard prerequisite edge targets this example.",
+        "skillId": "math.us-hs.skill.graph-and-analyze-tangent-functions"
+      },
+      {
+        "number": 3,
+        "printedPages": "459",
+        "objective": "Graph a Cosecant Function",
+        "graphExampleId": "math.us-hs.example.im3.9.5.022",
+        "commonCore": "CCSS HSF-IF.C.7E (component)",
+        "moduleObjective": "IM3-M09-O05",
+        "worksheetExercises": "Example 3, problems #8 and #9",
+        "graphNote": "Staged crosswalk titles control: .021 is the reflected/dilated tangent example, .022 is cosecant, and .023 is cotangent. Worksheet #5 and #6 support amplitude/reflection features, but neither duplicates the textbook rule exactly. No hard prerequisite edge targets this example.",
+        "skillId": "math.us-hs.skill.graph-and-analyze-reciprocal-trigonometric-functions"
+      },
+      {
+        "number": 4,
+        "printedPages": "459",
+        "objective": "Graph a Cotangent Function",
+        "graphExampleId": "math.us-hs.example.im3.9.5.023",
+        "commonCore": "CCSS HSF-IF.C.7E (component)",
+        "moduleObjective": "IM3-M09-O06",
+        "worksheetExercises": "Example 4, problems #10 and #12",
+        "graphNote": "Staged crosswalk titles control: .021 is the reflected/dilated tangent example, .022 is cosecant, and .023 is cotangent. Worksheet #5 and #6 support amplitude/reflection features, but neither duplicates the textbook rule exactly. No hard prerequisite edge targets this example.",
+        "skillId": "math.us-hs.skill.graph-and-analyze-tangent-functions"
+      },
+      {
+        "number": 5,
+        "printedPages": "460",
+        "objective": "Apply a Cosecant Function to a Distance",
+        "graphExampleId": "math.us-hs.example.im3.9.5.024",
+        "commonCore": "CCSS HSF-IF.B.4 (direct), CCSS HSF-IF.B.5 (direct), CCSS HSF-IF.C.7E (component)",
+        "moduleObjective": "IM3-M09-O05",
+        "worksheetExercises": "Example 5, problems #16 and #17",
+        "graphNote": "Staged crosswalk titles control: .021 is the reflected/dilated tangent example, .022 is cosecant, and .023 is cotangent. Worksheet #5 and #6 support amplitude/reflection features, but neither duplicates the textbook rule exactly. No hard prerequisite edge targets this example.",
+        "skillId": "math.us-hs.skill.graph-and-analyze-reciprocal-trigonometric-functions"
+      }
+    ]
+  },
+  {
+    "lesson": 6,
+    "examples": [
+      {
+        "number": 1,
+        "printedPages": "463",
+        "objective": "Graph a Phase Shift",
+        "graphExampleId": "math.us-hs.example.im3.9.6.025",
+        "commonCore": "CCSS HSF-BF.B.3 (direct), CCSS HSF-IF.C.7E (component)",
+        "moduleObjective": "IM3-M09-O07",
+        "worksheetExercises": "Example 1, problem 4 and Example 1, problem 6",
+        "graphNote": "Use the staged crosswalk ID. The local graph has lesson-family skills for horizontal and vertical translations; it has no individual example-to-skill bindings. No hard prerequisite edge targets this example.",
+        "skillId": "math.us-hs.skill.graph-horizontal-translations-of-trigonometric-functions"
+      },
+      {
+        "number": 2,
+        "printedPages": "464",
+        "objective": "Graph a Trigonometric Function with an Amplitude Change",
+        "graphExampleId": "math.us-hs.example.im3.9.6.026",
+        "commonCore": "CCSS HSF-BF.B.3 (direct), CCSS HSF-IF.C.7E (direct)",
+        "moduleObjective": "IM3-M09-O07",
+        "worksheetExercises": "Example 2, problem 7 and Example 2, problem 8",
+        "graphNote": "Use the staged crosswalk ID. The local graph has lesson-family skills for horizontal and vertical translations; it has no individual example-to-skill bindings. No hard prerequisite edge targets this example.",
+        "skillId": "math.us-hs.skill.graph-horizontal-translations-of-trigonometric-functions"
+      },
+      {
+        "number": 3,
+        "printedPages": "465",
+        "objective": "Graph a Vertical Shift",
+        "graphExampleId": "math.us-hs.example.im3.9.6.027",
+        "commonCore": "CCSS HSF-BF.B.3 (direct), CCSS HSF-IF.C.7E (direct)",
+        "moduleObjective": "IM3-M09-O07",
+        "worksheetExercises": "Example 3, problem 14 and Example 3, problem 17",
+        "graphNote": "Use the staged crosswalk ID. The local graph has lesson-family skills for horizontal and vertical translations; it has no individual example-to-skill bindings. No hard prerequisite edge targets this example.",
+        "skillId": "math.us-hs.skill.graph-vertical-translations-of-trigonometric-functions"
+      },
+      {
+        "number": 4,
+        "printedPages": "466–467",
+        "objective": "Model Translations of Trigonometric Functions",
+        "graphExampleId": "math.us-hs.example.im3.9.6.028",
+        "commonCore": "CCSS HSF-TF.B.5 (direct), CCSS HSF-BF.B.3 (direct), CCSS HSF-IF.C.7E (direct)",
+        "moduleObjective": "IM3-M09-O07",
+        "worksheetExercises": "Example 4, problem 19 and Example 4, problem 20",
+        "graphNote": "Use the staged crosswalk ID. The local graph has lesson-family skills for horizontal and vertical translations; it has no individual example-to-skill bindings. No hard prerequisite edge targets this example.",
+        "skillId": "math.us-hs.skill.graph-vertical-translations-of-trigonometric-functions"
+      },
+      {
+        "number": 5,
+        "printedPages": "468",
+        "objective": "Write a Trigonometric Function from a Graph",
+        "graphExampleId": "math.us-hs.example.im3.9.6.029",
+        "commonCore": "CCSS HSF-BF.B.3 (direct)",
+        "moduleObjective": "IM3-M09-O07",
+        "worksheetExercises": "Example 5, problem 21 and Example 5, problem 22",
+        "graphNote": "Use the staged crosswalk ID. The local graph has lesson-family skills for horizontal and vertical translations; it has no individual example-to-skill bindings. No hard prerequisite edge targets this example."
+      }
+    ]
+  },
+  {
+    "lesson": 7,
+    "examples": [
+      {
+        "number": 1,
+        "printedPages": "473",
+        "objective": "Evaluate an Inverse Trigonometric Function",
+        "graphExampleId": "math.us-hs.example.im3.9.7.030",
+        "commonCore": "CCSS F-TF.B.6 (component), CCSS F-TF.B.7 (component)",
+        "moduleObjective": "IM3-M09-O08",
+        "worksheetExercises": "Example 1, problem 1 and Example 1, problem 2",
+        "graphNote": "The local .032 example title is stale. The staged crosswalk identifies it as the principal-angle example. The skill link is lesson-family only. No hard prerequisite edge targets this example.",
+        "skillId": "math.us-hs.skill.find-values-of-angle-measures-by-using-inverse-trigonometric"
+      },
+      {
+        "number": 2,
+        "printedPages": "474",
+        "objective": "Evaluate a Composite Trigonometric Expression",
+        "graphExampleId": "math.us-hs.example.im3.9.7.031",
+        "commonCore": "CCSS HSF-BF.A.1C (component), CCSS F-TF.B.6 (component)",
+        "moduleObjective": "IM3-M09-O08",
+        "worksheetExercises": "Example 2, problem 13 and Example 2, problem 14",
+        "graphNote": "The local .032 example title is stale. The staged crosswalk identifies it as the principal-angle example. The skill link is lesson-family only. No hard prerequisite edge targets this example.",
+        "skillId": "math.us-hs.skill.find-values-of-angle-measures-by-using-inverse-trigonometric"
+      },
+      {
+        "number": 3,
+        "printedPages": "474",
+        "objective": "Find an Angle with a Calculator",
+        "graphExampleId": "math.us-hs.example.im3.9.7.032",
+        "commonCore": "CCSS F-TF.B.7 (component), CCSS F-TF.B.6 (component)",
+        "moduleObjective": "IM3-M09-O08",
+        "worksheetExercises": "Example 3, problem 19 and Example 3, problem 22",
+        "graphNote": "The local .032 example title is stale. The staged crosswalk identifies it as the principal-angle example. The skill link is lesson-family only. No hard prerequisite edge targets this example.",
+        "skillId": "math.us-hs.skill.find-values-of-angle-measures-by-using-inverse-trigonometric"
+      },
+      {
+        "number": 4,
+        "printedPages": "474",
+        "objective": "Model with an Inverse Trigonometric Function",
+        "graphExampleId": "math.us-hs.example.im3.9.7.033",
+        "commonCore": "CCSS F-TF.B.7 (direct), CCSS G-SRT.C.8 (direct)",
+        "moduleObjective": "IM3-M09-O08, IM3-M09-O09",
+        "worksheetExercises": "Example 4, problem 31 and Example 4, problem 32",
+        "graphNote": "The local .032 example title is stale. The staged crosswalk identifies it as the principal-angle example. The skill link is lesson-family only. No hard prerequisite edge targets this example.",
+        "skillId": "math.us-hs.skill.find-values-of-angle-measures-by-using-inverse-trigonometric"
+      }
+    ]
+  }
+]

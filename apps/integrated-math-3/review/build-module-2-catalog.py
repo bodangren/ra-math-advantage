@@ -18,6 +18,7 @@ MODULE_TITLES = {
     6: "Logarithmic Functions",
     7: "Rational Functions",
     8: "Inferential Statistics",
+    9: "Trigonometric Functions",
 }
 SCORES_DIR = (
     Path(__file__).resolve().parents[3]

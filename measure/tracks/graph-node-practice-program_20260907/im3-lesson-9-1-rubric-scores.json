@@ -1,0 +1,212 @@
+{
+  "lesson-9-1-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Places the initial side at the positive horizontal axis and draws the 200-degree rotation.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 1. Plots the direction and terminal side of 160 degrees. Correct and incorrect responses and grades restored after reload. The terminal side and any full turns restored with the response.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 4. Draws 185 degrees and distinguishes Quadrants II and III. Correct and incorrect responses and grades restored after reload. The terminal side and any full turns restored with the response.",
+      "critical": []
+    }
+  },
+  "lesson-9-1-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Draws one full turn and the remaining 115 degrees to show the full 475 degrees.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 7. Plots the 495-degree rotation and records one positive turn. Correct and incorrect responses and grades restored after reload. The terminal side and any full turns restored with the response.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 9. Plots the negative rotation and records one negative turn. Correct and incorrect responses and grades restored after reload. The terminal side and any full turns restored with the response.",
+      "critical": []
+    }
+  },
+  "lesson-9-1-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Uses addition and subtraction of 360 degrees to obtain both signs with the same terminal side.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 16. Supplies a different positive and negative coterminal angle for 65 degrees. Correct and incorrect responses and grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 22. Supplies a different positive and negative coterminal angle for −90 degrees. Correct and incorrect responses and grades restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-9-1-example-4": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows the degree-to-radian factor and simplification.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 34. Converts 140 degrees and enters an exact multiple of π. Correct and incorrect responses and grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 36. Converts −75 degrees and enters an exact multiple of π. Correct and incorrect responses and grades restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-9-1-example-5": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows the radian-to-degree factor and cancellation of π.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 49. Converts −3π/4 to degrees. Correct and incorrect responses and grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 50. Converts −7π/6 to degrees. Correct and incorrect responses and grades restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-9-1-example-6": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Finds the radius, converts the fractional turn to a radian angle, and computes the distance.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 52. Calculates the central angle and exact and approximate distance around the roundabout. Correct and incorrect responses and grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 53. Calculates the central angle, rotation direction, and distance traveled by a clock hand. Correct and incorrect responses and grades restored after reload.",
+      "critical": []
+    }
+  }
+}

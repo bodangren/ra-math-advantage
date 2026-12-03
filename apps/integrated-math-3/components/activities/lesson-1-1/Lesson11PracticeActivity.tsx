@@ -33,6 +33,7 @@ import {
   areaBetweenNormalBounds,
   normalRegionFromInputs,
 } from "@/lib/activities/statistical-display";
+import { StandardPositionAngle } from "./StandardPositionAngle";
 import { PopulationStatisticsTool } from "./PopulationStatisticsTool";
 import { PracticeSimulation } from "./PracticeSimulation";
 import {
@@ -154,6 +155,8 @@ export function Lesson11PracticeActivity({
   probabilitySimulation,
   populationStatistics,
   chartBuilder,
+  angleDrawing,
+  displayAngle,
   referenceChart,
   standardNormalTable,
   normalCdf,
@@ -1155,6 +1158,7 @@ export function Lesson11PracticeActivity({
         {chart}
         {fixedStatisticsDiagram}
         {normalRegion && <NormalCurve region={normalRegion} />}
+        {displayAngle && <StandardPositionAngle {...displayAngle} />}
       </>
     );
 
@@ -1312,6 +1316,22 @@ export function Lesson11PracticeActivity({
     >
       {prompt && <LessonMarkdownRenderer content={prompt} />}
       {fixedStatisticsDiagram}
+      {angleDrawing && (
+        <StandardPositionAngle
+          angle={(() => {
+            const angle = lesson11NumericInput(answers[angleDrawing.angleFieldId]);
+            return Math.abs(angle) < 360 ? angle : undefined;
+          })()}
+          revolutions={(() => {
+            if (!angleDrawing.revolutionsFieldId) return undefined;
+            const turns = lesson11NumericInput(answers[angleDrawing.revolutionsFieldId]);
+            return Number.isInteger(turns) ? turns : undefined;
+          })()}
+          onChange={
+            canEdit ? (angle) => update(angleDrawing.angleFieldId, String(angle)) : undefined
+          }
+        />
+      )}
       {chartBuilder && (
         <FrequencyChart
           axes={chartBuilder}

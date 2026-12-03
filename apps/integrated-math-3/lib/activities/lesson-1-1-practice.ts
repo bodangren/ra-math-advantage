@@ -1,3 +1,9 @@
+import {
+  coterminalInDirection,
+  readPiMultiple,
+  type StandardAngleDrawing,
+  type WorkedStandardAngle,
+} from "./angle-expressions";
 import type {
   ChartBuilder,
   ReferenceChart,
@@ -46,7 +52,14 @@ type Lesson11Field = {
   answer: ExpectedAnswer;
   options?: string[];
   reviewText?: true;
-  answerFormat?: "numberSet" | "factoredProduct" | "variableSet" | "numberList";
+  answerFormat?:
+    | "numberSet"
+    | "factoredProduct"
+    | "variableSet"
+    | "numberList"
+    | "piMultiple"
+    | "positiveCoterminal"
+    | "negativeCoterminal";
 };
 type PracticeTable = { rows: { input: string; fieldId: string }[] };
 type Lesson11Graph = {
@@ -131,6 +144,7 @@ export type Lesson11Practice = {
   familyRegression?: FamilyRegression & { expectedFamily: ModelFamily };
   populationStatistics?: PopulationStatisticsList[];
   chartBuilder?: ChartBuilder;
+  angleDrawing?: StandardAngleDrawing;
   referenceChart?: ReferenceChart;
   standardNormalTable?: boolean;
   normalCdf?: NormalCalculatorSetup;
@@ -151,6 +165,7 @@ export type Lesson11Example = {
   workedGraph?: Lesson11Graph;
   workedChart?: ReferenceChart;
   workedNormalRegion?: NormalArea;
+  workedAngle?: WorkedStandardAngle;
   guided: Lesson11Practice;
   independent: Lesson11Practice;
 };
@@ -166,10 +181,12 @@ export type Lesson11PublicProps = {
   familyRegression?: FamilyRegression;
   populationStatistics?: PopulationStatisticsList[];
   chartBuilder?: ChartBuilder;
+  angleDrawing?: StandardAngleDrawing;
   referenceChart?: ReferenceChart;
   standardNormalTable?: boolean;
   normalCdf?: NormalCalculatorSetup;
   normalRegion?: NormalArea;
+  displayAngle?: WorkedStandardAngle;
   probabilitySimulation?: ProbabilitySimulationSetup;
   verification?: string;
   table?: PracticeTable;
@@ -268,6 +285,7 @@ export function publicLesson11Practice(practice: Lesson11Practice): Lesson11Publ
       ? { populationStatistics: practice.populationStatistics }
       : {}),
     ...(practice.chartBuilder ? { chartBuilder: practice.chartBuilder } : {}),
+    ...(practice.angleDrawing ? { angleDrawing: practice.angleDrawing } : {}),
     ...(practice.referenceChart ? { referenceChart: practice.referenceChart } : {}),
     ...(practice.standardNormalTable ? { standardNormalTable: true } : {}),
     ...(practice.normalCdf ? { normalCdf: practice.normalCdf } : {}),
@@ -649,6 +667,26 @@ export function gradeLesson11Practice(
     if (answerFormat === "variableSet") {
       const actual = sortedVariableList(raw);
       return grade(id, actual !== undefined && actual === sortedVariableList(answer));
+    }
+    if (answerFormat === "piMultiple") {
+      const coefficient = readPiMultiple(raw);
+      const expected = readPiMultiple(answer);
+      return grade(
+        id,
+        expected !== undefined &&
+          coefficient !== undefined &&
+          Math.abs(coefficient - expected) < 1e-9,
+      );
+    }
+    if (
+      (answerFormat === "positiveCoterminal" || answerFormat === "negativeCoterminal") &&
+      typeof answer === "number"
+    ) {
+      const direction = answerFormat === "positiveCoterminal" ? 1 : -1;
+      const actual = lesson11NumericInput(
+        typeof raw === "string" ? raw.trim().replace(/°$/, "") : raw,
+      );
+      return grade(id, coterminalInDirection(actual, answer - direction * 360, direction));
     }
     if (answerFormat === "numberList") return grade(id, matchesPopulationList(raw, answer));
     if (answerFormat === "numberSet") {

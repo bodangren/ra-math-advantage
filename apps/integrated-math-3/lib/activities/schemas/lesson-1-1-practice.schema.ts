@@ -183,6 +183,14 @@ export const lesson11PracticePropsSchema = z
       .strict()
       .optional(),
     zeroTool: z.boolean().optional(),
+    angleDrawing: z
+      .object({ angleFieldId: z.string(), revolutionsFieldId: z.string().optional() })
+      .strict()
+      .optional(),
+    displayAngle: z
+      .object({ angle: z.number(), revolutions: z.number().int().optional() })
+      .strict()
+      .optional(),
     chartBuilder: z
       .union([
         z.object({ ...discreteStatisticalAxes, resultFieldIds: z.array(z.string()) }).strict(),
