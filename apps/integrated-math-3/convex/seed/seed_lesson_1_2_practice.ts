@@ -27,6 +27,7 @@ import { lesson53Examples } from "../../curriculum/lesson-5-3-revised";
 import { lesson54Examples } from "../../curriculum/lesson-5-4-revised";
 import { lesson55Examples } from "../../curriculum/lesson-5-5-revised";
 import { lesson61Examples } from "../../curriculum/lesson-6-1-revised";
+import { lesson62EqualityLearn, lesson62Examples } from "../../curriculum/lesson-6-2-revised";
 import type { Lesson11Example } from "../../lib/activities/lesson-1-1-practice";
 import {
   LESSON11_COMPONENT,
@@ -523,6 +524,22 @@ export async function seedLesson61PracticeV2(
     description:
       "Students convert exponential and logarithmic equations, analyze log graphs, and find inverse models.",
     examples: lesson61Examples,
+  });
+}
+
+export async function seedLesson62PracticeV2(
+  ctx: MutationCtx,
+  lessonId: Id<"lessons">,
+  now = Date.now(),
+): Promise<Id<"lesson_versions">> {
+  return seedLessonPracticeV2(ctx, lessonId, now, {
+    moduleNumber: 6,
+    lessonNumber: 2,
+    title: "Properties of Logarithms",
+    description:
+      "Students solve logarithmic equations and apply the product, quotient, and power properties.",
+    examples: lesson62Examples,
+    revisedLearn: { title: "Learn: Logarithmic Equations", markdown: lesson62EqualityLearn },
   });
 }
 

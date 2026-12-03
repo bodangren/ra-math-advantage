@@ -36,8 +36,9 @@ const exampleCounts = {
   "5-4": 9,
   "5-5": 2,
   "6-1": 8,
+  "6-2": 6,
 };
-assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=6-1.");
+assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=6-2.");
 const lessonNumber = Number(lesson.split("-")[1]);
 const lesson18Examples =
   lesson === "1-8" ? (await import("../curriculum/lesson-1-8-revised.ts")).lesson18Examples : [];
@@ -761,6 +762,7 @@ try {
                 "5-4",
                 "5-5",
                 "6-1",
+                "6-2",
               ].includes(lesson)
             ) {
               const overflows = await content

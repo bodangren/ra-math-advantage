@@ -101,7 +101,10 @@
         "objective": "Solve by Using Exponential Form",
         "graphExampleId": "math.us-hs.example.im3.6.2.012",
         "commonCore": "CCSS HSF-BF.B.5 (direct)",
-        "moduleObjective": "IM3-M06-O04"
+        "moduleObjective": "IM3-M06-O04",
+        "worksheetExercises": "2 and 3",
+        "skillId": "math.us-hs.skill.write-logarithmic-expressions-in-exponential-form-and-write",
+        "graphNote": "This example directly uses the logarithm definition. The explicit symbol conversion supports solving the equation."
       },
       {
         "number": 2,
@@ -109,7 +112,10 @@
         "objective": "Solve by Equating Logarithm Arguments",
         "graphExampleId": "math.us-hs.example.im3.6.2.013",
         "commonCore": "CCSS HSF-BF.B.5 (component), A-REI.A.1 (component)",
-        "moduleObjective": "IM3-M06-O04"
+        "moduleObjective": "IM3-M06-O04",
+        "worksheetExercises": "7 and 12",
+        "skillId": "math.us-hs.skill.solve-logarithmic-equations-using-properties-of-equality",
+        "graphNote": "Check both original logarithm arguments. The staged equation skill has no hard prerequisite edge from the property chapter."
       },
       {
         "number": 3,
@@ -117,7 +123,10 @@
         "objective": "Approximate Logarithms Using Known Values",
         "graphExampleId": "math.us-hs.example.im3.6.2.009",
         "commonCore": "CCSS HSF-BF.B.5 (component)",
-        "moduleObjective": "IM3-M06-O03"
+        "moduleObjective": "IM3-M06-O03",
+        "worksheetExercises": "13 and 14",
+        "skillId": "math.us-hs.skill.expand-and-condense-logarithmic-expressions",
+        "graphNote": "Direct application of the Product Property. The exact practice does not assess condensing."
       },
       {
         "number": 4,
@@ -125,7 +134,10 @@
         "objective": "Approximate Logarithms Using Known Values",
         "graphExampleId": "math.us-hs.example.im3.6.2.010",
         "commonCore": "CCSS HSF-BF.B.5 (component)",
-        "moduleObjective": "IM3-M06-O03"
+        "moduleObjective": "IM3-M06-O03",
+        "worksheetExercises": "15 and 16",
+        "skillId": "math.us-hs.skill.expand-and-condense-logarithmic-expressions",
+        "graphNote": "Direct application of the Quotient Property. The exact practice does not assess condensing."
       },
       {
         "number": 5,
@@ -133,7 +145,10 @@
         "objective": "Approximate a Logarithm with the Power Rule",
         "graphExampleId": "math.us-hs.example.im3.6.2.011",
         "commonCore": "CCSS HSF-BF.B.5 (component)",
-        "moduleObjective": "IM3-M06-O03"
+        "moduleObjective": "IM3-M06-O03",
+        "worksheetExercises": "19 and 23",
+        "skillId": "math.us-hs.skill.expand-and-condense-logarithmic-expressions",
+        "graphNote": "Direct application of the Power Property. The planner labels this example as change of base. Reveal p. 271 shows the Power Property."
       },
       {
         "number": 6,
@@ -141,7 +156,10 @@
         "objective": "Use a Logarithmic Equation to Model Sound",
         "graphExampleId": "math.us-hs.example.im3.6.2.014",
         "commonCore": "CCSS HSF-BF.B.5 (direct), HSA-CED.A.1 (direct)",
-        "moduleObjective": "IM3-M06-O04"
+        "moduleObjective": "IM3-M06-O04",
+        "worksheetExercises": "25 and 26",
+        "skillId": "math.us-hs.skill.solve-logarithmic-equations-using-properties-of-equality",
+        "graphNote": "Uses a contextual intensity ratio and the logarithm definition. The staged course graph has no exact contextual skill binding."
       }
     ]
   },

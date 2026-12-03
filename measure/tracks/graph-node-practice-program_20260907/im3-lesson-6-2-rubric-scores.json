@@ -1,0 +1,212 @@
+{
+  "lesson-6-2-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Uses the definition, rewrites the base as a power, and checks the evaluated root.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 2. Requires the exponential equation and the power-of-a-power calculation. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 3. Requires the equivalent exponential equation, the power steps, and the final root. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-6-2-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows the valid domain, solves the quadratic, and checks both arguments at both candidates.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 7. Requires each original argument in its own field and the one admissible solution. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 12. Requires both candidates, all four checks, and the valid fractional solution. Accepts either order in the candidate set. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-6-2-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Factors the original argument and uses the given logarithm to find the sum.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 14. Requires the factorization and expansion before applying the supplied approximation. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 13. Requires three factors, the expanded expression, and the sum of the supplied values. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-6-2-example-4": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Writes the quotient of two terms and subtracts the supplied log value in the correct order.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 15. Requires the expanded quotient and negative approximation. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 16. Requires the power, expansion, and positive approximation. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-6-2-example-5": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Rewrites the argument as a power and uses the exponent as the multiplier.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 19. Requires the power, the expanded logarithm, and the estimated value. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 23. Requires the fourth power, the expansion, and the result from the supplied log. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-6-2-example-6": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Converts the decibel equation to exponential form and checks the choir size against the original model.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 25. Requires the intensity model, exponential form, and both powers of ten. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 26. Requires the original and one-tenth amplitudes, then the corresponding magnitude. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  }
+}
