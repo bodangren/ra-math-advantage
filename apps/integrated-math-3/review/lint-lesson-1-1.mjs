@@ -28,8 +28,9 @@ const exampleCounts = {
   "4-2": 6,
   "4-3": 6,
   "4-4": 7,
+  "4-5": 7,
 };
-assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=4-4.");
+assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=4-5.");
 const lessonNumber = Number(lesson.split("-")[1]);
 const lesson18Examples =
   lesson === "1-8" ? (await import("../curriculum/lesson-1-8-revised.ts")).lesson18Examples : [];
@@ -665,9 +666,19 @@ try {
               );
             }
             if (
-              ["2-4", "2-5", "3-2", "3-3", "3-4", "3-5", "4-1", "4-2", "4-3", "4-4"].includes(
-                lesson,
-              )
+              [
+                "2-4",
+                "2-5",
+                "3-2",
+                "3-3",
+                "3-4",
+                "3-5",
+                "4-1",
+                "4-2",
+                "4-3",
+                "4-4",
+                "4-5",
+              ].includes(lesson)
             ) {
               const overflows = await content
                 .locator(".katex-display")
@@ -702,6 +713,11 @@ try {
               assert.equal(await curves.count(), [0, 0, 1, 1, 1, 3, 2, 1][number]);
               if ([2, 3, 5, 6].includes(number)) await content.getByRole("table").first().waitFor();
               if (number === 4) await graph.locator(".function-shade").waitFor();
+            }
+            if (lesson === "4-5" && number === 5) {
+              const diagram = content.getByRole("img", { name: /Triangle pennant/ });
+              await diagram.waitFor();
+              assert.ok(await diagram.evaluate((img) => img.complete && img.naturalWidth > 0));
             }
             if (lesson === "3-5") {
               if (number === 2 || number === 3) await content.getByRole("table").first().waitFor();

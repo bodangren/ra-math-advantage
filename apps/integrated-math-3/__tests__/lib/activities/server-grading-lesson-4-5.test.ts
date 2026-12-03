@@ -1,0 +1,80 @@
+import { describe, expect, it } from "vitest";
+import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core";
+import { lesson45Examples } from "@/curriculum/lesson-4-5-revised";
+import { LESSON11_COMPONENT, publicLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
+import { gradeServerOwnedSubmission } from "@/lib/activities/server-grading";
+
+type Mode = "guided" | "independent";
+
+function responses(exampleNumber: number, mode: Mode) {
+  return Object.fromEntries(
+    lesson45Examples[exampleNumber - 1][mode].fields.map(({ id, answer }) => [
+      id,
+      Array.isArray(answer)
+        ? answer[0]
+        : typeof answer === "object"
+          ? "polynomial" in answer
+            ? answer.polynomial
+            : answer.value
+          : answer,
+    ]),
+  );
+}
+
+function grade(number: number, mode: Mode, answers: Record<string, unknown>) {
+  const activityId = `lesson-4-5-${number}-${mode}`;
+  return gradeServerOwnedSubmission(
+    {
+      id: activityId,
+      stableActivityId: `math.im3.lesson.4.5.example-${number}.${mode}`,
+      componentKey: LESSON11_COMPONENT,
+      props: {},
+    },
+    buildPracticeSubmissionEnvelope({
+      activityId,
+      mode: mode === "guided" ? "guided_practice" : "independent_practice",
+      answers: {
+        ...answers,
+      },
+    }),
+  );
+}
+
+describe("Lesson 4.5 server grading", () => {
+  it.each(["guided", "independent"] as const)("grades each required %s response", (mode) => {
+    for (const example of lesson45Examples) {
+      const answers = responses(example.number, mode);
+      const correct = grade(example.number, mode, answers);
+      expect(correct.maxScore).toBe(example[mode].fields.length);
+      expect(correct.score, `Example ${example.number}`).toBe(correct.maxScore);
+      const part = example[mode].fields[0].id;
+      const wrong = grade(example.number, mode, { ...answers, [part]: "12345" });
+      expect(wrong.submissionData.parts.find(({ partId }) => partId === part)?.isCorrect).toBe(
+        false,
+      );
+      expect(JSON.stringify(publicLesson11Practice(example[mode]))).not.toMatch(
+        /"(answer|polynomial)"\s*:/,
+      );
+    }
+  });
+
+  it("checks principal roots, exact products, and reduced denominators", () => {
+    const examples = [
+      [1, "guided", "guided-simplified", "2ab*sqrt(2)", false],
+      [3, "guided", "guided-answer", "4sqrt(7x)-sqrt(14)", false],
+      [5, "independent", "exact-area", "60+36sqrt(2)+20sqrt(3)+36sqrt(6)", false],
+      [5, "independent", "exact-area", "18sqrt(6)+18sqrt(2)+30+10sqrt(3)", true],
+      [6, "independent", "exact-form", "sqrt(7x)/sqrt(10x^3)", false],
+      [7, "independent", "exact-form", "x(3+sqrt(2))", true],
+    ] as const;
+    for (const [number, mode, field, answer, correct] of examples) {
+      const result = grade(number, mode, {
+        ...responses(number, mode),
+        [field]: answer,
+      });
+      expect(result.submissionData.parts.find(({ partId }) => partId === field)?.isCorrect).toBe(
+        correct,
+      );
+    }
+  });
+});

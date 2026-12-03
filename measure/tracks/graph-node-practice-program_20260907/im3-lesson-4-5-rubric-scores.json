@@ -1,0 +1,247 @@
+{
+  "lesson-4-5-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Extracts perfect powers and gives the conditions for the even root.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Requires the perfect-fourth-power factors, principal root, and absolute value. The signed-in app restored the correct and incorrect grades and the typed response.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Requires a fresh cube-root factorization and a signed exact result. The signed-in app restored the correct and incorrect grades and the typed response.",
+      "critical": []
+    }
+  },
+  "lesson-4-5-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Uses the product and quotient properties. Corrects the printed denominator to 2|z|.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Requires the reduced radicand and principal square root in Word exercise 8. The signed-in app restored the correct and incorrect grades and the typed response.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Requires the original restriction and exact quotient in Word exercise 10. The signed-in app restored the correct and incorrect grades and the typed response.",
+      "critical": []
+    }
+  },
+  "lesson-4-5-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Simplifies each radical before combining terms with the same radicand.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 15 and grades the intermediate terms and result. The signed-in app restored the correct and incorrect grades and the typed response.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 16 and requires the signed exact result. The signed-in app restored the correct and incorrect grades and the typed response.",
+      "critical": []
+    }
+  },
+  "lesson-4-5-example-4": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Multiplies both coefficients and radicands, then extracts the correct fifth powers.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 19. Requires the shared domain, product, and absolute value in the result. The signed-in app restored the correct and incorrect grades and the typed response.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses a fresh fifth-root product. Requires the factored radicand and signed exact result. The signed-in app restored the correct and incorrect grades and the typed response.",
+      "critical": []
+    }
+  },
+  "lesson-4-5-example-5": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows the labeled pennant, the perpendicular height, all products, and the exact area.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 23 and requires both runway areas and their sum. The signed-in app restored the correct and incorrect grades and the typed response.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Adapts Word exercise 28 to triangle area. Requires the setup, four products, exact area, and units. The signed-in app restored the correct and incorrect grades and the typed response.",
+      "critical": []
+    }
+  },
+  "lesson-4-5-example-6": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Starts with the whole quotient under the cube root, verifies its restriction, and rationalizes.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 31. Requires the radical multiplier and rational denominator. The signed-in app restored the correct and incorrect grades and the typed response.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 30. Requires the multiplier, denominator, and exact result with x>0. The signed-in app restored the correct and incorrect grades and the typed response.",
+      "critical": []
+    }
+  },
+  "lesson-4-5-example-7": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows the conjugate, the difference of squares, and the exact simplified quotient.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 37 and grades the conjugate and both products. The signed-in app restored the correct and incorrect grades and the typed response.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 38 and accepts the equivalent factored exact result. The signed-in app restored the correct and incorrect grades and the typed response.",
+      "critical": []
+    }
+  }
+}

@@ -303,49 +303,77 @@
         "printedPages": "193",
         "objective": "Simplify Products of Radicals",
         "graphExampleId": "math.us-hs.example.im3.4.5.022",
-        "moduleObjective": "IM3-M04-O07"
+        "moduleObjective": "IM3-M04-O07",
+        "worksheetExercises": "5 and 6",
+        "commonCore": "CCSS N-RN.A.2, direct alignment",
+        "skillId": "math.us-hs.skill.simplify-radical-expressions",
+        "graphNote": "Earlier work with principal roots and exact radical forms supports this task. The staged skill has no hard prerequisite edge. Exact signed-in mastery credit is pending."
       },
       {
         "number": 2,
         "printedPages": "194",
         "objective": "Simplify Quotients with Radicals",
         "graphExampleId": "math.us-hs.example.im3.4.5.023",
-        "moduleObjective": "IM3-M04-O07"
+        "moduleObjective": "IM3-M04-O07",
+        "worksheetExercises": "8 and 10",
+        "commonCore": "CCSS N-RN.A.2, direct alignment",
+        "skillId": "math.us-hs.skill.simplify-radical-expressions",
+        "graphNote": "Earlier work with principal roots and exact radical forms supports this task. The staged skill has no hard prerequisite edge. Exact signed-in mastery credit is pending."
       },
       {
         "number": 3,
         "printedPages": "195",
         "objective": "Add and Subtract Radical Expressions",
         "graphExampleId": "math.us-hs.example.im3.4.5.024",
-        "moduleObjective": "IM3-M04-O07"
+        "moduleObjective": "IM3-M04-O07",
+        "worksheetExercises": "15 and 16",
+        "commonCore": "CCSS N-RN.A.2, component coverage",
+        "skillId": "math.us-hs.skill.add-subtract-and-multiply-radicals",
+        "graphNote": "Earlier work with principal roots and exact radical forms supports this task. The staged skill has no hard prerequisite edge. Exact signed-in mastery credit is pending."
       },
       {
         "number": 4,
         "printedPages": "195",
         "objective": "Multiply Radical Expressions",
         "graphExampleId": "math.us-hs.example.im3.4.5.025",
-        "moduleObjective": "IM3-M04-O07"
+        "moduleObjective": "IM3-M04-O07",
+        "worksheetExercises": "19 and a fresh fifth-root problem",
+        "commonCore": "CCSS N-RN.A.2, component coverage",
+        "skillId": "math.us-hs.skill.add-subtract-and-multiply-radicals",
+        "graphNote": "Earlier work with principal roots and exact radical forms supports this task. The staged skill has no hard prerequisite edge. Exact signed-in mastery credit is pending."
       },
       {
         "number": 5,
         "printedPages": "196",
         "objective": "Real-World Radical Expressions",
         "graphExampleId": "math.us-hs.example.im3.4.5.026",
-        "moduleObjective": "IM3-M04-O07"
+        "moduleObjective": "IM3-M04-O07",
+        "worksheetExercises": "23 and 28 (triangle area adaptation)",
+        "commonCore": "CCSS N-RN.A.2, component coverage",
+        "skillId": "math.us-hs.skill.add-subtract-and-multiply-radicals",
+        "graphNote": "Earlier work with principal roots and exact radical forms supports this task. The staged skill has no hard prerequisite edge. Exact signed-in mastery credit is pending."
       },
       {
         "number": 6,
         "printedPages": "197",
         "objective": "Divide and Rationalize",
         "graphExampleId": "math.us-hs.example.im3.4.5.027",
-        "moduleObjective": "IM3-M04-O07"
+        "moduleObjective": "IM3-M04-O07",
+        "worksheetExercises": "31 and 30",
+        "commonCore": "CCSS N-RN.A.2, component coverage",
+        "skillId": "math.us-hs.skill.divide-and-simplify-radical-expressions-by-rationalizing-the",
+        "graphNote": "Earlier work with principal roots and exact radical forms supports this task. The staged skill has no hard prerequisite edge. Exact signed-in mastery credit is pending."
       },
       {
         "number": 7,
         "printedPages": "198",
         "objective": "More Complex Rationalization",
         "graphExampleId": "math.us-hs.example.im3.4.5.028",
-        "moduleObjective": "IM3-M04-O07"
+        "moduleObjective": "IM3-M04-O07",
+        "worksheetExercises": "37 and 38",
+        "commonCore": "CCSS N-RN.A.2, component coverage",
+        "skillId": "math.us-hs.skill.divide-and-simplify-radical-expressions-by-rationalizing-the",
+        "graphNote": "Earlier work with principal roots and exact radical forms supports this task. The staged skill has no hard prerequisite edge. Exact signed-in mastery credit is pending."
       }
     ]
   },

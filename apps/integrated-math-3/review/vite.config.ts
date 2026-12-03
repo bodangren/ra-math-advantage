@@ -136,6 +136,7 @@ function reviewMiddleware(req: IncomingMessage, res: ServerResponse, next: () =>
 
 export default defineConfig({
   root: fileURLToPath(new URL("./", import.meta.url)),
+  publicDir: join(app, "public"),
   plugins: [
     react(),
     {
