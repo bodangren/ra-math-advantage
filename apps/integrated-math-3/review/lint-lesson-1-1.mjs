@@ -45,8 +45,9 @@ const exampleCounts = {
   "7-3": 5,
   "7-4": 5,
   "7-5": 5,
+  "7-6": 7,
 };
-assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=7-5.");
+assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=7-6.");
 const lessonNumber = Number(lesson.split("-")[1]);
 const lesson18Examples =
   lesson === "1-8" ? (await import("../curriculum/lesson-1-8-revised.ts")).lesson18Examples : [];
@@ -847,6 +848,7 @@ try {
                 "7-3",
                 "7-4",
                 "7-5",
+                "7-6",
               ].includes(lesson)
             ) {
               const overflows = await content
@@ -1003,6 +1005,12 @@ try {
                 await graph.locator(".function-curve").first().waitFor();
                 assert.equal(await graph.locator(".function-curve").count(), number === 5 ? 2 : 1);
               }
+            }
+            if (lesson === "7-6" && number === 6) {
+              await content.getByRole("table").waitFor();
+              const source = content.getByRole("img", { name: /^Reveal number line/ });
+              await source.waitFor();
+              assert.ok(await source.evaluate((image) => image.complete && image.naturalWidth > 0));
             }
             if (lesson === "7-3") {
               if (number === 2 || number === 3) {

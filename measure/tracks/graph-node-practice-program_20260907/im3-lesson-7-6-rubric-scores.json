@@ -1,0 +1,247 @@
+{
+  "lesson-7-6-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Uses the least common denominator, solves the resulting equation, and checks both sides of the original equation.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 3. Learners factor the denominators and check the result on both sides. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 4. Learners find the two excluded values, solve the equation, and verify both original sides. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-7-6-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Finds both candidates, rejects the original denominator zero, and checks the remaining solution.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word Mixed Exercise 45. Learners factor, test both numerator zeros in the original denominator, and reject the excluded candidate. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 9. Learners find an excluded candidate and identify the empty solution set. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-7-6-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Uses a mixture table and concentration equation. Checks numerator, denominator, and physical feasibility by substitution.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 13. Learners fill the mixture table, write and solve the equation, and check the concentration. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses a new mixture with the same objective. Learners construct the volume and active-ingredient totals and verify the 40% result. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-7-6-example-4": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Models travel times in both directions. Checks the positive wind speed by adding the two travel times.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 17. Learners write the time difference equation, calculate the two roots, and select a physical current speed. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 14. Learners find the physical airspeed and calculate the time difference with the new wind and airspeed. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-7-6-example-5": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Adds work rates and solves for the time of the second planter within its physical domain.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 15. Learners form the rate equation and retain the exact time before rounding. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 18. Learners build the joint work equation and compute the job time for one mower. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-7-6-example-6": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Marks the three critical values on the source number line, shows the four sign tests, and gives the strict-inequality solution.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 21. Learners grade the sign of the original difference on four intervals and enter the open solution intervals. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 24. Learners test all five intervals and exclude both poles and both zeros from the solution. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-7-6-example-7": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Applies the cost inequality to the algebraic domain and the positive integer context. Checks the cost at the minimum.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 25. Learners write the inequality, retain the algebraic solution, and find the first valid whole count. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 26. Learners calculate fixed cost and use the strict inequality to find the minimum number of tickets. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  }
+}

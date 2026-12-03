@@ -36,6 +36,7 @@ import { lesson72Examples } from "../../curriculum/lesson-7-2-revised";
 import { lesson73Examples, lesson73ReciprocalLearn } from "../../curriculum/lesson-7-3-revised";
 import { lesson74Examples, lesson74AsymptoteLearn } from "../../curriculum/lesson-7-4-revised";
 import { lesson75Examples } from "../../curriculum/lesson-7-5-revised";
+import { lesson76Examples } from "../../curriculum/lesson-7-6-revised";
 import type { Lesson11Example } from "../../lib/activities/lesson-1-1-practice";
 import {
   LESSON11_COMPONENT,
@@ -679,6 +680,21 @@ export async function seedLesson75PracticeV2(
     title: "Variation",
     description: "Students build and solve direct, joint, inverse, and combined variation models.",
     examples: lesson75Examples,
+  });
+}
+
+export async function seedLesson76PracticeV2(
+  ctx: MutationCtx,
+  lessonId: Id<"lessons">,
+  now = Date.now(),
+): Promise<Id<"lesson_versions">> {
+  return seedLessonPracticeV2(ctx, lessonId, now, {
+    moduleNumber: 7,
+    lessonNumber: 6,
+    title: "Solving Rational Equations and Inequalities",
+    description:
+      "Students solve rational equations and inequalities and check original domains and contexts.",
+    examples: lesson76Examples,
   });
 }
 

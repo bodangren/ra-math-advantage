@@ -308,7 +308,10 @@
         "objective": "Solve Rational Equations",
         "graphExampleId": "math.us-hs.example.im3.7.6.025",
         "commonCore": "CCSS HSA-REI.A.2 (direct)",
-        "moduleObjective": "IM3-M07-O08"
+        "moduleObjective": "IM3-M07-O08",
+        "worksheetExercises": "3 and 4",
+        "graphNote": "Grade the factored least common denominator and test both sides of each original equation.",
+        "skillId": "math.us-hs.skill.solve-rational-equations-in-one-variable"
       },
       {
         "number": 2,
@@ -316,7 +319,10 @@
         "objective": "Solve More Complex Rational Equations",
         "graphExampleId": "math.us-hs.example.im3.7.6.026",
         "commonCore": "CCSS HSA-REI.A.2 (direct)",
-        "moduleObjective": "IM3-M07-O08"
+        "moduleObjective": "IM3-M07-O08",
+        "worksheetExercises": "9 and mixed exercise 45",
+        "graphNote": "Reject roots that make an original denominator zero. The Independent example has no solution.",
+        "skillId": "math.us-hs.skill.solve-rational-equations-in-one-variable"
       },
       {
         "number": 3,
@@ -324,7 +330,10 @@
         "objective": "Solve a Rational Equation for a Mixture",
         "graphExampleId": "math.us-hs.example.im3.7.6.027",
         "commonCore": "CCSS HSA-CED.A.1 (direct), HSA-REI.A.2 (component)",
-        "moduleObjective": "IM3-M07-O08"
+        "moduleObjective": "IM3-M07-O08",
+        "worksheetExercises": "13",
+        "graphNote": "Word exercise 13 provides the Guided mixture. The Independent task uses a fresh mixture because the workbook has no second equivalent mixture task.",
+        "skillId": "math.us-hs.skill.solve-rational-equations-in-one-variable"
       },
       {
         "number": 4,
@@ -332,7 +341,10 @@
         "objective": "Solve a Rational Equation for Distance Rates",
         "graphExampleId": "math.us-hs.example.im3.7.6.028",
         "commonCore": "CCSS HSA-CED.A.1 (direct), HSA-REI.A.2 (component)",
-        "moduleObjective": "IM3-M07-O08"
+        "moduleObjective": "IM3-M07-O08",
+        "worksheetExercises": "17 and 14",
+        "graphNote": "Use separate travel rates and reject algebraic roots that do not describe a physical velocity.",
+        "skillId": "math.us-hs.skill.solve-rational-equations-in-one-variable"
       },
       {
         "number": 5,
@@ -340,7 +352,10 @@
         "objective": "Solve a Rational Equation for Work Rates",
         "graphExampleId": "math.us-hs.example.im3.7.6.029",
         "commonCore": "CCSS HSA-CED.A.1 (direct), HSA-REI.A.2 (component)",
-        "moduleObjective": "IM3-M07-O08"
+        "moduleObjective": "IM3-M07-O08",
+        "worksheetExercises": "15 and 18",
+        "graphNote": "Use work per unit time and add the simultaneous work rates. This lesson also contains a graph-solving skill. Word exercise 41 assesses it. The printed Worked sequence uses algebra.",
+        "skillId": "math.us-hs.skill.solve-rational-equations-in-one-variable"
       },
       {
         "number": 6,
@@ -348,7 +363,10 @@
         "objective": "Solve a Rational Inequality",
         "graphExampleId": "math.us-hs.example.im3.7.6.030",
         "commonCore": "CCSS HSA-CED.A.1 (component)",
-        "moduleObjective": "IM3-M07-O08"
+        "moduleObjective": "IM3-M07-O08",
+        "worksheetExercises": "21 and 24",
+        "graphNote": "Use the zeros and original excluded values to test intervals. Clearing an unknown-sign denominator directly is invalid.",
+        "skillId": "math.us-hs.skill.solve-rational-inequalities-in-one-variable"
       },
       {
         "number": 7,
@@ -356,7 +374,10 @@
         "objective": "Write and Solve a Rational Inequality in Context",
         "graphExampleId": "math.us-hs.example.im3.7.6.031",
         "commonCore": "CCSS HSA-CED.A.1 (direct), HSA-CED.A.3 (component)",
-        "moduleObjective": "IM3-M07-O08"
+        "moduleObjective": "IM3-M07-O08",
+        "worksheetExercises": "25 and 26",
+        "graphNote": "Separate the algebraic intervals from the positive integer context. Check whether each inequality is strict before selecting a minimum.",
+        "skillId": "math.us-hs.skill.solve-rational-inequalities-in-one-variable"
       }
     ]
   }
