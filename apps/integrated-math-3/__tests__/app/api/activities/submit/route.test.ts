@@ -1,3 +1,4 @@
+import { ConvexError } from "convex/values";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
@@ -239,8 +240,14 @@ describe("POST /api/activities/submit", () => {
     );
   });
 
-  it("returns a safe HTTP 409 for an exact idempotency conflict", async () => {
-    mocks.fetchInternalMutation.mockRejectedValueOnce(new Error("idempotency_conflict"));
+  it.each([
+    new Error("idempotency_conflict"),
+    Object.assign(new ConvexError("idempotency_conflict"), { message: "Convex server failure" }),
+    new Error(
+      "[Request ID: 0b249ab2aa2f689b] Server Error\nUncaught Error: idempotency_conflict\n    at legacySubmitActivityHandler (../../convex/activities.ts:2533:6)\n",
+    ),
+  ])("returns a safe HTTP 409 for an exact idempotency conflict (%s)", async (error) => {
+    mocks.fetchInternalMutation.mockRejectedValueOnce(error);
 
     const response = await POST(makeRequest(GENERIC_ENVELOPE));
 
@@ -248,6 +255,22 @@ describe("POST /api/activities/submit", () => {
     await expect(response.json()).resolves.toEqual({
       error: "Idempotency key was already used for a different submission",
     });
+  });
+
+  it.each([
+    new Error("database error mentioning idempotency_conflict"),
+    new Error(
+      "[Request ID: 0b249ab2aa2f689b] Server Error\nUncaught Error: idempotency_conflict while checking a different record",
+    ),
+    Object.assign(new ConvexError("phase_already_completed"), { message: "idempotency_conflict" }),
+    Object.assign(new ConvexError({ code: "idempotency_conflict" }), {
+      message: "idempotency_conflict",
+    }),
+  ])("retains a safe HTTP 500 for an unrelated error (%s)", async (error) => {
+    mocks.fetchInternalMutation.mockRejectedValueOnce(error);
+    const response = await POST(makeRequest(GENERIC_ENVELOPE));
+    expect(response.status).toBe(500);
+    await expect(response.json()).resolves.toEqual({ error: "Failed to submit activity" });
   });
 });
 

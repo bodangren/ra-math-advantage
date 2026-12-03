@@ -1,3 +1,4 @@
+import { ConvexError } from "convex/values";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
@@ -89,10 +90,12 @@ export async function POST(request: Request) {
         : { nextPhaseUnlocked: resultRecord.nextPhaseUnlocked }),
     });
   } catch (error) {
-    console.error("Phase completion failed", error);
-    if (error instanceof Error && PHASE_COMPLETION_CONFLICTS.has(error.message)) {
+    const code =
+      error instanceof ConvexError ? error.data : error instanceof Error && error.message;
+    if (typeof code === "string" && PHASE_COMPLETION_CONFLICTS.has(code)) {
       return NextResponse.json({ error: "Phase completion conflict" }, { status: 409 });
     }
+    console.error("Phase completion failed", error);
     return NextResponse.json({ error: "Phase completion failed" }, { status: 500 });
   }
 }

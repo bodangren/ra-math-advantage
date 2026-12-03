@@ -1,3 +1,4 @@
+import { ConvexError } from "convex/values";
 import { NextResponse } from "next/server";
 import { requireStudentRequestClaims } from "@/lib/auth/server";
 import { fetchInternalMutation, fetchInternalQuery, internal } from "@/lib/convex/server";
@@ -5,6 +6,11 @@ import {
   practiceSubmissionEnvelopeSchema,
   PRACTICE_CONTRACT_VERSION,
 } from "@math-platform/practice-core/contract";
+
+const IDEMPOTENCY_CONFLICT = "idempotency_conflict";
+// Convex wraps the legacy mutation's plain Error without structured error data.
+const WRAPPED_IDEMPOTENCY_CONFLICT =
+  /^\[Request ID: [0-9a-f]+\] Server Error\r?\nUncaught Error: idempotency_conflict(?:\r?\n|$)/;
 
 export async function GET(request: Request) {
   const claims = await requireStudentRequestClaims(request);
@@ -87,7 +93,13 @@ export async function POST(request: Request) {
       { headers: { "Cache-Control": "private, no-store" } },
     );
   } catch (error) {
-    if (error instanceof Error && error.message === "idempotency_conflict") {
+    const isConflict =
+      error instanceof ConvexError
+        ? error.data === IDEMPOTENCY_CONFLICT
+        : error instanceof Error &&
+          (error.message === IDEMPOTENCY_CONFLICT ||
+            WRAPPED_IDEMPOTENCY_CONFLICT.test(error.message));
+    if (isConflict) {
       return NextResponse.json(
         { error: "Idempotency key was already used for a different submission" },
         { status: 409 },

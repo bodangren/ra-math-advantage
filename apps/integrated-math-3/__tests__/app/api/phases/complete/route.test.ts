@@ -1,3 +1,4 @@
+import { ConvexError } from "convex/values";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mockRequireStudentRequestClaims = vi.fn();
@@ -180,6 +181,19 @@ describe("POST /api/phases/complete", () => {
     },
   );
 
+  it.each(["idempotency_conflict", "phase_already_completed"])(
+    "maps the exact Convex data code %s even when the message is wrapped",
+    async (code) => {
+      mockFetchInternalMutation.mockRejectedValueOnce(
+        Object.assign(new ConvexError(code), { message: "Convex server failure" }),
+      );
+      const response = await post(makeRequest(VALID_BODY));
+
+      expect(response.status).toBe(409);
+      await expect(response.json()).resolves.toStrictEqual({ error: "Phase completion conflict" });
+    },
+  );
+
   it("does not expose an unexpected mutation error as a conflict", async () => {
     mockFetchInternalMutation.mockRejectedValueOnce(
       new Error("database error: idempotency_conflict while checking another record"),
@@ -187,6 +201,18 @@ describe("POST /api/phases/complete", () => {
 
     const response = await post(makeRequest(VALID_BODY));
 
+    expect(response.status).toBe(500);
+    await expect(response.json()).resolves.toStrictEqual({ error: "Phase completion failed" });
+  });
+
+  it.each([
+    new ConvexError("phase_already_completed for a different lesson"),
+    Object.assign(new ConvexError({ code: "phase_already_completed" }), {
+      message: "phase_already_completed",
+    }),
+  ])("retains a safe 500 for unrelated Convex error data (%s)", async (error) => {
+    mockFetchInternalMutation.mockRejectedValueOnce(error);
+    const response = await post(makeRequest(VALID_BODY));
     expect(response.status).toBe(500);
     await expect(response.json()).resolves.toStrictEqual({ error: "Phase completion failed" });
   });
