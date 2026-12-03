@@ -509,7 +509,7 @@
       "objective": "Factor a quadratic over the complex numbers. Use the zero-product property and verify both conjugate roots.",
       "worked": {
         "status": "fails",
-        "finding": "Worked takes square roots of x² = −4. It obtains and checks ±2i, but it never factors. Show x² + 4 = (x + 2i)(x − 2i). Then set each factor equal to zero and check both roots."
+        "finding": "Worked takes square roots of x² = −4. It obtains and checks ±2i, but it never factors. The textbook uses x² = −144. Show x² + 144 = (x + 12i)(x − 12i). Then set each factor equal to zero and check both roots."
       },
       "guided": {
         "status": "missing",

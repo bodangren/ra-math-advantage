@@ -1,5 +1,6 @@
 import { lesson12Examples } from "../../curriculum/lesson-1-2-revised";
 import { lesson13Examples } from "../../curriculum/lesson-1-3-revised";
+import { lesson14Examples } from "../../curriculum/lesson-1-4-revised";
 import type { Lesson11Example } from "../../lib/activities/lesson-1-1-practice";
 import {
   LESSON11_COMPONENT,
@@ -43,7 +44,7 @@ async function upsertActivity(
   example: Example,
   mode: Mode,
   now: number,
-  lessonNumber: 2 | 3 = 2,
+  lessonNumber: 2 | 3 | 4 = 2,
 ): Promise<Id<"activities">> {
   const stableActivityId = `math.im3.lesson.1.${lessonNumber}.example-${example.number}.${mode}`;
   const matches = await ctx.db
@@ -114,12 +115,27 @@ export async function seedLesson13PracticeV2(
   });
 }
 
+/** Add a published v2 for Lesson 1.4 with source Worked phases. */
+export async function seedLesson14PracticeV2(
+  ctx: MutationCtx,
+  lessonId: Id<"lessons">,
+  now = Date.now(),
+): Promise<Id<"lesson_versions">> {
+  return seedLessonPracticeV2(ctx, lessonId, now, {
+    lessonNumber: 4,
+    title: "Solving Quadratic Equations by Factoring",
+    description:
+      "Students solve quadratic equations by factoring through Worked, Guided, and Independent practice.",
+    examples: lesson14Examples,
+  });
+}
+
 async function seedLessonPracticeV2(
   ctx: MutationCtx,
   lessonId: Id<"lessons">,
   now: number,
   config: {
-    lessonNumber: 2 | 3;
+    lessonNumber: 2 | 3 | 4;
     title: string;
     description: string;
     examples: readonly Example[];

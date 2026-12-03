@@ -31702,7 +31702,7 @@
     },
     {
       "id": "math.im3.edge.m1.058",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.im3.skill.1.2.solve-quadratic-equations-by-graphing",
       "targetId": "math.im3.skill.1.4.solve-quadratic-equations-by-factoring",
       "weight": 0.5,
@@ -31714,11 +31714,11 @@
         "originalWeight": 0.6,
         "weightNormalization": "t5-review-remediation"
       },
-      "rationale": "Understanding roots from graphing supports factoring approach",
+      "rationale": "Graphing and factoring are alternate methods for solving quadratics. The Lesson 1-4 examples solve by factoring without a graph.",
       "sourceRefs": [
         {
           "source": "curriculum",
-          "note": "Module 1 lesson sequencing and content dependencies"
+          "note": "Reveal Integrated Math III, printed pp. 27–30, Lesson 1-4, Examples 1–7"
         }
       ]
     },

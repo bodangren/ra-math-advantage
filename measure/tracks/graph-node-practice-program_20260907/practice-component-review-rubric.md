@@ -101,4 +101,12 @@ node apps/integrated-math-3/review/lint-lesson-1-1.mjs --lesson=1-3
 
 Lesson 1-3 verifies display math in each Worked phase and the required response fields in both practice phases. It uses a Guided hint and submits a test response through each practice preview at both viewport widths. Use signed-in tests to verify saved grades and feedback.
 
+Run the same lint for all 21 Lesson 1-4 phases.
+
+```sh
+node apps/integrated-math-3/review/lint-lesson-1-1.mjs --lesson=1-4
+```
+
+Lesson 1-4 checks that each practice phase requires the responses for its factoring objective. The checks cover the setup, factorization, roots, and verification or interpretation. The browser checks also exercise the response fields and Guided hints.
+
 Use the lint output as evidence for the checks it exercised. A reviewer still checks mathematical accuracy, source alignment, and whether a cue does the student's work. Verify saved responses and grades through a signed-in student session.

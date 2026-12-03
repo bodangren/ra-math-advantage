@@ -50,6 +50,8 @@ function createContextHarness({
   lessonSlug,
   phaseNumber,
   phaseType = "worked_example",
+  phaseMetadata,
+  practiceSubmissionData,
   phaseSections = [
     {
       _id: "phase-sections:phase-four-teacher-source",
@@ -74,6 +76,8 @@ function createContextHarness({
   lessonSlug: string;
   phaseNumber: number;
   phaseType?: string;
+  phaseMetadata?: Record<string, number>;
+  practiceSubmissionData?: { status: string; mode: string };
   phaseSections?: Array<Record<string, unknown>>;
   sourceActivity?: Record<string, unknown>;
 }): ContextHarness {
@@ -99,6 +103,7 @@ function createContextHarness({
     lessonVersionId: LESSON_VERSION_ID,
     phaseNumber,
     phaseType,
+    metadata: phaseMetadata,
     createdAt: 1,
   };
   const standard = {
@@ -120,6 +125,9 @@ function createContextHarness({
             return phase;
           }
           if (table === "competency_standards" && index === "by_code") return standard;
+          if (table === "phase_sections" && index === "by_phase_version_and_sequence") {
+            return phaseSections[0] ?? null;
+          }
           return null;
         }),
         collect: vi.fn(async () => {
@@ -129,6 +137,9 @@ function createContextHarness({
         }),
         first: vi.fn(async () => {
           if (table === "phase_sections") return phaseSections[0] ?? null;
+          if (table === "activity_submissions" && practiceSubmissionData) {
+            return { submissionData: practiceSubmissionData };
+          }
           return null;
         }),
         order: vi.fn(() => result),
@@ -182,6 +193,50 @@ describe("student completePhase linked-standard handling", () => {
     });
     createHandlerMock.mockReturnValue({ process: processMock });
   });
+
+  it.each(["guided_practice", "independent_practice"])(
+    "requires a graded Lesson 1-4 submission for the same %s phase",
+    async (phaseType) => {
+      const lessonSlug = "module-1-lesson-4";
+      const phaseNumber = 5;
+      const options = {
+        lessonSlug,
+        phaseNumber,
+        phaseType,
+        phaseMetadata: { lesson14Example: 1 },
+        phaseSections: [
+          {
+            sectionType: "activity",
+            content: {
+              componentKey: "lesson-1-1-practice",
+              activityId: TEACHER_SOURCE_ACTIVITY_ID,
+            },
+          },
+        ],
+      };
+      for (const practiceSubmissionData of [
+        undefined,
+        { status: "pending", mode: phaseType },
+        { status: "graded", mode: "worked_example" },
+      ]) {
+        const harness = createContextHarness({ ...options, practiceSubmissionData });
+        await expect(runCompletion(harness, lessonSlug, phaseNumber)).rejects.toThrow(
+          "Submit your practice responses before continuing.",
+        );
+        expect(harness.inserts).toHaveLength(0);
+      }
+
+      const harness = createContextHarness({
+        ...options,
+        practiceSubmissionData: { status: "graded", mode: phaseType },
+      });
+      await expect(runCompletion(harness, lessonSlug, phaseNumber)).resolves.toEqual({
+        success: true,
+        nextPhaseUnlocked: true,
+      });
+      expect(harness.inserts.some(({ table }) => table === "student_progress")).toBe(true);
+    },
+  );
 
   it("rejects phase 4 when the selected Worked activity is not available", async () => {
     const harness = createContextHarness({

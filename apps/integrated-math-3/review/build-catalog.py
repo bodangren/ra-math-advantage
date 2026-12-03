@@ -13,6 +13,7 @@ PHASE_AUDIT = (
 )
 LESSON_12_SCORES = PHASE_AUDIT.with_name("im3-lesson-1-2-rubric-scores.json")
 LESSON_13_SCORES = PHASE_AUDIT.with_name("im3-lesson-1-3-rubric-scores.json")
+LESSON_14_SCORES = PHASE_AUDIT.with_name("im3-lesson-1-4-rubric-scores.json")
 MODES = {
     "worked_example": "worked",
     "guided_practice": "guided",
@@ -205,7 +206,7 @@ def build(seeds, item_review, component_review, ids, revision):
 
         # Keep authored practice with its lesson example. Graph drafts and
         # unattached seed activities remain separate review evidence.
-        if lesson_key in {"1-1", "1-2", "1-3"}:
+        if lesson_key in {"1-1", "1-2", "1-3", "1-4"}:
             examples_by_number = {number: case for number, case in enumerate(worked_cases, 1)}
             for phase in lesson["phases"]:
                 if phase["phaseType"] not in {"guided_practice", "independent_practice"}:
@@ -310,15 +311,27 @@ def attach_phase_audit(catalog, audit):
             if not case["modes"][mode] and result["status"] != "missing":
                 raise ValueError(f"{case['id']} has no preview for {mode}.")
         phase_audit = {key: value for key, value in row.items() if key != "id"}
+        if case.get("reviewRevision") == "lesson-1-4-v2":
+            case["skillId"] = (
+                "math.us-hs.skill.solve-quadratic-equations-with-nonreal-roots-by-factoring"
+                if case["id"] == "lesson-4-example-7"
+                else "math.us-hs.skill.solve-quadratic-equations-by-factoring"
+            )
         if case.get("reviewRevision"):
             for mode in MODES.values():
                 if case["modes"][mode]:
+                    note = (
+                        f"A revised {mode.title()} preview is now attached to this example. "
+                        "Review the captured phase against the objective and source evidence."
+                    )
+                    if case["reviewRevision"] == "lesson-1-4-v2" and mode != "worked":
+                        note += (
+                            " Feedback and saved grades still need a signed-in check. "
+                            "Graph mastery requires an approved skill and activity mapping."
+                        )
                     phase_audit[mode] = {
                         "status": "revised",
-                        "finding": (
-                            f"A revised {mode.title()} preview is now attached to this example. "
-                            "Review the captured phase against the objective and source evidence."
-                        ),
+                        "finding": note,
                     }
         case["phaseAudit"] = phase_audit
 
@@ -366,5 +379,6 @@ if __name__ == "__main__":
     attach_phase_audit(catalog, read(args.phase_audit))
     attach_rubric_scores(catalog, read(LESSON_12_SCORES), "1-2", 5)
     attach_rubric_scores(catalog, read(LESSON_13_SCORES), "1-3", 7)
+    attach_rubric_scores(catalog, read(LESSON_14_SCORES), "1-4", 7)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n")

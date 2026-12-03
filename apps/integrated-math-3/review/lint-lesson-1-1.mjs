@@ -5,8 +5,8 @@ const args = process.argv.slice(2);
 const urlArgument = args.find((argument) => !argument.startsWith("--"));
 const lessonArgument = args.find((argument) => argument.startsWith("--lesson="));
 const lesson = lessonArgument?.split("=")[1] ?? "1-1";
-const exampleCounts = { "1-1": 6, "1-2": 5, "1-3": 7 };
-assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1, --lesson=1-2, or --lesson=1-3.");
+const exampleCounts = { "1-1": 6, "1-2": 5, "1-3": 7, "1-4": 7 };
+assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1, 1-2, 1-3, or 1-4.");
 const lessonNumber = Number(lesson.split("-")[1]);
 const url = new URL(urlArgument ?? "http://127.0.0.1:4177/");
 const modes = ["worked", "guided", "independent"];
@@ -90,6 +90,39 @@ const lesson13RequiredFields = {
     "imaginary-coefficient",
   ],
 };
+const factoringSteps = [
+  "zero-form",
+  "factorization",
+  "first-root",
+  "second-root",
+  "check-first",
+  "check-second",
+];
+const lesson14RequiredFields = {
+  1: [...factoringSteps, "first-factor-equation", "second-factor-equation"],
+  2: factoringSteps,
+  3: [
+    "speed-conversion",
+    "model",
+    "zero-form",
+    "factorization",
+    "negative-time",
+    "positive-time",
+    "feasible-time",
+    "reason",
+  ],
+  4: [...factoringSteps, "split-positive", "split-negative", "grouped"],
+  5: factoringSteps,
+  6: ["zero-form", "factorization", "root", "multiplicity", "check"],
+  7: [
+    "zero-form",
+    "factorization",
+    "negative-root",
+    "positive-root",
+    "check-negative",
+    "check-positive",
+  ],
+};
 
 const response = await fetch(new URL("/review/catalog", url));
 assert.ok(response.ok, "The approval catalog is unavailable.");
@@ -165,7 +198,7 @@ try {
               );
             }
             assert.ok(await content.locator(".katex").count(), "Worked math does not render.");
-            if (lesson === "1-3") {
+            if (lesson === "1-3" || lesson === "1-4") {
               assert.ok(steps.length >= 3, "Worked must show each calculation in steps.");
               assert.ok(
                 (await content.locator(".katex-display").count()) >= 2,
@@ -208,6 +241,12 @@ try {
                 0,
                 "Independent shows Guided hint controls.",
               );
+              if (lesson === "1-4") {
+                assert.ok(
+                  props.fields.every(({ hint }) => !hint),
+                  "Independent includes Guided hints in public props.",
+                );
+              }
             }
             if (lesson === "1-1" && number === 1) {
               await content
@@ -236,14 +275,21 @@ try {
                 "Practice has no visible response fields.",
               );
             }
-            if (lesson === "1-3") {
+            if (lesson === "1-3" || lesson === "1-4") {
               assert.ok(await content.locator(".katex").count(), "Practice math does not render.");
               const responseIds = props.fields.map(({ id }) => id);
-              assert.deepEqual(
-                responseIds,
-                lesson13RequiredFields[number],
-                "Required responses are missing or out of order.",
-              );
+              if (lesson === "1-3") {
+                assert.deepEqual(
+                  responseIds,
+                  lesson13RequiredFields[number],
+                  "Required responses are missing or out of order.",
+                );
+              } else {
+                assert.equal(new Set(responseIds).size, responseIds.length, "Response IDs repeat.");
+                for (const id of lesson14RequiredFields[number]) {
+                  assert.ok(responseIds.includes(id), `Practice requires a response for ${id}.`);
+                }
+              }
               const form = content.getByRole("group", { name: "Your responses" });
               const submit = content.getByRole("button", { name: "Submit responses" });
               assert.ok(await submit.isDisabled(), "Practice allows an empty response.");
@@ -252,6 +298,7 @@ try {
                 await hint.locator("summary").click();
                 assert.ok(await hint.locator("p").isVisible(), "The Guided hint cannot be opened.");
               }
+              const sample = lesson === "1-4" ? "(2x-1)(x+3)=0" : "-3/2 + 4i";
               for (const { label } of props.fields) {
                 const response = form.getByLabel(label, { exact: true });
                 assert.equal(
@@ -259,12 +306,8 @@ try {
                   "",
                   "A response is filled in before practice.",
                 );
-                await response.fill("-3/2 + 4i");
-                assert.equal(
-                  await response.inputValue(),
-                  "-3/2 + 4i",
-                  "The response loses typed math.",
-                );
+                await response.fill(sample);
+                assert.equal(await response.inputValue(), sample, "The response loses typed math.");
               }
               await submit.click();
               await content.getByText("Preview response received.", { exact: true }).waitFor();

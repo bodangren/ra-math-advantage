@@ -5,6 +5,8 @@ import {
   loadFullCurriculumGraph,
   projectApprovedReadinessGraph,
 } from '@/lib/curriculum/skill-graph-loader';
+import moduleOneEdges from '@/curriculum/skill-graph/module-1/edges.json';
+import srsInput from '@/curriculum/skill-graph/projection/srs-input.json';
 
 const node = (id: string, reviewStatus: KnowledgeSpaceNode['reviewStatus'] = 'approved', kind: KnowledgeSpaceNode['kind'] = 'skill'): KnowledgeSpaceNode => ({
   id, kind, reviewStatus, title: id, domain: 'test', metadata: {},
@@ -32,6 +34,24 @@ describe('IM3 approved readiness graph boundary', () => {
     });
     expect(graph.nodes.map((item) => item.id)).toEqual(['root']);
     expect(graph.edges).toEqual([]);
+  });
+
+  it('keeps Lesson 1-2 graphing as support without blocking Lesson 1-4 factoring', () => {
+    const graphing = node('math.im3.skill.1.2.solve-quadratic-equations-by-graphing', 'draft');
+    const factoring = node('math.im3.skill.1.4.solve-quadratic-equations-by-factoring');
+    const connectsLessons = (item: { sourceId: string; targetId: string }) =>
+      item.sourceId === graphing.id && item.targetId === factoring.id;
+    const lessonEdges = loadFullCurriculumGraph().edges.filter(connectsLessons);
+    expect(lessonEdges.map((item) => item.type)).toEqual(['supports']);
+    expect(moduleOneEdges.edges.filter(connectsLessons).map((item) => item.type)).toEqual(['supports']);
+    expect(srsInput.srsInputs.find((item) => item.nodeId === factoring.id)?.prerequisites).toEqual([]);
+
+    const readiness = projectApprovedReadinessGraph({
+      nodes: [graphing, factoring],
+      edges: lessonEdges,
+    });
+    expect(readiness.nodes.map((item) => item.id)).toEqual([factoring.id]);
+    expect(readiness.edges).toEqual([]);
   });
 
   it.each(['draft', 'reviewed'] as const)('quarantines a target with a %s prerequisite', (status) => {
