@@ -28,11 +28,13 @@ The denominators are $4b$ and $10$. Their least common denominator is $20b$.
 
 #### Step 2. Rewrite both fractions with denominator $20b$.
 
-$$\frac{7a}{4b}+\frac{4c^2}{10}=\frac{35a}{20b}+\frac{8bc^2}{20b}$$
+$$\frac{7a}{4b}=\frac{35a}{20b}\qquad \frac{4c^2}{10}=\frac{8bc^2}{20b}$$
 
 #### Step 3. Add the numerators.
 
-$$\frac{7a}{4b}+\frac{4c^2}{10}=\frac{35a+8bc^2}{20b},\qquad b\ne0$$
+$$\frac{35a+8bc^2}{20b}$$
+
+The original denominators require $b\ne0$.
 
 ### Part b. Subtract $\frac{2x}{9y}-\frac{7y}{6z}$.
 
@@ -42,11 +44,13 @@ The least common denominator of $9y$ and $6z$ is $18yz$.
 
 #### Step 5. Rewrite both fractions with denominator $18yz$.
 
-$$\frac{2x}{9y}-\frac{7y}{6z}=\frac{4xz}{18yz}-\frac{21y^2}{18yz}$$
+$$\frac{2x}{9y}=\frac{4xz}{18yz}\qquad \frac{7y}{6z}=\frac{21y^2}{18yz}$$
 
 #### Step 6. Subtract the numerators.
 
-$$\frac{2x}{9y}-\frac{7y}{6z}=\frac{4xz-21y^2}{18yz},\qquad y\ne0,\ z\ne0$$`,
+$$\frac{4xz-21y^2}{18yz}$$
+
+The original denominators require $y\ne0$ and $z\ne0$.`,
     guided: {
       prompt: String.raw`Use Worksheet #2 and #5. Simplify each expression. Find the least common denominator. Rewrite each term before you combine the numerators. State the original restrictions.
 
