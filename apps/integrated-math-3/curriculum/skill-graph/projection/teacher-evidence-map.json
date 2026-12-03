@@ -1570,7 +1570,7 @@
       "standardsCovered": [
         "math.standard.ccss.hsa-rei-c-7"
       ],
-      "prerequisitesMet": false,
+      "prerequisitesMet": true,
       "independentPracticeReady": false,
       "equivalentNodeIds": []
     },
@@ -1581,7 +1581,7 @@
       "standardsCovered": [
         "math.standard.ccss.hsa-rei-c-7"
       ],
-      "prerequisitesMet": false,
+      "prerequisitesMet": true,
       "independentPracticeReady": false,
       "equivalentNodeIds": []
     },
@@ -2630,22 +2630,6 @@
       "title": "1q: Solve quadratic inequalities in one variable by graphing",
       "missingPrerequisites": [
         "math.im3.skill.1.2.solve-quadratic-equations-by-graphing"
-      ],
-      "blockingLevel": "full"
-    },
-    {
-      "nodeId": "math.im3.skill.1.8.solve-systems-involving-a-linear-and-a-quadratic-equation",
-      "title": "1s: Solve systems involving a linear and a quadratic equation",
-      "missingPrerequisites": [
-        "math.im3.skill.1.1.graph-quadratic-functions"
-      ],
-      "blockingLevel": "full"
-    },
-    {
-      "nodeId": "math.im3.skill.1.8.solve-systems-of-two-quadratic-equations",
-      "title": "1t: Solve systems of two quadratic equations",
-      "missingPrerequisites": [
-        "math.im3.skill.1.7.graph-quadratic-inequalities-in-two-variables"
       ],
       "blockingLevel": "full"
     }

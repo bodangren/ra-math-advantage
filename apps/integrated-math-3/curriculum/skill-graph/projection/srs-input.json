@@ -346,9 +346,7 @@
       "standards": [
         "math.standard.ccss.hsa-rei-c-7"
       ],
-      "prerequisites": [
-        "math.im3.skill.1.1.graph-quadratic-functions"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -359,9 +357,7 @@
       "standards": [
         "math.standard.ccss.hsa-rei-c-7"
       ],
-      "prerequisites": [
-        "math.im3.skill.1.7.graph-quadratic-inequalities-in-two-variables"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []

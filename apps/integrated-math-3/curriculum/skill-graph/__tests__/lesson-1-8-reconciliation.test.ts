@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import courseEdgesJson from '../edges.json';
 import nodesJson from '../module-1/nodes.json';
 import blueprintsJson from '../module-1/blueprints.json';
+import moduleEdgesJson from '../module-1/edges.json';
+import moduleProjection from '../module-1/projection/practice-v1-activity-map.json';
+import courseProjection from '../projection/practice-v1-activity-map.json';
 
 type LessonNode = {
   id: string;
@@ -92,6 +96,48 @@ const nodes = (nodesJson as { nodes: LessonNode[] }).nodes;
 const blueprints = (blueprintsJson as { blueprints: LessonBlueprint[] }).blueprints;
 
 describe('IM3 Module 1 Lesson 1-8 reconciliation', () => {
+  it('uses graphing as support and keeps the system skills out of mastery practice', () => {
+    const supportEdges = [
+      {
+        id: 'math.im3.edge.m1.065',
+        type: 'supports',
+        sourceId: 'math.im3.skill.1.1.graph-quadratic-functions',
+        targetId: linearQuadraticSkill,
+        reviewStatus: 'draft',
+      },
+      {
+        id: 'math.im3.edge.m1.066',
+        type: 'supports',
+        sourceId: 'math.im3.skill.1.7.graph-quadratic-inequalities-in-two-variables',
+        targetId: quadraticQuadraticSkill,
+        reviewStatus: 'draft',
+      },
+    ];
+    const skillIds = new Set([linearQuadraticSkill, quadraticQuadraticSkill]);
+
+    for (const { edges } of [courseEdgesJson, moduleEdgesJson]) {
+      for (const edge of supportEdges) {
+        expect(edges.find(({ id }) => id === edge.id)).toMatchObject(edge);
+      }
+      expect(edges.filter((edge) => edge.type === 'prerequisite_for' && skillIds.has(edge.targetId))).toEqual([]);
+    }
+
+    for (const projection of [courseProjection, moduleProjection]) {
+      expect(projection.activities.filter(({ nodeId }) => skillIds.has(nodeId))).toEqual([]);
+      expect(projection.teacherEvidence.prerequisiteGaps.filter(({ nodeId }) => skillIds.has(nodeId))).toEqual([]);
+      for (const nodeId of skillIds) {
+        expect(projection.srsInputs.find((row) => row.nodeId === nodeId)).toMatchObject({
+          generatorReady: false,
+          prerequisites: [],
+        });
+        expect(projection.teacherEvidence.skills.find((row) => row.nodeId === nodeId)).toMatchObject({
+          independentPracticeReady: false,
+          prerequisitesMet: true,
+        });
+      }
+    }
+  });
+
   it('records all seven authored examples with exact PDF pages, titles, prompts, and capabilities', () => {
     for (const expected of examples) {
       const node = nodes.find((candidate) => candidate.id === expected.nodeId);

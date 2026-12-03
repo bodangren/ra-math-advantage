@@ -1269,7 +1269,7 @@
     },
     {
       "id": "math.im3.edge.m1.065",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.im3.skill.1.1.graph-quadratic-functions",
       "targetId": "math.im3.skill.1.8.solve-systems-involving-a-linear-and-a-quadratic-equation",
       "weight": 0.6,
@@ -1279,17 +1279,19 @@
         "course": "im3",
         "module": "1"
       },
-      "rationale": "Graphing quadratics supports solving linear-quadratic systems",
+      "rationale": "Graphing a quadratic supports the intersection method. Substitution and elimination solve a linear-quadratic system without a graph.",
       "sourceRefs": [
         {
           "source": "curriculum",
           "note": "Module 1 lesson sequencing and content dependencies"
-        }
+        },
+        "Reveal Integrated Math III, printed pp. 57–59, Examples 1–4",
+        "Int3_0108_practice.docx, Examples 1–4"
       ]
     },
     {
       "id": "math.im3.edge.m1.066",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.im3.skill.1.7.graph-quadratic-inequalities-in-two-variables",
       "targetId": "math.im3.skill.1.8.solve-systems-of-two-quadratic-equations",
       "weight": 0.5,
@@ -1299,12 +1301,14 @@
         "course": "im3",
         "module": "1"
       },
-      "rationale": "Inequality graphing provides context for quadratic-quadratic systems",
+      "rationale": "Graphing quadratic inequality boundaries gives related graphing practice. Shading a region does not determine where two equations intersect.",
       "sourceRefs": [
         {
           "source": "curriculum",
           "note": "Module 1 lesson sequencing and content dependencies"
-        }
+        },
+        "Reveal Integrated Math III, printed pp. 60–62, Examples 5–7",
+        "Int3_0108_practice.docx, Examples 5–7"
       ]
     },
     {
