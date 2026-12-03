@@ -1,0 +1,49 @@
+import { describe, expect, it } from "vitest";
+import { matchesExpandedPolynomial } from "@/lib/activities/expanded-polynomial-answer";
+
+describe("expanded polynomial answers", () => {
+  it.each([
+    ["−y³−y²*x+y*x²+x³", "x³+x²y−xy²−y³"],
+    ["-21x/4 + 14*x³ - (7/2)*x²", "14x³−3.5x²−5.25x"],
+    ["15 + 11*x + x^2", "x²+11x+15"],
+    ["a¹²z*b^2/2 − 1/3", "-2/6 + .5b²za^12"],
+    ["z − x + 0.25", "1/4 - x + z"],
+    ["0", "0"],
+  ])("accepts %s as %s", (raw, expected) => {
+    expect(matchesExpandedPolynomial(raw, expected)).toBe(true);
+  });
+
+  it.each([
+    ["(x+3)(x+5)", "x²+8x+15"],
+    ["x(x+1)", "x²+x"],
+    ["x²+3x+8x+15", "x²+11x+15"],
+    ["xy+yx", "2xy"],
+    ["x*x", "x²"],
+    ["x^-1", "x"],
+    ["x⁻²", "x²"],
+    ["x^0.5", "x"],
+    ["x + 0z", "x"],
+    ["x² + 11x + 15 + y", "x²+11x+15"],
+    ["1/0*x", "x"],
+    ["1//2x", ".5x"],
+    ["x*", "x"],
+    ["1 1x", "11x"],
+    ["9007199254740993x", "9007199254740992x"],
+    ["0.3333333333333333x", "x/3"],
+  ])("rejects %s as %s", (raw, expected) => {
+    expect(matchesExpandedPolynomial(raw, expected)).toBe(false);
+  });
+
+  it("treats numeric inputs as constants", () => {
+    expect(matchesExpandedPolynomial(1e-7, "0.0000001")).toBe(true);
+    expect(matchesExpandedPolynomial(1e-7, "e-7")).toBe(false);
+    expect(matchesExpandedPolynomial(-1.25e21, "-1250000000000000000000")).toBe(true);
+  });
+
+  it("rejects invalid or oversized inputs", () => {
+    for (const raw of [null, {}, Infinity, NaN, "", "x".repeat(1200)]) {
+      expect(matchesExpandedPolynomial(raw, "x")).toBe(false);
+    }
+    expect(matchesExpandedPolynomial("x", "(x)")).toBe(false);
+  });
+});

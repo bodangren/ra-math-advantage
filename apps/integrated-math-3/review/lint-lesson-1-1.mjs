@@ -16,8 +16,9 @@ const exampleCounts = {
   "1-8": 7,
   "2-1": 6,
   "2-2": 5,
+  "2-3": 7,
 };
-assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=2-2.");
+assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=2-3.");
 const lessonNumber = Number(lesson.split("-")[1]);
 const lesson18Examples =
   lesson === "1-8" ? (await import("../curriculum/lesson-1-8-revised.ts")).lesson18Examples : [];
@@ -26,7 +27,9 @@ const polynomialExamples =
     ? (await import("../curriculum/lesson-2-1-revised.ts")).lesson21Examples
     : lesson === "2-2"
       ? (await import("../curriculum/lesson-2-2-revised.ts")).lesson22Examples
-      : [];
+      : lesson === "2-3"
+        ? (await import("../curriculum/lesson-2-3-revised.ts")).lesson23Examples
+        : [];
 const url = new URL(urlArgument ?? "http://127.0.0.1:4177/");
 const modes = ["worked", "guided", "independent"];
 const requirements = [
@@ -325,7 +328,7 @@ async function checkPolynomialPractice(content, mode, number) {
     const sample = Array.isArray(answer)
       ? answer[0]
       : typeof answer === "object"
-        ? answer.value
+        ? (answer.value ?? answer.polynomial)
         : answer;
     await input.fill(String(sample));
   }
@@ -481,7 +484,7 @@ try {
               );
             }
             assert.ok(await content.locator(".katex").count(), "Worked math does not render.");
-            if (lessonNumber >= 3) {
+            if (lesson.startsWith("1-") && lessonNumber >= 3) {
               assert.ok(steps.length >= 3, "Worked must show each calculation in steps.");
               assert.ok(
                 (await content.locator(".katex-display").count()) >= 2,
@@ -542,6 +545,17 @@ try {
               const graph = content.getByRole("img", { name: "Completed coordinate plane graph" });
               await graph.locator(".function-curve").first().waitFor();
               await content.getByRole("table").first().waitFor();
+            }
+            if (lesson === "2-3") {
+              if (number === 2 || number === 3) {
+                assert.ok(
+                  await content.locator(".mtable").count(),
+                  "Aligned vertical work is missing.",
+                );
+              }
+              if (number === 6)
+                await content.getByText(/original Example 6 is unavailable/).waitFor();
+              if (number === 7) await content.getByRole("table").first().waitFor();
             }
           } else {
             const props = example.modes[mode][0].props;
@@ -619,7 +633,7 @@ try {
               await checkInequalityPractice(content, props, mode, number);
             } else if (lesson === "1-8") {
               await checkSystemsPractice(content, props, mode, number);
-            } else if (lesson === "2-1" || lesson === "2-2") {
+            } else if (lesson.startsWith("2-")) {
               await checkPolynomialPractice(content, mode, number);
             } else if (lessonNumber >= 3) {
               assert.ok(await content.locator(".katex").count(), "Practice math does not render.");

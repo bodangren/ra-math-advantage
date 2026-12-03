@@ -1,0 +1,247 @@
+{
+  "lesson-2-3-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "The cube root and negative powers exclude two expressions. The multivariable polynomial has term degrees 5, 9, and 0.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student identifies each polynomial, calculates degrees, and identifies the fractional and negative exponents. A signed-in correct response and a response with one error restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Fresh expressions require classification, the degree of a multivariable polynomial, and both reasons for exclusion. A signed-in correct response and a response with one error restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-2-3-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Both horizontal grouping and aligned vertical addition give 7x³ + 3x² − 10x + 6.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student combines each pair of coefficients, then enters the reduced polynomial. A signed-in correct response and a response with one error restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student submits the expanded sum of a fresh pair and combines like terms. A signed-in correct response and a response with one error restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-2-3-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "The sign changes in every subtracted term. Placeholders align the powers, and the difference has no x² term.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student enters the additive inverse before combining terms in the final difference. A signed-in correct response and a response with one error restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student computes and submits the expanded difference of a new pair. A signed-in correct response and a response with one error restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-2-3-example-4": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "The monomial multiplies all four terms. The powers and signs in the four product terms are shown.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student computes both term products and their sum in new variables. A signed-in correct response and a response with one error restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student distributes a negative monomial coefficient and combines its product terms. A signed-in correct response and a response with one error restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-2-3-example-5": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "The solution multiplies all three binomials and shows the intermediate product before the final cubic.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student calculates the first product, distributes the remaining factor, and enters the final cubic. A signed-in correct response and a response with one error restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student expands all three binomials in a new multivariable product. A signed-in correct response and a response with one error restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-2-3-example-6": {
+    "worked": {
+      "marks": [
+        "U",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Word exercise 25 demonstrates nine term products and their combined polynomial. The original online prompt remains unavailable.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "U",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student enters the three trinomial partial products and the reduced sum. The original online prompt remains unavailable. A signed-in correct response and a response with one error restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "U",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "A fresh pair requires all three partial products and the reduced sum. The original online prompt remains unavailable. A signed-in correct response and a response with one error restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-2-3-example-7": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "The tier dimensions determine the base volume and feasible domain. Each upper volume follows from its scale factor. Substitution verifies the sum.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student constructs the base, scales both upper tiers, adds the total, and checks it in cubic units. A signed-in correct response and a response with one error restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student models a new set of stacked boxes, finds the feasible domain, scales both tiers, sums the volumes, and verifies the total. A signed-in correct response and a response with one error restored after reload.",
+      "critical": []
+    }
+  }
+}

@@ -85,6 +85,7 @@ def build(lessons, evidence, revision):
             number = example["number"]
             case_id = f"lesson-2-{lesson_number}-example-{number}"
             unavailable = example.get("sourceUnavailable", False)
+            analog = revised and example.get("worksheetAnalog", False)
             pages = example["printedPages"]
             page_label = "pp." if "–" in pages else "p."
             textbook = f"Reveal IM3, printed {page_label} {pages}, Example {number}"
@@ -96,8 +97,10 @@ def build(lessons, evidence, revision):
             case = {
                 "id": case_id,
                 "lesson": lesson_number,
-                "title": f"Worked {number} · {example['objective']}" if not unavailable else (
-                    "Worked 6 · Online source unavailable"
+                "title": (
+                    f"Worked {number} · Worksheet analog" if analog else
+                    f"Worked {number} · Online source unavailable" if unavailable else
+                    f"Worked {number} · {example['objective']}"
                 ),
                 "source": textbook,
                 "workedSequence": True,
@@ -112,7 +115,7 @@ def build(lessons, evidence, revision):
                 case["reviewRevision"] = f"lesson-2-{lesson_number}-v{lesson['version']}"
             for mode in MODES.values():
                 phase = indexed.get((number, mode))
-                if unavailable and mode == "worked":
+                if unavailable and mode == "worked" and not analog:
                     substitute = any(
                         "rectangular sign" in section.get("markdown", "").lower()
                         for section in (phase["sections"] if phase else [])
@@ -134,7 +137,8 @@ def build(lessons, evidence, revision):
                     case["phaseAudit"][mode] = {
                         "status": "revised" if revised else "partial",
                         "finding": (
-                            "Review the revised phase against the printed example and worksheet."
+                            "The online original is unavailable. Review this phase against the Word worksheet analog."
+                            if analog else "Review the revised phase against the printed example and worksheet."
                             if revised else
                             "This is the published seed preview. Source and phase verification are pending."
                         ),

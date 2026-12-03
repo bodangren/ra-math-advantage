@@ -1,9 +1,16 @@
+import { matchesExpandedPolynomial } from "./expanded-polynomial-answer";
+
 export const LESSON11_COMPONENT = "lesson-1-1-practice";
 
 type Lesson11Mode = "worked" | "guided" | "independent";
 type Point = { x: number; y: number };
 type Quadratic = { a: number; b: number; c: number };
-type ExpectedAnswer = number | string | string[] | { value: number; tolerance: number };
+type ExpectedAnswer =
+  | number
+  | string
+  | string[]
+  | { value: number; tolerance: number }
+  | { polynomial: string };
 type Lesson11Field = { id: string; label: string; hint?: string; answer: ExpectedAnswer };
 type PracticeTable = { rows: { input: string; fieldId: string }[] };
 type Lesson11Graph = {
@@ -214,6 +221,7 @@ function normalizeFraction(value: string): string | null {
 function matches(raw: unknown, expected: ExpectedAnswer): boolean {
   if (typeof expected === "number") return Math.abs(lesson11NumericInput(raw) - expected) <= 1e-8;
   if (!Array.isArray(expected) && typeof expected === "object") {
+    if ("polynomial" in expected) return matchesExpandedPolynomial(raw, expected.polynomial);
     return Math.abs(lesson11NumericInput(raw) - expected.value) <= expected.tolerance;
   }
   if (typeof raw !== "string" || raw.length > 240) return false;

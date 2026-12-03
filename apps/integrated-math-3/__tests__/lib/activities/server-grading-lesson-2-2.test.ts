@@ -18,7 +18,13 @@ describe("Lesson 2.2 server grading", () => {
       const answers = Object.fromEntries(
         task.fields.map(({ id, answer }) => [
           id,
-          Array.isArray(answer) ? answer[0] : typeof answer === "object" ? answer.value : answer,
+          Array.isArray(answer)
+            ? answer[0]
+            : typeof answer === "object"
+              ? "value" in answer
+                ? answer.value
+                : answer.polynomial
+              : answer,
         ]),
       );
       if (task.regression) {

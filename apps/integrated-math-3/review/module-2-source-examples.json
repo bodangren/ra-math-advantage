@@ -99,39 +99,61 @@
       {
         "number": 1,
         "printedPages": "93",
-        "objective": "Identify each polynomial and state its degree."
+        "objective": "Identify each polynomial and state its degree.",
+        "skillId": "math.us-hs.skill.determine-whether-an-expression-is-a-polynomial-and-identify",
+        "commonCore": "Common Core A-SSE.A.1a, identify terms and factors",
+        "worksheetExercises": "1–4"
       },
       {
         "number": 2,
         "printedPages": "94",
-        "objective": "Add polynomials by combining like terms."
+        "objective": "Add polynomials by combining like terms.",
+        "skillId": "math.us-hs.skill.add-and-subtract-polynomials-by-combining-like-terms",
+        "commonCore": "Common Core A-APR.A.1, polynomial operations",
+        "worksheetExercises": "5–12"
       },
       {
         "number": 3,
         "printedPages": "94",
-        "objective": "Distribute the negative sign and subtract polynomials by combining like terms."
+        "objective": "Distribute the negative sign and subtract polynomials by combining like terms.",
+        "skillId": "math.us-hs.skill.add-and-subtract-polynomials-by-combining-like-terms",
+        "commonCore": "Common Core A-APR.A.1, polynomial operations",
+        "worksheetExercises": "5–12"
       },
       {
         "number": 4,
         "printedPages": "95",
-        "objective": "Use the distributive property to multiply a polynomial by a monomial."
+        "objective": "Use the distributive property to multiply a polynomial by a monomial.",
+        "skillId": "math.us-hs.skill.multiply-polynomials-using-the-distributive-property-and-foi",
+        "commonCore": "Common Core A-APR.A.1, polynomial operations",
+        "worksheetExercises": "13–16"
       },
       {
         "number": 5,
         "printedPages": "95",
         "objective": "Multiply three binomials and combine like terms.",
-        "legacyWorkedBlock": "The seed multiplies two binomials. The printed example uses three."
+        "legacyWorkedBlock": "The seed multiplies two binomials. The printed example uses three.",
+        "skillId": "math.us-hs.skill.multiply-polynomials-using-the-distributive-property-and-foi",
+        "commonCore": "Common Core A-APR.A.1, polynomial operations",
+        "worksheetExercises": "17–24"
       },
       {
         "number": 6,
         "printedPages": "96",
         "objective": "The printed page refers to the online example. The online task is unavailable.",
-        "sourceUnavailable": true
+        "sourceUnavailable": true,
+        "skillId": "math.us-hs.skill.multiply-polynomials-using-the-distributive-property-and-foi",
+        "commonCore": "Common Core A-APR.A.1, polynomial operations",
+        "worksheetExercises": "25, worksheet analog",
+        "worksheetAnalog": true
       },
       {
         "number": 7,
         "printedPages": "96",
-        "objective": "Write and add expressions for the volumes of three cake tiers."
+        "objective": "Write and add expressions for the volumes of three cake tiers.",
+        "skillId": "math.us-hs.skill.multiply-polynomials-in-real-world-area-and-geometric-contex",
+        "commonCore": "Common Core A-APR.A.1, polynomial operations; F-BF.A.1a, build a model from context",
+        "worksheetExercises": "28–29"
       }
     ]
   },

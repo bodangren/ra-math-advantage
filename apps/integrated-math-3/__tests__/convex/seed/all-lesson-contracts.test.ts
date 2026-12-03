@@ -173,6 +173,16 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
     await seed._handler({ db }, {});
     expect(rows).toEqual(firstWrite);
   }
+  if (file === "seed_lesson_2_3.ts") {
+    const version = rows.find((row) => row.table === "lesson_versions" && row.data.version === 2);
+    expect(version?.data.status).toBe("published");
+    const revised = phases.filter((phase) => phase.data.lessonVersionId === version?.id);
+    expect(revised).toHaveLength(27);
+    expect(revised.filter((phase) => phase.data.metadata?.lesson23Example)).toHaveLength(21);
+    const firstWrite = structuredClone(rows);
+    await seed._handler({ db }, {});
+    expect(rows).toEqual(firstWrite);
+  }
   if (file === "seed_lesson_8_2.ts" || file === "seed_lesson_9_6.ts") {
     const worked = phases.find((phase) => phase.data.title === "Worked Example 3");
     const text = rows.find(
