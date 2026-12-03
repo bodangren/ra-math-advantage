@@ -75,14 +75,58 @@ function readTerms(raw: string): Map<string, Fraction> | null {
   return result;
 }
 
+function expandedFunctionExpression(raw: unknown): string | undefined {
+  if (typeof raw !== "string" || raw.length > 512) return;
+  const expression = raw.trim();
+  const equalsIndex = expression.indexOf("=");
+  if (equalsIndex < 0) return expression;
+  if (equalsIndex !== expression.lastIndexOf("=")) return;
+  const left = expression.slice(0, equalsIndex).trim();
+  const right = expression.slice(equalsIndex + 1).trim();
+  if (/^(?:y|[a-z]\([a-z]\))$/i.test(left) && right) return right;
+  if (right === "0" && /[a-z]/i.test(left)) return left;
+}
+
+/** Reads a single-variable expanded polynomial for plotting, in ascending coefficient order. */
+export function parseExpandedUnivariatePolynomial(raw: unknown): number[] | undefined {
+  const expression = expandedFunctionExpression(raw);
+  if (!expression) return;
+  const terms = readTerms(expression);
+  if (!terms) return;
+  const coefficients = [0, 0, 0, 0, 0];
+  let variable: string | undefined;
+  for (const [monomial, fraction] of terms) {
+    const factor = monomial.match(/^([a-z])(\d*)$/);
+    if (monomial && !factor) return;
+    const currentVariable = factor?.[1];
+    const degree = factor ? Number(factor[2] || 1) : 0;
+    if (degree > 4 || (currentVariable && variable && currentVariable !== variable)) return;
+    if (currentVariable) variable = currentVariable;
+    const numerator = Number(fraction.numerator);
+    const denominator = Number(fraction.denominator);
+    const coefficient = numerator / denominator;
+    if (!Number.isFinite(coefficient) || (numerator !== 0 && coefficient === 0)) return;
+    coefficients[degree] = coefficient;
+  }
+  while (coefficients.length > 1 && coefficients.at(-1) === 0) coefficients.pop();
+  return coefficients;
+}
+
 /** Checks that both answers have exactly one term per monomial, with equal rational coefficients. */
-export function matchesExpandedPolynomial(raw: unknown, expected: string): boolean {
+export function matchesExpandedPolynomial(
+  raw: unknown,
+  expected: string,
+  functionForm = false,
+): boolean {
   if (typeof raw !== "string" && (typeof raw !== "number" || !Number.isFinite(raw))) return false;
   // Print numeric constants without an exponent marker, which is also a valid variable.
   const input =
     typeof raw === "number"
       ? raw.toLocaleString("en-US", { useGrouping: false, maximumSignificantDigits: 21 })
-      : raw;
+      : functionForm
+        ? expandedFunctionExpression(raw)
+        : raw;
+  if (input === undefined) return false;
   const actual = readTerms(input);
   const target = readTerms(expected);
   if (!actual || !target || actual.size !== target.size) return false;

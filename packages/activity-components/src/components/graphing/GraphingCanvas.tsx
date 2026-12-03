@@ -430,11 +430,13 @@ export function GraphingCanvas({
           key={`point-${index}`}
           onClick={isTest ? undefined : (e) => handlePointClick(point, e)}
           onKeyDown={isTest ? undefined : (e) => handlePointKeyDown(point, e)}
-          tabIndex={isTest ? undefined : 0}
+          tabIndex={isTest || readonly ? undefined : 0}
           aria-label={
             isTest
               ? `Test point at ${coordinates}`
-              : `Point at ${coordinates}. Press Delete to remove.`
+              : readonly
+                ? `Point at ${coordinates}`
+                : `Point at ${coordinates}. Press Delete to remove.`
           }
           style={{
             cursor: readonly || isTest ? "default" : "pointer",

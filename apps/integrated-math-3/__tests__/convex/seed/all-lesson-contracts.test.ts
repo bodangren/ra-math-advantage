@@ -173,21 +173,21 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
     await seed._handler({ db }, {});
     expect(rows).toEqual(firstWrite);
   }
-  const module2Revision = {
-    "seed_lesson_2_3.ts": [3, 27, 21],
-    "seed_lesson_2_4.ts": [4, 21, 15],
-    "seed_lesson_2_5.ts": [5, 14, 9],
-  };
-  const revision = module2Revision[file as keyof typeof module2Revision];
+  const lessonRevisions = {
+    "seed_lesson_2_3.ts": ["lesson23Example", 27, 21],
+    "seed_lesson_2_4.ts": ["lesson24Example", 21, 15],
+    "seed_lesson_2_5.ts": ["lesson25Example", 14, 9],
+    "seed_lesson_3_1.ts": ["lesson31Example", 11, 6],
+  } as const;
+  const revision = lessonRevisions[file as keyof typeof lessonRevisions];
   if (revision) {
-    const [lessonNumber, totalPhases, practicePhases] = revision;
+    const [exampleKey, totalPhases, examplePhases] = revision;
     const version = rows.find((row) => row.table === "lesson_versions" && row.data.version === 2);
     expect(version?.data.status).toBe("published");
     const revised = phases.filter((phase) => phase.data.lessonVersionId === version?.id);
     expect(revised).toHaveLength(totalPhases);
-    const exampleKey = `lesson2${lessonNumber}Example`;
     expect(revised.filter((phase) => phase.data.metadata?.[exampleKey])).toHaveLength(
-      practicePhases,
+      examplePhases,
     );
     const firstWrite = structuredClone(rows);
     await seed._handler({ db }, {});

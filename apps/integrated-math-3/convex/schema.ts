@@ -261,6 +261,7 @@ const lesson11PracticePropsValidator = v.object({
       fitDegree: v.optional(v.union(v.literal(1), v.literal(3), v.literal(4))),
       freePlot: v.optional(v.boolean()),
       coordinateEntry: v.optional(v.boolean()),
+      findIntersections: v.optional(v.boolean()),
       horizontalTargetField: v.optional(v.string()),
       functionFields: v.optional(v.array(v.string())),
       functionTables: v.optional(

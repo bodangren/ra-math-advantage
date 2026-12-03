@@ -12,6 +12,8 @@ import {
   type PracticeSubmissionEnvelope,
 } from "@math-platform/practice-core/contract";
 import {
+  bisectPolynomialIntersection,
+  expandedPolynomialCoefficients,
   lesson11NumericInput,
   lesson11TableInputs,
   lessonZeroEstimate,
@@ -89,6 +91,15 @@ function throughPoints(points: Point[], degree = 2): FunctionPlot[] {
   ];
 }
 
+function polynomialPlotExpression(coefficients: number[]): string {
+  const terms = coefficients.flatMap((coefficient, power) =>
+    coefficient === 0
+      ? []
+      : [`(${coefficient})${power === 0 ? "" : `*x${power === 1 ? "" : `^${power}`}`}`],
+  );
+  return terms.length ? terms.join("+") : "0";
+}
+
 export function Lesson11PracticeActivity({
   activityId,
   mode,
@@ -113,6 +124,8 @@ export function Lesson11PracticeActivity({
   const [draftOutputs, setOutputs] = useState<Record<number, string>>({});
   const [draftPoints, setPoints] = useState<Point[]>([]);
   const [draftEndpoint, setDraftEndpoint] = useState("");
+  const [intersectionBounds, setIntersectionBounds] = useState<[string, string]>(["", ""]);
+  const [intersectionMessage, setIntersectionMessage] = useState("");
   const [coordinate, setCoordinate] = useState({ x: "", y: "" });
   const [draftFits, setFits] = useState<Partial<Record<PolynomialDegree, PolynomialRegression>>>(
     {},
@@ -188,6 +201,7 @@ export function Lesson11PracticeActivity({
   const freePlot = graph?.freePlot === true;
   const plotCount = freePlot ? 12 : (pointCount ?? (quadraticTable ? 5 : 3));
   const interval = graph?.interval;
+  const findIntersections = graph?.findIntersections === true;
   const numberLineOnly = interval && !graph?.functions?.length;
   const plotInequality = graph?.plotInequality === true;
   const boundary = answers["boundary-style"];
@@ -200,7 +214,8 @@ export function Lesson11PracticeActivity({
           .sort((a, b) => a.x - b.x)
           .filter((_, index) => index === 0 || index === points.length - 1)
       : points;
-  const fitted = freePlot || regression ? [] : throughPoints(plotInputs, graph?.fitDegree);
+  const fitted =
+    freePlot || regression || findIntersections ? [] : throughPoints(plotInputs, graph?.fitDegree);
   const fits: Partial<Record<PolynomialDegree, PolynomialRegression>> =
     regression && saved
       ? Object.fromEntries(
@@ -221,11 +236,13 @@ export function Lesson11PracticeActivity({
     ? lesson11NumericInput(answers[graph.horizontalTargetField])
     : NaN;
   const typedFunctions: FunctionPlot[] = (graph?.functionFields ?? []).flatMap((fieldId, index) => {
-    const polynomial = practicePolynomial(answers[fieldId]);
-    if (!polynomial) return [];
-    const [c, b, a] = polynomial;
+    const coefficients = expandedPolynomialCoefficients(answers[fieldId]);
+    if (!coefficients) return [];
     return [
-      { expression: `(${a})*x^2+(${b})*x+(${c})`, color: curveColors[index % curveColors.length] },
+      {
+        expression: polynomialPlotExpression(coefficients),
+        color: curveColors[index % curveColors.length],
+      },
     ];
   });
   const tableFunctions: FunctionPlot[] = (graph?.functionTables ?? []).flatMap(
@@ -251,6 +268,8 @@ export function Lesson11PracticeActivity({
   const rightBound = lesson11NumericInput(answers["right-bound"]);
   const zeroResult =
     receipt && height ? lessonZeroEstimate(height, leftBound, rightBound) : draftZeroResult;
+  const intersectionLower = lesson11NumericInput(intersectionBounds[0]);
+  const intersectionUpper = lesson11NumericInput(intersectionBounds[1]);
   const correctParts = new Map(receipt?.parts.map(({ partId, isCorrect }) => [partId, isCorrect]));
   const mark = (partId: string) => {
     const correct = correctParts.get(partId);
@@ -263,7 +282,7 @@ export function Lesson11PracticeActivity({
       (inputs.length === 5 &&
         inputs.every((x) => outputs[x]?.trim()) &&
         (!independentTable || inputs.every((_, index) => studentInputs[index]?.trim())))) &&
-    (!plot || freePlot || points.length === plotCount) &&
+    (!plot || (freePlot ? !findIntersections || points.length > 0 : points.length === plotCount)) &&
     (!regression || (polynomialDegrees.every((degree) => fits[degree]) && showEstimate)) &&
     (!zeroTool || typeof zeroResult === "number") &&
     (!verification || showVerification);
@@ -271,6 +290,13 @@ export function Lesson11PracticeActivity({
   const update = (field: string, value: string) => {
     if (zeroTool && ["height", "left-bound", "right-bound"].includes(field)) {
       setZeroResult(undefined);
+    }
+    if (
+      findIntersections &&
+      (field === graph?.functionFields?.[0] || field === graph?.horizontalTargetField)
+    ) {
+      setPoints([]);
+      setIntersectionMessage("");
     }
     setAnswers((current) => ({ ...current, [field]: value }));
   };
@@ -282,6 +308,57 @@ export function Lesson11PracticeActivity({
         ? current
         : [...current, point],
     );
+  }
+
+  function markGraphIntersection() {
+    if (!graph || !findIntersections) return;
+    const functionField = graph?.functionFields?.[0];
+    const coefficients = functionField
+      ? expandedPolynomialCoefficients(answers[functionField])
+      : undefined;
+    if (!coefficients) {
+      setIntersectionMessage("Enter a valid polynomial in the first function field.");
+      return;
+    }
+    const crossingTarget = graph?.horizontalTargetField ? target : 0;
+    if (!Number.isFinite(crossingTarget)) {
+      setIntersectionMessage("Enter a valid target value first.");
+      return;
+    }
+    if (
+      !Number.isFinite(intersectionLower) ||
+      !Number.isFinite(intersectionUpper) ||
+      intersectionLower >= intersectionUpper ||
+      intersectionLower < graph.domain[0] ||
+      intersectionUpper > graph.domain[1]
+    ) {
+      setIntersectionMessage(
+        "Enter finite lower and upper x-bounds in order and inside the graph domain.",
+      );
+      return;
+    }
+    const crossing = bisectPolynomialIntersection(
+      coefficients,
+      crossingTarget,
+      intersectionLower,
+      intersectionUpper,
+      graph.domain,
+    );
+    if (crossing === null) {
+      setIntersectionMessage("These bounds do not straddle a graph crossing.");
+      return;
+    }
+    const point = { x: crossing, y: crossingTarget };
+    if (points.some(({ x, y }) => Math.abs(x - point.x) < 1e-8 && Math.abs(y - point.y) < 1e-8)) {
+      setIntersectionMessage("This crossing is already marked.");
+      return;
+    }
+    if (points.length >= plotCount) {
+      setIntersectionMessage("This graph has reached its point limit.");
+      return;
+    }
+    addPlotPoint(point);
+    setIntersectionMessage("Crossing marked on the graph.");
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -318,7 +395,9 @@ export function Lesson11PracticeActivity({
         <p className="text-sm">
           {interval
             ? "Select each x-intercept on the graph."
-            : "Select a location on the graph to plot a point."}{" "}
+            : findIntersections
+              ? "Use the crossing tool below or select graph points directly."
+              : "Select a location on the graph to plot a point."}{" "}
           Use arrow keys and Enter to plot with a keyboard.
         </p>
       )}
@@ -381,7 +460,7 @@ export function Lesson11PracticeActivity({
             graph.functions?.some(({ shade }) => shade),
           )}
           axisLabels={graph.axisLabels}
-          exactPointLabels={graph.coordinateEntry}
+          exactPointLabels={graph.coordinateEntry || findIntersections}
           onPointAdd={addPlotPoint}
           onPointRemove={(label) =>
             setPoints((current) => current.filter((point) => pointLabel(point) !== label))
@@ -488,6 +567,43 @@ export function Lesson11PracticeActivity({
             Plot point
           </button>
         </div>
+      )}
+      {findIntersections && plot && !saved && (
+        <section aria-label="Find a graph crossing" className="space-y-2">
+          <p>Enter two x-bounds around one crossing, then mark it on the graph.</p>
+          <div className="flex flex-wrap items-end gap-2">
+            {([0, 1] as const).map((index) => (
+              <label key={index} className="w-36 space-y-1">
+                <span className="block">{index === 0 ? "Lower x-bound" : "Upper x-bound"}</span>
+                <input
+                  className={inputClass}
+                  type="number"
+                  inputMode="decimal"
+                  step="any"
+                  min={graph.domain[0]}
+                  max={graph.domain[1]}
+                  value={intersectionBounds[index]}
+                  disabled={!interactive}
+                  onChange={(event) => {
+                    const next: [string, string] = [...intersectionBounds];
+                    next[index] = event.target.value;
+                    setIntersectionBounds(next);
+                    setIntersectionMessage("");
+                  }}
+                />
+              </label>
+            ))}
+            <button
+              type="button"
+              className="underline"
+              disabled={!interactive}
+              onClick={markGraphIntersection}
+            >
+              Mark crossing on graph
+            </button>
+          </div>
+          {intersectionMessage && <p role="status">{intersectionMessage}</p>}
+        </section>
       )}
     </figure>
   );

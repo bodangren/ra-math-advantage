@@ -19,8 +19,9 @@ const exampleCounts = {
   "2-3": 7,
   "2-4": 5,
   "2-5": 3,
+  "3-1": 2,
 };
-assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=2-5.");
+assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=3-1.");
 const lessonNumber = Number(lesson.split("-")[1]);
 const lesson18Examples =
   lesson === "1-8" ? (await import("../curriculum/lesson-1-8-revised.ts")).lesson18Examples : [];
@@ -35,7 +36,9 @@ const polynomialExamples =
           ? (await import("../curriculum/lesson-2-4-revised.ts")).lesson24Examples
           : lesson === "2-5"
             ? (await import("../curriculum/lesson-2-5-revised.ts")).lesson25Examples
-            : [];
+            : lesson === "3-1"
+              ? (await import("../curriculum/lesson-3-1-revised.ts")).lesson31Examples
+              : [];
 const url = new URL(urlArgument ?? "http://127.0.0.1:4177/");
 const modes = ["worked", "guided", "independent"];
 const requirements = [
@@ -328,6 +331,15 @@ async function checkPolynomialPractice(content, mode, number) {
   const form = content.getByRole("group", { name: "Your responses" });
   const submit = content.getByRole("button", { name: "Submit responses" });
   assert.ok(await submit.isDisabled());
+  if (practice.graph?.findIntersections) {
+    const graph = content.getByRole("img", { name: "Coordinate plane for graphing" });
+    assert.equal(
+      await graph.locator(".function-curve").count(),
+      0,
+      "The curve leaks before entry.",
+    );
+    assert.equal(await graph.locator("[aria-label^='Point at ']").count(), 0);
+  }
   for (const { label, answer } of practice.fields) {
     const input = form.getByLabel(label, { exact: true });
     assert.equal(await input.inputValue(), "");
@@ -358,7 +370,31 @@ async function checkPolynomialPractice(content, mode, number) {
       practice.table.rows.length,
     );
   }
-  if (points) {
+  if (practice.graph?.findIntersections) {
+    const graph = content.getByRole("img", { name: "Coordinate plane for graphing" });
+    const curves = graph.locator(".function-curve");
+    await curves.first().waitFor({ state: "attached" });
+    assert.equal(await curves.count(), practice.graph.horizontalTargetField ? 2 : 1);
+    assert.ok(await submit.isDisabled(), "Practice accepts a missing graph marking.");
+    const lower = form.getByLabel("Lower x-bound");
+    const upper = form.getByLabel("Upper x-bound");
+    const mark = form.getByRole("button", { name: "Mark crossing on graph", exact: true });
+    const [left] = practice.graph.domain;
+    await lower.fill(String(left));
+    await upper.fill(String(left + 0.03));
+    await mark.click();
+    await form
+      .getByText("These bounds do not straddle a graph crossing.", { exact: true })
+      .waitFor();
+    for (const { x, y } of points) {
+      await lower.fill((x - 0.1).toFixed(2));
+      await upper.fill((x + 0.1).toFixed(2));
+      await mark.click();
+      await graph.locator(`[aria-label^="Point at ${x}, ${y}."]`).waitFor();
+    }
+    if (practice.graph.freePlot)
+      assert.equal(await content.getByText(/of \d+ points plotted/).count(), 0);
+  } else if (points) {
     const graph = content.getByRole("img", { name: "Coordinate plane for graphing" });
     await graph.waitFor();
     const curves = graph.locator(".function-curve");
@@ -578,6 +614,14 @@ try {
                 );
               assert.equal(overflows, 0, "A displayed equation extends past the visible width.");
             }
+            if (lesson === "3-1") {
+              const graph = content.getByRole("img", { name: "Completed coordinate plane graph" });
+              await graph.locator(".function-curve").first().waitFor();
+              assert.equal(await graph.locator(".function-curve").count(), number === 1 ? 1 : 2);
+              const source = polynomialExamples[number - 1].workedGraph;
+              for (const { x, y } of source.points)
+                await graph.locator(`[aria-label^="Point at ${x}, ${y}"]`).waitFor();
+            }
           } else {
             const props = example.modes[mode][0].props;
             assert.ok(
@@ -654,7 +698,7 @@ try {
               await checkInequalityPractice(content, props, mode, number);
             } else if (lesson === "1-8") {
               await checkSystemsPractice(content, props, mode, number);
-            } else if (lesson.startsWith("2-")) {
+            } else if (polynomialExamples.length) {
               await checkPolynomialPractice(content, mode, number);
             } else if (lessonNumber >= 3) {
               assert.ok(await content.locator(".katex").count(), "Practice math does not render.");

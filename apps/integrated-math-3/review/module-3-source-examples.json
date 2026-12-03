@@ -1,0 +1,168 @@
+[
+  {
+    "lesson": 1,
+    "examples": [
+      {
+        "number": 1,
+        "printedPages": "119",
+        "objective": "Graph a related polynomial and find every real zero.",
+        "graphExampleId": "math.us-hs.example.im3.3.1.001",
+        "moduleObjective": "IM3-M03-O01",
+        "skillId": "math.us-hs.skill.solve-polynomial-equations-by-graphing",
+        "graphNote": "The graph binding is staged. Live mastery credit is unverified.",
+        "commonCore": "Common Core A-REI.D.11, approximate solutions from graph intersections",
+        "worksheetExercises": "3 (Independent)"
+      },
+      {
+        "number": 2,
+        "printedPages": "120",
+        "objective": "Graph the pool volume and required volume. Use the intersection to check the dimensions.",
+        "graphExampleId": "math.us-hs.example.im3.3.1.002",
+        "moduleObjective": "IM3-M03-O01",
+        "skillId": "math.us-hs.skill.solve-polynomial-equations-by-graphing",
+        "graphNote": "The graph binding is staged. Live mastery credit is unverified.",
+        "commonCore": "Common Core A-REI.D.11, approximate solutions from graph intersections; A-CED.A.1, model an equation from context",
+        "worksheetExercises": "7 (Guided), 9 (Independent)"
+      }
+    ]
+  },
+  {
+    "lesson": 2,
+    "examples": [
+      {
+        "number": 1,
+        "printedPages": "124",
+        "objective": "Factor the sum and difference of cubes.",
+        "graphExampleId": "math.us-hs.example.im3.3.2.003",
+        "moduleObjective": "IM3-M03-O02"
+      },
+      {
+        "number": 2,
+        "printedPages": "124",
+        "objective": "Factor a polynomial by grouping.",
+        "graphExampleId": "math.us-hs.example.im3.3.2.004",
+        "moduleObjective": "IM3-M03-O02"
+      },
+      {
+        "number": 3,
+        "printedPages": "124",
+        "objective": "Factor completely by using square and cube identities.",
+        "graphExampleId": "math.us-hs.example.im3.3.2.005",
+        "moduleObjective": "IM3-M03-O02"
+      },
+      {
+        "number": 4,
+        "printedPages": "125",
+        "objective": "Factor a polynomial equation and find all roots.",
+        "graphExampleId": "math.us-hs.example.im3.3.2.006",
+        "moduleObjective": "IM3-M03-O02"
+      },
+      {
+        "number": 5,
+        "printedPages": "125",
+        "objective": "Build and solve a volume equation. Check the feasible cube dimensions.",
+        "graphExampleId": "math.us-hs.example.im3.3.2.007",
+        "moduleObjective": "IM3-M03-O02"
+      },
+      {
+        "number": 6,
+        "printedPages": "126",
+        "objective": "Write an expression in quadratic form when a substitution works.",
+        "graphExampleId": "math.us-hs.example.im3.3.2.008",
+        "moduleObjective": "IM3-M03-O03"
+      },
+      {
+        "number": 7,
+        "printedPages": "126",
+        "objective": "Use quadratic form to solve a polynomial equation over the complex numbers.",
+        "graphExampleId": "math.us-hs.example.im3.3.2.009",
+        "moduleObjective": "IM3-M03-O03"
+      }
+    ]
+  },
+  {
+    "lesson": 3,
+    "examples": [
+      {
+        "number": 1,
+        "printedPages": "131",
+        "objective": "Prove an identity by expanding one side and canceling like terms.",
+        "graphExampleId": "math.us-hs.example.im3.3.3.010",
+        "moduleObjective": "IM3-M03-O04"
+      },
+      {
+        "number": 2,
+        "printedPages": "132",
+        "objective": "Use an identity and the converse of the Pythagorean theorem to justify a right triangle.",
+        "graphExampleId": "math.us-hs.example.im3.3.3.011",
+        "moduleObjective": "IM3-M03-O04"
+      }
+    ]
+  },
+  {
+    "lesson": 4,
+    "examples": [
+      {
+        "number": 1,
+        "printedPages": "136",
+        "objective": "Evaluate a polynomial by synthetic substitution and check by direct substitution.",
+        "graphExampleId": "math.us-hs.example.im3.3.4.012",
+        "moduleObjective": "IM3-M03-O05"
+      },
+      {
+        "number": 2,
+        "printedPages": "136",
+        "objective": "Evaluate a polynomial model with the Remainder Theorem.",
+        "graphExampleId": "math.us-hs.example.im3.3.4.013",
+        "moduleObjective": "IM3-M03-O05"
+      },
+      {
+        "number": 3,
+        "printedPages": "137",
+        "objective": "Test a linear factor and factor the remaining quotient.",
+        "graphExampleId": "math.us-hs.example.im3.3.4.014",
+        "moduleObjective": "IM3-M03-O06"
+      }
+    ]
+  },
+  {
+    "lesson": 5,
+    "examples": [
+      {
+        "number": 1,
+        "printedPages": "144",
+        "objective": "Solve a polynomial equation and state the number and type of roots.",
+        "graphExampleId": "math.us-hs.example.im3.3.5.015",
+        "moduleObjective": "IM3-M03-O07, IM3-M03-O08"
+      },
+      {
+        "number": 2,
+        "printedPages": "144",
+        "objective": "Use Descartes’ Rule of Signs to identify possible root counts.",
+        "graphExampleId": "math.us-hs.example.im3.3.5.016",
+        "moduleObjective": "IM3-M03-O07"
+      },
+      {
+        "number": 3,
+        "printedPages": "145–146",
+        "objective": "Use synthetic substitution to find all zeros.",
+        "graphExampleId": "math.us-hs.example.im3.3.5.017",
+        "moduleObjective": "IM3-M03-O08"
+      },
+      {
+        "number": 4,
+        "printedPages": "147",
+        "objective": "Write a polynomial function from a graph and its zeros.",
+        "graphExampleId": "math.us-hs.example.im3.3.5.018",
+        "moduleObjective": "IM3-M03-O08"
+      },
+      {
+        "number": 5,
+        "printedPages": "148",
+        "objective": "Graph a polynomial function using its zeros and multiplicities.",
+        "graphExampleId": "math.us-hs.example.im3.3.5.019",
+        "moduleObjective": "IM3-M03-O08"
+      }
+    ]
+  }
+]

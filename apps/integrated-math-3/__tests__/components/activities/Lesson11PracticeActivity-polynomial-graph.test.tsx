@@ -1,0 +1,157 @@
+import { fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { Lesson11PracticeActivity } from "@/components/activities/lesson-1-1/Lesson11PracticeActivity";
+
+vi.mock("@math-platform/activity-components/graphing", () => ({
+  GraphingCanvas: ({
+    functions,
+    points,
+    exactPointLabels,
+  }: {
+    functions: { expression: string }[];
+    points: { x: number; y: number }[];
+    exactPointLabels?: boolean;
+  }) => (
+    <>
+      <output data-testid="graph-functions">{JSON.stringify(functions)}</output>
+      <output data-testid="graph-points">{JSON.stringify(points)}</output>
+      <output data-testid="exact-point-labels">{String(exactPointLabels)}</output>
+    </>
+  ),
+}));
+
+describe("Lesson 1-1 polynomial function fields", () => {
+  it("draws a learner-entered quartic with rational coefficients", () => {
+    render(
+      <Lesson11PracticeActivity
+        activityId="polynomial-graph"
+        mode="guided"
+        prompt="Enter a polynomial."
+        fields={[{ id: "related", label: "Related polynomial" }]}
+        graph={{
+          domain: [-4, 4],
+          range: [-32, 40],
+          functionFields: ["related"],
+        }}
+        plot
+        pointCount={2}
+      />,
+    );
+
+    fireEvent.change(screen.getByLabelText("Related polynomial"), {
+      target: { value: "1/2x⁴−4x²−x+1" },
+    });
+
+    const functions = JSON.parse(screen.getByTestId("graph-functions").textContent ?? "[]");
+    expect(functions).toEqual([{ expression: "(1)+(-1)*x+(-4)*x^2+(0.5)*x^4", color: "#a44216" }]);
+  });
+
+  it("marks a quartic crossing only after the learner supplies bounds", () => {
+    render(
+      <Lesson11PracticeActivity
+        activityId="quartic-crossing"
+        mode="guided"
+        prompt="Find one crossing."
+        fields={[{ id: "related", label: "Related polynomial" }]}
+        graph={{
+          domain: [-4, 4],
+          range: [-32, 40],
+          functionFields: ["related"],
+          findIntersections: true,
+          freePlot: true,
+        }}
+        plot
+      />,
+    );
+    fireEvent.change(screen.getByLabelText("Related polynomial"), {
+      target: { value: "x^4+4x^3+3x^2-5" },
+    });
+    expect(JSON.parse(screen.getByTestId("graph-points").textContent ?? "[]")).toEqual([]);
+    expect(screen.getByTestId("exact-point-labels")).toHaveTextContent("true");
+    expect(screen.getByRole("button", { name: "Submit responses" })).toBeDisabled();
+
+    fireEvent.change(screen.getByLabelText("Lower x-bound"), { target: { value: "-4" } });
+    fireEvent.change(screen.getByLabelText("Upper x-bound"), { target: { value: "-3" } });
+    fireEvent.click(screen.getByRole("button", { name: "Mark crossing on graph" }));
+
+    expect(screen.getByText("Crossing marked on the graph.")).toBeVisible();
+    expect(screen.getByRole("button", { name: "Submit responses" })).toBeEnabled();
+    expect(JSON.parse(screen.getByTestId("graph-points").textContent ?? "[]")).toContainEqual({
+      x: -3.22,
+      y: 0,
+      label: "(-3.22, 0)",
+    });
+    fireEvent.change(screen.getByLabelText("Lower x-bound"), { target: { value: "-3" } });
+    fireEvent.change(screen.getByLabelText("Upper x-bound"), { target: { value: "-2" } });
+    fireEvent.click(screen.getByRole("button", { name: "Mark crossing on graph" }));
+    expect(screen.getByText("These bounds do not straddle a graph crossing.")).toBeVisible();
+    fireEvent.change(screen.getByLabelText("Lower x-bound"), { target: { value: "-4" } });
+    fireEvent.change(screen.getByLabelText("Upper x-bound"), { target: { value: "-3" } });
+    fireEvent.click(screen.getByRole("button", { name: "Mark crossing on graph" }));
+    expect(screen.getByText("This crossing is already marked.")).toBeVisible();
+  });
+
+  it("reports when the graph point limit is reached", () => {
+    render(
+      <Lesson11PracticeActivity
+        activityId="quartic-crossing-cap"
+        mode="guided"
+        prompt="Find a crossing."
+        fields={[{ id: "related", label: "Related polynomial" }]}
+        graph={{
+          domain: [-4, 4],
+          range: [-32, 40],
+          functionFields: ["related"],
+          findIntersections: true,
+        }}
+        plot
+        pointCount={1}
+      />,
+    );
+    fireEvent.change(screen.getByLabelText("Related polynomial"), {
+      target: { value: "x^4+4x^3+3x^2-5" },
+    });
+    fireEvent.change(screen.getByLabelText("Lower x-bound"), { target: { value: "-4" } });
+    fireEvent.change(screen.getByLabelText("Upper x-bound"), { target: { value: "-3" } });
+    fireEvent.click(screen.getByRole("button", { name: "Mark crossing on graph" }));
+    fireEvent.change(screen.getByLabelText("Lower x-bound"), { target: { value: "0" } });
+    fireEvent.change(screen.getByLabelText("Upper x-bound"), { target: { value: "1" } });
+    fireEvent.click(screen.getByRole("button", { name: "Mark crossing on graph" }));
+
+    expect(screen.getByText("This graph has reached its point limit.")).toBeVisible();
+  });
+
+  it("uses the entered horizontal target for a cubic crossing", () => {
+    render(
+      <Lesson11PracticeActivity
+        activityId="cubic-crossing"
+        mode="guided"
+        prompt="Find a crossing."
+        fields={[
+          { id: "function", label: "Cubic function" },
+          { id: "target", label: "Target value" },
+        ]}
+        graph={{
+          domain: [0, 4],
+          range: [0, 64],
+          functionFields: ["function"],
+          horizontalTargetField: "target",
+          findIntersections: true,
+        }}
+        plot
+        pointCount={1}
+      />,
+    );
+    fireEvent.change(screen.getByLabelText("Cubic function"), { target: { value: "x^3" } });
+    fireEvent.change(screen.getByLabelText("Target value"), { target: { value: "8" } });
+    fireEvent.change(screen.getByLabelText("Lower x-bound"), { target: { value: "1" } });
+    fireEvent.change(screen.getByLabelText("Upper x-bound"), { target: { value: "3" } });
+    fireEvent.click(screen.getByRole("button", { name: "Mark crossing on graph" }));
+
+    expect(JSON.parse(screen.getByTestId("graph-points").textContent ?? "[]")).toContainEqual({
+      x: 2,
+      y: 8,
+      label: "(2, 8)",
+    });
+  });
+});

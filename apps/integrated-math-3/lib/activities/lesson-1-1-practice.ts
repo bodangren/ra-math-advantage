@@ -1,5 +1,7 @@
 import { matchesExpandedPolynomial } from "./expanded-polynomial-answer";
 
+export { parseExpandedUnivariatePolynomial as expandedPolynomialCoefficients } from "./expanded-polynomial-answer";
+
 export const LESSON11_COMPONENT = "lesson-1-1-practice";
 
 type Lesson11Mode = "worked" | "guided" | "independent";
@@ -29,6 +31,7 @@ type Lesson11Graph = {
   fitDegree?: 1 | 3 | 4;
   freePlot?: boolean;
   coordinateEntry?: boolean;
+  findIntersections?: boolean;
   horizontalTargetField?: string;
   functionFields?: string[];
   functionTables?: {
@@ -98,6 +101,7 @@ export function publicLesson11Practice(practice: Lesson11Practice): Lesson11Publ
     ...(graph.fitDegree ? { fitDegree: graph.fitDegree } : {}),
     ...(graph.freePlot ? { freePlot: true } : {}),
     ...(graph.coordinateEntry ? { coordinateEntry: true } : {}),
+    ...(graph.findIntersections ? { findIntersections: true } : {}),
     ...(graph.horizontalTargetField ? { horizontalTargetField: graph.horizontalTargetField } : {}),
     ...(graph.functionFields ? { functionFields: graph.functionFields } : {}),
     ...(graph.functionTables ? { functionTables: graph.functionTables } : {}),
@@ -110,7 +114,7 @@ export function publicLesson11Practice(practice: Lesson11Practice): Lesson11Publ
     ...(publicGraph ? { graph: publicGraph } : {}),
     ...(quadraticTable ? { quadraticTable } : {}),
     ...(verification ? { verification } : {}),
-    ...(quadraticTable || graph?.expectedPoints ? { plot: true } : {}),
+    ...(quadraticTable || graph?.expectedPoints || graph?.findIntersections ? { plot: true } : {}),
     ...(pointCount && pointCount !== 3 && !graph?.freePlot ? { pointCount } : {}),
     ...(table ? { table } : {}),
     ...(zeroTool ? { zeroTool } : {}),
@@ -148,6 +152,66 @@ export function lesson11NumericInput(value: unknown): number {
     return NaN;
   const n = Number(top) / Number(bottom ?? 1);
   return Number.isFinite(n) ? n : NaN;
+}
+
+function bisectSignChange(
+  evaluate: (x: number) => number,
+  left: number,
+  right: number,
+  rejectDoubleEndpointRoot = false,
+): number | null {
+  const leftValue = evaluate(left);
+  const rightValue = evaluate(right);
+  if (!Number.isFinite(leftValue) || !Number.isFinite(rightValue)) return null;
+  if (leftValue === 0 && rightValue === 0 && rejectDoubleEndpointRoot) return null;
+  if (leftValue === 0) return left;
+  if (rightValue === 0) return right;
+  if (Math.sign(leftValue) === Math.sign(rightValue)) return null;
+  for (let i = 0; i < 50; i++) {
+    const midpoint = left + (right - left) / 2;
+    const midpointValue = evaluate(midpoint);
+    if (!Number.isFinite(midpointValue)) return null;
+    if (midpointValue === 0) return midpoint;
+    if (Math.sign(midpointValue) === Math.sign(leftValue)) left = midpoint;
+    else right = midpoint;
+  }
+  return left + (right - left) / 2;
+}
+
+export function bisectPolynomialIntersection(
+  coefficients: readonly number[],
+  target: number,
+  lower: number,
+  upper: number,
+  domain: readonly [number, number],
+): number | null {
+  if (
+    coefficients.length < 1 ||
+    coefficients.length > 5 ||
+    !coefficients.every(Number.isFinite) ||
+    !Number.isFinite(target) ||
+    !Number.isFinite(lower) ||
+    !Number.isFinite(upper) ||
+    !Number.isFinite(domain[0]) ||
+    !Number.isFinite(domain[1]) ||
+    domain[0] >= domain[1] ||
+    lower < domain[0] ||
+    upper > domain[1] ||
+    lower >= upper
+  )
+    return null;
+
+  const evaluate = (x: number) => {
+    let value = 0;
+    for (let index = coefficients.length - 1; index >= 0; index--) {
+      value = value * x + coefficients[index];
+    }
+    return value - target;
+  };
+  const crossing = bisectSignChange(evaluate, lower, upper, true);
+  if (crossing === null) return null;
+  const rounded = Math.round(crossing * 100) / 100;
+  return Object.is(rounded, -0) ? 0 : rounded;
 }
 
 export function lesson11TableInputs(axis: unknown, rawOffsets: unknown): number[] {
@@ -191,20 +255,7 @@ export function lessonZeroEstimate(
 ): number | null {
   if (!Number.isFinite(left) || !Number.isFinite(right) || left >= right || a === 0) return null;
   const value = (x: number) => (a * x + b) * x + c;
-  const leftValue = value(left);
-  const rightValue = value(right);
-  if (!Number.isFinite(leftValue) || !Number.isFinite(rightValue)) return null;
-  if (leftValue === 0) return left;
-  if (rightValue === 0) return right;
-  if (Math.sign(leftValue) === Math.sign(rightValue)) return null;
-  for (let i = 0; i < 50; i++) {
-    const midpoint = left + (right - left) / 2;
-    const midpointValue = value(midpoint);
-    if (midpointValue === 0) return midpoint;
-    if (Math.sign(midpointValue) === Math.sign(leftValue)) left = midpoint;
-    else right = midpoint;
-  }
-  return left + (right - left) / 2;
+  return bisectSignChange(value, left, right);
 }
 
 function normalizeFraction(value: string): string | null {
@@ -218,10 +269,11 @@ function normalizeFraction(value: string): string | null {
   return `${negative ? "-" : ""}${numerator}/${denominator}`;
 }
 
-function matches(raw: unknown, expected: ExpectedAnswer): boolean {
+function matches(raw: unknown, expected: ExpectedAnswer, functionForm = false): boolean {
   if (typeof expected === "number") return Math.abs(lesson11NumericInput(raw) - expected) <= 1e-8;
   if (!Array.isArray(expected) && typeof expected === "object") {
-    if ("polynomial" in expected) return matchesExpandedPolynomial(raw, expected.polynomial);
+    if ("polynomial" in expected)
+      return matchesExpandedPolynomial(raw, expected.polynomial, functionForm);
     return Math.abs(lesson11NumericInput(raw) - expected.value) <= expected.tolerance;
   }
   if (typeof raw !== "string" || raw.length > 240) return false;
@@ -314,8 +366,9 @@ export function gradeLesson11Practice(
     maxScore: 1,
   });
   const pointChecks = testPointChecks(practice, answers);
+  const functionFields = practice.graph?.functionFields ?? [];
   const parts = practice.fields.map(({ id, answer }) =>
-    grade(id, pointChecks[id] ?? matches(answers[id], answer)),
+    grade(id, pointChecks[id] ?? matches(answers[id], answer, functionFields.includes(id))),
   );
   const quadratic = practice.quadraticTable;
   let expectedPoints = practice.graph?.expectedPoints;

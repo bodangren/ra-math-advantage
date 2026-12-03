@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { matchesExpandedPolynomial } from "@/lib/activities/expanded-polynomial-answer";
+import {
+  matchesExpandedPolynomial,
+  parseExpandedUnivariatePolynomial,
+} from "@/lib/activities/expanded-polynomial-answer";
 
 describe("expanded polynomial answers", () => {
   it.each([
@@ -39,6 +42,25 @@ describe("expanded polynomial answers", () => {
     expect(matchesExpandedPolynomial(1e-7, "e-7")).toBe(false);
     expect(matchesExpandedPolynomial(-1.25e21, "-1250000000000000000000")).toBe(true);
   });
+
+  it.each([
+    ["x^4+4x^3+3x^2-5", [-5, 0, 3, 4, 1]],
+    ["1/2x⁴−4x²−x+1", [1, -1, -4, 0, 0.5]],
+    ["y=3.14x^3+9.42x²", [0, 0, 9.42, 3.14]],
+    ["f(t)=t³−4t²+1", [1, 0, -4, 1]],
+    ["y=x^2+3x-1", [-1, 3, 1]],
+    ["-2x+3", [3, -2]],
+    ["7", [7]],
+  ])("parses %s for plotting", (raw, expected) => {
+    expect(parseExpandedUnivariatePolynomial(raw)).toEqual(expected);
+  });
+
+  it.each(["x^5+1", "xy+1", "x^2+x^2", "x^2=1", "x^2 +", "0x^2+1"])(
+    "rejects unsupported plot function %s",
+    (raw) => {
+      expect(parseExpandedUnivariatePolynomial(raw)).toBeUndefined();
+    },
+  );
 
   it("rejects invalid or oversized inputs", () => {
     for (const raw of [null, {}, Infinity, NaN, "", "x".repeat(1200)]) {

@@ -12,6 +12,7 @@ import { lesson22Examples } from "../../curriculum/lesson-2-2-revised";
 import { lesson23Examples } from "../../curriculum/lesson-2-3-revised";
 import { lesson24Examples } from "../../curriculum/lesson-2-4-revised";
 import { lesson25Examples } from "../../curriculum/lesson-2-5-revised";
+import { lesson31Examples } from "../../curriculum/lesson-3-1-revised";
 import {
   gradeLesson11Practice,
   LESSON11_COMPONENT,
@@ -165,6 +166,7 @@ const AUTHORED_LESSON_EXAMPLES: Readonly<Record<string, readonly Lesson11Example
   "2.3": lesson23Examples,
   "2.4": lesson24Examples,
   "2.5": lesson25Examples,
+  "3.1": lesson31Examples,
 };
 const IM3_ONE_REAL_SOLUTION_PART_IDS = ["table_values", "placed_points", "solution"] as const;
 const IM3_TWO_REAL_SOLUTIONS_PART_IDS = ["table_values", "placed_points", "solutions"] as const;

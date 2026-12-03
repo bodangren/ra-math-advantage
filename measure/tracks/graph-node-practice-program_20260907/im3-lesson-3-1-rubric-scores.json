@@ -1,0 +1,72 @@
+{
+  "lesson-3-1-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows the original equation, the related quartic, the graph, and the two estimated zeros.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student enters the related quartic from the printed Check and marks all four crossings. The function label and Unicode exponents receive full credit. Correct and incorrect grades and graph markers restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 3 requires a cubic graph and all of its real zeros. The chart leaves the number of zeros for the student to find. Correct and incorrect grades and graph markers restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-3-1-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Graphs the volume and target. Uses the intersection to calculate all three dimensions and check volume and minimum depth.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 7 requires an expanded volume model, the lower boundary for positive dimensions, the maximum-volume intersection, and the three dimensions. Correct and incorrect grades and graph markers restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 9 requires a cylinder model, its intersection with the target, and both dimensions. Correct and incorrect grades and graph markers restored after reload.",
+      "critical": []
+    }
+  }
+}

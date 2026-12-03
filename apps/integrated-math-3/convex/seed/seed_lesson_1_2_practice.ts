@@ -10,6 +10,7 @@ import { lesson22Examples } from "../../curriculum/lesson-2-2-revised";
 import { lesson23Examples } from "../../curriculum/lesson-2-3-revised";
 import { lesson24Examples } from "../../curriculum/lesson-2-4-revised";
 import { lesson25Examples } from "../../curriculum/lesson-2-5-revised";
+import { lesson31Examples } from "../../curriculum/lesson-3-1-revised";
 import type { Lesson11Example } from "../../lib/activities/lesson-1-1-practice";
 import {
   LESSON11_COMPONENT,
@@ -261,6 +262,20 @@ export async function seedLesson25PracticeV2(
     title: "Powers of Binomials",
     description: "Students expand binomials and calculate probabilities for independent trials.",
     examples: lesson25Examples,
+  });
+}
+
+export async function seedLesson31PracticeV2(
+  ctx: MutationCtx,
+  lessonId: Id<"lessons">,
+  now = Date.now(),
+): Promise<Id<"lesson_versions">> {
+  return seedLessonPracticeV2(ctx, lessonId, now, {
+    moduleNumber: 3,
+    lessonNumber: 1,
+    title: "Solving Polynomial Equations by Graphing",
+    description: "Students graph polynomials and use zeros and intersections to solve equations.",
+    examples: lesson31Examples,
   });
 }
 

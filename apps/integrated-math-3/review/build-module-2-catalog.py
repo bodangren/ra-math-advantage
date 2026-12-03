@@ -1,4 +1,4 @@
-"""Build the IM3 Module 2 approval catalog from a local seed capture."""
+"""Build an IM3 module approval catalog from a local seed capture."""
 
 import argparse
 import json
@@ -10,7 +10,7 @@ MODES = {
     "guided_practice": "guided",
     "independent_practice": "independent",
 }
-EVIDENCE = Path(__file__).with_name("module-2-source-examples.json")
+MODULE_TITLES = {2: "Polynomials and Polynomial Functions", 3: "Polynomial Equations"}
 SCORES_DIR = (
     Path(__file__).resolve().parents[3]
     / "measure/tracks/graph-node-practice-program_20260907"
@@ -67,9 +67,9 @@ def block_phase(case, mode, status, detail):
     case["phaseAudit"][mode] = {"status": status, "finding": detail}
 
 
-def build(lessons, evidence, revision):
-    if len(lessons) != 5 or [item["lesson"] for item in evidence] != list(range(1, 6)):
-        raise ValueError("The seed capture must contain all five Module 2 lessons.")
+def build(lessons, evidence, revision, module_number):
+    if len(lessons) != len(evidence) or [item["lesson"] for item in evidence] != list(range(1, len(evidence) + 1)):
+        raise ValueError(f"The seed capture must contain every Module {module_number} lesson in order.")
     lesson_entries = []
     cases = []
     for lesson, source in zip(lessons, evidence, strict=True):
@@ -79,11 +79,11 @@ def build(lessons, evidence, revision):
         indexed = index_phases(lesson, expected)
         revised = lesson["version"] >= 2
         if revised and indexed.keys() != {(number, mode) for number in expected for mode in MODES.values()}:
-            raise ValueError(f"The revised Lesson 2-{lesson_number} needs all {3 * len(expected)} example phases.")
+            raise ValueError(f"The revised Lesson {module_number}-{lesson_number} needs all {3 * len(expected)} example phases.")
 
         for example in source["examples"]:
             number = example["number"]
-            case_id = f"lesson-2-{lesson_number}-example-{number}"
+            case_id = f"lesson-{module_number}-{lesson_number}-example-{number}"
             unavailable = example.get("sourceUnavailable", False)
             analog = revised and example.get("worksheetAnalog", False)
             pages = example["printedPages"]
@@ -91,7 +91,7 @@ def build(lessons, evidence, revision):
             textbook = f"Reveal IM3, printed {page_label} {pages}, Example {number}"
             if unavailable:
                 textbook = f"Reveal IM3, printed p. {pages}, online reference for Example {number}"
-            worksheet = f"Int3_02{lesson_number:02}_practice.docx"
+            worksheet = f"Int3_{module_number:02}{lesson_number:02}_practice.docx"
             if items := example.get("worksheetExercises"):
                 worksheet += f", exercises {items}"
             case = {
@@ -109,12 +109,14 @@ def build(lessons, evidence, revision):
             }
             if standard := example.get("commonCore"):
                 case["phaseAudit"]["sources"].append(standard)
+            if objective := example.get("moduleObjective"):
+                case["phaseAudit"]["sources"].append(f"Textbook module objective {objective}")
             if graph_example := example.get("graphExampleId"):
                 case["phaseAudit"]["sources"].append(f"Staged graph example {graph_example}")
             if skill_id := example.get("skillId"):
                 case["skillId"] = skill_id
             if revised:
-                case["reviewRevision"] = f"lesson-2-{lesson_number}-v{lesson['version']}"
+                case["reviewRevision"] = f"lesson-{module_number}-{lesson_number}-v{lesson['version']}"
             for mode in MODES.values():
                 phase = indexed.get((number, mode))
                 if unavailable and mode == "worked" and not analog:
@@ -149,8 +151,8 @@ def build(lessons, evidence, revision):
                         case["phaseAudit"][mode]["finding"] += f" {graph_note}"
             cases.append(case)
     return {
-        "module": 2,
-        "title": "Polynomials and Polynomial Functions",
+        "module": module_number,
+        "title": MODULE_TITLES[module_number],
         "revision": revision,
         "lessons": lesson_entries,
         "cases": cases,
@@ -161,12 +163,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seeds", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--revision", default="module-2-source-audit-v1")
+    parser.add_argument("--module", type=int, choices=MODULE_TITLES, default=2)
+    parser.add_argument("--revision")
     args = parser.parse_args()
-    catalog = build(read(args.seeds), read(EVIDENCE), args.revision)
+    module_number = args.module
+    evidence = Path(__file__).with_name(f"module-{module_number}-source-examples.json")
+    revision = args.revision or f"module-{module_number}-source-audit-v1"
+    catalog = build(read(args.seeds), read(evidence), revision, module_number)
     for lesson in catalog["lessons"]:
         lesson_number = lesson["number"]
-        path = SCORES_DIR / f"im3-lesson-2-{lesson_number}-rubric-scores.json"
+        path = SCORES_DIR / f"im3-lesson-{module_number}-{lesson_number}-rubric-scores.json"
         if not path.is_file():
             continue
         revised = {
@@ -176,7 +182,7 @@ def main():
         }
         scores = read(path)
         if revised and set(revised) != set(scores):
-            raise ValueError(f"A revised Lesson 2-{lesson_number} case must have a rubric score.")
+            raise ValueError(f"A revised Lesson {module_number}-{lesson_number} case must have a rubric score.")
         for case_id, case in revised.items():
             if set(scores[case_id]) != set(MODES.values()):
                 raise ValueError(f"A revised phase needs a rubric score: {case_id}.")

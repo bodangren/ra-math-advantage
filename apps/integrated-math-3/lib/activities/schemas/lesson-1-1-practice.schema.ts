@@ -48,6 +48,7 @@ export const lesson11PracticePropsSchema = z
         fitDegree: z.union([z.literal(1), z.literal(3), z.literal(4)]).optional(),
         freePlot: z.boolean().optional(),
         coordinateEntry: z.boolean().optional(),
+        findIntersections: z.boolean().optional(),
         horizontalTargetField: z.string().optional(),
         functionFields: z.array(z.string()).optional(),
         functionTables: z
