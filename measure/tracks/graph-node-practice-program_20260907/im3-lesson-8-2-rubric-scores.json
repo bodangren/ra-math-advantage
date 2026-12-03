@@ -1,0 +1,107 @@
+{
+  "lesson-8-2-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Finds the theoretical probability from one of eight equally likely outcomes. Uses the observed count to calculate the experimental probability.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 1. Uses the four equal sections and the observed blue frequency. Both signed-in students restored their responses and grades.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 3. Finds the theoretical and observed rates for rolling 3. Both signed-in students restored their responses and grades.",
+      "critical": []
+    }
+  },
+  "lesson-8-2-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Defines the random-number rule, runs a 100-trial model, calculates the experimental rate, and compares the rates.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 4. Designs the sale rule, runs the model, and compares the simulated rate with the model. Both signed-in students restored their responses and grades. The simulated results also restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 17. Designs the ace rule, runs the model, and explains why the rate can differ from the model. Both signed-in students restored their responses and grades. The simulated results also restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-8-2-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Distinguishes one fixed block from a qualifying streak anywhere in 100 tickets. Uses the printed 50-run summary to evaluate the result.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 5. Runs repeated batches, calculates the lower-tail frequency, and evaluates whether the result warrants investigation. Both signed-in students restored their responses and grades. The simulated results also restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word Mixed exercise 15. Calculates the three conditional probabilities, simulates draws without replacement, and assesses the fairness claim. Both signed-in students restored their responses and grades. The simulated results also restored after reload.",
+      "critical": []
+    }
+  }
+}
