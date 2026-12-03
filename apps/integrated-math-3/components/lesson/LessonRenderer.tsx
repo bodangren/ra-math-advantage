@@ -79,7 +79,10 @@ export function LessonRenderer({
   onLessonComplete,
   showTeacherPreviewBadge = false,
 }: LessonRendererProps) {
-  const initialPhase = phases.find((p) => p.status === "current") ?? phases[0];
+  const initialPhase =
+    phases.find((p) => p.status === "current") ??
+    (mode !== "teaching" ? phases.find((p) => p.status === "available") : undefined) ??
+    phases[0];
   const [activePhaseNumber, setActivePhaseNumber] = useState(initialPhase?.phaseNumber ?? 1);
 
   const activePhase = phases.find((p) => p.phaseNumber === activePhaseNumber) ?? phases[0];

@@ -1814,6 +1814,35 @@ describe("LessonRenderer - Activity Submission Flow", () => {
   });
 
   describe("phase completion and auto-advance", () => {
+    it("opens the first available phase when a returning student has no phase in progress", () => {
+      render(
+        <LessonRenderer
+          {...defaultProps}
+          phases={[
+            {
+              phaseId: "worked",
+              phaseNumber: 4,
+              phaseType: "worked_example",
+              title: "Example",
+              sections: [],
+              status: "completed",
+              completed: true,
+            },
+            {
+              phaseId: "guided",
+              phaseNumber: 5,
+              phaseType: "guided_practice",
+              title: "Guided Practice",
+              sections: [activitySection("guided-section", "guided-activity")],
+              status: "available",
+              completed: false,
+            },
+          ]}
+        />,
+      );
+      expect(screen.getByTestId("lesson-stepper")).toHaveAttribute("data-current", "5");
+    });
+
     it("auto-advances to next phase after phase completion", async () => {
       const twoPhaseProps: LessonRendererProps = {
         ...defaultProps,

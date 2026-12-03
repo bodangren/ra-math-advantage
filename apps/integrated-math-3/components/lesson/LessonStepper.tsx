@@ -43,7 +43,7 @@ export function LessonStepper({
   return (
     <nav aria-label="Lesson phases" className={cn("w-full", className)} data-testid="phase-stepper">
       {/* Desktop: horizontal stepper with connectors */}
-      <ol className="hidden md:flex items-center justify-between gap-2">
+      <ol className="hidden md:flex items-center gap-2 overflow-x-auto pb-2">
         {phases.map((phase, idx) => (
           <li key={phase.phaseId} className="flex flex-1 items-center">
             <StepButton
