@@ -27,6 +27,17 @@ it("retains solver steps and gives them stable IDs", () => {
     { id: "step_0", description: "Divide powers.", expression: "x", explanation: "Divide powers." },
   ]);
 });
+it.each(["completing-square", "vertex-form"])(
+  "maps the legacy %s label to the current solver type",
+  (problemType) => {
+    const props = normalizeSeedProps("step-by-step-solver", {
+      problemType,
+      equation: "x^2 - 4x - 5 = 0",
+    });
+    expect(props.problemType).toBe("completing_the_square");
+    expect(getPropsSchema("step-by-step-solver")!.safeParse(props).success).toBe(true);
+  },
+);
 it("removes obsolete graph-only display fields", () => {
   expect(
     normalizeSeedProps("graphing-explorer", {
