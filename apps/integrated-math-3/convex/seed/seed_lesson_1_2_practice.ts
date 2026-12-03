@@ -23,6 +23,7 @@ import { lesson45Examples } from "../../curriculum/lesson-4-5-revised";
 import { lesson46Examples } from "../../curriculum/lesson-4-6-revised";
 import { lesson51Examples } from "../../curriculum/lesson-5-1-revised";
 import { lesson52Examples } from "../../curriculum/lesson-5-2-revised";
+import { lesson53Examples } from "../../curriculum/lesson-5-3-revised";
 import type { Lesson11Example } from "../../lib/activities/lesson-1-1-practice";
 import {
   LESSON11_COMPONENT,
@@ -459,6 +460,21 @@ export async function seedLesson52PracticeV2(
     description:
       "Students solve exponential equations and inequalities, graph model intersections, and use compound interest.",
     examples: lesson52Examples,
+  });
+}
+
+export async function seedLesson53PracticeV2(
+  ctx: MutationCtx,
+  lessonId: Id<"lessons">,
+  now = Date.now(),
+): Promise<Id<"lesson_versions">> {
+  return seedLessonPracticeV2(ctx, lessonId, now, {
+    moduleNumber: 5,
+    lessonNumber: 3,
+    title: "Special Exponential Functions",
+    description:
+      "Students simplify expressions with e, graph natural exponential functions, and apply continuous growth.",
+    examples: lesson53Examples,
   });
 }
 

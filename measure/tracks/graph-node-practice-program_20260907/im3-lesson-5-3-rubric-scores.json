@@ -1,0 +1,142 @@
+{
+  "lesson-5-3-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Derives all three simplifications with exponent rules and keeps exact forms.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercises 2, 6, and 8. Learners combine powers, and verify exact and equivalent forms. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercises 3, 5, and 9. Learners apply exponent laws with no procedural hints. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-5-3-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows parent and transformed curves, a table, and all three graph-to-calculation secant comparisons. The last secant rate uses unrounded outputs.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 10. Requires the equation, features, four plotted anchors with the parent curve visible, and the secant from unrounded outputs. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 12. Requires the transformation, four plotted anchors, and the secant calculation. The exact checks reject the earlier incorrect table value. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-5-3-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Substitutes the principal, annual rate, continuous multiplier, and elapsed time. Rounds currency only at the end.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 13. Requires the continuous model, substitution, and final balance. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 14. Requires the independent continuous-interest calculation and currency rounding. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-5-3-example-4": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows both plotted expressions and labels the crossing at 0.916. Checks the estimate against three table rows.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 18. Requires typed equations, a valid bracket, a marked crossing, and the numerical estimate. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 21. Requires separate typed expressions, the marked crossing, numerical comparison, and the rounded solution. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  }
+}

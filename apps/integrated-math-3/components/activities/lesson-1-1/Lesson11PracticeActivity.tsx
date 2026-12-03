@@ -297,7 +297,7 @@ export function Lesson11PracticeActivity({
   const graphX = lesson11NumericInput(coordinate.x);
   const graphY = lesson11NumericInput(coordinate.y);
   const target = graph?.horizontalTargetField
-    ? lesson11NumericInput(answers[graph.horizontalTargetField])
+    ? lesson11NumericInput(answers[graph.horizontalTargetField]?.replace(/^\s*y\s*=\s*/i, ""))
     : NaN;
   const typedFunctions: FunctionPlot[] = (graph?.functionFields ?? []).flatMap((fieldId, index) => {
     const coefficients = expandedPolynomialCoefficients(answers[fieldId]);

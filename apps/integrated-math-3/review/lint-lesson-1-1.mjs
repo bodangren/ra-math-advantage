@@ -32,8 +32,9 @@ const exampleCounts = {
   "4-6": 7,
   "5-1": 8,
   "5-2": 4,
+  "5-3": 4,
 };
-assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=5-2.");
+assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=5-3.");
 const lessonNumber = Number(lesson.split("-")[1]);
 const lesson18Examples =
   lesson === "1-8" ? (await import("../curriculum/lesson-1-8-revised.ts")).lesson18Examples : [];
@@ -334,11 +335,20 @@ async function checkPolynomialPractice(content, mode, number) {
   const form = content.getByRole("group", { name: "Your responses" });
   const submit = content.getByRole("button", { name: "Submit responses" });
   assert.ok(await submit.isDisabled());
-  if (["5-1", "5-2"].includes(lesson)) {
+  if (["5-1", "5-2", "5-3"].includes(lesson)) {
     const ids = await form
       .locator("input[id]")
       .evaluateAll((inputs) => inputs.map((input) => input.id));
     assert.equal(new Set(ids).size, ids.length, "An answer input appears more than once.");
+  }
+  if (lesson === "5-3" && number === 2 && mode === "independent") {
+    const graph = content.getByRole("img", { name: "Coordinate plane for graphing" });
+    const bounds = await graph.boundingBox();
+    const title = await graph.getByText("g(x)", { exact: true }).boundingBox();
+    assert.ok(
+      bounds && title && title.x + title.width <= bounds.x + bounds.width,
+      "The y-axis label is clipped.",
+    );
   }
   if (practice.graph?.findIntersections) {
     const graph = content.getByRole("img", { name: "Coordinate plane for graphing" });
@@ -700,6 +710,7 @@ try {
                 "4-6",
                 "5-1",
                 "5-2",
+                "5-3",
               ].includes(lesson)
             ) {
               const overflows = await content
@@ -735,6 +746,34 @@ try {
               assert.equal(await curves.count(), [0, 0, 1, 1, 1, 3, 2, 1][number]);
               if ([2, 3, 5, 6].includes(number)) await content.getByRole("table").first().waitFor();
               if (number === 4) await graph.locator(".function-shade").waitFor();
+            }
+            if (lesson === "5-3" && (number === 2 || number === 4)) {
+              const graph = content.getByRole("img", { name: "Completed coordinate plane graph" });
+              const curves = graph.locator(".function-curve");
+              await curves.last().waitFor();
+              assert.equal(await curves.count(), 2);
+              await content.getByRole("table").first().waitFor();
+              if (number === 4) {
+                assert.match(await curves.first().getAttribute("d"), /M .+L /);
+                await graph
+                  .locator('[aria-label="Point at 0.916, 5"]')
+                  .waitFor({ state: "attached" });
+                await graph.getByText("0.916, 5", { exact: true }).waitFor();
+              }
+              if (number === 2) {
+                const secants = content.getByRole("img", { name: /secant connecting/ });
+                await secants.waitFor();
+                assert.ok(await secants.evaluate((img) => img.complete && img.naturalWidth > 0));
+                const rateTable = content.getByRole("table").filter({ hasText: "Rise ÷ run" });
+                const tableBounds = await rateTable.boundingBox();
+                const phaseBounds = await content.boundingBox();
+                assert.ok(
+                  tableBounds &&
+                    phaseBounds &&
+                    tableBounds.x + tableBounds.width <= phaseBounds.x + phaseBounds.width,
+                  "The secant table is clipped.",
+                );
+              }
             }
             if (lesson === "5-2" && number === 2) {
               const graph = content.getByRole("img", { name: "Completed coordinate plane graph" });
@@ -1096,7 +1135,7 @@ try {
           checked++;
         } catch (error) {
           failures.push(
-            `Example ${number} · ${mode} · ${width}px · ${error.message.split("\n")[0]}`,
+            `Example ${number} · ${mode} · ${width}px · ${error.message.split("\n").slice(0, 4).join("\n")}`,
           );
         }
       }

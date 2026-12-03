@@ -23,6 +23,7 @@ export function parseExponentialFunction(input: unknown, variable = "x") {
     .replace(/\s+/g, "")
     .replace(/[−–]/g, "-")
     .replace(/[×·]/g, "*")
+    .replace(/exp\(([^()]*)\)/g, "e^($1)")
     .replaceAll("{", "(")
     .replaceAll("}", ")");
   const head = normalized.match(functionHead);

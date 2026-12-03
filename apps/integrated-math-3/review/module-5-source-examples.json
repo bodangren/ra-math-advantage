@@ -150,7 +150,10 @@
         "objective": "Simplify Expressions with e",
         "graphExampleId": "math.us-hs.example.im3.5.3.013",
         "moduleObjective": "IM3-M05-O05",
-        "commonCore": "CCSS N-RN.A.2 (direct)"
+        "commonCore": "CCSS N-RN.A.2 (direct)",
+        "worksheetExercises": "2, 3, 5, 6, 8, and 9",
+        "skillId": "math.us-hs.skill.analyze-expressions-and-functions-involving-the-natural-base",
+        "graphNote": "The broad natural-base skill has no hard prerequisite edge. Exact signed-in mastery credit is pending."
       },
       {
         "number": 2,
@@ -158,7 +161,10 @@
         "objective": "Graph Natural Exponential Functions",
         "graphExampleId": "math.us-hs.example.im3.5.3.014",
         "moduleObjective": "IM3-M05-O05",
-        "commonCore": "CCSS HSF-IF.C.7e (component), HSF-BF.B.3 (direct)"
+        "commonCore": "CCSS HSF-IF.C.7e (component), HSF-BF.B.3 (direct)",
+        "worksheetExercises": "10 and 12",
+        "skillId": "math.us-hs.skill.analyze-expressions-and-functions-involving-the-natural-base",
+        "graphNote": "The broad natural-base skill has no hard prerequisite edge. Exact signed-in mastery credit is pending. The secant work directly supports HSF-IF.B.6. The staged crosswalk omits that link."
       },
       {
         "number": 3,
@@ -166,7 +172,10 @@
         "objective": "Continuous Compounding Applications",
         "graphExampleId": "math.us-hs.example.im3.5.3.015",
         "moduleObjective": "IM3-M05-O05",
-        "commonCore": "CCSS HSF-IF.A.2 (direct), HSF-LE.B.5 (component)"
+        "commonCore": "CCSS HSF-IF.A.2 (direct), HSF-LE.B.5 (component)",
+        "worksheetExercises": "13 and 14",
+        "skillId": "math.us-hs.skill.analyze-expressions-and-functions-involving-the-natural-base",
+        "graphNote": "The broad natural-base skill has no hard prerequisite edge. Exact signed-in mastery credit is pending. The staged graph has no exact continuous-compounding skill."
       },
       {
         "number": 4,
@@ -174,7 +183,10 @@
         "objective": "Solve Equations with e Using a Graphing Calculator",
         "graphExampleId": "math.us-hs.example.im3.5.3.016",
         "moduleObjective": "IM3-M05-O05",
-        "commonCore": "CCSS HSA-REI.D.11 (direct)"
+        "commonCore": "CCSS HSA-REI.D.11 (direct)",
+        "worksheetExercises": "18 and 21",
+        "skillId": "math.us-hs.skill.analyze-expressions-and-functions-involving-the-natural-base",
+        "graphNote": "The broad natural-base skill has no hard prerequisite edge. Exact signed-in mastery credit is pending. Reveal uses a graph and a thousandth-precision table. Word practice uses hundredths."
       }
     ]
   },

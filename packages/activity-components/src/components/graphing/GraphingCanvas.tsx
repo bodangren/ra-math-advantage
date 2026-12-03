@@ -327,7 +327,7 @@ export function GraphingCanvas({
             <text x={w - 8} y={xTitleY} textAnchor="end">
               {axisLabels?.[0] ?? "x"}
             </text>
-            <text x={Math.max(8, Math.min(w - 12, originX + 8))} y={14}>
+            <text x={originX > w / 2 ? 8 : Math.max(8, originX + 8)} y={14}>
               {axisLabels?.[1] ?? "y"}
             </text>
           </g>
