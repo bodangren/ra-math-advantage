@@ -1,0 +1,177 @@
+{
+  "lesson-7-2-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows addition and subtraction. Finds each least common denominator, rewrites each fraction, and keeps the original restrictions.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercises 2 and 5. Requires the common denominators, rewritten numerators, both operations, and the restricted variables. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 6 and Mixed Exercise 25. Requires both operations and the original exclusions. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-7-2-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Factors both denominators, rewrites each fraction, subtracts the numerators, and keeps both excluded values.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 7. Grades the factored denominator, rewritten terms, simplified numerator, and original exclusions. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 12. Grades both factorizations, the least common denominator, subtraction, and the three excluded values. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-7-2-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Combines the oil-well rate terms and distinguishes positive elapsed time from the algebraic restriction.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 13. Grades the separate terms and their sum, and excludes both original denominator zeros. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word Mixed Exercise 36. Grades the two terms of the combined numerator and the positive distances. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-7-2-example-4": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Uses separate least common denominators and multiplies by the reciprocal. Preserves the original denominators and the nonzero divisor condition.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 16. Requires the two local calculations, reciprocal, reduced terms, and three exclusions. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses the Reveal p. 322 Check. Requires the distinct local least common denominators, cleared terms, final terms, and all original restrictions. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  },
+  "lesson-7-2-example-5": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Uses one least common denominator for all terms. Shows each cleared term and checks the nonzero divisor.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 17. Requires the shared least common denominator, cleared terms, combined terms, and three excluded values. The signed-in app restored both grades and responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 18. Requires the shared least common denominator, both combinations, original denominator zeros, and the nonzero divisor polynomial. The signed-in app restored both grades and responses.",
+      "critical": []
+    }
+  }
+}

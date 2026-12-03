@@ -68,7 +68,10 @@
         "objective": "Add and Subtract Basic Rational Expressions",
         "graphExampleId": "math.us-hs.example.im3.7.2.005",
         "commonCore": "CCSS HSA-APR.D.7 (component)",
-        "moduleObjective": "IM3-M07-O02"
+        "moduleObjective": "IM3-M07-O02",
+        "worksheetExercises": "2, 5, 6, and mixed exercise 25",
+        "skillId": "math.us-hs.skill.simplify-rational-expressions-by-adding-and-subtracting",
+        "graphNote": "Choose the least common denominator and grade the separate rewritten terms. Both practice phases use addition and subtraction."
       },
       {
         "number": 2,
@@ -76,7 +79,10 @@
         "objective": "Add and Subtract with Binomial Denominators",
         "graphExampleId": "math.us-hs.example.im3.7.2.006",
         "commonCore": "CCSS HSA-APR.D.7 (component), A-SSE.A.2 (component)",
-        "moduleObjective": "IM3-M07-O02"
+        "moduleObjective": "IM3-M07-O02",
+        "worksheetExercises": "7 and 12",
+        "skillId": "math.us-hs.skill.simplify-rational-expressions-by-adding-and-subtracting",
+        "graphNote": "Factor the original denominators. Grade cancellation and exclude every original denominator zero. Factoring and denominator restrictions support the skill without a staged gate."
       },
       {
         "number": 3,
@@ -84,7 +90,10 @@
         "objective": "Application Problems",
         "graphExampleId": "math.us-hs.example.im3.7.2.007",
         "commonCore": "CCSS HSA-APR.D.7 (component)",
-        "moduleObjective": "IM3-M07-O02"
+        "moduleObjective": "IM3-M07-O02",
+        "worksheetExercises": "13 and mixed exercise 36",
+        "skillId": "math.us-hs.skill.simplify-rational-expressions-by-adding-and-subtracting",
+        "graphNote": "Use the given application formulas and preserve algebraic exclusions or physical distance restrictions."
       },
       {
         "number": 4,
@@ -92,7 +101,10 @@
         "objective": "Simplify a Complex Fraction with Separate Common Denominators",
         "graphExampleId": "math.us-hs.example.im3.7.2.008",
         "commonCore": "CCSS HSA-APR.D.7 (component)",
-        "moduleObjective": "IM3-M07-O02"
+        "moduleObjective": "IM3-M07-O02",
+        "worksheetExercises": "16",
+        "skillId": "math.us-hs.skill.simplify-complex-fractions",
+        "graphNote": "Word exercise 16 supports both local combinations. The Independent task uses the Reveal p. 322 Check with different least common denominators."
       },
       {
         "number": 5,
@@ -100,7 +112,10 @@
         "objective": "Simplify a Complex Fraction with One Common Denominator",
         "graphExampleId": "math.us-hs.example.im3.7.2.009",
         "commonCore": "CCSS HSA-APR.D.7 (component)",
-        "moduleObjective": "IM3-M07-O02"
+        "moduleObjective": "IM3-M07-O02",
+        "worksheetExercises": "17 and 18",
+        "skillId": "math.us-hs.skill.simplify-complex-fractions",
+        "graphNote": "Use one common denominator for the whole expression. Keep the original inner denominator exclusions and the nonzero divisor condition."
       }
     ]
   },
