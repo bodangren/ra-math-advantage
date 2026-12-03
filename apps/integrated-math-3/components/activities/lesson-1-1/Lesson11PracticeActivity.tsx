@@ -34,7 +34,10 @@ import {
   normalRegionFromInputs,
 } from "@/lib/activities/statistical-display";
 import { formatRadianTick, readPiMultiple } from "@/lib/activities/angle-expressions";
-import { reconstructSinusoid } from "@/lib/activities/trigonometric-plot";
+import {
+  reconstructAsymptoticBranches,
+  reconstructSinusoid,
+} from "@/lib/activities/trigonometric-plot";
 import { StandardPositionAngle } from "./StandardPositionAngle";
 import { PopulationStatisticsTool } from "./PopulationStatisticsTool";
 import { PracticeSimulation } from "./PracticeSimulation";
@@ -358,6 +361,7 @@ export function Lesson11PracticeActivity({
     freePlot ||
     graph?.discretePoints ||
     graph?.sinusoidMidlineFieldId ||
+    graph?.trigBranches ||
     regression ||
     findIntersections ||
     restrictedFunctions.length ||
@@ -431,7 +435,9 @@ export function Lesson11PracticeActivity({
       : null;
   function plotCoordinate(value: string) {
     const numeric = lesson11NumericInput(value);
-    if (Number.isFinite(numeric) || !graph?.sinusoidMidlineFieldId) return numeric;
+    if (Number.isFinite(numeric) || !(graph?.sinusoidMidlineFieldId || graph?.trigBranches)) {
+      return numeric;
+    }
     const factor = readPiMultiple(value);
     return factor === undefined ? NaN : factor * Math.PI;
   }
@@ -457,6 +463,36 @@ export function Lesson11PracticeActivity({
       color: "#12665a",
     });
   }
+  const trigBranches = graph?.trigBranches;
+  const trigPoles = trigBranches
+    ? trigBranches.poleFieldIds.map((id) =>
+        plotCoordinate(answers[id]?.replace(/^\s*x\s*=\s*/i, "") ?? ""),
+      )
+    : [];
+  const trigBranchMidline = trigBranches
+    ? plotCoordinate(answers[trigBranches.midlineFieldId]?.replace(/^\s*y\s*=\s*/i, "") ?? "")
+    : NaN;
+  const trigConstruction =
+    graph && trigBranches && trigPoles.every(Number.isFinite)
+      ? reconstructAsymptoticBranches(trigBranches.kind, trigPoles, points, trigBranchMidline, {
+          x: [
+            Math.max(graph.domain[0], trigPoles[0]),
+            Math.min(graph.domain[1], trigPoles[trigPoles.length - 1]),
+          ],
+          y: graph.range,
+        })
+      : null;
+  const trigAsymptotes = trigPoles.filter(Number.isFinite).map((x): FunctionPlot => ({
+    expression: String(x),
+    orientation: "horizontal",
+    dashed: true,
+    color: "#64748b",
+  }));
+  const trigPolylines = (trigConstruction?.segments ?? []).map((points, index) => ({
+    points,
+    label: `Trigonometric graph segment ${index + 1}`,
+    color: "#12665a",
+  }));
   const target = graph?.horizontalTargetField
     ? lesson11NumericInput(answers[graph.horizontalTargetField]?.replace(/^\s*y\s*=\s*/i, ""))
     : NaN;
@@ -915,6 +951,15 @@ export function Lesson11PracticeActivity({
           Check the midline and quarter-period spacing of your points.
         </p>
       )}
+      {trigBranches &&
+        Number.isFinite(trigBranchMidline) &&
+        trigPoles.every(Number.isFinite) &&
+        points.length === plotCount &&
+        !trigConstruction && (
+          <p role="status" className="text-sm">
+            Check the asymptotes and the points between them.
+          </p>
+        )}
       {polygonSizes && (
         <ul aria-label="Polygon key" className="flex flex-wrap gap-4 text-sm">
           <li>
@@ -938,6 +983,7 @@ export function Lesson11PracticeActivity({
             })),
             ...typedFunctions,
             ...sinusoidalPlots,
+            ...trigAsymptotes,
             ...restrictedPlots.map(({ curve }) => curve),
             ...radicalCurves,
             ...exponentialPlots.map(({ curve }) => curve),
@@ -989,7 +1035,7 @@ export function Lesson11PracticeActivity({
             ...(testPoint ? [testPoint] : []),
             ...(typeof zeroResult === "number" ? [{ x: zeroResult, y: 0 }] : []),
           ]}
-          polylines={[...polygonPolylines, ...terminalRay]}
+          polylines={[...polygonPolylines, ...terminalRay, ...trigPolylines]}
           readonly={!interactive}
           snapToGrid={interactive}
           unitGrid={Boolean(
@@ -1124,6 +1170,11 @@ export function Lesson11PracticeActivity({
           </button>
         </div>
       )}
+      {graph.coordinateEntry && graph.radianTicks && plot && !saved && (
+        <p className="text-sm">
+          Use <code>pi</code> for π in an exact angle, such as <code>pi/8</code>.
+        </p>
+      )}
       {graph.coordinateEntry && plot && !saved && (
         <div className="flex flex-wrap items-end gap-2">
           {(["x", "y"] as const).map((axis) => (
@@ -1131,7 +1182,7 @@ export function Lesson11PracticeActivity({
               <span className="block">{axis}-coordinate</span>
               <input
                 className={inputClass}
-                inputMode="decimal"
+                inputMode={axis === "x" && graph.radianTicks ? "text" : "decimal"}
                 value={coordinate[axis]}
                 disabled={!interactive || points.length >= plotCount}
                 onChange={(event) => setCoordinate({ ...coordinate, [axis]: event.target.value })}

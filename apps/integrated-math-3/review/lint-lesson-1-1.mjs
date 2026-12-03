@@ -55,6 +55,7 @@ const exampleCounts = {
   "9-2": 7,
   "9-3": 5,
   "9-4": 6,
+  "9-5": 5,
 };
 assert.ok(Object.hasOwn(exampleCounts, lesson), "Choose a lesson listed in exampleCounts.");
 const lessonNumber = Number(lesson.split("-")[1]);
@@ -579,6 +580,7 @@ async function checkPolynomialPractice(content, mode, number) {
       rationalBranches +
       rationalLines +
       Number(Boolean(practice.graph.sinusoidMidlineFieldId)) +
+      (practice.graph.trigBranches?.poleFieldIds.length ?? 0) +
       logarithms +
       asymptotes +
       (practice.graph.functions?.length ?? 0) +
@@ -587,6 +589,9 @@ async function checkPolynomialPractice(content, mode, number) {
       (practice.graph.radicalFunctions?.length ?? 0) +
       (practice.graph.exponentialFunctions?.length ?? 0);
     assert.equal(await curves.count(), referenceCurves);
+    if (practice.graph.trigBranches) {
+      assert.equal(await graph.locator('[aria-label^="Trigonometric graph segment"]').count(), 0);
+    }
     if (practice.graph.freePlot) {
       assert.equal(await content.getByText(/of \d+ points plotted/).count(), 0);
     } else {
@@ -684,6 +689,7 @@ async function checkPolynomialPractice(content, mode, number) {
       (!practice.graph.freePlot &&
         !practice.graph.discretePoints &&
         !practice.graph.sinusoidMidlineFieldId &&
+        !practice.graph.trigBranches &&
         !practice.graph.polygonSizes &&
         (!enteredFunctions || Boolean(practice.graph.fitDegree)) &&
         points.length >= fitDegree + 1);
@@ -718,6 +724,14 @@ async function checkPolynomialPractice(content, mode, number) {
     );
     for (const curve of await curves.all()) {
       assert.match(await curve.getAttribute("d"), /M .+L /);
+    }
+    if (practice.graph.trigBranches) {
+      const segments = graph.locator('[aria-label^="Trigonometric graph segment"] path');
+      const branchCount = practice.graph.trigBranches.poleFieldIds.length - 1;
+      for (let branch = 0; branch < branchCount; branch += 1) {
+        await segments.nth(branch).waitFor();
+        assert.match(await segments.nth(branch).getAttribute("d"), /M .+L /);
+      }
     }
     if (lesson === "5-1" && number === 8) {
       const endpoint = mode === "guided" ? "0, 1" : "-1, 1";

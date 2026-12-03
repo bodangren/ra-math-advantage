@@ -44,6 +44,14 @@ export const lesson11PracticePropsSchema = z
         range: z.tuple([z.number(), z.number()]),
         rayFromOrigin: z.boolean().optional(),
         sinusoidMidlineFieldId: z.string().optional(),
+        trigBranches: z
+          .object({
+            kind: z.enum(["tangent", "reciprocal"]),
+            poleFieldIds: z.array(z.string()).min(2).max(3),
+            midlineFieldId: z.string(),
+          })
+          .strict()
+          .optional(),
         radianTicks: z.number().int().min(1).max(12).optional(),
         xTickStep: z.number().positive().optional(),
         trigModelFieldId: z.string().optional(),

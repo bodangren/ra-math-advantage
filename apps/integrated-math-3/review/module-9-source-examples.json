@@ -292,7 +292,7 @@
         "graphExampleId": "math.us-hs.example.im3.9.5.020",
         "commonCore": "CCSS HSF-IF.C.7E (component), CCSS HSF-BF.B.3 (direct)",
         "moduleObjective": "IM3-M09-O06",
-        "worksheetExercises": "Example 1, problems #1 and #4",
+        "worksheetExercises": "Example 1, problems #1 and #5",
         "graphNote": "Staged crosswalk titles control: .021 is the reflected/dilated tangent example, .022 is cosecant, and .023 is cotangent. Worksheet #5 and #6 support amplitude/reflection features, but neither duplicates the textbook rule exactly. No hard prerequisite edge targets this example.",
         "skillId": "math.us-hs.skill.graph-and-analyze-tangent-functions"
       },
@@ -303,7 +303,7 @@
         "graphExampleId": "math.us-hs.example.im3.9.5.021",
         "commonCore": "CCSS HSF-IF.C.7E (component), CCSS HSF-BF.B.3 (direct)",
         "moduleObjective": "IM3-M09-O06",
-        "worksheetExercises": "Examples 1 and 2, problems #5 and #6",
+        "worksheetExercises": "Example 2, problem #6, and a sign-reflected variant of Mixed Exercise #18",
         "graphNote": "Staged crosswalk titles control: .021 is the reflected/dilated tangent example, .022 is cosecant, and .023 is cotangent. Worksheet #5 and #6 support amplitude/reflection features, but neither duplicates the textbook rule exactly. No hard prerequisite edge targets this example.",
         "skillId": "math.us-hs.skill.graph-and-analyze-tangent-functions"
       },
@@ -327,7 +327,7 @@
         "moduleObjective": "IM3-M09-O06",
         "worksheetExercises": "Example 4, problems #10 and #12",
         "graphNote": "Staged crosswalk titles control: .021 is the reflected/dilated tangent example, .022 is cosecant, and .023 is cotangent. Worksheet #5 and #6 support amplitude/reflection features, but neither duplicates the textbook rule exactly. No hard prerequisite edge targets this example.",
-        "skillId": "math.us-hs.skill.graph-and-analyze-tangent-functions"
+        "skillId": "math.us-hs.skill.graph-and-analyze-reciprocal-trigonometric-functions"
       },
       {
         "number": 5,
@@ -336,7 +336,7 @@
         "graphExampleId": "math.us-hs.example.im3.9.5.024",
         "commonCore": "CCSS HSF-IF.B.4 (direct), CCSS HSF-IF.B.5 (direct), CCSS HSF-IF.C.7E (component)",
         "moduleObjective": "IM3-M09-O05",
-        "worksheetExercises": "Example 5, problems #16 and #17",
+        "worksheetExercises": "Example 5, problems #17 and #16",
         "graphNote": "Staged crosswalk titles control: .021 is the reflected/dilated tangent example, .022 is cosecant, and .023 is cotangent. Worksheet #5 and #6 support amplitude/reflection features, but neither duplicates the textbook rule exactly. No hard prerequisite edge targets this example.",
         "skillId": "math.us-hs.skill.graph-and-analyze-reciprocal-trigonometric-functions"
       }

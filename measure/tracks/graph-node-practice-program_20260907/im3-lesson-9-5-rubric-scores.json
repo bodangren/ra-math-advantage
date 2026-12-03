@@ -1,0 +1,177 @@
+{
+  "lesson-9-5-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Finds the tangent period, asymptotes, and intercept. Plots three points and draws the increasing branch.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #1. Calculates the pole locations and three landmarks for the branch of tangent with a shorter period. Correct and incorrect grades and plots restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #5. Enters the scale factors, asymptotes, and three landmarks for a stretched tangent branch. Correct and incorrect grades and plots restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-9-5-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows the reflection and both scale factors. Marks the asymptotes and shows the decreasing branch.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #6. Finds the pole locations and plots three points on a reflected tangent branch. Correct and incorrect grades and plots restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses a reflected variant of Mixed Exercise #18. Finds the signed scale and plots the decreasing branch between two entered asymptotes. Correct and incorrect grades and plots restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-9-5-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Uses the sine zeros to find the cosecant poles in radians. Marks both extrema and draws two separate branches.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #8. Enters three exact radian poles and plots the two extrema. The app draws separate branches. Correct and incorrect grades and plots restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #9. Uses the smaller vertical scale and plots both extrema between three exact radian poles. Correct and incorrect grades and plots restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-9-5-example-4": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows the reflected cotangent landmarks and draws the increasing branch between two poles.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #10. Specifies the asymptotes and intercept, then plots the decreasing parent orientation with a changed period. Correct and incorrect grades and plots restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #12. Enters both poles and three points to produce an increasing reflected cotangent branch. Correct and incorrect grades and plots restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-9-5-example-5": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Derives the distance model from a right triangle. Shows the positive branch and explains the physical angle interval.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #17. Saves the model and physical domain for teacher review. Grades the pole locations and points for one mathematical branch. Correct and incorrect grades and plots restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word #16. Saves the model and physical domain for teacher review. Grades the full mathematical graph and the properties that describe the distance. Correct and incorrect grades and plots restored after reload.",
+      "critical": []
+    }
+  }
+}

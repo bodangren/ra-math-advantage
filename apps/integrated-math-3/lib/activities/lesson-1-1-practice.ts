@@ -71,6 +71,11 @@ type Lesson11Graph = {
   axisLabels?: [string, string];
   rayFromOrigin?: boolean;
   sinusoidMidlineFieldId?: string;
+  trigBranches?: {
+    kind: "tangent" | "reciprocal";
+    poleFieldIds: string[];
+    midlineFieldId: string;
+  };
   radianTicks?: number;
   xTickStep?: number;
   trigModelFieldId?: string;
@@ -249,6 +254,7 @@ export function publicLesson11Practice(practice: Lesson11Practice): Lesson11Publ
     ...(graph.sinusoidMidlineFieldId
       ? { sinusoidMidlineFieldId: graph.sinusoidMidlineFieldId }
       : {}),
+    ...(graph.trigBranches ? { trigBranches: graph.trigBranches } : {}),
     ...(graph.trigModelFieldId ? { trigModelFieldId: graph.trigModelFieldId } : {}),
     ...(graph.exactPointLabels ? { exactPointLabels: true } : {}),
     ...(graph.functions ? { functions: graph.functions } : {}),

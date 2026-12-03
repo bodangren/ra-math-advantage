@@ -257,6 +257,13 @@ const lesson11PracticePropsValidator = v.object({
       axisLabels: v.optional(v.array(v.string())),
       rayFromOrigin: v.optional(v.boolean()),
       sinusoidMidlineFieldId: v.optional(v.string()),
+      trigBranches: v.optional(
+        v.object({
+          kind: v.union(v.literal("tangent"), v.literal("reciprocal")),
+          poleFieldIds: v.array(v.string()),
+          midlineFieldId: v.string(),
+        }),
+      ),
       radianTicks: v.optional(v.number()),
       xTickStep: v.optional(v.number()),
       trigModelFieldId: v.optional(v.string()),
