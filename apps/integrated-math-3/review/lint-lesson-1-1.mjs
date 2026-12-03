@@ -18,8 +18,9 @@ const exampleCounts = {
   "2-2": 5,
   "2-3": 7,
   "2-4": 5,
+  "2-5": 3,
 };
-assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=2-4.");
+assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=2-5.");
 const lessonNumber = Number(lesson.split("-")[1]);
 const lesson18Examples =
   lesson === "1-8" ? (await import("../curriculum/lesson-1-8-revised.ts")).lesson18Examples : [];
@@ -32,7 +33,9 @@ const polynomialExamples =
         ? (await import("../curriculum/lesson-2-3-revised.ts")).lesson23Examples
         : lesson === "2-4"
           ? (await import("../curriculum/lesson-2-4-revised.ts")).lesson24Examples
-          : [];
+          : lesson === "2-5"
+            ? (await import("../curriculum/lesson-2-5-revised.ts")).lesson25Examples
+            : [];
 const url = new URL(urlArgument ?? "http://127.0.0.1:4177/");
 const modes = ["worked", "guided", "independent"];
 const requirements = [
@@ -566,7 +569,7 @@ try {
                 "The division layout is missing.",
               );
             }
-            if (lesson === "2-4") {
+            if (lesson === "2-4" || lesson === "2-5") {
               const overflows = await content
                 .locator(".katex-display")
                 .evaluateAll(

@@ -145,6 +145,8 @@ def build(lessons, evidence, revision):
                             "This is the published seed preview. Source and phase verification are pending."
                         ),
                     }
+                    if graph_note := example.get("graphNote"):
+                        case["phaseAudit"][mode]["finding"] += f" {graph_note}"
             cases.append(case)
     return {
         "module": 2,

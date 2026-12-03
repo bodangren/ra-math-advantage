@@ -1,0 +1,107 @@
+{
+  "lesson-2-5-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Builds the Pascal row for power 7 from row 6. Shows all eight expansion terms.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student builds the row for power 4 and expands the binomial from the printed Check. Correct and incorrect responses saved and restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Word exercise 5 changes the power and requires each sign in the full expansion. Correct and incorrect responses saved and restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-2-5-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Counts 20 favorable sequences out of 64 under independent fair trials, then finds the exact and rounded probability.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student builds the four-trial model, expands it, and computes the exact and rounded probability. Correct and incorrect responses saved and restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student builds the eight-trial model, expands it, and calculates the probability of six made shots. Correct and incorrect responses saved and restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-2-5-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows the coefficient and all five signed products before combining the terms.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student calculates all five signed terms of a fresh fourth power. Correct and incorrect responses saved and restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student calculates all six terms of a fifth power and combines them. Correct and incorrect responses saved and restored after reload.",
+      "critical": []
+    }
+  }
+}

@@ -173,15 +173,21 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
     await seed._handler({ db }, {});
     expect(rows).toEqual(firstWrite);
   }
-  if (file === "seed_lesson_2_3.ts" || file === "seed_lesson_2_4.ts") {
-    const isDivision = file === "seed_lesson_2_4.ts";
+  const module2Revision = {
+    "seed_lesson_2_3.ts": [3, 27, 21],
+    "seed_lesson_2_4.ts": [4, 21, 15],
+    "seed_lesson_2_5.ts": [5, 14, 9],
+  };
+  const revision = module2Revision[file as keyof typeof module2Revision];
+  if (revision) {
+    const [lessonNumber, totalPhases, practicePhases] = revision;
     const version = rows.find((row) => row.table === "lesson_versions" && row.data.version === 2);
     expect(version?.data.status).toBe("published");
     const revised = phases.filter((phase) => phase.data.lessonVersionId === version?.id);
-    expect(revised).toHaveLength(isDivision ? 21 : 27);
-    const exampleKey = isDivision ? "lesson24Example" : "lesson23Example";
+    expect(revised).toHaveLength(totalPhases);
+    const exampleKey = `lesson2${lessonNumber}Example`;
     expect(revised.filter((phase) => phase.data.metadata?.[exampleKey])).toHaveLength(
-      isDivision ? 15 : 21,
+      practicePhases,
     );
     const firstWrite = structuredClone(rows);
     await seed._handler({ db }, {});

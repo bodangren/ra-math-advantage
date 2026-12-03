@@ -212,17 +212,31 @@
       {
         "number": 1,
         "printedPages": "109",
-        "objective": "Use Pascal’s Triangle to expand a power of a binomial."
+        "objective": "Use Pascal’s Triangle to expand a power of a binomial.",
+        "worksheetExercises": "5 (Independent)",
+        "graphExampleId": "math.us-hs.example.im3.2.5.018",
+        "skillId": "math.us-hs.skill.expand-powers-of-binomials-by-using-pascals-triangle-and-the",
+        "commonCore": "Common Core A-APR.C.5 (+), binomial expansion",
+        "graphNote": "The skill is staged. Live mastery credit is unverified."
       },
       {
         "number": 2,
         "printedPages": "110",
-        "objective": "Use the binomial theorem to calculate probabilities in repeated trials."
+        "objective": "Find a repeated-trial probability using the binomial expansion. State the independent fair trial assumption.",
+        "worksheetExercises": "7 (Guided), 8 (Independent)",
+        "graphExampleId": "math.us-hs.example.im3.2.5.019",
+        "commonCore": "Common Core S-CP.B.9 (+), use combinations to compute probability; A-APR.C.5 (+), binomial expansion",
+        "graphNote": "The staged combinations skill covers the favorable count. An exact skill for the complete repeated-trial model is pending."
       },
       {
         "number": 3,
         "printedPages": "110",
-        "objective": "Expand a binomial with signed terms and coefficients other than 1."
+        "objective": "Expand a binomial with signed terms and coefficients other than 1.",
+        "worksheetExercises": "11 (Guided), 9 (Independent)",
+        "graphExampleId": "math.us-hs.example.im3.2.5.020",
+        "skillId": "math.us-hs.skill.expand-powers-of-binomials-by-using-pascals-triangle-and-the",
+        "commonCore": "Common Core A-APR.C.5 (+), binomial expansion",
+        "graphNote": "The skill is staged. Live mastery credit is unverified."
       }
     ]
   }
