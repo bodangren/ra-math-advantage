@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { bisectGraphIntersection } from "@/lib/activities/lesson-1-1-practice";
+import { parseExponentialFunction } from "@/lib/activities/exponential-function";
 import { parseRadicalFunction } from "@/lib/activities/radical-function";
 
 describe("graph intersections for radical equations", () => {
@@ -22,4 +23,13 @@ describe("graph intersections for radical equations", () => {
     expect(bisectGraphIntersection(same, same, 1, 2, [0, 5])).toBeNull();
     expect(bisectGraphIntersection(same, () => 1, -1, 2, [0, 5])).toBeNull();
   });
+});
+
+it("finds a crossing in the units of the learner's exponential model", () => {
+  const { evaluate } = parseExponentialFunction("6071.675206(1.012)^x")!;
+  expect(bisectGraphIntersection(evaluate, () => 8000, 23, 24, [0, 40])).toEqual({
+    x: 23.12,
+    y: 8000,
+  });
+  expect(bisectGraphIntersection(evaluate, () => 8000, 1, 3, [0, 40])).toBeNull();
 });

@@ -101,7 +101,10 @@
         "objective": "Solve Exponential Equations",
         "graphExampleId": "math.us-hs.example.im3.5.2.009",
         "moduleObjective": "IM3-M05-O03",
-        "commonCore": "CCSS A-SSE.A.2 (direct), A-REI.A.1 (component)"
+        "commonCore": "CCSS A-SSE.A.2 (direct), A-REI.A.1 (component)",
+        "worksheetExercises": "2, 5, 27, and 28",
+        "skillId": "math.us-hs.skill.solve-exponential-equations-in-one-variable",
+        "graphNote": "Exact signed-in mastery credit is pending. There is no hard prerequisite edge. Common-base rewriting supports this action."
       },
       {
         "number": 2,
@@ -109,7 +112,10 @@
         "objective": "Solve an Exponential Equation by Graphing",
         "graphExampleId": "math.us-hs.example.im3.5.2.010",
         "moduleObjective": "IM3-M05-O03",
-        "commonCore": "CCSS HSA-REI.D.11 (direct), HSF-LE.A.2 (component)"
+        "commonCore": "CCSS HSA-REI.D.11 (direct), HSF-LE.A.2 (component)",
+        "worksheetExercises": "8 and 10",
+        "skillId": "math.us-hs.skill.solve-an-exponential-model-for-time-with-technology",
+        "graphNote": "Exact signed-in mastery credit is pending. The closest staged skill is placed in IM1 Lesson 8-3. The IM3 placement is pending. The printed graph uses 0.058 million at x=0. Two nearby printed equations have a factor-of-ten error."
       },
       {
         "number": 3,
@@ -117,7 +123,10 @@
         "objective": "Compound Interest with Multiple Compounding Periods",
         "graphExampleId": "math.us-hs.example.im3.5.2.011",
         "moduleObjective": "IM3-M05-O03",
-        "commonCore": "CCSS HSF-IF.A.2 (direct), HSF-LE.B.5 (component)"
+        "commonCore": "CCSS HSF-IF.A.2 (direct), HSF-LE.B.5 (component)",
+        "worksheetExercises": "11 and 12",
+        "skillId": "math.us-hs.skill.apply-the-compound-interest-formula-to-investment-and-deprec",
+        "graphNote": "Exact signed-in mastery credit is pending. The closest staged skill is placed in IM1 Lesson 8-3. The IM3 placement is pending."
       },
       {
         "number": 4,
@@ -125,7 +134,10 @@
         "objective": "Solve Exponential Inequalities",
         "graphExampleId": "math.us-hs.example.im3.5.2.012",
         "moduleObjective": "IM3-M05-O04",
-        "commonCore": "CCSS HSA-CED.A.1 (component), A-REI.A.1 (component)"
+        "commonCore": "CCSS HSA-CED.A.1 (component), A-REI.A.1 (component)",
+        "worksheetExercises": "15 and 17",
+        "skillId": "math.us-hs.skill.solve-exponential-inequalities-in-one-variable",
+        "graphNote": "Exact signed-in mastery credit is pending. There is no hard prerequisite edge. Common-base rewriting supports this action."
       }
     ]
   },

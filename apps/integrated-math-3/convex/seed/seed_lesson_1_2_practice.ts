@@ -22,6 +22,7 @@ import { lesson44Examples } from "../../curriculum/lesson-4-4-revised";
 import { lesson45Examples } from "../../curriculum/lesson-4-5-revised";
 import { lesson46Examples } from "../../curriculum/lesson-4-6-revised";
 import { lesson51Examples } from "../../curriculum/lesson-5-1-revised";
+import { lesson52Examples } from "../../curriculum/lesson-5-2-revised";
 import type { Lesson11Example } from "../../lib/activities/lesson-1-1-practice";
 import {
   LESSON11_COMPONENT,
@@ -443,6 +444,21 @@ export async function seedLesson51PracticeV2(
     title: "Graphing Exponential Functions",
     description: "Students graph, transform, and compare exponential growth and decay functions.",
     examples: lesson51Examples,
+  });
+}
+
+export async function seedLesson52PracticeV2(
+  ctx: MutationCtx,
+  lessonId: Id<"lessons">,
+  now = Date.now(),
+): Promise<Id<"lesson_versions">> {
+  return seedLessonPracticeV2(ctx, lessonId, now, {
+    moduleNumber: 5,
+    lessonNumber: 2,
+    title: "Solving Exponential Equations and Inequalities",
+    description:
+      "Students solve exponential equations and inequalities, graph model intersections, and use compound interest.",
+    examples: lesson52Examples,
   });
 }
 

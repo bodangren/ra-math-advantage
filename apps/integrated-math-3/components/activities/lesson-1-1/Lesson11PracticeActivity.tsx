@@ -347,24 +347,25 @@ export function Lesson11PracticeActivity({
       return [{ curve, endpoint: ray && domainEndpoint(ray, expression) }];
     },
   );
-  const exponentialPlots = exponentialFunctions.flatMap(
-    ({ fieldId, variable, domainFieldId }, index) => {
-      const rule = parseExponentialFunction(answers[fieldId], variable);
-      if (!graph || !rule) return [];
-      const ray = domainFieldId ? parseDomainRay(answers[domainFieldId], variable) : undefined;
-      if (domainFieldId && !ray) return [];
-      const lower = Math.max(graph.domain[0], ray?.bounds[0] ?? graph.domain[0]);
-      const upper = Math.min(graph.domain[1], ray?.bounds[1] ?? graph.domain[1]);
-      if (lower > upper) return [];
-      const curve: FunctionPlot = {
-        expression: rule.expression,
-        ...(ray ? { samplingBounds: [lower, upper] } : {}),
-        color: exponentialColors[index % exponentialColors.length],
-        ...(index > 0 ? { dashed: true } : {}),
-      };
-      return [{ curve, endpoint: ray && domainEndpoint(ray, rule.expression) }];
-    },
+  const enteredExponentials = exponentialFunctions.map(({ fieldId, variable }) =>
+    parseExponentialFunction(answers[fieldId], variable),
   );
+  const exponentialPlots = exponentialFunctions.flatMap(({ variable, domainFieldId }, index) => {
+    const rule = enteredExponentials[index];
+    if (!graph || !rule) return [];
+    const ray = domainFieldId ? parseDomainRay(answers[domainFieldId], variable) : undefined;
+    if (domainFieldId && !ray) return [];
+    const lower = Math.max(graph.domain[0], ray?.bounds[0] ?? graph.domain[0]);
+    const upper = Math.min(graph.domain[1], ray?.bounds[1] ?? graph.domain[1]);
+    if (lower > upper) return [];
+    const curve: FunctionPlot = {
+      expression: rule.expression,
+      ...(ray ? { samplingBounds: [lower, upper] } : {}),
+      color: exponentialColors[index % exponentialColors.length],
+      ...(index > 0 ? { dashed: true } : {}),
+    };
+    return [{ curve, endpoint: ray && domainEndpoint(ray, rule.expression) }];
+  });
   const branchEndpoints = [...exponentialPlots, ...restrictedPlots]
     .flatMap(({ endpoint }) => (endpoint ? [endpoint] : []))
     .sort((a, b) => Number(a.type === "closedEndpoint") - Number(b.type === "closedEndpoint"));
@@ -437,7 +438,7 @@ export function Lesson11PracticeActivity({
       findIntersections &&
       (field === graph?.functionFields?.[0] ||
         field === graph?.horizontalTargetField ||
-        radicalFunctions.some(
+        [...radicalFunctions, ...exponentialFunctions].some(
           ({ fieldId, domainFieldId }) => field === fieldId || field === domainFieldId,
         ))
     ) {
@@ -466,11 +467,17 @@ export function Lesson11PracticeActivity({
       ? expandedPolynomialCoefficients(answers[functionField])
       : undefined;
     const [firstRadical, secondRadical] = enteredRadicals;
+    const [firstExponential] = enteredExponentials;
     if (enteredRadicals.length && enteredRadicals.some((curve) => !curve)) {
       setIntersectionMessage("Enter the radical function rules first.");
       return;
     }
-    if (!firstRadical && !coefficients) {
+    if (enteredExponentials.length && !firstExponential) {
+      setIntersectionMessage("Enter a valid exponential rule first.");
+      return;
+    }
+    const evaluateFirst = firstRadical?.evaluate ?? firstExponential?.evaluate;
+    if (!evaluateFirst && !coefficients) {
       setIntersectionMessage("Enter a valid polynomial in the first function field.");
       return;
     }
@@ -492,10 +499,10 @@ export function Lesson11PracticeActivity({
       return;
     }
     let crossing: Point | null = null;
-    if (firstRadical) {
+    if (evaluateFirst) {
       const evaluateSecond = secondRadical?.evaluate ?? (() => crossingTarget);
       crossing = bisectGraphIntersection(
-        firstRadical.evaluate,
+        evaluateFirst,
         evaluateSecond,
         intersectionLower,
         intersectionUpper,
@@ -708,8 +715,14 @@ export function Lesson11PracticeActivity({
             graph.functions?.some(({ shade }) => shade),
           )}
           axisLabels={graph.axisLabels}
-          exactPointLabels={graph.coordinateEntry || findIntersections || polygonMode}
-          onPointAdd={findIntersections && radicalFunctions.length ? undefined : addPlotPoint}
+          exactPointLabels={
+            graph.exactPointLabels || graph.coordinateEntry || findIntersections || polygonMode
+          }
+          onPointAdd={
+            findIntersections && (radicalFunctions.length || exponentialFunctions.length)
+              ? undefined
+              : addPlotPoint
+          }
           onPointRemove={(label) =>
             setPoints((current) =>
               polygonMode && label.startsWith("polygon-vertex-")

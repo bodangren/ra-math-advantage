@@ -21,6 +21,7 @@ export const lesson11PracticePropsSchema = z
         domain: z.tuple([z.number(), z.number()]),
         range: z.tuple([z.number(), z.number()]),
         axisLabels: z.tuple([z.string(), z.string()]).optional(),
+        exactPointLabels: z.boolean().optional(),
         functions: z
           .array(
             z

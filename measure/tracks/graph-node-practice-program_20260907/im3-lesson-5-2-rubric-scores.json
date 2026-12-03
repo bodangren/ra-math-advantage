@@ -1,0 +1,142 @@
+{
+  "lesson-5-2-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows both common-base procedures. Includes the reciprocal base and both expanded exponents.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercises 2 and 27. Requires powers of the common base, solutions, and checks in the original equations. The signed-in app restored both grades and typed responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercises 5 and 28. Requires both procedures with fresh bases and signed exponents. The signed-in app restored both grades and typed responses.",
+      "critical": []
+    }
+  },
+  "lesson-5-2-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Uses 0.058 million and states the printed event-number convention. Shows the crossing, adjacent events, and the first event above the target.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 8. Requires the model in millions, the crossing, neighboring outputs, and the different year interpretations. The signed-in app restored both grades and the graph mark.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 10. Requires the decay model, crossing, two yearly checks, and the time to the nearest tenth. The signed-in app restored both grades and the graph mark.",
+      "critical": []
+    }
+  },
+  "lesson-5-2-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Substitutes the principal, annual rate, monthly periods, and years. Uses the periodic rate and rounds the final balance.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 11. Requires all variables, the periodic rate, substitution, and the final balance in cents. The signed-in app restored both grades and typed responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 12. Requires quarterly compounding and a different term. The signed-in app restored both grades and typed responses.",
+      "critical": []
+    }
+  },
+  "lesson-5-2-example-4": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Rewrites the inequality with base 3 and keeps its direction when comparing exponents.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 15. Requires the reciprocal base and reverses the direction when dividing by a negative number. The signed-in app restored both grades and typed responses.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 17. Requires a new reciprocal base and the correct inequality and interval. The signed-in app restored both grades and typed responses.",
+      "critical": []
+    }
+  }
+}

@@ -30,6 +30,7 @@ type Lesson11Graph = {
   domain: [number, number];
   range: [number, number];
   axisLabels?: [string, string];
+  exactPointLabels?: boolean;
   functions?: {
     expression: string;
     label?: string;
@@ -138,6 +139,7 @@ export function publicLesson11Practice(practice: Lesson11Practice): Lesson11Publ
     domain: graph.domain,
     range: graph.range,
     ...(graph.axisLabels ? { axisLabels: graph.axisLabels } : {}),
+    ...(graph.exactPointLabels ? { exactPointLabels: true } : {}),
     ...(graph.functions ? { functions: graph.functions } : {}),
     ...(graph.points && !graph.polygonSizes ? { points: graph.points } : {}),
     ...(graph.instruction ? { instruction: graph.instruction } : {}),
