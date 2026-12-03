@@ -189,6 +189,32 @@ const rateOfChangeCalculatorPropsValidator = v.object({
   interval: v.object({ start: v.number(), end: v.number() }),
 });
 
+const quadraticFormulaFields = {
+  title: v.optional(v.string()),
+  prompt: v.string(),
+  equation: v.string(),
+};
+
+const quadraticFormulaPropsValidator = v.union(
+  v.object({
+    ...quadraticFormulaFields,
+    presentationMode: v.literal("worked"),
+    workedSteps: v.array(v.object({ description: v.string(), expression: v.optional(v.string()) })),
+  }),
+  v.object({
+    ...quadraticFormulaFields,
+    presentationMode: v.literal("guided"),
+    fieldHelp: v.optional(
+      v.object({
+        discriminant: v.optional(v.string()),
+        x1: v.optional(v.string()),
+        x2: v.optional(v.string()),
+      }),
+    ),
+  }),
+  v.object({ ...quadraticFormulaFields, presentationMode: v.literal("independent") }),
+);
+
 const discriminantAnalyzerPropsValidator = v.object({
   equation: v.string(),
   coefficients: v.optional(v.object({ a: v.number(), b: v.number(), c: v.number() })),
@@ -243,6 +269,7 @@ const activityPropsValidator = v.union(
   fillInTheBlankPropsValidator,
   rateOfChangeCalculatorPropsValidator,
   discriminantAnalyzerPropsValidator,
+  quadraticFormulaPropsValidator,
   lesson11PracticePropsValidator,
 );
 
