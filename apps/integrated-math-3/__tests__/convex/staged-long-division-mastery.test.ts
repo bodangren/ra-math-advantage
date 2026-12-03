@@ -1,0 +1,332 @@
+import { getFunctionName, type FunctionReference } from "convex/server";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { KnowledgeSpaceNode } from "@math-platform/knowledge-space-core";
+import type { PracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
+
+const transport = vi.hoisted(() => ({
+  auth: vi.fn(),
+  mutate: vi.fn(),
+  query: vi.fn(),
+}));
+
+vi.mock("@/lib/auth/server", () => ({
+  requireStudentRequestClaims: transport.auth,
+}));
+
+vi.mock("@/lib/convex/server", async () => ({
+  internal: (await import("@/convex/_generated/api")).internal,
+  fetchInternalMutation: transport.mutate,
+  fetchInternalQuery: transport.query,
+}));
+
+import { GET, POST } from "@/app/api/activities/submit/route";
+import type { Id } from "@/convex/_generated/dataModel";
+import type { MutationCtx, QueryCtx } from "@/convex/_generated/server";
+import { getLessonPracticeReceipt, submitActivity } from "@/convex/activities";
+import { getCardByStudentAndVariantHandler } from "@/convex/srs/cards";
+import { processSubmissionSrsHandler } from "@/convex/srs/submissionSrs";
+import { getStudentKnowledgeStateHandler } from "@/convex/student/knowledge_state";
+import * as skillGraph from "@/lib/curriculum/skill-graph-loader";
+
+const learner = "profiles:fixture-learner" as Id<"profiles">;
+const otherLearner = "profiles:fixture-other" as Id<"profiles">;
+const activityId = "activities:fixture-long-division" as Id<"activities">;
+const objectiveId = "math.us-hs.skill.divide-polynomials-by-using-long-division";
+const wrongObjectiveId = "math.im3.skill.2.4.divide-polynomials-by-using-long-division";
+const variantKey = "fixture-long-division-current";
+const submittedAt = "2026-12-03T09:00:00.000Z";
+
+const stagedNode: KnowledgeSpaceNode = {
+  id: objectiveId,
+  kind: "skill",
+  title: "2g: Divide polynomials by using long division",
+  domain: "math.us-hs",
+  reviewStatus: "draft",
+  metadata: { legacyIds: [wrongObjectiveId], lesson: "4", module: "2" },
+};
+
+const answers = {
+  "first-term": "n",
+  "first-product": "n^2+5n",
+  "first-row": "2n+10",
+  "second-term": "2",
+  "second-product": "2n+10",
+  remainder: "0",
+  quotient: "n+2",
+  restriction: "-5",
+};
+
+function submissionRequest() {
+  return new Request("http://localhost/api/activities/submit", {
+    method: "POST",
+    headers: { "Idempotency-Key": "fixture-long-division", "content-type": "application/json" },
+    body: JSON.stringify({
+      contractVersion: "practice.v1",
+      activityId,
+      mode: "independent_practice",
+      status: "submitted",
+      attemptNumber: 1,
+      submittedAt,
+      answers,
+      parts: Object.entries(answers).map(([partId, rawAnswer]) => ({ partId, rawAnswer })),
+    }),
+  });
+}
+
+function receiptRequest() {
+  return new Request(`http://localhost/api/activities/submit?activityId=${activityId}`);
+}
+
+type Row = Record<string, unknown>;
+type SubmitArgs = {
+  userId: Id<"profiles">;
+  activityId: Id<"activities">;
+  submissionData: PracticeSubmissionEnvelope;
+  idempotencyKey: string;
+};
+type ReceiptArgs = { userId: Id<"profiles">; activityId: string };
+type Scheduled = Parameters<typeof processSubmissionSrsHandler>[1];
+
+function fixture(linkedObjective?: string) {
+  const stamp = Date.parse(submittedAt);
+  const previousKeys = ["fixture-long-division-prior-a", "fixture-long-division-prior-b"];
+  const variant = (key: string, owner: string) => ({
+    variantKey: key,
+    objectiveIds: [owner],
+    componentKey: "lesson-1-1-practice",
+    displayName: "Fixture long division",
+    description: "In-memory verification",
+    difficulty: "medium",
+  });
+
+  const tables: Record<string, Row[]> = {
+    activities: [
+      {
+        _id: activityId,
+        stableActivityId: "math.im3.lesson.2.4.example-2.independent",
+        componentKey: "lesson-1-1-practice",
+        srsEligible: false,
+        gradingConfig: { autoGrade: true, partialCredit: true },
+      },
+    ],
+    practice_items: linkedObjective
+      ? [
+          {
+            activityId,
+            variantKey,
+            practiceItemId: "fixture-current-item",
+            variantLabel: "Fixture",
+          },
+        ]
+      : [],
+    practice_variants: [
+      ...previousKeys.map((key) => variant(key, objectiveId)),
+      ...(linkedObjective ? [variant(variantKey, linkedObjective)] : []),
+    ],
+    srs_cards: previousKeys.map((key, index) => ({
+      _id: `srs_cards:fixture-prior-${index}`,
+      studentId: learner,
+      objectiveId,
+      variantKey: key,
+      stability: 10,
+      difficulty: 3,
+      state: "review",
+      reps: 4,
+      lapses: 0,
+      elapsedDays: 0,
+      scheduledDays: 1,
+      lastReview: submittedAt,
+      dueDate: submittedAt,
+      createdAt: stamp,
+      updatedAt: stamp,
+    })),
+  };
+  const rows = (table: string) => (tables[table] ??= []);
+  const db = {
+    async get(id: string) {
+      return (
+        Object.values(tables)
+          .flat()
+          .find((row) => row._id === id) ?? null
+      );
+    },
+    query(table: string) {
+      let selected = [...rows(table)];
+      const index = {
+        eq(field: string, value: unknown) {
+          selected = selected.filter((row) => row[field] === value);
+          return index;
+        },
+      };
+      const query = {
+        withIndex(_name: string, filter: (value: typeof index) => unknown) {
+          filter(index);
+          return query;
+        },
+        order(direction: string) {
+          if (direction === "desc") selected.reverse();
+          return query;
+        },
+        async collect() {
+          return selected;
+        },
+        async first() {
+          return selected[0] ?? null;
+        },
+        async unique() {
+          expect(selected.length).toBeLessThanOrEqual(1);
+          return selected[0] ?? null;
+        },
+        async take(count: number) {
+          return selected.slice(0, count);
+        },
+      };
+      return query;
+    },
+    async insert(table: string, value: Row) {
+      const _id = `${table}:fixture-${rows(table).length + 1}`;
+      rows(table).push({ ...value, _id });
+      return _id;
+    },
+  };
+
+  const scheduled: Scheduled[] = [];
+  const ctx = {
+    db,
+    async runQuery(
+      reference: FunctionReference<"query", "internal">,
+      args: Parameters<typeof getCardByStudentAndVariantHandler>[1],
+    ) {
+      expect(getFunctionName(reference)).toBe("srs/cards:getCardByStudentAndVariant");
+      return getCardByStudentAndVariantHandler(ctx as unknown as QueryCtx, args);
+    },
+    scheduler: {
+      async runAfter(
+        delay: number,
+        reference: FunctionReference<"mutation", "internal">,
+        args: Scheduled,
+      ) {
+        expect(delay).toBe(0);
+        expect(getFunctionName(reference)).toBe("srs/submissionSrs:processSubmissionSrs");
+        scheduled.push(args);
+      },
+    },
+  } as unknown as MutationCtx;
+
+  const submit = submitActivity as unknown as {
+    _handler: (ctx: MutationCtx, args: SubmitArgs) => Promise<unknown>;
+  };
+  const receipt = getLessonPracticeReceipt as unknown as {
+    _handler: (ctx: QueryCtx, args: ReceiptArgs) => Promise<unknown>;
+  };
+  transport.mutate.mockImplementation(
+    (reference: FunctionReference<"mutation", "internal">, args: SubmitArgs) => {
+      expect(getFunctionName(reference)).toBe("activities:submitActivity");
+      return submit._handler(ctx, args);
+    },
+  );
+  transport.query.mockImplementation(
+    (reference: FunctionReference<"query", "internal">, args: ReceiptArgs) => {
+      expect(getFunctionName(reference)).toBe("activities:getLessonPracticeReceipt");
+      return receipt._handler(ctx, args);
+    },
+  );
+
+  return {
+    rows,
+    scheduled,
+    readState: (studentId = learner) => getStudentKnowledgeStateHandler(ctx, { studentId }),
+    drain: async () => {
+      const job = scheduled.shift();
+      if (!job) throw new Error("Expected one SRS job");
+      return processSubmissionSrsHandler(ctx, job);
+    },
+  };
+}
+
+describe("isolated staged long-division evidence", () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date(submittedAt));
+    vi.spyOn(skillGraph, "loadFullCurriculumGraph").mockReturnValue({
+      nodes: [stagedNode],
+      edges: [],
+    });
+    transport.auth.mockResolvedValue({ sub: learner, username: "fixture", role: "student" });
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+    vi.resetAllMocks();
+  });
+
+  it("projects the exact staged skill as history after the third fixture variant", async () => {
+    const setup = fixture(objectiveId);
+    expect((await setup.readState()).mastered).toEqual([]);
+
+    const response = await POST(submissionRequest());
+    expect(response.status).toBe(200);
+    const result = await response.json();
+    expect(result).toMatchObject({ success: true, score: 8, maxScore: 8 });
+    expect(setup.scheduled).toHaveLength(1);
+    expect((await setup.readState()).mastered).toEqual([]);
+
+    expect(await setup.drain()).toMatchObject({ ok: true, skipped: false });
+    expect(setup.rows("srs_cards")).toHaveLength(3);
+    expect(setup.rows("srs_cards").at(-1)).toMatchObject({
+      studentId: learner,
+      objectiveId,
+      variantKey,
+      reps: 1,
+    });
+    expect(setup.rows("srs_review_log")).toHaveLength(1);
+
+    const current = await setup.readState();
+    expect(current.mastered.map((node) => node.nodeId)).toEqual([objectiveId]);
+    expect(current.ready).toEqual([]);
+    expect(current.recommendedNext).toEqual([]);
+    expect(stagedNode.reviewStatus).toBe("draft");
+    expect(setup.rows("learning_evidence")).toEqual([]);
+    expect(setup.rows("learning_evidence_receipts")).toEqual([]);
+    expect(setup.rows("student_competency")).toEqual([]);
+
+    await expect((await POST(submissionRequest())).json()).resolves.toEqual(result);
+    expect(setup.rows("activity_submissions")).toHaveLength(1);
+    expect(setup.scheduled).toEqual([]);
+    expect(setup.rows("srs_review_log")).toHaveLength(1);
+
+    transport.auth.mockResolvedValue({ sub: otherLearner, username: "other", role: "student" });
+    await expect((await GET(receiptRequest())).json()).resolves.toEqual({ receipt: null });
+    expect((await setup.readState(otherLearner)).mastered).toEqual([]);
+  });
+
+  it.each([
+    { name: "no link", linkedObjective: undefined, expectedCards: 2 },
+    { name: "legacy objective ID", linkedObjective: wrongObjectiveId, expectedCards: 3 },
+  ])("does not credit the staged skill with $name", async ({ linkedObjective, expectedCards }) => {
+    const setup = fixture(linkedObjective);
+
+    const response = await POST(submissionRequest());
+    expect(response.status).toBe(200);
+    await expect(response.json()).resolves.toMatchObject({ score: 8, maxScore: 8 });
+    const jobResult = await setup.drain();
+    if (linkedObjective) {
+      expect(jobResult).toMatchObject({ ok: true, skipped: false });
+      expect(setup.rows("srs_cards").at(-1)).toMatchObject({ objectiveId: wrongObjectiveId });
+    } else {
+      expect(jobResult).toEqual({ ok: false, skipped: true, reason: "no_blueprint" });
+      expect(setup.rows("srs_review_log")).toEqual([]);
+    }
+    expect(setup.rows("srs_cards")).toHaveLength(expectedCards);
+    expect((await setup.readState()).mastered).toEqual([]);
+  });
+
+  it("refuses a request without a student session before scheduling", async () => {
+    const setup = fixture(objectiveId);
+    transport.auth.mockResolvedValue(new Response(null, { status: 401 }));
+    expect((await POST(submissionRequest())).status).toBe(401);
+    expect(transport.mutate).not.toHaveBeenCalled();
+    expect(setup.scheduled).toEqual([]);
+  });
+});
