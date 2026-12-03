@@ -1,0 +1,212 @@
+{
+  "lesson-2-1-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "The coefficient is −2 and the degree is 3. The left end rises and the right end falls. Domain and range are all real numbers.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student identifies the coefficient and degree, then gives both end behaviors, domain, and range. A signed-in correct response and a response with one error preserved their grades after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "A fresh monomial requires both end behaviors and the domain and range. A signed-in correct response and a response with one error preserved their grades after reload.",
+      "critical": []
+    }
+  },
+  "lesson-2-1-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "The hose table and parabola agree at all five points. The rule has a real domain. Flow-rate magnitude restricts the context to F ≥ 0.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student calculates and plots a five-row table, then states the formal and contextual domains and the range. A signed-in correct response and a response with one error preserved their grades after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student supplies table inputs and outputs, plots five points, and states the domains and range for 3F². A signed-in correct response and a response with one error preserved their grades after reload.",
+      "critical": []
+    }
+  },
+  "lesson-2-1-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "The four classifications show the degree and leading coefficient for the valid one-variable polynomials. The two-variable expression needs a separate reason.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student classifies each expression and supplies the applicable degree, leading coefficient, or reason. A signed-in correct response and a response with one error preserved their grades after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "New expressions include a negative exponent and a second variable. The student classifies and explains each. A signed-in correct response and a response with one error preserved their grades after reload.",
+      "critical": []
+    }
+  },
+  "lesson-2-1-example-4": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Substitution gives 0.6224 g/cm³ at 60% of the radius. The table and graph show the contextual domain from core to surface.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student evaluates a tank-volume model, completes the table, constructs the cubic from points, and gives the time domain. A signed-in correct response and a response with one error preserved their grades after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student evaluates a different contextual cubic, constructs its graph from a table, and states the feasible distance domain. A signed-in correct response and a response with one error preserved their grades after reload.",
+      "critical": []
+    }
+  },
+  "lesson-2-1-example-5": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "The marked graph meets the x-axis at −2, 1, and 4. There are three distinct real zeros.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student locates all x-intercepts, including the touching intercept, and supplies the count. The graph gives no target point count. A signed-in correct response and a response with one error preserved their grades after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student locates every real zero of an unseen graph and supplies the count without a target point count. A signed-in correct response and a response with one error preserved their grades after reload.",
+      "critical": []
+    }
+  },
+  "lesson-2-1-example-6": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "The table and graphs support a comparison of local maxima, zeros, intercepts, end behavior, domains, and ranges.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student constructs f from a table and uses both graphs to compare features and explain the lower bound on g. A signed-in correct response and a response with one error preserved their grades after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "The student builds a fresh cubic and compares it with a supplied quartic, including the upper bound on g. A signed-in correct response and a response with one error preserved their grades after reload.",
+      "critical": []
+    }
+  }
+}

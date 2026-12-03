@@ -19,6 +19,8 @@ type Lesson11Graph = {
   }[];
   points?: (Point & { label?: boolean; type?: "test" })[];
   instruction?: string;
+  fitDegree?: 3 | 4;
+  freePlot?: boolean;
   horizontalTargetField?: string;
   functionFields?: string[];
   functionTables?: {
@@ -82,6 +84,8 @@ export function publicLesson11Practice(practice: Lesson11Practice): Lesson11Publ
     ...(graph.functions ? { functions: graph.functions } : {}),
     ...(graph.points ? { points: graph.points } : {}),
     ...(graph.instruction ? { instruction: graph.instruction } : {}),
+    ...(graph.fitDegree ? { fitDegree: graph.fitDegree } : {}),
+    ...(graph.freePlot ? { freePlot: true } : {}),
     ...(graph.horizontalTargetField ? { horizontalTargetField: graph.horizontalTargetField } : {}),
     ...(graph.functionFields ? { functionFields: graph.functionFields } : {}),
     ...(graph.functionTables ? { functionTables: graph.functionTables } : {}),
@@ -95,7 +99,7 @@ export function publicLesson11Practice(practice: Lesson11Practice): Lesson11Publ
     ...(quadraticTable ? { quadraticTable } : {}),
     ...(verification ? { verification } : {}),
     ...(quadraticTable || graph?.expectedPoints ? { plot: true } : {}),
-    ...(pointCount && pointCount !== 3 ? { pointCount } : {}),
+    ...(pointCount && pointCount !== 3 && !graph?.freePlot ? { pointCount } : {}),
     ...(table ? { table } : {}),
     ...(zeroTool ? { zeroTool } : {}),
   };

@@ -46,11 +46,12 @@ const intervalChoices: Record<string, readonly string[]> = {
   endpoints: ["Open", "Closed"],
 };
 
-function throughPoints(points: Point[]): FunctionPlot[] {
-  if (points.length < 3 || new Set(points.map(({ x }) => x)).size !== points.length) return [];
-  const three = points.slice(0, 3);
-  const terms = three.map((point, index) => {
-    const others = three.filter((_, i) => i !== index);
+function throughPoints(points: Point[], degree = 2): FunctionPlot[] {
+  const needed = degree + 1;
+  if (points.length < needed || new Set(points.map(({ x }) => x)).size !== points.length) return [];
+  const samples = points.slice(0, needed);
+  const terms = samples.map((point, index) => {
+    const others = samples.filter((_, i) => i !== index);
     const coefficient = point.y / others.reduce((n, other) => n * (point.x - other.x), 1);
     return { coefficient, others };
   });
@@ -168,7 +169,8 @@ export function Lesson11PracticeActivity({
     ? Object.fromEntries(inputs.map((x, index) => [x, String(savedOutputs[index] ?? "")]))
     : draftOutputs;
   const independentTable = mode === "practice" && Boolean(quadraticTable);
-  const plotCount = pointCount ?? (quadraticTable ? 5 : 3);
+  const freePlot = graph?.freePlot === true;
+  const plotCount = freePlot ? 12 : (pointCount ?? (quadraticTable ? 5 : 3));
   const interval = graph?.interval;
   const numberLineOnly = interval && !graph?.functions?.length;
   const plotInequality = graph?.plotInequality === true;
@@ -176,7 +178,7 @@ export function Lesson11PracticeActivity({
   const shade = answers["shade-side"];
   const testX = lesson11NumericInput(answers["test-x"]);
   const testY = lesson11NumericInput(answers["test-y"]);
-  const fitted = throughPoints(points);
+  const fitted = freePlot ? [] : throughPoints(points, graph?.fitDegree);
   const target = graph?.horizontalTargetField
     ? lesson11NumericInput(answers[graph.horizontalTargetField])
     : NaN;
@@ -223,7 +225,7 @@ export function Lesson11PracticeActivity({
       (inputs.length === 5 &&
         inputs.every((x) => outputs[x]?.trim()) &&
         (!independentTable || inputs.every((_, index) => studentInputs[index]?.trim())))) &&
-    (!plot || points.length === plotCount) &&
+    (!plot || freePlot || points.length === plotCount) &&
     (!zeroTool || typeof zeroResult === "number") &&
     (!verification || showVerification);
   const visibleFields = verification && !showVerification ? fields.slice(0, 1) : fields;
@@ -328,6 +330,9 @@ export function Lesson11PracticeActivity({
           unitGrid={Boolean(
             interval ||
             plotInequality ||
+            graph.fitDegree ||
+            graph.freePlot ||
+            (interactive && graph.axisLabels) ||
             graph.horizontalTargetField ||
             graph.functionFields ||
             graph.functionTables ||
@@ -343,9 +348,7 @@ export function Lesson11PracticeActivity({
       )}
       {plot && (
         <div className="flex flex-wrap items-center gap-4 text-sm">
-          <p>
-            {points.length} of {plotCount} points plotted
-          </p>
+          <p>{freePlot ? points.length : `${points.length} of ${plotCount}`} points plotted</p>
           <button
             type="button"
             className="underline"

@@ -363,7 +363,7 @@ export function GraphingCanvas({
         <text
           key={`tick-y-${y}`}
           x={onRight ? canvasX + 8 : canvasX - 10}
-          y={Math.max(12, Math.min(h - 17, canvasY + 5))}
+          y={Math.max(axisLabels ? 30 : 12, Math.min(h - 17, canvasY + 5))}
           textAnchor={onRight ? "start" : "end"}
           className="tick-label"
           style={{ fontSize: "12px", fill: "#6b7280" }}

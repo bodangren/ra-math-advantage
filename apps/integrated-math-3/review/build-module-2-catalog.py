@@ -11,6 +11,10 @@ MODES = {
     "independent_practice": "independent",
 }
 EVIDENCE = Path(__file__).with_name("module-2-source-examples.json")
+SCORES = (
+    Path(__file__).resolve().parents[3]
+    / "measure/tracks/graph-node-practice-program_20260907/im3-lesson-2-1-rubric-scores.json"
+)
 PHASE_TITLE = re.compile(r"(?:Worked|Guided|Independent) Example (\d+)$")
 MODALITY_NAMES = {"worked": "Worked", "guided": "Guided", "independent": "Independent"}
 
@@ -98,6 +102,10 @@ def build(lessons, evidence, revision):
                 "modes": {},
                 "phaseAudit": {"objective": example["objective"], "sources": [textbook, worksheet]},
             }
+            if standard := example.get("commonCore"):
+                case["phaseAudit"]["sources"].append(standard)
+            if skill_id := example.get("skillId"):
+                case["skillId"] = skill_id
             if revised:
                 case["reviewRevision"] = f"lesson-2-1-v{lesson['version']}"
             for mode in MODES.values():
@@ -146,6 +154,19 @@ def main():
     parser.add_argument("--revision", default="module-2-source-audit-v1")
     args = parser.parse_args()
     catalog = build(read(args.seeds), read(EVIDENCE), args.revision)
+    if SCORES.is_file():
+        revised = {
+            case["id"]: case
+            for case in catalog["cases"]
+            if case.get("reviewRevision") == "lesson-2-1-v2"
+        }
+        scores = read(SCORES)
+        if revised and set(revised) != set(scores):
+            raise ValueError("A revised Lesson 2-1 case must have a rubric score.")
+        for case_id, case in revised.items():
+            if set(scores[case_id]) != set(MODES.values()):
+                raise ValueError(f"A revised Lesson 2-1 phase needs a rubric score: {case_id}.")
+            case["rubricScores"] = scores[case_id]
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n")
 

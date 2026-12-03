@@ -45,6 +45,8 @@ export const lesson11PracticePropsSchema = z
           )
           .optional(),
         instruction: z.string().optional(),
+        fitDegree: z.union([z.literal(3), z.literal(4)]).optional(),
+        freePlot: z.boolean().optional(),
         horizontalTargetField: z.string().optional(),
         functionFields: z.array(z.string()).optional(),
         functionTables: z

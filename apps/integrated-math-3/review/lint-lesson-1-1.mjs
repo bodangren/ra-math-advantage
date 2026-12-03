@@ -14,11 +14,14 @@ const exampleCounts = {
   "1-6": 5,
   "1-7": 5,
   "1-8": 7,
+  "2-1": 6,
 };
-assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=1-8.");
+assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=2-1.");
 const lessonNumber = Number(lesson.split("-")[1]);
 const lesson18Examples =
   lesson === "1-8" ? (await import("../curriculum/lesson-1-8-revised.ts")).lesson18Examples : [];
+const lesson21Examples =
+  lesson === "2-1" ? (await import("../curriculum/lesson-2-1-revised.ts")).lesson21Examples : [];
 const url = new URL(urlArgument ?? "http://127.0.0.1:4177/");
 const modes = ["worked", "guided", "independent"];
 const requirements = [
@@ -306,6 +309,74 @@ async function checkSystemsPractice(content, props, mode, number) {
   await content.getByText("Preview response received.", { exact: true }).waitFor();
 }
 
+async function checkPolynomialPractice(content, mode, number) {
+  const practice = lesson21Examples.find((example) => example.number === number)[mode];
+  const form = content.getByRole("group", { name: "Your responses" });
+  const submit = content.getByRole("button", { name: "Submit responses" });
+  assert.ok(await submit.isDisabled());
+  for (const { label, answer } of practice.fields) {
+    const input = form.getByLabel(label, { exact: true });
+    assert.equal(await input.inputValue(), "");
+    await input.fill(String(Array.isArray(answer) ? answer[0] : answer));
+  }
+  let points = practice.graph?.expectedPoints;
+  if (practice.quadraticTable) {
+    const { a } = practice.quadraticTable;
+    await form.getByLabel("Offset 1", { exact: true }).fill("1");
+    await form.getByLabel("Offset 2", { exact: true }).fill("2");
+    points = [-2, -1, 0, 1, 2].map((x) => ({ x, y: a * x * x }));
+    for (const [index, { x, y }] of points.entries()) {
+      if (mode === "independent") {
+        await form.getByLabel(`Input x for row ${index + 1}`, { exact: true }).fill(String(x));
+      }
+      const label = mode === "independent" ? `Output for row ${index + 1}` : `Output at x = ${x}`;
+      await form.getByLabel(label, { exact: true }).fill(String(y));
+    }
+  }
+  if (practice.table) {
+    assert.equal(
+      await form.getByRole("table").locator("input").count(),
+      practice.table.rows.length,
+    );
+  }
+  if (points) {
+    const graph = content.getByRole("img", { name: "Coordinate plane for graphing" });
+    await graph.waitFor();
+    const curves = graph.locator(".function-curve");
+    const referenceCurves = practice.graph.functions?.length ?? 0;
+    assert.equal(await curves.count(), referenceCurves);
+    if (practice.graph.freePlot) {
+      assert.equal(await content.getByText(/of \d+ points plotted/).count(), 0);
+    } else {
+      assert.ok(await submit.isDisabled(), "Practice accepts a missing plot.");
+    }
+    const bounds = await graph.boundingBox();
+    const [left, right] = practice.graph.domain;
+    const [bottom, top] = practice.graph.range;
+    for (const { x, y } of points) {
+      const clickX = ((x - left) / (right - left)) * bounds.width;
+      const clickY = ((top - y) / (top - bottom)) * bounds.height;
+      await graph.click({
+        position: {
+          x: Math.max(1, Math.min(bounds.width - 1, clickX)),
+          y: Math.max(1, Math.min(bounds.height - 1, clickY)),
+        },
+      });
+    }
+    const count = referenceCurves + (practice.graph.freePlot ? 0 : 1);
+    assert.equal(
+      await curves.count(),
+      count,
+      "The plotted points do not construct the required curve.",
+    );
+    for (const curve of await curves.all()) {
+      assert.match(await curve.getAttribute("d"), /M .+L /);
+    }
+  }
+  await submit.click();
+  await content.getByText("Preview response received.", { exact: true }).waitFor();
+}
+
 const response = await fetch(new URL("/review/catalog", url));
 assert.ok(response.ok, "The approval catalog is unavailable.");
 const catalog = await response.json();
@@ -430,6 +501,13 @@ try {
                 assert.equal(await graph.locator("[aria-label^='Point at -1.0, 1.0']").count(), 1);
               }
             }
+            if (lesson === "2-1" && [2, 4, 5, 6].includes(number)) {
+              const graph = content.getByRole("img", { name: "Completed coordinate plane graph" });
+              await graph.locator(".function-curve").first().waitFor();
+              assert.equal(await graph.locator(".function-curve").count(), number === 6 ? 2 : 1);
+              const expectedTables = number === 6 ? 2 : number === 5 ? 0 : 1;
+              assert.equal(await content.getByRole("table").count(), expectedTables);
+            }
           } else {
             const props = example.modes[mode][0].props;
             assert.ok(
@@ -506,6 +584,8 @@ try {
               await checkInequalityPractice(content, props, mode, number);
             } else if (lesson === "1-8") {
               await checkSystemsPractice(content, props, mode, number);
+            } else if (lesson === "2-1") {
+              await checkPolynomialPractice(content, mode, number);
             } else if (lessonNumber >= 3) {
               assert.ok(await content.locator(".katex").count(), "Practice math does not render.");
               const responseIds = props.fields.map(({ id }) => id);

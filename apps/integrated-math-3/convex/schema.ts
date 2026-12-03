@@ -258,6 +258,8 @@ const lesson11PracticePropsValidator = v.object({
         ),
       ),
       instruction: v.optional(v.string()),
+      fitDegree: v.optional(v.union(v.literal(3), v.literal(4))),
+      freePlot: v.optional(v.boolean()),
       horizontalTargetField: v.optional(v.string()),
       functionFields: v.optional(v.array(v.string())),
       functionTables: v.optional(

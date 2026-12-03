@@ -7,10 +7,11 @@ import { lesson15Examples } from "../../curriculum/lesson-1-5-revised";
 import { lesson16Examples } from "../../curriculum/lesson-1-6-revised";
 import { lesson17Examples } from "../../curriculum/lesson-1-7-revised";
 import { lesson18Examples } from "../../curriculum/lesson-1-8-revised";
+import { lesson21Examples } from "../../curriculum/lesson-2-1-revised";
 import {
   gradeLesson11Practice,
-  lesson11ActivityId,
   LESSON11_COMPONENT,
+  type Lesson11Example,
 } from "./lesson-1-1-practice";
 import { gradeQuadraticFormulaResponse } from "./quadratic-formula-grader";
 import { getPropsSchema, normalizeSolverAnswer } from "@math-platform/activity-components/schemas";
@@ -146,6 +147,17 @@ export interface ServerGradedSubmission {
 type SubmissionPart = PracticeSubmissionEnvelope["parts"][number];
 
 const IM3_PILOT_PART_IDS = ["table_values", "placed_points"] as const;
+const AUTHORED_LESSON_EXAMPLES: Readonly<Record<string, readonly Lesson11Example[]>> = {
+  "1.1": lesson11Examples,
+  "1.2": lesson12Examples,
+  "1.3": lesson13Examples,
+  "1.4": lesson14Examples,
+  "1.5": lesson15Examples,
+  "1.6": lesson16Examples,
+  "1.7": lesson17Examples,
+  "1.8": lesson18Examples,
+  "2.1": lesson21Examples,
+};
 const IM3_ONE_REAL_SOLUTION_PART_IDS = ["table_values", "placed_points", "solution"] as const;
 const IM3_TWO_REAL_SOLUTIONS_PART_IDS = ["table_values", "placed_points", "solutions"] as const;
 const IM3_PILOT_X_VALUES = [-2, -1, 0, 1, 2] as const;
@@ -535,38 +547,13 @@ export function gradeServerOwnedSubmission(
 ): ServerGradedSubmission {
   if (activity.componentKey === LESSON11_COMPONENT) {
     const mode = envelope.mode === "guided_practice" ? "guided" : "independent";
+    const match = /^math\.im3\.lesson\.(\d+\.\d+)\.example-([1-9]\d*)\.(guided|independent)$/.exec(
+      activity.stableActivityId ?? "",
+    );
     const example =
-      lesson11Examples.find(
-        ({ number }) => lesson11ActivityId(number, mode) === activity.stableActivityId,
-      ) ??
-      lesson12Examples.find(
-        ({ number }) =>
-          `math.im3.lesson.1.2.example-${number}.${mode}` === activity.stableActivityId,
-      ) ??
-      lesson13Examples.find(
-        ({ number }) =>
-          `math.im3.lesson.1.3.example-${number}.${mode}` === activity.stableActivityId,
-      ) ??
-      lesson14Examples.find(
-        ({ number }) =>
-          `math.im3.lesson.1.4.example-${number}.${mode}` === activity.stableActivityId,
-      ) ??
-      lesson15Examples.find(
-        ({ number }) =>
-          `math.im3.lesson.1.5.example-${number}.${mode}` === activity.stableActivityId,
-      ) ??
-      lesson16Examples.find(
-        ({ number }) =>
-          `math.im3.lesson.1.6.example-${number}.${mode}` === activity.stableActivityId,
-      ) ??
-      lesson17Examples.find(
-        ({ number }) =>
-          `math.im3.lesson.1.7.example-${number}.${mode}` === activity.stableActivityId,
-      ) ??
-      lesson18Examples.find(
-        ({ number }) =>
-          `math.im3.lesson.1.8.example-${number}.${mode}` === activity.stableActivityId,
-      );
+      match && match[3] === mode
+        ? AUTHORED_LESSON_EXAMPLES[match[1]]?.find(({ number }) => number === Number(match[2]))
+        : undefined;
     if (
       !example ||
       !["guided_practice", "independent_practice"].includes(envelope.mode) ||

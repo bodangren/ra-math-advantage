@@ -5,6 +5,7 @@ import { lesson15Examples } from "../../curriculum/lesson-1-5-revised";
 import { lesson16Examples } from "../../curriculum/lesson-1-6-revised";
 import { lesson17Examples } from "../../curriculum/lesson-1-7-revised";
 import { lesson18Examples } from "../../curriculum/lesson-1-8-revised";
+import { lesson21Examples } from "../../curriculum/lesson-2-1-revised";
 import type { Lesson11Example } from "../../lib/activities/lesson-1-1-practice";
 import {
   LESSON11_COMPONENT,
@@ -16,7 +17,6 @@ import type { Id } from "../_generated/dataModel";
 
 type Example = Lesson11Example;
 type Mode = "worked" | "guided" | "independent";
-type LessonNumber = 2 | 3 | 4 | 5 | 6 | 7 | 8;
 
 function sameStoredContent(left: unknown, right: unknown) {
   return (
@@ -49,15 +49,15 @@ async function upsertActivity(
   example: Example,
   mode: Mode,
   now: number,
-  lessonNumber: LessonNumber,
+  lessonKey: string,
 ): Promise<Id<"activities">> {
-  const stableActivityId = `math.im3.lesson.1.${lessonNumber}.example-${example.number}.${mode}`;
+  const stableActivityId = `math.im3.lesson.${lessonKey}.example-${example.number}.${mode}`;
   const matches = await ctx.db
     .query("activities")
     .withIndex("by_stable_activity_id", (q) => q.eq("stableActivityId", stableActivityId))
     .take(2);
   if (matches.length > 1)
-    throw new Error(`Duplicate Lesson 1.${lessonNumber} activity ${stableActivityId}`);
+    throw new Error(`Duplicate Lesson ${lessonKey} activity ${stableActivityId}`);
 
   const props =
     mode === "worked"
@@ -70,7 +70,7 @@ async function upsertActivity(
       matches[0].srsEligible !== false
     ) {
       throw new Error(
-        `Lesson 1.${lessonNumber} activity ${stableActivityId} conflicts with authored content`,
+        `Lesson ${lessonKey} activity ${stableActivityId} conflicts with authored content`,
       );
     }
     return matches[0]._id;
@@ -190,19 +190,36 @@ export async function seedLesson18PracticeV2(
   });
 }
 
+export async function seedLesson21PracticeV2(
+  ctx: MutationCtx,
+  lessonId: Id<"lessons">,
+  now = Date.now(),
+): Promise<Id<"lesson_versions">> {
+  return seedLessonPracticeV2(ctx, lessonId, now, {
+    moduleNumber: 2,
+    lessonNumber: 1,
+    title: "Polynomial Functions",
+    description: "Students graph and analyze power functions and polynomial functions.",
+    examples: lesson21Examples,
+  });
+}
+
 async function seedLessonPracticeV2(
   ctx: MutationCtx,
   lessonId: Id<"lessons">,
   now: number,
   config: {
-    lessonNumber: LessonNumber;
+    moduleNumber?: number;
+    lessonNumber: number;
     title: string;
     description: string;
     examples: readonly Example[];
   },
 ): Promise<Id<"lesson_versions">> {
-  const lessonLabel = `Lesson 1.${config.lessonNumber}`;
-  const metadataKey = `lesson1${config.lessonNumber}Example`;
+  const moduleNumber = config.moduleNumber ?? 1;
+  const lessonKey = `${moduleNumber}.${config.lessonNumber}`;
+  const lessonLabel = `Lesson ${lessonKey}`;
+  const metadataKey = `lesson${moduleNumber}${config.lessonNumber}Example`;
   const versions = await ctx.db
     .query("lesson_versions")
     .withIndex("by_lesson", (q) => q.eq("lessonId", lessonId))
@@ -236,7 +253,7 @@ async function seedLessonPracticeV2(
   sourcePhases.sort((a, b) => a.phaseNumber - b.phaseNumber);
   // Lesson 1.7's fifth textbook example was absent from version 1.
   const plannedPhases = sourcePhases.flatMap((phase) =>
-    config.lessonNumber === 7 &&
+    lessonKey === "1.7" &&
     phase.phaseType === "worked_example" &&
     phase.title === "Worked Example 4"
       ? [
@@ -268,7 +285,7 @@ async function seedLessonPracticeV2(
         const activityId =
           mode === "worked" && !workedProps(example)
             ? null
-            : await upsertActivity(ctx, example, mode, now, config.lessonNumber);
+            : await upsertActivity(ctx, example, mode, now, lessonKey);
         const phaseNumber = nextPhaseNumber++;
         const title = phaseTitle(mode, number);
         const matches = await ctx.db

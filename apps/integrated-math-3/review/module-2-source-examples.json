@@ -5,34 +5,46 @@
       {
         "number": 1,
         "printedPages": "74",
-        "objective": "Describe the end behavior of a monomial function and state its domain and range."
+        "objective": "Describe the end behavior of a monomial function and state its domain and range.",
+        "commonCore": "Common Core F-IF.C.7c, end behavior component",
+        "skillId": "math.us-hs.skill.graph-and-analyze-power-functions"
       },
       {
         "number": 2,
         "printedPages": "74",
-        "objective": "Make a table of values. Graph the power function and state its domain and range."
+        "objective": "Make a table of values. Graph the power function and state its domain and range.",
+        "commonCore": "Common Core F-IF.C.7c, polynomial graph; F-IF.B.5, contextual domain",
+        "skillId": "math.us-hs.skill.graph-and-analyze-power-functions"
       },
       {
         "number": 3,
         "printedPages": "75",
-        "objective": "Identify one-variable polynomials. State the degree and leading coefficient."
+        "objective": "Identify one-variable polynomials. State the degree and leading coefficient.",
+        "commonCore": "Common Core F-IF.C.7c, supporting knowledge of degree and leading coefficient",
+        "skillId": "math.us-hs.skill.graph-and-analyze-polynomial-functions"
       },
       {
         "number": 4,
         "printedPages": "76",
-        "objective": "Evaluate the solar-density model. Graph the function on the given domain."
+        "objective": "Evaluate the solar-density model. Graph the function on the given domain.",
+        "commonCore": "Common Core F-IF.A.2, evaluation; F-IF.B.5, contextual domain; F-IF.C.7c, polynomial graph",
+        "skillId": "math.us-hs.skill.graph-and-analyze-polynomial-functions"
       },
       {
         "number": 5,
         "printedPages": "77",
         "objective": "Count the real zeros on the supplied graph.",
-        "legacyWorkedBlock": "The seed factors a polynomial. The printed task requires a supplied graph."
+        "legacyWorkedBlock": "The seed factors a polynomial. The printed task requires a supplied graph.",
+        "commonCore": "Common Core F-IF.B.4, key features; A-APR.B.3, zero and graph connection",
+        "skillId": "math.us-hs.skill.graph-and-analyze-polynomial-functions"
       },
       {
         "number": 6,
         "printedPages": "78",
         "objective": "Graph the first polynomial. Compare its features with the features on the supplied graph.",
-        "legacyWorkedBlock": "The seed names g(x) but supplies no second graph for comparison."
+        "legacyWorkedBlock": "The seed names g(x) but supplies no second graph for comparison.",
+        "commonCore": "Common Core F-IF.B.4 and F-IF.C.7c, intercepts and end behavior; F-IF.C.9, comparison across representations",
+        "skillId": "math.us-hs.skill.graph-and-analyze-polynomial-functions"
       }
     ]
   },
