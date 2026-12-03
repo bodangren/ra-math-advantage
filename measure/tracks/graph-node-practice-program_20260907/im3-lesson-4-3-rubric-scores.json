@@ -1,0 +1,212 @@
+{
+  "lesson-4-3-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows both square roots, a negative principal value, an odd root, and the principal imaginary square root.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses the printed Check and Word exercise 12. Requires sign choices and exact roots. The signed-in app restored the response and grade for correct and incorrect attempts.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercises 2, 6, 38, and 39. Requires both roots where indicated and absolute value in the imaginary result. The signed-in app restored the response and grade for correct and incorrect attempts.",
+      "critical": []
+    }
+  },
+  "lesson-4-3-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows when a fourth or eighth root needs absolute value.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercises 7 and 8. Requires both principal roots. The signed-in app restored the response and grade for correct and incorrect attempts.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercises 9 and 10. A missing absolute value fails. The signed-in app restored the response and grade for correct and incorrect attempts.",
+      "critical": []
+    }
+  },
+  "lesson-4-3-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows both conversion directions. Connects the index and power to the denominator and numerator.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercises 13 and 16. Requires both conversions in the requested forms. The signed-in app restored the response and grade for correct and incorrect attempts.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercises 14 and 17. Requires both conversions with the full radicand or base. The signed-in app restored the response and grade for correct and incorrect attempts.",
+      "critical": []
+    }
+  },
+  "lesson-4-3-example-4": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Converts three months to one quarter year, substitutes the inflation rate, and writes the radical.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 19. Requires the exponential model and both units. The signed-in app restored the response and grade for correct and incorrect attempts.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 20. Requires the substituted expression, radical form, age unit, and original price. The signed-in app restored the response and grade for correct and incorrect attempts.",
+      "critical": []
+    }
+  },
+  "lesson-4-3-example-5": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows the reciprocal, fifth root, positive power, and exact fraction.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 23. Requires the reciprocal, radical form, power, and exact fraction. The signed-in app restored the response and grade for correct and incorrect attempts.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 26. Requires the same four steps for a different exponent. The signed-in app restored the response and grade for correct and incorrect attempts.",
+      "critical": []
+    }
+  },
+  "lesson-4-3-example-6": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Adds rational exponents, removes the fractional exponent in the denominator, and states each real domain.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercises 27 and 29. Requires a common denominator, a rewritten reciprocal, and domains. The signed-in app restored the response and grade for correct and incorrect attempts.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercises 28 and 30. Requires exact simplification and real domains without hints. The signed-in app restored the response and grade for correct and incorrect attempts.",
+      "critical": []
+    }
+  }
+}

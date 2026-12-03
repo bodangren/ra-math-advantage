@@ -26,8 +26,9 @@ const exampleCounts = {
   "3-5": 5,
   "4-1": 6,
   "4-2": 6,
+  "4-3": 6,
 };
-assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=4-2.");
+assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=4-3.");
 const lessonNumber = Number(lesson.split("-")[1]);
 const lesson18Examples =
   lesson === "1-8" ? (await import("../curriculum/lesson-1-8-revised.ts")).lesson18Examples : [];
@@ -633,7 +634,7 @@ try {
                 "The division layout is missing.",
               );
             }
-            if (["2-4", "2-5", "3-2", "3-3", "3-4", "3-5", "4-1", "4-2"].includes(lesson)) {
+            if (["2-4", "2-5", "3-2", "3-3", "3-4", "3-5", "4-1", "4-2", "4-3"].includes(lesson)) {
               const overflows = await content
                 .locator(".katex-display")
                 .evaluateAll(
@@ -714,7 +715,7 @@ try {
                 0,
                 "Independent shows Guided hint controls.",
               );
-              if (lessonNumber >= 4) {
+              if (lesson === "4-3" || lessonNumber >= 4) {
                 assert.ok(
                   props.fields.every(({ hint }) => !hint),
                   "Independent includes Guided hints in public props.",

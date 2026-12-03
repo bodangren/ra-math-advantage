@@ -150,42 +150,66 @@
         "printedPages": "176",
         "objective": "Find Roots",
         "graphExampleId": "math.us-hs.example.im3.4.3.009",
-        "moduleObjective": "IM3-M04-O04"
+        "moduleObjective": "IM3-M04-O04",
+        "worksheetExercises": "2, 6, 12, 38, 39 and the Reveal Check",
+        "commonCore": "CCSS N-RN.A.2 and N-CN.A.1, component coverage",
+        "skillId": "math.us-hs.skill.simplify-expressions-involving-radicals-and-rational-exponen",
+        "graphNote": "The staged skill has no hard prerequisite edge. Exact signed-in mastery credit is pending because this activity has no installed staged graph binding."
       },
       {
         "number": 2,
         "printedPages": "176",
         "objective": "Simplify Using Absolute Value",
         "graphExampleId": "math.us-hs.example.im3.4.3.010",
-        "moduleObjective": "IM3-M04-O04"
+        "moduleObjective": "IM3-M04-O04",
+        "worksheetExercises": "7–10",
+        "commonCore": "CCSS N-RN.A.2, direct alignment",
+        "skillId": "math.us-hs.skill.simplify-expressions-involving-radicals-and-rational-exponen",
+        "graphNote": "The staged skill has no hard prerequisite edge. Exact signed-in mastery credit is pending because this activity has no installed staged graph binding."
       },
       {
         "number": 3,
         "printedPages": "177",
         "objective": "Convert Between Radical and Exponential Forms",
         "graphExampleId": "math.us-hs.example.im3.4.3.011",
-        "moduleObjective": "IM3-M04-O04"
+        "moduleObjective": "IM3-M04-O04",
+        "worksheetExercises": "13, 14, 16, and 17",
+        "commonCore": "CCSS N-RN.A.2, direct alignment",
+        "skillId": "math.us-hs.skill.simplify-expressions-in-exponential-or-radical-form",
+        "graphNote": "The staged skill has no hard prerequisite edge. Exact signed-in mastery credit is pending because this activity has no installed staged graph binding."
       },
       {
         "number": 4,
         "printedPages": "178",
         "objective": "Real-World Applications",
         "graphExampleId": "math.us-hs.example.im3.4.3.012",
-        "moduleObjective": "IM3-M04-O04"
+        "moduleObjective": "IM3-M04-O04",
+        "worksheetExercises": "19 and 20",
+        "commonCore": "CCSS N-RN.A.2, direct alignment",
+        "skillId": "math.us-hs.skill.simplify-expressions-in-exponential-or-radical-form",
+        "graphNote": "The staged skill has no hard prerequisite edge. Exact signed-in mastery credit is pending because this activity has no installed staged graph binding."
       },
       {
         "number": 5,
         "printedPages": "178",
         "objective": "Evaluate Expressions with Rational Exponents",
         "graphExampleId": "math.us-hs.example.im3.4.3.013",
-        "moduleObjective": "IM3-M04-O04"
+        "moduleObjective": "IM3-M04-O04",
+        "worksheetExercises": "23 and 26",
+        "commonCore": "CCSS N-RN.A.2, direct alignment",
+        "skillId": "math.us-hs.skill.simplify-expressions-involving-radicals-and-rational-exponen",
+        "graphNote": "The staged skill has no hard prerequisite edge. Exact signed-in mastery credit is pending because this activity has no installed staged graph binding."
       },
       {
         "number": 6,
         "printedPages": "178",
         "objective": "Simplify Products and Powers",
         "graphExampleId": "math.us-hs.example.im3.4.3.014",
-        "moduleObjective": "IM3-M04-O04"
+        "moduleObjective": "IM3-M04-O04",
+        "worksheetExercises": "27–30",
+        "commonCore": "CCSS N-RN.A.2, direct alignment",
+        "skillId": "math.us-hs.skill.simplify-expressions-involving-radicals-and-rational-exponen",
+        "graphNote": "The staged skill has no hard prerequisite edge. Exact signed-in mastery credit is pending because this activity has no installed staged graph binding."
       }
     ]
   },
