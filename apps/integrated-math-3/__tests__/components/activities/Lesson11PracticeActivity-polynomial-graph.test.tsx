@@ -7,15 +7,43 @@ vi.mock("@math-platform/activity-components/graphing", () => ({
     functions,
     points,
     exactPointLabels,
+    polylines,
+    onPointAdd,
   }: {
     functions: { expression: string }[];
     points: { x: number; y: number }[];
     exactPointLabels?: boolean;
+    polylines?: {
+      points: { x: number; y: number }[];
+      closed?: boolean;
+      label: string;
+      color: string;
+    }[];
+    onPointAdd?: (point: { x: number; y: number }) => void;
   }) => (
     <>
       <output data-testid="graph-functions">{JSON.stringify(functions)}</output>
       <output data-testid="graph-points">{JSON.stringify(points)}</output>
+      <output data-testid="graph-polylines">{JSON.stringify(polylines)}</output>
       <output data-testid="exact-point-labels">{String(exactPointLabels)}</output>
+      {polylines?.length ? (
+        <button
+          type="button"
+          onClick={() => {
+            const point = [
+              { x: 0, y: 0 },
+              { x: 4, y: 0 },
+              { x: 4, y: 4 },
+              { x: 0, y: 0 },
+              { x: 0, y: 4 },
+              { x: 4, y: 4 },
+            ][points.length];
+            if (point) onPointAdd?.(point);
+          }}
+        >
+          Place next polygon vertex
+        </button>
+      ) : null}
     </>
   ),
 }));
@@ -153,5 +181,41 @@ describe("Lesson 1-1 polynomial function fields", () => {
       y: 8,
       label: "(2, 8)",
     });
+  });
+
+  it("places ordered vertices in two distinct polygons and closes each at its group size", () => {
+    render(
+      <Lesson11PracticeActivity
+        activityId="polygon-practice"
+        mode="guided"
+        prompt="Plot both polygons."
+        graph={{ domain: [-1, 5], range: [-1, 5], polygonSizes: [3, 3] }}
+        plot
+        pointCount={6}
+        onSubmit={vi.fn()}
+      />,
+    );
+
+    const placeNext = screen.getByRole("button", { name: "Place next polygon vertex" });
+    for (let index = 0; index < 3; index++) fireEvent.click(placeNext);
+    expect(screen.getByText("Inverse polygon: place vertex 1 of 3.")).toBeVisible();
+    let polylines = JSON.parse(screen.getByTestId("graph-polylines").textContent ?? "[]");
+    expect(polylines[0]).toMatchObject({ label: "Original polygon", closed: true });
+    expect(polylines[1]).toMatchObject({ label: "Inverse polygon", closed: false, points: [] });
+
+    for (let index = 0; index < 3; index++) fireEvent.click(placeNext);
+    expect(screen.getByText("Both polygons are complete.")).toBeVisible();
+    polylines = JSON.parse(screen.getByTestId("graph-polylines").textContent ?? "[]");
+    expect(polylines[1]).toMatchObject({ label: "Inverse polygon", closed: true });
+    expect(polylines[0].points).toEqual([
+      { x: 0, y: 0 },
+      { x: 4, y: 0 },
+      { x: 4, y: 4 },
+    ]);
+    expect(polylines[1].points).toEqual([
+      { x: 0, y: 0 },
+      { x: 0, y: 4 },
+      { x: 4, y: 4 },
+    ]);
   });
 });

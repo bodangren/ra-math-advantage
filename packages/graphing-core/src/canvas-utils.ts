@@ -13,6 +13,7 @@ export interface FunctionPlot {
   orientation?: "horizontal";
   dashed?: boolean;
   shade?: "above" | "below";
+  samplingBounds?: readonly [number, number];
 }
 
 export interface GraphingCanvasProps {
@@ -152,6 +153,8 @@ export function evaluateFunction(expression: string, x: number): number {
  * @param {[number, number]} range - Y axis [min, max] range
  * @param {number} width - Canvas pixel width
  * @param {number} height - Canvas pixel height
+ * @param {"horizontal"} orientation - Set for x as a function of y
+ * @param {readonly [number, number]} samplingBounds - Optional closed bounds for the independent coordinate
  * @returns {string} - Space-separated SVG path coordinates
  */
 export function generateFunctionPath(
@@ -161,9 +164,19 @@ export function generateFunctionPath(
   width: number,
   height: number,
   orientation?: "horizontal",
+  samplingBounds?: readonly [number, number],
 ): string {
   const horizontal = orientation === "horizontal";
-  const [min, max] = horizontal ? range : domain;
+  const [axisMin, axisMax] = horizontal ? range : domain;
+  let min = axisMin;
+  let max = axisMax;
+  if (samplingBounds) {
+    const [boundMin, boundMax] = samplingBounds;
+    if (!Number.isFinite(boundMin) || !Number.isFinite(boundMax) || boundMax < boundMin) return "";
+    min = Math.max(axisMin, boundMin);
+    max = Math.min(axisMax, boundMax);
+    if (max < min) return "";
+  }
   const sampleSize = horizontal ? height : width;
   if (
     !Number.isFinite(width) ||
@@ -178,7 +191,20 @@ export function generateFunctionPath(
   const points: string[] = [];
   let previous: { x: number; y: number } | null = null;
   let lastEnd: { x: number; y: number } | null = null;
-  const samples = Math.ceil(sampleSize);
+  const legacySamples = Math.ceil(sampleSize);
+  const samples = samplingBounds
+    ? min === max
+      ? 0
+      : Math.max(1, Math.ceil((legacySamples * (max - min)) / (axisMax - axisMin)))
+    : legacySamples;
+  if (samples === 0) {
+    const output = evaluateFunction(expression, min);
+    if (!Number.isFinite(output)) return "";
+    const x = horizontal ? output : min;
+    const y = horizontal ? min : output;
+    const { canvasX, canvasY } = transformDataToCanvas(x, y, domain, range, width, height);
+    return `M ${canvasX},${canvasY}`;
+  }
   for (let index = 0; index <= samples; index++) {
     const input = min + ((max - min) * index) / samples;
     const output = evaluateFunction(expression, input);

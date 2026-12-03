@@ -26,6 +26,7 @@ export const lesson11PracticePropsSchema = z
             z
               .object({
                 expression: z.string(),
+                samplingBounds: z.tuple([z.number(), z.number()]).optional(),
                 color: z.string().optional(),
                 orientation: z.literal("horizontal").optional(),
                 dashed: z.boolean().optional(),
@@ -51,6 +52,17 @@ export const lesson11PracticePropsSchema = z
         findIntersections: z.boolean().optional(),
         horizontalTargetField: z.string().optional(),
         functionFields: z.array(z.string()).optional(),
+        restrictedFunctions: z
+          .array(
+            z
+              .object({
+                fieldId: z.string(),
+                domainFieldId: z.string(),
+                kind: z.enum(["polynomial", "squareRoot"]),
+              })
+              .strict(),
+          )
+          .optional(),
         functionTables: z
           .array(
             z
@@ -61,6 +73,7 @@ export const lesson11PracticePropsSchema = z
               .strict(),
           )
           .optional(),
+        polygonSizes: z.tuple([z.number().int().min(3), z.number().int().min(3)]).optional(),
         plotInequality: z.boolean().optional(),
         interval: z
           .object({

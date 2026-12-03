@@ -25,8 +25,9 @@ const exampleCounts = {
   "3-4": 3,
   "3-5": 5,
   "4-1": 6,
+  "4-2": 6,
 };
-assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=4-1.");
+assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=4-2.");
 const lessonNumber = Number(lesson.split("-")[1]);
 const lesson18Examples =
   lesson === "1-8" ? (await import("../curriculum/lesson-1-8-revised.ts")).lesson18Examples : [];
@@ -408,7 +409,10 @@ async function checkPolynomialPractice(content, mode, number) {
     const graph = content.getByRole("img", { name: "Coordinate plane for graphing" });
     await graph.waitFor();
     const curves = graph.locator(".function-curve");
-    const referenceCurves = practice.graph.functions?.length ?? 0;
+    const referenceCurves =
+      (practice.graph.functions?.length ?? 0) +
+      (practice.graph.functionFields?.length ?? 0) +
+      (practice.graph.restrictedFunctions?.length ?? 0);
     assert.equal(await curves.count(), referenceCurves);
     if (practice.graph.freePlot) {
       assert.equal(await content.getByText(/of \d+ points plotted/).count(), 0);
@@ -449,8 +453,14 @@ async function checkPolynomialPractice(content, mode, number) {
         .waitFor();
     }
     const fitDegree = practice.graph.fitDegree ?? 2;
+    const enteredFunctions =
+      practice.graph.functionFields?.length || practice.graph.restrictedFunctions?.length;
     const fits =
-      Boolean(practice.regression) || (!practice.graph.freePlot && points.length >= fitDegree + 1);
+      Boolean(practice.regression) ||
+      (!practice.graph.freePlot &&
+        !practice.graph.polygonSizes &&
+        (!enteredFunctions || Boolean(practice.graph.fitDegree)) &&
+        points.length >= fitDegree + 1);
     const count = referenceCurves + Number(fits);
     assert.equal(
       await curves.count(),
@@ -459,6 +469,11 @@ async function checkPolynomialPractice(content, mode, number) {
     );
     for (const curve of await curves.all()) {
       assert.match(await curve.getAttribute("d"), /M .+L /);
+    }
+    if (practice.graph.polygonSizes) {
+      const paths = graph.locator(".polygon-line");
+      assert.equal(await paths.count(), 2);
+      for (const path of await paths.all()) assert.match(await path.getAttribute("d"), /Z$/);
     }
   }
   await submit.click();
@@ -618,7 +633,7 @@ try {
                 "The division layout is missing.",
               );
             }
-            if (["2-4", "2-5", "3-2", "3-3", "3-4", "3-5", "4-1"].includes(lesson)) {
+            if (["2-4", "2-5", "3-2", "3-3", "3-4", "3-5", "4-1", "4-2"].includes(lesson)) {
               const overflows = await content
                 .locator(".katex-display")
                 .evaluateAll(
@@ -633,6 +648,17 @@ try {
               const graph = content.getByRole("img", { name: "Completed coordinate plane graph" });
               assert.equal(await graph.locator(".point-marker").count(), 7);
               assert.equal(await graph.locator(".function-curve").count(), 0);
+            }
+            if (lesson === "4-2" && number <= 4) {
+              const graph = content.getByRole("img", { name: "Completed coordinate plane graph" });
+              await graph.locator(".function-curve").first().waitFor();
+              assert.equal(await graph.locator(".function-curve").count(), number === 1 ? 1 : 3);
+              if (number === 1) {
+                const paths = graph.locator(".polygon-line");
+                assert.equal(await paths.count(), 2);
+                for (const path of await paths.all())
+                  assert.match(await path.getAttribute("d"), /Z$/);
+              }
             }
             if (lesson === "3-5") {
               if (number === 2 || number === 3) await content.getByRole("table").first().waitFor();

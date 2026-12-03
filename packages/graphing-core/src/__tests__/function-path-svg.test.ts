@@ -16,4 +16,41 @@ describe("generateFunctionPath SVG coordinates", () => {
     expect(path).toMatch(/^M \d+(?:\.\d+)?,\d+(?:\.\d+)?(?: L \d+(?:\.\d+)?,\d+(?:\.\d+)?)+$/);
     expect(path.split(" ")).toContain("270,420");
   });
+
+  it("restricts sampling to closed x-bounds without changing the viewport scale", () => {
+    const path = generateFunctionPath("x^2", [-5, 5], [0, 25], 100, 100, undefined, [-2, 2]);
+    const points = [...path.matchAll(/[ML] ([\d.-]+),([\d.-]+)/g)].map(([, x, y]) => ({
+      x: Number(x),
+      y: Number(y),
+    }));
+
+    expect(points.length).toBeGreaterThan(1);
+    expect(Math.min(...points.map(({ x }) => x))).toBeCloseTo(30);
+    expect(Math.max(...points.map(({ x }) => x))).toBeCloseTo(70);
+    expect(points.every(({ x }) => x >= 30 && x <= 70)).toBe(true);
+    expect(points.some(({ x, y }) => x === 50 && y === 100)).toBe(true);
+  });
+
+  it("applies sampling bounds to the independent coordinate for horizontal graphs", () => {
+    const path = generateFunctionPath("x", [0, 10], [0, 10], 100, 100, "horizontal", [2, 4]);
+    const points = [...path.matchAll(/[ML] ([\d.-]+),([\d.-]+)/g)].map(([, x, y]) => ({
+      x: Number(x),
+      y: Number(y),
+    }));
+
+    expect(Math.max(...points.map(({ y }) => y))).toBeCloseTo(80);
+    expect(Math.min(...points.map(({ y }) => y))).toBeCloseTo(60);
+    expect(points.every(({ y }) => y >= 60 && y <= 80)).toBe(true);
+  });
+
+  it("handles empty intersections and singleton bounds", () => {
+    expect(generateFunctionPath("x", [-5, 5], [-5, 5], 100, 100, undefined, [6, 8])).toBe("");
+    expect(generateFunctionPath("x^2", [-5, 5], [0, 25], 100, 100, undefined, [2, 2])).toBe(
+      "M 70,84",
+    );
+  });
+
+  it("keeps legacy sampling when bounds are omitted", () => {
+    expect(generateFunctionPath("x", [0, 1], [0, 1], 2, 2)).toBe("M 0,2 L 1,1 L 2,0");
+  });
 });

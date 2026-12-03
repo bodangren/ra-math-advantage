@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useEffect, useState, useCallback } from "react";
+import React, { useRef, useEffect, useState, useCallback, useId } from "react";
 import {
   Point,
   GraphingCanvasProps,
@@ -12,6 +12,13 @@ import {
 } from "@math-platform/graphing-core/canvas-utils";
 
 export type { Point, FunctionPlot } from "@math-platform/graphing-core/canvas-utils";
+
+type CanvasPolyline = {
+  points: Point[];
+  closed?: boolean;
+  label: string;
+  color: string;
+};
 
 function axisSpacing(min: number, max: number, subdivisions: number, unitGrid: boolean) {
   const span = max - min;
@@ -40,8 +47,10 @@ export function GraphingCanvas({
   width = 600,
   height = 600,
   onAnnounce,
-}: GraphingCanvasProps) {
+  polylines = [],
+}: GraphingCanvasProps & { polylines?: CanvasPolyline[] }) {
   const svgRef = useRef<SVGSVGElement>(null);
+  const clipId = useId().replaceAll(":", "");
   const [canvasSize, setCanvasSize] = useState({ width, height });
   const [isFocused, setIsFocused] = useState(false);
   const [cursorPos, setCursorPos] = useState<{ x: number; y: number }>(() => ({
@@ -386,7 +395,15 @@ export function GraphingCanvas({
     const { width: w, height: h } = canvasSize;
 
     return functions.map((func, index) => {
-      const pathData = generateFunctionPath(func.expression, domain, range, w, h, func.orientation);
+      const pathData = generateFunctionPath(
+        func.expression,
+        domain,
+        range,
+        w,
+        h,
+        func.orientation,
+        func.samplingBounds,
+      );
       const color = func.color ?? "#3b82f6";
       const shadePath =
         func.shade &&
@@ -411,6 +428,40 @@ export function GraphingCanvas({
             strokeWidth={2}
             strokeDasharray={func.dashed ? "8 6" : undefined}
             className="function-curve"
+          />
+        </g>
+      );
+    });
+  };
+
+  const renderPolylines = () => {
+    const { width: w, height: h } = canvasSize;
+    return polylines.map((polyline, index) => {
+      if (polyline.points.length < 2) return null;
+      const coordinates = polyline.points.map(({ x, y }) =>
+        transformDataToCanvas(x, y, domain, range, w, h),
+      );
+      const first = coordinates[0];
+      if (!first) return null;
+      const rest = coordinates.slice(1);
+      const path = [
+        `M ${first.canvasX} ${first.canvasY}`,
+        ...rest.map(({ canvasX, canvasY }) => `L ${canvasX} ${canvasY}`),
+        ...(polyline.closed && polyline.points.length >= 3 ? ["Z"] : []),
+      ].join(" ");
+      const closed = polyline.closed && polyline.points.length >= 3;
+      const description = `${polyline.label}, ${polyline.points.length} vertices${closed ? ", closed" : ""}`;
+      return (
+        <g key={`polyline-${index}`} role="group" aria-label={description}>
+          <title>{description}</title>
+          <path
+            d={path}
+            fill="none"
+            stroke={polyline.color}
+            strokeWidth={2}
+            className="polygon-line"
+            clipPath={`url(#${clipId}-plot)`}
+            aria-label={description}
           />
         </g>
       );
@@ -522,10 +573,16 @@ export function GraphingCanvas({
         aria-label={readonly ? "Completed coordinate plane graph" : "Coordinate plane for graphing"}
         aria-describedby="graphing-instructions"
       >
+        <defs>
+          <clipPath id={`${clipId}-plot`}>
+            <rect x={0} y={0} width={canvasSize.width} height={canvasSize.height} />
+          </clipPath>
+        </defs>
         {renderGrid()}
         {renderAxes()}
         {renderTickLabels()}
         {renderFunctions()}
+        {renderPolylines()}
         {renderPoints()}
         {renderCursor()}
       </svg>

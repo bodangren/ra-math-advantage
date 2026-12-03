@@ -76,45 +76,69 @@
     "examples": [
       {
         "number": 1,
-        "printedPages": "167",
-        "objective": "Find the Inverse of a Relation",
+        "printedPages": "167–168",
+        "objective": "Reflect an ordered relation across the line y = x.",
         "graphExampleId": "math.us-hs.example.im3.4.2.003",
-        "moduleObjective": "IM3-M04-O03"
+        "moduleObjective": "IM3-M04-O03",
+        "worksheetExercises": "1 (Guided), 3 (Independent)",
+        "commonCore": "Common Core F-BF.B.4c, read inverses from tables or graphs; F-IF.A.1, function notation and graph interpretation",
+        "skillId": "math.us-hs.skill.find-inverses-of-relations",
+        "graphNote": "The graph binding is staged. Live mastery credit is unverified."
       },
       {
         "number": 2,
         "printedPages": "168",
-        "objective": "Find the Inverse of a Linear Function",
+        "objective": "Find and graph the inverse of a linear function.",
         "graphExampleId": "math.us-hs.example.im3.4.2.004",
-        "moduleObjective": "IM3-M04-O03"
+        "moduleObjective": "IM3-M04-O03",
+        "worksheetExercises": "12 (Independent)",
+        "commonCore": "Common Core F-BF.B.4a, find an inverse formula",
+        "skillId": "math.us-hs.skill.find-inverses-of-relations",
+        "graphNote": "The graph binding is staged. Live mastery credit is unverified."
       },
       {
         "number": 3,
         "printedPages": "169",
-        "objective": "Find the Inverse of a Quadratic Function (Restricted Domain)",
+        "objective": "Find an inverse with a restricted domain and graph both branches used.",
         "graphExampleId": "math.us-hs.example.im3.4.2.005",
-        "moduleObjective": "IM3-M04-O03"
+        "moduleObjective": "IM3-M04-O03",
+        "worksheetExercises": "13 (Guided), 14 (Independent)",
+        "commonCore": "Common Core F-BF.B.4a and F-BF.B.4d, find an inverse with an appropriate restriction",
+        "skillId": "math.us-hs.skill.find-inverses-of-relations",
+        "graphNote": "The graph binding is staged. Live mastery credit is unverified."
       },
       {
         "number": 4,
         "printedPages": "169",
-        "objective": "Real-World Inverse Functions",
+        "objective": "Invert and interpret a temperature conversion.",
         "graphExampleId": "math.us-hs.example.im3.4.2.006",
-        "moduleObjective": "IM3-M04-O03"
+        "moduleObjective": "IM3-M04-O03",
+        "worksheetExercises": "15 (Guided), 16 (Independent)",
+        "commonCore": "Common Core F-BF.B.4a, find the inverse formula; F-IF.A.2, interpret the function in context",
+        "skillId": "math.us-hs.skill.find-inverses-of-relations",
+        "graphNote": "The graph binding is staged. Live mastery credit is unverified. The printed Part A is included. The online Part B is unavailable. Its graph task is a labeled local substitute."
       },
       {
         "number": 5,
         "printedPages": "170",
-        "objective": "Verify Inverse Functions",
+        "objective": "Use both compositions to verify or disprove an inverse pair.",
         "graphExampleId": "math.us-hs.example.im3.4.2.007",
-        "moduleObjective": "IM3-M04-O03"
+        "moduleObjective": "IM3-M04-O03",
+        "worksheetExercises": "18 (Guided), 21 (Independent)",
+        "commonCore": "Common Core F-BF.B.4b and F-BF.A.1c, use composition to verify inverses",
+        "skillId": "math.us-hs.skill.verify-that-two-relations-are-inverses-by-using-compositions",
+        "graphNote": "The graph binding is staged. Live mastery credit is unverified. Composition remains a prerequisite for the verification method."
       },
       {
         "number": 6,
         "printedPages": "170",
-        "objective": "Inverses of Geometric Formulas",
+        "objective": "Verify the inverse of a geometric formula on its physical domain.",
         "graphExampleId": "math.us-hs.example.im3.4.2.008",
-        "moduleObjective": "IM3-M04-O03"
+        "moduleObjective": "IM3-M04-O03",
+        "worksheetExercises": "23 (Guided), 24 (Independent)",
+        "commonCore": "Common Core F-BF.B.4b and F-BF.A.1c, use composition to verify inverses",
+        "skillId": "math.us-hs.skill.verify-that-two-relations-are-inverses-by-using-compositions",
+        "graphNote": "The graph binding is staged. Live mastery credit is unverified. Composition remains a prerequisite for the verification method."
       }
     ]
   },

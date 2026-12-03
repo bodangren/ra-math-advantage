@@ -35,6 +35,10 @@ import {
   fitPolynomialRegression,
   type PolynomialRegression,
 } from "@/lib/activities/polynomial-regression";
+import {
+  parseClosedDomainRay,
+  parseRestrictedInverseExpression,
+} from "@/lib/activities/restricted-inverse-graph";
 
 type Props = Lesson11PublicProps & {
   activityId: string;
@@ -199,9 +203,45 @@ export function Lesson11PracticeActivity({
     : draftOutputs;
   const independentTable = mode === "practice" && Boolean(quadraticTable);
   const freePlot = graph?.freePlot === true;
-  const plotCount = freePlot ? 12 : (pointCount ?? (quadraticTable ? 5 : 3));
+  const polygonSizes = graph?.polygonSizes;
+  const polygonMode = Boolean(polygonSizes);
+  const polygonPointCount = polygonSizes?.reduce((sum, size) => sum + size, 0);
+  const plotCount = polygonPointCount ?? (freePlot ? 12 : (pointCount ?? (quadraticTable ? 5 : 3)));
+  const polygonVertices = teaching ? (graph?.points ?? []).map(({ x, y }) => ({ x, y })) : points;
+  const polygonPolylines = polygonSizes
+    ? polygonSizes.map((size, index) => {
+        const start = polygonSizes.slice(0, index).reduce((sum, value) => sum + value, 0);
+        const groupPoints = polygonVertices.slice(start, start + size);
+        return {
+          points: groupPoints,
+          closed: groupPoints.length === size,
+          label: index === 0 ? "Original polygon" : "Inverse polygon",
+          color: index === 0 ? "#12665a" : "#a44216",
+        };
+      })
+    : [];
+  const activePolygonGroup = polygonSizes
+    ? points.length < polygonSizes[0]
+      ? 0
+      : points.length < plotCount
+        ? 1
+        : -1
+    : -1;
+  const activePolygonSize =
+    activePolygonGroup === 0
+      ? polygonSizes?.[0]
+      : activePolygonGroup === 1
+        ? polygonSizes?.[1]
+        : undefined;
+  const activePolygonVertex =
+    activePolygonGroup === 0
+      ? points.length + 1
+      : activePolygonGroup === 1 && polygonSizes
+        ? points.length - polygonSizes[0] + 1
+        : undefined;
   const interval = graph?.interval;
   const findIntersections = graph?.findIntersections === true;
+  const restrictedFunctions = graph?.restrictedFunctions ?? [];
   const numberLineOnly = interval && !graph?.functions?.length;
   const plotInequality = graph?.plotInequality === true;
   const boundary = answers["boundary-style"];
@@ -215,7 +255,14 @@ export function Lesson11PracticeActivity({
           .filter((_, index) => index === 0 || index === points.length - 1)
       : points;
   const fitted =
-    freePlot || regression || findIntersections ? [] : throughPoints(plotInputs, graph?.fitDegree);
+    polygonMode ||
+    freePlot ||
+    regression ||
+    findIntersections ||
+    restrictedFunctions.length ||
+    (graph?.functionFields?.length && !graph.fitDegree)
+      ? []
+      : throughPoints(plotInputs, graph?.fitDegree);
   const fits: Partial<Record<PolynomialDegree, PolynomialRegression>> =
     regression && saved
       ? Object.fromEntries(
@@ -259,6 +306,29 @@ export function Lesson11PracticeActivity({
       }));
     },
   );
+  const restrictedCurves: FunctionPlot[] = restrictedFunctions.flatMap(
+    ({ fieldId, domainFieldId, kind }, index) => {
+      const bounds = parseClosedDomainRay(answers[domainFieldId]);
+      if (!graph || !bounds) return [];
+      const lower = Math.max(bounds[0], graph.domain[0]);
+      const upper = Math.min(bounds[1], graph.domain[1]);
+      if (lower > upper) return [];
+      const coefficients =
+        kind === "polynomial" ? expandedPolynomialCoefficients(answers[fieldId]) : undefined;
+      const expression =
+        kind === "squareRoot"
+          ? parseRestrictedInverseExpression(answers[fieldId])?.expression
+          : coefficients && polynomialPlotExpression(coefficients);
+      if (!expression) return [];
+      return [
+        {
+          expression,
+          samplingBounds: [lower, upper],
+          color: curveColors[index % curveColors.length],
+        },
+      ];
+    },
+  );
   const testPoint =
     plotInequality && Number.isFinite(testX) && Number.isFinite(testY)
       ? { x: testX, y: testY, label: `Test point (${testX}, ${testY})`, type: "test" as const }
@@ -282,7 +352,12 @@ export function Lesson11PracticeActivity({
       (inputs.length === 5 &&
         inputs.every((x) => outputs[x]?.trim()) &&
         (!independentTable || inputs.every((_, index) => studentInputs[index]?.trim())))) &&
-    (!plot || (freePlot ? !findIntersections || points.length > 0 : points.length === plotCount)) &&
+    (!plot ||
+      (polygonMode
+        ? points.length === plotCount
+        : freePlot
+          ? !findIntersections || points.length > 0
+          : points.length === plotCount)) &&
     (!regression || (polynomialDegrees.every((degree) => fits[degree]) && showEstimate)) &&
     (!zeroTool || typeof zeroResult === "number") &&
     (!verification || showVerification);
@@ -303,11 +378,14 @@ export function Lesson11PracticeActivity({
 
   function addPlotPoint(location: Point) {
     const point = { x: location.x, y: interval ? 0 : location.y };
-    setPoints((current) =>
-      current.length >= plotCount || current.some(({ x, y }) => x === point.x && y === point.y)
+    setPoints((current) => {
+      const groupStart = polygonSizes && current.length >= polygonSizes[0] ? polygonSizes[0] : 0;
+      const duplicateGroup = polygonSizes ? current.slice(groupStart) : current;
+      return current.length >= plotCount ||
+        duplicateGroup.some(({ x, y }) => x === point.x && y === point.y)
         ? current
-        : [...current, point],
-    );
+        : [...current, point];
+    });
   }
 
   function markGraphIntersection() {
@@ -402,6 +480,18 @@ export function Lesson11PracticeActivity({
         </p>
       )}
       {plot && mark("plot")}
+      {polygonSizes && (
+        <ul aria-label="Polygon key" className="flex flex-wrap gap-4 text-sm">
+          <li>
+            <span aria-hidden="true" className="mr-2 inline-block h-1 w-4 bg-[#12665a]" />
+            Original polygon
+          </li>
+          <li>
+            <span aria-hidden="true" className="mr-2 inline-block h-1 w-4 bg-[#a44216]" />
+            Inverse polygon
+          </li>
+        </ul>
+      )}
       {!numberLineOnly && (
         <GraphingCanvas
           domain={graph.domain}
@@ -412,6 +502,7 @@ export function Lesson11PracticeActivity({
               color: curve.color ?? curveColors[index % curveColors.length],
             })),
             ...typedFunctions,
+            ...restrictedCurves,
             ...tableFunctions,
             ...(selectedFit ? [{ expression: selectedFit.expression, color: "#12665a" }] : []),
             ...(Number.isFinite(target) ? [{ expression: String(target), color: "#1d4ed8" }] : []),
@@ -440,10 +531,14 @@ export function Lesson11PracticeActivity({
               label: label ? pointLabel({ x, y }) : undefined,
               type,
             })),
-            ...points.map((point) => ({ ...point, label: pointLabel(point) })),
+            ...points.map((point, index) => ({
+              ...point,
+              label: polygonMode ? `polygon-vertex-${index}` : pointLabel(point),
+            })),
             ...(testPoint ? [testPoint] : []),
             ...(typeof zeroResult === "number" ? [{ x: zeroResult, y: 0 }] : []),
           ]}
+          polylines={polygonPolylines}
           readonly={!interactive}
           snapToGrid={interactive}
           unitGrid={Boolean(
@@ -451,21 +546,47 @@ export function Lesson11PracticeActivity({
             plotInequality ||
             graph.fitDegree ||
             graph.freePlot ||
+            polygonMode ||
             graph.coordinateEntry ||
             (interactive && graph.axisLabels) ||
             graph.horizontalTargetField ||
             graph.functionFields ||
+            restrictedFunctions.length ||
             graph.functionTables ||
             (graph.functions?.length ?? 0) > 1 ||
             graph.functions?.some(({ shade }) => shade),
           )}
           axisLabels={graph.axisLabels}
-          exactPointLabels={graph.coordinateEntry || findIntersections}
+          exactPointLabels={graph.coordinateEntry || findIntersections || polygonMode}
           onPointAdd={addPlotPoint}
           onPointRemove={(label) =>
-            setPoints((current) => current.filter((point) => pointLabel(point) !== label))
+            setPoints((current) =>
+              polygonMode && label.startsWith("polygon-vertex-")
+                ? current.slice(0, Number(label.slice("polygon-vertex-".length)))
+                : current.filter((point) => pointLabel(point) !== label),
+            )
           }
         />
+      )}
+      {polygonMode && plot && !teaching && polygonSizes && (
+        <section aria-label="Polygon placement progress" className="space-y-1 text-sm">
+          <p role="status">
+            {activePolygonGroup < 0
+              ? "Both polygons are complete."
+              : `${activePolygonGroup === 0 ? "Original polygon" : "Inverse polygon"}: place vertex ${activePolygonVertex} of ${activePolygonSize}.`}
+          </p>
+          <ul className="list-inside list-disc">
+            <li>
+              Original polygon: {Math.min(points.length, polygonSizes[0])} of {polygonSizes[0]}{" "}
+              vertices.
+            </li>
+            <li>
+              Inverse polygon: {Math.max(0, points.length - polygonSizes[0])} of {polygonSizes[1]}{" "}
+              vertices.
+            </li>
+          </ul>
+          {interactive && <p>Remove a vertex to remove it and all later vertices.</p>}
+        </section>
       )}
       {plot && (
         <div className="flex flex-wrap items-center gap-4 text-sm">
@@ -677,34 +798,41 @@ export function Lesson11PracticeActivity({
   const firstResultField = visibleFields.findIndex(
     ({ id: fieldId }) => !constructionIds.has(fieldId),
   );
-  const primaryInputs = quadraticTable
-    ? fieldInputs.slice(0, 2)
-    : zeroTool
-      ? fieldInputs.filter((_, index) =>
-          ["height", "left-bound", "right-bound"].includes(visibleFields[index].id),
-        )
-      : table && firstTableField >= 0
-        ? fieldInputs.slice(0, firstTableField)
-        : constructionIds.size && firstResultField >= 0
-          ? fieldInputs.slice(0, firstResultField)
-          : graph?.coordinateEntry
-            ? []
-            : fieldInputs;
-  const finalInputs = zeroTool
-    ? fieldInputs.filter(
-        (_, index) => !["height", "left-bound", "right-bound"].includes(visibleFields[index].id),
-      )
-    : table && firstTableField >= 0
-      ? fieldInputs.filter(
-          (_, index) => index >= firstTableField && !tableIds.has(visibleFields[index].id),
-        )
+  const primaryInputs =
+    restrictedFunctions.length || polygonMode
+      ? fieldInputs
       : quadraticTable
-        ? fieldInputs.slice(2)
-        : constructionIds.size && firstResultField >= 0
-          ? fieldInputs.slice(firstResultField)
-          : graph?.coordinateEntry
-            ? fieldInputs
-            : [];
+        ? fieldInputs.slice(0, 2)
+        : zeroTool
+          ? fieldInputs.filter((_, index) =>
+              ["height", "left-bound", "right-bound"].includes(visibleFields[index].id),
+            )
+          : table && firstTableField >= 0
+            ? fieldInputs.slice(0, firstTableField)
+            : constructionIds.size && firstResultField >= 0
+              ? fieldInputs.slice(0, firstResultField)
+              : graph?.coordinateEntry
+                ? []
+                : fieldInputs;
+  const finalInputs =
+    restrictedFunctions.length || polygonMode
+      ? []
+      : zeroTool
+        ? fieldInputs.filter(
+            (_, index) =>
+              !["height", "left-bound", "right-bound"].includes(visibleFields[index].id),
+          )
+        : table && firstTableField >= 0
+          ? fieldInputs.filter(
+              (_, index) => index >= firstTableField && !tableIds.has(visibleFields[index].id),
+            )
+          : quadraticTable
+            ? fieldInputs.slice(2)
+            : constructionIds.size && firstResultField >= 0
+              ? fieldInputs.slice(firstResultField)
+              : graph?.coordinateEntry
+                ? fieldInputs
+                : [];
 
   return (
     <form

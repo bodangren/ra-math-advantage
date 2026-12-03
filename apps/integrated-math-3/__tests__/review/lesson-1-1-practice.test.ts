@@ -9,6 +9,7 @@ import {
   publicLesson11Practice,
   type Lesson11Practice,
 } from "../../lib/activities/lesson-1-1-practice";
+import { lesson11PracticePropsSchema } from "../../lib/activities/schemas/lesson-1-1-practice.schema";
 
 const practice: Lesson11Practice = {
   prompt: "Graph the quadratic.",
@@ -59,6 +60,55 @@ describe("Lesson 1-1 practice", () => {
       expect(badTable.find((part) => part.partId === "table")?.isCorrect).toBe(false);
     }
     expect(lesson11TableInputs("2", ["2", "2"])).toEqual([]);
+  });
+
+  it("keeps polygon sizes public and grades authored vertices in exact order", () => {
+    const polygonPractice: Lesson11Practice = {
+      prompt: "Plot the original polygon and its inverse.",
+      fields: [],
+      graph: {
+        domain: [-1, 2],
+        range: [-1, 2],
+        polygonSizes: [3, 3],
+        points: [{ x: 99, y: 99 }],
+        expectedPoints: [
+          { x: 0, y: 0 },
+          { x: 1, y: 0 },
+          { x: 1, y: 1 },
+          { x: 0, y: 0 },
+          { x: 1, y: 1 },
+          { x: 0, y: 1 },
+        ],
+      },
+    };
+    const publicProps = publicLesson11Practice(polygonPractice);
+    expect(publicProps.graph).toEqual({
+      domain: [-1, 2],
+      range: [-1, 2],
+      polygonSizes: [3, 3],
+    });
+    expect(JSON.stringify(publicProps)).not.toMatch(/expectedPoints|99/);
+    expect(lesson11PracticePropsSchema.safeParse(publicProps).success).toBe(true);
+    expect(
+      lesson11PracticePropsSchema.safeParse({
+        ...publicProps,
+        graph: { ...publicProps.graph, polygonSizes: [2, 4] },
+      }).success,
+    ).toBe(false);
+
+    const expected = polygonPractice.graph.expectedPoints ?? [];
+    expect(gradeLesson11Practice(polygonPractice, { plot: expected }).at(-1)?.isCorrect).toBe(true);
+    expect(
+      gradeLesson11Practice(polygonPractice, {
+        plot: [expected[1], expected[0], ...expected.slice(2)],
+      }).at(-1)?.isCorrect,
+    ).toBe(false);
+    expect(() =>
+      publicLesson11Practice({
+        ...polygonPractice,
+        graph: { ...polygonPractice.graph, polygonSizes: [3, 4] },
+      }),
+    ).toThrow(/Polygon sizes/);
   });
 });
 

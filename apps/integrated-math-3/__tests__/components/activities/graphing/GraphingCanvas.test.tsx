@@ -126,6 +126,58 @@ describe("GraphingCanvas", () => {
     });
   });
 
+  describe("polygon lines", () => {
+    it("closes a polygon with a path command and does not repeat the first vertex", () => {
+      render(
+        <GraphingCanvas
+          {...defaultProps}
+          polylines={[
+            {
+              label: "Original polygon",
+              color: "#12665a",
+              closed: true,
+              points: [
+                { x: 0, y: 0 },
+                { x: 4, y: 0 },
+                { x: 4, y: 4 },
+              ],
+            },
+          ]}
+        />,
+      );
+      const polygon = document.querySelector(".polygon-line");
+      expect(polygon?.getAttribute("d")).toMatch(/M .* L .* L .* Z$/);
+      expect(polygon?.getAttribute("d")?.match(/L /g)).toHaveLength(2);
+      expect(polygon).toHaveAttribute("clip-path");
+      expect(
+        screen.getByRole("group", { name: "Original polygon, 3 vertices, closed" }),
+      ).toBeInTheDocument();
+    });
+
+    it("keeps a partial polygon open until all vertices are placed", () => {
+      render(
+        <GraphingCanvas
+          {...defaultProps}
+          polylines={[
+            {
+              label: "Inverse polygon",
+              color: "#a44216",
+              closed: false,
+              points: [
+                { x: 0, y: 0 },
+                { x: 2, y: 3 },
+              ],
+            },
+          ]}
+        />,
+      );
+      expect(document.querySelector(".polygon-line")?.getAttribute("d")).not.toMatch(/Z$/);
+      expect(
+        screen.getByRole("group", { name: "Inverse polygon, 2 vertices" }),
+      ).toBeInTheDocument();
+    });
+  });
+
   describe("interactive point placement", () => {
     it("allows clicking to place a point when not readonly", () => {
       render(<GraphingCanvas {...defaultProps} readonly={false} />);

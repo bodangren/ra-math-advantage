@@ -1,4 +1,5 @@
 import { matchesExpandedPolynomial } from "./expanded-polynomial-answer";
+import { parseClosedDomainRay, parseRestrictedInverseExpression } from "./restricted-inverse-graph";
 
 export { parseExpandedUnivariatePolynomial as expandedPolynomialCoefficients } from "./expanded-polynomial-answer";
 
@@ -25,6 +26,7 @@ type Lesson11Graph = {
     orientation?: "horizontal";
     dashed?: boolean;
     shade?: "above" | "below";
+    samplingBounds?: [number, number];
   }[];
   points?: (Point & { label?: boolean; type?: "test" })[];
   instruction?: string;
@@ -34,10 +36,16 @@ type Lesson11Graph = {
   findIntersections?: boolean;
   horizontalTargetField?: string;
   functionFields?: string[];
+  restrictedFunctions?: {
+    fieldId: string;
+    domainFieldId: string;
+    kind: "polynomial" | "squareRoot";
+  }[];
   functionTables?: {
     orientation?: "horizontal";
     rows: { input: number; fieldId: string }[];
   }[];
+  polygonSizes?: [number, number];
   plotInequality?: boolean;
   interval?: {
     domain: [number, number];
@@ -91,12 +99,26 @@ export function publicLesson11Practice(practice: Lesson11Practice): Lesson11Publ
   const { prompt, fields, graph, quadraticTable, verification, table, zeroTool, regression } =
     practice;
   const pointCount = graph?.expectedPoints?.length;
+  if (graph?.polygonSizes) {
+    const [originalSize, inverseSize] = graph.polygonSizes;
+    if (
+      graph.polygonSizes.length !== 2 ||
+      !Number.isInteger(originalSize) ||
+      !Number.isInteger(inverseSize) ||
+      originalSize < 3 ||
+      inverseSize < 3 ||
+      !graph.expectedPoints ||
+      originalSize + inverseSize !== graph.expectedPoints.length
+    ) {
+      throw new Error("Polygon sizes must be valid and match the authored expected points.");
+    }
+  }
   const publicGraph = graph && {
     domain: graph.domain,
     range: graph.range,
     ...(graph.axisLabels ? { axisLabels: graph.axisLabels } : {}),
     ...(graph.functions ? { functions: graph.functions } : {}),
-    ...(graph.points ? { points: graph.points } : {}),
+    ...(graph.points && !graph.polygonSizes ? { points: graph.points } : {}),
     ...(graph.instruction ? { instruction: graph.instruction } : {}),
     ...(graph.fitDegree ? { fitDegree: graph.fitDegree } : {}),
     ...(graph.freePlot ? { freePlot: true } : {}),
@@ -104,7 +126,9 @@ export function publicLesson11Practice(practice: Lesson11Practice): Lesson11Publ
     ...(graph.findIntersections ? { findIntersections: true } : {}),
     ...(graph.horizontalTargetField ? { horizontalTargetField: graph.horizontalTargetField } : {}),
     ...(graph.functionFields ? { functionFields: graph.functionFields } : {}),
+    ...(graph.restrictedFunctions ? { restrictedFunctions: graph.restrictedFunctions } : {}),
     ...(graph.functionTables ? { functionTables: graph.functionTables } : {}),
+    ...(graph.polygonSizes ? { polygonSizes: graph.polygonSizes } : {}),
     ...(graph.plotInequality ? { plotInequality: true } : {}),
     ...(graph.interval ? { interval: { domain: graph.interval.domain } } : {}),
   };
@@ -114,7 +138,9 @@ export function publicLesson11Practice(practice: Lesson11Practice): Lesson11Publ
     ...(publicGraph ? { graph: publicGraph } : {}),
     ...(quadraticTable ? { quadraticTable } : {}),
     ...(verification ? { verification } : {}),
-    ...(quadraticTable || graph?.expectedPoints || graph?.findIntersections ? { plot: true } : {}),
+    ...(quadraticTable || graph?.expectedPoints || graph?.findIntersections || graph?.polygonSizes
+      ? { plot: true }
+      : {}),
     ...(pointCount && pointCount !== 3 && !graph?.freePlot ? { pointCount } : {}),
     ...(table ? { table } : {}),
     ...(zeroTool ? { zeroTool } : {}),
@@ -322,6 +348,26 @@ function samePoints(raw: unknown, expected: Point[]): boolean {
   );
 }
 
+function samePointsInOrder(raw: unknown, expected: Point[]): boolean {
+  return (
+    Array.isArray(raw) &&
+    raw.length === expected.length &&
+    expected.every((point, index) => {
+      const value: unknown = raw[index];
+      return (
+        typeof value === "object" &&
+        value !== null &&
+        "x" in value &&
+        "y" in value &&
+        typeof value.x === "number" &&
+        typeof value.y === "number" &&
+        Math.abs(value.x - point.x) <= 1e-8 &&
+        Math.abs(value.y - point.y) <= 1e-8
+      );
+    })
+  );
+}
+
 function testPointChecks(
   practice: Lesson11Practice,
   answers: Record<string, unknown>,
@@ -366,10 +412,46 @@ export function gradeLesson11Practice(
     maxScore: 1,
   });
   const pointChecks = testPointChecks(practice, answers);
-  const functionFields = practice.graph?.functionFields ?? [];
-  const parts = practice.fields.map(({ id, answer }) =>
-    grade(id, pointChecks[id] ?? matches(answers[id], answer, functionFields.includes(id))),
+  const restrictedFunctions = practice.graph?.restrictedFunctions ?? [];
+  const functionFields = new Set([
+    ...(practice.graph?.functionFields ?? []),
+    ...restrictedFunctions
+      .filter(({ kind }) => kind === "polynomial")
+      .map(({ fieldId }) => fieldId),
+  ]);
+  const domainFields = new Set(restrictedFunctions.map(({ domainFieldId }) => domainFieldId));
+  const radicalFields = new Set(
+    restrictedFunctions.filter(({ kind }) => kind === "squareRoot").map(({ fieldId }) => fieldId),
   );
+  const parts = practice.fields.map(({ id, answer }) => {
+    const raw = answers[id];
+    if (domainFields.has(id) && (typeof answer === "string" || Array.isArray(answer))) {
+      const actual = parseClosedDomainRay(raw);
+      return grade(
+        id,
+        Boolean(
+          actual &&
+          [answer].flat().some((value) => {
+            const expected = parseClosedDomainRay(value);
+            return expected !== undefined && expected[0] === actual[0] && expected[1] === actual[1];
+          }),
+        ),
+      );
+    }
+    if (radicalFields.has(id) && (typeof answer === "string" || Array.isArray(answer))) {
+      const actual = parseRestrictedInverseExpression(raw)?.expression;
+      return grade(
+        id,
+        Boolean(
+          actual &&
+          [answer]
+            .flat()
+            .some((value) => parseRestrictedInverseExpression(value)?.expression === actual),
+        ),
+      );
+    }
+    return grade(id, pointChecks[id] ?? matches(raw, answer, functionFields.has(id)));
+  });
   const quadratic = practice.quadraticTable;
   let expectedPoints = practice.graph?.expectedPoints;
   if (quadratic) {
@@ -407,7 +489,21 @@ export function gradeLesson11Practice(
       ),
     );
   } else if (expectedPoints) {
-    parts.push(grade("plot", samePoints(answers.plot, expectedPoints)));
+    const polygonSizes = practice.graph?.polygonSizes;
+    const polygonValid =
+      !polygonSizes ||
+      (polygonSizes.length === 2 &&
+        polygonSizes.every((size) => Number.isInteger(size) && size >= 3) &&
+        polygonSizes[0] + polygonSizes[1] === expectedPoints.length);
+    parts.push(
+      grade(
+        "plot",
+        polygonValid &&
+          (polygonSizes
+            ? samePointsInOrder(answers.plot, expectedPoints)
+            : samePoints(answers.plot, expectedPoints)),
+      ),
+    );
   }
   return parts;
 }

@@ -240,6 +240,7 @@ const lesson11PracticePropsValidator = v.object({
         v.array(
           v.object({
             expression: v.string(),
+            samplingBounds: v.optional(v.array(v.number())),
             color: v.optional(v.string()),
             orientation: v.optional(v.literal("horizontal")),
             dashed: v.optional(v.boolean()),
@@ -264,6 +265,15 @@ const lesson11PracticePropsValidator = v.object({
       findIntersections: v.optional(v.boolean()),
       horizontalTargetField: v.optional(v.string()),
       functionFields: v.optional(v.array(v.string())),
+      restrictedFunctions: v.optional(
+        v.array(
+          v.object({
+            fieldId: v.string(),
+            domainFieldId: v.string(),
+            kind: v.union(v.literal("polynomial"), v.literal("squareRoot")),
+          }),
+        ),
+      ),
       functionTables: v.optional(
         v.array(
           v.object({
@@ -272,6 +282,7 @@ const lesson11PracticePropsValidator = v.object({
           }),
         ),
       ),
+      polygonSizes: v.optional(v.array(v.number())),
       plotInequality: v.optional(v.boolean()),
       interval: v.optional(
         v.object({

@@ -1,0 +1,212 @@
+{
+  "lesson-4-2-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Swaps each vertex and shows the original and inverse polygons as closed paths.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Requires the inverse coordinates and both triangles in the source vertex order. Correct and incorrect grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Requires both trapezoids in order. The grader rejects two swapped vertices even if all points are present. Correct and incorrect grades restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-4-2-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows the swapped equation, solves for y, and graphs both lines with the reflection line.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses the printed Check. Requires the line and its inverse plus two pairs of reflected points. Correct and incorrect grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 12. Requires the two equations and their plotted pairs. Correct and incorrect grades restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-4-2-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows the two branches of the inverse relation, restricts the original, and graphs a selected inverse.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Requires both domains and the increasing branch. Learner-entered rules and domains control both curves. Correct and incorrect grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Requires the decreasing branch and the matching negative square root, with both endpoint restrictions visible. Correct and incorrect grades restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-4-2-example-4": {
+    "worked": {
+      "marks": [
+        "U",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Preserves printed Part A. The graph uses a labeled local task because the online Part B is unavailable.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 15. Requires both conversion rules, reflected points, and the weight in pounds. Correct and incorrect grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 16. Requires the inverse, each decoded entry, a check with the original function, and the message. Correct and incorrect grades restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-4-2-example-5": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Checks a proposed inverse by composing in both orders. Explains why a failed composition disproves it.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Requires both compositions, both function domains, and the verification decision. Correct and incorrect grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Requires two failed identities and the correct domains. Correct and incorrect grades restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-4-2-example-6": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Verifies both geometric compositions and explains the absolute value on the nonnegative domain.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Requires the cone compositions, physical domains, and inverse decision. Correct and incorrect grades restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Requires the trapezoid compositions, the invalid height at zero area, and the corrected inverse. Correct and incorrect grades restored after reload.",
+      "critical": []
+    }
+  }
+}
