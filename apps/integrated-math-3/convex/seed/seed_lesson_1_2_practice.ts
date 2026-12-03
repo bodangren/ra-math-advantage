@@ -8,6 +8,7 @@ import { lesson18Examples } from "../../curriculum/lesson-1-8-revised";
 import { lesson21Examples } from "../../curriculum/lesson-2-1-revised";
 import { lesson22Examples } from "../../curriculum/lesson-2-2-revised";
 import { lesson23Examples } from "../../curriculum/lesson-2-3-revised";
+import { lesson24Examples } from "../../curriculum/lesson-2-4-revised";
 import type { Lesson11Example } from "../../lib/activities/lesson-1-1-practice";
 import {
   LESSON11_COMPONENT,
@@ -231,6 +232,20 @@ export async function seedLesson23PracticeV2(
     title: "Operations with Polynomials",
     description: "Students classify, add, subtract, multiply, and use polynomials in models.",
     examples: lesson23Examples,
+  });
+}
+
+export async function seedLesson24PracticeV2(
+  ctx: MutationCtx,
+  lessonId: Id<"lessons">,
+  now = Date.now(),
+): Promise<Id<"lesson_versions">> {
+  return seedLessonPracticeV2(ctx, lessonId, now, {
+    moduleNumber: 2,
+    lessonNumber: 4,
+    title: "Dividing Polynomials",
+    description: "Students divide polynomials by monomials and use long and synthetic division.",
+    examples: lesson24Examples,
   });
 }
 

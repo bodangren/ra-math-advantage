@@ -173,12 +173,16 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
     await seed._handler({ db }, {});
     expect(rows).toEqual(firstWrite);
   }
-  if (file === "seed_lesson_2_3.ts") {
+  if (file === "seed_lesson_2_3.ts" || file === "seed_lesson_2_4.ts") {
+    const isDivision = file === "seed_lesson_2_4.ts";
     const version = rows.find((row) => row.table === "lesson_versions" && row.data.version === 2);
     expect(version?.data.status).toBe("published");
     const revised = phases.filter((phase) => phase.data.lessonVersionId === version?.id);
-    expect(revised).toHaveLength(27);
-    expect(revised.filter((phase) => phase.data.metadata?.lesson23Example)).toHaveLength(21);
+    expect(revised).toHaveLength(isDivision ? 21 : 27);
+    const exampleKey = isDivision ? "lesson24Example" : "lesson23Example";
+    expect(revised.filter((phase) => phase.data.metadata?.[exampleKey])).toHaveLength(
+      isDivision ? 15 : 21,
+    );
     const firstWrite = structuredClone(rows);
     await seed._handler({ db }, {});
     expect(rows).toEqual(firstWrite);

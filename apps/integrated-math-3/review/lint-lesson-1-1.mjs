@@ -17,8 +17,9 @@ const exampleCounts = {
   "2-1": 6,
   "2-2": 5,
   "2-3": 7,
+  "2-4": 5,
 };
-assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=2-3.");
+assert.ok(Object.hasOwn(exampleCounts, lesson), "Use --lesson=1-1 through --lesson=2-4.");
 const lessonNumber = Number(lesson.split("-")[1]);
 const lesson18Examples =
   lesson === "1-8" ? (await import("../curriculum/lesson-1-8-revised.ts")).lesson18Examples : [];
@@ -29,7 +30,9 @@ const polynomialExamples =
       ? (await import("../curriculum/lesson-2-2-revised.ts")).lesson22Examples
       : lesson === "2-3"
         ? (await import("../curriculum/lesson-2-3-revised.ts")).lesson23Examples
-        : [];
+        : lesson === "2-4"
+          ? (await import("../curriculum/lesson-2-4-revised.ts")).lesson24Examples
+          : [];
 const url = new URL(urlArgument ?? "http://127.0.0.1:4177/");
 const modes = ["worked", "guided", "independent"];
 const requirements = [
@@ -556,6 +559,21 @@ try {
               if (number === 6)
                 await content.getByText(/original Example 6 is unavailable/).waitFor();
               if (number === 7) await content.getByRole("table").first().waitFor();
+            }
+            if (lesson === "2-4" && number >= 2) {
+              assert.ok(
+                await content.locator(".mtable").count(),
+                "The division layout is missing.",
+              );
+            }
+            if (lesson === "2-4") {
+              const overflows = await content
+                .locator(".katex-display")
+                .evaluateAll(
+                  (blocks) =>
+                    blocks.filter((block) => block.scrollWidth > block.clientWidth + 2).length,
+                );
+              assert.equal(overflows, 0, "A displayed equation extends past the visible width.");
             }
           } else {
             const props = example.modes[mode][0].props;

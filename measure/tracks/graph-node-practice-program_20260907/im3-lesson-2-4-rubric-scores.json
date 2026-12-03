@@ -1,0 +1,177 @@
+{
+  "lesson-2-4-example-1": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Divides the three terms separately, shows each exponent subtraction, and preserves both excluded values.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Requires three term quotients, their sum, and both excluded values. Correct and incorrect responses saved and restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Requires term quotients with a fractional coefficient and the excluded value. Correct and incorrect responses saved and restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-2-4-example-2": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows both long-division rows, the quotient, remainder zero, and the check with the original divisor.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses the printed Check. Requires the two quotient terms and the subtraction rows. Correct and incorrect responses saved and restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses Word exercise 5. Requires the subtraction rows and remainder zero. Correct and incorrect responses saved and restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-2-4-example-3": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows when to bring down each term. The final expression includes the remainder over the original divisor.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Uses a negative leading coefficient. Requires all three quotient terms and the remainder of −25. Correct and incorrect responses saved and restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Requires the long-division rows and a nonzero remainder on the Word problem. Correct and incorrect responses saved and restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-2-4-example-4": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows the synthetic layout, multiply-and-add steps, and the original-divisor check.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Requires the synthetic value, coefficient row, products, sums, and a check with the original divisor. Correct and incorrect responses saved and restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Requires a zero placeholder for each missing power and the remainder −2. Correct and incorrect responses saved and restored after reload.",
+      "critical": []
+    }
+  },
+  "lesson-2-4-example-5": {
+    "worked": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "—"
+      ],
+      "note": "Shows the normalized remainder 1 and original remainder 2. The original-divisor check fits the mobile screen.",
+      "critical": []
+    },
+    "guided": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Requires the normalized remainder 23/2 and original remainder 23. Correct and incorrect responses saved and restored after reload.",
+      "critical": []
+    },
+    "independent": {
+      "marks": [
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "note": "Requires both fraction remainders. The exact quotient and fractional responses passed in the student view. Correct and incorrect responses saved and restored after reload.",
+      "critical": []
+    }
+  }
+}

@@ -109,6 +109,8 @@ def build(lessons, evidence, revision):
             }
             if standard := example.get("commonCore"):
                 case["phaseAudit"]["sources"].append(standard)
+            if graph_example := example.get("graphExampleId"):
+                case["phaseAudit"]["sources"].append(f"Staged graph example {graph_example}")
             if skill_id := example.get("skillId"):
                 case["skillId"] = skill_id
             if revised:

@@ -163,27 +163,46 @@
       {
         "number": 1,
         "printedPages": "102",
-        "objective": "Divide each term of a polynomial by a monomial."
+        "objective": "Divide each term by the monomial. Preserve the original domain. The staged graph has no exact skill for this procedure.",
+        "worksheetExercises": "4 (Independent)",
+        "commonCore": "Common Core A-APR.D.6 (related division concept); 8.EE.A.1 (exponent properties used as support)",
+        "graphExampleId": "math.us-hs.example.im3.2.4.013"
       },
       {
         "number": 2,
         "printedPages": "102",
-        "objective": "Use long division to find the quotient with no remainder."
+        "objective": "Use long division to find the quotient with no remainder.",
+        "worksheetExercises": "5 (Independent)",
+        "skillId": "math.us-hs.skill.divide-polynomials-by-using-long-division",
+        "commonCore": "Common Core A-APR.D.6, rewrite a rational expression using long division",
+        "graphExampleId": "math.us-hs.example.im3.2.4.014"
       },
       {
         "number": 3,
-        "printedPages": "102",
-        "objective": "Use long division to report the quotient and the remainder."
+        "printedPages": "102–103",
+        "objective": "Use long division to report the quotient and the remainder.",
+        "worksheetExercises": "7 (Independent)",
+        "skillId": "math.us-hs.skill.divide-polynomials-by-using-long-division",
+        "commonCore": "Common Core A-APR.D.6, rewrite a rational expression using long division",
+        "graphExampleId": "math.us-hs.example.im3.2.4.015"
       },
       {
         "number": 4,
         "printedPages": "103–104",
-        "objective": "Use synthetic division to find the quotient and remainder."
+        "objective": "Use synthetic division to find the quotient and remainder.",
+        "worksheetExercises": "11 (Guided), 13 (Independent)",
+        "skillId": "math.us-hs.skill.divide-polynomials-by-using-synthetic-division",
+        "commonCore": "Common Core A-APR.D.6, quotient-remainder form (synthetic division as a method)",
+        "graphExampleId": "math.us-hs.example.im3.2.4.016"
       },
       {
         "number": 5,
         "printedPages": "104",
-        "objective": "Adjust the quotient when the linear divisor has a leading coefficient other than 1."
+        "objective": "Use synthetic division with a nonmonic divisor. Recover the remainder for the original divisor.",
+        "worksheetExercises": "14 (Guided), 15 (Independent)",
+        "skillId": "math.us-hs.skill.divide-polynomials-by-using-synthetic-division",
+        "commonCore": "Common Core A-APR.D.6, quotient-remainder form (synthetic division as a method)",
+        "graphExampleId": "math.us-hs.example.im3.2.4.017"
       }
     ]
   },
