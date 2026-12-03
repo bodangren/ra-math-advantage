@@ -4,31 +4,48 @@ import {
   practiceSubmissionEnvelopeSchema,
   PRACTICE_CONTRACT_VERSION,
 } from "@math-platform/practice-core/contract";
+import { isLesson16QuizRequest } from "@/convex/lib/lesson_1_6_quiz";
 import { requireStudentRequestClaims } from "@/lib/auth/server";
 import { fetchInternalMutation, fetchInternalQuery, internal } from "@/lib/convex/server";
 
 export async function GET(request: Request) {
   const authResult = await requireStudentRequestClaims(request);
   if (authResult instanceof Response) return authResult;
-  const activityId = new URL(request.url).searchParams.get("activityId")?.trim();
+  const { searchParams } = new URL(request.url);
+  const activityId = searchParams.get("activityId")?.trim();
+  const receipt = searchParams.get("receipt");
   if (!activityId) {
     return NextResponse.json(
       { error: "activityId is required" },
       { status: 400, headers: { "Cache-Control": "private, no-store" } },
     );
   }
+  if (receipt !== null && receipt !== "lesson-1-6-quiz") {
+    return NextResponse.json(
+      { error: "Unknown receipt selector" },
+      {
+        status: 400,
+        headers: { "Cache-Control": "private, no-store" },
+      },
+    );
+  }
   try {
-    const result = await fetchInternalQuery(internal.activities.getSelectedWorkedAcknowledgement, {
+    const args = {
       userId: authResult.sub as `profiles:${string}`,
       activityId: activityId as `activities:${string}`,
-    });
-    return NextResponse.json(result ?? { acknowledged: false }, {
-      headers: { "Cache-Control": "private, no-store" },
-    });
+    };
+    const result =
+      receipt === "lesson-1-6-quiz"
+        ? await fetchInternalQuery(internal.activities.getLesson16QuizReceipt, args)
+        : ((await fetchInternalQuery(
+            internal.activities.getSelectedWorkedAcknowledgement,
+            args,
+          )) ?? { acknowledged: false });
+    return NextResponse.json(result, { headers: { "Cache-Control": "private, no-store" } });
   } catch (error) {
-    console.error("Error reading selected Worked acknowledgement:", error);
+    console.error("Error reading activity receipt:", error);
     return NextResponse.json(
-      { error: "Failed to read Worked acknowledgement" },
+      { error: "Failed to read the activity receipt" },
       { status: 503, headers: { "Cache-Control": "private, no-store" } },
     );
   }
@@ -270,7 +287,7 @@ export async function POST(request: Request) {
       );
     }
 
-    if (!validateIm3RolloutEnvelope(validation.data)) {
+    if (!isLesson16QuizRequest(validation.data) && !validateIm3RolloutEnvelope(validation.data)) {
       return NextResponse.json(
         { error: "Invalid IM3 rollout answer and part set" },
         { status: 400 },

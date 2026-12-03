@@ -85,6 +85,17 @@ describe("Lesson 1.6 quiz route", () => {
     ).toBe(400);
   });
 
+  it("returns null when the student has no saved quiz receipt", async () => {
+    const response = await GET(
+      new Request(
+        "http://local/api/activities/submissions?activityId=activities%3Aquiz&receipt=lesson-1-6-quiz",
+      ),
+    );
+    expect(response.status).toBe(200);
+    expect(response.headers.get("Cache-Control")).toBe("private, no-store");
+    expect(await response.json()).toBeNull();
+  });
+
   it("accepts the exact ungraded quiz request and rejects a client grade", async () => {
     const quiz = envelope({
       activityId: "activities:quiz",

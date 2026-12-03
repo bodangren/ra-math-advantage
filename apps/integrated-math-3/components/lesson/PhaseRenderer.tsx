@@ -5,6 +5,7 @@ import { PhaseContainer } from "@/components/textbook/PhaseContainer";
 import { CalloutBox } from "@/components/textbook/CalloutBox";
 import dynamic from "next/dynamic";
 import { VideoPlayer } from "./VideoPlayer";
+import { Lesson16Quiz } from "@/components/activities/quiz/Lesson16Quiz";
 import { ActivityRenderer } from "./ActivityRenderer";
 import { ContentBlockErrorBoundary } from "./ContentBlockErrorBoundary";
 
@@ -180,6 +181,21 @@ function SectionBlock({
 
     case "activity": {
       const activityId = section.content.activityId as string;
+      if (
+        lessonId === "module-1-lesson-6" &&
+        phaseType === "discourse" &&
+        section.sequenceOrder === 2 &&
+        section.content.componentKey === "comprehension-quiz"
+      ) {
+        return (
+          <Lesson16Quiz
+            key={activityId}
+            activityId={activityId}
+            questions={section.content.activityProps?.questions}
+            onSaved={onActivityRestore}
+          />
+        );
+      }
       const handleSubmit = (payload: unknown) => {
         return onActivitySubmit?.(activityId, payload);
       };
