@@ -1,11 +1,7 @@
 // Misconception remediation loop — severity, lifecycle, and per-student state.
 //
-// kst-srs.v2 §9.1 + spec.md FR2/FR3: severity determines rating-cap behavior;
-// lifecycle status tracks active/resolved transitions; per-student state
-// persists the full misconception lifecycle record. The transition function
-// `runRealT6Loop` (kst-srs.v2 §9.3) is the pure state machine that turns a
-// practice submission + prior per-student state into the new state, the
-// detected / active / resolved bucket splits, and a refreshed state record.
+// Severity controls the rating cap. The lifecycle applies the resolution rule
+// in kst-srs.v3.2 §13.3 to a practice submission and prior per-student state.
 
 import type { PracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
 import { z } from "zod";
@@ -65,25 +61,9 @@ export function getMisconceptionSeverity(metadata: Record<string, unknown>): Mis
 // 5. runRealT6Loop — pure active→resolved transition function
 // ---------------------------------------------------------------------------
 //
-// Domain-neutral per-student misconception lifecycle machine. Given a
-// practice submission and a prior per-student state, it computes:
-//
-//   1. **Detection** — collect every misconception tag emitted by any
-//      part of the submission, deduped, in the order of first appearance.
-//   2. **Active transition** — any detected slug is added to the active
-//      set (a wrong-answer pattern refreshes the active flag and resets
-//      the clean streak to 0).
-//   3. **Resolution** — for every slug currently active that did NOT
-//      appear in this submission's detected set, increment the clean
-//      streak. When the streak meets the resolution threshold, the slug
-//      transitions from `active` to `resolved` and the streak resets.
-//   4. **Stale state tolerance** — `cleanStreaks` entries for slugs no
-//      longer in the active set are ignored (the caller is responsible
-//      for evicting them across calls).
-//
-// Pure: no I/O, no mutation of the input. Returns a fresh output record.
-// Domain-neutral: no IM3 imports; the Convex persistence layer wraps
-// this function for IM3's `student_misconception_state` table.
+// Each detected misconception starts or resets its streak. A verified
+// independent submission advances the streak once when its affected parts
+// are correct and unassisted. The function returns a new state record.
 
 /**
  * Domain-neutral per-student misconception lifecycle state.
@@ -97,9 +77,14 @@ export interface StudentMisconceptionLoopState {
 
 /** Input to the transition function. */
 export interface RunRealT6LoopInput {
+  /** Use a server-scored submission when applying evidence to a learner's state. */
   readonly submission: PracticeSubmissionEnvelope;
   readonly state: StudentMisconceptionLoopState;
   readonly resolutionThreshold: number;
+  /** Skill identifiers from the misconception definition, keyed by misconception slug. */
+  readonly affectedSkillsByMisconception?: ReadonlyMap<string, readonly string[]>;
+  /** Skill bindings from the trusted scorer for verified parts of this submission. */
+  readonly verifiedSkillIdsByPart?: ReadonlyMap<string, readonly string[]>;
 }
 
 /** Output from the transition function. */
@@ -111,7 +96,13 @@ export interface RunRealT6LoopOutput {
 }
 
 export function runRealT6Loop(input: RunRealT6LoopInput): RunRealT6LoopOutput {
-  const { submission, state, resolutionThreshold } = input;
+  const {
+    submission,
+    state,
+    resolutionThreshold,
+    affectedSkillsByMisconception,
+    verifiedSkillIdsByPart,
+  } = input;
 
   if (!Number.isInteger(resolutionThreshold) || resolutionThreshold <= 0) {
     throw new Error(
@@ -148,6 +139,8 @@ export function runRealT6Loop(input: RunRealT6LoopInput): RunRealT6LoopOutput {
   const resolved: string[] = [];
   const finalActive: string[] = [];
   const newCleanStreaks: Record<string, number> = {};
+  const canUseResolutionEvidence =
+    submission.mode === "independent_practice" && submission.status === "graded";
 
   for (const slug of newActiveOrdered) {
     if (detectedSet.has(slug)) {
@@ -156,6 +149,30 @@ export function runRealT6Loop(input: RunRealT6LoopInput): RunRealT6LoopOutput {
       continue;
     }
     const prevStreak = state.cleanStreaks[slug] ?? 0;
+    const affectedSkills = affectedSkillsByMisconception?.get(slug);
+    const relevantParts =
+      canUseResolutionEvidence && affectedSkills && verifiedSkillIdsByPart
+        ? submission.parts.filter((part) =>
+            verifiedSkillIdsByPart
+              .get(part.partId)
+              ?.some((skill) => affectedSkills.includes(skill)),
+          )
+        : [];
+    const hasIncorrectPart = relevantParts.some((part) => part.isCorrect === false);
+    const isCleanAttempt =
+      relevantParts.length > 0 &&
+      relevantParts.every(
+        (part) =>
+          part.isCorrect === true &&
+          part.hintsUsed === 0 &&
+          part.revealStepsSeen === 0 &&
+          !part.misconceptionTags?.length,
+      );
+    if (!isCleanAttempt) {
+      finalActive.push(slug);
+      newCleanStreaks[slug] = hasIncorrectPart ? 0 : prevStreak;
+      continue;
+    }
     const nextStreak = prevStreak + 1;
     if (nextStreak >= resolutionThreshold) {
       resolved.push(slug);

@@ -102,6 +102,8 @@ const RESOLUTION_THRESHOLD = 3;
 
 const KNOWN_SLUG = "sign-error-in-factored-form";
 const KNOWN_SLUG_2 = "quadratic-formula-sign-flip";
+const FACTORING_SKILL = "skill.factor-quadratic";
+const QUADRATIC_FORMULA_SKILL = "skill.solve-using-quadratic-formula";
 
 interface AlgebraicPartSpec {
   partId: string;
@@ -124,7 +126,7 @@ function makeAlgebraicSubmission(
     contractVersion: "practice.v1",
     activityId: toConvexActivityId(DEFAULT_ACTIVITY_ID),
     mode: "independent_practice",
-    status: "submitted",
+    status: "graded",
     attemptNumber: 1,
     submittedAt: "2026-06-15T12:00:00.000Z",
     answers: Object.fromEntries(
@@ -143,7 +145,18 @@ function makeInput(
   state: StudentMisconceptionLoopState = emptyState(),
   resolutionThreshold: number = RESOLUTION_THRESHOLD,
 ): RunRealT6LoopInput {
-  return { submission, state, resolutionThreshold };
+  return {
+    submission,
+    state,
+    resolutionThreshold,
+    affectedSkillsByMisconception: new Map([
+      [KNOWN_SLUG, [FACTORING_SKILL]],
+      [KNOWN_SLUG_2, [QUADRATIC_FORMULA_SKILL]],
+    ]),
+    verifiedSkillIdsByPart: new Map(
+      submission.parts.map((part) => [part.partId, [FACTORING_SKILL]]),
+    ),
+  };
 }
 
 // ---------------------------------------------------------------------------
@@ -238,12 +251,8 @@ describe("runRealT6Loop — active transition (spec FR3, test-strategy §3)", ()
 // ---------------------------------------------------------------------------
 // 4. Resolution — N consecutive clean attempts on the affected skills.
 //
-// A "clean attempt" is a submission where the slug does NOT appear in
-// detected (i.e., the student did not produce the misconception tag in any
-// part of the submission). Per `test-strategy.md` §3, the resolution rule
-// is per-slug, not per-skill — but a multi-skill misconception (a slug
-// whose `affectedSkills.length > 1`) still resolves as a single unit
-// because the slug is the row key in `student_misconception_state`.
+// A clean attempt contains correct, unassisted, verified evidence for an
+// affected skill. Each misconception has its own streak.
 // ---------------------------------------------------------------------------
 
 describe("runRealT6Loop — resolution after N clean attempts (kst-srs.v2 §9.3, test-strategy §3)", () => {
@@ -296,6 +305,7 @@ describe("runRealT6Loop — resolution after N clean attempts (kst-srs.v2 §9.3,
     const result = runRealT6Loop(makeInput(submission, prior));
     expect(result.resolved).toEqual([KNOWN_SLUG]);
     expect(result.active).toEqual([KNOWN_SLUG_2]);
+    expect(result.updatedState.cleanStreaks[KNOWN_SLUG_2]).toBe(0);
   });
 
   it("resolution flicker: clean → mistake → N cleans must still resolve (test-strategy §3)", () => {
