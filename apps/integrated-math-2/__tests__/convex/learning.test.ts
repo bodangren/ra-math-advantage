@@ -2,7 +2,8 @@
 import { it, expect } from "vitest";
 import { database, invoke } from "../helpers/database";
 import { getDashboardData } from "../../convex/student";
-import { completePhase, submitAnswer } from "../../convex/learning";
+import questions from "../../curriculum/questions.json";
+import { completePhase, getLesson, submitAnswer } from "../../convex/learning";
 async function setup() {
   const t = database();
   const user = await t.db.insert("profiles", {
@@ -174,4 +175,33 @@ it("keeps a current class accessible after more than 100 closed enrollments", as
   ).resolves.toBeNull();
   const dashboard = await invoke(getDashboardData, t.ctx, { userId: t.user });
   expect(dashboard).toHaveLength(1);
+});
+
+it("offers the constant review only for the published 12.5 checkpoint question", async () => {
+  const t = await setup();
+  const slug = "module-12-lesson-5";
+  const source = questions[slug];
+  const lessonId = t.tables.lessons[0]._id;
+  await t.db.patch(lessonId, { slug });
+  await t.db.patch(t.second, { phaseType: "assessment" });
+  await t.db.patch(t.activity, { props: source });
+  await invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.first });
+  const read = async (currentSlug = slug) => {
+    const result = await invoke<unknown, { phases: { sections: Record<string, unknown>[] }[] }>(
+      getLesson,
+      t.ctx,
+      { userId: t.user, slug: currentSlug },
+    );
+    return result.phases[1].sections[0];
+  };
+  expect(await read()).toMatchObject({ id: t.activity, constantReview: true });
+  expect(await read()).not.toHaveProperty("answer");
+  await t.db.patch(t.activity, { props: { ...source, prompt: "Find a root." } });
+  expect((await read()).constantReview).toBeUndefined();
+  await t.db.patch(t.activity, { props: source });
+  await t.db.patch(t.second, { phaseType: "guided_practice" });
+  expect((await read()).constantReview).toBeUndefined();
+  await t.db.patch(t.second, { phaseType: "assessment" });
+  await t.db.patch(lessonId, { slug: "module-12-lesson-6" });
+  expect((await read("module-12-lesson-6")).constantReview).toBeUndefined();
 });

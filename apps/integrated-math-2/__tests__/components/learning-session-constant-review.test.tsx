@@ -1,0 +1,101 @@
+import { fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, expect, it, vi } from "vitest";
+import type { ComponentProps } from "react";
+import { LearningSession } from "@/components/lesson/LearningSession";
+import type { Id } from "@/convex/_generated/dataModel";
+import questions from "../../curriculum/questions.json";
+
+const slug = "module-12-lesson-5";
+const title = "Check your understanding";
+const source = questions[slug];
+function showQuestion(constantReview = true) {
+  const question = {
+    kind: "question" as const,
+    id: "checkpoint" as Id<"activities">,
+    prompt: source.prompt,
+    answerType: "numeric" as const,
+    hint: "",
+    choices: [],
+    ...(constantReview ? { constantReview: true as const } : {}),
+  };
+  const lesson: ComponentProps<typeof LearningSession>["lesson"] = {
+    id: "lesson" as Id<"lessons">,
+    title,
+    slug,
+    phases: [
+      {
+        id: "phase" as Id<"phase_versions">,
+        title,
+        number: 1,
+        completed: false,
+        unlocked: true,
+        sections: [question],
+      },
+    ],
+  };
+  render(<LearningSession lesson={lesson} />);
+}
+function submit(answer: string) {
+  fireEvent.change(screen.getByLabelText("Your answer"), { target: { value: answer } });
+  fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
+}
+afterEach(() => vi.unstubAllGlobals());
+
+it("returns to the same question without submitting or revealing its answer", async () => {
+  const fetchMock = vi
+    .fn()
+    .mockResolvedValueOnce(Response.json({ score: 0, maxScore: 1, feedback: "Try again." }))
+    .mockResolvedValueOnce(Response.json({ score: 1, maxScore: 1, feedback: "Correct." }));
+  vi.stubGlobal("fetch", fetchMock);
+  showQuestion();
+  expect(screen.queryByText("Practice completing the square")).toBeNull();
+  submit("3");
+  fireEvent.click(await screen.findByText("Practice completing the square"));
+  const input = screen.getByLabelText("Practice value of c");
+  fireEvent.change(input, { target: { value: "-5" } });
+  fireEvent.click(screen.getByRole("button", { name: "Check practice answer" }));
+  expect(screen.getByText(/Square the result/)).toBeVisible();
+  fireEvent.change(input, { target: { value: "50/2" } });
+  fireEvent.click(screen.getByRole("button", { name: "Check practice answer" }));
+  expect(screen.getByLabelText("Your answer")).toHaveFocus();
+  expect(screen.getByLabelText("Your answer")).toHaveValue("3");
+  expect(screen.getByText(source.prompt)).toBeVisible();
+  expect(screen.queryByText(/\b9\b/)).toBeNull();
+  expect(fetchMock).toHaveBeenCalledTimes(1);
+  submit("9");
+  expect(await screen.findByText("Correct.")).toBeVisible();
+  expect(fetchMock).toHaveBeenCalledTimes(2);
+  const requests = fetchMock.mock.calls.map(([, options]) => JSON.parse(options.body));
+  expect(requests[0]).toMatchObject({ operation: "submit", activityId: "checkpoint", answer: "3" });
+  expect(requests[1]).toMatchObject({ operation: "submit", activityId: "checkpoint", answer: "9" });
+  expect(requests[1].submissionKey).not.toBe(requests[0].submissionKey);
+});
+
+it.each([
+  [false, { score: 0, maxScore: 1 }, 200],
+  [true, { score: 1, maxScore: 1 }, 200],
+  [true, { score: 0, maxScore: 0 }, 200],
+  [true, {}, 200],
+  [true, { score: 0, maxScore: 1 }, 503],
+] as const)(
+  "requires an eligible question and an incorrect server grade",
+  async (eligible, result, status) => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        Response.json(
+          {
+            ...result,
+            feedback: "Server feedback.",
+            error: "Server error.",
+          },
+          { status },
+        ),
+      ),
+    );
+    showQuestion(eligible);
+    submit("3");
+    await screen.findByText(status === 200 ? "Server feedback." : "Server error.");
+    expect(screen.queryByText("Practice completing the square")).toBeNull();
+  },
+);

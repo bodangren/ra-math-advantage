@@ -1,9 +1,10 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { MarkdownRenderer } from "@math-platform/lesson-renderer";
 import type { FunctionReturnType } from "convex/server";
 import type { internal } from "@/convex/_generated/api";
+import { gradeQuestion } from "@/lib/practice/question";
 type Lesson = NonNullable<FunctionReturnType<typeof internal.learning.getLesson>>;
 type Section = Lesson["phases"][number]["sections"][number];
 async function save(body: unknown) {
@@ -16,6 +17,46 @@ async function save(body: unknown) {
   if (!response.ok) throw Error(data.error ?? "Could not save your work.");
   return data;
 }
+const practiceConstant = {
+  kind: "numeric",
+  prompt: "Find c so that x² − 10x + c is a perfect square.",
+  answer: 25,
+  explanation: "Half of −10 is −5. Its square is 25.",
+} as const;
+
+function ConstantReview({ onReturn }: { onReturn: () => void }) {
+  const [answer, setAnswer] = useState("");
+  const [showHint, setShowHint] = useState(false);
+  return (
+    <details className="card-surface p-6">
+      <summary>Practice completing the square</summary>
+      <form
+        className="mt-4 space-y-4"
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (gradeQuestion(practiceConstant, answer).score === 1) onReturn();
+          else setShowHint(true);
+        }}
+      >
+        <p>This practice earns no credit.</p>
+        <p>{practiceConstant.prompt}</p>
+        <label className="block">
+          Practice value of c
+          <input
+            className="input-field w-full"
+            value={answer}
+            maxLength={128}
+            required
+            onChange={(event) => setAnswer(event.target.value)}
+          />
+        </label>
+        <button className="btn-secondary">Check practice answer</button>
+        {showHint && <p role="status">Divide the coefficient of x by two. Square the result.</p>}
+      </form>
+    </details>
+  );
+}
+
 function Question({
   question,
   phaseId,
@@ -28,9 +69,12 @@ function Question({
   const [pending, setPending] = useState(false);
   const [key, setKey] = useState(() => crypto.randomUUID());
   const [showHint, setShowHint] = useState(false);
+  const [showReview, setShowReview] = useState(false);
+  const answerInput = useRef<HTMLInputElement>(null);
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     setPending(true);
+    setShowReview(false);
     try {
       const result = await save({
         operation: "submit",
@@ -39,6 +83,9 @@ function Question({
         answer,
         submissionKey: key,
       });
+      setShowReview(
+        question.constantReview === true && result.score === 0 && result.maxScore === 1,
+      );
       setMessage(result.feedback);
       setKey(crypto.randomUUID());
     } catch (error) {
@@ -48,53 +95,66 @@ function Question({
     }
   }
   return (
-    <form onSubmit={submit} className="card-surface p-6 space-y-4">
-      <MarkdownRenderer content={question.prompt} />
-      <label htmlFor={question.id}>Your answer</label>
-      {question.answerType === "choice" ? (
-        <select
-          id={question.id}
-          value={answer}
-          onChange={(e) => setAnswer(e.target.value)}
-          required
-          disabled={pending}
-          className="input-field w-full"
-        >
-          <option value="">Select an answer</option>
-          {question.choices.map((choice) => (
-            <option key={choice.id} value={choice.id}>
-              {choice.text}
-            </option>
-          ))}
-        </select>
-      ) : (
-        <input
-          id={question.id}
-          value={answer}
-          onChange={(e) => setAnswer(e.target.value)}
-          required
-          maxLength={128}
-          disabled={pending}
-          className="input-field w-full"
-          aria-describedby={`${question.id}-format`}
+    <>
+      <form onSubmit={submit} className="card-surface p-6 space-y-4">
+        <MarkdownRenderer content={question.prompt} />
+        <label htmlFor={question.id}>Your answer</label>
+        {question.answerType === "choice" ? (
+          <select
+            id={question.id}
+            value={answer}
+            onChange={(e) => setAnswer(e.target.value)}
+            required
+            disabled={pending}
+            className="input-field w-full"
+          >
+            <option value="">Select an answer</option>
+            {question.choices.map((choice) => (
+              <option key={choice.id} value={choice.id}>
+                {choice.text}
+              </option>
+            ))}
+          </select>
+        ) : (
+          <input
+            id={question.id}
+            value={answer}
+            onChange={(e) => setAnswer(e.target.value)}
+            required
+            maxLength={128}
+            disabled={pending}
+            className="input-field w-full"
+            ref={answerInput}
+            aria-describedby={`${question.id}-format`}
+          />
+        )}
+        <p id={`${question.id}-format`} className="text-sm">
+          {question.answerType === "numeric" ? "Enter a decimal or a fraction." : ""}
+        </p>
+        {question.hint && (
+          <>
+            <button type="button" className="btn-secondary" onClick={() => setShowHint(!showHint)}>
+              Show hint
+            </button>
+            {showHint && <p>{question.hint}</p>}
+          </>
+        )}
+        <button disabled={pending} className="btn-primary">
+          {pending ? "Saving..." : "Check answer"}
+        </button>
+        <p role="status">{message}</p>
+      </form>
+      {showReview && (
+        <ConstantReview
+          onReturn={() => {
+            setShowReview(false);
+            setMessage(`${practiceConstant.explanation} Try the checkpoint again.`);
+            answerInput.current?.focus();
+            answerInput.current?.select();
+          }}
         />
       )}
-      <p id={`${question.id}-format`} className="text-sm">
-        {question.answerType === "numeric" ? "Enter a decimal or a fraction." : ""}
-      </p>
-      {question.hint && (
-        <>
-          <button type="button" className="btn-secondary" onClick={() => setShowHint(!showHint)}>
-            Show hint
-          </button>
-          {showHint && <p>{question.hint}</p>}
-        </>
-      )}
-      <button disabled={pending} className="btn-primary">
-        {pending ? "Saving..." : "Check answer"}
-      </button>
-      <p role="status">{message}</p>
-    </form>
+    </>
   );
 }
 export function LearningSession({ lesson }: { lesson: Lesson }) {

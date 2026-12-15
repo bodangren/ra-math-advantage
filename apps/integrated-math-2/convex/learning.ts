@@ -3,6 +3,7 @@ import { internalMutation, internalQuery } from "./_generated/server";
 import type { QueryCtx } from "./_generated/server";
 import type { Id } from "./_generated/dataModel";
 import { activeAccount } from "./auth";
+import questions from "../curriculum/questions.json";
 import { questionSchema, gradeQuestion } from "../lib/practice/question";
 
 async function accessibleLesson(
@@ -205,10 +206,12 @@ export const completePhase = internalMutation({
   },
 });
 
+const constantCheckpoint = questions["module-12-lesson-5"];
 const sectionValidator = v.union(
   v.object({ kind: v.literal("text"), markdown: v.string() }),
   v.object({
     kind: v.literal("question"),
+    constantReview: v.optional(v.literal(true)),
     id: v.id("activities"),
     prompt: v.string(),
     answerType: v.union(v.literal("numeric"), v.literal("choice")),
@@ -281,15 +284,23 @@ export const getLesson = internalQuery({
           const activity = activityId ? await ctx.db.get(activityId) : null;
           const parsed = questionSchema.safeParse(activity?.props);
           if (!activity || !parsed.success) throw new ConvexError("not_available");
-          if (activity && parsed.success)
-            content.push({
-              kind: "question" as const,
-              id: activity._id,
-              prompt: parsed.data.prompt,
-              answerType: parsed.data.kind,
-              choices: parsed.data.kind === "choice" ? parsed.data.choices : [],
-              hint: parsed.data.hint ?? "",
-            });
+          const constantReview =
+            lesson.slug === "module-12-lesson-5" &&
+            phase.phaseType === "assessment" &&
+            section.sequenceOrder === 1 &&
+            activity.componentKey === "im2-question" &&
+            parsed.data.kind === "numeric" &&
+            parsed.data.prompt === constantCheckpoint.prompt &&
+            parsed.data.answer === constantCheckpoint.answer;
+          content.push({
+            kind: "question" as const,
+            id: activity._id,
+            prompt: parsed.data.prompt,
+            ...(constantReview ? { constantReview: true as const } : {}),
+            answerType: parsed.data.kind,
+            choices: parsed.data.kind === "choice" ? parsed.data.choices : [],
+            hint: parsed.data.hint ?? "",
+          });
         }
       }
       result.push({
