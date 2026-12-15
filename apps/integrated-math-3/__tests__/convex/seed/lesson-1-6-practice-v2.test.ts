@@ -25,7 +25,13 @@ function makeContext() {
     ],
     lesson_standards: [],
   };
-  const workedSlots = new Map([[4, 1], [5, 2], [6, 3], [8, 4], [9, 5]]);
+  const workedSlots = new Map([
+    [4, 1],
+    [5, 2],
+    [6, 3],
+    [8, 4],
+    [9, 5],
+  ]);
   for (let phaseNumber = 1; phaseNumber <= 11; phaseNumber += 1) {
     const exampleNumber = workedSlots.get(phaseNumber);
     const phaseId = `phase_versions:${phaseNumber}`;
@@ -35,7 +41,16 @@ function makeContext() {
       phaseNumber,
       title: exampleNumber
         ? `Worked Example ${exampleNumber}`
-        : ({ 1: "Explore", 2: "Vocabulary", 3: "Learn", 7: "Learn", 10: "Discourse", 11: "Reflection" } as Record<number, string>)[phaseNumber],
+        : (
+            {
+              1: "Explore",
+              2: "Vocabulary",
+              3: "Learn",
+              7: "Learn",
+              10: "Discourse",
+              11: "Reflection",
+            } as Record<number, string>
+          )[phaseNumber],
       phaseType: exampleNumber ? "worked_example" : phaseNumber === 10 ? "discourse" : "learn",
       estimatedMinutes: 10,
     });
@@ -119,17 +134,21 @@ describe("Lesson 1.6 published practice v2 seed", () => {
       "Explore",
       "Vocabulary",
       "Learn",
-      ...lesson16Examples.slice(0, 3).flatMap(({ number }) => [
-        `Worked Example ${number}`,
-        `Guided Example ${number}`,
-        `Independent Example ${number}`,
-      ]),
+      ...lesson16Examples
+        .slice(0, 3)
+        .flatMap(({ number }) => [
+          `Worked Example ${number}`,
+          `Guided Example ${number}`,
+          `Independent Example ${number}`,
+        ]),
       "Learn",
-      ...lesson16Examples.slice(3).flatMap(({ number }) => [
-        `Worked Example ${number}`,
-        `Guided Example ${number}`,
-        `Independent Example ${number}`,
-      ]),
+      ...lesson16Examples
+        .slice(3)
+        .flatMap(({ number }) => [
+          `Worked Example ${number}`,
+          `Guided Example ${number}`,
+          `Independent Example ${number}`,
+        ]),
       "Discourse",
       "Reflection",
     ]);
@@ -142,8 +161,9 @@ describe("Lesson 1.6 published practice v2 seed", () => {
       activityId: "activities:quiz",
       componentKey: "comprehension-quiz",
     });
-    expect(rows.activities.filter((activity) => activity.componentKey === "comprehension-quiz"))
-      .toHaveLength(1);
+    expect(
+      rows.activities.filter((activity) => activity.componentKey === "comprehension-quiz"),
+    ).toHaveLength(1);
     expect(
       rows.activities
         .filter((activity) => activity.componentKey === "lesson-1-1-practice")

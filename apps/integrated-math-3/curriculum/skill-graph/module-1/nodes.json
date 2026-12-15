@@ -743,7 +743,11 @@
         "lesson": "6",
         "exampleNumber": 1,
         "sourceLesson": "1-6",
-        "rawText": "Prompt: At the World Championship Punkin Chunkin contest in Bridgeville, Delaware, pumpkins are launched hundreds of yards. The path of a pumpkin can be modeled by h = -4.9t^2 + 11.7t + 42, where h is the height and t is the number of seconds after launch. Part A Use the Quadratic Formula to solve 0 = -4.9t^2 + 11.7t + 42. Part B Interpret the roots. Solution: The approximate solutions are 4.4 seconds and -2.0 seconds. The negative root does not make sense in this context because the pumpkin launches at 0 seconds. The pumpkin lands after 4.4 seconds. Demonstrated capability: Use the Quadratic Formula to solve a quadratic equation and interpret roots in context."
+        "rawText": "Example 1 Real Roots, c Is Positive\nCONTEST At the World Championship Punkin Chunkin contest in Bridgeville, Delaware, pumpkins are launched hundreds of yards. The path of a pumpkin can be modeled by h = -4.9t² + 11.7t + 42, where h is the height and t is the number of seconds after launch.\nPart A Use the Quadratic Formula to solve 0 = -4.9t² + 11.7t + 42.\na = -4.9, b = 11.7, c = 42\nt = (-b ± √(b² - 4ac))/(2a)\nt = (-11.7 ± √((11.7)² - 4(-4.9)(42)))/(2(-4.9))\nt = (-11.7 ± √(136.89 + 823.2))/-9.8\nt = (-11.7 ± √960.09)/-9.8\nt = (11.7 + √960.09)/9.8 or t = (11.7 - √960.09)/9.8\nThe approximate solutions are 4.4 seconds and -2.0 seconds.\nPart B Interpret the roots.\nThe negative root does not make sense in this context because the pumpkin launches at 0 seconds. The pumpkin lands after 4.4 seconds.",
+        "pdfPage": 43,
+        "authoredTitle": "Real Roots, c Is Positive",
+        "prompt": "CONTEST At the World Championship Punkin Chunkin contest in Bridgeville, Delaware, pumpkins are launched hundreds of yards. The path of a pumpkin can be modeled by h = -4.9t² + 11.7t + 42, where h is the height and t is the number of seconds after launch.",
+        "demonstratedCapability": "Use the Quadratic Formula to solve a contextual quadratic equation, preserve both mathematical roots, and interpret the context-valid root."
       }
     },
     {
@@ -762,7 +766,11 @@
         "lesson": "6",
         "exampleNumber": 2,
         "sourceLesson": "1-6",
-        "rawText": "Prompt: Solve x^2 + 4x - 17 = 0 by using the Quadratic Formula. Solution: x = -2 ± sqrt(21). Demonstrated capability: Use the Quadratic Formula to solve a quadratic equation with two real irrational roots."
+        "rawText": "Example 2 Real Roots, c Is Negative\nSolve x² + 4x - 17 = 0 by using the Quadratic Formula.\na = 1, b = 4, c = -17\nx = (-b ± √(b² - 4ac))/(2a)\nx = (-4 ± √((4)² - 4(1)(-17)))/(2(1))\nx = (-4 ± √84)/2\nx = (-4 ± √4 · √21)/2\nx = (-4 ± 2√21)/2\nx = -2 ± √21",
+        "pdfPage": 44,
+        "authoredTitle": "Real Roots, c Is Negative",
+        "prompt": "Solve x² + 4x - 17 = 0 by using the Quadratic Formula.",
+        "demonstratedCapability": "Use the Quadratic Formula to solve a quadratic equation with negative c and simplify both real roots exactly."
       }
     },
     {
@@ -781,13 +789,17 @@
         "lesson": "6",
         "exampleNumber": 3,
         "sourceLesson": "1-6",
-        "rawText": "Prompt: Solve 5x^2 + 8x + 11 = 0 by using the Quadratic Formula. Solution: x = (-4 ± i sqrt(39))/5. Demonstrated capability: Use the Quadratic Formula to solve a quadratic equation with two complex roots."
+        "rawText": "Example 3 Complex Roots\nSolve 5x² + 8x + 11 = 0 by using the Quadratic Formula.\na = 5, b = 8, c = 11\nx = (-b ± √(b² - 4ac))/(2a)\nx = (-8 ± √(8² - 4(5)(11)))/(2(5))\nx = (-8 ± √-156)/10\nx = (-8 ± √-1 · √4 · √39)/10\nx = (-8 ± 2i√39)/10\nx = (-4 ± i√39)/5",
+        "pdfPage": 44,
+        "authoredTitle": "Complex Roots",
+        "prompt": "Solve 5x² + 8x + 11 = 0 by using the Quadratic Formula.",
+        "demonstratedCapability": "Use the Quadratic Formula to solve a quadratic equation with a negative discriminant and simplify both complex conjugate roots exactly."
       }
     },
     {
       "id": "math.im3.example.1.6.039",
       "kind": "worked_example",
-      "title": "Example 4: The Discriminant, Real Roots",
+      "title": "Example 4 The Discriminant, Real Roots",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-6, Example 4)",
@@ -800,13 +812,17 @@
         "lesson": "6",
         "exampleNumber": 4,
         "sourceLesson": "1-6",
-        "rawText": "Prompt: Examine 2x^2 - 10x + 7 = 0. Part A Find the value of the discriminant for 2x^2 - 10x + 7 = 0. Part B Describe the number and type of roots for the equation. Solution: The discriminant is 44. There are two real irrational roots. Demonstrated capability: Use the discriminant to find its value and determine that the equation has two real irrational roots."
+        "rawText": "Example 4 The Discriminant, Real Roots\nExamine 2x² - 10x + 7 = 0.\nPart A Find the value of the discriminant for 2x² - 10x + 7 = 0.\na = 2, b = -10, c = 7\nb² - 4ac = (-10)² - 4(2)(7)\n= 100 - 56\n= 44\nPart B Describe the number and type of roots for the equation.\nThe discriminant is nonzero, so there are two roots. The discriminant is positive and not a perfect square, so the roots are irrational.",
+        "pdfPage": 46,
+        "authoredTitle": "The Discriminant, Real Roots",
+        "prompt": "Examine 2x² - 10x + 7 = 0. Part A Find the value of the discriminant for 2x² - 10x + 7 = 0. Part B Describe the number and type of roots for the equation.",
+        "demonstratedCapability": "Use the discriminant to calculate its value and classify two real irrational roots."
       }
     },
     {
       "id": "math.im3.example.1.6.040",
       "kind": "worked_example",
-      "title": "Example 5: The Discriminant, Complex Roots",
+      "title": "Example 5 The Discriminant, Complex Roots",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-6, Example 5)",
@@ -819,7 +835,11 @@
         "lesson": "6",
         "exampleNumber": 5,
         "sourceLesson": "1-6",
-        "rawText": "Prompt: Examine -5x^2 + 10x - 15 = 0. Part A Find the value of the discriminant for -5x^2 + 10x - 15 = 0. Part B Describe the number and type of roots for the equation. Solution: The discriminant is -200. There are two complex roots. Demonstrated capability: Use the discriminant to find its value and determine that the equation has two complex roots."
+        "rawText": "Example 5 The Discriminant, Complex Roots\nExamine -5x² + 10x - 15 = 0.\nPart A Find the value of the discriminant for -5x² + 10x - 15 = 0.\na = -5, b = 10, c = -15\nb² - 4ac = (10)² - 4(-5)(-15)\n= 100 - 300\n= -200\nPart B Describe the number and type of roots for the equation.\nThe discriminant is nonzero, so there are two roots. The discriminant is negative, so the roots are complex.",
+        "pdfPage": 46,
+        "authoredTitle": "The Discriminant, Complex Roots",
+        "prompt": "Examine -5x² + 10x - 15 = 0. Part A Find the value of the discriminant for -5x² + 10x - 15 = 0. Part B Describe the number and type of roots for the equation.",
+        "demonstratedCapability": "Use the discriminant to calculate its value and classify two complex roots."
       }
     },
     {
@@ -1676,7 +1696,9 @@
       "domain": "math.im3",
       "description": "Use the discriminant to determine the number and type of solutions",
       "sourceRefs": [
-        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md"
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md",
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=45",
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=48"
       ],
       "reviewStatus": "draft",
       "metadata": {

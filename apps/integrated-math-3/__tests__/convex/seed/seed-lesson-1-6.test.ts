@@ -322,10 +322,12 @@ describe("Lesson 1.6 discourse quiz seed document", () => {
     expect(phasesV2).toHaveLength(21);
     const discourseV2 = phasesV2.find((candidate) => candidate.phaseNumber === 20);
     expect(discourseV2?.title).toBe("Discourse");
-    const quizV2 = memory.rows("phase_sections").find(
-      (candidate) =>
-        candidate.phaseVersionId === discourseV2?._id && candidate.sequenceOrder === 2,
-    );
+    const quizV2 = memory
+      .rows("phase_sections")
+      .find(
+        (candidate) =>
+          candidate.phaseVersionId === discourseV2?._id && candidate.sequenceOrder === 2,
+      );
     expect(quizV2?.content).toEqual({ activityId, componentKey: "comprehension-quiz" });
     const quizActivityCount = memory
       .rows("activities")

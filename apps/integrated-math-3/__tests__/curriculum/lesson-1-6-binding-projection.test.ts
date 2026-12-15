@@ -8,7 +8,6 @@ import {
   validateGradingCompatibility,
   validateModeSupport,
   validateRendererCompatibility,
-  type KnowledgeBlueprint,
 } from '@math-platform/knowledge-space-practice';
 import { getRenderer } from '@math-platform/math-content/knowledge-space';
 import type {
@@ -61,6 +60,10 @@ function ownedRows(rows: JsonRecord[]): JsonRecord[] {
   return rows.filter((row) => OWNED.has(row.nodeId));
 }
 
+function parseOwnedBlueprints(rows: { nodeId: string }[]) {
+  return rows.filter((row) => OWNED.has(row.nodeId)).map((row) => knowledgeBlueprintSchema.parse(row));
+}
+
 function storedShape<T>(value: T): T {
   return JSON.parse(JSON.stringify(value)) as T;
 }
@@ -103,7 +106,8 @@ describe('IM3 Lesson 1-6 graph bindings', () => {
       1,
     );
     for (const rows of [blueprintsJson.blueprints, moduleBlueprintsJson.blueprints]) {
-      const blueprint = one(rows, 'nodeId', QF) as KnowledgeBlueprint;
+      const rawBlueprint = one(rows, 'nodeId', QF);
+      const blueprint = knowledgeBlueprintSchema.parse(rawBlueprint);
       expect(blueprint.sourceNodeIds).toEqual([
         'math.im3.example.1.6.036',
         'math.im3.example.1.6.037',
@@ -121,7 +125,6 @@ describe('IM3 Lesson 1-6 graph bindings', () => {
         partIds: ['discriminant', 'x1', 'x2'],
         partialCredit: true,
       });
-      expect(knowledgeBlueprintSchema.safeParse(blueprint).success).toBe(true);
       expect(validateBlueprintGeneratorReadiness(blueprint).valid).toBe(true);
       expect(validateModeSupport(blueprint).valid).toBe(true);
       expect(validateGradingCompatibility(blueprint).valid).toBe(true);
@@ -148,7 +151,7 @@ describe('IM3 Lesson 1-6 graph bindings', () => {
       expect(blueprint.independentPracticeSpec?.rendererProps).toEqual(
         independentDocument.activity.props,
       );
-      expect(JSON.stringify(blueprint)).not.toMatch(
+      expect(JSON.stringify(rawBlueprint)).not.toMatch(
         /"seed"|canonical|expectedAnswer|workedSteps|solutionSteps|roots/,
       );
     }
@@ -179,10 +182,10 @@ describe('IM3 Lesson 1-6 graph bindings', () => {
   it('matches real projector output for only the two touched skills', () => {
     const graphNodes = nodesJson.nodes as KnowledgeSpaceNode[];
     const graphEdges = edgesJson.edges as KnowledgeSpaceEdge[];
-    const graphBlueprints = blueprintsJson.blueprints as KnowledgeBlueprint[];
+    const graphBlueprints = parseOwnedBlueprints(blueprintsJson.blueprints);
     const moduleNodes = moduleNodesJson.nodes as KnowledgeSpaceNode[];
     const moduleEdges = moduleEdgesJson.edges as KnowledgeSpaceEdge[];
-    const moduleBlueprints = moduleBlueprintsJson.blueprints as KnowledgeBlueprint[];
+    const moduleBlueprints = parseOwnedBlueprints(moduleBlueprintsJson.blueprints);
 
     const projected = projectActivityMap(graphNodes, graphEdges, graphBlueprints);
     const moduleProjected = projectActivityMap(

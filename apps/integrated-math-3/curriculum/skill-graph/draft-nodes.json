@@ -655,10 +655,11 @@
     {
       "id": "math.im3.example.1.6.036",
       "kind": "worked_example",
-      "title": "Example 1: Use the Quadratic Formula",
+      "title": "Example 1: Real Roots, c Is Positive",
       "domain": "math.im3",
       "sourceRefs": [
-        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-6, Example 1)"
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-6, Example 1)",
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=43"
       ],
       "reviewStatus": "draft",
       "metadata": {
@@ -667,16 +668,21 @@
         "lesson": "6",
         "exampleNumber": 1,
         "sourceLesson": "1-6",
-        "rawText": "1-6, Examples 1-3 — Use the Quadratic Formula; Solve More Complex Equations; Solve More Complex Equations"
+        "rawText": "Example 1 Real Roots, c Is Positive\nCONTEST At the World Championship Punkin Chunkin contest in Bridgeville, Delaware, pumpkins are launched hundreds of yards. The path of a pumpkin can be modeled by h = -4.9t² + 11.7t + 42, where h is the height and t is the number of seconds after launch.\nPart A Use the Quadratic Formula to solve 0 = -4.9t² + 11.7t + 42.\na = -4.9, b = 11.7, c = 42\nt = (-b ± √(b² - 4ac))/(2a)\nt = (-11.7 ± √((11.7)² - 4(-4.9)(42)))/(2(-4.9))\nt = (-11.7 ± √(136.89 + 823.2))/-9.8\nt = (-11.7 ± √960.09)/-9.8\nt = (11.7 + √960.09)/9.8 or t = (11.7 - √960.09)/9.8\nThe approximate solutions are 4.4 seconds and -2.0 seconds.\nPart B Interpret the roots.\nThe negative root does not make sense in this context because the pumpkin launches at 0 seconds. The pumpkin lands after 4.4 seconds.",
+        "pdfPage": 43,
+        "authoredTitle": "Real Roots, c Is Positive",
+        "prompt": "CONTEST At the World Championship Punkin Chunkin contest in Bridgeville, Delaware, pumpkins are launched hundreds of yards. The path of a pumpkin can be modeled by h = -4.9t² + 11.7t + 42, where h is the height and t is the number of seconds after launch.",
+        "demonstratedCapability": "Use the Quadratic Formula to solve a contextual quadratic equation, preserve both mathematical roots, and interpret the context-valid root."
       }
     },
     {
       "id": "math.im3.example.1.6.037",
       "kind": "worked_example",
-      "title": "Example 2: Solve More Complex Equations",
+      "title": "Example 2: Real Roots, c Is Negative",
       "domain": "math.im3",
       "sourceRefs": [
-        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-6, Example 2)"
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-6, Example 2)",
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=44"
       ],
       "reviewStatus": "draft",
       "metadata": {
@@ -685,16 +691,21 @@
         "lesson": "6",
         "exampleNumber": 2,
         "sourceLesson": "1-6",
-        "rawText": "1-6, Examples 1-3 — Use the Quadratic Formula; Solve More Complex Equations; Solve More Complex Equations"
+        "rawText": "Example 2 Real Roots, c Is Negative\nSolve x² + 4x - 17 = 0 by using the Quadratic Formula.\na = 1, b = 4, c = -17\nx = (-b ± √(b² - 4ac))/(2a)\nx = (-4 ± √((4)² - 4(1)(-17)))/(2(1))\nx = (-4 ± √84)/2\nx = (-4 ± √4 · √21)/2\nx = (-4 ± 2√21)/2\nx = -2 ± √21",
+        "pdfPage": 44,
+        "authoredTitle": "Real Roots, c Is Negative",
+        "prompt": "Solve x² + 4x - 17 = 0 by using the Quadratic Formula.",
+        "demonstratedCapability": "Use the Quadratic Formula to solve a quadratic equation with negative c and simplify both real roots exactly."
       }
     },
     {
       "id": "math.im3.example.1.6.038",
       "kind": "worked_example",
-      "title": "Example 3: Solve More Complex Equations",
+      "title": "Example 3: Complex Roots",
       "domain": "math.im3",
       "sourceRefs": [
-        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-6, Example 3)"
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-6, Example 3)",
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=44"
       ],
       "reviewStatus": "draft",
       "metadata": {
@@ -703,16 +714,21 @@
         "lesson": "6",
         "exampleNumber": 3,
         "sourceLesson": "1-6",
-        "rawText": "1-6, Examples 1-3 — Use the Quadratic Formula; Solve More Complex Equations; Solve More Complex Equations"
+        "rawText": "Example 3 Complex Roots\nSolve 5x² + 8x + 11 = 0 by using the Quadratic Formula.\na = 5, b = 8, c = 11\nx = (-b ± √(b² - 4ac))/(2a)\nx = (-8 ± √(8² - 4(5)(11)))/(2(5))\nx = (-8 ± √-156)/10\nx = (-8 ± √-1 · √4 · √39)/10\nx = (-8 ± 2i√39)/10\nx = (-4 ± i√39)/5",
+        "pdfPage": 44,
+        "authoredTitle": "Complex Roots",
+        "prompt": "Solve 5x² + 8x + 11 = 0 by using the Quadratic Formula.",
+        "demonstratedCapability": "Use the Quadratic Formula to solve a quadratic equation with a negative discriminant and simplify both complex conjugate roots exactly."
       }
     },
     {
       "id": "math.im3.example.1.6.039",
       "kind": "worked_example",
-      "title": "Example 4: Use the Discriminant",
+      "title": "Example 4 The Discriminant, Real Roots",
       "domain": "math.im3",
       "sourceRefs": [
-        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-6, Example 4)"
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-6, Example 4)",
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=46"
       ],
       "reviewStatus": "draft",
       "metadata": {
@@ -721,16 +737,21 @@
         "lesson": "6",
         "exampleNumber": 4,
         "sourceLesson": "1-6",
-        "rawText": "1-6, Examples 4-5 — Use the Discriminant; Use the Discriminant"
+        "rawText": "Example 4 The Discriminant, Real Roots\nExamine 2x² - 10x + 7 = 0.\nPart A Find the value of the discriminant for 2x² - 10x + 7 = 0.\na = 2, b = -10, c = 7\nb² - 4ac = (-10)² - 4(2)(7)\n= 100 - 56\n= 44\nPart B Describe the number and type of roots for the equation.\nThe discriminant is nonzero, so there are two roots. The discriminant is positive and not a perfect square, so the roots are irrational.",
+        "pdfPage": 46,
+        "authoredTitle": "The Discriminant, Real Roots",
+        "prompt": "Examine 2x² - 10x + 7 = 0. Part A Find the value of the discriminant for 2x² - 10x + 7 = 0. Part B Describe the number and type of roots for the equation.",
+        "demonstratedCapability": "Use the discriminant to calculate its value and classify two real irrational roots."
       }
     },
     {
       "id": "math.im3.example.1.6.040",
       "kind": "worked_example",
-      "title": "Example 5: Use the Discriminant",
+      "title": "Example 5 The Discriminant, Complex Roots",
       "domain": "math.im3",
       "sourceRefs": [
-        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-6, Example 5)"
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-6, Example 5)",
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=46"
       ],
       "reviewStatus": "draft",
       "metadata": {
@@ -739,7 +760,11 @@
         "lesson": "6",
         "exampleNumber": 5,
         "sourceLesson": "1-6",
-        "rawText": "1-6, Examples 4-5 — Use the Discriminant; Use the Discriminant"
+        "rawText": "Example 5 The Discriminant, Complex Roots\nExamine -5x² + 10x - 15 = 0.\nPart A Find the value of the discriminant for -5x² + 10x - 15 = 0.\na = -5, b = 10, c = -15\nb² - 4ac = (10)² - 4(-5)(-15)\n= 100 - 300\n= -200\nPart B Describe the number and type of roots for the equation.\nThe discriminant is nonzero, so there are two roots. The discriminant is negative, so the roots are complex.",
+        "pdfPage": 46,
+        "authoredTitle": "The Discriminant, Complex Roots",
+        "prompt": "Examine -5x² + 10x - 15 = 0. Part A Find the value of the discriminant for -5x² + 10x - 15 = 0. Part B Describe the number and type of roots for the equation.",
+        "demonstratedCapability": "Use the discriminant to calculate its value and classify two complex roots."
       }
     },
     {
@@ -835,10 +860,11 @@
     {
       "id": "math.im3.example.1.8.046",
       "kind": "worked_example",
-      "title": "Example 1: Solve by Substitution or Elimination",
+      "title": "Example 1: Solve a Linear-Quadratic System by Using Substitution",
       "domain": "math.im3",
       "sourceRefs": [
-        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-8, Example 1)"
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-8, Example 1)",
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=57"
       ],
       "reviewStatus": "draft",
       "metadata": {
@@ -847,16 +873,21 @@
         "lesson": "8",
         "exampleNumber": 1,
         "sourceLesson": "1-8",
-        "rawText": "1-8, Examples 1-4 — Solve by Substitution or Elimination; Solve by Substitution or Elimination; Use Systems to Solve Quadratic Equations; Apply to Civil Engineering"
+        "rawText": "1-8, Examples 1-4 — Solve by Substitution or Elimination; Solve by Substitution or Elimination; Use Systems to Solve Quadratic Equations; Apply to Civil Engineering",
+        "authoredTitle": "Solve a Linear-Quadratic System by Using Substitution",
+        "demonstratedCapability": "Solve a linear-quadratic system by substitution and report both ordered-pair solutions.",
+        "pdfPage": 57,
+        "prompt": "Solve the system of equations: x = 2y^2 + 3y + 1; -x + y = -1."
       }
     },
     {
       "id": "math.im3.example.1.8.047",
       "kind": "worked_example",
-      "title": "Example 2: Solve by Substitution or Elimination",
+      "title": "Example 2: Solve a Linear-Quadratic System by Using Elimination",
       "domain": "math.im3",
       "sourceRefs": [
-        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-8, Example 2)"
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-8, Example 2)",
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=58"
       ],
       "reviewStatus": "draft",
       "metadata": {
@@ -865,16 +896,21 @@
         "lesson": "8",
         "exampleNumber": 2,
         "sourceLesson": "1-8",
-        "rawText": "1-8, Examples 1-4 — Solve by Substitution or Elimination; Solve by Substitution or Elimination; Use Systems to Solve Quadratic Equations; Apply to Civil Engineering"
+        "rawText": "1-8, Examples 1-4 — Solve by Substitution or Elimination; Solve by Substitution or Elimination; Use Systems to Solve Quadratic Equations; Apply to Civil Engineering",
+        "authoredTitle": "Solve a Linear-Quadratic System by Using Elimination",
+        "demonstratedCapability": "Solve a linear-quadratic system by elimination and report both ordered-pair solutions.",
+        "pdfPage": 58,
+        "prompt": "Solve the system of equations: x^2 = y + 5; -x + y = 7."
       }
     },
     {
       "id": "math.im3.example.1.8.048",
       "kind": "worked_example",
-      "title": "Example 3: Use Systems to Solve Quadratic Equations",
+      "title": "Example 3: Use a System to Solve a Quadratic Equation",
       "domain": "math.im3",
       "sourceRefs": [
-        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-8, Example 3)"
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-8, Example 3)",
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=58"
       ],
       "reviewStatus": "draft",
       "metadata": {
@@ -883,16 +919,21 @@
         "lesson": "8",
         "exampleNumber": 3,
         "sourceLesson": "1-8",
-        "rawText": "1-8, Examples 1-4 — Solve by Substitution or Elimination; Solve by Substitution or Elimination; Use Systems to Solve Quadratic Equations; Apply to Civil Engineering"
+        "rawText": "1-8, Examples 1-4 — Solve by Substitution or Elimination; Solve by Substitution or Elimination; Use Systems to Solve Quadratic Equations; Apply to Civil Engineering",
+        "authoredTitle": "Use a System to Solve a Quadratic Equation",
+        "demonstratedCapability": "Rewrite a quadratic equation as a linear-quadratic system and use intersections to find the equation solutions.",
+        "pdfPage": 58,
+        "prompt": "Use a system of equations to solve x^2 - 2x + 6 = 4x + 1."
       }
     },
     {
       "id": "math.im3.example.1.8.049",
       "kind": "worked_example",
-      "title": "Example 4: Apply to Civil Engineering",
+      "title": "Example 4: Solve a Linear-Quadratic System by Graphing",
       "domain": "math.im3",
       "sourceRefs": [
-        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-8, Example 4)"
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-8, Example 4)",
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=59"
       ],
       "reviewStatus": "draft",
       "metadata": {
@@ -901,16 +942,21 @@
         "lesson": "8",
         "exampleNumber": 4,
         "sourceLesson": "1-8",
-        "rawText": "1-8, Examples 1-4 — Solve by Substitution or Elimination; Solve by Substitution or Elimination; Use Systems to Solve Quadratic Equations; Apply to Civil Engineering"
+        "rawText": "1-8, Examples 1-4 — Solve by Substitution or Elimination; Solve by Substitution or Elimination; Use Systems to Solve Quadratic Equations; Apply to Civil Engineering",
+        "authoredTitle": "Solve a Linear-Quadratic System by Graphing",
+        "demonstratedCapability": "Model a revenue condition as a linear-quadratic system, graph it, and interpret zero intersections in context.",
+        "pdfPage": 59,
+        "prompt": "A software developer determines that her company can model their revenue R from a given product in hundreds of thousands of dollars given the unit price of the product x in dollars with the function R = -0.1x^2 + 4x. Create a linear-quadratic system and solve it graphically to determine the price for which the company will earn $4.2 million."
       }
     },
     {
       "id": "math.im3.example.1.8.050",
       "kind": "worked_example",
-      "title": "Example 5: Solve by Graphing",
+      "title": "Example 5: Solve a Quadratic-Quadratic System Graphically",
       "domain": "math.im3",
       "sourceRefs": [
-        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-8, Example 5)"
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-8, Example 5)",
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=60"
       ],
       "reviewStatus": "draft",
       "metadata": {
@@ -919,16 +965,21 @@
         "lesson": "8",
         "exampleNumber": 5,
         "sourceLesson": "1-8",
-        "rawText": "1-8, Examples 5-7 — Solve by Graphing; Solve Quadratic-Quadratic Systems Algebraically; More Systems Leading to Quadratic Equations"
+        "rawText": "1-8, Examples 5-7 — Solve by Graphing; Solve Quadratic-Quadratic Systems Algebraically; More Systems Leading to Quadratic Equations",
+        "authoredTitle": "Solve a Quadratic-Quadratic System Graphically",
+        "demonstratedCapability": "Solve a system of two quadratic relations graphically by constructing a value table and identifying intersections.",
+        "pdfPage": 60,
+        "prompt": "Solve the system of equations by graphing: y = x^2; x = 1/5(y - 6)^2 + 6/5."
       }
     },
     {
       "id": "math.im3.example.1.8.051",
       "kind": "worked_example",
-      "title": "Example 6: Solve Quadratic-Quadratic Systems Algebraically",
+      "title": "Example 6: Solve a Quadratic-Quadratic System Algebraically",
       "domain": "math.im3",
       "sourceRefs": [
-        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-8, Example 6)"
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-8, Example 6)",
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=61"
       ],
       "reviewStatus": "draft",
       "metadata": {
@@ -937,16 +988,21 @@
         "lesson": "8",
         "exampleNumber": 6,
         "sourceLesson": "1-8",
-        "rawText": "1-8, Examples 5-7 — Solve by Graphing; Solve Quadratic-Quadratic Systems Algebraically; More Systems Leading to Quadratic Equations"
+        "rawText": "1-8, Examples 5-7 — Solve by Graphing; Solve Quadratic-Quadratic Systems Algebraically; More Systems Leading to Quadratic Equations",
+        "authoredTitle": "Solve a Quadratic-Quadratic System Algebraically",
+        "demonstratedCapability": "Solve a system of two quadratic equations algebraically by substitution and verify the ordered-pair solutions.",
+        "pdfPage": 61,
+        "prompt": "Solve the system of equations: 2x^2 - y = 4; y = -1/2x^2 + 6."
       }
     },
     {
       "id": "math.im3.example.1.8.052",
       "kind": "worked_example",
-      "title": "Example 7: More Systems Leading to Quadratic Equations",
+      "title": "Example 7: Use a System to Solve a Quadratic Equation",
       "domain": "math.im3",
       "sourceRefs": [
-        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-8, Example 7)"
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-8, Example 7)",
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=62"
       ],
       "reviewStatus": "draft",
       "metadata": {
@@ -955,7 +1011,11 @@
         "lesson": "8",
         "exampleNumber": 7,
         "sourceLesson": "1-8",
-        "rawText": "1-8, Examples 5-7 — Solve by Graphing; Solve Quadratic-Quadratic Systems Algebraically; More Systems Leading to Quadratic Equations"
+        "rawText": "1-8, Examples 5-7 — Solve by Graphing; Solve Quadratic-Quadratic Systems Algebraically; More Systems Leading to Quadratic Equations",
+        "authoredTitle": "Use a System to Solve a Quadratic Equation",
+        "demonstratedCapability": "Rewrite an equation as a system of two quadratic functions and use graph intersections to find the equation solutions.",
+        "pdfPage": 62,
+        "prompt": "Use a system of equations to solve 2x^2 - 3x + 8 = 11 - 4x^2."
       }
     },
     {
@@ -6190,7 +6250,9 @@
       "domain": "math.im3",
       "description": "Use the discriminant to determine the number and type of solutions",
       "sourceRefs": [
-        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md"
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md",
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=45",
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=48"
       ],
       "reviewStatus": "draft",
       "metadata": {

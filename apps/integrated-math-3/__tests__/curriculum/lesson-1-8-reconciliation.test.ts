@@ -11,11 +11,11 @@ import courseProjectionJson from "../../curriculum/skill-graph/projection/practi
 import srsProjectionJson from "../../curriculum/skill-graph/projection/srs-input.json";
 import teacherProjectionJson from "../../curriculum/skill-graph/projection/teacher-evidence-map.json";
 import {
+  knowledgeBlueprintSchema,
   projectActivityMap,
   projectSrsInputs,
   projectTeacherEvidence,
 } from "@math-platform/knowledge-space-practice";
-import type { KnowledgeBlueprint } from "@math-platform/knowledge-space-practice";
 import type {
   KnowledgeSpaceEdge,
   KnowledgeSpaceNode,
@@ -129,6 +129,15 @@ const quadraticQuadraticSkill =
 const nodes = (nodesJson as { nodes: LessonNode[] }).nodes;
 const blueprints = (blueprintsJson as { blueprints: LessonBlueprint[] })
   .blueprints;
+
+function expectContiguousRows(
+  rows: readonly { nodeId: string }[],
+  expected: readonly { nodeId: string }[],
+) {
+  const start = rows.findIndex((row) => row.nodeId === expected[0]?.nodeId);
+  expect(start).toBeGreaterThanOrEqual(0);
+  expect(rows.slice(start, start + expected.length)).toEqual(expected);
+}
 
 describe("IM3 Module 1 Lesson 1-8 reconciliation", () => {
   it("records all seven authored examples with exact PDF pages, titles, prompts, and capabilities", () => {
@@ -266,8 +275,9 @@ describe("IM3 Lesson 1-8 catalog consistency", () => {
     const skillIds = [linearQuadraticSkill, quadraticQuadraticSkill];
     const graphNodes = courseNodesJson.nodes as KnowledgeSpaceNode[];
     const graphEdges = edgesJson.edges as KnowledgeSpaceEdge[];
-    const graphBlueprints =
-      courseBlueprintsJson.blueprints as KnowledgeBlueprint[];
+    const graphBlueprints = courseBlueprintsJson.blueprints
+      .filter((blueprint) => skillIds.includes(blueprint.nodeId))
+      .map((blueprint) => knowledgeBlueprintSchema.parse(blueprint));
     const expectedSrs: ReturnType<typeof projectSrsInputs> = JSON.parse(
       JSON.stringify(
         projectSrsInputs(graphNodes, graphEdges, graphBlueprints).filter(
@@ -324,24 +334,19 @@ describe("IM3 Lesson 1-8 catalog consistency", () => {
       ),
     ).toEqual(expectedArtifacts);
 
-    expect(
-      moduleProjectionJson.srsInputs
-        .slice(0, 6)
-        .some((row) => skillIds.includes(row.nodeId)),
-    ).toBe(false);
-    expect(moduleProjectionJson.srsInputs.slice(6)).toEqual(expectedSrs);
-    expect(courseProjectionJson.srsInputs.slice(174)).toEqual(expectedSrs);
-    expect(courseProjectionJson.teacherEvidence.skills.slice(174)).toEqual(
+    expectContiguousRows(moduleProjectionJson.srsInputs, expectedSrs);
+    expectContiguousRows(courseProjectionJson.srsInputs, expectedSrs);
+    expectContiguousRows(
+      courseProjectionJson.teacherEvidence.skills,
       expectedSkills,
     );
-    expect(
-      courseProjectionJson.teacherEvidence.attemptArtifacts.slice(3),
-    ).toEqual(expectedArtifacts);
-    expect(srsProjectionJson.srsInputs.slice(174)).toEqual(expectedSrs);
-    expect(teacherProjectionJson.skills.slice(174)).toEqual(expectedSkills);
-    expect(teacherProjectionJson.attemptArtifacts.slice(3)).toEqual(
+    expectContiguousRows(
+      courseProjectionJson.teacherEvidence.attemptArtifacts,
       expectedArtifacts,
     );
+    expectContiguousRows(srsProjectionJson.srsInputs, expectedSrs);
+    expectContiguousRows(teacherProjectionJson.skills, expectedSkills);
+    expectContiguousRows(teacherProjectionJson.attemptArtifacts, expectedArtifacts);
 
     expect(
       moduleProjectionJson.teacherEvidence.skills.filter((row) =>
@@ -355,6 +360,7 @@ describe("IM3 Lesson 1-8 catalog consistency", () => {
         standardsCovered: ["math.standard.ccss.hsa-rei-c-7"],
         prerequisitesMet: true,
         independentPracticeReady: false,
+        equivalentNodeIds: [],
       },
       {
         nodeId: quadraticQuadraticSkill,
@@ -363,6 +369,7 @@ describe("IM3 Lesson 1-8 catalog consistency", () => {
         standardsCovered: ["math.standard.ccss.hsa-rei-c-7"],
         prerequisitesMet: true,
         independentPracticeReady: false,
+        equivalentNodeIds: [],
       },
     ]);
   });

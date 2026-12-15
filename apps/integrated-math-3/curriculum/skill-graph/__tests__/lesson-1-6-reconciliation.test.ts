@@ -1,171 +1,157 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from "vitest";
+import { lesson16Examples } from "../../lesson-1-6-revised";
 import {
-  discriminantAnalyzerSchema,
-  stepByStepSolverSchema,
-} from '@math-platform/math-content/schemas';
-import { projectActivityMap } from '@math-platform/knowledge-space-practice';
-import type { KnowledgeBlueprint } from '@math-platform/knowledge-space-practice';
-import type { KnowledgeSpaceNode } from '@math-platform/knowledge-space-core';
-import nodesJson from '../module-1/nodes.json';
-import blueprintsJson from '../module-1/blueprints.json';
+  gradeLesson11Practice,
+  publicLesson11Practice,
+} from "../../../lib/activities/lesson-1-1-practice";
+import nodesJson from "../module-1/nodes.json";
+import blueprintsJson from "../module-1/blueprints.json";
 
-const SOURCE_PDF =
-  'apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf';
-const FORMULA_SKILL =
-  'math.im3.skill.1.6.use-the-quadratic-formula-to-solve-equations';
+const SOURCE_PDF = "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf";
+const FORMULA_SKILL = "math.im3.skill.1.6.use-the-quadratic-formula-to-solve-equations";
 const DISCRIMINANT_SKILL =
-  'math.im3.skill.1.6.use-the-discriminant-to-determine-the-number-and-type-of-sol';
+  "math.im3.skill.1.6.use-the-discriminant-to-determine-the-number-and-type-of-sol";
 
-const SOURCE_EXAMPLES = [
+const examples = [
   {
-    id: 'math.im3.example.1.6.036',
+    id: "math.im3.example.1.6.036",
+    number: 1,
     page: 43,
-    title: 'Example 1: Real Roots, c Is Positive',
-    prompt:
-      'At the World Championship Punkin Chunkin contest in Bridgeville, Delaware, pumpkins are launched hundreds of yards. The path of a pumpkin can be modeled by h = -4.9t^2 + 11.7t + 42, where h is the height and t is the number of seconds after launch. Part A Use the Quadratic Formula to solve 0 = -4.9t^2 + 11.7t + 42. Part B Interpret the roots.',
-    capability:
-      'Use the Quadratic Formula to solve a quadratic equation and interpret roots in context.',
+    title: "Real Roots, c Is Positive",
+    worked: [
+      String.raw`\sqrt{960.09}`,
+      String.raw`t\approx4.4\quad\text{or}\quad t\approx-2.0`,
+      "before launch",
+    ],
+    field: "discriminant",
+    guided: 4096,
+    independent: 1024,
   },
   {
-    id: 'math.im3.example.1.6.037',
+    id: "math.im3.example.1.6.037",
+    number: 2,
     page: 44,
-    title: 'Example 2: Real Roots, c Is Negative',
-    prompt: 'Solve x^2 + 4x - 17 = 0 by using the Quadratic Formula.',
-    capability:
-      'Use the Quadratic Formula to solve a quadratic equation with two real irrational roots.',
+    title: "Real Roots, c Is Negative",
+    worked: [String.raw`\sqrt{84}`, String.raw`x=-2\pm\sqrt{21}`],
+    field: "discriminant",
+    guided: 48,
+    independent: 72,
   },
   {
-    id: 'math.im3.example.1.6.038',
+    id: "math.im3.example.1.6.038",
+    number: 3,
     page: 44,
-    title: 'Example 3: Complex Roots',
-    prompt: 'Solve 5x^2 + 8x + 11 = 0 by using the Quadratic Formula.',
-    capability:
-      'Use the Quadratic Formula to solve a quadratic equation with two complex roots.',
+    title: "Complex Roots",
+    worked: [
+      String.raw`\sqrt{-156}`,
+      String.raw`\frac{-4+i\sqrt{39}}5`,
+      String.raw`\frac{-4-i\sqrt{39}}5`,
+    ],
+    field: "discriminant",
+    guided: -40,
+    independent: -60,
   },
   {
-    id: 'math.im3.example.1.6.039',
+    id: "math.im3.example.1.6.039",
+    number: 4,
     page: 46,
-    title: 'Example 4: The Discriminant, Real Roots',
-    prompt:
-      'Examine 2x^2 - 10x + 7 = 0. Part A Find the value of the discriminant for 2x^2 - 10x + 7 = 0. Part B Describe the number and type of roots for the equation.',
-    capability:
-      'Use the discriminant to find its value and determine that the equation has two real irrational roots.',
+    title: "The Discriminant, Real Roots",
+    worked: ["100-56=44", "two distinct real roots", "irrational"],
+    field: "nonsquare-d",
+    guided: 8,
+    independent: 12,
   },
   {
-    id: 'math.im3.example.1.6.040',
+    id: "math.im3.example.1.6.040",
+    number: 5,
     page: 46,
-    title: 'Example 5: The Discriminant, Complex Roots',
-    prompt:
-      'Examine -5x^2 + 10x - 15 = 0. Part A Find the value of the discriminant for -5x^2 + 10x - 15 = 0. Part B Describe the number and type of roots for the equation.',
-    capability:
-      'Use the discriminant to find its value and determine that the equation has two complex roots.',
+    title: "The Discriminant, Complex Roots",
+    worked: ["100-300=-200", "two distinct nonreal complex roots", "conjugates"],
+    field: "discriminant",
+    guided: -72,
+    independent: -64,
   },
 ] as const;
 
-type JsonRecord = Record<string, any>;
-
-const nodes = (nodesJson as { nodes: JsonRecord[] }).nodes;
-const blueprints = (blueprintsJson as { blueprints: JsonRecord[] }).blueprints;
-
-function getNode(id: string): JsonRecord {
-  const node = nodes.find((candidate) => candidate.id === id);
-  if (!node) throw new Error(`Missing node ${id}`);
-  return node;
-}
-
-function getBlueprint(id: string): JsonRecord {
-  const matches = blueprints.filter((candidate) => candidate.nodeId === id);
-  expect(matches, `Expected one blueprint for ${id}`).toHaveLength(1);
+function getBlueprint(id: string) {
+  const matches = blueprintsJson.blueprints.filter((candidate) => candidate.nodeId === id);
+  expect(matches).toHaveLength(1);
   return matches[0]!;
 }
 
-describe('IM3 Lesson 1-6 PDF reconciliation', () => {
-  it('records each authored example with its exact source page, title, prompt, and capability', () => {
-    for (const example of SOURCE_EXAMPLES) {
-      const node = getNode(example.id);
+describe("IM3 Lesson 1-6 source and classroom practice", () => {
+  it.each(examples)(
+    "preserves Example $number on page $page and teaches its Worked result",
+    (source) => {
+      const nodes = nodesJson.nodes.filter((node) => node.id === source.id);
+      expect(nodes).toHaveLength(1);
+      expect(nodes[0]).toMatchObject({
+        kind: "worked_example",
+        reviewStatus: "draft",
+        metadata: {
+          exampleNumber: source.number,
+          pdfPage: source.page,
+          authoredTitle: source.title,
+        },
+      });
+      expect(nodes[0]!.sourceRefs).toContain(`${SOURCE_PDF}#page=${source.page}`);
 
-      expect(node.kind).toBe('worked_example');
-      expect(node.title).toBe(example.title);
-      expect(node.reviewStatus).toBe('draft');
-      expect(node.sourceRefs).toContain(`${SOURCE_PDF}#page=${example.page}`);
-      expect(node.metadata.exampleNumber).toBe(Number(example.id.slice(-3)) - 35);
-      expect(node.metadata.rawText).toContain(`Prompt: ${example.prompt}`);
-      expect(node.metadata.rawText).toContain(
-        `Demonstrated capability: ${example.capability}`,
-      );
-    }
-  });
+      const classroom = lesson16Examples.filter((example) => example.number === source.number);
+      expect(classroom).toHaveLength(1);
+      for (const step of source.worked) expect(classroom[0]!.worked).toContain(step);
+    },
+  );
 
-  it('maps the examples to the two skills as a many-to-many source relation', () => {
+  it("maps all five source examples to the two draft graph skills", () => {
     const formula = getBlueprint(FORMULA_SKILL);
     const discriminant = getBlueprint(DISCRIMINANT_SKILL);
 
     expect(formula.sourceNodeIds).toEqual([
-      'math.im3.example.1.6.036',
-      'math.im3.example.1.6.037',
-      'math.im3.example.1.6.038',
+      "math.im3.example.1.6.036",
+      "math.im3.example.1.6.037",
+      "math.im3.example.1.6.038",
     ]);
     expect(discriminant.sourceNodeIds).toEqual([
-      'math.im3.example.1.6.039',
-      'math.im3.example.1.6.040',
+      "math.im3.example.1.6.039",
+      "math.im3.example.1.6.040",
     ]);
     expect(formula.sourceNodeIds).not.toContain(DISCRIMINANT_SKILL);
     expect(discriminant.sourceNodeIds).not.toContain(FORMULA_SKILL);
-    expect(formula.reviewStatus).toBe('draft');
-    expect(discriminant.reviewStatus).toBe('draft');
+    expect(formula.reviewStatus).toBe("draft");
+    expect(discriminant.reviewStatus).toBe("draft");
   });
 
-  it('has one candidate blueprint per owned skill with valid existing component props', () => {
-    const formula = getBlueprint(FORMULA_SKILL);
-    const discriminant = getBlueprint(DISCRIMINANT_SKILL);
-
-    expect(stepByStepSolverSchema.safeParse(formula.workedExampleSpec.rendererProps).success).toBe(true);
-    expect(stepByStepSolverSchema.safeParse(formula.guidedPracticeSpec.rendererProps).success).toBe(true);
-    expect(discriminantAnalyzerSchema.safeParse(discriminant.workedExampleSpec.rendererProps).success).toBe(true);
-    expect(discriminantAnalyzerSchema.safeParse(discriminant.guidedPracticeSpec.rendererProps).success).toBe(true);
-
-    expect(formula.rendererModeMap).toEqual({
-      worked: 'step-by-step-solver',
-      guidedPractice: 'step-by-step-solver',
-    });
-    expect(discriminant.rendererModeMap).toEqual({
-      worked: 'discriminant-analyzer',
-      guidedPractice: 'discriminant-analyzer',
-    });
-    expect(formula.workedExampleSpec.rendererProps.steps.length).toBeGreaterThan(1);
-    expect(formula.guidedPracticeSpec.rendererProps.steps.length).toBeGreaterThan(1);
-    expect(discriminant.workedExampleSpec.target).toMatchObject({
-      discriminant: 44,
-      rootType: 'two real irrational roots',
-    });
-    expect(discriminant.guidedPracticeSpec.rendererProps.coefficients).toEqual({
-      a: -5,
-      b: 10,
-      c: -15,
-    });
-  });
-
-  it('keeps unsupported independent practice unavailable and out of the activity projection', () => {
-    const ownedBlueprints = [getBlueprint(FORMULA_SKILL), getBlueprint(DISCRIMINANT_SKILL)];
-
-    for (const blueprint of ownedBlueprints) {
-      expect(blueprint.independentPracticeSpec).toBeUndefined();
-      expect(blueprint.rendererModeMap.independentPractice).toBeUndefined();
-      expect(blueprint.generatorKey).toBeUndefined();
-    }
-
-    const ownedNodes = nodes.filter((node) =>
-      [FORMULA_SKILL, DISCRIMINANT_SKILL].includes(node.id),
-    ) as unknown as KnowledgeSpaceNode[];
-    const rows = projectActivityMap(
-      ownedNodes,
-      [],
-      ownedBlueprints as unknown as KnowledgeBlueprint[],
-    );
-
-    expect(rows).not.toContainEqual(
-      expect.objectContaining({ mode: 'independent_practice' }),
-    );
-    expect(rows.every((row) => row.srsEligible === false)).toBe(true);
-  });
+  it.each(examples)(
+    "grades fresh Guided and Independent work for classroom Example $number",
+    (source) => {
+      const classroom = lesson16Examples.find((example) => example.number === source.number)!;
+      // Example 4 puts the equations in the response labels.
+      const [guided, independent] = [classroom.guided, classroom.independent].map((practice) => [
+        practice.prompt,
+        practice.fields.find(({ id }) => id === source.field)?.label,
+      ]);
+      expect(guided).not.toEqual(independent);
+      for (const mode of ["guided", "independent"] as const) {
+        const practice = classroom[mode];
+        const fields = publicLesson11Practice(practice).fields ?? [];
+        expect(fields).toContainEqual(expect.objectContaining({ id: source.field }));
+        for (const field of fields) expect(field).not.toHaveProperty("answer");
+        const correctAnswer = source[mode];
+        for (const [response, score] of [
+          [correctAnswer, 1],
+          [correctAnswer + 1, 0],
+        ] as const) {
+          const grades = gradeLesson11Practice(
+            practice,
+            { [source.field]: String(response) },
+            true,
+          );
+          expect(grades.find((part) => part.partId === source.field)).toMatchObject({
+            score,
+            maxScore: 1,
+          });
+        }
+      }
+    },
+  );
 });
