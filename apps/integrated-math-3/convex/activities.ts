@@ -291,54 +291,6 @@ export const submitSpreadsheet = internalMutation({
 });
 
 /**
- * Internal mutation that bumps a student's mastery for a competency
- * standard by `masteryIncrement` (clamped to 100). Patches the existing
- * `student_competency` row, or inserts a new one starting at the supplied
- * increment.
- * @returns {Promise<{ newLevel: number }>} The new mastery level (0..100)
- */
-export const updateCompetency = internalMutation({
-  args: {
-    studentId: v.id("profiles"),
-    standardId: v.id("competency_standards"),
-    activityId: v.id("activities"),
-    masteryIncrement: v.number(),
-  },
-  handler: async (ctx, args) => {
-    const now = Date.now();
-
-    const existingCompetency = await ctx.db
-      .query("student_competency")
-      .withIndex("by_student_and_standard", (q) =>
-        q.eq("studentId", args.studentId).eq("standardId", args.standardId),
-      )
-      .unique();
-
-    if (existingCompetency) {
-      const newLevel = Math.min(existingCompetency.masteryLevel + args.masteryIncrement, 100);
-      await ctx.db.patch(existingCompetency._id, {
-        masteryLevel: newLevel,
-        evidenceActivityId: args.activityId,
-        lastUpdated: now,
-        updatedBy: args.studentId,
-      });
-      return { newLevel };
-    } else {
-      await ctx.db.insert("student_competency", {
-        studentId: args.studentId,
-        standardId: args.standardId,
-        masteryLevel: args.masteryIncrement,
-        evidenceActivityId: args.activityId,
-        lastUpdated: now,
-        createdAt: now,
-        updatedBy: args.studentId,
-      });
-      return { newLevel: args.masteryIncrement };
-    }
-  },
-});
-
-/**
  * Internal query that returns the minimal profile projection used by
  * teacher-facing session keys (`id`, `role`, `organizationId`).
  * @returns {Promise<{ id: Id<"profiles">; role: 'student'|'teacher'|'admin'|'parent'; organizationId: Id<"organizations"> } | null>} Minimal profile payload, or null
@@ -2623,35 +2575,40 @@ async function legacySubmitActivityHandler(ctx: MutationCtx, args: LegacySubmiss
     graded.maxScore !== undefined &&
     storedSubmissionData.status === "graded";
   if (!isIm3TeacherLedActivity && !isIm3WorkedSource && hasServerGrade) {
-    if (activity.standardId) {
-      const existingCompetency = await ctx.db
+    // Keep a single activity score. Repeated partial answers cannot add up to mastery.
+    const standardId = activity.standardId;
+    const maxScore = graded.maxScore ?? 0;
+    const assisted = args.submissionData.parts.some(
+      (part) => (part.hintsUsed ?? 0) > 0 || (part.revealStepsSeen ?? 0) > 0,
+    );
+    if (
+      standardId &&
+      maxScore > 0 &&
+      storedSubmissionData.mode === "independent_practice" &&
+      activity.learningEvidenceMode !== "worked_example" &&
+      !assisted
+    ) {
+      const existing = await ctx.db
         .query("student_competency")
         .withIndex("by_student_and_standard", (q) =>
-          q.eq("studentId", args.userId).eq("standardId", activity.standardId!),
+          q.eq("studentId", args.userId).eq("standardId", standardId),
         )
         .unique();
-
-      const score = graded.score ?? 0;
-      const maxScore = graded.maxScore ?? 0;
-      const percentage = maxScore > 0 ? (score / maxScore) * 100 : 0;
-      const masteryIncrement = Math.round(percentage);
-      if (existingCompetency) {
-        await ctx.db.patch(existingCompetency._id, {
-          masteryLevel: Math.min(existingCompetency.masteryLevel + masteryIncrement, 100),
-          evidenceActivityId: args.activityId,
-          lastUpdated: now,
-          updatedBy: args.userId,
-        });
-      } else {
+      const score = {
+        masteryLevel: Math.min(100, Math.round(((graded.score ?? 0) / maxScore) * 100)),
+        evidenceActivityId: args.activityId,
+        lastUpdated: now,
+        updatedBy: args.userId,
+      };
+      if (!existing) {
         await ctx.db.insert("student_competency", {
           studentId: args.userId,
-          standardId: activity.standardId,
-          masteryLevel: Math.min(masteryIncrement, 100),
-          evidenceActivityId: args.activityId,
-          lastUpdated: now,
+          standardId,
+          ...score,
           createdAt: now,
-          updatedBy: args.userId,
         });
+      } else if (existing.updatedBy === args.userId) {
+        await ctx.db.patch(existing._id, score);
       }
     }
 

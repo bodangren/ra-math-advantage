@@ -11,7 +11,7 @@ interface StudentCompetencyDetailGridProps {
 }
 
 /**
- * Renders a table of a single student's mastery levels across all standards.
+ * Renders a table of a single student's recorded scores across all standards.
  *
  * @param {StudentCompetencyDetailGridProps} props - Student competency detail configuration.
  * @returns {JSX.Element} A styled competency detail grid.
@@ -36,6 +36,10 @@ export function StudentCompetencyDetailGrid({ detail }: StudentCompetencyDetailG
         <p className="text-sm text-muted-foreground">
           {competencies.length} standard{competencies.length !== 1 ? "s" : ""}
         </p>
+        <p className="text-sm text-muted-foreground">
+          Check independent work for the full standard before reporting mastery. Older scores can
+          include points from several attempts.
+        </p>
       </section>
 
       <div className="rounded-xl border border-border overflow-x-auto">
@@ -49,7 +53,7 @@ export function StudentCompetencyDetailGrid({ detail }: StudentCompetencyDetailG
                 Description
               </th>
               <th scope="col" className="text-center px-4 py-3 font-medium text-muted-foreground">
-                Mastery Level
+                Recorded score
               </th>
               <th scope="col" className="text-left px-4 py-3 font-medium text-muted-foreground">
                 Unit

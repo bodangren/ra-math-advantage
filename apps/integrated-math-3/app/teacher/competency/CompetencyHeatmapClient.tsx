@@ -42,14 +42,15 @@ export default function CompetencyHeatmapClient({ heatmapData }: CompetencyHeatm
         <h1 className="text-3xl font-display font-bold text-foreground">Competency Heatmap</h1>
         <p className="text-sm text-muted-foreground">
           {rows.length} student{rows.length !== 1 ? "s" : ""} · {standards.length} standard
-          {standards.length !== 1 ? "s" : ""} · Color indicates mastery level:{" "}
+          {standards.length !== 1 ? "s" : ""} · Recorded scores{" "}
           {<span className="ml-1 text-green-600 font-medium">green</span>} ≥80%,{" "}
           {<span className="text-yellow-600 font-medium">yellow</span>} 50-79%,{" "}
           {<span className="text-red-600 font-medium">red</span>} &lt;50%,{" "}
           {<span className="text-gray-400 font-medium">gray</span>} no data
         </p>
         <p className="text-xs text-muted-foreground">
-          Click a student row or cell to view detailed competency data.
+          Select a student to review the evidence. An activity score alone cannot establish mastery
+          of a standard.
         </p>
       </header>
 

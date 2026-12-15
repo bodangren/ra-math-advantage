@@ -27,7 +27,7 @@ function sortRowsByName(rows: CompetencyHeatmapRow[]): CompetencyHeatmapRow[] {
 }
 
 /**
- * Renders a sortable heatmap table of student mastery per competency standard.
+ * Renders a sortable heatmap table of student scores by standard.
  *
  * @param {CompetencyHeatmapGridProps} props - Competency heatmap grid configuration.
  * @returns {JSX.Element} A styled heatmap grid.
@@ -69,7 +69,7 @@ export function CompetencyHeatmapGrid({
     >
       <table
         className="w-full text-xs"
-        aria-label="Competency heatmap — student mastery by standard"
+        aria-label="Competency heatmap — recorded scores by standard"
       >
         <thead className="bg-muted/50 border-b border-border">
           <tr>

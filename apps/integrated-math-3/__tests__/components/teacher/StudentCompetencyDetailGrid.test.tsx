@@ -68,6 +68,12 @@ describe("StudentCompetencyDetailGrid", () => {
       expect(screen.getByText("F-IF.7")).toBeInTheDocument();
     });
 
+    it("distinguishes recorded scores from evidence of full mastery", () => {
+      render(<StudentCompetencyDetailGrid detail={createMockDetail()} />);
+      expect(screen.getByRole("columnheader", { name: "Recorded score" })).toBeVisible();
+      expect(screen.getByText(/Check independent work for the full standard/)).toBeVisible();
+    });
+
     it("renders mastery percentages", () => {
       const detail = createMockDetail();
       render(<StudentCompetencyDetailGrid detail={detail} />);
