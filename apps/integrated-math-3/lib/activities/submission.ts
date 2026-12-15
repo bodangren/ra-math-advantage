@@ -35,6 +35,7 @@ export interface SubmitActivityInput {
 }
 
 export interface LessonPracticeReceipt {
+  review?: "divide" | "constant" | "balance" | "shift" | "imaginary" | "branches";
   answers: Record<string, unknown>;
   parts: { partId: string; isCorrect: boolean }[];
   score: number;

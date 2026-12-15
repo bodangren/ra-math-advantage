@@ -37,6 +37,45 @@ describe("lesson practice receipt", () => {
     expect(screen.getByText("Incorrect")).toBeVisible();
   });
 
+  it("checks the specific prerequisite and returns to a fresh problem without new credit", async () => {
+    const submit = vi.fn().mockResolvedValue({ ...receipt, review: "constant" });
+    render(
+      <Lesson11PracticeActivity
+        activityId="one"
+        mode="practice"
+        fields={fields}
+        onSubmit={submit}
+      />,
+    );
+    expect(screen.queryByText("Check the constant")).toBeNull();
+    fireEvent.change(screen.getByLabelText("First answer"), { target: { value: "7" } });
+    fireEvent.change(screen.getByLabelText("Second answer"), { target: { value: "4" } });
+    fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+    expect(await screen.findByText("Check the constant")).toBeVisible();
+    const input = screen.getByLabelText("Value of c");
+    const check = screen.getByRole("button", { name: "Check step" });
+    fireEvent.change(input, { target: { value: "5" } });
+    fireEvent.click(check);
+    expect(screen.getByText(/Square half/)).toBeVisible();
+    fireEvent.change(input, { target: { value: "25" } });
+    fireEvent.click(check);
+    expect(screen.getByText("Try another quadratic")).toBeVisible();
+    for (const [label, value] of [
+      ["Number added to both sides", "4"],
+      ["Right side of the squared equation", "-7"],
+      ["Real part", "2"],
+      ["Positive radicand", "7"],
+      ["Positive imaginary coefficient", "1"],
+      ["Negative imaginary coefficient", "-1"],
+    ]) {
+      fireEvent.change(screen.getByLabelText(label), { target: { value } });
+    }
+    fireEvent.click(screen.getByRole("button", { name: "Check solution" }));
+    expect(screen.getByText(/Both roots are correct/)).toBeVisible();
+    expect(screen.getByText("Score 1 of 2")).toBeVisible();
+    expect(submit).toHaveBeenCalledOnce();
+  });
+
   it("preserves the first submission when the save fails", async () => {
     const submit = vi
       .fn()

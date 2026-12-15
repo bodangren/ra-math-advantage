@@ -39,6 +39,7 @@ import {
   reconstructSinusoid,
 } from "@/lib/activities/trigonometric-plot";
 import { StandardPositionAngle } from "./StandardPositionAngle";
+import { QuadraticReview } from "./QuadraticReview";
 import { PopulationStatisticsTool } from "./PopulationStatisticsTool";
 import { PracticeSimulation } from "./PracticeSimulation";
 import {
@@ -1710,6 +1711,7 @@ export function Lesson11PracticeActivity({
           {receipt ? `Score ${receipt.score} of ${receipt.maxScore}` : "Responses submitted."}
         </p>
       )}
+      {receipt?.review && <QuadraticReview step={receipt.review} />}
     </form>
   );
 }

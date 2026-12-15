@@ -51,6 +51,24 @@ describe("Lesson 1.5 server grading", () => {
     expect(grade(8, "independent", { ...answers, "negative-branch": 1 }).score).toBe(6);
   });
 
+  it.each([
+    ["guided", "2", "-2"],
+    ["independent", "3", "-10"],
+  ] as const)("recognizes the same completed square in %s work", (mode, shift, rhs) => {
+    const fields = lesson15Examples.find((example) => example.number === 8)![mode].fields;
+    const answers = Object.fromEntries(
+      fields.map(({ id, answer }) => [id, Array.isArray(answer) ? answer[0] : answer]),
+    );
+    for (const form of [
+      `(${shift}+x)^2=${rhs}`,
+      `${rhs}=(x+${shift})^2`,
+      `${rhs}=(${shift}+x)^2`,
+    ]) {
+      expect(grade(8, mode, { ...answers, "squared-form": form }).score).toBe(7);
+    }
+    expect(grade(8, mode, { ...answers, "squared-form": `(x-${shift})^2=${rhs}` }).score).toBe(6);
+  });
+
   it("checks the independent firework model and its interpretation", () => {
     const answers = {
       "standard-form": "h(t) = -16t^2 + 112t + 6",

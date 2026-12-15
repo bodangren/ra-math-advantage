@@ -2485,6 +2485,7 @@ async function legacySubmitActivityHandler(ctx: MutationCtx, args: LegacySubmiss
     const receipt =
       activity.componentKey === LESSON11_COMPONENT
         ? lessonPracticeReceipt(
+            activity.stableActivityId,
             existingSubmission.submissionData,
             existingSubmission.score,
             existingSubmission.maxScore,
@@ -2625,7 +2626,12 @@ async function legacySubmitActivityHandler(ctx: MutationCtx, args: LegacySubmiss
 
   const receipt =
     activity.componentKey === LESSON11_COMPONENT
-      ? lessonPracticeReceipt(storedSubmissionData, graded.score, graded.maxScore)
+      ? lessonPracticeReceipt(
+          activity.stableActivityId,
+          storedSubmissionData,
+          graded.score,
+          graded.maxScore,
+        )
       : null;
   return {
     ...(receipt ? { receipt } : {}),
@@ -2775,20 +2781,55 @@ export const getLesson16QuizReceipt = internalQuery({
 });
 
 const lessonPracticeReceiptValidator = v.object({
+  review: v.optional(
+    v.union(
+      v.literal("divide"),
+      v.literal("constant"),
+      v.literal("balance"),
+      v.literal("shift"),
+      v.literal("imaginary"),
+      v.literal("branches"),
+    ),
+  ),
   answers: v.record(v.string(), v.any()),
   parts: v.array(v.object({ partId: v.string(), isCorrect: v.boolean() })),
   score: v.number(),
   maxScore: v.number(),
 });
 
+// A later error can follow from the first incorrect step. Offer one check.
+// Never infer a failure from an absent grade or write mastery from a review.
+function quadraticReview(parts: Doc<"activity_submissions">["submissionData"]["parts"]) {
+  const grades = new Map(parts.map(({ partId, isCorrect }) => [partId, isCorrect]));
+  for (const [part, check] of [
+    ["normalized", "divide"],
+    ["square-term", "constant"],
+    ["squared-form", "balance"],
+    ["real-part", "shift"],
+    ["radicand", "imaginary"],
+    ["positive-branch", "branches"],
+    ["negative-branch", "branches"],
+  ] as const) {
+    const grade = grades.get(part);
+    if (grade !== true) return grade === false ? check : undefined;
+  }
+}
+
 function lessonPracticeReceipt(
+  stableActivityId: string | undefined,
   submissionData: Doc<"activity_submissions">["submissionData"],
   score: number | undefined,
   maxScore: number | undefined,
 ) {
   if (submissionData.status !== "graded" || score === undefined || maxScore === undefined)
     return null;
+  const review =
+    stableActivityId === "math.im3.lesson.1.5.example-8.independent" &&
+    submissionData.mode === "independent_practice"
+      ? quadraticReview(submissionData.parts)
+      : undefined;
   return {
+    ...(review ? { review } : {}),
     answers: submissionData.answers,
     parts: submissionData.parts.flatMap(({ partId, isCorrect }) =>
       typeof isCorrect === "boolean" ? [{ partId, isCorrect }] : [],
@@ -2812,7 +2853,12 @@ export const getLessonPracticeReceipt = internalQuery({
       .order("desc")
       .first();
     if (!row) return null;
-    return lessonPracticeReceipt(row.submissionData, row.score, row.maxScore);
+    return lessonPracticeReceipt(
+      activity.stableActivityId,
+      row.submissionData,
+      row.score,
+      row.maxScore,
+    );
   },
 });
 

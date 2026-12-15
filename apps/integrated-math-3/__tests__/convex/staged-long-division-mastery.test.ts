@@ -56,7 +56,7 @@ const answers = {
   restriction: "-5",
 };
 
-function submissionRequest() {
+function submissionRequest(responses: Record<string, string> = answers) {
   return new Request("http://localhost/api/activities/submit", {
     method: "POST",
     headers: { "Idempotency-Key": "fixture-long-division", "content-type": "application/json" },
@@ -67,8 +67,8 @@ function submissionRequest() {
       status: "submitted",
       attemptNumber: 1,
       submittedAt,
-      answers,
-      parts: Object.entries(answers).map(([partId, rawAnswer]) => ({ partId, rawAnswer })),
+      answers: responses,
+      parts: Object.entries(responses).map(([partId, rawAnswer]) => ({ partId, rawAnswer })),
     }),
   });
 }
@@ -259,6 +259,39 @@ describe("isolated staged long-division evidence", () => {
     vi.useRealTimers();
     vi.restoreAllMocks();
     vi.resetAllMocks();
+  });
+
+  it.each([
+    ["normalized", "divide"],
+    ["square-term", "constant"],
+    ["squared-form", "balance"],
+    ["real-part", "shift"],
+    ["radicand", "imaginary"],
+    ["positive-branch", "branches"],
+    ["negative-branch", "branches"],
+    ["none", undefined],
+  ])("returns only the relevant review after a %s error and replay", async (part, review) => {
+    const setup = fixture();
+    setup.rows("activities")[0].stableActivityId = "math.im3.lesson.1.5.example-8.independent";
+    const response: Record<string, string> = {
+      normalized: "x^2+6x+19=0",
+      "square-term": "9",
+      "squared-form": "(x+3)^2=-10",
+      "real-part": "-3",
+      radicand: "10",
+      "positive-branch": "1",
+      "negative-branch": "-1",
+    };
+    if (part !== "none") response[part] = "20";
+    if (part === "square-term") response["negative-branch"] = "20";
+    const result = await (await POST(submissionRequest(response))).json();
+    expect(result.success).toBe(true);
+    expect(result.receipt.review).toBe(review);
+    expect((await (await GET(receiptRequest())).json()).receipt).toEqual(result.receipt);
+    expect(await (await POST(submissionRequest(response))).json()).toEqual(result);
+    expect(setup.rows("activity_submissions")).toHaveLength(1);
+    expect(setup.scheduled).toHaveLength(1);
+    expect(setup.rows("student_competency")).toEqual([]);
   });
 
   it("projects the exact staged skill as history after the third fixture variant", async () => {
