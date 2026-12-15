@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { quadraticFormulaActivitySchema } from "../schemas";
 import {
   SCHEMA_REGISTRY,
   getPropsSchema,
@@ -391,6 +392,14 @@ describe("Schema rejections (invalid inputs)", () => {
 
 describe("SCHEMA_REGISTRY dispatch", () => {
   const allKeys: ActivityComponentKey[] = [
+    "quadratic-formula",
+    "interval-classification",
+    "least-polynomial-degree",
+    "polynomial-end-behavior",
+    "polynomial-equation-end-behavior",
+    "polynomial-inequality-sign-chart",
+    "polynomial-limit-notation-end-behavior",
+    "real-zeros-and-multiplicities",
     "concavity-from-rate-change",
     "graphing-explorer",
     "step-by-step-solver",
@@ -432,7 +441,9 @@ describe("SCHEMA_REGISTRY dispatch", () => {
     expect(getPropsSchema("unknown-component")).toBeUndefined();
   });
 
-  it("SCHEMA_REGISTRY has exactly twenty-five entries", () => {
-    expect(Object.keys(SCHEMA_REGISTRY)).toHaveLength(25);
+  it("registers all 26 component schemas and dispatches the quadratic formula schema", () => {
+    expect(allKeys).toHaveLength(26);
+    expect(Object.keys(SCHEMA_REGISTRY).sort()).toEqual([...allKeys].sort());
+    expect(getPropsSchema("quadratic-formula")).toBe(quadraticFormulaActivitySchema);
   });
 });

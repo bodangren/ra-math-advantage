@@ -20,9 +20,10 @@ import {
 } from "../index";
 
 describe("math-content package scaffold", () => {
-  it("all 25 activity schemas are registered", () => {
+  it("all 26 activity schemas are registered", () => {
     const keys = Object.keys(SCHEMA_REGISTRY);
-    expect(keys).toHaveLength(25);
+    expect(keys).toHaveLength(26);
+    expect(keys).toContain("quadratic-formula");
     expect(keys).toContain("concavity-from-rate-change");
     expect(keys).toContain("comprehension-quiz");
     expect(keys).toContain("fill-in-the-blank");

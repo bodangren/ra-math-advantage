@@ -148,9 +148,9 @@ describe("Activity Schemas Integration", () => {
     expect(parsed.equation).toBe("x^2 + 3x + 2 = 0");
   });
 
-  it("schema registry has all 25 keys", () => {
+  it("schema registry has all 26 keys", () => {
     const keys = Object.keys(SCHEMA_REGISTRY);
-    expect(keys).toHaveLength(25);
+    expect(keys).toHaveLength(26);
     expect(keys.sort()).toEqual(
       [
         "comprehension-quiz",
@@ -172,6 +172,7 @@ describe("Activity Schemas Integration", () => {
         "polynomial-limit-notation-end-behavior",
         "real-zeros-and-multiplicities",
         "polynomial-extrema-from-graph",
+        "quadratic-formula",
         "quadratic-negative-rate-interval-choice",
         "rate-of-change-calculator",
         "rate-pattern-classification",

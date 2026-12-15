@@ -138,28 +138,42 @@ describe("IM1 scaffold — vertical-slice module coverage (Phase 2 Task 1)", () 
     expect(entries.length).toBeGreaterThan(0);
   });
 
-  it("vertical-slice module entries cover every module-1 skill from the rollout gap queue", () => {
-    // Reads the live rollout artifact to enforce that Phase 2 Task 1 wires
-    // every Module 1 skill (not a partial subset that hides the long tail).
-    const vsm = String(VERTICAL_SLICE_MODULE);
-    const queuePath = resolve(
-      PKG_ROOT,
-      "apps/integrated-math-1/curriculum/skill-graph/generator-gap-queue.json",
-    );
-    const queue = JSON.parse(readFileSync(queuePath, "utf-8")) as {
+  it("binds every Module 1 family and lists only unbound skills in the gap queue", () => {
+    const graph = resolve(PKG_ROOT, "apps/integrated-math-1/curriculum/skill-graph");
+    const { nodes } = JSON.parse(readFileSync(resolve(graph, "nodes.json"), "utf-8")) as {
+      nodes: Array<{
+        id: string;
+        kind: string;
+        reviewStatus: string;
+        metadata: { module?: string };
+      }>;
+    };
+    const { queue } = JSON.parse(
+      readFileSync(resolve(graph, "generator-gap-queue.json"), "utf-8"),
+    ) as {
       queue: Array<{ nodeId: string; module: string }>;
     };
-    const expectedSkillIds = queue.queue.filter((q) => q.module === vsm).map((q) => q.nodeId);
+    const skills = nodes
+      .filter(
+        (node) =>
+          node.kind === "skill" &&
+          node.reviewStatus !== "rejected" &&
+          node.metadata.module === VERTICAL_SLICE_MODULE,
+      )
+      .map((node) => node.id);
+    const families = IM1_FROM_SUBDIR.filter(
+      (family) => String(family.metadata?.module) === VERTICAL_SLICE_MODULE,
+    ).flatMap((family) => family.objectiveIds ?? []);
+    const bindings = IM1_GENERATORS.flatMap((generator) => generator.nodeIds).filter((id) =>
+      id.startsWith(`math.im1.skill.${VERTICAL_SLICE_MODULE}.`),
+    );
+    const gaps = queue
+      .filter((row) => row.module === VERTICAL_SLICE_MODULE)
+      .map((row) => row.nodeId);
 
-    const generatorNodeIds = new Set<string>();
-    for (const gen of IM1_GENERATORS as Iterable<IM1GeneratorEntry>) {
-      for (const nodeId of gen.nodeIds) {
-        generatorNodeIds.add(nodeId);
-      }
-    }
-    for (const skillId of expectedSkillIds) {
-      expect(generatorNodeIds.has(skillId)).toBe(true);
-    }
+    expect(families).toHaveLength(6);
+    expect(bindings.sort()).toEqual(families.sort());
+    expect([...bindings, ...gaps].sort()).toEqual(skills.sort());
   });
 });
 

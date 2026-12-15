@@ -874,14 +874,20 @@ describe("GraphingExplorerActivity response variants", () => {
     expect(tableInputs.every((input) => input.disabled)).toBe(true);
     expect(screen.getByRole("img", { name: "Completed coordinate plane graph" })).toBeTruthy();
     expect(container.querySelectorAll(".function-curve")).toHaveLength(1);
-    expect(screen.getByLabelText("Point at -2.0, -3.0. Press Delete to remove.")).toBeTruthy();
-    expect(screen.getByLabelText("Point at -1.0, 3.0. Press Delete to remove.")).toBeTruthy();
-    expect(screen.getByLabelText("Point at 0.0, 7.0. Press Delete to remove.")).toBeTruthy();
-    expect(screen.getByLabelText("Point at 1.0, 9.0. Press Delete to remove.")).toBeTruthy();
-    expect(screen.getByLabelText("Point at 2.0, 9.0. Press Delete to remove.")).toBeTruthy();
-    expect(screen.getByLabelText("Point at 3.0, 7.0. Press Delete to remove.")).toBeTruthy();
-    expect(screen.getByLabelText("Point at 4.0, 3.0. Press Delete to remove.")).toBeTruthy();
-    expect(screen.getByLabelText("Point at 5.0, -3.0. Press Delete to remove.")).toBeTruthy();
+    for (const coordinates of [
+      "-2.0, -3.0",
+      "-1.0, 3.0",
+      "0.0, 7.0",
+      "1.0, 9.0",
+      "2.0, 9.0",
+      "3.0, 7.0",
+      "4.0, 3.0",
+      "5.0, -3.0",
+    ]) {
+      const point = screen.getByLabelText(`Point at ${coordinates}`);
+      expect(point.hasAttribute("tabindex")).toBe(false);
+    }
+    expect(screen.queryByLabelText(/Press Delete to remove/)).toBeNull();
     expect(container.querySelectorAll(".point-marker")).toHaveLength(8);
     expect(screen.getByText(/between -2 and -1/)).toBeTruthy();
     expect(screen.getByText(/between 4 and 5/)).toBeTruthy();
