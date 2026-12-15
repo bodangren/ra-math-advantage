@@ -1,23 +1,44 @@
 import { beforeEach, expect, it, vi } from "vitest";
 
-vi.mock("@/curriculum/skill-graph/nodes.json", async () => ({
-  default: (await import("@/__tests__/convex/topic11-approved-publication.fixture"))
-    .TOPIC11_APPROVED_PUBLICATION.nodes,
-}));
-vi.mock("@/curriculum/skill-graph/blueprints.json", async () => ({
-  default: (await import("@/__tests__/convex/topic11-approved-publication.fixture"))
-    .TOPIC11_APPROVED_PUBLICATION.blueprints,
-}));
+vi.mock("@/curriculum/skill-graph/nodes.json", async (importOriginal) => {
+  const original = await importOriginal<{ default: { nodes: Array<Record<string, unknown>> } }>();
+  return {
+    default: {
+      nodes: original.default.nodes.map((node) =>
+        node.id === "math.precalc.skill.1.1.identify-intervals-of-increase-decrease-from-graphs"
+          ? { ...node, reviewStatus: "approved" }
+          : node,
+      ),
+    },
+  };
+});
+vi.mock("@/curriculum/skill-graph/blueprints.json", async (importOriginal) => {
+  const original = await importOriginal<{
+    default: { blueprints: Array<Record<string, unknown>> };
+  }>();
+  return {
+    default: {
+      blueprints: original.default.blueprints.map((row) =>
+        row.nodeId === "math.precalc.skill.1.1.identify-intervals-of-increase-decrease-from-graphs"
+          ? { ...row, reviewStatus: "approved" }
+          : row,
+      ),
+    },
+  };
+});
+
 const state = vi.hoisted(() => ({ ctx: null as any }));
 vi.mock("@/lib/auth/server", () => ({
   requireTeacherRequestClaims: vi.fn().mockResolvedValue({ sub: "teacher" }),
 }));
 vi.mock("@/lib/convex/server", async () => {
-  const writer = await import("@/convex/selectedLearningEvidence");
+  const writer = await import("@/convex/learningEvidence");
   return {
-    internal: { selectedLearningEvidence: { submitTopic11TeacherSubmission: "writer" } },
-    fetchInternalMutation: (_reference: string, args: unknown) =>
-      (writer.submitTopic11TeacherSubmission as any)._handler(state.ctx, args),
+    internal: { learningEvidence: { submitTopic11TeacherSubmission: "writer" } },
+    fetchInternalMutation: (reference: string, args: unknown) => {
+      expect(reference).toBe("writer");
+      return handler(writer.submitTopic11TeacherSubmission)(state.ctx, args);
+    },
   };
 });
 
@@ -32,12 +53,6 @@ import {
   PRECALCULUS_TOPIC_11_SOURCE_ACTIVITY_ID as SOURCE,
   PRECALCULUS_TOPIC_11_SOURCE_COMPONENT_KEY as COMPONENT,
 } from "@/lib/learning-evidence/precalc-pilot";
-import { TOPIC11_APPROVED_PUBLICATION } from "@/__tests__/convex/topic11-approved-publication.fixture";
-
-const publication = {
-  nodes: TOPIC11_APPROVED_PUBLICATION.nodes.nodes,
-  blueprints: TOPIC11_APPROVED_PUBLICATION.blueprints.blueprints,
-};
 const handler = (value: unknown) =>
   Reflect.get(value as object, "_handler") as (ctx: any, args: any) => Promise<any>;
 function database() {
@@ -249,18 +264,10 @@ it("moves the real mixed-phase acknowledgement from waiting to ready through the
     },
   });
   await expect(
-    getTopic11LearnerDeliveryStateHandler(
-      ctx as never,
-      { learnerId: "student" } as never,
-      publication as never,
-    ),
+    getTopic11LearnerDeliveryStateHandler(ctx as never, { learnerId: "student" } as never),
   ).resolves.toBe("awaiting_teacher_confirmation");
   await expect(
-    getTopic11TeacherCandidatesHandler(
-      ctx as never,
-      { teacherId: "teacher" } as never,
-      publication as never,
-    ),
+    getTopic11TeacherCandidatesHandler(ctx as never, { teacherId: "teacher" } as never),
   ).resolves.toHaveLength(1);
   const response = await POST(
     new Request("http://local.test/api/teacher/course", {
@@ -276,18 +283,10 @@ it("moves the real mixed-phase acknowledgement from waiting to ready through the
   );
   expect(await response.json()).toEqual({ delivery: "new" });
   await expect(
-    getTopic11TeacherCandidatesHandler(
-      ctx as never,
-      { teacherId: "teacher" } as never,
-      publication as never,
-    ),
+    getTopic11TeacherCandidatesHandler(ctx as never, { teacherId: "teacher" } as never),
   ).resolves.toEqual([]);
   await expect(
-    getTopic11LearnerDeliveryStateHandler(
-      ctx as never,
-      { learnerId: "student" } as never,
-      publication as never,
-    ),
+    getTopic11LearnerDeliveryStateHandler(ctx as never, { learnerId: "student" } as never),
   ).resolves.toBe("ready_for_practice");
   expect(rows.learning_evidence).toHaveLength(1);
   expect(rows.student_competency).toHaveLength(0);

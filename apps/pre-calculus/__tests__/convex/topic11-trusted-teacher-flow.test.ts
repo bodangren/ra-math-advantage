@@ -38,12 +38,19 @@ import { evaluateLearningEvidenceV1 } from "@math-platform/practice-core";
 const S = `${N}.worked_example`,
   h = (x: unknown) => Reflect.get(x as object, "_handler") as (c: any, a: any) => Promise<any>;
 function db() {
+  const profiles = [
+    { _id: "t", role: "teacher", organizationId: "org" },
+    { _id: "o", role: "teacher", organizationId: "org" },
+    { _id: "s", role: "student", organizationId: "org" },
+  ].map((profile) => ({ ...profile, username: profile._id + "-name" }));
   const r: any = {
-    profiles: [
-      { _id: "t", role: "teacher", organizationId: "org" },
-      { _id: "o", role: "teacher", organizationId: "org" },
-      { _id: "s", role: "student", organizationId: "org" },
-    ],
+    profiles,
+    auth_credentials: profiles.map(({ _id, ...profile }) => ({
+      ...profile,
+      _id: _id + "-credential",
+      profileId: _id,
+      isActive: true,
+    })),
     classes: [{ _id: "c", teacherId: "t", archived: false }],
     class_enrollments: [
       {
@@ -56,14 +63,24 @@ function db() {
     ],
     lessons: [{ _id: "l", unitNumber: 1, orderIndex: 1 }],
     class_lessons: [{ _id: "a", classId: "c", lessonId: "l", assignedAt: 1 }],
-    lesson_versions: [{ _id: "lv", lessonId: "l", status: "published" }],
-    phase_versions: [{ _id: "pv", lessonVersionId: "lv" }],
+    lesson_versions: [{ _id: "lv", lessonId: "l", version: 1, createdAt: 1, status: "published" }],
+    phase_versions: [
+      {
+        _id: "pv",
+        lessonVersionId: "lv",
+        phaseType: "worked_example",
+        phaseNumber: 4,
+        createdAt: 1,
+      },
+    ],
     phase_sections: [
       {
         _id: "ps",
         phaseVersionId: "pv",
         sectionType: "activity",
-        content: { activityId: "x" },
+        sequenceOrder: 2,
+        createdAt: 1,
+        content: { activityId: "x", componentKey: PRECALCULUS_TOPIC_11_SOURCE_COMPONENT_KEY },
       },
     ],
     activities: [
@@ -71,7 +88,12 @@ function db() {
         _id: "x",
         stableActivityId: S,
         componentKey: PRECALCULUS_TOPIC_11_SOURCE_COMPONENT_KEY,
-        approval: { status: "approved" },
+        displayName: "Topic 1.1: Identify Graph Intervals with Your Teacher",
+        description:
+          "Worked-example source activity for classifying increasing, decreasing, and constant intervals.",
+        createdAt: 1,
+        gradingConfig: { variantSeed: 0 },
+        approval: { status: "approved", reviewedAt: 1 },
         props: { nodeId: N, mode: "worked_example", source: "teacher_led" },
       },
     ],
@@ -191,24 +213,65 @@ describe("trusted Topic 1.1 teacher flow", () => {
     ).toBe(true);
   });
   it.each([
-    ["wrong teacher", (_r: any) => {}, { teacherId: "o" }],
-    ["wrong class", (_r: any) => {}, { classId: "z" }],
-    ["inactive enrollment", (r: any) => (r.class_enrollments[0].status = "withdrawn"), {}],
-    ["missing assignment", (r: any) => (r.class_lessons = []), {}],
-    ["late enrollment", (r: any) => (r.class_enrollments[0].enrolledAt = 3), {}],
-    ["late assignment", (r: any) => (r.class_lessons[0].assignedAt = 3), {}],
-  ])("rejects %s", async (_n, mut, over) => {
+    ["wrong teacher", (_r: any) => {}, { teacherId: "o" }, "unauthorized_exposure"],
+    [
+      "inactive teacher",
+      (r: any) => (r.auth_credentials[0].isActive = false),
+      {},
+      "unauthorized_exposure",
+    ],
+    [
+      "inactive learner",
+      (r: any) => (r.auth_credentials[2].isActive = false),
+      {},
+      "unauthorized_exposure",
+    ],
+    [
+      "late approval",
+      (r: any) => (r.activities[0].approval.reviewedAt = 3),
+      {},
+      "invalid_source_submission",
+    ],
+    [
+      "stable ID in place of the physical ID",
+      (r: any) => (r.phase_sections[0].content.activityId = S),
+      {},
+      "invalid_source_assignment",
+    ],
+    ["wrong class", (_r: any) => {}, { classId: "z" }, "unauthorized_exposure"],
+    [
+      "inactive enrollment",
+      (r: any) => (r.class_enrollments[0].status = "withdrawn"),
+      {},
+      "unauthorized_exposure",
+    ],
+    ["missing assignment", (r: any) => (r.class_lessons = []), {}, "invalid_source_assignment"],
+    [
+      "late enrollment",
+      (r: any) => (r.class_enrollments[0].enrolledAt = 3),
+      {},
+      "invalid_source_assignment",
+    ],
+    [
+      "late assignment",
+      (r: any) => (r.class_lessons[0].assignedAt = 3),
+      {},
+      "invalid_source_assignment",
+    ],
+  ])("rejects %s", async (_n, mut, over, reason) => {
     const { ctx, r } = db(),
       m = await h(createTopic11DailySubmission)(ctx, ack);
     mut(r);
-    expect(
-      await h(submitTopic11TeacherSubmission)(ctx, {
+    await expect(
+      h(submitTopic11TeacherSubmission)(ctx, {
         teacherId: "t",
         learnerId: "s",
         classId: "c",
         submissionId: m.submissionId,
         ...over,
       }),
-    ).toEqual({ accepted: false, reason: "submission_not_found" });
+    ).rejects.toThrow(reason);
+    expect(r.learning_evidence).toEqual([]);
+    expect(r.learning_evidence_receipts).toEqual([]);
   });
 });
