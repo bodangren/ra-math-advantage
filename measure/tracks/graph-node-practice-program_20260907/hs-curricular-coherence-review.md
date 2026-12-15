@@ -1,0 +1,275 @@
+# Review report for the continuous math knowledge graph
+
+15 December 2026 · Graph Node Practice Program · Task 3.4
+
+## Summary
+
+**Keep one graph for all four courses. The candidate cannot yet guide reliable remediation or acceleration across courses.** It records where students encounter skills. Most skills have no path to a specific earlier skill that a student can practice.
+
+A student can complete the square correctly and still omit the imaginary unit. The system should check the imaginary unit in that case. It should preserve evidence for completing the square. A final answer alone often cannot distinguish these errors.
+
+## Implementation after the audit
+
+The tables below describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) has 942 skills, 36 prerequisites and 3,505 standard links. Commit `534f90a` is local. The versioned releases remain unchanged. The candidate has 31 reviewed prerequisites and five draft prerequisites. Its 32 links with weight 1 and four links with weight 0.5 passed local readiness and placement checks. Approval remains separate.
+
+- IM1 now has the median prerequisite. The [restored record review](./hs-im1-restored-review.md) matches 42 restored skills and two Worked examples to existing records. Preserve the frozen seed map. Check the app identifiers before migrating evidence.
+- IM2 now has separate checks for forming a square and solving for roots. The student app offers an ungraded constant check after an incorrect response in Lesson 12.5. The [complex number supplement](./hs-im2-complex-bridge.md) has Worked, Guided and Independent tasks. Confirm timing against the local test date.
+- IM3 Lesson 1.5 Example 8 uses the first incorrect graded step for a review. It then offers another quadratic. The [geometry check](./hs-im3-geometry-bridge.md) covers the seven model pathway references. Both supplements need classroom review. The new N-CN.C.8 (+) link covers complex factorization in Lesson 1.4 Example 7. The scientific notation exception was removed.
+- APPC Topic 3.8 offers a direct entry check. The new shared skill `math.us-hs.skill.evaluate-tangent-from-terminal-ray-coordinates` separates slope and the undefined case from broad IM3 trigonometry. The two course placements and the earlier APPC Topic 3.2 introduction use one identifier. The earlier IM3 item covers only a defined value. The standard link covers part of F-TF.A.2.
+- The shared error tracker now requires a verified grade on the affected skill. The IM3 teacher score no longer adds percentages. It preserves teacher decisions and records with no identified author. Existing historical totals still need review. A self-check never changes mastery. The apps still use separate profiles. The local report accepts reviewed decisions and matched scores.
+
+These changes have local tests. The student and teacher paths still need signed-in verification. No release or deployment occurred.
+
+## Scope and method
+
+I checked the [unified candidate and crosswalk](https://github.com/Reading-Advantage-Thailand/mastery-advantage/tree/af29a758bbc4593b6ba59dbe0cd0bf261df1b258/math/us-hs/review/prerelease-20261127) against the four app catalogs at `0add618e5`. I used the course order Integrated Math 1 (IM1), Integrated Math 2 (IM2), Integrated Math 3 (IM3), and AP Precalculus (APPC). This order locates the first lesson. It does not establish a prerequisite.
+
+The [skill table](./hs-prerequisite-review.csv) has one row for each of 941 distinct skills. It lists all 1,055 lesson placements, objective references, incoming skill links, and IM3 Independent assignments. Match a prerequisite identifier to the last column to find its lessons. An empty cell means that the candidate has no such link. It does not prove that a student needs no prior knowledge.
+
+I checked all 2,877 nodes, 6,474 edges, 300 lesson records, and 440 objective or topic records by computer. I read the rationale for each prerequisite and checked selected tasks against the crosswalk and the local source reviews. I did not independently regrade all 1,277 Worked examples or reopen all publisher originals. The review covers the checked-in data and local functions. It does not measure student outcomes or a live deployment.
+
+## Course readiness
+
+Open the [interactive report](../../../outputs/hs-curriculum-review.html) locally. Select a course or instructional area. Follow a skill row number to see a proposed diagnostic check and its limits. A row number refers to this review. Use the skill identifier for student records.
+
+The [lesson review](./hs-lesson-coverage.csv) checks whether a skill and a Worked example address the same objective in the same lesson. The [objective review](./hs-objective-coverage.csv) checks the whole course. A match shows where to inspect evidence. It cannot establish that a student can perform the task independently.
+
+| Course | Lessons with a shared objective | Lessons to check | Review only | Objectives with both direct matches |
+|---|---:|---:|---:|---:|
+| IM1 | 91 | 2 | 0 | 140 of 145 |
+| IM2 | 73 | 23 | 0 | 83 of 123 |
+| IM3 | 49 | 3 | 0 | 66 of 75 |
+| APPC | 46 | 12 | 1 | 59 of 90 |
+
+Of 433 objectives, 348 have both direct matches. Another 44 have only a Worked example. Another 29 have only a skill. The remaining 12 need a check of separate, partial or missing evidence. Seven IM2 topic labels are separate. APPC Unit 4 has both matches for only 8 of 23 objectives. Keep the full unit in the course review. See the [APPC course specification](../../../apps/pre-calculus/curriculum/course-spec.md).
+
+**Priority for instruction**
+
+1. Restore the error and return path. Keep direct evidence for unaffected steps. Test a student who enters a later course.
+2. Check IM2 complex numbers and IM3 geometry before the relevant course test. Check the IM2 circle construction and grouping tasks. Verify the IM3 series derivation and expected value tasks.
+3. Check the seven APPC objectives listed under source coverage. Verify the required representation, conditions and independent response before credit. Check the remaining lesson gaps in all four courses.
+4. Use the [practice component audit](./hs-practice-component-audit.md) to check delivery. A graph placement alone cannot show that all three practice modes work.
+
+## Common Core State Standards (CCSS)
+
+The [standards table](./hs-common-core-coverage.csv) connects the four courses to the [standards catalog](https://github.com/Reading-Advantage-Thailand/mastery-advantage/blob/af29a758bbc4593b6ba59dbe0cd0bf261df1b258/math/us-hs/data/ccss/standards.json). It includes 192 high school codes and 40 earlier grade codes. The high school list includes 55 additional (+) codes. It also includes broader codes and their subparts. Do not use 192 as a mastery denominator.
+
+All 3,503 standard links agree with the crosswalk on identifiers and endpoints. Of 1,335 skill links, 468 directly address a high school code and 732 cover a component. The remaining 135 refer to earlier grades. Each of the 906 linked skills has one primary link. The exception file has one obsolete entry. Row 672 already links to 8.EE.A.4.
+
+**Of 941 skills, 448 have a direct high school link.** Another 427 have only component links at this level. A further 31 link only to earlier grades. The remaining 35 have no standard link. Preserve valid extensions. Never assign a nearby standard to fill an empty cell.
+
+Each cell shows the number of distinct skills with a direct high school link followed by the number with any high school link. Skills can occur in several courses or strands.
+
+| Strand | IM1 | IM2 | IM3 | APPC |
+|---|---:|---:|---:|---:|
+| Algebra | 58 / 158 | 30 / 53 | 24 / 55 | 5 / 17 |
+| Number and Quantity | 7 / 9 | 3 / 7 | 7 / 11 | 4 / 11 |
+| Functions | 96 / 142 | 23 / 40 | 30 / 62 | 23 / 69 |
+| Geometry | 31 / 73 | 43 / 96 | 0 / 2 | 1 / 2 |
+| Statistics and Probability | 57 / 127 | 16 / 21 | 8 / 13 | 3 / 6 |
+| Distinct skills | 249 / 477 | 114 / 207 | 69 / 133 | 36 / 95 |
+
+The graph includes 171 high school codes. Of these, 119 have a direct skill, 34 have only component skills and 18 have only other node types. Of the 21 absent codes, 13 are additional (+) codes. Check the broader links for A-SSE.A.1b, F-LE.A.1a, F-LE.A.1b, G-SRT.A.1a and G-SRT.A.1b. Check instruction and assessment for three further gaps.
+
+- G-CO.D.13 requires construction of regular polygons in a circle.
+- N-RN.B.3 requires reasoning about operations with rational and irrational numbers.
+- S-CP.A.5 requires an explanation of conditional probability and independence in context.
+
+For the 201 IM3 Independent assignments, 111 have a direct high school link, 89 have only component links at this level and one links only to an earlier grade. Check each response and each credit restriction before counting it.
+
+## Course-specific MAP Growth tests
+
+The school uses the Integrated Math 1, 2 and 3 tests. I used [NWEA instructional areas, pages 12–14](https://www.nwea.org/uploads/CCSS_2025.pdf#page=12) for CCSS 2010 version 1.1. Confirm the exact version in the school export. Use APPC evidence for progression. The school did not identify a fourth test.
+
+The [course table](./hs-integrated-pathway.csv) compares 177 course and code pairs with [Common Core Appendix A, pages 49–53 and 76](https://www.oregon.gov/ode/educator-resources/standards/mathematics/Documents/math-appendix-a-model-course-pathways.pdf#page=49). It includes additional (+) codes. The model pathway helps locate timing differences. These counts do not specify test items or weights. [NWEA describes the course tests and prior knowledge they assess](https://www.nwea.org/uploads/Course-Specific-Math-CCSS-MAP-Growth.pdf).
+
+| Course | Reference pairs | Direct skill and objective | Direct skill, check objective | Component only | No exact skill in course |
+|---|---:|---:|---:|---:|---:|
+| IM1 | 58 | 33 | 9 | 9 | 7 |
+| IM2 | 69 | 29 | 8 | 14 | 18 |
+| IM3 | 50 | 19 | 5 | 12 | 14 |
+
+Among the 39 pairs without an exact skill, three have a Worked link. Look for earlier instruction and equivalent evidence before adding content. The report proposes 12 area groups for 169 pairs. It leaves six IM3 inference codes and two decision codes outside descriptive statistics until the test scope is confirmed.
+
+- **IM2 complex numbers.** The test includes the complex number system. No IM2 skill links to N-CN.A.1, N-CN.A.2, N-CN.C.7, N-CN.C.8 or N-CN.C.9. The first links occur in IM3. Check the imaginary unit, operations and nonreal quadratic roots before the IM2 test. Keep the two (+) extensions separate.
+- **IM3 geometry.** The course has no exact skill for the seven pathway references. IM2 has links for six, including a component for G-SRT.D.9. Check retention with a cross section, a geometric model and a triangle problem. Verify the proof of the Laws of Sines and Cosines for G-SRT.D.10 separately.
+
+### Reporting rules
+
+1. Use a fixed set of standards for a student and reporting period. Select one level of detail. Count a shared skill once. Show the most recent independent evidence, missing evidence and partial work separately. Require evidence for the full standard before reporting mastery.
+2. In **Student progress**, enter reviewed prior and current decisions for the same standards. Compare gains and losses by strand. A first observation has no prior measurement. A student can change courses without losing prior evidence.
+3. Match the [school test export](https://teach.mapnwea.org/assist/help_map/Content/Data/AboutExportingTestResultData.htm) to the student and test date inside the authorized school system. Use only earlier evidence. Use one course, version, term and area per comparison. Check that the export contains numeric area scores. Do not substitute the overall score for an area score.
+4. In **Score comparison**, enter one anonymous pair per student. Use a consistent mastery denominator and the matching area Rasch Unit (RIT) score. Report the number of pairs and Pearson correlation. Exclude incomplete pairs. Constant scores have no correlation. Small groups can give unstable results. A correlation cannot establish causation. Follow [NWEA guidance for course-specific growth](https://connection.nwea.org/articles/Knowledge/Measuring-growth-with-course-specific-math-tests). Do not subtract scores across different course tests.
+
+The local report uses manual inputs. It has no connection to live student records. No matched results were available for an observed correlation.
+
+## Proposed prerequisite decisions
+
+The [skill table](./hs-prerequisite-review.csv) includes a diagnostic check for every skill. It also lists the conditions for credit for all 37 skills that occur in more than one course. The table identifies the 40 IM3 assignments that need a placement check.
+
+| Decision for the target | Skills | Action |
+|---|---:|---|
+| Required operation | 53 | Verify the indicated operation when the task requires the complete method. |
+| Assess all parts separately | 32 | Score the named parts before a combined decision. |
+| Check method or prior skill | 795 | Use the actual error and method to select a short check. |
+| Check entry knowledge | 61 | Check prior knowledge directly. Leave missing records unknown. |
+
+There are 57 proposed required links, 74 component links and 1,735 conditional checks. Of these, 502 connect skills with no shared course. Only eight of these 502 are proposed requirements. I found no duplicate, cycle or reversal of first teaching order. The longest chain of required operations has two links. Never follow all conditional checks automatically.
+
+Of the 32 current prerequisites, 18 remain proposed requirements, three become separate components and 11 become diagnostic checks. The 39 new proposed requirements need source and task verification. The detailed row decisions take priority over general method advice in the original edge review below. Do not import the proposed links as automatic gates.
+
+**Local simulation.** I used the existing readiness and placement functions. I temporarily gave only the 57 proposed required links weight 1. For each link, withholding the source from otherwise complete evidence blocked its target. Restoring it made the target ready. Placement preserved direct failures. These checks test the effect of the proposal. They do not approve the links.
+
+- Row 710 now needs both the square root property and the constant step in this simulation. Row 755 needs the constant step and the imaginary unit. Check the failed step only.
+- Row 360 needs the median for a raw data set. Row 359 can use the supplied summary. Row 256 gives weaker inferred evidence for the earlier scaling step than for direct prerequisites.
+- Row 919 exposes a remaining risk. Removing the broad IM3 requirement leaves tangent graphing open even with no evidence. Add a narrow slope and undefined-value check before placement. Keep the broad IM3 skill unknown.
+
+## Findings
+
+### High — Most errors have no path to an earlier skill
+
+| Course | Lessons | Distinct skills in course | With a hard prerequisite | With any prerequisite | With any prerequisite or skill support |
+|---|---:|---:|---:|---:|---:|
+| IM1 | 93 | 522 | 6 | 9 | 44 |
+| IM2 | 96 | 219 | 1 | 2 | 9 |
+| IM3 | 52 | 133 | 7 | 7 | 22 |
+| APPC | 59 | 104 | 13 | 13 | 59 |
+| All courses, each skill counted once | 300 | 941 | 26 | 30 | 121 |
+
+Course totals overlap. The candidate reuses 37 skills across courses. It places skills in 299 lessons. APPC 1.15 is a review with no separate objective.
+
+- Only 30 skills (3.2%) have any incoming prerequisite. The [contract, section 10.4](../../../kst-srs.v3.2/SPECIFICATION.md#104-prerequisite-sparse-domains-utility-led-mode) classifies this graph as sparse. Do not create links to meet a target percentage.
+- Of 102 support links between skills, 90 are drafts. Even if all 102 count, 820 skills have no incoming skill link. Of these, 756 have no skill link in either direction. A standard, a Worked example, or a lesson placement cannot identify a missing prerequisite by itself.
+- Only three prerequisites connect skills with no course placement in common. They connect IM1 6.5 to IM2 9.6, IM2 12.5 to IM3 1.5, and IM3 9.3 to APPC 3.8. These are three separate pairs. No prerequisite path crosses two course boundaries.
+- Only one hard path has two steps. It runs from matrix multiplication through a matrix action to composition in APPC 4.10, 4.12, and 4.13. The only other two-step path uses soft links in IM1 2.2–2.4.
+- No skill in IM2 Modules 1–3, 5–7, 10, 11, or 13 has an incoming skill link, even with draft supports. The same applies to IM1 Module 3 and IM3 Modules 2, 3, 5, and 8. Twelve draft supports first occur after the earliest target placement. For example, APPC 1.9 cannot supply prior instruction for IM3 7.4. Check the student's actual history before offering that support.
+
+### High — Current practice evidence cannot drive the unified paths
+
+The [IM3 assignment file](../../../apps/integrated-math-3/curriculum/skill-graph/im3-independent-practice-credit.json) contains 201 exact assignments to 126 skills. All identifiers resolve. Only six assignments reach a skill with a prerequisite. One more has reviewed skill support. **194 of 201 have neither.** The [practice audit](./im3-independent-mastery-audit.md) also records 84 holds and four withdrawals. Preserve those limits on credit.
+
+Forty assignments to 36 skills lack a placement in the matching IM3 lesson. Of these, 31 assignments to 28 skills have no IM3 placement anywhere. Reuse across courses can be correct. A lesson filter can still miss this evidence. Check the 40 entries in the skill table before using lesson membership for placement.
+
+- [IM3 2.1 Example 1](./im3-independent-mastery-audit.md#L98) scores degree, leading coefficient, and both ends. The graph places its target only in APPC 1.4. Use the same skill in IM3. A student who demonstrates both ends can move to the AP extension. Test limit notation separately.
+- [IM3 8.4 Example 2](./im3-independent-mastery-audit.md#L285) scores a probability-weighted mean. The only candidate placement is IM2 7.6. The crosswalk marks that source unverified because it asks for event probabilities. Add the IM3 evidence to the placement review. Do not infer expected-value mastery from event probabilities.
+- [IM3 1.7 Examples 3–4](./im3-independent-mastery-audit.md#L88) use graphs. A correct graph solution does not show the APPC 1.5 sign-chart method. Preserve the distinction even though the sign-chart skill also appears in IM3 1.7.
+
+The [student query](../../../apps/integrated-math-3/convex/student/knowledge_state.ts#L71) adds practiced unified identifiers to history. It computes readiness from the [approved local graph](../../../apps/integrated-math-3/lib/curriculum/skill-graph-loader.ts#L65). That projection returned zero skills and zero edges locally. All 110 local skills are drafts. As a separate compatibility check, the same filter on the candidate returned 243 skills and zero edges. All 32 prerequisites have reviewed status. Every hard edge has at least one draft endpoint. Resolve the source and approval gaps before activation. Keep the approval check.
+
+### High — The current error logic can misidentify or clear a weakness
+
+The candidate contains no misconception nodes or `remediated_by` edges. The separate [IM3 resources](../../../apps/integrated-math-3/lib/practice/misconception-remediations.ts#L65) use local identifiers. I found no complete path from a scored error through a unified prerequisite to a targeted exercise and a return to the original problem.
+
+1. The [IM3 mapper](../../../apps/integrated-math-3/lib/practice/misconception-mapping.ts#L47) ignores the answer. In a local check, `quadratic_formula` answers `2` and `3i` each produced the same four tags. They included an inequality reversal. Treat these as possibilities. Use a scored step or a short check to select one.
+2. The [shared loop](../../../packages/knowledge-space-practice/src/misconception-loop.ts#L146) advances every active error when its tag is absent. Three **incorrect**, untagged fixture submissions resolved `sign-error-in-factored-form`. The [contract, section 13.3](../../../kst-srs.v3.2/SPECIFICATION.md#133-misconception-lifecycle) requires clean attempts on the affected skills. Count only relevant correct attempts. Unrelated answers must leave the count unchanged.
+3. These are local function results. I did not establish that live submissions call these helpers. Verify that connection separately. A wrong final answer is a reason to check a prerequisite. It is insufficient evidence to reduce mastery of all its ancestors.
+
+### High — App prerequisites conflict with the unified graph
+
+I mapped each local `prerequisite_for` pair through the candidate identifier map. The table counts exact pairs. A changed or missing pair requires review before reuse.
+
+| App | Local pairs | Still prerequisites | Now support | Neither |
+|---|---:|---:|---:|---:|
+| IM1 | 67 | 3 | 27 | 37 |
+| IM2 | 1 | 1 | 0 | 0 |
+| IM3 | 6 | 1 | 5 | 0 |
+| APPC | 68 | 11 | 56 | 1 |
+
+- Both IM1 spaced review files contain 81 pairs. The local edge file has 68 when the [legacy median edge](../../../apps/integrated-math-1/curriculum/skill-graph/edges.json#L66716) is included. The 13 extra pairs include recursive sequences before measures of center. Both [consistency tests](../../../apps/integrated-math-1/__tests__/curriculum/projected-prerequisites-consistency.test.ts#L33) fail. Remove the stale pairs. The local median edge uses `prerequisite`, which readiness ignores. The unified candidate omits it. Require the median for a five-number summary computed from raw values. A supplied summary lets a student draw a box plot directly.
+- IM3 makes completing the square precede use of the quadratic formula. APPC makes solving trigonometric equations precede the analysis of reciprocal functions. Neither operation is always necessary. Keep these as possible supports. Do not import the local lists as requirements.
+- IM2's local projection marks all 209 entries ineligible for spaced review. Its one prerequisite cannot supply a complete geometry, algebra, or probability review path.
+
+### High — Placement can infer a broader skill than a task demonstrates
+
+The [candidate overview](https://github.com/Reading-Advantage-Thailand/mastery-advantage/blob/af29a758bbc4593b6ba59dbe0cd0bf261df1b258/math/us-hs/review/prerelease-20261127/README.md#L9) calls all 32 links hard. At the [default threshold](../../../kst-srs.v3.2/SPECIFICATION.md#25-gated-weighted-readiness), 28 have weight 1 and four have weight 0.5. A single soft prerequisite can still block readiness when evidence is absent. A placement pass never propagates through it. Changing all four weights would grant additional inferred credit.
+
+In APPC 1.5, a student can count an implied conjugate without factoring the entire polynomial. The prerequisite includes complete factorization. In APPC 4.12, multiplying a fixed matrix by a column vector does not establish general matrix compatibility. In APPC 3.8, the tangent graph needs the ratio of the two coordinates and the undefined cases. The [IM3 9.3 tasks](./im3-independent-mastery-audit.md#L309) include a response that scores sine and cosine alone. Check the common operation before granting or requiring the broader skill.
+
+## Curriculum decisions by strand
+
+Use the following checks to locate an error. Each row names an observable response. Require a skill only when the target always needs it. Offer other skills as support. Test the proposed changes against the cited lessons before activation.
+
+| Strand and progression | First diagnostic check | Decision for remediation and acceleration |
+|---|---|---|
+| IM1 1.4 → 2.3–2.4 → IM2 1.1 | Solve an equal-distance equation. Check expansion separately from moving terms. | Review distribution only for an expansion error. If the student cannot form the equation, check the perpendicular bisector property. |
+| IM1 3.2 → IM3 4.1–4.2 → APPC 2.7–2.8 | Ask for the inner value, the outer value, and one excluded input. | Reuse demonstrated substitution and composition. Check the domain separately. A failed domain check should not trigger a full functions review. |
+| IM1 4.2 → 5.1–5.2 → IM2 9.3 | Give two points. Ask for the slope and then the equation. | A reversed difference calls for a slope check. Skip slope calculation when the task supplies it. |
+| IM1 6.5 → 7.5 → IM2 9.6 | Check one boundary, its inclusion, a test point, and the intersection. | Reconcile the two system-graphing skills. Accept equivalent earlier evidence. If individual regions are correct, practice intersection only. |
+| IM1 9.1 → 9.4 → IM3 8.3–8.4 | Separate finding the center, choosing the divisor, and interpreting spread. | Use the median for the raw summary. Check mean and standard deviation for a z-score when students must calculate them. Do not require quartiles. |
+| IM1 9.7 → IM2 7.7–7.8 → IM3 8.4 | Ask which group supplies the denominator. For expected value, ask for one outcome times its probability. | Distinguish a reversed condition from a missing weight. Conditional probability is unnecessary for an unconditional distribution. |
+| IM1 10.3 → IM2 12.4 | For [Problem 47](./im1-lesson103-inventory-first-review.md#L23), separate the segment equation, the roots 6 and −5, and rejection of the invalid length. | The quadratic occurs before formal IM2 instruction. Offer a worked algebra step or treat it as an extension. Preserve correct geometry credit. |
+| IM1 12.8, 14 → IM2 1–3, 5.7 | Check perpendicular slope, the midpoint, and the intersection of bisectors. For similarity, ask for corresponding sides. | Distinguish a coordinate error from a theorem error. A congruence proof does not establish similarity reasoning with a scale factor. |
+| IM1 2.6 → IM2 3.2 → 6.8 | Give a scale factor of 2. Ask for the corresponding area and volume factors. | Distinguish an inverted proportion from using 2 in place of 4 or 8. Reuse valid ratio work. |
+| IM2 11.6–11.7 → 12.4 → IM3 1.4, 3.2 → APPC 1.5 | Give one expanded and one factored equation. Check the factors and the zero-product step separately. | A successful factored case isolates the earlier factoring problem. Do not require trinomial factoring for every special product. |
+| IM2 12.5 → IM3 1.5 | For \(x^2+6x+13=0\), ask for the added constant, the squared equation, and both roots. | Check 9, then \((x+3)^2=-4\), then \(-3\pm2i\). A wrong 9 points to IM2. A missing \(i\) points to IM3 1.3. [Examples 4, 5, 7 and 8](./im3-independent-mastery-audit.md#L73) support the same constant step for real and nonreal cases. Only the nonreal case has this link today. |
+| IM2 12.6 → IM3 1.6 | Score the discriminant, root count, denominator, and imaginary unit separately. | Reuse real-root classification. Test negative radicands independently. Completing the square is an alternative method. |
+| IM1 8 → IM2 10 → IM3 5–6 → APPC 2 | Check powers, change of form, and the logarithm argument. Ask for one term before a series sum. | Separate exponent rules from log domain errors. A correct sum does not prove the derivation in IM3-M05-O07. Separate regression from fitting two points. |
+| IM3 2.4, 7.1–7.4 → APPC 1.8–1.11 | Ask for excluded inputs before cancellation. Then classify a hole and a vertical asymptote. | Restore the restriction if a canceled input reappears. Require division for a specified long-division method. A correct plot alone does not show the method. |
+| IM2 4.5, 13 → IM3 9.2–9.7 → APPC 3 | Check a right-triangle ratio, a signed coordinate, an undefined tangent, and interval selection separately. | IM2 13 already uses identities and restricted intervals. Check available unit-circle knowledge there. Avoid a backward requirement on IM3. Reuse verified coordinate work in APPC 3.2 and 3.8. |
+| IM2 4.8 → APPC 4.8 | Supply the vector magnitudes and endpoint distance. Ask for the included angle equation. | The named Law of Cosines method requires this equation. Keep the broad triangle skill as support. Test vector magnitude separately. |
+| IM1 4.2 → IM3 1.1 → APPC 1.2, 3.15, 4.3 | Calculate a change quotient. Then change the independent variable to angle or time. | Retain correct rate calculations. Check signed radius and the parameter interval separately. |
+| APPC 4.10–4.14 | Ask for one matrix-vector product, its order, and the next state. | Use the common product for transformations and transition models. Check the inverse only for recovery tasks. An ordinary forward step cannot establish inverse mastery. |
+
+## Decisions for all 32 prerequisite links
+
+The identifiers below are the last six characters of each candidate edge identifier. The skill table gives the full endpoint identifiers. **Keep** means the dependency fits the stated method. **Narrow** means check the named operation before granting credit for a broader source. **Review weight** means the link currently affects readiness without placement inference. No decision here changes approval status.
+
+| Course and target | Edge suffix | Recommended decision |
+|---|---|---|
+| IM1 2.3, 2.4 | `4dbcb8`, `cbdeae` | Review weight. Check one-step equality operations, then multistep solving. A simple equation with variables on both sides need not demonstrate every earlier operation. |
+| IM1 6.4 | `2ea49e` | Review weight. Require the correct union or intersection for the specified compound method. One case does not test both. |
+| IM1 7.1 | `f11b66` | Keep individual line graphing for graph-based systems. Exclude systems with graphs already drawn. |
+| IM1 7.4 | `9abf16`, `b0821e` | Keep both scale selection and direct elimination. Test which step fails. |
+| IM1 7.5 | `002cd6` | Keep the single-inequality point check for a system check. |
+| IM1 10.3 | `ea5133` | Keep the segment equation. Separate quadratic solving and length validity. |
+| IM1 11.7–11.8 | `6d705c` | Keep measurement bounds for derived bounds when the inputs are rounded. |
+| IM1 12.10 | `a6c032` | Narrow to the point-to-line method. A direct parallel-line formula does not demonstrate that construction. |
+| IM2 4.6 | `0f8319` | Review weight. Separate finding a side from finding an angle. |
+| IM2 9.6 | `073b8a` | Narrow to graphing one half-plane. Accept other line forms and check IM1 7.5 evidence. |
+| IM3 1.3, 1.4, 1.5, 1.6 | `22097f`, `dd83f6`, `ac8f0c`, `c69d58` | Keep the imaginary unit for full complex arithmetic and the three specified nonreal methods. Addition alone cannot show the rule for the square of the imaginary unit. |
+| IM3 1.5 | `8dcc18` | Keep the IM2 constant step for nonreal roots. Check the same step for real roots. |
+| IM3 4.2 | `c254ed` | Keep composition for checking inverses by composition. |
+| IM3 7.4 | `a734b0` | Keep long division for that named method. |
+| APPC 1.2, 1.4 | `cc5664`, `195af8` | Keep rate comparison for the least rate. Keep degree and leading coefficient for end behavior from a leading term. |
+| APPC 1.5 | `7e2ec5` | Narrow to supplying a missing conjugate. Remove full factorization from inferred credit. |
+| APPC 1.5 and IM3 1.7 | `8cdc04` | Keep zeros for a sign chart when students must find them. Verify the IM3 method before reuse. |
+| APPC 1.8 | `8927e7` | Narrow to finding zeros and exclusions. The source description already includes a rational inequality procedure. Avoid testing the target as its own prerequisite. |
+| APPC 1.10 | `a4dac2` | Narrow to canceled and surviving factors. Constructing a prescribed hole need not demonstrate computation of both hole coordinates. |
+| APPC 3.3 | `a1212e` | Narrow to the coordinate definition for the unit-circle method. Avoid presuming all special-angle values before teaching them. |
+| APPC 3.8 | `7ae2b2` | Narrow to terminal slope and undefined cases. Accept equivalent APPC 3.2 evidence. |
+| APPC 3.15, 4.3 | `bfc465`, `96bf5c` | Keep the average rate quotient. Check the independent variable in each representation. |
+| APPC 4.2 | `8a09ea` | Narrow to paired coordinates at a common parameter and direction. A position calculation alone does not demonstrate graph construction. |
+| APPC 4.12, 4.13 | `9dd375`, `1e5681` | Narrow the first link to the matrix-vector product. Keep the matrix action for composition. Check order, inverse, and area separately. |
+
+## Source coverage limits
+
+I counted an objective as direct only if at least one placement has status `direct` for that objective. This measures the crosswalk. It does not determine whether a teacher covered an objective. The counts exclude seven IM2 textbook topic labels from the school objective denominator.
+
+| Objective source | Records | Direct skill | Direct Worked example | Both |
+|---|---:|---:|---:|---:|
+| IM1 textbook | 145 | 141 | 143 | 140 |
+| IM2 school objectives | 123 | 93 | 111 | 83 |
+| IM3 textbook | 75 | 67 | 72 | 66 |
+| APPC Course and Exam Description | 90 | 76 | 66 | 59 |
+
+- IM1-M07-O05 has evidence in 5.2 and 12.8 in the separate cross-module list. Reuse it. Do not create a duplicate skill.
+- IM2 has 12 school objectives without a direct Worked match. Circle construction and factoring by grouping lack both direct matches. Lessons 1.5 and 5.8 lack a matching school objective. Five skill placements have unverified scope. The crosswalk confirms only one IM2 textbook module opener.
+- Check IM3 geometric-series derivation and expected outcomes against the later Independent tasks. Calculating a sum and deriving its formula require different evidence.
+- APPC 2.6.A, 3.9.A, 4.5.A, 4.8.D, 4.9.A, 4.14.A, and 4.14.B lack both direct matches. Check combined and partial evidence first. For example, 4.8.D has a separate combined record for vector magnitude and angle. The 4.14 skill describes future and steady states. Verify past states separately.
+
+## Recommended acceptance checks
+
+1. **Start with IM2 12.5 and IM3 1.5.** Score each step in the square example above. If only the final answer is available, ask for the missing intermediate step. Assign a short review only after confirming the gap. Return to an equivalent original problem. Keep unrelated mastery unchanged.
+2. **Test a student who joins at APPC.** Missing IM3 history means unknown proficiency. Check the tangent ratio and the undefined case directly. Accept a pass from either course. Do not require enrollment in IM3. Do not award all trigonometry skills.
+3. **Test acceleration.** Keep a direct pass on the same skill across course boundaries. For a broader target, check the additional operation. Infer earlier mastery only from an approved hard dependency after a valid placement pass. Preserve conflicting direct evidence. A support link never grants credit.
+4. **Test resolution.** Submit three unrelated or incorrect responses. The active error must remain. Then submit three correct independent responses on the affected skill. Confirm resolution and return to the original objective. Verify the learner and teacher views.
+5. **Repeat by strand.** Classify each skill with no incoming link as a verified starting skill, an entry skill to check, a skill with missing dependencies, or a task with alternative methods. Keep uncertain decisions out of automatic placement. Use the table to track which decisions still need source review.
+
+## Verification checks at the audit baseline
+
+- **Plan coverage is partial.** This review completes the analysis for Task 3.4. Graph repairs and signed-in checks remain open. The audit did not change production data.
+- **Structure passed.** The candidate validator passed in structure mode. The graph and crosswalk agree on the node identifiers and all skill placements. I found no prerequisite cycle or prerequisite that first appears after its target.
+- **Local decision checks passed for the recorded weights.** On the unfiltered candidate, [readiness](../../../packages/knowledge-space-core/src/weighted-readiness.ts#L47) with empty history returned 911 ready skills and 30 blocked skills. These are raw scores. They do not authorize student access. For each link, removing its source from otherwise complete evidence blocked the target. Restoring it gave a score of 1. [Placement](../../../packages/srs-engine/src/srs/placement.ts#L100) inferred only hard ancestors and retained direct evidence. The second matrix ancestor had low confidence.
+- **Focused tests had 115 passes and two failures.** IM1 failed both projection checks. IM2 passed 7, IM3 passed 49, and APPC passed 6. Shared readiness, error handling exports, and placement passed 14, 3, and 36 tests. I ran additional local checks without adding test files.
+- **Workspace checks were incomplete.** Lint passed. The format command could not find `oxfmt`. Type checking and the build reported missing tooling, including `vinext/types` for type checking and `tsgolint` for the build. The workspace test run stopped at a separate graphing activity label failure after 314 passes. I did not install dependencies.
+- **The local report passed desktop and mobile browser checks.** Checks included skill navigation, duplicate and parent codes, unknown evidence, positive and negative correlations, invalid scores and zero variance. The error and acceleration cases above still require end-to-end student verification.
