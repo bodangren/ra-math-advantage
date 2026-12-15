@@ -5,6 +5,7 @@ import { requireStudentSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import { PrecalculusTopic11DailyCurriculumPilot } from "@/components/student/PrecalculusTopic11DailyCurriculumPilot";
 import { PrecalculusMasteryAdvantagePilot } from "@/components/student/PrecalculusMasteryAdvantagePilot";
+import { Topic38TangentSelfCheck } from "@/components/student/Topic38TangentSelfCheck";
 import { LessonResponse } from "@/components/course/LessonResponse";
 import type { IntervalClassificationProps } from "@math-platform/math-content/schemas";
 
@@ -31,6 +32,7 @@ export default async function LessonPage({ params }: { params: Promise<{ topic: 
   if (!/^[1-4]\.\d{1,2}$/.test(topic)) notFound();
   const [unit, number] = topic.split(".").map(Number);
   const selectedTopic = unit === 1 && number === 1;
+  const tangentLessonAnchor = unit === 3 && number === 8 ? "tangent-lesson-phases" : undefined;
   const [lesson, workedSource, deliveryState, approvedPilot] = await Promise.all([
     fetchInternalQuery(internal.course.getLesson, {
       learnerId: claims.sub,
@@ -59,7 +61,13 @@ export default async function LessonPage({ params }: { params: Promise<{ topic: 
         {topic} {lesson.title}
       </h1>
       {unit === 4 && <p>Unit 4 is not assessed on the AP Exam.</p>}
-      <nav aria-label="Lesson phases" className="flex flex-wrap gap-4 my-6">
+      {tangentLessonAnchor && <Topic38TangentSelfCheck lessonAnchor={tangentLessonAnchor} />}
+      <nav
+        id={tangentLessonAnchor}
+        tabIndex={tangentLessonAnchor ? -1 : undefined}
+        aria-label="Lesson phases"
+        className="flex flex-wrap gap-4 my-6"
+      >
         {lesson.phases.map((phase) => (
           <a className="underline" key={phase._id} href={`#phase-${phase._id}`}>
             {phase.title}
