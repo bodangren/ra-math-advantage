@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { generateQuadraticFormula } from "@math-platform/math-content";
 import {
+  createServerOwnedSubmission,
   createServerOwnedSubmissionHandler,
   checkQuadraticFormulaDiscriminantHandler,
   getQuadraticFormulaAttemptHandler,
@@ -149,6 +150,64 @@ function addLegacyFinal(f: any, userId: string, ordinal = 9, key = "legacy") {
   return value;
 }
 describe("quadratic-formula immutable allocation", () => {
+  it("registers the optional pending submission ID for authenticated saves", () => {
+    if (
+      !("exportArgs" in createServerOwnedSubmission) ||
+      typeof createServerOwnedSubmission.exportArgs !== "function"
+    ) {
+      throw new Error("The registered mutation must expose its argument schema");
+    }
+    const schema: unknown = createServerOwnedSubmission.exportArgs();
+    if (typeof schema !== "string") throw new Error("Expected a serialized argument schema");
+    const args = JSON.parse(schema);
+    expect(args.value.pendingSubmissionId).toEqual({
+      optional: true,
+      fieldType: { type: "id", tableName: "activity_submissions" },
+    });
+  });
+
+  it("does not update a stale pending row or accept its handle for a different activity", async () => {
+    const mode = "guided_practice";
+    const f = await fixture(mode);
+    const attempt = await startQuadraticFormulaAttemptHandler(
+      f.ctx as never,
+      { userId: f.userId, activityId: f.activityId, mode },
+      publication,
+    );
+    if (attempt.state !== "pending") throw new Error("Expected a pending attempt");
+    addLegacyFinal(f, f.userId, attempt.attemptOrdinal + 1);
+    const rows = structuredClone(f.table("activity_submissions"));
+    const request = {
+      userId: f.userId,
+      activityId: f.activityId,
+      pendingSubmissionId: attempt.pendingSubmissionId,
+      idempotencyKey: attempt.idempotencyKey,
+      submissionData: envelope(
+        f.activityId,
+        mode,
+        IM3_QF_DRAFT_MAPPINGS[mode].seed,
+        attempt.attemptOrdinal,
+      ),
+    };
+    await expect(
+      createServerOwnedSubmissionHandler(f.ctx as never, request as never, publication),
+    ).rejects.toThrow("Invalid pending quadratic-formula attempt");
+    const unrelatedId = "activities:unrelated";
+    f.table("activities").push({ _id: unrelatedId, componentKey: "lesson-1-1-practice" });
+    await expect(
+      createServerOwnedSubmissionHandler(
+        f.ctx as never,
+        {
+          ...request,
+          activityId: unrelatedId,
+          submissionData: { ...request.submissionData, activityId: unrelatedId },
+        } as never,
+        publication,
+      ),
+    ).rejects.toThrow("Pending handle is only valid for quadratic-formula submissions");
+    expect(f.table("activity_submissions")).toEqual(rows);
+  });
+
   it("seeds only canonical relations and creates the selected suffix on Start", async () => {
     const f: any = await fixture("guided_practice");
     expect(

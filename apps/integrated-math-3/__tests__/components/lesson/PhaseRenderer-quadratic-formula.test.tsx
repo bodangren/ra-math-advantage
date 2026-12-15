@@ -329,4 +329,67 @@ describe("PhaseRenderer selected quadratic-formula mode", () => {
     expect(screen.getByRole("button", { name: "Try submit again" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Mark Complete" })).toBeDisabled();
   });
+
+  it("restores the original answers and exact retry across a phase switch", async () => {
+    strictSubmit
+      .mockReset()
+      .mockResolvedValueOnce({ success: false, error: "response lost" })
+      .mockResolvedValueOnce({ success: true, submissionId: "qf", score: 3, maxScore: 3 });
+    render(
+      <LessonRenderer
+        lessonId="lesson:qf"
+        lessonTitle="Quadratic Formula"
+        moduleLabel="Module 1"
+        lessonNumber={6}
+        phases={[
+          {
+            phaseId: "phase:qf",
+            phaseNumber: 1,
+            phaseType: "independent_practice",
+            title: "Independent Practice",
+            sections: [selectedSection("independent_practice")],
+            status: "current",
+            completed: false,
+          },
+          {
+            phaseId: "phase:reflection",
+            phaseNumber: 2,
+            phaseType: "reflection",
+            title: "Reflection",
+            sections: [],
+            status: "available",
+            completed: false,
+          },
+        ]}
+      />,
+    );
+    const user = userEvent.setup();
+    await user.type(await screen.findByLabelText("Discriminant"), "16");
+    await user.type(screen.getByLabelText("First root"), "2");
+    await user.type(screen.getByLabelText("Second root"), "-2");
+    await user.click(screen.getByRole("button", { name: "Submit answer" }));
+    await screen.findByRole("button", { name: "Try submit again" });
+    const original = strictSubmit.mock.calls[0][0];
+
+    await user.keyboard("{ArrowRight}");
+    expect(screen.queryByRole("button", { name: "Try submit again" })).not.toBeInTheDocument();
+    await user.keyboard("{ArrowLeft}");
+    expect(await screen.findByRole("button", { name: "Try submit again" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Submit answer" })).not.toBeInTheDocument();
+    expect(screen.getByText("discriminant: 16")).toBeInTheDocument();
+    expect(screen.getByText("x1: 2")).toBeInTheDocument();
+    expect(screen.getByText("x2: -2")).toBeInTheDocument();
+    expect(strictSubmit).toHaveBeenCalledTimes(1);
+    await user.click(screen.getByRole("button", { name: "Try submit again" }));
+    await screen.findByText("Score: 3 / 3");
+    expect(strictSubmit).toHaveBeenCalledTimes(2);
+    expect(strictSubmit.mock.calls[1][0]).toBe(original);
+    expect(screen.getByRole("button", { name: "Mark Complete" })).toBeEnabled();
+
+    await user.keyboard("{ArrowRight}");
+    await user.keyboard("{ArrowLeft}");
+    expect(await screen.findByText("Score: 3 / 3")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Submit answer" })).not.toBeInTheDocument();
+    expect(strictSubmit).toHaveBeenCalledTimes(2);
+  });
 });

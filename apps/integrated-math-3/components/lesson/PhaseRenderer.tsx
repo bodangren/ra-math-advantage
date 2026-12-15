@@ -1,4 +1,9 @@
-import type { LessonActivitySubmitResult } from "@/lib/activities/submission";
+import {
+  checkQuadraticFormulaDiscriminant,
+  type LessonActivitySubmitResult,
+  type QuadraticFormulaAttempt,
+  type QuadraticFormulaPendingAttempt,
+} from "@/lib/activities/submission";
 import Image from "next/image";
 import type { PhaseType } from "@math-platform/activity-runtime/phase-types";
 import { PhaseContainer } from "@/components/textbook/PhaseContainer";
@@ -66,6 +71,54 @@ export type PhaseSection =
   | ActivitySection
   | ImageSection;
 
+export type QuadraticFormulaSaveView = Omit<QuadraticFormulaPendingAttempt, "state"> & {
+  answers: Record<string, unknown>;
+} & (
+    | { state: "saving-submission" }
+    | { state: "retry-submission" }
+    | {
+        state: "saved-awaiting-details";
+        score?: number;
+        maxScore?: number;
+        submissionId: string;
+      }
+  );
+
+export type QuadraticFormulaAttemptView = QuadraticFormulaAttempt | QuadraticFormulaSaveView;
+
+const IM3_QF_NODE = "math.im3.skill.1.6.use-the-quadratic-formula-to-solve-equations";
+const IM3_QF_GUIDED_ACTIVITY_ID = `${IM3_QF_NODE}.guided_practice`;
+const IM3_QF_INDEPENDENT_ACTIVITY_ID = `${IM3_QF_NODE}.independent_practice`;
+
+export function getQuadraticFormulaSectionMode(
+  content: ActivitySection["content"],
+): "guided" | "practice" | "invalid" | null {
+  const hasIdentitySignal =
+    content.componentKey === "quadratic-formula" ||
+    content.masteryNodeId === IM3_QF_NODE ||
+    content.stableActivityId === IM3_QF_GUIDED_ACTIVITY_ID ||
+    content.stableActivityId === IM3_QF_INDEPENDENT_ACTIVITY_ID;
+  if (!hasIdentitySignal) return null;
+  const guided =
+    content.componentKey === "quadratic-formula" &&
+    content.masteryNodeId === IM3_QF_NODE &&
+    content.stableActivityId === IM3_QF_GUIDED_ACTIVITY_ID &&
+    content.learningEvidenceMode === "guided_practice" &&
+    content.srsEligible === false &&
+    (content.activityProps as { presentationMode?: unknown } | undefined)?.presentationMode ===
+      "guided";
+  if (guided) return "guided";
+  const independent =
+    content.componentKey === "quadratic-formula" &&
+    content.masteryNodeId === IM3_QF_NODE &&
+    content.stableActivityId === IM3_QF_INDEPENDENT_ACTIVITY_ID &&
+    content.learningEvidenceMode === "independent_practice" &&
+    content.srsEligible === false &&
+    (content.activityProps as { presentationMode?: unknown } | undefined)?.presentationMode ===
+      "independent";
+  return independent ? "practice" : "invalid";
+}
+
 // ── Props ─────────────────────────────────────────────────────────────────────
 
 export interface PhaseRendererProps {
@@ -80,6 +133,7 @@ export interface PhaseRendererProps {
   ) => LessonActivitySubmitResult | Promise<LessonActivitySubmitResult>;
   onActivityComplete?: (activityId: string) => void;
   onActivityRestore?: (activityId: string) => void;
+  quadraticFormulaAttempt?: QuadraticFormulaAttemptView;
 }
 
 // ── Component ─────────────────────────────────────────────────────────────────
@@ -99,6 +153,7 @@ export function PhaseRenderer({
   onActivitySubmit,
   onActivityComplete,
   onActivityRestore,
+  quadraticFormulaAttempt,
 }: PhaseRendererProps) {
   if (sections.length === 0) {
     return (
@@ -124,6 +179,7 @@ export function PhaseRenderer({
               onActivitySubmit={onActivitySubmit}
               onActivityComplete={onActivityComplete}
               onActivityRestore={onActivityRestore}
+              quadraticFormulaAttempt={quadraticFormulaAttempt}
             />
           </ContentBlockErrorBoundary>
         ))}
@@ -149,6 +205,7 @@ function SectionBlock({
   onActivitySubmit,
   onActivityComplete,
   onActivityRestore,
+  quadraticFormulaAttempt,
 }: {
   section: PhaseSection;
   phaseType: PhaseType;
@@ -161,6 +218,7 @@ function SectionBlock({
   ) => LessonActivitySubmitResult | Promise<LessonActivitySubmitResult>;
   onActivityComplete?: (activityId: string) => void;
   onActivityRestore?: (activityId: string) => void;
+  quadraticFormulaAttempt?: QuadraticFormulaAttemptView;
 }) {
   switch (section.sectionType) {
     case "text":
@@ -202,6 +260,87 @@ function SectionBlock({
       const handleComplete = () => {
         onActivityComplete?.(activityId);
       };
+      const quadraticMode = getQuadraticFormulaSectionMode(section.content);
+      if (quadraticMode) {
+        if (quadraticMode === "invalid" || mode === "teaching") {
+          return <p role="alert">This activity is unavailable.</p>;
+        }
+        const attempt = quadraticFormulaAttempt;
+        if (!attempt) return <p role="status">Loading activity…</p>;
+        if (attempt.state === "unavailable") {
+          return <p role="alert">This activity is unavailable. Try again.</p>;
+        }
+        if (attempt.state === "no_attempt") return <p>Start this activity when you are ready.</p>;
+        if (attempt.state === "exhausted") return <p>All attempts are complete.</p>;
+        if (
+          attempt.activityId !== activityId ||
+          attempt.mode !== (quadraticMode === "guided" ? "guided_practice" : "independent_practice")
+        ) {
+          return <p role="alert">This activity is unavailable.</p>;
+        }
+        if (attempt.state === "pending") {
+          return (
+            <ActivityRenderer
+              key={attempt.pendingSubmissionId}
+              componentKey={section.content.componentKey}
+              activityId={activityId}
+              lessonId={lessonId}
+              phaseNumber={phaseNumber}
+              mode={quadraticMode}
+              activityProps={attempt.props}
+              pendingSubmissionId={attempt.pendingSubmissionId}
+              attemptOrdinal={attempt.attemptOrdinal}
+              onSubmit={onActivitySubmit ? handleSubmit : undefined}
+              onComplete={handleComplete}
+              onCheckDiscriminant={
+                quadraticMode === "guided"
+                  ? (rawAnswer) =>
+                      checkQuadraticFormulaDiscriminant({
+                        activityId,
+                        pendingSubmissionId: attempt.pendingSubmissionId,
+                        rawAnswer,
+                      })
+                  : undefined
+              }
+            />
+          );
+        }
+
+        const saved = attempt.state === "final" || attempt.state === "saved-awaiting-details";
+        return (
+          <section
+            aria-label={
+              saved ? "Quadratic Formula saved result" : "Quadratic Formula submitted answers"
+            }
+            className="space-y-2"
+          >
+            <p>{attempt.props.equation}</p>
+            <p>Attempt {attempt.attemptOrdinal}</p>
+            {saved && (
+              <p>
+                Score: {attempt.score ?? "Saved"}
+                {attempt.maxScore === undefined ? "" : ` / ${attempt.maxScore}`}
+              </p>
+            )}
+            {attempt.state === "saving-submission" && <p role="status">Saving answer…</p>}
+            {attempt.state === "retry-submission" && (
+              <p role="alert">Your answer could not be saved. Try again.</p>
+            )}
+            {Object.entries(attempt.answers).map(([field, answer]) => (
+              <p key={field}>
+                {field}: {String(answer)}
+              </p>
+            ))}
+            {attempt.state === "final" &&
+              attempt.parts.map((part) => (
+                <p key={part.partId}>
+                  {part.partId}: {part.isCorrect ? "Correct" : "Incorrect"} ({part.score} /{" "}
+                  {part.maxScore})
+                </p>
+              ))}
+          </section>
+        );
+      }
       return (
         <ActivityRenderer
           componentKey={section.content.componentKey}

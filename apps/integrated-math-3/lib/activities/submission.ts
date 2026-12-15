@@ -10,6 +10,130 @@ import {
 export type PracticeMode = z.infer<typeof practiceModeSchema>;
 export type PracticeSubmissionStatus = z.infer<typeof practiceSubmissionStatusSchema>;
 
+export type QuadraticFormulaMode = "guided_practice" | "independent_practice";
+const answerSchema = z.union([z.string(), z.number().finite()]);
+const fieldHelpSchema = z
+  .object({ discriminant: z.string().min(1), x1: z.string().min(1), x2: z.string().min(1) })
+  .strict();
+const propsSchema = z.union([
+  z
+    .object({
+      prompt: z.string().min(1),
+      equation: z.string().min(1),
+      presentationMode: z.literal("guided"),
+      fieldHelp: fieldHelpSchema,
+    })
+    .strict(),
+  z
+    .object({
+      prompt: z.string().min(1),
+      equation: z.string().min(1),
+      presentationMode: z.literal("independent"),
+    })
+    .strict(),
+]);
+const partSchema = z
+  .object({
+    partId: z.enum(["discriminant", "x1", "x2"]),
+    rawAnswer: answerSchema,
+    isCorrect: z.boolean(),
+    score: z.number().finite().nonnegative(),
+    maxScore: z.number().finite().nonnegative(),
+  })
+  .strict()
+  .refine((part) => part.score <= part.maxScore);
+const pendingAttemptSchema = z
+  .object({
+    state: z.literal("pending"),
+    pendingSubmissionId: z.string().min(1),
+    activityId: z.string().min(1),
+    mode: z.enum(["guided_practice", "independent_practice"]),
+    attemptOrdinal: z.number().int().positive().safe(),
+    idempotencyKey: z.string().min(1),
+    props: propsSchema,
+  })
+  .strict();
+const finalAttemptSchema = z
+  .object({
+    state: z.literal("final"),
+    activityId: z.string().min(1),
+    mode: z.enum(["guided_practice", "independent_practice"]),
+    attemptOrdinal: z.number().int().positive().safe(),
+    props: propsSchema,
+    submissionId: z.string().min(1),
+    score: z.number().finite().nonnegative(),
+    maxScore: z.number().finite().positive(),
+    answers: z.object({ discriminant: answerSchema, x1: answerSchema, x2: answerSchema }).strict(),
+    parts: z.array(partSchema).length(3),
+  })
+  .strict()
+  .superRefine((value, ctx) => {
+    const score = value.parts.reduce((sum, part) => sum + part.score, 0);
+    const maxScore = value.parts.reduce((sum, part) => sum + part.maxScore, 0);
+    const coherent = value.parts.every((part) =>
+      Object.is(part.rawAnswer, value.answers[part.partId]),
+    );
+    if (
+      value.score > value.maxScore ||
+      value.score !== score ||
+      value.maxScore !== maxScore ||
+      !coherent ||
+      new Set(value.parts.map((part) => part.partId)).size !== 3
+    )
+      ctx.addIssue({ code: "custom", message: "Invalid final score or parts" });
+  });
+export type QuadraticFormulaPendingAttempt = z.infer<typeof pendingAttemptSchema>;
+export type QuadraticFormulaFinalAttempt = z.infer<typeof finalAttemptSchema>;
+export type QuadraticFormulaAttempt =
+  | { state: "no_attempt" }
+  | { state: "exhausted" }
+  | { state: "unavailable" }
+  | QuadraticFormulaPendingAttempt
+  | QuadraticFormulaFinalAttempt;
+
+async function requestQuadraticFormulaAttempt(
+  activityId: string,
+  mode: QuadraticFormulaMode,
+  method: "GET" | "POST",
+): Promise<QuadraticFormulaAttempt> {
+  try {
+    const response = await fetch(
+      `/api/activities/quadratic-formula/attempt?activityId=${encodeURIComponent(activityId)}&mode=${mode}`,
+      { method },
+    );
+    if (!response.ok) return { state: "unavailable" };
+    const data: unknown = await response.json();
+    if (typeof data === "object" && data !== null && !Array.isArray(data)) {
+      const record = data as Record<string, unknown>;
+      if (record.state === "no_attempt" && method === "GET" && Object.keys(record).length === 1)
+        return { state: "no_attempt" };
+      if (record.state === "exhausted" && method === "POST" && Object.keys(record).length === 1)
+        return { state: "exhausted" };
+    }
+    const parsed = (
+      method === "GET" ? z.union([pendingAttemptSchema, finalAttemptSchema]) : pendingAttemptSchema
+    ).safeParse(data);
+    if (!parsed.success || parsed.data.activityId !== activityId || parsed.data.mode !== mode)
+      return { state: "unavailable" };
+    if (
+      parsed.data.props.presentationMode !== (mode === "guided_practice" ? "guided" : "independent")
+    )
+      return { state: "unavailable" };
+    if (
+      parsed.data.state === "pending" &&
+      parsed.data.idempotencyKey !== `qf:${parsed.data.pendingSubmissionId}`
+    )
+      return { state: "unavailable" };
+    return parsed.data;
+  } catch {
+    return { state: "unavailable" };
+  }
+}
+export const getQuadraticFormulaAttempt = (activityId: string, mode: QuadraticFormulaMode) =>
+  requestQuadraticFormulaAttempt(activityId, mode, "GET");
+export const startQuadraticFormulaAttempt = (activityId: string, mode: QuadraticFormulaMode) =>
+  requestQuadraticFormulaAttempt(activityId, mode, "POST");
+
 export interface SubmitActivityInput {
   activityId: string;
   mode: PracticeMode;
@@ -27,6 +151,8 @@ export interface SubmitActivityInput {
   timing?: PracticeTimingSummary;
   /** Stable opaque key for recovering a create response that was lost. */
   idempotencyKey?: string;
+  /** Server-owned pending row for a quadratic-formula attempt. */
+  pendingSubmissionId?: string;
   /** Reuse the server-owned submission after a progression retry. */
   submissionId?: string;
   /** Client-side cache of the original server grade for an opaque retry. */
@@ -67,6 +193,35 @@ export interface SubmitActivityResultError {
 
 export type SubmitActivityResult = SubmitActivityResultSuccess | SubmitActivityResultError;
 
+/** Checks one Guided discriminant without exposing the generated answer. */
+export async function checkQuadraticFormulaDiscriminant(input: {
+  activityId: string;
+  pendingSubmissionId: string;
+  rawAnswer: string;
+}): Promise<boolean> {
+  if (!input.pendingSubmissionId?.trim())
+    throw new Error("Discriminant check requires a pending attempt");
+  const response = await fetch("/api/activities/quadratic-formula/check", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      activityId: input.activityId,
+      fieldId: "discriminant",
+      rawAnswer: input.rawAnswer,
+      pendingSubmissionId: input.pendingSubmissionId,
+    }),
+  });
+  const data: unknown = await response.json();
+  if (!response.ok || typeof data !== "object" || data === null || Array.isArray(data)) {
+    throw new Error("Discriminant check failed");
+  }
+  const record = data as Record<string, unknown>;
+  if (Object.keys(record).length !== 1 || typeof record.isCorrect !== "boolean") {
+    throw new Error("Discriminant check returned an invalid response");
+  }
+  return record.isCorrect;
+}
+
 /** Creates one server-owned submission without applying learning-evidence progression. */
 export async function createServerOwnedActivitySubmission(
   input: SubmitActivityInput,
@@ -93,6 +248,9 @@ export async function createServerOwnedActivitySubmission(
       headers: {
         "Content-Type": "application/json",
         ...(idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {}),
+        ...(input.pendingSubmissionId
+          ? { "X-Pending-Submission-Id": input.pendingSubmissionId }
+          : {}),
       },
       body: JSON.stringify(envelope),
     });
@@ -108,6 +266,30 @@ export async function createServerOwnedActivitySubmission(
       return {
         success: false,
         error: "Submission creation did not return a server-owned submission ID",
+        ...(idempotencyKey ? { idempotencyKey } : {}),
+      };
+    }
+    if (input.pendingSubmissionId && data.submissionId !== input.pendingSubmissionId) {
+      return {
+        success: false,
+        error: "Submission receipt does not match the pending attempt",
+        ...(idempotencyKey ? { idempotencyKey } : {}),
+      };
+    }
+    if (
+      input.pendingSubmissionId &&
+      (Object.keys(data).sort().join("|") !== "maxScore|score|submissionId" ||
+        typeof data.score !== "number" ||
+        !Number.isFinite(data.score) ||
+        data.score < 0 ||
+        typeof data.maxScore !== "number" ||
+        !Number.isFinite(data.maxScore) ||
+        data.maxScore <= 0 ||
+        data.score > data.maxScore)
+    ) {
+      return {
+        success: false,
+        error: "Submission creation returned an invalid allocated receipt",
         ...(idempotencyKey ? { idempotencyKey } : {}),
       };
     }

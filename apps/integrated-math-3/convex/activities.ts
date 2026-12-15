@@ -1776,7 +1776,12 @@ async function createDraftServerOwnedSubmissionHandler(
       q.eq("userId", args.userId).eq("activityId", args.activityId).eq("idempotencyKey", key),
     )
     .unique();
-  if (isQf && existing && args.pendingSubmissionId && args.pendingSubmissionId !== existing._id)
+  if (
+    isQf &&
+    existing &&
+    (args.pendingSubmissionId || existing.allocatedVariantKey) &&
+    args.pendingSubmissionId !== existing._id
+  )
     throw new Error("Invalid pending quadratic-formula attempt");
   if (
     existing &&
@@ -1828,6 +1833,7 @@ async function createDraftServerOwnedSubmissionHandler(
     pending = await ctx.db.get(args.pendingSubmissionId);
     if (
       !pending ||
+      prior?._id !== pending._id ||
       !validPendingQfRow(pending, {
         userId: args.userId,
         activityId: args.activityId,
@@ -1960,6 +1966,8 @@ export async function createServerOwnedSubmissionHandler(
       (draftActivity.masteryNodeId === IM3_QF_NODE &&
         draftActivity.componentKey === "quadratic-formula")),
   );
+  if (args.pendingSubmissionId && !isDraftSubmission)
+    throw new Error("Pending handle is only valid for quadratic-formula submissions");
   if (isDraftSubmission || draftActivity?.componentKey === "comprehension-quiz")
     return createDraftServerOwnedSubmissionHandler(ctx, args, publication);
   if (String(args.activityId) !== args.submissionData.activityId) {
@@ -2649,6 +2657,7 @@ export const createServerOwnedSubmission = internalMutation({
     activityId: v.id("activities"),
     submissionData: practiceSubmissionEnvelopeValidator,
     idempotencyKey: v.string(),
+    pendingSubmissionId: v.optional(v.id("activity_submissions")),
   },
   returns: v.union(
     serverOwnedSubmissionResultValidator,

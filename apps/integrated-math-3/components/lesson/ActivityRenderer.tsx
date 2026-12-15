@@ -1,7 +1,7 @@
 "use client";
 
 import type { LessonActivitySubmitResult } from "@/lib/activities/submission";
-import React, { useCallback, Suspense, useMemo } from "react";
+import React, { useCallback, Suspense, useMemo, useState } from "react";
 import { LESSON11_COMPONENT } from "@/lib/activities/lesson-1-1-practice";
 import { getActivityComponent } from "@/lib/activities/registry";
 import { usePracticeTiming } from "@/components/practice-timing";
@@ -19,6 +19,9 @@ export interface ActivityRendererProps {
   onSubmit?: (payload: unknown) => LessonActivitySubmitResult | Promise<LessonActivitySubmitResult>;
   onComplete?: () => void;
   onSubmissionRestored?: () => void;
+  onCheckDiscriminant?: (rawAnswer: string) => Promise<boolean>;
+  pendingSubmissionId?: string;
+  attemptOrdinal?: number;
   /** Optional activity-specific configuration props (e.g. equation, questions,
    *  template). Forwarded to the registered activity component via spread, so
    *  authored/previewed content reaches the same rendering path a student sees. */
@@ -38,16 +41,38 @@ export function ActivityRenderer({
   onSubmit,
   onComplete,
   onSubmissionRestored,
+  onCheckDiscriminant,
+  pendingSubmissionId,
+  attemptOrdinal,
   activityProps,
 }: ActivityRendererProps) {
   const isStudentContext = mode !== "teaching";
   const { getTiming } = usePracticeTiming();
+  const isQuadraticFormula = componentKey === "quadratic-formula";
+  const quadraticIdentity = `${activityId}:${mode}:${pendingSubmissionId ?? ""}`;
+  const [quadraticAttempt, setQuadraticAttempt] = useState<{
+    identity: string;
+    input: unknown;
+    envelope: PracticeSubmissionEnvelope;
+  }>();
 
   const handleSubmit = useCallback(
     (payload: unknown) => {
+      if (
+        isQuadraticFormula &&
+        quadraticAttempt?.identity === quadraticIdentity &&
+        quadraticAttempt.input === payload
+      ) {
+        return onSubmit?.(quadraticAttempt.envelope);
+      }
       const parsed = practiceSubmissionEnvelopeSchema.safeParse(payload);
       if (isStudentContext && parsed.success && !parsed.data.timing) {
         const timing = getTiming();
+        if (isQuadraticFormula) {
+          const envelope = timing ? { ...parsed.data, timing } : parsed.data;
+          setQuadraticAttempt({ identity: quadraticIdentity, input: payload, envelope });
+          return onSubmit?.(envelope);
+        }
         if (timing) {
           const timedPayload: PracticeSubmissionEnvelope = {
             ...parsed.data,
@@ -58,7 +83,14 @@ export function ActivityRenderer({
       }
       return onSubmit?.(payload);
     },
-    [isStudentContext, getTiming, onSubmit],
+    [
+      isStudentContext,
+      isQuadraticFormula,
+      quadraticAttempt,
+      quadraticIdentity,
+      getTiming,
+      onSubmit,
+    ],
   );
 
   const ActivityComponent = useMemo(() => getActivityComponent(componentKey), [componentKey]);
@@ -81,7 +113,10 @@ export function ActivityRenderer({
           activityId,
           mode,
           ...(componentKey === LESSON11_COMPONENT ? { key: activityId, onSubmissionRestored } : {}),
-          onSubmit: handleSubmit,
+          ...(isQuadraticFormula
+            ? { key: quadraticIdentity, attemptOrdinal, onCheckDiscriminant }
+            : {}),
+          onSubmit: isQuadraticFormula && !onSubmit ? undefined : handleSubmit,
           onComplete,
         })}
       </Suspense>

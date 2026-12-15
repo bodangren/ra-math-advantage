@@ -3,7 +3,13 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { LessonPageLayout, type PhaseNavItem } from "@/components/textbook/LessonPageLayout";
 import { LessonStepper, type StepperPhase } from "./LessonStepper";
-import { PhaseRenderer, type PhaseSection } from "./PhaseRenderer";
+import {
+  PhaseRenderer,
+  getQuadraticFormulaSectionMode,
+  type PhaseSection,
+  type QuadraticFormulaAttemptView,
+  type QuadraticFormulaSaveView,
+} from "./PhaseRenderer";
 import { PhaseCompleteButton } from "./PhaseCompleteButton";
 import { LessonSkeleton } from "./LessonSkeleton";
 import { LessonCompleteScreen } from "./LessonCompleteScreen";
@@ -11,6 +17,10 @@ import { LessonChatbot } from "@/components/student/LessonChatbot";
 import {
   createServerOwnedActivitySubmission,
   getSelectedWorkedAcknowledgement,
+  getQuadraticFormulaAttempt,
+  startQuadraticFormulaAttempt,
+  type QuadraticFormulaMode,
+  type QuadraticFormulaPendingAttempt,
   submitActivity,
   type PracticeMode,
   type SubmitActivityInput,
@@ -98,6 +108,155 @@ export function LessonRenderer({
   );
   const [savingWorkedActivityId, setSavingWorkedActivityId] = useState<string | null>(null);
 
+  const [quadraticFormulaRequests, setQuadraticFormulaRequests] = useState(
+    () => new Map<string, { input: SubmitActivityInput; view: QuadraticFormulaSaveView }>(),
+  );
+  const quadraticFormulaInFlight = useRef(new Map<string, Promise<void>>());
+  const [quadraticFormulaAttemptState, setQuadraticFormulaAttemptState] = useState<{
+    identity: string;
+    attempt: QuadraticFormulaAttemptView;
+  }>();
+  const quadraticIdentity = useRef("");
+  const quadraticPendingIdentity = useRef("");
+  const quadraticRequestRevision = useRef(0);
+  const quadraticStartInFlight = useRef(new Map<string, Promise<void>>());
+  const [quadraticStartMessage, setQuadraticStartMessage] = useState<{
+    identity: string;
+    message: string;
+  }>();
+
+  const selectedQuadraticFormula = useMemo(() => {
+    if (mode === "teaching" || showTeacherPreviewBadge) return null;
+    const section = activePhase?.sections.find(
+      (candidate): candidate is Extract<PhaseSection, { sectionType: "activity" }> =>
+        candidate.sectionType === "activity" &&
+        Boolean(getQuadraticFormulaSectionMode(candidate.content)),
+    );
+    if (!section) return null;
+    const sectionMode = getQuadraticFormulaSectionMode(section.content);
+    if (sectionMode !== "guided" && sectionMode !== "practice") return null;
+    return {
+      activityId: section.content.activityId,
+      mode: (sectionMode === "guided"
+        ? "guided_practice"
+        : "independent_practice") as QuadraticFormulaMode,
+    };
+  }, [activePhase, mode, showTeacherPreviewBadge]);
+  const selectedQfActivityId = selectedQuadraticFormula?.activityId;
+  const selectedQfMode = selectedQuadraticFormula?.mode;
+  const selectedQfIdentity =
+    selectedQfActivityId && selectedQfMode ? `${selectedQfActivityId}:${selectedQfMode}` : "";
+
+  const quadraticFormulaAttempt =
+    quadraticFormulaAttemptState?.identity === selectedQfIdentity
+      ? quadraticFormulaAttemptState.attempt
+      : undefined;
+  const selectedQuadraticRequest = quadraticFormulaRequests.get(selectedQfIdentity);
+  const visibleQuadraticFormulaAttempt =
+    selectedQuadraticRequest &&
+    (!quadraticFormulaAttempt ||
+      quadraticFormulaAttempt.state === "unavailable" ||
+      (quadraticFormulaAttempt.state === "pending" &&
+        quadraticFormulaAttempt.pendingSubmissionId ===
+          selectedQuadraticRequest.view.pendingSubmissionId))
+      ? selectedQuadraticRequest.view
+      : quadraticFormulaAttempt;
+  const setQuadraticFormulaAttempt = useCallback((attempt: QuadraticFormulaAttemptView) => {
+    setQuadraticFormulaAttemptState({ identity: quadraticIdentity.current, attempt });
+  }, []);
+
+  useEffect(() => {
+    if (!selectedQfActivityId || !selectedQfMode) {
+      quadraticRequestRevision.current += 1;
+      quadraticIdentity.current = "";
+      quadraticPendingIdentity.current = "";
+      return;
+    }
+    const identity = selectedQfIdentity;
+    const requestRevision = ++quadraticRequestRevision.current;
+    quadraticIdentity.current = identity;
+    let active = true;
+    void getQuadraticFormulaAttempt(selectedQfActivityId, selectedQfMode).then((result) => {
+      if (
+        active &&
+        quadraticIdentity.current === identity &&
+        quadraticRequestRevision.current === requestRevision
+      ) {
+        quadraticPendingIdentity.current =
+          result.state === "pending"
+            ? result.pendingSubmissionId
+            : result.state === "final"
+              ? result.submissionId
+              : "";
+        setQuadraticFormulaAttempt(result);
+        if (result.state === "final")
+          setCompletedActivities((previous) => new Set([...previous, selectedQfActivityId]));
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [selectedQfActivityId, selectedQfIdentity, selectedQfMode, setQuadraticFormulaAttempt]);
+
+  const startQuadraticFormula = useCallback(async () => {
+    if (!selectedQuadraticFormula) return;
+    const identity = `${selectedQuadraticFormula.activityId}:${selectedQuadraticFormula.mode}`;
+    const startingPendingId = quadraticPendingIdentity.current;
+    const requestIdentity = `${identity}:${startingPendingId}`;
+    const existingRequest = quadraticStartInFlight.current.get(requestIdentity);
+    if (existingRequest) return existingRequest;
+    const requestRevision = ++quadraticRequestRevision.current;
+    const prior = visibleQuadraticFormulaAttempt;
+    const request = (async () => {
+      const result = await startQuadraticFormulaAttempt(
+        selectedQuadraticFormula.activityId,
+        selectedQuadraticFormula.mode,
+      );
+      if (
+        quadraticIdentity.current !== identity ||
+        quadraticPendingIdentity.current !== startingPendingId ||
+        quadraticRequestRevision.current !== requestRevision
+      )
+        return;
+      if (
+        (prior?.state === "final" || prior?.state === "saved-awaiting-details") &&
+        (result.state === "exhausted" || result.state === "unavailable")
+      ) {
+        setQuadraticStartMessage({
+          identity,
+          message:
+            result.state === "exhausted"
+              ? "All attempts are complete."
+              : "The next attempt is unavailable. Try again.",
+        });
+        return;
+      }
+      if (result.state === "pending") {
+        quadraticPendingIdentity.current = result.pendingSubmissionId;
+        setQuadraticFormulaRequests((previous) => {
+          const next = new Map(previous);
+          next.delete(identity);
+          return next;
+        });
+        setQuadraticStartMessage(undefined);
+        setQuadraticFormulaAttempt(result);
+        setCompletedActivities((previous) => {
+          const next = new Set(previous);
+          next.delete(selectedQuadraticFormula.activityId);
+          return next;
+        });
+      } else if (result.state === "exhausted" || result.state === "unavailable")
+        setQuadraticFormulaAttempt(result);
+    })();
+    quadraticStartInFlight.current.set(requestIdentity, request);
+    try {
+      await request;
+    } finally {
+      if (quadraticStartInFlight.current.get(requestIdentity) === request)
+        quadraticStartInFlight.current.delete(requestIdentity);
+    }
+  }, [visibleQuadraticFormulaAttempt, selectedQuadraticFormula, setQuadraticFormulaAttempt]);
+
   const requiredActivityIds = useMemo(() => {
     if (!activePhase) return [];
     return activePhase.sections
@@ -120,9 +279,18 @@ export function LessonRenderer({
   }, [activePhase]);
 
   const allActivitiesComplete = useMemo(() => {
-    if (requiredActivityIds.length === 0) return true;
-    return requiredActivityIds.every((id) => completedActivities.has(id));
-  }, [requiredActivityIds, completedActivities]);
+    const quadraticSaved =
+      visibleQuadraticFormulaAttempt?.state === "saved-awaiting-details" ||
+      visibleQuadraticFormulaAttempt?.state === "final";
+    return requiredActivityIds.every((id) =>
+      id === selectedQfActivityId ? quadraticSaved : completedActivities.has(id),
+    );
+  }, [
+    requiredActivityIds,
+    completedActivities,
+    selectedQfActivityId,
+    visibleQuadraticFormulaAttempt,
+  ]);
 
   const isPhaseGated =
     requiredActivityIds.length > 0 && !allActivitiesComplete && !activePhase?.completed;
@@ -228,6 +396,79 @@ export function LessonRenderer({
     );
   }, []);
 
+  const saveQuadraticFormula = useCallback(
+    async (attempt: Omit<QuadraticFormulaPendingAttempt, "state">, input: SubmitActivityInput) => {
+      const { activityId, mode, pendingSubmissionId } = attempt;
+      const identity = `${activityId}:${mode}`;
+      const requestIdentity = `${identity}:${pendingSubmissionId}`;
+      const activeAttempt = () =>
+        quadraticIdentity.current === identity &&
+        (!quadraticPendingIdentity.current ||
+          quadraticPendingIdentity.current === pendingSubmissionId);
+      if (!activeAttempt()) throw new Error("The quadratic-formula attempt is no longer active");
+
+      const inFlight = quadraticFormulaInFlight.current.get(requestIdentity);
+      if (inFlight) return inFlight;
+      const saving: QuadraticFormulaSaveView = {
+        ...attempt,
+        state: "saving-submission",
+        answers: input.answers,
+      };
+      setQuadraticFormulaRequests((previous) =>
+        new Map(previous).set(identity, { input, view: saving }),
+      );
+      const updateSaveView = (view: QuadraticFormulaSaveView) => {
+        setQuadraticFormulaRequests((previous) =>
+          previous.get(identity)?.input === input
+            ? new Map(previous).set(identity, { input, view })
+            : previous,
+        );
+      };
+
+      const request = (async () => {
+        let result;
+        try {
+          result = await createServerOwnedActivitySubmission(input);
+          if (!result.success) throw new Error(result.error);
+          if (result.submissionId !== pendingSubmissionId) {
+            throw new Error("Submission receipt does not match the pending attempt");
+          }
+        } catch (error) {
+          updateSaveView({ ...saving, state: "retry-submission" });
+          throw error;
+        }
+
+        const saved: QuadraticFormulaSaveView = {
+          ...saving,
+          state: "saved-awaiting-details",
+          submissionId: result.submissionId,
+          score: result.score,
+          maxScore: result.maxScore,
+        };
+        updateSaveView(saved);
+        if (!activeAttempt()) return;
+        quadraticPendingIdentity.current = pendingSubmissionId;
+        markActivityComplete(activityId);
+        setQuadraticFormulaAttempt(saved);
+        const details = await getQuadraticFormulaAttempt(activityId, mode);
+        if (
+          activeAttempt() &&
+          details.state === "final" &&
+          details.submissionId === pendingSubmissionId
+        ) {
+          setQuadraticFormulaAttempt(details);
+        }
+      })();
+      quadraticFormulaInFlight.current.set(requestIdentity, request);
+      try {
+        await request;
+      } finally {
+        quadraticFormulaInFlight.current.delete(requestIdentity);
+      }
+    },
+    [markActivityComplete, setQuadraticFormulaAttempt],
+  );
+
   const handleActivitySubmit = useCallback(
     async (activityId: string, payload: unknown) => {
       if (
@@ -235,6 +476,43 @@ export function LessonRenderer({
         workedSource.content.activityId === activityId
       )
         return;
+      const section = activePhase?.sections.find(
+        (candidate): candidate is Extract<PhaseSection, { sectionType: "activity" }> =>
+          candidate.sectionType === "activity" && candidate.content.activityId === activityId,
+      );
+      const quadraticMode = section && getQuadraticFormulaSectionMode(section.content);
+      if (quadraticMode) {
+        const attempt = quadraticFormulaAttempt;
+        if (
+          quadraticMode === "invalid" ||
+          selectedQuadraticFormula?.activityId !== activityId ||
+          attempt?.state !== "pending" ||
+          attempt.activityId !== activityId ||
+          !isPracticeSubmissionEnvelope(payload) ||
+          payload.activityId !== activityId ||
+          payload.mode !== attempt.mode ||
+          payload.attemptNumber !== attempt.attemptOrdinal
+        ) {
+          throw new Error("Submission does not match the pending quadratic-formula attempt");
+        }
+        const pendingId = attempt.pendingSubmissionId;
+        const identity = `${activityId}:${attempt.mode}`;
+        if (
+          quadraticIdentity.current !== identity ||
+          quadraticPendingIdentity.current !== pendingId
+        ) {
+          throw new Error("The quadratic-formula attempt is no longer active");
+        }
+        if (selectedQuadraticRequest?.view.pendingSubmissionId === pendingId) {
+          throw new Error("Retry the original submission for this attempt");
+        }
+        const input = structuredClone({
+          ...payload,
+          idempotencyKey: attempt.idempotencyKey,
+          pendingSubmissionId: pendingId,
+        });
+        return saveQuadraticFormula(attempt, input);
+      }
       const idempotencyKey = submissionKeys.current.get(activityId) ?? crypto.randomUUID();
       submissionKeys.current.set(activityId, idempotencyKey);
       let input: SubmitActivityInput;
@@ -273,7 +551,16 @@ export function LessonRenderer({
       markActivityComplete(activityId);
       return result.receipt;
     },
-    [markActivityComplete, mode, workedSource],
+    [
+      activePhase,
+      markActivityComplete,
+      mode,
+      quadraticFormulaAttempt,
+      saveQuadraticFormula,
+      selectedQuadraticFormula,
+      selectedQuadraticRequest,
+      workedSource,
+    ],
   );
 
   const deliverEquationWorked = useCallback(async () => {
@@ -445,10 +732,66 @@ export function LessonRenderer({
               phaseNumber={activePhase.phaseNumber}
               mode={mode}
               onActivitySubmit={handleActivitySubmit}
+              quadraticFormulaAttempt={visibleQuadraticFormulaAttempt}
               onActivityRestore={
                 mode !== "teaching" && !showTeacherPreviewBadge ? markActivityComplete : undefined
               }
             />
+          )}
+
+          {visibleQuadraticFormulaAttempt?.state === "retry-submission" &&
+            selectedQuadraticRequest && (
+              <button
+                type="button"
+                onClick={() =>
+                  void saveQuadraticFormula(
+                    visibleQuadraticFormulaAttempt,
+                    selectedQuadraticRequest.input,
+                  ).catch(() => undefined)
+                }
+              >
+                Try submit again
+              </button>
+            )}
+          {selectedQuadraticFormula && visibleQuadraticFormulaAttempt?.state === "no_attempt" && (
+            <button type="button" onClick={() => void startQuadraticFormula()}>
+              Start activity
+            </button>
+          )}
+          {selectedQuadraticFormula &&
+            (visibleQuadraticFormulaAttempt?.state === "final" ||
+              visibleQuadraticFormulaAttempt?.state === "saved-awaiting-details") && (
+              <button type="button" onClick={() => void startQuadraticFormula()}>
+                Start next attempt
+              </button>
+            )}
+          {selectedQuadraticFormula &&
+            visibleQuadraticFormulaAttempt?.state === "saved-awaiting-details" && (
+              <button
+                type="button"
+                onClick={() =>
+                  void getQuadraticFormulaAttempt(
+                    selectedQuadraticFormula.activityId,
+                    selectedQuadraticFormula.mode,
+                  ).then((result) => {
+                    if (
+                      quadraticIdentity.current ===
+                        `${selectedQuadraticFormula.activityId}:${selectedQuadraticFormula.mode}` &&
+                      (!quadraticPendingIdentity.current ||
+                        quadraticPendingIdentity.current ===
+                          visibleQuadraticFormulaAttempt.pendingSubmissionId) &&
+                      result.state === "final" &&
+                      result.submissionId === visibleQuadraticFormulaAttempt.submissionId
+                    )
+                      setQuadraticFormulaAttempt(result);
+                  })
+                }
+              >
+                Retry result details
+              </button>
+            )}
+          {quadraticStartMessage?.identity === selectedQfIdentity && (
+            <p role="alert">{quadraticStartMessage.message}</p>
           )}
 
           {workedSource && autoSubmissionErrorActivityId !== workedSource.content.activityId && (

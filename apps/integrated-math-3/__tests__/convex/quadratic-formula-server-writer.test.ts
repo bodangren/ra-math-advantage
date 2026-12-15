@@ -30,10 +30,7 @@ import {
 import { getStudentKnowledgeStateHandler } from "@/convex/student/knowledge_state";
 import { submitIm3PublishedEvidenceHandler } from "@/convex/learningEvidence";
 import { gradeLesson16Quiz, isLesson16QuizRequest } from "@/convex/lib/lesson_1_6_quiz";
-import {
-  getLesson16QuizReceiptHandler,
-  loadLesson16QuizAuthority,
-} from "@/convex/activities";
+import { getLesson16QuizReceiptHandler, loadLesson16QuizAuthority } from "@/convex/activities";
 
 function memoryContext() {
   const rows: Record<string, Array<Record<string, any>>> = {};

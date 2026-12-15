@@ -245,6 +245,32 @@ function validateIm3RolloutEnvelope(
   return true;
 }
 
+function isQuadraticFormulaEnvelope(
+  submission: ReturnType<typeof practiceSubmissionEnvelopeSchema.parse>,
+): boolean {
+  const fields = ["discriminant", "x1", "x2"];
+  return (
+    submission.status === "submitted" &&
+    (submission.mode === "guided_practice" || submission.mode === "independent_practice") &&
+    Object.keys(submission.answers).length === fields.length &&
+    submission.parts.length === fields.length &&
+    fields.every(
+      (field) =>
+        Object.hasOwn(submission.answers, field) &&
+        submission.parts.some((part) => part.partId === field),
+    ) &&
+    submission.parts.every(
+      (part) =>
+        (typeof part.rawAnswer === "string" ||
+          (typeof part.rawAnswer === "number" && Number.isFinite(part.rawAnswer))) &&
+        Object.is(part.rawAnswer, submission.answers[part.partId]) &&
+        part.isCorrect === undefined &&
+        part.score === undefined &&
+        part.maxScore === undefined,
+    )
+  );
+}
+
 /**
  * Creates the immutable Convex submission receipt from raw authenticated
  * student input. Grade fields and submission identity are server-owned.
@@ -254,6 +280,8 @@ export async function POST(request: Request) {
   if (authResult instanceof Response) return authResult;
 
   const idempotencyKey = request.headers.get("Idempotency-Key")?.trim();
+  const pendingHeader = request.headers.get("X-Pending-Submission-Id");
+  const pendingSubmissionId = pendingHeader?.trim();
   if (!idempotencyKey || idempotencyKey.length > 80) {
     return NextResponse.json({ error: "A non-empty Idempotency-Key is required" }, { status: 400 });
   }
@@ -287,7 +315,20 @@ export async function POST(request: Request) {
       );
     }
 
-    if (!isLesson16QuizRequest(validation.data) && !validateIm3RolloutEnvelope(validation.data)) {
+    const quadraticFormula = isQuadraticFormulaEnvelope(validation.data);
+    if (pendingHeader !== null) {
+      if (
+        !pendingSubmissionId ||
+        idempotencyKey !== `qf:${pendingSubmissionId}` ||
+        !quadraticFormula
+      ) {
+        return NextResponse.json({ error: "Invalid pending submission" }, { status: 400 });
+      }
+    } else if (
+      !quadraticFormula &&
+      !isLesson16QuizRequest(validation.data) &&
+      !validateIm3RolloutEnvelope(validation.data)
+    ) {
       return NextResponse.json(
         { error: "Invalid IM3 rollout answer and part set" },
         { status: 400 },
@@ -299,7 +340,30 @@ export async function POST(request: Request) {
       activityId: validation.data.activityId as `activities:${string}`,
       submissionData: validation.data,
       idempotencyKey,
+      ...(pendingSubmissionId
+        ? { pendingSubmissionId: pendingSubmissionId as `activity_submissions:${string}` }
+        : {}),
     });
+
+    if (quadraticFormula) {
+      if (
+        typeof result.submissionId !== "string" ||
+        !result.submissionId.trim() ||
+        (pendingSubmissionId && result.submissionId !== pendingSubmissionId) ||
+        !("score" in result) ||
+        !Number.isFinite(result.score) ||
+        !Number.isFinite(result.maxScore) ||
+        result.score < 0 ||
+        result.maxScore <= 0 ||
+        result.score > result.maxScore
+      ) {
+        throw new Error("Invalid pending submission receipt");
+      }
+      return NextResponse.json(
+        { submissionId: result.submissionId, score: result.score, maxScore: result.maxScore },
+        { headers: { "Cache-Control": "private, no-store" } },
+      );
+    }
 
     return NextResponse.json(
       "acknowledged" in result
