@@ -21,6 +21,38 @@ const ids = [
 ].map((slug) => `math.im1.skill.9.6.${slug}`);
 
 describe("Lesson 9-6 capability graph", () => {
+  it("reuses only the twenty source operations as draft lesson content", () => {
+    const targets = [
+      "9.1.calculate-the-arithmetic-mean-of-a-data-set",
+      "9.1.determine-the-median-of-a-data-set",
+      "9.1.identify-all-modes-of-a-data-set",
+      "9.4.calculate-the-range-of-a-data-set",
+      "9.4.calculate-the-interquartile-range-of-a-data-set",
+      "9.4.calculate-standard-deviation-under-a-stated-divisor-convention",
+      "9.4.determine-the-five-number-summary-of-a-data-set",
+      "9.4.construct-a-box-plot-from-a-five-number-summary",
+      "9.5.group-raw-values-into-stated-histogram-intervals",
+      "9.2.construct-a-histogram-from-grouped-frequencies",
+      "9.5.describe-distribution-shape-from-a-histogram",
+      "9.5.describe-bounded-shape-features-from-a-box-plot",
+      "9.3.select-a-measure-of-center-and-justify-the-selection",
+      "9.5.select-a-measure-of-spread-and-justify-the-selection",
+      "9.5.compare-distribution-centers-using-given-evidence",
+      "9.5.compare-distribution-spreads-using-given-evidence",
+      "9.5.describe-an-outliers-effect-on-a-named-center-statistic",
+      "9.5.describe-an-outliers-effect-on-a-named-spread-statistic",
+      "9.5.explain-when-mean-and-standard-deviation-suit-a-symmetrical-distribution",
+      "9.5.explain-why-median-and-quartiles-help-describe-a-skewed-distribution",
+    ];
+    const reused = edges.filter((edge: { id: string }) => edge.id.startsWith("math.im1.g49.contains.reuse-"));
+    expect(reused).toEqual(targets.map((slug) => expect.objectContaining({
+      sourceId: "math.im1.lesson.9.6",
+      targetId: `math.im1.skill.${slug}`,
+      type: "contains",
+      reviewStatus: "draft",
+    })));
+  });
+
   it("contains exactly the ten accepted draft capabilities", () => {
     expect(ids.map((id) => nodes.find((node: { id: string }) => node.id === id)?.reviewStatus)).toEqual(Array(10).fill("draft"));
     expect(nodes.some((node: { id: string }) => node.id.includes("ordered-affine") && node.id.includes("spread"))).toBe(false);

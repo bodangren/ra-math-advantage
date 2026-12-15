@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
+import { knowledgeSpaceSchema } from "@math-platform/knowledge-space-core";
 import graph from "../../curriculum/skill-graph/edges.json";
+import standards from "../../curriculum/skill-graph/standard-edges.json";
+import queue from "../../curriculum/skill-graph/edge-review-queue.json";
 import standalone from "../../curriculum/skill-graph/projection/srs-input.json";
 import activityMap from "../../curriculum/skill-graph/projection/practice-v1-activity-map.json";
 
@@ -27,15 +30,67 @@ const stalePairs = [
   ["math.im1.skill.9.4.determine-the-five-number-summary-and-construct-a-box-plot-f", "math.im1.skill.9.5.choose-appropriate-measures-of-center-and-spread-based-on-wh"],
   ["math.im1.skill.9.5.construct-and-interpret-histograms-and-box-plots-to-visualiz", "math.im1.skill.9.6.construct-and-interpret-box-plots-and-histograms-to-compare"],
   ["math.im1.skill.9.6.describe-how-adding-or-multiplying-every-value-in-a-data-set", "math.im1.skill.9.7.construct-and-complete-two-way-frequency-tables-from-verbal"],
+  ["math.im1.skill.9.7.construct-and-complete-two-way-frequency-tables-from-verbal", "math.im1.skill.10.1.differentiate-between-synthetic-geometry-and-analytic-geomet"],
+  ["math.im1.skill.10.1.understand-the-structure-of-an-axiomatic-system-and-distingu", "math.im1.skill.10.2.draw-and-label-figures-that-accurately-represent-given-geome"],
+  ["math.im1.skill.10.2.identify-and-name-points-lines-and-planes-from-geometric-fig", "math.im1.skill.10.3.apply-the-segment-addition-postulate-to-find-missing-segment"],
+  ["math.im1.skill.10.3.find-the-length-of-a-segment-by-reading-coordinates-from-a-n", "math.im1.skill.10.4.apply-the-distance-formula-to-solve-real-world-problems"],
 ].map(([sourceId, targetId]) => pair(sourceId, targetId));
 const validPair = pair("math.im1.skill.9.1.determine-the-median-of-a-data-set", "math.im1.skill.9.4.determine-the-five-number-summary-of-a-data-set");
 
 describe("projected prerequisite consistency", () => {
+  it("keeps the same table construction link in both Lesson 9.7 catalogs", () => {
+    const tableLink = {
+      sourceId: "math.im1.lesson.9.7",
+      targetId: "math.im1.skill.9.7.construct-and-complete-two-way-frequency-tables-from-verbal",
+      type: "contains",
+    };
+    const canonical = graph.edges.find((edge) => edge.id === "math.im1.edge.1092");
+    expect(canonical).toMatchObject({ ...tableLink, reviewStatus: "draft", confidence: "high" });
+    for (const { edges } of [graph, standards]) {
+      expect(edges.filter((edge) => edge.id === canonical?.id)).toEqual([canonical]);
+      expect(edges.filter((edge) =>
+        edge.sourceId === tableLink.sourceId && edge.targetId === tableLink.targetId && edge.type === tableLink.type,
+      )).toEqual([canonical]);
+    }
+  });
+
+  it("keeps the restored lesson links as sourced draft content", () => {
+    const edges = graph.edges.filter((edge) => /^math\.im1\.g(49|50|51|53|54|55)\./.test(edge.id));
+    expect(edges).toHaveLength(74);
+    const endpoints = new Set(edges.flatMap((edge) => [edge.sourceId, edge.targetId]));
+    const nodes = graph.nodes.filter((node) => endpoints.has(node.id));
+    for (const edge of knowledgeSpaceSchema.parse({ nodes, edges }).edges) {
+      expect(edge.reviewStatus).toBe("draft");
+      expect(["contains", "appears_in_context"]).toContain(edge.type);
+    }
+  });
+
+  it("keeps the review queue aligned with low-confidence prerequisites", () => {
+    const expected = graph.edges
+      .filter((edge) => edge.type === "prerequisite_for" && edge.confidence === "low" && edge.reviewStatus !== "rejected")
+      .map(({ id, sourceId, targetId }) => [id, sourceId, targetId]);
+    const actual = queue.lowConfidencePrerequisites.map(({ edgeId, sourceId, targetId }) => [edgeId, sourceId, targetId]);
+    expect(actual.sort()).toEqual(expected.sort());
+    expect(queue.counts.lowConfidencePrerequisites).toBe(actual.length);
+    expect(graph.meta.totalEdges).toBe(graph.edges.length);
+  });
+
   it("keeps both projection copies equal to direct canonical relationships", () => {
+    expect(graph.edges.some((edge) => edge.type === "prerequisite")).toBe(false);
     const first = projectionPairs(standalone.srsInputs);
     const second = projectionPairs(activityMap.srsInputs);
     expect(first).toEqual(second);
     expect(first).toEqual(canonicalPairs);
+  });
+
+  it("does not require median calculation to plot a supplied summary", () => {
+    const boxPlot = "math.im1.skill.9.4.construct-a-box-plot-from-a-five-number-summary";
+    for (const rows of [standalone.srsInputs, activityMap.srsInputs]) {
+      expect(rows.find((row) => row.nodeId === boxPlot)).toMatchObject({
+        prerequisites: [],
+        generatorReady: false,
+      });
+    }
   });
 
   it("removes all stale sequence pairs and keeps the valid median relationship", () => {

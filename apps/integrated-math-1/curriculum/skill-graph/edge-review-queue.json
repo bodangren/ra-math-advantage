@@ -48,27 +48,6 @@
       "reviewAction": "confirm, upgrade-to-medium, or remove"
     },
     {
-      "edgeId": "math.im1.edge.1192",
-      "sourceId": "math.im1.skill.10.1.understand-the-structure-of-an-axiomatic-system-and-distingu",
-      "targetId": "math.im1.skill.10.2.draw-and-label-figures-that-accurately-represent-given-geome",
-      "rationale": "Lesson-sequence prerequisite: lesson 1 precedes lesson 2 in module 10",
-      "reviewAction": "confirm, upgrade-to-medium, or remove"
-    },
-    {
-      "edgeId": "math.im1.edge.1193",
-      "sourceId": "math.im1.skill.10.2.identify-and-name-points-lines-and-planes-from-geometric-fig",
-      "targetId": "math.im1.skill.10.3.apply-the-segment-addition-postulate-to-find-missing-segment",
-      "rationale": "Lesson-sequence prerequisite: lesson 2 precedes lesson 3 in module 10",
-      "reviewAction": "confirm, upgrade-to-medium, or remove"
-    },
-    {
-      "edgeId": "math.im1.edge.1194",
-      "sourceId": "math.im1.skill.10.3.find-the-length-of-a-segment-by-reading-coordinates-from-a-n",
-      "targetId": "math.im1.skill.10.4.apply-the-distance-formula-to-solve-real-world-problems",
-      "rationale": "Lesson-sequence prerequisite: lesson 3 precedes lesson 4 in module 10",
-      "reviewAction": "confirm, upgrade-to-medium, or remove"
-    },
-    {
       "edgeId": "math.im1.edge.1195",
       "sourceId": "math.im1.skill.10.4.use-the-distance-formula-to-find-the-distance-between-two-po",
       "targetId": "math.im1.skill.10.5.find-the-coordinate-of-a-point-located-at-a-fractional-dista",
@@ -349,55 +328,6 @@
       "reviewAction": "confirm, upgrade-to-medium, or remove"
     },
     {
-      "edgeId": "math.im1.edge.1235",
-      "sourceId": "math.im1.skill.2.7.solve-literal-equations-and-formulas-for-a-specified-variabl",
-      "targetId": "math.im1.skill.3.1.express-a-relation-as-a-table-a-graph-a-mapping-and-a-set-of",
-      "rationale": "Lesson-sequence prerequisite: last lesson of module 2 precedes first lesson of module 3",
-      "reviewAction": "confirm, upgrade-to-medium, or remove"
-    },
-    {
-      "edgeId": "math.im1.edge.1236",
-      "sourceId": "math.im1.skill.3.1.express-a-relation-as-a-table-a-graph-a-mapping-and-a-set-of",
-      "targetId": "math.im1.skill.3.2.determine-whether-a-relation-represented-as-a-graph-table-ma",
-      "rationale": "Lesson-sequence prerequisite: lesson 1 precedes lesson 2 in module 3",
-      "reviewAction": "confirm, upgrade-to-medium, or remove"
-    },
-    {
-      "edgeId": "math.im1.edge.1237",
-      "sourceId": "math.im1.skill.3.2.determine-whether-a-relation-represented-as-a-graph-table-ma",
-      "targetId": "math.im1.skill.3.3.determine-whether-a-function-represented-by-a-graph-equation",
-      "rationale": "Lesson-sequence prerequisite: lesson 2 precedes lesson 3 in module 3",
-      "reviewAction": "confirm, upgrade-to-medium, or remove"
-    },
-    {
-      "edgeId": "math.im1.edge.1238",
-      "sourceId": "math.im1.skill.3.3.determine-whether-a-function-represented-by-a-graph-equation",
-      "targetId": "math.im1.skill.3.4.estimate-and-interpret-the-x-and-y-intercepts-of-a-function",
-      "rationale": "Lesson-sequence prerequisite: lesson 3 precedes lesson 4 in module 3",
-      "reviewAction": "confirm, upgrade-to-medium, or remove"
-    },
-    {
-      "edgeId": "math.im1.edge.1239",
-      "sourceId": "math.im1.skill.3.4.estimate-and-interpret-the-x-and-y-intercepts-of-a-function",
-      "targetId": "math.im1.skill.3.5.identify-line-symmetry-in-the-graph-of-a-function-and-determ",
-      "rationale": "Lesson-sequence prerequisite: lesson 4 precedes lesson 5 in module 3",
-      "reviewAction": "confirm, upgrade-to-medium, or remove"
-    },
-    {
-      "edgeId": "math.im1.edge.1240",
-      "sourceId": "math.im1.skill.3.5.identify-line-symmetry-in-the-graph-of-a-function-and-determ",
-      "targetId": "math.im1.skill.3.6.sketch-graphs-of-real-world-functions-from-verbal-descriptio",
-      "rationale": "Lesson-sequence prerequisite: lesson 5 precedes lesson 6 in module 3",
-      "reviewAction": "confirm, upgrade-to-medium, or remove"
-    },
-    {
-      "edgeId": "math.im1.edge.1241",
-      "sourceId": "math.im1.skill.3.6.sketch-graphs-of-real-world-functions-from-verbal-descriptio",
-      "targetId": "math.im1.skill.4.1.graph-linear-equations-by-making-a-table-of-values-and-by-fi",
-      "rationale": "Lesson-sequence prerequisite: last lesson of module 3 precedes first lesson of module 4",
-      "reviewAction": "confirm, upgrade-to-medium, or remove"
-    },
-    {
       "edgeId": "math.im1.edge.1242",
       "sourceId": "math.im1.skill.4.1.graph-linear-equations-by-making-a-table-of-values-and-by-fi",
       "targetId": "math.im1.skill.4.2.calculate-the-rate-of-change-from-tables-graphs-and-real-wor",
@@ -507,125 +437,6 @@
       "sourceId": "math.im1.skill.6.3.solve-compound-inequalities-involving-and-and-or-and-express",
       "targetId": "math.im1.skill.6.4.solve-absolute-value-inequalities-and-rewrite-them-as-compou",
       "rationale": "Lesson-sequence prerequisite: lesson 3 precedes lesson 4 in module 6",
-      "reviewAction": "confirm, upgrade-to-medium, or remove"
-    },
-    {
-      "edgeId": "math.im1.edge.1258",
-      "sourceId": "math.im1.skill.6.4.solve-absolute-value-inequalities-and-rewrite-them-as-compou",
-      "targetId": "math.im1.skill.6.5.graph-linear-inequalities-in-two-variables-written-in-slope",
-      "rationale": "Lesson-sequence prerequisite: lesson 4 precedes lesson 5 in module 6",
-      "reviewAction": "confirm, upgrade-to-medium, or remove"
-    },
-    {
-      "edgeId": "math.im1.edge.1259",
-      "sourceId": "math.im1.skill.6.5.write-systems-of-inequalities-that-correspond-to-a-given-gra",
-      "targetId": "math.im1.skill.7.1.graph-systems-of-linear-equations-and-determine-the-number-o",
-      "rationale": "Lesson-sequence prerequisite: last lesson of module 6 precedes first lesson of module 7",
-      "reviewAction": "confirm, upgrade-to-medium, or remove"
-    },
-    {
-      "edgeId": "math.im1.edge.1260",
-      "sourceId": "math.im1.skill.7.1.graph-systems-of-linear-equations-and-determine-the-number-o",
-      "targetId": "math.im1.skill.7.2.solve-systems-of-linear-equations-using-the-substitution-met",
-      "rationale": "Lesson-sequence prerequisite: lesson 1 precedes lesson 2 in module 7",
-      "reviewAction": "confirm, upgrade-to-medium, or remove"
-    },
-    {
-      "edgeId": "math.im1.edge.1261",
-      "sourceId": "math.im1.skill.7.2.solve-systems-of-linear-equations-using-the-substitution-met",
-      "targetId": "math.im1.skill.7.3.solve-systems-of-linear-equations-using-elimination-by-addit",
-      "rationale": "Lesson-sequence prerequisite: lesson 2 precedes lesson 3 in module 7",
-      "reviewAction": "confirm, upgrade-to-medium, or remove"
-    },
-    {
-      "edgeId": "math.im1.edge.1262",
-      "sourceId": "math.im1.skill.7.3.solve-systems-of-linear-equations-using-elimination-by-addit",
-      "targetId": "math.im1.skill.7.4.solve-systems-of-linear-equations-using-elimination-when-mul",
-      "rationale": "Lesson-sequence prerequisite: lesson 3 precedes lesson 4 in module 7",
-      "reviewAction": "confirm, upgrade-to-medium, or remove"
-    },
-    {
-      "edgeId": "math.im1.edge.1263",
-      "sourceId": "math.im1.skill.7.4.solve-systems-of-linear-equations-using-elimination-when-mul",
-      "targetId": "math.im1.skill.7.5.graph-systems-of-linear-inequalities-and-identify-the-overla",
-      "rationale": "Lesson-sequence prerequisite: lesson 4 precedes lesson 5 in module 7",
-      "reviewAction": "confirm, upgrade-to-medium, or remove"
-    },
-    {
-      "edgeId": "math.im1.edge.1264",
-      "sourceId": "math.im1.skill.7.5.solve-real-world-optimization-problems-by-defining-variables",
-      "targetId": "math.im1.skill.8.1.identify-exponential-behavior-from-data-using-common-ratios",
-      "rationale": "Lesson-sequence prerequisite: last lesson of module 7 precedes first lesson of module 8",
-      "reviewAction": "confirm, upgrade-to-medium, or remove"
-    },
-    {
-      "edgeId": "math.im1.edge.1265",
-      "sourceId": "math.im1.skill.8.1.identify-exponential-behavior-from-data-using-common-ratios",
-      "targetId": "math.im1.skill.8.2.describe-transformations-of-exponential-functions-verbally-a",
-      "rationale": "Lesson-sequence prerequisite: lesson 1 precedes lesson 2 in module 8",
-      "reviewAction": "confirm, upgrade-to-medium, or remove"
-    },
-    {
-      "edgeId": "math.im1.edge.1266",
-      "sourceId": "math.im1.skill.8.2.write-equations-for-transformed-exponential-functions-given",
-      "targetId": "math.im1.skill.8.3.apply-the-compound-interest-formula-to-investment-and-deprec",
-      "rationale": "Lesson-sequence prerequisite: lesson 2 precedes lesson 3 in module 8",
-      "reviewAction": "confirm, upgrade-to-medium, or remove"
-    },
-    {
-      "edgeId": "math.im1.edge.1267",
-      "sourceId": "math.im1.skill.8.3.write-an-exponential-function-given-two-points-on-its-graph",
-      "targetId": "math.im1.skill.8.4.rewrite-exponential-functions-so-rates-share-the-same-time-u",
-      "rationale": "Lesson-sequence prerequisite: lesson 3 precedes lesson 4 in module 8",
-      "reviewAction": "confirm, upgrade-to-medium, or remove"
-    },
-    {
-      "edgeId": "math.im1.edge.1268",
-      "sourceId": "math.im1.skill.8.4.rewrite-exponential-functions-so-rates-share-the-same-time-u",
-      "targetId": "math.im1.skill.8.5.determine-whether-a-given-sequence-is-geometric-by-checking",
-      "rationale": "Lesson-sequence prerequisite: lesson 4 precedes lesson 5 in module 8",
-      "reviewAction": "confirm, upgrade-to-medium, or remove"
-    },
-    {
-      "edgeId": "math.im1.edge.1269",
-      "sourceId": "math.im1.skill.8.5.write-and-use-explicit-formulas-to-model-real-world-situatio",
-      "targetId": "math.im1.skill.8.6.convert-between-recursive-and-explicit-formulas-for-arithmet",
-      "rationale": "Lesson-sequence prerequisite: lesson 5 precedes lesson 6 in module 8",
-      "reviewAction": "confirm, upgrade-to-medium, or remove"
-    },
-    {
-      "edgeId": "math.im1.edge.1270",
-      "sourceId": "math.im1.skill.8.6.find-the-first-several-terms-of-a-sequence-given-a-recursive",
-      "targetId": "math.im1.skill.9.1.calculate-the-mean-median-and-mode-of-a-data-set",
-      "rationale": "Lesson-sequence prerequisite: last lesson of module 8 precedes first lesson of module 9",
-      "reviewAction": "confirm, upgrade-to-medium, or remove"
-    },
-    {
-      "edgeId": "math.im1.edge.1271",
-      "sourceId": "math.im1.skill.9.1.calculate-the-mean-median-and-mode-of-a-data-set",
-      "targetId": "math.im1.skill.9.2.analyze-data-displays-to-draw-conclusions-and-answer-questio",
-      "rationale": "Lesson-sequence prerequisite: lesson 1 precedes lesson 2 in module 9",
-      "reviewAction": "confirm, upgrade-to-medium, or remove"
-    },
-    {
-      "edgeId": "math.im1.edge.1272",
-      "sourceId": "math.im1.skill.9.2.construct-dot-plots-bar-graphs-and-histograms-to-represent-d",
-      "targetId": "math.im1.skill.9.3.identify-sample-bias-in-survey-and-sampling-methods-and-expl",
-      "rationale": "Lesson-sequence prerequisite: lesson 2 precedes lesson 3 in module 9",
-      "reviewAction": "confirm, upgrade-to-medium, or remove"
-    },
-    {
-      "edgeId": "math.im1.edge.1276",
-      "sourceId": "math.im1.skill.9.6.describe-how-adding-or-multiplying-every-value-in-a-data-set",
-      "targetId": "math.im1.skill.9.7.construct-and-complete-two-way-frequency-tables-from-verbal",
-      "rationale": "Lesson-sequence prerequisite: lesson 6 precedes lesson 7 in module 9",
-      "reviewAction": "confirm, upgrade-to-medium, or remove"
-    },
-    {
-      "edgeId": "math.im1.edge.1277",
-      "sourceId": "math.im1.skill.9.7.construct-and-complete-two-way-frequency-tables-from-verbal",
-      "targetId": "math.im1.skill.10.1.differentiate-between-synthetic-geometry-and-analytic-geomet",
-      "rationale": "Lesson-sequence prerequisite: last lesson of module 9 precedes first lesson of module 10",
       "reviewAction": "confirm, upgrade-to-medium, or remove"
     }
   ],
@@ -2014,7 +1825,7 @@
     }
   ],
   "counts": {
-    "lowConfidencePrerequisites": 89,
+    "lowConfidencePrerequisites": 62,
     "skillsMissingRenderer": 138,
     "skillsMissingMisconceptionTaxonomy": 138
   }
