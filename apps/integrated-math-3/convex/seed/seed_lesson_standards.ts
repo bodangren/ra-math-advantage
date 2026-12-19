@@ -1,4 +1,5 @@
-import { internalMutation } from "../_generated/server";
+import { resolveLatestPublishedLessonVersion } from "../../lib/progress/published-curriculum";
+import { internalMutation, type MutationCtx } from "../_generated/server";
 
 interface LessonStandardLink {
   lessonSlug: string;
@@ -322,678 +323,6 @@ const module7LessonStandards: LessonStandardLink[] = [
   },
 ];
 
-/**
- * Convex internalMutation wrapper: seed module1 lesson standards.
- * @returns {Promise<unknown>} The wrapper result.
- */
-export const seedModule1LessonStandards = internalMutation({
-  args: {},
-  handler: async (ctx) => {
-    const results: {
-      lessonSlug: string;
-      standardCode: string;
-      success: boolean;
-      error?: string;
-    }[] = [];
-
-    for (const link of module1LessonStandards) {
-      try {
-        const lesson = await ctx.db
-          .query("lessons")
-          .withIndex("by_slug", (q) => q.eq("slug", link.lessonSlug))
-          .unique();
-
-        if (!lesson) {
-          results.push({
-            lessonSlug: link.lessonSlug,
-            standardCode: link.standardCode,
-            success: false,
-            error: `Lesson not found: ${link.lessonSlug}`,
-          });
-          continue;
-        }
-
-        const lessonVersion = await ctx.db
-          .query("lesson_versions")
-          .withIndex("by_lesson", (q) => q.eq("lessonId", lesson._id))
-          .first();
-
-        if (!lessonVersion) {
-          results.push({
-            lessonSlug: link.lessonSlug,
-            standardCode: link.standardCode,
-            success: false,
-            error: `Lesson version not found: ${link.lessonSlug}`,
-          });
-          continue;
-        }
-
-        const standard = await ctx.db
-          .query("competency_standards")
-          .withIndex("by_code", (q) => q.eq("code", link.standardCode))
-          .unique();
-
-        if (!standard) {
-          results.push({
-            lessonSlug: link.lessonSlug,
-            standardCode: link.standardCode,
-            success: false,
-            error: `Standard not found: ${link.standardCode}`,
-          });
-          continue;
-        }
-
-        const existing = await ctx.db
-          .query("lesson_standards")
-          .withIndex("by_lesson_version_and_standard", (q) =>
-            q.eq("lessonVersionId", lessonVersion._id).eq("standardId", standard._id),
-          )
-          .unique();
-
-        if (!existing) {
-          await ctx.db.insert("lesson_standards", {
-            lessonVersionId: lessonVersion._id,
-            standardId: standard._id,
-            isPrimary: link.isPrimary,
-            createdAt: Date.now(),
-          });
-        }
-
-        results.push({
-          lessonSlug: link.lessonSlug,
-          standardCode: link.standardCode,
-          success: true,
-        });
-      } catch (error) {
-        results.push({
-          lessonSlug: link.lessonSlug,
-          standardCode: link.standardCode,
-          success: false,
-          error: error instanceof Error ? error.message : "Unknown error",
-        });
-      }
-    }
-
-    return results;
-  },
-});
-
-/**
- * Convex internalMutation wrapper: seed module2 lesson standards.
- * @returns {Promise<unknown>} The wrapper result.
- */
-export const seedModule2LessonStandards = internalMutation({
-  args: {},
-  handler: async (ctx) => {
-    const results: {
-      lessonSlug: string;
-      standardCode: string;
-      success: boolean;
-      error?: string;
-    }[] = [];
-
-    for (const link of module2LessonStandards) {
-      try {
-        const lesson = await ctx.db
-          .query("lessons")
-          .withIndex("by_slug", (q) => q.eq("slug", link.lessonSlug))
-          .unique();
-
-        if (!lesson) {
-          results.push({
-            lessonSlug: link.lessonSlug,
-            standardCode: link.standardCode,
-            success: false,
-            error: `Lesson not found: ${link.lessonSlug}`,
-          });
-          continue;
-        }
-
-        const lessonVersion = await ctx.db
-          .query("lesson_versions")
-          .withIndex("by_lesson", (q) => q.eq("lessonId", lesson._id))
-          .first();
-
-        if (!lessonVersion) {
-          results.push({
-            lessonSlug: link.lessonSlug,
-            standardCode: link.standardCode,
-            success: false,
-            error: `Lesson version not found: ${link.lessonSlug}`,
-          });
-          continue;
-        }
-
-        const standard = await ctx.db
-          .query("competency_standards")
-          .withIndex("by_code", (q) => q.eq("code", link.standardCode))
-          .unique();
-
-        if (!standard) {
-          results.push({
-            lessonSlug: link.lessonSlug,
-            standardCode: link.standardCode,
-            success: false,
-            error: `Standard not found: ${link.standardCode}`,
-          });
-          continue;
-        }
-
-        const existing = await ctx.db
-          .query("lesson_standards")
-          .withIndex("by_lesson_version_and_standard", (q) =>
-            q.eq("lessonVersionId", lessonVersion._id).eq("standardId", standard._id),
-          )
-          .unique();
-
-        if (!existing) {
-          await ctx.db.insert("lesson_standards", {
-            lessonVersionId: lessonVersion._id,
-            standardId: standard._id,
-            isPrimary: link.isPrimary,
-            createdAt: Date.now(),
-          });
-        }
-
-        results.push({
-          lessonSlug: link.lessonSlug,
-          standardCode: link.standardCode,
-          success: true,
-        });
-      } catch (error) {
-        results.push({
-          lessonSlug: link.lessonSlug,
-          standardCode: link.standardCode,
-          success: false,
-          error: error instanceof Error ? error.message : "Unknown error",
-        });
-      }
-    }
-
-    return results;
-  },
-});
-
-/**
- * Convex internalMutation wrapper: seed module3 lesson standards.
- * @returns {Promise<unknown>} The wrapper result.
- */
-export const seedModule3LessonStandards = internalMutation({
-  args: {},
-  handler: async (ctx) => {
-    const results: {
-      lessonSlug: string;
-      standardCode: string;
-      success: boolean;
-      error?: string;
-    }[] = [];
-
-    for (const link of module3LessonStandards) {
-      try {
-        const lesson = await ctx.db
-          .query("lessons")
-          .withIndex("by_slug", (q) => q.eq("slug", link.lessonSlug))
-          .unique();
-
-        if (!lesson) {
-          results.push({
-            lessonSlug: link.lessonSlug,
-            standardCode: link.standardCode,
-            success: false,
-            error: `Lesson not found: ${link.lessonSlug}`,
-          });
-          continue;
-        }
-
-        const lessonVersion = await ctx.db
-          .query("lesson_versions")
-          .withIndex("by_lesson", (q) => q.eq("lessonId", lesson._id))
-          .first();
-
-        if (!lessonVersion) {
-          results.push({
-            lessonSlug: link.lessonSlug,
-            standardCode: link.standardCode,
-            success: false,
-            error: `Lesson version not found: ${link.lessonSlug}`,
-          });
-          continue;
-        }
-
-        const standard = await ctx.db
-          .query("competency_standards")
-          .withIndex("by_code", (q) => q.eq("code", link.standardCode))
-          .unique();
-
-        if (!standard) {
-          results.push({
-            lessonSlug: link.lessonSlug,
-            standardCode: link.standardCode,
-            success: false,
-            error: `Standard not found: ${link.standardCode}`,
-          });
-          continue;
-        }
-
-        const existing = await ctx.db
-          .query("lesson_standards")
-          .withIndex("by_lesson_version_and_standard", (q) =>
-            q.eq("lessonVersionId", lessonVersion._id).eq("standardId", standard._id),
-          )
-          .unique();
-
-        if (!existing) {
-          await ctx.db.insert("lesson_standards", {
-            lessonVersionId: lessonVersion._id,
-            standardId: standard._id,
-            isPrimary: link.isPrimary,
-            createdAt: Date.now(),
-          });
-        }
-
-        results.push({
-          lessonSlug: link.lessonSlug,
-          standardCode: link.standardCode,
-          success: true,
-        });
-      } catch (error) {
-        results.push({
-          lessonSlug: link.lessonSlug,
-          standardCode: link.standardCode,
-          success: false,
-          error: error instanceof Error ? error.message : "Unknown error",
-        });
-      }
-    }
-
-    return results;
-  },
-});
-
-/**
- * Convex internalMutation wrapper: seed module4 lesson standards.
- * @returns {Promise<unknown>} The wrapper result.
- */
-export const seedModule4LessonStandards = internalMutation({
-  args: {},
-  handler: async (ctx) => {
-    const results: {
-      lessonSlug: string;
-      standardCode: string;
-      success: boolean;
-      error?: string;
-    }[] = [];
-
-    for (const link of module4LessonStandards) {
-      try {
-        const lesson = await ctx.db
-          .query("lessons")
-          .withIndex("by_slug", (q) => q.eq("slug", link.lessonSlug))
-          .unique();
-
-        if (!lesson) {
-          results.push({
-            lessonSlug: link.lessonSlug,
-            standardCode: link.standardCode,
-            success: false,
-            error: `Lesson not found: ${link.lessonSlug}`,
-          });
-          continue;
-        }
-
-        const lessonVersion = await ctx.db
-          .query("lesson_versions")
-          .withIndex("by_lesson", (q) => q.eq("lessonId", lesson._id))
-          .first();
-
-        if (!lessonVersion) {
-          results.push({
-            lessonSlug: link.lessonSlug,
-            standardCode: link.standardCode,
-            success: false,
-            error: `Lesson version not found: ${link.lessonSlug}`,
-          });
-          continue;
-        }
-
-        const standard = await ctx.db
-          .query("competency_standards")
-          .withIndex("by_code", (q) => q.eq("code", link.standardCode))
-          .unique();
-
-        if (!standard) {
-          results.push({
-            lessonSlug: link.lessonSlug,
-            standardCode: link.standardCode,
-            success: false,
-            error: `Standard not found: ${link.standardCode}`,
-          });
-          continue;
-        }
-
-        const existing = await ctx.db
-          .query("lesson_standards")
-          .withIndex("by_lesson_version_and_standard", (q) =>
-            q.eq("lessonVersionId", lessonVersion._id).eq("standardId", standard._id),
-          )
-          .unique();
-
-        if (!existing) {
-          await ctx.db.insert("lesson_standards", {
-            lessonVersionId: lessonVersion._id,
-            standardId: standard._id,
-            isPrimary: link.isPrimary,
-            createdAt: Date.now(),
-          });
-        }
-
-        results.push({
-          lessonSlug: link.lessonSlug,
-          standardCode: link.standardCode,
-          success: true,
-        });
-      } catch (error) {
-        results.push({
-          lessonSlug: link.lessonSlug,
-          standardCode: link.standardCode,
-          success: false,
-          error: error instanceof Error ? error.message : "Unknown error",
-        });
-      }
-    }
-
-    return results;
-  },
-});
-
-/**
- * Convex internalMutation wrapper: seed module5 lesson standards.
- * @returns {Promise<unknown>} The wrapper result.
- */
-export const seedModule5LessonStandards = internalMutation({
-  args: {},
-  handler: async (ctx) => {
-    const results: {
-      lessonSlug: string;
-      standardCode: string;
-      success: boolean;
-      error?: string;
-    }[] = [];
-
-    for (const link of module5LessonStandards) {
-      try {
-        const lesson = await ctx.db
-          .query("lessons")
-          .withIndex("by_slug", (q) => q.eq("slug", link.lessonSlug))
-          .unique();
-
-        if (!lesson) {
-          results.push({
-            lessonSlug: link.lessonSlug,
-            standardCode: link.standardCode,
-            success: false,
-            error: `Lesson not found: ${link.lessonSlug}`,
-          });
-          continue;
-        }
-
-        const lessonVersion = await ctx.db
-          .query("lesson_versions")
-          .withIndex("by_lesson", (q) => q.eq("lessonId", lesson._id))
-          .first();
-
-        if (!lessonVersion) {
-          results.push({
-            lessonSlug: link.lessonSlug,
-            standardCode: link.standardCode,
-            success: false,
-            error: `Lesson version not found: ${link.lessonSlug}`,
-          });
-          continue;
-        }
-
-        const standard = await ctx.db
-          .query("competency_standards")
-          .withIndex("by_code", (q) => q.eq("code", link.standardCode))
-          .unique();
-
-        if (!standard) {
-          results.push({
-            lessonSlug: link.lessonSlug,
-            standardCode: link.standardCode,
-            success: false,
-            error: `Standard not found: ${link.standardCode}`,
-          });
-          continue;
-        }
-
-        const existing = await ctx.db
-          .query("lesson_standards")
-          .withIndex("by_lesson_version_and_standard", (q) =>
-            q.eq("lessonVersionId", lessonVersion._id).eq("standardId", standard._id),
-          )
-          .unique();
-
-        if (!existing) {
-          await ctx.db.insert("lesson_standards", {
-            lessonVersionId: lessonVersion._id,
-            standardId: standard._id,
-            isPrimary: link.isPrimary,
-            createdAt: Date.now(),
-          });
-        }
-
-        results.push({
-          lessonSlug: link.lessonSlug,
-          standardCode: link.standardCode,
-          success: true,
-        });
-      } catch (error) {
-        results.push({
-          lessonSlug: link.lessonSlug,
-          standardCode: link.standardCode,
-          success: false,
-          error: error instanceof Error ? error.message : "Unknown error",
-        });
-      }
-    }
-
-    return results;
-  },
-});
-
-/**
- * Convex internalMutation wrapper: seed module6 lesson standards.
- * @returns {Promise<unknown>} The wrapper result.
- */
-export const seedModule6LessonStandards = internalMutation({
-  args: {},
-  handler: async (ctx) => {
-    const results: {
-      lessonSlug: string;
-      standardCode: string;
-      success: boolean;
-      error?: string;
-    }[] = [];
-
-    for (const link of module6LessonStandards) {
-      try {
-        const lesson = await ctx.db
-          .query("lessons")
-          .withIndex("by_slug", (q) => q.eq("slug", link.lessonSlug))
-          .unique();
-
-        if (!lesson) {
-          results.push({
-            lessonSlug: link.lessonSlug,
-            standardCode: link.standardCode,
-            success: false,
-            error: `Lesson not found: ${link.lessonSlug}`,
-          });
-          continue;
-        }
-
-        const lessonVersion = await ctx.db
-          .query("lesson_versions")
-          .withIndex("by_lesson", (q) => q.eq("lessonId", lesson._id))
-          .first();
-
-        if (!lessonVersion) {
-          results.push({
-            lessonSlug: link.lessonSlug,
-            standardCode: link.standardCode,
-            success: false,
-            error: `Lesson version not found: ${link.lessonSlug}`,
-          });
-          continue;
-        }
-
-        const standard = await ctx.db
-          .query("competency_standards")
-          .withIndex("by_code", (q) => q.eq("code", link.standardCode))
-          .unique();
-
-        if (!standard) {
-          results.push({
-            lessonSlug: link.lessonSlug,
-            standardCode: link.standardCode,
-            success: false,
-            error: `Standard not found: ${link.standardCode}`,
-          });
-          continue;
-        }
-
-        const existing = await ctx.db
-          .query("lesson_standards")
-          .withIndex("by_lesson_version_and_standard", (q) =>
-            q.eq("lessonVersionId", lessonVersion._id).eq("standardId", standard._id),
-          )
-          .unique();
-
-        if (!existing) {
-          await ctx.db.insert("lesson_standards", {
-            lessonVersionId: lessonVersion._id,
-            standardId: standard._id,
-            isPrimary: link.isPrimary,
-            createdAt: Date.now(),
-          });
-        }
-
-        results.push({
-          lessonSlug: link.lessonSlug,
-          standardCode: link.standardCode,
-          success: true,
-        });
-      } catch (error) {
-        results.push({
-          lessonSlug: link.lessonSlug,
-          standardCode: link.standardCode,
-          success: false,
-          error: error instanceof Error ? error.message : "Unknown error",
-        });
-      }
-    }
-
-    return results;
-  },
-});
-
-/**
- * Convex internalMutation wrapper: seed module7 lesson standards.
- * @returns {Promise<unknown>} The wrapper result.
- */
-export const seedModule7LessonStandards = internalMutation({
-  args: {},
-  handler: async (ctx) => {
-    const results: {
-      lessonSlug: string;
-      standardCode: string;
-      success: boolean;
-      error?: string;
-    }[] = [];
-
-    for (const link of module7LessonStandards) {
-      try {
-        const lesson = await ctx.db
-          .query("lessons")
-          .withIndex("by_slug", (q) => q.eq("slug", link.lessonSlug))
-          .unique();
-
-        if (!lesson) {
-          results.push({
-            lessonSlug: link.lessonSlug,
-            standardCode: link.standardCode,
-            success: false,
-            error: `Lesson not found: ${link.lessonSlug}`,
-          });
-          continue;
-        }
-
-        const lessonVersion = await ctx.db
-          .query("lesson_versions")
-          .withIndex("by_lesson", (q) => q.eq("lessonId", lesson._id))
-          .first();
-
-        if (!lessonVersion) {
-          results.push({
-            lessonSlug: link.lessonSlug,
-            standardCode: link.standardCode,
-            success: false,
-            error: `Lesson version not found: ${link.lessonSlug}`,
-          });
-          continue;
-        }
-
-        const standard = await ctx.db
-          .query("competency_standards")
-          .withIndex("by_code", (q) => q.eq("code", link.standardCode))
-          .unique();
-
-        if (!standard) {
-          results.push({
-            lessonSlug: link.lessonSlug,
-            standardCode: link.standardCode,
-            success: false,
-            error: `Standard not found: ${link.standardCode}`,
-          });
-          continue;
-        }
-
-        const existing = await ctx.db
-          .query("lesson_standards")
-          .withIndex("by_lesson_version_and_standard", (q) =>
-            q.eq("lessonVersionId", lessonVersion._id).eq("standardId", standard._id),
-          )
-          .unique();
-
-        if (!existing) {
-          await ctx.db.insert("lesson_standards", {
-            lessonVersionId: lessonVersion._id,
-            standardId: standard._id,
-            isPrimary: link.isPrimary,
-            createdAt: Date.now(),
-          });
-        }
-
-        results.push({
-          lessonSlug: link.lessonSlug,
-          standardCode: link.standardCode,
-          success: true,
-        });
-      } catch (error) {
-        results.push({
-          lessonSlug: link.lessonSlug,
-          standardCode: link.standardCode,
-          success: false,
-          error: error instanceof Error ? error.message : "Unknown error",
-        });
-      }
-    }
-
-    return results;
-  },
-});
-
 const module8LessonStandards: LessonStandardLink[] = [
   {
     lessonSlug: "module-8-lesson-1",
@@ -1046,102 +375,6 @@ const module8LessonStandards: LessonStandardLink[] = [
     isPrimary: false,
   },
 ];
-
-/**
- * Convex internalMutation wrapper: seed module8 lesson standards.
- * @returns {Promise<unknown>} The wrapper result.
- */
-export const seedModule8LessonStandards = internalMutation({
-  args: {},
-  handler: async (ctx) => {
-    const results: {
-      lessonSlug: string;
-      standardCode: string;
-      success: boolean;
-      error?: string;
-    }[] = [];
-
-    for (const link of module8LessonStandards) {
-      try {
-        const lesson = await ctx.db
-          .query("lessons")
-          .withIndex("by_slug", (q) => q.eq("slug", link.lessonSlug))
-          .unique();
-
-        if (!lesson) {
-          results.push({
-            lessonSlug: link.lessonSlug,
-            standardCode: link.standardCode,
-            success: false,
-            error: `Lesson not found: ${link.lessonSlug}`,
-          });
-          continue;
-        }
-
-        const lessonVersion = await ctx.db
-          .query("lesson_versions")
-          .withIndex("by_lesson", (q) => q.eq("lessonId", lesson._id))
-          .first();
-
-        if (!lessonVersion) {
-          results.push({
-            lessonSlug: link.lessonSlug,
-            standardCode: link.standardCode,
-            success: false,
-            error: `Lesson version not found: ${link.lessonSlug}`,
-          });
-          continue;
-        }
-
-        const standard = await ctx.db
-          .query("competency_standards")
-          .withIndex("by_code", (q) => q.eq("code", link.standardCode))
-          .unique();
-
-        if (!standard) {
-          results.push({
-            lessonSlug: link.lessonSlug,
-            standardCode: link.standardCode,
-            success: false,
-            error: `Standard not found: ${link.standardCode}`,
-          });
-          continue;
-        }
-
-        const existing = await ctx.db
-          .query("lesson_standards")
-          .withIndex("by_lesson_version_and_standard", (q) =>
-            q.eq("lessonVersionId", lessonVersion._id).eq("standardId", standard._id),
-          )
-          .unique();
-
-        if (!existing) {
-          await ctx.db.insert("lesson_standards", {
-            lessonVersionId: lessonVersion._id,
-            standardId: standard._id,
-            isPrimary: link.isPrimary,
-            createdAt: Date.now(),
-          });
-        }
-
-        results.push({
-          lessonSlug: link.lessonSlug,
-          standardCode: link.standardCode,
-          success: true,
-        });
-      } catch (error) {
-        results.push({
-          lessonSlug: link.lessonSlug,
-          standardCode: link.standardCode,
-          success: false,
-          error: error instanceof Error ? error.message : "Unknown error",
-        });
-      }
-    }
-
-    return results;
-  },
-});
 
 const module9LessonStandards: LessonStandardLink[] = [
   {
@@ -1196,98 +429,109 @@ const module9LessonStandards: LessonStandardLink[] = [
   },
 ];
 
-/**
- * Convex internalMutation wrapper: seed module9 lesson standards.
- * @returns {Promise<unknown>} The wrapper result.
- */
-export const seedModule9LessonStandards = internalMutation({
-  args: {},
-  handler: async (ctx) => {
-    const results: {
-      lessonSlug: string;
-      standardCode: string;
-      success: boolean;
-      error?: string;
-    }[] = [];
+async function seedLessonStandards(ctx: MutationCtx, links: readonly LessonStandardLink[]) {
+  const results: {
+    lessonSlug: string;
+    standardCode: string;
+    success: boolean;
+    error?: string;
+  }[] = [];
 
-    for (const link of module9LessonStandards) {
-      try {
-        const lesson = await ctx.db
-          .query("lessons")
-          .withIndex("by_slug", (q) => q.eq("slug", link.lessonSlug))
-          .unique();
+  for (const { lessonSlug, standardCode, isPrimary } of links) {
+    try {
+      const lesson = await ctx.db
+        .query("lessons")
+        .withIndex("by_slug", (q) => q.eq("slug", lessonSlug))
+        .unique();
+      if (!lesson) throw new Error(`Lesson not found: ${lessonSlug}`);
 
-        if (!lesson) {
-          results.push({
-            lessonSlug: link.lessonSlug,
-            standardCode: link.standardCode,
-            success: false,
-            error: `Lesson not found: ${link.lessonSlug}`,
-          });
-          continue;
-        }
+      const versions = await ctx.db
+        .query("lesson_versions")
+        .withIndex("by_lesson", (q) => q.eq("lessonId", lesson._id))
+        .collect();
+      const current = resolveLatestPublishedLessonVersion(versions);
+      if (!current) throw new Error(`No published version for ${lessonSlug}`);
+      if (versions.some((row) => row.version === current.version && row._id !== current._id)) {
+        throw new Error(`Duplicate version ${current.version} for ${lessonSlug}`);
+      }
 
-        const lessonVersion = await ctx.db
-          .query("lesson_versions")
-          .withIndex("by_lesson", (q) => q.eq("lessonId", lesson._id))
-          .first();
+      const standard = await ctx.db
+        .query("competency_standards")
+        .withIndex("by_code", (q) => q.eq("code", standardCode))
+        .unique();
+      if (!standard) throw new Error(`Standard not found: ${standardCode}`);
 
-        if (!lessonVersion) {
-          results.push({
-            lessonSlug: link.lessonSlug,
-            standardCode: link.standardCode,
-            success: false,
-            error: `Lesson version not found: ${link.lessonSlug}`,
-          });
-          continue;
-        }
-
-        const standard = await ctx.db
-          .query("competency_standards")
-          .withIndex("by_code", (q) => q.eq("code", link.standardCode))
-          .unique();
-
-        if (!standard) {
-          results.push({
-            lessonSlug: link.lessonSlug,
-            standardCode: link.standardCode,
-            success: false,
-            error: `Standard not found: ${link.standardCode}`,
-          });
-          continue;
-        }
-
-        const existing = await ctx.db
-          .query("lesson_standards")
-          .withIndex("by_lesson_version_and_standard", (q) =>
-            q.eq("lessonVersionId", lessonVersion._id).eq("standardId", standard._id),
-          )
-          .unique();
-
-        if (!existing) {
-          await ctx.db.insert("lesson_standards", {
-            lessonVersionId: lessonVersion._id,
-            standardId: standard._id,
-            isPrimary: link.isPrimary,
-            createdAt: Date.now(),
-          });
-        }
-
-        results.push({
-          lessonSlug: link.lessonSlug,
-          standardCode: link.standardCode,
-          success: true,
-        });
-      } catch (error) {
-        results.push({
-          lessonSlug: link.lessonSlug,
-          standardCode: link.standardCode,
-          success: false,
-          error: error instanceof Error ? error.message : "Unknown error",
+      const existing = await ctx.db
+        .query("lesson_standards")
+        .withIndex("by_lesson_version_and_standard", (q) =>
+          q.eq("lessonVersionId", current._id).eq("standardId", standard._id),
+        )
+        .unique();
+      if (existing && existing.isPrimary !== isPrimary) {
+        throw new Error(`The primary flag for ${standardCode} conflicts with ${lessonSlug}`);
+      }
+      if (!existing) {
+        await ctx.db.insert("lesson_standards", {
+          lessonVersionId: current._id,
+          standardId: standard._id,
+          isPrimary,
+          createdAt: Date.now(),
         });
       }
+      results.push({ lessonSlug, standardCode, success: true });
+    } catch (error) {
+      results.push({
+        lessonSlug,
+        standardCode,
+        success: false,
+        error: error instanceof Error ? error.message : "Unknown error",
+      });
     }
+  }
+  return results;
+}
 
-    return results;
-  },
+export const seedModule1LessonStandards = internalMutation({
+  args: {},
+  handler: (ctx) => seedLessonStandards(ctx, module1LessonStandards),
+});
+
+export const seedModule2LessonStandards = internalMutation({
+  args: {},
+  handler: (ctx) => seedLessonStandards(ctx, module2LessonStandards),
+});
+
+export const seedModule3LessonStandards = internalMutation({
+  args: {},
+  handler: (ctx) => seedLessonStandards(ctx, module3LessonStandards),
+});
+
+export const seedModule4LessonStandards = internalMutation({
+  args: {},
+  handler: (ctx) => seedLessonStandards(ctx, module4LessonStandards),
+});
+
+export const seedModule5LessonStandards = internalMutation({
+  args: {},
+  handler: (ctx) => seedLessonStandards(ctx, module5LessonStandards),
+});
+
+export const seedModule6LessonStandards = internalMutation({
+  args: {},
+  handler: (ctx) => seedLessonStandards(ctx, module6LessonStandards),
+});
+
+export const seedModule7LessonStandards = internalMutation({
+  args: {},
+  handler: (ctx) => seedLessonStandards(ctx, module7LessonStandards),
+});
+
+export const seedModule8LessonStandards = internalMutation({
+  args: {},
+  handler: (ctx) => seedLessonStandards(ctx, module8LessonStandards),
+});
+
+export const seedModule9LessonStandards = internalMutation({
+  args: {},
+  handler: (ctx) => seedLessonStandards(ctx, module9LessonStandards),
 });

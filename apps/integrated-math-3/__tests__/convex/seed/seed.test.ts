@@ -1,5 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { getFunctionName } from "convex/server";
+import { seedStandards } from "@/convex/seed/seed_standards";
+import * as standardSeeds from "@/convex/seed/seed_lesson_standards";
 import { seedAll } from "@/convex/seed";
 import { stepByStepSolverSchema } from "@/lib/activities/schemas/step-by-step-solver.schema";
 import type { SeedLesson, SeedCompetencyStandard, SeedDemoEnvironment } from "@/convex/seed/types";
@@ -86,6 +88,117 @@ function makeSeedContext() {
   };
 }
 
+type SeedHandler<T = unknown> = { _handler(ctx: unknown): Promise<T> };
+function lessonSeed(source: unknown) {
+  return Object.values(source as Record<string, unknown>).find(
+    (value) => typeof value === "function" && "_handler" in value,
+  ) as SeedHandler;
+}
+
+describe("published lesson standards", () => {
+  type Result = { lessonSlug: string; standardCode: string; success: boolean; error?: string };
+  type Seed = SeedHandler<Result[]>;
+
+  it("links all 52 lessons to their latest published version and can run twice", async () => {
+    const { ctx, rows } = makeSeedContext();
+    await (seedStandards as unknown as SeedHandler)._handler(ctx);
+    for (const source of Object.values(lessonSeedModules)) {
+      await lessonSeed(source)._handler(ctx);
+    }
+    const lessons = rows("lessons");
+    expect(lessons).toHaveLength(52);
+    const current = lessons.map((lesson) => {
+      const versions = rows("lesson_versions").filter(
+        (row) => row.lessonId === lesson._id && row.status === "published",
+      );
+      return versions.sort((a, b) => Number(b.version) - Number(a.version))[0]._id;
+    });
+    const modules = Object.values(standardSeeds) as unknown as Seed[];
+    expect(modules).toHaveLength(9);
+    for (const seed of modules) {
+      const results = await seed._handler(ctx);
+      expect(results.filter((result) => !result.success)).toEqual([]);
+    }
+    const links = rows("lesson_standards");
+    expect(new Set(links.map((link) => link.lessonVersionId))).toEqual(new Set(current));
+    const standard = rows("competency_standards").find((row) => row.code === "HSA-REI.B.4");
+    for (const slug of ["module-1-lesson-5", "module-1-lesson-6"]) {
+      const index = lessons.findIndex((lesson) => lesson.slug === slug);
+      expect(links).toContainEqual(
+        expect.objectContaining({
+          lessonVersionId: current[index],
+          standardId: standard?._id,
+          isPrimary: true,
+        }),
+      );
+    }
+    const before = structuredClone(links);
+    for (const seed of modules) {
+      const results = await seed._handler(ctx);
+      expect(results.every((result) => result.success)).toBe(true);
+    }
+    expect(links).toEqual(before);
+  });
+
+  it("keeps historical links and ignores a newer draft", async () => {
+    const { ctx, rows } = makeSeedContext();
+    const lessonId = await ctx.db.insert("lessons", { slug: "module-1-lesson-5" });
+    const standardId = await ctx.db.insert("competency_standards", { code: "HSA-REI.B.4" });
+    const old = await ctx.db.insert("lesson_versions", {
+      lessonId,
+      version: 1,
+      status: "published",
+    });
+    const current = await ctx.db.insert("lesson_versions", {
+      lessonId,
+      version: 2,
+      status: "published",
+    });
+    await ctx.db.insert("lesson_versions", { lessonId, version: 3, status: "draft" });
+    await ctx.db.insert("lesson_standards", {
+      lessonVersionId: old,
+      standardId,
+      isPrimary: false,
+      createdAt: 1,
+    });
+    const seed = standardSeeds.seedModule1LessonStandards as unknown as Seed;
+    await seed._handler(ctx);
+    expect(rows("lesson_standards")).toEqual([
+      expect.objectContaining({ lessonVersionId: old, standardId, isPrimary: false, createdAt: 1 }),
+      expect.objectContaining({ lessonVersionId: current, standardId, isPrimary: true }),
+    ]);
+  });
+
+  it.each(["unpublished", "duplicate", "conflicting link"])(
+    "reports the %s case without changing existing links",
+    async (problem) => {
+      const { ctx, rows } = makeSeedContext();
+      const slug = "module-1-lesson-6";
+      const lessonId = await ctx.db.insert("lessons", { slug });
+      const standardId = await ctx.db.insert("competency_standards", { code: "HSA-REI.B.4" });
+      const status = problem === "unpublished" ? "draft" : "published";
+      const lessonVersionId = await ctx.db.insert("lesson_versions", {
+        lessonId,
+        version: 2,
+        status,
+      });
+      if (problem === "duplicate")
+        await ctx.db.insert("lesson_versions", { lessonId, version: 2, status });
+      if (problem === "conflicting link")
+        await ctx.db.insert("lesson_standards", { lessonVersionId, standardId, isPrimary: false });
+      const before = structuredClone(rows("lesson_standards"));
+      const results = await (standardSeeds.seedModule1LessonStandards as unknown as Seed)._handler(
+        ctx,
+      );
+      expect(results.find((row) => row.lessonSlug === slug)).toMatchObject({
+        success: false,
+        error: expect.stringContaining(slug),
+      });
+      expect(rows("lesson_standards")).toEqual(before);
+    },
+  );
+});
+
 describe("seed main entry point", () => {
   it("writes valid activity contracts for all lessons", async () => {
     const modules = Object.entries(lessonSeedModules);
@@ -96,10 +209,7 @@ describe("seed main entry point", () => {
     expect(modules).toHaveLength(52);
     for (const [, module] of modules) {
       const memory = makeSeedContext();
-      const handler = Object.values(module as Record<string, unknown>).find(
-        (value) => typeof value === "function" && "_handler" in value,
-      ) as { _handler(ctx: unknown): Promise<unknown> };
-      await handler._handler(memory.ctx);
+      await lessonSeed(module)._handler(memory.ctx);
 
       for (const section of memory
         .rows("phase_sections")
