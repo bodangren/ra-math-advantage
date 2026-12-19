@@ -24,19 +24,34 @@ it("links the year plan and counts the source lessons in each module", () => {
   }
 });
 
+const plans = Array.from({ length: 14 }, (_, i) => {
+  const unit = i + 1;
+  const plan = read(`module-${unit}-class-period-plan.md`);
+  const rows = plan.matchAll(/^\| (\d+) \| `(\w+)` \| ([^|]+) \|/gm);
+  const periods = Array.from(rows, ([, id, type, lesson]) => ({
+    unit,
+    id: Number(id),
+    type,
+    lesson: lesson.replaceAll("`", "").replace("-", "."),
+  }));
+  return { unit, plan, periods };
+});
+
+it.each(plans)("matches the Module $unit budget to its reference periods", ({ plan, periods }) => {
+  const budget = Array.from(plan.matchAll(/^\| `(\w+)` \| (\d+) \|$/gm));
+  expect(budget).toHaveLength(5);
+  expect(new Set(budget.map(([, type]) => type))).toEqual(new Set(periods.map((row) => row.type)));
+  for (const [, type, count] of budget) {
+    expect(periods.filter((row) => row.type === type), type).toHaveLength(Number(count));
+  }
+  expect(plan).toContain(`| **Total** | **${periods.length}** |`);
+  expect(periods.map((row) => row.id)).toEqual(periods.map((_, i) => i + 1));
+});
+
 it("covers every reference period in order and tests each group after its instruction", () => {
   const weeks = Array.from(read("calendar.md").matchAll(/^\| (\d+–\d+) \| (.+) \|$/gm));
   expect(weeks).toHaveLength(36);
-  const periods = Array.from({ length: 14 }, (_, i) => {
-    const plan = read(`module-${i + 1}-class-period-plan.md`);
-    const rows = plan.matchAll(/^\| (\d+) \| `(\w+)` \| ([^|]+) \|/gm);
-    return Array.from(rows, ([, id, type, lesson]) => ({
-      unit: i + 1,
-      id: Number(id),
-      type,
-      lesson: lesson.replaceAll("`", "").replace("-", "."),
-    }));
-  }).flat();
+  const periods = plans.flatMap((plan) => plan.periods);
   expect(periods).toHaveLength(260);
   const budget = { I: 0, M: 0, J: 0, R: 0, T: 0 };
   const taught = new Set<string>();

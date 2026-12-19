@@ -15,8 +15,8 @@ It follows the planning model in `curriculum/course-spec.md`:
 
 | Day Type | Count |
 |----------|------:|
-| `instruction` | 14 |
-| `mastery` | 3 |
+| `instruction` | 15 |
+| `mastery` | 2 |
 | `jigsaw` | 1 |
 | `review` | 1 |
 | `test` | 1 |

@@ -13,12 +13,12 @@ It follows the planning model in `curriculum/course-spec.md`:
 
 | Day Type | Count |
 |----------|------:|
-| `instruction` | 12 |
-| `mastery` | 3 |
+| `instruction` | 14 |
+| `mastery` | 2 |
 | `jigsaw` | 1 |
 | `review` | 1 |
 | `test` | 1 |
-| **Total** | **18** |
+| **Total** | **19** |
 
 ## Notes
 

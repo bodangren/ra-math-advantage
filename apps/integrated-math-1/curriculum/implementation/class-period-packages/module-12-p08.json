@@ -5,12 +5,13 @@
   "classObjectiveCode": "12g",
   "classObjective": "Apply geometric postulates about points, lines, and planes to justify statements.",
   "workedExamples": [
-    "12-4, Example 1 — Apply Postulates about Points, Lines, and Planes"
+    "12-4, Example 1 — Apply Postulates about Points, Lines, and Planes",
+    "12-4, Example 2 — Determine Whether Statements Are Always, Sometimes, or Never True"
   ],
-  "warmUp": "What postulate states that through any two points there is exactly one line?",
-  "conceptDevelopment": "Mini-lesson: postulates for lines, planes, intersections; using postulates to justify geometric statements",
-  "guidedPractice": "Teacher-led practice applying geometric postulates to justify statements",
-  "independentPractice": "Practice problems applying postulates about points, lines, and planes to justify conclusions",
-  "assessment": "Exit ticket: which postulate justifies the statement that exactly one line passes through points A and B?",
-  "capReflection": "Why are postulates considered the foundational truths in an axiomatic geometry system?"
+  "warmUp": "How many lines pass through two distinct points? State the postulate.",
+  "conceptDevelopment": "Use Example 1. Compare the points that determine a line with the points that determine a plane. Explain why three collinear points do not determine a unique plane.",
+  "guidedPractice": "Use Example 2. Can three distinct points in one plane be collinear? Draw a case where they are collinear and a case where they are not. Explain why the statement is sometimes true.",
+  "independentPractice": "Classify each claim as always, sometimes, or never true in three-dimensional space. Justify each answer. (1) Three noncollinear points determine exactly one plane. (2) Two distinct planes meet in a line. (3) Two distinct lines share two distinct points.",
+  "assessment": "Distinct points A and B lie in plane P. Must the entire line AB lie in P? State the postulate that justifies your answer.",
+  "capReflection": "Why does a claim that is sometimes true need both an example and a counterexample?"
 }

@@ -13,12 +13,12 @@ It follows the planning model in `curriculum/course-spec.md`:
 
 | Day Type | Count |
 |----------|------:|
-| `instruction` | 14 |
-| `mastery` | 4 |
+| `instruction` | 17 |
+| `mastery` | 3 |
 | `jigsaw` | 1 |
 | `review` | 1 |
 | `test` | 1 |
-| **Total** | **21** |
+| **Total** | **23** |
 
 ## Notes
 
@@ -38,8 +38,8 @@ It follows the planning model in `curriculum/course-spec.md`:
 | 5 | `instruction` | `12-2` | `12d. Identify the hypothesis and conclusion of a conditional statement and write the converse, inverse, and contrapositive.` | `12-2, Examples 3-5 — Identify Hypothesis and Conclusion; Rewrite Statements in If-Then Form; Write Converse, Inverse, and Contrapositive` | — | Conditional logic, contrapositive equivalence, biconditional formation. |
 | 6 | `instruction` | `12-3` | `12e. Distinguish between inductive and deductive reasoning in given arguments.` | `12-3, Example 1 — Distinguish Inductive and Deductive Reasoning` | — | Inductive: examples to general rule; deductive: rule to specific case. |
 | 7 | `instruction` | `12-3` | `12f. Apply the Law of Detachment and the Law of Syllogism to draw valid conclusions from conditional statements.` | `12-3, Examples 2-3 — Determine Whether a Conclusion Is Valid; Apply the Law of Syllogism` | — | Valid vs. invalid conclusions, affirming hypothesis vs. affirming conclusion errors. |
-| 8 | `instruction` | `12-4` | `12g. Apply geometric postulates about points, lines, and planes to justify statements.` | `12-4, Example 1 — Apply Postulates about Points, Lines, and Planes` | — | Postulates for lines, planes, intersections. |
-| 9 | `instruction` | `12-4` | `12h. Write two-column proofs using given information, definitions, and properties.` | `12-4, Examples 2-4 — Write and Complete Two-Column Proofs; Write and Complete Flow Proofs` | — | Two-column proof structure, midpoint proofs, transitive property. |
+| 8 | `instruction` | `12-4` | `12g. Apply geometric postulates about points, lines, and planes to justify statements.` | `12-4, Example 1 — Apply Postulates about Points, Lines, and Planes`<br>`12-4, Example 2 — Determine Whether Statements Are Always, Sometimes, or Never True` | — | Use postulates and counterexamples to justify each classification. |
+| 9 | `instruction` | `12-4` | `12h. Write two-column proofs using given information, definitions, and properties.` | `12-4, Example 3 — Write and Complete Two-Column Proofs`<br>`12-4, Example 4 — Write and Complete Flow Proofs`<br>`12-4, Example 5 — Write Paragraph Proofs` | — | Compare the three proof formats. Write a two-column proof independently. |
 | 10 | `mastery` | — | — | — | — | Mastery cycle on `12c-12h`. |
 | 11 | `instruction` | `12-5` | `12i. Complete two-column proofs by supplying missing statements and reasons.` | `12-5, Examples 1-2 — Complete a Two-Column Proof; Write a Two-Column Proof` | — | Segment congruence properties (reflexive, symmetric, transitive), midpoint in proofs. |
 | 12 | `instruction` | `12-6` | `12j. Write two-column proofs to justify angle relationships including congruent supplements, congruent complements, and right angles.` | `12-6, Examples 1-4 — Apply the Angle Addition Postulate; Write Two-Column Proofs with Congruent Angles; Prove Angle Congruence Using Supplements` | — | Angle Addition Postulate, linear pairs, supplementary/complementary angle theorems. |

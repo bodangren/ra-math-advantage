@@ -15,10 +15,10 @@ It follows the planning model in `curriculum/course-spec.md`:
 
 | Day Type | Count |
 |----------|------:|
-| `instruction` | 12 |
+| `instruction` | 11 |
 | `mastery` | 3 |
 | `jigsaw` | 1 |
-| `review` | 1 |
+| `review` | 2 |
 | `test` | 1 |
 | **Total** | **18** |
 

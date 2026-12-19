@@ -5,14 +5,14 @@
   "classObjectiveCode": "12h",
   "classObjective": "Write two-column proofs using given information, definitions, and properties.",
   "workedExamples": [
-    "12-4, Example 2 — Write and Complete a Two-Column Proof",
-    "12-4, Example 3 — Write a Two-Column Proof",
-    "12-4, Example 4 — Write a Flow Proof"
+    "12-4, Example 3 — Write and Complete Two-Column Proofs",
+    "12-4, Example 4 — Write and Complete Flow Proofs",
+    "12-4, Example 5 — Write Paragraph Proofs"
   ],
-  "warmUp": "What are the key components of a two-column proof?",
-  "conceptDevelopment": "Mini-lesson: two-column proof structure (statements/reasons); midpoint proofs; transitive property; proof writing conventions",
-  "guidedPractice": "Teacher-led practice writing two-column proofs with given information",
-  "independentPractice": "Practice problems writing two-column and flow proofs for geometric statements",
-  "assessment": "Exit ticket: write a two-column proof showing that if M is the midpoint of AB, then AM = AB/2",
-  "capReflection": "Why is it important to justify every step in a proof with a valid reason?"
+  "warmUp": "M is the midpoint of segment AB. Where is M? Which lengths are equal?",
+  "conceptDevelopment": "Use Example 3. Write each statement in the left column and its reason in the right column. Apply the definition of midpoint twice to show XY = YZ and YZ = ZW. Use the transitive property to prove XY = ZW.",
+  "guidedPractice": "Trace the arrows in the flow proof in Example 4. Identify the reason for each step. Mark the statements and reasons in the paragraph proof in Example 5. Put them into two columns.",
+  "independentPractice": "Points A, B, C and D lie on a line in that order. B is the midpoint of segment AC. AB = CD. Write a two-column proof that C is the midpoint of segment BD. Give a reason for each statement.",
+  "assessment": "M is the midpoint of segment AB. Write a two-column proof that AM = AB/2. Justify the segment addition and substitution steps.",
+  "capReflection": "Where did your independent proof use the order of the points? Why are equal lengths alone insufficient?"
 }
