@@ -48,6 +48,11 @@ export function ClassSelector({ classes, selectedClassId }: ClassSelectorProps) 
         value={selectedClassId ?? ""}
         onChange={handleChange}
       >
+        {selectedClassId === null && (
+          <option value="" disabled>
+            Select a class
+          </option>
+        )}
         {classes.map((cls) => (
           <option
             key={cls.classId}

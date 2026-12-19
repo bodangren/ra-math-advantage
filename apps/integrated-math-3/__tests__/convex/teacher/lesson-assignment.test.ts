@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import type { Id } from "@/convex/_generated/dataModel";
+import type { Doc, Id } from "@/convex/_generated/dataModel";
 import {
   assignLessonToClassHandler,
   unassignLessonFromClassHandler,
@@ -31,9 +31,11 @@ function makeQueryMockCtx(
       slug: string;
       unitNumber: number;
       orderIndex: number;
+      metadata?: { authoringTeacherId: Id<"profiles"> };
       createdAt: number;
       updatedAt: number;
     }>;
+    versions?: Array<Pick<Doc<"lesson_versions">, "lessonId" | "version" | "status" | "title">>;
     classLessons?: Array<{
       _id: Id<"class_lessons">;
       classId: Id<"classes">;
@@ -43,7 +45,7 @@ function makeQueryMockCtx(
     }>;
   } = {},
 ) {
-  const { profiles = [], classes = [], lessons = [], classLessons = [] } = overrides;
+  const { profiles = [], classes = [], lessons = [], versions = [], classLessons = [] } = overrides;
 
   const mockCtx = {
     db: {
@@ -94,6 +96,32 @@ function makeQueryMockCtx(
                 collect: vi.fn().mockResolvedValue([]),
               };
             }),
+          };
+        }
+        if (table === "lesson_versions") {
+          return {
+            withIndex(index: string, range: (q: unknown) => void) {
+              const eq = vi.fn();
+              range({ eq });
+              const id = eq.mock.calls[0][1];
+              const matches = versions.filter((v) => v.lessonId === id);
+              if (index === "by_lesson_and_version") matches.sort((a, b) => a.version - b.version);
+              return {
+                order() {
+                  matches.reverse();
+                  return this;
+                },
+                filter(predicate: (q: unknown) => unknown) {
+                  const keep = predicate({
+                    field: (field: string) => field,
+                    eq: (field: "status", value: string) => (row: (typeof matches)[number]) =>
+                      row[field] === value,
+                  }) as (row: (typeof matches)[number]) => boolean;
+                  return { first: async () => matches.find(keep) ?? null };
+                },
+                first: async () => matches[0] ?? null,
+              };
+            },
           };
         }
         if (table === "class_lessons") {
@@ -154,101 +182,13 @@ function makeQueryMockCtx(
   return mockCtx;
 }
 
-function makeMutationMockCtx(
-  overrides: {
-    profiles?: Array<{
-      _id: Id<"profiles">;
-      username: string;
-      displayName?: string;
-      role: "student" | "teacher" | "admin";
-      organizationId: Id<"organizations">;
-    }>;
-    classes?: Array<{
-      _id: Id<"classes">;
-      name: string;
-      teacherId: Id<"profiles">;
-      archived?: boolean;
-      createdAt: number;
-      updatedAt: number;
-    }>;
-    classLessons?: Array<{
-      _id: Id<"class_lessons">;
-      classId: Id<"classes">;
-      lessonId: Id<"lessons">;
-      assignedAt: number;
-      createdAt: number;
-    }>;
-  } = {},
-) {
-  const { profiles = [], classes = [], classLessons = [] } = overrides;
-
+function makeMutationMockCtx(overrides: Parameters<typeof makeQueryMockCtx>[0] = {}) {
   let nextId = 1;
   const insertCalls: any[] = [];
   const deleteCalls: Id<"class_lessons">[] = [];
-
   const mockCtx = {
     db: {
-      get: vi.fn().mockImplementation((table: string, id: Id<any>) => {
-        if (table === "profiles") {
-          return Promise.resolve(profiles.find((p) => p._id === id) ?? null);
-        }
-        if (table === "classes") {
-          return Promise.resolve(classes.find((c) => c._id === id) ?? null);
-        }
-        return Promise.resolve(null);
-      }),
-      query: vi.fn().mockImplementation((table: string) => {
-        if (table === "classes") {
-          return {
-            withIndex: vi.fn().mockImplementation((indexName: string, fn: (q: any) => any) => {
-              if (indexName === "by_teacher") {
-                const mockQ = { eq: vi.fn() };
-                fn(mockQ);
-                return {
-                  collect: vi
-                    .fn()
-                    .mockResolvedValue(
-                      classes.filter((c) => c.teacherId === mockQ.eq.mock.calls[0]?.[1]),
-                    ),
-                };
-              }
-              return {
-                withIndex: vi.fn().mockReturnThis(),
-                collect: vi.fn().mockResolvedValue([]),
-              };
-            }),
-          };
-        }
-        if (table === "class_lessons") {
-          return {
-            withIndex: vi.fn().mockImplementation((indexName: string, fn: (q: any) => any) => {
-              let capturedClassId: Id<"classes"> | null = null;
-              let capturedLessonId: Id<"lessons"> | null = null;
-              const mockQ = {
-                eq: vi.fn().mockImplementation((field: string, value: unknown) => {
-                  if (field === "classId") capturedClassId = value as Id<"classes">;
-                  if (field === "lessonId") capturedLessonId = value as Id<"lessons">;
-                  return mockQ;
-                }),
-              };
-              fn(mockQ);
-              if (indexName === "by_class_and_lesson" && capturedClassId && capturedLessonId) {
-                return {
-                  first: vi
-                    .fn()
-                    .mockResolvedValue(
-                      classLessons.find(
-                        (cl) => cl.classId === capturedClassId && cl.lessonId === capturedLessonId,
-                      ) ?? null,
-                    ),
-                };
-              }
-              return { first: vi.fn().mockResolvedValue(null) };
-            }),
-          };
-        }
-        return { withIndex: vi.fn().mockReturnThis(), collect: vi.fn().mockResolvedValue([]) };
-      }),
+      ...makeQueryMockCtx(overrides).db,
       insert: vi.fn().mockImplementation((table: string, doc: any) => {
         const newDoc = { ...doc, _id: `class_lesson_${nextId++}` as Id<"class_lessons"> };
         insertCalls.push(newDoc);
@@ -366,73 +306,119 @@ describe("getTeacherClassesWithLessons", () => {
   });
 });
 
+const owner = "owner" as Id<"profiles">;
+const other = "other" as Id<"profiles">;
+const targetClass = "class" as Id<"classes">;
+const account = {
+  _id: owner,
+  username: "owner",
+  role: "teacher" as const,
+  organizationId: "org" as Id<"organizations">,
+};
+const ownedClass = {
+  _id: targetClass,
+  name: "Period 3",
+  teacherId: owner,
+  archived: false,
+  createdAt: 0,
+  updatedAt: 0,
+};
+function lesson(index: number, author?: Id<"profiles">) {
+  return {
+    _id: ("lesson" + index) as Id<"lessons">,
+    title: "Lesson " + index,
+    slug: "lesson-" + index,
+    unitNumber: 1,
+    orderIndex: index,
+    createdAt: 0,
+    updatedAt: 0,
+    metadata: author ? { authoringTeacherId: author } : undefined,
+  };
+}
+const catalog = {
+  profiles: [account],
+  classes: [ownedClass],
+  lessons: [
+    lesson(1),
+    lesson(2),
+    lesson(3),
+    lesson(4, owner),
+    lesson(5, other),
+    lesson(6, owner),
+    lesson(7),
+  ],
+  versions: [
+    { lessonId: lesson(1)._id, version: 1, status: "published", title: "First" },
+    { lessonId: lesson(1)._id, version: 2, status: "published", title: "Current" },
+    { lessonId: lesson(1)._id, version: 3, status: "draft", title: "Pending" },
+    { lessonId: lesson(2)._id, version: 1, status: "draft" },
+    { lessonId: lesson(3)._id, version: 1, status: "archived" },
+    { lessonId: lesson(4)._id, version: 1, status: "published" },
+    { lessonId: lesson(5)._id, version: 1, status: "published" },
+    { lessonId: lesson(6)._id, version: 1, status: "published" },
+    { lessonId: lesson(6)._id, version: 2, status: "review" },
+  ],
+} satisfies Parameters<typeof makeQueryMockCtx>[0];
+
 describe("getAvailableLessons", () => {
-  it("returns all lessons ordered by unit and order", async () => {
-    const ctx = makeQueryMockCtx({
-      lessons: [
-        {
-          _id: "lesson2" as Id<"lessons">,
-          title: "Lesson 2",
-          slug: "lesson-2",
-          unitNumber: 1,
-          orderIndex: 2,
-          createdAt: Date.now(),
-          updatedAt: Date.now(),
-        },
-        {
-          _id: "lesson1" as Id<"lessons">,
-          title: "Lesson 1",
-          slug: "lesson-1",
-          unitNumber: 1,
-          orderIndex: 1,
-          createdAt: Date.now(),
-          updatedAt: Date.now(),
-        },
-      ],
-    });
+  it("lists each published lesson once and keeps authored lessons with the owner", async () => {
+    const result = await getAvailableLessonsHandler(makeQueryMockCtx(catalog), { userId: owner });
+    expect(result.map((item) => [item.lessonId, item.title])).toEqual([
+      [lesson(1)._id, "Current"],
+      [lesson(4)._id, "Lesson 4"],
+    ]);
+  });
 
-    const result = await getAvailableLessonsHandler(ctx);
-
-    expect(result).toHaveLength(2);
+  it("does not return the catalog to a student", async () => {
+    const ctx = makeQueryMockCtx({ ...catalog, profiles: [{ ...account, role: "student" }] });
+    expect(await getAvailableLessonsHandler(ctx, { userId: owner })).toEqual([]);
   });
 });
 
 describe("assignLessonToClass", () => {
-  it("assigns lesson to class when teacher owns class", async () => {
-    const teacherId = "teacher1" as Id<"profiles">;
-    const classId = "class1" as Id<"classes">;
-    const lessonId = "lesson1" as Id<"lessons">;
+  it.each([1, 4])(
+    "assigns published lesson %i to an active class owned by the teacher",
+    async (n) => {
+      const { mockCtx, insertCalls } = makeMutationMockCtx(catalog);
+      const lessonId = lesson(n)._id;
+      const result = await assignLessonToClassHandler(mockCtx, {
+        userId: owner,
+        classId: targetClass,
+        lessonId,
+      });
+      expect(result).toEqual({ success: true, alreadyExists: false });
+      expect(insertCalls).toMatchObject([{ classId: targetClass, lessonId }]);
+    },
+  );
 
-    const { mockCtx } = makeMutationMockCtx({
-      profiles: [
-        {
-          _id: teacherId,
-          username: "teacher1",
-          role: "teacher",
-          organizationId: "org1" as Id<"organizations">,
-        },
-      ],
-      classes: [
-        {
-          _id: classId,
-          name: "Period 1",
-          teacherId,
-          archived: false,
-          createdAt: Date.now(),
-          updatedAt: Date.now(),
-        },
-      ],
-      classLessons: [],
+  it.each([2, 3, 5, 6, 7, 8])(
+    "rejects unavailable lesson %i even on direct submission",
+    async (n) => {
+      const { mockCtx, insertCalls } = makeMutationMockCtx(catalog);
+      await expect(
+        assignLessonToClassHandler(mockCtx, {
+          userId: owner,
+          classId: targetClass,
+          lessonId: lesson(n)._id,
+        }),
+      ).rejects.toThrow(/available|published/);
+      expect(insertCalls).toHaveLength(0);
+    },
+  );
+
+  it("rejects new assignments if the class was archived after loading", async () => {
+    const { mockCtx, insertCalls } = makeMutationMockCtx({
+      ...catalog,
+      classes: [{ ...ownedClass, archived: true }],
     });
-
-    const result = await assignLessonToClassHandler(mockCtx, {
-      userId: teacherId,
-      classId,
-      lessonId,
-    });
-
-    expect(result.success).toBe(true);
-    expect(result.alreadyExists).toBe(false);
+    await expect(
+      assignLessonToClassHandler(mockCtx, {
+        userId: owner,
+        classId: targetClass,
+        lessonId: lesson(1)._id,
+      }),
+    ).rejects.toThrow();
+    expect(insertCalls).toHaveLength(0);
   });
 
   it("returns alreadyExists true when assignment exists", async () => {
@@ -525,7 +511,7 @@ describe("assignLessonToClass", () => {
 });
 
 describe("unassignLessonFromClass", () => {
-  it("unassigns lesson from class when assignment exists", async () => {
+  it("removes an existing assignment even if the lesson is no longer published", async () => {
     const teacherId = "teacher1" as Id<"profiles">;
     const classId = "class1" as Id<"classes">;
     const lessonId = "lesson1" as Id<"lessons">;

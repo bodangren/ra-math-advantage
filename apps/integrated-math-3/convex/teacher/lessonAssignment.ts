@@ -40,7 +40,7 @@ async function validateTeacherOwnsClass(
   if (!teacher) return false;
 
   const classDoc = await ctx.db.get("classes", classId);
-  if (!classDoc) return false;
+  if (!classDoc || classDoc.archived) return false;
 
   return classDoc.teacherId === teacher._id;
 }
@@ -110,32 +110,59 @@ export interface LessonInfo {
   orderIndex: number;
 }
 
-/**
- * Retrieves all available lessons for assignment.
- * @param {QueryCtx} ctx - The query context
- * @returns {Promise<LessonInfo[]>} Array of lesson metadata
- */
-export async function getAvailableLessonsHandler(ctx: QueryCtx): Promise<LessonInfo[]> {
-  const lessons = await ctx.db.query("lessons").withIndex("by_unit_and_order").collect();
+/** Shared lessons keep their published version while a revision is in draft. */
+async function getAssignableVersion(
+  ctx: QueryCtx | MutationCtx,
+  lesson: Doc<"lessons">,
+  userId: Id<"profiles">,
+) {
+  const author = lesson.metadata?.authoringTeacherId;
+  if (author !== undefined) {
+    // Match the owner and current edition checks in assignAuthoredLessonHandler.
+    if (author !== userId) return null;
+    const latest = await ctx.db
+      .query("lesson_versions")
+      .withIndex("by_lesson", (q) => q.eq("lessonId", lesson._id))
+      .order("desc")
+      .first();
+    return latest?.status === "published" ? latest : null;
+  }
 
-  const result: LessonInfo[] = lessons.map((lesson) => ({
-    lessonId: lesson._id,
-    title: lesson.title,
-    slug: lesson.slug,
-    unitNumber: lesson.unitNumber,
-    orderIndex: lesson.orderIndex,
-  }));
-
-  return result;
+  return ctx.db
+    .query("lesson_versions")
+    .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lesson._id))
+    .order("desc")
+    .filter((q) => q.eq(q.field("status"), "published"))
+    .first();
 }
 
-/**
- * Retrieves all available lessons for assignment.
- * @param {QueryCtx} ctx - The query context
- * @returns {Promise<LessonInfo[]>} Array of lesson metadata
- */
+/** Lists the published lessons this teacher can assign, in curriculum order. */
+export async function getAvailableLessonsHandler(
+  ctx: QueryCtx,
+  args: { userId: Id<"profiles"> },
+): Promise<LessonInfo[]> {
+  if (!(await getAuthorizedTeacher(ctx, args.userId))) return [];
+  const lessons = await ctx.db.query("lessons").withIndex("by_unit_and_order").collect();
+  const versions = await Promise.all(
+    lessons.map((lesson) => getAssignableVersion(ctx, lesson, args.userId)),
+  );
+  return lessons.flatMap((lesson, index) => {
+    const version = versions[index];
+    if (!version) return [];
+    return [
+      {
+        lessonId: lesson._id,
+        title: version.title ?? lesson.title,
+        slug: lesson.slug,
+        unitNumber: lesson.unitNumber,
+        orderIndex: lesson.orderIndex,
+      },
+    ];
+  });
+}
+
 export const getAvailableLessons = internalQuery({
-  args: {},
+  args: { userId: v.id("profiles") },
   handler: getAvailableLessonsHandler,
 });
 
@@ -173,6 +200,11 @@ export async function assignLessonToClassHandler(
 
   if (existing) {
     return { success: true, alreadyExists: true };
+  }
+
+  const lesson = await ctx.db.get("lessons", args.lessonId);
+  if (!lesson || !(await getAssignableVersion(ctx, lesson, args.userId))) {
+    throw new Error("This lesson is not available for assignment.");
   }
 
   const now = Date.now();

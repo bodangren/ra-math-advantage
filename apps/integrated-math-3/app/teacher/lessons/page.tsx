@@ -3,28 +3,7 @@ import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import { TeacherNavigation } from "@/components/teacher/TeacherNavigation";
 import { ClassSelector } from "./ClassSelector";
 import type { Id } from "@/convex/_generated/dataModel";
-
-interface ClassWithLessons {
-  classId: string;
-  className: string;
-  assignedLessonIds: string[];
-}
-
-interface LessonInfo {
-  lessonId: string;
-  title: string;
-  slug: string;
-  unitNumber: number;
-  orderIndex: number;
-}
-
-interface PageData {
-  classes: ClassWithLessons[];
-  lessons: LessonInfo[];
-}
-
-// eslint-disable-next-line @typescript-eslint/no-explicit-any -- Convex generated types stale; proper fix requires npx convex dev
-const lessonAssignmentInternal = internal as any;
+import type { ClassWithLessons, LessonInfo } from "@/convex/teacher/lessonAssignment";
 
 interface PageProps {
   searchParams: Promise<{ classId?: string }>;
@@ -41,14 +20,23 @@ export default async function TeacherLessonsPage({ searchParams }: PageProps) {
   const claims = await requireTeacherSessionClaims("/auth/login");
   const params = await searchParams;
 
-  const data: PageData = await fetchInternalQuery(
-    lessonAssignmentInternal.teacher.lessonAssignment.getTeacherClassesWithLessons,
+  const classes: ClassWithLessons[] = await fetchInternalQuery(
+    internal.teacher.lessonAssignment.getTeacherClassesWithLessons,
     { userId: claims.sub as Id<"profiles"> },
   );
 
-  const allLessons: LessonInfo[] = await fetchInternalQuery(
-    lessonAssignmentInternal.teacher.lessonAssignment.getAvailableLessons,
-    {},
+  const selectedClass =
+    params.classId === undefined
+      ? classes[0]
+      : classes.find((cls) => cls.classId === params.classId);
+  const assignedLessonIds = new Set(selectedClass?.assignedLessonIds ?? []);
+  const allLessons: LessonInfo[] = selectedClass
+    ? await fetchInternalQuery(internal.teacher.lessonAssignment.getAvailableLessons, {
+        userId: claims.sub as Id<"profiles">,
+      })
+    : [];
+  const unavailableIds = [...assignedLessonIds].filter(
+    (id) => !allLessons.some((lesson) => lesson.lessonId === id),
   );
 
   const lessonsByUnit = allLessons.reduce<Record<number, LessonInfo[]>>((acc, lesson) => {
@@ -63,19 +51,10 @@ export default async function TeacherLessonsPage({ searchParams }: PageProps) {
     .map(Number)
     .sort((a, b) => a - b);
 
-  const paramClassId = params.classId;
-  const defaultClassId = data.classes[0]?.classId ?? null;
-  const selectedClassId =
-    paramClassId && data.classes.some((c) => c.classId === paramClassId)
-      ? paramClassId
-      : defaultClassId;
-  const selectedClass = data.classes.find((c) => c.classId === selectedClassId);
-  const assignedLessonIds = new Set(selectedClass?.assignedLessonIds ?? []);
-
   return (
     <div className="flex min-h-screen">
       <TeacherNavigation activeRoute="/teacher/lessons" />
-      <main className="flex-1 ml-64 p-8">
+      <main className="min-w-0 flex-1 p-4 md:ml-64 md:p-8">
         <div className="max-w-4xl mx-auto space-y-8" data-testid="teacher-lessons">
           <div className="space-y-1">
             <h1 className="text-3xl font-display font-bold text-foreground">Lesson Assignments</h1>
@@ -84,7 +63,7 @@ export default async function TeacherLessonsPage({ searchParams }: PageProps) {
             </p>
           </div>
 
-          {data.classes.length === 0 ? (
+          {classes.length === 0 ? (
             <div className="card-workbook p-8 text-center">
               <p className="text-muted-foreground">
                 You don&apos;t have any classes yet. Create a class to start assigning lessons.
@@ -92,42 +71,60 @@ export default async function TeacherLessonsPage({ searchParams }: PageProps) {
             </div>
           ) : (
             <>
-              <ClassSelector classes={data.classes} selectedClassId={selectedClassId} />
+              <ClassSelector classes={classes} selectedClassId={selectedClass?.classId ?? null} />
 
-              <div className="space-y-6">
-                {sortedUnits.map((unitNumber) => (
-                  <section key={unitNumber} className="space-y-3">
-                    <h2 className="text-lg font-semibold text-foreground">Unit {unitNumber}</h2>
-                    <div className="space-y-2">
-                      {lessonsByUnit[unitNumber]
-                        .sort((a, b) => a.orderIndex - b.orderIndex)
-                        .map((lesson) => {
-                          const isAssigned = assignedLessonIds.has(lesson.lessonId);
-                          return (
-                            <div
-                              key={lesson.lessonId}
-                              className="card-workbook p-4 flex items-center justify-between"
-                            >
-                              <div className="space-y-0.5">
-                                <p className="font-medium text-foreground">
-                                  {lesson.orderIndex}. {lesson.title}
-                                </p>
-                                <p className="text-xs text-muted-foreground">
-                                  /teacher/lesson/{lesson.slug}
-                                </p>
+              {!selectedClass ? (
+                <p>Select an active class to view its lessons.</p>
+              ) : (
+                <div className="space-y-6">
+                  {allLessons.length === 0 && <p>No published lessons are available.</p>}
+                  {sortedUnits.map((unitNumber) => (
+                    <section key={unitNumber} className="space-y-3">
+                      <h2 className="text-lg font-semibold text-foreground">Unit {unitNumber}</h2>
+                      <div className="space-y-2">
+                        {lessonsByUnit[unitNumber]
+                          .sort((a, b) => a.orderIndex - b.orderIndex)
+                          .map((lesson) => {
+                            const isAssigned = assignedLessonIds.has(lesson.lessonId);
+                            return (
+                              <div
+                                key={lesson.lessonId}
+                                className="card-workbook flex flex-wrap items-center justify-between gap-3 p-4"
+                              >
+                                <div className="min-w-0 space-y-0.5 break-words">
+                                  <p className="font-medium text-foreground">
+                                    {lesson.orderIndex}. {lesson.title}
+                                  </p>
+                                  <p className="text-xs text-muted-foreground">
+                                    /teacher/lesson/{lesson.slug}
+                                  </p>
+                                </div>
+                                <LessonAssignmentToggle
+                                  classId={selectedClass.classId}
+                                  lessonId={lesson.lessonId}
+                                  isAssigned={isAssigned}
+                                />
                               </div>
-                              <LessonAssignmentToggle
-                                classId={selectedClassId!}
-                                lessonId={lesson.lessonId}
-                                isAssigned={isAssigned}
-                              />
-                            </div>
-                          );
-                        })}
+                            );
+                          })}
+                      </div>
+                    </section>
+                  ))}
+                  {unavailableIds.map((lessonId) => (
+                    <div
+                      key={lessonId}
+                      className="card-workbook flex flex-wrap items-center justify-between gap-3 p-4"
+                    >
+                      <p className="min-w-0 break-words">Unavailable lesson ({lessonId})</p>
+                      <LessonAssignmentToggle
+                        classId={selectedClass.classId}
+                        lessonId={lessonId}
+                        isAssigned
+                      />
                     </div>
-                  </section>
-                ))}
-              </div>
+                  ))}
+                </div>
+              )}
             </>
           )}
         </div>
@@ -190,8 +187,8 @@ async function assignLessonToClassAction(formData: FormData) {
   const claims = await requireTeacherSessionClaims("/auth/login");
 
   const mutation = isAssigned
-    ? lessonAssignmentInternal.teacher.lessonAssignment.unassignLessonFromClass
-    : lessonAssignmentInternal.teacher.lessonAssignment.assignLessonToClass;
+    ? internal.teacher.lessonAssignment.unassignLessonFromClass
+    : internal.teacher.lessonAssignment.assignLessonToClass;
 
   try {
     await fetchInternalMutation(mutation, {
