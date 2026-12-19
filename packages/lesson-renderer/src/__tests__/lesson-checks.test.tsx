@@ -1,0 +1,114 @@
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { afterEach, expect, it, vi } from "vitest";
+import { LessonChecks, type LessonCheck } from "../components/LessonChecks";
+
+function question(prompt: string) {
+  return { prompt, choices: ["A", "B", "C"], answer: "B", explanation: "Solution for " + prompt };
+}
+const check: LessonCheck = {
+  title: "Compare graphs",
+  earlierLesson: "Integrated Math 1, Lesson 3.5",
+  entry: question("First graph"),
+  step: question("Read one point"),
+  retry: question("Read another point"),
+  returnTask: question("New graph"),
+};
+function start() {
+  render(<LessonChecks checks={[check]} returnId="lesson" />);
+  fireEvent.click(screen.getByText(check.title));
+  expect(screen.getByRole("link", { name: "Return to the lesson" }).getAttribute("href")).toBe(
+    "#lesson",
+  );
+}
+function submit(answer: string) {
+  fireEvent.click(screen.getByRole("radio", { name: answer }));
+  fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
+}
+function next(prompt: string) {
+  fireEvent.click(screen.getByRole("button"));
+  expect(document.activeElement?.textContent).toContain(prompt);
+  expect(screen.getByRole("button", { name: "Check answer" }).hasAttribute("disabled")).toBe(true);
+  expect(screen.getByRole("group", { name: prompt })).toBeTruthy();
+}
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+});
+it("keeps the two independent problems free of hints and never writes a score", () => {
+  const network = vi.spyOn(globalThis, "fetch");
+  const storage = vi.spyOn(Storage.prototype, "setItem");
+  start();
+  expect(screen.queryByText(check.earlierLesson)).toBeNull();
+  expect(screen.getByRole("button").hasAttribute("disabled")).toBe(true);
+  submit("B");
+  expect(screen.queryByText(check.entry.explanation)).toBeNull();
+  next("New graph");
+  submit("B");
+  expect(screen.getByText(check.returnTask.explanation)).toBeTruthy();
+  expect(screen.queryByText(check.step.prompt)).toBeNull();
+  expect(screen.queryByRole("button")).toBeNull();
+  expect(network).not.toHaveBeenCalled();
+  expect(storage).not.toHaveBeenCalled();
+});
+it("checks a possible cause separately and skips the retry after a correct earlier step", () => {
+  start();
+  submit("A");
+  expect(screen.queryByText(check.entry.explanation)).toBeNull();
+  next("Read one point");
+  expect(screen.getByText(check.earlierLesson)).toBeTruthy();
+  const description = document.activeElement?.getAttribute("aria-describedby");
+  expect(document.getElementById(description ?? "")?.textContent).toContain(check.earlierLesson);
+  submit("B");
+  expect(screen.getByText(check.entry.explanation)).toBeTruthy();
+  next("New graph");
+  submit("C");
+  expect(screen.getByText(/ask your teacher/i)).toBeTruthy();
+  expect(screen.getByText(check.returnTask.explanation)).toBeTruthy();
+  expect(screen.queryByRole("button")).toBeNull();
+});
+it.each(["B", "C"])(
+  "teaches a missed earlier step and offers a fresh return after retry %s",
+  (answer) => {
+    start();
+    submit("A");
+    next("Read one point");
+    submit("C");
+    expect(screen.getByText(check.step.explanation)).toBeTruthy();
+    expect(screen.queryByText(check.entry.explanation)).toBeNull();
+    next("Read another point");
+    submit(answer);
+    expect(screen.getByText(check.retry.explanation)).toBeTruthy();
+    expect(screen.getByText(check.entry.explanation)).toBeTruthy();
+    if (answer === "C") expect(screen.getByText(/ask your teacher/i)).toBeTruthy();
+    next("New graph");
+    submit("B");
+    expect(screen.queryByRole("button")).toBeNull();
+  },
+);
+it("also checks a miss on the second independent problem without reusing its answer", () => {
+  start();
+  submit("B");
+  next("New graph");
+  submit("C");
+  expect(screen.queryByText(check.returnTask.explanation)).toBeNull();
+  next("Read one point");
+  submit("B");
+  expect(screen.getByText(check.returnTask.explanation)).toBeTruthy();
+  expect(screen.queryByRole("button")).toBeNull();
+});
+it("keeps two checks independent and resets on a new lesson", () => {
+  const second = { ...check, title: "Compare rates", entry: question("Read a rate") };
+  const view = render(<LessonChecks checks={[check, second]} returnId="lesson" />);
+  for (const name of [check.title, second.title]) fireEvent.click(screen.getByText(name));
+  const first = within(screen.getByRole("group", { name: check.entry.prompt }));
+  fireEvent.click(first.getByRole("radio", { name: "A" }));
+  const other = within(screen.getByRole("group", { name: second.entry.prompt }));
+  fireEvent.click(other.getByRole("radio", { name: "B" }));
+  expect(first.getByRole("radio", { name: "A", checked: true })).toBeTruthy();
+  view.rerender(
+    <LessonChecks checks={[{ ...check, entry: question("Different graph") }]} returnId="lesson" />,
+  );
+  expect(screen.queryByRole("radio", { checked: true })).toBeNull();
+  view.rerender(<LessonChecks checks={undefined} returnId="lesson" />);
+  expect(view.container.textContent).toBe("");
+});

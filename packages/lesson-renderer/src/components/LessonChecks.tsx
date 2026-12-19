@@ -1,0 +1,144 @@
+"use client";
+
+import { useEffect, useId, useRef, useState } from "react";
+
+type Question = {
+  prompt: string;
+  choices: string[];
+  answer: string;
+  explanation: string;
+};
+
+export type LessonCheck = {
+  title: string;
+  earlierLesson: string;
+  entry: Question;
+  step: Question;
+  retry: Question;
+  returnTask: Question;
+};
+
+const stages = {
+  entry: "Try the problem",
+  step: "Check an earlier step",
+  retry: "Try the step again",
+  returnTask: "Try a new problem",
+};
+
+function Check({ check, returnId }: { check: LessonCheck; returnId: string }) {
+  const name = useId();
+  const prompt = useRef<HTMLLegendElement>(null);
+  const feedback = useRef<HTMLDivElement>(null);
+  const [stage, setStage] = useState<keyof typeof stages>("entry");
+  const [choice, setChoice] = useState("");
+  const [checked, setChecked] = useState(false);
+  const [missed, setMissed] = useState<"entry" | "returnTask">();
+  const question = check[stage];
+  const correct = choice === question.answer;
+  const earlier = stage === "step" || stage === "retry";
+  const needsStep = !correct && !earlier && !missed;
+  const needsRetry = stage === "step" && !correct;
+  const next = needsStep
+    ? "step"
+    : needsRetry
+      ? "retry"
+      : stage !== "returnTask" && missed !== "returnTask"
+        ? "returnTask"
+        : null;
+
+  useEffect(() => {
+    if (checked) feedback.current?.focus();
+    else if (stage !== "entry") prompt.current?.focus();
+  }, [checked, stage]);
+
+  function advance() {
+    if (!next) return;
+    if (needsStep && (stage === "entry" || stage === "returnTask")) setMissed(stage);
+    setChoice("");
+    setChecked(false);
+    setStage(next);
+  }
+
+  return (
+    <details className="my-3 rounded-lg border p-4 [overflow-wrap:anywhere]">
+      <summary className="cursor-pointer py-1 font-semibold">{check.title}</summary>
+      <div className="mt-3 space-y-3">
+        <p>The app does not save these answers or change your grade.</p>
+        <div id={name}>
+          <p className="font-semibold">{stages[stage]}</p>
+          {earlier && <p>{check.earlierLesson}</p>}
+        </div>
+        <fieldset className="min-w-0 space-y-2" disabled={checked}>
+          <legend ref={prompt} aria-describedby={name} tabIndex={-1} className="w-full pb-1">
+            {question.prompt}
+          </legend>
+          {question.choices.map((option) => (
+            <label
+              key={option}
+              className="flex min-h-11 items-center gap-3 rounded-md border px-3 py-2 has-checked:border-current"
+            >
+              <input
+                type="radio"
+                name={name}
+                value={option}
+                checked={choice === option}
+                onChange={() => setChoice(option)}
+              />
+              <span>{option}</span>
+            </label>
+          ))}
+        </fieldset>
+        <div ref={feedback} tabIndex={-1} className="space-y-2">
+          {checked && (
+            <>
+              <p className="font-semibold">{correct ? "Correct." : "That answer is incorrect."}</p>
+              {needsStep ? (
+                <p>Check one step to find out where you need help.</p>
+              ) : (
+                stage !== "entry" && <p>{question.explanation}</p>
+              )}
+              {earlier && missed && !needsRetry && (
+                <>
+                  <p className="font-semibold">Review the problem</p>
+                  <p>{check[missed].prompt}</p>
+                  <p>{check[missed].explanation}</p>
+                </>
+              )}
+              {!correct && !needsStep && !needsRetry && (
+                <p>Ask your teacher to check your work on this problem.</p>
+              )}
+              {!next && <p>Return to the lesson. Show your work on a different problem.</p>}
+            </>
+          )}
+        </div>
+        <div className="flex flex-wrap items-center gap-4">
+          {(!checked || next) && (
+            <button
+              type="button"
+              className="min-h-11 rounded-md border border-current px-4 py-2 font-semibold disabled:opacity-60"
+              disabled={!choice}
+              onClick={checked ? advance : () => setChecked(true)}
+            >
+              {checked && next ? stages[next] : "Check answer"}
+            </button>
+          )}
+          <a className="underline" href={`#${returnId}`}>
+            Return to the lesson
+          </a>
+        </div>
+      </div>
+    </details>
+  );
+}
+
+export function LessonChecks({ checks, returnId }: { checks?: LessonCheck[]; returnId: string }) {
+  if (!checks?.length) return null;
+  return (
+    <section id="optional-practice" tabIndex={-1} aria-label="Optional practice" className="my-5">
+      <h2 className="text-lg font-semibold">Optional practice</h2>
+      {checks.map((check) => (
+        <Check key={check.entry.prompt} check={check} returnId={returnId} />
+      ))}
+    </section>
+  );
+}
