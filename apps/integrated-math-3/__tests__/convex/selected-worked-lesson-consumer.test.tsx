@@ -279,13 +279,16 @@ describe("selected Worked lesson consumer", () => {
       />,
     );
     expect(
-      (await screen.findAllByRole("heading", { name: "Step 1: Analyze the function" })).length,
+      (await screen.findAllByRole("heading", { level: 3, name: "Step 1: Analyze the function" }))
+        .length,
     ).toBeGreaterThan(0);
     expect(
-      screen.getAllByRole("heading", { name: "Step 2: Graph the function" }).length,
+      screen.getAllByRole("heading", { level: 3, name: "Step 2: Graph the function" }).length,
     ).toBeGreaterThan(0);
     expect(screen.queryByRole("button", { name: /check/i })).not.toBeInTheDocument();
-    fireEvent.click(screen.getAllByRole("heading", { name: "Step 2: Graph the function" })[0]);
+    fireEvent.click(
+      screen.getAllByRole("heading", { level: 3, name: "Step 2: Graph the function" })[0],
+    );
     expect(
       screen.getAllByRole("button", { name: "I reviewed this worked example" }).length,
     ).toBeGreaterThan(0);

@@ -25,6 +25,8 @@ async function loadPlugins() {
 
 export default defineConfig(async () => ({
   plugins: await loadPlugins(),
+  // Use the same KaTeX classes in the rendered formulas and the stylesheet.
+  resolve: { dedupe: ["katex"] },
   build: {
     rollupOptions: {
       output: {

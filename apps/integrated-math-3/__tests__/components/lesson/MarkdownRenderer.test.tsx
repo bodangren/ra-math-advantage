@@ -1,6 +1,8 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { LessonMarkdownRenderer } from "@/components/lesson/MarkdownRenderer";
+import { lesson54Examples } from "@/curriculum/lesson-5-4-revised";
+import { lesson84Examples } from "@/curriculum/lesson-8-4-revised";
 
 describe("LessonMarkdownRenderer", () => {
   describe("markdown rendering", () => {
@@ -42,6 +44,28 @@ describe("LessonMarkdownRenderer", () => {
   });
 
   describe("math rendering", () => {
+    it("keeps the four variables in the opening paragraph of the series explanation", () => {
+      const { container } = render(
+        <LessonMarkdownRenderer content={lesson54Examples[6].teacherCheck!.worked} />,
+      );
+      const first = container.querySelector("p");
+      expect(first).toHaveTextContent("times the term before it.");
+      expect(first?.querySelectorAll(".katex")).toHaveLength(4);
+      expect(container.querySelectorAll(".katex-display")).toHaveLength(3);
+    });
+
+    it("keeps each probability in the matching row of the wrapper table", () => {
+      render(<LessonMarkdownRenderer content={lesson84Examples[1].worked} />);
+      const rows = screen.getByRole("table").querySelectorAll("tbody tr");
+      expect(rows).toHaveLength(8);
+      for (const row of rows) {
+        expect(row.querySelectorAll("td")).toHaveLength(3);
+        expect(row.querySelector("td:last-child .katex")).toBeInTheDocument();
+      }
+      expect(rows[0]).toHaveTextContent("0.3125");
+      expect(rows[7]).toHaveTextContent("0.0010");
+    });
+
     it("renders inline math with $ delimiters", () => {
       const { container } = render(<LessonMarkdownRenderer content="The value is $x^2 + 1$." />);
       // KaTeX renders .katex spans
