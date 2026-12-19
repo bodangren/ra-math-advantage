@@ -1,12 +1,15 @@
-import { describe, expect, it } from "vitest";
+import FormulaParser from "fast-formula-parser";
+import { describe, expect, it, vi } from "vitest";
 import {
   sanitizeFormula,
   validateSpreadsheetData,
   a1ToCoordinates,
   getCellValue,
   normalizeValue,
+  evaluateSheet,
   validateSubmission,
   type TargetCell,
+  type WorkbookSheet,
 } from "@/lib/activities/spreadsheet-validation";
 import type { SpreadsheetData } from "@/components/activities/spreadsheet";
 
@@ -429,6 +432,315 @@ describe("authored spreadsheet formula requirements", () => {
   });
 });
 
+describe("changed-input checks", () => {
+  const target: TargetCell = {
+    cell: "C1",
+    expectedValue: 16000,
+    expectedFormula: "=A1*B1",
+    inputChecks: [
+      { inputs: { A1: 81 }, expectedValue: 16200 },
+      { inputs: { A1: 80, B1: 201 }, expectedValue: 16080 },
+    ],
+  };
+
+  it.each(["=A1*B1", "=B1*A1", "=$A$1*B1"])("accepts the linked formula %s", (value) => {
+    const data = [[{ value: 80 }, { value: 200 }, { value }]];
+    expect(validateSubmission(data, [target]).isComplete).toBe(true);
+  });
+
+  it.each([16000, "=16000", "=A1*200"])("rejects the fixed answer %s", (value) => {
+    const data = [[{ value: 80 }, { value: 200 }, { value }]];
+    const result = validateSubmission(data, [target]);
+
+    expect(result.isComplete).toBe(false);
+    expect(result.feedback[0]).toMatchObject({
+      actualValue: 16000,
+      expectedValue: 16000,
+      message: "Check the formula links to its input cells.",
+    });
+    expect(result.feedback[0].message).not.toMatch(/16200|16080|A1|B1/);
+  });
+
+  it("recalculates a linked category subtotal without changing the submission", () => {
+    const data = [
+      [{ value: "Asset" }, { value: 80, readOnly: true }, { value: "=B1*2" }],
+      [{ value: "Liability" }, { value: 20 }, { value: "=B2*2" }],
+      [{ value: "Asset" }, { value: 10 }, { value: "=B3*2" }],
+      [{ value: ' =SUMIF(A1:A3,"Asset",C1:C3) ' }],
+    ];
+    const original = structuredClone(data);
+    const result = validateSubmission(data, [
+      {
+        cell: "A4",
+        expectedValue: 180,
+        inputChecks: [{ inputs: { B1: 100, B2: 25 }, expectedValue: 220 }],
+      },
+    ]);
+
+    expect(result.isComplete).toBe(true);
+    expect(data).toEqual(original);
+    expect(result.feedback[0].actualValue).toBe(180);
+  });
+
+  it("rejects an invalid result after an input changes", () => {
+    const data = [[{ value: 2 }, { value: "=10/A1" }]];
+    const result = validateSubmission(data, [
+      { cell: "B1", expectedValue: 5, inputChecks: [{ inputs: { A1: 0 }, expectedValue: 5 }] },
+    ]);
+
+    expect(result.isComplete).toBe(false);
+    expect(result.feedback[0].actualValue).toBe(5);
+  });
+
+  it("rejects a circular reference even when the changed inputs would remove it", () => {
+    const data = [[{ value: "=B1" }, { value: "=A1" }]];
+    const result = validateSubmission(data, [
+      { cell: "B1", expectedValue: 5, inputChecks: [{ inputs: { A1: 5 }, expectedValue: 5 }] },
+    ]);
+
+    expect(result.isComplete).toBe(false);
+    expect(result.feedback[0].actualValue).toBe("#VALUE!");
+  });
+
+  it("rejects a check that replaces the target formula", () => {
+    const data = [[{ value: 80 }, { value: 200 }, { value: "=16000" }]];
+    const result = validateSubmission(data, [
+      { ...target, inputChecks: [{ inputs: { C1: 16200 }, expectedValue: 16200 }] },
+    ]);
+
+    expect(result.isComplete).toBe(false);
+  });
+
+  it("checks a financial formula at a new principal", () => {
+    const data = [[{ value: 1200 }, { value: "=ROUND(PMT(0,12,A1),2)" }]];
+    const result = validateSubmission(data, [
+      {
+        cell: "B1",
+        expectedValue: -100,
+        inputChecks: [{ inputs: { A1: 1800 }, expectedValue: -150 }],
+      },
+    ]);
+
+    expect(result.isComplete).toBe(true);
+  });
+
+  it("reuses a calculation for targets with the same changed inputs", () => {
+    const parse = vi.spyOn(FormulaParser.prototype, "parse");
+    const data = [
+      [{ value: 3 }, { value: 2 }, { value: "=A1*B1" }, { value: "=C1+1" }, { value: "=C1+2" }],
+    ];
+    const targets = [
+      {
+        cell: "D1",
+        expectedValue: 7,
+        inputChecks: [{ inputs: { A1: 5, B1: 3 }, expectedValue: 16 }],
+      },
+      {
+        cell: "E1",
+        expectedValue: 8,
+        inputChecks: [{ inputs: { B1: 3, A1: 5 }, expectedValue: 17 }],
+      },
+    ];
+
+    try {
+      expect(validateSubmission(data, targets).isComplete).toBe(true);
+      expect(parse.mock.calls.filter(([formula]) => formula === "A1*B1")).toHaveLength(2);
+      expect(new Set(parse.mock.contexts).size).toBeLessThan(parse.mock.calls.length);
+
+      const next = [[{ value: 4 }, ...data[0].slice(1)]];
+      expect(validateSubmission(next, targets).isComplete).toBe(false);
+    } finally {
+      parse.mockRestore();
+    }
+  });
+
+  it("preserves legacy checks for an activity without changed inputs", () => {
+    const data = [[{ value: "=16000" }]];
+
+    expect(
+      validateSubmission(data, [{ cell: "A1", expectedValue: 16000, expectedFormula: "=B1*C1" }])
+        .isComplete,
+    ).toBe(true);
+  });
+});
+
+describe("evaluateSheet", () => {
+  it("returns calculated values and preserves the original cells and their display properties", () => {
+    const data = [
+      [{ value: 0.125 }, { value: 8 }],
+      [undefined, { value: "=ROUND(A1*B1,2)", className: "total", readOnly: true }],
+    ];
+
+    expect(evaluateSheet(data)).toEqual([
+      [{ value: 0.125 }, { value: 8 }],
+      [undefined, { value: 1, className: "total", readOnly: true }],
+    ]);
+    expect(data[1][1]?.value).toBe("=ROUND(A1*B1,2)");
+  });
+
+  it("rejects unsupported formulas with leading spaces", () => {
+    const data = [[{ value: "  =RAND()" }]];
+
+    expect(validateSpreadsheetData(data).isValid).toBe(false);
+    expect(evaluateSheet(data)[0][0]?.value).toBe("#VALUE!");
+  });
+
+  it.each(["=Other!A1", "=Other!A1:A2", "=INDEX('Other Sheet'!A1:A2,1,1)"])(
+    "rejects a reference to another sheet in %s",
+    (value) => {
+      const data = [[{ value: 10 }, { value }], [{ value: 20 }]];
+      expect(validateSpreadsheetData(data).isValid).toBe(false);
+      expect(evaluateSheet(data)[0][1]?.value).toBe("#VALUE!");
+    },
+  );
+
+  it("allows exclamation marks in quoted text and formula error values", () => {
+    const data = [[{ value: '=IFERROR(#REF!,"Check the reference!")' }]];
+    expect(validateSpreadsheetData(data).isValid).toBe(true);
+    expect(evaluateSheet(data)[0][0]?.value).toBe("Check the reference!");
+  });
+
+  it("preserves dependency errors until a formula handles them", () => {
+    const data = [
+      [
+        { value: "=1/0" },
+        { value: "=SUM(A1:A2)" },
+        { value: "=AVERAGE(A1:A2)" },
+        { value: "=IFERROR(A1,99)" },
+        { value: "=IFERROR(SUM(A1:A2),99)" },
+        { value: "=A1+2" },
+        { value: "=COUNT(A1:A2)" },
+        { value: "=NPV(0.1,A1:A2)" },
+      ],
+      [{ value: 18 }],
+    ];
+
+    expect(evaluateSheet(data)[0].map((cell) => cell?.value)).toEqual([
+      "#DIV/0!",
+      "#DIV/0!",
+      "#DIV/0!",
+      99,
+      99,
+      "#DIV/0!",
+      1,
+      "#DIV/0!",
+    ]);
+  });
+
+  it("rejects a subtotal when a changed input makes one of its dependencies invalid", () => {
+    const data = [[{ value: "=1/B1" }, { value: 1 }, { value: "=SUM(A1:A2)" }], [{ value: 18 }]];
+    const result = validateSubmission(data, [
+      { cell: "C1", expectedValue: 19, inputChecks: [{ inputs: { B1: 0 }, expectedValue: 18 }] },
+    ]);
+    expect(result.isComplete).toBe(false);
+  });
+});
+
+describe("linked workbook sheets", () => {
+  const sheets: WorkbookSheet[] = [
+    { name: "Inputs", rows: 2 },
+    { name: "Summary", rows: 3 },
+  ];
+  const workbook: SpreadsheetData = [
+    [{ value: 80 }, { value: 200 }],
+    [{ value: "=A1*B1" }, { value: 10 }],
+    [{ value: "=inputs!$A$2" }, { value: 30 }],
+    [{ value: "=A1+B1" }, { value: "=SUM(Inputs!B1:B2)" }],
+    [{ value: "=INDEX(Inputs!A1:B2,1,2)" }, { value: '="See Inputs!A1"' }],
+  ];
+
+  it("uses the local row for references with or without a sheet name", () => {
+    expect(validateSpreadsheetData(workbook, sheets).isValid).toBe(true);
+    expect(evaluateSheet(workbook, sheets).map((row) => row.map((cell) => cell?.value))).toEqual([
+      [80, 200],
+      [16000, 10],
+      [16000, 30],
+      [16030, 210],
+      [200, "See Inputs!A1"],
+    ]);
+  });
+
+  it("translates a qualified range before the parser takes its first value", () => {
+    const data = [...workbook.slice(0, -1), [{ value: "=Inputs!B1:B2" }, { value: "" }]];
+    expect(evaluateSheet(data, sheets)[4][0]?.value).toBe(200);
+  });
+
+  it("uses physical A1 addresses for targets and changed inputs", () => {
+    const original = structuredClone(workbook);
+    const result = validateSubmission(
+      workbook,
+      [
+        {
+          cell: "A4",
+          expectedValue: 16030,
+          inputChecks: [{ inputs: { A1: 81, B3: 50 }, expectedValue: 16250 }],
+        },
+      ],
+      sheets,
+    );
+
+    expect(result.isComplete).toBe(true);
+    expect(workbook).toEqual(original);
+  });
+
+  it("updates a local absolute range and preserves scientific notation", () => {
+    const data = [...workbook.slice(0, -1), [{ value: "=SUM($A$1:$A$2)+1E+2" }]];
+    expect(evaluateSheet(data, sheets)[4][0]?.value).toBe(32130);
+  });
+
+  it.each(["=INDEX(A1:A2,-1,1)", "=INDEX(A1:A2,0-1,1)", '=SUMIF(Inputs!A1:A2,">0",Inputs!B2)'])(
+    "keeps references derived by a function within their range or sheet in %s",
+    (value) => {
+      const data = [...workbook.slice(0, -1), [{ value }, { value: 10 }]];
+      expect(evaluateSheet(data, sheets)[4][0]?.value).toBe("#REF!");
+    },
+  );
+
+  it.each([
+    "=Missing!A1",
+    "=Inputs!A3",
+    "=A4",
+    "=SUM(A:A)",
+    "=SUM(1:3)",
+    "=SUM(1:A1)",
+    "=SUM(Inputs!A1:Summary!A1)",
+    "=[External]Inputs!A1",
+    "='Inputs'!A1",
+  ])("rejects an invalid or unsupported reference in %s", (value) => {
+    const data = [...workbook.slice(0, -1), [{ value }]];
+    expect(validateSpreadsheetData(data, sheets).isValid).toBe(false);
+    expect(evaluateSheet(data, sheets)[4][0]?.value).toBe("#VALUE!");
+  });
+
+  it("detects circular formulas across separate sheets", () => {
+    const data = [[{ value: "=Summary!A1" }], [{ value: "=Inputs!A1" }]];
+    const linked = [
+      { name: "Inputs", rows: 1 },
+      { name: "Summary", rows: 1 },
+    ];
+
+    expect(evaluateSheet(data, linked)).toEqual([[{ value: "#VALUE!" }], [{ value: "#VALUE!" }]]);
+    expect(validateSubmission(data, [{ cell: "A2", expectedValue: 5 }], linked).isComplete).toBe(
+      false,
+    );
+  });
+
+  it.each([
+    [{ name: "Inputs", rows: 2 }],
+    [
+      { name: "Inputs", rows: 2 },
+      { name: "INPUTS", rows: 3 },
+    ],
+    [
+      { name: "Inputs", rows: 0 },
+      { name: "Summary", rows: 5 },
+    ],
+  ])("rejects an invalid workbook layout %j", (...invalid) => {
+    expect(validateSpreadsheetData(workbook, invalid).isValid).toBe(false);
+    expect(evaluateSheet(workbook, invalid)[1][0]?.value).toBe("#VALUE!");
+  });
+});
+
 it("evaluates dependent formulas and rejects circular references", () => {
   const targets = [{ cell: "C1", expectedValue: 60, expectedFormula: "=B1*2" }];
   expect(
@@ -489,6 +801,69 @@ describe("financial boundaries and dependent functions", () => {
         ],
         [{ cell: "C1", expectedValue: expected }],
       ).isComplete,
+    ).toBe(true);
+  });
+});
+
+describe("ROUNDUP", () => {
+  it.each([
+    ["=ROUNDUP(3000/25,0)", 120],
+    ["=ROUNDUP(5985/31.5,0)", 190],
+    ["=ROUNDUP(120.1,0)", 121],
+    ["=ROUNDUP(-120.1,0)", -121],
+    ["=ROUNDUP(-120,0)", -120],
+    ["=ROUNDUP(1.1,2)", 1.1],
+    ["=ROUNDUP(1.251,2)", 1.26],
+    ["=ROUNDUP(-120,-1)", -120],
+    ["=ROUNDUP(-121,-1)", -130],
+  ])("calculates %s", (formula, expected) => {
+    expect(evaluateSheet([[{ value: formula }]])[0][0]?.value).toBe(expected);
+  });
+});
+
+describe("taught aggregate formulas", () => {
+  const data: SpreadsheetData = [
+    [{ value: "Assets" }, { value: "Cash" }, { value: 80 }],
+    [{ value: "Assets" }, { value: "Savings" }, { value: 100 }],
+    [{ value: "Liabilities" }, { value: "Loan" }, { value: 400 }],
+    [{ value: "Assets" }, { value: "Cash" }, { value: 20 }],
+    [{ value: "Other" }, { value: "Placeholder" }, { value: "Pending" }],
+  ];
+
+  it.each([
+    ["=MIN(C1:C5)", 20],
+    ["=MAX(C1:C5)", 400],
+    ["=MIN(C1:C5,-5)", -5],
+    ['=MAX(A1:B5,"20",12)', 20],
+    ["=MAX(A1:B5)", 0],
+    ['=SUMIFS(C1:C5,A1:A5,"assets",B1:B5,"Cash")', 100],
+    ['=SUMIFS(C1:C5,A1:A5,"Assets",C1:C5,">50")', 180],
+    ['=SUMIFS(C1:C5,A1:A5,"<>Assets",B1:B5,"L*")', 400],
+    ['=SUMIFS(C1:C5,A1:A5,"Assets",B1:B5,"C~*")', 0],
+    ['=SUMIFS(C1:C5,A1:A5,"Assets",C1:C5,">500")', 0],
+    ['=COUNTIFS(A1:A5,"Assets",C1:C5,">50")', 2],
+  ])("calculates %s", (formula, expectedValue) => {
+    expect(
+      validateSubmission([...data, [{ value: formula }]], [{ cell: "A6", expectedValue }])
+        .isComplete,
+    ).toBe(true);
+  });
+
+  it("returns an error when criteria ranges have different dimensions", () => {
+    const workbook = [...data, [{ value: '=IFERROR(SUMIFS(C1:C5,A1:A4,"Assets"),99)' }]];
+    expect(evaluateSheet(workbook)[5][0]?.value).toBe(99);
+  });
+
+  it("recalculates a conditional aggregate when a linked amount changes", () => {
+    const workbook = [...data, [{ value: '=SUMIFS(C1:C5,A1:A5,"Assets",B1:B5,"Cash")' }]];
+    expect(
+      validateSubmission(workbook, [
+        {
+          cell: "A6",
+          expectedValue: 100,
+          inputChecks: [{ inputs: { C1: 100 }, expectedValue: 120 }],
+        },
+      ]).isComplete,
     ).toBe(true);
   });
 });

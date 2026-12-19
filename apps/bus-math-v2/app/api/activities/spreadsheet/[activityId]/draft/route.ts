@@ -1,10 +1,13 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { spreadsheetCellSchema } from "@/lib/schemas/spreadsheet-responses";
 import { requireActiveStudentRequestClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, fetchInternalMutation, internal } from "@/lib/convex/server";
 
 const draftSchema = z.object({
-  draftData: z.array(z.array(z.any())),
+  draftData: z.array(z.array(spreadsheetCellSchema.required({ value: true }))),
+  draftRevision: z.number().int().nonnegative().optional(),
+  attemptNumber: z.number().int().nonnegative().optional(),
 });
 
 /**
@@ -105,7 +108,7 @@ export async function POST(
     const result = await fetchInternalMutation(internal.activities.saveSpreadsheetDraft, {
       userId: userId as never,
       activityId: activityId as never,
-      draftData: payload.draftData,
+      ...payload,
     });
 
     return NextResponse.json({
@@ -113,6 +116,16 @@ export async function POST(
       updatedAt: result.updatedAt,
     });
   } catch (error) {
+    if (error instanceof Error && error.message.includes("stale_draft"))
+      return NextResponse.json(
+        { error: "A newer draft or submission exists. Reload to see it." },
+        { status: 409 },
+      );
+    if (error instanceof Error && error.message.includes("invalid_workbook"))
+      return NextResponse.json(
+        { error: "Use the assigned workbook and locked values." },
+        { status: 400 },
+      );
     console.error("Draft save error:", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }

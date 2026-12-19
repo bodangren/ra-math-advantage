@@ -63,7 +63,13 @@ export interface TargetCell {
   cell: string; // A1 notation (e.g., "B2")
   expectedValue: string | number;
   expectedFormula?: string;
+  /** Private input changes and expected results for the server check. */
+  inputChecks?: Array<{ inputs: Record<string, number>; expectedValue: number }>;
 }
+
+/** The name and row count of a sheet in the stored workbook. */
+export type WorkbookSheet = { name: string; rows: number };
+type PositionedSheet = WorkbookSheet & { offset: number };
 
 /**
  * Validation result for a single cell
@@ -112,7 +118,8 @@ export interface SanitizationResult {
  * sanitizeFormula('=HYPERLINK("javascript:alert(1)")') // { isValid: false, error: '...' }
  * ```
  */
-export function sanitizeFormula(formula: string): SanitizationResult {
+export function sanitizeFormula(formula: string, allowSheetReferences = false): SanitizationResult {
+  formula = formula.trimStart();
   // Check if this looks like a formula (starts with =, @, +, -, etc.)
   if (!formula.match(/^[=@+\-]/)) {
     return { isValid: true }; // Not a formula
@@ -146,9 +153,14 @@ export function sanitizeFormula(formula: string): SanitizationResult {
     }
   }
 
+  const unquoted = formula.replace(/"(?:[^"]|"")*"/g, '""');
+  if (!allowSheetReferences && formula.startsWith("=") && /!\s*[$A-Z0-9_]/i.test(unquoted)) {
+    return { isValid: false, error: "Use cell references on this sheet." };
+  }
+
   // Validate formula functions against whitelist
   const functionPattern = /([A-Z_][A-Z0-9_.]*)\s*\(/gi;
-  const matches = formula.replace(/"(?:[^"]|"")*"/g, '""').match(functionPattern);
+  const matches = unquoted.match(functionPattern);
 
   if (matches) {
     for (const match of matches) {
@@ -169,6 +181,66 @@ export function sanitizeFormula(formula: string): SanitizationResult {
   return { isValid: true };
 }
 
+function positionSheets(
+  data: SpreadsheetData,
+  sheets?: WorkbookSheet[],
+): PositionedSheet[] | null | undefined {
+  if (sheets === undefined) return;
+  const layout: PositionedSheet[] = [];
+  const names = new Set<string>();
+  let offset = 0;
+  for (const { name, rows } of sheets) {
+    if (!/^[A-Z_][A-Z0-9_]*$/i.test(name) || !Number.isSafeInteger(rows) || rows <= 0) {
+      return null;
+    }
+    const key = name.toUpperCase();
+    if (names.has(key)) return null;
+    names.add(key);
+    layout.push({ name: key, rows, offset });
+    offset += rows;
+  }
+  return layout.length && offset === data.length ? layout : null;
+}
+
+// Match quoted text, formula errors, and A1 references. Reject reserved punctuation
+// outside these tokens so the parser cannot read an unsupported range.
+const workbookFormulaToken =
+  /"(?:[^"]|"")*"|#(?:NULL!|DIV\/0!|VALUE!|REF!|NUM!|NAME\?|N\/A)|(^|[^A-Z0-9_.$!:[\]'"])(?:([A-Z_][A-Z0-9_]*)!)?(\$?[A-Z]{1,3}\$?[1-9]\d*)(?:\s*:\s*(\$?[A-Z]{1,3}\$?[1-9]\d*))?(?![A-Z0-9_.$!])|[!:[\]'"]/gi;
+
+function referenceInWorkbook(reference: string, sheet: PositionedSheet): string {
+  const { row, col } = a1ToCoordinates(reference.replace(/\$/g, "").toUpperCase());
+  if (row >= sheet.rows || col >= 16384) throw new Error("Use a cell within the sheet.");
+  return reference.replace(/\d+$/, String(sheet.offset + row + 1)).toUpperCase();
+}
+
+function prepareFormula(
+  value: string,
+  row: number,
+  layout?: PositionedSheet[],
+): string | undefined {
+  const sanitized = sanitizeFormula(value, layout !== undefined);
+  if (!sanitized.isValid) throw new Error(sanitized.error);
+  const trimmed = value.trim();
+  if (!trimmed.startsWith("=")) return;
+  const formula = trimmed.slice(1);
+  if (!layout) return formula;
+
+  const current = layout.find((sheet) => row <= sheet.offset + sheet.rows)!;
+  return formula.replace(
+    workbookFormulaToken,
+    (token, prefix: string, name: string | undefined, start?: string, end?: string) => {
+      if (!start) {
+        if (token.length > 1 && (token.startsWith('"') || token.startsWith("#"))) return token;
+        throw new Error("Use a cell address or a range of cell addresses.");
+      }
+      const sheet = name ? layout.find((sheet) => sheet.name === name.toUpperCase()) : current;
+      if (!sheet) throw new Error("Use the name of a sheet in this workbook.");
+      const first = referenceInWorkbook(start, sheet);
+      return end ? `${prefix}${first}:${referenceInWorkbook(end, sheet)}` : `${prefix}${first}`;
+    },
+  );
+}
+
 /**
  * Validate entire spreadsheet data for security.
  *
@@ -178,19 +250,23 @@ export function sanitizeFormula(formula: string): SanitizationResult {
  * @param data - The spreadsheet data to validate
  * @returns Validation result
  */
-export function validateSpreadsheetData(data: SpreadsheetData): SanitizationResult {
+function validateCells(
+  data: SpreadsheetData,
+  layout: PositionedSheet[] | null | undefined,
+): SanitizationResult {
+  if (layout === null) return { isValid: false, error: "Check the workbook sheet definitions." };
   for (let row = 0; row < data.length; row++) {
     for (let col = 0; col < data[row].length; col++) {
       const cell = data[row][col];
       if (!cell) continue;
 
-      // Check cell value (formulas start with '=')
       if (typeof cell.value === "string") {
-        const sanitized = sanitizeFormula(cell.value);
-        if (!sanitized.isValid) {
+        try {
+          prepareFormula(cell.value, row + 1, layout);
+        } catch (error) {
           return {
             isValid: false,
-            error: `Cell at row ${row + 1}, col ${col + 1}: ${sanitized.error}`,
+            error: `Cell at row ${row + 1}, col ${col + 1}: ${(error as Error).message}`,
           };
         }
       }
@@ -198,6 +274,13 @@ export function validateSpreadsheetData(data: SpreadsheetData): SanitizationResu
   }
 
   return { isValid: true };
+}
+
+export function validateSpreadsheetData(
+  data: SpreadsheetData,
+  sheets?: WorkbookSheet[],
+): SanitizationResult {
+  return validateCells(data, positionSheets(data, sheets));
 }
 
 /**
@@ -274,58 +357,204 @@ export function normalizeValue(value: string | number): string {
   return value.toString().toLowerCase().trim();
 }
 
-/** Evaluate cell references without importing the browser spreadsheet component. */
-function evaluateSheet(data: SpreadsheetData): SpreadsheetData {
-  const values = new Map<string, string | number>();
+type CourseParser = FormulaParser & {
+  functions: Record<string, (...args: unknown[]) => unknown>;
+  retrieveRef: (argument: unknown) => unknown;
+};
+
+const aggregateHelpers = (
+  FormulaParser as typeof FormulaParser & {
+    FormulaHelpers: {
+      flattenParams: (
+        args: unknown[],
+        valueType: null,
+        allowUnion: boolean,
+        check: (value: unknown) => void,
+      ) => void;
+    };
+  }
+).FormulaHelpers;
+
+function preserveAggregateErrors(parser: CourseParser) {
+  for (const name of ["SUM", "AVERAGE"]) {
+    const calculate = parser.functions[name];
+    parser.functions[name] = (...args) => {
+      aggregateHelpers.flattenParams(args, null, true, (value) => {
+        if (value instanceof Error) throw value;
+      });
+      return calculate(...args);
+    };
+  }
+}
+
+function keepIndexInRange(parser: CourseParser) {
+  const index = parser.functions.INDEX;
+  parser.functions.INDEX = (context, range, row, col, area) => {
+    // The installed INDEX checks the upper bound only.
+    for (const argument of [row, col, area]) {
+      if (argument == null) continue;
+      const value = parser.retrieveRef(argument);
+      const scalar = Array.isArray(value) ? value[0]?.[0] : value;
+      if (
+        (typeof scalar === "number" || typeof scalar === "string") &&
+        Math.trunc(Number(scalar)) < 0
+      ) {
+        throw FormulaParser.FormulaError.REF;
+      }
+    }
+    return index(context, range, row, col, area);
+  };
+}
+
+function createSheetReader(
+  data: SpreadsheetData,
+  layout?: PositionedSheet[],
+  inputs?: ReadonlyMap<string, number>,
+) {
+  const values = new Map<string, string | number | Error>();
   const visiting = new Set<string>();
-  const columns = Math.max(0, ...data.map((row) => row.length));
-  const read = (row: number, col: number): string | number => {
+  const parsers: FormulaParser[] = [];
+  let depth = 0;
+  const columns = data.reduce((max, row) => Math.max(max, row.length), 0);
+  const read = (row: number, col: number): string | number | Error => {
     const key = `${row}:${col}`;
+    const input = inputs?.get(key);
+    if (input !== undefined) return input;
     if (values.has(key)) return values.get(key)!;
     if (visiting.has(key)) throw new Error("circular_reference");
     const raw = data[row - 1]?.[col - 1]?.value ?? "";
     if (typeof raw !== "string" || !raw.trim().startsWith("=")) {
       return raw !== "" && Number.isFinite(Number(raw)) ? Number(raw) : raw;
     }
+    const formula = prepareFormula(raw, row, layout)!;
     visiting.add(key);
+    const slot = depth++;
     try {
-      // Each parser owns its parse state. Dependencies can contain other formulas.
-      const parser = new FormulaParser({
-        functions: COURSE_FORMULA_FUNCTIONS,
-        onCell: (ref) => {
-          if (ref.sheet) throw new Error("external_sheet_reference");
-          return read(ref.row, ref.col);
-        },
-        onRange: (ref) => {
-          if (ref.sheet) throw new Error("external_sheet_reference");
-          const result: unknown[][] = [];
-          for (let r = ref.from.row; r <= Math.min(ref.to.row, data.length); r++) {
-            const cells: unknown[] = [];
-            for (let c = ref.from.col; c <= Math.min(ref.to.col, columns); c++)
-              cells.push(read(r, c));
-            result.push(cells);
-          }
-          return result;
-        },
-      });
-      const output = parser.parse(raw.trim().slice(1), { row, col });
-      const value = typeof output === "number" || typeof output === "string" ? output : "#VALUE!";
+      // A parser owns mutable parse state. Dependencies use the next slot.
+      if (!parsers[slot]) {
+        const parser = new FormulaParser({
+          functions: COURSE_FORMULA_FUNCTIONS,
+          onCell: (ref) => {
+            if (ref.sheet) throw new Error("external_sheet_reference");
+            return read(ref.row, ref.col);
+          },
+          onRange: (ref) => {
+            if (ref.sheet) throw new Error("external_sheet_reference");
+            if (layout) {
+              const first = Math.min(ref.from.row, ref.to.row);
+              const last = Math.max(ref.from.row, ref.to.row);
+              if (
+                !layout.some((sheet) => first > sheet.offset && last <= sheet.offset + sheet.rows)
+              ) {
+                throw FormulaParser.FormulaError.REF;
+              }
+            }
+            const result: unknown[][] = [];
+            for (let r = ref.from.row; r <= Math.min(ref.to.row, data.length); r++) {
+              const cells: unknown[] = [];
+              for (let c = ref.from.col; c <= Math.min(ref.to.col, columns); c++)
+                cells.push(read(r, c));
+              result.push(cells);
+            }
+            return result;
+          },
+        });
+        const courseParser = parser as CourseParser;
+        if (layout) keepIndexInRange(courseParser);
+        preserveAggregateErrors(courseParser);
+        parsers[slot] = parser;
+      }
+      const output = parsers[slot].parse(formula, { row, col });
+      const value =
+        typeof output === "number" || typeof output === "string" || output instanceof Error
+          ? output
+          : FormulaParser.FormulaError.VALUE;
       values.set(key, value);
       return value;
     } finally {
+      depth--;
       visiting.delete(key);
     }
   };
+  return read;
+}
+
+function evaluateCells(
+  data: SpreadsheetData,
+  layout: PositionedSheet[] | null | undefined,
+): SpreadsheetData {
+  const read = layout === null ? undefined : createSheetReader(data, layout);
   return data.map((row, r) =>
     row.map((cell, c) => {
       if (!cell) return cell;
+      if (!read) {
+        return typeof cell.value === "string" && cell.value.trimStart().startsWith("=")
+          ? { ...cell, value: "#VALUE!" }
+          : cell;
+      }
       try {
-        return { ...cell, value: read(r + 1, c + 1) };
+        const value = read(r + 1, c + 1);
+        return { ...cell, value: value instanceof Error ? value.name : value };
       } catch {
         return { ...cell, value: "#VALUE!" };
       }
     }),
   );
+}
+
+/** Calculate cell values and keep the original workbook intact. */
+export function evaluateSheet(data: SpreadsheetData, sheets?: WorkbookSheet[]): SpreadsheetData {
+  return evaluateCells(data, positionSheets(data, sheets));
+}
+
+function matchesExpectedValue(actual: string | number, expected: string | number): boolean {
+  const normalized = normalizeValue(actual);
+  if (typeof expected === "string") return normalized === normalizeValue(expected);
+  return (
+    normalized !== "" &&
+    Number.isFinite(Number(normalized)) &&
+    Math.abs(Number(normalized) - expected) <= 0.000001
+  );
+}
+
+function passesInputChecks(
+  data: SpreadsheetData,
+  target: TargetCell,
+  readers: Map<string, ReturnType<typeof createSheetReader>>,
+  layout?: PositionedSheet[],
+): boolean {
+  if (!target.inputChecks?.length) return true;
+  try {
+    const targetPosition = a1ToCoordinates(target.cell);
+    return target.inputChecks.every(({ inputs, expectedValue }) => {
+      const overrides = new Map<string, number>();
+      for (const [cell, value] of Object.entries(inputs)) {
+        const { row, col } = a1ToCoordinates(cell);
+        if (
+          !Number.isFinite(value) ||
+          col >= (data[row]?.length ?? 0) ||
+          (row === targetPosition.row && col === targetPosition.col)
+        ) {
+          return false;
+        }
+        overrides.set(`${row + 1}:${col + 1}`, value);
+      }
+      if (!overrides.size) return false;
+
+      const key = JSON.stringify(
+        [...overrides].sort(([left], [right]) => left.localeCompare(right)),
+      );
+      let read = readers.get(key);
+      if (!read) {
+        read = createSheetReader(data, layout, overrides);
+        readers.set(key, read);
+      }
+      const value = read(targetPosition.row + 1, targetPosition.col + 1);
+      return !(value instanceof Error) && matchesExpectedValue(value, expectedValue);
+    });
+  } catch {
+    return false;
+  }
 }
 
 /**
@@ -341,37 +570,66 @@ function evaluateSheet(data: SpreadsheetData): SpreadsheetData {
 export function validateSubmission(
   data: SpreadsheetData,
   targetCells: TargetCell[],
+  sheets?: WorkbookSheet[],
 ): ValidationResult {
   const feedback: CellFeedback[] = [];
-  const sanitized = validateSpreadsheetData(data);
-  const evaluated = sanitized.isValid ? evaluateSheet(data) : [];
+  const layout = positionSheets(data, sheets);
+  const sanitized = validateCells(data, layout);
+  const evaluated = sanitized.isValid ? evaluateCells(data, layout) : [];
+  const readers = new Map<string, ReturnType<typeof createSheetReader>>();
 
   for (const target of targetCells) {
     const rawValue = getCellValue(data, target.cell);
     const actualValue = getCellValue(evaluated, target.cell);
-    const normalizedActual = normalizeValue(actualValue);
-    const normalizedExpected = normalizeValue(target.expectedValue);
-
-    const formulaRequired = target.expectedFormula !== undefined;
     const hasFormula = typeof rawValue === "string" && rawValue.trim().startsWith("=");
-    const isCorrect =
-      sanitized.isValid &&
-      (!formulaRequired || hasFormula) &&
-      (typeof target.expectedValue === "number"
-        ? normalizedActual !== "" &&
-          Number.isFinite(Number(normalizedActual)) &&
-          Math.abs(Number(normalizedActual) - target.expectedValue) <= 0.000001
-        : normalizedActual === normalizedExpected);
+    const valueMatches =
+      sanitized.isValid && matchesExpectedValue(actualValue, target.expectedValue);
+    let message: string | undefined;
+    if (!valueMatches) {
+      message = `Expected "${target.expectedValue}", got "${actualValue}"`;
+    } else if (
+      target.inputChecks?.length &&
+      (!hasFormula || !passesInputChecks(data, target, readers, layout ?? undefined))
+    ) {
+      message = "Check the formula links to its input cells.";
+    } else if (target.expectedFormula !== undefined && !hasFormula) {
+      message = `Expected "${target.expectedValue}", got "${actualValue}"`;
+    }
 
     feedback.push({
       cell: target.cell,
-      isCorrect,
-      message: isCorrect ? undefined : `Expected "${target.expectedValue}", got "${actualValue}"`,
+      isCorrect: message === undefined,
+      message,
       expectedValue: target.expectedValue,
       actualValue,
     });
   }
 
+  // Keep the student's values and flags. Isolate formula evidence from a wrong account code.
+  const wrongEntries = feedback.filter(
+    (item) => !item.isCorrect && typeof item.expectedValue === "string",
+  );
+  if (sanitized.isValid && wrongEntries.length) {
+    const corrected = structuredClone(data);
+    for (const entry of wrongEntries) {
+      const { row, col } = a1ToCoordinates(entry.cell);
+      const cell = corrected[row]?.[col];
+      if (cell && !cell.readOnly) cell.value = entry.expectedValue!;
+    }
+    const results = evaluateCells(corrected, layout);
+    readers.clear();
+    for (const [i, target] of targetCells.entries()) {
+      if (feedback[i].isCorrect || !target.inputChecks?.length) continue;
+      if (
+        String(getCellValue(data, target.cell)).trim().startsWith("=") &&
+        matchesExpectedValue(getCellValue(results, target.cell), target.expectedValue) &&
+        passesInputChecks(corrected, target, readers, layout ?? undefined)
+      ) {
+        feedback[i].message =
+          "The formula passes with corrected entries. Review the account codes separately.";
+      }
+    }
+  }
   const correctCells = feedback.filter((fb) => fb.isCorrect).length;
 
   return {

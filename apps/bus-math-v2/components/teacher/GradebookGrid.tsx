@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { ArrowUpDown, ArrowUp, ArrowDown } from "lucide-react";
 // ArrowUp/ArrowDown used inline in column header button; ArrowUpDown used as default icon
 import {
@@ -9,6 +10,7 @@ import {
   cellColorLabel,
   sortRowsByName,
   applyStudentRowUpdate,
+  type GradebookCell,
   type GradebookLesson,
   type GradebookRow,
 } from "@/lib/teacher/gradebook";
@@ -55,6 +57,49 @@ function EmptyState({ message }: { message: string }) {
 // GradebookGrid
 // ---------------------------------------------------------------------------
 
+function AssessmentBadges({ cell }: { cell?: GradebookCell }) {
+  const { assessment, assessments, independentPractice } = cell ?? {};
+  return (
+    <div className="flex flex-wrap justify-center gap-1 text-xs">
+      {independentPractice?.completed && (
+        <span
+          className="rounded-full bg-secondary px-1.5 py-0.5"
+          title="Independent practice completed"
+        >
+          IP
+        </span>
+      )}
+      {assessments?.map((item) => {
+        const score =
+          item.status === "graded" && item.score != null && item.maxScore != null
+            ? `${item.score}/${item.maxScore}`
+            : {
+                submitted: item.isWorkbook ? "Pending teacher review" : "Submitted",
+                draft: "Draft",
+                returned: "Returned",
+                graded: "Graded",
+              }[item.status];
+        return (
+          <span
+            key={item.activityId}
+            className="rounded-md bg-background px-1.5 py-0.5 font-medium text-foreground"
+          >
+            {item.title} · {score}
+          </span>
+        );
+      })}
+      {!assessments?.length && assessment?.completed && (
+        <span
+          className="rounded-md bg-background px-1.5 py-0.5 font-medium text-foreground"
+          title="Assessment completed"
+        >
+          A: {assessment.score ?? "—"}/{assessment.maxScore ?? "—"}
+        </span>
+      )}
+    </div>
+  );
+}
+
 type SortDirection = "asc" | "desc";
 
 /**
@@ -64,7 +109,12 @@ type SortDirection = "asc" | "desc";
  * @returns A sortable table with lesson cells and a submission detail modal.
  */
 export function GradebookGrid({ rows, lessons, unitNumber }: GradebookGridProps) {
-  const [managedRows, setManagedRows] = useState(rows);
+  const router = useRouter();
+  const [studentUpdates, setStudentUpdates] = useState<StudentAccountUpdate[]>([]);
+  const managedRows = studentUpdates.reduce(
+    (current, update) => applyStudentRowUpdate(current, update),
+    rows,
+  );
   const [sortDir, setSortDir] = useState<SortDirection>("asc");
   const [selectedCell, setSelectedCell] = useState<SelectedCell | null>(null);
 
@@ -74,7 +124,10 @@ export function GradebookGrid({ rows, lessons, unitNumber }: GradebookGridProps)
    * @param update - The student account update to apply.
    */
   function handleStudentUpdated(update: StudentAccountUpdate) {
-    setManagedRows((current) => applyStudentRowUpdate(current, update));
+    setStudentUpdates((current) => [
+      ...current.filter((item) => item.studentId !== update.studentId),
+      update,
+    ]);
   }
 
   if (managedRows.length === 0) {
@@ -194,8 +247,7 @@ export function GradebookGrid({ rows, lessons, unitNumber }: GradebookGridProps)
                     const cell = cellByLessonId.get(lesson.lessonId);
                     const color = cell?.color ?? "gray";
                     const mastery = cell?.masteryLevel ?? null;
-                    const independentPractice = cell?.independentPractice;
-                    const { assessment } = cell || {};
+
                     const colorLabel = cellColorLabel(color);
 
                     return (
@@ -223,26 +275,7 @@ export function GradebookGrid({ rows, lessons, unitNumber }: GradebookGridProps)
                             <span className="text-sm font-semibold">
                               {mastery !== null ? `${mastery}%` : "—"}
                             </span>
-                            {(independentPractice?.completed || assessment?.completed) && (
-                              <div className="flex gap-1 text-xs">
-                                {independentPractice?.completed && (
-                                  <span
-                                    className="px-1.5 py-0.5 rounded-full bg-blue-500 text-white font-medium"
-                                    title="Independent practice completed"
-                                  >
-                                    IP
-                                  </span>
-                                )}
-                                {assessment?.completed && (
-                                  <span
-                                    className="px-1.5 py-0.5 rounded-full bg-purple-500 text-white font-medium"
-                                    title="Assessment completed"
-                                  >
-                                    A: {assessment.score ?? "—"}/{assessment.maxScore ?? "—"}
-                                  </span>
-                                )}
-                              </div>
-                            )}
+                            <AssessmentBadges cell={cell} />
                           </div>
                         </button>
                       </td>
@@ -255,8 +288,7 @@ export function GradebookGrid({ rows, lessons, unitNumber }: GradebookGridProps)
                       const cell = cellByLessonId.get(unitTestLesson.lessonId);
                       const color = cell?.color ?? "gray";
                       const mastery = cell?.masteryLevel ?? null;
-                      const independentPractice = cell?.independentPractice;
-                      const { assessment } = cell || {};
+
                       const colorLabel = cellColorLabel(color);
 
                       return (
@@ -284,26 +316,7 @@ export function GradebookGrid({ rows, lessons, unitNumber }: GradebookGridProps)
                               <span className="text-sm font-semibold">
                                 {mastery !== null ? `${mastery}%` : "—"}
                               </span>
-                              {(independentPractice?.completed || assessment?.completed) && (
-                                <div className="flex gap-1 text-xs">
-                                  {independentPractice?.completed && (
-                                    <span
-                                      className="px-1.5 py-0.5 rounded-full bg-blue-500 text-white font-medium"
-                                      title="Independent practice completed"
-                                    >
-                                      IP
-                                    </span>
-                                  )}
-                                  {assessment?.completed && (
-                                    <span
-                                      className="px-1.5 py-0.5 rounded-full bg-purple-500 text-white font-medium"
-                                      title="Assessment completed"
-                                    >
-                                      A: {assessment.score ?? "—"}/{assessment.maxScore ?? "—"}
-                                    </span>
-                                  )}
-                                </div>
-                              )}
+                              <AssessmentBadges cell={cell} />
                             </div>
                           </button>
                         </td>
@@ -317,7 +330,12 @@ export function GradebookGrid({ rows, lessons, unitNumber }: GradebookGridProps)
       </div>
 
       {selectedCell && (
-        <SubmissionDetailModal selected={selectedCell} onClose={() => setSelectedCell(null)} />
+        <SubmissionDetailModal
+          key={`${selectedCell.studentId}-${selectedCell.lessonId}`}
+          selected={selectedCell}
+          onClose={() => setSelectedCell(null)}
+          onGradeSaved={() => router.refresh()}
+        />
       )}
     </>
   );

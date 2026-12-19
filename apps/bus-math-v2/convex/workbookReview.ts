@@ -1,0 +1,94 @@
+import type { Doc, Id } from "./_generated/dataModel";
+import type { QueryCtx } from "./_generated/server";
+
+type Workbook = NonNullable<Doc<"spreadsheet_submission_attempts">["workbook"]>;
+
+async function* eligibleEnrollments(ctx: QueryCtx, studentId: Id<"profiles">) {
+  const student = await ctx.db.get(studentId);
+  if (student?.role !== "student") return;
+  const enrollments = ctx.db
+    .query("class_enrollments")
+    .withIndex("by_student", (q) => q.eq("studentId", studentId));
+  for await (const enrollment of enrollments) {
+    if (enrollment.status !== "active") continue;
+    const course = await ctx.db.get(enrollment.classId);
+    if (!course || course.archived) continue;
+    const teacher = await ctx.db.get(course.teacherId);
+    if (teacher?.role === "teacher" && teacher.organizationId === student.organizationId)
+      yield { teacherId: teacher._id, start: enrollment.enrolledAt };
+  }
+}
+
+export async function hasWorkbookTeacher(ctx: QueryCtx, studentId: Id<"profiles">, now: number) {
+  for await (const enrollment of eligibleEnrollments(ctx, studentId))
+    if (enrollment.start <= now) return true;
+  return false;
+}
+
+export async function workbookEnrollmentStart(
+  ctx: QueryCtx,
+  teacherId: Id<"profiles">,
+  studentId: Id<"profiles">,
+) {
+  let start: number | null = null;
+  for await (const enrollment of eligibleEnrollments(ctx, studentId))
+    if (enrollment.teacherId === teacherId)
+      start = Math.min(start ?? enrollment.start, enrollment.start);
+  return start;
+}
+
+export async function canReviewWorkbook(
+  ctx: QueryCtx,
+  teacherId: Id<"profiles">,
+  studentId: Id<"profiles">,
+  submittedAt: number,
+) {
+  const start = await workbookEnrollmentStart(ctx, teacherId, studentId);
+  return start !== null && submittedAt >= start;
+}
+
+export function workbookSummary(workbook: Workbook, score?: number) {
+  const maxScore = workbook.rubric.reduce((sum, rule) => sum + rule.points, 0);
+  return workbook.decision && score !== undefined
+    ? { status: "final" as const, decision: workbook.decision, score, maxScore }
+    : { status: "pending" as const, maxScore };
+}
+
+export function teacherWorkbookReview(workbook: Workbook, score?: number) {
+  const { rubric, criteria } = workbook;
+  return {
+    ...workbookSummary(workbook, score),
+    rubric,
+    sheets: workbook.sheets,
+    preliminary: criteria && {
+      criteria,
+      score: criteria.reduce((sum, item) => sum + item.points, 0),
+    },
+  };
+}
+
+type WorkbookData = Doc<"spreadsheet_submission_attempts">["spreadsheetData"];
+
+/** Preserve assigned values and presentation when a student saves or submits a workbook. */
+export function applyWorkbookStarter(
+  data: WorkbookData,
+  starter: WorkbookData | undefined,
+): WorkbookData | null {
+  if (
+    !starter ||
+    starter.length !== data.length ||
+    starter.some(
+      (row, r) =>
+        row.length !== data[r].length ||
+        row.some((cell, c) => cell.readOnly && data[r][c].value !== cell.value),
+    )
+  )
+    return null;
+  return starter.map((row, r) =>
+    row.map((cell, c) => ({
+      value: data[r][c].value,
+      ...(cell.readOnly ? { readOnly: true } : {}),
+      ...(cell.className ? { className: cell.className } : {}),
+    })),
+  );
+}

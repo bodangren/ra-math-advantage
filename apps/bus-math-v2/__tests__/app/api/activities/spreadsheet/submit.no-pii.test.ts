@@ -23,6 +23,7 @@ vi.mock("@/lib/convex/server", () => ({
       getProfileByUserId: "internal.activities.getProfileByUserId",
       getActivityForValidation: "internal.activities.getActivityForValidation",
       submitSpreadsheet: "internal.activities.submitSpreadsheet",
+      saveWorkbookProposal: "internal.activities.saveWorkbookProposal",
       updateAttemptWithAiFeedback: "internal.activities.updateAttemptWithAiFeedback",
     },
   },
@@ -138,5 +139,146 @@ describe("POST submit no-PII", () => {
     for (const value of NO_PII_VALUES) {
       expect(sent).not.toContain(value);
     }
+  });
+});
+
+describe("reviewed workbook", () => {
+  const rubric = [
+    { id: "cost", description: "Use the assigned inputs.", cells: ["B1"], points: 5 },
+  ];
+  const spreadsheetData = [[{ value: 4, className: "bad" }, { value: "=A1+1" }]];
+  const targetCells = [
+    {
+      cell: "B1",
+      expectedValue: 5,
+      expectedFormula: "=A1+1",
+      inputChecks: [{ inputs: { A1: 5 }, expectedValue: 6 }],
+    },
+  ];
+  const review = { status: "pending", maxScore: 5 };
+  const result = { attemptId: "attempt", attemptNumber: 1, review };
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mockRequireActiveStudentRequestClaims.mockResolvedValue({ sub: "student", role: "student" });
+    mockFetchInternalQuery.mockResolvedValue({
+      componentKey: "spreadsheet-evaluator",
+      props: {
+        templateId: "template",
+        instructions: "Use prices",
+        teacherReview: true,
+        rubric,
+        targetCells,
+        initialData: [[{ value: 4, readOnly: true }, { value: "" }]],
+      },
+    });
+    mockFetchInternalMutation.mockResolvedValue(result);
+    mockValidateSpreadsheetData.mockReturnValue({ isValid: true });
+    mockValidateSubmission.mockReturnValue({
+      isComplete: true,
+      feedback: [{ cell: "B1", expectedValue: 5, actualValue: 5, isCorrect: true }],
+      totalCells: 1,
+      correctCells: 1,
+    });
+    mockResolveStructuredProviderFromEnv.mockReturnValue(mockStructuredProvider);
+    mockStructuredProvider.mockRejectedValue(new Error("offline"));
+  });
+  it("saves before provider failure, omits private checks, and skips generation on retry", async () => {
+    const send = () =>
+      POST(buildPostRequest({ attemptNumber: 0, spreadsheetData }), {
+        params: Promise.resolve({ activityId: "a" }),
+      });
+    const response = await send();
+    expect(await response.json()).toEqual({ success: true, isComplete: false, ...result });
+    expect(mockValidateSubmission).toHaveBeenCalledWith(
+      [[{ value: 4, readOnly: true }, { value: "=A1+1" }]],
+      targetCells,
+    );
+    expect(mockFetchInternalMutation).toHaveBeenCalledTimes(1);
+    expect(mockFetchInternalMutation.mock.invocationCallOrder[0]).toBeLessThan(
+      mockStructuredProvider.mock.invocationCallOrder[0],
+    );
+    mockFetchInternalMutation.mockResolvedValue({ ...result, replayed: true });
+    expect(await (await send()).json()).toEqual({ success: true, isComplete: false, ...result });
+    expect(mockStructuredProvider).toHaveBeenCalledTimes(1);
+  });
+  it("rejects changes to assigned balances", async () => {
+    const response = await POST(
+      buildPostRequest({ attemptNumber: 0, spreadsheetData: [[{ value: 5 }, { value: "=A1" }]] }),
+      { params: Promise.resolve({ activityId: "a" }) },
+    );
+    expect(response.status).toBe(400);
+    expect(mockFetchInternalMutation).not.toHaveBeenCalled();
+  });
+
+  it("stores the validated proposal on the exact saved attempt", async () => {
+    const criteria = [
+      {
+        id: "cost",
+        points: 5,
+        explanation: "The formula links to the assigned input.",
+        cells: ["B1"],
+        missingEvidence: false,
+      },
+    ];
+    mockStructuredProvider.mockResolvedValue({ ok: true, data: { criteria }, raw: "private" });
+    const response = await POST(buildPostRequest({ attemptNumber: 0, spreadsheetData }), {
+      params: Promise.resolve({ activityId: "a" }),
+    });
+    expect(await response.json()).toEqual({ success: true, isComplete: false, ...result });
+    expect(mockFetchInternalMutation).toHaveBeenLastCalledWith(
+      "internal.activities.saveWorkbookProposal",
+      { attemptId: "attempt", criteria },
+    );
+  });
+
+  it("uses the assigned sheet ranges for sanitization and calculation", async () => {
+    const sheets = [
+      { name: "Prices", rows: 1 },
+      { name: "Totals", rows: 1 },
+    ];
+    const initialData = [[{ value: 4, readOnly: true }], [{ value: "" }]];
+    const linkedData = [[{ value: 4, readOnly: true }], [{ value: "=Prices!A1+1" }]];
+    const linkedTargets = [{ cell: "A2", expectedValue: 5 }];
+    mockFetchInternalQuery.mockResolvedValueOnce({
+      componentKey: "spreadsheet-evaluator",
+      props: {
+        templateId: "links",
+        instructions: "Link the price.",
+        teacherReview: true,
+        rubric: [{ ...rubric[0], cells: ["A2"] }],
+        sheets,
+        initialData,
+        targetCells: linkedTargets,
+      },
+    });
+    const response = await POST(
+      buildPostRequest({
+        attemptNumber: 0,
+        spreadsheetData: linkedData,
+        sheets: [{ name: "Spoof", rows: 2 }],
+      }),
+      { params: Promise.resolve({ activityId: "a" }) },
+    );
+    expect(response.status).toBe(200);
+    expect(mockValidateSpreadsheetData).toHaveBeenCalledWith(initialData, sheets);
+    expect(mockValidateSpreadsheetData).toHaveBeenCalledWith(linkedData, sheets);
+    expect(mockValidateSubmission).toHaveBeenCalledWith(linkedData, linkedTargets, sheets);
+  });
+
+  it("requires a current attempt number and returns 409 on a stale submission", async () => {
+    const send = (attemptNumber?: number) =>
+      POST(buildPostRequest({ spreadsheetData, attemptNumber }), {
+        params: Promise.resolve({ activityId: "a" }),
+      });
+    expect((await send()).status).toBe(400);
+    expect((await send(-1)).status).toBe(400);
+    expect(mockFetchInternalMutation).not.toHaveBeenCalled();
+    mockFetchInternalMutation.mockRejectedValueOnce(new Error("stale_attempt"));
+    expect((await send(0)).status).toBe(409);
+    expect(mockFetchInternalMutation).toHaveBeenCalledWith(
+      "internal.activities.submitSpreadsheet",
+      expect.objectContaining({ attemptNumber: 0 }),
+    );
+    expect(mockStructuredProvider).not.toHaveBeenCalled();
   });
 });

@@ -80,6 +80,37 @@ describe("GET /api/activities/[activityId]", () => {
     expect(response.status).toBe(401);
   });
 
+  it("keeps workbook starter cells and hides private grading scenarios", async () => {
+    const target = {
+      cell: "C1",
+      expectedValue: 12,
+      expectedFormula: "=A1*B1",
+      inputChecks: [{ inputs: { A1: 5 }, expectedValue: 15 }],
+    };
+    mockFetchInternalQuery
+      .mockReset()
+      .mockResolvedValueOnce({ role: "student" })
+      .mockResolvedValueOnce({
+        ...fullActivity,
+        componentKey: "spreadsheet-evaluator",
+        props: {
+          initialData: [[{ value: 4 }]],
+          teacherReview: true,
+          targetCells: [target],
+          rubric: [{ description: "Private marking notes" }],
+        },
+      });
+    const result = await GET(
+      buildRequest("http://localhost/api/activities/id"),
+      buildContext("id"),
+    );
+    expect((await result.json()).props).toEqual({
+      initialData: [[{ value: 4 }]],
+      teacherReview: true,
+      targetCells: [{ cell: "C1" }],
+    });
+  });
+
   it("redacts answer keys and grading internals for students", async () => {
     const response = await GET(
       buildRequest("http://localhost/api/activities/7a0bfc56-4b5a-4c41-a90e-0e5cc2e7319b"),

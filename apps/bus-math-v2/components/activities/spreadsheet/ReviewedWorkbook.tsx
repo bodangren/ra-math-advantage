@@ -1,0 +1,297 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { validateSpreadsheetData } from "@/lib/activities/spreadsheet-validation";
+import type { SpreadsheetEvaluatorActivity } from "./SpreadsheetEvaluator";
+import type { SpreadsheetData } from "./SpreadsheetHelpers";
+import { WorkbookGrid } from "./WorkbookGrid";
+
+type Review = { status: "pending" | "final"; score?: number; maxScore: number };
+type HistoryEntry = { attemptNumber: number; spreadsheetData: SpreadsheetData; review: Review };
+type Props = { activity: SpreadsheetEvaluatorActivity; onComplete?: () => void | Promise<void> };
+
+export function ReviewedWorkbook({ activity, onComplete }: Props) {
+  const { instructions, initialData, sheets } = activity.props;
+  const base = "/api/activities/spreadsheet/" + encodeURIComponent(activity.id);
+  const [data, setData] = useState<SpreadsheetData>();
+  const [scenario, setScenario] = useState<SpreadsheetData>();
+  const [attempt, setAttempt] = useState(0);
+  const [limit, setLimit] = useState(3);
+  const [history, setHistory] = useState<HistoryEntry[]>([]);
+  const [view, setView] = useState("");
+  const previous = history.find((item) => String(item.attemptNumber) === view);
+  const [review, setReview] = useState<Review>();
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+  const [reload, setReload] = useState(0);
+  const key = useRef<string | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const revision = useRef(0);
+  const dirty = useRef<SpreadsheetData | null>(null);
+  const saving = useRef(Promise.resolve());
+
+  useEffect(() => {
+    let live = true;
+    async function load() {
+      try {
+        const result = await fetch(base + "/submit", { cache: "no-store" });
+        if (!result.ok && result.status !== 404) throw new Error();
+        const saved = result.ok ? await result.json() : {};
+        if (!live) return;
+        revision.current = saved.draftRevision ?? 0;
+        setData(saved.draftData ?? saved.spreadsheetData ?? initialData);
+        setHistory(saved.attemptHistory ?? []);
+        setAttempt(saved.attempts ?? 0);
+        setLimit(saved.maxAttempts ?? 3);
+        setReview(saved.draftData ? undefined : saved.review);
+        setMessage(saved.draftData ? "Draft restored" : "");
+        setError("");
+      } catch {
+        if (live) setError("Could not load your workbook. Try again.");
+      }
+    }
+    void load();
+    return () => {
+      live = false;
+    };
+  }, [base, initialData, reload]);
+
+  function save() {
+    clearTimeout(timer.current);
+    const draftData = dirty.current;
+    const draftRevision = revision.current;
+    if (!draftData) return;
+    setMessage("Saving draft…");
+    saving.current = saving.current.then(async () => {
+      if (draftData !== dirty.current) return;
+      try {
+        const result = await fetch(base + "/draft", {
+          method: "POST",
+          keepalive: true,
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ draftData, draftRevision, attemptNumber: attempt }),
+        });
+        if (!result.ok) throw new Error();
+        if (draftData === dirty.current) {
+          dirty.current = null;
+          setMessage("Draft saved");
+          setError("");
+        }
+      } catch {
+        if (draftData === dirty.current) {
+          setMessage("");
+          setError("Could not save the draft. Keep this page open and try again.");
+        }
+      }
+    });
+  }
+  // Send the last edit when the student navigates away before the delay ends.
+  useEffect(() => {
+    function flush() {
+      clearTimeout(timer.current);
+      if (!dirty.current) return;
+      void fetch(base + "/draft", {
+        method: "POST",
+        keepalive: true,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          draftData: dirty.current,
+          draftRevision: revision.current,
+          attemptNumber: attempt,
+        }),
+      }).catch(() => {});
+    }
+    window.addEventListener("pagehide", flush);
+    return () => {
+      window.removeEventListener("pagehide", flush);
+      flush();
+    };
+  }, [base, attempt]);
+
+  function change(next: SpreadsheetData) {
+    key.current = null;
+    revision.current++;
+    dirty.current = next;
+    setData(next);
+    setError("");
+    setMessage("Unsaved changes");
+    clearTimeout(timer.current);
+    timer.current = setTimeout(save, 900);
+  }
+
+  async function submit() {
+    if (busy || !data) return;
+    if (
+      data.some((row) =>
+        row.some(
+          (cell) => cell?.className === "category" && !["A", "L", "E"].includes(String(cell.value)),
+        ),
+      )
+    ) {
+      setError("Choose a category for every highlighted account.");
+      return;
+    }
+    const check = validateSpreadsheetData(data, sheets);
+    if (!check.isValid) {
+      setError(check.error ?? "Check your formulas.");
+      return;
+    }
+    setBusy(true);
+    setError("");
+    clearTimeout(timer.current);
+    key.current ??= crypto.randomUUID();
+    try {
+      await saving.current;
+      const response = await fetch(base + "/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Idempotency-Key": key.current },
+        body: JSON.stringify({ spreadsheetData: data, attemptNumber: attempt }),
+      });
+      if (response.status === 422) {
+        const problem = await response.json();
+        setError(problem.error);
+        setBusy(false);
+        return;
+      }
+      if (response.status === 409) {
+        setError("Another tab submitted this workbook. Reload to check the latest attempt.");
+        setBusy(false);
+        return;
+      }
+      const result = await response.json();
+      if (!response.ok || !result.success || !result.review) throw new Error();
+      dirty.current = null;
+      key.current = null;
+      setMessage("");
+      setError("");
+      setHistory((items) => [
+        ...items,
+        { attemptNumber: result.attemptNumber, spreadsheetData: data, review: result.review },
+      ]);
+      setAttempt(result.attemptNumber);
+      setReview(result.review);
+    } catch {
+      setError("Could not confirm submission. Submit the same workbook again to retry.");
+      setBusy(false);
+      return;
+    }
+    setBusy(false);
+    try {
+      await onComplete?.();
+    } catch {
+      setError("Workbook submitted. Reload the lesson to update your progress.");
+    }
+  }
+
+  if (!data)
+    return error ? (
+      <div role="alert">
+        {error} <Button onClick={() => setReload((value) => value + 1)}>Retry</Button>
+      </div>
+    ) : (
+      <p role="status">Loading workbook…</p>
+    );
+  const visible = previous?.spreadsheetData ?? data;
+  const grade = previous?.review ?? review;
+  return (
+    <section className="space-y-3" aria-label={activity.displayName}>
+      <p className="text-sm leading-relaxed">{instructions}</p>
+      {history.length > 0 && (
+        <label className="flex flex-wrap items-center gap-2 text-sm">
+          Saved submissions
+          <select
+            className="rounded border bg-background p-1"
+            aria-label="Saved submissions"
+            disabled={busy || !!scenario}
+            value={view}
+            onChange={(e) => setView(e.target.value)}
+          >
+            <option value="">{review ? "Latest submission" : "Current draft"}</option>
+            {history.map((item) => (
+              <option key={item.attemptNumber} value={item.attemptNumber}>
+                Attempt {item.attemptNumber} ·{" "}
+                {item.review?.status === "final" ? "Graded" : "Pending"}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-sm text-muted-foreground">
+          {scenario
+            ? "Test values are temporary. Restore the workbook to resume your work."
+            : "Test a different value without changing your work."}
+        </p>
+        <Button
+          type="button"
+          variant="outline"
+          disabled={busy}
+          onClick={() =>
+            setScenario(
+              scenario
+                ? undefined
+                : visible.map((row) =>
+                    row.map(
+                      (cell) =>
+                        cell && {
+                          ...cell,
+                          readOnly: !(cell.readOnly && typeof cell.value === "number"),
+                        },
+                    ),
+                  ),
+            )
+          }
+        >
+          {scenario ? "Restore workbook" : "Test a change"}
+        </Button>
+      </div>
+      <WorkbookGrid
+        data={scenario ?? visible}
+        sheets={sheets}
+        onChange={scenario ? setScenario : change}
+        disabled={!scenario && (busy || !!review || !!previous)}
+      />
+      {error && (
+        <p role="alert" className="text-sm text-destructive">
+          {error}
+        </p>
+      )}
+      <div className="flex flex-wrap items-center gap-2">
+        <span role="status" className="mr-auto text-sm font-medium">
+          {grade
+            ? grade.status === "pending"
+              ? "Waiting for teacher review · Attempt " + (previous?.attemptNumber ?? attempt)
+              : "Teacher grade · " + grade.score + " / " + grade.maxScore
+            : message}
+        </span>
+        {!scenario &&
+          !previous &&
+          (review ? (
+            <>
+              {review.status === "pending" && (
+                <Button variant="outline" onClick={() => setReload((value) => value + 1)}>
+                  Check review
+                </Button>
+              )}
+              {attempt < limit && (
+                <Button variant="outline" onClick={() => setReview(undefined)}>
+                  Revise workbook
+                </Button>
+              )}
+            </>
+          ) : (
+            <>
+              <Button variant="outline" disabled={busy} onClick={save}>
+                Save draft
+              </Button>
+              <Button disabled={busy} onClick={submit}>
+                {busy ? "Submitting…" : "Submit for review"}
+              </Button>
+            </>
+          ))}
+      </div>
+    </section>
+  );
+}

@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { applyWorkbookStarter } from "@/convex/workbookReview";
+import { spreadsheetCellSchema } from "@/lib/schemas/spreadsheet-responses";
 import {
   requireActiveRequestSessionClaims,
   requireActiveStudentRequestClaims,
@@ -8,26 +10,18 @@ import { fetchInternalQuery, fetchInternalMutation, internal } from "@/lib/conve
 import {
   validateSpreadsheetData,
   validateSubmission,
-  type TargetCell,
 } from "@/lib/activities/spreadsheet-validation";
 import { buildSpreadsheetEvaluatorSubmission } from "@/lib/activities/spreadsheet-practice";
 import { generateAiFeedback } from "@/lib/ai/spreadsheet-feedback";
 
-const targetCellSchema = z.object({
-  cell: z.string().regex(/^[A-Z]+[0-9]+$/),
-  expectedValue: z.union([z.string(), z.number()]),
-  expectedFormula: z.string().optional(),
-});
+import { proposeWorkbookGrade } from "@/lib/ai/workbook-grade";
+import { spreadsheetActivityPropsSchemas } from "@/lib/schemas/activities-spreadsheet";
 
-const spreadsheetEvaluatorPropsSchema = z.object({
-  templateId: z.string(),
-  instructions: z.string(),
-  targetCells: z.array(targetCellSchema).min(1),
-  initialData: z.array(z.array(z.any())).optional(),
-});
+const spreadsheetEvaluatorPropsSchema = spreadsheetActivityPropsSchemas["spreadsheet-evaluator"];
 
 const requestSchema = z.object({
-  spreadsheetData: z.array(z.array(z.any())),
+  attemptNumber: z.number().int().nonnegative().optional(),
+  spreadsheetData: z.array(z.array(spreadsheetCellSchema.required({ value: true }))),
 });
 
 type RequestPayload = z.infer<typeof requestSchema>;
@@ -93,6 +87,7 @@ export async function GET(
     }
 
     const response = await fetchInternalQuery(internal.activities.getSpreadsheetResponse, {
+      requesterId: requesterId as never,
       studentId: targetStudentId as never,
       activityId: activityId as never,
     });
@@ -101,21 +96,17 @@ export async function GET(
       return NextResponse.json({ error: "Spreadsheet response not found" }, { status: 404 });
     }
 
-    const attempts =
-      (await fetchInternalQuery(internal.activities.getSpreadsheetAttempts, {
-        studentId: targetStudentId as never,
-        activityId: activityId as never,
-      })) || [];
-
     return NextResponse.json({
       readOnly: true,
       activityId,
       studentId: response.studentId,
       spreadsheetData: response.spreadsheetData,
       draftData: response.draftData,
+      draftRevision: response.draftRevision,
       isCompleted: response.isCompleted,
-      attempts: attempts.length,
-      attemptHistory: attempts,
+      attempts: response.attempts,
+      attemptHistory: response.attemptHistory,
+      review: response.review,
       maxAttempts: response.maxAttempts,
       lastValidationResult: response.lastValidationResult,
       submittedAt: response.submittedAt,
@@ -173,11 +164,6 @@ export async function POST(
       return NextResponse.json({ error: "Unable to parse request body" }, { status: 400 });
     }
 
-    const sanitizationResult = validateSpreadsheetData(payload.spreadsheetData);
-    if (!sanitizationResult.isValid) {
-      return NextResponse.json({ error: sanitizationResult.error }, { status: 400 });
-    }
-
     const activity = await fetchInternalQuery(internal.activities.getActivityForValidation, {
       activityId: activityId as never,
     });
@@ -204,10 +190,32 @@ export async function POST(
       );
     }
 
-    const validationResult = validateSubmission(
-      payload.spreadsheetData,
-      parsedEvaluatorProps.data.targetCells as TargetCell[],
-    );
+    const { teacherReview, rubric, initialData, sheets, targetCells } = parsedEvaluatorProps.data;
+    if (sheets && initialData && !validateSpreadsheetData(initialData, sheets).isValid) {
+      return NextResponse.json(
+        { error: "The assigned workbook contains an invalid formula." },
+        { status: 422 },
+      );
+    }
+    if (teacherReview) {
+      if (payload.attemptNumber === undefined)
+        return NextResponse.json({ error: "Include the current attempt number." }, { status: 400 });
+      const normalized = applyWorkbookStarter(payload.spreadsheetData, initialData);
+      if (!normalized)
+        return NextResponse.json(
+          { error: "Use the assigned workbook and locked values." },
+          { status: 400 },
+        );
+      payload.spreadsheetData = normalized;
+    }
+    const sanitizationResult = sheets
+      ? validateSpreadsheetData(payload.spreadsheetData, sheets)
+      : validateSpreadsheetData(payload.spreadsheetData);
+    if (!sanitizationResult.isValid)
+      return NextResponse.json({ error: sanitizationResult.error }, { status: 400 });
+    const validationResult = sheets
+      ? validateSubmission(payload.spreadsheetData, targetCells, sheets)
+      : validateSubmission(payload.spreadsheetData, targetCells);
 
     const idempotencyKey = request.headers.get("Idempotency-Key")?.trim();
     if (!idempotencyKey)
@@ -216,30 +224,62 @@ export async function POST(
       activityId,
       templateId: parsedEvaluatorProps.data.templateId,
       instructions: parsedEvaluatorProps.data.instructions,
-      targetCells: parsedEvaluatorProps.data.targetCells,
+      targetCells,
       spreadsheetData: payload.spreadsheetData,
       validationResult,
       mode: "assessment",
     });
-    const { attemptId, attemptNumber } = await fetchInternalMutation(
+    const { attemptId, attemptNumber, review, replayed } = await fetchInternalMutation(
       internal.activities.submitSpreadsheet,
       {
         userId: userId as never,
         activityId: activityId as never,
         spreadsheetData: payload.spreadsheetData,
-        isCompleted: validationResult.isComplete,
+        activityUpdatedAt: activity.updatedAt,
+        rubric: teacherReview ? rubric : undefined,
+        attemptNumber: teacherReview ? payload.attemptNumber : undefined,
+        isCompleted: !teacherReview && validationResult.isComplete,
         validationResult,
         idempotencyKey,
         submissionData: { ...submissionData, mode: "assessment" },
       },
     );
 
+    if (review) {
+      if (!replayed && rubric && initialData) {
+        try {
+          const criteria = await proposeWorkbookGrade({
+            instructions: parsedEvaluatorProps.data.instructions,
+            initialData,
+            rubric,
+            sheets,
+            spreadsheetData: payload.spreadsheetData,
+            validationResult,
+          });
+          if (criteria)
+            await fetchInternalMutation(internal.activities.saveWorkbookProposal, {
+              attemptId,
+              criteria,
+            });
+        } catch {
+          // The teacher can grade the saved attempt without a proposal.
+        }
+      }
+      return NextResponse.json({
+        success: true,
+        attemptId,
+        attemptNumber,
+        isComplete: review.status === "final",
+        review,
+      });
+    }
+
     let aiFeedback;
     try {
       aiFeedback = await generateAiFeedback({
         spreadsheetData: payload.spreadsheetData,
         validationResult,
-        targetCells: parsedEvaluatorProps.data.targetCells as TargetCell[],
+        targetCells,
         activityName:
           ((activity as Record<string, unknown>)?.displayName as string) ||
           "Business Math Spreadsheet Activity",
@@ -269,6 +309,22 @@ export async function POST(
       aiFeedback,
     });
   } catch (error) {
+    if (error instanceof Error && error.message.includes("workbook_teacher_required"))
+      return NextResponse.json(
+        { error: "Save your draft. Ask your teacher to add you to the class before you submit." },
+        { status: 422 },
+      );
+    if (error instanceof Error && error.message.includes("stale_attempt"))
+      return NextResponse.json(
+        { error: "A newer submission exists. Reload the workbook." },
+        { status: 409 },
+      );
+    if (error instanceof Error && error.message.includes("activity_changed")) {
+      return NextResponse.json(
+        { error: "The activity changed. Reload it before you submit." },
+        { status: 409 },
+      );
+    }
     if (error instanceof Error && error.message.includes("idempotency_conflict")) {
       return NextResponse.json(
         { error: "This request key was used for different work." },

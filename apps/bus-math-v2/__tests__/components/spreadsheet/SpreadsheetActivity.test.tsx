@@ -249,4 +249,26 @@ describe("SpreadsheetActivity", () => {
       expect(screen.getByTestId("cell-count")).toHaveTextContent("4");
     });
   });
+
+  it("uses live formula results for a guided balance sheet with assigned data", async () => {
+    render(
+      <SpreadsheetActivity
+        {...defaultProps}
+        title="Check totals"
+        template="balance-sheet"
+        description="Check totals"
+        initialData={[
+          [
+            { value: "Revenue", readOnly: true },
+            { value: 800, readOnly: true },
+          ],
+          [
+            { value: "Double", readOnly: true },
+            { value: "=B1*2", readOnly: true },
+          ],
+        ]}
+      />,
+    );
+    expect(await screen.findByRole("textbox", { name: "B2" })).toHaveValue("1600");
+  });
 });

@@ -8,6 +8,7 @@ const { mockRequireTeacherSessionClaims, mockFetchInternalQuery } = vi.hoisted((
 }));
 
 vi.mock("next/navigation", () => ({
+  useRouter: () => ({ refresh: vi.fn() }),
   redirect: vi.fn((path: string) => {
     throw new Error(`NEXT_REDIRECT:${path}`);
   }),

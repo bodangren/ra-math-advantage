@@ -3,7 +3,7 @@ import type { QueryCtx } from "@/convex/_generated/server";
 
 const tables: Record<string, Record<string, unknown>[]> = {
   lessons: [
-    { _id: "live", unitNumber: 1, orderIndex: 1, title: "Live", slug: "live" },
+    { _id: "live", unitNumber: 1, orderIndex: 1, title: "Live", slug: "unit-2-lesson-1" },
     { _id: "draft", unitNumber: 2, orderIndex: 1, title: "Private draft", slug: "draft" },
     {
       _id: "capstone",
@@ -33,6 +33,12 @@ const tables: Record<string, Record<string, unknown>[]> = {
 function context(): QueryCtx {
   return {
     db: {
+      normalizeId: (table: string, id: string) =>
+        tables[table].some((row) => row._id === id) ? id : null,
+      get: async (id: string) =>
+        Object.values(tables)
+          .flat()
+          .find((row) => row._id === id) ?? null,
       query(table: string) {
         let rows = tables[table] ?? [];
         const index = {
@@ -43,6 +49,7 @@ function context(): QueryCtx {
         };
         const query = {
           collect: async () => rows,
+          unique: async () => rows[0] ?? null,
           withIndex: (_name: string, configure: (q: typeof index) => unknown) => {
             configure(index);
             return query;
@@ -81,5 +88,21 @@ describe("public curriculum publication boundary", () => {
       capstone: null,
       instructionalUnits: [{ unitNumber: 1 }],
     });
+  });
+  it("resolves lesson slugs and IDs without returning a document from another table", async () => {
+    const source =
+      await vi.importActual<
+        Record<
+          string,
+          { _handler: (ctx: QueryCtx, args: { identifier: string }) => Promise<unknown> }
+        >
+      >("@/convex/api");
+    const resolve = (identifier: string) =>
+      source.getLessonBySlugOrId._handler(context(), { identifier });
+    expect(await resolve("live")).toEqual(tables.lessons[0]);
+    expect(await resolve("unit-2-lesson-1")).toEqual(tables.lessons[0]);
+    expect(await resolve("unknown")).toBeNull();
+    expect(await resolve("a1")).toBeNull();
+    expect(await resolve("p1")).toBeNull();
   });
 });

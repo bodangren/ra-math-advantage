@@ -1,3 +1,4 @@
+import { assignRoster, profileByUsername } from "./roster";
 /**
  * Convex curriculum + demo account seed helpers.
  *
@@ -13,7 +14,8 @@
  * authored modules.
  */
 
-import { mutation, type MutationCtx } from "./_generated/server";
+import { v } from "convex/values";
+import { internalMutation, mutation, type MutationCtx } from "./_generated/server";
 import type { Doc, Id } from "./_generated/dataModel";
 import {
   buildPublishedCurriculumSeedPlan,
@@ -156,7 +158,12 @@ async function ensureActivity(
 
   const pilotSource = BM2_LEARNING_EVIDENCE_PILOT.mappings[0].source;
   const isPilot = activity.key === pilotSource.activityKey;
-  const stableActivityId = isPilot ? pilotSource.activityId : undefined;
+  const isProject =
+    activity.componentKey === "spreadsheet-evaluator" &&
+    activity.props.teacherReview === true &&
+    activity.props.templateId === activity.key &&
+    activity.key.endsWith("-project-evidence");
+  const stableActivityId = isPilot ? pilotSource.activityId : isProject ? activity.key : undefined;
   let existing =
     (stableActivityId === undefined
       ? undefined
@@ -170,7 +177,7 @@ async function ensureActivity(
 
   if (
     existing &&
-    referencedActivityIds.has(existing._id) &&
+    (isProject || referencedActivityIds.has(existing._id)) &&
     canonicalContent([
       existing.componentKey,
       existing.displayName,
@@ -202,7 +209,7 @@ async function ensureActivity(
 
   if (existing) {
     await ctx.db.patch(existing._id, {
-      ...(isPilot
+      ...(isPilot || isProject
         ? {
             componentKey: activity.componentKey,
             displayName: activity.displayName,
@@ -543,7 +550,7 @@ async function repairPublishedActivityPropsHandler(ctx: MutationCtx) {
       .withIndex("by_lesson", (q) => q.eq("lessonId", lessonRow._id))
       .collect();
     const latestVersion = resolveLatestPublishedLessonVersion(versions);
-    if (!latestVersion) {
+    if (!latestVersion || latestVersion.version !== lesson.version.version) {
       continue;
     }
 
@@ -590,6 +597,12 @@ async function repairPublishedActivityPropsHandler(ctx: MutationCtx) {
           continue;
         }
 
+        // Workbook changes require a new version. Preserve prior attempts and journal responses.
+        if (
+          activityRow.props.teacherReview === true ||
+          plannedActivity.props.teacherReview === true
+        )
+          continue;
         const shouldPatch =
           activityRow.componentKey !== plannedActivity.componentKey ||
           activityRow.displayName !== plannedActivity.displayName ||
@@ -626,18 +639,21 @@ async function repairPublishedActivityPropsHandler(ctx: MutationCtx) {
  * @param ctx - The Convex mutation context.
  * @throws If the user is unauthenticated or does not have admin role.
  */
-async function requireAdmin(ctx: MutationCtx): Promise<void> {
+async function requireAdmin(ctx: MutationCtx) {
   const identity = await ctx.auth.getUserIdentity();
-  if (!identity) throw new Error("Unauthenticated");
-  const profile = await ctx.db
-    .query("profiles")
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    .withIndex("by_username", (q: any) => q.eq("username", identity.email!))
-    .unique();
-  if (!profile || profile.role !== "admin") {
-    throw new Error("Unauthorized: admin role required");
-  }
+  if (!identity?.email) throw new Error("Unauthenticated");
+  const profile = await profileByUsername(ctx, identity.email);
+  if (profile?.role !== "admin") throw new Error("Unauthorized: admin role required");
+  return profile;
 }
+
+export const assignWorkbookRoster = internalMutation({
+  args: { teacherUsername: v.string(), studentUsernames: v.array(v.string()) },
+  handler: async (ctx, args) => {
+    const admin = await requireAdmin(ctx);
+    return assignRoster(ctx, admin.organizationId, args.teacherUsername, args.studentUsernames);
+  },
+});
 
 export const seedPublishedCurriculum = mutation({
   args: {},
@@ -714,10 +730,9 @@ export const seedDemoAccounts = mutation({
     const results: Array<{ username: string; status: string }> = [];
 
     for (const user of demoUsers) {
-      let profile = await ctx.db
-        .query("profiles")
-        .withIndex("by_username", (q) => q.eq("username", user.username))
-        .unique();
+      let profile = await profileByUsername(ctx, user.username);
+      if (profile && (profile.organizationId !== org._id || profile.role !== user.role))
+        throw new Error("Invalid demo account.");
 
       if (!profile) {
         const profileId = await ctx.db.insert("profiles", {
@@ -771,6 +786,7 @@ export const seedDemoAccounts = mutation({
       }
     }
 
+    await assignRoster(ctx, org._id, "demo_teacher", ["demo_student"]);
     return {
       status: "seeded",
       orgId: org._id,

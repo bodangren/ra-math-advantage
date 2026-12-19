@@ -205,6 +205,10 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Activity not found" }, { status: 404 });
     }
 
+    if (activityRecord.componentKey === "spreadsheet-evaluator") {
+      return buildBadRequest("Use the workbook to submit this activity.");
+    }
+
     const isAuthoredPilotSource = activityRecord.stableActivityId === BM2_PILOT_SOURCE_ACTIVITY_ID;
     const idempotencyKey = request.headers.get("Idempotency-Key")?.trim() || submission.submittedAt;
     if (isAuthoredPilotSource && !request.headers.get("Idempotency-Key")?.trim()) {

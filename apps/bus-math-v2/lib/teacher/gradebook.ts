@@ -28,6 +28,15 @@ export interface PracticeAndAssessmentData {
   maxScore: number | null;
 }
 
+export interface AssessmentGrade {
+  activityId: string;
+  title: string;
+  isWorkbook: boolean;
+  status: RawActivitySubmission["status"];
+  score: number | null;
+  maxScore: number | null;
+}
+
 export interface GradebookCell {
   lesson: GradebookLesson;
   completionStatus: LessonCompletionStatus;
@@ -37,7 +46,9 @@ export interface GradebookCell {
   color: CellColor;
   /** Independent practice completion and score data for this lesson. */
   independentPractice: PracticeAndAssessmentData | null;
-  /** Assessment completion and score data for this lesson. */
+  /** One entry per assessment activity, using its latest submission. */
+  assessments?: AssessmentGrade[];
+  /** Single-assessment summary for callers that support one assessment per lesson. */
   assessment: PracticeAndAssessmentData | null;
 }
 
@@ -258,6 +269,10 @@ export interface RawActivitySubmission {
   id: string;
   userId: string;
   activityId: string;
+  isWorkbook?: boolean;
+  activityTitle?: string;
+  submittedAt?: number;
+  attemptOrdinal?: number;
   mode: "worked_example" | "guided_practice" | "independent_practice" | "assessment";
   status: "draft" | "submitted" | "graded" | "returned";
   score: number | null;
@@ -354,7 +369,24 @@ export function assembleGradebookRows(
   // "userId|activityId" → submission (for quick lookup)
   const submissionByUserAndActivity = new Map<string, RawActivitySubmission>();
   for (const submission of rawActivitySubmissions) {
-    submissionByUserAndActivity.set(`${submission.userId}|${submission.activityId}`, submission);
+    const key = `${submission.userId}|${submission.activityId}`;
+    const prior = submissionByUserAndActivity.get(key);
+    // A late teacher decision on an old attempt does not change the attempt order.
+    if (prior) {
+      if (
+        prior.attemptOrdinal != null &&
+        submission.attemptOrdinal != null &&
+        prior.attemptOrdinal !== submission.attemptOrdinal
+      ) {
+        if (prior.attemptOrdinal > submission.attemptOrdinal) continue;
+      } else if (
+        (prior.submittedAt ?? prior.gradedAt ?? 0) >
+        (submission.submittedAt ?? submission.gradedAt ?? 0)
+      ) {
+        continue;
+      }
+    }
+    submissionByUserAndActivity.set(key, submission);
   }
 
   const gradebookLessons: GradebookLesson[] = sortedLessons.map((lesson) => ({
@@ -381,7 +413,7 @@ export function assembleGradebookRows(
 
       const lessonActivityIds = activityIdsByLessonId.get(gl.lessonId) ?? new Set<string>();
       let independentPractice: PracticeAndAssessmentData | null = null;
-      let assessment: PracticeAndAssessmentData | null = null;
+      const assessments: AssessmentGrade[] = [];
 
       for (const activityId of lessonActivityIds) {
         const submission = submissionByUserAndActivity.get(`${student.id}|${activityId}`);
@@ -394,15 +426,27 @@ export function assembleGradebookRows(
             maxScore: submission.maxScore,
           };
         } else if (submission.mode === "assessment") {
-          assessment = {
-            completed: submission.status === "submitted" || submission.status === "graded",
+          assessments.push({
+            activityId,
+            title: submission.activityTitle || (submission.isWorkbook ? "Workbook" : "Assessment"),
+            isWorkbook: submission.isWorkbook === true,
+            status: submission.status,
             score: submission.score,
             maxScore: submission.maxScore,
-          };
+          });
         }
       }
 
-      return buildGradebookCell(gl, phaseStatuses, masteryLevel, independentPractice, assessment);
+      const single = assessments.length === 1 ? assessments[0] : null;
+      const summary = single && {
+        completed: single.status === "submitted" || single.status === "graded",
+        score: single.score,
+        maxScore: single.maxScore,
+      };
+      return {
+        ...buildGradebookCell(gl, phaseStatuses, masteryLevel, independentPractice, summary),
+        assessments,
+      };
     });
 
     return {

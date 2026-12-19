@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CheckCircle2, Loader2, Save, XCircle } from "lucide-react";
+import { ReviewedWorkbook } from "./ReviewedWorkbook";
 import { z } from "zod";
 
 import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
@@ -25,6 +26,8 @@ const targetCellSchema = z.object({
 });
 
 export const spreadsheetEvaluatorConfigSchema = z.object({
+  teacherReview: z.boolean().optional(),
+  sheets: z.array(z.object({ name: z.string(), rows: z.number() })).optional(),
   templateId: z.string(),
   instructions: z.string(),
   targetCells: z.array(targetCellSchema).min(1),
@@ -134,11 +137,19 @@ interface SpreadsheetAttempt {
  * @param activity - The spreadsheet evaluator activity configuration
  * @param onSubmit - Callback to submit practice results
  */
-export function SpreadsheetEvaluator({
-  activity,
-  onSubmit,
-  onComplete,
-}: SpreadsheetEvaluatorProps) {
+export function SpreadsheetEvaluator(props: SpreadsheetEvaluatorProps) {
+  return props.activity.props.teacherReview ? (
+    <ReviewedWorkbook
+      key={props.activity.id}
+      activity={props.activity}
+      onComplete={props.onComplete}
+    />
+  ) : (
+    <PracticeEvaluator {...props} />
+  );
+}
+
+function PracticeEvaluator({ activity, onSubmit, onComplete }: SpreadsheetEvaluatorProps) {
   const submissionKeyRef = useRef<string | null>(null);
   const [data, setData] = useState<SpreadsheetData>(() =>
     initializeSpreadsheet(activity.props.initialData),

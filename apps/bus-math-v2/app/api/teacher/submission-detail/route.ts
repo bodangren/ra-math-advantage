@@ -63,6 +63,7 @@ export async function GET(request: Request) {
     const studentName = student.displayName ?? student.username ?? "Unknown";
 
     const detail = await fetchInternalQuery(internal.teacher.getSubmissionDetail, {
+      teacherId: claims.sub as Id<"profiles">,
       studentId: studentId as Id<"profiles">,
       lessonId: lessonId as Id<"lessons">,
       studentName,

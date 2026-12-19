@@ -1,3 +1,4 @@
+import { assignRoster } from "./roster";
 import { internalMutation, internalQuery, type MutationCtx } from "./_generated/server";
 import { v } from "convex/values";
 import { type Doc, type Id } from "./_generated/dataModel";
@@ -397,6 +398,10 @@ export const createStudentAccount = internalMutation({
       updatedAt: now,
     });
 
+    if (teacher.role === "teacher") {
+      await assignRoster(ctx, teacher.organizationId, teacher.username, [username]);
+    }
+
     return {
       ok: true as const,
       studentId: profileId,
@@ -480,6 +485,15 @@ export const bulkCreateStudentAccounts = internalMutation({
         displayName,
         email: `${username}@internal.domain`,
       });
+    }
+
+    if (teacher.role === "teacher") {
+      await assignRoster(
+        ctx,
+        teacher.organizationId,
+        teacher.username,
+        createdStudents.map((student) => student.username),
+      );
     }
 
     return {

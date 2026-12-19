@@ -9,14 +9,24 @@ vi.mock("@/lib/practice/engine/family-registry", () => ({
 }));
 vi.mock("@/lib/srs/answer-inputs/registry", () => ({
   dailyPracticeInputRegistry: {
-    "normal-balance": function Input({ onSubmit }: { onSubmit: (value: unknown) => void }) {
+    "normal-balance": function Input({
+      onSubmit,
+    }: {
+      onSubmit: (value: unknown) => Promise<void>;
+    }) {
       const [submitted, setSubmitted] = useState(false);
       return (
         <button
           disabled={submitted}
           onClick={() => {
             setSubmitted(true);
-            onSubmit({ activityId: "normal-balance-1", answers: { account: "debit" }, parts: [] });
+            void onSubmit({
+              activityId: "normal-balance-1",
+              answers: { account: "debit" },
+              parts: [],
+            }).catch((error: Error) => {
+              expect(error.message).toBe("Unable to save this review.");
+            });
           }}
         >
           Submit answer

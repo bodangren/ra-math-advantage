@@ -208,4 +208,22 @@ describe("POST /api/activities/spreadsheet/[activityId]/draft", () => {
     await expect(response.json()).resolves.toMatchObject({ error: "Forbidden" });
     expect(mockFetchInternalMutation).not.toHaveBeenCalled();
   });
+
+  it("rejects malformed cell values", async () => {
+    const response = await POST(buildPostRequest({ draftData: [[null]] }), buildContext());
+    expect(response.status).toBe(400);
+    expect(mockFetchInternalMutation).not.toHaveBeenCalled();
+  });
+  it("returns a conflict for a delayed draft", async () => {
+    mockFetchInternalMutation.mockRejectedValueOnce(new Error("stale_draft"));
+    const response = await POST(
+      buildPostRequest({ draftData: [[{ value: "=1" }]], attemptNumber: 1 }),
+      buildContext(),
+    );
+    expect(response.status).toBe(409);
+    expect(mockFetchInternalMutation).toHaveBeenCalledWith(
+      "internal.activities.saveSpreadsheetDraft",
+      expect.objectContaining({ attemptNumber: 1 }),
+    );
+  });
 });

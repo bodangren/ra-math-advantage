@@ -97,6 +97,81 @@ describe("Gradebook Contract - Independent Practice and Assessment", () => {
   });
 
   describe("assessment visibility", () => {
+    it.each([false, true])(
+      "keeps each assessment and selects its latest submitted attempt (reverse %s)",
+      (reverse) => {
+        const activities = [
+          { id: "quiz", lessonId: "lesson-1" },
+          { id: "book", lessonId: "lesson-1" },
+        ];
+        const quiz = {
+          id: "s1",
+          userId: "student-1",
+          activityId: "quiz",
+          activityTitle: "Journal quiz",
+          mode: "assessment" as const,
+          status: "graded" as const,
+          score: 8,
+          maxScore: 10,
+          gradedAt: 150,
+          submittedAt: 150,
+          attemptOrdinal: 1,
+        };
+        const older = {
+          ...quiz,
+          id: "s2",
+          activityId: "book",
+          activityTitle: "Ledger",
+          isWorkbook: true,
+          score: 0,
+          maxScore: 4,
+          submittedAt: 100,
+          gradedAt: 300,
+        };
+        const pending = {
+          ...older,
+          id: "s3",
+          status: "submitted" as const,
+          score: null,
+          maxScore: null,
+          gradedAt: null,
+          submittedAt: 200,
+          attemptOrdinal: 2,
+        };
+        const submissions = [quiz, older, pending];
+        const { rows } = assembleGradebookRows(
+          [{ id: "student-1", username: "s1", displayName: null }],
+          [{ id: "lesson-1", title: "Lesson 1", orderIndex: 1, unitNumber: 1 }],
+          [{ id: "lv-1", lessonId: "lesson-1" }],
+          [],
+          [],
+          [],
+          [],
+          reverse ? [...activities].reverse() : activities,
+          reverse ? [...submissions].reverse() : submissions,
+        );
+        expect(rows[0].cells[0].assessments).toHaveLength(2);
+        expect(rows[0].cells[0].assessments).toEqual(
+          expect.arrayContaining([
+            expect.objectContaining({
+              activityId: "quiz",
+              status: "graded",
+              score: 8,
+              maxScore: 10,
+            }),
+            expect.objectContaining({
+              activityId: "book",
+              status: "submitted",
+              score: null,
+              maxScore: null,
+              isWorkbook: true,
+            }),
+          ]),
+        );
+        expect(rows[0].cells[0].assessment).toBeNull();
+      },
+    );
+
     it("should track assessment completion and scores separately", () => {
       const activities = [{ id: "activity-1", lessonId: "lesson-1" }];
       const submissions = [

@@ -7,6 +7,8 @@ const mockFetchInternalMutation = vi.fn();
 const mockValidateSpreadsheetData = vi.fn();
 const mockValidateSubmission = vi.fn();
 
+vi.mock("@math-platform/ai-tutoring", () => ({ resolveStructuredProviderFromEnv: () => null }));
+
 vi.mock("@/lib/auth/server", () => ({
   requireActiveRequestSessionClaims: mockRequireActiveRequestSessionClaims,
   requireActiveStudentRequestClaims: mockRequireActiveStudentRequestClaims,
@@ -153,6 +155,16 @@ describe("POST /api/activities/spreadsheet/[activityId]/submit", () => {
     });
   });
 
+  it("returns a roster error when no teacher can review the workbook", async () => {
+    mockFetchInternalMutation.mockRejectedValue(new Error("workbook_teacher_required"));
+    const result = await POST(
+      buildPostRequest({ spreadsheetData: [[{ value: 0 }]] }),
+      buildContext(),
+    );
+    expect(result.status).toBe(422);
+    expect((await result.json()).error).toMatch(/teacher/);
+  });
+
   it.each(["idempotency_conflict", "Maximum attempts (3) reached for this activity."])(
     "returns 409 for %s",
     async (message) => {
@@ -164,6 +176,15 @@ describe("POST /api/activities/spreadsheet/[activityId]/submit", () => {
       expect(response.status).toBe(409);
     },
   );
+
+  it("rejects malformed cell values", async () => {
+    const response = await POST(
+      buildPostRequest({ spreadsheetData: [[{ value: { wrong: true } }]] }),
+      buildContext(),
+    );
+    expect(response.status).toBe(400);
+    expect(mockFetchInternalMutation).not.toHaveBeenCalled();
+  });
 
   it("returns 401 when unauthenticated or deactivated", async () => {
     mockRequireActiveStudentRequestClaims.mockResolvedValue(

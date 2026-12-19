@@ -6,6 +6,7 @@ import {
   SpreadsheetWrapper,
   type SpreadsheetData,
 } from "@/components/activities/spreadsheet/SpreadsheetWrapper";
+import { WorkbookGradeReview } from "@/components/teacher/WorkbookGradeReview";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -45,6 +46,7 @@ export interface SelectedCell {
 interface SubmissionDetailModalProps {
   selected: SelectedCell;
   onClose: () => void;
+  onGradeSaved?: () => void;
 }
 
 interface SubmissionSnapshot {
@@ -189,7 +191,9 @@ function normalizeEvidence(phase: PhaseDetail): SubmissionEvidence[] {
  * @returns A {@link SubmissionSnapshot} with aggregated metrics.
  */
 function buildSnapshot(detail: SubmissionDetail): SubmissionSnapshot {
-  const evidence = detail.phases.flatMap((phase) => normalizeEvidence(phase));
+  const evidence = detail.phases
+    .flatMap((phase) => normalizeEvidence(phase))
+    .filter((item) => item.earlierVersion === undefined);
   const completedPhases = detail.phases.filter((phase) => phase.status === "completed").length;
   const practiceEvidence = evidence.filter(
     (item): item is PracticeEvidence => item.kind === "practice",
@@ -207,23 +211,27 @@ function buildSnapshot(detail: SubmissionDetail): SubmissionSnapshot {
   let revealStepsSeen = 0;
   let editsMade = 0;
 
-  for (const entry of practiceEvidence) {
+  for (const entry of evidence) {
+    artifactKinds.add(getArtifactLabel(entry));
+    attemptNumber = Math.max(attemptNumber, entry.attemptNumber ?? 0);
+    if (
+      entry.submittedAt &&
+      (!latestSubmittedAt || Date.parse(entry.submittedAt) > Date.parse(latestSubmittedAt))
+    ) {
+      latestSubmittedAt = entry.submittedAt;
+    }
+    if (entry.kind === "spreadsheet") {
+      if (entry.review) modeLabel ??= "assessment";
+      continue;
+    }
     if (typeof entry.score === "number" && typeof entry.maxScore === "number") {
       overallScore += entry.score;
       overallMaxScore += entry.maxScore;
       scoreCount += 1;
     }
-
-    attemptNumber = Math.max(attemptNumber, entry.attemptNumber ?? 0);
-    latestSubmittedAt =
-      !latestSubmittedAt ||
-      new Date(entry.submittedAt).getTime() > new Date(latestSubmittedAt).getTime()
-        ? entry.submittedAt
-        : latestSubmittedAt;
     const submissionData = entry.submissionData as Record<string, unknown>;
     const entryMode = typeof submissionData.mode === "string" ? submissionData.mode : null;
     modeLabel = modeLabel ?? entryMode;
-    artifactKinds.add(getArtifactLabel(entry));
     const parts = Array.isArray(submissionData.parts) ? submissionData.parts : [];
     for (const part of parts) {
       const partRecord = part as Record<string, unknown>;
@@ -434,9 +442,13 @@ function PartRow({
 function PracticeEvidenceCard({
   evidence,
   learnerId,
+  onGradeSaved,
+  onReload,
 }: {
   evidence: SubmissionEvidence;
   learnerId: string;
+  onGradeSaved: () => void;
+  onReload: () => void;
 }) {
   const [showAllParts, setShowAllParts] = useState(false);
   const [showRaw, setShowRaw] = useState(false);
@@ -525,7 +537,8 @@ function PracticeEvidenceCard({
           <div className="flex flex-wrap gap-2 text-xs text-muted-foreground">
             {evidence.submittedAt ? (
               <span className="rounded-md bg-green-100 px-2 py-1 text-xs font-medium text-green-800">
-                Completed {formatTimestamp(evidence.submittedAt)}
+                {isSpreadsheet && evidence.review ? "Submitted" : "Completed"}{" "}
+                {formatTimestamp(evidence.submittedAt)}
               </span>
             ) : null}
             {evidence.attemptNumber ? (
@@ -558,7 +571,15 @@ function PracticeEvidenceCard({
             ) : null}
           </div>
         ) : null}
-        {isSpreadsheet ? (
+        {isSpreadsheet && evidence.review && evidence.attemptId ? (
+          <WorkbookGradeReview
+            evidence={evidence}
+            attemptId={evidence.attemptId}
+            review={evidence.review}
+            onGradeSaved={onGradeSaved}
+            onReload={onReload}
+          />
+        ) : isSpreadsheet ? (
           <div className="space-y-3">
             <div className="overflow-x-auto rounded-md border border-border">
               <SpreadsheetWrapper
@@ -745,39 +766,46 @@ function PracticeEvidenceCard({
  * @returns A full-screen modal with submission detail content.
  * @throws Logs errors to console if the submission data fetch fails.
  */
-export function SubmissionDetailModal({ selected, onClose }: SubmissionDetailModalProps) {
+export function SubmissionDetailModal({
+  selected,
+  onClose,
+  onGradeSaved,
+}: SubmissionDetailModalProps) {
   const [activeTab, setActiveTab] = useState<ModeFilter>("all");
   const [detail, setDetail] = useState<SubmissionDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
 
-  const loadDetail = useCallback(async () => {
-    setLoading(true);
-    setError(null);
+  const loadDetail = useCallback(
+    async (background = false) => {
+      if (!background) setLoading(true);
+      setError(null);
 
-    try {
-      const params = new URLSearchParams({
-        studentId: selected.studentId,
-        lessonId: selected.lessonId,
-      });
-      const response = await fetch(`/api/teacher/submission-detail?${params}`, {
-        cache: "no-store",
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error ?? "Failed to load submission data");
-      if (result) {
-        setDetail(result as SubmissionDetail);
-      } else {
-        setError("No submission data found for this student");
+      try {
+        const params = new URLSearchParams({
+          studentId: selected.studentId,
+          lessonId: selected.lessonId,
+        });
+        const response = await fetch(`/api/teacher/submission-detail?${params}`, {
+          cache: "no-store",
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error ?? "Failed to load submission data");
+        if (result) {
+          setDetail(result as SubmissionDetail);
+        } else {
+          setError("No submission data found for this student");
+        }
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Failed to load submission data");
+        console.error(err);
+      } finally {
+        setLoading(false);
       }
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to load submission data");
-      console.error(err);
-    } finally {
-      setLoading(false);
-    }
-  }, [selected.studentId, selected.lessonId]);
+    },
+    [selected.studentId, selected.lessonId],
+  );
 
   useEffect(() => {
     queueMicrotask(() => loadDetail());
@@ -811,7 +839,8 @@ export function SubmissionDetailModal({ selected, onClose }: SubmissionDetailMod
     const allPhases = detail.phases.flatMap((phase) => {
       const evidence = phase.evidence || [];
       const evidenceWithMode = evidence.filter((e) => {
-        if (e.kind === "spreadsheet") return false;
+        if (e.kind === "spreadsheet")
+          return Boolean(e.review || e.earlierVersion) && activeTab === "assessment";
         const submissionData = e.submissionData as Record<string, unknown>;
         const mode = typeof submissionData?.mode === "string" ? submissionData.mode : null;
         return mode === activeTab;
@@ -844,6 +873,12 @@ export function SubmissionDetailModal({ selected, onClose }: SubmissionDetailMod
     if (!filteredDetail || activeTab === "all") return snapshot;
     return buildSnapshot(filteredDetail as SubmissionDetail);
   }, [filteredDetail, activeTab, snapshot]);
+
+  const scoreFallback =
+    filteredSnapshot?.artifactLabel === "Spreadsheet" &&
+    filteredSnapshot.practiceEvidenceCount === 0
+      ? "See the submitted workbook below"
+      : "No scored practice submission";
 
   if (loading) {
     return (
@@ -886,7 +921,12 @@ export function SubmissionDetailModal({ selected, onClose }: SubmissionDetailMod
           <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4">
             {error ? (
               <div className="rounded-lg border border-red-200 bg-red-50 p-4">
-                <p className="text-sm text-red-800">{error}</p>
+                <p className="text-sm text-red-800" role="alert">
+                  {error}
+                </p>
+                <Button variant="outline" onClick={() => void loadDetail(true)}>
+                  Reload submissions
+                </Button>
               </div>
             ) : null}
 
@@ -934,7 +974,7 @@ export function SubmissionDetailModal({ selected, onClose }: SubmissionDetailMod
                       (filteredSnapshot?.overallScore ?? null) !== null &&
                       (filteredSnapshot?.overallMaxScore ?? null) !== null
                         ? `${filteredSnapshot!.overallScore} / ${filteredSnapshot!.overallMaxScore}`
-                        : "No scored practice submission"
+                        : scoreFallback
                     }
                   />
                   <SummaryChip
@@ -999,7 +1039,7 @@ export function SubmissionDetailModal({ selected, onClose }: SubmissionDetailMod
                             {(filteredSnapshot?.overallScore ?? null) !== null &&
                             (filteredSnapshot?.overallMaxScore ?? null) !== null
                               ? `${filteredSnapshot!.overallScore} / ${filteredSnapshot!.overallMaxScore} correct`
-                              : "No scored practice submission"}
+                              : scoreFallback}
                           </div>
                           <div className="text-xs text-muted-foreground">
                             {filteredSnapshot?.submittedAt
@@ -1055,9 +1095,20 @@ export function SubmissionDetailModal({ selected, onClose }: SubmissionDetailMod
                   {filteredDetail?.phases.flatMap((phase) =>
                     (phase.evidence || []).map((evidence) => (
                       <PracticeEvidenceCard
-                        key={`${phase.phaseId}-${evidence.activityId}`}
+                        key={
+                          evidence.kind === "spreadsheet"
+                            ? (evidence.attemptId ??
+                              `${phase.phaseId}-${evidence.activityId}-${evidence.attemptNumber ?? 1}`)
+                            : (evidence.submissionId ??
+                              `${phase.phaseId}-${evidence.activityId}-${evidence.earlierVersion ?? "current"}`)
+                        }
                         evidence={evidence}
                         learnerId={selected.studentId}
+                        onGradeSaved={() => {
+                          void loadDetail(true);
+                          onGradeSaved?.();
+                        }}
+                        onReload={() => void loadDetail(true)}
                       />
                     )),
                   ) || <div className="text-sm text-muted-foreground">No submissions found</div>}
@@ -1066,7 +1117,7 @@ export function SubmissionDetailModal({ selected, onClose }: SubmissionDetailMod
             )}
           </div>
           <div className="border-t border-border p-3 text-center text-xs text-muted-foreground">
-            Student evidence is read-only. Teacher verification records lesson exposure.
+            Read-only evidence review. A teacher decision finalizes a workbook grade.
           </div>
         </div>
       </div>

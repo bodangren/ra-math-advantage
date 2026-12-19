@@ -1,5 +1,6 @@
 "use client";
 
+import { WorkbookGrid } from "./WorkbookGrid";
 import { useState, useEffect } from "react";
 import { SpreadsheetWrapper, type SpreadsheetData, getTemplateByKey } from "./index";
 import type { SpreadsheetActivityProps } from "@/types/activities";
@@ -128,14 +129,18 @@ export function SpreadsheetActivity({
       )}
 
       <div className="border border-gray-200 rounded-lg overflow-hidden">
-        <SpreadsheetWrapper
-          initialData={data}
-          onChange={handleChange}
-          readOnly={readOnly}
-          showColumnLabels={showColumnLabels}
-          showRowLabels={showRowLabels}
-          className="min-h-[400px]"
-        />
+        {template === "balance-sheet" && initialData ? (
+          <WorkbookGrid data={data} onChange={handleChange} disabled={readOnly} />
+        ) : (
+          <SpreadsheetWrapper
+            initialData={data}
+            onChange={handleChange}
+            readOnly={readOnly}
+            showColumnLabels={showColumnLabels}
+            showRowLabels={showRowLabels}
+            className="min-h-[400px]"
+          />
+        )}
       </div>
 
       {onSubmit && !readOnly && (

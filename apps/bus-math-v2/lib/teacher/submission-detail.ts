@@ -6,7 +6,8 @@
  * called from server components or API routes.
  */
 
-import type { SpreadsheetData } from "@/lib/schemas/spreadsheet-responses";
+import type { SpreadsheetEvaluatorActivityProps } from "@/lib/schemas/activity-props";
+import type { SpreadsheetData, ValidationResult } from "@/lib/schemas/spreadsheet-responses";
 import type { PracticeSubmissionEnvelope } from "@/lib/practice/contract";
 
 // ---------------------------------------------------------------------------
@@ -29,13 +30,36 @@ const DEFAULT_PHASE_NAMES: Record<number, string> = {
 
 export type PhaseStatus = "not_started" | "in_progress" | "completed";
 
+export interface WorkbookReview {
+  sheets?: SpreadsheetEvaluatorActivityProps["sheets"];
+  status: "pending" | "final";
+  maxScore: number;
+  score?: number;
+  decision?: "approve" | "override";
+  rubric: NonNullable<SpreadsheetEvaluatorActivityProps["rubric"]>;
+  preliminary?: {
+    score: number;
+    criteria: Array<{
+      id: string;
+      points: number;
+      explanation: string;
+      cells: string[];
+      missingEvidence: boolean;
+    }>;
+  };
+}
+
 export interface SpreadsheetEvidence {
+  earlierVersion?: number;
   kind: "spreadsheet";
   activityId: string;
   activityTitle: string;
   componentKey: string;
   submittedAt: string | null;
   spreadsheetData: SpreadsheetData;
+  attemptId?: string;
+  validationResult?: ValidationResult;
+  review?: WorkbookReview;
   attemptNumber?: number;
   aiFeedback?: {
     preliminaryScore: number;
@@ -49,6 +73,7 @@ export interface SpreadsheetEvidence {
 }
 
 export interface PracticeEvidence {
+  earlierVersion?: number;
   kind: "practice";
   submissionId?: string;
   stableActivityId?: string;

@@ -1,7 +1,13 @@
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
 import { practiceSubmissionEnvelopeValidator } from "./practice_submission";
-import { spreadsheetDataValidator, validationResultValidator } from "./spreadsheet_validators";
+import {
+  spreadsheetDataValidator,
+  validationResultValidator,
+  workbookCriteria,
+  workbookDecision,
+  workbookRubric,
+} from "./spreadsheet_validators";
 import {
   componentTypeValidator,
   approvalStatusValidator,
@@ -372,6 +378,7 @@ export default defineSchema({
     maxAttempts: v.optional(v.number()),
     lastValidationResult: v.optional(validationResultValidator), // JSONB
     submittedAt: v.optional(v.number()),
+    draftRevision: v.optional(v.number()),
     draftData: v.optional(spreadsheetDataValidator), // JSONB
     createdAt: v.number(),
     updatedAt: v.number(),
@@ -387,6 +394,15 @@ export default defineSchema({
     attemptNumber: v.number(),
     spreadsheetData: spreadsheetDataValidator, // JSONB
     validationResult: validationResultValidator, // JSONB
+    workbook: v.optional(
+      v.object({
+        submissionId: v.id("activity_submissions"),
+        rubric: workbookRubric,
+        sheets: v.optional(v.array(v.object({ name: v.string(), rows: v.number() }))),
+        criteria: v.optional(workbookCriteria),
+        decision: v.optional(workbookDecision),
+      }),
+    ),
     aiFeedback: v.optional(
       v.object({
         preliminaryScore: v.number(),

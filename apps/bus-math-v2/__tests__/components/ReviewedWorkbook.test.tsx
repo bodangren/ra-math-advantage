@@ -1,0 +1,223 @@
+import { fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  SpreadsheetEvaluator,
+  type SpreadsheetEvaluatorActivity,
+} from "@/components/activities/spreadsheet/SpreadsheetEvaluator";
+
+const initialData = [
+  [
+    { value: "Quantity", readOnly: true },
+    { value: 4, readOnly: true },
+  ],
+  [
+    { value: "Total", readOnly: true },
+    { value: "", readOnly: false },
+  ],
+  [
+    { value: "Next", readOnly: true },
+    { value: "", readOnly: false },
+  ],
+];
+const activity = {
+  id: "budget",
+  componentKey: "spreadsheet-evaluator",
+  displayName: "Budget",
+  props: {
+    templateId: "budget",
+    instructions: "Double the quantity.",
+    teacherReview: true,
+    initialData,
+    targetCells: [{ cell: "B2" }],
+    sheets: [
+      { name: "Inputs", rows: 1 },
+      { name: "Cost", rows: 2 },
+    ],
+  },
+  gradingConfig: null,
+  standardId: null,
+  createdAt: new Date(),
+  updatedAt: new Date(),
+  description: "Check costs.",
+} as SpreadsheetEvaluatorActivity;
+const request = vi.fn();
+const pending = { status: "pending", maxScore: 10 };
+const reply = (data: unknown, status = 200) => new Response(JSON.stringify(data), { status });
+const get = (name: string) => screen.getByRole("textbox", { name });
+const open = async (onComplete = vi.fn()) => {
+  render(<SpreadsheetEvaluator activity={activity} onComplete={onComplete} />);
+  fireEvent.click(await screen.findByRole("button", { name: "Cost" }));
+};
+const submit = () => fireEvent.click(screen.getByRole("button", { name: "Submit for review" }));
+beforeEach(() => {
+  request.mockReset();
+  vi.stubGlobal("fetch", request);
+});
+afterEach(() => vi.unstubAllGlobals());
+
+describe("Student workbook", () => {
+  it("keeps the workbook editable when no teacher can review it", async () => {
+    request
+      .mockResolvedValueOnce(reply({}, 404))
+      .mockResolvedValueOnce(reply({ error: "Ask your teacher to add you to the class." }, 422));
+    await open();
+    submit();
+    expect(await screen.findByText(/Ask your teacher/)).toBeVisible();
+    expect(get("B1")).not.toHaveAttribute("readonly");
+  });
+  it("shows formula examples with payment periods and fixed references", async () => {
+    request.mockResolvedValueOnce(reply({}, 404));
+    await open();
+    fireEvent.click(screen.getByText("Formula examples"));
+    expect(screen.getByText("=PMT(0.06/12,24,-1200)")).toBeVisible();
+    expect(screen.getByText("=C2*$B$1")).toBeVisible();
+  });
+  it("calculates local sheet references, moves with Enter, fills down and saves the latest raw formula", async () => {
+    request.mockResolvedValueOnce(reply({}, 404)).mockResolvedValueOnce(reply({ success: true }));
+    await open();
+    expect(screen.getByText("Total")).toBeVisible();
+    const cell = get("B1");
+    fireEvent.focus(cell);
+    fireEvent.change(get("Formula for B1"), { target: { value: "=Inputs!$B$1*2" } });
+    fireEvent.keyDown(cell, { key: "Enter" });
+    expect(get("B2")).toHaveFocus();
+    expect(cell).toHaveValue("8");
+    fireEvent.click(screen.getByRole("button", { name: "Fill down" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save draft" }));
+    await screen.findByText("Draft saved");
+    const [url, options] = request.mock.calls[1];
+    expect(url).toBe("/api/activities/spreadsheet/budget/draft");
+    const payload = JSON.parse(options.body);
+    expect(payload.attemptNumber).toBe(0);
+    expect(payload.draftRevision).toBe(2);
+    expect(payload.draftData[2][1].value).toBe("=Inputs!$B$1*2");
+    expect(screen.queryByText(/import|export|download/i)).toBeNull();
+  });
+  it("restores a draft, retries the same submission and waits for teacher review", async () => {
+    const draft = structuredClone(initialData);
+    draft[1][1].value = "=Inputs!B1*2";
+    const complete = vi.fn();
+    request
+      .mockResolvedValueOnce(reply({ attempts: 1, draftData: draft, spreadsheetData: initialData }))
+      .mockRejectedValueOnce(new Error("timeout"))
+      .mockResolvedValueOnce(reply({ success: true, attemptNumber: 2, review: pending }));
+    await open(complete);
+    expect(get("B1")).toHaveValue("8");
+    submit();
+    await screen.findByRole("alert");
+    expect(complete).not.toHaveBeenCalled();
+    submit();
+    await screen.findByText(/Waiting for teacher review/);
+    expect(get("B1")).toHaveAttribute("readonly");
+    expect(complete).toHaveBeenCalledTimes(1);
+    const post = request.mock.calls[1][1];
+    expect(post.headers["Idempotency-Key"]).toBeTruthy();
+    expect(request.mock.calls[2][1]).toEqual(post);
+    expect(JSON.parse(post.body)).toEqual({ spreadsheetData: draft, attemptNumber: 1 });
+  });
+  it("restores the final grade and starts a distinct revision", async () => {
+    request.mockResolvedValueOnce(
+      reply({
+        attempts: 2,
+        maxAttempts: 3,
+        spreadsheetData: initialData,
+        review: { status: "final", score: 7, maxScore: 10 },
+      }),
+    );
+    await open();
+    expect(screen.getByText(/Teacher grade.*7.*10/)).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Revise workbook" }));
+    expect(get("B1")).not.toHaveAttribute("readonly");
+    expect(screen.getByRole("button", { name: "Submit for review" })).toBeEnabled();
+  });
+  it("does not replace an inaccessible saved workbook with a blank draft", async () => {
+    request.mockResolvedValueOnce(reply({}, 500));
+    render(<SpreadsheetEvaluator activity={activity} />);
+    expect(await screen.findByRole("alert")).toHaveTextContent(/load/);
+    expect(screen.queryByRole("button", { name: "Save draft" })).toBeNull();
+  });
+
+  it("explores changes without saving them or changing the submitted inputs", async () => {
+    const draft = structuredClone(initialData);
+    draft[1][1].value = "=Inputs!B1*2";
+    request.mockResolvedValueOnce(reply({ attempts: 1, spreadsheetData: draft, review: pending }));
+    await open();
+    fireEvent.click(screen.getByRole("button", { name: "Test a change" }));
+    fireEvent.click(screen.getByRole("button", { name: "Inputs" }));
+    fireEvent.change(get("B1"), { target: { value: "10" } });
+    fireEvent.click(screen.getByRole("button", { name: "Cost" }));
+    expect(get("B1")).toHaveValue("20");
+    fireEvent.click(screen.getByRole("button", { name: "Restore workbook" }));
+    expect(get("B1")).toHaveValue("8");
+    expect(request).toHaveBeenCalledTimes(1);
+  });
+  it("validates category choices and updates a linked chart", async () => {
+    request.mockResolvedValueOnce(reply({}, 404));
+    render(
+      <SpreadsheetEvaluator
+        activity={{
+          ...activity,
+          props: {
+            ...activity.props,
+            sheets: undefined,
+            initialData: [
+              [
+                { value: "Total", readOnly: true },
+                { value: "", className: "chart-dollar" },
+              ],
+              [
+                { value: "Code", readOnly: true },
+                { value: "", className: "category" },
+              ],
+            ],
+          },
+        }}
+      />,
+    );
+    const code = await screen.findByRole("combobox", { name: "B2" });
+    expect(screen.getAllByRole("option").map((item) => item.textContent)).toEqual([
+      "Choose",
+      "A",
+      "L",
+      "E",
+    ]);
+    submit();
+    expect(await screen.findByRole("alert")).toHaveTextContent(/category/i);
+    fireEvent.change(code, { target: { value: "A" } });
+    fireEvent.change(get("B1"), { target: { value: "=100+50" } });
+    expect(screen.getByRole("figure")).toHaveTextContent("$150.00");
+  });
+});
+
+it("lets the learner inspect an older graded submission during a revision without replacing the draft", async () => {
+  request.mockReset();
+  vi.stubGlobal("fetch", request);
+  const first = structuredClone(initialData);
+  first[1][1].value = "=Inputs!B1*2";
+  const draft = structuredClone(first);
+  draft[1][1].value = "=Inputs!B1*3";
+  request.mockResolvedValueOnce(
+    reply({
+      attempts: 1,
+      draftData: draft,
+      spreadsheetData: first,
+      attemptHistory: [
+        {
+          attemptNumber: 1,
+          spreadsheetData: first,
+          review: { status: "final", score: 8, maxScore: 10 },
+        },
+      ],
+    }),
+  );
+  await open();
+  const choice = screen.getByRole("combobox", { name: "Saved submissions" });
+  fireEvent.change(choice, { target: { value: "1" } });
+  expect(get("B1")).toHaveValue("8");
+  expect(get("B1")).toHaveAttribute("readonly");
+  expect(screen.getByText(/Teacher grade.*8.*10/)).toBeVisible();
+  fireEvent.change(choice, { target: { value: "" } });
+  expect(get("B1")).toHaveValue("12");
+  expect(get("B1")).not.toHaveAttribute("readonly");
+  vi.unstubAllGlobals();
+});

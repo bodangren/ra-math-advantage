@@ -138,6 +138,7 @@ describe("GET /api/teacher/submission-detail", () => {
     expect(mockFetchInternalQuery).toHaveBeenLastCalledWith(
       "internal.teacher.getSubmissionDetail",
       {
+        teacherId: "teacher_profile_1",
         studentId: "student_profile_1",
         lessonId: "lesson_1",
         studentName: "Alice",

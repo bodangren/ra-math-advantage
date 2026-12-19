@@ -55,6 +55,56 @@ const twoStudents: GradebookRow[] = [
 // ---------------------------------------------------------------------------
 
 describe("GradebookGrid rendering", () => {
+  it("displays the server grade when refreshed rows arrive", () => {
+    const { rerender } = render(
+      <GradebookGrid rows={twoStudents} lessons={lessons} unitNumber={1} />,
+    );
+    const refreshed = twoStudents.map((row) => ({
+      ...row,
+      cells: row.cells.map((cell) => ({
+        ...cell,
+        assessment:
+          row.studentId === "s1" && cell.lesson.orderIndex === 4
+            ? { completed: true, score: 3, maxScore: 4 }
+            : null,
+      })),
+    }));
+    rerender(<GradebookGrid rows={refreshed} lessons={lessons} unitNumber={1} />);
+    expect(screen.getByText("A: 3/4")).toBeVisible();
+  });
+
+  it.each([1, 11])("shows each assessment's grade or review status in lesson %i", (order) => {
+    const row = {
+      ...twoStudents[0],
+      cells: [
+        {
+          ...makeCell(order),
+          assessments: [
+            {
+              activityId: "wb",
+              title: "Ledger",
+              status: "submitted" as const,
+              isWorkbook: true,
+              score: null,
+              maxScore: null,
+            },
+            {
+              activityId: "quiz",
+              title: "Journal quiz",
+              status: "graded" as const,
+              isWorkbook: false,
+              score: 0,
+              maxScore: 7,
+            },
+          ],
+        },
+      ],
+    };
+    render(<GradebookGrid rows={[row]} lessons={[makeLesson(order)]} unitNumber={1} />);
+    expect(screen.getByText("Ledger · Pending teacher review")).toBeVisible();
+    expect(screen.getByText("Journal quiz · 0/7")).toBeVisible();
+  });
+
   it("renders student names", () => {
     render(<GradebookGrid rows={twoStudents} lessons={lessons} unitNumber={1} />);
     expect(screen.getByText("Alice Brown")).toBeInTheDocument();

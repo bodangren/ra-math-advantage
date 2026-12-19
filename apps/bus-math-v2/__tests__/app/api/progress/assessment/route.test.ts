@@ -127,6 +127,17 @@ describe("POST /api/progress/assessment", () => {
     });
   });
 
+  it("requires the workbook submission route for spreadsheet evaluation", async () => {
+    mockFetchInternalQuery.mockResolvedValue({
+      ...baseActivity,
+      componentKey: "spreadsheet-evaluator",
+      props: { teacherReview: true },
+    });
+    const response = await POST(buildRequest({ activityId: baseActivity.id, answers: { C1: 12 } }));
+    expect(response.status).toBe(400);
+    expect(mockFetchInternalMutation).toHaveBeenCalledTimes(1);
+  });
+
   it("accepts omitted optional fields from Convex", async () => {
     mockFetchInternalQuery.mockResolvedValue({
       ...baseActivity,

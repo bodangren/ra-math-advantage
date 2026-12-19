@@ -3,6 +3,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mockRequireActiveRequestSessionClaims = vi.fn();
 const mockFetchInternalQuery = vi.fn();
 
+vi.mock("@math-platform/ai-tutoring", () => ({ resolveStructuredProviderFromEnv: () => null }));
+
 vi.mock("@/lib/auth/server", () => ({
   requireActiveRequestSessionClaims: mockRequireActiveRequestSessionClaims,
 }));
@@ -12,7 +14,6 @@ vi.mock("@/lib/convex/server", () => ({
   internal: {
     activities: {
       getSpreadsheetResponse: "internal.activities.getSpreadsheetResponse",
-      getSpreadsheetAttempts: "internal.activities.getSpreadsheetAttempts",
       getProfileByUserId: "internal.activities.getProfileByUserId",
       getProfileById: "internal.activities.getProfileById",
     },
@@ -85,19 +86,18 @@ describe("GET /api/activities/spreadsheet/[activityId]/submit", () => {
   });
 
   it("returns spreadsheet replay for own student", async () => {
-    mockFetchInternalQuery
-      .mockResolvedValueOnce({ role: "student" })
-      .mockResolvedValueOnce({
-        studentId: "student_profile_1",
-        spreadsheetData: [["1", "2"]],
-        draftData: [["3", "4"]],
-        isCompleted: true,
-        maxAttempts: 3,
-        lastValidationResult: { isValid: true },
-        submittedAt: 1700000000000,
-        updatedAt: 1700000000000,
-      })
-      .mockResolvedValueOnce([]);
+    mockFetchInternalQuery.mockResolvedValueOnce({ role: "student" }).mockResolvedValueOnce({
+      studentId: "student_profile_1",
+      spreadsheetData: [["1", "2"]],
+      draftData: [["3", "4"]],
+      isCompleted: true,
+      maxAttempts: 3,
+      attempts: 0,
+      attemptHistory: [],
+      lastValidationResult: { isValid: true },
+      submittedAt: 1700000000000,
+      updatedAt: 1700000000000,
+    });
 
     const response = await GET(buildRequest("activity_1"), {
       params: Promise.resolve({ activityId: "activity_1" }),
@@ -130,8 +130,7 @@ describe("GET /api/activities/spreadsheet/[activityId]/submit", () => {
         lastValidationResult: null,
         submittedAt: null,
         updatedAt: null,
-      })
-      .mockResolvedValueOnce([]);
+      });
 
     const response = await GET(buildRequest("activity_1", { studentId: "student_profile_1" }), {
       params: Promise.resolve({ activityId: "activity_1" }),

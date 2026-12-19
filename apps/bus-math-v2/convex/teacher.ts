@@ -1,4 +1,5 @@
 import { internalQuery, type QueryCtx } from "./_generated/server";
+import { workbookEnrollmentStart, teacherWorkbookReview } from "./workbookReview";
 import type { Doc, Id } from "./_generated/dataModel";
 import { v } from "convex/values";
 import { buildDeterministicSummary } from "../lib/practice/error-analysis";
@@ -78,9 +79,13 @@ interface SubmissionEvidence {
   teacherVerified?: boolean;
   activityId: string;
   activityTitle: string;
+  earlierVersion?: number;
   componentKey: string;
   submittedAt: string;
   spreadsheetData?: unknown;
+  attemptId?: string;
+  validationResult?: Doc<"spreadsheet_submission_attempts">["validationResult"];
+  review?: ReturnType<typeof teacherWorkbookReview>;
   submissionData?: PracticeSubmissionEvidence | Record<string, unknown>;
   attemptNumber?: number;
   score?: number | null;
@@ -630,28 +635,48 @@ export const getTeacherGradebookData = internalQuery({
 
     const activityIds = new Set(rawActivities.map((activity) => activity.id));
 
+    const activities = new Map(
+      await Promise.all([...activityIds].map(async (id) => [id, await ctx.db.get(id)] as const)),
+    );
     const rawActivitySubmissions = (
       await Promise.all(
-        students.map((student) =>
-          ctx.db
+        students.map(async (student) => {
+          const submissions = await ctx.db
             .query("activity_submissions")
             .withIndex("by_user", (q) => q.eq("userId", student._id))
-            .collect(),
-        ),
+            .collect();
+          let start: number | null | undefined;
+          const authorized = [];
+          for (const submission of submissions) {
+            const activity = activities.get(submission.activityId);
+            if (!activity) continue;
+            const isWorkbook =
+              activity.componentKey === "spreadsheet-evaluator" &&
+              activity.props.teacherReview === true;
+            if (isWorkbook) {
+              if (start === undefined)
+                start = await workbookEnrollmentStart(ctx, args.userId, student._id);
+              if (start === null || submission.submittedAt < start) continue;
+            }
+            authorized.push({
+              id: submission._id,
+              userId: submission.userId,
+              activityId: submission.activityId,
+              activityTitle: activity.displayName,
+              isWorkbook,
+              submittedAt: submission.submittedAt,
+              attemptOrdinal: submission.attemptOrdinal,
+              mode: submission.submissionData.mode,
+              status: submission.submissionData.status,
+              score: submission.score ?? null,
+              maxScore: submission.maxScore ?? null,
+              gradedAt: submission.gradedAt ?? null,
+            });
+          }
+          return authorized;
+        }),
       )
-    )
-      .flat()
-      .filter((submission) => activityIds.has(submission.activityId))
-      .map((submission) => ({
-        id: submission._id,
-        userId: submission.userId,
-        activityId: submission.activityId,
-        mode: submission.submissionData.mode,
-        status: submission.submissionData.status,
-        score: submission.score ?? null,
-        maxScore: submission.maxScore ?? null,
-        gradedAt: submission.gradedAt ?? null,
-      }));
+    ).flat();
 
     return assembleGradebookRows(
       rawStudents,
@@ -797,11 +822,22 @@ export const getTeacherLessonMonitoringData = internalQuery({
 
 export const getSubmissionDetail = internalQuery({
   args: {
+    teacherId: v.optional(v.id("profiles")),
     studentId: v.id("profiles"),
     lessonId: v.id("lessons"),
     studentName: v.string(),
   },
   handler: async (ctx, args) => {
+    if (args.teacherId) {
+      const teacher = await getAuthorizedTeacher(ctx, args.teacherId);
+      const student = await ctx.db.get(args.studentId);
+      if (
+        !teacher ||
+        student?.role !== "student" ||
+        student.organizationId !== teacher.organizationId
+      )
+        return null;
+    }
     const lesson = await ctx.db.get(args.lessonId);
     if (!lesson) return null;
 
@@ -838,15 +874,31 @@ export const getSubmissionDetail = internalQuery({
       for (const id of await listPhaseActivityIds(ctx, phase._id))
         phaseByActivityId.set(id, phase.phaseNumber);
     }
+    // Older evidence remains visible to teachers. Only current phase IDs count for progress.
+    const earlierVersionById = new Map<string, number>();
+    if (args.teacherId) {
+      const lastPhaseNumber = Math.max(...rawPhases.map((phase) => phase.phaseNumber));
+      for (const old of lessonVersions
+        .filter((row) => row.version < lessonVersion.version)
+        .sort((a, b) => b.version - a.version)) {
+        const phases = ctx.db
+          .query("phase_versions")
+          .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", old._id));
+        for await (const phase of phases) {
+          const phaseNumber = rawPhases.some((current) => current.phaseNumber === phase.phaseNumber)
+            ? phase.phaseNumber
+            : lastPhaseNumber;
+          for (const id of await listPhaseActivityIds(ctx, phase._id)) {
+            if (phaseByActivityId.has(id)) continue;
+            phaseByActivityId.set(id, phaseNumber);
+            earlierVersionById.set(id, old.version);
+          }
+        }
+      }
+    }
     const activityIds = [...phaseByActivityId.keys()] as Id<"activities">[];
     if (activityIds.length > 0) {
-      const [, spreadsheetAttempts, practiceRows, activityRows] = await Promise.all([
-        ctx.db
-          .query("student_spreadsheet_responses")
-          .withIndex("by_student", (q) => q.eq("studentId", args.studentId))
-          .filter((q) => q.or(...activityIds.map((id) => q.eq(q.field("activityId"), id))))
-          .collect(),
-
+      const [spreadsheetAttempts, practiceRows, activityRows] = await Promise.all([
         ctx.db
           .query("spreadsheet_submission_attempts")
           .withIndex("by_student", (q) => q.eq("studentId", args.studentId))
@@ -867,9 +919,21 @@ export const getSubmissionDetail = internalQuery({
         ),
       ]);
 
+      // Workbook attempts supply both the original grid and its review. Do not repeat
+      // their assessment rows as practice evidence, including for other teachers.
+      const workbookSubmissions = new Set<Id<"activity_submissions">>();
+      const scores = new Map(practiceRows.map((row) => [row._id, row.score]));
       // Group attempts by activity ID
       const attemptsByActivityId = new Map<string, typeof spreadsheetAttempts>();
+      const start =
+        args.teacherId && spreadsheetAttempts.some((attempt) => attempt.workbook)
+          ? await workbookEnrollmentStart(ctx, args.teacherId, args.studentId)
+          : null;
       for (const attempt of spreadsheetAttempts) {
+        if (attempt.workbook) {
+          workbookSubmissions.add(attempt.workbook.submissionId);
+          if (start === null || attempt.submittedAt < start) continue;
+        }
         const activityId = attempt.activityId;
         const existing = attemptsByActivityId.get(activityId) ?? [];
         existing.push(attempt);
@@ -886,8 +950,12 @@ export const getSubmissionDetail = internalQuery({
       >();
       for (const [activityId, activity] of activityRows) {
         if (!activity) continue;
+        const earlierVersion = earlierVersionById.get(activityId);
         activityById.set(String(activityId), {
-          displayName: activity.displayName,
+          displayName:
+            earlierVersion === undefined
+              ? activity.displayName
+              : `${activity.displayName} (earlier lesson version ${earlierVersion})`,
           componentKey: activity.componentKey,
           stableActivityId: activity.stableActivityId,
         });
@@ -902,7 +970,7 @@ export const getSubmissionDetail = internalQuery({
 
         // Set the latest attempt as the phase's spreadsheet data
         const latestAttempt = attempts[attempts.length - 1];
-        if (latestAttempt?.spreadsheetData) {
+        if (latestAttempt?.spreadsheetData && !earlierVersionById.has(activityId)) {
           spreadsheetByPhaseNumber.set(phaseNum, latestAttempt.spreadsheetData);
         }
 
@@ -915,11 +983,17 @@ export const getSubmissionDetail = internalQuery({
             teacherFeedbackOverride?: string | null;
           } = {
             kind: "spreadsheet",
+            earlierVersion: earlierVersionById.get(activityId),
             activityId,
             activityTitle: activity?.displayName ?? "Spreadsheet activity",
             componentKey: activity?.componentKey ?? "spreadsheet",
             submittedAt: new Date(attempt.submittedAt).toISOString(),
             spreadsheetData: attempt.spreadsheetData,
+            attemptId: attempt._id,
+            validationResult: attempt.validationResult,
+            review:
+              attempt.workbook &&
+              teacherWorkbookReview(attempt.workbook, scores.get(attempt.workbook.submissionId)),
             attemptNumber: attempt.attemptNumber,
             aiFeedback: attempt.aiFeedback,
             teacherScoreOverride: attempt.teacherScoreOverride,
@@ -934,6 +1008,7 @@ export const getSubmissionDetail = internalQuery({
 
       const latestPracticeByActivity = new Map<string, (typeof practiceRows)[number]>();
       for (const row of practiceRows) {
+        if (workbookSubmissions.has(row._id)) continue;
         const current = latestPracticeByActivity.get(row.activityId);
         if (!current) {
           latestPracticeByActivity.set(row.activityId, row);
@@ -960,6 +1035,7 @@ export const getSubmissionDetail = internalQuery({
           | Record<string, unknown>;
         const evidence: SubmissionEvidence = {
           kind: "practice",
+          earlierVersion: earlierVersionById.get(activityId),
           submissionId: String(row._id),
           stableActivityId: activity?.stableActivityId,
           teacherVerified: row.gradedBy !== undefined,
@@ -1010,7 +1086,11 @@ export const getSubmissionDetail = internalQuery({
     const practiceEnvelopes = [];
     for (const evidenceList of evidenceByPhaseNumber.values()) {
       for (const evidence of evidenceList) {
-        if (evidence.kind === "practice" && evidence.submissionData) {
+        if (
+          evidence.earlierVersion === undefined &&
+          evidence.kind === "practice" &&
+          evidence.submissionData
+        ) {
           const data = evidence.submissionData as Record<string, unknown>;
           if (data.contractVersion === "practice.v1") {
             practiceEnvelopes.push(data);

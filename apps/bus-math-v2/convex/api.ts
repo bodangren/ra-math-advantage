@@ -18,21 +18,13 @@ export const getProfile = internalQuery({
 export const getLessonBySlugOrId = query({
   args: { identifier: v.string() },
   handler: async (ctx, args) => {
-    let lesson = null;
-    try {
-      lesson = await ctx.db.get(args.identifier as Id<"lessons">);
-    } catch {
-      // Not a valid ID, try slug
-    }
-
-    if (!lesson) {
-      lesson = await ctx.db
-        .query("lessons")
-        .withIndex("by_slug", (q) => q.eq("slug", args.identifier))
-        .unique();
-    }
-
-    return lesson;
+    const lessonId = ctx.db.normalizeId("lessons", args.identifier);
+    const lesson = lessonId ? await ctx.db.get(lessonId) : null;
+    if (lesson) return lesson;
+    return ctx.db
+      .query("lessons")
+      .withIndex("by_slug", (q) => q.eq("slug", args.identifier))
+      .unique();
   },
 });
 
