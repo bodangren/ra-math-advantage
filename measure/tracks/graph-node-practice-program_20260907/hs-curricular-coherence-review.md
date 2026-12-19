@@ -237,6 +237,14 @@ Local demonstration accounts verified the saved results for 1.1 Example 1 (7/8),
 
 All 211 focused tests passed. The full IM3 run passed 7,970 tests. It skipped the same two symbolic equivalence cases and three viewport cases. All 16 report tests passed. The curriculum audit, app build, package build, type checks, formatting, lint and Measure checks passed. The local demonstration did not join profiles or measure a correlation with school results.
 
+### AP Precalculus teacher guides on 20 December
+
+The [first 14 guides](../../../apps/pre-calculus/curriculum/README.md#lesson-answer-guides) cover 35 Guided questions, 48 Independent questions, 14 exit tickets and one optional system. Each guide identifies a possible error and tests one earlier operation. Use a worked step only if the student needs it. Ask for a new attempt and return to the named question. The check gives no automatic credit.
+
+The review corrected the half-cycle label in Topic 3.1. In the clock example J is the minimum. In the car example J is the maximum. The [periodic relationship objectives](https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf#page=89) separate construction and interpretation. On day 9 students use the [unit circle](https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf#page=93) to construct both graphs. Day 10 checks [graph features](https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf#page=94).
+
+Separate reviews verified the calculations and return steps. The 17 new checks failed before the repair. The isolated run then passed 436 curriculum tests, formatting, lint, type checks, the health check and both builds. The local source inventory still needs the three missing files.
+
 ### AP Precalculus written work and course revisions on 20 December
 
 The [lesson sources](../../../apps/pre-calculus/curriculum/modules) and local lesson records agree on all seven sections of each revised topic. The 14 topics use version 3. Keep the earlier edition with each saved response.
