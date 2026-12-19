@@ -1,6 +1,6 @@
 # Review report for the continuous math knowledge graph
 
-Audit on 15 December 2026 · Updated on 19 December 2026 · Graph Node Practice Program · Tasks 3.4 and 3.6
+Audit on 15 December 2026 · Updated on 19 December 2026 · Graph Node Practice Program · Tasks 3.3, 3.4 and 3.6
 
 ## Summary
 
@@ -72,6 +72,18 @@ The signed-in teacher and student saw the same result in each case. Each check g
 
 A new IM1 or IM2 classroom has no approved skill and blueprint pair for these pilots. The IM1 module seeds contain text sections. The IM2 seeds create draft lesson versions. Review the actual content, its skill binding and the lesson version before enabling graded work. An app build or a successful login cannot confirm access to a graded activity.
 
+### Lesson checks for Task 3.3
+
+**IM3 Lesson 5.4.** The [lesson notes and teacher key](../../../apps/integrated-math-3/curriculum/modules/module-5-lesson-4) correct the term indices, the alternating series and the balloon calculation. Example 7 shows why the middle terms cancel. Ask the student to derive the sum with new symbols and explain the case of ratio 1. The independent check has sum 55. Review the derivation separately for [A-SSE.B.4](https://www.thecorestandards.org/Math/Content/HSA/SSE/B/4/). The activity scores the mileage calculation. All six formula fields accept either subtraction order if both signs agree. The grader checks exact ratios separately from rounded measurements.
+
+**IM3 Lesson 8.4.** [Example 2](../../../apps/integrated-math-3/curriculum/modules/module-8-lesson-4) uses a probability distribution. The mean is 39.3125 dollars per winning wrapper. For the token game, the break-even fee is 82 cents. A one-dollar fee gives a mean loss of 18 cents per draw. Ask the student to explain why one draw can differ from the mean. The automatic score checks the probabilities and the expected prize. A wrong mean can still give 4 of 5 points. Check the interpretation separately for [S-MD.A.2 (+)](https://www.thecorestandards.org/Math/Content/HSS/MD/A/2/). The event probabilities in IM2 Lesson 7.6 do not establish this skill. The shared placement still needs review.
+
+The six new IM3 sections give instructions for work on paper. The teacher reviews the work separately. Repeating the lesson update leaves the activity IDs and scores in place. It rejects conflicting section text. A local teacher preview at widths of 390 and 1,280 pixels showed the six tasks. The formulas stayed in their paragraphs. The table showed all eight prize rows. No practice submission was necessary for the preview. Both apps now load matching KaTeX code and styles. In the final IM3 phone check, the subscript stayed with the variable. One period started a new line. No text was clipped.
+
+**AP Precalculus Topic 3.9.** The [lesson and teacher key](../../../apps/pre-calculus/curriculum/topics/unit-3-topic-3.9.md) cover objective 3.9.A. Students restrict each function, exchange the coordinates and construct three inverse graphs. For a unit-circle point with coordinates (x, y), the point for the inverse cosine of −x has coordinates (−x, |y|). The app accepts text. Inspect the drawings on paper. Check the endpoints of inverse sine and cosine. Check the two horizontal asymptotes of inverse tangent. The primary link is [HSF-TF.B.6 (+)](https://www.thecorestandards.org/Math/Content/HSF/TF/B/6/). HSF-BF.B.4 supports the work. The evaluation quiz cannot establish graph construction. The course graph links remain drafts.
+
+Reusing version 2 placed an old answer under a new question in a local classroom. Version 3 now uses seven different phases. The signed-in student saw only the current questions and responses. All three diagrams loaded. The teacher saw both sets of work under distinct titles. A second classroom check confirmed that version 2 kept its questions and two standard links. Repeating the update kept seven phases and two links on each version. No school data changed.
+
 ### Reporting and acceleration limits
 
 IM3 reports use the required published phases. Phase completion no longer accepts a standard from the browser. The student export uses only graded activities specific to the lesson. A zero score and missing evidence have different meanings. The teacher can filter dated work by strand. The report shows up to 40 submissions per page. Older work can lack help records. Do not count it as confirmed independent work.
@@ -80,7 +92,7 @@ All 201 assigned IM3 tasks match 126 skills. The teacher view distinguishes 71 d
 
 Shared code now requires a reviewed skill match between two courses. It preserves the time of the observation. It rejects indirect evidence and a prior success that a later scored error contradicts. Use the score and date from the same observation. All 4,787 existing cross-course equivalences in the local graphs are drafts. None authorize transfer. No app uses this check to skip a lesson. Release the reviewed graph and verify identity and evidence across courses before enabling automatic acceleration.
 
-The isolated workspace passed format, lint, type, package build and Measure checks. All four course builds passed. The full IM1 and IM2 suites passed 566 and 420 tests. The focused runs passed 540 IM3 tests and 67 AP Precalculus tests. The knowledge space package passed 744 tests. The affected shared activity passed 12 tests.
+The isolated workspace passed format, lint, type, package build and Measure checks. All four course builds passed. The full IM1 and IM2 suites passed 566 and 420 tests. The focused runs passed 612 IM3 tests and 472 AP Precalculus tests. The AP Precalculus source inventory skipped one check because the local Passwater files were absent. The knowledge space package passed 744 tests. The affected shared activity passed 12 tests. The shared lesson renderer passed two tests. The focused coverage runs exercised all ten changed lines with executable statements in the lesson and seed files that the coverage tool measured. They do not measure the accuracy of the lesson text.
 
 The local report passed 11 browser tests. They cover 65 prerequisite links, 74 component checks and all 12 Integrated Math MAP Growth areas. All 232 Common Core codes match the table. The report checks 38 parent relationships. The course filter now identifies 46 component links that appeared to be direct. The report no longer sends 113 MAP rows to an unrelated check. Generated numbers checked the calculations. Confirm the school test version and use matched school results before reporting a correlation.
 
@@ -110,7 +122,7 @@ Of 433 objectives, 348 have both direct matches. Another 44 have only a Worked e
 **Priority for instruction**
 
 1. Restore the error and return path. Keep direct evidence for unaffected steps. Test a student who enters a later course.
-2. Check IM2 complex numbers and IM3 geometry before the relevant course test. Check the IM2 circle construction and grouping tasks. Verify the IM3 series derivation and expected value tasks.
+2. Check IM2 complex numbers and IM3 geometry before the relevant course test. Check the IM2 circle construction and grouping tasks. Use the IM3 teacher checks for the series derivation and expected value tasks.
 3. Check the seven APPC objectives listed under source coverage. Verify the required representation, conditions and independent response before credit. Check the remaining lesson gaps in all four courses.
 4. Use the [practice component audit](./hs-practice-component-audit.md) to check delivery. A graph placement alone cannot show that all three practice modes work.
 
@@ -327,8 +339,8 @@ I counted an objective as direct only if at least one placement has status `dire
 
 - IM1-M07-O05 has evidence in 5.2 and 12.8 in the separate cross-module list. Reuse it. Do not create a duplicate skill.
 - IM2 has 12 school objectives without a direct Worked match. Circle construction and factoring by grouping lack both direct matches. Lessons 1.5 and 5.8 lack a matching school objective. Five skill placements have unverified scope. The crosswalk confirms only one IM2 textbook module opener.
-- Check IM3 geometric-series derivation and expected outcomes against the later Independent tasks. Calculating a sum and deriving its formula require different evidence.
-- APPC 2.6.A, 3.9.A, 4.5.A, 4.8.D, 4.9.A, 4.14.A, and 4.14.B lack both direct matches. Check combined and partial evidence first. For example, 4.8.D has a separate combined record for vector magnitude and angle. The 4.14 skill describes future and steady states. Verify past states separately.
+- The IM3 source gaps now have local tasks for the geometric series and expected value. See [Lesson checks for Task 3.3](#lesson-checks-for-task-33). The counts above refer to the original crosswalk.
+- APPC 2.6.A, 3.9.A, 4.5.A, 4.8.D, 4.9.A, 4.14.A, and 4.14.B lacked both direct matches in the original crosswalk. Topic 3.9 now has a local graph construction task. Check combined and partial evidence first. For example, 4.8.D has a separate combined record for vector magnitude and angle. The 4.14 skill describes future and steady states. Verify past states separately.
 
 ## Recommended acceptance checks
 
