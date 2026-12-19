@@ -138,10 +138,16 @@ function runtime(mode = "independent_practice") {
     },
   };
 }
+async function readItems(t: ReturnType<typeof runtime>) {
+  const result = await getApprovedPilotHandler(t.ctx as never, "student" as never, approved);
+  if (!Array.isArray(result)) throw new Error("Unexpected practice completion");
+  return result;
+}
+
 describe("IM2 perpendicular-bisector pilot", () => {
   it("projects fresh equations after a miss, protects stale tabs, and replays exact receipts", async () => {
     const t = runtime();
-    const read = () => getApprovedPilotHandler(t.ctx as never, "student" as never, approved);
+    const read = () => readItems(t);
     const save = (changes: Record<string, unknown>) =>
       submitBoundedPracticeHandler(t.ctx as never, { ...t.args, ...changes } as never, approved);
     const first = (await read())[2];
@@ -199,7 +205,7 @@ describe("IM2 perpendicular-bisector pilot", () => {
 
   it("skips repeated instructional equations, including aliases at another difficulty", async () => {
     const t = runtime();
-    const read = () => getApprovedPilotHandler(t.ctx as never, "student" as never, approved);
+    const read = () => readItems(t);
     t.tables.activities[1].generatorSeed = 305;
     t.tables.activities[1].generatorDifficulty = 0;
     t.tables.activities[2].generatorSeed = 440;
@@ -215,7 +221,7 @@ describe("IM2 perpendicular-bisector pilot", () => {
 
   it("keeps the first seed as the boundary and allows practice corrections on the last question", async () => {
     const t = runtime();
-    const read = () => getApprovedPilotHandler(t.ctx as never, "student" as never, approved);
+    const read = () => readItems(t);
     const save = (changes: Record<string, unknown>) =>
       submitPilotHandler(t.ctx as never, { ...t.args, ...changes } as never, approved);
     await save({ rawResponse: "0" });
@@ -278,7 +284,7 @@ describe("IM2 perpendicular-bisector pilot", () => {
         attemptOrdinal: i,
         idempotencyKey: "old" + i,
       });
-    const next = (await getApprovedPilotHandler(t.ctx as never, "student" as never, approved))[2];
+    const next = (await readItems(t))[2];
     expect(next).toMatchObject({
       attemptNumber: 961,
       prompt: generatePerpendicularBisector({ nodeId, seed: 440, difficulty: 1 }).prompt,
@@ -305,7 +311,9 @@ describe("IM2 perpendicular-bisector pilot", () => {
       score: 1,
       evidencePersisted: true,
     });
-    expect(await getApprovedPilotHandler(t.ctx as never, "student" as never, approved)).toEqual([]);
+    expect(await getApprovedPilotHandler(t.ctx as never, "student" as never, approved)).toBe(
+      "complete",
+    );
   });
 
   it("preserves the perpendicular-bisector node identity", () => {
@@ -453,7 +461,7 @@ describe("IM2 perpendicular-bisector pilot", () => {
     );
     expect(t.tables.activity_submissions).toEqual([]);
   });
-  it("grades raw responses and writes one exact-node evidence row on replay", async () => {
+  it("writes one exact-node receipt on replay and checks it again on reload", async () => {
     const t = runtime();
     t.tables.learning_evidence.push({
       _id: "teacher-evidence",
@@ -479,6 +487,56 @@ describe("IM2 perpendicular-bisector pilot", () => {
       nodeId,
       mode: "independent_practice",
     });
+    const read = (publication = approved) =>
+      getApprovedPilotHandler(t.ctx as never, "student" as never, publication);
+    const saved = structuredClone(t.tables);
+    expect(await read()).toBe("complete");
+    expect(await read()).toBe("complete");
+    expect(t.tables).toEqual(saved);
+    expect(await getApprovedPilotHandler(t.ctx as never, "student" as never)).toEqual([]);
+    expect(
+      await read({
+        ...approved,
+        nodes: [{ ...approved.nodes[0], independentPracticeReady: false }],
+      }),
+    ).toEqual([]);
+    expect(
+      await read({
+        ...approved,
+        blueprints: [{ ...approved.blueprints[0], metadata: { independentPracticeReady: false } }],
+      }),
+    ).toEqual([]);
+    t.tables.activities[1].approval.status = "rejected";
+    expect(await read()).toEqual([]);
+    t.tables.activities[1].approval.status = "approved";
+    t.tables.activities[0].srsEligible = false;
+    expect(await read()).toEqual([]);
+    t.tables.activities[0].srsEligible = true;
+    t.tables.auth_credentials[0].isActive = false;
+    expect(await read()).toEqual([]);
+    t.tables.auth_credentials[0].isActive = true;
+    const receipt = t.tables.learning_evidence[1];
+    for (const change of [
+      { learnerId: "someone-else" },
+      { activityId: nodeId + ".guided_practice" },
+      { submissionId: "another-submission" },
+      { idempotencyKey: "another-key" },
+      { attemptOrdinal: 2 },
+      { masteryBearing: false },
+      { gradedEvidence: { score: 0, maxScore: 1, isCorrect: true } },
+    ]) {
+      t.tables.learning_evidence[1] = { ...receipt, ...change };
+      expect(await read()).toHaveLength(3);
+    }
+    t.tables.learning_evidence[1] = receipt;
+    const response = t.tables.activity_submissions[0].submissionData;
+    for (const change of [{ hintsUsed: 1 }, { revealStepsSeen: 1 }, { correction: true }]) {
+      t.tables.activity_submissions[0].submissionData = { ...response, ...change };
+      expect(await read()).toHaveLength(3);
+    }
+    t.tables.activity_submissions[0].submissionData = response;
+    response.seed = -1;
+    expect(await read()).toEqual([]);
   });
   it("stores guided assistance without mastery evidence", async () => {
     const t = runtime("guided_practice");
@@ -824,7 +882,9 @@ describe("IM2 real pilot evidence flow", () => {
         approved,
       ),
     ).rejects.toThrow("stale_question");
-    expect(await getApprovedPilotHandler(t.ctx as never, "student" as never, approved)).toEqual([]);
+    expect(await getApprovedPilotHandler(t.ctx as never, "student" as never, approved)).toBe(
+      "complete",
+    );
   });
 });
 

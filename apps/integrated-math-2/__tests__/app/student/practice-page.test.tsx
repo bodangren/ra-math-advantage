@@ -12,7 +12,8 @@ vi.mock("@/lib/convex/server", () => ({
   },
 }));
 vi.mock("@/components/student/PerpendicularBisectorPilot", () => ({
-  PerpendicularBisectorPilot: () => <input aria-label="Pilot answer" />,
+  PerpendicularBisectorPilot: ({ items }: { items: unknown[] }) =>
+    items.length ? <input aria-label="Pilot answer" /> : <p>This practice is not available.</p>,
 }));
 vi.mock("@/components/student/TriangleOrderingPractice", () => ({
   TriangleOrderingPractice: () => <input aria-label="Triangle answer" />,
@@ -22,6 +23,20 @@ it("loads both bounded practices", async () => {
   q.mockResolvedValue([]);
   expect(await Page()).toBeTruthy();
   expect(q).toHaveBeenCalledTimes(2);
+});
+it("shows only confirmed bisector completion on reload and keeps triangle work", async () => {
+  q.mockResolvedValue([]);
+  const page = render(await Page());
+  expect(screen.getByText("This practice is not available.")).toBeInTheDocument();
+  expect(screen.queryByText("Practice complete.")).not.toBeInTheDocument();
+  fireEvent.change(screen.getByLabelText("Triangle answer"), { target: { value: "keep" } });
+  q.mockImplementation(async (key) => (key === "p" ? "complete" : []));
+  page.rerender(await Page());
+  expect(q).toHaveBeenCalledWith("p", { userId: "s" });
+  expect(screen.getByRole("status")).toHaveTextContent("Practice complete.");
+  expect(screen.queryByText("This practice is not available.")).not.toBeInTheDocument();
+  expect(screen.queryByLabelText("Pilot answer")).not.toBeInTheDocument();
+  expect(screen.getByLabelText("Triangle answer")).toHaveValue("keep");
 });
 it("remounts only the pilot when its Independent question changes", async () => {
   const independent = {

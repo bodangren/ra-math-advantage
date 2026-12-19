@@ -50,6 +50,15 @@ export function isPilotPublished(publication: Publication = currentPublication) 
 }
 const modes = ["worked_example", "guided_practice", "independent_practice"] as const;
 
+function pilotCreditEnabled(publication: Publication, activity: Doc<"activities">) {
+  return (
+    activity.srsEligible === true &&
+    publication.nodes.find((row) => row.id === nodeId)?.independentPracticeReady === true &&
+    publication.blueprints.find((row) => row.nodeId === nodeId)?.metadata
+      ?.independentPracticeReady === true
+  );
+}
+
 export const getProfileByUsername = internalQuery({
   args: { username: v.string() },
   handler: async (ctx, args) => {
@@ -173,13 +182,6 @@ async function nextIndependentQuestion(
   evidence: Doc<"learning_evidence">[],
 ) {
   const independent = rows[2];
-  for (const receipt of evidence) {
-    if (receipt.origin !== "mastery_advantage" || receipt.gradedEvidence?.isCorrect !== true)
-      continue;
-    const submission = await ctx.db.get(receipt.submissionId);
-    if (submission?.activityId === independent._id && hasPilotReceipt(receipt, submission))
-      return null;
-  }
   let base = independent.generatorSeed!;
   if (prior) {
     // Keep the original stopping point if the approved starting seed changes.
@@ -206,6 +208,14 @@ async function nextIndependentQuestion(
         return null;
     }
     base = first!.submissionData.seed;
+    for (const receipt of evidence) {
+      if (receipt.origin !== "mastery_advantage" || receipt.gradedEvidence?.isCorrect !== true)
+        continue;
+      const submission =
+        receipt.submissionId === prior._id ? prior : await ctx.db.get(receipt.submissionId);
+      if (submission?.activityId === independent._id && hasPilotReceipt(receipt, submission))
+        return "complete" as const;
+    }
   }
   // 137 and 960 are coprime. Change coefficients as well as the solution before repeating.
   const advance = (seed: number) => (seed + 137) % 960;
@@ -243,6 +253,7 @@ export async function getApprovedPilotHandler(
     prior,
     userId ? await pilotEvidence(ctx, userId) : [],
   );
+  if (question === "complete") return pilotCreditEnabled(publication, rows[2]) ? question : [];
   if (!question || question.seed === null) return [];
   const { seed, lastQuestion } = question;
   return rows.map((row) => ({
@@ -289,7 +300,7 @@ const pilotItemValidator = v.object({
 });
 export const getApprovedPerpendicularBisectorPilot = internalQuery({
   args: { userId: v.id("profiles") },
-  returns: v.array(pilotItemValidator),
+  returns: v.union(v.literal("complete"), v.array(pilotItemValidator)),
   handler: (ctx, args) => getApprovedPilotHandler(ctx, args.userId),
 });
 
@@ -597,7 +608,8 @@ export async function submitPilotHandler(
       : await pilotEvidence(ctx, args.userId, key);
   if (rows) {
     const question = await nextIndependentQuestion(ctx, rows, prior, history);
-    if (!question || args.attemptNumber !== attemptOrdinal) throw new ConvexError("stale_question");
+    if (!question || question === "complete" || args.attemptNumber !== attemptOrdinal)
+      throw new ConvexError("stale_question");
     if (question.seed !== null && args.prompt === pilotPrompt(activity, question.seed)) {
       seed = question.seed;
     } else if (
@@ -656,10 +668,6 @@ export async function submitPilotHandler(
     idempotencyKey: key,
     masteryContractVersion: LEARNING_EVIDENCE_CONTRACT_VERSION,
   });
-  const blueprint = publication.blueprints.find((row) => row.nodeId === nodeId);
-  const graphReady =
-    publication.nodes.find((row) => row.id === nodeId)?.independentPracticeReady === true &&
-    blueprint?.metadata?.independentPracticeReady === true;
   const evidenceCandidate = learningEvidenceV1Schema.parse({
     contractVersion: LEARNING_EVIDENCE_CONTRACT_VERSION,
     nodeId,
@@ -695,8 +703,7 @@ export async function submitPilotHandler(
   });
   const evidenceAllowed =
     !correction &&
-    graphReady &&
-    activity.srsEligible === true &&
+    pilotCreditEnabled(publication, activity) &&
     activity.learningEvidenceMode === "independent_practice" &&
     args.hintsUsed === 0 &&
     args.revealStepsSeen === 0 &&
