@@ -10,10 +10,13 @@ const phaseCompleteBodySchema = z.object({
   phaseNumber: z.number({ message: "phaseNumber must be a number" }),
   timeSpent: z.number({ message: "timeSpent must be a number" }).nonnegative(),
   idempotencyKey: z.string().trim().min(1, "idempotencyKey is required"),
-  linkedStandardId: z.string().optional(),
 });
 
-const PHASE_COMPLETION_CONFLICTS = new Set(["idempotency_conflict", "phase_already_completed"]);
+const PHASE_COMPLETION_CONFLICTS = new Set([
+  "idempotency_conflict",
+  "phase_already_completed",
+  "phase_locked",
+]);
 
 /**
  * Handles POST requests to mark a lesson phase as completed.
@@ -56,7 +59,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const { lessonId, phaseNumber, timeSpent, idempotencyKey, linkedStandardId } = validation.data;
+  const { lessonId, phaseNumber, timeSpent, idempotencyKey } = validation.data;
 
   try {
     const result = await fetchInternalMutation(internal.student.completePhase, {
@@ -65,7 +68,6 @@ export async function POST(request: Request) {
       phaseNumber,
       timeSpent,
       idempotencyKey,
-      ...(linkedStandardId ? { linkedStandardId } : {}),
     });
 
     if (!result || typeof result !== "object" || Array.isArray(result)) {

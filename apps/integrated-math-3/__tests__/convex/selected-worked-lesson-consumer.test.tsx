@@ -83,6 +83,9 @@ function memoryContext() {
               [...conditions].every(([field, value]) => row[field] === value),
             );
           return {
+            async *[Symbol.asyncIterator]() {
+              yield* selected().sort((a, b) => a.phaseNumber - b.phaseNumber);
+            },
             unique: async () => {
               const matches = selected();
               if (matches.length > 1) throw new Error("Non-unique test query");
@@ -154,6 +157,18 @@ const completionArgs = (studentId: string) => ({
   idempotencyKey: "complete-phase-4",
 });
 
+async function readyForWorked(revision: 1 | 2 = 1) {
+  const fixture = await seededFixture(revision);
+  for (const phaseNumber of [1, 2, 3]) {
+    await completionHandler(fixture.ctx, {
+      ...completionArgs(fixture.studentId),
+      phaseNumber,
+      idempotencyKey: `complete-phase-${phaseNumber}`,
+    });
+  }
+  return fixture;
+}
+
 describe("selected Worked lesson consumer", () => {
   beforeEach(() => {
     graphNode.reviewStatus = "approved";
@@ -162,7 +177,7 @@ describe("selected Worked lesson consumer", () => {
   });
 
   it("allows the revised Worked phase to finish and requires a graded response for revised practice", async () => {
-    const { ctx, table, studentId } = await seededFixture(2);
+    const { ctx, table, studentId } = await readyForWorked(2);
     await expect(completionHandler(ctx, completionArgs(studentId))).resolves.toMatchObject({
       success: true,
     });
@@ -537,18 +552,18 @@ describe("selected Worked lesson consumer", () => {
   });
 
   it("rejects direct phase completion without the exact acknowledgement and has no effects", async () => {
-    const { ctx, rows, studentId } = await seededFixture();
+    const { ctx, rows, studentId } = await readyForWorked();
     await expect(completionHandler(ctx, completionArgs(studentId))).rejects.toThrow(
       "Selected Worked acknowledgement is required",
     );
-    expect(rows.student_progress ?? []).toHaveLength(0);
+    expect(rows.student_progress).toHaveLength(3);
     expect(rows.learning_evidence ?? []).toHaveLength(0);
     expect(rows.srs_cards ?? []).toHaveLength(0);
     expect(rows.srs_review_log ?? []).toHaveLength(0);
   });
 
   it("completes after the real acknowledgement without creating teacher or SRS evidence", async () => {
-    const { ctx, rows, studentId, worked } = await seededFixture();
+    const { ctx, rows, studentId, worked } = await readyForWorked();
     await createServerOwnedSubmissionHandler(
       ctx as never,
       {
@@ -570,14 +585,14 @@ describe("selected Worked lesson consumer", () => {
     await expect(completionHandler(ctx, completionArgs(studentId))).resolves.toMatchObject({
       success: true,
     });
-    expect(rows.student_progress).toHaveLength(1);
+    expect(rows.student_progress).toHaveLength(4);
     expect(rows.learning_evidence ?? []).toHaveLength(0);
     expect(rows.srs_cards ?? []).toHaveLength(0);
     expect(rows.srs_review_log ?? []).toHaveLength(0);
   });
 
   it("rejects duplicate selected physical sections before a progress write", async () => {
-    const { ctx, rows, table, studentId, worked } = await seededFixture();
+    const { ctx, rows, table, studentId, worked } = await readyForWorked();
     const phase4 = table("phase_versions").find((row) => row.phaseNumber === 4)!;
     table("phase_sections").push({
       _id: "phase_sections:duplicate-selected",
@@ -607,11 +622,11 @@ describe("selected Worked lesson consumer", () => {
     await expect(completionHandler(ctx, completionArgs(studentId))).rejects.toThrow(
       "Selected Worked activity is not available",
     );
-    expect(rows.student_progress ?? []).toHaveLength(0);
+    expect(rows.student_progress).toHaveLength(3);
   });
 
   it("replays a completed phase after source withdrawal without new effects", async () => {
-    const { ctx, rows, studentId, worked } = await seededFixture();
+    const { ctx, rows, studentId, worked } = await readyForWorked();
     await createServerOwnedSubmissionHandler(
       ctx as never,
       {
@@ -649,7 +664,7 @@ describe("selected Worked lesson consumer", () => {
   });
 
   it("keeps later Independent evidence awaiting teacher exposure after phase completion", async () => {
-    const { ctx, rows, table, studentId, worked } = await seededFixture();
+    const { ctx, rows, table, studentId, worked } = await readyForWorked();
     await createServerOwnedSubmissionHandler(
       ctx as never,
       {

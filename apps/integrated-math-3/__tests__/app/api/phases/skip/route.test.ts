@@ -1,3 +1,4 @@
+import { ConvexError } from "convex/values";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
 const mockRequireStudentRequestClaims = vi.fn();
@@ -87,6 +88,20 @@ describe("POST /api/phases/skip", () => {
       idempotencyKey: "key1",
     });
   });
+
+  it.each(["phase_required", "phase_locked", "phase_already_completed", "idempotency_conflict"])(
+    "returns a safe conflict for %s",
+    async (reason) => {
+      mockRequireStudentRequestClaims.mockResolvedValue({ sub: "p1", role: "student" });
+      mockFetchInternalMutation.mockRejectedValueOnce(new ConvexError(reason));
+      const { POST } = await import("@/app/api/phases/skip/route");
+      const response = await POST(
+        makeRequest({ lessonId: "lesson-1", phaseNumber: 1, idempotencyKey: "key1" }),
+      );
+      expect(response.status).toBe(409);
+      expect(await response.json()).toEqual({ error: "This phase cannot be skipped." });
+    },
+  );
 
   it("returns 500 when Convex mutation throws", async () => {
     mockRequireStudentRequestClaims.mockResolvedValue({

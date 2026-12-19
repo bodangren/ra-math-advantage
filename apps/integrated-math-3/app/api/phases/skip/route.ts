@@ -1,3 +1,4 @@
+import { ConvexError } from "convex/values";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
@@ -7,7 +8,7 @@ import { fetchInternalMutation, internal } from "@/lib/convex/server";
 const skipPhaseBodySchema = z.object({
   lessonId: z.string().min(1, "lessonId is required"),
   phaseNumber: z.number({ message: "phaseNumber must be a number" }),
-  idempotencyKey: z.string().min(1, "idempotencyKey is required"),
+  idempotencyKey: z.string().trim().min(1, "idempotencyKey is required"),
 });
 
 /**
@@ -51,6 +52,16 @@ export async function POST(request: Request) {
 
     return NextResponse.json(result);
   } catch (error) {
+    const code =
+      error instanceof ConvexError ? error.data : error instanceof Error && error.message;
+    if (
+      code === "phase_required" ||
+      code === "phase_locked" ||
+      code === "phase_already_completed" ||
+      code === "idempotency_conflict"
+    ) {
+      return NextResponse.json({ error: "This phase cannot be skipped." }, { status: 409 });
+    }
     console.error("Phase skip failed", error);
     return NextResponse.json({ error: "Phase skip failed" }, { status: 500 });
   }

@@ -5,6 +5,26 @@ import {
 } from "@/lib/progress/published-curriculum";
 
 describe("buildLessonPhaseProgress", () => {
+  it("keeps a required skip open and locks later work until the gap closes", () => {
+    const phases = ["explore", "assessment", "learn", "discourse", "reflection"].map(
+      (phaseType, index) => ({ _id: String(index), phaseType, phaseNumber: index + 1 }),
+    );
+    const progressRows = [
+      { phaseId: "0", status: "skipped" as const },
+      { phaseId: "1", status: "skipped" as const },
+      { phaseId: "2", status: "completed" as const },
+      { phaseId: "3", status: "in_progress" as const },
+    ];
+    const result = buildLessonPhaseProgress({ phases, progressRows });
+    expect(result.map((row) => row.status)).toEqual([
+      "skipped",
+      "available",
+      "completed",
+      "locked",
+      "locked",
+    ]);
+  });
+
   it("includes phaseType in the returned phase data", () => {
     const phases = [
       {
@@ -103,7 +123,7 @@ describe("buildLessonPhaseProgress", () => {
 });
 
 describe("buildPublishedUnitProgressRows", () => {
-  it("counts skipped phases toward completedPhases for lesson unlock", () => {
+  it("counts only optional skips toward lesson progress", () => {
     const lessons = [
       { _id: "l1", unitNumber: 1, orderIndex: 0, title: "Lesson 1", slug: "lesson-1" },
       { _id: "l2", unitNumber: 1, orderIndex: 1, title: "Lesson 2", slug: "lesson-2" },
@@ -148,10 +168,17 @@ describe("buildPublishedUnitProgressRows", () => {
 
     expect(result).toHaveLength(1);
     expect(result[0].lessons).toHaveLength(2);
-    // Lesson 1: 3 phases, all completed or skipped → completedPhases = 3
-    expect(result[0].lessons[0].completedPhases).toBe(3);
+    expect(result[0].lessons[0].completedPhases).toBe(2);
     expect(result[0].lessons[0].totalPhases).toBe(3);
-    expect(result[0].lessons[0].progressPercentage).toBe(100);
+    expect(result[0].lessons[0].progressPercentage).toBe(67);
+    phaseVersions[1].phaseType = "discourse";
+    const allowed = buildPublishedUnitProgressRows({
+      lessons,
+      lessonVersions,
+      phaseVersions,
+      progressRows,
+    });
+    expect(allowed[0].lessons[0].progressPercentage).toBe(100);
   });
 
   it("does not count in_progress phases toward completedPhases", () => {

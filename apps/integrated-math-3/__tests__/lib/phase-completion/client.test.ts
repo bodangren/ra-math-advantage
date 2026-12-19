@@ -27,7 +27,6 @@ describe("completePhaseRequest", () => {
         lessonId: "module-3-lesson-2",
         phaseNumber: 4,
         timeSpent: 75,
-        linkedStandardId: "CCSS.MATH.HSF.IF.C.7",
         idempotencyKey: "client-completion-key",
       }),
     ).resolves.toStrictEqual({ success: true, nextPhaseUnlocked: true });
@@ -45,7 +44,6 @@ describe("completePhaseRequest", () => {
       lessonId: "module-3-lesson-2",
       phaseNumber: 4,
       timeSpent: 75,
-      linkedStandardId: "CCSS.MATH.HSF.IF.C.7",
       idempotencyKey: "client-completion-key",
     });
   });

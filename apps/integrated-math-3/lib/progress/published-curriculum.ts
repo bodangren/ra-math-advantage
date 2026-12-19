@@ -1,3 +1,5 @@
+import { isSkippable, isValidPhaseType } from "@math-platform/activity-runtime/phase-types";
+
 export interface LessonVersionLike {
   _id: string;
   lessonId: string;
@@ -79,6 +81,17 @@ export interface LessonPhaseProgressStatusRow {
   startedAt: string | null;
   completedAt: string | null;
   timeSpentSeconds: number | null;
+}
+
+/** A skip can advance the lesson only for an optional phase. */
+export function phaseAllowsProgress(
+  phaseType: string,
+  status: ProgressRowLike["status"] | undefined,
+) {
+  return (
+    status === "completed" ||
+    (status === "skipped" && isValidPhaseType(phaseType) && isSkippable(phaseType))
+  );
 }
 
 /** Finds the latest published lesson version from an array of lesson versions. */
@@ -266,11 +279,7 @@ export function buildPublishedUnitProgressRows<
     lessonVersions,
     phaseVersions,
   });
-  const completedPhaseIds = new Set(
-    progressRows
-      .filter((row) => row.status === "completed" || row.status === "skipped")
-      .map((row) => row.phaseId),
-  );
+  const statusByPhaseId = new Map(progressRows.map((row) => [row.phaseId, row.status]));
 
   const units = new Map<number, UnitProgressRow>();
   const phaseVersionById = new Map(phaseVersions.map((pv) => [pv._id, pv]));
@@ -279,7 +288,10 @@ export function buildPublishedUnitProgressRows<
     const versionedLesson = latestVersionByLessonId.get(lesson._id);
     const phaseIds = phaseIdsByLessonId.get(lesson._id) ?? [];
     const totalPhases = phaseIds.length;
-    const completedPhases = phaseIds.filter((phaseId) => completedPhaseIds.has(phaseId)).length;
+    const completedPhases = phaseIds.filter((phaseId) => {
+      const phase = phaseVersionById.get(phaseId);
+      return phase && phaseAllowsProgress(phase.phaseType, statusByPhaseId.get(phaseId));
+    }).length;
     const progressPercentage =
       totalPhases > 0 ? Math.round((completedPhases / totalPhases) * 100) : 0;
 
@@ -335,25 +347,18 @@ export function buildLessonPhaseProgress<
   const sortedPhases = [...phases].sort((a, b) => a.phaseNumber - b.phaseNumber);
   const progressByPhaseId = new Map(progressRows.map((row) => [row.phaseId, row]));
 
-  return sortedPhases.map((phase, index) => {
+  let unlocked = true;
+  return sortedPhases.map((phase) => {
     const progress = progressByPhaseId.get(phase._id);
     let status: LessonPhaseProgressStatusRow["status"] = "locked";
 
+    const done = phaseAllowsProgress(phase.phaseType, progress?.status);
     if (progress?.status === "completed") {
       status = "completed";
-    } else if (progress?.status === "in_progress") {
-      status = "current";
-    } else if (progress?.status === "skipped") {
-      status = "skipped";
-    } else if (index === 0) {
-      status = "available";
-    } else {
-      const previousPhase = sortedPhases[index - 1];
-      const previousProgress = progressByPhaseId.get(previousPhase._id);
-      if (previousProgress?.status === "completed" || previousProgress?.status === "skipped") {
-        status = "available";
-      }
+    } else if (unlocked) {
+      status = done ? "skipped" : progress?.status === "in_progress" ? "current" : "available";
     }
+    unlocked = unlocked && done;
 
     return {
       phaseNumber: phase.phaseNumber,

@@ -27,7 +27,6 @@ const VALID_BODY = {
   phaseNumber: 2,
   timeSpent: 75,
   idempotencyKey: "phase-completion-key-1",
-  linkedStandardId: "CCSS.MATH.HSF.IF.C.7",
 };
 
 function makeRequest(body: unknown): Request {
@@ -114,11 +113,12 @@ describe("POST /api/phases/complete", () => {
     expect(mockFetchInternalMutation).not.toHaveBeenCalled();
   });
 
-  it("uses the authenticated student identity instead of a client-supplied learner identity", async () => {
+  it("ignores client claims about identity and competency", async () => {
     const response = await post(
       makeRequest({
         ...VALID_BODY,
         userId: "profiles:forged",
+        linkedStandardId: "CCSS.MATH.HSF.IF.C.7",
       }),
     );
 
@@ -169,7 +169,7 @@ describe("POST /api/phases/complete", () => {
     });
   });
 
-  it.each(["idempotency_conflict", "phase_already_completed"])(
+  it.each(["idempotency_conflict", "phase_already_completed", "phase_locked"])(
     "maps the exact %s conflict to a safe 409",
     async (sentinel) => {
       mockFetchInternalMutation.mockRejectedValueOnce(new Error(sentinel));
@@ -181,7 +181,7 @@ describe("POST /api/phases/complete", () => {
     },
   );
 
-  it.each(["idempotency_conflict", "phase_already_completed"])(
+  it.each(["idempotency_conflict", "phase_already_completed", "phase_locked"])(
     "maps the exact Convex data code %s even when the message is wrapped",
     async (code) => {
       mockFetchInternalMutation.mockRejectedValueOnce(

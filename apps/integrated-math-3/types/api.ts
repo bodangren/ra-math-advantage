@@ -3,7 +3,6 @@ export interface CompletePhaseRequest {
   phaseNumber: number;
   timeSpent: number;
   idempotencyKey: string;
-  linkedStandardId?: string;
 }
 
 export interface CompletePhaseResponse {

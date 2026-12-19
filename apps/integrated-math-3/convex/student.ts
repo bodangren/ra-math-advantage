@@ -2,11 +2,13 @@ import { normalizeSeedProps } from "../lib/activities/seed-props";
 import { LESSON11_COMPONENT } from "../lib/activities/lesson-1-1-practice";
 import { internalMutation, internalQuery, type QueryCtx } from "./_generated/server";
 import { v, ConvexError, convexToJson } from "convex/values";
-import { Id } from "./_generated/dataModel";
+import type { Doc, Id } from "./_generated/dataModel";
+import { isSkippable } from "@math-platform/activity-runtime/phase-types";
 import { coerceNullableString } from "./dashboardHelpers";
 import {
   buildLessonPhaseProgress,
   buildPublishedUnitProgressRows,
+  phaseAllowsProgress,
   resolveLatestPublishedLessonVersion,
 } from "../lib/progress/published-curriculum";
 import {
@@ -373,6 +375,27 @@ export const getLessonProgress = internalQuery({
   },
 });
 
+async function requireEarlierPhases(
+  ctx: Pick<QueryCtx, "db">,
+  userId: Id<"profiles">,
+  phase: Doc<"phase_versions">,
+) {
+  const phases = ctx.db
+    .query("phase_versions")
+    .withIndex("by_lesson_version_and_phase", (q) =>
+      q.eq("lessonVersionId", phase.lessonVersionId),
+    );
+  for await (const earlier of phases) {
+    if (earlier.phaseNumber >= phase.phaseNumber) break;
+    const progress = await ctx.db
+      .query("student_progress")
+      .withIndex("by_user_and_phase", (q) => q.eq("userId", userId).eq("phaseId", earlier._id))
+      .unique();
+    if (!phaseAllowsProgress(earlier.phaseType, progress?.status))
+      throw new ConvexError("phase_locked");
+  }
+}
+
 /**
  * Convex internalMutation wrapper: complete phase.
  * @returns {Promise<unknown>} The wrapper result.
@@ -385,8 +408,11 @@ export const completePhase = internalMutation({
     phaseNumber: v.number(),
     timeSpent: v.number(),
     idempotencyKey: v.string(),
-    linkedStandardId: v.optional(v.string()),
   },
+  returns: v.union(
+    v.object({ success: v.boolean(), alreadyCompleted: v.boolean() }),
+    v.object({ success: v.boolean(), nextPhaseUnlocked: v.boolean() }),
+  ),
   handler: async (ctx, args) => {
     // 1. Find the lesson and its latest published version.
     let lesson = null;
@@ -449,6 +475,8 @@ export const completePhase = internalMutation({
       }
       return { success: true, alreadyCompleted: true };
     }
+
+    await requireEarlierPhases(ctx, args.userId, phase);
 
     const isSelectedWorkedPhase =
       lesson.slug === IM3_SELECTED_LESSON_SLUG &&
@@ -549,38 +577,6 @@ export const completePhase = internalMutation({
       });
     }
 
-    // Handle competency if linkedStandardId is provided.
-    if (args.linkedStandardId) {
-      const standard = await ctx.db
-        .query("competency_standards")
-        .withIndex("by_code", (q) => q.eq("code", args.linkedStandardId!))
-        .unique();
-
-      if (standard) {
-        const existingComp = await ctx.db
-          .query("student_competency")
-          .withIndex("by_student_and_standard", (q) =>
-            q.eq("studentId", args.userId).eq("standardId", standard._id),
-          )
-          .unique();
-
-        if (existingComp) {
-          await ctx.db.patch(existingComp._id, {
-            masteryLevel: Math.max(existingComp.masteryLevel, 1), // Basic completion = level 1
-            lastUpdated: now,
-          });
-        } else {
-          await ctx.db.insert("student_competency", {
-            studentId: args.userId,
-            standardId: standard._id,
-            masteryLevel: 1,
-            lastUpdated: now,
-            createdAt: now,
-          });
-        }
-      }
-    }
-
     return {
       success: true,
       nextPhaseUnlocked: true, // Simplified for now
@@ -600,6 +596,10 @@ export const skipPhase = internalMutation({
     phaseNumber: v.number(),
     idempotencyKey: v.string(),
   },
+  returns: v.union(
+    v.object({ success: v.boolean(), alreadySkipped: v.boolean() }),
+    v.object({ success: v.boolean(), nextPhaseUnlocked: v.boolean() }),
+  ),
   handler: async (ctx, args) => {
     // 1. Find lesson
     let lesson = null;
@@ -632,12 +632,29 @@ export const skipPhase = internalMutation({
       .unique();
     if (!phase) throw new ConvexError("Phase not found");
 
+    if (!isSkippable(phase.phaseType)) throw new ConvexError("phase_required");
+
+    const existingByKey = await ctx.db
+      .query("student_progress")
+      .withIndex("by_user_and_idempotency_key", (q) =>
+        q.eq("userId", args.userId).eq("idempotencyKey", args.idempotencyKey),
+      )
+      .unique();
+    if (
+      existingByKey &&
+      (existingByKey.phaseId !== phase._id || existingByKey.status !== "skipped")
+    ) {
+      throw new ConvexError("idempotency_conflict");
+    }
+
     // 4. Check idempotency
     const existing = await ctx.db
       .query("student_progress")
       .withIndex("by_user_and_phase", (q) => q.eq("userId", args.userId).eq("phaseId", phase._id))
       .unique();
 
+    if (existing?.status === "completed") throw new ConvexError("phase_already_completed");
+    await requireEarlierPhases(ctx, args.userId, phase);
     if (existing?.status === "skipped") {
       return { success: true, alreadySkipped: true };
     }

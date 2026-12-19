@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { completePhase } from "@/convex/student";
+import { completePhase, skipPhase } from "@/convex/student";
 
 const LEARNER_ID = "profiles:completed-phase-student";
 const LESSON_ID = "lessons:module-1-lesson-1";
@@ -118,6 +118,11 @@ function createCompletedPhaseHarness() {
         };
         configure(query);
         const result = {
+          async *[Symbol.asyncIterator]() {
+            yield* select(table, conditions).sort(
+              (a, b) => Number(a.phaseNumber) - Number(b.phaseNumber),
+            );
+          },
           unique: async () => select(table, conditions)[0] ?? null,
           first: async () => select(table, conditions)[0] ?? null,
           collect: async () => select(table, conditions),
@@ -165,5 +170,98 @@ describe("student completePhase completed-row handling", () => {
         idempotencyKey: "existing-completed-phase-key",
       }),
     ]);
+  });
+});
+
+const skip = (
+  skipPhase as unknown as {
+    _handler: (
+      ctx: Parameters<CompletionHandler>[0],
+      args: Omit<Parameters<CompletionHandler>[1], "timeSpent">,
+    ) => Promise<unknown>;
+  }
+)._handler;
+const request = {
+  userId: LEARNER_ID,
+  lessonId: "module-1-lesson-1",
+  phaseNumber: 4,
+  idempotencyKey: "new-key",
+};
+
+describe("phase progression", () => {
+  it.each(["guided_practice", "independent_practice", "assessment", "worked_example", "learn"])(
+    "does not skip %s",
+    async (type) => {
+      const { context, rows, inserts, patches } = createCompletedPhaseHarness();
+      rows.phase_versions[0].phaseType = type;
+      rows.student_progress.length = 0;
+      await expect(skip(context, request)).rejects.toThrow("phase_required");
+      expect([...inserts, ...patches]).toEqual([]);
+    },
+  );
+
+  it.each(["discourse", "explore"])(
+    "allows one %s skip and preserves existing completion",
+    async (type) => {
+      const { context, rows, inserts, patches } = createCompletedPhaseHarness();
+      rows.phase_versions[0].phaseType = type;
+      await expect(skip(context, request)).rejects.toThrow("phase_already_completed");
+      expect(patches).toEqual([]);
+      rows.student_progress.length = 0;
+      await expect(skip(context, request)).resolves.toEqual({
+        success: true,
+        nextPhaseUnlocked: true,
+      });
+      expect(inserts).toHaveLength(1);
+      expect(inserts[0].document).toMatchObject({ status: "skipped", phaseId: PHASE_ID });
+      rows.student_progress.push({ _id: "stored", ...inserts[0].document });
+      await expect(skip(context, request)).resolves.toEqual({
+        success: true,
+        alreadySkipped: true,
+      });
+      expect(inserts).toHaveLength(1);
+      expect(patches).toEqual([]);
+    },
+  );
+
+  it("requires all earlier phases even with a later completion and permits valid optional skips", async () => {
+    const { context, rows, inserts, patches } = createCompletedPhaseHarness();
+    rows.phase_versions[0].phaseNumber = 5;
+    const later = { ...request, phaseNumber: 5 };
+    rows.phase_versions[0].phaseType = "discourse";
+    rows.phase_versions.push(
+      { _id: "first", lessonVersionId: LESSON_VERSION_ID, phaseNumber: 1, phaseType: "learn" },
+      { _id: "second", lessonVersionId: LESSON_VERSION_ID, phaseNumber: 2, phaseType: "explore" },
+    );
+    rows.student_progress[0].phaseId = "second";
+    await expect(skip(context, later)).rejects.toThrow("phase_locked");
+    rows.student_progress.push({
+      _id: "other-student",
+      userId: "profiles:second-student",
+      phaseId: "first",
+      status: "completed",
+    });
+    await expect(skip(context, later)).rejects.toThrow("phase_locked");
+    rows.student_progress.pop();
+    rows.student_progress.push({
+      _id: "a",
+      userId: LEARNER_ID,
+      phaseId: "first",
+      status: "skipped",
+    });
+    await expect(skip(context, later)).rejects.toThrow("phase_locked");
+    await expect(completePhaseHandler(context, { ...later, timeSpent: 20 })).rejects.toThrow(
+      "phase_locked",
+    );
+    expect([...inserts, ...patches]).toEqual([]);
+    rows.student_progress[1].status = "completed";
+    rows.student_progress[0].status = "skipped";
+    await expect(
+      skip(context, { ...later, idempotencyKey: "existing-completed-phase-key" }),
+    ).rejects.toThrow("idempotency_conflict");
+    await expect(completePhaseHandler(context, { ...later, timeSpent: 20 })).resolves.toMatchObject(
+      { success: true },
+    );
+    expect(inserts.map((entry) => entry.table)).toEqual(["student_progress"]);
   });
 });

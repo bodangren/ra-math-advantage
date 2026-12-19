@@ -29,7 +29,6 @@ type CompletePhaseArgs = {
   phaseNumber: number;
   timeSpent: number;
   idempotencyKey: string;
-  linkedStandardId?: string;
 };
 
 type CompletePhaseHandler = (ctx: MutationCtx, args: CompletePhaseArgs) => Promise<unknown>;
@@ -88,8 +87,8 @@ function createContextHarness({
     _id: LESSON_ID,
     slug: lessonSlug,
     title: "Lesson",
-    unitNumber: 1,
-    orderIndex: 1,
+    unitNumber: Number(lessonSlug.split("-")[1]),
+    orderIndex: Number(lessonSlug.split("-")[3]),
   };
   const lessonVersion = {
     _id: LESSON_VERSION_ID,
@@ -119,6 +118,9 @@ function createContextHarness({
       queryCalls.push({ table, index });
 
       const result = {
+        async *[Symbol.asyncIterator]() {
+          yield phase;
+        },
         unique: vi.fn(async () => {
           if (table === "lessons" && index === "by_slug") return lesson;
           if (table === "phase_versions" && index === "by_lesson_version_and_phase") {
@@ -179,11 +181,10 @@ async function runCompletion(harness: ContextHarness, lessonSlug: string, phaseN
     phaseNumber,
     timeSpent: 60,
     idempotencyKey: `completion-${lessonSlug}-${phaseNumber}`,
-    linkedStandardId: "CCSS.MATH.HSF.IF.C.7",
   });
 }
 
-describe("student completePhase linked-standard handling", () => {
+describe("student phase completion", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     processMock.mockResolvedValue({
@@ -262,48 +263,32 @@ describe("student completePhase linked-standard handling", () => {
     expect(processMock).not.toHaveBeenCalled();
   });
 
-  it("writes student_competency for module-1-lesson-1 phase 3 with a linked standard", async () => {
-    const harness = createContextHarness({
-      lessonSlug: "module-1-lesson-1",
-      phaseNumber: 3,
-    });
-
-    await expect(runCompletion(harness, "module-1-lesson-1", 3)).resolves.toEqual({
-      success: true,
-      nextPhaseUnlocked: true,
-    });
-
-    expect(harness.queryCalls).toContainEqual({
-      table: "competency_standards",
-      index: "by_code",
-    });
-    expect(harness.inserts.map(({ table }) => table)).toEqual([
-      "student_progress",
-      "student_competency",
-    ]);
-    expect(createHandlerMock).not.toHaveBeenCalled();
-  });
-
-  it("treats phase 4 in another lesson as nonpilot and preserves linked-standard competency behavior", async () => {
-    const harness = createContextHarness({
-      lessonSlug: "module-5-lesson-3",
-      phaseNumber: 4,
-    });
-
-    await expect(runCompletion(harness, "module-5-lesson-3", 4)).resolves.toEqual({
-      success: true,
-      nextPhaseUnlocked: true,
-    });
-
-    expect(harness.queryCalls).toContainEqual({
-      table: "competency_standards",
-      index: "by_code",
-    });
-    expect(harness.inserts.map(({ table }) => table)).toEqual([
-      "student_progress",
-      "student_competency",
-    ]);
-    expect(createHandlerMock).not.toHaveBeenCalled();
-    expect(processMock).not.toHaveBeenCalled();
-  });
+  it.each([
+    ["module-1-lesson-1", 3],
+    ["module-5-lesson-3", 4],
+  ] as const)(
+    "writes only progress for %s phase %i even with a client-selected standard",
+    async (lessonSlug, phaseNumber) => {
+      const harness = createContextHarness({ lessonSlug, phaseNumber });
+      const request = {
+        userId: STUDENT_ID,
+        lessonId: lessonSlug,
+        phaseNumber,
+        timeSpent: 60,
+        idempotencyKey: "complete",
+        linkedStandardId: "CCSS.MATH.HSF.IF.C.7",
+      };
+      await expect(completePhaseHandler(harness.ctx, request)).resolves.toEqual({
+        success: true,
+        nextPhaseUnlocked: true,
+      });
+      expect(harness.queryCalls).not.toContainEqual({
+        table: "competency_standards",
+        index: "by_code",
+      });
+      expect(harness.inserts.map(({ table }) => table)).toEqual(["student_progress"]);
+      expect(harness.patches).toHaveLength(0);
+      expect(createHandlerMock).not.toHaveBeenCalled();
+    },
+  );
 });
