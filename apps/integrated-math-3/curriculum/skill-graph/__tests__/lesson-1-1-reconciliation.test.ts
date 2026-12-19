@@ -566,7 +566,7 @@ describe('IM3 Lesson 1-1 source reconciliation', () => {
       'guided_practice',
       'independent_practice',
     ]);
-    expect(activities.map(activity => activity.srsEligible)).toEqual([false, true, true]);
+    expect(activities.map(activity => activity.srsEligible)).toEqual([false, false, false]);
   });
 
   it('synchronizes the Example 3 profit-model candidate node catalogs', () => {
@@ -881,7 +881,7 @@ describe('IM3 Lesson 1-1 source reconciliation', () => {
       `${PROFIT_MAXIMUM_SKILL}.guided_practice`,
       `${PROFIT_MAXIMUM_SKILL}.independent_practice`,
     ]);
-    expect(activities.map(activity => activity.srsEligible)).toEqual([false, true, true]);
+    expect(activities.map(activity => activity.srsEligible)).toEqual([false, false, false]);
 
     for (const catalog of [lessonNodes(), draftNodes(), courseNodes(), courseStandardNodes(), embeddedCourseNodes()]) {
       const matches = catalog.filter(node => node.id === PROFIT_MAXIMUM_SKILL);
@@ -2511,7 +2511,7 @@ describe('IM3 Lesson 1-1 source reconciliation', () => {
       `${MAXIMUM_SKILL}.guided_practice`,
       `${MAXIMUM_SKILL}.independent_practice`,
     ]);
-    expect(projected.map(activity => activity.srsEligible)).toEqual([false, true, true]);
+    expect(projected.map(activity => activity.srsEligible)).toEqual([false, false, false]);
   });
 
   it('aligns the Example 2 maximum skill to the existing standard', () => {
@@ -2596,7 +2596,7 @@ describe('IM3 Lesson 1-1 source reconciliation', () => {
         `${KEY_FEATURES_SKILL}.guided_practice`,
         `${KEY_FEATURES_SKILL}.independent_practice`,
       ]);
-      expect(projected.map(activity => activity.srsEligible)).toEqual([false, true, true]);
+      expect(projected.map(activity => activity.srsEligible)).toEqual([false, false, false]);
     }
   });
 
@@ -3503,7 +3503,7 @@ describe('IM3 Lesson 1-1 source reconciliation', () => {
         `${PROFIT_MAXIMUM_SKILL}.guided_practice`,
         `${PROFIT_MAXIMUM_SKILL}.independent_practice`,
       ]);
-      expect(activities.map(activity => activity.srsEligible)).toEqual([false, true, true]);
+      expect(activities.map(activity => activity.srsEligible)).toEqual([false, false, false]);
     }
 
     for (const nodes of nodeCatalogs) {
@@ -4249,7 +4249,7 @@ describe('IM3 Lesson 1-1 source reconciliation', () => {
           interval: { start: -4, end: -1 },
         },
         gradingConfig,
-        srsEligible: true,
+        srsEligible: false,
       },
       {
         stableActivityId: `${EQUATION_RATE_SKILL}.independent_practice`,
@@ -4264,7 +4264,7 @@ describe('IM3 Lesson 1-1 source reconciliation', () => {
           interval: { start: 0, end: 4 },
         },
         gradingConfig,
-        srsEligible: true,
+        srsEligible: false,
       },
     ];
     const moduleBlueprint = moduleBlueprints.find(blueprint => blueprint.nodeId === EQUATION_RATE_SKILL);
@@ -4288,7 +4288,7 @@ describe('IM3 Lesson 1-1 source reconciliation', () => {
       expect(storedRows[index]).toHaveLength(3);
       expect(storedRows[index]).toEqual(rows);
       expect(storedRows[index]).toEqual(expectedRows);
-      expect(storedRows[index].map(row => row.srsEligible)).toEqual([false, true, true]);
+      expect(storedRows[index].map(row => row.srsEligible)).toEqual([false, false, false]);
       expect(storedRows[index].map(row => row.stableActivityId)).toEqual(
         expectedRows.map(row => row.stableActivityId),
       );
@@ -4344,7 +4344,7 @@ describe('IM3 Lesson 1-1 source reconciliation', () => {
     }
   });
 
-  it('restores the graph practice contract with Guided and Independent eligibility', () => {
+  it('keeps draft graph practice out of scheduled review', () => {
     const blueprints = ownedBlueprints();
     const activities = projectActivityMap(lessonNodes(), [], blueprints);
 
@@ -4408,7 +4408,7 @@ describe('IM3 Lesson 1-1 source reconciliation', () => {
       'independent_practice',
     ]);
     expect(graphActivities).toHaveLength(3);
-    expect(graphActivities.map(activity => activity.srsEligible)).toEqual([false, true, true]);
+    expect(graphActivities.map(activity => activity.srsEligible)).toEqual([false, false, false]);
     expect(lessonNodes().find(node => node.id === GRAPH_SKILL)?.independentPracticeReady).toBe(true);
     expect(graphActivities[2]?.props).toEqual({
       equation: 'y = -x^2 - 1',

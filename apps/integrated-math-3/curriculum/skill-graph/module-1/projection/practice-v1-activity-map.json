@@ -212,7 +212,7 @@
           }
         ]
       },
-      "srsEligible": true
+      "srsEligible": false
     },
     {
       "stableActivityId": "math.im3.skill.1.1.build-and-simplify-a-quadratic-profit-model-from-context.independent_practice",
@@ -316,7 +316,7 @@
           }
         ]
       },
-      "srsEligible": true
+      "srsEligible": false
     },
     {
       "stableActivityId": "math.im3.skill.1.1.calculate-average-rate-of-change-from-an-equation.worked_example",
@@ -414,7 +414,7 @@
           }
         ]
       },
-      "srsEligible": true
+      "srsEligible": false
     },
     {
       "stableActivityId": "math.im3.skill.1.1.calculate-average-rate-of-change-from-an-equation.independent_practice",
@@ -463,7 +463,7 @@
           }
         ]
       },
-      "srsEligible": true
+      "srsEligible": false
     },
     {
       "stableActivityId": "math.im3.skill.1.1.compare-maximum-values-of-quadratic-functions.worked_example",
@@ -565,7 +565,7 @@
           }
         ]
       },
-      "srsEligible": true
+      "srsEligible": false
     },
     {
       "stableActivityId": "math.im3.skill.1.1.compare-maximum-values-of-quadratic-functions.independent_practice",
@@ -616,7 +616,7 @@
           }
         ]
       },
-      "srsEligible": true
+      "srsEligible": false
     },
     {
       "stableActivityId": "math.im3.skill.1.1.find-and-interpret-the-average-rate-of-change.worked_example",
@@ -816,7 +816,7 @@
           }
         ]
       },
-      "srsEligible": true
+      "srsEligible": false
     },
     {
       "stableActivityId": "math.im3.skill.1.1.find-and-interpret-the-maximum-of-a-quadratic-profit-model.independent_practice",
@@ -876,7 +876,7 @@
           }
         ]
       },
-      "srsEligible": true
+      "srsEligible": false
     },
     {
       "stableActivityId": "math.im3.skill.1.1.graph-a-quadratic-from-a-vertex-and-y-intercept-using-symmetry.worked_example",
@@ -972,7 +972,7 @@
           }
         ]
       },
-      "srsEligible": true
+      "srsEligible": false
     },
     {
       "stableActivityId": "math.im3.skill.1.1.graph-a-quadratic-from-a-vertex-and-y-intercept-using-symmetry.independent_practice",
@@ -1020,7 +1020,7 @@
           }
         ]
       },
-      "srsEligible": true
+      "srsEligible": false
     },
     {
       "stableActivityId": "math.im3.skill.1.1.graph-quadratic-functions.worked_example",
@@ -1105,7 +1105,7 @@
           }
         ]
       },
-      "srsEligible": true
+      "srsEligible": false
     },
     {
       "stableActivityId": "math.im3.skill.1.1.graph-quadratic-functions.independent_practice",
@@ -1152,7 +1152,7 @@
           }
         ]
       },
-      "srsEligible": true
+      "srsEligible": false
     },
     {
       "stableActivityId": "math.im3.skill.1.1.identify-a-quadratic-maximum-from-its-graph.worked_example",
@@ -1232,7 +1232,7 @@
           }
         ]
       },
-      "srsEligible": true
+      "srsEligible": false
     },
     {
       "stableActivityId": "math.im3.skill.1.1.identify-a-quadratic-maximum-from-its-graph.independent_practice",
@@ -1272,7 +1272,7 @@
           }
         ]
       },
-      "srsEligible": true
+      "srsEligible": false
     },
     {
       "stableActivityId": "math.im3.skill.1.1.state-the-domain-and-range-of-a-quadratic-from-its-graph.worked_example",
@@ -1366,7 +1366,7 @@
           }
         ]
       },
-      "srsEligible": true
+      "srsEligible": false
     },
     {
       "stableActivityId": "math.im3.skill.1.1.state-the-domain-and-range-of-a-quadratic-from-its-graph.independent_practice",
@@ -1413,7 +1413,7 @@
           }
         ]
       },
-      "srsEligible": true
+      "srsEligible": false
     },
     {
       "stableActivityId": "math.im3.skill.1.2.estimate-roots-by-graphing.worked_example",
@@ -1804,7 +1804,7 @@
           }
         ]
       },
-      "srsEligible": true
+      "srsEligible": false
     },
     {
       "stableActivityId": "math.im3.skill.1.2.find-two-numbers-with-given-sum-and-product-by-graphing.independent_practice",
@@ -1881,7 +1881,7 @@
           }
         ]
       },
-      "srsEligible": true
+      "srsEligible": false
     },
     {
       "stableActivityId": "math.im3.skill.1.2.interpret-solutions-roots-in-context.worked_example",
@@ -3020,9 +3020,7 @@
       "standards": [
         "math.standard.ccss.hsa-rei-b-4"
       ],
-      "prerequisites": [
-        "math.im3.skill.1.2.solve-quadratic-equations-by-graphing"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -3044,9 +3042,7 @@
       "standards": [
         "math.standard.ccss.hsa-rei-b-4"
       ],
-      "prerequisites": [
-        "math.im3.skill.1.4.solve-quadratic-equations-by-factoring"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -3902,7 +3898,7 @@
         "standardsCovered": [
           "math.standard.ccss.hsa-rei-b-4"
         ],
-        "prerequisitesMet": false,
+        "prerequisitesMet": true,
         "independentPracticeReady": false,
         "equivalentNodeIds": []
       },
@@ -3924,7 +3920,7 @@
         "standardsCovered": [
           "math.standard.ccss.hsa-rei-b-4"
         ],
-        "prerequisitesMet": false,
+        "prerequisitesMet": true,
         "independentPracticeReady": false,
         "equivalentNodeIds": []
       },
@@ -4007,22 +4003,6 @@
         "title": "1f: Perform operations with complex numbers",
         "missingPrerequisites": [
           "math.im3.skill.1.3.understand-and-use-the-imaginary-unit-i"
-        ],
-        "blockingLevel": "full"
-      },
-      {
-        "nodeId": "math.im3.skill.1.4.solve-quadratic-equations-by-factoring",
-        "title": "1h: Solve quadratic equations by factoring",
-        "missingPrerequisites": [
-          "math.im3.skill.1.2.solve-quadratic-equations-by-graphing"
-        ],
-        "blockingLevel": "full"
-      },
-      {
-        "nodeId": "math.im3.skill.1.5.solve-quadratic-equations-by-completing-the-square",
-        "title": "1k: Solve quadratic equations by completing the square",
-        "missingPrerequisites": [
-          "math.im3.skill.1.4.solve-quadratic-equations-by-factoring"
         ],
         "blockingLevel": "full"
       },

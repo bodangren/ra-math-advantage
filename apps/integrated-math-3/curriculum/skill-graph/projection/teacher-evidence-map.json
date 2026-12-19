@@ -1491,7 +1491,7 @@
       "standardsCovered": [
         "math.standard.ccss.hsa-rei-b-4"
       ],
-      "prerequisitesMet": false,
+      "prerequisitesMet": true,
       "independentPracticeReady": false,
       "equivalentNodeIds": []
     },
@@ -1513,7 +1513,7 @@
       "standardsCovered": [
         "math.standard.ccss.hsa-rei-b-4"
       ],
-      "prerequisitesMet": false,
+      "prerequisitesMet": true,
       "independentPracticeReady": false,
       "equivalentNodeIds": []
     },
@@ -2582,22 +2582,6 @@
       "title": "1f: Perform operations with complex numbers",
       "missingPrerequisites": [
         "math.im3.skill.1.3.understand-and-use-the-imaginary-unit-i"
-      ],
-      "blockingLevel": "full"
-    },
-    {
-      "nodeId": "math.im3.skill.1.4.solve-quadratic-equations-by-factoring",
-      "title": "1h: Solve quadratic equations by factoring",
-      "missingPrerequisites": [
-        "math.im3.skill.1.2.solve-quadratic-equations-by-graphing"
-      ],
-      "blockingLevel": "full"
-    },
-    {
-      "nodeId": "math.im3.skill.1.5.solve-quadratic-equations-by-completing-the-square",
-      "title": "1k: Solve quadratic equations by completing the square",
-      "missingPrerequisites": [
-        "math.im3.skill.1.4.solve-quadratic-equations-by-factoring"
       ],
       "blockingLevel": "full"
     },

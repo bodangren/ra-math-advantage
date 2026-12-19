@@ -101,7 +101,29 @@ describe('IM3 Module 1 integration', () => {
     expect(moduleProjection.srsInputs).toEqual(expectedSrsInputs);
   });
 
-  it('stores the exact ready equation-rate activity rows in both projection mirrors', () => {
+  it.each([
+    'math.im3.skill.1.4.solve-quadratic-equations-by-factoring',
+    'math.im3.skill.1.5.solve-quadratic-equations-by-completing-the-square',
+  ])('keeps alternative methods out of the prerequisites for %s', (nodeId) => {
+    const graph = moduleGraph();
+    const teacher = projectTeacherEvidence(graph.nodes, graph.edges);
+    const matches = (row: { nodeId: string }) => row.nodeId === nodeId;
+    const expected = teacher.skills.filter(matches);
+    expect(expected).toMatchObject([{ prerequisitesMet: true, independentPracticeReady: false }]);
+    for (const evidence of [
+      moduleProjectionJson.teacherEvidence,
+      rootProjectionJson.teacherEvidence,
+      standaloneTeacherEvidenceJson,
+    ]) {
+      expect(evidence.skills.filter(matches)).toEqual(expected);
+      expect(evidence.prerequisiteGaps.filter(matches)).toEqual([]);
+    }
+    for (const projection of [moduleProjectionJson, rootProjectionJson, standaloneSrsJson]) {
+      expect(projection.srsInputs.filter(matches)).toMatchObject([{ prerequisites: [] }]);
+    }
+  });
+
+  it('stores the exact draft equation-rate activity rows in both projection mirrors', () => {
     const graph = moduleGraph();
     const equationRateNodeId = 'math.im3.skill.1.1.calculate-average-rate-of-change-from-an-equation';
     const expectedRows = projectActivityMap(graph.nodes, graph.edges, moduleBlueprints)
@@ -116,7 +138,7 @@ describe('IM3 Module 1 integration', () => {
     );
 
     expect(expectedRows).toHaveLength(3);
-    expect(expectedRows.map((activity) => activity.srsEligible)).toEqual([false, true, true]);
+    expect(expectedRows.map((activity) => activity.srsEligible)).toEqual([false, false, false]);
     expect(moduleRows).toEqual(expectedRows);
     expect(rootRows).toEqual(expectedRows);
     expect(moduleRows).toEqual(rootRows);
@@ -710,7 +732,7 @@ describe('IM3 Module 1 integration', () => {
       'guided_practice',
       'independent_practice',
     ]);
-    expect(expectedActivities.map((activity) => activity.srsEligible)).toEqual([false, true, true]);
+    expect(expectedActivities.map((activity) => activity.srsEligible)).toEqual([false, false, false]);
     expect(moduleProjection.activities.filter((activity) => activity.nodeId === targetNodeId))
       .toEqual(expectedActivities);
     expect(rootProjection.activities.filter((activity) => activity.nodeId === targetNodeId))
@@ -772,8 +794,8 @@ describe('IM3 Module 1 integration', () => {
     ]);
     expect(expectedActivities.map((activity) => activity.srsEligible)).toEqual([
       false,
-      true,
-      true,
+      false,
+      false,
     ]);
     expect(expectedActivities[0]).toMatchObject({
       sourceNodeIds: ['math.im3.example.1.1.002'],
@@ -878,8 +900,8 @@ describe('IM3 Module 1 integration', () => {
     ]);
     expect(expectedActivities.map((activity) => activity.srsEligible)).toEqual([
       false,
-      true,
-      true,
+      false,
+      false,
     ]);
     expect(expectedActivities.map((activity) => ({
       nodeId: activity.nodeId,
@@ -1088,7 +1110,7 @@ describe('IM3 Module 1 integration', () => {
             partId: 'greater_maximum',
           }],
         },
-        srsEligible: true,
+        srsEligible: false,
       },
       {
         stableActivityId: `${targetNodeId}.independent_practice`,
@@ -1119,7 +1141,7 @@ describe('IM3 Module 1 integration', () => {
             partId: 'greater_maximum',
           }],
         },
-        srsEligible: true,
+        srsEligible: false,
       },
     ]);
     expect(expectedSrsInputs).toEqual([{
@@ -1164,7 +1186,7 @@ describe('IM3 Module 1 integration', () => {
     expect(moduleTargetSrsInputs).toEqual(standaloneTargetSrsInputs);
   });
 
-  it('stores the exact ready profit-model activity and SRS rows in all mirrors', () => {
+  it('stores the exact draft profit-model activity and SRS rows in all mirrors', () => {
     const graph = moduleGraph();
     const targetNodeId =
       'math.im3.skill.1.1.build-and-simplify-a-quadratic-profit-model-from-context';
@@ -1194,7 +1216,7 @@ describe('IM3 Module 1 integration', () => {
       'guided_practice',
       'independent_practice',
     ]);
-    expect(expectedActivities.map((activity) => activity.srsEligible)).toEqual([false, true, true]);
+    expect(expectedActivities.map((activity) => activity.srsEligible)).toEqual([false, false, false]);
     expect(expectedSrsInputs).toEqual([{
       nodeId: targetNodeId,
       blueprintId: `${targetNodeId}.blueprint`,
@@ -1353,7 +1375,7 @@ describe('IM3 Module 1 integration', () => {
       `${targetNodeId}.guided_practice`,
       `${targetNodeId}.independent_practice`,
     ]);
-    expect(expectedRows.map((activity) => activity.srsEligible)).toEqual([false, true, true]);
+    expect(expectedRows.map((activity) => activity.srsEligible)).toEqual([false, false, false]);
     expect(expectedSrsRows).toEqual([{
       nodeId: targetNodeId,
       blueprintId: `${targetNodeId}.blueprint`,
@@ -1536,8 +1558,8 @@ describe('IM3 Module 1 integration', () => {
     ]);
     expect(expectedActivities.map((activity) => activity.srsEligible)).toEqual([
       false,
-      true,
-      true,
+      false,
+      false,
     ]);
     expect(expectedSrsInputs).toEqual([{
       nodeId: targetNodeId,
