@@ -14,6 +14,7 @@ interface PhaseProgressWithSections {
   completedAt: string | null;
   timeSpentSeconds: number | null;
   sections: PhaseSection[];
+  savedActivity?: LessonPhase["savedActivity"];
 }
 
 interface LessonProgressResult {
@@ -55,6 +56,7 @@ export default async function StudentLessonPage({ params }: PageProps) {
     phaseType: p.phaseType,
     title: getPhaseDisplayInfo(p.phaseType).label,
     sections: p.sections,
+    savedActivity: p.savedActivity,
     status: p.status,
     completed: p.status === "completed",
   }));

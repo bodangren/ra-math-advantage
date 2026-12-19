@@ -1,0 +1,271 @@
+import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core";
+import { describe, expect, it, vi } from "vitest";
+import { getLessonProgress } from "@/convex/student";
+import { gradeServerOwnedSubmission } from "@/lib/activities/server-grading";
+import { normalizeSeedProps } from "@/lib/activities/seed-props";
+
+const learnerId = "profiles:learner";
+const activityId = "activities:current";
+const phaseId = "phase_versions:current";
+const lessonId = "lessons:current";
+const versionId = "lesson_versions:published";
+
+const examples = [
+  {
+    lessonSlug: "module-1-lesson-4",
+    phaseType: "explore",
+    componentKey: "step-by-step-solver",
+    props: {
+      problemType: "factoring",
+      equation: "x^2 - 5x + 6 = 0",
+      steps: [
+        { expression: "(x-2)(x-3)=0", explanation: "Factor the quadratic." },
+        { expression: "x=2 or x=3", explanation: "Apply the zero product property." },
+      ],
+    },
+    answers: { step_0: "(x-2)(x-3)=0", step_1: "x=2 or x=3" },
+  },
+  {
+    lessonSlug: "module-7-lesson-3",
+    phaseType: "discourse",
+    componentKey: "comprehension-quiz",
+    props: {
+      questions: [
+        {
+          question: "What is the vertical asymptote of g(x) = 1/(x - 3)?",
+          options: ["x = 3", "y = 3", "x = -3"],
+          correctIndex: 0,
+        },
+        {
+          question: "What type of graph does the parent reciprocal function f(x) = 1/x produce?",
+          options: ["Parabola", "Hyperbola", "Line"],
+          correctIndex: 1,
+        },
+      ],
+    },
+    answers: { q1: { answer: "x = 3" }, q2: { answer: "Hyperbola" } },
+  },
+] as const;
+
+type Row = Record<string, unknown>;
+type LessonProgress = {
+  phases: Array<{
+    status: string;
+    savedActivity?: { activityId: string; score: number; maxScore: number };
+  }>;
+};
+const loadProgress = (
+  getLessonProgress as unknown as {
+    _handler: (
+      ctx: unknown,
+      args: { userId: string; lessonIdentifier: string },
+    ) => Promise<LessonProgress>;
+  }
+)._handler;
+
+function setup(example: (typeof examples)[number]) {
+  const activity = {
+    _id: activityId,
+    componentKey: example.componentKey,
+    props: normalizeSeedProps(example.componentKey, example.props),
+    gradingConfig: { autoGrade: true, partialCredit: true },
+    updatedAt: 50,
+  };
+  const grade = (answers: Record<string, unknown>) =>
+    gradeServerOwnedSubmission(
+      { id: activityId, componentKey: activity.componentKey, props: activity.props },
+      buildPracticeSubmissionEnvelope({
+        activityId,
+        mode: "independent_practice",
+        answers,
+      }),
+    );
+  const attempt = (answers: Record<string, unknown>, attemptOrdinal: number) => {
+    const result = grade(answers);
+    return {
+      ...result,
+      userId: learnerId,
+      activityId,
+      attemptOrdinal,
+      submittedAt: 100,
+      gradedAt: 100,
+      submissionData: { ...result.submissionData, attemptNumber: attemptOrdinal },
+    };
+  };
+  const row = attempt(example.answers, 1);
+  const rows: Record<string, Row[]> = {
+    lessons: [{ _id: lessonId, slug: example.lessonSlug, title: "Current lesson" }],
+    lesson_versions: [{ _id: versionId, lessonId, version: 1, status: "published" }],
+    phase_versions: [
+      { _id: phaseId, lessonVersionId: versionId, phaseType: example.phaseType, phaseNumber: 1 },
+    ],
+    phase_sections: [
+      {
+        _id: "section",
+        phaseVersionId: phaseId,
+        sequenceOrder: 2,
+        sectionType: "activity",
+        content: { componentKey: example.componentKey, activityId },
+      },
+    ],
+    activities: [activity],
+    student_progress: [],
+    activity_submissions: [row],
+  };
+  const reads = vi.fn();
+  const db = {
+    get: async (id: string) =>
+      Object.values(rows)
+        .flat()
+        .find((entry) => entry._id === id) ?? null,
+    normalizeId: (_table: string, id: string) => id,
+    query: (table: string) => ({
+      withIndex(
+        indexName: string,
+        configure: (index: { eq(field: string, value: unknown): unknown }) => unknown,
+      ) {
+        const conditions = new Map<string, unknown>();
+        const index = {
+          eq(field: string, value: unknown) {
+            conditions.set(field, value);
+            return index;
+          },
+        };
+        configure(index);
+        reads(table, indexName, conditions);
+        const selected = rows[table].filter((entry) =>
+          [...conditions].every(([field, value]) => entry[field] === value),
+        );
+        return {
+          unique: async () => selected[0] ?? null,
+          collect: async () => selected,
+          order: (direction: string) => {
+            expect(direction).toBe("desc");
+            return {
+              first: async () =>
+                selected.sort(
+                  (left, right) => Number(right.attemptOrdinal) - Number(left.attemptOrdinal),
+                )[0] ?? null,
+            };
+          },
+        };
+      },
+    }),
+  };
+  const load = () => loadProgress({ db }, { userId: learnerId, lessonIdentifier: lessonId });
+  return { activity, attempt, row, rows, reads, load };
+}
+
+describe("saved work before an optional lesson phase is finished", () => {
+  it.each(examples)("restores graded $lessonSlug work for the current learner", async (example) => {
+    const { row, load, reads } = setup(example);
+
+    expect(row.score).toBe(2);
+    expect(row.maxScore).toBe(2);
+    expect((await load()).phases[0]).toMatchObject({
+      status: "available",
+      savedActivity: { activityId, score: 2, maxScore: 2 },
+    });
+    expect(reads).toHaveBeenCalledWith(
+      "activity_submissions",
+      "by_user_activity_attempt_ordinal",
+      new Map([
+        ["userId", learnerId],
+        ["activityId", activityId],
+      ]),
+    );
+  });
+
+  it("requires the latest exact learner, activity, and complete grade", async () => {
+    const { row, rows, load } = setup(examples[1]);
+    const data = row.submissionData;
+    const otherStudent = { ...row, userId: "profiles:other" };
+    const otherActivity = { ...row, activityId: "activities:other" };
+    const wrongEnvelope = { ...row, submissionData: { ...data, activityId: "activities:other" } };
+    const wrongMode = { ...row, submissionData: { ...data, mode: "guided_practice" } };
+    const submitted = { ...row, submissionData: { ...data, status: "submitted" } };
+    const partial = { ...row, score: 1 };
+    const duplicatePart = {
+      ...row,
+      submissionData: { ...data, parts: [data.parts[0], data.parts[0]] },
+    };
+    for (const invalid of [
+      otherStudent,
+      otherActivity,
+      wrongEnvelope,
+      wrongMode,
+      submitted,
+      partial,
+      duplicatePart,
+    ]) {
+      rows.activity_submissions = [invalid];
+      expect((await load()).phases[0]?.savedActivity).toBeUndefined();
+    }
+
+    rows.activity_submissions = [
+      row,
+      { ...partial, attemptOrdinal: 2, submissionData: { ...data, attemptNumber: 2 } },
+    ];
+    expect((await load()).phases[0]?.savedActivity).toBeUndefined();
+  });
+
+  it.each(examples)(
+    "uses the newest complete grade, including 1/2 and 0/2, for $lessonSlug",
+    async (example) => {
+      const { row, attempt, rows, load } = setup(example);
+      const [first, last] = Object.keys(example.answers);
+      const partialAnswers = { ...example.answers, [first]: "wrong answer" };
+      const partial = attempt(partialAnswers, 2);
+      const wrong = attempt({ [first]: "wrong answer", [last]: "another wrong answer" }, 3);
+      expect(partial.score).toBe(1);
+      expect(wrong.score).toBe(0);
+
+      rows.activity_submissions = [row, partial];
+      expect((await load()).phases[0]?.savedActivity).toEqual({
+        activityId,
+        score: 1,
+        maxScore: 2,
+      });
+
+      rows.activity_submissions.push(wrong);
+      expect((await load()).phases[0]?.savedActivity).toEqual({
+        activityId,
+        score: 0,
+        maxScore: 2,
+      });
+
+      for (const missing of [undefined, "   "]) {
+        const answers: Record<string, unknown> = { ...partialAnswers };
+        if (missing === undefined) delete answers[last];
+        else answers[last] = missing;
+        const incomplete = attempt(answers, 4);
+        expect(incomplete.submissionData.parts).toHaveLength(2);
+        rows.activity_submissions = [row, incomplete];
+        expect((await load()).phases[0]?.savedActivity).toBeUndefined();
+      }
+    },
+  );
+
+  it("does not restore a stale grade or read from an unrelated lesson or locked phase", async () => {
+    const { activity, load, reads, rows } = setup(examples[0]);
+    activity.updatedAt = 110;
+    expect((await load()).phases[0]?.savedActivity).toBeUndefined();
+
+    activity.updatedAt = 50;
+    reads.mockClear();
+    rows.lessons[0].slug = "module-1-lesson-3";
+    expect((await load()).phases[0]?.savedActivity).toBeUndefined();
+    expect(reads.mock.calls.some(([table]) => table === "activity_submissions")).toBe(false);
+
+    rows.lessons[0].slug = examples[0].lessonSlug;
+    rows.phase_versions[0].phaseNumber = 2;
+    rows.phase_versions.unshift({
+      _id: "earlier",
+      lessonVersionId: versionId,
+      phaseType: "learn",
+      phaseNumber: 1,
+    });
+    expect((await load()).phases[1]).toMatchObject({ status: "locked" });
+    expect(reads.mock.calls.some(([table]) => table === "activity_submissions")).toBe(false);
+  });
+});

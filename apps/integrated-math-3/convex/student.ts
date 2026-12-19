@@ -168,6 +168,82 @@ export const getDashboardData = internalQuery({
   },
 });
 
+type SavedLessonActivity = { activityId: Id<"activities">; score: number; maxScore: number };
+
+// Restore only the known solver and quiz in their published phases.
+async function readSavedLessonActivity(
+  ctx: QueryCtx,
+  userId: Id<"profiles">,
+  lessonSlug: string,
+  phaseType: string,
+  activity: Doc<"activities">,
+): Promise<SavedLessonActivity | undefined> {
+  const partIds =
+    lessonSlug === "module-1-lesson-4" &&
+    phaseType === "explore" &&
+    activity.componentKey === "step-by-step-solver"
+      ? ["step_0", "step_1"]
+      : lessonSlug === "module-7-lesson-3" &&
+          phaseType === "discourse" &&
+          activity.componentKey === "comprehension-quiz"
+        ? ["q1", "q2"]
+        : null;
+  if (
+    !partIds ||
+    activity.approval !== undefined ||
+    activity.stableActivityId !== undefined ||
+    activity.masteryNodeId !== undefined ||
+    activity.learningEvidenceMode !== undefined ||
+    activity.srsEligible === true ||
+    activity.gradingConfig?.autoGrade !== true
+  ) {
+    return;
+  }
+
+  const row = await ctx.db
+    .query("activity_submissions")
+    .withIndex("by_user_activity_attempt_ordinal", (q) =>
+      q.eq("userId", userId).eq("activityId", activity._id),
+    )
+    .order("desc")
+    .first();
+  if (!row) return;
+
+  const { submissionData: data, score, maxScore } = row;
+  if (
+    row.userId === userId &&
+    row.activityId === activity._id &&
+    row.masteryContractVersion === undefined &&
+    row.gradedAt !== undefined &&
+    Number.isFinite(row.gradedAt) &&
+    row.gradedAt >= activity.updatedAt &&
+    row.attemptOrdinal !== undefined &&
+    Number.isSafeInteger(row.attemptOrdinal) &&
+    row.attemptOrdinal > 0 &&
+    data.contractVersion === "practice.v1" &&
+    data.activityId === activity._id &&
+    data.attemptNumber === row.attemptOrdinal &&
+    data.status === "graded" &&
+    data.mode === "independent_practice" &&
+    score === data.parts.filter((part) => part.isCorrect === true).length &&
+    maxScore === partIds.length &&
+    data.parts.length === partIds.length &&
+    partIds.every((partId) =>
+      data.parts.some(
+        (part) =>
+          part.partId === partId &&
+          typeof part.rawAnswer === "string" &&
+          part.rawAnswer.trim().length > 0 &&
+          typeof part.isCorrect === "boolean" &&
+          part.score === Number(part.isCorrect) &&
+          part.maxScore === 1,
+      ),
+    )
+  ) {
+    return { activityId: activity._id, score, maxScore };
+  }
+}
+
 /**
  * Convex internalQuery wrapper: get lesson progress.
  * @returns {Promise<unknown>} The wrapper result.
@@ -223,6 +299,12 @@ export const getLessonProgress = internalQuery({
       .withIndex("by_user", (q) => q.eq("userId", args.userId))
       .collect();
 
+    const progressRows = buildLessonPhaseProgress({ phases, progressRows: userProgress });
+    const activeProgress = progressRows.find(
+      (phase) => phase.status === "current" || phase.status === "available",
+    );
+    let savedActivity: SavedLessonActivity | undefined;
+
     // 5. Fetch sections for each phase (batched via Promise.all)
     const phaseIds = phases.map((p) => p._id);
     const allSections = await Promise.all(
@@ -241,6 +323,9 @@ export const getLessonProgress = internalQuery({
       const phaseId = phaseIds[i];
       const phase = phases[i];
       const orderedSections = allSections[i].sort((a, b) => a.sequenceOrder - b.sequenceOrder);
+      const restoreSavedActivity =
+        activeProgress?.phaseId === phaseId &&
+        orderedSections.filter((section) => section.sequenceOrder === 2).length === 1;
       const sections = await Promise.all(
         orderedSections.map(async (section) => {
           const originalSection = {
@@ -338,6 +423,20 @@ export const getLessonProgress = internalQuery({
           )
             return unavailableSelectedSection();
 
+          if (
+            restoreSavedActivity &&
+            section.sequenceOrder === 2 &&
+            sectionContent?.componentKey === activity.componentKey
+          ) {
+            savedActivity = await readSavedLessonActivity(
+              ctx,
+              args.userId,
+              lesson.slug,
+              phase.phaseType,
+              activity,
+            );
+          }
+
           return {
             ...originalSection,
             content: {
@@ -361,8 +460,6 @@ export const getLessonProgress = internalQuery({
       sectionsByPhaseId.set(phaseId, sections);
     }
 
-    const progressRows = buildLessonPhaseProgress({ phases, progressRows: userProgress });
-
     return {
       lessonTitle: lesson.title,
       unitNumber: lesson.unitNumber,
@@ -370,6 +467,7 @@ export const getLessonProgress = internalQuery({
       phases: progressRows.map((p) => ({
         ...p,
         sections: sectionsByPhaseId.get(p.phaseId) ?? [],
+        ...(p.phaseId === activeProgress?.phaseId && savedActivity ? { savedActivity } : {}),
       })),
     };
   },

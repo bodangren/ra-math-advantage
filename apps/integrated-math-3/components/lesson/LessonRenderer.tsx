@@ -54,6 +54,7 @@ export interface LessonPhase {
   phaseType: PhaseType;
   title: string;
   sections: PhaseSection[];
+  savedActivity?: { activityId: string; score: number; maxScore: number };
   status: "completed" | "current" | "available" | "locked" | "skipped";
   completed: boolean;
 }
@@ -96,6 +97,7 @@ export function LessonRenderer({
   const [activePhaseNumber, setActivePhaseNumber] = useState(initialPhase?.phaseNumber ?? 1);
 
   const activePhase = phases.find((p) => p.phaseNumber === activePhaseNumber) ?? phases[0];
+  const savedActivity = mode === "practice" ? activePhase?.savedActivity : undefined;
 
   const [completedActivities, setCompletedActivities] = useState<Set<string>>(new Set());
   const [completedPhases, setCompletedPhases] = useState<Set<number>>(new Set());
@@ -284,11 +286,14 @@ export function LessonRenderer({
       visibleQuadraticFormulaAttempt?.state === "saved-awaiting-details" ||
       visibleQuadraticFormulaAttempt?.state === "final";
     return requiredActivityIds.every((id) =>
-      id === selectedQfActivityId ? quadraticSaved : completedActivities.has(id),
+      id === selectedQfActivityId
+        ? quadraticSaved
+        : completedActivities.has(id) || id === savedActivity?.activityId,
     );
   }, [
     requiredActivityIds,
     completedActivities,
+    savedActivity,
     selectedQfActivityId,
     visibleQuadraticFormulaAttempt,
   ]);
@@ -733,7 +738,28 @@ export function LessonRenderer({
           {activePhase && (
             <PhaseRenderer
               phaseType={activePhase.phaseType}
-              sections={activePhase.sections}
+              sections={activePhase.sections.flatMap<PhaseSection>((section) => {
+                if (
+                  section.sectionType !== "activity" ||
+                  section.content.activityId !== savedActivity?.activityId ||
+                  completedActivities.has(savedActivity.activityId)
+                ) {
+                  return [section];
+                }
+
+                const allCorrect = savedActivity.score === savedActivity.maxScore;
+                const score = `Saved score ${savedActivity.score} of ${savedActivity.maxScore}.`;
+                const notice = {
+                  id: section.id + "-saved",
+                  sequenceOrder: section.sequenceOrder,
+                  sectionType: "callout" as const,
+                  content: {
+                    variant: "remember" as const,
+                    text: allCorrect ? score : score + " Try again or mark this phase complete.",
+                  },
+                };
+                return allCorrect ? [notice] : [notice, section];
+              })}
               lessonId={lessonId}
               phaseNumber={activePhase.phaseNumber}
               mode={mode}
