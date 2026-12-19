@@ -11,6 +11,7 @@ import {
   PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_GUIDED_ACTIVITY_ID,
   PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_INDEPENDENT_ACTIVITY_ID,
 } from "@/lib/learning-evidence/precalc-pilot";
+import { parseEvidenceResponse } from "@/lib/practice/submission-client";
 
 export type PrecalculusTopic12PointwisePracticeMode = "guided_practice" | "independent_practice";
 
@@ -19,14 +20,6 @@ export type PrecalculusTopic12PointwiseKnowledgeState = {
   title: string;
   status: "not_started" | "in_progress" | "mastered" | "decaying";
   readiness: "ready" | "blocked" | "awaiting_teacher_exposure";
-};
-
-type EvidenceResponse = {
-  masteryApplied?: boolean;
-  decision?: {
-    reason?: string;
-    exposureState?: string;
-  };
 };
 
 const POINTWISE_PRACTICE_ERROR = "Unable to save the Topic 1.2 pointwise practice.";
@@ -114,11 +107,11 @@ export function PrecalculusTopic12PointwisePracticePilot({
     const body = await readJson(response);
     if (!response.ok) throw new Error("Evidence delivery failed. Please retry.");
 
-    const evidence = body as EvidenceResponse;
-    const reason = evidence.decision?.reason;
+    const evidence = parseEvidenceResponse(body, "Evidence delivery failed. Please retry.");
+    const reason = evidence.decision.reason;
     if (
       reason === "awaiting_teacher_exposure" ||
-      evidence.decision?.exposureState === "awaiting_teacher_exposure"
+      evidence.decision.exposureState === "awaiting_teacher_exposure"
     ) {
       setFeedback("Complete this skill with your teacher before using Mastery Advantage.");
     } else if (evidence.masteryApplied === true) {

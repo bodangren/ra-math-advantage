@@ -93,15 +93,22 @@ describe("PrecalculusPhysicalContextPracticePilot", () => {
   });
 
   it.each([
-    ["guided_practice", guidedVariant, PRECALCULUS_PHYSICAL_CONTEXT_GUIDED_ACTIVITY_ID],
+    ["guided_practice", guidedVariant, PRECALCULUS_PHYSICAL_CONTEXT_GUIDED_ACTIVITY_ID, false],
     [
       "independent_practice",
       independentVariant,
       PRECALCULUS_PHYSICAL_CONTEXT_INDEPENDENT_ACTIVITY_ID,
+      false,
+    ],
+    [
+      "independent_practice",
+      independentVariant,
+      PRECALCULUS_PHYSICAL_CONTEXT_INDEPENDENT_ACTIVITY_ID,
+      true,
     ],
   ] as const)(
-    "submits the exact grade-free %s envelope, then delivers evidence",
-    async (mode, variant, activityId) => {
+    "case %# submits the exact grade-free %s envelope, then delivers evidence",
+    async (mode, variant, activityId, historical) => {
       const fetchMock = vi
         .fn()
         .mockResolvedValueOnce(
@@ -116,15 +123,15 @@ describe("PrecalculusPhysicalContextPracticePilot", () => {
         .mockResolvedValueOnce(
           response({
             persisted: true,
-            masteryApplied: true,
-            kstApplied: true,
-            delivery: "new",
+            masteryApplied: historical,
+            kstApplied: false,
+            delivery: historical ? "replay" : "new",
             decision: {
               idempotency: "new",
               exposureState: "introduced",
-              eligible: true,
-              reason: "eligible",
-              masteryBearing: true,
+              eligible: historical,
+              reason: historical ? "eligible" : "ungraded_evidence",
+              masteryBearing: historical,
             },
           }),
         );
@@ -137,6 +144,9 @@ describe("PrecalculusPhysicalContextPracticePilot", () => {
       await waitFor(() => expect(screen.getByText("Server score: 1/1")).toBeTruthy());
       expect(screen.getByRole("status")).toHaveTextContent(
         "1/1 graph selections matched the server rubric.",
+      );
+      expect(screen.getByRole("status")).toHaveTextContent(
+        historical ? /updated your practice record/i : /your practice was saved/i,
       );
       expect(fetchMock).toHaveBeenCalledTimes(2);
 
@@ -167,63 +177,84 @@ describe("PrecalculusPhysicalContextPracticePilot", () => {
     },
   );
 
-  it("reuses the create key after a create failure and uses an evidence-only retry after creation", async () => {
-    const fetchMock = vi
-      .fn()
-      .mockResolvedValueOnce(response({ error: "create failed" }, 500))
-      .mockResolvedValueOnce(
-        response({
-          submissionId: "physical-guided-submission",
-          score: 1,
-          maxScore: 1,
-          attemptOrdinal: 1,
-          feedback: "1/1 graph selections matched the server rubric.",
-        }),
-      )
-      .mockResolvedValueOnce(response({ error: "evidence failed" }, 500))
-      .mockResolvedValueOnce(
-        response({
-          persisted: true,
-          masteryApplied: true,
-          kstApplied: true,
-          delivery: "new",
-          decision: {
-            idempotency: "new",
-            exposureState: "introduced",
-            eligible: true,
-            reason: "eligible",
-            masteryBearing: true,
-          },
-        }),
+  it.each([
+    ["an HTTP error", 500, { error: "evidence failed" }],
+    ["an empty receipt", 200, {}],
+    ["a partial mastery receipt", 200, { masteryApplied: true, decision: { reason: "eligible" } }],
+  ] as const)(
+    "reuses the create key and retries only evidence after %s",
+    async (_case, status, rejected) => {
+      const fetchMock = vi
+        .fn()
+        .mockResolvedValueOnce(response({ error: "create failed" }, 500))
+        .mockResolvedValueOnce(
+          response({
+            submissionId: "physical-guided-submission",
+            score: 1,
+            maxScore: 1,
+            attemptOrdinal: 1,
+            feedback: "1/1 graph selections matched the server rubric.",
+          }),
+        )
+        .mockResolvedValueOnce(response(rejected, status))
+        .mockResolvedValueOnce(
+          response({
+            persisted: false,
+            masteryApplied: false,
+            kstApplied: false,
+            delivery: "new",
+            decision: {
+              idempotency: "new",
+              exposureState: "awaiting_teacher_exposure",
+              eligible: false,
+              reason: "awaiting_teacher_exposure",
+              masteryBearing: false,
+            },
+          }),
+        );
+      vi.stubGlobal("fetch", fetchMock);
+      render(<PrecalculusPhysicalContextPracticePilot />);
+
+      clickCorrectOption(guidedVariant);
+      fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
+      await screen.findByRole("alert");
+      expect(screen.getByRole("button", { name: "Retry submission" })).toBeEnabled();
+
+      const firstCreate = fetchMock.mock.calls[0] as unknown[];
+      fireEvent.click(screen.getByRole("button", { name: "Retry submission" }));
+      await screen.findByRole("alert");
+      expect(fetchMock).toHaveBeenCalledTimes(3);
+      const secondCreate = fetchMock.mock.calls[1] as unknown[];
+      expect(firstCreate[0]).toBe(secondCreate[0]);
+      expect(requestBody(firstCreate)).toEqual(requestBody(secondCreate));
+      const firstKey = new Headers((firstCreate[1] as RequestInit).headers).get("Idempotency-Key");
+      const secondKey = new Headers((secondCreate[1] as RequestInit).headers).get(
+        "Idempotency-Key",
       );
-    vi.stubGlobal("fetch", fetchMock);
-    render(<PrecalculusPhysicalContextPracticePilot />);
+      expect(secondKey).toBe(firstKey);
+      expect(screen.getByRole("button", { name: "Retry evidence delivery" })).toBeEnabled();
+      expect(screen.getByText("Server score: 1/1")).toBeTruthy();
+      expect(screen.queryByRole("button", { name: "Start new attempt" })).toBeNull();
+      expect(
+        screen.queryByText(/your practice was saved|updated your practice record/i),
+      ).toBeNull();
 
-    clickCorrectOption(guidedVariant);
-    fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
-    await screen.findByRole("alert");
-    expect(screen.getByRole("button", { name: "Retry submission" })).toBeEnabled();
-
-    const firstCreate = fetchMock.mock.calls[0] as unknown[];
-    fireEvent.click(screen.getByRole("button", { name: "Retry submission" }));
-    await screen.findByRole("alert");
-    expect(fetchMock).toHaveBeenCalledTimes(3);
-    const secondCreate = fetchMock.mock.calls[1] as unknown[];
-    expect(firstCreate[0]).toBe(secondCreate[0]);
-    expect(requestBody(firstCreate)).toEqual(requestBody(secondCreate));
-    const firstKey = new Headers((firstCreate[1] as RequestInit).headers).get("Idempotency-Key");
-    const secondKey = new Headers((secondCreate[1] as RequestInit).headers).get("Idempotency-Key");
-    expect(secondKey).toBe(firstKey);
-    expect(screen.getByRole("button", { name: "Retry evidence delivery" })).toBeEnabled();
-
-    fireEvent.click(screen.getByRole("button", { name: "Retry evidence delivery" }));
-    await waitFor(() => expect(screen.getByText("Server score: 1/1")).toBeTruthy());
-    expect(fetchMock).toHaveBeenCalledTimes(4);
-    expect(fetchMock.mock.calls[3]?.[0]).toBe("/api/learning-evidence/precalculus-pilot");
-    expect(screen.getByRole("status")).toHaveTextContent(
-      "1/1 graph selections matched the server rubric.",
-    );
-  });
+      fireEvent.click(screen.getByRole("button", { name: "Retry evidence delivery" }));
+      await screen.findByRole("button", { name: "Start new attempt" });
+      expect(screen.getByText("Server score: 1/1")).toBeTruthy();
+      expect(fetchMock).toHaveBeenCalledTimes(4);
+      expect(screen.getByRole("status")).toHaveTextContent(
+        /complete this skill with your teacher/i,
+      );
+      for (const call of fetchMock.mock.calls.slice(2)) {
+        expect(call[0]).toBe("/api/learning-evidence/precalculus-pilot");
+        expect(requestBody(call)).toEqual({ submissionId: "physical-guided-submission" });
+      }
+      expect(screen.getByRole("status")).toHaveTextContent(
+        "1/1 graph selections matched the server rubric.",
+      );
+    },
+  );
 
   it("does not deliver evidence after a malformed successful create response", async () => {
     const fetchMock = vi.fn().mockResolvedValue(

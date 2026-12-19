@@ -11,6 +11,7 @@ import {
   PRECALCULUS_PHYSICAL_CONTEXT_GUIDED_ACTIVITY_ID,
   PRECALCULUS_PHYSICAL_CONTEXT_INDEPENDENT_ACTIVITY_ID,
 } from "@/lib/learning-evidence/precalc-pilot";
+import { parseEvidenceResponse } from "@/lib/practice/submission-client";
 
 export type PrecalculusPhysicalContextPracticeMode = "guided_practice" | "independent_practice";
 
@@ -19,14 +20,6 @@ export type PrecalculusPhysicalContextKnowledgeState = {
   title: string;
   status: "not_started" | "in_progress" | "mastered" | "decaying";
   readiness: "ready" | "blocked" | "awaiting_teacher_exposure";
-};
-
-type EvidenceResponse = {
-  masteryApplied?: boolean;
-  decision?: {
-    reason?: string;
-    exposureState?: string;
-  };
 };
 
 function createIdempotencyKey(): string {
@@ -103,11 +96,11 @@ export function PrecalculusPhysicalContextPracticePilot({
     const body = await readJson(response);
     if (!response.ok) throw new Error("Evidence delivery failed. Please retry.");
 
-    const evidence = body as EvidenceResponse;
-    const reason = evidence.decision?.reason;
+    const evidence = parseEvidenceResponse(body, "Evidence delivery failed. Please retry.");
+    const reason = evidence.decision.reason;
     if (
       reason === "awaiting_teacher_exposure" ||
-      evidence.decision?.exposureState === "awaiting_teacher_exposure"
+      evidence.decision.exposureState === "awaiting_teacher_exposure"
     ) {
       setFeedback("Complete this skill with your teacher before using Mastery Advantage.");
     } else if (evidence.masteryApplied === true) {

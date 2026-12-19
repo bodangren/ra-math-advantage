@@ -60,11 +60,12 @@ function chooseOrder(order: readonly string[]) {
 
 describe("PrecalculusTopic12PointwiseOrderingPracticePilot", () => {
   it.each([
-    ["guided_practice", guidedVariant, "Guided"],
-    ["independent_practice", independentVariant, "Independent"],
+    ["guided_practice", guidedVariant, "Guided", false],
+    ["independent_practice", independentVariant, "Independent", false],
+    ["independent_practice", independentVariant, "Independent", true],
   ] as const)(
-    "renders the generated %s graph and sends a raw ordering",
-    async (mode, variant, label) => {
+    "case %# renders the generated %s graph and sends a raw ordering",
+    async (mode, variant, label, historical) => {
       const order = expectedOrder(variant.seed);
       const fetchMock = vi
         .fn()
@@ -80,10 +81,16 @@ describe("PrecalculusTopic12PointwiseOrderingPracticePilot", () => {
         .mockResolvedValueOnce(
           response({
             persisted: true,
-            masteryApplied: true,
+            masteryApplied: historical,
             kstApplied: false,
-            delivery: "new",
-            decision: { reason: "eligible" },
+            delivery: historical ? "replay" : "new",
+            decision: {
+              idempotency: "new",
+              exposureState: "introduced",
+              eligible: historical,
+              reason: historical ? "eligible" : "ungraded_evidence",
+              masteryBearing: historical,
+            },
           }),
         );
       vi.stubGlobal("fetch", fetchMock);
@@ -138,7 +145,7 @@ describe("PrecalculusTopic12PointwiseOrderingPracticePilot", () => {
 
       await waitFor(() => expect(screen.getByText("Server score: 1/1")).toBeTruthy());
       expect(screen.getByRole("status")).toHaveTextContent(
-        /mastery advantage updated your practice record/i,
+        historical ? /updated your practice record/i : /your practice was saved/i,
       );
       expect(fetchMock).toHaveBeenCalledTimes(2);
 
@@ -205,57 +212,76 @@ describe("PrecalculusTopic12PointwiseOrderingPracticePilot", () => {
     expect(screen.queryByText("Readiness: Ready")).toBeNull();
   });
 
-  it("retries the same create envelope and key, then retries evidence only", async () => {
-    const order = expectedOrder(1);
-    const fetchMock = vi
-      .fn()
-      .mockResolvedValueOnce(response({ error: "create failed" }, 500))
-      .mockResolvedValueOnce(
-        response({
-          submissionId: "ordering-submission",
-          score: 1,
-          maxScore: 1,
-          attemptOrdinal: 1,
-          feedback: "1/1 pointwise ordering matched the server rubric.",
-        }),
-      )
-      .mockResolvedValueOnce(response({ error: "evidence failed" }, 500))
-      .mockResolvedValueOnce(
-        response({
-          persisted: true,
-          masteryApplied: false,
-          kstApplied: false,
-          delivery: "replay",
-          decision: { reason: "saved" },
-        }),
+  it.each([
+    ["an HTTP error", 500, { error: "evidence failed" }],
+    ["an empty receipt", 200, {}],
+    ["a partial mastery receipt", 200, { masteryApplied: true, decision: { reason: "eligible" } }],
+  ] as const)(
+    "reuses the create key and retries only evidence after %s",
+    async (_case, status, rejected) => {
+      const order = expectedOrder(1);
+      const fetchMock = vi
+        .fn()
+        .mockResolvedValueOnce(response({ error: "create failed" }, 500))
+        .mockResolvedValueOnce(
+          response({
+            submissionId: "ordering-submission",
+            score: 1,
+            maxScore: 1,
+            attemptOrdinal: 1,
+            feedback: "1/1 pointwise ordering matched the server rubric.",
+          }),
+        )
+        .mockResolvedValueOnce(response(rejected, status))
+        .mockResolvedValueOnce(
+          response({
+            persisted: true,
+            masteryApplied: false,
+            kstApplied: false,
+            delivery: "replay",
+            decision: {
+              idempotency: "new",
+              exposureState: "introduced",
+              eligible: false,
+              reason: "ungraded_evidence",
+              masteryBearing: false,
+            },
+          }),
+        );
+      vi.stubGlobal("fetch", fetchMock);
+      render(<PrecalculusTopic12PointwiseOrderingPracticePilot />);
+      chooseOrder(order);
+      fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
+      await screen.findByRole("alert");
+      const firstCall = fetchMock.mock.calls[0] as unknown[];
+      const firstKey = new Headers((firstCall[1] as RequestInit).headers).get("Idempotency-Key");
+
+      fireEvent.click(screen.getByRole("button", { name: "Retry submission" }));
+      await screen.findByRole("alert");
+      expect(fetchMock).toHaveBeenCalledTimes(3);
+      const secondCall = fetchMock.mock.calls[1] as unknown[];
+      expect(requestBody(secondCall)).toEqual(requestBody(firstCall));
+      expect(new Headers((secondCall[1] as RequestInit).headers).get("Idempotency-Key")).toBe(
+        firstKey,
       );
-    vi.stubGlobal("fetch", fetchMock);
-    render(<PrecalculusTopic12PointwiseOrderingPracticePilot />);
-    chooseOrder(order);
-    fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
-    await screen.findByRole("alert");
-    const firstCall = fetchMock.mock.calls[0] as unknown[];
-    const firstKey = new Headers((firstCall[1] as RequestInit).headers).get("Idempotency-Key");
+      expect(screen.getByRole("button", { name: "Retry evidence delivery" })).toBeEnabled();
+      expect(screen.getByText("Server score: 1/1")).toBeTruthy();
+      expect(screen.queryByRole("button", { name: "Start new attempt" })).toBeNull();
+      expect(
+        screen.queryByText(/your practice was saved|updated your practice record/i),
+      ).toBeNull();
 
-    fireEvent.click(screen.getByRole("button", { name: "Retry submission" }));
-    await screen.findByRole("alert");
-    expect(fetchMock).toHaveBeenCalledTimes(3);
-    const secondCall = fetchMock.mock.calls[1] as unknown[];
-    expect(requestBody(secondCall)).toEqual(requestBody(firstCall));
-    expect(new Headers((secondCall[1] as RequestInit).headers).get("Idempotency-Key")).toBe(
-      firstKey,
-    );
-    expect(screen.getByRole("button", { name: "Retry evidence delivery" })).toBeEnabled();
-
-    fireEvent.click(screen.getByRole("button", { name: "Retry evidence delivery" }));
-    await waitFor(() => expect(screen.getByText("Server score: 1/1")).toBeTruthy());
-    expect(fetchMock).toHaveBeenCalledTimes(4);
-    expect(fetchMock.mock.calls[3]?.[0]).toBe("/api/learning-evidence/precalculus-pilot");
-    expect(requestBody(fetchMock.mock.calls[3] as unknown[])).toEqual({
-      submissionId: "ordering-submission",
-    });
-    expect(screen.getByRole("status")).toHaveTextContent(/practice was saved/i);
-  });
+      fireEvent.click(screen.getByRole("button", { name: "Retry evidence delivery" }));
+      await screen.findByRole("button", { name: "Start new attempt" });
+      expect(screen.getByText("Server score: 1/1")).toBeTruthy();
+      expect(fetchMock).toHaveBeenCalledTimes(4);
+      for (const call of fetchMock.mock.calls.slice(2)) {
+        expect(call[0]).toBe("/api/learning-evidence/precalculus-pilot");
+        expect(requestBody(call)).toEqual({ submissionId: "ordering-submission" });
+      }
+      expect(screen.getByRole("status")).toHaveTextContent(/practice was saved/i);
+    },
+  );
 
   it("shows the teacher-exposure message when evidence is awaiting exposure", async () => {
     const fetchMock = vi
@@ -276,8 +302,11 @@ describe("PrecalculusTopic12PointwiseOrderingPracticePilot", () => {
           kstApplied: false,
           delivery: "new",
           decision: {
-            reason: "awaiting_teacher_exposure",
+            idempotency: "new",
             exposureState: "awaiting_teacher_exposure",
+            eligible: false,
+            reason: "awaiting_teacher_exposure",
+            masteryBearing: false,
           },
         }),
       );
@@ -307,7 +336,13 @@ describe("PrecalculusTopic12PointwiseOrderingPracticePilot", () => {
           masteryApplied: false,
           kstApplied: false,
           delivery: "new",
-          decision: { reason: "saved" },
+          decision: {
+            idempotency: "new",
+            exposureState: "introduced",
+            eligible: false,
+            reason: "ungraded_evidence",
+            masteryBearing: false,
+          },
         }),
       );
     vi.stubGlobal("fetch", fetchMock);
