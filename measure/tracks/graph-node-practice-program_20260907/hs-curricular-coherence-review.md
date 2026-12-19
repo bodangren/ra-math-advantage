@@ -170,9 +170,9 @@ The two focused coverage runs exercised all 58 changed lines with measured execu
 
 ### Scored IM3 errors and AP Precalculus entry on 20 December
 
-The [teacher report test](../../../apps/integrated-math-3/__tests__/convex/teacher/gradebook-queries.test.ts) checked the 201 assigned IM3 Independent tasks. **29 tasks now offer a separate check after an error.** This includes all 25 assignments with a direct prerequisite in candidate `856fadd`. Six of those 25 have a reviewed prerequisite. The other 19 have only draft prerequisites. Four more assignments check steps within the task. The remaining 172 assignments have no interactive review of this type.
+The [teacher report test](../../../apps/integrated-math-3/__tests__/convex/teacher/gradebook-queries.test.ts) checked all 201 assigned IM3 Independent tasks. **29 tasks offer an interactive check. The other 172 offer a [written check](#written-review-for-the-other-172-im3-assignments).** The interactive checks include all 25 assignments with a direct prerequisite in candidate `856fadd`. Six of those 25 have a reviewed prerequisite. The other 19 have only draft prerequisites. Four more assignments check steps within the task.
 
-The [grade reader](../../../apps/integrated-math-3/convex/lib/lesson_review.ts) checks the original Independent grade and every required part. It ignores missing, duplicate and inconsistent results. It starts with the first missed operation in the solution. A later mistake can follow from that step. Check the student's reasoning before you diagnose a weakness. The check and the return problem do not change the saved score, grant mastery or control placement.
+For the 29 interactive tasks, the [grade reader](../../../apps/integrated-math-3/convex/lib/lesson_review.ts) checks the original Independent grade and every required part. It ignores missing, duplicate and inconsistent results. It starts with the first missed operation in the solution. A later mistake can follow from that step. Check the student's reasoning before you diagnose a weakness. The check and the return problem do not change the saved score, grant mastery or control placement.
 
 | Additional IM3 lessons and example numbers | Scored parts | Separate checks | What to check |
 |---|---:|---:|---|
@@ -213,6 +213,29 @@ For [Topic 1.9](../../../apps/pre-calculus/curriculum/topics/unit-1-topic-1.9.md
 **Verification limits.** The final isolated runs passed 7,960 IM3 tests, 6,321 AP Precalculus tests, 316 shared activity tests and 16 report tests. IM3 skipped two symbolic equivalence cases and three viewport cases. AP Precalculus skipped one source inventory check because the local source files were absent. The first quadratic and graphing activity tests timed out during concurrent builds. Both passed in isolation. The full IM3 suite then passed with more time for the initial imports. Both app builds, the package build, formatting, lint, type checks and Measure checks passed.
 
 The report tests used generated calculator inputs. They covered four areas on each of the three course tests. The school test version, local area mapping and matched school results remain unverified. Do not report a school correlation from these tests. Course accounts remain separate. The local checks did not approve or release the candidate graph.
+
+### Written review for the other 172 IM3 assignments
+
+Use this review after a student submits Independent work. The [review questions and solutions](../../../apps/integrated-math-3/curriculum/independent-written-review.json) use the lesson and example number. For example, `9.3-1` means Lesson 9.3, Example 1. Each set contains a question about one step, an explanation, a new problem and a worked solution.
+
+1. Find the marked answer in the student receipt or teacher submission. The report lists the first missed field in rubric order. Ask the student to explain the work. The first missed field can be a result of another error.
+2. Ask the student to answer **Check one step** on paper. Open **Show the explanation** after the attempt. If the student answers correctly, inspect the other steps before assigning review.
+3. Ask the student to solve **Try a new problem**. Check the work before opening **Show the solution**. Inspect the graph, explanation or model when the task requires one.
+4. Use fresh Independent work for a mastery decision. The [written review](../../../apps/integrated-math-3/components/activities/lesson-1-1/WrittenReview.tsx) has no submission or score. A student can open both keys. The review cannot verify mastery, unlock a lesson or transfer credit.
+
+| Modules | Assignments | What the teacher must inspect |
+|---|---:|---|
+| 1–3 | 50 | Check plotted curves, inequalities, endpoints and proofs. In 1.7 Example 3, the Worked heading refers to negative outputs. The Independent inequality asks for positive outputs. In 3.5 Example 4, also check how the student reads a graph. |
+| 4–6 | 67 | Check domains, piecewise endpoints, signs, table construction and model choice. Retain repeated observations in 5.5 Example 2. Use the exact boundary for decisions before rounding in 6.3 Example 4. |
+| 7–9 | 55 | Check restrictions, survey wording, data collection, simulation design and angle sketches. In 8.5 Example 2, the new problem supplies a population standard deviation. The original uses a large sample approximation. |
+
+**Scoring limits.** This is one pair of problems per assignment. Each pair tests part of the target. The question does not change for every possible error. In Lesson 9.3, for example, a missed sine marks the vertical coordinate for inspection. The check asks what the horizontal coordinate alone determines. The new problem requires both coordinates. In Lesson 8.1 Example 3, the scored bias choice and reason stay separate from the written survey. Inspect the proposed wording and choices by hand.
+
+**Verification on 20 December.** A separate check of all 1,354 scored parts verified the field labels and assignment keys. The browser displayed all 172 sets in both roles at widths of 390 and 1,280 pixels. Both keys started closed. A graph with a missing intercept in Lesson 3.1 retained the recorded score. The teacher can read the plotted coordinates. A missing or inconsistent saved answer prevents a written recommendation.
+
+Local demonstration accounts verified the saved results for 1.1 Example 1 (7/8), 3.1 Example 1 (2/3), 4.1 Example 1 (2/3), 8.1 Example 3 (1/2) and 9.3 Example 1 (1/2). The teacher saw the five corresponding questions. The student reopened 9.3 on a phone layout. Opening both answers made no submission. The score remained 1/2. The 84 holds and four withdrawals remain separate.
+
+All 211 focused tests passed. The full IM3 run passed 7,970 tests. It skipped the same two symbolic equivalence cases and three viewport cases. All 16 report tests passed. The curriculum audit, app build, package build, type checks, formatting, lint and Measure checks passed. The local demonstration did not join profiles or measure a correlation with school results.
 
 ### Lesson checks for Task 3.3
 

@@ -1,7 +1,8 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
-   [Task 3.6 verification](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#scored-im3-errors-and-ap-precalculus-entry-on-20-december) covers 29 of 201 assigned Integrated Math 3 (IM3) tasks. All 25 assignments with a direct prerequisite have an error check. Only six have a reviewed prerequisite.
+   [Task 3.6 verification](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#written-review-for-the-other-172-im3-assignments) covers all 201 assigned Integrated Math 3 (IM3) tasks. Of these, 29 offer interactive checks and 172 offer written checks with worked answers. Teacher inspection remains necessary.
+   All 25 assignments with a direct prerequisite have an interactive check. Only six have a reviewed prerequisite. Check IM1 and IM2 delivery and verify cross-course links before activation.
    The local classroom tests covered IM3 sign-in, direct entry, graph and sampling activities, saved grades and retries. AP Precalculus Topic 1.8 supports direct entry and teacher feedback. Topics 1.8 and 1.9 now preserve the original domain after cancellation.
    The [Business Math audit](./tracks/graph-node-practice-program_20260907/bm2-curricular-coherence-review.md) covered 89 lessons and 147 original prerequisite links. Tasks 3.5, 4.6 and 5.5 are complete.
    The [Business Math workbook scope](./tracks/graph-node-practice-program_20260907/bm2-workbook-scope.md) preserves the eight units and capstone. Students work in the app. Teachers approve or replace preliminary workbook grades.
