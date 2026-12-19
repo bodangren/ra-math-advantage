@@ -6,9 +6,9 @@
 
 | Period | Current work | Proposed classroom use |
 |---|---|---|
-| 160, IM2 12.5 | Find the constant that completes a square. Solve a real equation. | Extend a negative square to the imaginary unit. Teach Worked tasks 1 and 2. Use Guided tasks 1 and 2 to check each operation. |
+| 160, IM2 12.5 | Find the constant that completes a square. Solve a real equation. | Introduce the imaginary unit to find square roots of negative numbers. Teach Worked tasks 1 and 2. Use Guided tasks 1 and 2 to check each operation. |
 | 161, Module 12 mastery | Review lessons 12.1–12.5. | Keep the real-square checkpoint. Use Worked task 3 to introduce nonreal roots. Use Guided task 3 to check the method. |
-| 162, IM2 12.6 | Use the quadratic formula and classify roots. | At Example 4, connect a negative discriminant to two nonreal roots. Give Independent form A before the course test. Use form B for a later check. |
+| 162, IM2 12.6 | Use the quadratic formula in Examples 1 and 2. | Add the discriminant check below from Example 4. Give Independent form A before the course test. Use form B for a later check. |
 
 The proposal uses existing periods. Confirm the time available for the bridge and the scheduled Module 12 work. Confirm the local MAP Growth test date. If the test precedes period 162, the course team must move instruction and practice before that date. The check describes course work in the complex number system. A classroom result cannot establish a MAP Growth score. [IM2 calendar](../../../apps/integrated-math-2/curriculum/module-12-class-period-plan.md) · [Course pathway review](./hs-integrated-pathway.csv) · [MAP Growth review](./hs-curricular-coherence-review.md)
 
@@ -27,6 +27,14 @@ Give one step at a time. Ask for a response before giving the hint. Give the nex
 | 1. Write a complex number | Give the value of \(i^2\). Write the principal square root of −48 in simplified form. Give both parts of the result. | Factor 48 as a perfect square times 3. For a negative real number, the principal square root has positive imaginary part. | \(-1\), then \(4\sqrt{3}\,i\). The real part is 0. The imaginary part is \(4\sqrt{3}\). |
 | 2. Calculate three results | Use \(z=-1+2i\) and \(w=3-i\). Find \(z+w\). Find \(z-w\). Expand \(zw\) and write it in standard form. | For subtraction, change the sign of both terms in \(w\). For multiplication, show all four products. | \(2+i\), \(-4+3i\), and \(-3+i+6i-2i^2=-1+7i\). |
 | 3. Complete the square | Solve \(x^2-4x+13=0\). Give the number to add to both sides. Write the squared equation. Give both roots. Check both in the equation. | Halve −4 and square the result. After isolating the square, use both square roots of its right side. | Add 4. Then \((x-2)^2=-9\). The roots are \(2+3i\) and \(2-3i\). For each root, \((x-2)^2+9=-9+9=0\). |
+
+### Discriminant check for period 162
+
+The period plan lists only Examples 1 and 2. Use [Lesson 12.6 Example 4(a)](../../../apps/integrated-math-2/curriculum/modules/module-12-lesson-6) for this extra Guided check.
+
+**Student prompt.** For \(x^2-4x+10=0\), find the discriminant. How many real roots are there? Use the quadratic formula to give both complex roots. Explain why these answers agree.
+
+**Teacher check.** The discriminant is \(16-40=-24\). A negative discriminant rules out real roots. The quadratic formula gives \(x=(4\pm i\sqrt{24})/2=2\pm i\sqrt{6}\). Each root has a nonzero imaginary part. If a student stops at “no real roots,” ask what number squares to −24. Check completion of the square separately in Independent task 3.
 
 ## Independent tasks
 
@@ -57,6 +65,8 @@ Use the existing graph identifiers for these **proposed IM2 placements**. The th
 | 1 | N-CN.A.1 · `math.us-hs.skill.understand-and-use-the-imaginary-unit-i` | Check the defining square, the principal root, and the real and imaginary parts. |
 | 2 | N-CN.A.2 · `math.us-hs.skill.perform-operations-with-complex-numbers` | Check all three operations and the substitution for \(i^2\) in the product. The IM3 audit holds its addition and subtraction item for review. |
 | 3 | N-CN.C.7 · `math.us-hs.skill.solve-quadratic-equations-with-nonreal-roots-by-completing-the-square` | Check the square and both verified roots. The constant step uses `math.us-hs.skill.find-the-value-of-c-that-completes-the-square-for-a-trinomia`. |
+
+Record addition, subtraction, and multiplication separately. If a student subtracts only the real part, ask for the opposite of \(3-2i\). Check for \(-3+2i\). If the real part of a product is wrong, ask for \((2i)(3i)\). Check for \(6i^2=-6\). Recheck the missed operation with the other form. A single correct operation cannot establish mastery of N-CN.A.2.
 
 A wrong constant calls for a short check on a new trinomial. If the student forms the square correctly but omits \(i\), ask for the principal square root of −16. If the student gives one correct root, ask for both solutions of \(u^2=-16\). Preserve the correct steps. After a correction, give a fresh quadratic. At IM3 entry, use a new independent case to check retained learning.
 
