@@ -921,3 +921,91 @@ test("locate Module 3 tasks without granting wider credit", async (t) => {
   assert.equal(await page.locator("[data-packet]").count(), 0);
   assert.equal(await page.evaluate(() => JSON.stringify(db)), original);
 });
+
+test("locate each IM1 and IM2 recovery step in the shared graph or identify a local check", () => {
+  const read = (path) => readFileSync(new URL("../../../" + path, import.meta.url), "utf8");
+  const data = read("outputs/hs-curriculum-review.html")
+    .split('<script id="data" type="application/json">')[1]
+    .split("</script>")[0];
+  const skills = new Map(JSON.parse(data).skills.map((r) => [r["Skill ID"], r["First lesson"]]));
+  const earlier = new Set();
+  for (const [course, file, count] of [
+    [1, "lesson-practice", 93],
+    [2, "checkpoint-review", 96],
+  ]) {
+    const rows = Object.entries(
+      JSON.parse(read(`apps/integrated-math-${course}/curriculum/${file}.json`)),
+    );
+    assert.equal(rows.length, count);
+    const totals = {};
+    for (const [slug, item] of rows) {
+      const { source, skillId } = item.review ?? item;
+      const [, unit, , lesson] = slug.split("-");
+      if (skillId) {
+        const first = skills.get(skillId);
+        assert.ok(earlier.has(first), slug + " " + skillId);
+        assert.equal(source, first.replace(/^IM(\d)\./, "Integrated Math $1, Lesson "));
+      } else assert.ok(["Entry skill", "This lesson"].includes(source), slug);
+      const origin = skillId ? skills.get(skillId).split(".")[0] : source;
+      totals[origin] = (totals[origin] ?? 0) + 1;
+      earlier.add(`IM${course}.${unit}.${lesson}`);
+    }
+    assert.deepEqual(
+      totals,
+      course === 1
+        ? { IM1: 55, "Entry skill": 13, "This lesson": 25 }
+        : { IM1: 48, IM2: 19, "Entry skill": 12, "This lesson": 17 },
+    );
+  }
+});
+
+test("find teacher skill IDs and distinguish identity proof from a numeric check", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 820 } });
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  const reviews = JSON.parse(
+    readFileSync(
+      new URL("../../../apps/integrated-math-2/curriculum/checkpoint-review.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  const tab = async (name) => page.getByRole("button", { name, exact: true }).click();
+  await tab("Skills");
+  for (const slug of [
+    "module-8-lesson-3",
+    "module-9-lesson-1",
+    "module-9-lesson-5",
+    "module-12-lesson-5",
+    "module-6-lesson-1",
+  ]) {
+    const step = reviews[slug];
+    await page.fill("#search", step.skillId);
+    assert.equal(await page.locator("#list summary").count(), 1, step.skillId);
+    await page.locator("#list summary").click();
+    assert.equal(await page.getByText(step.skillId, { exact: true }).count(), 1);
+  }
+  await page.fill("#search", "727");
+  assert.match(await page.innerText("#list summary"), /IM2\.13\.1/);
+  await tab("Lessons");
+  await page.fill("#search", "IM2.13.2");
+  assert.match(await page.innerText("#list summary"), /At least one shared objective/);
+  await page.locator("#list summary").click();
+  assert.deepEqual(
+    await page
+      .locator("#list button[data-row]")
+      .evaluateAll((elements) => elements.map((b) => b.dataset.row)),
+    ["725", "726", "727", "728"],
+  );
+  await tab("Objectives");
+  await page.fill("#search", "IM2-M13-A4");
+  await page.locator("#list summary").click();
+  assert.match(await page.innerText("#list"), /726 direct/);
+  await tab("MAP alignment");
+  await page.selectOption("#course", "IM2");
+  await page.fill("#search", "F-TF.C.8");
+  assert.match(await page.innerText("#list summary"), /Direct skill and objective/);
+  await page.locator("#list summary").click();
+  assert.match(await page.innerText("#list"), /proof/);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+});
