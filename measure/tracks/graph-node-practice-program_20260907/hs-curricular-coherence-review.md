@@ -237,6 +237,20 @@ Local demonstration accounts verified the saved results for 1.1 Example 1 (7/8),
 
 All 211 focused tests passed. The full IM3 run passed 7,970 tests. It skipped the same two symbolic equivalence cases and three viewport cases. All 16 report tests passed. The curriculum audit, app build, package build, type checks, formatting, lint and Measure checks passed. The local demonstration did not join profiles or measure a correlation with school results.
 
+### IM1 standards and IM2 tests on 20 December
+
+**IM1 first edition.** The original 160 links included codes for operations that the lesson did not teach. The corrected set has 150 links to 72 distinct Common Core codes. Of 93 lessons, 79 have a main content code. Six have supporting content only. Eight have a [mathematical practice](https://www.thecorestandards.org/Math/Practice/) only. These are Lessons 10.1, 10.2, 12.1 through 12.5 and 13.5. Do not use a practice or a supporting link as proof of mastery.
+
+The checks distinguished [measurement accuracy](https://www.thecorestandards.org/Math/Content/HSN/Q/) from computation. They distinguished [inverse functions](https://www.thecorestandards.org/Math/Content/HSF/BF/B/4/a/) from transformations. Earlier skills include [coordinate distance](https://www.thecorestandards.org/Math/Content/8/G/B/8/), [angle relationships](https://www.thecorestandards.org/Math/Content/7/G/B/5/) and [nets](https://www.thecorestandards.org/Math/Content/6/G/A/4/). The geometry review checked [line proofs](https://www.thecorestandards.org/Math/Content/HSG/CO/C/9/), [rigid motions](https://www.thecorestandards.org/Math/Content/HSG/CO/B/8/) and [triangle criteria](https://www.thecorestandards.org/Math/Content/HSG/SRT/B/5/).
+
+The reader suppresses unsupported first edition links. It cannot supply missing links or promote existing supporting links. The local check used a fresh database. Review any existing school database before applying the seed changes. No school records changed.
+
+**IM2 teacher drafts.** The teacher dashboard links to nine test days. Each has an initial test and a retake. Each form samples each lesson in its block once. The 192 items each have a worked answer and two one-point criteria. The print check verified all 18 question sheets and all 18 keys. A signed-in student who requested a key returned to the student dashboard. The public client files contained no assessment prompts or solutions.
+
+Teachers must check the content, materials and time limit. Block 4 has 17 items. Block 6 requires seven graphs. Keep the keys and retake private. Record both raw scores. Apply the 85% limit to the retake grade. The application does not save these paper scores. No classroom study has established that the two forms have equal difficulty.
+
+**Verification.** The isolated copy passed 689 IM1 tests and 492 IM2 tests. Formatting, lint, types, backend checks, builds and the project check passed. The local IM1 reader check covered all 93 lessons and both account roles. The IM2 check used separate teacher and student sessions. The checks did not publish lessons or change a school deployment.
+
 ### IM1 and IM2 lesson delivery on 20 December
 
 The checks used the locked dependency versions in an isolated copy. No student record, school deployment or publication status changed.
