@@ -5,6 +5,9 @@
 // the round-trip drift guard for ObjectiveProficiencyResult shape.
 
 import { describe, it, expect } from "vitest";
+import { makeComponent } from "./transfer-fixtures";
+import { computeTransferCredit } from "../transfer-credit";
+import { flagTransferEligible } from "../transfer-eligibility";
 import type { KnowledgeSpace } from "../types";
 import type { SrsCardState, ObjectiveProficiencyResult } from "../index";
 
@@ -222,4 +225,97 @@ describe("buildKstState — round-trip drift guard", () => {
     expect(entry!.isProficient).toBe(false);
     expect(entry!.retention).toBe(0.65);
   });
+});
+
+describe("SRS objective observations and transfer", () => {
+  const source = "math.im2.skill.linear";
+  const target = "math.im3.skill.linear";
+  const graph = { nodes: [makeSkillNode(source), makeSkillNode(target)], edges: [] };
+  const component = makeComponent("linear", [source, target]);
+  const sourceScore = {
+    objectiveId: source,
+    retentionStrength: 0.95,
+    practiceCoverage: 1,
+    isProficient: true,
+  };
+  const targetScore = {
+    objectiveId: target,
+    retentionStrength: 0,
+    practiceCoverage: 1,
+    isProficient: false,
+  };
+
+  it("uses the latest valid review for the same objective and preserves the aggregate", async () => {
+    const { DefaultSrsToKstBridge } = await getPipelineModule();
+    const bridge = new DefaultSrsToKstBridge();
+    const cards = [
+      { cardId: "invalid", objectiveId: source, lastReviewedAt: Number.NaN },
+      { cardId: "recent", objectiveId: source, lastReviewedAt: NOW - 20 },
+      { cardId: "old", objectiveId: source, lastReviewedAt: NOW - 40 },
+      { cardId: "future", objectiveId: source, lastReviewedAt: NOW + 1 },
+      { cardId: "new", objectiveId: source, lastReviewedAt: NOW, state: "new" as const },
+      { cardId: "other", objectiveId: target, lastReviewedAt: NOW },
+    ];
+    const { evidence } = bridge.buildLearnerState(
+      { cards, proficiencyResults: [sourceScore, targetScore] },
+      NOW,
+    );
+    expect(evidence).toEqual([
+      { sourceId: source, observedAt: NOW - 20, retention: 0.95, isProficient: true },
+      { sourceId: target, observedAt: NOW, retention: 0, isProficient: false },
+    ]);
+  });
+
+  it.each([undefined, Number.NaN, Number.POSITIVE_INFINITY, -1, NOW - 0.5, NOW + 1])(
+    "does not substitute calculation time for review time %s",
+    async (lastReviewedAt) => {
+      const { DefaultSrsToKstBridge } = await getPipelineModule();
+      const bridge = new DefaultSrsToKstBridge();
+      const cards = [{ cardId: "only", objectiveId: source, lastReviewedAt }];
+      const { evidence } = bridge.buildLearnerState(
+        { cards, proficiencyResults: [sourceScore, targetScore] },
+        NOW,
+      );
+      expect(evidence[0]).not.toHaveProperty("observedAt");
+      expect(evidence[1]).not.toHaveProperty("observedAt");
+    },
+  );
+
+  it("a review card alone supplies neither proficiency nor a scored failure", async () => {
+    const { buildKstState } = await getPipelineModule();
+    const cards: SrsCardState[] = [
+      { cardId: "target-review", objectiveId: target, state: "review", lastReviewedAt: NOW },
+    ];
+    const { state } = buildKstState(cards, [sourceScore], graph, NOW);
+    expect(state.get(target)).toMatchObject({
+      isProficient: false,
+      mastery: 0,
+      retention: 0,
+      state: "inProgress",
+    });
+    expect(state.get(target)?.evidence).toBeUndefined();
+    expect(computeTransferCredit(target, [component], state).applied).toBe(true);
+    expect(computeTransferCredit(source, [component], state).applied).toBe(false);
+  });
+
+  it.each([
+    [NOW - 20, false],
+    [NOW - 10, false],
+    [NOW + 1, false],
+    [undefined, false],
+    [NOW, true],
+  ] as const)(
+    "checks a source review at %s against the target result",
+    async (lastReviewedAt, allowed) => {
+      const { buildKstState } = await getPipelineModule();
+      const cards = [
+        { cardId: "source", objectiveId: source, lastReviewedAt },
+        { cardId: "target", objectiveId: target, lastReviewedAt: NOW - 10 },
+      ];
+      const { state } = buildKstState(cards, [sourceScore, targetScore], graph, NOW);
+      expect.soft(computeTransferCredit(target, [component], state).applied).toBe(allowed);
+      expect(flagTransferEligible([target], [component], state)[0].eligible).toBe(allowed);
+      expect(state.get(target)?.evidence).toEqual([{ sourceId: target, observedAt: NOW - 10 }]);
+    },
+  );
 });

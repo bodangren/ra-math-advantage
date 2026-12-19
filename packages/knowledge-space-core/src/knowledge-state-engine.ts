@@ -45,6 +45,17 @@ export type KnowledgeStateEvidence = {
   lastReviewedAt?: number;
 };
 
+/** A learner observation must have occurred by the supplied calculation time. */
+export function isObservationTime(time: number | undefined, now: number): time is number {
+  return (
+    typeof time === "number" &&
+    Number.isSafeInteger(time) &&
+    time >= 0 &&
+    Number.isSafeInteger(now) &&
+    time <= now
+  );
+}
+
 // ---------------------------------------------------------------------------
 // Retention compatibility (kst-srs.v3.2 §13.5)
 // ---------------------------------------------------------------------------
@@ -181,7 +192,7 @@ export function getKnowledgeState(
     let retention: number;
     if (ev.retention != null) {
       retention = ev.retention;
-    } else if (ev.stability != null && ev.lastReviewedAt != null) {
+    } else if (ev.stability != null && isObservationTime(ev.lastReviewedAt, now)) {
       const deltaMs = now - ev.lastReviewedAt;
       const deltaDays = Math.max(0, deltaMs / (1000 * 60 * 60 * 24));
       retention = stabilityToRetention(ev.stability, deltaDays);
@@ -204,6 +215,9 @@ export function getKnowledgeState(
     const mastery = Math.max(0, Math.min(1, retention * proficiencyFactor));
 
     const state = determineState(isProficient, retention, prev?.state, t);
+    // A missing result must not become a dated failure when isProficient defaults to false.
+    const observedAt = ev.observedAt ?? ev.lastReviewedAt;
+    const scored = typeof ev.isProficient === "boolean" && isObservationTime(observedAt, now);
 
     result.set(node.id, {
       nodeId: node.id,
@@ -212,6 +226,7 @@ export function getKnowledgeState(
       isProficient,
       state,
       lastUpdated: now,
+      ...(scored ? { evidence: [{ sourceId: ev.sourceId, observedAt }] } : {}),
     });
   }
 

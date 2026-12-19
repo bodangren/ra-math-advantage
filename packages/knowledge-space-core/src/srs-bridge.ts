@@ -9,7 +9,11 @@
 import type { KnowledgeSpace } from "./types";
 import type { KnowledgeStateEntry, MasteryConfig } from "./mastery-state";
 import { normalizeMasteryConfig } from "./mastery-state";
-import { getKnowledgeState, stabilityToRetention } from "./knowledge-state-engine";
+import {
+  getKnowledgeState,
+  isObservationTime,
+  stabilityToRetention,
+} from "./knowledge-state-engine";
 import type { KnowledgeStateEvidence } from "./knowledge-state-engine";
 import { getOuterFringe, getOuterFringeV3 } from "./outer-fringe";
 import type { FringeEntry, OuterFringeV3 } from "./outer-fringe";
@@ -182,11 +186,9 @@ export class DefaultSrsToKstBridge implements SrsToKstBridge {
  * results.
  *
  * For each unique objective ID found in cards or proficiencies:
- *   - Picks the most recent card (by lastReviewedAt; falls back to highest
- *     stability; positional last-wins as final tiebreaker).
+ *   - Uses the latest valid review time for the matching objective.
  *   - Picks the last proficiency result (positional last-wins).
- *   - Uses aggregated objective retention from proficiency evidence.
- *   - Uses card state only as a compatibility fallback for proficiency.
+ *   - Reads retention and proficiency only from the objective result.
  *
  * Returns one evidence record per unique objective ID, keyed by objectiveId
  * so the engine maps it to graph nodes.
@@ -194,64 +196,36 @@ export class DefaultSrsToKstBridge implements SrsToKstBridge {
 function buildEvidence(
   cards: readonly SrsCardState[],
   proficiencies: readonly ObjectiveProficiencyResult[],
-  _now: number,
+  now: number,
 ): KnowledgeStateEvidence[] {
-  // Group cards by objectiveId, keeping the best (most recent)
-  const bestCardByObjective = new Map<string, SrsCardState>();
-  for (const card of cards) {
-    const existing = bestCardByObjective.get(card.objectiveId);
-    if (!existing) {
-      bestCardByObjective.set(card.objectiveId, card);
-      continue;
-    }
-    // Pick the most recent: compare lastReviewedAt, then stability, then positional
-    const existingLast = existing.lastReviewedAt ?? -Infinity;
-    const cardLast = card.lastReviewedAt ?? -Infinity;
-    if (cardLast > existingLast) {
-      bestCardByObjective.set(card.objectiveId, card);
-    } else if (cardLast === existingLast) {
-      const existingStab = existing.stability ?? 0;
-      const cardStab = card.stability ?? 0;
-      if (cardStab > existingStab) {
-        bestCardByObjective.set(card.objectiveId, card);
-      }
-      // else keep existing (positional first-wins when tie)
+  const allObjectiveIds = new Set<string>();
+  const lastReviewByObjective = new Map<string, number>();
+  for (const { objectiveId, lastReviewedAt, state } of cards) {
+    allObjectiveIds.add(objectiveId);
+    if (state === "new" || !isObservationTime(lastReviewedAt, now)) continue;
+    if (lastReviewedAt > (lastReviewByObjective.get(objectiveId) ?? -1)) {
+      lastReviewByObjective.set(objectiveId, lastReviewedAt);
     }
   }
 
-  // Proficiency results: positional last-wins per objective
+  // Proficiency results: positional last-wins per objective.
   const lastProficiencyByObjective = new Map<string, ObjectiveProficiencyResult>();
   for (const prof of proficiencies) {
+    allObjectiveIds.add(prof.objectiveId);
     lastProficiencyByObjective.set(prof.objectiveId, prof);
   }
 
-  // Collect all objective IDs
-  const allObjectiveIds = new Set<string>();
-  for (const card of cards) allObjectiveIds.add(card.objectiveId);
-  for (const prof of proficiencies) allObjectiveIds.add(prof.objectiveId);
-
   const evidence: KnowledgeStateEvidence[] = [];
-  for (const objId of allObjectiveIds) {
-    const card = bestCardByObjective.get(objId);
-    const prof = lastProficiencyByObjective.get(objId);
-
-    const entry: KnowledgeStateEvidence = {
-      sourceId: objId,
-    };
-
+  for (const sourceId of allObjectiveIds) {
+    const prof = lastProficiencyByObjective.get(sourceId);
+    const entry: KnowledgeStateEvidence = { sourceId };
     if (prof) {
-      // SRS owns card aggregation; core consumes only objective evidence.
+      // SRS owns the aggregate. A card alone contains no scored result.
       entry.retention = prof.retentionStrength;
-    }
-
-    if (prof) {
-      // Proficiency isProficient takes priority
       entry.isProficient = prof.isProficient;
-    } else if (card) {
-      // Card state drives isProficient when no proficiency result
-      entry.isProficient = card.state === "review";
+      const observedAt = lastReviewByObjective.get(sourceId);
+      if (observedAt !== undefined) entry.observedAt = observedAt;
     }
-
     evidence.push(entry);
   }
 

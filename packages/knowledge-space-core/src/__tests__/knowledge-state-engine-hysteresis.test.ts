@@ -454,3 +454,52 @@ describe("getKnowledgeState — pure function properties", () => {
     expect(state.size).toBeGreaterThan(0);
   });
 });
+
+describe("knowledge state observation times", () => {
+  it("retains the observation on the matching scored node and keeps calculation time separate", () => {
+    const state = getKnowledgeState(
+      student,
+      [
+        { sourceId: skillA.id, retention: 0.99, isProficient: true, observedAt: NOW - 20 },
+        { sourceId: skillB.id, retention: 0.2, isProficient: false, lastReviewedAt: NOW - 10 },
+      ],
+      simpleGraph,
+      NOW,
+    );
+    expect(state.get(skillA.id)).toMatchObject({
+      evidence: [{ sourceId: skillA.id, observedAt: NOW - 20 }],
+      lastUpdated: NOW,
+    });
+    expect(state.get(skillB.id)?.evidence).toEqual([{ sourceId: skillB.id, observedAt: NOW - 10 }]);
+  });
+
+  it.each([undefined, Number.NaN, Number.POSITIVE_INFINITY, -1, NOW - 0.5, NOW + 1])(
+    "discards an absent or invalid observation time %s",
+    (time) => {
+      const state = getKnowledgeState(
+        student,
+        [
+          { sourceId: skillA.id, retention: 0.85, isProficient: true, observedAt: time },
+          { sourceId: skillB.id, stability: 30, isProficient: true, lastReviewedAt: time },
+        ],
+        simpleGraph,
+        NOW,
+      );
+      expect(state.get(skillA.id)?.evidence).toBeUndefined();
+      expect(state.get(skillA.id)?.retention).toBe(0.85);
+      expect(state.get(skillB.id)?.evidence).toBeUndefined();
+      expect(state.get(skillB.id)?.retention).toBe(0);
+    },
+  );
+
+  it("does not treat an unscored observation as a dated failure", () => {
+    const state = getKnowledgeState(
+      student,
+      [{ sourceId: skillA.id, observedAt: NOW - 20 }],
+      simpleGraph,
+      NOW,
+    );
+    expect(state.get(skillA.id)?.evidence).toBeUndefined();
+    expect(state.get(skillB.id)?.state).toBe("untouched");
+  });
+});
