@@ -10,6 +10,8 @@ A student can complete the square correctly and still omit the imaginary unit. T
 
 ## Implementation after the audit
 
+The [student checks](#student-checks-for-the-33-links-on-20-december) cover all 33 links that start in an earlier course. The [IM1 proof revision](#im1-proof-lessons-and-period-counts-on-20-december) supplies missing givens. Use the [teacher guide](#teacher-guide-to-the-33-cross-course-prerequisites) to distinguish checks from approved requirements. The student checks do not change graph status.
+
 The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `856fadd` has 942 skills, 1,097 skill placements and 3,505 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
 Of the 57 proposed required operations, 22 were already prerequisites after the first repair. The second repair added 29 draft prerequisites and six support links. The six support links cover table rates, exponent rules, conjugates, two polynomial end behavior tasks and function decomposition. For example, a student can identify a correct decomposition without composing the functions. Check composition separately.
@@ -291,6 +293,54 @@ Open the target worksheet. In **Worksheet**, select the earlier row that matches
 | [APPC 2.10 · 902](../../../outputs/hs-curriculum-review.html#prerequisites-902) | IM1 5.6 · 157 | Draft | Reflect two points across y = x. Check whether the student also reflects the horizontal asymptote. |
 | [APPC 3.8 · 919](../../../outputs/hs-curriculum-review.html#prerequisites-919) | IM3 9.3 · 942 | Draft | Ask for the ratio y/x on a ray. Ask why the tangent is undefined on a vertical ray before drawing the graph. |
 | [APPC 4.3 · 929](../../../outputs/hs-curriculum-review.html#prerequisites-929) | IM1 4.2 · 52 | Draft | Use 52 to check the slope of the line through the two points. A zero horizontal rate can give an undefined slope and a defined vertical rate. |
+
+### Student checks for the 33 links on 20 December
+
+Open the assigned lesson in the student account. Select **Optional practice** and expand the problem that matches the work. Each check starts with the target. The earlier lesson appears only after a miss.
+
+| Course | Different checks | Different questions | Where to look |
+|---|---:|---:|---|
+| [IM2](../../../apps/integrated-math-2/lib/lesson-checks.ts) | 7 | 28 | Six first lessons. Lesson 9.5 also offers the substitution check from Lesson 9.4. |
+| [IM3](../../../apps/integrated-math-3/lib/lesson-checks.ts) | 14 | 56 | Ten first lessons. Lessons 1.1, 4.3, 4.5 and 8.1 have two checks each. |
+| [AP Precalculus](../../../apps/pre-calculus/lib/lesson-checks.ts) | 12 | 48 | Eleven topics. Topic 1.5 separates real zeros from the least degree. |
+
+1. Ask for independent work. A correct answer opens a different target problem without a hint.
+2. If the student misses either problem, check the earlier step. An incorrect final answer alone cannot identify the cause.
+3. If the student misses the step, review its solution. Ask for the step in a new problem. Then review the original problem.
+4. After help on the first target, ask for the second target. After help on the second target, use a different problem from the lesson. Ask the student to show the work.
+5. Use **Return to the lesson** at any time. The [check](../../../packages/lesson-renderer/src/components/LessonChecks.tsx) does not submit an answer. It cannot change a grade, unlock practice or establish mastery. Opening the same question again does not give new evidence.
+
+**Limits of the questions.** IM2 Lesson 9.1 includes inequalities on the source worksheet. Its scored checkpoint tests an equation. Use the inequality check for the worksheet. Inspect the method in Lesson 9.4 before assigning substitution. In Lesson 9.9, check a negative bound separately from finding roots. Some graph questions give coordinates in words. Require an independent drawing or a reading from a graph before awarding graph credit.
+
+**Scored IM3 work.** The [review questions](../../../apps/integrated-math-3/lib/activities/lesson-review.ts) now identify the earlier lesson for 19 additional checks. The teacher can read the same prompt and key in **Lesson responses** and **Student Competency Detail**. Both views use Coordinated Universal Time (UTC). In Lesson 9.2, check which leg is opposite the angle before you check the sine. An incorrect ratio with the correct leg needs a different explanation. The new triangle uses different lengths. The original score stays in the record.
+
+**AP Precalculus practice.** The table and graph rate exercises in Topic 1.2, two polynomial exercises in Topic 1.5 and the equation exercise in Topic 1.6 can open related practice in a new tab. Follow the title on the link. The link can appear before work when readiness calls for review, or after a saved miss. A lesson check tests part of the task. For example, reading the limits of a graph in Topic 1.6 cannot establish that the student can identify a leading term. The two Topic 1.2 exercises now reject an empty evidence response. Retry the delivery with the original submission.
+
+The AP classroom introduction still applies. The local Topic 1.5 graph requires evidence for the conjugate zeros theorem. The [readiness check](../../../apps/pre-calculus/convex/learningEvidence.ts) looks for two different problem families. The [lesson](../../../apps/pre-calculus/convex/seed/seed_lesson_1_5.ts) asks for the least degree. That number cannot show how a student used a conjugate. The pilot has no separate scored task for the theorem. A student can explain the conjugate pair correctly and still lack the evidence needed for automatic placement. Keep the check available. The readiness message advises the student. It does not prevent the student from submitting the degree. After the introduction, a score can update the degree record. It cannot give credit for the conjugate zeros theorem.
+
+### IM1 proof lessons and period counts on 20 December
+
+In [Lesson 12.4](../../../apps/integrated-math-1/curriculum/modules/module-12-lesson-4), use reference period 8 for postulates and classification. Use period 9 for two-column, flow and paragraph proofs. These periods fall on class days 145 and 146. The [calendar](../../../apps/integrated-math-1/curriculum/calendar.md) still has 180 days. The 260 reference periods include 179 for instruction, 34 for mastery, 16 for jigsaw activities, 16 for review and 15 for tests. The summaries for Modules 2, 4, 6 and 10 through 14 now match their lists.
+
+Ask why the intersection statements require distinct lines or planes that meet. In Example 3, have students justify each statement before they uncover its reason. The original worksheet supplies the expressions for Problems 12 and 14. In Problem 13, verify that R lies between each pair of endpoints. Equal lengths alone are insufficient. If a student omits the position, use the counterexample in the lesson. Then ask for a new proof on the [paper task](../../../apps/integrated-math-1/curriculum/lesson-practice.json). The line-count checkpoint cannot measure proof writing. Use the separate proof criteria in the [initial test and retake](../../../apps/integrated-math-1/curriculum/assessment-forms.json).
+
+The [lesson loader](../../../apps/integrated-math-1/convex/seed/seed_module_12_lessons.ts) leaves existing phases unchanged. Check an existing classroom copy before use. A fresh copy has the revised text. The [archived activity map](../../../apps/integrated-math-1/curriculum/implementation/practice-v1/activity-map.json) still lists four older entries for these periods. Use the lesson and period plans for these five examples. Do not use archived entries to assign credit.
+
+### Verification of the lesson checks on 20 December
+
+I matched the 33 checks to the first lessons in the shared candidate. I used both skills for each pair. Two checks can use the same earlier lesson. For example, IM3 Lesson 4.5 checks distribution and combining like radicals separately. A second reviewer checked the questions and keys. The 33 checks include 132 different questions. The extra placement in IM2 Lesson 9.5 repeats one check.
+
+| Test | Result |
+|---|---|
+| IM1 student and teacher | A fresh local setup loaded all 14 modules. Both roles opened the four two-column proof tables at 390 and 1,280 pixels. The student returned to the checkpoint. Only the teacher saw the key. The initial test and retake kept solutions out of the question pages. |
+| IM2 checkpoint | The assigned-lesson test fixture covered all eight placements at both widths. I checked the saved miss, teacher guidance, optional work and scored retry. Only the two checkpoint submissions appeared. The test fixture cannot establish publication or assignment in a school class. |
+| IM3 practice | A signed-in demo student tried all 14 checks. After a scored error in Lesson 9.2 Example 1, the student identified the opposite leg, checked the sine and solved a different triangle. The teacher saw the exact fraction 3/5 in both views. The first score stayed in place. |
+| AP Precalculus practice | A signed-in demo student tried all 12 checks. I opened the three section addresses directly. Each one showed the correct practice section. The demo account first required a classroom introduction. I saved the worked example. The dashboard then suggested a prerequisite review. I submitted an incorrect degree and saw 0/1. I opened the Topic 1.5 link in a new tab. The original answer stayed in place. Component tests covered the link after a saved miss, a delivery retry, a full score and a pending introduction. |
+| Reporting | The 19 browser tests passed. The comparisons used test cases for the 12 course-specific instructional areas. No school result was available for a correlation. |
+
+The teacher response panel initially showed a different date after the browser opened it. The server used 19 December. The browser used 20 December for the same attempt. Both now display the same UTC date. The signed-in check passed without a browser error. An earlier type check ran while the IM3 build replaced the server output. The complete type check passed after the build.
+
+The isolated course runs passed 16,043 tests. The totals were 732 for IM1, 529 for IM2, 8,169 for IM3 and 6,613 for AP Precalculus. Five IM3 tests did not run. They concern symbolic equivalence and viewport checks. One AP source check needs the original files. The AP mathematics rendering test exceeded its time limit during a parallel run. It passed alone and in the complete rerun. All eight shared lesson checks passed. The final IM3 revisions passed 123 focused tests. Formatting, lint, Measure doctor, type checks and the four course builds passed. The checks used local copies. They did not change school records or publish lessons.
 
 ### From a scored error to an earlier lesson
 

@@ -1,6 +1,8 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   The [student checks](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#student-checks-for-the-33-links-on-20-december) cover 33 links with 132 questions. The four course runs passed 16,043 tests. Six tests did not run. The checks leave credit and placement unchanged.
+   Integrated Math 1 Lesson 12.4 now includes the missing proof conditions. Eight module summaries now match the period lists. Integrated Math 3 teachers can inspect 19 more earlier steps. Five AP Precalculus exercises link to optional practice. Topic 1.5 still lacks a scored check for conjugate pairs.
    Task 3.6 is checking Integrated Math 1 (IM1) and Integrated Math 2 (IM2) delivery. All 96 IM2 lesson drafts now have a paper task, a checkpoint and two follow-up questions. The isolated run passed 480 IM2 tests and 280 shared practice tests.
    The [AP Precalculus gradebook review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#all-58-ap-precalculus-topics-on-20-december) covered 406 prompts, 58 return checks and 108 Common Core links. All 58 topics fit on a phone. The review corrected 117 daily entries in Units 1 through 3.
    The [cross-course guide](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#teacher-guide-to-the-33-cross-course-prerequisites) links 29 targets to 33 earlier steps. Four links have a review decision. Check the other 29 with teachers. Keep automatic placement off.
