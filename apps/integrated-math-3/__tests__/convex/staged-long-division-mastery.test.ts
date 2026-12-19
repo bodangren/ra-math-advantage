@@ -3,6 +3,9 @@ import { lesson22Examples } from "@/curriculum/lesson-2-2-revised";
 import { lesson16Examples } from "@/curriculum/lesson-1-6-revised";
 import { lesson71Examples } from "@/curriculum/lesson-7-1-revised";
 import { lesson74Examples } from "@/curriculum/lesson-7-4-revised";
+import { lesson75Examples } from "@/curriculum/lesson-7-5-revised";
+import { lesson91Examples } from "@/curriculum/lesson-9-1-revised";
+import credit from "@/curriculum/skill-graph/im3-independent-practice-credit.json";
 import { reviewChecks } from "@/lib/activities/lesson-review";
 import { getFunctionName, type FunctionReference } from "convex/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -299,6 +302,37 @@ describe("isolated staged long-division evidence", () => {
     expect(setup.scheduled).toHaveLength(1);
     expect(setup.rows("student_competency")).toEqual([]);
   });
+
+  for (const [lesson, examples] of [
+    ["7.5", lesson75Examples],
+    ["9.1", lesson91Examples],
+  ] as const) {
+    for (const { number, independent } of examples) {
+      it("returns paper feedback without credit for " + lesson + "-" + number, async () => {
+        const key = lesson + "-" + number;
+        expect(Object.hasOwn(credit.assigned, key)).toBe(false);
+        expect(Object.hasOwn(credit.withdrawn, key)).toBe(false);
+        const setup = fixture();
+        setup.rows("activities")[0].stableActivityId =
+          "math.im3.lesson." + lesson + ".example-" + number + ".independent";
+        const answers = Object.fromEntries(independent.fields.map((field) => [field.id, "999"]));
+        const { receipt } = await (await POST(submissionRequest(answers))).json();
+        expect(receipt.score).toBe(0);
+        expect(receipt.review).toBeUndefined();
+        expect(receipt.writtenReview).toMatchObject({
+          partId: independent.fields[0].id,
+          step: independent.fields[0].label,
+          question: expect.stringMatching(/\S/),
+          explanation: expect.stringMatching(/\S/),
+          problem: expect.stringMatching(/\S/),
+          solution: expect.stringMatching(/\S/),
+        });
+        expect(receipt.writtenReview.problem).not.toBe(independent.prompt);
+        expect((await (await GET(receiptRequest())).json()).receipt).toEqual(receipt);
+        expect(setup.rows("student_competency")).toEqual([]);
+      });
+    }
+  }
 
   it.each([
     ["1/6", "√35/6", "sin θ"],

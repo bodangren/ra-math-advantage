@@ -767,6 +767,36 @@
     "Graph y = (x² − 4)/(x − 1). Find the zeros, excluded value, division remainder and asymptotes. Plot two points on each branch.",
     "Factor the top to get zeros −2 and 2. Exclude 1. Divide to get y = x + 1 − 3/(x − 1), with remainder −3. Check the asymptotes x = 1 and y = x + 1. Check (−2, 0), (0, 4), (2, 0) and (4, 4)."
   ],
+  "7.5-1": [
+    "In x = ky, x = 15 when y = −5. Which ratio gives k? Find its value.",
+    "Divide both sides by y. The ratio is x/y, so k = 15/(−5) = −3.",
+    "The variable x varies directly as y. When y = −6, x = 9. Write the model and find k. Substitute y = 5 and solve for x.",
+    "Use x = ky. Divide to get k = 9/(−6) = −3/2. Then x = (−3/2)(5) = −15/2."
+  ],
+  "7.5-2": [
+    "In y = kxz, x = 3 and z = −5. What number multiplies k? How do you isolate k?",
+    "The factor is xz = 3(−5) = −15. Divide both sides by −15 to get k = y/(−15).",
+    "The variable y varies jointly as x and z. When x = 2 and z = 5, y = −30. Write the model and find k. Find y when x = −4 and z = 3.",
+    "Use y = kxz. Divide by the product to get k = −30/(2 × 5) = −3. Substitute both new inputs to get y = (−3)(−4)(3) = 36."
+  ],
+  "7.5-3": [
+    "If f = k/g and g is nonzero, which product stays constant? Find k when f = −7 and g = 6.",
+    "Multiply both sides by g. The product fg equals k, so k = (−7)(6) = −42.",
+    "The variable f varies inversely as g. When g = 8, f = −9. Write the model and find k. Substitute g = −3 and solve for f.",
+    "Use f = k/g. Multiply to get k = (−9)(8) = −72. Then f = (−72)/(−3) = 24. Check that 24(−3) = −72."
+  ],
+  "7.5-4": [
+    "Solve 7 = −35/z for z. What operation removes the denominator?",
+    "Multiply both sides by z, where z ≠ 0. Then 7z = −35. Divide by 7 to get z = −5.",
+    "The variable x varies directly as y and inversely as z. When y = 12 and z = 4, x = 5. Write the model and find k. Solve for z when x = 6 and y = −9.",
+    "Use x = ky/z. Then k = xz/y = 5(4)/12 = 5/3. Substitute to get 6 = (5/3)(−9)/z = −15/z. Multiply by z and divide by 6 to get z = −5/2."
+  ],
+  "7.5-5": [
+    "A rate varies inversely as the square of distance. If the distance triples and all other factors stay fixed, what fraction of the old rate remains?",
+    "The denominator changes from d² to (3d)² = 9d². The numerator stays fixed, so the new rate is 1/9 of the old rate.",
+    "Daily trips T vary jointly as town populations P and Q and inversely as d², where d is the distance in miles. Write the model. Use P = 100, Q = 200, d = 5 and T = 37 to find k. Round k to hundredths. Use it with P = 150. Estimate T to hundredths for (Q, d) = (100, 9), (200, 14) and (240, 23). Why exclude d = 0?",
+    "Use T = kPQ/d². Then k = 37(5²)/(100 × 200) = 0.04625, which rounds to 0.05. The three estimates are 0.05(150)(100)/9² ≈ 9.26, 0.05(150)(200)/14² ≈ 7.65 and 0.05(150)(240)/23² ≈ 3.40 trips per day. A town paired with itself has d = 0. Division by zero is undefined."
+  ],
   "7.6-1": [
     "Clear the denominators in 4/(t + 2) − 1/(t − 1) = 3. Which term needs both factors?",
     "Exclude −2 and 1. Multiply every term by (t + 2)(t − 1). Get 4(t − 1) − (t + 2) = 3(t + 2)(t − 1).",
@@ -910,6 +940,42 @@
     "Divide by the full count. The defective proportion is 28/80 = 0.35. The working proportion is 1 − 0.35 = 0.65.",
     "Of 400 independent random observations from a large population, 100 show a trait. Use z = 1.96 and no finite-population correction. Check the counts. Find the 95% confidence interval for the proportion to three decimals.",
     "The counts 100 and 300 both exceed 10. Use 0.25 and 0.75. The margin is 1.96√(0.25 × 0.75/400) ≈ 0.042. Without a finite-population correction, the interval is 0.208 to 0.292."
+  ],
+  "9.1-1": [
+    "Start on the positive x-axis. Rotate counterclockwise to the negative x-axis. Which quadrant do you enter if you continue another 8°?",
+    "The first rotation is 180°. The next 8° take the ray below the negative x-axis into Quadrant III.",
+    "Draw 205° in standard position. Mark the initial side, show the rotation with an arrow and label the terminal side. Give the signed angle within one turn.",
+    "Place the vertex at the origin. Start on the positive x-axis and draw a counterclockwise arrow. Since 205° = 180° + 25°, draw the terminal side 25° below the negative x-axis in Quadrant III. Label the rotation +205°."
+  ],
+  "9.1-2": [
+    "What signed angle represents three full clockwise turns? Explain the sign.",
+    "One clockwise turn is −360°. Three clockwise turns give 3(−360°) = −1080°.",
+    "Draw −765° in standard position. Show each full turn and the remaining rotation. Mark the terminal side. Give the signed whole turns, remaining angle and total angle.",
+    "Start on the positive x-axis at the origin. Draw two clockwise turns and then 45° more clockwise. The terminal side lies 45° below the positive x-axis in Quadrant IV. The signed turn count is −2. The remaining angle is −45°. The total is (−2)(360°) − 45° = −765°."
+  ],
+  "9.1-3": [
+    "Are 110° and −250° coterminal? Check the difference.",
+    "Yes. The difference is 110° − (−250°) = 360°. One full turn leaves the terminal side unchanged.",
+    "Give one positive angle and one negative angle coterminal with −125°. Use angles different from −125°. Show how you found them.",
+    "Add or subtract one full turn. One pair is −125° + 360° = 235° and −125° − 360° = −485°. Any other nonzero whole number of turns also preserves the terminal side."
+  ],
+  "9.1-4": [
+    "A half turn is 180° or π radians. What factor converts degrees to radians? Explain which unit cancels.",
+    "Use π radians divided by 180°. The degree units cancel when you multiply an angle in degrees by this factor.",
+    "Convert −105° to radians. Show the conversion factor. Give the exact answer in terms of π.",
+    "Multiply by π radians per 180°. The result is −105π/180 radians. Divide the numerator and denominator by 15 to get −7π/12 radians."
+  ],
+  "9.1-5": [
+    "How many degrees are in π/8 radians? Use the number of degrees in half a turn.",
+    "A half turn is π radians or 180°. Divide 180° by 8 to get 22.5°.",
+    "Convert −11π/12 radians to degrees. Show the conversion factor and give the exact signed angle.",
+    "Multiply by 180° per π radians. Cancel π to get (−11)(180°)/12 = (−11)(15°) = −165°."
+  ],
+  "9.1-6": [
+    "A minute hand moves for 10 minutes. What fraction of a turn does it make? Give the angle magnitude in radians.",
+    "One turn takes 60 minutes. The fraction is 10/60 = 1/6. Multiply by 2π to get a magnitude of π/3 radians.",
+    "A clock has a 6 cm minute hand. It moves from 2 p.m. to 2:25 p.m. State the radius and direction of rotation. Find the central angle magnitude in radians. Give the tip’s travel distance exactly and to the nearest hundredth of a centimeter.",
+    "The radius is 6 cm. The hand turns clockwise through 25/60 of a turn. The angle magnitude is (25/60)(2π) = 5π/6 radians. The distance is rθ = 6(5π/6) = 5π cm, or about 15.71 cm."
   ],
   "9.2-3": [
     "A terminal ray from the origin passes through (−8, 15). Find the distance from the origin to that point. Give the sign of the tangent of the angle.",

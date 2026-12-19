@@ -153,7 +153,10 @@ export function lessonReview(
   if (!match) return;
   const [, lesson, example] = match;
   const key = lesson + "-" + example;
-  if (!Object.hasOwn(credit.assigned, key)) return;
+  // A held skill can have a paper check. A withdrawn task cannot trigger review.
+  if (Object.hasOwn(credit.withdrawn, key)) return;
+  const assigned = Object.hasOwn(credit.assigned, key);
+  if (!assigned && !Object.hasOwn(written, key)) return;
   const fields = steps[key];
   const checks = fields ? Object.entries(fields) : quadraticChecks(stableActivityId);
   const practice = AUTHORED_LESSON_EXAMPLES[lesson]?.find(
@@ -182,7 +185,7 @@ export function lessonReview(
   const { parts } = data;
   const grades = new Map(parts.map(({ partId, isCorrect }) => [partId, isCorrect]));
   if (grades.size !== parts.length) return;
-  if (checks) {
+  if (assigned && checks) {
     if (checks.length !== maxScore || checks.some(([part]) => !grades.has(part))) return;
     const review = checks.find(([part]) => grades.get(part) === false)?.[1];
     return review ? { review } : undefined;
