@@ -1,4 +1,9 @@
 import type { Lesson11Example } from "../lib/activities/lesson-1-1-practice";
+import { equationOrders, squaredBinomials } from "./lesson-1-5-examples-1-to-6";
+
+function vertexForms(expressions: string[]) {
+  return expressions.flatMap((form) => [`y=${form}`, form, `${form}=y`, `f(x)=${form}`, `${form}=f(x)`]);
+}
 
 export const lesson15Examples7To11: Lesson11Example[] = [
   {
@@ -41,14 +46,19 @@ For $x=-\frac32$, $4x^2-12x-27=9+18-27=0$.`,
         {
           id: "normalized",
           label: "Equation after division",
-          answer: ["x^2-7/2x+3/2=0", "x^2-(7/2)x+3/2=0", "x^2-3.5x+1.5=0"],
+          answer: equationOrders(
+            ["7/2x", "(7/2)x", "(7/2)*x", "7/2*x", "7x/2", "(7x)/2", "(7x/2)", "7*x/2", "3.5x", "3.5*x"]
+              .flatMap((term) => [`x^2-${term}+3/2`, `x^2-${term}+1.5`])
+              .concat("x^2+(3-7x)/2", "x^2-(7x-3)/2"),
+            "0",
+          ),
           hint: "Divide every term by 6.",
         },
         { id: "square-term", label: "Number added to each side", answer: 49 / 16 },
         {
           id: "squared-form",
           label: "Equation after completing the square",
-          answer: ["(x-7/4)^2=25/16", "(x-1.75)^2=1.5625", "25/16=(x-7/4)^2"],
+          answer: equationOrders(squaredBinomials("-7/4", "-1.75", "-(7/4)", "(-7/4)"), "25/16", "1.5625"),
         },
         { id: "root-one", label: "Smaller root", answer: 1 / 2 },
         { id: "root-two", label: "Larger root", answer: 3 },
@@ -62,13 +72,18 @@ For $x=-\frac32$, $4x^2-12x-27=9+18-27=0$.`,
         {
           id: "normalized",
           label: "Equation after division",
-          answer: ["x^2+5/3x-2/3=0", "x^2+(5/3)x-2/3=0"],
+          answer: equationOrders(
+            ["5/3x", "(5/3)x", "(5/3)*x", "5/3*x", "5x/3", "(5x)/3", "(5x/3)", "5*x/3"]
+              .map((term) => `x^2+${term}-2/3`)
+              .concat("x^2+(5x-2)/3"),
+            "0",
+          ),
         },
         { id: "square-term", label: "Number added to each side", answer: 25 / 36 },
         {
           id: "squared-form",
           label: "Equation after completing the square",
-          answer: ["(x+5/6)^2=49/36", "49/36=(x+5/6)^2"],
+          answer: equationOrders(squaredBinomials("5/6", "(5/6)"), "49/36"),
         },
         { id: "root-one", label: "Smaller root", answer: -2 },
         { id: "root-two", label: "Larger root", answer: 1 / 3 },
@@ -234,10 +249,10 @@ The vertex is $(2,-7)$. Since $a=3>0$, the parabola opens upward. Its minimum va
           answer: 4,
           hint: "Factor out 2 from the variable terms first.",
         },
-        { id: "vertex-form", label: "Vertex form", answer: ["y=2(x+2)^2-7", "2(x+2)^2-7"] },
-        { id: "axis", label: "Axis of symmetry", answer: "x=-2" },
+        { id: "vertex-form", label: "Vertex form", answer: vertexForms(squaredBinomials("2").flatMap((square) => [`2${square}-7`, `-7+2${square}`])) },
+        { id: "axis", label: "Axis of symmetry", answer: ["x=-2", "-2=x"] },
         { id: "vertex", label: "Vertex as (h, k)", answer: ["(-2,-7)", "(-2, -7)"] },
-        { id: "extremum", label: "Extremum type", answer: "minimum" },
+        { id: "extremum", label: "Extremum type", answer: ["minimum", "min"] },
         { id: "extremum-value", label: "Extremum value", answer: -7 },
       ],
     },
@@ -245,10 +260,10 @@ The vertex is $(2,-7)$. Since $a=3>0$, the parabola opens upward. Its minimum va
       prompt: String.raw`For $y=-2x^2+12x-11$, complete the square. Enter the square-completing term, vertex form, axis of symmetry, vertex, and the type and value of the extremum.`,
       fields: [
         { id: "square-term", label: "Term added inside the parentheses", answer: 9 },
-        { id: "vertex-form", label: "Vertex form", answer: ["y=-2(x-3)^2+7", "-2(x-3)^2+7"] },
-        { id: "axis", label: "Axis of symmetry", answer: "x=3" },
+        { id: "vertex-form", label: "Vertex form", answer: vertexForms(squaredBinomials("-3").flatMap((square) => [`-2${square}+7`, `7-2${square}`])) },
+        { id: "axis", label: "Axis of symmetry", answer: ["x=3", "3=x"] },
         { id: "vertex", label: "Vertex as (h, k)", answer: ["(3,7)", "(3, 7)"] },
-        { id: "extremum", label: "Extremum type", answer: "maximum" },
+        { id: "extremum", label: "Extremum type", answer: ["maximum", "max"] },
         { id: "extremum-value", label: "Extremum value", answer: 7 },
       ],
     },

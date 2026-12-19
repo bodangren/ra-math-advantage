@@ -1,5 +1,22 @@
 import type { Lesson11Example } from "../lib/activities/lesson-1-1-practice";
 
+// Keep the binomial squared. Reordering or negating both terms preserves the square.
+export function squaredBinomials(...constants: string[]) {
+  return constants.flatMap((term) => {
+    if (term.startsWith("-")) {
+      const value = term.slice(1);
+      return [`(x-${value})^2`, `(-${value}+x)^2`, `(${value}-x)^2`, `(-x+${value})^2`];
+    }
+    return [`(x+${term})^2`, `(${term}+x)^2`, `(-${term}-x)^2`, `(-x-${term})^2`];
+  });
+}
+
+export function equationOrders(expressions: string[], ...values: string[]) {
+  return expressions.flatMap((expression) =>
+    values.flatMap((value) => [`${expression}=${value}`, `${value}=${expression}`]),
+  );
+}
+
 export const lesson15Examples1To6: Lesson11Example[] = [
   {
     number: 1,
@@ -212,7 +229,7 @@ $$x^2-7x+\frac{49}{4}=\left(x-\frac72\right)^2$$`,
         {
           id: "binomial",
           label: "Equivalent squared binomial",
-          answer: ["(x+11/2)^2", "(x+5.5)^2"],
+          answer: squaredBinomials("11/2", "5.5", "(11/2)"),
         },
       ],
     },
@@ -224,7 +241,7 @@ $$x^2-7x+\frac{49}{4}=\left(x-\frac72\right)^2$$`,
         {
           id: "binomial",
           label: "Equivalent squared binomial",
-          answer: ["(x-9/2)^2", "(x-4.5)^2"],
+          answer: squaredBinomials("-9/2", "-4.5", "-(9/2)", "(-9/2)"),
         },
       ],
     },
@@ -260,11 +277,11 @@ For either root, $(x+9)^2-85=0$, so the original left side is $0$.`,
         {
           id: "normalized",
           label: "Equation after moving the constant",
-          answer: "x^2+6x=7",
+          answer: equationOrders(["x^2+6x", "6x+x^2", "x^2+6*x", "6*x+x^2"], "7"),
           hint: "Move −7 to the right. Add the square of half of 6 to both sides.",
         },
         { id: "add", label: "Value added to each side", answer: 9 },
-        { id: "square-form", label: "Perfect-square equation", answer: "(x+3)^2=16" },
+        { id: "square-form", label: "Perfect-square equation", answer: equationOrders(squaredBinomials("3"), "16") },
         { id: "root-positive", label: "Root with the plus sign", answer: 1 },
         { id: "root-negative", label: "Root with the minus sign", answer: -7 },
         { id: "check", label: "Original left side at either root", answer: 0 },
@@ -273,9 +290,9 @@ For either root, $(x+9)^2-85=0$, so the original left side is $0$.`,
     independent: {
       prompt: String.raw`Solve $x^2-4x-12=0$ by completing the square. Enter the equation after moving the constant, the value added to both sides, the perfect-square equation, both roots, and the original left side at either root.`,
       fields: [
-        { id: "normalized", label: "Equation after moving the constant", answer: "x^2-4x=12" },
+        { id: "normalized", label: "Equation after moving the constant", answer: equationOrders(["x^2-4x", "-4x+x^2", "x^2-4*x", "-4*x+x^2"], "12") },
         { id: "add", label: "Value added to each side", answer: 4 },
-        { id: "square-form", label: "Perfect-square equation", answer: "(x-2)^2=16" },
+        { id: "square-form", label: "Perfect-square equation", answer: equationOrders(squaredBinomials("-2"), "16") },
         { id: "root-positive", label: "Root with the plus sign", answer: 6 },
         { id: "root-negative", label: "Root with the minus sign", answer: -2 },
         { id: "check", label: "Original left side at either root", answer: 0 },

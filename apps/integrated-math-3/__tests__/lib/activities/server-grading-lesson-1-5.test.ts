@@ -37,6 +37,97 @@ describe("Lesson 1.5 server grading", () => {
     }
   });
 
+  it.each([
+    [
+      4,
+      "guided",
+      "binomial",
+      ["(11/2+x)^2", "(5.5+x)²", "(x+(11/2))^2"],
+      ["(x-5.5)^2", "x^2+11x+121/4"],
+    ],
+    [
+      4,
+      "independent",
+      "binomial",
+      ["(-9/2+x)^2", "(4.5-x)^2", "(x-(9/2))^2", "(x+(-9/2))^2"],
+      ["(9/2+x)^2", "x-9/2"],
+    ],
+    [5, "guided", "normalized", ["7=x^2+6x", "6x+x²=7"], ["x^2+6x=-7", "x^2+6x-7=0"]],
+    [5, "independent", "normalized", ["12=x^2-4x", "12=-4x+x²"], ["x^2+4x=12", "x^2-4x-12=0"]],
+    [5, "guided", "square-form", ["16=(x+3)^2", "(3+x)^2=16"], ["(x+3)^2=7", "x^2+6x+9=16"]],
+    [
+      5,
+      "independent",
+      "square-form",
+      ["16=(x-2)^2", "(-2+x)^2=16", "16=(2-x)²"],
+      ["(x+2)^2=16", "x^2-4x+4=16"],
+    ],
+    [
+      7,
+      "guided",
+      "normalized",
+      ["x^2-7x/2+3/2=0", "0=x²-(7x)/2+1.5", "0=x^2-(7/2)*x+3/2", "x^2+(3-7x)/2=0"],
+      ["6x^2-21x+9=0", "x^2+7x/2+3/2=0"],
+    ],
+    [
+      7,
+      "independent",
+      "normalized",
+      ["x^2+5x/3-2/3=0", "0=x²+(5x)/3-2/3", "x^2+(5/3)*x-2/3=0", "x^2+(5x-2)/3=0"],
+      ["3x^2+5x-2=0", "x^2+5/(3x)-2/3=0"],
+    ],
+    [
+      7,
+      "guided",
+      "squared-form",
+      ["25/16=(-7/4+x)^2", "(7/4-x)^2=1.5625", "25/16=(x-1.75)^2"],
+      ["(x+7/4)^2=25/16", "(x-7/4)^2=49/16"],
+    ],
+    [
+      7,
+      "independent",
+      "squared-form",
+      ["49/36=(5/6+x)^2", "(x+(5/6))^2=49/36"],
+      ["(x-5/6)^2=49/36", "x^2+5x/3+25/36=49/36"],
+    ],
+    [
+      10,
+      "guided",
+      "vertex-form",
+      ["2(2+x)^2-7=y", "y=-7+2(x+2)^2", "-7+2(2+x)^2", "f(x)=2(x+2)^2-7"],
+      ["y=2(x-2)^2-7", "y=2x^2+8x+1"],
+    ],
+    [
+      10,
+      "independent",
+      "vertex-form",
+      ["-2(-3+x)^2+7=y", "y=7-2(x-3)^2", "7-2(3-x)^2", "f(x)=-2(x-3)^2+7"],
+      ["y=2(x-3)^2+7", "y=-2x^2+12x-11"],
+    ],
+    [10, "guided", "extremum", ["min"], ["max", "maximum"]],
+    [10, "independent", "extremum", ["max"], ["min", "minimum"]],
+    [10, "guided", "axis", ["-2=x"], ["2=x", "y=-2"]],
+    [10, "independent", "axis", ["3=x"], ["-3=x", "y=3"]],
+  ] as const)(
+    "requires Example %i %s %s in the requested form",
+    (number, mode, field, valid, invalid) => {
+      const fields = lesson15Examples.find((example) => example.number === number)![mode].fields;
+      const answers = Object.fromEntries(
+        fields.map(({ id, answer }) => [id, Array.isArray(answer) ? answer[0] : answer]),
+      );
+      for (const value of valid) {
+        expect(grade(number, mode, { ...answers, [field]: value }).score, value).toBe(
+          fields.length,
+        );
+      }
+      for (const value of invalid) {
+        expect(grade(number, mode, { ...answers, [field]: value }).score, value).toBe(
+          fields.length - 1,
+        );
+      }
+    },
+  );
+
   it("requires a valid nonreal pair and the normalized form for an independent quadratic", () => {
     const answers = {
       normalized: "x² + 6x + 19 = 0",
