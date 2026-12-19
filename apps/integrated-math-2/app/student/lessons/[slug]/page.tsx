@@ -4,6 +4,8 @@ import { requireStudentSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import type { Id } from "@/convex/_generated/dataModel";
 import { LearningSession } from "@/components/lesson/LearningSession";
+import { LessonChecks } from "@math-platform/lesson-renderer/components";
+import { lessonChecks } from "@/lib/lesson-checks";
 export default async function LessonPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const claims = await requireStudentSessionClaims(`/student/lessons/${slug}`);
@@ -27,7 +29,10 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
           </a>
         </p>
       )}
-      <LearningSession lesson={lesson} />
+      <LessonChecks key={lesson.slug} checks={lessonChecks[lesson.slug]} returnId="lesson-work" />
+      <div id="lesson-work" tabIndex={-1}>
+        <LearningSession lesson={lesson} />
+      </div>
     </article>
   );
 }
