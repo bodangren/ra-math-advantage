@@ -1,0 +1,1334 @@
+{
+  "unit-1-topic-1-day-11": {
+    "initial": {
+      "prompt": "A freezer reading follows straight segments through (0,−8), (3,−2) and (5,−6). The axes show hours and °C. When does the reading rise? Is it positive at any time on [0,5]? Explain.",
+      "solution": "The reading rises from −8°C to −2°C on [0,3]. Even the highest reading, −2°C, is below zero.",
+      "criteria": "1 point for identifying the rise from hour 0 to hour 3. 1 point for using the maximum to exclude positive temperatures."
+    },
+    "retake": {
+      "prompt": "A diver’s height follows straight segments through (0,−3), (2,−9) and (6,−1). The axes show minutes and meters relative to sea level. When does the diver rise? Does the diver reach sea level during these 6 minutes? Explain.",
+      "solution": "Height rises from −9 m to −1 m on [2,6]. The greatest height is −1 m, below sea level.",
+      "criteria": "1 point for identifying the rise from minute 2 to minute 6. 1 point for using the greatest height to exclude reaching sea level."
+    }
+  },
+  "unit-1-topic-2-day-11": {
+    "initial": {
+      "prompt": "A tank holds 118 liters after 2 minutes and 76 liters after 9 minutes. Find and interpret the average rate of change over this interval.",
+      "solution": "(76−118)/(9−2) = −6 liters per minute. The tank loses 6 liters per minute on average.",
+      "criteria": "1 point for calculating the signed rate −6 from both differences. 1 point for interpreting an average loss of 6 liters per minute."
+    },
+    "retake": {
+      "prompt": "At minute 4 a climber is 156 meters above a camp. At minute 10 the height is 108 meters above camp. Find and interpret the average rate of change.",
+      "solution": "(108−156)/(10−4) = −8 meters per minute. The climber loses 8 meters of height per minute on average.",
+      "criteria": "1 point for calculating the signed rate −8 from both differences. 1 point for interpreting an average drop of 8 meters per minute."
+    }
+  },
+  "unit-1-topic-3-day-11": {
+    "initial": {
+      "prompt": "At x = 0, 2, 4, 6 the outputs are 3, 6, 13, 24. Test for a linear or quadratic fit. Show both levels of differences.",
+      "solution": "First differences are 3, 7, 11. Second differences are 4, 4. For equal input gaps this supports a quadratic fit and excludes a line.",
+      "criteria": "1 point for finding both difference lists. 1 point for using equal gaps and nonzero constant second differences to select a quadratic."
+    },
+    "retake": {
+      "prompt": "At x = 1, 4, 7, 10 the outputs are 18, 17, 11, 0. Test for a linear or quadratic fit. Show both levels of differences.",
+      "solution": "First differences are −1, −6, −11. Second differences are −5, −5. Equal input gaps and constant nonzero second differences support a quadratic and exclude a line.",
+      "criteria": "1 point for finding both difference lists. 1 point for justifying the quadratic choice from the equal gaps and differences."
+    }
+  },
+  "unit-1-topic-1-day-21": {
+    "initial": {
+      "prompt": "A smooth graph lies below the x-axis on (1,4). Its tangent slope is positive and steadily decreases there. Describe the sign, direction and concavity of the function. Explain.",
+      "solution": "The function is negative and increasing. The positive slope makes it rise. A decreasing slope makes it concave down.",
+      "criteria": "1 point for identifying negative outputs and an increase from the positive slope. 1 point for using the decreasing slope to justify concave down."
+    },
+    "retake": {
+      "prompt": "A smooth graph lies above the x-axis on (−5,−1). Its tangent slope is negative and steadily increases there. Describe the sign, direction and concavity of the function. Explain.",
+      "solution": "The function is positive and decreasing. The negative slope makes it fall. An increasing slope makes it concave up.",
+      "criteria": "1 point for identifying positive outputs and a decrease from the negative slope. 1 point for using the increasing slope to justify concave up."
+    }
+  },
+  "unit-1-topic-2-day-21": {
+    "initial": {
+      "prompt": "An oven is at 164°C at minute 6. Its temperature changes at an average rate of −7°C per minute through minute 11. Find the final temperature. Must it drop by 7°C in each minute? Explain.",
+      "solution": "The total change is −7(11−6) = −35°C, giving 129°C. The average fixes the total change. Individual drops may vary.",
+      "criteria": "1 point for using the elapsed time to obtain 129°C. 1 point for explaining why the total change permits unequal drops."
+    },
+    "retake": {
+      "prompt": "A pool contains 245 liters at minute 8. The average rate through minute 14 is 9 liters per minute. Find the final volume. Must the volume rise by exactly 9 liters in each minute? Explain.",
+      "solution": "The change is 9(14−8) = 54 liters, giving 299 liters. The average fixes the total change. Individual gains may vary.",
+      "criteria": "1 point for using the elapsed time to obtain 299 liters. 1 point for explaining why the total change permits unequal gains."
+    }
+  },
+  "unit-1-topic-3-day-21": {
+    "initial": {
+      "prompt": "At inputs 0, 1, 3, 6 the outputs are 5, 9, 17, 29. Does a line fit all four points? Compare consecutive average rates and give the line if it exists.",
+      "solution": "The rates are 4/1, 8/2 and 12/3, all 4. The input 0 gives intercept 5. The line y = 4x+5 fits.",
+      "criteria": "1 point for computing all three rates using the unequal input gaps. 1 point for giving y = 4x+5 from the common rate and intercept."
+    },
+    "retake": {
+      "prompt": "At inputs 0, 2, 5, 9 the outputs are 17, 11, 2, −10. Does a line fit all four points? Compare consecutive average rates and give the line if it exists.",
+      "solution": "The rates are −6/2, −9/3 and −12/4, all −3. The input 0 gives intercept 17. The line y = 17−3x fits.",
+      "criteria": "1 point for computing all three rates using the unequal input gaps. 1 point for giving y = 17−3x from the common rate and intercept."
+    }
+  },
+  "unit-1-topic-4-day-21": {
+    "initial": {
+      "prompt": "A cubic rises to (−2,7), falls to (4,−5), then rises. Its graph bends down for x < 1 and up for x > 1. Classify both turns and give the inflection input. Justify.",
+      "solution": "The rise changes to a fall at (−2,7), a local maximum. The fall changes to a rise at (4,−5), a local minimum. Concavity changes at x = 1.",
+      "criteria": "1 point for classifying both turns by their changes in direction. 1 point for identifying x = 1 from the change of concavity."
+    },
+    "retake": {
+      "prompt": "A cubic falls to (−5,−6), rises to (1,4), then falls. It is concave up for x < −2 and concave down for x > −2. Classify both turns and give the inflection input. Justify.",
+      "solution": "The fall changes to a rise at (−5,−6), a local minimum. The rise changes to a fall at (1,4), a local maximum. Concavity changes at x = −2.",
+      "criteria": "1 point for classifying both turns by their changes in direction. 1 point for identifying x = −2 from the change of concavity."
+    }
+  },
+  "unit-1-topic-5-day-21": {
+    "initial": {
+      "prompt": "A polynomial with real coefficients has zeros −4 of multiplicity 3 and 2+i of multiplicity 1. Find the required conjugate and give a factored polynomial of least possible degree. Explain the degree.",
+      "solution": "The conjugate is 2−i. The pair gives (x−2)²+1. A minimum example is (x+4)³((x−2)²+1). The three real factors and two nonreal factors require degree 5.",
+      "criteria": "1 point for identifying 2−i and the conjugate pair of factors. 1 point for giving a valid polynomial with the triple root and justifying degree 5."
+    },
+    "retake": {
+      "prompt": "A polynomial with real coefficients has zeros 5 of multiplicity 2 and −1+2i of multiplicity 1. Find the required conjugate and give a factored polynomial of least possible degree. Explain the degree.",
+      "solution": "The conjugate is −1−2i. The pair gives (x+1)²+4. A minimum example is (x−5)²((x+1)²+4). The two real factors and two nonreal factors require degree 4.",
+      "criteria": "1 point for identifying −1−2i and the conjugate pair of factors. 1 point for giving a valid polynomial with the double root and justifying degree 4."
+    }
+  },
+  "unit-1-topic-6-day-21": {
+    "initial": {
+      "prompt": "Write both end limits of p(x) = 8x⁴−11−2x⁷. Justify them with the leading term.",
+      "solution": "The leading term −2x⁷ has odd degree and a negative coefficient. Thus lim(x→−∞) p(x) = +∞ and lim(x→+∞) p(x) = −∞.",
+      "criteria": "1 point for identifying the leading term and explaining the parity and sign. 1 point for writing both limits correctly."
+    },
+    "retake": {
+      "prompt": "Write both end limits of q(x) = 6x²−19+3x⁵. Use the leading term to justify your answer.",
+      "solution": "The leading term 3x⁵ has odd degree and a positive coefficient. Thus lim(x→−∞) q(x) = −∞ and lim(x→+∞) q(x) = +∞.",
+      "criteria": "1 point for identifying the leading term and explaining the parity and sign. 1 point for writing both limits correctly."
+    }
+  },
+  "unit-1-topic-7-day-38": {
+    "initial": {
+      "prompt": "For f(x) = (7−6x³)/(4x³+5x), find the horizontal asymptote and write both end limits. Explain your degree comparison.",
+      "solution": "Both degrees are 3. The leading coefficient ratio is −6/4 = −3/2. The asymptote is y = −3/2. Both lim(x→−∞) f(x) and lim(x→+∞) f(x) equal −3/2.",
+      "criteria": "1 point for using equal degrees and the signed leading coefficient ratio. 1 point for giving y = −3/2 and both matching end limits."
+    },
+    "retake": {
+      "prompt": "For g(x) = (5x⁴−3x)/(8x⁴+11), use degrees to find the horizontal asymptote. Write both end limits.",
+      "solution": "Both degrees are 4. The leading coefficient ratio is 5/8. The asymptote is y = 5/8. Both lim(x→−∞) g(x) and lim(x→+∞) g(x) equal 5/8.",
+      "criteria": "1 point for using equal degrees and the leading coefficient ratio. 1 point for giving y = 5/8 and both matching end limits."
+    }
+  },
+  "unit-1-topic-8-day-38": {
+    "initial": {
+      "prompt": "Find all real zeros of (x²−7x+10)/((x−5)(x+8)). List the excluded inputs and explain which numerator roots count.",
+      "solution": "The numerator is (x−5)(x−2). The original denominator excludes 5 and −8. Only 2 is a zero because 5 is outside the domain.",
+      "criteria": "1 point for finding both numerator roots and listing both original exclusions. 1 point for identifying 2 as the only zero and explaining why 5 fails."
+    },
+    "retake": {
+      "prompt": "Find all real zeros of (x²+3x−28)/((x+7)(x−6)). List the excluded inputs and explain which numerator roots count.",
+      "solution": "The numerator is (x+7)(x−4). The original denominator excludes −7 and 6. Only 4 is a zero because −7 is outside the domain.",
+      "criteria": "1 point for finding both numerator roots and listing both original exclusions. 1 point for identifying 4 as the only zero and explaining why −7 fails."
+    }
+  },
+  "unit-1-topic-9-day-38": {
+    "initial": {
+      "prompt": "Find the vertical asymptote of f(x) = (2x−9)/(x−4). Write both one-sided limits there. Use signs to justify them.",
+      "solution": "The numerator approaches −1 at x = 4. The denominator approaches 0 through negative then positive values. The asymptote is x = 4. Thus lim(x→4⁻) f(x) = +∞ and lim(x→4⁺) f(x) = −∞.",
+      "criteria": "1 point for finding x = 4 and checking the nearby signs. 1 point for writing both one-sided limits with the correct infinities."
+    },
+    "retake": {
+      "prompt": "Find the vertical asymptote of h(x) = (3x+11)/(x+3). Write both one-sided limits there. Use signs to justify them.",
+      "solution": "The numerator approaches 2 at x = −3. The denominator approaches 0 through negative then positive values. The asymptote is x = −3. Thus lim(x→−3⁻) h(x) = −∞ and lim(x→−3⁺) h(x) = +∞.",
+      "criteria": "1 point for finding x = −3 and checking the nearby signs. 1 point for writing both one-sided limits with the correct infinities."
+    }
+  },
+  "unit-1-topic-10-day-38": {
+    "initial": {
+      "prompt": "Classify both excluded inputs of (x+4)(x−7)/((x+4)(x−2)). Give the coordinates of any hole. Explain your cancellation.",
+      "solution": "The rule reduces to (x−7)/(x−2) away from −4 and 2. At −4 its value would be 11/6. The hole is (−4,11/6). The remaining denominator gives a vertical asymptote at x = 2.",
+      "criteria": "1 point for reducing the rule and identifying the remaining vertical asymptote. 1 point for evaluating the reduced rule to locate (−4,11/6)."
+    },
+    "retake": {
+      "prompt": "Classify both excluded inputs of (x−6)(x+1)/((x−6)(x+3)). Give the coordinates of any hole. Explain your cancellation.",
+      "solution": "The rule reduces to (x+1)/(x+3) away from 6 and −3. At 6 its value would be 7/9. The hole is (6,7/9). The remaining denominator gives a vertical asymptote at x = −3.",
+      "criteria": "1 point for reducing the rule and identifying the remaining vertical asymptote. 1 point for evaluating the reduced rule to locate (6,7/9)."
+    }
+  },
+  "unit-1-topic-11-day-38": {
+    "initial": {
+      "prompt": "Use division to rewrite (2x²+7x−1)/(x+2) as a polynomial plus a proper fraction. Justify the slant asymptote.",
+      "solution": "Since 2x²+7x−1 = (x+2)(2x+3)−7, the rule is 2x+3−7/(x+2) for x ≠ −2. The fraction tends to 0 at both ends, so the slant asymptote is y = 2x+3.",
+      "criteria": "1 point for finding the quotient 2x+3 and remainder −7. 1 point for giving the line and explaining why the fraction tends to zero."
+    },
+    "retake": {
+      "prompt": "Use division to rewrite (3x²−8x+2)/(x−3) as a polynomial plus a proper fraction. Justify the slant asymptote.",
+      "solution": "Since 3x²−8x+2 = (x−3)(3x+1)+5, the rule is 3x+1+5/(x−3) for x ≠ 3. The fraction tends to 0 at both ends, so the slant asymptote is y = 3x+1.",
+      "criteria": "1 point for finding the quotient 3x+1 and remainder 5. 1 point for giving the line and explaining why the fraction tends to zero."
+    }
+  },
+  "unit-1-topic-1-day-48": {
+    "initial": {
+      "prompt": "A lift starts 1 meter above the floor. It rises at a constant speed to 7 meters at second 3, waits through second 5, then falls at a constant speed to 3 meters at second 9. Sketch height against time. Label axes and segment endpoints.",
+      "solution": "Use seconds horizontally and meters vertically. Join (0,1), (3,7), (5,7) and (9,3) by straight segments. The middle segment is horizontal.",
+      "criteria": "1 point for labeling time and height with units and plotting the four endpoints. 1 point for joining them with rising, level and falling segments."
+    },
+    "retake": {
+      "prompt": "A platform starts 8 meters above the floor. It falls at a constant speed to 2 meters at second 4, waits through second 6, then rises at a constant speed to 5 meters at second 8. Sketch height against time. Label axes and segment endpoints.",
+      "solution": "Use seconds horizontally and meters vertically. Join (0,8), (4,2), (6,2) and (8,5) by straight segments. The middle segment is horizontal.",
+      "criteria": "1 point for labeling time and height with units and plotting the four endpoints. 1 point for joining them with falling, level and rising segments."
+    }
+  },
+  "unit-1-topic-2-day-48": {
+    "initial": {
+      "prompt": "A cart’s distance in meters is d(t) = t²+3t for t seconds after it starts. Find and interpret its average rate of change from 2 to 5 seconds.",
+      "solution": "d(2) = 10 and d(5) = 40. The rate is (40−10)/(5−2) = 10 meters per second. The distance increases by 10 meters per second on average.",
+      "criteria": "1 point for using the endpoint values to compute the rate 10. 1 point for interpreting the average distance increase in meters per second."
+    },
+    "retake": {
+      "prompt": "A cyclist’s distance in meters is d(t) = t²+2t for t seconds after starting. Find and interpret its average rate of change from 3 to 7 seconds.",
+      "solution": "d(3) = 15 and d(7) = 63. The rate is (63−15)/(7−3) = 12 meters per second. The distance increases by 12 meters per second on average.",
+      "criteria": "1 point for using the endpoint values to compute the rate 12. 1 point for interpreting the average distance increase in meters per second."
+    }
+  },
+  "unit-1-topic-3-day-48": {
+    "initial": {
+      "prompt": "A quadratic has values 2, 10, 14 at x = 0, 2, 4. Find its value at 6. Justify with consecutive average rates and state its concavity.",
+      "solution": "The rates are 4 and 2. They drop by 2 each step, so the next rate is 0. The next output is 14+2(0) = 14. Decreasing rates mean concave down.",
+      "criteria": "1 point for using the rates 4, 2, 0 to obtain 14. 1 point for justifying concave down from decreasing rates."
+    },
+    "retake": {
+      "prompt": "A quadratic has values 20, 5, −4 at x = 0, 3, 6. Find its value at 9. Justify with consecutive average rates and state its concavity.",
+      "solution": "The rates are −5 and −3. They increase by 2 each step, so the next rate is −1. The next output is −4+3(−1) = −7. Increasing rates mean concave up.",
+      "criteria": "1 point for using the rates −5, −3, −1 to obtain −7. 1 point for justifying concave up from increasing rates."
+    }
+  },
+  "unit-1-topic-4-day-48": {
+    "initial": {
+      "prompt": "On [−3,3] a cubic rises from (−3,−17) to (−1,3), falls to (1,−1), then rises to (3,19). Identify the interior local maximum and the absolute maximum. Explain the difference.",
+      "solution": "The rise changes to a fall at (−1,3), an interior local maximum. The largest output among endpoints and turns is 19 at x = 3. The absolute maximum is (3,19).",
+      "criteria": "1 point for identifying the local maximum from the change in direction. 1 point for comparing outputs to justify the absolute maximum at (3,19)."
+    },
+    "retake": {
+      "prompt": "On [−1,5] a cubic falls from (−1,23) to (1,3), rises to (3,7), then falls to (5,−13). Identify the interior local minimum and the absolute minimum. Explain the difference.",
+      "solution": "The fall changes to a rise at (1,3), an interior local minimum. The smallest output among endpoints and turns is −13 at x = 5. The absolute minimum is (5,−13).",
+      "criteria": "1 point for identifying the local minimum from the change in direction. 1 point for comparing outputs to justify the absolute minimum at (5,−13)."
+    }
+  },
+  "unit-1-topic-5-day-48": {
+    "initial": {
+      "prompt": "For p(x) = 4(x+8)³(x−2)², find every real zero and its multiplicity. Explain how the graph meets the x-axis at each.",
+      "solution": "The zero −8 has multiplicity 3. Odd multiplicity gives a crossing. The zero 2 has multiplicity 2. Even multiplicity gives a touch without crossing.",
+      "criteria": "1 point for giving both zeros and their multiplicities. 1 point for using parity to explain both graph behaviors."
+    },
+    "retake": {
+      "prompt": "For q(x) = −5(x−6)³(x+3)⁴, find every real zero and its multiplicity. Explain how the graph meets the x-axis at each.",
+      "solution": "The zero 6 has multiplicity 3. Odd multiplicity gives a crossing. The zero −3 has multiplicity 4. Even multiplicity gives a touch without crossing.",
+      "criteria": "1 point for giving both zeros and their multiplicities. 1 point for using parity to explain both graph behaviors."
+    }
+  },
+  "unit-1-topic-6-day-48": {
+    "initial": {
+      "prompt": "Without expanding p(x) = 2x(3−x)³(x+4)², find its leading term. Use it to write both end limits.",
+      "solution": "The leading factors give 2x(−x)³x² = −2x⁶. The degree is even and the coefficient is negative. Thus lim(x→−∞) p(x) = −∞ and lim(x→+∞) p(x) = −∞.",
+      "criteria": "1 point for multiplying leading factors to get −2x⁶. 1 point for using the even degree and sign to give both end limits."
+    },
+    "retake": {
+      "prompt": "Without expanding q(x) = −3x(2−x)³(x−7)², find its leading term. Use it to write both end limits.",
+      "solution": "The leading factors give −3x(−x)³x² = 3x⁶. The degree is even and the coefficient is positive. Thus lim(x→−∞) q(x) = +∞ and lim(x→+∞) q(x) = +∞.",
+      "criteria": "1 point for multiplying leading factors to get 3x⁶. 1 point for using the even degree and sign to give both end limits."
+    }
+  },
+  "unit-1-topic-7-day-48": {
+    "initial": {
+      "prompt": "For f(x) = (4x²−1)/(2x+5), is the end asymptote horizontal or slant? Give its slope and describe both ends. Justify without full division.",
+      "solution": "The degree gap is 1, so the asymptote is slant. The leading terms give 4x²/(2x) = 2x, so its slope is 2. As x → −∞, f(x) → −∞. As x → +∞, f(x) → +∞.",
+      "criteria": "1 point for identifying a slant asymptote from the degree gap. 1 point for using the leading terms to find slope 2 and both end directions."
+    },
+    "retake": {
+      "prompt": "For g(x) = (7−9x²)/(3x−2), is the end asymptote horizontal or slant? Give its slope and describe both ends. Justify without full division.",
+      "solution": "The degree gap is 1, so the asymptote is slant. The leading terms give −9x²/(3x) = −3x, so its slope is −3. As x → −∞, g(x) → +∞. As x → +∞, g(x) → −∞.",
+      "criteria": "1 point for identifying a slant asymptote from the degree gap. 1 point for using the leading terms to find slope −3 and both end directions."
+    }
+  },
+  "unit-1-topic-8-day-48": {
+    "initial": {
+      "prompt": "Solve (x−7)/(x+4) ≤ 0. Identify the zero and the excluded input. Use interval signs to justify your solution.",
+      "solution": "The zero is 7. Exclude −4. On the three intervals cut by −4 and 7 the signs are +, −, +. Include the zero. The solution is (−4,7].",
+      "criteria": "1 point for identifying 7 as the zero and −4 as excluded. 1 point for using the signs to justify (−4,7]."
+    },
+    "retake": {
+      "prompt": "Solve (x+6)/(x−5) ≤ 0. Identify the zero and the excluded input. Use interval signs to justify your solution.",
+      "solution": "The zero is −6. Exclude 5. On the three intervals cut by −6 and 5 the signs are +, −, +. Include the zero. The solution is [−6,5).",
+      "criteria": "1 point for identifying −6 as the zero and 5 as excluded. 1 point for using the signs to justify [−6,5)."
+    }
+  },
+  "unit-1-topic-9-day-48": {
+    "initial": {
+      "prompt": "For f(x) = (x−6)(x+2)/(x−6)³, classify the excluded input. Write and explain the two one-sided limits.",
+      "solution": "For x ≠ 6 the rule is (x+2)/(x−6)². The numerator approaches 8 and the denominator approaches 0 through positive values. Thus x = 6 is a vertical asymptote. Both lim(x→6⁻) f(x) and lim(x→6⁺) f(x) equal +∞.",
+      "criteria": "1 point for reducing the rule and identifying the vertical asymptote at x = 6. 1 point for using the signs to justify both limits of +∞."
+    },
+    "retake": {
+      "prompt": "For g(x) = (x+5)(x−4)/(x+5)³, classify the excluded input. Write and explain the two one-sided limits.",
+      "solution": "For x ≠ −5 the rule is (x−4)/(x+5)². The numerator approaches −9 and the denominator approaches 0 through positive values. Thus x = −5 is a vertical asymptote. Both lim(x→−5⁻) g(x) and lim(x→−5⁺) g(x) equal −∞.",
+      "criteria": "1 point for reducing the rule and identifying the vertical asymptote at x = −5. 1 point for using the signs to justify both limits of −∞."
+    }
+  },
+  "unit-1-topic-10-day-48": {
+    "initial": {
+      "prompt": "For what value of c does (x²+4x+c)/(x−2) have a hole at x = 2? Factor to find the missing point.",
+      "solution": "The numerator must vanish at 2. From 4+8+c = 0, c = −12. The numerator factors as (x−2)(x+6). The reduced value at 2 is 8, so the hole is (2,8).",
+      "criteria": "1 point for setting the numerator equal to zero at 2 and finding c = −12. 1 point for using the remaining factor to identify the hole at (2,8)."
+    },
+    "retake": {
+      "prompt": "For what value of k does (x²−5x+k)/(x+3) have a hole at x = −3? Factor to find the missing point.",
+      "solution": "The numerator must vanish at −3. From 9+15+k = 0, k = −24. The numerator factors as (x+3)(x−8). The reduced value at −3 is −11, so the hole is (−3,−11).",
+      "criteria": "1 point for setting the numerator equal to zero at −3 and finding k = −24. 1 point for using the remaining factor to identify the hole at (−3,−11)."
+    }
+  },
+  "unit-1-topic-11-day-48": {
+    "initial": {
+      "prompt": "Find the coefficient of x³ in (x−3)⁵. Explain which factors contribute and how many choices there are.",
+      "solution": "Choose x from three factors and −3 from two. The two constant positions can be chosen in 5·4/2 = 10 ways. The coefficient is 10(−3)² = 90.",
+      "criteria": "1 point for identifying the two constant factors and their 10 possible positions. 1 point for using the signed product to find 90."
+    },
+    "retake": {
+      "prompt": "Find the coefficient of x⁴ in (x−2)⁶. Explain which factors contribute and how many choices there are.",
+      "solution": "Choose x from four factors and −2 from two. The two constant positions can be chosen in 6·5/2 = 15 ways. The coefficient is 15(−2)² = 60.",
+      "criteria": "1 point for identifying the two constant factors and their 15 possible positions. 1 point for using the signed product to find 60."
+    }
+  },
+  "unit-1-topic-12-day-48": {
+    "initial": {
+      "prompt": "The domain of f is [−4,10] and the range is [−3,5]. Find the domain and range of g(x) = 2−3f(2x−4). Show how the endpoints move.",
+      "solution": "Solve −4 ≤ 2x−4 ≤ 10 to get [0,7]. The output rule 2−3y sends −3 to 11 and 5 to −13. The range is [−13,11].",
+      "criteria": "1 point for solving the input restriction to get [0,7]. 1 point for mapping both outputs and ordering the range [−13,11]."
+    },
+    "retake": {
+      "prompt": "The domain of h is [−8,4] and the range is [−2,7]. Find the domain and range of k(x) = 5−2h(2x+6). Show how the endpoints move.",
+      "solution": "Solve −8 ≤ 2x+6 ≤ 4 to get [−7,−1]. The output rule 5−2y sends −2 to 9 and 7 to −9. The range is [−9,9].",
+      "criteria": "1 point for solving the input restriction to get [−7,−1]. 1 point for mapping both outputs and ordering the range [−9,9]."
+    }
+  },
+  "unit-1-topic-13-day-48": {
+    "initial": {
+      "prompt": "At hours 0, 1, 3, 6 a store has sold 0, 12, 36, 72 tickets. Choose a linear or quadratic model to try. Use rates to justify it. Identify one assumption that could fail after hour 6.",
+      "solution": "Rates are 12/1, 24/2 and 36/3, all 12 tickets per hour. Try a line. Continued sales at this rate require enough tickets and steady demand. A sellout would end the trend.",
+      "criteria": "1 point for using all three equal rates to justify a linear model. 1 point for naming a relevant assumption or condition that could end the trend."
+    },
+    "retake": {
+      "prompt": "At days 0, 2, 5, 9 a warehouse has 140, 120, 90, 50 cartons left. Choose a linear or quadratic model to try. Use rates to justify it. Identify one assumption that could fail after day 9.",
+      "solution": "Rates are −20/2, −30/3 and −40/4, all −10 cartons per day. Try a line. It assumes a steady net loss. A new delivery could break the trend.",
+      "criteria": "1 point for using all three equal rates to justify a linear model. 1 point for naming a relevant assumption or condition that could end the trend."
+    }
+  },
+  "unit-1-topic-14-day-48": {
+    "initial": {
+      "prompt": "A battery reads 18% after 2 minutes of charging and 42% after 5 minutes. Fit a linear model P(t) with t in minutes. Predict at 14 minutes. Classify the prediction and explain whether it is usable.",
+      "solution": "The rate is (42−18)/3 = 8 percentage points per minute. P(t) = 8t+2. The extrapolation P(14) = 114% exceeds the 100% capacity, so reject it.",
+      "criteria": "1 point for finding the linear rule P(t) = 8t+2 from both readings. 1 point for classifying 114% as extrapolation and rejecting it using capacity."
+    },
+    "retake": {
+      "prompt": "A 90-liter barrel holds 26 liters after 3 minutes of filling and 50 liters after 7 minutes. Fit a linear model V(t) with t in minutes. Predict at 15 minutes. Classify the prediction and explain whether it is usable.",
+      "solution": "The rate is (50−26)/4 = 6 liters per minute. V(t) = 6t+8. The extrapolation V(15) = 98 liters exceeds the 90-liter capacity, so reject it.",
+      "criteria": "1 point for finding the linear rule V(t) = 6t+8 from both readings. 1 point for classifying 98 liters as extrapolation and rejecting it using capacity."
+    }
+  },
+  "unit-2-topic-1-day-10": {
+    "initial": {
+      "prompt": "An arithmetic sequence has a₃ = 19 and a₈ = 4. Find the common difference. Write an explicit formula for aₙ and check the eighth term.",
+      "solution": "The five steps give d = (4 − 19)/5 = −3. Thus aₙ = 19 − 3(n − 3). At n = 8 this gives 19 − 15 = 4.",
+      "criteria": "1 point for using five steps to find d = −3. 1 point for a correct explicit formula and a check at n = 8."
+    },
+    "retake": {
+      "prompt": "An arithmetic sequence has a₄ = 23 and a₁₀ = −1. Find the common difference. Write an explicit formula for aₙ and check the tenth term.",
+      "solution": "The six steps give d = (−1 − 23)/6 = −4. Thus aₙ = 23 − 4(n − 4). At n = 10 this gives 23 − 24 = −1.",
+      "criteria": "1 point for using six steps to find d = −4. 1 point for a correct explicit formula and a check at n = 10."
+    }
+  },
+  "unit-2-topic-2-day-10": {
+    "initial": {
+      "prompt": "At inputs 1, 3, 5, 7 the outputs are 7, 21, 63, 189. Choose a linear or exponential model. Justify it and predict the output at 9.",
+      "solution": "Each increase of 2 multiplies the output by 3. The differences vary. An exponential model gives 189·3 = 567.",
+      "criteria": "1 point for recognizing the exponential pattern from a factor of 3 over two input units. 1 point for predicting 567 at input 9."
+    },
+    "retake": {
+      "prompt": "At inputs 2, 5, 8, 11 the outputs are 5, 20, 80, 320. Choose a linear or exponential model. Justify it and predict the output at 14.",
+      "solution": "Each increase of 3 multiplies the output by 4. The differences vary. An exponential model gives 320·4 = 1280.",
+      "criteria": "1 point for recognizing the exponential pattern from a factor of 4 over three input units. 1 point for predicting 1280 at input 14."
+    }
+  },
+  "unit-2-topic-3-day-10": {
+    "initial": {
+      "prompt": "For f(x) = −7·(1/3)^x, explain whether f increases or decreases. Give its limits as x → −∞ and x → ∞.",
+      "solution": "The positive power decreases. Multiplication by −7 reverses the order, so f increases. The limits are −∞ at −∞ and 0 at ∞.",
+      "criteria": "1 point for explaining the increase using the base and the negative coefficient. 1 point for giving both limits in the correct order."
+    },
+    "retake": {
+      "prompt": "For h(x) = −9·(5/2)^x, explain whether h increases or decreases. Give its limits as x → −∞ and x → ∞.",
+      "solution": "The power increases because 5/2 > 1. Multiplication by −9 makes h decrease. It tends to 0 at −∞ and −∞ at ∞.",
+      "criteria": "1 point for explaining the decrease using the base and the negative coefficient. 1 point for giving both limits in the correct order."
+    }
+  },
+  "unit-2-topic-4-day-10": {
+    "initial": {
+      "prompt": "Write 5^(2x − 3) in the form a·b^x. Show the exponent rules and give a and b.",
+      "solution": "Use 5^(2x − 3) = 5^(−3)·(5²)^x = (1/125)·25^x. Thus a = 1/125 and b = 25.",
+      "criteria": "1 point for separating the constant power to obtain a = 1/125. 1 point for using the power rule to give b = 25 in the requested form."
+    },
+    "retake": {
+      "prompt": "Write 4^(3x − 2) in the form a·b^x. Show the exponent rules and give a and b.",
+      "solution": "Use 4^(3x − 2) = 4^(−2)·(4³)^x = (1/16)·64^x. Thus a = 1/16 and b = 64.",
+      "criteria": "1 point for separating the constant power to obtain a = 1/16. 1 point for using the power rule to give b = 64 in the requested form."
+    }
+  },
+  "unit-2-topic-5-day-20": {
+    "initial": {
+      "prompt": "A sample weighs 320 grams at hour 2 and 40 grams at hour 5. Use M(t) = a·b^t with b > 0 and t in hours. Find the model and explain the hourly change.",
+      "solution": "The ratio gives b³ = 40/320 = 1/8, so b = 1/2. Since a/4 = 320, M(t) = 1280·(1/2)^t grams. The mass halves each hour.",
+      "criteria": "1 point for using the three-hour ratio to find b = 1/2. 1 point for the model with initial mass 1280 grams and a 50% hourly decrease."
+    },
+    "retake": {
+      "prompt": "A sample weighs 270 grams at hour 2 and 10 grams at hour 5. Use M(t) = a·b^t with b > 0 and t in hours. Find the model and explain the hourly change.",
+      "solution": "The ratio gives b³ = 10/270 = 1/27, so b = 1/3. Since a/9 = 270, M(t) = 2430·(1/3)^t grams. One third of the mass remains each hour.",
+      "criteria": "1 point for using the three-hour ratio to find b = 1/3. 1 point for the model with initial mass 2430 grams and one third remaining each hour."
+    }
+  },
+  "unit-2-topic-6-day-20": {
+    "initial": {
+      "prompt": "Fit a line and a model y = a·b^x with b > 0 to (0, 6) and (2, 24). A separate measurement is (3, 46). Use absolute residuals to choose the closer model at 3.",
+      "solution": "The slope is 9. The factor is √(24/6) = 2. The models 6 + 9x and 6·2^x give 33 and 48. The absolute residuals are 13 and 2. The exponential is closer.",
+      "criteria": "1 point for constructing both models from the two points. 1 point for comparing 13 with 2 to select the exponential at 3."
+    },
+    "retake": {
+      "prompt": "Fit a line and a model y = a·b^x with b > 0 to (0, 8) and (2, 32). A separate measurement is (3, 47). Use absolute residuals to choose the closer model at 3.",
+      "solution": "The slope is 12. The factor is √(32/8) = 2. The models 8 + 12x and 8·2^x give 44 and 64. The absolute residuals are 3 and 17. The line is closer.",
+      "criteria": "1 point for constructing both models from the two points. 1 point for comparing 3 with 17 to select the line at 3."
+    }
+  },
+  "unit-2-topic-7-day-20": {
+    "initial": {
+      "prompt": "Let f(x) = √(x + 2) and g(x) = 10 − 3x. Find f(g(x)). Show how to obtain its real domain.",
+      "solution": "Substitution gives f(g(x)) = √(12 − 3x). Require 12 − 3x ≥ 0, so x ≤ 4.",
+      "criteria": "1 point for substituting to obtain √(12 − 3x). 1 point for using the nonnegative radicand to find x ≤ 4."
+    },
+    "retake": {
+      "prompt": "Let f(x) = √(x + 3) and g(x) = 7 − 2x. Find f(g(x)). Show how to obtain its real domain.",
+      "solution": "Substitution gives f(g(x)) = √(10 − 2x). Require 10 − 2x ≥ 0, so x ≤ 5.",
+      "criteria": "1 point for substituting to obtain √(10 − 2x). 1 point for using the nonnegative radicand to find x ≤ 5."
+    }
+  },
+  "unit-2-topic-8-day-20": {
+    "initial": {
+      "prompt": "Find the inverse of f(x) = 8 − 5x. Show both compositions to verify it.",
+      "solution": "Solve x = 8 − 5y to get f⁻¹(x) = (8 − x)/5. Then 8 − 5((8 − x)/5) = x and (8 − (8 − 5x))/5 = x.",
+      "criteria": "1 point for finding f⁻¹(x) = (8 − x)/5. 1 point for showing that both compositions equal x."
+    },
+    "retake": {
+      "prompt": "Find the inverse of g(x) = 11 − 6x. Show both compositions to verify it.",
+      "solution": "Solve x = 11 − 6y to get g⁻¹(x) = (11 − x)/6. Then 11 − 6((11 − x)/6) = x and (11 − (11 − 6x))/6 = x.",
+      "criteria": "1 point for finding g⁻¹(x) = (11 − x)/6. 1 point for showing that both compositions equal x."
+    }
+  },
+  "unit-2-topic-9-day-34": {
+    "initial": {
+      "prompt": "Find log₁₆(1/8) without a calculator. Show how an exponential equation verifies the value.",
+      "solution": "Write 16^y = 1/8 as 2^(4y) = 2^(−3). Then 4y = −3, so y = −3/4.",
+      "criteria": "1 point for writing an equivalent exponential equation. 1 point for obtaining −3/4 from the exponents."
+    },
+    "retake": {
+      "prompt": "Find log₁₂₅(1/25) without a calculator. Show how an exponential equation verifies the value.",
+      "solution": "Write 125^y = 1/25 as 5^(3y) = 5^(−2). Then 3y = −2, so y = −2/3.",
+      "criteria": "1 point for writing an equivalent exponential equation. 1 point for obtaining −2/3 from the exponents."
+    }
+  },
+  "unit-2-topic-10-day-34": {
+    "initial": {
+      "prompt": "The graph of f(x) = b^x contains (2, 25), with b > 0. Find f⁻¹(5) and f⁻¹(125). Use them to find the average rate of change of f⁻¹ on [5, 125].",
+      "solution": "Since b² = 25, b = 5. The inverse values are 1 and 3. The average rate is (3 − 1)/(125 − 5) = 1/60.",
+      "criteria": "1 point for identifying the inverse values 1 and 3 from powers of 5. 1 point for computing the average rate 1/60."
+    },
+    "retake": {
+      "prompt": "The graph of g(x) = b^x contains (2, 16), with b > 0. Find g⁻¹(4) and g⁻¹(64). Use them to find the average rate of change of g⁻¹ on [4, 64].",
+      "solution": "Since b² = 16, b = 4. The inverse values are 1 and 3. The average rate is (3 − 1)/(64 − 4) = 1/30.",
+      "criteria": "1 point for identifying the inverse values 1 and 3 from powers of 4. 1 point for computing the average rate 1/30."
+    }
+  },
+  "unit-2-topic-11-day-34": {
+    "initial": {
+      "prompt": "For f(x) = 6 − 3log₂(x − 5), give the real domain and vertical asymptote. Explain the behavior as x approaches the asymptote within the domain.",
+      "solution": "The input x − 5 must be positive. Thus x > 5 and the asymptote is x = 5. As x → 5⁺ the logarithm tends to −∞. The negative coefficient makes f tend to ∞.",
+      "criteria": "1 point for the domain x > 5 and asymptote x = 5. 1 point for explaining why f tends to ∞ from the right of 5."
+    },
+    "retake": {
+      "prompt": "For g(x) = 7 + 2log₃(x − 4), give the real domain and vertical asymptote. Explain the behavior as x approaches the asymptote within the domain.",
+      "solution": "The input x − 4 must be positive. Thus x > 4 and the asymptote is x = 4. As x → 4⁺ the logarithm tends to −∞. The positive coefficient makes g tend to −∞.",
+      "criteria": "1 point for the domain x > 4 and asymptote x = 4. 1 point for explaining why g tends to −∞ from the right of 4."
+    }
+  },
+  "unit-2-topic-12-day-34": {
+    "initial": {
+      "prompt": "For u > 0 and v > 0, condense 2log₃(u) − 4log₃(v) + 1 into one logarithm. Show the power and quotient rules.",
+      "solution": "Use 1 = log₃(3). The power rule gives log₃(u²) − log₃(v⁴) + log₃(3). The result is log₃(3u²/v⁴).",
+      "criteria": "1 point for moving both coefficients into the correct powers. 1 point for using 1 = log₃(3) to obtain log₃(3u²/v⁴)."
+    },
+    "retake": {
+      "prompt": "For p > 0 and q > 0, condense 3log₅(p) − 2log₅(q) + 1 into one logarithm. Show the power and quotient rules.",
+      "solution": "Use 1 = log₅(5). The power rule gives log₅(p³) − log₅(q²) + log₅(5). The result is log₅(5p³/q²).",
+      "criteria": "1 point for moving both coefficients into the correct powers. 1 point for using 1 = log₅(5) to obtain log₅(5p³/q²)."
+    }
+  },
+  "unit-2-topic-13-day-34": {
+    "initial": {
+      "prompt": "Solve log_(1/3)(x − 6) > −2. Show the domain restriction and explain the inequality direction.",
+      "solution": "Require x > 6. The logarithm decreases, so x − 6 < (1/3)^(−2) = 9. Thus 6 < x < 15.",
+      "criteria": "1 point for requiring x > 6. 1 point for reversing the comparison because the logarithmic function decreases and obtaining 6 < x < 15."
+    },
+    "retake": {
+      "prompt": "Solve log_(1/4)(x − 3) > −2. Show the domain restriction and explain the inequality direction.",
+      "solution": "Require x > 3. The logarithm decreases, so x − 3 < (1/4)^(−2) = 16. Thus 3 < x < 19.",
+      "criteria": "1 point for requiring x > 3. 1 point for reversing the comparison because the logarithmic function decreases and obtaining 3 < x < 19."
+    }
+  },
+  "unit-2-topic-1-day-47": {
+    "initial": {
+      "prompt": "A geometric sequence has g₂ = 12 and g₅ = −96. Find the common ratio and g₇. Show how the index gap determines the ratio.",
+      "solution": "Three steps give r³ = −96/12 = −8, so r = −2. Then g₇ = −96·(−2)² = −384.",
+      "criteria": "1 point for using the three-step gap to find r = −2. 1 point for using two more steps to obtain g₇ = −384."
+    },
+    "retake": {
+      "prompt": "A geometric sequence has g₃ = 5 and g₆ = −135. Find the common ratio and g₈. Show how the index gap determines the ratio.",
+      "solution": "Three steps give r³ = −135/5 = −27, so r = −3. Then g₈ = −135·(−3)² = −1215.",
+      "criteria": "1 point for using the three-step gap to find r = −3. 1 point for using two more steps to obtain g₈ = −1215."
+    }
+  },
+  "unit-2-topic-2-day-47": {
+    "initial": {
+      "prompt": "At hours 1, 3 and 5, a tank contains 51, 39 and 27 liters. Choose a linear or exponential model. Justify the choice. Predict the volume at hour 6.",
+      "solution": "The volume drops 12 liters every two hours. The ratios differ. A linear model gives a loss of 6 liters per hour and 27 − 6 = 21 liters at hour 6.",
+      "criteria": "1 point for using equal differences over equal times to justify a linear model. 1 point for converting to a one-hour loss and predicting 21 liters."
+    },
+    "retake": {
+      "prompt": "At hours 2, 4 and 6, a tank contains 65, 49 and 33 liters. Choose a linear or exponential model. Justify the choice. Predict the volume at hour 7.",
+      "solution": "The volume drops 16 liters every two hours. The ratios differ. A linear model gives a loss of 8 liters per hour and 33 − 8 = 25 liters at hour 7.",
+      "criteria": "1 point for using equal differences over equal times to justify a linear model. 1 point for converting to a one-hour loss and predicting 25 liters."
+    }
+  },
+  "unit-2-topic-3-day-47": {
+    "initial": {
+      "prompt": "For f(x) = 6·(3/2)^(−2x), identify the one-unit factor. Explain the direction of change and state the horizontal asymptote.",
+      "solution": "The factor is (3/2)^(−2) = 4/9. Since 0 < 4/9 < 1 and 6 is positive, f decreases toward the asymptote y = 0.",
+      "criteria": "1 point for finding the one-unit factor 4/9. 1 point for justifying the decrease and naming y = 0."
+    },
+    "retake": {
+      "prompt": "For h(x) = 8·(3/5)^(−2x), identify the one-unit factor. Explain the direction of change and state the horizontal asymptote.",
+      "solution": "The factor is (3/5)^(−2) = 25/9. Since 25/9 > 1 and 8 is positive, h increases. It approaches the asymptote y = 0 as x → −∞.",
+      "criteria": "1 point for finding the one-unit factor 25/9. 1 point for justifying the increase and naming y = 0."
+    }
+  },
+  "unit-2-topic-4-day-47": {
+    "initial": {
+      "prompt": "Find h so that 32·4^x = 4^(x + h) for all real x. Justify your answer with exponent rules.",
+      "solution": "Since 4^(x + h) = 4^x·4^h, require 4^h = 32. Then 2^(2h) = 2⁵ gives h = 5/2.",
+      "criteria": "1 point for using the shift rule to obtain 4^h = 32. 1 point for comparing powers of 2 to obtain h = 5/2."
+    },
+    "retake": {
+      "prompt": "Find h so that 27·9^x = 9^(x + h) for all real x. Justify your answer with exponent rules.",
+      "solution": "Since 9^(x + h) = 9^x·9^h, require 9^h = 27. Then 3^(2h) = 3³ gives h = 3/2.",
+      "criteria": "1 point for using the shift rule to obtain 9^h = 27. 1 point for comparing powers of 3 to obtain h = 3/2."
+    }
+  },
+  "unit-2-topic-5-day-47": {
+    "initial": {
+      "prompt": "A display adds a fixed offset of 3 to an exponential signal. At seconds 0, 1, 2 the readings are 13, 23, 43. Show the signal factor. Predict the display reading at second 3.",
+      "solution": "Subtract 3 to get 10, 20, 40. The signal doubles each second. The next reading is 40·2 + 3 = 83.",
+      "criteria": "1 point for removing the offset to identify a factor of 2. 1 point for restoring the offset to obtain 83."
+    },
+    "retake": {
+      "prompt": "A display adds a fixed offset of 4 to an exponential signal. At seconds 0, 1, 2 the readings are 9, 19, 49. Show the signal factor. Predict the display reading at second 3.",
+      "solution": "Subtract 4 to get 5, 15, 45. The signal triples each second. The next reading is 45·3 + 4 = 139.",
+      "criteria": "1 point for removing the offset to identify a factor of 3. 1 point for restoring the offset to obtain 139."
+    }
+  },
+  "unit-2-topic-6-day-47": {
+    "initial": {
+      "prompt": "At x = 3 and 4, observations are 17 and 25. Compare Q(x) = x² + 8 and E(x) = 2·2^x. Compute signed residuals. Which model has the smaller maximum absolute error?",
+      "solution": "Use observed minus predicted. Q gives 17 and 24, so its residuals are 0 and 1. E gives 16 and 32, so its residuals are 1 and −7. Choose Q because 1 < 7.",
+      "criteria": "1 point for finding both pairs of signed residuals. 1 point for choosing Q by comparing maximum absolute errors 1 and 7."
+    },
+    "retake": {
+      "prompt": "At x = 3 and 4, observations are 25 and 46. Compare Q(x) = 2x² + 6 and E(x) = 3·2^x. Compute signed residuals. Which model has the smaller maximum absolute error?",
+      "solution": "Use observed minus predicted. Q gives 24 and 38, so its residuals are 1 and 8. E gives 24 and 48, so its residuals are 1 and −2. Choose E because 2 < 8.",
+      "criteria": "1 point for finding both pairs of signed residuals. 1 point for choosing E by comparing maximum absolute errors 2 and 8."
+    }
+  },
+  "unit-2-topic-7-day-47": {
+    "initial": {
+      "prompt": "Use f(1) = 5, f(2) = 1, f(4) = 6, g(1) = 7, g(2) = 4 and g(4) = 2. Find f(g(2)) and g(f(2)). Show each inner value.",
+      "solution": "Since g(2) = 4, f(g(2)) = f(4) = 6. Since f(2) = 1, g(f(2)) = g(1) = 7.",
+      "criteria": "1 point for showing g(2) = 4 and obtaining f(g(2)) = 6. 1 point for showing f(2) = 1 and obtaining g(f(2)) = 7."
+    },
+    "retake": {
+      "prompt": "Use f(2) = 9, f(3) = 6, f(6) = 4, g(2) = 3, g(3) = 2 and g(6) = 8. Find f(g(3)) and g(f(3)). Show each inner value.",
+      "solution": "Since g(3) = 2, f(g(3)) = f(2) = 9. Since f(3) = 6, g(f(3)) = g(6) = 8.",
+      "criteria": "1 point for showing g(3) = 2 and obtaining f(g(3)) = 9. 1 point for showing f(3) = 6 and obtaining g(f(3)) = 8."
+    }
+  },
+  "unit-2-topic-8-day-47": {
+    "initial": {
+      "prompt": "A function consists of (−4, 7), (2, −1) and (5, 3). Does it have an inverse function? Explain and give the domain of the inverse.",
+      "solution": "Each output occurs once, so the function is one-to-one. The original outputs form the inverse domain {−1, 3, 7}.",
+      "criteria": "1 point for explaining that distinct outputs give an inverse function. 1 point for the three-value inverse domain {−1, 3, 7}."
+    },
+    "retake": {
+      "prompt": "A function consists of (−3, 8), (1, −5) and (7, 4). Does it have an inverse function? Explain and give the domain of the inverse.",
+      "solution": "Each output occurs once, so the function is one-to-one. The original outputs form the inverse domain {−5, 4, 8}.",
+      "criteria": "1 point for explaining that distinct outputs give an inverse function. 1 point for the three-value inverse domain {−5, 4, 8}."
+    }
+  },
+  "unit-2-topic-9-day-47": {
+    "initial": {
+      "prompt": "Use natural logarithms to express log₅(70). Place it between two consecutive integers and justify the bounds.",
+      "solution": "Change of base gives ln(70)/ln(5). Since 5² = 25 < 70 < 125 = 5³, the value is between 2 and 3.",
+      "criteria": "1 point for the exact ratio ln(70)/ln(5). 1 point for using powers of 5 to justify the bounds 2 and 3."
+    },
+    "retake": {
+      "prompt": "Use natural logarithms to express log₄(95). Place it between two consecutive integers and justify the bounds.",
+      "solution": "Change of base gives ln(95)/ln(4). Since 4³ = 64 < 95 < 256 = 4⁴, the value is between 3 and 4.",
+      "criteria": "1 point for the exact ratio ln(95)/ln(4). 1 point for using powers of 4 to justify the bounds 3 and 4."
+    }
+  },
+  "unit-2-topic-10-day-47": {
+    "initial": {
+      "prompt": "The function f(x) = 6^x contains the points (−1, 1/6) and (2, 36). Name the inverse function. Give the corresponding inverse points and explain the coordinate change.",
+      "solution": "The inverse is f⁻¹(x) = log₆(x) for x > 0. Interchange inputs and outputs to obtain (1/6, −1) and (36, 2).",
+      "criteria": "1 point for identifying log₆(x) as the inverse. 1 point for exchanging coordinates to give both correct inverse points."
+    },
+    "retake": {
+      "prompt": "The function g(x) = 7^x contains the points (−1, 1/7) and (2, 49). Name the inverse function. Give the corresponding inverse points and explain the coordinate change.",
+      "solution": "The inverse is g⁻¹(x) = log₇(x) for x > 0. Interchange inputs and outputs to obtain (1/7, −1) and (49, 2).",
+      "criteria": "1 point for identifying log₇(x) as the inverse. 1 point for exchanging coordinates to give both correct inverse points."
+    }
+  },
+  "unit-2-topic-11-day-47": {
+    "initial": {
+      "prompt": "For f(x) = log₂(9 − 3x), find the real domain. Explain whether f increases or decreases on this domain.",
+      "solution": "The condition 9 − 3x > 0 gives x < 3. The inner expression decreases and log₂ increases, so f decreases.",
+      "criteria": "1 point for using a positive argument to obtain x < 3. 1 point for explaining the decrease from the two functions."
+    },
+    "retake": {
+      "prompt": "For h(x) = log₅(16 − 4x), find the real domain. Explain whether h increases or decreases on this domain.",
+      "solution": "The condition 16 − 4x > 0 gives x < 4. The inner expression decreases and log₅ increases, so h decreases.",
+      "criteria": "1 point for using a positive argument to obtain x < 4. 1 point for explaining the decrease from the two functions."
+    }
+  },
+  "unit-2-topic-12-day-47": {
+    "initial": {
+      "prompt": "For x > 0, write log₂₇(x) as k·log₉(x). Use change of base to find k. Explain the vertical scale factor.",
+      "solution": "Change of base gives k = ln(9)/ln(27) = 2/3. The output of log₂₇ is two thirds of the output of log₉ at each input.",
+      "criteria": "1 point for using the ratio ln(9)/ln(27). 1 point for simplifying to 2/3 and interpreting the vertical scaling."
+    },
+    "retake": {
+      "prompt": "For x > 0, write log₁₆(x) as k·log₈(x). Use change of base to find k. Explain the vertical scale factor.",
+      "solution": "Change of base gives k = ln(8)/ln(16) = 3/4. The output of log₁₆ is three fourths of the output of log₈ at each input.",
+      "criteria": "1 point for using the ratio ln(8)/ln(16). 1 point for simplifying to 3/4 and interpreting the vertical scaling."
+    }
+  },
+  "unit-2-topic-13-day-47": {
+    "initial": {
+      "prompt": "Solve log₅(x − 3) + log₅(x + 3) = 1. Show why each candidate is valid or invalid.",
+      "solution": "Require x > 3. The product rule gives x² − 9 = 5, so x = ±√14. Only √14 exceeds 3. The negative candidate makes x − 3 negative.",
+      "criteria": "1 point for using the product rule to find both candidates ±√14. 1 point for using x > 3 to keep only √14."
+    },
+    "retake": {
+      "prompt": "Solve log₇(x − 2) + log₇(x + 2) = 1. Show why each candidate is valid or invalid.",
+      "solution": "Require x > 2. The product rule gives x² − 4 = 7, so x = ±√11. Only √11 exceeds 2. The negative candidate makes x − 2 negative.",
+      "criteria": "1 point for using the product rule to find both candidates ±√11. 1 point for using x > 2 to keep only √11."
+    }
+  },
+  "unit-2-topic-14-day-47": {
+    "initial": {
+      "prompt": "A sensor score follows S(d) = a + b ln(d), where d is distance in meters. Scores at 2 and 8 meters are 36 and 22. Predict the score at 4 meters. Explain using equal input factors.",
+      "solution": "The distances 2, 4, 8 double. Each doubling adds b ln(2), so the two score changes are equal. Each change is (22 − 36)/2 = −7. The score at 4 meters is 29.",
+      "criteria": "1 point for explaining why each doubling gives the same score change. 1 point for finding the change −7 and the predicted score 29."
+    },
+    "retake": {
+      "prompt": "A sensor score follows S(d) = a + b ln(d), where d is distance in meters. Scores at 3 and 27 meters are 48 and 28. Predict the score at 9 meters. Explain using equal input factors.",
+      "solution": "The distances 3, 9, 27 triple. Each tripling adds b ln(3), so the two score changes are equal. Each change is (28 − 48)/2 = −10. The score at 9 meters is 38.",
+      "criteria": "1 point for explaining why each tripling gives the same score change. 1 point for finding the change −10 and the predicted score 38."
+    }
+  },
+  "unit-2-topic-15-day-47": {
+    "initial": {
+      "prompt": "A line in x and log₁₀(y) passes through (0, 2) and (4, 1). Write y = a·b^x. Show how the slope gives the one-unit factor.",
+      "solution": "The slope is (1 − 2)/4 = −1/4, so log₁₀(y) = 2 − x/4. The factor is 10^(−1/4). Thus y = 100·(10^(−1/4))^x.",
+      "criteria": "1 point for computing the slope −1/4 in the transformed coordinates. 1 point for converting the slope and intercept to y = 100·(10^(−1/4))^x."
+    },
+    "retake": {
+      "prompt": "A line in x and log₁₀(y) passes through (0, 3) and (5, 2). Write y = a·b^x. Show how the slope gives the one-unit factor.",
+      "solution": "The slope is (2 − 3)/5 = −1/5, so log₁₀(y) = 3 − x/5. The factor is 10^(−1/5). Thus y = 1000·(10^(−1/5))^x.",
+      "criteria": "1 point for computing the slope −1/5 in the transformed coordinates. 1 point for converting the slope and intercept to y = 1000·(10^(−1/5))^x."
+    }
+  },
+  "unit-3-topic-1-day-12": {
+    "initial": {
+      "prompt": "A tank fills from 2 to 8 liters in 4 minutes. It drains to 2 liters in 3 minutes. Both rates are constant. The cycle repeats. Sketch two cycles. Give the least period and the interval of decrease in the second cycle.",
+      "solution": "Join (0, 2), (4, 8), (7, 2), (11, 8) and (14, 2) with segments. The peaks are 7 minutes apart. The volume decreases from minute 11 to minute 14.",
+      "criteria": "1 point for drawing both cycles with the correct vertices. 1 point for the 7-minute period and the decrease from minute 11 to minute 14."
+    },
+    "retake": {
+      "prompt": "A lift descends from 9 to 1 meters in 3 seconds. It rises back to 9 meters in 5 seconds. Both speeds are constant. The cycle repeats. Sketch two cycles. Give the least period and the interval of increase in the second cycle.",
+      "solution": "Join (0, 9), (3, 1), (8, 9), (11, 1) and (16, 9) with segments. The low points are 8 seconds apart. Height increases from second 11 to second 16.",
+      "criteria": "1 point for drawing both cycles with the correct vertices. 1 point for the 8-second period and the increase from second 11 to second 16."
+    }
+  },
+  "unit-3-topic-2-day-12": {
+    "initial": {
+      "prompt": "The terminal ray of an angle θ in standard position passes through (−8, 15). Find the distance to the origin. Use the point to calculate sin θ and tan θ.",
+      "solution": "The distance is √(64 + 225) = 17. Divide the vertical coordinate by 17 for sin θ = 15/17. Divide it by −8 for tan θ = −15/8.",
+      "criteria": "1 point for the distance 17 from the sum of squares. 1 point for both signed ratios 15/17 and −15/8."
+    },
+    "retake": {
+      "prompt": "The terminal ray of an angle θ in standard position passes through (7, −24). Find the distance to the origin. Use the point to calculate cos θ and tan θ.",
+      "solution": "The distance is √(49 + 576) = 25. Divide the horizontal coordinate by 25 for cos θ = 7/25. Divide −24 by 7 for tan θ = −24/7.",
+      "criteria": "1 point for the distance 25 from the sum of squares. 1 point for both signed ratios 7/25 and −24/7."
+    }
+  },
+  "unit-3-topic-3-day-12": {
+    "initial": {
+      "prompt": "Find sin(17π/6) and cos(17π/6) exactly. Use a reference angle to explain both signs.",
+      "solution": "Subtract 2π to get 5π/6 in quadrant II. The reference angle is π/6. The vertical coordinate is positive and the horizontal coordinate is negative. Sine is 1/2 and cosine is −√3/2.",
+      "criteria": "1 point for the reference angle π/6 and signs from quadrant II. 1 point for the exact values 1/2 and −√3/2 in order."
+    },
+    "retake": {
+      "prompt": "Find sin(−7π/3) and cos(−7π/3) exactly. Use a reference angle to explain both signs.",
+      "solution": "Add 4π to get 5π/3 in quadrant IV. The reference angle is π/3. The vertical coordinate is negative and the horizontal coordinate is positive. Sine is −√3/2 and cosine is 1/2.",
+      "criteria": "1 point for the reference angle π/3 and signs from quadrant IV. 1 point for the exact values −√3/2 and 1/2 in order."
+    }
+  },
+  "unit-3-topic-4-day-22": {
+    "initial": {
+      "prompt": "Use the unit circle to make a table of sine and cosine at π/2, 2π/3, π and 3π/2. Sketch and label both graphs on [π/2, 3π/2].",
+      "solution": "Use the vertical coordinate for sine and the horizontal coordinate for cosine. The sine row is 1, √3/2, 0, −1. The cosine row is 0, −1/2, −1, 0. Draw a falling sine curve and a cosine curve with a minimum at π.",
+      "criteria": "1 point for the correct sine row and falling sine graph. 1 point for the correct cosine row and graph with its minimum at π."
+    },
+    "retake": {
+      "prompt": "Use the unit circle to make a table of sine and cosine at −π/2, −π/3, 0 and π/2. Sketch and label both graphs on [−π/2, π/2].",
+      "solution": "Use the vertical coordinate for sine and the horizontal coordinate for cosine. The sine row is −1, −√3/2, 0, 1. The cosine row is 0, 1/2, 1, 0. Draw a rising sine curve and a cosine curve with a maximum at 0.",
+      "criteria": "1 point for the correct sine row and rising sine graph. 1 point for the correct cosine row and graph with its maximum at 0."
+    }
+  },
+  "unit-3-topic-5-day-22": {
+    "initial": {
+      "prompt": "A sinusoid has maximum 19 and minimum 5. On an interval it falls and stays above 14. Find its midline. Is the graph getting steeper or flatter there? Explain using the slope.",
+      "solution": "The midline is y = (19 + 5)/2 = 12. Above 14 the graph is above its midline and concave down. Its negative slope becomes more negative, so it gets steeper.",
+      "criteria": "1 point for using the extrema to find the midline y = 12. 1 point for linking concavity above the midline to a more negative slope and a steeper graph."
+    },
+    "retake": {
+      "prompt": "A sinusoid has maximum 16 and minimum −6. On an interval it falls and stays below 3. Find its midline. Is the graph getting steeper or flatter there? Explain using the slope.",
+      "solution": "The midline is y = (16 − 6)/2 = 5. Below 3 the graph is below its midline and concave up. Its negative slope increases toward zero, so it gets flatter.",
+      "criteria": "1 point for using the extrema to find the midline y = 5. 1 point for linking concavity below the midline to a less negative slope and a flatter graph."
+    }
+  },
+  "unit-3-topic-6-day-22": {
+    "initial": {
+      "prompt": "A sinusoid has a maximum at (3, 14) and its next minimum at (8, 2). Write a cosine model. Explain how the two points determine its period.",
+      "solution": "The half cycle lasts 8 − 3 = 5, so the period is 10. The amplitude is 6 and the midline is y = 8. One model is y = 8 + 6 cos(π(x − 3)/5).",
+      "criteria": "1 point for doubling the interval between adjacent extrema to get 10. 1 point for a model with the correct values and phase, including equivalent forms."
+    },
+    "retake": {
+      "prompt": "A sinusoid has a minimum at (2, −7) and its next maximum at (9, 3). Write a cosine model. Explain how the two points determine its period.",
+      "solution": "The half cycle lasts 9 − 2 = 7, so the period is 14. The amplitude is 5 and the midline is y = −2. One model is y = −2 − 5 cos(π(x − 2)/7).",
+      "criteria": "1 point for doubling the interval between adjacent extrema to get 14. 1 point for a model with the correct values and phase, including equivalent forms."
+    }
+  },
+  "unit-3-topic-7-day-22": {
+    "initial": {
+      "prompt": "A tide gauge reads 4 meters at the midline as the water rises at hour 0. The tide is sinusoidal with a 10-hour period and a 7-meter maximum. Write a height model. When does the water first reach 1 meter?",
+      "solution": "The amplitude is 7 − 4 = 3 meters. Use h(t) = 4 + 3 sin(πt/5) in meters. The first low tide occurs three quarters of a cycle later, at 7.5 hours.",
+      "criteria": "1 point for a model with an upward midline crossing and the given period and maximum. 1 point for identifying 1 meter as the minimum and locating it at 7 hours and 30 minutes."
+    },
+    "retake": {
+      "prompt": "A platform moves sinusoidally. It passes its midline of 6 meters going down at second 0. It has a 14-second period and a 2-meter minimum. Write a height model. When does it first reach 10 meters?",
+      "solution": "The amplitude is 6 − 2 = 4 meters. Use h(t) = 6 − 4 sin(πt/7) in meters. The first maximum occurs three quarters of a cycle later, at 10.5 seconds.",
+      "criteria": "1 point for a model with a downward midline crossing and the given period and minimum. 1 point for identifying 10 meters as the maximum and locating it at 10 and a half seconds."
+    }
+  },
+  "unit-3-topic-8-day-30": {
+    "initial": {
+      "prompt": "For f(x) = 4 tan(2x + π/6) − 3, find the period. Give all vertical asymptotes on [0, π). Show the equation for their locations.",
+      "solution": "The period is π/2. Solve 2x + π/6 = π/2 + kπ for integer k. This gives x = π/6 + kπ/2. The asymptotes are x = π/6 and x = 2π/3.",
+      "criteria": "1 point for the period π/2 and a valid asymptote equation. 1 point for both vertical lines in the interval and no others."
+    },
+    "retake": {
+      "prompt": "For g(x) = 5 tan(3x − π/4) + 2, find the period. Give all vertical asymptotes on [0, 2π/3). Show the equation for their locations.",
+      "solution": "The period is π/3. Solve 3x − π/4 = π/2 + kπ for integer k. This gives x = π/4 + kπ/3. The asymptotes are x = π/4 and x = 7π/12.",
+      "criteria": "1 point for the period π/3 and a valid asymptote equation. 1 point for both vertical lines in the interval and no others."
+    }
+  },
+  "unit-3-topic-9-day-30": {
+    "initial": {
+      "prompt": "Choose the principal restriction of sine. Sketch its inverse. Label both endpoints and the point that comes from angle −π/4. Explain how to obtain that point.",
+      "solution": "Restrict sine to [−π/2, π/2]. Draw an increasing arcsine curve from (−1, −π/2) to (1, π/2). Reflect (−π/4, −√2/2) across y = x to get (−√2/2, −π/4).",
+      "criteria": "1 point for the principal restriction and an increasing inverse graph with both endpoints. 1 point for exchanging the coordinates to label (−√2/2, −π/4)."
+    },
+    "retake": {
+      "prompt": "Choose the principal restriction of cosine. Sketch its inverse. Label both endpoints and the point that comes from angle 3π/4. Explain how to obtain that point.",
+      "solution": "Restrict cosine to [0, π]. Draw a decreasing arccosine curve from (−1, π) to (1, 0). Reflect (3π/4, −√2/2) across y = x to get (−√2/2, 3π/4).",
+      "criteria": "1 point for the principal restriction and a decreasing inverse graph with both endpoints. 1 point for exchanging the coordinates to label (−√2/2, 3π/4)."
+    }
+  },
+  "unit-3-topic-10-day-30": {
+    "initial": {
+      "prompt": "Solve 2 sin²x − 3 sin x + 1 = 0 on [0, 2π). Show how you find every angle.",
+      "solution": "Factor as (2 sin x − 1)(sin x − 1) = 0. Sine equals 1/2 at π/6 and 5π/6. Sine equals 1 at π/2. These are the three solutions in one turn.",
+      "criteria": "1 point for a valid factorization or the two sine values. 1 point for all three angles π/6, π/2 and 5π/6 without extra answers."
+    },
+    "retake": {
+      "prompt": "Solve 2 cos²x + 3 cos x + 1 = 0 on [0, 2π). Show how you find every angle.",
+      "solution": "Factor as (2 cos x + 1)(cos x + 1) = 0. Cosine equals −1/2 at 2π/3 and 4π/3. Cosine equals −1 at π. These are the three solutions in one turn.",
+      "criteria": "1 point for a valid factorization or the two cosine values. 1 point for all three angles 2π/3, π and 4π/3 without extra answers."
+    }
+  },
+  "unit-3-topic-8-day-36": {
+    "initial": {
+      "prompt": "A tangent curve increases on each branch. It has consecutive vertical asymptotes at x = −π/8 and x = π/8. It passes through (0, −3). Write one equation and justify its period.",
+      "solution": "The spacing is π/8 − (−π/8) = π/4. Use b = π/(π/4) = 4. The midpoint is x = 0. One model is y = tan(4x) − 3. A positive vertical scale also works.",
+      "criteria": "1 point for finding the period π/4 from the spacing. 1 point for a model that increases on each branch and has the required asymptotes and point."
+    },
+    "retake": {
+      "prompt": "A tangent curve increases on each branch. It has consecutive vertical asymptotes at x = −π/10 and x = π/10. It passes through (0, 6). Write one equation and justify its period.",
+      "solution": "The spacing is π/10 − (−π/10) = π/5. Use b = π/(π/5) = 5. The midpoint is x = 0. One model is y = tan(5x) + 6. A positive vertical scale also works.",
+      "criteria": "1 point for finding the period π/5 from the spacing. 1 point for a model that increases on each branch and has the required asymptotes and point."
+    }
+  },
+  "unit-3-topic-9-day-36": {
+    "initial": {
+      "prompt": "Find tan(arcsin(−5/13)) exactly. Use the range of the inverse function to justify the sign of the missing coordinate.",
+      "solution": "Arcsine returns an angle in [−π/2, π/2]. A negative sine here gives quadrant IV. The missing cosine is √(1 − 25/169) = 12/13. Divide to get −5/12.",
+      "criteria": "1 point for using the arcsine range to obtain the positive cosine 12/13. 1 point for the exact tangent −5/12 from the ratio."
+    },
+    "retake": {
+      "prompt": "Find tan(arccos(−9/41)) exactly. Use the range of the inverse function to justify the sign of the missing coordinate.",
+      "solution": "Arccosine returns an angle in [0, π]. A negative cosine here gives quadrant II. The missing sine is √(1 − 81/1681) = 40/41. Divide to get −40/9.",
+      "criteria": "1 point for using the arccosine range to obtain the positive sine 40/41. 1 point for the exact tangent −40/9 from the ratio."
+    }
+  },
+  "unit-3-topic-10-day-36": {
+    "initial": {
+      "prompt": "Solve sin(x)·(2 sin(x) − 1) < 0 on [0, 2π). Show the sign conditions and give the solution in intervals.",
+      "solution": "The factors have opposite signs exactly when 0 < sin x < 1/2. On the upper semicircle this occurs on (0, π/6) and (5π/6, π). Exclude zeros.",
+      "criteria": "1 point for the strict bounds 0 < sin x < 1/2. 1 point for both open intervals with no extra values."
+    },
+    "retake": {
+      "prompt": "Solve cos(x)·(2 cos(x) + 1) < 0 on [0, 2π). Show the sign conditions and give the solution in intervals.",
+      "solution": "The factors have opposite signs exactly when −1/2 < cos x < 0. On the left semicircle this occurs on (π/2, 2π/3) and (4π/3, 3π/2). Exclude zeros.",
+      "criteria": "1 point for the strict bounds −1/2 < cos x < 0. 1 point for both open intervals with no extra values."
+    }
+  },
+  "unit-3-topic-11-day-36": {
+    "initial": {
+      "prompt": "Solve 3 sec(2x) + 2 = −4 on [0, π). Show how to obtain the solutions from cosine.",
+      "solution": "The equation gives sec(2x) = −2, so cos(2x) = −1/2. The angle 2x lies in [0, 2π). It equals 2π/3 or 4π/3. Thus x = π/3 or 2π/3.",
+      "criteria": "1 point for isolating secant and obtaining cos(2x) = −1/2. 1 point for both solutions π/3 and 2π/3 with no extra values."
+    },
+    "retake": {
+      "prompt": "Solve 4 csc(2x) − 3 = −11 on [0, π). Show how to obtain the solutions from sine.",
+      "solution": "The equation gives csc(2x) = −2, so sin(2x) = −1/2. The angle 2x lies in [0, 2π). It equals 7π/6 or 11π/6. Thus x = 7π/12 or 11π/12.",
+      "criteria": "1 point for isolating cosecant and obtaining sin(2x) = −1/2. 1 point for both solutions 7π/12 and 11π/12 with no extra values."
+    }
+  },
+  "unit-3-topic-12-day-36": {
+    "initial": {
+      "prompt": "Simplify (1 − cos(2x))/(sin x cos x) to a multiple of one trigonometric function. Show the identity and keep the original domain.",
+      "solution": "Use 1 − cos(2x) = 2 sin²x. Division gives 2 tan x. The original denominator requires sin x ≠ 0 and cos x ≠ 0, so exclude x = kπ/2 for every integer k.",
+      "criteria": "1 point for using the double angle identity to get 2 tan x. 1 point for keeping both original exclusions."
+    },
+    "retake": {
+      "prompt": "Simplify (1 + cos(2x))/(sin x cos x) to a multiple of one trigonometric function. Show the identity and keep the original domain.",
+      "solution": "Use 1 + cos(2x) = 2 cos²x. Division gives 2 cot x. The original denominator requires sin x ≠ 0 and cos x ≠ 0, so exclude x = kπ/2 for every integer k.",
+      "criteria": "1 point for using the double angle identity to get 2 cot x. 1 point for keeping both original exclusions."
+    }
+  },
+  "unit-3-topic-1-day-47": {
+    "initial": {
+      "prompt": "A function f has period 9 with f(2) = 6 and f(6) = −4. Find f(f(−16)). Show both input steps.",
+      "solution": "Add 18 to −16 to get 2. Thus f(−16) = f(2) = 6. The outer value is f(6) = −4.",
+      "criteria": "1 point for reducing −16 to 2 and obtaining 6. 1 point for using 6 as the outer input to obtain −4."
+    },
+    "retake": {
+      "prompt": "A function g has period 11 with g(4) = 7 and g(7) = −3. Find g(g(26)). Show both input steps.",
+      "solution": "Subtract 22 from 26 to get 4. Thus g(26) = g(4) = 7. The outer value is g(7) = −3.",
+      "criteria": "1 point for reducing 26 to 4 and obtaining 7. 1 point for using 7 as the outer input to obtain −3."
+    }
+  },
+  "unit-3-topic-2-day-47": {
+    "initial": {
+      "prompt": "Start on the positive x-axis. Move clockwise through an arc of length 10π cm on a circle of radius 12 cm centered at the origin. Give the signed angle in radians and its quadrant.",
+      "solution": "Divide arc length by radius and take the clockwise sign. The angle is −5π/6. Adding 2π gives 7π/6 in quadrant III.",
+      "criteria": "1 point for using the arc and radius to obtain −5π/6 radians. 1 point for locating the terminal ray in quadrant III."
+    },
+    "retake": {
+      "prompt": "Start on the positive x-axis. Move counterclockwise through an arc of length 14π cm on a circle of radius 18 cm centered at the origin. Give the signed angle in radians and its quadrant.",
+      "solution": "Divide arc length by radius and take the counterclockwise sign. The angle is 7π/9. It lies between π/2 and π in quadrant II.",
+      "criteria": "1 point for using the arc and radius to obtain 7π/9 radians. 1 point for locating the terminal ray in quadrant II."
+    }
+  },
+  "unit-3-topic-3-day-47": {
+    "initial": {
+      "prompt": "The angle θ is in quadrant III and cos θ = −24/25. Use an identity to find sin θ. Explain the sign.",
+      "solution": "Use sin²θ = 1 − 576/625 = 49/625. The vertical coordinate is negative in quadrant III, so sin θ = −7/25.",
+      "criteria": "1 point for obtaining sin²θ = 49/625. 1 point for choosing −7/25 from the sign in quadrant III."
+    },
+    "retake": {
+      "prompt": "The angle θ is in quadrant II and sin θ = 20/29. Use an identity to find cos θ. Explain the sign.",
+      "solution": "Use cos²θ = 1 − 400/841 = 441/841. The horizontal coordinate is negative in quadrant II, so cos θ = −21/29.",
+      "criteria": "1 point for obtaining cos²θ = 441/841. 1 point for choosing −21/29 from the sign in quadrant II."
+    }
+  },
+  "unit-3-topic-4-day-47": {
+    "initial": {
+      "prompt": "At θ = 11π/6 the unit circle point is (√3/2, −1/2). Plot and label the corresponding point on each of the sine and cosine graphs. Explain which coordinate you used.",
+      "solution": "Use θ as the horizontal input. Sine uses the vertical coordinate, giving (11π/6, −1/2). Cosine uses the horizontal coordinate, giving (11π/6, √3/2).",
+      "criteria": "1 point for the sine point and its link to the vertical coordinate. 1 point for the cosine point and its link to the horizontal coordinate."
+    },
+    "retake": {
+      "prompt": "At θ = 5π/6 the unit circle point is (−√3/2, 1/2). Plot and label the corresponding point on each of the sine and cosine graphs. Explain which coordinate you used.",
+      "solution": "Use θ as the horizontal input. Sine uses the vertical coordinate, giving (5π/6, 1/2). Cosine uses the horizontal coordinate, giving (5π/6, −√3/2).",
+      "criteria": "1 point for the sine point and its link to the vertical coordinate. 1 point for the cosine point and its link to the horizontal coordinate."
+    }
+  },
+  "unit-3-topic-5-day-47": {
+    "initial": {
+      "prompt": "A graph repeats straight segments joining (0, 3), (2, 7) and (5, 3) in order. Find the least period. Can a sinusoid have this graph? Explain.",
+      "solution": "Successive peaks are 5 units apart, so the least period is 5. The slope changes abruptly at a peak. A sinusoid has no corners.",
+      "criteria": "1 point for the least period 5 from the spacing of peaks or valleys. 1 point for ruling out a sinusoid because of the corners."
+    },
+    "retake": {
+      "prompt": "A graph repeats straight segments joining (0, 9), (2, 1) and (7, 9) in order. Find the least period. Can a sinusoid have this graph? Explain.",
+      "solution": "Successive valleys are 7 units apart, so the least period is 7. The slope changes abruptly at a valley. A sinusoid has no corners.",
+      "criteria": "1 point for the least period 7 from the spacing of valleys or peaks. 1 point for ruling out a sinusoid because of the corners."
+    }
+  },
+  "unit-3-topic-6-day-47": {
+    "initial": {
+      "prompt": "For y = 6 sin(4x − π/3) + 2, find the period and the horizontal shift by factoring the argument.",
+      "solution": "The argument is 4(x − π/12). The period is 2π/4 = π/2. The shift is π/12 to the right.",
+      "criteria": "1 point for the period π/2 from the coefficient 4. 1 point for the factored argument and the right shift of π/12."
+    },
+    "retake": {
+      "prompt": "For y = 3 sin(5x + π/4) − 2, find the period and the horizontal shift by factoring the argument.",
+      "solution": "The argument is 5(x + π/20). The period is 2π/5. The shift is π/20 to the left.",
+      "criteria": "1 point for the period 2π/5 from the coefficient 5. 1 point for the factored argument and the left shift of π/20."
+    }
+  },
+  "unit-3-topic-7-day-47": {
+    "initial": {
+      "prompt": "A room temperature model is T(t) = 21 − 3 cos(πt/8) in degrees Celsius for t ≥ 0 hours. Find the maximum temperature and when it first occurs. Explain.",
+      "solution": "The maximum occurs when cosine is −1, so T = 24 °C. The first such argument is π. Solve πt/8 = π to get 8 hours.",
+      "criteria": "1 point for linking cosine −1 to the maximum of 24 °C. 1 point for finding the first time of 8 hours."
+    },
+    "retake": {
+      "prompt": "A tank depth model is D(t) = 11 + 4 cos(πt/9) in meters for t ≥ 0 hours. Find the minimum depth and when it first occurs. Explain.",
+      "solution": "The minimum occurs when cosine is −1, so D = 7 meters. The first such argument is π. Solve πt/9 = π to get 9 hours.",
+      "criteria": "1 point for linking cosine −1 to the minimum of 7 meters. 1 point for finding the first time of 9 hours."
+    }
+  },
+  "unit-3-topic-8-day-47": {
+    "initial": {
+      "prompt": "For y = tan(x/3), give the vertical asymptotes nearest zero on both sides. Explain how you found them.",
+      "solution": "Tangent is undefined when cosine is zero. The nearest such arguments are ±π/2. Solve x/3 = ±π/2 to get x = −3π/2 and x = 3π/2.",
+      "criteria": "1 point for using the nearest zeros of cosine at ±π/2. 1 point for both vertical lines x = ±3π/2."
+    },
+    "retake": {
+      "prompt": "For y = tan(2x/5), give the vertical asymptotes nearest zero on both sides. Explain how you found them.",
+      "solution": "Tangent is undefined when cosine is zero. The nearest such arguments are ±π/2. Solve 2x/5 = ±π/2 to get x = −5π/4 and x = 5π/4.",
+      "criteria": "1 point for using the nearest zeros of cosine at ±π/2. 1 point for both vertical lines x = ±5π/4."
+    }
+  },
+  "unit-3-topic-9-day-47": {
+    "initial": {
+      "prompt": "On the graph of y = arctan x, mark the point for x = −√3 and draw both asymptotes. Explain how the increasing graph and its range determine them.",
+      "solution": "Since tan(−π/3) = −√3, the point is (−√3, −π/3). The range is (−π/2, π/2). The curve increases toward the upper bound as x → ∞. It approaches the lower bound as x → −∞. The asymptotes are y = ±π/2.",
+      "criteria": "1 point for plotting (−√3, −π/3). 1 point for drawing both horizontal lines and explaining how the graph approaches each bound."
+    },
+    "retake": {
+      "prompt": "On the graph of y = arctan x, mark the point for x = √3 and draw both asymptotes. Explain how the increasing graph and its range determine them.",
+      "solution": "Since tan(π/3) = √3, the point is (√3, π/3). The range is (−π/2, π/2). The curve increases toward the upper bound as x → ∞. It approaches the lower bound as x → −∞. The asymptotes are y = ±π/2.",
+      "criteria": "1 point for plotting (√3, π/3). 1 point for drawing both horizontal lines and explaining how the graph approaches each bound."
+    }
+  },
+  "unit-3-topic-10-day-47": {
+    "initial": {
+      "prompt": "Find all real solutions of tan(3x) = −1. Show how to include every solution.",
+      "solution": "The argument satisfies 3x = −π/4 + kπ for any integer k. Divide every term by 3 to get x = −π/12 + kπ/3.",
+      "criteria": "1 point for using a correct starting angle and all integer multiples of π. 1 point for dividing the full angle family by 3."
+    },
+    "retake": {
+      "prompt": "Find all real solutions of tan(4x) = 1. Show how to include every solution.",
+      "solution": "The argument satisfies 4x = π/4 + kπ for any integer k. Divide every term by 4 to get x = π/16 + kπ/4.",
+      "criteria": "1 point for using a correct starting angle and all integer multiples of π. 1 point for dividing the full angle family by 4."
+    }
+  },
+  "unit-3-topic-11-day-47": {
+    "initial": {
+      "prompt": "Can y = 3 sec x + 5 take the value 4? Justify your answer by considering cosine.",
+      "solution": "Setting y = 4 gives sec x = −1/3. Thus cos x would equal −3. This lies below −1, so the value is impossible.",
+      "criteria": "1 point for isolating sec x = −1/3. 1 point for rejecting cos x = −3 by the cosine range."
+    },
+    "retake": {
+      "prompt": "Can y = 4 csc x − 2 take the value 0? Justify your answer by considering sine.",
+      "solution": "Setting y = 0 gives csc x = 1/2. Thus sin x would equal 2. This exceeds 1, so the value is impossible.",
+      "criteria": "1 point for isolating csc x = 1/2. 1 point for rejecting sin x = 2 by the sine range."
+    }
+  },
+  "unit-3-topic-12-day-47": {
+    "initial": {
+      "prompt": "Use an angle identity to find cos(5π/12)cos(π/6) + sin(5π/12)sin(π/6) exactly.",
+      "solution": "The cosine difference identity gives cos(5π/12 − π/6) = cos(π/4) = √2/2.",
+      "criteria": "1 point for combining the terms as a cosine of a difference. 1 point for reducing the angle to π/4 and obtaining √2/2."
+    },
+    "retake": {
+      "prompt": "Use an angle identity to find cos(π/12)cos(π/4) − sin(π/12)sin(π/4) exactly.",
+      "solution": "The cosine sum identity gives cos(π/12 + π/4) = cos(π/3) = 1/2.",
+      "criteria": "1 point for combining the terms as a cosine of a sum. 1 point for reducing the angle to π/3 and obtaining 1/2."
+    }
+  },
+  "unit-3-topic-13-day-47": {
+    "initial": {
+      "prompt": "A complex number corresponds to the polar point (−8, 2π/3). Give its polar coordinates with positive radius and angle in [0, 2π). Write it as a + bi.",
+      "solution": "Add π to reverse the ray. The pair is (8, 5π/3). The real and imaginary parts are 8 cos(5π/3) = 4 and 8 sin(5π/3) = −4√3. The number is 4 − (4√3)i.",
+      "criteria": "1 point for the equivalent pair (8, 5π/3). 1 point for the rectangular form 4 − (4√3)i."
+    },
+    "retake": {
+      "prompt": "A complex number corresponds to the polar point (−10, 5π/6). Give its polar coordinates with positive radius and angle in [0, 2π). Write it as a + bi.",
+      "solution": "Add π to reverse the ray. The pair is (10, 11π/6). The real and imaginary parts are 10 cos(11π/6) = 5√3 and 10 sin(11π/6) = −5. The number is 5√3 − 5i.",
+      "criteria": "1 point for the equivalent pair (10, 11π/6). 1 point for the rectangular form 5√3 − 5i."
+    }
+  },
+  "unit-3-topic-14-day-47": {
+    "initial": {
+      "prompt": "For r = 5 cos(4θ) on [0, 2π], how many petals are there? At θ = π/4, give the signed radius and the quadrant of the plotted tip.",
+      "solution": "An even coefficient 4 gives 8 petals. At π/4 the radius is 5 cos π = −5. The plotted direction is 5π/4 in quadrant III.",
+      "criteria": "1 point for using the even coefficient to obtain 8 petals. 1 point for the radius −5 and quadrant III from the opposite ray."
+    },
+    "retake": {
+      "prompt": "For r = 7 sin(6θ) on [0, 2π], how many petals are there? At θ = 7π/12, give the signed radius and the quadrant of the plotted tip.",
+      "solution": "An even coefficient 6 gives 12 petals. At 7π/12 the radius is 7 sin(7π/2) = −7. The plotted direction is 19π/12 in quadrant IV.",
+      "criteria": "1 point for using the even coefficient to obtain 12 petals. 1 point for the radius −7 and quadrant IV from the opposite ray."
+    }
+  },
+  "unit-3-topic-15-day-47": {
+    "initial": {
+      "prompt": "A polar function has r(π/6) = −9 and r(π/2) = −3. Find the average rates of change of signed radius and distance from the origin. Explain their signs.",
+      "solution": "The angle increases by π/3. The radius changes by 6, so its rate is 18/π units per radian. Distance falls from 9 to 3, so its rate is −18/π units per radian.",
+      "criteria": "1 point for the signed radius rate 18/π from the change in angle. 1 point for using absolute values to obtain the distance rate −18/π."
+    },
+    "retake": {
+      "prompt": "A polar function has r(π/4) = −2 and r(3π/4) = −9. Find the average rates of change of signed radius and distance from the origin. Explain their signs.",
+      "solution": "The angle increases by π/2. The radius changes by −7, so its rate is −14/π units per radian. Distance rises from 2 to 9, so its rate is 14/π units per radian.",
+      "criteria": "1 point for the signed radius rate −14/π from the change in angle. 1 point for using absolute values to obtain the distance rate 14/π."
+    }
+  },
+  "unit-4-topic-1-day-9": {
+    "initial": {
+      "prompt": "Let x = 2t − 1 and y = 3 − t² for −1 ≤ t ≤ 1. Make a table at t = −1, 0, 1. Sketch the path with an arrow.",
+      "solution": "The points are (−3, 2), (−1, 3) and (1, 2). Draw a downward parabolic arc from left to right.",
+      "criteria": "1 point for the three ordered pairs. 1 point for the correct arc and direction."
+    },
+    "retake": {
+      "prompt": "Let x = 4 − 2t and y = (t − 1)² for 0 ≤ t ≤ 2. Tabulate the points at t = 0, 1, 2. Sketch the path with an arrow.",
+      "solution": "The points are (4, 1), (2, 0) and (0, 1). The upward parabolic arc goes from right to left.",
+      "criteria": "1 point for the three ordered pairs. 1 point for the correct arc and direction."
+    }
+  },
+  "unit-4-topic-2-day-9": {
+    "initial": {
+      "prompt": "A ball starts at ground level. After t seconds its position in meters is (7t, 15t − 5t²). Find the landing time and point.",
+      "solution": "Set 5t(3 − t) = 0. The positive root is 3 seconds. Then x = 7(3) = 21. The ball lands at (21, 0) meters.",
+      "criteria": "1 point for the positive root of the height equation. 1 point for the landing point with units."
+    },
+    "retake": {
+      "prompt": "A ball moves from ground level. Its position in meters after t seconds is (6t, 20t − 5t²). When and where does it land?",
+      "solution": "The height is 5t(4 − t). Landing occurs at 4 seconds, after launch. The point is (24, 0) meters.",
+      "criteria": "1 point for the positive root of the height equation. 1 point for the landing point with units."
+    }
+  },
+  "unit-4-topic-3-day-9": {
+    "initial": {
+      "prompt": "For x = 2t + 3 and y = t² − t, find both average coordinate rates on [1, 4]. Find the secant slope.",
+      "solution": "The endpoints are (5, 0) and (11, 12). Divide changes by 3 to get rates 2 and 4. The slope is 4/2 = 2.",
+      "criteria": "1 point for both coordinate rates. 1 point for the ratio giving slope 2."
+    },
+    "retake": {
+      "prompt": "For x = 9 − 3t and y = t² + t, find both average coordinate rates on [1, 3]. Find the secant slope.",
+      "solution": "The endpoints are (6, 2) and (0, 12). Divide changes by 2 to get −3 and 5. The slope is −5/3.",
+      "criteria": "1 point for both coordinate rates. 1 point for the ratio giving slope −5/3."
+    }
+  },
+  "unit-4-topic-4-day-9": {
+    "initial": {
+      "prompt": "Write parametric equations for constant motion along the segment from (−2, 5) to (10, −3) in 4 seconds. Start at t = 0. Give the time interval.",
+      "solution": "The coordinate rates are 12/4 = 3 and −8/4 = −2. Use x = −2 + 3t and y = 5 − 2t on 0 ≤ t ≤ 4.",
+      "criteria": "1 point for both signed rates. 1 point for both equations and the interval."
+    },
+    "retake": {
+      "prompt": "A point moves at constant speed along the segment from (7, −4) to (−8, 6) in 5 seconds. Start at t = 0. Write the equations and interval.",
+      "solution": "Divide the changes by 5. Use x = 7 − 3t and y = −4 + 2t on 0 ≤ t ≤ 5.",
+      "criteria": "1 point for both signed rates. 1 point for both equations and the interval."
+    }
+  },
+  "unit-4-topic-5-day-17": {
+    "initial": {
+      "prompt": "Solve x² + 9y² = 36 for y. Give the domain and sketch the whole relation. Label its intercepts.",
+      "solution": "Use y = ±√(36 − x²)/3 for −6 ≤ x ≤ 6. The ellipse crosses at (±6, 0) and (0, ±2).",
+      "criteria": "1 point for both branches and the domain. 1 point for the full ellipse and intercepts."
+    },
+    "retake": {
+      "prompt": "Solve 4x² + y² = 64 for y. State the domain. Sketch both branches and label the intercepts.",
+      "solution": "Use y = ±√(64 − 4x²) for −4 ≤ x ≤ 4. The ellipse crosses at (±4, 0) and (0, ±8).",
+      "criteria": "1 point for both branches and the domain. 1 point for the full ellipse and intercepts."
+    }
+  },
+  "unit-4-topic-6-day-17": {
+    "initial": {
+      "prompt": "Complete the square for x² + y² − 8x + 2y − 8 = 0. Identify the center and radius.",
+      "solution": "Add 16 and 1 to both sides after moving the constant. The equation is (x − 4)² + (y + 1)² = 25. The center is (4, −1) and the radius is 5.",
+      "criteria": "1 point for the completed squares and right side. 1 point for the center and radius."
+    },
+    "retake": {
+      "prompt": "Complete the square for x² + y² + 6x − 10y − 2 = 0. Identify the center and radius.",
+      "solution": "Add 9 and 25 to both sides after moving the constant. The equation is (x + 3)² + (y − 5)² = 36. The center is (−3, 5) and radius is 6.",
+      "criteria": "1 point for the completed squares and right side. 1 point for the center and radius."
+    }
+  },
+  "unit-4-topic-7-day-17": {
+    "initial": {
+      "prompt": "Parameterize (x − 2)²/25 + (y + 1)²/4 = 1 once counterclockwise. Give the interval and verify your result.",
+      "solution": "Use x = 2 + 5 cos t and y = −1 + 2 sin t on [0, 2π]. The expression becomes cos² t + sin² t = 1. From the rightmost point the curve goes up.",
+      "criteria": "1 point for the two equations with the required direction. 1 point for one full interval and verification."
+    },
+    "retake": {
+      "prompt": "Parameterize (x + 3)²/9 + (y − 4)²/16 = 1 once clockwise. Give the interval and verify your result.",
+      "solution": "Use x = −3 + 3 cos t and y = 4 − 4 sin t on [0, 2π]. The expression is cos² t + sin² t = 1. The point moves down from the rightmost point.",
+      "criteria": "1 point for the two equations with the required direction. 1 point for one full interval and verification."
+    }
+  },
+  "unit-4-topic-10-day-31": {
+    "initial": {
+      "prompt": "A has rows (2, −1) and (0, 3). B has rows (1, 4) and (2, −2). Find AB. Show the calculation for the top right entry.",
+      "solution": "The top right entry is 2(4) + (−1)(−2) = 10. AB has rows (0, 10) and (6, −6).",
+      "criteria": "1 point for the indicated row and column calculation. 1 point for the remaining three entries."
+    },
+    "retake": {
+      "prompt": "A has rows (1, 3) and (−2, 0). B has rows (4, −1) and (−1, 2). Find AB. Show the calculation for the top right entry.",
+      "solution": "The top right entry is 1(−1) + 3(2) = 5. AB has rows (1, 5) and (−8, 2).",
+      "criteria": "1 point for the indicated row and column calculation. 1 point for the remaining three entries."
+    }
+  },
+  "unit-4-topic-11-day-31": {
+    "initial": {
+      "prompt": "A matrix has rows (3, 6) and (−2, −4). Find its determinant. How are the columns related? Explain what this means for the inverse.",
+      "solution": "The determinant is −12 − (−12) = 0. The second column is twice the first. Dependent columns give no inverse.",
+      "criteria": "1 point for the determinant. 1 point for identifying the column relation and explaining why no inverse exists."
+    },
+    "retake": {
+      "prompt": "A matrix has rows (4, −1) and (−12, 3). Find its determinant. How are the columns related? Explain what this means for the inverse.",
+      "solution": "The determinant is 12 − 12 = 0. The first column is −4 times the second. Dependent columns give no inverse.",
+      "criteria": "1 point for the determinant. 1 point for identifying the column relation and explaining why no inverse exists."
+    }
+  },
+  "unit-4-topic-12-day-31": {
+    "initial": {
+      "prompt": "A linear map has matrix rows (1, 3) and (2, 1). Find the image of (2, −1). Find the new area of a triangle of area 6 square units.",
+      "solution": "The image is (−1, 3). The determinant is 1 − 6 = −5. Multiply 6 by |−5| to get 30 square units.",
+      "criteria": "1 point for the image point. 1 point for the absolute area factor and resulting area."
+    },
+    "retake": {
+      "prompt": "A linear map has matrix rows (2, 1) and (3, −1). Find the image of (−1, 4). Find the new area of a triangle of area 7 square units.",
+      "solution": "The image is (2, −7). The determinant is −2 − 3 = −5. Multiply 7 by |−5| to get 35 square units.",
+      "criteria": "1 point for the image point. 1 point for the absolute area factor and resulting area."
+    }
+  },
+  "unit-4-topic-13-day-31": {
+    "initial": {
+      "prompt": "Let R(x, y) = (−y, x) and S(x, y) = (3x, y). Find the matrix of S after R. Find the inverse map F. Verify it by composition.",
+      "solution": "S(R(x, y)) = (−3y, x), so the rows are (0, −3) and (1, 0). F(u, v) = (v, −u/3). F(−3y, x) = (x, 3y/3) = (x, y).",
+      "criteria": "1 point for the composite matrix. 1 point for finding the inverse and verifying that it recovers (x, y)."
+    },
+    "retake": {
+      "prompt": "Let R(x, y) = (y, −x) and S(x, y) = (x, 2y). Find the matrix of R after S. Find the inverse map F. Verify it by composition.",
+      "solution": "R(S(x, y)) = (2y, −x). Use rows (0, 2) and (−1, 0). F(u, v) = (−v, u/2). F(2y, −x) = (x, 2y/2) = (x, y).",
+      "criteria": "1 point for the composite matrix. 1 point for finding the inverse and verifying that it recovers (x, y)."
+    }
+  },
+  "unit-4-topic-1-day-34": {
+    "initial": {
+      "prompt": "For x = t + 2 and y = 2t² on [−2, 1], eliminate t. State the domain in x and label the starting point.",
+      "solution": "Substitute t = x − 2. Then y = 2(x − 2)² on [0, 3]. The starting point is (0, 8).",
+      "criteria": "1 point for the Cartesian equation. 1 point for the domain and start."
+    },
+    "retake": {
+      "prompt": "For x = 1 − t and y = t² + 2 on [−1, 3], eliminate t. State the domain in x and label the starting point.",
+      "solution": "Substitute t = 1 − x. Then y = (1 − x)² + 2 on [−2, 2]. The starting point is (2, 3).",
+      "criteria": "1 point for the Cartesian equation. 1 point for the domain and start."
+    }
+  },
+  "unit-4-topic-2-day-34": {
+    "initial": {
+      "prompt": "A rocket has position (5t, 24t − 4t²) in meters for 0 ≤ t ≤ 6 seconds. Find the time and position at maximum height.",
+      "solution": "The height is 36 − 4(t − 3)². At 3 seconds the rocket is at (15, 36) meters.",
+      "criteria": "1 point for the time from the vertex. 1 point for both coordinates with units."
+    },
+    "retake": {
+      "prompt": "A ball has position (8t, 20t − 5t²) in meters for 0 ≤ t ≤ 4 seconds. Find the time and position at maximum height.",
+      "solution": "The height is 20 − 5(t − 2)². At 2 seconds the ball is at (16, 20) meters.",
+      "criteria": "1 point for the time from the vertex. 1 point for both coordinates with units."
+    }
+  },
+  "unit-4-topic-3-day-34": {
+    "initial": {
+      "prompt": "A particle moves along (t², 3t − 2). Compare the net direction on [−2, 0] and [0, 2]. Explain why the secant from t = −2 to 2 is vertical.",
+      "solution": "The positions are (4, −8), (0, −2) and (4, 4). The motion is left and up, then right and up. The endpoints have equal x and different y.",
+      "criteria": "1 point for both directions. 1 point for the vertical secant explanation."
+    },
+    "retake": {
+      "prompt": "A particle moves along (1 − t², −2t). Compare the net direction on [−3, 0] and [0, 3]. Explain why the secant across the two intervals is vertical.",
+      "solution": "The positions are (−8, 6), (1, 0) and (−8, −6). The motion is right and down, then left and down. Equal x and unequal y give a vertical secant.",
+      "criteria": "1 point for both directions. 1 point for the vertical secant explanation."
+    }
+  },
+  "unit-4-topic-4-day-34": {
+    "initial": {
+      "prompt": "Trace a circle once counterclockwise from its rightmost point. The center is (−1, 3) and the radius is 4. Give equations and a parameter interval.",
+      "solution": "Use x = −1 + 4 cos t and y = 3 + 4 sin t for 0 ≤ t ≤ 2π. The point starts at (3, 3) and moves up.",
+      "criteria": "1 point for both coordinates with correct center and radius. 1 point for the start, direction and interval."
+    },
+    "retake": {
+      "prompt": "Trace a circle once clockwise from its rightmost point. The center is (5, −2) and the radius is 3. Give equations and a parameter interval.",
+      "solution": "Use x = 5 + 3 cos t and y = −2 − 3 sin t for 0 ≤ t ≤ 2π. The point starts at (8, −2) and moves down.",
+      "criteria": "1 point for both coordinates with correct center and radius. 1 point for the start, direction and interval."
+    }
+  },
+  "unit-4-topic-5-day-34": {
+    "initial": {
+      "prompt": "On xy = 12, use x = 3 and 4 to estimate the slope near (3, 4). Describe how the two coordinates change.",
+      "solution": "The second point is (4, 3). The secant slope is (3 − 4)/(4 − 3) = −1. As x increases, y decreases.",
+      "criteria": "1 point for the second point and slope. 1 point for the direction of change."
+    },
+    "retake": {
+      "prompt": "On xy = −24, use x = 4 and 6 to estimate the slope near (4, −6). Describe how the two coordinates change.",
+      "solution": "The other point is (6, −4). The secant slope is 2/2 = 1. As x increases, y increases.",
+      "criteria": "1 point for the second point and slope. 1 point for the direction of change."
+    }
+  },
+  "unit-4-topic-6-day-34": {
+    "initial": {
+      "prompt": "A parabola has vertex (2, −1), opens right and passes through (14, 1). Find its equation and verify the point.",
+      "solution": "Use x − 2 = a(y + 1)². Since 12 = 4a, a = 3. The equation x − 2 = 3(y + 1)² gives 12 = 12 at (14, 1).",
+      "criteria": "1 point for the horizontal vertex form. 1 point for the coefficient and check."
+    },
+    "retake": {
+      "prompt": "A parabola has vertex (−1, 2), opens left and passes through (−9, 4). Find its equation and verify the point.",
+      "solution": "Use x + 1 = a(y − 2)². Since −8 = 4a, a = −2. The equation x + 1 = −2(y − 2)² gives −8 = −8 at (−9, 4).",
+      "criteria": "1 point for the horizontal vertex form. 1 point for the coefficient and check."
+    }
+  },
+  "unit-4-topic-7-day-34": {
+    "initial": {
+      "prompt": "Parameterize both branches of x²/16 − y²/9 = 1. Give an interval and check the identity.",
+      "solution": "Use x = ±4 sec t and y = 3 tan t on −π/2 < t < π/2. Each sign gives one branch. Substitution gives sec² t − tan² t = 1.",
+      "criteria": "1 point for both branches and a valid interval. 1 point for the substitution check."
+    },
+    "retake": {
+      "prompt": "Parameterize both branches of y²/25 − x²/4 = 1. Give an interval and check the identity.",
+      "solution": "Use y = ±5 sec t and x = 2 tan t on −π/2 < t < π/2. Each sign gives one branch. Substitution gives sec² t − tan² t = 1.",
+      "criteria": "1 point for both branches and a valid interval. 1 point for the substitution check."
+    }
+  },
+  "unit-4-topic-8-day-34": {
+    "initial": {
+      "prompt": "Find the dot product of (2, −2) and (0, 3). Use the lengths and cosine to find the smaller angle.",
+      "solution": "The dot product is −6. Divide by (2√2)(3) to get cos θ = −√2/2. The angle is 135°.",
+      "criteria": "1 point for the dot product. 1 point for the cosine calculation and angle."
+    },
+    "retake": {
+      "prompt": "Find the dot product of (−3, 3) and (−4, 0). Use the lengths and cosine to find the smaller angle.",
+      "solution": "The dot product is 12. Divide by (3√2)(4) to get cos θ = √2/2. The angle is 45°.",
+      "criteria": "1 point for the dot product. 1 point for the cosine calculation and angle."
+    }
+  },
+  "unit-4-topic-9-day-34": {
+    "initial": {
+      "prompt": "A robot starts at (−8, 6) meters. Its constant velocity is (4, −3) meters per second. Find the distance traveled in 3 seconds. Give the final position and its distance from the origin.",
+      "solution": "Speed is √(16 + 9) = 5 m/s. It travels 15 m. Its final position is (4, −3), which is 5 m from the origin.",
+      "criteria": "1 point for the travel distance using speed. 1 point for the final position and distance from the origin."
+    },
+    "retake": {
+      "prompt": "A robot starts at (9, −12) meters. Its constant velocity is (−3, 4) meters per second. Find the distance traveled in 5 seconds. Give the final position and its distance from the origin.",
+      "solution": "Speed is 5 m/s, so it travels 25 m. Its final position is (−6, 8), which is 10 m from the origin.",
+      "criteria": "1 point for the travel distance using speed. 1 point for the final position and distance from the origin."
+    }
+  },
+  "unit-4-topic-10-day-34": {
+    "initial": {
+      "prompt": "A is 2 by 3. B is 3 by 1. Which of AB and BA exists? Explain and give its dimensions.",
+      "solution": "AB exists because the inner dimensions are 3. It is 2 by 1. BA has inner dimensions 1 and 2, so it is undefined.",
+      "criteria": "1 point for the valid order and result size. 1 point for the incompatible inner dimensions in the other order."
+    },
+    "retake": {
+      "prompt": "A is 4 by 2. B is 3 by 4. Which of AB and BA exists? Explain and give its dimensions.",
+      "solution": "BA exists because the inner dimensions are 4. It is 3 by 2. AB has inner dimensions 2 and 3, so it is undefined.",
+      "criteria": "1 point for the valid order and result size. 1 point for the incompatible inner dimensions in the other order."
+    }
+  },
+  "unit-4-topic-11-day-34": {
+    "initial": {
+      "prompt": "A has rows (3, 1) and (4, 2). Find its determinant and inverse.",
+      "solution": "The determinant is 6 − 4 = 2. Divide the rows (2, −1) and (−4, 3) by 2 to get the inverse.",
+      "criteria": "1 point for the determinant. 1 point for both rows of the inverse including the factor."
+    },
+    "retake": {
+      "prompt": "A has rows (2, 3) and (1, 3). Find its determinant and inverse.",
+      "solution": "The determinant is 6 − 3 = 3. Divide the rows (3, −3) and (−1, 2) by 3 to get the inverse.",
+      "criteria": "1 point for the determinant. 1 point for both rows of the inverse including the factor."
+    }
+  },
+  "unit-4-topic-12-day-34": {
+    "initial": {
+      "prompt": "T(x, y) = (2x + y, −y). Give the images of (1, 0), (0, 1) and (1, 1) as columns of one matrix. Use the determinant of the transformation matrix to explain the effect on orientation.",
+      "solution": "The image matrix has rows (2, 1, 3) and (0, −1, −1). The map has determinant −2. Its negative sign shows reversed orientation.",
+      "criteria": "1 point for all three image columns. 1 point for the determinant and orientation."
+    },
+    "retake": {
+      "prompt": "T(x, y) = (x, x + 3y). Give the images of (1, 0), (0, 1) and (1, −1) as columns of one matrix. Use the determinant of the transformation matrix to explain the effect on orientation.",
+      "solution": "The image matrix has rows (1, 0, 1) and (1, 3, −2). The determinant is 3. Its positive sign means orientation is preserved.",
+      "criteria": "1 point for all three image columns. 1 point for the determinant and orientation."
+    }
+  },
+  "unit-4-topic-13-day-34": {
+    "initial": {
+      "prompt": "A linear transformation sends (x, y) to (x + 2y, x + 3y). Find its inverse rule and the input that gives (9, 13).",
+      "solution": "Write (u, v) for the output. Then y = v − u and x = 3u − 2v. The input is (1, 4). Check (1 + 8, 1 + 12) = (9, 13).",
+      "criteria": "1 point for the inverse rule for both coordinates. 1 point for the recovered input."
+    },
+    "retake": {
+      "prompt": "A linear transformation sends (x, y) to (2x + y, 3x + y). Find its inverse rule and the input that gives (11, 15).",
+      "solution": "For output (u, v), x = v − u and y = 3u − 2v. The input is (4, 3). Check (8 + 3, 12 + 3) = (11, 15).",
+      "criteria": "1 point for the inverse rule for both coordinates. 1 point for the recovered input."
+    }
+  },
+  "unit-4-topic-14-day-34": {
+    "initial": {
+      "prompt": "Tanks A and B share 100 L. Each hour A sends 20% to B and B sends 30% to A at the same time. Use a column vector with A first. Write the transition matrix. The current state is (50, 50). Find the previous and next states. Verify a steady state. If the percentages changed, when would the inverse fail?",
+      "solution": "Use rows (0.8, 0.3) and (0.2, 0.7). The states are (40, 60), (50, 50), (55, 45) L. At (60, 40) each sends 12 L. When the transfer percentages sum to 100%, the columns coincide. The determinant is zero and the inverse fails.",
+      "criteria": "1 point for the matrix and both adjacent states. 1 point for the verified steady state and zero determinant condition."
+    },
+    "retake": {
+      "prompt": "Tanks A and B share 100 L. Each hour A sends 40% to B and B sends 10% to A at the same time. Use a column vector with A first. Write the transition matrix. The current state is (40, 60). Find the previous and next states. Verify a steady state. If the percentages changed, when would the inverse fail?",
+      "solution": "Use rows (0.6, 0.1) and (0.4, 0.9). The states are (60, 40), (40, 60), (30, 70) L. At (20, 80) each sends 8 L. When the transfer percentages sum to 100%, the columns coincide. The determinant is zero and the inverse fails.",
+      "criteria": "1 point for the matrix and both adjacent states. 1 point for the verified steady state and zero determinant condition."
+    }
+  }
+}

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 export type AssessmentParams = { block?: string; form?: string; view?: string };
 type Task = { prompt: string; solution: string; criteria: string };
-type Day = { number: number; assessmentModules: number[]; sourceLessons: string[] };
+type Day = { number: number; label?: string; assessmentModules: number[]; sourceLessons: string[] };
 const root = "/teacher/assessments";
 export function renderAssessmentForms(
   { block, form, view = "questions" }: AssessmentParams,
@@ -29,18 +29,23 @@ export function renderAssessmentForms(
         </p>
         <p>{timing}</p>
         {tests.map((day, i) => (
-          <section key={day.number} className="card-surface p-5 space-y-3">
+          <section key={day.label ?? day.number} className="card-surface p-5 space-y-3">
             <h2 className="text-xl font-display">
-              Block {i + 1} · {day.assessmentModules.length === 1 ? "Module" : "Modules"}{" "}
-              {day.assessmentModules.join(" and ")}
+              Block {i + 1} ·{" "}
+              {day.label ?? (
+                <>
+                  {day.assessmentModules.length === 1 ? "Module" : "Modules"}{" "}
+                  {day.assessmentModules.join(" and ")}
+                </>
+              )}
             </h2>
             <p>
-              Day {day.number} · {day.sourceLessons.length} questions ·{" "}
-              {day.sourceLessons.length * 2} points
+              {!day.label && <>Day {day.number} · </>}
+              {day.sourceLessons.length} questions · {day.sourceLessons.length * 2} points
             </p>
             <div className="flex flex-wrap gap-5">
               <Link className="underline" href={root + "?block=" + (i + 1) + "&form=initial"}>
-                Initial test for Block {i + 1}
+                {day.label ? "Initial form" : "Initial test"} for Block {i + 1}
               </Link>
               <Link className="underline" href={root + "?block=" + (i + 1) + "&form=retake"}>
                 Retake for Block {i + 1}
@@ -75,7 +80,8 @@ export function renderAssessmentForms(
         {key ? "Keep this key private." : "Print only after you check the questions."}
       </p>
       <h1 className="text-2xl font-display">
-        {course} · Block {block} · {form === "initial" ? "Initial test" : "Retake"}
+        {course} · {day.label ?? "Block " + block} ·{" "}
+        {form === "initial" ? (day.label ? "Initial form" : "Initial test") : "Retake"}
       </h1>
       <p className="font-semibold">
         {key ? "Teacher key" : "Student copy"} · {2 * day.sourceLessons.length} points

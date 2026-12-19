@@ -382,7 +382,7 @@
         "artifactType": "quiz",
         "source": "curriculum/source/passwater/unit-2.md",
         "cedScope": "2.1–2.4",
-        "evidence": "Quiz covering arithmetic/geometric sequences, linear vs exponential classification, exponential function properties, form conversion."
+        "evidence": "Find an arithmetic rule. Classify a model. Check exponential behavior and change the form of an expression."
       }
     },
     {
@@ -747,7 +747,7 @@
         "artifactType": "test",
         "source": "curriculum/source/passwater/unit-2.md",
         "cedScope": "2.5–2.8",
-        "evidence": "Test covering exponential modeling (hidden proportionality, regression, time conversion), model validation (residuals, model selection), function composition, and inverse functions."
+        "evidence": "Fit an exponential model and compare absolute residuals. Check composition and inverse functions."
       }
     },
     {
@@ -1276,7 +1276,7 @@
         "artifactType": "test",
         "source": "curriculum/source/passwater/unit-2.md",
         "cedScope": "2.9–2.13",
-        "evidence": "Test covering logarithmic expressions (evaluation, conversion, change of base), inverses of exponential functions, logarithmic functions (domain, range, limits), log properties (expand/condense), and exponential/logarithmic equations (including extraneous solutions)."
+        "evidence": "Evaluate a logarithm. Use an inverse. Check a domain, an asymptote and a limit. Apply logarithm rules and solve an inequality."
       }
     },
     {

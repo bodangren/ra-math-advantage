@@ -247,3 +247,25 @@
     transform: translateY(0);
   }
 }
+
+@media print {
+  header,
+  footer,
+  nav {
+    display: none !important;
+  }
+  html,
+  body {
+    color-scheme: light;
+    color: #000 !important;
+    background: #fff !important;
+  }
+  body {
+    display: block !important;
+    font-size: 11pt;
+  }
+  h1,
+  h2 {
+    break-after: avoid;
+  }
+}

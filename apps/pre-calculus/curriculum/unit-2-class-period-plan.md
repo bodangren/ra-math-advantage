@@ -105,7 +105,7 @@ Unit 2 has 15 CED topics (2.1–2.15). The course budget allocates 41 instructio
 | 31 | `instruction` | `2.13` Inverses of Exp/Log Functions | `source/passwater/unit-2.md` | `2.13.A` / `2.13.A.*` | Passwater notes: inverse of f(x)=4^(3x+2)−15 (Example 5). Swap, isolate exponential, convert to log. FRQ 1 connections. | Worksheet B: find inverses of exponential and log functions. | Day 4 of 4. Focus: inverses. |
 | 32 | `instruction` | `2.9–2.13` Cumulative Practice | `source/passwater/unit-2.md` | `2.9.A–2.13.A.*` | Mixed practice: evaluate logs, expand/condense, solve equations, find inverses. FRQ 4 (no calculator) and FRQ 1 connections. | AP-style mixed problems across 2.9–2.13. | Practice day 1 of 2. |
 | 33 | `instruction` | `2.9–2.13` Error Analysis | `source/passwater/unit-2.md` | `2.9.A–2.13.A.*` | Targeted review: log(a+b) misconception, extraneous solution neglect, inverse procedure mistakes. | Error analysis problems from across 2.9–2.13. | Practice day 2 of 2. |
-| 34 | `test` | `2.9–2.13` | `source/passwater/unit-2.md` | `2.9.A–2.13.A.*` | Test: log expressions, log functions, log properties, equation solving. | — | Test 2. |
+| 34 | `test` | `2.9–2.13` | `source/passwater/unit-2.md` | `2.9.A–2.13.A.*` | Evaluate a logarithm. Use an inverse. Check a domain, an asymptote and a limit. Apply logarithm rules and solve an inequality. | — | Test 2. |
 
 ### Block 4: Logarithmic Modeling and Semi-log (2.14–2.15) — 10 instruction + 1 review + 1 ap_task_model + 1 test
 

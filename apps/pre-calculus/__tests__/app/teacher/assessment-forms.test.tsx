@@ -1,0 +1,135 @@
+import { render, screen } from "@testing-library/react";
+import { beforeEach, expect, it, vi } from "vitest";
+import Page from "@/app/teacher/assessments/page";
+import items from "@/curriculum/assessment-forms.json";
+
+const session = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/auth/server", () => ({ requireTeacherSessionClaims: session }));
+vi.mock("next/navigation", () => ({
+  notFound: () => {
+    throw Error("not found");
+  },
+}));
+const page = (params: { block?: string; form?: string; view?: string } = {}) =>
+  Page({ searchParams: Promise.resolve(params) });
+beforeEach(() => {
+  vi.resetAllMocks();
+  session.mockResolvedValue({ role: "teacher" });
+});
+
+// Unit, day within unit, first and last topic on that assessment.
+const days = [
+  [1, 11, 1, 3],
+  [1, 21, 1, 6],
+  [1, 38, 7, 11],
+  [1, 48, 1, 14],
+  [2, 10, 1, 4],
+  [2, 20, 5, 8],
+  [2, 34, 9, 13],
+  [2, 47, 1, 15],
+  [3, 12, 1, 3],
+  [3, 22, 4, 7],
+  [3, 30, 8, 10],
+  [3, 36, 8, 12],
+  [3, 47, 1, 15],
+  [4, 9, 1, 4],
+  [4, 17, 5, 7],
+  [4, 31, 10, 13],
+  [4, 34, 1, 14],
+];
+
+it("requires a staff session for the list and both print views", async () => {
+  for (const choice of [
+    {},
+    { block: "1", form: "initial" },
+    { block: "1", form: "retake", view: "key" },
+  ]) {
+    session.mockRejectedValueOnce(new Error("teacher required"));
+    await expect(page(choice)).rejects.toThrow("teacher required");
+  }
+  expect(session).toHaveBeenCalledWith("/teacher/assessments");
+});
+
+it.each([
+  { block: "18", form: "initial" },
+  { block: "01", form: "initial" },
+  { form: "retake" },
+  { block: "2", form: "constructor" },
+  { block: "3", form: "initial", view: "keys" },
+])("refuses invalid assessment parameters %j", async (params) => {
+  await expect(page(params)).rejects.toThrow("not found");
+});
+
+it("lists only the scheduled quizzes and tests and keeps the items off the list", async () => {
+  render(await page());
+  expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(17);
+  expect(screen.getAllByRole("heading", { name: /Quiz/ })).toHaveLength(4);
+  expect(screen.getAllByRole("link", { name: /Retake for/ })).toHaveLength(17);
+  expect(document.body.textContent).toContain("85%");
+  for (const pair of Object.values(items)) {
+    for (const item of Object.values(pair)) {
+      expect(document.body.textContent).not.toContain(item.prompt);
+      expect(document.body.textContent).not.toContain(item.solution);
+    }
+  }
+});
+
+it("uses fresh, scored pairs for every scheduled topic and all 58 topics", () => {
+  const slugs = days.flatMap(([unit, day, first, last]) =>
+    Array.from(
+      { length: last - first + 1 },
+      (_, i) => "unit-" + unit + "-topic-" + (first + i) + "-day-" + day,
+    ),
+  );
+  expect(Object.keys(items).sort()).toEqual(slugs.sort());
+  expect(new Set(slugs.map((s) => s.split("-day-")[0])).size).toBe(58);
+  const prompts = new Set<string>();
+  for (const pair of Object.values(items)) {
+    expect(Object.keys(pair).sort()).toEqual(["initial", "retake"]);
+    for (const item of [pair.initial, pair.retake]) {
+      expect(item.prompt.length).toBeGreaterThan(24);
+      expect(item.solution.length).toBeGreaterThan(12);
+      expect(item.criteria.match(/1 point/gi)).toHaveLength(2);
+      expect(item.prompt).not.toMatch(/(?:answer key|solution:|1 point|\\begin\{|\$\\)/i);
+      expect(item.prompt).not.toContain(item.solution);
+      expect(prompts.has(item.prompt)).toBe(false);
+      prompts.add(item.prompt);
+    }
+  }
+  expect(prompts.size).toBe(222);
+});
+
+it.each(days.map((day, i) => [i + 1, ...day]))(
+  "separates the questions, answers and grading for block %i",
+  async (index, unit, day, first, last) => {
+    const block = String(index);
+    for (const form of ["initial", "retake"] as const) {
+      for (const view of ["questions", "key"]) {
+        const result = render(await page({ block, form, view }));
+        const article = result.container.querySelector("article")!;
+        expect(article.querySelector("h1")).toHaveTextContent("Unit " + unit);
+        expect(article.querySelector("h1")).toHaveTextContent("Day " + day);
+        expect(article).toHaveTextContent(String(2 * (last - first + 1)) + " points");
+        const questions = article.querySelectorAll("li");
+        expect(questions).toHaveLength(last - first + 1);
+        questions.forEach((li, i) => {
+          const pair =
+            items[("unit-" + unit + "-topic-" + (first + i) + "-day-" + day) as keyof typeof items];
+          const item = pair[form];
+          expect(li.textContent).toContain(item.prompt);
+          expect(li.textContent).not.toContain(
+            pair[form === "initial" ? "retake" : "initial"].prompt,
+          );
+          if (view === "key") {
+            expect(li.textContent).toContain(item.solution);
+            expect(li.textContent).toContain(item.criteria);
+            expect(li.textContent).toContain("Lesson " + unit + "." + (first + i));
+          } else {
+            expect(li.textContent).toBe(item.prompt);
+          }
+        });
+        result.unmount();
+      }
+    }
+  },
+);

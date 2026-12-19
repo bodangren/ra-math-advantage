@@ -11,9 +11,14 @@ export default async function TeacherDashboard() {
   return (
     <main className="max-w-4xl mx-auto p-6">
       <h1>Teacher dashboard</h1>
-      <Link href="/teacher/gradebook" className="underline">
-        Open gradebook
-      </Link>
+      <nav aria-label="Teacher tools" className="flex flex-wrap gap-5">
+        <Link href="/teacher/gradebook" className="underline">
+          Open gradebook
+        </Link>
+        <Link href="/teacher/assessments" className="underline">
+          Tests and retakes
+        </Link>
+      </nav>
       <TeacherCourse data={data} topic11Candidates={topic11Candidates} />
     </main>
   );
