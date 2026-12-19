@@ -1,6 +1,9 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   The [Business Math audit](./tracks/graph-node-practice-program_20260907/bm2-curricular-coherence-review.md) covered 89 lessons and 147 original prerequisite links. Tasks 3.5, 4.6 and 5.5 are complete.
+   The [Business Math workbook scope](./tracks/graph-node-practice-program_20260907/bm2-workbook-scope.md) preserves the eight units and capstone. Students work in the app. Teachers approve or replace preliminary workbook grades.
+   The [Business Math verification report](./tracks/graph-node-practice-program_20260907/bm2-implementation-verification.md) records the checks for all 87 graded workbooks and the signed-in review. Adaptive activation and production publication remain separate.
    The [four-course curriculum review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md) covers 300 lessons. The shared candidate has 942 skills and 65 prerequisites. Only 61 skills have an incoming prerequisite. All 201 credited Integrated Math 3 assignments match a lesson.
    The [local report](../outputs/hs-curriculum-review.html) checks standards, strand changes and dated course-specific MAP Growth results. The school test version and matched results remain unverified.
    The January 2027 classroom target remains open. The report has 74 component checks for 32 targets. Signed-in IM3 teachers and students now see the same Lesson 1.5 review step. Verify the remaining lesson paths, cross-course evidence, prerequisites and classroom approvals.
