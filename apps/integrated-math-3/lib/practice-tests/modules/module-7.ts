@@ -14,42 +14,43 @@ const MODULE_7_QUESTIONS: PracticeTestQuestion[] = [
     id: "m7-l1-q1",
     lessonId: "lesson-7-1",
     lessonTitle: "Multiplying and Dividing Rational Expressions",
-    prompt: "Simplify: (4x^2 / 3y) * (9y / 2x)",
+    prompt: "For x ≠ 0 and y ≠ 0, simplify [4x^2/(3y)] · [9y/(2x)].",
     correctAnswer: "6x",
-    distractors: ["2x", "12x^2 / 6xy", "36x^2y / 6xy"],
-    explanation: "Multiply numerators and denominators: (36x^2y) / (6xy) = 6x.",
+    distractors: ["2x", "6xy", "6x^2"],
+    explanation: "The product is 36x^2y/(6xy). Cancel xy to get 6x. Keep both restrictions.",
     objectiveTags: ["A-APR.7"],
   },
   {
     id: "m7-l1-q2",
     lessonId: "lesson-7-1",
     lessonTitle: "Multiplying and Dividing Rational Expressions",
-    prompt: "Divide: [(x + 2) / (x - 3)] ÷ [(x + 2) / (x + 1)]",
+    prompt: "For x ≠ 3, x ≠ −1 and x ≠ −2, divide [(x + 2)/(x - 3)] by [(x + 2)/(x + 1)].",
     correctAnswer: "(x + 1) / (x - 3)",
-    distractors: ["(x - 3) / (x + 1)", "1", "(x + 2)^2 / (x - 3)(x + 1)"],
+    distractors: ["(x - 3) / (x + 1)", "1", "(x + 2)^2 / [(x - 3)(x + 1)]"],
     explanation:
-      "Invert and multiply: [(x + 2) / (x - 3)] * [(x + 1) / (x + 2)] = (x + 1) / (x - 3).",
+      "The denominators exclude 3 and −1. The divisor equals zero at −2. Multiply by (x + 1)/(x + 2) and cancel x + 2 to get (x + 1)/(x - 3).",
     objectiveTags: ["A-APR.7"],
   },
   {
     id: "m7-l1-q3",
     lessonId: "lesson-7-1",
     lessonTitle: "Multiplying and Dividing Rational Expressions",
-    prompt: "Simplify: (x^2 - 9) / (x + 2) * (x + 2) / (2x - 6)",
+    prompt: "For x ≠ −2 and x ≠ 3, simplify [(x^2 - 9)/(x + 2)] · [(x + 2)/(2x - 6)].",
     correctAnswer: "(x + 3) / 2",
-    distractors: ["(x - 3) / 2", "x + 3", "(x^2 - 9) / (2x - 6)"],
-    explanation: "Factor: (x - 3)(x + 3)/(x + 2) * (x + 2)/[2(x - 3)] = (x + 3)/2.",
+    distractors: ["(x - 3) / 2", "x + 3", "(x + 3) / 6"],
+    explanation:
+      "Factor x^2 - 9 as (x - 3)(x + 3) and 2x - 6 as 2(x - 3). Cancel x + 2 and x - 3 to get (x + 3)/2. Keep both restrictions.",
     objectiveTags: ["A-APR.7", "A-SSE.2"],
   },
   {
     id: "m7-l1-q4",
     lessonId: "lesson-7-1",
     lessonTitle: "Multiplying and Dividing Rational Expressions",
-    prompt: "What is the first step when dividing two rational expressions?",
+    prompt: "Which rule changes division by a nonzero rational expression into multiplication?",
     correctAnswer: "Multiply by the reciprocal of the divisor",
     distractors: ["Factor all denominators", "Find a common denominator", "Cross-multiply"],
     explanation:
-      "Division of rational expressions is performed by multiplying by the reciprocal of the divisor.",
+      "Keep the first expression. Multiply it by the reciprocal of the divisor. Exclude undefined inputs and any values that make the divisor zero.",
     objectiveTags: ["A-APR.7"],
   },
 
@@ -79,10 +80,11 @@ const MODULE_7_QUESTIONS: PracticeTestQuestion[] = [
     id: "m7-l2-q3",
     lessonId: "lesson-7-2",
     lessonTitle: "Adding and Subtracting Rational Expressions",
-    prompt: "Subtract: (3x)/(x - 4) - 12/(x - 4)",
+    prompt: "For x ≠ 4, subtract (3x)/(x - 4) - 12/(x - 4).",
     correctAnswer: "3",
     distractors: ["(3x - 12)/(x - 4)^2", "3x - 12", "(3x - 12)/(2x - 8)"],
-    explanation: "Combine numerators: (3x - 12)/(x - 4) = 3(x - 4)/(x - 4) = 3.",
+    explanation:
+      "The numerator is 3x - 12 = 3(x - 4). Cancel x - 4 to get 3. The restriction x ≠ 4 still applies.",
     objectiveTags: ["A-APR.7", "A-SSE.2"],
   },
   {
@@ -134,7 +136,8 @@ const MODULE_7_QUESTIONS: PracticeTestQuestion[] = [
     prompt: "The graph of y = 1/x is symmetric about which lines?",
     correctAnswer: "y = x and y = -x",
     distractors: ["x-axis and y-axis", "y = x only", "x = 1 and y = 1"],
-    explanation: "The reciprocal function has symmetry with respect to the lines y = x and y = -x.",
+    explanation:
+      "Write y = 1/x as xy = 1. Swapping x and y preserves the product. Swapping them and changing both signs also preserves it. These are reflections across y = x and y = −x.",
     objectiveTags: ["F-IF.7", "F-BF.3"],
   },
 
@@ -146,7 +149,8 @@ const MODULE_7_QUESTIONS: PracticeTestQuestion[] = [
     prompt: "What is the vertical asymptote of f(x) = (x + 2)/(x - 5)?",
     correctAnswer: "x = 5",
     distractors: ["x = -2", "y = 1", "x = 0"],
-    explanation: "Set the denominator equal to zero: x - 5 = 0, so x = 5.",
+    explanation:
+      "At x = 5 the denominator is zero and the numerator is 5 + 2 = 7. No factor cancels, so x = 5 is a vertical asymptote.",
     objectiveTags: ["F-IF.7"],
   },
   {
@@ -167,22 +171,24 @@ const MODULE_7_QUESTIONS: PracticeTestQuestion[] = [
     prompt: "Find the x-intercept of y = (x - 4)/(x + 1).",
     correctAnswer: "(4, 0)",
     distractors: ["(-1, 0)", "(0, -4)", "(1, 0)"],
-    explanation: "Set the numerator equal to zero: x - 4 = 0, so x = 4. The x-intercept is (4, 0).",
+    explanation:
+      "At x = 4 the numerator is zero and the denominator is 4 + 1 = 5. The function is defined there. Its x-intercept is (4, 0).",
     objectiveTags: ["F-IF.7"],
   },
   {
     id: "m7-l4-q4",
     lessonId: "lesson-7-4",
     lessonTitle: "Graphing Rational Functions",
-    prompt: "A rational function has a hole in its graph when...",
-    correctAnswer: "A factor cancels in the numerator and denominator",
+    prompt:
+      "A rational function is undefined at x = a because its denominator equals zero there. Which condition guarantees a hole at x = a?",
+    correctAnswer: "After cancellation, the reduced denominator is nonzero at a",
     distractors: [
-      "The denominator equals zero",
-      "The degree of the numerator is greater",
-      "The function is undefined",
+      "The original numerator is zero at a",
+      "The original denominator has a repeated factor",
+      "A factor cancels but the reduced denominator is zero at a",
     ],
     explanation:
-      "A hole occurs when the same factor appears in both numerator and denominator and cancels out.",
+      "A hole occurs if cancellation gives a finite value at the excluded input. For example, (x - 2)/(x - 2) has a hole at 2. The rule (x - 2)/(x - 2)^2 still has a vertical asymptote at 2.",
     objectiveTags: ["F-IF.7", "A-APR.7"],
   },
 
@@ -259,7 +265,7 @@ const MODULE_7_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "No solution",
     distractors: ["x = 0", "x = -1", "x = 1"],
     explanation:
-      "Subtract 1/x from both sides: 0 = 1/(x + 1). This has no solution since 1/(x+1) is never zero.",
+      "The original denominators require x ≠ 0 and x ≠ −1. Subtract 1/x from both sides. The result 0 = 1/(x + 1) is impossible because the numerator is 1.",
     objectiveTags: ["A-REI.2"],
   },
   {

@@ -68,10 +68,11 @@ const MODULE_1_QUESTIONS: PracticeTestQuestion[] = [
     id: "m1-l2-q2",
     lessonId: "lesson-1-2",
     lessonTitle: "Solving Quadratic Equations by Graphing",
-    prompt: "Using the graph of y = x^2 - 4x + 3, what is the solution to x^2 - 4x + 3 = 0?",
+    prompt: "Where does the graph of y = x^2 - 4x + 3 meet the x-axis? Give both x-values.",
     correctAnswer: "x = 1 and x = 3",
     distractors: ["x = 1 only", "x = -1 and x = -3", "x = 4"],
-    explanation: "The x-intercepts of the graph give the solutions to the equation when y = 0.",
+    explanation:
+      "At the x-axis, y = 0. Factor to get (x - 1)(x - 3) = 0. The graph crosses at x = 1 and x = 3.",
     objectiveTags: ["A-REI.4"],
   },
   {
@@ -136,7 +137,7 @@ const MODULE_1_QUESTIONS: PracticeTestQuestion[] = [
     lessonTitle: "Complex Numbers",
     prompt: "Solve: x^2 + 9 = 0. What are the solutions?",
     correctAnswer: "3i and -3i",
-    distractors: ["3 and -3", "9 and -9", "±√9"],
+    distractors: ["3 and -3", "9 and -9", "9i and -9i"],
     explanation: "x^2 = -9, so x = ±√(-9) = ±3i.",
     objectiveTags: ["N-CN.7"],
   },
@@ -168,19 +169,19 @@ const MODULE_1_QUESTIONS: PracticeTestQuestion[] = [
     lessonTitle: "Solve Quadratic Equations by Factoring",
     prompt: "Factor: 2x^2 + 7x + 3",
     correctAnswer: "(2x + 1)(x + 3)",
-    distractors: ["(2x + 3)(x + 1)", "(2x - 1)(x - 3)", "(x + 1)(2x + 3)"],
-    explanation: "Find factors of 2·3=6 that sum to 7: 6 and 1. Rewrite and factor by grouping.",
+    distractors: ["(2x + 3)(x + 1)", "(2x - 1)(x - 3)", "(2x + 1)(x - 3)"],
+    explanation:
+      "Split 7x into 6x + x. Group the terms to get 2x(x + 3) + (x + 3) = (2x + 1)(x + 3).",
     objectiveTags: ["A-SSE.2"],
   },
   {
     id: "m1-l4-q4",
     lessonId: "lesson-1-4",
     lessonTitle: "Solve Quadratic Equations by Factoring",
-    prompt: "What method would you use to solve x^2 = 16?",
+    prompt: "Which property lets you go directly from x^2 = 16 to x = ±4?",
     correctAnswer: "Square root property",
     distractors: ["Factoring", "Quadratic formula", "Completing the square"],
-    explanation:
-      "This equation is already in the form where taking square roots is efficient: x = ±4.",
+    explanation: "The square root property gives x = ±√16 = ±4. Both 4 and −4 have square 16.",
     objectiveTags: ["A-REI.4"],
   },
 
@@ -189,11 +190,11 @@ const MODULE_1_QUESTIONS: PracticeTestQuestion[] = [
     id: "m1-l5-q1",
     lessonId: "lesson-1-5",
     lessonTitle: "Solving Quadratic Equations by Completing the Square",
-    prompt: "Complete the square for x^2 + 6x. What is the resulting expression?",
+    prompt: "Which expression equals x^2 + 6x after you complete the square?",
     correctAnswer: "(x + 3)^2 - 9",
     distractors: ["(x + 6)^2 - 36", "(x + 3)^2 + 9", "(x + 6)^2"],
     explanation:
-      "Take half of 6 (which is 3) and square it: 3^2 = 9. Then x^2 + 6x + 9 = (x + 3)^2.",
+      "Half of 6 is 3. Add and subtract 9 to keep the same value. Then x^2 + 6x + 9 - 9 = (x + 3)^2 - 9.",
     objectiveTags: ["A-REI.4", "A-SSE.3"],
   },
   {
@@ -220,15 +221,11 @@ const MODULE_1_QUESTIONS: PracticeTestQuestion[] = [
     id: "m1-l5-q4",
     lessonId: "lesson-1-5",
     lessonTitle: "Solving Quadratic Equations by Completing the Square",
-    prompt: "When completing the square on 2x^2 + 8x + 5 = 0, what is the first step?",
-    correctAnswer: "Divide by 2 to make the coefficient of x^2 equal to 1",
-    distractors: [
-      "Add 5 to both sides",
-      "Factor out 2 from all terms",
-      "Take the square root of both sides",
-    ],
-    explanation:
-      "The leading coefficient must be 1 before completing the square, so divide everything by 2.",
+    prompt:
+      "To start completing the square for 2x^2 + 8x + 5 = 0, which operation divides both sides so the leading coefficient becomes 1?",
+    correctAnswer: "Divide by 2",
+    distractors: ["Divide by 5", "Divide by 8", "Divide by 1/2"],
+    explanation: "Divide both sides by the leading coefficient 2. This gives x^2 + 4x + 5/2 = 0.",
     objectiveTags: ["A-REI.4"],
   },
 
@@ -249,7 +246,11 @@ const MODULE_1_QUESTIONS: PracticeTestQuestion[] = [
     lessonTitle: "Using the Quadratic Formula and the Discriminant",
     prompt: "What does the discriminant tell you about x^2 - 4x + 4 = 0?",
     correctAnswer: "One repeated real solution",
-    distractors: ["Two distinct real solutions", "No real solutions", "Two complex solutions"],
+    distractors: [
+      "Two distinct real solutions",
+      "Two distinct nonreal solutions",
+      "One simple real solution",
+    ],
     explanation:
       "Discriminant: b^2 - 4ac = 16 - 16 = 0. Zero discriminant means one repeated root.",
     objectiveTags: ["A-REI.4", "N-CN.7"],
@@ -288,7 +289,7 @@ const MODULE_1_QUESTIONS: PracticeTestQuestion[] = [
     lessonTitle: "Quadratic Inequalities",
     prompt: "Solve: x^2 - 4x - 5 > 0",
     correctAnswer: "x < -1 or x > 5",
-    distractors: ["-1 < x < 5", "x < -5 or x > 1", "x > -1 and x < 5"],
+    distractors: ["-1 < x < 5", "x < -5 or x > 1", "x ≤ -1 or x ≥ 5"],
     explanation:
       "Factor: (x + 1)(x - 5) > 0. The solution is where the product is positive: x < -1 or x > 5.",
     objectiveTags: ["A-REI.4", "A-CED.1"],
@@ -325,8 +326,7 @@ const MODULE_1_QUESTIONS: PracticeTestQuestion[] = [
     prompt: "Find the solution to x^2 < 16.",
     correctAnswer: "-4 < x < 4",
     distractors: ["x < -4 or x > 4", "x < 4", "x > -4"],
-    explanation:
-      "Take square roots: -4 < x < 4. Remember to keep the inequality direction the same.",
+    explanation: "Taking square roots gives |x| < 4. Both endpoints are excluded, so -4 < x < 4.",
     objectiveTags: ["A-REI.4"],
   },
 

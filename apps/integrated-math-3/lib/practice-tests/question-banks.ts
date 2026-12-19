@@ -131,6 +131,8 @@ export function gradePracticeTest(
     if (!question || seen.has(question.id)) throw new Error("Invalid practice question");
     seen.add(question.id);
     const correct = answer.answer === question.correctAnswer;
+    if (!correct && !question.distractors.includes(answer.answer))
+      throw new Error("Invalid practice answer");
     if (correct) score++;
     const lesson = breakdown.get(question.lessonId) ?? {
       lessonId: question.lessonId,

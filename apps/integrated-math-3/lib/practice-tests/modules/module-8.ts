@@ -2,7 +2,7 @@
  * Module 8: Inferential Statistics
  *
  * Question bank for Module 8 practice tests.
- * 4 questions per lesson covering random sampling, experiments, and statistical inference.
+ * 4 questions per lesson covering sampling, probability, simulation and population statistics.
  */
 
 import type { PracticeTestModuleConfig, PracticeTestQuestion } from "../types";
@@ -15,11 +15,11 @@ const MODULE_8_QUESTIONS: PracticeTestQuestion[] = [
     lessonId: "lesson-8-1",
     lessonTitle: "Random Sampling",
     prompt:
-      "A principal assigns every student a number and uses a random number generator to select 100 students for a survey. What type of sampling is this?",
+      "A school numbers its students. A computer selects 100 distinct numbers at random. Each group of 100 has the same chance. What type of sampling is this?",
     correctAnswer: "Simple random sampling",
     distractors: ["Convenience sampling", "Stratified sampling", "Cluster sampling"],
     explanation:
-      "Simple random sampling gives every individual an equal chance of being selected using random selection.",
+      "In a simple random sample, every group of 100 students has the same chance of selection.",
     objectiveTags: ["S-IC.1"],
   },
   {
@@ -27,11 +27,11 @@ const MODULE_8_QUESTIONS: PracticeTestQuestion[] = [
     lessonId: "lesson-8-1",
     lessonTitle: "Random Sampling",
     prompt:
-      "A researcher surveys every 20th name on an alphabetical list of employees. What type of sampling is this?",
+      "A researcher starts at a random name among the first 20 on a list. The researcher surveys that person and every 20th person after that. What type of sampling is this?",
     correctAnswer: "Systematic sampling",
     distractors: ["Simple random sampling", "Voluntary response sampling", "Quota sampling"],
     explanation:
-      "Systematic sampling selects members from a larger population according to a random starting point and a fixed periodic interval.",
+      "A systematic sample uses a fixed interval after a random start. Here the interval is 20 names.",
     objectiveTags: ["S-IC.1"],
   },
   {
@@ -62,106 +62,104 @@ const MODULE_8_QUESTIONS: PracticeTestQuestion[] = [
     objectiveTags: ["S-IC.1", "S-IC.3"],
   },
 
-  // Lesson 8-2: Using Statistical Experiments
+  // Lesson 8-2: Using Statistical Experiments — Probability and Simulation
   {
-    id: "m8-l2-q1",
+    id: "m8-l2-q1-v2",
     lessonId: "lesson-8-2",
-    lessonTitle: "Using Statistical Experiments",
+    lessonTitle: "Using Statistical Experiments — Probability and Simulation",
     prompt:
-      "In an experiment testing a new drug, one group receives the drug and another group receives a placebo. What is the group receiving the placebo called?",
-    correctAnswer: "Control group",
-    distractors: ["Treatment group", "Random sample", "Experimental group"],
+      "On a fair spinner, 3 of 10 equal sectors are red. Red occurs 32 times in 80 spins. How does the experimental probability compare with the theoretical probability?",
+    correctAnswer: "0.10 higher",
+    distractors: ["0.10 lower", "0.20 higher", "0.20 lower"],
     explanation:
-      "The control group does not receive the treatment and serves as a baseline for comparison.",
-    objectiveTags: ["S-IC.3"],
+      "The fair spinner gives 3/10 = 0.30. The experiment gives 32/80 = 0.40. The experimental probability is higher by 0.40 − 0.30 = 0.10.",
+    objectiveTags: ["7.SP.6"],
   },
   {
-    id: "m8-l2-q2",
+    id: "m8-l2-q2-v2",
     lessonId: "lesson-8-2",
-    lessonTitle: "Using Statistical Experiments",
+    lessonTitle: "Using Statistical Experiments — Probability and Simulation",
     prompt:
-      "A researcher randomly assigns participants to either sleep 8 hours or 4 hours before taking a memory test. What type of study is this?",
-    correctAnswer: "Randomized experiment",
-    distractors: ["Observational study", "Survey", "Case study"],
-    explanation:
-      "Randomized experiments involve random assignment to treatment groups to establish cause-and-effect relationships.",
-    objectiveTags: ["S-IC.3", "S-IC.5"],
+      "The probability that a bus is late is 15%. A simulation uses equally likely integers from 1 through 100. Which range, including both ends, can represent a late bus?",
+    correctAnswer: "1 through 15",
+    distractors: ["1 through 14", "15 through 30", "15 through 100"],
+    explanation: "Use 15 of the 100 outcomes. The integers 1 through 15 give 15/100 = 0.15.",
+    objectiveTags: ["7.SP.7"],
   },
   {
-    id: "m8-l2-q3",
+    id: "m8-l2-q3-v2",
     lessonId: "lesson-8-2",
-    lessonTitle: "Using Statistical Experiments",
-    prompt: "What is a confounding variable?",
-    correctAnswer: "A variable that influences the outcome but is not the treatment being studied",
-    distractors: [
-      "A variable that is intentionally manipulated by the researcher",
-      "A variable with no effect on the outcome",
-      "A variable measured only after the experiment ends",
-    ],
+    lessonTitle: "Using Statistical Experiments — Probability and Simulation",
+    prompt:
+      "A simulation models a 40% chance of rain. A random integer from 1 through 10 represents each day. Values 1 through 4 mean rain. The results are 4, 8, 6, 1, 5, 2, 7, 9, 4, 3. What fraction of days had rain in this simulation?",
+    correctAnswer: "0.50",
+    distractors: ["0.30", "0.40", "0.60"],
     explanation:
-      "Confounding variables can distort the apparent relationship between the treatment and the outcome.",
-    objectiveTags: ["S-IC.3"],
+      "Count 4, 1, 2, 4 and 3. The simulated fraction is 5/10 = 0.50. One run can differ from the model probability of 0.40.",
+    objectiveTags: ["7.SP.6"],
   },
   {
-    id: "m8-l2-q4",
+    id: "m8-l2-q4-v2",
     lessonId: "lesson-8-2",
-    lessonTitle: "Using Statistical Experiments",
-    prompt: "What is the primary purpose of random assignment in a statistical experiment?",
-    correctAnswer: "To create groups that are similar except for the treatment",
-    distractors: [
-      "To ensure every person in the population is tested",
-      "To increase the sample size",
-      "To eliminate the need for a control group",
-    ],
+    lessonTitle: "Using Statistical Experiments — Probability and Simulation",
+    prompt:
+      "A game model gives a 25% chance of a win on each play. In 95% of simulated sets of 40 plays, there were 4 to 16 wins, inclusive. Which win count in 40 plays falls outside this range and suggests checking the model?",
+    correctAnswer: "20",
+    distractors: ["4", "9", "16"],
     explanation:
-      "Random assignment helps distribute confounding variables evenly so differences in outcomes can be attributed to the treatment.",
-    objectiveTags: ["S-IC.5"],
+      "The range includes 4 and 16. A count of 20 is above 16. An unusual result suggests checking the model. One result alone cannot disprove it.",
+    objectiveTags: ["S-IC.2"],
   },
 
-  // Lesson 8-3: Analyzing Population Data
+  // Lesson 8-3: Analyzing Population Data — Mean and Standard Deviation
   {
-    id: "m8-l3-q1",
+    id: "m8-l3-q1-v2",
     lessonId: "lesson-8-3",
-    lessonTitle: "Analyzing Population Data",
-    prompt: "A number that describes a characteristic of an entire population is called a:",
-    correctAnswer: "Parameter",
-    distractors: ["Statistic", "Variable", "Sample"],
-    explanation: "A parameter describes a population, while a statistic describes a sample.",
-    objectiveTags: ["S-IC.1"],
-  },
-  {
-    id: "m8-l3-q2",
-    lessonId: "lesson-8-3",
-    lessonTitle: "Analyzing Population Data",
+    lessonTitle: "Analyzing Population Data — Mean and Standard Deviation",
     prompt:
-      "The mean height of a random sample of 60 students is 66 inches. What is 66 inches in this context?",
-    correctAnswer: "A statistic",
-    distractors: ["A parameter", "A population", "A variable"],
-    explanation: "A statistic is a numerical measure that describes a characteristic of a sample.",
-    objectiveTags: ["S-IC.1"],
+      "Population A contains 2, 4, 6, 8. Population B contains 4, 7, 10. What are their means?",
+    correctAnswer: "A = 5 and B = 7",
+    distractors: ["A = 7 and B = 5", "A = 20 and B = 21", "A = 5 and B = 5"],
+    explanation: "Divide each total by its own population size. For A, 20/4 = 5. For B, 21/3 = 7.",
+    objectiveTags: ["S-ID.2"],
   },
   {
-    id: "m8-l3-q3",
+    id: "m8-l3-q2-v2",
     lessonId: "lesson-8-3",
-    lessonTitle: "Analyzing Population Data",
-    prompt: "As the sample size increases, the sampling distribution of the sample mean becomes:",
-    correctAnswer: "More normal and less spread out",
-    distractors: ["Less normal and more spread out", "More skewed", "Unchanged in shape"],
+    lessonTitle: "Analyzing Population Data — Mean and Standard Deviation",
+    prompt: "The whole population is 3, 5, 7, 9. What is the population variance?",
+    correctAnswer: "5",
+    distractors: ["20", "20/3", "√5"],
     explanation:
-      "Larger sample sizes produce sampling distributions that are more normal and have smaller standard errors.",
-    objectiveTags: ["S-IC.2"],
+      "The mean is 6. The squared deviations are 9, 1, 1 and 9. Divide their sum by the population size to get 20/4 = 5.",
+    objectiveTags: ["S-ID.2"],
   },
   {
-    id: "m8-l3-q4",
+    id: "m8-l3-q3-v2",
     lessonId: "lesson-8-3",
-    lessonTitle: "Analyzing Population Data",
+    lessonTitle: "Analyzing Population Data — Mean and Standard Deviation",
+    prompt: "The whole population is 3, 3, 9, 9. What is the population standard deviation?",
+    correctAnswer: "3",
+    distractors: ["6", "9", "√12"],
+    explanation:
+      "The mean is 6. Each squared deviation is 9. The population variance is 36/4 = 9. The standard deviation is √9 = 3.",
+    objectiveTags: ["S-ID.2"],
+  },
+  {
+    id: "m8-l3-q4-v2",
+    lessonId: "lesson-8-3",
+    lessonTitle: "Analyzing Population Data — Mean and Standard Deviation",
     prompt:
-      "Which theorem states that the sampling distribution of the sample mean approaches a normal distribution as sample size increases?",
-    correctAnswer: "Central Limit Theorem",
-    distractors: ["Fundamental Theorem of Algebra", "Law of Large Numbers", "Pythagorean Theorem"],
+      "Population A contains 4, 4, 8, 8. Population B contains 2, 2, 10, 10. Compare the means and population standard deviations.",
+    correctAnswer: "Same mean. B has twice the standard deviation of A.",
+    distractors: [
+      "Same mean. A has twice the standard deviation of B.",
+      "Same mean. Both have the same standard deviation.",
+      "B has a larger mean. Both have the same standard deviation.",
+    ],
     explanation:
-      "The Central Limit Theorem explains why sample means tend to follow a normal distribution for large sample sizes.",
-    objectiveTags: ["S-IC.2"],
+      "Both means are 6. Each value in A is 2 from the mean. Each value in B is 4 from the mean. The standard deviations are √4 = 2 for A and √16 = 4 for B.",
+    objectiveTags: ["S-ID.2"],
   },
 
   // Lesson 8-4: Normal Distributions
@@ -193,11 +191,11 @@ const MODULE_8_QUESTIONS: PracticeTestQuestion[] = [
     lessonId: "lesson-8-4",
     lessonTitle: "Normal Distributions",
     prompt:
-      "Approximately what percentage of data in a normal distribution falls more than 2 standard deviations above the mean?",
+      "Use the Empirical Rule. About what percentage of normally distributed values are more than 2 standard deviations above the mean?",
     correctAnswer: "About 2.5%",
     distractors: ["About 5%", "About 16%", "About 0.3%"],
     explanation:
-      "By the empirical rule, 95% of data is within 2 standard deviations, leaving 2.5% in each tail.",
+      "About 95% of the values lie within 2 standard deviations of the mean. Split the remaining 5% equally between the two tails to get about 2.5% in the upper tail.",
     objectiveTags: ["S-ID.4"],
   },
   {
@@ -219,10 +217,11 @@ const MODULE_8_QUESTIONS: PracticeTestQuestion[] = [
     lessonId: "lesson-8-5",
     lessonTitle: "Estimating Population Parameters",
     prompt:
-      "A poll reports that 52% of voters support a candidate with a margin of error of ±3%. What is the confidence interval?",
+      "A poll estimates voter support at 52% with a margin of error of 3 percentage points. What is the confidence interval?",
     correctAnswer: "49% to 55%",
     distractors: ["51% to 53%", "49% to 52%", "50% to 55%"],
-    explanation: "The confidence interval is 52% - 3% = 49% to 52% + 3% = 55%.",
+    explanation:
+      "Subtract and add 3 percentage points to 52%. The lower bound is 49%. The upper bound is 55%.",
     objectiveTags: ["S-IC.4"],
   },
   {
@@ -244,11 +243,12 @@ const MODULE_8_QUESTIONS: PracticeTestQuestion[] = [
     id: "m8-l5-q3",
     lessonId: "lesson-8-5",
     lessonTitle: "Estimating Population Parameters",
-    prompt: "As the sample size increases, what happens to the margin of error?",
+    prompt:
+      "Two independent random surveys have the same confidence level and the same estimated proportion of 40%. What happens to the margin of error as the sample size increases?",
     correctAnswer: "It decreases",
     distractors: ["It increases", "It stays the same", "It becomes zero"],
     explanation:
-      "Larger sample sizes provide more information about the population, reducing the margin of error.",
+      "With a fixed estimate and confidence level, the margin of error is proportional to 1/√n. It decreases as the sample size n increases.",
     objectiveTags: ["S-IC.4"],
   },
   {
@@ -256,7 +256,7 @@ const MODULE_8_QUESTIONS: PracticeTestQuestion[] = [
     lessonId: "lesson-8-5",
     lessonTitle: "Estimating Population Parameters",
     prompt:
-      "A survey of 100 people shows 60% approval with a margin of error of ±10%. If the sample size is increased to 400, approximately what happens to the margin of error?",
+      "A random survey of 100 people gives 60% approval with a margin of error of 10 percentage points. A second random survey of 400 gives 60% approval at the same confidence level. How does the margin of error change?",
     correctAnswer: "It is approximately halved",
     distractors: [
       "It stays the same",
@@ -264,7 +264,7 @@ const MODULE_8_QUESTIONS: PracticeTestQuestion[] = [
       "It is reduced to one-fourth",
     ],
     explanation:
-      "Margin of error is inversely proportional to the square root of sample size. Quadrupling the sample size halves the margin of error.",
+      "The estimated proportion and confidence level stay fixed. Multiply the margin by √(100/400) = 1/2. It falls to about 5 percentage points.",
     objectiveTags: ["S-IC.4"],
   },
 ];
@@ -273,11 +273,19 @@ const MODULE_8_CONFIG: PracticeTestModuleConfig = {
   moduleNumber: 8,
   title: "Inferential Statistics",
   description:
-    "Explore methods of random sampling, statistical experiments, and inference. Learn to analyze population data using normal distributions and estimate parameters with confidence.",
+    "Compare samples and probability models. Use simulation results. Find population means and standard deviations. Interpret normal distributions and confidence intervals.",
   lessons: [
     { lessonId: "lesson-8-1", lessonNumber: 1, title: "Random Sampling" },
-    { lessonId: "lesson-8-2", lessonNumber: 2, title: "Using Statistical Experiments" },
-    { lessonId: "lesson-8-3", lessonNumber: 3, title: "Analyzing Population Data" },
+    {
+      lessonId: "lesson-8-2",
+      lessonNumber: 2,
+      title: "Using Statistical Experiments — Probability and Simulation",
+    },
+    {
+      lessonId: "lesson-8-3",
+      lessonNumber: 3,
+      title: "Analyzing Population Data — Mean and Standard Deviation",
+    },
     { lessonId: "lesson-8-4", lessonNumber: 4, title: "Normal Distributions" },
     { lessonId: "lesson-8-5", lessonNumber: 5, title: "Estimating Population Parameters" },
   ],

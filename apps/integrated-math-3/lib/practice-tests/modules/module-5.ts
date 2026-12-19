@@ -91,14 +91,16 @@ const MODULE_5_QUESTIONS: PracticeTestQuestion[] = [
     id: "m5-l2-q4",
     lessonId: "lesson-5-2",
     lessonTitle: "Solving Exponential Equations and Inequalities",
-    prompt: "What is the first step to solve 5^(x+1) = 25?",
+    prompt:
+      "Keep the left side unchanged. Which step rewrites 5^(x+1) = 25 so that both sides have the same base?",
     correctAnswer: "Write 25 as a power of 5",
     distractors: [
       "Take the log of both sides",
       "Divide both sides by 5",
       "Subtract 1 from both sides",
     ],
-    explanation: "25 = 5^2, so rewrite the equation as 5^(x+1) = 5^2 and equate exponents.",
+    explanation:
+      "Write 25 as 5^2. The equation 5^(x+1) = 5^2 then has the same base on both sides. Equate exponents to get x + 1 = 2.",
     objectiveTags: ["A-REI.4"],
   },
 
@@ -125,18 +127,15 @@ const MODULE_5_QUESTIONS: PracticeTestQuestion[] = [
     objectiveTags: ["F-BF.4", "F-LE.4"],
   },
   {
-    id: "m5-l3-q3",
+    id: "m5-l3-q3-v2",
     lessonId: "lesson-5-3",
     lessonTitle: "Special Exponential Functions",
-    prompt: "What is the derivative (rate of change) property of f(x) = e^x?",
-    correctAnswer: "Its rate of change equals itself",
-    distractors: [
-      "Its rate of change is zero",
-      "Its rate of change is x",
-      "Its rate of change is ln(x)",
-    ],
-    explanation: "A special property of e^x is that its derivative equals itself.",
-    objectiveTags: ["F-LE.4"],
+    prompt: "How does the graph of y = e^x + 4 compare with y = e^x?",
+    correctAnswer: "It shifts up 4 units",
+    distractors: ["It shifts down 4 units", "It shifts left 4 units", "It shifts right 4 units"],
+    explanation:
+      "Add 4 to each output. The point (0, 1) moves to (0, 5). The horizontal asymptote moves from y = 0 to y = 4.",
+    objectiveTags: ["F-BF.3"],
   },
   {
     id: "m5-l3-q4",
@@ -181,14 +180,15 @@ const MODULE_5_QUESTIONS: PracticeTestQuestion[] = [
     objectiveTags: ["A-SSE.4"],
   },
   {
-    id: "m5-l4-q4",
+    id: "m5-l4-q4-v2",
     lessonId: "lesson-5-4",
     lessonTitle: "Geometric Sequences and Series",
     prompt:
-      "A geometric series has first term 5 and common ratio 1/2. What happens to the sum as the number of terms approaches infinity?",
-    correctAnswer: "It approaches 10",
-    distractors: ["It approaches 5", "It approaches infinity", "It approaches 0"],
-    explanation: "For |r| < 1, the infinite sum is a/(1-r) = 5/(1-1/2) = 5/(1/2) = 10.",
+      "A geometric series starts with 48 and has common ratio 1/2. Find the sum of the first five terms.",
+    correctAnswer: "93",
+    distractors: ["3", "90", "96"],
+    explanation:
+      "Multiply each term by 1/2 to get the next term. Add exactly five terms to get 48 + 24 + 12 + 6 + 3 = 93.",
     objectiveTags: ["A-SSE.4"],
   },
 
@@ -197,10 +197,12 @@ const MODULE_5_QUESTIONS: PracticeTestQuestion[] = [
     id: "m5-l5-q1",
     lessonId: "lesson-5-5",
     lessonTitle: "Modeling Data",
-    prompt: "Which type of model is best for data that grows by a constant percent rate?",
+    prompt:
+      "At four equal time intervals, a sensor records 20, 30, 45 and 67.5 units. Which type of model fits all four values exactly?",
     correctAnswer: "Exponential model",
     distractors: ["Linear model", "Quadratic model", "Constant model"],
-    explanation: "Data with constant percent growth is best modeled by an exponential function.",
+    explanation:
+      "Each value is 1.5 times the preceding value. An exponential model gives this constant ratio. The first and second differences both change.",
     objectiveTags: ["S-ID.6", "F-LE.1"],
   },
   {

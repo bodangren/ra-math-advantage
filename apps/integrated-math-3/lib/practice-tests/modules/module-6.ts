@@ -58,11 +58,11 @@ const MODULE_6_QUESTIONS: PracticeTestQuestion[] = [
     id: "m6-l2-q1",
     lessonId: "lesson-6-2",
     lessonTitle: "Properties of Logarithms",
-    prompt: "Expand log_b(xy).",
+    prompt: "For x > 0, y > 0, b > 0 and b ≠ 1, expand log_b(xy).",
     correctAnswer: "log_b(x) + log_b(y)",
     distractors: ["log_b(x) · log_b(y)", "log_b(x) - log_b(y)", "log_b(x + y)"],
     explanation:
-      "The product rule states that the log of a product equals the sum of the logs: log_b(xy) = log_b(x) + log_b(y).",
+      "Both factors are positive. The product rule gives log_b(xy) = log_b(x) + log_b(y).",
     objectiveTags: ["F-LE.4"],
   },
   {
@@ -80,11 +80,11 @@ const MODULE_6_QUESTIONS: PracticeTestQuestion[] = [
     id: "m6-l2-q3",
     lessonId: "lesson-6-2",
     lessonTitle: "Properties of Logarithms",
-    prompt: "Condense: 2 log x + log y",
+    prompt: "For x > 0 and y > 0, condense 2 log x + log y.",
     correctAnswer: "log(x^2 y)",
     distractors: ["log(2x + y)", "log(x^2 + y)", "log(2xy)"],
     explanation:
-      "Use the power rule: 2 log x = log(x^2). Then use the product rule: log(x^2) + log(y) = log(x^2 y).",
+      "The power rule gives 2 log x = log(x^2) for x > 0. Apply the product rule to get log(x^2 y). Keep both original restrictions.",
     objectiveTags: ["F-LE.4"],
   },
   {
@@ -130,13 +130,14 @@ const MODULE_6_QUESTIONS: PracticeTestQuestion[] = [
     objectiveTags: ["F-LE.4"],
   },
   {
-    id: "m6-l3-q4",
+    id: "m6-l3-q4-v2",
     lessonId: "lesson-6-3",
     lessonTitle: "Common Logarithms",
-    prompt: "Evaluate: log(1)",
-    correctAnswer: "0",
-    distractors: ["1", "10", "Undefined"],
-    explanation: "log(1) = log_10(1). Since 10^0 = 1, the answer is 0.",
+    prompt: "Use common logarithms. Which expression equals log_3(11)?",
+    correctAnswer: "log(11)/log(3)",
+    distractors: ["log(3)/log(11)", "log(11)/3", "log(11) − log(3)"],
+    explanation:
+      "Let 3^x = 11. Take common logarithms to get x log(3) = log(11). Divide by log(3) to find x = log(11)/log(3).",
     objectiveTags: ["F-LE.4"],
   },
 
@@ -155,10 +156,11 @@ const MODULE_6_QUESTIONS: PracticeTestQuestion[] = [
     id: "m6-l4-q2",
     lessonId: "lesson-6-4",
     lessonTitle: "Natural Logarithms",
-    prompt: "Simplify: ln(e^5)",
+    prompt: "Which value equals ln(e^2 · e^3)?",
     correctAnswer: "5",
-    distractors: ["e", "e^5", "1"],
-    explanation: "A logarithm and its base are inverse operations, so ln(e^5) = 5.",
+    distractors: ["6", "e^5", "1"],
+    explanation:
+      "The product is e^(2 + 3) = e^5. The natural exponential function and the natural logarithm are inverses. The logarithm returns the exponent 5.",
     objectiveTags: ["F-LE.4"],
   },
   {
@@ -195,14 +197,16 @@ const MODULE_6_QUESTIONS: PracticeTestQuestion[] = [
     objectiveTags: ["F-LE.4"],
   },
   {
-    id: "m6-l5-q2",
+    id: "m6-l5-q2-v2",
     lessonId: "lesson-6-5",
     lessonTitle: "Using Exponential and Logarithmic Functions",
-    prompt: "Solve: log_4(x) = 3",
-    correctAnswer: "x = 64",
-    distractors: ["x = 12", "x = 7", "x = 81"],
-    explanation: "Convert to exponential form: 4^3 = x, so x = 64.",
-    objectiveTags: ["F-LE.4"],
+    prompt:
+      "A sample decays exponentially from 320 grams with a half-life of 6 days. When will 40 grams remain?",
+    correctAnswer: "After 18 days",
+    distractors: ["After 8 days", "After 12 days", "After 24 days"],
+    explanation:
+      "The masses after successive half-lives are 160, 80 and 40 grams. Three half-lives take 3 × 6 = 18 days.",
+    objectiveTags: ["F-LE.1"],
   },
   {
     id: "m6-l5-q3",
@@ -218,11 +222,11 @@ const MODULE_6_QUESTIONS: PracticeTestQuestion[] = [
     id: "m6-l5-q4",
     lessonId: "lesson-6-5",
     lessonTitle: "Using Exponential and Logarithmic Functions",
-    prompt: "The formula A = Pe^(rt) describes which type of growth or decay?",
+    prompt: "For P > 0 and a nonzero constant rate r, which model describes A = Pe^(rt)?",
     correctAnswer: "Continuous exponential growth/decay",
-    distractors: ["Linear growth", "Compound interest", "Quadratic growth"],
+    distractors: ["Linear growth", "Quadratic growth", "Periodic change"],
     explanation:
-      "A = Pe^(rt) uses the natural base e and is the standard formula for continuous exponential growth or decay.",
+      "As t increases, the exponent rt changes continuously. A positive r gives exponential growth. A negative r gives exponential decay.",
     objectiveTags: ["F-LE.4", "A-SSE.3"],
   },
 ];

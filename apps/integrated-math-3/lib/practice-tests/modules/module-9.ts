@@ -177,8 +177,9 @@ const MODULE_9_QUESTIONS: PracticeTestQuestion[] = [
     lessonTitle: "Graphing Sine and Cosine Functions",
     prompt: "Which function has a range of [-4, 4]?",
     correctAnswer: "y = 4 sin(x)",
-    distractors: ["y = sin(4x)", "y = sin(x) + 4", "y = 4 + sin(x)"],
-    explanation: "Amplitude 4 means the sine wave oscillates between -4 and 4.",
+    distractors: ["y = sin(4x)", "y = sin(x) + 4", "y = 4 + 4sin(x)"],
+    explanation:
+      "The midline of y = 4 sin(x) is y = 0. The amplitude is 4, so the minimum is −4 and the maximum is 4.",
     objectiveTags: ["F-IF.7"],
   },
 
@@ -187,10 +188,11 @@ const MODULE_9_QUESTIONS: PracticeTestQuestion[] = [
     id: "m9-l5-q1",
     lessonId: "lesson-9-5",
     lessonTitle: "Graphing Other Trigonometric Functions",
-    prompt: "What is the period of y = tan(x)?",
+    prompt: "What is the least positive period of y = tan(x)?",
     correctAnswer: "π",
     distractors: ["2π", "π/2", "1"],
-    explanation: "The tangent function repeats every π radians.",
+    explanation:
+      "Sine and cosine both change sign when x increases by π. Their ratio repeats. Consecutive zeros of tangent are π apart, so no smaller positive period works.",
     objectiveTags: ["F-TF.5"],
   },
   {
@@ -211,7 +213,8 @@ const MODULE_9_QUESTIONS: PracticeTestQuestion[] = [
     prompt: "What is the range of y = csc(x)?",
     correctAnswer: "(-∞, -1] ∪ [1, ∞)",
     distractors: ["[-1, 1]", "(-∞, ∞)", "[1, ∞)"],
-    explanation: "csc(x) = 1/sin(x). Since sin(x) is between -1 and 1, csc(x) is ≤ -1 or ≥ 1.",
+    explanation:
+      "Cosecant is 1/sin(x) for nonzero values of sin(x). Since 0 < |sin(x)| ≤ 1, the reciprocal has absolute value at least 1.",
     objectiveTags: ["F-IF.7"],
   },
   {
@@ -220,8 +223,9 @@ const MODULE_9_QUESTIONS: PracticeTestQuestion[] = [
     lessonTitle: "Graphing Other Trigonometric Functions",
     prompt: "Which function has vertical asymptotes at x = nπ for all integers n?",
     correctAnswer: "y = csc(x)",
-    distractors: ["y = sec(x)", "y = tan(x)", "y = cot(x)"],
-    explanation: "csc(x) = 1/sin(x), so it has asymptotes where sin(x) = 0, which is x = nπ.",
+    distractors: ["y = sec(x)", "y = tan(x)", "y = sin(x)"],
+    explanation:
+      "Cosecant is 1/sin(x). Its numerator is 1 and its denominator is zero at every x = nπ. Each such line is a vertical asymptote.",
     objectiveTags: ["F-IF.7"],
   },
 
@@ -266,10 +270,11 @@ const MODULE_9_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "Reflect over the x-axis and shift up 1 unit",
     distractors: [
       "Reflect over the y-axis and shift up 1 unit",
-      "Shift down 1 unit and reflect over x-axis",
-      "Shift left 1 unit and reflect over y-axis",
+      "Shift up 1 unit and reflect over the x-axis",
+      "Shift left 1 unit and reflect over the y-axis",
     ],
-    explanation: "The negative reflects over the x-axis; the +1 shifts the graph up 1 unit.",
+    explanation:
+      "Reflect over the x-axis to get −cos(x). Then add 1. Reversing these steps gives −(cos(x) + 1) = −cos(x) − 1.",
     objectiveTags: ["F-BF.3"],
   },
 

@@ -88,7 +88,7 @@ const MODULE_3_QUESTIONS: PracticeTestQuestion[] = [
     id: "m3-l2-q3",
     lessonId: "lesson-3-2",
     lessonTitle: "Solving Polynomial Equations Algebraically",
-    prompt: "Solve: 2x^3 - 16 = 0",
+    prompt: "Find all real solutions of 2x^3 - 16 = 0.",
     correctAnswer: "x = 2",
     distractors: ["x = 4", "x = ±2", "x = 8"],
     explanation: "Add 16 and divide by 2: x^3 = 8. The only real solution is x = 2.",
@@ -212,16 +212,15 @@ const MODULE_3_QUESTIONS: PracticeTestQuestion[] = [
     id: "m3-l5-q2",
     lessonId: "lesson-3-5",
     lessonTitle: "Roots and Zeros",
-    prompt:
-      "Write a polynomial of least degree with real coefficients that has zeros at 2, -1, and 1 + i.",
+    prompt: "Which polynomial of least degree has real coefficients and zeros at 2, -1 and 1 + i?",
     correctAnswer: "(x - 2)(x + 1)(x - 1 - i)(x - 1 + i)",
     distractors: [
       "(x - 2)(x + 1)(x - 1 + i)",
       "(x - 2)(x + 1)(x - 1 - i)",
-      "(x - 2)(x + 1)(x^2 - 2x + 2)",
+      "(x - 2)(x + 1)(x^2 + 2x + 2)",
     ],
     explanation:
-      "Complex roots come in conjugate pairs for polynomials with real coefficients. Since 1 + i is a root, 1 - i must also be a root.",
+      "Nonreal roots of a polynomial with real coefficients occur in conjugate pairs. Include both 1 + i and 1 - i. Their factors multiply to x^2 - 2x + 2. Include x - 2 and x + 1 for the real zeros.",
     objectiveTags: ["N-CN.9", "A-APR.3"],
   },
   {
@@ -229,9 +228,9 @@ const MODULE_3_QUESTIONS: PracticeTestQuestion[] = [
     lessonId: "lesson-3-5",
     lessonTitle: "Roots and Zeros",
     prompt:
-      "According to the Fundamental Theorem of Algebra, how many total zeros (real and complex) does a polynomial of degree 5 have?",
+      "How many complex zeros does a polynomial of degree 5 have if you count each zero according to its multiplicity?",
     correctAnswer: "5",
-    distractors: ["4", "3", "At most 5"],
+    distractors: ["4", "3", "6"],
     explanation:
       "The Fundamental Theorem of Algebra states that a polynomial of degree n has exactly n complex roots, counting multiplicity.",
     objectiveTags: ["N-CN.9"],
@@ -244,7 +243,7 @@ const MODULE_3_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "2 - i",
     distractors: ["-2 + i", "-2 - i", "2 + i only"],
     explanation:
-      "For polynomials with real coefficients, complex zeros occur in conjugate pairs. If 2 + i is a zero, then 2 - i must also be a zero.",
+      "Nonreal zeros of polynomials with real coefficients occur in conjugate pairs. The conjugate of 2 + i is 2 - i.",
     objectiveTags: ["N-CN.9", "A-APR.3"],
   },
 ];

@@ -28,7 +28,7 @@ const MODULE_2_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "f(x) = 2x^3 - 5x + 1",
     distractors: ["f(x) = x^2 + 1/x", "f(x) = √x + 2", "f(x) = |x| - 3"],
     explanation:
-      "A polynomial has non-negative integer exponents only. The first option fits this definition.",
+      "In 2x^3 - 5x + 1, each exponent of x is a nonnegative integer. A variable in a denominator, a square root of x or |x| prevents the other rules from being polynomials.",
     objectiveTags: ["A-APR.1"],
   },
   {
@@ -67,18 +67,15 @@ const MODULE_2_QUESTIONS: PracticeTestQuestion[] = [
     objectiveTags: ["F-IF.7", "F-BF.3"],
   },
   {
-    id: "m2-l2-q2",
+    id: "m2-l2-q2-v2",
     lessonId: "lesson-2-2",
     lessonTitle: "Analyzing Graphs of Polynomial Functions",
-    prompt: "What does multiplicity of a root tell you about the graph?",
-    correctAnswer: "The number of times its factor occurs",
-    distractors: [
-      "The exact y-value at the root",
-      "Whether the root is real or complex",
-      "The degree of the polynomial",
-    ],
+    prompt:
+      "A polynomial graph passes through (−2, 7), (−1, 2), (0, −3) and (1, −6). Between which consecutive inputs must it cross the x-axis?",
+    correctAnswer: "−1 and 0",
+    distractors: ["−2 and −1", "0 and 1", "No crossing is certain"],
     explanation:
-      "Multiplicity counts repeated factors. A root with odd multiplicity crosses the x-axis. A root with even multiplicity touches the axis and turns.",
+      "The graph is continuous. The output changes sign from 2 to −3 as x goes from −1 to 0. The graph must cross the x-axis in that interval.",
     objectiveTags: ["A-APR.3"],
   },
   {
@@ -86,7 +83,7 @@ const MODULE_2_QUESTIONS: PracticeTestQuestion[] = [
     lessonId: "lesson-2-2",
     lessonTitle: "Analyzing Graphs of Polynomial Functions",
     prompt:
-      "If a polynomial has all even multiplicity roots, what can you say about its end behavior?",
+      "A nonconstant polynomial has real coefficients. Every root, including each nonreal root, has even multiplicity. What follows about its end behavior?",
     correctAnswer: "It will go in the same direction on both ends",
     distractors: [
       "It will always cross the x-axis",
@@ -94,18 +91,18 @@ const MODULE_2_QUESTIONS: PracticeTestQuestion[] = [
       "It will oscillate infinitely",
     ],
     explanation:
-      "Even multiplicities touch the axis and turn around, so ends go in the same direction.",
+      "The sum of the multiplicities is even. A polynomial of even degree has the same end direction on both sides. The leading coefficient sets that direction.",
     objectiveTags: ["F-IF.7"],
   },
   {
     id: "m2-l2-q4",
     lessonId: "lesson-2-2",
     lessonTitle: "Analyzing Graphs of Polynomial Functions",
-    prompt: "A cubic function (degree 3) must have how many real roots?",
+    prompt: "How many real roots must a cubic polynomial with real coefficients have?",
     correctAnswer: "At least 1 real root",
     distractors: ["Exactly 1", "Exactly 3", "At most 1"],
     explanation:
-      "By the Fundamental Theorem of Algebra, odd-degree polynomials always have at least one real root.",
+      "A cubic has opposite end directions. Its graph is continuous, so it must cross the x-axis at least once.",
     objectiveTags: ["A-APR.3"],
   },
 
@@ -168,10 +165,11 @@ const MODULE_2_QUESTIONS: PracticeTestQuestion[] = [
     id: "m2-l4-q2",
     lessonId: "lesson-2-4",
     lessonTitle: "Dividing Polynomials",
-    prompt: "When dividing polynomials using synthetic division, what is the divisor form?",
-    correctAnswer: "x - c (where c is the value to test)",
+    prompt: "In synthetic division, which monic linear divisor has zero c for every real c?",
+    correctAnswer: "x - c",
     distractors: ["x + c", "cx - 1", "x/c"],
-    explanation: "Synthetic division tests x = c by using x - c in the divisor.",
+    explanation:
+      "A monic linear divisor has leading coefficient 1. Setting x - c = 0 gives x = c, the number you use in synthetic division.",
     objectiveTags: ["A-APR.2"],
   },
   {
@@ -238,7 +236,7 @@ const MODULE_2_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "24x^2",
     distractors: ["16x^2", "-8x^2", "32x^2"],
     explanation:
-      "(2x - 1)^4 has 5 terms, so the middle is the 3rd term. C(4,2) = 6, (2x)^2 = 4x^2, (-1)^2 = 1. So 6 × 4 × 1 = 24x^2.",
+      "The third term is the middle term. Its binomial coefficient is 6. Compute 6(2x)^2(−1)^2 = 6·4x^2 = 24x^2.",
     objectiveTags: ["A-APR.5"],
   },
 ];

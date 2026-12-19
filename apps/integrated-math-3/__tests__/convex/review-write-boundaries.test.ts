@@ -110,3 +110,21 @@ it("limits login attempts across calls and resets an expired window", async () =
     vi.useRealTimers();
   }
 });
+
+it("does not count a retired choice as a mistake or save a partial result", async () => {
+  const ctx = database();
+  const first = module1.questions[0];
+  await expect(
+    (completePracticeTest as unknown as Handler)._handler(ctx, {
+      userId: "student-1",
+      attemptId: "stale-options",
+      moduleNumber: 1,
+      durationSeconds: 55,
+      answers: [
+        { questionId: first.id, answer: first.correctAnswer },
+        { questionId: "m1-l5-q4", answer: "Divide by 2 to make the coefficient of x^2 equal to 1" },
+      ],
+    }),
+  ).rejects.toThrow("Invalid practice answer");
+  expect(ctx.rows).toHaveLength(0);
+});
