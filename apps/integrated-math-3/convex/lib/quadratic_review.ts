@@ -14,6 +14,40 @@ const formulaInputs: readonly Check[] = [
 
 function checksFor(stable: string | undefined): readonly Check[] | undefined {
   switch (stable) {
+    case "math.im3.lesson.1.5.example-4.independent":
+      return [
+        ["half", "half"],
+        ["constant", "constant"],
+        ["binomial", "binomial"],
+      ];
+    case "math.im3.lesson.1.5.example-5.independent":
+      return [
+        ["normalized", "move"],
+        ["add", "constant"],
+        ["square-form", "balance"],
+        ["root-positive", "realBranches"],
+        ["root-negative", "realBranches"],
+        ["check", "substitute"],
+      ];
+    case "math.im3.lesson.1.5.example-7.independent":
+      return [
+        ["normalized", "divide"],
+        ["square-term", "constant"],
+        ["squared-form", "balance"],
+        ["root-one", "realBranches"],
+        ["root-two", "realBranches"],
+        ["check-one", "substitute"],
+        ["check-two", "substitute"],
+      ];
+    case "math.im3.lesson.1.5.example-10.independent":
+      return [
+        ["square-term", "constant"],
+        ["vertex-form", "vertexForm"],
+        ["axis", "axis"],
+        ["vertex", "vertex"],
+        ["extremum", "extremum"],
+        ["extremum-value", "extremumValue"],
+      ];
     case "math.im3.lesson.1.5.example-8.independent":
       return [
         ["normalized", "divide"],
@@ -68,6 +102,8 @@ export function quadraticReview(
     data.parts.some(
       (p) =>
         typeof p.isCorrect !== "boolean" ||
+        (p.score !== undefined && p.score !== Number(p.isCorrect)) ||
+        (p.maxScore !== undefined && p.maxScore !== 1) ||
         !(typeof p.rawAnswer === "string"
           ? p.rawAnswer.trim()
           : typeof p.rawAnswer === "number" && Number.isFinite(p.rawAnswer)),

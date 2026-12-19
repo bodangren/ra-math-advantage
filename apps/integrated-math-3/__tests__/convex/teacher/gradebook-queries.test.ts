@@ -1709,6 +1709,34 @@ describe("dated Independent evidence for the student standards report", () => {
     ];
     for (const tables of invalidTables) expect((await detail(tables))?.history).toEqual([]);
   });
+  it.each([
+    [4, "half"],
+    [5, "move"],
+    [7, "divide"],
+    [10, "constant"],
+  ] as const)(
+    "keeps the first operation for Lesson 1.5 Example %i when parts arrive in reverse",
+    async (example, review) => {
+      const stable = "math.im3.lesson.1.5.example-" + example + ".independent";
+      const practice = AUTHORED_LESSON_EXAMPLES["1.5"].find(
+        (e) => e.number === example,
+      )!.independent;
+      const answers = Object.fromEntries(practice.fields.map((f) => [f.id, "999"]));
+      const parts = gradeLesson11Practice(practice, answers, true).reverse();
+      const id = credit.assigned[`1.5-${example}` as const];
+      const result = await detail({
+        activities: [{ ...activity, stableActivityId: stable }],
+        practice_items: [{ ...item, practiceItemId: stable, variantKey: stable }],
+        practice_variants: [{ ...variant, variantKey: stable, objectiveIds: [id] }],
+        activity_submissions: [
+          { ...row, submissionData: { ...data, answers, parts }, score: 0, maxScore: parts.length },
+        ],
+      });
+      expect(result?.history).toMatchObject([{ lesson: "1.5", example, review, score: 0 }]);
+      expect(result?.competencies).toEqual([]);
+    },
+  );
+
   it("shows only the first wrong formula step for the associated target", async () => {
     const stable = "math.im3.lesson.1.6.example-3.independent";
     const practice = AUTHORED_LESSON_EXAMPLES["1.6"].find((e) => e.number === 3)!.independent;

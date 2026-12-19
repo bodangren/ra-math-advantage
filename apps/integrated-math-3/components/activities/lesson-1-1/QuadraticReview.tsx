@@ -11,7 +11,89 @@ const rootTypes = [
   "Two nonreal conjugates",
 ] as const;
 
+const extrema = ["Minimum", "Maximum"] as const;
+
 const checks = {
+  half: {
+    title: "Check the signed half",
+    prompt: "Find half the coefficient of x in x² − 10x + c.",
+    fields: [["Signed half", -5]],
+    hint: "Divide the coefficient by 2. Keep its sign.",
+  },
+  binomial: {
+    title: "Expand a squared binomial",
+    prompt: "Expand (x − 4)² as x² + bx + c.",
+    fields: [
+      ["Coefficient b", -8],
+      ["Constant c", 16],
+    ],
+    hint: "Multiply (x − 4) by itself. Combine the two terms in x.",
+  },
+  move: {
+    title: "Move the constant",
+    prompt: "Write x² − 6x + 8 = 0 with only x² − 6x on the left.",
+    fields: [["New right side", -8]],
+    hint: "Subtract the constant from both sides.",
+  },
+  realBranches: {
+    title: "Check both square roots",
+    prompt: "Solve (x − 5)² = 16. Let u = x − 5. Find both values of u. Then find both roots x.",
+    fields: [
+      ["Positive value of u", 4],
+      ["Negative value of u", -4],
+      ["Smaller root", 1],
+      ["Larger root", 9],
+    ],
+    hint: "Use both signs for √16. Add 5 to each value of u. The two values of x can have the same sign.",
+  },
+  substitute: {
+    title: "Check by substitution",
+    prompt: "Evaluate f(x) = x² − x − 6 at each input. A root gives zero.",
+    fields: [
+      ["f(−2)", 0],
+      ["f(3)", 0],
+      ["f(0)", -6],
+    ],
+    hint: "Put each input in parentheses. Square the input. Then subtract the input and subtract 6.",
+  },
+  vertexForm: {
+    title: "Check the outside adjustment",
+    prompt:
+      "Start with y = 2(x² − 6x) + 5. Add 9 inside the parentheses. What must you add outside? Write the result as y = 2(x − h)² + k.",
+    fields: [
+      ["Adjustment outside", -18],
+      ["Value of h", 3],
+      ["Value of k", -13],
+    ],
+    hint: "The increase is 2 times 9. Subtract this increase from 5 to get k.",
+  },
+  axis: {
+    title: "Find the axis of symmetry",
+    prompt: "Find the axis of symmetry for y = −2(x + 5)² − 3.",
+    fields: [["Axis x =", -5]],
+    hint: "Find the x that makes x + 5 equal to zero.",
+  },
+  vertex: {
+    title: "Find the vertex",
+    prompt: "Find the vertex (h, k) of y = 4(x − 2)² − 9.",
+    fields: [
+      ["Vertex x-coordinate h", 2],
+      ["Vertex y-coordinate k", -9],
+    ],
+    hint: "Find the x that makes the square zero. Find y at that x.",
+  },
+  extremum: {
+    title: "Check for a maximum or minimum",
+    prompt: "Does y = 2(x + 3)² − 5 have a maximum or a minimum?",
+    fields: [["Extremum", "Minimum"]],
+    hint: "A positive leading coefficient makes the parabola open up. A negative one makes it open down.",
+  },
+  extremumValue: {
+    title: "Find the extremum value",
+    prompt: "What is the minimum value of y = 2(x + 3)² − 5?",
+    fields: [["Extremum value", -5]],
+    hint: "Set the squared term to zero. Read the value of y at the vertex.",
+  },
   discriminant: {
     title: "Check the discriminant",
     prompt: "Find D = b² − 4ac for 3x² − 2x − 4 = 0.",
@@ -201,6 +283,82 @@ const squareRetry = {
   hint: "Check (x − 2)² against the normalized equation. Use both signs for the imaginary term.",
 } as const;
 
+const trinomialRetry = {
+  title: "Complete another trinomial",
+  prompt: "Find p and c so that x² − 13x + c = (x + p)². Use exact fractions.",
+  fields: [
+    ["Signed term p", -13 / 2],
+    ["Value of c", 169 / 4],
+  ],
+  hint: "Expand the square. Match 2p to the coefficient of x. Then square p.",
+  feedback: "Correct. x² − 13x + 169/4 = (x − 13/2)².",
+} as const;
+
+const monicRetry = {
+  title: "Solve by completing the square",
+  prompt:
+    "Solve x² + 4x − 21 = 0. Move the constant. Write the completed square as (x + p)² = q. Find both roots and check them.",
+  fields: [
+    ["Right side after moving the constant", 21],
+    ["Number added to both sides", 4],
+    ["Signed term p", 2],
+    ["Right side of the squared equation", 25],
+    ["Root from +√q", 3],
+    ["Root from −√q", -7],
+    ["Original left side at either root", 0],
+  ],
+  hint: "Add the square of half the coefficient of x to both sides. Subtract p from each square root. Substitute each result into the original equation.",
+  feedback: "Correct. (x + 2)² = 25 gives x = 3 or x = −7.",
+} as const;
+
+const fractionRetry = {
+  title: "Complete the square with fractions",
+  prompt:
+    "Solve 6x² − 5x − 4 = 0. Divide by 6 first. Then move the constant. Write the result as (x + p)² = q after you complete the square. Use exact fractions.",
+  fields: [
+    ["New coefficient of x", -5 / 6],
+    ["New constant", -2 / 3],
+    ["Signed term p", -5 / 12],
+    ["Number added to both sides", 25 / 144],
+    ["Right side of the squared equation", 121 / 144],
+    ["Smaller root", -1 / 2],
+    ["Larger root", 4 / 3],
+    ["Original left side at the smaller root", 0],
+    ["Original left side at the larger root", 0],
+  ],
+  hint: "Keep each sign when you divide. Add p² to both sides. Use a common denominator. Solve x + p = ±√q. Check both roots in the original equation.",
+  feedback: "Correct. (x − 5/12)² = 121/144 gives x = −1/2 or x = 4/3.",
+} as const;
+
+const vertexRetry = {
+  title: "Interpret another parabola",
+  prompt:
+    "Write y = −3x² − 24x − 37 as y = −3(x − h)² + k. Factor −3 from the first two terms. Complete the square. Find the vertex, axis of symmetry and extremum.",
+  fields: [
+    ["Number added inside", 16],
+    ["Adjustment outside", 48],
+    ["Vertex x-coordinate h", -4],
+    ["Vertex y-coordinate k", 11],
+    ["Axis x =", -4],
+    ["Extremum", "Maximum"],
+    ["Extremum value", 11],
+  ],
+  hint: "Multiply the inside change by −3. Add the opposite outside. Find the x that makes the square zero. Use the sign of −3 to find which way the parabola opens.",
+  feedback: "Correct. y = −3(x + 4)² + 11 has vertex (−4, 11), axis x = −4 and maximum 11.",
+} as const;
+
+function retryFor(parts: LessonPracticeReceipt["parts"]) {
+  const hasPart = (id: string) => parts.some(({ partId }) => partId === id);
+  if (hasPart("positive-imaginary-root")) return nonrealRetry;
+  if (hasPart("center")) return realRetry;
+  if (hasPart("square-count")) return classifyRetry;
+  if (hasPart("binomial")) return trinomialRetry;
+  if (hasPart("add")) return monicRetry;
+  if (hasPart("root-one")) return fractionRetry;
+  if (hasPart("vertex-form")) return vertexRetry;
+  return squareRetry;
+}
+
 // This optional self-check has no submission or credit path.
 export function QuadraticReview({
   step,
@@ -209,19 +367,14 @@ export function QuadraticReview({
   step: Step;
   parts: LessonPracticeReceipt["parts"];
 }) {
-  const [stage, setStage] = useState<"check" | "retry" | "done">("check");
+  const retry = retryFor(parts);
+  const nonreal = retry === nonrealRetry;
+  const [stage, setStage] = useState<"half" | "check" | "retry" | "done">(
+    step === "constant" && retry !== squareRetry ? "half" : "check",
+  );
   const [values, setValues] = useState<Record<string, string>>({});
   const [showHint, setShowHint] = useState(false);
-  const hasPart = (id: string) => parts.some(({ partId }) => partId === id);
-  const nonreal = hasPart("positive-imaginary-root");
-  const retry = nonreal
-    ? nonrealRetry
-    : hasPart("center")
-      ? realRetry
-      : hasPart("square-count")
-        ? classifyRetry
-        : squareRetry;
-  const task = stage === "check" ? checks[step] : retry;
+  const task = stage === "half" ? checks.half : stage === "check" ? checks[step] : retry;
   const prompt =
     nonreal && stage === "check" && step === "radical"
       ? "Write the principal square root √(−180) as mi√r. Use a positive square-free r."
@@ -242,7 +395,7 @@ export function QuadraticReview({
       setShowHint(true);
       return;
     }
-    setStage(stage === "check" ? "retry" : "done");
+    setStage(stage === "half" ? "check" : stage === "check" ? "retry" : "done");
     setValues({});
     setShowHint(false);
   }
@@ -266,10 +419,12 @@ export function QuadraticReview({
                   value={values[label] ?? ""}
                   onChange={(event) => setValues({ ...values, [label]: event.target.value })}
                 >
-                  <option value="">Select the root type</option>
-                  {rootTypes.map((type) => (
-                    <option key={type}>{type}</option>
-                  ))}
+                  <option value="">Select an answer</option>
+                  {(answer === "Minimum" || answer === "Maximum" ? extrema : rootTypes).map(
+                    (type) => (
+                      <option key={type}>{type}</option>
+                    ),
+                  )}
                 </select>
               ) : (
                 <input
@@ -292,7 +447,7 @@ export function QuadraticReview({
             onClick={check}
             className="rounded-md bg-primary px-4 py-2 text-primary-foreground disabled:opacity-60"
           >
-            {stage === "check" ? "Check step" : "Check solution"}
+            {stage === "retry" ? "Check solution" : "Check step"}
           </button>
           {showHint && <p role="status">{task.hint}</p>}
         </>

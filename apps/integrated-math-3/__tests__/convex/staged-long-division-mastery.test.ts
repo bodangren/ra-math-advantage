@@ -1,3 +1,4 @@
+import { lesson15Examples } from "@/curriculum/lesson-1-5-revised";
 import { lesson16Examples } from "@/curriculum/lesson-1-6-revised";
 import { reviewChecks } from "@/lib/activities/submission";
 import { getFunctionName, type FunctionReference } from "convex/server";
@@ -303,8 +304,55 @@ describe("isolated staged long-division evidence", () => {
     ["radicand", "radical"],
     ["denominator", "denominator"],
   ] as const;
-  for (const [number, checks] of [
+  for (const [lesson, number, checks] of [
     [
+      "1.5",
+      4,
+      [
+        ["half", "half"],
+        ["constant", "constant"],
+        ["binomial", "binomial"],
+      ],
+    ],
+    [
+      "1.5",
+      5,
+      [
+        ["normalized", "move"],
+        ["add", "constant"],
+        ["square-form", "balance"],
+        ["root-positive", "realBranches"],
+        ["root-negative", "realBranches"],
+        ["check", "substitute"],
+      ],
+    ],
+    [
+      "1.5",
+      7,
+      [
+        ["normalized", "divide"],
+        ["square-term", "constant"],
+        ["squared-form", "balance"],
+        ["root-one", "realBranches"],
+        ["root-two", "realBranches"],
+        ["check-one", "substitute"],
+        ["check-two", "substitute"],
+      ],
+    ],
+    [
+      "1.5",
+      10,
+      [
+        ["square-term", "constant"],
+        ["vertex-form", "vertexForm"],
+        ["axis", "axis"],
+        ["vertex", "vertex"],
+        ["extremum", "extremum"],
+        ["extremum-value", "extremumValue"],
+      ],
+    ],
+    [
+      "1.6",
       2,
       [
         ...common,
@@ -314,6 +362,7 @@ describe("isolated staged long-division evidence", () => {
       ],
     ],
     [
+      "1.6",
       3,
       [
         ...common,
@@ -323,6 +372,7 @@ describe("isolated staged long-division evidence", () => {
       ],
     ],
     [
+      "1.6",
       4,
       ["square", "nonsquare", "zero", "negative"].flatMap((kind) => [
         [kind + "-d", "discriminant"],
@@ -331,30 +381,69 @@ describe("isolated staged long-division evidence", () => {
       ]),
     ],
   ] as const) {
-    const fields = lesson16Examples.find((example) => example.number === number)!.independent
-      .fields;
+    const fields = (lesson === "1.5" ? lesson15Examples : lesson16Examples).find(
+      (example) => example.number === number,
+    )!.independent.fields;
     const valid = Object.fromEntries(
       fields.map((f) => [f.id, String(Array.isArray(f.answer) ? f.answer[0] : f.answer)]),
     );
     for (const [part, review] of [...checks, ["complete", undefined], ["blank", undefined]]) {
-      it("restores the exact Lesson 1.6 Example " + number + " check for " + part, async () => {
-        const setup = fixture();
-        setup.rows("activities")[0].stableActivityId =
-          "math.im3.lesson.1.6.example-" + number + ".independent";
-        const response = { ...valid };
-        if (part === "blank") response[fields[0].id] = " ";
-        else if (part && part !== "complete") response[part] = "999";
-        const result = await (await POST(submissionRequest(response))).json();
-        expect(result.success).toBe(true);
-        expect(result.receipt.score).toBe(fields.length - Number(part !== "complete"));
-        expect(result.receipt.review).toBe(review);
-        if (review) expect(reviewChecks[review as keyof typeof reviewChecks]).toBeTruthy();
-        expect((await (await GET(receiptRequest())).json()).receipt).toEqual(result.receipt);
-        expect(setup.rows("activity_submissions")).toHaveLength(1);
-        expect(setup.rows("student_competency")).toEqual([]);
-      });
+      it(
+        "restores the exact Lesson " + lesson + " Example " + number + " check for " + part,
+        async () => {
+          const setup = fixture();
+          setup.rows("activities")[0].stableActivityId =
+            "math.im3.lesson." + lesson + ".example-" + number + ".independent";
+          const response = { ...valid };
+          if (part === "blank") response[fields[0].id] = " ";
+          else if (part && part !== "complete") response[part] = "999";
+          const result = await (await POST(submissionRequest(response))).json();
+          expect(result.success).toBe(true);
+          expect(result.receipt.score).toBe(fields.length - Number(part !== "complete"));
+          expect(result.receipt.review).toBe(review);
+          if (review) expect(reviewChecks[review as keyof typeof reviewChecks]).toBeTruthy();
+          expect((await (await GET(receiptRequest())).json()).receipt).toEqual(result.receipt);
+          expect(setup.rows("activity_submissions")).toHaveLength(1);
+          expect(setup.rows("student_competency")).toEqual([]);
+        },
+      );
     }
   }
+
+  it.each([6, 9, 11])(
+    "keeps Lesson 1.5 Example %i on hold despite shared field names",
+    async (number) => {
+      const setup = fixture();
+      setup.rows("activities")[0].stableActivityId =
+        "math.im3.lesson.1.5.example-" + number + ".independent";
+      const fields = lesson15Examples.find((e) => e.number === number)!.independent.fields;
+      const response = Object.fromEntries(fields.map((f) => [f.id, "999"]));
+      const result = await (await POST(submissionRequest(response))).json();
+      expect(result.success).toBe(true);
+      expect(result.receipt.score).toBe(0);
+      expect(result.receipt.review).toBeUndefined();
+    },
+  );
+
+  it("does not suggest a check when the stored points contradict the grade", async () => {
+    const setup = fixture();
+    setup.rows("activities")[0].stableActivityId = "math.im3.lesson.1.5.example-4.independent";
+    const response = { half: "-9/2", constant: "81/4", binomial: "(x+9/2)^2" };
+    const result = await (await POST(submissionRequest(response))).json();
+    expect(result.receipt.review).toBe("binomial");
+    const stored = setup.rows("activity_submissions")[0]
+      .submissionData as PracticeSubmissionEnvelope;
+    const part = stored.parts.find((p) => p.partId === "binomial")!;
+    for (const points of [
+      { score: 1, maxScore: 1 },
+      { score: 0, maxScore: 2 },
+    ]) {
+      Object.assign(part, points);
+      const receipt = (await (await GET(receiptRequest())).json()).receipt;
+      expect(receipt.score).toBe(2);
+      expect(receipt.review).toBeUndefined();
+    }
+  });
 
   it("does not diagnose a missing response as a prerequisite error", async () => {
     const setup = fixture();

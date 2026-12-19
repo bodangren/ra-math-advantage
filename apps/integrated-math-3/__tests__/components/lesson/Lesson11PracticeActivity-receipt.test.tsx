@@ -2,6 +2,8 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { Lesson11PracticeActivity } from "@/components/activities/lesson-1-1/Lesson11PracticeActivity";
 
+import { lesson15Examples } from "@/curriculum/lesson-1-5-revised";
+
 const receipt = {
   answers: { first: "7", second: "4" },
   parts: [
@@ -373,4 +375,153 @@ describe("Lesson 1.6 extra practice", () => {
       fetchReceipt.mockRestore();
     }
   });
+});
+
+describe("Lesson 1.5 completing the square", () => {
+  const targets = {
+    4: [/x² − 13x \+ c/, { "Signed term p": "-13/2", "Value of c": "169/4" }],
+    5: [
+      /x² \+ 4x − 21 = 0/,
+      {
+        "Right side after moving the constant": "21",
+        "Number added to both sides": "4",
+        "Signed term p": "2",
+        "Right side of the squared equation": "25",
+        "Root from +√q": "3",
+        "Root from −√q": "-7",
+        "Original left side at either root": "0",
+      },
+    ],
+    7: [
+      /6x² − 5x − 4 = 0/,
+      {
+        "New coefficient of x": "-5/6",
+        "New constant": "-2/3",
+        "Signed term p": "-5/12",
+        "Number added to both sides": "25/144",
+        "Right side of the squared equation": "121/144",
+        "Smaller root": "-1/2",
+        "Larger root": "4/3",
+        "Original left side at the smaller root": "0",
+        "Original left side at the larger root": "0",
+      },
+    ],
+    10: [
+      /y = −3x² − 24x − 37/,
+      {
+        "Number added inside": "16",
+        "Adjustment outside": "+48",
+        "Vertex x-coordinate h": "-4",
+        "Vertex y-coordinate k": "11",
+        "Axis x =": "-4",
+        Extremum: "Maximum",
+        "Extremum value": "11",
+      },
+    ],
+  } as const;
+  const half = { "Signed half": "-5" };
+  const constant = { "Value of c": "25" };
+  const cases = [
+    [4, "half", "half", half],
+    [4, "constant", "constant", constant],
+    [4, "binomial", "binomial", { "Coefficient b": "-8", "Constant c": "16" }],
+    [5, "normalized", "move", { "New right side": "-8" }],
+    [5, "add", "constant", constant],
+    [
+      5,
+      "root-negative",
+      "realBranches",
+      {
+        "Positive value of u": "4",
+        "Negative value of u": "-4",
+        "Smaller root": "1",
+        "Larger root": "9",
+      },
+    ],
+    [7, "normalized", "divide", { "New coefficient of x": "-3", "New constant": "5" }],
+    [7, "square-term", "constant", constant],
+    [7, "check-one", "substitute", { "f(−2)": "0", "f(3)": "0", "f(0)": "-6" }],
+    [10, "square-term", "constant", constant],
+    [
+      10,
+      "vertex-form",
+      "vertexForm",
+      { "Adjustment outside": "-18", "Value of h": "3", "Value of k": "-13" },
+    ],
+    [10, "axis", "axis", { "Axis x =": "-5" }],
+    [10, "vertex", "vertex", { "Vertex x-coordinate h": "2", "Vertex y-coordinate k": "-9" }],
+    [10, "extremum", "extremum", { Extremum: "Minimum" }],
+    [10, "extremum-value", "extremumValue", { "Extremum value": "-5" }],
+  ] as const;
+
+  it.each(cases)(
+    "restores Example %i after a miss on %s and checks %s without credit",
+    async (number, miss, review, answers) => {
+      const source = lesson15Examples.find((e) => e.number === number)!.independent.fields;
+      const parts = source.map(({ id }) => ({ partId: id, isCorrect: id !== miss }));
+      const restored = vi.fn();
+      const submit = vi.fn();
+      const complete = vi.fn();
+      const fetchReceipt = vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            receipt: {
+              answers: Object.fromEntries(
+                source.map(({ id, answer }) => [
+                  id,
+                  id === miss ? "999" : String(Array.isArray(answer) ? answer[0] : answer),
+                ]),
+              ),
+              parts,
+              review,
+              score: source.length - 1,
+              maxScore: source.length,
+            },
+          }),
+        ),
+      );
+      try {
+        render(
+          <Lesson11PracticeActivity
+            activityId={"math.im3.lesson.1.5.example-" + number + ".independent"}
+            fields={source.map(({ id, label }) => ({ id, label }))}
+            mode="practice"
+            onSubmissionRestored={restored}
+            onSubmit={submit}
+            onComplete={complete}
+          />,
+        );
+        const panel = within(await screen.findByRole("region", { name: "Extra practice" }));
+        function exercise(values: Record<string, string>, name = "Check step") {
+          const button = panel.getByRole("button", { name });
+          expect(button).toBeDisabled();
+          const enter = (label: string, value: string) =>
+            fireEvent.change(panel.getByLabelText(label), { target: { value } });
+          for (const [label, value] of Object.entries(values)) enter(label, value);
+          for (const [label, value] of Object.entries(values)) {
+            enter(label, value === "Minimum" ? "Maximum" : value === "Maximum" ? "Minimum" : "999");
+            fireEvent.click(button);
+            expect(panel.getByRole("status")).toBeVisible();
+            enter(label, value);
+          }
+          fireEvent.click(button);
+        }
+        if (review === "constant") exercise(half);
+        exercise(answers);
+        const [prompt, retry] = targets[number];
+        expect(panel.getByText(prompt)).toBeVisible();
+        exercise(retry, "Check solution");
+        expect(panel.queryByRole("button")).toBeNull();
+        expect(
+          screen.getByText("Score " + (source.length - 1) + " of " + source.length),
+        ).toBeVisible();
+        expect(fetchReceipt).toHaveBeenCalledOnce();
+        expect(restored).toHaveBeenCalledOnce();
+        expect(submit).not.toHaveBeenCalled();
+        expect(complete).not.toHaveBeenCalled();
+      } finally {
+        fetchReceipt.mockRestore();
+      }
+    },
+  );
 });

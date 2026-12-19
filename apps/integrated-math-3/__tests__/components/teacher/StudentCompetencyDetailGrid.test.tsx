@@ -122,6 +122,37 @@ describe("StudentCompetencyDetailGrid", () => {
   });
 });
 
+it.each([
+  [4, "binomial", "IM2 Lesson 11.4"],
+  [5, "move", "IM1 Lesson 2.2"],
+  [7, "substitute", "IM1 Lesson 1.2"],
+  [7, "realBranches", "IM3 Lesson 1.5 Example 1"],
+  [10, "vertexForm", "IM2 Lesson 12.5"],
+  [10, "extremum", "IM2 Lesson 12.1"],
+] as const)(
+  "points the teacher to the earlier operation for 1.5 Example %i, %s",
+  (example, review, source) => {
+    const detail = {
+      ...createMockDetail({ competencies: [] }),
+      history: [
+        {
+          lesson: "1.5",
+          example,
+          attempt: 1,
+          score: 0,
+          maxScore: example === 4 ? 3 : example === 7 ? 7 : 6,
+          at: Date.UTC(2026, 11, 19),
+          review,
+          skill: "Complete the square",
+          standards: [{ code: "A-REI.B.4b", scope: "component" }],
+        },
+      ],
+    };
+    render(<StudentCompetencyDetailGrid detail={detail} />);
+    expect(screen.getByText(/Check for this attempt/).parentElement).toHaveTextContent(source);
+  },
+);
+
 it("shows dated evidence even without a whole-standard score and filters by strand", () => {
   const detail = {
     ...createMockDetail({ competencies: [] }),
