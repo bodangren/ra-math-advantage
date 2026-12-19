@@ -56,6 +56,7 @@ type Lesson11Field = {
   reviewText?: true;
   answerFormat?:
     | "numberSet"
+    | "excludedY"
     | "factoredProduct"
     | "variableSet"
     | "numberList"
@@ -747,8 +748,14 @@ export function gradeLesson11Practice(
       return grade(id, coterminalInDirection(actual, answer - direction * 360, direction));
     }
     if (answerFormat === "numberList") return grade(id, matchesPopulationList(raw, answer));
-    if (answerFormat === "numberSet") {
-      const actual = parseNumberSet(raw);
+    if (answerFormat === "numberSet" || answerFormat === "excludedY") {
+      let values = raw;
+      if (answerFormat === "excludedY" && typeof raw === "string") {
+        if (raw.length > 240) return grade(id, false);
+        values = raw.replace(/(^|,)\s*y\s*(?:≠|!=)\s*/gi, "$1");
+        if (/[a-z=]/i.test(String(values))) return grade(id, false);
+      }
+      const actual = parseNumberSet(values);
       const expected = parseNumberSet(answer);
       return grade(
         id,

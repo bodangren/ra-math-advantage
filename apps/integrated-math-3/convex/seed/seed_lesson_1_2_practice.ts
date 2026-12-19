@@ -166,8 +166,30 @@ async function upsertActivity(
   ) {
     return existing._id;
   }
+  let previousProps;
   if (lessonKey === "9.2" && example.number === 2 && mode !== "worked") {
     const { previous, clarified } = lesson92SideLengths[mode];
+    if (props.prompt === clarified) previousProps = { ...props, prompt: previous };
+  }
+  if (lessonKey === "7.4" && example.number === 2 && mode === "independent") {
+    const fields = publicLesson11Practice(example.independent).fields;
+    if (
+      fields?.some(
+        (f) =>
+          f.id === "independent-7-at-6" && f.label === "#7 model cost at 6 parts (cents per part)",
+      )
+    ) {
+      previousProps = {
+        ...props,
+        fields: fields.map((f) =>
+          f.id === "independent-7-at-6"
+            ? { ...f, label: "#7 cost for the sixth part (cents per part)" }
+            : f,
+        ),
+      };
+    }
+  }
+  if (previousProps) {
     const {
       _id,
       _creationTime,
@@ -175,10 +197,7 @@ async function upsertActivity(
       updatedAt: _updatedAt,
       ...stored
     } = existing;
-    if (
-      props.prompt === clarified &&
-      sameStoredContent(stored, { ...authored, props: { ...props, prompt: previous } })
-    ) {
+    if (sameStoredContent(stored, { ...authored, props: previousProps })) {
       await ctx.db.patch(_id, { props, updatedAt: now });
       return _id;
     }

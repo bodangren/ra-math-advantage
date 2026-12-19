@@ -44,6 +44,28 @@ function grade(number: number, mode: Mode, answers: Record<string, unknown>) {
 }
 
 describe("Lesson 7.1 server grading", () => {
+  it.each(["y≠0,4,8", "y != 8, 0, 4", "{4,0,8}"])(
+    "accepts the same reduced factors and original exclusions written as %s",
+    (restrictions) => {
+      const result = grade(1, "independent", {
+        ...responses(1, "independent"),
+        "independent-6-numerator": "6+y",
+        "independent-6-denominator": "5*y",
+        "independent-6-restrictions": restrictions,
+      });
+      expect(result.score).toBe(result.maxScore);
+    },
+  );
+  it.each(["x≠0,4,8", "y=0,4,8", "y≠0,4", "y≠0,4,8,12"])(
+    "rejects changed restrictions %s",
+    (restrictions) => {
+      const result = grade(1, "independent", {
+        ...responses(1, "independent"),
+        "independent-6-restrictions": restrictions,
+      });
+      expect(result).toMatchObject({ score: 5, maxScore: 6 });
+    },
+  );
   it.each(["guided", "independent"] as const)("grades each complete %s activity", (mode) => {
     for (const example of lesson71Examples) {
       const practice = example[mode];

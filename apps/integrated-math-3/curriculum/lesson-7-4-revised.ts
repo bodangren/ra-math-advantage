@@ -289,8 +289,11 @@ The model gives $100$ mg at $x=12$. In the full algebraic graph, $f(x)$ approach
           "positive integer values",
           "x is a positive integer",
           "x∈Z, x>0",
+          "x∈ℤ, x>0",
+          "x∈ℤ, x≥1",
+          "x∈Z, x≥1",
         ]),
-        field("independent-7-zero", "#7 algebraic zero", "2/3"),
+        numberField("independent-7-zero", "#7 algebraic zero", 2 / 3),
         field("independent-7-y-intercept", "#7 y-intercept", ["none", "no y-intercept"]),
         field(
           "independent-7-vertical-asymptote",
@@ -304,7 +307,7 @@ The model gives $100$ mg at $x=12$. In the full algebraic graph, $f(x)$ approach
         numberField("independent-7-table-2", "#7 cost at 2 parts (cents per part)", 2),
         numberField("independent-7-table-4", "#7 cost at 4 parts (cents per part)", 2.5),
         numberField("independent-7-table-6", "#7 cost at 6 parts (cents per part)", 8 / 3),
-        numberField("independent-7-at-6", "#7 cost for the sixth part (cents per part)", 8 / 3),
+        numberField("independent-7-at-6", "#7 model cost at 6 parts (cents per part)", 8 / 3),
       ],
       graph: {
         domain: [0, 6],

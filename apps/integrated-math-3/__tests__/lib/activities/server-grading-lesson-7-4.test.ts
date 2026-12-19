@@ -45,6 +45,28 @@ function grade(number: number, mode: Mode, answers: Record<string, unknown>) {
 }
 
 describe("Lesson 7.4 server grading", () => {
+  it.each(["x=2/3", "12/18", "x = 12/18"])(
+    "accepts the algebraic zero %s outside the physical domain",
+    (zero) => {
+      const result = grade(2, "independent", {
+        ...responses(2, "independent"),
+        "independent-7-zero": zero,
+        "independent-7-physical-domain": "x ∈ ℤ, x > 0",
+      });
+      expect(result.score).toBe(result.maxScore);
+    },
+  );
+  it.each(["none", "2/0", "x=3/2", "0.667"])(
+    "rejects an incorrect algebraic zero %s and a continuous domain",
+    (zero) => {
+      const result = grade(2, "independent", {
+        ...responses(2, "independent"),
+        "independent-7-zero": zero,
+        "independent-7-physical-domain": "x>0",
+      });
+      expect(result).toMatchObject({ score: 13, maxScore: 15 });
+    },
+  );
   it.each(["guided", "independent"] as const)("grades each complete %s activity", (mode) => {
     for (const example of lesson74Examples) {
       const practice = example[mode];
