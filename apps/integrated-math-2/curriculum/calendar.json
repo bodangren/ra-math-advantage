@@ -51,7 +51,7 @@
         "Example 2 — Find Coordinates of the Circumcenter"
       ],
       "dailyPhases": {
-        "warmUp": "P lies on the perpendicular bisector of segment AB. PA = 3x + 2 and PB = 5x - 6. Find x.",
+        "warmUp": "Draw a segment with endpoints A and B. Mark its midpoint M. Explain why AM = BM.",
         "conceptDevelopment": {
           "sourceLesson": "module-1-lesson-1",
           "workedExamples": [
@@ -65,8 +65,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-1-lesson-1",
-          "prompt": "P lies on the perpendicular bisector of segment AB. PA = 3x + 2 and PB = 5x - 6. Find x."
+          "sourceLesson": "module-1-lesson-1",
+          "prompt": "Plot A = (1, −2), B = (9, −2), C = (1, 4) and P = (5, 1). Use distances to show that P lies on the perpendicular bisectors of AB and AC. Explain why P is the circumcenter of triangle ABC."
         },
         "assessment": {
           "questionId": "module-1-lesson-1",
@@ -91,7 +91,7 @@
         "Example 4 — Real-World Circumcenter Applications"
       ],
       "dailyPhases": {
-        "warmUp": "P lies on the perpendicular bisector of segment AB. PA = 3x + 2 and PB = 5x - 6. Find x.",
+        "warmUp": "Explain the first step in Example 1 — Find Segment Lengths Using Perpendicular Bisectors. Why does that step work?",
         "conceptDevelopment": {
           "sourceLesson": "module-1-lesson-1",
           "workedExamples": [
@@ -149,8 +149,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-1-lesson-2",
-          "prompt": "P lies inside angle ABC on its angle bisector. The perpendicular distances from P to BA and BC are 2x + 1 and 5x - 8. Find x."
+          "sourceLesson": "module-1-lesson-2",
+          "prompt": "I is the incenter of triangle ABC. Angle BAI measures (2x + 5)° and angle IAC measures (3x − 11)°. The perpendicular from I to AB is 6 cm long. Sketch the angle bisector. Find x, angle BAC and the perpendicular distance from I to AC. Justify both equalities."
         },
         "assessment": {
           "questionId": "module-1-lesson-2",
@@ -190,8 +190,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-1-lesson-3",
-          "prompt": "G is the centroid of triangle ABC. M is the midpoint of BC. If median AM has length 18 cm, find AG in centimeters."
+          "sourceLesson": "module-1-lesson-3",
+          "prompt": "Plot triangle ABC with A = (−3, 2), B = (9, 2) and C = (3, 14). Find the midpoint M of BC and the centroid G. Draw median AM. Use coordinates to verify that AG is twice GM."
         },
         "assessment": {
           "questionId": "module-1-lesson-3",
@@ -240,8 +240,8 @@
           "workedExamples": []
         },
         "independentPractice": {
-          "questionId": "module-1-lesson-4",
-          "prompt": "A triangle has angles A = 50 degrees, B = 60 degrees, and C = 70 degrees. Side AB is opposite C and has length 12 cm. What is the length of the longest side, in centimeters?"
+          "sourceLesson": "module-1-lesson-4",
+          "prompt": "In triangle PQR, angle P measures 47° and angle Q measures 74°. Sketch the triangle. Order its angles and its sides from smallest to largest. A student says that PQ is longest because it touches the largest angle. Evaluate this claim."
         },
         "assessment": {
           "questionId": "module-1-lesson-4",
@@ -266,7 +266,7 @@
         "Example 2 — Indirect Proofs in Real-World Contexts"
       ],
       "dailyPhases": {
-        "warmUp": "A triangle has angles A = 50 degrees, B = 60 degrees, and C = 70 degrees. Side AB is opposite C and has length 12 cm. What is the length of the longest side, in centimeters?",
+        "warmUp": "In triangle ABC, angle A measures 49° and angle B measures 58°. Find the measure in degrees of the angle opposite the longest side.",
         "conceptDevelopment": {
           "sourceLesson": "module-1-lesson-5",
           "workedExamples": [
@@ -280,8 +280,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-1-lesson-5",
-          "prompt": "An indirect proof assumes that integer n is even, so n = 2k for an integer k. Given that n² is odd, find the constant c that makes (2k)² = ck² true for every integer k."
+          "sourceLesson": "module-1-lesson-5",
+          "prompt": "Let a and b be integers. Prove by contradiction that if a + b is odd, exactly one of a and b is even. Give the assumption and cover all its cases."
         },
         "assessment": {
           "questionId": "module-1-lesson-5",
@@ -341,8 +341,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-1-lesson-6",
-          "prompt": "Two sides of a triangle have lengths 5 cm and 8 cm. The third side has an integer length. Find its greatest possible length in centimeters."
+          "sourceLesson": "module-1-lesson-6",
+          "prompt": "Two rods are 6.5 cm and 10 cm long. Find the interval of possible lengths of a third rod that closes a triangle. Which whole numbers of centimeters work? Explain what happens at both endpoints."
         },
         "assessment": {
           "questionId": "module-1-lesson-6",
@@ -381,8 +381,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-1-lesson-7",
-          "prompt": "Two triangles have corresponding side lengths 5 cm and 7 cm. Their included angles are 40 degrees and 70 degrees. Which included angle belongs to the triangle with the longer third side? Enter the angle in degrees."
+          "sourceLesson": "module-1-lesson-7",
+          "prompt": "In triangles ABC and DEF, AB = DE = 6 cm and AC = DF = 9 cm. Also BC = 5 cm and EF = 8 cm. Sketch both triangles. Compare angles A and D. Then move F so that DF stays 9 cm and angle D becomes smaller than angle A. Compare the new EF with BC. Name each theorem."
         },
         "assessment": {
           "questionId": "module-1-lesson-7",
@@ -515,7 +515,7 @@
         "Example 2 — Apply Interior Angles to Real Polygons"
       ],
       "dailyPhases": {
-        "warmUp": "Two triangles have corresponding side lengths 5 cm and 7 cm. Their included angles are 40 degrees and 70 degrees. Which included angle belongs to the triangle with the longer third side? Enter the angle in degrees.",
+        "warmUp": "Each triangle has a 5 cm side and a 7 cm side. Their included angles are 40 degrees and 70 degrees. Which included angle belongs to the triangle with the longer third side? Enter the angle in degrees.",
         "conceptDevelopment": {
           "sourceLesson": "module-2-lesson-1",
           "workedExamples": [
@@ -529,8 +529,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-2-lesson-1",
-          "prompt": "Find the sum of the interior angles of a convex hexagon, in degrees."
+          "sourceLesson": "module-2-lesson-1",
+          "prompt": "A robot follows the sides of a regular convex polygon. At each vertex it turns left 24°. It completes one circuit. Find the number of sides, each interior angle and the sum of all interior angles. Verify the sum by a second method."
         },
         "assessment": {
           "questionId": "module-2-lesson-1",
@@ -570,8 +570,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-2-lesson-2",
-          "prompt": "ABCD is a parallelogram. Angle A is 68 degrees. Find angle B in degrees."
+          "sourceLesson": "module-2-lesson-2",
+          "prompt": "In parallelogram ABCD, angle A measures (4x + 11)° and angle D measures (2x + 13)°. Find x and all four angles. Use the parallel sides to justify the equation. Check the total."
         },
         "assessment": {
           "questionId": "module-2-lesson-2",
@@ -626,8 +626,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-2-lesson-3",
-          "prompt": "The diagonals of quadrilateral ABCD meet at E. AE = CE = 6, BE = 3x - 1, and DE = 11. Find x so the diagonals bisect each other and ABCD is a parallelogram."
+          "sourceLesson": "module-2-lesson-3",
+          "prompt": "Plot A = (−2, 1), B = (5, 0), C = (9, 5) and D = (2, 6) in order. Use the diagonal midpoints to decide whether ABCD is a parallelogram. Would the answer change if D moved to (3, 6)? Explain."
         },
         "assessment": {
           "questionId": "module-2-lesson-3",
@@ -667,8 +667,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-2-lesson-4",
-          "prompt": "A rectangle has diagonal length 13 cm and width 5 cm. Find its length in centimeters."
+          "sourceLesson": "module-2-lesson-4",
+          "prompt": "The diagonals of rectangle PQRS meet at H. PH = 3x − 4 centimeters and QH = x + 8 centimeters. Find x and both diagonal lengths. Explain why PH and QH must be equal."
         },
         "assessment": {
           "questionId": "module-2-lesson-4",
@@ -727,8 +727,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-2-lesson-5",
-          "prompt": "A rhombus has diagonals of lengths 6 cm and 8 cm. Find its side length in centimeters."
+          "sourceLesson": "module-2-lesson-5",
+          "prompt": "Plot P = (−8, 0), Q = (0, 6), R = (8, 0) and S = (0, −6) in order. Show that PQRS is a rhombus. Decide whether it is a square. Justify the decision with lengths."
         },
         "assessment": {
           "questionId": "module-2-lesson-5",
@@ -768,8 +768,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-2-lesson-6",
-          "prompt": "A trapezoid has parallel bases of lengths 9 cm and 15 cm. Find the length of its midsegment in centimeters."
+          "sourceLesson": "module-2-lesson-6",
+          "prompt": "In isosceles trapezoid ABCD, AB is parallel to CD. The bases AB and CD measure x + 6 and 2x centimeters. The midsegment is 21 cm long. Angle A measures 108°. Sketch the trapezoid. Find both base lengths and all four angles. Justify your results."
         },
         "assessment": {
           "questionId": "module-2-lesson-6",
@@ -795,7 +795,7 @@
         "Example 5 — Find Angle Measures in Kites"
       ],
       "dailyPhases": {
-        "warmUp": "A trapezoid has parallel bases of lengths 9 cm and 15 cm. Find the length of its midsegment in centimeters.",
+        "warmUp": "Explain the first step in Example 1 — Solve Problems with Trapezoids. Why does that step work?",
         "conceptDevelopment": {
           "sourceLesson": "module-2-lesson-6",
           "workedExamples": [
@@ -945,8 +945,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-3-lesson-1",
-          "prompt": "A dilation centered at the origin has scale factor 3. Point P = (2, -1) maps to P prime. Find the x-coordinate of P prime."
+          "sourceLesson": "module-3-lesson-1",
+          "prompt": "Plot A = (−2, 2), B = (4, 2) and C = (−2, −6). Dilate triangle ABC about the origin by a factor of 3/2. Plot the image. Use the two perimeters to check whether the image is an enlargement or a reduction."
         },
         "assessment": {
           "questionId": "module-3-lesson-1",
@@ -986,8 +986,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-3-lesson-2",
-          "prompt": "Two similar polygons have corresponding side lengths 4 cm and 10 cm. A second side of the smaller polygon is 6 cm. Find the corresponding side of the larger polygon in centimeters."
+          "sourceLesson": "module-3-lesson-2",
+          "prompt": "A rectangular photo measures 6 cm by 10 cm. A printer offers two rectangular enlargements, 15 cm by 25 cm and 12 cm by 18 cm. Decide which one preserves the shape. Explain why the other one changes it. Find the perimeter of the similar enlargement."
         },
         "assessment": {
           "questionId": "module-3-lesson-2",
@@ -1042,8 +1042,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-3-lesson-3",
-          "prompt": "Triangle ABC has A = 40 degrees and B = 65 degrees. Triangle DEF has D = 40 degrees and E = 65 degrees. They are similar by AA. Find angle F in degrees."
+          "sourceLesson": "module-3-lesson-3",
+          "prompt": "A vertical pole 1.8 m tall casts a shadow 1.2 m long. At the same time a vertical tree on the same level ground casts a shadow 7.4 m long. Assume parallel sunlight. Sketch both triangles. Prove they are similar and find the tree height."
         },
         "assessment": {
           "questionId": "module-3-lesson-3",
@@ -1083,8 +1083,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-3-lesson-4",
-          "prompt": "Triangle ABC has sides AB = 3, BC = 4, and CA = 5. Triangle DEF has DE = 6, EF = 8, and FD = x. Find x so the triangles are similar by SSS in the stated order."
+          "sourceLesson": "module-3-lesson-4",
+          "prompt": "Triangle ABC has AB = 6 cm, AC = 10 cm and BC = 12 cm. Triangle DEF has DE = 9 cm, DF = 15 cm and EF = 18 cm. Triangle JKL has JK = 12 cm, JL = 20 cm and angle J equal to angle A. Prove each larger triangle similar to ABC. Use a different test for each. Find KL."
         },
         "assessment": {
           "questionId": "module-3-lesson-4",
@@ -1143,8 +1143,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-3-lesson-5",
-          "prompt": "In triangle ABC, D lies on AB and E lies on AC. DE is parallel to BC. AD = 3, DB = 2, and AE = 6. Find EC."
+          "sourceLesson": "module-3-lesson-5",
+          "prompt": "In triangle ABC, D lies between A and B. E lies between A and C. The lengths in centimeters are AD = 8, DB = 12, AE = 6 and EC = 9. Must DE be parallel to BC? Justify your answer. If BC = 25 cm, find DE."
         },
         "assessment": {
           "questionId": "module-3-lesson-5",
@@ -1170,7 +1170,7 @@
         "Example 5 — Find Multiple Unknown Values"
       ],
       "dailyPhases": {
-        "warmUp": "In triangle ABC, D lies on AB and E lies on AC. DE is parallel to BC. AD = 3, DB = 2, and AE = 6. Find EC.",
+        "warmUp": "Explain the first step in Example 1 — Apply the Triangle Proportionality Theorem. Why does that step work?",
         "conceptDevelopment": {
           "sourceLesson": "module-3-lesson-5",
           "workedExamples": [
@@ -1230,8 +1230,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-3-lesson-6",
-          "prompt": "Two similar triangles have corresponding side lengths 6 cm and 9 cm. The altitude to the 6 cm side is 4 cm. Find the altitude to the 9 cm side, in centimeters."
+          "sourceLesson": "module-3-lesson-6",
+          "prompt": "In triangle ABC, AB = 15 cm, AC = 20 cm and BC = 21 cm. The bisector of angle A meets BC at D. Draw the angle bisector. Find BD and DC. Explain why D is not the midpoint of BC."
         },
         "assessment": {
           "questionId": "module-3-lesson-6",
@@ -1316,8 +1316,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-4-lesson-1",
-          "prompt": "Find the positive geometric mean of 4 and 9."
+          "sourceLesson": "module-4-lesson-1",
+          "prompt": "In right triangle ABC, angle C is 90°. Altitude CD meets hypotenuse AB at D. The lengths are AD = 9 cm and DB = 16 cm. Sketch the triangle. Use similarity to find CD. Then find AC and BC."
         },
         "assessment": {
           "questionId": "module-4-lesson-1",
@@ -1357,8 +1357,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-4-lesson-2",
-          "prompt": "A right triangle has legs 9 cm and 12 cm. Find the hypotenuse length in centimeters."
+          "sourceLesson": "module-4-lesson-2",
+          "prompt": "Two triangular supports each have sides of 10 cm and 24 cm. The third sides are 26 cm and 27 cm. Verify that both triangles can exist. Classify each triangle by its angles. Explain which support gives a right angle between the 10 cm and 24 cm sides."
         },
         "assessment": {
           "questionId": "module-4-lesson-2",
@@ -1398,8 +1398,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-4-lesson-3",
-          "prompt": "Find the distance from (0, 0, 0) to (2, 3, 6)."
+          "sourceLesson": "module-4-lesson-3",
+          "prompt": "A rectangular box has edges parallel to the coordinate axes. Opposite vertices are A = (−3, 1, 2) and B = (0, 5, 14). Sketch the box and label the three edge lengths. Find the length and midpoint of the diagonal AB."
         },
         "assessment": {
           "questionId": "module-4-lesson-3",
@@ -1455,8 +1455,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-4-lesson-4",
-          "prompt": "A 30-60-90 triangle has hypotenuse 14 cm. Find the length of the side opposite 30 degrees, in centimeters."
+          "sourceLesson": "module-4-lesson-4",
+          "prompt": "A square has sides of 10 cm. An equilateral triangle also has sides of 10 cm. Sketch both figures. Draw a diagonal of the square and an altitude of the triangle. Find both new lengths exactly. Identify the special triangles and compare the lengths."
         },
         "assessment": {
           "questionId": "module-4-lesson-4",
@@ -1481,7 +1481,7 @@
         "Example 5 — Real-World Applications"
       ],
       "dailyPhases": {
-        "warmUp": "A 30-60-90 triangle has hypotenuse 14 cm. Find the length of the side opposite 30 degrees, in centimeters.",
+        "warmUp": "Explain the first step in Example 1 — 45°-45°-90° Triangles. Why does that step work?",
         "conceptDevelopment": {
           "sourceLesson": "module-4-lesson-4",
           "workedExamples": [
@@ -1541,8 +1541,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-4-lesson-5",
-          "prompt": "In a right triangle, angle theta has opposite side 3 cm and hypotenuse 5 cm. Find sin(theta). Enter a fraction or decimal."
+          "sourceLesson": "module-4-lesson-5",
+          "prompt": "Triangle ABC has a right angle at C. AC = 5 cm and BC = 12 cm. Draw the triangle. Find sin A, cos A and tan A as exact fractions. Explain why cos B equals sin A and why tan B differs from tan A."
         },
         "assessment": {
           "questionId": "module-4-lesson-5",
@@ -1581,8 +1581,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-4-lesson-6",
-          "prompt": "A 10 m ladder makes an angle of 30 degrees with level ground. Find the vertical height of its top in meters."
+          "sourceLesson": "module-4-lesson-6",
+          "prompt": "An observer stands on level ground 18 m from the base of a vertical tower. The observer’s eyes are 1.6 m above ground. The angle of elevation to the top is 45°. Sketch the sight line. Find the tower height and the angle of depression from the top to the observer’s eyes."
         },
         "assessment": {
           "questionId": "module-4-lesson-6",
@@ -1645,8 +1645,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-4-lesson-7",
-          "prompt": "In triangle ABC, angle A is 30 degrees, angle B is 90 degrees, and side a opposite A is 5 cm. Find side b opposite B, in centimeters."
+          "sourceLesson": "module-4-lesson-7",
+          "prompt": "In triangle ABC, angle A measures 30°, BC = 5√2 cm and AC = 10 cm. Use the Law of Sines to determine all possible pairs of angles B and C. Explain why each pair is possible."
         },
         "assessment": {
           "questionId": "module-4-lesson-7",
@@ -1686,8 +1686,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-4-lesson-8",
-          "prompt": "A triangle has sides a = 5 and b = 7 with included angle C = 60 degrees. Find c squared, where c is opposite C."
+          "sourceLesson": "module-4-lesson-8",
+          "prompt": "Two straight trails of lengths 5 km and 8 km start at the same point. The angle between them is 60°. Draw a triangle with a straight connector between their other ends. Choose a trigonometric law for the connector length. Explain your choice. Find the length and compare it with a 7.5 km limit."
         },
         "assessment": {
           "questionId": "module-4-lesson-8",
@@ -1862,8 +1862,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-5-lesson-1",
-          "prompt": "A circle has radius 7 cm. Its circumference is k times pi centimeters. Find k."
+          "sourceLesson": "module-5-lesson-1",
+          "prompt": "Two circles have center O. Their circumferences are 18π cm and 26π cm. Draw both circles. Draw a diameter AB of the larger circle. Mark C on OA where it meets the smaller circle. Find AB, OC and CA. Explain whether the circles are congruent."
         },
         "assessment": {
           "questionId": "module-5-lesson-1",
@@ -1903,8 +1903,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-5-lesson-2",
-          "prompt": "A central angle intercepts a minor arc that measures 80 degrees. Find the central angle in degrees."
+          "sourceLesson": "module-5-lesson-2",
+          "prompt": "A circle has center O and radius 8 cm. The smaller angle AOB is 135°. Sketch and label the minor and major arcs AB. Give each arc measure in degrees and radians. Find both arc lengths in terms of π."
         },
         "assessment": {
           "questionId": "module-5-lesson-2",
@@ -1944,8 +1944,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-5-lesson-3",
-          "prompt": "A circle has radius 5 cm. A chord is 3 cm from the center. Find the chord length in centimeters."
+          "sourceLesson": "module-5-lesson-3",
+          "prompt": "A circle has center O and radius 10 cm. Chords AB and CD are 6 cm and 8 cm from O, respectively. Draw a perpendicular from O to each chord. Find both chord lengths. Explain why the nearer chord is longer."
         },
         "assessment": {
           "questionId": "module-5-lesson-3",
@@ -2002,8 +2002,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-5-lesson-4",
-          "prompt": "An inscribed angle intercepts an arc of 110 degrees. Find the angle measure in degrees."
+          "sourceLesson": "module-5-lesson-4",
+          "prompt": "AB is a diameter. C lies on the circle and angle BAC measures 32°. Sketch the triangle. Find angles ACB and ABC. Find the measures of arcs AC and CB on the semicircle through C. Explain each step."
         },
         "assessment": {
           "questionId": "module-5-lesson-4",
@@ -2043,8 +2043,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-5-lesson-5",
-          "prompt": "Two tangent segments from the same external point have lengths 2x + 3 and 5x - 9. Find x."
+          "sourceLesson": "module-5-lesson-5",
+          "prompt": "A circle has center O and radius 8 cm. Point T lies on the circle. OP = 17 cm and PT = 15 cm. Prove that PT is tangent at T. Draw the other tangent from P with contact point S. Find the perimeter of quadrilateral OTPS."
         },
         "assessment": {
           "questionId": "module-5-lesson-5",
@@ -2069,7 +2069,7 @@
         "Example 4 — Find Perimeter of Circumscribed Polygons"
       ],
       "dailyPhases": {
-        "warmUp": "Two tangent segments from the same external point have lengths 2x + 3 and 5x - 9. Find x.",
+        "warmUp": "Explain the first step in Example 1 — Identify Common Tangents. Why does that step work?",
         "conceptDevelopment": {
           "sourceLesson": "module-5-lesson-5",
           "workedExamples": [
@@ -2126,8 +2126,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-5-lesson-6",
-          "prompt": "Two secants meet outside a circle. Their intercepted arcs measure 140 degrees and 60 degrees. Find the external angle in degrees."
+          "sourceLesson": "module-5-lesson-6",
+          "prompt": "Points A, B, C and D lie in that order around a circle. Arcs AB and CD measure 92° and 148°. Chords AC and BD meet at X. Find angle AXB. In a second circle, two secant rays meet outside. The far arc is 148° and the near arc is 92°. Find the angle between the rays. Explain why the results differ."
         },
         "assessment": {
           "questionId": "module-5-lesson-6",
@@ -2190,8 +2190,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-5-lesson-7",
-          "prompt": "The circle equation is (x - 2) squared + (y + 3) squared = 25. Find its radius."
+          "sourceLesson": "module-5-lesson-7",
+          "prompt": "A circle has diameter endpoints (−4, −2) and (2, 6). Find its center and radius. Write its equation in standard form. Find all intersections with the line y = 5 and verify the points."
         },
         "assessment": {
           "questionId": "module-5-lesson-7",
@@ -2231,8 +2231,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-5-lesson-8",
-          "prompt": "The parabola equation is x squared = 8y. Its vertex is at the origin. Find the y-coordinate of its focus."
+          "sourceLesson": "module-5-lesson-8",
+          "prompt": "A parabola has focus F(2, 5) and directrix y = −1. Find its vertex, axis and equation. Sketch the opening direction. Use the distance definition to check whether (8, 5) lies on the parabola."
         },
         "assessment": {
           "questionId": "module-5-lesson-8",
@@ -2325,8 +2325,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-6-lesson-1",
-          "prompt": "A trapezoid has parallel bases 6 cm and 10 cm and perpendicular height 4 cm. Find its area in square centimeters."
+          "sourceLesson": "module-6-lesson-1",
+          "prompt": "A kite has perpendicular diagonals of 14 cm and 16 cm. A trapezoid has parallel bases of 12 cm and 20 cm and height 7 cm. Sketch both shapes. Determine whether they have equal areas. Explain how the dimensions enter each calculation."
         },
         "assessment": {
           "questionId": "module-6-lesson-1",
@@ -2365,8 +2365,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-6-lesson-2",
-          "prompt": "A regular polygon has perimeter 24 cm and apothem 3 cm. Find its area in square centimeters."
+          "sourceLesson": "module-6-lesson-2",
+          "prompt": "A regular hexagon has side length 6 cm. A square shares one whole side with it. The interiors do not overlap. Sketch the figure. Mark the hexagon center, one radius and an apothem. Find the central angle and the exact area of the combined figure."
         },
         "assessment": {
           "questionId": "module-6-lesson-2",
@@ -2405,8 +2405,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-6-lesson-3",
-          "prompt": "A sector has central angle 90 degrees in a circle of radius 6 cm. Its area is k times pi square centimeters. Find k."
+          "sourceLesson": "module-6-lesson-3",
+          "prompt": "A sprinkler waters a 120° sector up to 9 m from its pivot. A screen blocks the part within 3 m of the pivot. Sketch the watered region. Find its exact area and the fraction of the original sector that receives water."
         },
         "assessment": {
           "questionId": "module-6-lesson-3",
@@ -2462,8 +2462,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-6-lesson-4",
-          "prompt": "A closed rectangular prism has dimensions 2 cm by 3 cm by 4 cm. Find its surface area in square centimeters."
+          "sourceLesson": "module-6-lesson-4",
+          "prompt": "An open cylindrical container has radius 4 cm and height 6 cm. Draw a net and find the total area of material. Compare it with the surface area of a sphere of radius 4 cm. Ignore thickness and seams."
         },
         "assessment": {
           "questionId": "module-6-lesson-4",
@@ -2488,7 +2488,7 @@
         "Example 5 — Surface Area of Cones"
       ],
       "dailyPhases": {
-        "warmUp": "A closed rectangular prism has dimensions 2 cm by 3 cm by 4 cm. Find its surface area in square centimeters.",
+        "warmUp": "Explain the first step in Example 1 — Surface Area of Prisms. Why does that step work?",
         "conceptDevelopment": {
           "sourceLesson": "module-6-lesson-4",
           "workedExamples": [
@@ -2548,8 +2548,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-6-lesson-5",
-          "prompt": "A rectangle of width 3 cm and height 5 cm rotates about the line containing one of its height sides. The result is a cylinder. Find its radius in centimeters."
+          "sourceLesson": "module-6-lesson-5",
+          "prompt": "A right triangle has legs of 8 cm and 6 cm. Rotate the triangle one full turn about the 8 cm leg. Name and sketch the solid. Slice it halfway up its height with a plane perpendicular to the axis. Describe the cross section and find its area."
         },
         "assessment": {
           "questionId": "module-6-lesson-5",
@@ -2589,8 +2589,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-6-lesson-6",
-          "prompt": "A pyramid has base area 30 square centimeters and perpendicular height 6 cm. Find its volume in cubic centimeters."
+          "sourceLesson": "module-6-lesson-6",
+          "prompt": "A model has a rectangular prism with base 5 cm by 6 cm and height 7 cm. A pyramid sits on the entire top face. Its perpendicular height is 3 cm. Draw the model and find the total volume. Explain why the same base area works twice."
         },
         "assessment": {
           "questionId": "module-6-lesson-6",
@@ -2653,8 +2653,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-6-lesson-7",
-          "prompt": "A cone has radius 3 cm and height 4 cm. Its volume is k times pi cubic centimeters. Find k."
+          "sourceLesson": "module-6-lesson-7",
+          "prompt": "A solid consists of a cylinder with a cone on top. Both have radius 4 cm. The cylinder height is 6 cm and the cone height is 9 cm. Find the exact total volume. Find the height of a cylinder with the same radius and total volume."
         },
         "assessment": {
           "questionId": "module-6-lesson-7",
@@ -2694,8 +2694,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-6-lesson-8",
-          "prompt": "Two similar solids have corresponding length ratio small:large = 2:3. The smaller volume is 16 cubic centimeters. Find the larger volume in cubic centimeters."
+          "sourceLesson": "module-6-lesson-8",
+          "prompt": "A small cube has surface area 54 cm² and volume 27 cm³. A larger cube has surface area 150 cm². Find the length scale factor from the smaller cube to the larger cube. Predict the larger volume and check it using the larger edge length."
         },
         "assessment": {
           "questionId": "module-6-lesson-8",
@@ -2734,8 +2734,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-6-lesson-9",
-          "prompt": "An object has mass 120 g and volume 15 cubic centimeters. Find its density in grams per cubic centimeter."
+          "sourceLesson": "module-6-lesson-9",
+          "prompt": "Two districts do not overlap. East has 1,200 people in 8 km². West has 1,800 people in 15 km². Compare the population densities. Find their combined density to the nearest tenth of a person per square kilometer. Explain why the simple mean of the two densities gives a different result."
         },
         "assessment": {
           "questionId": "module-6-lesson-9",
@@ -2923,8 +2923,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-7-lesson-1",
-          "prompt": "A fair coin is tossed and a six-sided die is rolled. How many outcomes are in the sample space?"
+          "sourceLesson": "module-7-lesson-1",
+          "prompt": "A game uses a spinner with sectors A, B and C. Spin twice and record the letters in order. Show the sample space in a table or tree. Explain the count. Then classify the sample space if the only recorded value is the exact time in seconds for a spin. Assume every real time from 1 to 4 seconds is possible."
         },
         "assessment": {
           "questionId": "module-7-lesson-1",
@@ -2964,8 +2964,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-7-lesson-2",
-          "prompt": "A code consists of one letter from A, B and C followed by one digit from 0, 1, 2 and 3. Select a code at random. All codes are equally likely. What is the probability that the letter is A and the digit is even?"
+          "sourceLesson": "module-7-lesson-2",
+          "prompt": "Select an integer uniformly from 1 through 15. Event A means a multiple of 3. Event B means a number greater than 9. Draw a Venn diagram. Find the probability that both events occur. Find the probability that at least one occurs and the probability that neither occurs."
         },
         "assessment": {
           "questionId": "module-7-lesson-2",
@@ -3005,8 +3005,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-7-lesson-3",
-          "prompt": "A point is chosen uniformly on a line segment of length 10 cm. What is the probability it lies in a specified subsegment of length 3 cm?"
+          "sourceLesson": "module-7-lesson-3",
+          "prompt": "A dart lands uniformly on a rectangular board 16 cm wide and 12 cm tall. A circle of radius 4 cm is centered on the board. Draw the board. Find the exact probability of landing inside the circle. Explain whether the same calculation works if darts tend to land near the center."
         },
         "assessment": {
           "questionId": "module-7-lesson-3",
@@ -3032,7 +3032,7 @@
         "Example 5 — Assumptions in Geometric Probability"
       ],
       "dailyPhases": {
-        "warmUp": "A point is chosen uniformly on a line segment of length 10 cm. What is the probability it lies in a specified subsegment of length 3 cm?",
+        "warmUp": "Explain the first step in Example 1 — Length-Based Probability. Why does that step work?",
         "conceptDevelopment": {
           "sourceLesson": "module-7-lesson-3",
           "workedExamples": [
@@ -3109,8 +3109,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-7-lesson-4",
-          "prompt": "A committee of 2 is selected from 5 students. Order does not matter. How many committees are possible?"
+          "sourceLesson": "module-7-lesson-4",
+          "prompt": "A club chooses a committee of 3 from 6 members. Each committee is equally likely. Find the probability that two specified members both join the committee. Then count the possible assignments of a chair, a recorder and a treasurer from the same 6 people. Each person can hold one role. Explain the change in counting method."
         },
         "assessment": {
           "questionId": "module-7-lesson-4",
@@ -3150,8 +3150,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-7-lesson-5",
-          "prompt": "A bag contains 3 red balls and 2 blue balls. Two balls are drawn without replacement. Find the probability both are red."
+          "sourceLesson": "module-7-lesson-5",
+          "prompt": "A bag contains 3 blue and 4 green counters. Draw twice, uniformly each time. Find the probability of blue first and green second if the first counter is replaced and the bag is mixed. Repeat without replacement. Explain when the draws are independent."
         },
         "assessment": {
           "questionId": "module-7-lesson-5",
@@ -3191,8 +3191,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-7-lesson-6",
-          "prompt": "For events A and B, P(A) = 0.4, P(B) = 0.3, and P(A and B) = 0.1. Find P(A or B)."
+          "sourceLesson": "module-7-lesson-6",
+          "prompt": "Of 50 students, 22 study drama, 26 study music and 8 study both. Draw a Venn diagram. Are the events mutually exclusive? For a uniformly selected student, find the probability of studying at least one subject and the probability of studying neither."
         },
         "assessment": {
           "questionId": "module-7-lesson-6",
@@ -3254,8 +3254,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-7-lesson-7",
-          "prompt": "In a group of 20 students, 8 play soccer. Of those 8, 6 also play basketball. Find the probability that a student plays basketball given that the student plays soccer."
+          "sourceLesson": "module-7-lesson-7",
+          "prompt": "A school has 40 bicycles. Of these, 24 have lights, 20 have baskets and 8 have both. Select one bicycle uniformly. Find the probability of a basket given lights. Find the probability of lights given a basket. Determine whether lights and baskets are independent."
         },
         "assessment": {
           "questionId": "module-7-lesson-7",
@@ -3295,8 +3295,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-7-lesson-8",
-          "prompt": "A two-way table records 12 bus riders and 8 walkers in grade 10, and 9 bus riders and 11 walkers in grade 11. How many students in the whole table ride the bus?"
+          "sourceLesson": "module-7-lesson-8",
+          "prompt": "Class A has 24 students and 9 walk to school. Class B has 16 students and 6 walk to school. All other students ride a bus. Make a two-way frequency table with totals. Give each row as relative frequencies. If one student is selected uniformly, determine whether walking and class membership are independent."
         },
         "assessment": {
           "questionId": "module-7-lesson-8",
@@ -3440,8 +3440,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-8-lesson-1",
-          "prompt": "A relation contains (1, 3), (2, 5), and (3, 7). It defines a function f. Find f(2)."
+          "sourceLesson": "module-8-lesson-1",
+          "prompt": "A function f has exactly the pairs (−2, 4), (0, 4), (1, 7) and (3, 9). Its codomain is {4, 7, 9, 11}. Plot the graph. State the domain and range. Decide if f is one-to-one, onto and discrete. Justify each decision."
         },
         "assessment": {
           "questionId": "module-8-lesson-1",
@@ -3480,8 +3480,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-8-lesson-2",
-          "prompt": "Find the x-intercept of y = 2x - 6. Enter its x-coordinate."
+          "sourceLesson": "module-8-lesson-2",
+          "prompt": "Consider f(x) = x² − 9 for all real x. Find both x-intercepts and the y-intercept. Use substitution to test symmetry. Use the outputs at x = 0, 1 and 2 to decide whether the function is linear. Sketch the graph."
         },
         "assessment": {
           "questionId": "module-8-lesson-2",
@@ -3506,7 +3506,7 @@
         "Example 6 — Interpret Intercepts in Context"
       ],
       "dailyPhases": {
-        "warmUp": "Find the x-intercept of y = 2x - 6. Enter its x-coordinate.",
+        "warmUp": "Explain the first step in Example 1 — Identify Linear Functions. Why does that step work?",
         "conceptDevelopment": {
           "sourceLesson": "module-8-lesson-2",
           "workedExamples": [
@@ -3565,8 +3565,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-8-lesson-3",
-          "prompt": "The function f(x) = (x - 2) squared + 3 has a global minimum. Find its minimum value."
+          "sourceLesson": "module-8-lesson-3",
+          "prompt": "A smooth graph rises to (−3, 5), falls to (0, −2), rises to (2, 3) and then falls. These are its only turns. Both ends fall without bound. Sketch a possible graph. List its local extrema. Decide which are absolute extrema and describe both ends."
         },
         "assessment": {
           "questionId": "module-8-lesson-3",
@@ -3622,8 +3622,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-8-lesson-4",
-          "prompt": "Compare f(x) = 2x + 1 and g(x) = x squared at x = 3. Find g(3) - f(3)."
+          "sourceLesson": "module-8-lesson-4",
+          "prompt": "A linear function f passes through the table entries (−1, 1), (0, 2) and (2, 4). Let g(x) = x². Both domains are all real numbers. Sketch both graphs. Find their intersections. Give the interval where f is greater than g and explain the comparison."
         },
         "assessment": {
           "questionId": "module-8-lesson-4",
@@ -3662,8 +3662,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-8-lesson-5",
-          "prompt": "The line y = -2x + 4 is the boundary of y <= -2x + 4. Find the y-coordinate of the boundary point with x = 1."
+          "sourceLesson": "module-8-lesson-5",
+          "prompt": "A shop sells pencils for 2 dollars each and notebooks for 3 dollars each. A buyer has 18 dollars. Let x count pencils and y count notebooks. Write and graph the constraints. State which points represent purchases. Test the pairs (3, 4) and (2, 5)."
         },
         "assessment": {
           "questionId": "module-8-lesson-5",
@@ -3724,8 +3724,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-8-lesson-6",
-          "prompt": "The greatest-integer function floor(x) gives the greatest integer less than or equal to x. Find floor(-1.2)."
+          "sourceLesson": "module-8-lesson-6",
+          "prompt": "For −2 ≤ x < 2, define f(x) = floor(x) + 2. The floor is the greatest integer that does not exceed x. Write one rule for each constant piece. Sketch the graph with open and closed endpoints. Find f(−0.1), f(0) and the range."
         },
         "assessment": {
           "questionId": "module-8-lesson-6",
@@ -3765,8 +3765,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-8-lesson-7",
-          "prompt": "Let f(x) = x squared and g(x) = 2f(x - 1) + 3. Find g(3)."
+          "sourceLesson": "module-8-lesson-7",
+          "prompt": "Start with f(x) = |x|. Shift the graph 3 units left, stretch it vertically by a factor of 2, reflect it across the x-axis and move it up 4 units. Write the new rule. Sketch the graph and label the vertex and x-intercepts."
         },
         "assessment": {
           "questionId": "module-8-lesson-7",
@@ -3857,8 +3857,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-9-lesson-1",
-          "prompt": "Solve 3(x - 2) + 4 = 16. Enter x."
+          "sourceLesson": "module-9-lesson-1",
+          "prompt": "Solve 5(2x − 3) − 4x = 3(x + 2). Explain why the same operation on both sides preserves equality. Check your solution."
         },
         "assessment": {
           "questionId": "module-9-lesson-1",
@@ -3898,8 +3898,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-9-lesson-2",
-          "prompt": "Solve absolute value of (2x - 3) = 7. Enter the larger solution."
+          "sourceLesson": "module-9-lesson-2",
+          "prompt": "A machine cuts rods to a target length of 48 cm. The length can differ from the target by at most 1.5 cm. Write an absolute value inequality. Solve it and draw the solution on a number line."
         },
         "assessment": {
           "questionId": "module-9-lesson-2",
@@ -3939,8 +3939,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-9-lesson-3",
-          "prompt": "A line passes through (1, 4) and (3, 10). Find its slope."
+          "sourceLesson": "module-9-lesson-3",
+          "prompt": "A tank has 42 liters of water after 2 minutes and 18 liters after 8 minutes. The rate of change is constant. Write the volume V in terms of time t in point-slope, slope-intercept and standard forms. Interpret the slope and vertical intercept."
         },
         "assessment": {
           "questionId": "module-9-lesson-3",
@@ -3966,7 +3966,7 @@
         "Example 5 — Write Equations in Point-Slope Form Given Slope and Point"
       ],
       "dailyPhases": {
-        "warmUp": "A line passes through (1, 4) and (3, 10). Find its slope.",
+        "warmUp": "Explain the first step in Example 1 — Write Equations in Standard Form. Why does that step work?",
         "conceptDevelopment": {
           "sourceLesson": "module-9-lesson-3",
           "workedExamples": [
@@ -4043,8 +4043,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-9-lesson-4",
-          "prompt": "The lines y = x + 1 and y = -x + 5 intersect. Find the x-coordinate of the intersection."
+          "sourceLesson": "module-9-lesson-4",
+          "prompt": "Graph y = 2x + 1 and x + y = 7 on one grid. Mark the solution. Classify the system and explain your choice."
         },
         "assessment": {
           "questionId": "module-9-lesson-4",
@@ -4084,8 +4084,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-9-lesson-5",
-          "prompt": "Solve the system 2x + y = 11 and x - y = 1. Enter x."
+          "sourceLesson": "module-9-lesson-5",
+          "prompt": "A theater sold 23 tickets for 145 dollars. Adult tickets cost 8 dollars and child tickets cost 5 dollars. Write a system. Solve by substitution and check the result."
         },
         "assessment": {
           "questionId": "module-9-lesson-5",
@@ -4125,8 +4125,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-9-lesson-6",
-          "prompt": "For the system y >= 2x and y <= 6, set x = 2. Find the least permitted value of y."
+          "sourceLesson": "module-9-lesson-6",
+          "prompt": "Graph y > x − 2 and y ≤ −x + 4 on one grid. Shade their common region. Decide whether (1, 3) and (3, 1) belong to it. Explain."
         },
         "assessment": {
           "questionId": "module-9-lesson-6",
@@ -4189,8 +4189,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-9-lesson-7",
-          "prompt": "Maximize P = 3x + 2y subject to x >= 0, y >= 0, and x + y <= 4. Enter the maximum value of P."
+          "sourceLesson": "module-9-lesson-7",
+          "prompt": "A shop makes x stools and y benches. It has 14 hours. A stool takes 2 hours and a bench takes 3 hours. The shop can ship at most 6 items. Profit is 9 dollars per stool and 12 dollars per bench. Graph the constraints and justify the greatest profit for whole items."
         },
         "assessment": {
           "questionId": "module-9-lesson-7",
@@ -4229,8 +4229,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-9-lesson-8",
-          "prompt": "Solve x + y + z = 6, x - y = 0, and z = 2. Enter x."
+          "sourceLesson": "module-9-lesson-8",
+          "prompt": "Solve x + y + z = 12, 2x − y + z = 9 and x + y − z = 2. Show an elimination step. Verify the ordered triple."
         },
         "assessment": {
           "questionId": "module-9-lesson-8",
@@ -4271,8 +4271,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-9-lesson-9",
-          "prompt": "The graphs y = absolute value of (x - 2) and y = 3 intersect twice. Find the smaller intersection x-coordinate."
+          "sourceLesson": "module-9-lesson-9",
+          "prompt": "Graph y = |2x + 4| and y = 6 on one grid. Use the graph to solve |2x + 4| = 6 and |2x + 4| < 6. Explain which endpoints to include."
         },
         "assessment": {
           "questionId": "module-9-lesson-9",
@@ -4458,8 +4458,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-10-lesson-1",
-          "prompt": "Simplify x cubed times x to the fourth power as x to the power n. Find n."
+          "sourceLesson": "module-10-lesson-1",
+          "prompt": "A rectangle has side lengths 3a²b and 4ab³ centimeters, with a and b positive. Find its area as one monomial. Explain how the exponents change. Check the area for a = 2 and b = 1."
         },
         "assessment": {
           "questionId": "module-10-lesson-1",
@@ -4499,8 +4499,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-10-lesson-2",
-          "prompt": "For nonzero x, simplify x to the eighth power divided by x cubed as x to the power n. Find n."
+          "sourceLesson": "module-10-lesson-2",
+          "prompt": "Simplify (18m⁷n⁴)/(6m²n⁴). State all restrictions from the original fraction. Explain why the restrictions matter after simplification."
         },
         "assessment": {
           "questionId": "module-10-lesson-2",
@@ -4540,8 +4540,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-10-lesson-3",
-          "prompt": "Evaluate 2 to the power -3."
+          "sourceLesson": "module-10-lesson-3",
+          "prompt": "Simplify (2a⁻²b³)/(4ab⁻¹) using only positive exponents. State all restrictions. Check your expression at a = 2 and b = 4."
         },
         "assessment": {
           "questionId": "module-10-lesson-3",
@@ -4598,8 +4598,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-10-lesson-4",
-          "prompt": "Evaluate 27 to the power 2/3."
+          "sourceLesson": "module-10-lesson-4",
+          "prompt": "Write 32^(3/5) and 16^(3/4) in radical form. Evaluate each one. Explain why the results agree."
         },
         "assessment": {
           "questionId": "module-10-lesson-4",
@@ -4640,8 +4640,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-10-lesson-5",
-          "prompt": "Write the square root of 72 as a times the square root of 2, where a is positive. Find a."
+          "sourceLesson": "module-10-lesson-5",
+          "prompt": "Simplify √12 · √18 and √150 / √5. Show the product and quotient rules. Explain why the remaining radicals cannot be simplified further."
         },
         "assessment": {
           "questionId": "module-10-lesson-5",
@@ -4668,7 +4668,7 @@
         "Example 5 — Cube Roots and Higher Index Radicals"
       ],
       "dailyPhases": {
-        "warmUp": "Write the square root of 72 as a times the square root of 2, where a is positive. Find a.",
+        "warmUp": "Explain the first step in Example 1 — Simplifying Square Roots. Why does that step work?",
         "conceptDevelopment": {
           "sourceLesson": "module-10-lesson-5",
           "workedExamples": [
@@ -4749,8 +4749,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-10-lesson-6",
-          "prompt": "Simplify 3 times the square root of 5 plus 2 times the square root of 5 as a times the square root of 5. Find a."
+          "sourceLesson": "module-10-lesson-6",
+          "prompt": "Simplify 2√18 − √8 + 3√5. Explain which terms combine. Then multiply the result by √2 and simplify."
         },
         "assessment": {
           "questionId": "module-10-lesson-6",
@@ -4790,8 +4790,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-10-lesson-7",
-          "prompt": "Solve 3 to the power (x + 1) = 81. Enter x."
+          "sourceLesson": "module-10-lesson-7",
+          "prompt": "An online game starts with 120 players. The player count doubles every 3 hours. Write a model for the number of players after t hours. Use a common base to find when the model reaches 1,920 players. Verify your answer."
         },
         "assessment": {
           "questionId": "module-10-lesson-7",
@@ -4928,8 +4928,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-11-lesson-1",
-          "prompt": "Add (3x squared + 2x - 1) and (x squared - 5x + 4). Find the coefficient of x in the result."
+          "sourceLesson": "module-11-lesson-1",
+          "prompt": "Let A = 2x³ − 5x + 4 and B = 3x² − 4x + 9. Write A − B in standard form. Classify the result by degree and number of terms. Give its leading coefficient."
         },
         "assessment": {
           "questionId": "module-11-lesson-1",
@@ -4955,7 +4955,7 @@
         "Example 5 — Polynomials with Multiple Variables"
       ],
       "dailyPhases": {
-        "warmUp": "Add (3x squared + 2x - 1) and (x squared - 5x + 4). Find the coefficient of x in the result.",
+        "warmUp": "Explain the first step in Example 1 — Classify Polynomials. Why does that step work?",
         "conceptDevelopment": {
           "sourceLesson": "module-11-lesson-1",
           "workedExamples": [
@@ -5015,8 +5015,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-11-lesson-2",
-          "prompt": "Expand 3x(2x squared - x + 4). Find the coefficient of x squared."
+          "sourceLesson": "module-11-lesson-2",
+          "prompt": "Expand −2t²(3t³ − 5t + 4) + 6t⁵. Combine like terms. Explain why the degree decreases."
         },
         "assessment": {
           "questionId": "module-11-lesson-2",
@@ -5056,8 +5056,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-11-lesson-3",
-          "prompt": "Expand (x + 2)(x + 3). Find the coefficient of x."
+          "sourceLesson": "module-11-lesson-3",
+          "prompt": "A rectangle has length (2x + 5) meters and width (x − 3) meters. State the possible values of x. Expand the area formula and verify it at x = 6."
         },
         "assessment": {
           "questionId": "module-11-lesson-3",
@@ -5097,8 +5097,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-11-lesson-4",
-          "prompt": "Expand (x - 4) squared. Find the coefficient of x."
+          "sourceLesson": "module-11-lesson-4",
+          "prompt": "Expand (2x − 3)² and (2x − 3)(2x + 3). Show the two linear terms in each expansion. Explain why only one result has a linear term."
         },
         "assessment": {
           "questionId": "module-11-lesson-4",
@@ -5157,8 +5157,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-11-lesson-5",
-          "prompt": "Factor 6x squared + 9x as 3x(ax + b). Find a."
+          "sourceLesson": "module-11-lesson-5",
+          "prompt": "Factor 18p⁴q² − 12p³q³ + 30p²q by taking out the greatest common monomial with positive coefficient. Explain why it is greatest. Check by expanding."
         },
         "assessment": {
           "questionId": "module-11-lesson-5",
@@ -5198,8 +5198,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-11-lesson-6",
-          "prompt": "Factor x squared + 7x + 12 as (x + a)(x + b), where 0 < a < b. Find a."
+          "sourceLesson": "module-11-lesson-6",
+          "prompt": "Factor x² − 5x − 24 over the integers. Explain how the signs determine your choice of factors. Verify the result by multiplication."
         },
         "assessment": {
           "questionId": "module-11-lesson-6",
@@ -5239,8 +5239,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-11-lesson-7",
-          "prompt": "Factor x squared - 25 as (x - a)(x + a), where a is positive. Find a."
+          "sourceLesson": "module-11-lesson-7",
+          "prompt": "Factor 16x⁴ − 81 completely over the integers. Show each difference of squares. Explain why the remaining quadratic factor cannot split into integer linear factors."
         },
         "assessment": {
           "questionId": "module-11-lesson-7",
@@ -5330,8 +5330,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-12-lesson-1",
-          "prompt": "Find the x-coordinate of the vertex of y = x squared - 6x + 5."
+          "sourceLesson": "module-12-lesson-1",
+          "prompt": "Sketch y = −x² + 4x + 5. Label the vertex, axis of symmetry and all intercepts. Describe what happens at both ends of the graph."
         },
         "assessment": {
           "questionId": "module-12-lesson-1",
@@ -5371,8 +5371,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-12-lesson-2",
-          "prompt": "The graph of y = x squared is shifted 4 units right and 2 units down. Find the y-coordinate of its new vertex."
+          "sourceLesson": "module-12-lesson-2",
+          "prompt": "Compare y = −3(x + 2)² + 1 with y = x². Describe all transformations. Map the points (−1, 1), (0, 0) and (1, 1) to the new graph and sketch it."
         },
         "assessment": {
           "questionId": "module-12-lesson-2",
@@ -5412,8 +5412,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-12-lesson-3",
-          "prompt": "The graph y = x squared - 4 crosses the x-axis twice. Find the positive x-intercept."
+          "sourceLesson": "module-12-lesson-3",
+          "prompt": "Graph y = x² − 2x − 3 using a table for integer x from −2 to 4. Use the graph to solve x² − 2x − 3 = 0. Predict how many real solutions remain if the graph shifts up 5 units. Explain."
         },
         "assessment": {
           "questionId": "module-12-lesson-3",
@@ -5453,8 +5453,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-12-lesson-4",
-          "prompt": "Solve x squared - 5x + 6 = 0 by factoring. Enter the smaller solution."
+          "sourceLesson": "module-12-lesson-4",
+          "prompt": "Solve 2x² + x = 6 by factoring. Explain when the zero product property applies. Verify both roots in the original equation."
         },
         "assessment": {
           "questionId": "module-12-lesson-4",
@@ -5480,7 +5480,7 @@
         "Example 5 — Real-World Problems"
       ],
       "dailyPhases": {
-        "warmUp": "Solve x squared - 5x + 6 = 0 by factoring. Enter the smaller solution.",
+        "warmUp": "Explain the first step in Example 1 — Solve Equations with Squares and Simple Factors. Why does that step work?",
         "conceptDevelopment": {
           "sourceLesson": "module-12-lesson-4",
           "workedExamples": [
@@ -5541,8 +5541,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-12-lesson-5",
-          "prompt": "Complete the square: x squared + 6x + c = (x + 3) squared. Find c."
+          "sourceLesson": "module-12-lesson-5",
+          "prompt": "Solve x² − 8x + 7 = 0 by completing the square. Show how you keep the equation balanced. Use the square form to identify the vertex of y = x² − 8x + 7."
         },
         "assessment": {
           "questionId": "module-12-lesson-5",
@@ -5602,8 +5602,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-12-lesson-6",
-          "prompt": "For 2x squared - 3x - 2 = 0, calculate the discriminant b squared - 4ac."
+          "sourceLesson": "module-12-lesson-6",
+          "prompt": "Use the quadratic formula to solve 3x² + 4x − 2 = 0. Explain what the discriminant tells you about the number and type of roots. Give exact answers."
         },
         "assessment": {
           "questionId": "module-12-lesson-6",
@@ -5642,8 +5642,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-12-lesson-7",
-          "prompt": "Solve y = x squared and y = x + 2 together. Find the larger intersection x-coordinate."
+          "sourceLesson": "module-12-lesson-7",
+          "prompt": "Graph y = x² − 2 and y = 2x + 1 on the same grid. Label both intersections. Confirm each ordered pair by solving the system algebraically."
         },
         "assessment": {
           "questionId": "module-12-lesson-7",
@@ -5682,8 +5682,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-12-lesson-8",
-          "prompt": "A quadratic model y = ax squared + bx + c passes through (0, 1), (1, 4), and (2, 9). Find a."
+          "sourceLesson": "module-12-lesson-8",
+          "prompt": "A table gives (0, 3), (1, 6), (2, 13) and (3, 24). Compare linear, exponential and quadratic models. Use differences and ratios to select a model. Find its equation and predict the output at x = 4."
         },
         "assessment": {
           "questionId": "module-12-lesson-8",
@@ -5723,8 +5723,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-12-lesson-9",
-          "prompt": "Let f(x) = x + 1 and g(x) = x squared. Find the composition f(g(3))."
+          "sourceLesson": "module-12-lesson-9",
+          "prompt": "Let f(x) = x − 2 and g(x) = x² + 1. Write rules for f + g, f − g, f(g(x)) and g(f(x)). Evaluate both compositions at 4. Explain why order matters."
         },
         "assessment": {
           "questionId": "module-12-lesson-9",
@@ -5910,8 +5910,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-13-lesson-1",
-          "prompt": "For an acute angle theta, sin(theta) = 3/5. Find cos(theta)."
+          "sourceLesson": "module-13-lesson-1",
+          "prompt": "The terminal side of θ lies in quadrant III and cos θ = −12/13. Use identities to find sin θ, tan θ, sec θ and csc θ. Justify each sign."
         },
         "assessment": {
           "questionId": "module-13-lesson-1",
@@ -5952,8 +5952,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-13-lesson-2",
-          "prompt": "For an angle where cos(theta) is nonzero, sin(theta)/cos(theta) = tan(theta). If sin(theta) = 3/5 and cos(theta) = 4/5, find tan(theta)."
+          "sourceLesson": "module-13-lesson-2",
+          "prompt": "Prove that (1 − cos² θ)/sin θ = sin θ by transforming the left side. State the common domain. Explain why testing a single angle cannot prove the identity."
         },
         "assessment": {
           "questionId": "module-13-lesson-2",
@@ -5993,8 +5993,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-13-lesson-3",
-          "prompt": "Use a difference identity to evaluate [cos(60° − 30°)]²."
+          "sourceLesson": "module-13-lesson-3",
+          "prompt": "Find the exact values of sin 75° and sin 15° using 45° and 30°. Show both identities. Explain why the values differ."
         },
         "assessment": {
           "questionId": "module-13-lesson-3",
@@ -6053,8 +6053,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-13-lesson-4",
-          "prompt": "For an acute angle theta, sin(theta) = 3/5 and cos(theta) = 4/5. Find sin(2 theta)."
+          "sourceLesson": "module-13-lesson-4",
+          "prompt": "Let 90° < θ < 180° and sin θ = 4/5. Find cos θ, sin(2θ), cos(2θ) and cos(θ/2). Explain how you chose the signs of the square roots."
         },
         "assessment": {
           "questionId": "module-13-lesson-4",
@@ -6096,8 +6096,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-13-lesson-5",
-          "prompt": "Solve sin(theta) = 1/2 for 0 <= theta < 360 degrees. Enter the larger solution in degrees."
+          "sourceLesson": "module-13-lesson-5",
+          "prompt": "Solve 2cos² θ − cos θ − 1 = 0 for 0° ≤ θ < 360°. Then describe all real solutions in degrees. Explain how the endpoints affect the list."
         },
         "assessment": {
           "questionId": "module-13-lesson-5",

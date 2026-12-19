@@ -43,6 +43,19 @@ export async function POST(request: Request) {
       }),
     );
   } catch (error) {
+    if (
+      error instanceof ConvexError &&
+      (error.data === "replay_conflict" || error.data === "phase_completed")
+    )
+      return NextResponse.json(
+        { error: "Your saved work has changed. Reload the lesson before you continue." },
+        { status: 409 },
+      );
+    if (error instanceof ConvexError && error.data === "invalid_answer")
+      return NextResponse.json(
+        { error: "Check the answer format. A fraction must have a nonzero denominator." },
+        { status: 400 },
+      );
     return NextResponse.json(
       {
         error:

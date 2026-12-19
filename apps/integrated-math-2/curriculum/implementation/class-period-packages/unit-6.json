@@ -32,8 +32,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-6-lesson-1",
-          "prompt": "A trapezoid has parallel bases 6 cm and 10 cm and perpendicular height 4 cm. Find its area in square centimeters."
+          "sourceLesson": "module-6-lesson-1",
+          "prompt": "A kite has perpendicular diagonals of 14 cm and 16 cm. A trapezoid has parallel bases of 12 cm and 20 cm and height 7 cm. Sketch both shapes. Determine whether they have equal areas. Explain how the dimensions enter each calculation."
         },
         "assessment": {
           "questionId": "module-6-lesson-1",
@@ -72,8 +72,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-6-lesson-2",
-          "prompt": "A regular polygon has perimeter 24 cm and apothem 3 cm. Find its area in square centimeters."
+          "sourceLesson": "module-6-lesson-2",
+          "prompt": "A regular hexagon has side length 6 cm. A square shares one whole side with it. The interiors do not overlap. Sketch the figure. Mark the hexagon center, one radius and an apothem. Find the central angle and the exact area of the combined figure."
         },
         "assessment": {
           "questionId": "module-6-lesson-2",
@@ -112,8 +112,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-6-lesson-3",
-          "prompt": "A sector has central angle 90 degrees in a circle of radius 6 cm. Its area is k times pi square centimeters. Find k."
+          "sourceLesson": "module-6-lesson-3",
+          "prompt": "A sprinkler waters a 120° sector up to 9 m from its pivot. A screen blocks the part within 3 m of the pivot. Sketch the watered region. Find its exact area and the fraction of the original sector that receives water."
         },
         "assessment": {
           "questionId": "module-6-lesson-3",
@@ -169,8 +169,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-6-lesson-4",
-          "prompt": "A closed rectangular prism has dimensions 2 cm by 3 cm by 4 cm. Find its surface area in square centimeters."
+          "sourceLesson": "module-6-lesson-4",
+          "prompt": "An open cylindrical container has radius 4 cm and height 6 cm. Draw a net and find the total area of material. Compare it with the surface area of a sphere of radius 4 cm. Ignore thickness and seams."
         },
         "assessment": {
           "questionId": "module-6-lesson-4",
@@ -195,7 +195,7 @@
         "Example 5 — Surface Area of Cones"
       ],
       "dailyPhases": {
-        "warmUp": "A closed rectangular prism has dimensions 2 cm by 3 cm by 4 cm. Find its surface area in square centimeters.",
+        "warmUp": "Explain the first step in Example 1 — Surface Area of Prisms. Why does that step work?",
         "conceptDevelopment": {
           "sourceLesson": "module-6-lesson-4",
           "workedExamples": [
@@ -255,8 +255,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-6-lesson-5",
-          "prompt": "A rectangle of width 3 cm and height 5 cm rotates about the line containing one of its height sides. The result is a cylinder. Find its radius in centimeters."
+          "sourceLesson": "module-6-lesson-5",
+          "prompt": "A right triangle has legs of 8 cm and 6 cm. Rotate the triangle one full turn about the 8 cm leg. Name and sketch the solid. Slice it halfway up its height with a plane perpendicular to the axis. Describe the cross section and find its area."
         },
         "assessment": {
           "questionId": "module-6-lesson-5",
@@ -296,8 +296,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-6-lesson-6",
-          "prompt": "A pyramid has base area 30 square centimeters and perpendicular height 6 cm. Find its volume in cubic centimeters."
+          "sourceLesson": "module-6-lesson-6",
+          "prompt": "A model has a rectangular prism with base 5 cm by 6 cm and height 7 cm. A pyramid sits on the entire top face. Its perpendicular height is 3 cm. Draw the model and find the total volume. Explain why the same base area works twice."
         },
         "assessment": {
           "questionId": "module-6-lesson-6",
@@ -360,8 +360,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-6-lesson-7",
-          "prompt": "A cone has radius 3 cm and height 4 cm. Its volume is k times pi cubic centimeters. Find k."
+          "sourceLesson": "module-6-lesson-7",
+          "prompt": "A solid consists of a cylinder with a cone on top. Both have radius 4 cm. The cylinder height is 6 cm and the cone height is 9 cm. Find the exact total volume. Find the height of a cylinder with the same radius and total volume."
         },
         "assessment": {
           "questionId": "module-6-lesson-7",
@@ -401,8 +401,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-6-lesson-8",
-          "prompt": "Two similar solids have corresponding length ratio small:large = 2:3. The smaller volume is 16 cubic centimeters. Find the larger volume in cubic centimeters."
+          "sourceLesson": "module-6-lesson-8",
+          "prompt": "A small cube has surface area 54 cm² and volume 27 cm³. A larger cube has surface area 150 cm². Find the length scale factor from the smaller cube to the larger cube. Predict the larger volume and check it using the larger edge length."
         },
         "assessment": {
           "questionId": "module-6-lesson-8",
@@ -441,8 +441,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-6-lesson-9",
-          "prompt": "An object has mass 120 g and volume 15 cubic centimeters. Find its density in grams per cubic centimeter."
+          "sourceLesson": "module-6-lesson-9",
+          "prompt": "Two districts do not overlap. East has 1,200 people in 8 km². West has 1,800 people in 15 km². Compare the population densities. Find their combined density to the nearest tenth of a person per square kilometer. Explain why the simple mean of the two densities gives a different result."
         },
         "assessment": {
           "questionId": "module-6-lesson-9",

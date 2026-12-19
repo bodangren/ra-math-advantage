@@ -1,3 +1,4 @@
+import { numericAnswer } from "@math-platform/practice-core";
 import { z } from "zod";
 export const questionSchema = z
   .discriminatedUnion("kind", [
@@ -27,17 +28,11 @@ export const questionSchema = z
   );
 export type Question = z.infer<typeof questionSchema>;
 export function gradeQuestion(question: Question, answer: string) {
-  let correct = false;
-  if (question.kind === "choice")
-    correct = question.choices.some((choice) => choice.id === answer) && answer === question.answer;
-  else if (
-    /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:\/[+-]?(?:\d+(?:\.\d*)?|\.\d+))?$/.test(answer.trim())
-  ) {
-    const values = answer.trim().split("/").map(Number);
-    const value = values.length === 2 ? values[0] / values[1] : values[0];
-    correct =
-      Number.isFinite(value) && Math.abs(value - question.answer) <= (question.tolerance ?? 1e-9);
-  }
+  const value = numericAnswer(answer);
+  const correct =
+    question.kind === "choice"
+      ? question.choices.some((choice) => choice.id === answer) && answer === question.answer
+      : value !== undefined && Math.abs(value - question.answer) <= (question.tolerance ?? 1e-9);
   return {
     score: correct ? 1 : 0,
     maxScore: 1,

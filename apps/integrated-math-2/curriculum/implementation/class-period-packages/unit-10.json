@@ -34,8 +34,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-10-lesson-1",
-          "prompt": "Simplify x cubed times x to the fourth power as x to the power n. Find n."
+          "sourceLesson": "module-10-lesson-1",
+          "prompt": "A rectangle has side lengths 3a²b and 4ab³ centimeters, with a and b positive. Find its area as one monomial. Explain how the exponents change. Check the area for a = 2 and b = 1."
         },
         "assessment": {
           "questionId": "module-10-lesson-1",
@@ -75,8 +75,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-10-lesson-2",
-          "prompt": "For nonzero x, simplify x to the eighth power divided by x cubed as x to the power n. Find n."
+          "sourceLesson": "module-10-lesson-2",
+          "prompt": "Simplify (18m⁷n⁴)/(6m²n⁴). State all restrictions from the original fraction. Explain why the restrictions matter after simplification."
         },
         "assessment": {
           "questionId": "module-10-lesson-2",
@@ -116,8 +116,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-10-lesson-3",
-          "prompt": "Evaluate 2 to the power -3."
+          "sourceLesson": "module-10-lesson-3",
+          "prompt": "Simplify (2a⁻²b³)/(4ab⁻¹) using only positive exponents. State all restrictions. Check your expression at a = 2 and b = 4."
         },
         "assessment": {
           "questionId": "module-10-lesson-3",
@@ -174,8 +174,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-10-lesson-4",
-          "prompt": "Evaluate 27 to the power 2/3."
+          "sourceLesson": "module-10-lesson-4",
+          "prompt": "Write 32^(3/5) and 16^(3/4) in radical form. Evaluate each one. Explain why the results agree."
         },
         "assessment": {
           "questionId": "module-10-lesson-4",
@@ -216,8 +216,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-10-lesson-5",
-          "prompt": "Write the square root of 72 as a times the square root of 2, where a is positive. Find a."
+          "sourceLesson": "module-10-lesson-5",
+          "prompt": "Simplify √12 · √18 and √150 / √5. Show the product and quotient rules. Explain why the remaining radicals cannot be simplified further."
         },
         "assessment": {
           "questionId": "module-10-lesson-5",
@@ -244,7 +244,7 @@
         "Example 5 — Cube Roots and Higher Index Radicals"
       ],
       "dailyPhases": {
-        "warmUp": "Write the square root of 72 as a times the square root of 2, where a is positive. Find a.",
+        "warmUp": "Explain the first step in Example 1 — Simplifying Square Roots. Why does that step work?",
         "conceptDevelopment": {
           "sourceLesson": "module-10-lesson-5",
           "workedExamples": [
@@ -325,8 +325,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-10-lesson-6",
-          "prompt": "Simplify 3 times the square root of 5 plus 2 times the square root of 5 as a times the square root of 5. Find a."
+          "sourceLesson": "module-10-lesson-6",
+          "prompt": "Simplify 2√18 − √8 + 3√5. Explain which terms combine. Then multiply the result by √2 and simplify."
         },
         "assessment": {
           "questionId": "module-10-lesson-6",
@@ -366,8 +366,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-10-lesson-7",
-          "prompt": "Solve 3 to the power (x + 1) = 81. Enter x."
+          "sourceLesson": "module-10-lesson-7",
+          "prompt": "An online game starts with 120 players. The player count doubles every 3 hours. Write a model for the number of players after t hours. Use a common base to find when the model reaches 1,920 players. Verify your answer."
         },
         "assessment": {
           "questionId": "module-10-lesson-7",

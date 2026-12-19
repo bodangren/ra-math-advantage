@@ -36,3 +36,12 @@ it("checks an intersection in 7.2 and disambiguates both squares",()=>{
  expect(questions["module-1-lesson-5"].prompt).toContain("every integer k");
  expect(questions["module-13-lesson-3"].prompt).toContain("[cos(60° − 30°)]²");
 });
+
+it("requires comparison of side lengths in 1.4 and makes the Hinge Theorem conditions explicit in 1.7",()=>{
+  const questions=JSON.parse(readFileSync(path.resolve(import.meta.dirname,"../../curriculum/questions.json"),"utf8"));
+  const sides=questions["module-1-lesson-4"];
+  expect(sides.prompt).toContain("opposite the longest side");
+  expect(sides.prompt).not.toContain("73");
+  expect(gradeQuestion(sides,"73").score).toBe(1);
+  expect(questions["module-1-lesson-7"].prompt).toContain("Each triangle has a 5 cm side and a 7 cm side");
+});

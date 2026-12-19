@@ -19,7 +19,7 @@ Students solve linear and absolute value equations and inequalities. They solve 
 ## Skills Developed
 
 - Use equivalent equations to solve for an unknown.
-- Write an equation for a line from points or a slope.
+- Write an equation for a line from two distinct points or a point and a slope.
 - Graph a system. Classify its solutions.
 - Use substitution and elimination in two and three variables.
 - Test vertices of a feasible region. Check whether a maximum or minimum exists.

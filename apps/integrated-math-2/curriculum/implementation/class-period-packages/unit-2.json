@@ -18,7 +18,7 @@
         "Example 2 — Apply Interior Angles to Real Polygons"
       ],
       "dailyPhases": {
-        "warmUp": "Two triangles have corresponding side lengths 5 cm and 7 cm. Their included angles are 40 degrees and 70 degrees. Which included angle belongs to the triangle with the longer third side? Enter the angle in degrees.",
+        "warmUp": "Each triangle has a 5 cm side and a 7 cm side. Their included angles are 40 degrees and 70 degrees. Which included angle belongs to the triangle with the longer third side? Enter the angle in degrees.",
         "conceptDevelopment": {
           "sourceLesson": "module-2-lesson-1",
           "workedExamples": [
@@ -32,8 +32,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-2-lesson-1",
-          "prompt": "Find the sum of the interior angles of a convex hexagon, in degrees."
+          "sourceLesson": "module-2-lesson-1",
+          "prompt": "A robot follows the sides of a regular convex polygon. At each vertex it turns left 24°. It completes one circuit. Find the number of sides, each interior angle and the sum of all interior angles. Verify the sum by a second method."
         },
         "assessment": {
           "questionId": "module-2-lesson-1",
@@ -73,8 +73,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-2-lesson-2",
-          "prompt": "ABCD is a parallelogram. Angle A is 68 degrees. Find angle B in degrees."
+          "sourceLesson": "module-2-lesson-2",
+          "prompt": "In parallelogram ABCD, angle A measures (4x + 11)° and angle D measures (2x + 13)°. Find x and all four angles. Use the parallel sides to justify the equation. Check the total."
         },
         "assessment": {
           "questionId": "module-2-lesson-2",
@@ -129,8 +129,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-2-lesson-3",
-          "prompt": "The diagonals of quadrilateral ABCD meet at E. AE = CE = 6, BE = 3x - 1, and DE = 11. Find x so the diagonals bisect each other and ABCD is a parallelogram."
+          "sourceLesson": "module-2-lesson-3",
+          "prompt": "Plot A = (−2, 1), B = (5, 0), C = (9, 5) and D = (2, 6) in order. Use the diagonal midpoints to decide whether ABCD is a parallelogram. Would the answer change if D moved to (3, 6)? Explain."
         },
         "assessment": {
           "questionId": "module-2-lesson-3",
@@ -170,8 +170,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-2-lesson-4",
-          "prompt": "A rectangle has diagonal length 13 cm and width 5 cm. Find its length in centimeters."
+          "sourceLesson": "module-2-lesson-4",
+          "prompt": "The diagonals of rectangle PQRS meet at H. PH = 3x − 4 centimeters and QH = x + 8 centimeters. Find x and both diagonal lengths. Explain why PH and QH must be equal."
         },
         "assessment": {
           "questionId": "module-2-lesson-4",
@@ -230,8 +230,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-2-lesson-5",
-          "prompt": "A rhombus has diagonals of lengths 6 cm and 8 cm. Find its side length in centimeters."
+          "sourceLesson": "module-2-lesson-5",
+          "prompt": "Plot P = (−8, 0), Q = (0, 6), R = (8, 0) and S = (0, −6) in order. Show that PQRS is a rhombus. Decide whether it is a square. Justify the decision with lengths."
         },
         "assessment": {
           "questionId": "module-2-lesson-5",
@@ -271,8 +271,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-2-lesson-6",
-          "prompt": "A trapezoid has parallel bases of lengths 9 cm and 15 cm. Find the length of its midsegment in centimeters."
+          "sourceLesson": "module-2-lesson-6",
+          "prompt": "In isosceles trapezoid ABCD, AB is parallel to CD. The bases AB and CD measure x + 6 and 2x centimeters. The midsegment is 21 cm long. Angle A measures 108°. Sketch the trapezoid. Find both base lengths and all four angles. Justify your results."
         },
         "assessment": {
           "questionId": "module-2-lesson-6",
@@ -298,7 +298,7 @@
         "Example 5 — Find Angle Measures in Kites"
       ],
       "dailyPhases": {
-        "warmUp": "A trapezoid has parallel bases of lengths 9 cm and 15 cm. Find the length of its midsegment in centimeters.",
+        "warmUp": "Explain the first step in Example 1 — Solve Problems with Trapezoids. Why does that step work?",
         "conceptDevelopment": {
           "sourceLesson": "module-2-lesson-6",
           "workedExamples": [

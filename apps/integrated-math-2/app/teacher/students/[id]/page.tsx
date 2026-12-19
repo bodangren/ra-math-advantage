@@ -39,6 +39,25 @@ export default async function StudentEvidence({
                 Score: {s.score} / {s.maxScore}
               </p>
               <p>{s.feedback}</p>
+              {s.unverifiedCheckpoint && (
+                <p>
+                  Check this saved score against the original question before you use it. The app
+                  could not verify the record.
+                </p>
+              )}
+              {s.checkpoint?.retry && <p>Repeated attempt on this checkpoint.</p>}
+              {s.checkpoint && s.checkpoint.standards.length > 0 && (
+                <>
+                  <h3 className="mt-3 font-medium">Common Core lesson codes</h3>
+                  <p>{s.checkpoint.standards.join(", ")}</p>
+                </>
+              )}
+              {s.checkpoint?.guidance && (
+                <>
+                  <h3 className="mt-3 font-medium">Possible skill to check</h3>
+                  <p>{s.checkpoint.guidance}</p>
+                </>
+              )}
               {s.independent && (
                 <>
                   <p>

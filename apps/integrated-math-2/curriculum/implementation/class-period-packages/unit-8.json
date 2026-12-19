@@ -33,8 +33,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-8-lesson-1",
-          "prompt": "A relation contains (1, 3), (2, 5), and (3, 7). It defines a function f. Find f(2)."
+          "sourceLesson": "module-8-lesson-1",
+          "prompt": "A function f has exactly the pairs (−2, 4), (0, 4), (1, 7) and (3, 9). Its codomain is {4, 7, 9, 11}. Plot the graph. State the domain and range. Decide if f is one-to-one, onto and discrete. Justify each decision."
         },
         "assessment": {
           "questionId": "module-8-lesson-1",
@@ -73,8 +73,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-8-lesson-2",
-          "prompt": "Find the x-intercept of y = 2x - 6. Enter its x-coordinate."
+          "sourceLesson": "module-8-lesson-2",
+          "prompt": "Consider f(x) = x² − 9 for all real x. Find both x-intercepts and the y-intercept. Use substitution to test symmetry. Use the outputs at x = 0, 1 and 2 to decide whether the function is linear. Sketch the graph."
         },
         "assessment": {
           "questionId": "module-8-lesson-2",
@@ -99,7 +99,7 @@
         "Example 6 — Interpret Intercepts in Context"
       ],
       "dailyPhases": {
-        "warmUp": "Find the x-intercept of y = 2x - 6. Enter its x-coordinate.",
+        "warmUp": "Explain the first step in Example 1 — Identify Linear Functions. Why does that step work?",
         "conceptDevelopment": {
           "sourceLesson": "module-8-lesson-2",
           "workedExamples": [
@@ -158,8 +158,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-8-lesson-3",
-          "prompt": "The function f(x) = (x - 2) squared + 3 has a global minimum. Find its minimum value."
+          "sourceLesson": "module-8-lesson-3",
+          "prompt": "A smooth graph rises to (−3, 5), falls to (0, −2), rises to (2, 3) and then falls. These are its only turns. Both ends fall without bound. Sketch a possible graph. List its local extrema. Decide which are absolute extrema and describe both ends."
         },
         "assessment": {
           "questionId": "module-8-lesson-3",
@@ -215,8 +215,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-8-lesson-4",
-          "prompt": "Compare f(x) = 2x + 1 and g(x) = x squared at x = 3. Find g(3) - f(3)."
+          "sourceLesson": "module-8-lesson-4",
+          "prompt": "A linear function f passes through the table entries (−1, 1), (0, 2) and (2, 4). Let g(x) = x². Both domains are all real numbers. Sketch both graphs. Find their intersections. Give the interval where f is greater than g and explain the comparison."
         },
         "assessment": {
           "questionId": "module-8-lesson-4",
@@ -255,8 +255,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-8-lesson-5",
-          "prompt": "The line y = -2x + 4 is the boundary of y <= -2x + 4. Find the y-coordinate of the boundary point with x = 1."
+          "sourceLesson": "module-8-lesson-5",
+          "prompt": "A shop sells pencils for 2 dollars each and notebooks for 3 dollars each. A buyer has 18 dollars. Let x count pencils and y count notebooks. Write and graph the constraints. State which points represent purchases. Test the pairs (3, 4) and (2, 5)."
         },
         "assessment": {
           "questionId": "module-8-lesson-5",
@@ -317,8 +317,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-8-lesson-6",
-          "prompt": "The greatest-integer function floor(x) gives the greatest integer less than or equal to x. Find floor(-1.2)."
+          "sourceLesson": "module-8-lesson-6",
+          "prompt": "For −2 ≤ x < 2, define f(x) = floor(x) + 2. The floor is the greatest integer that does not exceed x. Write one rule for each constant piece. Sketch the graph with open and closed endpoints. Find f(−0.1), f(0) and the range."
         },
         "assessment": {
           "questionId": "module-8-lesson-6",
@@ -358,8 +358,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-8-lesson-7",
-          "prompt": "Let f(x) = x squared and g(x) = 2f(x - 1) + 3. Find g(3)."
+          "sourceLesson": "module-8-lesson-7",
+          "prompt": "Start with f(x) = |x|. Shift the graph 3 units left, stretch it vertically by a factor of 2, reflect it across the x-axis and move it up 4 units. Write the new rule. Sketch the graph and label the vertex and x-intercepts."
         },
         "assessment": {
           "questionId": "module-8-lesson-7",

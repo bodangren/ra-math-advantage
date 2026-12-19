@@ -2,6 +2,7 @@ import { v, ConvexError } from "convex/values";
 import type { MutationCtx } from "../_generated/server";
 import type { PhaseType } from "./types";
 import lessons from "../../curriculum/lessons.json";
+import paper from "../../curriculum/independent-paper.json";
 import questions from "../../curriculum/questions.json";
 import { questionSchema } from "../../lib/practice/question";
 import type { Id } from "../_generated/dataModel";
@@ -135,7 +136,12 @@ export async function seedModule(ctx: MutationCtx, unitNumber: number) {
             q.eq("phaseVersionId", phaseId).eq("sequenceOrder", 1),
           )
           .unique();
-        const content = { markdown: phase.markdown };
+        const content = {
+          markdown:
+            phase.phaseType === "independent_practice"
+              ? `**Work on paper. Show your reasoning.**\n\n${paper[lesson.slug as keyof typeof paper].prompt}\n\n${phase.markdown}`
+              : phase.markdown,
+        };
         if (section) await ctx.db.patch(section._id, { content, sectionType: "text" });
         else
           await ctx.db.insert("phase_sections", {

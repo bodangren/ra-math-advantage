@@ -1,3 +1,4 @@
+import { checkpoint, lessonStandards, recordedCheckpoint } from "./learning";
 import { internalQuery } from "./_generated/server";
 import type { Id } from "./_generated/dataModel";
 import { v, ConvexError } from "convex/values";
@@ -47,6 +48,14 @@ export const getStudentEvidence = internalQuery({
         id: v.id("activity_submissions"),
         activity: v.string(),
         prompt: v.optional(v.string()),
+        unverifiedCheckpoint: v.optional(v.literal(true)),
+        checkpoint: v.optional(
+          v.object({
+            standards: v.array(v.string()),
+            retry: v.boolean(),
+            guidance: v.optional(v.string()),
+          }),
+        ),
         independent: v.optional(
           v.object({ credited: v.boolean(), usedHelp: v.boolean(), correction: v.boolean() }),
         ),
@@ -99,7 +108,7 @@ export const getStudentEvidence = internalQuery({
           (mode === "guided_practice" || mode === "independent_practice") &&
           activity.learningEvidenceMode === mode &&
           activity.stableActivityId === `${nodeId}.${mode}`;
-        const prompt =
+        let prompt =
           pilot &&
           Number.isSafeInteger(seed) &&
           seed >= 0 &&
@@ -109,6 +118,28 @@ export const getStudentEvidence = internalQuery({
           difficulty <= 1
             ? generatePerpendicularBisector({ nodeId, seed, difficulty }).prompt
             : undefined;
+        let detail;
+        const validGrade = row.lessonId && recordedCheckpoint(row, row.lessonId, activity);
+        if (activity && row.phaseId && row.lessonId && validGrade) {
+          const phase = await ctx.db.get(row.phaseId);
+          const version = phase && (await ctx.db.get(phase.lessonVersionId));
+          if (phase && version?.status === "published" && version.lessonId === row.lessonId) {
+            const lesson = await ctx.db.get(row.lessonId);
+            const sections = await ctx.db
+              .query("phase_sections")
+              .withIndex("by_phase_version_and_sequence", (q) => q.eq("phaseVersionId", phase._id))
+              .take(2);
+            const guide = lesson && checkpoint(lesson.slug, phase, sections, activity);
+            if (guide) {
+              prompt = activity.props.prompt;
+              detail = {
+                standards: await lessonStandards(ctx, version._id),
+                retry: row.submissionData.attemptNumber > 1,
+                ...(row.score === 0 ? { guidance: guide.teacher } : {}),
+              };
+            }
+          }
+        }
         const usedHelp =
           (Number.isSafeInteger(hintsUsed) && hintsUsed > 0) ||
           (Number.isSafeInteger(revealStepsSeen) && revealStepsSeen > 0);
@@ -133,6 +164,8 @@ export const getStudentEvidence = internalQuery({
           id: row._id,
           activity: activity?.displayName ?? "Practice",
           ...(prompt ? { prompt } : {}),
+          ...(detail ? { checkpoint: detail } : {}),
+          ...(mode === "assessment" && !validGrade ? { unverifiedCheckpoint: true as const } : {}),
           ...(independent ? { independent } : {}),
           answer: (() => {
             if (typeof row.submissionData?.rawResponse === "string")

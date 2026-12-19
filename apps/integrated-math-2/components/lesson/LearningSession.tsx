@@ -17,38 +17,26 @@ async function save(body: unknown) {
   if (!response.ok) throw Error(data.error ?? "Could not save your work.");
   return data;
 }
-const practiceHalf = {
-  kind: "numeric",
-  prompt: "Half of the coefficient of x",
-  answer: -5,
-  explanation: "Half of −10 is −5. Square −5 to find c.",
-} as const;
-const practiceConstant = {
-  kind: "numeric",
-  prompt: "Find c so that x² − 10x + c is a perfect square.",
-  answer: 25,
-  explanation: "Half of −10 is −5. Its square is 25.",
-} as const;
-
-function ConstantReview({ onReturn }: { onReturn: () => void }) {
+type Review = NonNullable<Extract<Section, { kind: "question" }>["review"]>;
+function PracticeReview({ review, onReturn }: { review: Review; onReturn: () => void }) {
   const [answer, setAnswer] = useState("");
   const [showHint, setShowHint] = useState(false);
-  const [hasHalf, setHasHalf] = useState(false);
+  const [ready, setReady] = useState(false);
+  const step = ready ? review.retry : review.step;
   const input = useRef<HTMLInputElement>(null);
   return (
     <details className="card-surface p-6">
-      <summary>Practice completing the square</summary>
+      <summary>{review.title}</summary>
       <form
         className="mt-4 space-y-4"
         onSubmit={(event) => {
           event.preventDefault();
-          const step = hasHalf ? practiceConstant : practiceHalf;
-          if (gradeQuestion(step, answer).score !== 1) {
+          if (gradeQuestion({ ...step, kind: "numeric" }, answer).score !== 1) {
             setShowHint(true);
-          } else if (hasHalf) {
+          } else if (ready) {
             onReturn();
           } else {
-            setHasHalf(true);
+            setReady(true);
             setAnswer("");
             setShowHint(false);
             input.current?.focus();
@@ -56,10 +44,10 @@ function ConstantReview({ onReturn }: { onReturn: () => void }) {
         }}
       >
         <p>This practice earns no credit.</p>
-        <p>{practiceConstant.prompt}</p>
-        {hasHalf && <p role="status">{practiceHalf.explanation}</p>}
+        <p>{step.prompt}</p>
+        {ready && <p role="status">{review.step.explanation}</p>}
         <label className="block">
-          {hasHalf ? "Practice value of c" : practiceHalf.prompt}
+          {ready ? "Answer for the new problem" : "Answer for this step"}
           <input
             ref={input}
             className="input-field w-full"
@@ -70,13 +58,7 @@ function ConstantReview({ onReturn }: { onReturn: () => void }) {
           />
         </label>
         <button className="btn-secondary">Check practice answer</button>
-        {showHint && (
-          <p role="status">
-            {hasHalf
-              ? "Multiply −5 by itself. The product of two negative numbers is positive."
-              : "Divide −10 by two. Keep the negative sign."}
-          </p>
-        )}
+        {showHint && <p role="status">{step.hint}</p>}
       </form>
     </details>
   );
@@ -94,9 +76,7 @@ function Question({
   const [pending, setPending] = useState(false);
   const [key, setKey] = useState(() => crypto.randomUUID());
   const [showHint, setShowHint] = useState(false);
-  const [showReview, setShowReview] = useState(
-    question.constantReview === true && question.resumeConstantReview === true,
-  );
+  const [review, setReview] = useState(question.review);
   const answerInput = useRef<HTMLInputElement>(null);
   async function submit(event: React.FormEvent) {
     event.preventDefault();
@@ -109,9 +89,9 @@ function Question({
         answer,
         submissionKey: key,
       });
-      if (question.constantReview && result.maxScore === 1) {
-        if (result.score === 0) setShowReview(true);
-        if (result.score === 1) setShowReview(false);
+      if (result.maxScore === 1) {
+        if (result.score === 0) setReview(result.review);
+        if (result.score === 1) setReview(undefined);
       }
       setMessage(result.feedback);
       setKey(crypto.randomUUID());
@@ -171,11 +151,12 @@ function Question({
         </button>
         <p role="status">{message}</p>
       </form>
-      {showReview && (
-        <ConstantReview
+      {review && (
+        <PracticeReview
+          review={review}
           onReturn={() => {
-            setShowReview(false);
-            setMessage(`${practiceConstant.explanation} Try the checkpoint again.`);
+            setReview(undefined);
+            setMessage(`${review.retry.explanation} Try the checkpoint again.`);
             answerInput.current?.focus();
             answerInput.current?.select();
           }}
@@ -204,6 +185,7 @@ export function LearningSession({ lesson }: { lesson: Lesson }) {
   }
   return (
     <div className="space-y-8">
+      {!!lesson.standards?.length && <p>Common Core lesson codes: {lesson.standards.join(", ")}</p>}
       <p>
         {lesson.phases.filter((p) => p.completed).length} of {lesson.phases.length} phases complete
       </p>

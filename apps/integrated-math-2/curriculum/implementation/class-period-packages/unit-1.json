@@ -19,7 +19,7 @@
         "Example 2 — Find Coordinates of the Circumcenter"
       ],
       "dailyPhases": {
-        "warmUp": "P lies on the perpendicular bisector of segment AB. PA = 3x + 2 and PB = 5x - 6. Find x.",
+        "warmUp": "Draw a segment with endpoints A and B. Mark its midpoint M. Explain why AM = BM.",
         "conceptDevelopment": {
           "sourceLesson": "module-1-lesson-1",
           "workedExamples": [
@@ -33,8 +33,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-1-lesson-1",
-          "prompt": "P lies on the perpendicular bisector of segment AB. PA = 3x + 2 and PB = 5x - 6. Find x."
+          "sourceLesson": "module-1-lesson-1",
+          "prompt": "Plot A = (1, −2), B = (9, −2), C = (1, 4) and P = (5, 1). Use distances to show that P lies on the perpendicular bisectors of AB and AC. Explain why P is the circumcenter of triangle ABC."
         },
         "assessment": {
           "questionId": "module-1-lesson-1",
@@ -59,7 +59,7 @@
         "Example 4 — Real-World Circumcenter Applications"
       ],
       "dailyPhases": {
-        "warmUp": "P lies on the perpendicular bisector of segment AB. PA = 3x + 2 and PB = 5x - 6. Find x.",
+        "warmUp": "Explain the first step in Example 1 — Find Segment Lengths Using Perpendicular Bisectors. Why does that step work?",
         "conceptDevelopment": {
           "sourceLesson": "module-1-lesson-1",
           "workedExamples": [
@@ -117,8 +117,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-1-lesson-2",
-          "prompt": "P lies inside angle ABC on its angle bisector. The perpendicular distances from P to BA and BC are 2x + 1 and 5x - 8. Find x."
+          "sourceLesson": "module-1-lesson-2",
+          "prompt": "I is the incenter of triangle ABC. Angle BAI measures (2x + 5)° and angle IAC measures (3x − 11)°. The perpendicular from I to AB is 6 cm long. Sketch the angle bisector. Find x, angle BAC and the perpendicular distance from I to AC. Justify both equalities."
         },
         "assessment": {
           "questionId": "module-1-lesson-2",
@@ -158,8 +158,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-1-lesson-3",
-          "prompt": "G is the centroid of triangle ABC. M is the midpoint of BC. If median AM has length 18 cm, find AG in centimeters."
+          "sourceLesson": "module-1-lesson-3",
+          "prompt": "Plot triangle ABC with A = (−3, 2), B = (9, 2) and C = (3, 14). Find the midpoint M of BC and the centroid G. Draw median AM. Use coordinates to verify that AG is twice GM."
         },
         "assessment": {
           "questionId": "module-1-lesson-3",
@@ -208,8 +208,8 @@
           "workedExamples": []
         },
         "independentPractice": {
-          "questionId": "module-1-lesson-4",
-          "prompt": "A triangle has angles A = 50 degrees, B = 60 degrees, and C = 70 degrees. Side AB is opposite C and has length 12 cm. What is the length of the longest side, in centimeters?"
+          "sourceLesson": "module-1-lesson-4",
+          "prompt": "In triangle PQR, angle P measures 47° and angle Q measures 74°. Sketch the triangle. Order its angles and its sides from smallest to largest. A student says that PQ is longest because it touches the largest angle. Evaluate this claim."
         },
         "assessment": {
           "questionId": "module-1-lesson-4",
@@ -234,7 +234,7 @@
         "Example 2 — Indirect Proofs in Real-World Contexts"
       ],
       "dailyPhases": {
-        "warmUp": "A triangle has angles A = 50 degrees, B = 60 degrees, and C = 70 degrees. Side AB is opposite C and has length 12 cm. What is the length of the longest side, in centimeters?",
+        "warmUp": "In triangle ABC, angle A measures 49° and angle B measures 58°. Find the measure in degrees of the angle opposite the longest side.",
         "conceptDevelopment": {
           "sourceLesson": "module-1-lesson-5",
           "workedExamples": [
@@ -248,8 +248,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-1-lesson-5",
-          "prompt": "An indirect proof assumes that integer n is even, so n = 2k for an integer k. Given that n² is odd, find the constant c that makes (2k)² = ck² true for every integer k."
+          "sourceLesson": "module-1-lesson-5",
+          "prompt": "Let a and b be integers. Prove by contradiction that if a + b is odd, exactly one of a and b is even. Give the assumption and cover all its cases."
         },
         "assessment": {
           "questionId": "module-1-lesson-5",
@@ -309,8 +309,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-1-lesson-6",
-          "prompt": "Two sides of a triangle have lengths 5 cm and 8 cm. The third side has an integer length. Find its greatest possible length in centimeters."
+          "sourceLesson": "module-1-lesson-6",
+          "prompt": "Two rods are 6.5 cm and 10 cm long. Find the interval of possible lengths of a third rod that closes a triangle. Which whole numbers of centimeters work? Explain what happens at both endpoints."
         },
         "assessment": {
           "questionId": "module-1-lesson-6",
@@ -349,8 +349,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-1-lesson-7",
-          "prompt": "Two triangles have corresponding side lengths 5 cm and 7 cm. Their included angles are 40 degrees and 70 degrees. Which included angle belongs to the triangle with the longer third side? Enter the angle in degrees."
+          "sourceLesson": "module-1-lesson-7",
+          "prompt": "In triangles ABC and DEF, AB = DE = 6 cm and AC = DF = 9 cm. Also BC = 5 cm and EF = 8 cm. Sketch both triangles. Compare angles A and D. Then move F so that DF stays 9 cm and angle D becomes smaller than angle A. Compare the new EF with BC. Name each theorem."
         },
         "assessment": {
           "questionId": "module-1-lesson-7",

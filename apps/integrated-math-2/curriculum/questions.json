@@ -19,9 +19,9 @@
   },
   "module-1-lesson-4": {
     "kind": "numeric",
-    "prompt": "A triangle has angles A = 50 degrees, B = 60 degrees, and C = 70 degrees. Side AB is opposite C and has length 12 cm. What is the length of the longest side, in centimeters?",
-    "answer": 12.0,
-    "explanation": "The longest side is opposite the largest angle. C is the largest angle, so AB is the longest side and has length 12 cm."
+    "prompt": "In triangle ABC, angle A measures 49° and angle B measures 58°. Find the measure in degrees of the angle opposite the longest side.",
+    "answer": 73,
+    "explanation": "Angle C measures 180° − 49° − 58° = 73°. It is the largest angle. The opposite side AB is the longest."
   },
   "module-1-lesson-5": {
     "kind": "numeric",
@@ -37,7 +37,7 @@
   },
   "module-1-lesson-7": {
     "kind": "numeric",
-    "prompt": "Two triangles have corresponding side lengths 5 cm and 7 cm. Their included angles are 40 degrees and 70 degrees. Which included angle belongs to the triangle with the longer third side? Enter the angle in degrees.",
+    "prompt": "Each triangle has a 5 cm side and a 7 cm side. Their included angles are 40 degrees and 70 degrees. Which included angle belongs to the triangle with the longer third side? Enter the angle in degrees.",
     "answer": 70,
     "explanation": "By the Hinge Theorem, equal corresponding side pairs give a longer third side when their included angle is larger. The required included angle is 70 degrees."
   },

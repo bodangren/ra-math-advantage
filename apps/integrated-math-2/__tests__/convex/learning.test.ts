@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { it, expect } from "vitest";
 import { database, invoke } from "../helpers/database";
+import { getStudentEvidence } from "../../convex/teacher";
 import { getDashboardData } from "../../convex/student";
 import questions from "../../curriculum/questions.json";
 import { completePhase, getLesson, submitAnswer } from "../../convex/learning";
@@ -68,7 +69,18 @@ async function setup() {
     content: { activityId: activity },
     sequenceOrder: 1,
   });
-  return { ...t, user, first, second, activity, teacherCredential };
+  return {
+    ...t,
+    user,
+    first,
+    second,
+    activity,
+    teacherCredential,
+    teacher,
+    classroom,
+    lesson,
+    version,
+  };
 }
 it("requires the previous phase and correct server grading before completion", async () => {
   const t = await setup();
@@ -225,16 +237,27 @@ it("offers the constant review only for the published 12.5 checkpoint question",
     );
     return result.phases[1].sections[0];
   };
-  expect(await read()).toMatchObject({ id: t.activity, constantReview: true });
+  expect(await read()).not.toHaveProperty("review");
+  await invoke(submitAnswer, t.ctx, {
+    userId: t.user,
+    phaseId: t.second,
+    activityId: t.activity,
+    answer: "12",
+    submissionKey: "first",
+  });
+  expect(await read()).toMatchObject({
+    id: t.activity,
+    review: { title: "Practice completing the square" },
+  });
   expect(await read()).not.toHaveProperty("answer");
   await t.db.patch(t.activity, { props: { ...source, prompt: "Find a root." } });
-  expect((await read()).constantReview).toBeUndefined();
+  expect((await read()).review).toBeUndefined();
   await t.db.patch(t.activity, { props: source });
   await t.db.patch(t.second, { phaseType: "guided_practice" });
-  expect((await read()).constantReview).toBeUndefined();
+  expect((await read()).review).toBeUndefined();
   await t.db.patch(t.second, { phaseType: "assessment" });
   await t.db.patch(lessonId, { slug: "module-12-lesson-6" });
-  expect((await read("module-12-lesson-6")).constantReview).toBeUndefined();
+  expect((await read("module-12-lesson-6")).review).toBeUndefined();
 });
 
 it("restores only the latest 12.5 checkpoint miss without changing completed work", async () => {
@@ -258,7 +281,7 @@ it("restores only the latest 12.5 checkpoint miss without changing completed wor
     // The storage double does not add the Convex creation time.
     t.tables.activity_submissions.at(-1)!._creationTime = t.tables.activity_submissions.length;
   }
-  expect((await read()).resumeConstantReview).toBeUndefined();
+  expect((await read()).review).toBeUndefined();
   await attempt("3", "first");
   for (const other of [
     { userId: "different learner" },
@@ -275,7 +298,7 @@ it("restores only the latest 12.5 checkpoint miss without changing completed wor
     });
   }
   const review = await read();
-  expect(review).toMatchObject({ constantReview: true, resumeConstantReview: true });
+  expect(review).toMatchObject({ review: { title: "Practice completing the square" } });
   expect(review).not.toHaveProperty("answer");
   expect(review).not.toHaveProperty("submissionData");
   await expect(invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.second })).rejects.toThrow(
@@ -283,9 +306,225 @@ it("restores only the latest 12.5 checkpoint miss without changing completed wor
   );
   await attempt("18/2", "second");
   await invoke(submitAnswer, t.ctx, { ...ids, answer: "3", submissionKey: "first" });
-  expect((await read()).resumeConstantReview).toBeUndefined();
+  expect((await read()).review).toBeUndefined();
   await attempt("6", "third");
-  expect((await read()).resumeConstantReview).toBe(true);
+  expect((await read()).review).toBeDefined();
   await invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.second });
-  expect((await read()).resumeConstantReview).toBeUndefined();
+  expect((await read()).review).toBeUndefined();
+});
+
+async function checkpoint(slug: keyof typeof questions) {
+  const t = await setup();
+  await t.db.patch(t.lesson, { slug });
+  await t.db.patch(t.version, { version: 2 });
+  await t.db.patch(t.second, { phaseType: "assessment" });
+  await t.db.patch(t.activity, { props: questions[slug] });
+  const standardId = await t.db.insert("competency_standards", {
+    code: "S-CP.A.1",
+    isActive: true,
+  });
+  await t.db.insert("lesson_standards", {
+    lessonVersionId: t.version,
+    standardId,
+    isPrimary: true,
+  });
+  await invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.first });
+  const submit = (answer: string, submissionKey = "miss") =>
+    invoke<
+      unknown,
+      { score: number; review?: { step: { answer: number }; retry: { answer: number } } }
+    >(submitAnswer, t.ctx, {
+      userId: t.user,
+      phaseId: t.second,
+      activityId: t.activity,
+      answer,
+      submissionKey,
+    });
+  const read = async () =>
+    await invoke<
+      unknown,
+      { phases: { sections: Record<string, unknown>[] }[]; standards: string[] }
+    >(getLesson, t.ctx, { userId: t.user, slug });
+  const rows = async () =>
+    (
+      await invoke<
+        unknown,
+        {
+          submissions: {
+            prompt?: string;
+            checkpoint?: { guidance?: string; standards: string[]; retry: boolean };
+            canRecordExposure: boolean;
+          }[];
+        }
+      >(getStudentEvidence, t.ctx, {
+        teacherId: t.teacher,
+        classId: t.classroom,
+        studentId: t.user,
+      })
+    ).submissions;
+  return { ...t, submit, read, rows };
+}
+
+it("binds a scored error and a new problem to each current checkpoint in both views", async () => {
+  for (const slug of Object.keys(questions) as (keyof typeof questions)[]) {
+    const t = await checkpoint(slug);
+    const source = questions[slug];
+    const initial = (await t.read()).phases[1].sections[0];
+    expect(initial, slug).not.toHaveProperty("review");
+    expect(initial, slug).not.toHaveProperty("answer");
+    const miss = await t.submit("99999");
+    expect(miss.score).toBe(0);
+    expect(miss.review, slug).toBeDefined();
+    expect(miss.review!.step.answer).not.toBe(source.answer);
+    expect(miss.review!.retry.answer).not.toBe(source.answer);
+    expect(miss.review).not.toHaveProperty("teacher");
+    t.tables.activity_submissions[0]._creationTime = 1;
+    expect((await t.read()).phases[1].sections[0].review, slug).toEqual(miss.review);
+    expect(await t.submit("99999")).toEqual(miss);
+    expect(t.tables.activity_submissions).toHaveLength(1);
+    expect((await t.rows())[0], slug).toMatchObject({
+      prompt: source.prompt,
+      canRecordExposure: false,
+      checkpoint: { guidance: expect.any(String), retry: false },
+    });
+    const correct = await t.submit(String(source.answer), "correct");
+    t.tables.activity_submissions[1]._creationTime = 2;
+    expect(correct.score).toBe(1);
+    expect(correct.review).toBeUndefined();
+    expect((await t.read()).phases[1].sections[0].review).toBeUndefined();
+    const [latest, prior] = await t.rows();
+    expect(latest.checkpoint?.retry).toBe(true);
+    expect(latest.checkpoint?.guidance).toBeUndefined();
+    expect(prior.checkpoint?.guidance).toBeTruthy();
+    expect(t.tables.learning_evidence ?? []).toHaveLength(0);
+    expect(t.tables.srs_review_log ?? []).toHaveLength(0);
+  }
+});
+it("shows current Common Core lesson links without inferring mastery from the checkpoint", async () => {
+  const t = await checkpoint("module-7-lesson-2");
+  for (const [code, isActive] of [
+    ["S-CP.B.7", true],
+    ["LOCAL", true],
+    ["A-CED.A.2", false],
+  ] as const) {
+    const standardId = await t.db.insert("competency_standards", { code, isActive });
+    await t.db.insert("lesson_standards", {
+      lessonVersionId: t.version,
+      standardId,
+      isPrimary: false,
+    });
+  }
+  await t.submit("12");
+  expect((await t.read()).standards).toEqual(["S-CP.A.1", "S-CP.B.7"]);
+  expect((await t.rows())[0].checkpoint?.standards).toEqual(["S-CP.A.1", "S-CP.B.7"]);
+  t.tables.phase_sections[0].sequenceOrder = 2;
+  expect((await t.read()).phases[1].sections[0]).not.toHaveProperty("review");
+  expect((await t.rows())[0].checkpoint).toBeUndefined();
+  t.tables.phase_sections[0].sequenceOrder = 1;
+  t.tables.lesson_versions[0].status = "archived";
+  expect((await t.rows())[0].checkpoint).toBeUndefined();
+  await expect(t.read()).resolves.toBeNull();
+});
+it("excludes blanks, malformed fractions, unsupported components and conflicting saved answers", async () => {
+  const t = await checkpoint("module-7-lesson-2");
+  for (const answer of [" ", "2/0", "abc", "2/3/4"])
+    await expect(t.submit(answer)).rejects.toThrow("invalid_answer");
+  expect(t.tables.activity_submissions ?? []).toHaveLength(0);
+  await t.submit("1/3");
+  const data = t.tables.activity_submissions[0].submissionData as {
+    answers: { response: string };
+    parts: { score: number }[];
+  };
+  data.answers.response = "1/6";
+  expect((await t.read()).phases[1].sections[0]).not.toHaveProperty("review");
+  expect((await t.rows())[0].checkpoint).toBeUndefined();
+  data.answers.response = "1/3";
+  data.parts[0].score = 1;
+  expect((await t.read()).phases[1].sections[0]).not.toHaveProperty("review");
+  data.parts[0].score = 0;
+  t.tables.activities[0].componentKey = "other";
+  await expect(t.submit("12", "changed")).rejects.toThrow("not_available");
+  expect((await t.rows())[0].checkpoint).toBeUndefined();
+});
+it("accepts printed minus signs and rejects a stale retry or contradictory completion", async () => {
+  const t = await checkpoint("module-12-lesson-5");
+  await t.submit("−1 / 2");
+  t.tables.activity_submissions[0]._creationTime = 1;
+  expect((await t.submit("18 / 2", "correct")).score).toBe(1);
+  t.tables.activity_submissions[1]._creationTime = 2;
+  expect((await t.submit("−1 / 2")).review).toBeUndefined();
+  const data = t.tables.activity_submissions[1].submissionData as {
+    parts: { isCorrect: boolean }[];
+  };
+  data.parts[0].isCorrect = false;
+  await expect(invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.second })).rejects.toThrow(
+    "complete_practice",
+  );
+  expect((await t.rows())[0].checkpoint).toBeUndefined();
+});
+it("accepts a correct choice ID for a published assessment with no numeric review", async () => {
+  const t = await checkpoint("module-7-lesson-2");
+  await t.db.patch(t.activity, {
+    props: {
+      kind: "choice",
+      prompt: "Select the even number.",
+      choices: [
+        { id: "a", text: "4" },
+        { id: "b", text: "5" },
+      ],
+      answer: "a",
+      explanation: "4 is divisible by 2.",
+    },
+  });
+  await expect(t.submit("unknown")).rejects.toThrow("invalid_answer");
+  expect((await t.submit("b")).review).toBeUndefined();
+  const correct = await t.submit("a", "valid");
+  expect(correct.score).toBe(1);
+  expect(correct.review).toBeUndefined();
+  await expect(
+    invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.second }),
+  ).resolves.toBeNull();
+});
+it("requires a consistent saved grade and permits a later valid answer", async () => {
+  const t = await checkpoint("module-7-lesson-2");
+  await t.submit("1/6");
+  const saved = t.tables.activity_submissions[0];
+  const data = saved.submissionData as {
+    answers: { response: string };
+    parts: { rawAnswer: string }[];
+    rawResponse?: string;
+  };
+  const finish = () => invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.second });
+  data.rawResponse = "1/3";
+  expect((await t.rows())[0]).toMatchObject({ unverifiedCheckpoint: true });
+  expect((await t.rows())[0].checkpoint).toBeUndefined();
+  delete data.rawResponse;
+  data.answers.response = data.parts[0].rawAnswer = "1/3";
+  expect((await t.rows())[0].checkpoint).toBeUndefined();
+  await expect(t.submit("1/3")).rejects.toThrow("replay_conflict");
+  await expect(finish()).rejects.toThrow("complete_practice");
+  await t.submit("2/12", "fresh");
+  await expect(finish()).resolves.toBeNull();
+  expect(saved.score).toBe(1);
+});
+it("does not recommend practice when the saved response contradicts a miss", async () => {
+  const t = await checkpoint("module-7-lesson-2");
+  await t.submit("1/3");
+  const data = t.tables.activity_submissions[0].submissionData as {
+    answers: { response: string };
+    parts: { rawAnswer: string }[];
+  };
+  data.answers.response = data.parts[0].rawAnswer = "1/6";
+  expect((await t.read()).phases[1].sections[0].review).toBeUndefined();
+  expect((await t.rows())[0].checkpoint).toBeUndefined();
+});
+it("keeps a stale tab from adding work or restoring a review after completion", async () => {
+  const t = await checkpoint("module-7-lesson-2");
+  const grade = await t.submit("1/6", "ok");
+  await t.submit("1/3");
+  await invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.second });
+  expect(await t.submit("1/6", "ok")).toEqual(grade);
+  expect((await t.submit("1/3")).review).toBeUndefined();
+  await expect(t.submit("1/3", "third")).rejects.toThrow("phase_completed");
+  expect(t.tables.activity_submissions).toHaveLength(2);
 });

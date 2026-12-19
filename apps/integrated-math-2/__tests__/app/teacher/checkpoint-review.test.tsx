@@ -1,0 +1,128 @@
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import { beforeEach, expect, it, vi } from "vitest";
+import ClassPage from "@/app/teacher/classes/[id]/page";
+import StudentEvidence from "@/app/teacher/students/[id]/page";
+import paper from "@/curriculum/independent-paper.json";
+import questions from "@/curriculum/questions.json";
+import reviews from "@/curriculum/checkpoint-review.json";
+import { getClass } from "@/convex/classes";
+import { getCurriculum } from "@/convex/public";
+import { database, invoke } from "../../helpers/database";
+
+const { requireTeacher, fetchInternalQuery, fetchQuery } = vi.hoisted(() => ({
+  requireTeacher: vi.fn(),
+  fetchInternalQuery: vi.fn(),
+  fetchQuery: vi.fn(),
+}));
+vi.mock("@/lib/auth/server", () => ({ requireTeacherSessionClaims: requireTeacher }));
+vi.mock("@/lib/convex/server", () => ({
+  internal: { teacher: { getStudentEvidence: "evidence" }, classes: { getClass: "class" } },
+  api: { public: { getCurriculum: "published" } },
+  fetchInternalQuery,
+  fetchQuery,
+}));
+vi.mock("@/app/teacher/actions", () => ({ assignLesson: vi.fn() }));
+
+beforeEach(() => {
+  vi.clearAllMocks();
+  requireTeacher.mockResolvedValue({ sub: "teacher" });
+});
+
+const classPage = (id: string) =>
+  ClassPage({ params: Promise.resolve({ id }), searchParams: Promise.resolve({}) });
+
+it("requires a teacher session before it loads the class and paper tasks", async () => {
+  requireTeacher.mockRejectedValueOnce(new Error("Student redirect"));
+  await expect(classPage("class")).rejects.toThrow("Student redirect");
+  expect(fetchQuery).not.toHaveBeenCalled();
+  expect(fetchInternalQuery).not.toHaveBeenCalled();
+});
+
+it("shows the task and a separate teacher key only for assigned, published lessons", async () => {
+  const { db, ctx } = database();
+  const account = { role: "teacher", username: "teacher", organizationId: "school" };
+  const teacherId = await db.insert("profiles", account);
+  await db.insert("auth_credentials", { ...account, profileId: teacherId, isActive: true });
+  const classId = await db.insert("classes", { teacherId, name: "Class", archived: false });
+  for (const [orderIndex, title, status, assigned] of [
+    [1, "Perpendicular Bisectors", "published", true],
+    [2, "Angle Bisectors", "published", false],
+    [3, "Medians", "draft", true],
+  ] as const) {
+    const slug = `module-1-lesson-${orderIndex}`;
+    const lessonId = await db.insert("lessons", { unitNumber: 1, orderIndex, slug, title });
+    await db.insert("lesson_versions", { lessonId, version: 1, status, title });
+    if (assigned) await db.insert("class_lessons", { classId, lessonId });
+  }
+  requireTeacher.mockResolvedValueOnce({ sub: teacherId });
+  fetchInternalQuery.mockImplementationOnce((_, args) => invoke(getClass, ctx, args));
+  fetchQuery.mockImplementationOnce((_, args) => invoke(getCurriculum, ctx, args));
+  render(await classPage(classId));
+  expect(fetchInternalQuery).toHaveBeenCalledWith("class", {
+    teacherId,
+    classId,
+    cursor: undefined,
+  });
+  expect(fetchQuery).toHaveBeenCalledWith("published", {});
+  expect(screen.getByRole("option", { name: "Angle Bisectors" })).toBeVisible();
+  const item = within(screen.getByRole("listitem"));
+  const task = paper["module-1-lesson-1"];
+  fireEvent.click(item.getByText(/Paper task/));
+  expect(item.getByText(/same prompt/)).toBeVisible();
+  expect(item.getByText(task.prompt)).toBeVisible();
+  expect(item.getByText(task.solution)).not.toBeVisible();
+  expect(item.getByText(task.criteria)).not.toBeVisible();
+  fireEvent.click(item.getByText("Teacher key"));
+  expect(item.getByText(task.solution)).toBeVisible();
+  expect(item.getByText(task.criteria)).toBeVisible();
+  for (const slug of ["module-1-lesson-2", "module-1-lesson-3"] as const) {
+    for (const text of Object.values(paper[slug])) expect(screen.queryByText(text)).toBeNull();
+  }
+});
+
+it("keeps lesson codes, possible checks and repeated attempts with the applicable answer", async () => {
+  const prompt = questions["module-1-lesson-1"].prompt;
+  const guidance = reviews["module-1-lesson-1"].teacher;
+  const base = { activity: "Checkpoint", maxScore: 1, submittedAt: 10, feedback: "" };
+  fetchInternalQuery.mockResolvedValueOnce({
+    name: "Student",
+    submissions: [
+      {
+        ...base,
+        id: "repeat",
+        answer: "4",
+        score: 1,
+        prompt,
+        checkpoint: { standards: [], retry: true },
+      },
+      {
+        ...base,
+        id: "initial",
+        answer: "5",
+        score: 0,
+        prompt,
+        checkpoint: { guidance, standards: ["G-CO.C.9", "G-CO.C.10"], retry: false },
+      },
+      { ...base, id: "legacy", answer: "3", score: 0, unverifiedCheckpoint: true },
+    ],
+  });
+  render(
+    await StudentEvidence({
+      params: Promise.resolve({ id: "student" }),
+      searchParams: Promise.resolve({ classId: "class" }),
+    }),
+  );
+  const row = (answer: string) => within(screen.getByText(`Answer: ${answer}`).closest("li")!);
+  expect(row("5").getByText(prompt)).toBeVisible();
+  expect(row("5").getByRole("heading", { name: "Common Core lesson codes" })).toBeVisible();
+  expect(row("5").getByText("G-CO.C.9, G-CO.C.10")).toBeVisible();
+  expect(row("5").getByText("Possible skill to check")).toBeVisible();
+  expect(row("5").getByText(guidance)).toBeVisible();
+  expect(row("5").queryByText(/Repeated attempt/)).toBeNull();
+  expect(row("4").getByText(/Repeated attempt/)).toBeVisible();
+  expect(
+    row("4").queryByText(/Common Core|Possible skill|used help|independent credit|mastered/i),
+  ).toBeNull();
+  expect(row("3").getByText(/Check this saved score/)).toBeVisible();
+  expect(row("3").queryByText(/Common Core|Possible skill|Repeated attempt/)).toBeNull();
+});

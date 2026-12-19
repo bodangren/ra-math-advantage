@@ -2,6 +2,7 @@ import Link from "next/link";
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, fetchQuery, internal, api } from "@/lib/convex/server";
 import type { Id } from "@/convex/_generated/dataModel";
+import paper from "../../../../curriculum/independent-paper.json";
 import { assignLesson } from "../../actions";
 export default async function ClassPage({
   params,
@@ -53,10 +54,37 @@ export default async function ClassPage({
         <p>No additional published lessons are available.</p>
       )}
       <h2 className="text-2xl mt-8 mb-4">Assigned lessons</h2>
-      <ul>
-        {assigned.map((lesson) => (
-          <li key={lesson.id}>{lesson.title}</li>
-        ))}
+      <ul className="space-y-3">
+        {assigned.map((lesson) => {
+          const task = Object.hasOwn(paper, lesson.slug)
+            ? paper[lesson.slug as keyof typeof paper]
+            : undefined;
+          return (
+            <li key={lesson.id}>
+              {task ? (
+                <details className="card-surface p-4 space-y-3">
+                  <summary className="cursor-pointer font-medium">
+                    <span>{lesson.title}</span> · Paper task
+                  </summary>
+                  <p>
+                    Use this task before the checkpoint. The lesson can show the same prompt. If the
+                    student has seen it, use a new problem to check independent work.
+                  </p>
+                  <p>{task.prompt}</p>
+                  <details className="space-y-2">
+                    <summary className="cursor-pointer font-medium">Teacher key</summary>
+                    <h3 className="font-medium">Worked solution</h3>
+                    <p>{task.solution}</p>
+                    <h3 className="font-medium">What to check</h3>
+                    <p>{task.criteria}</p>
+                  </details>
+                </details>
+              ) : (
+                lesson.title
+              )}
+            </li>
+          );
+        })}
       </ul>
       <h2 className="text-2xl mt-8 mb-4">Students</h2>
       {classroom.students.length === 0 ? (

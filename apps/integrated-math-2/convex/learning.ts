@@ -1,10 +1,13 @@
+import { numericAnswer } from "@math-platform/practice-core";
 import { v, ConvexError } from "convex/values";
 import { internalMutation, internalQuery } from "./_generated/server";
 import type { QueryCtx } from "./_generated/server";
-import type { Id } from "./_generated/dataModel";
+import type { Doc, Id } from "./_generated/dataModel";
 import { activeAccount } from "./auth";
 import questions from "../curriculum/questions.json";
-import { questionSchema, gradeQuestion } from "../lib/practice/question";
+import reviews from "../curriculum/checkpoint-review.json";
+import inventory from "./seed/standards_inventory.json";
+import { questionSchema, gradeQuestion, type Question } from "../lib/practice/question";
 
 async function canAccessLesson(
   ctx: Pick<QueryCtx, "db">,
@@ -60,7 +63,149 @@ async function phaseContext(
     .take(100);
   return { phase, version, sections };
 }
+const commonCoreCodes = new Set(
+  inventory.filter((item) => item.framework === "CCSS-M").map((item) => item.code),
+);
+export async function lessonStandards(ctx: Pick<QueryCtx, "db">, version: Id<"lesson_versions">) {
+  const links = await ctx.db
+    .query("lesson_standards")
+    .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", version))
+    .take(101);
+  if (links.length > 100) return [];
+  const codes = await Promise.all(
+    links.map(async (link) => {
+      const standard = await ctx.db.get(link.standardId);
+      return standard?.isActive && commonCoreCodes.has(standard.code)
+        ? [{ code: standard.code, primary: link.isPrimary }]
+        : [];
+    }),
+  );
+  return [
+    ...new Set(
+      codes
+        .flat()
+        .sort((a, b) => Number(b.primary) - Number(a.primary) || a.code.localeCompare(b.code))
+        .map((item) => item.code),
+    ),
+  ];
+}
+
+export function checkpoint(
+  slug: string,
+  phase: Doc<"phase_versions">,
+  sections: Doc<"phase_sections">[],
+  activity: Doc<"activities"> | null,
+) {
+  const section = sections[0];
+  if (
+    !Object.hasOwn(questions, slug) ||
+    phase.phaseType !== "assessment" ||
+    sections.length !== 1 ||
+    section.phaseVersionId !== phase._id ||
+    section.sectionType !== "activity" ||
+    section.sequenceOrder !== 1 ||
+    !activity ||
+    section.content?.activityId !== activity._id ||
+    activity.componentKey !== "im2-question" ||
+    activity.masteryNodeId !== undefined
+  )
+    return;
+  const key = slug as keyof typeof questions;
+  const source = questions[key];
+  const props = activity.props;
+  if (
+    props?.kind !== "numeric" ||
+    props.prompt !== source.prompt ||
+    props.answer !== source.answer ||
+    props.explanation !== source.explanation ||
+    props.tolerance !== undefined ||
+    props.hint !== undefined
+  )
+    return;
+  return reviews[key];
+}
+
+function validAnswer(question: Question, answer: string) {
+  return question.kind === "numeric"
+    ? numericAnswer(answer) !== undefined
+    : question.choices.some((choice) => choice.id === answer);
+}
+export function recordedCheckpoint(
+  row: Doc<"activity_submissions">,
+  lessonId: Id<"lessons">,
+  activity: Doc<"activities"> | null,
+) {
+  const parsed = questionSchema.safeParse(activity?.props);
+  if (
+    activity?.componentKey !== "im2-question" ||
+    activity._id !== row.activityId ||
+    !parsed.success
+  )
+    return false;
+  const data = row.submissionData;
+  const part = Array.isArray(data?.parts) && data.parts.length === 1 ? data.parts[0] : null;
+  return (
+    row.lessonId === lessonId &&
+    Number.isFinite(row.gradedAt) &&
+    row.maxScore === 1 &&
+    (row.score === 0 || row.score === 1) &&
+    data?.contractVersion === "practice.v1" &&
+    data.activityId === row.activityId &&
+    data.mode === "assessment" &&
+    data.status === "submitted" &&
+    Number.isSafeInteger(data.attemptNumber) &&
+    data.attemptNumber > 0 &&
+    part?.partId === "response" &&
+    part.maxScore === 1 &&
+    part.score === row.score &&
+    part.isCorrect === (row.score === 1) &&
+    typeof part.rawAnswer === "string" &&
+    part.rawAnswer === data.answers?.response &&
+    (data.rawResponse === undefined || data.rawResponse === part.rawAnswer) &&
+    validAnswer(parsed.data, part.rawAnswer) &&
+    gradeQuestion(parsed.data, part.rawAnswer).score === row.score
+  );
+}
+const task = v.object({
+  prompt: v.string(),
+  answer: v.number(),
+  hint: v.string(),
+  explanation: v.string(),
+});
+const reviewValidator = v.optional(v.object({ title: v.string(), step: task, retry: task }));
+function studentReview({ title, step, retry }: NonNullable<ReturnType<typeof checkpoint>>) {
+  return { title, step, retry };
+}
+async function latestMiss(
+  ctx: Pick<QueryCtx, "db">,
+  userId: Id<"profiles">,
+  activity: Doc<"activities">,
+  phaseId: Id<"phase_versions">,
+  lessonId: Id<"lessons">,
+) {
+  // The score precedes creation time in this index. Compare the last record for each score.
+  const latest = (score: 0 | 1) =>
+    ctx.db
+      .query("activity_submissions")
+      .withIndex("by_user_activity_phase_score", (q) =>
+        q
+          .eq("userId", userId)
+          .eq("activityId", activity._id)
+          .eq("phaseId", phaseId)
+          .eq("score", score)
+          .eq("maxScore", 1),
+      )
+      .order("desc")
+      .first();
+  const [miss, correct] = await Promise.all([latest(0), latest(1)]);
+  return miss &&
+    (!correct || miss._creationTime > correct._creationTime) &&
+    recordedCheckpoint(miss, lessonId, activity)
+    ? miss
+    : null;
+}
 const resultValidator = v.object({
+  review: reviewValidator,
   score: v.number(),
   maxScore: v.number(),
   feedback: v.string(),
@@ -85,6 +230,20 @@ export const submitAnswer = internalMutation({
       )
     )
       throw new ConvexError("not_allowed");
+    const activity = await ctx.db.get(args.activityId);
+    const parsed = questionSchema.safeParse(activity?.props);
+    if (activity?.componentKey !== "im2-question" || !parsed.success)
+      throw new ConvexError("not_available");
+    const { data: question } = parsed;
+    if (!validAnswer(question, args.answer)) throw new ConvexError("invalid_answer");
+    const progress = await ctx.db
+      .query("student_progress")
+      .withIndex("by_user_and_phase", (q) =>
+        q.eq("userId", args.userId).eq("phaseId", args.phaseId),
+      )
+      .unique();
+    const lesson = phase.phaseType === "assessment" ? await ctx.db.get(version.lessonId) : null;
+    const guide = lesson && checkpoint(lesson.slug, phase, sections, activity);
     const existing = await ctx.db
       .query("activity_submissions")
       .withIndex("by_user_and_key", (q) =>
@@ -95,19 +254,26 @@ export const submitAnswer = internalMutation({
       if (
         existing.activityId !== args.activityId ||
         existing.phaseId !== args.phaseId ||
-        existing.submissionData?.answers?.response !== args.answer
+        existing.submissionData?.answers?.response !== args.answer ||
+        (phase.phaseType === "assessment" &&
+          !recordedCheckpoint(existing, version.lessonId, activity))
       )
         throw new ConvexError("replay_conflict");
+      const restore =
+        guide &&
+        progress?.status !== "completed" &&
+        existing.score === 0 &&
+        (await latestMiss(ctx, args.userId, activity, args.phaseId, version.lessonId))?._id ===
+          existing._id;
       return {
+        ...(restore ? { review: studentReview(guide) } : {}),
         score: existing.score ?? 0,
         maxScore: existing.maxScore ?? 1,
         feedback: existing.feedback ?? "",
       };
     }
-    const activity = await ctx.db.get(args.activityId);
-    const parsed = questionSchema.safeParse(activity?.props);
-    if (!parsed.success) throw new ConvexError("not_available");
-    const result = gradeQuestion(parsed.data, args.answer);
+    if (progress?.status === "completed") throw new ConvexError("phase_completed");
+    const result = gradeQuestion(question, args.answer);
     const now = Date.now();
     const prior = await ctx.db
       .query("activity_submissions")
@@ -154,14 +320,14 @@ export const submitAnswer = internalMutation({
       createdAt: now,
       updatedAt: now,
     });
-    return result;
+    return result.score === 0 && guide ? { ...result, review: studentReview(guide) } : result;
   },
 });
 export const completePhase = internalMutation({
   args: { userId: v.id("profiles"), phaseId: v.id("phase_versions") },
   returns: v.null(),
   handler: async (ctx, args) => {
-    const { version, sections } = await phaseContext(ctx, args.userId, args.phaseId);
+    const { version, sections, phase } = await phaseContext(ctx, args.userId, args.phaseId);
     for (const section of sections) {
       if (section.sectionType !== "activity") continue;
       const activityId = section.content?.activityId as Id<"activities"> | undefined;
@@ -176,8 +342,14 @@ export const completePhase = internalMutation({
             .eq("score", 1)
             .eq("maxScore", 1),
         )
-        .first();
-      if (!correct) throw new ConvexError("complete_practice");
+        .order("desc")
+        .take(phase.phaseType === "assessment" ? 10 : 1);
+      if (!correct.length) throw new ConvexError("complete_practice");
+      if (phase.phaseType === "assessment") {
+        const activity = await ctx.db.get(activityId);
+        if (!correct.some((row) => recordedCheckpoint(row, version.lessonId, activity)))
+          throw new ConvexError("complete_practice");
+      }
     }
     const now = Date.now();
     const existing = await ctx.db
@@ -206,13 +378,11 @@ export const completePhase = internalMutation({
   },
 });
 
-const constantCheckpoint = questions["module-12-lesson-5"];
 const sectionValidator = v.union(
   v.object({ kind: v.literal("text"), markdown: v.string() }),
   v.object({
     kind: v.literal("question"),
-    constantReview: v.optional(v.literal(true)),
-    resumeConstantReview: v.optional(v.literal(true)),
+    review: reviewValidator,
     id: v.id("activities"),
     prompt: v.string(),
     answerType: v.union(v.literal("numeric"), v.literal("choice")),
@@ -228,6 +398,7 @@ export const getLesson = internalQuery({
       id: v.id("lessons"),
       title: v.string(),
       slug: v.string(),
+      standards: v.optional(v.array(v.string())),
       phases: v.array(
         v.object({
           id: v.id("phase_versions"),
@@ -284,40 +455,16 @@ export const getLesson = internalQuery({
           const activity = activityId ? await ctx.db.get(activityId) : null;
           const parsed = questionSchema.safeParse(activity?.props);
           if (!activity || !parsed.success) throw new ConvexError("not_available");
-          const constantReview =
-            lesson.slug === "module-12-lesson-5" &&
-            phase.phaseType === "assessment" &&
-            section.sequenceOrder === 1 &&
-            activity.componentKey === "im2-question" &&
-            parsed.data.kind === "numeric" &&
-            parsed.data.prompt === constantCheckpoint.prompt &&
-            parsed.data.answer === constantCheckpoint.answer;
-          let resumeConstantReview = false;
-          if (constantReview && !completed) {
-            // Score precedes creation time in this index. Read the latest attempt for each score.
-            const latest = (score: 0 | 1) =>
-              ctx.db
-                .query("activity_submissions")
-                .withIndex("by_user_activity_phase_score", (q) =>
-                  q
-                    .eq("userId", args.userId)
-                    .eq("activityId", activity._id)
-                    .eq("phaseId", phase._id)
-                    .eq("score", score)
-                    .eq("maxScore", 1),
-                )
-                .order("desc")
-                .first();
-            const [miss, correct] = await Promise.all([latest(0), latest(1)]);
-            resumeConstantReview =
-              !!miss && (!correct || miss._creationTime > correct._creationTime);
-          }
+          const guide = !completed && checkpoint(lesson.slug, phase, sections, activity);
+          const review =
+            guide && (await latestMiss(ctx, args.userId, activity, phase._id, lesson._id))
+              ? studentReview(guide)
+              : undefined;
           content.push({
             kind: "question" as const,
             id: activity._id,
             prompt: parsed.data.prompt,
-            ...(constantReview ? { constantReview: true as const } : {}),
-            ...(resumeConstantReview ? { resumeConstantReview: true as const } : {}),
+            ...(review ? { review } : {}),
             answerType: parsed.data.kind,
             choices: parsed.data.kind === "choice" ? parsed.data.choices : [],
             hint: parsed.data.hint ?? "",
@@ -338,6 +485,7 @@ export const getLesson = internalQuery({
       id: lesson._id,
       title: version.title ?? lesson.title,
       slug: lesson.slug,
+      standards: await lessonStandards(ctx, version._id),
       phases: result,
     };
   },

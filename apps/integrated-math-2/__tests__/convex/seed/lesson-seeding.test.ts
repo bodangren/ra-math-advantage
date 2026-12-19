@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
+import paper from "../../../curriculum/independent-paper.json";
 import { database, invoke } from "../../helpers/database";
 const counts = [7, 6, 6, 8, 8, 9, 8, 7, 9, 7, 7, 9, 5];
 it("seeds all 96 source lessons without local filesystem access and replays without duplicate rows", async () => {
@@ -22,6 +23,21 @@ it("seeds all 96 source lessons without local filesystem access and replays with
   ).toEqual(before);
   expect(t.tables.lessons).toHaveLength(96);
   expect(t.tables.activities).toHaveLength(96);
+  for (const lesson of t.tables.lessons) {
+    const version = t.tables.lesson_versions.find((v) => v.lessonId === lesson._id)!;
+    expect(version.status).toBe("draft");
+    const phases = t.tables.phase_versions.filter(
+      (p) => p.lessonVersionId === version._id && p.phaseType === "independent_practice",
+    );
+    expect(phases, String(lesson.slug)).toHaveLength(1);
+    const sections = t.tables.phase_sections.filter((s) => s.phaseVersionId === phases[0]._id);
+    const task = paper[lesson.slug as keyof typeof paper];
+    expect(sections).toHaveLength(1);
+    const content = sections[0].content as { markdown: string };
+    expect(content.markdown).toContain(task.prompt);
+    expect(content.markdown).not.toContain(task.solution);
+    expect(content.markdown).not.toContain(task.criteria);
+  }
   expect(
     t.tables.phase_sections.filter((section) => section.sectionType === "activity"),
   ).toHaveLength(96);

@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("../curriculum/", import.meta.url));
 const lessons = JSON.parse(await readFile(path.join(root, "lessons.json"), "utf8"));
+const paper = JSON.parse(await readFile(path.join(root, "independent-paper.json"), "utf8"));
 const questions = JSON.parse(await readFile(path.join(root, "questions.json"), "utf8"));
 const units = JSON.parse(await readFile(path.join(root, "units.json"), "utf8"));
 const assessmentBlocks = [[1], [2], [3, 4], [5, 6], [7], [8, 9], [10], [11, 12], [13]];
@@ -57,7 +58,9 @@ for (const unit of units) {
       embeddedObjectives: objectiveList.slice(1),
       workedExamples: selected,
       dailyPhases: {
-        warmUp: previous ? questions[previous.slug].prompt : questions[lesson.slug].prompt,
+        warmUp: previous
+          ? questions[previous.slug].prompt
+          : "Draw a segment with endpoints A and B. Mark its midpoint M. Explain why AM = BM.",
         conceptDevelopment: {
           sourceLesson: lesson.slug,
           workedExamples: selected.slice(0, 1),
@@ -67,8 +70,8 @@ for (const unit of units) {
           workedExamples: selected.slice(1).length ? selected.slice(1) : selected,
         },
         independentPractice: {
-          questionId: lesson.slug,
-          prompt: questions[lesson.slug].prompt,
+          sourceLesson: lesson.slug,
+          prompt: paper[lesson.slug].prompt,
         },
         assessment: { questionId: lesson.slug, requireExplanation: true },
         capReflection: `Which step in ${lesson.title.toLowerCase()} required a change in your method? Explain the change.`,
@@ -83,7 +86,7 @@ for (const unit of units) {
         embeddedObjectives: objectiveList.slice(2),
         workedExamples: extension,
         dailyPhases: {
-          warmUp: questions[lesson.slug].prompt,
+          warmUp: `Explain the first step in ${selected[0]}. Why does that step work?`,
           conceptDevelopment: {
             sourceLesson: lesson.slug,
             workedExamples: extension.slice(0, 1),

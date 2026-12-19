@@ -1,0 +1,482 @@
+{
+  "module-1-lesson-1": {
+    "prompt": "Plot A = (1, −2), B = (9, −2), C = (1, 4) and P = (5, 1). Use distances to show that P lies on the perpendicular bisectors of AB and AC. Explain why P is the circumcenter of triangle ABC.",
+    "solution": "The horizontal and vertical changes from P to each vertex have magnitudes 4 and 3. Thus PA = PB = PC = √(4² + 3²) = 5. By the converse of the Perpendicular Bisector Theorem, P lies on both bisectors. Their intersection is the circumcenter.",
+    "criteria": "Check all four points, both distance equalities and the converse. Equal distances to A and B alone locate a line. Require a second bisector to locate the center."
+  },
+  "module-1-lesson-2": {
+    "prompt": "I is the incenter of triangle ABC. Angle BAI measures (2x + 5)° and angle IAC measures (3x − 11)°. The perpendicular from I to AB is 6 cm long. Sketch the angle bisector. Find x, angle BAC and the perpendicular distance from I to AC. Justify both equalities.",
+    "solution": "Draw AI inside angle BAC. Mark the two equal angles and both perpendiculars. Since AI bisects the angle, 2x + 5 = 3x − 11. Thus x = 16. Each half measures 37°, so angle BAC measures 74°. The incenter is equally far from the sides. The distance to AC is 6 cm.",
+    "criteria": "Check the two equal angles and the right angle at each foot. Require the whole angle of 74°. A segment from I to a vertex does not measure distance to a side."
+  },
+  "module-1-lesson-3": {
+    "prompt": "Plot triangle ABC with A = (−3, 2), B = (9, 2) and C = (3, 14). Find the midpoint M of BC and the centroid G. Draw median AM. Use coordinates to verify that AG is twice GM.",
+    "solution": "The midpoint is M = ((9 + 3)/2, (2 + 14)/2) = (6, 8). Average the three vertex coordinates to get G = ((−3 + 9 + 3)/3, (2 + 2 + 14)/3) = (3, 6). From A to G, move 6 right and 4 up. From G to M, move 3 right and 2 up. Both changes double, so AG = 2GM.",
+    "criteria": "Check the plotted median, both points and the two changes in coordinates. The longer part starts at the vertex. A midpoint of the median would give equal parts."
+  },
+  "module-1-lesson-4": {
+    "prompt": "In triangle PQR, angle P measures 47° and angle Q measures 74°. Sketch the triangle. Order its angles and its sides from smallest to largest. A student says that PQ is longest because it touches the largest angle. Evaluate this claim.",
+    "solution": "Angle R measures 180° − 47° − 74° = 59°. The angles increase in the order P, R, Q. Label QR opposite P, PQ opposite R and PR opposite Q. Thus QR < PQ < PR. The claim is false. PR is across from the largest angle.",
+    "criteria": "Check the angle sum, both orders and the explanation. A side that touches a vertex is adjacent to that angle."
+  },
+  "module-1-lesson-5": {
+    "prompt": "Let a and b be integers. Prove by contradiction that if a + b is odd, exactly one of a and b is even. Give the assumption and cover all its cases.",
+    "solution": "Assume a + b is odd and the integers have the same parity. If both are even, write them as 2m and 2n. Their sum is 2(m + n). If both are odd, write them as 2m + 1 and 2n + 1. Their sum is 2(m + n + 1). Here m and n are integers. Both sums are even. This contradicts the odd sum. Thus exactly one integer is even.",
+    "criteria": "Require both cases of the same parity, an even sum in each case and a conclusion from the contradiction. Checking only two even integers omits the two odd integers."
+  },
+  "module-1-lesson-6": {
+    "prompt": "Two rods are 6.5 cm and 10 cm long. Find the interval of possible lengths of a third rod that closes a triangle. Which whole numbers of centimeters work? Explain what happens at both endpoints.",
+    "solution": "Let x be the third length in centimeters. From x + 6.5 > 10 and 6.5 + 10 > x, obtain 3.5 < x < 16.5. The third inequality x + 10 > 6.5 holds throughout. All integers from 4 through 16 work. At either endpoint the longest rod equals the sum of the other two. The rods lie on one line.",
+    "criteria": "Check both strict inequalities and all whole lengths from 4 through 16 cm. A closed endpoint would allow a triangle with zero area."
+  },
+  "module-1-lesson-7": {
+    "prompt": "In triangles ABC and DEF, AB = DE = 6 cm and AC = DF = 9 cm. Also BC = 5 cm and EF = 8 cm. Sketch both triangles. Compare angles A and D. Then move F so that DF stays 9 cm and angle D becomes smaller than angle A. Compare the new EF with BC. Name each theorem.",
+    "solution": "Mark the equal sides that meet at A and D. At first BC < EF, so angle A is smaller than angle D by the converse of the Hinge Theorem. After the move, angle D is smaller than angle A. Both side pairs still match. By the Hinge Theorem the new EF is shorter than BC, so EF < 5 cm.",
+    "criteria": "Check the included angles and both comparisons. The converse starts from the lengths of the third sides. The direct theorem starts from the included angles."
+  },
+  "module-2-lesson-1": {
+    "prompt": "A robot follows the sides of a regular convex polygon. At each vertex it turns left 24°. It completes one circuit. Find the number of sides, each interior angle and the sum of all interior angles. Verify the sum by a second method.",
+    "solution": "The exterior turns add to 360°, so there are 360 ÷ 24 = 15 sides. Each interior angle measures 180° − 24° = 156°. The sum is 15 × 156° = 2340°. Drawing diagonals from one vertex gives 15 − 2 = 13 triangles. Their sum is 13 × 180° = 2340°.",
+    "criteria": "Require the exterior turn calculation, the supplementary interior angle and two matching sums. The 24° turn is an exterior angle."
+  },
+  "module-2-lesson-2": {
+    "prompt": "In parallelogram ABCD, angle A measures (4x + 11)° and angle D measures (2x + 13)°. Find x and all four angles. Use the parallel sides to justify the equation. Check the total.",
+    "solution": "Lines AB and CD are parallel. The transversal AD gives two interior angles on the same side, so (4x + 11) + (2x + 13) = 180. Thus 6x = 156 and x = 26. Opposite angles are equal. Angles A and C measure 115° each. Angles B and D measure 65° each. The total is 2 × 115° + 2 × 65° = 360°.",
+    "criteria": "Require the parallel lines, the correct transversal and all four angles. Setting the expressions equal treats consecutive angles as opposite angles."
+  },
+  "module-2-lesson-3": {
+    "prompt": "Plot A = (−2, 1), B = (5, 0), C = (9, 5) and D = (2, 6) in order. Use the diagonal midpoints to decide whether ABCD is a parallelogram. Would the answer change if D moved to (3, 6)? Explain.",
+    "solution": "The midpoint of AC is ((−2 + 9)/2, (1 + 5)/2) = (3.5, 3). The midpoint of BD is ((5 + 2)/2, (0 + 6)/2) = (3.5, 3). The diagonals bisect each other, so ABCD is a parallelogram. With D at (3, 6), the midpoint of BD is (4, 3). The midpoints differ, so the new quadrilateral cannot be a parallelogram.",
+    "criteria": "Check the sketch and both coordinates of each midpoint. Equal vertical coordinates alone do not establish a shared midpoint."
+  },
+  "module-2-lesson-4": {
+    "prompt": "The diagonals of rectangle PQRS meet at H. PH = 3x − 4 centimeters and QH = x + 8 centimeters. Find x and both diagonal lengths. Explain why PH and QH must be equal.",
+    "solution": "A rectangle is a parallelogram, so its diagonals bisect each other. Its diagonals also have equal lengths. Thus their halves satisfy 3x − 4 = x + 8. This gives 2x = 12 and x = 6. Each half measures 14 cm. Both PR and QS measure 28 cm.",
+    "criteria": "Require equal diagonals and bisection as separate reasons. The 14 cm segments are half diagonals. Check for two full lengths of 28 cm."
+  },
+  "module-2-lesson-5": {
+    "prompt": "Plot P = (−8, 0), Q = (0, 6), R = (8, 0) and S = (0, −6) in order. Show that PQRS is a rhombus. Decide whether it is a square. Justify the decision with lengths.",
+    "solution": "Each side has horizontal and vertical changes of magnitudes 8 and 6. All four sides measure √(8² + 6²) = 10 units, so PQRS is a rhombus. The diagonals measure PR = 16 and QS = 12 units. A square has equal diagonals. Thus PQRS is not a square.",
+    "criteria": "Check all four equal sides and the unequal diagonals on the sketch. Perpendicular diagonals alone do not establish a square."
+  },
+  "module-2-lesson-6": {
+    "prompt": "In isosceles trapezoid ABCD, AB is parallel to CD. The bases AB and CD measure x + 6 and 2x centimeters. The midsegment is 21 cm long. Angle A measures 108°. Sketch the trapezoid. Find both base lengths and all four angles. Justify your results.",
+    "solution": "Draw the bases parallel and mark AD = BC. The midsegment gives (x + 6 + 2x)/2 = 21. Thus 3x = 36 and x = 12. The bases are 18 cm and 24 cm. Equal base angles give B = A = 108°. Consecutive angles on each leg are supplementary. Thus C = D = 72°.",
+    "criteria": "Check the midsegment equation, both lengths and equal angles at each base. Angles A and D lie on one leg and must add to 180°."
+  },
+  "module-3-lesson-1": {
+    "prompt": "Plot A = (−2, 2), B = (4, 2) and C = (−2, −6). Dilate triangle ABC about the origin by a factor of 3/2. Plot the image. Use the two perimeters to check whether the image is an enlargement or a reduction.",
+    "solution": "Multiply each coordinate by 3/2. The image vertices are A′ = (−3, 3), B′ = (6, 3) and C′ = (−3, −9). The original legs are 6 and 8 units. The hypotenuse is √(6² + 8²) = 10 units. The image sides are 9, 12 and 15 units. The perimeters are 24 and 36 units. Their ratio is 36/24 = 3/2, so the image is an enlargement.",
+    "criteria": "Check both plotted triangles, the signed coordinates and the two perimeters. Perimeter uses the length factor. Squaring the factor would give the area factor."
+  },
+  "module-3-lesson-2": {
+    "prompt": "A rectangular photo measures 6 cm by 10 cm. A printer offers two rectangular enlargements, 15 cm by 25 cm and 12 cm by 18 cm. Decide which one preserves the shape. Explain why the other one changes it. Find the perimeter of the similar enlargement.",
+    "solution": "All corresponding angles are right angles. Compare short sides and long sides. The first print gives 15/6 = 25/10 = 2.5, so it is similar. The second gives 12/6 = 2 and 18/10 = 1.8. The factors differ, so it changes the shape. The first print has perimeter 2(15 + 25) = 80 cm.",
+    "criteria": "Check corresponding angles, both ratios for each print and the perimeter. Four right angles alone do not show that two rectangles are similar."
+  },
+  "module-3-lesson-3": {
+    "prompt": "A vertical pole 1.8 m tall casts a shadow 1.2 m long. At the same time a vertical tree on the same level ground casts a shadow 7.4 m long. Assume parallel sunlight. Sketch both triangles. Prove they are similar and find the tree height.",
+    "solution": "Draw each vertical height and horizontal shadow as the legs of a right triangle. Join each top to its shadow tip. The base angles at the pole and tree are right angles. The parallel rays make equal angles with the ground. The triangles are similar by angle-angle similarity. Let h be the tree height in meters. From h/7.4 = 1.8/1.2, obtain h = 7.4 × 1.5 = 11.1 m.",
+    "criteria": "Check the two angle pairs, matching height and shadow lengths, and a height of 11.1 m. A single right angle in each triangle does not establish similarity."
+  },
+  "module-3-lesson-4": {
+    "prompt": "Triangle ABC has AB = 6 cm, AC = 10 cm and BC = 12 cm. Triangle DEF has DE = 9 cm, DF = 15 cm and EF = 18 cm. Triangle JKL has JK = 12 cm, JL = 20 cm and angle J equal to angle A. Prove each larger triangle similar to ABC. Use a different test for each. Find KL.",
+    "solution": "The ratios DE/AB, DF/AC and EF/BC are 9/6, 15/10 and 18/12. All equal 3/2. Thus ABC and DEF are similar by side-side-side similarity. The ratios JK/AB and JL/AC both equal 2. The equal angles J and A are between the matching sides. Thus ABC and JKL are similar by side-angle-side similarity. KL = 2 × BC = 24 cm.",
+    "criteria": "Require three matching side ratios in the first proof. In the second, require two ratios and the included angle. Two side ratios alone cannot prove similarity."
+  },
+  "module-3-lesson-5": {
+    "prompt": "In triangle ABC, D lies between A and B. E lies between A and C. The lengths in centimeters are AD = 8, DB = 12, AE = 6 and EC = 9. Must DE be parallel to BC? Justify your answer. If BC = 25 cm, find DE.",
+    "solution": "The two ratios are AD/DB = 8/12 = 2/3 and AE/EC = 6/9 = 2/3. The converse of the Triangle Proportionality Theorem gives DE parallel to BC. The parallel segments give similar triangles ADE and ABC. The scale factor is AD/AB = 8/20 = 2/5. Thus DE = 25 × 2/5 = 10 cm.",
+    "criteria": "Check the converse and the change from a part-to-part ratio to a part-to-whole ratio. Multiplying 25 by 2/3 uses the wrong denominator."
+  },
+  "module-3-lesson-6": {
+    "prompt": "In triangle ABC, AB = 15 cm, AC = 20 cm and BC = 21 cm. The bisector of angle A meets BC at D. Draw the angle bisector. Find BD and DC. Explain why D is not the midpoint of BC.",
+    "solution": "Mark the two equal angles at A. The angle bisector theorem gives BD/DC = AB/AC = 15/20 = 3/4. Let BD = 3k and DC = 4k. Since 7k = 21, k = 3. Thus BD = 9 cm and DC = 12 cm. These lengths differ, so D is not the midpoint.",
+    "criteria": "Check the ray from A, the corresponding side order and the sum of 21 cm. Bisecting angle A does not require equal lengths on BC."
+  },
+  "module-4-lesson-1": {
+    "prompt": "In right triangle ABC, angle C is 90°. Altitude CD meets hypotenuse AB at D. The lengths are AD = 9 cm and DB = 16 cm. Sketch the triangle. Use similarity to find CD. Then find AC and BC.",
+    "solution": "Mark CD perpendicular to AB. Triangles ACD and CBD are similar because their angles at D are right angles and angle ACD equals angle CBD. Both are complementary to angle A. Thus AD/CD = CD/DB. This gives CD² = 9 × 16 = 144. Take CD = 12 cm. Then AC = √(9² + 12²) = 15 cm and BC = √(16² + 12²) = 20 cm.",
+    "criteria": "Check the angle correspondence and the altitude proportion. Require positive lengths of 12, 15 and 20 cm. The arithmetic mean of 9 and 16 does not give the altitude."
+  },
+  "module-4-lesson-2": {
+    "prompt": "Two triangular supports each have sides of 10 cm and 24 cm. The third sides are 26 cm and 27 cm. Verify that both triangles can exist. Classify each triangle by its angles. Explain which support gives a right angle between the 10 cm and 24 cm sides.",
+    "solution": "Both longest sides are shorter than 10 + 24 = 34 cm. Thus both triangles exist. Compare the sum 10² + 24² = 676 with the square of each longest side. Since 26² = 676, the first triangle is right by the converse of the Pythagorean theorem. Since 27² = 729 > 676, the second triangle is obtuse. Only the first support gives the required right angle.",
+    "criteria": "Check that the student squares the longest side separately. A sum of squares smaller than that square indicates an obtuse triangle. A longer third side alone does not prove a right angle."
+  },
+  "module-4-lesson-3": {
+    "prompt": "A rectangular box has edges parallel to the coordinate axes. Opposite vertices are A = (−3, 1, 2) and B = (0, 5, 14). Sketch the box and label the three edge lengths. Find the length and midpoint of the diagonal AB.",
+    "solution": "Use each endpoint value on each axis to sketch the eight corners. The edge lengths are 0 − (−3) = 3, 5 − 1 = 4 and 14 − 2 = 12 units. The base diagonal measures √(3² + 4²) = 5 units. Thus AB = √(5² + 12²) = 13 units. Average corresponding coordinates to get the midpoint (−1.5, 3, 8).",
+    "criteria": "Check the three edge labels, the space diagonal and all three midpoint coordinates. A distance of 5 units describes only the base diagonal."
+  },
+  "module-4-lesson-4": {
+    "prompt": "A square has sides of 10 cm. An equilateral triangle also has sides of 10 cm. Sketch both figures. Draw a diagonal of the square and an altitude of the triangle. Find both new lengths exactly. Identify the special triangles and compare the lengths.",
+    "solution": "The diagonal splits the square into two 45°-45°-90° triangles. The diagonal is the hypotenuse and measures 10√2 cm. The altitude divides the equilateral triangle into two 30°-60°-90° triangles. The short leg is 5 cm, so the altitude is 5√3 cm. The squared lengths are 200 and 75 square centimeters. The diagonal is longer.",
+    "criteria": "Check both sketches and the roles of the two given sides. The 10 cm side is a leg in the square and a hypotenuse in the equilateral triangle. Require exact lengths."
+  },
+  "module-4-lesson-5": {
+    "prompt": "Triangle ABC has a right angle at C. AC = 5 cm and BC = 12 cm. Draw the triangle. Find sin A, cos A and tan A as exact fractions. Explain why cos B equals sin A and why tan B differs from tan A.",
+    "solution": "The hypotenuse is AB = √(5² + 12²) = 13 cm. Relative to A, BC is opposite and AC is adjacent. Thus sin A = 12/13, cos A = 5/13 and tan A = 12/5. Relative to B, BC is adjacent, so cos B = 12/13 = sin A. The two legs exchange roles. Thus tan B = 5/12, the reciprocal of tan A.",
+    "criteria": "Check the side labels for each reference angle and all exact ratios. Using the hypotenuse in the tangent ratio changes the result."
+  },
+  "module-4-lesson-6": {
+    "prompt": "An observer stands on level ground 18 m from the base of a vertical tower. The observer’s eyes are 1.6 m above ground. The angle of elevation to the top is 45°. Sketch the sight line. Find the tower height and the angle of depression from the top to the observer’s eyes.",
+    "solution": "Draw a horizontal line through the observer’s eyes. The right triangle has a horizontal leg of 18 m. The vertical rise is 18 tan 45° = 18 m. Add the eye height to get 19.6 m. The horizontal lines through the eyes and the tower top are parallel. Alternate interior angles give a depression angle of 45°.",
+    "criteria": "Check the horizontal reference lines, the height of 19.6 m and the angle of 45°. The 18 m rise starts at eye level."
+  },
+  "module-4-lesson-7": {
+    "prompt": "In triangle ABC, angle A measures 30°, BC = 5√2 cm and AC = 10 cm. Use the Law of Sines to determine all possible pairs of angles B and C. Explain why each pair is possible.",
+    "solution": "Side BC is opposite A and AC is opposite B. Thus sin B = 10 sin 30° ÷ (5√2) = √2/2. The angles between 0° and 180° with this sine are 45° and 135°. If B = 45°, then C = 105°. If B = 135°, then C = 15°. Both remaining angles are positive, so both pairs give valid triangles.",
+    "criteria": "Check the opposite side pairs and both angle sums. The principal inverse sine gives only 45°. The supplementary angle also fits."
+  },
+  "module-4-lesson-8": {
+    "prompt": "Two straight trails of lengths 5 km and 8 km start at the same point. The angle between them is 60°. Draw a triangle with a straight connector between their other ends. Choose a trigonometric law for the connector length. Explain your choice. Find the length and compare it with a 7.5 km limit.",
+    "solution": "Label the connector c opposite the 60° angle. Two sides and the included angle are known. There is no known side with its opposite angle, so use the Law of Cosines. The equation is c² = 5² + 8² − 2 × 5 × 8 × cos 60° = 89 − 40 = 49. Thus c = 7 km. The length is 0.5 km below the limit.",
+    "criteria": "Require the labeled included angle, the reason for the law and the positive length. A result of 49 is a squared length. Check the comparison in kilometers."
+  },
+  "module-5-lesson-1": {
+    "prompt": "Two circles have center O. Their circumferences are 18π cm and 26π cm. Draw both circles. Draw a diameter AB of the larger circle. Mark C on OA where it meets the smaller circle. Find AB, OC and CA. Explain whether the circles are congruent.",
+    "solution": "Divide each circumference by π. The diameters are 18 cm and 26 cm. Draw two circles about O, with C between O and A. AB = 26 cm, OC = 9 cm and OA = 13 cm. Thus CA = 13 − 9 = 4 cm. The circles are concentric. Their radii differ, so they are not congruent.",
+    "criteria": "Check that AB crosses O and that C lies on the inner circle. Require all three lengths and a comparison of radii. A gap of 8 cm uses the difference of the diameters."
+  },
+  "module-5-lesson-2": {
+    "prompt": "A circle has center O and radius 8 cm. The smaller angle AOB is 135°. Sketch and label the minor and major arcs AB. Give each arc measure in degrees and radians. Find both arc lengths in terms of π.",
+    "solution": "The minor arc measures 135° and the major arc measures 360° − 135° = 225°. Multiply by π/180 to get 3π/4 and 5π/4 radians. Multiply each radian measure by 8 cm. The lengths are 6π cm and 10π cm. Together they give the circumference of 16π cm.",
+    "criteria": "Require the shorter arc to match 135°. Check both conversions and both lengths. If a length exceeds the circumference, check whether the student used degrees in the radian formula."
+  },
+  "module-5-lesson-3": {
+    "prompt": "A circle has center O and radius 10 cm. Chords AB and CD are 6 cm and 8 cm from O, respectively. Draw a perpendicular from O to each chord. Find both chord lengths. Explain why the nearer chord is longer.",
+    "solution": "Call the perpendicular feet M and N. Each perpendicular bisects its chord. The radii OA and OC are hypotenuses. AM = √(100 − 36) = 8 cm and CN = √(100 − 64) = 6 cm. Thus AB = 16 cm and CD = 12 cm. A smaller distance from O leaves a larger square for the half chord.",
+    "criteria": "Check the two right angles and the use of equal radii. Require the full lengths and a reason for the comparison. Answers of 8 cm and 6 cm give only half lengths."
+  },
+  "module-5-lesson-4": {
+    "prompt": "AB is a diameter. C lies on the circle and angle BAC measures 32°. Sketch the triangle. Find angles ACB and ABC. Find the measures of arcs AC and CB on the semicircle through C. Explain each step.",
+    "solution": "Angle ACB intercepts a semicircle, so it measures 90°. The triangle angle sum gives angle ABC = 180° − 90° − 32° = 58°. Each intercepted arc measures twice its inscribed angle. Arc AC measures 116° and arc CB measures 64°. They sum to 180°.",
+    "criteria": "Require the right angle at C and the correct arc opposite each vertex. If the arcs are reversed, ask which endpoints belong to the sides of angle BAC."
+  },
+  "module-5-lesson-5": {
+    "prompt": "A circle has center O and radius 8 cm. Point T lies on the circle. OP = 17 cm and PT = 15 cm. Prove that PT is tangent at T. Draw the other tangent from P with contact point S. Find the perimeter of quadrilateral OTPS.",
+    "solution": "OT² + PT² = 8² + 15² = 289 = 17². The converse of the Pythagorean theorem gives a right angle at T. PT is perpendicular to radius OT at T, so PT is tangent. The two tangent lengths from P are equal. PS = 15 cm and OS = 8 cm. The perimeter is 8 + 15 + 15 + 8 = 46 cm.",
+    "criteria": "Require a right angle at T supported by the calculation and the tangent criterion. Check that S lies on the circle. OP is a diagonal, so exclude it from the perimeter."
+  },
+  "module-5-lesson-6": {
+    "prompt": "Points A, B, C and D lie in that order around a circle. Arcs AB and CD measure 92° and 148°. Chords AC and BD meet at X. Find angle AXB. In a second circle, two secant rays meet outside. The far arc is 148° and the near arc is 92°. Find the angle between the rays. Explain why the results differ.",
+    "solution": "At the interior vertex X, use the arcs of the angle and its vertical angle. Angle AXB is (92° + 148°)/2 = 120°. At the exterior vertex, take half the difference of the far and near arcs. The angle is (148° − 92°)/2 = 28°.",
+    "criteria": "Require both measures with the vertex location for each rule. An exterior angle of 120° indicates use of the interior sum rule."
+  },
+  "module-5-lesson-7": {
+    "prompt": "A circle has diameter endpoints (−4, −2) and (2, 6). Find its center and radius. Write its equation in standard form. Find all intersections with the line y = 5 and verify the points.",
+    "solution": "The midpoint is (−1, 2). The diameter is √(6² + 8²) = 10 units, so the radius is 5 units. The equation is (x + 1)² + (y − 2)² = 25. At y = 5, (x + 1)² = 16. Thus x + 1 = ±4. Both (−5, 5) and (3, 5) give 16 + 9 = 25.",
+    "criteria": "Check both midpoint coordinates, the squared radius and both solutions. A single point can result from omitting the negative square root."
+  },
+  "module-5-lesson-8": {
+    "prompt": "A parabola has focus F(2, 5) and directrix y = −1. Find its vertex, axis and equation. Sketch the opening direction. Use the distance definition to check whether (8, 5) lies on the parabola.",
+    "solution": "The axis is x = 2. The vertex is halfway between (2, 5) and (2, −1), at (2, 2). The focus is 3 units above the vertex. The parabola opens upward and has equation (x − 2)² = 12(y − 2). The point (8, 5) is 6 units from F and 6 units from the line. It lies on the parabola.",
+    "criteria": "Check the vertical axis and the coefficient 4 × 3 = 12. Require two equal distances. A coefficient of 24 uses the full distance from the focus to the directrix."
+  },
+  "module-6-lesson-1": {
+    "prompt": "A kite has perpendicular diagonals of 14 cm and 16 cm. A trapezoid has parallel bases of 12 cm and 20 cm and height 7 cm. Sketch both shapes. Determine whether they have equal areas. Explain how the dimensions enter each calculation.",
+    "solution": "The kite diagonals divide it into triangles. Use one diagonal as the common base of two triangles. Their heights add to the other diagonal. The area is 14 × 16 ÷ 2 = 112 cm². The trapezoid area is the mean base length times the perpendicular height, or (12 + 20) × 7 ÷ 2 = 112 cm². The areas are equal.",
+    "criteria": "Require the perpendicular diagonals and the parallel bases in the sketches. Check both formulas and square units. A kite area of 224 cm² omits the factor of one half."
+  },
+  "module-6-lesson-2": {
+    "prompt": "A regular hexagon has side length 6 cm. A square shares one whole side with it. The interiors do not overlap. Sketch the figure. Mark the hexagon center, one radius and an apothem. Find the central angle and the exact area of the combined figure.",
+    "solution": "Join the center to all six vertices. Each central angle is 360° ÷ 6 = 60°. The six triangles are equilateral, so each radius is 6 cm. The apothem meets a side at its midpoint. Its length is √(6² − 3²) = 3√3 cm. The hexagon area is 36 × 3√3 ÷ 2 = 54√3 cm². Add the square area to get (54√3 + 36) cm².",
+    "criteria": "Check the right angle at the midpoint, six equal central angles and the sum of the areas. A height of 6 cm uses the radius in place of the apothem."
+  },
+  "module-6-lesson-3": {
+    "prompt": "A sprinkler waters a 120° sector up to 9 m from its pivot. A screen blocks the part within 3 m of the pivot. Sketch the watered region. Find its exact area and the fraction of the original sector that receives water.",
+    "solution": "Draw two arcs with the same center and radii 3 m and 9 m. Shade between the arcs inside the 120° angle. The original area is (120/360)π × 9² = 27π m². The blocked area is (120/360)π × 3² = 3π m². The watered area is 24π m². The fraction is 24π/(27π) = 8/9.",
+    "criteria": "Check that the two sectors use the same angle. Require a difference of areas and a fraction of the original sector. Squaring 9 − 3 gives the wrong area."
+  },
+  "module-6-lesson-4": {
+    "prompt": "An open cylindrical container has radius 4 cm and height 6 cm. Draw a net and find the total area of material. Compare it with the surface area of a sphere of radius 4 cm. Ignore thickness and seams.",
+    "solution": "The net has one disk and one rectangle. The rectangle measures 8π cm by 6 cm. Its area is 48π cm². The disk adds 16π cm², for a total of 64π cm². The sphere area is 4π × 4² = 64π cm². The two areas are equal.",
+    "criteria": "Require one circular base, a rectangle with the circumference as its width and a separate sphere calculation. A total of 80π cm² includes a lid."
+  },
+  "module-6-lesson-5": {
+    "prompt": "A right triangle has legs of 8 cm and 6 cm. Rotate the triangle one full turn about the 8 cm leg. Name and sketch the solid. Slice it halfway up its height with a plane perpendicular to the axis. Describe the cross section and find its area.",
+    "solution": "The 8 cm leg forms the axis of a right circular cone. The 6 cm leg sweeps a base of radius 6 cm. The cross section is a disk. Similar triangles give half the base radius at half the height. Its radius is 3 cm and its area is 9π cm².",
+    "criteria": "Check the cone, the perpendicular slice and the radius ratio. A cross section of area 18π cm² halves the area instead of halving the radius."
+  },
+  "module-6-lesson-6": {
+    "prompt": "A model has a rectangular prism with base 5 cm by 6 cm and height 7 cm. A pyramid sits on the entire top face. Its perpendicular height is 3 cm. Draw the model and find the total volume. Explain why the same base area works twice.",
+    "solution": "The top and bottom of the prism both have area 5 × 6 = 30 cm². The pyramid uses the top face as its base. The prism volume is 30 × 7 = 210 cm³. The pyramid volume is 30 × 3 ÷ 3 = 30 cm³. The two interiors do not overlap, so the total is 240 cm³.",
+    "criteria": "Check that the pyramid height starts at the top of the prism. Require separate volumes and cubic units. A total of 300 cm³ treats the pyramid as a prism."
+  },
+  "module-6-lesson-7": {
+    "prompt": "A solid consists of a cylinder with a cone on top. Both have radius 4 cm. The cylinder height is 6 cm and the cone height is 9 cm. Find the exact total volume. Find the height of a cylinder with the same radius and total volume.",
+    "solution": "Both bases have area 16π cm². The cylinder volume is 16π × 6 = 96π cm³. The cone volume is 16π × 9 ÷ 3 = 48π cm³. The total is 144π cm³. Divide by the common base area to get a cylinder height of 9 cm.",
+    "criteria": "Require the two volumes, their sum and a check of the new height. A height of 15 cm gives the cone the volume of a full cylinder."
+  },
+  "module-6-lesson-8": {
+    "prompt": "A small cube has surface area 54 cm² and volume 27 cm³. A larger cube has surface area 150 cm². Find the length scale factor from the smaller cube to the larger cube. Predict the larger volume and check it using the larger edge length.",
+    "solution": "The area ratio is 150/54 = 25/9. Its positive square root gives the length factor 5/3. The larger volume is 27 × (5/3)³ = 125 cm³. Each large face has area 150/6 = 25 cm². The edge is 5 cm and 5³ = 125.",
+    "criteria": "Require a square root for the length factor and a cube for the volume factor. Multiplying the small volume by 25/9 uses the area factor."
+  },
+  "module-6-lesson-9": {
+    "prompt": "Two districts do not overlap. East has 1,200 people in 8 km². West has 1,800 people in 15 km². Compare the population densities. Find their combined density to the nearest tenth of a person per square kilometer. Explain why the simple mean of the two densities gives a different result.",
+    "solution": "East has 1,200/8 = 150 people per km². West has 1,800/15 = 120 people per km². East is denser. The combined density is 3,000/23 ≈ 130.4 people per km². A simple mean gives 135 and weights the districts equally. West has more area, so its density has more weight.",
+    "criteria": "Require the two unit rates and the ratio of the totals. Check the rounding only after division. An answer of 135 gives equal weight to unequal areas."
+  },
+  "module-7-lesson-1": {
+    "prompt": "A game uses a spinner with sectors A, B and C. Spin twice and record the letters in order. Show the sample space in a table or tree. Explain the count. Then classify the sample space if the only recorded value is the exact time in seconds for a spin. Assume every real time from 1 to 4 seconds is possible.",
+    "solution": "Use the first spin for the rows and the second for the columns. Row A has AA, AB, AC. Row B has BA, BB, BC. Row C has CA, CB, CC. Each first letter has three possible second letters. The space has 3 × 3 = 9 outcomes and is finite. Exact times fill the interval [1, 4], so that space is continuous and infinite.",
+    "criteria": "Check all nine ordered pairs, including repeats. Require a separate classification for exact time. Merging AB with BA loses the order of the spins."
+  },
+  "module-7-lesson-2": {
+    "prompt": "Select an integer uniformly from 1 through 15. Event A means a multiple of 3. Event B means a number greater than 9. Draw a Venn diagram. Find the probability that both events occur. Find the probability that at least one occurs and the probability that neither occurs.",
+    "solution": "Place 12 and 15 in the overlap. Place 3, 6 and 9 in A alone. Place 10, 11, 13 and 14 in B alone. Place 1, 2, 4, 5, 7 and 8 outside both. The probability of both is 2/15. The probability of at least one is 9/15 = 3/5. The probability of neither is 6/15 = 2/5.",
+    "criteria": "Require four disjoint regions that contain all 15 numbers. Check that the union includes the overlap once. A union count of 11 includes the overlap twice."
+  },
+  "module-7-lesson-3": {
+    "prompt": "A dart lands uniformly on a rectangular board 16 cm wide and 12 cm tall. A circle of radius 4 cm is centered on the board. Draw the board. Find the exact probability of landing inside the circle. Explain whether the same calculation works if darts tend to land near the center.",
+    "solution": "The center is 8 cm from either vertical edge and 6 cm from either horizontal edge. The circle fits. Its area is 16π cm² and the board area is 192 cm². Uniform landing gives probability 16π/192 = π/12. If darts favor the center, equal areas can have different probabilities. The area ratio alone is then insufficient.",
+    "criteria": "Check that the circle fits and that both measures are areas. Require the uniformity condition. Dividing circumference by perimeter does not model landing across a surface."
+  },
+  "module-7-lesson-4": {
+    "prompt": "A club chooses a committee of 3 from 6 members. Each committee is equally likely. Find the probability that two specified members both join the committee. Then count the possible assignments of a chair, a recorder and a treasurer from the same 6 people. Each person can hold one role. Explain the change in counting method.",
+    "solution": "There are (6 × 5 × 4)/(3 × 2 × 1) = 20 committees. With two specified members, any of the other 4 can join them. The probability is 4/20 = 1/5. The three roles are distinct. There are 6 × 5 × 4 = 120 assignments because changing roles can change the outcome.",
+    "criteria": "Require 4 favorable committees out of 20 and 120 role assignments. Check why a set of three members gives six role assignments. A probability of 4/120 mixes two sample spaces."
+  },
+  "module-7-lesson-5": {
+    "prompt": "A bag contains 3 blue and 4 green counters. Draw twice, uniformly each time. Find the probability of blue first and green second if the first counter is replaced and the bag is mixed. Repeat without replacement. Explain when the draws are independent.",
+    "solution": "With replacement, the second green probability stays 4/7. The draws are independent and the joint probability is (3/7)(4/7) = 12/49. Without replacement, the first blue leaves 4 green counters among 6. The joint probability is (3/7)(4/6) = 2/7. The changed second probability shows dependence.",
+    "criteria": "Require the same first probability and two different conditional probabilities. Check the denominator after the first draw. Removing a blue counter leaves the green count unchanged."
+  },
+  "module-7-lesson-6": {
+    "prompt": "Of 50 students, 22 study drama, 26 study music and 8 study both. Draw a Venn diagram. Are the events mutually exclusive? For a uniformly selected student, find the probability of studying at least one subject and the probability of studying neither.",
+    "solution": "Place 8 in the overlap, 22 − 8 = 14 in drama alone and 26 − 8 = 18 in music alone. The events share 8 students, so they are not mutually exclusive. The union contains 22 + 26 − 8 = 40 students. Its probability is 40/50 = 4/5. The remaining 10 students give a probability of 10/50 = 1/5 for neither.",
+    "criteria": "Check that the four counts add to 50. Require a reason for the event classification. A union of 48 counts the shared students twice."
+  },
+  "module-7-lesson-7": {
+    "prompt": "A school has 40 bicycles. Of these, 24 have lights, 20 have baskets and 8 have both. Select one bicycle uniformly. Find the probability of a basket given lights. Find the probability of lights given a basket. Determine whether lights and baskets are independent.",
+    "solution": "Among 24 bicycles with lights, 8 have baskets. The first probability is 8/24 = 1/3. Among 20 bicycles with baskets, 8 have lights. The second probability is 8/20 = 2/5. The overall probability of a basket is 20/40 = 1/2. Since 1/3 differs from 1/2, the events are dependent.",
+    "criteria": "Require the two different restricted groups and a comparison with the corresponding overall probability. A comparison of the two conditional probabilities alone cannot establish dependence."
+  },
+  "module-7-lesson-8": {
+    "prompt": "Class A has 24 students and 9 walk to school. Class B has 16 students and 6 walk to school. All other students ride a bus. Make a two-way frequency table with totals. Give each row as relative frequencies. If one student is selected uniformly, determine whether walking and class membership are independent.",
+    "solution": "Use walk, bus and total as the columns. Class A has 9, 15 and 24. Class B has 6, 10 and 16. The totals are 15, 25 and 40. In each class the walk and bus fractions are 3/8 and 5/8, which sum to 1. The overall walk fraction is 15/40 = 3/8. The walk probability is unchanged in either class, so the events are independent.",
+    "criteria": "Check both margins and a grand total of 40. Require row fractions and a probability comparison. Dividing 9 by 40 gives a joint proportion instead of the walk fraction in Class A."
+  },
+  "module-8-lesson-1": {
+    "prompt": "A function f has exactly the pairs (−2, 4), (0, 4), (1, 7) and (3, 9). Its codomain is {4, 7, 9, 11}. Plot the graph. State the domain and range. Decide if f is one-to-one, onto and discrete. Justify each decision.",
+    "solution": "Plot four isolated points. The domain is {−2, 0, 1, 3} and the range is {4, 7, 9}. Two inputs give 4, so f is not one-to-one. No input gives 11, so f is not onto its codomain. The domain contains four isolated inputs, so the function is discrete.",
+    "criteria": "Check that the points stay separate. Require the repeated output and the unused codomain value as evidence. Including 11 in the range treats a possible output as an actual one."
+  },
+  "module-8-lesson-2": {
+    "prompt": "Consider f(x) = x² − 9 for all real x. Find both x-intercepts and the y-intercept. Use substitution to test symmetry. Use the outputs at x = 0, 1 and 2 to decide whether the function is linear. Sketch the graph.",
+    "solution": "Set x² − 9 = 0 to get (−3, 0) and (3, 0). At x = 0 the point is (0, −9). Since f(−x) = (−x)² − 9 = f(x), the graph is symmetric about the y-axis. The outputs −9, −8 and −5 increase by 1 and 3 for equal input steps. The function is nonlinear. Sketch an upward parabola with vertex (0, −9).",
+    "criteria": "Require three intercepts, the symmetry calculation and unequal first differences. A graph with only the positive root misses one intersection with the x-axis."
+  },
+  "module-8-lesson-3": {
+    "prompt": "A smooth graph rises to (−3, 5), falls to (0, −2), rises to (2, 3) and then falls. These are its only turns. Both ends fall without bound. Sketch a possible graph. List its local extrema. Decide which are absolute extrema and describe both ends.",
+    "solution": "Draw the four successive sections in the stated order with downward tails. Local maxima occur at (−3, 5) and (2, 3). The local minimum is (0, −2). The highest value is 5 at x = −3. As x tends to either positive or negative infinity, the output tends to negative infinity. There is no absolute minimum.",
+    "criteria": "Check all three turns and both tails. Require the distinction between a local minimum and an absolute minimum. Calling −2 the absolute minimum ignores the tails."
+  },
+  "module-8-lesson-4": {
+    "prompt": "A linear function f passes through the table entries (−1, 1), (0, 2) and (2, 4). Let g(x) = x². Both domains are all real numbers. Sketch both graphs. Find their intersections. Give the interval where f is greater than g and explain the comparison.",
+    "solution": "The slope of f is 1 and its y-intercept is 2, so f(x) = x + 2. Draw this line and the upward parabola with vertex (0, 0). Both graphs pass through (−1, 1) and (2, 4). A line and a parabola have at most two intersections. At x = 0, f(0) = 2 and g(0) = 0. The line stays above the parabola between the intersections. Thus f exceeds g on (−1, 2).",
+    "criteria": "Check the slope, both intersections and which graph is higher between them. The strict comparison excludes the two endpoints. A closed interval includes equality."
+  },
+  "module-8-lesson-5": {
+    "prompt": "A shop sells pencils for 2 dollars each and notebooks for 3 dollars each. A buyer has 18 dollars. Let x count pencils and y count notebooks. Write and graph the constraints. State which points represent purchases. Test the pairs (3, 4) and (2, 5).",
+    "solution": "The constraints are 2x + 3y ≤ 18, x ≥ 0 and y ≥ 0. Draw a solid line through (9, 0) and (0, 6). Shade toward the origin in the first quadrant and include both axes. Only whole-number pairs in the shaded region represent purchases. The pair (3, 4) costs 18 dollars and is allowed. The pair (2, 5) costs 19 dollars and exceeds the budget.",
+    "criteria": "Require the labeled intercepts, a solid boundary and the correct shaded side. Check both costs and the whole-number restriction. A dashed line would exclude purchases that use the full budget."
+  },
+  "module-8-lesson-6": {
+    "prompt": "For −2 ≤ x < 2, define f(x) = floor(x) + 2. The floor is the greatest integer that does not exceed x. Write one rule for each constant piece. Sketch the graph with open and closed endpoints. Find f(−0.1), f(0) and the range.",
+    "solution": "The output is 0 on [−2, −1), 1 on [−1, 0), 2 on [0, 1) and 3 on [1, 2). Draw each horizontal segment with a closed left endpoint and an open right endpoint. Since floor(−0.1) = −1, f(−0.1) = 1. At zero, f(0) = 2. The range is {0, 1, 2, 3}.",
+    "criteria": "Check all four pieces and the jump at zero. Require a discrete range. Rounding −0.1 toward zero gives the wrong height for the step just to the left of zero."
+  },
+  "module-8-lesson-7": {
+    "prompt": "Start with f(x) = |x|. Shift the graph 3 units left, stretch it vertically by a factor of 2, reflect it across the x-axis and move it up 4 units. Write the new rule. Sketch the graph and label the vertex and x-intercepts.",
+    "solution": "Shifting left replaces x with x + 3. Stretching and reflecting multiply the output by −2. Moving up gives g(x) = −2|x + 3| + 4. The graph is an inverted V with vertex (−3, 4). Setting g(x) = 0 gives |x + 3| = 2. The x-intercepts are (−5, 0) and (−1, 0).",
+    "criteria": "Check the translation sign, the downward opening and both intercepts. A vertex at (3, 4) means the horizontal shift was reversed."
+  },
+  "module-9-lesson-1": {
+    "prompt": "Solve 5(2x − 3) − 4x = 3(x + 2). Explain why the same operation on both sides preserves equality. Check your solution.",
+    "solution": "Distribute and combine terms to get 6x − 15 = 3x + 6. Subtract 3x and add 15 on both sides. Equal quantities stay equal under the same addition or subtraction. Divide 3x = 21 by 3 to get x = 7. Both original sides equal 27.",
+    "criteria": "Check distribution to both terms, a reason for preserving equality and the original substitution. Look for a missing factor of 5 on the constant."
+  },
+  "module-9-lesson-2": {
+    "prompt": "A machine cuts rods to a target length of 48 cm. The length can differ from the target by at most 1.5 cm. Write an absolute value inequality. Solve it and draw the solution on a number line.",
+    "solution": "Let L be the length in centimeters. The distance from the target gives |L − 48| ≤ 1.5. Thus −1.5 ≤ L − 48 ≤ 1.5. Add 48 to get 46.5 ≤ L ≤ 49.5. Shade between the two filled endpoints.",
+    "criteria": "Check the distance expression, both bounds in centimeters and the closed interval. Open endpoints would exclude acceptable rods."
+  },
+  "module-9-lesson-3": {
+    "prompt": "A tank has 42 liters of water after 2 minutes and 18 liters after 8 minutes. The rate of change is constant. Write the volume V in terms of time t in point-slope, slope-intercept and standard forms. Interpret the slope and vertical intercept.",
+    "solution": "The slope is (18 − 42)/(8 − 2) = −4 liters per minute. Use V − 42 = −4(t − 2), then V = −4t + 50 and 4t + V = 50. The tank starts with 50 liters and loses 4 liters each minute.",
+    "criteria": "Accept equivalent forms that satisfy both points. Check both units. A positive slope would model a gain of water."
+  },
+  "module-9-lesson-4": {
+    "prompt": "Graph y = 2x + 1 and x + y = 7 on one grid. Mark the solution. Classify the system and explain your choice.",
+    "solution": "Draw the first line through (0, 1) and (1, 3). Draw the second through (0, 7) and (7, 0). They cross at (2, 5). Both equations hold there. The slopes are 2 and −1, so the system has one solution. It is consistent and independent.",
+    "criteria": "Check two accurate lines, the ordered pair and the reason for one solution. The second line must have slope −1. A positive slope gives the wrong line."
+  },
+  "module-9-lesson-5": {
+    "prompt": "A theater sold 23 tickets for 145 dollars. Adult tickets cost 8 dollars and child tickets cost 5 dollars. Write a system. Solve by substitution and check the result.",
+    "solution": "Let a and c count adult and child tickets. Then a + c = 23 and 8a + 5c = 145. Substitute c = 23 − a to get 3a + 115 = 145. Thus a = 10 and c = 13. The ticket count is 10 + 13 = 23 and the cost is 80 + 65 = 145 dollars.",
+    "criteria": "Check both equations, the substitution and both totals. Reversing the ticket prices changes the two counts."
+  },
+  "module-9-lesson-6": {
+    "prompt": "Graph y > x − 2 and y ≤ −x + 4 on one grid. Shade their common region. Decide whether (1, 3) and (3, 1) belong to it. Explain.",
+    "solution": "Draw a dashed line through (0, −2) and (2, 0). Shade above it. Draw a solid line through (0, 4) and (4, 0). Shade below it and include that line where the first inequality holds. At (1, 3), 3 > −1 and 3 ≤ 3. At (3, 1), 1 > 1 is false. Only (1, 3) belongs.",
+    "criteria": "Check boundary styles, overlap and both substitutions. The intersection of the boundary lines lies on an excluded boundary."
+  },
+  "module-9-lesson-7": {
+    "prompt": "A shop makes x stools and y benches. It has 14 hours. A stool takes 2 hours and a bench takes 3 hours. The shop can ship at most 6 items. Profit is 9 dollars per stool and 12 dollars per bench. Graph the constraints and justify the greatest profit for whole items.",
+    "solution": "Use x ≥ 0, y ≥ 0, 2x + 3y ≤ 14 and x + y ≤ 6. The boundaries 2x + 3y = 14 and x + y = 6 meet at (4, 2). The feasible vertices (0, 0), (6, 0), (4, 2) and (0, 14/3) give profits of 0, 54, 60 and 56 dollars. The largest value occurs at a whole-number point. Four stools and two benches earn 60 dollars.",
+    "criteria": "Check both resource limits, the shaded region and the profit at each vertex. The fractional vertex bounds profit but cannot be a production plan."
+  },
+  "module-9-lesson-8": {
+    "prompt": "Solve x + y + z = 12, 2x − y + z = 9 and x + y − z = 2. Show an elimination step. Verify the ordered triple.",
+    "solution": "Subtract the third equation from the first to get 2z = 10. Then z = 5. The first two equations reduce to x + y = 7 and 2x − y = 4. Add to get 3x = 11. Thus (x, y, z) = (11/3, 10/3, 5). Substitution gives 7 + 5 = 12, 4 + 5 = 9 and 7 − 5 = 2.",
+    "criteria": "Check the subtraction signs and all three substitutions. Treating −z as +z gives 0 = 10 instead of 2z = 10."
+  },
+  "module-9-lesson-9": {
+    "prompt": "Graph y = |2x + 4| and y = 6 on one grid. Use the graph to solve |2x + 4| = 6 and |2x + 4| < 6. Explain which endpoints to include.",
+    "solution": "The vertex is (−2, 0). The branches pass through (−5, 6) and (1, 6). Draw the horizontal line at height 6. Equality holds at x = −5 and x = 1. The V lies below that line for −5 < x < 1. The strict inequality excludes both endpoints.",
+    "criteria": "Check the plotted vertex, both intersections and the open interval. A horizontal distance of 6 ignores the factor 2."
+  },
+  "module-10-lesson-1": {
+    "prompt": "A rectangle has side lengths 3a²b and 4ab³ centimeters, with a and b positive. Find its area as one monomial. Explain how the exponents change. Check the area for a = 2 and b = 1.",
+    "solution": "Multiply the lengths. The coefficients give 12. The counts of a and b factors give 2 + 1 = 3 and 1 + 3 = 4. The area is 12a³b⁴ cm². At the given values the sides are 12 cm and 8 cm. Their product is 96 cm², which matches the formula.",
+    "criteria": "Check the coefficient, each exponent and square units. Multiplying exponents would count the factors incorrectly."
+  },
+  "module-10-lesson-2": {
+    "prompt": "Simplify (18m⁷n⁴)/(6m²n⁴). State all restrictions from the original fraction. Explain why the restrictions matter after simplification.",
+    "solution": "The denominator requires m ≠ 0 and n ≠ 0. Divide 18 by 6 and subtract corresponding exponents. The result is 3m⁵n⁰ = 3m⁵. If either variable is zero, the original denominator is zero even though 3m⁵ can be evaluated.",
+    "criteria": "Require both original restrictions and the correct quotient. Canceling n⁴ can hide the exclusion of n = 0."
+  },
+  "module-10-lesson-3": {
+    "prompt": "Simplify (2a⁻²b³)/(4ab⁻¹) using only positive exponents. State all restrictions. Check your expression at a = 2 and b = 4.",
+    "solution": "The negative powers require a ≠ 0 and b ≠ 0. The ratio of coefficients is 1/2. The exponents become −2 − 1 = −3 and 3 − (−1) = 4. The result is b⁴/(2a³). At the given values the original fraction is 32/2 = 16. The new expression is 256/16 = 16.",
+    "criteria": "Check the reciprocal, both signs, both restrictions and the substitution. Subtracting 1 instead of −1 gives the wrong power of b."
+  },
+  "module-10-lesson-4": {
+    "prompt": "Write 32^(3/5) and 16^(3/4) in radical form. Evaluate each one. Explain why the results agree.",
+    "solution": "The expressions are (⁵√32)³ and (⁴√16)³. The fifth root of 32 is 2 and the positive fourth root of 16 is 2. Both expressions give 2³ = 8. The denominator specifies the root and the numerator specifies the power.",
+    "criteria": "Require both radical forms and the reason the values agree. Check for an exchange of the root index and the power."
+  },
+  "module-10-lesson-5": {
+    "prompt": "Simplify √12 · √18 and √150 / √5. Show the product and quotient rules. Explain why the remaining radicals cannot be simplified further.",
+    "solution": "The product is √(12 · 18) = √216 = √(36 · 6) = 6√6. The quotient is √(150/5) = √30. The numbers 6 = 2 · 3 and 30 = 2 · 3 · 5 have no square factor greater than 1.",
+    "criteria": "Check multiplication and division inside the roots. The square root of a square factor must leave the radical. Leaving 36 outside would be incorrect."
+  },
+  "module-10-lesson-6": {
+    "prompt": "Simplify 2√18 − √8 + 3√5. Explain which terms combine. Then multiply the result by √2 and simplify.",
+    "solution": "Use √18 = 3√2 and √8 = 2√2. The sum is 6√2 − 2√2 + 3√5 = 4√2 + 3√5. Only the terms with √2 combine. Distribute √2 to get 4 · 2 + 3√10 = 8 + 3√10.",
+    "criteria": "Check both extractions, the subtraction and both products. Adding coefficients of terms with different radicals is invalid."
+  },
+  "module-10-lesson-7": {
+    "prompt": "An online game starts with 120 players. The player count doubles every 3 hours. Write a model for the number of players after t hours. Use a common base to find when the model reaches 1,920 players. Verify your answer.",
+    "solution": "The number of doubling periods is t/3, so N(t) = 120 · 2^(t/3). Divide 1,920 by 120 to get 16 = 2⁴. Thus t/3 = 4 and t = 12 hours. At 12 hours, the model gives 120 · 16 = 1,920 players.",
+    "criteria": "Check the exponent, the common base and the time units. Four doubling periods take more than four hours."
+  },
+  "module-11-lesson-1": {
+    "prompt": "Let A = 2x³ − 5x + 4 and B = 3x² − 4x + 9. Write A − B in standard form. Classify the result by degree and number of terms. Give its leading coefficient.",
+    "solution": "Distribute the minus sign to get 2x³ − 5x + 4 − 3x² + 4x − 9. Combine like terms to get 2x³ − 3x² − x − 5. This is a cubic polynomial with four terms. Its leading coefficient is 2.",
+    "criteria": "Check all three signs from B, descending powers and the classification. Keeping the negative sign on −4x when subtracting B changes the linear term."
+  },
+  "module-11-lesson-2": {
+    "prompt": "Expand −2t²(3t³ − 5t + 4) + 6t⁵. Combine like terms. Explain why the degree decreases.",
+    "solution": "Distribute to get −6t⁵ + 10t³ − 8t² + 6t⁵. The two fifth-degree terms sum to zero. The result is 10t³ − 8t², so its degree is 3.",
+    "criteria": "Check the three products and the cancellation. Multiplying the exponents instead of adding them changes the degree."
+  },
+  "module-11-lesson-3": {
+    "prompt": "A rectangle has length (2x + 5) meters and width (x − 3) meters. State the possible values of x. Expand the area formula and verify it at x = 6.",
+    "solution": "Both lengths must be positive. The width requires x > 3, which also makes the length positive. The area is (2x + 5)(x − 3) = 2x² − 6x + 5x − 15 = 2x² − x − 15 square meters. At x = 6, both 17 · 3 and 72 − 6 − 15 give 51 square meters.",
+    "criteria": "Require the physical domain, four products and area units. At x = 3 the width is zero."
+  },
+  "module-11-lesson-4": {
+    "prompt": "Expand (2x − 3)² and (2x − 3)(2x + 3). Show the two linear terms in each expansion. Explain why only one result has a linear term.",
+    "solution": "The square gives 4x² − 6x − 6x + 9 = 4x² − 12x + 9. The other product gives 4x² + 6x − 6x − 9 = 4x² − 9. The opposite signs in the second product cause the linear terms to cancel.",
+    "criteria": "Check the signs of both constants and all four linear products. Omitting the middle term from the square changes the result."
+  },
+  "module-11-lesson-5": {
+    "prompt": "Factor 18p⁴q² − 12p³q³ + 30p²q by taking out the greatest common monomial with positive coefficient. Explain why it is greatest. Check by expanding.",
+    "solution": "The greatest common divisor of 18, 12 and 30 is 6. The smallest powers of p and q are 2 and 1. Factor to get 6p²q(3p²q − 2pq² + 5). Multiplication gives 18p⁴q², −12p³q³ and 30p²q.",
+    "criteria": "Check the least exponent of each variable and the three products. Factoring out q² would leave a negative exponent in the last term."
+  },
+  "module-11-lesson-6": {
+    "prompt": "Factor x² − 5x − 24 over the integers. Explain how the signs determine your choice of factors. Verify the result by multiplication.",
+    "solution": "The two numbers must have product −24 and sum −5. Opposite signs give a negative product. The number with greater magnitude must be negative. Choose −8 and 3. Expand (x − 8)(x + 3) to get x² + 3x − 8x − 24 = x² − 5x − 24.",
+    "criteria": "Require both the sum and the product checks. The pair 8 and −3 would give the opposite middle coefficient."
+  },
+  "module-11-lesson-7": {
+    "prompt": "Factor 16x⁴ − 81 completely over the integers. Show each difference of squares. Explain why the remaining quadratic factor cannot split into integer linear factors.",
+    "solution": "First use (4x²)² − 9² to get (4x² − 9)(4x² + 9). Apply the pattern again to obtain (2x − 3)(2x + 3)(4x² + 9). For all real x, 4x² + 9 is positive. It has no real zero, so it cannot split into integer linear factors.",
+    "criteria": "Check both applications of the pattern and the stopping reason. Factoring the sum of squares as a difference would change its sign."
+  },
+  "module-12-lesson-1": {
+    "prompt": "Sketch y = −x² + 4x + 5. Label the vertex, axis of symmetry and all intercepts. Describe what happens at both ends of the graph.",
+    "solution": "Write y = 9 − (x − 2)². The vertex is (2, 9) and the axis is x = 2. Factor as y = −(x − 5)(x + 1) to find (5, 0) and (−1, 0). At x = 0 the graph crosses at (0, 5). The parabola opens down. As x goes to either positive or negative infinity, y goes to negative infinity.",
+    "criteria": "Check the labeled crossings and a smooth curve symmetric about x = 2. An upward curve misses the negative leading sign."
+  },
+  "module-12-lesson-2": {
+    "prompt": "Compare y = −3(x + 2)² + 1 with y = x². Describe all transformations. Map the points (−1, 1), (0, 0) and (1, 1) to the new graph and sketch it.",
+    "solution": "Shift left 2 units. Stretch vertically by 3 and reflect across the x-axis. Then shift up 1 unit. Each point (x, y) moves to (x − 2, 1 − 3y). The new points are (−3, −2), (−2, 1) and (−1, −2). Draw a downward parabola with vertex (−2, 1).",
+    "criteria": "Check the three images, reflection, scale and vertex. A shift to the right misreads the sign inside the parentheses."
+  },
+  "module-12-lesson-3": {
+    "prompt": "Graph y = x² − 2x − 3 using a table for integer x from −2 to 4. Use the graph to solve x² − 2x − 3 = 0. Predict how many real solutions remain if the graph shifts up 5 units. Explain.",
+    "solution": "The outputs in order are 5, 0, −3, −4, −3, 0 and 5. Draw a smooth parabola with vertex (1, −4). It crosses at (−1, 0) and (3, 0), so the solutions are −1 and 3. After the shift, the minimum is 1. The new graph has no x-intercepts and no real zeros.",
+    "criteria": "Check the table, both crossings and the new minimum. A vertical shift affects the outputs, so the new roots cannot be found by adding 5 to the old roots."
+  },
+  "module-12-lesson-4": {
+    "prompt": "Solve 2x² + x = 6 by factoring. Explain when the zero product property applies. Verify both roots in the original equation.",
+    "solution": "Move 6 to the left. The equation becomes (2x − 3)(x + 2) = 0. A product is zero only if a factor is zero. Thus x = 3/2 or x = −2. Substitution gives 2(9/4) + 3/2 = 6 and 2(4) − 2 = 6.",
+    "criteria": "Check the zero right side, both factors and both substitutions. Setting factors to zero while the product is 6 is invalid."
+  },
+  "module-12-lesson-5": {
+    "prompt": "Solve x² − 8x + 7 = 0 by completing the square. Show how you keep the equation balanced. Use the square form to identify the vertex of y = x² − 8x + 7.",
+    "solution": "Move 7 to get x² − 8x = −7. Half of −8 is −4. Add 16 to both sides to get (x − 4)² = 9. Then x − 4 = ±3, so x = 1 or x = 7. The function is y = (x − 4)² − 9. Its vertex is (4, −9).",
+    "criteria": "Check the same addition on both sides, both square roots and the vertex. Adding 16 only on the left changes the equation."
+  },
+  "module-12-lesson-6": {
+    "prompt": "Use the quadratic formula to solve 3x² + 4x − 2 = 0. Explain what the discriminant tells you about the number and type of roots. Give exact answers.",
+    "solution": "The discriminant is 4² − 4(3)(−2) = 40. It is positive and is not a perfect square, so the two real roots are irrational. The formula gives x = (−4 ± √40)/6 = (−2 ± √10)/3.",
+    "criteria": "Require both exact roots and the reason for the classification. The entire numerator must be divided by 2a."
+  },
+  "module-12-lesson-7": {
+    "prompt": "Graph y = x² − 2 and y = 2x + 1 on the same grid. Label both intersections. Confirm each ordered pair by solving the system algebraically.",
+    "solution": "The parabola opens up with vertex (0, −2). The line passes through (0, 1) and (1, 3). Set x² − 2 = 2x + 1 to get (x − 3)(x + 1) = 0. The inputs are 3 and −1. Substitution gives the intersections (3, 7) and (−1, −1).",
+    "criteria": "Check both graphs, the algebra and both coordinates of each solution. Giving only the two inputs leaves the ordered pairs incomplete."
+  },
+  "module-12-lesson-8": {
+    "prompt": "A table gives (0, 3), (1, 6), (2, 13) and (3, 24). Compare linear, exponential and quadratic models. Use differences and ratios to select a model. Find its equation and predict the output at x = 4.",
+    "solution": "The first differences are 3, 7 and 11. Ratios such as 6/3 and 13/6 differ. The second differences are both 4, so use a quadratic. For unit input steps the second difference is 2a. Thus a = 2. At x = 0, c = 3. At x = 1, 2 + b + 3 = 6 gives b = 1. The model y = 2x² + x + 3 gives 39 at x = 4.",
+    "criteria": "Check equal input steps, model choice, coefficients and prediction. Using the second difference as a instead of 2a doubles the leading coefficient."
+  },
+  "module-12-lesson-9": {
+    "prompt": "Let f(x) = x − 2 and g(x) = x² + 1. Write rules for f + g, f − g, f(g(x)) and g(f(x)). Evaluate both compositions at 4. Explain why order matters.",
+    "solution": "The sum is x² + x − 1. The difference is −x² + x − 3. For f(g(x)), subtract 2 from the output of g to get x² − 1. For g(f(x)), square x − 2 and add 1 to get x² − 4x + 5. At 4, the results are 15 and 5. Changing the order changes which quantity is squared.",
+    "criteria": "Require four rules and both values in the correct order. Check the sign on the constant when subtracting g. A product of the functions does not represent a composition."
+  },
+  "module-13-lesson-1": {
+    "prompt": "The terminal side of θ lies in quadrant III and cos θ = −12/13. Use identities to find sin θ, tan θ, sec θ and csc θ. Justify each sign.",
+    "solution": "The Pythagorean identity gives sin² θ = 1 − 144/169 = 25/169. Both coordinates are negative in quadrant III, so sin θ = −5/13. The quotient of sine and cosine gives tan θ = 5/12. The reciprocals give sec θ = −13/12 and csc θ = −13/5.",
+    "criteria": "Check the quadrant, quotient and two reciprocals. The positive square root would put the terminal side in the wrong quadrant."
+  },
+  "module-13-lesson-2": {
+    "prompt": "Prove that (1 − cos² θ)/sin θ = sin θ by transforming the left side. State the common domain. Explain why testing a single angle cannot prove the identity.",
+    "solution": "The original fraction requires sin θ ≠ 0, so exclude all integer multiples of 180°. Replace 1 − cos² θ by sin² θ using the Pythagorean identity. Divide sin² θ by sin θ to obtain sin θ on this domain. The steps apply to every allowed angle. A numerical check tests only its chosen angle.",
+    "criteria": "Require the domain before cancellation and a symbolic argument for every allowed input. The simplified right side can be evaluated at 0°, but the original fraction cannot."
+  },
+  "module-13-lesson-3": {
+    "prompt": "Find the exact values of sin 75° and sin 15° using 45° and 30°. Show both identities. Explain why the values differ.",
+    "solution": "Use sin(45° ± 30°) = sin 45° cos 30° ± cos 45° sin 30°. The products are (√2/2)(√3/2) = √6/4 and (√2/2)(1/2) = √2/4. The sum gives sin 75° = (√6 + √2)/4. The difference gives sin 15° = (√6 − √2)/4. Only the second product changes sign.",
+    "criteria": "Check the two exact products and the sign for each angle. Adding or subtracting the individual sines does not give the sine of the sum or difference."
+  },
+  "module-13-lesson-4": {
+    "prompt": "Let 90° < θ < 180° and sin θ = 4/5. Find cos θ, sin(2θ), cos(2θ) and cos(θ/2). Explain how you chose the signs of the square roots.",
+    "solution": "Since θ is in quadrant II, cos θ = −√(1 − 16/25) = −3/5. Then sin(2θ) = 2(4/5)(−3/5) = −24/25 and cos(2θ) = 9/25 − 16/25 = −7/25. Since 45° < θ/2 < 90°, its cosine is positive. Thus cos(θ/2) = √((1 + cos θ)/2) = √(1/5) = √5/5.",
+    "criteria": "Require the correct quadrant for each angle and all four exact values. Using the sign of cos θ for cos(θ/2) gives the wrong root."
+  },
+  "module-13-lesson-5": {
+    "prompt": "Solve 2cos² θ − cos θ − 1 = 0 for 0° ≤ θ < 360°. Then describe all real solutions in degrees. Explain how the endpoints affect the list.",
+    "solution": "Factor to get (2cos θ + 1)(cos θ − 1) = 0. Thus cos θ = −1/2 or cos θ = 1. The interval contains 0°, 120° and 240°. It excludes 360°. All solutions are 0° + 360°k, 120° + 360°k and 240° + 360°k for integers k.",
+    "criteria": "Check both factors, both quadrants for negative cosine and all three solution families. Including 360° in the restricted list violates the upper bound."
+  }
+}

@@ -33,8 +33,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-3-lesson-1",
-          "prompt": "A dilation centered at the origin has scale factor 3. Point P = (2, -1) maps to P prime. Find the x-coordinate of P prime."
+          "sourceLesson": "module-3-lesson-1",
+          "prompt": "Plot A = (−2, 2), B = (4, 2) and C = (−2, −6). Dilate triangle ABC about the origin by a factor of 3/2. Plot the image. Use the two perimeters to check whether the image is an enlargement or a reduction."
         },
         "assessment": {
           "questionId": "module-3-lesson-1",
@@ -74,8 +74,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-3-lesson-2",
-          "prompt": "Two similar polygons have corresponding side lengths 4 cm and 10 cm. A second side of the smaller polygon is 6 cm. Find the corresponding side of the larger polygon in centimeters."
+          "sourceLesson": "module-3-lesson-2",
+          "prompt": "A rectangular photo measures 6 cm by 10 cm. A printer offers two rectangular enlargements, 15 cm by 25 cm and 12 cm by 18 cm. Decide which one preserves the shape. Explain why the other one changes it. Find the perimeter of the similar enlargement."
         },
         "assessment": {
           "questionId": "module-3-lesson-2",
@@ -130,8 +130,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-3-lesson-3",
-          "prompt": "Triangle ABC has A = 40 degrees and B = 65 degrees. Triangle DEF has D = 40 degrees and E = 65 degrees. They are similar by AA. Find angle F in degrees."
+          "sourceLesson": "module-3-lesson-3",
+          "prompt": "A vertical pole 1.8 m tall casts a shadow 1.2 m long. At the same time a vertical tree on the same level ground casts a shadow 7.4 m long. Assume parallel sunlight. Sketch both triangles. Prove they are similar and find the tree height."
         },
         "assessment": {
           "questionId": "module-3-lesson-3",
@@ -171,8 +171,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-3-lesson-4",
-          "prompt": "Triangle ABC has sides AB = 3, BC = 4, and CA = 5. Triangle DEF has DE = 6, EF = 8, and FD = x. Find x so the triangles are similar by SSS in the stated order."
+          "sourceLesson": "module-3-lesson-4",
+          "prompt": "Triangle ABC has AB = 6 cm, AC = 10 cm and BC = 12 cm. Triangle DEF has DE = 9 cm, DF = 15 cm and EF = 18 cm. Triangle JKL has JK = 12 cm, JL = 20 cm and angle J equal to angle A. Prove each larger triangle similar to ABC. Use a different test for each. Find KL."
         },
         "assessment": {
           "questionId": "module-3-lesson-4",
@@ -231,8 +231,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-3-lesson-5",
-          "prompt": "In triangle ABC, D lies on AB and E lies on AC. DE is parallel to BC. AD = 3, DB = 2, and AE = 6. Find EC."
+          "sourceLesson": "module-3-lesson-5",
+          "prompt": "In triangle ABC, D lies between A and B. E lies between A and C. The lengths in centimeters are AD = 8, DB = 12, AE = 6 and EC = 9. Must DE be parallel to BC? Justify your answer. If BC = 25 cm, find DE."
         },
         "assessment": {
           "questionId": "module-3-lesson-5",
@@ -258,7 +258,7 @@
         "Example 5 — Find Multiple Unknown Values"
       ],
       "dailyPhases": {
-        "warmUp": "In triangle ABC, D lies on AB and E lies on AC. DE is parallel to BC. AD = 3, DB = 2, and AE = 6. Find EC.",
+        "warmUp": "Explain the first step in Example 1 — Apply the Triangle Proportionality Theorem. Why does that step work?",
         "conceptDevelopment": {
           "sourceLesson": "module-3-lesson-5",
           "workedExamples": [
@@ -318,8 +318,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-3-lesson-6",
-          "prompt": "Two similar triangles have corresponding side lengths 6 cm and 9 cm. The altitude to the 6 cm side is 4 cm. Find the altitude to the 9 cm side, in centimeters."
+          "sourceLesson": "module-3-lesson-6",
+          "prompt": "In triangle ABC, AB = 15 cm, AC = 20 cm and BC = 21 cm. The bisector of angle A meets BC at D. Draw the angle bisector. Find BD and DC. Explain why D is not the midpoint of BC."
         },
         "assessment": {
           "questionId": "module-3-lesson-6",

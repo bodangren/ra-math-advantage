@@ -34,8 +34,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-13-lesson-1",
-          "prompt": "For an acute angle theta, sin(theta) = 3/5. Find cos(theta)."
+          "sourceLesson": "module-13-lesson-1",
+          "prompt": "The terminal side of θ lies in quadrant III and cos θ = −12/13. Use identities to find sin θ, tan θ, sec θ and csc θ. Justify each sign."
         },
         "assessment": {
           "questionId": "module-13-lesson-1",
@@ -76,8 +76,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-13-lesson-2",
-          "prompt": "For an angle where cos(theta) is nonzero, sin(theta)/cos(theta) = tan(theta). If sin(theta) = 3/5 and cos(theta) = 4/5, find tan(theta)."
+          "sourceLesson": "module-13-lesson-2",
+          "prompt": "Prove that (1 − cos² θ)/sin θ = sin θ by transforming the left side. State the common domain. Explain why testing a single angle cannot prove the identity."
         },
         "assessment": {
           "questionId": "module-13-lesson-2",
@@ -117,8 +117,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-13-lesson-3",
-          "prompt": "Use a difference identity to evaluate [cos(60° − 30°)]²."
+          "sourceLesson": "module-13-lesson-3",
+          "prompt": "Find the exact values of sin 75° and sin 15° using 45° and 30°. Show both identities. Explain why the values differ."
         },
         "assessment": {
           "questionId": "module-13-lesson-3",
@@ -177,8 +177,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-13-lesson-4",
-          "prompt": "For an acute angle theta, sin(theta) = 3/5 and cos(theta) = 4/5. Find sin(2 theta)."
+          "sourceLesson": "module-13-lesson-4",
+          "prompt": "Let 90° < θ < 180° and sin θ = 4/5. Find cos θ, sin(2θ), cos(2θ) and cos(θ/2). Explain how you chose the signs of the square roots."
         },
         "assessment": {
           "questionId": "module-13-lesson-4",
@@ -220,8 +220,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-13-lesson-5",
-          "prompt": "Solve sin(theta) = 1/2 for 0 <= theta < 360 degrees. Enter the larger solution in degrees."
+          "sourceLesson": "module-13-lesson-5",
+          "prompt": "Solve 2cos² θ − cos θ − 1 = 0 for 0° ≤ θ < 360°. Then describe all real solutions in degrees. Explain how the endpoints affect the list."
         },
         "assessment": {
           "questionId": "module-13-lesson-5",

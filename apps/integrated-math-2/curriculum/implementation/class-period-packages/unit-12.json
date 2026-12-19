@@ -33,8 +33,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-12-lesson-1",
-          "prompt": "Find the x-coordinate of the vertex of y = x squared - 6x + 5."
+          "sourceLesson": "module-12-lesson-1",
+          "prompt": "Sketch y = −x² + 4x + 5. Label the vertex, axis of symmetry and all intercepts. Describe what happens at both ends of the graph."
         },
         "assessment": {
           "questionId": "module-12-lesson-1",
@@ -74,8 +74,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-12-lesson-2",
-          "prompt": "The graph of y = x squared is shifted 4 units right and 2 units down. Find the y-coordinate of its new vertex."
+          "sourceLesson": "module-12-lesson-2",
+          "prompt": "Compare y = −3(x + 2)² + 1 with y = x². Describe all transformations. Map the points (−1, 1), (0, 0) and (1, 1) to the new graph and sketch it."
         },
         "assessment": {
           "questionId": "module-12-lesson-2",
@@ -115,8 +115,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-12-lesson-3",
-          "prompt": "The graph y = x squared - 4 crosses the x-axis twice. Find the positive x-intercept."
+          "sourceLesson": "module-12-lesson-3",
+          "prompt": "Graph y = x² − 2x − 3 using a table for integer x from −2 to 4. Use the graph to solve x² − 2x − 3 = 0. Predict how many real solutions remain if the graph shifts up 5 units. Explain."
         },
         "assessment": {
           "questionId": "module-12-lesson-3",
@@ -156,8 +156,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-12-lesson-4",
-          "prompt": "Solve x squared - 5x + 6 = 0 by factoring. Enter the smaller solution."
+          "sourceLesson": "module-12-lesson-4",
+          "prompt": "Solve 2x² + x = 6 by factoring. Explain when the zero product property applies. Verify both roots in the original equation."
         },
         "assessment": {
           "questionId": "module-12-lesson-4",
@@ -183,7 +183,7 @@
         "Example 5 — Real-World Problems"
       ],
       "dailyPhases": {
-        "warmUp": "Solve x squared - 5x + 6 = 0 by factoring. Enter the smaller solution.",
+        "warmUp": "Explain the first step in Example 1 — Solve Equations with Squares and Simple Factors. Why does that step work?",
         "conceptDevelopment": {
           "sourceLesson": "module-12-lesson-4",
           "workedExamples": [
@@ -244,8 +244,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-12-lesson-5",
-          "prompt": "Complete the square: x squared + 6x + c = (x + 3) squared. Find c."
+          "sourceLesson": "module-12-lesson-5",
+          "prompt": "Solve x² − 8x + 7 = 0 by completing the square. Show how you keep the equation balanced. Use the square form to identify the vertex of y = x² − 8x + 7."
         },
         "assessment": {
           "questionId": "module-12-lesson-5",
@@ -305,8 +305,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-12-lesson-6",
-          "prompt": "For 2x squared - 3x - 2 = 0, calculate the discriminant b squared - 4ac."
+          "sourceLesson": "module-12-lesson-6",
+          "prompt": "Use the quadratic formula to solve 3x² + 4x − 2 = 0. Explain what the discriminant tells you about the number and type of roots. Give exact answers."
         },
         "assessment": {
           "questionId": "module-12-lesson-6",
@@ -345,8 +345,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-12-lesson-7",
-          "prompt": "Solve y = x squared and y = x + 2 together. Find the larger intersection x-coordinate."
+          "sourceLesson": "module-12-lesson-7",
+          "prompt": "Graph y = x² − 2 and y = 2x + 1 on the same grid. Label both intersections. Confirm each ordered pair by solving the system algebraically."
         },
         "assessment": {
           "questionId": "module-12-lesson-7",
@@ -385,8 +385,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-12-lesson-8",
-          "prompt": "A quadratic model y = ax squared + bx + c passes through (0, 1), (1, 4), and (2, 9). Find a."
+          "sourceLesson": "module-12-lesson-8",
+          "prompt": "A table gives (0, 3), (1, 6), (2, 13) and (3, 24). Compare linear, exponential and quadratic models. Use differences and ratios to select a model. Find its equation and predict the output at x = 4."
         },
         "assessment": {
           "questionId": "module-12-lesson-8",
@@ -426,8 +426,8 @@
           ]
         },
         "independentPractice": {
-          "questionId": "module-12-lesson-9",
-          "prompt": "Let f(x) = x + 1 and g(x) = x squared. Find the composition f(g(3))."
+          "sourceLesson": "module-12-lesson-9",
+          "prompt": "Let f(x) = x − 2 and g(x) = x² + 1. Write rules for f + g, f − g, f(g(x)) and g(f(x)). Evaluate both compositions at 4. Explain why order matters."
         },
         "assessment": {
           "questionId": "module-12-lesson-9",

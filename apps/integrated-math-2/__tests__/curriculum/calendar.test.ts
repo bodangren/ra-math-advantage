@@ -74,3 +74,30 @@ it("preserves conditional probability and absolute value bars in the calendar ta
  expect(plan(7)).toContain("P(B \\| A)");
  expect(plan(9)).toContain("\\|ax + b\\|");
 });
+
+it("separates the daily paper exercise and warm-up from the scored checkpoint",()=>{
+  const {periods}=JSON.parse(readFileSync(path.join(root,"calendar.json"),"utf8"));
+  const questions=JSON.parse(readFileSync(path.join(root,"questions.json"),"utf8"));
+  const paper=JSON.parse(readFileSync(path.join(root,"independent-paper.json"),"utf8"));
+  const reviews=JSON.parse(readFileSync(path.join(root,"checkpoint-review.json"),"utf8"));
+  const prompts=new Set<string>();
+  for(const {slug} of lessons) {
+    prompts.add(questions[slug].prompt);
+    prompts.add(reviews[slug].step.prompt);
+    prompts.add(reviews[slug].retry.prompt);
+  }
+  expect(Object.keys(paper).sort()).toEqual(lessons.map(l=>l.slug).sort());
+  for(const {slug} of lessons) {
+    const {prompt,solution,criteria}=paper[slug];
+    expect(prompts.has(prompt),slug).toBe(false);
+    prompts.add(prompt);
+    for (const text of [prompt,solution,criteria]) expect(text.trim().length,slug).toBeGreaterThan(30);
+    const days=periods.filter((p:{sourceLesson?:string})=>p.sourceLesson===slug);
+    expect(days[0].dailyPhases.independentPractice).toEqual({sourceLesson:slug,prompt});
+    for(const {dailyPhases} of days) {
+      expect(dailyPhases.warmUp,slug).not.toEqual(questions[slug].prompt);
+      expect(dailyPhases.assessment).toEqual({questionId:slug,requireExplanation:true});
+      expect(JSON.stringify(dailyPhases)).not.toContain(solution);
+    }
+  }
+});
