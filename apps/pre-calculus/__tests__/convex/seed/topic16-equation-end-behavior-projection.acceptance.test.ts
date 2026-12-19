@@ -110,7 +110,7 @@ describe("Topic 1.6 Example 3 equation-end-behavior projections", () => {
     expect(actualTargetActivities.every((row) => row.gradingConfig.rubric === undefined)).toBe(
       true,
     );
-    expect(actualTargetActivities.map((row) => row.srsEligible)).toEqual([false, true, true]);
+    expect(actualTargetActivities.map((row) => row.srsEligible)).toEqual([false, false, false]);
 
     const workedOutput = generateTopic16EquationEndBehaviorOutput(0);
     const guidedOutput = generateTopic16EquationEndBehaviorOutput(1);
@@ -179,11 +179,11 @@ describe("Topic 1.6 Example 3 equation-end-behavior projections", () => {
       );
     }
     expect(actualNonTargetActivities).toHaveLength(178);
-    expect(actualCombinedSrs.filter((row) => row.nodeId !== NODE_ID)).toHaveLength(83);
-    expect(actualStandaloneSrs.filter((row) => row.nodeId !== NODE_ID)).toHaveLength(83);
+    expect(actualCombinedSrs.filter((row) => row.nodeId !== NODE_ID)).toHaveLength(87);
+    expect(actualStandaloneSrs.filter((row) => row.nodeId !== NODE_ID)).toHaveLength(87);
     expect(actualActivities).toHaveLength(181);
-    expect(actualCombinedSrs).toHaveLength(84);
-    expect(actualStandaloneSrs).toHaveLength(84);
+    expect(actualCombinedSrs).toHaveLength(88);
+    expect(actualStandaloneSrs).toHaveLength(88);
     expect(new Set(actualActivities.map((row) => row.stableActivityId)).size).toBe(
       actualActivities.length,
     );

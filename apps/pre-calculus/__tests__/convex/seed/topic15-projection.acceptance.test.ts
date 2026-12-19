@@ -87,7 +87,7 @@ describe("Topic 1.5 Example 1 activity and SRS projections", () => {
     );
     for (const row of actualActivities) expect(row.sourceNodeIds).toContain(SOURCE_ID);
     expect(actualActivities.every((row) => row.rendererKey === RENDERER_KEY)).toBe(true);
-    expect(actualActivities.map((row) => row.srsEligible)).toEqual([false, true, true]);
+    expect(actualActivities.map((row) => row.srsEligible)).toEqual([false, false, false]);
     expect(actualActivities.map((row) => row.gradingConfig)).toEqual(
       Array.from({ length: 3 }, () => expectedActivities[0]!.gradingConfig),
     );

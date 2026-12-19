@@ -67,7 +67,7 @@ function readJson(fileName: string): JsonDocument {
 }
 
 describe("Topic 1.6 equation-end-behavior activity constants", () => {
-  it("defines exact identities, projection rows, configs, and disabled evidence", () => {
+  it("checks pilot identities and grading while draft activities remain ineligible for review", () => {
     expect(PRECALCULUS_TOPIC_16_POLYNOMIAL_EQUATION_END_BEHAVIOR_NODE_ID).toBe(
       "math.precalc.skill.1.6.determine-polynomial-end-behavior-from-equations",
     );
@@ -118,7 +118,7 @@ describe("Topic 1.6 equation-end-behavior activity constants", () => {
           JSON.stringify(activity.alignmentNodeIds) === JSON.stringify(ALIGNMENT_NODE_IDS),
       ),
     ).toBe(true);
-    expect(actualActivities.map((activity) => activity.srsEligible)).toEqual([false, true, true]);
+    expect(actualActivities.map((activity) => activity.srsEligible)).toEqual([false, false, false]);
     expect(actualActivities.map((activity) => activity.gradingConfig)).toEqual([
       {
         partIds: PART_IDS,

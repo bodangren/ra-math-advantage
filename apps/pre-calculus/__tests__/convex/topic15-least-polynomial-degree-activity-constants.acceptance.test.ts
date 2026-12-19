@@ -40,7 +40,7 @@ const ACTIVITY_IDS = [
 ] as const;
 
 describe("Topic 1.5 least-polynomial-degree activity constants", () => {
-  it("defines exact identities, projected rows, configs, and enabled evidence", () => {
+  it("defines exact identities, draft activity projections, and evidence mappings", () => {
     expect(PRECALCULUS_TOPIC_15_LEAST_POLYNOMIAL_DEGREE_NODE_ID).toBe(
       "math.precalc.skill.1.5.determine-least-polynomial-degree-from-zeros-and-conjugate-pairs",
     );
@@ -137,7 +137,7 @@ describe("Topic 1.5 least-polynomial-degree activity constants", () => {
         alignmentNodeIds: ALIGNMENT_NODE_IDS,
         props,
         gradingConfig: projectedGradingConfig,
-        srsEligible: index > 0,
+        srsEligible: false,
       })),
     );
 

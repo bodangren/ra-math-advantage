@@ -50,7 +50,7 @@ const expectedNode = {
 };
 
 describe("Topic 1.5 Example 3 graph readiness", () => {
-  it("promotes the exact sign-chart node and its derived projections", () => {
+  it("keeps the sign-chart generator ready and the draft activities inactive", () => {
     const nodesDocumentValue = readJson("nodes.json");
     const draftNodesDocumentValue = readJson("draft-nodes.json");
     const rootNodes = nodesDocumentValue.nodes!;
@@ -83,7 +83,7 @@ describe("Topic 1.5 Example 3 graph readiness", () => {
     expect(storedActivities.map((row) => row.stableActivityId)).toEqual(
       MODES.map((mode) => `${NODE_ID}.${mode}`),
     );
-    expect(storedActivities.map((row) => row.srsEligible)).toEqual([false, true, true]);
+    expect(storedActivities.map((row) => row.srsEligible)).toEqual([false, false, false]);
 
     const expectedSrs = projectSrsInputs(nodes, edges, blueprints).filter(
       (row) => row.nodeId === NODE_ID,

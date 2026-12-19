@@ -51,7 +51,7 @@ function readJson(fileName: string): JsonDocument {
 }
 
 describe("Topic 1.5 polynomial-inequality activity constants", () => {
-  it("defines exact identities, projected rows, configs, and enabled evidence", () => {
+  it("defines exact identities, draft activity projections, and evidence mappings", () => {
     expect(PRECALCULUS_TOPIC_15_POLYNOMIAL_INEQUALITY_NODE_ID).toBe(
       "math.precalc.skill.1.5.solve-polynomial-inequalities-using-sign-charts",
     );
@@ -98,8 +98,8 @@ describe("Topic 1.5 polynomial-inequality activity constants", () => {
     ).toBe(true);
     expect(projectedActivities.map((activity) => activity.srsEligible)).toEqual([
       false,
-      true,
-      true,
+      false,
+      false,
     ]);
     expect(projectedActivities.map((activity) => activity.gradingConfig)).toEqual([
       {

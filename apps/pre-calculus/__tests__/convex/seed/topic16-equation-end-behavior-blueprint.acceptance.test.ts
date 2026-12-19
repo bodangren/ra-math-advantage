@@ -83,7 +83,7 @@ function expectNoAuthority(value: unknown): void {
 }
 
 describe("Topic 1.6 Example 3 equation-end-behavior blueprint", () => {
-  it("stores the exact non-ready three-mode source blueprint", () => {
+  it("stores the exact draft three-mode source blueprint", () => {
     const workedOutput = generateTopic16EquationEndBehaviorOutput(0);
     const guidedOutput = generateTopic16EquationEndBehaviorOutput(1);
     const independentOutput = generateTopic16EquationEndBehaviorOutput(2);
@@ -172,7 +172,7 @@ describe("Topic 1.6 Example 3 equation-end-behavior blueprint", () => {
     const targetIndex = ids.indexOf(NODE_ID);
 
     expect(targetRows).toHaveLength(1);
-    expect(blueprints).toHaveLength(81);
+    expect(blueprints).toHaveLength(84);
     expect(new Set(ids).size).toBe(ids.length);
     expect(ids[targetIndex - 1]).toBe(
       "math.precalc.skill.1.5.solve-polynomial-inequalities-using-sign-charts",
