@@ -142,6 +142,20 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
                   <p>{practice.checkpoint.explanation}</p>
                   <p>{practice.review.teacher}</p>
                   <h4 className="font-semibold">Practice after an error</h4>
+                  <p>{practice.review.source}</p>
+                  <p>
+                    Check this step separately. One answer cannot establish mastery of a whole
+                    skill.
+                  </p>
+                  {"skillId" in practice.review && typeof practice.review.skillId === "string" && (
+                    <details>
+                      <summary className="cursor-pointer">
+                        Find this skill in the high school report
+                      </summary>
+                      <p>Open Skills. Search for this skill ID.</p>
+                      <code className="break-all select-all">{practice.review.skillId}</code>
+                    </details>
+                  )}
                   {[practice.review.step, practice.review.retry].map((task) => (
                     <div key={task.prompt}>
                       <p>{task.prompt}</p>

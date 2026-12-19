@@ -35,8 +35,9 @@ it("checks all 93 lessons without returning answer keys, creating scores or chan
     expect(miss).toEqual({
       correct: false,
       feedback: review.title,
-      next: { stage: "step", prompt: review.step.prompt },
+      next: { stage: "step", prompt: review.step.prompt, source: expect.any(String) },
     });
+    expect(miss.next.source).toBe(review.source);
     for (const stage of ["step", "retry"] as const) {
       const task = review[stage];
       expect(await (await submit(slug, stage, "9999999")).json()).toEqual({
@@ -91,4 +92,13 @@ it("works through a missed practice problem without giving the checkpoint answer
     feedback: review.retry.explanation,
   });
   expect((await submit(slug, "retry", "777", { ...worked, prompt: "stale" })).status).toBe(409);
+});
+
+it("keeps the original operation and supplies all the facts for each retry", () => {
+  const retry = (slug: Key) => items[slug].review.retry;
+  expect(items["module-1-lesson-3"].review.step.answer).toBe(0);
+  expect(retry("module-1-lesson-3").explanation).toMatch(/additive inverse/i);
+  expect(retry("module-9-lesson-7").prompt).toMatch(/either blue or white/);
+  expect(retry("module-14-lesson-3").prompt).toMatch(/side-angle-side/);
+  expect(retry("module-14-lesson-5").prompt).toMatch(/hypotenuse-leg/);
 });

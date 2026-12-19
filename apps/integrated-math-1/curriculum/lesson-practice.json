@@ -14,6 +14,7 @@
     "review": {
       "title": "Group the words before calculating",
       "teacher": "Ask the student to underline the quantity to multiply. Check where the parentheses end.",
+      "source": "This lesson",
       "step": {
         "prompt": "In three times the sum of 7 and 9, what is the value of the sum?",
         "answer": 16,
@@ -43,6 +44,7 @@
     "review": {
       "title": "Substitute the signed value",
       "teacher": "Ask the student to write the product before adding. Check that the sign stays with the input.",
+      "source": "This lesson",
       "step": {
         "prompt": "If q = −6, find 2q.",
         "answer": -12,
@@ -70,19 +72,20 @@
       "explanation": "The first group must be zero. The additive inverse of 25 is −25."
     },
     "review": {
-      "title": "Find the identity for the operation",
-      "teacher": "Ask which number leaves a sum unchanged and which leaves a product unchanged. Check the proposed inverse in the original expression.",
+      "title": "Find the additive identity",
+      "teacher": "Ask which number leaves a sum unchanged. Ask which number cancels a given addend. Check the sum in the original expression.",
+      "source": "This lesson",
       "step": {
-        "prompt": "What number can you multiply by 17 without changing 17?",
-        "answer": 1,
-        "hint": "Use the multiplicative identity.",
-        "explanation": "The multiplicative identity is 1 because 17 × 1 = 17."
+        "prompt": "What number can you add to 17 without changing 17?",
+        "answer": 0,
+        "hint": "Use the additive identity.",
+        "explanation": "The additive identity is 0 because 17 + 0 = 17."
       },
       "retry": {
-        "prompt": "What number k makes 9 × (8 × k) equal to 9?",
-        "answer": 0.125,
-        "hint": "Make the grouped product equal to the multiplicative identity.",
-        "explanation": "The group must equal 1. The multiplicative inverse of 8 is 1/8 = 0.125."
+        "prompt": "What number k makes 9 + (−8 + k) equal to 9?",
+        "answer": 8,
+        "hint": "The sum inside the parentheses must be zero.",
+        "explanation": "The additive inverse of −8 is 8. Then 9 + (−8 + 8) = 9 + 0 = 9."
       }
     }
   },
@@ -101,6 +104,7 @@
     "review": {
       "title": "Multiply each term by the outside factor",
       "teacher": "Ask the student to draw an arrow from the factor to each term. Check the sign of each product.",
+      "source": "Entry skill",
       "step": {
         "prompt": "Find the product of −4 and −8.",
         "answer": 32,
@@ -130,6 +134,8 @@
     "review": {
       "title": "Evaluate inside the absolute value bars",
       "teacher": "Ask for the signed difference first. Check its distance from zero on a number line.",
+      "source": "Integrated Math 1, Lesson 1.2",
+      "skillId": "math.us-hs.skill.evaluate-algebraic-expressions-by-substituting-given-values",
       "step": {
         "prompt": "When a = −4, what is a − 3?",
         "answer": -7,
@@ -159,6 +165,7 @@
     "review": {
       "title": "Identify the whole in a ratio",
       "teacher": "Ask the student to label the part and total. Check that the fraction has the total in the denominator.",
+      "source": "This lesson",
       "step": {
         "prompt": "A bin holds 8 blue beads and 12 white beads. What fraction of the beads are blue? Enter a decimal.",
         "answer": 0.4,
@@ -188,6 +195,7 @@
     "review": {
       "title": "Count the fixed part in every group",
       "teacher": "Ask the student to label the variable and fixed amounts in one group. Check that the group count multiplies both amounts.",
+      "source": "Entry skill",
       "step": {
         "prompt": "Each of 9 boxes holds 5 pencils. How many pencils are there in total?",
         "answer": 45,
@@ -217,6 +225,7 @@
     "review": {
       "title": "Undo multiplication with division",
       "teacher": "Ask the student to identify the signed coefficient. Check that both sides use the same divisor.",
+      "source": "This lesson",
       "step": {
         "prompt": "To isolate x in 8x = 56, divide both sides by the coefficient of x. What is this divisor?",
         "answer": 8,
@@ -246,6 +255,7 @@
     "review": {
       "title": "Undo the outer operations",
       "teacher": "Ask for the value of the whole group before solving inside it. Check by multiplying back and adding the outside constant.",
+      "source": "This lesson",
       "step": {
         "prompt": "If 3A + 8 = 41, what is A?",
         "answer": 11,
@@ -275,6 +285,8 @@
     "review": {
       "title": "Collect the variable terms",
       "teacher": "Ask which term the student will subtract from both sides. Check the new coefficient before working with the constants.",
+      "source": "Integrated Math 1, Lesson 1.4",
+      "skillId": "math.us-hs.skill.use-the-distributive-property-to-simplify-algebraic-expressi",
       "step": {
         "prompt": "Write 5t − 9t as kt. What is k?",
         "answer": -4,
@@ -304,6 +316,7 @@
     "review": {
       "title": "Use both possible signs",
       "teacher": "Ask for the two signed values inside the bars. Check both candidate solutions in the original equation.",
+      "source": "This lesson",
       "step": {
         "prompt": "If |u| = 6, what is the negative value of u?",
         "answer": -6,
@@ -333,6 +346,8 @@
     "review": {
       "title": "Find the common scale factor",
       "teacher": "Ask the student to compare the new and original counts in the same units. Check that both quantities use the same factor.",
+      "source": "Integrated Math 1, Lesson 1.6",
+      "skillId": "math.us-hs.skill.use-ratios-and-percentages-as-metrics-to-model-real-world-si",
       "step": {
         "prompt": "A picture grows from 5 cm wide to 20 cm wide. By what factor did the width increase?",
         "answer": 4,
@@ -362,6 +377,8 @@
     "review": {
       "title": "Isolate the term with the unknown",
       "teacher": "Ask the student to box the full term containing the unknown. Check which quantity must be subtracted before division.",
+      "source": "Integrated Math 1, Lesson 2.2",
+      "skillId": "math.us-hs.skill.solve-one-step-equations-involving-addition-subtraction-mult",
       "step": {
         "prompt": "If T = 4r + 13 and T = 45, what is the value of the term 4r?",
         "answer": 32,
@@ -391,6 +408,7 @@
     "review": {
       "title": "Read the output in each pair",
       "teacher": "Ask the student to mark the second coordinate of each point. Check that repeated outputs count once in the range.",
+      "source": "This lesson",
       "step": {
         "prompt": "The ordered pair (−2, 11) gives an input and its output. What is the output?",
         "answer": 11,
@@ -420,6 +438,8 @@
     "review": {
       "title": "Replace every copy of the input",
       "teacher": "Ask the student to circle each input symbol. Check that the negative sign stays inside the parentheses when squaring.",
+      "source": "Integrated Math 1, Lesson 1.2",
+      "skillId": "math.us-hs.skill.evaluate-algebraic-expressions-by-substituting-given-values",
       "step": {
         "prompt": "For g(t) = t², find g(−5).",
         "answer": 25,
@@ -449,6 +469,8 @@
     "review": {
       "title": "Compare changes over equal input steps",
       "teacher": "Ask the student to label the input gaps. Check the output change per input unit before using a different gap.",
+      "source": "Integrated Math 1, Lesson 1.6",
+      "skillId": "math.us-hs.skill.use-ratios-and-percentages-as-metrics-to-model-real-world-si",
       "step": {
         "prompt": "In a linear table, x increases by 4 and y increases by 20. How much does y increase per unit of x?",
         "answer": 5,
@@ -478,6 +500,7 @@
     "review": {
       "title": "Set the output equal to zero",
       "teacher": "Ask the student to mark a point on the horizontal axis. Check which coordinate is zero before solving.",
+      "source": "Entry skill",
       "step": {
         "prompt": "What is the y-coordinate of every point on the x-axis?",
         "answer": 0,
@@ -507,6 +530,8 @@
     "review": {
       "title": "Separate a turning point from its height",
       "teacher": "Ask the student to mark the change in direction. Check whether the question asks for the input or output there.",
+      "source": "Integrated Math 1, Lesson 3.1",
+      "skillId": "math.us-hs.skill.express-a-relation-as-a-table-a-graph-a-mapping-and-a-set-of",
       "step": {
         "prompt": "What is the x-coordinate of the point (6, −9)?",
         "answer": 6,
@@ -536,6 +561,7 @@
     "review": {
       "title": "Compare the rates of change",
       "teacher": "Ask the student to label each starting value and rate. Check how much the gap changes in one unit.",
+      "source": "Entry skill",
       "step": {
         "prompt": "One plant grows 11 mm each week. Another grows 6 mm each week. How many more millimeters does the first plant grow per week?",
         "answer": 5,
@@ -565,6 +591,8 @@
     "review": {
       "title": "Find the point on the vertical axis",
       "teacher": "Ask the student to put a point on the y-axis. Check that x is zero before dividing by the coefficient of y.",
+      "source": "Integrated Math 1, Lesson 3.2",
+      "skillId": "math.us-hs.skill.evaluate-functions-at-numerical-inputs",
       "step": {
         "prompt": "For y = 7x − 4, find the output at x = 0.",
         "answer": -4,
@@ -594,6 +622,7 @@
     "review": {
       "title": "Keep both changes in the same order",
       "teacher": "Ask the student to draw an arrow from the first point to the second. Check that both differences follow the arrow.",
+      "source": "Entry skill",
       "step": {
         "prompt": "As a point moves from (−6, 2) to (3, 7), what is the signed change in x?",
         "answer": 9,
@@ -623,6 +652,8 @@
     "review": {
       "title": "Isolate the output variable",
       "teacher": "Ask the student to move the x term first. Check that the coefficient of y divides both terms.",
+      "source": "Integrated Math 1, Lesson 4.1",
+      "skillId": "math.us-hs.skill.rewrite-linear-equations-in-equivalent-forms-to-identify-int",
       "step": {
         "prompt": "In 5y = 20x + 15, what is the coefficient of x after you solve for y?",
         "answer": 4,
@@ -652,6 +683,7 @@
     "review": {
       "title": "Adjust the input for a horizontal shift",
       "teacher": "Ask the student to trace one point to its new position. Check the input in the original rule before applying its multiplier.",
+      "source": "This lesson",
       "step": {
         "prompt": "The point (−3, 5) moves 7 units right. What is its new x-coordinate?",
         "answer": 4,
@@ -681,6 +713,7 @@
     "review": {
       "title": "Use the signed common difference",
       "teacher": "Ask the student to subtract each term from the next. Check the number of gaps from the first term to the requested term.",
+      "source": "This lesson",
       "step": {
         "prompt": "What is the common difference of the arithmetic sequence 12, 5, −2, −9?",
         "answer": -7,
@@ -710,6 +743,7 @@
     "review": {
       "title": "Select the rule that includes the boundary",
       "teacher": "Ask the student to underline the equality part of the correct inequality. Check the chosen rule before substitution.",
+      "source": "Entry skill",
       "step": {
         "prompt": "Which number is the least integer in the interval 7 < x ≤ 12?",
         "answer": 8,
@@ -739,6 +773,8 @@
     "review": {
       "title": "Set the expression inside the bars to zero",
       "teacher": "Ask the student to mark the input where the two rays meet. Check it in the inner expression.",
+      "source": "Integrated Math 1, Lesson 2.2",
+      "skillId": "math.us-hs.skill.solve-one-step-equations-involving-addition-subtraction-mult",
       "step": {
         "prompt": "What value of x makes x − 7 equal to zero?",
         "answer": 7,
@@ -768,6 +804,8 @@
     "review": {
       "title": "Use a known point to find the intercept",
       "teacher": "Ask the student to write y = mx + b with the point and slope. Check the signed product before isolating b.",
+      "source": "Integrated Math 1, Lesson 1.2",
+      "skillId": "math.us-hs.skill.evaluate-algebraic-expressions-by-substituting-given-values",
       "step": {
         "prompt": "If m = −4 and x = 3, what is the value of mx?",
         "answer": -12,
@@ -797,6 +835,8 @@
     "review": {
       "title": "Substitute both point coordinates",
       "teacher": "Ask the student to label x and y in the given point. Check the sign before each substituted number.",
+      "source": "Integrated Math 1, Lesson 1.2",
+      "skillId": "math.us-hs.skill.evaluate-algebraic-expressions-by-substituting-given-values",
       "step": {
         "prompt": "At the point (−2, 5), find 3x + y.",
         "answer": -1,
@@ -826,6 +866,8 @@
     "review": {
       "title": "Read a change along the fitted line",
       "teacher": "Ask the student to mark two points on the line. Check the rate before moving to the requested input.",
+      "source": "Integrated Math 1, Lesson 4.2",
+      "skillId": "math.us-hs.skill.compute-the-slope-of-a-line-passing-through-two-given-points",
       "step": {
         "prompt": "A fitted line passes through (1, 14) and (4, 8). What is its slope?",
         "answer": -2,
@@ -855,6 +897,7 @@
     "review": {
       "title": "Check the direction of paired changes",
       "teacher": "Ask the student to order the pairs by the first variable. Check the direction of each change and ask what else might explain the trend.",
+      "source": "Entry skill",
       "step": {
         "prompt": "A market records 18 sales on a cool day and 31 sales on a warmer day. By how many sales did the count increase?",
         "answer": 13,
@@ -884,6 +927,7 @@
     "review": {
       "title": "Subtract the prediction from the observation",
       "teacher": "Ask the student to label the observed and predicted values. Check that a point above the line gives a positive residual.",
+      "source": "This lesson",
       "step": {
         "prompt": "A model predicts 32 kg. The measured mass is 37 kg. Find the residual in kilograms.",
         "answer": 5,
@@ -913,6 +957,7 @@
     "review": {
       "title": "Find the input for a known output",
       "teacher": "Ask the student to swap the coordinates of one input-output pair. Check the recovered input in the original rule.",
+      "source": "This lesson",
       "step": {
         "prompt": "A function with an inverse maps 9 to 22. What value does its inverse assign to 22?",
         "answer": 9,
@@ -942,6 +987,7 @@
     "review": {
       "title": "Reverse the inequality when you divide by a negative number",
       "teacher": "Ask the student to compare two products with the same negative factor. Check the order before and after multiplication.",
+      "source": "Entry skill",
       "step": {
         "prompt": "What is the greater numerical value of the two products −3 × 2 and −3 × 5?",
         "answer": -6,
@@ -971,6 +1017,8 @@
     "review": {
       "title": "Distribute the factor to both terms",
       "teacher": "Ask the student to expand the parentheses first. Check the sign of the constant by setting the variable to zero.",
+      "source": "Integrated Math 1, Lesson 1.4",
+      "skillId": "math.us-hs.skill.use-the-distributive-property-to-simplify-algebraic-expressi",
       "step": {
         "prompt": "What is the constant term after you expand −3(2x − 5) + 2?",
         "answer": 17,
@@ -1000,6 +1048,8 @@
     "review": {
       "title": "Check both interval endpoints",
       "teacher": "Ask the student to mark the endpoints and test each one. Count all interior integers. Count an integer endpoint only if its point is closed.",
+      "source": "Integrated Math 1, Lesson 6.1",
+      "skillId": "math.us-hs.skill.check-whether-values-satisfy-inequalities",
       "step": {
         "prompt": "How many integers are in the interval 3 ≤ x < 7?",
         "answer": 4,
@@ -1029,6 +1079,8 @@
     "review": {
       "title": "Find the two distance limits",
       "teacher": "Ask the student to mark the center and move the same distance in each direction. Check the endpoints against the original inequality.",
+      "source": "Integrated Math 1, Lesson 2.5",
+      "skillId": "math.us-hs.skill.graph-the-solution-set-of-an-absolute-value-equation-on-a-nu",
       "step": {
         "prompt": "On a number line, two points are 3 units from −5. What is the coordinate of the left point?",
         "answer": -8,
@@ -1058,6 +1110,8 @@
     "review": {
       "title": "Test a point on the boundary",
       "teacher": "Ask the student to substitute the given x into the boundary equation. Check whether equality belongs to the shaded region.",
+      "source": "Integrated Math 1, Lesson 5.1",
+      "skillId": "math.us-hs.skill.find-an-additional-point-on-a-line",
       "step": {
         "prompt": "The line 4x + y = 19 passes through (2, k). What is k?",
         "answer": 11,
@@ -1087,6 +1141,8 @@
     "review": {
       "title": "Locate the common point",
       "teacher": "Ask the student to mark the intercept of each line. Check that the proposed intersection gives the same y on both lines.",
+      "source": "Integrated Math 1, Lesson 5.1",
+      "skillId": "math.us-hs.skill.find-an-additional-point-on-a-line",
       "step": {
         "prompt": "A line passes through (0, 2) and has slope 3. What is its y-coordinate at x = 2?",
         "answer": 8,
@@ -1116,6 +1172,8 @@
     "review": {
       "title": "Substitute the whole expression",
       "teacher": "Ask the student to put parentheses around the replacement. Check that the outside factor multiplies each term.",
+      "source": "Integrated Math 1, Lesson 1.4",
+      "skillId": "math.us-hs.skill.use-the-distributive-property-to-simplify-algebraic-expressi",
       "step": {
         "prompt": "If y = 2x + 5, what is the constant term when you write 3y in terms of x?",
         "answer": 15,
@@ -1145,6 +1203,8 @@
     "review": {
       "title": "Match the coefficients before elimination",
       "teacher": "Ask the student to choose addition or subtraction from the signs of the matching terms. Check the signs of all terms after subtraction.",
+      "source": "Integrated Math 1, Lesson 1.4",
+      "skillId": "math.us-hs.skill.use-the-distributive-property-to-simplify-algebraic-expressi",
       "step": {
         "prompt": "Subtract 2x − 3y from 2x + 5y. What is the coefficient of y in the result?",
         "answer": 8,
@@ -1174,6 +1234,7 @@
     "review": {
       "title": "Scale both sides of the equation",
       "teacher": "Ask the student to identify the coefficient to match. Check the new constant by multiplying both sides by the same factor.",
+      "source": "This lesson",
       "step": {
         "prompt": "Multiply 3x − 2y = 7 by a number so the x coefficient becomes 12. What is the new right side?",
         "answer": 28,
@@ -1203,6 +1264,8 @@
     "review": {
       "title": "Find the overlap at a fixed input",
       "teacher": "Ask the student to use the same x in each inequality. Check both endpoints against both conditions.",
+      "source": "Integrated Math 1, Lesson 6.5",
+      "skillId": "math.us-hs.skill.analyze-a-continuous-bound-and-whether-an-endpoint-is-attain",
       "step": {
         "prompt": "For the inequality 3x + y ≤ 16, what is the greatest possible y at x = 3?",
         "answer": 7,
@@ -1232,6 +1295,8 @@
     "review": {
       "title": "Compare consecutive outputs",
       "teacher": "Ask the student to divide each output by the previous output. Check that each pair of inputs has the same spacing.",
+      "source": "Integrated Math 1, Lesson 1.6",
+      "skillId": "math.us-hs.skill.use-ratios-and-percentages-as-metrics-to-model-real-world-si",
       "step": {
         "prompt": "A quantity changes from 20 to 15 in one step. What factor multiplies 20 to give 15?",
         "answer": 0.75,
@@ -1261,6 +1326,8 @@
     "review": {
       "title": "Find the input before the shift",
       "teacher": "Ask the student to trace a point back to the parent graph. Check that the horizontal change affects the input and the vertical change affects the output.",
+      "source": "Integrated Math 1, Lesson 2.2",
+      "skillId": "math.us-hs.skill.write-and-solve-one-step-equations-to-model-real-world-situa",
       "step": {
         "prompt": "A point moves 4 units right to x = 10. What was its original x-coordinate?",
         "answer": 6,
@@ -1290,6 +1357,7 @@
     "review": {
       "title": "Find a factor for one step",
       "teacher": "Ask the student to count the input intervals. Check whether the proposed factor gives the full ratio when used once per interval.",
+      "source": "Entry skill",
       "step": {
         "prompt": "A positive factor applied twice multiplies a value by 49. What is the factor?",
         "answer": 7,
@@ -1319,6 +1387,8 @@
     "review": {
       "title": "Convert the rate to a growth factor",
       "teacher": "Ask the student to distinguish the increase from the new total. Verify the factor by applying it to 100 units.",
+      "source": "Integrated Math 1, Lesson 8.3",
+      "skillId": "math.us-hs.skill.write-an-exponential-growth-or-decay-model-from-context",
       "step": {
         "prompt": "What decimal factor represents an increase of 8% in one period?",
         "answer": 1.08,
@@ -1348,6 +1418,7 @@
     "review": {
       "title": "Count the factors between terms",
       "teacher": "Ask the student to mark the first term and count the jumps to the requested term. Check the sign of the ratio separately.",
+      "source": "This lesson",
       "step": {
         "prompt": "How many times do you multiply by the common ratio to go from the first term to the eighth term of a geometric sequence?",
         "answer": 7,
@@ -1377,6 +1448,8 @@
     "review": {
       "title": "Use the previous term",
       "teacher": "Ask the student to list the term numbers above the values. Check that each update uses the preceding value.",
+      "source": "Integrated Math 1, Lesson 8.5",
+      "skillId": "math.us-hs.skill.extend-a-geometric-sequence-forward-or-backward-using-its-common-ratio",
       "step": {
         "prompt": "A rule gives b(n) = b(n − 1) ÷ 4 for n ≥ 2. If b(5) = 36, what is b(6)?",
         "answer": 9,
@@ -1406,6 +1479,7 @@
     "review": {
       "title": "Locate the middle pair",
       "teacher": "Ask the student to order all values. Check that the two chosen values have equal numbers of entries to the left and right of the pair.",
+      "source": "This lesson",
       "step": {
         "prompt": "The ordered values are 2, 6, 9, 12, 13 and 20. What is the smaller of the two middle values?",
         "answer": 9,
@@ -1435,6 +1509,8 @@
     "review": {
       "title": "Count values in one interval",
       "teacher": "Ask the student to mark every qualifying observation once. Check the treatment of repeated values and the upper endpoint.",
+      "source": "Integrated Math 1, Lesson 6.1",
+      "skillId": "math.us-hs.skill.check-whether-values-satisfy-inequalities",
       "step": {
         "prompt": "For the intervals 0 ≤ t < 3, 3 ≤ t < 6 and 6 ≤ t < 9, what is the lower bound of the interval containing t = 5.4?",
         "answer": 3,
@@ -1464,6 +1540,8 @@
     "review": {
       "title": "Measure from the graph baseline",
       "teacher": "Ask the student to point to the start of the scale. Check each visible height by subtracting the baseline before comparing the bars.",
+      "source": "Integrated Math 1, Lesson 9.2",
+      "skillId": "math.us-hs.skill.analyze-data-displays-to-draw-conclusions-and-answer-questio",
       "step": {
         "prompt": "A bar reaches 73 on a vertical scale that starts at 65. What is its visible height in scale units?",
         "answer": 8,
@@ -1493,6 +1571,8 @@
     "review": {
       "title": "Average the squared deviations",
       "teacher": "Ask the student to list the squared differences from the mean. Check the population count used for division and the final square root.",
+      "source": "Integrated Math 1, Lesson 9.1",
+      "skillId": "math.us-hs.skill.calculate-the-arithmetic-mean-of-a-data-set",
       "step": {
         "prompt": "The squared deviations for a population are 1, 1, 9 and 9. What is their mean?",
         "answer": 5,
@@ -1522,6 +1602,7 @@
     "review": {
       "title": "Compare the lengths of the whiskers",
       "teacher": "Ask the student to mark the two ends of each whisker. Check that each distance starts at the correct box edge.",
+      "source": "This lesson",
       "step": {
         "prompt": "A box plot has an upper quartile of 15. Its right whisker ends at 24. What is the length of this whisker?",
         "answer": 9,
@@ -1551,6 +1632,8 @@
     "review": {
       "title": "Track the change in a difference",
       "teacher": "Ask the student to transform both endpoints of a range. Check which operation changes the distance between them.",
+      "source": "Integrated Math 1, Lesson 9.4",
+      "skillId": "math.us-hs.skill.calculate-the-range-of-a-data-set",
       "step": {
         "prompt": "A data set has minimum 4 and maximum 13. Add 7 to every value. What is the new range?",
         "answer": 9,
@@ -1580,6 +1663,8 @@
     "review": {
       "title": "Choose the group for the denominator",
       "teacher": "Ask the student to name the group for the given percentage. Check that the denominator counts that entire group.",
+      "source": "Integrated Math 1, Lesson 1.6",
+      "skillId": "math.us-hs.skill.use-ratios-and-percentages-as-metrics-to-model-real-world-si",
       "step": {
         "prompt": "A shelf holds 15 large books with covers, 9 large books without covers and 40 small books. To find what percent of the large books have covers, what denominator should you use?",
         "answer": 24,
@@ -1587,7 +1672,7 @@
         "explanation": "The large group has 15 + 9 = 24 books. Small books are outside this group."
       },
       "retry": {
-        "prompt": "A batch has 120 tiles. Of the square tiles, 21 are blue and 7 are white. Each square tile has exactly one color. What percent of the square tiles are blue? Enter the number before the percent sign.",
+        "prompt": "A batch has 120 tiles. Of the square tiles, 21 are blue and 7 are white. Each square tile is either blue or white. What percent of the square tiles are blue? Enter the number before the percent sign.",
         "answer": 75,
         "hint": "Find the square tile total first. Compare the blue square tiles with that total.",
         "explanation": "There are 21 + 7 = 28 square tiles. The blue share is 21 ÷ 28 × 100 = 75%."
@@ -1609,6 +1694,7 @@
     "review": {
       "title": "Count the allowed partners",
       "teacher": "Ask which other objects can pair with one fixed object. Check whether the student includes the object itself.",
+      "source": "Entry skill",
       "step": {
         "prompt": "A team has five members. Each person can pair with any other member. How many different partners can one member choose?",
         "answer": 4,
@@ -1639,6 +1725,7 @@
     "review": {
       "title": "Identify different names for a line",
       "teacher": "Ask the student to trace each named line. Check which names describe the same set of points.",
+      "source": "This lesson",
       "step": {
         "prompt": "Distinct points L, M and N are collinear. How many different lines do LM, LN and MN name?",
         "answer": 1,
@@ -1669,6 +1756,8 @@
     "review": {
       "title": "Separate the whole from the parts",
       "teacher": "Ask the student to underline the whole length. Check which known part to subtract.",
+      "source": "Integrated Math 1, Lesson 2.2",
+      "skillId": "math.us-hs.skill.write-and-solve-one-step-equations-to-model-real-world-situa",
       "step": {
         "prompt": "A trail has two sections. Its total length is 21 km. The first section is 7 km. How long is the other section in kilometers?",
         "answer": 14,
@@ -1698,6 +1787,8 @@
     "review": {
       "title": "Find the coordinate differences",
       "teacher": "Ask the student to compare x with x and y with y. Check subtraction across zero.",
+      "source": "Integrated Math 1, Lesson 10.3",
+      "skillId": "math.us-hs.skill.find-the-length-of-a-segment-by-reading-coordinates-from-a-n",
       "step": {
         "prompt": "A point has x-coordinate −7. Another has x-coordinate 5. What is their horizontal separation in units?",
         "answer": 12,
@@ -1727,6 +1818,7 @@
     "review": {
       "title": "Find a fraction of the change",
       "teacher": "Ask for the direction of travel. Check the move separately from the final coordinate.",
+      "source": "Entry skill",
       "step": {
         "prompt": "A segment is 24 units long. How many units are in one third of its length?",
         "answer": 8,
@@ -1756,6 +1848,8 @@
     "review": {
       "title": "Scale one coordinate change",
       "teacher": "Ask the student to subtract the starting coordinate. Check that the scaled change is added to that same start.",
+      "source": "Integrated Math 1, Lesson 4.2",
+      "skillId": "math.us-hs.skill.compute-the-slope-of-a-line-passing-through-two-given-points",
       "step": {
         "prompt": "A point moves from (−3, 9) to (5, −7). Find the signed change in y.",
         "answer": -16,
@@ -1785,6 +1879,8 @@
     "review": {
       "title": "Use the midpoint as an average",
       "teacher": "Ask which coordinates belong to the endpoints. Check that twice the midpoint coordinate equals their sum.",
+      "source": "Integrated Math 1, Lesson 10.5",
+      "skillId": "math.us-hs.skill.find-the-coordinate-of-a-point-located-at-a-fractional-dista",
       "step": {
         "prompt": "The endpoints of a segment on a number line are −8 and 20. Find the midpoint coordinate.",
         "answer": 6,
@@ -1814,6 +1910,7 @@
     "review": {
       "title": "Separate the two parts of an angle",
       "teacher": "Ask the student to trace the outside rays. Check which angle contains the other two.",
+      "source": "This lesson",
       "step": {
         "prompt": "Ray OT lies inside angle ROS. Angles ROT and TOS measure 17° and 25°. Find the measure of angle ROS in degrees.",
         "answer": 42,
@@ -1843,6 +1940,7 @@
     "review": {
       "title": "Select the correct angle sum",
       "teacher": "Ask which angle pair forms a straight angle. Check the total before solving for the variable.",
+      "source": "This lesson",
       "step": {
         "prompt": "One angle of a linear pair measures 113°. Find the other measure in degrees.",
         "answer": 67,
@@ -1872,6 +1970,8 @@
     "review": {
       "title": "Measure horizontal and vertical sides",
       "teacher": "Ask the student to mark equal coordinates. Check which coordinate changes along each side.",
+      "source": "Integrated Math 1, Lesson 10.3",
+      "skillId": "math.us-hs.skill.find-the-length-of-a-segment-by-reading-coordinates-from-a-n",
       "step": {
         "prompt": "A vertical segment joins (3, −5) and (3, 6). Find its length in units.",
         "answer": 11,
@@ -1901,6 +2001,8 @@
     "review": {
       "title": "Find the distance to the mirror line",
       "teacher": "Ask the student to draw a perpendicular to the reflection line. Check which coordinate measures the distance.",
+      "source": "Integrated Math 1, Lesson 10.3",
+      "skillId": "math.us-hs.skill.find-the-length-of-a-segment-by-reading-coordinates-from-a-n",
       "step": {
         "prompt": "How many units separate (−3, 8) from the y-axis?",
         "answer": 3,
@@ -1930,6 +2032,8 @@
     "review": {
       "title": "Find the area of the base",
       "teacher": "Ask the student to outline the base. Check which measurements belong to that face.",
+      "source": "Integrated Math 1, Lesson 11.3",
+      "skillId": "math.us-hs.skill.calculate-the-perimeter-circumference-and-area-of-two-dimens",
       "step": {
         "prompt": "A prism has a rectangular base 7 m long and 8 m wide. Find the area of the base in square meters.",
         "answer": 56,
@@ -1959,6 +2063,8 @@
     "review": {
       "title": "Count each face in a pair",
       "teacher": "Ask the student to match each face to its opposite face. Check the subtotal for one pair.",
+      "source": "Integrated Math 1, Lesson 11.5",
+      "skillId": "math.us-hs.skill.calculate-the-surface-area-and-volume-of-prisms-cylinders-py",
       "step": {
         "prompt": "Two opposite faces of a box each measure 4 cm by 6 cm. Find their combined area in square centimeters.",
         "answer": 48,
@@ -1988,6 +2094,8 @@
     "review": {
       "title": "Halve the rounding unit",
       "teacher": "Ask which place was rounded. Check the distance from one reading to the halfway point.",
+      "source": "Integrated Math 1, Lesson 10.3",
+      "skillId": "math.us-hs.skill.use-congruent-subsegments-equal-spacing-or-a-midpoint-to-determine-segment-measures",
       "step": {
         "prompt": "Two neighboring marks on a tape are 0.5 cm apart. How far in centimeters is the midpoint from either mark?",
         "answer": 0.25,
@@ -2017,6 +2125,7 @@
     "review": {
       "title": "Count significant digits",
       "teacher": "Ask the student to identify the first nonzero digit. Check whether a final zero after a decimal point counts.",
+      "source": "This lesson",
       "step": {
         "prompt": "How many significant digits does the measurement 0.0604 m have?",
         "answer": 3,
@@ -2046,6 +2155,7 @@
     "review": {
       "title": "Test a proposed example",
       "teacher": "Ask the student to test each input in order. Check for a factor other than 1 and the output itself.",
+      "source": "Entry skill",
       "step": {
         "prompt": "The number 35 has a factor of 5. Find the other factor in this pair of positive integers.",
         "answer": 7,
@@ -2076,6 +2186,7 @@
     "review": {
       "title": "Identify when a conditional fails",
       "teacher": "Ask the student to name the hypothesis first. Check that it holds while the conclusion fails.",
+      "source": "This lesson",
       "step": {
         "prompt": "A rule says that if n is even, then n is a multiple of 6. Find the smallest positive integer n that makes the hypothesis true.",
         "answer": 2,
@@ -2106,6 +2217,8 @@
     "review": {
       "title": "Apply one rule to a known case",
       "teacher": "Ask what condition activates the rule. Check which fact lets the student apply it.",
+      "source": "Integrated Math 1, Lesson 10.1",
+      "skillId": "math.us-hs.skill.derive-a-supported-conclusion-from-stated-axioms-and-facts",
       "step": {
         "prompt": "Every tool in drawer A weighs 7 grams. Tool P is in drawer A. How many grams does P weigh?",
         "answer": 7,
@@ -2136,6 +2249,8 @@
     "review": {
       "title": "Choose points that determine a figure",
       "teacher": "Ask how many points define a line. Check that repeating a pair in reverse gives the same line.",
+      "source": "Integrated Math 1, Lesson 10.2",
+      "skillId": "math.us-hs.skill.apply-geometric-postulates-about-points-lines-and-planes-to",
       "step": {
         "prompt": "What is the fewest number of distinct points needed to determine exactly one line?",
         "answer": 2,
@@ -2166,6 +2281,8 @@
     "review": {
       "title": "Remove the common segment",
       "teacher": "Ask the student to mark the shared part of two segments. Check that the same length is removed from each.",
+      "source": "Integrated Math 1, Lesson 10.3",
+      "skillId": "math.us-hs.skill.apply-the-segment-addition-postulate-to-find-missing-segment",
       "step": {
         "prompt": "Point T lies between R and S. RS = 17 cm and TS = 9 cm. Find RT in centimeters.",
         "answer": 8,
@@ -2196,6 +2313,8 @@
     "review": {
       "title": "Use the straight angle",
       "teacher": "Ask the student to identify the opposite rays. Check whether the requested answer is the variable or an angle measure.",
+      "source": "Integrated Math 1, Lesson 11.2",
+      "skillId": "math.us-hs.skill.solve-problems-involving-complementary-supplementary-and-ver",
       "step": {
         "prompt": "One angle of a linear pair measures 108°. Find the measure of the other angle in degrees.",
         "answer": 72,
@@ -2225,6 +2344,8 @@
     "review": {
       "title": "Recognize a supplementary pair",
       "teacher": "Ask the student to mark the region between the parallel lines. Check whether the angles lie on the same side of the transversal.",
+      "source": "Integrated Math 1, Lesson 11.2",
+      "skillId": "math.us-hs.skill.solve-problems-involving-complementary-supplementary-and-ver",
       "step": {
         "prompt": "One of two supplementary angles measures 123°. Find the other measure in degrees.",
         "answer": 57,
@@ -2254,6 +2375,8 @@
     "review": {
       "title": "Find a perpendicular slope",
       "teacher": "Ask the student to multiply the two slopes. Check whether the product equals −1.",
+      "source": "Integrated Math 1, Lesson 5.2",
+      "skillId": "math.us-hs.skill.write-perpendicular-line-equations-through-a-point",
       "step": {
         "prompt": "Find the slope of a line perpendicular to a line with slope 1/4.",
         "answer": -4,
@@ -2283,6 +2406,8 @@
     "review": {
       "title": "Use angle pairs to prove lines parallel",
       "teacher": "Ask which pair would have equal measures. Check the equation before solving for the variable.",
+      "source": "Integrated Math 1, Lesson 2.3",
+      "skillId": "math.us-hs.skill.solve-multi-step-linear-equations-using-properties-of-equali",
       "step": {
         "prompt": "An angle measures (2x + 7)°. Find x if the angle must measure 69°.",
         "answer": 31,
@@ -2312,6 +2437,8 @@
     "review": {
       "title": "Find the perpendicular direction",
       "teacher": "Ask the student to draw the shortest connecting segment. Check its slope against the slope of the lines.",
+      "source": "Integrated Math 1, Lesson 12.8",
+      "skillId": "math.us-hs.skill.write-equations-of-lines-in-slope-intercept-form-that-are-pa",
       "step": {
         "prompt": "Find the slope of a line perpendicular to y = (2/3)x + 1.",
         "answer": -1.5,
@@ -2341,6 +2468,8 @@
     "review": {
       "title": "Find the distance from the reflection line",
       "teacher": "Ask the student to mark the line and measure the perpendicular gap. Check the direction of the second move.",
+      "source": "Integrated Math 1, Lesson 12.10",
+      "skillId": "math.us-hs.skill.find-the-distance-from-a-point-to-a-line-in-the-coordinate-p",
       "step": {
         "prompt": "Find the horizontal distance in units from (−3, 1) to the line x = 5.",
         "answer": 8,
@@ -2370,6 +2499,8 @@
     "review": {
       "title": "Find the signed displacement",
       "teacher": "Ask the student to subtract the starting coordinate from the image coordinate. Check the direction on the grid.",
+      "source": "Integrated Math 1, Lesson 11.4",
+      "skillId": "math.us-hs.skill.apply-reflections-translations-and-rotations-to-figures-on-t",
       "step": {
         "prompt": "A translation sends (5, 4) to (−1, 7). Find the signed horizontal change.",
         "answer": -6,
@@ -2399,6 +2530,8 @@
     "review": {
       "title": "Rotate a vector at the origin",
       "teacher": "Ask the student to draw a quarter turn. Check which coordinate changes sign after the coordinates switch places.",
+      "source": "Integrated Math 1, Lesson 11.4",
+      "skillId": "math.us-hs.skill.apply-reflections-translations-and-rotations-to-figures-on-t",
       "step": {
         "prompt": "Rotate (2, 5) by 90° counterclockwise about the origin. Find the x-coordinate of the image.",
         "answer": -5,
@@ -2428,6 +2561,8 @@
     "review": {
       "title": "Track the intermediate image",
       "teacher": "Ask the student to label the first image. Check that it becomes the input to the second motion.",
+      "source": "Integrated Math 1, Lesson 13.1",
+      "skillId": "math.us-hs.skill.determine-the-coordinates-of-the-image-of-a-point-after-a-re",
       "step": {
         "prompt": "Reflect (5, 1) across x = 1. Find the x-coordinate of the image.",
         "answer": -3,
@@ -2457,6 +2592,7 @@
     "review": {
       "title": "Find one interior angle",
       "teacher": "Ask the student whether the angle lies inside the tile. Check the angle before counting copies around a vertex.",
+      "source": "This lesson",
       "step": {
         "prompt": "The six interior angles of a regular hexagon total 720°. Find one interior angle in degrees.",
         "answer": 120,
@@ -2487,6 +2623,7 @@
     "review": {
       "title": "Connect one turn to the order",
       "teacher": "Ask the student to mark each matching position in one full turn. Check whether the answer needs a count or an angle.",
+      "source": "This lesson",
       "step": {
         "prompt": "A design first matches itself after a 45° turn about its center. What is the order of its rotational symmetry?",
         "answer": 8,
@@ -2516,6 +2653,8 @@
     "review": {
       "title": "Find the interior angle at the extension",
       "teacher": "Ask which interior angle touches the exterior angle. Check the linear pair before adding the triangle angles.",
+      "source": "Integrated Math 1, Lesson 11.2",
+      "skillId": "math.us-hs.skill.solve-problems-involving-complementary-supplementary-and-ver",
       "step": {
         "prompt": "A triangle has an exterior angle of 118°. Find its adjacent interior angle in degrees.",
         "answer": 62,
@@ -2545,6 +2684,7 @@
     "review": {
       "title": "Match the positions of the vertices",
       "teacher": "Ask the student to write the two vertex orders in rows. Check that both endpoints of the selected side match.",
+      "source": "This lesson",
       "step": {
         "prompt": "Triangle LMN is congruent to triangle RST in that order. LM = 11 cm, MN = 13 cm and LN = 16 cm. Find RT in centimeters.",
         "answer": 16,
@@ -2574,6 +2714,8 @@
     "review": {
       "title": "Identify the included angle",
       "teacher": "Ask the student to trace the two known sides to their common vertex. Check that this vertex names the included angle.",
+      "source": "Integrated Math 1, Lesson 14.1",
+      "skillId": "math.us-hs.skill.apply-the-triangle-angle-sum-theorem-to-find-unknown-interio",
       "step": {
         "prompt": "In triangle KLM, angle K measures 35° and angle M measures 77°. Find the angle in degrees between sides KL and LM.",
         "answer": 68,
@@ -2581,10 +2723,10 @@
         "explanation": "The sides meet at L. Its angle measures 180° − 35° − 77° = 68°."
       },
       "retry": {
-        "prompt": "Triangles JKL and STU have JK = ST, KL = TU and JL = SU. Angle L measures (3t + 8)° and angle U measures 53°. Use side-side-side congruence to find t.",
+        "prompt": "In triangles JKL and STU, JK = ST, KL = TU and angles K and T are equal. JL = 3t + 8 cm and SU = 53 cm. Use side-angle-side congruence to find t.",
         "answer": 15,
-        "hint": "Match the vertices shared by the corresponding side pairs. Compare their angle measures.",
-        "explanation": "The three side pairs show congruence with L matching U. Solve 3t + 8 = 53 to get t = 15."
+        "hint": "Which angles lie between the two pairs of equal sides? Match the remaining sides.",
+        "explanation": "K and T are the included angles. The triangles are congruent, so JL = SU. Solve 3t + 8 = 53 to get t = 15."
       }
     }
   },
@@ -2603,6 +2745,7 @@
     "review": {
       "title": "Locate the included side",
       "teacher": "Ask the student to join the two given angle vertices. Check that this segment belongs to both angles.",
+      "source": "This lesson",
       "step": {
         "prompt": "In triangle JKL, JK = 9 cm, KL = 12 cm and JL = 14 cm. Find the length in centimeters of the side between angles J and L.",
         "answer": 14,
@@ -2632,6 +2775,7 @@
     "review": {
       "title": "Identify the hypotenuse",
       "teacher": "Ask the student to mark each right angle. Check which side lies opposite it before matching the legs.",
+      "source": "Entry skill",
       "step": {
         "prompt": "Triangle XYZ has a right angle at Y. XY = 9 cm, YZ = 12 cm and XZ = 15 cm. Find the length of the hypotenuse in centimeters.",
         "answer": 15,
@@ -2639,10 +2783,10 @@
         "explanation": "XZ lies opposite Y. It is the hypotenuse and measures 15 cm."
       },
       "retry": {
-        "prompt": "Triangles KLM and STU have right angles at M and U. KM = SU and LM = TU. KL = 3t − 1 cm and ST = 23 cm. Use leg-leg congruence to find t.",
+        "prompt": "Triangles KLM and STU have right angles at M and U. KL = ST and KM = SU. LM = 3t − 1 cm and TU = 23 cm. Use hypotenuse-leg congruence to find t.",
         "answer": 8,
-        "hint": "Match the hypotenuses after checking the two pairs of legs.",
-        "explanation": "The legs give congruent right triangles. Their hypotenuses match, so 3t − 1 = 23 and t = 8."
+        "hint": "Identify the hypotenuses. Find the pair of legs with equal known lengths.",
+        "explanation": "KL and ST are equal hypotenuses. The legs KM and SU are equal. The triangles are congruent, so LM = TU. Solve 3t − 1 = 23 to get t = 8."
       }
     }
   },
@@ -2661,6 +2805,8 @@
     "review": {
       "title": "Find the sum of both base angles",
       "teacher": "Ask which angle lies between the equal sides. Check the remaining sum before dividing by two.",
+      "source": "Integrated Math 1, Lesson 14.1",
+      "skillId": "math.us-hs.skill.apply-the-triangle-angle-sum-theorem-to-find-unknown-interio",
       "step": {
         "prompt": "One angle of a triangle measures 67°. Find the sum of the other two angles in degrees.",
         "answer": 113,
@@ -2690,6 +2836,8 @@
     "review": {
       "title": "Compare squared side lengths",
       "teacher": "Ask the student to write the coordinate differences for each side. Check whether the result requested is a length or its square.",
+      "source": "Integrated Math 1, Lesson 10.4",
+      "skillId": "math.us-hs.skill.use-the-distance-formula-to-find-the-distance-between-two-po",
       "step": {
         "prompt": "P = (−2, 1) and Q = (3, 4). Find the squared length of PQ in square units.",
         "answer": 34,

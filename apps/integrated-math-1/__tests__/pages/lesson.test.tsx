@@ -117,6 +117,7 @@ it("keeps the paper key on the server unless the session and current account bot
           item.paper.solution,
           item.paper.criteria,
           item.review.teacher,
+          item.review.source,
           item.checkpoint.explanation,
         ])
           expect(screen.getByText(text)).toBeVisible();
@@ -125,6 +126,7 @@ it("keeps the paper key on the server unless the session and current account bot
           item.paper.solution,
           item.paper.criteria,
           item.review.teacher,
+          item.review.source,
           item.checkpoint.explanation,
           item.review.step.prompt,
         ])
@@ -152,7 +154,7 @@ it("checks the contributing step, tries a fresh question and returns to the orig
     {
       correct: false,
       feedback: "Check the outputs.",
-      next: { stage: "step", prompt: review.step.prompt },
+      next: { stage: "step", prompt: review.step.prompt, source: "This lesson" },
     },
     { correct: false, feedback: review.step.hint },
     {
@@ -176,6 +178,7 @@ it("checks the contributing step, tries a fresh question and returns to the orig
     expect(screen.getByLabelText("Your answer")).toHaveValue("4");
     submit("4");
     await screen.findByText(review.step.prompt);
+    expect(screen.getByText("This lesson")).toBeVisible();
     expect(screen.queryByText(review.retry.prompt)).toBeNull();
     submit("222");
     await screen.findByText(review.step.hint);
@@ -220,7 +223,11 @@ it("gives a hint first for each question and keeps the original answer after two
   const { review } = items[slug];
   const send = vi.fn();
   for (const response of [
-    { correct: false, feedback: review.title, next: { stage: "step", prompt: review.step.prompt } },
+    {
+      correct: false,
+      feedback: review.title,
+      next: { stage: "step", prompt: review.step.prompt, source: "This lesson" },
+    },
     { correct: false, feedback: review.step.hint },
     {
       correct: false,

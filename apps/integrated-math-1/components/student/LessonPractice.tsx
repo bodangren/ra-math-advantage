@@ -1,6 +1,8 @@
 "use client";
 import { useRef, useState } from "react";
-type FollowUp = { stage: "step" | "retry"; prompt: string };
+type FollowUp =
+  | { stage: "step"; prompt: string; source: string }
+  | { stage: "retry"; prompt: string };
 
 export function LessonPractice({ slug, prompt }: { slug: string; prompt: string }) {
   const [question, setQuestion] = useState<FollowUp>();
@@ -77,6 +79,7 @@ export function LessonPractice({ slug, prompt }: { slug: string; prompt: string 
             <h4 className="font-semibold">
               {question.stage === "step" ? "Check one step" : "Try a new problem"}
             </h4>
+            {question.stage === "step" && <p className="text-sm">{question.source}</p>}
             <p id="review-question">{question.prompt}</p>
           </div>
         )}

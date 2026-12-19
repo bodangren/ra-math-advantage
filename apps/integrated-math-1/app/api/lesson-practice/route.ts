@@ -47,7 +47,7 @@ export async function POST(request: Request) {
     return Response.json({
       correct,
       feedback: review.title,
-      next: { stage: "step", prompt: review.step.prompt },
+      next: { stage: "step", prompt: review.step.prompt, source: review.source },
     });
   if ((correct || parsed.data.usedHint) && stage === "step")
     return Response.json({
