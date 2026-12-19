@@ -38,6 +38,7 @@ import {
   PRECALCULUS_PILOT_INDEPENDENT_ACTIVITY_ID,
 } from "@/convex/activities";
 import {
+  getPrecalculusPilotKnowledgeStateHandler,
   submit,
   submitPrecalculusLearningEvidenceHandler,
   submitTopic11TeacherSubmission,
@@ -175,6 +176,25 @@ describe("Topic 1.1 real production flow", () => {
     ).toMatchObject({ isCorrect: false, score: wrong.score, maxScore: 3 });
     expect(rows.srs_cards).toHaveLength(1);
     expect(rows.srs_review_log).toHaveLength(1);
+    expect(rows.srs_review_log[0]).toMatchObject({ rating: "Again" });
+
+    const historicalGuided = {
+      ...rows.srs_cards[0]!,
+      _id: "historical-guided-card",
+      problemFamilyId: PRECALCULUS_PILOT_ACTIVITY_ID,
+      stability: 30,
+      reps: 20,
+      lapses: 0,
+      lastReview: new Date(49).toISOString(),
+    };
+    rows.srs_cards.push(historicalGuided);
+    const savedGuided = structuredClone(historicalGuided);
+    const readKnowledgeState = () =>
+      getPrecalculusPilotKnowledgeStateHandler(ctx as never, {
+        learnerId: "student" as Id<"profiles">,
+        now: 50,
+      });
+    await expect(readKnowledgeState()).resolves.toMatchObject({ status: "in_progress" });
 
     const correct = await handler(createServerOwnedSubmission)(ctx, {
       userId: "student",
@@ -201,17 +221,19 @@ describe("Topic 1.1 real production flow", () => {
       rows.learning_evidence.find((row) => row.submissionId === correct.submissionId)
         ?.gradedEvidence,
     ).toMatchObject({ isCorrect: true, score: 3, maxScore: 3 });
-    expect(rows.srs_cards).toHaveLength(1);
+    expect(rows.srs_cards).toHaveLength(2);
     expect(rows.srs_cards[0]).toMatchObject({
       studentId: "student",
       objectiveId: PRECALCULUS_PILOT_NODE_ID,
       reps: 2,
     });
     expect(rows.srs_review_log).toHaveLength(2);
+    await expect(readKnowledgeState()).resolves.toMatchObject({ status: "in_progress" });
+    expect(rows.srs_cards[1]).toEqual(savedGuided);
     expect(
       await handler(submit)(ctx, { learnerId: "student", submissionId: correct.submissionId }),
     ).toEqual({ ...correctEvidence, delivery: "replay" });
-    expect(rows.srs_cards).toHaveLength(1);
+    expect(rows.srs_cards).toHaveLength(2);
     expect(rows.srs_cards[0]).toMatchObject({ reps: 2 });
     expect(rows.srs_review_log).toHaveLength(2);
   });

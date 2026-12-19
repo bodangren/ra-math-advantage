@@ -295,7 +295,7 @@ describe("getPrecalculusPilotKnowledgeState", () => {
     expect(harness.writes).toEqual([]);
   });
 
-  it("derives the exact safe KST projection from one stored pilot card without writes", async () => {
+  it("shows Independent progress without crediting older Guided history or unrelated cards", async () => {
     const harness = createQueryHarness([
       makeReviewedPilotCard(),
       {
@@ -322,7 +322,7 @@ describe("getPrecalculusPilotKnowledgeState", () => {
     expect(first).toStrictEqual({
       nodeId: PRECALCULUS_PILOT_NODE_ID,
       title: PILOT_TITLE,
-      status: "mastered",
+      status: "in_progress",
       readiness: "ready",
     });
     expect(replay).toStrictEqual(first);
@@ -332,6 +332,18 @@ describe("getPrecalculusPilotKnowledgeState", () => {
       "srs_cards:by_student_and_objective",
     ]);
     expect(harness.collectCalls).toBe(2);
+    expect(harness.writes).toEqual([]);
+  });
+
+  it("ignores historical Guided cards when the learner has no Independent work", async () => {
+    const harness = createQueryHarness([makeReviewedPilotCard()]);
+
+    await expect(
+      getPrecalculusPilotKnowledgeStateHandler(harness.ctx, {
+        learnerId: LEARNER_ID,
+        now: NOW,
+      }),
+    ).resolves.toMatchObject({ status: "not_started" });
     expect(harness.writes).toEqual([]);
   });
 
@@ -2082,26 +2094,24 @@ describe("getPrecalculusTopic14PolynomialExtremaKnowledgeState", () => {
   });
 });
 
-it("can master the two available interval variants and decays with elapsed time", async () => {
-  const cards = [PILOT_VARIANT_KEY, PILOT_INDEPENDENT_VARIANT_KEY].map(
-    (problemFamilyId, index) => ({
-      ...makeReviewedPilotCard(),
-      _id: `card-${index}`,
-      problemFamilyId,
-      stability: 30,
-      reps: 20,
-      elapsedDays: 0,
-    }),
-  );
+it("keeps repeated seed 2 reviews and duplicate card rows in one Independent family", async () => {
+  const cards = [
+    PILOT_VARIANT_KEY,
+    PILOT_INDEPENDENT_VARIANT_KEY,
+    PILOT_INDEPENDENT_VARIANT_KEY,
+  ].map((problemFamilyId, index) => ({
+    ...makeReviewedPilotCard(),
+    _id: `card-${index}`,
+    problemFamilyId,
+    stability: 30,
+    reps: 20,
+    elapsedDays: 0,
+  }));
   const harness = createQueryHarness(cards);
-  const fresh = await getPrecalculusPilotKnowledgeStateHandler(harness.ctx, {
-    learnerId: LEARNER_ID,
-    now: NOW,
-  });
-  expect(fresh.status).toBe("mastered");
-  const stale = await getPrecalculusPilotKnowledgeStateHandler(harness.ctx, {
-    learnerId: LEARNER_ID,
-    now: NOW + 365 * 86400000,
-  });
-  expect(stale.status).not.toBe("mastered");
+  for (const now of [NOW, NOW + 365 * 86400000]) {
+    await expect(
+      getPrecalculusPilotKnowledgeStateHandler(harness.ctx, { learnerId: LEARNER_ID, now }),
+    ).resolves.toMatchObject({ status: "in_progress" });
+  }
+  expect(harness.writes).toEqual([]);
 });

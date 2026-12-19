@@ -1,9 +1,14 @@
 import { expect, it } from "vitest";
+import type { Id } from "@/convex/_generated/dataModel";
+import type { QueryCtx } from "@/convex/_generated/server";
 import { getPracticeReadiness } from "@/convex/learningEvidence";
+import { PRECALCULUS_PILOT_NODE_ID } from "@/lib/learning-evidence/precalc-pilot";
+
+const learnerId = "learner" as Id<"profiles">;
 const target = "math.precalc.skill.1.2.compare-rates-of-change-across-intervals";
 const prerequisite = "math.precalc.skill.1.2.compute-and-interpret-average-rate-of-change";
 const now = Date.parse("2026-09-07T00:00:00Z");
-function context(introduced: boolean, mastered: boolean) {
+function context(introduced: boolean, reviewed: boolean, sourceId = prerequisite) {
   return {
     db: {
       query: (table: string) => ({
@@ -15,9 +20,9 @@ function context(introduced: boolean, mastered: boolean) {
                 ? introduced
                   ? [{ origin: "teacher_led" }]
                   : []
-                : mastered
+                : reviewed
                   ? ["guided_practice", "independent_practice"].map((mode) => ({
-                      problemFamilyId: `${prerequisite}.${mode}`,
+                      problemFamilyId: `${sourceId}.${mode}`,
                       stability: 30,
                       elapsedDays: 0,
                       lastReview: new Date(now).toISOString(),
@@ -31,17 +36,20 @@ function context(introduced: boolean, mastered: boolean) {
         },
       }),
     },
-  } as any;
+  } as unknown as QueryCtx;
 }
 it("requires teacher introduction", async () =>
-  expect(await getPracticeReadiness(context(false, true), "learner" as any, target, now)).toBe(
+  expect(await getPracticeReadiness(context(false, true), learnerId, target, now)).toBe(
     "awaiting_teacher_exposure",
   ));
 it("blocks a reviewed prerequisite until it is proficient", async () =>
-  expect(await getPracticeReadiness(context(true, false), "learner" as any, target, now)).toBe(
-    "blocked",
-  ));
+  expect(await getPracticeReadiness(context(true, false), learnerId, target, now)).toBe("blocked"));
 it("is ready after introduction and prerequisite mastery", async () =>
-  expect(await getPracticeReadiness(context(true, true), "learner" as any, target, now)).toBe(
-    "ready",
-  ));
+  expect(await getPracticeReadiness(context(true, true), learnerId, target, now)).toBe("ready"));
+
+it("keeps the reviewed extrema prerequisite blocked with old Guided work and one Independent family", async () => {
+  const extrema = "math.precalc.skill.1.4.identify-relative-and-absolute-extrema-from-graphs";
+  await expect(
+    getPracticeReadiness(context(true, true, PRECALCULUS_PILOT_NODE_ID), learnerId, extrema, now),
+  ).resolves.toBe("blocked");
+});

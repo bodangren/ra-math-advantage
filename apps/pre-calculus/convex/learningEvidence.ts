@@ -1613,12 +1613,20 @@ function cardElapsedDays(card: { lastReview?: string | number; elapsedDays: numb
     : card.elapsedDays;
 }
 
+function masteryProblemFamilies(nodeId: string): readonly string[] {
+  if (nodeId === PRECALCULUS_PILOT_NODE_ID) {
+    return [PRECALCULUS_PILOT_INDEPENDENT_ACTIVITY_ID];
+  }
+  return [`${nodeId}.guided_practice`, `${nodeId}.independent_practice`];
+}
+
 async function getPracticeKnowledgeState(
   ctx: QueryCtx,
   args: { learnerId: Id<"profiles">; now: number },
   nodeId: string,
   title: string,
   variants: readonly string[],
+  minVariants = variants.length,
 ) {
   const cards = await ctx.db
     .query("srs_cards")
@@ -1643,7 +1651,7 @@ async function getPracticeKnowledgeState(
   const proficiency = computeObjectiveProficiency({
     objectiveId: nodeId,
     priority: "essential",
-    minVariants: variants.length,
+    minVariants,
     variantEvidences,
   });
   const { state } = buildKstState(
@@ -1696,13 +1704,10 @@ export async function getPracticeReadiness(
         q.eq("studentId", learnerId).eq("objectiveId", edge.sourceId),
       )
       .take(100);
+    const families = masteryProblemFamilies(edge.sourceId);
     const variantEvidences = aggregateCardsToEvidence(
       cards
-        .filter(
-          (card) =>
-            card.problemFamilyId === `${edge.sourceId}.guided_practice` ||
-            card.problemFamilyId === `${edge.sourceId}.independent_practice`,
-        )
+        .filter((card) => families.includes(card.problemFamilyId))
         .map((card) => ({
           stability: card.stability,
           elapsedDays: cardElapsedDays(card, now),
@@ -1735,7 +1740,8 @@ export async function getPrecalculusPilotKnowledgeStateHandler(
     args,
     PRECALCULUS_PILOT_NODE_ID,
     "Identify intervals of increase, decrease, and constant behavior from graphs",
-    [PRECALCULUS_PILOT_ACTIVITY_ID, PRECALCULUS_PILOT_INDEPENDENT_ACTIVITY_ID],
+    masteryProblemFamilies(PRECALCULUS_PILOT_NODE_ID),
+    2,
   );
 }
 
