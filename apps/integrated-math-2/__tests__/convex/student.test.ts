@@ -89,7 +89,5 @@ it("uses the published revision and its progress after more than 100 revisions",
   });
   await t.db.patch(teacherCredential, { isActive: false });
   expect(await invoke(getDashboardData, t.ctx, { userId: student })).toEqual([]);
-  await expect(invoke(getLesson, t.ctx, { userId: student, slug: "example" })).rejects.toThrow(
-    "not_allowed",
-  );
+  await expect(invoke(getLesson, t.ctx, { userId: student, slug: "example" })).resolves.toBeNull();
 });

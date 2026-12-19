@@ -6,13 +6,13 @@ import { activeAccount } from "./auth";
 import questions from "../curriculum/questions.json";
 import { questionSchema, gradeQuestion } from "../lib/practice/question";
 
-async function accessibleLesson(
+async function canAccessLesson(
   ctx: Pick<QueryCtx, "db">,
   userId: Id<"profiles">,
   lessonId: Id<"lessons">,
 ) {
   const user = await activeAccount(ctx, userId);
-  if (!user || user.role !== "student") throw new ConvexError("not_allowed");
+  if (!user || user.role !== "student") return false;
   const enrollments = await ctx.db
     .query("class_enrollments")
     .withIndex("by_student_status", (q) => q.eq("studentId", userId).eq("status", "active"))
@@ -30,9 +30,9 @@ async function accessibleLesson(
         q.eq("classId", classroom._id).eq("lessonId", lessonId),
       )
       .unique();
-    if (assignment) return;
+    if (assignment) return true;
   }
-  throw new ConvexError("not_allowed");
+  return false;
 }
 async function phaseContext(
   ctx: Pick<QueryCtx, "db">,
@@ -42,7 +42,7 @@ async function phaseContext(
   const phase = await ctx.db.get(phaseId);
   const version = phase ? await ctx.db.get(phase.lessonVersionId) : null;
   if (!phase || !version || version.status !== "published") throw new ConvexError("not_available");
-  await accessibleLesson(ctx, userId, version.lessonId);
+  if (!(await canAccessLesson(ctx, userId, version.lessonId))) throw new ConvexError("not_allowed");
   const phases = await ctx.db
     .query("phase_versions")
     .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", version._id))
@@ -244,8 +244,7 @@ export const getLesson = internalQuery({
       .query("lessons")
       .withIndex("by_slug", (q) => q.eq("slug", args.slug))
       .unique();
-    if (!lesson) return null;
-    await accessibleLesson(ctx, args.userId, lesson._id);
+    if (!lesson || !(await canAccessLesson(ctx, args.userId, lesson._id))) return null;
     const version = await ctx.db
       .query("lesson_versions")
       .withIndex("by_lesson_status_version", (q) =>

@@ -99,14 +99,45 @@ it("requires the previous phase and correct server grading before completion", a
   await invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.second });
   expect(t.tables.student_progress).toHaveLength(2);
 });
+it("hides missing, draft and unassigned lessons and refuses unassigned writes", async () => {
+  const t = await setup();
+  const slug = "module-12-lesson-5";
+  const read = () => invoke(getLesson, t.ctx, { userId: t.user, slug });
+  await expect(read()).resolves.toBeNull();
+  t.tables.lessons[0].slug = slug;
+  await expect(read()).resolves.toMatchObject({ slug });
+  t.tables.lesson_versions[0].status = "draft";
+  await expect(read()).resolves.toBeNull();
+  t.tables.class_lessons.length = 0;
+  await expect(read()).resolves.toBeNull();
+  t.tables.lesson_versions[0].status = "published";
+  await expect(read()).resolves.toBeNull();
+  await expect(invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.first })).rejects.toThrow(
+    "not_allowed",
+  );
+  await expect(
+    invoke(submitAnswer, t.ctx, {
+      userId: t.user,
+      phaseId: t.second,
+      activityId: t.activity,
+      answer: "5",
+      submissionKey: "unassigned",
+    }),
+  ).rejects.toThrow("not_allowed");
+  expect(t.tables.student_progress ?? []).toHaveLength(0);
+  expect(t.tables.activity_submissions ?? []).toHaveLength(0);
+});
 it("does not permit an unenrolled account or an inactive account", async () => {
   const t = await setup();
+  const read = () => invoke(getLesson, t.ctx, { userId: t.user, slug: "module-1-lesson-1" });
   t.tables.class_enrollments[0].status = "withdrawn";
+  await expect(read()).resolves.toBeNull();
   await expect(
     invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.first }),
   ).rejects.toThrow();
   t.tables.class_enrollments[0].status = "active";
   t.tables.auth_credentials[0].isActive = false;
+  await expect(read()).resolves.toBeNull();
   await expect(
     invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.first }),
   ).rejects.toThrow();
