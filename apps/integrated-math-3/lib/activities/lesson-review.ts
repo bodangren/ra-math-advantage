@@ -1,6 +1,7 @@
 import { functionChecks } from "./function-review";
 import { graphChecks } from "./graph-review";
 import { polynomialChecks } from "./polynomial-review";
+import { rationalChecks } from "./rational-review";
 
 export const rootTypes = [
   "Two distinct rational roots",
@@ -15,6 +16,7 @@ export const reviewChecks = {
   ...polynomialChecks,
   ...functionChecks,
   ...graphChecks,
+  ...rationalChecks,
   half: {
     teacher:
       "IM2 Lesson 12.5. Ask for half the signed coefficient of x. Keep the sign before squaring.",

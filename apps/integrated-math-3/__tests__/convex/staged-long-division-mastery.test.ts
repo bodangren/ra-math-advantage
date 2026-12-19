@@ -1,6 +1,8 @@
 import { lesson15Examples } from "@/curriculum/lesson-1-5-revised";
 import { lesson22Examples } from "@/curriculum/lesson-2-2-revised";
 import { lesson16Examples } from "@/curriculum/lesson-1-6-revised";
+import { lesson71Examples } from "@/curriculum/lesson-7-1-revised";
+import { lesson74Examples } from "@/curriculum/lesson-7-4-revised";
 import { reviewChecks } from "@/lib/activities/lesson-review";
 import { getFunctionName, type FunctionReference } from "convex/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -439,6 +441,43 @@ describe("isolated staged long-division evidence", () => {
       expect(setup.rows("student_competency")).toEqual([]);
     },
   );
+
+  for (const [lesson, example, part, value, wrong] of [
+    ["7.1", lesson71Examples[0], "independent-6-restrictions", "{0}", true],
+    ["7.1", lesson71Examples[0], "independent-6-cancel", "y(y-4)", true],
+    ["7.4", lesson74Examples[1], "independent-7-zero", "none", true],
+    ["7.4", lesson74Examples[1], "independent-7-physical-domain", "x!=0", true],
+    ["7.4", lesson74Examples[1], "independent-7-zero", "2/3", false],
+    ["7.4", lesson74Examples[4], "withdrawn", "", false],
+  ] as const) {
+    it("keeps rational function feedback specific to " + part + " " + value, async () => {
+      const setup = fixture();
+      setup.rows("activities")[0].stableActivityId =
+        "math.im3.lesson." + lesson + ".example-" + example.number + ".independent";
+      const practice = example.independent;
+      const answers: Record<string, unknown> = Object.fromEntries(
+        practice.fields.map((field) => [
+          field.id,
+          String(Array.isArray(field.answer) ? field.answer[0] : field.answer),
+        ]),
+      );
+      if (practice.graph?.expectedPoints) answers.plot = practice.graph.expectedPoints;
+      if (part === "withdrawn") answers[practice.fields[0].id] = "999";
+      else answers[part] = value;
+      const result = await (await POST(submissionRequest(answers))).json();
+      expect(result.success).toBe(true);
+      const { receipt } = result;
+      expect(receipt.score).toBe(receipt.maxScore - Number(wrong || part === "withdrawn"));
+      if (wrong) {
+        expect(receipt.review).toBeTruthy();
+        const check = reviewChecks[receipt.review as keyof typeof reviewChecks];
+        expect("retry" in check && check.retry.fields.length).toBeGreaterThan(1);
+      } else expect(receipt.review).toBeUndefined();
+      expect((await (await GET(receiptRequest())).json()).receipt).toEqual(receipt);
+      expect(setup.rows("activity_submissions")).toHaveLength(1);
+      expect(setup.rows("student_competency")).toEqual([]);
+    });
+  }
 
   it("checks the plotted points before an incorrect slope estimate", async () => {
     const setup = fixture();

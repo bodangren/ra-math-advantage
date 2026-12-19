@@ -1,6 +1,7 @@
 import { functionSteps } from "../../lib/activities/function-review";
 import { graphSteps } from "../../lib/activities/graph-review";
 import { polynomialSteps } from "../../lib/activities/polynomial-review";
+import { rationalSteps } from "../../lib/activities/rational-review";
 import { AUTHORED_LESSON_EXAMPLES } from "../../lib/activities/server-grading";
 import type { Doc } from "../_generated/dataModel";
 
@@ -21,6 +22,7 @@ const steps: Readonly<Record<string, Readonly<Record<string, Check[1]>>>> = {
   ...polynomialSteps,
   ...functionSteps,
   ...graphSteps,
+  ...rationalSteps,
 };
 
 function quadraticChecks(stable: string): readonly Check[] | undefined {
