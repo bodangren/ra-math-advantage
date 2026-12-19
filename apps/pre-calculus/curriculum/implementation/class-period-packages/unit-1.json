@@ -37,12 +37,12 @@
       "passwaterSource": "curriculum/source/passwater/unit-1.md",
       "problemFamily": "apc_1_1",
       "dailyPhases": {
-        "warmUp": "Table with t: 0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0 and h(t): 6, 30, 42, 42, 30, 6, -30. Ask: 'As t increases from 0 to 1.5, what happens to h(t)? As t increases from 2.0 to 3.0?'",
-        "topicIntroduction": "Introduce covariation: two quantities changing together. Define function as each input mapped to exactly one output. Vocabulary: independent variable (domain), dependent variable (range), increasing, decreasing, constant. Four representations: graphical, analytical, numerical, verbal.",
-        "scaffoldedExamples": "Passwater Examples 1-4: Example 1 (empty vase with water at constant rate, match to four graph choices). Example 2 (piecewise function g on [-4, 6], identify increasing intervals). Example 3 (graph of f with dashed midline, five points A-E — on interval B to C, is f positive/negative and increasing/decreasing?). Example 4 (same graph, interval A to B).",
-        "guidedPractice": "Students use sentence frames: 'As x increases from ___ to ___, y increases/decreases/remains constant by approximately ___.' Apply to temperature table: T(h) at hours 6, 8, 10, 12, 14, 16, 18.",
-        "independentPractice": "Given table of p(x) at x = 1, 3, 5, 7, 9: identify intervals where p is increasing, decreasing, or constant. Over which interval does p show the greatest rate of change? Justify.",
-        "exitEvidence": "Table of m(x) at x = 0, 2, 4, 6, 8. Identify one interval where m is increasing and one where m is decreasing. Describe tandem change on [0, 4] using sentence frame.",
+        "warmUp": "Authored extension. For h(t) = −24t²+60t+6 feet at t seconds, h(1) and h(1.5) are both 42. Check h(1.25) before claiming a constant interval. The model reaches the ground near 2.60 seconds. The value −30 at 3 seconds is only an algebraic continuation.",
+        "topicIntroduction": "Describe how the input and output change together. The domain is the set of allowed inputs. The range is the set of outputs. Compare a graph, a table, an equation and a verbal description.",
+        "scaffoldedExamples": "Use Passwater Examples 1–4 in Lesson 1.1. Match the filling vase to a graph. Trace the line segments through (0,−2), (3,4), (7,1) and (9,3). The graph rises from 0 to 3 and from 7 to 9. On the periodic graphs, compare the sign of the output with the direction of change.",
+        "guidedPractice": "Authored practice. At hours 6, 8, 10, 12, 14, 16, 18 the temperatures are 58, 62, 70, 76, 78, 72, 65 degrees Fahrenheit. Join consecutive points with straight segments. Identify rising and falling intervals. Describe the change from 10 to 12.",
+        "independentPractice": "Authored practice. At x = 1, 3, 5, 7, 9 the values of p(x) are −8, −3, −3, 2, 8. Join consecutive points with straight segments. Identify all rising, falling and constant intervals. Find the greatest increase between consecutive inputs. Describe the change from 5 to 9. Topic 1.2 preview only. Compare the average rates. Do not use the preview as Topic 1.1 mastery evidence.",
+        "exitEvidence": "Authored exit. At x = 0, 2, 4, 6, 8 the values of m(x) are 15, 9, 5, 5, 12. Join consecutive points with straight segments. Identify one increasing and one decreasing interval. Describe the change in m as x increases from 0 to 4.",
         "capReflection": "What persistence move did you make when the pattern was unclear?"
       }
     },
@@ -75,12 +75,12 @@
       "passwaterSource": "curriculum/source/passwater/unit-1.md",
       "problemFamily": "apc_1_1",
       "dailyPhases": {
-        "warmUp": "Review: 'What is the critical difference between saying f is increasing and saying f is positive?' Recall Passwater's key note: these are VERY different statements.",
+        "warmUp": "At x = 0, 1, 2 the outputs are −8, −5, −1. Compare their signs and direction of change.",
         "topicIntroduction": "Review covariation language. Introduce rate of change sign on intervals. Critical distinction: 'f is increasing' describes direction of output, NOT position. A function can be increasing while negative. Always use intervals with the input variable.",
-        "scaffoldedExamples": "Passwater Examples 5-8: Example 5 (graph with six labeled points A-F — 'On which interval is f negative and decreasing?'). Examples 6-8: multiple-choice on rate of change being positive/negative, increasing/decreasing, concavity on various intervals. AP note: FRQ3 will appear exactly like Example 3.",
-        "guidedPractice": "Students analyze a new graph with midline and labeled points. For each interval, state whether f is positive/negative and increasing/decreasing. Describe how the rate of change is changing.",
-        "independentPractice": "Worksheet A Problems 1-9: Graph of f with midline and five points A-E. (i) Multiple choice on f being positive/negative and increasing/decreasing on interval C to D. (ii) Describe rate of change on interval C to D. Problems 4-8: six-point graph, identify intervals. Problem 9: sketch a function that is positive and increasing, then negative and decreasing.",
-        "exitEvidence": "Given a piecewise function graph, identify one interval where f is positive and increasing and state the sign of the rate of change.",
+        "scaffoldedExamples": "Use Passwater Examples 5–12 in the Lesson 1.1 source. Compare function sign, direction, rate sign and concavity. For an authored example, use f(x) = x²−4 on (0,2). The graph lies below the axis. It rises and gets steeper.",
+        "guidedPractice": "Authored practice. Sketch y = 4−x². Describe the sign of y, the direction of change and the change in slope on (−2,0) and (0,2).",
+        "independentPractice": "Use the Worksheet A graph classifications. For an authored task, use the graph of y = x²−9 on [−4,4]. Classify the output sign, direction and change of slope on each open interval cut by −3, 0 and 3.",
+        "exitEvidence": "Join (0,−2), (2,0), (4,3) and (6,1) with straight segments. Identify an open interval where the function is positive and increasing. State the sign of the rate.",
         "capReflection": "What courage move did you make when the rate of change sign was hard to determine?"
       }
     },
@@ -115,10 +115,10 @@
       "dailyPhases": {
         "warmUp": "Error analysis: 'A student says a function that is decreasing must have negative outputs. What is wrong with this reasoning?'",
         "topicIntroduction": "Synthesis day: connect covariation to sign of rate of change. Review the graphical behavior table: increasing/decreasing describe direction; concave up/down describe how the rate of change itself changes. Preview connection to Topics 1.2-1.3.",
-        "scaffoldedExamples": "AP-style problems combining graphical and verbal descriptions. Given a piecewise function, write precise interval descriptions using input variable notation. Identify common errors: confusing 'f is increasing' with 'f is positive.'",
-        "guidedPractice": "Students work in pairs on mixed problems: given graph descriptions, match to correct interval notation. Given interval descriptions, sketch possible graphs.",
-        "independentPractice": "Mixed practice: given piecewise function graph, write interval descriptions using precise language. Problem: 'On which intervals is f negative and decreasing? On which intervals is the rate of change positive and increasing?'",
-        "exitEvidence": "Write two true statements about a given function graph: one about position (positive/negative) and one about direction (increasing/decreasing).",
+        "scaffoldedExamples": "Authored example. Join (−2,3), (0,−1), (2,−3) and (5,0) with straight segments. From 2 to 5 the line rises. All outputs inside (2,5) are negative. Explain how both statements can hold.",
+        "guidedPractice": "Authored practice. For y = 9−x² on (−3,0), decide whether the graph rises or falls and gets steeper or flatter. Explain how the sign of the slope differs from its direction of change.",
+        "independentPractice": "Authored practice. Use the graph of y = x²−4 on [−3,3]. On which open interval is the function negative and decreasing? Where is the rate positive and increasing? Check the claim that a negative value implies a negative rate.",
+        "exitEvidence": "Authored exit. A straight segment joins (1,−5) to (4,−2). State the sign of the output and the direction of change on (1,4). Justify both statements.",
         "capReflection": "What adaptability move did you make when the graph had more features than expected?"
       }
     },
@@ -152,11 +152,11 @@
       "problemFamily": "apc_1_2",
       "dailyPhases": {
         "warmUp": "Town population at 5-year intervals: 2000→12,400; 2005→15,800; 2010→18,600; 2015→20,200. 'How fast is the population growing per year between 2000 and 2005?'",
-        "topicIntroduction": "Connect 'rate of change' to 'slope.' Roller coaster analogy: going up = positive, going down = negative, at peak/valley = zero. Average rate of change formula: (f(b)−f(a))/(b−a). Secant line connection: slope of secant = AROC. Cannot find rate of change at a point in AP Precalculus (that requires calculus).",
-        "scaffoldedExamples": "Example 1: Graph with points A, B, C — determine sign of rate of change at each. Example 2: secant line concept. Example 3: compute AROC from table (population: 12,400, 15,800, 18,600, 20,200 over 5-year intervals → 680, 560, 320 people/year — growth slowing).",
+        "topicIntroduction": "Use the secant slope (f(b)−f(a))/(b−a) to find the average rate of change (AROC) on [a,b] for a < b. A smooth track can have a horizontal tangent at a peak. Two endpoint values alone give an average rate over the interval.",
+        "scaffoldedExamples": "Use the population table in the warm-up. Divide each change by 5 years. The successive average rates are 680, 560 and 320 people per year. The population rises while its average growth rate falls.",
         "guidedPractice": "Students compute AROC of f(x) = x² on [1, 4]: f(1)=1, f(4)=16, AROC = 15/3 = 5. Interpret: 'The function increases by an average of 5 units per 1-unit increase in x.' Then compute AROC of g(x) = 3x−7 on [2, 6].",
-        "independentPractice": "Find AROC of f(x) = x² + 2x on [1, 3] and interpret. Car distance: d(1)=30, d(4)=150 miles. Find AROC and explain in context. AROC of k on [2, 5] is −4; if k(2) = 10, find k(5).",
-        "exitEvidence": "Find the average rate of change of g(x) = 3x−7 on [2, 6] and state what it means.",
+        "independentPractice": "Find the average rate of change of f(x) = x²+2x on [1,3]. A car is 30 miles from home after 1 hour and 150 miles from home after 4 hours. Interpret the average rate of change of its distance from home. If the average rate of k on [2,5] is −4 and k(2) = 10, find k(5).",
+        "exitEvidence": "A tank contains V(t) = 80−6t liters after t minutes for 0 ≤ t ≤ 10. Find the average rate on [1,5]. Explain the sign and units.",
         "capReflection": "What persistence move did you make when the numbers looked messy?"
       }
     },
@@ -189,12 +189,12 @@
       "passwaterSource": "curriculum/source/passwater/unit-1.md",
       "problemFamily": "apc_1_2",
       "dailyPhases": {
-        "warmUp": "Life expectancy data at 50-year intervals from 1800-2000. 'Over which interval is the average rate of change in life expectancy the greatest?'",
-        "topicIntroduction": "Compare rates of change at distinct points on a curve — which point has a greater rate of change? Real-world positive/negative rate scenarios: money in vending machine vs items remaining, days since flu season vs people infected, Teslas on road vs years, gas remaining vs miles driven.",
-        "scaffoldedExamples": "Example 5: Compare rates of change at two distinct points on a curve. Example 6: Life expectancy table — greatest AROC interval. Worksheet A: n(x) = x²−4, AROC over [a,b]. Worksheet B Problem 5: g(x) = 3x³−2x+5, compute AROC over narrowing intervals [0.5,1.5], [0.8,1.2], [0.9,1.1], [0.99,1.01] — estimate instantaneous rate at x=1.",
-        "guidedPractice": "Students work through real-world scenarios: determine if two variables have positive or negative rate of change. Flu cases vs days (negative AROC), Teslas vs years (positive AROC).",
-        "independentPractice": "Worksheet A: AROC computations for given functions. Worksheet B Problems 1-4: real-world positive/negative rate scenarios. Problem 5: narrowing intervals for g(x) = 3x³−2x+5. Problem 6: graph with points A, B, C, D — rank rates from least to greatest.",
-        "exitEvidence": "Graph of f with three points. Rank the rate of change at each point from least to greatest. Justify.",
+        "warmUp": "In a sample table the years are 1850, 1900, 1950, 2000. The corresponding life expectancies are 41, 50, 63, 74 years. Which consecutive interval gives the greatest average rate of change?",
+        "topicIntroduction": "Rank secant slopes over specified intervals. For a comparison at individual points, use the directions and steepness of drawn tangent lines. A real-world context alone cannot determine a rate sign.",
+        "scaffoldedExamples": "Use the warm-up table. Divide each increase by 50. The three average rates are 0.18, 0.26 and 0.22 years of life expectancy per calendar year. The middle interval gives the greatest rate.",
+        "guidedPractice": "A clinic reports 24 cases in week 1 and 39 in week 4. In week 7 it reports 18 cases. Compute both consecutive average rates. Explain why a rate needs a specified interval.",
+        "independentPractice": "Worksheet B extension. For g(x) = 3x³−2x+5, compute the average rates over [0.5,1.5], [0.8,1.2] and [0.9,1.1]. Estimate the slope at x = 1. Explain why a single secant gives an average.",
+        "exitEvidence": "At A a tangent rises 3 units per unit to the right. At B it falls 1 unit per unit to the right. At C it is horizontal. Rank the three slopes from least to greatest and justify.",
         "capReflection": "What courage move did you make when comparing rates of change at very close intervals?"
       }
     },
@@ -227,12 +227,12 @@
       "passwaterSource": "curriculum/source/passwater/unit-1.md",
       "problemFamily": "apc_1_2",
       "dailyPhases": {
-        "warmUp": "Compute AROC of C(t) = 500(1.08)^t from t = 2 to t = 5. Interpret with units.",
-        "topicIntroduction": "Additional AROC practice from graphs and tables (Worksheets C-E). Ranking rates of change at multiple points on a curve. Connecting AROC to concavity preview — if AROCs over equal intervals are increasing, the graph is concave up.",
-        "scaffoldedExamples": "Worksheets C-E problems: AROC calculations from graphs, tables, and equations. Comparing AROCs at multiple labeled points. Ranking from least to greatest.",
-        "guidedPractice": "Students solve AROC problems from multiple representations: given a graph with four points, compute and rank AROCs. Given a table, compute AROCs over different intervals and compare.",
-        "independentPractice": "Worksheet C-E: Rate of change calculations and comparisons from graphs and tables. Problem: given a graph of distance vs time for a car trip, describe where the car is speeding up and slowing down using AROC language.",
-        "exitEvidence": "A function has AROCs of 2, 4, 6, 8 over four equal-width intervals. Is the function linear, quadratic, or neither? Justify.",
+        "warmUp": "A cost in dollars is C(t) = 500(1.08)^t after t years. Compute the average rate of change from year 2 to year 5. Interpret it with units.",
+        "topicIntroduction": "Use Worksheet C to compare average rates. Increasing rates over successive equal intervals can suggest a concave-up model. The samples alone do not fix the curve between them.",
+        "scaffoldedExamples": "A graph passes through (0,0), (1,6), (3,14), (6,20). Consecutive secants have slopes 6, 4 and 2. Equal output changes in the first and last intervals give different rates because the input widths differ.",
+        "guidedPractice": "Plot (0,0), (1,3), (3,13) and (6,19). Compute and rank the three consecutive secant slopes.",
+        "independentPractice": "At 0, 1, 2, 3 hours a car has traveled 0, 35, 90, 130 miles. Compute the average speed on each successive interval. Compare the rates. Explain whether the table gives the exact speed at 1.5 hours.",
+        "exitEvidence": "The average rates on four consecutive unit intervals are 2, 4, 6, 8. Could a linear model fit the five endpoints? Could a quadratic model fit? Explain what the data tell you about the curve between samples.",
         "capReflection": "What adaptability move did you make when the graph was harder to read than the table?"
       }
     },
@@ -266,10 +266,10 @@
       "problemFamily": "apc_1_3",
       "dailyPhases": {
         "warmUp": "Table: x: 1, 2, 4, 8 → f(x): 4, 7, 10, 13. Output differences are all 3. 'Does that mean f is linear?' Check input intervals: 2−1=1, 4−2=2, 8−4=4 — unequal!",
-        "topicIntroduction": "Linear functions: constant AROC over equal-length intervals (slope is the same everywhere). Quadratic functions: AROCs change linearly — successive differences form an arithmetic sequence. Second differences are constant. Critical: input intervals MUST be equal length.",
-        "scaffoldedExamples": "Example 1: f(x) = 3x+7, AROC = 3 over any interval. Example 2: g(x) = x², AROCs over [0,1],[1,2],[2,3],[3,4] = 1,3,5,7 (linear sequence, confirming quadratic). Key insight: for g(x) = x², AROCs over equal-width intervals of 2: −4, 0, 4, 8 — each increases by 4.",
-        "guidedPractice": "Students compute AROCs for a new quadratic over three consecutive equal-width intervals and verify the rates form an arithmetic sequence. Then check a table with unequal intervals — can we determine function type?",
-        "independentPractice": "Given tables, compute AROC over each interval. Determine if constant (linear) or changing linearly (quadratic). Compare linear vs quadratic graphs side by side. Verify that equal-length input intervals are required.",
+        "topicIntroduction": "A linear function has constant average rate on all intervals of positive width. For a quadratic, the average rates over consecutive equal-width intervals form an arithmetic sequence. Check the input gaps before comparing raw differences.",
+        "scaffoldedExamples": "For g(x) = x², consecutive unit intervals starting at 0 give average rates 1, 3, 5, 7. From the inputs −3, −1, 1, 3, 5 the rates are −4, 0, 4, 8. Each step increases the rate by 4.",
+        "guidedPractice": "Find the consecutive average rates of x²−2x on the input list 0, 2, 4, 6. Compare the changes in rate. Then find the rates for the warm-up table.",
+        "independentPractice": "At inputs 1, 2, 4, 8 the outputs are 0, 1, 3, 7. At inputs 0, 2, 4, 6 the outputs of a second function are 1, 5, 17, 37. Test each for a possible linear or quadratic fit. Justify with average rates.",
         "exitEvidence": "Given h(x) = 2x²−x+1, compute AROC on [0,1] and [1,2]. Are they equal? What does this tell you?",
         "capReflection": "What adaptability move did you make when the pattern was not what you expected?"
       }
@@ -303,11 +303,11 @@
       "passwaterSource": "curriculum/source/passwater/unit-1.md",
       "problemFamily": "apc_1_3",
       "dailyPhases": {
-        "warmUp": "Concavity definitions: concave up = AROCs are increasing (graph curves up like a cup). Concave down = AROCs are decreasing (graph curves down like a frown). 'Which concavity goes with positive second differences?'",
-        "topicIntroduction": "Concavity connection: concave up = AROCs increasing = positive second differences. Concave down = AROCs decreasing = negative second differences. Example 3: tables with unequal intervals require average rates and divided differences to classify the data.",
-        "scaffoldedExamples": "Example: x: 1, 1.1, 1.2, 1.3 → k(x): 4, 1, −1, −2. Differences: −3, −2, −1. These are increasing (from −3 to −2 to −1), so function is concave up. Example: x: 0, 2, 4, 6, 8 → q(x): 0, 5, 8, 9, 8. Differences: 5, 3, 1, −1. Second differences: −2, −2, −2. Could be quadratic, concave down.",
-        "guidedPractice": "Students compute successive differences and second differences for multiple tables. Determine concavity. Verify equal-length input intervals before concluding.",
-        "independentPractice": "Worksheet A: Given tables, compute differences. Determine if linear, quadratic, or neither. Worksheet B: Compare linear vs quadratic graphs side by side, identify concavity.",
+        "warmUp": "For a quadratic function sampled at equal input steps, what does a positive second difference tell you about concavity?",
+        "topicIntroduction": "For quadratic functions and equal input steps, positive second differences mean concave up. Negative second differences mean concave down. On unequal steps compare average rates and use divided differences for a quadratic fit.",
+        "scaffoldedExamples": "At x = 1, 1.1, 1.2, 1.3 the values of k are 4, 1, −1, −2. Divide −3, −2, −1 by 0.1. The rates are −30, −20, −10. These values fit a concave-up quadratic. They do not determine the graph between inputs.",
+        "guidedPractice": "Use x = 0, 2, 4, 6, 8 and q(x) = 0, 5, 8, 9, 8 in order. Find first and second differences. Could a quadratic fit? If so, state its concavity.",
+        "independentPractice": "Worksheet A extension. At x = 1, 3, 5, 7 the outputs of f are 2, 6, 10, 14. The outputs of g are 2, 5, 9, 16. Use differences to test each for a linear or quadratic fit.",
         "exitEvidence": "x: 2, 4, 6, 8 → f(x): 3, 7, 13, 21. Could f be quadratic? Justify using differences.",
         "capReflection": "What persistence move did you make when the second differences were not exactly constant?"
       }
@@ -342,11 +342,11 @@
       "problemFamily": "apc_1_3",
       "dailyPhases": {
         "warmUp": "x: 1, 3, 5, 7, 9 → f(x): -2, -5, -4, 1, 10. Compute successive differences. Could f be linear? Quadratic?",
-        "topicIntroduction": "Deeper application: connect concavity to second differences. Identify function type from AROC patterns over equal-width intervals. AP-style: 'Is the function concave up or concave down? Justify your answer.'",
-        "scaffoldedExamples": "Worksheet C problems: concavity analysis from tables. Problem: x: 1, 3, 5, 7 → h(x): -1, 1, 2, 2. Determine if concave up, down, or neither. Connect to rate of change language from Topic 1.1.",
-        "guidedPractice": "Students work through mixed problems combining Topics 1.1-1.3: describe function behavior from a table, compute AROCs, determine concavity, justify with second differences.",
-        "independentPractice": "Worksheet C: Concavity analysis. Problem: given a table of a quadratic function, compute the second differences and predict the next two values. Problem: given AROCs of 2, 5, 8 over equal-width intervals, what type of function could this be?",
-        "exitEvidence": "A function has AROCs of −1, 2, 5, 8 over four equal-width intervals. Is it concave up or concave down? What is the second difference?",
+        "topicIntroduction": "Use the sign of the second differences to describe the concavity of a quadratic model on equal input steps. Distinguish a pattern that fits the samples from a rule known to hold at all inputs.",
+        "scaffoldedExamples": "Use the Worksheet C method. A quadratic has outputs −1, 1, 2, 2 at x = 1, 3, 5, 7. Its average rates are 1, 0.5, 0. The rates decrease, so the graph is concave down.",
+        "guidedPractice": "At inputs 0, 2, 4, 6 a quadratic has outputs 7, 1, −1, 1. Compute the consecutive average rates. Justify the direction of curvature.",
+        "independentPractice": "A quadratic has outputs 3, 5, 10, 18 at inputs 0, 1, 2, 3. Use its second differences to predict the next two outputs at inputs 4 and 5. Explain each step.",
+        "exitEvidence": "A quadratic function has average rates of −1, 2, 5, 8 over four consecutive unit intervals. Is it concave up or down? Find the second difference of the outputs and justify it.",
         "capReflection": "What courage move did you make when the justification required precise mathematical language?"
       }
     },
@@ -378,12 +378,12 @@
       "passwaterSource": "curriculum/source/passwater/unit-1.md",
       "problemFamily": "apc_1_1,apc_1_2,apc_1_3",
       "dailyPhases": {
-        "warmUp": "Mixed retrieval: compute AROC of f(x) = x²−3x on [1, 4]. Then determine if a table with constant second differences could be quadratic.",
+        "warmUp": "Compute the average rate of f(x) = x²−3x on [1,4]. For equally spaced inputs, what would a constant nonzero second difference suggest?",
         "topicIntroduction": "Review stations covering: (1) covariation language and interval descriptions, (2) AROC computation and interpretation, (3) linear vs quadratic rate patterns and second differences.",
-        "scaffoldedExamples": "Station 1: piecewise function graph — describe intervals using precise language. Station 2: compute AROC from tables and graphs. Station 3: determine function type from difference patterns.",
-        "guidedPractice": "Students rotate through review stations in small groups, checking answers at each station.",
-        "independentPractice": "Mixed AP-style problems across Topics 1.1-1.3. Cumulative review: 'On which interval is f increasing and concave down? Compute the AROC and justify.'",
-        "exitEvidence": "Given a graph, write one statement about direction (increasing/decreasing) and one about concavity (concave up/down).",
+        "scaffoldedExamples": "For the review stations, use h(x) = 9−x² on [−3,3]. From −3 to 0, h rises from 0 to 9. Its average rate is 3. Its graph is concave down.",
+        "guidedPractice": "Use the station graph of h. Compare the rates on [−3,−2], [−2,−1] and [−1,0]. Describe how the outputs and rates change together.",
+        "independentPractice": "For p(x) = 16−(x−2)² on [−2,6], find the open interval where the graph rises and is concave down. Compute the average rate from the left endpoint to the maximum.",
+        "exitEvidence": "A quadratic has values 12, 7, 4, 3 at inputs 0, 1, 2, 3. Describe the changes in the displayed outputs and state the concavity. Support each statement with evidence.",
         "capReflection": "What persistence move did you make when connecting concepts across all three topics?"
       }
     },
@@ -451,11 +451,11 @@
       "passwaterSource": "curriculum/source/passwater/unit-1.md",
       "problemFamily": "apc_1_4",
       "dailyPhases": {
-        "warmUp": "f(x) = -2x⁵ + 3x³ - x + 6. 'What is the highest power of x? What is its coefficient?' These two pieces of information control the overall shape.",
-        "topicIntroduction": "Polynomial definition: f(x) = aₙxⁿ + ... + a₁x + a₀. Degree = highest power. Leading coefficient = aₙ. Leading term = aₙxⁿ. Turning points: at most n−1. Relative extrema: where function switches between increasing and decreasing. Absolute extrema: global max/min. Points of inflection: where concavity changes.",
-        "scaffoldedExamples": "Example 1: f(x) = 3x⁴ + 2x - 7 → LC: 3, Degree: 4. y = ½x - 7x³ + 11 → rewrite: -7x³ + ½x + 11 → LC: -7, Degree: 3. Example 2: Graph of polynomial g with labeled points — identify relative min (x=1, switches dec→inc), relative max (x=4, switches inc→dec). g(1) is absolute min.",
-        "guidedPractice": "Students identify polynomial features from a graph: degree, leading coefficient sign, turning points, intervals of increase/decrease, extrema, inflection points.",
-        "independentPractice": "Identify polynomial features from a graph: degree, LC sign, turning points. Does f(x) = x⁴ − 3x⁵ + x + 6 have an absolute min, max, or neither? Leading term is −3x⁵, odd degree, negative LC — has global max but no global min.",
+        "warmUp": "For f(x) = −2x⁵+3x³−x+6, find the degree and leading coefficient. Explain how they determine the end behavior.",
+        "topicIntroduction": "The highest nonzero term gives the degree and leading coefficient. A polynomial of degree n ≥ 1 has at most n−1 turning points. Count the turns to give a lower bound on the degree. Compare local extrema with absolute extrema on the stated domain.",
+        "scaffoldedExamples": "Use the Lesson 1.4 notes. For g(x) = −2x³+15x²−24x on [0,5], compare g(0) = 0, g(1) = −11, g(4) = 16 and g(5) = 5. The turning points at 1 and 4 give the absolute minimum and maximum on this interval. On the full real line this cubic has neither an absolute maximum nor an absolute minimum.",
+        "guidedPractice": "Use the same cubic on the full real line. Its turning points are (1,−11) and (4,16). Its inflection point is (5/2,5/2). Sketch its graph. Explain which extrema remain local.",
+        "independentPractice": "A polynomial graph has two turns. Its left end rises and its right end falls. State the minimum possible degree and sign of its leading coefficient. On the real line does f(x) = x⁴−3x⁵+x+6 have an absolute minimum, maximum, both or neither? Justify.",
         "exitEvidence": "The graph of a cubic function has a local max at (−1, 4) and local min at (3, −2). Describe the intervals of increase and decrease.",
         "capReflection": "What persistence move did you make when the graph had more turning points than expected?"
       }
@@ -489,12 +489,12 @@
       "passwaterSource": "curriculum/source/passwater/unit-1.md",
       "problemFamily": "apc_1_4",
       "dailyPhases": {
-        "warmUp": "Four graphs displayed. 'Which ones could be polynomial functions? How do you know?' Polynomials are smooth and continuous — no sharp corners, no breaks.",
+        "warmUp": "A graph has a corner at the origin. Another has a hole at x = 2. Could either be the graph of a polynomial on the full real line? Explain.",
         "topicIntroduction": "Rate of change language on intervals: 'positive and increasing' = rising and getting steeper. 'Positive and decreasing' = rising but flattening. 'Negative and decreasing' = falling and getting steeper. 'Negative and increasing' = falling but leveling off. Example 3: on interval (3,4), graph is rising (positive ROC) but flattening (ROC decreasing).",
-        "scaffoldedExamples": "Example 3: describe ROC on interval (3, 4) — positive and decreasing. Example 4: f(x) = -3x⁴, leading term -3x⁴, even degree negative LC → both ends go to −∞.",
-        "guidedPractice": "Students describe rate of change on specific intervals using the four-quadrant language (positive/negative × increasing/decreasing).",
-        "independentPractice": "Worksheet A: Describe intervals of increase/decrease, identify local extrema. Worksheet B: Match polynomial equations to graphs. Sketch a polynomial with two inflection points, one absolute max, no absolute min.",
-        "exitEvidence": "On which interval is f increasing and the graph of f concave down? Use a given graph to identify.",
+        "scaffoldedExamples": "Use h(x) = −(x−4)²+8. On (3,4) the graph rises and flattens. Its rate is positive and decreasing. For f(x) = −3x⁴ both ends approach −∞.",
+        "guidedPractice": "For h(x) = −(x−4)²+8 on [−1,7], plot (−1,−17), (0,−8), (2,4), (4,8), (6,4), (7,−1). Draw the parabola. Compare the rates on each side of x = 4.",
+        "independentPractice": "Worksheet A extension. Sketch a polynomial with two inflection points, one absolute maximum and no absolute minimum. Mark each feature. Explain the end behavior.",
+        "exitEvidence": "On [−4,4], draw f(x) = 9−(x−1)². Give the open interval where the graph increases and is concave down. Explain.",
         "capReflection": "What adaptability move did you make when the ROC was changing direction mid-interval?"
       }
     },
@@ -527,11 +527,11 @@
       "passwaterSource": "curriculum/source/passwater/unit-1.md",
       "problemFamily": "apc_1_4",
       "dailyPhases": {
-        "warmUp": "Sketch a polynomial with one relative max, one relative minimum, and two points of inflection. Label each feature.",
+        "warmUp": "Sketch a polynomial with one relative maximum, one relative minimum and one point of inflection. Label all three features.",
         "topicIntroduction": "Mixed polynomial feature analysis: combine degree, leading coefficient, extrema, inflection points, and rate of change language. Connect to concavity from Topic 1.3. AP-style: 'Describe intervals where f is increasing and concave down.'",
-        "scaffoldedExamples": "AP-style problems: given a polynomial graph, write a complete description — degree (from turning points), extrema (coordinates), inflection points, intervals of increase/decrease, concavity on each interval.",
-        "guidedPractice": "Students work through mixed problems combining all polynomial features: identify degree, extrema, inflection, then describe ROC on specific intervals.",
-        "independentPractice": "Given polynomial graph, write complete description. Error analysis: 'A student says a degree 4 polynomial can have 5 turning points. Is this possible?' Problem: on h(x) on [-1,7], find open intervals where the rate of change is positive and decreasing.",
+        "scaffoldedExamples": "A polynomial falls to (1,−11), rises to (4,16), then falls again. The two turns give a lower bound of 3 on its degree. They do not determine its exact degree. Compare this sketch to g(x) = −2x³+15x²−24x.",
+        "guidedPractice": "For f(x) = −x²+4 on [−3,3], find its degree and maximum. Describe its concavity and how its rate changes on each side of x = 0.",
+        "independentPractice": "A student says a degree 4 polynomial can have 5 turns. Check the claim. For h(x) = −(x+2)²+5 on [−6,3], find the open interval where the rate of change is positive and decreasing.",
         "exitEvidence": "Sketch a polynomial with degree 3, one relative max, one relative min, and no absolute extrema. Explain why no absolute extrema exist.",
         "capReflection": "What courage move did you make when asked to combine multiple features into a single description?"
       }
@@ -566,11 +566,11 @@
       "problemFamily": "apc_1_5",
       "dailyPhases": {
         "warmUp": "Solve x² + 1 = 0. 'Does this equation have a solution? What kind?' Introduces the need for complex numbers.",
-        "topicIntroduction": "Fundamental Theorem of Algebra: degree n polynomial has exactly n zeros (counting multiplicity, including complex). Complex Conjugate Zeros Theorem: if a+bi is a zero, so is a−bi. Multiplicity and graph behavior: odd multiplicity → graph crosses x-axis (mult 1 = clean cross, mult 3+ = S-shape inflection). Even multiplicity → graph tangent (touches and bounces back).",
-        "scaffoldedExamples": "Example 1: f(x) = -2x³(x+1)(x−4)² → degree 6. Zeros: x=0 (mult 3, crosses with inflection), x=-1 (mult 1, crosses cleanly), x=4 (mult 2, tangent/bounces). Example 2: x=i√3 is a zero → conjugate x=−i√3 is also zero. Graph shows 3 real zeros, so total = 2 complex + 3 real = least degree 5.",
+        "topicIntroduction": "A polynomial of degree n ≥ 1 has exactly n complex zeros counting multiplicity. For real coefficients, each nonreal zero has its conjugate as a zero with the same multiplicity. At a real zero of odd multiplicity, the graph crosses the axis. At a zero of even multiplicity the graph touches the axis without crossing.",
+        "scaffoldedExamples": "For −2x³(x+1)(x−4)² the degree is 6. The graph crosses at 0 and −1. It touches without crossing at 4. A polynomial with real coefficients, three distinct real zeros and a zero i√3 also has the zero −i√3. Its minimum degree is 5.",
         "guidedPractice": "Students find zeros of g(x) = x³−4x = x(x−2)(x+2). All multiplicity 1 (odd), so graph crosses at every zero. State degree, number of zeros, and behavior at each.",
-        "independentPractice": "g(x) = -2x(x−5)³(x+1)². Find all zeros with multiplicity and describe graph behavior at each. A polynomial has zeros x=3 (mult 2), x=3i, x=4−i. What is the least possible degree?",
-        "exitEvidence": "Find all zeros of f(x) = x³−4x with multiplicity. State whether graph crosses or is tangent at each zero.",
+        "independentPractice": "For g(x) = −2x(x−5)³(x+1)², find all zeros with multiplicity. Describe the graph at each. A polynomial with real coefficients has the zero 3 with multiplicity 2 and the zeros 3i and 4−i. Find the least possible degree. Justify.",
+        "exitEvidence": "For p(x) = (x+6)²(x−4), find each zero and its multiplicity. State where the graph crosses the axis and where it touches without crossing.",
         "capReflection": "What courage move did you make when the numbers involved imaginary units?"
       }
     },
@@ -604,9 +604,9 @@
       "problemFamily": "apc_1_5",
       "dailyPhases": {
         "warmUp": "Given that 2+i is a zero of f(x) = x³−6x²+13x−10, what must also be a zero? Why?",
-        "topicIntroduction": "Complex zeros: given one complex zero, find all zeros using conjugate pairs and synthetic division. Form quadratic factor from conjugate pair: (x−(2+i))(x−(2−i)) = x²−4x+5. Then divide the polynomial by this quadratic to find remaining real zeros. Calculator verification: graph shows only real zeros; complex zeros do not appear on the graph.",
+        "topicIntroduction": "For a polynomial with real coefficients, a nonreal zero gives a conjugate pair. Multiply their two factors. Divide the polynomial by this quadratic to find the remaining factor. A graph of the real function shows only its real zeros.",
         "scaffoldedExamples": "Example: 2+i is zero of x³−6x²+13x−10. Conjugate 2−i is also zero. Quadratic factor: x²−4x+5. Divide: (x³−6x²+13x−10) ÷ (x²−4x+5) = x−2. All zeros: 2+i, 2−i, 2.",
-        "guidedPractice": "Students factor a polynomial completely given one complex zero. Use conjugate pair to form quadratic factor, then divide to find remaining zeros.",
+        "guidedPractice": "The polynomial x³−x²+4x−4 has the zero 2i. Use the conjugate pair to form a quadratic factor. Divide and identify the remaining zero.",
         "independentPractice": "Worksheet A-C: Finding zeros given one complex zero, verifying with calculator. Factor polynomials completely using known complex zeros. Problem: given that 3-2i is a zero of p(x) = x⁴−6x³+14x²−6x+13, find all zeros.",
         "exitEvidence": "Given that 1+i is a zero of f(x) = x³−3x²+4x−2, find all zeros.",
         "capReflection": "What persistence move did you make when the synthetic division had complex intermediate steps?"
@@ -642,11 +642,11 @@
       "problemFamily": "apc_1_5",
       "dailyPhases": {
         "warmUp": "Solve (x−3)(x+1)(x+4) > 0. 'Where do we start?' Find the zeros first.",
-        "topicIntroduction": "Sign chart method (4 steps): (1) solve f(x)=0 to find all real zeros, (2) place zeros on number line creating intervals, (3) test a value in each interval to determine sign, (4) write solution in interval notation. Rational Root Theorem: possible rational zeros = factors of constant / factors of leading coefficient.",
-        "scaffoldedExamples": "Example 3: solve (x−3)(x+1)(x+4) > 0. Roots: x=-4, -1, 3. Test intervals: (−∞,−4): test x=-5 → (−)(−)(−) = negative. (−4,−1): test x=-2 → (−)(+)(−) = positive. (−1,3): test x=0 → (−)(+)(+) = negative. (3,∞): test x=4 → (+)(+)(+) = positive. Solution: (−4,−1) ∪ (3,∞).",
+        "topicIntroduction": "Find all real zeros. Mark them on a number line. Test one value in each interval. Include zeros only if equality is allowed. For a polynomial with integer coefficients and nonzero constant term, possible rational zeros have a numerator dividing the constant term and a denominator dividing the leading coefficient. Include both signs.",
+        "scaffoldedExamples": "For (x−3)(x+1)(x+4) > 0, mark −4, −1, 3. At −5, −2, 0, 4 the signs of the factors in order are (−)(−)(−), (−)(−)(+), (−)(+)(+), (+)(+)(+). The solution is (−4,−1) ∪ (3,∞).",
         "guidedPractice": "Students solve (x+2)²(x−5) ≤ 0 using sign chart. Root at x=-2 (even — tangent) and x=5 (odd — crosses). Include endpoints where f(x)=0.",
         "independentPractice": "Worksheet D-E: Sign chart problems. Solve polynomial inequalities. Apply Rational Root Theorem: list all possible rational zeros of f(x) = 2x³−3x²+5x−6. Solve (x+3)(x−1)(x−2) < 0.",
-        "exitEvidence": "Solve (x+4)/(x−2) ≤ 0 (preview of rational inequalities). Show sign chart with critical values.",
+        "exitEvidence": "Solve (x+4)(x−2)² ≤ 0. Show a sign chart and explain how the repeated zero affects the solution.",
         "capReflection": "What adaptability move did you make when the inequality was ≤ instead of <?"
       }
     },
@@ -680,10 +680,10 @@
       "problemFamily": "apc_1_6",
       "dailyPhases": {
         "warmUp": "As x gets very large (x=1000, x=1,000,000), what happens to f(x) = 3x²−5? What about g(x) = -x³+100x?",
-        "topicIntroduction": "End behavior determined entirely by leading term aₙxⁿ. Step 1 — RIGHT side (x→∞): positive LC → up (lim = ∞), negative LC → down (lim = −∞). Step 2 — LEFT side (x→−∞): even degree → same direction as right, odd degree → opposite. Four patterns table: even+/even−/odd+/odd−.",
+        "topicIntroduction": "For a nonconstant polynomial use the leading term aₙxⁿ. At the right end, a positive leading coefficient gives a rising end and a negative coefficient gives a falling end. An even degree gives matching ends. An odd degree gives opposite ends.",
         "scaffoldedExamples": "Example 1a: f(x) = 4x⁵, odd degree, positive LC → right up, left down. lim(x→∞) = ∞, lim(x→−∞) = −∞. Example 1b: g(x) = ½x⁴, even, positive → both up. Example 1c: y = -2(x+3)⁶, leading term -2x⁶, even, negative → both down. Example 3: f(x) = -3x⁴+x−7, even, negative → lim(x→−∞) = −∞, lim(x→∞) = −∞.",
         "guidedPractice": "Students write limit statements for g(x) = -2x⁴+x−3 (even, negative → both ends down). Sketch a polynomial where lim(x→−∞) = −∞ and lim(x→∞) = ∞ (odd, positive LC).",
-        "independentPractice": "Describe end behavior and write limit statements for f(x) = -4x³+2x−1. Find leading term of k(x) = 8x²+4−x⁵ (−x⁵, odd, negative). Match four graphs to four equations based on end behavior.",
+        "independentPractice": "Describe the end behavior of f(x) = −4x³+2x−1. Write both limits. Find the leading term and both end limits of k(x) = 6x²+9−2x⁷.",
         "exitEvidence": "Without graphing, describe end behavior of g(x) = 4x⁶−2x³+1. Write limit statements.",
         "capReflection": "What persistence move did you make when the leading coefficient was negative?"
       }
@@ -719,10 +719,10 @@
       "dailyPhases": {
         "warmUp": "h(x) = 3−x⁵. 'The leading term is not obvious. Rewrite in standard form.' 3−x⁵ = -x⁵+3. Leading term: -x⁵.",
         "topicIntroduction": "Hidden leading terms: rewrite in standard form first. Factored form: multiply leading terms to find the overall leading term. m(x) = 2x(x−1)(6−x) → 2x·x·(−x) = -2x³. Match four polynomial functions to graphs based on end behavior analysis alone.",
-        "scaffoldedExamples": "Example 2a: h(x) = 3−x⁵ = -x⁵+3 → odd, negative → right down, left up. Example 2b: k(x) = 8x²+4−x⁵ → -x⁵ → odd, negative. Example 2c: m(x) = 2x(x−1)(6−x) → -2x³ → odd, negative. Match four polynomials to four graphs.",
-        "guidedPractice": "Students identify leading terms from factored form and match to graphs. Write limit statements for each.",
-        "independentPractice": "Worksheet A: Describe end behavior of given polynomials (some in standard form, some in factored form). Worksheet B: Match polynomials to graphs using end behavior. Write limit statements for each.",
-        "exitEvidence": "Write limit statements for f(x) = -2x⁴+x−3.",
+        "scaffoldedExamples": "Use the Lesson 1.6 notes. The leading term of 3−x⁵ is −x⁵. For m(x) = 2x(x−1)(6−x) it is −2x³. Both graphs rise on the left and fall on the right. End behavior alone cannot distinguish these two graphs.",
+        "guidedPractice": "For (2−x)(x+1)³ and x(x−2)², find each leading term and write the end limits.",
+        "independentPractice": "Worksheet B extension. Graph A rises at both ends. Graph B falls at both ends. Graph C falls on the left and rises on the right. Graph D rises on the left and falls on the right. Match −2x³+x, 3x⁴−1, x⁵−2x and −x⁶+4 to these graphs. Justify.",
+        "exitEvidence": "Write both end limits for p(x) = 4x−7+3x⁶. Explain how the leading term determines them.",
         "capReflection": "What adaptability move did you make when the polynomial was given in factored form?"
       }
     },
@@ -756,10 +756,10 @@
       "dailyPhases": {
         "warmUp": "Cumulative retrieval: describe end behavior of f(x) = -3x⁵+2x³−x+1. Find zeros of g(x) = x(x−2)²(x+3) with multiplicity.",
         "topicIntroduction": "Passwater review stations A-D covering all polynomial topics: (A) covariation and rate of change, (B) linear/quadratic rate patterns, (C) polynomial features and complex zeros, (D) end behavior and limit statements.",
-        "scaffoldedExamples": "Station problems: given polynomial graph, write complete description (degree, extrema, zeros, end behavior, concavity intervals). Given one complex zero, find all zeros.",
-        "guidedPractice": "Students rotate through review stations. Check answers at each station before moving on.",
-        "independentPractice": "Mixed AP-style problems across Topics 1.1-1.6. Focus on FRQ 1 patterns: interpreting graphical/numerical/analytical function information.",
-        "exitEvidence": "Identify all features of a polynomial: degree, leading coefficient, zeros with multiplicity, end behavior, intervals of increase/decrease.",
+        "scaffoldedExamples": "Review the graph of f(x) = x²−1. Its zeros are −1 and 1. Its vertex is (0,−1). Both ends rise. The one turn gives a lower bound of 2 on the degree. The equation gives the exact degree.",
+        "guidedPractice": "Compare f(−2), f(−1), f(0), f(1) and f(2) for f(x) = x²−1. Find the consecutive average rates. Connect them to the graph's concavity.",
+        "independentPractice": "Use p(x) = (x+1)²(x−3). Find its degree and the multiplicity of each zero. Describe the ends and the behavior at each zero. Compute the average rate from 0 to 2.",
+        "exitEvidence": "Give the degree and leading coefficient of (x−3)²−4. Find its zeros, end behavior and intervals of increase and decrease.",
         "capReflection": "What courage move did you make when combining multiple skills in a single problem?"
       }
     },
@@ -830,7 +830,7 @@
         "warmUp": "f(x) = (3x²+4)/(x²−1). 'As x gets very large, both numerator and denominator grow like x². What does the fraction approach?' Preview: compare degrees.",
         "topicIntroduction": "Rational functions: p(x)/q(x). End behavior depends on comparing n (numerator degree) and d (denominator degree). Case I: n=d → HA at y=a/b (ratio of leading coefficients). Case II: n<d → HA at y=0 (denominator dominates). Case III: n>d → no HA; if n=d+1 exactly, slant asymptote exists.",
         "scaffoldedExamples": "Example 1a: f(x) = (3x²+4x−7)/(5x²−3) → n=2, d=2 → Case I → HA y=3/5. Example 1b: y = (2x−5)/(x²+3x+2) → n=1, d=2 → Case II → HA y=0. Example 1c: g(x) = (2x²−4)/(5x+9) → n=2, d=1 → Case III, slant (n=d+1). Example 1d: k(x) = 3/(x²+3x−7) → n=0, d=2 → Case II → HA y=0.",
-        "guidedPractice": "Students find horizontal asymptotes for three rational functions by comparing degrees and leading coefficients. Classify which case applies.",
+        "guidedPractice": "Compare numerator and denominator degrees in 5/(x+4), (2x−1)/(x+1) and x²/(x−2). State each horizontal asymptote or explain why there is none.",
         "independentPractice": "Find HA of y = (3x²−1)/(2x²+5x+7). Find HA of h(x) = (4x²−5x−2)/(x³+6x). Does y = (3x²+1)/(x−1) have a horizontal or slant asymptote? Explain.",
         "exitEvidence": "Find the horizontal asymptote of h(x) = (7x²−3)/(2x²+5x−1) or state none exists.",
         "capReflection": "What persistence move did you make when the degrees were the same?"
@@ -867,10 +867,10 @@
       "dailyPhases": {
         "warmUp": "Write limit statements for f(x) = (2x³+4x−1)/(6x³−x²+4). n=3, d=3 → HA y=2/6=1/3. Both limits approach 1/3.",
         "topicIntroduction": "Limit statements for rational functions: connect HA to lim(x→∞) and lim(x→−∞). Slant asymptote when n=d+1: perform polynomial long division, quotient is the slant asymptote. Example 3: which functions have a slant asymptote parallel to y=½x? Only those where n=d+1 and leading coefficient ratio = 1/2.",
-        "scaffoldedExamples": "Example 2: Write limit statements for g(x) = (5x²−8x+9)/(2x³+x−1) → HA y=0, both limits = 0. h(x) = (−3x⁴−x²+x)/(x³+4x+4) → n=4, d=3, n>d+1 → leading ratio is −3x, as x→∞, h(x)→−∞.",
-        "guidedPractice": "Students write limit statements for three rational functions, identifying HA or slant asymptote for each.",
-        "independentPractice": "Worksheet A: Find HA, classify end behavior. Worksheet B: Find slant asymptotes for n=d+1 cases. Write limit statements for each.",
-        "exitEvidence": "Does f(x) = (5x²+3)/(2x²−1) have a horizontal or slant asymptote? Write equation and limit statements.",
+        "scaffoldedExamples": "For (5x²−8x+9)/(2x³+x−1) both end limits are 0. For h(x) = (−3x⁴−x²+x)/(x³+4x+4), n=4 and d=3, so n=d+1. Division gives −3x with remainder 11x²+13x. The remainder fraction tends to 0. The slant asymptote is y = −3x. As x → −∞, h(x) → ∞. As x → ∞, h(x) → −∞.",
+        "guidedPractice": "For 3/(x²+1), (4x−7)/(8x+2) and (x²+2x+5)/(x+1), identify the horizontal or slant asymptote. Write both end limits.",
+        "independentPractice": "Worksheet B extension. Find the asymptotes that describe end behavior for (x²+5x+3)/(2x+2) and (7x²−4)/(3x²+5). Write both end limits. Which asymptote is parallel to y = x/2?",
+        "exitEvidence": "Does f(x) = (6x²+3)/(4x²−1) have a horizontal or slant asymptote? Write its equation and both end limits.",
         "capReflection": "What adaptability move did you make when the function had no horizontal asymptote?"
       }
     },
@@ -906,9 +906,9 @@
         "warmUp": "Error analysis: 'A student says f(x) = (2x+1)/(x−3) has HA y=0 because the numerator has lower degree.' Is this correct? n=1, d=1 → same degree → HA y=2/1=2, not 0.",
         "topicIntroduction": "Mixed rational end behavior: combine all three cases. Compare HA across multiple functions. AP-style: 'Write limit statements and identify the horizontal asymptote.' Common mistake: trying to divide every term instead of just comparing leading terms.",
         "scaffoldedExamples": "Mixed problems: classify end behavior, find HAs and slant asymptotes, write limit statements. Compare: f(x) = (3x²+1)/(2x²−5) has HA y=3/2; g(x) = (3x²+1)/(2x³−5) has HA y=0.",
-        "guidedPractice": "Students work through error analysis problems: identify mistakes in HA calculations, correct them, and explain.",
-        "independentPractice": "Mixed practice: classify end behavior of five rational functions. Write limit statements. Problem: rank three rational functions by their HA values.",
-        "exitEvidence": "Given f(x) = (ax²+b)/(cx²+d), for what values of a and c would the HA be y=3?",
+        "guidedPractice": "A student assigns y = x to (x²+3x+4)/(x+1) as its slant asymptote. Check by division. Which term did the student miss?",
+        "independentPractice": "For (3x−1)/(2x+6), (5−2x²)/(x²+4) and 5/(3x²+2), write both end limits. Rank their horizontal asymptotes by height.",
+        "exitEvidence": "Let f(x) = (ax²+b)/(cx²+d) with c ≠ 0. What relationship between a and c gives the horizontal asymptote y = 3? Justify.",
         "capReflection": "What courage move did you make when two different functions had the same HA?"
       }
     },
@@ -1170,11 +1170,11 @@
       "problemFamily": "apc_1_10",
       "dailyPhases": {
         "warmUp": "f(x) = (x²−4)/(x−2). Factor numerator: (x−2)(x+2)/(x−2). After canceling, simplified form is x+2. But is f(2) defined? Calculator gives error. Simplified form gives 4. This 'missing point' is a hole.",
-        "topicIntroduction": "Holes (removable discontinuities): factor cancels completely in numerator and denominator. x-coordinate = value making canceled factor zero. y-coordinate = evaluate simplified form at that value. Holes vs VAs comparison table: hole = factor cancels, both sides equal (finite). VA = factor does not cancel, sides diverge to ±∞.",
+        "topicIntroduction": "Keep every zero of the original denominator excluded. After cancellation check the denominator again. If it is nonzero at the excluded input, use the simplified value as the height of a hole. A remaining denominator zero gives a vertical asymptote.",
         "scaffoldedExamples": "Example 1: f(x) = (x−2)(x+3)/((x+3)(x−5)). Cancel (x+3): simplified is (x−2)/(x−5). x=-3: factor canceled → hole. y-coordinate: (-3−2)/(-3−5) = -5/-8 = 5/8. Hole at (-3, 5/8). x=5: factor remains → VA at x=5.",
         "guidedPractice": "Students classify denominator zeros for g(x) = (x²−5x+6)/(x−2) = (x−2)(x−3)/(x−2). Cancel (x−2): simplified is x−3. Hole at x=2, y=2−3=-1. Hole at (2,-1). No VA.",
-        "independentPractice": "Worksheet A: Identify holes and calculate coordinates. Worksheet B: Rewrite in simplified form, identify all discontinuities. Find all holes and VAs of f(x) = (x−1)(x−5)/((x−5)(x+2)).",
-        "exitEvidence": "Find the hole in g(x) = (x³−8)/(x−2). Factor: (x−2)(x²+2x+4)/(x−2). Hole at x=2, y=4+4+4=12.",
+        "independentPractice": "Use the Worksheet A method. Find the holes and vertical asymptotes of (x−1)(x−5)/((x−5)(x+2)). Give the original domain, the simplified rule and the coordinates of each hole.",
+        "exitEvidence": "Find the coordinates of the hole in g(x) = (x³−8)/(x−2). Show the factorization and state the original domain.",
         "capReflection": "What courage move did you make when you realized a 'disappearing' factor means a hole, not an asymptote?"
       }
     },
@@ -1208,9 +1208,9 @@
       "problemFamily": "apc_1_10",
       "dailyPhases": {
         "warmUp": "Classify: g(x) = (x−2)(x+4)/((x−2)(x−3)). Cancel (x−2): simplified is (x+4)/(x−3). Since (x−2) canceled completely, both limits at x=2 are equal. Evaluate simplified at x=2: 6/(-1)=-6. Hole at (2,-6). VA at x=3.",
-        "topicIntroduction": "Distinguishing holes from VAs: always factor completely first. Partial powers: (x−2)² in numerator, (x−1) in denominator. Cancel one (x−2): simplified is (x−2)/(x−1). One (x−1) remains → VA at x=-1. (x−2) fully canceled → hole at x=2, y=0.",
-        "scaffoldedExamples": "Example 2: y = (x+1)(x−2)²/((x−2)(x+1)²). Cancel one (x−2) and one (x+1): simplified is (x−2)/(x+1). x=2: fully canceled → hole at (2,0). x=-1: (x+1) remains → VA at x=-1. Example 3: construct function with hole at x=3, VAs at x=1 and x=-4: f(x) = (x−3)/((x−3)(x−1)(x+4)).",
-        "guidedPractice": "Students distinguish holes from VAs in three rational functions. Construct a rational function with hole at x=1 and VA at x=4 where lim(x→4⁻)=+∞, lim(x→4⁺)=−∞.",
+        "topicIntroduction": "Factor first. For (x+1)(x−2)²/((x−2)(x+1)²), exclude −1 and 2. Cancel one copy of each common factor. The simplified rule is (x−2)/(x+1). The original graph has a hole at (2,0) and a vertical asymptote at x = −1.",
+        "scaffoldedExamples": "Compare the surviving factors. At x = 2 the simplified numerator vanishes, but the original function is undefined. At x = −1 the simplified denominator vanishes. To build a hole at 3 and vertical asymptotes at 1 and −4, use (x−3)/((x−3)(x−1)(x+4)).",
+        "guidedPractice": "Build a rational function with a hole at x = 1 and a vertical asymptote at x = 4. Its left limit at 4 must be +∞ and its right limit −∞. Test both sides.",
         "independentPractice": "Worksheet A-B: Identify holes and calculate coordinates. Rewrite in simplified form. Construct rational function with holes at x=2 and x=5, VA at x=0, zero at x=1.",
         "exitEvidence": "Classify: f(x) = (x−3)(x+1)/(x−3) has a ___ at x=___. g(x) = (x+2)/(x−3) has a ___ at x=___.",
         "capReflection": "What adaptability move did you make when a factor appeared with different powers in numerator and denominator?"
@@ -1248,8 +1248,8 @@
         "warmUp": "Find all zeros, holes, and VAs of f(x) = (x−1)(x−5)/((x−5)(x+2)). Factor, cancel, classify each feature.",
         "topicIntroduction": "Mixed practice: classify all discontinuities of rational functions (holes, VAs, domain). Connect to Topic 1.8 (zeros where numerator = 0 and denominator ≠ 0) and Topic 1.9 (VAs where denominator = 0 and factor doesn't cancel). Complete rational function analysis: zeros, holes, VAs, domain, end behavior.",
         "scaffoldedExamples": "Complete analysis of f(x) = (x−1)(x−5)/((x−5)(x+2)). Cancel (x−5): simplified is (x−1)/(x+2). Zeros: x=1 (numerator zero, not a denominator zero). Holes: x=5 (canceled), y=(5−1)/(5+2)=4/7. VAs: x=-2. Domain: all reals except x=5 and x=-2.",
-        "guidedPractice": "Students work through complete rational function analysis: given equation, list all features in order. Construct function with zeros at x=1, hole at x=2, VA at x=0.",
-        "independentPractice": "Mixed problems: find all zeros, holes, VAs of given rational functions. Construct rational function with specified features. How many VAs and holes does f(x) = (x²−6x+3)/((x²−2)(x²−3x−5)²) have?",
+        "guidedPractice": "Construct a function with a zero at x = 1, a hole at x = 2 and a vertical asymptote at x = 0. Verify every feature from the original rule.",
+        "independentPractice": "How many vertical asymptotes and holes does (x²−6x+3)/((x²−2)(x²−3x−5)²) have? Explain how you know whether the numerator and denominator share a zero.",
         "exitEvidence": "Write a rational function that has zeros at x=-1 and x=3, a hole at x=2, and a VA at x=4.",
         "capReflection": "What persistence move did you make when tracking all the features at once?"
       }
@@ -1287,7 +1287,7 @@
         "topicIntroduction": "Equivalent representations: factored form → zeros, holes, VAs. Expanded form → coefficients, degree. Graph → visual features. Long division for slant asymptotes: f(x)/g(x) = q(x) + r(x)/g(x). Binomial Theorem: (a+b)ⁿ with Pascal's Triangle coefficients.",
         "scaffoldedExamples": "Example 1: h(x) = (x²−4)/(x²+7x+10) = (x−2)(x+2)/((x+2)(x+5)). Cancel (x+2): hole at x=-2, y=-4/3. VA at x=-5. Zero at x=2. Example 2: Long division of (x²+6x+5)/(2x+1). Quotient: x/2+11/4, remainder 9/4. Slant asymptote: y=x/2+11/4. Example 3: Expand (x+2)⁵ using Pascal's Triangle row 5: 1,5,10,10,5,1 → x⁵+10x⁴+40x³+80x²+80x+32.",
         "guidedPractice": "Students use long division to find slant asymptote of f(x) = (x²−6x+7)/(x−1). Divide and identify quotient as slant asymptote.",
-        "independentPractice": "Convert between forms. Use long division for slant asymptote of r(x) = (2x²+4x+7)/(6x−5). Expand (x+5)⁶: what is the coefficient of x⁴? Use C(6,2)·5² = 15·25 = 375.",
+        "independentPractice": "Find the slant asymptote of r(x) = (2x²+4x+7)/(6x−5) by long division. Then use the Binomial Theorem to find the coefficient of x⁴ in (x+5)⁶. Show the factors that give the coefficient.",
         "exitEvidence": "Use long division to find slant asymptote of f(x) = (2x²+3x−1)/(x+4).",
         "capReflection": "What persistence move did you make when the long division produced fractions?"
       }
@@ -1324,7 +1324,7 @@
         "warmUp": "Analyze d(x) = (2x²+4x+1)/(2x−1). Does it have a horizontal or slant asymptote? n=2, d=1 → slant (n=d+1). How many VAs? How many holes?",
         "topicIntroduction": "Convert between representations and reconstruct equation from graph features. Problem: given graph with zero at x=-1, hole at x=3, VA at x=2, HA at y=1, write a possible equation. Must include (x+1) in numerator for zero, (x−3) in both for hole, (x−2) in denominator for VA, and equal degrees with leading coefficient ratio 1 for HA.",
         "scaffoldedExamples": "Given graph features: zero at x=-1 → factor (x+1) in numerator only. Hole at x=3 → factor (x−3) in both. VA at x=2 → factor (x−2) in denominator only. HA y=1 → equal degrees, leading coeff ratio 1. Possible: f(x) = (x+1)(x−3)/((x−3)(x−2)).",
-        "guidedPractice": "Students reconstruct equations from graph features. Convert between factored and expanded forms.",
+        "guidedPractice": "Construct a rational function with a zero at 2, a hole at −1, a vertical asymptote at 5 and a horizontal asymptote at y = 3. Write factored and expanded forms.",
         "independentPractice": "Worksheet A-B: Convert forms, identify features from each representation. Problem: f(x) = (x²+x−2)/(x²−2x−3), provide complete analysis — factored form, zeros, holes, VAs, HAs, domain, sketch.",
         "exitEvidence": "Given a graph of a rational function with a zero at x=3 and a hole at x=-1, write a possible factored form.",
         "capReflection": "What adaptability move did you make when multiple equations could match the same graph?"
@@ -1362,9 +1362,9 @@
         "warmUp": "f(x) = (x²+x−2)/(x²−2x−3). Factor completely: (x+2)(x−1)/((x−3)(x+1)). No common factors. List all features.",
         "topicIntroduction": "Worksheet C: comprehensive equivalent representation problems. Connect to all previous rational function topics. AP-style: 'Given the graph, write a possible equation in factored form.' Full analysis: factored form, expanded form, zeros, holes, VAs, HAs, slant asymptote, domain, sketch.",
         "scaffoldedExamples": "Complete analysis of f(x) = (x²+x−2)/(x²−2x−3) = (x+2)(x−1)/((x−3)(x+1)). Zeros: x=-2, x=1. No holes (no common factors). VAs: x=3, x=-1. HA: n=d=2 → y=1/1=1. Domain: all reals except x=3 and x=-1.",
-        "guidedPractice": "Students provide complete analysis for two rational functions: identify all features from the equation, then sketch the graph.",
-        "independentPractice": "Worksheet C: Full analysis — factored form, expanded form, zeros, holes, VAs, HAs, slant asymptote, domain, sketch. Multiple functions requiring long division and equivalent form conversion.",
-        "exitEvidence": "Given a rational function equation, list all features: zeros, holes, VAs, HA or slant, domain.",
+        "guidedPractice": "Sketch (x²−1)/(x+1) and (x²+1)/(x+1). Compare the feature at x = −1 and the behavior at each end. Keep each original domain.",
+        "independentPractice": "Worksheet C extension. For (x²+4x+3)/(x−2) and (x²−4)/(x²−x−2), write factored forms and state the domains, zeros, holes and asymptotes. Use division when needed. Sketch both functions.",
+        "exitEvidence": "For (x²−9)/(x²−5x+6), list the domain, zeros, holes and asymptotes. Give the coordinates of each hole.",
         "capReflection": "What courage move did you make when the complete analysis required tracking many features?"
       }
     },
@@ -1398,10 +1398,10 @@
       "dailyPhases": {
         "warmUp": "Cumulative retrieval: find all features of f(x) = (x²−4)/(x²+7x+10). Zeros, holes, VAs, HA.",
         "topicIntroduction": "Passwater review A-B. Cumulative review of all rational function topics plus equivalent representations: end behavior, zeros with domain restrictions, VAs with one-sided limits, holes, equivalent forms, long division, Binomial Theorem.",
-        "scaffoldedExamples": "Review stations: (1) rational end behavior and limit statements, (2) rational inequality solving with sign charts, (3) complete rational function analysis including holes and VAs.",
-        "guidedPractice": "Students rotate through review stations, checking answers at each.",
-        "independentPractice": "Mixed AP-style problems across Topics 1.7-1.11. FRQ 1 and FRQ 2 task model practice.",
-        "exitEvidence": "Write a complete description of a rational function given its graph.",
+        "scaffoldedExamples": "Review the warm-up. For (x²−4)/(x²+7x+10) the simplified rule is (x−2)/(x+5) with −2 and −5 excluded. The zero is 2. The hole is (−2,−4/3). The asymptotes are x = −5 and y = 1.",
+        "guidedPractice": "Use the same rational function. Solve (x²−4)/(x²+7x+10) ≤ 0. Explain how the hole changes the allowable inputs.",
+        "independentPractice": "For (x²−1)/(x−3), find the zeros, domain and asymptotes. Sketch each branch and justify both one-sided limits at 3. Find the coefficient of x² in (x+2)⁴.",
+        "exitEvidence": "Write a rational function with one zero at x = 3, a hole at x = 1, a vertical asymptote at x = −2 and a horizontal asymptote at y = 2. Verify each feature.",
         "capReflection": "What persistence move did you make when reviewing five topics at once?"
       }
     },
@@ -1470,10 +1470,10 @@
       "problemFamily": "apc_1_12",
       "dailyPhases": {
         "warmUp": "f(3) = 5. What is g(3) when g(x) = 2f(x)−1? g(3) = 2(5)−1 = 9. What about g(3) when g(x) = f(x+2)? g(3) = f(5).",
-        "topicIntroduction": "Transformations: vertical translation f(x)+k (up k), horizontal translation f(x+h) (left h), vertical dilation a·f(x) (stretch by |a|), horizontal dilation f(bx) (compress by |1/b|), reflections (a<0 → x-axis, b<0 → y-axis). General form: a·f(b(x−h))+k. Transformation order: horizontal first (translate, then dilate), then vertical (dilate, then translate).",
+        "topicIntroduction": "For g(x) = a·f(b(x−h))+k with b ≠ 0, map each point (p,q) to (p/b+h, aq+k). Divide the input by b before adding h. Multiply the output by a before adding k. A negative b reflects the input. A negative a reflects the output.",
         "scaffoldedExamples": "Describe transformations from f(x) = x³ to g(x) = -2(x+1)³−4. Rewrite: g(x) = -2f(x+1)−4. Horizontal shift left 1, vertical stretch by 2, reflect over x-axis, vertical shift down 4.",
         "guidedPractice": "Students describe transformations step by step: f(x) = x² → g(x) = 3(x−2)²+1. Shift right 2, stretch vertically by 3, shift up 1.",
-        "independentPractice": "Describe all transformations from f(x) = 1/x to g(x) = -3/(x−2)+1. Describe transformations for five different parent functions.",
+        "independentPractice": "Describe the transformations from f(x) = 1/x to g(x) = −3/(x−2)+1. Map (1,1) to the new graph. State how the asymptotes move.",
         "exitEvidence": "Describe all transformations from f(x) = √x to g(x) = -½√(x+3)−2.",
         "capReflection": "What persistence move did you make when the order of transformations mattered?"
       }
@@ -1507,12 +1507,12 @@
       "passwaterSource": "curriculum/source/passwater/unit-1.md",
       "problemFamily": "apc_1_12",
       "dailyPhases": {
-        "warmUp": "f has domain [-6, 9] and range [-8, 10), increasing on [-6, 1] and [5, 9), decreasing on [1, 5]. Find domain and range of q(x) = 4−2n(5−x).",
-        "topicIntroduction": "Domain and range under transformations. Point mapping: (p,q) on f maps to (p/b−c/b, aq+d) on g. Example 1: g(x) = 2f(x−1)+3 with f domain [-4,6] and range [-2,5]. Domain of g: x−1∈[-4,6] → x∈[-3,7]. Range: 2·[-2,5]+3 = [-1,13]. Point mapping: (4,2) on f → (5,7) on g.",
-        "scaffoldedExamples": "Example 1: g(x) = 2f(x−1)+3. Domain [-3,7], range [-1,13]. g(0) = 2f(−1)+3. Example 3: p is cubic with table values. m(x) = -3p(x+4). Zero of m: p(x+4)=0 when x+4=2, so x=-2. AROC of m over [0,2]: m(0)=-3p(4)=-9, m(2)=-3p(6)=-21. AROC = (-21−(-9))/(2-0) = -6.",
-        "guidedPractice": "Students compute domain and range of transformed functions. Map key points from f to g. Given table of f-values, compute g-values.",
-        "independentPractice": "Worksheet A-B: Find domain and range of g(x) = -2f(x−1)+3 when f has domain [-3,5] and range [0,8]. Map key points. Compute transformed function values from a table.",
-        "exitEvidence": "If f has domain [-3,5] and range [0,8], find domain and range of g(x) = -2f(x−1)+3.",
+        "warmUp": "The domain of f is [−6,9]. Its range is [−8,10]. Find the domain and range of q(x) = 4−2f(5−x). Justify both endpoint orders.",
+        "topicIntroduction": "For g(x) = a·f(bx+c)+d with b ≠ 0, map (p,q) to ((p−c)/b, aq+d). Let g(x) = 2f(x−1)+3. The domain of f is [−4,6] and its range is [−2,5]. The domain of g is [−3,7] and its range is [−1,13]. If f(4) = 2, then g(5) = 7.",
+        "scaffoldedExamples": "For g(x) = 2f(x−1)+3 with f(−1) = 1, g(0) = 5. Now use p(2) = 0, p(4) = 3 and p(6) = 7. For m(x) = −3p(x+4), one zero is −2. The values m(0) = −9 and m(2) = −21 give an average rate of −6 on [0,2].",
+        "guidedPractice": "Use f(−5) = 7, f(0) = 2 and f(5) = −1. For g(x) = 2f(x/2)−3, map all three points. Check g(−10) and g(0) by substitution.",
+        "independentPractice": "Worksheet A extension. For g(x) = −2f(x−1)+3, use the domain [−3,5] and range [0,8] of f. Map the point (2,4) on f. Find the domain and range of g.",
+        "exitEvidence": "The domain of f is [−4,8] and the range is [−1,5]. Find the domain and range of g(x) = 3f(2x+4)−2. Show the endpoint calculations.",
         "capReflection": "What adaptability move did you make when tracking domain and range simultaneously?"
       }
     },
@@ -1546,11 +1546,11 @@
       "problemFamily": "apc_1_12",
       "dailyPhases": {
         "warmUp": "f(x) = -2(x+3)²(x−1). Let g(x) = f(−x). g(x) = -2(−x+3)²(−x−1). Zeros: -x+3=0 → x=3. -x-1=0 → x=-1.",
-        "topicIntroduction": "Complex transformations: g(x) = f(−x) reflects over y-axis. Combined transformations on polynomial and rational graphs. Describe the transformation from f to g when g(x) = -f(2x+4)+1. Rewrite: g(x) = -f(2(x+2))+1. Horizontal shift left 2, horizontal compression by 1/2, reflect over x-axis, vertical shift up 1.",
-        "scaffoldedExamples": "Example 2: g(x) = f(−x) applied to f(x) = -2(x+3)²(x−1). Zeros of g: x=3, x=-1. Combined transformation problem: g(x) = 4−2f(5−x). Domain: 5−x ∈ [-6,9] → x ∈ [-4,11].",
-        "guidedPractice": "Students work through MEGA worksheet problems: transformations across polynomial, rational, and piecewise functions.",
-        "independentPractice": "Worksheet C + MEGA worksheet (11 pages): comprehensive transformation practice across all function types. Sketch g(x) = ½f(x+2)+5 by mapping key points from f. Problem: match equations to transformed graphs.",
-        "exitEvidence": "Describe all transformations from f to g when g(x) = -f(2x+4)+1.",
+        "topicIntroduction": "For g(x) = −f(2x+4)+1, write 2x+4 as 2(x+2). A point (p,q) maps to (p/2−2, 1−q). Compress horizontally by a factor of 1/2, then shift left 2. Reflect over the x-axis, then shift up 1.",
+        "scaffoldedExamples": "The reflected polynomial from the warm-up has zeros at 3 and −1. For a second example let f have domain [−6,9] and range [−8,10]. For g(x) = 4−2f(5−x), solve −6 ≤ 5−x ≤ 9 to get the domain [−4,11]. Map the endpoint outputs to get the range [−16,20].",
+        "guidedPractice": "For f(x) = 1/(x−3), map the point (4,1) and vertical asymptote under g(x) = −f(2x+4)+1. Check by substitution.",
+        "independentPractice": "Worksheet C extension. The graph of f joins (−4,0) to (−2,0) by a line segment. It follows the upper semicircle y = √(4−x²) to (2,0), then a segment to (3,2). Sketch g(x) = ½f(x+2)+5. Map the four endpoints and the top of the arc.",
+        "exitEvidence": "For h(x) = 2f(−3(x−1))−4, describe the transformations in order. Where does the point (6,3) on f go?",
         "capReflection": "What courage move did you make when the MEGA worksheet combined everything you've learned?"
       }
     },
@@ -1583,12 +1583,12 @@
       "passwaterSource": "curriculum/source/passwater/unit-1.md",
       "problemFamily": "apc_1_13",
       "dailyPhases": {
-        "warmUp": "Baby weight data: t (weeks): 4, 5, 6, 8, 12 → W(t) (kg): 4.2, 4.4, 4.8, 5.1, 5.7. First differences: 0.2, 0.4, 0.3, 0.6. 'Are these approximately constant?'",
-        "topicIntroduction": "Model selection via successive differences. Residual = y−ŷ. Positive residual = model underestimates; negative = overestimates. Residual plot: no pattern = good fit; pattern = poor fit. Interpolation (within range) vs extrapolation (beyond range). Model selection framework: (1) scatter pattern, (2) successive differences, (3) function type, (4) justify in writing.",
-        "scaffoldedExamples": "Example 1: Baby weight data. First differences approximately constant → linear model. W(t) = 0.186t+3.487. Predict at t=10: W(10) = 5.347 kg (interpolation). Residual at t=5: actual 4.4, predicted 4.417, residual = -0.017 (model slightly overestimates).",
-        "guidedPractice": "Baby that was 7.5 weeks old had residual of -0.7 kg. Model: W(t) = 0.186t+3.487. What was actual weight? Actual = Predicted + Residual = W(7.5) + (-0.7) = 4.882 - 0.7 = 4.182 kg.",
-        "independentPractice": "Justin Kickoff data rises then falls → quadratic model appropriate. UK female doctors: first differences approximately constant → linear. Compute residuals and interpret.",
-        "exitEvidence": "Given exponential regression output, state two assumptions the model makes about data beyond the given range.",
+        "warmUp": "At ages 4, 5, 6, 8, 12 weeks the recorded weights are 4.2, 4.4, 4.8, 5.1, 5.7 kg. Find the time gaps. Why would raw weight differences be hard to compare?",
+        "topicIntroduction": "Compare average rates when input gaps differ. Check the scatter plot and residuals before accepting a model. A residual equals the measured value minus the predicted value. A positive residual indicates an underestimate. A negative residual indicates an overestimate. A lack of pattern alone cannot confirm a good fit.",
+        "scaffoldedExamples": "In the Lesson 1.13 notes the input gaps are 1, 1, 2, 4 weeks. The average rates are 0.2, 0.4, 0.15, 0.15 kg per week. They vary. The least-squares line W(t) = 0.185t+3.545 predicts 5.395 kg at 10 weeks. At 5 weeks the prediction is 4.470 kg. The residual is 4.4−4.470 = −0.070 kg. The model overestimates.",
+        "guidedPractice": "At 7.5 weeks the weight residual is −0.7 kg. To recover the weight, add the residual to the prediction. The measured weight is 4.9325−0.7 = 4.2325 kg.",
+        "independentPractice": "At t = 0, 4, 7, 13, 17, 22, 25 the percentages are 23, 28, 30.5, 36, 42, 47, 50. Find consecutive average rates. Explain why a linear model is a candidate. State one assumption.",
+        "exitEvidence": "A model predicts 6.2 kg at an age when the recorded weight is 6.0 kg. Compute the residual with units. Does the model overestimate or underestimate?",
         "capReflection": "What courage move did you make when the model did not fit perfectly?"
       }
     },
@@ -1621,12 +1621,12 @@
       "passwaterSource": "curriculum/source/passwater/unit-1.md",
       "problemFamily": "apc_1_13",
       "dailyPhases": {
-        "warmUp": "A residual plot shows points curving upward then downward. What does this suggest about the model type? The model is missing curvature — a higher-degree model may be better.",
-        "topicIntroduction": "Model selection framework: scatter pattern → successive differences → function type → justify. Amazon stock data: t: 0, 1, 13.5, 19, 26.5, 31.5, 35 → A(t): 87.58, 124.15, 164.61, 185.97, 152.60, 122.42, 90.98. Data rises then falls → cubic or quadratic appropriate. FRQ Task Model 2 alignment: construct model, state assumptions, predict, interpret limitations.",
-        "scaffoldedExamples": "Amazon stock analysis: examine rate of change pattern. Data rises to a peak around t=19 then falls. First differences go positive then negative → cubic model captures this well. Justify model choice in writing.",
-        "guidedPractice": "Students justify model selection for two datasets, stating what evidence supports their choice. Residual analysis: compute residual for a given data point.",
-        "independentPractice": "Worksheet A-B: Model selection and assumption writing. Problem 5 (Worksheet B) aligns with FRQ Task Model 2: construct model, state assumptions, predict, interpret limitations. Model predicts value of 42.5 where actual is 39.8. Compute residual: 39.8−42.5 = -2.7. Model overestimates.",
-        "exitEvidence": "Given a data table, which model type is most appropriate? Justify in one sentence using evidence from the data pattern.",
+        "warmUp": "A residual plot curves upward and then downward. What does this suggest about the model fit? Explain why the pattern alone cannot determine the best degree.",
+        "topicIntroduction": "In an AP-style model selection task, compare input gaps, average rates and shape. Choose a candidate, explain its limits and check residuals. A single peak alone cannot determine the degree.",
+        "scaffoldedExamples": "A stock price in dollars has values 87.58, 124.15, 164.61, 185.97, 152.60, 122.42, 90.98 at days 0, 1, 13.5, 19, 26.5, 31.5, 35. The first two average rates are 36.57 and about 3.24 dollars per day. The rates turn negative after day 19. Try a quadratic for the single peak. Compare residuals before choosing a cubic.",
+        "guidedPractice": "Kickoff heights are 1.4, 5.7, 8.4, 9.6, 8.4, 5.6, 2.5 at times 0.1, 0.5, 0.9, 1.5, 1.9, 2.3, 2.6. Use the shape to justify a candidate model and one assumption.",
+        "independentPractice": "Worksheet B extension. A model predicts 42.5 for an observation of 39.8. Compute and interpret the residual. If residuals curve upward then downward across the data, what should you check next?",
+        "exitEvidence": "At inputs 0, 1, 2, 3, 4 the outputs are 5, 9, 19, 35, 57. Choose a linear, quadratic or cubic model to try. Justify with differences.",
         "capReflection": "What adaptability move did you make when two model types seemed equally plausible?"
       }
     },
@@ -1659,12 +1659,12 @@
       "passwaterSource": "curriculum/source/passwater/unit-1.md",
       "problemFamily": "apc_1_14",
       "dailyPhases": {
-        "warmUp": "TI-84 regression steps review: enter data in L1/L2, run CubicReg, store equation in Y1. 'What does r² tell us?'",
-        "topicIntroduction": "Four components of every regression problem: (1) select and justify model type, (2) write regression equation, (3) predict (state interpolation or extrapolation), (4) evaluate appropriateness. Extrapolation warnings: cubic end behavior → ±∞, unrealistic for bounded quantities like population. Always ask: does the prediction make sense in context?",
-        "scaffoldedExamples": "Example 1: Baby weight W(t) = 0.186t+3.487. Predict at t=10: interpolation (10 is within 4≤t≤12). Example 2: Federal Funds Rate cubic regression. Predict at t=8: extrapolation. Is this useful long-term? No — cubic goes to ±∞ but interest rates can't be arbitrarily large. Example 3: UK doctors F(t) = 1.06t+23.8. Predict for 2021 (t=33): extrapolation, but reasonable because linear trend is stable.",
-        "guidedPractice": "Students run regression on Federal Funds Rate data (logarithmic model) and natural gas production data (polynomial model). Interpret outputs.",
-        "independentPractice": "Natural gas consumption: t: 0, 10, 22, 30, 37 → N(t): 12.4, 21.8, 20.4, 19.3, 22.6. Cubic regression. Predict for t=7 (interpolation). Amazon stock at t=16: interpolation. Actual $168.61, model predicts $159.40, residual = $9.21.",
-        "exitEvidence": "Given a cubic regression for a dataset, use it to predict f(10) and state one limitation of the model.",
+        "warmUp": "Use the calculator to fit a cubic to rates of 1.5, 2.5, 1.9, 0.5, 4.5 percent in years 0, 1, 2, 3, 5. Store the model with unrounded coefficients.",
+        "topicIntroduction": "Justify a candidate model, write the fitted equation and make a prediction. Classify it by the observed input range. Check residuals and context before judging reliability. Interpolation alone does not guarantee accuracy.",
+        "scaffoldedExamples": "Use the Lesson 1.14 notes. For weights observed from 4 to 12 weeks, W(t) = 0.185t+3.545 predicts 5.395 kg at 10 weeks. This is interpolation. The warm-up cubic gives about 52.36% for year 8. This extrapolation is far above the measured rates. Check new observations before using it.",
+        "guidedPractice": "Use F(t) = 1.06t+23.8 for a percentage of doctors. The inputs are years since 1988 from 0 through 25. Predict the percentage for 2008. Explain whether this is interpolation.",
+        "independentPractice": "A gas consumption index is 12.4, 21.8, 20.4, 19.3, 22.6 at 0, 10, 22, 30, 37 years after 1960. Fit a cubic. Use unrounded coefficients to predict the 1967 index to the nearest hundredth. Separately, a price model fitted on days 0–35 predicts 159.40 dollars for day 16. The observation is 168.61 dollars. Classify both predictions and interpret the price residual.",
+        "exitEvidence": "A model fitted to years 0 through 8 gives N(t) = 30+2t−0.06t³ people. Predict N(10). Classify the prediction. Explain one limitation.",
         "capReflection": "What persistence move did you make when the r² value was low?"
       }
     },
@@ -1697,12 +1697,12 @@
       "passwaterSource": "curriculum/source/passwater/unit-1.md",
       "problemFamily": "apc_1_14",
       "dailyPhases": {
-        "warmUp": "UK doctors model: F(t) = 1.06t+23.8. Predicted percentage for 2021 (t=33): F(33) = 58.78%. Actual was 55%. Residual = 55−58.78 = -3.78%. 'Does the linear model remain appropriate?'",
-        "topicIntroduction": "Model appropriateness evaluation. Linear extrapolation is reasonable when trend is stable and prediction isn't far beyond data range. Residual = actual−predicted. Systematic residual patterns suggest model type change. Interpolation vs extrapolation reliability assessment.",
-        "scaffoldedExamples": "Example 3: UK doctors F(t) = 1.06t+23.8. Actual 2021: 55%. Residual: -3.78%. The model slightly overestimates but linear trend is stable — model remains appropriate for near-term prediction. A cubic model predicts population will be negative in 2080: this tells us cubic is inappropriate for long-term extrapolation of bounded quantities.",
-        "guidedPractice": "Students evaluate extrapolation reliability for two scenarios: (1) linear model predicting 5 years beyond data, (2) cubic model predicting 50 years beyond data.",
-        "independentPractice": "Worksheet A-B: Model construction, prediction, interpretation. UK doctors → rational function model. Evaluate extrapolation reliability. Model predicts 95,000 registered voters in 2035 from data spanning 2000-2020. Model is quadratic — evaluate appropriateness.",
-        "exitEvidence": "A cubic model predicts the population will be negative in 2080. What does this tell you about the model's appropriateness?",
+        "warmUp": "For a percentage of doctors use F(t) = 1.06t+23.8. The data cover years 0 through 25 after 1988. Predict for 2021. Use a recorded value of 55% to compute the residual in percentage points.",
+        "topicIntroduction": "Check the prediction against the input range, units and possible outputs. One residual cannot establish stability. Compare residual patterns and seek new measurements before extrapolating.",
+        "scaffoldedExamples": "For 2021 the input is 33. The estimate F(33) = 58.78% is an extrapolation. The residual is 55−58.78 = −3.78 percentage points. This estimate is high. One comparison cannot establish the reliability of later predictions.",
+        "guidedPractice": "A cubic population model predicts a negative value in 2080. Explain what this tells you about the model for that year. Does this result alone disprove the fit within the data range?",
+        "independentPractice": "Worksheet B extension. A quadratic fitted to data from 2000 through 2020 predicts 95,000 registered voters in 2035. Classify the prediction. State one risk and one additional check before using it.",
+        "exitEvidence": "A train occupancy model P(t) = 68+4t gives a percentage. Its data cover years 0 through 5. Predict for year 9. Classify and evaluate the result.",
         "capReflection": "What adaptability move did you make when evaluating whether extrapolation was reasonable?"
       }
     },
@@ -1735,12 +1735,12 @@
       "passwaterSource": "curriculum/source/passwater/unit-1.md",
       "problemFamily": "apc_1_14",
       "dailyPhases": {
-        "warmUp": "Using the linear regression W(t) = 0.186t+3.487, predict weight at t=3 weeks. Is this interpolation or extrapolation? t=3 is below the data range [4,12] — extrapolation below the range.",
+        "warmUp": "A linear regression W(t) = 0.185t+3.545 models weight in kilograms at ages 4 to 12 weeks. Predict weight at 3 weeks. Classify the prediction and discuss its reliability.",
         "topicIntroduction": "FRQ 2 task model full practice: given dataset, select model type, run regression, predict, state assumptions, evaluate appropriateness. Connect modeling to polynomial and rational function features from Topics 1.1-1.12. Complete FRQ-style response with all four components.",
-        "scaffoldedExamples": "Full FRQ 2 practice: Amazon stock data. (1) Select cubic model (data rises then falls). (2) Run CubicReg, write equation. (3) Predict at t=16 (interpolation — reliable) and t=50 (extrapolation — unreliable, cubic end behavior → −∞). (4) Evaluate: interpolation at t=16 is reasonable; extrapolation to t=50 is not because stock prices are bounded.",
-        "guidedPractice": "Students write complete FRQ 2 responses: model selection justification, regression equation, predictions with interpolation/extrapolation labels, appropriateness evaluation with reasoning.",
-        "independentPractice": "FRQ-style problem: given dataset, write a complete response including model selection, regression, prediction, and evaluation. Time management: practice writing under AP exam time constraints.",
-        "exitEvidence": "Write one sentence justifying model choice and one sentence evaluating the appropriateness of a prediction.",
+        "scaffoldedExamples": "Compare a cubic with the quadratic candidate in the Lesson 1.13 stock example. Use days 0, 1, 13.5, 19, 26.5, 31.5, 35 and prices 87.58, 124.15, 164.61, 185.97, 152.60, 122.42, 90.98 dollars. The cubic fit is approximately −0.000909639t³−0.220752t²+8.559617t+100.426512. Use unrounded coefficients. At day 16 it gives 177.14 dollars by interpolation. At day 50 it gives −137.18 dollars by extrapolation. Reject the negative price. Check residuals before using the day 16 estimate.",
+        "guidedPractice": "Use the same stock data. Fit a quadratic and compare its predictions at days 16 and 50 with the cubic estimates. Explain why a single peak cannot justify the choice of a cubic.",
+        "independentPractice": "Free-response practice. At 0, 1, 2, 3, 4 hours the heights of a test balloon are 5, 11, 15, 17, 17 meters. Choose a linear or quadratic model. Find its equation and predict at hours 2.5 and 8. State one assumption and evaluate both predictions.",
+        "exitEvidence": "A model fitted over 0 to 6 hours gives h(t) = 4+5t−t² meters above ground. Find h(7). Explain whether to use the result and why.",
         "capReflection": "What courage move did you make when writing a complete FRQ response under time pressure?"
       }
     },
@@ -1774,10 +1774,10 @@
       "dailyPhases": {
         "warmUp": "Full unit retrieval: identify all features of f(x) = (x²−4)/(x²+7x+10). Describe transformations from f(x)=x³ to g(x)=-2(x+1)³−4.",
         "topicIntroduction": "Full unit review. Passwater review stations covering all 14 topics. Focus on polynomial and rational function features, transformations, and modeling.",
-        "scaffoldedExamples": "Station 1: polynomial features (degree, zeros, end behavior, concavity). Station 2: rational function analysis (zeros, holes, VAs, HA). Station 3: transformations and domain/range. Station 4: FRQ 2 modeling practice.",
-        "guidedPractice": "Students rotate through review stations, identifying areas where they need more practice.",
-        "independentPractice": "Cumulative problem set: identify all features of a rational function, describe transformations, build a regression model, evaluate extrapolation. Mixed MCQ and FRQ practice.",
-        "exitEvidence": "Write a one-paragraph summary of the most challenging concept from Unit 1 and how you will prepare for it on the test.",
+        "scaffoldedExamples": "Use four review stations. Sketch (x−1)²−4. Classify the discontinuities of (x²−4)/(x²+7x+10). Map (1,3) from f to 2f(x−3)+1. For a model fitted over [0,5], classify a prediction at 8.",
+        "guidedPractice": "Compare the average rates of p(x) = (x−1)²−4 on [−1,0], [0,1] and [1,2]. Identify the vertex and explain the change in slopes.",
+        "independentPractice": "Find the zeros, holes and asymptotes of (x²−1)/(x²−3x+2). Map (2,3) from f to −2f(x+1)+4. For outputs 4, 7, 10, 13 at inputs 0, 1, 2, 3, build a linear model. Explain one risk of predicting at 20.",
+        "exitEvidence": "Factor (x²−4)/(x²+x−6). State the original domain. Identify each hole and vertical asymptote. Explain how cancellation affects the graph.",
         "capReflection": "What persistence move has been most valuable throughout Unit 1?"
       }
     },
