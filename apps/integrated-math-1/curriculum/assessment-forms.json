@@ -877,14 +877,14 @@
   },
   "module-12-lesson-4": {
     "initial": {
-      "prompt": "Distinct lines r and s meet at P. Write a paragraph proof that they cannot share another point. Cite a postulate.",
-      "solution": "Assume a second common point Q exists. Exactly one line passes through distinct points P and Q. Both r and s would be that line. This contradicts the given distinct lines.",
-      "criteria": "1 point for using the unique line through P and a second common point. 1 point for deriving a contradiction with distinct lines."
+      "prompt": "1. A lies between B and C. BA = DE and DE = AC. Write a two-column proof that A is the midpoint of BC. 2. J is the midpoint of KL and KL = 18. Write a paragraph proof that segments KJ and PQ are congruent if PQ = 9.",
+      "solution": "1. A lies between B and C, BA = DE and DE = AC (given). BA = AC (transitivity). A is the midpoint of BC (definition). 2. The midpoint divides KL into equal lengths. Thus KJ = 18 ÷ 2 = 9. Since PQ = 9, the segments are congruent by definition.",
+      "criteria": "1 point for a two-column proof that justifies BA = AC and uses the position of A to establish the midpoint. 1 point for a paragraph proof that justifies halving 18 and uses equal lengths to show congruence."
     },
     "retake": {
-      "prompt": "Two planes each contain all three vertices of triangle ABC. Write a paragraph proof that the planes cannot be distinct. Cite a postulate.",
-      "solution": "The vertices of a triangle are noncollinear. Exactly one plane contains three noncollinear points. Both planes contain A, B and C, so they are the same plane.",
-      "criteria": "1 point for identifying the three noncollinear points. 1 point for using the unique plane postulate to rule out distinct planes."
+      "prompt": "1. T lies between S and U. VW = ST and VW = TU. Write a two-column proof that T is the midpoint of SU. 2. N is the midpoint of MP and NP = 7. Write a paragraph proof that segments MP and XY are congruent if XY = 14.",
+      "solution": "1. T lies between S and U, VW = ST and VW = TU (given). ST = TU (substitute ST for VW). T is the midpoint of SU (definition). 2. The midpoint gives MN = NP = 7. Segment addition gives MP = 7 + 7 = 14. Since XY = 14, the segments are congruent by definition.",
+      "criteria": "1 point for a two-column proof that justifies ST = TU and uses the position of T to establish the midpoint. 1 point for a paragraph proof that justifies adding the equal lengths and uses MP = XY to show congruence."
     }
   },
   "module-12-lesson-5": {
