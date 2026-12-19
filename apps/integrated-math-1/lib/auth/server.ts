@@ -114,5 +114,5 @@ export async function requireStudentSessionClaims(
     return claims;
   }
 
-  redirect("/teacher");
+  redirect("/teacher/dashboard");
 }

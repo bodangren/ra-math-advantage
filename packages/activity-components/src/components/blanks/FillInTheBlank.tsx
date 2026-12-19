@@ -29,7 +29,8 @@ export interface FillInTheBlankProps {
     revealAfterAttempts: number;
   };
   wordBank?: WordBankItem[];
-  onSubmit?: (payload: unknown) => void | Promise<void>;
+  /** Return "retry" for a saved grade that needs another response. */
+  onSubmit?: (payload: unknown) => void | Promise<void | "retry">;
   onComplete?: () => void;
 }
 
@@ -316,7 +317,11 @@ export function FillInTheBlank({
 
     setState((previous) => ({ ...previous, submitted: true, submitError: undefined }));
     try {
-      await onSubmit?.(envelope);
+      const result = await onSubmit?.(envelope);
+      if (result === "retry") {
+        setState((previous) => ({ ...previous, submitted: false }));
+        return;
+      }
       onComplete?.();
     } catch {
       setState((previous) => ({

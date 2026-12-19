@@ -63,6 +63,7 @@ vi.mock("@/lib/convex/server", () => ({
   fetchInternalQuery: vi.fn().mockResolvedValue({ session: mockSession, queue: mockQueue }),
   fetchInternalMutation: vi.fn().mockResolvedValue({ session: mockSession, queue: mockQueue }),
   internal: {
+    activities: { getApprovedTranslationPilot: "mock-translation" },
     queue: {
       sessions: {
         getActiveSession: "mock-getActiveSession",
@@ -98,10 +99,9 @@ describe("IM1 practice route — vertical slice (Phase 4 Red)", () => {
   beforeEach(async () => {
     vi.resetModules();
     const { fetchInternalQuery, fetchInternalMutation } = await import("@/lib/convex/server");
-    vi.mocked(fetchInternalQuery).mockResolvedValue({
-      session: mockSession,
-      queue: mockQueue,
-    });
+    vi.mocked(fetchInternalQuery).mockImplementation(async (ref) =>
+      ref === "mock-translation" ? [] : { session: mockSession, queue: mockQueue },
+    );
     vi.mocked(fetchInternalMutation).mockResolvedValue({
       session: mockSession,
       queue: mockQueue,
@@ -159,6 +159,7 @@ describe("IM1 practice route — vertical slice (Phase 4 Red)", () => {
     await PracticePage();
 
     expect(fetchInternalQuery).toHaveBeenCalledWith(expect.anything(), { studentId: "p1" });
+    expect(fetchInternalQuery).toHaveBeenCalledWith("mock-translation", { studentId: "p1" });
     expect(fetchInternalMutation).not.toHaveBeenCalled();
   });
 

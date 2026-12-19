@@ -1,36 +1,25 @@
 import Link from "next/link";
+import { requireStudentSessionClaims } from "@/lib/auth/server";
 
-export default function StudentDashboard() {
+export default async function StudentDashboard() {
+  await requireStudentSessionClaims("/student/dashboard");
   return (
-    <div className="max-w-content mx-auto px-6 py-16">
-      <div className="text-center py-20">
-        <div
-          className="inline-flex items-center justify-center w-16 h-16 rounded-panel mb-6"
-          style={{ backgroundColor: "oklch(0.55 0.19 40 / 0.10)" }}
-        >
-          <span className="text-3xl" aria-hidden="true">
-            📚
-          </span>
-        </div>
-        <h1
-          className="text-primary-text mb-4 font-display"
-          style={{ fontSize: "32px", fontWeight: 700 }}
-        >
-          Student Dashboard
-        </h1>
-        <p className="text-secondary-text text-lg mb-8 max-w-md mx-auto">
-          Your personalized learning dashboard is coming soon. Track your progress, view assigned
-          lessons, and practice daily.
+    <section className="max-w-3xl mx-auto px-6 py-16">
+      <p className="text-secondary-text mb-2">Integrated Math 1</p>
+      <h1 className="text-primary-text font-display text-3xl font-bold">Student dashboard</h1>
+      <div className="my-8 rounded-panel border border-subtle bg-surface p-6">
+        <h2 className="text-2xl font-display font-semibold mb-3">Daily practice</h2>
+        <p className="text-secondary-text mb-6">
+          Open your practice session to see the activities available today. If you need help, review
+          the steps and try the question again.
         </p>
-        <div className="flex justify-center gap-4">
-          <Link href="/curriculum" className="btn-secondary">
-            View Curriculum
-          </Link>
-          <Link href="/" className="btn-primary">
-            Back to Home
-          </Link>
-        </div>
+        <Link href="/student/practice" className="btn-primary">
+          Open daily practice
+        </Link>
       </div>
-    </div>
+      <Link href="/curriculum" className="btn-secondary">
+        View curriculum
+      </Link>
+    </section>
   );
 }

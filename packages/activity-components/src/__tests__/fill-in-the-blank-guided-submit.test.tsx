@@ -114,3 +114,26 @@ describe("FillInTheBlank guided submission", () => {
     expect(onComplete).not.toHaveBeenCalled();
   });
 });
+
+it("keeps a saved answer editable when the grader requests another attempt", async () => {
+  const onSubmit = vi.fn().mockResolvedValueOnce("retry").mockResolvedValueOnce(undefined);
+  const onComplete = vi.fn();
+  render(
+    <FillInTheBlank
+      activityId="translation"
+      mode="practice"
+      template="{{blank:first}}"
+      blanks={[{ id: "first" }]}
+      onSubmit={onSubmit}
+      onComplete={onComplete}
+    />,
+  );
+  const user = await answerCurrentBlank("3");
+  await user.click(screen.getByText("Submit All Answers"));
+  expect(onComplete).not.toHaveBeenCalled();
+  expect(screen.queryByRole("alert")).toBeNull();
+  expect((screen.getByRole("textbox") as HTMLInputElement).value).toBe("3");
+  await user.type(screen.getByRole("textbox"), "+4");
+  await user.click(screen.getByText("Submit All Answers"));
+  expect(onComplete).toHaveBeenCalledTimes(1);
+});

@@ -28,8 +28,8 @@ export default async function TeacherDashboard() {
           Teacher Dashboard
         </h1>
         <p className="text-secondary-text text-lg mb-8 max-w-md mx-auto">
-          Your class management dashboard is coming soon. Monitor student progress, view gradebooks,
-          and manage assignments.
+          Review saved Guided answers. Confirm the lesson only for students who received
+          instruction.
         </p>
         <div className="flex justify-center gap-4">
           <Link href="/curriculum" className="btn-secondary">

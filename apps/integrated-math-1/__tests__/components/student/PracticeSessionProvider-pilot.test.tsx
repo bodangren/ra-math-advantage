@@ -78,6 +78,7 @@ function testRuntime() {
         unique: async () => selected[0] ?? null,
         first: async () => selected[0] ?? null,
         collect: async () => selected,
+        take: async (count: number) => selected.slice(0, count),
         order() {
           return result;
         },
@@ -121,10 +122,16 @@ describe("PracticeSessionProvider pilot flow", () => {
         new Response(JSON.stringify({ kind: "acknowledged" }), { status: 200 }),
       )
       .mockResolvedValueOnce(
-        new Response(JSON.stringify({ kind: "graded", score: 1, maxScore: 1 }), { status: 200 }),
+        new Response(
+          JSON.stringify({ kind: "graded", score: 1, maxScore: 1, evidencePersisted: true }),
+          { status: 200 },
+        ),
       )
       .mockResolvedValueOnce(
-        new Response(JSON.stringify({ kind: "graded", score: 1, maxScore: 1 }), { status: 200 }),
+        new Response(
+          JSON.stringify({ kind: "graded", score: 1, maxScore: 1, evidencePersisted: true }),
+          { status: 200 },
+        ),
       );
     vi.stubGlobal("fetch", fetchMock);
     render(
@@ -143,8 +150,8 @@ describe("PracticeSessionProvider pilot flow", () => {
     await screen.findByText(/product of 17 and the difference/);
     fireEvent.change(screen.getByRole("textbox"), { target: { value: runtime.answers[2] } });
     fireEvent.click(screen.getByRole("button", { name: "Submit All Answers" }));
-    await screen.findByTestId("first-objective-id");
-    expect(screen.getByTestId("first-objective-id")).toHaveTextContent("queue-objective");
+    expect(await screen.findByText(/activity is unavailable/i)).toBeVisible();
+    expect(screen.queryByText("queue-objective")).toBeNull();
     vi.unstubAllGlobals();
   });
   it("keeps Worked visible after a save failure and retries the same acknowledgement", async () => {
@@ -233,7 +240,8 @@ describe("PracticeSessionProvider pilot flow", () => {
     const independentInput = screen.getByRole("textbox");
     fireEvent.change(independentInput, { target: { value: "wrong grouping" } });
     fireEvent.click(screen.getByRole("button", { name: "Submit All Answers" }));
-    await screen.findByRole("alert");
+    expect(await screen.findByRole("alert")).toHaveTextContent(/saved.*try again/i);
+    expect(screen.getByText("Check operations and grouping")).toBeVisible();
     fireEvent.change(independentInput, { target: { value: runtime.answers[2] } });
     fireEvent.click(screen.getByRole("button", { name: "Submit All Answers" }));
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(4));
@@ -274,3 +282,158 @@ describe("PracticeSessionProvider pilot flow", () => {
     vi.unstubAllGlobals();
   });
 });
+
+it("gives an empty session a way back without showing identifiers", () => {
+  render(
+    <PracticeSessionProvider
+      session={{ sessionId: "session-1" } as never}
+      queue={[]}
+      studentId="student-1"
+    />,
+  );
+  expect(screen.queryByText("session-1")).toBeNull();
+  expect(screen.getByRole("status")).toHaveTextContent(/no practice is due/i);
+  expect(screen.getByRole("link", { name: /dashboard/i })).toHaveAttribute(
+    "href",
+    "/student/dashboard",
+  );
+});
+
+function independent() {
+  render(
+    <PracticeSessionProvider
+      session={{ sessionId: "session-1" } as never}
+      queue={[testRuntime().activities[2]] as never}
+      studentId="student-1"
+    />,
+  );
+  fireEvent.change(screen.getByRole("textbox"), { target: { value: "17*6-2" } });
+  fireEvent.click(screen.getByRole("button", { name: "Submit All Answers" }));
+}
+it("checks the operation and grouping separately and records a supported retry", async () => {
+  const send = vi
+    .fn()
+    .mockResolvedValueOnce(
+      Response.json({ kind: "graded", score: 0, maxScore: 1, evidencePersisted: true }),
+    )
+    .mockResolvedValueOnce(
+      Response.json({ kind: "graded", score: 1, maxScore: 1, evidencePersisted: true }),
+    );
+  vi.stubGlobal("fetch", send);
+  try {
+    independent();
+    fireEvent.click(await screen.findByRole("button", { name: "Check operations and grouping" }));
+    fireEvent.click(screen.getByRole("button", { name: "Addition" }));
+    expect(screen.getByText(/product means multiplication/i)).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Multiplication" }));
+    fireEvent.click(screen.getByRole("button", { name: "3 × 11 − 4" }));
+    expect(screen.getByText(/parentheses/i)).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "3 × (11 − 4)" }));
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole("textbox")).toHaveFocus();
+    expect(screen.getByRole("textbox")).toHaveValue("17*6-2");
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: testRuntime().answers[2] } });
+    fireEvent.click(screen.getByRole("button", { name: "Submit All Answers" }));
+    expect(await screen.findByText(/try this exercise again without help/i)).toBeVisible();
+    expect(JSON.parse(send.mock.calls[1][1].body).hintsUsed).toBe(1);
+    expect(screen.queryByText("Practice complete.")).toBeNull();
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
+
+it.each([
+  { score: 0, maxScore: 0, evidencePersisted: true },
+  { score: 2, maxScore: 1, evidencePersisted: true },
+  { score: 1, maxScore: 1, evidencePersisted: false },
+])("keeps the question open after an invalid grade %j", async (grade) => {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn().mockResolvedValueOnce(Response.json({ kind: "graded", ...grade })),
+  );
+  try {
+    independent();
+    expect(await screen.findByRole("alert")).toHaveTextContent(/not saved/i);
+    expect(screen.queryByText("Check operations and grouping")).toBeNull();
+    expect(screen.queryByText("Practice complete.")).toBeNull();
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
+
+it("retries the same request after a lost reply and gives an edited response a new key", async () => {
+  const send = vi
+    .fn()
+    .mockResolvedValueOnce(
+      Response.json({ kind: "graded", score: 0, maxScore: 1, evidencePersisted: true }),
+    )
+    .mockRejectedValueOnce(new Error("lost reply"))
+    .mockRejectedValueOnce(new Error("lost reply"))
+    .mockResolvedValueOnce(
+      Response.json({ kind: "graded", score: 1, maxScore: 1, evidencePersisted: true }),
+    );
+  vi.stubGlobal("fetch", send);
+  try {
+    independent();
+    await screen.findByText("Check operations and grouping");
+    const submit = screen.getByRole("button", { name: "Submit All Answers" });
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "17*6-3" } });
+    fireEvent.click(submit);
+    await screen.findByText(/not saved/i);
+    expect(screen.queryByText(/answer was saved/i)).toBeNull();
+    fireEvent.click(submit);
+    await waitFor(() => expect(send).toHaveBeenCalledTimes(3));
+    await screen.findByText(/not saved/i);
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: testRuntime().answers[2] } });
+    fireEvent.click(submit);
+    await screen.findByText("Practice complete.");
+    const keys = send.mock.calls.map((call) => call[1].headers["Idempotency-Key"]);
+    expect(keys[1]).toBe(keys[2]);
+    expect(keys[2]).not.toBe(keys[3]);
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
+
+it("offers only the new Independent attempt after teacher confirmation", async () => {
+  const independent = testRuntime().activities[2];
+  const send = vi
+    .fn()
+    .mockResolvedValueOnce(
+      Response.json({ kind: "graded", score: 1, maxScore: 1, evidencePersisted: true }),
+    );
+  vi.stubGlobal("fetch", send);
+  try {
+    render(
+      <PracticeSessionProvider
+        session={{ sessionId: "session-1" } as never}
+        queue={[independent] as never}
+        studentId="student-1"
+        pilotActivities={[independent] as never}
+      />,
+    );
+    expect(screen.queryByRole("button", { name: "Continue to guided practice" })).toBeNull();
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: testRuntime().answers[2] } });
+    fireEvent.click(screen.getByRole("button", { name: "Submit All Answers" }));
+    expect(await screen.findByText("Practice complete.")).toBeVisible();
+    expect(send).toHaveBeenCalledTimes(1);
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
+
+it.each([0, 1, 2])(
+  "accepts a single pilot activity only in Independent mode (index %i)",
+  (index) => {
+    render(
+      <PracticeSessionProvider
+        session={{ sessionId: "session-1" } as never}
+        queue={[]}
+        studentId="student-1"
+        pilotActivities={[testRuntime().activities[index]] as never}
+      />,
+    );
+    if (index === 2) expect(screen.getByRole("textbox")).toBeVisible();
+    else expect(screen.getByRole("status")).toHaveTextContent(/no practice is due/i);
+  },
+);
