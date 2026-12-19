@@ -3,6 +3,7 @@ import { it, expect } from "vitest";
 import { database, invoke } from "../helpers/database";
 import { getStudentEvidence } from "../../convex/teacher";
 import { getDashboardData } from "../../convex/student";
+import reviews from "../../curriculum/checkpoint-review.json";
 import questions from "../../curriculum/questions.json";
 import { completePhase, getLesson, submitAnswer } from "../../convex/learning";
 async function setup() {
@@ -381,7 +382,10 @@ it("binds a scored error and a new problem to each current checkpoint in both vi
     expect(initial, slug).not.toHaveProperty("answer");
     const miss = await t.submit("99999");
     expect(miss.score).toBe(0);
-    expect(miss.review, slug).toBeDefined();
+    const check = reviews[slug];
+    expect(miss.review, slug).toMatchObject({ source: expect.any(String) });
+    expect(miss.review).toMatchObject({ source: check.source });
+    expect(miss.review).not.toHaveProperty("skillId");
     expect(miss.review!.step.answer).not.toBe(source.answer);
     expect(miss.review!.retry.answer).not.toBe(source.answer);
     expect(miss.review).not.toHaveProperty("teacher");
@@ -392,7 +396,16 @@ it("binds a scored error and a new problem to each current checkpoint in both vi
     expect((await t.rows())[0], slug).toMatchObject({
       prompt: source.prompt,
       canRecordExposure: false,
-      checkpoint: { guidance: expect.any(String), retry: false },
+      checkpoint: {
+        guidance: check.teacher,
+        retry: false,
+        check: {
+          source: check.source,
+          prompt: check.step.prompt,
+          explanation: check.step.explanation,
+          ...("skillId" in check ? { skillId: check.skillId } : {}),
+        },
+      },
     });
     const correct = await t.submit(String(source.answer), "correct");
     t.tables.activity_submissions[1]._creationTime = 2;
@@ -402,6 +415,7 @@ it("binds a scored error and a new problem to each current checkpoint in both vi
     const [latest, prior] = await t.rows();
     expect(latest.checkpoint?.retry).toBe(true);
     expect(latest.checkpoint?.guidance).toBeUndefined();
+    expect(latest.checkpoint).not.toHaveProperty("check");
     expect(prior.checkpoint?.guidance).toBeTruthy();
     expect(t.tables.learning_evidence ?? []).toHaveLength(0);
     expect(t.tables.srs_review_log ?? []).toHaveLength(0);

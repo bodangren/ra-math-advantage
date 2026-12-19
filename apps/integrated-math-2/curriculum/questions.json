@@ -547,9 +547,9 @@
   },
   "module-13-lesson-1": {
     "kind": "numeric",
-    "prompt": "For an acute angle theta, sin(theta) = 3/5. Find cos(theta).",
-    "answer": 0.8,
-    "explanation": "Use sin squared theta + cos squared theta = 1. Cos squared theta = 16/25. The angle is acute, so cosine is positive: 4/5."
+    "prompt": "Angle θ lies in quadrant II. If sin θ = 12/37, find cos θ. Enter a fraction.",
+    "answer": -0.9459459459459459,
+    "explanation": "The Pythagorean identity gives cos² θ = 1 − 144/1369 = 1225/1369. The x-coordinate is negative in quadrant II. Thus cos θ = −35/37."
   },
   "module-13-lesson-2": {
     "kind": "numeric",

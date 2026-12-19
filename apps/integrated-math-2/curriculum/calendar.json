@@ -5911,7 +5911,7 @@
         },
         "independentPractice": {
           "sourceLesson": "module-13-lesson-1",
-          "prompt": "The terminal side of θ lies in quadrant III and cos θ = −12/13. Use identities to find sin θ, tan θ, sec θ and csc θ. Justify each sign."
+          "prompt": "Use the unit circle to prove sin² θ + cos² θ = 1 for every angle θ. Then solve this problem. The terminal side of θ lies in quadrant III and cos θ = −12/13. Use identities to find sin θ, tan θ, sec θ and csc θ. Justify each sign."
         },
         "assessment": {
           "questionId": "module-13-lesson-1",
@@ -5938,7 +5938,7 @@
         "Example 2 — Verify Using Multiple Identities"
       ],
       "dailyPhases": {
-        "warmUp": "For an acute angle theta, sin(theta) = 3/5. Find cos(theta).",
+        "warmUp": "Angle θ lies in quadrant II. If sin θ = 12/37, find cos θ. Enter a fraction.",
         "conceptDevelopment": {
           "sourceLesson": "module-13-lesson-2",
           "workedExamples": [

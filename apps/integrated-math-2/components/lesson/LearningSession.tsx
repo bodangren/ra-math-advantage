@@ -59,6 +59,7 @@ function PracticeReview({
         }}
       >
         <p>This practice earns no credit.</p>
+        {!ready && <p className="text-sm">{review.source}</p>}
         {ready && (
           <p role="status">
             {ready === "worked" ? "Worked step. " : ""}
@@ -177,6 +178,7 @@ function Question({
       </form>
       {review && (
         <PracticeReview
+          key={key}
           review={review}
           onReturn={(worked) => {
             setReview(undefined);

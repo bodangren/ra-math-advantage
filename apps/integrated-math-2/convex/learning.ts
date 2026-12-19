@@ -168,9 +168,11 @@ const task = v.object({
   hint: v.string(),
   explanation: v.string(),
 });
-const reviewValidator = v.optional(v.object({ title: v.string(), step: task, retry: task }));
-function studentReview({ title, step, retry }: NonNullable<ReturnType<typeof checkpoint>>) {
-  return { title, step, retry };
+const reviewValidator = v.optional(
+  v.object({ title: v.string(), source: v.string(), step: task, retry: task }),
+);
+function studentReview({ title, source, step, retry }: NonNullable<ReturnType<typeof checkpoint>>) {
+  return { title, source, step, retry };
 }
 async function latestMiss(
   ctx: Pick<QueryCtx, "db">,

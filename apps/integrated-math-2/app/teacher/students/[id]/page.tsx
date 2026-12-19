@@ -58,6 +58,28 @@ export default async function StudentEvidence({
                 <>
                   <h3 className="mt-3 font-medium">Possible skill to check</h3>
                   <p>{s.checkpoint.guidance}</p>
+                  {s.checkpoint.check && (
+                    <>
+                      <p className="mt-2 font-medium">{s.checkpoint.check.source}</p>
+                      <p>{s.checkpoint.check.prompt}</p>
+                      <details>
+                        <summary>Worked step</summary>
+                        <p>{s.checkpoint.check.explanation}</p>
+                        <p>
+                          Check this step separately. One answer cannot establish mastery of a whole
+                          skill.
+                        </p>
+                        {s.checkpoint.check.skillId && (
+                          <>
+                            <p>Open Skills in the high school report. Search for this skill ID.</p>
+                            <code className="break-all select-all">
+                              {s.checkpoint.check.skillId}
+                            </code>
+                          </>
+                        )}
+                      </details>
+                    </>
+                  )}
                 </>
               )}
               {s.independent && (

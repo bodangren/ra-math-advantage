@@ -2,6 +2,7 @@
   "module-1-lesson-1": {
     "title": "Compare distances to the endpoints",
     "teacher": "Ask the student to mark both equal distances before writing an equation. Check the algebra separately.",
+    "source": "This lesson",
     "step": {
       "prompt": "R lies on the perpendicular bisector of CD. RC = 11 cm. Find RD in centimeters.",
       "answer": 11,
@@ -18,6 +19,7 @@
   "module-1-lesson-2": {
     "title": "Identify perpendicular distances",
     "teacher": "Ask the student to draw both perpendicular segments from the same point and explain why they have equal lengths.",
+    "source": "This lesson",
     "step": {
       "prompt": "Q lies on the bisector of angle RST. Its perpendicular distance to ray SR is 14 mm. Find its perpendicular distance to ray ST in millimeters.",
       "answer": 14,
@@ -34,6 +36,7 @@
   "module-1-lesson-3": {
     "title": "Divide a median into parts",
     "teacher": "Ask the student to mark the vertex, centroid and midpoint on a median. Check which segment has two equal parts.",
+    "source": "This lesson",
     "step": {
       "prompt": "In a triangle, median VM runs from vertex V to midpoint M. The centroid G divides VM so that VG is twice GM. If GM = 4 cm, find VG in centimeters.",
       "answer": 8,
@@ -50,6 +53,7 @@
   "module-1-lesson-4": {
     "title": "Match a side to its opposite angle",
     "teacher": "Ask the student to pair each side with the angle across from it. Check the side order against the angle order.",
+    "source": "This lesson",
     "step": {
       "prompt": "In triangle JKL, angle J is 36°, angle K is 64° and angle L is 80°. Find the measure in degrees of the angle opposite JL.",
       "answer": 64,
@@ -66,6 +70,7 @@
   "module-1-lesson-5": {
     "title": "Square each factor",
     "teacher": "Ask the student to show the substitution, state the contradiction and explain why it rules out the assumption.",
+    "source": "Entry skill",
     "step": {
       "prompt": "For every integer p, (6p)² = cp². Find the coefficient c.",
       "answer": 36,
@@ -82,6 +87,8 @@
   "module-1-lesson-6": {
     "title": "Check a strict upper bound",
     "teacher": "Ask the student to mark the open endpoints on a number line. Check which integers are inside the interval.",
+    "source": "Integrated Math 1, Lesson 6.1",
+    "skillId": "math.us-hs.skill.interpret-inequality-solutions-in-context",
     "step": {
       "prompt": "A length is less than 18 cm. What is the greatest possible whole number of centimeters?",
       "answer": 17,
@@ -98,6 +105,8 @@
   "module-1-lesson-7": {
     "title": "Find the included angle",
     "teacher": "Ask the student to mark the equal side pairs and the angle between each pair. Then compare the third sides.",
+    "source": "Integrated Math 1, Lesson 14.3",
+    "skillId": "math.us-hs.skill.identify-the-included-angle-and-apply-the-sas-congruence-pos",
     "step": {
       "prompt": "In triangle DEF, angle D is 32°, angle E is 85° and angle F is 63°. Find the included angle between DF and EF in degrees.",
       "answer": 63,
@@ -114,6 +123,7 @@
   "module-2-lesson-1": {
     "title": "Count triangles in a polygon",
     "teacher": "Ask the student to draw all diagonals from one vertex. Check the number of triangles before adding their angles.",
+    "source": "This lesson",
     "step": {
       "prompt": "Draw all diagonals from one vertex of a convex heptagon. How many triangles do they form inside the heptagon?",
       "answer": 5,
@@ -130,6 +140,8 @@
   "module-2-lesson-2": {
     "title": "Find a supplementary angle",
     "teacher": "Ask the student to identify consecutive vertices. Check why the angles at these vertices add to a straight angle.",
+    "source": "Integrated Math 1, Lesson 11.2",
+    "skillId": "math.us-hs.skill.solve-problems-involving-complementary-supplementary-and-ver",
     "step": {
       "prompt": "Two angles form a linear pair. One measures 137°. Find the other angle in degrees.",
       "answer": 43,
@@ -146,6 +158,8 @@
   "module-2-lesson-3": {
     "title": "Check both diagonal midpoints",
     "teacher": "Ask the student to mark equal halves on each diagonal. Check whether both diagonals share a midpoint.",
+    "source": "Integrated Math 1, Lesson 10.3",
+    "skillId": "math.us-hs.skill.use-congruent-subsegments-equal-spacing-or-a-midpoint-to-determine-segment-measures",
     "step": {
       "prompt": "Segment RT is 26 cm long. Point H bisects RT. Find RH in centimeters.",
       "answer": 13,
@@ -162,6 +176,8 @@
   "module-2-lesson-4": {
     "title": "Separate the leg from the hypotenuse",
     "teacher": "Ask the student to identify the hypotenuse in the rectangle. Check the subtraction before taking a square root.",
+    "source": "Integrated Math 1, Lesson 10.4",
+    "skillId": "math.us-hs.skill.find-possible-values-of-one-coordinate-from-a-fixed-coordinate-and-distance",
     "step": {
       "prompt": "A right triangle has a hypotenuse of 25 cm and one leg of 7 cm. Find the square of the other leg length in square centimeters.",
       "answer": 576,
@@ -178,6 +194,8 @@
   "module-2-lesson-5": {
     "title": "Find half of a diagonal",
     "teacher": "Ask the student to draw the two diagonals. Check that the legs of the right triangle are half the diagonals.",
+    "source": "Integrated Math 2, Lesson 2.2",
+    "skillId": "math.us-hs.skill.use-properties-of-parallelograms-to-find-angle-measures-and",
     "step": {
       "prompt": "The diagonals of a rhombus intersect at H. One diagonal AC is 14 cm long. Find AH in centimeters.",
       "answer": 7,
@@ -194,6 +212,8 @@
   "module-2-lesson-6": {
     "title": "Find the mean of two lengths",
     "teacher": "Ask the student to mark the parallel bases. Check that the student uses the mean of the base lengths.",
+    "source": "Integrated Math 1, Lesson 9.1",
+    "skillId": "math.us-hs.skill.calculate-the-arithmetic-mean-of-a-data-set",
     "step": {
       "prompt": "Two strips measure 8 cm and 26 cm. What is their mean length in centimeters?",
       "answer": 17,
@@ -210,6 +230,7 @@
   "module-3-lesson-1": {
     "title": "Scale a signed coordinate",
     "teacher": "Ask the student to mark the horizontal coordinate first. Check the sign after multiplying by the scale factor.",
+    "source": "Entry skill",
     "step": {
       "prompt": "Point A is 8 units left of the origin and 5 units above it. What is the x-coordinate of A?",
       "answer": -8,
@@ -226,6 +247,8 @@
   "module-3-lesson-2": {
     "title": "Find the scale factor",
     "teacher": "Ask the student to match corresponding sides and choose the direction of the scale factor. Check the resulting length against the original.",
+    "source": "Integrated Math 2, Lesson 3.1",
+    "skillId": "math.us-hs.skill.determine-whether-a-dilation-is-an-enlargement-or-reduction",
     "step": {
       "prompt": "A drawing is enlarged from a width of 8 cm to a width of 12 cm. Find the scale factor from the original drawing to the enlargement.",
       "answer": 1.5,
@@ -242,6 +265,8 @@
   "module-3-lesson-3": {
     "title": "Match two angles",
     "teacher": "Ask the student to find the remaining angles, identify the matching vertices and explain why two equal angle pairs establish similarity.",
+    "source": "Integrated Math 1, Lesson 14.1",
+    "skillId": "math.us-hs.skill.apply-the-triangle-angle-sum-theorem-to-find-unknown-interio",
     "step": {
       "prompt": "A triangle has angles of 67° and 36°. Find its third angle in degrees.",
       "answer": 77,
@@ -258,6 +283,8 @@
   "module-3-lesson-4": {
     "title": "Compare corresponding side ratios",
     "teacher": "Ask the student to keep the same triangle first in all three ratios. Check all three side pairs before accepting a similarity claim.",
+    "source": "Integrated Math 2, Lesson 3.2",
+    "skillId": "math.us-hs.skill.identify-pairs-of-congruent-angles-and-write-proportions-for",
     "step": {
       "prompt": "Side AB of length 4 cm corresponds to side PQ of length 14 cm in a larger triangle. Find the ratio PQ/AB.",
       "answer": 3.5,
@@ -274,6 +301,8 @@
   "module-3-lesson-5": {
     "title": "Match the divided segments",
     "teacher": "Ask the student to mark the near and far segments on both sides. Check that each ratio compares them in the same order.",
+    "source": "Integrated Math 1, Lesson 2.6",
+    "skillId": "math.us-hs.skill.solve-proportions-algebraically-including-those-with-variabl",
     "step": {
       "prompt": "Solve 4/9 = 8/x for the positive number x.",
       "answer": 18,
@@ -290,6 +319,8 @@
   "module-3-lesson-6": {
     "title": "Scale corresponding altitudes",
     "teacher": "Ask the student to pair the bases first. Check that the corresponding altitudes use the same length factor as those bases.",
+    "source": "Integrated Math 2, Lesson 3.1",
+    "skillId": "math.us-hs.skill.determine-whether-a-dilation-is-an-enlargement-or-reduction",
     "step": {
       "prompt": "A triangular drawing has base 5 cm. Its enlarged copy has a matching base of 9 cm. What is the scale factor for lengths from the drawing to the copy?",
       "answer": 1.8,
@@ -306,6 +337,7 @@
   "module-4-lesson-1": {
     "title": "Take the positive square root",
     "teacher": "Ask the student to write the product of the two numbers. Check whether the student takes its positive square root.",
+    "source": "Entry skill",
     "step": {
       "prompt": "A square has area 196 square centimeters. Find its side length in centimeters.",
       "answer": 14,
@@ -322,6 +354,8 @@
   "module-4-lesson-2": {
     "title": "Add the squares of the legs",
     "teacher": "Ask the student to label the two legs and the hypotenuse. Check the sum of squares before taking the square root.",
+    "source": "Integrated Math 2, Lesson 2.4",
+    "skillId": "math.us-hs.skill.apply-properties-of-rectangles-to-find-angle-measures-diagon",
     "step": {
       "prompt": "A right triangle has legs 7 cm and 24 cm. Find the square of the hypotenuse length in square centimeters.",
       "answer": 625,
@@ -338,6 +372,8 @@
   "module-4-lesson-3": {
     "title": "Subtract matching coordinates",
     "teacher": "Ask the student to write all three coordinate changes in order. Check each difference before squaring it.",
+    "source": "Integrated Math 1, Lesson 13.2",
+    "skillId": "math.us-hs.skill.find-the-translation-vector-that-maps-a-preimage-to-its-imag",
     "step": {
       "prompt": "Move from A = (−6, 4, 1) to B = (3, 7, −2). Find the change in x, final value minus initial value.",
       "answer": 9,
@@ -354,6 +390,8 @@
   "module-4-lesson-4": {
     "title": "Identify the short leg",
     "teacher": "Ask the student to mark the side opposite each angle. Check the ratio between the short leg and the hypotenuse.",
+    "source": "Integrated Math 2, Lesson 1.4",
+    "skillId": "math.us-hs.skill.order-triangle-angles-from-side-lengths",
     "step": {
       "prompt": "A right triangle has acute angles of 30° and 60°. Which angle is opposite the shortest side? Enter its measure in degrees.",
       "answer": 30,
@@ -370,6 +408,8 @@
   "module-4-lesson-5": {
     "title": "Identify the opposite side",
     "teacher": "Ask which side is across from the chosen angle and which side is across from the right angle. Check the order in the sine ratio.",
+    "source": "Integrated Math 2, Lesson 1.4",
+    "skillId": "math.us-hs.skill.order-triangle-sides-from-angle-measures",
     "step": {
       "prompt": "Right triangle RST has a right angle at T. RS = 25 cm, RT = 7 cm and ST = 24 cm. Find the length in centimeters of the side opposite angle R.",
       "answer": 24,
@@ -386,6 +426,8 @@
   "module-4-lesson-6": {
     "title": "Use sine to find height",
     "teacher": "Ask the student to mark the angle with the horizontal. Check the positions of the vertical leg and the hypotenuse.",
+    "source": "Integrated Math 2, Lesson 4.5",
+    "skillId": "math.us-hs.skill.find-trigonometric-ratios-sine-cosine-tangent-for-acute-angl",
     "step": {
       "prompt": "A right triangle has a short leg of 9 cm opposite a 30° angle. Its hypotenuse is 18 cm. What is the sine of this angle?",
       "answer": 0.5,
@@ -402,6 +444,8 @@
   "module-4-lesson-7": {
     "title": "Pair each side with its opposite angle",
     "teacher": "Ask the student to pair each side with its opposite angle. Check that both ratios use the same order in the Law of Sines.",
+    "source": "Integrated Math 2, Lesson 4.5",
+    "skillId": "math.us-hs.skill.find-trigonometric-ratios-sine-cosine-tangent-for-acute-angl",
     "step": {
       "prompt": "In triangle JKL, angle J is 30° and side KL measures 7 cm. Find KL divided by sin J in centimeters.",
       "answer": 14,
@@ -418,6 +462,8 @@
   "module-4-lesson-8": {
     "title": "Keep the sign of the cosine term",
     "teacher": "Ask the student to identify the included angle and calculate the cosine term separately. Check its sign when subtracting it.",
+    "source": "Integrated Math 2, Lesson 4.5",
+    "skillId": "math.us-hs.skill.find-trigonometric-ratios-sine-cosine-tangent-for-acute-angl",
     "step": {
       "prompt": "In the Law of Cosines, let a = 4 cm, b = 11 cm and C = 60°. Find 2ab cos C in square centimeters.",
       "answer": 44,
@@ -434,6 +480,7 @@
   "module-5-lesson-1": {
     "title": "Connect radius and diameter",
     "teacher": "Ask the student to draw a radius and extend it through the center. Check which length multiplies π in the circumference formula.",
+    "source": "This lesson",
     "step": {
       "prompt": "A round plate has a radius of 9 cm. Find its diameter in centimeters.",
       "answer": 18,
@@ -450,6 +497,7 @@
   "module-5-lesson-2": {
     "title": "Match a central angle to its arc",
     "teacher": "Ask the student to mark the center and the arc endpoints. Check which angle has its vertex at the center.",
+    "source": "This lesson",
     "step": {
       "prompt": "A circle has 6 equal sectors. What is the central angle of one sector in degrees?",
       "answer": 60,
@@ -466,6 +514,8 @@
   "module-5-lesson-3": {
     "title": "Find half a chord",
     "teacher": "Ask the student to draw the perpendicular from the center to the chord. Check which leg is half the chord.",
+    "source": "Integrated Math 2, Lesson 4.2",
+    "skillId": "math.us-hs.skill.find-unknown-side-lengths-in-right-triangles-using-the-pytha",
     "step": {
       "prompt": "A right triangle has a hypotenuse of 13 cm and a leg of 5 cm. Find the other leg in centimeters.",
       "answer": 12,
@@ -482,6 +532,8 @@
   "module-5-lesson-4": {
     "title": "Identify the intercepted arc",
     "teacher": "Ask the student to trace the arc opposite the vertex. Check whether the student uses the inscribed angle rule.",
+    "source": "Integrated Math 2, Lesson 5.2",
+    "skillId": "math.us-hs.skill.find-central-angle-measures-and-arc-measures-in-degrees-clas",
     "step": {
       "prompt": "Two arcs with the same endpoints form a full circle. The major arc measures 232°. Find the minor arc in degrees.",
       "answer": 128,
@@ -498,6 +550,8 @@
   "module-5-lesson-5": {
     "title": "Write an equation for equal tangent lengths",
     "teacher": "Ask the student to point out the common external point. Check the equation before checking the algebra.",
+    "source": "Integrated Math 1, Lesson 2.3",
+    "skillId": "math.us-hs.skill.solve-multi-step-linear-equations-using-properties-of-equali",
     "step": {
       "prompt": "Two segments have equal lengths of (3t + 2) cm and 23 cm. Find t.",
       "answer": 7,
@@ -514,6 +568,7 @@
   "module-5-lesson-6": {
     "title": "Compare the two intercepted arcs",
     "teacher": "Ask the student to mark the exterior vertex. Check whether the student takes the difference of the arcs before dividing.",
+    "source": "Entry skill",
     "step": {
       "prompt": "Two arcs measure 165° and 47°. How many degrees larger is the first arc?",
       "answer": 118,
@@ -530,6 +585,7 @@
   "module-5-lesson-7": {
     "title": "Recover a positive length from its square",
     "teacher": "Ask the student to label the radius squared in the circle equation. Check the choice of square root.",
+    "source": "Entry skill",
     "step": {
       "prompt": "A square tile has area 121 cm². What is its side length in centimeters?",
       "answer": 11,
@@ -546,6 +602,8 @@
   "module-5-lesson-8": {
     "title": "Find the signed focus offset",
     "teacher": "Ask the student to compare the coefficient of y with 4p. Check which direction the parabola opens.",
+    "source": "Integrated Math 1, Lesson 2.2",
+    "skillId": "math.us-hs.skill.solve-one-step-equations-involving-addition-subtraction-mult",
     "step": {
       "prompt": "Solve 4p = −28. Find p.",
       "answer": -7,
@@ -562,6 +620,8 @@
   "module-6-lesson-1": {
     "title": "Average the parallel bases",
     "teacher": "Ask the student to mark both parallel bases and the perpendicular height. Check the mean of the two base lengths.",
+    "source": "Integrated Math 1, Lesson 9.1",
+    "skillId": "math.us-hs.skill.calculate-the-arithmetic-mean-of-a-data-set",
     "step": {
       "prompt": "Two boards are 7 cm and 15 cm long. Find their mean length in centimeters.",
       "answer": 11,
@@ -578,6 +638,8 @@
   "module-6-lesson-2": {
     "title": "Use the apothem as a height",
     "teacher": "Ask the student to draw one triangle from the center to a side. Check why the bases of all the triangles add to the perimeter.",
+    "source": "Integrated Math 1, Lesson 11.3",
+    "skillId": "math.us-hs.skill.calculate-the-perimeter-circumference-and-area-of-two-dimens",
     "step": {
       "prompt": "A triangle has a base of 7 cm and a perpendicular height of 4 cm. Find its area in square centimeters.",
       "answer": 14,
@@ -594,6 +656,8 @@
   "module-6-lesson-3": {
     "title": "Measure a sector as part of a circle",
     "teacher": "Ask the student to write the fraction of a full turn first. Then check whether the circle area uses the square of the radius.",
+    "source": "Integrated Math 2, Lesson 5.2",
+    "skillId": "math.us-hs.skill.convert-between-degree-and-radian-measures-and-find-arc-leng",
     "step": {
       "prompt": "A sector has central angle 144°. What fraction of the circle does it cover?",
       "answer": 0.4,
@@ -610,6 +674,8 @@
   "module-6-lesson-4": {
     "title": "Count opposite faces in pairs",
     "teacher": "Ask the student to draw a net. Check that each of the three face areas occurs twice.",
+    "source": "Integrated Math 1, Lesson 11.5",
+    "skillId": "math.us-hs.skill.calculate-the-surface-area-and-volume-of-prisms-cylinders-py",
     "step": {
       "prompt": "The top and bottom of a box each measure 7 cm by 5 cm. Find their combined area in square centimeters.",
       "answer": 70,
@@ -626,6 +692,8 @@
   "module-6-lesson-5": {
     "title": "Measure the distance to the rotation axis",
     "teacher": "Ask the student to mark the rotation axis. Check the perpendicular distance from the opposite side to that axis.",
+    "source": "Integrated Math 1, Lesson 12.10",
+    "skillId": "math.us-hs.skill.find-the-distance-from-a-point-to-a-line-in-the-coordinate-p",
     "step": {
       "prompt": "Find the perpendicular distance in coordinate units from (−6, 9) to the y-axis.",
       "answer": 6,
@@ -642,6 +710,8 @@
   "module-6-lesson-6": {
     "title": "Compare a pyramid with a prism",
     "teacher": "Ask the student for the volume of a prism with the same base and height. Check the factor that converts that volume to a pyramid volume.",
+    "source": "Integrated Math 1, Lesson 11.5",
+    "skillId": "math.us-hs.skill.calculate-the-surface-area-and-volume-of-prisms-cylinders-py",
     "step": {
       "prompt": "A prism has base area 18 cm² and perpendicular height 5 cm. Find its volume in cubic centimeters.",
       "answer": 90,
@@ -658,6 +728,8 @@
   "module-6-lesson-7": {
     "title": "Find the circular base area",
     "teacher": "Ask the student to write the base area using π. Check the radius and the factor of one third separately.",
+    "source": "Integrated Math 2, Lesson 6.3",
+    "skillId": "math.us-hs.skill.find-the-area-of-a-circle-and-relate-diameter-and-radius",
     "step": {
       "prompt": "A circular base has radius 8 cm. Its area is kπ cm². Find k.",
       "answer": 64,
@@ -674,6 +746,7 @@
   "module-6-lesson-8": {
     "title": "Scale all three dimensions",
     "teacher": "Ask the student to write the scale factor from the smaller solid to the larger solid. Check why it occurs three times in a volume calculation.",
+    "source": "This lesson",
     "step": {
       "prompt": "A cube has side length 5 cm. A larger cube has side length 10 cm. Find the volume of the larger cube divided by the volume of the smaller cube.",
       "answer": 8,
@@ -690,6 +763,8 @@
   "module-6-lesson-9": {
     "title": "Find a rate per unit volume",
     "teacher": "Ask the student to state which quantity belongs in the denominator of grams per cubic centimeter. Check the units in the quotient.",
+    "source": "Integrated Math 1, Lesson 1.6",
+    "skillId": "math.us-hs.skill.use-ratios-and-percentages-as-metrics-to-model-real-world-si",
     "step": {
       "prompt": "A sample has mass 45 g and volume 9 cm³. To find density in g/cm³, what number must you divide 45 by?",
       "answer": 9,
@@ -706,6 +781,7 @@
   "module-7-lesson-1": {
     "title": "Count the outcomes in each stage",
     "teacher": "Ask the student to draw one row for each first outcome. Check how many possible second outcomes belong in each row.",
+    "source": "This lesson",
     "step": {
       "prompt": "A café offers 4 drinks and 3 snacks. For one fixed drink, how many different drink and snack pairs can you make?",
       "answer": 3,
@@ -722,6 +798,8 @@
   "module-7-lesson-2": {
     "title": "Count outcomes that satisfy both conditions",
     "teacher": "Ask the student to list the outcomes that meet both conditions. Check that the denominator counts all equally likely outcomes.",
+    "source": "Integrated Math 1, Lesson 12.2",
+    "skillId": "math.us-hs.skill.determine-the-truth-value-of-compound-statements-formed-by-c",
     "step": {
       "prompt": "A set contains each integer from 1 to 12. How many of these integers are both even and greater than 6?",
       "answer": 3,
@@ -738,6 +816,8 @@
   "module-7-lesson-3": {
     "title": "Find the favorable length",
     "teacher": "Ask the student to mark the target interval on the full segment. Check which length belongs in each part of the fraction.",
+    "source": "Integrated Math 1, Lesson 10.3",
+    "skillId": "math.us-hs.skill.find-the-length-of-a-segment-by-reading-coordinates-from-a-n",
     "step": {
       "prompt": "A section of a measuring tape runs from the 4 cm mark to the 11 cm mark. How long is the section in centimeters?",
       "answer": 7,
@@ -754,6 +834,7 @@
   "module-7-lesson-4": {
     "title": "Remove repeated selections",
     "teacher": "Ask the student to list the orders of a single pair. Check how many times an ordered count includes each pair.",
+    "source": "This lesson",
     "step": {
       "prompt": "A team selects Ana and Bo. How many orders can list these two people exactly once each?",
       "answer": 2,
@@ -770,6 +851,7 @@
   "module-7-lesson-5": {
     "title": "Update the counts after one draw",
     "teacher": "Ask the student to remove the first item. Check both the favorable count and the total count before multiplying probabilities.",
+    "source": "This lesson",
     "step": {
       "prompt": "A bag has 5 green beads and 4 white beads. A green bead is removed. If the next bead is drawn uniformly, what is the probability it is green?",
       "answer": 0.5,
@@ -786,6 +868,7 @@
   "module-7-lesson-6": {
     "title": "Count the overlap once",
     "teacher": "Ask the student to mark the shared region in a Venn diagram. Check how many times it occurs in the sum.",
+    "source": "This lesson",
     "step": {
       "prompt": "A club has 9 singers and 7 dancers. Exactly 3 members do both. When you add the two group sizes, how many extra counts come from those members?",
       "answer": 3,
@@ -802,6 +885,8 @@
   "module-7-lesson-7": {
     "title": "Restrict the sample space",
     "teacher": "Ask the student to underline the given condition. Check the size of that group before counting members who also meet the second condition.",
+    "source": "Integrated Math 1, Lesson 9.7",
+    "skillId": "math.us-hs.skill.calculate-a-conditional-relative-frequency-in-a-stated-direction",
     "step": {
       "prompt": "A shelf has 30 books. Of these, 12 are novels and 5 of the novels are mysteries. A book is known to be a novel. How many books are still possible?",
       "answer": 12,
@@ -816,8 +901,10 @@
     }
   },
   "module-7-lesson-8": {
-    "title": "Find a column total",
+    "title": "Read one cell before finding a column total",
     "teacher": "Ask the student to label the row and column categories. Check that the student adds counts from just the requested column.",
+    "source": "Integrated Math 1, Lesson 9.7",
+    "skillId": "math.us-hs.skill.read-a-joint-frequency-from-a-two-way-frequency-table",
     "step": {
       "prompt": "A table lists train and car trips in that order. The Monday row is (7, 13). The Tuesday row is (9, 16). How many car trips occurred on Tuesday?",
       "answer": 16,
@@ -834,11 +921,13 @@
   "module-8-lesson-1": {
     "title": "Read the output for a given input",
     "teacher": "Ask the student to label each coordinate as input or output. Check which coordinate belongs to the range.",
+    "source": "Integrated Math 1, Lesson 3.1",
+    "skillId": "math.us-hs.skill.express-a-relation-as-a-table-a-graph-a-mapping-and-a-set-of",
     "step": {
-      "prompt": "The ordered pair (−3, 8) is on the graph of y = h(x). What input gives this point?",
-      "answer": -3,
-      "hint": "An ordered pair on this graph has the form (x, h(x)).",
-      "explanation": "The first coordinate is the input. The input is −3."
+      "prompt": "The ordered pair (−3, 8) is on the graph of y = h(x). What is the output h(−3)?",
+      "answer": 8,
+      "hint": "Read the second coordinate of the pair.",
+      "explanation": "The first coordinate gives the input −3. The second gives the output h(−3) = 8."
     },
     "retry": {
       "prompt": "A function g consists of the pairs (−4, 6), (0, −4), (3, 6) and (7, 2). Find g(0).",
@@ -850,6 +939,8 @@
   "module-8-lesson-2": {
     "title": "Set the output to zero",
     "teacher": "Ask the student to draw an x-intercept. Check which coordinate is zero before solving for the other coordinate.",
+    "source": "Integrated Math 1, Lesson 3.4",
+    "skillId": "math.us-hs.skill.estimate-and-interpret-the-x-and-y-intercepts-of-a-function",
     "step": {
       "prompt": "The point (−7, b) is on the x-axis. What is b?",
       "answer": 0,
@@ -866,6 +957,8 @@
   "module-8-lesson-3": {
     "title": "Distinguish the minimum from its input",
     "teacher": "Ask the student to identify the lowest point. Check which coordinate gives the minimum function value.",
+    "source": "Integrated Math 1, Lesson 2.2",
+    "skillId": "math.us-hs.skill.solve-one-step-equations-involving-addition-subtraction-mult",
     "step": {
       "prompt": "For which real input x does (x + 6)² equal zero?",
       "answer": -6,
@@ -882,6 +975,7 @@
   "module-8-lesson-4": {
     "title": "Compare outputs at the same input",
     "teacher": "Ask the student to find both outputs separately. Check the order of subtraction against the question.",
+    "source": "Entry skill",
     "step": {
       "prompt": "At x = −2, a table gives f(−2) = 9 and g(−2) = 4. Find g(−2) − f(−2).",
       "answer": -5,
@@ -898,6 +992,8 @@
   "module-8-lesson-5": {
     "title": "Locate a point on the boundary line",
     "teacher": "Ask the student to replace the inequality sign with an equals sign. Check the signed product when the student substitutes the input.",
+    "source": "Integrated Math 1, Lesson 1.2",
+    "skillId": "math.us-hs.skill.evaluate-algebraic-expressions-by-substituting-given-values",
     "step": {
       "prompt": "A line has slope −3. For x = −4, what is the value of the slope term −3x?",
       "answer": 12,
@@ -914,6 +1010,8 @@
   "module-8-lesson-6": {
     "title": "Locate the integer below a negative input",
     "teacher": "Ask the student to mark the input on a number line. Check which neighboring integer satisfies the floor condition.",
+    "source": "Integrated Math 1, Lesson 4.6",
+    "skillId": "math.us-hs.skill.graph-greatest-integer-step-functions",
     "step": {
       "prompt": "A number line shows −3.4 between two consecutive integers. Which of the two integers is smaller?",
       "answer": -4,
@@ -930,6 +1028,8 @@
   "module-8-lesson-7": {
     "title": "Evaluate the inside input first",
     "teacher": "Ask the student to mark the input of the parent function. Check the order of the shift, the square and the outside operations.",
+    "source": "Integrated Math 1, Lesson 1.2",
+    "skillId": "math.us-hs.skill.evaluate-algebraic-expressions-by-substituting-given-values",
     "step": {
       "prompt": "A function uses f(x + 3). When x = −8, what number enters f?",
       "answer": -5,
@@ -946,6 +1046,8 @@
   "module-9-lesson-1": {
     "title": "Distribute before you combine terms",
     "teacher": "Ask the student to expand the product and underline the constant term before solving.",
+    "source": "Integrated Math 1, Lesson 1.4",
+    "skillId": "math.us-hs.skill.use-the-distributive-property-to-simplify-algebraic-expressi",
     "step": {
       "prompt": "Expand 5(x − 7). What is the constant term?",
       "answer": -35,
@@ -962,6 +1064,8 @@
   "module-9-lesson-2": {
     "title": "Use both signs in an absolute value equation",
     "teacher": "Ask for both possible values of the expression inside the absolute value bars. Check both solutions in the original equation.",
+    "source": "Integrated Math 1, Lesson 2.5",
+    "skillId": "math.us-hs.skill.solve-absolute-value-equations-of-the-form",
     "step": {
       "prompt": "The absolute value of t is 11. What is the negative value of t?",
       "answer": -11,
@@ -978,6 +1082,8 @@
   "module-9-lesson-3": {
     "title": "Keep the same order for both changes",
     "teacher": "Ask the student to mark the starting point. Check that the student subtracts its coordinates in both differences.",
+    "source": "Integrated Math 1, Lesson 4.2",
+    "skillId": "math.us-hs.skill.compute-the-slope-of-a-line-passing-through-two-given-points",
     "step": {
       "prompt": "A point moves from (−5, 8) to (2, 1). What is the signed change in x?",
       "answer": 7,
@@ -994,6 +1100,8 @@
   "module-9-lesson-4": {
     "title": "Find where two lines meet",
     "teacher": "Ask the student to plot both lines on one grid. Check that the marked point lies on each line.",
+    "source": "Integrated Math 1, Lesson 5.1",
+    "skillId": "math.us-hs.skill.find-an-additional-point-on-a-line",
     "step": {
       "prompt": "The point (−2, y) lies on the line y = 3x − 1. Find y.",
       "answer": -7,
@@ -1010,11 +1118,13 @@
   "module-9-lesson-5": {
     "title": "Eliminate one variable by addition",
     "teacher": "Ask the student to add the equations one column at a time. Check the signs of the two coefficients that cancel.",
+    "source": "Integrated Math 1, Lesson 7.3",
+    "skillId": "math.us-hs.skill.solve-systems-of-linear-equations-using-elimination-by-addit",
     "step": {
-      "prompt": "Add 4x + 3y and 5x − 3y. What is the coefficient of x in the sum?",
-      "answer": 9,
-      "hint": "Group the two x terms. Check what happens to the y terms.",
-      "explanation": "The y terms sum to zero. The x terms give (4 + 5)x = 9x."
+      "prompt": "Add the equations 4x + 3y = 21 and 5x − 3y = 6. What is the coefficient of y in the sum?",
+      "answer": 0,
+      "hint": "Add the signed coefficients of y. Keep the minus sign.",
+      "explanation": "The coefficient of y is 3 + (−3) = 0. The y terms cancel. The new equation is 9x = 27."
     },
     "retry": {
       "prompt": "Solve 3x + 2y = 19 and 2x − 2y = 6. Enter x.",
@@ -1026,6 +1136,8 @@
   "module-9-lesson-6": {
     "title": "Find the shared interval",
     "teacher": "Ask the student to mark both bounds for y at the given x. Check that both endpoints satisfy both inequalities. Ask which endpoint gives the least value of y.",
+    "source": "Integrated Math 1, Lesson 6.5",
+    "skillId": "math.us-hs.skill.graph-linear-inequalities-in-slope-intercept-form",
     "step": {
       "prompt": "If y ≥ 3x − 5 and x = 6, what is the lower bound for y?",
       "answer": 13,
@@ -1042,6 +1154,8 @@
   "module-9-lesson-7": {
     "title": "Evaluate the objective at each vertex",
     "teacher": "Ask the student to list all feasible vertices. Check the objective value at each point before comparing values.",
+    "source": "Integrated Math 1, Lesson 1.2",
+    "skillId": "math.us-hs.skill.evaluate-algebraic-expressions-by-substituting-given-values",
     "step": {
       "prompt": "Evaluate P = 2x + 5y at the point (3, 2).",
       "answer": 16,
@@ -1058,6 +1172,8 @@
   "module-9-lesson-8": {
     "title": "Substitute the known variable first",
     "teacher": "Ask the student to substitute the given value of z. Check how the student eliminates y from the remaining equations.",
+    "source": "Integrated Math 1, Lesson 1.2",
+    "skillId": "math.us-hs.skill.evaluate-algebraic-expressions-by-substituting-given-values",
     "step": {
       "prompt": "If x + y + 2z = 21 and z = 4, find x + y.",
       "answer": 13,
@@ -1074,6 +1190,8 @@
   "module-9-lesson-9": {
     "title": "Read both sides of an absolute value graph",
     "teacher": "Ask the student to mark the vertex and both intersections. Check that the student reads the horizontal coordinate on the left branch.",
+    "source": "Integrated Math 1, Lesson 4.7",
+    "skillId": "math.us-hs.skill.describe-translations-of-absolute-value-functions-from-equations",
     "step": {
       "prompt": "Find the x-coordinate of the vertex of y = |x + 6|.",
       "answer": -6,
@@ -1090,6 +1208,8 @@
   "module-10-lesson-1": {
     "title": "Count factors with the same base",
     "teacher": "Ask the student to expand each power and count the factors. Check that the base stays the same.",
+    "source": "Integrated Math 1, Lesson 8.2",
+    "skillId": "math.us-hs.skill.justify-equivalent-exponential-transformations-using-properties-of-exponents",
     "step": {
       "prompt": "How many factors of t are in t² · t · t · t?",
       "answer": 5,
@@ -1106,6 +1226,8 @@
   "module-10-lesson-2": {
     "title": "Cancel matching factors",
     "teacher": "Ask the student to show each pair of factors that cancels. Check which power remains in the numerator.",
+    "source": "Integrated Math 2, Lesson 10.1",
+    "skillId": "math.us-hs.skill.apply-the-product-rule-quotient-rule-and-power-rule-to-simpl",
     "step": {
       "prompt": "For t ≠ 0, divide t · t · t · t · t by t · t. How many factors of t remain in the numerator?",
       "answer": 3,
@@ -1122,6 +1244,8 @@
   "module-10-lesson-3": {
     "title": "Take the reciprocal of a positive power",
     "teacher": "Ask the student to calculate the positive power first. Check that its product with the proposed reciprocal is 1.",
+    "source": "Integrated Math 1, Lesson 1.3",
+    "skillId": "math.us-hs.skill.use-the-commutative-associative-identity-and-inverse-propert",
     "step": {
       "prompt": "What is the reciprocal of 16?",
       "answer": 0.0625,
@@ -1138,6 +1262,7 @@
   "module-10-lesson-4": {
     "title": "Use the denominator as the root index",
     "teacher": "Ask which integer root the denominator specifies. Then check what the numerator does to that root.",
+    "source": "Entry skill",
     "step": {
       "prompt": "What is the cube root of 125?",
       "answer": 5,
@@ -1154,6 +1279,7 @@
   "module-10-lesson-5": {
     "title": "Find a perfect square factor",
     "teacher": "Ask the student to factor the radicand into a perfect square and a remaining factor. Check the square root of the first factor.",
+    "source": "This lesson",
     "step": {
       "prompt": "What is the largest perfect square that divides 75?",
       "answer": 25,
@@ -1170,6 +1296,8 @@
   "module-10-lesson-6": {
     "title": "Combine coefficients of like radicals",
     "teacher": "Ask the student to identify the common radical. Check that only the coefficients are added.",
+    "source": "Integrated Math 1, Lesson 1.3",
+    "skillId": "math.us-hs.skill.use-the-commutative-associative-identity-and-inverse-propert",
     "step": {
       "prompt": "One term is √7. Write it as a√7. Enter a.",
       "answer": 1,
@@ -1186,6 +1314,7 @@
   "module-10-lesson-7": {
     "title": "Rewrite both sides with one base",
     "teacher": "Ask the student to write the constant as a power of the given base. Check the resulting linear equation for the exponents.",
+    "source": "This lesson",
     "step": {
       "prompt": "Find the exponent n in 2ⁿ = 64.",
       "answer": 6,
@@ -1202,6 +1331,8 @@
   "module-11-lesson-1": {
     "title": "Identify the linear terms",
     "teacher": "Ask the student to underline only terms with exponent 1. Check that each sign stays with its coefficient.",
+    "source": "Integrated Math 1, Lesson 1.2",
+    "skillId": "math.us-hs.skill.translate-between-algebraic-expressions-and-verbal-expressio",
     "step": {
       "prompt": "What is the coefficient of x in 7x² − 6x + 8?",
       "answer": -6,
@@ -1218,6 +1349,7 @@
   "module-11-lesson-2": {
     "title": "Multiply the signed coefficients",
     "teacher": "Ask the student which term produces x². Check the coefficient product and the exponent separately.",
+    "source": "Entry skill",
     "step": {
       "prompt": "Multiply −2x by 7x. Find the coefficient of x².",
       "answer": -14,
@@ -1234,6 +1366,8 @@
   "module-11-lesson-3": {
     "title": "Find both linear products",
     "teacher": "Ask the student to point to the two products of degree 1 before combining them.",
+    "source": "Integrated Math 2, Lesson 11.2",
+    "skillId": "math.us-hs.skill.multiply-polynomials-using-the-distributive-property-and-foi",
     "step": {
       "prompt": "In the product (x + 4)(x − 9), what is the coefficient of x in the product of the first x and −9?",
       "answer": -9,
@@ -1250,6 +1384,8 @@
   "module-11-lesson-4": {
     "title": "Count both cross products",
     "teacher": "Ask the student to write the square as two identical factors. Check how many times the signed cross product occurs.",
+    "source": "Integrated Math 2, Lesson 11.2",
+    "skillId": "math.us-hs.skill.multiply-polynomials-using-the-distributive-property-and-foi",
     "step": {
       "prompt": "In (x − 7)(x − 7), what is the coefficient of x in just one product x(−7)?",
       "answer": -7,
@@ -1266,6 +1402,7 @@
   "module-11-lesson-5": {
     "title": "Divide each term by the common factor",
     "teacher": "Ask the student to multiply the proposed factors back together. Check the leading term first.",
+    "source": "Entry skill",
     "step": {
       "prompt": "For x ≠ 0, write 28x² ÷ (4x) as kx. Enter k.",
       "answer": 7,
@@ -1282,6 +1419,7 @@
   "module-11-lesson-6": {
     "title": "Match the sum and product",
     "teacher": "Ask the student to list factor pairs of the constant and check their sums against the middle coefficient.",
+    "source": "Entry skill",
     "step": {
       "prompt": "Two positive integers have a product of 30. One integer is 5. Find the other integer.",
       "answer": 6,
@@ -1298,6 +1436,8 @@
   "module-11-lesson-7": {
     "title": "Recognize a difference of squares",
     "teacher": "Ask the student to write both terms as squares. Check that the two binomials have opposite constant terms.",
+    "source": "Integrated Math 2, Lesson 10.5",
+    "skillId": "math.us-hs.skill.simplify-radical-expressions",
     "step": {
       "prompt": "What is the positive square root of 121?",
       "answer": 11,
@@ -1314,6 +1454,8 @@
   "module-12-lesson-1": {
     "title": "Identify the signed linear coefficient",
     "teacher": "Ask the student to identify a and b before using −b/(2a). Check the sign of the numerator and the entire denominator.",
+    "source": "Integrated Math 1, Lesson 1.2",
+    "skillId": "math.us-hs.skill.translate-between-algebraic-expressions-and-verbal-expressio",
     "step": {
       "prompt": "In y = 4x² − 7x + 2, find the signed coefficient of x.",
       "answer": -7,
@@ -1330,6 +1472,8 @@
   "module-12-lesson-2": {
     "title": "Track the vertical shift",
     "teacher": "Ask the student to mark the vertex before and after the shift. Check which change affects its height.",
+    "source": "Integrated Math 1, Lesson 13.2",
+    "skillId": "math.us-hs.skill.translate-a-point-or-figure-by-a-given-vector",
     "step": {
       "prompt": "A point has y-coordinate 3. It moves down 8 units. Find its new y-coordinate.",
       "answer": -5,
@@ -1346,6 +1490,8 @@
   "module-12-lesson-3": {
     "title": "Set the output to zero",
     "teacher": "Ask the student to draw both crossings. Check the y-coordinate at each crossing and which input is positive.",
+    "source": "Integrated Math 1, Lesson 3.4",
+    "skillId": "math.us-hs.skill.estimate-and-interpret-the-x-and-y-intercepts-of-a-function",
     "step": {
       "prompt": "A point (−8, y) lies on the x-axis. Find y.",
       "answer": 0,
@@ -1362,6 +1508,8 @@
   "module-12-lesson-4": {
     "title": "Find the zero of each factor",
     "teacher": "Ask the student to factor the trinomial. Check each root by setting its factor equal to zero.",
+    "source": "Integrated Math 1, Lesson 2.2",
+    "skillId": "math.us-hs.skill.solve-one-step-equations-involving-addition-subtraction-mult",
     "step": {
       "prompt": "What value of x makes the factor x + 7 equal to zero?",
       "answer": -7,
@@ -1378,6 +1526,8 @@
   "module-12-lesson-5": {
     "title": "Practice completing the square",
     "teacher": "Ask the student to halve the signed coefficient of x. Check that the student squares this result to get the constant.",
+    "source": "Integrated Math 2, Lesson 11.7",
+    "skillId": "math.us-hs.skill.source-objective-2-3",
     "step": {
       "prompt": "In x² − 10x + c, find half of the coefficient of x.",
       "answer": -5,
@@ -1394,6 +1544,8 @@
   "module-12-lesson-6": {
     "title": "Keep both signs in the discriminant",
     "teacher": "Ask the student to show b² and 4ac on separate lines. Check how subtracting a negative product affects the result.",
+    "source": "Integrated Math 1, Lesson 1.2",
+    "skillId": "math.us-hs.skill.evaluate-algebraic-expressions-by-substituting-given-values",
     "step": {
       "prompt": "For 3x² + 7x − 2 = 0, find 4ac using the coefficients in ax² + bx + c = 0.",
       "answer": -24,
@@ -1410,6 +1562,8 @@
   "module-12-lesson-7": {
     "title": "Equate the two outputs",
     "teacher": "Ask the student why the y-values must agree at an intersection. Check both possible x-values in the line and the parabola.",
+    "source": "Integrated Math 1, Lesson 7.2",
+    "skillId": "math.us-hs.skill.substitute-an-isolated-expression-to-solve-a-one-solution-li",
     "step": {
       "prompt": "For y = x² and y = 2x + 7, write the intersection equation as x² − 2x + c = 0. Find c.",
       "answer": -7,
@@ -1426,6 +1580,8 @@
   "module-12-lesson-8": {
     "title": "Identify the constant in a quadratic model",
     "teacher": "Ask which point gives the constant term immediately. Check the substitution of the other two points into the same rule.",
+    "source": "Integrated Math 1, Lesson 1.2",
+    "skillId": "math.us-hs.skill.evaluate-algebraic-expressions-by-substituting-given-values",
     "step": {
       "prompt": "The model y = ax² + bx + c passes through (0, −6). Find c.",
       "answer": -6,
@@ -1442,6 +1598,8 @@
   "module-12-lesson-9": {
     "title": "Evaluate the inner function first",
     "teacher": "Ask which output becomes the next input. Check the order of the two substitutions.",
+    "source": "Integrated Math 1, Lesson 3.2",
+    "skillId": "math.us-hs.skill.evaluate-functions-at-numerical-inputs",
     "step": {
       "prompt": "For g(x) = x² − 3, find g(−2).",
       "answer": 1,
@@ -1458,6 +1616,7 @@
   "module-13-lesson-1": {
     "title": "Find the missing square",
     "teacher": "Ask the student to subtract the known square from 1. Check which sign of cosine the quadrant permits.",
+    "source": "This lesson",
     "step": {
       "prompt": "If sin θ = 5/13, find cos² θ as a fraction.",
       "answer": 0.8520710059171598,
@@ -1465,15 +1624,16 @@
       "explanation": "The square of 5/13 is 25/169. Thus cos² θ = 169/169 − 25/169 = 144/169."
     },
     "retry": {
-      "prompt": "For an acute angle α, sin α = 8/17. Find cos α as a fraction.",
-      "answer": 0.8823529411764706,
-      "hint": "Find cos² α with the Pythagorean identity. Choose the root that agrees with the angle.",
-      "explanation": "The identity gives cos² α = 1 − 64/289 = 225/289. Cosine is positive for an acute angle. Thus cos α = 15/17."
+      "prompt": "Angle α lies in quadrant III. If sin α = −8/17, find cos α. Enter a fraction.",
+      "answer": -0.8823529411764706,
+      "hint": "Find cos² α first. In quadrant III, is the point to the left or right of the vertical axis?",
+      "explanation": "The identity gives cos² α = 1 − 64/289 = 225/289. The point lies to the left of the vertical axis. Thus cos α = −15/17."
     }
   },
   "module-13-lesson-2": {
     "title": "Divide sine by cosine",
     "teacher": "Check the order of the quotient. Ask for a separate proof of the identity on its domain. One numerical example cannot verify an identity.",
+    "source": "Entry skill",
     "step": {
       "prompt": "Evaluate (7/11) ÷ (4/11). Enter a fraction.",
       "answer": 1.75,
@@ -1490,6 +1650,7 @@
   "module-13-lesson-3": {
     "title": "Choose the sign in the cosine difference identity",
     "teacher": "Ask the student to write both products in the identity. Check the sign between them and when the student squares the result.",
+    "source": "This lesson",
     "step": {
       "prompt": "In cos(A − B) = cos A cos B + k sin A sin B, which coefficient k makes this true for all angles A and B?",
       "answer": 1,
@@ -1506,6 +1667,7 @@
   "module-13-lesson-4": {
     "title": "Multiply the two trigonometric values",
     "teacher": "Ask the student to show the product of sine and cosine. Check where the factor of 2 enters the identity.",
+    "source": "Entry skill",
     "step": {
       "prompt": "For an acute angle α, sin α = 7/25 and cos α = 24/25. Find sin α · cos α as a fraction.",
       "answer": 0.2688,
@@ -1522,6 +1684,7 @@
   "module-13-lesson-5": {
     "title": "Locate both angles with the same sine",
     "teacher": "Ask the student to identify the sign of sine in each quadrant. Check both angles against the given interval.",
+    "source": "This lesson",
     "step": {
       "prompt": "An angle in quadrant II has a reference angle of 45°. Find the angle in degrees between 0° and 360°.",
       "answer": 135,

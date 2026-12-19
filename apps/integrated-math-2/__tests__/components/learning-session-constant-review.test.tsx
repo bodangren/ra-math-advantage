@@ -57,6 +57,7 @@ it("returns to the same question without submitting or revealing its answer", as
   expect(screen.queryByText("Practice completing the square")).toBeNull();
   submit("3");
   fireEvent.click(await screen.findByText("Practice completing the square"));
+  expect(screen.getByText("Integrated Math 2, Lesson 11.7")).toBeVisible();
   const half = screen.getByLabelText("Answer for this step");
   expect(screen.queryByLabelText("Answer for the new problem")).toBeNull();
   fireEvent.change(half, { target: { value: "5" } });
@@ -200,4 +201,38 @@ it("works through both practice questions after two numeric errors without submi
   expect(screen.getByText(/Try the checkpoint again/)).toHaveTextContent(review.retry.explanation);
   expect(screen.queryByText(/Correct\./)).toBeNull();
   expect(send).not.toHaveBeenCalled();
+});
+
+it("checks the named operation in the smaller question", () => {
+  expect(checks["module-7-lesson-8"].title).toMatch(/cell/);
+  expect(checks["module-8-lesson-1"].step.prompt).toMatch(/output/);
+  const elimination = checks["module-9-lesson-5"];
+  expect(elimination.source).toBe("Integrated Math 1, Lesson 7.3");
+  expect(elimination.step.prompt).toMatch(/coefficient of y/);
+  expect(elimination.step.answer).toBe(0);
+});
+
+it("starts a new review at the first step after a second scored checkpoint miss", async () => {
+  const request = vi
+    .fn()
+    .mockResolvedValueOnce(
+      Response.json({ score: 0, maxScore: 1, feedback: "Check again.", review }),
+    );
+  vi.stubGlobal("fetch", request);
+  showQuestion(true);
+  fireEvent.click(screen.getByText(review.title));
+  fireEvent.change(screen.getByLabelText("Answer for this step"), {
+    target: { value: String(review.step.answer) },
+  });
+  fireEvent.click(screen.getByRole("button", { name: "Check practice answer" }));
+  fireEvent.change(screen.getByLabelText("Answer for the new problem"), {
+    target: { value: "321" },
+  });
+  fireEvent.click(screen.getByRole("button", { name: "Check practice answer" }));
+  expect(screen.getByText(review.retry.hint)).toBeVisible();
+  submit("10");
+  await screen.findByText("Check again.");
+  expect(screen.queryByLabelText("Answer for the new problem")).toBeNull();
+  expect(screen.getByLabelText("Answer for this step")).toHaveValue("");
+  expect(screen.queryByText(review.retry.hint)).toBeNull();
 });

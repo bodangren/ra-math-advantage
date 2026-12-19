@@ -455,9 +455,9 @@
     "criteria": "Require four rules and both values in the correct order. Check the sign on the constant when subtracting g. A product of the functions does not represent a composition."
   },
   "module-13-lesson-1": {
-    "prompt": "The terminal side of θ lies in quadrant III and cos θ = −12/13. Use identities to find sin θ, tan θ, sec θ and csc θ. Justify each sign.",
-    "solution": "The Pythagorean identity gives sin² θ = 1 − 144/169 = 25/169. Both coordinates are negative in quadrant III, so sin θ = −5/13. The quotient of sine and cosine gives tan θ = 5/12. The reciprocals give sec θ = −13/12 and csc θ = −13/5.",
-    "criteria": "Check the quadrant, quotient and two reciprocals. The positive square root would put the terminal side in the wrong quadrant."
+    "prompt": "Use the unit circle to prove sin² θ + cos² θ = 1 for every angle θ. Then solve this problem. The terminal side of θ lies in quadrant III and cos θ = −12/13. Use identities to find sin θ, tan θ, sec θ and csc θ. Justify each sign.",
+    "solution": "The point (x, y) = (cos θ, sin θ) has distance 1 from the origin. Thus x² + y² = 1. Substitution gives cos² θ + sin² θ = 1 for all θ. The Pythagorean identity gives sin² θ = 1 − 144/169 = 25/169. Both coordinates are negative in quadrant III, so sin θ = −5/13. The quotient of sine and cosine gives tan θ = 5/12. The reciprocals give sec θ = −13/12 and csc θ = −13/5.",
+    "criteria": "Check the proof and the application separately. Require the radius and both coordinates in the proof. A numerical example alone cannot prove an identity. Check the quadrant, quotient and two reciprocals. The positive square root would put the terminal side in the wrong quadrant."
   },
   "module-13-lesson-2": {
     "prompt": "Prove that (1 − cos² θ)/sin θ = sin θ by transforming the left side. State the common domain. Explain why testing a single angle cannot prove the identity.",

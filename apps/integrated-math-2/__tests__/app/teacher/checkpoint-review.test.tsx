@@ -81,8 +81,9 @@ it("shows the task and a separate teacher key only for assigned, published lesso
 });
 
 it("keeps lesson codes, possible checks and repeated attempts with the applicable answer", async () => {
-  const prompt = questions["module-1-lesson-1"].prompt;
-  const guidance = reviews["module-1-lesson-1"].teacher;
+  const prompt = questions["module-9-lesson-5"].prompt;
+  const review = reviews["module-9-lesson-5"];
+  const guidance = reviews["module-9-lesson-5"].teacher;
   const base = { activity: "Checkpoint", maxScore: 1, submittedAt: 10, feedback: "" };
   fetchInternalQuery.mockResolvedValueOnce({
     name: "Student",
@@ -103,6 +104,12 @@ it("keeps lesson codes, possible checks and repeated attempts with the applicabl
         prompt,
         checkpoint: {
           guidance,
+          check: {
+            source: "Integrated Math 1, Lesson 7.3",
+            prompt: review.step.prompt,
+            explanation: review.step.explanation,
+            skillId: review.skillId,
+          },
           standards: [
             { code: "G-CO.C.9", isPrimary: true },
             { code: "G-CO.C.10", isPrimary: false },
@@ -127,6 +134,12 @@ it("keeps lesson codes, possible checks and repeated attempts with the applicabl
   expect(row("5").getByText(/does not establish mastery/)).toBeVisible();
   expect(row("5").getByText("Possible skill to check")).toBeVisible();
   expect(row("5").getByText(guidance)).toBeVisible();
+  expect(row("5").getByText("Integrated Math 1, Lesson 7.3")).toBeVisible();
+  expect(row("5").getByText(review.step.prompt)).toBeVisible();
+  expect(row("4").queryByText(review.step.prompt)).toBeNull();
+  fireEvent.click(row("5").getByText("Worked step"));
+  expect(row("5").getByText(review.step.explanation)).toBeVisible();
+  expect(row("5").getByText(review.skillId)).toBeVisible();
   expect(row("5").queryByText(/Repeated attempt/)).toBeNull();
   expect(row("4").getByText(/Repeated attempt/)).toBeVisible();
   expect(

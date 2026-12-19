@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import questions from "../../curriculum/questions.json";
-import { gradeQuestion } from "../../lib/practice/question";
+import { gradeQuestion,questionSchema } from "../../lib/practice/question";
 
 it("uses two different ungraded questions for each checkpoint without reusing its answer",()=>{
   type Task={prompt:string,answer:number,explanation:string,hint:string};
@@ -25,4 +25,29 @@ it("uses two different ungraded questions for each checkpoint without reusing it
       expect(gradeQuestion({...t,kind:"numeric"},String(question.answer)).score,slug).toBe(0);
     }
   }
+});
+
+it("requires a general proof on paper and a separate signed value at the 13.1 checkpoint", () => {
+  const read = (file: string) =>
+    JSON.parse(
+      readFileSync(new URL("../../curriculum/" + file + ".json", import.meta.url), "utf8"),
+    );
+  const slug = "module-13-lesson-1";
+  const task = read("independent-paper")[slug];
+  const item = questionSchema.parse(questions[slug]);
+  expect(task.prompt).toMatch(/prove.*sin².*cos²/i);
+  expect(task.solution).toContain("x² + y² = 1");
+  expect(task.criteria).toMatch(/proof.*separately/);
+  const source = readFileSync(new URL("../../curriculum/modules/" + slug, import.meta.url), "utf8");
+  expect(source).toContain("x² + y² = 1");
+  expect(item.prompt).toContain("quadrant II");
+  expect(item.prompt).toContain("12/37");
+  expect(source).not.toContain("12/37");
+  expect(gradeQuestion(item, "-35/37").score).toBe(1);
+  expect(gradeQuestion(item, "35/37").score).toBe(0);
+  const retry = read("checkpoint-review")[slug].retry;
+  expect(retry.prompt).toContain("quadrant III");
+  expect(gradeQuestion(questionSchema.parse({ ...retry, kind: "numeric" }), "-15/17").score).toBe(
+    1,
+  );
 });

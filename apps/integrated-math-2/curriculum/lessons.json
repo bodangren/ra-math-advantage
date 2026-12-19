@@ -5741,7 +5741,7 @@
         "phaseNumber": 3,
         "title": "Explore: Identities and the Unit Circle",
         "phaseType": "explore",
-        "markdown": "Trigonometric identities hold for all values where both sides are defined. Just as simplifying algebraic expressions makes computation easier, simplifying trigonometric expressions reveals underlying relationships between functions.\n\nInquiry Question:\nHow can you determine which reciprocal or quotient identity to apply when simplifying a given expression?"
+        "markdown": "Mark the point (x, y) at angle θ on the unit circle. Its distance from the origin is 1. The distance formula gives x² + y² = 1. Substitute x = cos θ and y = sin θ to get cos² θ + sin² θ = 1. This argument works for every angle, including angles on the axes.\n\nInquiry Question:\nIf you know sin θ, how does the quadrant help you choose the sign of cos θ?"
       },
       {
         "phaseNumber": 4,

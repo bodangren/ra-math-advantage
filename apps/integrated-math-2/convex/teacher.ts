@@ -54,6 +54,14 @@ export const getStudentEvidence = internalQuery({
             standards: lessonStandardList,
             retry: v.boolean(),
             guidance: v.optional(v.string()),
+            check: v.optional(
+              v.object({
+                source: v.string(),
+                skillId: v.optional(v.string()),
+                prompt: v.string(),
+                explanation: v.string(),
+              }),
+            ),
           }),
         ),
         independent: v.optional(
@@ -135,7 +143,19 @@ export const getStudentEvidence = internalQuery({
               detail = {
                 standards: await lessonStandards(ctx, version._id),
                 retry: row.submissionData.attemptNumber > 1,
-                ...(row.score === 0 ? { guidance: guide.teacher } : {}),
+                ...(row.score === 0
+                  ? {
+                      guidance: guide.teacher,
+                      check: {
+                        source: guide.source,
+                        ...("skillId" in guide && typeof guide.skillId === "string"
+                          ? { skillId: guide.skillId }
+                          : {}),
+                        prompt: guide.step.prompt,
+                        explanation: guide.step.explanation,
+                      },
+                    }
+                  : {}),
               };
             }
           }
