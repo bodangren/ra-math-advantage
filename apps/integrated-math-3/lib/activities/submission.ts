@@ -161,14 +161,26 @@ export interface SubmitActivityInput {
 }
 
 export interface LessonPracticeReceipt {
-  review?: "divide" | "constant" | "balance" | "shift" | "imaginary" | "branches";
+  review?: keyof typeof reviewChecks;
   answers: Record<string, unknown>;
   parts: { partId: string; isCorrect: boolean }[];
   score: number;
   maxScore: number;
 }
 
-export const reviewChecks: Record<NonNullable<LessonPracticeReceipt["review"]>, string> = {
+export const reviewChecks = {
+  discriminant:
+    "IM2 Lesson 12.6. Check the signed coefficients. Ask for b² and 4ac separately before the subtraction.",
+  negate: "Ask for the opposite of b. Check the sign when b is negative.",
+  radical:
+    "Ask for the largest square factor of the absolute value of the discriminant. Check the remaining factor separately.",
+  denominator: "IM2 Lesson 12.6. Ask for a with its sign. Check the value of 2a.",
+  quotient: "Ask the student to divide −b by 2a. Check the sign and the reduced fraction.",
+  rootCoefficients: "Ask the student to divide the radical coefficient by 2a and use both signs.",
+  realCount:
+    "IM2 Lesson 12.6. Check how positive, zero and negative discriminants affect the number of distinct real roots.",
+  rootType:
+    "For integer coefficients, check the sign of the discriminant first. For a positive value, test whether it is a perfect square.",
   divide: "Ask the student to divide every term by the leading coefficient. Check the signs.",
   constant:
     "IM2 Lesson 12.5. Ask the student to square half the coefficient of x. Check by expanding the binomial.",

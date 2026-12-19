@@ -1709,6 +1709,34 @@ describe("dated Independent evidence for the student standards report", () => {
     ];
     for (const tables of invalidTables) expect((await detail(tables))?.history).toEqual([]);
   });
+  it("shows only the first wrong formula step for the associated target", async () => {
+    const stable = "math.im3.lesson.1.6.example-3.independent";
+    const practice = AUTHORED_LESSON_EXAMPLES["1.6"].find((e) => e.number === 3)!.independent;
+    const answers = {
+      discriminant: -60,
+      "negated-b": 12,
+      "radical-factor": 2,
+      radicand: 15,
+      denominator: 3,
+      "real-part": 4,
+      "positive-imaginary-root": "2/3",
+      "negative-imaginary-root": "-2/3",
+    };
+    const parts = gradeLesson11Practice(practice, answers, true).reverse();
+    const result = await detail({
+      activities: [{ ...activity, stableActivityId: stable }],
+      practice_items: [{ ...item, practiceItemId: stable, variantKey: stable }],
+      practice_variants: [
+        { ...variant, variantKey: stable, objectiveIds: [credit.assigned["1.6-3"]] },
+      ],
+      activity_submissions: [
+        { ...row, submissionData: { ...data, answers, parts }, score: 4, maxScore: 8 },
+      ],
+    });
+    expect(result?.history).toMatchObject([
+      { lesson: "1.6", example: 3, review: "denominator", score: 4 },
+    ]);
+  });
   it("can read complete rubric results for each assigned Independent activity", async () => {
     for (const [key, skillId] of Object.entries(credit.assigned)) {
       const [lesson, example] = key.split("-");

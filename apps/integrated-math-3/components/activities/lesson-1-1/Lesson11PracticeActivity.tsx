@@ -1711,7 +1711,13 @@ export function Lesson11PracticeActivity({
           {receipt ? `Score ${receipt.score} of ${receipt.maxScore}` : "Responses submitted."}
         </p>
       )}
-      {receipt?.review && <QuadraticReview step={receipt.review} />}
+      {mode === "practice" && receipt?.review && (
+        <QuadraticReview
+          key={`${activityId}:${receipt.review}`}
+          step={receipt.review}
+          parts={receipt.parts}
+        />
+      )}
     </form>
   );
 }

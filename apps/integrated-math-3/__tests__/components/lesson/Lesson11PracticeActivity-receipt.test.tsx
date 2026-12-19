@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { Lesson11PracticeActivity } from "@/components/activities/lesson-1-1/Lesson11PracticeActivity";
 
@@ -157,6 +157,218 @@ describe("lesson practice receipt", () => {
       expect(screen.getByLabelText("First answer")).toBeDisabled();
       expect(restored).toHaveBeenCalledOnce();
       expect(fetchReceipt).toHaveBeenCalledWith("/api/activities/submit?activityId=one");
+    } finally {
+      fetchReceipt.mockRestore();
+    }
+  });
+});
+
+describe("Lesson 1.6 extra practice", () => {
+  const cases = [
+    [
+      "discriminant",
+      "center",
+      "Check the discriminant",
+      [
+        ["b²", "4"],
+        ["4ac", "-48"],
+        ["Discriminant D", "52"],
+      ],
+    ],
+    ["negate", "center", "Check the sign of −b", [["Value of −b", "7"]]],
+    [
+      "denominator",
+      "positive-imaginary-root",
+      "Check the denominator",
+      [
+        ["Coefficient a", "-3"],
+        ["Value of 2a", "-6"],
+      ],
+    ],
+    [
+      "radical",
+      "center",
+      "Simplify the radical",
+      [
+        ["Largest square factor", "36"],
+        ["Factor m", "6"],
+        ["Radicand r", "5"],
+      ],
+    ],
+    [
+      "radical",
+      "positive-imaginary-root",
+      "Simplify the radical",
+      [
+        ["Largest square factor", "36"],
+        ["Factor m", "6"],
+        ["Radicand r", "5"],
+      ],
+    ],
+    ["quotient", "positive-imaginary-root", "Divide the first term", [["Value of p", "-7/4"]]],
+    [
+      "rootCoefficients",
+      "center",
+      "Check both coefficients",
+      [
+        ["Positive k", "3/4"],
+        ["Negative k", "-3/4"],
+      ],
+    ],
+    [
+      "rootCoefficients",
+      "positive-imaginary-root",
+      "Check both coefficients",
+      [
+        ["Positive k", "3/4"],
+        ["Negative k", "-3/4"],
+      ],
+    ],
+    [
+      "realCount",
+      "square-count",
+      "Count the distinct real roots",
+      [
+        ["D = 0", "1"],
+        ["D = −12", "0"],
+        ["D = 25", "2"],
+        ["D = 13", "2"],
+      ],
+    ],
+    [
+      "rootType",
+      "square-count",
+      "Classify the roots",
+      [
+        ["D = 0", "One repeated rational root"],
+        ["D = −12", "Two nonreal conjugates"],
+        ["D = 25", "Two distinct rational roots"],
+        ["D = 13", "Two irrational real roots"],
+      ],
+    ],
+  ] as const;
+  it.each(cases)(
+    "checks %s and returns to %s without additional credit",
+    async (review, marker, title, answers) => {
+      const submit = vi.fn().mockResolvedValue({
+        ...receipt,
+        review,
+        parts: [
+          { partId: marker, isCorrect: true },
+          { partId: "second", isCorrect: false },
+        ],
+      });
+      const complete = vi.fn();
+      render(
+        <Lesson11PracticeActivity
+          activityId="one"
+          mode="practice"
+          fields={fields}
+          onSubmit={submit}
+          onComplete={complete}
+        />,
+      );
+      fireEvent.change(screen.getByLabelText("First answer"), { target: { value: "7" } });
+      fireEvent.change(screen.getByLabelText("Second answer"), { target: { value: "4" } });
+      fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+      const panel = within(await screen.findByRole("region", { name: "Extra practice" }));
+      expect(panel.getByText(title)).toBeVisible();
+      if (review === "radical") {
+        expect(panel.getByText(marker === "center" ? /√180/ : /√\(−180\)/)).toBeVisible();
+      }
+      const check = panel.getByRole("button", { name: "Check step" });
+      expect(check).toBeDisabled();
+      const enter = (label: string, value: string) =>
+        fireEvent.change(panel.getByLabelText(label), { target: { value } });
+      for (const [label, value] of answers) enter(label, value);
+      for (const [label, value] of answers) {
+        const incorrect =
+          review === "rootType"
+            ? value === "Two nonreal conjugates"
+              ? "Two distinct rational roots"
+              : "Two nonreal conjugates"
+            : "9";
+        enter(label, incorrect);
+        fireEvent.click(check);
+        expect(panel.getByRole("status")).toBeVisible();
+        expect(panel.getByText(title)).toBeVisible();
+        enter(label, value);
+      }
+      fireEvent.click(check);
+      const nonreal = marker === "positive-imaginary-root";
+      const classify = marker === "square-count";
+      const solve = panel.getByRole("button", { name: "Check solution" });
+      expect(solve).toBeDisabled();
+      if (classify) {
+        expect(panel.getByText(/2x² − 6x \+ 1 = 0/)).toBeVisible();
+        enter("Discriminant D", "28");
+        enter("Number of distinct real roots", "2");
+        enter("Root type", "Two distinct rational roots");
+      } else {
+        expect(panel.getByText(nonreal ? /4x² \+ 6x \+ 5 = 0/ : /2x² − 6x − 5 = 0/)).toBeVisible();
+        enter("Discriminant D", nonreal ? "-44" : "76");
+        enter("Value of −b", nonreal ? "-6" : "6");
+        enter("Value of 2a", nonreal ? "8" : "4");
+        enter("Factor m", "2");
+        enter("Radicand r", nonreal ? "11" : "19");
+        enter("Value of p", nonreal ? "-3/4" : "3/2");
+        enter("Positive k", nonreal ? "1/4" : "1/2");
+        enter("Negative k", nonreal ? "1/4" : "1/2");
+      }
+      fireEvent.click(solve);
+      expect(panel.getByRole("status")).toBeVisible();
+      if (classify) enter("Root type", "Two irrational real roots");
+      else enter("Negative k", nonreal ? "-1/4" : "-1/2");
+      fireEvent.click(solve);
+      expect(
+        panel.getByText(
+          classify
+            ? /28.*two irrational real roots/
+            : nonreal
+              ? /−3\/4 ± i√11\/4/
+              : /3\/2 ± √19\/2/,
+        ),
+      ).toBeVisible();
+      expect(screen.getByText("Score 1 of 2")).toBeVisible();
+      expect(submit).toHaveBeenCalledOnce();
+      expect(complete).toHaveBeenCalledOnce();
+    },
+  );
+
+  it("restores the classification review and resets the optional check on a mode change", async () => {
+    const restored = vi.fn();
+    const fetchReceipt = vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
+      new Response(
+        JSON.stringify({
+          receipt: {
+            ...receipt,
+            review: "discriminant",
+            parts: [
+              { partId: "square-count", isCorrect: true },
+              { partId: "zero-d", isCorrect: false },
+            ],
+          },
+        }),
+      ),
+    );
+    try {
+      const props = { activityId: "one", fields, onSubmissionRestored: restored };
+      const view = render(<Lesson11PracticeActivity {...props} mode="practice" />);
+      expect(await screen.findByText("Check the discriminant")).toBeVisible();
+      for (const [label, value] of [
+        ["b²", "4"],
+        ["4ac", "-48"],
+        ["Discriminant D", "52"],
+      ]) {
+        fireEvent.change(screen.getByLabelText(label), { target: { value } });
+      }
+      fireEvent.keyDown(screen.getByLabelText("Discriminant D"), { key: "Enter" });
+      expect(screen.getByText(/2x² − 6x \+ 1 = 0/)).toBeVisible();
+      view.rerender(<Lesson11PracticeActivity {...props} mode="guided" />);
+      expect(screen.queryByRole("region", { name: "Extra practice" })).toBeNull();
+      expect(screen.queryByText(/2x² − 6x \+ 1 = 0/)).toBeNull();
+      expect(restored).toHaveBeenCalledOnce();
+      expect(fetchReceipt).toHaveBeenCalledOnce();
     } finally {
       fetchReceipt.mockRestore();
     }

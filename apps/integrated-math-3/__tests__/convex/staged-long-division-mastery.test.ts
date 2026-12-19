@@ -1,3 +1,5 @@
+import { lesson16Examples } from "@/curriculum/lesson-1-6-revised";
+import { reviewChecks } from "@/lib/activities/submission";
 import { getFunctionName, type FunctionReference } from "convex/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { KnowledgeSpaceNode } from "@math-platform/knowledge-space-core";
@@ -293,6 +295,66 @@ describe("isolated staged long-division evidence", () => {
     expect(setup.scheduled).toHaveLength(1);
     expect(setup.rows("student_competency")).toEqual([]);
   });
+
+  const common = [
+    ["discriminant", "discriminant"],
+    ["negated-b", "negate"],
+    ["radical-factor", "radical"],
+    ["radicand", "radical"],
+    ["denominator", "denominator"],
+  ] as const;
+  for (const [number, checks] of [
+    [
+      2,
+      [
+        ...common,
+        ["center", "quotient"],
+        ["root-1", "rootCoefficients"],
+        ["root-2", "rootCoefficients"],
+      ],
+    ],
+    [
+      3,
+      [
+        ...common,
+        ["real-part", "quotient"],
+        ["positive-imaginary-root", "rootCoefficients"],
+        ["negative-imaginary-root", "rootCoefficients"],
+      ],
+    ],
+    [
+      4,
+      ["square", "nonsquare", "zero", "negative"].flatMap((kind) => [
+        [kind + "-d", "discriminant"],
+        [kind + "-count", "realCount"],
+        [kind + "-type", "rootType"],
+      ]),
+    ],
+  ] as const) {
+    const fields = lesson16Examples.find((example) => example.number === number)!.independent
+      .fields;
+    const valid = Object.fromEntries(
+      fields.map((f) => [f.id, String(Array.isArray(f.answer) ? f.answer[0] : f.answer)]),
+    );
+    for (const [part, review] of [...checks, ["complete", undefined], ["blank", undefined]]) {
+      it("restores the exact Lesson 1.6 Example " + number + " check for " + part, async () => {
+        const setup = fixture();
+        setup.rows("activities")[0].stableActivityId =
+          "math.im3.lesson.1.6.example-" + number + ".independent";
+        const response = { ...valid };
+        if (part === "blank") response[fields[0].id] = " ";
+        else if (part && part !== "complete") response[part] = "999";
+        const result = await (await POST(submissionRequest(response))).json();
+        expect(result.success).toBe(true);
+        expect(result.receipt.score).toBe(fields.length - Number(part !== "complete"));
+        expect(result.receipt.review).toBe(review);
+        if (review) expect(reviewChecks[review as keyof typeof reviewChecks]).toBeTruthy();
+        expect((await (await GET(receiptRequest())).json()).receipt).toEqual(result.receipt);
+        expect(setup.rows("activity_submissions")).toHaveLength(1);
+        expect(setup.rows("student_competency")).toEqual([]);
+      });
+    }
+  }
 
   it("does not diagnose a missing response as a prerequisite error", async () => {
     const setup = fixture();
