@@ -20,7 +20,12 @@ export default function LoginPage() {
 
     try {
       await signIn(username, password);
-      router.push("/student/dashboard");
+      const lesson = new URLSearchParams(window.location.search).get("redirect");
+      router.push(
+        lesson && /^\/curriculum\/module-[1-9]\d*-lesson-[1-9]\d*$/.test(lesson)
+          ? lesson
+          : "/student/dashboard",
+      );
     } catch (err) {
       setError(err instanceof Error ? err.message : "Login failed");
     } finally {

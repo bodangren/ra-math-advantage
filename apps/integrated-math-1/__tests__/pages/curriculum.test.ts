@@ -21,6 +21,13 @@ it("lists all 93 lessons in module order with the titles from the 14 lesson seed
   render(CurriculumPage());
   const titles = screen.getAllByText(/^\d+-\d+ /).map((row) => row.textContent);
   expect(titles).toEqual(lessons);
+  const links = screen.getAllByRole("link");
+  expect(links.map((link) => link.textContent)).toEqual(lessons);
+  for (const link of links) {
+    const [unit, number] = link.textContent!.split(" ")[0].split("-");
+    expect(link).toHaveAttribute("href", `/curriculum/module-${unit}-lesson-${number}`);
+    expect(document.getElementById("module-" + unit)).toContainElement(link);
+  }
   expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(14);
   expect(screen.getByText(/14 modules, 93 lessons/)).toBeVisible();
   expect(screen.queryByText(/normal distributions/i)).toBeNull();

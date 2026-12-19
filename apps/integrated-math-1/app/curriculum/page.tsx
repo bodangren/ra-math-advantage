@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const units = [
   {
     number: 1,
@@ -15,7 +17,8 @@ const units = [
   {
     number: 2,
     title: "Equations in One Variable",
-    description: "Writing, solving, and applying one-step, multi-step, and absolute value equations.",
+    description:
+      "Writing, solving, and applying one-step, multi-step, and absolute value equations.",
     lessons: [
       "2-1 Writing and Interpreting Equations",
       "2-2 Solving One-Step Equations",
@@ -42,7 +45,8 @@ const units = [
   {
     number: 4,
     title: "Linear and Nonlinear Functions",
-    description: "Graphing linear functions, slope, slope-intercept form, sequences, and piecewise functions.",
+    description:
+      "Graphing linear functions, slope, slope-intercept form, sequences, and piecewise functions.",
     lessons: [
       "4-1 Graphing Linear Functions",
       "4-2 Rate of Change and Slope",
@@ -69,7 +73,8 @@ const units = [
   {
     number: 6,
     title: "Linear Inequalities",
-    description: "Solving and graphing one-step, multi-step, compound, and absolute value inequalities.",
+    description:
+      "Solving and graphing one-step, multi-step, compound, and absolute value inequalities.",
     lessons: [
       "6-1 Solving One-Step Inequalities",
       "6-2 Solving Multi-Step Inequalities",
@@ -81,7 +86,8 @@ const units = [
   {
     number: 7,
     title: "Systems of Linear Equations and Inequalities",
-    description: "Solving systems by graphing, substitution, and elimination; systems of inequalities.",
+    description:
+      "Solving systems by graphing, substitution, and elimination; systems of inequalities.",
     lessons: [
       "7-1 Graphing Systems of Equations",
       "7-2 Substitution",
@@ -93,7 +99,8 @@ const units = [
   {
     number: 8,
     title: "Exponential Functions",
-    description: "Exponential functions, transformations, writing expressions, geometric sequences, and recursive formulas.",
+    description:
+      "Exponential functions, transformations, writing expressions, geometric sequences, and recursive formulas.",
     lessons: [
       "8-1 Exponential Functions",
       "8-2 Transformations of Exponential Functions",
@@ -106,7 +113,8 @@ const units = [
   {
     number: 9,
     title: "Statistics",
-    description: "Measures of center and spread, distributions, data comparisons, and categorical data.",
+    description:
+      "Measures of center and spread, distributions, data comparisons, and categorical data.",
     lessons: [
       "9-1 Measures of Center",
       "9-2 Representing Data",
@@ -120,7 +128,8 @@ const units = [
   {
     number: 10,
     title: "Tools of Geometry",
-    description: "Points, lines, planes, segments, distance, coordinate plane, midpoints, and bisectors.",
+    description:
+      "Points, lines, planes, segments, distance, coordinate plane, midpoints, and bisectors.",
     lessons: [
       "10-1 The Geometric System",
       "10-2 Points, Lines, and Planes",
@@ -149,7 +158,8 @@ const units = [
   {
     number: 12,
     title: "Logical Arguments and Line Relationships",
-    description: "Conjectures, conditionals, deductive reasoning, proofs, parallel lines, and perpendiculars.",
+    description:
+      "Conjectures, conditionals, deductive reasoning, proofs, parallel lines, and perpendiculars.",
     lessons: [
       "12-1 Conjectures and Counterexamples",
       "12-2 Statements, Conditionals, and Biconditionals",
@@ -179,7 +189,8 @@ const units = [
   {
     number: 14,
     title: "Triangles and Congruence",
-    description: "Triangle angles, congruence criteria, proofs, right triangles, and isosceles/equilateral properties.",
+    description:
+      "Triangle angles, congruence criteria, proofs, right triangles, and isosceles/equilateral properties.",
     lessons: [
       "14-1 Angles of Triangles",
       "14-2 Congruent Triangles",
@@ -200,43 +211,59 @@ export default function CurriculumPage() {
         <span className="section-label mb-4 inline-block">Curriculum</span>
         <h1
           className="text-primary-text mb-4 font-display"
-          style={{ fontSize: 'clamp(28px, 4vw, 44px)', fontWeight: 700, lineHeight: 1.10, letterSpacing: '-1px' }}
+          style={{
+            fontSize: "clamp(28px, 4vw, 44px)",
+            fontWeight: 700,
+            lineHeight: 1.1,
+            letterSpacing: "-1px",
+          }}
         >
           Integrated Math 1 Curriculum
         </h1>
         <p className="text-secondary-text text-lg max-w-2xl">
-          {units.length} modules, {lessonCount} lessons covering algebra, functions, statistics, and geometry.
+          {units.length} modules, {lessonCount} lessons covering algebra, functions, statistics, and
+          geometry.
+        </p>
+        <p className="mt-2 text-sm">
+          Sign in to read the published lesson notes and Common Core standards.
         </p>
       </div>
 
       <div className="space-y-8">
         {units.map((unit) => (
-          <div key={unit.number} className="card-surface p-6">
-            <div className="flex items-center gap-3 mb-4">
+          <div
+            key={unit.number}
+            id={`module-${unit.number}`}
+            className="card-surface scroll-mt-24 p-5 sm:p-6"
+          >
+            <div className="flex flex-wrap items-center gap-3 mb-4">
               <span
                 className="flex items-center justify-center w-8 h-8 rounded-md text-sm font-bold text-white shrink-0"
                 style={{ backgroundColor: "#B14C00" }}
               >
                 {unit.number}
               </span>
-              <h2 className="text-primary-text font-display" style={{ fontSize: '20px', fontWeight: 600 }}>
+              <h2
+                className="text-primary-text font-display"
+                style={{ fontSize: "20px", fontWeight: 600 }}
+              >
                 {unit.title}
               </h2>
               <span className="text-muted-text text-sm font-mono-num ml-auto">
                 {unit.lessons.length} lessons
               </span>
             </div>
-            <p className="text-secondary-text text-sm mb-4 leading-relaxed">
-              {unit.description}
-            </p>
+            <p className="text-secondary-text text-sm mb-4 leading-relaxed">{unit.description}</p>
             <div className="grid gap-1 sm:grid-cols-2 lg:grid-cols-3">
               {unit.lessons.map((lesson, i) => (
-                <div
-                  key={i}
-                  className="text-sm text-muted-text py-1.5 px-2 rounded-md hover:bg-surface-light transition-colors"
+                <Link
+                  key={lesson}
+                  href={`/curriculum/module-${unit.number}-lesson-${i + 1}`}
+                  prefetch={false}
+                  className="text-sm text-foreground py-3 px-2 rounded-md underline decoration-brand/50 underline-offset-4 hover:text-primary hover:bg-secondary focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   {lesson}
-                </div>
+                </Link>
               ))}
             </div>
           </div>
