@@ -3,7 +3,7 @@
     "course": "im2",
     "description": "Current standard alignment review queue",
     "totalPlaceholderStandards": 0,
-    "totalKnownStandards": 72,
+    "totalKnownStandards": 74,
     "nodesToReview": 606
   },
   "items": [
@@ -2856,50 +2856,74 @@
       "reason": "The teaching alignment requires review against the source lesson."
     },
     {
-      "edgeId": "math.alignment.im2-example-4-7-027-to-ccss-f-tf-a-1",
+      "edgeId": "math.alignment.im2-example-4-7-027-to-ccss-g-srt-d-11",
       "nodeId": "math.im2.example.4.7.027",
-      "standardId": "math.standard.ccss.f-tf-a-1",
+      "standardId": "math.standard.ccss.g-srt-d-11",
       "title": "Examples 1 and 2 \u2014 Find the Value of x",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
       "reason": "The teaching alignment requires review against the source lesson."
     },
     {
-      "edgeId": "math.alignment.im2-example-4-7-027-to-ccss-g-srt-c-8",
+      "edgeId": "math.alignment.im2-example-4-7-027-to-ccss-8-g-a-5",
       "nodeId": "math.im2.example.4.7.027",
-      "standardId": "math.standard.ccss.g-srt-c-8",
+      "standardId": "math.standard.ccss.8-g-a-5",
       "title": "Examples 1 and 2 \u2014 Find the Value of x",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
       "reason": "The teaching alignment requires review against the source lesson."
     },
     {
-      "edgeId": "math.alignment.im2-example-4-8-032-to-ccss-g-srt-c-8",
-      "nodeId": "math.im2.example.4.8.032",
-      "standardId": "math.standard.ccss.g-srt-c-8",
-      "title": "Examples 1 and 2 \u2014 Find the Value of x",
+      "edgeId": "math.alignment.im2-example-4-7-029-to-ccss-g-srt-d-11",
+      "nodeId": "math.im2.example.4.7.029",
+      "standardId": "math.standard.ccss.g-srt-d-11",
+      "title": "Examples 4-6 \u2014 Ambiguous Case",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
       "reason": "The teaching alignment requires review against the source lesson."
     },
     {
-      "edgeId": "math.alignment.im2-example-4-8-032-to-ccss-n-cn-a-2",
-      "nodeId": "math.im2.example.4.8.032",
-      "standardId": "math.standard.ccss.n-cn-a-2",
-      "title": "Examples 1 and 2 \u2014 Find the Value of x",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-example-4-8-034-to-ccss-g-srt-c-8",
-      "nodeId": "math.im2.example.4.8.034",
-      "standardId": "math.standard.ccss.g-srt-c-8",
+      "edgeId": "math.alignment.im2-example-4-7-030-to-ccss-g-srt-d-11",
+      "nodeId": "math.im2.example.4.7.030",
+      "standardId": "math.standard.ccss.g-srt-d-11",
       "title": "Example 3 \u2014 Real-World Applications",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
       "reason": "The teaching alignment requires review against the source lesson."
     },
     {
-      "edgeId": "math.alignment.im2-example-4-8-034-to-ccss-n-cn-a-2",
-      "nodeId": "math.im2.example.4.8.034",
-      "standardId": "math.standard.ccss.n-cn-a-2",
+      "edgeId": "math.alignment.im2-example-4-7-030-to-ccss-g-mg-a-1",
+      "nodeId": "math.im2.example.4.7.030",
+      "standardId": "math.standard.ccss.g-mg-a-1",
       "title": "Example 3 \u2014 Real-World Applications",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The teaching alignment requires review against the source lesson."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-4-8-032-to-ccss-g-srt-d-11",
+      "nodeId": "math.im2.example.4.8.032",
+      "standardId": "math.standard.ccss.g-srt-d-11",
+      "title": "Examples 1 and 2 \u2014 Find the Value of x",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The teaching alignment requires review against the source lesson."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-4-8-034-to-ccss-g-srt-d-11",
+      "nodeId": "math.im2.example.4.8.034",
+      "standardId": "math.standard.ccss.g-srt-d-11",
+      "title": "Example 3 \u2014 Real-World Applications",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The teaching alignment requires review against the source lesson."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-4-8-034-to-ccss-g-mg-a-1",
+      "nodeId": "math.im2.example.4.8.034",
+      "standardId": "math.standard.ccss.g-mg-a-1",
+      "title": "Example 3 \u2014 Real-World Applications",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The teaching alignment requires review against the source lesson."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-4-8-035-to-ccss-g-srt-d-11",
+      "nodeId": "math.im2.example.4.8.035",
+      "standardId": "math.standard.ccss.g-srt-d-11",
+      "title": "Examples 4 and 5 \u2014 Solve Triangles",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
       "reason": "The teaching alignment requires review against the source lesson."
     },
@@ -5752,65 +5776,33 @@
       "reason": "The teaching alignment requires review against the source lesson."
     },
     {
-      "edgeId": "math.alignment.im2-skill-4-7-apply-the-law-of-sines-to-find-missing-sides-and-angles-in-o-to-ccss-f-tf-a-1",
+      "edgeId": "math.alignment.im2-skill-4-7-apply-the-law-of-sines-to-find-missing-sides-and-angles-in-o-to-ccss-g-srt-d-11",
       "nodeId": "math.im2.skill.4.7.apply-the-law-of-sines-to-find-missing-sides-and-angles-in-o",
-      "standardId": "math.standard.ccss.f-tf-a-1",
+      "standardId": "math.standard.ccss.g-srt-d-11",
       "title": "4m: Apply the Law of Sines to find missing sides and angles in oblique triangles",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
       "reason": "The teaching alignment requires review against the source lesson."
     },
     {
-      "edgeId": "math.alignment.im2-skill-4-7-apply-the-law-of-sines-to-find-missing-sides-and-angles-in-o-to-ccss-g-srt-c-8",
-      "nodeId": "math.im2.skill.4.7.apply-the-law-of-sines-to-find-missing-sides-and-angles-in-o",
-      "standardId": "math.standard.ccss.g-srt-c-8",
-      "title": "4m: Apply the Law of Sines to find missing sides and angles in oblique triangles",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-4-7-determine-whether-a-triangle-has-no-solution-one-solution-or-to-ccss-f-tf-a-1",
+      "edgeId": "math.alignment.im2-skill-4-7-determine-whether-a-triangle-has-no-solution-one-solution-or-to-ccss-g-srt-d-11",
       "nodeId": "math.im2.skill.4.7.determine-whether-a-triangle-has-no-solution-one-solution-or",
-      "standardId": "math.standard.ccss.f-tf-a-1",
+      "standardId": "math.standard.ccss.g-srt-d-11",
       "title": "4n: Determine whether a triangle has no solution, one solution, or two solutions (ambiguous case)",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
       "reason": "The teaching alignment requires review against the source lesson."
     },
     {
-      "edgeId": "math.alignment.im2-skill-4-7-determine-whether-a-triangle-has-no-solution-one-solution-or-to-ccss-g-srt-c-8",
-      "nodeId": "math.im2.skill.4.7.determine-whether-a-triangle-has-no-solution-one-solution-or",
-      "standardId": "math.standard.ccss.g-srt-c-8",
-      "title": "4n: Determine whether a triangle has no solution, one solution, or two solutions (ambiguous case)",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-4-8-apply-the-law-of-cosines-to-find-missing-sides-and-angles-in-to-ccss-g-srt-c-8",
+      "edgeId": "math.alignment.im2-skill-4-8-apply-the-law-of-cosines-to-find-missing-sides-and-angles-in-to-ccss-g-srt-d-11",
       "nodeId": "math.im2.skill.4.8.apply-the-law-of-cosines-to-find-missing-sides-and-angles-in",
-      "standardId": "math.standard.ccss.g-srt-c-8",
+      "standardId": "math.standard.ccss.g-srt-d-11",
       "title": "4o: Apply the Law of Cosines to find missing sides and angles in oblique triangles",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
       "reason": "The teaching alignment requires review against the source lesson."
     },
     {
-      "edgeId": "math.alignment.im2-skill-4-8-apply-the-law-of-cosines-to-find-missing-sides-and-angles-in-to-ccss-n-cn-a-2",
-      "nodeId": "math.im2.skill.4.8.apply-the-law-of-cosines-to-find-missing-sides-and-angles-in",
-      "standardId": "math.standard.ccss.n-cn-a-2",
-      "title": "4o: Apply the Law of Cosines to find missing sides and angles in oblique triangles",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-4-8-determine-whether-to-use-law-of-sines-or-law-of-cosines-and-to-ccss-g-srt-c-8",
+      "edgeId": "math.alignment.im2-skill-4-8-determine-whether-to-use-law-of-sines-or-law-of-cosines-and-to-ccss-g-srt-d-11",
       "nodeId": "math.im2.skill.4.8.determine-whether-to-use-law-of-sines-or-law-of-cosines-and",
-      "standardId": "math.standard.ccss.g-srt-c-8",
-      "title": "4p: Determine whether to use Law of Sines or Law of Cosines and apply to real-world problems",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-4-8-determine-whether-to-use-law-of-sines-or-law-of-cosines-and-to-ccss-n-cn-a-2",
-      "nodeId": "math.im2.skill.4.8.determine-whether-to-use-law-of-sines-or-law-of-cosines-and",
-      "standardId": "math.standard.ccss.n-cn-a-2",
+      "standardId": "math.standard.ccss.g-srt-d-11",
       "title": "4p: Determine whether to use Law of Sines or Law of Cosines and apply to real-world problems",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
       "reason": "The teaching alignment requires review against the source lesson."
@@ -6542,24 +6534,6 @@
       "title": "9i: Graph systems of linear inequalities and identify the solution region",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
       "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "nodeId": "math.im2.example.4.7.030",
-      "title": "Example 3 \u2014 Real-World Applications",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-    },
-    {
-      "nodeId": "math.im2.example.4.7.029",
-      "title": "Examples 4-6 \u2014 Ambiguous Case",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-    },
-    {
-      "nodeId": "math.im2.example.4.8.035",
-      "title": "Examples 4 and 5 \u2014 Solve Triangles",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
     },
     {
       "nodeId": "math.im2.example.6.1.006",

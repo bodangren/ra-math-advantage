@@ -11798,6 +11798,25 @@
       }
     },
     {
+      "id": "math.standard.ccss.8-g-a-5",
+      "kind": "standard",
+      "title": "8.G.A.5",
+      "domain": "math",
+      "description": "Use informal arguments to establish facts about the angle sum and exterior angle of triangles, about the angles created when parallel lines are cut by a transversal, and the angle-angle criterion for similarity",
+      "sourceRefs": [
+        {
+          "source": "seed-standards:ccss",
+          "location": "apps/integrated-math-1/convex/seed/seed_standards.ts",
+          "note": "8.G.A.5"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "8.G.A.5"
+      }
+    },
+    {
       "id": "math.standard.ccss.8-g-b-6",
       "kind": "standard",
       "title": "8.G.B.6",
@@ -12949,6 +12968,25 @@
       "metadata": {
         "framework": "ccss",
         "code": "G-SRT.C.8"
+      }
+    },
+    {
+      "id": "math.standard.ccss.g-srt-d-11",
+      "kind": "standard",
+      "title": "G-SRT.D.11",
+      "domain": "math",
+      "description": "Apply the laws of sines and cosines to find measurements in right and non-right triangles.",
+      "sourceRefs": [
+        {
+          "source": "seed-standards:ccss",
+          "location": "apps/integrated-math-2/convex/seed/seed_standards.ts",
+          "note": "G-SRT.D.11"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "G-SRT.D.11"
       }
     },
     {
@@ -22869,140 +22907,209 @@
       }
     },
     {
-      "id": "math.alignment.im2-example-4-7-027-to-ccss-g-srt-c-8",
+      "id": "math.alignment.im2-example-4-7-027-to-ccss-g-srt-d-11",
       "type": "aligned_to_standard",
       "sourceId": "math.im2.example.4.7.027",
-      "targetId": "math.standard.ccss.g-srt-c-8",
+      "targetId": "math.standard.ccss.g-srt-d-11",
       "weight": 0.8,
       "confidence": "high",
       "sourceRefs": [
         {
           "source": "lesson-standards",
           "location": "module-4-lesson-7",
-          "note": "Mapped via lesson standard (primary)"
+          "note": "Examples 1 and 2 \u2014 Find the Value of x"
         }
       ],
       "derived": true,
       "derivationMethod": "standards-alignment-script",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-4-lesson-7",
+      "rationale": "Use the Law of Sines to find a side from an opposite pair and a second angle.",
       "metadata": {
         "isPrimary": true,
         "course": "im2"
       }
     },
     {
-      "id": "math.alignment.im2-example-4-7-027-to-ccss-f-tf-a-1",
+      "id": "math.alignment.im2-example-4-7-027-to-ccss-8-g-a-5",
       "type": "aligned_to_standard",
       "sourceId": "math.im2.example.4.7.027",
-      "targetId": "math.standard.ccss.f-tf-a-1",
+      "targetId": "math.standard.ccss.8-g-a-5",
       "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "lesson-source",
+          "location": "module-4-lesson-7",
+          "note": "Examples 1 and 2 \u2014 Find the Value of x"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "standards-alignment-script",
+      "reviewStatus": "draft",
+      "rationale": "Component only. Use the angle sum to find the third angle. This step does not establish an argument for the angle sum.",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im2"
+      }
+    },
+    {
+      "id": "math.alignment.im2-example-4-7-029-to-ccss-g-srt-d-11",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.example.4.7.029",
+      "targetId": "math.standard.ccss.g-srt-d-11",
+      "weight": 0.8,
       "confidence": "high",
       "sourceRefs": [
         {
           "source": "lesson-standards",
           "location": "module-4-lesson-7",
-          "note": "Mapped via lesson standard"
+          "note": "Examples 4-6 \u2014 Ambiguous Case"
         }
       ],
       "derived": true,
       "derivationMethod": "standards-alignment-script",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-4-lesson-7",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im2"
-      }
-    },
-    {
-      "id": "math.alignment.im2-example-4-8-032-to-ccss-g-srt-c-8",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.4.8.032",
-      "targetId": "math.standard.ccss.g-srt-c-8",
-      "weight": 0.8,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-4-lesson-8",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-4-lesson-8",
+      "rationale": "Find both triangles that satisfy the given sides and angle. Check each angle sum before solving.",
       "metadata": {
         "isPrimary": true,
         "course": "im2"
       }
     },
     {
-      "id": "math.alignment.im2-example-4-8-032-to-ccss-n-cn-a-2",
+      "id": "math.alignment.im2-example-4-7-030-to-ccss-g-srt-d-11",
       "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.4.8.032",
-      "targetId": "math.standard.ccss.n-cn-a-2",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-4-lesson-8",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-4-lesson-8",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im2"
-      }
-    },
-    {
-      "id": "math.alignment.im2-example-4-8-034-to-ccss-g-srt-c-8",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.4.8.034",
-      "targetId": "math.standard.ccss.g-srt-c-8",
+      "sourceId": "math.im2.example.4.7.030",
+      "targetId": "math.standard.ccss.g-srt-d-11",
       "weight": 0.8,
       "confidence": "high",
       "sourceRefs": [
         {
           "source": "lesson-standards",
-          "location": "module-4-lesson-8",
-          "note": "Mapped via lesson standard (primary)"
+          "location": "module-4-lesson-7",
+          "note": "Example 3 \u2014 Real-World Applications"
         }
       ],
       "derived": true,
       "derivationMethod": "standards-alignment-script",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-4-lesson-8",
+      "rationale": "Find the distance to a survey marker from a baseline and two angles.",
       "metadata": {
         "isPrimary": true,
         "course": "im2"
       }
     },
     {
-      "id": "math.alignment.im2-example-4-8-034-to-ccss-n-cn-a-2",
+      "id": "math.alignment.im2-example-4-7-030-to-ccss-g-mg-a-1",
       "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.4.8.034",
-      "targetId": "math.standard.ccss.n-cn-a-2",
+      "sourceId": "math.im2.example.4.7.030",
+      "targetId": "math.standard.ccss.g-mg-a-1",
       "weight": 0.5,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-4-lesson-8",
-          "note": "Mapped via lesson standard"
+          "source": "lesson-source",
+          "location": "module-4-lesson-7",
+          "note": "Example 3 \u2014 Real-World Applications"
         }
       ],
       "derived": true,
       "derivationMethod": "standards-alignment-script",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-4-lesson-8",
+      "rationale": "Model two survey stations and a marker as the vertices of a triangle.",
       "metadata": {
         "isPrimary": false,
+        "course": "im2"
+      }
+    },
+    {
+      "id": "math.alignment.im2-example-4-8-032-to-ccss-g-srt-d-11",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.example.4.8.032",
+      "targetId": "math.standard.ccss.g-srt-d-11",
+      "weight": 0.8,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "lesson-standards",
+          "location": "module-4-lesson-8",
+          "note": "Examples 1 and 2 \u2014 Find the Value of x"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "standards-alignment-script",
+      "reviewStatus": "draft",
+      "rationale": "Use the Law of Cosines to find a side from the included angle or an angle from three sides.",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im2"
+      }
+    },
+    {
+      "id": "math.alignment.im2-example-4-8-034-to-ccss-g-srt-d-11",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.example.4.8.034",
+      "targetId": "math.standard.ccss.g-srt-d-11",
+      "weight": 0.8,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "lesson-standards",
+          "location": "module-4-lesson-8",
+          "note": "Example 3 \u2014 Real-World Applications"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "standards-alignment-script",
+      "reviewStatus": "draft",
+      "rationale": "Use three distances and the Law of Cosines to find the angle of elevation.",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im2"
+      }
+    },
+    {
+      "id": "math.alignment.im2-example-4-8-034-to-ccss-g-mg-a-1",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.example.4.8.034",
+      "targetId": "math.standard.ccss.g-mg-a-1",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "lesson-source",
+          "location": "module-4-lesson-8",
+          "note": "Example 3 \u2014 Real-World Applications"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "standards-alignment-script",
+      "reviewStatus": "draft",
+      "rationale": "Model two radar stations and an aircraft as a triangle in a vertical plane.",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im2"
+      }
+    },
+    {
+      "id": "math.alignment.im2-example-4-8-035-to-ccss-g-srt-d-11",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.example.4.8.035",
+      "targetId": "math.standard.ccss.g-srt-d-11",
+      "weight": 0.8,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "lesson-standards",
+          "location": "module-4-lesson-8",
+          "note": "Examples 4 and 5 \u2014 Solve Triangles"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "standards-alignment-script",
+      "reviewStatus": "draft",
+      "rationale": "Use the Law of Cosines to find the angles from the three given sides.",
+      "metadata": {
+        "isPrimary": true,
         "course": "im2"
       }
     },
@@ -31195,186 +31302,94 @@
       }
     },
     {
-      "id": "math.alignment.im2-skill-4-7-apply-the-law-of-sines-to-find-missing-sides-and-angles-in-o-to-ccss-g-srt-c-8",
+      "id": "math.alignment.im2-skill-4-7-apply-the-law-of-sines-to-find-missing-sides-and-angles-in-o-to-ccss-g-srt-d-11",
       "type": "aligned_to_standard",
       "sourceId": "math.im2.skill.4.7.apply-the-law-of-sines-to-find-missing-sides-and-angles-in-o",
-      "targetId": "math.standard.ccss.g-srt-c-8",
+      "targetId": "math.standard.ccss.g-srt-d-11",
       "weight": 0.8,
       "confidence": "high",
       "sourceRefs": [
         {
           "source": "lesson-standards",
           "location": "module-4-lesson-7",
-          "note": "Mapped via lesson standard (primary)"
+          "note": "4m: Apply the Law of Sines to find missing sides and angles in oblique triangles"
         }
       ],
       "derived": true,
       "derivationMethod": "standards-alignment-script",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-4-lesson-7",
+      "rationale": "Use the Law of Sines to find unknown sides and angles in oblique triangles.",
       "metadata": {
         "isPrimary": true,
         "course": "im2"
       }
     },
     {
-      "id": "math.alignment.im2-skill-4-7-apply-the-law-of-sines-to-find-missing-sides-and-angles-in-o-to-ccss-f-tf-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.skill.4.7.apply-the-law-of-sines-to-find-missing-sides-and-angles-in-o",
-      "targetId": "math.standard.ccss.f-tf-a-1",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-4-lesson-7",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-4-lesson-7",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im2"
-      }
-    },
-    {
-      "id": "math.alignment.im2-skill-4-7-determine-whether-a-triangle-has-no-solution-one-solution-or-to-ccss-g-srt-c-8",
+      "id": "math.alignment.im2-skill-4-7-determine-whether-a-triangle-has-no-solution-one-solution-or-to-ccss-g-srt-d-11",
       "type": "aligned_to_standard",
       "sourceId": "math.im2.skill.4.7.determine-whether-a-triangle-has-no-solution-one-solution-or",
-      "targetId": "math.standard.ccss.g-srt-c-8",
+      "targetId": "math.standard.ccss.g-srt-d-11",
       "weight": 0.8,
       "confidence": "high",
       "sourceRefs": [
         {
           "source": "lesson-standards",
           "location": "module-4-lesson-7",
-          "note": "Mapped via lesson standard (primary)"
+          "note": "4n: Determine whether a triangle has no solution, one solution, or two solutions (ambiguous case)"
         }
       ],
       "derived": true,
       "derivationMethod": "standards-alignment-script",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-4-lesson-7",
+      "rationale": "Component only. Count the possible triangles in the ambiguous case. Check the missing measures separately.",
       "metadata": {
         "isPrimary": true,
         "course": "im2"
       }
     },
     {
-      "id": "math.alignment.im2-skill-4-7-determine-whether-a-triangle-has-no-solution-one-solution-or-to-ccss-f-tf-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.skill.4.7.determine-whether-a-triangle-has-no-solution-one-solution-or",
-      "targetId": "math.standard.ccss.f-tf-a-1",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-4-lesson-7",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-4-lesson-7",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im2"
-      }
-    },
-    {
-      "id": "math.alignment.im2-skill-4-8-apply-the-law-of-cosines-to-find-missing-sides-and-angles-in-to-ccss-g-srt-c-8",
+      "id": "math.alignment.im2-skill-4-8-apply-the-law-of-cosines-to-find-missing-sides-and-angles-in-to-ccss-g-srt-d-11",
       "type": "aligned_to_standard",
       "sourceId": "math.im2.skill.4.8.apply-the-law-of-cosines-to-find-missing-sides-and-angles-in",
-      "targetId": "math.standard.ccss.g-srt-c-8",
+      "targetId": "math.standard.ccss.g-srt-d-11",
       "weight": 0.8,
       "confidence": "high",
       "sourceRefs": [
         {
           "source": "lesson-standards",
           "location": "module-4-lesson-8",
-          "note": "Mapped via lesson standard (primary)"
+          "note": "4o: Apply the Law of Cosines to find missing sides and angles in oblique triangles"
         }
       ],
       "derived": true,
       "derivationMethod": "standards-alignment-script",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-4-lesson-8",
+      "rationale": "Use the Law of Cosines to find unknown sides and angles in oblique triangles.",
       "metadata": {
         "isPrimary": true,
         "course": "im2"
       }
     },
     {
-      "id": "math.alignment.im2-skill-4-8-apply-the-law-of-cosines-to-find-missing-sides-and-angles-in-to-ccss-n-cn-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.skill.4.8.apply-the-law-of-cosines-to-find-missing-sides-and-angles-in",
-      "targetId": "math.standard.ccss.n-cn-a-2",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-4-lesson-8",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-4-lesson-8",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im2"
-      }
-    },
-    {
-      "id": "math.alignment.im2-skill-4-8-determine-whether-to-use-law-of-sines-or-law-of-cosines-and-to-ccss-g-srt-c-8",
+      "id": "math.alignment.im2-skill-4-8-determine-whether-to-use-law-of-sines-or-law-of-cosines-and-to-ccss-g-srt-d-11",
       "type": "aligned_to_standard",
       "sourceId": "math.im2.skill.4.8.determine-whether-to-use-law-of-sines-or-law-of-cosines-and",
-      "targetId": "math.standard.ccss.g-srt-c-8",
+      "targetId": "math.standard.ccss.g-srt-d-11",
       "weight": 0.8,
       "confidence": "high",
       "sourceRefs": [
         {
           "source": "lesson-standards",
           "location": "module-4-lesson-8",
-          "note": "Mapped via lesson standard (primary)"
+          "note": "4p: Determine whether to use Law of Sines or Law of Cosines and apply to real-world problems"
         }
       ],
       "derived": true,
       "derivationMethod": "standards-alignment-script",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-4-lesson-8",
+      "rationale": "Select a law from the given measures. Apply it to solve the triangle.",
       "metadata": {
         "isPrimary": true,
-        "course": "im2"
-      }
-    },
-    {
-      "id": "math.alignment.im2-skill-4-8-determine-whether-to-use-law-of-sines-or-law-of-cosines-and-to-ccss-n-cn-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.skill.4.8.determine-whether-to-use-law-of-sines-or-law-of-cosines-and",
-      "targetId": "math.standard.ccss.n-cn-a-2",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-4-lesson-8",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-4-lesson-8",
-      "metadata": {
-        "isPrimary": false,
         "course": "im2"
       }
     },
@@ -41960,8 +41975,8 @@
     "course": "im2",
     "generatedAt": "2026-05-09T14:20:42.733Z",
     "alignmentStats": {
-      "totalEdges": 938,
-      "highConfidence": 938,
+      "totalEdges": 817,
+      "highConfidence": 817,
       "mediumConfidence": 0,
       "lowConfidence": 0,
       "exceptions": 0,

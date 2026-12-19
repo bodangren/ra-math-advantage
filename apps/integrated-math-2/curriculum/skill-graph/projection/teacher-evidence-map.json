@@ -1625,8 +1625,7 @@
       "lesson": "7",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.g-srt-c-8",
-          "math.standard.ccss.f-tf-a-1"
+          "math.standard.ccss.g-srt-d-11"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -1643,8 +1642,7 @@
       "lesson": "7",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.g-srt-c-8",
-          "math.standard.ccss.f-tf-a-1"
+          "math.standard.ccss.g-srt-d-11"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -1661,8 +1659,7 @@
       "lesson": "8",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.g-srt-c-8",
-          "math.standard.ccss.n-cn-a-2"
+          "math.standard.ccss.g-srt-d-11"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -1679,8 +1676,7 @@
       "lesson": "8",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.g-srt-c-8",
-          "math.standard.ccss.n-cn-a-2"
+          "math.standard.ccss.g-srt-d-11"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
