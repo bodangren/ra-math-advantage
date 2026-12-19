@@ -1,6 +1,6 @@
 # Review report for the continuous math knowledge graph
 
-15 December 2026 · Graph Node Practice Program · Task 3.4
+Audit on 15 December 2026 · Updated on 19 December 2026 · Graph Node Practice Program · Task 3.4
 
 ## Summary
 
@@ -10,8 +10,13 @@ A student can complete the square correctly and still omit the imaginary unit. T
 
 ## Implementation after the audit
 
-The tables below describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) has 942 skills, 36 prerequisites and 3,505 standard links. Commit `534f90a` is local. The versioned releases remain unchanged. The candidate has 31 reviewed prerequisites and five draft prerequisites. Its 32 links with weight 1 and four links with weight 0.5 passed local readiness and placement checks. Approval remains separate.
+The tables below describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `9d4950d` has 942 skills, 1,097 skill placements and 3,505 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
+Of the 57 proposed required operations, 22 were already prerequisites after the first repair. The second repair added 29 draft prerequisites and six support links. The six support links cover table rates, exponent rules, conjugates, two polynomial end behavior tasks and function decomposition. For example, a student can identify a correct decomposition without composing the functions. Check composition separately.
+
+The candidate has 31 reviewed and 34 draft prerequisites. All 65 passed local readiness and placement checks. Only 61 of 942 skills have an incoming prerequisite. Six links join skills with no shared course. A skill with no link may require an entry check or a method-specific check. Classify the remaining components and conditional checks before automatic placement. Source review and release approval remain separate.
+
+- The [three core lessons](./hs-core-supplement.md) address G-CO.D.13, S-CP.A.5 and N-RN.B.3. They include entry checks, Worked, Guided and Independent tasks, retests, keys and teacher criteria. They need classroom review.
 - IM1 now has the median prerequisite. The [restored record review](./hs-im1-restored-review.md) matches 42 restored skills and two Worked examples to existing records. Preserve the frozen seed map. Check the app identifiers before migrating evidence.
 - IM2 now has separate checks for forming a square and solving for roots. The student app offers an ungraded constant check after an incorrect response in Lesson 12.5. The [complex number supplement](./hs-im2-complex-bridge.md) has Worked, Guided and Independent tasks. Confirm timing against the local test date.
 - IM3 Lesson 1.5 Example 8 uses the first incorrect graded step for a review. It then offers another quadratic. The [geometry check](./hs-im3-geometry-bridge.md) covers the seven model pathway references. Both supplements need classroom review. The new N-CN.C.8 (+) link covers complex factorization in Lesson 1.4 Example 7. The scientific notation exception was removed.
@@ -101,7 +106,16 @@ Among the 39 pairs without an exact skill, three have a Worked link. Look for ea
 3. Match the [school test export](https://teach.mapnwea.org/assist/help_map/Content/Data/AboutExportingTestResultData.htm) to the student and test date inside the authorized school system. Use only earlier evidence. Use one course, version, term and area per comparison. Check that the export contains numeric area scores. Do not substitute the overall score for an area score.
 4. In **Score comparison**, enter one anonymous pair per student. Use a consistent mastery denominator and the matching area Rasch Unit (RIT) score. Report the number of pairs and Pearson correlation. Exclude incomplete pairs. Constant scores have no correlation. Small groups can give unstable results. A correlation cannot establish causation. Follow [NWEA guidance for course-specific growth](https://connection.nwea.org/articles/Knowledge/Measuring-growth-with-course-specific-math-tests). Do not subtract scores across different course tests.
 
-The local report uses manual inputs. It has no connection to live student records. No matched results were available for an observed correlation.
+### Match dated records in the local report
+
+Open [Score comparison](../../../outputs/hs-curriculum-review.html). Choose a course and area. Select **Match dated records**. Check the course-specific version and local area mapping against the school export first. This mode accepts Common Core 2010 version 1.1 only. Use the area label shown in the report. The report uses local group names. Do not treat them as an official item blueprint.
+
+1. Choose one fixed set of assessed core codes. Use one anonymous key per student in both lists. Keep names and school identifiers out of the report.
+2. Enter one test row per key. Give the key, test date, course, version, term, area and area RIT score. Leave missing scores blank. Use commas or tabs between columns. Omit headers.
+3. Enter the key, decision date, standard code and decision for each reviewed independent result. Use M for mastered, D for developing and U for unknown. Use dates in YYYY-MM-DD format. Combine same-day decisions for the same code before entry.
+4. The report uses the latest decision strictly before the test. It excludes a test if any selected standard lacks a decision or has an unknown result. It also excludes tests with missing scores. Each selected code has equal weight. The percentage is the number mastered divided by the number selected, times 100.
+
+Run `node --test measure/tracks/graph-node-practice-program_20260907/hs-report.test.mjs` with Chrome and the locked project tools. The test checked all 12 groups. The report has no connection to live student records. No matched school results were available for an observed correlation.
 
 ## Proposed prerequisite decisions
 
