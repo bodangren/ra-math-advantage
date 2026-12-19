@@ -45,7 +45,7 @@
   - a. 4i → −4i; b. −i → i; c. 2−3i → 2+3i; d. −4+2i → −4−2i
 - Example 3. A polynomial with real coefficients has three distinct real zeros and the zero i√3. Its conjugate −i√3 gives a fifth zero. The least degree is 5.
 - Example 4: Solve (x−3)(x+1)(x+4) > 0 → Sign chart with roots at −4, −1, 3. Solution: (−4, −1) ∪ (3, ∞).
-- Example 5: Solve (x+2)²(x−5) ≤ 0 → Root at x = −2 (even, tangent) and x = −5. Solution includes x = −2 since inequality is ≤.
+- Example 5. Solve (x+2)²(x−5) ≤ 0. The zeros are −2 and 5. The square is positive except at −2. Include both zeros. The solution is (−∞, 5].
 
 ## Independent Practice Description
 
@@ -53,7 +53,7 @@
 - Worksheet A Problem 2: g(x) = −2x(x−5)³(x+1)² → zeros: x = 0 (mult. 1), x = 5 (mult. 3), x = −1 (mult. 2).
 - Worksheet A Problem 15: x = 3 (mult. 2), x = 3i, x = 4−i → conjugates add x = −3i and x = 4+i → least degree = 2 + 1 + 1 + 1 + 1 = 6.
 - Worksheet C Problem 5: (x+3)(x−1)(x−2) < 0 → solution: (−∞, −3) ∪ (1, 2).
-- Worksheet E Problem 1: f is odd and decreasing. Table: x: −1, 2, 3, 5; f(x): 5, −4, −6, −11. Find f(−2) = ? (Use odd property: f(−x) = −f(x), and interpolate.)
+- Worksheet E Problem 1 (adapted). The function f is odd and decreasing. The table gives f(2) = −4, f(3) = −6 and f(5) = −11. Find f(−2). Odd symmetry gives f(−2) = −f(2) = 4.
 - Emphasis: Show sign charts with test values. Always state multiplicity when listing zeros.
 
 ## FRQ Expectations
@@ -94,9 +94,28 @@ Use these answers only for [Version 3](../modules/unit-01-polynomial-rational/le
 
 **Problem 1.** Read the exponent of each factor. At $-1$ the multiplicity is 2. The graph touches the axis and turns. At 0 the multiplicity is 1, so the graph crosses. At 5 the multiplicity is 3, so it flattens and crosses.
 
-**Problem 2.** Real coefficients require the conjugates $-3i$ and $4+i$. The double zero at 3 contributes 2. Each conjugate pair contributes 2 more. The least degree is $2+2+2=6$. For example, $(x-3)^2(x^2+9)((x-4)^2+1)$ has those zeros.
+**Problem 2.** Check each step separately. A degree alone does not show either step.
+
+- **Conjugates.** The student explains why real coefficients require both $-3i$ and $4+i$.
+- **Multiplicity.** The student counts 3 twice and each of the four nonreal zeros once. The least degree is $2+2+2=6$.
+
+For example, $(x-3)^2(x^2+9)((x-4)^2+1)$ has exactly these zeros. Check complete factorization separately.
 
 **Problem 3.** From left to right, the zeros are $-3,1,2$. Each has multiplicity 1. The signs on the four open intervals are $-,+,-,+$. Exclude the zeros because the inequality is strict. The solution is $(-\infty,-3)\cup(1,2)$.
+
+### Complete factorization
+
+Give only the task to the student. For each task, ask for a separate written response in **Your work and explanation** under Independent Practice. Ask the student to label the response. These tasks give no automatic credit.
+
+**Day 16 task.** The polynomial $p(x)=x^4-6x^3+14x^2-6x+13$ has a zero at $3-2i$. Find all zeros. Factor $p$ completely over the complex numbers.
+
+**Key.** Real coefficients require $3+2i$. The pair gives $(x-3)^2+4=x^2-6x+13$. Division gives $x^2+1$, with zeros $i$ and $-i$. Thus $p(x)=(x^2-6x+13)(x^2+1)$. The complete factorization is $(x-3+2i)(x-3-2i)(x-i)(x+i)$.
+
+**New task.** The polynomial $q(x)=x^4+4x^3+x^2-16x-20$ has a zero at $-2+i$. Find all zeros. Factor $q$ completely over the complex numbers.
+
+**Key.** Real coefficients require $-2-i$. The pair gives $(x+2)^2+1=x^2+4x+5$. Division gives $x^2-4$, with zeros $2$ and $-2$. Thus $q(x)=(x^2+4x+5)(x^2-4)$. The complete factorization is $(x+2-i)(x+2+i)(x-2)(x+2)$.
+
+Check the conjugate, the remaining zeros and all four linear factors. Accept any factor order. If the student stops at the first pair, model division with the Day 16 polynomial. Then give the new task without hints.
 
 ## Exit Ticket Key
 
