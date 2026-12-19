@@ -208,11 +208,17 @@ export function PrecalculusTopic15LeastPolynomialDegreePracticePilot({
           <p>
             Readiness:{" "}
             {knowledgeState.readiness === "blocked"
-              ? "Review prerequisite skills"
+              ? "You can try this problem now. The degree score does not give credit for conjugate zeros."
               : knowledgeState.readiness === "awaiting_teacher_exposure"
                 ? "Complete the classroom introduction"
                 : "Ready"}
           </p>
+          {knowledgeState.readiness === "blocked" && (
+            <p className="mt-2">
+              For teacher review, open Independent Practice in Topic 1.5. Show how you found the
+              zeros and counted their multiplicities.
+            </p>
+          )}
         </div>
       )}
       <LeastPolynomialDegreeActivity

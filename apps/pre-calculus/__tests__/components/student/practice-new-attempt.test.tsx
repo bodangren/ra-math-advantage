@@ -130,6 +130,31 @@ const blocked = {
   readiness: "blocked",
 } as const;
 
+it("distinguishes a degree attempt from a separate written review of conjugate zeros", async () => {
+  const { rerender } = render(
+    <PrecalculusTopic15LeastPolynomialDegreePracticePilot
+      knowledgeState={{ ...blocked, readiness: "awaiting_teacher_exposure" }}
+    />,
+  );
+  expect(screen.getByText(/Complete the classroom introduction/)).toBeVisible();
+  expect(screen.queryByText(/try this problem now/i)).toBeNull();
+  rerender(<PrecalculusTopic15LeastPolynomialDegreePracticePilot knowledgeState={blocked} />);
+  expect(screen.getByText(/try this problem now/i)).toBeVisible();
+  expect(screen.getByText(/Independent Practice in Topic 1.5/)).toBeVisible();
+  respond(1, 1);
+  fireEvent.click(screen.getByText("Submit fixture"));
+  await screen.findByRole("button", { name: "Start new attempt" });
+  expect(screen.getByText(/degree score does not give credit for conjugate zeros/i)).toBeVisible();
+  expect(screen.getByText("Server score: 1/1")).toBeVisible();
+  expect(screen.queryByRole("link")).toBeNull();
+  rerender(
+    <PrecalculusTopic15LeastPolynomialDegreePracticePilot
+      knowledgeState={{ ...blocked, readiness: "ready" }}
+    />,
+  );
+  expect(screen.queryByText(/Independent Practice in Topic 1.5/)).toBeNull();
+});
+
 it.each(checks)(
   "offers %s help from blocked readiness only before submission",
   async (_, Pilot, topic, index, maxScore) => {
