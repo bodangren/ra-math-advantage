@@ -2,6 +2,15 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import type { LessonCheck } from "@math-platform/lesson-renderer/components";
+import {
+  PRECALCULUS_TOPIC_12_NODE_ID,
+  PRECALCULUS_TOPIC_12_GRAPH_AVERAGE_RATE_NODE_ID,
+  PRECALCULUS_TOPIC_15_REAL_ZEROS_AND_MULTIPLICITIES_NODE_ID,
+  PRECALCULUS_TOPIC_15_LEAST_POLYNOMIAL_DEGREE_NODE_ID,
+  PRECALCULUS_TOPIC_16_POLYNOMIAL_EQUATION_END_BEHAVIOR_NODE_ID,
+} from "@/lib/learning-evidence/precalc-pilot";
+import { lessonChecks } from "@/lib/lesson-checks";
 import { Topic11ExposureForm } from "./Topic11ExposureForm";
 
 type Classroom = { _id: string; name: string };
@@ -183,6 +192,80 @@ export function ResponseGradeForm({
     </ActionForm>
   );
 }
+function PracticeReview({ check }: { check: LessonCheck }) {
+  return (
+    <details className="my-2 rounded-panel border border-subtle p-3">
+      <summary>Check one possible earlier step · {check.title}</summary>
+      <p className="mt-2">
+        A score alone cannot identify the error. Ask the student to show the work.
+      </p>
+      {(
+        [
+          [check.earlierLesson, check.step],
+          ["If needed, explain the step and try again", check.retry],
+          ["Return to the lesson with a new problem", check.returnTask],
+        ] as const
+      ).map(([label, question]) => (
+        <div className="mt-3" key={label}>
+          <strong>{label}</strong>
+          <p>{question.prompt}</p>
+          <p>{question.choices.join(" · ")}</p>
+          <p>
+            <strong>Answer</strong> {question.answer}
+          </p>
+          <p>{question.explanation}</p>
+        </div>
+      ))}
+    </details>
+  );
+}
+
+function PracticeResults({ submissions }: Pick<Student, "submissions">) {
+  const reviews = new Map<Student["submissions"][number], LessonCheck>();
+  for (const [node, max, check] of [
+    [PRECALCULUS_TOPIC_12_NODE_ID, 1, lessonChecks["1.2"][0]],
+    [PRECALCULUS_TOPIC_12_GRAPH_AVERAGE_RATE_NODE_ID, 1, lessonChecks["1.2"][0]],
+    [PRECALCULUS_TOPIC_15_REAL_ZEROS_AND_MULTIPLICITIES_NODE_ID, 2, lessonChecks["1.5"][0]],
+    [PRECALCULUS_TOPIC_15_LEAST_POLYNOMIAL_DEGREE_NODE_ID, 1, lessonChecks["1.5"][1]],
+    [PRECALCULUS_TOPIC_16_POLYNOMIAL_EQUATION_END_BEHAVIOR_NODE_ID, 12, lessonChecks["1.6"][0]],
+  ] as const) {
+    const attempts = submissions.filter(
+      (s) =>
+        s.stableActivityId === `${node}.guided_practice` ||
+        s.stableActivityId === `${node}.independent_practice`,
+    );
+    // Do not fall back to a stale score if the latest result is unclear.
+    if (attempts.some((s) => !Number.isSafeInteger(s.submittedAt) || s.submittedAt <= 0)) continue;
+    const latestTime = Math.max(...attempts.map((s) => s.submittedAt));
+    const latest = attempts.filter((s) => s.submittedAt === latestTime);
+    if (latest.length !== 1) continue;
+    const { score, maxScore } = latest[0];
+    if (
+      maxScore === max &&
+      score !== undefined &&
+      Number.isSafeInteger(score) &&
+      score >= 0 &&
+      score < max
+    ) {
+      reviews.set(latest[0], check);
+    }
+  }
+  return (
+    <ul>
+      {submissions.map((s) => {
+        const check = reviews.get(s);
+        return (
+          <li key={s._id}>
+            {s.stableActivityId ?? "Practice"}: {s.score ?? "Ungraded"}/{s.maxScore ?? "—"}{" "}
+            {s.feedback}
+            {check && <PracticeReview check={check} />}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 export function TeacherCourse({
   data,
   topic11Candidates,
@@ -359,14 +442,11 @@ export function TeacherCourse({
               </label>
             </ActionForm>
             <h3 className="mt-4">Practice results</h3>
-            <ul>
-              {student.submissions.map((s) => (
-                <li key={s._id}>
-                  {s.stableActivityId ?? "Practice"}: {s.score ?? "Ungraded"}/{s.maxScore ?? "—"}{" "}
-                  {s.feedback}
-                </li>
-              ))}
-            </ul>
+            <p>
+              These scores can include draft activities. Check independent work before recording
+              mastery. A saved worked example does not confirm classroom instruction.
+            </p>
+            <PracticeResults submissions={student.submissions} />
             <p className="text-sm mt-4">Shows the latest 100 practice submissions.</p>
           </details>
         ))}
