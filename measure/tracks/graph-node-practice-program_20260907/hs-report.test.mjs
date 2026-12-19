@@ -222,3 +222,99 @@ test("isolate each component before returning to the target", async (t) => {
   assert.equal(await page.locator(".key:visible").count(), 0);
   assert.equal(await page.locator("[data-check]").count(), 2);
 });
+
+test("show the candidate prerequisite and a separate return task without granting credit", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  const tab = page.getByRole("button", { name: "Prerequisites", exact: true });
+  assert.equal(await tab.count(), 1);
+  await tab.click();
+  const ids = await page.locator("#target option").evaluateAll((opts) => opts.map((o) => o.value));
+  assert.equal(new Set(ids).size, 61);
+  let draft = 0,
+    reviewed = 0,
+    soft = 0;
+  const questions = new Map();
+  const returns = new Set();
+  for (const id of ids) {
+    await page.selectOption("#target", id);
+    const earlier = await page
+      .locator("[data-check]")
+      .evaluateAll((items) => items.map((el) => el.dataset.check));
+    assert.ok(earlier.length && !earlier.includes(id));
+    if (id === "755") assert.deepEqual(earlier, ["708", "750"]);
+    if (id === "710") assert.deepEqual(earlier, ["706", "708"]);
+    if (id === "711") assert.deepEqual(earlier, ["708"]);
+    if (id === "919") assert.deepEqual(earlier, ["942"]);
+    if (id === "940") assert.deepEqual(earlier, ["939"]);
+    for (const check of earlier) {
+      await page.selectOption("#component", check);
+      assert.equal(await page.locator(".key:visible").count(), 0);
+      const text = await page.locator("#relation").innerText();
+      if (/Draft/.test(text)) draft++;
+      else {
+        assert.match(text, /Reviewed/);
+        reviewed++;
+      }
+      if (/Weight 0\.5/.test(text)) soft++;
+      else assert.match(text, /Weight 1/);
+      const items = await page.locator("#sheet article > p").allTextContents();
+      assert.equal(items.length, 2);
+      assert.ok(items.every((q) => q.length > 15));
+      if (questions.has(check)) assert.equal(questions.get(check), items[0]);
+      questions.set(check, items[0]);
+      returns.add(items[1]);
+      await page.locator("#showKey").click();
+      const answers = await page.locator(".key:visible p").allTextContents();
+      assert.equal(answers.length, 2);
+      assert.ok(answers.every((answer) => answer.length > 5));
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+  }
+  assert.deepEqual([draft, reviewed, soft], [34, 31, 4]);
+  assert.equal(questions.size, 48);
+  assert.equal(returns.size, 61);
+  for (const q of questions.values()) assert.ok(!returns.has(q));
+  await page.selectOption("#target", "710");
+  assert.match(await page.locator("#targetName").innerText(), /IM2 12.5 · IM3 1.5/);
+  await page.selectOption("#target", "755");
+  assert.match(await page.locator("#relation").innerText(), /IM2 12.5 · IM3 1.5/);
+  await page.selectOption("#target", "862");
+  assert.equal(
+    await page
+      .locator("#sheet svg circle")
+      .evaluateAll((points) => points.filter((p) => getComputedStyle(p).fill !== "none").length),
+    5,
+  );
+  for (const [id, count] of [
+    ["862", 2],
+    ["873", 2],
+  ]) {
+    await page.selectOption("#target", id);
+    assert.equal(await page.locator("#sheet svg[aria-label]").count(), count);
+  }
+  await page.selectOption("#target", "940");
+  await page.getByRole("button", { name: "Check earlier steps for 939" }).click();
+  assert.equal(await page.locator("#target").inputValue(), "939");
+  assert.equal(await page.locator("[data-check]").getAttribute("data-check"), "937");
+  await page.getByRole("button", { name: /Next target 940/ }).click();
+  assert.equal(await page.locator("#target").inputValue(), "940");
+  await page.selectOption("#target", "919");
+  assert.match(await page.locator("#relation").innerText(), /APPC 3.2/);
+  assert.match(await page.locator("#sheet").innerText(), /vertical|undefined/i);
+  await page.locator("#showKey").click();
+  await page.emulateMedia({ media: "print" });
+  assert.equal(await page.locator(".key:visible, .tools:visible").count(), 0);
+  assert.equal(await page.locator("#sheet article:visible").count(), 2);
+  await page.emulateMedia({ media: "screen" });
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.getByRole("button", { name: "Skills", exact: true }).click();
+  await page.fill("#search", "755");
+  await page.locator("summary").click();
+  await page.getByRole("button", { name: "Check prerequisites", exact: true }).click();
+  assert.equal(await page.locator("#target").inputValue(), "755");
+  assert.equal(await page.locator("[data-check]").count(), 2);
+  assert.equal(await page.locator(".key:visible").count(), 0);
+});
