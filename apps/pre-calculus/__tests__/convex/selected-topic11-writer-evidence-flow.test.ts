@@ -136,6 +136,26 @@ vi.mock("@/curriculum/skill-graph/nodes.json", () => ({
 vi.mock("@/curriculum/skill-graph/blueprints.json", () => ({
   default: catalogs.blueprints,
 }));
+// Model published practice for the positive routing cases. The real map remains in draft.
+vi.mock(
+  "@/curriculum/skill-graph/projection/practice-v1-activity-map.json",
+  async (importOriginal) => {
+    const { default: source } = await importOriginal<{
+      default: typeof import("@/curriculum/skill-graph/projection/practice-v1-activity-map.json");
+    }>();
+    return {
+      default: {
+        ...source,
+        activities: source.activities.map((row) =>
+          row.stableActivityId ===
+          "math.precalc.skill.1.2.compare-rates-of-change-across-intervals.guided_practice"
+            ? { ...row, srsEligible: true }
+            : row,
+        ),
+      },
+    };
+  },
+);
 
 import {
   PRECALCULUS_TOPIC_12_GUIDED_ACTIVITY_ID,

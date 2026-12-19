@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+import map from "@/curriculum/skill-graph/projection/practice-v1-activity-map.json";
 
 import {
   createTopic12TableAverageRateSubmission,
@@ -285,6 +286,60 @@ function authorityCall(calls: readonly QueryCall[], indexName: string): QueryCal
 }
 
 describe("Precalculus bounded learning-evidence authority reads", () => {
+  it.each(["draft", "absent", "duplicate", "wrong node", "wrong mode"])(
+    "keeps the practice score without a mastery update for a %s activity",
+    async (condition) => {
+      const { ctx, rows, trace } = createBoundedContext({
+        evidenceRows: [makeTeacherEvidence("learning_evidence:prior", "2026-08-19T09:59:00.000Z")],
+      });
+      const { submissionId } = await createPhysicalSubmission(ctx, "practice-only");
+      const snapshot = structuredClone(rows.activity_submissions);
+      const original = map.activities;
+      const match = original.find((row) => row.stableActivityId === PILOT_ACTIVITY_ID)!;
+      expect(match.srsEligible).toBe(false);
+      const eligible = { ...match, srsEligible: true };
+      const args = { learnerId: LEARNER_ID, submissionId };
+      try {
+        if (condition === "absent") map.activities = [];
+        if (condition === "duplicate") map.activities = [eligible, eligible];
+        if (condition === "wrong node") map.activities = [{ ...eligible, nodeId: "other" }];
+        if (condition === "wrong mode")
+          map.activities = [{ ...eligible, mode: "independent_practice" }];
+        const first = await submitHandler(ctx, args);
+        expect(first).toMatchObject({
+          persisted: true,
+          masteryApplied: false,
+          kstApplied: false,
+          delivery: "new",
+          decision: {
+            reason: "ungraded_evidence",
+            exposureState: "introduced",
+            eligible: false,
+            masteryBearing: false,
+          },
+        });
+        expect(rows.learning_evidence).toHaveLength(2);
+        expect(rows.learning_evidence.at(-1)?.gradedEvidence).toBeUndefined();
+        expect(rows.learning_evidence_receipts).toHaveLength(1);
+        const before = [...trace];
+        map.activities = [eligible];
+        expect(await submitHandler(ctx, args)).toEqual({
+          ...(first as object),
+          delivery: "replay",
+        });
+        expect(await submitHandler(ctx, { ...args, learnerId: OTHER_LEARNER_ID })).toEqual({
+          accepted: false,
+          reason: "submission_not_found",
+        });
+        expect(trace).toEqual(before);
+        expect(rows.activity_submissions).toEqual(snapshot);
+        expect(rows.srs_cards).toHaveLength(0);
+        expect(rows.srs_review_log).toHaveLength(0);
+      } finally {
+        map.activities = original;
+      }
+    },
+  );
   it("does not let a future or wrong-scope teacher exposure introduce a past mastery submission", async () => {
     const { ctx, calls, rows, trace } = createBoundedContext({
       evidenceRows: [
@@ -359,11 +414,17 @@ describe("Precalculus bounded learning-evidence authority reads", () => {
     });
 
     const created = await createPhysicalSubmission(ctx, "precalc-bounded-authority-create");
-    const result = await submitHandler(ctx, {
-      learnerId: LEARNER_ID,
-      submissionId: created.submissionId,
-    });
-
+    const original = map.activities;
+    const args = { learnerId: LEARNER_ID, submissionId: created.submissionId };
+    let result;
+    try {
+      map.activities = original.map((row) =>
+        row.stableActivityId === PILOT_ACTIVITY_ID ? { ...row, srsEligible: true } : row,
+      );
+      result = await submitHandler(ctx, args);
+    } finally {
+      map.activities = original;
+    }
     expect(result).toMatchObject({
       persisted: true,
       masteryApplied: true,
@@ -385,6 +446,9 @@ describe("Precalculus bounded learning-evidence authority reads", () => {
     });
     expect(trace).toContain("srs_cards:insert");
     expect(trace).toContain("learning_evidence_receipts:insert");
+    const before = [...trace];
+    expect(await submitHandler(ctx, args)).toEqual({ ...(result as object), delivery: "replay" });
+    expect(trace).toEqual(before);
   });
 
   it("finds ordinal 1001 from the exact index after more than one thousand rows and rejects a duplicate", async () => {

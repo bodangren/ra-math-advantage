@@ -136,6 +136,27 @@ vi.mock("@/curriculum/skill-graph/nodes.json", () => ({
 vi.mock("@/curriculum/skill-graph/blueprints.json", () => ({
   default: catalogs.blueprints,
 }));
+// Model published practice for the positive routing cases. The real map remains in draft.
+vi.mock(
+  "@/curriculum/skill-graph/projection/practice-v1-activity-map.json",
+  async (importOriginal) => {
+    const { default: source } = await importOriginal<{
+      default: typeof import("@/curriculum/skill-graph/projection/practice-v1-activity-map.json");
+    }>();
+    return {
+      default: {
+        ...source,
+        activities: source.activities.map((row) =>
+          (row.nodeId === "math.precalc.skill.1.1.select-a-graph-that-models-a-physical-context" ||
+            row.nodeId.startsWith("math.precalc.skill.1.2.")) &&
+          (row.mode === "guided_practice" || row.mode === "independent_practice")
+            ? { ...row, srsEligible: true }
+            : row,
+        ),
+      },
+    };
+  },
+);
 
 import type { Id } from "@/convex/_generated/dataModel";
 import type { MutationCtx, QueryCtx } from "@/convex/_generated/server";

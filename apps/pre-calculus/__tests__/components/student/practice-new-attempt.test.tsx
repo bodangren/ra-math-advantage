@@ -85,15 +85,15 @@ const checks = [
 
 const saved = {
   persisted: true,
-  masteryApplied: true,
+  masteryApplied: false,
   kstApplied: false,
   delivery: "new",
   decision: {
     idempotency: "new",
     exposureState: "introduced",
-    eligible: true,
-    reason: "eligible",
-    masteryBearing: true,
+    eligible: false,
+    reason: "ungraded_evidence",
+    masteryBearing: false,
   },
 };
 
@@ -183,6 +183,8 @@ it.each(checks)(
     fireEvent.click(screen.getByText("Submit fixture"));
     const fresh = await screen.findByRole("button", { name: "Start new attempt" });
     expectPracticeLink(topic, index);
+    expect(screen.getByText(/Your practice was saved\./)).toBeVisible();
+    expect(screen.queryByText(/Mastery Advantage updated/)).toBeNull();
     expect(screen.getByText("Server score: " + (maxScore - 1) + "/" + maxScore)).toBeVisible();
     expect(request).toHaveBeenCalledTimes(2);
     fireEvent.click(fresh);

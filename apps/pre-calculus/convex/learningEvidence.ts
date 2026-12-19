@@ -100,6 +100,7 @@ import {
 } from "@math-platform/knowledge-space-core";
 import nodesJson from "../curriculum/skill-graph/nodes.json";
 import edgesJson from "../curriculum/skill-graph/edges.json";
+import activityMap from "../curriculum/skill-graph/projection/practice-v1-activity-map.json";
 
 import {
   PRECALCULUS_PILOT_NODE_ID,
@@ -259,6 +260,8 @@ const pilotKnowledgeStateValidator = v.object({
 });
 
 export interface PrecalculusActivitySubmission {
+  /** Set by the server from the curriculum, never from the submitted answers. */
+  practiceOnly?: boolean;
   submissionId: string;
   userId: string;
   activityId: string;
@@ -1147,10 +1150,11 @@ function buildPrecalculusStoredEvidence(
     }
   }
 
+  const masteryBearing =
+    !submission.practiceOnly &&
+    !(activityMode.nodeId === PRECALCULUS_PILOT_NODE_ID && activityMode.mode === "guided_practice");
   return {
-    masteryBearing: !(
-      activityMode.nodeId === PRECALCULUS_PILOT_NODE_ID && activityMode.mode === "guided_practice"
-    ),
+    masteryBearing,
     evidence: normalizeLearningEvidenceV1({
       contractVersion: expectedContractVersion,
       nodeId: activityMode.nodeId,
@@ -1159,11 +1163,9 @@ function buildPrecalculusStoredEvidence(
       origin: "mastery_advantage",
       mode: activityMode.mode,
       occurredAt,
-      gradedEvidence: {
-        isCorrect: score === maxScore,
-        score,
-        maxScore,
-      },
+      ...(!submission.practiceOnly
+        ? { gradedEvidence: { isCorrect: score === maxScore, score, maxScore } }
+        : {}),
       idempotencyKey: `precalc:mastery-advantage:submission:${submissionId}`,
     }),
   };
@@ -2324,7 +2326,21 @@ export async function submitPrecalculusLearningEvidenceHandler(
       );
       if (!submission) return null;
 
+      // Keep the server score on the submission. Only the exact published activity can
+      // supply a grade to the mastery policy. Replays use the original receipt above.
+      const matches = activityMap.activities.filter(
+        (row) => row.stableActivityId === submission.stableActivityId,
+      );
+      const [row] = matches;
+      // Topic 1.1 has its own publication check above and accepts only Independent work.
+      const eligible =
+        submission.stableActivityId === PRECALCULUS_PILOT_INDEPENDENT_ACTIVITY_ID ||
+        (matches.length === 1 &&
+          row.srsEligible === true &&
+          row.stableActivityId === `${row.nodeId}.${row.mode}` &&
+          (row.mode === "guided_practice" || row.mode === "independent_practice"));
       return {
+        practiceOnly: !eligible,
         submissionId: String(submission._id),
         userId: String(submission.userId),
         activityId: String(submission.activityId),
