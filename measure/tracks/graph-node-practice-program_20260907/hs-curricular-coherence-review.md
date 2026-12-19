@@ -1,6 +1,6 @@
 # Review report for the continuous math knowledge graph
 
-Audit on 15 December 2026 · Updated on 19 December 2026 · Graph Node Practice Program · Tasks 3.3, 3.4 and 3.6
+Audit on 15 December 2026 · Updated on 20 December 2026 · Graph Node Practice Program · Tasks 3.3, 3.4 and 3.6
 
 ## Summary
 
@@ -10,11 +10,11 @@ A student can complete the square correctly and still omit the imaginary unit. T
 
 ## Implementation after the audit
 
-The tables below describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `9d4950d` has 942 skills, 1,097 skill placements and 3,505 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
+The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `856fadd` has 942 skills, 1,097 skill placements and 3,505 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
 Of the 57 proposed required operations, 22 were already prerequisites after the first repair. The second repair added 29 draft prerequisites and six support links. The six support links cover table rates, exponent rules, conjugates, two polynomial end behavior tasks and function decomposition. For example, a student can identify a correct decomposition without composing the functions. Check composition separately.
 
-The candidate has 31 reviewed and 34 draft prerequisites. All 65 passed local readiness and placement checks. Only 61 of 942 skills have an incoming prerequisite. Six links join skills with no shared course. A skill with no link may require an entry check or a method-specific check. Classify the remaining components and conditional checks before automatic placement. Source review and release approval remain separate.
+Candidate `9d4950d` had 65 prerequisites for 61 skills. The [conditional review](#conditional-checks-on-20-december) changed four of these prerequisites to draft support and added 61 draft prerequisites. The result has 27 reviewed and 95 draft prerequisites. Only 105 of 942 skills have a direct prerequisite. A skill can be an entry point or have several valid methods. Check each remaining gap against the task before adding a requirement.
 
 - The [three core lessons](./hs-core-supplement.md) address G-CO.D.13, S-CP.A.5 and N-RN.B.3. They include entry checks, Worked, Guided and Independent tasks, retests, keys and teacher criteria. They need classroom review.
 - IM1 now has the median prerequisite. The [restored record review](./hs-im1-restored-review.md) matches 42 restored skills and two Worked examples to existing records. Preserve the frozen seed map. Check the app identifiers before migrating evidence.
@@ -55,7 +55,37 @@ Open **Prerequisites** in the [local report](../../../outputs/hs-curriculum-revi
 
 For example, choose row 755 for a nonreal quadratic. Row 708 checks how to complete a square. Row 750 checks the imaginary unit. If the student completes the square correctly, preserve that evidence. Check the use of i separately. The return problem requires both operations. For row 711, ask for the vertex and axis. That task requires no root calculation.
 
-The 48 earlier skills and 61 targets give 109 questions with separate solutions. Four skills have both roles. They use different questions in each role. The links cover all 65 prerequisites in candidate `9d4950d`. The 31 reviewed links include four with weight 0.5. The 34 drafts need review. A reviewer checked the questions, keys and calculation steps. All 105 skill identifiers and 130 placements matched the candidate. Teachers can follow the four longer paths in either direction. This check leaves the audit tables intact. Row 942 in the new view identifies tangent from terminal ray coordinates. The questions have no grade or placement effect.
+The report has 89 earlier checks and 111 return tasks. Eleven skills have both roles. Each role has its own question and solution. The 200 questions cover all 122 prerequisites and six optional checks. The 27 reviewed prerequisites include four with weight 0.5. The 95 drafts need review. All 189 skill identifiers and 241 placements match the candidate. Row 942 identifies tangent from terminal ray coordinates. A teacher can follow longer paths in both directions. The questions record no grades.
+
+### Conditional checks on 20 December
+
+Open **Skills** in the [teacher report](../../../outputs/hs-curriculum-review.html). Find the missed skill. Expand the row and read **Conditional check rows**. Each entry gives a decision and the reason. Identify the step the student used. Check the earlier operation before assigning review. If that check succeeds, preserve the result and examine the next step. A missed final answer cannot establish an earlier weakness on its own.
+
+The team compared all 1,735 pairs in the [original review](./hs-prerequisite-review.csv) with the course tasks. The pairs cover 848 targets. The following counts use the first course of each target. A skill that appears in two courses counts once.
+
+| First course | Candidate prerequisite | Check this method | Related skill | Skip this check |
+|---|---:|---:|---:|---:|
+| IM1 | 32 | 542 | 233 | 5 |
+| IM2 | 11 | 335 | 122 | 4 |
+| IM3 | 15 | 168 | 65 | 6 |
+| APPC | 9 | 150 | 34 | 4 |
+| Total | 67 | 1,195 | 454 | 19 |
+
+Six of the 67 prerequisite pairs already existed. The [shared review](../../../../mastery-advantage/measure/tracks/hs_curriculum_coherence_20261215/plan.md) added the other 61. One replaced a draft support link. It requires the degree and leading coefficient to compare all cases of rational end behavior. The other 55 prerequisites in the graph came from earlier work. Of the 122 prerequisites, 21 join skills without a common course. Twelve targets have a path beyond one step.
+
+Use the six optional checks only when the work calls for them.
+
+- **Rows 49 and 50.** A nonzero input change allows a rate calculation. Check horizontal and vertical lines separately in row 52.
+- **Row 488.** A student can use a direct distance formula. Use row 486 if the student draws a perpendicular from a point.
+- **Row 656.** A system can include a vertical boundary. Use row 221 for a line in slope-intercept form.
+- **Row 928.** One coordinate can give the time of a crossing. Check both coordinates and path direction in row 927.
+- **Row 939.** A fixed matrix can transform a vector. Check compatible and incompatible dimensions in row 937.
+
+The last four links were reviewed prerequisites in the earlier candidate. The new candidate treats all six as draft support. A single correct response on row 870 shows only the conjugate step if the problem asks for the least degree. Check full factorization separately. On row 913, check the signs and all three unit-circle ratios. Count the like-radical step in row 678 once. Row 786 already reaches it through row 681.
+
+All 18 graph tests and the structure check passed. The local simulation used the [readiness function](../../../packages/knowledge-space-core/src/weighted-readiness.ts) and [placement function](../../../packages/srs-engine/src/srs/placement.ts). It tested each prerequisite with complete and missing evidence. A correct earlier response never granted later credit. A later response never replaced a direct earlier failure. A graph with only reviewed prerequisites gave no inferred credit for the 95 drafts. All six optional checks allowed direct entry. The simulation used test inputs. It does not authorize live placement.
+
+The knowledge space package passed 744 tests. The spaced review package passed 478 tests. The local report passed all 12 browser tests. The checks covered teacher keys, the student print view, all 128 paths and the 1,735 decisions. A separate check verified all 14 illustrations at a width of 390 pixels. The isolated workspace passed formatting, lint, type checking, build and Measure doctor. The check used the locked dependencies. The active workspace and its lockfile kept their dependencies.
 
 ### Additional classroom checks
 
@@ -94,7 +124,7 @@ Shared code now requires a reviewed skill match between two courses. It preserve
 
 The isolated workspace passed format, lint, type, package build and Measure checks. All four course builds passed. The full IM1 and IM2 suites passed 566 and 420 tests. The focused runs passed 612 IM3 tests and 472 AP Precalculus tests. The AP Precalculus source inventory skipped one check because the local Passwater files were absent. The knowledge space package passed 744 tests. The affected shared activity passed 12 tests. The shared lesson renderer passed two tests. The focused coverage runs exercised all ten changed lines with executable statements in the lesson and seed files that the coverage tool measured. They do not measure the accuracy of the lesson text.
 
-The local report passed 11 browser tests. They cover 65 prerequisite links, 74 component checks and all 12 Integrated Math MAP Growth areas. All 232 Common Core codes match the table. The report checks 38 parent relationships. The course filter now identifies 46 component links that appeared to be direct. The report no longer sends 113 MAP rows to an unrelated check. Generated numbers checked the calculations. Confirm the school test version and use matched school results before reporting a correlation.
+The local report passed 12 browser tests. They cover 122 prerequisite links, six optional checks, 74 component checks and all 12 Integrated Math MAP Growth areas. All 232 Common Core codes match the table. The report checks 38 parent relationships. The course filter now identifies 46 component links that appeared to be direct. The report no longer sends 113 MAP rows to an unrelated check. Generated numbers checked the calculations. Confirm the school test version and use matched school results before reporting a correlation.
 
 ## Scope and method
 
