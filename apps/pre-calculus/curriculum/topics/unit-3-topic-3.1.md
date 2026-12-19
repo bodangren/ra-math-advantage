@@ -6,8 +6,8 @@
 - Unit title: Trigonometric and Polar Functions
 - AP Exam status: `assessed-on-ap-exam`
 - CED topic ID: `3.1`
-- Learning-objective family: `3.1.A`
-- Essential-knowledge family: `3.1.A.*`
+- Learning-objective family: `3.1.A`, `3.1.B`
+- Essential-knowledge family: `3.1.A.*`, `3.1.B.*`
 - Mathematical practices: `1.A`, `1.B`, `1.C`, `2.A`, `2.B`, `3.A`, `3.B`, `3.C`
 
 ## Source References
@@ -18,13 +18,18 @@
 
 ## CED Learning Objectives
 
-- LO 3.1.A: Identify and describe periodic relationships by examining graphical representations, tables, and equations. Determine the period and interpret the periodic nature of a function in context.
+Use the [College Board objectives for periodic phenomena](https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf#page=89).
+
+- LO 3.1.A. Draw the graph of a periodic relationship from a description. Extend one cycle by translation.
+- LO 3.1.B. Use a description to identify the period and explain the changes in the output.
 
 ## CED Essential Knowledge
 
-- EK 3.1.A.1: A periodic relationship between two variables occurs when the output values demonstrate a repeating pattern over successive equal-length intervals.
-- EK 3.1.A.2: The period of a periodic function is the length of the input values over which the function completes one full cycle. If f is periodic with period P, then f(x) = f(x − P) for all values of x.
-- EK 3.1.A.3: Periodic functions can be used to model real-world contexts involving cyclical phenomena such as rotating objects, oscillating motion, and seasonal variation.
+- EK 3.1.A.1. The output pattern repeats at equal input intervals.
+- EK 3.1.A.2. Copy the full cycle to draw the graph over a longer interval.
+- EK 3.1.B.1. A period gives the length of a repeating interval.
+- EK 3.1.B.2. Compare successive sections to estimate the shortest period. Two equal outputs alone are insufficient.
+- EK 3.1.B.3. Describe intervals of increase and decrease. Check the rate of change and concavity within a cycle.
 
 ## Passwater Scaffolding Notes
 
@@ -73,8 +78,53 @@ FRQ 3 (Modeling a Periodic Context, NO calculator) applies to Topics 3.1–3.7. 
 
 ## Additional Notes
 
-The FRQ 3 task model is first introduced here and recurs throughout Topics 3.4–3.7. The five-point coordinate structure (F, G, J, K, P) maps to one full period of a sinusoidal graph with F and P at the same value (start/end of cycle), G at a quarter-period, J at the midline crossing, and K at three-quarters. Students should practice labeling these points on any periodic context.
+Space F, G, J, K and P a quarter of a cycle apart in these examples. J occurs half a cycle after F. In the clock example the hand starts at its highest point. J(15,112) is the minimum in minutes and inches. In the car task the car starts at the wall. J is the maximum.
 
 Passwater uses physical contexts that appear repeatedly across worksheets: the clock with the 8-inch hand, the seesaw with Steve, the prize wheel, boat motors with varying rotation rates, the merry-go-round, the Ferris wheel, and the toy crank. These same contexts appear with increasing mathematical complexity in Topics 3.4, 3.5, and 3.7.
 
 The quiz after Topic 3.1 tests graph extension, period identification, periodic evaluation from graphs and tables, and the FRQ 3 task model with coordinates and interval behavior.
+
+## Lesson answers
+
+Use these answers only for [Version 3](../modules/unit-03-trigonometric-polar/lesson-3-1/lesson.md). Check the original response separately. A retry gives no automatic credit.
+
+## Guided Practice Key
+
+**Problem 1.** Join the points in each row with line segments. Shift each input by 4 in either direction. Keep each output unchanged.
+
+- Left cycle. $(-4,1),(-3,4),(-1,-2),(0,1)$.
+- Given cycle. $(0,1),(1,4),(3,-2),(4,1)$.
+- Right cycle. $(4,1),(5,4),(7,-2),(8,1)$.
+
+**Problem 2.** Shift inputs by multiples of 8. Since $18-16=2$ and $-6+8=2$, both $g(18)$ and $g(-6)$ equal $g(2)=5$.
+First find $g(10)=g(2)=5$. Then $g(g(10))=g(5)=-3$.
+
+**Problem 3.** Both $21-3(6)$ and $-9+2(6)$ equal 3. Thus $p(21)=p(-9)=p(3)=11$.
+
+## Independent Practice Key
+
+**Problem 1.** Join $(0,0),(3,9),(5,12),(10,0)$ with straight segments in order.
+The graph rises to a peak at $(5,12)$ and first returns to zero at $x=10$. The period is 10.
+Shift by multiples of 10 to get $q(25)=q(5)=12$, $q(-5)=q(5)=12$ and $q(33)=q(3)=9$.
+
+**Problem 2.** The period is 7. Thus $w(15)=w(1)=4$ and $w(-3)=w(4)=9$.
+Since $w(8)=w(1)=4$, the outer function gives $w(w(8))=w(4)=9$.
+For any integer $k$, a shift of $7k$ preserves the output. Thus $w(7k+3)=w(3)=-2$.
+
+**Problem 3.**
+
+- **(A)** Plot time in seconds horizontally and distance in inches vertically. A quarter lap takes $8/4=2$ seconds. The car starts at the wall. It passes the center distance of 20 inches twice. Draw a smooth sinusoidal curve through $F(0,0)$, $G(2,20)$, $J(4,40)$, $K(6,20)$ and $P(8,0)$. Use horizontal tangents at the minima F and P and the maximum J.
+- **(B)** On $2<t<4$, the car moves farther from the wall. The distance is positive and increases from 20 toward 40 inches.
+
+## Exit Ticket Key
+
+Since $14-2(6)=2$ and $-4+6=2$, both $f(14)$ and $f(-4)$ equal $f(2)=5$.
+
+## Prerequisite check
+
+If the student stops at the inner output in Independent Practice Problem 2, check function composition.
+
+- **Check.** If $a(2)=6$ and $a(6)=1$, find $a(a(2))$. The answer is $a(6)=1$.
+- **Model.** Let $b$ have period 5, with $b(2)=3$ and $b(3)=8$. Shift the inner input first. Then $b(b(12))=b(b(2))=b(3)=8$.
+- **Retry.** Let $c$ have period 4, with $c(1)=2$ and $c(2)=-5$. Find $c(c(-3))$. Since $-3+4=1$, the answer is $c(2)=-5$.
+- **Return.** Ask for $w(w(8))$ in Independent Practice Problem 2. Check both evaluations before awarding credit for this part.

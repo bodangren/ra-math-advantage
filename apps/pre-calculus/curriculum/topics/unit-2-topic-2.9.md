@@ -88,3 +88,48 @@ Students convert between exponential and logarithmic forms (2³ = 8 → log₂8 
   - Independent Practice: Worksheet A problems 1–22 (conversion, evaluation, graphing).
   - Exit Evidence: "Evaluate log₂32 without a calculator. Show your reasoning."
   - CAP Reflection: "Why is the logarithm the inverse of exponentiation? How does log_b(c) = a relate to b^a = c?"
+
+## Lesson answers
+
+Use these answers only for [Version 3](../modules/unit-02-exponential-logarithmic/lesson-2-9/lesson.md). Check the original response separately. A retry gives no automatic credit.
+
+## Guided Practice Key
+
+**Problem 1.** Keep each base. The exponent becomes the value of the logarithm. The three equations are $\log_4(64)=3$, $\ln(m)=k$ with $m>0$, and $\log(100)=2$.
+
+**Problem 2 (2.9.A).** Check each exponent by raising the base to that power.
+
+- $\log_2(64)=6$ because $2^6=64$.
+- $\log_5(125)=3$ because $5^3=125$.
+- $\log_{81}(3)=1/4$ because $81^{1/4}=3$.
+- $\log(10000)=4$ because $10^4=10000$.
+
+**Problem 3 (2.9.A).** Divide the logarithm of the argument by the logarithm of the base. Thus $\log_3(50)=\ln(50)/\ln(3)\approx3.5609$.
+
+## Independent Practice Key
+
+**Problem 1.** Use $b^a=c$ to write $\log_b(c)=a$. The results are $\log_2(64)=6$, $\ln(7)=x+2$, and $\log_3(1/9)=-2$.
+
+**Problem 2.** Raise each base to the given exponent. The results are $4^3=64$, $e^t=w$, and $10^{-2}=0.01$.
+
+**Problem 3 (2.9.A).** Use powers of the given bases.
+
+- $\log_9(81)=2$ because $9^2=81$.
+- $\log_{27}(3)=1/3$ because $27^{1/3}=3$.
+- $\log_{1/4}(16)=-2$ because $(1/4)^{-2}=4^2=16$.
+- $\log_6(1)=0$ because $6^0=1$.
+
+**Problem 4 (2.9.A).** Use change of base for the first expression and the natural logarithm for the second. Round only the final values. They are $\log_2(50)=\ln(50)/\ln(2)\approx5.6439$ and $\ln(125)\approx4.8283$.
+
+## Exit Ticket Key
+
+Solve $2^a=32$. Since $2^5=32$, $\log_2(32)=5$. For the second value, $\log_4(20)=\ln(20)/\ln(4)\approx2.1610$. The result lies between 2 and 3 because $4^2<20<4^3$.
+
+## Prerequisite check
+
+If the student gives a positive exponent for $\log_{1/4}(16)$ in Independent Practice Problem 3, check negative powers.
+
+1. **Check.** Evaluate $5^{-2}$. The result is $1/5^2=1/25$.
+2. **Model.** For $\log_{1/3}(9)$, solve $(1/3)^a=9$. Since $(1/3)^{-2}=3^2=9$, the logarithm is $-2$.
+3. **Retry.** Find $\log_{1/2}(8)$. The answer is $-3$ because $(1/2)^{-3}=2^3=8$.
+4. **Return.** Repeat the third expression in Independent Practice Problem 3. Ask the student to verify the sign by raising the original base to the proposed exponent.

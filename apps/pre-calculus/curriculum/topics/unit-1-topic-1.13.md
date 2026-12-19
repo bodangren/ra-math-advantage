@@ -87,3 +87,40 @@
   - Independent Practice: Worksheet A Problem 1 (Justin Tucker data — select model, compute, interpret) and Problem 5 (UK doctors — linear justification).
   - Exit Evidence: "Given this data table, which model type is most appropriate? Justify in one sentence."
   - CAP Reflection: "What adaptability move did you make when the scatter plot didn't clearly match one model type?"
+
+## Lesson answers
+
+Use these answers only for [Version 3](../modules/unit-01-polynomial-rational/lesson-1-13/lesson.md). Check the original response separately. A retry gives no automatic credit.
+
+## Guided Practice Key
+
+**Problem 1.** The prediction is $0.185(7.5)+3.545=4.9325$ kg. The residual equals the actual weight minus the prediction. Thus the actual weight is $4.9325+(-0.7)=4.2325$ kg.
+
+**Problem 2 (1.13.A).** Try a downward-opening quadratic. The observed values rise to $9.6$ at $t=1.5$ and then fall. At $t=0.9$ and $1.9$ the heights are both $8.4$. At $t=0.5$ and $2.3$ they are $5.7$ and $5.6$. The data suggest one peak and approximate symmetry about $t=1.4$.
+
+**Problem 3 (1.13.A).** Divide each change in $F$ by the corresponding change in $t$. For example, $(28-23)/(4-0)=1.25$. The six rates are approximately $1.25,0.83,0.92,1.50,1.00,1.00$ output units per input unit. They vary around the overall rate $(50-23)/25=1.08$ without a sustained rise or fall. A line is a reasonable first model.
+
+## Independent Practice Key
+
+**Problem 1 (1.13.A and 1.13.B).** The average rates are about $36.57,3.24,3.88,-4.45,-6.04,-8.98$ price units per unit of $t$. For example, $(164.61-124.15)/(13.5-1)=3.2368$.
+
+- Try a downward-opening quadratic. The rates change from positive to negative near the observed peak at $t=19$.
+- Assume one smooth rise and fall on $0\le t\le 35$. The first rate is unusually large. Check the residuals before accepting the fit.
+- Beyond the data, the model could predict a negative price. Accept another candidate if the student uses the rates and explains an assumption and a prediction risk.
+
+**Problem 2.** The residuals form a curve. The model misses a systematic change in the data. Compare models that can capture that change. The residual pattern alone does not identify a unique replacement.
+
+**Problem 3.** The residual is $39.8-42.5=-2.7$. The prediction exceeds the observation by 2.7 units.
+
+## Exit Ticket Key
+
+The inputs increase by 1. The first differences are $4,10,16,22$. The second differences are $6,6,6$. A constant nonzero second difference supports a quadratic. For example, $y=3x^2+x+5$ fits all five points.
+
+## Prerequisite check
+
+If the student compares raw price changes over unequal intervals in Independent Practice Problem 1, check the denominator.
+
+1. **Check.** A distance increases from 8 km to 20 km between hours 2 and 5. Find the average speed. It is $(20-8)/(5-2)=4$ km per hour.
+2. **Model.** An increase of 12 units over 2 days gives 6 units per day. The same increase over 4 days gives 3 units per day.
+3. **Retry.** Compare the rates between successive points $(0,2),(2,8),(7,23)$. The rates are $6/2=3$ and $15/5=3$. The points fit a line.
+4. **Return.** Repeat Independent Practice Problem 1. Ask the student to show each time interval before explaining the choice of model.

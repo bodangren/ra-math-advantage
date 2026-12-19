@@ -46,3 +46,12 @@ The planning layer contains normalized sources, topic files, class-period plans,
 ## Teacher-reviewed blueprints
 
 The app-local `lesson-written-response` renderer is `components/course/LessonWrittenResponse.tsx`. It renders the authored `content`. A lesson page supplies the phase identifier when it needs a response form. These blueprints do not claim automatic grading or generated independent practice.
+
+## Lesson answer guides
+
+Keep these guides with the teacher. Check the edition before you use a key. Review the first wrong step. Ask the check question without help. Model the step if the error repeats. Give the retry and return to the original task. Record evidence from the actual response.
+
+- Unit 1 · [1.12](topics/unit-1-topic-1.12.md#lesson-answers) · [1.13](topics/unit-1-topic-1.13.md#lesson-answers)
+- Unit 2 · [2.5](topics/unit-2-topic-2.5.md#lesson-answers) · [2.9](topics/unit-2-topic-2.9.md#lesson-answers)
+- Unit 3 · [3.1](topics/unit-3-topic-3.1.md#lesson-answers) · [3.4](topics/unit-3-topic-3.4.md#lesson-answers)
+- Unit 4 · [4.4](topics/unit-4-topic-4.4.md#lesson-answers) · [4.8](topics/unit-4-topic-4.8.md#lesson-answers) · [4.9](topics/unit-4-topic-4.9.md#lesson-answers) · [4.10](topics/unit-4-topic-4.10.md#lesson-answers) · [4.11](topics/unit-4-topic-4.11.md#lesson-answers) · [4.12](topics/unit-4-topic-4.12.md#lesson-answers) · [4.13](topics/unit-4-topic-4.13.md#lesson-answers) · [4.14](topics/unit-4-topic-4.14.md#lesson-answers)

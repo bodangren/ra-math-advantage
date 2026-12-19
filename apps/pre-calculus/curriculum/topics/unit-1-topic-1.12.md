@@ -92,3 +92,40 @@
   - Independent Practice: Worksheet A Problems 8–12 (sketch transformed graphs) and Worksheet C Problems 1–5 (AP-style MCQ matching).
   - Exit Evidence: "If f has domain [−3, 5] and range [0, 8], find the domain and range of g(x) = −2f(x−1) + 3."
   - CAP Reflection: "What courage move did you make when composing multiple transformations?"
+
+## Lesson answers
+
+Use these answers only for [Version 3](../modules/unit-01-polynomial-rational/lesson-1-12/lesson.md). Check the original response separately. A retry gives no automatic credit.
+
+## Guided Practice Key
+
+**Problem 1 (1.12.A).** Solve $-6\le 5-x\le 9$. Subtract 5 to get $-11\le -x\le 4$. Reverse both inequalities when you multiply by $-1$. The domain is $[-4,11]$. The output rule $4-2y$ maps $-8$ to $20$ and $10$ to $-16$. The range is $[-16,20]$.
+
+**Problem 2.** Use the input $x/2$ in the table. Then $g(-10)=2f(-5)-3=2(7)-3=11$ and $g(0)=2f(0)-3=2(2)-3=1$.
+
+**Problem 3 (1.12.A).** Solve $2x+4=p$ for the new input. Each point $(p,q)$ maps to $(p/2-2,1-q)$. Halve the horizontal coordinates. Shift left 2 units. Reflect across the horizontal axis. Shift up 1 unit.
+
+## Independent Practice Key
+
+**Problem 1 (1.12.A).** Solve $-3\le x-1\le 5$ to get the domain $[-2,6]$. The output rule $-2y+3$ maps $0$ to $3$ and $8$ to $-13$. The range is $[-13,3]$.
+
+**Problem 2 (1.12.A).** Map $(p,q)$ to $(p-2,q/2+5)$. Check all three pieces.
+
+- Draw a horizontal segment from $(-6,5)$ to $(-4,5)$.
+- Draw the upper half of an ellipse from $(-4,5)$ through $(-2,6)$ to $(0,5)$. The horizontal radius stays 2. The vertical radius becomes 1.
+- Draw a segment from $(0,5)$ to $(1,6)$. Include both outer endpoints.
+
+**Problem 3 (1.12.A).** Choose $g(x)=f(x-2)-1$. The old input $p$ occurs at $x=p+2$. Each output decreases by 1.
+
+## Exit Ticket Key
+
+Solve $-4\le 2x+4\le 8$. Subtract 4 and divide by 2 to get the domain $[-4,2]$. The output rule gives $3(-1)-2=-5$ and $3(5)-2=13$. The range is $[-5,13]$.
+
+## Prerequisite check
+
+If the student keeps the inequality signs when dividing by a negative number in Guided Practice Problem 1, check this step.
+
+1. **Check.** Solve $-2x\le 8$. The answer is $x\ge -4$. Substituting $x=0$ confirms the direction.
+2. **Model.** From $-7\le -x\le 2$, multiply all three expressions by $-1$. This gives $7\ge x\ge -2$, or $-2\le x\le 7$.
+3. **Retry.** If $f$ has domain $[-2,6]$, find the domain of $f(3-x)$. Solve $-2\le 3-x\le 6$ to get $[-3,5]$.
+4. **Return.** Repeat Guided Practice Problem 1. Ask the student to check both input endpoints in $5-x$ and order the output endpoints separately.

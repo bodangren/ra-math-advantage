@@ -97,8 +97,8 @@
         "examStatus": "assessed-on-ap-exam"
       },
       "competencyTarget": {
-        "learningObjectiveFamily": "3.1.A",
-        "essentialKnowledgeFamily": "3.1.A.*",
+        "learningObjectiveFamily": "3.1.B",
+        "essentialKnowledgeFamily": "3.1.B.*",
         "mathematicalPractices": [
           "1.A",
           "1.B",
@@ -113,11 +113,11 @@
       "passwaterSource": "curriculum/source/passwater/unit-3.md",
       "problemFamily": "apc_3_1",
       "dailyPhases": {
-        "warmUp": "FRQ 3 context preview: 'A toy car travels on a circular track. The center is 20 inches from a wall. At t = 0, the car is closest to the wall. It completes one lap every 8 seconds. What is the maximum distance?'",
+        "warmUp": "A toy car travels at constant speed on a circular track. The center is 20 inches from a wall. The car touches the wall at the start. Each lap takes 8 seconds. What is the maximum distance from the wall?",
         "topicIntroduction": "Passwater notes pp. 5–6: FRQ 3 task model. Physical contexts with periodic motion — rotating objects. Five labeled points on the graph (F, G, J, K, P). Part (A): determine coordinates. Part (B)(i): multiple choice on behavior. Part (B)(ii): describe how the rate of change is changing.",
-        "scaffoldedExamples": "Model problem: Clock on wall, 8-inch minute hand, center 120 inches above floor, double speed (30-min rotation). Determine coordinates for F, G, J, K, P. Describe rate of change on interval (t₁, t₂) — is it increasing or decreasing? Concave up or down?",
-        "guidedPractice": "Students work Passwater Worksheet B: Steve on seesaw — 24 inches at t = 0, highest 60 inches, cycle every 3 seconds. Determine 5 labeled point coordinates and describe rate of change on one interval.",
-        "independentPractice": "Passwater Worksheets C–G: Prize wheel (center 30 inches, 4 rotations/sec), Boat motor D (50 rot/sec, 8 inches from center, 18 below water), Merry-go-round E (3-sec rotation, 4 ft from center), Ferris wheel F (30-sec rotation, 40 ft from center), Box O' Fun G.",
+        "scaffoldedExamples": "An 8-inch clock hand starts straight up. Its center is 120 inches above the floor. One turn takes 30 minutes at constant speed. Plot the tip height every 7.5 minutes for one turn. On the first quarter turn, explain why the height decreases faster as the hand turns.",
+        "guidedPractice": "A seesaw seat moves sinusoidally from a minimum of 24 inches to a maximum of 60 inches. It starts at the minimum. A cycle takes 3 seconds. Plot five points at quarter cycles. Describe each interval.",
+        "independentPractice": "A Ferris wheel has a radius of 40 feet. Its center is 50 feet above the ground. A seat starts at the lowest point. The wheel makes one turn every 30 seconds at constant speed. Sketch two cycles. Describe when the height increases and when its rate of change increases.",
         "exitEvidence": "In the toy car problem, if the car completes a lap every 8 seconds and the maximum distance is 40 inches, what are the coordinates of the point at t = 2 seconds? Explain your reasoning.",
         "capReflection": "What adaptability move did you make when translating a physical context into coordinates on a periodic graph?"
       }
@@ -342,12 +342,12 @@
       "problemFamily": "apc_3_4",
       "dailyPhases": {
         "warmUp": "Plot sin θ for θ from 0 to 2π using known values: sin 0 = 0, sin(π/6) = 1/2, sin(π/2) = 1, sin(π) = 0, sin(3π/2) = −1, sin(2π) = 0. 'What shape emerges?'",
-        "topicIntroduction": "Passwater lesson 3-4: y = sin(x): starts at origin, rises to 1 at π/2, crosses zero at π, falls to −1 at 3π/2, returns to 0 at 2π. y = cos(x): starts at 1, crosses zero at π/2, reaches −1 at π. Key vocabulary: midline = (max + min)/2, amplitude = (max − min)/2, period = horizontal length of one cycle, frequency = 1/period.",
-        "scaffoldedExamples": "Example 1: Sinusoidal function h with max 8, min −2. Midline y = 3, amplitude = 5. Max at π and next min at 3π: period = 2(3π − π) = 4π, frequency = 1/(4π).",
-        "guidedPractice": "Students: sinusoidal graph has max 12 at θ = 0 and min 4 at θ = π. Find midline, amplitude, period, frequency. A function g has min at (π/2, 0) and max at (π, 1). Find midline and amplitude.",
-        "independentPractice": "Passwater independent practice: Find period, frequency, amplitude, midline for graphs with (a) max 6, min −4, cycle [0, 2π]; (b) max 3, min 1, cycle [0, π]. k(θ) has min at (π, −10) and max at (4π, 0). Find all four parameters.",
-        "exitEvidence": "A sinusoidal function has a maximum at (2, 10) and the next minimum at (6, 2). Find the amplitude and midline.",
-        "capReflection": "What persistence move did you make when computing the period from max-to-min distance?"
+        "topicIntroduction": "The unit circle point at angle θ has horizontal coordinate cos θ and vertical coordinate sin θ. Use θ as the input on each graph.",
+        "scaffoldedExamples": "At π/6 the point is (√3/2, 1/2). Mark (π/6, 1/2) on the sine graph and (π/6, √3/2) on the cosine graph.",
+        "guidedPractice": "Use the unit circle to plot both graphs at angles 0, π/2, π, 3π/2 and 2π. Explain which coordinate gives each output.",
+        "independentPractice": "Use the unit circle to draw sine and cosine from 0 to 2π. Include all multiples of π/4. Explain how the motion determines the shape between points.",
+        "exitEvidence": "At 5π/3 the unit circle point is (1/2, −√3/2). Plot a point on each graph. Label the coordinate used for each output.",
+        "capReflection": "How can you check that you used the correct coordinate for each graph?"
       }
     },
     {
@@ -356,15 +356,15 @@
       "period": 10,
       "dayType": "instruction",
       "cedTopic": {
-        "id": "3.4",
-        "title": "Sine and Cosine Function Graphs",
+        "id": "3.5",
+        "title": "Sinusoidal Functions",
         "source": "curriculum/source/college-board/ced-topic-index.json",
         "errata": "curriculum/source/college-board/clarification-guidance.md",
         "examStatus": "assessed-on-ap-exam"
       },
       "competencyTarget": {
-        "learningObjectiveFamily": "3.4.A",
-        "essentialKnowledgeFamily": "3.4.A.*",
+        "learningObjectiveFamily": "3.5.A",
+        "essentialKnowledgeFamily": "3.5.A.*",
         "mathematicalPractices": [
           "1.A",
           "1.B",

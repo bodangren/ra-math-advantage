@@ -18,13 +18,15 @@
 
 ## CED Learning Objectives
 
-- LO 3.4.A: Identify and describe the key features of the graphs of sine and cosine functions, including period, frequency, amplitude, and midline.
+- LO 3.4.A. Use [unit circle coordinates](https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf#page=93) to make a table and graph for each of sine and cosine.
+- Use [3.5.A](https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf#page=94) to check amplitude, period, frequency, midline and concavity. Record graph construction separately.
 
 ## CED Essential Knowledge
 
-- EK 3.4.A.1: The graph of f(θ) = sin θ has midline y = 0, amplitude 1, period 2π, and frequency 1/(2π). It oscillates between concave down and concave up.
-- EK 3.4.A.2: The graph of g(θ) = cos θ has the same properties: midline y = 0, amplitude 1, period 2π, frequency 1/(2π).
-- EK 3.4.A.3: The midline is halfway between the maximum and minimum values. The amplitude is the distance from the midline to the maximum or minimum. The frequency is the reciprocal of the period.
+- EK 3.4.A.1. Plot the vertical coordinate of the unit circle point against the angle for sine.
+- EK 3.4.A.2. Sine takes all values from −1 through 1. Each real angle has a value.
+- EK 3.4.A.3. Plot the horizontal coordinate against the angle for cosine.
+- EK 3.4.A.4. Cosine also takes all values from −1 through 1 over each full turn.
 
 ## Passwater Scaffolding Notes
 
@@ -78,3 +80,48 @@ FRQ 3 (NO calculator): Subskills for 3.4: (A) read five labeled coordinates from
 Passwater pairs Topics 3.4 and 3.5 as a single instructional block with combined worksheets. The quiz after these topics tests both graph property identification and sinusoidal function recognition. The interval behavior vocabulary — "increasing at an increasing rate," "decreasing at a decreasing rate," "concave up," "concave down" — is essential for FRQ 3 Part (B)(ii) responses where students must describe how the rate of change is changing.
 
 The concavity analysis is new for many students: a sinusoidal graph is concave down above the midline and concave up below it. This means on any interval where the function is above the midline and decreasing, it is both decreasing and concave down — a combination that appears frequently in FRQ 3.
+
+## Lesson answers
+
+Use these answers only for [Version 3](../modules/unit-03-trigonometric-polar/lesson-3-4/lesson.md). Check the original response separately. A retry gives no automatic credit.
+
+## Guided Practice Key
+
+**Unit-circle check.** The Explore task asks for sine. For an additional check, ask students to plot cosine. Use the unit circle points at $0,\pi/2,\pi,3\pi/2,2\pi$.
+Plot the vertical coordinates $0,1,0,-1,0$ for sine. Plot the horizontal coordinates $1,0,-1,0,1$ for cosine.
+At $\pi/6$ the sine value is $1/2$. Draw smooth curves. Each graph ranges from $-1$ to $1$ and repeats every $2\pi$ radians.
+Check these graphs separately from the feature calculations below.
+
+**Problem 1.** The midline is $y=(12+4)/2=8$. The amplitude is $(12-4)/2=4$.
+The maximum and the next minimum are half a cycle apart. The period is $2(\pi-0)=2\pi$ radians. The frequency is $1/(2\pi)$ cycles per radian.
+
+**Problem 2.** On $(\pi,3\pi/2)$ the unit circle point moves down toward its lowest point. Sine decreases from 0 toward $-1$. Its graph is below the midline and bends upward. It is concave up.
+
+**Problem 3.** Average the two outputs for the midline $y=(1+0)/2=1/2$. Half their difference gives the amplitude $(1-0)/2=1/2$.
+
+## Independent Practice Key
+
+**Problem 1.** Use the width of one cycle for the period. Its reciprocal gives the frequency in cycles per radian.
+
+- **(a)** The period is $2\pi$ radians. The frequency is $1/(2\pi)$. The amplitude is $(6-(-4))/2=5$. The midline is $y=(6+(-4))/2=1$.
+- **(b)** The period is $\pi$ radians. The frequency is $1/\pi$. The amplitude is $(3-1)/2=1$. The midline is $y=(3+1)/2=2$.
+
+**Problem 2.** The minimum and the next maximum are $4\pi-\pi=3\pi$ radians apart. Double this interval for a period of $6\pi$ radians. The frequency is $1/(6\pi)$ cycles per radian.
+The amplitude is $(0-(-10))/2=5$. The midline is $y=(0+(-10))/2=-5$.
+
+**Problem 3.** On $(0,\pi/2)$ the horizontal coordinate decreases from 1 toward 0. Cosine stays positive. Its graph is above the midline and becomes steeper as it falls. It is concave down.
+
+**Problem 4.** On the unit circle, the horizontal coordinate goes from 1 to $-1$ and back to 1. Its first return to 1 takes one full turn. Thus the period is $2\pi$ radians. The amplitude is $(1-(-1))/2=1$. The midline is $y=(1+(-1))/2=0$.
+
+## Exit Ticket Key
+
+Use the outputs 10 and 2. The amplitude is $(10-2)/2=4$. The midline is $y=(10+2)/2=6$.
+
+## Prerequisite check
+
+If the student gives $3\pi$ as the full period in Independent Practice Problem 2, check the length of a cycle.
+
+- **Check.** A sinusoidal wave has consecutive maxima at 2 and 12 seconds. Find the period. The gap is $12-2=10$ seconds.
+- **Model.** A sinusoidal wave has a peak at 1 second and its next trough at 4 seconds. The next peak occurs at 7 seconds. One full cycle takes $2(4-1)=6$ seconds.
+- **Retry.** A sinusoidal wave has a trough at 3 seconds and the next peak at 7 seconds. Find the period and frequency. They are $2(7-3)=8$ seconds and $1/8$ cycle per second.
+- **Return.** Ask for the period and frequency in Independent Practice Problem 2. Check the half-cycle interval and the reciprocal before awarding credit for these answers.
