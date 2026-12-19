@@ -99,7 +99,6 @@
 | 9-5 | Distributions of Data |
 | 9-6 | Comparing Sets of Data |
 | 9-7 | Summarizing Categorical Data |
-| 9-8 | Normal Distributions |
 
 ### Module 10: Tools of Geometry
 
@@ -162,4 +161,4 @@
 | 14-4 | Proving Triangles Congruent: ASA, AAS |
 | 14-5 | Proving Right Triangles Congruent |
 | 14-6 | Isosceles and Equilateral Triangles |
-| 14-7 | Triangles and Coordinate Proofs |
+| 14-7 | Triangles and Coordinate Proof |

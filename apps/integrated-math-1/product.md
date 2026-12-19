@@ -47,20 +47,20 @@ Integrated Math 1 is a web-based learning management system for high school Inte
 
 ## Curriculum Structure
 
-The full curriculum specification lives in `IM1.md` at the app root.
+[The course outline](IM1.md) lists the lessons in each module.
 
-**Summary**: 14 modules, ~99 lessons covering expressions, equations, functions, geometry, statistics, and transformations.
+The course has 14 modules and 93 lessons. It covers expressions, equations, functions, geometry, statistics, and transformations.
 
 ```
 Course (Integrated Math 1)
 └── Modules (1–14)
-    └── Lessons (~99 total)
+    └── Lessons (93 total)
         └── Lesson Versions (draft/review/published/archived)
             └── Phases (1–N, variable count)
                 └── Phase Sections (text | callout | activity | video | image)
 ```
 
-| Module | Title | Sections |
+| Module | Title | Lessons |
 |--------|-------|----------|
 | 1 | Expressions | 6 |
 | 2 | Equations in One Variable | 7 |
@@ -70,7 +70,7 @@ Course (Integrated Math 1)
 | 6 | Linear Inequalities | 5 |
 | 7 | Systems of Linear Equations and Inequalities | 5 |
 | 8 | Exponential Functions | 6 |
-| 9 | Statistics | 8 |
+| 9 | Statistics | 7 |
 | 10 | Tools of Geometry | 7 |
 | 11 | Angles and Geometric Figures | 8 |
 | 12 | Logical Arguments and Line Relationships | 10 |

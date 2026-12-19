@@ -1,16 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 
-const stats = [
-  {
-    value: "14",
-    label: "Modules",
-    description: "From expressions and equations to geometry and congruence",
-  },
-  { value: "99", label: "Lessons", description: "Interactive lessons with practice activities" },
-  { value: "100+", label: "Activities", description: "Hands-on exercises to build understanding" },
-];
-
 const unitGroups = [
   {
     title: "Algebra Foundations",
@@ -40,7 +30,7 @@ const unitGroups = [
   },
   {
     title: "Statistics",
-    units: [{ number: 9, title: "Statistics", lessons: 8 }],
+    units: [{ number: 9, title: "Statistics", lessons: 7 }],
   },
   {
     title: "Geometry",
@@ -51,6 +41,25 @@ const unitGroups = [
       { number: 13, title: "Transformations and Symmetry", lessons: 6 },
       { number: 14, title: "Triangles and Congruence", lessons: 7 },
     ],
+  },
+];
+
+const modules = unitGroups.flatMap((group) => group.units);
+const stats = [
+  {
+    value: modules.length,
+    label: "Modules",
+    description: "From expressions and equations to geometry and congruence",
+  },
+  {
+    value: modules.reduce((total, unit) => total + unit.lessons, 0),
+    label: "Lessons",
+    description: "The course outline lists each lesson by module.",
+  },
+  {
+    value: unitGroups.length,
+    label: "Subject Areas",
+    description: "Each subject area groups related modules.",
   },
 ];
 
@@ -92,8 +101,8 @@ export default function HomePage() {
               </div>
 
               <p className="text-lg md:text-xl text-[#B5B0A8] leading-relaxed max-w-lg animate-fade-up-1">
-                Master algebra foundations, functions, linear models, exponential functions,
-                statistics, and geometry through interactive lessons.
+                Explore algebra, functions, linear models, exponential functions, statistics, and
+                geometry.
               </p>
 
               <div className="flex flex-wrap gap-4 animate-fade-up-2">
@@ -197,7 +206,7 @@ export default function HomePage() {
             className="text-primary-text text-3xl md:text-4xl mb-4 font-display"
             style={{ fontWeight: 700 }}
           >
-            14 Modules Across 6 Subject Areas
+            {modules.length} Modules Across {unitGroups.length} Subject Areas
           </h2>
           <p className="text-secondary-text text-lg max-w-2xl">
             From algebraic expressions and equations through functions and geometry to proofs and

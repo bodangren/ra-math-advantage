@@ -106,7 +106,7 @@ const units = [
   {
     number: 9,
     title: "Statistics",
-    description: "Measures of center, data representation, distributions, comparing data, and normal distributions.",
+    description: "Measures of center and spread, distributions, data comparisons, and categorical data.",
     lessons: [
       "9-1 Measures of Center",
       "9-2 Representing Data",
@@ -115,7 +115,6 @@ const units = [
       "9-5 Distributions of Data",
       "9-6 Comparing Sets of Data",
       "9-7 Summarizing Categorical Data",
-      "9-8 Normal Distributions",
     ],
   },
   {
@@ -188,12 +187,13 @@ const units = [
       "14-4 Proving Triangles Congruent: ASA, AAS",
       "14-5 Proving Right Triangles Congruent",
       "14-6 Isosceles and Equilateral Triangles",
-      "14-7 Triangles and Coordinate Proofs",
+      "14-7 Triangles and Coordinate Proof",
     ],
   },
 ];
 
 export default function CurriculumPage() {
+  const lessonCount = units.reduce((total, unit) => total + unit.lessons.length, 0);
   return (
     <div className="max-w-content mx-auto px-6 py-16">
       <div className="mb-12">
@@ -205,7 +205,7 @@ export default function CurriculumPage() {
           Integrated Math 1 Curriculum
         </h1>
         <p className="text-secondary-text text-lg max-w-2xl">
-          14 modules, 99 lessons covering algebra foundations, functions, statistics, and geometry.
+          {units.length} modules, {lessonCount} lessons covering algebra, functions, statistics, and geometry.
         </p>
       </div>
 
