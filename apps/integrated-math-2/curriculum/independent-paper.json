@@ -220,9 +220,9 @@
     "criteria": "Require the two unit rates and the ratio of the totals. Check the rounding only after division. An answer of 135 gives equal weight to unequal areas."
   },
   "module-7-lesson-1": {
-    "prompt": "A game uses a spinner with sectors A, B and C. Spin twice and record the letters in order. Show the sample space in a table or tree. Explain the count. Then classify the sample space if the only recorded value is the exact time in seconds for a spin. Assume every real time from 1 to 4 seconds is possible.",
-    "solution": "Use the first spin for the rows and the second for the columns. Row A has AA, AB, AC. Row B has BA, BB, BC. Row C has CA, CB, CC. Each first letter has three possible second letters. The space has 3 × 3 = 9 outcomes and is finite. Exact times fill the interval [1, 4], so that space is continuous and infinite.",
-    "criteria": "Check all nine ordered pairs, including repeats. Require a separate classification for exact time. Merging AB with BA loses the order of the spins."
+    "prompt": "A game uses a spinner with sectors A, B and C. Spin twice and record the letters in order. Show the sample space in a table or tree. Explain the count. List the outcomes that give the same letter twice. Then classify the sample space if the only recorded value is the exact time in seconds for a spin. Assume every real time from 1 to 4 seconds is possible.",
+    "solution": "Use the first spin for the rows and the second for the columns. Row A has AA, AB, AC. Row B has BA, BB, BC. Row C has CA, CB, CC. Each first letter has three possible second letters. The space has 3 × 3 = 9 outcomes and is finite. The matching outcomes are AA, BB and CC. Exact times fill the interval [1, 4], so that space is continuous and infinite.",
+    "criteria": "Check all nine ordered pairs, and the three matching pairs. Require a separate classification for exact time. Merging AB with BA loses the order of the spins."
   },
   "module-7-lesson-2": {
     "prompt": "Select an integer uniformly from 1 through 15. Event A means a multiple of 3. Event B means a number greater than 9. Draw a Venn diagram. Find the probability that both events occur. Find the probability that at least one occurs and the probability that neither occurs.",
@@ -230,9 +230,9 @@
     "criteria": "Require four disjoint regions that contain all 15 numbers. Check that the union includes the overlap once. A union count of 11 includes the overlap twice."
   },
   "module-7-lesson-3": {
-    "prompt": "A dart lands uniformly on a rectangular board 16 cm wide and 12 cm tall. A circle of radius 4 cm is centered on the board. Draw the board. Find the exact probability of landing inside the circle. Explain whether the same calculation works if darts tend to land near the center.",
-    "solution": "The center is 8 cm from either vertical edge and 6 cm from either horizontal edge. The circle fits. Its area is 16π cm² and the board area is 192 cm². Uniform landing gives probability 16π/192 = π/12. If darts favor the center, equal areas can have different probabilities. The area ratio alone is then insufficient.",
-    "criteria": "Check that the circle fits and that both measures are areas. Require the uniformity condition. Dividing circumference by perimeter does not model landing across a surface."
+    "prompt": "A dart lands uniformly on a rectangular board 16 cm wide and 12 cm tall. A circle of radius 4 cm is centered on the board. Draw the board. Divide it into equal squares with sides of 1 cm. Assign a probability to each square. Find the exact probability of landing inside the circle. Explain whether the same calculation works if darts tend to land near the center.",
+    "solution": "The center is 8 cm from either vertical edge and 6 cm from either horizontal edge. The circle fits. Its area is 16π cm² and the board area is 192 cm². The 192 equal squares each have probability 1/192. Uniform landing gives probability 16π/192 = π/12. If darts favor the center, equal areas can have different probabilities. The area ratio alone is then insufficient.",
+    "criteria": "Check that the circle fits and that both measures are areas. Check that the square probabilities sum to 1. Require the uniformity condition. Dividing circumference by perimeter does not model landing across a surface."
   },
   "module-7-lesson-4": {
     "prompt": "A club chooses a committee of 3 from 6 members. Each committee is equally likely. Find the probability that two specified members both join the committee. Then count the possible assignments of a chair, a recorder and a treasurer from the same 6 people. Each person can hold one role. Explain the change in counting method.",
@@ -250,9 +250,9 @@
     "criteria": "Check that the four counts add to 50. Require a reason for the event classification. A union of 48 counts the shared students twice."
   },
   "module-7-lesson-7": {
-    "prompt": "A school has 40 bicycles. Of these, 24 have lights, 20 have baskets and 8 have both. Select one bicycle uniformly. Find the probability of a basket given lights. Find the probability of lights given a basket. Determine whether lights and baskets are independent.",
-    "solution": "Among 24 bicycles with lights, 8 have baskets. The first probability is 8/24 = 1/3. Among 20 bicycles with baskets, 8 have lights. The second probability is 8/20 = 2/5. The overall probability of a basket is 20/40 = 1/2. Since 1/3 differs from 1/2, the events are dependent.",
-    "criteria": "Require the two different restricted groups and a comparison with the corresponding overall probability. A comparison of the two conditional probabilities alone cannot establish dependence."
+    "prompt": "A school has 40 bicycles. Of these, 24 have lights, 20 have baskets and 8 have both. Select one bicycle uniformly. Find the probability of a basket given lights. Find the probability of lights given a basket. Determine whether lights and baskets are independent. Explain in everyday language how knowing that a bicycle has lights changes the chance that it has a basket.",
+    "solution": "Among 24 bicycles with lights, 8 have baskets. The first probability is 8/24 = 1/3. Among 20 bicycles with baskets, 8 have lights. The second probability is 8/20 = 2/5. The overall probability of a basket is 20/40 = 1/2. Since 1/3 differs from 1/2, the events are dependent. A bicycle with lights is less likely to have a basket than a bicycle chosen from the whole group.",
+    "criteria": "Require the two different restricted groups and a comparison with the corresponding overall probability. A comparison of the two conditional probabilities alone cannot establish dependence. Check that the explanation names both groups."
   },
   "module-7-lesson-8": {
     "prompt": "Class A has 24 students and 9 walk to school. Class B has 16 students and 6 walk to school. All other students ride a bus. Make a two-way frequency table with totals. Give each row as relative frequencies. If one student is selected uniformly, determine whether walking and class membership are independent.",

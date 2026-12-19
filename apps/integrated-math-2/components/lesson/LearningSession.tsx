@@ -1,4 +1,5 @@
 "use client";
+import { LessonStandards } from "./LessonStandards";
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { MarkdownRenderer } from "@math-platform/lesson-renderer";
@@ -185,7 +186,12 @@ export function LearningSession({ lesson }: { lesson: Lesson }) {
   }
   return (
     <div className="space-y-8">
-      {!!lesson.standards?.length && <p>Common Core lesson codes: {lesson.standards.join(", ")}</p>}
+      {!!lesson.standards?.length && (
+        <section>
+          <h2 className="font-medium">Common Core lesson codes</h2>
+          <LessonStandards standards={lesson.standards} />
+        </section>
+      )}
       <p>
         {lesson.phases.filter((p) => p.completed).length} of {lesson.phases.length} phases complete
       </p>

@@ -101,7 +101,14 @@ it("keeps lesson codes, possible checks and repeated attempts with the applicabl
         answer: "5",
         score: 0,
         prompt,
-        checkpoint: { guidance, standards: ["G-CO.C.9", "G-CO.C.10"], retry: false },
+        checkpoint: {
+          guidance,
+          standards: [
+            { code: "G-CO.C.9", isPrimary: true },
+            { code: "G-CO.C.10", isPrimary: false },
+          ],
+          retry: false,
+        },
       },
       { ...base, id: "legacy", answer: "3", score: 0, unverifiedCheckpoint: true },
     ],
@@ -115,7 +122,9 @@ it("keeps lesson codes, possible checks and repeated attempts with the applicabl
   const row = (answer: string) => within(screen.getByText(`Answer: ${answer}`).closest("li")!);
   expect(row("5").getByText(prompt)).toBeVisible();
   expect(row("5").getByRole("heading", { name: "Common Core lesson codes" })).toBeVisible();
-  expect(row("5").getByText("G-CO.C.9, G-CO.C.10")).toBeVisible();
+  expect(row("5").getByText("Main standard · G-CO.C.9")).toBeVisible();
+  expect(row("5").getByText("Supporting standard · G-CO.C.10")).toBeVisible();
+  expect(row("5").getByText(/does not establish mastery/)).toBeVisible();
   expect(row("5").getByText("Possible skill to check")).toBeVisible();
   expect(row("5").getByText(guidance)).toBeVisible();
   expect(row("5").queryByText(/Repeated attempt/)).toBeNull();

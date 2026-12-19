@@ -66,28 +66,24 @@ async function phaseContext(
 const commonCoreCodes = new Set(
   inventory.filter((item) => item.framework === "CCSS-M").map((item) => item.code),
 );
+export const lessonStandardList = v.array(v.object({ code: v.string(), isPrimary: v.boolean() }));
 export async function lessonStandards(ctx: Pick<QueryCtx, "db">, version: Id<"lesson_versions">) {
   const links = await ctx.db
     .query("lesson_standards")
     .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", version))
     .take(101);
   if (links.length > 100) return [];
-  const codes = await Promise.all(
-    links.map(async (link) => {
-      const standard = await ctx.db.get(link.standardId);
-      return standard?.isActive && commonCoreCodes.has(standard.code)
-        ? [{ code: standard.code, primary: link.isPrimary }]
-        : [];
-    }),
+  const standards = await Promise.all(links.map((link) => ctx.db.get(link.standardId)));
+  const codes = new Map<string, boolean>();
+  for (const [index, standard] of standards.entries()) {
+    if (!standard?.isActive || !commonCoreCodes.has(standard.code)) continue;
+    const main = links[index].isPrimary;
+    // An inconsistent duplicate cannot turn a supporting link into a main link.
+    codes.set(standard.code, main && codes.get(standard.code) !== false);
+  }
+  return Array.from(codes, ([code, isPrimary]) => ({ code, isPrimary })).sort(
+    (a, b) => Number(b.isPrimary) - Number(a.isPrimary) || a.code.localeCompare(b.code),
   );
-  return [
-    ...new Set(
-      codes
-        .flat()
-        .sort((a, b) => Number(b.primary) - Number(a.primary) || a.code.localeCompare(b.code))
-        .map((item) => item.code),
-    ),
-  ];
 }
 
 export function checkpoint(
@@ -398,7 +394,7 @@ export const getLesson = internalQuery({
       id: v.id("lessons"),
       title: v.string(),
       slug: v.string(),
-      standards: v.optional(v.array(v.string())),
+      standards: v.optional(lessonStandardList),
       phases: v.array(
         v.object({
           id: v.id("phase_versions"),

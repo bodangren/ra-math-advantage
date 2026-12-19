@@ -34,12 +34,12 @@ const module12LessonStandards: LessonStandardLink[] = [
   },
   {
     lessonSlug: "module-12-lesson-4",
-    standardCode: "A-APR.B.3",
+    standardCode: "A-REI.B.4",
     isPrimary: true,
   },
   {
     lessonSlug: "module-12-lesson-4",
-    standardCode: "A-REI.B.4",
+    standardCode: "A-SSE.B.3",
     isPrimary: false,
   },
   {
@@ -58,11 +58,6 @@ const module12LessonStandards: LessonStandardLink[] = [
     isPrimary: true,
   },
   {
-    lessonSlug: "module-12-lesson-6",
-    standardCode: "A-CED.A.1",
-    isPrimary: false,
-  },
-  {
     lessonSlug: "module-12-lesson-7",
     standardCode: "A-REI.C.7",
     isPrimary: true,
@@ -74,22 +69,22 @@ const module12LessonStandards: LessonStandardLink[] = [
   },
   {
     lessonSlug: "module-12-lesson-8",
-    standardCode: "F-IF.C.9",
-    isPrimary: true,
-  },
-  {
-    lessonSlug: "module-12-lesson-8",
     standardCode: "F-BF.A.1",
-    isPrimary: false,
+    isPrimary: true,
   },
   {
     lessonSlug: "module-12-lesson-9",
     standardCode: "F-BF.A.1",
     isPrimary: true,
   },
+  {
+    lessonSlug: "module-12-lesson-9",
+    standardCode: "F-IF.A.2",
+    isPrimary: false,
+  },
 ];
 
 export const seedModule12LessonStandards = internalMutation({
   args: {},
-  handler: (ctx) => seedLessonStandards(ctx, module12LessonStandards),
+  handler: (ctx) => seedLessonStandards(ctx, 12, module12LessonStandards),
 });

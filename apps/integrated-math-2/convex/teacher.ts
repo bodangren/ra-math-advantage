@@ -1,4 +1,4 @@
-import { checkpoint, lessonStandards, recordedCheckpoint } from "./learning";
+import { checkpoint, lessonStandardList, lessonStandards, recordedCheckpoint } from "./learning";
 import { internalQuery } from "./_generated/server";
 import type { Id } from "./_generated/dataModel";
 import { v, ConvexError } from "convex/values";
@@ -51,7 +51,7 @@ export const getStudentEvidence = internalQuery({
         unverifiedCheckpoint: v.optional(v.literal(true)),
         checkpoint: v.optional(
           v.object({
-            standards: v.array(v.string()),
+            standards: lessonStandardList,
             retry: v.boolean(),
             guidance: v.optional(v.string()),
           }),

@@ -17,6 +17,61 @@ export const seedResult = v.object({
   ),
 });
 
+/** Only the newest, unambiguous draft can receive source content or standard links. */
+export async function getSeedRevision(ctx: MutationCtx, lessonId: Id<"lessons">) {
+  const [latest, older] = await ctx.db
+    .query("lesson_versions")
+    .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lessonId))
+    .order("desc")
+    .take(2);
+  if (older && older.version === latest.version) throw new ConvexError("duplicate_lesson_version");
+  if (latest && !Number.isSafeInteger(latest.version))
+    throw new ConvexError("invalid_lesson_version");
+  const previous = latest?.status === "draft" && latest.version >= 2 ? latest : null;
+  const oldPhases = previous
+    ? await ctx.db
+        .query("phase_versions")
+        .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", previous._id))
+        .take(101)
+    : [];
+  if (oldPhases.length > 100) throw new ConvexError("too_many_draft_phases");
+  // A draft with legacy evidence requires a separate revision. Do not rewrite it.
+  for (const phase of oldPhases) {
+    const progress = await ctx.db
+      .query("student_progress")
+      .withIndex("by_phase", (q) => q.eq("phaseId", phase._id))
+      .first();
+    const resource = await ctx.db
+      .query("resources")
+      .withIndex("by_phase", (q) => q.eq("phaseId", phase._id))
+      .first();
+    if (progress || resource) throw new ConvexError("draft_has_evidence");
+    const sections = await ctx.db
+      .query("phase_sections")
+      .withIndex("by_phase_version", (q) => q.eq("phaseVersionId", phase._id))
+      .take(101);
+    if (sections.length > 100) throw new ConvexError("too_many_draft_sections");
+    for (const section of sections) {
+      if (section.sectionType === "activity" && section.content?.activityId) {
+        for (const table of [
+          "activity_submissions",
+          "activity_completions",
+          "student_spreadsheet_responses",
+        ] as const) {
+          const evidence = await ctx.db
+            .query(table)
+            .withIndex("by_activity", (q) =>
+              q.eq("activityId", section.content.activityId as Id<"activities">),
+            )
+            .first();
+          if (evidence) throw new ConvexError("draft_has_evidence");
+        }
+      }
+    }
+  }
+  return { latest, previous, oldPhases, hasHistory: !!older || (!!latest && !previous) };
+}
+
 /** Seed source content into a draft revision. Preserve published evidence. */
 export async function seedModule(ctx: MutationCtx, unitNumber: number) {
   const results = [];
@@ -36,18 +91,14 @@ export async function seedModule(ctx: MutationCtx, unitNumber: number) {
           createdAt: now,
           updatedAt: now,
         });
-    if (existing)
+    if (existing && existing.unitNumber !== unitNumber) throw new ConvexError("wrong_lesson_unit");
+    const { latest, previous, oldPhases, hasHistory } = await getSeedRevision(ctx, lessonId);
+    if (existing && !hasHistory)
       await ctx.db.patch(lessonId, {
         title: lesson.title,
         orderIndex: lesson.orderIndex,
         updatedAt: now,
       });
-    const latest = await ctx.db
-      .query("lesson_versions")
-      .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lessonId))
-      .order("desc")
-      .first();
-    const previous = latest?.status === "draft" && latest.version >= 2 ? latest : null;
     const lessonVersionId = previous
       ? previous._id
       : await ctx.db.insert("lesson_versions", {
@@ -58,45 +109,6 @@ export async function seedModule(ctx: MutationCtx, unitNumber: number) {
           createdAt: now,
         });
     if (previous) {
-      const oldPhases = await ctx.db
-        .query("phase_versions")
-        .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", previous._id))
-        .take(101);
-      if (oldPhases.length > 100) throw new ConvexError("too_many_draft_phases");
-      // A draft with legacy evidence requires a separate revision. Do not rewrite it.
-      for (const phase of oldPhases) {
-        const progress = await ctx.db
-          .query("student_progress")
-          .withIndex("by_phase", (q) => q.eq("phaseId", phase._id))
-          .first();
-        const resource = await ctx.db
-          .query("resources")
-          .withIndex("by_phase", (q) => q.eq("phaseId", phase._id))
-          .first();
-        if (progress || resource) throw new ConvexError("draft_has_evidence");
-        const sections = await ctx.db
-          .query("phase_sections")
-          .withIndex("by_phase_version", (q) => q.eq("phaseVersionId", phase._id))
-          .take(101);
-        if (sections.length > 100) throw new ConvexError("too_many_draft_sections");
-        for (const section of sections) {
-          if (section.sectionType === "activity" && section.content?.activityId) {
-            for (const table of [
-              "activity_submissions",
-              "activity_completions",
-              "student_spreadsheet_responses",
-            ] as const) {
-              const evidence = await ctx.db
-                .query(table)
-                .withIndex("by_activity", (q) =>
-                  q.eq("activityId", section.content.activityId as Id<"activities">),
-                )
-                .first();
-              if (evidence) throw new ConvexError("draft_has_evidence");
-            }
-          }
-        }
-      }
       for (const phase of oldPhases) {
         const sections = await ctx.db
           .query("phase_sections")

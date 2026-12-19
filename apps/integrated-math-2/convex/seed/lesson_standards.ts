@@ -1,43 +1,57 @@
 import { ConvexError } from "convex/values";
 import type { MutationCtx } from "../_generated/server";
+import lessons from "../../curriculum/lessons.json";
+import { getSeedRevision } from "./lesson_content";
+
 export interface LessonStandardLink {
   lessonSlug: string;
   standardCode: string;
   isPrimary: boolean;
 }
-export async function seedLessonStandards(ctx: MutationCtx, links: LessonStandardLink[]) {
+export async function seedLessonStandards(
+  ctx: MutationCtx,
+  unitNumber: number,
+  links: LessonStandardLink[],
+) {
   const results: { lessonSlug: string; standardCode: string; success: boolean }[] = [];
-  for (const slug of new Set(links.map((link) => link.lessonSlug))) {
+  const slugs = lessons
+    .filter((lesson) => lesson.unitNumber === unitNumber)
+    .map((lesson) => lesson.slug);
+  if (!slugs.length || links.some((link) => !slugs.includes(link.lessonSlug)))
+    throw new ConvexError("invalid_standard_links");
+  for (const slug of slugs) {
+    const requested = links.filter((link) => link.lessonSlug === slug);
+    if (
+      new Set(requested.map((link) => link.standardCode)).size !== requested.length ||
+      requested.filter((link) => link.isPrimary).length > 1
+    )
+      throw new ConvexError("invalid_standard_links");
     const lesson = await ctx.db
       .query("lessons")
       .withIndex("by_slug", (q) => q.eq("slug", slug))
       .unique();
     if (!lesson) throw new ConvexError(`Missing lesson: ${slug}`);
-    const draft = await ctx.db
-      .query("lesson_versions")
-      .withIndex("by_lesson_status_version", (q) =>
-        q.eq("lessonId", lesson._id).eq("status", "draft"),
-      )
-      .order("desc")
-      .first();
+    if (lesson.unitNumber !== unitNumber) throw new ConvexError("wrong_lesson_unit");
+    const { previous: draft } = await getSeedRevision(ctx, lesson._id);
     if (!draft) throw new ConvexError(`Missing draft: ${slug}`);
     const wanted = await Promise.all(
-      links
-        .filter((link) => link.lessonSlug === slug)
-        .map(async (link) => {
-          const standard = await ctx.db
-            .query("competency_standards")
-            .withIndex("by_code", (q) => q.eq("code", link.standardCode))
-            .unique();
-          if (!standard) throw new ConvexError(`Missing standard: ${link.standardCode}`);
-          return { link, standard };
-        }),
+      requested.map(async (link) => {
+        const standard = await ctx.db
+          .query("competency_standards")
+          .withIndex("by_code", (q) => q.eq("code", link.standardCode))
+          .unique();
+        if (!standard?.isActive)
+          throw new ConvexError(`Missing active standard: ${link.standardCode}`);
+        return { link, standard };
+      }),
     );
     const existing = await ctx.db
       .query("lesson_standards")
       .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", draft._id))
       .take(101);
     if (existing.length > 100) throw new ConvexError("Too many draft standard links");
+    if (new Set(existing.map((row) => row.standardId)).size !== existing.length)
+      throw new ConvexError("duplicate_standard_link");
     for (const row of existing) {
       if (!wanted.some(({ standard }) => standard._id === row.standardId))
         await ctx.db.delete(row._id);

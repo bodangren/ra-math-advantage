@@ -343,7 +343,10 @@ async function checkpoint(slug: keyof typeof questions) {
   const read = async () =>
     await invoke<
       unknown,
-      { phases: { sections: Record<string, unknown>[] }[]; standards: string[] }
+      {
+        phases: { sections: Record<string, unknown>[] }[];
+        standards: { code: string; isPrimary: boolean }[];
+      }
     >(getLesson, t.ctx, { userId: t.user, slug });
   const rows = async () =>
     (
@@ -352,7 +355,11 @@ async function checkpoint(slug: keyof typeof questions) {
         {
           submissions: {
             prompt?: string;
-            checkpoint?: { guidance?: string; standards: string[]; retry: boolean };
+            checkpoint?: {
+              guidance?: string;
+              standards: { code: string; isPrimary: boolean }[];
+              retry: boolean;
+            };
             canRecordExposure: boolean;
           }[];
         }
@@ -400,6 +407,20 @@ it("binds a scored error and a new problem to each current checkpoint in both vi
     expect(t.tables.srs_review_log ?? []).toHaveLength(0);
   }
 });
+it("keeps conflicting legacy links at the supporting level in both views", async () => {
+  const t = await checkpoint("module-7-lesson-2");
+  const link = t.tables.lesson_standards[0];
+  await t.db.insert("lesson_standards", {
+    lessonVersionId: t.version,
+    standardId: link.standardId,
+    isPrimary: false,
+  });
+  await t.submit("12");
+  const expected = [{ code: "S-CP.A.1", isPrimary: false }];
+  expect((await t.read()).standards).toEqual(expected);
+  expect((await t.rows())[0].checkpoint?.standards).toEqual(expected);
+});
+
 it("shows current Common Core lesson links without inferring mastery from the checkpoint", async () => {
   const t = await checkpoint("module-7-lesson-2");
   for (const [code, isActive] of [
@@ -415,8 +436,14 @@ it("shows current Common Core lesson links without inferring mastery from the ch
     });
   }
   await t.submit("12");
-  expect((await t.read()).standards).toEqual(["S-CP.A.1", "S-CP.B.7"]);
-  expect((await t.rows())[0].checkpoint?.standards).toEqual(["S-CP.A.1", "S-CP.B.7"]);
+  expect((await t.read()).standards).toEqual([
+    { code: "S-CP.A.1", isPrimary: true },
+    { code: "S-CP.B.7", isPrimary: false },
+  ]);
+  expect((await t.rows())[0].checkpoint?.standards).toEqual([
+    { code: "S-CP.A.1", isPrimary: true },
+    { code: "S-CP.B.7", isPrimary: false },
+  ]);
   t.tables.phase_sections[0].sequenceOrder = 2;
   expect((await t.read()).phases[1].sections[0]).not.toHaveProperty("review");
   expect((await t.rows())[0].checkpoint).toBeUndefined();

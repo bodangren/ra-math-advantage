@@ -1,3 +1,4 @@
+import { LessonStandards } from "@/components/lesson/LessonStandards";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
@@ -49,7 +50,8 @@ export default async function StudentEvidence({
               {s.checkpoint && s.checkpoint.standards.length > 0 && (
                 <>
                   <h3 className="mt-3 font-medium">Common Core lesson codes</h3>
-                  <p>{s.checkpoint.standards.join(", ")}</p>
+                  <LessonStandards standards={s.checkpoint.standards} />
+                  <p>A checkpoint score does not establish mastery of a lesson standard.</p>
                 </>
               )}
               {s.checkpoint?.guidance && (

@@ -18,18 +18,18 @@ const module3LessonStandards: LessonStandardLink[] = [
     isPrimary: true,
   },
   {
-    lessonSlug: "module-3-lesson-2",
-    standardCode: "G-SRT.B.5",
-    isPrimary: false,
-  },
-  {
     lessonSlug: "module-3-lesson-3",
-    standardCode: "G-SRT.A.3",
+    standardCode: "G-SRT.B.5",
     isPrimary: true,
   },
   {
     lessonSlug: "module-3-lesson-3",
-    standardCode: "G-SRT.B.5",
+    standardCode: "G-SRT.A.3",
+    isPrimary: false,
+  },
+  {
+    lessonSlug: "module-3-lesson-3",
+    standardCode: "G-CO.C.10",
     isPrimary: false,
   },
   {
@@ -52,14 +52,9 @@ const module3LessonStandards: LessonStandardLink[] = [
     standardCode: "G-SRT.B.5",
     isPrimary: true,
   },
-  {
-    lessonSlug: "module-3-lesson-6",
-    standardCode: "G-SRT.A.2",
-    isPrimary: false,
-  },
 ];
 
 export const seedModule3LessonStandards = internalMutation({
   args: {},
-  handler: (ctx) => seedLessonStandards(ctx, module3LessonStandards),
+  handler: (ctx) => seedLessonStandards(ctx, 3, module3LessonStandards),
 });

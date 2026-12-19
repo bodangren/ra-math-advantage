@@ -495,6 +495,24 @@ export const seedStandards = internalMutation({
         isActive: true,
       },
       {
+        code: "7.SP.C.7a",
+        description:
+          "Build a uniform probability model. Use equally likely outcomes to calculate the probability of an event.",
+        studentFriendlyDescription:
+          "I can assign equal chances to outcomes and add the chances for an event.",
+        category: "Statistics",
+        isActive: true,
+      },
+      {
+        code: "7.SP.C.8b",
+        description:
+          "Show the outcomes of a compound experiment with a list, a table or a tree. Identify the outcomes that match an event.",
+        studentFriendlyDescription:
+          "I can list the possible outcomes and mark the ones that belong to an event.",
+        category: "Statistics",
+        isActive: true,
+      },
+      {
         code: "7.SP.C.5",
         description:
           "Understand that the probability of a chance event is a number between 0 and 1 that expresses the likelihood of the event occurring",
@@ -804,6 +822,15 @@ export const seedStandards = internalMutation({
         description:
           "Use the relation i^2 = -1 and the commutative, associative, and distributive properties to add, subtract, and multiply complex numbers",
         studentFriendlyDescription: "I can add, subtract, and multiply complex numbers.",
+        category: "Number and Quantity",
+        isActive: true,
+      },
+      {
+        code: "N-RN.B.3",
+        description:
+          "Explain why adding or multiplying two rational numbers gives a rational number. Explain why adding a rational number to an irrational number gives an irrational number. Show that multiplying an irrational number by a nonzero rational number also gives an irrational number.",
+        studentFriendlyDescription:
+          "I can justify when sums and products of real numbers are rational or irrational.",
         category: "Number and Quantity",
         isActive: true,
       },

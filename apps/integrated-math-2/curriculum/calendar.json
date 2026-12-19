@@ -2924,7 +2924,7 @@
         },
         "independentPractice": {
           "sourceLesson": "module-7-lesson-1",
-          "prompt": "A game uses a spinner with sectors A, B and C. Spin twice and record the letters in order. Show the sample space in a table or tree. Explain the count. Then classify the sample space if the only recorded value is the exact time in seconds for a spin. Assume every real time from 1 to 4 seconds is possible."
+          "prompt": "A game uses a spinner with sectors A, B and C. Spin twice and record the letters in order. Show the sample space in a table or tree. Explain the count. List the outcomes that give the same letter twice. Then classify the sample space if the only recorded value is the exact time in seconds for a spin. Assume every real time from 1 to 4 seconds is possible."
         },
         "assessment": {
           "questionId": "module-7-lesson-1",
@@ -3006,7 +3006,7 @@
         },
         "independentPractice": {
           "sourceLesson": "module-7-lesson-3",
-          "prompt": "A dart lands uniformly on a rectangular board 16 cm wide and 12 cm tall. A circle of radius 4 cm is centered on the board. Draw the board. Find the exact probability of landing inside the circle. Explain whether the same calculation works if darts tend to land near the center."
+          "prompt": "A dart lands uniformly on a rectangular board 16 cm wide and 12 cm tall. A circle of radius 4 cm is centered on the board. Draw the board. Divide it into equal squares with sides of 1 cm. Assign a probability to each square. Find the exact probability of landing inside the circle. Explain whether the same calculation works if darts tend to land near the center."
         },
         "assessment": {
           "questionId": "module-7-lesson-3",
@@ -3255,7 +3255,7 @@
         },
         "independentPractice": {
           "sourceLesson": "module-7-lesson-7",
-          "prompt": "A school has 40 bicycles. Of these, 24 have lights, 20 have baskets and 8 have both. Select one bicycle uniformly. Find the probability of a basket given lights. Find the probability of lights given a basket. Determine whether lights and baskets are independent."
+          "prompt": "A school has 40 bicycles. Of these, 24 have lights, 20 have baskets and 8 have both. Select one bicycle uniformly. Find the probability of a basket given lights. Find the probability of lights given a basket. Determine whether lights and baskets are independent. Explain in everyday language how knowing that a bicycle has lights changes the chance that it has a basket."
         },
         "assessment": {
           "questionId": "module-7-lesson-7",

@@ -5,6 +5,16 @@
     "framework": "CCSS-M"
   },
   {
+    "code": "7.SP.C.7a",
+    "source": "Common Core State Standards Initiative",
+    "framework": "CCSS-M"
+  },
+  {
+    "code": "7.SP.C.8b",
+    "source": "Common Core State Standards Initiative",
+    "framework": "CCSS-M"
+  },
+  {
     "code": "8.EE.A.1",
     "source": "Common Core State Standards Initiative",
     "framework": "CCSS-M"
@@ -398,6 +408,11 @@
     "framework": "CCSS-M"
   },
   {
+    "code": "N-RN.B.3",
+    "source": "Common Core State Standards Initiative",
+    "framework": "CCSS-M"
+  },
+  {
     "code": "S-CP.A.1",
     "source": "Common Core State Standards Initiative",
     "framework": "CCSS-M"
@@ -408,10 +423,20 @@
     "framework": "CCSS-M"
   },
   {
+    "code": "S-CP.A.3",
+    "source": "Common Core State Standards Initiative",
+    "framework": "CCSS-M"
+  },
+  {
     "code": "S-CP.A.4",
     "source": "Common Core State Standards Initiative",
     "framework": "CCSS-M",
     "citation": "https://www.thecorestandards.org/Math/Content/HSS/CP/A/4/"
+  },
+  {
+    "code": "S-CP.A.5",
+    "source": "Common Core State Standards Initiative",
+    "framework": "CCSS-M"
   },
   {
     "code": "S-CP.B.6",

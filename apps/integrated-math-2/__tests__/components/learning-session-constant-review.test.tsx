@@ -24,7 +24,10 @@ function showQuestion(resume = false, selected: keyof typeof questions = slug) {
     id: "lesson" as Id<"lessons">,
     title,
     slug: selected,
-    standards: ["S-CP.A.1"],
+    standards: [
+      { code: "S-CP.A.1", isPrimary: true },
+      { code: "S-CP.B.7", isPrimary: false },
+    ],
     phases: [
       {
         id: "phase" as Id<"phase_versions">,
@@ -147,7 +150,8 @@ it("uses the scored lesson to check an intersection, give a new problem and retu
     );
   vi.stubGlobal("fetch", request);
   showQuestion(false, "module-7-lesson-2");
-  expect(screen.getByText(/Common Core.*S-CP.A.1/)).toBeVisible();
+  expect(screen.getByText(/Main standard · S-CP.A.1/)).toBeVisible();
+  expect(screen.getByText(/Supporting standard · S-CP.B.7/)).toBeVisible();
   expect(screen.getByText(questions["module-7-lesson-2"].prompt)).toBeVisible();
   expect(screen.queryByText(item.step.prompt)).toBeNull();
   submit("12");
