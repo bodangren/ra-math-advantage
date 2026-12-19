@@ -8,79 +8,89 @@ AP Exam: not-assessed-on-ap-exam
 
 ### Section: text
 
-Stretch a rubber sheet by doubling its width and halving its height. Rotate a shape 90 degrees. Reflect a figure across the $y$-axis. Each of these operations is a **linear transformation** — and every $2 \times 2$ matrix represents one. Matrices are not just number grids; they are machines that transform space.
+Draw a rectangle with corners $(0,0)$, $(4,0)$, $(4,2)$ and $(0,2)$. Double each horizontal coordinate. Halve each vertical coordinate. Compare the original and new areas. Can the shape change while the area stays the same?
 
 ## Vocabulary
 
 ### Section: text
 
-- **Linear transformation**: A function $T: \mathbb{R}^2 \to \mathbb{R}^2$ that maps vectors to vectors and preserves vector addition and scalar multiplication.
-- **Image**: The result of applying a transformation to a point or shape.
-- **Pre-image**: The original shape before transformation.
-- **Standard matrix**: The $2 \times 2$ matrix representing a linear transformation.
+- A **linear transformation** of the plane preserves vector addition and scalar multiplication. It sends the origin to the origin.
+- An **image** is the output of a transformation. The original figure is the **pre-image**.
+- The **standard matrix** has the images of the two standard unit vectors as its columns.
+- The **area scale factor** multiplies the original area to give the image area.
 
 ## Learn
 
 ### Section: text
 
-A $2 \times 2$ matrix $A$ acts as a **linear transformation** on every point $(x, y)$ via:
+**Transform a vector**
 
-$$\begin{bmatrix} x' \\ y' \end{bmatrix} = A \begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} a & b \\ c & d \end{bmatrix} \begin{bmatrix} x \\ y \end{bmatrix}$$
+Multiply the matrix by the input column. Each row gives one coordinate of the output.
 
-This produces $x' = ax + by$ and $y' = cx + dy$.
+$$\begin{bmatrix} x' \\ y' \end{bmatrix}=\begin{bmatrix} a & b \\ c & d \end{bmatrix}\begin{bmatrix} x \\ y \end{bmatrix}=\begin{bmatrix} ax+by \\ cx+dy \end{bmatrix}$$
 
-**Common transformations**:
+The first column is the image of $(1,0)$. The second column is the image of $(0,1)$. Use these images to construct the matrix of a linear transformation.
 
-| Transformation | Matrix | Effect |
-|----------------|--------|--------|
-| Reflection over $x$-axis | $\begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix}$ | $y \to -y$ |
-| Reflection over $y$-axis | $\begin{bmatrix} -1 & 0 \\ 0 & 1 \end{bmatrix}$ | $x \to -x$ |
-| Horizontal stretch by $k$ | $\begin{bmatrix} k & 0 \\ 0 & 1 \end{bmatrix}$ | $x \to kx$ |
-| Vertical stretch by $k$ | $\begin{bmatrix} 1 & 0 \\ 0 & k \end{bmatrix}$ | $y \to ky$ |
-| Rotation by $\theta$ | $\begin{bmatrix} \cos(\theta) & -\sin(\theta) \\ \sin(\theta) & \cos(\theta) \end{bmatrix}$ | Rotates counterclockwise |
+| Transformation | Matrix | Image of $(x,y)$ |
+|---|---|---|
+| Reflect across the $x$-axis | $\begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix}$ | $(x,-y)$ |
+| Reflect across the $y$-axis | $\begin{bmatrix} -1 & 0 \\ 0 & 1 \end{bmatrix}$ | $(-x,y)$ |
+| Scale horizontally by $k$ | $\begin{bmatrix} k & 0 \\ 0 & 1 \end{bmatrix}$ | $(kx,y)$ |
+| Scale vertically by $k$ | $\begin{bmatrix} 1 & 0 \\ 0 & k \end{bmatrix}$ | $(x,ky)$ |
+| Rotate counterclockwise by $\theta$ about the origin | $\begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix}$ | $(x\cos\theta-y\sin\theta,x\sin\theta+y\cos\theta)$ |
 
-**Determinant and area**: The absolute value of the determinant $\det(A)$ gives the **area scaling factor**. If $\det(A) = 3$, the image has 3 times the area of the pre-image.
+**Transform an area**
+
+The columns of $A$ give two sides of the image of the unit square. The area of this parallelogram is $|\det(A)|$. Multiply the area of any plane figure by this scale factor. A negative determinant reverses orientation. A zero determinant maps the plane to a line or to the origin. The image then has zero area.
 
 ## Worked Example
 
 ### Section: text
 
-**Example 1:** The transformation $T$ reflects over the $x$-axis. Apply $T$ to the triangle with vertices $(1, 2)$, $(3, 1)$, $(2, 4)$.
+**Example 1:** Reflect the triangle with vertices $(1,2)$, $(3,1)$ and $(2,4)$ across the $x$-axis.
 
-**Solution:** The reflection matrix is $\begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix}$.
-- $(1, 2) \to (1, -2)$
-- $(3, 1) \to (3, -1)$
-- $(2, 4) \to (2, -4)$
+Use the reflection matrix. For the first vertex, calculate the output vector.
 
-**Example 2:** What transformation does $A = \begin{bmatrix} 2 & 0 \\ 0 & 3 \end{bmatrix}$ perform?
+$$\begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix}\begin{bmatrix} 1 \\ 2 \end{bmatrix}=\begin{bmatrix} 1 \\ -2 \end{bmatrix}$$
 
-**Solution:** $x' = 2x$, $y' = 3y$. This stretches horizontally by 2 and vertically by 3.
-$\det(A) = 6$, so area is multiplied by 6.
+The rule is $(x,y)\mapsto(x,-y)$. The image vertices are $(1,-2)$, $(3,-1)$ and $(2,-4)$.
+
+Put the vertex coordinates in columns of a $2 \times 3$ matrix. One product reflects all three vertices. Each output column corresponds to the input column in the same position.
+
+$$\begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix}\begin{bmatrix} 1 & 3 & 2 \\ 2 & 1 & 4 \end{bmatrix}=\begin{bmatrix} 1 & 3 & 2 \\ -2 & -1 & -4 \end{bmatrix}$$
+
+**Example 2:** Describe the action of $A=\begin{bmatrix} 2 & 0 \\ 0 & -3 \end{bmatrix}$ on a figure of area 5 square units.
+
+The rule is $(x,y)\mapsto(2x,-3y)$. Stretch horizontally by 2 and vertically by 3. Reflect across the $x$-axis.
+
+The determinant is $\det(A) = -6$. The area scale factor is $|-6|=6$. The image has 6 times the original area. Its area is $6(5)=30$ square units.
 
 ## Guided Practice
 
 ### Section: text
 
-**Problem 1:** Apply $\begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}$ to the point $(3, 1)$. What transformation is this?
+**Problem 1:** Apply $\begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}$ to $(3,1)$. Name the transformation and its center.
 
-**Hint:** Multiply the matrix by the column vector. Compare to the rotation matrix with $\theta = 90°$.
+**Hint.** Compare the entries with the rotation matrix at $\theta=90°$.
 
-**Problem 2:** Find the area scaling factor for $\begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}$.
+**Problem 2:** Find the image of $(2,-1)$ under $\begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}$. Find the area scale factor.
+
+**Hint.** Use the rows to find the coordinates. Use the determinant to find the scale factor.
 
 ## Independent Practice
 
 ### Section: text
 
-**Problem 1:** A square with vertices $(0, 0)$, $(1, 0)$, $(1, 1)$, $(0, 1)$ is transformed by $A = \begin{bmatrix} 2 & 0 \\ 0 & 1 \end{bmatrix}$. Find the image and its area.
+**Problem 1:** A square has vertices $(0,0)$, $(1,0)$, $(1,1)$ and $(0,1)$. Use one matrix product with four input columns to find the image vertices under $A=\begin{bmatrix} 2 & 0 \\ 0 & 1 \end{bmatrix}$. Find the new area and check it using the determinant.
 
-**Problem 2:** Write the matrix for a reflection over the line $y = x$. Apply it to $(3, -2)$.
+**Problem 2:** Write the matrix for a reflection across $y=x$. Use the images of $(1,0)$ and $(0,1)$ to justify your matrix. Apply it to $(3,-2)$.
 
-**Problem 3:** If $\det(A) = 0$, what happens to the area of any shape under transformation $A$? What does this mean geometrically?
+**Problem 3:** Suppose $\det(A) = 0$ for a $2 \times 2$ matrix $A$. What is the area of the image of a triangle? Explain using the column vectors of $A$.
 
 ## Reflection
 
 ### Section: text
 
-**Exit Ticket:** The transformation $\begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix}$ maps $(a, b)$ to what point? What type of transformation is this?
+**Exit Ticket:** Apply $\begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}$ to $(3,-1)$. Find the image area of a figure with original area 4 square units. Explain why you use the absolute value of the determinant.
 
-**Lesson Summary:** Linear transformations are represented by $2 \times 2$ matrices. Common types include reflections, stretches, and rotations. The determinant gives the area scaling factor. A zero determinant collapses space.
+**Lesson Summary:** The rows of a matrix give the output coordinates. The columns show the images of the standard unit vectors. The absolute value of the determinant gives the area scale factor.

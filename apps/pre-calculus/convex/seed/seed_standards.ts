@@ -291,6 +291,15 @@ export const seedStandards = internalMutation({
         isActive: true,
       },
       {
+        code: "HSN-VM.C.12",
+        description:
+          "Use 2 × 2 matrices to transform the plane. Interpret the absolute value of the determinant as the area scale factor.",
+        studentFriendlyDescription:
+          "I can use the determinant of a 2 × 2 matrix to find the area of a transformed figure.",
+        category: "Number & Quantity",
+        isActive: true,
+      },
+      {
         code: "HSN-VM.A.1",
         description:
           "Recognize vector quantities as having both magnitude and direction; represent vector quantities by directed line segments",
@@ -317,16 +326,15 @@ export const seedStandards = internalMutation({
       },
       {
         code: "HSN-VM.B.4",
-        description: "Add and subtract vectors; multiply a vector by a scalar",
-        studentFriendlyDescription: "I can add, subtract, and scale vectors.",
+        description: "Add and subtract vectors",
+        studentFriendlyDescription: "I can add and subtract vectors.",
         category: "Number & Quantity",
         isActive: true,
       },
       {
         code: "HSN-VM.B.5",
-        description:
-          "Understand vector subtraction v − w as v + (−w); represent vector subtraction graphically by connecting the tips in the appropriate order",
-        studentFriendlyDescription: "I can subtract vectors and represent it graphically.",
+        description: "Multiply a vector by a scalar",
+        studentFriendlyDescription: "I can multiply a vector by a scalar.",
         category: "Number & Quantity",
         isActive: true,
       },
@@ -341,6 +349,16 @@ export const seedStandards = internalMutation({
         .unique();
 
       if (existing) {
+        if (
+          (standard.code === "HSN-VM.B.4" || standard.code === "HSN-VM.B.5") &&
+          (existing.description !== standard.description ||
+            existing.studentFriendlyDescription !== standard.studentFriendlyDescription)
+        ) {
+          await ctx.db.patch(existing._id, {
+            description: standard.description,
+            studentFriendlyDescription: standard.studentFriendlyDescription,
+          });
+        }
         results.push({ code: standard.code, id: existing._id });
       } else {
         const id = await ctx.db.insert("competency_standards", {

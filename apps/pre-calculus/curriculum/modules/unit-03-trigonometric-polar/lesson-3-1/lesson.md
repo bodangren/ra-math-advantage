@@ -32,7 +32,7 @@ $$f(x) = f(x + P) = f(x - P) = f(x + kP)$$
 
 for any integer $k$. This means you can evaluate a periodic function at any input by shifting the input by multiples of the period until it falls within a known interval.
 
-To find the period from a graph, measure the minimum horizontal distance between two points where the graph begins repeating — that is, the least positive value $P$ such that the graph on $[a, a+P]$ matches the graph on $[a+P, a+2P]$.
+To find the least period, look for the smallest positive horizontal shift that repeats the whole graph. Two equal outputs alone do not establish a period.
 
 Periodic functions model real-world cyclical phenomena: rotating objects, oscillating motion, seasonal temperature variation, tidal patterns, and sound waves.
 
@@ -40,16 +40,16 @@ Periodic functions model real-world cyclical phenomena: rotating objects, oscill
 
 ### Section: text
 
-**Example 1:** The function $g$ is periodic. A portion of its graph is shown on the interval $[0, 6]$. The graph rises from a minimum of $2$ at $x = 0$ to a maximum of $8$ at $x = 3$, then falls back to $2$ at $x = 6$. What is the least possible value of the period?
+**Example 1:** The function $g$ is periodic. On $[0, 6]$, its graph consists of line segments joining $(0, 2), (3, 8), (6, 2)$ in order. What is the least possible period?
 
-**Solution:** The graph completes one full cycle from $x = 0$ to $x = 6$. The least possible period is $P = 6$.
+**Solution:** The first positive input with $g(x) = g(0) = 2$ is $6$. Repeating these segments every 6 units gives a periodic graph. Thus the least possible period is $6$.
 
 **Example 2:** Using $g$ from Example 1 with period 6, find $g(14)$, $g(72)$, and $g(-17)$.
 
 **Solution:**
-- $g(14)$: Shift by multiples of 6. $14 - 12 = 2$, so $g(14) = g(2)$. From the graph, $g(2) = 6$ (midpoint of the rise).
+- The first segment has slope $(8 - 2)/3 = 2$. Since $14 - 12 = 2$, $g(14) = g(2) = 6$.
 - $g(72)$: $72 = 12 \times 6$, so $g(72) = g(0) = 2$.
-- $g(-17)$: $-17 + 18 = 1$, so $g(-17) = g(1)$.
+- Since $-17 + 18 = 1$, $g(-17) = g(1) = 4$.
 
 **Example 3:** The function $h$ is periodic with period 5. Values are given: $h(1) = -2$, $h(3) = 0$, $h(4) = 3$, $h(7) = 2$. Find $h(-2)$ and $h(h(9))$.
 
@@ -61,7 +61,7 @@ Periodic functions model real-world cyclical phenomena: rotating objects, oscill
 
 ### Section: text
 
-**Problem 1:** The function $f$ is periodic with period 4. A portion of the graph is shown on $[0, 4]$. Draw two additional periods — one to the right and one to the left.
+**Problem 1:** The function $f$ has period 4. Draw one cycle by joining $(0, 1), (1, 4), (3, -2), (4, 1)$ in order with line segments. Extend the graph one period to the left and one period to the right.
 
 **Hint:** Copy the shape of the graph on $[0, 4]$ and paste it on $[4, 8]$ and $[-4, 0]$.
 
@@ -77,14 +77,15 @@ Periodic functions model real-world cyclical phenomena: rotating objects, oscill
 
 ### Section: text
 
-**Problem 1:** The graph of periodic function $q$ shows one complete cycle on $[0, 10]$ with a minimum value of $0$ and maximum of $12$. State the period. Find $q(25)$, $q(-5)$, and $q(33)$.
+**Problem 1:** One complete cycle of $q$ consists of line segments joining $(0, 0), (3, 9), (5, 12), (10, 0)$ in order. Sketch the cycle. State the period. Find $q(25)$, $q(-5)$ and $q(33)$.
 
-**Problem 2:** The function $w$ is periodic with period 7. A table gives: $w(1) = 4$, $w(3) = -2$, $w(5) = 6$, $w(6) = 1$. Find $w(15)$, $w(-3)$, $w(w(8))$, and $w(7k + 3)$ for any integer $k$.
+**Problem 2:** The function $w$ has period 7. Its values include $w(1) = 4$, $w(3) = -2$, $w(4) = 9$, $w(5) = 6$ and $w(6) = 1$. Find $w(15)$, $w(-3)$, $w(w(8))$ and $w(7k + 3)$ for any integer $k$.
 
-**Problem 3 (FRQ 3 Model):** A toy car travels on a circular track whose center is 20 inches from a wall. At $t = 0$ seconds, the car is closest to the wall (distance 0 inches). The car completes one lap every 8 seconds. The maximum distance from the wall is 40 inches.
+**Problem 3 (FRQ 3 Model):** A toy car travels at constant speed on a circular track. The center of the track is 20 inches from a straight wall. Let $d(t)$ be the distance from the car to the wall in inches after $t$ seconds. The car starts at the wall and completes each lap in 8 seconds. The maximum distance is 40 inches.
 
-Part (A): Determine coordinates $(t, d(t))$ for five labeled points F, G, J, K, P on one full period of the graph.
-Part (B): On the interval between G and J, is $d$ positive or negative and increasing or decreasing?
+**Part (A)** Sketch one period. Label points F, G, J, K and P at times $0, 2, 4, 6, 8$ seconds in that order. Give the coordinates $(t, d(t))$ of each point.
+
+**Part (B)** Between G and J, is $d$ positive or negative? Is it increasing or decreasing?
 
 ## Reflection
 

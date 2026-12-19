@@ -2,6 +2,9 @@ import { upsertLessonPhases } from "./lesson_phases";
 import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 
+export const sineCosineSlug = "3-4-graphs-transformations";
+export const sineCosineVersion = 3;
+
 interface SeedLesson3_4Result {
   lessonId: Id<"lessons">;
   lessonVersionId: Id<"lesson_versions">;
@@ -13,7 +16,7 @@ export const seedLesson3_4 = internalMutation({
   args: {},
   handler: async (ctx): Promise<SeedLesson3_4Result> => {
     const now = Date.now();
-    const lessonSlug = "3-4-graphs-transformations";
+    const lessonSlug = sineCosineSlug;
 
     const existingLesson = await ctx.db
       .query("lessons")
@@ -34,15 +37,17 @@ export const seedLesson3_4 = internalMutation({
 
     const existingLessonVersion = await ctx.db
       .query("lesson_versions")
-      .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lessonId).eq("version", 2))
-      .first();
+      .withIndex("by_lesson_and_version", (q) =>
+        q.eq("lessonId", lessonId).eq("version", sineCosineVersion),
+      )
+      .unique();
 
     const lessonVersionId: Id<"lesson_versions"> = existingLessonVersion
       ? existingLessonVersion._id
       : await ctx.db.insert("lesson_versions", {
           lessonId,
-          version: 2,
-          title: "Sine and Cosine Function Graphs",
+          version: sineCosineVersion,
+          title: "Sine and Cosine Graphs and Their Extrema",
           description: "AP Precalculus Topic 3.4: Sine and Cosine Function Graphs",
           status: "published",
           createdAt: now,
@@ -124,7 +129,7 @@ export const seedLesson3_4 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** A sinusoidal graph has a maximum of $12$ at $\\theta = 0$ and the next minimum of $4$ at $\\theta = \\pi$. Find the midline, amplitude, period, and frequency.\n\n**Hint:** The midline is the average of max and min. The period is twice the horizontal distance from max to min.\n\n**Problem 2:** On the interval $(\\pi, 3\\pi/2)$, is $\\sin \\theta$ increasing or decreasing? Is it concave up or concave down?\n\n**Hint:** Sine is below the midline on $(\\pi, 2\\pi)$ and heading toward its minimum.\n\n**Problem 3:** A sinusoidal function $g$ has a minimum at $(\\pi/2, 0)$ and a maximum at $(\\pi, 1)$. Find the midline and amplitude.\n\n**Hint:** Midline = $(1 + 0)/2 = 0.5$. Amplitude = $(1 - 0)/2 = 0.5$.",
+                "**Problem 1:** A sinusoidal graph has a maximum of $12$ at $\\theta = 0$ and the next minimum of $4$ at $\\theta = \\pi$. Find the midline, amplitude, period, and frequency.\n\n**Hint:** The midline is the average of max and min. The period is twice the horizontal distance from a maximum to the next minimum.\n\n**Problem 2:** On the interval $(\\pi, 3\\pi/2)$, is $\\sin \\theta$ increasing or decreasing? Is it concave up or concave down?\n\n**Hint:** Sine is below the midline on $(\\pi, 2\\pi)$ and heading toward its minimum.\n\n**Problem 3:** A sinusoidal function $g$ has a minimum at $(\\pi/2, 0)$ and a maximum at $(\\pi, 1)$. Find the midline and amplitude.\n\n**Hint:** Midline = $(1 + 0)/2 = 0.5$. Amplitude = $(1 - 0)/2 = 0.5$.",
             },
           },
         ],
@@ -140,7 +145,7 @@ export const seedLesson3_4 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** For each graph below, find the period, frequency, amplitude, and midline.\n- (a) Maximum $6$, minimum $-4$, one cycle from $0$ to $2\\pi$.\n- (b) Maximum $3$, minimum $1$, one cycle from $0$ to $\\pi$.\n\n**Problem 2:** A sinusoidal function $k(\\theta)$ has a minimum at $(\\pi, -10)$ and a maximum at $(4\\pi, 0)$. Find period, frequency, amplitude, and midline.\n\n**Problem 3:** Describe the behavior of $\\cos \\theta$ on $(0, \\pi/2)$ — is it increasing or decreasing? Concave up or concave down? Positive or negative?\n\n**Problem 4:** The function $f(\\theta) = \\cos \\theta$ has a maximum at $(0, 1)$ and a minimum at $(\\pi, -1)$. Verify that the period is $2\\pi$, the amplitude is $1$, and the midline is $y = 0$.",
+                "**Problem 1:** Use each description of a sinusoidal graph to find its period, frequency, amplitude and midline.\n- (a) Maximum $6$, minimum $-4$, one cycle from $0$ to $2\\pi$.\n- (b) Maximum $3$, minimum $1$, one cycle from $0$ to $\\pi$.\n\n**Problem 2:** A sinusoidal function $k(\\theta)$ has a minimum at $(\\pi, -10)$ and the next maximum at $(4\\pi, 0)$. Find the period, frequency, amplitude and midline.\n\n**Problem 3:** Describe the behavior of $\\cos \\theta$ on $(0, \\pi/2)$ — is it increasing or decreasing? Concave up or concave down? Positive or negative?\n\n**Problem 4:** The function $f(\\theta) = \\cos \\theta$ has a maximum at $(0, 1)$ and a minimum at $(\\pi, -1)$. Verify that the period is $2\\pi$, the amplitude is $1$, and the midline is $y = 0$.",
             },
           },
         ],
@@ -156,7 +161,7 @@ export const seedLesson3_4 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Exit Ticket:** A sinusoidal function has a maximum at $(2, 10)$ and the next minimum at $(6, 2)$. Find the amplitude and midline.\n\n**Lesson Summary:** The graphs of sine and cosine share the same fundamental shape — smooth, repeating waves. Four parameters define any sinusoidal graph: the midline (vertical center), amplitude (distance from midline to peak), period (horizontal length of one cycle), and frequency (cycles per unit). A sinusoidal graph is concave down above the midline and concave up below it, which determines how to describe behavior on sub-intervals.",
+                "**Exit Ticket:** A sinusoidal function has a maximum at $(2, 10)$ and the next minimum at $(6, 2)$. Find the amplitude and midline.\n\n**Lesson Summary:** Sine and cosine have the same midline, amplitude, period and frequency. Frequency is the reciprocal of the period. These features do not specify the horizontal shift. A sinusoidal graph is concave down above the midline and concave up below it.",
             },
           },
         ],

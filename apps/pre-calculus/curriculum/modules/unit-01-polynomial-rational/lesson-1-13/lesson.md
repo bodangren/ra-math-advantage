@@ -8,14 +8,14 @@ AP Exam: assessed-on-ap-exam
 
 ### Section: text
 
-You're given a table of data showing the weight of a baby at various ages. How do you decide whether to fit a linear, quadratic, or cubic model? Look at the **successive differences** in the data: if the first differences are roughly constant, the data is linear. If the second differences are roughly constant, it's quadratic. Today we learn how to select the right model and check our choice using residuals.
+How can you choose a model for a baby's weight over time? For equally spaced ages, compare the **successive differences** in weight. Nearly constant first differences suggest a linear model. Nearly constant nonzero second differences suggest a quadratic model. For unequal time intervals, compare changes in weight per week.
 
 ## Vocabulary
 
 ### Section: text
 
 - **Regression** — A statistical method for fitting a function to a set of data points.
-- **Residual** — The difference between an actual value and the predicted value: $Residual = y - ŷ$. Positive means the model underestimates; negative means it overestimates.
+- **Residual** — The difference between an actual value and the predicted value: $Residual = y - \hat{y}$. Positive means the model underestimates; negative means it overestimates.
 - **Residual plot** — A scatter plot of x-values vs. residuals. No pattern suggests a good fit; a pattern suggests a poor fit.
 - **Interpolation** — Using the model to predict within the data's range.
 - **Extrapolation** — Using the model to predict beyond the data's range (less reliable).
@@ -53,7 +53,7 @@ The input gaps are 1, 1, 2, and 4 weeks. Divide each output change by its input 
 
 **(b)** Predicted weight at 10 weeks: $W(10) = 0.185(10) + 3.545 = 5.395$ kg.
 
-**(c)** Residual for the 5-week-old baby (actual weight 4.4 kg): $ŷ = 0.185(5) + 3.545 = 4.470$. Residual = $4.4 - 4.470 = -0.070$ kg. "The model slightly overestimates."
+**(c)** Residual for the 5-week-old baby (actual weight 4.4 kg): $\hat{y} = 0.185(5) + 3.545 = 4.470$. Residual = $4.4 - 4.470 = -0.070$ kg. "The model slightly overestimates."
 
 **Example 2:** Data: $x$: 0, 0.4, 0.9, 1.2, 1.7, 2.2, 2.9, 3.4 → $y$: 5, 10.6, 15.4, 17.1, 18.0, 16.5, 10.2, 2.8.
 
@@ -67,16 +67,16 @@ The data rises then falls. First differences go positive then negative → **qua
 *Hint:* Actual = Predicted + Residual. First compute $W(7.5)$.
 
 **Problem 2:** Justin Kickoff data: $t$: 0.1, 0.5, 0.9, 1.5, 1.9, 2.3, 2.6 → $H(t)$: 1.4, 5.7, 8.4, 9.6, 8.4, 5.6, 2.5. Is linear, quadratic, or cubic most appropriate? Explain using the shape of the data.
-*Hint:* The data rises to a peak then falls symmetrically.
+*Hint:* The data rises to a peak and then falls. Look for approximate symmetry.
 
 **Problem 3:** UK female doctors: $t$: 0, 4, 7, 13, 17, 22, 25 → $F(t)$: 23, 28, 30.5, 36, 42, 47, 50. Why is linear regression appropriate here?
-*Hint:* Compute first differences and check if they're approximately constant.
+*Hint:* The inputs have unequal gaps. Divide each change in output by the corresponding input gap. Compare these rates.
 
 ## Independent Practice
 
 ### Section: text
 
-**Problem 1:** Amazon stock: $t$: 0, 1, 13.5, 19, 26.5, 31.5, 35 → $A(t)$: 87.58, 124.15, 164.61, 185.97, 152.60, 122.42, 90.98. Is linear, quadratic, or cubic most appropriate? Justify by examining the rate of change pattern.
+**Problem 1:** Amazon stock: $t$: 0, 1, 13.5, 19, 26.5, 31.5, 35 → $A(t)$: 87.58, 124.15, 164.61, 185.97, 152.60, 122.42, 90.98. Choose a linear, quadratic or cubic model to try. Use average rates of change to justify your choice. State one assumption and one risk of predicting beyond the data.
 
 **Problem 2:** A residual plot shows points curving upward then downward. What does this suggest about the model type?
 
@@ -86,6 +86,6 @@ The data rises then falls. First differences go positive then negative → **qua
 
 ### Section: text
 
-**Exit Ticket:** Given a data table, which model type is most appropriate? Justify in one sentence using evidence from the data pattern.
+**Exit Ticket:** A table contains the pairs $(0, 5), (1, 9), (2, 19), (3, 35), (4, 57)$. Choose a linear, quadratic or cubic model. Use successive differences to justify your choice.
 
 **Lesson Summary:** Model selection starts with examining the data's pattern through successive differences and scatter shape. Linear fits constant rates, quadratic fits linearly changing rates, and cubic fits more complex curves. Residuals — the gap between actual and predicted — tell you how well the model fits. Always justify your model choice before computing the regression.

@@ -8,43 +8,51 @@ AP Exam: not-assessed-on-ap-exam
 
 ### Section: text
 
-A school offers three sports, and enrollment data is organized in a grid:
+A school records the number of students in each sport.
 
-| | Freshmen | Sophomores |
+| Sport | Freshmen | Sophomores |
 |---|---|---|
 | Soccer | 24 | 31 |
 | Track | 18 | 27 |
 | Swim | 12 | 15 |
 
-This rectangular array of numbers is a **matrix**. Matrices organize data and enable systematic calculations — adding enrollments, scaling budgets, and transforming coordinates.
+Write the numbers as a matrix $E$. Keep the row and column order from the table. State the dimensions of $E$. Find the total enrollment in each sport. Which entries do you add?
 
 ## Vocabulary
 
 ### Section: text
 
-- **Matrix**: A rectangular array of numbers arranged in rows and columns, written in brackets.
-- **Dimensions**: An $m \times n$ matrix has $m$ rows and $n$ columns.
-- **Element (entry)**: The number in row $i$ and column $j$, denoted $a_{ij}$.
-- **Row matrix**: A $1 \times n$ matrix (also called a row vector).
-- **Column matrix**: An $m \times 1$ matrix (also called a column vector).
+- A **matrix** is a rectangular array of numbers.
+- The **dimensions** $m \times n$ give the number of rows first and columns second.
+- An **entry** $a_{ij}$ is in row $i$ and column $j$.
+- A **scalar** is a number that multiplies every entry of a matrix.
+- A **column vector** is a matrix with one column.
 
 ## Learn
 
 ### Section: text
 
-A **matrix** $A$ of size $m \times n$ is written:
+**Add or subtract matrices**
 
-$$A = \begin{bmatrix} a_{11} & a_{12} & \cdots & a_{1n} \\ a_{21} & a_{22} & \cdots & a_{2n} \\ \vdots & \vdots & \ddots & \vdots \\ a_{m1} & a_{m2} & \cdots & a_{mn} \end{bmatrix}$$
+Check that both matrices have the same dimensions. Add or subtract entries in matching positions.
 
-**Matrix addition and subtraction**: Add or subtract corresponding entries (matrices must have the same dimensions).
+**Multiply by a scalar**
 
-$$\begin{bmatrix} 1 & 3 \\ 2 & 4 \end{bmatrix} + \begin{bmatrix} 5 & 1 \\ 0 & 2 \end{bmatrix} = \begin{bmatrix} 6 & 4 \\ 2 & 6 \end{bmatrix}$$
+Multiply every entry by the same number.
 
-**Scalar multiplication**: Multiply every entry by the scalar.
+$$3\begin{bmatrix} 2 & -1 \\ 0 & 4 \end{bmatrix} = \begin{bmatrix} 6 & -3 \\ 0 & 12 \end{bmatrix}$$
 
-$$3 \begin{bmatrix} 2 & -1 \\ 0 & 4 \end{bmatrix} = \begin{bmatrix} 6 & -3 \\ 0 & 12 \end{bmatrix}$$
+**Multiply two matrices**
 
-**Matrix multiplication**: $A \times B$ is defined when columns of $A$ = rows of $B$. Entry $(i, j)$ is the dot product of row $i$ of $A$ and column $j$ of $B$. Multiplication is **not** commutative — $AB \neq BA$ in general.
+If $A$ has dimensions $m \times n$ and $B$ has dimensions $n \times p$, then $AB$ has dimensions $m \times p$. The number of columns in $A$ must equal the number of rows in $B$.
+
+To find entry $(i,j)$ of $AB$, use row $i$ of $A$ and column $j$ of $B$. Multiply the matching entries. Add the products. This sum is the **dot product**.
+
+For the sports table, $E$ has dimensions $3 \times 2$. Multiply it by $\begin{bmatrix} 1 \\ 1 \end{bmatrix}$ to get a $3 \times 1$ column of totals. The first entry is $24(1)+31(1)=55$.
+
+**Check the order**
+
+Matrix multiplication is not commutative. Even when both products exist, $AB$ can differ from $BA$. The associative law $(AB)C=A(BC)$ lets you regroup factors without changing their order. The distributive law gives $A(B+C)=AB+AC$ and $(A+B)C=AC+BC$. Use these laws when the dimensions match.
 
 ## Worked Example
 
@@ -52,38 +60,44 @@ $$3 \begin{bmatrix} 2 & -1 \\ 0 & 4 \end{bmatrix} = \begin{bmatrix} 6 & -3 \\ 0 
 
 **Example 1:** Let $A = \begin{bmatrix} 2 & -1 \\ 0 & 3 \end{bmatrix}$ and $B = \begin{bmatrix} 4 & 1 \\ -2 & 5 \end{bmatrix}$.
 
-$$A + B = \begin{bmatrix} 6 & 0 \\ -2 & 8 \end{bmatrix}, \quad 2A - B = \begin{bmatrix} 0 & -3 \\ 2 & 1 \end{bmatrix}$$
+Add the matching entries to get $A+B$. For $2A-B$, double each entry of $A$ before you subtract.
 
-**Example 2:** Multiply $A = \begin{bmatrix} 1 & 3 \\ 2 & -1 \end{bmatrix}$ by $B = \begin{bmatrix} 4 \\ 5 \end{bmatrix}$.
+$$A+B=\begin{bmatrix} 6 & 0 \\ -2 & 8 \end{bmatrix},\qquad 2A-B=\begin{bmatrix} 0 & -3 \\ 2 & 1 \end{bmatrix}$$
 
-$$AB = \begin{bmatrix} 1(4) + 3(5) \\ 2(4) + (-1)(5) \end{bmatrix} = \begin{bmatrix} 19 \\ 3 \end{bmatrix}$$
+**Example 2:** Let $A = \begin{bmatrix} 1 & 3 \\ 2 & -1 \end{bmatrix}$ and $B = \begin{bmatrix} 4 & 0 \\ 5 & 1 \end{bmatrix}$.
+
+Both products have dimensions $2 \times 2$. The first row of $AB$ comes from row 1 of $A$ and the two columns of $B$. Its entries are $1(4)+3(5)=19$ and $1(0)+3(1)=3$.
+
+$$AB=\begin{bmatrix} 19 & 3 \\ 3 & -1 \end{bmatrix},\qquad BA=\begin{bmatrix} 4 & 12 \\ 7 & 14 \end{bmatrix}$$
+
+For example, the top left entry of $BA$ is $4(1)+0(2)=4$. These products are different.
 
 ## Guided Practice
 
 ### Section: text
 
-**Problem 1:** Compute $\begin{bmatrix} 3 & 0 \\ -1 & 2 \end{bmatrix} + \begin{bmatrix} -1 & 5 \\ 4 & -3 \end{bmatrix}$.
+**Problem 1:** Let $A=\begin{bmatrix} 3 & 0 \\ -1 & 2 \end{bmatrix}$ and $B=\begin{bmatrix} -1 & 5 \\ 4 & -3 \end{bmatrix}$. Find $A+B$ and $A-B$.
 
-**Hint:** Add corresponding entries.
+**Hint.** Match each entry by row and column. Check the sign when you subtract a negative number.
 
-**Problem 2:** Compute $\begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix} \begin{bmatrix} 0 & 1 \\ -1 & 2 \end{bmatrix}$.
+**Problem 2:** Compute $\begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}\begin{bmatrix} 0 & 1 \\ -1 & 2 \end{bmatrix}$.
 
-**Hint:** Row 1 of the result = $1(0) + 2(-1)$ and $1(1) + 2(2)$.
+**Hint.** Use $1(0)+2(-1)$ and $1(1)+2(2)$ for the first row of the product.
 
 ## Independent Practice
 
 ### Section: text
 
-**Problem 1:** Let $A = \begin{bmatrix} 1 & -2 \\ 3 & 0 \end{bmatrix}$. Find $3A$.
+**Problem 1:** Let $A=\begin{bmatrix} 1 & -2 \\ 3 & 0 \end{bmatrix}$. Find $3A$.
 
-**Problem 2:** Let $A = \begin{bmatrix} 2 & 1 \\ 0 & -1 \end{bmatrix}$ and $B = \begin{bmatrix} 3 \\ 4 \end{bmatrix}$. Find $AB$.
+**Problem 2:** Let $A=\begin{bmatrix} 2 & 1 \\ 0 & -1 \end{bmatrix}$ and $B=\begin{bmatrix} 3 & -1 \\ 4 & 2 \end{bmatrix}$. Find $AB$ and $BA$. Explain what the results show about the order of multiplication.
 
-**Problem 3:** Explain why $\begin{bmatrix} 1 & 2 & 3 \end{bmatrix} \begin{bmatrix} 4 & 5 \\ 6 & 7 \end{bmatrix}$ is undefined.
+**Problem 3:** Explain why $\begin{bmatrix} 1 & 2 & 3 \\ 0 & 1 & 4 \end{bmatrix}\begin{bmatrix} 4 & 5 \\ 6 & 7 \end{bmatrix}$ is undefined. Can you reverse the order? Give the dimensions of the reversed product if it exists.
 
 ## Reflection
 
 ### Section: text
 
-**Exit Ticket:** Compute $\begin{bmatrix} 2 & -3 \\ 1 & 4 \end{bmatrix} \begin{bmatrix} 5 \\ -2 \end{bmatrix}$.
+**Exit Ticket:** Compute $\begin{bmatrix} 2 & -3 \\ 1 & 4 \end{bmatrix}\begin{bmatrix} 5 \\ -2 \end{bmatrix}$. Show the products for each entry.
 
-**Lesson Summary:** Matrices are rectangular arrays that organize and transform data. Addition requires matching dimensions. Multiplication requires matching inner dimensions and uses dot products. Matrix multiplication is not commutative.
+**Lesson Summary:** Addition and subtraction require matching dimensions. For $AB$, the number of columns of $A$ must match the number of rows of $B$. Use a row of $A$ and a column of $B$ for each entry.

@@ -16,10 +16,12 @@
 - CED errata: `source/college-board/clarification-guidance.md`
 - Passwater instructional source: not available
 
-## Instructional Planning Notes
+## Teaching notes
 
-Unit 4 topic. Preserve CED identity and competency metadata, but mark instructional implementation as locally unsourced until a Unit 4 local source is provided.
+Use the [lesson](../modules/unit-04-parameters-vectors-matrices/lesson-4-12/lesson.md) with the [class plan](../unit-4-class-period-plan.md). These tasks address the [College Board Unit 4 objectives](https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf#page=114). Unit 4 is outside the AP exam.
 
-## Detail Status
+Use 4.12.A to apply a matrix to a column vector. Require one product with the vertex vectors in columns. Each output column gives the image of the matching input vertex. As preparation for 4.13.A.4, compare a region and its image. Keep the sign of the determinant separate from the area factor.
 
-Full CED learning-objective and essential-knowledge text is deferred to the next normalization pass. This file preserves the stable objective/EK family keys so standards seeding and class-period planning can reference the topic without inventing alternate identifiers.
+## Teacher check
+
+On day 28 an image area of 35 from an initial area of 10 gives an area factor of 3.5. The determinant could be 3.5 or −3.5. A singular matrix maps the region to zero area.

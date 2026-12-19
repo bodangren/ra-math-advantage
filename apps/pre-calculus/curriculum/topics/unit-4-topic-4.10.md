@@ -16,10 +16,12 @@
 - CED errata: `source/college-board/clarification-guidance.md`
 - Passwater instructional source: not available
 
-## Instructional Planning Notes
+## Teaching notes
 
-Unit 4 topic. Preserve CED identity and competency metadata, but mark instructional implementation as locally unsourced until a Unit 4 local source is provided.
+Use the [lesson](../modules/unit-04-parameters-vectors-matrices/lesson-4-10/lesson.md) with the [class plan](../unit-4-class-period-plan.md). These tasks address the [College Board Unit 4 objectives](https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf#page=114). Unit 4 is outside the AP exam.
 
-## Detail Status
+Ask students to check the inner dimensions first. Require the correct row and column order. Compare the products in both orders when both exist.
 
-Full CED learning-objective and essential-knowledge text is deferred to the next normalization pass. This file preserves the stable objective/EK family keys so standards seeding and class-period planning can reference the topic without inventing alternate identifiers.
+## Teacher check
+
+The day 24 exit product has one column with entries 16 and −3. The reverse product is undefined because the inner dimensions are 1 and 2.

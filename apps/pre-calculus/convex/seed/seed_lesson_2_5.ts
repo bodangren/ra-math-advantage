@@ -2,6 +2,9 @@ import { upsertLessonPhases } from "./lesson_phases";
 import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 
+export const exponentialModelingSlug = "2-5-exponential-modeling";
+export const exponentialModelingVersion = 3;
+
 interface SeedLesson2_5Result {
   lessonId: Id<"lessons">;
   lessonVersionId: Id<"lesson_versions">;
@@ -13,7 +16,7 @@ export const seedLesson2_5 = internalMutation({
   args: {},
   handler: async (ctx): Promise<SeedLesson2_5Result> => {
     const now = Date.now();
-    const lessonSlug = "2-5-exponential-modeling";
+    const lessonSlug = exponentialModelingSlug;
 
     const existingLesson = await ctx.db
       .query("lessons")
@@ -34,14 +37,16 @@ export const seedLesson2_5 = internalMutation({
 
     const existingLessonVersion = await ctx.db
       .query("lesson_versions")
-      .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lessonId).eq("version", 2))
-      .first();
+      .withIndex("by_lesson_and_version", (q) =>
+        q.eq("lessonId", lessonId).eq("version", exponentialModelingVersion),
+      )
+      .unique();
 
     const lessonVersionId: Id<"lesson_versions"> = existingLessonVersion
       ? existingLessonVersion._id
       : await ctx.db.insert("lesson_versions", {
           lessonId,
-          version: 2,
+          version: exponentialModelingVersion,
           title: "Exponential Function Context and Data Modeling",
           description: "AP Precalculus Topic 2.5: Exponential Function Context and Data Modeling",
           status: "published",
@@ -60,7 +65,7 @@ export const seedLesson2_5 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "A bacteria culture starts with 17 bacteria and grows at 31% per hour. But what if the data does not look proportional at first glance — what if each output is always 3 more than a doubling pattern? How would you detect and correct for this hidden offset to reveal the exponential growth underneath?",
+                "A culture starts with 17 bacteria. It grows at a continuous rate of 31% per hour. But what if the data does not look proportional at first glance — what if each output is always 3 more than a doubling pattern? How would you detect and correct for this hidden offset to reveal the exponential growth underneath?",
             },
           },
         ],
@@ -92,7 +97,7 @@ export const seedLesson2_5 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "Exponential models in real-world contexts are built from data. Three key skills are required:\n\n**1. Detecting hidden proportionality.** Sometimes data appears non-proportional because of a vertical translation. If subtracting (or adding) a constant reveals a constant ratio, the data is exponential with a vertical shift. For example, $f(x)$: 7, 13, 25, 49, 97 becomes proportional after subtracting 1: 6, 12, 24, 48, 96 (ratio = 2).\n\n**2. Constructing models from two data points.** Given $f(x_1) = y_1$ and $f(x_2) = y_2$ with $f(x) = a \\cdot b^x$:\n$$b^{(x_2 - x_1)} = \\frac{y_2}{y_1} \\implies b = \\left(\\frac{y_2}{y_1}\\right)^{1/(x_2 - x_1)}$$\nThen $a = y_1 / b^{x_1}$.\n\n**3. Converting between time units.** If an annual growth factor is $b$, the monthly growth factor is $b^{1/12}$. This is NOT dividing time by 12 — the base must be recalculated. For a 13% annual increase: $b = 1.13$, monthly base $k = 1.13^{1/12} \\approx 1.0102$.\n\nThe natural base $e$ arises in continuous growth models. For example, $B(t) = 17e^{0.31t}$ is equivalent to $B(t) = 17 \\cdot (e^{0.31})^t = 17 \\cdot (1.363)^t$.",
+                "Exponential models in real-world contexts are built from data. Three key skills are required:\n\n**1. Detecting hidden proportionality.** Sometimes data appears non-proportional because of a vertical translation. If subtracting (or adding) a constant reveals a constant ratio, the data is exponential with a vertical shift. For equal input steps, the outputs are 7, 13, 25, 49 and 97. Subtract 1 from each output. The results are 6, 12, 24, 48 and 96. The ratio is 2.\n\n**2. Constructing models from two data points.** Let $f(x) = a \\cdot b^x$ with $b > 0$. Use two points $(x_1,y_1)$ and $(x_2,y_2)$ with distinct inputs and positive outputs.\n$$b^{(x_2 - x_1)} = \\frac{y_2}{y_1} \\implies b = \\left(\\frac{y_2}{y_1}\\right)^{1/(x_2 - x_1)}$$\nThen $a = y_1 / b^{x_1}$.\n\n**3. Converting between time units.** If an annual growth factor is $b$, the monthly growth factor is $b^{1/12}$. For $m$ months, use $m/12$ years. An annual increase of 13% gives $b = 1.13$. The monthly factor is $k = 1.13^{1/12} \\approx 1.0102$.\n\nThe natural base $e$ arises in continuous growth models. For example, $B(t) = 17e^{0.31t}$ is equivalent to $B(t) = 17 \\cdot (e^{0.31})^t \\approx 17 \\cdot (1.363)^t$.",
             },
           },
         ],
@@ -108,7 +113,7 @@ export const seedLesson2_5 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Example 1:** Find the constant that reveals proportional growth.\n\n$x$: 0, 1, 2, 3, 4 \\quad $h(x)$: 63, 31, 15, 7, 3\n\n**Solution:**\nAdd 1 to each value: 64, 32, 16, 8, 4. Each value is half the previous — ratio = 1/2. So $h(x) = 64 \\cdot (1/2)^x - 1$.\n\n**Example 2:** A bacteria model is $B(t) = 17e^{0.31t}$. Rewrite in the form $A(t) = a \\cdot b^t$.\n\n**Solution:**\n$$A(t) = 17 \\cdot (e^{0.31})^t = 17 \\cdot (1.363)^t$$\nSo $a = 17$ and $b = e^{0.31} \\approx 1.363$.\n\n**Example 3:** A deer population starts at 50 and grows 13% per year. Find the monthly growth factor.\n\n**Solution:**\nAnnual: $D(t) = 50 \\cdot (1.13)^t$. Monthly: $D(m) = 50 \\cdot (1.13)^{m/12}$.\nNew base: $k = 1.13^{1/12} \\approx 1.0102$.",
+                "**Example 1:** Find the constant that reveals proportional growth.\n\nFor $x = 0, 1, 2, 3, 4$, the outputs $h(x)$ are 63, 31, 15, 7 and 3, in that order.\n\n**Solution:**\nAdd 1 to each value: 64, 32, 16, 8, 4. Each value is half the previous — ratio = 1/2. So $h(x) = 64 \\cdot (1/2)^x - 1$.\n\n**Example 2:** A bacteria model is $B(t) = 17e^{0.31t}$. Rewrite in the form $A(t) = a \\cdot b^t$.\n\n**Solution:**\n$$A(t) = 17 \\cdot (e^{0.31})^t \\approx 17 \\cdot (1.363)^t$$\nSo $a = 17$ and $b = e^{0.31} \\approx 1.363$.\n\n**Example 3:** A deer population starts at 50 and grows 13% per year. Find the monthly growth factor.\n\n**Solution:**\nAnnual: $D(t) = 50 \\cdot (1.13)^t$. Monthly: $D(m) = 50 \\cdot (1.13)^{m/12}$.\nNew base: $k = 1.13^{1/12} \\approx 1.0102$.",
             },
           },
         ],
@@ -124,7 +129,7 @@ export const seedLesson2_5 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** Find the constant that reveals proportional growth: $x$: 0, 1, 2, 3, 4 \\quad $f(x)$: 7, 13, 25, 49, 97.\n\n**Hint:** Try subtracting small integers from each output until the ratios become constant.\n\n**Problem 2:** A stadium has 47 fans at $t = 2$ minutes and 2,602 fans at $t = 20$ minutes. Write two equations for $F(t) = a \\cdot b^t$ and solve for $b$.\n\n**Hint:** $47 = a \\cdot b^2$ and $2602 = a \\cdot b^{18}$. Divide to eliminate $a$.",
+                "**Problem 1:** For $x = 0, 1, 2, 3, 4$, the outputs $f(x)$ are 7, 13, 25, 49 and 97, in that order. Find the constant to subtract to get a constant ratio.\n\n**Hint:** Try subtracting small integers from each output until the ratios become constant.\n\n**Problem 2:** A stadium has 47 fans at $t = 2$ minutes and 2,602 fans at $t = 20$ minutes. Write two equations for $F(t) = a \\cdot b^t$ with $b > 0$. Solve for $b$.\n\n**Hint:** $47 = a \\cdot b^2$ and $2602 = a \\cdot b^{20}$. Divide the second equation by the first. This gives $\\frac{2602}{47} = b^{18}$.",
             },
           },
         ],
@@ -140,7 +145,7 @@ export const seedLesson2_5 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** A video goes viral. Viewership is modeled by $y = 1391(1.07)^m$ where $m$ is minutes. Find the viewers after 2 hours and convert the model to seconds.\n\n**Problem 2:** A MINI Cooper costs $39,645 and depreciates 17% per year. Write $V(t) = a \\cdot b^t$, then convert to a monthly depreciation model.\n\n**Problem 3:** A bacteria culture has 200 bacteria at $t = 1$ and 1,600 at $t = 4$. Write two equations for $B(t) = a \\cdot b^t$ and solve for $a$ and $b$.",
+                "**Problem 1:** A video goes viral. Viewership is modeled by $y = 1391(1.07)^m$ where $m$ is minutes. Find the viewers after 2 hours and convert the model to seconds.\n\n**Problem 2:** A MINI Cooper costs 39,645 dollars and depreciates 17% per year. Write $V(t) = a \\cdot b^t$ for its value in dollars after $t$ years. Write an equivalent model with time in months.\n\n**Problem 3:** A bacteria culture has 200 bacteria at $t = 1$ and 1,600 at $t = 4$. Write two equations for $B(t) = a \\cdot b^t$ and solve for $a$ and $b$.",
             },
           },
         ],
@@ -156,7 +161,7 @@ export const seedLesson2_5 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Exit Ticket:** A bacteria culture has 200 bacteria at $t = 1$ and 1,600 at $t = 4$. Write two equations for $B(t) = a \\cdot b^t$.\n\n**Lesson Summary:** Real-world exponential modeling requires three skills: detecting hidden vertical translations that mask proportionality, constructing models from two data points by solving a system of equations, and converting between time units by recalculating the base — not simply dividing. The natural base $e$ connects continuous and discrete exponential forms.",
+                "**Exit Ticket:** A sample contains 90 milligrams after 1 hour and 40 milligrams after 3 hours. Its mass in milligrams after $t$ hours is $M(t) = a \\cdot b^t$, where $b > 0$. Find $a$ and $b$. Explain what $b$ means for the sample.\n\n**Lesson Summary:** Real-world exponential modeling requires three skills: detecting hidden vertical translations that mask proportionality, constructing models from two data points by solving a system of equations, and converting between time units by recalculating the base. The natural base $e$ connects continuous and discrete exponential forms.",
             },
           },
         ],

@@ -16,10 +16,12 @@
 - CED errata: `source/college-board/clarification-guidance.md`
 - Passwater instructional source: not available
 
-## Instructional Planning Notes
+## Teaching notes
 
-Unit 4 topic. Preserve CED identity and competency metadata, but mark instructional implementation as locally unsourced until a Unit 4 local source is provided.
+Use the [lesson](../modules/unit-04-parameters-vectors-matrices/lesson-4-9/lesson.md) with the [class plan](../unit-4-class-period-plan.md). These tasks address the [College Board Unit 4 objectives](https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf#page=114). Unit 4 is outside the AP exam.
 
-## Detail Status
+Ask for a vector function, a time interval and a motion assumption. Coordinates at selected times do not determine the full path.
 
-Full CED learning-objective and essential-knowledge text is deferred to the next normalization pass. This file preserves the stable objective/EK family keys so standards seeding and class-period planning can reference the topic without inventing alternate identifiers.
+## Teacher check
+
+For the independent motion, r(t) = ⟨−3 + 2t, 5 − 3t⟩ for 0 ≤ t ≤ 3. At t = 3 the position is (3, −4). The camera finishes 5 meters from the origin. Its speed is √13 meters per second. It moves right and down. The distance traveled is 3√13 meters. On day 20 the cart has velocity ⟨3, 2⟩ and reaches (11, 7) after 3 seconds.

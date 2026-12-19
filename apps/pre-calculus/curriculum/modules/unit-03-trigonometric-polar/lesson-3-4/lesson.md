@@ -67,7 +67,7 @@ The cosine function is a horizontal shift of sine: $\cos \theta = \sin(\theta + 
 
 **Problem 1:** A sinusoidal graph has a maximum of $12$ at $\theta = 0$ and the next minimum of $4$ at $\theta = \pi$. Find the midline, amplitude, period, and frequency.
 
-**Hint:** The midline is the average of max and min. The period is twice the horizontal distance from max to min.
+**Hint:** The midline is the average of max and min. The period is twice the horizontal distance from a maximum to the next minimum.
 
 **Problem 2:** On the interval $(\pi, 3\pi/2)$, is $\sin \theta$ increasing or decreasing? Is it concave up or concave down?
 
@@ -81,11 +81,11 @@ The cosine function is a horizontal shift of sine: $\cos \theta = \sin(\theta + 
 
 ### Section: text
 
-**Problem 1:** For each graph below, find the period, frequency, amplitude, and midline.
+**Problem 1:** Use each description of a sinusoidal graph to find its period, frequency, amplitude and midline.
 - (a) Maximum $6$, minimum $-4$, one cycle from $0$ to $2\pi$.
 - (b) Maximum $3$, minimum $1$, one cycle from $0$ to $\pi$.
 
-**Problem 2:** A sinusoidal function $k(\theta)$ has a minimum at $(\pi, -10)$ and a maximum at $(4\pi, 0)$. Find period, frequency, amplitude, and midline.
+**Problem 2:** A sinusoidal function $k(\theta)$ has a minimum at $(\pi, -10)$ and the next maximum at $(4\pi, 0)$. Find the period, frequency, amplitude and midline.
 
 **Problem 3:** Describe the behavior of $\cos \theta$ on $(0, \pi/2)$ — is it increasing or decreasing? Concave up or concave down? Positive or negative?
 
@@ -97,4 +97,4 @@ The cosine function is a horizontal shift of sine: $\cos \theta = \sin(\theta + 
 
 **Exit Ticket:** A sinusoidal function has a maximum at $(2, 10)$ and the next minimum at $(6, 2)$. Find the amplitude and midline.
 
-**Lesson Summary:** The graphs of sine and cosine share the same fundamental shape — smooth, repeating waves. Four parameters define any sinusoidal graph: the midline (vertical center), amplitude (distance from midline to peak), period (horizontal length of one cycle), and frequency (cycles per unit). A sinusoidal graph is concave down above the midline and concave up below it, which determines how to describe behavior on sub-intervals.
+**Lesson Summary:** Sine and cosine have the same midline, amplitude, period and frequency. Frequency is the reciprocal of the period. These features do not specify the horizontal shift. A sinusoidal graph is concave down above the midline and concave up below it.

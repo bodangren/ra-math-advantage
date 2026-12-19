@@ -2,6 +2,9 @@ import { upsertLessonPhases } from "./lesson_phases";
 import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 
+export const transitionModelSlug = "4-14-matrix-inverses";
+export const transitionModelVersion = 3;
+
 interface SeedLesson4_14Result {
   lessonId: Id<"lessons">;
   lessonVersionId: Id<"lesson_versions">;
@@ -13,7 +16,7 @@ export const seedLesson4_14 = internalMutation({
   args: {},
   handler: async (ctx): Promise<SeedLesson4_14Result> => {
     const now = Date.now();
-    const lessonSlug = "4-14-matrix-inverses";
+    const lessonSlug = transitionModelSlug;
 
     const existingLesson = await ctx.db
       .query("lessons")
@@ -34,15 +37,17 @@ export const seedLesson4_14 = internalMutation({
 
     const existingLessonVersion = await ctx.db
       .query("lesson_versions")
-      .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lessonId).eq("version", 2))
-      .first();
+      .withIndex("by_lesson_and_version", (q) =>
+        q.eq("lessonId", lessonId).eq("version", transitionModelVersion),
+      )
+      .unique();
 
     const lessonVersionId: Id<"lesson_versions"> = existingLessonVersion
       ? existingLessonVersion._id
       : await ctx.db.insert("lesson_versions", {
           lessonId,
-          version: 2,
-          title: "Matrices Modeling Contexts",
+          version: transitionModelVersion,
+          title: "Matrices Modeling Transitions Between Two States",
           description: "AP Precalculus Topic 4.14: Matrices Modeling Contexts",
           status: "published",
           createdAt: now,
@@ -60,7 +65,7 @@ export const seedLesson4_14 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "A store sells two products. On Monday it sells 10 of product A and 5 of product B; on Tuesday it sells 8 of A and 12 of B. Product A costs $3 and product B costs$7. The revenue for each day can be computed with a single matrix multiplication. Matrices model real-world problems where multiple quantities interact across multiple categories.",
+                "Tank A holds 48 liters of water. Tank B holds 72 liters. Each hour, 25% of the water in A moves to B. At the same time, 50% of the water in B moves to A. Use the amounts at the start of the hour for both transfers. No water enters or leaves the system.\n\nDraw an arrow for each transfer. Label the amounts that move and the amounts that stay. How much water does each tank hold after one hour? What total should you get every hour?",
             },
           },
         ],
@@ -76,7 +81,7 @@ export const seedLesson4_14 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "- **Matrix model**: Using matrix multiplication to represent and solve a real-world problem.\n- **Coefficient matrix**: The matrix of coefficients in a system of equations.\n- **Input-output model**: A matrix representation showing how outputs of one sector become inputs of another.",
+                "- A **state vector** lists the amount in each state at one time. Use a column with a fixed order.\n- A **transition matrix** gives the fraction that moves from each starting state to each destination in one step. Include the fraction that stays.\n- A **steady state** is a distribution that stays the same after one step. Transfers can still occur.\n- A **singular matrix** has determinant zero. It has no inverse.",
             },
           },
         ],
@@ -92,7 +97,7 @@ export const seedLesson4_14 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "Matrices naturally model problems involving **multiple inputs and outputs**.\n\n**Revenue model**: If $S = \\begin{bmatrix} 10 & 5 \\\\ 8 & 12 \\end{bmatrix}$ (rows = days, columns = products) and $P = \\begin{bmatrix} 3 \\\\ 7 \\end{bmatrix}$ (prices), then:\n$$R = SP = \\begin{bmatrix} 10(3) + 5(7) \\\\ 8(3) + 12(7) \\end{bmatrix} = \\begin{bmatrix} 65 \\\\ 108 \\end{bmatrix}$$\nThe revenue vector gives Monday's and Tuesday's revenue.\n\n**Systems of equations**: The system $2x + 3y = 7$ and $x - y = 1$ can be written as:\n$$\\begin{bmatrix} 2 & 3 \\\\ 1 & -1 \\end{bmatrix} \\begin{bmatrix} x \\\\ y \\end{bmatrix} = \\begin{bmatrix} 7 \\\\ 1 \\end{bmatrix}$$\n\nSolving: $\\mathbf{x} = A^{-1}\\mathbf{b}$, provided $\\det(A) \\neq 0$.\n\n**Modeling strategy**:\n1. Identify the quantities and organize them into matrices.\n2. Set up the matrix equation $A\\mathbf{x} = \\mathbf{b}$.\n3. Solve by multiplying both sides by $A^{-1}$: $\\mathbf{x} = A^{-1}\\mathbf{b}$.",
+                "**4.14.A. Build a model.** Assume two states A and B, a fixed total and the same transfer rates at every step. Let $p$ be the fraction that moves from A to B. Let $q$ be the fraction that moves from B to A.\n\nPut A first in each vector. Each column represents a starting state. Each row represents a destination.\n\n$$v_k = \\begin{bmatrix} A_k \\\\ B_k \\end{bmatrix}, \\qquad T = \\begin{bmatrix} 1-p & q \\\\ p & 1-q \\end{bmatrix}$$\n\nRead the first column down. The fraction $1-p$ stays in A and $p$ moves to B. Check that each entry is between 0 and 1 and each column sums to 1.\n\n**4.14.B. Predict future and past states.** Multiply on the left. For any positive integer $n$ the same matrix applies at each step.\n\n$$v_{k+1} = Tv_k, \\qquad v_{k+n} = T^n v_k$$\n\nIf $\\det(T) \\ne 0$, apply the inverse once per step back.\n\n$$v_{k-n} = (T^{-1})^n v_k$$\n\nCheck that each result has the original total. Reject a negative amount as impossible in this model. Multiply forward to check a previous state.\n\n**Check a steady state.** Repeat the forward step to look for a pattern. A steady state $s$ must satisfy $Ts = s$ and have the original total. Equivalently, the amounts that move each way must match. A sequence need not settle. If all the water switches tanks each hour, unequal amounts alternate forever.",
             },
           },
         ],
@@ -108,7 +113,7 @@ export const seedLesson4_14 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Example:** A bakery makes cookies and cakes. Each batch of cookies uses 2 cups flour and 1 cup sugar. Each batch of cake uses 3 cups flour and 2 cups sugar. The bakery has 14 cups flour and 9 cups sugar. How many batches of each can be made?\n\n**Solution:**\nSet up the system:\n$$2x + 3y = 14$$\n$$x + 2y = 9$$\n\nMatrix form:\n$$\\begin{bmatrix} 2 & 3 \\\\ 1 & 2 \\end{bmatrix} \\begin{bmatrix} x \\\\ y \\end{bmatrix} = \\begin{bmatrix} 14 \\\\ 9 \\end{bmatrix}$$\n\nFind $A^{-1}$:\n$\\det(A) = 2(2) - 3(1) = 1$\n$$A^{-1} = \\begin{bmatrix} 2 & -3 \\\\ -1 & 2 \\end{bmatrix}$$\n\nSolve:\n$$\\begin{bmatrix} x \\\\ y \\end{bmatrix} = \\begin{bmatrix} 2 & -3 \\\\ -1 & 2 \\end{bmatrix} \\begin{bmatrix} 14 \\\\ 9 \\end{bmatrix} = \\begin{bmatrix} 28 - 27 \\\\ -14 + 18 \\end{bmatrix} = \\begin{bmatrix} 1 \\\\ 4 \\end{bmatrix}$$\n\nAnswer: 1 batch of cookies, 4 batches of cake.",
+                "**Build the tank model.** In one hour, 75% stays in A and 50% stays in B. The first row collects all water that ends in A.\n\n$$T = \\begin{bmatrix} 0.75 & 0.50 \\\\ 0.25 & 0.50 \\end{bmatrix}, \\qquad v_0 = \\begin{bmatrix} 48 \\\\ 72 \\end{bmatrix}$$\n\n**Step forward.** The first tank receives $0.75(48) + 0.50(72) = 72$ liters. Use the new amounts for the next hour.\n\n$$v_1 = Tv_0 = \\begin{bmatrix} 72 \\\\ 48 \\end{bmatrix}, \\qquad v_2 = Tv_1 = \\begin{bmatrix} 78 \\\\ 42 \\end{bmatrix}$$\n\n$$v_3 = Tv_2 = \\begin{bmatrix} 79.5 \\\\ 40.5 \\end{bmatrix}$$\n\n**Check the pattern.** The total stays at 120 liters. For equal transfers, $0.25A = 0.50B$. Thus $A = 2B$ and $3B = 120$. Check the proposed steady state.\n\n$$T\\begin{bmatrix} 80 \\\\ 40 \\end{bmatrix} = \\begin{bmatrix} 80 \\\\ 40 \\end{bmatrix}$$\n\nEach tank sends 20 liters to the other tank every hour.\n\n**Step back.** The determinant is $0.75(0.50)-0.50(0.25)=0.25$. Use the inverse twice to recover the starting amounts from hour 2.\n\n$$T^{-1} = \\begin{bmatrix} 2 & -2 \\\\ -1 & 3 \\end{bmatrix}$$\n\n$$T^{-1}\\begin{bmatrix} 78 \\\\ 42 \\end{bmatrix} = \\begin{bmatrix} 72 \\\\ 48 \\end{bmatrix}, \\qquad T^{-1}\\begin{bmatrix} 72 \\\\ 48 \\end{bmatrix} = \\begin{bmatrix} 48 \\\\ 72 \\end{bmatrix}$$\n\n**When can the past be ambiguous?** Suppose each tank sends half its water to the other. The two columns now match. The matrix is singular. Starting with 48 and 72 liters or 80 and 40 liters gives 60 liters in each tank after one hour. The new amounts cannot identify a unique starting pair.\n\n**Optional review of linear systems.** A bakery uses 2 cups of flour and 1 cup of sugar per batch of cookies. It uses 3 cups of flour and 2 cups of sugar per cake. It uses exactly 14 cups of flour and 9 cups of sugar. Solve for the number of batches $x$ and cakes $y$.\n\n$$\\begin{bmatrix} 2 & 3 \\\\ 1 & 2 \\end{bmatrix}\\begin{bmatrix} x \\\\ y \\end{bmatrix} = \\begin{bmatrix} 14 \\\\ 9 \\end{bmatrix}$$\n\nThe determinant is 1. Multiply by the inverse.\n\n$$\\begin{bmatrix} x \\\\ y \\end{bmatrix} = \\begin{bmatrix} 2 & -3 \\\\ -1 & 2 \\end{bmatrix}\\begin{bmatrix} 14 \\\\ 9 \\end{bmatrix} = \\begin{bmatrix} 1 \\\\ 4 \\end{bmatrix}$$\n\nOne batch of cookies and four cakes use all the ingredients. Here the matrix records ingredients per item. Its columns need not sum to 1.",
             },
           },
         ],
@@ -124,7 +129,7 @@ export const seedLesson4_14 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** A school sells tickets: adult tickets cost $8 and student tickets cost$5. On Friday, 120 adult and 80 student tickets were sold; on Saturday, 95 adult and 110 student tickets were sold. Write a matrix equation for the total revenue each day.\n\n**Hint:** $R = \\begin{bmatrix} 120 & 80 \\\\ 95 & 110 \\end{bmatrix} \\begin{bmatrix} 8 \\\\ 5 \\end{bmatrix}$\n\n**Problem 2:** Solve $3x + y = 10$ and $x + 2y = 9$ using $A^{-1}$.",
+                "Two reservoirs share 90 cubic meters of water. Each day, 50% of the water in North moves to South. At the same time, 25% of the water in South moves to North. No water enters or leaves. Use North first.\n\n1. North starts with 62 cubic meters and South with 28. Build the transition matrix. Find the state after one day and after two days.\n2. On another day, North holds 28 cubic meters and South holds 62. Use the inverse to recover the state one day earlier. Check by moving forward.\n3. Find a steady state. Verify it by multiplication.\n\n**Hint.** Label each column with its starting reservoir. For the last question, set the two transfer amounts equal. Use the fixed total to find both amounts.",
             },
           },
         ],
@@ -140,7 +145,7 @@ export const seedLesson4_14 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** A farmer plants corn and wheat. Each acre of corn uses 4 hours labor and 2 tons water; each acre of wheat uses 3 hours labor and 3 tons water. The farmer has 24 hours labor and 18 tons water available. Set up and solve using matrices.\n\n**Problem 2:** Verify the solution to Problem 1 by substituting back into the original equations.\n\n**Problem 3:** Explain why $A^{-1}$ cannot be used to solve a system where $\\det(A) = 0$. What does this mean geometrically?",
+                "Two stations share 200 bikes. No bikes enter or leave the system. Each day, 20% of the bikes at East move to West. At the same time, 30% of the bikes at West move to East. Use East first. Treat the rates as fixed for the model.\n\n**Problem 1.** Start with 40 bikes at East and 160 at West. Build a transition matrix. Explain what each entry means. Predict the number at each station for each of the next three days. Check the totals.\n\n**Problem 2.** A separate count gives 130 bikes at East and 70 at West. Find the inverse. Predict the counts two days earlier. Verify your answer by moving forward. Find and verify a steady state for the 200 bikes.\n\n**Problem 3.** Keep the East transfer rate at 20%. Change the West transfer rate to 80%. Write the new matrix. Show that two different starting distributions give the same result after one day. Explain why the determinant matters.\n\n**Optional systems practice.** Each acre of corn uses 4 hours of labor and 2 tons of water. Each acre of wheat uses 3 hours of labor and 3 tons of water. A farm uses exactly 24 hours of labor and 18 tons of water. Solve for both areas using a matrix. Check by substitution.",
             },
           },
         ],
@@ -156,7 +161,7 @@ export const seedLesson4_14 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Exit Ticket:** Write the system $5x - 2y = 11$ and $x + 3y = 7$ as a matrix equation $A\\mathbf{x} = \\mathbf{b}$.\n\n**Lesson Summary:** Matrices model real-world problems by organizing data and representing systems of equations. Solving $A\\mathbf{x} = \\mathbf{b}$ uses $\\mathbf{x} = A^{-1}\\mathbf{b}$. This approach works whenever $\\det(A) \\neq 0$.",
+                "**Exit ticket.** Account A holds 70 dollars. Account B holds 30 dollars. Each month, 10% of A moves to B and 40% of B moves to A. Both transfers use the starting balances. There are no other changes.\n\nUse A first. Write the transition matrix. Find the balances next month. Use the inverse to recover the balances last month. Would 80 dollars in A and 20 dollars in B form a steady state? Explain.",
             },
           },
         ],

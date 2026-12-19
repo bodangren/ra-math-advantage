@@ -267,10 +267,10 @@
       "dailyPhases": {
         "warmUp": "The line through (2,3) with slope -4. 'Write this line in y=mx+b form. Can we represent it parametrically instead — using a parameter t to trace along the line?'",
         "topicIntroduction": "Parametric equation of a line: given point (x₀,y₀) and direction ⟨a,b⟩: x=x₀+at, y=y₀+bt. As t increases, the point moves along the line. The slope is b/a (when a≠0). Direction vector encodes both slope and orientation.",
-        "scaffoldedExamples": "Lesson 4-4 Example 2: Line through (2,3) with direction ⟨-1,4⟩: x=2-t, y=3+4t. Verify: at t=0, point is (2,3). Slope = 4/(-1)=-4. Example: Line through (5,1) and (8,7): direction = ⟨3,6⟩, so x=5+3t, y=1+6t.",
+        "scaffoldedExamples": "A point goes from (5, 1) to (8, 7) in 3 seconds at constant velocity. Divide the displacement ⟨3, 6⟩ by 3. Its position is (5 + t, 1 + 2t) for 0 ≤ t ≤ 3. Extending t beyond this interval gives the rest of the line.",
         "guidedPractice": "Write parametric equations for the line through (-1,4) with slope 2/3. Direction vector is ⟨3,2⟩. Students convert from slope to direction vector, then write parametric form.",
-        "independentPractice": "Problem 1: Write parametric equations for the line through (5,1) and (8,7). Problem 2: Eliminate the parameter from x=3-2t, y=1+5t to find the Cartesian equation. Problem 3: Given x=2+at, y=3+bt, find a and b if the slope is -1/2 and the line passes through (2,3) at t=0.",
-        "exitEvidence": "Write parametric equations for the line through (1,-2) with direction ⟨4,3⟩. State the slope.",
+        "independentPractice": "Model motion at constant velocity along the segment from (1, 4) to (9, −2) in 2 seconds. Give the parameter interval. Find the halfway point. Explain how many pairs (a, b) give slope −1/2 in (2 + at, 3 + bt).",
+        "exitEvidence": "A point starts at (1, −2) and moves with velocity ⟨4, 3⟩ for 2 seconds. Give a parametric rule for the segment. State the endpoint and slope.",
         "capReflection": "What courage did you show in converting between slope and direction vector form?"
       }
     },
@@ -634,10 +634,10 @@
       "problemFamily": "u04_4_8",
       "dailyPhases": {
         "warmUp": "A hiker walks 3 miles east and 4 miles north. 'How far is she from the starting point? The direct distance is 5 miles — but the displacement has both magnitude AND direction. A single number cannot capture both.'",
-        "topicIntroduction": "Vector: quantity with magnitude and direction, written ⟨a,b⟩ in component form. Magnitude: |v|=√(a²+b²). Operations: addition (component-wise), scalar multiplication (distribute), subtraction (add the negative). Geometric meaning: addition = tip-to-tail.",
-        "scaffoldedExamples": "Lesson 4-8 Example 1: u=⟨3,-4⟩, v=⟨-1,7⟩. (a) u+v=⟨2,3⟩. (b) |u|=√(9+16)=5. (c) Unit vector in direction v: |v|=√50=5√2, so v̂=⟨-1/(5√2), 7/(5√2)⟩=⟨-√2/10, 7√2/10⟩.",
+        "topicIntroduction": "Vector: quantity with magnitude and direction, written ⟨a,b⟩ in component form. Magnitude: |v|=√(a²+b²). Operations: addition (component-wise), scalar multiplication (distribute), subtraction (add the negative). Geometric meaning: addition = tip-to-tail. Multiply a vector by a scalar to get a vector. For a dot product, multiply corresponding components and add the products. The result is a scalar.",
+        "scaffoldedExamples": "Lesson 4-8 Example 1: u=⟨3,-4⟩, v=⟨-1,7⟩. (a) u+v=⟨2,3⟩. (b) |u|=√(9+16)=5. (c) Unit vector in direction v: |v|=√50=5√2, so v̂=⟨-1/(5√2), 7/(5√2)⟩=⟨-√2/10, 7√2/10⟩. For u = ⟨3, −4⟩ and v = ⟨2, 1⟩, the vector 2u is ⟨6, −8⟩. The dot product u · v is 6 − 4 = 2.",
         "guidedPractice": "Find u+v and |u+v| for u=⟨5,2⟩, v=⟨-3,4⟩. Then find 3u-2v for u=⟨1,-1⟩, v=⟨4,3⟩. Students practice component operations and magnitude computation.",
-        "independentPractice": "Problem 1: Displacement vector with magnitude 10 and direction angle θ=60°. Find component form. Problem 2: Find magnitude and direction angle of ⟨-6,8⟩. Problem 3: v=⟨3,-1⟩, find the unit vector in the direction of v.",
+        "independentPractice": "Problem 1: Displacement vector with magnitude 10 and direction angle θ=60°. Find component form. Problem 2: Find magnitude and direction angle of ⟨-6,8⟩. Problem 3: v=⟨3,-1⟩, find the unit vector in the direction of v. Find the dot product of ⟨2, −1⟩ and ⟨3, 4⟩. Compare the type of result with 3⟨2, −1⟩.",
         "exitEvidence": "Find the magnitude of ⟨7,-24⟩ and the direction angle.",
         "capReflection": "What courage did you show when the component arithmetic involved fractions or radicals?"
       }
@@ -655,8 +655,8 @@
         "examStatus": "not-assessed-on-ap-exam"
       },
       "competencyTarget": {
-        "learningObjectiveFamily": "4.8.A",
-        "essentialKnowledgeFamily": "4.8.A.*",
+        "learningObjectiveFamily": "4.8.C",
+        "essentialKnowledgeFamily": "4.8.C.*",
         "mathematicalPractices": [
           "1.A",
           "1.B",
@@ -672,7 +672,7 @@
       "problemFamily": "u04_4_8",
       "dailyPhases": {
         "warmUp": "Given v=⟨3,-4⟩. 'What is the unit vector in this direction? What does it mean geometrically to have magnitude 1?'",
-        "topicIntroduction": "Unit vectors and direction angle. Standard unit vectors i=⟨1,0⟩, j=⟨0,1⟩. Any vector v=⟨a,b⟩ can be written as ai+bj. Direction angle: θ=arctan(b/a), adjusted for quadrant. Converting between magnitude-angle and component form: ⟨r·cos θ, r·sin θ⟩.",
+        "topicIntroduction": "For a nonzero vector, divide each component by the magnitude to find a unit vector. Measure direction from the positive horizontal axis. Use both signs to select the quadrant. A vertical vector points at 90° or 270°. The zero vector has no direction. Recover the components as ⟨r cos θ, r sin θ⟩.",
         "scaffoldedExamples": "Direction angle of ⟨3,4⟩: θ=arctan(4/3)≈53.13° (first quadrant). Direction angle of ⟨-3,4⟩: θ=180°-arctan(4/3)≈126.87° (second quadrant). Converting: vector with magnitude 8 and angle 30° → ⟨8cos30°, 8sin30°⟩=⟨4√3, 4⟩.",
         "guidedPractice": "Find the unit vector and direction angle of ⟨-5,12⟩. Students compute magnitude, divide components by magnitude for unit vector, compute arctan with quadrant adjustment.",
         "independentPractice": "Problem 1: Express v=⟨6,-8⟩ in terms of i and j. Find its unit vector. Problem 2: A force has magnitude 15 N at angle 150°. Find component form. Problem 3: Two vectors u and v have |u|=3, |v|=4, and the angle between them is 60°. Can you find |u+v|? (Hint: law of cosines or parallelogram.)",
@@ -711,10 +711,10 @@
       "dailyPhases": {
         "warmUp": "A drone's position is x(t)=4t, y(t)=-16t²+32t. 'Instead of two separate equations, what if we packaged them into one object that outputs a vector? This is a vector-valued function.'",
         "topicIntroduction": "Vector-valued function: r(t)=⟨f(t), g(t)⟩ maps scalar t to a vector output. Equivalent to parametric function (x(t), y(t)) but uses vector notation. Evaluating: substitute t into both components. Position vector represents object location at time t.",
-        "scaffoldedExamples": "Lesson 4-9 Example: r(t)=⟨t², 2t-1⟩. r(0)=⟨0,-1⟩, r(1)=⟨1,1⟩, r(3)=⟨9,5⟩. Graph: plot each output point, connect to trace path. Each point is the tip of the position vector from the origin.",
+        "scaffoldedExamples": "A cart starts at (2, 5) meters. Its velocity is ⟨3, −1⟩ meters per second for 4 seconds. Add t times the velocity to the starting position. The model r(t) = ⟨2 + 3t, 5 − t⟩ gives r(4) = ⟨14, 1⟩.",
         "guidedPractice": "Let r(t)=⟨3t+1, t²⟩. Find r(2) and r(5). Students substitute into both components and plot the resulting points.",
-        "independentPractice": "Problem 1: r(t)=⟨cos(t), sin(t)⟩. Evaluate r(0), r(π/2), r(π). What curve do these lie on? Problem 2: r(t)=⟨t³-t, 2t+1⟩. Evaluate at t=-1, 0, 1, 2 and sketch the path. Problem 3: Explain how r(t) relates to parametric functions. What is the advantage of vector notation?",
-        "exitEvidence": "Let r(t)=⟨5-t, t²-4⟩. Find r(1).",
+        "independentPractice": "Measure coordinates in meters. Model the motion of a cart from (2, 1) to (14, 9) in 4 seconds. Assume constant velocity. Write a vector function with units and a time interval. Find the position at 3 seconds. Explain why the endpoints alone do not determine the motion.",
+        "exitEvidence": "A cart starts at (−1, 2) meters. Its constant velocity is ⟨2, 3⟩ meters per second for 5 seconds. Write its position vector as a function of time. Check both endpoints.",
         "capReflection": "What adaptability did you show when transitioning from separate x(t), y(t) notation to vector-valued function notation?"
       }
     },
@@ -747,11 +747,11 @@
       "passwaterSource": "CED-only",
       "problemFamily": "u04_4_9",
       "dailyPhases": {
-        "warmUp": "r(t)=⟨t², 2t-1⟩. 'We found r(1)=⟨1,1⟩ and r(3)=⟨9,5⟩. How far did the object move between t=1 and t=3? The displacement is a vector, not a scalar.'",
+        "warmUp": "For r(t) = ⟨t², 2t − 1⟩, find the displacement from t = 1 to t = 3. Compare its magnitude with the distance from the origin at t = 3.",
         "topicIntroduction": "Displacement vector: r(t₂)-r(t₁) gives the change in position. Average rate of change: (r(t₂)-r(t₁))/(t₂-t₁) is the average velocity vector with components Δx/Δt and Δy/Δt. This connects vector-valued functions to rates of change from Topic 4.3.",
         "scaffoldedExamples": "Lesson 4-9 Example: r(t)=⟨t², 2t-1⟩. Displacement from t=1 to t=3: r(3)-r(1)=⟨9-1, 5-1⟩=⟨8,4⟩. Average rate of change: ⟨8,4⟩/2=⟨4,2⟩. Interpretation: on average, moves 4 units right and 2 units up per unit of t.",
         "guidedPractice": "For r(t)=⟨3t+1, t²⟩, find the displacement from t=2 to t=5 and the average rate of change on [2,5]. Students compute r(5)-r(2), then divide by 3.",
-        "independentPractice": "Problem 1: r(t)=⟨cos(t), sin(t)⟩. Find displacement and average velocity from t=0 to t=π/2. Problem 2: r(t)=⟨t³-t, 2t+1⟩. Find displacement from t=-1 to t=2. Problem 3: A particle has r(t)=⟨5t, -16t²+20t⟩. Find the average velocity vector on [0,1]. Interpret each component.",
+        "independentPractice": "Problem 1: r(t)=⟨cos(t), sin(t)⟩. Find displacement and average velocity from t=0 to t=π/2. Problem 2: r(t)=⟨t³-t, 2t+1⟩. Find displacement from t=-1 to t=2. Problem 3: A particle has r(t)=⟨5t, -16t²+20t⟩. Find the average velocity vector on [0,1]. Interpret each component. Use the camera in Lesson 4.9. Find the final distance from the origin and the speed. Give units for both quantities.",
         "exitEvidence": "Let r(t)=⟨5-t, t²-4⟩. Find the average rate of change on [1,3].",
         "capReflection": "What persistence did you show when computing vector differences and interpreting the result?"
       }
@@ -769,8 +769,8 @@
         "examStatus": "not-assessed-on-ap-exam"
       },
       "competencyTarget": {
-        "learningObjectiveFamily": "4.8.A",
-        "essentialKnowledgeFamily": "4.8.A.*",
+        "learningObjectiveFamily": "4.8.D",
+        "essentialKnowledgeFamily": "4.8.D.*",
         "mathematicalPractices": [
           "1.A",
           "1.B",
@@ -786,11 +786,11 @@
       "problemFamily": "u04_4_8",
       "dailyPhases": {
         "warmUp": "A plane flies with airspeed ⟨120,0⟩ in a wind of ⟨-20,30⟩. 'What is the resultant velocity? Vectors model forces, velocities, and displacements in real-world contexts.'",
-        "topicIntroduction": "Vector applications: combining forces or velocities, navigation problems, displacement from a sequence of movements. Resultant vector = sum of component vectors. Equilibrium: sum of force vectors = ⟨0,0⟩.",
-        "scaffoldedExamples": "Boat crossing a river: boat velocity ⟨0,5⟩ (5 m/s across), river current ⟨3,0⟩ (3 m/s downstream). Resultant: ⟨3,5⟩. Speed = √(9+25)=√34≈5.83 m/s. Direction: arctan(5/3)≈59° from downstream. Three forces on an object: F₁=⟨4,2⟩, F₂=⟨-1,5⟩, F₃=⟨-3,-7⟩. Net force: ⟨0,0⟩ — equilibrium.",
-        "guidedPractice": "A hiker walks 2 km east, then 3 km north, then 1 km west. Represent as vectors ⟨2,0⟩, ⟨0,3⟩, ⟨-1,0⟩. Resultant displacement: ⟨1,3⟩. Distance from start: √10≈3.16 km. Direction: arctan(3/1)≈71.6° north of east.",
-        "independentPractice": "Problem 1: Two forces act on an object: F₁=⟨6,8⟩ N and F₂=⟨-3,4⟩ N. Find the net force and its magnitude. Problem 2: A plane needs to fly due north at 200 mph, but wind blows from the west at 30 mph. What heading and airspeed should the plane use? Problem 3: Three displacement vectors: A=⟨5,2⟩, B=⟨-3,7⟩, C=⟨x,-9⟩. Find x if the total displacement is ⟨4,0⟩.",
-        "exitEvidence": "Two forces F₁=⟨3,-4⟩ and F₂=⟨-1,6⟩ act on an object. Find the magnitude of the net force.",
+        "topicIntroduction": "For nonzero u and v, u · v = ‖u‖‖v‖ cos θ, where θ is the smaller angle between the vectors. A zero dot product means these vectors are perpendicular. Expand (u + v) · (u + v) to obtain ‖u + v‖² = ‖u‖² + 2(u · v) + ‖v‖². The zero vector has no direction.",
+        "scaffoldedExamples": "Two forces have magnitudes 3 N and 4 N. Their sum has magnitude 5 N. The dot product is (25 − 9 − 16)/2 = 0. Both forces are nonzero. Thus cos θ = 0 and the angle is 90°. Check with components ⟨3, 0⟩ and ⟨0, 4⟩.",
+        "guidedPractice": "Two forces have magnitudes 5 N and 5 N. Their sum has magnitude 5 N. Calculate the cosine of the included angle. Sketch both forces from a common tail. Explain why the angle exceeds 90°.",
+        "independentPractice": "Find the angle between two forces of magnitudes 3 N and 5 N if their sum has magnitude 7 N. Decide whether two such forces can have a sum of magnitude 9 N. Justify your decision.",
+        "exitEvidence": "Two vectors each have magnitude 4. Their sum has magnitude 4√2. Find the dot product and the angle between the vectors. Explain why a zero dot product alone cannot identify the angle if one vector is zero.",
         "capReflection": "What courage did you show when translating a word problem into vector form?"
       }
     },
@@ -863,10 +863,10 @@
       "dailyPhases": {
         "warmUp": "Can we multiply two matrices? 'With numbers, 3×4=4×3. Does matrix multiplication work the same way?' Consider A=[[1,2],[3,4]] and B=[[0,1],[-1,2]].",
         "topicIntroduction": "Matrix multiplication: A×B defined when columns of A = rows of B. Entry (i,j) = dot product of row i of A and column j of B. AB≠BA in general (not commutative). A 2×2 by 2×2 yields 2×2. A 2×2 by 2×1 yields 2×1.",
-        "scaffoldedExamples": "Lesson 4-10 Example 2: A=[[1,3],[2,-1]], B=[[4],[5]]. AB=[[1(4)+3(5)],[2(4)+(-1)(5)]]=[[19],[3]]. Verify: row 1 of A dot column 1 of B = 1·4+3·5=19.",
+        "scaffoldedExamples": "In Lesson 4.10 Example 2, A = [[1, 3], [2, −1]] and B = [[4, 0], [5, 1]]. For the first entry of AB, use 1(4) + 3(5) = 19. Compute the other entries by rows and columns. AB = [[19, 3], [3, −1]]. In reverse order BA = [[4, 12], [7, 14]]. The products differ.",
         "guidedPractice": "Compute [[1,2],[3,4]]·[[0,1],[-1,2]]. Entry (1,1)=1(0)+2(-1)=-2. Entry (1,2)=1(1)+2(2)=5. Students compute all four entries of the 2×2 product.",
         "independentPractice": "Problem 1: A=[[2,1],[0,-1]], B=[[3],[4]]. Find AB. Problem 2: Compute [[1,0],[0,1]]·[[5,3],[2,7]]. What happens when you multiply by the identity matrix? Problem 3: Show that [[1,2],[3,4]]·[[0,1],[-1,2]] ≠ [[0,1],[-1,2]]·[[1,2],[3,4]].",
-        "exitEvidence": "Compute [[2,-3],[1,4]]·[[5],[-2]].",
+        "exitEvidence": "Find the product [[2, −3], [1, 4]] · [[5], [−2]]. Explain why the reverse product is undefined.",
         "capReflection": "What courage did you show when the dot product calculations got complex?"
       }
     },
@@ -883,8 +883,8 @@
         "examStatus": "not-assessed-on-ap-exam"
       },
       "competencyTarget": {
-        "learningObjectiveFamily": "4.11.A",
-        "essentialKnowledgeFamily": "4.11.A.*",
+        "learningObjectiveFamily": "4.11.B",
+        "essentialKnowledgeFamily": "4.11.B.*",
         "mathematicalPractices": [
           "1.A",
           "1.B",
@@ -901,10 +901,10 @@
       "dailyPhases": {
         "warmUp": "For numbers, 5×(1/5)=1 — the reciprocal undoes multiplication. 'Can matrices do the same? What would A×A⁻¹=I mean? Not every matrix has a reciprocal — what determines which ones do?'",
         "topicIntroduction": "Identity matrix I=[[1,0],[0,1]] (matrix equivalent of 1). Inverse matrix A⁻¹ satisfies AA⁻¹=A⁻¹A=I. Determinant: det(A)=ad-bc for [[a,b],[c,d]]. det(A)=0 → singular (no inverse). det(A)≠0 → non-singular (inverse exists). Geometric meaning: zero determinant collapses space.",
-        "scaffoldedExamples": "Lesson 4-11 Example 1: A=[[3,1],[2,4]]. det(A)=3(4)-1(2)=12-2=10≠0. A⁻¹=(1/10)·[[4,-1],[-2,3]]=[[0.4,-0.1],[-0.2,0.3]]. Verify: AA⁻¹=[[1,0],[0,1]]. ✓",
+        "scaffoldedExamples": "For A = [[3, 1], [2, 4]], the determinant is 10. The columns are independent and an inverse exists. For B = [[2, 6], [1, 3]], the second column is three times the first. Its determinant is zero. B sends both (3, 0) and (0, 1) to (6, 3).",
         "guidedPractice": "Find the determinant of [[5,-2],[3,1]]. Then find the inverse of [[2,0],[1,3]] if it exists. Students compute det, check if nonzero, apply inverse formula.",
-        "independentPractice": "Problem 1: Does [[4,-1],[-8,2]] have an inverse? Justify using the determinant. Problem 2: Find A⁻¹ for A=[[1,2],[3,7]]. Verify by computing AA⁻¹. Problem 3: If det(A)=5 and det(B)=-2, what is det(AB)? (Hint: det(AB)=det(A)·det(B).)",
-        "exitEvidence": "Find the determinant of [[7,2],[-3,5]] and state whether the inverse exists.",
+        "independentPractice": "Compare the columns of A = [[4, −1], [−8, 2]]. Use the determinant to decide if A has an inverse. Find two different input vectors with the same output. Change one entry to make the columns independent and verify your choice.",
+        "exitEvidence": "Find the determinant of [[7, 2], [−3, 5]]. Explain what it tells you about the columns and the inverse.",
         "capReflection": "What persistence did you show when verifying the inverse by matrix multiplication?"
       }
     },
@@ -940,7 +940,7 @@
         "warmUp": "A=[[6,3],[4,2]]. 'Compute the determinant. What does the result tell you about this matrix?' det=12-12=0 → singular, no inverse.",
         "topicIntroduction": "Reinforce determinant and inverse computation with varied examples. Singular matrices arise when rows (or columns) are proportional. Determinant properties: det(A⁻¹)=1/det(A), det(AB)=det(A)·det(B), det(cA)=cⁿdet(A) for n×n. Geometric interpretation: |det(A)| is the area scaling factor.",
         "scaffoldedExamples": "B=[[6,3],[4,2]] → det(B)=0 (second row is 2/3 of first row). C=[[2,1],[1,3]] → det(C)=6-1=5. C⁻¹=(1/5)·[[3,-1],[-1,2]]=[[0.6,-0.2],[-0.2,0.4]]. Verify CC⁻¹=I.",
-        "guidedPractice": "Determine which matrices from a set of four are invertible by computing determinants only (no need to compute inverses). Students race to classify singular vs non-singular.",
+        "guidedPractice": "Check which matrices have inverses. Use only the determinants. Compare [[3, 1], [6, 2]], [[2, 0], [1, 4]], [[0, 1], [1, 0]] and [[2, 4], [3, 6]]. Explain what the columns tell you in each singular case.",
         "independentPractice": "Problem 1: Find the inverse of [[5,3],[2,4]] and verify. Problem 2: If A⁻¹=[[2,-1],[3,1]], find A by computing (A⁻¹)⁻¹. Problem 3: For what value of k is [[k,2],[3,6]] singular? Problem 4: If a 2×2 matrix has det=3, what is det(A⁻¹)?",
         "exitEvidence": "Is [[8,4],[6,3]] invertible? Justify with the determinant.",
         "capReflection": "What adaptability did you show when determining singularity without computing the full inverse?"
@@ -977,7 +977,7 @@
       "dailyPhases": {
         "warmUp": "Stretch a rubber sheet by doubling width and halving height. Rotate a shape 90°. Reflect across the y-axis. 'Each operation transforms every point in the plane. Can a 2×2 matrix represent these?'",
         "topicIntroduction": "A 2×2 matrix A represents a linear transformation: [x';y']=A·[x;y]. Common transformations: reflection over x-axis [[1,0],[0,-1]], reflection over y-axis [[-1,0],[0,1]], horizontal stretch by k [[k,0],[0,1]], vertical stretch by k [[1,0],[0,k]], rotation by θ [[cos θ,-sin θ],[sin θ,cos θ]].",
-        "scaffoldedExamples": "Lesson 4-12 Example 1: Reflect triangle with vertices (1,2),(3,1),(2,4) over x-axis. Matrix [[1,0],[0,-1]]: (1,2)→(1,-2), (3,1)→(3,-1), (2,4)→(2,-4). Example 2: A=[[2,0],[0,3]] stretches x by 2 and y by 3. det(A)=6 → area multiplied by 6.",
+        "scaffoldedExamples": "Lesson 4-12 Example 1: Reflect triangle with vertices (1,2),(3,1),(2,4) over x-axis. Matrix [[1,0],[0,-1]]: (1,2)→(1,-2), (3,1)→(3,-1), (2,4)→(2,-4). In Example 2, the matrix [[2, 0], [0, −3]] scales horizontal distances by 2 and vertical distances by 3. It also reflects across the horizontal axis. The determinant is −6. A figure of area 5 square units maps to a figure of area 30 square units. Group the three input columns and reflect them with one product. The output is [[1, 3, 2], [−2, −1, −4]].",
         "guidedPractice": "Apply [[0,-1],[1,0]] to the point (3,1). What transformation is this? Students multiply and recognize 90° rotation. Find area scaling factor for [[4,1],[2,3]].",
         "independentPractice": "Problem 1: Square with vertices (0,0),(1,0),(1,1),(0,1) transformed by A=[[2,0],[0,1]]. Find image vertices and area. Problem 2: Write the matrix for reflection over y=x. Apply to (3,-2). Problem 3: If det(A)=0, what happens to area? What does this mean geometrically?",
         "exitEvidence": "The transformation [[1,0],[0,-1]] maps (a,b) to what point? What type of transformation is this?",
@@ -1056,7 +1056,7 @@
         "scaffoldedExamples": "A=[[1,2],[0,1]]. det(A)=1≠0 → one-to-one and onto. B=[[4,2],[2,1]]. det(B)=4(1)-2(2)=0 → not one-to-one, not onto. Check: row 2 = ½·row 1, so B maps the plane to a line.",
         "guidedPractice": "Determine if A=[[4,2],[2,1]] has an inverse. Is the transformation one-to-one? Students compute det, conclude det=0, and explain geometric meaning.",
         "independentPractice": "Problem 1: A=[[0,-1],[1,0]] (90° rotation). Find A⁴ and interpret. (Hint: four 90° rotations = full turn.) Problem 2: Is the transformation T(v)=[[3,0],[0,0]]v one-to-one? What does it do geometrically? Problem 3: Explain why det(A)=0 means T is not one-to-one. Give an example of two different inputs mapping to the same output.",
-        "exitEvidence": "For A=[[2,1],[4,2]], state whether the transformation T(v)=Av is one-to-one. Justify using the determinant.",
+        "exitEvidence": "A linear map sends (1, 0) to (2, 4) and (0, 1) to (1, 2). Write its matrix. Explain why it is not one-to-one.",
         "capReflection": "What persistence did you show when connecting determinant properties to function properties?"
       }
     },
@@ -1073,8 +1073,8 @@
         "examStatus": "not-assessed-on-ap-exam"
       },
       "competencyTarget": {
-        "learningObjectiveFamily": "4.13.A",
-        "essentialKnowledgeFamily": "4.13.A.*",
+        "learningObjectiveFamily": "4.13.C",
+        "essentialKnowledgeFamily": "4.13.C.*",
         "mathematicalPractices": [
           "1.A",
           "1.B",
@@ -1090,11 +1090,11 @@
       "problemFamily": "u04_4_13",
       "dailyPhases": {
         "warmUp": "T₁ is represented by A=[[2,0],[0,1]] (stretch x by 2). T₂ is represented by B=[[1,0],[0,-1]] (reflect over x-axis). 'What happens when we apply T₁ then T₂? The composite transformation has its own matrix — how do we find it?'",
-        "topicIntroduction": "Composition of transformations: apply T₁ (matrix A) then T₂ (matrix B) → composite is BA (note order: B·A, not A·B). Inverse transformation: A⁻¹ undoes T. Function composition concepts transfer directly to matrix multiplication.",
-        "scaffoldedExamples": "Lesson 4-13 Example 1: A=[[1,2],[0,1]], B=[[3,0],[0,1]]. T₂∘T₁: BA=[[3,0],[0,1]]·[[1,2],[0,1]]=[[3,6],[0,1]]. Verify with v=⟨1,1⟩: T₁(v)=⟨3,1⟩, T₂(⟨3,1⟩)=⟨9,1⟩. BA·v=[[3,6],[0,1]]·[1;1]=[9;1]. ✓",
-        "guidedPractice": "A=[[2,0],[0,1]] (stretch x by 2), B=[[1,0],[0,-1]] (reflect over x-axis). Find BA = 'stretch then reflect.' Students compute BA and verify with a test vector.",
-        "independentPractice": "Problem 1: A=[[0,-1],[1,0]] (90° rotation). Compute A², A³, A⁴. Interpret each. Problem 2: T₁ is horizontal stretch by 3, T₂ is reflection over y=x. Find the composite matrix T₂∘T₁. Problem 3: Find the matrix for 'rotate 90°, then stretch horizontally by 2' and compare to 'stretch horizontally by 2, then rotate 90°.' Are they the same?",
-        "exitEvidence": "Find the matrix representing a horizontal stretch by 2 followed by a vertical stretch by 3.",
+        "topicIntroduction": "To apply A first and B second, use BA. Undo the transformations in reverse order. The inverse of BA is A⁻¹B⁻¹ if both inverses exist.",
+        "scaffoldedExamples": "A stretches the horizontal coordinate by 2. B exchanges coordinates. BA sends (x, y) to (y, 2x). Its matrix is [[0, 1], [2, 0]]. To recover (x, y) from (u, v), use (v/2, u). The inverse matrix is [[0, 1/2], [1, 0]]. Both products give the identity.",
+        "guidedPractice": "Reflect in the horizontal axis. Then exchange coordinates. Write the matrix of the composition. Verify the image of (2, 3). Apply the two inverse maps in reverse order and recover the input.",
+        "independentPractice": "Stretch the horizontal coordinate by 3. Then exchange coordinates. Write the composite matrix and its inverse. Verify both products. Explain whether exchanging coordinates first would give the same map.",
+        "exitEvidence": "A map takes (x, y) to (x + 2y, y). Write its inverse as a matrix. Apply it to (8, 3) and check the result.",
         "capReflection": "What adaptability did you show when remembering the order of matrix multiplication for composition?"
       }
     },
@@ -1108,7 +1108,7 @@
         "artifactType": "test",
         "source": "CED-only",
         "cedScope": "4.10–4.13",
-        "evidence": "Test covering matrices, determinants, inverses, linear transformations, and matrices as functions"
+        "evidence": "Compute matrix products. Check determinants and dependence. Apply a linear map to a vector. Compose two maps and verify an inverse."
       }
     },
     {
@@ -1140,13 +1140,13 @@
       "passwaterSource": "CED-only",
       "problemFamily": "u04_4_14",
       "dailyPhases": {
-        "warmUp": "A store sells two products. Monday: 10 of A, 5 of B. Tuesday: 8 of A, 12 of B. Product A costs $3, B costs $7. 'Can a single matrix multiplication compute revenue for each day?'",
-        "topicIntroduction": "Matrices model real-world problems with multiple inputs and outputs. Revenue model: S=[[10,5],[8,12]] (sales), P=[[3],[7]] (prices). R=SP=[[65],[108]] (revenue per day). Systems of equations: Ax=b can be written as a matrix equation and solved with x=A⁻¹b.",
-        "scaffoldedExamples": "Lesson 4-14 Example: Bakery — cookies use 2 flour + 1 sugar, cake uses 3 flour + 2 sugar. Have 14 flour, 9 sugar. System: 2x+3y=14, x+2y=9. Matrix: [[2,3],[1,2]]·[[x],[y]]=[[14],[9]]. det(A)=1. A⁻¹=[[2,-3],[-1,2]]. Solution: x=1, y=4.",
-        "guidedPractice": "School tickets: adult $8, student $5. Friday: 120 adult, 80 student. Saturday: 95 adult, 110 student. Write matrix equation for revenue each day: R=[[120,80],[95,110]]·[[8],[5]]. Compute.",
-        "independentPractice": "Problem 1: Farmer plants corn (4 labor, 2 water) and wheat (3 labor, 3 water). Has 24 labor, 18 water. Set up and solve using matrices. Problem 2: Verify solution by substitution. Problem 3: Explain why A⁻¹ cannot solve a system where det(A)=0. What does this mean geometrically?",
-        "exitEvidence": "Write the system 5x-2y=11, x+3y=7 as a matrix equation Ax=b.",
-        "capReflection": "What courage did you show when translating the word problem into matrix form?"
+        "warmUp": "One tank contains 80 liters. Each hour it sends 25% to a second tank. How much leaves and how much stays after one hour?",
+        "topicIntroduction": "Write a two-state transition matrix. Use one column for each starting tank. Use one row for each destination. Check that each column sums to 1. Use the same units and time step throughout.",
+        "scaffoldedExamples": "Each hour the first tank sends 25% to the second. The second sends 50% back. Both transfers use the starting amounts. The rows are (0.75, 0.50) and (0.25, 0.50). Starting from (80, 20) liters gives (70, 30) liters. Check the total.",
+        "guidedPractice": "Use the reservoir problem in Lesson 4.14. Draw both transfers before writing the columns. Calculate two steps and verify that the total remains 90 cubic meters.",
+        "independentPractice": "Use the bike problem in Lesson 4.14. Write the transition matrix for both stations. Label rows and columns. Predict the number of bikes at each station after each of three days. Check the total each day.",
+        "exitEvidence": "Every week 10% move from A to B and 30% from B to A. Write the transition matrix. Find the next state from (50, 50).",
+        "capReflection": "How did labeling the columns help you detect a reversed transfer?"
       }
     },
     {
@@ -1162,8 +1162,8 @@
         "examStatus": "not-assessed-on-ap-exam"
       },
       "competencyTarget": {
-        "learningObjectiveFamily": "4.14.A",
-        "essentialKnowledgeFamily": "4.14.A.*",
+        "learningObjectiveFamily": "4.14.B",
+        "essentialKnowledgeFamily": "4.14.B.*",
         "mathematicalPractices": [
           "1.A",
           "1.B",
@@ -1178,13 +1178,13 @@
       "passwaterSource": "CED-only",
       "problemFamily": "u04_4_14",
       "dailyPhases": {
-        "warmUp": "System: 3x+y=10, x+2y=9. 'Write as Ax=b. Find A⁻¹. Solve for x and y using x=A⁻¹b. Verify by substituting back.'",
-        "topicIntroduction": "Solving systems with matrix inverse: x=A⁻¹b. Modeling strategy: (1) identify quantities, organize into matrices, (2) set up Ax=b, (3) solve by multiplying by A⁻¹. Review: this works only when det(A)≠0. Connect to earlier topics — systems are functions with multiple inputs/outputs.",
-        "scaffoldedExamples": "Solve 3x+y=10, x+2y=9. A=[[3,1],[1,2]], b=[[10],[9]]. det(A)=6-1=5. A⁻¹=(1/5)[[2,-1],[-1,3]]. x=A⁻¹b=(1/5)[[2·10+(-1)·9],[-1·10+3·9]]=[11/5;17/5]=[2.2;3.4]. Verify: 3(2.2)+3.4=10 ✓, 2.2+2(3.4)=9 ✓.",
-        "guidedPractice": "Solve the system from Lesson 4-14 independent practice (farmer problem) using A⁻¹. Students set up A and b, compute inverse, solve, and verify.",
-        "independentPractice": "Problem 1: A factory makes widgets (2 machine-hours, 1 labor-hour) and gadgets (1 machine-hour, 3 labor-hours). Available: 16 machine-hours, 18 labor-hours. Set up and solve. Problem 2: Two investment accounts: Account A earns 5%, Account B earns 8%. Total investment $10,000, total interest $680. Set up and solve as a matrix equation. Problem 3: When would you choose the matrix method over substitution or elimination? Discuss advantages.",
-        "exitEvidence": "Given A=[[4,1],[2,3]] and b=[[15],[13]], solve Ax=b using A⁻¹.",
-        "capReflection": "What persistence did you show throughout the matrix modeling process — from setup through verification?"
+        "warmUp": "Use the previous tank matrix with a new total of 90 liters. Test whether the amounts (60, 30) stay the same after a transfer.",
+        "topicIntroduction": "Use a repeated product for a future state. Solve the matrix equation for a previous state when the inverse exists. Reject a negative amount in this model. Verify a steady state by multiplying once.",
+        "scaffoldedExamples": "The tank matrix has determinant 0.25. Its inverse has rows (2, −2) and (−1, 3). Multiplying (70, 30) by this inverse gives the previous state (80, 20). A forward step checks the result. The state (60, 30) stays fixed because 15 liters move each way.",
+        "guidedPractice": "Use the reservoirs in Lesson 4.14. Recover the previous amounts with an inverse and verify the result. Find the split that transfers equal amounts each way.",
+        "independentPractice": "Use the bike problem to recover the state two days earlier. Verify a steady state. For the changed rates, show that the singular matrix sends two different starting states to the same result.",
+        "exitEvidence": "Use the lesson account transfer problem. Find the next and previous balances. Identify a steady state and check the transfers in dollars.",
+        "capReflection": "What evidence tells you that a previous state is unique?"
       }
     },
     {
@@ -1197,7 +1197,7 @@
         "artifactType": "test",
         "source": "CED-only",
         "cedScope": "4.1–4.14",
-        "evidence": "Final Unit 4 test covering parametric functions, planar motion, rates of change, parametric circles/lines, implicit functions, conic sections, parametrization, vectors, vector-valued functions, matrices, determinants/inverses, linear transformations, matrices as functions, and matrices modeling contexts"
+        "evidence": "Assess all 14 topics. Use a new two-state transition model. Require a future state, a previous state and a steady state. Ask when the inverse fails."
       }
     }
   ]

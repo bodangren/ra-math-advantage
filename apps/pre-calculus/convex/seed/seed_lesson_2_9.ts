@@ -2,6 +2,9 @@ import { upsertLessonPhases } from "./lesson_phases";
 import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 
+export const logExpressionsSlug = "2-9-logarithmic-expressions";
+export const logExpressionsVersion = 3;
+
 interface SeedLesson2_9Result {
   lessonId: Id<"lessons">;
   lessonVersionId: Id<"lesson_versions">;
@@ -13,7 +16,7 @@ export const seedLesson2_9 = internalMutation({
   args: {},
   handler: async (ctx): Promise<SeedLesson2_9Result> => {
     const now = Date.now();
-    const lessonSlug = "2-9-logarithmic-expressions";
+    const lessonSlug = logExpressionsSlug;
 
     const existingLesson = await ctx.db
       .query("lessons")
@@ -34,15 +37,17 @@ export const seedLesson2_9 = internalMutation({
 
     const existingLessonVersion = await ctx.db
       .query("lesson_versions")
-      .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lessonId).eq("version", 2))
-      .first();
+      .withIndex("by_lesson_and_version", (q) =>
+        q.eq("lessonId", lessonId).eq("version", logExpressionsVersion),
+      )
+      .unique();
 
     const lessonVersionId: Id<"lesson_versions"> = existingLessonVersion
       ? existingLessonVersion._id
       : await ctx.db.insert("lesson_versions", {
           lessonId,
-          version: 2,
-          title: "Logarithmic Expressions",
+          version: logExpressionsVersion,
+          title: "Logarithmic Expressions and Inverses",
           description: "AP Precalculus Topic 2.9: Logarithmic Expressions",
           status: "published",
           createdAt: now,
@@ -60,7 +65,7 @@ export const seedLesson2_9 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                'Every operation has exactly one inverse. Addition is undone by subtraction. Multiplication is undone by division. But what undoes exponentiation?\n\nConsider: If $2^5 = 32$, we can ask the question **"2 raised to what power gives 32?"** The answer is 5. That question — *what exponent gives this result?* — is exactly what a logarithm answers.\n\nWrite each statement below in two ways — as an exponential equation and as the "question" form:\n\n1. $3^4 = 81$ — "3 raised to what power gives 81?" → Answer: 4\n2. $5^? = 125$ — "5 raised to what power gives 125?" → Answer: 3\n3. $10^? = 1000$ — Answer: 3\n\nA **logarithm** is the notation that captures this question. Instead of writing "3 raised to what power gives 81?" we write $\\log_3(81) = 4$.',
+                'The function $x \\mapsto x^2$ gives the same output for $2$ and $-2$. Can you recover the input from that output alone?\n\nNow fix a base $b > 0$ with $b \\ne 1$. Each output $c > 0$ of $f(x) = b^x$ comes from exactly one real input. How can you find that input?\n\nConsider: If $2^5 = 32$, we can ask the question **"2 raised to what power gives 32?"** The answer is 5. That question — *what exponent gives this result?* — is exactly what a logarithm answers.\n\nWrite each statement below in two ways — as an exponential equation and as the "question" form:\n\n1. $3^4 = 81$ — "3 raised to what power gives 81?" → Answer: 4\n2. $5^? = 125$ — "5 raised to what power gives 125?" → Answer: 3\n3. $10^? = 1000$ — Answer: 3\n\nA **logarithm** is the notation that captures this question. Instead of writing "3 raised to what power gives 81?" we write $\\log_3(81) = 4$.',
             },
           },
         ],
@@ -76,7 +81,7 @@ export const seedLesson2_9 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                '- **Logarithm**: The inverse of exponentiation. $\\log_b(c) = a$ means "the exponent $a$ that makes $b^a = c$."\n- **Exponential form**: An equation written as $b^a = c$.\n- **Logarithmic form**: An equation written as $\\log_b(c) = a$. These two forms are interchangeable.\n- **Common logarithm**: A logarithm with base 10, written $\\log(x)$ without a subscript. $\\log(100) = 2$ means $10^2 = 100$.\n- **Natural logarithm**: A logarithm with base $e$, written $\\ln(x)$. $\\ln(e^3) = 3$ means $e^3 = e^3$.\n- **Change of base**: A formula for evaluating logs with non-standard bases: $\\log_b(x) = \\frac{\\log(x)}{\\log(b)}$.',
+                "- **Logarithm** — For $b > 0$, $b \\ne 1$ and $c > 0$, $\\log_b(c)$ is the unique real exponent $a$ that gives $b^a = c$.\n- **Exponential form**: An equation written as $b^a = c$.\n- **Logarithmic form**: An equation written as $\\log_b(c) = a$. These two forms are interchangeable.\n- **Common logarithm**: A logarithm with base 10, written $\\log(x)$ without a subscript. $\\log(100) = 2$ means $10^2 = 100$.\n- **Natural logarithm**: A logarithm with base $e$, written $\\ln(x)$. $\\ln(e^3) = 3$ means $e^3 = e^3$.\n- **Change of base**: A formula for evaluating logs with non-standard bases: $\\log_b(x) = \\frac{\\log(x)}{\\log(b)}$.",
             },
           },
         ],
@@ -92,7 +97,7 @@ export const seedLesson2_9 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                'The relationship $b^a = c \\leftrightarrow \\log_b(c) = a$ is the foundation of logarithms. Converting between forms does not change the problem — it is just rewriting.\n\n**Converting exponential to logarithmic form:**\n- $7^2 = 49$ becomes $\\log_7(49) = 2$\n- $e^x = 5$ becomes $\\ln(5) = x$\n- $10^3 = 1000$ becomes $\\log(1000) = 3$\n\n**Converting logarithmic to exponential form:**\n- $\\log_2(16) = 4$ becomes $2^4 = 16$\n- $\\ln(c) = 4$ becomes $e^4 = c$\n- $\\log(y) = 2$ becomes $10^2 = y$\n\n**Evaluating without a calculator:** Ask "what exponent gives this result?"\n- $\\log_2(8) = 3$ because $2^3 = 8$\n- $\\log_5(1) = 0$ because $5^0 = 1$\n- $\\log_9(3) = 1/2$ because $9^{1/2} = 3$\n\n**Evaluating with a calculator:** Use the change of base formula $\\log_b(x) = \\frac{\\log(x)}{\\log(b)}$. For example, $\\log_2(10) = \\frac{\\log(10)}{\\log(2)} \\approx 3.3219$.',
+                'For $b > 0$, $b \\ne 1$ and $c > 0$, the two forms $b^a = c$ and $\\log_b(c) = a$ express the same relationship. The logarithmic function reverses the exponential function with the same base.\n\n**Converting exponential to logarithmic form:**\n- $7^2 = 49$ becomes $\\log_7(49) = 2$\n- $e^x = 5$ becomes $\\ln(5) = x$\n- $10^3 = 1000$ becomes $\\log(1000) = 3$\n\n**Converting logarithmic to exponential form:**\n- $\\log_2(16) = 4$ becomes $2^4 = 16$\n- $\\ln(c) = 4$ becomes $e^4 = c$\n- $\\log(y) = 2$ becomes $10^2 = y$\n\n**Evaluating without a calculator:** Ask "what exponent gives this result?"\n- $\\log_2(8) = 3$ because $2^3 = 8$\n- $\\log_5(1) = 0$ because $5^0 = 1$\n- $\\log_9(3) = 1/2$ because $9^{1/2} = 3$\n\n**Evaluating with a calculator:** Use the change of base formula $\\log_b(x) = \\frac{\\log(x)}{\\log(b)}$. For example, $\\log_2(10) = \\frac{\\log(10)}{\\log(2)} \\approx 3.3219$.',
             },
           },
         ],
@@ -156,7 +161,7 @@ export const seedLesson2_9 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                '**Exit Ticket:** Evaluate $\\log_2(32)$ without a calculator. Show your reasoning by converting to exponential form. Then evaluate $\\log_4(20)$ with a calculator using the change of base formula.\n\n**Lesson Summary:** A logarithm is the inverse of exponentiation. The forms $b^a = c$ and $\\log_b(c) = a$ are interchangeable — converting between them does not change the problem, it just rewrites it. To evaluate a logarithm without a calculator, ask "what exponent gives this result?" Common logarithms have base 10 (written $\\log$) and natural logarithms have base $e$ (written $\\ln$). For other bases, use the change of base formula $\\log_b(x) = \\frac{\\log(x)}{\\log(b)}$.',
+                "**Exit Ticket:** Evaluate $\\log_2(32)$ without a calculator. Show your reasoning by converting to exponential form. Then evaluate $\\log_4(20)$ with a calculator using the change of base formula.\n\n**Lesson Summary:** Fix $b > 0$ with $b \\ne 1$. For $c > 0$, $\\log_b(c)$ gives the exponent $a$ in $b^a = c$. Common logarithms use base 10. Natural logarithms use base $e$. For other bases, use $\\log_b(c) = \\frac{\\log(c)}{\\log(b)}$.",
             },
           },
         ],

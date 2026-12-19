@@ -8,80 +8,96 @@ AP Exam: not-assessed-on-ap-exam
 
 ### Section: text
 
-For numbers, $5 \times \frac{1}{5} = 1$ — the reciprocal "undoes" multiplication. Can matrices do the same? If $A \times A^{-1} = I$ (where $I$ is the identity matrix), then $A^{-1}$ is the **inverse** of $A$. Not every matrix has an inverse, and the **determinant** tells us which ones do.
+Multiplying by $1/5$ reverses multiplication by $5$. Can a matrix reverse the action of another matrix?
+
+Consider the matrix $\begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}$. Multiply it by $\begin{bmatrix} 2 \\ 0 \end{bmatrix}$ and by $\begin{bmatrix} 0 \\ 1 \end{bmatrix}$. Compare the outputs. Could you recover the original input from the output alone?
 
 ## Vocabulary
 
 ### Section: text
 
-- **Identity matrix** ($I$): The matrix equivalent of 1. For $2 \times 2$: $I = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}$.
-- **Inverse matrix** ($A^{-1}$): The matrix satisfying $AA^{-1} = A^{-1}A = I$.
-- **Determinant**: A scalar value $\det(A)$ (or $|A|$) that indicates whether $A$ is invertible.
-- **Singular matrix**: A matrix with $\det(A) = 0$ — it has no inverse.
-- **Non-singular matrix**: A matrix with $\det(A) \neq 0$ — it has an inverse.
+- The **identity matrix** $I=\begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}$ leaves each vector unchanged.
+- An **inverse matrix** $A^{-1}$ satisfies $AA^{-1}=A^{-1}A=I$.
+- The **determinant** $\det(A)$ is a number calculated from a square matrix.
+- A **singular matrix** is a square matrix with no inverse.
+- Two vectors are **linearly dependent** if a combination $s\mathbf{u}+t\mathbf{v}=\mathbf{0}$ is possible with at least one nonzero coefficient.
 
 ## Learn
 
 ### Section: text
 
-**Determinant of a $2 \times 2$ matrix**:
+**Use the columns**
 
-$$\det\begin{pmatrix} a & b \\ c & d \end{pmatrix} = ad - bc$$
+Let $A=\begin{bmatrix} a & b \\ c & d \end{bmatrix}$. Its columns are $\mathbf{u}=\begin{bmatrix} a \\ c \end{bmatrix}$ and $\mathbf{v}=\begin{bmatrix} b \\ d \end{bmatrix}$. Compute $\det(A)=ad-bc$.
 
-If $\det(A) = 0$, the matrix is **singular** (not invertible).
+The determinant is zero if and only if the two columns are **linearly dependent**. One column is then a scalar multiple of the other. This includes any pair with a zero vector. For two nonzero columns, $ad=bc$ means the vectors point along the same line through the origin.
 
-**Inverse of a $2 \times 2$ matrix**: When $\det(A) \neq 0$:
+The product $A\begin{bmatrix} s \\ t \end{bmatrix}$ equals $s\mathbf{u}+t\mathbf{v}$. With dependent columns, some nonzero input and the zero input both give the zero output. No inverse can recover a unique input.
 
-$$A^{-1} = \frac{1}{ad - bc} \begin{bmatrix} d & -b \\ -c & a \end{bmatrix}$$
+**Find the inverse**
 
-**Verification**: $AA^{-1} = \frac{1}{ad - bc} \begin{bmatrix} a & b \\ c & d \end{bmatrix} \begin{bmatrix} d & -b \\ -c & a \end{bmatrix} = \frac{1}{ad - bc} \begin{bmatrix} ad - bc & 0 \\ 0 & ad - bc \end{bmatrix} = I$. ✓
+If $\det(A)\ne 0$, the columns are **linearly independent**. The matrix has an inverse. Swap the diagonal entries. Change the signs of the other two entries. Divide each entry by the determinant.
 
-**Geometric meaning**: A zero determinant means the transformation represented by the matrix collapses space (no area). The inverse "reverses" the transformation.
+$$A^{-1}=\frac{1}{ad-bc}\begin{bmatrix} d & -b \\ -c & a \end{bmatrix}$$
+
+Check that $AA^{-1}=I$. For two square matrices of the same size, $\det(AB) = \det(A)\det(B)$.
 
 ## Worked Example
 
 ### Section: text
 
-**Example 1:** Find the determinant and inverse of $A = \begin{bmatrix} 3 & 1 \\ 2 & 4 \end{bmatrix}$.
+**Example 1:** Find the determinant and inverse of $A=\begin{bmatrix} 3 & 1 \\ 2 & 4 \end{bmatrix}$.
 
-**Solution:**
 $$\det(A) = 3(4) - 1(2) = 12 - 2 = 10$$
 
-Since $\det(A) \neq 0$, the inverse exists:
-$$A^{-1} = \frac{1}{10} \begin{bmatrix} 4 & -1 \\ -2 & 3 \end{bmatrix} = \begin{bmatrix} 0.4 & -0.1 \\ -0.2 & 0.3 \end{bmatrix}$$
+The determinant is nonzero. The columns are independent. Use the inverse formula.
 
-**Verification**: $AA^{-1} = \begin{bmatrix} 3(0.4) + 1(-0.2) & 3(-0.1) + 1(0.3) \\ 2(0.4) + 4(-0.2) & 2(-0.1) + 4(0.3) \end{bmatrix} = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}$. ✓
+$$A^{-1}=\frac{1}{10}\begin{bmatrix} 4 & -1 \\ -2 & 3 \end{bmatrix}$$
 
-**Example 2:** Find the determinant of $B = \begin{bmatrix} 6 & 3 \\ 4 & 2 \end{bmatrix}$.
+Check the product.
+
+$$AA^{-1}=\frac{1}{10}\begin{bmatrix} 12-2 & -3+3 \\ 8-8 & -2+12 \end{bmatrix}=\begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}$$
+
+**Example 2:** Does $B=\begin{bmatrix} 6 & 3 \\ 4 & 2 \end{bmatrix}$ have an inverse?
 
 $$\det(B) = 6(2) - 3(4) = 12 - 12 = 0$$
 
-$B$ is **singular** — no inverse exists.
+The first column is twice the second column. Subtract twice the second column from the first. The result is the zero vector.
+
+$$B\begin{bmatrix} 1 \\ -2 \end{bmatrix}=\begin{bmatrix} 0 \\ 0 \end{bmatrix}$$
+
+The columns are linearly dependent. The matrix has no inverse.
 
 ## Guided Practice
 
 ### Section: text
 
-**Problem 1:** Find the determinant of $\begin{bmatrix} 5 & -2 \\ 3 & 1 \end{bmatrix}$.
+**Problem 1:** Find the determinant of $\begin{bmatrix} 5 & -2 \\ 3 & 1 \end{bmatrix}$. Are the columns dependent or independent? Explain.
 
-**Hint:** Compute $ad - bc$.
+**Hint.** Compare $ad$ with $bc$. Check the sign of $bc$.
 
 **Problem 2:** Find the inverse of $\begin{bmatrix} 2 & 0 \\ 1 & 3 \end{bmatrix}$, if it exists.
+
+**Hint.** Check the determinant before you divide.
+
+**Problem 3:** The matrix $\begin{bmatrix} 0 & 3 \\ 0 & -5 \end{bmatrix}$ has a zero column. Explain how this affects dependence and invertibility.
+
+**Hint.** Multiply the matrix by $\begin{bmatrix} 1 \\ 0 \end{bmatrix}$. Compare the result with the output for the zero vector.
 
 ## Independent Practice
 
 ### Section: text
 
-**Problem 1:** Determine whether $\begin{bmatrix} 4 & -1 \\ -8 & 2 \end{bmatrix}$ has an inverse. Justify using the determinant.
+**Problem 1:** Determine whether $\begin{bmatrix} 4 & -1 \\ -8 & 2 \end{bmatrix}$ has an inverse. Calculate the determinant. Use a scalar multiple to explain whether the columns are linearly dependent.
 
-**Problem 2:** Find $A^{-1}$ for $A = \begin{bmatrix} 1 & 2 \\ 3 & 7 \end{bmatrix}$. Verify by computing $AA^{-1}$.
+**Problem 2:** Find $A^{-1}$ for $A=\begin{bmatrix} 1 & 2 \\ 3 & 7 \end{bmatrix}$. Verify the result by computing $AA^{-1}$.
 
-**Problem 3:** If $\det(A) = 5$ and $\det(B) = -2$, what is $\det(AB)$?
+**Problem 3:** Let $A$ and $B$ be $2 \times 2$ matrices with $\det(A)=5$ and $\det(B)=-2$. Find $\det(AB)$. Are the columns of $AB$ independent? Explain.
 
 ## Reflection
 
 ### Section: text
 
-**Exit Ticket:** Find the determinant of $\begin{bmatrix} 7 & 2 \\ -3 & 5 \end{bmatrix}$ and state whether the inverse exists.
+**Exit Ticket:** A matrix has columns $\begin{bmatrix} 7 \\ -3 \end{bmatrix}$ and $\begin{bmatrix} 2 \\ 5 \end{bmatrix}$. Find its determinant. Explain what it tells you about column dependence and the existence of an inverse.
 
-**Lesson Summary:** The determinant $ad - bc$ of a $2 \times 2$ matrix determines invertibility. The inverse formula swaps diagonal entries, negates off-diagonal entries, and divides by the determinant. A zero determinant means the matrix has no inverse.
+**Lesson Summary:** For a $2 \times 2$ matrix, a zero determinant means the columns are linearly dependent. Such a matrix has no inverse. A nonzero determinant means the columns are independent and the inverse exists.

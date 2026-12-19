@@ -8,7 +8,7 @@ AP Exam: not-assessed-on-ap-exam
 
 ### Section: text
 
-A $2 \times 2$ matrix takes an input vector $langle x, yrangle$ and produces an output vector $langle x', y'rangle$. This is exactly what a function does — it maps inputs to outputs. Viewing matrices as functions lets us apply all our function concepts: domain, range, composition, and inverses.
+A $2 \times 2$ matrix takes an input vector $\langle x, y\rangle$ and produces an output vector $\langle x', y'\rangle$. This is exactly what a function does — it maps inputs to outputs. Viewing matrices as functions lets us apply all our function concepts: domain, range, composition, and inverses.
 
 ## Vocabulary
 
@@ -34,19 +34,41 @@ A $2 \times 2$ matrix $A$ defines a **function** $T: \mathbb{R}^2 \to \mathbb{R}
 
 **Inverse**: If $\det(A) \neq 0$, then $T^{-1}(\mathbf{v}) = A^{-1}\mathbf{v}$ undoes $T$.
 
+For $A = \begin{bmatrix} a & b \\ c & d \end{bmatrix}$, the determinant is $ad-bc$. If it is nonzero, use
+
+$$A^{-1} = \frac{1}{ad-bc}\begin{bmatrix} d & -b \\ -c & a \end{bmatrix}.$$
+
+Multiply the two matrices in both orders. Each product must be the identity matrix.
+
 ## Worked Example
 
 ### Section: text
 
 **Example 1:** Let $A = \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix}$ and $B = \begin{bmatrix} 3 & 0 \\ 0 & 1 \end{bmatrix}$.
 
-**(a)** Find $T_2 circ T_1$ (apply $A$ then $B$):
+**(a)** Find $T_2 \circ T_1$ (apply $A$ then $B$):
 $$BA = \begin{bmatrix} 3 & 0 \\ 0 & 1 \end{bmatrix} \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix} = \begin{bmatrix} 3 & 6 \\ 0 & 1 \end{bmatrix}$$
 
-**(b)** Verify with $\mathbf{v} = langle 1, 1rangle$:
+**(b)** Verify with $\mathbf{v} = \langle 1, 1\rangle$:
 - $T_1(\mathbf{v}) = \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix} \begin{bmatrix} 1 \\ 1 \end{bmatrix} = \begin{bmatrix} 3 \\ 1 \end{bmatrix}$
 - $T_2(\begin{bmatrix} 3 \\ 1 \end{bmatrix}) = \begin{bmatrix} 3 & 0 \\ 0 & 1 \end{bmatrix} \begin{bmatrix} 3 \\ 1 \end{bmatrix} = \begin{bmatrix} 9 \\ 1 \end{bmatrix}$
 - Direct: $BA \mathbf{v} = \begin{bmatrix} 3 & 6 \\ 0 & 1 \end{bmatrix} \begin{bmatrix} 1 \\ 1 \end{bmatrix} = \begin{bmatrix} 9 \\ 1 \end{bmatrix}$. ✓
+
+**Example 2.** Find and verify the inverse of $T(x,y) = (2x + y, x + y)$.
+
+Use the coefficients of each output as a row of the matrix. The first row gives $2x+y$. The second row gives $x+y$.
+
+$$A = \begin{bmatrix} 2 & 1 \\ 1 & 1 \end{bmatrix},\quad \det(A) = 2 - 1 = 1$$
+
+$$A^{-1} = \begin{bmatrix} 1 & -1 \\ -1 & 2 \end{bmatrix}$$
+
+The inverse transformation is $T^{-1}(u,v) = (u-v,-u+2v)$. Check both products.
+
+$$AA^{-1} = \begin{bmatrix} 2-1 & -2+2 \\ 1-1 & -1+2 \end{bmatrix}$$
+
+$$A^{-1}A = \begin{bmatrix} 2-1 & 1-1 \\ -2+2 & -1+2 \end{bmatrix}$$
+
+Both products equal $\begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}$. Each transformation reverses the other.
 
 ## Guided Practice
 
@@ -64,9 +86,11 @@ $$BA = \begin{bmatrix} 3 & 0 \\ 0 & 1 \end{bmatrix} \begin{bmatrix} 1 & 2 \\ 0 &
 
 **Problem 1:** Let $A = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}$ (90° rotation). Find $A^4$ and interpret the result.
 
-**Problem 2:** If $T_1$ is a horizontal stretch by 3 and $T_2$ is a reflection over $y = x$, find the composite matrix $T_2 circ T_1$.
+**Problem 2:** If $T_1$ is a horizontal stretch by 3 and $T_2$ is a reflection over $y = x$, find the composite matrix $T_2 \circ T_1$.
 
 **Problem 3:** Explain why a transformation with $\det(A) = 0$ is not one-to-one. Give an example.
+
+**Problem 4.** Let $S(x,y) = (3x + y, x + y)$. Write its matrix. Find the inverse transformation. Verify that both matrix products equal the identity. Find $S^{-1}(8,4)$.
 
 ## Reflection
 

@@ -16,10 +16,12 @@
 - CED errata: `source/college-board/clarification-guidance.md`
 - Passwater instructional source: not available
 
-## Instructional Planning Notes
+## Teaching notes
 
-Unit 4 topic. Preserve CED identity and competency metadata, but mark instructional implementation as locally unsourced until a Unit 4 local source is provided.
+Use the [lesson](../modules/unit-04-parameters-vectors-matrices/lesson-4-4/lesson.md) with the [class plan](../unit-4-class-period-plan.md). These tasks address the [College Board Unit 4 objectives](https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf#page=114). Unit 4 is outside the AP exam.
 
-## Detail Status
+Check the start and end of a directed segment. A line without a time interval does not specify this motion. For a circle, require a center, radius, orientation and time scale.
 
-Full CED learning-objective and essential-knowledge text is deferred to the next normalization pass. This file preserves the stable objective/EK family keys so standards seeding and class-period planning can reference the topic without inventing alternate identifiers.
+## Teacher check
+
+Lesson 4.4 gives the segment (−4 + 3t, 5 − 2t) for 0 ≤ t ≤ 4. Its endpoints are (−4, 5) and (8, −3). On day 7 the exit endpoint is (9, 4). The slope is 3/4.

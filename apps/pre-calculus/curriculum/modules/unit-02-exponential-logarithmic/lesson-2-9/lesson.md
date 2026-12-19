@@ -8,7 +8,9 @@ AP Exam: assessed-on-ap-exam
 
 ### Section: text
 
-Every operation has exactly one inverse. Addition is undone by subtraction. Multiplication is undone by division. But what undoes exponentiation?
+The function $x \mapsto x^2$ gives the same output for $2$ and $-2$. Can you recover the input from that output alone?
+
+Now fix a base $b > 0$ with $b \ne 1$. Each output $c > 0$ of $f(x) = b^x$ comes from exactly one real input. How can you find that input?
 
 Consider: If $2^5 = 32$, we can ask the question **"2 raised to what power gives 32?"** The answer is 5. That question — *what exponent gives this result?* — is exactly what a logarithm answers.
 
@@ -24,7 +26,7 @@ A **logarithm** is the notation that captures this question. Instead of writing 
 
 ### Section: text
 
-- **Logarithm**: The inverse of exponentiation. $\log_b(c) = a$ means "the exponent $a$ that makes $b^a = c$."
+- **Logarithm** — For $b > 0$, $b \ne 1$ and $c > 0$, $\log_b(c)$ is the unique real exponent $a$ that gives $b^a = c$.
 - **Exponential form**: An equation written as $b^a = c$.
 - **Logarithmic form**: An equation written as $\log_b(c) = a$. These two forms are interchangeable.
 - **Common logarithm**: A logarithm with base 10, written $\log(x)$ without a subscript. $\log(100) = 2$ means $10^2 = 100$.
@@ -35,7 +37,7 @@ A **logarithm** is the notation that captures this question. Instead of writing 
 
 ### Section: text
 
-The relationship $b^a = c \leftrightarrow \log_b(c) = a$ is the foundation of logarithms. Converting between forms does not change the problem — it is just rewriting.
+For $b > 0$, $b \ne 1$ and $c > 0$, the two forms $b^a = c$ and $\log_b(c) = a$ express the same relationship. The logarithmic function reverses the exponential function with the same base.
 
 **Converting exponential to logarithmic form:**
 - $7^2 = 49$ becomes $\log_7(49) = 2$
@@ -112,4 +114,4 @@ The relationship $b^a = c \leftrightarrow \log_b(c) = a$ is the foundation of lo
 
 **Exit Ticket:** Evaluate $\log_2(32)$ without a calculator. Show your reasoning by converting to exponential form. Then evaluate $\log_4(20)$ with a calculator using the change of base formula.
 
-**Lesson Summary:** A logarithm is the inverse of exponentiation. The forms $b^a = c$ and $\log_b(c) = a$ are interchangeable — converting between them does not change the problem, it just rewrites it. To evaluate a logarithm without a calculator, ask "what exponent gives this result?" Common logarithms have base 10 (written $\log$) and natural logarithms have base $e$ (written $\ln$). For other bases, use the change of base formula $\log_b(x) = \frac{\log(x)}{\log(b)}$.
+**Lesson Summary:** Fix $b > 0$ with $b \ne 1$. For $c > 0$, $\log_b(c)$ gives the exponent $a$ in $b^a = c$. Common logarithms use base 10. Natural logarithms use base $e$. For other bases, use $\log_b(c) = \frac{\log(c)}{\log(b)}$.

@@ -1,5 +1,38 @@
 import { internalMutation } from "../_generated/server";
+import { transformationsSlug, transformationsVersion } from "./seed_lesson_1_12";
+import { modelSelectionSlug, modelSelectionVersion } from "./seed_lesson_1_13";
+import { exponentialModelingSlug, exponentialModelingVersion } from "./seed_lesson_2_5";
+import { logExpressionsSlug, logExpressionsVersion } from "./seed_lesson_2_9";
+import { periodicSlug, periodicVersion } from "./seed_lesson_3_1";
+import { sineCosineSlug, sineCosineVersion } from "./seed_lesson_3_4";
 import { inverseTrigSlug, inverseTrigVersion } from "./seed_lesson_3_9";
+import { parametricLinesSlug, parametricLinesVersion } from "./seed_lesson_4_4";
+import { vectorsSlug, vectorsVersion } from "./seed_lesson_4_8";
+import { vectorFunctionsSlug, vectorFunctionsVersion } from "./seed_lesson_4_9";
+import { matrixOperationsSlug, matrixOperationsVersion } from "./seed_lesson_4_10";
+import { determinantSlug, determinantVersion } from "./seed_lesson_4_11";
+import { linearTransformationsSlug, linearTransformationsVersion } from "./seed_lesson_4_12";
+import { matrixApplicationsSlug, matrixApplicationsVersion } from "./seed_lesson_4_13";
+import { transitionModelSlug, transitionModelVersion } from "./seed_lesson_4_14";
+
+// Link revised prompts to their own versions. Earlier links belong to earlier responses.
+const revisedVersions: Record<string, number> = {
+  [transformationsSlug]: transformationsVersion,
+  [modelSelectionSlug]: modelSelectionVersion,
+  [exponentialModelingSlug]: exponentialModelingVersion,
+  [logExpressionsSlug]: logExpressionsVersion,
+  [periodicSlug]: periodicVersion,
+  [sineCosineSlug]: sineCosineVersion,
+  [inverseTrigSlug]: inverseTrigVersion,
+  [parametricLinesSlug]: parametricLinesVersion,
+  [vectorsSlug]: vectorsVersion,
+  [vectorFunctionsSlug]: vectorFunctionsVersion,
+  [matrixOperationsSlug]: matrixOperationsVersion,
+  [determinantSlug]: determinantVersion,
+  [linearTransformationsSlug]: linearTransformationsVersion,
+  [matrixApplicationsSlug]: matrixApplicationsVersion,
+  [transitionModelSlug]: transitionModelVersion,
+};
 
 interface LessonStandardLink {
   lessonSlug: string;
@@ -222,27 +255,30 @@ const unit4LessonStandards: LessonStandardLink[] = [
   { lessonSlug: "4-7-parametrization", standardCode: "HSF-BF.A.1a", isPrimary: true },
   // 4-8 Vectors
   { lessonSlug: "4-8-vectors", standardCode: "HSN-VM.A.1", isPrimary: true },
-  { lessonSlug: "4-8-vectors", standardCode: "HSN-VM.A.2", isPrimary: true },
   { lessonSlug: "4-8-vectors", standardCode: "HSN-VM.B.4", isPrimary: false },
+  { lessonSlug: "4-8-vectors", standardCode: "HSN-VM.B.5", isPrimary: false },
   // 4-9 Vector-Valued Functions
   { lessonSlug: "4-9-vector-valued-functions", standardCode: "HSN-VM.A.3", isPrimary: true },
+  { lessonSlug: "4-9-vector-valued-functions", standardCode: "HSN-VM.A.2", isPrimary: false },
+  { lessonSlug: "4-9-vector-valued-functions", standardCode: "HSN-VM.B.4", isPrimary: false },
   { lessonSlug: "4-9-vector-valued-functions", standardCode: "HSN-VM.B.5", isPrimary: false },
   // 4-10 Matrix Operations
-  { lessonSlug: "4-10-matrix-operations", standardCode: "HSN-VM.C.6", isPrimary: true },
-  { lessonSlug: "4-10-matrix-operations", standardCode: "HSN-VM.C.7", isPrimary: true },
   { lessonSlug: "4-10-matrix-operations", standardCode: "HSN-VM.C.8", isPrimary: true },
-  // 4-11 Matrix Transformations
-  { lessonSlug: "4-11-matrix-transformations", standardCode: "HSN-VM.C.11", isPrimary: true },
-  { lessonSlug: "4-11-matrix-transformations", standardCode: "HSN-VM.C.9", isPrimary: false },
-  // 4-12 Matrix Systems
-  { lessonSlug: "4-12-matrix-systems", standardCode: "HSA-REI.C.8", isPrimary: true },
-  { lessonSlug: "4-12-matrix-systems", standardCode: "HSN-VM.C.10", isPrimary: false },
+  { lessonSlug: "4-10-matrix-operations", standardCode: "HSN-VM.C.6", isPrimary: false },
+  { lessonSlug: "4-10-matrix-operations", standardCode: "HSN-VM.C.7", isPrimary: false },
+  { lessonSlug: "4-10-matrix-operations", standardCode: "HSN-VM.C.9", isPrimary: false },
+  // 4-11 The Inverse and Determinant of a Matrix
+  { lessonSlug: "4-11-matrix-transformations", standardCode: "HSN-VM.C.10", isPrimary: true },
+  // 4-12 Linear Transformations and Matrices
+  { lessonSlug: "4-12-matrix-systems", standardCode: "HSN-VM.C.11", isPrimary: true },
+  { lessonSlug: "4-12-matrix-systems", standardCode: "HSN-VM.C.12", isPrimary: false },
   // 4-13 Matrix Applications
-  { lessonSlug: "4-13-matrix-applications", standardCode: "HSA-REI.C.9", isPrimary: true },
-  { lessonSlug: "4-13-matrix-applications", standardCode: "HSN-VM.C.6", isPrimary: false },
-  // 4-14 Matrix Inverses
-  { lessonSlug: "4-14-matrix-inverses", standardCode: "HSA-REI.C.9", isPrimary: true },
-  { lessonSlug: "4-14-matrix-inverses", standardCode: "HSN-VM.C.10", isPrimary: true },
+  { lessonSlug: "4-13-matrix-applications", standardCode: "HSN-VM.C.11", isPrimary: true },
+  { lessonSlug: "4-13-matrix-applications", standardCode: "HSN-VM.C.10", isPrimary: false },
+  // 4-14 Matrices Modeling Contexts
+  { lessonSlug: "4-14-matrix-inverses", standardCode: "HSN-VM.C.11", isPrimary: true },
+  { lessonSlug: "4-14-matrix-inverses", standardCode: "HSN-VM.C.6", isPrimary: false },
+  { lessonSlug: "4-14-matrix-inverses", standardCode: "HSN-VM.C.10", isPrimary: false },
 ];
 
 export const seedLessonStandards = internalMutation({
@@ -279,7 +315,7 @@ export const seedLessonStandards = internalMutation({
           continue;
         }
 
-        const version = link.lessonSlug === inverseTrigSlug ? inverseTrigVersion : 2;
+        const version = revisedVersions[link.lessonSlug] ?? 2;
         const lessonVersion = await ctx.db
           .query("lesson_versions")
           .withIndex("by_lesson_and_version", (q) =>
