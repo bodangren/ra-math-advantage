@@ -10,6 +10,7 @@ import { PhaseContainer } from "@/components/textbook/PhaseContainer";
 import { CalloutBox } from "@/components/textbook/CalloutBox";
 import dynamic from "next/dynamic";
 import { VideoPlayer } from "./VideoPlayer";
+import { SamplingExplore } from "./SamplingExplore";
 import { Lesson16Quiz } from "@/components/activities/quiz/Lesson16Quiz";
 import { ActivityRenderer } from "./ActivityRenderer";
 import { ContentBlockErrorBoundary } from "./ContentBlockErrorBoundary";
@@ -340,6 +341,18 @@ function SectionBlock({
               ))}
           </section>
         );
+      }
+      // Both versions of Lesson 8.1 use a reciprocal graph for the sampling activity.
+      const props = section.content.activityProps;
+      if (
+        lessonId === "module-8-lesson-1" &&
+        phaseType === "explore" &&
+        section.content.componentKey === "graphing-explorer" &&
+        props?.equation === "y = 1/x" &&
+        (props.variant === undefined || props.variant === "explore") &&
+        props.responseVariant === undefined
+      ) {
+        return <SamplingExplore key={activityId} />;
       }
       return (
         <ActivityRenderer
