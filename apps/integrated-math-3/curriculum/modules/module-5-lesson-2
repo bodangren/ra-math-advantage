@@ -31,7 +31,7 @@ If [a^x = a^y] and [a > 0] and [a ≠ 1], then [x = y].
 
 ### Key Concept: Logarithmic Method
 
-If the bases cannot be made the same, take the logarithm of both sides:
+To solve [a^x = b], check that [a > 0], [a ≠ 1] and [b > 0]. Take the natural logarithm of both sides.
 [ln(a^x) = ln(b) → x · ln(a) = ln(b) → x = ln(b)/ln(a)]
 
 ## Example 1 — Solve Exponential Equations
@@ -50,43 +50,49 @@ Solve each equation.
 
 [9^(-x+5) = 27^(6x-10)] → [9^(-x+5) = 9^(9x-15)] (since [27 = 9^(3/2)]) → [-x + 5 = 9x - 15 → 10x = 20 → x = 2]
 
-[125^(3x-4) = 25^(4x+2)] → [125^(3x-4) = 125^(8x/3 + 4/3)] (convert both to base 5)
+[125^(3x-4) = 25^(4x+2)]. Use [125 = 5^3] and [25 = 5^2].
+
+[5^(9x-12) = 5^(8x+4)] → [9x - 12 = 8x + 4] → [x = 16]
 
 ### Step 2: Check Solutions
 
-Verify that solutions satisfy the original equation and do not make any exponent undefined.
+Substitute each solution in the original equation. For the last equation, [125^44 = 5^132] and [25^66 = 5^132]. The two sides agree.
 
 ## Example 2 — Real-World Exponential Equations
 
 ### Step 1: Set Up the Function
 
-**INTEREST:** Bianca invested $5000 at 5% annual interest.
+**INTEREST:** Bianca invested $5,000 at 5% annual interest. Use annual compounding. In each model below, [x] is the number of years since the start.
 
 [A = 5000(1.05)^x]
 
 ### Step 2: Solve for the Unknown Time
 
-To find when the account reaches $25,000:
-[25000 = 5000(1.05)^x → 5 = (1.05)^x → x = ln(5)/ln(1.05) ≈ 32.98] years
+Find when the model reaches $25,000.
 
-**POPULATION:** World population in 2000 was 6,071,675,206, growing at 1.2% annually.
+[25000 = 5000(1.05)^x → 5 = (1.05)^x → x = ln(5)/ln(1.05) ≈ 32.99] years.
+
+If the bank adds interest only once a year, the first balance of at least $25,000 occurs at the end of year 33.
+
+**POPULATION:** Use a starting population of 6,071,675,206 people in 2000. Assume 1.2% growth per year.
 
 [P(x) = 6.071675206 × 10^9 (1.012)^x]
 
-Find when population reaches 8,000,000,000:
-[8 × 10^9 = 6.071675206 × 10^9 (1.012)^x → x = ln(8/6.071675206)/ln(1.012) ≈ 23] years after 2000, so approximately 2023.
+Find when the model reaches 8 billion people.
 
-**BUSINESS:** Ahmed's firm started with 23 clients and decreases 0.5% annually.
+[8 × 10^9 = 6.071675206 × 10^9 (1.012)^x → x = ln(8/6.071675206)/ln(1.012) ≈ 23.12] years after 2000. The model predicts a crossing in 2023.
+
+**BUSINESS:** Ahmed's firm started with 23 clients. The model reduces the number of clients by 0.5% each year.
 
 [C(x) = 23(0.995)^x]
 
-Find when the firm has 15 clients: [15 = 23(0.995)^x → x = ln(15/23)/ln(0.995) ≈ 93.3] years
+Find when the model gives 15 clients. [15 = 23(0.995)^x → x = ln(15/23)/ln(0.995) ≈ 85.27] years.
 
-**BATTERY LIFE:** Battery starts at 8 hours and decreases 30% annually.
+**BATTERY LIFE:** A battery lasts 8 hours per charge at first. Its time per charge decreases by 30% each year.
 
 [B(x) = 8(0.70)^x]
 
-Find when battery life reaches 2 hours: [2 = 8(0.70)^x → x = ln(2/8)/ln(0.70) ≈ 6.8] years
+Find when the battery lasts 2 hours per charge. [2 = 8(0.70)^x → x = ln(2/8)/ln(0.70) ≈ 3.89] years.
 
 ## Example 3 — Compound Interest with Multiple Compounding Periods
 
@@ -94,45 +100,47 @@ Find when battery life reaches 2 hours: [2 = 8(0.70)^x → x = ln(2/8)/ln(0.70) 
 
 [A = P(1 + r/n)^(nt)]
 
+Use [P] for the starting amount in dollars and [r] for the annual rate as a decimal. Use [n] for the number of compounding periods per year and [t] for years. Round only the final balance [A] to the nearest cent.
+
 **BANKING:** $1200 at 5.2% compounded monthly for 4 years:
-[A = 1200(1 + 0.052/12)^(12·4) = 1200(1.004333)^48 ≈ $1473.23]
+[A = 1200(1 + 0.052/12)^48 ≈ $1,476.79]
 
 **INVESTING:** $2500 at 6.1% compounded quarterly for 10 years:
-[A = 2500(1 + 0.061/4)^(4·10) = 2500(1.01525)^40 ≈ $4545.28]
+[A = 2500(1 + 0.061/4)^40 ≈ $4,579.94]
 
 **CHECKING:** $5000 at 0.75% compounded monthly for 8 years:
-[A = 5000(1 + 0.0075/12)^(12·8) = 5000(1.000625)^96 ≈ $5309.47]
+[A = 5000(1 + 0.0075/12)^96 ≈ $5,309.08]
 
 **FINANCE:** $60,000 at 2.5% compounded quarterly for 20 years:
-[A = 60000(1 + 0.025/4)^(4·20) = 60000(1.00625)^80 ≈ $96,143.47]
+[A = 60000(1 + 0.025/4)^80 ≈ $98,769.47]
 
 ## Example 4 — Solve Exponential Inequalities
 
 ### Step 1: Solve the Inequality
 
-When the bases are the same and [b > 1], preserve the inequality sign when taking logarithms.
+Write both sides with the same base [b]. If [b > 1], keep the inequality direction when you compare the exponents. If [0 < b < 1], reverse the direction. Reverse the direction each time you multiply or divide both sides by a negative number.
 
 [(1/36)^(6x-3) > 6^(3x-9)]
 
-Rewrite both sides with common base. Since [6 = 36^(1/2)], we have [36^(6x-3) = (6^2)^(6x-3) = 6^(12x-6)].
+Use [1/36 = 6^(-2)]. Then [6^(-12x+6) > 6^(3x-9)].
 
-The inequality [(1/36)^(6x-3) > 6^(3x-9)] becomes [36^(-(6x-3)) > 6^(3x-9)] which simplifies based on solving for [x].
+[-12x + 6 > 3x - 9] → [-15x > -15] → [x < 1]
 
-[64^(4x-8) < 256^(2x+6)] — [256 = 64^(4/3)]
+[64^(4x-8) < 256^(2x+6)]. Use base 2. [24x - 48 < 16x + 48] → [x < 12]
 
-[(1/27)^(3x+13) ≤ 9^(5x-1/2)] — [9 = 27^(2/3)]
+[(1/27)^(3x+13) ≤ 9^(5x-1/2)]. Use base 3. [-9x - 39 ≤ 10x - 1] → [x ≥ -2]
 
-[(1/9)^(2x+7) ≤ 27^(6x-12)] — [27 = 9^(3/2)]
+[(1/9)^(2x+7) ≤ 27^(6x-12)]. Use base 3. [-4x - 14 ≤ 18x - 36] → [x ≥ 1]
 
-[(1/8)^(-2x-6) > (1/32)^(-x+11)]
+[(1/8)^(-2x-6) > (1/32)^(-x+11)]. Use base 1/2. [-6x - 18 < -5x + 55] → [x > -73]
 
-[9^(9x+1) < (1/243)^(-3x+5)] — [243 = 3^5]
+[9^(9x+1) < (1/243)^(-3x+5)]. Use base 3. [18x + 2 < 15x - 25] → [x < -9]
 
 ## Mixed Exercises
 
 Solve each equation or inequality.
 
-**Basic equations:**
+**Basic equations and inequalities:**
 [8^(4x+2) = 64] → [8^(4x+2) = 8^2] → [4x + 2 = 2] → [x = 0]
 
 [5^(x-6) = 125] → [5^(x-6) = 5^3] → [x - 6 = 3] → [x = 9]
@@ -141,7 +149,7 @@ Solve each equation or inequality.
 
 [256^(b+2) = 4^(2-2b)]
 
-[9^(3c+1) = 27^(3c-1)] → [9^(3c+1) = 9^(9c/2 - 3/2)] → solve for [c]
+[9^(3c+1) = 27^(3c-1)] → [3^(6c+2) = 3^(9c-3)]. Solve for [c].
 
 [(1/27)^(2d-2) ≤ 81^(d+4)]
 
@@ -177,16 +185,28 @@ Solve each equation or inequality.
 
 [6^(2x-1) = 36^(-x)]
 
+**Answer check:** After the three solved items, check the remaining answers in order.
+
+* Starting with [256^(b+2) = 4^(2-2b)]: [b = -1], [c = 5/3], [d ≥ -1], [x = -2/5], [x = 1/7].
+* Starting with [(1/64)^(c-2) < 32^(2c)]: [c > 3/4], [x = -4/13], [x = 11/8], [t ≥ -40], [a = -7].
+* Starting with [10^(5b+2) > 1000]: [b > 1/5], [x = -6], [y = -4], [x = 1], [w ≤ 2/5].
+* Starting with [4^(2x) = 8^(x+4)]: [x = 12], [m = -3/2], [t ≥ -1], [x = 1/4].
+
 **Real-world problems:**
 
-BUSINESS: Ingrid started with 2 employees in 2010 and had 50 in 2013. Alberto started with 32 and had 310 in 2017. Both have exponential growth.
+BUSINESS: Ingrid started with 2 employees in 2010 and had 50 in 2013. Alberto started with 32 and had 310 in 2017. Assume Alberto also started in 2010. Use an exponential model for each business.
 
-a. Ingrid: [y = 2 · b^3 = 50 → b^3 = 25 → b = 25^(1/3) ≈ 2.924]
-Alberto: [y = 32 · b^7 = 310 → b^7 = 310/32 → b = (310/32)^(1/7) ≈ 1.387]
+a. Find the annual growth factor for each business.
 
-b. Employees in 2015 (5 years after 2010):
-Ingrid: [2 · 2.924^5 ≈ 2 · 218.6 ≈ 437]
-Alberto: [32 · 1.387^5 ≈ 32 · 7.45 ≈ 238]
+Ingrid: [2 · b^3 = 50 → b = 25^(1/3) ≈ 2.9240]
+
+Alberto: [32 · b^7 = 310 → b = (310/32)^(1/7) ≈ 1.3832]
+
+b. Estimate the number of employees in 2015, five years after 2010. Use the exact factors before rounding.
+
+Ingrid: [2 · 25^(5/3) ≈ 427] employees.
+
+Alberto: [32 · (310/32)^(5/7) ≈ 162] employees.
 
 c. Discuss whether continuous exponential business growth is realistic.
 
@@ -206,39 +226,47 @@ c. Discuss whether continuous exponential business growth is realistic.
 
 [(0, 1/3) and (3, 9)] → [f(x) = (1/3) · 3^x]
 
-[(0, 1) and (6, 4096)] → [f(x) = 1 · 2^x] (since [4096 = 2^12], with 6 steps, [b^6 = 4096], [b = 2])
+[(0, 1) and (6, 4096)] → [f(x) = 4^x]. Check [4^6 = 4096].
 
-[(0, -2) and (-1, -4)] → [f(x) = -2 · 2^x]
+[(0, -2) and (-1, -4)] → [f(x) = -2 · (1/2)^x]. Check [-2 · (1/2)^(-1) = -4].
 
-USE A MODEL: Graph [y ≥ 2000(1.04)^x] to show potential earnings.
+USE A MODEL: Graph [y ≥ 2000(1.04)^x] to show potential earnings. Draw a solid boundary through [(0, 2000)] and [(1, 2080)]. Shade above it.
 
-ECONOMICS: Jones Corp: [y = 10(0.99)^t]; Davis Co: [y = 8(1.01)^t]
+ECONOMICS: Compare the models for Jones Corp [y = 10(0.99)^t] and Davis Co [y = 8(1.01)^t]. The first decreases by 1% per time period. The second increases by 1% per time period.
 
-MEDICINE: Patient has 3.0 mg/mL concentration, decays to 1.5 mg/mL after 2 hours. Medicine ineffective below 0.6 mg/mL. Next dose at 3 P.M. (5 hours later) — will concentration be above 0.6? Use graph to justify.
+MEDICINE: A model gives a starting concentration of 3.0 mg/mL. The concentration falls to 1.5 mg/mL after 2 hours. Assume exponential decay. At 3 P.M., five hours after the start, does the model give a value above 0.6 mg/mL?
 
-STRUCTURE: Compare retirement accounts for Dale and Xavier based on deposits, interest rates, and compounding periods. Who has more after 30 years?
+Graph [C(t) = 3(1/2)^(t/2)] for time [t] in hours. The point at [t = 5] lies below the line [C = 0.6]. Check [C(5) = 3(1/2)^(5/2) ≈ 0.53] mg/mL.
+
+STRUCTURE: Use the retirement account table in the original worksheet. Compare the deposits, interest rates and compounding periods for Dale and Xavier. Who has more after 30 years?
 
 USE A SOURCE: Research average college professor salary and calculate raises.
 
-ANALYZE: Tom graphs [f(x) = 5(1.25)^x] and [g(x) = 1.5^x]. The gap increases as [x] increases. Is [f(x) > g(x)] for [x > 0]?
+ANALYZE: Tom graphs [f(x) = 5(1.25)^x] and [g(x) = 1.5^x]. Is [f(x) > g(x)] for every [x > 0]?
 
-FIND THE ERROR: Beth and Liz solve [6^(x-3) > 36^(-x-1)]. Check both solutions.
+No. The ratio [g(x)/f(x) = (1.2)^x/5] increases. The graphs intersect at [x = ln(5)/ln(1.2) ≈ 8.83]. At [x = 9], [g(9) ≈ 38.44] exceeds [f(9) ≈ 37.25].
+
+FIND THE ERROR: Compare the work of Beth and Liz in the original worksheet with this solution.
+
+[6^(x-3) > 36^(-x-1)] → [6^(x-3) > 6^(-2x-2)] → [x - 3 > -2x - 2] → [x > 1/3]
 
 PERSEVERE: Solve [16^18 + 16^18 + 16^18 + 16^18 + 16^18 = 4^x]. Note that [5 · 16^18 = 4^x], and [16 = 4^2], so [5 · (4^2)^18 = 4^x → 5 · 4^36 = 4^x → x = log_4(5) + 36].
 
-ANALYZE: Compare reducing a 5-year loan at 8% compounded monthly from 5 to 4 years vs. reducing interest to 6.5%.
+ANALYZE: A 5-year loan has an annual rate of 8% with monthly compounding. Compare a 4-year term at 8% with a 5-year term at 6.5%. Use the same principal. State your assumptions about payments before you compare total interest.
 
-ANALYZE: Determine whether statements are sometimes, always, or never true.
+ANALYZE: Decide whether each statement is sometimes, always or never true. For parts b and c, use [a > 0], [b > 0] and [b ≠ 1].
 
-a. [2^x > -8^(20x)] for all [x]
-b. Graph of [y = ab^x] is increasing
-c. Graph of [y = ab^x] with decay is increasing
+a. [2^x > -(8^(20x))]. Always. The left side is positive and the right side is negative.
 
-CREATE: Write an exponential inequality with solution [x ≤ 2]. For example: [2^x ≤ 4] or [(1/2)^x ≥ 4].
+b. The graph of [y = ab^x] increases. Sometimes. It increases when [b > 1].
 
-PERSEVERE: Show [27^(2x) · 81^(x+1) = 3^(2x+2) · 9^(4x+1)].
+c. The graph of [y = ab^x] increases when [0 < b < 1]. Never. For a positive initial amount, this factor gives decay.
 
-WRITE: Given initial and final amounts of radioactive substance and time elapsed, how to determine the rate?
+CREATE: Write an exponential inequality with solution [x ≤ 2]. Two examples are [2^x ≤ 4] and [(1/2)^x ≥ 1/4]. The second base is less than 1. Reverse the direction when you compare the exponents.
+
+PERSEVERE: Show [27^(2x) · 81^(x+1) = 3^(2x+2) · 9^(4x+1)]. The left side is [3^(6x+4x+4)]. The right side is [3^(2x+2+8x+2)]. Both equal [3^(10x+4)] for all real [x].
+
+WRITE: How can you find the decay rate from the initial amount [P], final amount [A] and elapsed time [t]? For [0 < A < P] and [t > 0], solve [A = P(1 - r)^t]. The fractional decay rate per time unit is [r = 1 - (A/P)^(1/t)]. Multiply [r] by 100 to express the rate as a percentage.
 
 
 ## Objective Alignment
@@ -251,6 +279,4 @@ WRITE: Given initial and final amounts of radioactive substance and time elapsed
   * ![](media/image1.JPG) — table comparing Dale and Xavier's retirement accounts
   * ![](media/image2.png) — Beth and Liz's work on solving the exponential inequality
 
-Teachers should consult the original worksheet for exact diagrams, tables, and problem images.
-
-(End of file - total 285 lines)
+Use the original worksheet to check the retirement account values and the written steps from Beth and Liz.
