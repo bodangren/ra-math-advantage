@@ -78,7 +78,8 @@ vi.mock("@/components/lesson/LessonStepper", () => ({
   ),
 }));
 
-vi.mock("@/components/lesson/PhaseRenderer", () => ({
+vi.mock("@/components/lesson/PhaseRenderer", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/components/lesson/PhaseRenderer")>()),
   PhaseRenderer: ({
     phaseType,
     sections,

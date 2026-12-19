@@ -19,7 +19,8 @@ vi.mock("@/components/textbook/LessonPageLayout", () => ({
   LessonPageLayout: ({ children }: { children: ReactNode }) => <main>{children}</main>,
 }));
 vi.mock("@/components/lesson/LessonStepper", () => ({ LessonStepper: () => null }));
-vi.mock("@/components/lesson/PhaseRenderer", () => ({
+vi.mock("@/components/lesson/PhaseRenderer", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/components/lesson/PhaseRenderer")>()),
   PhaseRenderer: () => <p>Worked graph source</p>,
 }));
 vi.mock("@/components/student/LessonChatbot", () => ({ LessonChatbot: () => null }));

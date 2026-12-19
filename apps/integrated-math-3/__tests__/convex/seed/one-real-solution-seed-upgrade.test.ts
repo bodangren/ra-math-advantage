@@ -56,13 +56,29 @@ function createUpgradeState() {
       {
         _id: lessonVersionId,
         lessonId,
+        version: 1,
+        status: "published",
         title: "Protected Lesson 1.2 version title",
       },
     ],
-    phase_versions: Array.from({ length: 10 }, (_, index) => ({
+    phase_versions: [
+      ["Explore", "explore", 20],
+      ["Vocabulary", "vocabulary", 10],
+      ["Learn", "learn", 15],
+      ["Worked Example 1", "worked_example", 10],
+      ["Worked Example 2", "worked_example", 10],
+      ["Worked Example 3", "worked_example", 10],
+      ["Worked Example 4", "worked_example", 10],
+      ["Worked Example 5", "worked_example", 10],
+      ["Discourse", "discourse", 15],
+      ["Reflection", "reflection", 5],
+    ].map(([title, phaseType, estimatedMinutes], index) => ({
       _id: `phase_versions:module-1-lesson-2:${index + 1}`,
       lessonVersionId,
       phaseNumber: index + 1,
+      title,
+      phaseType,
+      estimatedMinutes,
     })),
     phase_sections: [
       {
@@ -237,17 +253,24 @@ describe("IM3 one-real-solution Lesson 1.2 seed upgrade", () => {
       expect(state.patchCalls.map(([id]) => id)).not.toContain(state.lessonId);
       expect(state.patchCalls.map(([id]) => id)).not.toContain(state.lessonVersionId);
 
-      expect(state.insertCalls).toHaveLength(14);
       expect(state.insertCalls).toHaveLength(firstInsertCount);
-      expect(state.insertCalls.filter(([tableName]) => tableName === "activities")).toHaveLength(6);
+      expect(state.rows.lesson_versions).toMatchObject([
+        { _id: state.lessonVersionId, version: 1, status: "published" },
+        {
+          lessonId: state.lessonId,
+          version: 2,
+          status: "published",
+          title: "Solving Quadratic Equations by Graphing",
+        },
+      ]);
+      const versionTwoStart = state.insertCalls.findIndex(([table]) => table === "lesson_versions");
+      const pilotInserts = state.insertCalls.slice(0, versionTwoStart);
+      expect(pilotInserts).toHaveLength(14);
+      expect(pilotInserts.filter(([table]) => table === "activities")).toHaveLength(6);
+      expect(pilotInserts.filter(([table]) => table === "practice_variants")).toHaveLength(4);
+      expect(pilotInserts.filter(([table]) => table === "practice_items")).toHaveLength(4);
       expect(
-        state.insertCalls.filter(([tableName]) => tableName === "practice_variants"),
-      ).toHaveLength(4);
-      expect(
-        state.insertCalls.filter(([tableName]) => tableName === "practice_items"),
-      ).toHaveLength(4);
-      expect(
-        state.insertCalls
+        pilotInserts
           .slice(7)
           .map(([tableName, document]) => [
             tableName,
@@ -262,6 +285,47 @@ describe("IM3 one-real-solution Lesson 1.2 seed upgrade", () => {
         ["practice_variants", IM3_TWO_REAL_SOLUTIONS_INDEPENDENT_ACTIVITY_ID],
         ["practice_items", `${IM3_TWO_REAL_SOLUTIONS_INDEPENDENT_ACTIVITY_ID}:seed-2`],
       ]);
+
+      const practicePhases = state.rows.phase_versions.filter(
+        (phase) => phase.lessonVersionId === state.rows.lesson_versions[1]._id,
+      );
+      expect(practicePhases).toHaveLength(20);
+      const practiceActivities = state.rows.activities.filter(
+        (row) => row.componentKey === "lesson-1-1-practice",
+      );
+      expect(practiceActivities).toHaveLength(15);
+      expect(practiceActivities.every((row) => row.srsEligible === false)).toBe(true);
+      const objectives = [
+        "math.us-hs.skill.solve-a-quadratic-equation-with-one-real-solution-by-graphing",
+        "math.us-hs.skill.find-two-numbers-with-given-sum-and-product-by-graphing",
+        "math.us-hs.skill.estimate-roots-by-graphing",
+      ];
+      for (const number of [1, 2, 3, 4, 5]) {
+        const key = `math.im3.lesson.1.2.example-${number}.independent`;
+        const phase = practicePhases.find((row) => row.title === `Independent Example ${number}`);
+        expect(phase).toMatchObject({
+          phaseNumber: 3 + 3 * number,
+          phaseType: "independent_practice",
+        });
+        const activity = practiceActivities.find((row) => row.stableActivityId === key);
+        expect(activity).toBeDefined();
+        expect(
+          state.rows.phase_sections.filter(
+            (row) => row.phaseVersionId === phase!._id && row.sectionType === "activity",
+          ),
+        ).toMatchObject([
+          { content: { componentKey: "lesson-1-1-practice", activityId: activity!._id } },
+        ]);
+        const objective = objectives[number - 1];
+        expect(state.rows.practice_variants.filter((row) => row.variantKey === key)).toMatchObject(
+          objective ? [{ objectiveIds: [objective] }] : [],
+        );
+        expect(state.rows.practice_items.filter((row) => row.variantKey === key)).toMatchObject(
+          objective
+            ? [{ practiceItemId: key, activityId: activity!._id, variantLabel: "Independent" }]
+            : [],
+        );
+      }
 
       const expectedActivities = [
         [IM3_ONE_REAL_SOLUTION_WORKED_ACTIVITY_ID, buildIm3OneRealSolutionWorkedSeedDocument(200)],

@@ -95,11 +95,26 @@ function createUpgradeState() {
         title: "Protected published lesson version title",
       },
     ],
-    phase_versions: Array.from({ length: 12 }, (_, index) => ({
+    phase_versions: [
+      ["Explore", "explore", 20],
+      ["Vocabulary", "vocabulary", 10],
+      ["Learn", "learn", 15],
+      ["Worked Example 1", "worked_example", 10],
+      ["Worked Example 2", "worked_example", 10],
+      ["Worked Example 3", "worked_example", 12],
+      ["Learn", "learn", 15],
+      ["Worked Example 4", "worked_example", 10],
+      ["Worked Example 5", "worked_example", 10],
+      ["Worked Example 6", "worked_example", 12],
+      ["Discourse", "discourse", 15],
+      ["Reflection", "reflection", 5],
+    ].map(([title, phaseType, estimatedMinutes], index) => ({
       _id: `phase_versions:module-1-lesson-1:${index + 1}`,
       lessonVersionId: LESSON_VERSION_ID,
       phaseNumber: index + 1,
-      ...(index === 3 ? { phaseType: "worked_example" } : {}),
+      title,
+      phaseType,
+      estimatedMinutes,
     })),
     phase_sections: [
       {
@@ -280,6 +295,7 @@ describe("seedLesson1 IM3 pilot upgrade state", () => {
     const state = createUpgradeState();
 
     const first = await seedLesson1Handler(state.ctx);
+    const firstInsertCount = state.insertCalls.length;
     const teacherSourcesAfterFirstSeed = state.rows.activities.filter(
       (activity) => activity.stableActivityId === IM3_TEACHER_LED_ACTIVITY_ID,
     );
@@ -303,6 +319,45 @@ describe("seedLesson1 IM3 pilot upgrade state", () => {
     expect(state.rows.lesson_versions[0]?.title).toBe("Protected published lesson version title");
     expect(state.patchCalls.map(([id]) => id)).not.toContain(LESSON_ID);
     expect(state.patchCalls.map(([id]) => id)).not.toContain(LESSON_VERSION_ID);
+    expect(state.insertCalls).toHaveLength(firstInsertCount);
+    expect(state.rows.lesson_versions).toMatchObject([
+      { _id: LESSON_VERSION_ID, version: 1, status: "published" },
+      {
+        lessonId: LESSON_ID,
+        version: 2,
+        status: "published",
+        title: "Graphing Quadratic Functions",
+      },
+    ]);
+    const practicePhases = state.rows.phase_versions.filter(
+      (phase) => phase.lessonVersionId === state.rows.lesson_versions[1]._id,
+    );
+    expect(practicePhases).toHaveLength(24);
+    expect(
+      practicePhases
+        .filter((phase) => phase.phaseType === "independent_practice")
+        .map((phase) => phase.title),
+    ).toEqual([
+      "Independent Example 1",
+      "Independent Example 2",
+      "Independent Example 3",
+      "Independent Example 4",
+      "Independent Example 5",
+      "Independent Example 6",
+    ]);
+    const independentKey = "math.im3.lesson.1.1.example-1.independent";
+    const independent = state.rows.activities.find(
+      (activity) => activity.stableActivityId === independentKey,
+    );
+    expect(independent).toMatchObject({ componentKey: "lesson-1-1-practice", srsEligible: false });
+    expect(
+      state.rows.practice_variants.filter((row) => row.variantKey === independentKey),
+    ).toMatchObject([{ objectiveIds: ["math.us-hs.skill.graph-quadratic-functions"] }]);
+    expect(
+      state.rows.practice_items.filter((row) => row.variantKey === independentKey),
+    ).toMatchObject([
+      { practiceItemId: independentKey, activityId: independent!._id, variantLabel: "Independent" },
+    ]);
 
     const finalTeacherSources = state.rows.activities.filter(
       (activity) => activity.stableActivityId === IM3_TEACHER_LED_ACTIVITY_ID,

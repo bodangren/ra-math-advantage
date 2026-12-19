@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+import { IM3_PROBLEM_FAMILIES } from "@math-platform/math-content/problem-families/im3";
 
 import { seedPracticeItems } from "@/convex/seed/seed_practice_items";
 
@@ -42,11 +43,7 @@ function makeSeedContext() {
           return {
             unique: async () =>
               variantKey === SEED_VARIANT_KEY
-                ? {
-                    variantKey: SEED_VARIANT_KEY,
-                    componentKey: "graphing-explorer",
-                    objectiveIds: ["HSA-SSE.B.3"],
-                  }
+                ? IM3_PROBLEM_FAMILIES.find((family) => family.variantKey === variantKey)
                 : null,
           };
         },
@@ -121,7 +118,7 @@ describe("seedPracticeItems", () => {
     const expected = {
       practiceItemId: `${SEED_VARIANT_KEY}:${ACTIVITY_ID}`,
       activityId: ACTIVITY_ID,
-      variantKey: `${SEED_VARIANT_KEY}:${ACTIVITY_ID}`,
+      variantKey: SEED_VARIANT_KEY,
       success: true,
     };
 
@@ -129,5 +126,13 @@ describe("seedPracticeItems", () => {
     expect(second).toContainEqual(expected);
     expect(insert).toHaveBeenCalledTimes(1);
     expect(practiceItems).toHaveLength(1);
+    expect(practiceItems[0]).toMatchObject({
+      practiceItemId: expected.practiceItemId,
+      activityId: ACTIVITY_ID,
+      variantKey: SEED_VARIANT_KEY,
+      legacyProblemFamilyId: SEED_VARIANT_KEY,
+      migrationVersion: "kst-srs.v3.2",
+      variantLabel: "Set A",
+    });
   });
 });
