@@ -1,6 +1,6 @@
 import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
-import { SeedActivityContent } from "./types";
+import type { SeedActivityContent, SeedSection } from "./types";
 
 interface SeedModule7LessonsResult {
   lessons: Array<{
@@ -813,7 +813,8 @@ export const seedModule7Lessons = internalMutation({
 
         phasesCreated++;
 
-        for (const section of phase.sections) {
+        const sections: SeedSection[] = phase.sections;
+        for (const section of sections) {
           if (section.sectionType === "activity") {
             const activityContent = section.content as SeedActivityContent;
 

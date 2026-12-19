@@ -1,7 +1,6 @@
 import { internalMutation } from "../_generated/server";
-import { SeedLessonStandard } from "./types";
 
-const module10LessonStandards: SeedLessonStandard[] = [
+const module10LessonStandards = [
   { lessonSlug: "module-10-lesson-1", standardCode: "G-CO.A.1", isPrimary: true },
   { lessonSlug: "module-10-lesson-2", standardCode: "G-CO.A.2", isPrimary: true },
   { lessonSlug: "module-10-lesson-3", standardCode: "G-CO.A.2", isPrimary: true },

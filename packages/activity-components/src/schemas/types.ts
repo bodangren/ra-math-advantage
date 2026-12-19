@@ -1,3 +1,4 @@
+import type { ComponentType } from "react";
 import type { ActivityMode } from "@math-platform/activity-runtime/modes";
 
 /**
@@ -40,5 +41,5 @@ export interface ActivityComponentProps {
  */
 export interface ActivityRegistration {
   componentKey: string;
-  lazyLoad: () => Promise<{ default: React.ComponentType<ActivityComponentProps> }>;
+  lazyLoad: () => Promise<{ default: ComponentType<ActivityComponentProps> }>;
 }

@@ -1,11 +1,6 @@
 import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
-
-interface SeedActivityContent {
-  componentKey: string;
-  props: Record<string, unknown>;
-  gradingConfig?: { autoGrade: boolean; partialCredit: boolean } | undefined;
-}
+import type { SeedActivityContent, SeedSection } from "./types";
 
 interface SeedResult {
   lessonsSeeded: number;
@@ -782,7 +777,8 @@ export const seedModule6Lessons = internalMutation({
 
         phasesCreated++;
 
-        for (const section of phase.sections) {
+        const sections: SeedSection[] = phase.sections;
+        for (const section of sections) {
           if (section.sectionType === "activity") {
             const activityContent = section.content as SeedActivityContent;
 
