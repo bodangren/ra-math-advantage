@@ -190,7 +190,7 @@ for (const unit of units) {
   ];
   for (const p of unitPeriods)
     lines.push(
-      `| ${p.number} | ${p.dayType} | ${p.sourceLesson ?? p.assessmentModules?.join(", ") ?? p.sourceLessons.join(", ")} | ${(p.objective ?? p.task).replaceAll("|", "/")} | ${p.workedExamples?.join("; ") ?? "See the listed sources."} |`,
+      `| ${p.number} | ${p.dayType} | ${p.sourceLesson ?? p.assessmentModules?.join(", ") ?? p.sourceLessons.join(", ")} | ${(p.objective ?? p.task).replaceAll("|", "\\|")} | ${p.workedExamples?.join("; ").replaceAll("|", "\\|") ?? "See the listed sources."} |`,
     );
   lines.push(
     "",

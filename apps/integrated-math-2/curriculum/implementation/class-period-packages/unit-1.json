@@ -249,7 +249,7 @@
         },
         "independentPractice": {
           "questionId": "module-1-lesson-5",
-          "prompt": "An indirect proof assumes that integer n is even, so n = 2k for an integer k. It follows that n squared = c times k squared. Find c. This would contradict a given statement that n squared is odd."
+          "prompt": "An indirect proof assumes that integer n is even, so n = 2k for an integer k. Given that n² is odd, find the constant c that makes (2k)² = ck² true for every integer k."
         },
         "assessment": {
           "questionId": "module-1-lesson-5",
@@ -295,7 +295,7 @@
         "Example 2 — Find the Range for the Third Side"
       ],
       "dailyPhases": {
-        "warmUp": "An indirect proof assumes that integer n is even, so n = 2k for an integer k. It follows that n squared = c times k squared. Find c. This would contradict a given statement that n squared is odd.",
+        "warmUp": "An indirect proof assumes that integer n is even, so n = 2k for an integer k. Given that n² is odd, find the constant c that makes (2k)² = ck² true for every integer k.",
         "conceptDevelopment": {
           "sourceLesson": "module-1-lesson-6",
           "workedExamples": [

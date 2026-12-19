@@ -15,7 +15,7 @@ Periods in this module: 17.
 | Course period | Type | Lesson or assessment modules | Objective or task | Worked examples |
 |---:|---|---|---|---|
 | 113 | instruction | module-9-lesson-1 | Solve equations using the distributive property | Example 1 — Solve [3(x + 4) = 2x + 15]; Example 2 — Solve [5x - 3 = 2x + 9] |
-| 114 | instruction | module-9-lesson-2 | Solve absolute value equations of the form [/ax + b/ = c] and interpret solutions. | Example 1 — Solve Equations with One Absolute Value; Example 2 — Real-World Absolute Value Equations |
+| 114 | instruction | module-9-lesson-2 | Solve absolute value equations of the form [\|ax + b\| = c] and interpret solutions. | Example 1 — Solve Equations with One Absolute Value; Example 2 — Real-World Absolute Value Equations |
 | 115 | instruction | module-9-lesson-3 | Write linear equations in standard form, slope-intercept form, and point-slope form. | Example 1 — Write Equations in Standard Form; Example 2 — Write Equations in Slope-Intercept Form |
 | 116 | instruction | module-9-lesson-3 | Identify the slope and y-intercept from an equation in slope-intercept form. | Example 3 — Interpret Linear Equations in Context; Example 4 — Write Equations from Two Points; Example 5 — Write Equations in Point-Slope Form Given Slope and Point |
 | 117 | mastery | module-9-lesson-1, module-9-lesson-2, module-9-lesson-3 | Solve the listed checkpoint questions. Explain each method. Use the source worked examples to correct an error. Recheck the corrected answer. | See the listed sources. |

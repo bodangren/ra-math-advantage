@@ -1,19 +1,26 @@
 # Module 9: Linear Equations, Inequalities & Systems
 
 ## Overview
-Students solve multi-step linear equations, graph linear equations in multiple forms, solve and graph linear inequalities, solve systems of equations using three methods, and analyze systems of inequalities to find feasible regions.
+
+Students solve linear and absolute value equations and inequalities. They solve systems and use the feasible region to optimize a linear objective.
 
 ## Lessons
+
 ### 9-1 Solving Multi-Step Linear Equations
-### 9-2 Graphing Linear Equations
-### 9-3 Solving and Graphing Linear Inequalities
-### 9-4 Systems of Equations
-### 9-5 Systems of Inequalities
+### 9-2 Solving Absolute Value Equations and Inequalities
+### 9-3 Equations of Linear Functions
+### 9-4 Solving Systems of Equations Graphically
+### 9-5 Solving Systems of Equations Algebraically
+### 9-6 Solving Systems of Inequalities
+### 9-7 Optimization with Linear Programming
+### 9-8 Systems of Equations in Three Variables
+### 9-9 Solving Absolute Value Equations and Inequalities by Graphing
 
 ## Skills Developed
-- Solving multi-step linear equations
-- Graphing linear equations in multiple forms
-- Solving and graphing linear inequalities
-- Solving systems of equations (graphing, substitution, elimination)
-- Graphing and interpreting systems of inequalities
-- Applying linear models to real-world problems
+
+- Use equivalent equations to solve for an unknown.
+- Write an equation for a line from points or a slope.
+- Graph a system. Classify its solutions.
+- Use substitution and elimination in two and three variables.
+- Test vertices of a feasible region. Check whether a maximum or minimum exists.
+- Use a graph to solve an absolute value equation or inequality.

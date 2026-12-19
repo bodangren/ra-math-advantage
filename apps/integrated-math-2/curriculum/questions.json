@@ -25,7 +25,7 @@
   },
   "module-1-lesson-5": {
     "kind": "numeric",
-    "prompt": "An indirect proof assumes that integer n is even, so n = 2k for an integer k. It follows that n squared = c times k squared. Find c. This would contradict a given statement that n squared is odd.",
+    "prompt": "An indirect proof assumes that integer n is even, so n = 2k for an integer k. Given that n² is odd, find the constant c that makes (2k)² = ck² true for every integer k.",
     "answer": 4.0,
     "explanation": "Substitute n = 2k. Then n squared = (2k) squared = 4k squared, which is even. This contradicts the given odd square."
   },
@@ -271,9 +271,9 @@
   },
   "module-7-lesson-2": {
     "kind": "numeric",
-    "prompt": "A code consists of one letter chosen from A, B, and C followed by one digit chosen from 0, 1, 2, and 3. How many codes are possible?",
-    "answer": 12.0,
-    "explanation": "There are 3 choices for the letter and 4 for the digit. The product is 12 codes."
+    "prompt": "A code consists of one letter from A, B and C followed by one digit from 0, 1, 2 and 3. Select a code at random. All codes are equally likely. What is the probability that the letter is A and the digit is even?",
+    "answer": 0.16666666666666666,
+    "explanation": "There are 3 × 4 = 12 equally likely codes. A0 and A2 meet both conditions. The probability is 2/12 = 1/6."
   },
   "module-7-lesson-3": {
     "kind": "numeric",
@@ -559,7 +559,7 @@
   },
   "module-13-lesson-3": {
     "kind": "numeric",
-    "prompt": "Use a difference identity to evaluate cos(60 degrees - 30 degrees) squared.",
+    "prompt": "Use a difference identity to evaluate [cos(60° − 30°)]².",
     "answer": 0.75,
     "explanation": "Cos(60 - 30) = cos60 cos30 + sin60 sin30 = square root of 3 divided by 2. Squaring gives 3/4."
   },

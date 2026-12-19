@@ -62,3 +62,15 @@ it("removes the conflicting legacy period packages", () => {
   expect(all).toHaveLength(180);
   expect(new Set(all.map((period) => period.periodId)).size).toBe(180);
 });
+
+it.each(Array.from({length:13},(_,i)=>i+1))("matches every Module %i outline entry to its source lesson", (unit)=>{
+ const files=readdirSync(root).filter(name=>name.startsWith("module-"+unit+"-")&&name.endsWith(".md")&&!name.endsWith("-class-period-plan.md"));
+ expect(files).toHaveLength(1);
+ const headings=Array.from(readFileSync(path.join(root,files[0]),"utf8").matchAll(/^### (.+)$/gm),m=>m[1]);
+ expect(headings).toEqual(lessons.filter(lesson=>lesson.unitNumber===unit).map(lesson=>unit+"-"+lesson.orderIndex+" "+lesson.title.replace(/ — Practice$/,"")));
+});
+it("preserves conditional probability and absolute value bars in the calendar tables",()=>{
+ const plan=(unit:number)=>readFileSync(path.join(root,"module-"+unit+"-class-period-plan.md"),"utf8");
+ expect(plan(7)).toContain("P(B \\| A)");
+ expect(plan(9)).toContain("\\|ax + b\\|");
+});

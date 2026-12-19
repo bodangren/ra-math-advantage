@@ -118,7 +118,7 @@
         },
         "independentPractice": {
           "questionId": "module-13-lesson-3",
-          "prompt": "Use a difference identity to evaluate cos(60 degrees - 30 degrees) squared."
+          "prompt": "Use a difference identity to evaluate [cos(60° − 30°)]²."
         },
         "assessment": {
           "questionId": "module-13-lesson-3",
@@ -163,7 +163,7 @@
         "Example 2 — Apply Double-Angle to Sound Wave Problem"
       ],
       "dailyPhases": {
-        "warmUp": "Use a difference identity to evaluate cos(60 degrees - 30 degrees) squared.",
+        "warmUp": "Use a difference identity to evaluate [cos(60° − 30°)]².",
         "conceptDevelopment": {
           "sourceLesson": "module-13-lesson-4",
           "workedExamples": [

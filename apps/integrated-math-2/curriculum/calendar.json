@@ -281,7 +281,7 @@
         },
         "independentPractice": {
           "questionId": "module-1-lesson-5",
-          "prompt": "An indirect proof assumes that integer n is even, so n = 2k for an integer k. It follows that n squared = c times k squared. Find c. This would contradict a given statement that n squared is odd."
+          "prompt": "An indirect proof assumes that integer n is even, so n = 2k for an integer k. Given that n² is odd, find the constant c that makes (2k)² = ck² true for every integer k."
         },
         "assessment": {
           "questionId": "module-1-lesson-5",
@@ -327,7 +327,7 @@
         "Example 2 — Find the Range for the Third Side"
       ],
       "dailyPhases": {
-        "warmUp": "An indirect proof assumes that integer n is even, so n = 2k for an integer k. It follows that n squared = c times k squared. Find c. This would contradict a given statement that n squared is odd.",
+        "warmUp": "An indirect proof assumes that integer n is even, so n = 2k for an integer k. Given that n² is odd, find the constant c that makes (2k)² = ck² true for every integer k.",
         "conceptDevelopment": {
           "sourceLesson": "module-1-lesson-6",
           "workedExamples": [
@@ -2965,7 +2965,7 @@
         },
         "independentPractice": {
           "questionId": "module-7-lesson-2",
-          "prompt": "A code consists of one letter chosen from A, B, and C followed by one digit chosen from 0, 1, 2, and 3. How many codes are possible?"
+          "prompt": "A code consists of one letter from A, B and C followed by one digit from 0, 1, 2 and 3. Select a code at random. All codes are equally likely. What is the probability that the letter is A and the digit is even?"
         },
         "assessment": {
           "questionId": "module-7-lesson-2",
@@ -2991,7 +2991,7 @@
         "Example 2 — Time-Based and Real-World Probability"
       ],
       "dailyPhases": {
-        "warmUp": "A code consists of one letter chosen from A, B, and C followed by one digit chosen from 0, 1, 2, and 3. How many codes are possible?",
+        "warmUp": "A code consists of one letter from A, B and C followed by one digit from 0, 1, 2 and 3. Select a code at random. All codes are equally likely. What is the probability that the letter is A and the digit is even?",
         "conceptDevelopment": {
           "sourceLesson": "module-7-lesson-3",
           "workedExamples": [
@@ -5994,7 +5994,7 @@
         },
         "independentPractice": {
           "questionId": "module-13-lesson-3",
-          "prompt": "Use a difference identity to evaluate cos(60 degrees - 30 degrees) squared."
+          "prompt": "Use a difference identity to evaluate [cos(60° − 30°)]²."
         },
         "assessment": {
           "questionId": "module-13-lesson-3",
@@ -6039,7 +6039,7 @@
         "Example 2 — Apply Double-Angle to Sound Wave Problem"
       ],
       "dailyPhases": {
-        "warmUp": "Use a difference identity to evaluate cos(60 degrees - 30 degrees) squared.",
+        "warmUp": "Use a difference identity to evaluate [cos(60° − 30°)]².",
         "conceptDevelopment": {
           "sourceLesson": "module-13-lesson-4",
           "workedExamples": [

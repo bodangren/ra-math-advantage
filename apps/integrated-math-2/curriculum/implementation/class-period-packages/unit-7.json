@@ -75,7 +75,7 @@
         },
         "independentPractice": {
           "questionId": "module-7-lesson-2",
-          "prompt": "A code consists of one letter chosen from A, B, and C followed by one digit chosen from 0, 1, 2, and 3. How many codes are possible?"
+          "prompt": "A code consists of one letter from A, B and C followed by one digit from 0, 1, 2 and 3. Select a code at random. All codes are equally likely. What is the probability that the letter is A and the digit is even?"
         },
         "assessment": {
           "questionId": "module-7-lesson-2",
@@ -101,7 +101,7 @@
         "Example 2 — Time-Based and Real-World Probability"
       ],
       "dailyPhases": {
-        "warmUp": "A code consists of one letter chosen from A, B, and C followed by one digit chosen from 0, 1, 2, and 3. How many codes are possible?",
+        "warmUp": "A code consists of one letter from A, B and C followed by one digit from 0, 1, 2 and 3. Select a code at random. All codes are equally likely. What is the probability that the letter is A and the digit is even?",
         "conceptDevelopment": {
           "sourceLesson": "module-7-lesson-3",
           "workedExamples": [
