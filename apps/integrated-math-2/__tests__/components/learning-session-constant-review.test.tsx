@@ -175,3 +175,29 @@ it("uses the scored lesson to check an intersection, give a new problem and retu
   expect(screen.getByLabelText("Your answer")).toHaveFocus();
   expect(request).toHaveBeenCalledTimes(1);
 });
+
+it("works through both practice questions after two numeric errors without submitting for credit", () => {
+  const send = vi.fn();
+  vi.stubGlobal("fetch", send);
+  showQuestion(true);
+  fireEvent.click(screen.getByText(review.title));
+  const practice = (value: string) => {
+    fireEvent.change(screen.getByLabelText(/Answer for /), { target: { value } });
+    fireEvent.click(screen.getByRole("button", { name: "Check practice answer" }));
+  };
+  practice("1/0");
+  expect(screen.getByText(/Enter a number or a fraction/)).toBeVisible();
+  practice("555");
+  expect(screen.getByText(review.step.hint)).toBeVisible();
+  expect(screen.queryByText(review.step.explanation)).toBeNull();
+  practice("111");
+  expect(screen.getByText(/Worked step/)).toHaveTextContent(review.step.explanation);
+  expect(screen.getByLabelText("Answer for the new problem")).toHaveFocus();
+  practice("999");
+  expect(screen.getByText(review.retry.hint)).toBeVisible();
+  practice("888");
+  expect(screen.getByLabelText("Your answer")).toHaveFocus();
+  expect(screen.getByText(/Try the checkpoint again/)).toHaveTextContent(review.retry.explanation);
+  expect(screen.queryByText(/Correct\./)).toBeNull();
+  expect(send).not.toHaveBeenCalled();
+});

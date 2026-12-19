@@ -214,3 +214,52 @@ it("describes a mathematical practice without claiming content mastery for forma
   expect(screen.getByText(/Common Core mathematical practice MP3/)).toBeVisible();
   expect(screen.queryByText("G-CO.A.2")).toBeNull();
 });
+
+it("gives a hint first for each question and keeps the original answer after two worked examples", async () => {
+  const { default: items } = await import("../../curriculum/lesson-practice.json");
+  const { review } = items[slug];
+  const send = vi.fn();
+  for (const response of [
+    { correct: false, feedback: review.title, next: { stage: "step", prompt: review.step.prompt } },
+    { correct: false, feedback: review.step.hint },
+    {
+      correct: false,
+      feedback: review.step.explanation,
+      next: { stage: "retry", prompt: review.retry.prompt },
+    },
+    { correct: false, feedback: review.retry.hint },
+    { correct: false, feedback: review.retry.explanation },
+  ])
+    send.mockResolvedValueOnce(Response.json(response));
+  vi.stubGlobal("fetch", send);
+  try {
+    render(await page());
+    for (const [answer, message] of [
+      ["42", review.step.prompt],
+      ["9", review.step.hint],
+      ["10", review.retry.prompt],
+      ["11", review.retry.hint],
+      ["13", /Try the checkpoint again/],
+    ] as const) {
+      fireEvent.change(screen.getByLabelText("Your answer"), { target: { value: answer } });
+      fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
+      await screen.findByText(message);
+      if (answer === "10")
+        expect(screen.getByText(/Worked step/)).toHaveTextContent(review.step.explanation);
+    }
+    expect(screen.getByLabelText("Your answer")).toHaveValue("42");
+    expect(screen.getByText(/Try the checkpoint again/)).toHaveTextContent(
+      review.retry.explanation,
+    );
+    expect(screen.queryByText("Correct.")).toBeNull();
+    expect(send.mock.calls.map(([, options]) => JSON.parse(options.body).usedHint)).toEqual([
+      undefined,
+      undefined,
+      true,
+      undefined,
+      true,
+    ]);
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});

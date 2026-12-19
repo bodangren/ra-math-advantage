@@ -12,6 +12,7 @@ const input = z.strictObject({
     .regex(/^module-[1-9]\d*-lesson-[1-9]\d*$/),
   stage: z.enum(["checkpoint", "step", "retry"]),
   prompt: z.string().min(1).max(1024),
+  usedHint: z.literal(true).optional(),
   answer: z.string().max(128),
 });
 
@@ -21,7 +22,11 @@ export async function POST(request: Request) {
   if (claims instanceof Response) return claims;
   const parsed = input.safeParse(await request.json().catch(() => null));
   const value = parsed.success ? numericAnswer(parsed.data.answer) : undefined;
-  if (!parsed.success || value === undefined)
+  if (
+    !parsed.success ||
+    value === undefined ||
+    (parsed.data.stage === "checkpoint" && parsed.data.usedHint)
+  )
     return Response.json(
       { error: "Enter a number or a fraction with a nonzero denominator." },
       { status: 400 },
@@ -44,7 +49,7 @@ export async function POST(request: Request) {
       feedback: review.title,
       next: { stage: "step", prompt: review.step.prompt },
     });
-  if (correct && stage === "step")
+  if ((correct || parsed.data.usedHint) && stage === "step")
     return Response.json({
       correct,
       feedback: task.explanation,
@@ -52,6 +57,11 @@ export async function POST(request: Request) {
     });
   return Response.json({
     correct,
-    feedback: correct ? task.explanation : "hint" in task ? task.hint : review.title,
+    feedback:
+      correct || parsed.data.usedHint
+        ? task.explanation
+        : "hint" in task
+          ? task.hint
+          : review.title,
   });
 }

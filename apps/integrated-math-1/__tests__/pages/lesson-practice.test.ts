@@ -75,3 +75,20 @@ it("requires a session and current content on every check", async () => {
   expect((await submit(slug, "step", "1", { stage: "__proto__" })).status).toBe(400);
   expect((await submit(slug, "checkpoint", "6/2")).status).toBe(200);
 });
+
+it("works through a missed practice problem without giving the checkpoint answer", async () => {
+  const { review } = items[slug];
+  const worked = { usedHint: true };
+  expect((await submit(slug, "checkpoint", "77", worked)).status).toBe(400);
+  expect((await submit(slug, "step", "1/0", worked)).status).toBe(400);
+  expect(await (await submit(slug, "step", "999999", worked)).json()).toEqual({
+    correct: false,
+    feedback: review.step.explanation,
+    next: { stage: "retry", prompt: review.retry.prompt },
+  });
+  expect(await (await submit(slug, "retry", "999999", worked)).json()).toEqual({
+    correct: false,
+    feedback: review.retry.explanation,
+  });
+  expect((await submit(slug, "retry", "777", { ...worked, prompt: "stale" })).status).toBe(409);
+});

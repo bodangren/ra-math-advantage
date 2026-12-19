@@ -7,14 +7,17 @@ export function LessonPractice({ slug, prompt }: { slug: string; prompt: string 
   const [original, setOriginal] = useState("");
   const [answer, setAnswer] = useState("");
   const [feedback, setFeedback] = useState("");
+  const [usedHint, setUsedHint] = useState(false);
   const [pending, setPending] = useState(false);
   const [solved, setSolved] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   function returnToCheckpoint(message: string) {
+    setUsedHint(false);
     setQuestion(undefined);
     setAnswer(original);
     setFeedback(message);
     input.current?.focus();
+    input.current?.select();
   }
   async function submit(event: React.FormEvent) {
     event.preventDefault();
@@ -29,6 +32,7 @@ export function LessonPractice({ slug, prompt }: { slug: string; prompt: string 
           stage: question?.stage ?? "checkpoint",
           prompt: question?.prompt ?? prompt,
           answer,
+          usedHint: usedHint || undefined,
         }),
       });
       const result = await response.json();
@@ -36,11 +40,14 @@ export function LessonPractice({ slug, prompt }: { slug: string; prompt: string 
         setFeedback(result.error ?? "Could not check your answer. Try again.");
         return;
       }
-      if (question?.stage === "retry" && result.correct) {
-        returnToCheckpoint(result.feedback + " Try the checkpoint again.");
+      const feedback =
+        !result.correct && usedHint ? "Worked step. " + result.feedback : result.feedback;
+      setUsedHint(!!question && !result.correct && !usedHint);
+      if (question?.stage === "retry" && (result.correct || usedHint)) {
+        returnToCheckpoint(feedback + " Try the checkpoint again.");
         return;
       }
-      setFeedback(result.feedback);
+      setFeedback(feedback);
       if (result.next) {
         if (!question) setOriginal(answer);
         setQuestion(result.next);

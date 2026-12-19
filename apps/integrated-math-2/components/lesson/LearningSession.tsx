@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { MarkdownRenderer } from "@math-platform/lesson-renderer";
 import type { FunctionReturnType } from "convex/server";
 import type { internal } from "@/convex/_generated/api";
+import { numericAnswer } from "@math-platform/practice-core";
 import { gradeQuestion } from "@/lib/practice/question";
 type Lesson = NonNullable<FunctionReturnType<typeof internal.learning.getLesson>>;
 type Section = Lesson["phases"][number]["sections"][number];
@@ -19,10 +20,17 @@ async function save(body: unknown) {
   return data;
 }
 type Review = NonNullable<Extract<Section, { kind: "question" }>["review"]>;
-function PracticeReview({ review, onReturn }: { review: Review; onReturn: () => void }) {
+function PracticeReview({
+  review,
+  onReturn,
+}: {
+  review: Review;
+  onReturn: (worked: boolean) => void;
+}) {
   const [answer, setAnswer] = useState("");
   const [showHint, setShowHint] = useState(false);
-  const [ready, setReady] = useState(false);
+  const [invalid, setInvalid] = useState(false);
+  const [ready, setReady] = useState<"correct" | "worked">();
   const step = ready ? review.retry : review.step;
   const input = useRef<HTMLInputElement>(null);
   return (
@@ -32,12 +40,18 @@ function PracticeReview({ review, onReturn }: { review: Review; onReturn: () => 
         className="mt-4 space-y-4"
         onSubmit={(event) => {
           event.preventDefault();
-          if (gradeQuestion({ ...step, kind: "numeric" }, answer).score !== 1) {
+          if (numericAnswer(answer) === undefined) {
+            setInvalid(true);
+            return;
+          }
+          setInvalid(false);
+          const correct = gradeQuestion({ ...step, kind: "numeric" }, answer).score === 1;
+          if (!correct && !showHint) {
             setShowHint(true);
           } else if (ready) {
-            onReturn();
+            onReturn(!correct);
           } else {
-            setReady(true);
+            setReady(correct ? "correct" : "worked");
             setAnswer("");
             setShowHint(false);
             input.current?.focus();
@@ -45,8 +59,13 @@ function PracticeReview({ review, onReturn }: { review: Review; onReturn: () => 
         }}
       >
         <p>This practice earns no credit.</p>
+        {ready && (
+          <p role="status">
+            {ready === "worked" ? "Worked step. " : ""}
+            {review.step.explanation}
+          </p>
+        )}
         <p>{step.prompt}</p>
-        {ready && <p role="status">{review.step.explanation}</p>}
         <label className="block">
           {ready ? "Answer for the new problem" : "Answer for this step"}
           <input
@@ -59,7 +78,11 @@ function PracticeReview({ review, onReturn }: { review: Review; onReturn: () => 
           />
         </label>
         <button className="btn-secondary">Check practice answer</button>
-        {showHint && <p role="status">{step.hint}</p>}
+        {invalid ? (
+          <p role="alert">Enter a number or a fraction with a nonzero denominator.</p>
+        ) : (
+          showHint && <p role="status">{step.hint}</p>
+        )}
       </form>
     </details>
   );
@@ -155,9 +178,11 @@ function Question({
       {review && (
         <PracticeReview
           review={review}
-          onReturn={() => {
+          onReturn={(worked) => {
             setReview(undefined);
-            setMessage(`${review.retry.explanation} Try the checkpoint again.`);
+            setMessage(
+              `${worked ? "Worked step. " : ""}${review.retry.explanation} Try the checkpoint again.`,
+            );
             answerInput.current?.focus();
             answerInput.current?.select();
           }}
