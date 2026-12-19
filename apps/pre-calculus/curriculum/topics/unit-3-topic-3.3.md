@@ -80,3 +80,38 @@ FRQ 3 (NO calculator): Exact sin/cos values are essential for determining coordi
 ## Additional Notes
 
 The memorization requirement for quadrant I unit circle values — (√3/2, 1/2) at π/6, (√2/2, √2/2) at π/4, (1/2, √3/2) at π/3 — is foundational for every subsequent topic in Unit 3. All exact value evaluation, equation solving, and identity work depends on fluency with these values.
+
+## Lesson answers
+
+Use these answers only for [Version 3](../modules/unit-03-trigonometric-polar/lesson-3-3/lesson.md). Check the original response separately. A retry gives no automatic credit.
+
+## Guided Practice Key
+
+**Problem 1.** The reference angle is $\pi/6$. In quadrant II, $\sin(5\pi/6)=1/2$ and $\cos(5\pi/6)=-\sqrt3/2$.
+
+**Problem 2.** The angle $4\pi/3$ is $\pi/3$ beyond $\pi$. Its horizontal coordinate is negative, so $\cos(4\pi/3)=-1/2$.
+
+**Problem 3.** Use $\sin^2\theta=1-9/25=16/25$. The vertical coordinate is negative in quadrant IV. Thus $\sin\theta=-4/5$.
+
+## Independent Practice Key
+
+**Problem 1.** Use the reference angle and the sign of the relevant coordinate. In order, $\sin(5\pi/3)=-\sqrt3/2$ in IV, $\cos(3\pi/4)=-\sqrt2/2$ in II, $\sin(\pi/3)=\sqrt3/2$ in I and $\cos(7\pi/6)=-\sqrt3/2$ in III.
+
+**Problem 2.** At $11\pi/6$, divide $-1/2$ by $\sqrt3/2$ to get $\tan(11\pi/6)=-\sqrt3/3$. The reference angles for the other three are $\pi/3,\pi/4,\pi/6$. Thus $\cos(2\pi/3)=-1/2$, $\sin(7\pi/4)=-\sqrt2/2$ and $\cos(\pi/6)=\sqrt3/2$.
+
+**Problem 3.** The legs are equal and positive. Solve $2x^2=9^2$ to get the point $(9\sqrt2/2,9\sqrt2/2)$.
+
+**Problem 4.** Use $\cos^2\theta=1-3/4=1/4$. In quadrant III, $\cos\theta=-1/2$.
+
+## Exit Ticket Key
+
+The reference angles are $\pi/3,\pi/4,\pi/6$. Sine is negative in quadrant III, so $\sin(4\pi/3)=-\sqrt3/2$. In quadrant IV the horizontal coordinate is positive and the vertical coordinate is negative. Thus $\cos(7\pi/4)=\sqrt2/2$ and $\sin(11\pi/6)=-1/2$.
+
+## Prerequisite check
+
+If the student takes only the positive square root in Independent Practice Problem 4, check the sign choice.
+
+- **Check.** Solve $z^2=9/25$. Both $3/5$ and $-3/5$ work.
+- **Model.** When $\sin\theta=5/13$, $\cos^2\theta=144/169$. In quadrant II the horizontal coordinate is negative, so $\cos\theta=-12/13$.
+- **Retry.** If $\sin\theta=-8/17$ in quadrant III, find cosine. Use $1-64/289=225/289$ and choose $-15/17$.
+- **Return.** Repeat Independent Practice Problem 4. Ask why the quadrant selects one of the two square roots.

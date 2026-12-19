@@ -51,6 +51,17 @@ Check both the rule and the graph against these features.
 | $y=\arccos x$ | $[-1,1]$ | $[0,\pi]$ | Decreases from $(-1,\pi)$ through $(0,\pi/2)$ to $(1,0)$. Include both ends. |
 | $y=\arctan x$ | All real numbers | $(-\pi/2,\pi/2)$ | Increases through $(0,0)$. Approaches $y=-\pi/2$ on the left and $y=\pi/2$ on the right. |
 
+## App-Build Notes
+
+- The lesson uses written responses for teacher review. Students show all three paper drawings to the teacher. The response field accepts text.
+- Check each graph separately. Require a labeled curve, corresponding points, direction, and correct endpoints or asymptotes. A list of values alone gives insufficient evidence.
+- The worked and guided drafts use the componentKey `lesson-written-response`. The planned quiz can check values only. It cannot assess a drawing.
+- Use this as a no-calculator classroom task. The graph check supports skills 1.C and 2.B.
+
+## Lesson answers
+
+Use these answers only for [Version 3](../modules/unit-03-trigonometric-polar/lesson-3-9/lesson.md). Check the original response separately. A retry gives no automatic credit.
+
 ## Guided Practice Key
 
 1. Sine gives $(\pi/6,1/2)$. Its reflection is $(1/2,\pi/6)$. Check the two closed endpoints in the table.
@@ -85,19 +96,19 @@ The positive input puts $\theta$ in the first quadrant of the principal interval
 The adjacent side of the reference triangle is $\sqrt{3^2-2^2}=\sqrt{5}$.
 Thus $\cos\theta=\sqrt{5}/3$.
 
-## Exit Evidence and Repair
+## Exit Ticket Key
 
 Only the inverse sine graph contains $(1,\pi/2)$.
 Inverse tangent approaches $\pi/2$ from below as its input grows without bound.
 Sine never reaches 2, so $\arcsin(2)$ has no real value.
 
+## Prerequisite check
+
 - If an inverse fails the vertical line test, check the original restriction. Remove any repeated branch. Ask for a new inverse cosine sketch through $(\sqrt{2}/2,\pi/4)$.
 - If a student closes a tangent endpoint, ask whether $\tan(\pi/2)$ exists. Have the student redraw both asymptotes and mark $(-\sqrt{3},-\pi/3)$ on the inverse.
 - If a student exchanges the restriction and the inverse domain, use $\sin(-\pi/4)=-\sqrt{2}/2$. Ask for both points and the two input intervals. Check $(-\sqrt{2}/2,-\pi/4)$ on the inverse.
 
-## App-Build Notes
-
-- The lesson uses written responses for teacher review. Students show all three paper drawings to the teacher. The response field accepts text.
-- Check each graph separately. Require a labeled curve, corresponding points, direction, and correct endpoints or asymptotes. A list of values alone gives insufficient evidence.
-- The worked and guided drafts use the componentKey `lesson-written-response`. The planned quiz can check values only. It cannot assess a drawing.
-- Use this as a no-calculator classroom task. The graph check supports skills 1.C and 2.B.
+- **Check.** Find the range of tangent on $(-\pi/2,\pi/2)$. It takes every real value. Neither endpoint belongs to the input interval.
+- **Model.** Exchange the coordinates of $(\pi/4,1)$ to get $(1,\pi/4)$. Exchange the vertical asymptotes for horizontal asymptotes.
+- **Retry.** Does the inverse tangent graph contain $(\sqrt{3},\pi/2)$? Its output at $\sqrt{3}$ is $\pi/3$. The limiting angle $\pi/2$ is excluded.
+- **Return.** Repeat the exit ticket. Ask which graph contains the endpoint. Require the limit and the domain explanation.

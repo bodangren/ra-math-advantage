@@ -79,3 +79,34 @@
   - Independent Practice: Worksheet A Problems 1–8 and Worksheet C Problems 5–10.
   - Exit Evidence: "Find all zeros of f(x) = x³ − 4x with multiplicity. State whether the graph crosses or is tangent at each zero."
   - CAP Reflection: "What courage move did you make when the polynomial required factoring a trinomial first?"
+
+## Lesson answers
+
+Use these answers only for [Version 3](../modules/unit-01-polynomial-rational/lesson-1-5/lesson.md). Check the original response separately. A retry gives no automatic credit.
+
+## Guided Practice Key
+
+**Problem 1.** Factor $x^3-4x=x(x-2)(x+2)$. Each zero, $-2,0,2$, has multiplicity 1. The graph crosses the axis at each zero.
+
+**Problem 2.** The square $(x+2)^2$ is positive except at $-2$. The factor $x-5$ is negative to the left of 5 and positive to its right. Include both zeros, $-2$ and 5. The solution is $(-\infty,5]$.
+
+## Independent Practice Key
+
+**Problem 1.** Read the exponent of each factor. At $-1$ the multiplicity is 2. The graph touches the axis and turns. At 0 the multiplicity is 1, so the graph crosses. At 5 the multiplicity is 3, so it flattens and crosses.
+
+**Problem 2.** Real coefficients require the conjugates $-3i$ and $4+i$. The double zero at 3 contributes 2. Each conjugate pair contributes 2 more. The least degree is $2+2+2=6$. For example, $(x-3)^2(x^2+9)((x-4)^2+1)$ has those zeros.
+
+**Problem 3.** From left to right, the zeros are $-3,1,2$. Each has multiplicity 1. The signs on the four open intervals are $-,+,-,+$. Exclude the zeros because the inequality is strict. The solution is $(-\infty,-3)\cup(1,2)$.
+
+## Exit Ticket Key
+
+The zero $-6$ has multiplicity 2. The graph touches the axis without crossing. The zero 4 has multiplicity 1. The graph crosses there.
+
+## Prerequisite check
+
+If the student counts only four zeros in Independent Practice Problem 2, check conjugation and multiplicity.
+
+- **Check.** The conjugate of $2-5i$ is $2+5i$. The real part stays 2.
+- **Model.** For real coefficients, a zero $1+i$ requires $1-i$. The product $(x-1-i)(x-1+i)=(x-1)^2+1$ contributes degree 2.
+- **Retry.** A real-coefficient polynomial has a triple zero at $-2$ and a zero at $5i$. The required zero $-5i$ gives a least degree of $3+2=5$.
+- **Return.** Repeat Independent Practice Problem 2. Ask for both conjugates and the count with multiplicities.

@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { render, screen } from "@testing-library/react";
 import { beforeEach, expect, it, vi } from "vitest";
 import TeacherResponses from "@/app/teacher/gradebook/[student]/page";
@@ -24,6 +25,49 @@ it("requires a teacher before it reads any answers", async () => {
   mocks.auth.mockRejectedValueOnce(new Error("Sign in"));
   await expect(page()).rejects.toThrow("Sign in");
   expect(mocks.query).not.toHaveBeenCalled();
+});
+
+it("offers a key only for the matching topic, phase, edition and original prompt", async () => {
+  const lesson = readFileSync(
+    "curriculum/modules/unit-04-parameters-vectors-matrices/lesson-4-14/lesson.md",
+    "utf8",
+  );
+  const prompt = lesson
+    .split("## Guided Practice\n\n### Section: text")[1]
+    .split("## Independent Practice")[0]
+    .trim();
+  const row = {
+    _id: "match",
+    createdAt: 1,
+    topic: "4.14",
+    lessonTitle: "Matrices Modeling Transitions Between Two States",
+    version: 3,
+    phaseTitle: "Guided Practice",
+    response: "My solution",
+    prompts: [prompt],
+  };
+  mocks.query.mockResolvedValueOnce({
+    name: "Test",
+    username: "test",
+    isDone: true,
+    page: [
+      row,
+      ...[
+        { version: 2 },
+        { topic: "4.13" },
+        { phaseTitle: "Reflection" },
+        { prompts: ["Changed"] },
+        { prompts: [prompt, "Additional prompt"] },
+      ].map((change, i) => ({ ...row, ...change, _id: String(i) })),
+    ],
+  });
+  const { container } = render(await page());
+  expect(screen.getAllByText("Teacher key")).toHaveLength(1);
+  const details = screen.getByText("Teacher key").closest("details")!;
+  expect(details.open).toBe(false);
+  expect(details).toHaveTextContent("Half of the water in North stays there");
+  expect(details).not.toHaveTextContent("Both starting groups send");
+  expect(container.querySelector(".katex-error")).toBeNull();
 });
 
 it("uses the signed teacher and renders the original version, both prompts and an empty score", async () => {

@@ -2,37 +2,29 @@ import { readFileSync, readdirSync } from "node:fs";
 import { render } from "@testing-library/react";
 import { LessonMarkdownRenderer } from "@math-platform/lesson-renderer";
 import { expect, it } from "vitest";
+import { teacherKey } from "@/app/teacher/gradebook/[student]/teacherKey";
 
 const read = (path: string) => readFileSync("curriculum/" + path, "utf8");
 const modules = readdirSync("curriculum/modules");
-const revised = [
-  "1.12",
-  "1.13",
-  "2.5",
-  "2.9",
-  "3.1",
-  "3.4",
-  "4.4",
-  "4.8",
-  "4.9",
-  "4.10",
-  "4.11",
-  "4.12",
-  "4.13",
-  "4.14",
-];
+const topics = [14, 15, 15, 14].flatMap((size, unit) =>
+  Array.from({ length: size }, (_, i) => unit + 1 + "." + (i + 1)),
+);
 const keyFor = (topic: string) => read("topics/unit-" + topic[0] + "-topic-" + topic + ".md");
 const numbers = (text: string) =>
   [...text.matchAll(/^(?:\*\*Problem (\d+)|(\d+)\. )/gm)].map((m) => m[1] ?? m[2]);
 
-it.each(revised)(
+it.each(topics)(
   "gives teachers an answer and a return task for the current edition of %s",
   (topic) => {
     const directory = modules.find((name) => name.startsWith("unit-0" + topic[0] + "-"));
     const path = "modules/" + directory + "/lesson-" + topic.replace(".", "-") + "/lesson.md";
     const lesson = read(path);
     const guide = keyFor(topic);
-    expect(guide).toContain("[Version 3](../" + path + ")");
+    const version = ["1.1", "1.9", "1.11", "2.3", "2.6", "3.10"].includes(topic) ? 2 : 3;
+    expect(guide).toContain("[Version " + version + "](../" + path + ")");
+    expect(read("README.md")).toContain(
+      "(topics/unit-" + topic[0] + "-topic-" + topic + ".md#lesson-answers)",
+    );
     const key = guide.slice(guide.indexOf("## Guided Practice Key"));
     const [, guided, independent, exit, review] = key.split(/^## .+\n/gm);
     expect(key.match(/^## .+/gm)).toEqual([
@@ -41,11 +33,21 @@ it.each(revised)(
       "## Exit Ticket Key",
       "## Prerequisite check",
     ]);
-    const phases = lesson.split(/^## .+\n\n### Section: text\n\n/gm).slice(1);
-    expect(phases).toHaveLength(7);
-    expect(numbers(guided)).toEqual(numbers(phases[4]));
-    expect(numbers(independent)).toEqual(numbers(phases[5]));
-    expect(phases[6]).toMatch(/exit ticket/i);
+    const phases = lesson.split(/^## .+\n\n### Section: text\n\n/gm).slice(-3);
+    expect(phases).toHaveLength(3);
+    expect(numbers(guided)).toEqual(numbers(phases[0]));
+    expect(numbers(independent)).toEqual(numbers(phases[1]));
+    expect(phases[2]).toMatch(/exit ticket/i);
+    for (const [i, phaseTitle] of [
+      "Guided Practice",
+      "Independent Practice",
+      "Reflection",
+    ].entries()) {
+      const row = { topic, version, phaseTitle, prompts: [phases[i].trim()] };
+      expect(teacherKey(row)).toContain([guided, independent, exit][i].trim());
+      expect(teacherKey({ ...row, version: version - 1 })).toBeNull();
+      expect(teacherKey({ ...row, prompts: ["Changed question"] })).toBeNull();
+    }
     expect(exit.trim()).not.toEqual("");
     expect(review).toMatch(
       /\*\*Check\.\*\*[\s\S]+\*\*Model\.\*\*[\s\S]+\*\*Retry\.\*\*[\s\S]+\*\*Return\.\*\*/,

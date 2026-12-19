@@ -78,3 +78,38 @@ FRQ 3 (NO calculator) applies here indirectly — understanding sin/cos/tan defi
 The "terminal ray" language used by Passwater is deliberate — it avoids degree-first conventions and primes students for radian measure. When reflecting points P across axes to get Q, R, S, students build the symmetry pattern that makes unit circle evaluation efficient: Q = (−x, y) for y-axis reflection, R = (−x, −y) for origin reflection, S = (x, −y) for x-axis reflection. These coordinate transformations underlie all quadrant sign rules for sin, cos, and tan.
 
 Part II's 36-problem worksheet emphasizes angle sketching in standard position and matching figures to radian measures. This fluency is prerequisite for Topics 3.3–3.12 where students evaluate trig functions at standard angles.
+
+## Lesson answers
+
+Use these answers only for [Version 3](../modules/unit-03-trigonometric-polar/lesson-3-2/lesson.md). Check the original response separately. A retry gives no automatic credit.
+
+## Guided Practice Key
+
+**Problem 1.** Use $25+y^2=49$. In quadrant II, $y=\sqrt{24}=2\sqrt6$. Thus $\sin\theta=2\sqrt6/7$ and $\tan\theta=-2\sqrt6/5$.
+
+**Problem 2.** Draw the initial ray to the right. Rotate counterclockwise by $3\pi/4$ radians. The terminal ray points through $(-1,1)$ in quadrant II.
+
+**Problem 3.** On the unit circle, read $y$ for sine and $x$ for cosine. Thus $\sin\theta=\sqrt3/2$, $\cos\theta=1/2$ and $\tan\theta=(\sqrt3/2)/(1/2)=\sqrt3$.
+
+## Independent Practice Key
+
+**Problem 1.** Reflections preserve the radius 10. At $Q=(-6,8)$, cosine is $-6/10=-3/5$. At $S=(6,-8)$, sine is $-8/10=-4/5$. At $R=(-6,-8)$, tangent is $(-8)/(-6)=4/3$.
+
+**Problem 2.** Choose $(-7,5)$ on the ray in quadrant II. Its distance from the origin is $\sqrt{49+25}=\sqrt{74}$. Thus $\sin\theta=5/\sqrt{74}$, $\cos\theta=-7/\sqrt{74}$ and $\tan\theta=-5/7$.
+
+**Problem 3.** Multiply the signed fraction of a turn by $2\pi$ radians. **(a)** $(3/4)2\pi=3\pi/2$. **(b)** $(7/8)2\pi=7\pi/4$. **(c)** A clockwise turn gives $-2\pi$.
+
+**Problem 4.** Start each angle on the positive horizontal axis. Rotate counterclockwise for the first three angles and clockwise for the last. The respective terminal rays pass through $(-1,\sqrt3)$ in quadrant II, $(-1,-1)$ in III, $(\sqrt3,-1)$ in IV and $(1,-\sqrt3)$ in IV. Check the direction of each arc.
+
+## Exit Ticket Key
+
+The radius is $\sqrt{25+144}=13$. Thus $\sin\theta=12/13$, $\cos\theta=-5/13$ and $\tan\theta=-12/5$.
+
+## Prerequisite check
+
+If the student selects $(7,-5)$ in Independent Practice Problem 2, check the coordinate signs.
+
+- **Check.** Which quadrant contains $(-2,3)$? A negative horizontal coordinate and a positive vertical coordinate place it in quadrant II.
+- **Model.** On $y=-2x$, choose $x=-1$ for quadrant II. Then $y=2$. The radius is $\sqrt5$, so cosine is $-1/\sqrt5$.
+- **Retry.** Use $y=-3x/4$ in quadrant II. Find the three ratios. The point $(-4,3)$ gives sine $3/5$, cosine $-4/5$ and tangent $-3/4$.
+- **Return.** Repeat Independent Practice Problem 2. Ask the student to show the point and check all three signs.

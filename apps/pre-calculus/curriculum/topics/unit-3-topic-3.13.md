@@ -78,3 +78,38 @@ FRQ 4 (Symbolic Manipulations, NO calculator): Subskills for 3.13: converting be
   - Independent Practice: Worksheet A Problems 10–16 (conversions).
   - Exit Evidence: Convert (5, π/3) to rectangular coordinates. Convert (−3, 3) to polar coordinates.
   - CAP Reflection: "Why can a single point in the plane have multiple polar representations? How do you decide which θ to use when converting from rectangular?"
+
+## Lesson answers
+
+Use these answers only for [Version 3](../modules/unit-03-trigonometric-polar/lesson-3-13/lesson.md). Check the original response separately. A retry gives no automatic credit.
+
+## Guided Practice Key
+
+**Problem 1.** Use $(r\cos\theta,r\sin\theta)$. At $\pi$, the coordinates are $(2(-1),2(0))=(-2,0)$.
+
+**Problem 2.** At $-\pi/2$, cosine is 0 and sine is $-1$. The point is $(7(0),7(-1))=(0,-7)$.
+
+**Problem 3.** The point lies 5 units down the negative vertical axis. One polar form is $(5,3\pi/2)$. Accept equivalent forms such as $(5,-\pi/2)$ or $(-5,\pi/2)$.
+
+## Independent Practice Key
+
+**Problem 1.** **(a)** $4(\cos(2\pi/3),\sin(2\pi/3))=4(-1/2,\sqrt3/2)=(-2,2\sqrt3)$. **(b)** Multiply both coordinates by the signed radius. The result is $-6(\sqrt3/2,1/2)=(-3\sqrt3,-3)$.
+
+**Problem 2.** **(a)** $r=\sqrt{9+27}=6$. The point lies in quadrant IV with reference angle $\pi/3$. The answer is $(6,5\pi/3)$. **(b)** $r=\sqrt{16+16}=4\sqrt2$. Equal coordinate magnitudes in quadrant II give $(4\sqrt2,3\pi/4)$.
+
+**Problem 3.** The modulus is $\sqrt{3^2+2^2}=\sqrt{13}$. In quadrant I, $\alpha=\arctan(2/3)$. A polar form is $\sqrt{13}(\cos\alpha+i\sin\alpha)$.
+
+**Problem 4.** At $7\pi/6$, cosine is $-\sqrt3/2$ and sine is $-1/2$. Multiplication by 7 gives $-7\sqrt3/2-(7/2)i$.
+
+## Exit Ticket Key
+
+At $\pi/3$, multiply $(1/2,\sqrt3/2)$ by 5 to get $(5/2,5\sqrt3/2)$. For $(-3,3)$, the distance is $\sqrt{9+9}=3\sqrt2$. The point is in quadrant II. One polar form is $(3\sqrt2,3\pi/4)$. Accept equivalent representations.
+
+## Prerequisite check
+
+If the student places the second point of Independent Practice Problem 1 in quadrant I, check multiplication by a negative radius.
+
+- **Check.** Find $-4(1/2,\sqrt3/2)$. Multiply each component to get $(-2,-2\sqrt3)$.
+- **Model.** The angle $\pi/4$ points into quadrant I. A radius of $-2$ gives $-2(\sqrt2/2,\sqrt2/2)=(-\sqrt2,-\sqrt2)$ in quadrant III.
+- **Retry.** Convert $(-8,\pi/3)$ to rectangular form. The result is $-8(1/2,\sqrt3/2)=(-4,-4\sqrt3)$.
+- **Return.** Repeat Independent Practice Problem 1 for $(-6,\pi/6)$. Ask the student to check the quadrant and both signs.

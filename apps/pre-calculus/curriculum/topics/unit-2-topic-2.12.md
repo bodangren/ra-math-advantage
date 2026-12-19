@@ -82,3 +82,47 @@ Students condense expressions: 3 log₃4 + log₃z, ln x − ln w, log₁₀3x �
   - Independent Practice: Worksheet A problems 1–14 (condensing, MC equivalence, graph relationships).
   - Exit Evidence: "Condense 2 log₇(a) − 5 log₇(b) + log₇(4) to a single logarithm."
   - CAP Reflection: "Why does log(a + b) ≠ log(a) + log(b)? What property does this violate?"
+
+## Lesson answers
+
+Use these answers only for [Version 3](../modules/unit-02-exponential-logarithmic/lesson-2-12/lesson.md). Check the original response separately. A retry gives no automatic credit.
+
+## Guided Practice Key
+
+**Problem 1.** Keep the domain of each original expression.
+
+- **(a)** Multiply the arguments to obtain $\log_3(4z)$ for $z>0$.
+- **(b)** Divide the arguments to obtain $\ln(x/w)$ for $x,w>0$.
+- **(c)** Move the coefficients to exponents and multiply. The result is $\log_4(6^4x^3)=\log_4(1296x^3)$ for $x>0$.
+
+**Problem 2.** Choose **D**. For $x>0$, the quotient rule gives $\log(3x)-\log(5)$. Expanding the product gives $\log(3)+\log(x)-\log(5)$. Thus A and B both work.
+
+**Problem 3.** For $x>0$, write $\log(4x)=\log(x)+\log(4)$. Each output increases by the same positive amount $\log(4)$. This shifts the graph up.
+
+## Independent Practice Key
+
+**Problem 1.** Use the power rule first. Multiply the arguments of added terms. Put the arguments of subtracted terms in the denominator.
+
+- $\ln(2^5x/(y^2w))=\ln(32x/(y^2w))$ for $x,y,w>0$.
+- $\log_{10}(3x/5)$ for $x>0$.
+- $\log_3(4^3z)=\log_3(64z)$ for $z>0$.
+
+**Problem 2.** Choose **C**. A, B and D each simplify to $\log(x^2/y)$ for $x,y>0$. In D, squaring $x/\sqrt y$ gives $x^2/y$.
+At $x=2,y=1$, C gives $\log(3)$ and the original gives $\log(4)$.
+
+**Problem 3.** For $x>0$, $k(x)=f(8x)$ divides every horizontal coordinate by 8. It compresses the graph horizontally by a factor of $1/8$. Also, $k(x)=\ln(x)+\ln(8)$ shifts the graph up by $\ln(8)$.
+
+**Problem 4.** Change base for $x>0$. Since $\log_8(x)=\log_4(x)/\log_4(8)$ and $\log_4(8)=3/2$, the vertical factor is $2/3$.
+
+## Exit Ticket Key
+
+For $a,b>0$, the power, product and quotient rules give $\log_5(7a^3/b^2)$. To test the proposed sum rule, take $a=b=1$. Then $\log(1+1)=\log(2)>0$, while $\log(1)+\log(1)=0$. This disproves the identity.
+
+## Prerequisite check
+
+If the student moves a coefficient inside as a multiplier in Independent Practice Problem 1, check repeated products.
+
+- **Check.** Expand $3^4$ as a product. It is $3\cdot3\cdot3\cdot3=81$.
+- **Model.** Three copies of $\ln(5)$ add to $\ln(5\cdot5\cdot5)=\ln(125)$.
+- **Retry.** Condense $3\ln(2)-2\ln(z)$ for $z>0$. The answer is $\ln(8/z^2)$.
+- **Return.** Repeat the first expression in Independent Practice Problem 1. Check the exponents and denominator.

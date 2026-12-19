@@ -82,3 +82,44 @@ Use the signs of the remaining factors to check each side separately. See the [F
   - Exit Evidence: Find the vertical asymptotes of g(x) = (x²−9)/(x²−x−6). Give both one-sided limits.
   - Teacher key. Factor the denominator as (x−3)(x+2). Use (x+3)/(x+2) with −2 and 3 excluded. The graph has a hole at (3, 6/5). As x → −2⁻, g(x) → −∞. As x → −2⁺, g(x) → +∞.
   - CAP Reflection: "What courage move did you make when the signs of the limits weren't obvious?"
+
+## Lesson answers
+
+Use these answers only for [Version 2](../modules/unit-01-polynomial-rational/lesson-1-9/lesson.md). Check the original response separately. A retry gives no automatic credit.
+
+## Guided Practice Key
+
+**Problem 1.** Simplify $p(x)=\frac{(x-1)(x+1)}{(x+1)^2}=\frac{x-1}{x+1}$ for $x\ne-1$. The denominator still vanishes at $-1$. The only vertical asymptote is $x=-1$.
+
+**Problem 2.** Simplify to $g(x)=(x+4)/(x-3)$ with $x\ne2,3$. At 2 the graph has a hole. Both one-sided limits equal $6/(-1)=-6$. Near 3 the numerator is positive. The denominator changes from negative to positive.
+
+$$\lim_{x\to3^-}g(x)=-\infty,\qquad \lim_{x\to3^+}g(x)=+\infty$$
+
+**Problem 3.** The denominator is $x(x^2+4)$. Since $x^2+4>0$, the only real denominator zero is 0. The vertical asymptote is $x=0$.
+
+## Independent Practice Key
+
+**Problem 1.** Exclude $5$ and $-2$. The reduced rule is $(x-1)/(x+2)$. The graph has a hole at 5 and a vertical asymptote at $x=-2$. The numerator is negative near $-2$.
+
+$$\lim_{x\to-2^-}f(x)=+\infty,\qquad \lim_{x\to-2^+}f(x)=-\infty$$
+
+**Problem 2.** At 3 the numerator is 12. The denominator approaches zero from opposite sides. The only vertical asymptote is $x=3$.
+
+$$\lim_{x\to3^-}f(x)=-\infty,\qquad \lim_{x\to3^+}f(x)=+\infty$$
+
+**Problem 3.** One choice is $f(x)=\frac{x-3}{(x-1)(x-3)}$. The reduced rule $1/(x-1)$ has the required negative and positive infinite limits at 1. The original rule excludes 3, giving a hole at $(3,1/2)$.
+
+## Exit Ticket Key
+
+Factor $g(x)=\frac{(x-3)(x+3)}{(x-3)(x+2)}$. Keep the hole at 3. The only vertical asymptote is $x=-2$. The reduced numerator $x+3$ tends to 1 there.
+
+$$\lim_{x\to-2^-}g(x)=-\infty,\qquad \lim_{x\to-2^+}g(x)=+\infty$$
+
+## Prerequisite check
+
+If the student reverses the limits in Independent Practice Problem 1, check the signs on opposite sides.
+
+- **Check.** Evaluate $-2/(-0.1)$ and $-2/0.1$. The results are 20 and $-20$.
+- **Model.** In $-3/(x-4)$ the denominator is negative just left of 4 and positive just right. The limits are $+\infty$ from the left and $-\infty$ from the right.
+- **Retry.** For $(x-7)/(x+1)$, the numerator tends to $-8$ at $-1$. The limits are $+\infty$ from the left and $-\infty$ from the right.
+- **Return.** Repeat Independent Practice Problem 1. Check the remaining denominator and both one-sided limits.

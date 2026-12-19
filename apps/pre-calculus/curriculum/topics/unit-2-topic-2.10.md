@@ -78,3 +78,44 @@ Students classify tables as logarithmic, exponential, or neither. Problems inclu
   - Exit Evidence: "x: 5,50,500,5000 → p(x): 1,2,3,4. Is p logarithmic, exponential, or neither? Justify."
   - CAP Reflection: "How does the input/output pattern of a logarithmic function reflect that it is the inverse of an exponential function?"
   - Extension: Students create their own table that represents a logarithmic function and explain the multiplicative input / additive output pattern.
+
+## Lesson answers
+
+Use these answers only for [Version 3](../modules/unit-02-exponential-logarithmic/lesson-2-10/lesson.md). Check the original response separately. A retry gives no automatic credit.
+
+## Guided Practice Key
+
+**Problem 1.**
+
+- **(a)** Neither. With input steps of 3, the ratios $4,9/4,16/9$ vary. The table includes $x=0$, outside the domain of $\log_b(x)$. A quadratic that fits is $(1+x/3)^2$.
+- **(b)** Exponential. Each input step of 1 multiplies the output by 4. A model is $g(x)=4^x$.
+- **(c)** Logarithmic. Each halving of the input subtracts 1 from the output. A model is $k(x)=\log_2(x/5)-4$.
+
+**Problem 2.** Exchange the coordinates to get $(1,0),(5,1),(25,2)$. Sketch an increasing, concave-down curve through these points for $x>0$. It approaches the vertical asymptote $x=0$ from the right and falls without bound there.
+
+**Problem 3.** Solve $a^3=8$ to get $a=2$. The outputs are $\log_2(2)=1$ and $\log_2(16)=4$. The average rate is $(4-1)/(16-2)=3/14$.
+
+## Independent Practice Key
+
+**Problem 1.**
+
+- **(a)** Neither. For unit input steps the ratios vary. The input 0 excludes a model of the form $a\log_b(x)+c$. A quadratic that fits is $(x+1)^2$.
+- **(b)** Logarithmic. Doubling the input adds 2 to the output. A model is $h(x)=1+2\log_2(x)$.
+- **(c)** Exponential. Adding 1 to the input halves the output. A model is $g(x)=24(1/2)^x$.
+
+**Problem 2.** Reflect across $y=x$. The points become $(1,0),(4,1),(16,2),(1/4,-1)$. Sketch an increasing, concave-down curve on $x>0$. The curve falls without bound as $x$ approaches 0 from the right. The vertical asymptote is $x=0$.
+
+**Problem 3.** Since $a^1=3$, the base is 3. Check $3^5=243$. The logarithm takes values 1 at 3 and 3 at 27. The average rate is $(3-1)/(27-3)=1/12$.
+
+## Exit Ticket Key
+
+The pattern is logarithmic. Each input is 10 times the previous input. Each output increases by 1. A model is $p(x)=1+\log_{10}(x/5)$.
+
+## Prerequisite check
+
+If the student uses the exponential rate in Independent Practice Problem 3, check the inverse points.
+
+- **Check.** Reflect $(2,25)$ across $y=x$. The point is $(25,2)$.
+- **Model.** The points $(1,5),(2,25)$ on $y=5^x$ give $(5,1),(25,2)$ on its inverse. The inverse rate is $(2-1)/(25-5)=1/20$.
+- **Retry.** Find the average rate of $\log_2(x)$ on $[4,8]$. Since $2^2=4$ and $2^3=8$, the rate is $(3-2)/(8-4)=1/4$.
+- **Return.** Repeat Independent Practice Problem 3. Ask for both points on the inverse before checking the rate.

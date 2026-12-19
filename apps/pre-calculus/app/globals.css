@@ -226,6 +226,11 @@
   }
 }
 
+.textbook-content {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
 .katex-display {
   max-width: 100%;
   overflow-x: auto;

@@ -87,3 +87,36 @@ FRQ 4 (Symbolic Manipulations, NO calculator): Subskills for 3.10: solving trig 
   - Independent Practice: Worksheet A Problems 7–12 (general solutions) or Worksheet B (inequalities).
   - Exit Evidence: Find all solutions of 2 sin x = √3 on [0, 2π).
   - CAP Reflection: "Why does sin(x) = 1/2 have infinitely many solutions? How does the period of the function determine the pattern of solutions?"
+
+## Lesson answers
+
+Use these answers only for [Version 2](../modules/unit-03-trigonometric-polar/lesson-3-10/lesson.md). Check the original response separately. A retry gives no automatic credit.
+
+## Guided Practice Key
+
+**Problem 1.** The reference angle for $|\sin x|=1/2$ is $\pi/6$. Sine is negative in quadrants III and IV. The solutions are $x=7\pi/6,11\pi/6$.
+
+**Problem 2.** No real solution exists. Subtract 2 and divide by 3 to get $\cos x=-4/3$. This is below the minimum of $-1$.
+
+**Problem 3.** Let $u=\cos\theta$. Then $u^2-u-2=(u-2)(u+1)=0$. Reject 2 because cosine cannot exceed 1. The equation $\cos\theta=-1$ gives $\theta=\pi+2k\pi$ for integers $k$.
+
+## Independent Practice Key
+
+**Problem 1.** For $2\sin x=\sqrt2$, sine is $\sqrt2/2$ in quadrants I and II. Thus $x=\pi/4,3\pi/4$. For $\cos x=1/2$, use quadrants I and IV to get $x=\pi/3,5\pi/3$. For $\tan x=-1$, use quadrants II and IV to get $x=3\pi/4,7\pi/4$.
+
+**Problem 2.** Cosine is zero at $\pi/2$ and $3\pi/2$ in one turn. All zeros have the form $x=\pi/2+k\pi$ for integers $k$.
+
+**Problem 3.** The factor $\sin\theta+1$ is positive except at $3\pi/2$, where it is zero. The other factor is negative when $\cos\theta<1/2$. Remove all zeros for the strict inequality. The solution is $(\pi/3,3\pi/2)\cup(3\pi/2,5\pi/3)$.
+
+## Exit Ticket Key
+
+Divide by 2 to get $\sin x=\sqrt3/2$. The horizontal line at this height meets the unit circle at two points. The two angles in one turn are $x=\pi/3$ and $x=2\pi/3$.
+
+## Prerequisite check
+
+If the student includes $3\pi/2$ in Independent Practice Problem 3, check whether a zero factor satisfies a strict inequality.
+
+- **Check.** Is $(-5)(0)<0$ true? No. The product is zero.
+- **Model.** For $(u-3)(u+1)^2<0$, the first factor is negative for $u<3$. The square is positive except at $-1$. Exclude $-1$ and 3.
+- **Retry.** Solve $(2\cos x+1)(\sin x-1)<0$ on $[0,2\pi)$. The second factor is negative except at $\pi/2$. Where the first factor is positive, exclude this zero. This gives $[0,\pi/2)\cup(\pi/2,2\pi/3)\cup(4\pi/3,2\pi)$.
+- **Return.** Repeat Independent Practice Problem 3. Mark all zeros of both factors before selecting the negative intervals.

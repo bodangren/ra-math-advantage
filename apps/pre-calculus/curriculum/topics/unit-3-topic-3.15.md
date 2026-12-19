@@ -92,3 +92,36 @@ FRQ 4 (Symbolic Manipulations, NO calculator): Subskills for 3.15: determining d
   - Independent Practice: Example 8 (estimation using average rate of change) or create additional interval problems.
   - Exit Evidence: For a polar function, r = 2 when θ = 0 and r = 5 when θ = π/4. What is the average rate of change? Estimate r when θ = π/8.
   - CAP Reflection: "Why does r being negative and increasing mean the distance is decreasing? How is the average rate of change of a polar function different from the average rate of change of a rectangular function?"
+
+## Lesson answers
+
+Use these answers only for [Version 3](../modules/unit-03-trigonometric-polar/lesson-3-15/lesson.md). Check the original response separately. A retry gives no automatic credit.
+
+## Guided Practice Key
+
+**Problem 1.** Distance increases. For negative $r$, the distance is $|r|=-r$. When $r$ decreases, $-r$ increases.
+
+**Problem 2.** Divide the change in radius by the change in angle. The average rate is $(0-3)/(\pi/2-0)=-6/\pi$ radius units per radian.
+
+**Problem 3.** The endpoint values on $[\pi/4,\pi/2]$ are both 4. The change is zero, so the average rate is zero. The other two intervals have nonzero changes.
+
+## Independent Practice Key
+
+**Problem 1.** On $(0,\pi/4)$ distance increases. On $(\pi/4,\pi/2)$ it decreases. In these cases $|r|=r$. On $(\pi/2,3\pi/4)$ distance decreases. On $(3\pi/4,\pi)$ it increases. In these cases $|r|=-r$, so the direction of change reverses.
+
+**Problem 2.** The average rate is $(7-4)/(\pi/4-\pi/8)=24/\pi$ radius units per radian. The angle increases by $\pi/16$ from $\pi/8$ to $3\pi/16$. The linear estimate is $4+(24/\pi)(\pi/16)=5.5$.
+
+**Problem 3.** Each interval has width $\pi/3$. Divide the changes $-3,-4,-3$ by this width. The rates are $-9/\pi,-12/\pi,-9/\pi$ radius units per radian. The least rate is $-12/\pi$ on $[\pi/3,2\pi/3]$.
+
+## Exit Ticket Key
+
+The average rate is $(5-2)/(\pi/4-0)=12/\pi$ radius units per radian. The linear estimate at $\pi/8$ is $2+(12/\pi)(\pi/8)=3.5$ radius units.
+
+## Prerequisite check
+
+If the student says distance increases in the third row of Independent Practice Problem 1, check how the student compares absolute values.
+
+- **Check.** Which is greater, $|-7|$ or $|-2|$? The distances are 7 and 2. Thus $|-7|$ is greater.
+- **Model.** As $r$ rises from $-6$ to $-4$, the distance falls from 6 to 4 because $|r|=-r$ for negative radii.
+- **Retry.** Suppose $r$ falls from $-3$ to $-8$ and stays negative. How does distance change? It increases from 3 to 8 units.
+- **Return.** Repeat Independent Practice Problem 1, rows 3 and 4. Ask the student to give a pair of signed radii for each row and compare their distances.

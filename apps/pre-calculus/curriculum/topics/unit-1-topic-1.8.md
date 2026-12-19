@@ -84,3 +84,52 @@
 - Give feedback on factoring, the original domain, and the signs of each interval.
 - Students can make sign charts and test intervals by hand. A graph can help students verify the solution.
 - See periods 25–27 in the [Unit 1 class period plan](../unit-1-class-period-plan.md) for the daily sequence.
+
+## Lesson answers
+
+Use these answers only for [Version 3](../modules/unit-01-polynomial-rational/lesson-1-8/lesson.md). Check the original response separately. A retry gives no automatic credit.
+
+## Guided Practice Key
+
+**Problem 1.** The zeros are $-2$ and 1. Exclude 2. The signs on $(-\infty,-2),(-2,1),(1,2),(2,\infty)$ are $+,+,-,+$. The square gives zero without a sign change at $-2$. Include both zeros. The solution is $(-\infty,1]\cup(2,\infty)$.
+
+**Problem 2.** For $x\ne1$, the denominator is strictly positive. The numerator is 1, so the quotient is positive. At 1 it is undefined. The solution is the empty set $\varnothing$.
+
+**Problem 3.** The numerator factors as $(3x-2)(x+1)$. The excluded inputs are 1 and $-5$. Both candidates are allowed, so the zeros are $2/3$ and $-1$.
+
+## Independent Practice Key
+
+**Problem 1.** The denominator vanishes at $-1$. The numerator vanishes at 0.
+
+| Input | $(-\infty,-1)$ | $-1$ | $(-1,0)$ | $0$ | $(0,\infty)$ |
+|---|---|---|---|---|---|
+| Sign or value | $+$ | undefined | $-$ | $0$ | $+$ |
+
+The quotient is strictly negative on $(-1,0)$.
+
+**Problem 2.** Factor to get $\frac{(x-3)(x+3)}{(x-5)(x+3)}$. Exclude 5 and $-3$ before cancellation. Only $x=3$ is a zero.
+
+**Problem 3.** At $-4$ the numerator vanishes. At 2 the denominator vanishes.
+
+| Input | $(-\infty,-4)$ | $-4$ | $(-4,2)$ | $2$ | $(2,\infty)$ |
+|---|---|---|---|---|---|
+| Sign or value | $+$ | $0$ | $-$ | undefined | $+$ |
+
+The solution is $[-4,2)$. Include $-4$ because equality is allowed. Exclude 2 because it lies outside the domain.
+
+## Exit Ticket Key
+
+| Input | $(-\infty,-2)$ | $-2$ | $(-2,5)$ | $5$ | $(5,\infty)$ |
+|---|---|---|---|---|---|
+| Sign or value | $+$ | undefined | $-$ | $0$ | $+$ |
+
+The denominator excludes $-2$. The numerator gives zero at 5, and equality is allowed. The solution is $(-\infty,-2)\cup[5,\infty)$.
+
+## Prerequisite check
+
+If the student includes the canceled input as a zero in Independent Practice Problem 2, check the original denominator.
+
+- **Check.** At what inputs is $(x-6)(x+2)=0$? They are 6 and $-2$.
+- **Model.** The rule $(x-4)(x+1)/(x-4)$ reduces to $x+1$ only for $x\ne4$. Its only zero is $-1$.
+- **Retry.** Find the zeros of $\frac{(x+7)(x-2)}{(x+7)(x-8)}$. Exclude $-7$ and 8. The only zero is 2.
+- **Return.** Repeat Independent Practice Problem 2. Ask the student to check every candidate against the original denominator.

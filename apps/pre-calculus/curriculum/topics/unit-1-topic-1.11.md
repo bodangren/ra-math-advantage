@@ -78,3 +78,40 @@
   - Independent Practice: Worksheet A Problems 1–4 (full feature analysis from equations) and Worksheet B Problems 7–10 (long division).
   - Exit Evidence: "Use long division to find the slant asymptote of f(x) = (2x²+3x−1)/(x+4)."
   - CAP Reflection: "What persistence move did you make when the long division had messy fractions?"
+
+## Lesson answers
+
+Use these answers only for [Version 2](../modules/unit-01-polynomial-rational/lesson-1-11/lesson.md). Check the original response separately. A retry gives no automatic credit.
+
+## Guided Practice Key
+
+**Problem 1.** Subtract $x(x-1)$ to get $-5x+7$. Subtract $-5(x-1)$ to get 2. Thus $f(x)=x-5+2/(x-1)$. The remainder term tends to zero, giving the slant asymptote $y=x-5$.
+
+**Problem 2.** Choose the two factors that contribute 5. The other four factors contribute $x$. The coefficient is $\binom62 5^2=15(25)=375$.
+
+**Problem 3.** Division gives $d(x)=x+5/2+\frac{7/2}{2x-1}$. The slant asymptote is $y=x+5/2$. There is no horizontal asymptote. At $x=1/2$ the numerator is $7/2$, so there is one vertical asymptote, $x=1/2$, and no holes.
+
+## Independent Practice Key
+
+**Problem 1.** The factored rule is $f(x)=\frac{(x+2)(x-1)}{(x-3)(x+1)}$.
+
+- The domain is $(-\infty,-1)\cup(-1,3)\cup(3,\infty)$. No factor cancels. There are no holes.
+- Plot the zeros $(-2,0)$ and $(1,0)$ and the intercept $(0,2/3)$. Draw vertical asymptotes at $x=-1$ and $x=3$. Equal degrees give the horizontal asymptote $y=1$.
+- Sketch three decreasing branches. At each vertical asymptote, the left branch tends to $-\infty$ and the right branch to $+\infty$. The outer branches approach 1 from below on the far left and from above on the far right. The middle branch crosses $y=1$ at $x=-1/3$.
+
+**Problem 2.** Subtract $\frac{x}{3}(6x-5)$ to get $\frac{17}{3}x+7$. Subtract $\frac{17}{18}(6x-5)$ to get $211/18$. The remainder divided by $6x-5$ tends to zero. The slant asymptote is $y=x/3+17/18$.
+
+**Problem 3.** One choice is $\frac{(x+1)(x-3)}{(x-2)(x-3)}$. The common factor gives a hole at $(3,4)$. The remaining factors give a zero at $-1$ and a vertical asymptote at $x=2$. Equal leading coefficients give $y=1$.
+
+## Exit Ticket Key
+
+Subtract $2x(x+4)$ to get $-5x-1$. Subtract $-5(x+4)$ to get 19. Thus $f(x)=2x-5+19/(x+4)$. The slant asymptote is $y=2x-5$.
+
+## Prerequisite check
+
+If the student omits the constant term of the quotient in Independent Practice Problem 2, check division of leading terms.
+
+- **Check.** Divide $8x^2$ by $4x$. The result is $2x$ for $x\ne0$.
+- **Model.** Divide $x^2+5x+2$ by $x+2$. After subtracting $x(x+2)$, divide the new leading term $3x$ by $x$ to obtain 3. The quotient is $x+3$ with remainder $-4$.
+- **Retry.** Find the slant asymptote of $\frac{4x^2+4x+5}{2x-1}$. Since the numerator is $(2x-1)(2x+3)+8$, the line is $y=2x+3$.
+- **Return.** Repeat Independent Practice Problem 2. Ask the student to verify the quotient and remainder by multiplication.

@@ -82,3 +82,47 @@
   - Independent Practice: Worksheet A Problems 7–13 (end behavior from equations) and Problem 14 (matching).
   - Exit Evidence: "Write limit statements for g(x) = −2x⁴ + x − 3."
   - CAP Reflection: "What persistence move did you make when the leading term was hidden inside a product?"
+
+## Lesson answers
+
+Use these answers only for [Version 3](../modules/unit-01-polynomial-rational/lesson-1-6/lesson.md). Check the original response separately. A retry gives no automatic credit.
+
+## Guided Practice Key
+
+**Problem 1.** The leading term $-2x^4$ has even degree and negative coefficient. Both ends fall.
+
+$$\lim_{x\to-\infty}g(x)=-\infty,\qquad \lim_{x\to\infty}g(x)=-\infty$$
+
+**Problem 2.** One example is $f(x)=x^3$. Sketch a rising curve through $(-1,-1),(0,0),(1,1)$. The left end falls and the right end rises. Accept any polynomial sketch with these ends.
+
+## Independent Practice Key
+
+**Problem 1.** The leading term is $-4x^3$. The odd power changes sign, so the negative coefficient gives a rising left end and a falling right end.
+
+$$\lim_{x\to-\infty}f(x)=+\infty,\qquad \lim_{x\to\infty}f(x)=-\infty$$
+
+**Problem 2.** The highest power is 7. The leading term is $-2x^7$. The left end rises and the right end falls.
+
+$$\lim_{x\to-\infty}k(x)=+\infty,\qquad \lim_{x\to\infty}k(x)=-\infty$$
+
+**Problem 3.** Use the degree and the sign of the leading coefficient.
+
+- A matches $3x^4-1$. Even degree and a positive coefficient give two rising ends.
+- B matches $-x^6+4$. Even degree and a negative coefficient give two falling ends.
+- C matches $x^5-2x$. Odd degree and a positive coefficient give a falling left end and a rising right end.
+- D matches $-2x^3+x$. Odd degree and a negative coefficient give a rising left end and a falling right end.
+
+## Exit Ticket Key
+
+The leading term is $3x^6$. Its positive coefficient and even degree give two rising ends.
+
+$$\lim_{x\to-\infty}p(x)=+\infty,\qquad \lim_{x\to\infty}p(x)=+\infty$$
+
+## Prerequisite check
+
+If the student chooses the first displayed term in Independent Practice Problem 2, check the powers of $x$.
+
+- **Check.** The largest exponent in $7x+1+x^4$ is 4. The leading term is $x^4$.
+- **Model.** Reorder $5x^3-2-9x^6$ as $-9x^6+5x^3-2$. The term $-9x^6$ makes both ends fall.
+- **Retry.** For $r(x)=x^2+4-5x^5$, the term $-5x^5$ gives $\lim_{x\to-\infty}r(x)=+\infty$ and $\lim_{x\to\infty}r(x)=-\infty$.
+- **Return.** Ask for the leading term and both limits in Independent Practice Problem 2. Check each direction.

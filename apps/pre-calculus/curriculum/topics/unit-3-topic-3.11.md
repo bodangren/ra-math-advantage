@@ -78,3 +78,38 @@ The reciprocal relationship means sec x and csc x are undefined wherever cos x =
 The intersection problems (e.g., 4 csc(3x) + 1 = 11) require converting to sin/cos, solving the resulting equation, and checking that the original reciprocal function is defined at the solution points. This connects Topics 3.10 and 3.11.
 
 The quiz after Topic 3.11 tests asymptote identification, range determination, and solving reciprocal equations — both with and without calculator.
+
+## Lesson answers
+
+Use these answers only for [Version 3](../modules/unit-03-trigonometric-polar/lesson-3-11/lesson.md). Check the original response separately. A retry gives no automatic credit.
+
+## Guided Practice Key
+
+**Problem 1.** Write $\cot(2x)=\cos(2x)/\sin(2x)$. The denominator is zero at $2x=k\pi$ and the numerator is $1$ or $-1$. The vertical asymptotes are $x=k\pi/2$ for integers $k$.
+
+**Problem 2.** A nonzero cosine has absolute value at most 1. Its reciprocal has absolute value at least 1. Multiplication by 5 gives the range $(-\infty,-5]\cup[5,\infty)$. Cosine attains both $-1$ and 1, so include both endpoints.
+
+**Problem 3.** Divide by 3 and take reciprocals to get $\cos(2x-1)=3/4$. Both angle families satisfy $2x-1=\pm\arccos(3/4)+2k\pi$. Thus $x=(1\pm\arccos(3/4))/2+k\pi$ for integers $k$.
+
+## Independent Practice Key
+
+**Problem 1.** The denominator $\cos(x/2)$ vanishes at $x/2=\pi/2+k\pi$ for integers $k$. The vertical asymptotes in $[0,4\pi)$ are $x=\pi,3\pi$.
+
+**Problem 2.** Subtract 5 and divide by $-2$ to get $\csc x=-1$. Thus $\sin x=-1$ and $x=3\pi/2$.
+
+**Problem 3.** Subtract 2 and divide by 3 to get $\cot x=-1/3$. The reciprocal gives $\tan x=-3$. Use quadrants II and IV to get $x=\pi-\arctan(3)$ and $x=2\pi-\arctan(3)$.
+
+**Problem 4.** Set $2\sec x-5=-1$. Then $\sec x=2$, so $\cos x=1/2$. The intersections occur at $x=\pi/3,5\pi/3$.
+
+## Exit Ticket Key
+
+The denominator $\sin(3x)$ is zero at $3x=k\pi$ for integers $k$. The vertical asymptotes on $[0,2\pi)$ are $x=0,\pi/3,2\pi/3,\pi,4\pi/3,5\pi/3$. To solve an equation, isolate secant or cosecant. A value with absolute value below 1 is impossible. Otherwise take reciprocals to get cosine or sine. Exclude angles where the original denominator is zero.
+
+## Prerequisite check
+
+If the student sets $\cos x=2$ in Independent Practice Problem 4, check how the student takes a reciprocal.
+
+- **Check.** Solve $1/u=5$ for $u$. Multiplication by $u$ gives $1=5u$, so $u=1/5$.
+- **Model.** For $\sec t=-\sqrt2$, write $1/\cos t=-\sqrt2$. Thus $\cos t=-1/\sqrt2=-\sqrt2/2$.
+- **Retry.** Solve $3\sec t+1=-5$ on $[0,2\pi)$. Then $\sec t=-2$, so $\cos t=-1/2$. The solutions are $2\pi/3,4\pi/3$.
+- **Return.** Repeat Independent Practice Problem 4. Check both angles by substitution into the original functions.

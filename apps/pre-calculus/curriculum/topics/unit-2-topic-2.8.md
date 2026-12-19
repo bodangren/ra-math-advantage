@@ -78,3 +78,43 @@ Students find inverse relations from tables and graphs, sketch inverses on the s
   - Independent Practice: Worksheet A problems 1–11 (tables, graphs, equations, rational functions).
   - Exit Evidence: "Find the inverse of f(x) = 2x − 3. Verify it is correct."
   - CAP Reflection: "Why doesn't every relation have an inverse that is a function? What determines whether the inverse is a function?"
+
+## Lesson answers
+
+Use these answers only for [Version 3](../modules/unit-02-exponential-logarithmic/lesson-2-8/lesson.md). Check the original response separately. A retry gives no automatic credit.
+
+## Guided Practice Key
+
+**Problem 1.** Solve $x=3y+5$ for $y$. Then $f^{-1}(x)=(x-5)/3$.
+For all real $x$, $f(f^{-1}(x))=3((x-5)/3)+5=x$ and $f^{-1}(f(x))=((3x+5)-5)/3=x$.
+
+**Problem 2.** Read each original output as an input to the inverse.
+
+- **(a)** $f(4)=-3$, so $g(-3)=4$.
+- **(b)** $f(-3)=6$, so $g(6)=-3$.
+- **(c)** $f(-2)=3$, so $f^{-1}(f(-2))=g(3)=-2$.
+
+## Independent Practice Key
+
+**Problem 1.** Solve $x=-2y+7$. This gives $y=(7-x)/2$ for all real $x$.
+
+**Problem 2.** The original domain excludes $-2$. From $x=(y-3)/(y+2)$, obtain $xy+2x=y-3$. Thus $y(1-x)=2x+3$.
+The inverse is $f^{-1}(x)=(2x+3)/(1-x)$. Its domain excludes 1 and its range excludes $-2$.
+
+**Problem 3.** For $x\ne0$, $n(p(x))=6/((6/x+4)-4)=6/(6/x)=x$.
+For $x\ne4$, $p(n(x))=6/(6/(x-4))+4=x-4+4=x$. Both compositions give the identity on the required domains.
+
+**Problem 4.** Continuity gives every output between the minimum and maximum. The one-to-one condition ensures an inverse function. Exchange the original range and domain. The inverse has domain $[-2,8]$ and range $[-4,11]$.
+
+## Exit Ticket Key
+
+Solving $x=9-4y$ gives $f^{-1}(x)=(9-x)/4$. For all real $x$, $9-4((9-x)/4)=x$ and $(9-(9-4x))/4=x$.
+
+## Prerequisite check
+
+If the student leaves $y$ on both sides in Independent Practice Problem 2, check factoring.
+
+- **Check.** Factor $y-xy$. Both terms contain $y$, so the result is $y(1-x)$.
+- **Model.** Solve $x=y/(y+4)$. Then $xy+4x=y$, so $y(1-x)=4x$ and $y=4x/(1-x)$ for $x\ne1$.
+- **Retry.** Find the inverse of $h(x)=(x+1)/(x-5)$. From $xy-5x=y+1$, obtain $h^{-1}(x)=(5x+1)/(x-1)$ for $x\ne1$. Its range excludes 5.
+- **Return.** Repeat Independent Practice Problem 2. Check the factor, denominator and domain of the inverse.

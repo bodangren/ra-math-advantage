@@ -78,3 +78,36 @@ FRQ 3 (NO calculator): Subskills for 3.6: writing h(t) = a sin(bt + c) + d from 
   - Independent Practice: Example 8 type — five points, find a, b, c, d (Worksheet A Problems 12–14 or C Problems 12–15).
   - Exit Evidence: Given five points F(0, 10), G(3, 5), J(6, 0), K(9, 5), P(12, 10), find h(t) = a sin(bt + c) + d.
   - CAP Reflection: "How do you determine the phase shift from a graph? Why might sine or cosine be the better base function depending on where the graph starts?"
+
+## Lesson answers
+
+Use these answers only for [Version 3](../modules/unit-03-trigonometric-polar/lesson-3-6/lesson.md). Check the original response separately. A retry gives no automatic credit.
+
+## Guided Practice Key
+
+**Problem 1.** The amplitude is 5. The period is $2\pi/2=\pi$ and the midline is $y=1$. At cosine values $1$ and $-1$, the outputs are 6 and $-4$. Their half-difference is 5 and their mean is 1.
+
+**Problem 2.** The maximum 10 and minimum 0 give $a=5$ and $d=5$. The period is 12, so $b=2\pi/12=\pi/6$. Start at a maximum with $h(t)=5\sin(\pi t/6+\pi/2)+5$. It gives $10,5,0,5,10$ in order.
+
+**Problem 3.** The midline is $y=6$ and the amplitude is 4. The adjacent extrema are $\pi$ apart, so the period is $2\pi$. Use $h(t)=6-4\cos t$. This gives $h(0)=2$ and $h(\pi)=10$.
+
+## Independent Practice Key
+
+**Problem 1.** Use the interval from the first maximum to the next as the period. **(a)** The period is 20, the amplitude is 3 and the midline is $y=9$. Use $h(t)=3\sin(\pi t/10+\pi/2)+9$. **(b)** The period is $\pi$, the amplitude is 5 and the midline is $y=1$. Use $h(t)=5\sin(2t-\pi/2)+1$. At the first point each argument is $\pi/2$. It increases by $\pi/2$ per step.
+
+**Problem 2.** Use $b=2\pi/(6\pi)=1/3$. The model $h(t)=4\cos(t/3)-3$ starts at its maximum 1 and has minimum $-7$. Accept equivalent forms.
+
+**Problem 3.** The amplitude is 2.715 hours. Daylight varies by this amount above and below the midline of 12.250 hours. The angle increases by 0.017 radians per day. One cycle lasts $2\pi/0.017\approx369.6$ days in this model.
+
+## Exit Ticket Key
+
+The amplitude is $(10-2)/2=4$ and the midline is $y=6$. The period is $9-1=8$, so $b=\pi/4$. Use $h(t)=4\sin(\pi t/4-3\pi/4)+6$. At $t=1$ and $9$ the arguments are $-\pi/2$ and $3\pi/2$. Both give 2. At $t=5$ the output is 10.
+
+## Prerequisite check
+
+If the student uses the first input as the phase constant in Independent Practice Problem 1(b), check the sine argument.
+
+- **Check.** What is $\sin(\pi/2)$? The value 1 gives the maximum of sine.
+- **Model.** For a maximum at $t=3$ in $\sin(\pi t/4+c)$, solve $3\pi/4+c=\pi/2$. One choice is $c=-\pi/4$.
+- **Retry.** Make $\sin(3t+c)$ reach a maximum at $t=\pi/9$. Solve $\pi/3+c=\pi/2$ to get $c=\pi/6$.
+- **Return.** Repeat Independent Practice Problem 1(b). Check the first maximum and the minimum halfway through the cycle.

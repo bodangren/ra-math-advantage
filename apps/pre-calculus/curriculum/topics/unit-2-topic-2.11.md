@@ -82,3 +82,45 @@ Students write limit statements for functions like f(x) = 2 log₃(x), g(x) = �
   - Independent Practice: Worksheet A problems 1–16 (limit statements, MC, table problems, domain/range).
   - Exit Evidence: "Write the limit statements for f(x) = −log(x). State the domain."
   - CAP Reflection: "Why is the left end behavior of a log function at x → 0⁺ rather than x → −∞?"
+
+## Lesson answers
+
+Use these answers only for [Version 3](../modules/unit-02-exponential-logarithmic/lesson-2-11/lesson.md). Check the original response separately. A retry gives no automatic credit.
+
+## Guided Practice Key
+
+**Problem 1.** The base 3 exceeds 1 and the coefficient 2 is positive. Thus $\lim_{x\to0^+}f(x)=-\infty$ and $\lim_{x\to\infty}f(x)=\infty$.
+
+**Problem 2.** The common logarithm increases and is concave down. The factor $-2$ reverses both features. The graph decreases and is concave up on $x>0$.
+
+**Problem 3.** For equal output steps, the inputs have a common factor. Since $81/27=3$, use $k=3(3)=9$. Check $9(3)=27$.
+
+**Problem 4.** Require $5-2x>0$. Then $-2x>-5$. Divide by $-2$ and reverse the inequality. The domain is $(-\infty,5/2)$.
+
+## Independent Practice Key
+
+**Problem 1.** Each base exceeds 1. The negative coefficients reverse both limits. Adding 4 to an unbounded output leaves the direction of divergence unchanged.
+
+- $\lim_{x\to0^+}f(x)=-\infty$ and $\lim_{x\to\infty}f(x)=\infty$.
+- $\lim_{x\to0^+}g(x)=\infty$ and $\lim_{x\to\infty}g(x)=-\infty$.
+- $\lim_{x\to0^+}h(x)=\infty$ and $\lim_{x\to\infty}h(x)=-\infty$.
+
+**Problem 2.** Choose **B**. The base 3 gives an increasing, concave-down graph with vertical asymptote $x=0$. The negative multiples in A and C decrease. The exponential in D is concave up.
+
+**Problem 3.** For $f$, solve $2x+7>0$. Its domain is $(-7/2,\infty)$. For $g$, solve $x-1>0$. Its domain is $(1,\infty)$. Each argument takes every positive value. Both ranges are $(-\infty,\infty)$.
+
+**Problem 4.** Equal output changes of 3 correspond to the same input factor $135/45=3$. Thus $k=5(3)=15$. Check $15(3)=45$.
+
+## Exit Ticket Key
+
+Require $x-3>0$. The domain is $(3,\infty)$. The base 4 exceeds 1 and the coefficient $-2$ makes the function decrease.
+As $x$ approaches 3 from the right, the argument approaches zero. Thus $\lim_{x\to3^+}f(x)=\infty$ and $\lim_{x\to\infty}f(x)=-\infty$.
+
+## Prerequisite check
+
+If the student includes the boundary in Guided Practice Problem 4, check which arguments a real logarithm accepts.
+
+- **Check.** Can $10^t$ equal zero for a real $t$? No. Each output is strictly positive, so $\log(0)$ is undefined.
+- **Model.** For $\log(8-4x)$ require $8-4x>0$. Thus $x<2$. At 2 the argument is zero.
+- **Retry.** Find the domain of $\log_3(9-3x)$. Solve $9-3x>0$ to get $(-\infty,3)$.
+- **Return.** Repeat Guided Practice Problem 4. Check the direction of the inequality and the open endpoint.

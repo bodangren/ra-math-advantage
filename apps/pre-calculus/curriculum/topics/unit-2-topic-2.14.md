@@ -79,3 +79,43 @@ Students create logarithmic models from two data points: f(x) = a + b ln x with 
   - Independent Practice: Worksheet A problems 1–5 (two-point models, regression, Lillie formula).
   - Exit Evidence: "f(x) = a + b ln x. Given f(1) = 2 and f(6) = 10, write two equations and find a."
   - CAP Reflection: "How does logarithmic growth differ from exponential growth? Give a real-world example of each."
+
+## Lesson answers
+
+Use these answers only for [Version 3](../modules/unit-02-exponential-logarithmic/lesson-2-14/lesson.md). Check the original response separately. A retry gives no automatic credit.
+
+## Guided Practice Key
+
+**Problem 1.** Use $11=a+b\ln(3)$ and $14.5=a+b\ln(10)$. Subtract to get $3.5=b\ln(10/3)$.
+Thus $b=3.5/\ln(10/3)\approx2.907$ and $a=11-b\ln(3)\approx7.806$. Keep the exact value of $b$ until the final step.
+
+**Problem 2.** Divide each displacement by the reference of 2 micrometers. The equations are $4=a+b\log(20/2)=a+b$ and $7=a+b\log(200/2)=a+2b$. Subtract to get $b=3$. Then $a=4-3=1$.
+
+**Problem 3.** The prediction is $S(500)=25+18\ln(500)\approx136.863$ thousand dollars. This is about 136,863 dollars.
+
+## Independent Practice Key
+
+**Problem 1.** Since $\ln(1)=0$, $a=-2$. Then $3=-2+b\ln(16)$, so $b=5/\ln(16)\approx1.803$.
+
+**Problem 2.** Subtract $5=a+b\log(2)$ from $12=a+b\log(20)$. This gives $7=b\log(10)=b$. Thus $a=5-7\log(2)\approx2.893$. Since $\log(100)=2$, the prediction is $h(100)=19-7\log(2)\approx16.893$.
+
+**Problem 3.** The score increases by 32 as hours increase by a factor of 6. Thus $b=32/\ln(6)$ and $a=40-b\ln(5)$. The model is $L(t)=40+(32/\ln(6))\ln(t/5)$ for $t>0$.
+At 100 hours it predicts $40+32\ln(20)/\ln(6)\approx93.50$ points. This prediction extends beyond the observed 5 to 30 hours.
+
+**Problem 4.** Subtract the two equations to get $-12=b\ln(54/6)$. Thus $b=-12/\ln(9)$ and $a=30-b\ln(6)$.
+Use $S(d)=30-12\ln(d/6)/\ln(9)$ for $d>0$. At 18 meters the score is $30-12\ln(3)/\ln(9)=24$. The logarithm increases, but its negative coefficient makes the score decrease.
+
+## Exit Ticket Key
+
+The equations are $4=a+b\ln(1)$ and $16=a+b\ln(9)$. Thus $a=4$ and $b=12/\ln(9)$.
+In logarithmic growth, equal input factors give equal output increases. For example, multiplying sound intensity by 10 adds 10 decibels in the lesson model.
+In exponential growth, equal input increases give equal output factors. At a fixed annual growth rate of 5%, an untouched balance grows by a factor of 1.05 each year.
+
+## Prerequisite check
+
+If the student replaces $\ln(30)-\ln(5)$ with $\ln(25)$ in Independent Practice Problem 3, check the quotient rule.
+
+- **Check.** Evaluate $\ln(12)-\ln(3)$ as one logarithm. The answer is $\ln(12/3)=\ln(4)$.
+- **Model.** For $y=a+b\ln(x)$, an increase of 8 from $x=2$ to $x=10$ gives $8=b\ln(10/2)$. Thus $b=8/\ln(5)$.
+- **Retry.** For the same model form, outputs increase from 7 to 16 as inputs increase from 4 to 12. Find $b$. The answer is $9/\ln(12/4)=9/\ln(3)$.
+- **Return.** Repeat Independent Practice Problem 3. Check the input ratio and the 100-hour prediction.

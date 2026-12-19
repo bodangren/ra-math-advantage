@@ -78,3 +78,42 @@ Students receive tables and must determine function type by computing difference
   - Exit Evidence: "x: 10,20,30,40,50 → h(x): 100, 50, 25, 12.5, 6.25. Is this linear, exponential, or neither? Justify."
   - CAP Reflection: "What is the difference between constant rate of change and constant proportional change? Give an example of each."
   - Extension: Students compare two data sets — one linear, one exponential — and articulate why the classification differs based on differences vs. ratios.
+
+## Lesson answers
+
+Use these answers only for [Version 3](../modules/unit-02-exponential-logarithmic/lesson-2-2/lesson.md). Check the original response separately. A retry gives no automatic credit.
+
+## Guided Practice Key
+
+**Problem 1.**
+
+- **(a)** Linear. Each input step of 3 decreases the output by 2. The slope is $-2/3$.
+- **(b)** Neither. The differences are $1,3,5,7$. No factor takes 0 to 1.
+- **(c)** Exponential. Each input step of 2 doubles the output. The factor per unit is $\sqrt2$.
+
+**Problem 2.** Over 3 hours the multiplier is $20000/2500=8$. The hourly factor is $\sqrt[3]{8}=2$. From hour 3 to hour 10 there are 7 steps. The model predicts $2500(2)^7=320000$ viewers.
+
+## Independent Practice Key
+
+**Problem 1.**
+
+- **(a)** Exponential. Each input step of 2 multiplies the output by 4.
+- **(b)** Neither. The differences are $1,2,3,4$. No factor takes 0 to 2.
+- **(c)** Exponential. For each input step of 10, the output halves.
+
+**Problem 2.** The hourly increase is $(22250-11750)/(11-5)=1750$ passengers. Another 7 hours give $22250+7(1750)=34500$ passengers by 6 PM.
+
+**Problem 3.** The growth factor over 56 years is $71400/417$. The year 2000 is $2000-1963=37$ years after the start. The estimate is $417(71400/417)^{37/56}\approx12470.46$. Round to 12,470 nesting pairs.
+
+## Exit Ticket Key
+
+The inputs increase by 3. The differences $-54,-18,-6$ vary. The ratios $27/81=9/27=3/9=1/3$ agree. The pattern is exponential.
+
+## Prerequisite check
+
+If the student uses a 56-year factor once per year in Independent Practice Problem 3, check the time units.
+
+- **Check.** How many years separate 1998 and 2004? The interval is $2004-1998=6$ years.
+- **Model.** An exponential quantity grows by a factor of 8 in 6 years. The 2-year factor is $8^{2/6}=2$.
+- **Retry.** A quantity grows exponentially from 5 to 80 in 8 years. Find its value after 6 years. The value is $5(80/5)^{6/8}=40$.
+- **Return.** Repeat Independent Practice Problem 3. Check the two time intervals and the final rounding.

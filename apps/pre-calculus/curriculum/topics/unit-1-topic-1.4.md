@@ -78,3 +78,34 @@
   - Independent Practice: Worksheet A Problems 7–14 (extrema from graphs) and Problems 18–19 (inflection points).
   - Exit Evidence: "Sketch a polynomial with one relative maximum, one relative minimum, and two points of inflection."
   - CAP Reflection: "What adaptability move did you make when your sketch didn't match the required properties?"
+
+## Lesson answers
+
+Use these answers only for [Version 3](../modules/unit-01-polynomial-rational/lesson-1-4/lesson.md). Check the original response separately. A retry gives no automatic credit.
+
+## Guided Practice Key
+
+**Problem 1.** (a) The graph changes from decreasing to increasing at $x=1$, a relative minimum. (b) It changes from increasing to decreasing at $x=4$, a relative maximum. (c) The change in concavity occurs at $(5/2,5/2)$. (d) There is no absolute maximum. The term $-2x^3$ makes the left end rise without bound.
+
+**Problem 2.** The leading term is $-3x^5$. The graph rises without bound to the left and falls without bound to the right. There is neither an absolute minimum nor an absolute maximum.
+
+## Independent Practice Key
+
+**Problem 1.** One example is $p(x)=-x^4+6x^2+8x$. Sketch both ends falling. Mark inflections at $(-1,-3)$ and $(1,13)$. The curve bends down, then up, then down. It flattens at $(-1,-3)$ and continues rising to $(2,24)$. The identity $p(x)=24-(x-2)^2((x+2)^2+2)$ shows that only $x=2$ gives the absolute maximum. There is no absolute minimum. Accept any sketch with the requested features.
+
+**Problem 2.** Plot $(-1,-17),(0,-8),(2,4),(4,8),(6,4),(7,-1)$. Draw a smooth downward-opening parabola through them. The vertex is $(4,8)$. The graph increases and is concave down on $(-1,4)$.
+
+**Problem 3.** The second parabola opens downward and has vertex $(-2,5)$. It rises and flattens to the left of the vertex. The rate is positive and decreasing on $(-6,-2)$.
+
+## Exit Ticket Key
+
+One example is $y=x^3-3x$. Draw the curve rising to the relative maximum $(-1,2)$, falling through the inflection $(0,0)$ and reaching the relative minimum $(1,-2)$. Then draw it rising again. The graph changes from concave down to concave up at the origin. Accept equivalent labeled sketches.
+
+## Prerequisite check
+
+If the student uses the interval to the right of the vertex in Independent Practice Problem 3, check the vertex first.
+
+- **Check.** Which input makes $(x+5)^2$ zero? The input is $-5$.
+- **Model.** For $y=-(x+1)^2+6$, the vertex is $(-1,6)$. The curve rises toward the vertex from the left. The slope decreases toward zero.
+- **Retry.** On $[-8,2]$, where does $y=-(x+3)^2+9$ have a positive, decreasing rate? The answer is $(-8,-3)$.
+- **Return.** Repeat Independent Practice Problem 3. Check both the sign of the rate and its direction of change.

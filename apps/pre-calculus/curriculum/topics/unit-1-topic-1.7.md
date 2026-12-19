@@ -84,3 +84,38 @@
   - Independent Practice: Worksheet A Problems 1–9 (HA determination) and Problems 10–12 (limit statements).
   - Exit Evidence: "Does f(x) = (5x²+3)/(2x²−1) have a horizontal or slant asymptote? Write its equation."
   - CAP Reflection: "What adaptability move did you make when the function didn't fit the simplest case?"
+
+## Lesson answers
+
+Use these answers only for [Version 3](../modules/unit-01-polynomial-rational/lesson-1-7/lesson.md). Check the original response separately. A retry gives no automatic credit.
+
+## Guided Practice Key
+
+**Problem 1.** Both degrees are 2. The ratio of the leading coefficients gives the horizontal asymptote $y=5/2$. There is no slant asymptote.
+
+**Problem 2.** Divide the numerator and denominator by $x$. The ratio tends to $4/8=1/2$ at both ends.
+
+$$\lim_{x\to-\infty}g(x)=\frac12,\qquad\lim_{x\to\infty}g(x)=\frac12$$
+
+## Independent Practice Key
+
+**Problem 1.** Both degrees are 2. The leading coefficients are 3 and 2, so the horizontal asymptote is $y=3/2$.
+
+**Problem 2.** The denominator has degree 3 and the numerator has degree 2. The ratio tends to zero at both ends. The horizontal asymptote is $y=0$.
+
+**Problem 3.** The numerator degree exceeds the denominator degree by 1. Division gives $\frac{3x^2+1}{x-1}=3x+3+\frac4{x-1}$. The remainder term tends to zero at both ends. The slant asymptote is $y=3x+3$. There is no horizontal asymptote.
+
+## Exit Ticket Key
+
+The highest powers in both polynomials are $x^2$. The ratio of the leading coefficients is $-3/4$. Thus the asymptote is horizontal at $y=-3/4$.
+
+$$\lim_{x\to-\infty}q(x)=-\frac34,\qquad \lim_{x\to\infty}q(x)=-\frac34$$
+
+## Prerequisite check
+
+If the student omits the intercept in Independent Practice Problem 3, check polynomial division.
+
+- **Check.** Expand $(x-2)(x+2)$. The result is $x^2-4$.
+- **Model.** Divide $x^2+1$ by $x-2$. Subtract $x(x-2)$ to get $2x+1$. Subtract $2(x-2)$ to get 5. The quotient gives the line $y=x+2$.
+- **Retry.** Since $2x^2+5=(x+1)(2x-2)+7$, the slant asymptote of $(2x^2+5)/(x+1)$ is $y=2x-2$.
+- **Return.** Repeat Independent Practice Problem 3. Ask for the quotient and an explanation of why the remainder term tends to zero.

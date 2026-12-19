@@ -84,3 +84,54 @@ Students solve single exponential/log equations (3^(x+4) = 15, 4^(x+3) − 7 = 2
   - Independent Practice: Worksheet A problems 1–20 (single and multiple equations), Worksheet B problems 1–12 (common bases), Worksheet C problems 1–6 (inverses), problems 7–9 (inequalities).
   - Exit Evidence: "Solve log₃(2x−1) − log₃(x+3) = log₃4. Check for extraneous solutions."
   - CAP Reflection: "Why must you always check for extraneous solutions when solving log equations?"
+
+## Lesson answers
+
+Use these answers only for [Version 3](../modules/unit-02-exponential-logarithmic/lesson-2-13/lesson.md). Check the original response separately. A retry gives no automatic credit.
+
+## Guided Practice Key
+
+**Problem 1.**
+
+- **(a)** Take the base 3 logarithm. Since $x+4=\log_3(15)$, the solution is $x=\log_3(15)-4$.
+- **(b)** Use $1/8=(1/2)^3$. The base $1/2$ gives a decreasing function. Thus $x+1\le3$, or $x\le2$.
+
+**Problem 2.** Require $x+4>0$ and $5x-2>0$, so $x>2/5$. Combine the left side. Solve $3(x+4)=5x-2$ to get $x=7$. The arguments are positive and $3(11)=33$.
+
+**Problem 3.** Since $8=2^3$, equate the exponents $3(3x-2)=x+5$. Thus $8x=11$ and $x=11/8$.
+
+**Problem 4.** From $x=3^{y-2}+1$, obtain $y-2=\log_3(x-1)$. Thus $g^{-1}(x)=2+\log_3(x-1)$ for $x>1$. Its range is all real numbers.
+
+## Independent Practice Key
+
+**Problem 1.**
+
+- **(a)** $4^{x+3}=9$ gives $x=\log_4(9)-3$.
+- **(b)** Require $x>1$. Then $x-1=2^3=8$, so $x=9$.
+- **(c)** Require $x>0$. From $3\log_4(x)=-9$, get $\log_4(x)=-3$. Thus $x=4^{-3}=1/64$.
+- **(d)** Require $x>2$. The base $1/2$ reverses the inequality. Thus $x-2<(1/2)^{-2}=4$. The solution is $2<x<6$.
+
+**Problem 2.**
+
+- **(a)** Require $x>5/3$. The quotient rule gives $x+1=7(3x-5)$. Then $20x=36$, so $x=9/5$. The arguments $14/5$ and $2/5$ are positive. Their ratio is 7.
+- **(b)** Require $x>1/2$. Solve $2x-1=4(x+3)$ to get $x=-13/2$. Both original arguments are negative there. Reject the candidate. There is no real solution.
+
+**Problem 3.**
+
+- **(a)** Use $9=3^2$. Then $x-1=4x+10$, so $x=-11/3$.
+- **(b)** Use $4=2^2$. Then $4x-6=x$, so $x=2$.
+
+**Problem 4.** From $x=3\log(y+1)-2$, obtain $\log(y+1)=(x+2)/3$. Thus $k^{-1}(x)=10^{(x+2)/3}-1$. Its domain is all real numbers and its range is $(-1,\infty)$.
+
+## Exit Ticket Key
+
+Require $3x-2>0$ and $x+1>0$. The domain is $(2/3,\infty)$. The quotient rule gives $3x-2=5(x+1)$, so $x=-7/2$. At this input the arguments are $-25/2$ and $-5/2$. Both fail the positivity check. There is no real solution.
+
+## Prerequisite check
+
+If the student keeps the inequality direction in Independent Practice Problem 1(d), check powers with a base below 1.
+
+- **Check.** Compare $(1/3)^1$ and $(1/3)^2$. Since $1/3>1/9$, increasing the exponent lowers the output.
+- **Model.** For $\log_{1/3}(x)>1$, require $x>0$. The logarithm decreases, so $x<1/3$. Combine these to get $0<x<1/3$.
+- **Retry.** Solve $\log_{1/4}(x+1)\ge-1$. Require $x+1>0$ and $x+1\le4$. Thus $-1<x\le3$.
+- **Return.** Repeat Independent Practice Problem 1(d). Check both the domain and the inequality direction.

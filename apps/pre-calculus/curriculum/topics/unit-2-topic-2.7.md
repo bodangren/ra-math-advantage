@@ -79,3 +79,42 @@ Students evaluate compositions numerically (f(g(1)), g(f(0)), h(k(2)), f(f(−1)
   - Independent Practice: Worksheet A problems 1–15 (numerical and algebraic compositions).
   - Exit Evidence: "Let f(x) = 3x − 5 and g(x) = 2x + 1. Find f(g(x))."
   - CAP Reflection: "Why does order matter in function composition? Give an example where f(g(x)) ≠ g(f(x))."
+
+## Lesson answers
+
+Use these answers only for [Version 3](../modules/unit-02-exponential-logarithmic/lesson-2-7/lesson.md). Check the original response separately. A retry gives no automatic credit.
+
+## Guided Practice Key
+
+**Problem 1.**
+
+- **(a)** $g(1)=1-2+4=3$. Thus $f(g(1))=4(3)-5=7$.
+- **(b)** $h(0)=3(2)^0=3$. Thus $h(h(0))=3(2)^3=24$.
+- **(c)** Substitute the whole expression for $g$. Then $f(g(x))=4(x^2-2x+4)-5=4x^2-8x+11$.
+
+**Problem 2.** Work from right to left. First $k(2)=3-4=-1$. Then $g(-1)=1+2+4=7$ and $f(7)=23$. Thus $(f\circ g\circ k)(2)=23$. An answer of 11 can result from skipping $k$. Ask for the inner value to check.
+
+## Independent Practice Key
+
+**Problem 1.**
+
+- **(a)** $f(0)=-5$. Thus $g(f(0))=(-5)^2-2(-5)+4=39$.
+- **(b)** $k(2)=3-4=-1$. Thus $h(k(2))=3(2)^{-1}=3/2$.
+- **(c)** $f(-1)=-9$. Thus $f(f(-1))=4(-9)-5=-41$.
+
+**Problem 2.** Replace both inputs in $g$ with $4x-5$. Then $(g\circ f)(x)=(4x-5)^2-2(4x-5)+4=16x^2-48x+39$.
+
+**Problem 3.** Look up the inner output first. Since $g(3)=1$, $f(g(3))=f(1)=3$. Since $f(3)=5$, $g(f(3))=g(5)=1$. The order changes the output.
+
+## Exit Ticket Key
+
+Substitute $3x+4$ into $f$. Then $f(g(x))=5-2(3x+4)=-6x-3$. At $x=0$, the expression gives $-3$. Direct substitution gives $g(0)=4$ and $f(4)=5-8=-3$.
+
+## Prerequisite check
+
+If the student drops the middle term when expanding the square in Independent Practice Problem 2, check binomial multiplication.
+
+- **Check.** Expand $(x-2)(x-2)$. Both cross terms are $-2x$, so the result is $x^2-4x+4$.
+- **Model.** If $p(t)=t^2+1$, then $p(2x-3)=(2x-3)^2+1=4x^2-12x+10$.
+- **Retry.** For $q(t)=t^2-t$, find $q(3x+1)$. It is $(3x+1)^2-(3x+1)=9x^2+3x$.
+- **Return.** Repeat Independent Practice Problem 2. Check each substitution and both cross terms.

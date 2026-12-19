@@ -78,3 +78,36 @@ FRQ 3 (NO calculator): Subskills for 3.5: identifying a sinusoidal function from
 ## Additional Notes
 
 The distinction between periodic and sinusoidal is critical. A square wave or sawtooth wave is periodic but not sinusoidal. Only functions that are transformations of sin or cos qualify as sinusoidal. This distinction matters for modeling — sinusoidal models assume smooth oscillation, which is appropriate for tides and temperatures but not for discrete on/off cycles.
+
+## Lesson answers
+
+Use these answers only for [Version 3](../modules/unit-03-trigonometric-polar/lesson-3-5/lesson.md). Check the original response separately. A retry gives no automatic credit.
+
+## Guided Practice Key
+
+**Problem 1.** The midline is $y=(9+1)/2=5$. The amplitude is $(9-1)/2=4$.
+
+**Problem 2.** Sine falls from 1 toward 0. It is above the midline and concave down on $(\pi/2,\pi)$. Its slope becomes more negative. The graph becomes steeper.
+
+**Problem 3.** The identity $\cos\theta=\sin(\theta+\pi/2)$ gives a horizontal shift of sine. The positive zeros of $\sin(\theta^2)$ are $\sqrt{n\pi}$ for integers $n\ge1$. Their gaps shrink toward zero. A nonconstant sinusoid that crosses zero has a repeating pattern of gaps.
+
+## Independent Practice Key
+
+**Problem 1.** The graph bends downward above the midline and upward below it. **(a)** On $(0,\pi/2)$ it rises, is concave down and gets flatter. **(b)** On $(\pi/2,\pi)$ it falls, is concave down and gets steeper. **(c)** On $(\pi,3\pi/2)$ it falls, is concave up and gets flatter. **(d)** On $(3\pi/2,2\pi)$ it rises, is concave up and gets steeper.
+
+**Problem 2.** The midline is $y=(8+2)/2=5$. The amplitude is $(8-2)/2=3$. The next maximum follows the minimum by $\pi$ radians. This is half a cycle. The period is $2\pi$ radians and the frequency is $1/(2\pi)$ cycles per radian.
+
+**Problem 3.** The negative slope increases toward zero. The graph is concave up and below the midline. The function is approaching a minimum.
+
+## Exit Ticket Key
+
+If the graph is sinusoidal, the midline is $y=(15+3)/2=9$ and the amplitude is $(15-3)/2=6$. The data do not prove this shape. A triangular wave that repeats between 3 and 15 has the same extrema and has corners.
+
+## Prerequisite check
+
+If the student calls a falling graph concave down solely because it falls in Independent Practice Problem 1(c), check how the slope changes.
+
+- **Check.** Which slope is greater, $-5$ or $-2$? The greater slope is $-2$. It is less steep.
+- **Model.** As a slope changes from $-5$ to $-2$, the graph still falls. If the slope increases throughout the interval, the graph is concave up.
+- **Retry.** A smooth curve has a slope that decreases steadily from $-1$ to $-4$. Describe the behavior. It falls, becomes steeper and is concave down.
+- **Return.** Repeat Independent Practice Problem 1(c). Ask what happens to the slope as sine approaches its minimum.

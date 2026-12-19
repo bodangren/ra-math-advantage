@@ -91,3 +91,40 @@
   - Independent Practice: Worksheet A Problem 2 (Amazon stock — full model construction and interpretation) and Problem 5 (UK doctors — linear regression with extrapolation).
   - Exit Evidence: "A cubic model predicts the population will be negative in 2080. What does this tell you about the model's appropriateness?"
   - CAP Reflection: "What persistence move did you make when the residual plot revealed a pattern?"
+
+## Lesson answers
+
+Use these answers only for [Version 3](../modules/unit-01-polynomial-rational/lesson-1-14/lesson.md). Check the original response separately. A retry gives no automatic credit.
+
+## Guided Practice Key
+
+**Problem 1.** Fit a cubic by least squares using all five input and index pairs. The displayed coefficients below are rounded.
+
+$$N(t)\approx0.001558017t^3-0.097808594t^2+1.761711452t+12.401201174$$
+
+Use the calculator’s stored model at $t=1967-1960=7$. The prediction is about $20.47496009$, or **20.47 index points**. Since 7 lies between 0 and 37, this is interpolation.
+
+**Problem 2.** The input 16 is within $[0,35]$, so this is interpolation. The residual is $168.61-159.40=9.21$ dollars. The positive residual means the model underestimated the recorded price by 9.21 dollars.
+
+**Problem 3.** A population cannot be negative. Reject the prediction for 2080. Restrict the model to a range where the predictions are plausible and agree with observations. The failure in 2080 alone does not rule out a useful fit over the original interval.
+
+## Independent Practice Key
+
+**Problem 1.** The estimate is $W(3)=0.185(3)+3.545=4.100$ kilograms. This is extrapolation because 3 is below 4. It is only one week outside the data range. The earlier growth rate may differ. Check an earlier measurement before relying on the prediction.
+
+**Problem 2.** The prediction of 95,000 voters is 15 years beyond the final observation. A quadratic eventually increases or decreases without bound. The number of registered voters cannot be negative or exceed the eligible population. The forecast may be plausible in 2035, but the data range alone cannot establish this. Ask for recent counts and an estimate of the eligible population.
+
+**Problem 3.** The input is $2021-1988=33$. The prediction is $1.06(33)+23.8=58.78$ percent. The residual is $55-58.78=-3.78$ percentage points. The model overestimates by 3.78 percentage points. The prediction is eight years beyond the data. Check recent residuals. One error cannot establish a trend. The line eventually exceeds 100 percent, so it cannot remain appropriate indefinitely.
+
+## Exit Ticket Key
+
+The prediction is $P(9)=68+4(9)=104$ percent. Year 9 is outside $[0,5]$, so the model extrapolates. The percentage of seats filled cannot exceed 100 percent. Reject the prediction for year 9.
+
+## Prerequisite check
+
+If the student reports a positive residual in Independent Practice Problem 3, check the subtraction order.
+
+- **Check.** Calculate $43-47$. The difference is $-4$.
+- **Model.** Subtract the prediction from the observation. With an observation of 39 percent and a prediction of 41 percent, the residual is $-2$ percentage points. The model overestimates.
+- **Retry.** A model predicts 62.5 percent. The observed value is 59 percent. Find and explain the residual. It is $59-62.5=-3.5$ percentage points. The prediction is too high.
+- **Return.** Repeat Independent Practice Problem 3. Check the year conversion, signed residual, units and range of validity.

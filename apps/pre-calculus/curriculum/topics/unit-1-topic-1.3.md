@@ -78,3 +78,34 @@
   - Independent Practice: Worksheet A Problems 1–6 (identify function type from tables).
   - Exit Evidence: "Given x: 2, 4, 6, 8 → f(x): 3, 7, 13, 21. Could f be quadratic? Justify using differences."
   - CAP Reflection: "What persistence move did you make when the differences didn't form an obvious pattern?"
+
+## Lesson answers
+
+Use these answers only for [Version 3](../modules/unit-01-polynomial-rational/lesson-1-3/lesson.md). Check the original response separately. A retry gives no automatic credit.
+
+## Guided Practice Key
+
+**Problem 1.** Each input step is 2. The first differences are $5,3,1,-1$. The second differences are $-2,-2,-2$. A concave-down quadratic could fit.
+
+**Problem 2.** Each input step is 2. The differences $4,6,8$ give second differences $2,2$. A concave-up quadratic could fit.
+
+## Independent Practice Key
+
+**Problem 1.** The input steps are all 2. The differences $-3,1,5,9$ vary, so a linear model cannot fit every point. The second differences $4,4,4$ are constant and nonzero. A quadratic can fit.
+
+**Problem 2.** The constant function $m(x)=-2$ fits all five outputs. It is a linear model with slope 0. The samples alone do not determine the function between inputs.
+
+**Problem 3.** The average rates are $2/2=1$, $1/2=0.5$ and $0/2=0$. They decrease over equal steps. The given quadratic model is concave down.
+
+## Exit Ticket Key
+
+Each input step is 3. The first differences are $7,3,-1$. The second differences are $-4,-4$. A quadratic could fit all four points. The negative second differences indicate concave down.
+
+## Prerequisite check
+
+If the student calls the graph in Independent Practice Problem 3 concave up because the outputs rise, check the change in rates.
+
+- **Check.** Find the average rate from $(1,4)$ to $(3,10)$. It is $(10-4)/(3-1)=3$.
+- **Model.** Over equal steps, positive rates of 6 and 2 indicate a rise that slows. The second rate is smaller.
+- **Retry.** A quadratic has outputs $-4,2,6,8$ at $0,2,4,6$. The rates are $3,2,1$. They decrease, so the graph is concave down.
+- **Return.** Repeat Independent Practice Problem 3. Ask the student to compare all three rates and justify the concavity.

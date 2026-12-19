@@ -79,3 +79,36 @@ The tangent function has no amplitude in the traditional sense — it is unbound
 Exact tangent values at standard angles derive from sin/cos: tan(π/6) = sin(π/6)/cos(π/6) = (1/2)/(√3/2) = √3/3. Students should be comfortable computing these from known sin/cos values rather than memorizing separately. The quiz after Topic 3.8 tests period, asymptote, and exact value skills for tangent.
 
 Tangent has period π rather than 2π because the terminal ray reaches a vertical position (undefined slope) twice per full revolution — at π/2 and 3π/2 — and the slope pattern between these asymptotes repeats.
+
+## Lesson answers
+
+Use these answers only for [Version 3](../modules/unit-03-trigonometric-polar/lesson-3-8/lesson.md). Check the original response separately. A retry gives no automatic credit.
+
+## Guided Practice Key
+
+**Problem 1.** Tangent repeats after $\pi$ radians. The period is $\pi/2$. Set $2\theta-\pi=\pi/2+k\pi$. The vertical asymptotes are $\theta=3\pi/4+k\pi/2$ for integers $k$.
+
+**Problem 2.** Divide sine by cosine. At $\pi/6$, $(1/2)/(\sqrt3/2)=\sqrt3/3$. At $\pi/4$, $(\sqrt2/2)/(\sqrt2/2)=1$. At $\pi/3$, $(\sqrt3/2)/(1/2)=\sqrt3$.
+
+**Problem 3.** At $3\pi/2$, sine is $-1$ and cosine is 0. The quotient $-1/0$ is undefined.
+
+## Independent Practice Key
+
+**Problem 1.** Use $\pi/|b|$ for the coefficient $b$ of $\theta$ in the argument. **(a)** $\pi/3$. **(b)** $\pi/(1/4)=4\pi$. **(c)** $\pi/\pi=1$ radian.
+
+**Problem 2.** The argument must be $\pi/2+k\pi$ for an integer $k$. **(a)** $2\theta=\pi/2+k\pi$ gives $\theta=\pi/4,3\pi/4,5\pi/4,7\pi/4$. **(b)** $\theta/2=\pi/2+k\pi$ gives only $\theta=\pi$ in the interval.
+
+**Problem 3.** Reduce the arguments modulo $\pi$ to $-\pi/6,-\pi/4,-\pi/3,-\pi/3,-\pi/6,0$. In order, the tangent values are $-\sqrt3/3,-1,-\sqrt3,-\sqrt3,-\sqrt3/3,0$.
+
+## Exit Ticket Key
+
+The period is $\pi/4$ because an increase of $\pi/4$ in $\theta$ adds $\pi$ to the argument. Set $4\theta-\pi/3=\pi/2+k\pi$. The vertical asymptotes are $\theta=5\pi/24+k\pi/4$ for integers $k$. The outside multiplier and vertical shift do not change these locations.
+
+## Prerequisite check
+
+If the student lists only $\theta=\pi/2$ for Independent Practice Problem 2(a), check how the student solves for the angle.
+
+- **Check.** Solve $2u=3\pi/2$. Divide both sides by 2 to get $u=3\pi/4$.
+- **Model.** For $\tan(3u)$, set $3u=\pi/2+k\pi$. Divide both terms by 3 to get $u=\pi/6+k\pi/3$ for integers $k$.
+- **Retry.** Find the asymptotes of $\tan(4u)$ on $[0,\pi)$. The rule $u=\pi/8+k\pi/4$ gives $\pi/8,3\pi/8,5\pi/8,7\pi/8$.
+- **Return.** Repeat Independent Practice Problem 2(a). Check the first asymptote and the spacing of the others.

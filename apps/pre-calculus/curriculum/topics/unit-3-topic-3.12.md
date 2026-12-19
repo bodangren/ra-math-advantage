@@ -80,3 +80,36 @@ FRQ 4 (Symbolic Manipulations, NO calculator): Subskills for 3.12: applying Pyth
 ## Additional Notes
 
 The matching activity in Worksheet B is a high-engagement format: each simplified expression maps to exactly one answer from a fixed set (A through H). This constraint forces students to verify their work — if two expressions simplify to the same answer, something is wrong. The activity also reveals common patterns: tan²θ − sec²θ always equals −1 (from the Pythagorean identity rearranged), and (sin θ − cos θ)² + (sin θ + cos θ)² always equals 2 (expanding both squares gives sin²θ − 2 sin θ cos θ + cos²θ + sin²θ + 2 sin θ cos θ + cos²θ = 2(sin²θ + cos²θ) = 2).
+
+## Lesson answers
+
+Use these answers only for [Version 3](../modules/unit-03-trigonometric-polar/lesson-3-12/lesson.md). Check the original response separately. A retry gives no automatic credit.
+
+## Guided Practice Key
+
+**Problem 1.** Use $\cos^2\theta=1-\sin^2\theta=1-9/25=16/25$. The square has the same value in both possible quadrants.
+
+**Problem 2.** Replace $1-\cos^2 x$ with $\sin^2 x$. Then $\sin^2 x/\cos^2 x=\tan^2 x$ for $\cos x\ne0$.
+
+**Problem 3.** The square expands to $\sin^2 x+2\sin x\cos x+\cos^2 x$. The two squares sum to 1. The result is $1+2\sin x\cos x=1+\sin(2x)$ for all real $x$.
+
+## Independent Practice Key
+
+**Problem 1.** For $g$, $\tan x\sec x=\sin x/\cos^2 x=\sin x/(1-\sin^2 x)$ with $\cos x\ne0$. For $h$, $(1-\sin^2 x)/\sin^2 x=\cos^2 x/\sin^2 x=\cot^2 x$ with $\sin x\ne0$. For $f$, $(\sec^2 x-1)/\sin^2 x=\tan^2 x/\sin^2 x=1/\cos^2 x=\sec^2 x$. Keep both restrictions $\sin x\ne0$ and $\cos x\ne0$.
+
+**Problem 2.** **(a)** $\cot^2\theta-\csc^2\theta=-1$ since $\csc^2\theta=1+\cot^2\theta$. Require $\sin\theta\ne0$. **(b)** The cross terms cancel. The sum is $2(\sin^2\theta+\cos^2\theta)=2$ for all real $\theta$. **(c)** $\tan^2\theta/(1+\tan^2\theta)=\tan^2\theta/\sec^2\theta=\sin^2\theta$. Keep $\cos\theta\ne0$.
+
+**Problem 3.** Apply the cosine sum identity. The result is $\cos(\pi/8+\pi/16)=\cos(3\pi/16)$.
+
+## Exit Ticket Key
+
+Factor out 3. Then $3(\sec^2\theta-\tan^2\theta)=3$. The domain excludes $\theta=\pi/2+k\pi$ for integers $k$ because $\cos\theta$ must be nonzero. The identity $2\sin u\cos u=\sin(2u)$ gives $\sin(\pi/5)$.
+
+## Prerequisite check
+
+If the student accepts $x=0$ for $f$ in Independent Practice Problem 1, check how the student retains a restriction after cancellation.
+
+- **Check.** Simplify $(u-2)/(u-2)$. The answer is 1 only when $u\ne2$. At 2 the original denominator is zero.
+- **Model.** In $\sin t\cos t/\sin t$, record $\sin t\ne0$ first. Then cancel $\sin t$ to get $\cos t$ on that domain.
+- **Retry.** Simplify $\cot t/\cos t$. Use $(\cos t/\sin t)/\cos t=\csc t$. Retain $\sin t\ne0$ and $\cos t\ne0$.
+- **Return.** Repeat Independent Practice Problem 1 for $f$. Ask the student to list the exclusions before cancelling.

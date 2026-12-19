@@ -84,3 +84,42 @@ Students classify sequences from tables and lists as arithmetic, geometric, or n
   - Independent Practice: Worksheet A problems 1–12 (arithmetic) and 13–18 (geometric), including two-term problems like g_3 = −2 and g_6 = 128.
   - Exit Evidence: "Let a_n be arithmetic with a_5 = 7 and a_3 = −9. Find a_n."
   - CAP Reflection: "Why can't we connect the dots when graphing a sequence? How does this relate to the domain?"
+
+## Lesson answers
+
+Use these answers only for [Version 3](../modules/unit-02-exponential-logarithmic/lesson-2-1/lesson.md). Check the original response separately. A retry gives no automatic credit.
+
+## Guided Practice Key
+
+**Problem 1.**
+
+- **(a)** Arithmetic. Each difference is $-5$, so $d=-5$.
+- **(b)** Geometric. Each ratio is $-2$, so $r=-2$.
+- **(c)** Neither. The first two differences are 2 and $-1$. The first two ratios are 3 and $2/3$.
+
+**Problem 2.** Four steps give $d=(9-7)/(6-2)=1/2$. Thus $a_n=7+(n-2)/2=6+n/2$ and $a_{24}=6+12=18$.
+
+## Independent Practice Key
+
+**Problem 1.** The terms halve. This is geometric with $r=1/2$. Starting at index 1 gives $g_n=-16(1/2)^{n-1}$.
+
+**Problem 2.** Use $g_n=5(-2)^{n-1}$. Five factors give $g_6=5(-2)^5=-160$.
+
+**Problem 3.** Since $r^5=1.5/48=1/32$, the ratio is $1/2$. Thus $g_n=48(1/2)^{n-2}$ and $g_{10}=48/256=3/16$.
+
+**Problem 4.** The ratio is $s_{n+1}/s_n=(2\cdot3^{n+1})/(2\cdot3^n)=3$. The sequence is geometric.
+
+**Problem 5.** The difference is $d=(7-(-9))/(5-3)=8$. Thus $a_n=7+8(n-5)=8n-33$ and $a_{20}=160-33=127$.
+
+## Exit Ticket Key
+
+The difference is $(-1-11)/(6-2)=-3$. Use $a_n=11-3(n-2)=17-3n$. Check $a_2=17-6=11$ and $a_6=17-18=-1$.
+
+## Prerequisite check
+
+If the student uses $1/32$ as the common ratio in Independent Practice Problem 3, check the step count.
+
+- **Check.** How many steps connect indices 4 and 7? There are $7-4=3$.
+- **Model.** For a geometric sequence with $g_4=2$ and $g_7=54$, solve $r^3=54/2=27$. Thus $r=3$.
+- **Retry.** Find the ratio for $g_2=81$ and $g_5=3$. Then $r^3=3/81=1/27$, so $r=1/3$.
+- **Return.** Repeat Independent Practice Problem 3. Check the step count in both the formula and the tenth term.

@@ -78,3 +78,36 @@ FRQ 4 (Symbolic Manipulations, NO calculator): Subskills for 3.14: matching pola
 ## Additional Notes
 
 Common polar curve types on the AP exam: rose curves r = a sin(nθ) or r = a cos(nθ) (n petals if n is odd, 2n petals if n is even), limaçons r = a + b sin θ or r = a + b cos θ (with or without inner loops depending on |a| vs |b|), circles r = a, and spirals r = θ. Recognizing the type from the equation structure narrows answer choices quickly.
+
+## Lesson answers
+
+Use these answers only for [Version 3](../modules/unit-03-trigonometric-polar/lesson-3-14/lesson.md). Check the original response separately. A retry gives no automatic credit.
+
+## Guided Practice Key
+
+**Problem 1.** The arguments $2\theta$ are $0,\pi/2,\pi$. Multiply their cosines by 3. The signed radii are $3,0,-3$, respectively.
+
+**Problem 2.** The angular coefficient 4 is even. The rose has $2(4)=8$ petals.
+
+**Problem 3.** Choose $r=2+2\cos\theta$. At $\theta=0$ it gives the maximum radius 4 on the positive horizontal axis. At $\pi$ it gives the cusp at the origin. The minus sign would reverse the direction.
+
+## Independent Practice Key
+
+**Problem 1.** In order, the graphs are a three-petal rose, a limaçon with an inner loop, an eight-petal rose and part of an Archimedean spiral. The odd coefficient 3 gives three petals. The negative sign reverses their directions. The sine term of amplitude 2 exceeds the offset 1, so the radius changes sign. The even coefficient 4 gives eight petals. For the spiral, the radius increases from 0 to $3\pi/2$ in three quarters of a turn.
+
+**Problem 2.** At $\pi/2,3\pi/4,\pi$ the radii are $-6,0,6$. From $(0,-6)$, the negative radius traces the right half of the lower petal through quadrant IV to the origin. The positive radius then traces the upper half of the left petal through quadrant II to $(-6,0)$.
+
+**Problem 3.** The radius increases from $-6$ at $3\pi/4$ to 0 at $\pi$. Add $\pi$ to the input angle while the radius is negative. The direction runs from $7\pi/4$ toward $2\pi$. From $(3\sqrt2,-3\sqrt2)$ the graph follows the half of the lower-right petal nearest the positive horizontal axis to the origin.
+
+## Exit Ticket Key
+
+Since 3 is odd, the cosine rose has three petals of length $a$. The identity $\sin(3\theta)=\cos(3(\theta-\pi/6))$ shows that the sine rose is the same shape rotated counterclockwise by $\pi/6$. The petal count and length stay the same.
+
+## Prerequisite check
+
+If the student draws only in quadrant II for Independent Practice Problem 2, check the effect of a negative radius.
+
+- **Check.** Where is $(-2,\pi/2)$? Move 2 units opposite the upward ray to $(0,-2)$.
+- **Model.** For $(-4,2\pi/3)$, add $\pi$ to the angle and change the radius to 4. The point $(4,5\pi/3)$ is in quadrant IV.
+- **Retry.** Describe $r=2\cos(2\theta)$ on $[\pi/4,\pi/2]$. The radius falls from 0 to $-2$. The curve runs from the origin through quadrant III to $(0,-2)$ along the left half of the lower petal.
+- **Return.** Repeat Independent Practice Problem 2. Ask the student to mark the zero and draw each part in the correct quadrant.

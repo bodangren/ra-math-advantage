@@ -77,3 +77,34 @@
   - CAP Reflection: "What courage move did you make when the numbers looked messy?"
   - Pacing: 2 class periods. Notes take 1 period; Worksheets A and B take 1 period.
   - Assessment: Included in Quiz 1.1–1.3 and Review 1.1–1.3 station block.
+
+## Lesson answers
+
+Use these answers only for [Version 3](../modules/unit-01-polynomial-rational/lesson-1-2/lesson.md). Check the original response separately. A retry gives no automatic credit.
+
+## Guided Practice Key
+
+**Problem 1.** The endpoints give $g(2)=-1$ and $g(6)=11$. The average rate is $(11-(-1))/(6-2)=3$.
+
+**Problem 2.** The average rate is $(58-72)/(7-3)=-3.5$ degrees Fahrenheit per hour. The temperature fell by an average of 3.5 degrees Fahrenheit per hour over these four hours.
+
+## Independent Practice Key
+
+**Problem 1.** Use $f(1)=3$ and $f(3)=15$. The average rate is $(15-3)/(3-1)=6$. On this interval, the output increases by 6 units per input unit on average.
+
+**Problem 2.** The average rate is $(150-30)/(4-1)=40$ miles per hour. On average, the distance from home increased by 40 miles each hour. The endpoints alone do not give the total distance driven.
+
+**Problem 3.** The input change is 3. The output change is $-4(3)=-12$. Thus $k(5)=10-12=-2$.
+
+## Exit Ticket Key
+
+The tank holds $V(1)=74$ liters and $V(5)=50$ liters. The average rate is $(50-74)/(5-1)=-6$ liters per minute. The negative sign means the volume decreases.
+
+## Prerequisite check
+
+If the student subtracts 4 only once in Independent Practice Problem 3, check the relation between rate and total change.
+
+- **Check.** At 5 liters per minute for 4 minutes, how much water enters? The total is $5(4)=20$ liters.
+- **Model.** A rate of $-3$ over $[1,6]$ gives a change of $-3(6-1)=-15$. Add that change to the starting output.
+- **Retry.** Suppose $r(4)=18$ and the average rate on $[4,8]$ is $-2$. Then $r(8)=18-2(4)=10$.
+- **Return.** Ask for $k(5)$ in Independent Practice Problem 3. Check the interval width, output change and final value separately.

@@ -83,3 +83,54 @@ Students plot points on semi-log axes (A(0,5), B(1,300), C(2,20), D(3,150), E(4,
   - Independent Practice: Worksheet A problems 1–10 (plotting, identification, model writing, conversion, residuals).
   - Exit Evidence: "x: 10,20,30,40,50 → g(x): 30,90,270,810,2430. Would this data appear linear on a semi-log plot? Why?"
   - CAP Reflection: "Why does exponential data appear linear on a semi-log plot? What happens to the y-values when you use a log scale?"
+
+## Lesson answers
+
+Use these answers only for [Version 3](../modules/unit-02-exponential-logarithmic/lesson-2-15/lesson.md). Check the original response separately. A retry gives no automatic credit.
+
+## Guided Practice Key
+
+**Problem 1.** Use a linear horizontal axis. On the vertical axis, place 1, 10, 100 and 1000 at equal intervals. Use the base 10 logarithm to locate each height above the mark for 1. Keep the original output labels.
+
+| Point | Horizontal coordinate | Output | Height in intervals |
+|---|---:|---:|---:|
+| A | 0 | 200 | 2.301 |
+| B | 1 | 25 | 1.398 |
+| C | 2 | 7 | 0.845 |
+| D | 3.2 | 800 | 2.903 |
+| E | 4.6 | 1.5 | 0.176 |
+
+**Problem 2.** Yes to both. For each unit input step, $15/5=45/15=135/45=405/135=3$. Thus $f(x)=5\cdot3^x$. Its semi-log equation $\log(f(x))=\log(5)+x\log(3)$ is linear.
+
+**Problem 3.** The slope is $m=(\log(800)-\log(10))/(4-1)=\log(80)/3$. The intercept is $c=1-m$. Thus $\log(y)=1+(\log(80)/3)(x-1)$. The base is $b=80^{1/3}$ and $a=10/b$. The exponential model is $y=(10/80^{1/3})(80^{1/3})^x$.
+
+## Independent Practice Key
+
+**Problem 1.** The input step is 1 in each table.
+
+- **(a)** Yes. Doubling the output adds $\log(2)$ to each height.
+- **(b)** No. The ratios $5/2,10/5,17/10$ vary, so the height changes vary.
+- **(c)** Yes. Halving the output subtracts $\log(2)$ from each height.
+
+**Problem 2.** The intercept is $\log(5)$. The slope is $(\log(40)-\log(5))/3=\log(8)/3=\log(2)$. Thus $\log(y)=\log(5)+x\log(2)$ and $y=5\cdot2^x$.
+
+**Problem 3.**
+
+- **(a)** The ratios $18/2=162/18=1458/162=13122/1458=9$ apply to input steps of 2. Thus $b^2=9$ and $b=3$.
+- **(b)** The slope is $\log(9)/2=\log(3)$. Use $(1,2)$ to get $\log(y)=\log(2)+(x-1)\log(3)$.
+- **(c)** Exponentiate to obtain $y=2\cdot3^{x-1}=(2/3)3^x$.
+
+**Problem 4.** Equal vertical intervals have constant differences $\log(y_2)-\log(y_1)=\log(y_2/y_1)$. This requires a constant ratio of outputs. The marks 1, 10, 100 and 1000 have ratio 10.
+
+## Exit Ticket Key
+
+Each input step of 3 halves the output. The height change is always $\log(1/2)$, so the points lie on a descending line. The exponential model is $y=320(1/2)^{x/3}$. The one-unit factor is $(1/2)^{1/3}$.
+
+## Prerequisite check
+
+If the student uses 9 as the one-unit factor in Independent Practice Problem 3, check how many input steps the ratio spans.
+
+- **Check.** Count the unit steps from 4 to 6. There are $6-4=2$ steps.
+- **Model.** A positive factor repeated twice produces a multiplier of 16. Solve $b^2=16$ to get $b=4$.
+- **Retry.** An exponential model passes through $(0,2)$ and $(3,250)$. Find the one-unit factor. Since $b^3=250/2=125$, the factor is 5.
+- **Return.** Repeat Independent Practice Problem 3. Check the one-unit factor, slope and initial value.

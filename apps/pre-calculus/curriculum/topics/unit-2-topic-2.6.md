@@ -46,6 +46,24 @@ A curve in a residual plot alone cannot establish which model to use.
 3. See Example 2 in the lesson for the complete residual table. The maximum absolute errors on weeks 3 through 6 are 53.3, 29.3, and 0.2 square meters, respectively.
 4. Choose the exponential model on this interval. The patch cannot expand indefinitely in a finite space.
 
+## Free-Response Question (FRQ) Expectations
+
+- For 2.6.A, require three equations and work that connects each coefficient to the data. Accept equivalent forms.
+- For 2.6.B, require correctly labeled plots, a residual calculation, and a decision that uses error size and context.
+- If the equations are incorrect, supply the correct models for a separate validation check. Record the two results separately.
+- If a student reverses the sign, ask which amount is larger, the observed value or the prediction. Repeat the subtraction with units.
+- If a student uses the full two-step ratio as the base, ask for the factor whose square equals that ratio. Then retry the original fit.
+
+## App-Build Notes
+
+- Use the `lesson-written-response` componentKey for the worked and guided tasks. The teacher reviews the written work.
+- The independent practice candidate covers validation in Problem 2. Review construction in Problem 1 separately.
+- Allow a graphing calculator. Keep full precision until the final subtraction.
+
+## Lesson answers
+
+Use these answers only for [Version 2](../modules/unit-02-exponential-logarithmic/lesson-2-6/lesson.md). Check the original response separately. A retry gives no automatic credit.
+
 ## Guided Practice Key
 
 **Problem 1 (2.6.A).** The first three areas are 4, 6, and 9 square meters.
@@ -94,19 +112,16 @@ The residuals in order are -0.08, 0.11, -0.1, 0.19, -0.12.
 They alternate around zero. They show no sustained trend or clear curvature. The line is plausible on this interval.
 Accept a concern about the alternating signs if the student explains why more observations would help.
 
-**Exit ticket.** The residual is $21.4-21=0.4$ liters. The absolute error is 0.4 liters.
+## Exit Ticket Key
+
+ The residual is $21.4-21=0.4$ liters. The absolute error is 0.4 liters.
 The crew would lack 0.4 liters. One observation cannot show an interval pattern.
 
-## Free-Response Question (FRQ) Expectations
+## Prerequisite check
 
-- For 2.6.A, require three equations and work that connects each coefficient to the data. Accept equivalent forms.
-- For 2.6.B, require correctly labeled plots, a residual calculation, and a decision that uses error size and context.
-- If the equations are incorrect, supply the correct models for a separate validation check. Record the two results separately.
-- If a student reverses the sign, ask which amount is larger, the observed value or the prediction. Repeat the subtraction with units.
-- If a student uses the full two-step ratio as the base, ask for the factor whose square equals that ratio. Then retry the original fit.
+If the student predicts a surplus when the observed amount exceeds the prediction, check the order of subtraction.
 
-## App-Build Notes
-
-- Use the `lesson-written-response` componentKey for the worked and guided tasks. The teacher reviews the written work.
-- The independent practice candidate covers validation in Problem 2. Review construction in Problem 1 separately.
-- Allow a graphing calculator. Keep full precision until the final subtraction.
+- **Check.** A prediction is 12 liters. The crew uses 10 liters. Compute the residual. The answer is $10-12=-2$ liters.
+- **Model.** For an order of 7 liters and actual use of 8.5 liters, $8.5-7=1.5$ liters. A positive residual means a shortage when the order matches the prediction.
+- **Retry.** A model predicts 13.8 liters. The crew uses 13.1 liters. The residual is $13.1-13.8=-0.7$ liter. There is 0.7 liter left.
+- **Return.** Repeat the exit ticket. Require the signed residual, absolute error and effect on the order. Check the reason that a single observation cannot validate a model.

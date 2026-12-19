@@ -4,6 +4,7 @@ import { LessonMarkdownRenderer } from "@math-platform/lesson-renderer";
 import { ResponseGradeForm } from "@/components/course/TeacherCourse";
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
+import { teacherKey } from "./teacherKey";
 
 export default async function TeacherResponses({
   params,
@@ -43,28 +44,39 @@ export default async function TeacherResponses({
             </Link>
           )}
           {result.page.length === 0 && <p>No written responses on this page.</p>}
-          {result.page.map((row) => (
-            <article key={row._id} className="rounded-panel border border-subtle p-4 my-6">
-              <h2>
-                {row.lessonTitle} — {row.phaseTitle}
-              </h2>
-              <p>
-                {row.version === null ? "Version unavailable" : `Version ${row.version}`} ·{" "}
-                {new Date(row.createdAt).toUTCString()}
-              </p>
-              <h3 className="mt-4">Original prompt</h3>
-              {row.prompts.length === 0 && <p>No written prompt is available for this phase.</p>}
-              {row.prompts.map((prompt, index) => (
-                <LessonMarkdownRenderer key={index} content={prompt} />
-              ))}
-              <h3 className="mt-4">Student response</h3>
-              <p className="whitespace-pre-wrap break-words">{row.response}</p>
-              <p>
-                {row.score === undefined ? "Awaiting review" : `Score ${row.score}/${row.maxScore}`}
-              </p>
-              <ResponseGradeForm response={row} />
-            </article>
-          ))}
+          {result.page.map((row) => {
+            const key = teacherKey(row);
+            return (
+              <article key={row._id} className="rounded-panel border border-subtle p-4 my-6">
+                <h2>
+                  {row.lessonTitle} — {row.phaseTitle}
+                </h2>
+                <p>
+                  {row.version === null ? "Version unavailable" : `Version ${row.version}`} ·{" "}
+                  {new Date(row.createdAt).toUTCString()}
+                </p>
+                <h3 className="mt-4">Original prompt</h3>
+                {row.prompts.length === 0 && <p>No written prompt is available for this phase.</p>}
+                {row.prompts.map((prompt, index) => (
+                  <LessonMarkdownRenderer key={index} content={prompt} />
+                ))}
+                <h3 className="mt-4">Student response</h3>
+                <p className="whitespace-pre-wrap break-words">{row.response}</p>
+                {key && (
+                  <details className="my-4 rounded-panel border border-subtle p-3">
+                    <summary className="cursor-pointer font-semibold">Teacher key</summary>
+                    <LessonMarkdownRenderer content={key} />
+                  </details>
+                )}
+                <p>
+                  {row.score === undefined
+                    ? "Awaiting review"
+                    : `Score ${row.score}/${row.maxScore}`}
+                </p>
+                <ResponseGradeForm response={row} />
+              </article>
+            );
+          })}
           {!result.isDone && (
             <Link
               href={`${path}?cursor=${encodeURIComponent(result.continueCursor)}`}

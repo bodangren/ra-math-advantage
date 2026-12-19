@@ -78,3 +78,36 @@ The gear problem (Worksheet A Problem 17) is a common error trap: point P starts
 Sinusoidal regression in Problem 21 uses a calculator with 16 iterations to fit a sinusoidal curve to data: F(t) values at t = 1, 3, 4, 7, 9, 11. Students find F(6) by evaluating the regression equation. This connects to AP exam expectations for data modeling.
 
 The quiz after Topics 3.6–3.7 tests both transformation identification and context-based modeling, combining all skills from the sinusoidal function unit.
+
+## Lesson answers
+
+Use these answers only for [Version 3](../modules/unit-03-trigonometric-polar/lesson-3-7/lesson.md). Check the original response separately. A retry gives no automatic credit.
+
+## Guided Practice Key
+
+**Problem 1.** One turn takes $8/4=2$ seconds. The angle changes by $\pi$ radians per second in magnitude. With the center at $x=0$, the maximum is 10 feet at $t=0$. Use $x(t)=10\cos(\pi t)$ feet.
+
+**Problem 2.** With $a>0$, the amplitude is $a=(70-52)/2=9$ and the midline height is $d=(70+52)/2=61$ in the given height units.
+
+**Problem 3.** At the minimum, sine equals $-1$. Solve $\pi(m-4)/6=-\pi/2$ to get $m=1$, January. The temperature is $61.2-25.7=35.5$ degrees Fahrenheit.
+
+## Independent Practice Key
+
+**Problem 1.** Two rotations per second give $4\pi$ radians per second. Use $h(t)=2\sin(4\pi t-\pi/2)+3$ inches. The handle starts at 1 inch and reaches 5 inches after half a turn, or $1/4$ second.
+
+**Problem 2.** At day 172 the cosine equals 1, so the maximum is $12.250+2.715=14.965$ hours. The next minimum is half a cycle later at $172+\pi/0.017\approx356.8$, about day 357. The minimum is $12.250-2.715=9.535$ hours.
+
+**Problem 3.** The amplitude is 3.2 output units. The angle increases by 0.52 radians per input unit. The midline is 8.3 output units. At $t=1$ the model gives $3.2(1)+8.3=11.5$. It overestimates the observation of 11.4 by 0.1 unit. At $t=3,6,8,11$ the predictions are about $9.92,5.56,5.49,9.80$. The largest absolute error in the table is about 0.71 unit at $t=8$.
+
+## Exit Ticket Key
+
+The period is $8/4=2$ seconds. Use $h(t)=15+10\cos(\pi t)$ feet. The height starts at 25 feet and falls to 5 feet after 1 second. Accept equivalent forms.
+
+## Prerequisite check
+
+If the student uses rotations per second as the coefficient of time in Independent Practice Problem 1, check the unit conversion.
+
+- **Check.** How many radians are in three full turns? Multiply $3(2\pi)=6\pi$ radians.
+- **Model.** A wheel completes five turns in 10 seconds. Multiply $5/10$ turns per second by $2\pi$ radians per turn to get $\pi$ radians per second.
+- **Retry.** A point starts at the bottom of a wheel of radius 3 meters. The center is 7 meters high. The wheel turns uniformly three times per second. Write a sine model. Use $h(t)=3\sin(6\pi t-\pi/2)+7$ meters for $t$ seconds. Its initial height is 4 meters.
+- **Return.** Repeat Independent Practice Problem 1. Check the initial height and the time for one full turn.

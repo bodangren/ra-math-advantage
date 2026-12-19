@@ -79,3 +79,42 @@ Students rewrite exponential expressions in equivalent general form y = a·b^x u
   - Independent Practice: Worksheet A problems 1–15 (rewriting and MC equivalence).
   - Exit Evidence: "Rewrite f(x) = 3^(x+2) in the form y = a · b^x."
   - CAP Reflection: "Why can every horizontal translation of an exponential function be rewritten as a vertical dilation? Does this work for quadratic functions?"
+
+## Lesson answers
+
+Use these answers only for [Version 3](../modules/unit-02-exponential-logarithmic/lesson-2-4/lesson.md). Check the original response separately. A retry gives no automatic credit.
+
+## Guided Practice Key
+
+**Problem 1.** Separate the constant part of the exponent. Use the power rule on the term with $x$.
+
+- **(a)** $2^{x+7}=2^7\cdot2^x=128\cdot2^x$.
+- **(b)** $5^{x-1}=5^{-1}\cdot5^x=(1/5)5^x$.
+- **(c)** $(1/2)^{4x-1}=(1/2)^{-1}((1/2)^4)^x=2(1/16)^x$.
+
+**Problem 2.** Choose **B**. Since $2^{-3}=1/8$, the function is $(2^{-3})^x=(1/8)^x$.
+
+## Independent Practice Key
+
+**Problem 1.** $3^{x+2}=3^2\cdot3^x=9\cdot3^x$.
+
+**Problem 2.** $(3/5)^{2x}=((3/5)^2)^x=1\cdot(9/25)^x$.
+
+**Problem 3.** Since $36=6^2$, use $4\cdot36^x=4\cdot6^{2x}$. Thus $k=2$.
+
+**Problem 4.** Squaring $a\cdot b^x$ gives $a^2(b^2)^x$. Solve $a^2=25$ and $b^2=3$ with positive roots. Thus $g(x)=(5(\sqrt3)^x)^2$.
+
+**Problem 5.** $2^{3x}=(2^3)^x=1\cdot8^x$. Thus $a=1$ and $b=8$.
+
+## Exit Ticket Key
+
+Write $3^{2x-1}=3^{-1}(3^2)^x=(1/3)9^x$. The coefficient is $a=1/3$ and the base is $b=9$.
+
+## Prerequisite check
+
+If the student squares only the coefficient in Independent Practice Problem 4, check the power of a product.
+
+- **Check.** Expand $(3u)^2$. The result is $(3u)(3u)=9u^2$.
+- **Model.** Squaring $3\cdot2^x$ gives $9\cdot2^{2x}=9\cdot4^x$.
+- **Retry.** Write $16\cdot49^x$ as $(a\cdot b^x)^2$ with positive $a,b$. The answer is $(4\cdot7^x)^2$.
+- **Return.** Repeat Independent Practice Problem 4. Ask the student to square the answer and verify both factors.

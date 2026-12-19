@@ -78,3 +78,42 @@ Students write limit statements for various exponential functions including h(x)
   - Independent Practice: Worksheet A problems 1–14 (limit statements, matching, sketching), Worksheet B problems 1–9 (AP-style MC).
   - Exit Evidence: "Is f(x) = (1/5)^(2x) increasing or decreasing? Concave up or down? Write the right-hand limit."
   - CAP Reflection: "Why can an exponential function never have a local maximum or minimum?"
+
+## Lesson answers
+
+Use these answers only for [Version 2](../modules/unit-02-exponential-logarithmic/lesson-2-3/lesson.md). Check the original response separately. A retry gives no automatic credit.
+
+## Guided Practice Key
+
+**Problem 1.** Both bases per unit are between 0 and 1.
+
+- **(a)** Since $h(x)=(1/8)^x$, $\lim_{x\to-\infty}h(x)=\infty$ and $\lim_{x\to\infty}h(x)=0$.
+- **(b)** Since $k(x)=((3/5)^8)^x$, $\lim_{x\to-\infty}k(x)=\infty$ and $\lim_{x\to\infty}k(x)=0$.
+
+**Problem 2.** Both coefficients are positive, so both graphs are concave up.
+
+- **(a)** The base $(1/3)^4=1/81$ is less than 1, so the function decreases.
+- **(b)** The base $(4/3)^2=16/9$ exceeds 1, so the function increases.
+
+## Independent Practice Key
+
+**Problem 1.** Rewrite $m(x)=(1/2)^{-2x}=4^x$. Thus $\lim_{x\to-\infty}m(x)=0$ and $\lim_{x\to\infty}m(x)=\infty$.
+
+**Problem 2.** Since $n(x)=\pi(4/7)^x$, the function decays. Thus $\lim_{x\to-\infty}n(x)=\infty$ and $\lim_{x\to\infty}n(x)=0$.
+
+**Problem 3.** Choose **D**. Both B and C have a positive coefficient and a base below 1. They simplify to $64(1/16)^x$ and $8(1/16)^x$. The base in A is $16/9$.
+
+**Problem 4.** One choice is $f(x)=-2^x$. Reflect $2^x$ across the horizontal axis. Draw a decreasing, concave-down curve through $(-1,-1/2),(0,-1),(1,-2)$. It approaches $y=0$ from below on the left and falls without bound on the right.
+
+## Exit Ticket Key
+
+The function is $(1/25)^x$. The positive coefficient and base between 0 and 1 give a decreasing, concave-up graph. The right end satisfies $\lim_{x\to\infty}f(x)=0$.
+
+## Prerequisite check
+
+If the student describes $m$ as decreasing in Independent Practice Problem 1, check negative powers.
+
+- **Check.** Evaluate $(1/3)^{-2}$. The answer is $3^2=9$.
+- **Model.** Rewrite $(1/3)^{-2x}=9^x$. The graph increases because the base exceeds 1.
+- **Retry.** Find the right limit of $(2/5)^{-x}$. This equals $(5/2)^x$, so its limit as $x\to\infty$ is $\infty$.
+- **Return.** Repeat Independent Practice Problem 1. Check the base and both limits.

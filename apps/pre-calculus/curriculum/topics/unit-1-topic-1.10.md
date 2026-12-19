@@ -83,3 +83,36 @@
   - Independent Practice: Worksheet A Problems 1–6 and Problems 10–12 (construct functions with specified VAs/holes).
   - Exit Evidence: "Classify each: f(x) = (x−3)(x+1)/(x−3) has a ___ at x = ___. g(x) = (x+2)/(x−3) has a ___ at x = ___."
   - CAP Reflection: "What adaptability move did you make when multiple factors needed canceling?"
+
+## Lesson answers
+
+Use these answers only for [Version 3](../modules/unit-01-polynomial-rational/lesson-1-10/lesson.md). Check the original response separately. A retry gives no automatic credit.
+
+## Guided Practice Key
+
+**Problem 1.** The numerator is $(x-2)(x-3)$. The reduced rule is $x-3$ for $x\ne2$. The hole is $(2,-1)$. There is no vertical asymptote.
+
+**Problem 2.** Cancel $x-2$ and retain $x\ne2,3$. The reduced rule $(x+4)/(x-3)$ gives $6/(-1)=-6$ at 2. Thus $\lim_{x\to2^-}g(x)=\lim_{x\to2^+}g(x)=-6$.
+
+**Problem 3.** One example is $f(x)=-\frac{x-1}{(x-1)(x-4)}$. Sketch $y=-1/(x-4)$ with an open circle at $(1,1/3)$. Draw the asymptotes $x=4$ and $y=0$. The left branch rises to $+\infty$ at 4. The right branch tends to $-\infty$ as $x$ approaches 4 from the right.
+
+## Independent Practice Key
+
+**Problem 1.** The original domain excludes $5$ and $-2$. The reduced rule is $(x-1)/(x+2)$. At 5 the reduced value is $4/7$. The hole is $(5,4/7)$ and the vertical asymptote is $x=-2$.
+
+**Problem 2.** One example is $\frac{(x-1)(x-2)(x-5)}{x(x-2)(x-5)}$. The factors $x-2$ and $x-5$ cancel completely, so the holes are $(2,1/2)$ and $(5,4/5)$. The remaining denominator gives the vertical asymptote $x=0$. The remaining numerator gives the zero $x=1$.
+
+**Problem 3.** The denominator has the four distinct roots $\pm\sqrt2$ and $(3\pm\sqrt{29})/2$. Squaring the second factor repeats its two roots. The numerator has roots $3\pm\sqrt6$. Neither matches a denominator root. There are four vertical asymptotes and no holes.
+
+## Exit Ticket Key
+
+The common factor $x-3$ in $f$ cancels completely. The reduced rule $x+1$ gives a hole at $x=3$, with coordinates $(3,4)$. For $g$, the numerator is 5 at 3, so there is a vertical asymptote at $x=3$.
+
+## Prerequisite check
+
+If the student counts a repeated denominator zero twice in Independent Practice Problem 3, check distinct roots.
+
+- **Check.** The equation $(x-7)^2=0$ has one distinct solution, $x=7$.
+- **Model.** The denominator $(x+2)^2(x-4)$ has two distinct roots. With numerator 1, the graph has exactly two vertical asymptotes.
+- **Retry.** Count the holes and vertical asymptotes of $\frac{x+1}{(x+1)(x-6)^2}$. There is one hole at $x=-1$ and one vertical asymptote at $x=6$.
+- **Return.** Repeat Independent Practice Problem 3. Ask for the distinct real roots and a cancellation check.
