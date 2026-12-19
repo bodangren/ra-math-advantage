@@ -21,6 +21,20 @@ const graphKnowledgeState: PrecalculusTopic12GraphKnowledgeState = {
   readiness: "ready",
 };
 
+const awaitingTeacher = {
+  persisted: false,
+  masteryApplied: false,
+  kstApplied: false,
+  delivery: "new",
+  decision: {
+    idempotency: "new",
+    exposureState: "awaiting_teacher_exposure",
+    eligible: false,
+    reason: "awaiting_teacher_exposure",
+    masteryBearing: false,
+  },
+};
+
 function response(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
@@ -64,15 +78,7 @@ describe("PrecalculusTopic12GraphPracticePilot", () => {
             feedback: `${score}/1 graph selections matched the server rubric.`,
           }),
         )
-        .mockResolvedValueOnce(
-          response({
-            persisted: false,
-            masteryApplied: false,
-            kstApplied: false,
-            delivery: "new",
-            decision: { reason: "awaiting_teacher_exposure" },
-          }),
-        );
+        .mockResolvedValueOnce(response(awaitingTeacher));
       vi.stubGlobal("fetch", fetchMock);
       const { container } = render(
         <PrecalculusTopic12GraphPracticePilot knowledgeState={graphKnowledgeState} mode={mode} />,
@@ -192,7 +198,7 @@ describe("PrecalculusTopic12GraphPracticePilot", () => {
       .mockResolvedValueOnce(response({ error: "create failed" }, 500))
       .mockResolvedValueOnce(
         response({
-          submissionId: "graph-guided-submission",
+          submissionId: "graph-independent-submission",
           score: 1,
           maxScore: 1,
           attemptOrdinal: 1,
@@ -206,13 +212,19 @@ describe("PrecalculusTopic12GraphPracticePilot", () => {
           masteryApplied: true,
           kstApplied: false,
           delivery: "new",
-          decision: { reason: "eligible" },
+          decision: {
+            idempotency: "new",
+            exposureState: "introduced",
+            eligible: true,
+            reason: "eligible",
+            masteryBearing: true,
+          },
         }),
       );
     vi.stubGlobal("fetch", fetchMock);
-    render(<PrecalculusTopic12GraphPracticePilot />);
+    render(<PrecalculusTopic12GraphPracticePilot mode="independent_practice" />);
 
-    chooseOption(guidedVariant);
+    chooseOption(independentVariant);
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
     await screen.findByRole("alert");
     const retryCreate = screen.getByRole("button", { name: "Retry submission" });
@@ -234,7 +246,7 @@ describe("PrecalculusTopic12GraphPracticePilot", () => {
     expect(fetchMock).toHaveBeenCalledTimes(4);
     expect(fetchMock.mock.calls[3]?.[0]).toBe("/api/learning-evidence/precalculus-pilot");
     expect(requestBody(fetchMock.mock.calls[3] as unknown[])).toEqual({
-      submissionId: "graph-guided-submission",
+      submissionId: "graph-independent-submission",
     });
     expect(screen.getByRole("status")).toHaveTextContent(
       /mastery advantage updated your practice record/i,
@@ -253,18 +265,7 @@ describe("PrecalculusTopic12GraphPracticePilot", () => {
           feedback: "0/1 graph selections matched the server rubric.",
         }),
       )
-      .mockResolvedValueOnce(
-        response({
-          persisted: false,
-          masteryApplied: false,
-          kstApplied: false,
-          delivery: "new",
-          decision: {
-            reason: "awaiting_teacher_exposure",
-            exposureState: "awaiting_teacher_exposure",
-          },
-        }),
-      );
+      .mockResolvedValueOnce(response(awaitingTeacher));
     vi.stubGlobal("fetch", fetchMock);
     render(<PrecalculusTopic12GraphPracticePilot mode="independent_practice" />);
     chooseOption(independentVariant, "A");
@@ -304,15 +305,7 @@ describe("PrecalculusTopic12GraphPracticePilot", () => {
     const fetchMock = vi
       .fn()
       .mockReturnValueOnce(createResponse)
-      .mockResolvedValueOnce(
-        response({
-          persisted: false,
-          masteryApplied: false,
-          kstApplied: false,
-          delivery: "new",
-          decision: { reason: "awaiting_teacher_exposure" },
-        }),
-      );
+      .mockResolvedValueOnce(response(awaitingTeacher));
     vi.stubGlobal("fetch", fetchMock);
     render(<PrecalculusTopic12GraphPracticePilot />);
     chooseOption(guidedVariant);

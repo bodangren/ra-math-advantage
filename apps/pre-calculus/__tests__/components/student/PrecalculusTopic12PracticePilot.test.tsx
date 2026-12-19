@@ -118,10 +118,16 @@ describe("PrecalculusTopic12PracticePilot", () => {
         .mockResolvedValueOnce(
           response({
             persisted: true,
-            masteryApplied: true,
-            kstApplied: true,
+            masteryApplied: mode === "independent_practice",
+            kstApplied: false,
             delivery: "new",
-            decision: { reason: "eligible" },
+            decision: {
+              idempotency: "new",
+              exposureState: "introduced",
+              eligible: mode === "independent_practice",
+              reason: mode === "independent_practice" ? "eligible" : "ungraded_evidence",
+              masteryBearing: mode === "independent_practice",
+            },
           }),
         );
       vi.stubGlobal("fetch", fetchMock);
@@ -178,11 +184,17 @@ describe("PrecalculusTopic12PracticePilot", () => {
       .mockResolvedValueOnce(response({ error: "evidence failed" }, 500))
       .mockResolvedValueOnce(
         response({
-          persisted: true,
+          persisted: false,
           masteryApplied: false,
           kstApplied: false,
-          delivery: "replay",
-          decision: { reason: "awaiting_teacher_exposure" },
+          delivery: "new",
+          decision: {
+            idempotency: "new",
+            exposureState: "awaiting_teacher_exposure",
+            eligible: false,
+            reason: "awaiting_teacher_exposure",
+            masteryBearing: false,
+          },
         }),
       );
     vi.stubGlobal("fetch", fetchMock);

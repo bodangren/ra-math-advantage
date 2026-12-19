@@ -1,7 +1,9 @@
 "use client";
+import { parseEvidenceResponse } from "@/lib/practice/submission-client";
 
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { OptionalPracticeLink } from "./OptionalPracticeLink";
 
 import { TableAverageRateChoiceActivity } from "@math-platform/activity-components";
 import type { TableAverageRateChoiceProps } from "@math-platform/math-content";
@@ -19,14 +21,6 @@ export type PrecalculusTopic12KnowledgeState = {
   title: string;
   status: "not_started" | "in_progress" | "mastered" | "decaying";
   readiness: "ready" | "blocked" | "awaiting_teacher_exposure";
-};
-
-type EvidenceResponse = {
-  masteryApplied?: boolean;
-  decision?: {
-    reason?: string;
-    exposureState?: string;
-  };
 };
 
 function createIdempotencyKey(): string {
@@ -65,6 +59,7 @@ export function PrecalculusTopic12PracticePilot({
   const [serverFeedback, setServerFeedback] = useState<string | null>(null);
   const [serverScore, setServerScore] = useState<{ score: number; maxScore: number } | null>(null);
   const [hasOpaqueSubmission, setHasOpaqueSubmission] = useState(false);
+  const [evidenceSaved, setEvidenceSaved] = useState(false);
   const envelopeRef = useRef<Record<string, unknown> | null>(null);
   const createKeyRef = useRef<string | null>(null);
   const submissionIdRef = useRef<string | null>(null);
@@ -101,11 +96,11 @@ export function PrecalculusTopic12PracticePilot({
     const body = await readJson(response);
     if (!response.ok) throw new Error("Evidence delivery failed. Please retry.");
 
-    const evidence = body as EvidenceResponse;
-    const reason = evidence.decision?.reason;
+    const evidence = parseEvidenceResponse(body, "Evidence delivery failed. Please retry.");
+    const reason = evidence.decision.reason;
     if (
       reason === "awaiting_teacher_exposure" ||
-      evidence.decision?.exposureState === "awaiting_teacher_exposure"
+      evidence.decision.exposureState === "awaiting_teacher_exposure"
     ) {
       setFeedback("Complete this skill with your teacher before using Mastery Advantage.");
     } else if (evidence.masteryApplied === true) {
@@ -113,6 +108,7 @@ export function PrecalculusTopic12PracticePilot({
     } else {
       setFeedback("Your practice was saved.");
     }
+    setEvidenceSaved(evidence.persisted && evidence.decision.exposureState === "introduced");
     setStatus("ready");
     router.refresh();
   }
@@ -223,6 +219,12 @@ export function PrecalculusTopic12PracticePilot({
             .join(" ")}
         </p>
       )}
+      <OptionalPracticeLink
+        topic="1.2"
+        title="Average rate of change"
+        blocked={status === "idle" && knowledgeState?.readiness === "blocked"}
+        savedScore={status === "ready" && evidenceSaved ? serverScore : null}
+      />
       {status === "error" && feedback && (
         <div className="mt-4 grid gap-3" role="alert">
           <p>{feedback}</p>
@@ -250,6 +252,7 @@ export function PrecalculusTopic12PracticePilot({
             setServerFeedback(null);
             setServerScore(null);
             setHasOpaqueSubmission(false);
+            setEvidenceSaved(false);
             setStatus("idle");
             setAttemptKey((key) => key + 1);
           }}

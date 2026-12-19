@@ -1,13 +1,31 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { expect, it, vi } from "vitest";
+import { afterEach, expect, it, vi } from "vitest";
+import { lessonChecks } from "@/lib/lesson-checks";
+
+function SubmitFixture({ onSubmit }: { onSubmit: (body: { parts: never[] }) => void }) {
+  return <button onClick={() => onSubmit({ parts: [] })}>Submit fixture</button>;
+}
+
 const mocks = vi.hoisted(() => ({ refresh: vi.fn() }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: mocks.refresh }) }));
 vi.mock("@math-platform/activity-components", () => ({
-  PolynomialEquationEndBehaviorActivity: ({ onSubmit }: any) => (
-    <button onClick={() => onSubmit({ parts: [] })}>Submit fixture</button>
-  ),
+  TableAverageRateChoiceActivity: SubmitFixture,
+  GraphAverageRateChoiceActivity: SubmitFixture,
+  RealZerosAndMultiplicitiesActivity: SubmitFixture,
+  LeastPolynomialDegreeActivity: SubmitFixture,
+  PolynomialEquationEndBehaviorActivity: SubmitFixture,
 }));
+import { PrecalculusTopic12PracticePilot } from "@/components/student/PrecalculusTopic12PracticePilot";
+import { PrecalculusTopic12GraphPracticePilot } from "@/components/student/PrecalculusTopic12GraphPracticePilot";
+import { PrecalculusTopic15RealZerosAndMultiplicitiesPracticePilot } from "@/components/student/PrecalculusTopic15RealZerosAndMultiplicitiesPracticePilot";
+import { PrecalculusTopic15LeastPolynomialDegreePracticePilot } from "@/components/student/PrecalculusTopic15LeastPolynomialDegreePracticePilot";
 import { PrecalculusTopic16EquationEndBehaviorPracticePilot } from "@/components/student/PrecalculusTopic16EquationEndBehaviorPracticePilot";
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  mocks.refresh.mockClear();
+});
+
 it("creates a fresh submission after an explicit new attempt and refreshes progress", async () => {
   const requests: RequestInit[] = [];
   vi.stubGlobal(
@@ -28,7 +46,7 @@ it("creates a fresh submission after an explicit new attempt and refreshes progr
             : {
                 persisted: true,
                 masteryApplied: true,
-                kstApplied: true,
+                kstApplied: false,
                 delivery: "new",
                 decision: {
                   idempotency: "new",
@@ -55,5 +73,152 @@ it("creates a fresh submission after an explicit new attempt and refreshes progr
     new Headers(requests[2].headers).get("Idempotency-Key"),
   );
   expect(mocks.refresh).toHaveBeenCalledTimes(2);
-  vi.unstubAllGlobals();
 });
+
+const checks = [
+  ["table", PrecalculusTopic12PracticePilot, "1.2", 0, 1],
+  ["graph", PrecalculusTopic12GraphPracticePilot, "1.2", 0, 1],
+  ["zeros", PrecalculusTopic15RealZerosAndMultiplicitiesPracticePilot, "1.5", 0, 2],
+  ["degree", PrecalculusTopic15LeastPolynomialDegreePracticePilot, "1.5", 1, 1],
+  ["end behavior", PrecalculusTopic16EquationEndBehaviorPracticePilot, "1.6", 0, 12],
+] as const;
+
+const saved = {
+  persisted: true,
+  masteryApplied: true,
+  kstApplied: false,
+  delivery: "new",
+  decision: {
+    idempotency: "new",
+    exposureState: "introduced",
+    eligible: true,
+    reason: "eligible",
+    masteryBearing: true,
+  },
+};
+
+function respond(score: number, maxScore: number, receipt: unknown = saved) {
+  const create = {
+    submissionId: "opaque-fixture",
+    score,
+    maxScore,
+    attemptOrdinal: 1,
+    feedback: "Checked.",
+  };
+  const request = vi
+    .fn()
+    .mockResolvedValueOnce(Response.json(create))
+    .mockResolvedValueOnce(Response.json(receipt));
+  vi.stubGlobal("fetch", request);
+  return request;
+}
+
+function expectPracticeLink(topic: string, index: number) {
+  const link = screen.getByRole("link");
+  expect(link).toHaveTextContent(/optional practice/i);
+  expect(link).toHaveTextContent(lessonChecks[topic][index].title);
+  expect(link).toHaveTextContent(/opens in a new tab/i);
+  expect(link).toHaveAttribute("href", "/student/lessons/" + topic + "#optional-practice");
+  expect(link).toHaveAttribute("target", "_blank");
+  expect(link).toHaveAttribute("rel", "noopener noreferrer");
+}
+
+const blocked = {
+  nodeId: "private-state",
+  title: "Skill",
+  status: "in_progress",
+  readiness: "blocked",
+} as const;
+
+it.each(checks)(
+  "offers %s help from blocked readiness only before submission",
+  async (_, Pilot, topic, index, maxScore) => {
+    const state = { nodeId: "private-state", title: "Skill", status: "in_progress" as const };
+    const { rerender } = render(<Pilot />);
+    expect(screen.queryByRole("link")).toBeNull();
+    for (const readiness of ["ready", "awaiting_teacher_exposure"] as const) {
+      rerender(<Pilot knowledgeState={{ ...state, readiness }} />);
+      expect(screen.queryByRole("link")).toBeNull();
+    }
+    rerender(<Pilot knowledgeState={blocked} />);
+    expectPracticeLink(topic, index);
+    respond(maxScore - 1, maxScore);
+    fireEvent.click(screen.getByText("Submit fixture"));
+    expect(screen.queryByRole("link")).toBeNull();
+    await screen.findByRole("button", { name: "Start new attempt" });
+    expectPracticeLink(topic, index);
+  },
+);
+
+it.each(checks)(
+  "keeps a saved %s miss visible and clears the link on a fresh attempt",
+  async (_, Pilot, topic, index, maxScore) => {
+    const request = respond(maxScore - 1, maxScore);
+    render(<Pilot mode="independent_practice" />);
+    fireEvent.click(screen.getByText("Submit fixture"));
+    const fresh = await screen.findByRole("button", { name: "Start new attempt" });
+    expectPracticeLink(topic, index);
+    expect(screen.getByText("Server score: " + (maxScore - 1) + "/" + maxScore)).toBeVisible();
+    expect(request).toHaveBeenCalledTimes(2);
+    fireEvent.click(fresh);
+    expect(screen.queryByRole("link")).toBeNull();
+    expect(request).toHaveBeenCalledTimes(2);
+  },
+);
+
+const waiting = {
+  persisted: false,
+  masteryApplied: false,
+  kstApplied: false,
+  delivery: "new",
+  decision: {
+    idempotency: "new",
+    exposureState: "awaiting_teacher_exposure",
+    eligible: false,
+    reason: "awaiting_teacher_exposure",
+    masteryBearing: false,
+  },
+};
+
+it.each(checks)(
+  "omits %s help for full credit, bad scores and unsaved or missing evidence",
+  async (_, Pilot, _topic, _index, maxScore) => {
+    for (const [score, receipt, success] of [
+      [maxScore, saved, true],
+      [maxScore + 1, saved, false],
+      [0, waiting, true],
+      [0, {}, false],
+    ] as const) {
+      respond(score, maxScore, receipt);
+      const { unmount } = render(<Pilot knowledgeState={blocked} />);
+      fireEvent.click(screen.getByText("Submit fixture"));
+      if (success) await screen.findByRole("button", { name: "Start new attempt" });
+      else await screen.findByRole("alert");
+      expect(screen.queryByRole("link")).toBeNull();
+      unmount();
+    }
+  },
+);
+
+it.each(checks.slice(0, 2))(
+  "rejects incomplete %s evidence and resends the original submission ID",
+  async (_, Pilot, topic, index) => {
+    const request = respond(0, 1, { persisted: true, decision: { reason: "eligible" } });
+    request.mockResolvedValueOnce(Response.json({ ...saved, delivery: "replay" }));
+    render(<Pilot mode="independent_practice" />);
+    fireEvent.click(screen.getByText("Submit fixture"));
+    const retry = await screen.findByRole("button", { name: "Retry evidence delivery" });
+    expect(screen.queryByRole("link")).toBeNull();
+    expect(screen.queryByText(/your practice was saved/i)).toBeNull();
+    expect(mocks.refresh).not.toHaveBeenCalled();
+    fireEvent.click(retry);
+    await screen.findByRole("button", { name: "Start new attempt" });
+    expectPracticeLink(topic, index);
+    expect(request).toHaveBeenCalledTimes(3);
+    for (const [url, init] of request.mock.calls.slice(1)) {
+      expect(url).toBe("/api/learning-evidence/precalculus-pilot");
+      expect(JSON.parse(init.body)).toEqual({ submissionId: "opaque-fixture" });
+    }
+    expect(mocks.refresh).toHaveBeenCalledTimes(1);
+  },
+);

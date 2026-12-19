@@ -3,6 +3,7 @@ import { parseEvidenceResponse } from "@/lib/practice/submission-client";
 
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { OptionalPracticeLink } from "./OptionalPracticeLink";
 
 import { LeastPolynomialDegreeActivity } from "@math-platform/activity-components";
 import type { LeastPolynomialDegreeProps } from "@math-platform/math-content";
@@ -123,6 +124,7 @@ export function PrecalculusTopic15LeastPolynomialDegreePracticePilot({
   const createKeyRef = useRef<string | null>(null);
   const submissionIdRef = useRef<string | null>(null);
   const [hasOpaqueSubmission, setHasOpaqueSubmission] = useState(false);
+  const [evidenceSaved, setEvidenceSaved] = useState(false);
   const inFlightRef = useRef(false);
 
   async function deliverEvidence(submissionId: string) {
@@ -144,6 +146,7 @@ export function PrecalculusTopic15LeastPolynomialDegreePracticePilot({
     } else {
       setFeedback("Your practice was saved.");
     }
+    setEvidenceSaved(evidence.persisted && evidence.decision.exposureState === "introduced");
     setStatus("saved");
     router.refresh();
   }
@@ -232,6 +235,12 @@ export function PrecalculusTopic15LeastPolynomialDegreePracticePilot({
           {feedback}
         </p>
       )}
+      <OptionalPracticeLink
+        topic="1.5"
+        title="Least polynomial degree"
+        blocked={status === "idle" && knowledgeState?.readiness === "blocked"}
+        savedScore={status === "saved" && evidenceSaved ? serverScore : null}
+      />
       {status === "error" && (
         <div className="mt-4 grid gap-3" role="alert">
           <p>{PRACTICE_ERROR}</p>
@@ -259,6 +268,7 @@ export function PrecalculusTopic15LeastPolynomialDegreePracticePilot({
             setServerFeedback(null);
             setFeedback(null);
             setHasOpaqueSubmission(false);
+            setEvidenceSaved(false);
             setStatus("idle");
             setAttemptKey((key) => key + 1);
           }}

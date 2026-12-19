@@ -3,6 +3,7 @@ import { parseEvidenceResponse } from "@/lib/practice/submission-client";
 
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { OptionalPracticeLink } from "./OptionalPracticeLink";
 
 import { PolynomialEquationEndBehaviorActivity } from "@math-platform/activity-components";
 import type { PolynomialEquationEndBehaviorProps } from "@math-platform/math-content/schemas";
@@ -128,6 +129,7 @@ export function PrecalculusTopic16EquationEndBehaviorPracticePilot({
   const submissionIdRef = useRef<string | null>(null);
   const evidenceBodyRef = useRef<string | null>(null);
   const [hasOpaqueSubmission, setHasOpaqueSubmission] = useState(false);
+  const [evidenceSaved, setEvidenceSaved] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
   const inFlightRef = useRef(false);
 
@@ -149,6 +151,7 @@ export function PrecalculusTopic16EquationEndBehaviorPracticePilot({
           ? MASTERY_MESSAGE
           : SUCCESS_MESSAGE;
     setFeedback(message);
+    setEvidenceSaved(evidence.persisted && evidence.decision.exposureState === "introduced");
     setStatus("saved");
     router.refresh();
   }
@@ -240,6 +243,12 @@ export function PrecalculusTopic16EquationEndBehaviorPracticePilot({
           {feedback}
         </p>
       )}
+      <OptionalPracticeLink
+        topic="1.6"
+        title="Limits at the ends of a graph"
+        blocked={status === "idle" && knowledgeState?.readiness === "blocked"}
+        savedScore={status === "saved" && evidenceSaved ? serverResult : null}
+      />
       {status === "error" && (
         <div className="mt-4 grid gap-3" role="alert">
           <p>{PRACTICE_ERROR}</p>
@@ -266,6 +275,7 @@ export function PrecalculusTopic16EquationEndBehaviorPracticePilot({
             evidenceBodyRef.current = null;
             setServerResult(null);
             setHasOpaqueSubmission(false);
+            setEvidenceSaved(false);
             setFeedback(null);
             setStatus("idle");
             setAttemptKey((key) => key + 1);
