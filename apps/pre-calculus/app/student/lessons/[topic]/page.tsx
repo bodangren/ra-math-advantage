@@ -12,6 +12,8 @@ import {
 import { Topic18RationalSelfCheck } from "@/components/student/Topic18RationalSelfCheck";
 import { Topic38TangentSelfCheck } from "@/components/student/Topic38TangentSelfCheck";
 import { LessonResponse } from "@/components/course/LessonResponse";
+import { LessonChecks } from "@math-platform/lesson-renderer/components";
+import { lessonChecks } from "@/lib/lesson-checks";
 import type { IntervalClassificationProps } from "@math-platform/math-content/schemas";
 
 type ResponseRow = {
@@ -40,6 +42,7 @@ export default async function LessonPage({ params }: { params: Promise<{ topic: 
   const [unit, number] = topic.split(".").map(Number);
   const selectedTopic = unit === 1 && number === 1;
   const tangentLessonAnchor = unit === 3 && number === 8 ? "tangent-lesson-phases" : undefined;
+  const lessonAnchor = tangentLessonAnchor ?? "lesson-phases";
   const [lesson, workedSource, deliveryState, approvedPilot, savedPractice] = await Promise.all([
     fetchInternalQuery(internal.course.getLesson, {
       learnerId: claims.sub,
@@ -71,10 +74,11 @@ export default async function LessonPage({ params }: { params: Promise<{ topic: 
         {topic} {lesson.title}
       </h1>
       {unit === 4 && <p>Unit 4 is not assessed on the AP Exam.</p>}
+      <LessonChecks checks={lessonChecks[`${unit}.${number}`]} returnId={lessonAnchor} />
       {tangentLessonAnchor && <Topic38TangentSelfCheck lessonAnchor={tangentLessonAnchor} />}
       <nav
-        id={tangentLessonAnchor}
-        tabIndex={tangentLessonAnchor ? -1 : undefined}
+        id={lessonAnchor}
+        tabIndex={-1}
         aria-label="Lesson phases"
         className="flex flex-wrap gap-4 my-6"
       >

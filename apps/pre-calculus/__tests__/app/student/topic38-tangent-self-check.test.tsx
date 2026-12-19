@@ -128,7 +128,8 @@ describe("Topic 3.8 tangent self-check", () => {
       expect(screen.queryByRole("button", { name: "Apply to the graph" })).not.toBeInTheDocument();
       expectLessonLink();
       fireEvent.click(screen.getByRole("button", { name: "Try a new question" }));
-      expect(screen.getAllByRole("group")).toHaveLength(1);
+      const tangent = within(screen.getByRole("region", { name: "Tangent self-check" }));
+      expect(tangent.getAllByRole("group")).toHaveLength(1);
       expect(screen.getByRole("group", { name: group })).not.toHaveTextContent(initial ?? "");
       expect(screen.getByRole("group", { name: group })).toHaveFocus();
       answer(group, fresh);
@@ -146,7 +147,8 @@ describe("Topic 3.8 tangent self-check", () => {
     answer("Vertical ray", "0");
     checkAnswers();
     fireEvent.click(screen.getByRole("button", { name: "Try new questions" }));
-    expect(screen.getAllByRole("group")).toHaveLength(2);
+    const tangent = within(screen.getByRole("region", { name: "Tangent self-check" }));
+    expect(tangent.getAllByRole("group")).toHaveLength(2);
     answer("Vertical ray", "Undefined");
     answer("Horizontal ray", "0");
     checkAnswers();
