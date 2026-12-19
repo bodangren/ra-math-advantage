@@ -1,12 +1,14 @@
 import fs from "node:fs";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
+import { getFunctionName, type FunctionReference } from "convex/server";
+import { describe, expect, it, vi } from "vitest";
+import type { ActionCtx } from "@/convex/_generated/server";
+import { seedAll } from "@/convex/seed";
 import { CODE_REGEX, collectReferencedCodes } from "./referenced-codes";
 
 const APP_ROOT = path.resolve(__dirname, "../../..");
 const SEED_DIR = path.join(APP_ROOT, "convex/seed");
 const SEED_STANDARDS_PATH = path.join(SEED_DIR, "seed_standards.ts");
-const SEED_ORCHESTRATOR_PATH = path.join(APP_ROOT, "convex/seed.ts");
 const INVENTORY_PATH = path.join(SEED_DIR, "standards_inventory.json");
 
 interface RawStandardEntry {
@@ -111,99 +113,104 @@ describe("seed-standards (IM1) — Phase 2 shape contract", () => {
   });
 });
 
-describe("seed-standards (IM1) — Phase 2 seedAll orchestration wiring", () => {
-  const orchestratorSource = fs.readFileSync(SEED_ORCHESTRATOR_PATH, "utf8");
+describe("IM1 seedAll dispatch", () => {
+  const modules = Array.from({ length: 14 }, (_, index) => index + 1);
+  const lessonMutation = (module: number) =>
+    `seed/seed_module_${module}_lessons:seedModule${module}Lessons`;
+  const standardMutation = (module: number) =>
+    `seed/seed_im1_module_${module}_standards:seedModule${module}LessonStandards`;
 
-  it("seed.ts references the seedStandards internalMutation by name", () => {
-    expect(
-      orchestratorSource,
-      `${SEED_ORCHESTRATOR_PATH} does not mention 'seedStandards'`,
-    ).toMatch(/seedStandards/);
-  });
-
-  it("seed.ts:seedAll invokes seedInternal.seedStandards", () => {
-    expect(
-      orchestratorSource,
-      "seedAll must runMutation(seedInternal.seedStandards, ...) to populate competency_standards",
-    ).toMatch(/seedInternal\.seedStandards/);
-  });
-
-  it("seedStandards invocation appears before the lesson_standards loop", () => {
-    const standardsIndex = orchestratorSource.indexOf("seedInternal.seedStandards");
-    const lessonStandardsIndex = orchestratorSource.search(
-      /seedInternal\[\s*fn\s*\][\s\S]*?lessonStandards|LessonStandards/,
-    );
-    expect(standardsIndex, "seedStandards invocation not found in seed.ts").toBeGreaterThanOrEqual(
-      0,
-    );
-    expect(
-      lessonStandardsIndex,
-      "lesson_standards loop not found in seed.ts",
-    ).toBeGreaterThanOrEqual(0);
-    expect(
-      standardsIndex < lessonStandardsIndex,
-      "seedStandards must run BEFORE the lesson_standards loop so link inserts can find existing standards",
-    ).toBe(true);
-  });
-});
-
-describe("seed-standards (IM1) — Phase 2 seedAll strict wiring contract", () => {
-  const orchestratorSource = fs.readFileSync(SEED_ORCHESTRATOR_PATH, "utf8");
-
-  it("seed.ts:seedAll calls runMutation(seedInternal.seedStandards, {}) mirroring IM2's pattern", () => {
-    // IM2's reference pattern (apps/integrated-math-2/convex/seed.ts:90):
-    //   await ctx.runMutation(seedInternal.seedStandards, {})
-    // The substring test in the previous block accepts stray occurrences
-    // (e.g. a comment). This test rejects those by requiring the full
-    // Convex mutation-call signature with runMutation wrapper.
-    const strictCall = /runMutation\(\s*seedInternal\.seedStandards\s*,\s*\{\s*\}\s*\)/;
-    expect(
-      orchestratorSource,
-      "seedAll must runMutation(seedInternal.seedStandards, {}) (IM2 pattern) so the Convex runtime actually executes the seedStandards mutation",
-    ).toMatch(strictCall);
-  });
-
-  it("seed.ts:seedAll positions the seedStandards call AFTER the seedUnits call", () => {
-    // IM2's order: seedUnits → seedStandards → lessons → lessonStandards.
-    // The previous ordering block only checks seedStandards < lesson_standards.
-    // This test pins the upstream boundary: seedUnits must run first so the
-    // demo-org / profiles rows exist before any other seeding that might
-    // depend on them.
-    const seedUnitsIndex = orchestratorSource.indexOf("runMutation(seedInternal.seedUnits");
-    const seedStandardsIndex = orchestratorSource.indexOf("seedInternal.seedStandards");
-    expect(
-      seedUnitsIndex,
-      "seedAll must runMutation(seedInternal.seedUnits, {}) first",
-    ).toBeGreaterThanOrEqual(0);
-    expect(
-      seedStandardsIndex,
-      "seedStandards invocation not found in seed.ts",
-    ).toBeGreaterThanOrEqual(0);
-    expect(
-      seedUnitsIndex < seedStandardsIndex,
-      "seedUnits must run BEFORE seedStandards so demo-org/profiles are seeded first (IM2 order)",
-    ).toBe(true);
-  });
-
-  it("seed.ts:seedAll wraps the seedStandards call in try/catch for failure observability", () => {
-    // IM2 wraps the call (apps/integrated-math-2/convex/seed.ts:89-100) in
-    // try { ... } catch (error) { ... } and pushes a failure row to
-    // results.standards. A bare `await runMutation(...)` would let the
-    // internalAction abort mid-loop and skip the lesson_standards inserts,
-    // hiding the silent-gap bug that originally motivated this track.
-    const tryIndex = orchestratorSource.indexOf("try {");
-    const callIndex = orchestratorSource.indexOf("seedInternal.seedStandards");
-    const catchIndex = orchestratorSource.indexOf("catch (");
-    const allPresent = tryIndex >= 0 && callIndex >= 0 && catchIndex >= 0;
-    expect(
-      allPresent,
-      "seedAll must contain try { ... seedInternal.seedStandards ... } catch (...) so a seedStandards failure is surfaced via results.standards (IM2 pattern)",
-    ).toBe(true);
-    if (allPresent) {
-      expect(
-        tryIndex < callIndex && callIndex < catchIndex,
-        "try-block must contain the seedInternal.seedStandards call, and the catch clause must follow (IM2 pattern)",
-      ).toBe(true);
+  const handler = (
+    seedAll as unknown as {
+      _handler: (ctx: ActionCtx, args: Record<string, never>) => Promise<unknown>;
     }
+  )._handler;
+
+  function makeContext(
+    failures = new Map<string, unknown>(),
+    results = new Map<string, unknown>(),
+  ) {
+    const runMutation = vi.fn(async (ref: FunctionReference<"mutation">, _args: object) => {
+      const name = getFunctionName(ref);
+      if (failures.has(name)) throw failures.get(name);
+      return results.get(name);
+    });
+    return { ctx: { runMutation } as unknown as ActionCtx, runMutation };
+  }
+
+  it("runs the standard import and all lesson and standard mutations in order", async () => {
+    const { ctx, runMutation } = makeContext();
+
+    await expect(handler(ctx, {})).resolves.toEqual({
+      lessons: modules.map((module) => ({ module, success: true })),
+      standards: [0, ...modules].map((module) => ({ module, success: true })),
+    });
+    expect(runMutation.mock.calls.map(([ref, args]) => [getFunctionName(ref), args])).toEqual(
+      [
+        "seed:seedUnits",
+        "seed/seed_standards:seedStandards",
+        ...modules.map(lessonMutation),
+        ...modules.map(standardMutation),
+      ].map((name) => [name, {}]),
+    );
+  });
+
+  it("reports failed mutations and continues through the last module", async () => {
+    const { ctx, runMutation } = makeContext(
+      new Map<string, unknown>([
+        ["seed/seed_standards:seedStandards", new Error("Cannot import standards")],
+        [lessonMutation(2), new Error("Cannot load lessons")],
+        [standardMutation(12), new Error("Cannot link standards")],
+        [standardMutation(13), "Unknown failure"],
+      ]),
+    );
+
+    await expect(handler(ctx, {})).resolves.toEqual({
+      lessons: modules.map((module) =>
+        module === 2
+          ? { module, success: false, error: "Cannot load lessons" }
+          : { module, success: true },
+      ),
+      standards: [
+        { module: 0, success: false, error: "Cannot import standards" },
+        ...modules.map((module) => {
+          if (module === 12) return { module, success: false, error: "Cannot link standards" };
+          if (module === 13) return { module, success: false, error: "Unknown error" };
+          return { module, success: true };
+        }),
+      ],
+    });
+    expect(getFunctionName(runMutation.mock.calls.at(-1)![0])).toBe(standardMutation(14));
+  });
+  it("reports errors returned by a lesson-standard seed", async () => {
+    const { ctx, runMutation } = makeContext(
+      undefined,
+      new Map([
+        [
+          standardMutation(7),
+          [
+            { lessonSlug: "module-7-lesson-1", standardCode: "A-REI.C.5", success: true },
+            {
+              lessonSlug: "module-7-lesson-2",
+              standardCode: "A-REI.C.6",
+              success: false,
+              error: "Standard not found: A-REI.C.6",
+            },
+          ],
+        ],
+      ]),
+    );
+
+    await expect(handler(ctx, {})).resolves.toMatchObject({
+      standards: expect.arrayContaining([
+        {
+          module: 7,
+          success: false,
+          error: "module-7-lesson-2 (A-REI.C.6): Standard not found: A-REI.C.6",
+        },
+        { module: 14, success: true },
+      ]),
+    });
+    expect(getFunctionName(runMutation.mock.calls.at(-1)![0])).toBe(standardMutation(14));
   });
 });

@@ -1,3 +1,4 @@
+import { makeFunctionReference } from "convex/server";
 import { internalAction, internalMutation } from "./_generated/server";
 import { internal } from "./_generated/api";
 
@@ -66,8 +67,19 @@ export const seedUnits = internalMutation({
   },
 });
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const seedInternal = (internal as any).seed;
+type StandardLinkResult = {
+  lessonSlug: string;
+  standardCode: string;
+  success: boolean;
+  error?: string;
+};
+
+const modules = Array.from({ length: 14 }, (_, index) => index + 1);
+
+// The generated API omits these nested seed modules.
+const seedStandards = makeFunctionReference<"mutation", Record<string, never>, unknown>(
+  "seed/seed_standards:seedStandards",
+);
 
 export const seedAll = internalAction({
   args: {},
@@ -81,11 +93,11 @@ export const seedAll = internalAction({
     };
 
     // 1. Seed org, teacher, student
-    await ctx.runMutation(seedInternal.seedUnits, {});
+    await ctx.runMutation(internal.seed.seedUnits, {});
 
     // 2. Seed standards
     try {
-      await ctx.runMutation(seedInternal.seedStandards, {});
+      await ctx.runMutation(seedStandards, {});
       results.standards.push({ module: 0, success: true });
     } catch (error) {
       results.standards.push({
@@ -95,62 +107,48 @@ export const seedAll = internalAction({
       });
     }
 
-    // 3. Seed all lesson content (modules 1-14)
-    const lessonSeedFns: Array<{ module: number; fn: string }> = [
-      { module: 1, fn: "seedModule1Lessons" },
-      { module: 2, fn: "seedModule2Lessons" },
-      { module: 3, fn: "seedModule3Lessons" },
-      { module: 4, fn: "seedModule4Lessons" },
-      { module: 5, fn: "seedModule5Lessons" },
-      { module: 6, fn: "seedModule6Lessons" },
-      { module: 7, fn: "seedModule7Lessons" },
-      { module: 8, fn: "seedModule8Lessons" },
-      { module: 9, fn: "seedModule9Lessons" },
-      { module: 10, fn: "seedModule10Lessons" },
-      { module: 11, fn: "seedModule11Lessons" },
-      { module: 12, fn: "seedModule12Lessons" },
-      { module: 13, fn: "seedModule13Lessons" },
-      { module: 14, fn: "seedModule14Lessons" },
-    ];
-
-    for (const { module, fn } of lessonSeedFns) {
+    for (const moduleNumber of modules) {
+      const seedLessons = makeFunctionReference<"mutation", Record<string, never>, unknown>(
+        `seed/seed_module_${moduleNumber}_lessons:seedModule${moduleNumber}Lessons`,
+      );
       try {
-        await ctx.runMutation(seedInternal[fn], {});
-        results.lessons.push({ module, success: true });
+        await ctx.runMutation(seedLessons, {});
+        results.lessons.push({ module: moduleNumber, success: true });
       } catch (error) {
         results.lessons.push({
-          module,
+          module: moduleNumber,
           success: false,
           error: error instanceof Error ? error.message : "Unknown error",
         });
       }
     }
 
-    // 3. Seed lesson-standard links (modules 1-14)
-    const standardsSeedFns: Array<{ module: number; fn: string }> = [
-      { module: 1, fn: "seedModule1LessonStandards" },
-      { module: 2, fn: "seedModule2LessonStandards" },
-      { module: 3, fn: "seedModule3LessonStandards" },
-      { module: 4, fn: "seedModule4LessonStandards" },
-      { module: 5, fn: "seedModule5LessonStandards" },
-      { module: 6, fn: "seedModule6LessonStandards" },
-      { module: 7, fn: "seedModule7LessonStandards" },
-      { module: 8, fn: "seedModule8LessonStandards" },
-      { module: 9, fn: "seedModule9LessonStandards" },
-      { module: 10, fn: "seedModule10LessonStandards" },
-      { module: 11, fn: "seedModule11LessonStandards" },
-      { module: 12, fn: "seedModule12LessonStandards" },
-      { module: 13, fn: "seedModule13LessonStandards" },
-      { module: 14, fn: "seedModule14LessonStandards" },
-    ];
-
-    for (const { module, fn } of standardsSeedFns) {
+    for (const moduleNumber of modules) {
+      const seedLessonStandards = makeFunctionReference<
+        "mutation",
+        Record<string, never>,
+        StandardLinkResult[] | null
+      >(`seed/seed_im1_module_${moduleNumber}_standards:seedModule${moduleNumber}LessonStandards`);
       try {
-        await ctx.runMutation(seedInternal[fn], {});
-        results.standards.push({ module, success: true });
+        const links = await ctx.runMutation(seedLessonStandards, {});
+        const failedLinks = links?.filter((link) => !link.success) ?? [];
+        if (failedLinks.length > 0) {
+          results.standards.push({
+            module: moduleNumber,
+            success: false,
+            error: failedLinks
+              .map(
+                (link) =>
+                  `${link.lessonSlug} (${link.standardCode}): ${link.error ?? "Unknown error"}`,
+              )
+              .join("\n"),
+          });
+        } else {
+          results.standards.push({ module: moduleNumber, success: true });
+        }
       } catch (error) {
         results.standards.push({
-          module,
+          module: moduleNumber,
           success: false,
           error: error instanceof Error ? error.message : "Unknown error",
         });
