@@ -1,3 +1,4 @@
+import assert from "node:assert/strict";
 import { generatorOutputSchema } from "@math-platform/knowledge-space-practice";
 import { describe, expect, it } from "vitest";
 
@@ -117,12 +118,12 @@ describe("Topic 1.4 polynomial extrema from graph generator", () => {
       expect(points.at(-1)).toEqual({ x: domain[1], y: points.at(-1)!.y });
       expect(points).toHaveLength((domain[1] - domain[0]) * 4 + 1);
       points.forEach((point, index) => {
-        expect(point.x).toBe(domain[0] + index * 0.25);
-        expect(point.y).toBe(evaluatePolynomial(coefficients, point.x));
-        expect(Number.isFinite(point.x)).toBe(true);
-        expect(Number.isFinite(point.y)).toBe(true);
-        expect(Math.abs(point.x)).toBeLessThanOrEqual(Number.MAX_SAFE_INTEGER);
-        expect(Math.abs(point.y)).toBeLessThanOrEqual(Number.MAX_SAFE_INTEGER);
+        const context = `Seed ${seed}, sample ${index}`;
+        assert.equal(point.x, domain[0] + index * 0.25, context);
+        assert.equal(point.y, evaluatePolynomial(coefficients, point.x), context);
+        assert.ok(Number.isFinite(point.x) && Number.isFinite(point.y), context);
+        assert.ok(Math.abs(point.x) <= Number.MAX_SAFE_INTEGER, context);
+        assert.ok(Math.abs(point.y) <= Number.MAX_SAFE_INTEGER, context);
       });
       expect(coefficients.every((coefficient) => Number.isSafeInteger(coefficient))).toBe(true);
 
@@ -156,6 +157,7 @@ describe("Topic 1.4 polynomial extrema from graph generator", () => {
         "prompt",
       ]);
       expect(rendererProps.presentationMode).toBe("independent_practice");
+      const keys = serializedKeys(rendererProps);
       for (const key of [
         "answer",
         "absoluteMinimum",
@@ -171,10 +173,11 @@ describe("Topic 1.4 polynomial extrema from graph generator", () => {
         "solution",
         "solutionSteps",
       ]) {
-        expect(serializedKeys(rendererProps)).not.toContain(key);
+        assert.ok(!keys.includes(key), `Seed ${seed} exposed ${key}`);
       }
       expect(generatorOutputSchema.safeParse(output).success).toBe(true);
-      signatures.add(JSON.stringify(variant));
+      // Count distinct polynomials. The seed alone must not create a new signature.
+      signatures.add(JSON.stringify(coefficients));
     }
 
     expect(signatures.size).toBeGreaterThan(1000);
