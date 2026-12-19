@@ -14,7 +14,12 @@ function ensureDir(directory) {
 function write(relativePath, content) {
   const fullPath = path.join(curriculumRoot, relativePath);
   ensureDir(path.dirname(fullPath));
-  fs.writeFileSync(fullPath, `${content.trim()}\n`);
+  // These templates start new plans. Teachers edit the files after creation.
+  try {
+    fs.writeFileSync(fullPath, `${content.trim()}\n`, { flag: "wx" });
+  } catch (error) {
+    if (error.code !== "EEXIST") throw error;
+  }
 }
 
 function slugTopic(topicId) {
