@@ -79,6 +79,18 @@ describe("selected Topic 1.1 lesson page", () => {
     expect(screen.getByTestId("worked")).toBeInTheDocument();
     expect(screen.queryByTestId("generic-response")).not.toBeInTheDocument();
   });
+  it("explains the manual response when the Worked activity is unavailable", async () => {
+    state.source = null;
+    state.delivery = "unavailable";
+    const Page = (await import("@/app/student/lessons/[topic]/page")).default;
+    render(await Page({ params: Promise.resolve({ topic: "1.1" }) }));
+    expect(screen.getByText("This worked example is not available.")).toBeVisible();
+    expect(screen.getByTestId("generic-response")).toBeVisible();
+    expect(
+      screen.getByText(/written response.*teacher for review.*does not unlock practice/i),
+    ).toBeVisible();
+    expect(screen.queryByTestId("worked")).toBeNull();
+  });
   it("keeps the ordinary response for mixed, unrelated, null-source, wrong-ID, and wrong-component phases", async () => {
     const Page = (await import("@/app/student/lessons/[topic]/page")).default;
     for (const [source, sections] of [

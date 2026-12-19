@@ -121,7 +121,15 @@ export default async function LessonPage({ params }: { params: Promise<{ topic: 
                     </a>
                   </p>
                 ) : deliveryState === "ready_for_practice" ? null : (
-                  <p key={section._id}>This worked example is not available.</p>
+                  <div key={section._id}>
+                    <p>This worked example is not available.</p>
+                    {!selectedWorkedOnly && (
+                      <p>
+                        A written response goes to your teacher for review. It does not unlock
+                        practice.
+                      </p>
+                    )}
+                  </div>
                 )
               ) : null,
             )}
