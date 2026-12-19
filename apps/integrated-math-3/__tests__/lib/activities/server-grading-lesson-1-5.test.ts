@@ -83,3 +83,66 @@ describe("Lesson 1.5 server grading", () => {
     expect(grade(11, "independent", { ...answers, "symmetric-time": "7" }).score).toBe(6);
   });
 });
+
+it("keeps assistance on the graded field without accepting browser scores", () => {
+  const activity = {
+    id: "example8",
+    stableActivityId: "math.im3.lesson.1.5.example-8.independent",
+    componentKey: LESSON11_COMPONENT,
+    props: {},
+  };
+  const answers = Object.fromEntries(
+    lesson15Examples
+      .find((e) => e.number === 8)!
+      .independent.fields.map((f) => [
+        f.id,
+        f.id === "square-term" ? "8" : Array.isArray(f.answer) ? f.answer[0] : f.answer,
+      ]),
+  );
+  const envelope = buildPracticeSubmissionEnvelope({
+    activityId: activity.id,
+    mode: "independent_practice",
+    answers,
+  });
+  const graded = gradeServerOwnedSubmission(activity, {
+    ...envelope,
+    parts: [
+      {
+        partId: "square-term",
+        rawAnswer: "9",
+        score: 1,
+        isCorrect: true,
+        hintsUsed: 1,
+        revealStepsSeen: 2,
+      },
+    ],
+  });
+  expect(graded.submissionData.parts.find((p) => p.partId === "square-term")).toMatchObject({
+    score: 0,
+    isCorrect: false,
+    hintsUsed: 1,
+    revealStepsSeen: 2,
+  });
+});
+
+it("rejects hidden assistance in duplicate or unscored parts", () => {
+  const activity = {
+    id: "example8",
+    stableActivityId: "math.im3.lesson.1.5.example-8.independent",
+    componentKey: LESSON11_COMPONENT,
+    props: {},
+  };
+  const data = buildPracticeSubmissionEnvelope({
+    activityId: activity.id,
+    mode: "independent_practice",
+    answers: { "square-term": "9" },
+  });
+  for (const partId of ["extra", "square-term"]) {
+    expect(() =>
+      gradeServerOwnedSubmission(activity, {
+        ...data,
+        parts: [{ partId, rawAnswer: "9", hintsUsed: 1 }, ...data.parts],
+      }),
+    ).toThrow();
+  }
+});

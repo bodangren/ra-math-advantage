@@ -14,13 +14,22 @@ export function quadraticReview(
     data.mode !== "independent_practice" ||
     score === undefined ||
     maxScore === undefined ||
-    maxScore <= 0
+    maxScore !== 7 ||
+    data.parts.length !== maxScore ||
+    score !== data.parts.filter((p) => p.isCorrect).length ||
+    data.parts.some(
+      (p) =>
+        typeof p.isCorrect !== "boolean" ||
+        !(typeof p.rawAnswer === "string"
+          ? p.rawAnswer.trim()
+          : typeof p.rawAnswer === "number" && Number.isFinite(p.rawAnswer)),
+    )
   )
     return;
   const { parts } = data;
   const grades = new Map(parts.map(({ partId, isCorrect }) => [partId, isCorrect]));
   if (grades.size !== parts.length) return;
-  for (const [part, check] of [
+  const checks = [
     ["normalized", "divide"],
     ["square-term", "constant"],
     ["squared-form", "balance"],
@@ -28,7 +37,9 @@ export function quadraticReview(
     ["radicand", "imaginary"],
     ["positive-branch", "branches"],
     ["negative-branch", "branches"],
-  ] as const) {
+  ] as const;
+  if (checks.some(([part]) => !grades.has(part))) return;
+  for (const [part, check] of checks) {
     const grade = grades.get(part);
     if (grade !== true) return grade === false ? check : undefined;
   }

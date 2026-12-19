@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, fireEvent } from "@testing-library/react";
 import { StudentCompetencyDetailGrid } from "@/components/teacher/StudentCompetencyDetailGrid";
 import type { StudentCompetencyDetail } from "@math-platform/teacher-reporting-core";
 
@@ -120,4 +120,51 @@ describe("StudentCompetencyDetailGrid", () => {
       expect(screen.getByText(/no competency data found/i)).toBeInTheDocument();
     });
   });
+});
+
+it("shows dated evidence even without a whole-standard score and filters by strand", () => {
+  const detail = {
+    ...createMockDetail({ competencies: [] }),
+    nextCursor: "older",
+    history: [
+      {
+        lesson: "1.5",
+        example: 8,
+        attempt: 1,
+        score: 6,
+        maxScore: 7,
+        at: Date.UTC(2026, 11, 19),
+        review: "constant" as const,
+        skill: "Solve a nonreal quadratic",
+        standards: [
+          { code: "N-CN.C.7", scope: "direct" },
+          { code: "A-REI.B.4b", scope: "component" },
+        ],
+      },
+      {
+        lesson: "4.5",
+        example: 2,
+        attempt: 1,
+        score: 2,
+        maxScore: 2,
+        at: Date.UTC(2026, 11, 18),
+        skill: "Interpret the graph",
+        standards: [{ code: "F-TF.B.6", scope: "direct", plus: true }],
+      },
+    ],
+  };
+  render(<StudentCompetencyDetailGrid detail={detail} />);
+  expect(screen.getByText(/2026-12-19/)).toBeVisible();
+  expect(screen.getByText("6/7")).toBeVisible();
+  expect(screen.getByText(/IM2 Lesson 12.5/)).toBeVisible();
+  expect(screen.getByText(/A-REI.B.4b · Component/)).toBeVisible();
+  expect(screen.getByText(/F-TF.B.6 \(\+\)/)).toBeVisible();
+  expect(screen.getByText(/N-CN.C.7 · Direct/)).toBeVisible();
+  expect(screen.getByRole("link", { name: "Older work" })).toHaveAttribute(
+    "href",
+    expect.stringContaining("cursor=older"),
+  );
+  fireEvent.change(screen.getByLabelText("Strand on this page"), { target: { value: "Algebra" } });
+  expect(screen.queryByText("Interpret the graph")).toBeNull();
+  expect(screen.getByText("Solve a nonreal quadratic")).toBeVisible();
 });

@@ -294,6 +294,15 @@ describe("isolated staged long-division evidence", () => {
     expect(setup.rows("student_competency")).toEqual([]);
   });
 
+  it("does not diagnose a missing response as a prerequisite error", async () => {
+    const setup = fixture();
+    setup.rows("activities")[0].stableActivityId = "math.im3.lesson.1.5.example-8.independent";
+    const result = await (await POST(submissionRequest({ normalized: "x^2+6x+19=0" }))).json();
+    expect(result.success).toBe(true);
+    expect(result.receipt.review).toBeUndefined();
+    expect((await (await GET(receiptRequest())).json()).receipt.review).toBeUndefined();
+  });
+
   it("projects the exact staged skill as history after the third fixture variant", async () => {
     const setup = fixture(objectiveId);
     expect((await setup.readState()).mastered).toEqual([]);

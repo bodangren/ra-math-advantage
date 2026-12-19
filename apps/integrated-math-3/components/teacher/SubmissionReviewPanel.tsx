@@ -1,6 +1,6 @@
 "use client";
 
-import type { LessonPracticeReceipt } from "@/lib/activities/submission";
+import { reviewChecks, type LessonPracticeReceipt } from "@/lib/activities/submission";
 import { useState } from "react";
 import { WrittenPracticeResponses } from "@/components/teacher/WrittenPracticeResponses";
 import type {
@@ -8,17 +8,6 @@ import type {
   DeterministicErrorSummary,
 } from "@math-platform/practice-core/error-analysis";
 import { ActivityRenderer } from "@/components/lesson/ActivityRenderer";
-
-const reviewChecks: Record<NonNullable<LessonPracticeReceipt["review"]>, string> = {
-  divide: "Ask the student to divide every term by the leading coefficient. Check the signs.",
-  constant:
-    "IM2 Lesson 12.5. Ask the student to square half the coefficient of x. Check by expanding the binomial.",
-  balance: "Ask the student to add the same number to both sides and expand the square.",
-  shift: "Ask the student to isolate x after taking square roots. Check the sign of the real part.",
-  imaginary:
-    "IM3 Lesson 1.3. Check the value of i² and the extraction of square factors separately.",
-  branches: "Ask for both square roots of a negative number. Check each root by squaring it.",
-};
 
 interface SubmissionReviewPanelProps {
   evidence: (SubmissionEvidence & Pick<LessonPracticeReceipt, "review">) | null;

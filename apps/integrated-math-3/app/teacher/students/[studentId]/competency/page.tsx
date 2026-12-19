@@ -4,9 +4,9 @@ import { ChevronLeft } from "lucide-react";
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import { StudentCompetencyDetailGrid } from "@/components/teacher/StudentCompetencyDetailGrid";
-import type { StudentCompetencyDetail } from "@math-platform/teacher-reporting-core";
 
 interface PageProps {
+  searchParams?: Promise<{ cursor?: string | string[] }>;
   params: Promise<{ studentId: string }>;
 }
 
@@ -16,21 +16,25 @@ interface PageProps {
  *
  * @returns {JSX.Element} The rendered TeacherStudentCompetencyPage JSX.
  */
-export default async function TeacherStudentCompetencyPage({ params }: PageProps) {
+export default async function TeacherStudentCompetencyPage({ params, searchParams }: PageProps) {
   const { studentId } = await params;
+  const value = (await searchParams)?.cursor;
+  const cursor = typeof value === "string" ? value : undefined;
   const claims = await requireTeacherSessionClaims("/auth/login");
 
+  const query = internal.teacher.getTeacherStudentCompetencyDetail;
+  const student = { userId: claims.sub, studentId };
   const studentCompetencyDetail = await fetchInternalQuery(
-    internal.teacher.getTeacherStudentCompetencyDetail,
-    {
-      userId: claims.sub,
-      studentId,
-    },
-  );
+    query,
+    cursor ? { ...student, cursor } : student,
+  ).catch((error: unknown) => {
+    if (cursor && error instanceof Error && error.message.includes("InvalidCursor")) {
+      return fetchInternalQuery(query, student);
+    }
+    throw error;
+  });
 
   if (!studentCompetencyDetail) redirect("/teacher/competency");
-
-  const detail = studentCompetencyDetail as StudentCompetencyDetail;
 
   return (
     <div className="max-w-6xl mx-auto space-y-8 py-8">
@@ -48,7 +52,7 @@ export default async function TeacherStudentCompetencyPage({ params }: PageProps
       </header>
 
       <section aria-label="Student competency detail">
-        <StudentCompetencyDetailGrid detail={detail} />
+        <StudentCompetencyDetailGrid detail={studentCompetencyDetail} />
       </section>
     </div>
   );

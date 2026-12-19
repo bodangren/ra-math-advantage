@@ -197,7 +197,7 @@ export interface ServerGradedSubmission {
 type SubmissionPart = PracticeSubmissionEnvelope["parts"][number];
 
 const IM3_PILOT_PART_IDS = ["table_values", "placed_points"] as const;
-const AUTHORED_LESSON_EXAMPLES: Readonly<Record<string, readonly Lesson11Example[]>> = {
+export const AUTHORED_LESSON_EXAMPLES: Readonly<Record<string, readonly Lesson11Example[]>> = {
   "1.1": lesson11Examples,
   "1.2": lesson12Examples,
   "1.3": lesson13Examples,
@@ -690,7 +690,24 @@ export function gradeServerOwnedSubmission(
         })),
       };
     }
-    const parts = gradeLesson11Practice(gradedPractice, envelope.answers, mode === "independent");
+    const submittedParts = new Map(envelope.parts.map((part) => [part.partId, part]));
+    if (submittedParts.size !== envelope.parts.length) throw new Error("Duplicate lesson response");
+    const parts = gradeLesson11Practice(
+      gradedPractice,
+      envelope.answers,
+      mode === "independent",
+    ).map((part) => ({
+      ...part,
+      ...preserveStudentTelemetry(submittedParts.get(part.partId)),
+    }));
+    if (
+      envelope.parts.some(
+        (p) =>
+          (p.hintsUsed || p.revealStepsSeen) && !parts.some((graded) => graded.partId === p.partId),
+      )
+    ) {
+      throw new Error("Assistance does not match a scored field");
+    }
     return {
       submissionData: {
         contractVersion: envelope.contractVersion,

@@ -1,3 +1,7 @@
+import { AUTHORED_LESSON_EXAMPLES } from "@/lib/activities/server-grading";
+import { gradeLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
+import credit from "@/curriculum/skill-graph/im3-independent-practice-credit.json";
+import titles from "@/curriculum/skill-graph/prerelease-skill-titles.json";
 import { describe, it, expect, vi } from "vitest";
 import type { Id } from "@/convex/_generated/dataModel";
 import type { QueryCtx } from "@/convex/_generated/server";
@@ -44,11 +48,27 @@ function createMockDb(documents: Record<string, Record<string, unknown>[]>) {
         builder(eqChain);
         data = filtered;
         return {
+          unique: () => Promise.resolve(data[0] ?? null),
           collect: () => Promise.resolve([...data]),
           take: (n: number) => Promise.resolve(data.slice(0, n)),
           order: (direction: "asc" | "desc") => {
             const ordered = direction === "desc" ? [...data].reverse() : [...data];
             return {
+              paginate: async ({
+                cursor,
+                numItems,
+              }: {
+                cursor: string | null;
+                numItems: number;
+              }) => {
+                const start = Number(cursor ?? 0);
+                const end = start + numItems;
+                return {
+                  page: ordered.slice(start, end),
+                  continueCursor: String(end),
+                  isDone: end >= ordered.length,
+                };
+              },
               filter: (
                 predicate: (q: {
                   field: (name: string) => string;
@@ -1053,15 +1073,21 @@ describe("getSubmissionDetailHandler", () => {
               activityId: mockActivityId,
               submittedAt: 4,
               score: 1,
-              maxScore: 3,
+              maxScore: 7,
               submissionData: {
                 status,
                 mode,
                 review: "imaginary",
                 parts: [
-                  { partId: "squared-form", isCorrect: false },
-                  { partId: "normalized", isCorrect: normalized },
-                  { partId: "square-term", isCorrect: false },
+                  { partId: "normalized", isCorrect: normalized, rawAnswer: "x²+6x+19=0" },
+                  ...[
+                    "squared-form",
+                    "square-term",
+                    "real-part",
+                    "radicand",
+                    "positive-branch",
+                    "negative-branch",
+                  ].map((partId) => ({ partId, isCorrect: false, rawAnswer: "20" })),
                 ],
               },
             },
@@ -1492,5 +1518,236 @@ describe("getTeacherStudentCompetencyDetailHandler", () => {
     expect(result?.competencies[0].masteryLevel).toBeNull();
     expect(result?.competencies[0].unitNumber).toBeNull();
     expect(result?.competencies[0].lessonTitle).toBeNull();
+  });
+});
+
+describe("dated Independent evidence for the student standards report", () => {
+  const name = "math.im3.lesson.1.5.example-8.independent";
+  const skill = credit.assigned["1.5-8"];
+  const parts = [
+    "normalized",
+    "square-term",
+    "squared-form",
+    "real-part",
+    "radicand",
+    "positive-branch",
+    "negative-branch",
+  ].map((partId, i) => ({
+    partId,
+    rawAnswer: "private response",
+    score: i === 1 ? 0 : 1,
+    maxScore: 1,
+    isCorrect: i !== 1,
+  }));
+  const data = {
+    activityId: mockActivityId,
+    contractVersion: "practice.v1",
+    mode: "independent_practice",
+    status: "graded",
+    attemptNumber: 1,
+    parts,
+    answers: { private: "private response" },
+  };
+  const row = {
+    _id: "attempt1",
+    userId: mockStudentId,
+    activityId: mockActivityId,
+    submissionData: data,
+    submittedAt: 1000,
+    gradedAt: 1000,
+    score: 6,
+    maxScore: 7,
+    attemptOrdinal: 1,
+  };
+  const activity = {
+    _id: mockActivityId,
+    stableActivityId: name,
+    componentKey: "lesson-1-1-practice",
+    srsEligible: false,
+  };
+  const item = { activityId: mockActivityId, practiceItemId: name, variantKey: name };
+  const variant = { variantKey: name, componentKey: activity.componentKey, objectiveIds: [skill] };
+  function detail(tables: Record<string, Record<string, unknown>[]> = {}, cursor?: string) {
+    const db = createMockDb({
+      profiles: [teacherProfile, studentProfile, otherStudentProfile],
+      activities: [activity],
+      practice_items: [item],
+      practice_variants: [variant],
+      activity_submissions: [row],
+      ...tables,
+    });
+    return getTeacherStudentCompetencyDetailHandler({ db } as unknown as QueryCtx, {
+      userId: mockTeacherId,
+      studentId: mockStudentId,
+      cursor,
+    });
+  }
+  it("keeps each dated score separate and exposes the exact check without an answer or standard award", async () => {
+    const later = {
+      ...row,
+      _id: "attempt2",
+      attemptOrdinal: 2,
+      score: 7,
+      submittedAt: 2000,
+      gradedAt: 2000,
+      submissionData: {
+        ...data,
+        attemptNumber: 2,
+        parts: parts.map((p) => ({ ...p, score: 1, isCorrect: true })),
+      },
+    };
+    const result = await detail({
+      activity_submissions: [row, later, { ...row, userId: mockOtherStudentId }],
+    });
+    expect(result?.competencies).toEqual([]);
+    expect(result?.history).toMatchObject([
+      {
+        lesson: "1.5",
+        example: 8,
+        attempt: 2,
+        score: 7,
+        maxScore: 7,
+        at: 2000,
+        skill: titles[skill as keyof typeof titles],
+      },
+      {
+        lesson: "1.5",
+        example: 8,
+        attempt: 1,
+        score: 6,
+        maxScore: 7,
+        at: 1000,
+        review: "constant",
+        standards: [
+          { code: "N-CN.C.7", scope: "direct" },
+          { code: "A-REI.B.4b", scope: "component" },
+        ],
+      },
+    ]);
+    expect(result?.history[0].review).toBeUndefined();
+    expect(result?.nextCursor).toBeNull();
+    expect(JSON.stringify(result)).not.toContain("private response");
+  });
+  it("preserves navigation through pages without matching evidence", async () => {
+    const guided = { ...row, submissionData: { ...data, mode: "guided_practice" } };
+    const tables = { activity_submissions: [row, ...Array.from({ length: 40 }, () => guided)] };
+    const current = await detail(tables);
+    expect(current?.history).toEqual([]);
+    expect(current?.nextCursor).toBeTruthy();
+    const older = await detail(tables, current!.nextCursor!);
+    expect(older?.history).toHaveLength(1);
+    expect(older?.nextCursor).toBeNull();
+  });
+  it("requires every scored response from the authored task even when totals agree", async () => {
+    for (const submitted of [
+      parts.slice(0, 1),
+      parts.map((p, i) => (i === 1 ? { ...p, partId: "invented" } : p)),
+      parts.map((p, i) => (i === 1 ? { ...p, rawAnswer: " " } : p)),
+    ]) {
+      const incomplete = {
+        ...row,
+        score: submitted.filter((p) => p.isCorrect).length,
+        maxScore: submitted.length,
+        submissionData: { ...data, parts: submitted },
+      };
+      expect((await detail({ activity_submissions: [incomplete] }))?.history).toEqual([]);
+    }
+  });
+  it("does not attribute a shared standard to the last lesson in storage order", async () => {
+    const result = await detail({
+      competency_standards: [
+        { _id: mockStandardId, code: "A-REI.B.4b", description: "Quadratics", isActive: true },
+      ],
+      lessons: [1, 2].map((n) => ({ _id: "l" + n, title: "Lesson " + n, unitNumber: n })),
+      lesson_versions: [1, 2].map((n) => ({
+        _id: "v" + n,
+        lessonId: "l" + n,
+        version: 1,
+        status: "published",
+      })),
+      lesson_standards: [1, 2].map((n) => ({
+        lessonVersionId: "v" + n,
+        standardId: mockStandardId,
+        isPrimary: true,
+      })),
+    });
+    expect(result?.competencies[0]).toMatchObject({
+      unitNumber: null,
+      lessonTitle: "Multiple lessons",
+    });
+  });
+  it("rejects missing, assisted, incomplete, contradictory and mismatched grades", async () => {
+    for (const submission of [
+      { ...row, gradedAt: undefined },
+      { ...row, score: 7 },
+      { ...row, maxScore: 0 },
+      { ...row, attemptOrdinal: 2 },
+      ...[
+        { activityId: "other" },
+        { status: "submitted" },
+        { mode: "guided_practice" },
+        { parts: parts.map((p) => ({ ...p, hintsUsed: 1 })) },
+        { parts: parts.map((p) => ({ ...p, revealStepsSeen: 1 })) },
+        { parts: [parts[2], ...parts.slice(1)] },
+        { parts: parts.slice(1) },
+      ].map((diff) => ({ ...row, submissionData: { ...data, ...diff } })),
+    ])
+      expect((await detail({ activity_submissions: [submission] }))?.history).toEqual([]);
+    const invalidTables: Record<string, Record<string, unknown>[]>[] = [
+      { activities: [{ ...activity, srsEligible: true }] },
+      { activities: [activity, { ...activity, _id: "duplicate" }] },
+      { practice_items: [item, { ...item, activityId: "duplicate" }] },
+      { practice_items: [] },
+      { practice_variants: [] },
+      { practice_variants: [{ ...variant, objectiveIds: ["other"] }] },
+      {
+        activities: [
+          { ...activity, stableActivityId: "math.im3.lesson.1.6.example-1.independent" },
+        ],
+      },
+      { activities: [{ ...activity, componentKey: "other" }] },
+    ];
+    for (const tables of invalidTables) expect((await detail(tables))?.history).toEqual([]);
+  });
+  it("can read complete rubric results for each assigned Independent activity", async () => {
+    for (const [key, skillId] of Object.entries(credit.assigned)) {
+      const [lesson, example] = key.split("-");
+      const stable = "math.im3.lesson." + lesson + ".example-" + example + ".independent";
+      const practice = AUTHORED_LESSON_EXAMPLES[lesson].find(
+        (e) => e.number === Number(example),
+      )!.independent;
+      const fields = gradeLesson11Practice(practice, {}, true);
+      const answers = Object.fromEntries(fields.map(({ partId }) => [partId, "response"]));
+      const parts = gradeLesson11Practice(practice, answers, true);
+      const score = parts.filter((p) => p.isCorrect).length;
+      const report = await detail({
+        activities: [{ ...activity, stableActivityId: stable }],
+        practice_items: [{ ...item, practiceItemId: stable, variantKey: stable }],
+        practice_variants: [{ ...variant, variantKey: stable, objectiveIds: [skillId] }],
+        activity_submissions: [
+          { ...row, submissionData: { ...data, answers, parts }, score, maxScore: parts.length },
+        ],
+      });
+      expect(report?.history, key).toMatchObject([
+        {
+          lesson,
+          example: Number(example),
+          score,
+          maxScore: parts.length,
+          standards: credit.standards[skillId as keyof typeof credit.standards],
+        },
+      ]);
+    }
+  });
+  it("has a Common Core scope for every assigned skill and excludes withdrawals", () => {
+    expect(Object.keys(credit.standards).sort()).toEqual(
+      [...new Set(Object.values(credit.assigned))].sort(),
+    );
+    for (const links of Object.values(credit.standards)) {
+      expect(links.length).toBeGreaterThan(0);
+      for (const link of links) expect(["direct", "component"]).toContain(link.scope);
+    }
+    for (const id of Object.keys(credit.withdrawn))
+      expect(Object.hasOwn(credit.assigned, id)).toBe(false);
   });
 });

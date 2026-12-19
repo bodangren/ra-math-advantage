@@ -1,3 +1,4 @@
+import { independentHistory } from "./lib/independent_history";
 import { quadraticReview } from "./lib/quadratic_review";
 import { LESSON11_COMPONENT } from "../lib/activities/lesson-1-1-practice";
 import { internalQuery, type QueryCtx } from "./_generated/server";
@@ -26,6 +27,7 @@ import {
   buildPublishedPhaseIdSet,
   buildPublishedProgressSnapshot,
   buildPublishedUnitProgressRows,
+  phaseAllowsProgress,
   resolveLatestPublishedLessonVersion,
   type ProgressRowLike,
 } from "../lib/progress/published-curriculum";
@@ -169,29 +171,32 @@ async function listLatestPublishedLessonVersions(ctx: QueryCtx, lessonIds?: stri
   return [...buildLatestPublishedLessonVersionMap(lessonVersions, lessonIds).values()];
 }
 
-/**
- * Retrieves the set of phase version IDs that belong to published lessons.
- * @param {QueryCtx} ctx - The query context
- * @returns {Promise<Set<Id<"phase_versions">>>} Set of active phase version IDs
- */
-async function listActivePhaseIds(ctx: QueryCtx): Promise<Set<Id<"phase_versions">>> {
+/** Use only phases from the latest published version of each lesson. */
+async function loadProgressPhases(ctx: QueryCtx) {
   const [lessonRows, lessonVersions, phaseVersions] = await Promise.all([
     ctx.db.query("lessons").collect(),
     ctx.db.query("lesson_versions").collect(),
     ctx.db.query("phase_versions").collect(),
   ]);
   const lessonIds = lessonRows.map((lesson) => lesson._id);
-  return buildPublishedPhaseIdSet({
+  const activePhaseIds = buildPublishedPhaseIdSet({
     lessonIds,
     lessonVersions,
     phaseVersions,
-  }) as Set<Id<"phase_versions">>;
+  });
+  const optionalPhaseIds = new Set<string>(
+    phaseVersions
+      .filter((phase) => phaseAllowsProgress(phase.phaseType, "skipped"))
+      .map((phase) => phase._id),
+  );
+  return { activePhaseIds, optionalPhaseIds, lessonVersions, phaseVersions, lessons: lessonRows };
 }
 
 /**
  * Builds a progress snapshot for a student from their progress rows.
  * @param {readonly ProgressRowLike[]} progressRows - The student's progress records
  * @param {ReadonlySet<string>} activePhaseIds - Set of active phase version IDs
+ * @param {ReadonlySet<string>} optionalPhaseIds - Phases that allow a skip
  * @param {Map<string, string> | undefined} phaseVersionLessonMap - Optional map from phase version to lesson version
  * @param {Map<string, string> | undefined} lessonVersionLessonMap - Optional map from lesson version to lesson
  * @param {Map<string, string> | undefined} lessonTitleMap - Optional map from lesson ID to title
@@ -200,13 +205,22 @@ async function listActivePhaseIds(ctx: QueryCtx): Promise<Set<Id<"phase_versions
 async function buildStudentProgressSnapshot(
   progressRows: readonly ProgressRowLike[],
   activePhaseIds: ReadonlySet<string>,
+  optionalPhaseIds: ReadonlySet<string>,
   phaseVersionLessonMap?: Map<string, string>,
   lessonVersionLessonMap?: Map<string, string>,
   lessonTitleMap?: Map<string, string>,
 ): Promise<TeacherProgressSnapshot> {
+  // Count an optional skip for progress only. Keep the stored status and scores intact.
+  progressRows = progressRows.filter(
+    (row) =>
+      activePhaseIds.has(row.phaseId) &&
+      (row.status !== "skipped" || optionalPhaseIds.has(row.phaseId)),
+  );
   const snapshot = buildPublishedProgressSnapshot({
     activePhaseIds,
-    progressRows,
+    progressRows: progressRows.map((row) =>
+      row.status === "skipped" ? { ...row, status: "completed" as const } : row,
+    ),
   });
 
   let currentLesson: string | null = null;
@@ -291,13 +305,8 @@ export const getTeacherDashboardData = internalQuery({
     const organizationName = await getOrganizationName(ctx, teacher.organizationId);
     const students = await listOrganizationStudents(ctx, teacher.organizationId);
     const studentIds = students.map((s) => s._id);
-    const activePhaseIds = await listActivePhaseIds(ctx);
-
-    const [lessonVersions, phaseVersions, lessons] = await Promise.all([
-      ctx.db.query("lesson_versions").collect(),
-      ctx.db.query("phase_versions").collect(),
-      ctx.db.query("lessons").collect(),
-    ]);
+    const { activePhaseIds, optionalPhaseIds, lessonVersions, phaseVersions, lessons } =
+      await loadProgressPhases(ctx);
 
     const phaseVersionLessonMap = new Map<string, string>();
     const lessonVersionLessonMap = new Map<string, string>();
@@ -334,6 +343,7 @@ export const getTeacherDashboardData = internalQuery({
       const snapshot = await buildStudentProgressSnapshot(
         progressRows,
         activePhaseIds,
+        optionalPhaseIds,
         phaseVersionLessonMap,
         lessonVersionLessonMap,
         lessonTitleMap,
@@ -520,6 +530,7 @@ export async function getTeacherGradebookDataHandler(
       id: phase._id,
       lessonVersionId: phase.lessonVersionId,
       phaseNumber: phase.phaseNumber,
+      phaseType: phase.phaseType,
     }));
 
   const rawPrimaryStandards = (await ctx.db.query("lesson_standards").collect())
@@ -549,7 +560,7 @@ export async function getTeacherGradebookDataHandler(
     );
   }
 
-  const phaseIds = new Set(rawPhaseVersions.map((phase) => phase.id));
+  const phaseTypes = new Map(rawPhaseVersions.map((phase) => [phase.id, phase.phaseType]));
   const standardIds = new Set(rawPrimaryStandards.map((standard) => standard.standardId));
 
   const progressRows = (
@@ -563,7 +574,13 @@ export async function getTeacherGradebookDataHandler(
     )
   )
     .flat()
-    .filter((row) => phaseIds.has(row.phaseId))
+    .filter((row) => {
+      const type = phaseTypes.get(row.phaseId);
+      return (
+        phaseTypes.has(row.phaseId) &&
+        (row.status !== "skipped" || phaseAllowsProgress(type ?? "", row.status))
+      );
+    })
     .map((row) => ({
       userId: row.userId,
       phaseId: row.phaseId,
@@ -690,8 +707,8 @@ export const getTeacherCompetencyHeatmapData = internalQuery({
  */
 export async function getTeacherStudentCompetencyDetailHandler(
   ctx: QueryCtx,
-  args: { userId: Id<"profiles">; studentId: Id<"profiles"> },
-): Promise<StudentCompetencyDetail | null> {
+  args: { userId: Id<"profiles">; studentId: Id<"profiles">; cursor?: string },
+): Promise<(StudentCompetencyDetail & Awaited<ReturnType<typeof independentHistory>>) | null> {
   const teacher = await getAuthorizedTeacher(ctx, args.userId);
   if (!teacher) {
     return null;
@@ -738,7 +755,9 @@ export async function getTeacherStudentCompetencyDetailHandler(
     updatedBy: row.updatedBy ?? null,
   }));
 
-  const mappedLessonVersions = rawLessonVersions.map((version) => ({
+  const mappedLessonVersions = [
+    ...buildLatestPublishedLessonVersionMap(rawLessonVersions).values(),
+  ].map((version) => ({
     id: version._id,
     lessonId: version.lessonId,
     version: version.version,
@@ -756,7 +775,16 @@ export async function getTeacherStudentCompetencyDetailHandler(
     isPrimary: ls.isPrimary,
   }));
 
-  return assembleStudentCompetencyDetail(
+  const liveVersions = new Set(mappedLessonVersions.map((v) => v.id));
+  const primaryVersions = new Map<string, Set<string>>();
+  for (const { standardId, lessonVersionId, isPrimary } of mappedLessonStandards) {
+    if (!isPrimary || !liveVersions.has(lessonVersionId)) continue;
+    const versions = primaryVersions.get(standardId) ?? new Set<string>();
+    versions.add(lessonVersionId);
+    primaryVersions.set(standardId, versions);
+  }
+
+  const detail = assembleStudentCompetencyDetail(
     rawStudent,
     mappedStandards,
     mappedCompetencyRows,
@@ -764,18 +792,26 @@ export async function getTeacherStudentCompetencyDetailHandler(
     mappedLessonVersions,
     mappedLessons,
   );
+  for (const competency of detail.competencies) {
+    if ((primaryVersions.get(competency.standardId)?.size ?? 0) > 1) {
+      competency.unitNumber = null;
+      competency.lessonTitle = "Multiple lessons";
+    }
+  }
+  return { ...detail, ...(await independentHistory(ctx, student._id, args.cursor ?? null)) };
 }
 
 /**
  * Retrieves detailed competency data for a specific student.
  * @param {QueryCtx} ctx - The query context
  * @param {{ userId: Id<"profiles">; studentId: Id<"profiles"> }} args - The teacher user ID and student profile ID
- * @returns {Promise<StudentCompetencyDetail | null>} Student competency detail with standards and lesson mappings, or null if unauthorized
+ * @returns {Promise<(StudentCompetencyDetail & Awaited<ReturnType<typeof independentHistory>>) | null>} Student competency detail with standards and lesson mappings, or null if unauthorized
  */
 export const getTeacherStudentCompetencyDetail = internalQuery({
   args: {
     userId: v.id("profiles"),
     studentId: v.id("profiles"),
+    cursor: v.optional(v.string()),
   },
   handler: async (ctx, args) => getTeacherStudentCompetencyDetailHandler(ctx, args),
 });
@@ -805,12 +841,16 @@ export const getTeacherStudentDetail = internalQuery({
     }
 
     const organizationName = await getOrganizationName(ctx, teacher.organizationId);
-    const activePhaseIds = await listActivePhaseIds(ctx);
+    const { activePhaseIds, optionalPhaseIds } = await loadProgressPhases(ctx);
     const progressRows = await ctx.db
       .query("student_progress")
       .withIndex("by_user", (q) => q.eq("userId", student._id))
       .collect();
-    const snapshot = await buildStudentProgressSnapshot(progressRows, activePhaseIds);
+    const snapshot = await buildStudentProgressSnapshot(
+      progressRows,
+      activePhaseIds,
+      optionalPhaseIds,
+    );
     const units = await listStudentDetailUnits(ctx, student._id);
 
     return {
@@ -1104,7 +1144,10 @@ export async function getSubmissionDetailHandler(
     .sort((a, b) => a.phaseNumber - b.phaseNumber)
     .map((phase) => {
       const progress = progressByPhaseId.get(phase._id);
-      const status = progress?.status ?? "not_started";
+      const status =
+        progress?.status === "skipped" && !phaseAllowsProgress(phase.phaseType, progress.status)
+          ? "not_started"
+          : (progress?.status ?? "not_started");
       const title =
         phase.title?.trim() ||
         DEFAULT_PHASE_NAMES[phase.phaseNumber] ||
@@ -1115,7 +1158,7 @@ export async function getSubmissionDetailHandler(
         phaseId: phase._id,
         title,
         status,
-        completedAt: progress?.completedAt ?? null,
+        completedAt: status === "completed" ? (progress?.completedAt ?? null) : null,
         spreadsheetData: spreadsheetByPhaseNumber.get(phase.phaseNumber) ?? null,
         evidence: evidenceByPhaseNumber.get(phase.phaseNumber) ?? [],
       };

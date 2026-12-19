@@ -1,6 +1,10 @@
 import { internalQuery, type QueryCtx } from "./_generated/server";
 import { v } from "convex/values";
-import type { Id } from "./_generated/dataModel";
+import type { Doc, Id } from "./_generated/dataModel";
+import {
+  buildLatestPublishedLessonVersionMap,
+  phaseAllowsProgress,
+} from "../lib/progress/published-curriculum";
 
 export interface StudentExportRow {
   studentId: string;
@@ -61,6 +65,27 @@ function filterByDateRange<
   });
 }
 
+function gradedScores(submissions: Doc<"activity_submissions">[]) {
+  return submissions.flatMap(({ activityId, submissionData, score, maxScore, gradedAt }) => {
+    if (
+      submissionData.status !== "graded" ||
+      submissionData.activityId !== activityId ||
+      submissionData.mode === "worked_example" ||
+      submissionData.mode === "teaching" ||
+      !Number.isFinite(gradedAt) ||
+      score == null ||
+      !Number.isFinite(score) ||
+      score < 0 ||
+      maxScore == null ||
+      !Number.isFinite(maxScore) ||
+      maxScore <= 0 ||
+      score > maxScore
+    )
+      return [];
+    return [{ activityId, fraction: score / maxScore }];
+  });
+}
+
 /**
  * Retrieves export data for a specific student within a date range.
  * @param {QueryCtx} ctx - The query context
@@ -117,14 +142,7 @@ export async function getStudentExportHandler(
   }
 
   const lessonMap = new Map(lessons.map((l) => [l._id, l]));
-  const latestVersionByLesson = new Map<string, (typeof lessonVersions)[number]>();
-  for (const lv of lessonVersions) {
-    if (lv.status !== "published") continue;
-    const existing = latestVersionByLesson.get(lv.lessonId);
-    if (!existing || lv.version > existing.version) {
-      latestVersionByLesson.set(lv.lessonId, lv);
-    }
-  }
+  const latestVersionByLesson = buildLatestPublishedLessonVersionMap(lessonVersions);
 
   const phaseVersionByLessonVersion = new Map<string, Array<(typeof phaseVersions)[number]>>();
   for (const pv of phaseVersions) {
@@ -144,6 +162,34 @@ export async function getStudentExportHandler(
       progressByPhaseId.set(pr.phaseId, arr);
     }
     arr.push(pr);
+  }
+
+  // Submissions identify an activity, not the lesson that launched it. A shared
+  // activity cannot establish a score for either lesson.
+  const scores = gradedScores(filteredSubmissions);
+  const activityLesson = new Map<string, string | null>();
+  if (scores.length > 0) {
+    const scoredIds = new Set<string>(scores.map((score) => score.activityId));
+    for (const [lessonId, version] of latestVersionByLesson) {
+      const phases = phaseVersionByLessonVersion.get(version._id) ?? [];
+      await Promise.all(
+        phases.map(async (phase) => {
+          const sections = ctx.db
+            .query("phase_sections")
+            .withIndex("by_phase_version", (q) => q.eq("phaseVersionId", phase._id));
+          for await (const section of sections) {
+            if (section.sectionType !== "activity" || !("activityId" in section.content)) continue;
+            const { activityId } = section.content;
+            if (!scoredIds.has(activityId)) continue;
+            const previous = activityLesson.get(activityId);
+            activityLesson.set(
+              activityId,
+              previous === undefined || previous === lessonId ? lessonId : null,
+            );
+          }
+        }),
+      );
+    }
   }
 
   const rows: StudentExportRow[] = [];
@@ -171,14 +217,12 @@ export async function getStudentExportHandler(
       }
     }
 
-    const lessonSubmissions = filteredSubmissions;
     let totalScore = 0;
     let scoreCount = 0;
-    for (const sub of lessonSubmissions) {
-      if (sub.score != null && sub.maxScore != null && sub.maxScore > 0) {
-        totalScore += sub.score / sub.maxScore;
-        scoreCount++;
-      }
+    for (const { activityId, fraction } of scores) {
+      if (activityLesson.get(activityId) !== lessonId) continue;
+      totalScore += fraction;
+      scoreCount++;
     }
     const activityScore = scoreCount > 0 ? totalScore / scoreCount : null;
 
@@ -278,14 +322,7 @@ export async function getClassExportHandler(
       ctx.db.query("phase_versions").collect(),
     ]);
 
-  const publishedVersions = new Map<string, (typeof lessonVersions)[number]>();
-  for (const lv of lessonVersions) {
-    if (lv.status !== "published") continue;
-    const existing = publishedVersions.get(lv.lessonId);
-    if (!existing || lv.version > existing.version) {
-      publishedVersions.set(lv.lessonId, lv);
-    }
-  }
+  const publishedVersions = buildLatestPublishedLessonVersionMap(lessonVersions);
 
   const phaseByVersion = new Map<string, Array<(typeof phaseVersions)[number]>>();
   for (const pv of phaseVersions) {
@@ -303,13 +340,6 @@ export async function getClassExportHandler(
     totalPhases += phases.length;
   }
 
-  const phaseIdToLessonId = new Map<string, string>();
-  for (const [lessonId, version] of publishedVersions) {
-    for (const pv of phaseByVersion.get(version._id) ?? []) {
-      phaseIdToLessonId.set(pv._id, lessonId);
-    }
-  }
-
   const totalLessons = publishedVersions.size;
 
   const rows: ClassExportRow[] = [];
@@ -321,23 +351,16 @@ export async function getClassExportHandler(
     const progress = progressArrays[i];
     const filteredProgress = filterByDateRange(progress, args.startDate, args.endDate, "updatedAt");
 
-    const completedPhases = filteredProgress.filter((p) => p.status === "completed").length;
-
-    const completedLessonIds = new Set<string>();
-    const lessonPhaseCounts = new Map<string, { completed: number; total: number }>();
-    for (const pr of filteredProgress) {
-      const lessonId = phaseIdToLessonId.get(pr.phaseId);
-      if (!lessonId) continue;
-      const entry = lessonPhaseCounts.get(lessonId) ?? { completed: 0, total: 0 };
-      if (pr.status === "completed") entry.completed++;
-      lessonPhaseCounts.set(lessonId, entry);
-    }
-    for (const [lessonId, version] of publishedVersions) {
+    const statusByPhase = new Map(filteredProgress.map((row) => [row.phaseId, row.status]));
+    let completedPhases = 0;
+    let lessonsCompleted = 0;
+    for (const version of publishedVersions.values()) {
       const phases = phaseByVersion.get(version._id) ?? [];
-      const entry = lessonPhaseCounts.get(lessonId);
-      if (entry && entry.completed >= phases.length && phases.length > 0) {
-        completedLessonIds.add(lessonId);
-      }
+      const count = phases.filter((phase) =>
+        phaseAllowsProgress(phase.phaseType, statusByPhase.get(phase._id)),
+      ).length;
+      completedPhases += count;
+      if (count > 0 && count === phases.length) lessonsCompleted++;
     }
 
     const submissions = filterByDateRange(
@@ -346,22 +369,16 @@ export async function getClassExportHandler(
       args.endDate,
       "submittedAt",
     );
-    let totalScore = 0;
-    let scoreCount = 0;
-    for (const sub of submissions) {
-      if (sub.score != null && sub.maxScore != null && sub.maxScore > 0) {
-        totalScore += sub.score / sub.maxScore;
-        scoreCount++;
-      }
-    }
+    const scores = gradedScores(submissions);
+    const totalScore = scores.reduce((sum, score) => sum + score.fraction, 0);
 
     rows.push({
       studentId: profile._id,
       studentName: profile.displayName ?? profile.username,
-      lessonsCompleted: completedLessonIds.size,
+      lessonsCompleted,
       totalLessons,
       overallProgress: totalPhases > 0 ? completedPhases / totalPhases : 0,
-      averageScore: scoreCount > 0 ? totalScore / scoreCount : null,
+      averageScore: scores.length > 0 ? totalScore / scores.length : null,
     });
   }
 
@@ -425,36 +442,22 @@ export async function getSubmissionExportHandler(
 
   if (studentIds.length === 0) return { rows: [], hasMore: false };
 
-  const [profiles, submissionArrays, activityIds] = await Promise.all([
+  const [profiles, submissionArrays] = await Promise.all([
     Promise.all(studentIds.map((id) => ctx.db.get(id))),
     Promise.all(
-      studentIds.map((id) =>
-        ctx.db
+      studentIds.map(async (id) => {
+        const submissions = await ctx.db
           .query("activity_submissions")
           .withIndex("by_user", (q) => q.eq("userId", id))
-          .collect(),
-      ),
+          .collect();
+        return submissions.filter((row) => row.submissionData.status !== "draft");
+      }),
     ),
-    (async () => {
-      const allSubs = await Promise.all(
-        studentIds.map((id) =>
-          ctx.db
-            .query("activity_submissions")
-            .withIndex("by_user", (q) => q.eq("userId", id))
-            .collect(),
-        ),
-      );
-      const ids = new Set<string>();
-      for (const subs of allSubs) {
-        for (const s of subs) ids.add(s.activityId);
-      }
-      return Array.from(ids);
-    })(),
   ]);
-
-  const activityDocs = await Promise.all(
-    activityIds.map((id) => ctx.db.get(id as Id<"activities">)),
+  const activityIds = new Set(
+    submissionArrays.flatMap((rows) => rows.map((row) => row.activityId)),
   );
+  const activityDocs = await Promise.all([...activityIds].map((id) => ctx.db.get(id)));
   const activityMap = new Map<string, { componentKey: string }>();
   for (const doc of activityDocs) {
     if (doc) activityMap.set(doc._id, { componentKey: doc.componentKey });
