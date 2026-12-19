@@ -237,6 +237,18 @@ Local demonstration accounts verified the saved results for 1.1 Example 1 (7/8),
 
 All 211 focused tests passed. The full IM3 run passed 7,970 tests. It skipped the same two symbolic equivalence cases and three viewport cases. All 16 report tests passed. The curriculum audit, app build, package build, type checks, formatting, lint and Measure checks passed. The local demonstration did not join profiles or measure a correlation with school results.
 
+### IM2 draft standards on 20 December
+
+The 96 lessons had 149 links. The review checked the objectives, written exercises and checkpoints. The revised set has 89 main links and 75 supporting links to 71 distinct codes. Lessons 1.2, 1.4, 1.5, 2.1, 2.6, 6.8 and 13.5 have supporting codes only. Neither the code nor the checkpoint establishes mastery.
+
+- Lesson 1.5 has a parity proof. A separate exercise addresses [rational and irrational numbers](https://www.thecorestandards.org/Math/Content/HSN/RN/B/3/). The [triangle proof standard](https://www.thecorestandards.org/Math/Content/HSG/CO/C/10/) does not apply to the parity argument.
+- Lesson 4.5 distinguishes trigonometric ratios from the [complementary angle relationship](https://www.thecorestandards.org/Math/Content/HSG/SRT/C/7/).
+- Lessons 7.1 and 7.3 now ask students to identify [outcomes of an event](https://www.thecorestandards.org/Math/Content/7/SP/C/8/b/) and construct a [uniform model](https://www.thecorestandards.org/Math/Content/7/SP/C/7/a/). Lesson 7.7 asks students to interpret [conditional probability](https://www.thecorestandards.org/Math/Content/HSS/CP/A/3/) in [everyday language](https://www.thecorestandards.org/Math/Content/HSS/CP/A/5/).
+
+**Revision checks.** Only the latest draft at version 2 or later can receive source links. An ambiguous revision or a draft with student evidence stops the update. A lesson that loses its last link cannot retain that link after the update. Earlier published work keeps its version. Verify all modules before publication. A failed module does not reverse completed module updates.
+
+**Verification.** Both isolated passes returned the same 164 lesson and code pairs. The teacher and student views identify main and supporting codes separately. Tests checked the views with assigned published fixtures. The signed-in student could not submit an answer to a draft. All 515 IM2 tests, formatting, lint, type checks, builds and the project check passed. No school data changed.
+
 ### IM1 tests and retakes on 20 December
 
 **Teacher drafts.** Open **Review tests and retakes** on the teacher dashboard. The nine test days are 26, 53, 66, 90, 102, 115, 140, 157 and 180. Each form has one two-point task for each lesson in its block. The 93 initial items and 93 retake items differ from the practice questions. Block 3 needs a calculator that can fit a line and find the correlation coefficient. Check the time for graphs and proofs before use.
