@@ -70,6 +70,9 @@ describe("LoginPage", () => {
 
   it.each([
     ["teacher", "", "/teacher/dashboard"],
+    ["parent", "", "/parent"],
+    ["parent", "/parent", "/parent"],
+    ["parent", "/student/dashboard", "/parent"],
     ["admin", "", "/teacher/dashboard"],
     [
       "student",

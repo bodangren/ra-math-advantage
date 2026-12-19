@@ -41,9 +41,14 @@ export default function LoginPage() {
 
   useEffect(() => {
     if (status !== "signedIn" || loading || !user?.id || user.id !== profile?.id) return;
-    if (profile.role !== "student" && profile.role !== "teacher" && profile.role !== "admin")
+    // This app also accepts parent sessions. The shared school profile omits that role.
+    const role: string = profile.role;
+    if (role === "parent") {
+      router.replace("/parent");
       return;
-    router.replace(loginDestination(profile.role));
+    }
+    if (role !== "student" && role !== "teacher" && role !== "admin") return;
+    router.replace(loginDestination(role));
   }, [loading, profile, router, status, user]);
 
   const handleSubmit = async (e: FormEvent) => {
