@@ -253,6 +253,53 @@
         padding: 14px;
       }
     }
+    .tools label,
+    .tools select {
+      display: block;
+      margin: 10px 0;
+      width: 100%;
+    }
+    .tools button {
+      margin: 6px 0;
+    }
+    #sheet {
+      max-width: 800px;
+    }
+    #sheet article {
+      margin: 14px 0;
+      break-inside: avoid;
+    }
+    #sheet svg {
+      max-width: 100%;
+      display: block;
+    }
+    #sheet table {
+      border-collapse: collapse;
+    }
+    #sheet td,
+    #sheet th {
+      border: 1px solid #7a9186;
+      padding: 5px 14px;
+    }
+    .key {
+      border-left: 3px solid #17746b;
+      padding: 10px 14px;
+      background: #f1f9f7;
+    }
+    @media print {
+      body:has(#sheet) {
+        background: white;
+        color: black;
+      }
+      body:has(#sheet) :is(header, footer, .tools, .key) {
+        display: none !important;
+      }
+      #sheet article {
+        padding: 10px 0 42px;
+        border: 0;
+        border-bottom: 1px solid #777;
+      }
+    }
   </style>
   <header>
     <small>RA MATH ADVANTAGE &nbsp; / &nbsp; 15 DEC 2026</small>
@@ -50957,6 +51004,7 @@
     const tabs = {
       home: "Overview",
       skills: "Skills",
+      checks: "Component checks",
       lessons: "Lessons",
       objectives: "Objectives",
       standards: "Standards",
@@ -51035,6 +51083,7 @@
           .querySelectorAll(".area")
           .forEach((b) => (b.onclick = () => go("map", "", b.dataset.c, b.dataset.a)));
       } else if (id === "student") student();
+      else if (id === "checks") componentChecks(query);
       else if (id === "compare") compare();
       else {
         const filters = {
@@ -51142,7 +51191,11 @@
                         "</dd>",
                     )
                     .join("") +
-                  "</dl></details>"
+                  "</dl>" +
+                  (r["Component rows"]
+                    ? '<button data-target="' + r["Review row"] + '">Open component checks</button>'
+                    : "") +
+                  "</details>"
                 );
               })
               .join("") +
@@ -51167,8 +51220,599 @@
       );
     }
     document.addEventListener("click", (e) => {
+      if (e.target.dataset.target) go("checks", e.target.dataset.target);
       if (e.target.dataset.row) go("skills", e.target.dataset.row);
     });
+    // Each pair gives a student prompt and a teacher key. The last pair returns to the target.
+    const checks = {
+      30: {
+        31: [
+          "For f(x) = 2x² − 1, find f(t + 1).",
+          "2(t + 1)² − 1 = 2t² + 4t + 1. Square the entire input.",
+        ],
+        32: ["For g(x) = 5 − 3x, find g(−2).", "11. Replace x with (−2) before multiplying."],
+        33: [
+          "A tank contains V(t) liters after t minutes. Explain V(3) = 18.",
+          "After 3 minutes the tank contains 18 liters. Identify both units.",
+        ],
+        retry: [
+          "A taxi costs C(d) = 4 + 2d dollars for d kilometers. Find C(5) and C(h + 1). Interpret C(5).",
+          "$14 for 5 km. C(h + 1) = 6 + 2h dollars.",
+        ],
+      },
+      47: {
+        49: [
+          "Read two marked points on the line. Find its rate of change. @line",
+          "From (1, 1) to (3, 5), rise 4 over run 2 gives 2.",
+        ],
+        50: [
+          "Find the average rate of change from x = 1 to x = 4 in this table. @table",
+          "(11 − 5)/(4 − 1) = 2. Use the change in x as the divisor.",
+        ],
+        51: [
+          "A tank drops from 31 L to 19 L in 4 minutes. Give the signed rate.",
+          "−3 L/min. Use final volume minus initial volume.",
+        ],
+        52: [
+          "Find the slope through (−2, 7) and (4, 4).",
+          "−3/6 = −1/2. Use the same point order twice.",
+        ],
+        retry: [
+          "A bike is 24 km from home at hour 1 and 12 km away at hour 3. Tabulate and plot both points. Draw the line through them. Find and interpret the slope.",
+          "(1, 24) and (3, 12). The line is d = 30 − 6t. Distance decreases by 6 km per hour on average.",
+        ],
+      },
+      55: {
+        58: ["Write 3x + 2y = 8 as y = mx + b.", "y = −1.5x + 4. Divide both terms by 2."],
+        59: [
+          "Write the line with slope −2 and vertical intercept 5.",
+          "y = −2x + 5. The intercept is the value at x = 0.",
+        ],
+        retry: [
+          "Write a line with slope 3 and vertical intercept −4. Does 6x − 2y = 8 give the same line? Show the steps.",
+          "Yes. −2y = 8 − 6x gives y = 3x − 4.",
+        ],
+      },
+      60: {
+        61: [
+          "How does multiplying f(x) = x by 3 change its graph vertically?",
+          "It multiplies each height by 3. Check (1, 1) against (1, 3).",
+        ],
+        62: [
+          "Reflect y = x in the horizontal axis. Write the equation.",
+          "y = −x. Keep x and negate the output.",
+        ],
+        63: [
+          "Describe the horizontal shift from f(x) = x to f(x − 4).",
+          "Right 4 units. The point (0, 0) moves to (4, 0).",
+        ],
+        retry: [
+          "Starting with f(x) = x, describe the operations in −2f(x) + 3. Give two points.",
+          "Reflect in the x-axis and stretch vertically by 2. Then move up 3. Points include (0, 3) and (1, 1).",
+        ],
+      },
+      75: {
+        76: [
+          "Graph y = ⌊x⌋ for 0 ≤ x < 2. Mark included endpoints.",
+          "Height 0 on [0, 1) and 1 on [1, 2). Close the left ends only.",
+        ],
+        77: [
+          "Graph y = x for −2 ≤ x < 0 and y = 2 for 0 ≤ x ≤ 1.",
+          "Close (−2, −2). Open (0, 0). Close both ends of the horizontal segment from (0, 2) to (1, 2).",
+        ],
+        78: [
+          "Find domain and range for y = x on [−1, 1) and y = 3 on [1, 2].",
+          "Domain [−1, 2]. Range [−1, 1) ∪ {3}. Separate inputs from outputs.",
+        ],
+        79: [
+          "Give the domain and range for y = ⌊x⌋ on −1 ≤ x < 2.",
+          "Domain [−1, 2). Range {−1, 0, 1}. List the actual heights.",
+        ],
+        retry: [
+          "Graph y = x + 1 on [−2, 0) and y = ⌊x⌋ on [0, 2). State the domain and range.",
+          "Draw the segment from (−2, −1) to (0, 1) and steps at 0 and 1. Each piece includes only its left end. Domain [−2, 2). Range [−1, 1] because the last step includes 1.",
+        ],
+      },
+      88: {
+        90: [
+          "Compare y = ½|x| with y = |x|.",
+          "Vertical compression by ½. At x = 2, height falls from 2 to 1.",
+        ],
+        91: [
+          "Which reflection sends y = |x| to y = −|x|?",
+          "Reflection in the horizontal axis. The arms point down.",
+        ],
+        92: [
+          "Locate the vertex of y = |x + 3| − 2. Describe the shifts.",
+          "(−3, −2). Move left 3 and down 2. Set the inside to zero.",
+        ],
+        93: [
+          "Sketch y = |x − 1| using the vertex and two other points.",
+          "Join (0, 1), (1, 0), (2, 1). Extend both arms.",
+        ],
+        retry: [
+          "Describe and graph y = −2|x − 4| + 1 from y = |x|.",
+          "Right 4, vertical stretch by 2, reflect in the x-axis, then up 1. Vertex (4, 1). Other points (3, −1) and (5, −1).",
+        ],
+      },
+      97: {
+        106: [
+          "Write y = mx + b for a line through (2, 7) with slope 3.",
+          "7 = 6 + b gives b = 1. Thus y = 3x + 1.",
+        ],
+        107: [
+          "Find the equation through (1, 5) and (3, 1).",
+          "Slope −2. Substitute either point to get y = −2x + 7.",
+        ],
+        retry: [
+          "Write the line through (−1, 4) with slope 2. Check whether it also passes through (3, 12). Also write the line through (1, 2) and (3, 8).",
+          "y = 2x + 6. Yes. The two points give slope 8/4 = 2. The second line has slope 6/2 = 3. Its equation is y = 3x − 1.",
+        ],
+      },
+      120: {
+        121: [
+          "Classify the direction of association. @scatter",
+          "Negative. Read the general trend from left to right.",
+        ],
+        129: [
+          "The axes give elapsed minutes x and remaining liters y. Interpret the plot. @scatter",
+          "Later observations tend to show less liquid. Describe association only.",
+        ],
+        retry: [
+          "Plot the pairs of practice hours and scores (1, 3), (2, 6), (3, 5), (4, 8). Classify and explain the trend.",
+          "Positive association. Higher practice time tends to accompany higher scores, despite one decrease.",
+        ],
+      },
+      133: {
+        137: [
+          "Students who borrow more books earn higher marks. Does borrowing cause higher marks? Explain.",
+          "These observations alone cannot establish cause. The groups may differ before borrowing.",
+        ],
+        138: [
+          "Ice cream sales and beach visits rise together. Give a possible common cause and explain it.",
+          "Hot weather can increase both demand for cold food and trips to swim.",
+        ],
+        retry: [
+          "Taller children tend to read harder books. Does height cause better reading? Explain. How would random assignment help test a new reading program?",
+          "There is no causal evidence. Older children often have more reading experience and greater height. Random assignment to the program and comparison groups helps balance prior differences.",
+        ],
+      },
+      139: {
+        146: [
+          "For age and resale price of cars, interpret r = −0.92.",
+          "Strong negative linear association. Older cars tend to sell for less.",
+        ],
+        148: [
+          "Use a calculator to find Pearson’s r for (1, 2), (2, 3), (3, 5), (4, 6).",
+          "r ≈ 0.990. Keep the two data columns paired.",
+        ],
+        149: [
+          "Use technology to fit a line predicting y from x for (1, 2), (2, 3), (3, 5), (4, 6).",
+          "ŷ = 1.4x + 0.5. Check that the line passes through (2.5, 4).",
+        ],
+        retry: [
+          "Use technology to fit a line for age in years and price in thousands of dollars. Use (1, 8), (2, 5), (3, 5), (4, 2). Report and interpret r.",
+          "ŷ = 9.5 − 1.8x. r ≈ −0.949. Older items tend to cost less. The negative linear association is strong.",
+        ],
+      },
+      150: {
+        154: [
+          "Invert {(1, 3), (2, 3)}. Is the inverse a function?",
+          "{(3, 1), (3, 2)}. No. The input 3 has two outputs.",
+        ],
+        155: [
+          "Make the inverse table. @table",
+          "Inputs 5, 7, 11. Corresponding outputs 1, 2, 4. Swap the two rows.",
+        ],
+        156: [
+          "Find the inverse of y = 4x − 3.",
+          "y = (x + 3)/4. Interchange x and y before solving for y.",
+        ],
+        157: [
+          "Draw the reflection of this line across y = x. @line",
+          "The reflected line goes through (1, 1) and (5, 3). Its rule is y = (x + 1)/2.",
+        ],
+        retry: [
+          "For f(x) = 3x + 2, make a table for x = 0, 1, 2. Invert the pairs. Draw the inverse line and write its equation.",
+          "Original outputs 2, 5, 8. Inverse points (2, 0), (5, 1), (8, 2). The line is y = (x − 2)/3.",
+        ],
+      },
+      168: {
+        172: ["Graph x > −2 on a number line.", "Use an open circle at −2 and shade to the right."],
+        183: [
+          "Write the inequality shown by the heavy ray. @ray",
+          "x ≤ 3. The closed dot includes 3. The ray extends left.",
+        ],
+        retry: [
+          "Solve −2x < 6. Graph the result. Does your graph include −3? Write a separate inequality for the ray below. @right",
+          "x > −3. Division by a negative reverses the inequality. Open at −3 and shade right. Exclude −3. The second graph gives x > 2.",
+        ],
+      },
+      184: {
+        186: [
+          "Expand the left side of −3(2x − 5) ≥ 9.",
+          "−6x + 15 ≥ 9. Multiply both terms by −3.",
+        ],
+        191: ["Solve 4x + 2 − x ≤ x + 8.", "3x + 2 ≤ x + 8 gives 2x ≤ 6. Thus x ≤ 3."],
+        retry: [
+          "Solve −2(3x − 1) + x > 12. Check one solution.",
+          "−5x + 2 > 12 gives x < −2. For x = −3 the left side is 17.",
+        ],
+      },
+      192: {
+        199: ["Solve 2x ≥ −4 and x + 1 < 5.", "−2 ≤ x < 4. Keep the overlap."],
+        200: ["Solve 3x < −3 or x − 1 ≥ 2.", "x < −1 or x ≥ 3. Include either interval."],
+        retry: [
+          "Solve x + 2 ≥ 3 and 2x < 8. What changes if you use or?",
+          "With and, 1 ≤ x < 4. With or, all real numbers satisfy at least one condition.",
+        ],
+      },
+      203: {
+        192: [
+          "Solve −4 ≤ x + 1 ≤ 4. Then solve x + 1 < −4 or x + 1 > 4.",
+          "First, −5 ≤ x ≤ 3. Second, x < −5 or x > 3. Subtract 1 from all bounds.",
+        ],
+        retry: [
+          "Write |x − 2| < 3 as a compound inequality and solve. Repeat for |x − 2| ≥ 3.",
+          "−3 < x − 2 < 3 gives −1 < x < 5. The second gives x − 2 ≤ −3 or x − 2 ≥ 3, so x ≤ −1 or x ≥ 5.",
+        ],
+      },
+      215: {
+        221: [
+          "Graph y > 2x − 1. Explain the boundary and shading.",
+          "Use a dashed line through (0, −1) and (1, 1). Shade above it. The origin satisfies the inequality.",
+        ],
+        retry: [
+          "Tickets cost $2 for a child and $4 for an adult. Spend at most $20. Model and graph the constraint for x children and y adults. On another grid, graph 2x − y ≤ 3.",
+          "2x + 4y ≤ 20. Include whole-number points on or below y = 5 − x/2 in the first quadrant, including both axes. Draw a solid boundary. On the second grid, shade on and above y = 2x − 3.",
+        ],
+      },
+      227: {
+        56: ["Graph 2x + y = 4.", "y = 4 − 2x. Use the intercepts (0, 4) and (2, 0)."],
+        228: [
+          "Classify y = 3x + 1 and 2y = 6x + 2. How many solutions?",
+          "Consistent and dependent. Both describe one line with infinitely many common points.",
+        ],
+        231: [
+          "How many solutions do these two lines have? Explain. @parallel",
+          "None. The distinct parallel lines have no common point. The system is inconsistent.",
+        ],
+        retry: [
+          "Graph y = 2x and x + y = 6. Count the solutions and classify the system.",
+          "One intersection at (2, 4). Consistent and independent.",
+        ],
+      },
+      247: {
+        249: [
+          "Solve x + 2y = 7 and 3x − 2y = 5. Show the combination.",
+          "Add to get 4x = 12. Then x = 3 and y = 2. Check both equations.",
+        ],
+        retry: [
+          "Choose addition or subtraction. Solve 4x + y = 10 and x + y = 4.",
+          "Subtract the second equation from the first to get 3x = 6. Then x = 2 and y = 2.",
+        ],
+      },
+      250: {
+        256: [
+          "Solve 2x + y = 7 and 3x + 2y = 12. Show which equation you scale.",
+          "Double the first. Subtract the second to get x = 2. Then y = 3.",
+        ],
+        retry: [
+          "Eliminate a variable in 2x + 3y = 12 and 3x − 2y = 5. Verify the pair.",
+          "Multiply the equations by 2 and 3 respectively. Add to get 13x = 39. Then (3, 2) gives 12 and 5.",
+        ],
+      },
+      265: {
+        257: [
+          "Does (2, 3) satisfy both y ≥ x and x + y < 5?",
+          "No. Although 3 ≥ 2, the sum equals 5. Check each condition.",
+        ],
+        264: [
+          "Write two inequalities for the shaded region. The shaded region continues to the right and down without limit. @region",
+          "x ≥ 2 and y < 4. Include the solid vertical line and exclude the dashed horizontal line.",
+        ],
+        retry: [
+          "The shading extends to the right and down without limit. Move the vertical boundary of this region one unit right. Keep its style. Write the new system. Test (3, 4) and (3, 1). @region",
+          "x ≥ 3 and y < 4. The point (3, 4) fails the strict inequality. The point (3, 1) satisfies both.",
+        ],
+      },
+      309: {
+        311: ["Find the mean of 2, 7, 3, 8.", "20/4 = 5. Divide the sum by the number of values."],
+        312: ["Find the median of 7, 1, 4, 10.", "Order 1, 4, 7, 10. Average 4 and 7 to get 5.5."],
+        313: ["List every mode of 3, 6, 3, 4, 6.", "3 and 6 each occur twice. Include both."],
+        retry: [
+          "Find the mean, median and all modes of 9, 1, 2, 2, 6, 6.",
+          "Mean 26/6 = 13/3. Ordered values 1, 2, 2, 6, 6, 9 give median 4 and modes 2 and 6.",
+        ],
+      },
+      333: {
+        345: [
+          "Identify the bias in this question. Should we keep our wonderful breakfast program?",
+          "Wonderful implies a favorable judgment. Ask whether the program should continue without praising it.",
+        ],
+        retry: [
+          "A seller asks, ‘Do you prefer our safe helmets to cheap alternatives?’ Identify who benefits. Write a neutral question.",
+          "The wording favors the seller. Ask which helmet the buyer prefers. Allow no preference.",
+        ],
+      },
+      354: {
+        356: [
+          "Find the population standard deviation of 2, 2, 6, 6. Divide by four.",
+          "Mean 4. Each squared deviation is 4. The square root of 16/4 is 2.",
+        ],
+        357: [
+          "Find the interquartile range of 1, 3, 4, 6, 7, 9, 10, 12. Use the medians of the two halves.",
+          "Q₁ = 3.5 and Q₃ = 9.5. Subtract to get 6.",
+        ],
+        358: ["Find the range of 9, −2, 3, 8.", "9 − (−2) = 11. Use the extreme values."],
+        retry: [
+          "For 1, 3, 5, 7, find the range, interquartile range and population standard deviation. Use the median of each half.",
+          "Range 6. Interquartile range 6 − 2 = 4. Mean 4 gives squared deviations totaling 20. Population standard deviation √5.",
+        ],
+      },
+      355: {
+        359: [
+          "Draw a box plot from minimum 1, lower quartile 3, median 4, upper quartile 8 and maximum 10.",
+          "Box from 3 to 8. Mark 4 inside. Whiskers end at 1 and 10. Use a uniform scale.",
+        ],
+        360: [
+          "Give the five-number summary of 9, 4, 10, 1, 7, 3. Use the median of each half.",
+          "Order 1, 3, 4, 7, 9, 10. Summary (1, 3, 5.5, 9, 10).",
+        ],
+        retry: [
+          "Find the five-number summary and draw a box plot for 8, 1, 5, 3, 7, 4, 6, 2. Use half medians.",
+          "(1, 2.5, 4.5, 6.5, 8). Draw the box between the quartiles. Mark 4.5 and extend the whiskers to 1 and 8.",
+        ],
+      },
+      386: {
+        390: [
+          "The median is 12. Add 5 to every observation. Find the new median.",
+          "17. Each ordered observation moves up by 5.",
+        ],
+        392: [
+          "A data set has a unique mode of 4. Multiply each value by −3. Find the new mode.",
+          "−12. The value with the greatest frequency keeps that frequency.",
+        ],
+        393: [
+          "The range is 9. Subtract 7 from each value. Find the new range.",
+          "9. The minimum and maximum move by the same amount.",
+        ],
+        394: [
+          "The standard deviation is 6. Multiply all data by −2. Find the new standard deviation.",
+          "12. Multiply spread by the absolute value of the factor.",
+        ],
+        retry: [
+          "Mean, median, mode, range and standard deviation are 5, 4, 3, 8 and 2. First multiply each value by −2. Then add 10. Find all five statistics after each step.",
+          "After multiplication, the values in order are −10, −8, −6, 16 and 4. After addition, the mean is 0, median 2, mode 4, range 16 and standard deviation 4. Apply the rule to the centers. Multiply each spread by 2.",
+        ],
+      },
+      391: {
+        390: [
+          "The mean is 8. Subtract 3 from every value. Find the new mean.",
+          "5. Subtract 3 from the mean.",
+        ],
+        392: [
+          "The median is 7. Double all values. Find the new median.",
+          "14. Double the middle value or both middle values.",
+        ],
+        retry: [
+          "The mean is 9. Subtract 4 from every value, then triple each result. Find the new mean. What if you triple first and then subtract 4?",
+          "3(9 − 4) = 15. In reverse order, 3(9) − 4 = 23.",
+        ],
+      },
+      407: {
+        405: [
+          "A survey counts walkers and riders. Group A has 6 walkers and 4 riders. Group B has 5 walkers and 15 riders. Make a table of travel percentages within each group.",
+          "Walk and ride percentages are 60% and 40% for A, 25% and 75% for B. Each row totals 100%.",
+        ],
+        406: [
+          "Group A has 6 walkers and 4 riders. Group B has 5 walkers and 15 riders. Make a table of each cell as a fraction of the whole survey.",
+          "Use 30 as the denominator. A has 6/30 and 4/30. B has 5/30 and 15/30. All cells together sum to 1.",
+        ],
+        retry: [
+          "Team A has 8 beginners and 2 experts. Team B has 10 beginners and 10 experts. Make tables by team, by experience and overall. Compare the share of experts on A with the share of experts who play on A. What fraction of all players are experts on A?",
+          "Use beginner then expert columns. By team, A (8/10, 2/10) and B (10/20, 10/20). By experience, A (8/18, 2/12) and B (10/18, 10/12). Overall, divide all counts by 30. Experts make up 20% of A. Of all experts, 1/6 play on A. Experts on A make up 2/30 = 1/15 of all players.",
+        ],
+      },
+      482: {
+        114: [
+          "Write the line through (1, 5) parallel to y = 3x − 4.",
+          "Keep slope 3. The line is y = 3x + 2.",
+        ],
+        115: [
+          "Write the line through (2, 1) perpendicular to y = 2x + 7.",
+          "Use slope −1/2. The line is y = −x/2 + 2.",
+        ],
+        retry: [
+          "Through (3, 1), write one line parallel and one perpendicular to x + 3y = 9.",
+          "The given slope is −1/3. Parallel line y = −x/3 + 2. Perpendicular line y = 3x − 8.",
+        ],
+      },
+      534: {
+        536: [
+          "In triangle ABC, AB = 4, AC = 6 and BC = 7. Order the angles from smallest to largest.",
+          "∠C, ∠B, ∠A. Pair each angle with the opposite side.",
+        ],
+        537: [
+          "In triangle PQR, the angles at P, Q and R are 40°, 80° and 60°. Order the sides from shortest to longest.",
+          "QR, PQ, PR. Start with the side opposite 40°.",
+        ],
+        retry: [
+          "In triangle XYZ, XY = 9, YZ = 6 and ZX = 8. Order the angles by size. A second triangle has angles X = 45°, Y = 60° and Z = 75°. Order its sides by length. Use increasing order.",
+          "First triangle ∠X, ∠Y, ∠Z. Second triangle YZ, ZX, XY. Explain both using opposite pairs.",
+        ],
+      },
+      831: {
+        311: [
+          "Four delivery times in minutes are 6, 9, 10 and 15. Find their mean.",
+          "10 minutes. Divide 40 by 4.",
+        ],
+        356: [
+          "Treat 7, 9, 11 and 13 minutes as the full population. Use the given mean of 10. Find the standard deviation.",
+          "Squared deviations total 20. Divide by 4 and take the square root. The result is √5 minutes.",
+        ],
+        retry: [
+          "Compare two complete sets of wait times in minutes. A has 4, 4, 8, 8. B has 5, 5, 7, 7. Find both means and population standard deviations. Which set varies less? Explain your divisor. Give the signed deviation for the first time in A.",
+          "Both means are 6 minutes. The standard deviations are 2 and 1 minutes. Set B varies less. Each population has four times, so divide by 4. The first deviation in A is 4 − 6 = −2 minutes.",
+        ],
+      },
+      901: {
+        157: [
+          "Reflect the graphed line in y = x. Label two inverse points. @line",
+          "(1, 1) stays fixed. (3, 5) becomes (5, 3). Draw the line through the reflected points.",
+        ],
+        782: [
+          "For f(x) = 3x − 4 and g(x) = (x + 4)/3, find both compositions. What do they show?",
+          "3((x + 4)/3) − 4 = x and (3x − 4 + 4)/3 = x. Both functions have domain ℝ. They are inverses.",
+        ],
+        retry: [
+          "Find the inverse of f(x) = x² + 1 for x ≥ 0. Give its domain. Check both compositions and sketch both graphs.",
+          "g(x) = √(x − 1) for x ≥ 1. f(g(x)) = x for x ≥ 1. g(f(x)) = |x| = x for x ≥ 0. Reflect the right half of the parabola in y = x. Swap (0, 1) and (2, 5) to get (1, 0) and (5, 2).",
+        ],
+      },
+      940: {
+        939: [
+          "Apply the matrix with rows (0, −1) and (1, 0) to the column vector (3, 2). Interpret the result.",
+          "(−2, 3). The rule (x, y) ↦ (−y, x) rotates a point 90° counterclockwise about the origin.",
+        ],
+        retry: [
+          "First reflect in the x-axis. Then rotate 90° counterclockwise about the origin. Write the product matrix for column vectors. Apply it to (2, 5). What changes if you reverse the order?",
+          "The matrix has rows (0, 1) and (1, 0). It reflects in y = x and sends (2, 5) to (5, 2). The reverse product reflects in y = −x and gives (−5, −2).",
+        ],
+      },
+    };
+    function picture(name) {
+      if (!name) return "";
+      if (name === "table")
+        return '<table><tr><th scope="row">x</th><td>1</td><td>2</td><td>4</td></tr><tr><th scope="row">y</th><td>5</td><td>7</td><td>11</td></tr></table>';
+      const ray = name === "ray" || name === "right";
+      const [description, drawing] = {
+        line: [
+          "A line passes through marked points (1, 1) and (3, 5).",
+          '<path d="M46 160L118 16"/><circle cx="58" cy="136" r="4"/><circle cx="106" cy="40" r="4"/>',
+        ],
+        scatter: [
+          "Dots at (1,5), (2,3), (3,4), (4,2) and (5,1).",
+          '<circle cx="58" cy="40" r="4"/><circle cx="82" cy="88" r="4"/><circle cx="106" cy="64" r="4"/><circle cx="130" cy="112" r="4"/><circle cx="154" cy="136" r="4"/>',
+        ],
+        parallel: [
+          "One line joins (0,1) and (4,5). Another joins (0,3) and (2,5).",
+          '<path d="M34 136L154 16M34 88L106 16"/>',
+        ],
+        region: [
+          "The shading is right of the solid vertical through 2 and below the dashed horizontal through 4.",
+          '<path d="M82 64H178V160H82Z" fill="currentColor" fill-opacity=".15" stroke="none"/><path d="M82 160V16"/><path d="M34 64H178" stroke-dasharray="6 4"/>',
+        ],
+        right: [
+          "The ray starts at an open circle at 2 and goes right.",
+          '<path d="M87 160H179M170 153L179 160L170 167" stroke-width="4"/><circle cx="82" cy="160" r="5" fill="white"/>',
+        ],
+        ray: [
+          "The ray starts at a filled dot at 3 and goes left.",
+          '<path d="M106 160H9M18 153L9 160L18 167" stroke-width="4"/><circle cx="106" cy="160" r="5"/>',
+        ],
+      }[name];
+      const grid = Array.from({ length: 7 }, (_, i) => {
+        const x = 34 + 24 * i,
+          y = 160 - 24 * i;
+        return (
+          '<path stroke="#9caeac" d="M' +
+          x +
+          " 164V" +
+          (ray ? 156 : 16) +
+          (ray ? "" : "M30 " + y + "H178") +
+          '"/><text x="' +
+          x +
+          '" y="180">' +
+          i +
+          "</text>" +
+          (ray || !i ? "" : '<text x="17" y="' + (y + 5) + '">' + i + "</text>")
+        );
+      }).join("");
+      return (
+        '<svg role="img" aria-label="' +
+        description +
+        '" viewBox="' +
+        (ray ? "0 138 207 52" : "0 0 207 190") +
+        '" width="230" font-size="14" text-anchor="middle">' +
+        grid +
+        '<path stroke="currentColor" fill="none" d="M9 160H183' +
+        (ray ? "" : "M34 160V12") +
+        '"/><text x="194" y="164">x</text>' +
+        (ray ? "" : '<text x="46" y="12">y</text>') +
+        '<g stroke="currentColor" fill="currentColor" stroke-width="2.5">' +
+        drawing +
+        "</g></svg>"
+      );
+    }
+    function componentChecks(start) {
+      const skill = (n) => db.skills[n - 1];
+      const option = (n) =>
+        '<option value="' +
+        n +
+        '">' +
+        esc(skill(n)["First lesson"] + " · " + n + " · " + skill(n).Skill) +
+        "</option>";
+      main.innerHTML =
+        '<div class="tools"><h2>Component checks</h2><p>Start with a missed step in independent work. Choose the skill that could explain it. Ask the student to show the steps. If the error repeats, model that step and give a similar check. Then try the return task without help.</p><label>Target skill<select id="target">' +
+        Object.keys(checks).map(option).join("") +
+        '</select></label><p id="targetName" class="small"></p><label>Possible weakness<select id="component"></select></label><button id="showKey" aria-pressed="false">Show teacher key</button> <button id="printChecks">Print student copy</button><p class="small">Draft for teacher review. These checks do not record grades, award mastery or change placement. Use a fresh independent task to confirm readiness.</p></div><div id="sheet"></div>';
+      const target = $("#target"),
+        component = $("#component"),
+        key = $("#showKey");
+      if (checks[start]) target.value = start;
+      function draw() {
+        const n = target.value,
+          row = skill(n);
+        $("#targetName").textContent = row.Skill;
+        const ids = component.value ? [component.value] : row["Component rows"].split(" | ");
+        function item(id) {
+          const [prompt, answer] = checks[n][id];
+          const [text, graphic] = prompt.split(" @");
+          return (
+            '<article class="panel" ' +
+            (id === "retry" ? 'id="return"' : 'data-check="' + id + '"') +
+            "><h3>" +
+            (id === "retry" ? "Return to the target" : "Check " + id) +
+            "</h3><p>" +
+            esc(text) +
+            "</p>" +
+            picture(graphic) +
+            '<div class="key" hidden><strong>Teacher key</strong><p>' +
+            esc(answer) +
+            "</p>" +
+            (id === "retry" ? "" : link(id)) +
+            "</div></article>"
+          );
+        }
+        key.setAttribute("aria-pressed", "false");
+        key.textContent = "Show teacher key";
+        $("#sheet").innerHTML =
+          "<h2>" +
+          esc(row["First lesson"]) +
+          " · " +
+          n +
+          "</h2><p>Show your work. Explain your answer.</p>" +
+          ids.map(item).join("") +
+          item("retry");
+      }
+      target.onchange = () => {
+        component.innerHTML =
+          '<option value="">All checks for this target</option>' +
+          skill(target.value)["Component rows"].split(" | ").map(option).join("");
+        draw();
+      };
+      component.onchange = draw;
+      key.onclick = () => {
+        const show = key.getAttribute("aria-pressed") === "false";
+        key.setAttribute("aria-pressed", String(show));
+        key.textContent = show ? "Hide teacher key" : "Show teacher key";
+        for (const el of main.querySelectorAll(".key")) el.hidden = !show;
+      };
+      $("#printChecks").onclick = () => window.print();
+      target.onchange();
+    }
+
     function student() {
       main.innerHTML =
         '<h2>Student progress by strand</h2><p>Use one student and two dates. Enter each standard in the planned scope once. Include unassessed standards. Omit names and identifiers.</p><div class="panel"><p>Enter a Common Core code, earlier status and current status on each line. Use M for demonstrated mastery, D for developing and U for unknown. Require verified independent evidence for M. Keep partial skills and inferred credit separate.</p><textarea aria-label="Standard results" placeholder="F-IF.B.6 D M&#10;A-REI.B.3 M M&#10;G-CO.D.13 U U" rows="6" spellcheck="false" autocomplete="off"></textarea><button class="dark" id="progress">Summarize evidence</button> <button id="clear">Clear</button><output aria-live="polite"></output></div><p>Gained means developing followed by mastery. Recheck means mastery followed by developing. Unknown status never counts as a failed attempt. Results describe the entered standards only.</p>';

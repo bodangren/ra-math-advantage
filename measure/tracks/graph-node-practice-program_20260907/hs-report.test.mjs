@@ -64,3 +64,69 @@ test("compare dated evidence separately for every integrated math area", async (
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
 });
+
+test("isolate each component before returning to the target", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  const targets = await page.evaluate(() =>
+    JSON.parse(document.querySelector("#data").textContent).skills.filter(
+      (r) => r["Component rows"],
+    ),
+  );
+  assert.equal(targets.length, 32);
+  const tab = page.getByRole("button", { name: "Component checks" });
+  assert.equal(await tab.count(), 1);
+  await tab.click();
+  let count = 0;
+  for (const row of targets) {
+    await page.selectOption("#target", row["Review row"]);
+    const components = row["Component rows"].split(" | ");
+    assert.deepEqual(
+      await page
+        .locator("[data-check]")
+        .evaluateAll((items) => items.map((el) => el.dataset.check)),
+      components,
+    );
+    assert.equal(await page.locator(".key:visible").count(), 0);
+    await page.locator("#showKey").click();
+    const answers = await page.locator(".key:visible").allTextContents();
+    assert.equal(answers.length, components.length + 1);
+    assert.ok(answers.every((a) => a.trim().length > 2));
+    assert.equal(
+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+      true,
+    );
+    for (const id of components) {
+      await page.selectOption("#component", id);
+      assert.deepEqual(
+        await page
+          .locator("[data-check]")
+          .evaluateAll((items) => items.map((el) => el.dataset.check)),
+        [id],
+      );
+      assert.equal(await page.locator(".key:visible").count(), 0);
+      assert.equal(await page.locator("#return").count(), 1);
+    }
+    count += components.length;
+  }
+  assert.equal(count, 74);
+  await page.selectOption("#target", "831");
+  await page.selectOption("#component", "356");
+  assert.equal(await page.locator("[data-check]").count(), 1);
+  assert.equal(await page.locator("[data-check]").getAttribute("data-check"), "356");
+  await page.locator("#showKey").click();
+  await page.emulateMedia({ media: "print" });
+  assert.equal(await page.locator(".key:visible").count(), 0);
+  assert.equal(await page.locator("#return:visible").count(), 1);
+  await page.emulateMedia({ media: "screen" });
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.getByRole("button", { name: "Skills", exact: true }).click();
+  await page.locator("#search").fill("901");
+  await page.locator("summary").click();
+  await page.getByRole("button", { name: "Open component checks" }).click();
+  assert.equal(await page.locator("#target").inputValue(), "901");
+  assert.equal(await page.locator(".key:visible").count(), 0);
+  assert.equal(await page.locator("[data-check]").count(), 2);
+});
