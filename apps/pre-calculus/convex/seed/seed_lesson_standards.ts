@@ -109,7 +109,8 @@ const unit2LessonStandards: LessonStandardLink[] = [
   { lessonSlug: "2-5-exponential-modeling", standardCode: "HSF-LE.B.5", isPrimary: true },
   { lessonSlug: "2-5-exponential-modeling", standardCode: "HSF-BF.A.1", isPrimary: false },
   // 2-6 Model Validation
-  { lessonSlug: "2-6-model-validation", standardCode: "HSF-IF.A.2", isPrimary: true },
+  { lessonSlug: "2-6-model-validation", standardCode: "HSS-ID.B.6", isPrimary: true },
+  { lessonSlug: "2-6-model-validation", standardCode: "HSF-LE.A.1", isPrimary: false },
   { lessonSlug: "2-6-model-validation", standardCode: "HSF-BF.A.1", isPrimary: false },
   // 2-7 Composition of Functions
   { lessonSlug: "2-7-composition-of-functions", standardCode: "HSF-BF.A.1", isPrimary: true },
@@ -279,7 +280,7 @@ export const seedLessonStandards = internalMutation({
 
         const lessonVersion = await ctx.db
           .query("lesson_versions")
-          .withIndex("by_lesson", (q) => q.eq("lessonId", lesson._id))
+          .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lesson._id).eq("version", 2))
           .first();
 
         if (!lessonVersion) {

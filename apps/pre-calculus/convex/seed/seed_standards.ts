@@ -95,6 +95,14 @@ export const seedStandards = internalMutation({
 
       // Unit 2 — Exponential & Logarithmic Functions
       {
+        code: "HSS-ID.B.6",
+        description:
+          "Use data from two quantities to fit a function. Plot residuals to assess the fit.",
+        studentFriendlyDescription: "I can fit a model and use residuals to check its predictions.",
+        category: "Statistics and Probability",
+        isActive: true,
+      },
+      {
         code: "HSF-LE.A.1",
         description:
           "Distinguish between situations that can be modeled with linear functions and with exponential functions",

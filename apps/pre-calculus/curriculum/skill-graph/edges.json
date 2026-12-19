@@ -7,7 +7,7 @@
     "standardEdgesMerged": 294,
     "suggestedEdges": 375,
     "totalEdges": 796,
-    "totalNodes": 359,
+    "totalNodes": 360,
     "normalizedWeights": 294
   },
   "nodes": [
@@ -6596,6 +6596,24 @@
           "date": "2026-09-08"
         }
       ]
+    },
+    {
+      "id": "math.standard.ccss.hss-id-b-6",
+      "kind": "standard",
+      "title": "HSS-ID.B.6: Use data from two quantities to fit a function. Plot residuals to assess the fit.",
+      "domain": "math",
+      "description": "Use data from two quantities to fit a function. Plot residuals to assess the fit.",
+      "sourceRefs": [
+        {
+          "source": "seed-standards:ccss",
+          "note": "HSS-ID.B.6"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "HSS-ID.B.6"
+      }
     }
   ],
   "edges": [
@@ -10500,18 +10518,13 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "CED:2.6",
-          "location": "2-6"
-        },
-        {
-          "source": "CED:2.6",
-          "location": "2-6"
+          "source": "CED:2.6.A",
+          "location": "2-6, Example 1"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derived": false,
       "reviewStatus": "draft",
-      "rationale": "Aligned via CED topic 2.6",
+      "rationale": "Example 1 fits three functions to measurements.",
       "metadata": {
         "isPrimary": false,
         "course": "precalc",
@@ -10520,26 +10533,21 @@
       }
     },
     {
-      "id": "math.alignment.precalc-example-2-6-001-to-ccss-hsf-if-a-2",
+      "id": "math.alignment.precalc-example-2-6-001-to-ccss-hss-id-b-6",
       "type": "aligned_to_standard",
       "sourceId": "math.precalc.example.2.6.001",
-      "targetId": "math.standard.ccss.hsf-if-a-2",
+      "targetId": "math.standard.ccss.hss-id-b-6",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "CED:2.6",
-          "location": "2-6"
-        },
-        {
-          "source": "CED:2.6",
-          "location": "2-6"
+          "source": "CED:2.6.A",
+          "location": "2-6, Example 1"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derived": false,
       "reviewStatus": "draft",
-      "rationale": "Aligned via CED topic 2.6",
+      "rationale": "Example 1 fits three functions to measurements.",
       "metadata": {
         "isPrimary": false,
         "course": "precalc",
@@ -10548,26 +10556,21 @@
       }
     },
     {
-      "id": "math.alignment.precalc-example-2-6-002-to-ccss-hsf-bf-a-1",
+      "id": "math.alignment.precalc-example-2-6-002-to-ccss-hsf-le-a-1",
       "type": "aligned_to_standard",
       "sourceId": "math.precalc.example.2.6.002",
-      "targetId": "math.standard.ccss.hsf-bf-a-1",
+      "targetId": "math.standard.ccss.hsf-le-a-1",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "CED:2.6",
-          "location": "2-6"
-        },
-        {
-          "source": "CED:2.6",
-          "location": "2-6"
+          "source": "CED:2.6.B",
+          "location": "2-6, Example 2"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derived": false,
       "reviewStatus": "draft",
-      "rationale": "Aligned via CED topic 2.6",
+      "rationale": "Example 2 compares linear and exponential predictions with residuals.",
       "metadata": {
         "isPrimary": false,
         "course": "precalc",
@@ -10576,26 +10579,21 @@
       }
     },
     {
-      "id": "math.alignment.precalc-example-2-6-002-to-ccss-hsf-if-a-2",
+      "id": "math.alignment.precalc-example-2-6-002-to-ccss-hss-id-b-6",
       "type": "aligned_to_standard",
       "sourceId": "math.precalc.example.2.6.002",
-      "targetId": "math.standard.ccss.hsf-if-a-2",
+      "targetId": "math.standard.ccss.hss-id-b-6",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "CED:2.6",
-          "location": "2-6"
-        },
-        {
-          "source": "CED:2.6",
-          "location": "2-6"
+          "source": "CED:2.6.B",
+          "location": "2-6, Example 2"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derived": false,
       "reviewStatus": "draft",
-      "rationale": "Aligned via CED topic 2.6",
+      "rationale": "Example 2 compares linear and exponential predictions with residuals.",
       "metadata": {
         "isPrimary": false,
         "course": "precalc",

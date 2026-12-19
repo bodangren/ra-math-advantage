@@ -6585,6 +6585,24 @@
           "date": "2026-09-08"
         }
       ]
+    },
+    {
+      "id": "math.standard.ccss.hss-id-b-6",
+      "kind": "standard",
+      "title": "HSS-ID.B.6: Use data from two quantities to fit a function. Plot residuals to assess the fit.",
+      "domain": "math",
+      "description": "Use data from two quantities to fit a function. Plot residuals to assess the fit.",
+      "sourceRefs": [
+        {
+          "source": "seed-standards:ccss",
+          "note": "HSS-ID.B.6"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "HSS-ID.B.6"
+      }
     }
   ]
 }
