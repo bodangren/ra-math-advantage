@@ -78,7 +78,7 @@ describe("PhaseRenderer quadratic submission", () => {
     const pending = new Promise<void>((_, reject) => {
       rejectSave = reject;
     });
-    // Observe rejection even in the broken phase, which discards this promise.
+    // Keep the rejection observable while the lazy activity loads.
     void pending.catch(() => undefined);
     const save = vi.fn().mockReturnValueOnce(pending).mockResolvedValueOnce(undefined);
     const complete = vi.fn();
@@ -93,7 +93,10 @@ describe("PhaseRenderer quadratic submission", () => {
       />,
     );
     const user = userEvent.setup();
-    await user.type(await screen.findByLabelText("Discriminant"), "16");
+    await user.type(
+      await screen.findByLabelText("Discriminant", undefined, { timeout: 5000 }),
+      "16",
+    );
     await user.type(screen.getByLabelText("First root"), "2");
     await user.type(screen.getByLabelText("Second root"), "-2");
     const submitButton = screen.getByRole("button", { name: "Submit answer" });

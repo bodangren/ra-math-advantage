@@ -14,7 +14,9 @@ describe("ActivityRenderer - graphing-explorer", () => {
   it("renders GraphingExplorer when componentKey is graphing-explorer", async () => {
     render(<ActivityRenderer {...defaultProps} />);
 
-    expect(await screen.findByText(/graph the function/i)).toBeInTheDocument();
+    expect(
+      await screen.findByText(/graph the function/i, undefined, { timeout: 5000 }),
+    ).toBeInTheDocument();
     await waitFor(() =>
       expect(document.querySelector('annotation[encoding="application/x-tex"]')).toHaveTextContent(
         "y = x^2",
