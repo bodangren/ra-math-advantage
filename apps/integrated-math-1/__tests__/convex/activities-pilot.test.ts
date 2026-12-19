@@ -55,6 +55,10 @@ function context(overrides: Record<string, unknown> = {}) {
         unique: async () => selected[0] ?? null,
         first: async () => selected[0] ?? null,
         collect: async () => selected,
+        take: async (count: number) => selected.slice(0, count),
+        async *[Symbol.asyncIterator]() {
+          yield* selected;
+        },
         order() {
           return result;
         },
@@ -398,7 +402,7 @@ describe("IM1 translation pilot durable submission", () => {
     expect(tables.activity_submissions).toEqual([]);
   });
 
-  it("returns all three activities when curriculum and activity reviews are approved", async () => {
+  function assignedPilot() {
     const { ctx, tables } = context();
     tables.activities = (
       ["worked_example", "guided_practice", "independent_practice"] as const
@@ -412,77 +416,116 @@ describe("IM1 translation pilot durable submission", () => {
       generatorDifficulty: 1,
       approval: { status: "approved" },
     }));
-    const rows = await getApprovedTranslationPilotHandler(
-      ctx as never,
-      { studentId } as never,
-      approvedPublication,
-    );
-    expect(rows.map((row) => row.mode)).toEqual([
+    const response = generateIM1VerbalToNumericalOutput({
+      nodeId: IM1_TRANSLATION_NODE_ID,
+      seed: 1103,
+      difficulty: 1,
+    }).data.acceptedExpressions as string[];
+    const input = args(response[0], { activityId: "activity-2" });
+    const load = () =>
+      getApprovedTranslationPilotHandler(ctx as never, { studentId } as never, approvedPublication);
+    return { ctx, tables, input, load };
+  }
+
+  it("returns all three activities when curriculum and activity reviews are approved", async () => {
+    const { load } = assignedPilot();
+    expect((await load()).map((row) => row.mode)).toEqual([
       "worked_example",
       "guided_practice",
       "independent_practice",
     ]);
   });
 
-  it("skips the first exposure after a correct current Independent submission", async () => {
-    const { ctx, tables } = context();
-    tables.activities = (
-      ["worked_example", "guided_practice", "independent_practice"] as const
-    ).map((mode, index) => ({
-      _id: `activity-${index}`,
-      stableActivityId: `${IM1_TRANSLATION_NODE_ID}.${mode}`,
-      masteryNodeId: IM1_TRANSLATION_NODE_ID,
-      learningEvidenceMode: mode,
-      componentKey: "fill-in-the-blank",
-      generatorSeed: [1101, 1110, 1103][index],
-      generatorDifficulty: 1,
-      approval: { status: "approved" },
-    }));
-    tables.activity_submissions.push({
-      _id: "submission",
-      userId: studentId,
-      activityId: "activity-2",
+  it("finishes a clean current Independent exercise without awarding pre-exposure mastery", async () => {
+    const { ctx, tables, input, load } = assignedPilot();
+    expect(await submit(ctx, input)).toMatchObject({
       score: 1,
       maxScore: 1,
-      submissionData: { seed: 1103, mode: "independent_practice" },
+      masteryBearing: false,
     });
-    expect(
-      await getApprovedTranslationPilotHandler(
-        ctx as never,
-        { studentId } as never,
-        approvedPublication,
-      ),
-    ).toEqual([]);
+    expect(await load()).toEqual([]);
+    expect(tables.srs_cards).toEqual([]);
+    tables.activities[2].generatorSeed = 1110;
+    expect(await load()).toHaveLength(3);
+    await expect(submit(ctx, input)).rejects.toThrow("idempotency_conflict");
   });
 
-  it("shows the first exposure again when the Independent seed changes", async () => {
-    const { ctx, tables } = context();
-    tables.activities = (
-      ["worked_example", "guided_practice", "independent_practice"] as const
-    ).map((mode, index) => ({
-      _id: `activity-${index}`,
-      stableActivityId: `${IM1_TRANSLATION_NODE_ID}.${mode}`,
-      masteryNodeId: IM1_TRANSLATION_NODE_ID,
-      learningEvidenceMode: mode,
-      componentKey: "fill-in-the-blank",
-      generatorSeed: [1101, 1110, 1103][index],
-      generatorDifficulty: 1,
-      approval: { status: "approved" },
-    }));
-    tables.activity_submissions.push({
-      _id: "submission",
-      userId: studentId,
-      activityId: "activity-2",
-      score: 1,
-      maxScore: 1,
-      submissionData: { seed: 999, mode: "independent_practice" },
-    });
-    expect(
-      await getApprovedTranslationPilotHandler(
-        ctx as never,
-        { studentId } as never,
-        approvedPublication,
-      ),
-    ).toHaveLength(3);
+  it.each([{ hintsUsed: 1 }, { revealStepsSeen: 1 }])(
+    "requires a clean retry after assisted Independent work %j",
+    async (assistance) => {
+      const { ctx, tables, input, load } = assignedPilot();
+      const assisted = { ...input, ...assistance };
+      const receipt = await submit(ctx, assisted);
+      expect(receipt).toMatchObject({ score: 1, evidencePersisted: true, masteryBearing: false });
+      expect(await submit(ctx, assisted)).toEqual(receipt);
+      expect(await load()).toHaveLength(3);
+      await submit(ctx, { ...input, idempotencyKey: "retry" });
+      expect(await load()).toEqual([]);
+      expect(tables.srs_cards).toEqual([]);
+    },
+  );
+
+  it.each([
+    { score: 0, maxScore: 0 },
+    { score: -1, maxScore: -1 },
+    { score: Infinity, maxScore: Infinity },
+    { score: 2, maxScore: 2 },
+    { gradedAt: undefined },
+    { gradedAt: NaN },
+    { masteryContractVersion: undefined },
+    { attemptOrdinal: 0 },
+    { submissionData: { mode: "independent_practice", seed: 1103 } },
+  ])("keeps the assignment open for an invalid grade %j", async (change) => {
+    const { ctx, tables, input, load } = assignedPilot();
+    await submit(ctx, input);
+    Object.assign(tables.activity_submissions[0], change);
+    expect(await load()).toHaveLength(3);
+    await expect(submit(ctx, input)).rejects.toThrow("idempotency_conflict");
   });
+
+  it("rechecks the saved expression against the server seed before accepting a full score", async () => {
+    const { ctx, tables, input, load } = assignedPilot();
+    const wrong = { ...input, rawResponse: "wrong grouping" };
+    await submit(ctx, wrong);
+    tables.activity_submissions[0].score = 1;
+    tables.learning_evidence[0].gradedEvidence = { isCorrect: true, score: 1, maxScore: 1 };
+    expect(await load()).toHaveLength(3);
+    await expect(submit(ctx, wrong)).rejects.toThrow("idempotency_conflict");
+  });
+
+  it.each([
+    null,
+    { origin: "teacher_led" },
+    { mode: "guided_practice" },
+    { nodeId: "other" },
+    { activityId: "other" },
+    { idempotencyKey: "other" },
+    { attemptOrdinal: 2 },
+    { gradedEvidence: { isCorrect: false, score: 0, maxScore: 1 } },
+  ])(
+    "does not report persisted evidence or retire work for a missing or unrelated receipt %j",
+    async (change) => {
+      const { ctx, tables, input, load } = assignedPilot();
+      await submit(ctx, input);
+      if (change) Object.assign(tables.learning_evidence[0], change, { masteryBearing: true });
+      else tables.learning_evidence.length = 0;
+      expect(await submit(ctx, input)).toMatchObject({
+        evidencePersisted: false,
+        masteryBearing: false,
+      });
+      expect(await load()).toHaveLength(3);
+      expect(tables.activity_submissions).toHaveLength(1);
+      expect(tables.learning_evidence).toHaveLength(change ? 1 : 0);
+    },
+  );
+
+  it.each([{ hintsUsed: -1 }, { revealStepsSeen: 0.5 }, { rawResponse: "  " }])(
+    "rejects invalid graded input before storing a submission %j",
+    async (change) => {
+      const { ctx, tables, input } = assignedPilot();
+      await expect(submit(ctx, { ...input, ...change })).rejects.toThrow("invalid_submission");
+      expect(tables.activity_submissions).toEqual([]);
+      expect(tables.learning_evidence).toEqual([]);
+    },
+  );
 });

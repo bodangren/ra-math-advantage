@@ -5,7 +5,7 @@ import {
   type QueryCtx,
 } from "./_generated/server";
 import { v } from "convex/values";
-import type { Id } from "./_generated/dataModel";
+import type { Doc, Id } from "./_generated/dataModel";
 import {
   gradeIM1VerbalToNumerical,
   projectIM1VerbalToNumerical,
@@ -88,6 +88,107 @@ export const getApprovedTranslationPilot = internalQuery({
   handler: (ctx, args) => getApprovedTranslationPilotHandler(ctx, args),
 });
 
+function validAssistanceCount(count: number) {
+  return Number.isSafeInteger(count) && count >= 0;
+}
+
+function verifiedPilotGrade(submission: Doc<"activity_submissions">, activity: Doc<"activities">) {
+  const data = submission.submissionData;
+  if (
+    submission.masteryContractVersion !== LEARNING_EVIDENCE_CONTRACT_VERSION ||
+    !submission.idempotencyKey?.trim() ||
+    !Number.isSafeInteger(submission.attemptOrdinal) ||
+    (submission.attemptOrdinal ?? 0) < 1 ||
+    !Number.isSafeInteger(submission.gradedAt) ||
+    submission.gradedAt !== submission.submittedAt ||
+    submission.submittedAt < 0 ||
+    activity.generatorSeed === undefined ||
+    activity.generatorDifficulty === undefined ||
+    data?.seed !== activity.generatorSeed ||
+    data.mode !== activity.learningEvidenceMode ||
+    typeof data.rawResponse !== "string" ||
+    !data.rawResponse.trim() ||
+    !validAssistanceCount(data.hintsUsed) ||
+    !validAssistanceCount(data.revealStepsSeen)
+  )
+    return null;
+  const grade = gradeIM1VerbalToNumerical(
+    {
+      nodeId: IM1_TRANSLATION_NODE_ID,
+      seed: activity.generatorSeed,
+      difficulty: activity.generatorDifficulty,
+    },
+    { expression: data.rawResponse },
+  );
+  return submission.score === grade.score && submission.maxScore === grade.maxScore ? grade : null;
+}
+
+async function matchingPilotEvidence(
+  ctx: QueryCtx,
+  submission: Doc<"activity_submissions">,
+  activity: Doc<"activities">,
+) {
+  // A Guided submission can also have one teacher confirmation.
+  const rows = await ctx.db
+    .query("learning_evidence")
+    .withIndex("by_learner_and_submission_id", (q) =>
+      q.eq("learnerId", submission.userId).eq("submissionId", submission._id),
+    )
+    .take(3);
+  const receipts = rows.filter((row) => row.origin === "mastery_advantage");
+  const receipt = receipts[0];
+  if (
+    rows.length > 2 ||
+    receipts.length !== 1 ||
+    receipt.nodeId !== activity.masteryNodeId ||
+    receipt.activityId !== activity.stableActivityId ||
+    receipt.mode !== activity.learningEvidenceMode ||
+    receipt.attemptOrdinal !== submission.attemptOrdinal ||
+    receipt.idempotencyKey !== submission.idempotencyKey ||
+    Date.parse(receipt.occurredAt) !== submission.gradedAt ||
+    receipt.gradedEvidence?.score !== submission.score ||
+    receipt.gradedEvidence?.maxScore !== submission.maxScore ||
+    receipt.gradedEvidence?.isCorrect !== (submission.score === submission.maxScore)
+  )
+    return null;
+  return receipt;
+}
+
+async function hasConfirmedGuidedWork(
+  ctx: QueryCtx,
+  studentId: Id<"profiles">,
+  guided: Doc<"activities">,
+) {
+  const history = ctx.db
+    .query("learning_evidence")
+    .withIndex("by_learner_and_node", (q) =>
+      q.eq("learnerId", studentId).eq("nodeId", IM1_TRANSLATION_NODE_ID),
+    )
+    .order("desc");
+  for await (const confirmation of history) {
+    if (
+      confirmation.origin !== "teacher_led" ||
+      confirmation.mode !== "guided_practice" ||
+      confirmation.activityId !== guided.stableActivityId ||
+      confirmation.masteryBearing !== false ||
+      Date.parse(confirmation.occurredAt) !== confirmation.createdAt ||
+      confirmation.createdAt > confirmation._creationTime
+    )
+      continue;
+    const source = await ctx.db.get(confirmation.submissionId);
+    if (
+      source?.userId === studentId &&
+      source.activityId === guided._id &&
+      source.attemptOrdinal === confirmation.attemptOrdinal &&
+      source.submittedAt <= confirmation.createdAt &&
+      verifiedPilotGrade(source, guided) &&
+      (await matchingPilotEvidence(ctx, source, guided))
+    )
+      return true;
+  }
+  return false;
+}
+
 export async function getApprovedTranslationPilotHandler(
   ctx: QueryCtx,
   args: { studentId: Id<"profiles"> },
@@ -127,23 +228,38 @@ export async function getApprovedTranslationPilotHandler(
   )
     return [];
   const independent = rows[2]!;
-  const submissions = await ctx.db
+  const submissions = ctx.db
     .query("activity_submissions")
     .withIndex("by_user_and_activity", (q) =>
       q.eq("userId", args.studentId).eq("activityId", independent._id),
     )
-    .collect();
-  const completed = submissions.some(
-    (submission) =>
-      submission.score !== undefined &&
-      submission.score === submission.maxScore &&
-      (submission.submissionData as { seed?: unknown; mode?: unknown })?.seed ===
-        independent.generatorSeed &&
-      (submission.submissionData as { seed?: unknown; mode?: unknown })?.mode ===
-        "independent_practice",
-  );
-  if (completed) return [];
-  return rows.map((row) => {
+    .order("desc");
+  let finishedBeforeCredit = false;
+  for await (const submission of submissions) {
+    if (
+      submission.score !== 1 ||
+      submission.submissionData?.hintsUsed !== 0 ||
+      submission.submissionData.revealStepsSeen !== 0 ||
+      verifiedPilotGrade(submission, independent)?.score !== 1
+    )
+      continue;
+    const receipt = await matchingPilotEvidence(ctx, submission, independent);
+    if (!receipt) continue;
+    if (receipt.masteryBearing) return [];
+    finishedBeforeCredit = true;
+  }
+  if (finishedBeforeCredit) {
+    if (!isTranslationPilotReady(publication) || independent.srsEligible !== true) return [];
+    // A clean scored attempt, including a miss, hands later visits to the review queue.
+    const card = await ctx.db
+      .query("srs_cards")
+      .withIndex("by_student_and_objective", (q) =>
+        q.eq("studentId", args.studentId).eq("objectiveId", IM1_TRANSLATION_NODE_ID),
+      )
+      .first();
+    if (card || !(await hasConfirmedGuidedWork(ctx, args.studentId, rows[1]!))) return [];
+  }
+  return (finishedBeforeCredit ? [independent] : rows).map((row) => {
     const projection = projectIM1VerbalToNumerical(
       {
         nodeId: IM1_TRANSLATION_NODE_ID,
@@ -397,7 +513,12 @@ export async function submitTranslationPilotHandler(
   publication: PilotPublication = currentPilotPublication,
 ) {
   const idempotencyKey = args.idempotencyKey.trim();
-  if (!idempotencyKey) throw new Error("invalid_submission");
+  if (
+    !idempotencyKey ||
+    !validAssistanceCount(args.hintsUsed) ||
+    !validAssistanceCount(args.revealStepsSeen)
+  )
+    throw new Error("invalid_submission");
   const [profile, activity, credential] = await Promise.all([
     ctx.db.get(args.userId),
     ctx.db.get(args.activityId),
@@ -422,6 +543,8 @@ export async function submitTranslationPilotHandler(
   if (activity.approval?.status !== "approved") throw new Error("unapproved_activity");
   if (activity.learningEvidenceMode === "worked_example" && activity.srsEligible !== false)
     throw new Error("invalid_mode_policy");
+  if (activity.learningEvidenceMode !== "worked_example" && !args.rawResponse.trim())
+    throw new Error("invalid_submission");
   const existing = await ctx.db
     .query("activity_submissions")
     .withIndex("by_user_activity_idempotency_key", (q) =>
@@ -432,37 +555,35 @@ export async function submitTranslationPilotHandler(
     )
     .unique();
   if (existing) {
-    const stored = existing.submissionData as {
-      rawResponse?: unknown;
-      hintsUsed?: unknown;
-      revealStepsSeen?: unknown;
-    };
+    const stored = existing.submissionData;
     if (
+      stored?.mode !== activity.learningEvidenceMode ||
+      stored.seed !== activity.generatorSeed ||
       stored.rawResponse !== args.rawResponse ||
       stored.hintsUsed !== args.hintsUsed ||
       stored.revealStepsSeen !== args.revealStepsSeen
     )
       throw new Error("idempotency_conflict");
-    if ((existing.submissionData as { mode?: unknown }).mode === "worked_example")
+    if (activity.learningEvidenceMode === "worked_example")
       return {
         kind: "acknowledged" as const,
         submissionId: existing._id,
         evidencePersisted: false as const,
       };
-    const evidenceRows = await ctx.db
-      .query("learning_evidence")
-      .withIndex("by_learner_and_submission_id", (q) =>
-        q.eq("learnerId", args.userId).eq("submissionId", existing._id),
-      )
-      .collect();
-    const evidence = evidenceRows.find((row) => row.origin === "mastery_advantage");
+    const grade = verifiedPilotGrade(existing, activity);
+    if (!grade) throw new Error("idempotency_conflict");
+    const evidence = await matchingPilotEvidence(ctx, existing, activity);
     return {
       kind: "graded" as const,
       submissionId: existing._id,
-      score: existing.score!,
-      maxScore: existing.maxScore!,
+      score: grade.score,
+      maxScore: grade.maxScore,
       evidencePersisted: evidence !== null,
-      masteryBearing: evidence?.masteryBearing === true,
+      masteryBearing:
+        evidence?.masteryBearing === true &&
+        activity.learningEvidenceMode === "independent_practice" &&
+        args.hintsUsed === 0 &&
+        args.revealStepsSeen === 0,
     };
   }
   const latest = await ctx.db
@@ -590,7 +711,7 @@ export async function submitTranslationPilotHandler(
       cardId: existingCard ? String(existingCard._id) : `pending:${submissionId}`,
       studentId: String(args.userId),
       objectiveId: IM1_TRANSLATION_NODE_ID,
-      variantKey: "im1-verbal-to-numerical",
+      variantKey: existingCard?.problemFamilyId ?? activity.stableActivityId,
       stability: existingCard?.stability ?? 0,
       difficulty: existingCard?.difficulty ?? 0,
       state: existingCard?.state ?? ("new" as const),

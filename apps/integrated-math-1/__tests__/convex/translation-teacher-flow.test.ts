@@ -26,6 +26,7 @@ vi.mock("@/curriculum/skill-graph/blueprints.json", () => ({
   },
 }));
 import {
+  getApprovedTranslationPilotHandler,
   getTeacherTranslationExposureCandidates,
   IM1_TRANSLATION_NODE_ID as nodeId,
   recordTeacherTranslationExposureHandler,
@@ -79,7 +80,11 @@ function store() {
         };
         build(query);
         const result = {
+          async *[Symbol.asyncIterator]() {
+            yield* matches;
+          },
           collect: async () => matches,
+          take: async (count: number) => matches.slice(0, count),
           unique: async () => {
             if (matches.length > 1) throw new Error("Not unique");
             return matches[0] ?? null;
@@ -99,7 +104,7 @@ function store() {
     }),
     insert: async (table: string, value: Row) => {
       const id = `${table}_${++sequence}`;
-      rows[table].push({ _id: id, ...value });
+      rows[table].push({ _id: id, _creationTime: Date.now(), ...value });
       return id;
     },
     patch: async (id: string, value: Row) => {
@@ -122,7 +127,12 @@ const candidates = (ctx: MutationCtx) =>
       ) => Promise<Array<{ submissionId: string; answer: string }>>;
     }
   )._handler(ctx, { teacherId: "teacher" as Id<"profiles"> });
-const attempt = (ctx: MutationCtx, mode: "guided_practice" | "independent_practice", key: string) =>
+const attempt = (
+  ctx: MutationCtx,
+  mode: "guided_practice" | "independent_practice",
+  key: string,
+  changes: { hintsUsed?: number; rawResponse?: string } = {},
+) =>
   submitTranslationPilotHandler(ctx, {
     userId: "student" as Id<"profiles">,
     activityId: mode as Id<"activities">,
@@ -136,10 +146,84 @@ const attempt = (ctx: MutationCtx, mode: "guided_practice" | "independent_practi
     )[0],
     hintsUsed: 0,
     revealStepsSeen: 0,
+    ...changes,
   });
 afterEach(() => vi.useRealTimers());
 
 describe("real IM1 Guided and teacher history flow", () => {
+  async function completedBeforeConfirmation() {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-09-07T00:00:00Z"));
+    const { ctx, rows } = store();
+    const studentId = "student" as Id<"profiles">;
+    const load = () => getApprovedTranslationPilotHandler(ctx, { studentId });
+    rows.activities.push({
+      ...rows.activities[0],
+      _id: "worked_example",
+      stableActivityId: `${nodeId}.worked_example`,
+      learningEvidenceMode: "worked_example",
+      generatorSeed: 1101,
+      srsEligible: false,
+    });
+    const guided = await attempt(ctx, "guided_practice", "guided");
+    const early = await attempt(ctx, "independent_practice", "before");
+    expect(early).toMatchObject({ score: 1, masteryBearing: false });
+    expect(await load()).toEqual([]);
+    vi.setSystemTime(new Date("2026-09-07T00:01:00Z"));
+    await recordTeacherTranslationExposureHandler(ctx, {
+      teacherId: "teacher" as Id<"profiles">,
+      studentId,
+      classId: "class" as Id<"classes">,
+      submissionId: guided.submissionId,
+      idempotencyKey: "teacher",
+    });
+    vi.setSystemTime(new Date("2026-09-07T00:02:00Z"));
+    return { ctx, rows, load, early };
+  }
+
+  it("offers Independent alone after confirmation without changing the earlier exercise", async () => {
+    const { ctx, rows, load, early } = await completedBeforeConfirmation();
+    expect(await load()).toMatchObject([
+      { mode: "independent_practice", activityId: "independent_practice" },
+    ]);
+    expect(await attempt(ctx, "independent_practice", "before")).toEqual(early);
+    expect(rows.srs_cards).toEqual([]);
+    expect(rows.learning_evidence).toHaveLength(3);
+    expect(await attempt(ctx, "independent_practice", "assisted", { hintsUsed: 1 })).toMatchObject({
+      masteryBearing: false,
+    });
+    expect(await load()).toMatchObject([{ mode: "independent_practice" }]);
+    expect(await attempt(ctx, "independent_practice", "clean")).toMatchObject({
+      masteryBearing: true,
+    });
+    expect(await load()).toEqual([]);
+    expect(rows.srs_cards).toHaveLength(1);
+    expect(rows.srs_review_log).toHaveLength(1);
+  });
+
+  it("leaves the next review to the schedule after a clean miss", async () => {
+    const { ctx, rows, load } = await completedBeforeConfirmation();
+    expect(await load()).toHaveLength(1);
+    await attempt(ctx, "independent_practice", "miss", { rawResponse: "wrong" });
+    expect(rows.srs_review_log[0]).toMatchObject({ rating: "Again" });
+    expect(await load()).toEqual([]);
+  });
+
+  it.each([
+    ["activities", 1, { srsEligible: false }],
+    ["activities", 1, { approval: { status: "unreviewed" } }],
+    ["learning_evidence", 2, { nodeId: "other" }],
+    ["learning_evidence", 2, { learnerId: "other" }],
+    ["learning_evidence", 2, { submissionId: "missing" }],
+    ["learning_evidence", 2, { occurredAt: "2999-01-01T00:00:00.000Z" }],
+    ["activity_submissions", 0, { userId: "other" }],
+  ] as const)("keeps the completed exercise closed for %s %i %j", async (table, index, change) => {
+    const { load, rows } = await completedBeforeConfirmation();
+    Object.assign(rows[table][index], change);
+    expect(await load()).toEqual([]);
+    expect(rows.srs_cards).toEqual([]);
+  });
+
   it("keeps student history, lists the actual source, attests once, and applies later Independent evidence", async () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2026-09-07T00:00:00Z"));
@@ -166,7 +250,7 @@ describe("real IM1 Guided and teacher history flow", () => {
     expect(await attempt(ctx, "independent_practice", "independent")).toMatchObject({
       masteryBearing: true,
     });
-    expect(rows.srs_cards).toHaveLength(1);
+    expect(rows.srs_cards).toMatchObject([{ problemFamilyId: `${nodeId}.independent_practice` }]);
     expect(rows.srs_review_log).toHaveLength(1);
     await attempt(ctx, "independent_practice", "independent");
     expect(rows.srs_review_log).toHaveLength(1);

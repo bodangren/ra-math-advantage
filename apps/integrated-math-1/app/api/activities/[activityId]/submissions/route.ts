@@ -47,7 +47,14 @@ export async function POST(request: Request, context: { params: Promise<{ activi
     });
     return NextResponse.json(result);
   } catch (error) {
-    if (error instanceof Error && error.message.includes("idempotency_conflict"))
+    // Convex can wrap a mutation error with a request ID and stack trace.
+    const message = error instanceof Error ? error.message : "";
+    const code =
+      /^\[Request ID: [0-9a-f]+\] Server Error\r?\nUncaught Error: ([^\r\n]+)/.exec(message)?.[1] ??
+      message;
+    if (code === "invalid_submission")
+      return NextResponse.json({ error: "Invalid submission" }, { status: 400 });
+    if (code === "idempotency_conflict")
       return NextResponse.json({ error: "Idempotency key conflict" }, { status: 409 });
     return NextResponse.json({ error: "Unable to submit activity" }, { status: 500 });
   }

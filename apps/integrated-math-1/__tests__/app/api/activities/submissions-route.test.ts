@@ -68,4 +68,32 @@ describe("IM1 translation pilot submission route", () => {
     );
     expect(response.status).toBe(409);
   });
+
+  it.each([
+    ["invalid_submission", 400, "Invalid submission"],
+    [
+      "[Request ID: ac1234] Server Error\nUncaught Error: invalid_submission\n    at handler",
+      400,
+      "Invalid submission",
+    ],
+    [
+      "[Request ID: ac1234] Server Error\nUncaught Error: idempotency_conflict",
+      409,
+      "Idempotency key conflict",
+    ],
+    ["storage write failed for invalid_submission", 500, "Unable to submit activity"],
+    [
+      "[Request ID: ac1234] Server Error\nUncaught Error: invalid_submission_storage_error",
+      500,
+      "Unable to submit activity",
+    ],
+    ["storage write failed for idempotency_conflict", 500, "Unable to submit activity"],
+  ])("returns the public error for %s", async (message, status, error) => {
+    mutate.mockRejectedValueOnce(new Error(message));
+    const response = await POST(request({ rawResponse: "", hintsUsed: 0, revealStepsSeen: 0 }), {
+      params: Promise.resolve({ activityId: "activity-1" }),
+    });
+    expect(response.status).toBe(status);
+    expect(await response.json()).toEqual({ error });
+  });
 });

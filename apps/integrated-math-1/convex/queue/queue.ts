@@ -57,18 +57,30 @@ interface QueueDbContext {
   db: Pick<QueryCtx["db"], "query" | "get">;
 }
 
+const independentKey = `${IM1_TRANSLATION_NODE_ID}.independent_practice`;
+
+// Earlier review cards used a family name. The pilot seed links each mode by
+// stable activity ID. Keep the stored card and its review history unchanged.
+function practiceKey({ card }: QueueItem) {
+  return card.objectiveId === IM1_TRANSLATION_NODE_ID &&
+    card.variantKey === "im1-verbal-to-numerical"
+    ? independentKey
+    : card.variantKey;
+}
+
 async function resolveQueueItems(
   ctx: QueueDbContext,
   items: QueueItem[],
 ): Promise<ResolvedQueueItem[]> {
-  const uniqueVariantKeys = [...new Set(items.map((item) => item.card.variantKey))];
+  const uniqueVariantKeys = [...new Set(items.map(practiceKey))];
 
   const practiceItemResults = await Promise.all(
     uniqueVariantKeys.map(async (variantKey) => {
-      const practiceItem = await ctx.db
+      const links = await ctx.db
         .query("practice_items")
         .withIndex("by_problemFamilyId", (q) => q.eq("problemFamilyId", variantKey))
-        .first();
+        .take(2);
+      const practiceItem = links.length === 1 ? links[0] : null;
       return { variantKey, practiceItem };
     }),
   );
@@ -108,16 +120,23 @@ async function resolveQueueItems(
 
   const resolvedItems: ResolvedQueueItem[] = [];
   for (const item of items) {
-    const practiceItem = practiceItemMap.get(item.card.variantKey);
+    const key = practiceKey(item);
+    const practiceItem = practiceItemMap.get(key);
     if (!practiceItem) continue;
 
     const activity = activityMap.get(practiceItem.activityId);
     if (!activity) continue;
     const isIdentityAware =
-      activity.stableActivityId !== undefined || activity.masteryNodeId !== undefined;
+      item.card.objectiveId === IM1_TRANSLATION_NODE_ID ||
+      key === independentKey ||
+      activity.stableActivityId !== undefined ||
+      activity.masteryNodeId !== undefined;
     if (
       isIdentityAware &&
       (!isTranslationPilotReady() ||
+        practiceItem.practiceItemId !== key ||
+        practiceItem.variantLabel !== activity.learningEvidenceMode ||
+        activity.stableActivityId !== key ||
         activity.componentKey !== "fill-in-the-blank" ||
         activity.generatorSeed === undefined ||
         activity.generatorDifficulty === undefined ||
@@ -213,6 +232,22 @@ export async function resolveDailyPracticeQueue(
     maxReviewsPerDay: 20,
     prioritizeOverdue: true,
   };
+
+  // The review mutation updates one card per student and objective.
+  if (
+    policies.has(IM1_TRANSLATION_NODE_ID) &&
+    cards.some((card) => card.objectiveId === IM1_TRANSLATION_NODE_ID)
+  ) {
+    const matches = await ctx.db
+      .query("srs_cards")
+      .withIndex("by_student_and_objective", (q) =>
+        q
+          .eq("studentId", args.studentId as Id<"profiles">)
+          .eq("objectiveId", IM1_TRANSLATION_NODE_ID),
+      )
+      .take(2);
+    if (matches.length !== 1) policies.delete(IM1_TRANSLATION_NODE_ID);
+  }
 
   const now = args.asOfDate ?? new Date().toISOString();
   const cardStates = cards.map(mapDbCardToContract);
