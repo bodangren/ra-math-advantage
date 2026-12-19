@@ -25,6 +25,7 @@ export interface StepAttempt {
 export interface StepByStepperProps {
   mode: StepMode;
   steps: AlgebraicStep[];
+  equation?: string;
   scaffoldLevel?: number;
   problemType?: string;
   generateDistractors?: (expression: string, problemType: string) => string[];
@@ -69,6 +70,7 @@ function SimpleStepReveal({ steps }: { steps: Array<{ content: React.ReactNode }
 export function StepByStepper({
   mode,
   steps,
+  equation,
   scaffoldLevel = 0,
   problemType,
   generateDistractors,
@@ -97,6 +99,7 @@ export function StepByStepper({
     return (
       <GuidedMode
         steps={steps}
+        equation={equation ?? steps[0].expression}
         problemType={problemType}
         generateDistractors={generateDistractors}
         onComplete={onPracticeComplete}
@@ -106,7 +109,12 @@ export function StepByStepper({
 
   if (mode === "practice") {
     return (
-      <PracticeMode steps={steps} scaffoldLevel={scaffoldLevel} onComplete={onPracticeComplete} />
+      <PracticeMode
+        steps={steps}
+        equation={equation ?? steps[0].expression}
+        scaffoldLevel={scaffoldLevel}
+        onComplete={onPracticeComplete}
+      />
     );
   }
 }
@@ -118,11 +126,13 @@ export function StepByStepper({
  */
 function GuidedMode({
   steps,
+  equation,
   problemType,
   generateDistractors,
   onComplete,
 }: {
   steps: AlgebraicStep[];
+  equation: string;
   problemType?: string;
   generateDistractors?: (expression: string, problemType: string) => string[];
   onComplete?: (attempts: StepAttempt[]) => void;
@@ -204,7 +214,7 @@ function GuidedMode({
               <div className="p-4 bg-muted/30 rounded-lg">
                 <div className="text-sm font-medium text-muted-foreground mb-2">Problem:</div>
                 <div className="text-lg">
-                  <InlineMath math={steps[0].expression} />
+                  <InlineMath math={equation} />
                 </div>
               </div>
             )}
@@ -278,10 +288,12 @@ function GuidedMode({
  */
 function PracticeMode({
   steps,
+  equation,
   scaffoldLevel,
   onComplete,
 }: {
   steps: AlgebraicStep[];
+  equation: string;
   scaffoldLevel: number;
   onComplete?: (attempts: StepAttempt[]) => void;
 }) {
@@ -343,7 +355,7 @@ function PracticeMode({
       <div className="p-4 bg-muted/30 rounded-lg">
         <div className="text-sm font-medium text-muted-foreground mb-2">Problem:</div>
         <div className="text-lg">
-          <InlineMath math={steps[0].expression} />
+          <InlineMath math={equation} />
         </div>
       </div>
 

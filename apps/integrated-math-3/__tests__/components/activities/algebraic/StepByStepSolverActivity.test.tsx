@@ -33,6 +33,66 @@ describe("StepByStepSolverActivity", () => {
     equation: "x^2 + 5x + 6 = 0",
   };
 
+  describe("Lesson 1.4 factoring", () => {
+    const equation = "x^2 - 5x + 6 = 0";
+    const steps = [
+      { expression: "(x-2)(x-3)=0", explanation: "Factor the quadratic." },
+      { expression: "x=2 or x=3", explanation: "Apply the zero product property." },
+    ];
+
+    it.each(["practice", "guided"] as const)("shows the given equation in %s mode", (mode) => {
+      render(
+        <StepByStepSolverActivity
+          {...defaultProps}
+          mode={mode}
+          equation={equation}
+          steps={steps}
+        />,
+      );
+      const problem = screen.getByText("Problem:").parentElement;
+      expect(problem?.querySelector("annotation")?.textContent).toBe(equation);
+    });
+
+    it("keeps the first expression in the panel when the activity has no equation", () => {
+      render(<StepByStepSolverActivity activityId="custom" mode="practice" steps={steps} />);
+      const problem = screen.getByText("Problem:").parentElement;
+      expect(problem?.querySelector("annotation")?.textContent).toBe(steps[0].expression);
+    });
+
+    it.each([
+      [equation, false],
+      [steps[0].expression, true],
+    ] as const)("grades the first response %s against the factorization", (answer, correct) => {
+      const onSubmit = vi.fn();
+      render(
+        <StepByStepSolverActivity
+          {...defaultProps}
+          mode="practice"
+          equation={equation}
+          steps={steps}
+          onSubmit={onSubmit}
+        />,
+      );
+      fireEvent.change(screen.getByLabelText("Your answer"), { target: { value: answer } });
+      fireEvent.click(screen.getByRole("button", { name: "Submit" }));
+      fireEvent.click(screen.getByRole("button", { name: "Next Step" }));
+      fireEvent.change(screen.getByLabelText("Your answer"), { target: { value: "x=3 or x=2" } });
+      fireEvent.click(screen.getByRole("button", { name: "Submit" }));
+      expect(onSubmit).toHaveBeenCalledWith(
+        expect.objectContaining({
+          isCorrect: correct,
+          artifact: expect.objectContaining({
+            equation,
+            steps: [
+              { stepIndex: 0, userAnswer: answer, isCorrect: correct },
+              { stepIndex: 1, userAnswer: "x=3 or x=2", isCorrect: true },
+            ],
+          }),
+        }),
+      );
+    });
+  });
+
   describe("prop interface", () => {
     it("renders with provided steps instead of hardcoded ones", () => {
       const customSteps: AlgebraicStep[] = [

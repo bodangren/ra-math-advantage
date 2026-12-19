@@ -50,7 +50,7 @@ export function StepByStepSolverActivity({
   mode,
   steps = defaultSteps,
   problemType = "factoring",
-  equation = "x^2 + 5x + 6 = 0",
+  equation,
   onSubmit,
   onComplete,
 }: StepByStepSolverActivityProps) {
@@ -77,7 +77,7 @@ export function StepByStepSolverActivity({
         hintsUsed: 0,
         interactionHistory: interactionHistoryRef.current,
         problemType,
-        equation,
+        equation: equation ?? defaultSteps[0].expression,
       });
 
       try {
@@ -111,6 +111,7 @@ export function StepByStepSolverActivity({
       <StepByStepper
         mode={mode}
         steps={steps}
+        equation={equation}
         problemType={problemType}
         generateDistractors={handleGenerateDistractors}
         onPracticeComplete={mode !== "teaching" ? handlePracticeComplete : undefined}
