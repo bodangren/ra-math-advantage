@@ -31,6 +31,7 @@ it("previews the three lesson prompts before any Guided submissions exist", asyn
     expect(item).toHaveTextContent(`Write a numerical expression for “${phrase}”`);
   }
   expect(details).toHaveTextContent(/group/i);
+  expect(details).toHaveTextContent(/new expression/i);
   expect(details.textContent).not.toMatch(/\{\{blank|16\s*\+\s*17|25\s*[-−]\s*7/);
   expect(screen.getByText("No Guided submissions are ready for review.")).toBeInTheDocument();
 });

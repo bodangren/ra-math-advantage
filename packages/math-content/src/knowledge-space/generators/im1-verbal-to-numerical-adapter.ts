@@ -138,14 +138,19 @@ export function projectIM1VerbalToNumerical(
  * Compare the response with the generated finite expression forms.
  * @param {GeneratorInput} input - Server-owned generator settings.
  * @param {{ expression: string }} answers - Validated learner response.
+ * @param {{ allowImplicitMultiplication?: boolean }} options - Set to false to verify an older grade.
  * @returns {IM1TranslationGrade} Exact expression-part grade.
  */
 export function gradeIM1VerbalToNumerical(
   input: GeneratorInput,
   answers: { expression: string },
+  { allowImplicitMultiplication = true }: { allowImplicitMultiplication?: boolean } = {},
 ): IM1TranslationGrade {
   const output = generateIM1VerbalToNumericalOutput(input);
-  const normalizedAnswer = normalizeNotation(answers.expression);
+  const notation = normalizeNotation(answers.expression);
+  const normalizedAnswer = allowImplicitMultiplication
+    ? notation.replace(/^(\d+)(\(\d+-\d+\))$/, "$1*$2")
+    : notation;
   const isCorrect = acceptedExpressions(output).some(
     (form) => normalizeNotation(form) === normalizedAnswer,
   );

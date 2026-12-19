@@ -5,7 +5,11 @@ import { buildDailyQueue, type QueueItem } from "@math-platform/srs-engine";
 import type { ObjectivePracticePolicy, SrsCardState } from "@math-platform/srs-engine";
 
 const VALID_PRIORITIES = new Set<string>(["essential", "supporting", "extension", "triaged"]);
-import { IM1_TRANSLATION_NODE_ID, isTranslationPilotReady } from "../activities";
+import {
+  IM1_TRANSLATION_NODE_ID,
+  isTranslationPilotReady,
+  nextTranslationQuestion,
+} from "../activities";
 import { projectIM1VerbalToNumerical } from "@math-platform/math-content/knowledge-space";
 
 export type ResolvedQueueItem = QueueItem & {
@@ -13,6 +17,8 @@ export type ResolvedQueueItem = QueueItem & {
   stableActivityId?: string;
   masteryNodeId?: string;
   mode?: "guided_practice" | "independent_practice";
+  attemptNumber?: number;
+  lastQuestion?: boolean;
   componentKey: string;
   props: Record<string, unknown>;
 };
@@ -152,9 +158,18 @@ async function resolveQueueItems(
     )
       continue;
 
+    const independent = isIdentityAware && activity.learningEvidenceMode === "independent_practice";
+    const question = independent
+      ? await nextTranslationQuestion(ctx, item.card.studentId as Id<"profiles">, activity)
+      : null;
+    if (independent && !question) continue;
     resolvedItems.push({
       ...item,
       activityId: String(activity._id),
+      ...(question && {
+        attemptNumber: question.attemptNumber,
+        ...(question.lastQuestion && { lastQuestion: true }),
+      }),
       ...(isIdentityAware
         ? {
             stableActivityId: activity.stableActivityId!,
@@ -167,7 +182,7 @@ async function resolveQueueItems(
         ? projectIM1VerbalToNumerical(
             {
               nodeId: IM1_TRANSLATION_NODE_ID,
-              seed: activity.generatorSeed!,
+              seed: question?.seed ?? activity.generatorSeed!,
               difficulty: activity.generatorDifficulty!,
             },
             activity.learningEvidenceMode!,

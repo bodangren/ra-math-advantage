@@ -23,8 +23,9 @@ function TranslationPracticePreview() {
         <p>Skill review · {skill.reviewStatus}</p>
         <p>Practice review · {blueprint.reviewStatus}</p>
         <p>
-          Ask which numbers to group before multiplying. This preview does not publish practice or
-          confirm instruction.
+          Ask which numbers to group before multiplying. Students need a new expression for each
+          independent check. This preview shows the first expression. It does not publish practice
+          or confirm instruction.
         </p>
         <ol className="space-y-2">
           {[

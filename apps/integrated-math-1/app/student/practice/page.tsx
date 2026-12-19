@@ -42,6 +42,7 @@ export default async function StudentPracticePage() {
 
   return (
     <PracticeSessionProvider
+      key={session.sessionId}
       session={session}
       queue={queue}
       studentId={claims.sub}

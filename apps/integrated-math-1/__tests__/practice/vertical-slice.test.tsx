@@ -173,3 +173,18 @@ describe("IM1 practice route — vertical slice (Phase 4 Red)", () => {
     expect(fetchInternalMutation).toHaveBeenCalledWith(expect.anything(), { studentId: "p1" });
   });
 });
+
+it("starts a new provider when the daily session changes", async () => {
+  const { fetchInternalQuery } = await import("@/lib/convex/server");
+  const { default: PracticePage } = await import("@/app/student/practice/page");
+  vi.mocked(fetchInternalQuery)
+    .mockResolvedValueOnce({ session: mockSession, queue: [] })
+    .mockResolvedValueOnce([]);
+  const first = await PracticePage();
+  vi.mocked(fetchInternalQuery)
+    .mockResolvedValueOnce({ session: { ...mockSession, sessionId: "next-session" }, queue: [] })
+    .mockResolvedValueOnce([]);
+  const next = await PracticePage();
+  expect(first.key).toBe(mockSession.sessionId);
+  expect(next.key).toBe("next-session");
+});

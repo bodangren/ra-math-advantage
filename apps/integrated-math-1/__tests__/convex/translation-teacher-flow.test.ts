@@ -1,7 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { MutationCtx, QueryCtx } from "@/convex/_generated/server";
 import type { Id } from "@/convex/_generated/dataModel";
-import { generateIM1VerbalToNumericalOutput } from "@math-platform/math-content/knowledge-space";
+import {
+  generateIM1VerbalToNumericalOutput,
+  projectIM1VerbalToNumerical,
+} from "@math-platform/math-content/knowledge-space";
 
 vi.mock("@/curriculum/skill-graph/nodes.json", () => ({
   default: {
@@ -131,23 +134,30 @@ const attempt = (
   ctx: MutationCtx,
   mode: "guided_practice" | "independent_practice",
   key: string,
-  changes: { hintsUsed?: number; rawResponse?: string } = {},
-) =>
-  submitTranslationPilotHandler(ctx, {
+  changes: { hintsUsed?: number; rawResponse?: string; seed?: number; attemptNumber?: number } = {},
+) => {
+  const {
+    seed = mode === "guided_practice" ? 1110 : 1103,
+    attemptNumber = 1,
+    ...response
+  } = changes;
+  const input = { nodeId, seed, difficulty: 1 };
+  return submitTranslationPilotHandler(ctx, {
     userId: "student" as Id<"profiles">,
     activityId: mode as Id<"activities">,
     idempotencyKey: key,
     rawResponse: (
-      generateIM1VerbalToNumericalOutput({
-        nodeId,
-        seed: mode === "guided_practice" ? 1110 : 1103,
-        difficulty: 1,
-      }).data.acceptedExpressions as string[]
+      generateIM1VerbalToNumericalOutput(input).data.acceptedExpressions as string[]
     )[0],
+    ...(mode === "independent_practice" && {
+      attemptNumber,
+      prompt: projectIM1VerbalToNumerical(input, mode, `${nodeId}.${mode}`).props.template,
+    }),
     hintsUsed: 0,
     revealStepsSeen: 0,
-    ...changes,
+    ...response,
   });
+};
 afterEach(() => vi.useRealTimers());
 
 describe("real IM1 Guided and teacher history flow", () => {
@@ -189,11 +199,22 @@ describe("real IM1 Guided and teacher history flow", () => {
     expect(await attempt(ctx, "independent_practice", "before")).toEqual(early);
     expect(rows.srs_cards).toEqual([]);
     expect(rows.learning_evidence).toHaveLength(3);
-    expect(await attempt(ctx, "independent_practice", "assisted", { hintsUsed: 1 })).toMatchObject({
+    expect(
+      await attempt(ctx, "independent_practice", "assisted", {
+        hintsUsed: 1,
+        seed: 1121,
+        attemptNumber: 2,
+      }),
+    ).toMatchObject({
       masteryBearing: false,
     });
     expect(await load()).toMatchObject([{ mode: "independent_practice" }]);
-    expect(await attempt(ctx, "independent_practice", "clean")).toMatchObject({
+    await expect(
+      attempt(ctx, "independent_practice", "same", { seed: 1121, attemptNumber: 3 }),
+    ).rejects.toThrow("stale_question");
+    expect(
+      await attempt(ctx, "independent_practice", "clean", { seed: 1126, attemptNumber: 3 }),
+    ).toMatchObject({
       masteryBearing: true,
     });
     expect(await load()).toEqual([]);
@@ -204,7 +225,11 @@ describe("real IM1 Guided and teacher history flow", () => {
   it("leaves the next review to the schedule after a clean miss", async () => {
     const { ctx, rows, load } = await completedBeforeConfirmation();
     expect(await load()).toHaveLength(1);
-    await attempt(ctx, "independent_practice", "miss", { rawResponse: "wrong" });
+    await attempt(ctx, "independent_practice", "miss", {
+      rawResponse: "wrong",
+      seed: 1121,
+      attemptNumber: 2,
+    });
     expect(rows.srs_review_log[0]).toMatchObject({ rating: "Again" });
     expect(await load()).toEqual([]);
   });

@@ -1,3 +1,4 @@
+import { ConvexError } from "convex/values";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const { auth, mutate } = vi.hoisted(() => ({ auth: vi.fn(), mutate: vi.fn() }));
@@ -43,6 +44,39 @@ describe("IM1 translation pilot submission route", () => {
       hintsUsed: 1,
       revealStepsSeen: 0,
     });
+  });
+
+  it("forwards the Independent prompt and attempt, and handles hidden backend messages", async () => {
+    const input = {
+      rawResponse: "2 * (11 - 5)",
+      hintsUsed: 0,
+      revealStepsSeen: 0,
+      attemptNumber: 2,
+      prompt: "Write a numerical expression.",
+    };
+    const context = { params: Promise.resolve({ activityId: "activity-1" }) };
+    expect((await POST(request(input), context)).status).toBe(200);
+    expect(mutate).toHaveBeenCalledWith("submit", expect.objectContaining(input));
+    const stale = new ConvexError("stale_question");
+    stale.message = "Server Error";
+    mutate.mockRejectedValueOnce(stale);
+    expect((await POST(request(input), context)).status).toBe(409);
+  });
+
+  it.each([
+    { attemptNumber: 1 },
+    { prompt: "One" },
+    { prompt: "", attemptNumber: 1 },
+    { prompt: "One", attemptNumber: 1.2 },
+    { prompt: "One", attemptNumber: 0 },
+    { prompt: "One", attemptNumber: 1, seed: 1103 },
+  ])("rejects invalid question fields %j", async (fields) => {
+    const response = await POST(
+      request({ rawResponse: "4", hintsUsed: 0, revealStepsSeen: 0, ...fields }),
+      { params: Promise.resolve({ activityId: "activity-1" }) },
+    );
+    expect(response.status).toBe(400);
+    expect(mutate).not.toHaveBeenCalled();
   });
 
   it("rejects client-owned grade and identity fields", async () => {

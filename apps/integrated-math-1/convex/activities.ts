@@ -4,9 +4,10 @@ import {
   type MutationCtx,
   type QueryCtx,
 } from "./_generated/server";
-import { v } from "convex/values";
+import { ConvexError, v } from "convex/values";
 import type { Doc, Id } from "./_generated/dataModel";
 import {
+  generateIM1VerbalToNumericalOutput,
   gradeIM1VerbalToNumerical,
   projectIM1VerbalToNumerical,
 } from "@math-platform/math-content/knowledge-space";
@@ -82,6 +83,8 @@ export const getApprovedTranslationPilot = internalQuery({
       ),
       componentKey: v.string(),
       props: v.any(),
+      attemptNumber: v.optional(v.number()),
+      lastQuestion: v.optional(v.boolean()),
     }),
   ),
   args: { studentId: v.id("profiles") },
@@ -90,6 +93,81 @@ export const getApprovedTranslationPilot = internalQuery({
 
 function validAssistanceCount(count: number) {
   return Number.isSafeInteger(count) && count >= 0;
+}
+
+// This tested range contains 96 distinct grouped products after excluding the help example.
+const firstSeed = 1103;
+const lastSeed = 1846;
+function groupedProduct(seed: number) {
+  if (!Number.isSafeInteger(seed) || seed < firstSeed || seed > lastSeed) return false;
+  const { expression } = generateIM1VerbalToNumericalOutput({
+    nodeId: IM1_TRANSLATION_NODE_ID,
+    seed,
+    difficulty: 1,
+  }).data;
+  return (
+    typeof expression === "string" &&
+    expression !== "3 * (11 - 4)" &&
+    /^\d+ \* \(\d+ - \d+\)$/.test(expression)
+  );
+}
+
+function validIndependentVariant(submission: Doc<"activity_submissions">) {
+  const data = submission.submissionData;
+  // Before variant selection, the server stored only the fixed seed.
+  return (
+    data?.mode === "independent_practice" &&
+    (data.difficulty === undefined
+      ? data.seed === firstSeed
+      : data.difficulty === 1 && groupedProduct(data.seed))
+  );
+}
+
+type TranslationContext = { db: Pick<QueryCtx["db"], "query" | "get"> };
+function lastAttempt(
+  ctx: TranslationContext,
+  studentId: Id<"profiles">,
+  activityId: Id<"activities">,
+) {
+  return ctx.db
+    .query("activity_submissions")
+    .withIndex("by_user_activity_attempt_ordinal", (q) =>
+      q.eq("userId", studentId).eq("activityId", activityId),
+    )
+    .order("desc")
+    .first();
+}
+
+function followingQuestion(
+  activity: Doc<"activities">,
+  latest: Doc<"activity_submissions"> | null,
+) {
+  if (
+    activity.generatorSeed !== firstSeed ||
+    activity.generatorDifficulty !== 1 ||
+    activity.learningEvidenceMode !== "independent_practice" ||
+    (latest &&
+      (!Number.isSafeInteger(latest.attemptOrdinal) ||
+        (latest.attemptOrdinal ?? 0) < 1 ||
+        !validIndependentVariant(latest)))
+  )
+    return null;
+  const attemptNumber = (latest?.attemptOrdinal ?? 0) + 1;
+  if (!Number.isSafeInteger(attemptNumber) || attemptNumber < 1) return null;
+  const start: number = latest ? latest.submissionData.seed + 1 : firstSeed;
+  for (let seed = start; seed <= lastSeed; seed++) {
+    if (groupedProduct(seed))
+      return { seed, attemptNumber, ...(seed === lastSeed && { lastQuestion: true }) };
+  }
+  return null;
+}
+
+export async function nextTranslationQuestion(
+  ctx: TranslationContext,
+  studentId: Id<"profiles">,
+  activity: Doc<"activities">,
+) {
+  return followingQuestion(activity, await lastAttempt(ctx, studentId, activity._id));
 }
 
 function verifiedPilotGrade(submission: Doc<"activity_submissions">, activity: Doc<"activities">) {
@@ -104,8 +182,13 @@ function verifiedPilotGrade(submission: Doc<"activity_submissions">, activity: D
     submission.submittedAt < 0 ||
     activity.generatorSeed === undefined ||
     activity.generatorDifficulty === undefined ||
-    data?.seed !== activity.generatorSeed ||
-    data.mode !== activity.learningEvidenceMode ||
+    data?.mode !== activity.learningEvidenceMode ||
+    (data.difficulty !== undefined && data.difficulty !== activity.generatorDifficulty) ||
+    (data.mode === "independent_practice"
+      ? activity.generatorSeed !== firstSeed ||
+        activity.generatorDifficulty !== 1 ||
+        !validIndependentVariant(submission)
+      : data.seed !== activity.generatorSeed) ||
     typeof data.rawResponse !== "string" ||
     !data.rawResponse.trim() ||
     !validAssistanceCount(data.hintsUsed) ||
@@ -115,10 +198,12 @@ function verifiedPilotGrade(submission: Doc<"activity_submissions">, activity: D
   const grade = gradeIM1VerbalToNumerical(
     {
       nodeId: IM1_TRANSLATION_NODE_ID,
-      seed: activity.generatorSeed,
+      seed: data.seed,
       difficulty: activity.generatorDifficulty,
     },
     { expression: data.rawResponse },
+    // The original fixed questions did not store difficulty or accept implied products.
+    { allowImplicitMultiplication: data.difficulty !== undefined },
   );
   return submission.score === grade.score && submission.maxScore === grade.maxScore ? grade : null;
 }
@@ -228,6 +313,16 @@ export async function getApprovedTranslationPilotHandler(
   )
     return [];
   const independent = rows[2]!;
+  const next = await nextTranslationQuestion(ctx, args.studentId, independent);
+  if (!next) return [];
+  // After the first eligible review, the daily queue owns the schedule, including misses.
+  const card = await ctx.db
+    .query("srs_cards")
+    .withIndex("by_student_and_objective", (q) =>
+      q.eq("studentId", args.studentId).eq("objectiveId", IM1_TRANSLATION_NODE_ID),
+    )
+    .first();
+  if (card) return [];
   const submissions = ctx.db
     .query("activity_submissions")
     .withIndex("by_user_and_activity", (q) =>
@@ -238,6 +333,7 @@ export async function getApprovedTranslationPilotHandler(
   for await (const submission of submissions) {
     if (
       submission.score !== 1 ||
+      submission.submissionData?.correction === true ||
       submission.submissionData?.hintsUsed !== 0 ||
       submission.submissionData.revealStepsSeen !== 0 ||
       verifiedPilotGrade(submission, independent)?.score !== 1
@@ -250,20 +346,13 @@ export async function getApprovedTranslationPilotHandler(
   }
   if (finishedBeforeCredit) {
     if (!isTranslationPilotReady(publication) || independent.srsEligible !== true) return [];
-    // A clean scored attempt, including a miss, hands later visits to the review queue.
-    const card = await ctx.db
-      .query("srs_cards")
-      .withIndex("by_student_and_objective", (q) =>
-        q.eq("studentId", args.studentId).eq("objectiveId", IM1_TRANSLATION_NODE_ID),
-      )
-      .first();
-    if (card || !(await hasConfirmedGuidedWork(ctx, args.studentId, rows[1]!))) return [];
+    if (!(await hasConfirmedGuidedWork(ctx, args.studentId, rows[1]!))) return [];
   }
   return (finishedBeforeCredit ? [independent] : rows).map((row) => {
     const projection = projectIM1VerbalToNumerical(
       {
         nodeId: IM1_TRANSLATION_NODE_ID,
-        seed: row!.generatorSeed!,
+        seed: row === independent ? next.seed : row!.generatorSeed!,
         difficulty: row!.generatorDifficulty!,
       },
       row!.learningEvidenceMode!,
@@ -274,6 +363,10 @@ export async function getApprovedTranslationPilotHandler(
       stableActivityId: row!.stableActivityId!,
       masteryNodeId: row!.masteryNodeId!,
       mode: row!.learningEvidenceMode!,
+      ...(row === independent && {
+        attemptNumber: next.attemptNumber,
+        ...(next.lastQuestion && { lastQuestion: true }),
+      }),
       componentKey: projection.componentKey,
       props: projection.props,
     };
@@ -285,6 +378,8 @@ type PilotSubmissionArgs = {
   activityId: Id<"activities">;
   idempotencyKey: string;
   rawResponse: string;
+  attemptNumber?: number;
+  prompt?: string;
   hintsUsed: number;
   revealStepsSeen: number;
 };
@@ -545,6 +640,15 @@ export async function submitTranslationPilotHandler(
     throw new Error("invalid_mode_policy");
   if (activity.learningEvidenceMode !== "worked_example" && !args.rawResponse.trim())
     throw new Error("invalid_submission");
+  const independent = activity.learningEvidenceMode === "independent_practice";
+  if (!independent && (args.attemptNumber !== undefined || args.prompt !== undefined))
+    throw new Error("invalid_submission");
+  const template = (seed: number) =>
+    projectIM1VerbalToNumerical(
+      { nodeId: IM1_TRANSLATION_NODE_ID, seed, difficulty: 1 },
+      "independent_practice",
+      activity.stableActivityId!,
+    ).props.template;
   const existing = await ctx.db
     .query("activity_submissions")
     .withIndex("by_user_activity_idempotency_key", (q) =>
@@ -558,12 +662,12 @@ export async function submitTranslationPilotHandler(
     const stored = existing.submissionData;
     if (
       stored?.mode !== activity.learningEvidenceMode ||
-      stored.seed !== activity.generatorSeed ||
+      (!independent && stored.seed !== activity.generatorSeed) ||
       stored.rawResponse !== args.rawResponse ||
       stored.hintsUsed !== args.hintsUsed ||
       stored.revealStepsSeen !== args.revealStepsSeen
     )
-      throw new Error("idempotency_conflict");
+      throw new ConvexError("idempotency_conflict");
     if (activity.learningEvidenceMode === "worked_example")
       return {
         kind: "acknowledged" as const,
@@ -571,7 +675,13 @@ export async function submitTranslationPilotHandler(
         evidencePersisted: false as const,
       };
     const grade = verifiedPilotGrade(existing, activity);
-    if (!grade) throw new Error("idempotency_conflict");
+    if (
+      !grade ||
+      (independent && stored.difficulty !== undefined
+        ? args.attemptNumber !== existing.attemptOrdinal || args.prompt !== template(stored.seed)
+        : args.attemptNumber !== undefined || args.prompt !== undefined)
+    )
+      throw new ConvexError("idempotency_conflict");
     const evidence = await matchingPilotEvidence(ctx, existing, activity);
     return {
       kind: "graded" as const,
@@ -582,25 +692,46 @@ export async function submitTranslationPilotHandler(
       masteryBearing:
         evidence?.masteryBearing === true &&
         activity.learningEvidenceMode === "independent_practice" &&
+        stored.correction !== true &&
         args.hintsUsed === 0 &&
         args.revealStepsSeen === 0,
     };
   }
-  const latest = await ctx.db
-    .query("activity_submissions")
-    .withIndex("by_user_activity_attempt_ordinal", (q) =>
-      q.eq("userId", args.userId).eq("activityId", args.activityId),
-    )
-    .order("desc")
-    .first();
+  const latest = await lastAttempt(ctx, args.userId, args.activityId);
   const attemptOrdinal = (latest?.attemptOrdinal ?? 0) + 1;
+  let seed = activity.generatorSeed;
+  let correction = false;
+  if (independent) {
+    if (activity.generatorSeed !== firstSeed || activity.generatorDifficulty !== 1)
+      throw new Error("unsupported_activity");
+    if (
+      !Number.isSafeInteger(attemptOrdinal) ||
+      attemptOrdinal < 1 ||
+      args.attemptNumber !== attemptOrdinal
+    )
+      throw new ConvexError("stale_question");
+    const fresh = followingQuestion(activity, latest);
+    if (fresh && args.prompt === template(fresh.seed)) {
+      seed = fresh.seed;
+    } else if (
+      latest?.score === 0 &&
+      verifiedPilotGrade(latest, activity)?.score === 0 &&
+      args.prompt === template(latest.submissionData.seed)
+    ) {
+      // A correction remains available even after the last fresh question.
+      correction = true;
+      seed = latest.submissionData.seed;
+    } else throw new ConvexError("stale_question");
+  }
   const now = Date.now(),
     occurredAt = new Date(now).toISOString();
   const submissionData = {
     rawResponse: args.rawResponse,
     hintsUsed: args.hintsUsed,
     revealStepsSeen: args.revealStepsSeen,
-    seed: activity.generatorSeed,
+    seed,
+    difficulty: activity.generatorDifficulty,
+    ...(correction && { correction: true }),
     mode: activity.learningEvidenceMode,
   };
   if (activity.learningEvidenceMode === "worked_example") {
@@ -619,7 +750,7 @@ export async function submitTranslationPilotHandler(
   const grade = gradeIM1VerbalToNumerical(
     {
       nodeId: IM1_TRANSLATION_NODE_ID,
-      seed: activity.generatorSeed,
+      seed,
       difficulty: activity.generatorDifficulty,
     },
     { expression: args.rawResponse },
@@ -681,6 +812,7 @@ export async function submitTranslationPilotHandler(
         : [],
   });
   const masteryBearing =
+    !correction &&
     decision.masteryBearing &&
     activity.learningEvidenceMode === "independent_practice" &&
     args.hintsUsed === 0 &&
@@ -823,6 +955,8 @@ export const submitTranslationPilot = internalMutation({
     activityId: v.id("activities"),
     idempotencyKey: v.string(),
     rawResponse: v.string(),
+    attemptNumber: v.optional(v.number()),
+    prompt: v.optional(v.string()),
     hintsUsed: v.number(),
     revealStepsSeen: v.number(),
   },

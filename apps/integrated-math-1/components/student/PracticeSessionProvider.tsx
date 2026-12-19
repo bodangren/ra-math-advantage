@@ -1,22 +1,27 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { FillInTheBlank, type FillInTheBlankProps } from "@math-platform/activity-components";
 
 import type { SrsSession } from "@math-platform/srs-engine/contract";
 import type { ResolvedQueueItem } from "@/convex/queue/queue";
 
+interface PracticeItem {
+  activityId?: string;
+  mode?: "worked_example" | "guided_practice" | "independent_practice";
+  componentKey: string;
+  props: Record<string, unknown>;
+  attemptNumber?: number;
+  lastQuestion?: boolean;
+}
+
 interface PracticeSessionProviderProps {
   session: SrsSession;
   queue: ResolvedQueueItem[];
   studentId: string;
-  pilotActivities?: Array<{
-    activityId: string;
-    mode: "worked_example" | "guided_practice" | "independent_practice";
-    componentKey: string;
-    props: Record<string, unknown>;
-  }>;
+  pilotActivities?: PracticeItem[];
 }
 
 export function PracticeSessionProvider({
@@ -24,16 +29,7 @@ export function PracticeSessionProvider({
   studentId,
   pilotActivities = [],
 }: PracticeSessionProviderProps) {
-  const [itemIndex, setItemIndex] = useState(0);
-  const [serverResult, setServerResult] = useState<{ score: number; maxScore: number } | null>(
-    null,
-  );
-  const [support, setSupport] = useState<"none" | "operation" | "grouping" | "done">("none");
-  const [feedback, setFeedback] = useState("");
-  const activity = useRef<HTMLDivElement>(null);
-  const [workedPending, setWorkedPending] = useState(false);
-  const [workedError, setWorkedError] = useState<string | null>(null);
-  const pending = useRef<{ activityId: string; key: string; body: string } | null>(null);
+  const [completedIds, setCompletedIds] = useState<string[]>([]);
   const pilotIds = new Set(pilotActivities.map((activity) => activity.activityId));
   const activeItems =
     (pilotActivities.length === 3 &&
@@ -48,8 +44,66 @@ export function PracticeSessionProvider({
           ),
         ]
       : queue;
-  const item = activeItems[itemIndex];
+  const remaining = activeItems.filter(
+    (entry) => !entry.activityId || !completedIds.includes(entry.activityId),
+  );
+  const item = remaining[0];
+  const complete = activeItems.length > 0 && !item;
+  return (
+    <div
+      data-testid="practice-session-provider"
+      data-student-id={studentId}
+      data-queue-length={queue.length}
+    >
+      {item?.componentKey === "fill-in-the-blank" && item.activityId ? (
+        <PracticeActivity
+          key={JSON.stringify([item.activityId, item.attemptNumber ?? 1, item.props.template])}
+          item={item}
+          hasNext={remaining.length > 1}
+          onComplete={() => setCompletedIds((ids) => [...ids, item.activityId!])}
+        />
+      ) : (
+        <div className="mx-auto max-w-3xl p-6">
+          <h1 className="font-display text-2xl font-semibold mb-4">Daily practice</h1>
+          <p role="status">
+            {complete
+              ? "Practice complete."
+              : item
+                ? "This activity is unavailable. Ask your teacher for help."
+                : "No practice is due now."}
+          </p>
+          <Link href="/student/dashboard" className="underline">
+            Return to dashboard
+          </Link>
+        </div>
+      )}
+    </div>
+  );
+}
 
+function PracticeActivity({
+  item,
+  hasNext,
+  onComplete,
+}: {
+  item: PracticeItem;
+  hasNext: boolean;
+  onComplete: () => void;
+}) {
+  const router = useRouter();
+  const independent = item.mode === "independent_practice";
+  const [attemptNumber, setAttemptNumber] = useState(item.attemptNumber ?? 1);
+  const [missed, setMissed] = useState(false);
+  const [stale, setStale] = useState(false);
+  const [serverResult, setServerResult] = useState<{ score: number; assisted: boolean } | null>(
+    null,
+  );
+  const [support, setSupport] = useState<"none" | "operation" | "grouping" | "done">("none");
+  const [feedback, setFeedback] = useState("");
+  const activity = useRef<HTMLDivElement>(null);
+  const [workedPending, setWorkedPending] = useState(false);
+  const [workedError, setWorkedError] = useState<string | null>(null);
+  const pending = useRef<{ key: string; body: string } | null>(null);
   const submit = async (payload: unknown) => {
     if (!item?.activityId || !payload || typeof payload !== "object")
       throw new Error("Invalid practice submission");
@@ -62,9 +116,13 @@ export function PracticeSessionProvider({
     const hintsUsed = (parts?.[0]?.hintsUsed ?? 0) + (support === "none" ? 0 : 1);
     const revealStepsSeen = parts?.[0]?.revealStepsSeen ?? 0;
     if (typeof rawResponse !== "string") throw new Error("Invalid practice response");
-    const body = JSON.stringify({ rawResponse, hintsUsed, revealStepsSeen });
-    if (pending.current?.activityId !== item.activityId || pending.current.body !== body)
-      pending.current = { activityId: item.activityId, key: crypto.randomUUID(), body };
+    const body = JSON.stringify({
+      rawResponse,
+      hintsUsed,
+      revealStepsSeen,
+      ...(independent && { attemptNumber, prompt: item.props.template }),
+    });
+    if (pending.current?.body !== body) pending.current = { key: crypto.randomUUID(), body };
     const { key } = pending.current;
     setServerResult(null);
     const response = await fetch(
@@ -75,12 +133,17 @@ export function PracticeSessionProvider({
         body,
       },
     );
+    if (independent && response.status === 409) {
+      setStale(true);
+      return "retry" as const;
+    }
     if (!response.ok) throw new Error("Unable to save the practice response");
     const result = (await response.json()) as {
       kind?: unknown;
       score?: unknown;
       maxScore?: unknown;
       evidencePersisted?: unknown;
+      masteryBearing?: unknown;
     };
     if (item.mode === "worked_example") {
       if (result.kind !== "acknowledged") throw new Error("Invalid server acknowledgement");
@@ -94,54 +157,44 @@ export function PracticeSessionProvider({
       (result.score !== 0 && result.score !== 1)
     )
       throw new Error("Invalid server grade");
-    setServerResult({ score: result.score, maxScore: result.maxScore });
+    const assisted = hintsUsed > 0 || revealStepsSeen > 0;
+    setServerResult({ score: result.score, assisted });
+    if (independent) {
+      setAttemptNumber((value) => value + 1);
+      if (result.score === 0) setMissed(true);
+    }
     pending.current = null;
     if (
       result.score === 0 ||
-      (item.mode === "independent_practice" && (hintsUsed > 0 || revealStepsSeen > 0))
+      (independent && (missed || assisted || result.masteryBearing !== true))
     )
       return "retry" as const;
   };
 
-  if (activeItems.length > 0 && itemIndex >= activeItems.length) {
-    return (
-      <div className="mx-auto max-w-3xl p-6">
-        <p role="status">Practice complete.</p>
-        <Link className="underline" href="/student/dashboard">
-          Return to dashboard
-        </Link>
-      </div>
-    );
-  }
-
-  if (item?.componentKey === "fill-in-the-blank" && item.activityId) {
-    const acknowledgeWorked = async () => {
-      if (workedPending) return;
-      setWorkedPending(true);
-      setWorkedError(null);
-      try {
-        await submit({ parts: [{ rawAnswer: "", hintsUsed: 0, revealStepsSeen: 0 }] });
-        setServerResult(null);
-        setItemIndex((index) => index + 1);
-      } catch {
-        setWorkedError("Unable to save the practice response. Try again.");
-      } finally {
-        setWorkedPending(false);
-      }
-    };
-    return (
-      <div
-        ref={activity}
-        className="max-w-3xl mx-auto px-4 py-8"
-        data-testid="practice-session-provider"
-        data-student-id={studentId}
-        data-queue-length={queue.length}
+  const acknowledgeWorked = async () => {
+    if (workedPending) return;
+    setWorkedPending(true);
+    setWorkedError(null);
+    try {
+      await submit({ parts: [{ rawAnswer: "", hintsUsed: 0, revealStepsSeen: 0 }] });
+      setServerResult(null);
+      onComplete();
+    } catch {
+      setWorkedError("Unable to save the practice response. Try again.");
+    } finally {
+      setWorkedPending(false);
+    }
+  };
+  return (
+    <div ref={activity} className="max-w-3xl mx-auto px-4 py-8">
+      <h1 className="font-display text-2xl font-semibold mb-4">Daily practice</h1>
+      <fieldset
+        aria-label="Practice question"
+        disabled={stale || (independent && serverResult?.score === 1)}
       >
-        <h1 className="font-display text-2xl font-semibold mb-4">Daily practice</h1>
         <FillInTheBlank
-          key={item.activityId}
           {...(item.props as unknown as FillInTheBlankProps)}
-          activityId={item.activityId}
+          activityId={item.activityId!}
           mode={
             item.mode === "worked_example"
               ? "teaching"
@@ -150,123 +203,138 @@ export function PracticeSessionProvider({
                 : "practice"
           }
           onSubmit={submit}
-          onComplete={() => {
-            setServerResult(null);
-            setSupport("none");
-            setFeedback("");
-            setItemIndex((index) => index + 1);
-          }}
+          onComplete={onComplete}
         />
-        {item.mode === "worked_example" && (
-          <button type="button" disabled={workedPending} onClick={() => void acknowledgeWorked()}>
-            Continue to guided practice
-          </button>
-        )}
-        {workedError && <p role="alert">{workedError}</p>}
-        {serverResult?.score === 0 && (
-          <p role="alert">Your answer was saved. Check the expression and try again.</p>
-        )}
-        {serverResult?.score === 1 && item.mode === "independent_practice" && (
-          <p role="status">
-            Your answer is correct with help.{" "}
-            <Link href="/student/dashboard" className="underline">
-              Return to your dashboard
-            </Link>
-            . Open daily practice later to try this exercise again without help.
-          </p>
-        )}
-        {serverResult?.score === 0 && item.mode === "independent_practice" && (
-          <section
-            className="rounded-panel border border-subtle mt-5 p-5"
-            aria-label="Translation review"
-          >
-            {support === "none" ? (
-              <>
-                <p className="mb-3">
-                  Practice with a different example. If you open this check, each retry in this
-                  visit counts as work with help.
-                </p>
-                <button
-                  className="btn-secondary"
-                  type="button"
-                  onClick={() => setSupport("operation")}
-                >
-                  Check operations and grouping
-                </button>
-              </>
-            ) : support === "done" ? (
-              <p role="status">
-                Try the original expression again. Identify the operation and the numbers it acts
-                on.
+      </fieldset>
+      {item.mode === "worked_example" && (
+        <button type="button" disabled={workedPending} onClick={() => void acknowledgeWorked()}>
+          Continue to guided practice
+        </button>
+      )}
+      {workedError && <p role="alert">{workedError}</p>}
+      {serverResult?.score === 0 && (
+        <p role="alert">Your answer was saved. Check the expression and try again.</p>
+      )}
+      {independent && (stale || serverResult) && (
+        <div className="space-y-2">
+          {stale ? (
+            <p role="alert">
+              This question has changed. Refresh your practice to get the current question.
+            </p>
+          ) : (
+            <p role="status">
+              {serverResult?.score === 0
+                ? "You can correct this expression for practice. A correction cannot earn mastery credit."
+                : serverResult?.assisted
+                  ? "Your answer is correct with help. This answer is for practice only."
+                  : missed
+                    ? "You corrected this expression. This answer is for practice only."
+                    : "Your correct answer was recorded for practice only."}
+            </p>
+          )}
+          {item.lastQuestion && !stale ? (
+            <p>No new translation question is available.</p>
+          ) : (
+            <>
+              {!stale && <p>Check for due work now or return later.</p>}
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={() => {
+                  if (stale) {
+                    setStale(false);
+                    pending.current = null;
+                  }
+                  router.refresh();
+                }}
+              >
+                {stale ? "Refresh current question" : "Check for due work"}
+              </button>
+            </>
+          )}
+          {hasNext && !stale && (
+            <button type="button" className="btn-secondary" onClick={onComplete}>
+              Continue to next activity
+            </button>
+          )}
+          <Link href="/student/dashboard" className="block underline">
+            Return to dashboard
+          </Link>
+        </div>
+      )}
+      {serverResult?.score === 0 && independent && (
+        <section
+          className="rounded-panel border border-subtle mt-5 p-5"
+          aria-label="Translation review"
+        >
+          {support === "none" ? (
+            <>
+              <p className="mb-3">
+                Practice with a different example. If you open this check, each retry in this visit
+                counts as work with help.
               </p>
-            ) : (
-              <>
-                <p>Write the product of 3 and the difference between 11 and 4.</p>
-                <fieldset className="mt-3">
-                  <legend>
-                    {support === "operation"
-                      ? "Which operation gives a product?"
-                      : "Which expression multiplies the entire difference by 3?"}
-                  </legend>
-                  <div className="flex flex-wrap gap-3 my-3">
-                    {(support === "operation"
-                      ? ["Addition", "Subtraction", "Multiplication", "Division"]
-                      : ["3 × 11 − 4", "3 × (11 − 4)", "3 + (11 − 4)"]
-                    ).map((choice) => (
-                      <button
-                        type="button"
-                        key={choice}
-                        className="btn-secondary"
-                        onClick={() => {
-                          if (support === "operation") {
-                            if (choice !== "Multiplication") {
-                              setFeedback(
-                                "Product means multiplication. Choose the operation again.",
-                              );
-                              return;
-                            }
-                            setSupport("grouping");
-                          } else {
-                            if (choice !== "3 × (11 − 4)") {
-                              setFeedback(
-                                "Put the difference in parentheses. Multiply both terms by 3.",
-                              );
-                              return;
-                            }
-                            setSupport("done");
-                            activity.current?.querySelector<HTMLInputElement>("input")?.focus();
+              <button
+                className="btn-secondary"
+                type="button"
+                onClick={() => setSupport("operation")}
+              >
+                Check operations and grouping
+              </button>
+            </>
+          ) : support === "done" ? (
+            <p role="status">
+              Try the original expression again. Identify the operation and the numbers it acts on.
+            </p>
+          ) : (
+            <>
+              <p>Write the product of 3 and the difference between 11 and 4.</p>
+              <fieldset className="mt-3">
+                <legend>
+                  {support === "operation"
+                    ? "Which operation gives a product?"
+                    : "Which expression multiplies the entire difference by 3?"}
+                </legend>
+                <div className="flex flex-wrap gap-3 my-3">
+                  {(support === "operation"
+                    ? ["Addition", "Subtraction", "Multiplication", "Division"]
+                    : ["3 × 11 − 4", "3 × (11 − 4)", "3 + (11 − 4)"]
+                  ).map((choice) => (
+                    <button
+                      type="button"
+                      key={choice}
+                      className="btn-secondary"
+                      onClick={() => {
+                        if (support === "operation") {
+                          if (choice !== "Multiplication") {
+                            setFeedback(
+                              "Product means multiplication. Choose the operation again.",
+                            );
+                            return;
                           }
-                          setFeedback("");
-                        }}
-                      >
-                        {choice}
-                      </button>
-                    ))}
-                  </div>
-                </fieldset>
-                <p role="status">{feedback}</p>
-              </>
-            )}
-          </section>
-        )}
-      </div>
-    );
-  }
-  return (
-    <div
-      data-testid="practice-session-provider"
-      data-student-id={studentId}
-      data-queue-length={queue.length}
-    >
-      <h1 className="font-display text-2xl font-semibold mb-4">Daily practice</h1>
-      <p role="status">
-        {item
-          ? "This activity is unavailable. Ask your teacher for help."
-          : "No practice is due now."}
-      </p>
-      <Link href="/student/dashboard" className="underline">
-        Return to dashboard
-      </Link>
+                          setSupport("grouping");
+                        } else {
+                          if (choice !== "3 × (11 − 4)") {
+                            setFeedback(
+                              "Put the difference in parentheses. Multiply both terms by 3.",
+                            );
+                            return;
+                          }
+                          setSupport("done");
+                          activity.current?.querySelector<HTMLInputElement>("input")?.focus();
+                        }
+                        setFeedback("");
+                      }}
+                    >
+                      {choice}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+              <p role="status">{feedback}</p>
+            </>
+          )}
+        </section>
+      )}
     </div>
   );
 }

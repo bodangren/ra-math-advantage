@@ -1,14 +1,30 @@
+import { ConvexError } from "convex/values";
 import { NextResponse } from "next/server";
 import { requireRequestSessionClaims } from "@/lib/auth/server";
 import { fetchInternalMutation, internal } from "@/lib/convex/server";
 
-function parseBody(
-  value: unknown,
-): { rawResponse: string; hintsUsed: number; revealStepsSeen: number } | null {
+type Submission = {
+  rawResponse: string;
+  hintsUsed: number;
+  revealStepsSeen: number;
+  attemptNumber?: number;
+  prompt?: string;
+};
+function parseBody(value: unknown): Submission | null {
   if (!value || typeof value !== "object" || Array.isArray(value)) return null;
   const record = value as Record<string, unknown>;
+  const fields = Object.keys(record).sort().join("|");
+  if (fields === "attemptNumber|hintsUsed|prompt|rawResponse|revealStepsSeen") {
+    if (
+      !Number.isSafeInteger(record.attemptNumber) ||
+      (record.attemptNumber as number) < 1 ||
+      typeof record.prompt !== "string" ||
+      !record.prompt.trim() ||
+      record.prompt.length > 300
+    )
+      return null;
+  } else if (fields !== "hintsUsed|rawResponse|revealStepsSeen") return null;
   if (
-    Object.keys(record).sort().join("|") !== "hintsUsed|rawResponse|revealStepsSeen" ||
     typeof record.rawResponse !== "string" ||
     !Number.isSafeInteger(record.hintsUsed) ||
     (record.hintsUsed as number) < 0 ||
@@ -16,7 +32,7 @@ function parseBody(
     (record.revealStepsSeen as number) < 0
   )
     return null;
-  return record as { rawResponse: string; hintsUsed: number; revealStepsSeen: number };
+  return record as Submission;
 }
 
 export async function POST(request: Request, context: { params: Promise<{ activityId: string }> }) {
@@ -48,12 +64,22 @@ export async function POST(request: Request, context: { params: Promise<{ activi
     return NextResponse.json(result);
   } catch (error) {
     // Convex can wrap a mutation error with a request ID and stack trace.
-    const message = error instanceof Error ? error.message : "";
+    const message =
+      error instanceof ConvexError && typeof error.data === "string"
+        ? error.data
+        : error instanceof Error
+          ? error.message
+          : "";
     const code =
       /^\[Request ID: [0-9a-f]+\] Server Error\r?\nUncaught Error: ([^\r\n]+)/.exec(message)?.[1] ??
       message;
     if (code === "invalid_submission")
       return NextResponse.json({ error: "Invalid submission" }, { status: 400 });
+    if (code === "stale_question")
+      return NextResponse.json(
+        { error: "Refresh practice to get the current question." },
+        { status: 409 },
+      );
     if (code === "idempotency_conflict")
       return NextResponse.json({ error: "Idempotency key conflict" }, { status: 409 });
     return NextResponse.json({ error: "Unable to submit activity" }, { status: 500 });

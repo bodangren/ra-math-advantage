@@ -94,6 +94,37 @@ describe("IM1 verbal-to-numerical runtime adapter", () => {
     ).toBe(0);
   });
 
+  it.each(["17(25 - 7)", "17 (25 − 7)", String.raw`17\left(25-7\right)`])(
+    "accepts implicit multiplication in the grouped product %s",
+    (expression) => {
+      const question = { nodeId: NODE_ID, seed: 1103, difficulty: 1 };
+      expect(generateIM1VerbalToNumericalOutput(question).data.expression).toBe("17 * (25 - 7)");
+      expect(gradeIM1VerbalToNumerical(question, { expression })).toMatchObject({
+        score: 1,
+        parts: [{ rawAnswer: expression, isCorrect: true }],
+      });
+    },
+  );
+
+  it.each(["306", "17(7 - 25)", "17(25 + 7)", "17(25) - 7", "17(18)"])(
+    "rejects a grouped product that changes the expression %s",
+    (expression) => {
+      const question = { nodeId: NODE_ID, seed: 1103, difficulty: 1 };
+      expect(gradeIM1VerbalToNumerical(question, { expression }).score).toBe(0);
+    },
+  );
+
+  it("can apply the original notation rules to a saved grade", () => {
+    const question = { nodeId: NODE_ID, seed: 1103, difficulty: 1 };
+    const originalRules = { allowImplicitMultiplication: false };
+    expect(
+      gradeIM1VerbalToNumerical(question, { expression: "17(25 - 7)" }, originalRules).score,
+    ).toBe(0);
+    expect(
+      gradeIM1VerbalToNumerical(question, { expression: "17 * (25 - 7)" }, originalRules).score,
+    ).toBe(1);
+  });
+
   it("rejects changed order and changed grouping", () => {
     const difference = findOutput((value) => /^\d+ - \d+$/.test(value));
     const [minuend, subtrahend] = difference.expression.split(" - ");

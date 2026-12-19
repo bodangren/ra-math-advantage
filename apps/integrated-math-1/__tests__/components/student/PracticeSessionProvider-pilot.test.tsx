@@ -8,6 +8,9 @@ import { describe, expect, it, vi } from "vitest";
 import { PracticeSessionProvider } from "@/components/student/PracticeSessionProvider";
 import { IM1_TRANSLATION_NODE_ID, submitTranslationPilotHandler } from "@/convex/activities";
 
+const refresh = vi.hoisted(() => vi.fn());
+vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh }) }));
+
 const modes = ["worked_example", "guided_practice", "independent_practice"] as const;
 const seeds = [1101, 1110, 1103] as const;
 const approvedPublication = {
@@ -79,8 +82,12 @@ function testRuntime() {
         first: async () => selected[0] ?? null,
         collect: async () => selected,
         take: async (count: number) => selected.slice(0, count),
-        order() {
+        order(direction: string) {
+          if (direction === "desc") selected.reverse();
           return result;
+        },
+        async *[Symbol.asyncIterator]() {
+          yield* selected;
         },
       };
       return {
@@ -123,13 +130,25 @@ describe("PracticeSessionProvider pilot flow", () => {
       )
       .mockResolvedValueOnce(
         new Response(
-          JSON.stringify({ kind: "graded", score: 1, maxScore: 1, evidencePersisted: true }),
+          JSON.stringify({
+            kind: "graded",
+            score: 1,
+            maxScore: 1,
+            evidencePersisted: true,
+            masteryBearing: true,
+          }),
           { status: 200 },
         ),
       )
       .mockResolvedValueOnce(
         new Response(
-          JSON.stringify({ kind: "graded", score: 1, maxScore: 1, evidencePersisted: true }),
+          JSON.stringify({
+            kind: "graded",
+            score: 1,
+            maxScore: 1,
+            evidencePersisted: true,
+            masteryBearing: true,
+          }),
           { status: 200 },
         ),
       );
@@ -251,6 +270,17 @@ describe("PracticeSessionProvider pilot flow", () => {
     expect((wrongRequest.headers as Record<string, string>)["Idempotency-Key"]).not.toBe(
       (correctedRequest.headers as Record<string, string>)["Idempotency-Key"],
     );
+    const bodies = fetchMock.mock.calls.map(([, init]) => JSON.parse(init.body as string));
+    expect(bodies[0]).not.toHaveProperty("prompt");
+    expect(bodies[1]).not.toHaveProperty("attemptNumber");
+    expect(bodies[2]).toMatchObject({
+      attemptNumber: 1,
+      prompt: runtime.activities[2].props.template,
+    });
+    expect(bodies[3]).toMatchObject({
+      attemptNumber: 2,
+      prompt: runtime.activities[2].props.template,
+    });
     expect(runtime.tables.activity_submissions).toHaveLength(4);
     expect(runtime.tables.activity_submissions[0]).not.toHaveProperty("score");
     expect(runtime.tables.activity_submissions.slice(1).map((row) => row.score)).toEqual([1, 0, 1]);
@@ -259,7 +289,7 @@ describe("PracticeSessionProvider pilot flow", () => {
         .slice(1)
         .map((row) => (row.submissionData as { rawResponse: string }).rawResponse),
     ).toEqual([runtime.answers[1], "wrong grouping", runtime.answers[2]]);
-    expect(await screen.findByText("Practice complete.")).toBeInTheDocument();
+    expect(await screen.findByText(/corrected this expression/i)).toBeVisible();
     expect(runtime.tables.learning_evidence).toHaveLength(3);
     expect(runtime.tables.learning_evidence.map((row) => row.mode)).toEqual([
       "guided_practice",
@@ -334,7 +364,7 @@ it("checks the operation and grouping separately and records a supported retry",
     expect(screen.getByRole("textbox")).toHaveValue("17*6-2");
     fireEvent.change(screen.getByRole("textbox"), { target: { value: testRuntime().answers[2] } });
     fireEvent.click(screen.getByRole("button", { name: "Submit All Answers" }));
-    expect(await screen.findByText(/try this exercise again without help/i)).toBeVisible();
+    expect(await screen.findByText(/correct with help/i)).toBeVisible();
     expect(JSON.parse(send.mock.calls[1][1].body).hintsUsed).toBe(1);
     expect(screen.queryByText("Practice complete.")).toBeNull();
   } finally {
@@ -386,7 +416,7 @@ it("retries the same request after a lost reply and gives an edited response a n
     await screen.findByText(/not saved/i);
     fireEvent.change(screen.getByRole("textbox"), { target: { value: testRuntime().answers[2] } });
     fireEvent.click(submit);
-    await screen.findByText("Practice complete.");
+    await screen.findByText(/corrected this expression/i);
     const keys = send.mock.calls.map((call) => call[1].headers["Idempotency-Key"]);
     expect(keys[1]).toBe(keys[2]);
     expect(keys[2]).not.toBe(keys[3]);
@@ -397,11 +427,15 @@ it("retries the same request after a lost reply and gives an edited response a n
 
 it("offers only the new Independent attempt after teacher confirmation", async () => {
   const independent = testRuntime().activities[2];
-  const send = vi
-    .fn()
-    .mockResolvedValueOnce(
-      Response.json({ kind: "graded", score: 1, maxScore: 1, evidencePersisted: true }),
-    );
+  const send = vi.fn().mockResolvedValueOnce(
+    Response.json({
+      kind: "graded",
+      score: 1,
+      maxScore: 1,
+      evidencePersisted: true,
+      masteryBearing: true,
+    }),
+  );
   vi.stubGlobal("fetch", send);
   try {
     render(
@@ -437,3 +471,140 @@ it.each([0, 1, 2])(
     else expect(screen.getByRole("status")).toHaveTextContent(/no practice is due/i);
   },
 );
+
+it("keeps saved work separate from credit and can continue to another due activity", async () => {
+  const item = testRuntime().activities[2];
+  const send = vi.fn().mockResolvedValueOnce(
+    Response.json({
+      kind: "graded",
+      score: 1,
+      maxScore: 1,
+      evidencePersisted: true,
+    }),
+  );
+  vi.stubGlobal("fetch", send);
+  try {
+    render(
+      <PracticeSessionProvider
+        session={{ sessionId: "s" } as never}
+        queue={
+          [
+            { ...item, attemptNumber: 5 },
+            { ...item, activityId: "other", componentKey: "unavailable" },
+          ] as never
+        }
+        studentId="student-1"
+      />,
+    );
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "expression" } });
+    fireEvent.click(screen.getByRole("button", { name: "Submit All Answers" }));
+    expect(await screen.findByText(/recorded for practice only/i)).toBeVisible();
+    expect(JSON.parse(send.mock.calls[0][1].body)).toMatchObject({
+      attemptNumber: 5,
+      prompt: item.props.template,
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Check for due work" }));
+    expect(refresh).toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Continue to next activity" }));
+    expect(screen.getByText(/activity is unavailable/i)).toBeVisible();
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
+
+it("keeps the last expression open for a correction without offering a new question", async () => {
+  const item = testRuntime().activities[2];
+  vi.stubGlobal(
+    "fetch",
+    vi
+      .fn()
+      .mockResolvedValueOnce(
+        Response.json({
+          kind: "graded",
+          score: 0,
+          maxScore: 1,
+          evidencePersisted: true,
+          masteryBearing: true,
+        }),
+      )
+      .mockResolvedValueOnce(
+        Response.json({
+          kind: "graded",
+          score: 1,
+          maxScore: 1,
+          evidencePersisted: true,
+          masteryBearing: true,
+        }),
+      ),
+  );
+  try {
+    render(
+      <PracticeSessionProvider
+        session={{ sessionId: "s" } as never}
+        queue={[{ ...item, attemptNumber: 96, lastQuestion: true }] as never}
+        studentId="student-1"
+      />,
+    );
+    const submit = screen.getByRole("button", { name: "Submit All Answers" });
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "wrong" } });
+    fireEvent.click(submit);
+    expect(await screen.findByText(/no new translation question/i)).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Check for due work" })).toBeNull();
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: testRuntime().answers[2] } });
+    fireEvent.click(submit);
+    expect(await screen.findByText(/corrected this expression/i)).toBeVisible();
+    expect(screen.queryByText("Practice complete.")).toBeNull();
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
+
+it("refreshes a stale question and resets the input only when the server returns fresh work", async () => {
+  const item = testRuntime().activities[2];
+  const fresh = projectIM1VerbalToNumerical(
+    { nodeId: IM1_TRANSLATION_NODE_ID, seed: 1121, difficulty: 1 },
+    "independent_practice",
+    item.stableActivityId,
+  );
+  const send = vi
+    .fn()
+    .mockResolvedValueOnce(new Response(null, { status: 409 }))
+    .mockResolvedValueOnce(
+      Response.json({
+        kind: "graded",
+        score: 1,
+        maxScore: 1,
+        evidencePersisted: true,
+        masteryBearing: true,
+      }),
+    );
+  vi.stubGlobal("fetch", send);
+  const view = (props: typeof item.props, attemptNumber: number) => (
+    <PracticeSessionProvider
+      session={{ sessionId: "s" } as never}
+      queue={[{ ...item, props, attemptNumber }] as never}
+      studentId="student-1"
+    />
+  );
+  try {
+    const { rerender } = render(view(item.props, 1));
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "old answer" } });
+    fireEvent.click(screen.getByRole("button", { name: "Submit All Answers" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Refresh current question" }));
+    expect(refresh).toHaveBeenCalled();
+    rerender(view(item.props, 1));
+    expect(screen.getByRole("textbox")).toHaveValue("old answer");
+    rerender(view(fresh.props, 2));
+    expect(screen.getByRole("textbox")).toHaveValue("");
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "2*(11-5)" } });
+    fireEvent.click(screen.getByRole("button", { name: "Submit All Answers" }));
+    expect(await screen.findByText("Practice complete.")).toBeVisible();
+    expect(JSON.parse(send.mock.calls[1][1].body)).toMatchObject({
+      prompt: fresh.props.template,
+      attemptNumber: 2,
+      hintsUsed: 0,
+    });
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});

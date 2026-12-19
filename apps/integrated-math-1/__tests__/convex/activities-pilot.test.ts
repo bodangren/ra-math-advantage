@@ -1,8 +1,12 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { generateIM1VerbalToNumericalOutput } from "@math-platform/math-content/knowledge-space";
+import {
+  generateIM1VerbalToNumericalOutput,
+  projectIM1VerbalToNumerical,
+} from "@math-platform/math-content/knowledge-space";
 import {
   getApprovedTranslationPilotHandler,
   IM1_TRANSLATION_NODE_ID,
+  nextTranslationQuestion,
   recordTeacherTranslationExposureHandler,
   submitTranslationPilotHandler,
 } from "@/convex/activities";
@@ -21,7 +25,7 @@ function context(overrides: Record<string, unknown> = {}) {
         masteryNodeId: IM1_TRANSLATION_NODE_ID,
         learningEvidenceMode: "guided_practice",
         componentKey: "fill-in-the-blank",
-        generatorSeed: 1110,
+        generatorSeed: overrides.learningEvidenceMode === "independent_practice" ? 1103 : 1110,
         generatorDifficulty: 1,
         srsEligible: true,
         approval: { status: "approved" },
@@ -59,7 +63,8 @@ function context(overrides: Record<string, unknown> = {}) {
         async *[Symbol.asyncIterator]() {
           yield* selected;
         },
-        order() {
+        order(direction: string) {
+          if (direction === "desc") selected.reverse();
           return result;
         },
       };
@@ -94,6 +99,20 @@ const args = (rawResponse: string, extra: Record<string, unknown> = {}) => ({
   revealStepsSeen: 0,
   ...extra,
 });
+function independent(seed = 1103, attemptNumber = 1) {
+  const input = { nodeId: IM1_TRANSLATION_NODE_ID, seed, difficulty: 1 };
+  const { template } = projectIM1VerbalToNumerical(
+    input,
+    "independent_practice",
+    `${IM1_TRANSLATION_NODE_ID}.independent_practice`,
+  ).props;
+  return {
+    ...args(String(generateIM1VerbalToNumericalOutput(input).data.expression)),
+    idempotencyKey: `attempt-${attemptNumber}`,
+    prompt: template,
+    attemptNumber,
+  };
+}
 const approvedPublication = {
   nodes: [
     {
@@ -204,8 +223,8 @@ describe("IM1 translation pilot durable submission", () => {
       stableActivityId: `${IM1_TRANSLATION_NODE_ID}.independent_practice`,
       learningEvidenceMode: "independent_practice",
     });
-    const first = await submit(ctx, args(correct));
-    const replay = await submit(ctx, args(correct));
+    const first = await submit(ctx, independent());
+    const replay = await submit(ctx, independent());
     expect(first).toMatchObject({ score: 1, maxScore: 1, evidencePersisted: true });
     expect(replay).toEqual(first);
     expect(tables.activity_submissions).toHaveLength(1);
@@ -225,7 +244,7 @@ describe("IM1 translation pilot durable submission", () => {
       stableActivityId: `${IM1_TRANSLATION_NODE_ID}.independent_practice`,
       learningEvidenceMode: "independent_practice",
     });
-    const first = await submit(ctx, args(correct));
+    const first = await submit(ctx, independent());
     expect(first).toMatchObject({ evidencePersisted: true, masteryBearing: false });
     tables.learning_evidence.push({
       learnerId: studentId,
@@ -237,7 +256,7 @@ describe("IM1 translation pilot durable submission", () => {
       occurredAt: "2020-01-01T00:00:00.000Z",
       idempotencyKey: "teacher-exposure",
     });
-    const later = await submit(ctx, args("wrong grouping", { idempotencyKey: "attempt-2" }));
+    const later = await submit(ctx, { ...independent(1121, 2), rawResponse: "wrong grouping" });
     expect(later).toMatchObject({ score: 0, evidencePersisted: true, masteryBearing: true });
     expect(tables.learning_evidence.at(-1)).toMatchObject({
       gradedEvidence: { isCorrect: false, score: 0 },
@@ -246,8 +265,18 @@ describe("IM1 translation pilot durable submission", () => {
     expect(tables.srs_cards).toHaveLength(1);
     expect(tables.srs_review_log).toHaveLength(1);
     expect(tables.srs_review_log[0]).toMatchObject({ rating: "Again" });
-    const correctLater = await submit(ctx, args(correct, { idempotencyKey: "attempt-3" }));
-    expect(correctLater).toMatchObject({ score: 1, masteryBearing: true });
+    const correction = await submit(ctx, independent(1121, 3));
+    expect(correction).toMatchObject({ score: 1, masteryBearing: false, evidencePersisted: true });
+    expect(tables.activity_submissions.at(-1)?.submissionData).toMatchObject({
+      correction: true,
+      seed: 1121,
+      difficulty: 1,
+    });
+    expect(tables.srs_review_log).toHaveLength(1);
+    expect(await submit(ctx, independent(1121, 3))).toEqual(correction);
+    expect(await submit(ctx, independent())).toEqual(first);
+    const fresh = await submit(ctx, independent(1126, 4));
+    expect(fresh).toMatchObject({ score: 1, masteryBearing: true });
     expect(tables.srs_cards).toHaveLength(1);
     expect(tables.srs_review_log).toHaveLength(2);
     expect(tables.srs_review_log[1]).not.toMatchObject({ rating: "Again" });
@@ -272,7 +301,7 @@ describe("IM1 translation pilot durable submission", () => {
       occurredAt,
       idempotencyKey: "teacher-exposure",
     });
-    expect(await submit(ctx, args(correct))).toMatchObject({ masteryBearing: false });
+    expect(await submit(ctx, independent())).toMatchObject({ masteryBearing: false });
   });
 
   it.each([{ hintsUsed: 1 }, { revealStepsSeen: 1 }])(
@@ -292,10 +321,16 @@ describe("IM1 translation pilot durable submission", () => {
         occurredAt: "2020-01-01T00:00:00.000Z",
         idempotencyKey: "teacher-exposure",
       });
-      expect(await submit(ctx, args(correct, assistance))).toMatchObject({
+      expect(await submit(ctx, { ...independent(), ...assistance })).toMatchObject({
         score: 1,
         evidencePersisted: true,
         masteryBearing: false,
+      });
+      await expect(submit(ctx, independent(1103, 2))).rejects.toThrow("stale_question");
+      expect(tables.srs_review_log).toEqual([]);
+      expect(await submit(ctx, independent(1121, 2))).toMatchObject({
+        score: 1,
+        masteryBearing: true,
       });
     },
   );
@@ -312,7 +347,7 @@ describe("IM1 translation pilot durable submission", () => {
         independentPracticeReady: false,
       })),
     };
-    const result = await submit(ctx, args(correct), notReady);
+    const result = await submit(ctx, independent(), notReady);
     expect(result).toMatchObject({ score: 1, evidencePersisted: true, masteryBearing: false });
     expect(tables.activity_submissions).toHaveLength(1);
     expect(tables.learning_evidence).toHaveLength(1);
@@ -351,7 +386,7 @@ describe("IM1 translation pilot durable submission", () => {
       stableActivityId: `${IM1_TRANSLATION_NODE_ID}.independent_practice`,
       learningEvidenceMode: "independent_practice",
     });
-    const result = await submit(ctx, args("wrong grouping"));
+    const result = await submit(ctx, { ...independent(), rawResponse: "wrong grouping" });
     expect(result).toMatchObject({ score: 0, evidencePersisted: true, masteryBearing: false });
     expect(tables.activity_submissions).toHaveLength(1);
     expect(tables.learning_evidence).toHaveLength(1);
@@ -416,12 +451,7 @@ describe("IM1 translation pilot durable submission", () => {
       generatorDifficulty: 1,
       approval: { status: "approved" },
     }));
-    const response = generateIM1VerbalToNumericalOutput({
-      nodeId: IM1_TRANSLATION_NODE_ID,
-      seed: 1103,
-      difficulty: 1,
-    }).data.acceptedExpressions as string[];
-    const input = args(response[0], { activityId: "activity-2" });
+    const input = { ...independent(), activityId: "activity-2" };
     const load = () =>
       getApprovedTranslationPilotHandler(ctx as never, { studentId } as never, approvedPublication);
     return { ctx, tables, input, load };
@@ -436,6 +466,157 @@ describe("IM1 translation pilot durable submission", () => {
     ]);
   });
 
+  it("binds the displayed prompt and ordinal to the learner and the saved receipt", async () => {
+    const { ctx, input, load, tables } = assignedPilot();
+    const save = (changes: Record<string, unknown>) => submit(ctx, { ...input, ...changes });
+    const first = (await load())[2];
+    expect(first).toMatchObject({ attemptNumber: 1, props: { template: input.prompt } });
+    expect(first).not.toHaveProperty("seed");
+    expect(first.props.blanks[0]).not.toHaveProperty("correctAnswer");
+    await expect(save({ attemptNumber: undefined, prompt: undefined })).rejects.toThrow(
+      "stale_question",
+    );
+    await expect(save({ prompt: independent(1121).prompt })).rejects.toThrow("stale_question");
+    const miss = await save({ rawResponse: "wrong", hintsUsed: 1 });
+    const next = (await load())[2];
+    expect(next).toMatchObject({ attemptNumber: 2, props: { template: independent(1121).prompt } });
+    expect(await load()).toEqual(await load());
+    expect(await save({ rawResponse: "wrong", hintsUsed: 1 })).toEqual(miss);
+    await expect(save({ idempotencyKey: "stale" })).rejects.toThrow("stale_question");
+    for (const change of [{ attemptNumber: 2 }, { prompt: next.props.template }]) {
+      await expect(save({ rawResponse: "wrong", hintsUsed: 1, ...change })).rejects.toThrow(
+        "idempotency_conflict",
+      );
+    }
+    const correction = await save({ idempotencyKey: "correction", attemptNumber: 2 });
+    expect(correction).toMatchObject({ score: 1, masteryBearing: false });
+    expect((await load())[2]).toMatchObject({
+      attemptNumber: 3,
+      props: { template: next.props.template },
+    });
+    expect(tables.activity_submissions).toHaveLength(2);
+    expect(tables.learning_evidence).toHaveLength(2);
+  });
+
+  it("preserves the original score for implicit multiplication on an earlier attempt", async () => {
+    const { ctx, input, tables } = assignedPilot();
+    const result = await submit(ctx, { ...input, rawResponse: "7" });
+    expect(result.score).toBe(0);
+    const data = tables.activity_submissions[0].submissionData as Record<string, unknown>;
+    delete data.difficulty;
+    data.rawResponse = "17(25 - 7)";
+    expect(
+      await submit(ctx, {
+        ...input,
+        rawResponse: data.rawResponse,
+        attemptNumber: undefined,
+        prompt: undefined,
+      }),
+    ).toEqual(result);
+    expect(tables.activity_submissions).toHaveLength(1);
+    const fresh = assignedPilot();
+    const current = { ...fresh.input, rawResponse: data.rawResponse };
+    const accepted = await submit(fresh.ctx, current);
+    expect(accepted.score).toBe(1);
+    expect(await submit(fresh.ctx, current)).toEqual(accepted);
+  });
+
+  it("replays an older fixed-seed submission without treating it as a new question", async () => {
+    const { ctx, input, load, tables } = assignedPilot();
+    const miss = { ...input, rawResponse: "7" };
+    const result = await submit(ctx, miss);
+    const data = tables.activity_submissions[0].submissionData as Record<string, unknown>;
+    delete data.difficulty;
+    expect(await submit(ctx, { ...miss, attemptNumber: undefined, prompt: undefined })).toEqual(
+      result,
+    );
+    expect((await load())[2].props.template).toBe(independent(1121).prompt);
+    expect(tables.activity_submissions).toHaveLength(1);
+  });
+
+  it.each([
+    { attemptOrdinal: 0 },
+    { attemptOrdinal: undefined },
+    { attemptOrdinal: 1.5 },
+    { attemptOrdinal: Number.MAX_SAFE_INTEGER },
+    { submissionData: { mode: "guided_practice", seed: 1103, difficulty: 1 } },
+    { submissionData: { mode: "independent_practice", seed: 1103, difficulty: 0 } },
+    { submissionData: { mode: "independent_practice", seed: 1121 } },
+    { submissionData: { mode: "independent_practice", seed: 1123, difficulty: 1 } },
+  ])("does not start a new sequence from malformed Independent history %j", async (change) => {
+    const { ctx, input, load, tables } = assignedPilot();
+    await submit(ctx, { ...input, rawResponse: "0" });
+    Object.assign(tables.activity_submissions[0], change);
+    expect(await load()).toEqual([]);
+    await expect(
+      submit(ctx, { ...independent(1121, 2), activityId: input.activityId }),
+    ).rejects.toThrow("stale_question");
+    expect(tables.activity_submissions).toHaveLength(1);
+  });
+
+  it("hands a clean first miss to the schedule and keeps later corrections out of reviews", async () => {
+    const { ctx, tables, input, load } = assignedPilot();
+    tables.activities[2].srsEligible = true;
+    tables.learning_evidence.push({
+      learnerId: studentId,
+      nodeId: IM1_TRANSLATION_NODE_ID,
+      activityId: "teacher-source",
+      attemptOrdinal: 1,
+      origin: "teacher_led",
+      mode: "teaching",
+      occurredAt: "2020-01-01T00:00:00.000Z",
+      idempotencyKey: "teacher-exposure",
+    });
+    await submit(ctx, { ...input, rawResponse: "wrong" });
+    expect(await load()).toEqual([]);
+    expect(tables.srs_review_log[0]).toMatchObject({ rating: "Again" });
+    const card = structuredClone(tables.srs_cards);
+    await submit(ctx, {
+      ...input,
+      rawResponse: "wrong",
+      attemptNumber: 2,
+      idempotencyKey: "help",
+      hintsUsed: 1,
+    });
+    const correction = { ...input, attemptNumber: 3, idempotencyKey: "correction" };
+    expect(await submit(ctx, correction)).toMatchObject({ score: 1, masteryBearing: false });
+    expect(tables.srs_cards).toEqual(card);
+    expect(tables.srs_review_log).toHaveLength(1);
+    expect(await load()).toEqual([]);
+  });
+
+  it("uses distinct grouped questions and still accepts a correction on the last one", async () => {
+    const { ctx, input, tables, load } = assignedPilot();
+    const seen = new Set<string>();
+    for (let attemptNumber = 1; attemptNumber <= 96; attemptNumber++) {
+      const next = await nextTranslationQuestion(
+        ctx as never,
+        studentId as never,
+        tables.activities[2] as never,
+      );
+      expect(next?.attemptNumber).toBe(attemptNumber);
+      const item = independent(next!.seed, attemptNumber);
+      expect(item.rawResponse).toMatch(/^\d+ \* \(\d+ - \d+\)$/);
+      expect(item.rawResponse).not.toBe("3 * (11 - 4)");
+      expect(seen.has(item.prompt)).toBe(false);
+      seen.add(item.prompt);
+      if (attemptNumber === 96) {
+        expect((await load())[2]).toMatchObject({
+          lastQuestion: true,
+          props: { template: item.prompt },
+        });
+      }
+      await submit(ctx, { ...item, rawResponse: "0", activityId: input.activityId });
+    }
+    expect(await load()).toEqual([]);
+    const correction = { ...independent(1846, 97), activityId: input.activityId };
+    expect(await submit(ctx, correction)).toMatchObject({ score: 1, masteryBearing: false });
+    await expect(
+      submit(ctx, { ...input, attemptNumber: 98, idempotencyKey: "recycled" }),
+    ).rejects.toThrow("stale_question");
+    expect(await load()).toEqual([]);
+  });
+
   it("finishes a clean current Independent exercise without awarding pre-exposure mastery", async () => {
     const { ctx, tables, input, load } = assignedPilot();
     expect(await submit(ctx, input)).toMatchObject({
@@ -446,7 +627,7 @@ describe("IM1 translation pilot durable submission", () => {
     expect(await load()).toEqual([]);
     expect(tables.srs_cards).toEqual([]);
     tables.activities[2].generatorSeed = 1110;
-    expect(await load()).toHaveLength(3);
+    expect(await load()).toEqual([]);
     await expect(submit(ctx, input)).rejects.toThrow("idempotency_conflict");
   });
 
@@ -459,7 +640,10 @@ describe("IM1 translation pilot durable submission", () => {
       expect(receipt).toMatchObject({ score: 1, evidencePersisted: true, masteryBearing: false });
       expect(await submit(ctx, assisted)).toEqual(receipt);
       expect(await load()).toHaveLength(3);
-      await submit(ctx, { ...input, idempotencyKey: "retry" });
+      await expect(submit(ctx, { ...input, idempotencyKey: "retry" })).rejects.toThrow(
+        "stale_question",
+      );
+      await submit(ctx, { ...independent(1121, 2), activityId: input.activityId });
       expect(await load()).toEqual([]);
       expect(tables.srs_cards).toEqual([]);
     },
@@ -473,7 +657,6 @@ describe("IM1 translation pilot durable submission", () => {
     { gradedAt: undefined },
     { gradedAt: NaN },
     { masteryContractVersion: undefined },
-    { attemptOrdinal: 0 },
     { submissionData: { mode: "independent_practice", seed: 1103 } },
   ])("keeps the assignment open for an invalid grade %j", async (change) => {
     const { ctx, tables, input, load } = assignedPilot();

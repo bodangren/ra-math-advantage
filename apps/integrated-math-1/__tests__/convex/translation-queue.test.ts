@@ -39,6 +39,7 @@ function context(problemFamilyId = variant) {
       { courseKey: "integrated-math-1", standardId: "standard", policy: "essential" },
     ],
     competency_standards: [{ _id: "standard", code: nodeId }],
+    activity_submissions: [],
     practice_items: [
       {
         activityId: "activity-1",
@@ -80,6 +81,10 @@ function context(problemFamilyId = variant) {
         return {
           take: async (count: number) => matches.slice(0, count),
           collect: async () => matches,
+          order(direction: string) {
+            if (direction === "desc") matches.reverse();
+            return this;
+          },
           first: async () => matches[0] ?? null,
         };
       },
@@ -103,6 +108,7 @@ describe("IM1 translation daily queue boundary", () => {
         card: { cardId: "card-1", objectiveId: nodeId, variantKey: key },
         activityId: "activity-1",
         mode: "independent_practice",
+        attemptNumber: 1,
         stableActivityId: variant,
       });
       expect(queue[0].props).toEqual(
@@ -112,6 +118,54 @@ describe("IM1 translation daily queue boundary", () => {
           variant,
         ).props,
       );
+    },
+  );
+
+  it.each([variant, legacy])(
+    "offers the same fresh translation on scheduled visits for %s",
+    async (key) => {
+      const { load, rows } = context(key);
+      const history = rows.activity_submissions;
+      const prior = {
+        _id: "prior",
+        userId: studentId,
+        activityId: "activity-1",
+        attemptOrdinal: 1,
+        score: 0,
+        maxScore: 1,
+        submissionData: {
+          mode: "independent_practice",
+          rawResponse: "17 * 25 - 7",
+          seed: 1103,
+          difficulty: 1,
+          hintsUsed: 0,
+          revealStepsSeen: 0,
+        },
+      };
+      history.push(
+        prior,
+        { ...prior, userId: "different", attemptOrdinal: 10 },
+        { ...prior, activityId: "elsewhere", attemptOrdinal: 12 },
+      );
+      const [fresh] = await load();
+      expect(fresh).toMatchObject({
+        attemptNumber: 2,
+        props: projectIM1VerbalToNumerical(
+          { nodeId, seed: 1121, difficulty: 1 },
+          "independent_practice",
+          variant,
+        ).props,
+      });
+      expect(fresh).not.toHaveProperty("seed");
+      expect(JSON.stringify(fresh.props)).not.toContain("correctAnswer");
+      expect(await load()).toEqual([fresh]);
+      history.push({
+        ...prior,
+        _id: "last",
+        attemptOrdinal: 96,
+        submissionData: { ...prior.submissionData, seed: 1846 },
+      });
+      expect(await load()).toEqual([]);
     },
   );
 
