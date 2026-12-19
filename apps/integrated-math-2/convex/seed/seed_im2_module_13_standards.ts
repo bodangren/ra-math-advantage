@@ -47,6 +47,11 @@ const module13LessonStandards: LessonStandardLink[] = [
     standardCode: "F-TF.B.7",
     isPrimary: false,
   },
+  {
+    lessonSlug: "module-13-lesson-5",
+    standardCode: "A-REI.D.11",
+    isPrimary: false,
+  },
 ];
 
 export const seedModule13LessonStandards = internalMutation({

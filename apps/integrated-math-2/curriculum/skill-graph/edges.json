@@ -1,8 +1,8 @@
 {
   "meta": {
     "course": "IM2",
-    "totalNodes": 797,
-    "totalEdges": 1990
+    "totalNodes": 798,
+    "totalEdges": 1991
   },
   "nodes": [
     {
@@ -12147,6 +12147,25 @@
       "metadata": {
         "framework": "ccss",
         "code": "A-REI.D.10"
+      }
+    },
+    {
+      "id": "math.standard.ccss.a-rei-d-11",
+      "kind": "standard",
+      "title": "A-REI.D.11",
+      "domain": "math",
+      "description": "Explain how graph intersections solve f(x) = g(x). Estimate the solutions.",
+      "sourceRefs": [
+        {
+          "source": "convex/seed/standards_inventory.json",
+          "location": "A-REI.D.11",
+          "note": "Common Core State Standards Initiative"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "A-REI.D.11"
       }
     },
     {
@@ -29824,6 +29843,33 @@
         "course": "im2",
         "originalWeight": 0.8,
         "weightNormalization": "t5-review-remediation"
+      }
+    },
+    {
+      "id": "math.alignment.im2-skill-13-5-use-graphical-methods-to-verify-solutions-of-trigonometric-e-to-ccss-a-rei-d-11",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.skill.13.5.use-graphical-methods-to-verify-solutions-of-trigonometric-e",
+      "targetId": "math.standard.ccss.a-rei-d-11",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-13-lesson-5",
+          "location": "Example 5, Check the original graphs",
+          "note": "Supplement. Use the points common to the sine graph and the cosine plus one graph to verify the solutions."
+        },
+        {
+          "source": "curriculum/independent-paper.json",
+          "location": "module-13-lesson-5",
+          "note": "Plot the graphs of twice the cosine squared and cosine plus one. Verify the shared heights and check the endpoints."
+        }
+      ],
+      "derived": false,
+      "reviewStatus": "draft",
+      "rationale": "Example 5 checks the intersections of the original graphs. The paper task requires a student plot and an explanation of why the two graphs have the same height at a solution. Both tasks check the interval endpoints. This link covers the intersection method.",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im2"
       }
     },
     {

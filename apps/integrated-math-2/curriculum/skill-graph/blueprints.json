@@ -3602,7 +3602,9 @@
     {
       "nodeId": "math.im2.skill.13.5.use-graphical-methods-to-verify-solutions-of-trigonometric-e",
       "sourceNodeIds": [],
-      "alignmentNodeIds": [],
+      "alignmentNodeIds": [
+        "math.standard.ccss.a-rei-d-11"
+      ],
       "rendererKey": "graphing-explorer",
       "rendererModeMap": {},
       "exceptions": [

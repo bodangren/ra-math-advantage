@@ -475,8 +475,8 @@
     "criteria": "Require the correct quadrant for each angle and all four exact values. Using the sign of cos θ for cos(θ/2) gives the wrong root."
   },
   "module-13-lesson-5": {
-    "prompt": "Solve 2cos² θ − cos θ − 1 = 0 for 0° ≤ θ < 360°. Then describe all real solutions in degrees. Explain how the endpoints affect the list.",
-    "solution": "Factor to get (2cos θ + 1)(cos θ − 1) = 0. Thus cos θ = −1/2 or cos θ = 1. The interval contains 0°, 120° and 240°. It excludes 360°. All solutions are 0° + 360°k, 120° + 360°k and 240° + 360°k for integers k.",
-    "criteria": "Check both factors, both quadrants for negative cosine and all three solution families. Including 360° in the restricted list violates the upper bound."
+    "prompt": "Solve 2cos² θ − cos θ − 1 = 0 for 0° ≤ θ < 360°. Then describe all real solutions in degrees. Explain how the endpoints affect the list. Graph y = 2cos² θ and y = cos θ + 1 on the same axes in degree mode. Label both curves and the angle axis. Mark the common points in the restricted interval. Explain why their horizontal coordinates solve the original equation.",
+    "solution": "Factor to get (2cos θ + 1)(cos θ − 1) = 0. Thus cos θ = −1/2 or cos θ = 1. The interval contains 0°, 120° and 240°. It excludes 360°. All solutions are 0° + 360°k, 120° + 360°k and 240° + 360°k for integers k. The two graphs meet at (0°, 2), (120°, 1/2) and (240°, 1/2) in this interval. The first point lies at the left endpoint. Each common height means 2cos² θ = cos θ + 1. Subtracting the right side gives zero, as required.",
+    "criteria": "Check both factors, both quadrants for negative cosine and all three solution families. Including 360° in the restricted list violates the upper bound. Check the graph separately. Require two labeled curves, a degree scale, all three common points and the equal-height explanation. A list of angles alone gives no evidence of graphical verification."
   }
 }

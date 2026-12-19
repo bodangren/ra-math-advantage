@@ -93,6 +93,18 @@ Solve $\cos\theta+1=\sin\theta$ on $[0,2\pi)$.
 
 Rearrange to cosine minus sine equal to -1, then square. Using the Pythagorean identity gives $\sin\theta\cos\theta=0$. The candidates are 0, $\pi/2$, $\pi$, and $3\pi/2$. Checking the original equation rejects 0 and $3\pi/2$. The solutions are $\pi/2$ and $\pi$. Squaring can add extraneous candidates.
 
+### Check the original graphs
+
+**Supplement to Example 5.** Use radians. Graph both sides of the original equation on the same axes. At each intersection, both sides have the same value at the same angle.
+
+![The solid sine curve and the dashed curve for one plus cosine meet at A (π/2, 1) and B (π, 0).](/curriculum/module-13-lesson-5/verify-solutions.svg)
+
+Read the horizontal coordinate of each intersection. At A (π/2, 1), both sides equal 1. At B (π, 0), both sides equal 0. The curves have different heights at 0 and 3π/2. Those candidates came from squaring. Reject them.
+
+**Try one step.** Graph y = cos θ and y = 1/2 on the same interval. A student lists π/3, 2π/3 and 5π/3. Which angle must you reject? Explain what the graph shows.
+
+**Check your work.** At 2π/3, cosine is −1/2. The curve is below the line. At π/3 and 5π/3 the curve meets the line at height 1/2. The two angles give the solutions.
+
 ## Example 6 — Solve with Double-Angle
 
 ### Problem

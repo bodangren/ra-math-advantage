@@ -7,11 +7,13 @@ import queue from "../../curriculum/skill-graph/standards-review-queue.json";
 import blueprints from "../../curriculum/skill-graph/blueprints.json";
 import teacher from "../../curriculum/skill-graph/projection/teacher-evidence-map.json";
 import srs from "../../curriculum/skill-graph/projection/srs-input.json";
+import activities from "../../curriculum/skill-graph/projection/practice-v1-activity-map.json";
 
 const rewrite = "a-sse-a-2";
 const pythagorean = "f-tf-c-8";
 const addition = "f-tf-c-9";
 const model = "f-tf-b-7";
+const intersection = "a-rei-d-11";
 const skills = [
   ["1.apply-reciprocal-and-quotient-identities-to-simplify-and-eva", rewrite],
   ["1.verify-trigonometric-identities-using-fundamental-relationsh", rewrite],
@@ -20,7 +22,7 @@ const skills = [
   ["3.apply-sum-and-difference-identities-for-sine-cosine-and-tang", addition],
   ["4.apply-double-angle-identities-for-sine-cosine-all-three-form", addition],
   ["5.solve-trigonometric-equations-on-a-restricted-domain-using-a", model],
-  ["5.use-graphical-methods-to-verify-solutions-of-trigonometric-e", null],
+  ["5.use-graphical-methods-to-verify-solutions-of-trigonometric-e", intersection],
 ] as const;
 
 const examples = [
@@ -66,7 +68,9 @@ describe("IM2 Unit 13 standard support", () => {
       expect(catalog.nodes.find((node) => node.id === nodeId)?.reviewStatus).toBe("draft");
       for (const link of links) {
         expect(link.reviewStatus).toBe("draft");
-        expect(link.metadata?.isPrimary).toBe(link.targetId === targets[0]);
+        expect(link.metadata?.isPrimary).toBe(
+          link.targetId === targets[0] && !link.targetId.endsWith("." + intersection),
+        );
         expect(catalog.nodes.find((node) => node.id === link.targetId)?.kind).toBe("standard");
         expect(link.id.endsWith("-to-ccss-" + link.targetId.split(".").at(-1))).toBe(true);
         expect(link.rationale).not.toContain("Aligned via lesson standard mapping");
@@ -96,12 +100,49 @@ describe("IM2 Unit 13 standard support", () => {
     expect(srs.skills.find((row) => row.nodeId === nodeId)?.srsEligible).toBe(false);
   });
 
+  it("limits the graphical verification alignment to the new Lesson 13.5 tasks", () => {
+    const nodeId =
+      "math.im2.skill.13.5.use-graphical-methods-to-verify-solutions-of-trigonometric-e";
+    const standardId = "math.standard.ccss." + intersection;
+    for (const catalog of [graph, standards]) {
+      const links = catalog.edges.filter(
+        (edge) =>
+          edge.type === "aligned_to_standard" &&
+          edge.targetId === standardId &&
+          edge.sourceId.startsWith("math.im2.skill.13."),
+      );
+      expect(links.map((edge) => edge.sourceId)).toEqual([nodeId]);
+      expect(links[0]).toMatchObject({
+        rationale: expect.stringContaining("same height"),
+        sourceRefs: [
+          {
+            source: "curriculum/modules/module-13-lesson-5",
+            location: "Example 5, Check the original graphs",
+          },
+          {
+            source: "curriculum/independent-paper.json",
+            location: "module-13-lesson-5",
+          },
+        ],
+      });
+      expect(catalog.nodes.filter((node) => node.id === standardId)).toMatchObject([
+        { kind: "standard", reviewStatus: "draft", metadata: { code: "A-REI.D.11" } },
+      ]);
+    }
+    const projected = activities.activities as { nodeId: string }[];
+    expect(projected.some((row) => row.nodeId === nodeId)).toBe(false);
+  });
+
   it("reconciles the graph and review counts", () => {
     const stats = standards.metadata.alignmentStats;
     const alignments = standards.edges.filter((edge) => edge.type === "aligned_to_standard");
     expect(stats.totalEdges).toBe(alignments.length);
     expect(stats.highConfidence).toBe(alignments.filter((e) => e.confidence === "high").length);
     expect(graph.meta.totalEdges).toBe(graph.edges.length);
+    expect(graph.meta.totalNodes).toBe(graph.nodes.length);
+    expect(queue.meta.totalKnownStandards).toBe(
+      standards.nodes.filter((node) => node.kind === "standard").length,
+    );
     expect(queue.meta.nodesToReview).toBe(new Set(queue.items.map((item) => item.nodeId)).size);
     expect(teacher.metadata.standardsGapCount).toBe(
       teacher.skills.filter((row) => row.standardsCoverage.hasStandardsGap).length,

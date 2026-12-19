@@ -3,7 +3,7 @@
     "course": "im2",
     "description": "Current standard alignment review queue",
     "totalPlaceholderStandards": 0,
-    "totalKnownStandards": 74,
+    "totalKnownStandards": 75,
     "nodesToReview": 606
   },
   "items": [
@@ -4984,10 +4984,12 @@
       "reason": "Example 3 uses inverse sine and the time restriction to select a tide crossing. A restricted algebraic solution alone does not assess the complete modeling standard."
     },
     {
+      "edgeId": "math.alignment.im2-skill-13-5-use-graphical-methods-to-verify-solutions-of-trigonometric-e-to-ccss-a-rei-d-11",
       "nodeId": "math.im2.skill.13.5.use-graphical-methods-to-verify-solutions-of-trigonometric-e",
+      "standardId": "math.standard.ccss.a-rei-d-11",
       "title": "13k: Use graphical methods to verify solutions of trigonometric equations",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Graphical verification needs a worked graph or intersection task. A-REI.D.11 is absent from this catalog. A visual check alone does not show use of an inverse function in a model."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Example 5 checks the intersections of the original graphs. The paper task requires a student plot and an explanation of why the two graphs have the same height at a solution. Both tasks check the interval endpoints. This link covers the intersection method."
     },
     {
       "edgeId": "math.alignment.im2-skill-2-1-find-the-sum-of-exterior-angles-and-apply-exterior-angle-rel-to-ccss-g-co-c-10",

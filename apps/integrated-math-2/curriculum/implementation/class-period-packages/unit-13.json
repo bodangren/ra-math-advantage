@@ -221,7 +221,7 @@
         },
         "independentPractice": {
           "sourceLesson": "module-13-lesson-5",
-          "prompt": "Solve 2cos² θ − cos θ − 1 = 0 for 0° ≤ θ < 360°. Then describe all real solutions in degrees. Explain how the endpoints affect the list."
+          "prompt": "Solve 2cos² θ − cos θ − 1 = 0 for 0° ≤ θ < 360°. Then describe all real solutions in degrees. Explain how the endpoints affect the list. Graph y = 2cos² θ and y = cos θ + 1 on the same axes in degree mode. Label both curves and the angle axis. Mark the common points in the restricted interval. Explain why their horizontal coordinates solve the original equation."
         },
         "assessment": {
           "questionId": "module-13-lesson-5",

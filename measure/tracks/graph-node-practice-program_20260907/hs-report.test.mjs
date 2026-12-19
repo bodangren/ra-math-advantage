@@ -1009,3 +1009,22 @@ test("find teacher skill IDs and distinguish identity proof from a numeric check
   assert.match(await page.innerText("#list"), /proof/);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 });
+
+test("limit graphical verification to the supplemental work in IM2 Lesson 13.5", () => {
+  const html = readFileSync(
+    new URL("../../../outputs/hs-curriculum-review.html", import.meta.url),
+    "utf8",
+  );
+  const data = JSON.parse(
+    html.split('<script id="data" type="application/json">')[1].split("</script>")[0],
+  );
+  const skill = data.skills.find((s) => s["Review row"] === "733");
+  assert.equal(skill["All lessons and evidence status"], "IM2.13.5 supported_step");
+  assert.equal(skill["Component Common Core"], "A-REI.D.11");
+  assert.equal(skill["Direct Common Core"], "");
+  assert.match(skill["Draft lesson review"], /worksheet/);
+  const objective = data.objectives.find((o) => o.Objective === skill.Objectives);
+  assert.equal(objective.Objective, "IM2-M13-A8");
+  assert.equal(objective["Direct skill rows"], "732");
+  assert.match(objective["Skill links by scope"], /733 supported_step/);
+});

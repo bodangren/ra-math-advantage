@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { readFileSync } from "node:fs";
 import { it, expect } from "vitest";
 import { database, invoke } from "../../helpers/database";
 import { seedStandards } from "../../../convex/seed/seed_standards";
@@ -67,6 +68,7 @@ it("seeds relevant foundation and topic links instead of unrelated standards", a
     "7-2": ["S-CP.A.1", "S-CP.B.7"],
     "9-8": ["A-REI.C.6"],
     "11-4": ["A-SSE.A.2", "A-APR.A.1"],
+    "13-5": ["A-REI.B.4", "F-TF.B.7", "A-REI.D.11"],
   };
   for (const [key, codes] of Object.entries(expected)) {
     const [unit, number] = key.split("-");
@@ -117,4 +119,40 @@ it("elicits the probability reasoning on paper", () => {
   expect(paper["module-7-lesson-3"].prompt).toContain("equal squares");
   expect(paper["module-7-lesson-3"].solution).toContain("1/192");
   expect(paper["module-7-lesson-7"].prompt).toContain("in everyday language");
+});
+
+it("uses the original curves to test candidates and requires a new graph on paper", () => {
+  const slug = "module-13-lesson-5";
+  const lesson = lessons.find((l) => l.slug === slug)!;
+  const worked = lesson.phases.find((p) => p.title.startsWith("Example 5"))!;
+  const path = "/curriculum/" + slug + "/verify-solutions.svg";
+  expect(worked.markdown).toContain(path);
+  expect(worked.markdown).toContain("(π/2, 1)");
+  expect(worked.markdown).toContain("(π, 0)");
+  expect(worked.markdown).toContain("3π/2");
+  const image = readFileSync(new URL("../../../public" + path, import.meta.url), "utf8");
+  expect(image).toContain("<desc");
+  expect(image).toContain("stroke-dasharray");
+  const intersections = Array.from(image.matchAll(/<circle cx="(\d+)" cy="(\d+)"/g), (m) => [
+    Number(m[1]),
+    Number(m[2]),
+  ]);
+  expect(intersections).toHaveLength(2);
+  for (const [i, [x, y]] of intersections.entries()) {
+    const theta = ((x - 72) / 480) * 2 * Math.PI;
+    const value = (253 - y) / 78;
+    expect(theta).toBeCloseTo(((i + 1) * Math.PI) / 2);
+    expect(value).toBeCloseTo(Math.sin(theta));
+    expect(value).toBeCloseTo(1 + Math.cos(theta));
+  }
+  const { prompt, solution, criteria } = paper[slug];
+  expect(prompt).toContain("Graph y = 2cos² θ and y = cos θ + 1");
+  expect(prompt).toContain("why");
+  expect(criteria).toMatch(/graph.*separately/i);
+  for (const angle of [0, 120, 240]) {
+    const c = Math.cos((angle * Math.PI) / 180);
+    expect(2 * c * c).toBeCloseTo(1 + c);
+    expect(solution).toContain("(" + angle + "°, " + (angle === 0 ? "2" : "1/2") + ")");
+  }
+  expect(solution).toContain("excludes 360°");
 });

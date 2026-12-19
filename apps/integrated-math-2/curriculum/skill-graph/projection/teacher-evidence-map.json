@@ -3,7 +3,7 @@
     "course": "im2",
     "description": "Generator availability and definition coverage. These counts do not certify reviewed standards alignment or runtime practice readiness.",
     "totalSkills": 209,
-    "standardsGapCount": 60,
+    "standardsGapCount": 59,
     "generatorReadyCount": 1
   },
   "skills": [
@@ -940,8 +940,10 @@
       "module": "13",
       "lesson": "5",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-d-11"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
