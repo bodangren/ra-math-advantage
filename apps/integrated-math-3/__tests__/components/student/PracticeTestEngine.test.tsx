@@ -2,9 +2,9 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import PracticeTestEngine from "@/components/student/PracticeTestEngine";
-import type { PracticeTestModuleConfig } from "@/lib/practice-tests/types";
+import type { StudentPracticeTestConfig } from "@/lib/practice-tests/types";
 
-const MOCK_CONFIG: PracticeTestModuleConfig = {
+const MOCK_CONFIG: StudentPracticeTestConfig = {
   moduleNumber: 1,
   title: "Module 1",
   description: "Test module",
@@ -16,22 +16,14 @@ const MOCK_CONFIG: PracticeTestModuleConfig = {
     {
       id: "q1",
       lessonId: "lesson-1",
-      lessonTitle: "Lesson 1",
       prompt: "What is 2+2?",
-      correctAnswer: "4",
-      distractors: ["3", "5", "6"],
-      explanation: "Two plus two equals four.",
-      objectiveTags: ["tag1"],
+      choices: ["3", "4", "5", "6"],
     },
     {
       id: "q2",
       lessonId: "lesson-2",
-      lessonTitle: "Lesson 2",
       prompt: "What is 3+3?",
-      correctAnswer: "6",
-      distractors: ["5", "7", "8"],
-      explanation: "Three plus three equals six.",
-      objectiveTags: ["tag2"],
+      choices: ["5", "7", "8", "6"],
     },
   ],
   phaseContent: {
@@ -68,11 +60,8 @@ vi.mock("@/lib/practice-tests/question-banks", async () => {
   );
   return {
     ...actual,
-    drawRandomQuestions: (questions: typeof MOCK_CONFIG.questions) => [...questions],
-    shuffleAnswers: (question: (typeof MOCK_CONFIG.questions)[number]) => ({
-      correctIndex: 0,
-      choices: [question.correctAnswer, ...question.distractors],
-    }),
+    drawRandomQuestions: (questions: typeof MOCK_CONFIG.questions, count: number) =>
+      questions.slice(0, count),
   };
 });
 
@@ -81,10 +70,24 @@ describe("PracticeTestEngine", () => {
 
   beforeEach(() => {
     onComplete.mockClear();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (_url, options) => {
+        const { questionId, answer } = JSON.parse(options.body);
+        const correctAnswer = questionId === "q1" ? "4" : "6";
+        return Response.json({
+          correct: answer === correctAnswer,
+          correctAnswer,
+          explanation:
+            questionId === "q1" ? "Two plus two equals four." : "Three plus three equals six.",
+        });
+      }),
+    );
   });
 
   afterEach(() => {
     vi.clearAllMocks();
+    vi.unstubAllGlobals();
   });
 
   it("renders introduction phase with heading and body", () => {
@@ -110,6 +113,10 @@ describe("PracticeTestEngine", () => {
     await userEvent.click(checkbox1);
 
     expect(checkbox1).not.toBeChecked();
+    expect(screen.getByRole("spinbutton")).toHaveValue(1);
+    await userEvent.click(screen.getByRole("button", { name: "Clear All" }));
+    expect(screen.getByRole("button", { name: "Start Test" })).toBeDisabled();
+    expect(screen.getByRole("spinbutton")).toBeDisabled();
   });
 
   it("clamps question count between 1 and available questions", () => {
@@ -117,6 +124,18 @@ describe("PracticeTestEngine", () => {
 
     const input = screen.getByRole("spinbutton");
     expect(input).toHaveValue(2);
+  });
+
+  it("allows replacing a question count before starting", async () => {
+    render(<PracticeTestEngine moduleConfig={MOCK_CONFIG} onComplete={onComplete} />);
+    const input = screen.getByRole("spinbutton");
+    const start = screen.getByRole("button", { name: "Start Test" });
+    await userEvent.clear(input);
+    expect(start).toBeDisabled();
+    await userEvent.type(input, "1");
+    expect(input).toHaveValue(1);
+    await userEvent.click(start);
+    expect(screen.getByText("Question 1 of 1")).toBeInTheDocument();
   });
 
   it("advances to assessment phase when Start Test is clicked", async () => {
@@ -144,6 +163,34 @@ describe("PracticeTestEngine", () => {
 
     expect(screen.getByText("Correct!")).toBeInTheDocument();
     expect(screen.getByText("Two plus two equals four.")).toBeInTheDocument();
+  });
+
+  it("does not count a failed check and lets the student submit again", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce(new Response(null, { status: 503 }));
+    render(<PracticeTestEngine moduleConfig={MOCK_CONFIG} onComplete={onComplete} />);
+    await userEvent.click(screen.getByRole("button", { name: "Start Test" }));
+    await userEvent.click(screen.getByRole("button", { name: "4" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(/try again/i);
+    expect(screen.queryByText("Continue")).toBeNull();
+    expect(screen.queryByText("Two plus two equals four.")).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: "4" }));
+    expect(await screen.findByText("Correct!")).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(onComplete).not.toHaveBeenCalled();
+  });
+
+  it("counts each correct answer only once in the lesson breakdown", async () => {
+    render(<PracticeTestEngine moduleConfig={MOCK_CONFIG} onComplete={onComplete} />);
+    await userEvent.click(screen.getByRole("button", { name: "Start Test" }));
+    await userEvent.click(screen.getByRole("button", { name: "4" }));
+    await userEvent.click(screen.getByRole("button", { name: "Continue" }));
+    await userEvent.click(screen.getByRole("button", { name: "6" }));
+    await userEvent.click(screen.getByRole("button", { name: "Continue" }));
+    expect(screen.getAllByText("1/1")).toHaveLength(2);
+    expect(onComplete.mock.calls[0][0].perLessonBreakdown).toMatchObject([
+      { correct: 1, total: 1 },
+      { correct: 1, total: 1 },
+    ]);
   });
 
   it("shows incorrect feedback when wrong answer is selected", async () => {
@@ -241,6 +288,11 @@ describe("PracticeTestEngine", () => {
 
     expect(screen.getByText("Module 1 Practice Test")).toBeInTheDocument();
     expect(onComplete).toHaveBeenCalledTimes(1);
+    await userEvent.click(screen.getByRole("button", { name: "Start Test" }));
+    expect(screen.queryByText("Continue")).toBeNull();
+    expect(screen.getByRole("button", { name: "4" })).toBeEnabled();
+    await userEvent.click(screen.getByRole("button", { name: "3" }));
+    expect(await screen.findByText("Incorrect.")).toBeInTheDocument();
   });
 
   it("tracks partial scores correctly", async () => {

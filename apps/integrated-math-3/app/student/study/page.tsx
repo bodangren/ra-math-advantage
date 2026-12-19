@@ -19,6 +19,21 @@ export default async function StudyHubPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <Link
+          href="/student/study/practice-tests"
+          className="rounded-xl border border-border bg-card p-6 hover:border-primary/40 transition-colors group"
+        >
+          <h2 className="font-display text-xl font-semibold text-foreground group-hover:text-primary transition-colors">
+            Practice Tests
+          </h2>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Choose lessons and get feedback on each answer. These tests are ungraded.
+          </p>
+          <span className="mt-4 inline-flex rounded-md bg-primary/10 px-4 py-2 text-sm font-medium text-primary">
+            Select a module →
+          </span>
+        </Link>
+
+        <Link
           href="/student/study/flashcards"
           className="rounded-xl border border-border bg-card p-6 hover:border-primary/40 transition-colors group"
         >

@@ -1,6 +1,7 @@
 import { requireStudentSessionClaims } from "@/lib/auth/server";
 import { PracticeTestPageClient } from "@/components/student/PracticeTestPageClient";
-import { getModuleConfig } from "@/lib/practice-tests/question-banks";
+import { getModuleConfig } from "@/lib/practice-tests/modules";
+import { shuffleAnswers } from "@/lib/practice-tests/question-banks";
 import { notFound } from "next/navigation";
 
 export const dynamic = "force-dynamic";
@@ -16,19 +17,18 @@ interface PracticeTestModulePageProps {
  * @returns {JSX.Element} The rendered PracticeTestModulePage JSX.
  */
 export default async function PracticeTestModulePage({ params }: PracticeTestModulePageProps) {
-  const { moduleNumber } = await params;
-  const moduleNum = parseInt(moduleNumber, 10);
-
-  if (!Number.isInteger(moduleNum) || moduleNum < 1 || moduleNum > 9) {
-    notFound();
-  }
-
   await requireStudentSessionClaims("/auth/login");
+  const { moduleNumber } = await params;
+  if (!/^[1-9]$/.test(moduleNumber)) notFound();
 
-  const moduleConfig = getModuleConfig(moduleNum);
-  if (!moduleConfig) {
-    notFound();
-  }
+  const config = getModuleConfig(Number(moduleNumber));
+  if (!config) notFound();
 
-  return <PracticeTestPageClient moduleConfig={moduleConfig} />;
+  const questions = config.questions.map((question) => ({
+    id: question.id,
+    lessonId: question.lessonId,
+    prompt: question.prompt,
+    choices: shuffleAnswers(question).choices,
+  }));
+  return <PracticeTestPageClient key={moduleNumber} moduleConfig={{ ...config, questions }} />;
 }

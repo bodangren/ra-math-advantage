@@ -1,10 +1,8 @@
-"use client";
-
 import Link from "next/link";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { BookOpen } from "lucide-react";
-import { getModuleConfig } from "@/lib/practice-tests/question-banks";
+import { getModuleConfig, getRegisteredModules } from "@/lib/practice-tests/modules";
 
 /**
  * Renders a grid of module cards linking to individual practice test pages.
@@ -12,8 +10,6 @@ import { getModuleConfig } from "@/lib/practice-tests/question-banks";
  * @returns {JSX.Element} A practice test selection grid.
  */
 export function PracticeTestSelection() {
-  const modules = [1, 2, 3, 4, 5, 6, 7, 8, 9];
-
   return (
     <main className="min-h-screen bg-muted/20 py-10">
       <div className="container mx-auto px-4">
@@ -22,12 +18,13 @@ export function PracticeTestSelection() {
             <h1 className="text-3xl font-semibold tracking-tight md:text-4xl mb-2">
               Practice Tests
             </h1>
-            <p className="text-muted-foreground">Select a module to test your knowledge.</p>
+            <p className="text-muted-foreground">Select a module for an ungraded practice test.</p>
           </header>
 
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {modules.map((moduleNumber) => {
+            {getRegisteredModules().map((moduleNumber) => {
               const moduleConfig = getModuleConfig(moduleNumber);
+              if (!moduleConfig) return null;
               return (
                 <Link
                   href={`/student/study/practice-tests/${moduleNumber}`}
@@ -38,15 +35,13 @@ export function PracticeTestSelection() {
                     <CardHeader className="pb-2">
                       <BookOpen className="h-6 w-6 text-primary" />
                       <CardTitle className="text-lg">
-                        {moduleConfig?.title || `Module ${moduleNumber}`}
+                        Module {moduleNumber} · {moduleConfig.title}
                       </CardTitle>
                     </CardHeader>
-                    <CardDescription className="px-6">
-                      {moduleConfig?.description || "Test your knowledge"}
-                    </CardDescription>
+                    <CardDescription className="px-6">{moduleConfig.description}</CardDescription>
                     <CardContent className="pt-4">
-                      <Button className="w-full">
-                        {moduleConfig?.messaging?.startTest || "Start Practice Test"}
+                      <Button className="w-full" asChild>
+                        <span>{moduleConfig.messaging.startTest}</span>
                       </Button>
                     </CardContent>
                   </Card>

@@ -1,15 +1,13 @@
 import { NextResponse } from "next/server";
 import { requireStudentRequestClaims } from "@/lib/auth/server";
 import { fetchInternalMutation, internal } from "@/lib/convex/server";
+import { practiceAnswer, practiceModuleNumber } from "@/lib/practice-tests/requests";
 import { z } from "zod";
 
 const completeSchema = z.object({
   attemptId: z.string().min(1).max(100),
-  moduleNumber: z.number().int().min(1).max(9),
-  answers: z
-    .array(z.object({ questionId: z.string().min(1).max(64), answer: z.string().max(2000) }))
-    .min(1)
-    .max(100),
+  moduleNumber: practiceModuleNumber,
+  answers: z.array(practiceAnswer).min(1).max(100),
   durationSeconds: z.number().int().min(0).max(86400),
 });
 

@@ -7,15 +7,22 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
-import type { PracticeTestModuleConfig } from "@/lib/practice-tests/types";
+import type { StudentPracticeTestConfig } from "@/lib/practice-tests/types";
 import {
   filterQuestionsByLessonIds,
   drawRandomQuestions,
-  shuffleAnswers,
 } from "@/lib/practice-tests/question-banks";
 
+interface CheckedAnswer {
+  questionId: string;
+  answer: string;
+  correct: boolean;
+  correctAnswer: string;
+  explanation: string;
+}
+
 interface PracticeTestEngineProps {
-  moduleConfig: PracticeTestModuleConfig;
+  moduleConfig: StudentPracticeTestConfig;
   onComplete?: (result: {
     attemptId: string;
     answers: Array<{ questionId: string; answer: string }>;
@@ -49,24 +56,27 @@ export default function PracticeTestEngine({ moduleConfig, onComplete }: Practic
   const [questionCount, setQuestionCount] = useState<number>(
     Math.min(10, moduleConfig.questions.length),
   );
-  const [testQuestions, setTestQuestions] = useState<
-    {
-      question: ReturnType<typeof shuffleAnswers>;
-      original: PracticeTestModuleConfig["questions"][number];
-    }[]
-  >([]);
-  const [currentQuestionIndex, setCurrentQuestionIndex] = useState<number>(0);
-  const [score, setScore] = useState<number>(0);
-  const [perLessonBreakdown, setPerLessonBreakdown] = useState<
-    Record<string, { lessonTitle: string; correct: number; total: number }>
-  >({});
-  const [hasSeenFeedback, setHasSeenFeedback] = useState(false);
-  const [lastAnswerCorrect, setLastAnswerCorrect] = useState(false);
+  const [testQuestions, setTestQuestions] = useState<StudentPracticeTestConfig["questions"]>([]);
+  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+  const [answers, setAnswers] = useState<CheckedAnswer[]>([]);
+  const [checking, setChecking] = useState(false);
+  const [checkFailed, setCheckFailed] = useState(false);
+  const current = testQuestions[currentQuestionIndex];
+  const feedback = answers[currentQuestionIndex];
+  const score = answers.filter((answer) => answer.correct).length;
+  const perLessonBreakdown = moduleConfig.lessons.flatMap(({ lessonId, title }) => {
+    const sampled = answers.filter((_, index) => testQuestions[index].lessonId === lessonId);
+    if (sampled.length === 0) return [];
+    return [
+      {
+        lessonId,
+        lessonTitle: title,
+        correct: sampled.filter((answer) => answer.correct).length,
+        total: sampled.length,
+      },
+    ];
+  });
 
-  const scoreRef = useRef(0);
-  const breakdownRef = useRef<
-    Record<string, { lessonTitle: string; correct: number; total: number }>
-  >({});
   const hasCalledOnCompleteRef = useRef(false);
 
   const handleToggleLesson = (lessonId: string) => {
@@ -84,116 +94,73 @@ export default function PracticeTestEngine({ moduleConfig, onComplete }: Practic
   };
 
   const attemptId = useRef("");
-  const answers = useRef<Array<{ questionId: string; answer: string }>>([]);
   const startedAt = useRef(0);
+  const filteredQuestions = filterQuestionsByLessonIds(moduleConfig.questions, selectedLessonIds);
+  const availableQuestions = filteredQuestions.length;
   const handleStartTest = (event: React.MouseEvent<HTMLButtonElement>) => {
     attemptId.current = crypto.randomUUID();
-    answers.current = [];
     startedAt.current = event.timeStamp;
     hasCalledOnCompleteRef.current = false;
-    const filteredQuestions = filterQuestionsByLessonIds(moduleConfig.questions, selectedLessonIds);
-    const drawnQuestions = drawRandomQuestions(filteredQuestions, questionCount);
-    const shuffledQuestions = drawnQuestions.map((q) => ({
-      question: shuffleAnswers(q),
-      original: q,
-    }));
-    setTestQuestions(shuffledQuestions);
+    const sample = drawRandomQuestions(filteredQuestions, questionCount);
+    setTestQuestions(
+      sample.map((q) => ({
+        ...q,
+        choices: drawRandomQuestions(q.choices, q.choices.length),
+      })),
+    );
+    setAnswers([]);
     setCurrentQuestionIndex(0);
-    setScore(0);
-    scoreRef.current = 0;
-    const breakdown: Record<string, { lessonTitle: string; correct: number; total: number }> = {};
-    selectedLessonIds.forEach((lessonId) => {
-      const lesson = moduleConfig.lessons.find((l) => l.lessonId === lessonId);
-      if (lesson) {
-        breakdown[lessonId] = { lessonTitle: lesson.title, correct: 0, total: 0 };
-      }
-    });
-    shuffledQuestions.forEach(({ original }) => {
-      if (breakdown[original.lessonId]) {
-        breakdown[original.lessonId].total++;
-      }
-    });
-    breakdownRef.current = breakdown;
-    setPerLessonBreakdown(breakdown);
     setCurrentPhase("assessment");
   };
 
-  const handleAnswerQuestion = (selectedAnswer: string) => {
-    const current = testQuestions[currentQuestionIndex];
-    if (!current || hasSeenFeedback) return;
-    const { question, original } = current;
-    answers.current.push({ questionId: original.id, answer: selectedAnswer });
-    const isCorrect = selectedAnswer === question.choices[question.correctIndex];
-    setLastAnswerCorrect(isCorrect);
-
-    if (isCorrect) {
-      scoreRef.current += 1;
-      setScore((prev) => prev + 1);
-      if (breakdownRef.current[original.lessonId]) {
-        breakdownRef.current[original.lessonId] = {
-          ...breakdownRef.current[original.lessonId],
-          correct: (breakdownRef.current[original.lessonId]?.correct ?? 0) + 1,
-        };
-      }
-      setPerLessonBreakdown((prev) => ({
-        ...prev,
-        [original.lessonId]: {
-          ...prev[original.lessonId],
-          correct: (prev[original.lessonId]?.correct ?? 0) + 1,
-        },
-      }));
+  const handleAnswerQuestion = async (answer: string) => {
+    if (!current || feedback || checking) return;
+    setChecking(true);
+    setCheckFailed(false);
+    const submitted = { questionId: current.id, answer };
+    try {
+      const response = await fetch("/api/practice-tests/check", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ moduleNumber: moduleConfig.moduleNumber, ...submitted }),
+      });
+      if (!response.ok) throw new Error("Answer check failed");
+      const { correct, correctAnswer, explanation } = await response.json();
+      if (
+        !current.choices.includes(correctAnswer) ||
+        correct !== (correctAnswer === answer) ||
+        typeof explanation !== "string"
+      )
+        throw new Error("Invalid practice feedback");
+      setAnswers([...answers, { ...submitted, correct, correctAnswer, explanation }]);
+    } catch {
+      setCheckFailed(true);
+    } finally {
+      setChecking(false);
     }
-
-    setHasSeenFeedback(true);
   };
 
   const handleContinueQuestion = (event: React.MouseEvent<HTMLButtonElement>) => {
+    if (!feedback) return;
     if (currentQuestionIndex < testQuestions.length - 1) {
-      setCurrentQuestionIndex((prev) => prev + 1);
-      setHasSeenFeedback(false);
-      setLastAnswerCorrect(false);
+      setCurrentQuestionIndex(currentQuestionIndex + 1);
     } else {
       setCurrentPhase("closing");
-
       if (onComplete && !hasCalledOnCompleteRef.current) {
         hasCalledOnCompleteRef.current = true;
-        const perLessonBreakdownArray = Object.entries(breakdownRef.current).map(
-          ([lessonId, data]) => ({
-            lessonId,
-            lessonTitle: data.lessonTitle,
-            correct: data.correct,
-            total: data.total,
-          }),
-        );
         onComplete({
           attemptId: attemptId.current,
-          answers: answers.current,
+          answers: answers.map(({ questionId, answer }) => ({ questionId, answer })),
           durationSeconds: Math.floor((event.timeStamp - startedAt.current) / 1000),
           moduleNumber: moduleConfig.moduleNumber,
-          lessonsTested: selectedLessonIds,
+          lessonsTested: perLessonBreakdown.map(({ lessonId }) => lessonId),
           questionCount: testQuestions.length,
-          score: scoreRef.current,
-          perLessonBreakdown: perLessonBreakdownArray,
+          score,
+          perLessonBreakdown,
         });
       }
     }
   };
-
-  const handleRetryTest = () => {
-    scoreRef.current = 0;
-    breakdownRef.current = {};
-    hasCalledOnCompleteRef.current = false;
-    setTestQuestions([]);
-    setCurrentQuestionIndex(0);
-    setScore(0);
-    setPerLessonBreakdown({});
-    setCurrentPhase("introduction");
-  };
-
-  const availableQuestions = filterQuestionsByLessonIds(
-    moduleConfig.questions,
-    selectedLessonIds,
-  ).length;
 
   return (
     <div className="max-w-4xl mx-auto p-6">
@@ -208,6 +175,7 @@ export default function PracticeTestEngine({ moduleConfig, onComplete }: Practic
         <CardContent>
           {currentPhase === "introduction" && (
             <div>
+              <p className="mb-2">This practice test is ungraded.</p>
               <p className="text-lg mb-6">{moduleConfig.phaseContent.introduction.body}</p>
 
               <div className="mb-6">
@@ -241,12 +209,18 @@ export default function PracticeTestEngine({ moduleConfig, onComplete }: Practic
                 <Input
                   id="question-count"
                   type="number"
-                  min={1}
+                  min={availableQuestions > 0 ? 1 : 0}
                   max={availableQuestions}
-                  value={questionCount}
+                  disabled={availableQuestions === 0}
+                  value={questionCount === 0 ? "" : Math.min(questionCount, availableQuestions)}
                   onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                     setQuestionCount(
-                      Math.max(1, Math.min(parseInt(e.target.value) || 1, availableQuestions)),
+                      e.target.value === ""
+                        ? 0
+                        : Math.max(
+                            1,
+                            Math.min(Math.trunc(e.target.valueAsNumber), availableQuestions),
+                          ),
                     )
                   }
                 />
@@ -255,7 +229,7 @@ export default function PracticeTestEngine({ moduleConfig, onComplete }: Practic
               <div className="flex justify-end">
                 <Button
                   onClick={handleStartTest}
-                  disabled={selectedLessonIds.length === 0 || availableQuestions === 0}
+                  disabled={availableQuestions === 0 || questionCount === 0}
                 >
                   {moduleConfig.messaging.startTest}
                 </Button>
@@ -263,7 +237,7 @@ export default function PracticeTestEngine({ moduleConfig, onComplete }: Practic
             </div>
           )}
 
-          {currentPhase === "assessment" && testQuestions.length > 0 && (
+          {currentPhase === "assessment" && current && (
             <div>
               <div className="mb-6">
                 <Badge variant="secondary">
@@ -272,46 +246,34 @@ export default function PracticeTestEngine({ moduleConfig, onComplete }: Practic
                     .replace("{total}", String(testQuestions.length))}
                 </Badge>
               </div>
-              <h3 className="text-lg font-semibold mb-4">
-                {testQuestions[currentQuestionIndex].original.prompt}
-              </h3>
+              <h3 className="text-lg font-semibold mb-4">{current.prompt}</h3>
               <div className="space-y-3 mb-6">
-                {testQuestions[currentQuestionIndex].question.choices.map((option, index) => {
-                  const isCorrectAnswer =
-                    option ===
-                    testQuestions[currentQuestionIndex].question.choices[
-                      testQuestions[currentQuestionIndex].question.correctIndex
-                    ];
-                  return (
-                    <Button
-                      key={index}
-                      variant="secondary"
-                      className={`w-full justify-start text-left ${
-                        hasSeenFeedback && isCorrectAnswer
-                          ? "bg-green-100 border-green-500 border-2"
-                          : ""
-                      } ${hasSeenFeedback && !isCorrectAnswer ? "opacity-50" : ""}`}
-                      onClick={() => handleAnswerQuestion(option)}
-                      disabled={hasSeenFeedback}
-                    >
-                      {option}
-                    </Button>
-                  );
-                })}
-              </div>
-              {hasSeenFeedback && (
-                <div className="mb-4">
-                  <div
-                    className={`text-lg font-semibold mb-2 ${
-                      lastAnswerCorrect ? "text-green-600" : "text-red-600"
+                {current.choices.map((option) => (
+                  <Button
+                    key={option}
+                    variant="secondary"
+                    className={`h-auto w-full whitespace-normal justify-start text-left ${
+                      feedback?.correctAnswer === option ? "border-2 border-green-600" : ""
                     }`}
+                    onClick={() => void handleAnswerQuestion(option)}
+                    disabled={checking || !!feedback}
                   >
-                    {lastAnswerCorrect
-                      ? moduleConfig.phaseContent.assessment.correctFeedback
-                      : moduleConfig.phaseContent.assessment.incorrectFeedback}
-                  </div>
-                  <div className="text-sm text-gray-600 mb-4">
-                    {testQuestions[currentQuestionIndex].original.explanation}
+                    {option}
+                  </Button>
+                ))}
+              </div>
+              {checking && <p role="status">Checking your answer…</p>}
+              {checkFailed && <p role="alert">We could not check your answer. Try again.</p>}
+              {feedback && (
+                <div className="mb-4">
+                  <div role="status" className="mb-4">
+                    <p className="text-lg font-semibold mb-2">
+                      {feedback.correct
+                        ? moduleConfig.phaseContent.assessment.correctFeedback
+                        : moduleConfig.phaseContent.assessment.incorrectFeedback}
+                    </p>
+                    {!feedback.correct && <p>The correct answer is {feedback.correctAnswer}.</p>}
+                    <p className="text-sm text-muted-foreground">{feedback.explanation}</p>
                   </div>
                   <Button onClick={handleContinueQuestion}>
                     {moduleConfig.phaseContent.assessment.continueButton}
@@ -340,8 +302,8 @@ export default function PracticeTestEngine({ moduleConfig, onComplete }: Practic
                   {moduleConfig.phaseContent.closing.perLessonBreakdownLabel}
                 </h3>
                 <div className="space-y-2">
-                  {Object.entries(perLessonBreakdown).map(([lessonId, data]) => (
-                    <div key={lessonId} className="flex justify-between">
+                  {perLessonBreakdown.map((data) => (
+                    <div key={data.lessonId} className="flex justify-between">
                       <span>{data.lessonTitle}</span>
                       <span>
                         {data.correct}/{data.total}
@@ -351,7 +313,7 @@ export default function PracticeTestEngine({ moduleConfig, onComplete }: Practic
                 </div>
               </div>
               <div className="flex gap-2">
-                <Button variant="secondary" onClick={handleRetryTest}>
+                <Button variant="secondary" onClick={() => setCurrentPhase("introduction")}>
                   {moduleConfig.phaseContent.closing.retryButton}
                 </Button>
               </div>

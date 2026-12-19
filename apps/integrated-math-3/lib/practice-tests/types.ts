@@ -4,7 +4,7 @@
  * Version: practice-test.contract.v1
  *
  * This module defines types for the practice test engine which provides
- * summative assessment experiences with lesson-scoped question selection,
+ * ungraded practice with lesson-scoped question selection,
  * timed testing, immediate feedback, and persistent scores.
  */
 
@@ -63,6 +63,13 @@ export type PracticeTestModuleConfig = {
   questions: PracticeTestQuestion[];
   phaseContent: PracticeTestPhaseContent;
   messaging: PracticeTestMessaging;
+};
+
+/** The server keeps the answer keys until the student submits an option. */
+export type StudentPracticeTestConfig = Omit<PracticeTestModuleConfig, "questions"> & {
+  questions: Array<
+    Pick<PracticeTestQuestion, "id" | "lessonId" | "prompt"> & { choices: string[] }
+  >;
 };
 
 export type PracticeTestAnswer = {

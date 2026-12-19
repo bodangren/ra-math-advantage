@@ -4,10 +4,10 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import PracticeTestEngine from "@/components/student/PracticeTestEngine";
-import type { PracticeTestModuleConfig } from "@/lib/practice-tests/types";
+import type { StudentPracticeTestConfig } from "@/lib/practice-tests/types";
 
 interface PracticeTestPageClientProps {
-  moduleConfig: PracticeTestModuleConfig;
+  moduleConfig: StudentPracticeTestConfig;
 }
 
 /**

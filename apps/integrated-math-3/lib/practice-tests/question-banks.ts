@@ -15,10 +15,10 @@ import type { PracticeTestQuestion, PracticeTestModuleConfig } from "./types";
  * const filtered = filterQuestionsByLessonIds(questions, ['lesson-1-1', 'lesson-1-2']);
  * ```
  */
-export function filterQuestionsByLessonIds(
-  questions: PracticeTestQuestion[],
+export function filterQuestionsByLessonIds<T extends { lessonId: string }>(
+  questions: T[],
   lessonIds: string[],
-): PracticeTestQuestion[] {
+): T[] {
   const lessonIdSet = new Set(lessonIds);
   return questions.filter((q) => lessonIdSet.has(q.lessonId));
 }
@@ -35,10 +35,7 @@ export function filterQuestionsByLessonIds(
  * // Returns 5 randomly selected questions
  * ```
  */
-export function drawRandomQuestions(
-  questions: PracticeTestQuestion[],
-  count: number,
-): PracticeTestQuestion[] {
+export function drawRandomQuestions<T>(questions: T[], count: number): T[] {
   if (count <= 0) return [];
   if (questions.length === 0) return [];
 

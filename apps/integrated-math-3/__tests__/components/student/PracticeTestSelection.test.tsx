@@ -1,76 +1,38 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { PracticeTestSelection } from "@/components/student/PracticeTestSelection";
+import StudyHubPage from "@/app/student/study/page";
+import PracticeTestsHubPage from "@/app/student/study/practice-tests/page";
 
-vi.mock("@/lib/practice-tests/question-banks", () => ({
-  getModuleConfig: (moduleNumber: number) => ({
-    moduleNumber,
-    title: `Module ${moduleNumber}`,
-    description: `Description for module ${moduleNumber}`,
-    lessons: [],
-    questions: [],
-    phaseContent: {
-      introduction: { heading: "", body: "" },
-      assessment: {
-        questionNumberLabel: "",
-        correctFeedback: "",
-        incorrectFeedback: "",
-        continueButton: "",
-      },
-      closing: {
-        heading: "",
-        scoreLabel: "",
-        perLessonBreakdownLabel: "",
-        retryButton: "",
-        backToModulesButton: "",
-      },
-    },
-    messaging: {
-      selectLessons: "",
-      questionCountLabel: "",
-      questionCountPlaceholder: "",
-      startTest: "Start Practice Test",
-      noQuestionsAvailable: "",
-    },
-  }),
-}));
+const requireStudent = vi.hoisted(() => vi.fn(async () => ({ username: "student" })));
+vi.mock("@/lib/auth/server", () => ({ requireStudentSessionClaims: requireStudent }));
 
-describe("PracticeTestSelection", () => {
-  it("renders heading and subheading", () => {
-    render(<PracticeTestSelection />);
-
-    expect(screen.getByText("Practice Tests")).toBeInTheDocument();
-    expect(screen.getByText("Select a module to test your knowledge.")).toBeInTheDocument();
+describe("Practice test selection", () => {
+  it("links to ungraded practice from the student Study Hub", async () => {
+    render(await StudyHubPage());
+    expect(screen.getByRole("link", { name: /Practice Tests/i })).toHaveAttribute(
+      "href",
+      "/student/study/practice-tests",
+    );
   });
 
-  it("renders 9 module cards", () => {
-    render(<PracticeTestSelection />);
-
-    for (let i = 1; i <= 9; i++) {
-      expect(screen.getByText(`Module ${i}`)).toBeInTheDocument();
-    }
-  });
-
-  it("links each card to the correct module test page", () => {
-    render(<PracticeTestSelection />);
-
-    for (let i = 1; i <= 9; i++) {
-      const link = screen.getByRole("link", { name: new RegExp(`Module ${i}`, "i") });
-      expect(link).toHaveAttribute("href", `/student/study/practice-tests/${i}`);
-    }
-  });
-
-  it("renders CTA buttons on each card", () => {
-    render(<PracticeTestSelection />);
-
-    const buttons = screen.getAllByRole("button", { name: /Start Practice Test/i });
-    expect(buttons).toHaveLength(9);
-  });
-
-  it("renders back to study hub link", () => {
-    render(<PracticeTestSelection />);
-
-    const backLink = screen.getByRole("link", { name: /Back to Study Hub/i });
-    expect(backLink).toHaveAttribute("href", "/student/study");
+  it("loads the registered modules without a prior test visit", async () => {
+    requireStudent.mockClear();
+    render(await PracticeTestsHubPage());
+    expect(requireStudent).toHaveBeenCalledWith("/auth/login");
+    expect(screen.getByRole("heading", { name: "Practice Tests" })).toBeInTheDocument();
+    expect(screen.getByText(/ungraded/i)).toBeInTheDocument();
+    const links = screen.getAllByRole("link", { name: /Start Test/i });
+    expect(links).toHaveLength(9);
+    expect(links[0]).toHaveTextContent("Quadratic Functions and Complex Numbers");
+    expect(links[8]).toHaveTextContent("Trigonometric Functions");
+    links.forEach((link, index) => {
+      expect(link).toHaveTextContent(`Module ${index + 1}`);
+      expect(link).toHaveAttribute("href", `/student/study/practice-tests/${index + 1}`);
+      expect(link.querySelector("button")).toBeNull();
+    });
+    expect(screen.getByRole("link", { name: /Back to Study Hub/i })).toHaveAttribute(
+      "href",
+      "/student/study",
+    );
   });
 });

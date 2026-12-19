@@ -66,6 +66,34 @@ it("grades the answers and creates one result and one session across retries", a
   expect(ctx.rows.filter((row) => row.table === "practice_test_results")).toHaveLength(2);
 });
 
+it("scores only the selected questions and writes no grades or mastery records", async () => {
+  const ctx = database();
+  const [first, second] = module1.questions;
+  const result = await (completePracticeTest as unknown as Handler)._handler(ctx, {
+    userId: "student-1",
+    attemptId: "short-attempt",
+    moduleNumber: 1,
+    answers: [
+      { questionId: first.id, answer: first.correctAnswer },
+      { questionId: second.id, answer: second.distractors[0] },
+    ],
+    durationSeconds: 45,
+  });
+  expect(result).toMatchObject({ score: 1, questionCount: 2 });
+  expect(ctx.rows).toMatchObject([
+    {
+      table: "practice_test_results",
+      lessonsTested: [first.lessonId],
+      perLessonBreakdown: [{ correct: 1, total: 2 }],
+    },
+    {
+      table: "study_sessions",
+      activityType: "practice_test",
+      results: { itemsSeen: 2, itemsCorrect: 1, itemsIncorrect: 1 },
+    },
+  ]);
+});
+
 it("limits login attempts across calls and resets an expired window", async () => {
   vi.useFakeTimers();
   vi.setSystemTime(new Date("2026-09-01T00:00:00Z"));
