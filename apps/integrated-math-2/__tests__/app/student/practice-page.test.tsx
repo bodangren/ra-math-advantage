@@ -1,3 +1,4 @@
+import { fireEvent, render, screen } from "@testing-library/react";
 import { it, expect, vi } from "vitest";
 const q = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/auth/server", () => ({ requireStudentSessionClaims: async () => ({ sub: "s" }) }));
@@ -11,14 +12,38 @@ vi.mock("@/lib/convex/server", () => ({
   },
 }));
 vi.mock("@/components/student/PerpendicularBisectorPilot", () => ({
-  PerpendicularBisectorPilot: () => null,
+  PerpendicularBisectorPilot: () => <input aria-label="Pilot answer" />,
 }));
 vi.mock("@/components/student/TriangleOrderingPractice", () => ({
-  TriangleOrderingPractice: () => null,
+  TriangleOrderingPractice: () => <input aria-label="Triangle answer" />,
 }));
 import Page from "@/app/student/practice/page";
 it("loads both bounded practices", async () => {
   q.mockResolvedValue([]);
   expect(await Page()).toBeTruthy();
   expect(q).toHaveBeenCalledTimes(2);
+});
+it("remounts only the pilot when its Independent question changes", async () => {
+  const independent = {
+    mode: "independent_practice",
+    attemptNumber: 3,
+    prompt: "Original",
+    activityId: "i",
+  };
+  q.mockImplementation(async (key) => (key === "p" ? [{ ...independent }] : []));
+  const page = render(await Page());
+  const fill = (label: string, value: string) =>
+    fireEvent.change(screen.getByLabelText(label), { target: { value } });
+  fill("Triangle answer", "keep");
+  fill("Pilot answer", "keep this question");
+  page.rerender(await Page());
+  expect(screen.getByLabelText("Pilot answer")).toHaveValue("keep this question");
+  independent.attemptNumber++;
+  page.rerender(await Page());
+  expect(screen.getByLabelText("Pilot answer")).toHaveValue("");
+  fill("Pilot answer", "on another tab");
+  independent.prompt = "Updated question";
+  page.rerender(await Page());
+  expect(screen.getByLabelText("Pilot answer")).toHaveValue("");
+  expect(screen.getByLabelText("Triangle answer")).toHaveValue("keep");
 });

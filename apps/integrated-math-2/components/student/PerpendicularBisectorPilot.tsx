@@ -1,11 +1,14 @@
 "use client";
 import { useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { gradeQuestion } from "@/lib/practice/question";
 
 type Item = {
   activityId: string;
   mode: "worked_example" | "guided_practice" | "independent_practice";
   prompt: string;
+  attemptNumber?: number;
+  lastQuestion?: boolean;
   answer?: number;
   hint?: string;
   stepPrompts?: string[];
@@ -86,7 +89,25 @@ function DistanceReview() {
 }
 
 export function PerpendicularBisectorPilot({ items }: { items: Item[] }) {
-  const [index, setIndex] = useState(0),
+  return <PracticeSequence items={items} />;
+}
+
+function PracticeSequence({
+  items,
+  onReviewComplete,
+}: {
+  items: Item[];
+  onReviewComplete?: () => void;
+}) {
+  const router = useRouter();
+  const [index, setIndex] = useState(() =>
+      Math.max(
+        0,
+        items.findIndex(
+          (item) => item.mode === "independent_practice" && (item.attemptNumber ?? 1) > 1,
+        ),
+      ),
+    ),
     [answer, setAnswer] = useState(""),
     [message, setMessage] = useState(""),
     [hintsUsed, setHintsUsed] = useState(0),
@@ -96,18 +117,65 @@ export function PerpendicularBisectorPilot({ items }: { items: Item[] }) {
     item = items[index];
   const pendingRef = useRef(false);
   const [isSaving, setIsSaving] = useState(false);
+  const [attemptNumber, setAttemptNumber] = useState(item?.attemptNumber ?? 1);
+  const [offerNewProblem, setOfferNewProblem] = useState(false);
+  const [conflict, setConflict] = useState(false);
+  const [reviewing, setReviewing] = useState(false);
+  const [reviewAssisted, setReviewAssisted] = useState(false);
+  const [independentStarted, setIndependentStarted] = useState(false);
+  const lastQuestion = items.find((entry) => entry.mode === "independent_practice")?.lastQuestion;
+  const lessonExamples = items.filter((entry) => entry.mode !== "independent_practice");
+  const newProblemButton =
+    offerNewProblem &&
+    (lastQuestion && !conflict ? (
+      <p>No new problem is available.</p>
+    ) : (
+      <button
+        type="button"
+        className="btn-secondary"
+        disabled={isSaving}
+        onClick={() => {
+          if (conflict && item) {
+            keys.current.delete(item.activityId);
+            setAttemptNumber(item.attemptNumber ?? 1);
+            setConflict(false);
+            setMessage("");
+            setOfferNewProblem(missed);
+          }
+          router.refresh();
+        }}
+      >
+        {conflict ? "Refresh current problem" : "Try a new problem"}
+      </button>
+    ));
+  if (reviewing)
+    return (
+      <section aria-label="Worked and Guided examples" className="space-y-3">
+        <PracticeSequence items={lessonExamples} onReviewComplete={() => setReviewing(false)} />
+      </section>
+    );
   if (!item)
     return (
-      <p role="status">
-        {items.length ? message || "Practice complete." : "This practice is not available."}
-      </p>
+      <>
+        <p role="status">
+          {items.length ? message || "Practice complete." : "This practice is not available."}
+        </p>
+        {newProblemButton}
+      </>
     );
   async function submit(rawResponse: string) {
     if (pendingRef.current) return;
     pendingRef.current = true;
     setIsSaving(true);
     try {
-      const body = JSON.stringify({ rawResponse, hintsUsed, revealStepsSeen: 0 });
+      const independent = item.mode === "independent_practice";
+      const assistance = hintsUsed + Number(independent && reviewAssisted);
+      const body = JSON.stringify({
+        rawResponse,
+        hintsUsed: assistance,
+        revealStepsSeen: 0,
+        ...(independent && { attemptNumber, prompt: item.prompt }),
+      });
       let request = keys.current.get(item.activityId);
       if (!request || request.body !== body) {
         request = { key: crypto.randomUUID(), body };
@@ -121,12 +189,18 @@ export function PerpendicularBisectorPilot({ items }: { items: Item[] }) {
           body,
         },
       );
+      if (independent && response.status === 409) {
+        setOfferNewProblem(true);
+        setConflict(true);
+        throw new Error("Refresh your practice to get the current problem.");
+      }
       if (!response.ok) throw new Error("Your response was not saved. Submit it again.");
       const result = (await response.json()) as {
         kind?: string;
         score?: number;
         maxScore?: number;
         feedback?: string;
+        evidencePersisted?: boolean;
       };
       if (item.mode === "worked_example") {
         if (result.kind !== "acknowledged") throw new Error("The server response is invalid.");
@@ -137,25 +211,37 @@ export function PerpendicularBisectorPilot({ items }: { items: Item[] }) {
           (result.score !== 0 && result.score !== 1)
         )
           throw new Error("The server response is invalid.");
+        if (independent) setAttemptNumber((value) => value + 1);
         if (result.score < result.maxScore) {
           keys.current.delete(item.activityId);
           if (item.mode === "guided_practice") setGuidedAttempted(true);
-          else setMissed(true);
+          else {
+            setMissed(true);
+            setOfferNewProblem(true);
+          }
           setMessage(result.feedback ?? "Check your answer and try again.");
           return;
         }
       }
       keys.current.delete(item.activityId);
+      const uncredited =
+        independent && (missed || assistance > 0 || result.evidencePersisted !== true);
+      setOfferNewProblem(uncredited);
+      if (uncredited && assistance > 0) {
+        setMessage("Correct with help. This answer does not count toward independent mastery.");
+      } else if (uncredited && missed) {
+        setMessage("Your corrected answer does not count toward independent mastery.");
+      } else if (uncredited) {
+        setMessage("Correct. This answer does not count toward independent mastery.");
+      } else {
+        setMessage("");
+      }
       setMissed(false);
       setAnswer("");
       setHintsUsed(0);
       setGuidedAttempted(false);
-      setMessage(
-        item.mode === "independent_practice" && hintsUsed > 0
-          ? "Correct with help. This answer does not count toward independent mastery."
-          : "",
-      );
       setIndex((value) => value + 1);
+      if (index + 1 === items.length) onReviewComplete?.();
     } finally {
       pendingRef.current = false;
       setIsSaving(false);
@@ -166,7 +252,33 @@ export function PerpendicularBisectorPilot({ items }: { items: Item[] }) {
   return (
     <section className="card-surface p-6 space-y-4">
       <h2>{item.mode.replaceAll("_", " ")}</h2>
+      {onReviewComplete && (
+        <button
+          type="button"
+          className="btn-secondary"
+          disabled={isSaving}
+          onClick={onReviewComplete}
+        >
+          Return to Independent practice
+        </button>
+      )}
       <p>{item.prompt}</p>
+      {item.mode === "independent_practice" && lessonExamples.length > 0 && (
+        <>
+          {independentStarted && <p>Reviewing the examples now counts as help on this problem.</p>}
+          <button
+            type="button"
+            className="btn-secondary"
+            disabled={isSaving}
+            onClick={() => {
+              if (independentStarted) setReviewAssisted(true);
+              setReviewing(true);
+            }}
+          >
+            Review Worked and Guided examples
+          </button>
+        </>
+      )}
       {item.mode === "worked_example" ? (
         <>
           <p>Answer: {item.answer}</p>
@@ -201,7 +313,11 @@ export function PerpendicularBisectorPilot({ items }: { items: Item[] }) {
             id={item.activityId}
             disabled={isSaving}
             value={answer}
-            onChange={(event) => setAnswer(event.target.value)}
+            onChange={(event) => {
+              if (item.mode === "independent_practice" && event.target.value.trim())
+                setIndependentStarted(true);
+              setAnswer(event.target.value);
+            }}
             className="input-field"
           />
           {item.mode === "guided_practice" && hints.length ? (
@@ -218,7 +334,7 @@ export function PerpendicularBisectorPilot({ items }: { items: Item[] }) {
           ))}
           <button
             className="btn-primary"
-            disabled={isSaving || !answer.trim()}
+            disabled={isSaving || conflict || !answer.trim()}
             onClick={() => void submit(answer).catch((error) => setMessage(error.message))}
           >
             Check answer
@@ -226,6 +342,13 @@ export function PerpendicularBisectorPilot({ items }: { items: Item[] }) {
         </>
       )}
       <p role="status">{message}</p>
+      {missed && (
+        <p>
+          You can correct this answer for practice.
+          {!lastQuestion && " Use a new problem for independent mastery."}
+        </p>
+      )}
+      {newProblemButton}
       {missed && (
         <>
           <p>

@@ -47,6 +47,21 @@ function runtime(mode = "independent_practice") {
     lessons: [{ _id: "lesson", slug: "module-1-lesson-1" }],
     class_lessons: [],
   };
+  if (mode === "independent_practice") {
+    for (const [m, seed] of [
+      ["worked_example", 60],
+      ["guided_practice", 202],
+    ] as const) {
+      tables.activities.push({
+        ...tables.activities[0],
+        _id: m,
+        stableActivityId: nodeId + "." + m,
+        learningEvidenceMode: m,
+        generatorSeed: seed,
+        srsEligible: false,
+      });
+    }
+  }
   let sequence = 0;
   const db = {
     get: async (id: string) =>
@@ -62,7 +77,11 @@ function runtime(mode = "independent_practice") {
         },
       };
       const result = {
+        async *[Symbol.asyncIterator]() {
+          yield* selected;
+        },
         collect: async () => selected,
+        take: async (n: number) => selected.slice(0, n),
         unique: async () => {
           if (selected.length > 1) throw new Error("Non-unique query");
           return selected[0] ?? null;
@@ -104,6 +123,13 @@ function runtime(mode = "independent_practice") {
       userId,
       activityId,
       idempotencyKey: "key",
+      ...(mode === "independent_practice"
+        ? {
+            attemptNumber: 1,
+            prompt:
+              "D lies on the perpendicular bisector of AB. DA = (3x + 4) cm and DB = (5x - 10) cm. Find x.",
+          }
+        : {}),
       rawResponse: String(
         generatePerpendicularBisector({ nodeId, seed: 303, difficulty: 1 }).expectedAnswer.response,
       ),
@@ -113,6 +139,175 @@ function runtime(mode = "independent_practice") {
   };
 }
 describe("IM2 perpendicular-bisector pilot", () => {
+  it("projects fresh equations after a miss, protects stale tabs, and replays exact receipts", async () => {
+    const t = runtime();
+    const read = () => getApprovedPilotHandler(t.ctx as never, "student" as never, approved);
+    const save = (changes: Record<string, unknown>) =>
+      submitBoundedPracticeHandler(t.ctx as never, { ...t.args, ...changes } as never, approved);
+    const first = (await read())[2];
+    expect(first).toMatchObject({ attemptNumber: 1, prompt: t.args.prompt });
+    const wrong = await save({ rawResponse: "8" });
+    expect(wrong).toMatchObject({ score: 0, maxScore: 1 });
+    const next = (await read())[2];
+    expect(next).toMatchObject({
+      attemptNumber: 2,
+      prompt:
+        "D lies on the perpendicular bisector of AB. DA = (1x + 5) cm and DB = (4x - 7) cm. Find x.",
+    });
+    expect(next).not.toHaveProperty("seed");
+    expect(next).not.toHaveProperty("answer");
+    expect(await read()).toEqual(await read());
+    expect(await save({ rawResponse: "8" })).toEqual(wrong);
+    await expect(save({ rawResponse: "8", prompt: next.prompt })).rejects.toThrow(
+      "idempotency_conflict",
+    );
+    await expect(save({ rawResponse: "8", attemptNumber: 2 })).rejects.toThrow(
+      "idempotency_conflict",
+    );
+    await expect(save({ idempotencyKey: "old-tab" })).rejects.toThrow("stale_question");
+    await expect(
+      save({ idempotencyKey: "unbound", attemptNumber: undefined, prompt: undefined }),
+    ).rejects.toThrow("stale_question");
+    await expect(
+      save({ idempotencyKey: "edited", attemptNumber: 2, prompt: next.prompt + "0" }),
+    ).rejects.toThrow("stale_question");
+    expect(t.tables.activity_submissions).toHaveLength(1);
+    const fresh = {
+      rawResponse: "4",
+      idempotencyKey: "new",
+      attemptNumber: 2,
+      prompt: next.prompt,
+    };
+    const result = await save(fresh);
+    expect(result).toMatchObject({ score: 1, evidencePersisted: false });
+    expect(t.tables.activity_submissions[1].submissionData).toMatchObject({
+      seed: 440,
+      difficulty: 1,
+    });
+    expect(t.tables.activities[0].generatorSeed).toBe(303);
+    expect((await read())[2].prompt).not.toBe(next.prompt);
+    expect(await save({ rawResponse: "8" })).toEqual(wrong);
+    expect(await save(fresh)).toEqual(result);
+    expect(t.tables.activity_submissions).toHaveLength(2);
+    expect(t.tables.learning_evidence).toHaveLength(0);
+    t.tables.activities[1].approval = undefined;
+    expect(await read()).toEqual([]);
+    await expect(save({ idempotencyKey: "withdrawn", attemptNumber: 3 })).rejects.toThrow(
+      "unsupported_activity",
+    );
+  });
+
+  it("skips repeated instructional equations, including aliases at another difficulty", async () => {
+    const t = runtime();
+    const read = () => getApprovedPilotHandler(t.ctx as never, "student" as never, approved);
+    t.tables.activities[1].generatorSeed = 305;
+    t.tables.activities[1].generatorDifficulty = 0;
+    t.tables.activities[2].generatorSeed = 440;
+    const item = (await read())[2];
+    expect(item.prompt).toBe(
+      generatePerpendicularBisector({ nodeId, seed: 577, difficulty: 1 }).prompt,
+    );
+    await expect(submitPilotHandler(t.ctx as never, t.args as never, approved)).rejects.toThrow(
+      "stale_question",
+    );
+    expect(t.tables.activity_submissions).toHaveLength(0);
+  });
+
+  it("keeps the first seed as the boundary and allows practice corrections on the last question", async () => {
+    const t = runtime();
+    const read = () => getApprovedPilotHandler(t.ctx as never, "student" as never, approved);
+    const save = (changes: Record<string, unknown>) =>
+      submitPilotHandler(t.ctx as never, { ...t.args, ...changes } as never, approved);
+    await save({ rawResponse: "0" });
+    const original = t.tables.activity_submissions[0];
+    t.tables.activities[0].generatorSeed = 440;
+    // 29, 166 and 303 are consecutive positions in the same traversal.
+    t.tables.activity_submissions.push({
+      ...original,
+      _id: "penultimate",
+      attemptOrdinal: 957,
+      submissionData: { ...original.submissionData, seed: 29 },
+    });
+    const last = (await read())[2];
+    expect(last).toMatchObject({
+      attemptNumber: 958,
+      lastQuestion: true,
+      prompt: generatePerpendicularBisector({ nodeId, seed: 166, difficulty: 1 }).prompt,
+    });
+    await save({
+      prompt: last.prompt,
+      attemptNumber: 958,
+      idempotencyKey: "last",
+      rawResponse: "0",
+    });
+    expect(await read()).toEqual([]);
+    const correction = {
+      prompt: last.prompt,
+      attemptNumber: 959,
+      idempotencyKey: "fix",
+      rawResponse: "10",
+    };
+    expect(await save(correction)).toMatchObject({ score: 1, evidencePersisted: false });
+    expect(t.tables.activity_submissions.at(-1)?.submissionData.correction).toBe(true);
+    expect(await read()).toEqual([]);
+    await expect(save({ attemptNumber: 960, idempotencyKey: "repeat" })).rejects.toThrow(
+      "stale_question",
+    );
+    t.tables.activity_submissions.at(-1)!.submissionData.seed = -1;
+    expect(await read()).toEqual([]);
+  });
+
+  it("does not count old retries as different questions or credit an unrelated receipt", async () => {
+    const t = runtime();
+    const first = await submitPilotHandler(t.ctx as never, t.args as never, approved);
+    const submission = t.tables.activity_submissions[0];
+    t.tables.learning_evidence.push({
+      _id: "malformed",
+      learnerId: "student",
+      nodeId: "wrong-node",
+      submissionId: first.submissionId,
+      origin: "mastery_advantage",
+      mode: "guided_practice",
+      masteryBearing: true,
+    });
+    expect(await submitPilotHandler(t.ctx as never, t.args as never, approved)).toEqual(first);
+    for (let i = 2; i <= 960; i++)
+      t.tables.activity_submissions.push({
+        ...submission,
+        _id: "old" + i,
+        attemptOrdinal: i,
+        idempotencyKey: "old" + i,
+      });
+    const next = (await getApprovedPilotHandler(t.ctx as never, "student" as never, approved))[2];
+    expect(next).toMatchObject({
+      attemptNumber: 961,
+      prompt: generatePerpendicularBisector({ nodeId, seed: 440, difficulty: 1 }).prompt,
+    });
+  });
+
+  it("lets an earlier teacher introduction qualify fresh work after many confirmations", async () => {
+    const t = runtime();
+    for (let i = 0; i <= 1920; i++)
+      t.tables.learning_evidence.push({
+        _id: "teacher-" + i,
+        learnerId: "student",
+        nodeId,
+        submissionId: "intro-" + i,
+        activityId: nodeId + ".guided_practice",
+        attemptOrdinal: i + 1,
+        origin: "teacher_led",
+        mode: "guided_practice",
+        occurredAt: "2026-01-01T00:00:00.000Z",
+        idempotencyKey: "teacher-" + i,
+        masteryBearing: false,
+      });
+    expect(await submitPilotHandler(t.ctx as never, t.args as never, approved)).toMatchObject({
+      score: 1,
+      evidencePersisted: true,
+    });
+    expect(await getApprovedPilotHandler(t.ctx as never, "student" as never, approved)).toEqual([]);
+  });
+
   it("preserves the perpendicular-bisector node identity", () => {
     expect(nodeId).toBe("math.im2.skill.1.1.perpendicular-bisector-equidistance");
   });
@@ -322,14 +517,28 @@ describe("IM2 perpendicular-bisector pilot", () => {
       { ...t.args, rawResponse: "99", idempotencyKey: "wrong" } as never,
       approved,
     );
+    const same = await submitPilotHandler(
+      t.ctx as never,
+      { ...t.args, attemptNumber: 2, idempotencyKey: "correction" } as never,
+      approved,
+    );
+    expect(same).toMatchObject({ score: 1, evidencePersisted: false });
+    expect(t.tables.srs_review_log).toHaveLength(1);
     const right = await submitPilotHandler(
       t.ctx as never,
-      { ...t.args, idempotencyKey: "right" } as never,
+      {
+        ...t.args,
+        idempotencyKey: "right",
+        attemptNumber: 3,
+        prompt:
+          "D lies on the perpendicular bisector of AB. DA = (1x + 5) cm and DB = (4x - 7) cm. Find x.",
+        rawResponse: "4",
+      } as never,
       approved,
     );
     expect(wrong).toMatchObject({ score: 0, evidencePersisted: true });
     expect(right).toMatchObject({ score: 1, evidencePersisted: true });
-    expect(t.tables.activity_submissions.map((row) => row.attemptOrdinal)).toEqual([1, 2]);
+    expect(t.tables.activity_submissions.map((row) => row.attemptOrdinal)).toEqual([1, 2, 3]);
     expect(t.tables.learning_evidence).toHaveLength(3);
   });
 });
@@ -358,6 +567,7 @@ describe("IM2 real pilot evidence flow", () => {
         _id: mode,
         stableActivityId: `${nodeId}.${mode}`,
         learningEvidenceMode: mode,
+        generatorSeed: mode === "independent_practice" ? 303 : 60,
         srsEligible: mode === "independent_practice",
       })),
     );
@@ -417,6 +627,9 @@ describe("IM2 real pilot evidence flow", () => {
       ...t.args,
       activityId: "independent_practice",
       idempotencyKey: "independent-wrong",
+      prompt:
+        "D lies on the perpendicular bisector of AB. DA = (3x + 4) cm and DB = (5x - 10) cm. Find x.",
+      attemptNumber: 1,
       rawResponse: "5",
     };
     const wrong = await submitPilotHandler(t.ctx as never, independentArgs as never, approved);
@@ -433,8 +646,9 @@ describe("IM2 real pilot evidence flow", () => {
     ).rejects.toThrow("idempotency_conflict");
     const assisted = {
       ...independentArgs,
-      rawResponse: "4",
+      rawResponse: "7",
       hintsUsed: 1,
+      attemptNumber: 2,
       idempotencyKey: "after-distance-review",
     };
     const beforeHelp = structuredClone(t.tables.srs_cards);
@@ -467,6 +681,9 @@ describe("IM2 real pilot evidence flow", () => {
     const correctArgs = {
       ...independentArgs,
       rawResponse: "4",
+      attemptNumber: 3,
+      prompt:
+        "D lies on the perpendicular bisector of AB. DA = (1x + 5) cm and DB = (4x - 7) cm. Find x.",
       idempotencyKey: "independent-correct",
     };
     const correct = await submitPilotHandler(t.ctx as never, correctArgs as never, approved);
@@ -498,6 +715,7 @@ describe("IM2 real pilot evidence flow", () => {
         _id: mode,
         stableActivityId: `${nodeId}.${mode}`,
         learningEvidenceMode: mode,
+        generatorSeed: mode === "independent_practice" ? 303 : 60,
         srsEligible: mode === "independent_practice",
       })),
     );
@@ -508,7 +726,10 @@ describe("IM2 real pilot evidence flow", () => {
         ...t.args,
         activityId: "independent_practice",
         idempotencyKey: "early",
-        rawResponse: "4",
+        attemptNumber: 1,
+        prompt:
+          "D lies on the perpendicular bisector of AB. DA = (3x + 4) cm and DB = (5x - 10) cm. Find x.",
+        rawResponse: "7",
       } as never,
       approved,
     );
@@ -580,11 +801,29 @@ describe("IM2 real pilot evidence flow", () => {
         ...t.args,
         activityId: "independent_practice",
         idempotencyKey: "accepted",
+        attemptNumber: 2,
+        prompt:
+          "D lies on the perpendicular bisector of AB. DA = (1x + 5) cm and DB = (4x - 7) cm. Find x.",
         rawResponse: "4",
       } as never,
       approved,
     );
     expect(accepted).toMatchObject({ score: 1, evidencePersisted: true });
+    await expect(
+      submitPilotHandler(
+        t.ctx as never,
+        {
+          ...t.args,
+          activityId: "independent_practice",
+          rawResponse: "6",
+          attemptNumber: 3,
+          prompt:
+            "D lies on the perpendicular bisector of AB. DA = (3x + 2) cm and DB = (5x - 10) cm. Find x.",
+          idempotencyKey: "after-completion",
+        } as never,
+        approved,
+      ),
+    ).rejects.toThrow("stale_question");
     expect(await getApprovedPilotHandler(t.ctx as never, "student" as never, approved)).toEqual([]);
   });
 });

@@ -4,8 +4,8 @@ import {
   type MutationCtx,
   type QueryCtx,
 } from "./_generated/server";
-import { v } from "convex/values";
-import type { Id } from "./_generated/dataModel";
+import { ConvexError, v } from "convex/values";
+import type { Doc, Id } from "./_generated/dataModel";
 import { processReview } from "@math-platform/srs-engine";
 import {
   evaluateLearningEvidenceV1,
@@ -61,16 +61,7 @@ export const getProfileByUsername = internalQuery({
   },
 });
 
-export async function getApprovedPilotHandler(
-  ctx: QueryCtx,
-  userId?: Id<"profiles">,
-  publication: Publication = currentPublication,
-) {
-  if (!isPilotPublished(publication)) return [];
-  if (userId) {
-    const profile = await activeAccount(ctx, userId);
-    if (!profile || profile.role !== "student") return [];
-  }
+async function approvedPilotRows(ctx: QueryCtx) {
   const rows = await Promise.all(
     modes.map((mode) =>
       ctx.db
@@ -88,48 +79,185 @@ export async function getApprovedPilotHandler(
         row.learningEvidenceMode !== modes[index] ||
         row.componentKey !== "im2-question" ||
         row.generatorSeed === undefined ||
+        !Number.isSafeInteger(row.generatorSeed) ||
+        row.generatorSeed < 0 ||
+        row.generatorSeed >= 960 ||
+        !Number.isFinite(row.generatorDifficulty) ||
+        (row.generatorDifficulty ?? -1) < 0 ||
+        (row.generatorDifficulty ?? 2) > 1 ||
         row.generatorDifficulty === undefined,
     )
   )
-    return [];
-  if (userId) {
-    const independent = rows[2]!;
-    const completed = await ctx.db
-      .query("activity_submissions")
-      .withIndex("by_user_and_activity", (q) =>
-        q.eq("userId", userId).eq("activityId", independent!._id),
-      )
-      .collect();
-    const correct = completed.filter(
-      (row) => row.score !== undefined && row.maxScore !== undefined && row.score === row.maxScore,
-    );
-    const accepted = await Promise.all(
-      correct.map(async (submission) => {
-        const evidence = await ctx.db
-          .query("learning_evidence")
-          .withIndex("by_learner_and_submission_id", (q) =>
-            q.eq("learnerId", userId).eq("submissionId", submission._id),
-          )
-          .collect();
-        return evidence.some(
-          (row) =>
-            row.nodeId === nodeId &&
-            row.activityId === independent.stableActivityId &&
-            row.attemptOrdinal === submission.attemptOrdinal &&
-            row.origin === "mastery_advantage" &&
-            row.mode === "independent_practice" &&
-            row.masteryBearing === true,
-        );
-      }),
-    );
-    if (accepted.some(Boolean)) return [];
+    return null;
+  return rows as Doc<"activities">[];
+}
+
+async function lastPilotAttempt(
+  ctx: QueryCtx,
+  userId: Id<"profiles">,
+  activityId: Id<"activities">,
+) {
+  return ctx.db
+    .query("activity_submissions")
+    .withIndex("by_user_activity_attempt_ordinal", (q) =>
+      q.eq("userId", userId).eq("activityId", activityId),
+    )
+    .order("desc")
+    .first();
+}
+
+export function hasPilotReceipt(
+  row: Doc<"learning_evidence">,
+  submission: Doc<"activity_submissions">,
+) {
+  return (
+    row.learnerId === submission.userId &&
+    row.nodeId === nodeId &&
+    row.submissionId === submission._id &&
+    row.activityId === `${nodeId}.independent_practice` &&
+    row.attemptOrdinal === submission.attemptOrdinal &&
+    row.idempotencyKey === submission.idempotencyKey &&
+    row.origin === "mastery_advantage" &&
+    row.mode === "independent_practice" &&
+    submission.submissionData?.mode === row.mode &&
+    submission.submissionData.correction !== true &&
+    submission.submissionData.hintsUsed === 0 &&
+    submission.submissionData.revealStepsSeen === 0 &&
+    row.masteryBearing === true &&
+    submission.maxScore === 1 &&
+    (submission.score === 0 || submission.score === 1) &&
+    row.gradedEvidence?.score === submission.score &&
+    row.gradedEvidence?.maxScore === submission.maxScore &&
+    row.gradedEvidence?.isCorrect === (submission.score === 1)
+  );
+}
+
+async function pilotEvidence(ctx: QueryCtx, userId: Id<"profiles">, key?: string) {
+  // Keep just the introduction, any conflicting key and possible completion receipts.
+  const history = ctx.db
+    .query("learning_evidence")
+    .withIndex("by_learner_and_node", (q) => q.eq("learnerId", userId).eq("nodeId", nodeId));
+  const rows: Doc<"learning_evidence">[] = [];
+  let introduction: Doc<"learning_evidence"> | undefined;
+  for await (const row of history) {
+    if (
+      row.origin === "teacher_led" &&
+      (!introduction || Date.parse(row.occurredAt) < Date.parse(introduction.occurredAt))
+    )
+      introduction = row;
+    if (
+      row.idempotencyKey === key ||
+      (row.mode === "independent_practice" &&
+        row.origin === "mastery_advantage" &&
+        row.masteryBearing === true &&
+        row.gradedEvidence?.isCorrect === true)
+    )
+      rows.push(row);
   }
+  if (introduction && introduction.idempotencyKey !== key) rows.push(introduction);
+  return rows;
+}
+
+function pilotPrompt(row: Doc<"activities">, seed: number, difficulty = row.generatorDifficulty!) {
+  return projectPerpendicularBisector(
+    { nodeId, seed, difficulty },
+    "independent_practice",
+    String(row._id),
+  ).prompt;
+}
+
+async function nextIndependentQuestion(
+  ctx: QueryCtx,
+  rows: Doc<"activities">[],
+  prior: Doc<"activity_submissions"> | null,
+  evidence: Doc<"learning_evidence">[],
+) {
+  const independent = rows[2];
+  for (const receipt of evidence) {
+    if (receipt.origin !== "mastery_advantage" || receipt.gradedEvidence?.isCorrect !== true)
+      continue;
+    const submission = await ctx.db.get(receipt.submissionId);
+    if (submission?.activityId === independent._id && hasPilotReceipt(receipt, submission))
+      return null;
+  }
+  let base = independent.generatorSeed!;
+  if (prior) {
+    // Keep the original stopping point if the approved starting seed changes.
+    const first = await ctx.db
+      .query("activity_submissions")
+      .withIndex("by_user_activity_attempt_ordinal", (q) =>
+        q.eq("userId", prior.userId).eq("activityId", independent._id),
+      )
+      .first();
+    for (const record of [first, prior]) {
+      const saved = record?.submissionData;
+      if (
+        !record ||
+        !Number.isSafeInteger(saved?.seed) ||
+        saved.seed < 0 ||
+        saved.seed >= 960 ||
+        saved.mode !== "independent_practice" ||
+        (saved.difficulty !== undefined && saved.difficulty !== independent.generatorDifficulty) ||
+        !Number.isSafeInteger(record.attemptOrdinal) ||
+        (record.attemptOrdinal ?? 0) < 1 ||
+        record.maxScore !== 1 ||
+        (record.score !== 0 && record.score !== 1)
+      )
+        return null;
+    }
+    base = first!.submissionData.seed;
+  }
+  // 137 and 960 are coprime. Change coefficients as well as the solution before repeating.
+  const advance = (seed: number) => (seed + 137) % 960;
+  const instruction = rows.slice(0, 2).map((row) => pilotPrompt(row, row.generatorSeed!));
+  function available(seed: number): number | null {
+    while (instruction.includes(pilotPrompt(independent, seed))) {
+      seed = advance(seed);
+      if (seed === base) return null;
+    }
+    return seed;
+  }
+  const start = prior ? advance(prior.submissionData.seed) : base;
+  const seed = prior && start === base ? null : available(start);
+  const lastQuestion =
+    seed !== null && (advance(seed) === base || available(advance(seed)) === null);
+  return { seed, lastQuestion };
+}
+
+export async function getApprovedPilotHandler(
+  ctx: QueryCtx,
+  userId?: Id<"profiles">,
+  publication: Publication = currentPublication,
+) {
+  if (!isPilotPublished(publication)) return [];
+  if (userId) {
+    const profile = await activeAccount(ctx, userId);
+    if (!profile || profile.role !== "student") return [];
+  }
+  const rows = await approvedPilotRows(ctx);
+  if (!rows) return [];
+  const prior = userId ? await lastPilotAttempt(ctx, userId, rows[2]._id) : null;
+  const question = await nextIndependentQuestion(
+    ctx,
+    rows,
+    prior,
+    userId ? await pilotEvidence(ctx, userId) : [],
+  );
+  if (!question || question.seed === null) return [];
+  const { seed, lastQuestion } = question;
   return rows.map((row) => ({
-    stableActivityId: row!.stableActivityId!,
+    stableActivityId: row.stableActivityId!,
+    ...(row.learningEvidenceMode === "independent_practice"
+      ? { attemptNumber: (prior?.attemptOrdinal ?? 0) + 1, ...(lastQuestion && { lastQuestion }) }
+      : {}),
     ...projectPerpendicularBisector(
-      { nodeId, seed: row!.generatorSeed!, difficulty: row!.generatorDifficulty! },
-      row!.learningEvidenceMode!,
-      String(row!._id),
+      {
+        nodeId,
+        seed: row.learningEvidenceMode === "independent_practice" ? seed : row.generatorSeed!,
+        difficulty: row.generatorDifficulty!,
+      },
+      row.learningEvidenceMode!,
+      String(row._id),
     ),
   }));
 }
@@ -142,6 +270,8 @@ const pilotItemValidator = v.object({
     v.literal("independent_practice"),
   ),
   prompt: v.string(),
+  attemptNumber: v.optional(v.number()),
+  lastQuestion: v.optional(v.boolean()),
   answer: v.optional(v.number()),
   hint: v.optional(v.string()),
   solutionSteps: v.optional(
@@ -168,6 +298,8 @@ type SubmitArgs = {
   activityId: Id<"activities">;
   idempotencyKey: string;
   rawResponse: string;
+  attemptNumber?: number;
+  prompt?: string;
   hintsUsed: number;
   revealStepsSeen: number;
 };
@@ -375,7 +507,15 @@ export async function submitPilotHandler(
   publication: Publication = currentPublication,
 ) {
   const key = args.idempotencyKey.trim();
-  if (!key || args.rawResponse.length > 128) throw new Error("invalid_submission");
+  if (
+    !key ||
+    args.rawResponse.length > 128 ||
+    !Number.isSafeInteger(args.hintsUsed) ||
+    args.hintsUsed < 0 ||
+    !Number.isSafeInteger(args.revealStepsSeen) ||
+    args.revealStepsSeen < 0
+  )
+    throw new Error("invalid_submission");
   const [profile, activity] = await Promise.all([
     activeAccount(ctx, args.userId),
     ctx.db.get(args.activityId),
@@ -393,6 +533,11 @@ export async function submitPilotHandler(
     !activity.learningEvidenceMode
   )
     throw new Error("unsupported_activity");
+  const independent = activity.learningEvidenceMode === "independent_practice";
+  if (!independent && (args.prompt !== undefined || args.attemptNumber !== undefined))
+    throw new Error("invalid_submission");
+  const rows = independent ? await approvedPilotRows(ctx) : null;
+  if (independent && rows?.[2]._id !== activity._id) throw new Error("unsupported_activity");
   const existing = await ctx.db
     .query("activity_submissions")
     .withIndex("by_user_activity_idempotency_key", (q) =>
@@ -405,13 +550,21 @@ export async function submitPilotHandler(
       hintsUsed?: unknown;
       revealStepsSeen?: unknown;
       mode?: unknown;
+      seed?: number;
+      difficulty?: number;
     };
+    const bound = independent && stored.difficulty !== undefined;
     if (
+      (bound
+        ? args.attemptNumber !== existing.attemptOrdinal ||
+          stored.seed === undefined ||
+          args.prompt !== pilotPrompt(activity, stored.seed, stored.difficulty)
+        : args.attemptNumber !== undefined || args.prompt !== undefined) ||
       stored.rawResponse !== args.rawResponse ||
       stored.hintsUsed !== args.hintsUsed ||
       stored.revealStepsSeen !== args.revealStepsSeen
     )
-      throw new Error("idempotency_conflict");
+      throw new ConvexError("idempotency_conflict");
     if (stored.mode === "worked_example")
       return {
         kind: "acknowledged" as const,
@@ -423,8 +576,8 @@ export async function submitPilotHandler(
       .withIndex("by_learner_and_submission_id", (q) =>
         q.eq("learnerId", args.userId).eq("submissionId", existing._id),
       )
-      .collect();
-    const evidence = evidenceRows.find((row) => row.origin === "mastery_advantage");
+      .take(2);
+    const evidence = evidenceRows.find((row) => hasPilotReceipt(row, existing));
     return {
       kind: "graded" as const,
       submissionId: existing._id,
@@ -434,20 +587,37 @@ export async function submitPilotHandler(
       evidencePersisted: evidence !== undefined,
     };
   }
-  const prior = await ctx.db
-    .query("activity_submissions")
-    .withIndex("by_user_activity_attempt_ordinal", (q) =>
-      q.eq("userId", args.userId).eq("activityId", args.activityId),
-    )
-    .order("desc")
-    .first();
-  const attemptOrdinal = (prior?.attemptOrdinal ?? 0) + 1,
-    now = Date.now();
+  const prior = await lastPilotAttempt(ctx, args.userId, args.activityId);
+  const attemptOrdinal = (prior?.attemptOrdinal ?? 0) + 1;
+  let seed = activity.generatorSeed;
+  let correction = false;
+  const history =
+    activity.learningEvidenceMode === "worked_example"
+      ? []
+      : await pilotEvidence(ctx, args.userId, key);
+  if (rows) {
+    const question = await nextIndependentQuestion(ctx, rows, prior, history);
+    if (!question || args.attemptNumber !== attemptOrdinal) throw new ConvexError("stale_question");
+    if (question.seed !== null && args.prompt === pilotPrompt(activity, question.seed)) {
+      seed = question.seed;
+    } else if (
+      prior?.score === 0 &&
+      prior.submissionData.difficulty === activity.generatorDifficulty &&
+      args.prompt === pilotPrompt(activity, prior.submissionData.seed)
+    ) {
+      // A correction checks the original equation. Only a fresh question can yield new evidence.
+      seed = prior.submissionData.seed;
+      correction = true;
+    } else throw new ConvexError("stale_question");
+  }
+  const now = Date.now();
   const submissionData = {
     rawResponse: args.rawResponse,
     hintsUsed: args.hintsUsed,
     revealStepsSeen: args.revealStepsSeen,
-    seed: activity.generatorSeed,
+    seed,
+    difficulty: activity.generatorDifficulty,
+    ...(correction && { correction: true }),
     mode: activity.learningEvidenceMode,
   };
   if (activity.learningEvidenceMode === "worked_example") {
@@ -464,7 +634,7 @@ export async function submitPilotHandler(
     return { kind: "acknowledged" as const, submissionId, evidencePersisted: false };
   }
   const grade = gradePerpendicularBisector(
-    { nodeId, seed: activity.generatorSeed, difficulty: activity.generatorDifficulty },
+    { nodeId, seed, difficulty: activity.generatorDifficulty },
     args.rawResponse,
   );
   const sourceLesson = await ctx.db
@@ -505,12 +675,7 @@ export async function submitPilotHandler(
     },
     idempotencyKey: key,
   });
-  const acceptedEvidence = (
-    await ctx.db
-      .query("learning_evidence")
-      .withIndex("by_learner_and_node", (q) => q.eq("learnerId", args.userId).eq("nodeId", nodeId))
-      .collect()
-  ).map((row) =>
+  const acceptedEvidence = history.map((row) =>
     learningEvidenceV1Schema.parse({
       contractVersion: LEARNING_EVIDENCE_CONTRACT_VERSION,
       nodeId: row.nodeId,
@@ -529,6 +694,7 @@ export async function submitPilotHandler(
     enabledNodeIds: [nodeId],
   });
   const evidenceAllowed =
+    !correction &&
     graphReady &&
     activity.srsEligible === true &&
     activity.learningEvidenceMode === "independent_practice" &&
@@ -664,6 +830,8 @@ export const submitPerpendicularBisectorPilot = internalMutation({
     activityId: v.id("activities"),
     idempotencyKey: v.string(),
     rawResponse: v.string(),
+    attemptNumber: v.optional(v.number()),
+    prompt: v.optional(v.string()),
     hintsUsed: v.number(),
     revealStepsSeen: v.number(),
   },
@@ -1598,6 +1766,8 @@ export async function submitBoundedPracticeHandler(
     activityId: Id<"activities">;
     idempotencyKey: string;
     rawResponse?: string;
+    attemptNumber?: number;
+    prompt?: string;
     answers?: Record<string, string>;
     hintsUsed: number;
     revealStepsSeen: number;
@@ -1611,7 +1781,13 @@ export async function submitBoundedPracticeHandler(
       (spec) => spec.mode === activity.learningEvidenceMode,
     )
   ) {
-    if (!args.answers || args.rawResponse !== undefined) throw Error("invalid_submission");
+    if (
+      !args.answers ||
+      args.rawResponse !== undefined ||
+      args.attemptNumber !== undefined ||
+      args.prompt !== undefined
+    )
+      throw Error("invalid_submission");
     if (activity.learningEvidenceMode === "worked_example") {
       if (Object.keys(args.answers).length !== 0) throw Error("invalid_submission");
       const key = args.idempotencyKey.trim();
@@ -1740,6 +1916,8 @@ export const submitBoundedPractice = internalMutation({
     activityId: v.id("activities"),
     idempotencyKey: v.string(),
     rawResponse: v.optional(v.string()),
+    attemptNumber: v.optional(v.number()),
+    prompt: v.optional(v.string()),
     answers: v.optional(v.record(v.string(), v.string())),
     hintsUsed: v.number(),
     revealStepsSeen: v.number(),

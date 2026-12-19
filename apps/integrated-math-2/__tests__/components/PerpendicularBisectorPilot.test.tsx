@@ -2,6 +2,9 @@ import { act, fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest";
 import { PerpendicularBisectorPilot } from "@/components/student/PerpendicularBisectorPilot";
 
+const refresh = vi.hoisted(() => vi.fn());
+vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh }) }));
+
 describe("PerpendicularBisectorPilot", () => {
   it("reveals Guided hints only after a checked attempt", async () => {
     vi.stubGlobal(
@@ -109,12 +112,32 @@ describe("PerpendicularBisectorPilot", () => {
     fireEvent.change(screen.getByLabelText("Your answer"), { target: { value: "99" } });
     fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
     await screen.findByText("Try again.");
+    expect(screen.getByText(/correct this answer for practice/i)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Try a new problem" })).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText("Your answer"), { target: { value: "4" } });
     fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
-    await screen.findByText("Practice complete.");
+    await screen.findByText(/corrected answer does not count/i);
+    expect(screen.getByRole("button", { name: "Try a new problem" })).toBeInTheDocument();
+    for (const [, request] of fetchMock.mock.calls.slice(0, 2)) {
+      expect(JSON.parse(request.body)).not.toHaveProperty("attemptNumber");
+      expect(JSON.parse(request.body)).not.toHaveProperty("prompt");
+    }
     const firstIndependent = fetchMock.mock.calls[2][1] as RequestInit;
     const corrected = fetchMock.mock.calls[3][1] as RequestInit;
-    expect(JSON.parse(corrected.body as string).hintsUsed).toBe(0);
+    expect(JSON.parse(firstIndependent.body as string)).toEqual({
+      rawResponse: "99",
+      hintsUsed: 0,
+      revealStepsSeen: 0,
+      attemptNumber: 1,
+      prompt: "Independent",
+    });
+    expect(JSON.parse(corrected.body as string)).toEqual({
+      rawResponse: "4",
+      hintsUsed: 0,
+      revealStepsSeen: 0,
+      attemptNumber: 2,
+      prompt: "Independent",
+    });
     expect((firstIndependent.headers as Record<string, string>)["Idempotency-Key"]).not.toBe(
       (corrected.headers as Record<string, string>)["Idempotency-Key"],
     );
@@ -171,7 +194,8 @@ describe("PerpendicularBisectorPilot", () => {
     expect(screen.queryByText("Check equal distances")).not.toBeInTheDocument();
     fireEvent.change(screen.getByLabelText("Your answer"), { target: { value: "4" } });
     fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
-    await screen.findByText("Practice complete.");
+    await screen.findByText(/does not count/i);
+    expect(screen.getByRole("button", { name: "Try a new problem" })).toBeInTheDocument();
     const first = fetchMock.mock.calls[0][1] as RequestInit;
     const second = fetchMock.mock.calls[1][1] as RequestInit;
     expect((first.headers as Record<string, string>)["Idempotency-Key"]).not.toBe(
@@ -229,11 +253,178 @@ describe("PerpendicularBisectorPilot", () => {
     await screen.findByText(/Check your answer and try again/);
     attempt("7");
     await screen.findByText(/Correct with help/);
+    expect(screen.getByRole("button", { name: "Try a new problem" })).toBeInTheDocument();
+    expect(send.mock.calls.map(([, request]) => JSON.parse(request.body).attemptNumber)).toEqual([
+      1, 2, 2, 3,
+    ]);
     expect(screen.queryByText("Practice complete.")).not.toBeInTheDocument();
     expect(send.mock.calls.map(([, request]) => JSON.parse(request.body).hintsUsed)).toEqual([
       0, 1, 1, 1,
     ]);
     expect(send.mock.calls[1][1]).toEqual(send.mock.calls[2][1]);
+    vi.unstubAllGlobals();
+  });
+
+  it("resumes at the server's Independent problem and offers a fresh problem after uncredited work", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValue(
+        new Response(
+          JSON.stringify({ kind: "graded", score: 1, maxScore: 1, evidencePersisted: false }),
+        ),
+      );
+    vi.stubGlobal("fetch", fetchMock);
+    render(
+      <PerpendicularBisectorPilot
+        items={[
+          { activityId: "worked", mode: "worked_example", prompt: "Worked" },
+          { activityId: "guided", mode: "guided_practice", prompt: "Guided" },
+          {
+            activityId: "independent",
+            mode: "independent_practice",
+            prompt: "Fresh question",
+            attemptNumber: 4,
+          },
+        ]}
+      />,
+    );
+    expect(screen.getByText("Fresh question")).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText("Your answer"), { target: { value: "5" } });
+    fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
+    await screen.findByRole("button", { name: "Try a new problem" });
+    expect(screen.getByRole("status")).toHaveTextContent(/does not count/i);
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({
+      rawResponse: "5",
+      hintsUsed: 0,
+      revealStepsSeen: 0,
+      attemptNumber: 4,
+      prompt: "Fresh question",
+    });
+    vi.unstubAllGlobals();
+  });
+
+  it("refreshes a conflicting Independent submission and can retry an unchanged projection", async () => {
+    const send = vi
+      .fn()
+      .mockResolvedValueOnce(new Response("", { status: 409 }))
+      .mockResolvedValueOnce(
+        Response.json({ kind: "graded", score: 1, maxScore: 1, evidencePersisted: true }),
+      );
+    vi.stubGlobal("fetch", send);
+    render(
+      <PerpendicularBisectorPilot
+        items={[{ activityId: "independent", mode: "independent_practice", prompt: "Original" }]}
+      />,
+    );
+    fireEvent.change(screen.getByLabelText("Your answer"), { target: { value: "4" } });
+    fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
+    await screen.findByText(/refresh your practice/i);
+    const button = screen.getByRole("button", { name: "Refresh current problem" });
+    refresh.mockClear();
+    fireEvent.click(button);
+    expect(refresh).toHaveBeenCalledOnce();
+    fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
+    await screen.findByText("Practice complete.");
+    expect(send.mock.calls[1][1].body).toEqual(send.mock.calls[0][1].body);
+    expect(send.mock.calls[1][1].headers["Idempotency-Key"]).not.toEqual(
+      send.mock.calls[0][1].headers["Idempotency-Key"],
+    );
+    vi.unstubAllGlobals();
+  });
+
+  it("can review Worked and Guided again without resetting the Independent attempt", async () => {
+    const send = vi.fn().mockImplementation(async (_url, request) => {
+      const args = JSON.parse(request.body);
+      return Response.json(
+        args.rawResponse === ""
+          ? { kind: "acknowledged" }
+          : {
+              kind: "graded",
+              score: args.rawResponse === "99" ? 0 : 1,
+              maxScore: 1,
+              evidencePersisted: false,
+            },
+      );
+    });
+    vi.stubGlobal("fetch", send);
+    render(
+      <PerpendicularBisectorPilot
+        items={[
+          { activityId: "w", mode: "worked_example", prompt: "Worked example", answer: 3 },
+          { activityId: "g", mode: "guided_practice", prompt: "Guided example" },
+          {
+            activityId: "i",
+            mode: "independent_practice",
+            prompt: "Independent example",
+            attemptNumber: 5,
+          },
+        ]}
+      />,
+    );
+    const check = (value: string) => {
+      fireEvent.change(screen.getByLabelText("Your answer"), { target: { value } });
+      fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
+    };
+    fireEvent.click(screen.getByRole("button", { name: "Review Worked and Guided examples" }));
+    await screen.findByText("Worked example");
+    fireEvent.click(screen.getByRole("button", { name: "Return to Independent practice" }));
+    check("99");
+    await screen.findByText(/correct this answer for practice/i);
+    fireEvent.click(screen.getByRole("button", { name: "Review Worked and Guided examples" }));
+    await screen.findByText("Worked example");
+    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+    await screen.findByText("Guided example");
+    check("3");
+    await screen.findByText("Independent example");
+    expect(screen.getByText(/correct this answer for practice/i)).toBeInTheDocument();
+    check("4");
+    await screen.findByText(/correct with help/i);
+    expect(
+      send.mock.calls.map(([, request]) => {
+        const d = JSON.parse(request.body);
+        return [d.attemptNumber, d.hintsUsed];
+      }),
+    ).toEqual([
+      [5, 0],
+      [undefined, 0],
+      [undefined, 0],
+      [6, 1],
+    ]);
+    vi.unstubAllGlobals();
+  });
+
+  it("keeps corrections available on the last question without offering another question", async () => {
+    const send = vi
+      .fn()
+      .mockResolvedValueOnce(
+        Response.json({ kind: "graded", score: 0, maxScore: 1, evidencePersisted: false }),
+      )
+      .mockResolvedValueOnce(
+        Response.json({ kind: "graded", score: 1, maxScore: 1, evidencePersisted: false }),
+      );
+    vi.stubGlobal("fetch", send);
+    render(
+      <PerpendicularBisectorPilot
+        items={[
+          {
+            activityId: "i",
+            mode: "independent_practice",
+            prompt: "Last",
+            attemptNumber: 10,
+            lastQuestion: true,
+          },
+        ]}
+      />,
+    );
+    fireEvent.change(screen.getByLabelText("Your answer"), { target: { value: "99" } });
+    fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
+    await screen.findByText(/no new problem/i);
+    expect(screen.queryByRole("button", { name: "Try a new problem" })).toBeNull();
+    fireEvent.change(screen.getByLabelText("Your answer"), { target: { value: "4" } });
+    fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
+    await screen.findByText(/corrected answer/i);
+    expect(screen.getByText(/no new problem/i)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Try a new problem" })).toBeNull();
     vi.unstubAllGlobals();
   });
 

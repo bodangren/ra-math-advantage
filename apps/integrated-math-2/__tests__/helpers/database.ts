@@ -42,6 +42,9 @@ export function database() {
         async first() {
           return selected()[0] ?? null;
         },
+        async *[Symbol.asyncIterator]() {
+          yield* selected();
+        },
         async collect() {
           return selected();
         },

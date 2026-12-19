@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { ConvexError } from "convex/values";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({ guard: vi.fn(), mutate: vi.fn() }));
@@ -49,6 +50,24 @@ describe("IM2 activity submission route", () => {
     });
   });
 
+  it("sends the displayed Independent question and attempt to the server", async () => {
+    const body = { ...validBody, attemptNumber: 2, prompt: "Find x given equal distances." };
+    expect((await POST(request(body), context)).status).toBe(200);
+    expect(mocks.mutate).toHaveBeenCalledWith("submit-bounded", expect.objectContaining(body));
+    mocks.mutate.mockRejectedValue(Error("stale_question"));
+    expect((await POST(request(body), context)).status).toBe(409);
+  });
+
+  it.each(["stale_question", "idempotency_conflict"])(
+    "reports %s even if the backend hides the error text",
+    async (code) => {
+      const failure = new ConvexError(code);
+      failure.message = "Server Error";
+      mocks.mutate.mockRejectedValue(failure);
+      expect((await POST(request(validBody), context)).status).toBe(409);
+    },
+  );
+
   it("passes an assisted retry to the grader with the help count intact", async () => {
     const body = { ...validBody, hintsUsed: 1 };
     expect((await POST(request(body), context)).status).toBe(200);
@@ -58,6 +77,10 @@ describe("IM2 activity submission route", () => {
   it.each([
     [{ ...validBody, userId: "forged-student" }, "retry-key"],
     [{ ...validBody, extra: true }, "retry-key"],
+    [{ ...validBody, seed: 304 }, "retry-key"],
+    [{ ...validBody, attemptNumber: 2 }, "retry-key"],
+    [{ ...validBody, attemptNumber: -1, prompt: "x" }, "retry-key"],
+    [{ ...validBody, attemptNumber: 2, prompt: "x".repeat(301) }, "retry-key"],
     [{ ...validBody, hintsUsed: -1 }, "retry-key"],
     [{ ...validBody, rawResponse: "x".repeat(129) }, "retry-key"],
     [validBody, ""],

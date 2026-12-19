@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { ConvexError } from "convex/values";
 import { requireRequestSessionClaims } from "@/lib/auth/server";
 import { fetchInternalMutation, internal } from "@/lib/convex/server";
 import type { Id } from "@/convex/_generated/dataModel";
@@ -18,7 +19,11 @@ const triangleBodySchema = z
     revealStepsSeen: z.number().int().nonnegative(),
   })
   .strict();
-const bodySchema = z.union([legacyBodySchema, triangleBodySchema]);
+const independentBodySchema = legacyBodySchema.extend({
+  attemptNumber: z.number().int().positive(),
+  prompt: z.string().min(1).max(300),
+});
+const bodySchema = z.union([legacyBodySchema, independentBodySchema, triangleBodySchema]);
 export async function POST(request: Request, context: { params: Promise<{ activityId: string }> }) {
   const claims = await requireRequestSessionClaims(request);
   if (claims instanceof Response) return claims;
@@ -39,7 +44,17 @@ export async function POST(request: Request, context: { params: Promise<{ activi
       }),
     );
   } catch (error) {
-    const message = error instanceof Error ? error.message : "";
+    const message =
+      error instanceof ConvexError && typeof error.data === "string"
+        ? error.data
+        : error instanceof Error
+          ? error.message
+          : "";
+    if (message.includes("stale_question"))
+      return NextResponse.json(
+        { error: "Reload practice to get the current problem." },
+        { status: 409 },
+      );
     if (message.includes("idempotency_conflict"))
       return NextResponse.json(
         { error: "This attempt conflicts with the saved response." },
