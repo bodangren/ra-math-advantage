@@ -2,6 +2,9 @@ import { upsertLessonPhases } from "./lesson_phases";
 import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 
+export const lesson3_10Slug = "3-10-trig-equations-inequalities";
+export const lesson3_10Version = 3;
+
 interface SeedLesson3_10Result {
   lessonId: Id<"lessons">;
   lessonVersionId: Id<"lesson_versions">;
@@ -13,7 +16,7 @@ export const seedLesson3_10 = internalMutation({
   args: {},
   handler: async (ctx): Promise<SeedLesson3_10Result> => {
     const now = Date.now();
-    const lessonSlug = "3-10-trig-equations-inequalities";
+    const lessonSlug = lesson3_10Slug;
 
     const existingLesson = await ctx.db
       .query("lessons")
@@ -34,14 +37,16 @@ export const seedLesson3_10 = internalMutation({
 
     const existingLessonVersion = await ctx.db
       .query("lesson_versions")
-      .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lessonId).eq("version", 2))
+      .withIndex("by_lesson_and_version", (q) =>
+        q.eq("lessonId", lessonId).eq("version", lesson3_10Version),
+      )
       .first();
 
     const lessonVersionId: Id<"lesson_versions"> = existingLessonVersion
       ? existingLessonVersion._id
       : await ctx.db.insert("lesson_versions", {
           lessonId,
-          version: 2,
+          version: lesson3_10Version,
           title: "Trigonometric Equations and Inequalities",
           description: "AP Precalculus Topic 3.10: Trigonometric Equations and Inequalities",
           status: "published",

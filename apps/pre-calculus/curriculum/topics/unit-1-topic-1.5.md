@@ -31,7 +31,7 @@
 - Topic introduction: Passwater introduces zeros and multiplicity through visual graph analysis — the graph of y = −.01(x+4)(x+1)³(x−3)² shows three behaviors: crossing at x = −4 (mult. 1), crossing with inflection at x = −1 (mult. 3), and bouncing off at x = 3 (mult. 2).
 - Key vocabulary (fill-in-the-blank): Zero (root), factor, multiplicity, conjugate pairs, Fundamental Theorem of Algebra.
 - Multiplicity definition (fill-in-the-blank): "The multiplicity of a zero is the power of its factor." "The graph of a polynomial will always be tangent to the x-axis at any zero with an even multiplicity."
-- Complex roots (fill-in-the-blank): "All imaginary roots come in conjugate pairs. If a + bi is a root of f(x), then so is a − bi." "Some polynomials have roots that contain an imaginary number. This means you will never see them on the graph."
+- If a polynomial has real coefficients, each nonreal zero a + bi requires a conjugate zero a − bi with the same multiplicity. Neither gives an intercept on the real axis.
 - Passwater's 4-step sign chart method for polynomial inequalities: (1) Solve f(x) = 0, (2) Create a sign chart with solutions, (3) Test values in each interval, (4) Interpret the sign chart. "NOTE: Be sure to write your answer in interval notation and think about the endpoints!"
 - Even/odd function definitions (fill-in-the-blank): Even functions are symmetric over the y-axis: f(−x) = f(x). Odd functions are symmetric about the origin: g(−x) = −g(x).
 
@@ -43,7 +43,7 @@
   - c) y = (x³−x²−6x)(x²−7x+12) = x(x−3)(x+2)(x−3)(x−4) → zeros: x = 0 (mult. 1), x = 3 (mult. 2), x = −2 (mult. 1), x = 4 (mult. 1)
 - Example 2: Conjugate identification:
   - a. 4i → −4i; b. −i → i; c. 2−3i → 2+3i; d. −4+2i → −4−2i
-- Example 3: Graph of f shown. x = i√3 is a zero. "If f has degree n, what is the least possible value of n?" → Since i√3 and −i√3 are conjugate pair (2 complex zeros), and the graph shows at least 3 real zeros → least degree = 5.
+- Example 3. A polynomial with real coefficients has three distinct real zeros and the zero i√3. Its conjugate −i√3 gives a fifth zero. The least degree is 5.
 - Example 4: Solve (x−3)(x+1)(x+4) > 0 → Sign chart with roots at −4, −1, 3. Solution: (−4, −1) ∪ (3, ∞).
 - Example 5: Solve (x+2)²(x−5) ≤ 0 → Root at x = −2 (even, tangent) and x = −5. Solution includes x = −2 since inequality is ≤.
 

@@ -31,6 +31,74 @@ export const seedStandards = internalMutation({
         category: "Geometry",
         isActive: true,
       },
+      {
+        code: "HSA-SSE.A.2",
+        description: "Use the structure of an expression to find an equivalent form.",
+        studentFriendlyDescription: "I can find a pattern that helps me rewrite an expression.",
+        category: "Algebra",
+        isActive: true,
+      },
+      {
+        code: "HSA-SSE.B.3c",
+        description:
+          "Use exponent rules to rewrite an exponential expression and show how its value changes.",
+        studentFriendlyDescription:
+          "I can use exponent rules to show the factor for a different interval.",
+        category: "Algebra",
+        isActive: true,
+      },
+      {
+        code: "HSF-IF.B.5",
+        description:
+          "Relate a function's domain to its graph and to the relationship it represents.",
+        studentFriendlyDescription: "I can explain how the domain limits the graph.",
+        category: "Functions",
+        isActive: true,
+      },
+      {
+        code: "HSF-TF.A.3",
+        description:
+          "(+) Use special triangles and the unit circle to find exact trigonometric values for related angles.",
+        studentFriendlyDescription:
+          "I can use a special triangle and a reference angle to find an exact value.",
+        category: "Functions",
+        isActive: true,
+      },
+      {
+        code: "HSF-TF.C.8",
+        description:
+          "Prove the Pythagorean identity. Use it with the given ratio and quadrant to find other ratios.",
+        studentFriendlyDescription:
+          "I can explain the identity and use the quadrant to select the correct sign.",
+        category: "Functions",
+        isActive: true,
+      },
+      {
+        code: "HSF-TF.C.9",
+        description:
+          "(+) Prove and apply the addition and subtraction identities for sine, cosine and tangent.",
+        studentFriendlyDescription: "I can justify and use the angle sum and difference formulas.",
+        category: "Functions",
+        isActive: true,
+      },
+      {
+        code: "HSN-CN.B.4",
+        description:
+          "(+) Express complex numbers in rectangular and polar form. Explain why both forms name the same point.",
+        studentFriendlyDescription:
+          "I can convert a complex number between rectangular and polar forms and explain the result.",
+        category: "Number & Quantity",
+        isActive: true,
+      },
+      {
+        code: "HSN-CN.C.9",
+        description:
+          "(+) State the Fundamental Theorem of Algebra. Demonstrate it for quadratic polynomials.",
+        studentFriendlyDescription:
+          "I can explain how the degree relates to the number of complex roots counted with multiplicity.",
+        category: "Number & Quantity",
+        isActive: true,
+      },
       // Unit 1 — Polynomial & Rational Functions
       {
         code: "HSF-IF.B.4",
@@ -164,9 +232,9 @@ export const seedStandards = internalMutation({
       {
         code: "HSF-IF.C.7e",
         description:
-          "Graph exponential and logarithmic functions, showing intercepts and end behavior",
+          "Graph exponential and logarithmic functions with intercepts and end behavior. Show the period, midline and amplitude on trigonometric graphs.",
         studentFriendlyDescription:
-          "I can graph exponential and logarithmic functions and identify key features.",
+          "I can graph exponential, logarithmic and trigonometric functions and label their key features.",
         category: "Functions",
         isActive: true,
       },
@@ -376,7 +444,13 @@ export const seedStandards = internalMutation({
 
       if (existing) {
         if (
-          (standard.code === "HSN-VM.B.4" || standard.code === "HSN-VM.B.5") &&
+          (standard.code === "HSN-VM.B.4" ||
+            standard.code === "HSN-VM.B.5" ||
+            (standard.code === "HSF-IF.C.7e" &&
+              existing.description ===
+                "Graph exponential and logarithmic functions, showing intercepts and end behavior" &&
+              existing.studentFriendlyDescription ===
+                "I can graph exponential and logarithmic functions and identify key features.")) &&
           (existing.description !== standard.description ||
             existing.studentFriendlyDescription !== standard.studentFriendlyDescription)
         ) {

@@ -90,7 +90,7 @@ FRQ 4 (Symbolic Manipulations, NO calculator): Subskills for 3.10: solving trig 
 
 ## Lesson answers
 
-Use these answers only for [Version 2](../modules/unit-03-trigonometric-polar/lesson-3-10/lesson.md). Check the original response separately. A retry gives no automatic credit.
+Use these answers only for [Version 3](../modules/unit-03-trigonometric-polar/lesson-3-10/lesson.md). Check the original response separately. A retry gives no automatic credit.
 
 ## Guided Practice Key
 

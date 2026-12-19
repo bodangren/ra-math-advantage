@@ -24,7 +24,7 @@
 
 - EK 3.15.A.1: Given a polar function r = f(θ), r is a "signed radius" that can be positive or negative. The distance from the origin to a point (r, θ) is |r|.
 - EK 3.15.A.2: When r is positive and increasing, the distance from the origin is increasing. When r is positive and decreasing, the distance is decreasing. When r is negative and increasing, the distance is decreasing. When r is negative and decreasing, the distance is increasing.
-- EK 3.15.A.3: If r changes from increasing to decreasing (or decreasing to increasing), the function has a relative extremum corresponding to a point closest to or farthest from the origin.
+- EK 3.15.A.3. Compare |r| to find distances. A relative maximum of a negative signed radius gives a local minimum of distance. Also check zeros of r and the interval endpoints.
 - EK 3.15.A.4: The average rate of change of r with respect to θ over [a, b] is (f(b) − f(a))/(b − a). This indicates the rate at which the radius is changing per radian. It can be used to estimate values of f(θ) within the interval using point-slope form.
 
 ## Passwater Scaffolding Notes
@@ -42,7 +42,7 @@ The distance-from-origin table is the central tool:
 
 This table requires students to first determine whether r is positive or negative, then whether r is increasing or decreasing, before reading off the distance behavior. Common error: forgetting that negative r values reverse the increasing/decreasing relationship.
 
-For relative extrema: "For polar functions, if r changes from increasing to decreasing (or from decreasing to increasing), then the function has a relative extremum on the interval corresponding to a point relatively closest to or farthest from the origin."
+For r = −2 − θ², the signed radius has a maximum at θ = 0. The distance is 2 + θ². It has a minimum there. For r = θ on [−1, 1], the distance is zero at θ = 0 even though the radius has no turning point.
 
 Average rate of change: (f(b) − f(a))/(b − a) over [a, b]. "Geometrically, the average rate of change indicates the rate at which the radius is changing per radian." Estimation uses point-slope: r − r₁ = (average rate of change)(θ − θ₁).
 

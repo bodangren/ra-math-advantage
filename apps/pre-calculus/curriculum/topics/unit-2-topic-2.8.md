@@ -24,7 +24,7 @@
 
 - EK 2.8.A.1: An inverse relation undoes a given relation. Every inverse is found by switching each x and y value. The graphs of inverses are reflections over the line y = x.
 - EK 2.8.A.2: Two functions f and g are inverses if and only if f(g(x)) = x and g(f(x)) = x. The inverse of f(x) is written f⁻¹(x). Domain of f = Range of f⁻¹; Range of f = Domain of f⁻¹.
-- EK 2.8.A.3: A continuous function has an inverse function only if it is strictly increasing or strictly decreasing. Restricted domains may be needed. Finding inverse equations involves three steps: switch x and y, solve for y, write as f⁻¹(x).
+- EK 2.8.A.3. A function has an inverse on its image if it is one-to-one. A continuous one-to-one function on an interval is strictly monotone. Check domain restrictions before forming the inverse.
 
 ## Passwater Scaffolding Notes
 

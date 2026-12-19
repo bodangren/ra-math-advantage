@@ -22,9 +22,9 @@
 
 ## CED Essential Knowledge
 
-- EK 3.12.A.1: Reciprocal identities: 1/sin x = csc x, 1/cos x = sec x, 1/tan x = cot x, sin x/cos x = tan x, cos x/sin x = cot x.
+- EK 3.12.A.1. Apply reciprocal identities only on the common domain of both expressions. Use cot x = cos x / sin x when sin x ≠ 0. The expression 1/tan x also requires cos x ≠ 0.
 - EK 3.12.A.2: Pythagorean identities: sin²θ + cos²θ = 1. Dividing by cos²θ gives 1 + tan²θ = sec²θ. Dividing by sin²θ gives 1 + cot²θ = csc²θ.
-- EK 3.12.A.3: Inverse trig identities: cos⁻¹(x) = sin⁻¹(√(1 − x²)), sin⁻¹(x) = cos⁻¹(√(1 − x²)).
+- EK 3.12.A.3. For −1 ≤ x ≤ 1, arcsin x + arccos x = π/2.
 - EK 3.12.A.4: Sum/difference identities: sin(α ± β) = sin α cos β ± cos α sin β. cos(α ± β) = cos α cos β ∓ sin α sin β.
 - EK 3.12.A.5: Double angle identities: sin(2θ) = 2 sin θ cos θ. cos(2θ) = cos²θ − sin²θ = 1 − 2 sin²θ = 2 cos²θ − 1.
 
@@ -32,7 +32,7 @@
 
 Passwater dedicates two sets of notes (8 total pages) to this topic, reflecting its depth. The first set covers reciprocal identities and the Pythagorean identity: "This identity is pretty remarkable: for any angle, the square of the sine of the angle plus the square of the cosine of the angle always equals 1." The derived forms 1 + tan²θ = sec²θ and 1 + cot²θ = csc²θ are obtained by dividing by cos²θ and sin²θ respectively.
 
-Inverse trig identities are included: cos⁻¹(x) = sin⁻¹(√(1 − x²)) and sin⁻¹(x) = cos⁻¹(√(1 − x²)). These connect Topic 3.9 (inverse trig) to algebraic manipulation.
+For x = −1, the principal values are −π/2 and π. Their sum is π/2. The square root of 1 − x² alone cannot recover the sign of x.
 
 Sum/difference identities and double angle identities are presented with worked examples. The double angle formulas have three equivalent forms for cos(2θ): cos²θ − sin²θ, 1 − 2 sin²θ, 2 cos²θ − 1. Students must recognize all forms and choose strategically.
 

@@ -81,7 +81,7 @@ Students write limit statements for various exponential functions including h(x)
 
 ## Lesson answers
 
-Use these answers only for [Version 2](../modules/unit-02-exponential-logarithmic/lesson-2-3/lesson.md). Check the original response separately. A retry gives no automatic credit.
+Use these answers only for [Version 3](../modules/unit-02-exponential-logarithmic/lesson-2-3/lesson.md). Check the original response separately. A retry gives no automatic credit.
 
 ## Guided Practice Key
 

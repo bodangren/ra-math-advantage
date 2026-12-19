@@ -2,6 +2,9 @@ import { upsertLessonPhases } from "./lesson_phases";
 import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 
+export const lesson2_3Slug = "2-3-exponential-functions";
+export const lesson2_3Version = 3;
+
 interface SeedLesson2_3Result {
   lessonId: Id<"lessons">;
   lessonVersionId: Id<"lesson_versions">;
@@ -13,7 +16,7 @@ export const seedLesson2_3 = internalMutation({
   args: {},
   handler: async (ctx): Promise<SeedLesson2_3Result> => {
     const now = Date.now();
-    const lessonSlug = "2-3-exponential-functions";
+    const lessonSlug = lesson2_3Slug;
 
     const existingLesson = await ctx.db
       .query("lessons")
@@ -34,14 +37,16 @@ export const seedLesson2_3 = internalMutation({
 
     const existingLessonVersion = await ctx.db
       .query("lesson_versions")
-      .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lessonId).eq("version", 2))
+      .withIndex("by_lesson_and_version", (q) =>
+        q.eq("lessonId", lessonId).eq("version", lesson2_3Version),
+      )
       .first();
 
     const lessonVersionId: Id<"lesson_versions"> = existingLessonVersion
       ? existingLessonVersion._id
       : await ctx.db.insert("lesson_versions", {
           lessonId,
-          version: 2,
+          version: lesson2_3Version,
           title: "Exponential Functions",
           description: "AP Precalculus Topic 2.3: Exponential Functions",
           status: "published",

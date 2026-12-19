@@ -26,6 +26,9 @@ import {
   generateTopic11PhysicalContextGraphChoiceOutput,
 } from "@math-platform/math-content/knowledge-space";
 
+export const lesson1_1Slug = "1-1-change-in-tandem";
+export const lesson1_1Version = 3;
+
 interface SeedLesson1_1Result {
   lessonId: Id<"lessons">;
   lessonVersionId: Id<"lesson_versions">;
@@ -56,7 +59,7 @@ export const seedLesson1_1 = internalMutation({
   }),
   handler: async (ctx): Promise<SeedLesson1_1Result> => {
     const now = Date.now();
-    const lessonSlug = "1-1-change-in-tandem";
+    const lessonSlug = lesson1_1Slug;
 
     const topic11SourceMatches = await ctx.db
       .query("activities")
@@ -87,7 +90,9 @@ export const seedLesson1_1 = internalMutation({
 
     const existingLessonVersions = await ctx.db
       .query("lesson_versions")
-      .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lessonId).eq("version", 2))
+      .withIndex("by_lesson_and_version", (q) =>
+        q.eq("lessonId", lessonId).eq("version", lesson1_1Version),
+      )
       .collect();
     if (existingLessonVersions.length > 1) {
       throw new Error("Duplicate Topic 1.1 lesson versions.");
@@ -164,7 +169,7 @@ export const seedLesson1_1 = internalMutation({
       ? existingLessonVersion._id
       : await ctx.db.insert("lesson_versions", {
           lessonId,
-          version: 2,
+          version: lesson1_1Version,
           title: "Change in Tandem",
           description: "AP Precalculus Topic 1.1: Change in Tandem",
           status: "published",

@@ -81,7 +81,7 @@
 
 ## Lesson answers
 
-Use these answers only for [Version 2](../modules/unit-01-polynomial-rational/lesson-1-11/lesson.md). Check the original response separately. A retry gives no automatic credit.
+Use these answers only for [Version 3](../modules/unit-01-polynomial-rational/lesson-1-11/lesson.md). Check the original response separately. A retry gives no automatic credit.
 
 ## Guided Practice Key
 

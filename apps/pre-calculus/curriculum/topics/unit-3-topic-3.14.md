@@ -23,12 +23,12 @@
 ## CED Essential Knowledge
 
 - EK 3.14.A.1: For polar functions, the inputs are θ (independent variable) and the outputs are r (dependent variable). The graph of r = f(θ) is drawn in the polar coordinate system.
-- EK 3.14.A.2: On the AP Precalculus Exam, polar functions appear only in multiple choice questions. Students are NOT required to sketch polar functions by hand. Evaluating the function at several θ values is an effective strategy.
+- EK 3.14.A.2. Match a polar rule to a graph by checking angles and signed radii. Include the endpoints of the specified domain when they belong to it.
 - EK 3.14.A.3: Polar functions commonly display symmetry. Tables of values are a good strategy for analyzing unknown polar functions.
 
 ## Passwater Scaffolding Notes
 
-Passwater emphasizes the AP exam constraint: "On the AP Precalculus Exam, polar functions will only appear in multiple choice questions. This means that students will NOT be required to sketch a polar function by hand." The strategy is evaluation-based: "When working with multiple choice questions involving polar functions, it is advantageous to evaluate the function at several values of θ."
+Use a table to test the direction of each petal. A negative radius places the point on the opposite ray.
 
 Key concepts: "For polar functions, the inputs are given by θ (independent variable), and the outputs are given by r (dependent variable)." Students must understand that r is the distance from the origin along the direction θ, and negative r values plot in the opposite direction.
 
@@ -58,7 +58,7 @@ Worksheet B: 7 problems — "Which of the following is the graph of..." Problem 
 
 ## FRQ Expectations
 
-FRQ 4 (Symbolic Manipulations, NO calculator): Subskills for 3.14: matching polar function equations to graphs using evaluation at key angles, identifying domain restrictions, recognizing symmetry patterns (rose curves, limaçons, spirals). AP practices: 1.A, 2.A, 3.A.
+Use a written explanation to check how the domain changes the graph. A graph selection by itself does not show the reasoning.
 
 ## App-Build Notes
 

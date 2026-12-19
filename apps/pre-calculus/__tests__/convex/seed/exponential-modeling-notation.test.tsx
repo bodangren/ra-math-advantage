@@ -89,5 +89,5 @@ it("seeds seven corrected phases and their standards without changing version 2"
   const links = rows.lesson_standards.filter((s) => s.lessonVersionId === latest?._id);
   expect(
     links.map((link) => rows.competency_standards.find((s) => s._id === link.standardId)?.code),
-  ).toEqual(["HSF-LE.B.5", "HSF-BF.A.1"]);
+  ).toEqual(["HSF-LE.A.2", "HSF-LE.B.5"]);
 });

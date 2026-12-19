@@ -31,7 +31,7 @@
 - Topic introduction: Passwater begins with leading coefficient and degree identification from factored and expanded forms. Fill-in-the-blank: "The extrema of a graph are the minimums and maximums of a function. There are two types of extrema: relative (local) and absolute (global)."
 - Key vocabulary (fill-in-the-blank): Leading term, degree, leading coefficient, relative minimum, relative maximum, absolute minimum, absolute maximum, point of inflection.
 - Polynomial definition (fill-in-the-blank): "A polynomial function is any function representation equivalent to the analytical form p(x) = aₙxⁿ + aₙ₋₁xⁿ⁻¹ + ⋯ + a₂x² + a₁x + a₀, where n is a positive integer, aᵢ is a real number for each i from 1 to n, and aₙ is nonzero."
-- Passwater's fun facts (fill-in-the-blank): "Between 2 real zeros of a polynomial, there must be at least one relative minimum or relative maximum." "Polynomials of odd degree must have either a relative minimum or a relative maximum."
+- Ask for an extremum between two distinct real zeros of a nonconstant polynomial. An odd degree alone does not ensure a turning point. For example, y = x³ increases on the whole real line.
 - Point of inflection definition: "A point of inflection occurs when a function changes from concave up to concave down or from concave down to concave up. At a point of inflection, the rate of change of a function changes from increasing to decreasing or from decreasing to increasing."
 - Scaffolding: Students classify extrema from graphs before working with equations. Passwater uses three graph-based examples (Example 2) where students label relative min, relative max, absolute min, absolute max.
 
@@ -58,7 +58,7 @@
 - FRQ 1 (Function Concepts): Students may be asked to identify extrema from a graph, describe intervals of increase/decrease, and identify points of inflection. Subskill: classify extrema type.
 - FRQ 3 (Function Concepts from a Graph): Passwater's format with five labeled points — students describe function behavior and rate of change on intervals.
 - Common assessment item: "On which interval is f increasing and the graph of f concave down?" requires combining increase/decrease with concavity.
-- Key AP note: On the AP Exam, FRQ 3 will appear with a graph and labeled points — students must describe function behavior and rate of change on specific intervals.
+- Ask students to label points on a graph. Assess the direction of change and changes in the rate separately.
 - AP mathematical practices targeted:
   - 1.B: Identify information from multiple representations (graph to verbal).
   - 2.A: Identify information from mathematical representations.

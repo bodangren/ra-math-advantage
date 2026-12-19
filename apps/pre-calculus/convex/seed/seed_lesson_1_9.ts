@@ -2,6 +2,9 @@ import { upsertLessonPhases } from "./lesson_phases";
 import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 
+export const lesson1_9Slug = "1-9-rational-functions-vertical-asymptotes";
+export const lesson1_9Version = 3;
+
 interface SeedLesson1_9Result {
   lessonId: Id<"lessons">;
   lessonVersionId: Id<"lesson_versions">;
@@ -13,7 +16,7 @@ export const seedLesson1_9 = internalMutation({
   args: {},
   handler: async (ctx): Promise<SeedLesson1_9Result> => {
     const now = Date.now();
-    const lessonSlug = "1-9-rational-functions-vertical-asymptotes";
+    const lessonSlug = lesson1_9Slug;
 
     const existingLesson = await ctx.db
       .query("lessons")
@@ -34,14 +37,16 @@ export const seedLesson1_9 = internalMutation({
 
     const existingLessonVersion = await ctx.db
       .query("lesson_versions")
-      .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lessonId).eq("version", 2))
+      .withIndex("by_lesson_and_version", (q) =>
+        q.eq("lessonId", lessonId).eq("version", lesson1_9Version),
+      )
       .first();
 
     const lessonVersionId: Id<"lesson_versions"> = existingLessonVersion
       ? existingLessonVersion._id
       : await ctx.db.insert("lesson_versions", {
           lessonId,
-          version: 2,
+          version: lesson1_9Version,
           title: "Rational Functions and Vertical Asymptotes",
           description: "AP Precalculus Topic 1.9: Rational Functions and Vertical Asymptotes",
           status: "published",

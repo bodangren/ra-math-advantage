@@ -11,9 +11,9 @@ import { createHarness } from "./lesson-seed-harness";
 
 const topics = [
   ["1-12-transformations-of-functions", seedLesson1_12, ["HSF-BF.B.3"]],
-  ["1-13-function-model-selection", seedLesson1_13, ["HSF-BF.A.1", "HSF-IF.B.4"]],
-  ["2-9-logarithmic-expressions", seedLesson2_9, ["HSF-BF.B.5", "HSF-LE.A.4"]],
-  ["3-1-periodic-phenomena", seedLesson3_1, ["HSF-TF.B.5", "HSF-TF.A.4"]],
+  ["1-13-function-model-selection", seedLesson1_13, ["HSS-ID.B.6", "HSF-IF.B.6"]],
+  ["2-9-logarithmic-expressions", seedLesson2_9, ["HSF-BF.B.5"]],
+  ["3-1-periodic-phenomena", seedLesson3_1, ["HSF-IF.B.4", "HSF-IF.A.2"]],
   ["3-4-graphs-transformations", seedLesson3_4, ["HSF-IF.C.7e", "HSF-BF.B.3"]],
 ] as const;
 

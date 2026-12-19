@@ -22,15 +22,15 @@
 
 ## CED Essential Knowledge
 
-- EK 3.11.A.1: Secant is the reciprocal of cosine: sec x = 1/cos x, where cos x ≠ 0. Cosecant is the reciprocal of sine: csc x = 1/sin x, where sin x ≠ 0. Cotangent is the reciprocal of tangent: cot x = 1/tan x = cos x / sin x, where sin x ≠ 0.
+- EK 3.11.A.1. Use sec x = 1/cos x when cos x ≠ 0. For sin x ≠ 0 use csc x = 1/sin x and cot x = cos x / sin x. To use cot x = 1/tan x, require both sin x and cos x to be nonzero.
 - EK 3.11.A.2: The graphs of reciprocal functions have vertical asymptotes wherever the denominator is zero. sec x has asymptotes at x = π/2 + kπ. csc x has asymptotes at x = kπ. cot x has asymptotes at x = kπ. The ranges of sec x and csc x are (−∞, −1] ∪ [1, ∞).
 - EK 3.11.A.3: To solve equations involving reciprocal trig functions, isolate the trig function first, then use reciprocal properties to rewrite in terms of sine, cosine, or tangent.
 
 ## Passwater Scaffolding Notes
 
-Passwater introduces reciprocal functions with clear fill-in-the-blank definitions: "Secant is the reciprocal of the cosine function." sec x = 1/cos x. "Cosecant is the reciprocal of the sine function." csc x = 1/sin x. cot x = 1/tan x = cos x / sin x.
+Compare the domains first. For example, cot(π/2) = 0 but tan(π/2) is undefined. Use cosine divided by sine to retain this input.
 
-Graph properties are tied directly to the reciprocal relationship: "The graphs of each of these reciprocal functions will include vertical asymptotes whenever the denominator is 0." This means: sec x has vertical asymptotes where cos x = 0 (x = π/2 + kπ), csc x where sin x = 0 (x = kπ), cot x where sin x = 0 (x = kπ). The ranges of sec x and csc x are both (−∞, −1] ∪ [1, ∞) because they are reciprocals of values in [−1, 1].
+Secant has vertical asymptotes where cosine is zero. Cosecant and cotangent have vertical asymptotes where sine is zero. Both secant and cosecant attain 1 and −1.
 
 The solution strategy is explicit: "To do this, it is generally best to isolate the trig function first in the equation. Once the trig function is isolated, we can use the reciprocal properties to rewrite the equation in terms of sine, cosine, or tangent." This converts unfamiliar sec/csc/cot equations into familiar sin/cos/tan problems.
 
@@ -59,7 +59,7 @@ FRQ 4 (Symbolic Manipulations, NO calculator): Subskills for 3.11: identifying a
 ## App-Build Notes
 
 - Recommended componentKey: `fill-in-the-blank`
-- Rationale: Reciprocal definitions and asymptote rules are vocabulary-heavy — fill-in-the-blank reinforces the sec = 1/cos, csc = 1/sin, cot = 1/tan connections.
+- Ask for the denominator and excluded inputs for each function.
 - Calculator requirement: NO calculator for FRQ 4. Calculator permitted for non-FRQ numerical problems.
 - Graphing needs: Graphs of sec, csc, cot with asymptotes and reciprocal relationship to sin/cos/tan shown.
 - Phase package daily phases:

@@ -2,6 +2,9 @@ import { upsertLessonPhases } from "./lesson_phases";
 import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 
+export const lesson1_11Slug = "1-11-equivalent-representations";
+export const lesson1_11Version = 3;
+
 interface SeedLesson1_11Result {
   lessonId: Id<"lessons">;
   lessonVersionId: Id<"lesson_versions">;
@@ -13,7 +16,7 @@ export const seedLesson1_11 = internalMutation({
   args: {},
   handler: async (ctx): Promise<SeedLesson1_11Result> => {
     const now = Date.now();
-    const lessonSlug = "1-11-equivalent-representations";
+    const lessonSlug = lesson1_11Slug;
 
     const existingLesson = await ctx.db
       .query("lessons")
@@ -35,14 +38,16 @@ export const seedLesson1_11 = internalMutation({
 
     const existingLessonVersion = await ctx.db
       .query("lesson_versions")
-      .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lessonId).eq("version", 2))
+      .withIndex("by_lesson_and_version", (q) =>
+        q.eq("lessonId", lessonId).eq("version", lesson1_11Version),
+      )
       .first();
 
     const lessonVersionId: Id<"lesson_versions"> = existingLessonVersion
       ? existingLessonVersion._id
       : await ctx.db.insert("lesson_versions", {
           lessonId,
-          version: 2,
+          version: lesson1_11Version,
           title: "Equivalent Representations of Polynomial and Rational Expressions",
           description:
             "AP Precalculus Topic 1.11: Equivalent Representations of Polynomial and Rational Expressions",

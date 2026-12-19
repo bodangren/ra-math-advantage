@@ -20,7 +20,7 @@ it.each(topics)(
     const path = "modules/" + directory + "/lesson-" + topic.replace(".", "-") + "/lesson.md";
     const lesson = read(path);
     const guide = keyFor(topic);
-    const version = ["1.1", "1.9", "1.11", "2.3", "2.6", "3.10"].includes(topic) ? 2 : 3;
+    const version = topic === "2.6" ? 2 : 3;
     expect(guide).toContain("[Version " + version + "](../" + path + ")");
     expect(read("README.md")).toContain(
       "(topics/unit-" + topic[0] + "-topic-" + topic + ".md#lesson-answers)",
@@ -99,4 +99,18 @@ it("checks a verbal context and both unit circle graphs on the right days", () =
   expect(periods[2].dailyPhases.warmUp).toContain("touches the wall");
   expect(periods[8].dailyPhases.independentPractice).toMatch(/unit circle.*sine and cosine/);
   expect(periods[8].dailyPhases.exitEvidence).toMatch(/coordinate/);
+});
+
+it("does not carry the original false premises into teacher notes", () => {
+  expect(keyFor("1.4")).not.toContain("odd degree must have");
+  expect(keyFor("1.4")).toContain("x³");
+  expect(keyFor("1.5")).not.toContain("All imaginary roots");
+  expect(keyFor("2.12")).toContain("a = b = 2");
+  expect(keyFor("3.11")).toContain("cot(π/2) = 0");
+  expect(keyFor("3.12")).not.toContain("cos⁻¹(x) = sin⁻¹(√");
+  expect(keyFor("3.12")).toContain("arcsin x + arccos x = π/2");
+  expect(keyFor("3.14")).not.toMatch(
+    /only (appear in )?multiple choice|appear only in multiple choice/i,
+  );
+  expect(keyFor("3.15")).toContain("Compare |r|");
 });

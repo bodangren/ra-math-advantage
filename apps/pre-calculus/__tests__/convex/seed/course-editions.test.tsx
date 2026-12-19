@@ -13,7 +13,43 @@ const lessons = import.meta.glob<Record<string, object>>(
 );
 const read = (path: string) => readFileSync("curriculum/" + path, "utf8");
 const modules = readdirSync("curriculum/modules");
-const versionTwo = ["1.1", "1.9", "1.11", "2.3", "2.6", "3.10"];
+// Supporting links identify a component only. They never stand for mastery of a standard.
+const reviewed: Record<string, string[]> = {
+  "1.1": ["HSF-IF.B.4"],
+  "1.2": ["HSF-IF.B.6", "HSF-IF.B.4"],
+  "1.3": ["HSF-IF.B.6"],
+  "1.4": ["HSF-IF.C.7c"],
+  "1.5": ["HSA-APR.B.3", "HSN-CN.C.9"],
+  "1.6": ["HSF-IF.C.7c"],
+  "1.7": ["HSF-IF.C.7d", "HSA-APR.D.6"],
+  "1.8": ["HSF-IF.C.7d", "HSA-SSE.A.2"],
+  "1.9": ["HSF-IF.C.7d"],
+  "1.11": ["HSA-APR.D.6", "HSF-IF.C.7d"],
+  "1.13": ["HSS-ID.B.6", "HSF-IF.B.6"],
+  "1.14": ["HSS-ID.B.6", "HSF-BF.A.1"],
+  "2.3": ["HSF-IF.C.7e", "HSF-LE.A.1"],
+  "2.4": ["HSA-SSE.B.3c", "HSF-BF.B.3"],
+  "2.5": ["HSF-LE.A.2", "HSF-LE.B.5"],
+  "2.8": ["HSF-BF.B.4"],
+  "2.9": ["HSF-BF.B.5"],
+  "2.11": ["HSF-BF.B.3", "HSF-IF.C.7e"],
+  "2.12": ["HSF-BF.B.3", "HSF-BF.B.5"],
+  "2.13": ["HSF-BF.B.5", "HSF-BF.B.4"],
+  "2.14": ["HSF-BF.A.1"],
+  "2.15": ["HSF-LE.A.2", "HSF-LE.A.1"],
+  "3.1": ["HSF-IF.B.4", "HSF-IF.A.2"],
+  "3.2": ["HSF-TF.A.2", "HSF-TF.A.1"],
+  "3.3": ["HSF-TF.A.3", "HSF-TF.C.8"],
+  "3.5": ["HSF-IF.C.7e", "HSF-BF.B.3"],
+  "3.8": ["HSF-BF.B.3", "HSF-TF.A.2"],
+  "3.10": ["HSF-TF.A.3", "HSF-TF.A.4", "HSA-SSE.A.2"],
+  "3.11": ["HSF-BF.B.3"],
+  "3.12": ["HSA-SSE.A.2", "HSF-TF.C.8", "HSF-TF.C.9"],
+  "3.13": ["HSN-CN.B.4"],
+  "3.14": ["HSF-IF.B.5", "HSF-IF.A.2"],
+  "3.15": ["HSF-IF.B.6", "HSF-IF.B.4"],
+  "4.7": ["HSA-REI.D.10", "HSF-BF.B.4", "HSG-GPE.A.1"],
+};
 const ids = Object.keys(lessons).map((file) => file.match(/lesson_(\d+_\d+)\.ts$/)![1]);
 
 function source(id: string) {
@@ -30,7 +66,7 @@ it("has one written lesson per topic in every unit", () => {
 it.each(ids)("matches the seven authored sections and keeps prior work for %s", async (id) => {
   const { db, rows } = createHarness();
   const topic = id.replace("_", ".");
-  const edition = versionTwo.includes(topic) ? 2 : 3;
+  const edition = topic === "2.6" ? 2 : 3;
   const seed = lessons["../../../convex/seed/seed_lesson_" + id + ".ts"]["seedLesson" + id];
   const load = async () => Reflect.get(seed, "_handler")({ db }, {});
   const first = await load();
@@ -88,6 +124,18 @@ it.each(ids)("matches the seven authored sections and keeps prior work for %s", 
   const codes = links.map(
     (link) => rows.competency_standards.find((s) => s._id === link.standardId)?.code,
   );
+  expect(new Set(codes).size).toBe(codes.length);
+  expect(links.filter((link) => link.isPrimary)).toHaveLength(topic === "3.10" ? 0 : 1);
+  if (reviewed[topic]) {
+    expect(codes).toEqual(reviewed[topic]);
+    expect(links.map((link) => link.isPrimary)).toEqual(
+      codes.map((_, i) => i === 0 && topic !== "3.10"),
+    );
+  }
+  if (topic === "3.5") {
+    const graphing = rows.competency_standards.find((s) => s.code === "HSF-IF.C.7e");
+    expect(graphing?.description).toMatch(/period.*midline.*amplitude/i);
+  }
   if (topic === "4.3") expect(codes).toContain("HSF-IF.B.6");
   if (topic === "4.5") expect(codes).toContain("HSA-REI.D.10");
   if (topic === "4.6") {

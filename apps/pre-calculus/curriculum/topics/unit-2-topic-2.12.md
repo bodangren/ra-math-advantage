@@ -81,7 +81,7 @@ Students condense expressions: 3 log₃4 + log₃z, ln x − ln w, log₁₀3x �
   - Guided Practice: Students condense: 3 log₃4 + log₃z, 2 log₂x − 3 log₂y, 5 ln2 + ln x − 2 ln y.
   - Independent Practice: Worksheet A problems 1–14 (condensing, MC equivalence, graph relationships).
   - Exit Evidence: "Condense 2 log₇(a) − 5 log₇(b) + log₇(4) to a single logarithm."
-  - CAP Reflection: "Why does log(a + b) ≠ log(a) + log(b)? What property does this violate?"
+  - CAP Reflection. Show that log(a + b) = log(a) + log(b) can hold when a = b = 2. Use a = b = 1 to show why this equality is not a general identity.
 
 ## Lesson answers
 
