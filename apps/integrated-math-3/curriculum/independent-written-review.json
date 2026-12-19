@@ -1,0 +1,1034 @@
+{
+  "1.1-1": [
+    "Find the axis of y = x² − 8x + 11. Which input has the same output as 2 on the other side of the axis?",
+    "The axis is x = −b/(2a) = 4. Move two units to each side of 4 to get 2 and 6.",
+    "Graph y = −x² − 4x + 1. Make a table with the vertex and two symmetric pairs. Give the axis, domain and range.",
+    "Write y = 5 − (x + 2)². At x = −4, −3, −2, −1, 0 the outputs are 1, 4, 5, 4, 1. Check that the curve opens down about x = −2. Its vertex is (−2, 5). All real inputs work. The range is y ≤ 5."
+  ],
+  "1.1-2": [
+    "A parabola opens down. Its vertex is (−4, 7). Which coordinate gives the maximum value?",
+    "The maximum is the output 7. The input −4 tells where the graph reaches that height.",
+    "Graph r(x) = 3 − x². Parabola s has vertex (1, 5) and passes through (0, 2). Reflect this point to sketch s. Compare the maxima.",
+    "Reflect (0, 2) across x = 1 to get (2, 2). Check that both curves open down. The maximum of s is 5, which exceeds the maximum of r by 5 − 3 = 2."
+  ],
+  "1.1-4": [
+    "For f(x) = 2x² − 3x, find f(−2). Show how you handle each sign.",
+    "Use parentheses around −2. Then 2(−2)² − 3(−2) = 8 + 6 = 14.",
+    "Find both endpoint outputs and the average rate of change of g(x) = −2x² + x + 4 on [−2, 3].",
+    "The outputs are g(−2) = −6 and g(3) = −11. Use the same order for both changes. The rate is (−11 + 6)/(3 + 2) = −1."
+  ],
+  "1.1-5": [
+    "A table starts at x = −5 and ends at x = 3. What input change belongs in the denominator of the average rate?",
+    "Subtract the starting input from the ending input. The change is 3 − (−5) = 8.",
+    "A table gives (−3, 17), (−1, 1), (1, −7) and (3, −7). Find both endpoint outputs and the average rate from −3 to 1.",
+    "Use the rows for −3 and 1. The outputs are 17 and −7. The rate is (−7 − 17)/(1 + 3) = −6."
+  ],
+  "1.2-1": [
+    "How many x-intercepts does y = 4(x − 5)² have? Explain how the curve meets the axis.",
+    "Only x = 5 makes the square zero. The curve touches the axis once because both sides stay above it.",
+    "Solve 2x² + 9 = 1 − 8x by graphing. Put zero on one side. Plot five points around the vertex. Explain the root count.",
+    "Graph y = 2x² + 8x + 8 = 2(x + 2)². Inputs −4, −3, −2, −1, 0 give 8, 2, 0, 2, 8. Check that the curve touches the axis at (−2, 0). The only root is −2."
+  ],
+  "1.2-2": [
+    "Two numbers add to 13. One is x. Write their product in terms of x.",
+    "The other number is 13 − x. Multiply to get x(13 − x).",
+    "Two numbers have sum 5 and product −24. Write an equation. Graph the related polynomial to find both numbers. Check the pair.",
+    "Use x(5 − x) = −24. Graph y = x² − 5x − 24. Check the points (−3, 0), (0, −24), (5, −24) and (8, 0). The intercepts give −3 and 8. Their sum is 5 and their product is −24."
+  ],
+  "1.2-3": [
+    "A polynomial has values −4 at x = 6 and 7 at x = 7. Why must it have a zero in (6, 7)?",
+    "The graph is continuous. It must cross the x-axis to change from negative to positive.",
+    "Make a table for y = x² − 2x − 5. Sketch the graph. Locate each root between consecutive integers.",
+    "Inputs −2, −1, 1, 3, 4 give 3, −2, −6, −2, 3. Check that the graph crosses the axis in (−2, −1) and (3, 4). Each pair of outputs changes sign."
+  ],
+  "1.3-1": [
+    "Find the largest perfect square factor of 108. Which factor stays inside the square root?",
+    "Write 108 = 36 × 3. The square root of 36 is 6. The factor 3 stays inside.",
+    "Simplify the principal square root √(−245). Identify the perfect square and the imaginary unit.",
+    "Write −245 = (−1) × 49 × 5. Use √(−1) = i and √49 = 7. The principal root is 7i√5. Its square is −245."
+  ],
+  "1.3-3": [
+    "What are the squares of 3i and −3i?",
+    "Both give 9i² = −9. The negative sign on the coefficient also gets squared.",
+    "Solve 4x² + 196 = 0. Give both roots and check each in the equation.",
+    "Divide 4x² = −196 by 4. Then x² = −49, so x = 7i or x = −7i. Each gives 4(−49) + 196 = 0."
+  ],
+  "1.4-1": [
+    "Which root could you lose if you divide 6x² − 18x = 0 by x?",
+    "You could lose x = 0. Write 6x(x − 3) = 0 and set each factor equal to zero.",
+    "Solve 8x² + 2x = 14x by factoring. Check both roots in the original equation.",
+    "Move 14x to the left. Factor 8x² − 12x as 4x(2x − 3). Either 4x = 0 or 2x − 3 = 0. The roots 0 and 3/2 give equal sides of 0 and 21, respectively."
+  ],
+  "1.4-2": [
+    "Which integers add to −6 and multiply to −16? Use them to factor x² − 6x − 16.",
+    "The integers are −8 and 2. Their sum gives the middle coefficient, so the factors are x − 8 and x + 2.",
+    "Solve x² − 3x − 4 = 14 by factoring. Check each answer.",
+    "Subtract 14 to get x² − 3x − 18 = 0. Use (x − 6)(x + 3) = 0. The roots are 6 and −3. The left side gives 36 − 18 − 4 = 14 and 9 + 9 − 4 = 14."
+  ],
+  "1.4-4": [
+    "Which two integers split the middle term of 3x² + 7x − 6 for grouping?",
+    "Use 9 and −2. Their sum is 7 and their product is 3(−6) = −18.",
+    "Solve 2x² + 5x − 1 = 11 by grouping. Show the common binomial and check the roots.",
+    "Set 2x² + 8x − 3x − 12 equal to zero. Group to get 2x(x + 4) − 3(x + 4) = 0. The factors give −4 and 3/2. The original left side is 11 at both roots."
+  ],
+  "1.4-5": [
+    "Why does (x − 9)(x + 9) have no linear term when you expand it?",
+    "The terms 9x and −9x cancel. The product is x² − 81.",
+    "Solve 196 = x² by factoring a difference of squares. Verify the roots.",
+    "Write x² − 196 = (x − 14)(x + 14) = 0. The roots are −14 and 14. Each square equals 196."
+  ],
+  "1.4-6": [
+    "Expand (4y − 5)². How do you get the middle term?",
+    "Twice the product of 4y and −5 is −40y. The square is 16y² − 40y + 25.",
+    "Solve 9y² − 24y + 22 = 6. Factor the trinomial after you move the constant. Give the multiplicity and check the root.",
+    "Subtract 6 to get (3y − 4)² = 0. The only root is 4/3. The same factor occurs twice, so the multiplicity is 2. Check 16 − 32 + 22 = 6."
+  ],
+  "1.5-1": [
+    "If (x + 2)² = 49, what two values can x + 2 have?",
+    "Both 7 and −7 square to 49. Use x + 2 = ±7 before you isolate x.",
+    "Solve x² − 16x + 64 = 25 by taking square roots. Verify both answers.",
+    "Write (x − 8)² = 25. Then x − 8 = ±5, so the roots are 13 and 3. The shifted values 5 and −5 both square to 25."
+  ],
+  "1.5-2": [
+    "Write both solutions of u² = 28 in simplest radical form.",
+    "Use 28 = 4 × 7. Then u = ±2√7. Include both signs.",
+    "Solve x² + 6x + 9 = 20 using square roots. Give exact roots and check them.",
+    "Use (x + 3)² = 20. Then x + 3 = ±2√5. The roots are −3 + 2√5 and −3 − 2√5. Each shifted value squares to 4 × 5 = 20."
+  ],
+  "1.5-3": [
+    "Solve 6u² = −96. What must you do before you take square roots?",
+    "Divide both sides by 6. Then u² = −16 and u = ±4i because i² = −1.",
+    "Solve 2x² + 20x + 50 = −72 by taking square roots. Check the shifted square.",
+    "Divide by 2 to get x² + 10x + 25 = −36. This gives (x + 5)² = −36, so x = −5 ± 6i. Both shifted values square to −36."
+  ],
+  "1.7-1": [
+    "Does (2, 3) satisfy y ≥ x² − 1? How should you draw the boundary?",
+    "At x = 2 the boundary height is 3. Equality counts, so the point belongs to the solution. Draw a solid boundary.",
+    "Graph y ≥ x² − 4x + 2. Plot five boundary points. Use a test point to decide where to shade.",
+    "Inputs 0, 1, 2, 3, 4 give 2, −1, −2, −1, 2. At (2, 0), the condition 0 ≥ −2 holds. Check for a solid parabola with shading above it."
+  ],
+  "1.7-2": [
+    "Can you use (0, 0) to choose a side of the boundary y = −x² − 6x? Explain.",
+    "No. Substitution gives 0 = 0. Pick a point off the boundary, such as (0, 1).",
+    "Graph the region where y is strictly less than −x² − 2x. Plot five boundary points. Test a point off the curve.",
+    "At x = −3, −2, −1, 0, 1 the heights are −3, 0, 1, 0, −3. The point (−1, 0) works because 0 is below 1. Check for a dashed curve with shading below it."
+  ],
+  "1.7-3": [
+    "Which part of a graph shows strictly positive outputs? Do zeros count?",
+    "Look above the x-axis. Exclude the zeros because their output is 0.",
+    "Graph y = −x² − x + 6. Mark the zeros. Show the inputs with positive outputs on a number line and in interval notation.",
+    "Factor as −(x + 3)(x − 2). The graph opens down and crosses at −3 and 2. At x = 0 the output is 6. Check for open endpoints and shading between them. The interval is (−3, 2)."
+  ],
+  "1.7-4": [
+    "When solving f(x) ≥ 0, do the zeros count? How do you mark their inputs on a number line?",
+    "Include every zero because equality counts. Use a filled point for each included endpoint.",
+    "Solve −x² + 2x + 8 ≥ 0 by graphing. Mark the zeros. Draw a number line and write the interval.",
+    "The expression is −(x + 2)(x − 4). The parabola opens down and reaches 8 at x = 0. Check for a shaded segment with filled endpoints at −2 and 4. The interval is [−2, 4]."
+  ],
+  "1.8-1": [
+    "Isolate x in −x + 2y = 7. Then find the ordered pair when y = 2.",
+    "Add x and subtract 7 to get x = 2y − 7. At y = 2, x = −3. Write x first in (−3, 2).",
+    "Solve x = (y + 2)² and −x + y = −4 by substitution. Give both ordered pairs.",
+    "Use x = y + 4. Then (y + 2)² = y + 4 gives y(y + 3) = 0. The values y = −3 and y = 0 give (1, −3) and (4, 0). Check both pairs in both equations."
+  ],
+  "1.8-2": [
+    "Rewrite x² = y − 4 so that adding 3x + y = 8 eliminates y. What equation results?",
+    "Use x² − y = −4. The opposite y terms cancel when you add. This gives x² + 3x = 4.",
+    "Solve x² = y + 2 and −2x + y = 6 by elimination. Give both ordered pairs.",
+    "Add x² − y = 2 and −2x + y = 6. Factor x² − 2x − 8 as (x − 4)(x + 2). Use y = 2x + 6 to get (−2, 2) and (4, 14)."
+  ],
+  "1.8-3": [
+    "Two graphs intersect at (−5, 8). Which number solves the equation that sets their outputs equal?",
+    "The input −5 is a solution. The value 8 is the output of both functions there.",
+    "Solve x² − 4 = −x + 2 by graphing the two sides. Mark both intersections. List the solutions.",
+    "Draw y = x² − 4 and y = −x + 2. Check that both pass through (−3, 5) and (2, 0). The solutions are the inputs −3 and 2."
+  ],
+  "1.8-5": [
+    "For x = (y − 4)² + 1, use y = 2. How do you plot the result?",
+    "The output is x = (−2)² + 1 = 5. Plot (5, 2). The horizontal coordinate is still x.",
+    "Graph x = (y + 1)² − 2 for y = −2, −1, 0 and y = (x + 2)² − 1 for x = −3, −2, −1. Find the shared points.",
+    "The first table gives (−1, −2), (−2, −1), (−1, 0). The second gives (−3, 0), (−2, −1), (−1, 0). Check that the rightward and upward curves meet at (−2, −1) and (−1, 0)."
+  ],
+  "1.8-6": [
+    "Isolate y in 3x² − y = 7. What happens to the output when you replace x with −x?",
+    "Use y = 3x² − 7. The output stays the same because (−x)² = x².",
+    "Solve 3x² − y = 4 and y = −x² + 12 by substitution. Give both ordered pairs.",
+    "Set 3x² − 4 = −x² + 12. Then 4x² = 16, so x = ±2. Both values give y = 8. The solutions are (−2, 8) and (2, 8)."
+  ],
+  "1.8-7": [
+    "At x = 3, do y = x² − 1 and y = 2x² − 10 meet? Give the point if they do.",
+    "The outputs are 9 − 1 = 8 and 18 − 10 = 8. The shared point is (3, 8).",
+    "Graph both sides of 2x² − 2x + 1 = x² + x + 5. Mark both intersections. List the inputs that solve the equation.",
+    "Check that the two upward parabolas intersect at (−1, 5) and (4, 25). Their difference is (x + 1)(x − 4). It vanishes at x = −1 and x = 4."
+  ],
+  "2.1-2": [
+    "The area of a square is A(s) = s². Does s = −3 work in the formula? Can a side have that length?",
+    "The formula gives 9. A side length cannot be negative. Use the context to restrict the inputs.",
+    "A model uses E(v) = 2v² for speed v ≥ 0. Graph the full rule at −2, −1, 0, 1 and 2. Give the axis. State the domain and range of the unrestricted formula and of the speed model.",
+    "The outputs are 8, 2, 0, 2, 8. Check symmetry about v = 0. The formula accepts all real inputs. Only the right half, including the vertex, models speed. Both ranges are [0, ∞)."
+  ],
+  "2.1-3": [
+    "Find the leading term of (−4t² + 7)(3t³ − 1) without expanding every term.",
+    "Multiply the leading terms. This gives −12t⁵ because the coefficients multiply and the exponents add.",
+    "Which are polynomials in one variable? Give the degree and leading coefficient for each that qualifies. Use 2 − 7z⁵, (2q − 3)(q³ + 5), rs² + r and 9v² + v.",
+    "The leading terms −7z⁵, 2q⁴ and 9v² give the pairs (5, −7), (4, 2) and (2, 9) for degree and leading coefficient. The third expression contains both r and s."
+  ],
+  "2.1-4": [
+    "A path extends from x = 0 to x = 5 meters. Which input gives the height at the midpoint?",
+    "Average the endpoint inputs. Use x = (0 + 5)/2 = 2.5 meters before you evaluate the height.",
+    "A channel is 4 meters long. Its depth in centimeters is D(x) = x³ − 3x² + 5x + 12 at distance x meters from the inlet. Graph the depths at whole meters. Find the midpoint depth and the domain.",
+    "At x = 0, 1, 2, 3, 4 the depths are 12, 15, 18, 27, 48. Halfway, D(2) = 8 − 12 + 10 + 12 = 18 centimeters. Check axis units and limit the graph to [0, 4] meters."
+  ],
+  "2.1-6": [
+    "What does the leading term −3x⁴ tell you about both ends of the graph? Which side of its range has a bound?",
+    "The fourth power is positive for large input magnitudes. The negative coefficient sends both ends down. The polynomial has an upper bound.",
+    "Sketch f(x) = −x³ + 3x and g(x) = 1 − (x² − 1)². Compare their local maximum heights, zeros, vertical intercepts, end behavior, domains and ranges.",
+    "Both domains are all real numbers. Check that f rises to the left and falls to the right. Its range is all real numbers. The local peak (1, 2) of f is higher than the peaks (±1, 1) of g. The square in g gives range (−∞, 1]. Both ends of g fall. Both curves pass through (0, 0). Factoring gives zeros 0, ±√3 for f and 0, ±√2 for g."
+  ],
+  "2.2-1": [
+    "A polynomial has outputs 5, −2 and −7 at inputs 3, 4 and 5. Which consecutive inputs show a sign change?",
+    "Use 3 and 4. The output goes from positive to negative, so the graph crosses the axis between them.",
+    "Make a table for g(x) = x⁴ − 2x² − 3 at x = −2, −1, 0, 1, 2. Sketch the quartic. Locate each real zero between consecutive integers.",
+    "The outputs are 5, −4, −3, −4, 5. Check for a symmetric curve with crossings in (−2, −1) and (1, 2). Factoring as (x² − 3)(x² + 1) confirms just two real zeros."
+  ],
+  "2.2-2": [
+    "At x = 4, 5, 6 a table gives 3, 8, 2. Which input suggests a local maximum?",
+    "The middle output 8 exceeds both neighbors. Estimate the input as 5. Use a finer graph to check the estimate.",
+    "Tabulate f(x) = x³ − 3x at each integer from −2 through 2. Sketch the cubic. Estimate the inputs of the local maximum and minimum.",
+    "The outputs are −2, 2, 0, −2, 2. Check that the smooth curve changes from rising to falling near x = −1 and from falling to rising near x = 1."
+  ],
+  "2.2-3": [
+    "If t counts years since a project began and t ≥ 0, why must 6 + t(t − 4)² be at least 6?",
+    "Both t and the square are nonnegative. Their product cannot lower the starting value of 6.",
+    "A town models its population in thousands by P(t) = 5 + t(t − 3)² for years t ≥ 0. Sketch years 0 through 4. Give the formula domain and the time domain. Find the range for all t ≥ 0. Give the local turning points, intercepts and long-term trend of the model. Is the forecast reliable forever?",
+    "The outputs are 5, 9, 7, 5, 9. Check a peak at (1, 9) and a valley at (3, 5). The formula allows all real inputs. For t ≥ 0 the range is [5, ∞) because t(t − 3)² ≥ 0. The only intercept there is (0, 5). Unbounded growth ignores resource limits."
+  ],
+  "2.3-1": [
+    "Find the total degree of −4a³b⁶. Does the coefficient affect it?",
+    "Add the variable exponents to get 3 + 6 = 9. The nonzero coefficient does not change the degree.",
+    "Classify 8p⁴ + 1, 5r²s³ − s⁴, 7/t, v⁻² + 3 and √w. Give the polynomial degrees. Explain each exclusion.",
+    "The degree of 8p⁴ + 1 is 4. The degree of 5r²s³ − s⁴ is 5 because 2 + 3 exceeds 4. The other terms have a variable denominator, a negative exponent and a fractional exponent of 1/2, respectively."
+  ],
+  "2.4-2": [
+    "When dividing x² − 7x + 10 by x − 2, which product do you subtract first? Give the next row.",
+    "Divide x² by x to get x. Subtract x(x − 2) = x² − 2x. Bring down 10 to get −5x + 10.",
+    "Use long division for (n² + 2n − 24) ÷ (n − 4). Show the products, quotient, remainder and excluded value.",
+    "Subtract n² − 4n to leave 6n − 24. Subtract 6(n − 4) to get zero. The quotient is n + 6 and the remainder is 0. Exclude n = 4 because the original divisor is zero there."
+  ],
+  "2.4-3": [
+    "After a division step, the row is 3x + 11 and the divisor is x + 4. Find the next quotient term and the remainder.",
+    "Use 3x/x = 3. Subtract 3x + 12 from 3x + 11 to get −1. Keep its sign.",
+    "Divide 3t² − 4t + 1 by t − 3 using long division. Give the quotient, remainder and restriction.",
+    "Subtract 3t² − 9t to get 5t + 1. Subtract 5t − 15 to get 16. The quotient is 3t + 5 with remainder 16. Exclude t = 3. Check that (t − 3)(3t + 5) + 16 gives the dividend."
+  ],
+  "2.4-4": [
+    "Which number and coefficient row do you use for synthetic division of x³ − 5x by x + 4?",
+    "Use −4 because it makes the divisor zero. Write 1, 0, −5, 0. Keep places for the missing quadratic and constant terms.",
+    "Use synthetic division for (y³ − 7) ÷ (y − 3). Show the products, quotient, remainder and restriction. Verify the result.",
+    "Use 3 with 1, 0, 0, −7. Products 3, 9, 27 give the bottom row 1, 3, 9, 20. Check (y − 3)(y² + 3y + 9) + 20 = y³ − 7. Exclude y = 3."
+  ],
+  "2.4-5": [
+    "Divide both dividend and divisor by 4 to make 4x − 3 monic. If the new remainder is 5, what was the original remainder?",
+    "Multiply the new division identity by 4. The quotient stays the same and the original remainder is 4 × 5 = 20.",
+    "Use synthetic division for (4p³ + 2p² − 4p + 6) ÷ (2p + 1). Normalize both polynomials. Give both remainders, the quotient and the restriction. Check the original identity.",
+    "Divide both by 2. Use −1/2 with 2, 1, −2, 3. Products −1, 0, 1 give 2, 0, −2, 4. The quotient is 2p² − 2. The new remainder 4 gives the original remainder 8. Check (2p + 1)(2p² − 2) + 8 = 4p³ + 2p² − 4p + 6. Exclude −1/2."
+  ],
+  "2.5-1": [
+    "Build the next row of Pascal’s triangle after 1, 3, 3, 1. How do you find the middle entry?",
+    "Start and end with 1. Add neighbors to get 1, 4, 6, 4, 1. The middle entry is 3 + 3.",
+    "Use Pascal’s triangle to expand (a − b)⁵. Show the row and explain the signs.",
+    "The row is 1, 5, 10, 10, 5, 1. Odd powers of −b give negative terms. The result is a⁵ − 5a⁴b + 10a³b² − 10a²b³ + 5ab⁴ − b⁵."
+  ],
+  "2.5-3": [
+    "Find the term containing x²y in (2x + 5y)³. Include the powers of the numerical factors.",
+    "Choose one of three factors to supply 5y. The term is 3(2x)²(5y) = 60x²y.",
+    "Use the binomial theorem to expand (2x + 3y)⁴. Show the binomial coefficients and the five terms.",
+    "Use 1, 4, 6, 4, 1. For example, 6(2x)²(3y)² = 216x²y². The expansion is 16x⁴ + 96x³y + 216x²y² + 216xy³ + 81y⁴."
+  ],
+  "3.1-1": [
+    "For x³ + 2 = 7x, which function has zeros at the solutions? Keep a positive leading coefficient.",
+    "Subtract 7x from both sides. Graph y = x³ − 7x + 2. Its x-intercepts occur when the original sides are equal.",
+    "Solve x³ + x = 6x by graphing one polynomial. Mark every x-intercept. List the real solutions to the nearest hundredth.",
+    "Graph y = x³ − 5x. Check crossings near (−2.24, 0), (0, 0) and (2.24, 0). Factoring gives x(x² − 5), so the inputs are −√5, 0 and √5."
+  ],
+  "3.1-2": [
+    "A cylinder has radius r and height r + 4. Write its volume in expanded form using π.",
+    "Multiply the base area by the height. This gives πr²(r + 4) = πr³ + 4πr².",
+    "A cylinder has radius x centimeters and height x + 2 centimeters. The volume is 141.3 cubic centimeters. Use 3.14 for π. Graph the volume model and the required volume. Find both dimensions.",
+    "Graph V = 3.14x³ + 6.28x² and V = 141.3 for positive x. Check the intersection (3, 141.3). The radius is 3 centimeters and the height is 5 centimeters. Verify 3.14 × 9 × 5 = 141.3."
+  ],
+  "3.2-7": [
+    "If u = x², how do you solve u = −11 for x over the complex numbers?",
+    "Write x² = −11. Since i² = −1, the two roots are i√11 and −i√11.",
+    "Use quadratic form to solve x⁴ − 4x² − 21 = 0 over the complex numbers. Give all roots.",
+    "Set u = x². Factor u² − 4u − 21 as (u − 7)(u + 3). From x² = 7 obtain ±√7. From x² = −3 obtain ±i√3."
+  ],
+  "3.3-2": [
+    "In (5a + b)(5a − b), which products cancel? Explain why.",
+    "The cross products are −5ab and 5ab. They add to zero, so the product is 25a² − b².",
+    "For positive x and y with x greater than y, a rectangle has sides 3x + 2y and 3x − 2y. Prove by distribution that the area is 9x² − 4y². Check the lengths.",
+    "Expand to get 9x² − 6xy + 6xy − 4y². The middle terms cancel. Check that the argument also shows both sides are positive. The shorter side is greater than 3y − 2y = y."
+  ],
+  "3.4-3": [
+    "A polynomial gives a remainder of 0 when you divide by x − 5. What is its value at 5? Is x − 5 a factor?",
+    "The value equals the remainder, 0. The division is exact, so x − 5 is a factor.",
+    "Use synthetic division to test x + 2 as a factor of 2x³ − 3x² − 18x − 8. Show the remainder and factor the quotient.",
+    "Use −2 with 2, −3, −18, −8. The products −4, 14, 8 give 2, −7, −4, 0. The zero remainder confirms the factor. The quotient is 2x² − 7x − 4 = (x − 4)(2x + 1)."
+  ],
+  "3.5-1": [
+    "How many distinct roots and how many roots with multiplicity come from (x² + 9)³ = 0?",
+    "The two roots are 3i and −3i. Each has multiplicity 3, so the total count is 6.",
+    "Factor x⁵ + 8x³ + 16x over the real numbers. List the roots with multiplicities. Count the distinct roots. Count real and nonreal roots with multiplicity.",
+    "Factor as x(x² + 4)². The real root 0 occurs once. The nonreal roots 2i and −2i each occur twice. There are three distinct roots. With multiplicity, one real and four nonreal roots give five in all."
+  ],
+  "3.5-3": [
+    "The zeros are 4 and −2 ± 3i. Which zeros give x-intercepts on a real graph?",
+    "Only 4 is real. Plot (4, 0). The two nonreal zeros have no positions on the real x-axis.",
+    "Use synthetic substitution to find a rational zero of f(x) = x³ − x² + 3x + 5. Find the other zeros. Sketch the graph and describe its ends.",
+    "Use −1 with 1, −1, 3, 5. The bottom row is 1, −2, 5, 0. The quotient (x − 1)² + 4 gives 1 ± 2i. Check for one crossing at (−1, 0) and a vertical intercept of 5. The leading term sends the left end down and the right end up."
+  ],
+  "3.5-4": [
+    "The graph of y = a(x + 1)(x − 5) passes through (0, 15). Find a.",
+    "Substitute both coordinates. Then 15 = a(1)(−5), so a = −3.",
+    "A graph crosses the x-axis at −3, −1 and 2. Its vertical intercept is 12. Sketch a polynomial of least degree with these features. Give its factored and expanded forms.",
+    "Use a(x + 3)(x + 1)(x − 2). The vertical intercept gives −6a = 12, so a = −2. Expand to get −2x³ − 4x² + 10x + 12. Check the three crossings and (0, 12). The right end falls."
+  ],
+  "3.5-5": [
+    "A profit rule is P(p) = a(p − 3)(p − 11). What sign must a have if P(0) is negative?",
+    "The two negative factors give P(0) = 33a. A loss at zero requires a negative coefficient.",
+    "A store breaks even at prices of 4 and 18 dollars. It loses money at price zero. Graph the monic quadratic and its reflection across the x-axis. Choose the model and give the prices with positive profit.",
+    "Expand (p − 4)(p − 18) to get p² − 22p + 72. Reflect to get −p² + 22p − 72. Check both crossings and vertical intercepts 72 and −72. Only the reflected curve gives a loss at zero. It gives profit for prices in (4, 18) dollars."
+  ],
+  "4.1-1": [
+    "What is −(2x² − 9x + 6)?",
+    "Multiply each term by −1. The result is −2x² + 9x − 6.",
+    "Let f(x) = 5x² + 2x and g(x) = 2x² − 3x + 7. Find f + g and f − g.",
+    "The sum is 7x² − x + 7. Use −g(x) = −2x² + 3x − 7. The difference is 3x² + 5x − 7."
+  ],
+  "4.1-4": [
+    "Let h = {(1,4)} and k = {(4,7)}. Find k(h(1)). Can you find h(k(4))?",
+    "Follow 1 → 4 → 7 to get 7. The other order gives 4 → 7. There is no input 7 in h.",
+    "Let f = {(1,2),(3,5)} and g = {(2,3),(5,8)}. Write both compositions as sets of pairs. Give each domain and range.",
+    "Follow 1 → 2 → 3 and 3 → 5 → 8. Thus g∘f = {(1,3),(3,8)} with domain {1,3} and range {3,8}. Only 2 → 3 → 5 works in reverse order. Thus f∘g = {(2,5)} with domain {2} and range {5}."
+  ],
+  "4.1-5": [
+    "Find the vertex and minimum of y = (3x − 6)² + 7.",
+    "The square is zero at x = 2. The vertex is (2,7). The minimum is 7.",
+    "Let f(x) = x² + 2 and g(x) = 2x − 6. Find both compositions, vertices, domains and ranges.",
+    "f(g(x)) = (2x − 6)² + 2 = 4x² − 24x + 38. Its vertex is (3,2) and y ≥ 2. Also g(f(x)) = 2x² − 2. Its vertex is (0,−2) and y ≥ −2. Both domains are all real numbers."
+  ],
+  "4.1-6": [
+    "A coupon removes 8 dollars from a price of x dollars. Then a sale removes 30% of the new price. Which amount do you multiply by 0.70?",
+    "Use x − 8. The sale applies to the price after the coupon. The result is 0.70x − 5.60.",
+    "A coat costs 120 dollars. Apply a 25% discount and a coupon for 12 dollars in both orders. Give the rules for a price x. Compare the costs.",
+    "Discount first gives 0.75x − 12. The price goes from 120 to 90 to 78 dollars. Coupon first gives 0.75(x − 12). The price goes from 120 to 108 to 81 dollars. Discount first saves 3 dollars."
+  ],
+  "4.2-1": [
+    "Reflect (−5,2) across y = x. Which sign moves with the 5?",
+    "Exchange the coordinates. The negative sign stays with the 5, so the point becomes (2,−5).",
+    "Plot a trapezoid with vertices (1,2), (5,2), (4,4) and (2,4) in order. Draw its inverse relation.",
+    "Plot (2,1), (2,5), (4,4) and (4,2) in order. Close both figures. Check that corresponding vertices reflect across y = x. The point (4,4) stays fixed."
+  ],
+  "4.2-2": [
+    "After you exchange x and y, how do you solve x = 7 − 3y for y?",
+    "Subtract 7. Divide by −3 to get y = −x/3 + 7/3.",
+    "Find the inverse of f(x) = −2x + 6. Graph both lines. Use inputs 1 and 3 for f.",
+    "Exchange the variables to get x = −2y + 6. Then f⁻¹(x) = −x/2 + 3. Check that (1,4) and (3,0) reflect to (4,1) and (0,3) across y = x."
+  ],
+  "4.2-3": [
+    "If y² = 25 and the inverse must return a nonpositive value, which root do you keep?",
+    "Keep −5. The restricted domain of the original function determines the sign of the inverse output.",
+    "Use the decreasing branch of f(x) = x² + 7, including its vertex. Find the inverse and both domains. Graph both functions.",
+    "For x ≤ 0, f decreases to 7. Swapping gives x = y² + 7, so y = ±√(x − 7). Choose −√(x − 7) for x ≥ 7. Check the reflected pairs (−2,11) and (11,−2), and the endpoints (0,7) and (7,0)."
+  ],
+  "4.3-2": [
+    "Evaluate ⁴√((−7)⁴). Why does the sign change?",
+    "The principal fourth root is nonnegative. It gives |−7| = 7.",
+    "Simplify ⁶√(64(t + 2)⁶) and ⁴√(t²⁰) for all real t.",
+    "Write 64 as 2⁶ and t²⁰ as (t⁵)⁴. The principal even roots give 2|t + 2| and |t⁵|."
+  ],
+  "4.3-3": [
+    "In 11^(3/5), which number gives the root index and which gives the power?",
+    "The denominator 5 gives the root index. The numerator 3 gives the power. Write ⁵√(11³).",
+    "Write 7^(3/4) as a single radical. Write ∛(2a²b) as a single power.",
+    "Use ⁴√(7³) = ⁴√343. The cube root applies to the full product, so write (2a²b)^(1/3)."
+  ],
+  "4.4-2": [
+    "At which input does √(x + 5) start? Explain.",
+    "The radicand must be nonnegative. The first input is −5 because −5 + 5 = 0.",
+    "Graph y = −√(x + 4) + 1. Describe the changes from y = √x. Give the domain and range.",
+    "Shift left 4, reflect across the x-axis and shift up 1. Check the endpoint (−4,1) and the points (−3,0) and (0,−1). The curve falls to the right. Use x ≥ −4 and y ≤ 1."
+  ],
+  "4.4-3": [
+    "An observer stands 12 m from a straight path. A runner moves 5 m along the path from the nearest point. How far is the runner from the observer?",
+    "The two distances form perpendicular legs. The distance is √(12² + 5²) = 13 m.",
+    "A camera is 8 m from a straight path. A runner starts at the nearest point and runs along the path at 6 m/s. Model and graph the camera distance over time. Describe the intercepts, range and trend.",
+    "For t ≥ 0 seconds, d(t) = √(64 + 36t²) m. Check (0,8) and (1,10). The distance starts at 8 m, stays positive and increases without bound. The range is d ≥ 8 m. There is no time-axis intercept."
+  ],
+  "4.4-5": [
+    "Find ∛(−27). Can the input of a cube root be negative?",
+    "Yes. The value is −3 because (−3)³ = −27.",
+    "Graph y = −∛(x + 3) + 4. Give the center, domain and range.",
+    "Set x + 3 = 0 to find the center (−3,4). Check (−4,5) and (−2,3). The curve decreases through the center and continues in both directions. The domain and range are all real numbers."
+  ],
+  "4.4-6": [
+    "Which inputs make √(9 − x) real? How does this differ from ∛(9 − x)?",
+    "An even root requires 9 − x ≥ 0, so x ≤ 9. The cube root allows every real input.",
+    "Sketch p(x) = √(4 + x) + 2 and q(x) = √(4 − x) + 2. Compare domains, ranges, intercepts, signs, directions and end behavior.",
+    "Check endpoints (−4,2) and (4,2). The even roots require x ≥ −4 for p and x ≤ 4 for q. Both have y ≥ 2, stay positive and meet the y-axis at (0,4). Neither crosses the x-axis. The first rises without bound to the right. The second rises without bound to the left."
+  ],
+  "4.5-1": [
+    "What perfect cube can you remove from ∛(a⁷)?",
+    "Write a⁷ = (a²)³a. The result is a²∛a.",
+    "Factor out all perfect cubes from ∛(−27m⁴n⁸).",
+    "The radicand is (−3mn²)³mn². Take the cube root of that cube to obtain −3mn²∛(mn²). An odd root preserves the sign."
+  ],
+  "4.5-2": [
+    "Find ∛(125b⁹). When can you use it as a denominator?",
+    "The root is 5b³. A denominator cannot be zero, so b ≠ 0.",
+    "Simplify ∛(54u⁶/(125v⁹)). State the restriction on v.",
+    "Use 54 = 27 × 2 and 125v⁹ = (5v³)³. The result is 3u²∛2/(5v³) for v ≠ 0."
+  ],
+  "4.5-4": [
+    "Simplify ⁵√(−32z⁵) for real z.",
+    "Write −32z⁵ as (−2z)⁵. The fifth root gives −2z.",
+    "Multiply 3·⁵√(−2a³b) by 4·⁵√(32a⁴b⁴). Remove all fifth powers.",
+    "Multiply the coefficients to get 12. The radicand is −64a⁷b⁵ = (−2ab)⁵·2a². The product is −24ab·⁵√(2a²)."
+  ],
+  "4.5-6": [
+    "For which real t is √(3t³) a valid denominator?",
+    "The radicand must be strictly positive. Thus 3t³ > 0, so t > 0.",
+    "Rationalize √(2t)/√(5t³). Give the original domain.",
+    "Use t > 0. Multiply the numerator and denominator by √(5t³). Then √(10t⁴)/(5t³) = t²√10/(5t³) = √10/(5t)."
+  ],
+  "4.5-7": [
+    "Which factor removes the radical from 5 + √3? Find the product.",
+    "Use the conjugate 5 − √3. The product is 5² − (√3)² = 22.",
+    "Rationalize 11t/(4 − √5). Show both products.",
+    "Multiply both parts by 4 + √5. The numerator becomes 44t + 11t√5. The denominator is 16 − 5 = 11. Divide to get 4t + t√5."
+  ],
+  "4.6-1": [
+    "In √(v + 7) − 3 = 4, what must you do before squaring?",
+    "Add 3 to both sides. Now √(v + 7) = 7 and you can square both sides.",
+    "Solve √(m − 6) + 2 = 7. Check the solution.",
+    "Subtract 2 to get √(m − 6) = 5. Squaring gives m − 6 = 25, so m = 31. Check √25 + 2 = 7. The solution set is {31}."
+  ],
+  "4.6-3": [
+    "Does x = 16 satisfy √x = −4? Why can squaring give this candidate?",
+    "No. The principal root is 4. Squaring gives 16 on both sides and loses the sign difference.",
+    "Solve √(x − 8) = 2 − √x. Find the candidate from squaring. Check it in the original equation.",
+    "Squaring gives x − 8 = 4 − 4√x + x. Thus √x = 3, so x = 9. The original sides are 1 and −1. Reject 9. The solution set is empty."
+  ],
+  "4.6-4": [
+    "Which power removes the fourth root from ⁴√u = 5?",
+    "Raise both sides to the fourth power. Then u = 5⁴ = 625.",
+    "Solve ⁴√(3x + 1) − 5 = −3. Check the solution.",
+    "Add 5 to get ⁴√(3x + 1) = 2. Raise both sides to the fourth power to get 3x + 1 = 16. Thus x = 5. Check ⁴√16 − 5 = −3."
+  ],
+  "4.6-6": [
+    "Find the shared domain of √(x + 6) and √(2x − 10).",
+    "Both radicands must be nonnegative. Combine x ≥ −6 and x ≥ 5 to get x ≥ 5.",
+    "Graph y = √(x + 5) and y = √(3x − 1). Find the exact intersection and round both coordinates to hundredths.",
+    "Use x ≥ 1/3. Squaring gives x + 5 = 3x − 1, so x = 3. Check that both curves meet at (3,√8), approximately (3.00,2.83)."
+  ],
+  "4.6-7": [
+    "Divide 18 = 3r³ by 3. Why does this preserve the solution?",
+    "Both sides have the same nonzero divisor. The new equation is 6 = r³. Multiplication by 3 restores the original equation.",
+    "A sphere has volume 90π cm³. Use V = (4π/3)r³. Graph a normalized system. Give the exact radius and round to tenths.",
+    "Divide both sides by 4π/3. This preserves equality. Check the intersection of y = r³ and y = 67.5 at r = ∛(67.5) ≈ 4.1 cm. Only the horizontal coordinate represents the radius."
+  ],
+  "5.1-1": [
+    "Evaluate (4/3)⁻². Does the negative exponent make the output negative?",
+    "No. Take the reciprocal and square it. The output is (3/4)² = 9/16.",
+    "Graph y = (3/2)^x for x from −2 to 2. Give the intercept, domain, range, asymptote and end behavior of the full curve.",
+    "Check the outputs 4/9, 2/3, 1, 3/2 and 9/4 at the five integer inputs. The curve increases through (0,1). It has all real inputs and positive outputs. It approaches y = 0 to the left and rises without bound to the right."
+  ],
+  "5.1-2": [
+    "How does y = −4·2^x change the point (0,1) on y = 2^x?",
+    "Multiply the output by −4. Reflection across the x-axis and vertical scaling by 4 give (0,−4).",
+    "Graph f(x) = −3·2^x and g(x) = 2^(x − 1) + 4. Compare each with y = 2^x. Give domains, ranges and asymptotes.",
+    "Both domains are all real numbers. For f, reflect the parent across the x-axis and stretch vertically by 3. Check (−1,−1.5), (0,−3), (1,−6), y < 0 and asymptote y = 0. For g, shift right 1 and up 4. Check (0,4.5), (1,5), (2,6), y > 4 and asymptote y = 4."
+  ],
+  "5.1-3": [
+    "For y = 7^x + k, how far above the horizontal asymptote is the y-intercept?",
+    "At x = 0, the output is 1 + k. The asymptote is y = k. The difference is 1.",
+    "A graph of g(x) = 5^x + k crosses the y-axis at (0,−3). Find k. Sketch the curve. Give the domain, range, asymptote and end behavior.",
+    "Use 1 + k = −3 to get k = −4. Check that g(x) = 5^x − 4 passes through (1,1). The domain is all real numbers. The range is y > −4. The graph approaches y = −4 from above to the left and rises without bound to the right."
+  ],
+  "5.1-4": [
+    "A price grows by 6.5% each year. What is the annual multiplier?",
+    "Add the rate as a decimal to 1. The multiplier is 1 + 0.065 = 1.065.",
+    "A pass costs 40 dollars in 2024. Its price grows by 8% per year. Write a model. Graph the first four annual prices. Give the price and year after three increases.",
+    "Use C(t) = 40(1.08)^t for t years after 2024. Check (0,40.00), (1,43.20), (2,46.66) and (3,50.39). Round only after each calculation. In 2027 the price is 50.39 dollars."
+  ],
+  "5.1-5": [
+    "Which number determines growth or decay in y = 12(0.91)^x?",
+    "The base is 0.91. Each step retains 91% of the previous value. The 12 is the starting value.",
+    "Classify (9/8)^x, (7/10)^x and 1.003^x. Compare each base with 1.",
+    "The base 9/8 = 1.125 exceeds 1, so the first grows. Since 0 < 7/10 < 1, the second decays. The third grows because 1.003 > 1."
+  ],
+  "5.1-6": [
+    "Compare (4/5)⁻¹ and (4/5)¹. Which is greater?",
+    "The negative exponent gives 5/4. The positive exponent gives 4/5. The value at −1 is greater.",
+    "Graph y = (1/3)^x. Use the five integer inputs from −2 to 2. Describe the intercept, domain, range, asymptote and end behavior.",
+    "Check outputs 9, 3, 1, 1/3 and 1/9 in order. The graph decreases through (0,1). Its domain is all real numbers. The outputs stay positive. They grow without bound to the left and approach the asymptote y = 0 to the right."
+  ],
+  "5.1-7": [
+    "At which input does the exponent in (1/5)^(x − 4) equal zero? What is the output there?",
+    "Set x − 4 = 0. At x = 4, the output is 1. The point (0,1) moved right 4 units.",
+    "Graph y = −(1/4)(1/2)^(x − 1) + 3. Describe the changes from y = (1/2)^x. Give the horizontal asymptote.",
+    "Shift right 1, reflect across the x-axis, scale vertically by 1/4 and move up 3. Check (0,2.5), (1,2.75) and (2,2.875). The curve rises toward y = 3 from below."
+  ],
+  "5.1-8": [
+    "Two pieces use x < 3 and x ≥ 3. Which piece gives the value at 3? How do you mark the endpoints?",
+    "The second piece includes 3. Mark its endpoint closed. Mark the first endpoint open.",
+    "Graph f(x) = 2 − (1/2)^x for x < 0 and f(x) = 1 − x for x ≥ 0. Compare with g(x) = 1 − 2^x. Find the intercepts, signs, extrema, ranges and end behavior.",
+    "Check (0,1) on f. Only the line includes this maximum. Both ends fall to −∞. The range is y ≤ 1. It is positive between its zeros −1 and 1 and negative outside. The graph of g decreases through (0,0) from positive to negative. It has no extrema. It approaches 1 on the left and −∞ on the right. Its range is y < 1."
+  ],
+  "5.2-1": [
+    "Write (1/4)^(x − 3) as a power of 2. What happens to the constant in the exponent?",
+    "Use 1/4 = 2⁻². Distribute −2 to get −2(x − 3) = −2x + 6. The power is 2^(−2x + 6).",
+    "Solve 8^(x + 1) = 4^(2x) and (1/3)^(x − 4) = 9^x. Check both answers.",
+    "Use base 2 to get 3x + 3 = 4x, so x = 3. Check 8⁴ = 4⁶ = 4096. Use base 3 to get −x + 4 = 2x, so x = 4/3. Both original sides then equal 3^(8/3)."
+  ],
+  "5.2-2": [
+    "If a battery loses 15% of its capacity each year, what fraction remains after two years?",
+    "The annual factor is 0.85. Apply it twice to get 0.85² = 0.7225 of the original capacity.",
+    "A battery lasts 12 hours when new. Its run time decreases by 20% each year. Graph the model with y = 6. Find the crossing to hundredths. Check the adjacent whole years. Give time to tenths.",
+    "Use B(t) = 12(0.8)^t. Check the intersection near (3.11,6). After 3 years the run time is 6.144 hours. After 4 years it is 4.9152 hours. The target occurs at about 3.1 years."
+  ],
+  "5.2-3": [
+    "A model compounds 9% annual interest monthly for 2 years. Find the rate per month and the number of periods.",
+    "Divide 0.09 by 12 to get 0.0075 per month. Multiply 12 by 2 to get 24 periods.",
+    "A deposit of 1,200 dollars earns 4% annual interest compounded twice a year for 3 years. Identify the parameters and find the balance to the nearest cent.",
+    "Use P = 1,200, r = 0.04, n = 2 and t = 3. The periodic rate is 0.02 and the period count is 6. The balance is 1,200(1 + 0.04/2)⁶ ≈ 1,351.39 dollars."
+  ],
+  "5.2-4": [
+    "If 2^(−3x) ≤ 2⁹, when must you reverse the inequality?",
+    "Base 2 is greater than 1, so −3x ≤ 9. Dividing by −3 reverses the inequality and gives x ≥ −3.",
+    "Solve (1/8)^(2x − 1) ≤ 4^(x − 3). Give the inequality and interval.",
+    "Use base 2. Compare −3(2x − 1) ≤ 2(x − 3). Then −8x ≤ −9. Division by −8 gives x ≥ 9/8. The interval is [9/8,∞)."
+  ],
+  "5.3-1": [
+    "Which exponent rule applies to e²·e⁶? Which applies to (e²)⁶?",
+    "Add exponents in a product to get e⁸. Multiply exponents for a power of a power to get e¹².",
+    "Simplify e¹¹·e⁻⁶, (−2e^(3x))⁴ and −21e⁸/(7e⁵). Show the coefficient and exponent in each result.",
+    "The product gives 1·e^(11 − 6) = e⁵. The power gives (−2)⁴e^(3x·4) = 16e^(12x). The quotient gives (−21/7)e^(8 − 5) = −3e³."
+  ],
+  "5.3-2": [
+    "If h(−3) = 6 and h(1) = 2, find the average rate of change on [−3,1].",
+    "Use the same input order in both differences. The rate is (2 − 6)/(1 − (−3)) = −1.",
+    "Graph g(x) = 3 − e^x with y = e^x. Describe the transformation, domain, range and asymptote. Find the average rate on [−1,1] to thousandths.",
+    "Reflect across the x-axis and shift up 3. Check (−1,2.6321), (0,2) and (1,0.2817). All real inputs give y < 3. The asymptote is y = 3. The rate is (e⁻¹ − e)/2 ≈ −1.175."
+  ],
+  "5.3-3": [
+    "In A = Pe^(rt), what is rt after 8 years at 3.5% annual continuous growth?",
+    "Convert 3.5% to 0.035. Multiply by 8 to get rt = 0.28.",
+    "A model starts with 750 dollars and grows continuously at 5% per year. Write the model. Find the balance after 4 years to the nearest cent.",
+    "Use A(t) = 750e^(0.05t). At t = 4, the exponent is 0.20. The balance is 750e^(0.20) ≈ 916.05 dollars."
+  ],
+  "5.3-4": [
+    "At the intersection of y = e^x + 2 and y = 7, what must e^x equal?",
+    "Set the outputs equal. Subtract 2 from both sides to get e^x = 5.",
+    "Solve e^x − 2 = 1 by graphing. Check x = 1.09 and 1.10. Give the solution to the nearest hundredth.",
+    "Plot y = e^x − 2 and y = 1. The curve gives about 0.9743 and 1.0042 at those inputs. Check the crossing near (1.0986,1). The rounded solution is 1.10."
+  ],
+  "5.4-1": [
+    "Find both successive ratios for 24, −12, 6. Keep the signs.",
+    "Divide each new term by the preceding term. Both −12/24 and 6/(−12) equal −1/2.",
+    "Test 36, 27, 18, 9 and 54, −18, 6, −2 for a common ratio. Which sequence is geometric?",
+    "The first ratios are 3/4, 2/3 and 1/2. They differ. The second ratios are −1/3, −1/3 and −1/3. Only the second sequence is geometric."
+  ],
+  "5.4-2": [
+    "A geometric sequence starts at a₁ = 81 with ratio −1/3. Which point represents the second term?",
+    "Multiply 81 by −1/3 to get −27. Use the index first. The point is (2,−27).",
+    "Start with 96, −48, 24. Continue the geometric sequence to six terms. Plot them. State the domain and range for these six terms.",
+    "The ratio is −1/2. Check six separate points at indices {1,2,3,4,5,6}. The outputs in order are 96, −48, 24, −12, 6 and −3. These six values form the range. Leave gaps between the points."
+  ],
+  "5.4-3": [
+    "A process repeats every 8 months. How many complete periods occur in 2 years?",
+    "Convert 2 years to 24 months. Divide by 8 to get 3 periods.",
+    "A data archive triples in size every 9 months. Write its size as a multiple of its initial size after n periods. Find the multiplier after 3 years.",
+    "At n = 0 the multiplier is 1. The rule is 3^n. In 36 months there are 36/9 = 4 periods. The archive is 3⁴ = 81 times its initial size."
+  ],
+  "5.4-4": [
+    "How many ratio factors connect a₁ to a₅ in a geometric sequence?",
+    "Four steps connect the terms. Thus a₅ = a₁r⁴.",
+    "Write explicit geometric rules for 5, −10, 20, … and for a sequence with a₄ = 6 and r = 1/3. Start at index 1.",
+    "The first has ratio −2 and rule aₙ = 5(−2)^(n − 1). For the second, 6 = a₁(1/3)³. Thus a₁ = 162 and aₙ = 162(1/3)^(n − 1)."
+  ],
+  "5.4-5": [
+    "For aₙ = 7(−4)^(n − 1), what are a₁ and the common ratio?",
+    "At n = 1 the exponent is zero. Thus a₁ = 7. Increasing n by 1 multiplies the output by −4.",
+    "Write an explicit rule for a₁ = 6 and aₙ = −2aₙ₋₁ for n ≥ 2. Write a recursive rule for bₙ = 12(1/3)^(n − 1) for n ≥ 1. Give valid integer indices.",
+    "Use aₙ = 6(−2)^(n − 1) for n ≥ 1. For b, start with b₁ = 12. Multiply by 1/3 each time, so bₙ = bₙ₋₁/3 for n ≥ 2."
+  ],
+  "5.4-6": [
+    "A geometric sequence has three missing terms between its first and fifth terms. Why can a negative ratio give a positive multiplier?",
+    "There are four ratio steps. The product r⁴ is positive for every nonzero real r.",
+    "Insert three terms between 2 and 32 to form a geometric sequence. Give all real possibilities and check each ratio.",
+    "Use 2r⁴ = 32, so r = 2 or −2. The sequences are 2, 4, 8, 16, 32 and 2, −4, 8, −16, 32. Each step multiplies by the same signed ratio."
+  ],
+  "5.4-7": [
+    "A walking target follows aₙ = 8(1.15)^(n − 1) km in week n. Interpret both constants.",
+    "The first target is 8 km. The ratio 1.15 increases the target by 15% each week.",
+    "A cyclist plans 12 km in week 1. The target grows by 25% each week. Find the total target for 4 weeks. Show the geometric sum.",
+    "Use first term 12, ratio 1.25 and count 4. The total is 12(1.25⁴ − 1)/(1.25 − 1) = 69.1875 km. This includes all four weeks."
+  ],
+  "5.4-8": [
+    "For ratio 2, which factor multiplies the first term in the sum of the first three terms?",
+    "Factor out a₁ from a₁ + 2a₁ + 4a₁. The factor is 1 + 2 + 4 = 7.",
+    "A five-term geometric series has ratio 2 and sum 93. Find the first term using the sum formula.",
+    "Substitute 93 = a₁(2⁵ − 1)/(2 − 1) = 31a₁. Divide by 31 to get a₁ = 3."
+  ],
+  "5.4-9": [
+    "For the sum of 4·3^(k − 1) from k = 3 through 6, find the first term and count.",
+    "Use k = 3 to get 4·3² = 36. Count both endpoints to get 6 − 3 + 1 = 4 terms.",
+    "Evaluate Σ 2(−2)^(k − 1) for integers k from 2 through 6. Use the finite geometric sum.",
+    "The first term is 2(−2) = −4. There are 5 terms with ratio −2. The sum is −4(1 − (−2)⁵)/(1 − (−2)) = −44."
+  ],
+  "5.5-1": [
+    "For equal input steps, the outputs are 2, 5, 6, 5, 2. What feature suggests a quadratic model?",
+    "The values rise and then fall. The first differences are 3, 1, −1 and −3. The second differences are all −2.",
+    "Plot (−2,6), (−1,3), (0,2), (1,3) and (2,6). Choose a linear, quadratic or exponential model. Justify the choice.",
+    "Check all five points and the minimum at (0,2). The values fall and then rise. The second differences equal 2. The quadratic y = x² + 2 fits every point."
+  ],
+  "5.5-2": [
+    "Two observations share (3,42). How many locations do you plot for them? How many rows do you keep for regression?",
+    "Plot one location. Keep both rows so the repeated observation has its correct weight.",
+    "Plot study hours and scores (1,20), (2,30), (2,30), (3,40), (4,50). Fit a line to the scores. Use log scores to fit an exponential model. Compare R² on the score scale. Find the hours needed for a predicted score of 45.",
+    "Check four locations and five data rows. The line y = 10x + 10 has R² = 1. The exponential y ≈ 15.814(1.349)^x has R² ≈ 0.977 on the original scale. Use the line. Solve 10x + 10 = 45 to get 3.5 hours."
+  ],
+  "6.1-3": [
+    "Rewrite log₃(1/81) = y as an exponential equation. What sign must y have?",
+    "Use 3^y = 1/81 = 3⁻⁴. Thus y = −4. The base exceeds 1 and the argument lies between 0 and 1.",
+    "Evaluate log₈(1/16) by writing both sides with a common base.",
+    "Set 8^y = 1/16. Then (2³)^y = 2⁻⁴. Equate exponents to get 3y = −4. The logarithm is −4/3."
+  ],
+  "6.1-5": [
+    "For y = log₂ x, which inputs give outputs −1, 0 and 1?",
+    "Use x = 2^y. The inputs are 1/2, 1 and 2 in that order.",
+    "Graph the logarithms with bases 4 and 1/4. Use outputs −1, 0 and 1. Compare intercepts, domains, ranges, asymptotes and end behavior.",
+    "Check (1/4,−1), (1,0) and (4,1) for base 4. Reverse the signs of the outputs for base 1/4. Both require x > 0, have all real outputs and have asymptote x = 0. Neither has a y-intercept. As x runs from 0⁺ to ∞, the first rises from −∞ to ∞ and the second falls from ∞ to −∞."
+  ],
+  "6.1-7": [
+    "A logarithm g(x) = log_b(x) has g(6) = 1. What is b?",
+    "The exponent 1 gives b¹ = 6, so the base is 6.",
+    "Graph f(x) = log₂(x − 1). Graph g(x) = log_b(x) through (1/5,−1), (1,0) and (5,1). Find b. Compare domains, asymptotes and end behavior.",
+    "Check (1.5,−1), (2,0) and (3,1) for f. Its domain is x > 1 with asymptote x = 1. For g, b = 5. Its domain is x > 0 with asymptote x = 0. Each falls toward −∞ near its asymptote from the right and rises without bound to the right."
+  ],
+  "6.2-1": [
+    "Write log₉ u = 1/2 in exponential form. Find u.",
+    "The base is 9 and the exponent is 1/2. Thus u = 9^(1/2) = 3.",
+    "Solve log₁₆ x = 3/4. Show how the power of a power simplifies.",
+    "Convert to x = 16^(3/4). Use 16 = 2⁴. Then x = (2⁴)^(3/4) = 2³ = 8."
+  ],
+  "6.2-2": [
+    "Two logarithms have the same base. A candidate makes both arguments −6. Does it solve the equation?",
+    "No. Each argument must be strictly positive for a real logarithm to exist.",
+    "Solve log₃(x² − 2) = log₃ x. Check both arguments for every candidate.",
+    "Equate the arguments. Factor x² − x − 2 = (x − 2)(x + 1). At −1, both arguments are −1. Reject it. At 2, both arguments are 2. The only solution is 2."
+  ],
+  "6.3-2": [
+    "Here log means base 10. If log(1 + r) = 0.5, how do you isolate r?",
+    "Use 1 + r = 10^0.5. Subtract 1 to obtain r = √10 − 1.",
+    "A model grows tenfold in 20 years with annual compounding. Use 20 = 1/log₁₀(1 + r). Find the annual rate to the nearest 0.01%. Verify it on a graph.",
+    "Use log₁₀(1 + r) = 1/20. Then r = 10^(1/20) − 1 ≈ 0.122018. The annual rate is 12.20%. Check that y = log₁₀(1 + x) and y = 0.05 cross near (0.122018,0.05)."
+  ],
+  "6.3-3": [
+    "Apply the power rule to log₁₀(7^(3x + 4)). Which terms multiply the logarithm?",
+    "The entire exponent moves outside. Write (3x + 4)log₁₀ 7.",
+    "Solve 3^(2x − 1) = 17 with common logarithms. Round to four decimal places.",
+    "Take logs to get (2x − 1)log₁₀ 3 = log₁₀ 17. Thus x = (1 + log₁₀ 17/log₁₀ 3)/2 ≈ 1.7895."
+  ],
+  "6.3-4": [
+    "What is the sign of log₁₀ 5 − 2log₁₀ 4? Explain.",
+    "Combine the terms as log₁₀(5/16). The argument is between 0 and 1, so the value is negative.",
+    "Solve 2^n > 3^(2n + 1) with common logarithms. Give the exact boundary and its value to four decimal places. Test n = −1.",
+    "Collect n(log₁₀ 2 − 2log₁₀ 3) > log₁₀ 3. Divide by the negative coefficient to get n < log₁₀ 3/log₁₀(2/9). The boundary is about −0.7304. At −1, the original inequality gives 1/2 > 1/3."
+  ],
+  "6.3-5": [
+    "Write log₆ 13 as a quotient of common logarithms. Which number goes in the denominator?",
+    "Use log₁₀ 13/log₁₀ 6. The denominator uses the original base 6.",
+    "Evaluate log₇(0.2) with common logarithms. Show each logarithm to eight decimal places and the quotient to four.",
+    "Use log₁₀(0.2)/log₁₀ 7. The numerator is about −0.69897000 and the denominator is about 0.84509804. Keep full precision to obtain −0.8271."
+  ],
+  "6.3-6": [
+    "A model reports riders in hundreds. Which output represents 2,350 riders?",
+    "Divide by 100. The target is 23.5 hundreds.",
+    "A transit model gives riders in hundreds as R(t) = 4 + 6log₄(t + 1) for t years after 2022. When does it reach 1,100 riders? Use common logs and a graph. Give the nearest year.",
+    "Set R = 11. Then log₁₀(t + 1)/log₁₀ 4 = 7/6. Check that this log curve meets y = 7/6 near (4.04,1.17). Use t = 4^(7/6) − 1 ≈ 4.04 years. The nearest year is 2026."
+  ],
+  "6.4-3": [
+    "Write 3 ln 5 as a single natural logarithm. What happens to the 3?",
+    "The coefficient becomes an exponent. Write ln(5³) = ln 125.",
+    "Write 2 ln(1/2) − 3 ln(1/4) and 3 ln(1/3) + 2 ln 3 as single natural logarithms.",
+    "Use powers first. The difference gives ln((1/2)²/(1/4)³) = ln 16. The sum gives ln((1/3)³·3²) = ln(1/3)."
+  ],
+  "6.4-4": [
+    "Simplify ln(e^(5x − 1)). Why does this work?",
+    "The natural logarithm reverses the exponential with base e. The result is 5x − 1.",
+    "Solve e^(4x) = 45. Give an exact value and round to four decimal places.",
+    "Take natural logarithms to get 4x = ln 45. Divide by 4 to get x = (ln 45)/4 ≈ 0.9517."
+  ],
+  "6.4-5": [
+    "Can ln(5x) + ln x and ln(5x²) both be evaluated at x = −2?",
+    "No. The product 5x² is positive, but both original logarithms have negative arguments. Keep the original requirement x > 0.",
+    "Solve ln(4x) + ln(2x) = 6. Give both algebraic candidates to four decimal places. Check the original domain.",
+    "For x > 0, combine to get ln(8x²) = 6. Then 8x² = e⁶ and x = ±e³/√8 ≈ ±7.1013. Both arguments are negative for the smaller candidate. Both are positive for the larger one. Keep only e³/√8."
+  ],
+  "6.4-6": [
+    "A deposit must be at least 218.431 dollars. What is the smallest amount in whole cents?",
+    "Use 218.44 dollars. Rounding down to 218.43 dollars would miss the minimum.",
+    "Use A = Pe^(0.04t) for t years. Start with 500 dollars. Find the balance at 2 years to the nearest cent. Find the time to reach 800 dollars to the nearest hundredth of a year. For a separate account at the same rate, find the least initial deposit in cents to reach 700 dollars in 5 years.",
+    "After 2 years, 500e^(0.08) ≈ 541.64 dollars. For 800 dollars use t ≥ ln(1.6)/0.04. The cutoff is about 11.75 years. For the last target, P ≥ 700e^(−0.20) ≈ 573.1115 dollars. Round up to 573.12 dollars, or 57,312 cents."
+  ],
+  "6.5-1": [
+    "A quantity changes from 15 to 45 in 6 days under Q(t) = 15e^(kt). Find k.",
+    "Divide 45 by 15. Then 3 = e^(6k), so k = (ln 3)/6 per day.",
+    "File sizes in megabytes follow A(t) = 40e^(kt) and B(t) = 20e^(0.1t) for t days. A reaches 80 on day 10. Find k, the time when A reaches 200 and when B exceeds A. Check days 22 and 23.",
+    "Use k = (ln 2)/10 ≈ 0.069314718. A reaches 200 at t = (ln 5)/k ≈ 23.2193 days. For B > A, use t > (ln 2)/(0.1 − k). The cutoff is about 22.5889 days. On day 22, A ≈ 183.79 and B ≈ 180.50. On day 23, A ≈ 196.98 and B ≈ 199.48."
+  ],
+  "6.5-2": [
+    "For Q(t) = Q₀e^(−kt), the half-life is 6 hours. What equation gives k?",
+    "Divide the remaining amount by Q₀. Use 1/2 = e^(−6k), so k = (ln 2)/6 per hour.",
+    "A signal starts at 64 units and decays continuously. Its half-life is 4 hours. Find the model and the amount after 90 minutes to four decimal places.",
+    "Use k = (ln 2)/4 per hour. The model is Q(t) = 64e^(−kt). Convert 90 minutes to 1.5 hours. The value is 64e^(−1.5k) ≈ 49.3507 units."
+  ],
+  "6.5-3": [
+    "A signal retains 18% of its starting value. Between which two whole numbers of half-lives does this occur?",
+    "After two half-lives, 25% remains. After three, 12.5% remains. The time lies between two and three half-lives.",
+    "A fading signal retains the fraction e^(−0.05t) after t minutes. When does 30% remain? Give the nearest minute. Find the two adjacent half-life times. Check the rounded time.",
+    "Use t = ln(0.30)/(−0.05) ≈ 24.08 minutes. One half-life is (ln 2)/0.05 ≈ 13.86 minutes. Two take about 27.73 minutes. At 24 minutes, e^(−1.2) ≈ 0.301, so about 30.1% remains."
+  ],
+  "7.1-2": [
+    "Factor 49 − t² with a minus sign outside the product.",
+    "Write −(t² − 49) = −(t − 7)(t + 7). Keep the outside sign.",
+    "Simplify (x + 2)(x² − 3x − 10) divided by (25 − x²)(x + 2). List the excluded inputs.",
+    "The numerator is (x + 2)²(x − 5). The denominator is −(x − 5)(x + 5)(x + 2). Cancel to get −(x + 2)/(x + 5). Keep all three exclusions, −5, 5 and −2."
+  ],
+  "7.1-3": [
+    "Which values of u and v must you exclude when you divide by 4u/(7v)? Write the reciprocal.",
+    "Exclude v = 0 because the fraction must exist. Exclude u = 0 because the divisor must be nonzero. Use 7v/(4u).",
+    "Simplify [6a²/(5b)] × [10b²/(9a)] ÷ [2a/(3b)]. Show the reciprocal. State the restrictions.",
+    "Multiply the first two fractions to get 4ab/3. Multiply by 3b/(2a) to get 2b². The original denominators and divisor require a ≠ 0 and b ≠ 0."
+  ],
+  "7.1-4": [
+    "Factor 2πr² + 14πr. Which factor includes the full common power of r?",
+    "Take out 2πr to get 2πr(r + 7). The second term has only one factor of r.",
+    "A closed cylinder has radius r cm and height 12 cm. Divide its total surface area by its volume. Simplify the ratio. Give the units and the physical restriction.",
+    "The two bases and curved surface give 2πr(r + 12) cm². Divide by 12πr² cm³ to get (r + 12)/(6r) per cm. A physical radius requires r > 0."
+  ],
+  "7.1-5": [
+    "When can (t² − 16)/(t − 4) serve as a divisor?",
+    "Exclude 4 from the original denominator. Factor the numerator as (t − 4)(t + 4). Exclude −4 as well because division by zero is undefined.",
+    "Simplify [(p − 3)/(q + 2)] ÷ [(p² − 9)/(q² − 4)]. Show the factors. State every restriction.",
+    "Multiply by (q − 2)(q + 2) divided by (p − 3)(p + 3). Cancel to get (q − 2)/(p + 3). Exclude q = ±2 from the denominators and p = ±3 from the divisor zeros."
+  ],
+  "7.2-1": [
+    "Find the least common denominator of 1/(6u²v) and 1/(9uv³).",
+    "Use the least common multiple 18 and the highest power of each variable. The result is 18u²v³.",
+    "Subtract 3c/(8ab²) from 5c/(12a²b). Give the common denominator, signed numerators, factored result and restrictions.",
+    "Use 24a²b². The new numerators are 10bc and −9ac. Their sum gives c(10b − 9a)/(24a²b²). Both a and b must be nonzero."
+  ],
+  "7.2-4": [
+    "Write 3/s − 2 as one fraction. What happens to the whole number?",
+    "Write 2 as 2s/s. The result is (3 − 2s)/s for s ≠ 0.",
+    "Simplify (1/u + 1/v) ÷ (2v − 1/u). Use a separate common denominator for each part. State the restrictions.",
+    "The two parts become (v + u)/(uv) and (2uv − 1)/u. Multiply by u/(2uv − 1). The result is (v + u)/[v(2uv − 1)]. Require u ≠ 0, v ≠ 0 and 2uv ≠ 1."
+  ],
+  "7.2-5": [
+    "Multiply 2/(x − 5) − 1/(x + 1) by (x − 5)(x + 1). Show both signed terms.",
+    "Get 2(x + 1) − (x − 5) = x + 7. Subtract both terms in the second factor. Exclude 5 and −1.",
+    "Simplify [3/(x − 1) − 2/(x + 2)] ÷ [1/(x − 1) + 1/(x + 2)]. Clear all four fractions together. State every restriction.",
+    "Use (x − 1)(x + 2). The top becomes 3(x + 2) − 2(x − 1) = x + 8. The bottom becomes (x + 2) + (x − 1) = 2x + 1. Get (x + 8)/(2x + 1). Exclude 1, −2 and −1/2."
+  ],
+  "7.3-5": [
+    "In y = a/(x − h) + k, a ≠ 0. The asymptotes are x = −4 and y = 3. Give h, k and the denominator.",
+    "Use h = −4 and k = 3. Subtracting −4 gives x + 4.",
+    "A reciprocal graph has asymptotes x = −1 and y = 4. It passes through (2, 2). Find the rule. Sketch both branches.",
+    "Use a = (2 + 1)(2 − 4) = −6. The rule is y = −6/(x + 1) + 4. Check the sketch for (2, 2) below y = 4 and (−3, 7) above it. Keep the branches separate at x = −1."
+  ],
+  "7.4-1": [
+    "Can (t³ + 2)/(t − 5) have a horizontal asymptote? Explain using degrees.",
+    "No. The numerator has degree 3 and the denominator has degree 1. For large |t| the leading terms give t².",
+    "Graph f(x) = (x³ − 1)/(x + 1). Give the domain and real zero. Identify any vertical or horizontal asymptotes. Plot two points per branch.",
+    "Exclude −1. The numerator is −2 there, so x = −1 is a vertical asymptote. The only real zero is 1. The degrees 3 and 1 rule out a horizontal asymptote. Check the left branch through (−3, 14) and (−2, 9). Check the right through (0, −1) and (1, 0)."
+  ],
+  "7.4-3": [
+    "For (3x + 8)/(5x − 2), find the horizontal asymptote and the y-intercept.",
+    "Use the leading coefficients for y = 3/5. Set x = 0 to get the intercept (0, −4).",
+    "Sketch f(x) = (x + 1)/(2x − 4) and g(x) = 1/(x + 1) + 1. Compare their zeros, y-intercepts and asymptotes.",
+    "For f the zero is −1 and f(0) = −1/4. Its asymptotes are x = 2 and y = 1/2. For g the zero is −2 and g(0) = 2. Its asymptotes are x = −1 and y = 1. Check that g has the leftmost vertical asymptote and the higher horizontal asymptote."
+  ],
+  "7.4-4": [
+    "Divide x² + 2 by x + 1. Which part of the result gives the oblique asymptote?",
+    "Write x² + 2 = (x + 1)(x − 1) + 3. The term 3/(x + 1) tends to zero as |x| grows. The asymptote is y = x − 1.",
+    "Graph y = (x² − 4)/(x − 1). Find the zeros, excluded value, division remainder and asymptotes. Plot two points on each branch.",
+    "Factor the top to get zeros −2 and 2. Exclude 1. Divide to get y = x + 1 − 3/(x − 1), with remainder −3. Check the asymptotes x = 1 and y = x + 1. Check (−2, 0), (0, 4), (2, 0) and (4, 4)."
+  ],
+  "7.6-1": [
+    "Clear the denominators in 4/(t + 2) − 1/(t − 1) = 3. Which term needs both factors?",
+    "Exclude −2 and 1. Multiply every term by (t + 2)(t − 1). Get 4(t − 1) − (t + 2) = 3(t + 2)(t − 1).",
+    "Solve 5/(x − 2) − 3/(x + 1) = 25/(x² − x − 2). State the restrictions. Check the solution in the original equation.",
+    "Exclude 2 and −1. Multiply by (x − 2)(x + 1) to get 5(x + 1) − 3(x − 2) = 25. Thus 2x + 11 = 25 and x = 7. Both sides equal 5/8."
+  ],
+  "7.6-2": [
+    "Does t = 6 satisfy (t − 6)/(t − 6) = 1? Explain.",
+    "No. At 6 the original denominator is zero. Cancellation preserves that exclusion.",
+    "Solve (x + 1)/(x − 3) = 4/(x − 3). Check each candidate in the original equation.",
+    "Require x ≠ 3. Clearing the fractions gives x + 1 = 4. The only candidate is 3. Both original fractions are undefined at 3, so the solution set is empty."
+  ],
+  "7.6-3": [
+    "How many milliliters of active ingredient are in 150 mL of a 12% solution?",
+    "Convert 12% to 0.12. Multiply 0.12 by 150 mL to get 18 mL.",
+    "Add x milliliters (mL) of a 70% solution to 120 mL of a 10% solution. Assume the volumes add. How much makes a 30% solution? State the physical domain and check the result.",
+    "Use (12 + 0.70x)/(120 + x) = 0.30 for x ≥ 0. The denominator excludes −120. Clear it to get 0.40x = 24. Add 60 mL. The final concentration is 54/180 = 0.30."
+  ],
+  "7.6-4": [
+    "A boat travels at 10 km/h in still water. A current flows at 2 km/h. How long does 24 km take in each direction?",
+    "Upstream the speed is 8 km/h, so the trip takes 3 hours. Downstream the speed is 12 km/h, so it takes 2 hours.",
+    "A river flows at 3 km/h. A boat takes 2 hours longer to go 45 km upstream than to return. Find both algebraic roots for its still-water speed v. Check the physical answer.",
+    "Use 45/(v − 3) − 45/(v + 3) = 2. Thus 270 = 2(v² − 9) and v = ±12. The boat needs v > 3. At 12 km/h the trips take 5 hours and 3 hours."
+  ],
+  "7.6-5": [
+    "A pump fills a tank in 2.5 hours. What fraction of a tank does it fill each hour at a constant rate?",
+    "Divide one tank by 5/2 hours. The rate is 2/5 of a tank per hour.",
+    "Two pumps fill a tank in 3 hours together. One fills it alone in 5 hours. At constant rates, how long does the second pump need alone?",
+    "Add rates in tanks per hour. Solve 1/5 + 1/t = 1/3 to get 1/t = 2/15. The second pump takes 15/2 hours, or 7 hours 30 minutes."
+  ],
+  "7.6-6": [
+    "Which boundary values matter for (x − 4)/(x + 3) ≤ 0? Which can belong to the solution?",
+    "The denominator vanishes at −3. Exclude it. The numerator vanishes at 4. Include 4 because equality is allowed.",
+    "Solve (x − 3)/(x + 1) + 2/(x − 2) < 1. Show the sign in each interval.",
+    "Subtract 1 to get −2(x − 5)/[(x + 1)(x − 2)] < 0. Exclude −1 and 2. The zero is 5. Tests at −2, 0, 3 and 6 give +, −, +, −. The solution is (−1, 2) ∪ (5, ∞)."
+  ],
+  "7.6-7": [
+    "A tour costs 90 dollars plus 7 dollars per rider. Give the average cost for n riders. Which values of n make sense?",
+    "Divide the total 90 + 7n by n. The average is 90/n + 7 dollars. Use positive whole numbers.",
+    "A bus costs 180 dollars plus 5 dollars per passenger. Write an inequality for an average below 11 dollars. Solve it over the real numbers. Then find the smallest possible passenger count.",
+    "Solve (180 + 5n)/n < 11. The difference (180 − 6n)/n is negative when n < 0 or n > 30. Zero is undefined. At 30 the cost is exactly 11 dollars. The minimum is 31 passengers."
+  ],
+  "8.1-2": [
+    "A poll asks 35 of a gallery’s 600 members about opening hours. Identify the sample and the population if all 35 respond.",
+    "The 35 respondents form the sample. The population is all 600 members whose views the poll seeks.",
+    "A club asks every eighth member on its full roster about meeting times. Each group of eight lists its captain last. The poll starts at position 8. Identify the sample, method, population and possible bias.",
+    "The sample contains only captains. The population is the whole club. This systematic sample follows a repeating pattern. Captains may prefer different times. Check that the explanation connects the interval to the roster order."
+  ],
+  "8.1-3": [
+    "What wording pushes respondents toward a particular answer in “Should we keep our excellent bus service?”",
+    "The word “excellent” suggests a favorable judgment. Remove that word to let respondents rate the service.",
+    "A survey asks “Should the city finally fix its terrible parking rules?” Identify the bias. Write a neutral version and balanced response choices.",
+    "The words “finally” and “terrible” favor a change. One option is “Should the city change the parking rules?” Offer “Change them”, “Keep them” and “Unsure”. Check other versions for neutral wording and balanced choices."
+  ],
+  "8.1-4": [
+    "A gardener counts bees on existing flowers. No one assigns a treatment. What type of study is this?",
+    "This is an observational study. The gardener records what occurs without changing the conditions.",
+    "A library randomly chooses 80 cardholders. All 80 answer a question about weekend hours. The library wants the views of all its cardholders. Give the purpose, study type, sample and population.",
+    "The purpose is to learn views about weekend hours. This is a survey because the library asks a question. The 80 respondents form the sample. All cardholders form the population."
+  ],
+  "8.1-6": [
+    "Two production runs yield 72% and 86% usable parts. Find the unweighted mean of the two percentages.",
+    "Add 72 and 86. Divide by the two runs to get 79%. This gives each run the same weight.",
+    "An observer records daily sales of 24, 28 and 32 on sunny days and 18 and 26 on rainy days. Classify the study. Compare mean sales. Can the data establish a cause?",
+    "This is an observational study. Sunny days averaged 84/3 = 28 sales. Rainy days averaged 44/2 = 22. The observed difference is 6 sales. Check that the conclusion allows other causes, such as day of the week."
+  ],
+  "8.1-7": [
+    "A shop tests one display only on holidays and another only on weekdays outside holidays. What can affect sales besides the display?",
+    "Holiday traffic can affect sales. Each display occurs under only one condition. The comparison mixes the two effects.",
+    "A grower tests a new fertilizer outdoors in sunlight and the usual fertilizer indoors in shade. Identify the problem. Design a fair comparison of plant growth.",
+    "Light and location change with fertilizer. Use similar plants in one environment. Randomly assign plants to the usual or new fertilizer. Keep water, soil and time the same. Compare height gains. Check for random assignment and a control group."
+  ],
+  "8.2-2": [
+    "A model gives a 28% chance of rain. Use equally likely integers from 1 through 100. Which outcomes can represent rain?",
+    "Assign 1 through 28 to rain. These 28 outcomes out of 100 give probability 0.28. Use the other 72 for dry weather.",
+    "A spinner lands on blue with probability 0.40. Simulate ten spins. For each spin use the next number from 73, 5, 41, 9, 21, 12, 88, 60, 40, 91. Count 1 through 40 as blue. Compare the result with the model.",
+    "Count 5, 9, 21, 12 and 40. The frequency is 5/10 = 0.50, above 0.40. One short run can differ by chance. Check that 40 counts as blue and 41 does not."
+  ],
+  "8.2-3": [
+    "A bag holds 4 red and 6 blue chips. You draw one red chip and keep it out. What is the chance of a second red chip on a random draw?",
+    "Three red chips remain among nine chips. The conditional probability is 3/9 = 1/3. Reduce both counts after a red draw.",
+    "A bag has 5 gold and 3 silver tokens. Find the chance that three random draws without replacement are all gold. Describe a simulation. Compare with 15 successes in 100 trials. Does this prove bias?",
+    "Multiply (5/8)(4/7)(3/6) = 5/28 ≈ 17.86%. Draw three different tokens per trial. Count one success for three gold tokens. Replace all tokens between trials. The observed 15% is lower. This difference alone cannot prove bias."
+  ],
+  "8.3-1": [
+    "A population has mean 6. Find the deviation and squared deviation for the value 3.",
+    "Subtract the mean to get 3 − 6 = −3. Square the entire difference to get 9.",
+    "The complete set of package masses in grams is 2, 4, 4, 6. Find the mean, sum of squared deviations, population variance and population standard deviation. Count the masses within one standard deviation. Interpret the spread.",
+    "The mean is 4 g. The squared deviations total 4 + 0 + 0 + 4 = 8. Divide by 4 to get 2 g². The standard deviation is √2 g. Only the two 4 g masses lie within 4 ± √2 g. The standard deviation measures spread around the mean."
+  ],
+  "8.3-2": [
+    "A calculator shows σx and Sx. Which do you use for every reading in the population? Explain.",
+    "Use σx. The population variance divides the sum of squared deviations by the full count. Sx uses one less than that count.",
+    "Enter the full population 12, 14, 14, 16, 19 in one calculator list. Check the count. Use one-variable statistics to find the mean and population standard deviation to the nearest tenth.",
+    "Check for five entries, including both 14s. The mean is 75/5 = 15.0. The sum of squared deviations is 28. Read σx = √(28/5) ≈ 2.4."
+  ],
+  "8.3-3": [
+    "The populations 2, 4, 6 and 1, 4, 7 have the same mean. Which has more spread? Why?",
+    "Both means are 4. The extremes in the second population are 3 units from 4. The first extremes are only 2 units away. The second population has more spread.",
+    "Use separate calculator lists for two populations. A contains 8, 10, 10, 12. B contains 4, 8, 8, 12. Compare the means and population standard deviations to two decimal places.",
+    "A has mean 10.00 and σ = √(8/4) ≈ 1.41. B has mean 8.00 and σ = √(32/4) ≈ 2.83. A has the higher mean. B has greater spread."
+  ],
+  "8.4-2": [
+    "A prize of 8 dollars occurs with probability 0.15. How much does that prize contribute to the expected amount?",
+    "Multiply the prize by its probability. The contribution is 8 × 0.15 = 1.20 dollars.",
+    "Of 40 equally likely tickets, 24 pay nothing, 12 pay 2 dollars and 4 pay 7 dollars. Make a probability table and bar graph. Find the expected payout.",
+    "For 0, 2 and 7 dollars, divide the counts by 40 to get 0.60, 0.30 and 0.10. They sum to 1. Check the three bar heights on a scale that starts at zero. The expected payout is 2(0.30) + 7(0.10) = 1.30 dollars."
+  ],
+  "8.4-3": [
+    "A bar chart starts at 0.30. For a probability of 0.33, how much height is visible in probability units?",
+    "Only 0.33 − 0.30 = 0.03 is visible. Removing the base can make small differences look large.",
+    "A poll gives probabilities 0.32 for walking, 0.33 for cycling and 0.35 for driving. A bar chart starts at 0.31. Does a majority drive? Compare walking and cycling together with driving. Improve the chart.",
+    "Driving is the largest single group, but 0.35 is less than half. Walking and cycling total 0.65. The chart exaggerates differences. Check that the revised bars start at zero and reach 0.32, 0.33 and 0.35."
+  ],
+  "8.4-4": [
+    "Two histogram bins are 0 ≤ x < 3 and 3 ≤ x < 6. Where does 3 belong?",
+    "Count 3 in the second bin. The first bin excludes its upper endpoint. Count each observation once.",
+    "Draw a histogram for 1, 2, 3, 4, 4, 5, 5, 5, 6, 7, 9. Use edges 0, 2, 4, 6, 8, 10. Include each lower endpoint and exclude the upper one. Is a normal shape plausible?",
+    "Check adjacent bars with counts 1, 2, 5, 2 and 1. The shape has one central peak and is symmetric. A normal approximation is plausible from the shape. This small set cannot establish normality."
+  ],
+  "8.4-5": [
+    "A normal model has about 95% of its area within two standard deviations of the mean. How much area remains in each tail?",
+    "About 5% remains in both tails together. Symmetry gives about 2.5% in each tail.",
+    "A normal model has mean 72 and standard deviation 6. Use the empirical rule to give the approximate cutoff and interval for the highest 2.5%. Shade the region.",
+    "Add two standard deviations. The cutoff is 72 + 2(6) = 84. The upper tail runs from 84 to +∞. Check that the shaded region extends to the right."
+  ],
+  "8.4-8": [
+    "A score of 68 comes from a normal model with mean 60 and standard deviation 4. Find its z-score.",
+    "Subtract the mean before dividing. The z-score is (68 − 60)/4 = 2.",
+    "Let X be normal with mean 50 and standard deviation 8. Find P(X > 62) with a calculator. Give the z-score. Shade the region. Round the probability to five decimal places and the percent to one decimal place.",
+    "The z-score is (62 − 50)/8 = 1.5. Shade the right tail. Use normalcdf(62, 1E99, 50, 8) to get 0.06681, or 6.7%. Check that the score cutoff and model use the same units."
+  ],
+  "8.5-2": [
+    "The population standard deviation is 12. Find the standard error of the mean for 36 independent observations.",
+    "Divide by the square root of the sample size. The standard error is 12/√36 = 2.",
+    "An independent random sample of 100 bolts has mean length 42 mm. The population standard deviation is 5 mm. Use z = 2.576 for a 99% confidence interval for the mean. Give the margin of error and endpoints to two decimals.",
+    "The margin is 2.576 × 5/√100 = 1.288 mm, or 1.29 mm. Use 42 ± 1.288 before rounding. The interval is 40.71 to 43.29 mm."
+  ],
+  "8.5-3": [
+    "In a random sample of 80 bulbs, 28 are defective. Find the sample proportions for defective and working bulbs.",
+    "Divide by the full count. The defective proportion is 28/80 = 0.35. The working proportion is 1 − 0.35 = 0.65.",
+    "Of 400 independent random observations from a large population, 100 show a trait. Use z = 1.96 and no finite-population correction. Check the counts. Find the 95% confidence interval for the proportion to three decimals.",
+    "The counts 100 and 300 both exceed 10. Use 0.25 and 0.75. The margin is 1.96√(0.25 × 0.75/400) ≈ 0.042. Without a finite-population correction, the interval is 0.208 to 0.292."
+  ],
+  "9.2-3": [
+    "A terminal ray from the origin passes through (−8, 15). Find the distance from the origin to that point. Give the sign of the tangent of the angle.",
+    "The distance is √(64 + 225) = 17. Tangent is y/x. The signs are opposite, so tangent is negative.",
+    "Plot (5, −12). Draw the terminal ray of θ from the origin through the point. Find the distance r and all six exact trigonometric values.",
+    "Check the ray in quadrant IV. Get r = √(25 + 144) = 13. Use sin θ = −12/13, cos θ = 5/13 and tan θ = −12/5. Take reciprocals to get csc θ = −13/12, sec θ = 13/5 and cot θ = −5/12."
+  ],
+  "9.2-4": [
+    "The terminal ray of θ passes through (0, 8). Why is tan θ undefined?",
+    "Tangent is y/x. Here x = 0, so the ratio would require division by zero.",
+    "The terminal ray of θ passes through (0, −7). Find r and all six trigonometric values. Explain any undefined values.",
+    "The distance is r = 7. Thus sin θ = −1, cos θ = 0, csc θ = −1 and cot θ = 0. Both tan θ = y/x and sec θ = r/x are undefined because x = 0."
+  ],
+  "9.2-6": [
+    "Find the reference angle for 4π/3. Which sign does cosine have there?",
+    "The angle lies in quadrant III. Subtract π from it to get π/3. The horizontal coordinate is negative, so cosine is negative.",
+    "Evaluate cos(−19π/6). Find a coterminal angle in [0, 2π), the quadrant and the reference angle.",
+    "Add 4π to obtain 5π/6 in quadrant II. The reference angle is π/6. Apply the negative sign to get −√3/2."
+  ],
+  "9.3-1": [
+    "A point on the unit circle has x = −3/5. Which can you determine from this coordinate alone, sine or cosine?",
+    "The horizontal coordinate gives cos θ = −3/5. The vertical coordinate could have either sign.",
+    "The terminal point of α on the unit circle is (−2/3, √5/3). Verify the radius. Give cos α and sin α.",
+    "The squared radius is 4/9 + 5/9 = 1. Read the coordinates in order. The cosine is −2/3 and the sine is √5/3."
+  ],
+  "9.3-2": [
+    "A unit-circle point is (−√2/2, √2/2). Find tangent and secant.",
+    "Divide y by x to get −1. Take the reciprocal of x to get −2/√2 = −√2.",
+    "Find the unit-circle point and all six exact trigonometric values at θ = 5π/3.",
+    "The angle lies in quadrant IV with reference angle π/3. The point is (1/2, −√3/2). Thus sin θ = −√3/2, cos θ = 1/2 and tan θ = −√3. Take reciprocals to get csc θ = −2√3/3, sec θ = 2 and cot θ = −√3/3."
+  ],
+  "9.4-3": [
+    "For y = 5 sin θ, how far is the maximum from the midline? Does the factor 5 change the period?",
+    "The maximum is 5 units above y = 0. The factor scales the output. The period stays 360°.",
+    "Graph y = 3 sin θ from 0° through 360°. Give the amplitude, midline and period. Mark five points one quarter of a cycle apart.",
+    "The amplitude is 3, the midline is y = 0 and the period is 360°. Check a smooth curve through (0°, 0), (90°, 3), (180°, 0), (270°, −3) and (360°, 0)."
+  ],
+  "9.4-4": [
+    "Find the period and quarter-period of cos(4θ) in degrees.",
+    "Divide 360° by 4 to get a period of 90°. Divide again by 4 to get a quarter-period of 22.5°.",
+    "Graph one cycle of y = 2 cos(3θ) starting at 0°. Find the amplitude, midline and period. Mark the five quarter-cycle points.",
+    "The amplitude is 2 and the midline is y = 0. The period is 360°/3 = 120°. Check a smooth curve through (0°, 2), (30°, 0), (60°, −2), (90°, 0) and (120°, 2)."
+  ],
+  "9.4-6": [
+    "A wheel makes 5 turns per minute. Find the time for one turn and the angular speed in radians per minute.",
+    "One turn takes 1/5 minute. Each turn covers 2π radians. The angular speed is 10π radians per minute.",
+    "A wheel has diameter 24 m and turns twice per minute at constant speed. A mark starts at the bottom. Model its signed height above the axle with cosine. Graph one cycle. Count the cycles in 3 minutes.",
+    "The radius gives amplitude 12 m. Use h(t) = −12 cos(4πt) with t in minutes. The midline is 0. The period is 1/2 minute. Check heights −12, 0, 12, 0, −12 at 0, 1/8, 1/4, 3/8, 1/2 minute. There are 6 cycles."
+  ],
+  "9.5-1": [
+    "Where are the two vertical asymptotes of y = tan x nearest x = 0? Use degrees.",
+    "Cosine is zero at −90° and 90°. Tangent divides by cosine, so both lines are asymptotes.",
+    "Graph the central branch of y = 3 tan(2x) in degrees. Give both scale factors, the period, midline, asymptotes and three points.",
+    "Use a vertical factor of 3 and a horizontal factor of 1/2. The period is 90° and the midline is y = 0. Check an increasing branch between the vertical asymptotes x = −45° and x = 45°. It passes through (−22.5°, −3), (0°, 0) and (22.5°, 3)."
+  ],
+  "9.5-2": [
+    "How does multiplying tan x by −4 change the graph? Find the new output at x = 45°.",
+    "Reflect the graph across the x-axis and multiply vertical distances by 4. Since tan 45° = 1, the output is −4.",
+    "Graph the central branch of y = −3 tan(θ/3) in degrees. Give both scale factors, the period, midline and five key positions.",
+    "The signed vertical factor is −3. The horizontal factor is 3. The period is 540° and the midline is y = 0. Check asymptotes at −270° and 270°. Check a decreasing branch through (−135°, 3), (0°, 0) and (135°, −3)."
+  ],
+  "9.5-3": [
+    "Which inputs from 0 through 2π make 1/sin x undefined? Use radians.",
+    "At 0, π and 2π the sine is zero. Its reciprocal has vertical asymptotes at those inputs.",
+    "Graph y = 3 csc x from 0 through 2π. Find the period, midline, asymptotes and both branch extrema.",
+    "The period is 2π and the midline is y = 0. Draw asymptotes at x = 0, π and 2π. Check a minimum at (π/2, 3) on the upper branch and a maximum at (3π/2, −3) on the lower branch."
+  ],
+  "9.5-4": [
+    "Use cot x = cos x/sin x. Find the zero between 0° and 180°. What happens at the endpoints?",
+    "At 90° the numerator is zero. At 0° and 180° the denominator is zero. These endpoints give vertical asymptotes.",
+    "Graph one period of y = −3 cot x for 0° < x < 180°. State the period, midline, asymptotes and three points.",
+    "The period is 180° and the midline is y = 0. The asymptotes are x = 0° and x = 180°. Check an increasing branch through (45°, −3), (90°, 0) and (135°, 3)."
+  ],
+  "9.6-1": [
+    "For y = cos(θ + 35°), where does the input to cosine equal zero? Give the shift direction.",
+    "Solve θ + 35° = 0°. The cycle starts at −35°, so the shift is 35° left.",
+    "Graph y = cos(θ − 45°) for one cycle from its shifted start. Give the shift, amplitude, period, midline, domain and range.",
+    "Shift right 45°. The amplitude is 1, period 360° and midline y = 0. The domain is all real angles. The range is [−1, 1]. Check outputs 1, 0, −1, 0, 1 at 45°, 135°, 225°, 315°, 405°."
+  ],
+  "9.6-2": [
+    "In y = 4 sin(θ − 20°), find the starting midline crossing and the height one quarter-cycle later.",
+    "At θ = 20° the sine input is zero. Add 90° to get θ = 110°. The height there is 4.",
+    "Graph a cycle of y = 3 sin(θ + 30°) from its shifted start. State the amplitude, period, shift, midline, domain and range.",
+    "The amplitude is 3 and the period is 360°. Shift left 30°. The midline is y = 0. Use all real angles and range [−3, 3]. Check outputs 0, 3, 0, −3, 0 at −30°, 60°, 150°, 240°, 330°."
+  ],
+  "9.6-3": [
+    "A sine graph has midline y = 5 and amplitude 2. Find its maximum and minimum values.",
+    "Add 2 to the midline to get 7. Subtract 2 to get 3. The amplitude measures distance from the midline.",
+    "Graph y = 3 sin θ + 2 for one cycle from 0°. Give the amplitude, period, horizontal and vertical shifts, domain and range.",
+    "The amplitude is 3 and the period is 360°. There is no horizontal shift. Shift up 2 to midline y = 2. Use all real angles and range [−1, 5]. Check outputs 2, 5, 2, −1, 2 at 0°, 90°, 180°, 270°, 360°."
+  ],
+  "9.6-5": [
+    "A sinusoid has maximum 8 and minimum −2. Find the midline and amplitude.",
+    "Average the extremes to get the midline y = 3. Half the distance between them gives amplitude 5.",
+    "A sinusoid crosses y = 1 upward at π/4 and again at 5π/4. These crossings are consecutive upward crossings of its midline. Its maximum is 3. Give the period, amplitude and sine rule with positive amplitude. Use a shift within the first period.",
+    "Subtract the crossing inputs to get period π. The amplitude is 3 − 1 = 2. Shift right π/4. Use y = 2 sin(2(θ − π/4)) + 1. Check the upward crossing at π/4 and maximum at π/2."
+  ],
+  "9.7-1": [
+    "Which angles in degrees can arcsine return? Why does arcsin(1/2) give 30°?",
+    "The principal range runs from −90° to 90°, inclusive. Of the angles with sine 1/2, only 30° lies in that range.",
+    "Find arcsin(−√2/2) in degrees and radians. Explain your choice of angle.",
+    "The reference angle is 45°. Use the negative angle in the principal range because the sine is negative. The answer is −45°, or −π/4."
+  ],
+  "9.7-2": [
+    "Let θ = arctan(3/4). Use a right triangle to find the hypotenuse when the adjacent side is 4.",
+    "The opposite side is 3. The hypotenuse is √(3² + 4²) = 5.",
+    "Evaluate cos(arctan 2). Give an exact value and round to the nearest hundredth.",
+    "The principal angle is acute. Use opposite side 2 and adjacent side 1. The hypotenuse is √5. Cosine is 1/√5 ≈ 0.45."
+  ],
+  "9.7-3": [
+    "A calculator in degree mode gives arccos(−1/2). Which quadrant must the answer occupy? Explain.",
+    "The principal range is 0° through 180°. The cosine is negative. The answer is 120° in quadrant II.",
+    "Use a calculator in degree mode to solve cos θ = −0.56 for the principal angle. Round to the nearest hundredth.",
+    "Compute arccos(−0.56) ≈ 124.0558°. Round to 124.06°. Check that this angle lies between 90° and 180°."
+  ],
+  "9.7-4": [
+    "A path goes 5 km west and 9 km north. To measure a direction from north, which leg is adjacent? Write the tangent ratio.",
+    "The 9 km leg points north and is adjacent to the angle. The west leg is opposite. Use tan θ = 5/9.",
+    "A walker goes 7 km east and 12 km south. Sketch the direct route. Give its direction from south to the nearest tenth of a degree.",
+    "Check that the angle starts at the south ray. The east leg is opposite. Compute arctan(7/12) ≈ 30.3°. The direction is 30.3° east of south."
+  ]
+}

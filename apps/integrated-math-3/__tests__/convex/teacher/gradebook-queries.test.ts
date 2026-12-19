@@ -1767,6 +1767,8 @@ describe("dated Independent evidence for the student standards report", () => {
   });
   it("can read complete rubric results for each assigned Independent activity", async () => {
     const withReview: string[] = [];
+    const questions = new Set<string>();
+    const problems = new Set<string>();
     for (const [key, skillId] of Object.entries(credit.assigned)) {
       const [lesson, example] = key.split("-");
       const stable = "math.im3.lesson." + lesson + ".example-" + example + ".independent";
@@ -1777,9 +1779,13 @@ describe("dated Independent evidence for the student standards report", () => {
       const answers = Object.fromEntries(
         fields.map(({ partId }) => [
           partId,
-          partId === "plot" && practice.graph?.expectedPoints
-            ? practice.graph.expectedPoints
-            : "response",
+          partId === "plot"
+            ? (practice.graph?.expectedPoints ?? Array.from({ length: 5 }, (_, x) => ({ x, y: 1 })))
+            : partId === "offsets"
+              ? ["1", "2"]
+              : partId === "inputs" || partId === "table"
+                ? ["1", "2", "3", "4", "5"]
+                : "response",
         ]),
       );
       const parts = gradeLesson11Practice(practice, answers, true).reverse();
@@ -1801,8 +1807,24 @@ describe("dated Independent evidence for the student standards report", () => {
           standards: credit.standards[skillId as keyof typeof credit.standards],
         },
       ]);
-      if (report?.history[0].review) withReview.push(key);
+      const entry = report!.history[0];
+      if (entry.review) {
+        withReview.push(key);
+        expect(entry.writtenReview).toBeUndefined();
+      } else {
+        expect(entry.writtenReview, key).toBeDefined();
+        const { step, question, explanation, problem, solution } = entry.writtenReview!;
+        for (const text of [step, question, explanation, problem, solution])
+          expect(text.trim().length, key).toBeGreaterThan(0);
+        expect(step, key).not.toContain("teacher review");
+        expect(question, key).not.toBe(problem);
+        expect(problem, key).not.toBe(practice.prompt);
+        questions.add(question);
+        problems.add(problem);
+      }
     }
+    expect(questions.size).toBe(172);
+    expect(problems.size).toBe(172);
     expect(withReview.sort()).toEqual(
       [
         "1.4-7",

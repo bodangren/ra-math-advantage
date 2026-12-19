@@ -159,7 +159,7 @@ export async function independentHistory(
         attempt: row.attemptOrdinal!,
         score: row.score!,
         maxScore: row.maxScore!,
-        ...(review ? { review } : {}),
+        ...review,
       },
     ];
   });

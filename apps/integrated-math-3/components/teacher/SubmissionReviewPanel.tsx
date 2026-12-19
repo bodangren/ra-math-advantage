@@ -1,6 +1,7 @@
 "use client";
 
 import type { LessonPracticeReceipt } from "@/lib/activities/submission";
+import { WrittenReview } from "@/components/activities/lesson-1-1/WrittenReview";
 import { reviewChecks } from "@/lib/activities/lesson-review";
 import { useState } from "react";
 import { WrittenPracticeResponses } from "@/components/teacher/WrittenPracticeResponses";
@@ -10,8 +11,24 @@ import type {
 } from "@math-platform/practice-core/error-analysis";
 import { ActivityRenderer } from "@/components/lesson/ActivityRenderer";
 
+function displayAnswer(partId: string, answer: unknown) {
+  if (partId !== "plot" || !Array.isArray(answer)) return String(answer);
+  return answer
+    .map((point: unknown) =>
+      point &&
+      typeof point === "object" &&
+      "x" in point &&
+      "y" in point &&
+      Number.isFinite(point.x) &&
+      Number.isFinite(point.y)
+        ? `(${point.x}, ${point.y})`
+        : "Invalid point",
+    )
+    .join(", ");
+}
+
 interface SubmissionReviewPanelProps {
-  evidence: (SubmissionEvidence & Pick<LessonPracticeReceipt, "review">) | null;
+  evidence: (SubmissionEvidence & Pick<LessonPracticeReceipt, "review" | "writtenReview">) | null;
   errorSummary: DeterministicErrorSummary | null;
   onOpenReview?: (evidence: SubmissionEvidence) => void;
   isOpen?: boolean;
@@ -68,6 +85,7 @@ export function SubmissionReviewPanel({
         return (
           <div className="space-y-2">
             <h4 className="text-sm font-medium text-foreground">Student Answers</h4>
+            {evidence.writtenReview && <WrittenReview task={evidence.writtenReview} teacher />}
             {evidence.review && (
               <div className="rounded-lg border p-3">
                 <h5 className="font-medium">Suggested prerequisite check</h5>
@@ -91,7 +109,11 @@ export function SubmissionReviewPanel({
                 ].join(" ")}
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-medium">Part {index + 1}</span>
+                  <span className="text-sm font-medium [overflow-wrap:anywhere]">
+                    Part {index + 1}
+                    {evidence.writtenReview?.partId === part.partId &&
+                      " · " + evidence.writtenReview.step}
+                  </span>
                   <div className="flex items-center gap-2">
                     {part.hintsUsed !== undefined && part.hintsUsed > 0 && (
                       <span className="text-xs text-muted-foreground">
@@ -116,7 +138,9 @@ export function SubmissionReviewPanel({
                     </span>
                   </div>
                 </div>
-                <p className="text-sm mt-1 font-mono-num">{String(part.rawAnswer)}</p>
+                <p className="text-sm mt-1 font-mono-num [overflow-wrap:anywhere]">
+                  {displayAnswer(part.partId, part.rawAnswer)}
+                </p>
                 {part.misconceptionTags && part.misconceptionTags.length > 0 && (
                   <div className="flex flex-wrap gap-1 mt-2">
                     {part.misconceptionTags.map((tag) => (

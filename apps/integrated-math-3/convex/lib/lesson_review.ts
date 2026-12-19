@@ -1,3 +1,10 @@
+import written from "../../curriculum/independent-written-review.json";
+import credit from "../../curriculum/skill-graph/im3-independent-practice-credit.json";
+import {
+  FREE_PLOT_LIMIT,
+  gradeLesson11Practice,
+  type Lesson11Practice,
+} from "../../lib/activities/lesson-1-1-practice";
 import { functionSteps } from "../../lib/activities/function-review";
 import { graphSteps } from "../../lib/activities/graph-review";
 import { polynomialSteps } from "../../lib/activities/polynomial-review";
@@ -94,16 +101,23 @@ function quadraticChecks(stable: string): readonly Check[] | undefined {
   }
 }
 
-function answered(partId: string, raw: unknown, pointCount: number | undefined) {
-  if (partId !== "plot") {
-    return typeof raw === "string"
-      ? raw.trim().length > 0
-      : typeof raw === "number" && Number.isFinite(raw);
+function scalar(raw: unknown) {
+  return typeof raw === "string"
+    ? raw.trim().length > 0
+    : typeof raw === "number" && Number.isFinite(raw);
+}
+
+function answered(partId: string, raw: unknown, practice: Lesson11Practice) {
+  if (partId === "offsets" || partId === "inputs" || partId === "table") {
+    return Array.isArray(raw) && raw.length === (partId === "offsets" ? 2 : 5) && raw.every(scalar);
   }
+  if (partId !== "plot") return scalar(raw);
   return (
     Array.isArray(raw) &&
     raw.length > 0 &&
-    raw.length === pointCount &&
+    (practice.graph?.freePlot
+      ? raw.length <= FREE_PLOT_LIMIT
+      : raw.length === (practice.quadraticTable ? 5 : practice.graph?.expectedPoints?.length)) &&
     raw.every(
       (point: unknown) =>
         typeof point === "object" &&
@@ -116,6 +130,14 @@ function answered(partId: string, raw: unknown, pointCount: number | undefined) 
   );
 }
 
+const extraLabels: Record<string, string> = {
+  offsets: "Offsets from the axis",
+  inputs: "Table inputs",
+  table: "Table outputs",
+  plot: "Plotted points",
+  "model-family": "Model family",
+};
+
 // A later error can follow from the first incorrect step. Offer one check.
 // Never infer a failure from an absent grade or write mastery from a review.
 export function lessonReview(
@@ -123,16 +145,17 @@ export function lessonReview(
   data: Doc<"activity_submissions">["submissionData"],
   score: number | undefined,
   maxScore: number | undefined,
-) {
+): Pick<LessonPracticeReceipt, "review" | "writtenReview"> | undefined {
   if (!stableActivityId) return;
   const match = /^math\.im3\.lesson\.(\d+\.\d+)\.example-([1-9]\d*)\.independent$/.exec(
     stableActivityId,
   );
   if (!match) return;
   const [, lesson, example] = match;
-  const fields = steps[lesson + "-" + example];
+  const key = lesson + "-" + example;
+  if (!Object.hasOwn(credit.assigned, key)) return;
+  const fields = steps[key];
   const checks = fields ? Object.entries(fields) : quadraticChecks(stableActivityId);
-  if (!checks) return;
   const practice = AUTHORED_LESSON_EXAMPLES[lesson]?.find(
     (e) => e.number === Number(example),
   )?.independent;
@@ -142,21 +165,52 @@ export function lessonReview(
     data.mode !== "independent_practice" ||
     score === undefined ||
     maxScore === undefined ||
-    maxScore !== checks.length ||
+    score === maxScore ||
     data.parts.length !== maxScore ||
     score !== data.parts.filter((p) => p.isCorrect).length ||
     data.parts.some(
       (p) =>
         typeof p.isCorrect !== "boolean" ||
+        p.hintsUsed ||
+        p.revealStepsSeen ||
         (p.score !== undefined && p.score !== Number(p.isCorrect)) ||
         (p.maxScore !== undefined && p.maxScore !== 1) ||
-        !answered(p.partId, p.rawAnswer, practice.graph?.expectedPoints?.length),
+        !answered(p.partId, p.rawAnswer, practice),
     )
   )
     return;
   const { parts } = data;
   const grades = new Map(parts.map(({ partId, isCorrect }) => [partId, isCorrect]));
   if (grades.size !== parts.length) return;
-  if (checks.some(([part]) => !grades.has(part))) return;
-  return checks.find(([part]) => grades.get(part) === false)?.[1];
+  if (checks) {
+    if (checks.length !== maxScore || checks.some(([part]) => !grades.has(part))) return;
+    const review = checks.find(([part]) => grades.get(part) === false)?.[1];
+    return review ? { review } : undefined;
+  }
+
+  // A missed field identifies work to inspect. The paper task checks one component
+  // of this assignment. The field does not establish a prerequisite failure.
+  if (
+    !Object.hasOwn(written, key) ||
+    data.contractVersion !== "practice.v1" ||
+    parts.some(
+      (p) =>
+        p.score === undefined ||
+        p.maxScore === undefined ||
+        !answered(p.partId, data.answers[p.partId], practice) ||
+        JSON.stringify(p.rawAnswer) !== JSON.stringify(data.answers[p.partId]),
+    )
+  )
+    return;
+  const rubric = gradeLesson11Practice(practice, {}, true);
+  if (rubric.length !== maxScore || rubric.some((p) => !grades.has(p.partId))) return;
+  const missed = rubric.find((p) => grades.get(p.partId) === false);
+  if (!missed) return;
+  const step =
+    practice.fields.find((f) => f.id === missed.partId)?.label ?? extraLabels[missed.partId];
+  if (!step) return;
+  const [question, explanation, problem, solution] = written[key as keyof typeof written];
+  return {
+    writtenReview: { partId: missed.partId, step, question, explanation, problem, solution },
+  };
 }

@@ -2793,6 +2793,16 @@ export const getLesson16QuizReceipt = internalQuery({
 });
 
 const lessonPracticeReceiptValidator = v.object({
+  writtenReview: v.optional(
+    v.object({
+      partId: v.string(),
+      step: v.string(),
+      question: v.string(),
+      explanation: v.string(),
+      problem: v.string(),
+      solution: v.string(),
+    }),
+  ),
   review: v.optional(
     v.union(
       ...(Object.keys(reviewChecks) as (keyof typeof reviewChecks)[]).map((key) => v.literal(key)),
@@ -2814,7 +2824,7 @@ function lessonPracticeReceipt(
     return null;
   const review = lessonReview(stableActivityId, submissionData, score, maxScore);
   return {
-    ...(review ? { review } : {}),
+    ...review,
     answers: submissionData.answers,
     parts: submissionData.parts.flatMap(({ partId, isCorrect }) =>
       typeof isCorrect === "boolean" ? [{ partId, isCorrect }] : [],

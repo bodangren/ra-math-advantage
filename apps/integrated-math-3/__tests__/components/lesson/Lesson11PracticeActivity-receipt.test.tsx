@@ -39,6 +39,41 @@ describe("lesson practice receipt", () => {
     expect(screen.getByText("Incorrect")).toBeVisible();
   });
 
+  it("shows a written check only after scoring and keeps both keys closed", async () => {
+    const writtenReview = {
+      partId: "axis",
+      step: "Axis of symmetry",
+      question: "Find the midpoint of 2 and 8.",
+      explanation: "The mean of the inputs is 5.",
+      problem: "Find the axis of y = (x − 7)².",
+      solution: "The square is zero at x = 7.",
+    };
+    const submit = vi.fn().mockResolvedValue({ ...receipt, writtenReview });
+    render(
+      <Lesson11PracticeActivity
+        activityId="one"
+        mode="practice"
+        fields={fields}
+        onSubmit={submit}
+      />,
+    );
+    expect(screen.queryByText(writtenReview.question)).toBeNull();
+    fireEvent.change(screen.getByLabelText("First answer"), { target: { value: "7" } });
+    fireEvent.change(screen.getByLabelText("Second answer"), { target: { value: "4" } });
+    fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+    expect(await screen.findByText(writtenReview.question)).toBeVisible();
+    expect(screen.getByText(writtenReview.step)).toBeVisible();
+    expect(screen.getByText(writtenReview.problem)).toBeVisible();
+    for (const key of [writtenReview.explanation, writtenReview.solution]) {
+      const answer = screen.getByText(key);
+      expect(answer).not.toBeVisible();
+      fireEvent.click(answer.closest("details")!.querySelector("summary")!);
+      expect(answer).toBeVisible();
+    }
+    expect(screen.getByText("Score 1 of 2")).toBeVisible();
+    expect(submit).toHaveBeenCalledTimes(1);
+  });
+
   it("checks the specific prerequisite and returns to a fresh problem without new credit", async () => {
     const submit = vi.fn().mockResolvedValue({ ...receipt, review: "constant" });
     render(
@@ -180,10 +215,14 @@ describe("lesson practice receipt", () => {
     expect(screen.queryByText("Incorrect")).not.toBeInTheDocument();
   });
 
-  it("loads and restores the learner's responses for the same activity", async () => {
+  it.each(["7", 7])("restores the original response %j for the same activity", async (first) => {
     const fetchReceipt = vi
       .spyOn(globalThis, "fetch")
-      .mockResolvedValueOnce(new Response(JSON.stringify({ receipt })));
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({ receipt: { ...receipt, answers: { ...receipt.answers, first } } }),
+        ),
+      );
     try {
       const restored = vi.fn();
       render(

@@ -36,6 +36,7 @@ import {
 
 export { parseExpandedUnivariatePolynomial as expandedPolynomialCoefficients } from "./expanded-polynomial-answer";
 
+export const FREE_PLOT_LIMIT = 12;
 export const LESSON11_COMPONENT = "lesson-1-1-practice";
 
 type Lesson11Mode = "worked" | "guided" | "independent";

@@ -115,6 +115,45 @@ describe("SubmissionReviewPanel", () => {
     expect(screen.queryByText("Incorrect")).not.toBeInTheDocument();
   });
 
+  it("shows a written task for teacher inspection without inferring mastery", () => {
+    const writtenReview = {
+      partId: "plot",
+      step: "Plotted points",
+      question: "Find the midpoint of 2 and 8.",
+      explanation: "The mean of the inputs is 5.",
+      problem: "Find the axis of y = (x − 7)².",
+      solution: "The square is zero at x = 7.",
+    };
+    render(
+      <SubmissionReviewPanel
+        evidence={{
+          ...mockPracticeEvidence,
+          writtenReview,
+          submissionData: {
+            parts: [
+              {
+                partId: "plot",
+                rawAnswer: [
+                  { x: -0.47, y: 0 },
+                  { x: 0.54, y: 0 },
+                ],
+                isCorrect: false,
+              },
+            ],
+          },
+        }}
+        errorSummary={null}
+        isOpen
+      />,
+    );
+    expect(screen.getByText(writtenReview.step)).toBeVisible();
+    expect(screen.getByText(writtenReview.problem)).toBeVisible();
+    expect(screen.getByText("Part 1 · Plotted points")).toBeVisible();
+    expect(screen.getByText("(-0.47, 0), (0.54, 0)")).toBeVisible();
+    expect(screen.getByText(writtenReview.solution)).not.toBeVisible();
+    expect(screen.queryByText("Suggested prerequisite check")).toBeNull();
+  });
+
   it("keeps a domain check on the inverse task", () => {
     render(
       <SubmissionReviewPanel

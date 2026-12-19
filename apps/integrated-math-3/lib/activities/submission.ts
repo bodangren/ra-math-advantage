@@ -163,6 +163,14 @@ export interface SubmitActivityInput {
 
 export interface LessonPracticeReceipt {
   review?: keyof typeof reviewChecks;
+  writtenReview?: {
+    partId: string;
+    step: string;
+    question: string;
+    explanation: string;
+    problem: string;
+    solution: string;
+  };
   answers: Record<string, unknown>;
   parts: { partId: string; isCorrect: boolean }[];
   score: number;

@@ -300,6 +300,105 @@ describe("isolated staged long-division evidence", () => {
     expect(setup.rows("student_competency")).toEqual([]);
   });
 
+  it.each([
+    ["1/6", "√35/6", "sin θ"],
+    ["-1/6", "√35/6", "cos θ"],
+    ["1/6", "-√35/6", undefined],
+    [" ", "√35/6", undefined],
+  ] as const)("offers a separate unit circle check after %s and %s", async (cosine, sine, step) => {
+    const setup = fixture();
+    setup.rows("activities")[0].stableActivityId = "math.im3.lesson.9.3.example-1.independent";
+    const response = { cosine, sine };
+    const result = await (await POST(submissionRequest(response))).json();
+    expect(result.receipt.writtenReview?.step).toBe(step);
+    expect(result.receipt.review).toBeUndefined();
+    const stored = setup.rows("activity_submissions")[0]
+      .submissionData as PracticeSubmissionEnvelope;
+    expect(stored).not.toHaveProperty("writtenReview");
+    stored.parts.reverse();
+    expect((await (await GET(receiptRequest())).json()).receipt.writtenReview).toEqual(
+      result.receipt.writtenReview,
+    );
+    expect(setup.rows("activity_submissions")).toHaveLength(1);
+    expect(setup.rows("student_competency")).toEqual([]);
+    if (step) {
+      for (const diff of [
+        { partId: "other" },
+        { partId: "cosine" },
+        { score: 1 },
+        { rawAnswer: "" },
+        { hintsUsed: 1 },
+      ]) {
+        const original = stored.parts[0];
+        stored.parts[0] = { ...original, ...diff };
+        expect((await (await GET(receiptRequest())).json()).receipt.writtenReview).toBeUndefined();
+        stored.parts[0] = original;
+      }
+      stored.answers.sine = "another answer";
+      expect((await (await GET(receiptRequest())).json()).receipt.writtenReview).toBeUndefined();
+      delete stored.answers.sine;
+      expect((await (await GET(receiptRequest())).json()).receipt.writtenReview).toBeUndefined();
+    }
+  });
+  it("uses a missed crossing as an error on a free plot", async () => {
+    const setup = fixture();
+    setup.rows("activities")[0].stableActivityId = "math.im3.lesson.3.1.example-1.independent";
+    const response = {
+      "related-function": "x^3-4x^2+1",
+      roots: "-0.47,0.54,3.94",
+      plot: [
+        { x: -0.47, y: 0 },
+        { x: 0.54, y: 0 },
+      ],
+    };
+    const result = await (await POST(submissionRequest(response))).json();
+    expect(result.receipt.score).toBe(2);
+    expect(result.receipt.writtenReview).toMatchObject({ step: "Plotted points", partId: "plot" });
+    const stored = setup.rows("activity_submissions")[0]
+      .submissionData as PracticeSubmissionEnvelope;
+    const plot = stored.parts.find((p) => p.partId === "plot")!;
+    for (const count of [0, 1, 12, 13]) {
+      stored.answers.plot = plot.rawAnswer = Array.from({ length: count }, (_, i) => ({
+        x: i / 10,
+        y: 0,
+      }));
+      const { receipt } = await (await GET(receiptRequest())).json();
+      expect(receipt.writtenReview?.partId).toBe(count > 0 && count <= 12 ? "plot" : undefined);
+    }
+  });
+
+  it("checks table inputs and point counts before it shows the paper task", async () => {
+    const setup = fixture();
+    setup.rows("activities")[0].stableActivityId = "math.im3.lesson.1.1.example-1.independent";
+    const plot = [1, 2, 3, 4, 5].map((x) => ({ x, y: 4 - (x - 3) ** 2 }));
+    const response = {
+      axis: "3",
+      vertex: "(3,4)",
+      domain: "R",
+      range: "y<=4",
+      offsets: ["1", "2"],
+      inputs: ["1", "2", "3", "4", "5"],
+      table: ["0", "3", "4", "3", "9"],
+      plot,
+    };
+    const result = await (await POST(submissionRequest(response))).json();
+    expect(result.receipt.writtenReview?.step).toBe("Table outputs");
+    const stored = setup.rows("activity_submissions")[0]
+      .submissionData as PracticeSubmissionEnvelope;
+    for (const [id, rawAnswer] of [
+      ["table", ["1"]],
+      ["offsets", ["", "1"]],
+      ["inputs", ["1", "2", {}, "4", "5"]],
+      ["plot", plot.slice(1)],
+    ] as const) {
+      const part = stored.parts.find((p) => p.partId === id)!;
+      const original = part.rawAnswer;
+      stored.answers[id] = part.rawAnswer = rawAnswer;
+      expect((await (await GET(receiptRequest())).json()).receipt.writtenReview).toBeUndefined();
+      stored.answers[id] = part.rawAnswer = original;
+    }
+  });
+
   const common = [
     ["discriminant", "discriminant"],
     ["negated-b", "negate"],
@@ -468,6 +567,7 @@ describe("isolated staged long-division evidence", () => {
       expect(result.success).toBe(true);
       const { receipt } = result;
       expect(receipt.score).toBe(receipt.maxScore - Number(wrong || part === "withdrawn"));
+      expect(receipt.writtenReview).toBeUndefined();
       if (wrong) {
         expect(receipt.review).toBeTruthy();
         const check = reviewChecks[receipt.review as keyof typeof reviewChecks];
@@ -560,6 +660,7 @@ describe("isolated staged long-division evidence", () => {
       expect(result.success).toBe(true);
       expect(result.receipt.score).toBe(0);
       expect(result.receipt.review).toBeUndefined();
+      expect(result.receipt.writtenReview).toBeUndefined();
     },
   );
 

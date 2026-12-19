@@ -16,6 +16,7 @@ import {
   bisectGraphIntersection,
   bisectPolynomialIntersection,
   expandedPolynomialCoefficients,
+  FREE_PLOT_LIMIT,
   lesson11NumericInput,
   lesson11TableInputs,
   lessonZeroEstimate,
@@ -39,6 +40,7 @@ import {
   reconstructSinusoid,
 } from "@/lib/activities/trigonometric-plot";
 import { StandardPositionAngle } from "./StandardPositionAngle";
+import { WrittenReview } from "./WrittenReview";
 import { LessonPracticeReview } from "./LessonPracticeReview";
 import { PopulationStatisticsTool } from "./PopulationStatisticsTool";
 import { PracticeSimulation } from "./PracticeSimulation";
@@ -230,8 +232,8 @@ export function Lesson11PracticeActivity({
 
   const answers = receipt
     ? Object.fromEntries(
-        Object.entries(receipt.answers).filter(
-          (entry): entry is [string, string] => typeof entry[1] === "string",
+        Object.entries(receipt.answers).flatMap(([id, value]) =>
+          typeof value === "string" || Number.isFinite(value) ? [[id, String(value)] as const] : [],
         ),
       )
     : draftAnswers;
@@ -301,7 +303,8 @@ export function Lesson11PracticeActivity({
   const polygonSizes = graph?.polygonSizes;
   const polygonMode = Boolean(polygonSizes);
   const polygonPointCount = polygonSizes?.reduce((sum, size) => sum + size, 0);
-  const plotCount = polygonPointCount ?? (freePlot ? 12 : (pointCount ?? (quadraticTable ? 5 : 3)));
+  const plotCount =
+    polygonPointCount ?? (freePlot ? FREE_PLOT_LIMIT : (pointCount ?? (quadraticTable ? 5 : 3)));
   const polygonVertices = teaching ? (graph?.points ?? []).map(({ x, y }) => ({ x, y })) : points;
   const polygonPolylines = polygonSizes
     ? polygonSizes.map((size, index) => {
@@ -1710,6 +1713,9 @@ export function Lesson11PracticeActivity({
         <p role="status">
           {receipt ? `Score ${receipt.score} of ${receipt.maxScore}` : "Responses submitted."}
         </p>
+      )}
+      {mode === "practice" && receipt?.writtenReview && (
+        <WrittenReview key={activityId} task={receipt.writtenReview} />
       )}
       {mode === "practice" && receipt?.review && (
         <LessonPracticeReview

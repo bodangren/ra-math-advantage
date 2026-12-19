@@ -153,6 +153,37 @@ it.each([
   },
 );
 
+it("keeps the missed step with its original score and standard", () => {
+  const writtenReview = {
+    partId: "axis",
+    step: "Axis of symmetry",
+    question: "Find the midpoint of 2 and 8.",
+    explanation: "The mean of the inputs is 5.",
+    problem: "Find the axis of y = (x − 7)².",
+    solution: "The square is zero at x = 7.",
+  };
+  const detail = {
+    ...createMockDetail({ competencies: [] }),
+    history: [
+      {
+        lesson: "1.1",
+        example: 1,
+        attempt: 1,
+        score: 7,
+        maxScore: 8,
+        at: Date.UTC(2026, 11, 20),
+        writtenReview,
+        skill: "Graph a quadratic",
+        standards: [{ code: "F-IF.C.7a", scope: "component" }],
+      },
+    ],
+  };
+  render(<StudentCompetencyDetailGrid detail={detail} />);
+  expect(screen.getByText(writtenReview.step)).toBeVisible();
+  expect(screen.getByText(writtenReview.question)).toBeVisible();
+  expect(screen.getByText("7/8")).toBeVisible();
+});
+
 it("shows dated evidence even without a whole-standard score and filters by strand", () => {
   const detail = {
     ...createMockDetail({ competencies: [] }),

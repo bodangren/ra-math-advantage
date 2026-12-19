@@ -94,8 +94,7 @@ interface PracticeSubmissionEvidence {
   teacherSummary?: string;
 }
 
-interface SubmissionEvidence {
-  review?: ReturnType<typeof lessonReview>;
+interface SubmissionEvidence extends NonNullable<ReturnType<typeof lessonReview>> {
   kind: "spreadsheet" | "practice";
   activityId: string;
   activityTitle: string;
@@ -1117,7 +1116,7 @@ export async function getSubmissionDetailHandler(
         : undefined;
     const evidence: SubmissionEvidence = {
       kind: "practice",
-      ...(review ? { review } : {}),
+      ...review,
       activityId,
       activityTitle: activity?.displayName ?? "Practice submission",
       componentKey: activity?.componentKey ?? "practice",
