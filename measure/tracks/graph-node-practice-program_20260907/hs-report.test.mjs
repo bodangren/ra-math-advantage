@@ -392,6 +392,140 @@ test("show the reason for every conditional check without treating methods as pr
   assert.equal(await page.locator("#list details[open]").count(), 1);
 });
 
+test("review all four courses' lesson codes without adding MAP or graph links", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", { name: "Student progress", exact: true }).click();
+  const codes = new Set();
+  for (const [app, modules] of [
+    ["integrated-math-1", 14],
+    ["integrated-math-2", 13],
+    ["integrated-math-3", 0],
+    ["pre-calculus", 0],
+  ]) {
+    const folder = new URL("../../../apps/" + app + "/convex/seed/", import.meta.url);
+    const files = modules
+      ? Array.from(
+          { length: modules },
+          (_, n) => `seed_im${app.at(-1)}_module_${n + 1}_standards.ts`,
+        )
+      : ["seed_lesson_standards.ts"];
+    for (const file of files) {
+      const source = readFileSync(new URL(file, folder), "utf8");
+      const links = [...source.matchAll(/standardCode:\s*"([^"]+)"/g)];
+      assert.ok(links.length, file);
+      for (const link of links) codes.add(link[1]);
+    }
+  }
+  const rejected = await page.evaluate(
+    (all) => {
+      const box = document.querySelector("#standard-results");
+      return all.filter((code) => {
+        box.value = code + " U D";
+        box.dispatchEvent(new Event("input"));
+        document.querySelector("#progress").click();
+        return !document.querySelector("#standard-summary").textContent.includes("U → D");
+      });
+    },
+    [...codes],
+  );
+  assert.deepEqual(rejected, []);
+  await page.getByRole("button", { name: "Standards", exact: true }).click();
+  for (const code of ["7.G.A.2", "7.SP.C.7a"]) {
+    await page.fill("#search", code);
+    assert.equal(await page.locator("#list summary").count(), 0);
+  }
+  await page.getByRole("button", { name: "Score comparison", exact: true }).click();
+  await page.click("#match");
+  const options = await page.locator("#pick option").allTextContents();
+  assert.equal(options.length, 12);
+  for (const label of options) {
+    await page.selectOption("#pick", { label });
+    assert.doesNotMatch(await page.inputValue("#scope"), /7\.G\.A\.2|7\.SP\.C\.7a/);
+  }
+});
+
+test("export manual decisions for a single student and match only prior in-scope work", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  const tab = (name) => page.getByRole("button", { name, exact: true }).click();
+  await tab("Student progress");
+  const summarize = async (text) => {
+    await page.fill("#standard-results", text);
+    await page.click("#progress");
+    return page.innerText("#standard-summary");
+  };
+  const sample = "HSF-IF.B.6 D M\n7.G.A.2 U D\n7.SP.C.7a U M\nHSN-VM.C.11 U U";
+  assert.match(await summarize(sample), /Prior grade/);
+  assert.match(await page.innerText("#standard-summary"), /Number and Quantity \(\+\)/);
+  await page.click("#manual-review summary");
+  const key = page.locator("#manual-key");
+  const earlier = page.locator("#manual-earlier");
+  const current = page.locator("#manual-current");
+  const rows = page.locator("#manual-export");
+  await earlier.fill("2026-09-01");
+  await current.fill("2026-09-01");
+  await key.fill("case_1");
+  assert.equal(await rows.inputValue(), "");
+  assert.match(await page.innerText("#manual-key-message"), /earlier/i);
+  await current.fill("2026-10-01");
+  await key.fill("bad key");
+  assert.equal(await rows.inputValue(), "");
+  await key.fill("case_1");
+  const exported = await rows.inputValue();
+  assert.equal(exported.split("\n").length, 8);
+  assert.match(exported, /case_1\t2026-09-01\tF-IF\.B\.6\tD/);
+  assert.match(exported, /case_1\t2026-10-01\tF-IF\.B\.6\tM/);
+  assert.match(exported, /case_1\t2026-10-01\t7\.SP\.C\.7a\tM/);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await earlier.fill("2026-11-01");
+  assert.equal(await rows.inputValue(), "");
+  assert.equal(await key.inputValue(), "");
+  await earlier.fill("2026-09-01");
+  await key.fill("case_2");
+  assert.match(await rows.inputValue(), /^case_2\t/);
+  assert.doesNotMatch(await rows.inputValue(), /case_1/);
+  await page.fill("#standard-results", "F-IF.B.6 U U");
+  assert.equal(await key.inputValue(), "");
+  assert.equal(await rows.inputValue(), "");
+  assert.equal(await page.isVisible("#manual-review"), false);
+  assert.match(await summarize("F-IF.B.6 M M\nHSF-IF.B.6 D D"), /Duplicate/);
+  assert.equal(await key.inputValue(), "");
+  assert.equal(await rows.inputValue(), "");
+  assert.match(await summarize("HSF-IF.C.7 U M\nF-IF.C.7a D M"), /broader code/);
+  assert.match(await summarize("7.SP.C.7z U M"), /Check row/);
+  await summarize(sample);
+  await earlier.fill("2026-09-01");
+  await current.fill("2026-10-01");
+  await key.fill("case_3");
+  await page.click("#clear");
+  for (const field of [key, earlier, current, rows]) assert.equal(await field.inputValue(), "");
+  await tab("Score comparison");
+  await page.click("#match");
+  await page.selectOption("#pick", "IM1 · Functions");
+  await page.fill("#scope", "F-IF.B.6");
+  await page.fill(
+    "#scores",
+    "case_1,2026-10-01,IM1,1.1,Fall,Functions,180\nB,2026-10-01,IM1,1.1,Fall,Functions,210\nC,2026-10-01,IM1,1.1,Fall,Functions,210",
+  );
+  await page.fill("#work", exported + "\nB,2026-09-01,F-IF.B.6,M\nC,2026-09-01,F-IF.B.6,M");
+  await page.click("#calc");
+  assert.match(
+    await page.innerText("output"),
+    /Decisions used 2026-09-01 · 1 standard .*3 pairs · Pearson r = 1\.000/,
+  );
+  await page.fill("#scope", "7.G.A.2");
+  await page.click("#calc");
+  assert.match(await page.innerText("output"), /Check the scope/);
+  await tab("Student progress");
+  assert.equal(await page.inputValue("#standard-results"), "");
+  assert.equal(await rows.inputValue(), "");
+});
+
 test("review IM3 evidence with distinct periods and preserve manual decisions", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());

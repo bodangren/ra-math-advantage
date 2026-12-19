@@ -60541,11 +60541,47 @@
 
     const codeOf = (s) => s.toUpperCase().replace(/^HS(?=[A-Z]-)/, "");
     const standardsByCode = new Map(db.standards.map((r) => [codeOf(r["Common Core"]), r]));
+    // These two IM2 lesson links are outside the graph snapshot and all MAP areas.
+    const reviewOnly = ["7.G.A.2", "7.SP.C.7a"];
+    function reviewedStandard(code) {
+      const prior = reviewOnly.find((entry) => codeOf(entry) === code);
+      return prior
+        ? { "Common Core": prior, Strand: "Prior grade", "Grade or scope": "Grade 7" }
+        : standardsByCode.get(code);
+    }
     const validDate = (s) =>
       /^\d{4}-\d\d-\d\d$/.test(s) &&
       Number.isFinite(Date.parse(s)) &&
       new Date(s).toISOString().slice(0, 10) === s;
     const validKey = (key) => /^[A-Za-z0-9_-]+$/.test(key);
+
+    function exportDecisions(prefix, rows) {
+      const field = (name) => $("#" + prefix + "-" + name);
+      const before = field("earlier").value;
+      const after = field("current").value;
+      const key = field("key").value.trim();
+      const message = field("key-message");
+      const target = field("export");
+      target.value = "";
+      message.textContent = "";
+      if (!rows.length) return;
+      if (!validDate(before) || !validDate(after) || before >= after) {
+        if (key || (before && after))
+          message.textContent = "Enter both dates. The earlier date must precede the current date.";
+        return;
+      }
+      if (!key) return;
+      if (!validKey(key)) {
+        message.textContent = "Use letters, numbers, underscores or hyphens in the key.";
+        return;
+      }
+      target.value = rows
+        .flatMap(([code, start, end]) => [
+          [key, before, code, start].join("\t"),
+          [key, after, code, end].join("\t"),
+        ])
+        .join("\n");
+    }
 
     function readIm3Evidence(text) {
       const assignments = new Map();
@@ -60620,7 +60656,6 @@
       const message = find("#im3-message");
       const answers = find("#im3-answers");
       const exportRows = find("#im3-export");
-      const keyMessage = find("#im3-key-message");
       const quantity = (count, unit) => count + " " + unit + (count === 1 ? "" : "s");
 
       function decisions() {
@@ -60632,18 +60667,7 @@
       }
 
       function updateExport() {
-        const key = alias.value.trim();
-        keyMessage.textContent =
-          key && !validKey(key) ? "Use letters, numbers, underscores or hyphens in the key." : "";
-        exportRows.value =
-          key && validKey(key)
-            ? decisions()
-                .flatMap(([code, before, after]) => [
-                  [key, earlier.value, code, before].join("\t"),
-                  [key, current.value, code, after].join("\t"),
-                ])
-                .join("\n")
-            : "";
+        exportDecisions("im3", decisions());
       }
 
       function clearReview() {
@@ -60800,9 +60824,22 @@
         <p>Use one student and two dates. Enter each standard in the planned scope once. Include unassessed standards. Omit names and identifiers.</p>
         <div class="panel">
           <p>Enter a Common Core code, earlier status and current status on each line. Use M for demonstrated mastery, D for developing and U for unknown. Require verified independent evidence for M. Keep partial skills and inferred credit separate.</p>
+          <p class="small">Use codes from Standards. You can also review IM2 prerequisites ${reviewOnly.join(" and ")} here. These prior-grade codes have no graph links or MAP area in this report.</p>
           <textarea id="standard-results" aria-label="Standard results" placeholder="F-IF.B.6 D M&#10;A-REI.B.3 M M&#10;G-CO.D.13 U U" rows="6" spellcheck="false" autocomplete="off"></textarea>
           <button class="dark" id="progress">Summarize evidence</button> <button id="clear">Clear</button>
           <output id="standard-summary" aria-live="polite"></output>
+          <details id="manual-review" hidden>
+            <summary>Prepare dated decisions for score comparison</summary>
+            <section class="panel">
+              <p>Use the two review dates for all the decisions above. Include only evidence available on each date. Use a temporary anonymous key for one student. Changing either date clears the key. Clear the review before changing students.</p>
+              <p><label>Earlier decision date (UTC) <input id="manual-earlier" type="date" autocomplete="off"></label></p>
+              <p><label>Current decision date (UTC) <input id="manual-current" type="date" autocomplete="off"></label></p>
+              <p><label>Anonymous key for these decisions <input id="manual-key" autocomplete="off" spellcheck="false"></label></p>
+              <p id="manual-key-message" role="status"></p>
+              <label>Manual decision rows<textarea id="manual-export" rows="4" readonly autocomplete="off" spellcheck="false"></textarea></label>
+              <p>Copy these rows before you open Score comparison. Select Match dated records. Paste the rows into Reviewed independent evidence. Only decisions in the selected scope and before the test date count.</p>
+            </section>
+          </details>
         </div>
         <details id="im3-review">
           <summary>Review IM3 work</summary>
@@ -60829,10 +60866,16 @@
         </details>
         <p>Gained means developing followed by mastery. Recheck means mastery followed by developing. Unknown status never counts as a failed attempt. Results describe the entered standards only.</p>`;
       const box = $("#standard-results"),
-        out = $("#standard-summary");
+        out = $("#standard-summary"),
+        manual = $("#manual-review");
+      $("#manual-export").onfocus = (event) => event.target.select();
       let summarySource = "";
       const clear = () => {
         out.replaceChildren();
+        manual.hidden = true;
+        manual.oninput = null;
+        for (const field of manual.querySelectorAll("input, textarea")) field.value = "";
+        $("#manual-key-message").textContent = "";
         summarySource = "";
       };
       box.oninput = clear;
@@ -60855,7 +60898,7 @@
               .toUpperCase()
               .split(/\s*,\s*|\s+/),
             code = codeOf(row[0]);
-          const rec = standardsByCode.get(code);
+          const rec = reviewedStandard(code);
           if (!rec || row.length !== 3 || !row.slice(1).every((x) => /^[MDU]$/.test(x))) {
             out.textContent =
               "Check row " + (j + 1) + ". Use a listed code and two status letters.";
@@ -60886,6 +60929,13 @@
           const heading = document.createElement("p");
           heading.textContent = "Summary of reviewed IM3 decisions.";
           out.append(heading);
+        } else {
+          manual.hidden = false;
+          const decisions = [...groups.values()].flat();
+          manual.oninput = (event) => {
+            if (event.target.type === "date") $("#manual-key").value = "";
+            exportDecisions("manual", decisions);
+          };
         }
         for (const [strand, rows] of groups) {
           const both = rows.filter((r) => r[1] !== "U" && r[2] !== "U"),
@@ -60980,7 +61030,7 @@
           !validKey(key) ||
           !validDate(date) ||
           !/^[MDU]$/.test(status) ||
-          !standardsByCode.has(codeOf(raw))
+          !reviewedStandard(codeOf(raw))
         )
           throw Error(
             "Check evidence row " + (i + 1) + ". Use a key, date, listed code and M, D or U.",
