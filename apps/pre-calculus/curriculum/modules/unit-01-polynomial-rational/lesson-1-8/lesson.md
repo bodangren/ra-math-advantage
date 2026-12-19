@@ -24,16 +24,11 @@ Consider the rational function $f(x) = (x - 2) / ((x + 6)(x - 3))$. Before doing
 
 ### Section: text
 
-A rational function $f(x) = g(x) / h(x)$ has two important traits when $g(x)$ and $h(x)$ have no factors in common:
+**Objective 1.8.A.** Find all real zeros of a rational function.
 
-1. $f(x)$ has **zeros** when $g(x) = 0$.
-2. $f(x)$ is **undefined** when $h(x) = 0$.
+**Essential knowledge 1.8.A.1.** Start with $f(x) = g(x) / h(x)$. Find the zeros of the original denominator $h(x)$. Exclude these inputs from the domain. Solve $g(x) = 0$. Keep only solutions that belong to the original domain.
 
-**EK 1.8.A.1:** Zeros come from the numerator; undefined values come from the denominator.
-
-**EK 1.8.A.2:** When solving rational inequalities, both the zeros and the undefined values must be identified and placed on a sign chart.
-
-**EK 1.8.A.3:** Values where the denominator equals zero are excluded from the domain and must **never** be included in the solution set of a rational inequality.
+**Essential knowledge 1.8.A.2.** For a rational inequality, mark the real zeros of both polynomials on a sign chart. These values separate the intervals to test. Never include a zero of the original denominator. A canceled factor can leave a hole in the graph.
 
 ### Passwater's 7-Step Method for Rational Inequalities
 
@@ -68,6 +63,13 @@ Factor: $(x - 2)(x + 2) / (x - 5)² < 0$. Numerator zeros: $x = -2, 2$. Denomina
 
 Sign chart values: $-2, 2, 5$. Testing intervals shows the expression is negative on $(-2, 2)$. Solution: $(-2, 2)$.
 
+**Example 3.** Find every real zero of $r(x) = (x² - 25) / (x² + x - 30)$.
+
+1. Factor the denominator as $(x - 5)(x + 6)$. Exclude $-6$ and $5$ from the domain.
+2. Factor the numerator as $(x - 5)(x + 5)$. The candidates are $5$ and $-5$.
+3. Cancel the common factor $x - 5$. The reduced rule is $(x + 5) / (x + 6)$ on the original domain. The input $5$ is still excluded.
+4. Substitute $-5$ in the original expression. The numerator is $0$ and the denominator is $-10$. The only zero is $x = -5$.
+
 ## Guided Practice
 
 ### Section: text
@@ -97,4 +99,4 @@ Sign chart values: $-2, 2, 5$. Testing intervals shows the expression is negativ
 
 **Exit Ticket:** Solve $(x + 4) / (x - 2) ≤ 0$. Show your sign chart with all critical values marked.
 
-**Lesson Summary:** Rational functions have zeros where the numerator equals zero and are undefined where the denominator equals zero. When solving rational inequalities, both sets of values go on the sign chart — but undefined values are always excluded from the solution. Use open circles on the sign chart for undefined values and test each interval carefully.
+**Lesson summary.** A rational function has a zero when its numerator is zero and the input is in the original domain. Keep all restrictions after cancellation. For an inequality, test one value in each interval. Include a zero of the function only when equality is allowed.

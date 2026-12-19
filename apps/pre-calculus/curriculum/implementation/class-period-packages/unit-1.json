@@ -941,11 +941,11 @@
       "passwaterSource": "curriculum/source/passwater/unit-1.md",
       "problemFamily": "apc_1_8",
       "dailyPhases": {
-        "warmUp": "f(x) = (x−2)/((x+6)(x−3)). 'Before doing any algebra: where is f(x) = 0? Where is it undefined?' Zeros from numerator, undefined from denominator.",
-        "topicIntroduction": "Rational function zeros: numerator = 0 AND denominator ≠ 0. If a zero of numerator also makes denominator zero, it is NOT a zero of f. Passwater's 7-step method for rational inequalities: (1) get 0 on one side, (2) write as single fraction, (3) set numerator and denominator to 0 for critical values, (4) create sign chart, (5) mark denominator zeros as never included, (6) test each interval, (7) write solution.",
-        "scaffoldedExamples": "Example 1: solve (x−2)/((x+6)(x−3)) ≥ 0. Numerator zero: x=2. Denominator zeros: x=-6, x=3. Sign chart with critical values -6, 2, 3. Test intervals. Include x=2 (≥0). Exclude x=-6 and x=3 (undefined). Solution: (−∞,−6) ∪ [2,3).",
-        "guidedPractice": "Students solve the same inequality step-by-step, building the sign chart together. Then try: find zeros of f(x) = (x²−9)/(x²−4x+3). Numerator zeros: ±3. Denominator zeros: 1, 3. x=3 makes both zero → not a zero of f. Only zero: x=-3.",
-        "independentPractice": "Find zeros with domain restrictions. Solve (2x)/(x+1) < 0. Identify all zeros and undefined values, build sign chart.",
+        "warmUp": "For f(x) = (x−2)/((x+6)(x−3)), where is the numerator zero? Where is the denominator zero?",
+        "topicIntroduction": "Check each numerator zero against the original domain. For a rational inequality, move all terms to one side and write one fraction. Keep all original domain restrictions. Find the real zeros of the numerator and denominator. Put those values and any other excluded values on a sign chart. Mark the excluded values with open circles. Test one value in each interval. Include a zero only if the inequality permits equality and the function is defined there.",
+        "scaffoldedExamples": "Solve (x−2)/((x+6)(x−3)) ≥ 0. Mark −6, 2, and 3. Test −7, −5, 5/2, and 4. The signs are −, +, −, + from left to right. Include the zero 2 because the inequality permits equality. Exclude −6 and 3 because the function is undefined there. The solution is (−6, 2] ∪ (3, ∞).",
+        "guidedPractice": "Solve (x+1)/(x−4) ≥ 0. Mark the zero and the excluded value. Build a sign chart. Explain which endpoints belong to the solution.",
+        "independentPractice": "Solve (2x)/(x+1) < 0. Identify all zeros and undefined values. Build a sign chart. Write the solution in interval notation.",
         "exitEvidence": "Find all zeros of r(x) = (x²−5x+6)/(x²−4) and state the domain.",
         "capReflection": "What persistence move did you make when the numerator and denominator shared a zero?"
       }
@@ -979,12 +979,12 @@
       "passwaterSource": "curriculum/source/passwater/unit-1.md",
       "problemFamily": "apc_1_8",
       "dailyPhases": {
-        "warmUp": "Example 2: solve (x²−4)/(x²−10x+25) < 0. Factor: (x−2)(x+2)/(x−5)². Numerator zeros: -2, 2. Denominator zero: 5 (excluded).",
-        "topicIntroduction": "Factoring both numerator and denominator for rational inequality solving. Domain restrictions: exclude denominator zeros from solution sets. EK 1.8.A.3: denominator zeros are NEVER included in solution sets.",
-        "scaffoldedExamples": "Example 2 continued: sign chart with critical values -2, 2, 5. Test: (−∞,−2) negative, (−2,2) positive, (2,5) negative, (5,∞) negative. Solution: (−2,2). Find zeros of f(x) = (x²−9)/(x²−2x−15) = (x−3)(x+3)/((x−5)(x+3)). Cancel (x+3): simplified is (x−3)/(x−5). Zero at x=3 (valid, not a denominator zero).",
-        "guidedPractice": "Students find zeros of f(x) = (x²−9)/(x²−2x−15), factor both, check for canceling factors.",
-        "independentPractice": "Worksheet A: Find zeros with domain restrictions. Problem: Find zeros of f(x) = (x²−9)/(x²−2x−15). State domain. Watch for factors that cancel.",
-        "exitEvidence": "Find the zeros of y = (3x²+x−2)/((x−1)(x+5)). Factor numerator: (3x−2)(x+1). Check domain restrictions.",
+        "warmUp": "Factor the numerator and denominator of (x²−4)/(x²−10x+25). Mark the zeros and the excluded value on a number line.",
+        "topicIntroduction": "Find the zeros of the original denominator before you cancel factors. Keep these values excluded after cancellation. Check each numerator zero against the original domain.",
+        "scaffoldedExamples": "Solve (x²−4)/(x²−10x+25) < 0. The factored rule is (x−2)(x+2)/(x−5)². Test −3, 0, 3, and 6. The signs are +, −, +, + from left to right. The solution is (−2, 2). Next find the real zeros of f(x) = (x²−25)/(x²+x−30). Factor to get (x−5)(x+5)/((x+6)(x−5)). Exclude −6 and 5 from the original domain. On this domain, the rule is (x+5)/(x+6). The only zero is −5.",
+        "guidedPractice": "Find the real zeros of y = (3x²+x−2)/((x−1)(x+5)). Factor the numerator. Check each candidate against the original domain.",
+        "independentPractice": "Find the zeros of f(x) = (x²−9)/(x²−2x−15). Factor the numerator and denominator. Check for factors that cancel.",
+        "exitEvidence": "Find the real zeros and excluded values of g(x) = (x²−16)/(x²−x−12). Show how the original domain affects your answer.",
         "capReflection": "What adaptability move did you make when a factor appeared in both numerator and denominator?"
       }
     },
@@ -1017,12 +1017,12 @@
       "passwaterSource": "curriculum/source/passwater/unit-1.md",
       "problemFamily": "apc_1_8",
       "dailyPhases": {
-        "warmUp": "Solve ((x−1)(x+2)²)/(x−2) ≥ 0. Numerator zeros: x=1, x=-2 (even multiplicity). Denominator zero: x=2 (never included).",
-        "topicIntroduction": "Even multiplicity at critical values: if a factor appears to an even power, the sign does NOT change across that critical value. Connecting zeros to domain restrictions in rational inequalities.",
-        "scaffoldedExamples": "Problem: Solve ((x−1)(x+2)²)/(x−2) ≥ 0. At x=-2, even multiplicity means the expression equals 0 (included in ≥0). Sign chart: critical values -2, 1, 2. At x=-2, sign doesn't change. Solution includes x=-2 and x=1 (both zeros).",
-        "guidedPractice": "Students work through problems with even multiplicity. Solve 1/(x−1)² ≤ 0 — is this possible? (x−1)² is always positive, so 1/(x−1)² is always positive. Solution: empty set.",
-        "independentPractice": "Worksheet B: Solve rational inequalities using sign charts. Even multiplicity problems. Solve (x+4)/(x−2) ≤ 0 with sign chart. Explain why each endpoint is included or excluded.",
-        "exitEvidence": "Solve (x+4)/(x−2) ≤ 0. Show sign chart with all critical values marked.",
+        "warmUp": "Find the sign of (x+2)² at −3, −2, and −1. What happens to its sign on both sides of −2?",
+        "topicIntroduction": "A factor raised to an even power has the same sign on both sides of its zero. Use test values to check the sign of the whole fraction. Use the original domain to decide which endpoints are excluded.",
+        "scaffoldedExamples": "Solve ((x−1)(x+2)²)/(x−2) ≥ 0. Mark −2, 1, and 2. Test −3, −1, 3/2, and 3. The signs are +, +, −, + from left to right. Include the zeros −2 and 1 because the inequality permits equality. Exclude 2 because the function is undefined there. The solution is (−∞, 1] ∪ (2, ∞).",
+        "guidedPractice": "Solve 1/(x−1)² ≤ 0. First ask where the expression is defined. Then ask for its sign on each interval. The expression is undefined at x = 1. It is positive at every other real value of x. The solution is ∅.",
+        "independentPractice": "Solve (x+4)/(x−2) ≤ 0. Show the sign chart. Explain why each endpoint is included or excluded.",
+        "exitEvidence": "Solve (x+3)/(x−4) ≤ 0. Show the sign chart. Explain which endpoints belong to your solution.",
         "capReflection": "What courage move did you make when the solution set was empty?"
       }
     },
@@ -1096,7 +1096,7 @@
         "warmUp": "Write one-sided limit statements for g(x) = (x−2)(x+4)/((x−2)(x−3)). First cancel (x−2). VA at x=3. Test values on either side.",
         "topicIntroduction": "One-sided limit statements at each VA: test values on either side to determine ±∞ direction. Example 2: at x=2, test x=1.9 → numerator (0.9)(4.9)>0, denominator -0.1<0 → f(1.9)<0. Test x=2.1 → numerator (1.1)(5.1)>0, denominator 0.1>0 → f(2.1)>0. Therefore: lim(x→2⁻) = −∞, lim(x→2⁺) = +∞.",
         "scaffoldedExamples": "Example 2: Write one-sided limits for f(x) = (x−1)(x+3)/(x−2). VA at x=2. Test values: f(1.9)<0, f(2.1)>0. lim(x→2⁻) = −∞, lim(x→2⁺) = +∞. Example 3: partial cancellation still leaves VA.",
-        "guidedPractice": "Students write one-sided limits for g(x) = (x²−9)/(x²−x−6) = (x−3)(x+3)/((x−3)(x+1)). Cancel (x−3): VA at x=-1. Test values near x=-1.",
+        "guidedPractice": "Factor x²−x−6 as (x−3)(x+2). Write (x²−9)/(x²−x−6) as (x−3)(x+3)/((x−3)(x+2)). Keep the original exclusions. Ask which factor remains in the denominator. Check the sign on each side of −2.",
         "independentPractice": "Worksheet A-B: VA identification and limit statements. Write one-sided limits at each VA. Problem: write equation of rational function with VA at x=1 where lim(x→1⁻)=−∞ and lim(x→1⁺)=+∞, and a hole at x=3.",
         "exitEvidence": "Find all VAs of g(x) = (x²−9)/(x²−x−6). Write one-sided limit statements at each.",
         "capReflection": "What courage move did you make when testing values near the asymptote?"

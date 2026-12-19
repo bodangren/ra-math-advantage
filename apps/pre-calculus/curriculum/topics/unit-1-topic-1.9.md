@@ -22,9 +22,9 @@
 
 ## CED Essential Knowledge
 
-- EK 1.9.A.1: A vertical asymptote occurs at x = c when a factor in the denominator of a rational function cannot cancel with factors in the numerator. The function is undefined at x = c and the graph approaches ±∞ as x approaches c.
+- EK 1.9.A.1: Count each factor x−c. A vertical asymptote remains at x = c when the denominator has more copies than the numerator.
 - EK 1.9.A.2: The behavior of a rational function near a vertical asymptote can be described using one-sided limits. As x approaches c from the left or right, f(x) increases or decreases without bound.
-- EK 1.9.A.3: The sign of the function on either side of a vertical asymptote depends on the signs of the remaining factors evaluated at values near c.
+Use the signs of the remaining factors to check each side separately. See the [Fall 2026 course framework, printed page 41](https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf#page=48).
 
 ## Passwater Scaffolding Notes
 
@@ -35,19 +35,19 @@
   - VA: f(x) = (x−3)(x+2)/(x−1) → VA at x = 1 (no cancellation)
   - VA: g(x) = (x−1)(x+2)/(x−1)² → VA at x = 1 (one factor cancels, but one remains)
 - Scaffolding sequence: (1) Factor numerator and denominator, (2) cancel common factors, (3) remaining denominator zeros are VAs, (4) write one-sided limits for each VA.
-- Limit behavior at VAs (fill-in-the-blank): For f(x) = (x−3)(x+2)/(x−1): lim(x→1⁻) f(x) = −∞ and lim(x→1⁺) f(x) = +∞.
+- For f(x) = (x−3)(x+2)/(x−1), the numerator approaches −6. As x → 1⁻, f(x) → +∞. As x → 1⁺, f(x) → −∞.
 
 ## Guided Practice
 
 - Example 1: Determine x-values of holes or VAs:
   - a) f(x) = (x−2)(x+3)/((x+3)(x−5)) → cancel (x+3): hole at x = −3, VA at x = 5
-  - b) y = (x+1)(x−2)²/((x−2)(x+1)²) → cancel one (x−2) and one (x+1): hole at x = 2, hole at x = −1. Wait — after cancellation, denominator still has (x+1), so VA at x = −1. Actually: after canceling, remaining denominator is (x+1), so VA at x = −1 and remaining factor (x−2) in numerator with denominator gone → hole at x = 2.
+  - b) Reduce (x+1)(x−2)²/((x−2)(x+1)²) to (x−2)/(x+1). Keep −1 and 2 excluded. The graph has a hole at (2, 0). The factor x+1 remains in the denominator, so x = −1 is a vertical asymptote.
   - c) g(x) = 1/(x³+4x) = 1/(x(x²+4)) → VA at x = 0 (x²+4 has no real zeros).
-- Example 2: Write left and right limit statements as x approaches 2:
+- Example 2. Check both sides of each vertical asymptote.
   - a) f(x) = (x−1)(x+3)/(x−2) → VA at x = 2. Test values near 2: lim(x→2⁻) f(x) = −∞, lim(x→2⁺) f(x) = +∞.
   - b) g(x) = (x−2)(x+4)/((x−2)(x−3)) → cancel (x−2): VA at x = 3. lim(x→3⁻) g(x) = −∞, lim(x→3⁺) g(x) = +∞.
-  - c) h(x) = (x−4)(x−2)/((x−2)²(x−1)) → cancel one (x−2): VA at x = 2 (one remains), VA at x = 1.
-- Example 3: Write an equation with: lim(x→3⁻) f(x) = 5, lim(x→3⁺) f(x) = 5 (hole at 3), lim(x→1⁻) f(x) = −∞, lim(x→1⁺) f(x) = +∞ (VA at 1). Answer: f(x) = (x−3)(something)/(x−3)(x−1) with appropriate sign.
+  - c) Reduce (x−4)(x−2)/((x−2)²(x−1)) to (x−4)/((x−2)(x−1)). At 1, the left limit is −∞ and the right limit is +∞. At 2, the left limit is +∞ and the right limit is −∞.
+- Example 3. Use f(x) = 10(x−3)/((x−3)(x−1)). The reduced rule 10/(x−1) approaches 5 from both sides of 3. The graph has a hole at (3, 5). At 1, the left limit is −∞ and the right limit is +∞.
 
 ## Independent Practice Description
 
@@ -55,7 +55,7 @@
 - Worksheet A Problem 1: f(x) = (x−1)(x−5)/((x−5)(x+2)) → cancel (x−5): hole at x = 5, VA at x = −2.
 - Worksheet A Problem 6: p(x) = (x²−1)/(x+1)² = (x−1)(x+1)/(x+1)² → cancel one (x+1): VA at x = −1.
 - Worksheet A Problem 7: f(x) = (2x+6)/(x−3) → VA at x = 3. lim(x→3⁻) = −∞, lim(x→3⁺) = +∞.
-- Worksheet A Problem 10: "Write equation with hole at x = 3, VAs at x = 1 and x = −4." Answer: f(x) = (x−3)(...)/(x−3)(x−1)(x+4).
+- Worksheet A Problem 10. One solution is f(x) = (x−3)/((x−3)(x−1)(x+4)). The graph has a hole at (3, 1/14). The vertical asymptotes are x = 1 and x = −4.
 - Emphasis: Always factor first. Cancel completely before identifying VAs.
 
 ## FRQ Expectations
@@ -79,5 +79,6 @@
   - Scaffolded Examples: Work through Passwater Example 1 (identify VAs and holes from equations).
   - Guided Practice: Students write one-sided limits for three functions (Example 2 format).
   - Independent Practice: Worksheet A Problems 1–6 (identify VAs/holes) and Problems 7–9 (write limits).
-  - Exit Evidence: "Find all vertical asymptotes of g(x) = (x²−9)/(x²−x−6). Write one-sided limits at each VA."
+  - Exit Evidence: Find the vertical asymptotes of g(x) = (x²−9)/(x²−x−6). Give both one-sided limits.
+  - Teacher key. Factor the denominator as (x−3)(x+2). Use (x+3)/(x+2) with −2 and 3 excluded. The graph has a hole at (3, 6/5). As x → −2⁻, g(x) → −∞. As x → −2⁺, g(x) → +∞.
   - CAP Reflection: "What courage move did you make when the signs of the limits weren't obvious?"

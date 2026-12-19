@@ -23,20 +23,16 @@ Graph $f(x) = 1/x$ on your calculator. What happens to the graph as $x$ approach
 
 ### Section: text
 
-**EK 1.9.A.1:** A vertical asymptote occurs at $x = c$ when a factor in the denominator of a rational function **cannot cancel** with factors in the numerator. The function is undefined at $x = c$ and the graph approaches $±∞$ as $x$ approaches $c$.
+**Essential knowledge 1.9.A.1.** Factor the numerator and denominator. Record every excluded input before cancellation. A vertical asymptote remains at $x = c$ if the denominator has more factors of $x - c$ than the numerator.
 
-**EK 1.9.A.2:** The behavior near a vertical asymptote is described using one-sided limits. As $x$ approaches $c$ from the left or right, $f(x)$ increases or decreases without bound.
+**Essential knowledge 1.9.A.2.** Near a vertical asymptote, the function increases or decreases without bound. Check the sign on each side separately.
 
-**EK 1.9.A.3:** The sign on each side of a VA depends on the signs of the remaining factors evaluated near $c$.
+### Check both sides of the asymptote
 
-### How to Identify Vertical Asymptotes
+Use $f(x) = (x - 3)(x + 2) / (x - 1)$. The denominator is zero at $x = 1$. The numerator is $-6$ there. The factor $x - 1$ remains in the denominator.
 
-1. Factor both the numerator and denominator completely.
-2. Cancel any common factors.
-3. The remaining denominator zeros are vertical asymptotes.
-4. Write one-sided limit statements for each VA by testing values on either side.
-
-For example, $f(x) = (x - 3)(x + 2) / (x - 1)$ has a VA at $x = 1$ because $(x - 1)$ does not cancel. Testing: $\lim(x→1⁻) f(x) = -∞$ and $\lim(x→1⁺) f(x) = +∞$.
+1. To the left of 1, the numerator and denominator are both negative. As the denominator approaches zero, the quotient increases without bound. Thus $\lim_{x \to 1^-} f(x) = +\infty$.
+2. To the right of 1, the numerator is negative and the denominator is positive. The quotient decreases without bound. Thus $\lim_{x \to 1^+} f(x) = -\infty$.
 
 ## Worked Example
 
