@@ -272,6 +272,24 @@ This is in-scope implementation. Use the existing graph repair plans as detailed
   - [x] Resolve skill scope, prerequisite direction and the three practice modes. Test direct entry and error diagnosis before adaptive use. Keep the current pilot restrictions.
   Earlier Unit 1 source reviews are in `e3cc8eec` and `3e20e0d0`. The 33 task records do not grant individual mastery. The separate catalog approval remains open.
 - [~] Task 3.6: Verify graph corrections through actual learning decisions.
+  - [x] Apply the audit checks to the three assigned IM3 Lesson 1.6 tasks. Use a complete grade to select the first incorrect operation. Check real roots, nonreal roots and classification separately. Return to a new problem without changing credit. `f3533b8`
+  - [x] Match the IM1 course outline to all 93 lessons in the 14 module seeds. Correct the extra statistics topic and check the public counts. `df884df`
+  - [x] Repair IM1 sign-in for the existing student practice and teacher review paths. Pass the stored verifier inputs through the private query only. Reject inactive or mismatched profiles. Preserve existing accounts during registration. `26a31de`
+  - [x] Verify IM1 assignment completion and evidence receipts. Recover due translation practice with the existing and current activity identifiers. Check retries after a lost response. Offer a new Independent attempt after teacher confirmation. Keep earlier work historical. `37786f1`
+  - [x] Restore the IM1 checks for the standards test job and the shared Convex client provider. `e7e0634`
+  - [x] Route IM1 students to daily practice and teachers to the confirmation form. Check empty sessions and grade validity. Use a separate operation and grouping check after a missed Independent translation. Return to the original expression. Keep pilot approval and credit limits. `067da22`
+  - [x] Restore the most recent IM2 Lesson 12.5 checkpoint difficulty after reload. Check halving and squaring separately. Preserve the existing correct completion rule. `fcd4662`
+  - [x] Protect IM3 phase progress. Check required, optional, completed and locked phases. Remove the client choice of a standard from phase completion. Preserve independent evidence and teacher decisions. `6f46b57`
+  - [x] Use the same phase rules in IM3 teacher reports and class exports. Use only activity scores from the specified lesson in student exports. `ef69631`
+  - [x] Check IM3 lesson standards against the current published versions. Preserve older records. Do not attach umbrella credit to every exercise. `ac933ac`
+  - [x] Show teachers dated IM3 evidence for all 201 assigned tasks, including quadratics. Use the reviewed standard links on 126 skills. Keep holds and withdrawals out of the report. Check independent work, assistance, repeat attempts, incomplete evidence and the first failed step. Keep activity results separate from whole-standard mastery. `ef69631`
+  - [x] Explain the separate written response when AP Precalculus Topic 1.1 has no approved Worked example. Keep current approvals and the ordinary teacher review path. `2884bc3`
+  - [x] Restore the missing AP Precalculus Topic 1.1 historical score read for the signed-in student. Check the dashboard and lesson. Keep current practice access separate. `eb6dca4`
+  - [x] Check the AP Precalculus Topic 3.8 entry decision against the tangent prerequisite. Test the return to graphing and incorrect or incomplete responses. `96846af`
+  - [x] Preserve the observation time from spaced review through the state engine. Verify a dated contradiction through the transfer check. Never use the calculation time as a student response. `65e24eb`
+  - [x] Verify shared package decisions for cross-course readiness when evidence is missing, indirect, or contradicted by a scored response. `a485350`
+  The [verification report](./hs-curricular-coherence-review.md#student-and-teacher-verification-for-task-36) distinguishes signed-in checks from automated tests. All four apps built in the isolated copy.
+  Keep Task 3.6 open. Verify the remaining prerequisites and assignments. Connect student identities and reviewed evidence across courses before activation. Confirm the MAP Growth test version and check matched results.
   Add failing cases before each repair. Show that a false prerequisite cannot block or unlock work, false equivalence cannot grant credit, a valid hard prerequisite still controls readiness, and unrelated skills do not receive evidence. Verify role projections and deterministic regeneration. Preserve valid positive behavior.
 - [ ] Task 3.7: Measure — User Manual Verification: Corrected knowledge space graphs.
 

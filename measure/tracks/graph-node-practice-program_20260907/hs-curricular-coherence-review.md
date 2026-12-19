@@ -1,6 +1,6 @@
 # Review report for the continuous math knowledge graph
 
-Audit on 15 December 2026 · Updated on 19 December 2026 · Graph Node Practice Program · Task 3.4
+Audit on 15 December 2026 · Updated on 19 December 2026 · Graph Node Practice Program · Tasks 3.4 and 3.6
 
 ## Summary
 
@@ -38,6 +38,28 @@ The signed-in checks used local demonstration classes. No school records, public
 - [AP Precalculus Topic 2.6](../../../apps/pre-calculus/curriculum/topics/unit-2-topic-2.6.md) separates model construction and validation. The [lesson](../../../apps/pre-calculus/curriculum/modules/unit-02-exponential-logarithmic/lesson-2-6/lesson.md) includes both tasks. The teacher must check the constructed equations separately. The draft skill covers validation. Use [S-ID.B.6](https://www.cde.ca.gov/be/cc/cd/documents/may2012item12catt2.pdf#page=58) for fitting and residual analysis. Check model construction and family choice separately. New lesson links use version 2. The change leaves prior records intact.
 
 The app corrections do not change the shared candidate or migrate student records. Cross-course history, live reporting and classroom approval remain open.
+
+### Student and teacher verification for Task 3.6
+
+The checks used local demonstration accounts and the locked dependencies in an isolated copy. The four apps still have separate profiles.
+
+- **IM1.** The public outline now matches the 93 lessons in 14 modules. Both roles could sign in and sign out. The student saw an empty daily practice list. The teacher saw no work to confirm. Automated tests covered a missed expression, an operation and grouping check, a retry, a lost response and a new attempt after teacher confirmation. Helped attempts stay in the history. The translation activity still needs approval and a matching objective policy. The signed-in check did not exercise a graded assignment.
+- **IM2.** Automated tests restored the latest unsuccessful Lesson 12.5 attempt for the same student, phase and activity. The student must first halve −10 and then square −5. A successful check gives no credit. The original draft restriction still applies.
+- **IM3.** A repeat of Lesson 1.5 without a concurrent build completed all 27 phases. The monitored requests had no errors. The teacher saw the same 6/7 as the student. The report showed a direct link to N-CN.C.7 and a component of A-REI.B.4b. Both views suggested the IM2 Lesson 12.5 check. The student solved the new equation with roots 2 ± i√7. The check made no new submission. The earlier local timeouts still warrant a load test.
+- **IM3 Lesson 1.6.** Tests covered all 28 scored fields in Examples 2–4. Only a complete Independent grade can trigger a check. The first missed step in the task determines the suggestion. The student can correct the step and try a different problem with the same type of solution. Both signed-in views showed the discriminant error first in Example 2 (6/8), the denominator in Example 3 (7/8) and the repeated-root count in Example 4 (11/12). Reload kept all three results. Each check rejected a wrong answer and returned to a fresh problem. The checks made no additional submissions. All 15 phase requests succeeded.
+- **AP Precalculus.** The Topic 1.1 written response appeared once in the teacher gradebook. It remained pending after reload. A written response cannot unlock a practice exercise. Tests restored a past graded attempt only for its owner. The three pilot activities still need review. In Topic 3.8, an incorrect sign and ratio led to two new questions. A graph error led to another graph. A correct answer returned focus to the lesson. This entry check wrote no score.
+
+### Reporting and acceleration limits
+
+IM3 reports use the required published phases. Phase completion no longer accepts a standard from the browser. The student export uses only graded activities specific to the lesson. A zero score and missing evidence have different meanings. The teacher can filter dated work by strand. The report shows up to 40 submissions per page. Older work can lack help records. Do not count it as confirmed independent work.
+
+All 201 assigned IM3 tasks match 126 skills. The teacher view distinguishes 71 direct standard links and 108 component links. Of the 179 links, 25 refer to additional (+) standards. The review excludes 84 held tasks and four withdrawn links. A task score alone does not establish whole-standard mastery. The seed corrections apply to current lesson versions. They do not rewrite previous grades.
+
+Shared code now requires a reviewed skill match between two courses. It preserves the time of the observation. It rejects indirect evidence and a prior success that a later scored error contradicts. Use the score and date from the same observation. All 4,787 existing cross-course equivalences in the local graphs are drafts. None authorize transfer. No app uses this check to skip a lesson. Release the reviewed graph and verify identity and evidence across courses before enabling automatic acceleration.
+
+The isolated workspace passed format, lint, type, package build and Measure checks. All four course builds passed. The full IM1 and IM2 suites passed 566 and 420 tests. The focused runs passed 465 IM3 tests and 67 AP Precalculus tests. The knowledge space package passed 744 tests. The affected shared activity passed 12 tests.
+
+The local report passed both browser tests. They cover 74 component checks and all 12 Integrated Math MAP Growth areas. Generated numbers checked the calculations. Confirm the school test version and use matched school results before reporting a correlation.
 
 ## Scope and method
 
