@@ -33,11 +33,23 @@ export default async function StudentEvidence({
           {evidence.submissions.map((s) => (
             <li key={s.id} className="card-surface p-5">
               <h2 className="text-xl">{s.activity}</h2>
+              {s.prompt && <p>{s.prompt}</p>}
               <p>Answer: {s.answer}</p>
               <p>
                 Score: {s.score} / {s.maxScore}
               </p>
               <p>{s.feedback}</p>
+              {s.independent && (
+                <>
+                  <p>
+                    {s.independent.credited
+                      ? "This answer earned independent credit."
+                      : "No independent credit recorded for this answer."}
+                  </p>
+                  {s.independent.correction && <p>The student corrected an earlier answer.</p>}
+                  {s.independent.usedHelp && <p>The student used help.</p>}
+                </>
+              )}
               <time dateTime={new Date(s.submittedAt).toISOString()}>
                 {new Date(s.submittedAt).toISOString()}
               </time>

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import { database, invoke } from "../../helpers/database";
 import { nodeId } from "@/lib/practice/perpendicular-bisector";
@@ -122,24 +122,28 @@ async function setup() {
   });
   const lessonId = await m.db.insert("lessons", { slug: "module-1-lesson-1" });
   await m.db.insert("class_lessons", { classId, lessonId, assignedAt: 20 });
-  const activityId = await m.db.insert("activities", {
-    stableActivityId: `${nodeId}.guided_practice`,
-    masteryNodeId: nodeId,
-    learningEvidenceMode: "guided_practice",
-    componentKey: "im2-question",
-    generatorSeed: 60,
-    generatorDifficulty: 1,
-    srsEligible: false,
-    approval: { status: "approved" },
-    displayName: "Perpendicular bisector guided practice",
-  });
+  const addActivity = (mode: string, generatorSeed: number) =>
+    m.db.insert("activities", {
+      stableActivityId: `${nodeId}.${mode}`,
+      masteryNodeId: nodeId,
+      learningEvidenceMode: mode,
+      componentKey: "im2-question",
+      generatorSeed,
+      generatorDifficulty: 1,
+      srsEligible: mode === "independent_practice",
+      approval: { status: "approved" },
+      displayName: `Perpendicular bisector ${mode.replaceAll("_", " ")}`,
+    });
+  await addActivity("worked_example", 60);
+  const activityId = await addActivity("guided_practice", 202);
+  const independentId = await addActivity("independent_practice", 303);
   const result = await submitPilotHandler(
     m.ctx as never,
     {
       userId: studentId,
       activityId,
       idempotencyKey: "guided-source",
-      rawResponse: "4",
+      rawResponse: "6",
       hintsUsed: 0,
       revealStepsSeen: 0,
     } as never,
@@ -150,7 +154,9 @@ async function setup() {
     teacherId,
     studentId,
     classId,
+    lessonId,
     activityId,
+    independentId,
     submissionId: result.submissionId,
   };
 }
@@ -185,7 +191,7 @@ it("composes the real teacher page, route, and exposure handler with loss recove
       searchParams: Promise.resolve({ classId: t.classId }),
     }),
   );
-  expect(screen.getByText("Answer: 4")).toBeInTheDocument();
+  expect(screen.getByText("Answer: 6")).toBeInTheDocument();
   expect(screen.getAllByRole("button", { name: "Confirm teacher exposure" })).toHaveLength(1);
   fireEvent.click(screen.getByRole("button", { name: "Confirm teacher exposure" }));
   expect(await screen.findByText("Teacher exposure was not recorded.")).toBeInTheDocument();
@@ -197,6 +203,115 @@ it("composes the real teacher page, route, and exposure handler with loss recove
   expect(keys).toEqual([keys[0], keys[0]]);
   expect(t.tables.learning_evidence).toHaveLength(1);
 });
+it("shows each saved bisector question using its own seed and difficulty", async () => {
+  const t = await setup();
+  vi.spyOn(activities, "isPilotPublished").mockReturnValue(true);
+  const mode = "independent_practice";
+  const saved = { mode, seed: 304, difficulty: 1, hintsUsed: 0, revealStepsSeen: 0 };
+  for (const submissionData of [
+    { ...saved, rawResponse: "11" },
+    { ...saved, difficulty: 0, rawResponse: "12" },
+    { mode, seed: 303, rawResponse: "13" },
+    { ...saved, seed: 960, rawResponse: "14" },
+    { ...saved, difficulty: -1, rawResponse: "15" },
+    { ...saved, mode: "guided_practice", rawResponse: "16" },
+  ]) {
+    await t.db.insert("activity_submissions", {
+      activityId: t.independentId,
+      userId: t.studentId,
+      lessonId: t.lessonId,
+      submissionData,
+      submittedAt: 40,
+      gradedAt: 40,
+      score: 0,
+      maxScore: 1,
+    });
+  }
+  render(
+    await Page({
+      params: Promise.resolve({ id: t.studentId }),
+      searchParams: Promise.resolve({ classId: t.classId }),
+    }),
+  );
+  const row = (answer: string) => within(screen.getByText(`Answer: ${answer}`).closest("li")!);
+  expect(row("11").getByText(/DA = \(3x \+ 4\) cm and DB = \(5x - 12\) cm/)).toBeVisible();
+  expect(row("12").getByText(/DA = \(3x \+ 4\) cm and DB = \(5x - 8\) cm/)).toBeVisible();
+  for (const answer of ["13", "14", "15", "16"]) {
+    expect(row(answer).queryByText(/DA =/)).toBeNull();
+  }
+  expect(screen.getAllByRole("button", { name: "Confirm teacher exposure" })).toHaveLength(1);
+});
+
+it("shows independent credit only for a correct answer with its own matching receipt", async () => {
+  const t = await setup();
+  vi.spyOn(activities, "isPilotPublished").mockReturnValue(true);
+  const mode = "independent_practice";
+  const stableActivityId = `${nodeId}.${mode}`;
+  const attempts = [
+    { seed: 303, rawResponse: "7", score: 1, hintsUsed: 1 },
+    { seed: 304, rawResponse: "0", score: 0, receipt: true },
+    { seed: 304, rawResponse: "8", score: 1, correction: true },
+    { seed: 305, rawResponse: "9", score: 1, wrongAttempt: true },
+    { seed: 306, rawResponse: "10", score: 1, receipt: true },
+  ];
+  for (const [index, attempt] of attempts.entries()) {
+    const { seed, rawResponse, score } = attempt;
+    const attemptOrdinal = index + 1;
+    const submissionId = await t.db.insert("activity_submissions", {
+      activityId: t.independentId,
+      userId: t.studentId,
+      lessonId: t.lessonId,
+      submissionData: {
+        mode,
+        seed,
+        difficulty: 1,
+        rawResponse,
+        hintsUsed: attempt.hintsUsed ?? 0,
+        revealStepsSeen: 0,
+        ...(attempt.correction && { correction: true }),
+      },
+      attemptOrdinal,
+      idempotencyKey: rawResponse,
+      submittedAt: 40 + index,
+      gradedAt: 40 + index,
+      score,
+      maxScore: 1,
+    });
+    if (attempt.receipt || attempt.wrongAttempt)
+      await t.db.insert("learning_evidence", {
+        learnerId: t.studentId,
+        nodeId,
+        submissionId,
+        activityId: stableActivityId,
+        attemptOrdinal: attempt.wrongAttempt ? 1 : attemptOrdinal,
+        origin: "mastery_advantage",
+        mode,
+        gradedEvidence: { isCorrect: score === 1, score, maxScore: 1 },
+        masteryBearing: true,
+        idempotencyKey: rawResponse,
+        occurredAt: new Date(40 + index).toISOString(),
+        createdAt: 40 + index,
+      });
+  }
+  render(
+    await Page({
+      params: Promise.resolve({ id: t.studentId }),
+      searchParams: Promise.resolve({ classId: t.classId }),
+    }),
+  );
+  const row = (answer: string) => within(screen.getByText(`Answer: ${answer}`).closest("li")!);
+  expect(row("10").getByText("This answer earned independent credit.")).toBeVisible();
+  for (const answer of ["7", "8", "9"]) {
+    expect(row(answer).getByText("No independent credit recorded for this answer.")).toBeVisible();
+  }
+  expect(row("7").getByText("The student used help.")).toBeVisible();
+  expect(screen.getAllByText("The student used help.")).toHaveLength(1);
+  expect(row("8").getByText("The student corrected an earlier answer.")).toBeVisible();
+  expect(screen.getAllByText("The student corrected an earlier answer.")).toHaveLength(1);
+  for (const answer of ["0", "6"]) expect(row(answer).queryByText(/independent credit/)).toBeNull();
+  expect(screen.getAllByRole("button", { name: "Confirm teacher exposure" })).toHaveLength(1);
+});
+
 it("shows the raw answer but no action for malformed source metadata", async () => {
   const t = await setup();
   vi.spyOn(activities, "isPilotPublished").mockReturnValue(true);
@@ -207,7 +322,8 @@ it("shows the raw answer but no action for malformed source metadata", async () 
       searchParams: Promise.resolve({ classId: t.classId }),
     }),
   );
-  expect(screen.getByText("Answer: 4")).toBeInTheDocument();
+  expect(screen.getByText("Answer: 6")).toBeInTheDocument();
+  expect(screen.queryByText(/DA =/)).toBeNull();
   expect(
     screen.queryByRole("button", { name: "Confirm teacher exposure" }),
   ).not.toBeInTheDocument();

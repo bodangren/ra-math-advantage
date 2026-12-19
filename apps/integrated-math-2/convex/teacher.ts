@@ -1,7 +1,13 @@
 import { internalQuery } from "./_generated/server";
 import type { Id } from "./_generated/dataModel";
 import { v, ConvexError } from "convex/values";
-import { isPilotPublished, resolveTeacherExposureSource, trianglePublished } from "./activities";
+import { generatePerpendicularBisector, nodeId } from "../lib/practice/perpendicular-bisector";
+import {
+  hasPilotReceipt,
+  isPilotPublished,
+  resolveTeacherExposureSource,
+  trianglePublished,
+} from "./activities";
 import { teacherAccount, teacherClass } from "./classes";
 export const getTeacherDashboardData = internalQuery({
   args: { teacherId: v.id("profiles") },
@@ -40,6 +46,10 @@ export const getStudentEvidence = internalQuery({
       v.object({
         id: v.id("activity_submissions"),
         activity: v.string(),
+        prompt: v.optional(v.string()),
+        independent: v.optional(
+          v.object({ credited: v.boolean(), usedHelp: v.boolean(), correction: v.boolean() }),
+        ),
         answer: v.string(),
         score: v.number(),
         maxScore: v.number(),
@@ -75,13 +85,55 @@ export const getStudentEvidence = internalQuery({
       .withIndex("by_class_and_lesson", (q) => q.eq("classId", args.classId))
       .take(200);
     const rows = page.page.filter((row) => assigned.some((a) => a.lessonId === row.lessonId));
+    const correctIndependent = (row: (typeof rows)[number]) =>
+      row.submissionData?.mode === "independent_practice" && row.score === 1 && row.maxScore === 1;
     const submissions = await Promise.all(
       rows.map(async (row) => {
         const activity = await ctx.db.get(row.activityId);
         const source = await resolveTeacherExposureSource(ctx, args.studentId, row._id);
+        const { mode, seed, difficulty, hintsUsed, revealStepsSeen, correction } =
+          row.submissionData ?? {};
+        const pilot =
+          activity?.masteryNodeId === nodeId &&
+          activity.componentKey === "im2-question" &&
+          (mode === "guided_practice" || mode === "independent_practice") &&
+          activity.learningEvidenceMode === mode &&
+          activity.stableActivityId === `${nodeId}.${mode}`;
+        const prompt =
+          pilot &&
+          Number.isSafeInteger(seed) &&
+          seed >= 0 &&
+          seed < 960 &&
+          Number.isFinite(difficulty) &&
+          difficulty >= 0 &&
+          difficulty <= 1
+            ? generatePerpendicularBisector({ nodeId, seed, difficulty }).prompt
+            : undefined;
+        const usedHelp =
+          (Number.isSafeInteger(hintsUsed) && hintsUsed > 0) ||
+          (Number.isSafeInteger(revealStepsSeen) && revealStepsSeen > 0);
+        const receipts =
+          pilot && correctIndependent(row)
+            ? await ctx.db
+                .query("learning_evidence")
+                .withIndex("by_learner_and_submission_id", (q) =>
+                  q.eq("learnerId", args.studentId).eq("submissionId", row._id),
+                )
+                .take(2)
+            : [];
+        const independent =
+          pilot && correctIndependent(row)
+            ? {
+                credited: receipts.some((receipt) => hasPilotReceipt(receipt, row)),
+                usedHelp,
+                correction: correction === true,
+              }
+            : undefined;
         return {
           id: row._id,
           activity: activity?.displayName ?? "Practice",
+          ...(prompt ? { prompt } : {}),
+          ...(independent ? { independent } : {}),
           answer: (() => {
             if (typeof row.submissionData?.rawResponse === "string")
               return row.submissionData.rawResponse;
@@ -130,9 +182,7 @@ export const getStudentEvidence = internalQuery({
           submittedAt: row.submittedAt,
           canRecordExposure:
             source !== null &&
-            (source.nodeId === "math.im2.skill.1.1.perpendicular-bisector-equidistance"
-              ? isPilotPublished()
-              : trianglePublished(source.nodeId)) &&
+            (source.nodeId === nodeId ? isPilotPublished() : trianglePublished(source.nodeId)) &&
             row.lessonId === source.lesson._id &&
             row.submittedAt >=
               Math.max(
