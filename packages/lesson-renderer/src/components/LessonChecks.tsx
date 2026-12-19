@@ -32,17 +32,17 @@ function Check({ check, returnId }: { check: LessonCheck; returnId: string }) {
   const [stage, setStage] = useState<keyof typeof stages>("entry");
   const [choice, setChoice] = useState("");
   const [checked, setChecked] = useState(false);
-  const [missed, setMissed] = useState<"entry" | "returnTask">();
+  const [review, setReview] = useState<"entry" | "returnTask" | "requested">();
   const question = check[stage];
   const correct = choice === question.answer;
   const earlier = stage === "step" || stage === "retry";
-  const needsStep = !correct && !earlier && !missed;
+  const needsStep = !correct && !earlier && !review;
   const needsRetry = stage === "step" && !correct;
   const next = needsStep
     ? "step"
     : needsRetry
       ? "retry"
-      : stage !== "returnTask" && missed !== "returnTask"
+      : stage !== "returnTask" && review !== "returnTask"
         ? "returnTask"
         : null;
 
@@ -53,7 +53,7 @@ function Check({ check, returnId }: { check: LessonCheck; returnId: string }) {
 
   function advance() {
     if (!next) return;
-    if (needsStep && (stage === "entry" || stage === "returnTask")) setMissed(stage);
+    if (needsStep && (stage === "entry" || stage === "returnTask")) setReview(stage);
     setChoice("");
     setChecked(false);
     setStage(next);
@@ -97,11 +97,11 @@ function Check({ check, returnId }: { check: LessonCheck; returnId: string }) {
               ) : (
                 stage !== "entry" && <p>{question.explanation}</p>
               )}
-              {earlier && missed && !needsRetry && (
+              {earlier && review && review !== "requested" && !needsRetry && (
                 <>
                   <p className="font-semibold">Review the problem</p>
-                  <p>{check[missed].prompt}</p>
-                  <p>{check[missed].explanation}</p>
+                  <p>{check[review].prompt}</p>
+                  <p>{check[review].explanation}</p>
                 </>
               )}
               {!correct && !needsStep && !needsRetry && (
@@ -120,6 +120,18 @@ function Check({ check, returnId }: { check: LessonCheck; returnId: string }) {
               onClick={checked ? advance : () => setChecked(true)}
             >
               {checked && next ? stages[next] : "Check answer"}
+            </button>
+          )}
+          {stage === "entry" && !choice && (
+            <button
+              type="button"
+              className="min-h-11 underline"
+              onClick={() => {
+                setReview("requested");
+                setStage("step");
+              }}
+            >
+              Practice an earlier step first
             </button>
           )}
           <a className="underline" href={`#${returnId}`}>

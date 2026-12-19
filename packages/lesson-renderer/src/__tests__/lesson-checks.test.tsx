@@ -39,7 +39,7 @@ it("keeps the two independent problems free of hints and never writes a score", 
   const storage = vi.spyOn(Storage.prototype, "setItem");
   start();
   expect(screen.queryByText(check.earlierLesson)).toBeNull();
-  expect(screen.getByRole("button").hasAttribute("disabled")).toBe(true);
+  expect(screen.getByRole("button", { name: "Check answer" }).hasAttribute("disabled")).toBe(true);
   submit("B");
   expect(screen.queryByText(check.entry.explanation)).toBeNull();
   next("New graph");
@@ -49,6 +49,36 @@ it("keeps the two independent problems free of hints and never writes a score", 
   expect(screen.queryByRole("button")).toBeNull();
   expect(network).not.toHaveBeenCalled();
   expect(storage).not.toHaveBeenCalled();
+});
+it.each(["B", "C"])(
+  "lets a student request a step before answering and try a fresh target after %s",
+  (first) => {
+    const network = vi.spyOn(globalThis, "fetch");
+    start();
+    expect(screen.queryByText(check.earlierLesson)).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Practice an earlier step first" }));
+    expect(document.activeElement?.textContent).toContain(check.step.prompt);
+    expect(screen.getByText(check.earlierLesson)).toBeTruthy();
+    expect(screen.queryByText(/incorrect/i)).toBeNull();
+    submit(first);
+    if (first === "C") {
+      expect(screen.getByText(check.step.explanation)).toBeTruthy();
+      next(check.retry.prompt);
+      submit("B");
+    }
+    expect(screen.queryByText(check.entry.explanation)).toBeNull();
+    next(check.returnTask.prompt);
+    submit("C");
+    expect(screen.getByText(/ask your teacher/i)).toBeTruthy();
+    expect(screen.queryByRole("button")).toBeNull();
+    expect(network).not.toHaveBeenCalled();
+  },
+);
+it("preserves a selected target answer until the student checks it", () => {
+  start();
+  fireEvent.click(screen.getByRole("radio", { name: "A" }));
+  expect(screen.queryByRole("button", { name: "Practice an earlier step first" })).toBeNull();
+  expect(screen.getByRole("radio", { name: "A", checked: true })).toBeTruthy();
 });
 it("checks a possible cause separately and skips the retry after a correct earlier step", () => {
   start();
