@@ -79,6 +79,7 @@ import {
   hasCurrentTopic11Source,
   isPrecalculusPilotPublished,
   isTopic11WorkedSourcePublished,
+  sameActivityJson,
 } from "./activities";
 import {
   generateTopic13ConcavityFromRateChangeOutput,
@@ -3552,7 +3553,7 @@ export const submitTopic16EquationEndBehaviorWorkedSubmission = internalMutation
       activity.componentKey !==
         PRECALCULUS_TOPIC_16_POLYNOMIAL_EQUATION_END_BEHAVIOR_COMPONENT_KEY ||
       !isRecord(activity.props) ||
-      JSON.stringify(activity.props) !== JSON.stringify(expectedWorkedProps) ||
+      !sameActivityJson(activity.props, expectedWorkedProps) ||
       !isRecord(activity.gradingConfig) ||
       Object.keys(activity.gradingConfig).sort().join("|") !== "generatorKey|variantSeed" ||
       activity.gradingConfig.generatorKey !==

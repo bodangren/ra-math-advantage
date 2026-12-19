@@ -217,13 +217,13 @@ const TOPIC_11_WORKED_SPEC = {
     finalAnswer: "Increasing: [0,3] and [7,9]; decreasing: [3,7]; constant: none.",
   },
 };
-function topic11SameJson(left: unknown, right: unknown): boolean {
+export function sameActivityJson(left: unknown, right: unknown): boolean {
   if (Array.isArray(left) || Array.isArray(right)) {
     return (
       Array.isArray(left) &&
       Array.isArray(right) &&
       left.length === right.length &&
-      left.every((value, index) => topic11SameJson(value, right[index]))
+      left.every((value, index) => sameActivityJson(value, right[index]))
     );
   }
   if (selectedRecord(left) || selectedRecord(right)) {
@@ -231,7 +231,7 @@ function topic11SameJson(left: unknown, right: unknown): boolean {
       selectedRecord(left) &&
       selectedRecord(right) &&
       Object.keys(left).sort().join("|") === Object.keys(right).sort().join("|") &&
-      Object.keys(left).every((key) => topic11SameJson(left[key], right[key]))
+      Object.keys(left).every((key) => sameActivityJson(left[key], right[key]))
     );
   }
   return Object.is(left, right);
@@ -5968,7 +5968,7 @@ export const createTopic16EquationEndBehaviorWorkedSubmission = internalMutation
       activity.componentKey !==
         PRECALCULUS_TOPIC_16_POLYNOMIAL_EQUATION_END_BEHAVIOR_COMPONENT_KEY ||
       !isRecord(activity.props) ||
-      JSON.stringify(activity.props) !== JSON.stringify(expectedWorkedProps)
+      !sameActivityJson(activity.props, expectedWorkedProps)
     ) {
       throw new Error("Topic 1.6 equation end behavior Worked activity is not provisioned");
     }
@@ -9671,7 +9671,7 @@ function topic11WorkedSourceProps(value: SelectedPilotPublication) {
     (blueprint) =>
       blueprint.nodeId === PRECALCULUS_PILOT_NODE_ID &&
       blueprint.rendererModeMap?.worked === "interval-classification" &&
-      topic11SameJson(blueprint.workedExampleSpec, TOPIC_11_WORKED_SPEC),
+      sameActivityJson(blueprint.workedExampleSpec, TOPIC_11_WORKED_SPEC),
   );
   if (blueprints.length !== 1 || !isPrecalculusPilotPublished({ nodes: value.nodes, blueprints }))
     return null;
@@ -10021,7 +10021,7 @@ async function readSavedPractice(
     submission.score !== graded.score ||
     submission.maxScore !== graded.maxScore ||
     submission.feedback !== feedback ||
-    !topic11SameJson(
+    !sameActivityJson(
       submission.submissionData.parts,
       graded.parts.map((part) => ({
         ...submitted.parts.get(part.partId),
@@ -10213,7 +10213,7 @@ export const createTopic11DailySubmission = internalMutation({
         existing.stableActivityId !== PRECALCULUS_TOPIC_11_SOURCE_ACTIVITY_ID ||
         existing.masteryContractVersion !== "learning-evidence.v1" ||
         !isCanonicalTopic11Acknowledgement(data) ||
-        !topic11SameJson(data, args.submissionData) ||
+        !sameActivityJson(data, args.submissionData) ||
         !Number.isInteger(existing.attemptOrdinal) ||
         (existing.attemptOrdinal ?? 0) < 1 ||
         !Number.isFinite(existing.submittedAt) ||

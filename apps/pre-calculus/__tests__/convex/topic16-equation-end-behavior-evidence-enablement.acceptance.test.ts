@@ -220,8 +220,9 @@ async function loadWorkedConsumer() {
   ) => Promise<Record<string, unknown>>;
 }
 
-async function createWorkedSubmission() {
+async function createWorkedSubmission(props = WORKED_PROPS) {
   const harness = createConvexHarness();
+  harness.rows.activities[0]!.props = structuredClone(props);
   const producer = await loadProducer();
   vi.spyOn(Date, "now").mockReturnValue(SUBMITTED_AT);
   const created = await producer(harness.ctx, {
@@ -376,6 +377,25 @@ afterEach(() => {
 });
 
 describe("Topic 1.6 evidence-node enablement", () => {
+  it("accepts reordered stored object fields at both Worked boundaries and still checks step order", async () => {
+    const reordered = {
+      ...WORKED_PROPS,
+      correctAnswers: Object.fromEntries(Object.entries(WORKED_PROPS.correctAnswers).reverse()),
+    };
+    const harness = await createWorkedSubmission(reordered);
+    const consumer = await loadWorkedConsumer();
+    const args = { learnerId: LEARNER_ID, submissionId: harness.rows.activity_submissions[0]!._id };
+    const changed = { ...WORKED_PROPS, steps: [...WORKED_PROPS.steps].reverse() };
+    harness.rows.activities[0]!.props = changed;
+    await expect(consumer(harness.ctx, args)).resolves.toMatchObject({ accepted: false });
+    expect(harness.rows.learning_evidence).toHaveLength(0);
+    harness.rows.activities[0]!.props = Object.fromEntries(Object.entries(reordered).reverse());
+    await expect(consumer(harness.ctx, args)).resolves.toMatchObject({
+      persisted: true,
+      masteryApplied: false,
+    });
+    await expect(createWorkedSubmission(changed)).rejects.toThrow(/not provisioned/);
+  });
   it("enables the exact node once without duplicate allow-list entries", () => {
     expect(
       PRECALCULUS_LEARNING_EVIDENCE_PILOT_NODE_IDS.filter(
