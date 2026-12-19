@@ -208,7 +208,9 @@ These blocks preserve the 180-period budget. They replace the conflicting rule t
 
 Use `calendar.json` for the full sequence. It includes all 96 source lessons. Twelve lessons have an additional instruction period for more worked examples. The source lesson files define the objectives and worked examples. Run `npm run curriculum:build` from the app directory to update generated plans.
 
-The public checkpoint bank supports practice and review. A teacher must provide secure assessment forms. Complete assessment authoring remains open in the correction track.
+Use the public checkpoint bank for practice and review. Teachers can open **Review tests and retakes** on the [teacher dashboard](../app/teacher/dashboard/page.tsx). Each block has two draft forms and separate worked keys. Each item samples one lesson and has two scoring criteria.
+
+Check the questions, available time and permitted tools before use. Use the browser print command on the student copy. Print the key separately. Keep the key and retake private. Record both raw scores. Apply the 85% limit to the retake grade. The app does not save paper test results. A teacher must approve the final forms and control their distribution.
 
 
 ### Example of Splitting a Textbook Lesson into Class Periods

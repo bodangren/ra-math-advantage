@@ -11,6 +11,11 @@ export default async function TeacherDashboard() {
   return (
     <div className="max-w-4xl mx-auto px-6 py-12">
       <h1 className="text-3xl font-display mb-6">My classes</h1>
+      <p className="mb-6">
+        <Link href="/teacher/assessments" className="underline">
+          Review tests and retakes
+        </Link>
+      </p>
       {claims.role === "admin" && (
         <p className="mb-6">
           <Link href="/admin/curriculum">Review curriculum drafts</Link>

@@ -1,0 +1,1154 @@
+{
+  "module-1-lesson-1": {
+    "initial": {
+      "prompt": "Draw a segment AB. Use a compass and straightedge to construct its perpendicular bisector. Keep the arcs. Explain why PA = PB for every point P on the line.",
+      "solution": "Use equal radii greater than half of AB. Draw arcs from A and B that meet at two points. Join those points. The perpendicular bisector theorem gives PA = PB.",
+      "criteria": "1 point for two intersections of equal-radius arcs and the line through them. 1 point for justifying PA = PB with the perpendicular bisector theorem."
+    },
+    "retake": {
+      "prompt": "Mark two points C and D for gates. Use a compass and straightedge to construct the line of points equally far from C and D. Keep the arcs. Justify the construction.",
+      "solution": "Use equal radii greater than half of CD. Draw arcs from C and D. Join the intersections. This perpendicular bisector contains exactly the equidistant points by the theorem and its converse.",
+      "criteria": "1 point for joining the two intersections of equal-radius arcs. 1 point for connecting the perpendicular bisector to equal distances from the gates."
+    }
+  },
+  "module-1-lesson-2": {
+    "initial": {
+      "prompt": "The internal angle bisectors of triangle ABC meet at I. The distance from I to AB is 4 cm. Find the radius of the inscribed circle and the distance from I to BC. Justify both.",
+      "solution": "I is the incenter. Its perpendicular distance to each side equals the radius. The radius is 4 cm and the distance to BC is 4 cm.",
+      "criteria": "1 point for connecting the 4 cm radius to a perpendicular from the center. 1 point for using equal incenter distances to obtain 4 cm to BC."
+    },
+    "retake": {
+      "prompt": "A triangle has incenter O. The distance from O to the base is 7 cm. A circle centered at O touches all sides. Find its radius and the distance from O to a second side. Explain.",
+      "solution": "The perpendicular from O to the base is a radius of 7 cm. The incenter is equally far from all sides, so the distance to a second side is 7 cm.",
+      "criteria": "1 point for identifying the 7 cm perpendicular as a radius. 1 point for using the incenter property to justify 7 cm to the second side."
+    }
+  },
+  "module-1-lesson-3": {
+    "initial": {
+      "prompt": "In triangle ABC, median AD contains centroid G. The length AG is 14 cm. Find GD and AD. Show how the centroid divides the median.",
+      "solution": "The vertex part is twice the other part. Thus GD = 14/2 = 7 cm and AD = 14 + 7 = 21 cm.",
+      "criteria": "1 point for using AG = 2GD to find GD = 7 cm. 1 point for finding the full median AD = 21 cm."
+    },
+    "retake": {
+      "prompt": "In triangle PQR, median QM contains centroid H. The length QH is 18 cm. Find HM and QM. Show the centroid ratio.",
+      "solution": "The centroid gives QH = 2HM. Thus HM = 18/2 = 9 cm and QM = 18 + 9 = 27 cm.",
+      "criteria": "1 point for using QH = 2HM to obtain HM = 9 cm. 1 point for finding the full median QM = 27 cm."
+    }
+  },
+  "module-1-lesson-4": {
+    "initial": {
+      "prompt": "In triangle ABC, AB = 11 cm, BC = 7 cm and AC = 9 cm. Order the angles from smallest to largest. Explain your order.",
+      "solution": "BC < AC < AB. Larger sides face larger angles. The order is ∠A < ∠B < ∠C.",
+      "criteria": "1 point for matching sides to opposite angles and explaining the comparison. 1 point for the order ∠A < ∠B < ∠C."
+    },
+    "retake": {
+      "prompt": "In triangle DEF, DE = 8 cm, DF = 13 cm and EF = 10 cm. Order the angles from smallest to largest. Give a reason.",
+      "solution": "DE < EF < DF. The larger angle lies opposite the longer side. Thus ∠F < ∠D < ∠E.",
+      "criteria": "1 point for using the relationship between sides and opposite angles. 1 point for the order ∠F < ∠D < ∠E."
+    }
+  },
+  "module-1-lesson-5": {
+    "initial": {
+      "prompt": "For real x, prove by contradiction that 3x + 4 > 19 implies x > 5.",
+      "solution": "Assume x ≤ 5. Then 3x + 4 ≤ 15 + 4 = 19. This contradicts 3x + 4 > 19. Therefore x > 5.",
+      "criteria": "1 point for assuming x ≤ 5, including equality. 1 point for deriving the contradiction and concluding x > 5."
+    },
+    "retake": {
+      "prompt": "For real t, prove by contradiction that 4t − 3 < 25 implies t < 7.",
+      "solution": "Assume t ≥ 7. Then 4t − 3 ≥ 28 − 3 = 25. This contradicts 4t − 3 < 25. Therefore t < 7.",
+      "criteria": "1 point for assuming t ≥ 7, including equality. 1 point for deriving the contradiction and concluding t < 7."
+    }
+  },
+  "module-1-lesson-6": {
+    "initial": {
+      "prompt": "A triangular brace has sides of 9 cm and 14 cm. Which proposed third sides of 5 cm, 20 cm and 23 cm work? Show both bounds.",
+      "solution": "The difference and sum give 5 < x < 23 in centimeters. Only 20 cm works. Either endpoint makes a straight segment.",
+      "criteria": "1 point for finding both strict bounds 5 < x < 23. 1 point for accepting only 20 cm."
+    },
+    "retake": {
+      "prompt": "Two sides of a triangular sail are 7 m and 12 m. Which third sides of 4 m, 16 m and 19 m work? Give the full range.",
+      "solution": "The triangle inequality gives 12 − 7 < x < 12 + 7. Thus 5 < x < 19 in meters. Only 16 m works.",
+      "criteria": "1 point for the strict bounds 5 < x < 19. 1 point for accepting only 16 m."
+    }
+  },
+  "module-1-lesson-7": {
+    "initial": {
+      "prompt": "In triangles ABC and DEF, AB = DE and AC = DF. Also BC > EF. If ∠A = (2x + 8)° and ∠D = 54°, use a theorem about two triangles to prove x > 23.",
+      "solution": "The converse of the hinge theorem gives ∠A > ∠D because BC > EF. Thus 2x + 8 > 54. Subtract 8 and divide by 2 to get x > 23.",
+      "criteria": "1 point for justifying ∠A > ∠D with the converse of the hinge theorem. 1 point for using 2x + 8 > 54 to prove x > 23."
+    },
+    "retake": {
+      "prompt": "In triangles JKL and RST, JK = RS and JL = RT. Also KL < ST. If ∠J = (3y + 5)° and ∠R = 68°, use a theorem about two triangles to prove y < 21.",
+      "solution": "The converse of the hinge theorem gives ∠J < ∠R because KL < ST. Then 3y + 5 < 68, so 3y < 63 and y < 21.",
+      "criteria": "1 point for justifying ∠J < ∠R with the converse of the hinge theorem. 1 point for using 3y + 5 < 68 to prove y < 21."
+    }
+  },
+  "module-2-lesson-1": {
+    "initial": {
+      "prompt": "A robot follows a path around a regular convex polygon. Its interior angles total 1440°. Find the number of sides. How many degrees does the robot turn at each vertex? Explain.",
+      "solution": "Each turn is an exterior angle. The sum gives 180(n − 2) = 1440, so n = 10. The exterior angles sum to 360°. Each is 360°/10 = 36°.",
+      "criteria": "1 point for using the interior sum to find 10 sides. 1 point for finding an exterior angle of 36°."
+    },
+    "retake": {
+      "prompt": "A robot follows a path around a regular convex polygon. Its interior angles total 1800°. Find the number of sides. How many degrees does the robot turn at each vertex? Explain.",
+      "solution": "Each turn is an exterior angle. Solve 180(n − 2) = 1800 to get n = 12. Each exterior angle is 360°/12 = 30°.",
+      "criteria": "1 point for using the interior sum to find 12 sides. 1 point for finding an exterior angle of 30°."
+    }
+  },
+  "module-2-lesson-2": {
+    "initial": {
+      "prompt": "In parallelogram ABCD, AB = (3x + 2) cm, CD = (5x − 6) cm and BC = 9 cm. Find x and the perimeter. Show your work.",
+      "solution": "Opposite sides are equal. Solve 3x + 2 = 5x − 6 to get x = 4. Thus AB = 14 cm. The perimeter is 2(14 + 9) = 46 cm.",
+      "criteria": "1 point for using equal opposite sides to find x = 4. 1 point for the perimeter of 46 cm."
+    },
+    "retake": {
+      "prompt": "In parallelogram WXYZ, WX = (4t − 1) cm, YZ = (2t + 9) cm and XY = 8 cm. Find t and the perimeter. Show your work.",
+      "solution": "Set the opposite lengths equal. Then 4t − 1 = 2t + 9 gives t = 5. Thus WX = 19 cm and the perimeter is 2(19 + 8) = 54 cm.",
+      "criteria": "1 point for using equal opposite sides to find t = 5. 1 point for the perimeter of 54 cm."
+    }
+  },
+  "module-2-lesson-3": {
+    "initial": {
+      "prompt": "Quadrilateral ABCD has vertices A(−3, 2), B(2, 4), C(6, −1) and D(1, −3) in order. Use sides AB and DC to prove it is a parallelogram.",
+      "solution": "From A to B the changes are 5 right and 2 up. From D to C the changes are also 5 right and 2 up. One pair of opposite sides is parallel and equal in length. This proves ABCD is a parallelogram.",
+      "criteria": "1 point for showing the same changes (5, 2) on AB and DC or proving equal slopes and lengths. 1 point for applying the test for one parallel and congruent pair of opposite sides."
+    },
+    "retake": {
+      "prompt": "Quadrilateral PQRS has vertices P(−2, 1), Q(2, −2), R(5, 3) and S(1, 6) in order. Prove it is a parallelogram using PQ and SR.",
+      "solution": "From P to Q and from S to R the changes are 4 right and 3 down. Thus PQ and SR are parallel and equal in length. This pair of opposite sides proves PQRS is a parallelogram.",
+      "criteria": "1 point for showing equal changes (4, −3) on PQ and SR or proving equal slopes and lengths. 1 point for using one parallel and congruent pair of opposite sides to prove the claim."
+    }
+  },
+  "module-2-lesson-4": {
+    "initial": {
+      "prompt": "In rectangle ABCD, use triangles ABC and BAD to prove AC = BD. Name the congruence test.",
+      "solution": "AB is common, BC = AD and ∠ABC = ∠BAD = 90°. The triangles are congruent by side-angle-side. Their corresponding sides AC and BD are equal.",
+      "criteria": "1 point for justifying side-angle-side with both side pairs and the included right angles. 1 point for concluding AC = BD from corresponding sides."
+    },
+    "retake": {
+      "prompt": "In rectangle JKLM, use triangles JKL and MLK to prove JL = MK. Name the congruence test.",
+      "solution": "JK = ML, KL is common and ∠JKL = ∠MLK = 90°. The triangles are congruent by side-angle-side. Their corresponding sides JL and MK are equal.",
+      "criteria": "1 point for justifying side-angle-side with the shared side, opposite sides and right angles. 1 point for concluding JL = MK from corresponding sides."
+    }
+  },
+  "module-2-lesson-5": {
+    "initial": {
+      "prompt": "In rhombus ABCD, ∠BAC = 37°. Find ∠ABC. Could ABCD be a square? Justify both answers.",
+      "solution": "Diagonal AC bisects ∠A. Thus ∠A = 74°. Consecutive angles are supplementary, so ∠ABC = 106°. A square must have four right angles. The 106° angle rules it out.",
+      "criteria": "1 point for using the bisector and supplementary angles to obtain 106°. 1 point for ruling out a square with an angle different from 90°."
+    },
+    "retake": {
+      "prompt": "In rhombus PQRS, ∠QPR = 51°. Find ∠PQR. Could PQRS be a square? Give reasons.",
+      "solution": "Diagonal PR bisects ∠P, so ∠P = 102°. Then ∠PQR = 180° − 102° = 78°. The rhombus cannot be a square because 78° is not a right angle.",
+      "criteria": "1 point for using bisection and supplementary angles to find 78°. 1 point for explaining why a square cannot have that angle."
+    }
+  },
+  "module-2-lesson-6": {
+    "initial": {
+      "prompt": "A convex kite ABCD has AB = AD and CB = CD. Its angles at A and C measure 86° and 112°. Find the other two angles and explain why they match.",
+      "solution": "Triangles ABC and ADC have three matching sides, including AC. Thus ∠B = ∠D. They sum to 360° − 86° − 112° = 162°. Each measures 81°.",
+      "criteria": "1 point for justifying ∠B = ∠D by kite symmetry or congruent triangles. 1 point for finding 81° for both angles."
+    },
+    "retake": {
+      "prompt": "A convex kite WXYZ has WX = WZ and YX = YZ. Its angles at W and Y are 72° and 118°. Find the other two angles and explain why they match.",
+      "solution": "Triangles WXY and WZY share WY and have two more equal side pairs. They are congruent. Thus ∠X = ∠Z. Each measures (360° − 72° − 118°)/2 = 85°.",
+      "criteria": "1 point for justifying ∠X = ∠Z by kite symmetry or triangle congruence. 1 point for finding 85° for both angles."
+    }
+  },
+  "module-3-lesson-1": {
+    "initial": {
+      "prompt": "Dilate P(−6, 9) about the origin by 2/3. Then dilate the image about the origin by 3. Find the final point and classify the combined dilation. Show the combined factor.",
+      "solution": "The factors multiply to (2/3) × 3 = 2. This is an enlargement. Double both coordinates to get (−12, 18).",
+      "criteria": "1 point for the combined factor 2 and the enlargement classification. 1 point for both final coordinates (−12, 18)."
+    },
+    "retake": {
+      "prompt": "Dilate Q(8, −12) about the origin by 3/4. Dilate the result about the origin by 2/3. Find the final point and classify the combined dilation. Show its factor.",
+      "solution": "The combined factor is (3/4)(2/3) = 1/2. This is a reduction. Halving both coordinates gives (4, −6).",
+      "criteria": "1 point for the combined factor 1/2 and the reduction classification. 1 point for both final coordinates (4, −6)."
+    }
+  },
+  "module-3-lesson-2": {
+    "initial": {
+      "prompt": "Two pentagonal signs are similar in the order ABCDE and PQRST. AB = 12 cm, PQ = 18 cm and DE = 16 cm. Name the side that matches DE and find its length. Show the ratio.",
+      "solution": "D matches S and E matches T, so DE corresponds to ST. The factor is PQ/AB = 18/12 = 3/2. Thus ST = 16 × 3/2 = 24 cm.",
+      "criteria": "1 point for matching DE to ST. 1 point for using the correct scale ratio to obtain 24 cm."
+    },
+    "retake": {
+      "prompt": "Two pentagonal tiles are similar in the order JKLMN and VWXYZ. JK = 20 cm, VW = 15 cm and LM = 12 cm. Name the side that matches LM and calculate its length. Show the ratio.",
+      "solution": "L matches X and M matches Y, so LM corresponds to XY. The factor is VW/JK = 15/20 = 3/4. Thus XY = 12 × 3/4 = 9 cm.",
+      "criteria": "1 point for matching LM to XY. 1 point for using the correct scale ratio to obtain 9 cm."
+    }
+  },
+  "module-3-lesson-3": {
+    "initial": {
+      "prompt": "Triangles ABC and PQR have ∠A = ∠Q and ∠B = ∠R. Prove similarity. If AB = 10 cm, QR = 15 cm and AC = 8 cm, find QP.",
+      "solution": "Two matching angles give △ABC ∼ △QRP by angle-angle similarity. Since AB matches QR, QP = 8 × 15/10 = 12 cm.",
+      "criteria": "1 point for justifying the order ABC and QRP by angle-angle similarity. 1 point for using corresponding sides to obtain QP = 12 cm."
+    },
+    "retake": {
+      "prompt": "Triangles JKL and XYZ have ∠J = ∠Z and ∠K = ∠X. Prove similarity. If JK = 9 cm, ZX = 12 cm and JL = 15 cm, find ZY.",
+      "solution": "Two matching angles give △JKL ∼ △ZXY by angle-angle similarity. Since JK matches ZX, ZY = 15 × 12/9 = 20 cm.",
+      "criteria": "1 point for justifying the order JKL and ZXY by angle-angle similarity. 1 point for using corresponding sides to obtain ZY = 20 cm."
+    }
+  },
+  "module-3-lesson-4": {
+    "initial": {
+      "prompt": "In triangles ABC and DEF, ∠B = ∠E. The lengths in centimeters are AB = 8, BC = 14, DE = 12 and EF = 21. Prove similarity and give the scale factor from ABC to DEF.",
+      "solution": "DE/AB = 12/8 = 3/2 and EF/BC = 21/14 = 3/2. The equal angles lie between those sides. Thus △ABC ∼ △DEF by side-angle-side similarity with factor 3/2.",
+      "criteria": "1 point for both ratios and the scale factor 3/2. 1 point for using equal included angles to justify side-angle-side similarity."
+    },
+    "retake": {
+      "prompt": "In triangles JKL and MNP, ∠K = ∠N. The lengths in centimeters are JK = 15, KL = 25, MN = 9 and NP = 15. Prove similarity and give the factor from JKL to MNP.",
+      "solution": "MN/JK = 9/15 = 3/5 and NP/KL = 15/25 = 3/5. The matching angles lie between the given sides. Thus △JKL ∼ △MNP by side-angle-side similarity with factor 3/5.",
+      "criteria": "1 point for both ratios and the scale factor 3/5. 1 point for identifying the included angles and applying side-angle-side similarity."
+    }
+  },
+  "module-3-lesson-5": {
+    "initial": {
+      "prompt": "In triangle ABC, D and E are midpoints of AB and AC. Segment DE is (2x + 3) cm long. BC is 34 cm long. Explain why DE is parallel to BC and find x.",
+      "solution": "The triangle midsegment theorem gives DE parallel to BC and DE = BC/2 = 17 cm. Thus 2x + 3 = 17, so x = 7.",
+      "criteria": "1 point for using the two midpoints to justify parallel lines. 1 point for solving the half-length equation to get x = 7."
+    },
+    "retake": {
+      "prompt": "In triangle RST, U and V are midpoints of RS and RT. Segment UV is (3t − 1) cm long. ST is 46 cm long. Explain why UV is parallel to ST and find t.",
+      "solution": "The segment joining two side midpoints is parallel to the third side and half as long. Thus 3t − 1 = 46/2 = 23, so t = 8.",
+      "criteria": "1 point for using the midsegment theorem to justify parallel lines. 1 point for solving the half-length equation to get t = 8."
+    }
+  },
+  "module-3-lesson-6": {
+    "initial": {
+      "prompt": "Triangles ABC and DEF are similar in that order. AB = 14 cm and DE = 21 cm. The median from B is 10 cm long. Find the length of the median from E. Explain why the same ratio applies.",
+      "solution": "B matches E. A similarity maps a midpoint to the matching midpoint, so the medians correspond. The median from E measures 10 × 21/14 = 15 cm.",
+      "criteria": "1 point for explaining why the medians correspond under the similarity. 1 point for scaling by 21/14 to obtain 15 cm."
+    },
+    "retake": {
+      "prompt": "Triangles PQR and STU are similar in that order. PR = 24 cm and SU = 18 cm. The median from R is 16 cm long. Find the length of the median from U. Explain why the same ratio applies.",
+      "solution": "R matches U. A similarity maps the opposite side midpoint to the matching midpoint. Thus the medians scale by 18/24, and the median from U measures 16 × 18/24 = 12 cm.",
+      "criteria": "1 point for explaining why the medians correspond under the similarity. 1 point for scaling by 18/24 to obtain 12 cm."
+    }
+  },
+  "module-4-lesson-1": {
+    "initial": {
+      "prompt": "Right triangle ABC has a right angle at C. Its altitude from C meets AB at D. Given AB = 18 cm and AD = 8 cm, find AC. State the geometric mean relationship you use.",
+      "solution": "The hypotenuse is AB. The geometric mean property gives AC² = AB × AD = 18 × 8 = 144 cm². The positive length is 12 cm.",
+      "criteria": "1 point for using AC² = AB × AD. 1 point for the positive length AC = 12 cm."
+    },
+    "retake": {
+      "prompt": "Right triangle JKL has a right angle at L. The altitude from L meets JK at M. Given JK = 32 cm and MK = 8 cm, find KL. State the geometric mean relationship.",
+      "solution": "The hypotenuse is JK. The geometric mean property gives KL² = JK × MK = 32 × 8 = 256 cm². The positive length is 16 cm.",
+      "criteria": "1 point for using KL² = JK × MK. 1 point for the positive length KL = 16 cm."
+    }
+  },
+  "module-4-lesson-2": {
+    "initial": {
+      "prompt": "A builder marks points 8 m and 15 m from a corner, one along each straight wall. The marks are 17 m apart. Is the corner a right angle? Justify with a theorem.",
+      "solution": "The longest side measures 17 m. Since 8² + 15² = 64 + 225 = 289 = 17², the converse of the Pythagorean theorem proves the corner is a right angle.",
+      "criteria": "1 point for comparing 8² + 15² with 17² correctly. 1 point for concluding the corner is right by the converse."
+    },
+    "retake": {
+      "prompt": "Two straight paths meet at P. A lies 12 m from P on one path. B lies 16 m from P on the other. If AB = 21 m, is ∠APB a right angle? Justify with a theorem.",
+      "solution": "The Pythagorean theorem would require 12² + 16² = 21² for a right angle at P. Since 400 ≠ 441, ∠APB cannot be a right angle.",
+      "criteria": "1 point for comparing 12² + 16² with 21² correctly. 1 point for explaining why the angle cannot be right."
+    }
+  },
+  "module-4-lesson-3": {
+    "initial": {
+      "prompt": "A(−2, 1, 4) is an endpoint of a segment. Its midpoint is M(1, 3, 5). Find the other endpoint B. Show how to use the midpoint.",
+      "solution": "Add the change from A to M once more. That change is (3, 2, 1). Thus B = (1 + 3, 3 + 2, 5 + 1) = (4, 5, 6).",
+      "criteria": "1 point for a valid midpoint equation or the displacement (3, 2, 1). 1 point for the endpoint B(4, 5, 6)."
+    },
+    "retake": {
+      "prompt": "A segment has endpoint P(5, −3, 2) and midpoint N(2, 1, 0). Find its other endpoint Q. Show how to use the midpoint.",
+      "solution": "The change from P to N is (−3, 4, −2). Repeat it from N to get Q = (2 − 3, 1 + 4, 0 − 2) = (−1, 5, −2).",
+      "criteria": "1 point for a valid midpoint equation or the displacement (−3, 4, −2). 1 point for the endpoint Q(−1, 5, −2)."
+    }
+  },
+  "module-4-lesson-4": {
+    "initial": {
+      "prompt": "A right triangle has a 60° angle. The leg opposite 60° is 6√3 cm long. Use the special right triangle ratios to find the other leg and the hypotenuse.",
+      "solution": "The longer leg is √3 times the shorter leg. Thus the shorter leg is 6 cm. The hypotenuse is twice that length, or 12 cm.",
+      "criteria": "1 point for using the long leg to find the 6 cm short leg. 1 point for the 12 cm hypotenuse."
+    },
+    "retake": {
+      "prompt": "A right triangle has a 30° angle. Its longer leg is 9√3 cm. Use the special right triangle ratios to find the other leg and the hypotenuse.",
+      "solution": "The legs of a 30°–60°–90° triangle differ by a factor of √3. The shorter leg is 9 cm and the hypotenuse is 2 × 9 = 18 cm.",
+      "criteria": "1 point for dividing the longer leg by √3 to obtain 9 cm. 1 point for the 18 cm hypotenuse."
+    }
+  },
+  "module-4-lesson-5": {
+    "initial": {
+      "prompt": "Triangle ABC has ∠C = 90° and tan A = 5/12. If AC = 36 cm, find BC. Show how you matched the sides.",
+      "solution": "Relative to A, BC is opposite and AC is adjacent. Thus BC/36 = 5/12. Multiplication gives BC = 15 cm.",
+      "criteria": "1 point for the tangent equation BC/36 = 5/12. 1 point for the side length BC = 15 cm."
+    },
+    "retake": {
+      "prompt": "Triangle PQR has ∠Q = 90° and tan R = 8/15. If QR = 45 cm, find PQ. Show how you matched the sides.",
+      "solution": "Relative to R, PQ is opposite and QR is adjacent. Thus PQ/45 = 8/15 and PQ = 24 cm.",
+      "criteria": "1 point for the tangent equation PQ/45 = 8/15. 1 point for the side length PQ = 24 cm."
+    }
+  },
+  "module-4-lesson-6": {
+    "initial": {
+      "prompt": "Two sides of a triangular garden are 12 m and 9 m long. They meet at 30°. Use trigonometry to find its area. Show the formula.",
+      "solution": "Use half the product of the two sides and the sine of their included angle. The area is (1/2) × 12 × 9 × sin 30° = 54 × 1/2 = 27 m².",
+      "criteria": "1 point for using the included angle in the sine area formula. 1 point for the area of 27 m²."
+    },
+    "retake": {
+      "prompt": "Two edges of a triangular canopy are 8 m and 15 m long. The angle between them is 30°. Use trigonometry to find the area. Show the formula.",
+      "solution": "The area is (1/2) × 8 × 15 × sin 30°. Since sin 30° = 1/2, the area is 60 × 1/2 = 30 m².",
+      "criteria": "1 point for the correct product with the factor 1/2 and sin 30°. 1 point for the area of 30 m²."
+    }
+  },
+  "module-4-lesson-7": {
+    "initial": {
+      "prompt": "In triangle ABC, ∠A = 45°, ∠B = 60° and BC = 10√2 cm. Use the Law of Sines to find AC exactly.",
+      "solution": "AC faces B and BC faces A. Thus AC/sin 60° = 10√2/sin 45° = 20. Multiply by √3/2 to get AC = 10√3 cm.",
+      "criteria": "1 point for pairing each side with its opposite angle in the sine equation. 1 point for the exact length 10√3 cm."
+    },
+    "retake": {
+      "prompt": "In triangle JKL, ∠J = 60°, ∠L = 45° and KL = 8√3 cm. Use the Law of Sines to find JK exactly.",
+      "solution": "JK faces L and KL faces J. Thus JK/sin 45° = 8√3/sin 60° = 16. Multiply by √2/2 to get JK = 8√2 cm.",
+      "criteria": "1 point for pairing the two sides with their opposite angles in the sine equation. 1 point for the exact length 8√2 cm."
+    }
+  },
+  "module-4-lesson-8": {
+    "initial": {
+      "prompt": "Triangle ABC has AB = 3 cm, AC = 8 cm and BC = 7 cm. Use the Law of Cosines to find ∠A in degrees.",
+      "solution": "The opposite side is BC. Thus cos A = (3² + 8² − 7²)/(2 × 3 × 8) = 24/48 = 1/2. The angle is 60°.",
+      "criteria": "1 point for using the opposite side in the cosine equation to obtain 1/2. 1 point for the angle of 60°."
+    },
+    "retake": {
+      "prompt": "Triangle RST has RS = 7 cm, RT = 8 cm and ST = 13 cm. Use the Law of Cosines to find ∠R in degrees.",
+      "solution": "The opposite side is ST. Thus cos R = (7² + 8² − 13²)/(2 × 7 × 8) = −56/112 = −1/2. The angle is 120°.",
+      "criteria": "1 point for using the opposite side in the cosine equation to obtain −1/2. 1 point for the angle of 120°."
+    }
+  },
+  "module-5-lesson-1": {
+    "initial": {
+      "prompt": "A wheel rolls without slipping. It travels 72π cm in 6 full turns. Find its circumference and radius. Show your work.",
+      "solution": "Each turn covers one circumference. C = 72π ÷ 6 = 12π cm. The radius is 12π ÷ (2π) = 6 cm.",
+      "criteria": "1 point for 12π cm per turn. 1 point for using C = 2πr to get 6 cm."
+    },
+    "retake": {
+      "prompt": "A roller moves without slipping. It travels 90π cm in 5 full turns. Find its circumference and radius. Show your work.",
+      "solution": "One turn covers one circumference. C = 90π ÷ 5 = 18π cm. The radius is 18π ÷ (2π) = 9 cm.",
+      "criteria": "1 point for 18π cm per turn. 1 point for using C = 2πr to get 9 cm."
+    }
+  },
+  "module-5-lesson-2": {
+    "initial": {
+      "prompt": "A minor arc is 5π cm long on a circle of radius 15 cm. Find its central angle in radians and degrees. Show both steps.",
+      "solution": "Divide arc length by radius. The angle is 5π/15 = π/3 radians. Multiply by 180/π to get 60°.",
+      "criteria": "1 point for π/3 radians from the arc and radius. 1 point for conversion to 60°."
+    },
+    "retake": {
+      "prompt": "A minor arc is 7π m long on a circle of radius 14 m. Find its central angle in radians and degrees. Show both steps.",
+      "solution": "Divide arc length by radius. The angle is 7π/14 = π/2 radians. Multiply by 180/π to get 90°.",
+      "criteria": "1 point for π/2 radians from the arc and radius. 1 point for conversion to 90°."
+    }
+  },
+  "module-5-lesson-3": {
+    "initial": {
+      "prompt": "In one circle, chords AB and CD are each 5 cm from the center. Their lengths are (3x + 2) cm and (x + 16) cm. Explain how they compare. Find their lengths.",
+      "solution": "Chords at equal distances from the center are congruent. Solve 3x + 2 = x + 16 to get x = 7. Both lengths are 23 cm.",
+      "criteria": "1 point for explaining why the chords are congruent. 1 point for finding 23 cm each."
+    },
+    "retake": {
+      "prompt": "In one circle, chords EF and GH are each 9 cm from the center. Their lengths are (4x − 3) cm and (2x + 13) cm. Explain how they compare. Find their lengths.",
+      "solution": "Equal distances from the center give congruent chords. Solve 4x − 3 = 2x + 13 to get x = 8. Both lengths are 29 cm.",
+      "criteria": "1 point for explaining why the chords are congruent. 1 point for finding 29 cm each."
+    }
+  },
+  "module-5-lesson-4": {
+    "initial": {
+      "prompt": "Points A, B, C and D lie in that order on a circle. Angle ABC is 68°. Find angle ADC. Explain using the two arcs from A to C.",
+      "solution": "Arc ADC measures 2 × 68° = 136°. Arc ABC measures 360° − 136° = 224°. Angle ADC measures 224° ÷ 2 = 112°.",
+      "criteria": "1 point for relating the intercepted arcs to a full circle. 1 point for 112°."
+    },
+    "retake": {
+      "prompt": "Points P, Q, R and S lie in that order on a circle. Angle PQR is 74°. Find angle PSR. Explain using the two arcs from P to R.",
+      "solution": "Arc PSR measures 2 × 74° = 148°. Arc PQR measures 360° − 148° = 212°. Angle PSR measures 212° ÷ 2 = 106°.",
+      "criteria": "1 point for relating the intercepted arcs to a full circle. 1 point for 106°."
+    }
+  },
+  "module-5-lesson-5": {
+    "initial": {
+      "prompt": "From P, segments PA and PB are tangent to a circle with center O at A and B. Angle APB is 56°. Find the smaller angle AOB. Explain.",
+      "solution": "Each radius is perpendicular to its tangent. The two right angles in OAPB leave 180° for the other angles. Angle AOB is 180° − 56° = 124°.",
+      "criteria": "1 point for using both right angles or the equivalent tangent angle theorem. 1 point for 124°."
+    },
+    "retake": {
+      "prompt": "From T, segments TC and TD are tangent to a circle with center O at C and D. Angle CTD is 72°. Find the smaller angle COD. Explain.",
+      "solution": "Each radius is perpendicular to its tangent. The two right angles in OCTD leave 180° for the other angles. Angle COD is 180° − 72° = 108°.",
+      "criteria": "1 point for using both right angles or the equivalent tangent angle theorem. 1 point for 108°."
+    }
+  },
+  "module-5-lesson-6": {
+    "initial": {
+      "prompt": "A, B, C and D lie in order around a circle. Chords AC and BD meet at X. Angle AXB is 71°. Angle AXB intercepts an arc of 58°. Find the measure of the arc CD intercepted by angle CXD. Show the equation.",
+      "solution": "The interior angle is half the sum of both intercepted arcs. For arc CD of x degrees, 2 × 71 = 58 + x. Thus x = 84 and the arc measures 84°.",
+      "criteria": "1 point for the sum equation. 1 point for 84°."
+    },
+    "retake": {
+      "prompt": "J, K, L and M lie in order around a circle. Chords JL and KM meet at Y. Angle JYK is 83°. Angle JYK intercepts an arc of 62°. Find the measure of the arc LM intercepted by angle LYM. Show the equation.",
+      "solution": "The interior angle is half the sum of both intercepted arcs. For arc LM of x degrees, 2 × 83 = 62 + x. Thus x = 104 and the arc measures 104°.",
+      "criteria": "1 point for the sum equation. 1 point for 104°."
+    }
+  },
+  "module-5-lesson-7": {
+    "initial": {
+      "prompt": "A circle has center (3, −5) and passes through (8, 7). Find the square of its radius. Write the equation in standard form.",
+      "solution": "The changes are 5 and 12. Thus r² = 5² + 12² = 169. The equation is (x − 3)² + (y + 5)² = 169.",
+      "criteria": "1 point for 169 from the coordinate differences. 1 point for the equation with the correct center and constant."
+    },
+    "retake": {
+      "prompt": "A circle has center (−6, 2) and passes through (2, 8). Find the square of its radius. Write the equation in standard form.",
+      "solution": "The changes are 8 and 6. Thus r² = 8² + 6² = 100. The equation is (x + 6)² + (y − 2)² = 100.",
+      "criteria": "1 point for 100 from the coordinate differences. 1 point for the equation with the correct center and constant."
+    }
+  },
+  "module-5-lesson-8": {
+    "initial": {
+      "prompt": "A reflector has cross section (y − 3)² = 16(x + 2). Find the focus and the directrix. Show how you use the coefficient.",
+      "solution": "The vertex is (−2, 3). Since 4p = 16, p = 4. Move 4 units right for the focus (2, 3) and 4 left for the directrix x = −6.",
+      "criteria": "1 point for the focus (2, 3) using p = 4. 1 point for x = −6."
+    },
+    "retake": {
+      "prompt": "A reflector has cross section (y + 4)² = 12(x − 1). Find the focus and the directrix. Show how you use the coefficient.",
+      "solution": "The vertex is (1, −4). Since 4p = 12, p = 3. Move 3 units right for the focus (4, −4) and 3 left for the directrix x = −2.",
+      "criteria": "1 point for the focus (4, −4) using p = 3. 1 point for x = −2."
+    }
+  },
+  "module-6-lesson-1": {
+    "initial": {
+      "prompt": "A rhombus tile has area 96 cm². One diagonal is 12 cm long. Find the other diagonal. Show how both diagonals enter the area formula.",
+      "solution": "The area is half the product of the diagonals. Solve 96 = 12d/2. The other diagonal is 16 cm.",
+      "criteria": "1 point for the half-product equation. 1 point for 16 cm."
+    },
+    "retake": {
+      "prompt": "A rhombus sign has area 135 cm². One diagonal is 15 cm long. Find the other diagonal. Show how both diagonals enter the area formula.",
+      "solution": "The area is half the product of the diagonals. Solve 135 = 15d/2. The other diagonal is 18 cm.",
+      "criteria": "1 point for the half-product equation. 1 point for 18 cm."
+    }
+  },
+  "module-6-lesson-2": {
+    "initial": {
+      "prompt": "A regular hexagon has side length 10 cm and apothem 5√3 cm. Find the area of one triangle from the center to a side. Use it to find the exact area of the hexagon.",
+      "solution": "The apothem is the triangle height. Each triangle has area 10 × 5√3 ÷ 2 = 25√3 cm². Six triangles cover 150√3 cm².",
+      "criteria": "1 point for 25√3 cm² per triangle. 1 point for 150√3 cm² in all."
+    },
+    "retake": {
+      "prompt": "A regular hexagon has side length 14 cm and apothem 7√3 cm. Find the area of one triangle from the center to a side. Use it to find the exact area of the hexagon.",
+      "solution": "The apothem is the triangle height. Each triangle has area 14 × 7√3 ÷ 2 = 49√3 cm². Six triangles cover 294√3 cm².",
+      "criteria": "1 point for 49√3 cm² per triangle. 1 point for 294√3 cm² in all."
+    }
+  },
+  "module-6-lesson-3": {
+    "initial": {
+      "prompt": "A sector has area 15π m² in a circle of radius 10 m. What fraction of the circle does it cover? Find its central angle in degrees.",
+      "solution": "The circle has area 100π m². The fraction is 15π/(100π) = 3/20. The angle is 360° × 3/20 = 54°.",
+      "criteria": "1 point for the area fraction 3/20. 1 point for 54°."
+    },
+    "retake": {
+      "prompt": "A sector has area 24π cm² in a circle of radius 8 cm. What fraction of the circle does it cover? Find its central angle in degrees.",
+      "solution": "The circle has area 64π cm². The fraction is 24π/(64π) = 3/8. The angle is 360° × 3/8 = 135°.",
+      "criteria": "1 point for the area fraction 3/8. 1 point for 135°."
+    }
+  },
+  "module-6-lesson-4": {
+    "initial": {
+      "prompt": "A closed right circular cone has radius 5 cm and slant height 13 cm. Find the exact curved area and total surface area.",
+      "solution": "The curved area is π × 5 × 13 = 65π cm². Add the base area 25π cm² for a total of 90π cm².",
+      "criteria": "1 point for 65π cm² of curved area. 1 point for 90π cm² including the base."
+    },
+    "retake": {
+      "prompt": "A closed right circular cone has radius 7 cm and slant height 11 cm. Find the exact curved area and total surface area.",
+      "solution": "The curved area is π × 7 × 11 = 77π cm². Add the base area 49π cm² for a total of 126π cm².",
+      "criteria": "1 point for 77π cm² of curved area. 1 point for 126π cm² including the base."
+    }
+  },
+  "module-6-lesson-5": {
+    "initial": {
+      "prompt": "Rotate a filled semicircle of diameter 18 cm one full turn about its diameter. Name the solid. Describe the shape and radius of a plane section through its center.",
+      "solution": "The rotation forms a solid ball of radius 9 cm. A plane through the center cuts a disk with the same radius, 9 cm.",
+      "criteria": "1 point for a ball or solid sphere. 1 point for a disk of radius 9 cm."
+    },
+    "retake": {
+      "prompt": "Rotate a filled semicircle of diameter 26 cm one full turn about its diameter. Name the solid. Describe the shape and radius of a plane section through its center.",
+      "solution": "The rotation forms a solid ball of radius 13 cm. A plane through the center cuts a disk with the same radius, 13 cm.",
+      "criteria": "1 point for a ball or solid sphere. 1 point for a disk of radius 13 cm."
+    }
+  },
+  "module-6-lesson-6": {
+    "initial": {
+      "prompt": "A prism and a pyramid have the same base area and perpendicular height. The prism holds 360 cm³. Find the pyramid volume. Explain the fraction you use.",
+      "solution": "For base area B and height h, the prism volume is Bh. The pyramid volume is Bh/3. Thus the pyramid holds 360 ÷ 3 = 120 cm³.",
+      "criteria": "1 point for explaining the ratio with the common base area and height. 1 point for 120 cm³."
+    },
+    "retake": {
+      "prompt": "A pyramid and a prism have equal base areas and perpendicular heights. The prism holds 465 cm³. Find the pyramid volume. Explain the fraction you use.",
+      "solution": "For base area B and height h, the prism volume is Bh. The pyramid volume is Bh/3. Thus the pyramid holds 465 ÷ 3 = 155 cm³.",
+      "criteria": "1 point for explaining the ratio with the common base area and height. 1 point for 155 cm³."
+    }
+  },
+  "module-6-lesson-7": {
+    "initial": {
+      "prompt": "A tank has a cylinder of radius 3 m and height 8 m. A hemisphere of radius 3 m covers the circular top. Find the hemisphere volume and total capacity. Give exact values.",
+      "solution": "The hemisphere holds (2/3)π × 3³ = 18π m³. The cylinder holds π × 3² × 8 = 72π m³. The total is 90π m³.",
+      "criteria": "1 point for 18π m³ in the hemisphere. 1 point for the combined volume of 90π m³."
+    },
+    "retake": {
+      "prompt": "A silo has a cylinder of radius 6 m and height 5 m. A hemisphere of radius 6 m covers the circular top. Find the hemisphere volume and total capacity. Give exact values.",
+      "solution": "The hemisphere holds (2/3)π × 6³ = 144π m³. The cylinder holds π × 6² × 5 = 180π m³. The total is 324π m³.",
+      "criteria": "1 point for 144π m³ in the hemisphere. 1 point for the combined volume of 324π m³."
+    }
+  },
+  "module-6-lesson-8": {
+    "initial": {
+      "prompt": "A solid model has surface area 32 cm² and volume 8 cm³. A similar copy has volume 216 cm³. Find the length scale factor from model to copy. Find the new surface area.",
+      "solution": "The volume factor is 216 ÷ 8 = 27. The length factor is ∛27 = 3. Area scales by 3², so the copy has area 32 × 9 = 288 cm².",
+      "criteria": "1 point for a length factor of 3 from the volume ratio. 1 point for 288 cm² using the square factor."
+    },
+    "retake": {
+      "prompt": "A solid model has surface area 66 cm² and volume 27 cm³. A similar copy has volume 1728 cm³. Find the length scale factor from model to copy. Find the new surface area.",
+      "solution": "The volume factor is 1728 ÷ 27 = 64. The length factor is ∛64 = 4. Area scales by 4², so the copy has area 66 × 16 = 1056 cm².",
+      "criteria": "1 point for a length factor of 4 from the volume ratio. 1 point for 1056 cm² using the square factor."
+    }
+  },
+  "module-6-lesson-9": {
+    "initial": {
+      "prompt": "A uniform fabric sheet has area 6 m² and mass 900 g. Find its mass per square meter. What mass of this fabric covers 2.5 m²?",
+      "solution": "The area density is 900 ÷ 6 = 150 g/m². Multiply by 2.5 m² to get 375 g.",
+      "criteria": "1 point for 150 g/m². 1 point for 375 g."
+    },
+    "retake": {
+      "prompt": "A uniform metal sheet has area 8 m² and mass 1440 g. Find its mass per square meter. What mass of this metal covers 3.5 m²?",
+      "solution": "The area density is 1440 ÷ 8 = 180 g/m². Multiply by 3.5 m² to get 630 g.",
+      "criteria": "1 point for 180 g/m². 1 point for 630 g."
+    }
+  },
+  "module-7-lesson-1": {
+    "initial": {
+      "prompt": "A machine prints a label with an icon, sun or moon, followed by one digit from 1, 2 or 3. List all labels. Explain the count.",
+      "solution": "The labels are sun 1, sun 2, sun 3, moon 1, moon 2 and moon 3. Each of 2 icons allows 3 digits, so there are 2 × 3 = 6 labels.",
+      "criteria": "1 point for listing all six labels once each. 1 point for explaining the product 2 × 3."
+    },
+    "retake": {
+      "prompt": "A ticket shows a zone, east or west, followed by one row letter from J, K, L or M. List all tickets. Explain the count.",
+      "solution": "The tickets are east J, east K, east L, east M, west J, west K, west L and west M. Each of 2 zones allows 4 letters, so there are 2 × 4 = 8 tickets.",
+      "criteria": "1 point for listing all eight tickets once each. 1 point for explaining the product 2 × 4."
+    }
+  },
+  "module-7-lesson-2": {
+    "initial": {
+      "prompt": "A bakery has 30 rolls. Exactly 12 have seeds. Of those 12, exactly 7 have cheese. Select one roll uniformly. Find the probability it has both toppings. Find the probability it lacks at least one of them.",
+      "solution": "Seven rolls have both toppings. The joint probability is 7/30. The complement is 1 − 7/30 = 23/30.",
+      "criteria": "1 point for the joint probability 7/30. 1 point for the complement 23/30."
+    },
+    "retake": {
+      "prompt": "A shop has 32 lamps. Exactly 14 are brass. Of those 14, exactly 6 have a shade. Select one lamp uniformly. Find the probability it is brass with a shade. Find the probability it lacks at least one of those features.",
+      "solution": "Six lamps have both features. The joint probability is 6/32 = 3/16. The complement is 1 − 3/16 = 13/16.",
+      "criteria": "1 point for the joint probability 3/16. 1 point for the complement 13/16."
+    }
+  },
+  "module-7-lesson-3": {
+    "initial": {
+      "prompt": "A sensor picks a point uniformly by area on a circular disk of radius 10 cm. Find the probability that the point is more than 6 cm from the center. Justify the ratio.",
+      "solution": "Uniform area makes probability proportional to area. The outer ring covers π(10² − 6²) = 64π cm² out of 100π cm². The probability is 16/25.",
+      "criteria": "1 point for using the area outside the inner disk over the full area. 1 point for 16/25."
+    },
+    "retake": {
+      "prompt": "A sensor picks a point uniformly by area on a circular disk of radius 12 cm. Find the probability that the point is more than 8 cm from the center. Justify the ratio.",
+      "solution": "Uniform area makes probability proportional to area. The outer ring covers π(12² − 8²) = 80π cm² out of 144π cm². The probability is 5/9.",
+      "criteria": "1 point for using the area outside the inner disk over the full area. 1 point for 5/9."
+    }
+  },
+  "module-7-lesson-4": {
+    "initial": {
+      "prompt": "Nine runners include three from one club. All finishing orders are equally likely. No one ties. Count the possible ordered pairs for first and second place. Find the probability that this club wins both places.",
+      "solution": "Order matters. There are 9 × 8 = 72 pairs. The club has 3 × 2 = 6 favorable pairs. The probability is 6/72 = 1/12.",
+      "criteria": "1 point for 72 ordered pairs. 1 point for 1/12 from the favorable pairs."
+    },
+    "retake": {
+      "prompt": "Ten racers include four from one team. All finishing orders are equally likely. No one ties. Count the possible ordered pairs for first and second place. Find the probability that this team wins both places.",
+      "solution": "Order matters. There are 10 × 9 = 90 pairs. The team has 4 × 3 = 12 favorable pairs. The probability is 12/90 = 2/15.",
+      "criteria": "1 point for 90 ordered pairs. 1 point for 2/15 from the favorable pairs."
+    }
+  },
+  "module-7-lesson-5": {
+    "initial": {
+      "prompt": "A parcel arrives early with probability 0.6. Given early arrival, the probability of a signature is 0.8. Find the probability of early arrival with a signature. State the multiplication rule you use.",
+      "solution": "Multiply the probability of early arrival by the probability of a signature given early arrival. The joint probability is 0.6 × 0.8 = 0.48.",
+      "criteria": "1 point for stating the conditional multiplication rule in words or symbols. 1 point for 0.48."
+    },
+    "retake": {
+      "prompt": "A train is late with probability 0.3. Given a late train, the probability of missing a bus is 0.7. Find the probability of a late train and a missed bus. State the multiplication rule you use.",
+      "solution": "Multiply the probability of a late train by the probability of missing the bus given a late train. The joint probability is 0.3 × 0.7 = 0.21.",
+      "criteria": "1 point for stating the conditional multiplication rule in words or symbols. 1 point for 0.21."
+    }
+  },
+  "module-7-lesson-6": {
+    "initial": {
+      "prompt": "Of 80 orders, 42 include fruit, 38 include bread and 65 include at least one of these. How many include both? Show why the addition rule works here.",
+      "solution": "Adding the groups counts each shared order twice. Subtract the overlap once. Solve 65 = 42 + 38 − x to get x = 15 orders.",
+      "criteria": "1 point for explaining the double count. 1 point for 15 orders."
+    },
+    "retake": {
+      "prompt": "Of 70 lunches, 34 include soup, 32 include salad and 54 include at least one of these. How many include both? Show why the addition rule works here.",
+      "solution": "Adding the groups counts each shared lunch twice. Subtract the overlap once. Solve 54 = 34 + 32 − x to get x = 12 lunches.",
+      "criteria": "1 point for explaining the double count. 1 point for 12 lunches."
+    }
+  },
+  "module-7-lesson-7": {
+    "initial": {
+      "prompt": "A tree is selected at random. The probability it is an oak is 0.4. The probability it is a tall oak is 0.18. Given that it is an oak, find the probability it is tall. Explain the denominator.",
+      "solution": "Restrict the sample space to oaks. Divide the joint probability by the oak probability. The result is 0.18 ÷ 0.4 = 0.45.",
+      "criteria": "1 point for explaining why the denominator is 0.4. 1 point for 0.45."
+    },
+    "retake": {
+      "prompt": "A parcel is selected at random. The probability it is insured is 0.6. The probability it is insured and fragile is 0.21. Given that it is insured, find the probability it is fragile. Explain the denominator.",
+      "solution": "Restrict the sample space to insured parcels. Divide the joint probability by the insured probability. The result is 0.21 ÷ 0.6 = 0.35.",
+      "criteria": "1 point for explaining why the denominator is 0.6. 1 point for 0.35."
+    }
+  },
+  "module-7-lesson-8": {
+    "initial": {
+      "prompt": "A table has columns pass and fail. Machine A has counts (18, 2). Machine B has counts (12, 8). Give the pass rate for machine A. Of all parts that pass, what fraction came from A? Show the totals.",
+      "solution": "The row total for A is 20, so its pass rate is 18/20 = 90%. The pass column total is 30. The fraction from A is 18/30 = 3/5.",
+      "criteria": "1 point for 90% using the row total. 1 point for 3/5 using the column total."
+    },
+    "retake": {
+      "prompt": "A table has columns sold and unsold. Shop A has counts (15, 10). Shop B has counts (21, 4). Give the fraction sold at shop A. Of all items sold, what fraction came from A? Show the totals.",
+      "solution": "The row total for A is 25, so the fraction sold is 15/25 = 3/5. The sold column total is 36. The fraction from A is 15/36 = 5/12.",
+      "criteria": "1 point for 3/5 using the row total. 1 point for 5/12 using the column total."
+    }
+  },
+  "module-8-lesson-1": {
+    "initial": {
+      "prompt": "A function graph consists of the straight segment from (−3, 1) to (5, 9). Include the first endpoint and exclude the second. Write the domain and range in interval notation.",
+      "solution": "The inputs run from −3 up to 5. The domain is [−3, 5). The outputs rise from 1 up to 9. The range is [1, 9).",
+      "criteria": "1 point for [−3, 5). 1 point for [1, 9)."
+    },
+    "retake": {
+      "prompt": "A function graph consists of the straight segment from (−4, −2) to (2, 7). Exclude the first endpoint and include the second. Write the domain and range in interval notation.",
+      "solution": "The inputs run from −4 to 2. The domain is (−4, 2]. The outputs rise from −2 to 7. The range is (−2, 7].",
+      "criteria": "1 point for (−4, 2]. 1 point for (−2, 7]."
+    }
+  },
+  "module-8-lesson-2": {
+    "initial": {
+      "prompt": "Let f(x) = x³ + 4x for all real x. Decide whether f is even, odd or neither. Show the substitution. Name the corresponding graph symmetry.",
+      "solution": "Substitute −x. Then f(−x) = −x³ − 4x = −f(x). The function is odd. Its graph has rotational symmetry of 180° about the origin.",
+      "criteria": "1 point for showing f(−x) = −f(x) and identifying an odd function. 1 point for symmetry about the origin."
+    },
+    "retake": {
+      "prompt": "Let g(x) = 2x² − 5 for all real x. Decide whether g is even, odd or neither. Show the substitution. Name the corresponding graph symmetry.",
+      "solution": "Substitute −x. Then g(−x) = 2x² − 5 = g(x). The function is even. Its graph has reflection symmetry across the y-axis.",
+      "criteria": "1 point for showing g(−x) = g(x) and identifying an even function. 1 point for symmetry across the y-axis."
+    }
+  },
+  "module-8-lesson-3": {
+    "initial": {
+      "prompt": "For all real x, f(x) = 11 − (x + 3)². Give the absolute maximum point. Describe what happens to f(x) as x increases or decreases without bound.",
+      "solution": "The square is smallest at x = −3. The maximum is (−3, 11). The square grows without bound at both ends, so f(x) tends to −∞ at both ends.",
+      "criteria": "1 point for (−3, 11). 1 point for both ends falling without bound."
+    },
+    "retake": {
+      "prompt": "For all real x, g(x) = 8 − (x − 4)². Give the absolute maximum point. Describe what happens to g(x) as x increases or decreases without bound.",
+      "solution": "The square is smallest at x = 4. The maximum is (4, 8). The square grows without bound at both ends, so g(x) tends to −∞ at both ends.",
+      "criteria": "1 point for (4, 8). 1 point for both ends falling without bound."
+    }
+  },
+  "module-8-lesson-4": {
+    "initial": {
+      "prompt": "Both tanks fill at constant rates. Tank A starts with 4 L and gains 3 L each minute. Tank B holds 10 L at minute 0 and 14 L at minute 4. Sketch and label both volume graphs from minute 0 to minute 4. Which fills faster? Show the rates.",
+      "solution": "Draw A from (0, 4) to (4, 16) and B from (0, 10) to (4, 14). The rate for B is (14 − 10)/4 = 1 L per minute. A fills faster at 3 L per minute.",
+      "criteria": "1 point for both labeled segments. 1 point for choosing A by comparing 3 and 1 L per minute."
+    },
+    "retake": {
+      "prompt": "Both tanks fill at constant rates. Tank A holds 16 L at minute 0 and 26 L at minute 5. Tank B starts with 9 L and gains 4 L each minute. Sketch and label both volume graphs from minute 0 to minute 5. Which fills faster? Show the rates.",
+      "solution": "Draw A from (0, 16) to (5, 26) and B from (0, 9) to (5, 29). The rate for A is (26 − 16)/5 = 2 L per minute. B fills faster at 4 L per minute.",
+      "criteria": "1 point for both labeled segments. 1 point for choosing B by comparing 4 and 2 L per minute."
+    }
+  },
+  "module-8-lesson-5": {
+    "initial": {
+      "prompt": "A sensor accepts real readings x and y when 3x − y exceeds 6. Write and graph the constraint. Justify the shading with a test point.",
+      "solution": "Use 3x − y > 6. Draw a dashed line through (0, −6) and (2, 0). The origin gives 0 > 6, which is false. Shade below the line, away from the origin.",
+      "criteria": "1 point for 3x − y > 6 with a dashed boundary. 1 point for shading below it with a valid test point."
+    },
+    "retake": {
+      "prompt": "A sensor accepts real readings x and y when 2x − y is less than 8. Write and graph the constraint. Justify the shading with a test point.",
+      "solution": "Use 2x − y < 8. Draw a dashed line through (0, −8) and (4, 0). The origin gives 0 < 8, which is true. Shade above the line, toward the origin.",
+      "criteria": "1 point for 2x − y < 8 with a dashed boundary. 1 point for shading above it with a valid test point."
+    }
+  },
+  "module-8-lesson-6": {
+    "initial": {
+      "prompt": "Graph f(x) = x + 5 for x < 1 and f(x) = 3 for x ≥ 1. Mark both endpoints at x = 1. Give f(1).",
+      "solution": "Draw the line y = x + 5 to the left with an open point at (1, 6). Draw a horizontal ray to the right from the closed point (1, 3). Thus f(1) = 3.",
+      "criteria": "1 point for the left ray with its open endpoint. 1 point for the right ray with its closed endpoint and f(1) = 3."
+    },
+    "retake": {
+      "prompt": "Graph g(x) = x − 3 for x < 2 and g(x) = 4 for x ≥ 2. Mark both endpoints at x = 2. Give g(2).",
+      "solution": "Draw the line y = x − 3 to the left with an open point at (2, −1). Draw a horizontal ray to the right from the closed point (2, 4). Thus g(2) = 4.",
+      "criteria": "1 point for the left ray with its open endpoint. 1 point for the right ray with its closed endpoint and g(2) = 4."
+    }
+  },
+  "module-8-lesson-7": {
+    "initial": {
+      "prompt": "A graph of y = a(x − h)² + k has vertex (−1, 6) and passes through (1, −2). Write its equation. Describe the reflection and vertical stretch from y = x².",
+      "solution": "The vertex gives y = a(x + 1)² + 6. Substitute (1, −2) to get −2 = 4a + 6, so a = −2. The rule is y = −2(x + 1)² + 6. Reflect across the x-axis and stretch vertically by 2 before shifting.",
+      "criteria": "1 point for y = −2(x + 1)² + 6. 1 point for reflection across the x-axis and a vertical factor of 2."
+    },
+    "retake": {
+      "prompt": "A graph of y = a(x − h)² + k has vertex (2, −1) and passes through (4, −13). Write its equation. Describe the reflection and vertical stretch from y = x².",
+      "solution": "The vertex gives y = a(x − 2)² − 1. Substitute (4, −13) to get −13 = 4a − 1, so a = −3. The rule is y = −3(x − 2)² − 1. Reflect across the x-axis and stretch vertically by 3 before shifting.",
+      "criteria": "1 point for y = −3(x − 2)² − 1. 1 point for reflection across the x-axis and a vertical factor of 3."
+    }
+  },
+  "module-9-lesson-1": {
+    "initial": {
+      "prompt": "Solve 3(2x + 1) = 4x + 17. Show why your first step preserves equality.",
+      "solution": "Distribute 3 to replace the left side by an equal expression. Then 6x + 3 = 4x + 17, so 2x = 14 and x = 7.",
+      "criteria": "1 point for explaining a valid first step. 1 point for solving for x = 7."
+    },
+    "retake": {
+      "prompt": "Solve 4(2x − 3) = 5x + 6. Show why your first step preserves equality.",
+      "solution": "Distribute 4 to replace the left side by an equal expression. Then 8x − 12 = 5x + 6, so 3x = 18 and x = 6.",
+      "criteria": "1 point for explaining a valid first step. 1 point for solving for x = 6."
+    }
+  },
+  "module-9-lesson-2": {
+    "initial": {
+      "prompt": "Solve |2x − 6| > 10. Show both cases. Graph the solution on a number line.",
+      "solution": "Either 2x − 6 < −10 or 2x − 6 > 10. Thus x < −2 or x > 8. Draw open circles at −2 and 8. Shade outward.",
+      "criteria": "1 point for both strict inequalities before solving. 1 point for the two outward rays with open endpoints at −2 and 8."
+    },
+    "retake": {
+      "prompt": "Solve |3x + 6| > 15. Show both cases. Graph the solution on a number line.",
+      "solution": "Either 3x + 6 < −15 or 3x + 6 > 15. Thus x < −7 or x > 3. Draw open circles at −7 and 3. Shade outward.",
+      "criteria": "1 point for both strict inequalities before solving. 1 point for the two outward rays with open endpoints at −7 and 3."
+    }
+  },
+  "module-9-lesson-3": {
+    "initial": {
+      "prompt": "A bike rental costs 14 dollars for 2 hours and 26 dollars for 5 hours. The cost is linear. Write C in terms of hours h. Interpret the intercept.",
+      "solution": "The rate is (26 − 14)/(5 − 2) = 4 dollars per hour. The intercept is 14 − 4(2) = 6. Thus C = 4h + 6. The fixed fee is 6 dollars.",
+      "criteria": "1 point for the equation C = 4h + 6 or an equivalent model. 1 point for identifying the 6-dollar fixed fee."
+    },
+    "retake": {
+      "prompt": "A studio charges 22 dollars for 3 hours and 37 dollars for 6 hours. The cost is linear. Write C in terms of hours h. Interpret the intercept.",
+      "solution": "The rate is (37 − 22)/(6 − 3) = 5 dollars per hour. The intercept is 22 − 5(3) = 7. Thus C = 5h + 7. The fixed fee is 7 dollars.",
+      "criteria": "1 point for the equation C = 5h + 7 or an equivalent model. 1 point for identifying the 7-dollar fixed fee."
+    }
+  },
+  "module-9-lesson-4": {
+    "initial": {
+      "prompt": "Graph y = x − 3 and y = −2x + 3 together. Label the solution and explain how the graph shows it is unique.",
+      "solution": "Draw the first line through (0, −3) and (2, −1). Draw the second through (0, 3) and (2, −1). The different slopes give one crossing at (2, −1).",
+      "criteria": "1 point for both correct lines on the same axes. 1 point for the labeled solution (2, −1) and a reason for uniqueness."
+    },
+    "retake": {
+      "prompt": "Graph y = −x − 4 and y = 2x + 5 together. Label the solution and explain how the graph shows it is unique.",
+      "solution": "Draw the first line through (0, −4) and (−3, −1). Draw the second through (0, 5) and (−3, −1). The different slopes give one crossing at (−3, −1).",
+      "criteria": "1 point for both correct lines on the same axes. 1 point for the labeled solution (−3, −1) and a reason for uniqueness."
+    }
+  },
+  "module-9-lesson-5": {
+    "initial": {
+      "prompt": "Solve 3x + 2y = 18 and x + 2y = 10 algebraically. Show how you remove a variable.",
+      "solution": "Subtract the second equation from the first to get 2x = 8. Then x = 4 and 4 + 2y = 10 gives y = 3. The solution is (4, 3).",
+      "criteria": "1 point for a valid elimination or substitution step. 1 point for the ordered pair (4, 3)."
+    },
+    "retake": {
+      "prompt": "Solve 4x + 3y = 26 and 2x + 3y = 16 algebraically. Show how you remove a variable.",
+      "solution": "Subtract the second equation from the first to get 2x = 10. Then x = 5 and 10 + 3y = 16 gives y = 2. The solution is (5, 2).",
+      "criteria": "1 point for a valid elimination or substitution step. 1 point for the ordered pair (5, 2)."
+    }
+  },
+  "module-9-lesson-6": {
+    "initial": {
+      "prompt": "Graph y ≥ 2 and x + y < 6. Shade only the common region. Explain whether (4, 2) belongs.",
+      "solution": "Draw y = 2 solid and y = 6 − x dashed. Shade on or above the first line and below the second. The point (4, 2) fails because 4 + 2 equals 6.",
+      "criteria": "1 point for the correct boundary styles and overlap. 1 point for excluding (4, 2) using the strict inequality."
+    },
+    "retake": {
+      "prompt": "Graph x ≥ 1 and x + y < 5. Shade only the common region. Explain whether (1, 3) belongs.",
+      "solution": "Draw x = 1 solid and y = 5 − x dashed. Shade on or right of the first line and below the second. The point (1, 3) belongs because 1 ≥ 1 and 1 + 3 < 5.",
+      "criteria": "1 point for the correct boundary styles and overlap. 1 point for including (1, 3) after checking both inequalities."
+    }
+  },
+  "module-9-lesson-7": {
+    "initial": {
+      "prompt": "A print shop sells x posters and y banners. Its feasible region has vertices (0, 0), (6, 0), (4, 4) and (0, 5). Profit is 3 dollars per poster and 5 dollars per banner. Compare the vertices to justify the best plan.",
+      "solution": "Use P = 3x + 5y. In order, the profits are 0, 18, 32 and 25 dollars. Sell 4 posters and 4 banners for a maximum of 32 dollars.",
+      "criteria": "1 point for evaluating the profit at all four vertices. 1 point for the plan (4, 4) and maximum profit of 32 dollars."
+    },
+    "retake": {
+      "prompt": "A bakery sells x loaves and y pies. Its feasible region has vertices (0, 0), (7, 0), (5, 3) and (0, 5). Profit is 4 dollars per loaf and 6 dollars per pie. Compare the vertices to justify the best plan.",
+      "solution": "Use P = 4x + 6y. In order, the profits are 0, 28, 38 and 30 dollars. Sell 5 loaves and 3 pies for a maximum of 38 dollars.",
+      "criteria": "1 point for evaluating the profit at all four vertices. 1 point for the plan (5, 3) and maximum profit of 38 dollars."
+    }
+  },
+  "module-9-lesson-8": {
+    "initial": {
+      "prompt": "Solve x + y = 9, y + z = 11 and x + z = 8. Show how to isolate one variable. Give the ordered triple.",
+      "solution": "Add the first two equations and subtract the third. This gives 2y = 12, so y = 6. Then x = 3 and z = 5. The triple is (3, 6, 5).",
+      "criteria": "1 point for a correct step reducing the system to one variable. 1 point for the ordered triple (3, 6, 5)."
+    },
+    "retake": {
+      "prompt": "Solve x + y = 12, y + z = 9 and x + z = 13. Show how to isolate one variable. Give the ordered triple.",
+      "solution": "Add the first two equations and subtract the third. This gives 2y = 8, so y = 4. Then x = 8 and z = 5. The triple is (8, 4, 5).",
+      "criteria": "1 point for a correct step reducing the system to one variable. 1 point for the ordered triple (8, 4, 5)."
+    }
+  },
+  "module-9-lesson-9": {
+    "initial": {
+      "prompt": "Sketch y = |x + 1| − 3. Mark its zeros. Use the graph to solve |x + 1| − 3 ≥ 0.",
+      "solution": "Draw an upward V with vertex (−1, −3). It crosses the axis at x = −4 and x = 2. The graph is on or above the axis for x ≤ −4 or x ≥ 2.",
+      "criteria": "1 point for the V with its vertex and both zeros. 1 point for both solution rays including −4 and 2."
+    },
+    "retake": {
+      "prompt": "Sketch y = |x − 2| − 5. Mark its zeros. Use the graph to solve |x − 2| − 5 ≥ 0.",
+      "solution": "Draw an upward V with vertex (2, −5). It crosses the axis at x = −3 and x = 7. The graph is on or above the axis for x ≤ −3 or x ≥ 7.",
+      "criteria": "1 point for the V with its vertex and both zeros. 1 point for both solution rays including −3 and 7."
+    }
+  },
+  "module-10-lesson-1": {
+    "initial": {
+      "prompt": "Simplify (3x²y³)² · 2x⁴y. Show how you use the powers.",
+      "solution": "The square gives 9x⁴y⁶. Add exponents of equal bases when multiplying. The result is 18x⁸y⁷.",
+      "criteria": "1 point for squaring the coefficient and each power correctly. 1 point for the product 18x⁸y⁷."
+    },
+    "retake": {
+      "prompt": "Simplify (2m³n²)² · 5mn⁵. Show how you use the powers.",
+      "solution": "The square gives 4m⁶n⁴. Add exponents of equal bases when multiplying. The result is 20m⁷n⁹.",
+      "criteria": "1 point for squaring the coefficient and each power correctly. 1 point for the product 20m⁷n⁹."
+    }
+  },
+  "module-10-lesson-2": {
+    "initial": {
+      "prompt": "Simplify (6x⁵/(2x³))². Explain which real input the simplified expression must still exclude.",
+      "solution": "The quotient is 3x², so its square is 9x⁴. Exclude x = 0 because the original denominator would be zero.",
+      "criteria": "1 point for the simplified form 9x⁴. 1 point for excluding zero and explaining the original denominator."
+    },
+    "retake": {
+      "prompt": "Simplify (8t⁷/(2t⁴))². Explain which real input the simplified expression must still exclude.",
+      "solution": "The quotient is 4t³, so its square is 16t⁶. Exclude t = 0 because the original denominator would be zero.",
+      "criteria": "1 point for the simplified form 16t⁶. 1 point for excluding zero and explaining the original denominator."
+    }
+  },
+  "module-10-lesson-3": {
+    "initial": {
+      "prompt": "Rewrite (3x⁻²)² with positive exponents. State the restriction on x and explain it.",
+      "solution": "Since x⁻² = 1/x², the square equals 9/x⁴. The reciprocal requires x ≠ 0.",
+      "criteria": "1 point for the expression 9/x⁴. 1 point for the restriction x ≠ 0 with a reason."
+    },
+    "retake": {
+      "prompt": "Rewrite (2a⁻³)² with positive exponents. State the restriction on a and explain it.",
+      "solution": "Since a⁻³ = 1/a³, the square equals 4/a⁶. The reciprocal requires a ≠ 0.",
+      "criteria": "1 point for the expression 4/a⁶. 1 point for the restriction a ≠ 0 with a reason."
+    }
+  },
+  "module-10-lesson-4": {
+    "initial": {
+      "prompt": "Write 81^(3/4) using a radical. Evaluate it without a decimal approximation.",
+      "solution": "The denominator 4 gives the fourth root. Thus 81^(3/4) = (⁴√81)³ = 3³ = 27.",
+      "criteria": "1 point for an equivalent radical with the correct index and power. 1 point for the exact value 27."
+    },
+    "retake": {
+      "prompt": "Write 625^(3/4) using a radical. Evaluate it without a decimal approximation.",
+      "solution": "The denominator 4 gives the fourth root. Thus 625^(3/4) = (⁴√625)³ = 5³ = 125.",
+      "criteria": "1 point for an equivalent radical with the correct index and power. 1 point for the exact value 125."
+    }
+  },
+  "module-10-lesson-5": {
+    "initial": {
+      "prompt": "Simplify √240 ÷ √2. Show the square factor you remove.",
+      "solution": "The quotient equals √120. Write 120 = 4 × 30. The result is 2√30 because 30 has no square factor above 1.",
+      "criteria": "1 point for extracting a square factor greater than 1. 1 point for the fully simplified value 2√30."
+    },
+    "retake": {
+      "prompt": "Simplify √378 ÷ √3. Show the square factor you remove.",
+      "solution": "The quotient equals √126. Write 126 = 9 × 14. The result is 3√14 because 14 has no square factor above 1.",
+      "criteria": "1 point for extracting a square factor greater than 1. 1 point for the fully simplified value 3√14."
+    }
+  },
+  "module-10-lesson-6": {
+    "initial": {
+      "prompt": "A rectangle has adjacent sides √20 cm and (√5 + √3) cm. Find the area in simplest radical form. Show the two products.",
+      "solution": "Distribute to get √100 + √60. The area is 10 + 2√15 square centimeters.",
+      "criteria": "1 point for both products after distributing. 1 point for the exact simplified area (10 + 2√15) cm²."
+    },
+    "retake": {
+      "prompt": "A rectangle has adjacent sides √28 cm and (√7 + √2) cm. Find the area in simplest radical form. Show the two products.",
+      "solution": "Distribute to get √196 + √56. The area is 14 + 2√14 square centimeters.",
+      "criteria": "1 point for both products after distributing. 1 point for the exact simplified area (14 + 2√14) cm²."
+    }
+  },
+  "module-10-lesson-7": {
+    "initial": {
+      "prompt": "A filter starts with 96 mg of residue. Each rinse removes half of what remains. Write an exponential model. How many rinses leave 6 mg?",
+      "solution": "After n rinses, M = 96(1/2)ⁿ. Since 6/96 = 1/16 = (1/2)⁴, four rinses leave 6 mg.",
+      "criteria": "1 point for the model M = 96(1/2)ⁿ. 1 point for solving for 4 rinses."
+    },
+    "retake": {
+      "prompt": "A light sensor starts at 160 units. Each screen halves the reading. Write an exponential model. How many screens give a reading of 5 units?",
+      "solution": "With n screens, R = 160(1/2)ⁿ. Since 5/160 = 1/32 = (1/2)⁵, five screens give a reading of 5 units.",
+      "criteria": "1 point for the model R = 160(1/2)ⁿ. 1 point for solving for 5 screens."
+    }
+  },
+  "module-11-lesson-1": {
+    "initial": {
+      "prompt": "A shop models revenue as 8x² + 4x dollars and cost as 5x² − 3x + 9 dollars. Write the profit in standard form. Classify it by degree and number of terms.",
+      "solution": "Subtract cost from revenue. The result is 8x² + 4x − 5x² + 3x − 9 = 3x² + 7x − 9. It is a quadratic trinomial.",
+      "criteria": "1 point for the profit 3x² + 7x − 9. 1 point for classifying it as a quadratic trinomial."
+    },
+    "retake": {
+      "prompt": "A stand models revenue as 7x² + 6x dollars and cost as 3x² − 2x + 5 dollars. Write the profit in standard form. Classify it by degree and number of terms.",
+      "solution": "Subtract cost from revenue. The result is 7x² + 6x − 3x² + 2x − 5 = 4x² + 8x − 5. It is a quadratic trinomial.",
+      "criteria": "1 point for the profit 4x² + 8x − 5. 1 point for classifying it as a quadratic trinomial."
+    }
+  },
+  "module-11-lesson-2": {
+    "initial": {
+      "prompt": "Expand 3x²(x² − 4x + 5) + 2x³. Show the distribution and combine like terms.",
+      "solution": "Distribute to get 3x⁴ − 12x³ + 15x² + 2x³. The result is 3x⁴ − 10x³ + 15x².",
+      "criteria": "1 point for distributing 3x² to all three terms. 1 point for the simplified polynomial 3x⁴ − 10x³ + 15x²."
+    },
+    "retake": {
+      "prompt": "Expand 2t²(t² − 5t + 3) + 3t³. Show the distribution and combine like terms.",
+      "solution": "Distribute to get 2t⁴ − 10t³ + 6t² + 3t³. The result is 2t⁴ − 7t³ + 6t².",
+      "criteria": "1 point for distributing 2t² to all three terms. 1 point for the simplified polynomial 2t⁴ − 7t³ + 6t²."
+    }
+  },
+  "module-11-lesson-3": {
+    "initial": {
+      "prompt": "Expand (2x − 1)(x² + 3x + 4). Show how each term in the first factor contributes.",
+      "solution": "The partial products are 2x³ + 6x² + 8x and −x² − 3x − 4. Their sum is 2x³ + 5x² + 5x − 4.",
+      "criteria": "1 point for both partial products. 1 point for the polynomial 2x³ + 5x² + 5x − 4."
+    },
+    "retake": {
+      "prompt": "Expand (3x − 1)(x² + 2x + 3). Show how each term in the first factor contributes.",
+      "solution": "The partial products are 3x³ + 6x² + 9x and −x² − 2x − 3. Their sum is 3x³ + 5x² + 7x − 3.",
+      "criteria": "1 point for both partial products. 1 point for the polynomial 3x³ + 5x² + 7x − 3."
+    }
+  },
+  "module-11-lesson-4": {
+    "initial": {
+      "prompt": "Expand both squares to prove that (x + 5)² − (x − 5)² = 20x for every real x. Show which terms cancel.",
+      "solution": "The squares are x² + 10x + 25 and x² − 10x + 25. Subtracting cancels both x² terms and both constants. The difference is 10x − (−10x) = 20x.",
+      "criteria": "1 point for both correct square expansions. 1 point for the cancellation and difference 20x."
+    },
+    "retake": {
+      "prompt": "Expand both squares to prove that (x + 7)² − (x − 7)² = 28x for every real x. Show which terms cancel.",
+      "solution": "The squares are x² + 14x + 49 and x² − 14x + 49. Subtracting cancels both x² terms and both constants. The difference is 14x − (−14x) = 28x.",
+      "criteria": "1 point for both correct square expansions. 1 point for the cancellation and difference 28x."
+    }
+  },
+  "module-11-lesson-5": {
+    "initial": {
+      "prompt": "Factor x³ + 3x² + 5x + 15 by grouping. Show the shared binomial.",
+      "solution": "Group as x²(x + 3) + 5(x + 3). The common factor x + 3 gives (x + 3)(x² + 5).",
+      "criteria": "1 point for grouping to expose the shared binomial. 1 point for the product (x + 3)(x² + 5)."
+    },
+    "retake": {
+      "prompt": "Factor t³ + 4t² + 7t + 28 by grouping. Show the shared binomial.",
+      "solution": "Group as t²(t + 4) + 7(t + 4). The common factor t + 4 gives (t + 4)(t² + 7).",
+      "criteria": "1 point for grouping to expose the shared binomial. 1 point for the product (t + 4)(t² + 7)."
+    }
+  },
+  "module-11-lesson-6": {
+    "initial": {
+      "prompt": "Factor 2x² + 7x − 15 over the integers. Show how the cross terms give the middle term.",
+      "solution": "Use (2x − 3)(x + 5). The cross terms add to 10x − 3x = 7x. The constant is −15.",
+      "criteria": "1 point for the factorization (2x − 3)(x + 5). 1 point for showing that 10x − 3x gives 7x."
+    },
+    "retake": {
+      "prompt": "Factor 3x² + 7x − 6 over the integers. Show how the cross terms give the middle term.",
+      "solution": "Use (3x − 2)(x + 3). The cross terms add to 9x − 2x = 7x. The constant is −6.",
+      "criteria": "1 point for the factorization (3x − 2)(x + 3). 1 point for showing that 9x − 2x gives 7x."
+    }
+  },
+  "module-11-lesson-7": {
+    "initial": {
+      "prompt": "Factor 9x² − 24x + 16. Show why the middle term makes the expression a perfect square.",
+      "solution": "The outer terms are (3x)² and 4². The middle term is −2(3x)(4) = −24x. Thus the polynomial is (3x − 4)².",
+      "criteria": "1 point for checking the signed middle term −24x. 1 point for the square (3x − 4)²."
+    },
+    "retake": {
+      "prompt": "Factor 16t² − 40t + 25. Show why the middle term makes the expression a perfect square.",
+      "solution": "The outer terms are (4t)² and 5². The middle term is −2(4t)(5) = −40t. Thus the polynomial is (4t − 5)².",
+      "criteria": "1 point for checking the signed middle term −40t. 1 point for the square (4t − 5)²."
+    }
+  },
+  "module-12-lesson-1": {
+    "initial": {
+      "prompt": "A toy rises and falls. Its height in meters is h(t) = −t² + 6t for 0 ≤ t ≤ 6 seconds. Sketch the graph. State the maximum height and when it occurs.",
+      "solution": "The graph opens down and passes through (0, 0) and (6, 0). Its axis is t = 3. Since h(3) = 9, the maximum is 9 meters after 3 seconds.",
+      "criteria": "1 point for a downward arc through both endpoints on the given interval. 1 point for the maximum of 9 meters at 3 seconds."
+    },
+    "retake": {
+      "prompt": "A toy rises and falls. Its height in meters is h(t) = −t² + 8t for 0 ≤ t ≤ 8 seconds. Sketch the graph. State the maximum height and when it occurs.",
+      "solution": "The graph opens down and passes through (0, 0) and (8, 0). Its axis is t = 4. Since h(4) = 16, the maximum is 16 meters after 4 seconds.",
+      "criteria": "1 point for a downward arc through both endpoints on the given interval. 1 point for the maximum of 16 meters at 4 seconds."
+    }
+  },
+  "module-12-lesson-2": {
+    "initial": {
+      "prompt": "Start with y = x². Stretch it vertically by a factor of 2. Shift it 3 units left and 5 units down. Write its equation. Give the vertex and one other point.",
+      "solution": "The equation is y = 2(x + 3)² − 5. The vertex is (−3, −5). Moving one unit right gives (−2, −3).",
+      "criteria": "1 point for the equation y = 2(x + 3)² − 5. 1 point for the vertex (−3, −5) and a different point on the graph."
+    },
+    "retake": {
+      "prompt": "Start with y = x². Stretch it vertically by a factor of 3. Shift it 2 units right and 4 units down. Write its equation. Give the vertex and one other point.",
+      "solution": "The equation is y = 3(x − 2)² − 4. The vertex is (2, −4). Moving one unit right gives (3, −1).",
+      "criteria": "1 point for the equation y = 3(x − 2)² − 4. 1 point for the vertex (2, −4) and a different point on the graph."
+    }
+  },
+  "module-12-lesson-3": {
+    "initial": {
+      "prompt": "Graph y = (x + 2)² − 4. Use the x-intercepts to solve (x + 2)² − 4 = 0. Label both points on the graph.",
+      "solution": "Sketch an upward parabola with vertex (−2, −4). Two units to either side the height is zero. The intercepts are (−4, 0) and (0, 0), so x = −4 or x = 0.",
+      "criteria": "1 point for an upward parabola with vertex (−2, −4). 1 point for both labeled x-intercepts giving x = −4 and 0."
+    },
+    "retake": {
+      "prompt": "Graph y = (x − 3)² − 9. Use the x-intercepts to solve (x − 3)² − 9 = 0. Label both points on the graph.",
+      "solution": "Sketch an upward parabola with vertex (3, −9). Three units to either side the height is zero. The intercepts are (0, 0) and (6, 0), so x = 0 or x = 6.",
+      "criteria": "1 point for an upward parabola with vertex (3, −9). 1 point for both labeled x-intercepts giving x = 0 and 6."
+    }
+  },
+  "module-12-lesson-4": {
+    "initial": {
+      "prompt": "A rectangle has width x meters and length x + 4 meters. Its area is 45 m². Solve by factoring. Explain which root gives the width.",
+      "solution": "The equation x(x + 4) = 45 gives (x + 9)(x − 5) = 0. The roots are −9 and 5. Width must be positive, so it is 5 meters.",
+      "criteria": "1 point for the zero product (x + 9)(x − 5) = 0. 1 point for the width of 5 meters and a reason to reject −9."
+    },
+    "retake": {
+      "prompt": "A rectangle has width x meters and length x + 3 meters. Its area is 54 m². Solve by factoring. Explain which root gives the width.",
+      "solution": "The equation x(x + 3) = 54 gives (x + 9)(x − 6) = 0. The roots are −9 and 6. Width must be positive, so it is 6 meters.",
+      "criteria": "1 point for the zero product (x + 9)(x − 6) = 0. 1 point for the width of 6 meters and a reason to reject −9."
+    }
+  },
+  "module-12-lesson-5": {
+    "initial": {
+      "prompt": "Complete the square to solve x² + 8x = 2. Give both exact solutions.",
+      "solution": "Add 16 on both sides to get (x + 4)² = 18. Taking both square roots gives x = −4 ± 3√2.",
+      "criteria": "1 point for the balanced square equation (x + 4)² = 18. 1 point for both exact roots −4 ± 3√2 or equivalents."
+    },
+    "retake": {
+      "prompt": "Complete the square to solve x² − 6x = 3. Give both exact solutions.",
+      "solution": "Add 9 on both sides to get (x − 3)² = 12. Taking both square roots gives x = 3 ± 2√3.",
+      "criteria": "1 point for the balanced square equation (x − 3)² = 12. 1 point for both exact roots 3 ± 2√3 or equivalents."
+    }
+  },
+  "module-12-lesson-6": {
+    "initial": {
+      "prompt": "Use the quadratic formula to solve 2x² + 2x − 3 = 0. Show the discriminant and give both exact roots.",
+      "solution": "The discriminant is 2² − 4(2)(−3) = 28. Then x = (−2 ± √28)/4 = (−1 ± √7)/2.",
+      "criteria": "1 point for the discriminant 28 and correct formula substitution. 1 point for both exact roots (−1 ± √7)/2 or equivalents."
+    },
+    "retake": {
+      "prompt": "Use the quadratic formula to solve 2x² − 2x − 5 = 0. Show the discriminant and give both exact roots.",
+      "solution": "The discriminant is (−2)² − 4(2)(−5) = 44. Then x = (2 ± √44)/4 = (1 ± √11)/2.",
+      "criteria": "1 point for the discriminant 44 and correct formula substitution. 1 point for both exact roots (1 ± √11)/2 or equivalents."
+    }
+  },
+  "module-12-lesson-7": {
+    "initial": {
+      "prompt": "Find both intersections of y = x² − 3 and y = x + 3. Show the equation you solve for x.",
+      "solution": "Set x² − 3 = x + 3. Factor to get (x − 3)(x + 2) = 0. Substitution gives (3, 6) and (−2, 1).",
+      "criteria": "1 point for a correct equation in x. 1 point for both ordered pairs (3, 6) and (−2, 1)."
+    },
+    "retake": {
+      "prompt": "Find both intersections of y = x² − 4 and y = −x + 2. Show the equation you solve for x.",
+      "solution": "Set x² − 4 = −x + 2. Factor to get (x + 3)(x − 2) = 0. Substitution gives (−3, 5) and (2, 0).",
+      "criteria": "1 point for a correct equation in x. 1 point for both ordered pairs (−3, 5) and (2, 0)."
+    }
+  },
+  "module-12-lesson-8": {
+    "initial": {
+      "prompt": "At hours 0, 1, 2 and 3, a counter reads 5, 15, 45 and 135. Compare linear and exponential models. Justify your choice and predict the reading at hour 4.",
+      "solution": "Differences 10, 30 and 90 vary. Each ratio is 3, so the exponential model is C(t) = 5 · 3ᵗ. It predicts 405 at hour 4.",
+      "criteria": "1 point for the exponential choice using the constant ratio and changing differences. 1 point for the prediction of 405."
+    },
+    "retake": {
+      "prompt": "At hours 0, 1, 2 and 3, a counter reads 3, 12, 48 and 192. Compare linear and exponential models. Justify your choice and predict the reading at hour 4.",
+      "solution": "Differences 9, 36 and 144 vary. Each ratio is 4, so the exponential model is C(t) = 3 · 4ᵗ. It predicts 768 at hour 4.",
+      "criteria": "1 point for the exponential choice using the constant ratio and changing differences. 1 point for the prediction of 768."
+    }
+  },
+  "module-12-lesson-9": {
+    "initial": {
+      "prompt": "Let f(x) = √x and g(x) = 2x − 6. Write f(g(x)) and find its real domain. Explain the restriction.",
+      "solution": "Substitute g into f to get √(2x − 6). Require 2x − 6 ≥ 0 for a real square root. The domain is x ≥ 3.",
+      "criteria": "1 point for the composition √(2x − 6). 1 point for the domain x ≥ 3 from the nonnegative radicand."
+    },
+    "retake": {
+      "prompt": "Let f(x) = √x and g(x) = 3x − 12. Write f(g(x)) and find its real domain. Explain the restriction.",
+      "solution": "Substitute g into f to get √(3x − 12). Require 3x − 12 ≥ 0 for a real square root. The domain is x ≥ 4.",
+      "criteria": "1 point for the composition √(3x − 12). 1 point for the domain x ≥ 4 from the nonnegative radicand."
+    }
+  },
+  "module-13-lesson-1": {
+    "initial": {
+      "prompt": "Angle θ lies in quadrant II and tan θ = −3/4. Use an identity to find sec θ and cos θ. Explain the signs.",
+      "solution": "The identity sec² θ = 1 + tan² θ gives 25/16. Cosine is negative in quadrant II. Thus sec θ = −5/4 and cos θ = −4/5.",
+      "criteria": "1 point for using an identity to obtain sec² θ = 25/16 or an equivalent step. 1 point for both values with a quadrant sign explanation."
+    },
+    "retake": {
+      "prompt": "Angle θ lies in quadrant III and tan θ = 5/12. Use an identity to find sec θ and cos θ. Explain the signs.",
+      "solution": "The identity sec² θ = 1 + tan² θ gives 169/144. Cosine is negative in quadrant III. Thus sec θ = −13/12 and cos θ = −12/13.",
+      "criteria": "1 point for using an identity to obtain sec² θ = 169/144 or an equivalent step. 1 point for both values with a quadrant sign explanation."
+    }
+  },
+  "module-13-lesson-2": {
+    "initial": {
+      "prompt": "Verify (sec² θ − 1)cos² θ = sin² θ by transforming the left side. Give the common domain.",
+      "solution": "Replace sec² θ − 1 with tan² θ. Then (sin² θ / cos² θ)cos² θ = sin² θ. The original expression requires cos θ ≠ 0.",
+      "criteria": "1 point for a valid identity chain ending in sin² θ. 1 point for the restriction cos θ ≠ 0."
+    },
+    "retake": {
+      "prompt": "Verify (csc² θ − 1)sin² θ = cos² θ by transforming the left side. Give the common domain.",
+      "solution": "Replace csc² θ − 1 with cot² θ. Then (cos² θ / sin² θ)sin² θ = cos² θ. The original expression requires sin θ ≠ 0.",
+      "criteria": "1 point for a valid identity chain ending in cos² θ. 1 point for the restriction sin θ ≠ 0."
+    }
+  },
+  "module-13-lesson-3": {
+    "initial": {
+      "prompt": "Use a cosine sum identity to find cos 105° exactly. Show the two special angles you use.",
+      "solution": "Write 105° = 60° + 45°. Then cos 105° = (1/2)(√2/2) − (√3/2)(√2/2) = (√2 − √6)/4.",
+      "criteria": "1 point for a correct sum expansion using special angles. 1 point for the exact value (√2 − √6)/4 or an equivalent."
+    },
+    "retake": {
+      "prompt": "Use a cosine difference identity to find cos 15° exactly. Show the two special angles you use.",
+      "solution": "Write 15° = 60° − 45°. Then cos 15° = (1/2)(√2/2) + (√3/2)(√2/2) = (√2 + √6)/4.",
+      "criteria": "1 point for a correct difference expansion using special angles. 1 point for the exact value (√2 + √6)/4 or an equivalent."
+    }
+  },
+  "module-13-lesson-4": {
+    "initial": {
+      "prompt": "Given 180° < θ < 270° and cos θ = −7/9, find cos(2θ) and sin(θ/2) exactly. Explain your half-angle sign.",
+      "solution": "Use 2cos² θ − 1 to get 98/81 − 1 = 17/81. Since θ/2 is in quadrant II, sin(θ/2) = √((1 + 7/9)/2) = 2√2/3.",
+      "criteria": "1 point for cos(2θ) = 17/81 from a double-angle identity. 1 point for sin(θ/2) = 2√2/3 with a quadrant sign check."
+    },
+    "retake": {
+      "prompt": "Given 270° < θ < 360° and cos θ = 5/9, find cos(2θ) and cos(θ/2) exactly. Explain your half-angle sign.",
+      "solution": "Use 2cos² θ − 1 to get 50/81 − 1 = −31/81. Since θ/2 is in quadrant II, cos(θ/2) = −√((1 + 5/9)/2) = −√7/3.",
+      "criteria": "1 point for cos(2θ) = −31/81 from a double-angle identity. 1 point for cos(θ/2) = −√7/3 with a quadrant sign check."
+    }
+  },
+  "module-13-lesson-5": {
+    "initial": {
+      "prompt": "A sensor rotates through one full turn. At angle θ, its signal is cos(2θ). Find every angle at which the signal equals 1/2 for 0° ≤ θ < 360°. Show how you cover the full interval.",
+      "solution": "The range is 0° ≤ 2θ < 720°. The doubled angles are 60°, 300°, 420° and 660°. Divide by 2 to get θ = 30°, 150°, 210° and 330°.",
+      "criteria": "1 point for a complete search over two periods of cosine. 1 point for all four solutions with no extras."
+    },
+    "retake": {
+      "prompt": "A sensor rotates through one full turn. At angle θ, its signal is cos(2θ). Find every angle at which the signal equals −1/2 for 0° ≤ θ < 360°. Show how you cover the full interval.",
+      "solution": "The range is 0° ≤ 2θ < 720°. The doubled angles are 120°, 240°, 480° and 600°. Divide by 2 to get θ = 60°, 120°, 240° and 300°.",
+      "criteria": "1 point for a complete search over two periods of cosine. 1 point for all four solutions with no extras."
+    }
+  }
+}
