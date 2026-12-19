@@ -7,7 +7,7 @@ import {
 } from "../../lib/activities/lesson-1-1-practice";
 import type { Id, Doc } from "../_generated/dataModel";
 import type { QueryCtx } from "../_generated/server";
-import { quadraticReview } from "./quadratic_review";
+import { lessonReview } from "./lesson_review";
 
 // Read a page of submitted work. A practice score never changes standard mastery.
 // The standards are the reviewed skill links from the shared graph at 9d4950d.
@@ -151,7 +151,7 @@ export async function independentHistory(
       !row.submissionData.parts.every((p) => expected.has(p.partId))
     )
       return [];
-    const review = quadraticReview(stable, row.submissionData, row.score, row.maxScore);
+    const review = lessonReview(stable, row.submissionData, row.score, row.maxScore);
     return [
       {
         ...detail,

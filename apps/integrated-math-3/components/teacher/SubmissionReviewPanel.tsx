@@ -1,6 +1,7 @@
 "use client";
 
-import { reviewChecks, type LessonPracticeReceipt } from "@/lib/activities/submission";
+import type { LessonPracticeReceipt } from "@/lib/activities/submission";
+import { reviewChecks } from "@/lib/activities/lesson-review";
 import { useState } from "react";
 import { WrittenPracticeResponses } from "@/components/teacher/WrittenPracticeResponses";
 import type {
@@ -70,9 +71,10 @@ export function SubmissionReviewPanel({
             {evidence.review && (
               <div className="rounded-lg border p-3">
                 <h5 className="font-medium">Suggested prerequisite check</h5>
-                <p>{reviewChecks[evidence.review]}</p>
+                <p>{reviewChecks[evidence.review].teacher}</p>
                 <p className="text-sm">
-                  Confirm the difficulty before assigning review. Then try a new quadratic.
+                  Confirm the difficulty before assigning review. Then ask the student to try a new
+                  problem.
                 </p>
               </div>
             )}

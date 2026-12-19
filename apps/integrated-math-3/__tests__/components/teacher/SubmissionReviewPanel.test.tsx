@@ -115,6 +115,22 @@ describe("SubmissionReviewPanel", () => {
     expect(screen.queryByText("Incorrect")).not.toBeInTheDocument();
   });
 
+  it("keeps a domain check on the inverse task", () => {
+    render(
+      <SubmissionReviewPanel
+        evidence={{
+          ...mockPracticeEvidence,
+          activityTitle: "Check inverses",
+          review: "fnLinearDomain",
+        }}
+        errorSummary={null}
+        isOpen
+      />,
+    );
+    expect(screen.getByText(/domain/i)).toBeVisible();
+    expect(screen.queryByText(/quadratic/i)).toBeNull();
+  });
+
   it("shows saved survey drafts separately from scored answers", () => {
     const question = "Would you attend prom?";
     render(

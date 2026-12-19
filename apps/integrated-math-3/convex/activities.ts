@@ -1,4 +1,5 @@
-import { quadraticReview } from "./lib/quadratic_review";
+import { reviewChecks } from "../lib/activities/lesson-review";
+import { lessonReview } from "./lib/lesson_review";
 import {
   internalMutation,
   internalQuery,
@@ -2794,30 +2795,7 @@ export const getLesson16QuizReceipt = internalQuery({
 const lessonPracticeReceiptValidator = v.object({
   review: v.optional(
     v.union(
-      v.literal("divide"),
-      v.literal("constant"),
-      v.literal("balance"),
-      v.literal("shift"),
-      v.literal("imaginary"),
-      v.literal("branches"),
-      v.literal("discriminant"),
-      v.literal("negate"),
-      v.literal("radical"),
-      v.literal("denominator"),
-      v.literal("quotient"),
-      v.literal("rootCoefficients"),
-      v.literal("realCount"),
-      v.literal("rootType"),
-      v.literal("half"),
-      v.literal("binomial"),
-      v.literal("move"),
-      v.literal("realBranches"),
-      v.literal("substitute"),
-      v.literal("vertexForm"),
-      v.literal("axis"),
-      v.literal("vertex"),
-      v.literal("extremum"),
-      v.literal("extremumValue"),
+      ...(Object.keys(reviewChecks) as (keyof typeof reviewChecks)[]).map((key) => v.literal(key)),
     ),
   ),
   answers: v.record(v.string(), v.any()),
@@ -2834,7 +2812,7 @@ function lessonPracticeReceipt(
 ) {
   if (submissionData.status !== "graded" || score === undefined || maxScore === undefined)
     return null;
-  const review = quadraticReview(stableActivityId, submissionData, score, maxScore);
+  const review = lessonReview(stableActivityId, submissionData, score, maxScore);
   return {
     ...(review ? { review } : {}),
     answers: submissionData.answers,

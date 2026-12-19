@@ -1,6 +1,7 @@
 import { lesson15Examples } from "@/curriculum/lesson-1-5-revised";
+import { lesson22Examples } from "@/curriculum/lesson-2-2-revised";
 import { lesson16Examples } from "@/curriculum/lesson-1-6-revised";
-import { reviewChecks } from "@/lib/activities/submission";
+import { reviewChecks } from "@/lib/activities/lesson-review";
 import { getFunctionName, type FunctionReference } from "convex/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { KnowledgeSpaceNode } from "@math-platform/knowledge-space-core";
@@ -59,7 +60,7 @@ const answers = {
   restriction: "-5",
 };
 
-function submissionRequest(responses: Record<string, string> = answers) {
+function submissionRequest(responses: Record<string, unknown> = answers) {
   return new Request("http://localhost/api/activities/submit", {
     method: "POST",
     headers: { "Idempotency-Key": "fixture-long-division", "content-type": "application/json" },
@@ -409,6 +410,104 @@ describe("isolated staged long-division evidence", () => {
       );
     }
   }
+
+  it.each([
+    ["x+16", "all real numbers", "no", undefined],
+    ["x+16", "x>0", "yes", "fnLinearDomain"],
+    ["x+16", " ", "yes", undefined],
+  ] as const)(
+    "restores the first actual miss for the inverse check with domain %s %s and decision %s",
+    async (composition, domain, decision, review) => {
+      const setup = fixture();
+      setup.rows("activities")[0].stableActivityId = "math.im3.lesson.4.2.example-5.independent";
+      const result = await (
+        await POST(
+          submissionRequest({
+            "h-after-g": composition,
+            "g-after-h": "x+8/3",
+            "domain-h": domain,
+            "domain-g": "all reals",
+            "inverse-conclusion": decision,
+          }),
+        )
+      ).json();
+      expect(result.success).toBe(true);
+      expect(result.receipt.score).toBe(decision === "no" ? 5 : 3);
+      expect(result.receipt.review).toBe(review);
+      expect((await (await GET(receiptRequest())).json()).receipt).toEqual(result.receipt);
+      expect(setup.rows("activity_submissions")).toHaveLength(1);
+      expect(setup.rows("student_competency")).toEqual([]);
+    },
+  );
+
+  it("checks the plotted points before an incorrect slope estimate", async () => {
+    const setup = fixture();
+    setup.rows("activities")[0].stableActivityId = "math.im3.lesson.2.2.example-5.independent";
+    const plot = lesson22Examples[4].independent.graph!.expectedPoints!.map(({ x, y }) => ({
+      x,
+      y: y + 100,
+    }));
+    const result = await (
+      await POST(
+        submissionRequest({
+          plot,
+          estimate: "3000",
+          change: "22500",
+          elapsed: "5",
+          rate: "4500",
+          direction: "increase",
+        }),
+      )
+    ).json();
+    expect(result.receipt.score).toBe(4);
+    expect(result.receipt.review).toBe("polyPlot");
+  });
+
+  it("checks a missed table value only after a complete set of coordinates", async () => {
+    const setup = fixture();
+    setup.rows("activities")[0].stableActivityId = "math.im3.lesson.7.3.example-4.independent";
+    const plot = [
+      { x: 2, y: -6 },
+      { x: 3, y: -7 },
+      { x: 5, y: -3 },
+      { x: 6, y: -4 },
+    ];
+    const result = await (
+      await POST(
+        submissionRequest({
+          "independent-48-a": "2",
+          "independent-48-h": "4",
+          "independent-48-k": "-5",
+          "independent-48-rule": "2/(x-4)-5",
+          "independent-48-left-far": "-6",
+          "independent-48-left-point": "7",
+          "independent-48-right-point": "-3",
+          "independent-48-right-far": "-4",
+          "independent-48-vertical-asymptote": "x=4",
+          "independent-48-horizontal-asymptote": "y=-5",
+          "independent-48-domain": "x!=4",
+          "independent-48-range": "y!=-5",
+          plot,
+        }),
+      )
+    ).json();
+    expect(result.receipt.score).toBe(12);
+    expect(result.receipt.review).toMatch(/^graph/);
+    expect((await (await GET(receiptRequest())).json()).receipt).toEqual(result.receipt);
+    const stored = setup.rows("activity_submissions")[0]
+      .submissionData as PracticeSubmissionEnvelope;
+    const graph = stored.parts.find((p) => p.partId === "plot")!;
+    for (const invalid of [
+      [],
+      plot.slice(1),
+      [...plot.slice(1), { x: 2 }],
+      [...plot.slice(1), { x: 2, y: "-6" }],
+      "not coordinates",
+    ]) {
+      graph.rawAnswer = invalid;
+      expect((await (await GET(receiptRequest())).json()).receipt.review).toBeUndefined();
+    }
+  });
 
   it.each([6, 9, 11])(
     "keeps Lesson 1.5 Example %i on hold despite shared field names",

@@ -1,5 +1,5 @@
 import { independentHistory } from "./lib/independent_history";
-import { quadraticReview } from "./lib/quadratic_review";
+import { lessonReview } from "./lib/lesson_review";
 import { LESSON11_COMPONENT } from "../lib/activities/lesson-1-1-practice";
 import { internalQuery, type QueryCtx } from "./_generated/server";
 import type { Id } from "./_generated/dataModel";
@@ -95,7 +95,7 @@ interface PracticeSubmissionEvidence {
 }
 
 interface SubmissionEvidence {
-  review?: ReturnType<typeof quadraticReview>;
+  review?: ReturnType<typeof lessonReview>;
   kind: "spreadsheet" | "practice";
   activityId: string;
   activityTitle: string;
@@ -1113,7 +1113,7 @@ export async function getSubmissionDetailHandler(
       | Record<string, unknown>;
     const review =
       activity?.componentKey === LESSON11_COMPONENT
-        ? quadraticReview(activity.stableActivityId, row.submissionData, row.score, row.maxScore)
+        ? lessonReview(activity.stableActivityId, row.submissionData, row.score, row.maxScore)
         : undefined;
     const evidence: SubmissionEvidence = {
       kind: "practice",

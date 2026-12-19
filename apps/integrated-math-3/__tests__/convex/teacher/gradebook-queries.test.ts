@@ -1766,6 +1766,7 @@ describe("dated Independent evidence for the student standards report", () => {
     ]);
   });
   it("can read complete rubric results for each assigned Independent activity", async () => {
+    const withReview: string[] = [];
     for (const [key, skillId] of Object.entries(credit.assigned)) {
       const [lesson, example] = key.split("-");
       const stable = "math.im3.lesson." + lesson + ".example-" + example + ".independent";
@@ -1773,8 +1774,15 @@ describe("dated Independent evidence for the student standards report", () => {
         (e) => e.number === Number(example),
       )!.independent;
       const fields = gradeLesson11Practice(practice, {}, true);
-      const answers = Object.fromEntries(fields.map(({ partId }) => [partId, "response"]));
-      const parts = gradeLesson11Practice(practice, answers, true);
+      const answers = Object.fromEntries(
+        fields.map(({ partId }) => [
+          partId,
+          partId === "plot" && practice.graph?.expectedPoints
+            ? practice.graph.expectedPoints
+            : "response",
+        ]),
+      );
+      const parts = gradeLesson11Practice(practice, answers, true).reverse();
       const score = parts.filter((p) => p.isCorrect).length;
       const report = await detail({
         activities: [{ ...activity, stableActivityId: stable }],
@@ -1793,7 +1801,39 @@ describe("dated Independent evidence for the student standards report", () => {
           standards: credit.standards[skillId as keyof typeof credit.standards],
         },
       ]);
+      if (report?.history[0].review) withReview.push(key);
     }
+    expect(withReview.sort()).toEqual(
+      [
+        "1.4-7",
+        "1.5-4",
+        "1.5-5",
+        "1.5-7",
+        "1.5-8",
+        "1.5-10",
+        "1.6-2",
+        "1.6-3",
+        "1.6-4",
+        "2.1-1",
+        "2.2-5",
+        "2.3-6",
+        "3.2-4",
+        "3.2-5",
+        "3.4-1",
+        "3.4-2",
+        "4.2-4",
+        "4.2-5",
+        "4.2-6",
+        "4.3-5",
+        "4.3-6",
+        "6.1-4",
+        "7.3-2",
+        "7.3-3",
+        "7.3-4",
+        "9.2-1",
+        "9.2-2",
+      ].sort(),
+    );
   });
   it("has a Common Core scope for every assigned skill and excludes withdrawals", () => {
     expect(Object.keys(credit.standards).sort()).toEqual(

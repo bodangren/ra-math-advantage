@@ -1,221 +1,9 @@
+import { reviewChecks, extrema, rootTypes } from "@/lib/activities/lesson-review";
 import { useState } from "react";
 import { lesson11NumericInput } from "@/lib/activities/lesson-1-1-practice";
 import type { LessonPracticeReceipt } from "@/lib/activities/submission";
 
 type Step = NonNullable<LessonPracticeReceipt["review"]>;
-
-const rootTypes = [
-  "Two distinct rational roots",
-  "Two irrational real roots",
-  "One repeated rational root",
-  "Two nonreal conjugates",
-] as const;
-
-const extrema = ["Minimum", "Maximum"] as const;
-
-const checks = {
-  half: {
-    title: "Check the signed half",
-    prompt: "Find half the coefficient of x in x² − 10x + c.",
-    fields: [["Signed half", -5]],
-    hint: "Divide the coefficient by 2. Keep its sign.",
-  },
-  binomial: {
-    title: "Expand a squared binomial",
-    prompt: "Expand (x − 4)² as x² + bx + c.",
-    fields: [
-      ["Coefficient b", -8],
-      ["Constant c", 16],
-    ],
-    hint: "Multiply (x − 4) by itself. Combine the two terms in x.",
-  },
-  move: {
-    title: "Move the constant",
-    prompt: "Write x² − 6x + 8 = 0 with only x² − 6x on the left.",
-    fields: [["New right side", -8]],
-    hint: "Subtract the constant from both sides.",
-  },
-  realBranches: {
-    title: "Check both square roots",
-    prompt: "Solve (x − 5)² = 16. Let u = x − 5. Find both values of u. Then find both roots x.",
-    fields: [
-      ["Positive value of u", 4],
-      ["Negative value of u", -4],
-      ["Smaller root", 1],
-      ["Larger root", 9],
-    ],
-    hint: "Use both signs for √16. Add 5 to each value of u. The two values of x can have the same sign.",
-  },
-  substitute: {
-    title: "Check by substitution",
-    prompt: "Evaluate f(x) = x² − x − 6 at each input. A root gives zero.",
-    fields: [
-      ["f(−2)", 0],
-      ["f(3)", 0],
-      ["f(0)", -6],
-    ],
-    hint: "Put each input in parentheses. Square the input. Then subtract the input and subtract 6.",
-  },
-  vertexForm: {
-    title: "Check the outside adjustment",
-    prompt:
-      "Start with y = 2(x² − 6x) + 5. Add 9 inside the parentheses. What must you add outside? Write the result as y = 2(x − h)² + k.",
-    fields: [
-      ["Adjustment outside", -18],
-      ["Value of h", 3],
-      ["Value of k", -13],
-    ],
-    hint: "The increase is 2 times 9. Subtract this increase from 5 to get k.",
-  },
-  axis: {
-    title: "Find the axis of symmetry",
-    prompt: "Find the axis of symmetry for y = −2(x + 5)² − 3.",
-    fields: [["Axis x =", -5]],
-    hint: "Find the x that makes x + 5 equal to zero.",
-  },
-  vertex: {
-    title: "Find the vertex",
-    prompt: "Find the vertex (h, k) of y = 4(x − 2)² − 9.",
-    fields: [
-      ["Vertex x-coordinate h", 2],
-      ["Vertex y-coordinate k", -9],
-    ],
-    hint: "Find the x that makes the square zero. Find y at that x.",
-  },
-  extremum: {
-    title: "Check for a maximum or minimum",
-    prompt: "Does y = 2(x + 3)² − 5 have a maximum or a minimum?",
-    fields: [["Extremum", "Minimum"]],
-    hint: "A positive leading coefficient makes the parabola open up. A negative one makes it open down.",
-  },
-  extremumValue: {
-    title: "Find the extremum value",
-    prompt: "What is the minimum value of y = 2(x + 3)² − 5?",
-    fields: [["Extremum value", -5]],
-    hint: "Set the squared term to zero. Read the value of y at the vertex.",
-  },
-  discriminant: {
-    title: "Check the discriminant",
-    prompt: "Find D = b² − 4ac for 3x² − 2x − 4 = 0.",
-    fields: [
-      ["b²", 4],
-      ["4ac", -48],
-      ["Discriminant D", 52],
-    ],
-    hint: "Square the entire value of b. Keep the sign of c in 4ac. Subtract that product.",
-  },
-  negate: {
-    title: "Check the sign of −b",
-    prompt: "Find −b when b = −7.",
-    fields: [["Value of −b", 7]],
-    hint: "The opposite of a negative number is positive.",
-  },
-  denominator: {
-    title: "Check the denominator",
-    prompt: "Find the denominator of the quadratic formula for −3x² + 5x + 1 = 0.",
-    fields: [
-      ["Coefficient a", -3],
-      ["Value of 2a", -6],
-    ],
-    hint: "Read the signed coefficient of x². Multiply it by 2.",
-  },
-  radical: {
-    title: "Simplify the radical",
-    prompt: "Write √180 as m√r. Use a positive square-free r.",
-    fields: [
-      ["Largest square factor", 36],
-      ["Factor m", 6],
-      ["Radicand r", 5],
-    ],
-    hint: "Find the largest perfect square that divides 180. Its square root is m. The remaining factor is r.",
-  },
-  quotient: {
-    title: "Divide the first term",
-    prompt: "The formula gives −b = −14 and 2a = 8. Find p = (−b)/(2a).",
-    fields: [["Value of p", -7 / 4]],
-    hint: "Divide the signed numerator by the denominator. Reduce the fraction.",
-  },
-  rootCoefficients: {
-    title: "Check both coefficients",
-    prompt: "Write (10 ± 6√5)/8 as p + k√5. Find both values of k.",
-    fields: [
-      ["Positive k", 3 / 4],
-      ["Negative k", -3 / 4],
-    ],
-    hint: "Divide 6 by 8. Use opposite signs for the two coefficients.",
-  },
-  realCount: {
-    title: "Count the distinct real roots",
-    prompt: "Enter the number of distinct real roots for each discriminant D.",
-    fields: [
-      ["D = 0", 1],
-      ["D = −12", 0],
-      ["D = 25", 2],
-      ["D = 13", 2],
-    ],
-    hint: "A positive D gives two real roots. Zero gives one repeated root. A negative D gives no real roots.",
-  },
-  rootType: {
-    title: "Classify the roots",
-    prompt: "Each quadratic has integer coefficients. Classify its roots from the discriminant D.",
-    fields: [
-      ["D = 0", "One repeated rational root"],
-      ["D = −12", "Two nonreal conjugates"],
-      ["D = 25", "Two distinct rational roots"],
-      ["D = 13", "Two irrational real roots"],
-    ],
-    hint: "Zero gives a repeated root. A negative D gives nonreal conjugates. For positive D, a perfect square gives rational roots. Otherwise the roots are irrational.",
-  },
-  divide: {
-    title: "Check division",
-    prompt: "Divide 4x² − 12x + 20 = 0 by 4.",
-    fields: [
-      ["New coefficient of x", -3],
-      ["New constant", 5],
-    ],
-    hint: "Divide each term by 4. Keep the sign of each term.",
-  },
-  constant: {
-    title: "Check the constant",
-    prompt: "Find c so that x² − 10x + c is a perfect square.",
-    fields: [["Value of c", 25]],
-    hint: "Square half the coefficient of x. Then check by expanding the binomial.",
-  },
-  balance: {
-    title: "Check both sides",
-    prompt: "Add 16 to each side of x² + 8x = −21. Write the result as (x + a)² = b.",
-    fields: [
-      ["Value of a", 4],
-      ["Value of b", -5],
-    ],
-    hint: "Expand the square. Check that you added 16 to the right side too.",
-  },
-  shift: {
-    title: "Check the real part",
-    prompt: "Find the real part of the roots of (x + 6)² = −3.",
-    fields: [["Real part of the roots", -6]],
-    hint: "Isolate x after you take both square roots. Subtract 6 from each side.",
-  },
-  imaginary: {
-    title: "Check the imaginary unit",
-    prompt: "Write the principal square root of −12 as ki√r. Use a positive square-free r.",
-    fields: [
-      ["Value of i²", -1],
-      ["Value of k", 2],
-      ["Value of r", 3],
-    ],
-    hint: "Use i² = −1. Factor 12 as 4 × 3. Take the positive square root of 4.",
-  },
-  branches: {
-    title: "Check both roots",
-    prompt: "Solve u² = −16. Write each root as ki.",
-    fields: [
-      ["Positive value of k", 4],
-      ["Negative value of k", -4],
-    ],
-    hint: "The two roots have opposite signs. Square each root to check it.",
-  },
-} as const;
 
 const classifyRetry = {
   title: "Classify another quadratic",
@@ -224,7 +12,7 @@ const classifyRetry = {
   fields: [
     ["Discriminant D", 28],
     ["Number of distinct real roots", 2],
-    ["Root type", "Two irrational real roots"],
+    ["Root type", "Two irrational real roots", rootTypes],
   ],
   hint: "Calculate (−6)² − 4(2)(1). Check the sign and whether the result is a perfect square.",
   feedback:
@@ -340,14 +128,14 @@ const vertexRetry = {
     ["Vertex x-coordinate h", -4],
     ["Vertex y-coordinate k", 11],
     ["Axis x =", -4],
-    ["Extremum", "Maximum"],
+    ["Extremum", "Maximum", extrema],
     ["Extremum value", 11],
   ],
   hint: "Multiply the inside change by −3. Add the opposite outside. Find the x that makes the square zero. Use the sign of −3 to find which way the parabola opens.",
   feedback: "Correct. y = −3(x + 4)² + 11 has vertex (−4, 11), axis x = −4 and maximum 11.",
 } as const;
 
-function retryFor(parts: LessonPracticeReceipt["parts"]) {
+function quadraticRetry(parts: LessonPracticeReceipt["parts"]) {
   const hasPart = (id: string) => parts.some(({ partId }) => partId === id);
   if (hasPart("positive-imaginary-root")) return nonrealRetry;
   if (hasPart("center")) return realRetry;
@@ -360,21 +148,22 @@ function retryFor(parts: LessonPracticeReceipt["parts"]) {
 }
 
 // This optional self-check has no submission or credit path.
-export function QuadraticReview({
+export function LessonPracticeReview({
   step,
   parts,
 }: {
   step: Step;
   parts: LessonPracticeReceipt["parts"];
 }) {
-  const retry = retryFor(parts);
+  const probe = reviewChecks[step];
+  const retry = "retry" in probe ? probe.retry : quadraticRetry(parts);
   const nonreal = retry === nonrealRetry;
   const [stage, setStage] = useState<"half" | "check" | "retry" | "done">(
     step === "constant" && retry !== squareRetry ? "half" : "check",
   );
   const [values, setValues] = useState<Record<string, string>>({});
   const [showHint, setShowHint] = useState(false);
-  const task = stage === "half" ? checks.half : stage === "check" ? checks[step] : retry;
+  const task = stage === "half" ? reviewChecks.half : stage === "check" ? probe : retry;
   const prompt =
     nonreal && stage === "check" && step === "radical"
       ? "Write the principal square root √(−180) as mi√r. Use a positive square-free r."
@@ -409,10 +198,10 @@ export function QuadraticReview({
       {stage !== "done" && (
         <>
           <p>{prompt}</p>
-          {task.fields.map(([label, answer]) => (
+          {task.fields.map(([label, , options]) => (
             <label key={label} className="block">
               {label}
-              {typeof answer === "string" ? (
+              {options ? (
                 <select
                   aria-label={label}
                   className="mt-1 block w-full max-w-xs rounded-md border bg-background p-2"
@@ -420,11 +209,9 @@ export function QuadraticReview({
                   onChange={(event) => setValues({ ...values, [label]: event.target.value })}
                 >
                   <option value="">Select an answer</option>
-                  {(answer === "Minimum" || answer === "Maximum" ? extrema : rootTypes).map(
-                    (type) => (
-                      <option key={type}>{type}</option>
-                    ),
-                  )}
+                  {options.map((type) => (
+                    <option key={type}>{type}</option>
+                  ))}
                 </select>
               ) : (
                 <input

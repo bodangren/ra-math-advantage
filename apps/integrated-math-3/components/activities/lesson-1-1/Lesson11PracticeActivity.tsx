@@ -39,7 +39,7 @@ import {
   reconstructSinusoid,
 } from "@/lib/activities/trigonometric-plot";
 import { StandardPositionAngle } from "./StandardPositionAngle";
-import { QuadraticReview } from "./QuadraticReview";
+import { LessonPracticeReview } from "./LessonPracticeReview";
 import { PopulationStatisticsTool } from "./PopulationStatisticsTool";
 import { PracticeSimulation } from "./PracticeSimulation";
 import {
@@ -1712,7 +1712,7 @@ export function Lesson11PracticeActivity({
         </p>
       )}
       {mode === "practice" && receipt?.review && (
-        <QuadraticReview
+        <LessonPracticeReview
           key={`${activityId}:${receipt.review}`}
           step={receipt.review}
           parts={receipt.parts}

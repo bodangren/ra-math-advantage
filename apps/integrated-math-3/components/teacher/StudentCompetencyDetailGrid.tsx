@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { reviewChecks } from "@/lib/activities/submission";
+import { reviewChecks } from "@/lib/activities/lesson-review";
 import type { independentHistory } from "@/convex/lib/independent_history";
 
 import {
@@ -240,7 +240,7 @@ function IndependentWork({ detail }: StudentCompetencyDetailGridProps) {
                 {entry.review && (
                   <p className="mt-2 border-l-2 border-primary pl-3 text-sm">
                     <strong>Check for this attempt. </strong>
-                    {reviewChecks[entry.review]}
+                    {reviewChecks[entry.review].teacher}
                   </p>
                 )}
               </div>

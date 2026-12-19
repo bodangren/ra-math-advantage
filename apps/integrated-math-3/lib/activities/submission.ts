@@ -1,3 +1,4 @@
+import type { reviewChecks } from "./lesson-review";
 import { z } from "zod";
 import {
   buildPracticeSubmissionEnvelope,
@@ -167,48 +168,6 @@ export interface LessonPracticeReceipt {
   score: number;
   maxScore: number;
 }
-
-export const reviewChecks = {
-  half: "IM2 Lesson 12.5. Ask for half the signed coefficient of x. Keep the sign before squaring.",
-  binomial:
-    "IM2 Lesson 11.4. Ask for the signed term in the binomial. Expand the square and compare all three terms.",
-  move: "IM1 Lesson 2.2. Ask the student to move the constant by adding the same value to both sides.",
-  realBranches:
-    "IM3 Lesson 1.5 Example 1. Check both signs after taking square roots. Isolate x and check which root each field requests.",
-  substitute:
-    "IM1 Lesson 1.2. Ask the student to substitute each proposed root into the original polynomial. Compare with a value that is not a root.",
-  vertexForm:
-    "IM2 Lesson 12.5. Check the leading coefficient. Ask how a change inside the parentheses changes the constant outside.",
-  axis: "IM2 Lesson 12.1. Ask which value of x makes the squared term zero. Use it to write the vertical axis of symmetry.",
-  vertex:
-    "IM2 Lesson 12.1. Check both coordinates. Ask which x makes the squared term zero and find y there.",
-  extremum:
-    "IM2 Lesson 12.1. Ask how the sign of the leading coefficient determines a maximum or minimum.",
-  extremumValue:
-    "IM2 Lesson 12.1. Check the value of y at the vertex. Distinguish it from the x-coordinate.",
-  discriminant:
-    "IM2 Lesson 12.6. Check the signed coefficients. Ask for b² and 4ac separately before the subtraction.",
-  negate: "Ask for the opposite of b. Check the sign when b is negative.",
-  radical:
-    "IM2 Lesson 10.5. Ask for the largest square factor of the absolute value of the discriminant. Check the remaining factor separately.",
-  denominator: "IM2 Lesson 12.6. Ask for a with its sign. Check the value of 2a.",
-  quotient: "Ask the student to divide −b by 2a. Check the sign and the reduced fraction.",
-  rootCoefficients: "Ask the student to divide the radical coefficient by 2a and use both signs.",
-  realCount:
-    "IM2 Lesson 12.6. Check how positive, zero and negative discriminants affect the number of distinct real roots.",
-  rootType:
-    "For integer coefficients, check the sign of the discriminant first. For a positive value, test whether it is a perfect square.",
-  divide:
-    "IM1 Lesson 2.2. Ask the student to divide every term by the leading coefficient. Check the signs.",
-  constant:
-    "IM2 Lesson 12.5. In x² + bx, square half the coefficient of x. Check by expanding the binomial.",
-  balance:
-    "IM2 Lesson 12.5. Ask the student to add the same number to both sides and expand the square.",
-  shift: "Ask the student to isolate x after taking square roots. Check the sign of the real part.",
-  imaginary:
-    "IM3 Lesson 1.3. Check the value of i² and the extraction of square factors separately.",
-  branches: "Ask for both square roots of a negative number. Check each root by squaring it.",
-};
 
 export type LessonActivitySubmitResult = void | LessonPracticeReceipt;
 

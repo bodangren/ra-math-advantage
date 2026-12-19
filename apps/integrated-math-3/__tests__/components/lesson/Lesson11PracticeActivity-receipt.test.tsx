@@ -78,6 +78,47 @@ describe("lesson practice receipt", () => {
     expect(submit).toHaveBeenCalledOnce();
   });
 
+  it("offers a domain check for a scored domain miss without a second submission", async () => {
+    const submit = vi.fn().mockResolvedValue({ ...receipt, review: "fnLinearDomain" });
+    render(
+      <Lesson11PracticeActivity
+        activityId="inverse"
+        mode="practice"
+        fields={fields}
+        onSubmit={submit}
+      />,
+    );
+    for (const field of fields)
+      fireEvent.change(screen.getByLabelText(field.label), { target: { value: "4" } });
+    fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+    const review = within(await screen.findByRole("region", { name: "Extra practice" }));
+    expect(review.getByText(/real domain/i)).toBeVisible();
+    expect(review.getByRole("button", { name: "Check step" })).toBeDisabled();
+    const enter = (label: string, value: string) =>
+      fireEvent.change(review.getByLabelText(label), { target: { value } });
+    enter("Domain of f(x) = 7x − 2", "Positive numbers");
+    enter("Domain of g(x) = x/7 + 1", "All real numbers");
+    fireEvent.click(review.getByRole("button", { name: "Check step" }));
+    expect(review.getByRole("status")).toHaveTextContent(/fixed nonzero number/);
+    enter("Domain of f(x) = 7x − 2", "All real numbers");
+    fireEvent.click(review.getByRole("button", { name: "Check step" }));
+    expect(review.getByRole("heading")).toHaveTextContent("Test another pair of functions");
+    for (const [label, value] of [
+      ["Domain of f", "All real numbers"],
+      ["Domain of g", "All real numbers"],
+      ["Coefficient m in f(g(x))", "1"],
+      ["Constant b in f(g(x))", "3"],
+      ["Coefficient m in g(f(x))", "1"],
+      ["Constant b in g(f(x))", "1"],
+      ["Are the functions inverses?", "No"],
+    ])
+      enter(label, value);
+    fireEvent.click(review.getByRole("button", { name: "Check solution" }));
+    expect(review.getByRole("heading")).toHaveTextContent("The compositions are x + 3 and x + 1.");
+    expect(screen.getByText("Score 1 of 2")).toBeVisible();
+    expect(submit).toHaveBeenCalledOnce();
+  });
+
   it("preserves the first submission when the save fails", async () => {
     const submit = vi
       .fn()

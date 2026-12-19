@@ -1,3 +1,7 @@
+import { functionSteps } from "../../lib/activities/function-review";
+import { graphSteps } from "../../lib/activities/graph-review";
+import { polynomialSteps } from "../../lib/activities/polynomial-review";
+import { AUTHORED_LESSON_EXAMPLES } from "../../lib/activities/server-grading";
 import type { Doc } from "../_generated/dataModel";
 
 import type { LessonPracticeReceipt } from "../../lib/activities/submission";
@@ -12,7 +16,14 @@ const formulaInputs: readonly Check[] = [
   ["denominator", "denominator"],
 ];
 
-function checksFor(stable: string | undefined): readonly Check[] | undefined {
+// Order the operations by mathematical dependency. The stored parts may arrive in any order.
+const steps: Readonly<Record<string, Readonly<Record<string, Check[1]>>>> = {
+  ...polynomialSteps,
+  ...functionSteps,
+  ...graphSteps,
+};
+
+function quadraticChecks(stable: string): readonly Check[] | undefined {
   switch (stable) {
     case "math.im3.lesson.1.5.example-4.independent":
       return [
@@ -81,17 +92,50 @@ function checksFor(stable: string | undefined): readonly Check[] | undefined {
   }
 }
 
+function answered(partId: string, raw: unknown, pointCount: number | undefined) {
+  if (partId !== "plot") {
+    return typeof raw === "string"
+      ? raw.trim().length > 0
+      : typeof raw === "number" && Number.isFinite(raw);
+  }
+  return (
+    Array.isArray(raw) &&
+    raw.length > 0 &&
+    raw.length === pointCount &&
+    raw.every(
+      (point: unknown) =>
+        typeof point === "object" &&
+        point !== null &&
+        "x" in point &&
+        "y" in point &&
+        Number.isFinite(point.x) &&
+        Number.isFinite(point.y),
+    )
+  );
+}
+
 // A later error can follow from the first incorrect step. Offer one check.
 // Never infer a failure from an absent grade or write mastery from a review.
-export function quadraticReview(
+export function lessonReview(
   stableActivityId: string | undefined,
   data: Doc<"activity_submissions">["submissionData"],
   score: number | undefined,
   maxScore: number | undefined,
 ) {
-  const checks = checksFor(stableActivityId);
+  if (!stableActivityId) return;
+  const match = /^math\.im3\.lesson\.(\d+\.\d+)\.example-([1-9]\d*)\.independent$/.exec(
+    stableActivityId,
+  );
+  if (!match) return;
+  const [, lesson, example] = match;
+  const fields = steps[lesson + "-" + example];
+  const checks = fields ? Object.entries(fields) : quadraticChecks(stableActivityId);
+  if (!checks) return;
+  const practice = AUTHORED_LESSON_EXAMPLES[lesson]?.find(
+    (e) => e.number === Number(example),
+  )?.independent;
   if (
-    !checks ||
+    !practice ||
     data.status !== "graded" ||
     data.mode !== "independent_practice" ||
     score === undefined ||
@@ -104,9 +148,7 @@ export function quadraticReview(
         typeof p.isCorrect !== "boolean" ||
         (p.score !== undefined && p.score !== Number(p.isCorrect)) ||
         (p.maxScore !== undefined && p.maxScore !== 1) ||
-        !(typeof p.rawAnswer === "string"
-          ? p.rawAnswer.trim()
-          : typeof p.rawAnswer === "number" && Number.isFinite(p.rawAnswer)),
+        !answered(p.partId, p.rawAnswer, practice.graph?.expectedPoints?.length),
     )
   )
     return;
