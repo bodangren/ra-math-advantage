@@ -102,6 +102,16 @@ The signed-in teacher and student saw the same result in each case. Each check g
 
 A new IM1 or IM2 classroom has no approved skill and blueprint pair for these pilots. The IM1 module seeds contain text sections. The IM2 seeds create draft lesson versions. Review the actual content, its skill binding and the lesson version before enabling graded work. An app build or a successful login cannot confirm access to a graded activity.
 
+### Lesson 1.1 pilot checks on 20 December
+
+**IM1.** Open the [teacher dashboard](../../../apps/integrated-math-1/app/teacher/dashboard/page.tsx). Select **Preview Lesson 1.1 practice**. Check the two review statuses. The preview shows the Worked, Guided and Independent prompts in the current curriculum. Ask which numbers the student must group before multiplying. Opening the preview cannot publish an activity, record a grade or confirm instruction.
+
+**IM2.** The [perpendicular bisector pilot](../../../apps/integrated-math-2/components/student/PerpendicularBisectorPilot.tsx) checks the equal-distance equation in row 526. Only an Independent score of 0 out of 1 offers the check. A failed save or an invalid score cannot trigger it. Select **Check equal distances** to use a separate example. Ask why PA equals PB. Check the coefficient after subtracting 2x from each side. Then solve 15 = 3x. At x = 5, both lengths are 21. Return to the original question. These checks use parts of IM1 rows 17 and 19. They cannot establish full mastery of either earlier skill.
+
+The checks make no submissions. Opening help marks each retry in the current session as assisted. The [server test](../../../apps/integrated-math-2/__tests__/convex/perpendicular-bisector-pilot.test.ts) retained the earlier negative evidence. The correct assisted answer left the review card and evidence unchanged. An identical retry added no row. Changing the help count with the same request key caused a conflict. The unassisted control could receive credit after teacher confirmation. A reload can reset the browser help state. The current pilot reuses a fixed question. Check a fresh independent problem before using this flow for placement.
+
+The app suites passed 568 IM1 tests and 427 IM2 tests. Both builds passed. The isolated browser checks used the course styles at widths of 390 and 1,280 pixels. The IM1 preview used an empty test class. The IM2 check used the pilot generator and grader with test responses. The checks used local test functions for the session and transport. They did not confirm access to a published activity. Neither course has an approved pilot pair.
+
 ### Lesson checks for Task 3.3
 
 **IM3 Lesson 5.4.** The [lesson notes and teacher key](../../../apps/integrated-math-3/curriculum/modules/module-5-lesson-4) correct the term indices, the alternating series and the balloon calculation. Example 7 shows why the middle terms cancel. Ask the student to derive the sum with new symbols and explain the case of ratio 1. The independent check has sum 55. Review the derivation separately for [A-SSE.B.4](https://www.thecorestandards.org/Math/Content/HSA/SSE/B/4/). The activity scores the mileage calculation. All six formula fields accept either subtraction order if both signs agree. The grader checks exact ratios separately from rounded measurements.

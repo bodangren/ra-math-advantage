@@ -282,6 +282,10 @@ This is in-scope implementation. Use the existing graph repair plans as detailed
   - [x] Resolve skill scope, prerequisite direction and the three practice modes. Test direct entry and error diagnosis before adaptive use. Keep the current pilot restrictions.
   Earlier Unit 1 source reviews are in `e3cc8eec` and `3e20e0d0`. The 33 task records do not grant individual mastery. The separate catalog approval remains open.
 - [~] Task 3.6: Verify graph corrections through actual learning decisions.
+  - [x] Show teachers the existing IM1 Lesson 1.1 translation prompts and the curriculum status. Keep approval separate from instruction confirmation. `bcc937efd`.
+  - [x] Check equal distances and linear solving separately after a scored IM2 Lesson 1.1 error. Keep a retry with help out of independent mastery. Verify the real submission contract and preserve publication limits. `8d01669bb`.
+    - All 568 IM1 tests and 427 IM2 tests passed. Both app builds passed. Formatting, lint, type checking, the package build and Measure doctor passed in the isolated copy. The [classroom review](./hs-curricular-coherence-review.md#lesson-11-pilot-checks-on-20-december) records the test limits.
+    - Verify a fresh independent task after a reload. The IM2 browser reports help on each retry in the current session. The server stores the count with a response. Reopening the page can lose the help state. Neither pilot has approval for graded student use.
   - [x] Check every prerequisite in candidate `9d4950d`. Give teachers a separate question for the earlier operation and a new problem for the target. Show all 65 links, including draft and lower-weight links. Check mathematical keys, navigation and student printing. Preserve the audit baseline and all approval limits. `fd495f6`
   - [x] Prevent a parent standard and its subparts from inflating progress. Check unknown codes and dates before matching MAP Growth results. Verify all 12 area comparisons. `5c6658a`
   - [x] Check equivalent answers before suggesting an IM3 Lesson 1.5 review. Test the assigned trinomial, real solution and vertex tasks separately. Preserve the three holds. `af70ade`
