@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { render, screen } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 import Page from "@/app/teacher/assessments/page";
+import { getModuleConfig } from "@/lib/practice-tests/modules";
 import items from "@/curriculum/assessment-forms.json";
 
 const session = vi.hoisted(() => vi.fn());
@@ -48,38 +49,43 @@ it("shows the nine module tests without the questions or keys", async () => {
     }
   }
 });
-it("samples one scheduled objective per lesson and supplies 104 distinct problems", () => {
+it("covers the 100 scheduled objectives across practice and both written forms", () => {
+  const scheduled = new Map<string, string>();
+  const covered = new Set<string>();
   const prompts = new Set<string>();
-  const lessons = new Set<string>();
+  const testLessons = new Set<string>();
   for (const [i, day] of days.entries()) {
     const n = i + 1;
     const source = JSON.parse(
       readFileSync("curriculum/implementation/class-period-packages/module-" + n + ".json", "utf8"),
     );
     expect(source.periods[day - 1].dayType).toBe("test");
-    for (const p of source.periods) {
-      if (p.dayType !== "instruction") continue;
-      const slug = "module-" + p.sourceLesson.replace("-", "-lesson-");
-      if (lessons.has(slug)) continue;
-      lessons.add(slug);
-      const pair = items[slug as keyof typeof items];
-      expect(sections).toContain(pair.section);
-      expect(
-        source.periods.some(
-          (r: typeof p) => r.sourceLesson === p.sourceLesson && r.objectiveCode === pair.objective,
-        ),
-      ).toBe(true);
-      for (const form of [pair.initial, pair.retake]) {
-        expect(form.criteria.match(/1 point for/gi)).toHaveLength(2);
-        expect(form.solution.length).toBeGreaterThan(18);
-        expect(form.prompt).not.toContain(form.solution);
-        prompts.add(form.prompt);
+    for (const p of source.periods)
+      if (p.dayType === "instruction") {
+        const slug = "module-" + p.sourceLesson.replace("-", "-lesson-");
+        if (scheduled.has(p.objectiveCode)) expect(scheduled.get(p.objectiveCode)).toBe(slug);
+        scheduled.set(p.objectiveCode, slug);
       }
+    for (const q of getModuleConfig(n)!.questions)
+      for (const code of q.objectiveTags) covered.add(code);
+  }
+  for (const [slug, pair] of Object.entries(items)) {
+    const lesson = slug.split("-").slice(0, 4).join("-");
+    testLessons.add(lesson);
+    expect(scheduled.get(pair.objective), slug).toBe(lesson);
+    expect(sections).toContain(pair.section);
+    covered.add(pair.objective);
+    for (const form of [pair.initial, pair.retake]) {
+      expect(form.criteria.match(/1 point for/gi)).toHaveLength(2);
+      expect(form.solution.length).toBeGreaterThan(18);
+      expect(form.prompt).not.toContain(form.solution);
+      prompts.add(form.prompt);
     }
   }
-  expect(lessons.size).toBe(52);
-  expect(new Set(Object.keys(items))).toEqual(lessons);
-  expect(prompts.size).toBe(104);
+  expect(scheduled.size).toBe(100);
+  expect(testLessons.size).toBe(52);
+  expect(covered).toEqual(new Set(scheduled.keys()));
+  expect(prompts.size).toBe(134);
 });
 it.each(days.map((d, i) => [i + 1, d]))(
   "separates questions and worked keys for Module %i",
@@ -93,6 +99,11 @@ it.each(days.map((d, i) => [i + 1, d]))(
         expect(article).toHaveTextContent(pairs.length * 2 + " points");
         expect([...article.querySelectorAll("h2")].map((h) => h.textContent)).toEqual(sections);
         expect(article.querySelectorAll("li")).toHaveLength(pairs.length);
+        let next = 1;
+        for (const list of article.querySelectorAll("ol")) {
+          expect(list.start).toBe(next);
+          next += list.children.length;
+        }
         for (const [slug, pair] of pairs) {
           const problem = pair[form];
           const section = [...article.querySelectorAll("section")].find(

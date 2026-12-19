@@ -13,6 +13,20 @@
       "criteria": "1 point for an upward parabola with vertex (−4, −4) and both intercepts. 1 point for using the minimum to justify y ≥ −4."
     }
   },
+  "module-1-lesson-1-1b": {
+    "section": "Modeling and application",
+    "objective": "1b",
+    "initial": {
+      "prompt": "For 0 ≤ t ≤ 6 minutes, the water depth in a tank is D(t) = 80 − 2t² cm. Find and interpret the average rate of change from minute 1 to minute 4.",
+      "solution": "D(1) = 78 and D(4) = 48. The rate is (48 − 78)/(4 − 1) = −10 cm/min. The depth fell by 10 cm per minute on average over this interval.",
+      "criteria": "1 point for finding both depths and dividing their signed change by 3 minutes. 1 point for interpreting −10 cm/min as the average decrease in depth."
+    },
+    "retake": {
+      "prompt": "For 0 ≤ t ≤ 5 minutes, the water depth in a basin is H(t) = 95 − 3t² cm. Find and interpret the average rate of change from minute 2 to minute 5.",
+      "solution": "H(2) = 83 and H(5) = 20. The rate is (20 − 83)/(5 − 2) = −21 cm/min. The depth fell by 21 cm per minute on average over this interval.",
+      "criteria": "1 point for finding both depths and dividing their signed change by 3 minutes. 1 point for interpreting −21 cm/min as the average decrease in depth."
+    }
+  },
   "module-1-lesson-2": {
     "section": "Modeling and application",
     "objective": "1d",
@@ -97,6 +111,20 @@
       "criteria": "1 point for a dashed upward parabola with vertex (3, −5) and a reason for the dashed line. 1 point for shading below the curve and verifying that the origin is inside."
     }
   },
+  "module-1-lesson-7-1q": {
+    "section": "Conceptual reasoning",
+    "objective": "1q",
+    "initial": {
+      "prompt": "Solve (x − 1)² − 9 ≤ 0 by graphing the left side. Label the vertex and both x-intercepts. Explain which part of the graph gives the solution.",
+      "solution": "Draw an upward parabola with vertex (1, −9). It crosses at (−2, 0) and (4, 0). It is on or below the x-axis for −2 ≤ x ≤ 4.",
+      "criteria": "1 point for the upward graph with the vertex and both intercepts. 1 point for using the part on or below the axis to give [−2, 4]."
+    },
+    "retake": {
+      "prompt": "Solve (x + 3)² − 4 ≤ 0 by graphing the left side. Label the vertex and both x-intercepts. Explain which part of the graph gives the solution.",
+      "solution": "Draw an upward parabola with vertex (−3, −4). It crosses at (−5, 0) and (−1, 0). It is on or below the x-axis for −5 ≤ x ≤ −1.",
+      "criteria": "1 point for the upward graph with the vertex and both intercepts. 1 point for using the part on or below the axis to give [−5, −1]."
+    }
+  },
   "module-1-lesson-8": {
     "section": "Fluency",
     "objective": "1s",
@@ -109,6 +137,20 @@
       "prompt": "Solve the system y = x² + 2x and y = −x + 10. Show the equation in x and give both ordered pairs.",
       "solution": "Equate the expressions. Then x² + 3x − 10 = (x + 5)(x − 2) = 0. Substitute in the line to get (−5, 15) and (2, 8).",
       "criteria": "1 point for reducing the system to x² + 3x − 10 = 0. 1 point for finding both pairs (−5, 15) and (2, 8)."
+    }
+  },
+  "module-1-lesson-8-1t": {
+    "section": "Fluency",
+    "objective": "1t",
+    "initial": {
+      "prompt": "Solve the system y = x² + x − 4 and y = −x² + 5x + 2. Show how you eliminate y. Give all intersection points.",
+      "solution": "Equate the expressions to get 2x² − 4x − 6 = 0. Divide by 2 and factor to get (x − 3)(x + 1) = 0. Substitute x = 3 and −1 to get (3, 8) and (−1, −4).",
+      "criteria": "1 point for eliminating y and obtaining 2x² − 4x − 6 = 0 or its equivalent. 1 point for both points (3, 8) and (−1, −4)."
+    },
+    "retake": {
+      "prompt": "Solve the system y = x² − x − 5 and y = −x² − 7x + 3. Show how you eliminate y. Give all intersection points.",
+      "solution": "Equate the expressions to get 2x² + 6x − 8 = 0. Divide by 2 and factor to get (x + 4)(x − 1) = 0. Substitute x = −4 and 1 to get (−4, 15) and (1, −5).",
+      "criteria": "1 point for eliminating y and obtaining 2x² + 6x − 8 = 0 or its equivalent. 1 point for both points (−4, 15) and (1, −5)."
     }
   },
   "module-2-lesson-1": {
@@ -125,6 +167,20 @@
       "criteria": "1 point for a sketch with a crossing at −4 and a touch at 2. 1 point for using −x³ to explain both ends."
     }
   },
+  "module-2-lesson-1-2a": {
+    "section": "Conceptual reasoning",
+    "objective": "2a",
+    "initial": {
+      "prompt": "Sketch y = −x³/2 using x = −2, −1, 0, 1, 2. Explain the direction of each end using the exponent and the coefficient.",
+      "solution": "The outputs in order are 4, 1/2, 0, −1/2 and −4. Draw a smooth decreasing cubic through the five points. The odd power gives opposite end directions. The negative coefficient puts the left end up and the right end down.",
+      "criteria": "1 point for a smooth cubic through the five correct points. 1 point for using the odd power and negative coefficient to explain both ends."
+    },
+    "retake": {
+      "prompt": "Sketch y = x³/4 using x = −2, −1, 0, 1, 2. Explain the direction of each end using the exponent and the coefficient.",
+      "solution": "The outputs in order are −2, −1/4, 0, 1/4 and 2. Draw a smooth increasing cubic through the five points. The odd power gives opposite end directions. The positive coefficient puts the left end down and the right end up.",
+      "criteria": "1 point for a smooth cubic through the five correct points. 1 point for using the odd power and positive coefficient to explain both ends."
+    }
+  },
   "module-2-lesson-2": {
     "section": "Conceptual reasoning",
     "objective": "2c",
@@ -137,6 +193,20 @@
       "prompt": "A polynomial graph passes through (−3, 8), (−2, 2), (−1, −3) and (0, −5). Plot these points. Which consecutive inputs guarantee a zero between them? Explain.",
       "solution": "Plot the four given pairs. The output changes from 2 to −3 between −2 and −1. A polynomial graph is continuous, so it crosses the x-axis at least once in (−2, −1).",
       "criteria": "1 point for plotting the four points and locating the interval (−2, −1). 1 point for using continuity and opposite signs to justify a zero."
+    }
+  },
+  "module-2-lesson-2-2d": {
+    "section": "Conceptual reasoning",
+    "objective": "2d",
+    "initial": {
+      "prompt": "A polynomial passes through (−3, −4), (−2, 0), (−1, −2), (0, −4) and (1, 0). It strictly increases or strictly decreases between each pair of consecutive points. Find the local maximum and minimum points for −3 < x < 1. Justify both.",
+      "solution": "The outputs rise from −4 to 0, then fall to −2 and −4. The change from rising to falling gives a local maximum at (−2, 0). The outputs then rise to 0, so the local minimum is (0, −4).",
+      "criteria": "1 point for identifying (−2, 0) from the change from rising to falling. 1 point for identifying (0, −4) from the change from falling to rising."
+    },
+    "retake": {
+      "prompt": "A polynomial passes through (−1, 6), (0, 2), (1, 4), (2, 6) and (3, 2). It strictly increases or strictly decreases between each pair of consecutive points. Find the local maximum and minimum points for −1 < x < 3. Justify both.",
+      "solution": "The outputs fall from 6 to 2, then rise to 4 and 6. The change from falling to rising gives a local minimum at (0, 2). The outputs then fall to 2, so the local maximum is (2, 6).",
+      "criteria": "1 point for identifying (2, 6) from the change from rising to falling. 1 point for identifying (0, 2) from the change from falling to rising."
     }
   },
   "module-2-lesson-3": {
@@ -237,6 +307,20 @@
       "criteria": "1 point for using P(2) = 0 from the Factor Theorem. 1 point for substituting and solving for k = −4."
     }
   },
+  "module-3-lesson-4-3e": {
+    "section": "Fluency",
+    "objective": "3e",
+    "initial": {
+      "prompt": "Use synthetic substitution to find P(−3) for P(x) = −x³ + 4x − 7. Show the coefficient row and the bottom row.",
+      "solution": "Use −3 with the coefficients −1, 0, 4, −7. Bring down −1. Multiply and add at each step. The products are 3, −9, 15. The bottom row is −1, 3, −5, 8. Thus P(−3) = 8.",
+      "criteria": "1 point for using −3 with the zero coefficient for x². 1 point for the correct bottom row and P(−3) = 8."
+    },
+    "retake": {
+      "prompt": "Use synthetic substitution to find Q(−2) for Q(x) = −2x³ + 5x + 6. Show the coefficient row and the bottom row.",
+      "solution": "Use −2 with the coefficients −2, 0, 5, 6. Bring down −2. Multiply and add at each step. The products are 4, −8, 6. The bottom row is −2, 4, −3, 12. Thus Q(−2) = 12.",
+      "criteria": "1 point for using −2 with the zero coefficient for x². 1 point for the correct bottom row and Q(−2) = 12."
+    }
+  },
   "module-3-lesson-5": {
     "section": "Conceptual reasoning",
     "objective": "3g",
@@ -333,6 +417,20 @@
       "prompt": "Solve √(x + 13) = x + 1. Test each candidate in the original equation.",
       "solution": "Squaring gives x² + x − 12 = (x + 4)(x − 3) = 0. At x = −4 the equation gives 3 = −3, which is false. At x = 3 both sides equal 4. Only 3 works.",
       "criteria": "1 point for finding the candidates −4 and 3 after squaring. 1 point for checking both and keeping only 3."
+    }
+  },
+  "module-4-lesson-6-4m": {
+    "section": "Conceptual reasoning",
+    "objective": "4m",
+    "initial": {
+      "prompt": "Solve √(x + 1) = 5 − x by graphing both sides on the same axes. Label the intersection. Explain why the graphs meet only once.",
+      "solution": "Plot y = √(x + 1) through (−1, 0), (0, 1) and (3, 2). Draw y = 5 − x through (0, 5) and (5, 0). They meet at (3, 2), so x = 3. The curve increases while the line decreases, so they cannot meet again.",
+      "criteria": "1 point for graphing both rules on the same axes with the correct curve endpoint. 1 point for using (3, 2) to obtain x = 3 and explaining uniqueness from the opposite directions."
+    },
+    "retake": {
+      "prompt": "Solve √(x + 3) = 9 − x by graphing both sides on the same axes. Label the intersection. Explain why the graphs meet only once.",
+      "solution": "Plot y = √(x + 3) through (−3, 0), (−2, 1), (1, 2) and (6, 3). Draw y = 9 − x through (0, 9) and (9, 0). They meet at (6, 3), so x = 6. The curve increases while the line decreases, so they cannot meet again.",
+      "criteria": "1 point for graphing both rules on the same axes with the correct curve endpoint. 1 point for using (6, 3) to obtain x = 6 and explaining uniqueness from the opposite directions."
     }
   },
   "module-5-lesson-1": {
@@ -475,6 +573,20 @@
       "criteria": "1 point for writing a mass model with the correct half-life and initial mass. 1 point for showing that three half-lives give 27 days."
     }
   },
+  "module-6-lesson-5-6i": {
+    "section": "Modeling and application",
+    "objective": "6i",
+    "initial": {
+      "prompt": "A patch of moss covers 40 cm². Its continuous exponential growth rate is 20% per month. Write its area model for t months. Solve for all times when it covers at least 160 cm². Give an exact answer.",
+      "solution": "A(t) = 40e^(0.20t). Divide 40e^(0.20t) ≥ 160 by 40 to get e^(0.20t) ≥ 4. Take natural logs. Then 0.20t ≥ ln 4, so t ≥ 5 ln 4 months.",
+      "criteria": "1 point for the continuous area model with initial area 40 and rate 0.20. 1 point for solving the inequality to get t ≥ 5 ln 4 months."
+    },
+    "retake": {
+      "prompt": "A patch of algae covers 30 cm². Its continuous exponential growth rate is 25% per week. Write its area model for t weeks. Solve for all times when it covers at least 90 cm². Give an exact answer.",
+      "solution": "A(t) = 30e^(0.25t). Divide 30e^(0.25t) ≥ 90 by 30 to get e^(0.25t) ≥ 3. Take natural logs. Then 0.25t ≥ ln 3, so t ≥ 4 ln 3 weeks.",
+      "criteria": "1 point for the continuous area model with initial area 30 and rate 0.25. 1 point for solving the inequality to get t ≥ 4 ln 3 weeks."
+    }
+  },
   "module-7-lesson-1": {
     "section": "Conceptual reasoning",
     "objective": "7b",
@@ -487,6 +599,20 @@
       "prompt": "Simplify [(x²−81)/(x+2)] ÷ [(x−9)/(x+2)]. State all excluded inputs and explain each restriction.",
       "solution": "Both denominators exclude −2. The divisor is zero at 9. On the remaining domain multiply by (x+2)/(x−9). Factoring x²−81 leaves x+9.",
       "criteria": "1 point for using the reciprocal and factoring to obtain x+9. 1 point for explaining both the zero denominators at −2 and the zero divisor at 9."
+    }
+  },
+  "module-7-lesson-1-7a": {
+    "section": "Fluency",
+    "objective": "7a",
+    "initial": {
+      "prompt": "Factor and simplify (x² − 36)/(6 − x). State the excluded input and explain why it stays excluded.",
+      "solution": "Write x² − 36 = (x − 6)(x + 6) and 6 − x = −(x − 6). Cancel to get −(x + 6). The original denominator is zero at x = 6, so x ≠ 6.",
+      "criteria": "1 point for factoring and simplifying to −(x + 6). 1 point for excluding 6 because the original denominator is zero there."
+    },
+    "retake": {
+      "prompt": "Factor and simplify (64 − x²)/(x + 8). State the excluded input and explain why it stays excluded.",
+      "solution": "Write 64 − x² = (8 − x)(8 + x). Cancel the factor x + 8 to get 8 − x. The original denominator is zero at x = −8, so x ≠ −8.",
+      "criteria": "1 point for factoring and simplifying to 8 − x. 1 point for excluding −8 because the original denominator is zero there."
     }
   },
   "module-7-lesson-2": {
@@ -503,6 +629,20 @@
       "criteria": "1 point for forming the correct numerator over the common denominator. 1 point for simplifying to 3/(x−5) with both exclusions."
     }
   },
+  "module-7-lesson-2-7d": {
+    "section": "Fluency",
+    "objective": "7d",
+    "initial": {
+      "prompt": "Simplify the complex fraction (2 + 5/x)/(1 − 4/x). Show how you clear the inner denominators. State all excluded inputs.",
+      "solution": "Multiply the top and bottom by x to get (2x + 5)/(x − 4). The inner fractions exclude x = 0. The original denominator is zero at x = 4. Exclude both 0 and 4.",
+      "criteria": "1 point for clearing the inner denominators to get (2x + 5)/(x − 4). 1 point for excluding both 0 and 4."
+    },
+    "retake": {
+      "prompt": "Simplify the complex fraction (3 − 7/x)/(1 + 6/x). Show how you clear the inner denominators. State all excluded inputs.",
+      "solution": "Multiply the top and bottom by x to get (3x − 7)/(x + 6). The inner fractions exclude x = 0. The original denominator is zero at x = −6. Exclude both 0 and −6.",
+      "criteria": "1 point for clearing the inner denominators to get (3x − 7)/(x + 6). 1 point for excluding both 0 and −6."
+    }
+  },
   "module-7-lesson-3": {
     "section": "Conceptual reasoning",
     "objective": "7f",
@@ -515,6 +655,20 @@
       "prompt": "A graph of y = a/(x−h)+k has asymptotes x = −3 and y = 5. It passes through (−1,1). Find its rule and sketch both branches.",
       "solution": "The asymptotes give h = −3 and k = 5. Then 1 = a/2+5 gives a = −8. For y = −8/(x+3)+5 draw one branch below y = 5 on the right of −3 and one above it on the left.",
       "criteria": "1 point for using the point and asymptotes to obtain y = −8/(x+3)+5. 1 point for placing both branches on the correct sides of the asymptotes with the given point on the right branch."
+    }
+  },
+  "module-7-lesson-3-7e": {
+    "section": "Conceptual reasoning",
+    "objective": "7e",
+    "initial": {
+      "prompt": "Make a table for y = 4/x at x = −4, −1, 1 and 4. Use the points to sketch both branches. Label both asymptotes.",
+      "solution": "The ordered pairs are (−4, −1), (−1, −4), (1, 4) and (4, 1). Draw separate curves in quadrants I and III. They approach x = 0 and y = 0 without touching either axis.",
+      "criteria": "1 point for all four table values. 1 point for a sketch through the points in quadrants I and III with both axes labeled as asymptotes."
+    },
+    "retake": {
+      "prompt": "Make a table for y = −6/x at x = −3, −1, 1 and 3. Use the points to sketch both branches. Label both asymptotes.",
+      "solution": "The ordered pairs are (−3, 2), (−1, 6), (1, −6) and (3, −2). Draw separate curves in quadrants II and IV. They approach x = 0 and y = 0 without touching either axis.",
+      "criteria": "1 point for all four table values. 1 point for a sketch through the points in quadrants II and IV with both axes labeled as asymptotes."
     }
   },
   "module-7-lesson-4": {
@@ -573,6 +727,20 @@
       "criteria": "1 point for identifying a convenience sample. 1 point for explaining how omitting residents who avoid the library can bias the estimate."
     }
   },
+  "module-8-lesson-1-8b": {
+    "section": "Conceptual reasoning",
+    "objective": "8b",
+    "initial": {
+      "prompt": "Classify each study and explain which one assigns a treatment. A asks a random sample of cyclists about route preferences. B records speeds on routes cyclists choose. C randomly assigns riders to two routes and compares speeds.",
+      "solution": "A is a sample survey because it collects answers. B is an observational study because riders choose their routes. C is an experiment because the researchers assign the routes.",
+      "criteria": "1 point for classifying A as a sample survey and B as an observational study. 1 point for identifying C as an experiment because researchers assign routes."
+    },
+    "retake": {
+      "prompt": "Classify each study and explain which one assigns a treatment. A randomly assigns shoppers to see one of two package designs and compares sales. B asks a random sample of shoppers about design preferences. C records purchases from existing store displays.",
+      "solution": "A is an experiment because researchers assign package designs. B is a sample survey because it collects answers. C is an observational study because researchers record purchases without changing the displays.",
+      "criteria": "1 point for classifying B as a sample survey and C as an observational study. 1 point for identifying A as an experiment because researchers assign designs."
+    }
+  },
   "module-8-lesson-2": {
     "section": "Fluency",
     "objective": "8c",
@@ -615,6 +783,20 @@
       "criteria": "1 point for using symmetry to find the share between one and two standard deviations on one side. 1 point for converting the share to about 108 parcels."
     }
   },
+  "module-8-lesson-4-8f": {
+    "section": "Modeling and application",
+    "objective": "8f",
+    "initial": {
+      "prompt": "A game awards 0, 2 or 5 tickets with probabilities 0.50, 0.30 and 0.20, respectively. Classify the ticket count as discrete or continuous. Find and interpret its expected value.",
+      "solution": "The count is discrete because it has three possible values. The mean is 0(0.50) + 2(0.30) + 5(0.20) = 1.6 tickets per play. This is a long-run average.",
+      "criteria": "1 point for identifying a discrete count. 1 point for calculating 1.6 and interpreting it as the long-run average tickets per play."
+    },
+    "retake": {
+      "prompt": "A game awards 0, 3 or 4 tokens with probabilities 0.60, 0.30 and 0.10, respectively. Classify the token count as discrete or continuous. Find and interpret its expected value.",
+      "solution": "The count is discrete because it has three possible values. The mean is 0(0.60) + 3(0.30) + 4(0.10) = 1.3 tokens per play. This is a long-run average.",
+      "criteria": "1 point for identifying a discrete count. 1 point for calculating 1.3 and interpreting it as the long-run average tokens per play."
+    }
+  },
   "module-8-lesson-5": {
     "section": "Modeling and application",
     "objective": "8j",
@@ -627,6 +809,20 @@
       "prompt": "In a random sample of 400 homes from a large city, 80 have solar panels. Use z = 1.96 to find a 95% confidence interval for the city proportion. Is 18% inside it?",
       "solution": "The sample proportion is 80/400 = 0.20. The margin is 1.96√(0.20·0.80/400) = 0.0392. The interval is 16.08% to 23.92%. The value 18% lies inside it.",
       "criteria": "1 point for finding the sample proportion and margin of error. 1 point for giving both interval bounds and including 18%."
+    }
+  },
+  "module-8-lesson-5-8i": {
+    "section": "Modeling and application",
+    "objective": "8i",
+    "initial": {
+      "prompt": "Bottle fill volumes are normal with known population standard deviation 12 mL. An independent random sample of 64 bottles has mean 252 mL. Use z = 1.96. Find the margin of error and a 95% confidence interval for the population mean.",
+      "solution": "The standard error is 12/√64 = 1.5 mL. The margin is 1.96 × 1.5 = 2.94 mL. The confidence interval is 252 ± 2.94, or 249.06 to 254.94 mL.",
+      "criteria": "1 point for finding the margin of error of 2.94 mL. 1 point for giving the mean interval from 249.06 to 254.94 mL."
+    },
+    "retake": {
+      "prompt": "Package masses are normal with known population standard deviation 15 g. An independent random sample of 144 packages has mean 406 g. Use z = 1.96. Find the margin of error and a 95% confidence interval for the population mean.",
+      "solution": "The standard error is 15/√144 = 1.25 g. The margin is 1.96 × 1.25 = 2.45 g. The confidence interval is 406 ± 2.45, or 403.55 to 408.45 g.",
+      "criteria": "1 point for finding the margin of error of 2.45 g. 1 point for giving the mean interval from 403.55 to 408.45 g."
     }
   },
   "module-9-lesson-1": {
@@ -655,6 +851,20 @@
       "prompt": "The terminal side of φ in standard position passes through (7,−24). Find sin φ and tan φ exactly. Show how the coordinates determine the signs.",
       "solution": "The radius is √(49+576) = 25. The negative y gives sin φ = −24/25. The positive x gives tan φ = −24/7.",
       "criteria": "1 point for using the radius 25 and negative y to find sin φ = −24/25. 1 point for using the signed ratio y/x to find tan φ = −24/7."
+    }
+  },
+  "module-9-lesson-2-9c": {
+    "section": "Fluency",
+    "objective": "9c",
+    "initial": {
+      "prompt": "Angle θ is acute and cos θ = 20/29. Use a right triangle to find sin θ and tan θ exactly. Show your work.",
+      "solution": "Use adjacent leg 20 and hypotenuse 29. The opposite leg is √(29² − 20²) = √441 = 21. Thus sin θ = 21/29 and tan θ = 21/20.",
+      "criteria": "1 point for using the positive opposite leg to obtain sin θ = 21/29. 1 point for dividing opposite by adjacent to get tan θ = 21/20."
+    },
+    "retake": {
+      "prompt": "Angle φ is acute and cos φ = 40/41. Use a right triangle to find sin φ and tan φ exactly. Show your work.",
+      "solution": "Use adjacent leg 40 and hypotenuse 41. The opposite leg is √(41² − 40²) = √81 = 9. Thus sin φ = 9/41 and tan φ = 9/40.",
+      "criteria": "1 point for using the positive opposite leg to obtain sin φ = 9/41. 1 point for dividing opposite by adjacent to get tan φ = 9/40."
     }
   },
   "module-9-lesson-3": {

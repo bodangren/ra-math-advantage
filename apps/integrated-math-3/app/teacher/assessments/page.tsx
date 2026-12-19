@@ -42,7 +42,13 @@ export default async function AssessmentForms({
     tests,
     items,
     "Integrated Math 3",
-    "Review the objective for each missed question. Check the prerequisite and give targeted remediation before a retake. Record the evidence for each objective separately.",
-    () => "Use exact values unless the question asks for an estimate.",
+    "Allow time for 11 questions in Module 1 and nine in Module 7. Review the objective for each missed question. Check the prerequisite and give targeted remediation before a retake. Record the evidence for each objective separately.",
+    ([module]) =>
+      "Use exact values unless the question asks for an estimate." +
+      (module === 6
+        ? " Keep logarithms in exact form."
+        : module === 8
+          ? " You may use a calculator for arithmetic."
+          : ""),
   );
 }
