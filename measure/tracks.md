@@ -1,6 +1,11 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   Task 3.6 is checking Integrated Math 1 (IM1) and Integrated Math 2 (IM2) delivery. All 96 IM2 lesson drafts now have a paper task, a checkpoint and two follow-up questions. The isolated run passed 480 IM2 tests and 280 shared practice tests.
+   Prepare two teacher review forms for each of the nine IM2 assessment blocks. Keep questions and keys out of student pages.
+   Verify the IM1 Common Core links against the lesson and the inventory. Correct the absolute error and parallel line examples.
+   The [IM1 and IM2 delivery checks](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im1-and-im2-lesson-delivery-on-20-december) verified the local teacher and student accounts. All 93 IM1 lessons now include practice. The calendar covers 180 days. All 655 IM1 tests passed. A self-check cannot change mastery or placement.
+   All 13 IM2 outlines now match the source lessons. Lesson 7.2 checks an intersection. The generated periods preserve math symbols. All 187 curriculum tests passed.
    [Task 3.6 verification](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#written-review-for-the-other-172-im3-assignments) covers all 201 assigned Integrated Math 3 (IM3) tasks. Of these, 29 offer interactive checks and 172 offer written checks with worked answers. Teacher inspection remains necessary.
    All 25 assignments with a direct prerequisite have an interactive check. Only six have a reviewed prerequisite. Check IM1 and IM2 delivery and verify cross-course links before activation.
    The local classroom tests covered IM3 sign-in, direct entry, graph and sampling activities, saved grades and retries. AP Precalculus Topic 1.8 supports direct entry and teacher feedback. Topics 1.8 and 1.9 now preserve the original domain after cancellation.

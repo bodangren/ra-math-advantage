@@ -237,6 +237,31 @@ Local demonstration accounts verified the saved results for 1.1 Example 1 (7/8),
 
 All 211 focused tests passed. The full IM3 run passed 7,970 tests. It skipped the same two symbolic equivalence cases and three viewport cases. All 16 report tests passed. The curriculum audit, app build, package build, type checks, formatting, lint and Measure checks passed. The local demonstration did not join profiles or measure a correlation with school results.
 
+### IM1 and IM2 lesson delivery on 20 December
+
+The checks used the locked dependency versions in an isolated copy. No student record, school deployment or publication status changed.
+
+| Check | IM1 | IM2 |
+| --- | --- | --- |
+| Source lessons | 93 published version 1 lessons in the local example | 96 drafts in the local example |
+| Written reasoning | 93 paper tasks with worked solutions and scoring criteria | 96 paper tasks with worked solutions and scoring criteria |
+| Numeric practice | 93 self-checks with 93 step questions and 93 new problems | 96 checkpoints with 96 step questions and 96 new problems |
+| Teacher access | Current staff role and staff session on the matching lesson | Class owner with the lesson assigned and published |
+| Grading | The server checks answers. It saves no score. | The server saves each valid checkpoint attempt. The optional practice gives no credit. |
+| Tests | 655 passed | 480 passed |
+
+**Teacher use.** Ask for a written explanation first. Use the checkpoint to check one part of the lesson. A wrong answer suggests a step to check. It cannot establish which prerequisite is weak. Test that step, give a different problem and return to the original question. Keep the original grade separate from a correction. A checkpoint cannot establish proof quality or mastery of every linked standard.
+
+**IM1.** The [calendar](../../../apps/integrated-math-1/curriculum/calendar.md) fits the 260 reference periods into 180 days. It has 108 instruction days, 36 mastery days, 18 group days, nine reviews and nine tests. Teachers need to select examples on combined days. The reader omits 36 sections with only editorial notes. It preserves the teaching text in another 34 sections. The source changes correct absolute error, percentile rank, population standard deviation, quartiles, deductive reasoning and angle conditions. Existing stored lessons require separate review before an update.
+
+The local backend returned all 93 lesson titles, 732 student text sections and 160 original standard links. This verifies link identities only. The content audit found misaligned codes. The [practice route](../../../apps/integrated-math-1/app/api/lesson-practice/route.ts) checked all 279 numeric tasks. The built app verified the teacher keys and the student return in Lessons 1.1, 3.1 and 14.7. A student could not see the keys. The checks used widths of 390 and 1,280 pixels.
+
+**IM2.** The [calendar](../../../apps/integrated-math-2/curriculum/calendar.json) now separates the paper problem and checkpoint. The 13 module outlines match the lesson order. Lesson 1.4 requires a comparison. Lesson 7.2 checks an intersection. The [grading tests](../../../apps/integrated-math-2/__tests__/convex/learning.test.ts) checked the 96 saved misses, the corresponding practice, the new answers and the teacher view. An invalid number, a conflicting saved score or a stale tab cannot establish new progress. The teacher can inspect a historical score that fails verification. There are 149 lesson links to 74 Common Core codes.
+
+The development server returned HTTP 503 during sign-in. On the built worker, the teacher created a class and the student joined it. The student could not read the draft lesson or submit the draft activity. The teacher saw no student attempts. Separate in-memory fixtures exercised Lessons 1.4, 7.2, 12.5 and 13.3 at both widths. The checks covered invalid input, a miss, reload, two practice questions, return, a correct answer and completion. These fixtures did not publish lessons.
+
+**Limits.** Both builds, the backend and app type checks, lint, formatting, Measure doctor and 280 shared practice tests passed. The lesson checks do not authorize graph credit or change the cross-course matching rules. Formal assessments, human review, school identity matching and the MAP Growth comparison still need separate verification.
+
 ### Lesson checks for Task 3.3
 
 **IM3 Lesson 5.4.** The [lesson notes and teacher key](../../../apps/integrated-math-3/curriculum/modules/module-5-lesson-4) correct the term indices, the alternating series and the balloon calculation. Example 7 shows why the middle terms cancel. Ask the student to derive the sum with new symbols and explain the case of ratio 1. The independent check has sum 55. Review the derivation separately for [A-SSE.B.4](https://www.thecorestandards.org/Math/Content/HSA/SSE/B/4/). The activity scores the mileage calculation. All six formula fields accept either subtraction order if both signs agree. The grader checks exact ratios separately from rounded measurements.
