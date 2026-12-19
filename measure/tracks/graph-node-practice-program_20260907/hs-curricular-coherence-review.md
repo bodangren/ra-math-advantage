@@ -296,7 +296,7 @@ Open the target worksheet. In **Worksheet**, select the earlier row that matches
 
 ### Student checks for the 33 links on 20 December
 
-Open the assigned lesson in the student account. Select **Optional practice** and expand the problem that matches the work. Each check starts with the target. The earlier lesson appears only after a miss.
+Open the assigned lesson in the student account. Select **Optional practice** and expand the problem that matches the work. Each check starts with the target. The student can select **Practice an earlier step first** before selecting an answer. Use this option after an error on a scored exercise. It starts the check without another incorrect answer. It does not show the first solution.
 
 | Course | Different checks | Different questions | Where to look |
 |---|---:|---:|---|
@@ -305,8 +305,8 @@ Open the assigned lesson in the student account. Select **Optional practice** an
 | [AP Precalculus](../../../apps/pre-calculus/lib/lesson-checks.ts) | 12 | 48 | Eleven topics. Topic 1.5 separates real zeros from the least degree. |
 
 1. Ask for independent work. A correct answer opens a different target problem without a hint.
-2. If the student misses either problem, check the earlier step. An incorrect final answer alone cannot identify the cause.
-3. If the student misses the step, review its solution. Ask for the step in a new problem. Then review the original problem.
+2. If the student misses either problem, check the earlier step. An incorrect final answer alone cannot identify the cause. If the student already checked the step and misses the new problem, inspect the work together.
+3. If the student misses the step, review its solution. Ask for the step in a new problem. If the student missed the original problem, review its solution.
 4. After help on the first target, ask for the second target. After help on the second target, use a different problem from the lesson. Ask the student to show the work.
 5. Use **Return to the lesson** at any time. The [check](../../../packages/lesson-renderer/src/components/LessonChecks.tsx) does not submit an answer. It cannot change a grade, unlock practice or establish mastery. Opening the same question again does not give new evidence.
 
@@ -316,7 +316,27 @@ Open the assigned lesson in the student account. Select **Optional practice** an
 
 **AP Precalculus practice.** The table and graph rate exercises in Topic 1.2, two polynomial exercises in Topic 1.5 and the equation exercise in Topic 1.6 can open related practice in a new tab. Follow the title on the link. The link can appear before work when readiness calls for review, or after a saved miss. A lesson check tests part of the task. For example, reading the limits of a graph in Topic 1.6 cannot establish that the student can identify a leading term. The two Topic 1.2 exercises now reject an empty evidence response. Retry the delivery with the original submission.
 
-The AP classroom introduction still applies. The local Topic 1.5 graph requires evidence for the conjugate zeros theorem. The [readiness check](../../../apps/pre-calculus/convex/learningEvidence.ts) looks for two different problem families. The [lesson](../../../apps/pre-calculus/convex/seed/seed_lesson_1_5.ts) asks for the least degree. That number cannot show how a student used a conjugate. The pilot has no separate scored task for the theorem. A student can explain the conjugate pair correctly and still lack the evidence needed for automatic placement. Keep the check available. The readiness message advises the student. It does not prevent the student from submitting the degree. After the introduction, a score can update the degree record. It cannot give credit for the conjugate zeros theorem.
+The AP classroom introduction still applies. The local Topic 1.5 graph requires evidence for the conjugate zeros theorem. The [readiness check](../../../apps/pre-calculus/convex/learningEvidence.ts) looks for two different problem families. The [lesson](../../../apps/pre-calculus/convex/seed/seed_lesson_1_5.ts) asks for the least degree. That number cannot show how a student used a conjugate. The pilot has no separate scored task for the theorem. A student can explain the conjugate pair correctly and still lack the evidence needed for automatic placement. Keep the check available. The readiness message advises the student. It does not prevent the student from submitting the degree. The [practice rules](#ap-precalculus-practice-and-written-evidence-on-20-december) keep draft scores separate from mastery.
+
+### AP Precalculus practice and written evidence on 20 December
+
+A student could save a worked example and receive a mastery update on a draft exercise. I reproduced this with the least degree in the local demo. The older dashboard records a saved worked example as `teacher_led`. This label does not prove that a teacher confirmed instruction. Keep these records out of placement decisions.
+
+The [evidence route](../../../apps/pre-calculus/convex/learningEvidence.ts) checks the [activity map](../../../apps/pre-calculus/curriculum/skill-graph/projection/practice-v1-activity-map.json) before a new dashboard score can affect spaced review. All 34 Guided and Independent activities for the 17 other dashboard skills have spaced review disabled. The interval graph in Topic 1.1 has its own publication and teacher confirmation checks.
+
+- The student and teacher still see the server score. A draft score cannot change mastery or schedule a review. The grade stays with the submission. After the introduction, the receipt records practice without a grade for mastery.
+- A missing activity, duplicate entry, wrong skill or wrong mode cannot give automatic credit. A retry of a completed delivery returns the original decision. It cannot add credit if the curriculum changes later. The repair does not change earlier scores, decisions or review cards.
+- In **Practice results**, look for **Check one possible earlier step**. The [teacher view](../../../apps/pre-calculus/components/course/TeacherCourse.tsx) checks each of the five linked skills across both practice modes. It uses the latest result among the 100 displayed submissions. It omits the suggestion after a full score or when it cannot identify one valid latest score. An earlier skill can be correct even when the target answer is wrong.
+- For Topic 1.5, select **Review written responses**. Check **Independent Practice**, Version 3, Problem 2. Use the [teacher key](../../../apps/pre-calculus/curriculum/topics/unit-1-topic-1.5.md#independent-practice-key) to check both conjugates and the multiplicity count. A degree of 6 alone is insufficient. Give the Day 16 polynomial separately. Ask for all four linear factors in a separate response. If the student needs help, model the division. Then give the new polynomial. Record the written score and feedback separately from the practice score.
+- In the teacher notes, the zeros in Example 5 are −2 and 5. In Worksheet E the old table implied both $f(-2)=4$ and $f(-1)=5$. Those values contradict the decreasing condition. The adapted table uses the three positive inputs. The original worksheet file was unavailable.
+
+The Topic 1.6 worked example failed when the database returned the same object fields in another order. Both the writer and the evidence check now compare each value. They still reject a different sequence of steps. The practice submission also lost its stored feedback during delivery. The service now checks the original feedback against the rubric.
+
+**Local verification.** A signed-in demo student saved the worked examples. The student received 0/1 on the degree and 4/12 on equation end behavior. Each score stayed on the submission. Neither receipt applied mastery. From the degree result, the student opened an earlier step with the keyboard, checked a conjugate and solved a new problem. The original attempt remained available. At 390 pixels the student submitted a separate explanation for Problem 2.
+
+The teacher saw both earlier questions and keys. The Version 3 written response showed the matching rubric and two complete factorization tasks. The teacher saved 2/2 for the explanation. The student saw the grade and feedback after reopening the lesson. The teacher key remained private. These local examples test delivery only. They are not school results.
+
+The final course runs passed 16,070 tests, including 6,640 AP Precalculus tests. The same six tests did not run. The three client checks for older decisions were added after the complete AP run. All 57 focused client tests then passed. The shared lesson package passed 11 tests. The 345 checks of evidence routing, access and projection agreement passed. The complete AP run initially exposed a change in how the older Guided contract stored its grade. The correction preserves the original Guided contract and excludes current draft grades from mastery. A local request timed out during a simultaneous build. The separate browser run passed.
 
 ### IM1 proof lessons and period counts on 20 December
 
@@ -340,7 +360,7 @@ I matched the 33 checks to the first lessons in the shared candidate. I used bot
 
 The teacher response panel initially showed a different date after the browser opened it. The server used 19 December. The browser used 20 December for the same attempt. Both now display the same UTC date. The signed-in check passed without a browser error. An earlier type check ran while the IM3 build replaced the server output. The complete type check passed after the build.
 
-The isolated course runs passed 16,043 tests. The totals were 732 for IM1, 529 for IM2, 8,169 for IM3 and 6,613 for AP Precalculus. Five IM3 tests did not run. They concern symbolic equivalence and viewport checks. One AP source check needs the original files. The AP mathematics rendering test exceeded its time limit during a parallel run. It passed alone and in the complete rerun. All eight shared lesson checks passed. The final IM3 revisions passed 123 focused tests. Formatting, lint, Measure doctor, type checks and the four course builds passed. The checks used local copies. They did not change school records or publish lessons.
+Before the dashboard repairs, the isolated course runs passed 16,043 tests. The totals were 732 for IM1, 529 for IM2, 8,169 for IM3 and 6,613 for AP Precalculus. Five IM3 tests did not run. They concern symbolic equivalence and viewport checks. One AP source check needs the original files. The AP mathematics rendering test exceeded its time limit during a parallel run. It passed alone and in the complete rerun. All eight initial tests for the shared lesson checks passed. The final IM3 revisions passed 123 focused tests. Formatting, lint, Measure doctor, type checks and the four course builds passed. The checks used local copies. They did not change school records or publish lessons.
 
 ### From a scored error to an earlier lesson
 
