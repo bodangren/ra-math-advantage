@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import type { ReactNode } from "react";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { Id } from "@/convex/_generated/dataModel";
@@ -278,6 +278,9 @@ describe("selected Worked lesson consumer", () => {
         phases={result.phases}
       />,
     );
+    await act(async () => {
+      await vi.dynamicImportSettled();
+    });
     expect(
       (await screen.findAllByRole("heading", { level: 3, name: "Step 1: Analyze the function" }))
         .length,
