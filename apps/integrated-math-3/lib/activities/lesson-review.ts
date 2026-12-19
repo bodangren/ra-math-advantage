@@ -120,8 +120,8 @@ export const reviewChecks = {
     hint: "Set the squared term to zero. Read the value of y at the vertex.",
   },
   discriminant: {
-    teacher:
-      "IM2 Lesson 12.6. Check the signed coefficients. Ask for b² and 4ac separately before the subtraction.",
+    earlierLesson: "IM2 Lesson 12.6",
+    teacher: "Check the signed coefficients. Ask for b² and 4ac separately before the subtraction.",
     title: "Check the discriminant",
     prompt: "Find D = b² − 4ac for 3x² − 2x − 4 = 0.",
     fields: [
@@ -178,8 +178,9 @@ export const reviewChecks = {
     hint: "Divide 6 by 8. Use opposite signs for the two coefficients.",
   },
   realCount: {
+    earlierLesson: "IM2 Lesson 12.6",
     teacher:
-      "IM2 Lesson 12.6. Check how positive, zero and negative discriminants affect the number of distinct real roots.",
+      "Check how positive, zero and negative discriminants affect the number of distinct real roots.",
     title: "Count the distinct real roots",
     prompt: "Enter the number of distinct real roots for each discriminant D.",
     fields: [
@@ -251,7 +252,7 @@ export const reviewChecks = {
       ["Value of k", 2],
       ["Value of r", 3],
     ],
-    unitHint: "IM3 Lesson 1.3. The imaginary unit i is a square root of −1. What is its square?",
+    firstHint: "IM3 Lesson 1.3. The imaginary unit i is a square root of −1. What is its square?",
     hint: "Find the largest square factor of 12. Its positive square root gives k. The remaining factor gives r.",
   },
   branches: {
@@ -265,3 +266,12 @@ export const reviewChecks = {
     hint: "The two roots have opposite signs. Square each root to check it.",
   },
 } as const;
+
+export function teacherReview(step: keyof typeof reviewChecks) {
+  const check = reviewChecks[step];
+  if (!("earlierLesson" in check)) return check.teacher;
+  const key = check.fields
+    .map(([label, answer, , exact]) => `${label} → ${exact ?? String(answer).replace(/^-/, "−")}`)
+    .join(". ");
+  return `${check.earlierLesson}. ${check.prompt} ${key}. ${check.teacher}`;
+}

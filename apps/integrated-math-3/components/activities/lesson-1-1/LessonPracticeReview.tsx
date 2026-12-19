@@ -180,9 +180,7 @@ export function LessonPracticeReview({
         : values[label] !== answer,
     );
     if (missed) {
-      setHint(
-        task === reviewChecks.imaginary && missed === task.fields[0] ? task.unitHint : task.hint,
-      );
+      setHint("firstHint" in task && missed === task.fields[0] ? task.firstHint : task.hint);
       return;
     }
     setStage(stage === "half" ? "check" : stage === "check" ? "retry" : "done");
@@ -200,6 +198,9 @@ export function LessonPracticeReview({
         <>
           {stage === "check" && step === "constant" && retry === squareRetry && (
             <p className="text-sm text-muted-foreground">IM2 Lesson 12.5 · Complete the square</p>
+          )}
+          {"earlierLesson" in task && (
+            <p className="text-sm text-muted-foreground">{task.earlierLesson}</p>
           )}
           <p>{prompt}</p>
           {task.fields.map(([label, , options]) => (

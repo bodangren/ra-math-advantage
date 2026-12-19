@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { StudentCompetencyDetailGrid } from "@/components/teacher/StudentCompetencyDetailGrid";
+import { reviewChecks } from "@/lib/activities/lesson-review";
 import type { StudentCompetencyDetail } from "@math-platform/teacher-reporting-core";
 
 const createMockDetail = (overrides = {}): StudentCompetencyDetail => ({
@@ -150,6 +151,56 @@ it.each([
     };
     render(<StudentCompetencyDetailGrid detail={detail} />);
     expect(screen.getByText(/Check for this attempt/).parentElement).toHaveTextContent(source);
+  },
+);
+
+it.each([
+  ["2.2", 5, "polyEstimate", "IM1 Lesson 4.2", "Estimated dollars per hour → 6"],
+  ["2.2", 5, "polyChange", "IM1 Lesson 4.2", "Change (million liters) → −15"],
+  ["2.2", 5, "polyElapsed", "IM1 Lesson 4.2", "Elapsed time (years) → 7"],
+  ["2.2", 5, "polyRate", "IM1 Lesson 4.2", "Rate (cm per hour) → −2.5"],
+  ["1.6", 4, "discriminant", "IM2 Lesson 12.6", "Discriminant D → 52"],
+  ["1.6", 4, "realCount", "IM2 Lesson 12.6", "D = −12 → 0"],
+  ["3.4", 1, "fnInput", "IM1 Lesson 3.2", "Output → −5"],
+  ["3.4", 1, "fnDirect", "IM1 Lesson 3.2", "Value of p(−3) → −14"],
+  ["3.4", 2, "fnYear", "IM1 Lesson 3.2", "Estimated orders → 35"],
+  ["4.3", 5, "fnConvert", "IM2 Lesson 10.4", "Root index → 5"],
+  ["4.3", 6, "fnEvenDomain", "IM2 Lesson 10.4", "Root index of x^(1/2) → 2"],
+  ["4.3", 5, "fnRoot", "IM2 Lesson 10.4", "Square of the root → 9"],
+  ["7.3", 2, "graphReciprocalSubstitute", "IM1 Lesson 3.2", "f(0) → −1"],
+  ["7.3", 3, "graphCostTable", "IM1 Lesson 3.2", "C at n = 10 ($ per book) → 37"],
+  ["9.2", 1, "graphSine", "IM2 Lesson 4.5", "Sine → 3/5"],
+  ["9.2", 1, "graphCosineFromLengths", "IM2 Lesson 4.5", "Cosine → 12/13"],
+  ["9.2", 1, "graphTangentFromLengths", "IM2 Lesson 4.5", "Tangent → 9/40"],
+  ["9.2", 2, "graphCosineFromRatio", "IM2 Lesson 4.5", "Cosine → 12/13"],
+  ["9.2", 2, "graphTangentFromRatio", "IM2 Lesson 4.5", "Tangent → 9/40"],
+] as const)(
+  "shows the student check and key for %s Example %i, %s",
+  (lesson, example, review, source, key) => {
+    const detail = {
+      ...createMockDetail({ competencies: [] }),
+      history: [
+        {
+          lesson,
+          example,
+          review,
+          attempt: 1,
+          score: 1,
+          maxScore: 2,
+          at: Date.UTC(2026, 11, 19),
+          skill: reviewChecks[review].title,
+          standards: [],
+        },
+      ],
+    };
+    render(<StudentCompetencyDetailGrid detail={detail} />);
+    const advice = screen.getByText(/Check for this attempt/).parentElement;
+    expect(advice).toHaveTextContent(source);
+    expect(advice).toHaveTextContent(reviewChecks[review].prompt);
+    if (review === "polyEstimate")
+      expect(advice).toHaveTextContent("nearest whole dollar per hour");
+    expect(advice).toHaveTextContent(key);
+    expect(screen.getByText("1/2")).toBeVisible();
   },
 );
 

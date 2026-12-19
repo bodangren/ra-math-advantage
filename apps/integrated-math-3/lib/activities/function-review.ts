@@ -150,7 +150,8 @@ const variableRetry = {
 
 export const functionChecks = {
   fnInput: {
-    teacher: "Use IM1 Lesson 3.2. Ask which signed number replaces x before starting the table.",
+    earlierLesson: "IM1 Lesson 3.2",
+    teacher: "Ask which signed number replaces x before starting the table.",
     title: "Read the input",
     prompt: "Use p(x) = 2x + 3. Find the input and output for p(−4).",
     fields: [
@@ -200,7 +201,8 @@ export const functionChecks = {
     retry: polynomialRetry,
   },
   fnDirect: {
-    teacher: "Use IM1 Lesson 3.2. Check each signed term directly before comparing totals.",
+    earlierLesson: "IM1 Lesson 3.2",
+    teacher: "Check each signed term directly before comparing totals.",
     title: "Substitute into each term",
     prompt: "Check p(−3) directly for p(x) = x³ − 4x + 1.",
     fields: [
@@ -224,7 +226,8 @@ export const functionChecks = {
     retry: polynomialRetry,
   },
   fnYear: {
-    teacher: "Use IM1 Lesson 3.2. Check the time origin before the arithmetic.",
+    earlierLesson: "IM1 Lesson 3.2",
+    teacher: "Check the starting year before the arithmetic.",
     title: "Find a model input",
     prompt:
       "The input t counts years since 2014. A store models orders by N(t) = 4t + 7. Find the input and estimate the orders for 2021.",
@@ -461,7 +464,8 @@ export const functionChecks = {
     retry: powerRetry,
   },
   fnConvert: {
-    teacher: "Use IM2 Lesson 10.4. Separate the root index from the power.",
+    earlierLesson: "IM2 Lesson 10.4",
+    teacher: "Separate the root index from the power.",
     title: "Convert a rational exponent",
     prompt: "Write 32^(3/5) as an indexed root of 32 raised to a power.",
     fields: [
@@ -472,7 +476,8 @@ export const functionChecks = {
     retry: powerRetry,
   },
   fnRoot: {
-    teacher: "Use IM2 Lesson 10.5. Check the positive fourth root before raising it to a power.",
+    earlierLesson: "IM2 Lesson 10.4",
+    teacher: "Check the positive fourth root before raising it to a power.",
     title: "Evaluate a fourth root",
     prompt: "Find the principal fourth root of 81. Then square that root.",
     fields: [
@@ -525,15 +530,17 @@ export const functionChecks = {
     retry: variableRetry,
   },
   fnEvenDomain: {
-    teacher:
-      "Use IM2 Lesson 10.4. Check the even root in the original product before combining powers.",
+    earlierLesson: "IM2 Lesson 10.4",
+    teacher: "Check the even root in the original product before combining powers.",
     title: "Check both factors",
-    prompt: "Find the real domain of x^(1/3) · x^(1/2).",
+    prompt: "Give the root index for x^(1/2). Find the real domain of x^(1/3) · x^(1/2).",
     fields: [
+      ["Root index of x^(1/2)", 2],
       ["Is −8 allowed?", "No", yesNo],
       ["Is zero allowed?", "Yes", yesNo],
       ["Domain of the product", "Nonnegative numbers", domains],
     ],
+    firstHint: "Use the denominator of the exponent as the root index.",
     hint: "Both factors must have real values. The square root limits the inputs.",
     retry: variableRetry,
   },

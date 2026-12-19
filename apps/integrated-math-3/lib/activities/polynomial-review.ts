@@ -227,37 +227,42 @@ export const polynomialChecks = {
     retry: rateRetry,
   },
   polyEstimate: {
-    teacher:
-      "Use IM1 Lesson 4.2 to read both endpoints. Ask for the estimated vertical change over the full horizontal change.",
+    earlierLesson: "IM1 Lesson 4.2",
+    teacher: "Check both endpoints. Ask for the vertical change over the horizontal change.",
     title: "Estimate the slope",
     prompt:
-      "A graph of cost in dollars against hours has endpoints near (1, 20) and (6, 49). Which estimate is closest to the average rate?",
+      "A graph of cost in dollars against hours has endpoints (1, 20) and (6, 49). Estimate the average rate to the nearest whole dollar per hour.",
     fields: [["Estimated dollars per hour", "6", ["1", "6", "29", "49"]]],
     hint: "Estimate the change in cost and divide by the change in hours.",
     retry: rateRetry,
   },
   polyChange: {
+    earlierLesson: "IM1 Lesson 4.2",
     teacher: "Ask for the final output minus the starting output. Keep its sign and its units.",
     title: "Find a signed change",
-    prompt: "A reservoir falls from 83 to 68 million liters. Find the signed change.",
+    prompt:
+      "A graph shows reservoir volume in millions of liters against time in days. Find the signed volume change from (2, 83) to (7, 68).",
     fields: [["Change (million liters)", -15]],
     hint: "Subtract the starting volume from the final volume.",
     retry: rateRetry,
   },
   polyElapsed: {
+    earlierLesson: "IM1 Lesson 4.2",
     teacher:
       "Ask for the difference between the endpoint times. Counting all year labels includes an extra endpoint.",
     title: "Measure elapsed time",
-    prompt: "A survey ran from the start of 2014 to the start of 2021. How many years passed?",
+    prompt:
+      "A graph shows enrollment by year. The endpoints are (2014, 530) and (2021, 670). How many years passed between the measurements?",
     fields: [["Elapsed time (years)", 7]],
     hint: "Subtract the starting year from the ending year.",
     retry: rateRetry,
   },
   polyRate: {
+    earlierLesson: "IM1 Lesson 4.2",
     teacher:
-      "Use IM1 Lesson 4.2 to check the change in output divided by the change in input. Ask for the units of the quotient.",
+      "Check the change in output divided by the change in input. Ask for the units of the quotient.",
     title: "Compute the average rate",
-    prompt: "The water level changed by −15 cm over 6 hours. Find its average rate of change.",
+    prompt: "A water level graph falls 15 cm over 6 hours. Find its signed average rate of change.",
     fields: [["Rate (cm per hour)", -2.5]],
     hint: "Divide the signed height change by the time interval.",
     retry: rateRetry,

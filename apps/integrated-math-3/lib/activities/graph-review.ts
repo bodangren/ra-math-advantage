@@ -111,21 +111,33 @@ const triangleRatioRetry = {
     "The opposite leg is 3. The adjacent leg is 2√10. Keep the same reference angle for each ratio.",
 } as const;
 
+// Accept equivalent numeric answers. Show teachers the exact fraction.
+function ratioField(label: string, numerator: number, denominator: number) {
+  return [label, numerator / denominator, undefined, `${numerator}/${denominator}`] as const;
+}
+
 const cosineCheck = {
-  teacher: "Check the adjacent leg and the hypotenuse from the reference angle.",
+  earlierLesson: "IM2 Lesson 4.5",
+  teacher: "Check the adjacent leg first. Then check the denominator of the ratio.",
   title: "Find cosine",
   prompt:
-    "A right triangle has a leg next to θ of length 12 and a hypotenuse of length 13. The opposite leg has length 5. Find cos θ as a fraction.",
-  fields: [["Cosine", 12 / 13]],
+    "Triangle PQR has a right angle at R. PR = 12, QR = 5 and PQ = 13. Name the leg adjacent to P. Find cos P as a fraction.",
+  fields: [["Adjacent leg", "PR", ["PQ", "QR", "PR"]], ratioField("Cosine", 12, 13)],
+  firstHint: "The adjacent leg meets angle P and the right angle.",
   hint: "Divide the adjacent leg by the hypotenuse.",
 } as const;
 
 const tangentCheck = {
+  earlierLesson: "IM2 Lesson 4.5",
   teacher: "Check which leg goes in the numerator. Tangent uses the two legs.",
   title: "Find tangent",
   prompt:
-    "Relative to θ, the opposite leg is 9 and the adjacent leg is 40. Find tan θ as a fraction.",
-  fields: [["Tangent", 9 / 40]],
+    "Triangle XYZ has a right angle at Y. XY = 40, YZ = 9 and XZ = 41. Name the opposite and adjacent legs for X. Find tan X as a fraction.",
+  fields: [
+    ["Opposite and adjacent legs", "YZ and XY", ["XY and YZ", "YZ and XY", "YZ and XZ"]],
+    ratioField("Tangent", 9, 40),
+  ],
+  firstHint: "The opposite leg is across from X. The adjacent leg meets X and the right angle.",
   hint: "Divide the opposite leg by the adjacent leg.",
 } as const;
 
@@ -283,6 +295,7 @@ export const graphChecks = {
     retry: reciprocalRetry,
   },
   graphReciprocalSubstitute: {
+    earlierLesson: "IM1 Lesson 3.2",
     teacher: "Ask the student to show the denominator at each input before adding the shift.",
     title: "Calculate values on both branches",
     prompt: "Evaluate f(x) = −4/(x + 1) + 3 at x = −3 and x = 0.",
@@ -389,6 +402,7 @@ export const graphChecks = {
     retry: costRetry,
   },
   graphCostTable: {
+    earlierLesson: "IM1 Lesson 3.2",
     teacher:
       "Check that the student divides the fixed cost by the number of items before adding the cost per item.",
     title: "Fill two average-cost entries",
@@ -422,11 +436,13 @@ export const graphChecks = {
     retry: triangleLengthsRetry,
   },
   graphSine: {
+    earlierLesson: "IM2 Lesson 4.5",
     teacher: "Check the opposite leg from the reference angle before choosing the ratio.",
     title: "Find sine",
     prompt:
-      "Relative to θ, the opposite leg is 12, the adjacent leg is 16 and the hypotenuse is 20. Find sin θ as a fraction.",
-    fields: [["Sine", 3 / 5]],
+      "Triangle ABC has a right angle at C. BC = 12, AC = 16 and AB = 20. Name the leg opposite A. Find sin A as a fraction.",
+    fields: [["Opposite leg", "BC", ["BC", "AB", "AC"]], ratioField("Sine", 3, 5)],
+    firstHint: "The opposite leg does not touch angle A.",
     hint: "Divide the opposite leg by the hypotenuse.",
     retry: triangleLengthsRetry,
   },

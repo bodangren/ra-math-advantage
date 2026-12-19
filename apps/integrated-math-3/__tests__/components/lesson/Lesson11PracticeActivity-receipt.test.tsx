@@ -1,6 +1,8 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { Lesson11PracticeActivity } from "@/components/activities/lesson-1-1/Lesson11PracticeActivity";
+import { LessonPracticeReview } from "@/components/activities/lesson-1-1/LessonPracticeReview";
+import { reviewChecks } from "@/lib/activities/lesson-review";
 
 import { lesson15Examples } from "@/curriculum/lesson-1-5-revised";
 
@@ -20,6 +22,87 @@ const fields = [
 ];
 
 describe("lesson practice receipt", () => {
+  it.each([
+    ["polyEstimate", "IM1 Lesson 4.2"],
+    ["polyChange", "IM1 Lesson 4.2"],
+    ["polyElapsed", "IM1 Lesson 4.2"],
+    ["polyRate", "IM1 Lesson 4.2"],
+    ["discriminant", "IM2 Lesson 12.6"],
+    ["realCount", "IM2 Lesson 12.6"],
+    ["fnInput", "IM1 Lesson 3.2"],
+    ["fnDirect", "IM1 Lesson 3.2"],
+    ["fnYear", "IM1 Lesson 3.2"],
+    ["fnConvert", "IM2 Lesson 10.4"],
+    ["fnEvenDomain", "IM2 Lesson 10.4"],
+    ["fnRoot", "IM2 Lesson 10.4"],
+    ["graphReciprocalSubstitute", "IM1 Lesson 3.2"],
+    ["graphCostTable", "IM1 Lesson 3.2"],
+    ["graphSine", "IM2 Lesson 4.5"],
+    ["graphCosineFromLengths", "IM2 Lesson 4.5"],
+    ["graphTangentFromLengths", "IM2 Lesson 4.5"],
+    ["graphCosineFromRatio", "IM2 Lesson 4.5"],
+    ["graphTangentFromRatio", "IM2 Lesson 4.5"],
+  ] as const)("names the earlier lesson only during the %s check", (step, lesson) => {
+    const parts = [{ partId: "square-count", isCorrect: false }];
+    render(<LessonPracticeReview step={step} parts={parts} />);
+    expect(screen.getByText(lesson)).toBeVisible();
+    expect(screen.getByText(reviewChecks[step].prompt)).toBeVisible();
+    for (const [label, value] of reviewChecks[step].fields) {
+      fireEvent.change(screen.getByLabelText(label), { target: { value: String(value) } });
+    }
+    fireEvent.click(screen.getByRole("button", { name: "Check step" }));
+    expect(screen.getByRole("button", { name: "Check solution" })).toBeVisible();
+    expect(screen.queryByText(lesson)).toBeNull();
+  });
+
+  it.each([
+    "polyPlot",
+    "polyDirection",
+    "rootType",
+    "fnMultiply",
+    "fnRewrite",
+    "graphCostPlot",
+    "graphReciprocalVertical",
+    "graphAdjacentFromRatio",
+    "graphSecantFromLengths",
+    "graphCosecantFromRatio",
+  ] as const)("does not infer a prior course from a different operation in %s", (step) => {
+    render(<LessonPracticeReview step={step} parts={receipt.parts} />);
+    expect(screen.queryByText(/IM[12] Lesson/)).toBeNull();
+  });
+
+  it("checks the reference leg separately from the ratio and keeps the original score", async () => {
+    const submit = vi.fn().mockResolvedValue({ ...receipt, review: "graphCosineFromRatio" });
+    render(
+      <Lesson11PracticeActivity
+        activityId="cosine"
+        mode="practice"
+        fields={fields}
+        onSubmit={submit}
+      />,
+    );
+    for (const field of fields)
+      fireEvent.change(screen.getByLabelText(field.label), { target: { value: "4" } });
+    fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+    const panel = within(await screen.findByRole("region", { name: "Extra practice" }));
+    const button = panel.getByRole("button", { name: "Check step" });
+    const leg = panel.getByLabelText("Adjacent leg");
+    const ratio = panel.getByLabelText("Cosine");
+    expect(panel.queryByText(/12\/13/)).toBeNull();
+    fireEvent.change(leg, { target: { value: "QR" } });
+    fireEvent.change(ratio, { target: { value: "5/13" } });
+    fireEvent.click(button);
+    expect(panel.getByRole("status")).toHaveTextContent(/meets angle P/);
+    fireEvent.change(leg, { target: { value: "PR" } });
+    fireEvent.click(button);
+    expect(panel.getByRole("status")).toHaveTextContent(/Divide the adjacent leg/);
+    fireEvent.change(ratio, { target: { value: "12/13" } });
+    fireEvent.click(button);
+    expect(panel.getByRole("heading")).toHaveTextContent("Find five more ratios from sine");
+    expect(screen.getByText("Score 1 of 2")).toBeVisible();
+    expect(submit).toHaveBeenCalledOnce();
+  });
+
   it("displays the grade from the submission response", async () => {
     const submit = vi.fn().mockResolvedValue(receipt);
     render(

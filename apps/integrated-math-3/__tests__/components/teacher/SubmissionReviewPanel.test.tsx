@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { SubmissionReviewPanel } from "@/components/teacher/SubmissionReviewPanel";
+import { reviewChecks } from "@/lib/activities/lesson-review";
 import type {
   SubmissionEvidence,
   DeterministicErrorSummary,
@@ -113,6 +114,41 @@ describe("SubmissionReviewPanel", () => {
     expect(screen.getByText(/IM2 Lesson 12.5/)).toHaveTextContent(/square half/i);
     expect(screen.getByText("Ungraded")).toBeInTheDocument();
     expect(screen.queryByText("Incorrect")).not.toBeInTheDocument();
+  });
+
+  it("keeps the earlier question and exact fraction apart from the scored response", () => {
+    render(
+      <SubmissionReviewPanel
+        evidence={{
+          ...mockPracticeEvidence,
+          review: "graphCosineFromLengths",
+          submissionData: { parts: [{ partId: "cosine", rawAnswer: "8/11", isCorrect: false }] },
+        }}
+        errorSummary={null}
+        isOpen
+      />,
+    );
+    const guidance = screen.getByText(/IM2 Lesson 4\.5/);
+    expect(guidance).toHaveTextContent(reviewChecks.graphCosineFromLengths.prompt);
+    expect(guidance).toHaveTextContent("Adjacent leg → PR");
+    expect(guidance).toHaveTextContent("Cosine → 12/13");
+    expect(guidance).not.toHaveTextContent("0.923");
+    expect(screen.getByText("8/11")).toBeVisible();
+  });
+
+  it("does not select a check from the title or part name of a quiz", () => {
+    render(
+      <SubmissionReviewPanel
+        evidence={{
+          ...mockPracticeEvidence,
+          activityTitle: "Lesson 9.2 quiz",
+          submissionData: { parts: [{ partId: "cosine", rawAnswer: "8/11", isCorrect: false }] },
+        }}
+        errorSummary={null}
+        isOpen
+      />,
+    );
+    expect(screen.queryByText(/Suggested prerequisite check|IM2 Lesson/)).toBeNull();
   });
 
   it("asks the teacher to check i² before assigning review for a missed radicand", () => {
@@ -277,6 +313,20 @@ describe("SubmissionReviewPanel", () => {
 
       expect(screen.getByText(/Score: 1\/2/i)).toBeInTheDocument();
       expect(screen.getByText(/Attempt 1/i)).toBeInTheDocument();
+    });
+
+    it("uses the same UTC date as the competency history across local midnight", () => {
+      render(
+        <SubmissionReviewPanel
+          evidence={{ ...mockPracticeEvidence, submittedAt: "2026-04-15T01:30:00+08:00" }}
+          errorSummary={null}
+          isOpen
+        />,
+      );
+      expect(screen.getByText("2026-04-14 UTC")).toHaveAttribute(
+        "datetime",
+        "2026-04-14T17:30:00.000Z",
+      );
     });
   });
 

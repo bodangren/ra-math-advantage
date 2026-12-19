@@ -2,7 +2,7 @@
 
 import type { LessonPracticeReceipt } from "@/lib/activities/submission";
 import { WrittenReview } from "@/components/activities/lesson-1-1/WrittenReview";
-import { reviewChecks } from "@/lib/activities/lesson-review";
+import { teacherReview } from "@/lib/activities/lesson-review";
 import { useState } from "react";
 import { WrittenPracticeResponses } from "@/components/teacher/WrittenPracticeResponses";
 import type {
@@ -51,6 +51,8 @@ export function SubmissionReviewPanel({
   if (!evidence) {
     return <div data-testid="teacher-submission-review" />;
   }
+  const submitted = new Date(evidence.submittedAt);
+  const submittedAt = Number.isFinite(submitted.getTime()) ? submitted.toISOString() : null;
 
   const handleReviewClick = () => {
     if (onOpenReview) {
@@ -89,7 +91,7 @@ export function SubmissionReviewPanel({
             {evidence.review && (
               <div className="rounded-lg border p-3">
                 <h5 className="font-medium">Suggested prerequisite check</h5>
-                <p>{reviewChecks[evidence.review].teacher}</p>
+                <p>{teacherReview(evidence.review)}</p>
                 <p className="text-sm">
                   Confirm the difficulty before assigning review. Then ask the student to try a new
                   problem.
@@ -293,7 +295,7 @@ export function SubmissionReviewPanel({
               <div className="flex items-center gap-3 text-sm text-muted-foreground mt-1">
                 <span>Attempt {evidence.attemptNumber ?? 1}</span>
                 {renderScore()}
-                <span>{new Date(evidence.submittedAt).toLocaleDateString()}</span>
+                {submittedAt && <time dateTime={submittedAt}>{submittedAt.slice(0, 10)} UTC</time>}
               </div>
             </div>
           </div>
