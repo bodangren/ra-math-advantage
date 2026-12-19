@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { chromium } from "@playwright/test";
 
@@ -100,11 +101,11 @@ test("keep course evidence, standards and test windows separate", async (t) => {
   await t.test("avoid double counting broader statistics standards", async () => {
     await tab("Student progress");
     for (const part of ["6.SP.B.5c", "6.SP.B.5d"]) {
-      await page.fill("textarea", "6.SP.B.5 D M\n" + part + " D M");
+      await page.getByLabel("Standard results").fill("6.SP.B.5 D M\n" + part + " D M");
       await tab("Summarize evidence");
       assert.match(await page.locator("output").innerText(), /broader code/);
     }
-    await page.fill("textarea", "6.SP.B.5c D M\n6.SP.B.5d U M");
+    await page.getByLabel("Standard results").fill("6.SP.B.5c D M\n6.SP.B.5d U M");
     await tab("Summarize evidence");
     assert.match(
       await page.locator("output").innerText(),
@@ -389,4 +390,186 @@ test("show the reason for every conditional check without treating methods as pr
   await page.locator('[data-from="8"] [data-row="8"]').click();
   assert.equal(await page.inputValue("#search"), "8");
   assert.equal(await page.locator("#list details[open]").count(), 1);
+});
+
+test("review IM3 evidence with distinct periods and preserve manual decisions", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", { name: "Student progress", exact: true }).click();
+  await page.getByText("Review IM3 work", { exact: true }).click({ timeout: 2500 });
+  const credit = JSON.parse(
+    readFileSync(
+      new URL(
+        "../../../apps/integrated-math-3/curriculum/skill-graph/im3-independent-practice-credit.json",
+        import.meta.url,
+      ),
+      "utf8",
+    ),
+  );
+  const taskRows = (task, at, attempt = 1, score = 3, max = 3) => {
+    const [lesson, example] = task.split("-");
+    return credit.standards[credit.assigned[task]].map(({ code, scope, plus }) =>
+      [at, lesson, example, attempt, score, max, code, scope, plus ? 1 : 0].join("\t"),
+    );
+  };
+  const pull = (label) => page.getByLabel(label, { exact: true });
+  const evidence = pull("IM3 evidence rows");
+  const message = page.locator("#im3-message");
+  const list = page.locator("#im3-review-list");
+  const use = page.getByRole("button", { name: "Summarize reviewed decisions", exact: true });
+  const inspect = page.getByRole("button", { name: "Review pasted evidence", exact: true });
+  const standard = (code) => list.locator('[data-im3-code="' + code + '"]');
+  const decide = (code, period) => standard(code).getByLabel(period + " decision", { exact: true });
+
+  await pull("Earlier cutoff (UTC)").fill("2026-12-01");
+  await pull("Current cutoff (UTC)").fill("2026-12-15");
+  const earlier = taskRows("1.5-8", "2026-12-01T23:59:59.999Z");
+  const current = taskRows("1.5-8", "2026-12-02T00:00:00.000Z", 2, 2);
+  const after = taskRows("1.5-8", "2026-12-16T00:00:00.000Z", 3);
+  const fixture = [
+    ...earlier,
+    ...earlier,
+    ...taskRows("5.5-1", "2026-12-01T12:00:00.000Z"),
+    ...taskRows("9.6-1", "2026-11-29T10:00:00.000Z"),
+    ...current,
+    ...taskRows("1.6-3", "2026-12-15T23:59:59.999Z", 1, 0),
+    ...after,
+  ].join("\n");
+  await evidence.fill(fixture);
+  await inspect.click();
+  assert.match(await message.innerText(), /4 tasks · 5 attempts/);
+  assert.match(await message.innerText(), /2 duplicate rows/);
+  assert.match(await message.innerText(), /1 attempt after the current cutoff/);
+  assert.match(await standard("N-CN.C.7").innerText(), /Attempt 1.*3\/3.*Direct/s);
+  assert.match(await standard("N-CN.C.7").innerText(), /Attempt 2.*2\/3.*Direct/s);
+  assert.doesNotMatch(await standard("N-CN.C.7").innerText(), /Attempt 3/);
+  assert.match(await standard("A-REI.B.4b").innerText(), /Component/);
+  assert.match(await standard("A-REI.B.4b").innerText(), /0\/3.*Direct/s);
+  assert.equal(await decide("S-ID.B.6", "Earlier").count(), 0);
+  assert.match(await standard("S-ID.B.6").innerText(), /subpart/);
+  assert.equal(await decide("S-ID.B.6a", "Earlier").count(), 1);
+  assert.equal(await decide("A-REI.B.4b", "Earlier").locator('option[value="M"]').count(), 0);
+  assert.equal(await decide("A-REI.B.4b", "Current").locator('option[value="M"]').count(), 1);
+  assert.equal(await decide("N-CN.C.7", "Earlier").inputValue(), "U");
+  assert.equal(await decide("N-CN.C.7", "Current").inputValue(), "U");
+  assert.equal(await decide("F-BF.B.3", "Current").locator("option").count(), 1);
+
+  const manual = pull("Standard results");
+  await manual.fill("F-IF.B.6 D M");
+  await page.getByRole("button", { name: "Summarize evidence", exact: true }).click();
+  assert.match(await page.locator("#standard-summary").innerText(), /1 gained/);
+  await decide("N-CN.C.7", "Earlier").selectOption("D");
+  await decide("N-CN.C.7", "Current").selectOption("M");
+  await decide("F-BF.B.3", "Earlier").selectOption("M");
+  await use.click();
+  assert.equal(await manual.inputValue(), "F-IF.B.6 D M");
+  assert.match(await page.locator("#standard-summary").innerText(), /N-CN.C.7\s+D → M/);
+  assert.match(await page.locator("#standard-summary").innerText(), /A-REI.B.4b\s+U → U/);
+  await pull("Temporary student key (optional)").fill("case_1");
+  const exportBox = pull("Rows for score comparison");
+  const decisionRows = await exportBox.inputValue();
+  assert.match(decisionRows, /case_1\t2026-12-01\tN-CN.C.7\tD/);
+  assert.match(decisionRows, /case_1\t2026-12-15\tN-CN.C.7\tM/);
+  assert.match(decisionRows, /case_1\t2026-12-15\tA-REI.B.4b\tU/);
+  assert.doesNotMatch(decisionRows, /\tS-ID\.B\.6\t/);
+  await pull("Temporary student key (optional)").fill("bad key");
+  assert.equal(await exportBox.inputValue(), "");
+  await pull("Earlier cutoff (UTC)").fill("2026-12-03");
+  assert.equal(await list.locator("select").count(), 0);
+  assert.equal(await exportBox.inputValue(), "");
+  assert.equal(await page.locator("#standard-summary").innerText(), "");
+  assert.equal(await manual.inputValue(), "F-IF.B.6 D M");
+  await page.getByRole("button", { name: "Clear IM3 review", exact: true }).click();
+  assert.equal(await evidence.inputValue(), "");
+  assert.equal(await pull("Current cutoff (UTC)").inputValue(), "");
+  assert.equal(await manual.inputValue(), "F-IF.B.6 D M");
+
+  const fixtureAll = Object.keys(credit.assigned).flatMap((task) =>
+    taskRows(task, "2026-01-01T00:00:00.000Z"),
+  );
+  assert.equal(fixtureAll.length, 289);
+  await pull("Earlier cutoff (UTC)").fill("2026-12-01");
+  await pull("Current cutoff (UTC)").fill("2026-12-15");
+  await evidence.fill(fixtureAll.join("\n"));
+  await inspect.click();
+  assert.match(await message.innerText(), /201 tasks · 201 attempts · 289 standard links/);
+  assert.equal(await list.locator("[data-im3-code]").count(), 66);
+  await pull("Temporary student key (optional)").fill("case_1");
+  await evidence.fill(earlier.join("\n"));
+  await inspect.click();
+  assert.ok((await list.locator("select").count()) > 0);
+  assert.equal(await pull("Temporary student key (optional)").inputValue(), "");
+  assert.equal(await exportBox.inputValue(), "");
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+
+  await page.getByRole("button", { name: "Score comparison", exact: true }).click();
+  await page.locator("#match").click();
+  await page.locator("#pick").selectOption("IM3 · Functions");
+  await page.locator("#scope").fill("F-BF.B.3");
+  await page.locator("#scores").fill("case_1,2026-12-10,IM3,1.1,Fall,Functions,210");
+  await page.locator("#work").fill(decisionRows);
+  await page.locator("#calc").click();
+  assert.match(
+    await page.locator("output").innerText(),
+    /0 excluded tests · .*1 pair\. Use at least three matched pairs/,
+  );
+});
+
+test("reject invalid IM3 fields and conflicting attempts before showing decisions", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", { name: "Student progress", exact: true }).click();
+  await page.getByText("Review IM3 work", { exact: true }).click({ timeout: 2500 });
+  const pull = (label) => page.getByLabel(label, { exact: true });
+  const evidence = pull("IM3 evidence rows");
+  const inspect = page.getByRole("button", { name: "Review pasted evidence", exact: true });
+  await pull("Earlier cutoff (UTC)").fill("2026-12-01");
+  await pull("Current cutoff (UTC)").fill("2026-12-15");
+  const valid = "2026-12-01T23:59:59.999Z\t1.5\t8\t1\t3\t3\tN-CN.C.7\tdirect\t0";
+  const replace = (column, replacement) =>
+    valid
+      .split("\t")
+      .map((cell, index) => (index === column ? replacement : cell))
+      .join("\t");
+  for (const wrong of [
+    valid + "\tpersonal data",
+    valid.replaceAll("\t", ","),
+    replace(0, "2026-12-01"),
+    replace(0, "2026-02-29T00:00:00.000Z"),
+    replace(0, "2026-12-01T01:00:00.000+01:00"),
+    replace(1, "1.05"),
+    replace(2, "88"),
+    replace(3, "0"),
+    replace(3, "9007199254740992"),
+    replace(4, "-1"),
+    replace(4, "4"),
+    replace(4, "3.0"),
+    replace(5, "0"),
+    replace(6, "missing"),
+    replace(6, "F-BF.B.3"),
+    replace(7, "component"),
+    replace(8, "1"),
+    replace(8, "false"),
+  ]) {
+    await evidence.fill(valid + "\n" + wrong);
+    await inspect.click();
+    assert.match(await page.locator("#im3-message").innerText(), /Check evidence row 2/);
+    assert.equal(await page.locator("#im3-review-list select").count(), 0);
+  }
+  for (const conflict of [replace(0, "2026-12-01T21:00:00.000Z"), replace(4, "2")]) {
+    await evidence.fill(valid + "\n" + conflict);
+    await inspect.click();
+    assert.match(
+      await page.locator("#im3-message").innerText(),
+      /Conflicting attempt on evidence row 2/,
+    );
+  }
+  await evidence.fill(valid);
+  await pull("Current cutoff (UTC)").fill("2026-12-01");
+  await inspect.click();
+  assert.match(await page.locator("#im3-message").innerText(), /earlier cutoff must precede/i);
 });

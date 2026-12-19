@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { StudentCompetencyDetailGrid } from "@/components/teacher/StudentCompetencyDetailGrid";
 import type { StudentCompetencyDetail } from "@math-platform/teacher-reporting-core";
@@ -184,8 +184,8 @@ it("shows dated evidence even without a whole-standard score and filters by stra
       },
     ],
   };
-  render(<StudentCompetencyDetailGrid detail={detail} />);
-  expect(screen.getByText(/2026-12-19/)).toBeVisible();
+  const { rerender } = render(<StudentCompetencyDetailGrid detail={detail} />);
+  expect(screen.getByText("2026-12-19", { selector: "time" })).toBeVisible();
   expect(screen.getByText("6/7")).toBeVisible();
   expect(screen.getByText(/IM2 Lesson 12.5/)).toBeVisible();
   expect(screen.getByText(/A-REI.B.4b · Component/)).toBeVisible();
@@ -195,7 +195,67 @@ it("shows dated evidence even without a whole-standard score and filters by stra
     "href",
     expect.stringContaining("cursor=older"),
   );
+  fireEvent.click(screen.getByText("Copy Common Core evidence"));
+  const transfer = screen.getByLabelText("Common Core evidence text");
+  expect(transfer).toHaveAttribute("readonly");
+  expect(screen.getByText(/only this page and the current strand filter/i)).toBeVisible();
+  const expected = [
+    "2026-12-19T00:00:00.000Z\t1.5\t8\t1\t6\t7\tN-CN.C.7\tdirect\t0",
+    "2026-12-19T00:00:00.000Z\t1.5\t8\t1\t6\t7\tA-REI.B.4b\tcomponent\t0",
+    "2026-12-18T00:00:00.000Z\t4.5\t2\t1\t2\t2\tF-TF.B.6\tdirect\t1",
+  ];
+  expect(transfer).toHaveValue(expected.join("\n"));
   fireEvent.change(screen.getByLabelText("Strand on this page"), { target: { value: "Algebra" } });
   expect(screen.queryByText("Interpret the graph")).toBeNull();
   expect(screen.getByText("Solve a nonreal quadratic")).toBeVisible();
+  expect(transfer).toHaveValue(expected[1]);
+  rerender(<StudentCompetencyDetailGrid detail={{ ...detail, history: [detail.history[1]] }} />);
+  expect(transfer).toHaveValue(expected[2]);
+});
+
+it("copies the exact text and keeps it selectable when the clipboard fails", async () => {
+  const writeText = vi.fn<(value: string) => Promise<void>>();
+  writeText.mockResolvedValueOnce(undefined).mockRejectedValueOnce(new Error("Clipboard denied"));
+  vi.stubGlobal("navigator", Object.create(navigator, { clipboard: { value: { writeText } } }));
+  try {
+    const detail = {
+      ...createMockDetail(),
+      history: [
+        {
+          lesson: "1.5",
+          example: 4,
+          attempt: 2,
+          score: 0,
+          maxScore: 3,
+          at: Date.UTC(2026, 11, 19, 14, 2, 5, 123),
+          skill: "Private free text",
+          standards: [{ code: "A-REI.B.4b", scope: "component" }],
+        },
+      ],
+    };
+    render(<StudentCompetencyDetailGrid detail={detail} />);
+    fireEvent.click(screen.getByText("Copy Common Core evidence"));
+    const copy = screen.getByRole("button", { name: "Copy evidence text" });
+    const transfer = screen.getByLabelText("Common Core evidence text");
+    const expected = "2026-12-19T14:02:05.123Z\t1.5\t4\t2\t0\t3\tA-REI.B.4b\tcomponent\t0";
+    fireEvent.click(copy);
+    expect(await screen.findByText("Evidence text copied.")).toBeVisible();
+    expect(writeText).toHaveBeenCalledWith(expected);
+    fireEvent.click(copy);
+    expect(await screen.findByText("Select and copy the evidence text below.")).toBeVisible();
+    expect(transfer).toHaveValue(expected);
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
+
+it("omits the transfer control when this page has no linked work", () => {
+  render(
+    <StudentCompetencyDetailGrid
+      detail={{ ...createMockDetail(), history: [], nextCursor: "older" }}
+    />,
+  );
+  expect(screen.getByText("No linked Independent work on this page.")).toBeVisible();
+  expect(screen.queryByText("Copy Common Core evidence")).not.toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Older work" })).toBeVisible();
 });

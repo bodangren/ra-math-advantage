@@ -60453,22 +60453,314 @@
 
     const codeOf = (s) => s.toUpperCase().replace(/^HS(?=[A-Z]-)/, "");
     const standardsByCode = new Map(db.standards.map((r) => [codeOf(r["Common Core"]), r]));
+    const validDate = (s) =>
+      /^\d{4}-\d\d-\d\d$/.test(s) &&
+      Number.isFinite(Date.parse(s)) &&
+      new Date(s).toISOString().slice(0, 10) === s;
+    const validKey = (key) => /^[A-Za-z0-9_-]+$/.test(key);
+
+    function readIm3Evidence(text) {
+      const assignments = new Map();
+      for (const skill of db.skills) {
+        const examples = skill["IM3 Independent examples"];
+        if (!examples) continue;
+        const scopes = new Map();
+        for (const [scope, column] of [
+          ["direct", "Direct Common Core"],
+          ["component", "Component Common Core"],
+        ]) {
+          for (const code of skill[column].split(" | ").filter(Boolean))
+            scopes.set(codeOf(code), scope);
+        }
+        for (const example of examples.split(" | ")) assignments.set(example, scopes);
+      }
+      const attempts = new Map();
+      const integer = (value) =>
+        /^(0|[1-9]\d*)$/.test(value) && Number.isSafeInteger(Number(value));
+      let duplicates = 0;
+      for (const [index, line] of text.split(/\r?\n/).entries()) {
+        if (!line.trim()) continue;
+        const cells = line.split("\t");
+        const [at, lesson, example, ordinal, score, max, rawCode, scope, plus] = cells;
+        const time = Date.parse(at);
+        const task = lesson + "-" + example;
+        const code = codeOf(rawCode ?? "");
+        const standard = standardsByCode.get(code);
+        if (
+          cells.length !== 9 ||
+          !Number.isFinite(time) ||
+          time < 0 ||
+          new Date(time).toISOString() !== at ||
+          ![example, ordinal, score, max].every(integer) ||
+          Number(example) < 1 ||
+          Number(ordinal) < 1 ||
+          Number(max) < 1 ||
+          Number(score) > Number(max) ||
+          !standard ||
+          assignments.get("IM3 " + task)?.get(code) !== scope ||
+          !["direct", "component"].includes(scope) ||
+          plus !== (standard["Grade or scope"].includes("+") ? "1" : "0")
+        )
+          throw Error(
+            "Check evidence row " +
+              (index + 1) +
+              ". Use nine tab-separated fields from the IM3 teacher view.",
+          );
+        const key = task + "|" + ordinal;
+        let attempt = attempts.get(key);
+        if (!attempt) {
+          attempt = { at, time, task, ordinal, score, max, links: new Map() };
+          attempts.set(key, attempt);
+        } else if (attempt.at !== at || attempt.score !== score || attempt.max !== max) {
+          throw Error("Conflicting attempt on evidence row " + (index + 1) + ".");
+        }
+        if (attempt.links.has(code)) duplicates++;
+        else attempt.links.set(code, scope);
+      }
+      if (!attempts.size) throw Error("Paste at least one IM3 evidence row.");
+      return { attempts: [...attempts.values()].sort((a, b) => a.time - b.time), duplicates };
+    }
+
+    function im3ReviewPanel(summarize, clearReviewed) {
+      const panel = document.querySelector("#im3-review");
+      const find = (selector) => panel.querySelector(selector);
+      const form = find("form");
+      const earlier = find("#im3-earlier");
+      const current = find("#im3-current");
+      const alias = find("#im3-key");
+      const list = find("#im3-review-list");
+      const message = find("#im3-message");
+      const answers = find("#im3-answers");
+      const exportRows = find("#im3-export");
+      const keyMessage = find("#im3-key-message");
+      const quantity = (count, unit) => count + " " + unit + (count === 1 ? "" : "s");
+
+      function decisions() {
+        return [...list.querySelectorAll("[data-im3-code]")].flatMap((article) => {
+          const choices = [...article.querySelectorAll("select")];
+          if (!choices.length) return [];
+          return [[article.dataset.im3Code, ...choices.map((choice) => choice.value)]];
+        });
+      }
+
+      function updateExport() {
+        const key = alias.value.trim();
+        keyMessage.textContent =
+          key && !validKey(key) ? "Use letters, numbers, underscores or hyphens in the key." : "";
+        exportRows.value =
+          key && validKey(key)
+            ? decisions()
+                .flatMap(([code, before, after]) => [
+                  [key, earlier.value, code, before].join("\t"),
+                  [key, current.value, code, after].join("\t"),
+                ])
+                .join("\n")
+            : "";
+      }
+
+      function clearReview() {
+        list.replaceChildren();
+        message.textContent = "";
+        answers.hidden = true;
+        updateExport();
+        clearReviewed();
+      }
+
+      form.oninput = (event) => {
+        if (event.target === find("#im3-evidence")) alias.value = "";
+        clearReview();
+      };
+      alias.oninput = updateExport;
+      list.onchange = () => {
+        updateExport();
+        clearReviewed();
+      };
+      find("#im3-clear").onclick = () => {
+        form.reset();
+        alias.value = "";
+        clearReview();
+      };
+      find("#im3-use").onclick = () =>
+        summarize(
+          decisions()
+            .map((row) => row.join(" "))
+            .join("\n"),
+          "reviewed",
+        );
+      exportRows.onfocus = () => exportRows.select();
+      form.onsubmit = (event) => {
+        event.preventDefault();
+        clearReview();
+        const before = earlier.value;
+        const after = current.value;
+        if (!validDate(before) || !validDate(after) || before >= after) {
+          message.textContent =
+            "Enter both UTC dates. The earlier cutoff must precede the current cutoff.";
+          return;
+        }
+        let data;
+        try {
+          data = readIm3Evidence(find("#im3-evidence").value);
+        } catch (error) {
+          message.textContent = error.message;
+          return;
+        }
+        const earlierEnd = Date.parse(before) + 86400000;
+        const currentEnd = Date.parse(after) + 86400000;
+        const inScope = data.attempts.filter((attempt) => attempt.time < currentEnd);
+        const byCode = new Map();
+        let linkCount = 0;
+        for (const attempt of inScope) {
+          for (const [code, scope] of attempt.links) {
+            if (!byCode.has(code)) byCode.set(code, [[], []]);
+            byCode.get(code)[Number(attempt.time >= earlierEnd)].push({ attempt, scope });
+            linkCount++;
+          }
+        }
+        const ignored = data.attempts.length - inScope.length;
+        message.textContent =
+          quantity(new Set(inScope.map((entry) => entry.task)).size, "task") +
+          " · " +
+          quantity(inScope.length, "attempt") +
+          " · " +
+          quantity(linkCount, "standard link") +
+          ". " +
+          quantity(data.duplicates, "duplicate row") +
+          " skipped. " +
+          quantity(ignored, "attempt") +
+          " after the current cutoff.";
+        const parents = new Set(
+          [...byCode.keys()].map((code) => codeOf(standardsByCode.get(code)["Broader code"] || "")),
+        );
+        list.innerHTML = [...byCode.entries()]
+          .sort(([a], [b]) => a.localeCompare(b))
+          .map(([code, periods]) => {
+            const standard = standardsByCode.get(code);
+            const display = esc(standard["Common Core"]);
+            const exclude = parents.has(code);
+            const body = periods
+              .map((rows, index) => {
+                const title = index === 0 ? "Earlier" : "Current";
+                const count = new Set(rows.map(({ attempt }) => attempt.task)).size;
+                const control = "im3-decision-" + display + "-" + index;
+                const items = rows
+                  .map(
+                    ({ attempt, scope }) =>
+                      "<li>" +
+                      esc(attempt.at) +
+                      " · IM3 " +
+                      esc(attempt.task) +
+                      " · Attempt " +
+                      esc(attempt.ordinal) +
+                      " · " +
+                      esc(attempt.score + "/" + attempt.max) +
+                      " · " +
+                      (scope === "direct" ? "Direct" : "Component") +
+                      "</li>",
+                  )
+                  .join("");
+                const choices = exclude
+                  ? ""
+                  : '<label for="' +
+                    control +
+                    '">' +
+                    title +
+                    ' decision</label> <select id="' +
+                    control +
+                    '"><option value="U">U · Unknown</option>' +
+                    (rows.length ? '<option value="D">D · Developing</option>' : "") +
+                    (rows.some(({ scope }) => scope === "direct")
+                      ? '<option value="M">M · Mastered</option>'
+                      : "") +
+                    "</select>";
+                return (
+                  '<p class="small">' +
+                  title +
+                  " · " +
+                  quantity(count, "task") +
+                  " · " +
+                  quantity(rows.length, "attempt") +
+                  "</p>" +
+                  (items ? '<ul class="small">' + items + "</ul>" : "<p>No imported work.</p>") +
+                  choices
+                );
+              })
+              .join("");
+            return (
+              '<article class="panel" data-im3-code="' +
+              display +
+              '"><h4>' +
+              display +
+              " · " +
+              esc(standard.Strand) +
+              (standard["Grade or scope"].includes("+") ? " (+)" : "") +
+              "</h4>" +
+              (exclude ? "<p>Use the subpart for the standard decision.</p>" : "") +
+              body +
+              "</article>"
+            );
+          })
+          .join("");
+        answers.hidden = byCode.size === 0;
+        updateExport();
+      };
+    }
+
     function student() {
-      main.innerHTML =
-        '<h2>Student progress by strand</h2><p>Use one student and two dates. Enter each standard in the planned scope once. Include unassessed standards. Omit names and identifiers.</p><div class="panel"><p>Enter a Common Core code, earlier status and current status on each line. Use M for demonstrated mastery, D for developing and U for unknown. Require verified independent evidence for M. Keep partial skills and inferred credit separate.</p><textarea aria-label="Standard results" placeholder="F-IF.B.6 D M&#10;A-REI.B.3 M M&#10;G-CO.D.13 U U" rows="6" spellcheck="false" autocomplete="off"></textarea><button class="dark" id="progress">Summarize evidence</button> <button id="clear">Clear</button><output aria-live="polite"></output></div><p>Gained means developing followed by mastery. Recheck means mastery followed by developing. Unknown status never counts as a failed attempt. Results describe the entered standards only.</p>';
-      const box = $("textarea"),
-        out = $("output"),
-        clear = () => out.replaceChildren();
+      main.innerHTML = `
+        <h2>Student progress by strand</h2>
+        <p>Use one student and two dates. Enter each standard in the planned scope once. Include unassessed standards. Omit names and identifiers.</p>
+        <div class="panel">
+          <p>Enter a Common Core code, earlier status and current status on each line. Use M for demonstrated mastery, D for developing and U for unknown. Require verified independent evidence for M. Keep partial skills and inferred credit separate.</p>
+          <textarea id="standard-results" aria-label="Standard results" placeholder="F-IF.B.6 D M&#10;A-REI.B.3 M M&#10;G-CO.D.13 U U" rows="6" spellcheck="false" autocomplete="off"></textarea>
+          <button class="dark" id="progress">Summarize evidence</button> <button id="clear">Clear</button>
+          <output id="standard-summary" aria-live="polite"></output>
+        </div>
+        <details id="im3-review">
+          <summary>Review IM3 work</summary>
+          <section class="panel">
+            <p>Copy Common Core evidence from the IM3 teacher view. Paste rows for one student. Include all relevant pages. The earlier period ends on the first date. The current period starts the next day and includes the second date. Both dates use Coordinated Universal Time (UTC).</p>
+            <form>
+              <p><label>Earlier cutoff (UTC) <input type="date" id="im3-earlier"></label></p>
+              <p><label>Current cutoff (UTC) <input type="date" id="im3-current"></label></p>
+              <label>IM3 evidence rows<textarea id="im3-evidence" rows="5" spellcheck="false" autocomplete="off"></textarea></label>
+              <button type="submit" class="dark">Review pasted evidence</button>
+              <button type="button" id="im3-clear">Clear IM3 review</button>
+            </form>
+            <p id="im3-message" role="status"></p>
+            <div id="im3-answers" hidden>
+              <p>Review the full standard before choosing M. All decisions start at U. Direct links identify work to review. Component work alone leaves M unavailable. Use manual entry for standards assessed outside these tasks.</p>
+              <div id="im3-review-list"></div>
+              <button type="button" class="dark" id="im3-use">Summarize reviewed decisions</button>
+              <p>Use a temporary anonymous key to prepare rows for Score comparison. The rows use the two cutoff dates. Copy them if the dates and decisions are correct. The score comparison uses decisions dated before the test.</p>
+              <p><label>Temporary student key (optional) <input id="im3-key" type="text" autocomplete="off" spellcheck="false"></label></p>
+              <p id="im3-key-message" role="status"></p>
+              <label>Rows for score comparison<textarea id="im3-export" rows="4" readonly spellcheck="false"></textarea></label>
+            </div>
+          </section>
+        </details>
+        <p>Gained means developing followed by mastery. Recheck means mastery followed by developing. Unknown status never counts as a failed attempt. Results describe the entered standards only.</p>`;
+      const box = $("#standard-results"),
+        out = $("#standard-summary");
+      let summarySource = "";
+      const clear = () => {
+        out.replaceChildren();
+        summarySource = "";
+      };
       box.oninput = clear;
       $("#clear").onclick = () => {
         box.value = "";
         clear();
       };
-      $("#progress").onclick = () => {
+      $("#progress").onclick = () => summarize(box.value, "manual");
+      im3ReviewPanel(summarize, () => {
+        if (summarySource === "reviewed") clear();
+      });
+      function summarize(text, source) {
         clear();
         const items = new Map(),
           groups = new Map();
-        for (const [j, line] of box.value.trim().split(/\r?\n/).entries()) {
+        for (const [j, line] of text.trim().split(/\r?\n/).entries()) {
           if (!line.trim()) continue;
           const row = line
               .trim()
@@ -60500,6 +60792,12 @@
         if (!items.size) {
           out.textContent = "Enter at least one standard.";
           return;
+        }
+        summarySource = source;
+        if (source === "reviewed") {
+          const heading = document.createElement("p");
+          heading.textContent = "Summary of reviewed IM3 decisions.";
+          out.append(heading);
         }
         for (const [strand, rows] of groups) {
           const both = rows.filter((r) => r[1] !== "U" && r[2] !== "U"),
@@ -60537,7 +60835,7 @@
             out.append(t);
           }
         }
-      };
+      }
     }
     function matchRecords() {
       const [courseId, area] = $("#pick").value.split(" · ");
@@ -60554,13 +60852,8 @@
         throw Error("Check the scope. Use distinct core codes for the selected course and area.");
       const tests = new Map(),
         seen = new Set();
-      const validDate = (s) =>
-        /^\d{4}-\d\d-\d\d$/.test(s) &&
-        Number.isFinite(Date.parse(s)) &&
-        new Date(s).toISOString().slice(0, 10) === s;
       const rows = (id) => $(id).value.split(/\r?\n/).entries();
       const split = (line) => line.split(/[,\t]/).map((c) => c.trim());
-      const validKey = (key) => /^[A-Za-z0-9_-]+$/.test(key);
       let term, year;
       for (const [i, line] of rows("#scores")) {
         if (!line.trim()) continue;
@@ -60734,7 +61027,10 @@
           v += dy * (b - y);
           w += dx * (b - y);
         }
-        if (n < 3) return say(summary + n + " pairs. Use at least three matched pairs.");
+        if (n < 3)
+          return say(
+            summary + n + (n === 1 ? " pair." : " pairs.") + " Use at least three matched pairs.",
+          );
         if (!u || !v) return say(summary + n + " pairs. Both scores must vary.");
         const r = w / Math.sqrt(u * v);
         if (!Number.isFinite(r)) return say("Check the score ranges.");
