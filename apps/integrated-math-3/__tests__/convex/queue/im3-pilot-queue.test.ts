@@ -2,6 +2,8 @@ import { describe, expect, it, vi } from "vitest";
 
 import { resolveQueueItems, type ResolvedQueueItem } from "@/convex/queue/queue";
 import {
+  buildIm3GuidedPilotSeedDocuments,
+  buildIm3PilotSeedDocuments,
   buildIm3DomainRangeGuidedSeedDocuments,
   buildIm3DomainRangeGuidedSeed2Documents,
   buildIm3DomainRangeIndependentSeedDocuments,
@@ -66,9 +68,9 @@ function makeContext(
         withIndex: vi.fn(() => ({
           first: vi.fn(async () => ({
             _id: "practice-item-1",
-            ...practiceItem,
             practiceItemId: `${practiceItem.variantKey}:pilot`,
             variantLabel: "Pilot A",
+            ...practiceItem,
           })),
         })),
       };
@@ -76,6 +78,7 @@ function makeContext(
     if (table === "learning_evidence") {
       return {
         withIndex: vi.fn((_indexName: string, indexQuery: (query: unknown) => unknown) => {
+          expect(_indexName).toBe("by_learner_node_origin");
           const queryBuilder = {
             eq: vi.fn((_field: string, value: unknown) => {
               if (_field === "nodeId") observedNodeIds.push(String(value));
@@ -83,6 +86,11 @@ function makeContext(
             }),
           };
           indexQuery(queryBuilder);
+          expect(queryBuilder.eq.mock.calls).toEqual([
+            ["learnerId", "profiles:student"],
+            ["nodeId", activity.masteryNodeId],
+            ["origin", "teacher_led"],
+          ]);
           return {
             take: vi.fn(async () => (exposure ? [{ origin: "teacher_led" }] : [])),
           };
@@ -121,80 +129,77 @@ describe("IM3 resolved practice queue identity", () => {
     });
   });
 
-  it("filters the exact pilot before exposure and injects its identity after exposure", async () => {
+  const published = {
+    nodes: [{ id: IM3_PILOT_NODE, kind: "skill", reviewStatus: "approved" }],
+    blueprints: [{ nodeId: IM3_PILOT_NODE, reviewStatus: "approved" }],
+  };
+  it.each([
+    ["guided_practice", IM3_GUIDED_PRACTICE_ACTIVITY_ID, buildIm3GuidedPilotSeedDocuments],
+    ["independent_practice", IM3_MASTERY_ADVANTAGE_ACTIVITY_ID, buildIm3PilotSeedDocuments],
+  ] as const)(
+    "checks the current %s graph identity and teacher exposure",
+    async (mode, stableActivityId, build) => {
+      const physicalId = "activities:pilot";
+      const { activity, item } = build(physicalId as never, 0);
+      const approved = {
+        ...activity,
+        _id: physicalId,
+        srsEligible: true,
+        approval: { status: "approved" },
+      };
+      const card = {
+        ...baseQueueItem.card,
+        objectiveId: IM3_PILOT_NODE,
+        variantKey: stableActivityId,
+      };
+      const queue = [{ ...baseQueueItem, card }];
+      const ctx = (exposed: boolean, changes: Record<string, unknown> = {}) =>
+        makeContext({ ...approved, ...changes }, exposed, item) as never;
+      const load = (exposed: boolean, changes?: Record<string, unknown>) =>
+        resolveQueueItems(ctx(exposed, changes), queue, "profiles:student", published);
+      expect(await load(false)).toEqual([]);
+      expect(
+        await resolveQueueItems(ctx(true), queue, "profiles:student", {
+          nodes: [],
+          blueprints: [],
+        }),
+      ).toEqual([]);
+      expect(await load(true, { approval: undefined })).toEqual([]);
+      expect(await load(true, { srsEligible: false })).toEqual([]);
+      expect(await load(true, { gradingConfig: {} })).toEqual([]);
+      expect(await load(true, { stableActivityId: stableActivityId + "-lookalike" })).toEqual([]);
+      expect(
+        await resolveQueueItems(ctx(true), [baseQueueItem], "profiles:student", published),
+      ).toEqual([]);
+      const result = await load(true);
+      expect(result).toHaveLength(1);
+      expect(result[0]?.props).toMatchObject({
+        activityId: physicalId,
+        stableActivityId,
+        masteryNodeId: IM3_PILOT_NODE,
+        srsEligible: true,
+        practiceMode: mode,
+      });
+    },
+  );
+
+  it("keeps an unrelated graph ordinary and omits an activity with a false pilot claim", async () => {
     const activity = {
       _id: "activities:pilot",
       componentKey: "graphing-explorer",
-      stableActivityId: IM3_MASTERY_ADVANTAGE_ACTIVITY_ID,
-      masteryNodeId: IM3_PILOT_NODE,
-      srsEligible: true,
-      props: { variant: "plot_from_equation", equation: "y = x^2 - 4" },
-    };
-
-    const beforeExposure = await resolveQueueItems(
-      makeContext(activity, false) as never,
-      [baseQueueItem],
-      "profiles:student",
-    );
-    expect(beforeExposure).toEqual([]);
-
-    const afterExposure = await resolveQueueItems(
-      makeContext(activity, true) as never,
-      [baseQueueItem],
-      "profiles:student",
-    );
-    expect(afterExposure[0]?.props).toMatchObject({
-      activityId: "activities:pilot",
-      stableActivityId: IM3_MASTERY_ADVANTAGE_ACTIVITY_ID,
-    });
-  });
-
-  it("filters the exact Guided pilot before exposure and injects its identity after exposure", async () => {
-    const activity = {
-      _id: "activities:pilot",
-      componentKey: "graphing-explorer",
-      stableActivityId: IM3_GUIDED_PRACTICE_ACTIVITY_ID,
-      masteryNodeId: IM3_PILOT_NODE,
+      stableActivityId: IM3_GUIDED_PRACTICE_ACTIVITY_ID + "-lookalike",
       srsEligible: true,
       props: { variant: "plot_from_equation", responseVariant: "table_graph" },
     };
-
-    const beforeExposure = await resolveQueueItems(
-      makeContext(activity, false) as never,
-      [baseQueueItem],
-      "profiles:student",
-    );
-    expect(beforeExposure).toEqual([]);
-
-    const afterExposure = await resolveQueueItems(
-      makeContext(activity, true) as never,
-      [baseQueueItem],
-      "profiles:student",
-    );
-    expect(afterExposure[0]?.props).toMatchObject({
-      activityId: "activities:pilot",
-      stableActivityId: IM3_GUIDED_PRACTICE_ACTIVITY_ID,
-      masteryNodeId: IM3_PILOT_NODE,
-      srsEligible: true,
-    });
-  });
-
-  it("keeps a Guided lookalike ordinary without pilot identity fields", async () => {
-    const activity = {
-      _id: "activities:pilot",
-      componentKey: "graphing-explorer",
-      stableActivityId: `${IM3_GUIDED_PRACTICE_ACTIVITY_ID}-lookalike`,
-      masteryNodeId: IM3_PILOT_NODE,
-      srsEligible: true,
-      props: { variant: "plot_from_equation", responseVariant: "table_graph" },
-    };
-
-    const result = await resolveQueueItems(
-      makeContext(activity, true) as never,
-      [baseQueueItem],
-      "profiles:student",
-    );
-
+    const load = (record: Record<string, unknown>) =>
+      resolveQueueItems(
+        makeContext(record, true) as never,
+        [baseQueueItem],
+        "profiles:student",
+        published,
+      );
+    expect(await load({ ...activity, masteryNodeId: IM3_PILOT_NODE })).toEqual([]);
+    const result = await load(activity);
     expect(result).toHaveLength(1);
     expect(result[0]?.props).toMatchObject({ activityId: "activities:pilot" });
     expect(result[0]?.props).not.toHaveProperty("stableActivityId");

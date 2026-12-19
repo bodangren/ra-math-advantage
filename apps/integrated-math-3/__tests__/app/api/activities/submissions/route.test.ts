@@ -43,8 +43,8 @@ const ENVELOPE = {
   attemptNumber: 2,
   submittedAt: "2026-08-19T10:00:00.000Z",
   answers: {
-    tableValues: PILOT_POINTS,
-    placedPoints: PILOT_POINTS,
+    table_values: PILOT_POINTS,
+    placed_points: PILOT_POINTS,
   },
   parts: [
     { partId: "table_values", rawAnswer: PILOT_POINTS },
@@ -697,13 +697,17 @@ describe("POST /api/activities/submissions", () => {
 
   it.each([
     ["a different valid practice mode", () => ({ ...ENVELOPE, mode: "worked_example" })],
+    [
+      "legacy answer keys",
+      () => ({ ...ENVELOPE, answers: { tableValues: PILOT_POINTS, placedPoints: PILOT_POINTS } }),
+    ],
     ["an invalid pilot status", () => ({ ...ENVELOPE, status: "graded" })],
     ["a non-object JSON body", () => []],
     [
       "a missing required answer key",
       () => {
         const answers = { ...ENVELOPE.answers };
-        Reflect.deleteProperty(answers, "placedPoints");
+        Reflect.deleteProperty(answers, "placed_points");
         return { ...ENVELOPE, answers };
       },
     ],
@@ -816,7 +820,7 @@ describe("POST /api/activities/submissions", () => {
       "a mixed domain-range and graph answer shape",
       () => ({
         ...DOMAIN_RANGE_GUIDED_ENVELOPE,
-        answers: { ...DOMAIN_RANGE_GUIDED_ENVELOPE.answers, tableValues: PILOT_POINTS },
+        answers: { ...DOMAIN_RANGE_GUIDED_ENVELOPE.answers, table_values: PILOT_POINTS },
       }),
     ],
     [
@@ -847,7 +851,7 @@ describe("POST /api/activities/submissions", () => {
       "a missing Guided answer key",
       () => {
         const answers = { ...GUIDED_ENVELOPE.answers };
-        Reflect.deleteProperty(answers, "placedPoints");
+        Reflect.deleteProperty(answers, "placed_points");
         return { ...GUIDED_ENVELOPE, answers };
       },
     ],
@@ -898,7 +902,7 @@ describe("POST /api/activities/submissions", () => {
       "a mixed graph and equation shape",
       () => ({
         ...EQUATION_GUIDED_ENVELOPE,
-        answers: { ...EQUATION_GUIDED_ENVELOPE.answers, tableValues: PILOT_POINTS },
+        answers: { ...EQUATION_GUIDED_ENVELOPE.answers, table_values: PILOT_POINTS },
       }),
     ],
     [
@@ -970,7 +974,7 @@ describe("POST /api/activities/submissions", () => {
     expect(response.status).toBe(409);
     const payload = (await response.json()) as { error?: unknown };
     expect(payload.error).toEqual(expect.any(String));
-    expect(payload.error).not.toMatch(/tableValues|placedPoints/i);
+    expect(payload.error).not.toMatch(/table_?values|placed_?points/i);
   });
 
   it("maps the canonical same-key different-payload conflict token to HTTP 409", async () => {
@@ -982,7 +986,7 @@ describe("POST /api/activities/submissions", () => {
           ...ENVELOPE,
           answers: {
             ...ENVELOPE.answers,
-            tableValues: PILOT_POINTS.map((point, index) =>
+            table_values: PILOT_POINTS.map((point, index) =>
               index === 0 ? { ...point, y: point.y + 1 } : point,
             ),
           },
@@ -1009,7 +1013,7 @@ describe("POST /api/activities/submissions", () => {
     });
   });
 
-  it("keeps an unrelated internal error with an idempotency-like phrase at safe HTTP 500", async () => {
+  it("keeps an unrelated internal error with an idempotency-like phrase at safe HTTP 503", async () => {
     mocks.fetchInternalMutation.mockRejectedValueOnce(
       new Error(
         "database transaction failed after idempotency key was reused for a different payload",
@@ -1022,7 +1026,7 @@ describe("POST /api/activities/submissions", () => {
       }),
     );
 
-    expect(response.status).toBe(500);
+    expect(response.status).toBe(503);
     await expect(response.json()).resolves.toEqual({
       error: "Failed to create activity submission",
     });
