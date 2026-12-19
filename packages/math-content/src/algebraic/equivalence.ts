@@ -279,25 +279,32 @@ function findFactors(n: number): number[] {
  * @returns {boolean} - True if both expressions represent the same complex number
  */
 function checkComplexNumberEquivalence(expr1: string, expr2: string): boolean {
-  const complexPattern =
-    /^(?:([+-]?\d*\.?\d*)\*?i\+?([+-]?\d*\.?\d*)|([+-]?\d*\.?\d*)\+?([+-]?\d*\.?\d*)\*?i)$/;
+  if (!expr1.includes("i") && !expr2.includes("i")) return false;
 
   const parseComplex = (expr: string) => {
-    const match = expr.match(complexPattern);
-    if (!match) return null;
+    let real: string | undefined;
+    let imag: string | undefined;
+    for (const term of expr.split(/(?=[+-])/)) {
+      const match = /^([+-]?)(\d+(?:\.\d*)?|\.\d+)?(i?)$/.exec(term);
+      if (!match) return null;
+      const [, sign, digits, unit] = match;
+      if (!digits && !unit) return null;
 
-    let real = 0;
-    let imag = 0;
-
-    if (match[1] !== undefined && match[2] !== undefined) {
-      imag = parseFloat(match[1]) || (match[1]?.startsWith("-") ? -1 : 1);
-      real = parseFloat(match[2]) || 0;
-    } else if (match[3] !== undefined && match[4] !== undefined) {
-      real = parseFloat(match[3]) || 0;
-      imag = parseFloat(match[4]) || (match[4]?.startsWith("-") ? -1 : 1);
+      // Only a missing coefficient means one. Compare decimals without rounding.
+      const [whole, fraction = ""] = (digits ?? "1").split(".");
+      const integer = whole.replace(/^0+/, "") || "0";
+      const decimal = fraction.replace(/0+$/, "");
+      const negative = sign === "-" && (integer !== "0" || decimal !== "");
+      const value = (negative ? "-" : "") + integer + (decimal ? "." + decimal : "");
+      if (unit) {
+        if (imag !== undefined) return null;
+        imag = value;
+      } else {
+        if (real !== undefined) return null;
+        real = value;
+      }
     }
-
-    return { real, imag };
+    return { real: real ?? "0", imag: imag ?? "0" };
   };
 
   const c1 = parseComplex(expr1);
@@ -381,74 +388,35 @@ function checkFractionEquivalence(expr1: string, expr2: string): boolean {
  * @returns {boolean} - True if both expressions represent the same radical value
  */
 function checkRadicalEquivalence(expr1: string, expr2: string): boolean {
-  const integerPattern = /^(?:^-?\d+$)$/;
-  if (integerPattern.test(expr1) && integerPattern.test(expr2)) {
-    return parseInt(expr1, 10) === parseInt(expr2, 10);
-  }
-
-  const cubeRootPattern = /^(?:³√(\d+))$/;
-  const parseCubeRoot = (expr: string) => {
-    const match = expr.match(cubeRootPattern);
-    if (!match) return null;
-    const radicand = parseInt(match[1], 10);
-    return { value: Math.cbrt(radicand) };
-  };
-
-  const parseRadical = (expr: string) => {
-    if (expr.includes("³√")) return null;
-
-    const radicalPattern = /^(?:(\d*)\*?√(\d+)|√(\d+))$/;
-    const match = expr.match(radicalPattern);
-    if (!match) return null;
-
-    let coefficient = 1;
-    let radicand = 0;
-
-    if (match[1] !== undefined && match[2] !== undefined) {
-      coefficient = parseInt(match[1], 10) || 1;
-      radicand = parseInt(match[2], 10);
-    } else if (match[3] !== undefined) {
-      radicand = parseInt(match[3], 10);
+  // Signed sixth powers compare integer square and cube roots exactly.
+  // The sign distinguishes a negative result from its positive opposite.
+  const signedSixthPower = (expr: string) => {
+    const cubeRoot = /^³√(\d+)$/.exec(expr);
+    if (cubeRoot) {
+      const n = BigInt(cubeRoot[1]);
+      return n * n;
     }
 
-    return { coefficient, radicand, value: coefficient * Math.sqrt(radicand) };
+    let coefficient: bigint;
+    let radicand: bigint;
+    if (/^[+-]?\d+$/.test(expr)) {
+      coefficient = BigInt(expr);
+      radicand = BigInt(1);
+    } else {
+      const root = /^([+-]?)(?:(\d+)\*?)?√(\d+)(?:\+(\d*)√(\d+))?$/.exec(expr);
+      if (!root) return null;
+      coefficient = BigInt(root[1] + (root[2] ?? "1"));
+      radicand = BigInt(root[3]);
+      if (root[5] !== undefined) {
+        if (radicand !== BigInt(root[5])) return null;
+        coefficient += BigInt(root[4] || "1");
+      }
+    }
+    const square = coefficient * coefficient * radicand;
+    const sixth = square * square * square;
+    return coefficient < BigInt(0) ? -sixth : sixth;
   };
 
-  const radicalAdditionPattern = /^(?:(\d*)√(\d+)\+(\d*)√(\d+))$/;
-  const parseRadicalAddition = (expr: string) => {
-    const match = expr.match(radicalAdditionPattern);
-    if (!match) return null;
-
-    const coeff1 = parseInt(match[1], 10) || 1;
-    const rad1 = parseInt(match[2], 10);
-    const coeff2 = parseInt(match[3], 10) || 1;
-    const rad2 = parseInt(match[4], 10);
-
-    if (rad1 !== rad2) return null;
-
-    const totalCoeff = coeff1 + coeff2;
-    return { value: totalCoeff * Math.sqrt(rad1) };
-  };
-
-  const r1 = parseCubeRoot(expr1) || parseRadicalAddition(expr1) || parseRadical(expr1);
-  const r2 = parseCubeRoot(expr2) || parseRadicalAddition(expr2) || parseRadical(expr2);
-
-  if (!r1 || !r2) {
-    const int1 = integerPattern.test(expr1) ? parseInt(expr1, 10) : null;
-    const int2 = integerPattern.test(expr2) ? parseInt(expr2, 10) : null;
-
-    if (int1 !== null) {
-      const rad = parseCubeRoot(expr2) || parseRadical(expr2);
-      if (rad) return Math.abs(int1 - rad.value) < 0.0001;
-    }
-
-    if (int2 !== null) {
-      const rad = parseCubeRoot(expr1) || parseRadical(expr1);
-      if (rad) return Math.abs(int2 - rad.value) < 0.0001;
-    }
-
-    return false;
-  }
-
-  return Math.abs(r1.value - r2.value) < 0.0001;
+  const left = signedSixthPower(expr1);
+  return left !== null && left === signedSixthPower(expr2);
 }
