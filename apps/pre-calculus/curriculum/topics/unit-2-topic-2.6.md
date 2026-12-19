@@ -6,75 +6,107 @@
 - Unit title: Exponential and Logarithmic Functions
 - AP Exam status: `assessed-on-ap-exam`
 - CED topic ID: `2.6`
-- Learning-objective family: `2.6.A`
-- Essential-knowledge family: `2.6.A.*`
-- Mathematical practices: `1.A`, `1.B`, `1.C`, `2.A`, `2.B`, `3.A`, `3.B`, `3.C`
+- Learning-objective families: `2.6.A`, `2.6.B`
+- Essential-knowledge families: `2.6.A.*`, `2.6.B.*`
+- Mathematical practices: `2.A`, `3.C`
 
 ## Source References
 
-- CED topic index: `source/college-board/ced-topic-index.json`
-- CED errata: `source/college-board/clarification-guidance.md`
-- Passwater instructional source: `source/passwater/unit-2.md`
+- [College Board AP Precalculus Course and Exam Description (CED), Fall 2026, page 63](https://apcentral.collegeboard.org/sites/default/files/pdf/ap-precalculus-course-and-exam-description.pdf#page=70)
+- [College Board CED clarifications and corrections, page 3](https://apcentral.collegeboard.org/media/pdf/ap-precalculus-ced-clarification-and-guidance.pdf#page=3)
+- Local CED index: `source/college-board/ced-topic-index.json`
+- Local CED errata: `source/college-board/clarification-guidance.md`
+- Passwater instructional source: `source/passwater/unit-2.md#topic-2.6`
+- Student tasks: [Lesson 2-6](../modules/unit-02-exponential-logarithmic/lesson-2-6/lesson.md)
 
 ## CED Learning Objectives
 
-- LO 2.6.A: Determine whether a linear, quadratic, or exponential model is most appropriate for a set of data by calculating and interpreting residuals and reading residual plots.
+- LO 2.6.A: Construct linear, quadratic, and exponential equations from measurements. Explain how the context supports a model.
+- LO 2.6.B: Validate a fitted model with data. Use residual plots and the consequences of prediction errors to justify the choice.
 
 ## CED Essential Knowledge
 
-- EK 2.6.A.1: A residual equals the actual output value minus the predicted output value. If a model is appropriate, the residual plot should appear without pattern. A clear pattern in the residual plot indicates the model is not appropriate.
-- EK 2.6.A.2: Linear models are appropriate when data reveals a relatively constant rate of change. Quadratic models fit when rates of change increase or decrease at a constant rate (U-shaped pattern). Exponential models fit when output values are roughly proportional and successive outputs result from repeated multiplication.
-- EK 2.6.A.3: Context matters — sometimes one direction of error (overestimate or underestimate) is more costly or meaningful than the other.
+- EK 2.6.A.1: When the rate changes slightly, several model families can fit the same observations.
+- EK 2.6.A.2: Compare the models with the situation and the input interval in mind.
+- EK 2.6.B.1: Subtract the prediction from the observation. Plot the input horizontally and the residual vertically. Scatter around zero without a clear pattern supports the fit.
+- EK 2.6.B.2: The residual sign shows the direction of the difference. The absolute value gives its size. Compare intervals and decide which direction of error costs more.
 
 ## Passwater Scaffolding Notes
 
-Passwater introduces residual = Actual − Predicted as the key diagnostic tool. Students learn to: (1) sketch scatterplots and determine model type from the pattern, (2) compute residuals for a linear model, (3) interpret residual plots (no pattern = appropriate; pattern = inappropriate). Scaffolding moves: first classify data visually from scatterplots, then compute residuals numerically, then interpret residual plots. Passwater uses real-world contexts: newborn baby weight (linear), world population (linear), Mr. Passwater's mural (quadratic — area = πr²), mutual fund growth (exponential, ~10.4%/year). Misconception: not every dataset fits neatly into one category — "neither" is valid.
+Use the Topic 2.6 notes and worksheets A and B for scatterplots and residuals.
+Use the lesson tasks below to assess construction and validation separately.
+For an equal input step of 2, a decrease of about 3 gives a rate near $-1.5$ per unit.
+A rise followed by a fall suggests a peak. A quadratic with a maximum opens downward.
+A curve in a residual plot alone cannot establish which model to use.
 
-## Guided Practice
+## Worked Example Key
 
-**Example 1:** Sketch scatterplots and determine model:
-- a) x: 0,2,4,6,8 → f(x): 11,8.2,5,2.3,−1 → Linear (constant difference ~−1.5 per 2 units)
-- b) x: −1,1.5,4,6.5,9 → g(x): 2,5.5,10.5,5.75,2.25 → Quadratic (U-shape)
-- c) x: 1,3,5,7,9 → h(x): 10,5.2,2.4,1.3,0.7 → Exponential (proportional decrease)
-- d) x: −2,1,4,7,10 → k(x): 2,3,4.5,6.75,10.25 → Exponential (ratio ≈ 1.5)
+1. Use the plant areas at weeks 0, 1, and 2. The endpoint slope is 5. The second difference is 2. The weekly growth factor is 1.5.
+2. The models are $L(x)=8+5x$, $Q(x)=8+3x+x^2$, and $E(x)=8(1.5)^x$.
+3. See Example 2 in the lesson for the complete residual table. The maximum absolute errors on weeks 3 through 6 are 53.3, 29.3, and 0.2 square meters, respectively.
+4. Choose the exponential model on this interval. The patch cannot expand indefinitely in a finite space.
 
-**Example 2:** Newborn baby weight — linear model. t: 0,1,2,3,4 → W(t): 3.2,4.2,5.1,5.8,6.4.
-- (a) Linear regression: y = a + bx
-- (b) Predict at t = 2.5 months
-- (c) Actual = 5.5 kg. Residual = 5.5 − predicted. If predicted > 5.5, residual is negative (overestimate); if predicted < 5.5, residual is positive (underestimate).
+## Guided Practice Key
 
-**Example 4:** Three residual plots (linear, quadratic, exponential). Which model most appropriate?
-- Answer: the residual plot showing no pattern indicates the appropriate model.
+**Problem 1 (2.6.A).** The first three areas are 4, 6, and 9 square meters.
 
-**Example 5:** Mr. Passwater's mural — circles of radius r, paint needed in quarts.
-- (a) Quadratic model (paint proportional to area = πr²).
-- (b) Model should underestimate — safer to have extra paint than not enough.
+- The endpoint slope is $(9-4)/2=2.5$. Thus $L(x)=4+2.5x$.
+- For $Q(x)=4+bx+ax^2$, solve $a+b=2$ and $4a+2b=5$. Thus $Q(x)=4+1.5x+0.5x^2$.
+- The factor is $\sqrt{9/4}=1.5$. Thus $E(x)=4(1.5)^x$.
 
-**Worksheet A — Problem 3:** x: 1,3,5,7,9 → h(x): 9,7.1,1,7.2,9.1 → Quadratic (U-shape pattern).
+**Problem 2 (2.6.B).** Plot stage horizontally and residual in square meters vertically. Each column gives the three vertical coordinates for one stage.
 
-**Worksheet A — Problem 10:** Mutual fund grows ~10.4%/year → Exponential (proportional growth).
+| Model | 3 | 4 | 5 | 6 |
+|---|---:|---:|---:|---:|
+| $L$ | 1.7 | 4.1 | 7.3 | 12.1 |
+| $Q$ | 0.2 | 0.1 | -0.2 | 0.1 |
+| $E$ | -0.3 | -2.15 | -6.575 | -14.4625 |
 
-## Independent Practice Description
+The line underestimates the area. The exponential model overestimates it. Both differences grow in size.
+The quadratic residuals stay within 0.2 square meters of zero and have no clear trend.
+Choose the quadratic. The product of two increasing linear dimensions gives a quadratic area.
 
-Students classify data from tables as linear, quadratic, exponential, or neither, compute residuals, and interpret residual plots. Worksheet A includes: world population 1950–2020 with linear regression, residual computation, and interpretation; scatterplots paired with residual plots to determine which model was used and whether it is appropriate. Problem 11 asks: after creating an exponential model, what should the residual plot show?
+## Independent Practice Key
 
-## FRQ Expectations
+**Problem 1 (2.6.A).** The base panel uses 16 liters.
 
-- FRQ 2 (Modeling Non-Periodic): Selecting appropriate model type, computing and interpreting residuals.
-- Subskills: residual calculation, residual plot interpretation, model justification based on context.
-- AP practices: 1.B (interpret residuals), 3.B (justify model choice), 3.C (connect residual pattern to model appropriateness).
+- The endpoint slope is $(25-16)/2=4.5$. Thus $L(x)=16+4.5x$.
+- Solve $a+b=4$ and $4a+2b=9$ for the quadratic. Thus $Q(x)=16+3.5x+0.5x^2$.
+- The factor is $\sqrt{25/16}=1.25$. Thus $E(x)=16(1.25)^x$.
+- Expect a line because each identical panel should require about the same additional volume of paint.
+
+**Problem 2 (2.6.B).** Plot the extra panel count horizontally and the residual in liters vertically. Accept consistent rounding after subtraction.
+
+| Model | 3 | 4 | 5 | 6 |
+|---|---:|---:|---:|---:|
+| $L$ | -0.1 | 0.2 | -0.2 | -0.1 |
+| $Q$ | -1.6 | -3.8 | -7.7 | -12.1 |
+| $E$ | -1.85 | -4.8625 | -10.528125 | -18.13515625 |
+
+The maximum absolute errors are 0.2, 12.1, and about 18.135 liters, respectively.
+Choose the line. Its residuals stay near zero. Both curves overestimate use by increasing amounts.
+At 4 extra panels the order is 34 liters. The crew needs 34.2 liters. The shortage is 0.2 liters.
+A small overestimate leaves spare paint. A large overestimate increases cost and waste.
+
+**Problem 3 (2.6.B).** The regression predicts a change of $2(-1.495)=-2.99$ over two input units.
+At inputs 0, 2, 4, 6, and 8, the predicted values are 11.08, 8.09, 5.1, 2.11, and -0.88.
+The residuals in order are -0.08, 0.11, -0.1, 0.19, -0.12.
+They alternate around zero. They show no sustained trend or clear curvature. The line is plausible on this interval.
+Accept a concern about the alternating signs if the student explains why more observations would help.
+
+**Exit ticket.** The residual is $21.4-21=0.4$ liters. The absolute error is 0.4 liters.
+The crew would lack 0.4 liters. One observation cannot show an interval pattern.
+
+## Free-Response Question (FRQ) Expectations
+
+- For 2.6.A, require three equations and work that connects each coefficient to the data. Accept equivalent forms.
+- For 2.6.B, require correctly labeled plots, a residual calculation, and a decision that uses error size and context.
+- If the equations are incorrect, supply the correct models for a separate validation check. Record the two results separately.
+- If a student reverses the sign, ask which amount is larger, the observed value or the prediction. Repeat the subtraction with units.
+- If a student uses the full two-step ratio as the base, ask for the factor whose square equals that ratio. Then retry the original fit.
 
 ## App-Build Notes
 
-- Recommended componentKey: `comprehension-quiz`
-- Rationale: Students must demonstrate conceptual understanding of when each model type is appropriate and how to read residual plots.
-- Calculator requirement: Calculator allowed for regression and residual computation.
-- Graphing needs: Scatterplot with fitted curve; residual plot display.
-- Phase package daily phases:
-  - Warm-Up: "What is a residual? If actual = 5.5 and predicted = 5.2, what is the residual?"
-  - Topic Introduction: Define residual, present the three model types with their data signatures.
-  - Scaffolded Examples: Examples 1–2 (classify from scatterplot, compute residuals for linear model).
-  - Guided Practice: Students classify data from Worksheet A problems 1–4 and interpret residual plots.
-  - Independent Practice: Worksheet A problems 1–11 (classification, regression, residual interpretation).
-  - Exit Evidence: "A residual plot for an exponential model shows a clear U-shaped pattern. What does this tell you?"
-  - CAP Reflection: "Why does a pattern in the residual plot indicate the model is inappropriate?"
+- Use the `lesson-written-response` componentKey for the worked and guided tasks. The teacher reviews the written work.
+- The independent practice candidate covers validation in Problem 2. Review construction in Problem 1 separately.
+- Allow a graphing calculator. Keep full precision until the final subtraction.

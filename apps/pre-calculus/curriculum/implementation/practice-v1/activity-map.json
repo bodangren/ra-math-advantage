@@ -392,7 +392,7 @@
       "familyKey": "apc_2_6",
       "cedTopicId": "2.6",
       "unit": 2,
-      "title": "Competing Function Model Validation independent practice",
+      "title": "Competing Function Model Validation independent practice, Problem 2",
       "componentKey": "comprehension-quiz",
       "mode": "practice",
       "sourceReferences": [
@@ -402,8 +402,8 @@
       ],
       "gradingConfig": {
         "evidenceType": "competency-check",
-        "learningObjectiveFamily": "2.6.A",
-        "essentialKnowledgeFamily": "2.6.A.*"
+        "learningObjectiveFamily": "2.6.B",
+        "essentialKnowledgeFamily": "2.6.B.*"
       },
       "srsEligible": true
     },

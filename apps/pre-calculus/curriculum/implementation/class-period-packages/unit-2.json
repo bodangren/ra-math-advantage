@@ -477,26 +477,20 @@
         "learningObjectiveFamily": "2.6.A",
         "essentialKnowledgeFamily": "2.6.A.*",
         "mathematicalPractices": [
-          "1.A",
-          "1.B",
-          "1.C",
           "2.A",
-          "2.B",
-          "3.A",
-          "3.B",
           "3.C"
         ]
       },
       "passwaterSource": "curriculum/source/passwater/unit-2.md",
       "problemFamily": "apc_2_6",
       "dailyPhases": {
-        "warmUp": "You fit a linear model to world population data from 1950–2020. The model predicts well at endpoints but overestimates in the middle years. \"What diagnostic tool could reveal whether the linear model is appropriate?\"",
-        "topicIntroduction": "Residual = actual − predicted (e_i = y_i − ŷ_i). Positive residual = model underestimates. Negative = model overestimates. Residual plot: scatterplot of x vs residuals. If random scatter → model is appropriate. If pattern (U-shape, trend, fan) → wrong model type. Model signatures: constant differences → linear, constant ratios → exponential, U-shape in rates of change → quadratic.",
-        "scaffoldedExamples": "Example 1: classify from scatterplot. (a) x: 0,2,4,6,8 f(x): 11,8.2,5,2.3,−1 → linear (diff ≈ −1.5 per 2 units). (b) x: −1,1.5,4,6.5,9 g(x): 2,5.5,10.5,5.75,2.25 → quadratic (U-shape). (c) x: 1,3,5,7,9 h(x): 10,5.2,2.4,1.3,0.7 → exponential (ratio ≈ 0.5). Example 2: Baby weight residual = 5.5 − 5.6 = −0.1 kg. Model overestimates by 0.1 kg.",
-        "guidedPractice": "Students classify three datasets from difference/ratio analysis and interpret a residual plot showing U-shaped pattern.",
-        "independentPractice": "Worksheet A: compute residuals, classify data from signatures, interpret residual plots.",
-        "exitEvidence": "Given residuals {−2.1, 1.3, −0.8, 2.4, −0.9}, is the model appropriate? Why or why not?",
-        "capReflection": "What persistence move did you make when two models seemed equally good?"
+        "warmUp": "The area changes from 8 to 12 to 18 square meters. Compare the two differences and the two ratios.",
+        "topicIntroduction": "Construct three competing models. Use two endpoints for the line and exponential curve. Use all three points for the quadratic.",
+        "scaffoldedExamples": "Use the plant data in Example 1. The slope is 5 square meters per week. The quadratic coefficient is 1. The exponential factor is 1.5.",
+        "guidedPractice": "Fit three equations for the garden bed in Guided Practice Problem 1. Check each equation at its defining points.",
+        "independentPractice": "Construct the paint models in Independent Practice Problem 1. Explain how equal panel sizes affect the expected model.",
+        "exitEvidence": "Collect the three equations and the work for their coefficients. Ask why the two-step ratio must equal the square of the one-step factor.",
+        "capReflection": "How did checking a third measurement change your choice of model?"
       }
     },
     {
@@ -512,29 +506,23 @@
         "examStatus": "assessed-on-ap-exam"
       },
       "competencyTarget": {
-        "learningObjectiveFamily": "2.6.A",
-        "essentialKnowledgeFamily": "2.6.A.*",
+        "learningObjectiveFamily": "2.6.B",
+        "essentialKnowledgeFamily": "2.6.B.*",
         "mathematicalPractices": [
-          "1.A",
-          "1.B",
-          "1.C",
           "2.A",
-          "2.B",
-          "3.A",
-          "3.B",
           "3.C"
         ]
       },
       "passwaterSource": "curriculum/source/passwater/unit-2.md",
       "problemFamily": "apc_2_6",
       "dailyPhases": {
-        "warmUp": "A residual plot for an exponential model shows all positive residuals for low x and all negative for high x, with smooth transition. \"What does this pattern tell you about the model?\"",
-        "topicIntroduction": "Context-driven model validation: sometimes one direction of error is more costly. Paint for mural → underestimating means running out → prefer slightly negative residuals. Residual plot patterns: U-shape → try quadratic, fan shape → variability issue, smooth trend → wrong model type entirely.",
-        "scaffoldedExamples": "Example: World population data fit with linear model. At 1990, predicts 5.2 billion but actual is 5.3 billion. Residual = +0.1 billion (underestimates). Pattern of residuals across all years reveals the linear model systematically underestimates in the middle → try exponential.",
-        "guidedPractice": "Students compare two models on the same dataset: compute residuals for both, create residual plots, determine which model is more appropriate.",
-        "independentPractice": "Worksheet B: model comparison with residual analysis. Justify model choice in context. Write which direction of error is more costly and why.",
-        "exitEvidence": "A scatterplot shows residuals that are all positive for low x and all negative for high x. What does this suggest about the linear model used?",
-        "capReflection": "What adaptability move did you make when the context changed which error direction mattered?"
+        "warmUp": "A regression predicts 5.6 kg. The actual mass is 5.5 kg. Find the residual and interpret its sign.",
+        "topicIntroduction": "Validate the models with later measurements. Plot input horizontally and residual vertically. Compare the sizes and signs of the residuals over the interval.",
+        "scaffoldedExamples": "Use the plant data in Example 2. At week 3 the exponential model predicts 27 square meters. The residual is 0.2 square meters.",
+        "guidedPractice": "Plot the garden residuals in Guided Practice Problem 2. Explain why two linear dimensions support a quadratic area model.",
+        "independentPractice": "Validate the paint models in Independent Practice Problem 2. Check the regression and the two-unit input step in Problem 3.",
+        "exitEvidence": "The crew orders 21 liters and uses 21.4 liters. Find the residual and absolute error. Explain the shortage and the limits of this observation.",
+        "capReflection": "When can a small overestimate be useful? Explain how the cost of a shortage affects your choice."
       }
     },
     {

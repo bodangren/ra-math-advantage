@@ -8,89 +8,84 @@ AP Exam: assessed-on-ap-exam
 
 ### Section: text
 
-You fit a linear model to world population data from 1950 to 2020. The model predicts well at the endpoints but consistently overestimates in the middle years. How can you determine whether the linear model is truly appropriate or whether a different model would fit better? What diagnostic tool reveals what the raw scatterplot might hide?
+A patch of plants covers 8, 12, and 18 square meters in three weekly surveys. Does it gain a fixed area each week? Does it grow by a fixed percentage? How could a fourth survey help you decide?
 
 ## Vocabulary
 
 ### Section: text
 
-- **Residual**: The difference between the actual output and the predicted output: $e_i = y_i - \hat{y}_i$. Positive residuals mean the model underestimates; negative residuals mean it overestimates.
-- **Residual plot**: A scatterplot of input values versus residuals. If the model is appropriate, the plot shows no pattern — points are scattered randomly around zero.
-- **Constant rate of change**: Data whose successive differences are approximately equal — a signature of a **linear** model.
-- **Constant proportional change**: Data whose successive ratios are approximately equal — a signature of an **exponential** model.
-- **U-shaped pattern**: A quadratic signature — residuals alternate sign in a systematic way, indicating the model misses the curvature.
+- A **model** predicts an output from an input.
+- A **regression** uses a set of observations to fit a model. The fitted curve can miss individual points.
+- A **residual** is the actual output minus the prediction, $r=y-\hat y$. A positive residual means the model underestimates the output. A negative residual means it overestimates the output.
+- The **absolute error** $|r|$ gives the size of the difference in the output units.
+- A **residual plot** places the input on the horizontal axis and the residual on the vertical axis.
 
 ## Learn
 
 ### Section: text
 
-Choosing the right model type is essential for accurate predictions. Three model types and their data signatures:
+**Construct competing models.** Use equal input steps to compare first differences, second differences, and ratios. Nearly constant first differences suggest a line. Nearly constant nonzero second differences suggest a quadratic. A nearly constant positive ratio other than 1 suggests an exponential model.
 
-| Model | Formula | Data signature |
-|---|---|---|
-| Linear | $f(x) = mx + b$ | Constant differences in $y$ over equal $x$-intervals |
-| Quadratic | $f(x) = ax^2 + bx + c$ | Rates of change increase or decrease at a constant rate |
-| Exponential | $f(x) = a \cdot b^x$ | Successive outputs are roughly proportional |
+Several models can fit a short set of measurements. For this lesson, use the first three inputs, $0,1,2$. Fit the line and the exponential curve through the two endpoints. Fit the quadratic through all three points. Save the later measurements to check the predictions.
 
-**Residual analysis** is the primary validation tool. Steps:
-1. Fit a model to the data.
-2. Compute the residual at each point: $e_i = y_i - \hat{y}_i$.
-3. Plot residuals versus input values.
-4. If the residual plot shows no pattern (random scatter), the model is appropriate.
-5. If there is a clear pattern (U-shape, trend, fan shape), the model is inappropriate.
+**Validate the models.** Plot $(x,r)$ for each model. Draw a reference line at $r=0$. Look for intervals where the predictions are consistently high or low. Small residuals with no clear pattern around zero support a model. A curved pattern suggests that the model misses a trend. It cannot identify a unique replacement.
 
-**Context matters**: Sometimes one direction of error is more costly. For example, when estimating paint for a mural, underestimating means running out of paint — so the model should underestimate (slightly negative residuals are preferred).
+Use the same subtraction for a regression. For example, a linear regression predicts a mass of 5.6 kg. The measured mass is 5.5 kg. The residual is $5.5-5.6=-0.1$ kg. The model overestimates the mass by 0.1 kg.
+
+**Check the context.** A model that slightly overestimates the amount of paint for a mural leaves spare paint. An underestimate can cause a shortage.
 
 ## Worked Example
 
 ### Section: text
 
-**Example 1:** Determine the best model type from a scatterplot.
+**Example 1:** Construct linear, quadratic, and exponential models for the plant patch.
 
-a) $x$: 0, 2, 4, 6, 8 \quad $f(x)$: 11, 8.2, 5, 2.3, -1
-**Linear** — differences are approximately -3 per 2 input units (a rate of -1.5 per input unit).
+At weeks $x=0,1,2,3,4,5,6$, the measured areas in square meters are 8, 12, 18, 27.2, 40.4, 60.6, 91.3. Use weeks 0 through 2 to build the models.
 
-b) $x$: -1, 1.5, 4, 6.5, 9 \quad $g(x)$: 2, 5.5, 10.5, 5.75, 2.25
-**Quadratic** — values rise then fall in a U-shape.
+- The line through $(0,8)$ and $(2,18)$ has slope $(18-8)/2=5$. Thus $L(x)=8+5x$.
+- Write $Q(x)=8+bx+ax^2$. The other points give $b+a=4$ and $2b+4a=10$. Subtract twice the first equation from the second. Then $2a=2$, so $a=1$ and $b=3$. Thus $Q(x)=8+3x+x^2$.
+- Write $E(x)=8k^x$. Since $8k^2=18$, the positive factor is $k=\sqrt{18/8}=1.5$. Thus $E(x)=8(1.5)^x$.
 
-c) $x$: 1, 3, 5, 7, 9 \quad $h(x)$: 10, 5.2, 2.4, 1.3, 0.7
-**Exponential** — ratios are approximately 0.5.
+The line predicts 13 at week 1. Both curves predict 12. Use the later measurements to compare them.
 
-**Example 2:** A linear model for baby weight gives $\hat{W}(2.5) = 5.6$ kg. The actual weight is 5.5 kg.
+**Example 2:** Validate the three models on weeks 3 through 6.
 
-**Solution:**
-Residual = $5.5 - 5.6 = -0.1$ kg. The model overestimates by 0.1 kg.
+At week 3, $E(3)=27$. The residual is $27.2-27=0.2$ square meters. Repeat the subtraction for each model and week.
+
+| Model | Week 3 | Week 4 | Week 5 | Week 6 |
+|---|---:|---:|---:|---:|
+| $L$ | 4.2 | 12.4 | 27.6 | 53.3 |
+| $Q$ | 1.2 | 4.4 | 12.6 | 29.3 |
+| $E$ | 0.2 | -0.1 | -0.15 | 0.175 |
+
+Plot the week against each residual. For $E$, the points are $(3,0.2)$, $(4,-0.1)$, $(5,-0.15)$, and $(6,0.175)$. The other models underestimate the area by increasing amounts. The exponential model has the smallest absolute error each week. Its predictions are within 0.2 square meters of the measurements. Use it for this interval. Space limits can slow growth later.
 
 ## Guided Practice
 
 ### Section: text
 
-**Problem 1:** A residual plot for an exponential model shows a clear U-shaped pattern. What does this tell you about the model?
+**Problem 1:** Construct linear, quadratic, and exponential models for a garden bed. At stages $x=0,1,2,3,4,5,6$, its areas in square meters are 4, 6, 9, 13.2, 18.1, 23.8, 31.1. Use stages 0 and 2 for the line and the exponential model. Use stages 0, 1, and 2 for the quadratic. Show how you found each coefficient.
 
-**Hint:** A pattern in residuals means the systematic variation is not captured by the model.
+**Hint:** Start each model at 4. Divide the total change by 2 for the slope. For the exponential model, solve for the positive factor over one stage. Use both remaining points to solve for the quadratic coefficients.
 
-**Problem 2:** Classify each as linear, quadratic, exponential, or neither:
+**Problem 2:** Validate each model. Compute and plot the residuals at stages 3 through 6. Compare their signs and sizes. Which model would you use if both dimensions of the bed increase by fixed amounts at each stage? Explain.
 
-a) $x$: 1, 3, 5, 7, 9 \quad $h(x)$: 9, 7.1, 1, 7.2, 9.1
-
-b) A mutual fund grows approximately 10.4% per year.
-
-**Hint:** For (a), check whether the values follow a U-shape. For (b), proportional growth indicates exponential.
+**Hint:** At stage 3, subtract each prediction from 13.2. Multiply two linear expressions to check the shape you expect for the area.
 
 ## Independent Practice
 
 ### Section: text
 
-**Problem 1:** World population data (1950–2020) is fit with a linear model. At year 1990, the model predicts 5.2 billion but the actual population is 5.3 billion. Compute the residual and interpret its meaning.
+**Problem 1:** Construct linear, quadratic, and exponential models for paint use. A crew paints a base panel and $x$ identical extra panels. For $x=0,1,2,3,4,5,6$, the volumes in liters are 16, 20, 25, 29.4, 34.2, 38.3, 42.9. Use inputs 0 and 2 for the line and exponential curve. Use 0, 1, and 2 for the quadratic. Show your calculations. Which model would you expect from the panel sizes? Explain.
 
-**Problem 2:** A scatterplot shows residuals that are all positive for low $x$-values and all negative for high $x$-values, with a smooth transition. What does this pattern suggest about the linear model that was used?
+**Problem 2:** Validate the three models on inputs 3 through 6. Plot each set of residuals. Compare the largest absolute errors. Choose a model for this interval. At which inputs would your choice cause a shortage if the crew ordered the exact predicted amount? Explain how a small overestimate would affect the order.
 
-**Problem 3:** After creating an exponential model for a data set, what should the residual plot look like if the model is appropriate?
+**Problem 3:** For inputs $0,2,4,6,8$, the outputs are 11, 8.2, 5, 2.3, -1. A linear regression gives $\hat y=11.08 - 1.495x$. Find the predicted change over two input units. Plot the residuals. Does the plot show a clear trend or curvature? Justify your conclusion.
 
 ## Reflection
 
 ### Section: text
 
-**Exit Ticket:** A residual plot for an exponential model shows a clear U-shaped pattern. What does this tell you?
+**Exit Ticket:** A model predicts 21 liters for a job that uses 21.4 liters. Give the residual and the absolute error with units. Explain the effect on the order. Can this one point validate the model for all panel counts?
 
-**Lesson Summary:** Residuals diagnose model fit. A residual equals actual minus predicted. If the residual plot shows no pattern, the model captures the systematic variation in the data. Patterns — U-shapes, trends, fan shapes — indicate the wrong model type. Linear fits constant differences, exponential fits proportional growth, and quadratic fits data with consistent curvature in rates of change. Context can make one direction of error more meaningful than the other.
+**Lesson Summary:** Use the data to construct equations. Check predictions against measurements. Use residual plots, error size, and the context to justify a model for a specific interval.

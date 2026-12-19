@@ -2658,7 +2658,7 @@
     {
       "id": "math.precalc.example.2.6.001",
       "kind": "worked_example",
-      "title": "Example 1: Determine the best model type from a scatterplot.",
+      "title": "Example 1: Construct linear, quadratic, and exponential models for the plant patch.",
       "domain": "math.precalc",
       "sourceRefs": [
         "apps/pre-calculus/curriculum/modules/unit-02-exponential-logarithmic/lesson-2-6/lesson.md (2-6, Example 1)"
@@ -2670,13 +2670,13 @@
         "lesson": "6",
         "exampleNumber": 1,
         "sourceLesson": "2-6",
-        "rawText": "Determine the best model type from a scatterplot.\na) [x]: 0, 2, 4, 6, 8 \\quad [f(x)]: 11, 8.2, 5, 2.3, -1\n**Linear** — differences are approximately -1.5 per 2 units.\nb) [x]: -1, 1.5, 4, 6.5, 9 \\quad [g(x)]: 2, 5.5, 10.5, 5.75, 2.25\n**Quadratic** — values rise then fall in a U-shape.\nc) [x]: 1, 3, 5, 7, 9 \\quad [h(x)]: 10, 5.2, 2.4, 1.3, 0.7\n**Exponential** — ratios are approximately 0.5."
+        "rawText": "Construct linear, quadratic, and exponential models for the plant patch.\nAt weeks [x=0,1,2,3,4,5,6], the measured areas in square meters are 8, 12, 18, 27.2, 40.4, 60.6, 91.3. Use weeks 0 through 2 to build the models.\n- The line through [(0,8)] and [(2,18)] has slope [(18-8)/2=5]. Thus [L(x)=8+5x].\n- Write [Q(x)=8+bx+ax^2]. The other points give [b+a=4] and [2b+4a=10]. Subtract twice the first equation from the second. Then [2a=2], so [a=1] and [b=3]. Thus [Q(x)=8+3x+x^2].\n- Write [E(x)=8k^x]. Since [8k^2=18], the positive factor is [k=\\sqrt{18/8}=1.5]. Thus [E(x)=8(1.5)^x].\nThe line predicts 13 at week 1. Both curves predict 12. Use the later measurements to compare them."
       }
     },
     {
       "id": "math.precalc.example.2.6.002",
       "kind": "worked_example",
-      "title": "Example 2: A linear model for baby weight gives [\\hat{W}(2.5) = 5.6] kg. The actual weight ",
+      "title": "Example 2: Validate the three models on weeks 3 through 6.",
       "domain": "math.precalc",
       "sourceRefs": [
         "apps/pre-calculus/curriculum/modules/unit-02-exponential-logarithmic/lesson-2-6/lesson.md (2-6, Example 2)"
@@ -2688,7 +2688,7 @@
         "lesson": "6",
         "exampleNumber": 2,
         "sourceLesson": "2-6",
-        "rawText": "A linear model for baby weight gives [\\hat{W}(2.5) = 5.6] kg. The actual weight is 5.5 kg.\n**Solution:**\nResidual = [5.5 - 5.6 = -0.1] kg. The model overestimates by 0.1 kg."
+        "rawText": "Validate the three models on weeks 3 through 6.\nAt week 3, [E(3)=27]. The residual is [27.2-27=0.2] square meters. Repeat the subtraction for each model and week.\n| Model | Week 3 | Week 4 | Week 5 | Week 6 |\n|---|---:|---:|---:|---:|\n| [L] | 4.2 | 12.4 | 27.6 | 53.3 |\n| [Q] | 1.2 | 4.4 | 12.6 | 29.3 |\n| [E] | 0.2 | -0.1 | -0.15 | 0.175 |\nPlot the week against each residual. For [E], the points are [(3,0.2)], [(4,-0.1)], [(5,-0.15)], and [(6,0.175)]. The other models underestimate the area by increasing amounts. The exponential model has the smallest absolute error each week. Its predictions are within 0.2 square meters of the measurements. Use it for this interval. Space limits can slow growth later."
       }
     },
     {
@@ -4875,7 +4875,7 @@
       "kind": "skill",
       "title": "Validate competing function models with residual analysis",
       "domain": "math.precalc",
-      "description": "Compute residuals = actual − predicted. Interpret residual plots. U-shaped residual → quadratic needed. Justify model choice in context.",
+      "description": "Compare linear, quadratic, and exponential models. Plot actual minus predicted values. Use residual patterns and error size to justify a model for the context.",
       "sourceRefs": [
         "apps/pre-calculus/curriculum/unit-2-class-period-plan.md",
         "apps/pre-calculus/curriculum/source/passwater/unit-2.md"
