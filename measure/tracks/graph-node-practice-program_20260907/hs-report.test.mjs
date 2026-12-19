@@ -39,6 +39,11 @@ test("compare dated evidence separately for every integrated math area", async (
     const report = await calculate(rows, work);
     assert.ok(report.includes(label), report);
     assert.match(report, /1 excluded test .*3 pairs · Pearson r = 1.000/);
+    assert.match(report, /Tests entered 2026-10-15 · Decisions used 2026-09-01 ·/);
+    assert.match(
+      await calculate(rows, [...work, "A,2026-09-30,6.SP.B.5,M"]),
+      /3 pairs · Pearson r = 1.000/,
+    );
     assert.match(
       await calculate(rows, [...work, "B,2026-09-02," + codes[0] + ",U"]),
       /2 excluded tests .*2 pairs/,
@@ -63,6 +68,93 @@ test("compare dated evidence separately for every integrated math area", async (
     assert.equal(await page.locator("#scores").inputValue(), "");
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
+});
+
+test("keep course evidence, standards and test windows separate", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  const tab = (name) => page.getByRole("button", { name, exact: true }).click();
+  await t.test("distinguish the audit from the later prerequisite review", async () => {
+    const changes = page.locator("details").filter({ hasText: "Changes after this audit" });
+    await changes.locator("summary").click();
+    assert.match(await changes.innerText(), /9d4950d.*65 prerequisite links.*34.*draft/);
+    await tab("Skills");
+    assert.match(await page.locator("section").innerText(), /841.*support.*919/);
+  });
+  await t.test("show only the selected course's link depth", async () => {
+    await tab("Standards");
+    await page.selectOption("#course", "IM3");
+    await page.fill("#search", "A-CED.A.2");
+    assert.match(await page.locator("#list summary").innerText(), /Component only/);
+    await page.selectOption("#course", "All courses");
+    assert.match(await page.locator("#list summary").innerText(), /Direct skill link/);
+  });
+  await t.test("open a component check only from a target skill", async () => {
+    await tab("MAP alignment");
+    await page.fill("#search", "A-CED.A.1");
+    assert.ok((await page.locator("#list [data-row]").count()) > 0);
+    assert.equal(await page.locator("#list [data-target]").count(), 0);
+  });
+  await t.test("avoid double counting broader statistics standards", async () => {
+    await tab("Student progress");
+    for (const part of ["6.SP.B.5c", "6.SP.B.5d"]) {
+      await page.fill("textarea", "6.SP.B.5 D M\n" + part + " D M");
+      await tab("Summarize evidence");
+      assert.match(await page.locator("output").innerText(), /broader code/);
+    }
+    await page.fill("textarea", "6.SP.B.5c D M\n6.SP.B.5d U M");
+    await tab("Summarize evidence");
+    assert.match(
+      await page.locator("output").innerText(),
+      /2 mastered .*Matched standards 1 .*1 gained/,
+    );
+  });
+  await tab("Score comparison");
+  await tab("Match dated records");
+  await page.selectOption("#pick", { label: "IM3 · Algebra and number" });
+  await page.fill("#scope", "A-CED.A.1");
+  const scores = ["A", "B", "C"].map((key, i) =>
+    [key, "2026-10-" + (15 + i), "IM3", "1.1", "Fall", "Algebra and number", i ? 210 : 180].join(
+      ",",
+    ),
+  );
+  const decisions = [
+    "A,2026-08-15,A-CED.A.1,D",
+    "B,2026-08-16,HSA-CED.A.1,M",
+    "C,2026-09-01,A-CED.A.1,M",
+  ];
+  async function calculate(tests, work) {
+    await page.fill("#scores", tests.join("\n"));
+    await page.fill("#work", work.join("\n"));
+    await tab("Calculate correlation");
+    return page.locator("output").innerText();
+  }
+  await t.test("reject the same term label across years", async () => {
+    assert.match(
+      await calculate([scores[0], scores[1], scores[2].replace("2026", "2027")], decisions),
+      /calendar year/,
+    );
+  });
+  await t.test("reject a misspelled standard instead of retaining an older decision", async () => {
+    assert.match(
+      await calculate(scores, [...decisions, "B,2026-10-01,A-CDE.A.1,U"]),
+      /evidence row 4/,
+    );
+  });
+  await t.test("show the dates used after excluding older and later evidence", async () => {
+    const result = await calculate(scores, [
+      ...decisions,
+      "A,2024-05-10,A-CED.A.1,M",
+      "C,2026-10-17,A-CED.A.1,U",
+    ]);
+    assert.match(
+      result,
+      /Tests entered 2026-10-15 to 2026-10-17 · Decisions used 2026-08-15 to 2026-09-01/,
+    );
+    assert.match(result, /3 pairs · Pearson r = 1.000/);
+  });
 });
 
 test("isolate each component before returning to the target", async (t) => {

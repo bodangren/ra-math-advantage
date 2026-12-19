@@ -38628,7 +38628,7 @@
           "Common Core": "6.SP.B.5",
           "Strand": "Prior grade",
           "Grade or scope": "Grade 6",
-          "More specific codes": "",
+          "More specific codes": "6.SP.B.5c | 6.SP.B.5d",
           "Broader code": "",
           "Candidate node": "math.standard.ccss.6-sp-b-5",
           "Integrated course reference": "",
@@ -38655,7 +38655,7 @@
           "Strand": "Prior grade",
           "Grade or scope": "Grade 6",
           "More specific codes": "",
-          "Broader code": "",
+          "Broader code": "6.SP.B.5",
           "Candidate node": "math.standard.ccss.6-sp-b-5c",
           "Integrated course reference": "",
           "All direct skill rows": "309 | 311 | 312 | 355 | 357 | 364",
@@ -38681,7 +38681,7 @@
           "Strand": "Prior grade",
           "Grade or scope": "Grade 6",
           "More specific codes": "",
-          "Broader code": "",
+          "Broader code": "6.SP.B.5",
           "Candidate node": "math.standard.ccss.6-sp-b-5d",
           "Integrated course reference": "",
           "All direct skill rows": "350 | 353 | 367 | 381 | 382 | 385",
@@ -51078,7 +51078,7 @@
             .join("") +
           '</div><div class="note"><b>Check first</b> &nbsp; IM2 has no local skill links for five complex-number references. IM3 has none for seven pathway geometry references. Check prior evidence before assigning review.</div><h2>Explore a student decision</h2><p>Open a skill to see what to ask next. Follow a row link to check earlier learning.</p>' +
           [755, 360, 919, 901].map(link).join(" ") +
-          '<p class="small" style="margin-top:20px">The 12 areas use the NWEA Common Core 2010 1.1 test family. The bars group 169 of 177 course references. Eight IM3 references lack an explicit area match. AP Precalculus has separate objectives. These counts measure curriculum coverage. They do not measure student mastery or MAP test weights.</p><details class="panel"> <summary>Changes after this audit · 942 skills in the review candidate</summary> <p>Candidate 534f90a adds a separate check for tangent from coordinates. It connects the median to a five-number summary and the constant step to completing a square. The graph now has 36 prerequisite links. Five remain in draft.</p> <p>The tables below preserve the original evidence. The revised candidate adds two component links for Common Core and removes an obsolete exception for scientific notation. No live course uses these draft links for placement.</p> </details>';
+          '<p class="small" style="margin-top:20px">The 12 areas use the NWEA Common Core 2010 1.1 test family. The bars group 169 of 177 course references. Eight IM3 references lack an explicit area match. AP Precalculus has separate objectives. These counts measure curriculum coverage. They do not measure student mastery or MAP test weights.</p><details class="panel"> <summary>Changes after this audit · 942 skills in the review candidate</summary> <p>Candidate 9d4950d has 65 prerequisite links. Reviewers checked 31. The other 34 remain in draft. The candidate has 1,097 skill placements. All 201 IM3 Independent assignments now have a matching placement. Placement alone gives no credit.</p> <p>The tables preserve the audit baseline. The candidate adds the median check for a five-number summary and the constant check for completing a square. Check terminal slope and the undefined case before graphing tangent. The apps do not use these draft links for placement.</p> </details>';
         document
           .querySelectorAll(".area")
           .forEach((b) => (b.onclick = () => go("map", "", b.dataset.c, b.dataset.a)));
@@ -51102,7 +51102,7 @@
             lessons:
               "Check for a skill and Worked example on the same objective. One match does not cover the whole lesson.",
             skills:
-              "Required operations and components apply to complete tasks only. Conditional checks never block progress.",
+              "These rows show the audit baseline. Check the full task before you require a step. Conditional checks never block progress. The later draft treats row 841 as support for row 919. Check the tangent ratio and vertical rays separately. These other links also give support only. 50 → 737, 682 → 684, 750 → 776, 780 → 900, 868 → 874 and 868 → 877.",
             map: "These areas are local estimates from Appendix A and the NWEA domain list. Check the test version before comparing scores.",
             objectives:
               "Direct links indicate curriculum scope. Check independent student work before awarding credit.",
@@ -51123,6 +51123,9 @@
           const f = $("#filter").value,
             c = $("#course").value,
             q = $("#search").value.trim().toLowerCase();
+          const direct = c === "All courses" ? "All direct skill rows" : c + " direct rows";
+          const component =
+            c === "All courses" ? "All component skill rows" : c + " component rows";
           const matches = db[id].filter((r) => {
             if (f !== "All categories" && r[filter] !== f) return false;
             if (
@@ -51168,9 +51171,9 @@
                         : id === "standards"
                           ? r["Grade or scope"] +
                             " · " +
-                            (r["All direct skill rows"]
+                            (r[direct]
                               ? "Direct skill link"
-                              : r["All component skill rows"]
+                              : r[component]
                                 ? "Component only"
                                 : "No exact skill")
                           : r["Course decision"];
@@ -51192,7 +51195,7 @@
                     )
                     .join("") +
                   "</dl>" +
-                  (r["Component rows"]
+                  (id === "skills" && r["Component rows"]
                     ? '<button data-target="' + r["Review row"] + '">Open component checks</button>'
                     : "") +
                   "</details>"
@@ -51813,6 +51816,8 @@
       target.onchange();
     }
 
+    const codeOf = (s) => s.toUpperCase().replace(/^HS(?=[A-Z]-)/, "");
+    const standardsByCode = new Map(db.standards.map((r) => [codeOf(r["Common Core"]), r]));
     function student() {
       main.innerHTML =
         '<h2>Student progress by strand</h2><p>Use one student and two dates. Enter each standard in the planned scope once. Include unassessed standards. Omit names and identifiers.</p><div class="panel"><p>Enter a Common Core code, earlier status and current status on each line. Use M for demonstrated mastery, D for developing and U for unknown. Require verified independent evidence for M. Keep partial skills and inferred credit separate.</p><textarea aria-label="Standard results" placeholder="F-IF.B.6 D M&#10;A-REI.B.3 M M&#10;G-CO.D.13 U U" rows="6" spellcheck="false" autocomplete="off"></textarea><button class="dark" id="progress">Summarize evidence</button> <button id="clear">Clear</button><output aria-live="polite"></output></div><p>Gained means developing followed by mastery. Recheck means mastery followed by developing. Unknown status never counts as a failed attempt. Results describe the entered standards only.</p>';
@@ -51834,8 +51839,8 @@
               .trim()
               .toUpperCase()
               .split(/\s*,\s*|\s+/),
-            code = row[0].replace(/^HS/, "");
-          const rec = db.standards.find((v) => v["Common Core"].toUpperCase() === code);
+            code = codeOf(row[0]);
+          const rec = standardsByCode.get(code);
           if (!rec || row.length !== 3 || !row.slice(1).every((x) => /^[MDU]$/.test(x))) {
             out.textContent =
               "Check row " + (j + 1) + ". Use a listed code and two status letters.";
@@ -51901,7 +51906,6 @@
     }
     function matchRecords() {
       const [courseId, area] = $("#pick").value.split(" · ");
-      const codeOf = (s) => s.toUpperCase().replace(/^HS/, "");
       const allowed = db.map
         .filter(
           (r) => r.Course === courseId && r["MAP area candidate"] === area && r.Scope === "Core",
@@ -51922,7 +51926,7 @@
       const rows = (id) => $(id).value.split(/\r?\n/).entries();
       const split = (line) => line.split(/[,\t]/).map((c) => c.trim());
       const validKey = (key) => /^[A-Za-z0-9_-]+$/.test(key);
-      let term;
+      let term, year;
       for (const [i, line] of rows("#scores")) {
         if (!line.trim()) continue;
         const cells = split(line);
@@ -51935,16 +51939,18 @@
           version !== "1.1" ||
           !t ||
           (term && t !== term) ||
+          (year && date.slice(0, 4) !== year) ||
           group !== area ||
           (score && (!/^\d+(\.\d+)?$/.test(score) || !Number.isFinite(+score) || +score <= 0))
         )
           throw Error(
             "Check test row " +
               (i + 1) +
-              ". Use one term, the selected course and area, and version 1.1.",
+              ". Use one term in one calendar year. Check the course, area and version 1.1.",
           );
         if (tests.has(key)) throw Error("Duplicate test key on test row " + (i + 1) + ".");
         term = t;
+        year = date.slice(0, 4);
         tests.set(key, { date, score, latest: new Map() });
       }
       if (!tests.size) throw Error("Enter at least one test row.");
@@ -51958,9 +51964,11 @@
           !validKey(key) ||
           !validDate(date) ||
           !/^[MDU]$/.test(status) ||
-          !raw
+          !standardsByCode.has(codeOf(raw))
         )
-          throw Error("Check evidence row " + (i + 1) + ". Use a key, date, code and M, D or U.");
+          throw Error(
+            "Check evidence row " + (i + 1) + ". Use a key, date, listed code and M, D or U.",
+          );
         const code = codeOf(raw),
           test = tests.get(key);
         if (!test || date >= test.date || !scope.includes(code)) {
@@ -51976,26 +51984,43 @@
         const prior = test.latest.get(code);
         if (!prior || date > prior.date) test.latest.set(code, { date, status });
       }
-      const pairs = [];
-      for (const { score, latest } of tests.values()) {
+      const pairs = [],
+        testDates = [],
+        decisionDates = [];
+      for (const { date, score, latest } of tests.values()) {
+        testDates.push(date);
         const decisions = scope.map((code) => latest.get(code)?.status);
         if (!score || decisions.some((d) => !d || d === "U")) continue;
+        for (const result of latest.values()) decisionDates.push(result.date);
         pairs.push([(100 * decisions.filter((d) => d === "M").length) / scope.length, +score]);
+      }
+      function range(dates) {
+        if (!dates.length) return "none";
+        dates.sort();
+        const first = dates[0],
+          last = dates.at(-1);
+        return first === last ? first : first + " to " + last;
       }
       const summary =
         term +
-        " · v1.1 · " +
+        " · v1.1 · Tests entered " +
+        range(testDates) +
+        " · Decisions used " +
+        range(decisionDates) +
+        " · " +
         scope.length +
         (scope.length === 1 ? " standard · " : " standards · ") +
         (tests.size - pairs.length) +
         (tests.size - pairs.length === 1 ? " excluded test · " : " excluded tests · ") +
         ignored +
-        " evidence rows outside the match · ";
+        (ignored === 1
+          ? " evidence row outside the match · "
+          : " evidence rows outside the match · ");
       return { pairs, summary };
     }
     function compare() {
       main.innerHTML =
-        '<h2>Compare matched scores</h2><p>Use one test version, course, area, term and cohort. Include one pair per student. Use only evidence dated before the test. Exclude missing scores. Use temporary anonymous keys. Keep names and school identifiers out of this report.</p><div class="panel"><label>Test and instructional area <select id="pick">' +
+        '<h2>Compare matched scores</h2><p>Use one test version, course, area and cohort. Use one term in one calendar year. Include one pair per student. Use only evidence dated before the test. Exclude missing scores. Use temporary anonymous keys. Keep names and school identifiers out of this report.</p><div class="panel"><label>Test and instructional area <select id="pick">' +
         options(db.summary.map((r) => r[0] + " · " + r[1])) +
         '</select></label> <button id="match" aria-pressed="false">Match dated records</button><div id="inputs"><p style="margin-top:16px">Paste two numeric columns per line. Enter the independently assessed mastery percentage first. Enter the matching MAP area score in Rasch units (RIT) second. Separate values with a space, tab or comma.</p><textarea aria-label="Matched numeric pairs" rows="6" spellcheck="false" autocomplete="off"></textarea></div><button class="dark" id="calc">Calculate correlation</button> <button id="clear">Clear</button><output aria-live="polite"></output></div><p>Use a consistent set of assessed standards for all students. Use Pearson correlation only as a descriptive association. Small samples and narrow score ranges can give unstable results. Do not interpret this result as a growth estimate or proof of causation.</p>';
       const inputs = $("#inputs"),
@@ -52013,7 +52038,7 @@
           .filter((r) => r.Course === c && r["MAP area candidate"] === area && r.Scope === "Core")
           .map((r) => r["Common Core"]);
         inputs.innerHTML =
-          '<p>Confirm the Common Core 2010 version 1.1 test and the local area mapping before use. Choose the same assessed standards for everyone.</p><label>Core standards in scope<textarea rows="2" id="scope" spellcheck="false"></textarea></label><p>Paste rows without headers. Use commas or tabs between fields. Use dates in YYYY-MM-DD format. Use the same temporary key in both lists.</p><label>Test rows · Key, test date, course, version, term, area, area RIT score<textarea id="scores" rows="4" autocomplete="off" spellcheck="false"></textarea></label><p class="small" id="format"></p><label>Reviewed independent evidence · Key, date, standard, decision<textarea id="work" rows="5" autocomplete="off" spellcheck="false"></textarea></label><p class="small">Use M for mastered, D for developing and U for unknown. Use a full standard decision. A single component cannot establish mastery. The latest decision before the test controls each standard. The report excludes tests with a blank score or incomplete evidence. Each standard has equal weight.</p>';
+          '<p>Confirm the Common Core 2010 version 1.1 test and the local area mapping before use. Choose the same assessed standards for everyone.</p><label>Core standards in scope<textarea rows="2" id="scope" spellcheck="false"></textarea></label><p>Paste rows without headers. Use commas or tabs between fields. Use YYYY-MM-DD dates. The report shows the test dates you enter and the decision dates it uses. Use the same temporary key in both lists.</p><label>Test rows · Key, test date, course, version, term, area, area RIT score<textarea id="scores" rows="4" autocomplete="off" spellcheck="false"></textarea></label><p class="small" id="format"></p><label>Reviewed independent evidence · Key, date, standard, decision<textarea id="work" rows="5" autocomplete="off" spellcheck="false"></textarea></label><p class="small">Use M for mastered, D for developing and U for unknown. Use a full standard decision. A single component cannot establish mastery. The latest decision before the test controls each standard. The report excludes tests with a blank score or incomplete evidence. Each standard has equal weight. Use codes from the Standards tab. The report ignores listed codes outside the scope.</p>';
         $("#scope").value = codes.join(" ");
         $("#format").textContent =
           "Use " +
