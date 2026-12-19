@@ -4,6 +4,7 @@ import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import { LessonRenderer, type LessonPhase } from "@/components/lesson/LessonRenderer";
 import { getPhaseDisplayInfo, type PhaseType } from "@math-platform/activity-runtime/phase-types";
 import type { PhaseSection } from "@/components/lesson/PhaseRenderer";
+import { lessonChecks } from "@/lib/lesson-checks";
 
 interface PhaseProgressWithSections {
   phaseNumber: number;
@@ -67,6 +68,7 @@ export default async function StudentLessonPage({ params }: PageProps) {
       lessonTitle={result.lessonTitle}
       moduleLabel={`Unit ${result.unitNumber}`}
       lessonNumber={result.lessonNumber}
+      checks={lessonChecks[`${result.unitNumber}.${result.lessonNumber}`]}
       phases={phases}
       mode="practice"
     />

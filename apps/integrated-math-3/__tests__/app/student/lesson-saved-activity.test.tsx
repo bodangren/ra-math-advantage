@@ -182,3 +182,57 @@ describe("reload with a saved activity", () => {
     },
   );
 });
+
+it.each([
+  [1, 1, 2],
+  [4, 3, 2],
+  [4, 5, 2],
+  [8, 1, 2],
+  [9, 2, 1],
+  [3, 2, 0],
+])(
+  "uses the current lesson %s.%s for optional practice",
+  async (unitNumber, lessonNumber, count) => {
+    const { fetchInternalQuery } = await import("@/lib/convex/server");
+    vi.mocked(fetchInternalQuery).mockResolvedValueOnce({
+      lessonTitle: "Lesson",
+      unitNumber,
+      lessonNumber,
+      phases: [
+        {
+          phaseId: "first",
+          phaseNumber: 1,
+          phaseType: "explore",
+          status: "current",
+          sections: [],
+        },
+      ],
+    });
+    render(await StudentLessonPage({ params: Promise.resolve({ lessonSlug: "lesson-alias" }) }));
+    const region = screen.queryByRole("region", { name: "Optional practice" });
+    if (!count) {
+      expect(region).toBeNull();
+      return;
+    }
+    expect(region!.querySelectorAll("summary")).toHaveLength(count);
+    const link = region!.querySelector("a")!;
+    expect(document.querySelector(link.hash)).toBeTruthy();
+  },
+);
+
+it.each(
+  [
+    [],
+    [{ phaseId: "hidden", phaseNumber: 1, phaseType: "explore", status: "locked", sections: [] }],
+  ].map((phases) => ({ phases })),
+)("hides checks if the lesson has no accessible phase", async ({ phases }) => {
+  const { fetchInternalQuery } = await import("@/lib/convex/server");
+  vi.mocked(fetchInternalQuery).mockResolvedValueOnce({
+    lessonTitle: "Lesson",
+    unitNumber: 1,
+    lessonNumber: 1,
+    phases,
+  });
+  render(await StudentLessonPage({ params: Promise.resolve({ lessonSlug: "module-1-lesson-1" }) }));
+  expect(screen.queryByRole("region", { name: "Optional practice" })).toBeNull();
+});

@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { LessonRenderer, type LessonRendererProps } from "@/components/lesson/LessonRenderer";
 import type { PhaseSection } from "@/components/lesson/PhaseRenderer";
+import { lessonChecks } from "@/lib/lesson-checks";
 
 // Mock heavy sub-components
 vi.mock("@/components/textbook/LessonPageLayout", () => ({
@@ -229,6 +230,13 @@ describe("LessonRenderer", () => {
         },
       ],
     };
+
+    it("keeps the active phase while the student uses an optional check", () => {
+      render(<LessonRenderer {...multiPhaseProps} checks={lessonChecks["1.5"]} />);
+      const region = screen.getByRole("region", { name: "Optional practice" });
+      fireEvent.keyDown(region.querySelector("summary")!, { key: "ArrowLeft" });
+      expect(screen.getByTestId("lesson-stepper")).toHaveAttribute("data-current", "2");
+    });
 
     it("does not enter a locked phase on ArrowRight", () => {
       render(<LessonRenderer {...multiPhaseProps} />);

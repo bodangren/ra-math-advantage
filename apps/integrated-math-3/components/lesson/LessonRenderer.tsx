@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { LessonPageLayout, type PhaseNavItem } from "@/components/textbook/LessonPageLayout";
 import { LessonStepper, type StepperPhase } from "./LessonStepper";
+import { LessonChecks, type LessonCheck } from "@math-platform/lesson-renderer/components";
 import {
   PhaseRenderer,
   getQuadraticFormulaSectionMode,
@@ -64,6 +65,7 @@ export interface LessonRendererProps {
   lessonTitle: string;
   moduleLabel: string;
   lessonNumber: number;
+  checks?: LessonCheck[];
   goals?: string;
   phases: LessonPhase[];
   mode?: "teaching" | "guided" | "practice";
@@ -83,6 +85,7 @@ export function LessonRenderer({
   lessonTitle,
   moduleLabel,
   lessonNumber,
+  checks,
   goals,
   phases,
   mode = "practice",
@@ -382,7 +385,7 @@ export function LessonRenderer({
         e.defaultPrevented ||
         (e.target instanceof Element &&
           e.target.closest(
-            'input, textarea, select, [contenteditable="true"], [role="slider"], [role="radio"]',
+            'input, textarea, select, [contenteditable="true"], [role="slider"], [role="radio"], #optional-practice',
           ))
       )
         return;
@@ -730,7 +733,10 @@ export function LessonRenderer({
         showTeacherPreviewBadge={showTeacherPreviewBadge}
         onPhaseSelect={setActivePhaseNumber}
       >
-        <div className="space-y-6">
+        {activePhase && activePhase.status !== "locked" && (
+          <LessonChecks key={lessonId} checks={checks} returnId="lesson-work" />
+        )}
+        <div id="lesson-work" tabIndex={-1} className="space-y-6">
           <LessonStepper
             phases={stepperPhases}
             currentPhase={activePhaseNumber}
