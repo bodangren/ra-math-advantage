@@ -51199,6 +51199,7 @@
                   "<span>" +
                   esc(b) +
                   "</span></summary><dl>" +
+                  (c === "All courses" || c === "IM1" ? moduleThreePractice(id, r) : "") +
                   Object.entries(r)
                     .filter(([k, v]) => v)
                     .map(
@@ -51235,6 +51236,59 @@
         if (query && $("details")) $("details").open = true;
       }
       window.scrollTo(0, 0);
+    }
+    function moduleThreePractice(id, row) {
+      let lesson = id === "lessons" ? row.Lesson : row["First lesson"];
+      let focus = "";
+      if (id === "objectives") {
+        if (!row.Objective.startsWith("IM1-M03-")) return "";
+        const entry = db.lessons.find(
+          (r) =>
+            r.Lesson.startsWith("IM1.3.") &&
+            r["Listed objectives"].split(" | ").includes(row.Objective),
+        );
+        if (!entry) return "";
+        lesson = entry.Lesson;
+        const objectives = entry["Listed objectives"];
+        focus = "Task " + "ABCD"[objectives.split(" | ").indexOf(row.Objective)] + ". ";
+      }
+      const page = /^IM1\.3\.([1-6])$/.exec(lesson)?.[1];
+      if (!page) return "";
+      if (id === "skills") {
+        focus = {
+          27: "A. Check the same pairs in all four forms. Check domain and range separately.",
+          28: "B and C. Separate the variable roles from the scale.",
+          29: "A. Test repeated inputs and repeated outputs separately. Check one-to-one behavior separately in IM2.",
+          30: "B. Check all three parts separately before reviewing the combined skill.",
+          31: "B. Check substitution of the whole algebraic input.",
+          32: "B. Check the numerical input before interpreting the result.",
+          33: "B. Check the quantity, time and units in the explanation.",
+          34: "A. Check isolated points, a continuous segment and a jump.",
+          35: "B. Check unequal input steps and the simplified equation.",
+          36: "C. Check standard form. The graph placement is a draft.",
+          37: "A and B. Separate intercepts, signs and units.",
+          38: "A and B. Check the intersection separately from the zero. Then use Lesson 3.6 B.",
+          39: "A and B. Check symmetry and intervals separately.",
+          40: "D. Check both ends. Use another graph in IM2 before transferring credit.",
+          41: "C. Check absolute extrema. Use another graph with distinct relative extrema.",
+          42: "A. Check the sketch and domain. Use a separate AP Precalculus task for a continuous model.",
+          43: "A and B. This covers part of the skill. Check each rule and the break-even point separately.",
+        }[row["Review row"]];
+        if (!focus) return "";
+      }
+      return (
+        "<dt>IM1 practice</dt><dd data-packet>Lesson 3." +
+        page +
+        " · Manual review. " +
+        esc(focus) +
+        "Use the same letter after review. No automatic credit.<br>" +
+        '<a href="../output/pdf/im1-module-3-student.pdf#page=' +
+        page +
+        '" target="_blank" rel="noopener">Student page</a> · ' +
+        '<a href="../output/pdf/im1-module-3-teacher.pdf#page=' +
+        page +
+        '" target="_blank" rel="noopener">Teacher key</a></dd>'
+      );
     }
     function conditionalAdvice(target) {
       const labels = {

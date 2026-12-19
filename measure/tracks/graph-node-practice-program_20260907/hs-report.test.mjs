@@ -573,3 +573,67 @@ test("reject invalid IM3 fields and conflicting attempts before showing decision
   await inspect.click();
   assert.match(await page.locator("#im3-message").innerText(), /earlier cutoff must precede/i);
 });
+
+test("locate Module 3 tasks without granting wider credit", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 820 } });
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  page.setDefaultTimeout(3000);
+  const original = await page.evaluate(() => JSON.stringify(db));
+  const open = async (tab) => page.getByRole("button", { name: tab, exact: true }).click();
+  const find = async (query, lesson, expected) => {
+    await page.fill("#search", String(query));
+    const entry = page.locator("#list details").first();
+    await entry.locator("summary").click();
+    const panel = entry.locator("[data-packet]");
+    assert.equal(await panel.count(), 1, String(query));
+    assert.match(await panel.innerText(), expected);
+    for (const [kind, label] of [
+      ["student", "Student page"],
+      ["teacher", "Teacher key"],
+    ]) {
+      const href = await panel.getByRole("link", { name: label }).getAttribute("href");
+      const path = new URL(href, page.url());
+      assert.equal(path.hash, "#page=" + lesson);
+      assert.ok(path.pathname.endsWith("/output/pdf/im1-module-3-" + kind + ".pdf"));
+      assert.equal(readFileSync(path).subarray(0, 5).toString(), "%PDF-");
+    }
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  };
+  await open("Lessons");
+  for (let i = 1; i <= 6; i++) await find("IM1.3." + i, i, /manual review/i);
+  await open("Objectives");
+  const letters = ["ABC", "AB", "ABC", "AB", "ABCD", "AB"];
+  let n = 0;
+  for (const [i, set] of letters.entries())
+    for (const letter of set) {
+      await find(
+        "IM1-M03-O" + String(++n).padStart(2, "0"),
+        i + 1,
+        new RegExp("Task " + letter + "\\b"),
+      );
+    }
+  await open("Skills");
+  for (const [i, lesson] of [1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 5, 6, 6].entries()) {
+    const expected = {
+      30: /three parts/,
+      31: /algebraic input/,
+      32: /numerical input/,
+      33: /units/,
+      36: /draft/,
+      38: /intersection/i,
+      40: /IM2/,
+      41: /relative/,
+      42: /AP Precalculus/,
+      43: /part of/,
+    };
+    await find(i + 27, lesson, expected[i + 27] ?? /manual review/i);
+  }
+  await page.fill("#search", "44");
+  assert.equal(await page.locator("[data-packet]").count(), 0);
+  await page.fill("#search", "42");
+  await page.selectOption("#course", "APPC");
+  assert.equal(await page.locator("[data-packet]").count(), 0);
+  assert.equal(await page.evaluate(() => JSON.stringify(db)), original);
+});
