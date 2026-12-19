@@ -145,9 +145,9 @@ export const seedStandards = internalMutation({
       {
         code: "HSF-IF.C.7e",
         description:
-          "Graphing exponential and logarithmic functions, showing intercepts and end behavior",
+          "Graph exponential and logarithmic functions. Identify intercepts and end behavior. Graph trigonometric functions and identify the period, midline and amplitude when applicable.",
         studentFriendlyDescription:
-          "I can graph exponential and logarithmic functions and identify their key features.",
+          "I can graph exponential, logarithmic and trigonometric functions and describe their features.",
         category: "Functions",
         isActive: true,
       },
@@ -197,9 +197,9 @@ export const seedStandards = internalMutation({
       {
         code: "HSA-REI.A.2",
         description:
-          "Solve rational equations in one variable and give examples showing how extraneous solutions can arise",
+          "Solve rational and radical equations in one variable. Explain how an extraneous solution can occur.",
         studentFriendlyDescription:
-          "I can solve rational equations and check for extraneous solutions.",
+          "I can solve rational and radical equations and check each answer in the original equation.",
         category: "Algebra",
         isActive: true,
       },
@@ -280,9 +280,9 @@ export const seedStandards = internalMutation({
       },
       {
         code: "HSF-TF.A.1",
-        description: "Extend the domain of the trigonometric functions using the unit circle",
+        description: "Use the arc length on a unit circle to measure an angle in radians.",
         studentFriendlyDescription:
-          "I can use the unit circle to extend trigonometric functions to all angles.",
+          "I can explain how a radian relates the arc length to the radius.",
         category: "Functions",
         isActive: true,
       },
@@ -394,6 +394,129 @@ export const seedStandards = internalMutation({
           "Interpret the parameters in a linear function or an exponential function in terms of a context",
         studentFriendlyDescription:
           "I can interpret what linear and exponential function parameters mean in context.",
+        category: "Functions",
+        isActive: true,
+      },
+      {
+        code: "N-CN.A.2",
+        description:
+          "Use the properties of operations and i² = −1 to calculate with complex numbers.",
+        studentFriendlyDescription: "I can add, subtract and multiply complex numbers.",
+        category: "Number",
+        isActive: true,
+      },
+      {
+        code: "N-CN.C.9",
+        description:
+          "(+) Use the Fundamental Theorem of Algebra and verify it for quadratic polynomials.",
+        studentFriendlyDescription:
+          "I can count complex roots with multiplicity and explain why a quadratic has two.",
+        category: "Number",
+        isActive: true,
+      },
+      {
+        code: "HSA-APR.C.5",
+        description:
+          "(+) Use the Binomial Theorem to expand a positive integer power of a binomial.",
+        studentFriendlyDescription:
+          "I can use the coefficients in Pascal’s triangle to expand a binomial.",
+        category: "Algebra",
+        isActive: true,
+      },
+      {
+        code: "HSA-REI.D.11",
+        description: "Explain how graph intersections solve f(x) = g(x). Estimate the solutions.",
+        studentFriendlyDescription:
+          "I can find the inputs where two functions have the same output.",
+        category: "Algebra",
+        isActive: true,
+      },
+      {
+        code: "HSA-APR.D.7",
+        description:
+          "(+) Explain how arithmetic on rational expressions works. Exclude zero divisors.",
+        studentFriendlyDescription:
+          "I can add, subtract, multiply and divide rational expressions. I check the restrictions.",
+        category: "Algebra",
+        isActive: true,
+      },
+      {
+        code: "HSF-BF.A.2",
+        description:
+          "Use explicit and recursive rules for arithmetic and geometric sequences. Convert between the two forms.",
+        studentFriendlyDescription:
+          "I can model a sequence with a rule for each term or a rule for the next term.",
+        category: "Functions",
+        isActive: true,
+      },
+      {
+        code: "HSA-SSE.B.4",
+        description: "Derive and apply the finite geometric sum formula for a ratio other than 1.",
+        studentFriendlyDescription:
+          "I can explain and use the formula for the sum of a finite geometric series.",
+        category: "Algebra",
+        isActive: true,
+      },
+      {
+        code: "HSS-ID.B.6a",
+        description:
+          "Fit a function to paired data and use the model to answer questions in context.",
+        studentFriendlyDescription:
+          "I can choose a model that fits the data and use it to make a prediction.",
+        category: "Statistics",
+        isActive: true,
+      },
+      {
+        code: "HSS-ID.A.4",
+        description:
+          "Check whether a normal model fits. Use the mean and standard deviation to estimate percentages.",
+        studentFriendlyDescription:
+          "I can check a normal model and use the area under its curve to estimate a percentage.",
+        category: "Statistics",
+        isActive: true,
+      },
+      {
+        code: "HSS-MD.A.2",
+        description:
+          "(+) Calculate expected value and explain how it describes the center of a probability distribution.",
+        studentFriendlyDescription:
+          "I can weight each outcome by its probability and interpret the expected value.",
+        category: "Statistics",
+        isActive: true,
+      },
+      {
+        code: "HSS-IC.A.2",
+        description:
+          "Compare observed outcomes with a proposed probability model. Use simulation when appropriate.",
+        studentFriendlyDescription:
+          "I can use simulation results to decide whether a model fits the observations.",
+        category: "Statistics",
+        isActive: true,
+      },
+      {
+        code: "HSF-TF.A.3",
+        description:
+          "(+) Use special triangles and unit circle symmetry to find exact trigonometric values.",
+        studentFriendlyDescription:
+          "I can use a reference angle and the quadrant to find exact values.",
+        category: "Functions",
+        isActive: true,
+      },
+      {
+        code: "HSF-TF.B.6",
+        description:
+          "(+) Restrict a trigonometric function to an interval where it has an inverse.",
+        studentFriendlyDescription:
+          "I can explain why an inverse trigonometric function needs a restricted interval.",
+        category: "Functions",
+        isActive: true,
+      },
+      {
+        code: "HSF-TF.B.7",
+        description:
+          "(+) Solve equations in trigonometric models with inverse functions. Interpret the solutions.",
+        studentFriendlyDescription:
+          "I can use an inverse trigonometric function to find an angle and check the answer in context.",
         category: "Functions",
         isActive: true,
       },

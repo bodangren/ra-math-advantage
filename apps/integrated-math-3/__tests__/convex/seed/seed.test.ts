@@ -26,7 +26,7 @@ function makeSeedContext() {
       db: {
         normalizeId: (table: string, id: string) =>
           rows(table).some((row) => row._id === id) ? id : null,
-        async get(id: string) {
+        async get(tableOrId: string, id = tableOrId) {
           for (const stored of stores.values()) {
             const row = stored.find((candidate) => candidate._id === id);
             if (row) return row;
@@ -141,6 +141,113 @@ describe("published lesson standards", () => {
     }
     expect(links).toEqual(before);
   });
+
+  it("maps the taught operations without promoting a supporting standard", async () => {
+    const { ctx, rows } = makeSeedContext();
+    await (seedStandards as unknown as SeedHandler)._handler(ctx);
+    for (const source of Object.values(lessonSeedModules)) await lessonSeed(source)._handler(ctx);
+    const links = (
+      await Promise.all(
+        (Object.values(standardSeeds) as unknown as Seed[]).map((seed) => seed._handler(ctx)),
+      )
+    ).flat();
+    expect(links.filter((row) => !row.success)).toEqual([]);
+    const catalog = rows("competency_standards");
+    expect(catalog.find((row) => row.code === "HSF-TF.A.1")?.description).toMatch(/arc length/i);
+    expect(catalog.find((row) => row.code === "HSF-IF.C.7e")?.description).toMatch(
+      /trigonometric/i,
+    );
+    expect(catalog.find((row) => row.code === "HSA-REI.A.2")?.description).toMatch(/radical/i);
+    const expected: Record<string, string> = {
+      "1.1": "HSF-IF.C.7a ~HSF-IF.B.6",
+      "1.2": "HSA-REI.B.4 HSA-CED.A.1 ~HSA-REI.D.11",
+      "1.3": "N-CN.A.1 N-CN.A.2",
+      "1.4": "HSA-REI.B.4 HSA-SSE.B.3 ~N-CN.C.7",
+      "1.5": "HSA-REI.B.4 HSA-SSE.B.3 ~N-CN.C.7",
+      "2.1": "HSF-IF.C.7c ~HSF-IF.B.4",
+      "2.2": "HSF-IF.C.7c ~HSF-IF.B.4 ~HSA-REI.D.11",
+      "2.4": "HSA-APR.D.6",
+      "2.5": "HSA-APR.C.5",
+      "3.1": "HSA-REI.D.11",
+      "3.5": "N-CN.C.9 ~HSA-APR.B.3",
+      "4.1": "HSF-BF.A.1",
+      "4.3": "N-RN.A.2 ~N-RN.A.1",
+      "4.6": "HSA-REI.A.2 HSA-REI.D.11",
+      "5.2": "HSA-REI.D.11 HSF-IF.A.2 ~HSA-CED.A.1 ~HSF-LE.A.4",
+      "5.3": "HSF-IF.C.7e HSF-LE.A.2 ~HSF-LE.B.5",
+      "5.4": "HSF-BF.A.2 HSF-LE.A.2 ~HSA-SSE.B.4",
+      "5.5": "HSS-ID.B.6a ~HSF-LE.A.1",
+      "6.4": "HSF-LE.A.4 ~HSF-BF.B.5",
+      "6.5": "HSF-LE.A.2 HSF-LE.A.4 ~HSF-LE.B.5",
+      "7.1": "HSA-APR.D.7 ~HSA-APR.D.6",
+      "7.2": "HSA-APR.D.7",
+      "7.3": "HSF-IF.C.7d HSF-BF.B.3",
+      "7.5": "HSA-CED.A.2",
+      "8.1": "HSS-IC.A.1 HSS-IC.B.3 HSS-IC.B.6",
+      "8.2": "HSS-IC.A.2",
+      "8.3": "HSS-ID.A.2 ~HSS-ID.A.3",
+      "8.4": "HSS-ID.A.4 HSS-MD.A.2",
+      "9.2": "HSF-TF.A.2 HSF-TF.A.3",
+      "9.3": "HSF-TF.A.2 HSF-TF.A.3 ~HSF-TF.A.4",
+      "9.4": "HSF-TF.B.5 HSF-IF.C.7e",
+      "9.5": "HSF-IF.C.7e",
+      "9.6": "HSF-BF.B.3 ~HSF-TF.B.5",
+      "9.7": "HSF-TF.B.7 ~HSF-TF.B.6",
+      "6.1": "HSF-BF.B.5 HSF-IF.C.7e",
+      "6.2": "HSF-BF.B.5",
+      "6.3": "HSF-LE.A.4 ~HSF-BF.B.5",
+      "9.1": "HSF-TF.A.1",
+    };
+    for (const lesson of rows("lessons")) {
+      const versions = rows("lesson_versions")
+        .filter((row) => row.lessonId === lesson._id && row.status === "published")
+        .sort((a, b) => Number(b.version) - Number(a.version));
+      const mapped = rows("lesson_standards").filter(
+        (row) => row.lessonVersionId === versions[0]._id,
+      );
+      expect(
+        mapped.some((row) => row.isPrimary),
+        String(lesson.slug),
+      ).toBe(true);
+      const codes = mapped.map((row) => {
+        const standard = catalog.find((s) => s._id === row.standardId)!;
+        return (row.isPrimary ? "" : "~") + String(standard.code);
+      });
+      const number = String(lesson.slug).replace("module-", "").replace("-lesson-", ".");
+      if (expected[number])
+        expect(codes.sort(), number).toEqual(expected[number].split(" ").sort());
+    }
+  });
+
+  it.each(["HSS-ID.B.6", "HSS-MD.A.2"])(
+    "reports an obsolete code or flag before adding any new links to the same edition (%s)",
+    async (code) => {
+      const { ctx, rows } = makeSeedContext();
+      await (seedStandards as unknown as SeedHandler)._handler(ctx);
+      const slug = "module-8-lesson-4";
+      const lessonId = await ctx.db.insert("lessons", { slug });
+      const lessonVersionId = await ctx.db.insert("lesson_versions", {
+        lessonId,
+        version: 1,
+        status: "published",
+      });
+      const standardId = rows("competency_standards").find((r) => r.code === code)!._id;
+      await ctx.db.insert("lesson_standards", {
+        lessonVersionId,
+        standardId,
+        isPrimary: code === "HSS-ID.B.6",
+      });
+      const before = structuredClone(rows("lesson_standards"));
+      const result = await (standardSeeds.seedModule8LessonStandards as unknown as Seed)._handler(
+        ctx,
+      );
+      const current = result.filter((r) => r.lessonSlug === slug);
+      expect(current).toHaveLength(2);
+      for (const link of current)
+        expect(link).toMatchObject({ success: false, error: expect.stringContaining(code) });
+      expect(rows("lesson_standards")).toEqual(before);
+    },
+  );
 
   it("keeps historical links and ignores a newer draft", async () => {
     const { ctx, rows } = makeSeedContext();
