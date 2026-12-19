@@ -12,12 +12,12 @@ Source: (Module 4, Lesson 4-6, Int3_0406_practice.docx)
 ## Vocabulary
 
 * **Radical Equation** — An equation in which the variable appears inside a radical.
-* **Extraneous Solution** — A solution that emerges from algebraic manipulation but does not satisfy the original equation.
+* **Extraneous Solution** — A value that satisfies a transformed equation but fails the original equation.
 * **Power Property** — If a = b, then aⁿ = bⁿ for any positive integer n.
 
 ## Explore: Solving Equations with Radicals
 
-When variables are trapped under radicals, new techniques are needed to free them. Students consider what happens when both sides of an equation are raised to a power.
+Compare 3 and −3. They have the same square. Can you tell which number you started with from its square alone?
 
 Inquiry Question:
 Why might raising both sides of an equation to a power introduce solutions that were not in the original equation?
@@ -33,7 +33,7 @@ To solve √(x − 5) = 3:
 
 ### Key Concept: Extraneous Solutions
 
-Always check solutions in the original equation. If the radical is still defined and the equality holds, the solution is valid.
+Substitute each candidate into the original equation. Keep the candidate if both sides are defined and equal.
 
 ### Key Concept: Isolating the Radical First
 
@@ -69,23 +69,24 @@ r = 11
 
 ## Example 3 — Equations with Multiple Radicals
 
-### Step 1: Isolate One Radical
+### Step 1: Check the Restrictions
 
 √(x − 15) = 3 − √x
 
-√(x − 15) + √x = 3
+The left side requires x ≥ 15. It is nonnegative. For the right side to be nonnegative, √x ≤ 3, so x ≤ 9. No real x meets both restrictions.
 
-### Step 2: Square, Then Repeat
+### Step 2: Find the Candidate from Squaring
 
-Let u = √x, then √(x − 15) = √(u² − 15)
+Square both sides of the original equation. Expand the whole right side.
 
-(√(u² − 15) + u)² = 9
-u² − 15 + 2u√(u² − 15) + u² = 9
-2u² − 6 + 2u√(u² − 15) = 0
+x − 15 = 9 − 6√x + x
+
+−24 = −6√x, so √x = 4. Squaring again gives x = 16.
 
 ### Step 3: Solve and Check
 
-Continue solving and verify each potential solution in the original equation.
+At x = 16, the left side is √(16 − 15) = 1. The right side is 3 − √16 = −1.
+The two sides differ. The candidate 16 is extraneous. The equation has no real solution.
 
 ## Example 4 — Equations with Rational Exponents
 
@@ -94,40 +95,57 @@ Continue solving and verify each potential solution in the original equation.
 (5q + 1)^(1/4) + 7 = 5
 (5q + 1)^(1/4) = −2
 
-Since the fourth root cannot be negative, there is no solution.
+The principal fourth root is nonnegative wherever it is defined. It cannot equal −2, so this equation has no real solution.
 
 ### Step 2: Solve When Possible
 
 (3x + 7)^(1/4) − 3 = 1
 (3x + 7)^(1/4) = 4
-Raise both sides to 4th power: 3x + 7 = 256
+Raise both sides to the fourth power. This gives 3x + 7 = 256.
 3x = 249
 x = 83
+
+Check the original equation. Its left side is ⁴√(3 · 83 + 7) − 3 = ⁴√256 − 3 = 4 − 3 = 1. This equals the right side.
 
 ## Example 5 — Use a Graphing Calculator
 
 ### Step 1: Graph Each Side
 
 For √(x − 7) + 2 = 8, graph y = √(x − 7) + 2 and y = 8.
+The square root requires x ≥ 7. Use x as the horizontal coordinate and y as the vertical coordinate.
 
 ### Step 2: Find Intersection
 
-Use the intersect function to find where the graphs meet.
+The square-root graph starts at (7, 2) and increases. At x = 42, its height is about 7.92. At x = 44, its height is about 8.08. Use these values to locate the crossing with the horizontal line y = 8.
 
 ### Step 3: Read the Solution
 
-The x-coordinate of the intersection is the solution.
+The graphs meet at (43, 8). The solution is x = 43. Check it in the original equation. The left side is √(43 − 7) + 2 = 6 + 2 = 8.
 
 ## Example 6 — Use a System of Equations
 
 ### Step 1: Set Up Two Equations
 
-For 2³√(2k − 3) = ⁴√(k + 14):
-Let y = 2³√(2k − 3) and y = ⁴√(k + 14)
+Graph y = 2 · ³√(2k − 3) and y = ⁴√(k + 14). Use k as the horizontal coordinate and y as the vertical coordinate.
+
+The cube root is defined for every real k. The fourth root requires k ≥ −14. On this shared domain, the fourth root is nonnegative. The two graphs can meet only where the cube root is also nonnegative, so k ≥ 1.5.
 
 ### Step 2: Graph the System
 
-Graph both equations and find where they intersect.
+At k = 1.99, the first graph is below the second. Their heights, rounded to four decimal places, give 1.9866 < 1.9997.
+At k = 2.01, the first graph is above the second. The rounded heights give 2.0132 > 2.0003.
+
+### Step 3: Check the Intersection
+
+The crossing lies between 1.99 and 2.01. At k = 2, the left side is 2 · ³√1 = 2. The right side is ⁴√16 = 2. The intersection is (2, 2).
+
+To check that this is the only crossing, let u = ³√(2k − 3). A solution requires u ≥ 0. Then k = (u³ + 3)/2. Raise both sides of the original equation to the fourth power and substitute for k.
+
+16u⁴ = (u³ + 31)/2
+
+32u⁴ − u³ − 31 = (u − 1)(32u³ + 31u² + 31u + 31) = 0
+
+The second factor is positive for u ≥ 0. Thus u = 1, which gives k = 2.
 
 ## Example 7 — Geometry Applications
 
@@ -144,7 +162,9 @@ Square both sides and solve for b.
 (270)² = 45 · 30 · (45 − b) · 6
 72900 = 8100(45 − b)
 9 = 45 − b
-b = 36
+b = 36 cm
+
+Check the semiperimeter. The three sides give (15 + 36 + 39)/2 = 45 cm. Check the area with Heron's formula. The area is √(45 · 30 · 9 · 6) = √72900 = 270 cm².
 
 ## Mixed Exercises
 
