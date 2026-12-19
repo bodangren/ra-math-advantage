@@ -1,8 +1,9 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { submit as submitLearningEvidence } from "@/convex/learningEvidence";
-import { BM2_LEARNING_EVIDENCE_PILOT, BM2_PILOT_NODE } from "@/lib/learning-evidence/bm2-pilot";
+import * as pilot from "@/lib/learning-evidence/bm2-pilot";
 
+const { BM2_LEARNING_EVIDENCE_PILOT, BM2_PILOT_NODE } = pilot;
 const LEARNER_ID = "profiles:bm2-bounded-authority-learner";
 const OTHER_LEARNER_ID = "profiles:bm2-bounded-authority-other-learner";
 const ACTIVITY_DOCUMENT_ID = "activities:bm2-bounded-authority-source";
@@ -259,7 +260,26 @@ function authorityCall(calls: readonly QueryCall[], indexName: string): QueryCal
   return call;
 }
 
-describe("BM2 bounded learning-evidence authority reads", () => {
+it("rejects the inactive adaptive pilot before reading authority or writing evidence", async () => {
+  expect(pilot.isBm2PilotPublished()).toBe(false);
+  const { ctx, calls, trace } = createBoundedContext({
+    evidenceRows: [makeTeacherEvidence("learning_evidence:prior", "2026-08-19T09:59:00.000Z")],
+  });
+  expect(
+    await submitHandler(ctx, { learnerId: LEARNER_ID, submissionId: SUBMISSION_ID }),
+  ).toStrictEqual({ accepted: false, reason: "submission_not_found" });
+  expect(calls).toEqual([]);
+  expect(trace).toEqual([]);
+});
+
+describe("BM2 bounded learning-evidence authority reads with a published pilot", () => {
+  beforeEach(() => {
+    vi.spyOn(pilot, "isBm2PilotPublished").mockReturnValue(true);
+  });
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   it("does not let a future or wrong-scope teacher exposure introduce a past opaque mastery submission", async () => {
     const { ctx, calls, rows, trace } = createBoundedContext({
       evidenceRows: [

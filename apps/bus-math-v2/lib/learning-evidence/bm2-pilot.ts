@@ -39,7 +39,7 @@ export function isBm2PilotSourcePublished(): boolean {
     node?.kind === "skill" &&
     node.reviewStatus === "reviewed" &&
     blueprint?.reviewStatus === "reviewed" &&
-    blueprint.metadata.activityIds.includes(BM2_PILOT_ACTIVITY_KEY) &&
+    blueprint.metadata.activityIds.some((id) => id === BM2_PILOT_ACTIVITY_KEY) &&
     lesson?.version.status === "published" &&
     activity?.componentKey === "notebook-organizer" &&
     authoredActivity?.componentKey === "notebook-organizer"

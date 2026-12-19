@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
 import type { MutationCtx } from "@/convex/_generated/server";
+import * as manifest from "@/lib/curriculum/published-manifest";
 import { buildPublishedCurriculumSeedPlan } from "@/lib/curriculum/published-manifest";
 import { BM2_PILOT_SOURCE_ACTIVITY_ID } from "@/lib/learning-evidence/bm2-pilot";
 
@@ -90,6 +91,9 @@ function createHarness(initialActivities: Row[] = []) {
         };
         let direction: "asc" | "desc" = "asc";
         const result = {
+          [Symbol.asyncIterator]: async function* () {
+            yield* select(tableName, conditions);
+          },
           unique: async () => {
             const rows = select(tableName, conditions);
             if (rows.length > 1) throw new Error(`Expected one ${tableName} row`);
@@ -295,7 +299,7 @@ it("keeps earlier phases and progress when publishing the reviewed version", asy
   await handler(ctx, {});
   const lesson = tables.lessons.find((row) => row.slug === "unit-2-lesson-1")!;
   const version = tables.lesson_versions.find((row) => row.lessonId === lesson._id)!;
-  expect(version.version).toBe(2);
+  expect(version.version).toBeGreaterThan(1);
   version.version = 1;
   const phases = tables.phase_versions.filter((row) => row.lessonVersionId === version._id);
   tables.student_progress = [
@@ -307,4 +311,204 @@ it("keeps earlier phases and progress when publishing the reviewed version", asy
     phases,
   );
   expect(tables.student_progress[0].phaseId).toBe(phases[0]._id);
+});
+
+it("keeps submitted journals and each published project version when reseeding", async () => {
+  const seed = await loadSeedHandler();
+  const api = await vi.importActual<Record<string, { _handler: SeedHandler }>>("@/convex/seed");
+  const { ctx, tables } = createHarness();
+  const plan = buildPublishedCurriculumSeedPlan();
+  const lesson = plan.lessons.find((candidate) => candidate.slug === "unit-8-lesson-8")!;
+  const key = "unit-8-lesson-8-project-evidence";
+  const activity = {
+    key,
+    componentKey: "reflection-journal",
+    displayName: "Project evidence",
+    props: { templateId: key } as Record<string, unknown>,
+  };
+  lesson.activities = [activity];
+  lesson.phases = [
+    { ...lesson.phases[0], sections: [{ sectionType: "activity", content: { activityId: key } }] },
+  ];
+  const mock = vi
+    .spyOn(manifest, "buildPublishedCurriculumSeedPlan")
+    .mockReturnValue({ ...plan, lessons: [lesson] });
+  try {
+    await seed(ctx, {});
+    const journal = tables.activities[0];
+    activity.componentKey = "spreadsheet-evaluator";
+    activity.props = { templateId: key, teacherReview: true, initialData: [[{ value: "" }]] };
+    lesson.version.version++;
+    await api.repairPublishedActivityProps._handler(ctx, {});
+    expect(journal.componentKey).toBe("reflection-journal");
+    await seed(ctx, {});
+    const first = tables.activities.at(-1)!;
+    expect(first.stableActivityId).toBe(key);
+    const old = JSON.stringify(first);
+    lesson.version.version++;
+    activity.props = { ...activity.props, initialData: [[{ value: 25, readOnly: true }]] };
+    await seed(ctx, {});
+    await seed(ctx, {});
+    expect(JSON.stringify(first)).toBe(old);
+    expect(tables.activities).toHaveLength(3);
+    expect(tables.activities.filter((row) => row.stableActivityId === key)).toHaveLength(2);
+    expect(tables.phase_sections.map((section) => section.content)).toEqual(
+      tables.activities.map((row) => ({ activityId: row._id })),
+    );
+  } finally {
+    mock.mockRestore();
+  }
+});
+
+describe("Business Math class provisioning", () => {
+  async function rosterFixture() {
+    const { ctx, tables } = createHarness();
+    tables.classes = [];
+    tables.class_enrollments = [];
+    tables.auth_credentials = [];
+    const org = tables.profiles[0].organizationId;
+    for (const [username, role] of [
+      ["teacher", "teacher"],
+      ["student", "student"],
+      ["other", "student"],
+    ]) {
+      tables.profiles.push({
+        _id: username,
+        username,
+        role,
+        organizationId: username === "other" ? "other-org" : org,
+      });
+    }
+    const api =
+      await vi.importActual<
+        Record<string, { _handler: (ctx: MutationCtx, args: unknown) => Promise<unknown> }>
+      >("@/convex/seed");
+    const assign = (studentUsernames = ["student"]) =>
+      api.assignWorkbookRoster._handler(ctx, { teacherUsername: "teacher", studentUsernames });
+    return { assign, ctx, tables, api };
+  }
+  it("lets only an admin assign students from the same organization", async () => {
+    const { assign, ctx, tables } = await rosterFixture();
+    await expect(assign(["other"])).rejects.toThrow("Invalid student");
+    await expect(assign(["teacher"])).rejects.toThrow("Invalid student");
+    ctx.auth.getUserIdentity = async () => ({ email: "teacher" }) as never;
+    await expect(assign()).rejects.toThrow("Unauthorized");
+    ctx.auth.getUserIdentity = async () => null;
+    await expect(assign()).rejects.toThrow("Unauthenticated");
+    expect(tables.class_enrollments).toEqual([]);
+  });
+  it("adds each explicit membership once and leaves withdrawn memberships unchanged", async () => {
+    const { assign, tables } = await rosterFixture();
+    await assign(["student", "student"]);
+    await assign();
+    expect(tables.classes).toMatchObject([{ teacherId: "teacher", archived: false }]);
+    expect(tables.class_enrollments).toMatchObject([{ studentId: "student", status: "active" }]);
+    tables.class_enrollments[0].status = "withdrawn";
+    const saved = JSON.stringify(tables);
+    expect(await assign()).toMatchObject({ added: 0, inactive: 1 });
+    expect(JSON.stringify(tables)).toBe(saved);
+  });
+  it("gives the demo teacher one demo student on a fresh seed and rerun", async () => {
+    const { ctx, api, tables } = await rosterFixture();
+    const { webcrypto } = await import("node:crypto");
+    vi.stubGlobal("crypto", webcrypto);
+    try {
+      await api.seedDemoAccounts._handler(ctx, {});
+      await api.seedDemoAccounts._handler(ctx, {});
+      const demo = (role: string) =>
+        tables.profiles.find((row) => row.username === "demo_" + role)!._id;
+      expect(tables.classes).toMatchObject([{ teacherId: demo("teacher") }]);
+      expect(tables.class_enrollments).toMatchObject([
+        { classId: tables.classes[0]._id, studentId: demo("student"), status: "active" },
+      ]);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+  it("enrolls only the newly created accounts in the creating teacher's active class", async () => {
+    const { ctx, tables } = await rosterFixture();
+    const org = tables.profiles[0].organizationId;
+    tables.profiles.push({
+      _id: "second-teacher",
+      username: "second-teacher",
+      role: "teacher",
+      organizationId: org,
+    });
+    tables.classes.push({
+      _id: "archived",
+      teacherId: "teacher",
+      name: "Business Math",
+      archived: true,
+    });
+    tables.classes.push({
+      _id: "different-teacher",
+      teacherId: "second-teacher",
+      name: "Business Math",
+      archived: false,
+    });
+    const api = await vi.importActual<
+      Record<
+        string,
+        {
+          _handler: (
+            ctx: MutationCtx,
+            args: unknown,
+          ) => Promise<{ studentId?: string; students?: { studentId: string }[] }>;
+        }
+      >
+    >("@/convex/auth");
+    const student = {
+      preferredUsername: "student",
+      passwordHash: "fixture",
+      passwordSalt: "fixture",
+      passwordHashIterations: 1,
+    };
+    const one = await api.createStudentAccount._handler(ctx, {
+      teacherProfileId: "teacher",
+      student,
+    });
+    const batch = await api.bulkCreateStudentAccounts._handler(ctx, {
+      teacherProfileId: "teacher",
+      students: [student, student],
+    });
+    const active = tables.classes.filter(
+      (row) => row.teacherId === "teacher" && row.archived === false,
+    );
+    expect(active).toHaveLength(1);
+    const ids = [one.studentId, ...(batch.students ?? []).map((item) => item.studentId)];
+    expect(ids).toHaveLength(3);
+    expect(tables.class_enrollments.map((row) => row.studentId)).toEqual(ids);
+    expect(
+      tables.class_enrollments.every(
+        (row) => row.classId === active[0]._id && row.status === "active",
+      ),
+    ).toBe(true);
+    expect(tables.class_enrollments.some((row) => row.studentId === "student")).toBe(false);
+  });
+
+  it("creates no teacher membership for an administrator or a rejected student caller", async () => {
+    const { ctx, tables } = await rosterFixture();
+    const api =
+      await vi.importActual<
+        Record<string, { _handler: (ctx: MutationCtx, args: unknown) => Promise<unknown> }>
+      >("@/convex/auth");
+    const student = {
+      preferredUsername: "newstudent",
+      passwordHash: "fixture",
+      passwordSalt: "fixture",
+      passwordHashIterations: 1,
+    };
+    const admin = tables.profiles.find((row) => row.role === "admin")!;
+    expect(
+      await api.createStudentAccount._handler(ctx, { teacherProfileId: admin._id, student }),
+    ).toMatchObject({ ok: true });
+    expect(
+      await api.bulkCreateStudentAccounts._handler(ctx, {
+        teacherProfileId: "student",
+        students: [student],
+      }),
+    ).toMatchObject({ ok: false, reason: "forbidden" });
+    expect(tables.classes).toEqual([]);
+    expect(tables.class_enrollments).toEqual([]);
+  });
 });

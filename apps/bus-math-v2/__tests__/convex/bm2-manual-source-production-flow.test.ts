@@ -1,9 +1,9 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type { MutationCtx } from "@/convex/_generated/server";
 import { submitAssessment } from "@/convex/activities";
 import { verifyTeacherExposure } from "@/convex/learningEvidence";
-import { BM2_LEARNING_EVIDENCE_PILOT, BM2_PILOT_NODE } from "@/lib/learning-evidence/bm2-pilot";
+import * as pilot from "@/lib/learning-evidence/bm2-pilot";
 
 type Row = Record<string, unknown> & { _id: string };
 type Handler = (
@@ -13,7 +13,7 @@ type Handler = (
 
 const assessmentHandler = (submitAssessment as unknown as { _handler: Handler })._handler;
 const exposureHandler = (verifyTeacherExposure as unknown as { _handler: Handler })._handler;
-const source = BM2_LEARNING_EVIDENCE_PILOT.mappings[0]!.source;
+const source = pilot.BM2_LEARNING_EVIDENCE_PILOT.mappings[0]!.source;
 
 function createHarness() {
   const sourceAccessAt = Date.parse("2026-08-19T09:00:00.000Z");
@@ -141,7 +141,44 @@ function createHarness() {
 }
 
 describe("BM2 manual source production flow", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("rejects teacher verification for the current inactive source without saving evidence", async () => {
+    const { ctx, rows } = createHarness();
+    vi.spyOn(Date, "now").mockReturnValue(Date.parse("2026-08-19T10:00:00.000Z"));
+    const written = await assessmentHandler(ctx, {
+      userId: "profiles:student",
+      activityId: "activities:source",
+      idempotencyKey: "inactive-source",
+      submissionData: {
+        contractVersion: "practice.v1",
+        activityId: "activities:source",
+        mode: source.mode,
+        status: "submitted",
+        attemptNumber: 1,
+        submittedAt: "2026-08-19T10:00:00.000Z",
+        answers: { cash: "asset" },
+        parts: [{ partId: "cash", rawAnswer: "asset" }],
+      },
+      score: 1,
+      maxScore: 1,
+    });
+    expect(pilot.isBm2PilotSourcePublished()).toBe(false);
+    const before = structuredClone(rows);
+    expect(
+      await exposureHandler(ctx, {
+        teacherId: "profiles:teacher",
+        learnerId: "profiles:student",
+        submissionId: written.id,
+      }),
+    ).toEqual({ accepted: false, reason: "submission_not_found" });
+    expect(rows).toEqual(before);
+  });
+
   it("stores the literal accounting response before one durable teacher exposure", async () => {
+    vi.spyOn(pilot, "isBm2PilotSourcePublished").mockReturnValue(true);
     const { ctx, rows } = createHarness();
     const now = vi.spyOn(Date, "now").mockReturnValue(Date.parse("2026-08-19T10:00:00.000Z"));
     const answers = {
@@ -255,7 +292,7 @@ describe("BM2 manual source production flow", () => {
     expect(rows.learning_evidence).toEqual([
       expect.objectContaining({
         studentId: "profiles:student",
-        nodeId: BM2_PILOT_NODE,
+        nodeId: pilot.BM2_PILOT_NODE,
         activityId: source.activityId,
         origin: "teacher_led",
         mode: "guided_practice",

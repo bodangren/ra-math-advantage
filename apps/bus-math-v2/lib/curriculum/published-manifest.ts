@@ -1,3 +1,9 @@
+import {units23} from './workbooks/units23';
+import {units456} from './workbooks/units456';
+import {units78,capstone} from './workbooks/units78';
+import {events,snapshot,validation} from './workbooks/unit1';
+import {starter,workbookProps,type WorkbookTask} from './workbooks/task';
+import { unitAssessments } from './unit-assessments';
 import reviewedInstruction from './reviewed-instruction.json';
 import { resolveActivityComponentKey } from '../activities/component-keys';
 import { activityPropsSchemas } from '../schemas/activity-props';
@@ -133,7 +139,7 @@ const UNIT_PLANS: UnitPlan[] = [
       'Individual Assessment: Balance by Design',
     ],
     accountingFocus: 'Accounting equation, account types',
-    excelFocus: 'Excel tables, SUMIF, conditional formatting',
+    excelFocus: 'Account codes, SUMIF totals and linked charts',
     audience: 'PTA panel & local mentors',
   },
   {
@@ -143,7 +149,7 @@ const UNIT_PLANS: UnitPlan[] = [
     drivingQuestion: 'How does a raw business event become a trustworthy accounting trail?',
     context: 'Students follow TechStart transactions through the accounting cycle and prepare a clean trial balance.',
     scenario: 'TechStart is handling more customer and vendor activity, so every transaction needs a dependable trail.',
-    projectDeliverable: 'A transaction-flow workbook with journal, ledger, and trial-balance outputs.',
+    projectDeliverable: 'A workbook with a journal, a ledger and an income statement.',
     unitObjectives: [
       'Explain the relationship between source documents, journals, ledgers, and the trial balance.',
       'Record transactions with balanced debits and credits.',
@@ -168,7 +174,7 @@ const UNIT_PLANS: UnitPlan[] = [
       'Summative: Transaction Flow Mastery',
     ],
     accountingFocus: 'Debit/Credit logic, T-accounts',
-    excelFocus: 'IF, SWITCH, SUMIFS, conditional formats',
+    excelFocus: 'Journal entries, SUMIF totals and linked sheets',
     audience: 'Peer review teams',
   },
   {
@@ -203,7 +209,7 @@ const UNIT_PLANS: UnitPlan[] = [
       'Summative: Financial Statements Mastery',
     ],
     accountingFocus: 'Income + balance sheet integration',
-    excelFocus: 'Named ranges, XLOOKUP, INDEX/MATCH',
+    excelFocus: 'Linked statements and cash checks',
     audience: 'Mock bank loan officers',
   },
   {
@@ -238,7 +244,7 @@ const UNIT_PLANS: UnitPlan[] = [
       'Summative: Payroll Operations Mastery',
     ],
     accountingFocus: 'Gross-to-net payroll & compliance',
-    excelFocus: 'XLOOKUP, rounding, formatting standards',
+    excelFocus: 'XLOOKUP, overtime and rounding',
     audience: 'School HR or finance staff',
   },
   {
@@ -273,7 +279,7 @@ const UNIT_PLANS: UnitPlan[] = [
       'Summative: Asset Accounting Mastery',
     ],
     accountingFocus: 'Depreciation schedules, accumulated depreciation',
-    excelFocus: 'SLN, DDB, linked schedules',
+    excelFocus: 'SLN, DDB and salvage limits',
     audience: 'Accountant mentor feedback',
   },
   {
@@ -308,7 +314,7 @@ const UNIT_PLANS: UnitPlan[] = [
       'Summative: Costing Mastery',
     ],
     accountingFocus: 'FIFO/LIFO, WIP costing, turnover KPIs',
-    excelFocus: 'INDEX/MATCH, dynamic arrays, sparklines',
+    excelFocus: 'Inventory costs, job costs and margins',
     audience: 'Retail managers & client panels',
   },
   {
@@ -318,7 +324,7 @@ const UNIT_PLANS: UnitPlan[] = [
     drivingQuestion: 'How should a business choose financing that supports growth without creating avoidable risk?',
     context: 'Students compare borrowing, investment, and capital planning options using realistic business cases.',
     scenario: 'TechStart needs to fund expansion and must justify how each financing path affects risk and control.',
-    projectDeliverable: 'A financing scenario deck with recommendation logic and model evidence.',
+    projectDeliverable: 'A loan schedule and a financing recommendation with supporting calculations.',
     unitObjectives: [
       'Compare major financing options using business criteria.',
       'Explain how financing choices affect cost, control, and risk.',
@@ -343,7 +349,7 @@ const UNIT_PLANS: UnitPlan[] = [
       'Summative: Financing Mastery',
     ],
     accountingFocus: 'Loans, member equity, financing options',
-    excelFocus: 'PMT, IPMT, CHOOSE, Goal Seek',
+    excelFocus: 'PMT, loan balances and payment coverage',
     audience: 'Lender & advisor panel',
   },
   {
@@ -353,7 +359,7 @@ const UNIT_PLANS: UnitPlan[] = [
     drivingQuestion: 'What does it take to turn accounting, modeling, and decision-making into one integrated business case?',
     context: 'Students synthesize prior units into a full-model sprint that prepares them for the capstone.',
     scenario: 'TechStart is preparing for a major decision and needs one integrated model instead of isolated spreadsheets.',
-    projectDeliverable: 'An integrated model sprint workbook and presentation package.',
+    projectDeliverable: 'Three linked statements, a cash dashboard and a presentation.',
     unitObjectives: [
       'Integrate accounting, operations, and financing evidence into one model.',
       'Explain the strongest and weakest assumptions in the model.',
@@ -378,7 +384,7 @@ const UNIT_PLANS: UnitPlan[] = [
       'Summative: Integrated Model Mastery',
     ],
     accountingFocus: '3-statement integration & scenarios',
-    excelFocus: 'Data tables, dashboards, KPI design',
+    excelFocus: 'Linked statements, target sales and cash scenarios',
     audience: 'Entrepreneurs & investors',
   },
 ];
@@ -403,7 +409,7 @@ const CAPSTONE_PLAN = {
   ],
   lessonTitle: 'Capstone: Investor-Ready Plan',
   accountingFocus: 'Synthesize all reports into one model',
-  excelFocus: 'Story-driven dashboard + linked workbook',
+  excelFocus: 'Linked statements, cash forecast and investor decision',
   audience: 'Live Demo Day judges',
 };
 
@@ -529,20 +535,23 @@ function normalizeSection(
  * @param nextSectionHref - Optional link to the next section
  * @returns A complete UnitContent object
  */
-function buildUnitContent(plan: {
-  unitNumber: number;
-  title: string;
-  summary: string;
-  drivingQuestion: string;
-  context: string;
-  scenario: string;
-  projectDeliverable: string;
-  unitObjectives: string[];
-  skillObjectives: string[];
-  accountingFocus?: string;
-  excelFocus?: string;
-  audience?: string;
-}, nextSectionHref?: string): UnitContent {
+function buildUnitContent(
+  plan: {
+    unitNumber: number;
+    title: string;
+    summary: string;
+    drivingQuestion: string;
+    context: string;
+    scenario: string;
+    projectDeliverable: string;
+    unitObjectives: string[];
+    skillObjectives: string[];
+    accountingFocus?: string;
+    excelFocus?: string;
+    audience?: string;
+  },
+  nextSectionHref?: string,
+): UnitContent {
   return {
     drivingQuestion: {
       question: plan.drivingQuestion,
@@ -565,103 +574,65 @@ function buildUnitContent(plan: {
         ],
         context: plan.scenario,
       },
-      milestones: [
-        {
-          id: `unit-${plan.unitNumber}-milestone-1`,
-          day: 3,
-          title: 'Draft the working model',
-          description: 'Build the first complete version of the unit workbook.',
-          criteria: ['Core calculations are in place', 'Evidence is organized clearly'],
-        },
-        {
-          id: `unit-${plan.unitNumber}-milestone-2`,
-          day: 7,
-          title: 'Refine and verify',
-          description: 'Check calculations, assumptions, and communication before presentation.',
-          criteria: ['Logic is validated', 'Narrative is ready to present'],
-        },
-      ],
-      rubric: [
-        {
-          name: 'Accuracy',
-          weight: '40%',
-          exemplary: 'Calculations and reasoning are consistently correct.',
-          proficient: 'Minor errors do not change the overall conclusion.',
-          developing: 'Errors weaken the credibility of the recommendation.',
-        },
-        {
-          name: 'Communication',
-          weight: '30%',
-          exemplary: 'Evidence is organized and persuasive for the audience.',
-          proficient: 'Reasoning is understandable with small gaps.',
-          developing: 'The audience cannot easily follow the recommendation.',
-        },
-        {
-          name: 'Professionalism',
-          weight: '30%',
-          exemplary: 'Workbook and narrative are polished and presentation-ready.',
-          proficient: 'Most artifacts are complete and usable.',
-          developing: 'Artifacts need major revision before use.',
-        },
-      ],
+      milestones:
+        plan.unitNumber === 9
+          ? [
+              {
+                id: 'capstone-model',
+                day: 1,
+                title: 'Prepare the model',
+                description: 'Verify the opening balances and the funding options.',
+                criteria: ['Cite earlier work.', 'Check the statement links.'],
+              },
+              {
+                id: 'capstone-defense',
+                day: 1,
+                title: 'Defend the plan',
+                description: 'Demonstrate the model and answer an investor question.',
+                criteria: ['Trace one changed input.', 'Explain the risk.'],
+              },
+            ]
+          : [
+              {
+                id: `unit-${plan.unitNumber}-milestone-1`,
+                day: 8,
+                title: 'Build the model',
+                description: plan.projectDeliverable,
+                criteria: ['Check an input and a formula.', 'Identify your contribution.'],
+              },
+              {
+                id: `unit-${plan.unitNumber}-milestone-2`,
+                day: 9,
+                title: 'Revise the model',
+                description: 'Test one changed input.',
+                criteria: ['Record a peer comment.', 'Verify the revised result.'],
+              },
+              {
+                id: `unit-${plan.unitNumber}-milestone-3`,
+                day: 10,
+                title: 'Defend the recommendation',
+                description: 'Present the model.',
+                criteria: ['Cite two results.', 'Answer a question.'],
+              },
+            ],
+      // Each submission has its own point rubric. Do not publish a competing percentage scale.
+      rubric: [],
     },
-    learningSequence: {
-      weeks: [
-        {
-          weekNumber: 1,
-          title: 'Launch and build',
-          description: `Introduce ${plan.title} and build the first working model.`,
-          days: [
-            {
-              day: 1,
-              focus: 'Launch the unit challenge',
-              activities: ['Preview the business scenario', 'Identify the success criteria'],
-              resources: ['Unit brief'],
-            },
-            {
-              day: 2,
-              focus: 'Build the core model',
-              activities: ['Complete guided calculations', 'Check early assumptions'],
-              resources: ['Model template'],
-            },
-          ],
-        },
-        {
-          weekNumber: 2,
-          title: 'Refine and present',
-          description: 'Verify the model, prepare the recommendation, and present findings.',
-          days: [
-            {
-              day: 3,
-              focus: 'Validate and revise',
-              activities: ['Review evidence', 'Refine the recommendation'],
-              resources: ['Validation checklist'],
-              milestone: 'Draft the working model',
-            },
-            {
-              day: 4,
-              focus: 'Present the case',
-              activities: ['Finalize the workbook', 'Deliver the recommendation'],
-              resources: ['Presentation guide'],
-              milestone: 'Refine and verify',
-            },
-          ],
-        },
-      ],
-    },
+    learningSequence: { weeks: [] },
     prerequisites: {
-      knowledge: ['Prior unit vocabulary', 'Foundational spreadsheet fluency'],
-      technology: ['Spreadsheet software', 'Reliable browser access'],
-      resources: [
-        {
-          title: `${plan.title} workbook`,
-          type: 'download',
-        },
-      ],
+      knowledge: ['Read amounts in dollars.', 'Calculate a total and a difference.'],
+      technology: ['Use a browser to open the assigned workbook in the app.'],
+      resources: [],
     },
     differentiation: {
-      struggling: ['Use the worked example before independent practice.', 'Annotate the model with plain-language notes.'],
-      advanced: ['Stress-test one assumption and compare the result.', 'Prepare an alternate recommendation.'],
+      struggling: [
+        'Use the worked example before independent practice.',
+        'Annotate the model with plain-language notes.',
+      ],
+      advanced: [
+        'Stress-test one assumption and compare the result.',
+        'Prepare an alternate recommendation.',
+      ],
       ell: ['Preview the key terms before reading.', 'Use sentence frames for the final recommendation.'],
     },
     introduction: {
@@ -678,7 +649,10 @@ function buildUnitContent(plan: {
         scenario: plan.scenario,
         teamStructure: 'Students collaborate in pairs or small teams before completing independent checks.',
         deliverable: plan.projectDeliverable,
-        timeline: 'Two instructional weeks',
+        timeline:
+          plan.unitNumber === 9
+            ? 'One capstone lesson with two milestones'
+            : 'Seven instructional lessons, three project lessons and one individual assessment',
       },
       learningObjectives: {
         content: plan.unitObjectives,
@@ -884,7 +858,7 @@ function buildWave1PhaseSections(
     case 'instruction':
       return [
         textSection(
-          `## Core idea\n\n${miniLesson || objective}\n\n### Accounting focus\n- ${accountingFocus}\n\n### Excel move\n- ${excelSkillFocus}`,
+          `## Core idea\n\n${miniLesson || objective}\n\n### Accounting focus\n- ${accountingFocus}\n\n### Workbook operation\n- ${excelSkillFocus}`,
         ),
         textSection(
           `## What strong work looks like\n\nStudents should leave this phase ready to build ${formativeProduct.toLowerCase()} without losing sight of the unit deliverable.`,
@@ -942,7 +916,7 @@ function buildWave1PhaseSections(
     case 'workshop':
       return [
         textSection(
-          `## Workshop time\n\n${independentWork}\n\n### Accounting focus\n- ${accountingFocus}\n\n### Excel focus\n- ${excelSkillFocus}`,
+          `## Workshop time\n\n${independentWork}\n\n### Accounting focus\n- ${accountingFocus}\n\n### Workbook operation\n- ${excelSkillFocus}`,
         ),
         textSection(
           `## Expected artifact\n\nTeams should advance ${formativeProduct.toLowerCase()} and document any revision choices before the checkpoint.`,
@@ -1103,7 +1077,7 @@ function buildWave2PhaseSections(
       case 'instruction':
         return [
           textSection(
-            `## Core idea\n\n${miniLesson || objective}\n\n### Accounting focus\n- ${accountingFocus}\n\n### Excel move\n- ${excelSkillFocus}`,
+            `## Core idea\n\n${miniLesson || objective}\n\n### Accounting focus\n- ${accountingFocus}\n\n### Workbook operation\n- ${excelSkillFocus}`,
           ),
           textSection(
             `## What strong work looks like\n\nStudents should leave this phase ready to build ${formativeProduct.toLowerCase()} without losing sight of the unit deliverable.`,
@@ -1187,7 +1161,7 @@ function buildWave2PhaseSections(
       case 'guided_practice':
         return [
           textSection(
-            `## Guided practice\n\n${guidedPractice}\n\n### Accounting focus\n- ${accountingFocus}\n\n### Excel focus\n- ${excelSkillFocus}`,
+            `## Guided practice\n\n${guidedPractice}\n\n### Accounting focus\n- ${accountingFocus}\n\n### Workbook operation\n- ${excelSkillFocus}`,
           ),
           textSection(
             `## Teacher modeling moves\n\nUse ${unitBlueprint.guidedWorkbook} with ${unitBlueprint.classDataset} to demonstrate the exact sequence students must reuse later.`,
@@ -1250,7 +1224,7 @@ function buildWave2PhaseSections(
       case 'workshop':
         return [
           textSection(
-            `## Workshop time\n\n${independentWork}\n\n### Accounting focus\n- ${accountingFocus}\n\n### Excel focus\n- ${excelSkillFocus}`,
+            `## Workshop time\n\n${independentWork}\n\n### Accounting focus\n- ${accountingFocus}\n\n### Workbook operation\n- ${excelSkillFocus}`,
           ),
           textSection(
             `## Non-negotiables\n\nTeams must preserve the same product structure as lesson 7, document the selected dataset, and note every revision choice for later polish.`,
@@ -1848,120 +1822,289 @@ export function validatePublishedCurriculumLesson(lesson: PublishedCurriculumLes
   return lesson;
 }
 
-/** Add authored examples and saved work to the lessons that had no activities. */
-function studentLessonText(lesson: PublishedCurriculumLesson): PublishedCurriculumLesson {
-  const unit = reviewedInstruction[String(lesson.unitNumber) as keyof typeof reviewedInstruction];
-  const core = unit?.[lesson.orderIndex - 1];
-  const link = (name: string) => `[${name}](${name.endsWith('.csv') ? '/api/datasets/' : name.endsWith('.pdf') ? '/api/pdfs/' : '/workbooks/'}${name})`;
-  const resources = [...new Set(JSON.stringify(lesson.phases).match(/(?:unit_\d{2}_[a-zA-Z0-9_]+|capstone_[a-zA-Z0-9_]+)\.(?:xlsx|csv|pdf)/g) ?? [])]
-    .filter(name => !name.includes('_teacher'));
-  const resourceText = resources.length ? `\n\n### Resources\n\n${resources.map(name => `- ${link(name)}`).join('\n')}` : '';
-  if (lesson.unitNumber === 1 || lesson.lessonType === 'capstone') return lesson;
-  const task = core?.objective ?? `${lesson.unitTitle}: ${lesson.title}`;
-  const directions: Record<PublishedPhaseKey, string> = {
-    hook: `## Business decision\n\n${core?.explanation ?? lesson.unitTitle}\n\nIdentify the quantities that the business must measure. State their units and time period. Explain why this calculation matters.`,
-    instruction: '',
-    guided_practice: `## Guided practice\n\n${core?.checks[0].text ?? task}\n\nWrite the input values first. Select the accounting rule or formula. Calculate the answer. Submit the answer below. Use the saved result to check your work.`,
-    independent_practice: `## Independent workbook task\n\n${task}. Build a small workbook using the worked example. Keep inputs separate from formula cells. Label each input and output. Check the result without the workbook. Change one input and verify the dependent output. Save the workbook. Submit its link and cell references below for teacher review.`,
-    assessment: `## Assessment\n\nAnswer each question independently. Use the assumptions in that question. Submit each required task. An automatic check requires at least 80%. Workbook evidence goes to your teacher for review. A saved workbook response is not an automatic mastery award.`,
-    reflection: `## Review your work\n\nCheck the saved results from this lesson. Identify one calculation that supports a business decision. Explain its units, time period, and assumptions. Record one correction or useful check in your workbook notes.`,
-    brief: `## Project brief\n\n${task}. ${lesson.orderIndex === 10 ? 'Prepare the public presentation. ' : ''}Use the same product structure as Lesson 7. Use the assigned group dataset and the linked guides. Identify the inputs, formulas, and outputs your model needs. Divide the work among group members. Record each person's task. Keep one shared workbook.`,
-    workshop: `## Build and check\n\nImport the assigned dataset. For Units 2–8, the Input column names the quantity and the Value column gives its amount. Keep rates and periods consistent. Create formulas that refer to input cells. Reconcile the model totals. Test one changed input. Ask a peer to check the formulas. Record the check and any correction.`,
-    checkpoint: `## Save project evidence\n\nSubmit the workbook link and the requested calculations below. Include cell references and independent checks. State one assumption and its effect on the result. Your teacher will review this evidence.`,
-    directions: `## Assessment directions\n\nShow knowledge of the terms, understanding of the calculations, and application through workbook evidence. Complete each required calculation and workbook task. Show formulas and cell references in the workbook evidence. You have two attempts for the numeric mastery check. Read the saved result before using another attempt.`,
-    review: `## Explain the result\n\nPrepare the public presentation. State your recommendation. Support it with two model outputs. Identify the input assumptions and the common reporting period. Show how a changed input affects the recommendation. Keep the final workbook and presentation links in your saved evidence.`,
+const assessmentObjectives: Record<number, string[]> = {
+  1: [
+    'Classify accounts and trace both effects of an event.',
+    'Check the accounting equation and identify errors.',
+    'Link the chart to the balance sheet and explain a collection.',
+  ],
+  2: [
+    'Record the debit and credit for each document.',
+    'Post the entries and check the trial balance.',
+    'Calculate income and explain how one transaction affects it.',
+  ],
+  3: [
+    'Link income to equity.',
+    'Reconcile cash with the balance sheet.',
+    'Repair the cash link and verify the result.',
+  ],
+  4: [
+    'Look up the pay rate and calculate overtime.',
+    'Round deductions and calculate net pay.',
+    'Reconcile employer expense and outstanding liabilities.',
+  ],
+  5: [
+    'Compare depreciation methods for one asset.',
+    'Apply the salvage limit and check book value.',
+    'Link expense to income and reconcile cash.',
+  ],
+  6: [
+    'Compare the cost of sales under both inventory methods.',
+    'Reconcile job costs and work in progress.',
+    'Use margin and markup to defend a price.',
+  ],
+  7: [
+    'Match the interest rate to the payment period.',
+    'Separate interest and principal and reconcile the loan balance.',
+    'Compare payment coverage with the cost of giving up ownership.',
+  ],
+  8: [
+    'Repair the volume link and recalculate profit.',
+    'Rebuild the dashboard and check cash.',
+    'Calculate and verify the minimum sales volume.',
+  ],
+};
+
+const assignments: Record<number, WorkbookTask[]> = { ...units23, ...units456, ...units78 };
+
+function workbookActivity(
+  key: string,
+  title: string,
+  task: Omit<WorkbookTask, 'workedExample' | 'check'>,
+): PublishedActivity {
+  return {
+    key,
+    componentKey: 'spreadsheet-evaluator',
+    displayName: title,
+    props: workbookProps(key, task),
+    gradingConfig: { autoGrade: false },
   };
-  const phases = lesson.phases.map(phase => {
-    if (phase.phaseKey === 'instruction' && core) return phase;
-    const text = directions[phase.phaseKey] || `## Worked model\n\n${unit?.[6]?.explanation ?? 'Use the linked capstone workbook. Connect statement, operations, and financing outputs to the same reporting period. Check that the balance difference is zero before and after a changed input.'}`;
-    return { ...phase, sections: [{ sectionType: 'text' as const, content: { markdown: text + resourceText } }, ...phase.sections.filter(section => section.sectionType === 'activity')] };
-  });
-  const description = core ? `${core.objective}. Build the calculation in a workbook and verify the result.` : `Build, check, and explain the ${lesson.unitTitle} model. Submit the workbook and calculation evidence for teacher review.`;
-  return { ...lesson, description, version: { ...lesson.version, description }, phases };
+}
+
+function projectTask(unit: number, lesson: number) {
+  const base = unit === 1 ? snapshot('project') : assignments[unit][7];
+  const stages = [
+    ['Your contribution', 'Name your job. Cite one input, its formula and a check.'],
+    [
+      'Peer review',
+      'Record a peer comment. Identify a revised formula and the result before and after the change.',
+    ],
+    ['Defense', 'State the recommendation. Cite two results. Record an audience question and your answer.'],
+  ].slice(0, lesson - 7);
+  const notes = stages.map(([label]) => [label, null, ...Array(base.rows[0].length - 2).fill('')]);
+  const cells = notes.map((_, i) => 'B' + (base.rows.length + i + 1));
+  return {
+    ...base,
+    instructions: base.instructions + ' ' + stages.at(-1)![1],
+    rows: [...base.rows, ...notes],
+    ...(base.sheets && { sheets: [...base.sheets, { name: 'ReviewNotes', rows: notes.length }] }),
+    rubric: [...base.rubric, { id: 'project-stage', description: stages.at(-1)![1], cells, points: 2 }],
+  };
 }
 
 function addReviewedInstruction(lesson: PublishedCurriculumLesson): PublishedCurriculumLesson {
-  if (lesson.unitNumber === 1) {
-    if (lesson.orderIndex !== 11) return lesson;
-    const key = `${lesson.slug}-application-evidence`;
-    const prompts = [
-      'Show a business event before and after it occurs. State Assets, Liabilities, and Equity. Verify both accounting equations.',
-      'Classify Cash, Accounts Payable, Prepaid Rent, Deferred Revenue, and Capital. Explain each classification.',
-      'Build a balance sheet from the Unit 1 class dataset. Provide the workbook link. Show formulas for each subtotal and the balance check.',
-      'Record a 500 cash investment and a 200 cash equipment purchase. Show both effects for each event. Calculate the final equation.',
-      'Correct a duplicated 300 Cash entry and a 250 payable entered as 520. Show each original entry, corrected entry, and changed total.',
-      'Create an A/L/E validation list in the workbook. State the allowed values. Show one accepted value and one rejected value.',
-      'Create a chart linked to the balance sheet totals. State its data range. Change one source balance. Explain the change in the chart.',
+  const { unitNumber: unit, orderIndex: index, slug, lessonType } = lesson;
+  const phases = lesson.phases.map((phase) => ({ ...phase, sections: [...phase.sections] }));
+  const isFirst = unit === 1;
+  const activities: PublishedActivity[] = isFirst ? [...lesson.activities] : [];
+  const write = (key: PublishedPhaseKey, markdown: string) => {
+    const phase = phases.find((p) => p.phaseKey === key)!;
+    phase.sections = [
+      { sectionType: 'text', content: { markdown } },
+      ...phase.sections.filter((s) => s.sectionType === 'activity'),
     ];
-    const evidence: PublishedActivity = {
-      key, componentKey: 'reflection-journal', displayName: 'Unit 1 application evidence',
-      props: { unitTitle: 'Unit 1 application assessment', description: 'Submit the workbook and explanations for teacher review. Each response must show the stated skill.',
-        prompts: prompts.map((prompt, index) => ({ id: `application-${index + 1}`, category: 'persistence', prompt, placeholder: 'Enter the evidence and cell references.' })) },
+  };
+  const attach = (key: PublishedPhaseKey, activity: PublishedActivity) => {
+    activities.push(activity);
+    phases
+      .find((p) => p.phaseKey === key)!
+      .sections.push({ sectionType: 'activity', content: { activityId: activity.key, required: true } });
+  };
+  const quiz = (suffix: string, checks: Array<{ text: string; answer: number }>): PublishedActivity => {
+    const limit = lessonType === 'summative_mastery' ? { maxAttempts: 2 } : {};
+    return {
+      key: slug + '-' + suffix,
+      componentKey: 'comprehension-quiz',
+      displayName: lesson.title + (suffix === 'practice' ? ' practice' : ' check'),
+      props: {
+        title: lesson.title,
+        mode: suffix === 'practice' ? 'guided_practice' : 'assessment',
+        description: 'Calculate each answer. Use the stated assumptions.',
+        showExplanations: false,
+        allowRetry: lessonType !== 'summative_mastery',
+        ...limit,
+        questions: checks.map((check, i) => ({
+          id: 'q' + (i + 1),
+          text: check.text,
+          type: 'short-answer',
+          correctAnswer: check.answer,
+        })),
+      },
+      gradingConfig: { autoGrade: true, passingScore: 80, partialCredit: false, ...limit },
     };
-    return { ...lesson,
-      activities: [...lesson.activities.map(activity => {
-        if (activity.componentKey !== 'tiered-assessment') return activity;
+  };
+  let { description, learningObjectives } = lesson;
+  if (lessonType === 'core_instruction' && isFirst) {
+    const task = index === 3 ? events : index === 5 ? snapshot('correct') : index === 6 ? validation : null;
+    if (task) attach('independent_practice', workbookActivity(slug + '-workbook', lesson.title, task));
+    if (index === 7) {
+      const model = snapshot('class');
+      const rows = starter(model.rows);
+      rows[14][1] = { value: '=SUMIF(C2:C14,C15,B2:B14)', readOnly: true };
+      activities[0] = {
+        ...activities[0],
+        description: 'Verify the class ledger.',
+        props: {
+          title: 'Guided balance snapshot',
+          description: model.instructions,
+          template: 'balance-sheet',
+          initialData: rows,
+        },
+      };
+      activities[1] = workbookActivity(activities[1].key, 'Balance snapshot', model);
+    }
+  } else if (lessonType === 'core_instruction') {
+    const core = reviewedInstruction[String(unit) as keyof typeof reviewedInstruction][index - 1];
+    const task = assignments[unit][index - 1];
+    description = core.objective + '. Use the workbook to verify your result.';
+    learningObjectives = [
+      core.objective,
+      'Build and check the corresponding spreadsheet calculation.',
+      'Explain the result with saved evidence.',
+    ];
+    write(
+      'hook',
+      '## Business decision\n\n' +
+        core.explanation +
+        '\n\nIdentify the quantities, units and reporting period. Which decision depends on the result?',
+    );
+    write(
+      'instruction',
+      '## ' +
+        core.objective +
+        '\n\nUse a cell reference for each input. For example, `=B2*B3` multiplies two values. Use `=Inputs!B2` to refer to B2 on the Inputs sheet. Use `$B$2` to keep a reference fixed when you fill down. Compare your result with a separate calculation.',
+    );
+    phases
+      .find((p) => p.phaseKey === 'instruction')!
+      .sections.unshift(calloutSection('Worked Example. ' + task.workedExample, 'example'));
+    write(
+      'guided_practice',
+      '## Guided practice\n\nIdentify the known values. Select the rule in the example. Calculate your answer and check the units.',
+    );
+    attach('guided_practice', quiz('practice', [core.checks[0]]));
+    write(
+      'independent_practice',
+      '## Independent workbook\n\nComplete the assigned case. Select each sheet to check its results. Use the formula bar to review a link. Save a draft to resume later. Submit your formulas and explanation for teacher review.',
+    );
+    attach('independent_practice', workbookActivity(slug + '-workbook', lesson.title, task));
+    write(
+      'assessment',
+      '## Individual check\n\nUse the new figures below. Enter the result as a number. You need at least 80% on the automatic check.',
+    );
+    attach('assessment', quiz('check', [task.check]));
+    write(
+      'reflection',
+      '## Check the decision\n\nChoose one assumption. If it changes, which amount changes first? Explain how you verified the result.',
+    );
+  } else if (lessonType === 'summative_mastery') {
+    const task = isFirst ? snapshot('assessment') : assignments[unit][8];
+    learningObjectives = assessmentObjectives[unit];
+    description = 'Complete the individual calculation check and the workbook for Unit ' + unit + '.';
+    write(
+      'directions',
+      '## Assessment directions\n\nShow your knowledge, understanding and application. Work independently. Use each question’s assumptions. Enter numerical answers without currency signs or thousands separators. ' +
+        (isFirst ? 'Complete all three tiers.' : 'You have two attempts for the numerical check.'),
+    );
+    write(
+      'assessment',
+      '## Apply your knowledge\n\nSubmit the required checks. Complete the separate case in the workbook. Your teacher reviews your formulas and explanations.',
+    );
+    if (isFirst) {
+      for (const activity of activities) {
         const props = { ...activity.props };
         delete props.applicationProblems;
-        return { ...activity, props };
-      }), evidence],
-      phases: lesson.phases.map(phase => phase.phaseKey === 'assessment' ? { ...phase, sections: [...phase.sections, { sectionType: 'activity', content: { activityId: key, required: true } }] } : phase),
-    };
-  }
-  const unit = reviewedInstruction[String(lesson.unitNumber) as keyof typeof reviewedInstruction];
-  const core = unit?.[lesson.orderIndex - 1];
-  const activities: PublishedActivity[] = [];
-  const phases = lesson.phases.map((phase) => ({ ...phase, sections: [...phase.sections] }));
-  const attach = (phaseKey: PublishedPhaseKey, activity: PublishedActivity) => {
-    activities.push(activity);
-    const phase = phases.find((candidate) => candidate.phaseKey === phaseKey) ?? phases[phases.length - 1];
-    phase.sections.push({ sectionType: 'activity', content: { activityId: activity.key, required: true } });
-  };
-  const quiz = (suffix: string, checks: Array<{ text: string; answer: number }>): PublishedActivity => ({
-    key: `${lesson.slug}-${suffix}`, componentKey: 'comprehension-quiz', displayName: `${lesson.title}: ${suffix === 'practice' ? 'Practice' : 'Check'}`,
-    props: { title: lesson.title, mode: suffix === 'practice' ? 'guided_practice' : 'assessment', description: 'Calculate each answer. Use the stated assumptions.', showExplanations: false, allowRetry: lesson.lessonType !== 'summative_mastery',
-      ...(lesson.lessonType === 'summative_mastery' ? { maxAttempts: 2 } : {}),
-      questions: checks.map((check, index) => ({ id: `q${index + 1}`, text: check.text, type: 'short-answer', correctAnswer: check.answer })) },
-    gradingConfig: { autoGrade: true, passingScore: 80, partialCredit: false,
-      ...(lesson.lessonType === 'summative_mastery' ? { maxAttempts: 2 } : {}) },
-  });
-  const journal = (suffix: string, prompts: string[]): PublishedActivity => ({
-    key: `${lesson.slug}-${suffix}`, componentKey: 'reflection-journal', displayName: `${lesson.title}: Evidence`,
-    props: { unitTitle: lesson.title, description: 'Save your calculations and explanation for teacher review.',
-      prompts: prompts.map((prompt, index) => ({ id: `evidence-${index + 1}`, category: 'persistence', prompt,
-        placeholder: 'Enter the workbook link, cell references, values, and explanation.' })) },
-  });
-  if (core) {
-    const instruction = phases.find((phase) => phase.phaseKey === 'instruction');
-    if (instruction) instruction.sections = [calloutSection(`Worked Example: ${core.explanation}`, 'example'), { sectionType: 'text', content: { markdown: `## ${core.objective}\n\n### Workbook method\n\n1. Put the given amounts in separate input cells. Label each amount and its unit.\n2. Enter a formula that uses those cells. Do not type a calculated total.\n3. Calculate the result independently. Compare it with the formula output.\n4. Change one input. Check that the dependent result changes correctly.\n5. Save the workbook and the check result.` } }];
-    attach('guided_practice', quiz('practice', [core.checks[0]]));
-    attach('assessment', quiz('check', [{ text: `${core.checks[0].text} Use that result where needed. Answer this final question: ${core.checks[1].text}`, answer: core.checks[1].answer }]));
-    attach('independent_practice', journal('workbook', [
-      `Apply this skill in a workbook: ${core.objective}. Provide the workbook link. State the input cells, formula cell, formula, and result.`,
-      'Change one input. Record its old and new values. Explain the resulting output change. Record your independent check.',
-    ]));
-    return { ...lesson, learningObjectives: [core.objective, 'Build and check the corresponding spreadsheet calculation.', 'Explain the result with saved evidence.'], phases, activities };
-  }
-  if (lesson.lessonType === 'summative_mastery' && unit) {
-    attach('assessment', quiz('mastery', unit.map((item) => ({ text: `${item.checks[0].text} Use that result where needed. Answer this final question: ${item.checks[1].text}`, answer: item.checks[1].answer }))));
-    attach('assessment', journal('model-proof', [
-      `Build a small Unit ${lesson.unitNumber} model from the class dataset. Provide the workbook link and three formulas with cell references.`,
-      'Record one independent numerical check. Identify one error you found and show the corrected result.',
-    ]));
+        if (props.tier === 'application')
+          props.description = 'Complete the procedural questions. Show the model in the workbook below.';
+        activity.props = props;
+      }
+    } else attach('assessment', quiz('mastery', unitAssessments[unit]));
+    attach(
+      'assessment',
+      workbookActivity(
+        slug + (isFirst ? '-application-evidence' : '-model-proof'),
+        'Unit ' + unit + ' application',
+        task,
+      ),
+    );
+    write(
+      'review',
+      '## Review your work\n\nVerify a result with a second method. Explain how a change to the data affects your conclusion.',
+    );
+  } else if (lessonType === 'capstone') {
+    description = 'Build an investor-ready workbook. Defend your business plan and financing decision.';
+    write(
+      'brief',
+      '## Milestone 1\n\nPrepare an investor-ready workbook. Select evidence from earlier units. Verify the opening balances. State a thesis and compare the cost of borrowing with a share of ownership.',
+    );
+    write(
+      'workshop',
+      '## Milestone 2\n\nComplete the linked statements and written plan. Recheck interest, both margins and the cash balance. Rehearse a timed tour. Show how a change in sales affects cash and the recommendation.',
+    );
+    write(
+      'checkpoint',
+      '## Investor pitch\n\nComplete the model, evidence list, plan and tour below. Give your final presentation. Answer a question about a model assumption. Your teacher evaluates the live defense.',
+    );
+    attach('checkpoint', workbookActivity(slug + '-project-evidence', 'Investor plan', capstone));
+    write(
+      'reflection',
+      '## Review the decision\n\nIdentify one change you would make after the investor questions. Cite the result that supports it.',
+    );
   } else {
-    const tasks = lesson.orderIndex === 8 ? [
-      `Use your assigned Unit ${lesson.unitNumber} group dataset. Provide the workbook link. List the source inputs and the calculated outputs in your draft.`,
-      'Show three formulas with cell references. State the units, periods, and assumptions. Record one reconciliation total and explain any difference.',
-    ] : lesson.orderIndex === 9 ? [
-      'Provide the revised workbook link. Record one peer review comment and the specific correction. Show the before and after values.',
-      'Test a downside case. Record the changed input and the resulting output. Explain how the result affects your recommendation.',
-    ] : [
-      'Provide the final workbook and presentation links. State your recommendation. Support it with two numerical results and their cell references.',
-      'Record an audience question and your answer. State one assumption that could change the recommendation. Show the relevant check.',
+    const task = projectTask(unit, index);
+    const stage = [
+      'Prepare the first model.',
+      'Revise the model after peer review.',
+      'Defend the recommendation.',
+    ][index - 8];
+    description = stage + ' Use the assigned ' + lesson.unitTitle + ' dataset in the app.';
+    learningObjectives = [
+      stage,
+      'Verify the model with a separate calculation.',
+      'Explain your contribution and cite the cells that support your decision.',
     ];
-    attach('checkpoint', journal('project-evidence', tasks));
+    write(
+      'brief',
+      '## Project brief\n\n' +
+        description +
+        ' Keep the same product structure as Lesson 7. Agree on the group recommendation. Each student must submit a workbook and identify their own contribution.',
+    );
+    write(
+      'workshop',
+      '## Workshop\n\n' +
+        (index === 8
+          ? 'Identify each source amount. Build the formulas. Ask a peer to verify one result.'
+          : index === 9
+            ? 'Review the prior submission. Test a changed assumption. Prepare a 60-second script for an investor-ready presentation.'
+            : 'Give the public presentation. Cite two model outputs. Be ready to answer at least one audience or teacher question.'),
+    );
+    write(
+      'checkpoint',
+      '## Project evidence\n\nCheck the assigned data and each formula. Record your evidence below. Your teacher reviews each stage separately.',
+    );
+    attach('checkpoint', workbookActivity(slug + '-project-evidence', lesson.title, task));
+    write(
+      'reflection',
+      '## Review the evidence\n\nWhat did you check yourself? Which result would change your recommendation?',
+    );
   }
-  return { ...lesson, phases, activities };
+  return {
+    ...lesson,
+    description,
+    learningObjectives,
+    version: { ...lesson.version, description },
+    phases,
+    activities,
+  };
 }
 
 /**
@@ -1969,6 +2112,7 @@ function addReviewedInstruction(lesson: PublishedCurriculumLesson): PublishedCur
  * @returns The manifest with all lessons sorted by unit and order index
  */
 export function buildPublishedCurriculumManifest(): PublishedCurriculumManifest {
+  const unitOneVersions = [2, 2, 2, 3, 3, 3, 3, 2, 2, 2, 3];
   const authoredPlanByUnit = buildAuthoredLessonMap();
   const lessons: PublishedCurriculumLesson[] = [];
 
@@ -2005,13 +2149,37 @@ export function buildPublishedCurriculumManifest(): PublishedCurriculumManifest 
 
   lessons.push(validatePublishedCurriculumLesson(buildCapstoneLesson()));
 
-  return {
-    instructionalUnitCount: UNIT_PLANS.length,
-    capstoneLessonCount: 1,
-    lessons: sortLessons(lessons.map((lesson) => validatePublishedCurriculumLesson(studentLessonText(addReviewedInstruction({ ...lesson,
-      version: { ...lesson.version, version: lesson.unitNumber !== 1 || [4, 5, 6, 7, 11].includes(lesson.orderIndex) ? 2 : 1 },
-    }))))),
-  };
+  const published = sortLessons(
+    lessons.map((lesson) =>
+      validatePublishedCurriculumLesson(
+        addReviewedInstruction({
+          ...lesson,
+          version: {
+            ...lesson.version,
+            version: lesson.unitNumber === 1 ? unitOneVersions[lesson.orderIndex - 1] : 3,
+          },
+        }),
+      ),
+    ),
+  );
+  for (const unit of [...UNIT_PLANS, CAPSTONE_PLAN]) {
+    const group = published.filter((lesson) => lesson.unitNumber === unit.unitNumber);
+    const blocks = unit.unitNumber === 9 ? [group] : [group.slice(0, 7), group.slice(7)];
+    const weeks = blocks.map((block, i) => ({
+      weekNumber: i + 1,
+      title:
+        unit.unitNumber === 9 ? unit.title : i === 0 ? 'Instruction and practice' : 'Project and assessment',
+      description: i === 0 ? unit.summary : unit.projectDeliverable,
+      days: block.map((lesson) => ({
+        day: lesson.orderIndex,
+        focus: lesson.title,
+        activities: lesson.learningObjectives,
+        resources: lesson.activities.map((item) => item.displayName),
+      })),
+    }));
+    for (const lesson of group) lesson.metadata.unitContent!.learningSequence.weeks = weeks;
+  }
+  return { instructionalUnitCount: UNIT_PLANS.length, capstoneLessonCount: 1, lessons: published };
 }
 
 /**

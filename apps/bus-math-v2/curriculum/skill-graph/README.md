@@ -1,11 +1,11 @@
 # Business Math capability graph
 
-The graph has 87 candidate skill nodes and two assessment tasks for 89 published lessons. Some lessons have additional objectives that still need atomic review. Each node records its lesson and competency standards. Each prerequisite edge needs source review to establish a capability dependency.
+The graph covers the 88 unit lessons and the capstone. It has 56 candidate skills and 33 tasks. The tasks consist of 24 project stages, eight assessments and the capstone. The node IDs retain their original names for compatibility. Use the node kind to distinguish a skill from a task.
 
-The activity map refers to the actual published activity keys. It does not derive capabilities from the problem family registry. The map separates guided practice, assessment, and independent work.
+The five prerequisite edges describe required operations. Lesson order, project order and use of the same dataset do not establish a prerequisite. The [review of the original 147 edges](../../../../measure/tracks/graph-node-practice-program_20260907/bm2-prerequisite-review.csv) records the decisions. The readiness tests use the shared knowledge space engine to check direct entry, missing operations and independence between units.
 
-Numerical checks measure their stated calculation. A saved model or explanation requires teacher review. Do not treat submission, phase completion, or a numerical quiz result as proof of every application skill.
+The published lesson provides the example, the activity IDs and the grading criteria. Run `../../node_modules/.bin/tsx scripts/project-business-practice.ts` from the app directory after a lesson change. Run `npm test -- __tests__/curriculum`. Check the resulting diff. Keep the review documents out of student responses.
 
-The graph is available in the development review page. It does not activate adaptive knowledge-state updates. The selected accounting-equation pilot is gated and remains draft. It cannot run until the node, blueprint, activities, writer, and teacher-review publication checks pass. `kstApplied: false` remains correct until the runtime integration verifies the prerequisite model and evidence policy.
+The activity map has 165 rows. Each of 55 skills has one guided activity, one independent activity and one assessment. The worked example is in the blueprint. The separate Lesson 1.1 pilot remains inactive. Its notebook sort does not establish the effect of a business event. The graph excludes project scores and aggregate assessments from individual evidence.
 
-Review checks compare graph coverage with the published curriculum. They check unique activity mappings, valid edge endpoints, cycles, named standards, and the distinction between automatic and manual evidence. A published lesson activity is not automatically exact-node evidence. Source references identify the authored curriculum. No generated family is used as a curriculum source.
+Use a numerical answer only for the calculation the question asks. Use the submitted cells and the rubric to evaluate a model. A submission records participation. A teacher decides the grade. No workbook grade activates adaptive practice or spaced review.

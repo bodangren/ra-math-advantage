@@ -18,7 +18,7 @@ describe('BM2 Unit 2 Lesson 11 assessment aggregate', () => {
       id: assessmentNodeId,
       kind: 'task_blueprint',
       title: 'Complete the Unit 2 transaction-flow mastery check',
-      description: 'Complete the Unit 2 classification, posting, formula, and mini-ledger assessment.',
+      description: 'Record the debit and credit for each document. Post the entries and check the trial balance. Calculate income and explain how one transaction affects it.',
       reviewStatus: 'reviewed',
     });
   });

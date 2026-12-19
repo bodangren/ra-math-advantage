@@ -11,6 +11,10 @@ components in `apps/math`. Course data supplies the content for those components
 Business Math stays in `apps/bus-math-v2`. Both apps reuse shared packages where
 the same contracts and interactions apply.
 
+## Business Math scope update · 15 December 2026
+
+Apply the [Business Math workbook and grading scope](./bm2-workbook-scope.md) to Tasks 3.5, 4.6 and 5.5. Keep the current unit sequence, duration and main finance and business math objectives. Replace external spreadsheet work with in-app workbooks. Exclude file import and export. The teacher approves or overrides each preliminary workbook grade. Extend the existing teacher grading flow for this purpose.
+
 ## Role of the graph
 
 The graph is the canonical model for learning capabilities and their relationships. Learner evidence and practice history support a time-dependent knowledge state. The graph constrains readiness and the next eligible capabilities. The planner ranks eligible work. The spaced repetition system determines review timing. Activity maps, component props, evidence maps, and role-specific progress views derive from this model.

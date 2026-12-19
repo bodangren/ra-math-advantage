@@ -555,7 +555,7 @@ export const WAVE2_AUTHORED_UNITS: Record<5 | 6 | 7 | 8, Wave2AuthoredUnitBluepr
       'Deliver a public presentation with a 90-120 second live demo of the integrated model, the dashboard, and the levers behind the recommendation.',
     lesson11KnowledgeTask: 'Identify the parts of the indirect cash flow, scenario block, dashboard, and audit checklist.',
     lesson11UnderstandingTask: 'Explain how statement links, scenario levers, and KPI design affect the credibility of the final recommendation.',
-    lesson11ApplicationTask: 'Repair broken model links, rebuild one dashboard view, and justify a target outcome reached with Goal Seek or scenario logic.',
+    lesson11ApplicationTask: 'Repair a model link. Rebuild the dashboard. Calculate and verify the minimum sales volume.',
     lessons: [
       {
         lessonNumber: 1,

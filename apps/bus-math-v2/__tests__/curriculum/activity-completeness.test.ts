@@ -26,14 +26,14 @@ describe('curriculum/activity-completeness', () => {
     }
   });
 
-  it('excel phase 4 includes canonical teacher-submission guidance text', () => {
+  it('workbook phase 4 names the teacher review button', () => {
     for (const lesson of EXCEL_LESSONS) {
       const independent = getPhase(lesson, 4);
       const hasTeacherSubmission = independent?.sections.some(
         (section) =>
           section.sectionType === 'text' &&
           typeof section.content.markdown === 'string' &&
-          section.content.markdown.includes('Teacher Submission'),
+          section.content.markdown.includes('Submit for review'),
       );
 
       expect(hasTeacherSubmission, `lesson ${lesson.lesson.slug}`).toBe(true);

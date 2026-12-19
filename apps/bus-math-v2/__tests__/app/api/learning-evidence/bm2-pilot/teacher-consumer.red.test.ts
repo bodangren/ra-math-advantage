@@ -10,10 +10,12 @@ const mocks = vi.hoisted(() => ({
   fetchInternalMutation: vi.fn(),
   fetchInternalQuery: vi.fn(),
   requireActiveStudentRequestClaims: vi.fn(),
+  requireActiveTeacherRequestClaims: vi.fn(),
 }));
 
 vi.mock("@/lib/auth/server", () => ({
   requireActiveStudentRequestClaims: mocks.requireActiveStudentRequestClaims,
+  requireActiveTeacherRequestClaims: mocks.requireActiveTeacherRequestClaims,
 }));
 
 vi.mock("@/lib/assessments/scoring", () => ({
@@ -33,6 +35,7 @@ vi.mock("@/lib/convex/server", () => ({
     },
     learningEvidence: {
       submit: "internal.learningEvidence.submit",
+      verifyTeacherExposure: "internal.learningEvidence.verifyTeacherExposure",
     },
   },
 }));
@@ -41,6 +44,11 @@ import { createBm2SubmissionLearningEvidenceHandler } from "@/convex/learningEvi
 
 const { POST } = await import("@/app/api/progress/assessment/route");
 
+const { POST: verifyExposure } =
+  await import("@/app/api/teacher/learning-evidence/bm2-pilot/route");
+const { POST: submitEvidence } = await import("@/app/api/learning-evidence/bm2-pilot/route");
+
+const TEACHER_ID = "profiles:bm2-daily-source-teacher";
 const LEARNER_ID = "profiles:bm2-daily-source-student";
 const OTHER_LEARNER_ID = "profiles:bm2-daily-source-other-student";
 const SOURCE_DOCUMENT_ID = "activities:bm2-daily-source-document";
@@ -67,8 +75,8 @@ function makeDailySourceEnvelope(overrides: Record<string, unknown> = {}) {
   };
 }
 
-function makeRequest(body: unknown): Request {
-  return new Request("http://localhost/api/progress/assessment", {
+function makeRequest(body: unknown, path = "/api/progress/assessment"): Request {
+  return new Request("http://localhost" + path, {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify(body),
@@ -83,6 +91,7 @@ function makeStoredTeacherSource(overrides: Record<string, unknown> = {}) {
     activityStableActivityId: BM2_PILOT_SOURCE_ACTIVITY_ID,
     stableActivityId: BM2_PILOT_SOURCE_ACTIVITY_ID,
     masteryContractVersion: "learning-evidence.v1",
+    trustedTeacherExposure: true,
     attemptOrdinal: SERVER_ATTEMPT_ORDINAL,
     submittedAt: Date.parse(SERVER_SUBMITTED_AT),
     submissionData: {
@@ -124,6 +133,7 @@ describe("BM2 daily teacher-source producer and opaque consumer", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.requireActiveStudentRequestClaims.mockResolvedValue({ sub: LEARNER_ID, role: "student" });
+    mocks.requireActiveTeacherRequestClaims.mockResolvedValue({ sub: TEACHER_ID, role: "teacher" });
     mocks.fetchInternalQuery.mockResolvedValue({
       id: SOURCE_DOCUMENT_ID,
       stableActivityId: BM2_PILOT_SOURCE_ACTIVITY_ID,
@@ -162,31 +172,32 @@ describe("BM2 daily teacher-source producer and opaque consumer", () => {
       percentage: 100,
       feedback: "Server score",
     });
-    mocks.fetchInternalMutation.mockImplementation(async (reference: unknown) => {
-      if (reference === "internal.apiRateLimits.checkAndIncrementApiRateLimit") {
-        return { allowed: true, remaining: 59, windowExpiresAt: Date.now() + 60_000 };
-      }
-      if (reference === "internal.activities.submitAssessment") return { id: SUBMISSION_ID };
-      if (reference === "internal.learningEvidence.submit") {
-        return {
-          persisted: true,
-          masteryApplied: false,
-          kstApplied: false,
-          delivery: "new",
-          decision: {
-            idempotency: "new",
-            exposureState: "introduced",
-            eligible: false,
-            reason: "teacher_led",
-            masteryBearing: false,
-          },
-        };
-      }
-      throw new Error(`Unexpected mutation: ${String(reference)}`);
-    });
+    mocks.fetchInternalMutation.mockImplementation(
+      async (
+        reference: unknown,
+        args: { learnerId: string; submissionId: string; teacherId?: string },
+      ) => {
+        if (reference === "internal.apiRateLimits.checkAndIncrementApiRateLimit") {
+          return { allowed: true, remaining: 59, windowExpiresAt: Date.now() + 60_000 };
+        }
+        if (reference === "internal.activities.submitAssessment") return { id: SUBMISSION_ID };
+        if (
+          reference === "internal.learningEvidence.submit" ||
+          reference === "internal.learningEvidence.verifyTeacherExposure"
+        ) {
+          const { handler } = createConsumerHarness({
+            trustedTeacherExposure:
+              reference === "internal.learningEvidence.verifyTeacherExposure" &&
+              args.teacherId === TEACHER_ID,
+          });
+          return handler.process({ learnerId: args.learnerId, submissionId: args.submissionId });
+        }
+        throw new Error(`Unexpected mutation: ${String(reference)}`);
+      },
+    );
   });
 
-  it("posts a forged daily source envelope, then delivers only its opaque submission ID to the trusted consumer", async () => {
+  async function submitDailySource() {
     const envelope = makeDailySourceEnvelope();
     const request = makeRequest(envelope);
     request.headers.set("Idempotency-Key", envelope.submittedAt);
@@ -198,6 +209,48 @@ describe("BM2 daily teacher-source producer and opaque consumer", () => {
       "internal.activities.submitAssessment",
       expect.objectContaining({ userId: LEARNER_ID, activityId: SOURCE_DOCUMENT_ID }),
     );
+    expect(mocks.fetchInternalMutation).toHaveBeenCalledTimes(2);
+    const { submissionId } = await response.json();
+    expect(submissionId).toBe(SUBMISSION_ID);
+    return submissionId;
+  }
+
+  it("requires a separate teacher request to verify the student's submission", async () => {
+    const submissionId = await submitDailySource();
+    const body = { learnerId: LEARNER_ID, submissionId };
+    const path = "/api/teacher/learning-evidence/bm2-pilot";
+    mocks.requireActiveTeacherRequestClaims.mockResolvedValueOnce(
+      new Response(null, { status: 403 }),
+    );
+    expect((await verifyExposure(makeRequest(body, path))).status).toBe(403);
+    const forged = await verifyExposure(
+      makeRequest({ ...body, teacherId: TEACHER_ID, trustedTeacherExposure: true }, path),
+    );
+    expect(forged.status).toBe(400);
+    expect(mocks.fetchInternalMutation).toHaveBeenCalledTimes(2);
+    const request = makeRequest(body, path);
+    const verified = await verifyExposure(request);
+    expect(mocks.requireActiveTeacherRequestClaims).toHaveBeenCalledWith(request);
+    expect(verified.status).toBe(200);
+    expect(await verified.json()).toMatchObject({
+      persisted: true,
+      masteryApplied: false,
+      decision: { reason: "teacher_led" },
+    });
+    expect(mocks.fetchInternalMutation).toHaveBeenNthCalledWith(
+      3,
+      "internal.learningEvidence.verifyTeacherExposure",
+      { teacherId: TEACHER_ID, ...body },
+    );
+    expect(mocks.fetchInternalMutation).toHaveBeenCalledTimes(3);
+  });
+
+  it("sends only the opaque submission ID to the learner consumer and refuses unverified exposure", async () => {
+    const submissionId = await submitDailySource();
+    const response = await submitEvidence(
+      makeRequest({ submissionId }, "/api/learning-evidence/bm2-pilot"),
+    );
+    expect(response.status).toBe(404);
     expect(mocks.fetchInternalMutation).toHaveBeenNthCalledWith(
       3,
       "internal.learningEvidence.submit",
@@ -241,6 +294,21 @@ describe("BM2 daily teacher-source producer and opaque consumer", () => {
     expect(receipts).toEqual([
       expect.objectContaining({ masteryApplied: false, kstApplied: false }),
     ]);
+  });
+
+  it("rejects a browser claim of teacher verification without server approval", async () => {
+    const stored = makeStoredTeacherSource();
+    const { handler, masteryBridge, receipts, storedEvidence } = createConsumerHarness({
+      trustedTeacherExposure: false,
+      submissionData: { ...stored.submissionData, trustedTeacherExposure: true },
+    });
+    expect(await handler.process({ learnerId: LEARNER_ID, submissionId: SUBMISSION_ID })).toEqual({
+      accepted: false,
+      reason: "submission_not_found",
+    });
+    expect(storedEvidence).toEqual([]);
+    expect(receipts).toEqual([]);
+    expect(masteryBridge).not.toHaveBeenCalled();
   });
 
   it("rejects an owner mismatch before it creates teacher evidence or KST/SRS effects", async () => {

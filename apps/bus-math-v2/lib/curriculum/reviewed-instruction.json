@@ -72,15 +72,15 @@
     },
     {
       "objective": "Locate posting errors",
-      "explanation": "A 90 receipt is posted to Cash as 900. Cash is overstated by 900 - 90 = 810. Trace the entry to its source document before changing it. Correct the erroneous posting. Do not add an unsupported balancing entry. Use SUMIFS to total journal amounts for each account.",
+      "explanation": "A $90 receipt is posted to Cash as $900. The posting overstates Cash by $900 − $90 = $810. Compare the entry with the receipt. Correct the posting. Subtract $810 from the original ledger total to check the new total.",
       "checks": [
         {
           "text": "An expense of 640 is entered as 460. By how much is expense understated?",
           "answer": 180
         },
         {
-          "text": "The original 460 is replaced with the correct 640. What is the corrected amount?",
-          "answer": 640
+          "text": "The expense ledger total of $2,100 includes the incorrect $460 entry. What is the total after the correction?",
+          "answer": 2280
         }
       ]
     },
@@ -330,7 +330,7 @@
     },
     {
       "objective": "Calculate straight-line depreciation",
-      "explanation": "Cost is 12,000, salvage is 2,000, and useful life is five years. Annual straight-line depreciation is (12,000 - 2,000) / 5 = 2,000. In Excel, use SLN(cost, salvage, life). After two full years, book value is 12,000 - 4,000 = 8,000.",
+      "explanation": "Cost is 12,000, salvage is 2,000, and useful life is five years. Annual straight-line depreciation is (12,000 - 2,000) / 5 = 2,000. Use SLN(cost, salvage, life). After two full years, book value is 12,000 - 4,000 = 8,000.",
       "checks": [
         {
           "text": "Cost is 17,000, salvage is 2,000, and life is five years. What is annual depreciation?",
@@ -419,12 +419,12 @@
       "explanation": "Inventory has 10 units at 8 and then 10 units at 10. Sell 12 units. Under first-in, first-out (FIFO), cost of goods sold is 10 × 8 + 2 × 10 = 100. Eight units at 10 remain, valued at 80.",
       "checks": [
         {
-          "text": "There are 5 units at 20 and then 8 units at 25. Under FIFO, what is the cost of selling 7 units?",
+          "text": "A shop buys 5 units at $20 each and then 9 units at $25 each. Under FIFO, what is the cost of selling 7 units?",
           "answer": 150
         },
         {
-          "text": "What is the value of the 6 remaining units?",
-          "answer": 150
+          "text": "What is the value of the 7 remaining units?",
+          "answer": 175
         }
       ]
     },
@@ -433,12 +433,12 @@
       "explanation": "There are 10 units at 8 and then 10 at 10. Sell 12. FIFO cost is 100. Last-in, first-out (LIFO) cost is 10 × 10 + 2 × 8 = 116. The physical sale is unchanged. This exercise compares arithmetic; a real reporting policy must use an allowed accounting method.",
       "checks": [
         {
-          "text": "There are 5 units at 20 and then 8 at 25. Under LIFO, what is the cost of selling 7 units?",
+          "text": "A shop buys 5 units at $20 each and then 9 units at $25 each. Under LIFO, what is the cost of selling 7 units?",
           "answer": 175
         },
         {
-          "text": "The cost available is 300. What ending inventory remains under that calculation?",
-          "answer": 125
+          "text": "The stock cost $325 before the sale. What is the value of the remaining units?",
+          "answer": 150
         }
       ]
     },
@@ -572,7 +572,7 @@
     },
     {
       "objective": "Validate financing scenario inputs",
-      "explanation": "An annual nominal rate of 12% with monthly periods gives 1% per month in this model. A three-year loan has 36 monthly payments. In Excel, PMT uses a periodic rate and the matching number of periods. Use a negative present value to display a positive payment.",
+      "explanation": "An annual nominal rate of 12% with monthly periods gives 1% per month in this model. A three-year loan has 36 monthly payments. PMT uses a periodic rate and the matching number of periods. Use a negative present value to display a positive payment.",
       "checks": [
         {
           "text": "An annual nominal rate is 9.6% with monthly periods. What is the monthly rate as a percentage?",
@@ -672,7 +672,7 @@
     },
     {
       "objective": "Validate a target result with an independent calculation",
-      "explanation": "Price is 70, unit variable cost is 40, and fixed cost is 6,000. To earn target profit of 3,000, required volume is (6,000 + 3,000) / 30 = 300 units. A Goal Seek result should agree with this independent calculation. Check that required volume is feasible.",
+      "explanation": "Price is 70, unit variable cost is 40, and fixed cost is 6,000. To earn target profit of 3,000, required volume is (6,000 + 3,000) / 30 = 300 units. Check the result by substitution. Profit is 300 × 30 − 6,000 = 3,000. At 299 units, profit falls to 2,970. Check that the business can sell 300 units.",
       "checks": [
         {
           "text": "Price is 90, unit variable cost is 60, fixed cost is 4,800, and target profit is 1,200. What volume is required?",

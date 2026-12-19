@@ -1,3 +1,4 @@
+import { guidedBalance, independentBalance } from '../workbooks/balance-sheet';
 // Authored Unit 1 lessons — formerly generated, now hand-maintained.
 // SOURCE REMOVED: the generator (scripts/generate-unit1-authored-module.ts) and
 // its supabase/seed/unit1 source modules were deleted in the BM2 Drizzle
@@ -165,13 +166,7 @@ export const AUTHORED_UNIT_1_LESSONS = [
           {
             "sectionType": "text",
             "content": {
-              "markdown": "## Reflect: Why Does This Matter?\n\nYou just learned the most fundamental rule in all of accounting. Take a moment to think about why it matters beyond the classroom.\n\n**The accounting equation builds trust:**\n\nWhen a bank considers giving TechStart a loan, they look at the Balance Sheet — which is built entirely on A = L + E. If Sarah's books balance, it signals discipline and reliability. If they don't balance, it signals an error or worse.\n\nFinancial balance isn't just math. It's a promise: \"We know where every dollar came from, and every dollar is accounted for.\"\n\n**Reflection prompt:** Think of a business you use regularly (a coffee shop, an app, a store). Write one sentence explaining how the accounting equation applies to that business."
-            }
-          },
-          {
-            "sectionType": "text",
-            "content": {
-              "markdown": "## What's Coming Next\n\nIn **Lesson 2**, you will go deeper into account classification. You'll learn:\n- Why some accounts are harder to classify than others (\"gray zone\" accounts)\n- How to build an Excel Table from a CSV file and tag each account type\n- The normal balance for each account category\n\n**Before Lesson 2:** Make sure you can define Asset, Liability, and Equity without looking at your notes. That foundation will make everything that follows much easier."
+              "markdown": "## Explain the equation\n\nChoose one event. Name the two accounts that change. Check the equation after the event. In Lesson 2, you will classify each account."
             }
           }
         ]
@@ -479,7 +474,7 @@ export const AUTHORED_UNIT_1_LESSONS = [
       "title": "Classify Accounts: A, L, and E",
       "unitNumber": 1,
       "orderIndex": 2,
-      "description": "Learn to sort every account into the right category — Asset, Liability, or Equity — and build TechStart's first organized account list using Excel Tables.",
+      "description": "Classify each TechStart account as an asset, a liability or equity. Check the totals against the opening ledger.",
       "learningObjectives": [
         "Classify business accounts as Assets, Liabilities, or Equity",
         "Explain the logic behind each classification using real examples",
@@ -568,14 +563,14 @@ export const AUTHORED_UNIT_1_LESSONS = [
           {
             "sectionType": "text",
             "content": {
-              "markdown": "## Excel Setup: From CSV to Table\n\nSarah exported her account list as a CSV file. Your first job in real accounting work is turning raw data into a usable Table.\n\n**Follow these steps in Excel:**\n\n1. Open the CSV file (or paste the data below into a blank sheet)\n2. Select any cell inside the data range\n3. Press **Ctrl + T** (Windows) or **Cmd + T** (Mac) to create a Table\n4. Check \"My table has headers\" and click OK\n5. Add a new column header: **Category**\n6. Format the Balance column as **Accounting** number format ($1,234.00)\n\n**TechStart Month 2 Account Data (paste into Excel):**\n\n| Account Name | Balance |\n|---|---|\n| Cash | 4,200 |\n| Accounts Receivable | 1,500 |\n| Office Equipment | 2,400 |\n| Prepaid Insurance | 350 |\n| Bank Loan | 3,000 |\n| Accounts Payable | 450 |\n| Accrued Wages | 600 |\n| Deferred Revenue | 1,100 |\n| Sarah's Capital | 5,000 |\n| Retained Earnings | 960 |\n| Current Net Income | 340 |\n\n**Your job:** Fill in the Category column (A, L, or E) for each account. Then use the drag-and-drop exercise below to check your work."
+              "markdown": "## Classify the opening ledger\n\nUse the balances below for Lessons 2 and 3. Identify the category of each of the first eleven accounts. Explain your choices. Leave the last three for independent practice.\n\n| Account | Balance |\n|---|---:|\n| Cash | 4,200 |\n| Accounts Receivable | 1,500 |\n| Office Equipment | 2,400 |\n| Prepaid Insurance | 350 |\n| Bank Loan | 3,000 |\n| Accounts Payable | 450 |\n| Accrued Wages | 600 |\n| Deferred Revenue | 900 |\n| Sarah's Capital | 2,810 |\n| Retained Earnings | 960 |\n| Current Net Income | 340 |\n| Office Supplies | 310 |\n| Credit Card Balance | 200 |\n| Sarah's Drawings | -500 |\n\nUse A for assets, L for liabilities and E for equity. The sorting activity gives you a different set of accounts to practice the same rule."
             }
           },
           {
             "sectionType": "callout",
             "content": {
               "variant": "example",
-              "content": "**Walk-Through: Two Accounts**\n\n**Deferred Revenue ($1,100):**\nDoes TechStart own it and get future value? → No (TechStart received cash but owes work)\nDoes TechStart owe something? → **Yes** — the service hasn't been delivered yet → **Liability**\n\n**Prepaid Insurance ($350):**\nDoes TechStart own it and get future value? → **Yes** — the coverage hasn't been used yet → **Asset**\n\nThese two are the exact accounts that broke Sarah's Balance Sheet. Now you know why."
+              "content": "**Walk-Through: Two Accounts**\n\n**Deferred Revenue ($900):**\nDoes TechStart own it and get future value? → No (TechStart received cash but owes work)\nDoes TechStart owe something? → **Yes** — the service hasn't been delivered yet → **Liability**\n\n**Prepaid Insurance ($350):**\nDoes TechStart own it and get future value? → **Yes** — the coverage hasn't been used yet → **Asset**\n\nThese two are the exact accounts that broke Sarah's Balance Sheet. Now you know why."
             }
           },
           {
@@ -590,19 +585,19 @@ export const AUTHORED_UNIT_1_LESSONS = [
       {
         "id": "d6b57545-65f6-4c39-80d5-000200000400",
         "phaseNumber": 4,
-        "title": "Independent Practice: Build Your Table",
+        "title": "Independent Practice: Sort the Accounts",
         "estimatedMinutes": 20,
         "sections": [
           {
             "sectionType": "text",
             "content": {
-              "markdown": "## Individual Table Build\n\nNow work on your own. Sarah has added three new accounts from this week's activity. Classify each one and add it to your Excel Table.\n\n| New Account | Balance | Your Classification |\n|---|---|---|\n| Office Supplies | $310 | ? |\n| Credit Card Balance | $200 | ? |\n| Sarah's Drawings | $500 | ? |\n\n**Steps:**\n1. Add these three rows to your Excel Table\n2. Classify each in the Category column\n3. Calculate totals for each category using a SUMIF formula:\n   - `=SUMIF([Category],\"A\",[Balance])` → Total Assets\n   - `=SUMIF([Category],\"L\",[Balance])` → Total Liabilities\n   - `=SUMIF([Category],\"E\",[Balance])` → Total Equity\n\n**Hint for Sarah's Drawings:** Owner withdrawals are not expenses. They reduce the owner's equity stake directly. Ask yourself: does this increase or decrease Sarah's claim on TechStart?"
+              "markdown": "## Complete the ledger\n\nClassify Office Supplies, Credit Card Balance and Sarah's Drawings. Keep the minus sign on drawings. A withdrawal reduces the owner's equity.\n\nHere is how a workbook adds the opening balances. In this example, column B contains signed balances. Column C contains category codes. SUMIF adds a balance only when its code matches.\n\n- Assets `=SUMIF(C2:C15,\"A\",B2:B15)`\n- Liabilities `=SUMIF(C2:C15,\"L\",B2:B15)`\n- Equity `=SUMIF(C2:C15,\"E\",B2:B15)`\n\nCompare total assets with total liabilities plus equity. Explain how the sign of drawings affects the result."
             }
           },
           {
             "sectionType": "text",
             "content": {
-              "markdown": "## Share-Out: Does It Balance?\n\nAfter you finish:\n\n1. **Check your totals.** Do Assets = Liabilities + Equity? If not, hunt for the misclassified account.\n2. **Compare with a partner.** Did you classify Sarah's Drawings the same way? Discuss why.\n3. **Prepare one sentence** explaining the hardest account you classified. You'll use this in today's reflection.\n\n> **Expected totals (without Sarah's Drawings misclassified):**\n> Assets: $8,760 | Liabilities: $5,150 | Equity: $3,800 (note: does not balance — Sarah's Drawings must reduce Equity, not be classified as an Asset)\n\nIf your equation doesn't balance, trace through the classification test for each account one more time."
+              "markdown": "## Verify the opening balances\n\nAssets total $8,760. Liabilities total $5,150. Equity equals $2,810 + $960 + $340 − $500 = $3,610.\n\nThe difference is $8,760 − $5,150 − $3,610 = $0. Keep these opening balances for Lesson 3.\n\nIn the activity below, sort a separate set of accounts. Use the description of each account to select its category. The amounts differ from the opening ledger."
             }
           },
           {
@@ -1022,7 +1017,7 @@ export const AUTHORED_UNIT_1_LESSONS = [
       "description": "Trace how each of TechStart's business events shifts Assets, Liabilities, and Equity — without touching debits or credits yet.",
       "learningObjectives": [
         "Describe how a business event affects the accounting equation",
-        "Identify which two parts of A = L + E change in each transaction",
+        "Identify the affected accounts and the net change in each category",
         "Verify that the equation remains balanced after a series of events"
       ]
     },
@@ -1061,7 +1056,7 @@ export const AUTHORED_UNIT_1_LESSONS = [
           {
             "sectionType": "text",
             "content": {
-              "markdown": "## The Key Insight\n\nEvery business event touches **at least two places** in the accounting equation. This is called the **dual-impact** of transactions.\n\n- Pay cash for equipment → Assets rearrange (Cash ↓, Equipment ↑) — no net change\n- Borrow money from a bank → Assets ↑ AND Liabilities ↑\n- Earn revenue in cash → Assets ↑ AND Equity ↑\n- Pay an expense → Assets ↓ AND Equity ↓\n\nThe equation stays balanced because every change on one side is matched by a change somewhere else. Let's trace Sarah's five events."
+              "markdown": "## The Key Insight\n\nEach transaction changes at least two accounts. Both accounts can belong to the same category. This is called the **dual-impact** of transactions.\n\n- Pay cash for equipment → Assets rearrange (Cash ↓, Equipment ↑) — no net change\n- Borrow money from a bank → Assets ↑ AND Liabilities ↑\n- Earn revenue in cash → Assets ↑ AND Equity ↑\n- Pay an expense → Assets ↓ AND Equity ↓\n\nThe equation stays balanced because every change on one side is matched by a change somewhere else. Let's trace Sarah's five events."
             }
           }
         ]
@@ -1101,14 +1096,14 @@ export const AUTHORED_UNIT_1_LESSONS = [
           {
             "sectionType": "text",
             "content": {
-              "markdown": "## Event Tracing Exercise\n\n**Setup in Excel:**\n1. Open your account table from Lesson 2 (or create a fresh one)\n2. Add two new columns: **Event** and **Change ($)**\n3. For each event below, add rows showing which accounts changed\n\nWork through each event. For each one, identify:\n- Which accounts change (name and category: A, L, or E)\n- The direction and dollar amount (+/-)\n- Whether the equation still balances after that event\n\n| Event | Starting Point |\n|---|---|\n| **Event 1**: Client pays $3,000 retainer | Cash: $4,200; Deferred Revenue: $0 |\n| **Event 2**: Buy $1,200 equipment | Cash reflects Event 1; Equipment: $2,400 |\n| **Event 3**: Receive $500 electricity bill | AP: $450; Equity (Net Income): $340 |\n| **Event 4**: Client pays $1,500 AR | AR: $1,500; Cash reflects Events 1+2 |\n| **Event 5**: Pay $200 bank loan principal | Bank Loan: $3,000; Cash reflects all prior events |\n\n**After all five events, verify:**\nUse SUMIF to total Assets, Liabilities, and Equity. Both sides of the equation should match."
+              "markdown": "## Trace the first five events\n\nStart with the Lesson 2 opening ledger. Identify both account changes for each event. Add each change to the previous balance. Check the accounting equation after each event.\n\n| Event | Accounts and balances before the event |\n|---|---|\n| 1. Receive the retainer | Cash $4,200 and Deferred Revenue $900 |\n| 2. Buy equipment | Cash $7,200 and Office Equipment $2,400 |\n| 3. Receive the electricity bill | Accounts Payable $450 and Current Net Income $340 |\n| 4. Collect the receivable | Accounts Receivable $1,500 and Cash $6,000 |\n| 5. Repay loan principal | Bank Loan $3,000 and Cash $7,500 |\n\nShow why Events 2 and 4 leave total assets unchanged."
             }
           },
           {
             "sectionType": "callout",
             "content": {
               "variant": "tip",
-              "content": "**SUMIF Formula Reminder**\n\nTo sum all Assets: `=SUMIF(CategoryColumn,\"A\",BalanceColumn)`\nTo sum all Liabilities: `=SUMIF(CategoryColumn,\"L\",BalanceColumn)`\nTo sum all Equity: `=SUMIF(CategoryColumn,\"E\",BalanceColumn)`\n\nThen create an equation-check cell: `=B_Assets - (B_Liabilities + B_Equity)`\n\nIf this cell shows **0**, your equation balances. If it shows anything else, there's a misclassification or missing entry."
+              "content": "**Check the totals**\n\nAfter the retainer, assets increase by $3,000. Liabilities also increase by $3,000. Equity stays the same. The difference is $11,760 − $8,150 − $3,610 = $0. A zero difference cannot detect an omitted event.\n\nFill in each blank below. Use the account changes to check your answers."
             }
           },
           {
@@ -1141,7 +1136,7 @@ export const AUTHORED_UNIT_1_LESSONS = [
           {
             "sectionType": "text",
             "content": {
-              "markdown": "## Verify with SUMIF\n\nAfter adding Events 6 and 7 to your Excel Table:\n\n1. Recalculate your SUMIF totals for A, L, and E\n2. Check that the equation-check cell still shows **0**\n3. Compare your results with a partner\n\n**Expected running totals after all 7 events (from opening balances in the lesson):**\n\nStarting Assets: $8,760 (from Lesson 2 close)\nNet change from Events 1–7: +$3,000 - $1,200 + $1,500 - $200 + $2,000 - $600 = **+$4,500**\nExpected Assets: ~$13,260\n\nStarting Liabilities: $5,150\nNet change: +$3,000 (retainer) + $500 (elec.) - $200 (loan) - $600 (wages paid) = **+$2,700**\nExpected Liabilities: ~$7,850\n\nStarting Equity: $3,610\nNet change: - $500 (expense) + $2,000 (revenue) = **+$1,500**\nExpected Equity: ~$5,110 (note: drawings and retained earnings adjustments may vary by setup)\n\nIf your equation check shows 0, you've correctly traced all seven events."
+              "markdown": "## Check the first five events\n\nCompare your results with the running balances. All amounts are in dollars.\n\n| Event | Assets | Liabilities | Equity |\n|---|---:|---:|---:|\n| Opening | 8,760 | 5,150 | 3,610 |\n| 1 | 11,760 | 8,150 | 3,610 |\n| 2 | 11,760 | 8,150 | 3,610 |\n| 3 | 11,760 | 8,650 | 3,110 |\n| 4 | 11,760 | 8,650 | 3,110 |\n| 5 | 11,560 | 8,450 | 3,110 |\n\nThe equipment purchase exchanges Cash for Equipment. The collection exchanges Accounts Receivable for Cash. Each exchange changes total assets by $0.\n\nUse the workbook below for events 6 and 7. Row 2 contains the balances after event 5. Start each formula with an equal sign. For example, the formula =B2+B3 adds the values in two cells. Check that the closing assets equal liabilities plus equity."
             }
           }
         ]
@@ -1176,13 +1171,7 @@ export const AUTHORED_UNIT_1_LESSONS = [
           {
             "sectionType": "text",
             "content": {
-              "markdown": "## Debrief: The Surprising Parts\n\nEvery class has the same two \"aha moments\" in this lesson:\n\n**Surprise 1: Assets rearranging (Events 2 and 4)**\nMany students expect that receiving cash or buying something must change the equation totals. But when you swap one asset for another (cash for equipment, AR for cash), the total Assets stays the same. The equation doesn't change — it just rearranges.\n\n**Surprise 2: Expenses hitting Equity before cash moves**\nGetting a bill doesn't feel like losing money. But the obligation is real, and it reduces TechStart's net worth immediately — even before the cash leaves. This is the *accrual* principle, and it's one of the most important ideas in accounting.\n\n**Reflection prompt:** Pick one of the seven events from today. In three sentences, explain:\n1. What happened in the event\n2. Which two accounts changed\n3. Why the equation stayed balanced"
-            }
-          },
-          {
-            "sectionType": "text",
-            "content": {
-              "markdown": "## Looking Ahead: Lesson 4\n\nYou've now classified accounts *and* traced how events affect them. In **Lesson 4**, you'll organize all this information into the most important financial statement: the **Balance Sheet**.\n\nYou'll learn:\n- How to structure Assets into Current and Non-Current sections\n- How to write labeled subtotals\n- How to build TechStart's first real Balance Sheet from the data you've been tracking\n\n**Before Lesson 4:** Review the account list from Lesson 2. You'll be mapping every account to a specific section of the Balance Sheet."
+              "markdown": "## Review your work\n\nWhich events move value between assets? Explain why cash can fall while total assets stay constant. Use the closing ledger for the next balance sheet."
             }
           }
         ]
@@ -1414,7 +1403,7 @@ export const AUTHORED_UNIT_1_LESSONS = [
           {
             "sectionType": "text",
             "content": {
-              "markdown": "### Quick Case: The Snapshot\nTake a look at a professional Balance Sheet. **What's the first thing you notice?** How is it **different from the transaction list** we've been using in Excel?\n\n*Discuss with your partner. Why do investors prefer this layout?*"
+              "markdown": "## Compare two reports\n\nA transaction list shows events during a period. A balance sheet shows balances on one date. Which report tells an investor how much cash the company holds today?"
             }
           },
           {
@@ -1447,7 +1436,7 @@ export const AUTHORED_UNIT_1_LESSONS = [
           {
             "sectionType": "text",
             "content": {
-              "markdown": "## Reading a Balance Sheet Like a Story\n\nA Balance Sheet tells a story in three sentences:\n\n1. **\"Here's what we have.\"** (Total Assets = the resources available to run the business)\n2. **\"Here's what we owe.\"** (Total Liabilities = the obligations that must be honored)\n3. **\"Here's what's ours.\"** (Total Equity = what remains after all debts are paid)\n\nA healthy Balance Sheet has **Equity > 0** — meaning the business owns more than it owes. A Balance Sheet where Liabilities > Assets signals financial stress: creditors technically have a claim on more than TechStart owns.\n\n**TechStart's story right now:**\nAfter Lesson 3's seven events, TechStart has approximately $13,260 in Assets and $7,850 in Liabilities. That means Sarah's equity is about $5,410 — the business owns more than it owes. A good sign for any investor."
+              "markdown": "## Read the closing balances\n\nAfter seven events, TechStart has $12,960 in assets and $7,850 in liabilities. The owner's equity is $5,110.\n\n**Check in dollars**\n\n12,960 = 7,850 + 5,110\n\nA positive equity balance means that assets exceed liabilities. To assess the next loan payment, compare the cash available with the amount due.\n\n## Worked example\n\nCash and receivables contribute $6,700 + $2,000 = $8,700 to current assets. Add supplies of $310 and prepaid insurance of $350. Current assets total $9,360. Add equipment of $3,600 to get $12,960 in assets.\n\nUse the code CA for each current asset. In B17, `=SUMIF($C$2:$C$15,C17,$B$2:$B$15)` checks the codes in C2:C15. It adds balances in B2:B15 when the code matches C17. The dollar signs keep the ranges fixed when you copy the formula. The reference C17 changes to C18 on the next row."
             }
           }
         ]
@@ -1461,20 +1450,20 @@ export const AUTHORED_UNIT_1_LESSONS = [
           {
             "sectionType": "text",
             "content": {
-              "markdown": "## Mapping Exercise\n\nTake TechStart's account list from Lesson 2 (all classified as A, L, or E) and map each account to the correct Balance Sheet section.\n\n**Fill in the mapping table below:**\n\n| Account | Balance | A/L/E | BS Section |\n|---------|---------|-------|------------|\n| Cash | $6,000 | A | Current Assets |\n| Accounts Receivable | $2,000 | A | ? |\n| Office Supplies | $310 | A | ? |\n| Prepaid Insurance | $350 | A | ? |\n| Office Equipment | $3,600 | A | ? |\n| Accounts Payable | $450 | L | ? |\n| Accrued Wages | $0 | L | ? |\n| Deferred Revenue | $3,000 | L | ? |\n| Bank Loan | $2,800 | L | ? |\n| Sarah's Capital | $5,000 | E | Equity |\n| Retained Earnings | $960 | E | ? |\n| Current Net Income | $50 | E | ? |\n\n**After mapping, calculate section subtotals:**\n- Total Current Assets = ?\n- Total Non-Current Assets = ?\n- Total Assets = ?\n- Total Current Liabilities = ?\n- Total Non-Current Liabilities = ?\n- Total Liabilities = ?\n- Total Equity = ?\n- Total Liabilities + Equity = ?"
+              "markdown": "## Classify the closing accounts\n\nUse the closing balances from Lesson 3. Classify each asset and liability as current or noncurrent. The bank loan has no principal due in the next 12 months. All other obligations are due within 12 months.\n\n| Account | Balance | Category | Section |\n|---|---:|---|---|\n| Cash | $6,700 | A | Current assets |\n| Accounts Receivable | $2,000 | A | ? |\n| Office Supplies | $310 | A | ? |\n| Prepaid Insurance | $350 | A | ? |\n| Office Equipment | $3,600 | A | ? |\n| Accounts Payable | $950 | L | ? |\n| Accrued Wages | $0 | L | ? |\n| Deferred Revenue | $3,900 | L | ? |\n| Credit Card Balance | $200 | L | ? |\n| Bank Loan | $2,800 | L | ? |\n| Sarah's Capital | $2,810 | E | Equity |\n| Retained Earnings | $960 | E | ? |\n| Current Net Income | $1,840 | E | ? |\n| Sarah's Drawings | -$500 | E | ? |\n\nCalculate each section subtotal. Verify that assets equal liabilities plus equity."
             }
           },
           {
             "sectionType": "callout",
             "content": {
               "variant": "example",
-              "content": "**Mapping Walkthrough: Two Accounts**\n\n**Accounts Receivable ($2,000):**\nCategory: Asset. Expected to be collected within 30–60 days. → **Current Assets**\n\n**Bank Loan ($2,800):**\nCategory: Liability. Repaid over 3 years, so less than $2,800 may be due this year. For simplicity in this lesson, classify the entire balance as **Non-Current Liabilities**.\n\nIn a real Balance Sheet, you'd split the loan into the portion due within one year (Current) and the rest (Non-Current). That's an Accounting 2 concept — for now, put it all in Non-Current."
+              "content": "**Classify two accounts**\n\nTechStart expects to collect the $2,000 receivable within 60 days. Include it in current assets. The $2,800 loan principal is due after 12 months. Include it in noncurrent liabilities. If a payment were due within 12 months, that portion would be current."
             }
           },
           {
             "sectionType": "text",
             "content": {
-              "markdown": "## Building the Excel Template\n\nOnce you've completed the mapping table:\n\n1. Open a new Excel sheet\n2. In cell A1, type: **TechStart Solutions**\n3. In A2: **Balance Sheet**\n4. In A3: **As of [today's date]**\n5. Leave row 4 blank, then start building the sections:\n   - Row 5: **ASSETS** (bold, no indent)\n   - Row 6: *Current Assets* (italic, indent 1 level)\n   - Rows 7–10: Individual accounts (indent 2 levels, right-align values)\n   - Row 11: **Total Current Assets** (bold, right-align total)\n6. Repeat the structure for Non-Current Assets, Liabilities, and Equity\n7. Add **TOTAL ASSETS** and **TOTAL LIABILITIES + EQUITY** as the final check rows\n\n**Formatting tips:**\n- Use **Accounting** number format for all dollar values\n- Use **bold** for section headers and totals\n- Use **double underline** for grand totals (Format → Cells → Border)"
+              "markdown": "## Complete the closing balance sheet\n\nUse the workbook below. Complete the section codes in C2:C15. Use the formula in B17 as a model for B18:B21. Keep drawings negative. Compare B22 and B24. Check B25 for a zero difference. A zero difference alone cannot show that each code is correct."
             }
           },
           {
@@ -1495,7 +1484,7 @@ export const AUTHORED_UNIT_1_LESSONS = [
           {
             "sectionType": "text",
             "content": {
-              "markdown": "## Build It From Scratch\n\nTime to build TechStart's complete Balance Sheet independently. Use the spreadsheet tool below to organize all **11 accounts** from TechStart's records into the proper Balance Sheet structure.\n\n**Requirements for your draft:**\n- [ ] At least 3 Asset accounts (include both Current and Non-Current)\n- [ ] At least 2 Liability accounts\n- [ ] At least 2 Equity accounts\n- [ ] Subtotals for each section\n- [ ] Grand total check: Total Assets = Total Liabilities + Equity\n\n**Use TechStart's post-Lesson-3 balances:**\n\n| Account | Balance |\n|---------|---------|\n| Cash | $6,000 |\n| Accounts Receivable | $2,000 |\n| Office Supplies | $310 |\n| Prepaid Insurance | $350 |\n| Office Equipment | $3,600 |\n| Accounts Payable | $450 |\n| Deferred Revenue | $3,000 |\n| Bank Loan | $2,800 |\n| Sarah's Capital | $5,000 |\n| Retained Earnings | $960 |\n| Current Net Income | $50 |\n\nUse the spreadsheet to draft your Balance Sheet. Your goal: Total Assets should equal Total Liabilities + Equity (both should be **$12,260**)."
+              "markdown": "## Prepare an independent balance sheet\n\nUse this separate case. The balances differ from the seven-event close. Read the loan term before you classify the accounts. Calculate the five section totals. Check both sides of the equation. Explain your cash test in the workbook. Submit your work for teacher review."
             }
           },
           {
@@ -1543,7 +1532,7 @@ export const AUTHORED_UNIT_1_LESSONS = [
           {
             "sectionType": "text",
             "content": {
-              "markdown": "## What's Coming in Lesson 5\n\nYour Balance Sheet is built. But what happens when the data going into it is wrong?\n\nIn **Lesson 5**, you'll learn to:\n- Detect common ledger errors (misclassification, missing entries, negative assets)\n- Use Excel's Conditional Formatting to flag problems automatically\n- Fix errors before they reach the Balance Sheet\n\n**Before Lesson 5:** Keep your Balance Sheet from today. You'll use it as the \"before\" document — and compare it to a corrected version after finding and fixing the errors."
+              "markdown": "## Prepare for Lesson 5\n\nA balanced statement can contain mistakes. In Lesson 5, you will compare ledger entries with source records and identify errors that the balance check misses."
             }
           }
         ]
@@ -1555,50 +1544,7 @@ export const AUTHORED_UNIT_1_LESSONS = [
         "componentKey": "spreadsheet",
         "displayName": "TechStart Mini Balance Sheet Guided Build",
         "description": "Walk through TechStart's Balance Sheet using the shared guided scaffold and class prompts.",
-        "props": {
-          "title": "TechStart Solutions — Balance Sheet Guided Build",
-          "description": "Organize TechStart's accounts into a structured Balance Sheet with the shared model. Use the template to add sections, subtotals, and verify Total Assets = Total Liabilities + Equity.",
-          "template": "balance-sheet",
-          "problemTemplate": {
-            "parameters": {
-              "assets": {
-                "min": 9000,
-                "max": 18000,
-                "step": 100
-              },
-              "liabilities": {
-                "min": 3000,
-                "max": 9000,
-                "step": 100
-              }
-            },
-            "answerFormula": "assets - liabilities",
-            "questionTemplate": "Build a balance sheet where assets are {{assets}} and liabilities are {{liabilities}}.",
-            "cellExpectations": [
-              {
-                "cellRef": "B15",
-                "expectedFormula": "assets",
-                "tolerance": 1
-              },
-              {
-                "cellRef": "C15",
-                "expectedFormula": "liabilities",
-                "tolerance": 1
-              },
-              {
-                "cellRef": "D15",
-                "expectedFormula": "assets - liabilities",
-                "tolerance": 1
-              }
-            ],
-            "tolerance": 1
-          },
-          "allowFormulaEntry": true,
-          "showColumnLabels": true,
-          "showRowLabels": true,
-          "readOnly": false,
-          "validateFormulas": true
-        },
+        "props": guidedBalance,
         "gradingConfig": {
           "autoGrade": false,
           "passingScore": 60,
@@ -1607,36 +1553,10 @@ export const AUTHORED_UNIT_1_LESSONS = [
       },
       {
         "id": "d6b57545-65f6-4c39-80d5-000400001003",
-        "componentKey": "spreadsheet",
+        "componentKey": "spreadsheet-evaluator",
         "displayName": "TechStart Mini Balance Sheet Independent Draft",
-        "description": "Build a fresh Balance Sheet draft independently from the guided scaffold.",
-        "props": {
-          "title": "TechStart Solutions — Balance Sheet Independent Draft",
-          "description": "Organize TechStart's accounts into a structured Balance Sheet on your own. Use the template to add sections, subtotals, and verify Total Assets = Total Liabilities + Equity.",
-          "template": "balance-sheet",
-          "problemTemplate": {
-            "parameters": {
-              "assets": {
-                "min": 10000,
-                "max": 22000,
-                "step": 100
-              },
-              "liabilities": {
-                "min": 2000,
-                "max": 12000,
-                "step": 100
-              }
-            },
-            "answerFormula": "assets - liabilities",
-            "questionTemplate": "Given assets {{assets}} and liabilities {{liabilities}}, compute equity.",
-            "tolerance": 1
-          },
-          "allowFormulaEntry": true,
-          "showColumnLabels": true,
-          "showRowLabels": true,
-          "readOnly": false,
-          "validateFormulas": true
-        },
+        "description": "Classify a new set of accounts. Reconcile both sides. Explain a change to Cash.",
+        "props": independentBalance,
         "gradingConfig": {
           "autoGrade": false,
           "passingScore": 60,
@@ -1753,17 +1673,17 @@ export const AUTHORED_UNIT_1_LESSONS = [
       "title": "Detect and Fix Ledger Errors",
       "unitNumber": 1,
       "orderIndex": 5,
-      "description": "Learn to spot the three most common ledger errors — misclassification, missing entries, and negative asset balances — and use Excel's Conditional Formatting to flag them automatically.",
+      "description": "Find ledger errors. Use highlighted cells and source records to verify your corrections.",
       "learningObjectives": [
         "Identify misclassified accounts in a ledger",
         "Recognize the impact of missing entries on the accounting equation",
-        "Apply Conditional Formatting rules to surface errors automatically"
+        "Use highlighted cells and source records to check suspect balances"
       ]
     },
     "version": {
       "id": "d6b57545-65f6-4c39-80d5-000500000002",
       "title": "Detect and Fix Ledger Errors",
-      "description": "Find the mistakes that broke Sarah's Balance Sheet and fix them before they reach the investor.",
+      "description": "Find ledger errors. Use highlighted cells and source records to verify your corrections.",
       "status": "published"
     },
     "standards": [
@@ -1782,7 +1702,7 @@ export const AUTHORED_UNIT_1_LESSONS = [
           {
             "sectionType": "text",
             "content": {
-              "markdown": "## The Email Sarah Didn't Want to Receive\n\nThree days after sending her Balance Sheet to the angel investor, Sarah got a reply:\n\n> *\"Hi Sarah — I reviewed TechStart's Balance Sheet. I found three issues before I even reached the totals. Can you send a corrected version?\"*\n\nSarah's stomach dropped. She had checked the math. Everything balanced. How were there three errors?\n\nShe opened her ledger and started looking. The investor had highlighted:\n\n1. **Office Supplies ($310) listed under Liabilities** — it should be a Current Asset\n2. **Accrued Wages ($600) missing entirely** — the payroll obligation wasn't recorded\n3. **Retained Earnings showing -$180** — a negative equity balance that looked like the business was insolvent\n\nThree different kinds of errors. Three different causes. All of them invisible until someone looked closely.\n\n### Quick Case: Before You Fix It\nWhich of these three errors would make the Balance Sheet look *worst* to an investor — and why?\n\n*Discuss with your partner. What does each error signal about TechStart's financial health?*"
+              "markdown": "## Check the investor report\n\nSarah receives a draft ledger for a separate case. An investor asks about three items.\n\n1. The ledger lists Office Supplies as a liability.\n2. A payroll record shows unpaid wages of $600. The ledger has no wage entry.\n3. The ledger shows retained earnings of −$180. The prior closing statement shows $960.\n\nWhich errors can you find by comparing totals? Which errors require source records?"
             }
           },
           {
@@ -1795,7 +1715,7 @@ export const AUTHORED_UNIT_1_LESSONS = [
           {
             "sectionType": "text",
             "content": {
-              "markdown": "## The Three Categories of Ledger Errors\n\nBefore you can fix errors, you need to know what kind you're dealing with:\n\n**Type 1 — Misclassification:** An account is put in the wrong category (e.g., Supplies under Liabilities instead of Assets). The balance is correct, but it's in the wrong bucket, so the equation still \"balances\" but tells the wrong story.\n\n**Type 2 — Missing Entry:** A transaction happened but was never recorded. The ledger doesn't balance, or an obligation is invisible. Often caused by an invoice not being logged or a payroll entry being skipped.\n\n**Type 3 — Negative Balance Error:** A balance shows a negative value in a category where it shouldn't be possible (e.g., Cash = -$200 or Retained Earnings = -$180 when the business has been profitable). Usually signals a missing entry or the wrong sign on a transaction."
+              "markdown": "## What can a balance check miss?\n\nA category error can change the two sides of the equation. A swap within one category can leave the totals unchanged. A transaction can also be missing from both sides. Compare the ledger with the source records even if the totals agree."
             }
           }
         ]
@@ -1809,13 +1729,13 @@ export const AUTHORED_UNIT_1_LESSONS = [
           {
             "sectionType": "text",
             "content": {
-              "markdown": "## Introduction: Three Types of Ledger Errors\n\nLedger errors fall into three categories, each with a clear signature:\n\n- **Misclassification errors** — the account exists and the balance is right, but it's in the wrong category (e.g., Office Supplies filed under Liabilities). The equation may still balance while telling the wrong story.\n- **Missing entry errors** — a real transaction was never recorded, so the equation breaks. Identify it when A ≠ L + E.\n- **Negative balance errors** — almost always signal a sign error in a prior entry (a debit where a credit belongs, or vice versa).\n\nExcel's **Conditional Formatting** lets you build automatic red-flag rules that highlight these problems instantly. Today you'll build three rules on TechStart's ledger and use them to find and fix every error in the dataset."
+              "markdown": "## Inspect three types of error\n\n- **Classification.** Office Supplies is an asset. Moving its positive balance from assets to liabilities decreases assets and increases liabilities.\n- **Missing entry.** Recording only one side of a transaction can break the equation. Omitting both sides can leave the totals equal. Check source documents for missing events.\n- **Sign.** Negative retained earnings can reflect losses. Compare the amount with the prior closing statement before you change it."
             }
           },
           {
             "sectionType": "text",
             "content": {
-              "markdown": "## Building Red-Flag Rules in Excel\n\n**Conditional Formatting** highlights cells automatically based on rules you set. Here's how to create the three most useful error-detection rules for a ledger:\n\n### Rule 1: Blank Category = Error\n**Trigger:** Any row in the Category column that's empty\n**Action:** Fill cell with red\n\n1. Select the Category column range (e.g., C2:C20)\n2. Home → Conditional Formatting → New Rule\n3. \"Format only cells that contain\" → \"Blanks\"\n4. Format → Fill → Red → OK\n\n**What it catches:** Accounts that were added to the ledger but never classified.\n\n---\n\n### Rule 2: Negative Asset Balance = Warning\n**Trigger:** Row has Category = \"A\" AND balance < 0\n**Action:** Fill cell with orange\n\n1. Select the Balance column range (e.g., B2:B20)\n2. New Rule → \"Use a formula\"\n3. Formula: `=AND($C2=\"A\",$B2<0)`\n4. Format → Fill → Orange → OK\n\n**What it catches:** Asset accounts with impossible negative values (e.g., Cash = -$200).\n\n---\n\n### Rule 3: Liability with Suspiciously High Balance\n**Trigger:** Row has Category = \"L\" AND balance > a threshold (e.g., $10,000)\n**Action:** Fill cell with yellow\n\n1. Select Balance column range\n2. New Rule → \"Use a formula\"\n3. Formula: `=AND($C2=\"L\",$B2>10000)`\n4. Format → Fill → Yellow → OK\n\n**What it catches:** Liabilities that seem disproportionately large relative to TechStart's scale."
+              "markdown": "## Check highlighted cells\n\nThe workbook highlights a required blank category in amber. A missing code can exclude a balance from a subtotal. Choose A for assets, L for liabilities or E for equity. Use the source records to check values and codes. A negative balance can be valid for Accumulated Depreciation."
             }
           }
         ]
@@ -1823,20 +1743,20 @@ export const AUTHORED_UNIT_1_LESSONS = [
       {
         "id": "d6b57545-65f6-4c39-80d5-000500000300",
         "phaseNumber": 3,
-        "title": "Guided Practice: Build the Rules Together",
+        "title": "Guided Practice: Check Three Types of Error",
         "estimatedMinutes": 20,
         "sections": [
           {
             "sectionType": "text",
             "content": {
-              "markdown": "## Apply the Rules to TechStart's Buggy Ledger\n\nSarah's ledger below contains errors. Your job:\n1. Set up the three Conditional Formatting rules from the Introduction\n2. Run the rules against this dataset — some cells should turn red or orange\n3. Identify each error and write the correction\n\n**TechStart's Error-Filled Ledger:**\n\n| Account | Balance | Category | Flag? |\n|---------|---------|----------|-------|\n| Cash | $3,800 | A | |\n| Accounts Receivable | $2,000 | A | |\n| Office Supplies | $310 | **L** | ← Error? |\n| Prepaid Insurance | $350 | A | |\n| Office Equipment | $3,600 | A | |\n| Accounts Payable | $450 | L | |\n| Accrued Wages | *(missing)* | *(missing)* | ← Error? |\n| Deferred Revenue | $3,000 | L | |\n| Bank Loan | $2,800 | L | |\n| Sarah's Capital | $3,730 | E | |\n| Retained Earnings | **-$180** | E | ← Error? |\n| Current Net Income | $540 | E | |\n\n**Step 1:** Set up the three Conditional Formatting rules on a copy of this data.\n**Step 2:** Note which cells your rules flagged.\n**Step 3:** Identify the error type for each flagged item (Misclassification / Missing Entry / Negative Balance).\n**Step 4:** Write the corrected version of each row."
+              "markdown": "## Check the draft ledger\n\nThe payroll record shows $600 in unpaid wages. The draft omits both the expense and the liability. The prior closing statement confirms retained earnings of $960.\n\n| Account | Balance | Category |\n|---|---:|---|\n| Cash | $3,800 | A |\n| Accounts Receivable | $2,000 | A |\n| Office Supplies | $310 | L |\n| Prepaid Insurance | $350 | A |\n| Office Equipment | $3,600 | A |\n| Accounts Payable | $450 | L |\n| Accrued Wages | | |\n| Deferred Revenue | $3,000 | L |\n| Bank Loan | $2,800 | L |\n| Sarah's Capital | $2,310 | E |\n| Retained Earnings | -$180 | E |\n| Current Net Income | $540 | E |\n\nFind the blank category, the incorrect category and the balance that conflicts with the prior closing statement. Use the payroll record to identify both missing effects."
             }
           },
           {
             "sectionType": "callout",
             "content": {
               "variant": "example",
-              "content": "**Error Analysis Walkthrough: Two Errors**\n\n**Office Supplies ($310) in Category \"L\":**\nError type: **Misclassification**\nOffice Supplies is something TechStart owns and uses — it has future value, so it's an Asset.\nFix: Change Category from \"L\" to \"A\".\n\n**Retained Earnings = -$180:**\nError type: **Negative Balance / Missing Entry**\nRetained Earnings should reflect accumulated profits. A negative balance would mean TechStart lost more than it ever earned — but that contradicts the Current Net Income of $540 and prior period activity.\nDiagnosis: A prior-period expense was likely recorded twice, or a revenue entry was entered with the wrong sign.\nFix: Investigate the prior entries. Correct the sign error. Retained Earnings should be positive (~$960 from Lesson 2 close)."
+              "content": "**Review the corrections**\n\nClassify Office Supplies as an asset. Restore Retained Earnings to $960 from the prior closing statement. Record Accrued Wages of $600 as a liability. The wage expense reduces Current Net Income from $540 to −$60.\n\nCheck the result. Assets total $10,060. Liabilities total $6,850. Equity totals $3,210."
             }
           },
           {
@@ -1849,7 +1769,7 @@ export const AUTHORED_UNIT_1_LESSONS = [
           {
             "sectionType": "text",
             "content": {
-              "markdown": "## Discussion: What's the Cost of Each Error?\n\nAfter fixing all three errors, discuss with your partner:\n\n1. **Which error was hardest to find without Conditional Formatting?** Why?\n2. **What would have happened if Sarah sent the original ledger to the investor?** Which error would have looked worst?\n3. **The missing Accrued Wages entry:** Before it was added, did TechStart's equation \"balance\"? Why does a missing entry sometimes still produce a balanced equation?\n\nWrite your answer to question 3 in two sentences. It reveals something important about how accounting errors can hide."
+              "markdown": "## Discuss the errors\n\nWhich mistake changes the total? Which error can leave the equation balanced?"
             }
           }
         ]
@@ -1863,19 +1783,7 @@ export const AUTHORED_UNIT_1_LESSONS = [
           {
             "sectionType": "text",
             "content": {
-              "markdown": "## Your Turn: Find Every Error\n\nTechStart's Month 3 ledger has been submitted for your review. It contains multiple errors of different types. Work independently to find and fix all of them.\n\n**Month 3 Ledger (contains errors — find them all):**\n\n| Account | Balance | Category |\n|---------|---------|----------|\n| Cash | $5,100 | A |\n| Accounts Receivable | $1,800 | A |\n| Office Supplies | $220 | *(blank)* |\n| Prepaid Rent | $600 | L |\n| Office Equipment | $3,600 | A |\n| Accumulated Depreciation | -$300 | A |\n| Accounts Payable | $380 | L |\n| Accrued Wages | $750 | L |\n| Deferred Revenue | $1,500 | L |\n| Bank Loan | $2,600 | L |\n| Sarah's Capital | $3,730 | E |\n| Retained Earnings | $1,140 | E |\n| Current Net Income | $920 | E |\n\n**Instructions:**\n1. Copy this data into Excel\n2. Apply all three Conditional Formatting rules\n3. Identify every error (there are at least three)\n4. Write the corrected row for each error\n5. Verify: after corrections, do Total Assets = Total Liabilities + Equity?\n\n**Hint about Accumulated Depreciation:** This is a real accounting account. It has a negative balance by design — it represents the portion of Office Equipment that has been \"used up\" over time. However, it should be listed under Assets (as a negative contra-asset), not as a standalone asset with a positive balance. Think about whether this entry is correct or needs correction."
-            }
-          },
-          {
-            "sectionType": "text",
-            "content": {
-              "markdown": "## Teacher Submission\n\nSubmit your corrected Month 3 ledger workbook with the conditional formatting rules visible and an equation-check cell showing **0**.\n\n### Teacher review criteria\n\n- All classification errors are corrected with rationale in the notes column\n- Conditional formatting rules are configured and visibly flag invalid rows\n- The balance sheet equation check equals **0** after corrections"
-            }
-          },
-          {
-            "sectionType": "text",
-            "content": {
-              "markdown": "## Partner Check: Swap and Compare\n\nAfter completing your corrections independently:\n\n1. **Swap your corrected ledger** with a partner\n2. **Verify their equation:** Does their Total Assets = Total Liabilities + Equity?\n3. **Compare your lists of errors.** Did you catch the same ones? Did one of you find something the other missed?\n4. **Resolve any differences.** If you disagree on whether something is an error, walk through the three-question classification test together.\n\nFor each corrected ledger, the equation-check total should be exactly **$0**.\n\nExpected totals after corrections:\n- Total Assets: ~$13,060\n- Total Liabilities: ~$5,230\n- Total Equity: ~$6,890"
+              "markdown": "## Correct the Month 3 ledger\n\nThe supplier statement confirms Accounts Payable of $380. Compare the table with the source records and the account descriptions.\n\n| Account | Balance | Category |\n|---------|---------|----------|\n| Cash | $5,100 | A |\n| Accounts Receivable | $1,800 | A |\n| Office Supplies | $220 | *(blank)* |\n| Prepaid Rent | $600 | L |\n| Office Equipment | $3,600 | A |\n| Accumulated Depreciation | -$300 | A |\n| Accounts Payable | $830 | L |\n| Accrued Wages | $750 | L |\n| Deferred Revenue | $1,500 | L |\n| Bank Loan | $2,600 | L |\n| Sarah's Capital | $3,730 | E |\n| Retained Earnings | $1,140 | E |\n| Current Net Income | $920 | E |\n\nUse the workbook below. Correct the required category codes. Enter the amount from the supplier statement. Use formulas to total each category and check the difference. Explain the sign of Accumulated Depreciation.\n\nSelect **Submit for review**. Your teacher reviews the formulas and explanation."
             }
           }
         ]
@@ -1889,7 +1797,7 @@ export const AUTHORED_UNIT_1_LESSONS = [
           {
             "sectionType": "text",
             "content": {
-              "markdown": "## Prove You Can Find Errors\n\nFive questions on ledger error detection and correction.\n\nFor each question, apply the classification test or error type framework — don't guess. Read carefully.\n\nScore 4 out of 5 to move on to Lesson 6."
+              "markdown": "## Check for ledger errors\n\nUse the source facts in each question. Answer five questions. Score at least four correct."
             }
           },
           {
@@ -1910,13 +1818,13 @@ export const AUTHORED_UNIT_1_LESSONS = [
           {
             "sectionType": "text",
             "content": {
-              "markdown": "## The Most Common Student Errors\n\nEvery class has the same three errors they miss most often:\n\n**Missed Error 1: Prepaid accounts in Liabilities**\nStudents see \"prepaid\" and think \"I haven't used it yet, so I still owe something.\" But TechStart paid *first* — the coverage is coming TO TechStart, not FROM it. Future benefit = Asset.\n\n**Missed Error 2: Negative balances assumed to be correct**\n\"The formula produced -$180 so it must be right.\" Negative Asset and sometimes negative Equity balances are almost always a sign of a sign error somewhere upstream. When you see a negative where it shouldn't be, hunt for the cause instead of accepting it.\n\n**Missed Error 3: Missing entries that still \"balance\"**\nIf Accrued Wages is missing but both an expense and a liability were accidentally omitted equally, the equation can still balance. Conditional Formatting won't catch this because the equation checks out. The only way to find this class of error is to reconcile transactions against source documents.\n\n**Reflection prompt:** Think about the errors in today's dataset. In two sentences, describe the process you'd follow if you received a ledger from a business partner and needed to verify it was error-free. What would you check first?"
+              "markdown": "## Review the evidence\n\nExplain why Prepaid Rent is an asset. Compare the sign of Accumulated Depreciation with its effect on the equipment balance. Explain how a transaction can be missing even when the ledger balances. Name one source document that could reveal it."
             }
           },
           {
             "sectionType": "text",
             "content": {
-              "markdown": "## What's Coming in Lesson 6\n\nYour error-detection skills are sharp. In **Lesson 6**, you'll add a layer of defense: *data validation*.\n\nInstead of finding errors after they happen, you'll prevent them from being entered in the first place. Excel's Data Validation tool can force the Category column to only accept \"A\", \"L\", or \"E\" — blocking misclassifications before they occur.\n\n**Before Lesson 6:** Keep your corrected Month 3 ledger. You'll use it as the starting dataset for building validation rules."
+              "markdown": "## Prepare for Lesson 6\n\nKeep your corrected Month 3 ledger. In Lesson 6 you will restrict entries to valid category codes. A valid code can still be the wrong category for an account."
             }
           }
         ]
@@ -1966,16 +1874,16 @@ export const AUTHORED_UNIT_1_LESSONS = [
             },
             {
               "id": "q2",
-              "text": "Retained Earnings shows -$180. What is the most likely cause of this error?",
+              "text": "The prior statement shows retained earnings of $960. The draft shows −$180. What should you do?",
               "type": "multiple-choice",
               "options": [
                 "TechStart lost money this period, so -$180 is correct",
-                "A prior-period transaction was recorded with the wrong sign or recorded twice",
+                "Trace the difference to the prior statement and correct the opening balance",
                 "Retained Earnings is always negative for new businesses",
                 "The bank loan payment reduced Equity"
               ],
-              "correctAnswer": "A prior-period transaction was recorded with the wrong sign or recorded twice",
-              "explanation": "Retained Earnings represents accumulated profits. For a business generating $540 in current net income, a -$180 Retained Earnings balance signals that a prior transaction was entered incorrectly — either with a wrong sign or duplicated. This is a negative balance error requiring investigation."
+              "correctAnswer": "Trace the difference to the prior statement and correct the opening balance",
+              "explanation": "The prior statement supports $960. A negative value alone does not establish an error."
             },
             {
               "id": "q3",
@@ -2005,16 +1913,16 @@ export const AUTHORED_UNIT_1_LESSONS = [
             },
             {
               "id": "q5",
-              "text": "Which Excel tool is most efficient for automatically flagging blank Category cells in a large ledger?",
+              "text": "A required Category cell is amber. What must you do?",
               "type": "multiple-choice",
               "options": [
-                "VLOOKUP — looks up each cell value in a reference table",
-                "Conditional Formatting — highlights cells based on rules automatically",
-                "AutoFilter — filters rows by criteria",
-                "SUMIF — sums values that meet a condition"
+                "Choose the account's category code.",
+                "Change the balance to zero.",
+                "Change the account name.",
+                "Enter the same code as the previous row."
               ],
-              "correctAnswer": "Conditional Formatting — highlights cells based on rules automatically",
-              "explanation": "Conditional Formatting applies visual rules (color fills, borders) automatically whenever the condition is true. Once set up, it catches new errors as they're entered — making it the most efficient tool for ongoing ledger quality control."
+              "correctAnswer": "Choose the account's category code.",
+              "explanation": "The amber mark shows that a required category is blank. Identify the account and choose A, L or E."
             }
           ]
         },
@@ -2031,7 +1939,7 @@ export const AUTHORED_UNIT_1_LESSONS = [
         "description": "Five questions on identifying error types and applying corrections to a ledger.",
         "props": {
           "title": "Exit Ticket: Detect and Fix Ledger Errors",
-          "description": "Identify error types and corrections. Score 4/5 to unlock Lesson 6.",
+          "description": "Identify error types and choose a correction. Score at least four correct.",
           "showExplanations": true,
           "allowRetry": true,
           "problemTemplate": {
@@ -2076,11 +1984,11 @@ export const AUTHORED_UNIT_1_LESSONS = [
                 "Add $350 to Cash manually to restore the positive balance"
               ],
               "correctAnswer": "Investigate upstream entries for a sign error or missing offsetting transaction",
-              "explanation": "A negative Cash balance is almost always an entry error — a payment that was recorded twice, a deposit entered as a debit instead of a credit, or a missing receipt entry. Investigate before changing numbers."
+              "explanation": "Check the source records. A duplicate payment, a missing receipt or a deposit recorded as a credit to Cash can reduce the balance. A deposit increases Cash with a debit."
             },
             {
               "id": "q3",
-              "text": "An investor reviews TechStart's Balance Sheet and finds Total Assets = $12,500 but Total Liabilities + Equity = $11,900. What does this $600 difference most likely indicate?",
+              "text": "A $600 loan increased Cash. The ledger shows assets of $12,500 and liabilities plus equity of $11,900. The loan liability is missing. Which error explains the gap?",
               "type": "multiple-choice",
               "options": [
                 "TechStart has $600 of hidden profit",
@@ -2089,33 +1997,33 @@ export const AUTHORED_UNIT_1_LESSONS = [
                 "The investor made an arithmetic error"
               ],
               "correctAnswer": "A missing entry — one side of a dual-impact transaction was not recorded",
-              "explanation": "When the equation doesn't balance, the most common cause is a missing entry — only one side of a dual-impact transaction was recorded. The $600 gap suggests a $600 transaction where only the Asset side was entered, with the Liability or Equity side missing."
+              "explanation": "Only the cash side of the loan appears. Record the $600 liability and check the totals again."
             },
             {
               "id": "q4",
-              "text": "Which Conditional Formatting formula correctly flags negative Asset balances?",
+              "text": "Which formula returns 1 for a negative asset balance and 0 for any other balance?",
               "type": "multiple-choice",
               "options": [
-                "=B2<0",
-                "=AND($C2=\"A\",$B2<0)",
-                "=IF($C2=\"A\",TRUE,FALSE)",
-                "=SUMIF($C2,\"A\",$B2)<0"
+                "=IF($B2<0,1,0)",
+                "=IF(AND($C2=\"A\",$B2<0),1,0)",
+                "=IF($C2=\"A\",1,0)",
+                "=IF($B2>=0,1,0)"
               ],
-              "correctAnswer": "=AND($C2=\"A\",$B2<0)",
-              "explanation": "The AND() formula checks two conditions simultaneously: the Category column must equal 'A' (Asset) AND the Balance must be negative. This avoids false positives — a negative Accumulated Depreciation (also in Assets) might be intentional, but in a Unit 1 ledger, all basic assets should be positive."
+              "correctAnswer": "=IF(AND($C2=\"A\",$B2<0),1,0)",
+              "explanation": "AND tests the asset code and the negative sign. IF returns 1 when both tests pass. Review a flagged account. Accumulated Depreciation can have a negative balance."
             },
             {
               "id": "q5",
-              "text": "After setting up Conditional Formatting rules, a cell turns red. What does this tell you?",
+              "text": "The workbook highlights a Category cell in amber. What does the highlight show?",
               "type": "multiple-choice",
               "options": [
-                "The formula in that cell has a syntax error",
-                "The cell value meets the condition defined in the Conditional Formatting rule",
-                "Excel cannot read the data in that cell",
-                "The cell was manually formatted to red by another user"
+                "The balance is negative.",
+                "A required category is blank.",
+                "The account has the wrong amount.",
+                "The account has an invalid formula."
               ],
-              "correctAnswer": "The cell value meets the condition defined in the Conditional Formatting rule",
-              "explanation": "Conditional Formatting applies a format (like a red fill) automatically when the cell's value satisfies the rule you defined. A red cell means 'this condition is true here' — which in our context means 'this looks like an error worth investigating.'"
+              "correctAnswer": "A required category is blank.",
+              "explanation": "Choose a category for the highlighted account. Check the source record to verify the choice."
             }
           ]
         },
@@ -2134,17 +2042,17 @@ export const AUTHORED_UNIT_1_LESSONS = [
       "title": "Data Validation and Integrity",
       "unitNumber": 1,
       "orderIndex": 6,
-      "description": "Learn to prevent ledger errors at the source by setting up Excel Data Validation rules that enforce consistent account naming and restrict category entries to valid values.",
+      "description": "Use the category list and a formula to check ledger entries.",
       "learningObjectives": [
-        "Explain why data validation improves financial accuracy",
-        "Build a Data Validation dropdown list for the Category column in Excel",
-        "Apply zero-blank rules to ensure complete ledger entries"
+        "Explain why a valid entry can still be inaccurate",
+        "Choose a category from the workbook list",
+        "Use a formula to check the sign of a balance"
       ]
     },
     "version": {
       "id": "d6b57545-65f6-4c39-80d5-000600000002",
       "title": "Data Validation and Integrity",
-      "description": "Set up TechStart's first layer of error prevention — before errors happen.",
+      "description": "Use the category list and a formula to check ledger entries.",
       "status": "published"
     },
     "standards": [
@@ -2157,26 +2065,13 @@ export const AUTHORED_UNIT_1_LESSONS = [
       {
         "id": "d6b57545-65f6-4c39-80d5-000600000100",
         "phaseNumber": 1,
-        "title": "Hook: The Accountant Rejected the File",
+        "title": "Hook: What Makes an Entry Valid?",
         "estimatedMinutes": 10,
         "sections": [
           {
             "sectionType": "text",
             "content": {
-              "markdown": "## The Rejection Email\n\nSarah spent two hours cleaning last month's ledger errors. She sent the corrected file to her accountant for review.\n\nThe reply came back in 20 minutes:\n\n> *\"Sarah — I can't import this into our accounting software. The Category column has five different spellings for 'Asset': 'A', 'Asset', 'asset', 'ASSET', and 'Asst'. Our system only accepts standardized entries. Please resubmit with consistent values.\"*\n\nSarah had spent time fixing misclassifications. She hadn't thought about *how* the values were typed.\n\nThe issue wasn't the accounting logic. It was the data quality. And data quality problems are preventable.\n\n### Quick Scenario: One Rule That Stops the Problem\nIf the Category column could only accept \"A\", \"L\", or \"E\" — and nothing else — how would that change what happened?\n\n*Discuss with your partner. What are the advantages and disadvantages of restricting what can be typed into a cell?*"
-            }
-          },
-          {
-            "sectionType": "callout",
-            "content": {
-              "variant": "why-this-matters",
-              "content": "In real businesses, multiple people enter data into the same spreadsheet — different bookkeepers, different days, different habits. Without rules enforcing consistency, you'll end up with ten ways to spell 'Asset' and no way to automate anything. Data validation is how professionals make a spreadsheet reliable enough to trust with financial decisions."
-            }
-          },
-          {
-            "sectionType": "text",
-            "content": {
-              "markdown": "## What Data Validation Does\n\n**Data Validation** is an Excel feature that controls what can be entered into a cell. You set the rules; Excel enforces them.\n\nThree validation rules TechStart will use this lesson:\n\n1. **Dropdown list for Category:** Only \"A\", \"L\", or \"E\" can be entered — no typos, no variations\n2. **No blank allowed:** Any required field (Account Name, Balance, Category) must have a value\n3. **Positive number for Balance:** The Balance column can only accept numbers ≥ 0 for standard accounts\n\nThese three rules together make TechStart's ledger *machine-readable* — ready for import into accounting software, analysis with formulas, or sharing with a bookkeeper."
+              "markdown": "## Check entries before you use them\n\nA ledger contains a blank balance and an invalid category. How could each error affect the totals?"
             }
           }
         ]
@@ -2184,19 +2079,19 @@ export const AUTHORED_UNIT_1_LESSONS = [
       {
         "id": "d6b57545-65f6-4c39-80d5-000600000200",
         "phaseNumber": 2,
-        "title": "Introduction: Building Validation Rules in Excel",
+        "title": "Introduction to validation rules",
         "estimatedMinutes": 15,
         "sections": [
           {
             "sectionType": "text",
             "content": {
-              "markdown": "## Introduction: Preventing Errors Before They Happen\n\nIn Lesson 5 you learned to **detect** errors after the fact. In this lesson you'll **prevent** them at the source using Excel's Data Validation tool.\n\nData Validation restricts what can be entered into any cell. With a **Stop** error alert, Excel rejects any value that breaks your rule — no saving, no workarounds. Today you'll build three rules on TechStart's ledger: (1) a Category dropdown limited to A, L, or E; (2) no-blank rules for required fields; and (3) a positive-balance constraint. You'll verify each rule by trying to enter invalid data — if Excel stops you, it works."
+              "markdown": "## Prevent invalid entries\n\nA category list limits entries to A, L and E. A required field needs a value. A balance rule checks the number and its sign. Check the account name before applying a sign exception.\n\nA valid entry can still be inaccurate. Compare each amount with the source record."
             }
           },
           {
             "sectionType": "text",
             "content": {
-              "markdown": "## Setting Up the Rules: Step by Step\n\n### Rule 1: Category Dropdown List\n\n1. Select the Category column range (e.g., C2:C30)\n2. Data tab → Data Validation → Data Validation\n3. Under \"Allow\" → select **List**\n4. Under \"Source\" → type: `A,L,E`\n5. Check \"In-cell dropdown\"\n6. Click the **Error Alert** tab → set Style to **Stop**, write a message: *\"Category must be A, L, or E.\"*\n7. Click OK\n\n**Test it:** Try typing \"Asset\" into a Category cell. Excel should reject it.\n\n---\n\n### Rule 2: No Blank Account Names\n\n1. Select the Account Name column range (e.g., A2:A30)\n2. Data Validation → Allow: **Custom**\n3. Formula: `=NOT(ISBLANK(A2))`\n4. Error Alert → Stop: *\"Account Name cannot be blank.\"*\n5. Click OK\n\n**Test it:** Try to leave an Account Name cell empty and move to the next cell.\n\n---\n\n### Rule 3: Non-Negative Balance\n\n1. Select the Balance column range (e.g., B2:B30)\n2. Data Validation → Allow: **Decimal** → Data: **greater than or equal to** → Minimum: **0**\n3. Error Alert → Stop: *\"Balance must be a non-negative number.\"*\n4. Click OK\n\n**Test it:** Try typing -500 into a Balance cell."
+              "markdown": "## Use the workbook controls\n\nChoose A, L or E for each required category. The workbook highlights blank categories in amber. Before you submit, fill each required blank. Compare each amount with its source record. Use a formula to report the sign test as 1 or 0."
             }
           }
         ]
@@ -2204,20 +2099,20 @@ export const AUTHORED_UNIT_1_LESSONS = [
       {
         "id": "d6b57545-65f6-4c39-80d5-000600000300",
         "phaseNumber": 3,
-        "title": "Guided Practice: Build the Rules on TechStart's Ledger",
+        "title": "Guided Practice: Check the Month 3 Ledger",
         "estimatedMinutes": 20,
         "sections": [
           {
             "sectionType": "text",
             "content": {
-              "markdown": "## Apply Validation to TechStart's Current Ledger\n\nUse TechStart's corrected Month 3 ledger from Lesson 5. Set up all three validation rules on the existing data.\n\n**Before setting up rules — check for existing data issues:**\n\nReview each row in the Category column. Look for any values that aren't exactly \"A\", \"L\", or \"E\". If you find inconsistencies, fix them now before activating the dropdown rule.\n\n| Account | Balance | Category |\n|---------|---------|----------|\n| Cash | $5,100 | A |\n| Accounts Receivable | $1,800 | A |\n| Office Supplies | $220 | A |\n| Prepaid Rent | $600 | A |\n| Office Equipment | $3,600 | A |\n| Accumulated Depreciation | -$300 | A |\n| Accounts Payable | $380 | L |\n| Accrued Wages | $750 | L |\n| Deferred Revenue | $1,500 | L |\n| Bank Loan | $2,600 | L |\n| Sarah's Capital | $3,730 | E |\n| Retained Earnings | $1,140 | E |\n| Current Net Income | $920 | E |\n\n**Note on Accumulated Depreciation:** This account has a negative balance by design. It's a contra-asset — it reduces the reported value of Office Equipment. For this exercise, you'll need to either exclude it from the non-negative balance rule OR set a separate exception for this row."
+              "markdown": "## Review the corrected Month 3 ledger\n\nCheck each code in the Category column. Compare each amount with the corrected source ledger from Lesson 5.\n\n| Account | Balance | Category |\n|---------|---------|----------|\n| Cash | $5,100 | A |\n| Accounts Receivable | $1,800 | A |\n| Office Supplies | $220 | A |\n| Prepaid Rent | $600 | A |\n| Office Equipment | $3,600 | A |\n| Accumulated Depreciation | -$300 | A |\n| Accounts Payable | $380 | L |\n| Accrued Wages | $750 | L |\n| Deferred Revenue | $1,500 | L |\n| Bank Loan | $2,600 | L |\n| Sarah's Capital | $3,730 | E |\n| Retained Earnings | $1,140 | E |\n| Current Net Income | $920 | E |\n\nAccumulated Depreciation reduces the reported value of Office Equipment. That is why its balance is negative. It is a contra-asset."
             }
           },
           {
             "sectionType": "callout",
             "content": {
               "variant": "tip",
-              "content": "**Handling Accumulated Depreciation in Validation**\n\nThe non-negative balance rule will flag Accumulated Depreciation as invalid. Here are two ways to handle it:\n\n**Option A (Simple):** Exclude the Depreciation row from the Balance validation range — apply the non-negative rule to B2:B12, skipping the depreciation row at B6.\n\n**Option B (Advanced):** Use a Custom formula that allows negatives only for contra-asset accounts: `=OR(AND($C2=\"A\",$A2<>\"Accumulated Depreciation\"),$B2>=0)`\n\nFor this lesson, Option A is recommended."
+              "content": "**Read a balance check**\n\nThis example uses row 2. COUNT returns 1 when B2 contains a number. AND and OR check the sign and the account. IF returns 1 if the balance passes the check and 0 otherwise.\n\n`=IF(AND(COUNT($B2)=1,OR($B2>=0,AND($C2=\"A\",$A2=\"Accumulated Depreciation\"))),1,0)`\n\nA blank balance, text or negative Cash gives 0. Negative Accumulated Depreciation in category A gives 1. If you copy this formula, the row number changes."
             }
           },
           {
@@ -2230,7 +2125,7 @@ export const AUTHORED_UNIT_1_LESSONS = [
           {
             "sectionType": "text",
             "content": {
-              "markdown": "## Discussion: What Did Your Validation Catch?\n\nAfter completing the activity:\n\n1. **Which rule was most useful?** Dropdown list, no-blank, or non-negative balance?\n2. **What would happen if TechStart shared this validated ledger** with a new bookkeeper who'd never used it before?\n3. **Can validation prevent all errors?** What types of errors can validation NOT catch?\n\nWrite your answer to question 3 in two sentences. It reveals an important limitation of validation that leads directly into Lesson 7."
+              "markdown": "## Predict the result\n\nExplain what the workbook shows for a blank category. Use the example formula to compare negative Cash with negative Accumulated Depreciation."
             }
           }
         ]
@@ -2244,19 +2139,7 @@ export const AUTHORED_UNIT_1_LESSONS = [
           {
             "sectionType": "text",
             "content": {
-              "markdown": "## Your Validation Challenge\n\nSarah received a ledger from her part-time bookkeeper. It has multiple data quality issues — inconsistent category entries, blank fields, and invalid balances. Your job: clean it so it passes all three validation rules.\n\n**Dirty Ledger (from the bookkeeper):**\n\n| Account | Balance | Category |\n|---------|---------|----------|\n| Cash | $4,200 | Asset |\n| Office Equipment | | A |\n| Accounts Receivable | $1,500 | a |\n| Office Supplies | $300 | A |\n| Prepaid Insurance | $400 | asset |\n| Bank Loan | $2,500 | Liability |\n| Accounts Payable | -$200 | L |\n| Deferred Revenue | $800 | L |\n| Sarah's Capital | $3,730 | E |\n| Current Net Income | $1,100 | EQUITY |\n\n**Instructions:**\n1. Copy this data into Excel\n2. Identify every data quality issue\n3. Fix each issue so the data would pass all three validation rules\n4. Set up the validation rules on your cleaned data\n5. Verify: no cells are rejected, no blanks remain, all categories are A/L/E\n\n**Track your corrections:**\n\n| Row | Issue Type | What You Changed |\n|-----|-----------|-----------------|\n| 1 | ? | ? |\n| ... | | |"
-            }
-          },
-          {
-            "sectionType": "text",
-            "content": {
-              "markdown": "## The Validation Checklist\n\nAfter cleaning and applying validation rules, run this checklist:\n\n- [ ] **Zero blank Account Names** — every row has an account name\n- [ ] **Zero blank Balances** — every row has a dollar value\n- [ ] **All Categories are exactly A, L, or E** — no other values accepted\n- [ ] **All standard balances ≥ 0** — exception granted for Accumulated Depreciation only\n- [ ] **Equation check passes** — Total Assets = Total Liabilities + Equity\n\nIf all five items are checked, your ledger is validation-complete. It's ready to share with an accountant, import into software, or use as the foundation for your Balance Snapshot in Lesson 7.\n\n**Share-out:** Present one issue you found and fixed to your partner. Explain what type of problem it was and how your validation rule would prevent it in the future."
-            }
-          },
-          {
-            "sectionType": "text",
-            "content": {
-              "markdown": "## Teacher Submission\n\nSubmit your cleaned workbook with active validation rules, screenshot evidence, and a one-paragraph explanation of one prevented error.\n\n### Teacher review criteria\n\n- Validation rules enforce category values of **A**, **L**, or **E**\n- Required fields are protected against blank entries\n- The submitted reflection explains how rule selection improves data integrity"
+              "markdown": "## Correct a separate case\n\nThe equipment invoice confirms $1,930. The supplier statement confirms a payable of $200. Use both records to correct the ledger.\n\n| Account | Balance | Category |\n|---------|---------|----------|\n| Cash | $4,200 | Asset |\n| Office Equipment | | A |\n| Accounts Receivable | $1,500 | a |\n| Office Supplies | $300 | A |\n| Prepaid Insurance | $400 | asset |\n| Bank Loan | $2,500 | Liability |\n| Accounts Payable | -$200 | L |\n| Deferred Revenue | $800 | L |\n| Sarah's Capital | $3,730 | E |\n| Current Net Income | $1,100 | EQUITY |\n\nChoose a code for each highlighted category. Enter the two verified amounts. In B15, enter `=IF(B8>0,1,0)` without a leading space. In this case, 1 means the payable is positive and 0 means it is zero or negative. In B16, explain how the same test treats Accumulated Depreciation.\n\nSelect **Submit for review**. Your teacher reviews the formulas and explanation."
             }
           }
         ]
@@ -2270,7 +2153,7 @@ export const AUTHORED_UNIT_1_LESSONS = [
           {
             "sectionType": "text",
             "content": {
-              "markdown": "## Prove You Understand Validation\n\nFive questions on data validation concepts and Excel implementation.\n\nThis isn't about memorizing menu paths — it's about understanding *why* validation matters and *what* each rule catches.\n\nScore 4 out of 5 to move on to Lesson 7."
+              "markdown": "## Check your understanding\n\nDecide which control prevents each error. Explain why a check on the total can miss a bad entry."
             }
           },
           {
@@ -2291,13 +2174,7 @@ export const AUTHORED_UNIT_1_LESSONS = [
           {
             "sectionType": "text",
             "content": {
-              "markdown": "## The Confidence Question\n\nBefore Lesson 6, if someone asked you \"Is this ledger accurate?\", you'd have to check every row manually.\n\nAfter Lesson 6, a ledger with validation rules has a built-in answer: if no validation errors are highlighted, the data meets its own quality standards.\n\nThat's not a guarantee of accuracy — validation can't catch a correctly entered wrong number. But it *does* eliminate an entire category of errors: the messy, inconsistent human errors that come from typing freely into a shared spreadsheet.\n\n**What validation DOES catch:**\n- Typos in the Category column (\"Assset\", \"LIABILITY\")\n- Missing entries in required fields\n- Impossible numeric values in controlled ranges\n\n**What validation CANNOT catch:**\n- A correctly formatted wrong amount ($4,200 instead of $2,400)\n- An account that's classified correctly but shouldn't exist at all\n- Revenue that was never invoiced\n\n**Reflection prompt:** You've now built two layers of error defense: Conditional Formatting (Lesson 5) to catch errors after they occur, and Data Validation (Lesson 6) to prevent errors before they occur. In two sentences, explain how these two tools complement each other."
-            }
-          },
-          {
-            "sectionType": "text",
-            "content": {
-              "markdown": "## What's Coming in Lesson 7\n\nYour ledger is clean and validated. In **Lesson 7**, you'll turn that data into TechStart's most important deliverable so far: the **Balance Snapshot**.\n\nThe Balance Snapshot combines a structured Balance Sheet with a simple bar chart comparing Assets to Liabilities. It's the document that Sarah will present to the classroom — and the foundation for your first unit milestone.\n\n**Before Lesson 7:** Make sure your validated ledger from today is saved and accessible. You'll use the account balances directly in your Balance Snapshot."
+              "markdown": "## Compare two checks\n\nWhich errors can you prevent with a list? Which errors require a source document? Prepare to use your clean ledger for a balance snapshot."
             }
           }
         ]
@@ -2333,63 +2210,54 @@ export const AUTHORED_UNIT_1_LESSONS = [
           "sentences": [
             {
               "id": "b1",
-              "text": "To restrict the Category column to only \"A\", \"L\", or \"E\", use Data Validation with the Allow type set to {blank}.",
-              "answer": "List",
+              "text": "The Category control is a {blank} of codes A, L and E.",
+              "answer": "list",
               "alternativeAnswers": [
-                "list",
-                "LIST"
+                "dropdown",
+                "drop-down"
               ],
-              "hint": "You're providing a fixed set of choices the user can pick from.",
-              "explanation": "The 'List' validation type creates a dropdown menu. The user can only select from the predefined options — they can't type anything else."
+              "hint": "You choose one of the supplied values.",
+              "explanation": "The list limits the choices to the three category codes."
             },
             {
               "id": "b2",
-              "text": "A Data Validation rule with the Error Alert set to {blank} prevents invalid data from being saved at all.",
-              "answer": "Stop",
+              "text": "The workbook marks a required blank category in {blank}.",
+              "answer": "amber",
               "alternativeAnswers": [
-                "stop",
-                "STOP"
+                "yellow"
               ],
-              "hint": "There are three alert levels: Information, Warning, and ___.",
-              "explanation": "'Stop' is the strictest alert level. It rejects the entry completely and won't let the user move to another cell until they fix it or cancel."
+              "hint": "Look at the color of a required category before you choose a code.",
+              "explanation": "Choose a code for each highlighted required category."
             },
             {
               "id": "b3",
-              "text": "To check that a cell is not blank using a Custom validation formula, you would use =NOT({blank}(A2)).",
-              "answer": "ISBLANK",
+              "text": "In the example formula, {blank}($B2) counts the numbers in cell B2.",
+              "answer": "COUNT",
               "alternativeAnswers": [
-                "isblank"
+                "count"
               ],
-              "hint": "There's an Excel function that returns TRUE if a cell is empty.",
-              "explanation": "ISBLANK(A2) returns TRUE if cell A2 is empty. NOT(ISBLANK(A2)) returns TRUE only when the cell HAS a value — which is the condition we want to allow."
+              "hint": "The result is 1 for a number and 0 for a blank or text.",
+              "explanation": "COUNT gives the formula a way to check that the balance is numeric."
             },
             {
               "id": "b4",
-              "text": "Data Validation prevents format errors (like typos), but cannot prevent {blank} errors (like entering the wrong amount).",
-              "answer": "format / logic",
+              "text": "Use a source {blank} to check that a valid amount is also accurate.",
+              "answer": "record",
               "alternativeAnswers": [
-                "format/logic",
-                "formatting / logical",
-                "formatting/logic",
-                "logic"
+                "document"
               ],
-              "hint": "One type of error is about how data is entered; the other is about whether the data is conceptually correct.",
-              "explanation": "Validation controls the format and range of entries. It can't know whether a number is conceptually right — it only knows if it fits the defined rules."
+              "hint": "Use the invoice, receipt or statement associated with the amount.",
+              "explanation": "A valid number can differ from the actual amount. Compare it with the source."
             },
             {
               "id": "b5",
-              "text": "Before applying validation rules to a spreadsheet with existing data, you should {blank} the existing data first.",
-              "answer": "clean",
+              "text": "The formula =IF(B8>0,1,0) returns {blank} when the payable in B8 is positive.",
+              "answer": "1",
               "alternativeAnswers": [
-                "Clean",
-                "CLEAN",
-                "fix",
-                "Fix",
-                "correct",
-                "Correct"
+                "one"
               ],
-              "hint": "Validation rules apply to new entries only — existing data that violates the rule won't be automatically flagged.",
-              "explanation": "Validation rules don't retroactively check existing data — they only enforce rules on new entries. If your existing data has inconsistencies, they'll remain even after you set up validation."
+              "hint": "The first result after the test applies when the test is true.",
+              "explanation": "IF returns 1 when B8 is positive and 0 otherwise."
             }
           ]
         },
@@ -2406,7 +2274,7 @@ export const AUTHORED_UNIT_1_LESSONS = [
         "description": "Five questions on data validation concepts and their application to ledger integrity.",
         "props": {
           "title": "Exit Ticket: Data Validation",
-          "description": "Demonstrate your understanding of validation rules. Score 4/5 to unlock Lesson 7.",
+          "description": "Use the category and sign checks. Score at least four correct.",
           "showExplanations": true,
           "allowRetry": true,
           "problemTemplate": {
@@ -2429,68 +2297,68 @@ export const AUTHORED_UNIT_1_LESSONS = [
           "questions": [
             {
               "id": "q1",
-              "text": "Sarah's bookkeeper types 'asset' (lowercase) into the Category column. A List validation rule with allowed values 'A', 'L', 'E' is active. What happens?",
+              "text": "The category list permits only A, L or E. What happens if a user wants to enter the word asset?",
               "type": "multiple-choice",
               "options": [
-                "Excel auto-corrects 'asset' to 'A'",
-                "Excel accepts 'asset' because it has the same meaning as 'A'",
-                "Excel rejects the entry if the Error Alert is set to Stop",
-                "Excel accepts the entry but highlights it in red"
+                "The list adds a new option.",
+                "The user must choose one of the three codes.",
+                "The workbook changes the balance.",
+                "The workbook closes."
               ],
-              "correctAnswer": "Excel rejects the entry if the Error Alert is set to Stop",
-              "explanation": "Data Validation is case-sensitive for List type by default. 'asset' does not match any of the allowed values ('A', 'L', 'E'). With a Stop alert, Excel rejects the entry and displays the error message."
+              "correctAnswer": "The user must choose one of the three codes.",
+              "explanation": "Choose A for an asset. A restricted list prevents other entries."
             },
             {
               "id": "q2",
-              "text": "You set up a non-negative balance rule on your Balance column. Then you open a file from last month that has -$350 in one row. What does Excel do?",
+              "text": "Which result does =IF(B8>0,1,0) show when the payable in B8 is −$200?",
               "type": "multiple-choice",
               "options": [
-                "Excel immediately flags and highlights the -$350 cell",
-                "Excel accepts the existing value — validation only applies to new entries",
-                "Excel converts -$350 to $350 automatically",
-                "Excel deletes the row with the invalid value"
+                "1",
+                "0",
+                "−200",
+                "The formula changes the payable to $200."
               ],
-              "correctAnswer": "Excel accepts the existing value — validation only applies to new entries",
-              "explanation": "Data Validation rules only affect data entered AFTER the rule is set up. Existing data that violates the rule is not automatically flagged or changed. This is why you should clean existing data before applying validation."
+              "correctAnswer": "0",
+              "explanation": "The payable is negative, so the formula returns 0. Use the supplier statement to find the correct amount."
             },
             {
               "id": "q3",
-              "text": "What does the formula =NOT(ISBLANK(A2)) return when cell A2 is empty?",
+              "text": "The balance check has an exception for one named account. Which entry can pass with a negative balance?",
               "type": "multiple-choice",
               "options": [
-                "TRUE — because the formula uses NOT()",
-                "FALSE — because A2 is blank",
-                "0",
-                "An error message"
+                "Cash in category A",
+                "Equipment in category A",
+                "Accumulated Depreciation in category A",
+                "Accounts Payable in category L"
               ],
-              "correctAnswer": "FALSE — because A2 is blank",
-              "explanation": "ISBLANK(A2) returns TRUE when A2 is empty. NOT(TRUE) = FALSE. The validation formula returns FALSE, meaning the condition 'cell has a value' is NOT met — so Excel would reject the empty entry."
+              "correctAnswer": "Accumulated Depreciation in category A",
+              "explanation": "Accumulated Depreciation is a contra-asset. Its balance reduces the reported value of Equipment."
             },
             {
               "id": "q4",
-              "text": "Which type of error can Data Validation NOT prevent?",
+              "text": "Which error can pass both a valid category selection and a positive balance test?",
               "type": "multiple-choice",
               "options": [
-                "Typing 'Asst' instead of 'A' in the Category column",
-                "Leaving the Account Name cell blank",
-                "Entering $4,200 for Cash when the correct amount is $2,400",
-                "Entering a negative value in the Balance column"
+                "A category outside A, L and E",
+                "A blank required category",
+                "Cash of $4,200 when the source shows $2,400",
+                "A negative payable"
               ],
-              "correctAnswer": "Entering $4,200 for Cash when the correct amount is $2,400",
-              "explanation": "Data Validation only checks format, type, and range — it can't verify whether a number is conceptually correct. $4,200 is a valid positive number, so it passes the rule even if the actual balance should be $2,400. This type of error requires reconciliation with source documents."
+              "correctAnswer": "Cash of $4,200 when the source shows $2,400",
+              "explanation": "A balance of $4,200 is positive. Compare it with the source record to find the incorrect amount."
             },
             {
               "id": "q5",
-              "text": "After setting up validation rules and a new bookkeeper enters data, all cells show no validation errors. What can you confidently conclude?",
+              "text": "The workbook accepts all category codes. Each balance passes its sign test. What can you conclude?",
               "type": "multiple-choice",
               "options": [
-                "The ledger is completely accurate and error-free",
-                "All entries meet the format and range rules you defined",
-                "The Balance Sheet will balance automatically",
-                "No entries were made incorrectly"
+                "Every account amount is accurate.",
+                "Each category code and balance sign meets the checks.",
+                "The ledger includes every transaction.",
+                "The accounting equation must balance."
               ],
-              "correctAnswer": "All entries meet the format and range rules you defined",
-              "explanation": "Passing validation means the data meets your defined format and range constraints. It does NOT guarantee the accounting is correct — a valid but wrong amount, a misunderstood transaction, or missing entries can all exist in a 'validated' spreadsheet."
+              "correctAnswer": "Each category code and balance sign meets the checks.",
+              "explanation": "Compare source records and check the accounting equation as separate steps."
             }
           ]
         },
@@ -2509,17 +2377,17 @@ export const AUTHORED_UNIT_1_LESSONS = [
       "title": "Whole-Class Guided Build: Balance Snapshot",
       "unitNumber": 1,
       "orderIndex": 7,
-      "description": "Use the shared Unit 1 class dataset and scaffolded workbook to complete the whole-class guided Balance Snapshot build before groups receive differentiated project data.",
+      "description": "Build a class balance snapshot. Link the totals to the chart and test a change in the workbook.",
       "learningObjectives": [
-        "Compile a clean Balance Sheet from a validated ledger",
-        "Build a bar chart in Excel comparing Total Assets to Total Liabilities",
-        "Apply print layout and page setup for a presentation-ready document"
+        "Build a balance sheet from a validated ledger",
+        "Link a bar chart to assets and liabilities",
+        "Trace the effect of collecting a receivable on the chart totals"
       ]
     },
     "version": {
       "id": "d6b57545-65f6-4c39-80d5-000700000002",
       "title": "Whole-Class Guided Build: Balance Snapshot",
-      "description": "Complete the shared class workbook build with the common dataset, foundational guide, and polish guide.",
+      "description": "Build a class balance snapshot. Link the totals to the chart and test a change in the workbook.",
       "status": "published"
     },
     "standards": [
@@ -2538,20 +2406,7 @@ export const AUTHORED_UNIT_1_LESSONS = [
           {
             "sectionType": "text",
             "content": {
-              "markdown": "## The Whole-Class Guided Build\n\nLesson 7 is the **whole-class guided build** for Unit 1. Before groups branch into differentiated project data, everyone uses the same scaffolded workbook, `unit_01_balance_snapshot_guided.xlsx`, and the same shared dataset, `unit_01_class_snapshot_dataset.csv`.\n\nSarah is about to show her banker a one-page picture of TechStart's financial position. The class will build that product together first so every student understands the non-negotiable structure before Lesson 8 introduces six different datasets.\n\n### Quick Case: The Visual Question\nIf you were looking at TechStart's financial position for the first time, what would a bar chart of Assets vs. Liabilities tell you that the numbers alone would hide?\n\n*Discuss with a partner. What does visual proportion communicate that raw rows do not?*"
-            }
-          },
-          {
-            "sectionType": "callout",
-            "content": {
-              "variant": "why-this-matters",
-              "content": "The whole-class guided build establishes the common quality bar for Unit 1. By using one shared workbook and one shared dataset first, the class can focus on process, audience, and evidence before six differentiated group cases begin."
-            }
-          },
-          {
-            "sectionType": "text",
-            "content": {
-              "markdown": "## What the Shared Build Includes\n\nThe class product has two anchor assets:\n\n- `unit_01_balance_snapshot_guided.xlsx` for the scaffolded workbook structure\n- `unit_01_class_snapshot_dataset.csv` for the common TechStart case\n\nThe build also uses:\n\n- `unit_01_foundational_build_guide.pdf` for the essential completion moves\n- `unit_01_polish_guide.pdf` for audience-ready quality moves\n\nA Balance Snapshot is a two-part document:\n\n**Part 1 — The Balance Sheet (left column or top section)**\n- TechStart's name, \"Balance Sheet,\" and current date as of header\n- Three sections: Assets (Current + Non-Current), Liabilities (Current + Non-Current), Equity\n- Subtotals at each level\n- Grand totals: TOTAL ASSETS and TOTAL LIABILITIES + EQUITY (must match)\n- Clean formatting: bold headers, indented accounts, Accounting number format, double underline for final totals\n\n**Part 2 — The Bar Chart (right column or bottom section)**\n- Title: \"TechStart Financial Position — [Date]\"\n- Two bars: one for Total Assets, one for Total Liabilities\n- Y-axis: dollar amounts\n- Data labels on each bar showing the exact total\n- A note below the chart: \"Equity = $[Total Equity]\" — the gap between the two bars\n\nThe visual purpose: if the Assets bar is taller than the Liabilities bar, TechStart has positive equity. The larger the gap, the healthier the business."
+              "markdown": "## Build a balance snapshot\n\nUse the corrected Month 3 ledger. Identify the two totals an investor should compare. State the currency for each total."
             }
           }
         ]
@@ -2565,20 +2420,14 @@ export const AUTHORED_UNIT_1_LESSONS = [
           {
             "sectionType": "text",
             "content": {
-              "markdown": "## Introduction: Shared Workbook, Shared Sequence\n\nIn this lesson every student completes the same guided workbook so the class can rehearse the full Unit 1 process together. The **foundational build guide** in `unit_01_foundational_build_guide.pdf` covers the required steps. The **polish guide** in `unit_01_polish_guide.pdf` shows what advanced-quality communication looks like once the workbook is correct.\n\nYou'll still build the two-bar chart comparing Total Assets to Total Liabilities, but the bigger point is to internalize the common project sequence before Lesson 8 gives each group a new dataset."
-            }
-          },
-          {
-            "sectionType": "text",
-            "content": {
-              "markdown": "## The Guided Build Walkthrough\n\n### Step 1: Create a Summary Table\n\nSomewhere below your Balance Sheet data, create a small table:\n\n| Label | Value |\n|-------|-------|\n| Total Assets | =[cell with Total Assets formula] |\n| Total Liabilities | =[cell with Total Liabilities formula] |\n\nUse cell references — don't type the numbers. This way the chart updates automatically if your data changes.\n\n### Step 2: Insert the Column Chart\n\n1. Select the two value cells (not the labels)\n2. Insert tab → Charts → 2-D Column Chart\n3. Excel creates a two-bar chart\n\n### Step 3: Format the Chart\n\n1. Click the chart title → rename to: **TechStart Financial Position — [Date]**\n2. Click a bar → right-click → Add Data Labels\n3. Click the Legend → Delete (the bars are self-explanatory)\n4. Resize the chart to fit neatly next to your Balance Sheet\n\n### Step 4: Foundational Completion\n\nUse `unit_01_foundational_build_guide.pdf` to verify the non-negotiables:\n- the Balance Sheet sections are complete\n- totals reconcile to the accounting equation\n- the chart uses linked values rather than typed numbers\n\n### Step 5: Print Layout\n\n1. Page Layout tab → Orientation: **Landscape**\n2. Margins: **Narrow**\n3. Scale: Fit to **1 page**\n4. Add a header: *TechStart Solutions | Balance Snapshot v0.9*\n5. File → Print Preview — confirm the layout looks professional\n\n### Step 6: Advanced Polish\n\nUse `unit_01_polish_guide.pdf` to add chart labels, layout hierarchy, and audience-facing notes.\n\nBelow the chart (or in a text box), add:\n\n> *TechStart Equity: $[amount] — [Date]*\n\nThis contextualizes the gap between the bars for anyone who reads the document."
+              "markdown": "## Link the chart to the totals\n\nUse SUMIF to total the signed balances by category. Subtract liabilities and equity from assets. The workbook reads the chart values from B19 and B20. Link these cells to the asset and liability totals. The app displays both amounts in dollars."
             }
           },
           {
             "sectionType": "callout",
             "content": {
               "variant": "example",
-              "content": "**Worked Example: Reading the Gap**\n\nIf TechStart's chart shows Total Assets of **$11,020** and Total Liabilities of **$5,230**, the difference is **$5,790**.\n\nThat gap is **Equity**. It tells the reader how much of the business Sarah truly owns after creditors are accounted for."
+              "content": "Worked Example. Assets of $900 and liabilities of $300 give equity of $600. A $100 cash loan raises assets to $1,000 and liabilities to $400. Both bars grow by $100. Equity stays at $600."
             }
           }
         ]
@@ -2586,26 +2435,13 @@ export const AUTHORED_UNIT_1_LESSONS = [
       {
         "id": "d6b57545-65f6-4c39-80d5-000700000300",
         "phaseNumber": 3,
-        "title": "Guided Practice: Build the Chart Together",
+        "title": "Guided Practice: Verify the Chart Totals",
         "estimatedMinutes": 20,
         "sections": [
           {
             "sectionType": "text",
             "content": {
-              "markdown": "## Class Build: Chart on TechStart Month 3 Data\n\nUse TechStart's Month 3 validated ledger from Lesson 6. Work through the chart-building steps together.\n\n**TechStart Month 3 Summary (for chart input):**\n\n| Account Section | Total |\n|----------------|-------|\n| Total Current Assets | $7,720 |\n| Total Non-Current Assets | $3,300 (Equipment $3,600 − Depreciation $300) |\n| **Total Assets** | **$11,020** |\n| Total Current Liabilities | $2,630 |\n| Total Non-Current Liabilities | $2,600 |\n| **Total Liabilities** | **$5,230** |\n| **Total Equity** | **$5,790** |\n\n**Verification check:** $11,020 = $5,230 + $5,790 ✅\n\nUse these totals to build your chart. Your two bars should be:\n- Total Assets: **$11,020** (taller bar)\n- Total Liabilities: **$5,230** (shorter bar)\n\nThe gap of $5,790 is TechStart's equity — the owner's stake."
-            }
-          },
-          {
-            "sectionType": "callout",
-            "content": {
-              "variant": "tip",
-              "content": "**Reading the Chart**\n\nWhen the Assets bar is taller than the Liabilities bar, TechStart has positive equity. The taller the gap, the more of the business Sarah truly owns versus how much is financed by creditors.\n\nIf the bars were equal: Equity = $0. Sarah would own nothing.\nIf the Liabilities bar were taller: Negative equity. Creditors have a stronger claim on TechStart than Sarah does.\n\nThis is why lenders and investors look at the chart before the numbers. Proportions tell the story faster than a table."
-            }
-          },
-          {
-            "sectionType": "text",
-            "content": {
-              "markdown": "## Chart Review Checklist\n\nBefore moving to Independent Practice, verify your chart has:\n\n- [ ] Correct title: \"TechStart Financial Position — [Date]\"\n- [ ] Two bars with the right labels and heights\n- [ ] Data labels showing dollar amounts on each bar\n- [ ] No legend (unnecessary for a two-variable chart)\n- [ ] Clean, professional appearance — no default \"Chart 1\" title\n- [ ] Equity note below or beside the chart"
+              "markdown": "## Check the class ledger\n\nComplete the missing categories. B15 contains the asset formula. Use it as a model for liabilities in B16 and equity in B17. Check the difference in B18. Assets are $11,020. Liabilities are $5,230. Equity is $5,790. The difference is zero."
             }
           },
           {
@@ -2626,7 +2462,7 @@ export const AUTHORED_UNIT_1_LESSONS = [
           {
             "sectionType": "text",
             "content": {
-              "markdown": "## Finish the Shared Balance Snapshot\n\nNow complete the class workbook build using `unit_01_balance_snapshot_guided.xlsx` and `unit_01_class_snapshot_dataset.csv`. Your goal is a clean, print-ready document with a structured Balance Sheet and a bar chart.\n\n**Requirements for Balance Snapshot v0.9:**\n- [ ] Balance Sheet header: TechStart Solutions | Balance Sheet | As of [Date]\n- [ ] Three sections: Assets (Current + Non-Current), Liabilities (Current + Non-Current), Equity\n- [ ] All 13 accounts from TechStart's Month 3 data\n- [ ] Section subtotals and grand totals in proper order\n- [ ] Grand total check: Total Assets = Total Liabilities + Equity ($11,020)\n- [ ] Bar chart comparing Total Assets ($11,020) vs Total Liabilities ($5,230)\n- [ ] Equity note showing $5,790\n- [ ] Print-ready layout: fits on one landscape page\n\n**Use these TechStart Month 3 balances:**\n\n| Account | Balance |\n|---------|---------|\n| Cash | $5,100 |\n| Accounts Receivable | $1,800 |\n| Office Supplies | $220 |\n| Prepaid Rent | $600 |\n| Office Equipment | $3,600 |\n| Accumulated Depreciation | -$300 |\n| Accounts Payable | $380 |\n| Accrued Wages | $750 |\n| Deferred Revenue | $1,500 |\n| Bank Loan | $2,600 |\n| Sarah's Capital | $3,730 |\n| Retained Earnings | $1,140 |\n| Current Net Income | $920 |\n\nBuild your Balance Snapshot using the template below. First complete the foundational moves from `unit_01_foundational_build_guide.pdf`, then apply at least one improvement from `unit_01_polish_guide.pdf` before you submit Milestone ①."
+              "markdown": "## Prepare your snapshot\n\nLink B19 to the assets in B15. Link B20 to the liabilities in B16. Check both bars in **Linked totals in dollars**.\n\nSelect **Test a change**. Model a $100 collection from an existing receivable. Increase Cash in B2 by $100. Decrease Accounts Receivable in B3 by $100. Compare the two bars. Select **Restore workbook**. Explain the result in B21.\n\nSelect **Submit for review**. Your teacher reviews the formulas and explanation."
             }
           },
           {
@@ -2634,12 +2470,6 @@ export const AUTHORED_UNIT_1_LESSONS = [
             "content": {
               "activityId": "d6b57545-65f6-4c39-80d5-000700001003",
               "required": true
-            }
-          },
-          {
-            "sectionType": "text",
-            "content": {
-              "markdown": "## Teacher Submission\n\nSubmit the Balance Snapshot workbook and one exported PDF page showing chart labels, totals, and the equity note.\n\n### Teacher review criteria\n\n- Spreadsheet totals reconcile to the accounting equation\n- The chart communicates assets versus liabilities with readable labels\n- The submission includes a one-page, print-ready layout"
             }
           }
         ]
@@ -2653,7 +2483,7 @@ export const AUTHORED_UNIT_1_LESSONS = [
           {
             "sectionType": "text",
             "content": {
-              "markdown": "## Prove You Understand the Balance Snapshot\n\nFive questions about the Balance Snapshot, bar chart interpretation, and presentation principles.\n\nRemember: the Balance Snapshot is more than a spreadsheet — it's a communication tool. Answer accordingly.\n\nScore 4 out of 5 to move on to the Group Project Days."
+              "markdown": "## Check the balance snapshot\n\nUse the two chart amounts and the accounting equation. Answer five questions. Score at least four correct."
             }
           },
           {
@@ -2674,13 +2504,7 @@ export const AUTHORED_UNIT_1_LESSONS = [
           {
             "sectionType": "text",
             "content": {
-              "markdown": "## Milestone ① — Balance Snapshot v0.9 Submitted\n\nYou have completed Lesson 7 and submitted your first major deliverable: the **Balance Snapshot v0.9**.\n\nThis document captures TechStart's financial position at the end of Month 3 — before Sarah's first investor presentation, before the group project days, and before the final assessment. It's a snapshot of everything you've built in Lessons 1 through 7.\n\n**What your Snapshot demonstrates:**\n- You can classify accounts correctly (Lessons 1–2)\n- You understand how transactions change the equation (Lesson 3)\n- You can organize accounts into a formal Balance Sheet (Lesson 4)\n- You can detect and fix ledger errors (Lesson 5)\n- You can validate data for consistency (Lesson 6)\n- You can communicate financial position visually (Lesson 7)\n\nThat's the complete ACC-1 competency chain."
-            }
-          },
-          {
-            "sectionType": "text",
-            "content": {
-              "markdown": "## What's Coming in Lessons 8–10\n\nLessons 8, 9, and 10 apply the same product structure in a project sequence:\n\n- **Lesson 8:** each group receives one of six differentiated datasets\n- **Lesson 9:** groups polish the workbook and script using `unit_01_polish_guide.pdf`\n- **Lesson 10:** groups present the finished workbook to the class\n\n**Reflection prompt:** Look at the bar chart in your Balance Snapshot. The Assets bar is taller than the Liabilities bar. In two sentences, explain what that gap means for TechStart's financial health — and why an investor would care about its size."
+              "markdown": "## Explain your result\n\nCompare the two bars. What does the gap represent? Prepare to repeat the calculation for a different business."
             }
           }
         ]
@@ -2694,7 +2518,7 @@ export const AUTHORED_UNIT_1_LESSONS = [
         "description": "Build TechStart's Balance Snapshot with the shared class dataset and guided workbook scaffold.",
         "props": {
           "title": "TechStart Solutions — Balance Snapshot v0.9 Guided Build",
-          "description": "Assemble the Balance Sheet from Month 3 data and insert a bar chart comparing Total Assets to Total Liabilities with the class scaffold.",
+          "description": "Complete the category totals. Use the asset formula in B15 as a model.",
           "template": "balance-sheet",
           "problemTemplate": {
             "parameters": {
@@ -2718,12 +2542,12 @@ export const AUTHORED_UNIT_1_LESSONS = [
                 "tolerance": 1
               },
               {
-                "cellRef": "C15",
+                "cellRef": "B16",
                 "expectedFormula": "liabilities",
                 "tolerance": 1
               },
               {
-                "cellRef": "D15",
+                "cellRef": "B17",
                 "expectedFormula": "assets - liabilities",
                 "tolerance": 1
               }
@@ -2749,7 +2573,7 @@ export const AUTHORED_UNIT_1_LESSONS = [
         "description": "Finish the shared Balance Snapshot as an independent draft with no guided scaffold.",
         "props": {
           "title": "TechStart Solutions — Balance Snapshot v0.9 Independent Draft",
-          "description": "Assemble the Balance Sheet from Month 3 data and insert a bar chart comparing Total Assets to Total Liabilities on your own. Milestone ① submission.",
+          "description": "Link B19 and B20 to the totals. Use Test a change to verify what happens when a customer pays on account.",
           "template": "balance-sheet",
           "problemTemplate": {
             "parameters": {
@@ -2773,12 +2597,12 @@ export const AUTHORED_UNIT_1_LESSONS = [
                 "tolerance": 1
               },
               {
-                "cellRef": "C15",
+                "cellRef": "B16",
                 "expectedFormula": "liabilities",
                 "tolerance": 1
               },
               {
-                "cellRef": "D15",
+                "cellRef": "B17",
                 "expectedFormula": "assets - liabilities",
                 "tolerance": 1
               }
@@ -2804,7 +2628,7 @@ export const AUTHORED_UNIT_1_LESSONS = [
         "description": "Five questions about the Balance Snapshot, chart interpretation, and financial communication.",
         "props": {
           "title": "Exit Ticket: Balance Snapshot",
-          "description": "Demonstrate your understanding of the Balance Snapshot and visual communication. Score 4/5 to unlock Group Project Days.",
+          "description": "Interpret the chart and the balance check. Score at least four correct.",
           "showExplanations": true,
           "allowRetry": true,
           "problemTemplate": {
@@ -2827,55 +2651,55 @@ export const AUTHORED_UNIT_1_LESSONS = [
           "questions": [
             {
               "id": "q1",
-              "text": "TechStart's bar chart shows Total Assets = $11,020 and Total Liabilities = $5,230. What does the gap between these two bars represent?",
+              "text": "The chart shows assets of $11,020 and liabilities of $5,230. What does the $5,790 gap represent?",
               "type": "multiple-choice",
               "options": [
-                "TechStart's revenue for the month",
-                "TechStart's equity — the owner's stake in the business",
-                "TechStart's cash position",
-                "The amount TechStart borrowed this month"
+                "Revenue for the month",
+                "Total equity",
+                "Cash on hand",
+                "Borrowing for the month"
               ],
-              "correctAnswer": "TechStart's equity — the owner's stake in the business",
-              "explanation": "Using A = L + E: Equity = Assets - Liabilities = $11,020 - $5,230 = $5,790. The gap between the two bars equals Total Equity — the portion of TechStart that belongs to Sarah after all debts are paid."
+              "correctAnswer": "Total equity",
+              "explanation": "Subtract liabilities of $5,230 from assets of $11,020. Total equity is $5,790."
             },
             {
               "id": "q2",
-              "text": "If the Liabilities bar in TechStart's chart became taller than the Assets bar, what would this indicate?",
+              "text": "If the liabilities bar is taller than the assets bar, what does the chart show?",
               "type": "multiple-choice",
               "options": [
-                "TechStart is growing rapidly",
-                "TechStart has negative equity — creditors have a stronger claim than the owner",
-                "TechStart paid off its debts",
-                "TechStart's revenue exceeded expenses"
+                "Revenue exceeds expenses.",
+                "Liabilities exceed assets and equity is negative.",
+                "Cash exceeds liabilities.",
+                "The business paid all outstanding debt."
               ],
-              "correctAnswer": "TechStart has negative equity — creditors have a stronger claim than the owner",
-              "explanation": "If Liabilities > Assets, then Equity = Assets - Liabilities < 0. This means creditors technically have claims that exceed what the business owns — a signal of financial stress that would concern any investor or lender."
+              "correctAnswer": "Liabilities exceed assets and equity is negative.",
+              "explanation": "Equity is assets less liabilities. If liabilities are larger, the difference is negative."
             },
             {
               "id": "q3",
-              "text": "Why should the Balance Snapshot use cell references for chart data rather than typed numbers?",
+              "text": "Why link B19 and B20 to the totals with formulas?",
               "type": "multiple-choice",
               "options": [
-                "Cell references are more aesthetically pleasing",
-                "Typed numbers cause Excel formulas to break",
-                "Cell references update the chart automatically when the underlying data changes",
-                "Excel requires cell references for charts to display correctly"
+                "The formulas change the chart labels.",
+                "The formulas round every category total.",
+                "The chart amounts follow the workbook totals.",
+                "The formulas remove the liabilities bar."
               ],
-              "correctAnswer": "Cell references update the chart automatically when the underlying data changes",
-              "explanation": "When the chart uses cell references (e.g., =SUM(B2:B8)) instead of hardcoded numbers, any change to the underlying ledger data is reflected in the chart immediately. Typed numbers would need to be manually updated every time the data changes."
+              "correctAnswer": "The chart amounts follow the workbook totals.",
+              "explanation": "The app reads assets from B19 and liabilities from B20. Cell references update those numbers when the totals change."
             },
             {
               "id": "q4",
-              "text": "Which print setting ensures TechStart's Balance Snapshot fits on a single page?",
+              "text": "A customer pays $250 on an existing receivable. What happens to the two chart amounts?",
               "type": "multiple-choice",
               "options": [
-                "Print Selection — prints only the selected cells",
-                "Fit to 1 page wide by 1 page tall — scales the content to fit",
-                "Print Gridlines — shows cell borders",
-                "Print Row and Column Headers — shows row numbers and column letters"
+                "Both increase by $250.",
+                "Both decrease by $250.",
+                "Both keep their original amounts.",
+                "Assets increase by $250 and liabilities decrease by $250."
               ],
-              "correctAnswer": "Fit to 1 page wide by 1 page tall — scales the content to fit",
-              "explanation": "The 'Fit to 1 page' scale setting in Page Layout automatically adjusts the print scale so all content fits within one page — landscape or portrait. This is the standard approach for presenting a Balance Sheet."
+              "correctAnswer": "Both keep their original amounts.",
+              "explanation": "Cash increases by $250. Accounts Receivable decreases by $250. Total assets and total liabilities keep the same values."
             },
             {
               "id": "q5",
@@ -2888,7 +2712,7 @@ export const AUTHORED_UNIT_1_LESSONS = [
                 "TechStart's equity equals its assets"
               ],
               "correctAnswer": "The accounting equation balances — the data is internally consistent",
-              "explanation": "When Total Assets = Total Liabilities + Equity, the fundamental accounting equation holds. This confirms that every transaction was recorded with both sides of the dual-impact entry, and that the Balance Sheet is internally consistent. It does not guarantee the numbers are correct — only that they balance."
+              "explanation": "The two sides agree. The check cannot detect an omitted event or a balanced duplicate."
             }
           ]
         },
@@ -2904,19 +2728,19 @@ export const AUTHORED_UNIT_1_LESSONS = [
     "lesson": {
       "id": "d6b57545-65f6-4c39-80d5-000000000008",
       "slug": "unit-1-lesson-8",
-      "title": "Group Build: Six Dataset Challenge",
+      "title": "Group Build: Balance Snapshot",
       "unitNumber": 1,
       "orderIndex": 8,
       "description": "Apply the Lesson 7 build process to one of six differentiated datasets and produce a balanced draft workbook before advanced polish begins.",
       "learningObjectives": [
-        "Apply the Lesson 7 product structure to a new group dataset",
-        "Use the foundational-proficiency build guide to complete the draft workbook",
-        "Document the remaining support needs before Lesson 9 polish"
+        "Prepare a balance snapshot from the assigned ledger.",
+        "Explain and verify a change to the model.",
+        "Defend the results with a chart and a balance check."
       ]
     },
     "version": {
       "id": "d6b57545-65f6-4c39-80d5-000800000002",
-      "title": "Group Build: Six Dataset Challenge",
+      "title": "Group Build: Balance Snapshot",
       "description": "Build the first group workbook draft from one of six differentiated datasets.",
       "status": "published"
     },
@@ -3049,9 +2873,9 @@ export const AUTHORED_UNIT_1_LESSONS = [
       "orderIndex": 9,
       "description": "Apply the advanced polish guide to the Lesson 8 workbook so the group product becomes investor-ready and presentation-ready.",
       "learningObjectives": [
-        "Apply the advanced polish guide to the Lesson 8 workbook",
-        "Improve visual clarity, professionalism, and the audience-facing explanation",
-        "Draft a 60-second script that explains the business story behind the numbers"
+        "Prepare a balance snapshot from the assigned ledger.",
+        "Explain and verify a change to the model.",
+        "Defend the results with a chart and a balance check."
       ]
     },
     "version": {
@@ -3173,9 +2997,9 @@ export const AUTHORED_UNIT_1_LESSONS = [
       "orderIndex": 10,
       "description": "Present the finished Balance Snapshot workbook to the class, explain the business story, and respond to questions using the workbook as evidence.",
       "learningObjectives": [
-        "Present a public-ready Balance Snapshot package to the class",
-        "Explain the business story behind the numbers using workbook evidence",
-        "Respond to at least one audience or teacher question with specific evidence"
+        "Prepare a balance snapshot from the assigned ledger.",
+        "Explain and verify a change to the model.",
+        "Defend the results with a chart and a balance check."
       ]
     },
     "version": {

@@ -160,7 +160,7 @@ describe('published curriculum manifest', () => {
       'Detect and Fix Ledger Errors',
       'Data Validation and Integrity',
       'Whole-Class Guided Build: Balance Snapshot',
-      'Group Build: Six Dataset Challenge',
+      'Group Build: Balance Snapshot',
       'Group Polish: Investor-Ready Snapshot',
       'Class Presentation: Balance by Design',
       'Unit 1 Mastery Check',
@@ -172,21 +172,14 @@ describe('published curriculum manifest', () => {
     const lesson10 = unit1Lessons.find((lesson) => lesson.orderIndex === 10);
     const lesson11 = unit1Lessons.find((lesson) => lesson.orderIndex === 11);
 
-    expect(readLessonMarkdown(lesson7)).toContain('unit_01_class_snapshot_dataset.csv');
-    expect(readLessonMarkdown(lesson7)).toContain('unit_01_balance_snapshot_guided.xlsx');
-    expect(readLessonMarkdown(lesson7)).toContain('unit_01_foundational_build_guide.pdf');
-    expect(readLessonMarkdown(lesson7)).toContain('unit_01_polish_guide.pdf');
 
-    expect(readLessonMarkdown(lesson8)).toContain('unit_01_group_dataset_01.csv');
-    expect(readLessonMarkdown(lesson8)).toContain('unit_01_group_dataset_06.csv');
+    expect(lesson7?.activities.some(a=>a.props.teacherReview)).toBe(true);
     expect(readLessonMarkdown(lesson8).toLowerCase()).toContain('same product structure as lesson 7');
     expect(readLessonMarkdown(lesson8).toLowerCase()).toContain('dataset');
 
-    expect(readLessonMarkdown(lesson9)).toContain('unit_01_polish_guide.pdf');
     expect(readLessonMarkdown(lesson9)).toContain('investor-ready');
     expect(readLessonMarkdown(lesson9)).toContain('60-second script');
 
-    expect(readLessonMarkdown(lesson10)).toContain('unit_01_presentation_rubric.pdf');
     expect(readLessonMarkdown(lesson10)).toContain('answer at least one audience or teacher question');
     expect(readLessonMarkdown(lesson10)).toContain('public presentation');
 
@@ -303,23 +296,15 @@ describe('published curriculum manifest', () => {
         'review',
       ]);
 
-      const lesson7Markdown = readLessonMarkdown(lesson7);
+      expect(lesson7?.activities.some(a=>a.props.teacherReview)).toBe(true);
       const lesson8Markdown = readLessonMarkdown(lesson8);
-      const lesson9Markdown = readLessonMarkdown(lesson9);
+      expect(lesson9?.activities.some(a=>a.props.teacherReview)).toBe(true);
       const lesson10Markdown = readLessonMarkdown(lesson10);
       const lesson11Markdown = readLessonMarkdown(lesson11).toLowerCase();
 
-      expect(lesson7Markdown).toContain(`unit_0${unitNumber}_class_dataset.csv`);
-      expect(lesson7Markdown).toContain(`unit_0${unitNumber}_guided_workbook.xlsx`);
-      expect(lesson7Markdown).toContain(`unit_0${unitNumber}_foundation_guide.pdf`);
-      expect(lesson7Markdown).toContain(`unit_0${unitNumber}_polish_guide.pdf`);
 
-      expect(lesson8Markdown).toContain(`unit_0${unitNumber}_group_dataset_01.csv`);
-      expect(lesson8Markdown).toContain(`unit_0${unitNumber}_group_dataset_06.csv`);
       expect(lesson8Markdown.toLowerCase()).toContain('same product structure as lesson 7');
 
-      expect(lesson9Markdown).toContain(`unit_0${unitNumber}_polish_guide.pdf`);
-      expect(lesson10Markdown).toContain(`unit_0${unitNumber}_presentation_rubric.pdf`);
       expect(lesson10Markdown.toLowerCase()).toContain('public presentation');
       expect(lesson11Markdown).toContain('knowledge');
       expect(lesson11Markdown).toContain('understanding');
@@ -345,7 +330,10 @@ describe('published curriculum manifest', () => {
       const guidedActivity = lesson?.activities.find((activity) => activity.key === guidedActivityId);
       const independentActivity = lesson?.activities.find((activity) => activity.key === independentActivityId);
 
-      expect(guidedActivity?.componentKey).toBe(independentActivity?.componentKey);
+      if (slug !== 'unit-1-lesson-2') {
+        expect(guidedActivity?.componentKey).toBe('spreadsheet');
+        expect(independentActivity?.componentKey).toBe('spreadsheet-evaluator');
+      } else expect(guidedActivity?.componentKey).toBe(independentActivity?.componentKey);
     }
   });
 });

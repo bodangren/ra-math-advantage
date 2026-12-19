@@ -20,7 +20,7 @@ describe('BM2 Unit 1 Lesson 11 assessment aggregate', () => {
       id: assessmentNodeId,
       kind: 'task_blueprint',
       title: 'Complete the Unit 1 multi-standard mastery check',
-      description: 'Complete the Unit 1 knowledge, understanding, and application assessment for standards ACC-1.1 through ACC-1.7.',
+      description: 'Classify accounts and trace both effects of an event. Check the accounting equation and identify errors. Link the chart to the balance sheet and explain a collection.',
       reviewStatus: 'reviewed',
     });
   });
