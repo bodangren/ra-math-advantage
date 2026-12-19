@@ -25,7 +25,8 @@ import type { EquivalenceComponent } from "./cross-course-equivalence";
 import type { KnowledgeStateEntry } from "./mastery-state";
 import {
   aggregateComponentMastery,
-  computeTransferCredit,
+  transferSourceMastery,
+  seedTransferMastery,
   resolveEquivalenceComponent,
   TRANSFER_POLICY_DEFAULT,
   transferPolicySchema,
@@ -55,10 +56,8 @@ export interface TransferEligibilityConfig {
  * consumed by `annotateNextSkillPath`.
  *
  * Ineligible records carry only `skillId`, `eligible: false`, and a `reason`
- * string. Eligible records carry the cross-course source course, the
- * component id, the discounted `seededMastery` (reused from
- * `computeTransferCredit`), and the raw `componentMastery` (source-course-only
- * mean) for diagnostics.
+ * string. Eligible records carry the source course, the component id,
+ * the discounted `seededMastery` and the raw source mean `componentMastery`.
  */
 export interface TransferEligibleSkill {
   /** Echo of the requested target skill id. */
@@ -76,7 +75,7 @@ export interface TransferEligibleSkill {
   /**
    * Diagnostic reason string. `transfer-credit` when eligible; one of
    * `no-equivalence-component`, `component-too-small`, `already-mastered`,
-   * `no-source-evidence`, `insufficient-mastery`, or `credit-not-applied`
+   * `no-source-evidence`, or `insufficient-mastery`
    * when not.
    */
   reason: string;
@@ -134,28 +133,6 @@ export const transferEligibilitySchema = z.strictObject({
 });
 
 // ---------------------------------------------------------------------------
-// Helpers (internal)
-// ---------------------------------------------------------------------------
-
-/**
- * Extract the course-level prefix (first two dot-separated segments) from a
- * node id. Mirrors `courseFromId` in `cross-course-equivalence.ts` and
- * `transfer-credit.ts` so the behavior is identical at the app seam.
- */
-function courseFromId(nodeId: string): string {
-  return nodeId.split(".").slice(0, 2).join(".");
-}
-
-/**
- * Filter out non-contributing nodes — missing from the state map or
- * `untouched`. Mirrors the `hasEvidence` predicate in `transfer-credit.ts`
- * (kept private here to avoid expanding the FR1 surface).
- */
-function hasEvidence(entry: KnowledgeStateEntry | undefined): boolean {
-  return entry != null && entry.state !== "untouched";
-}
-
-// ---------------------------------------------------------------------------
 // Core eligibility predicate
 // ---------------------------------------------------------------------------
 
@@ -174,16 +151,8 @@ export function isTransferEligible(componentMastery: number, threshold: number):
 /**
  * Flag a batch of candidate skill ids with their transfer-eligibility status.
  *
- * Pipeline (per candidate, after sorting):
- *   1. Resolve to equivalence component (`resolveEquivalenceComponent`).
- *   2. Reject components smaller than `requireMinComponentSize` (AD5).
- *   3. Reject already-mastered target skills (no point skipping).
- *   4. Compute mean mastery over **source-course (non-target) contributing
- *      nodes** — eligibility is based on cross-course evidence, not the
- *      target's own (possibly empty) state.
- *   5. Reject when source mastery is below `eligibilityThreshold` (AD4).
- *   6. Reuse `computeTransferCredit` to populate `seededMastery`,
- *      `sourceCourse`, and `componentId` (FR2 pipeline).
+ * Only reviewed cross-course evidence contributes to the mastery threshold
+ * and to the seed. Already mastered targets do not need a skip.
  *
  * Output is sorted by `skillId` (localeCompare) for deterministic ordering
  * across calls (test-strategy AD3 defense).
@@ -222,65 +191,32 @@ function flagOne(
   state: Map<string, KnowledgeStateEntry>,
   config: TransferEligibilityConfig,
 ): TransferEligibleSkill {
-  // 1. Resolve component.
   const component = resolveEquivalenceComponent(skillId, components);
   if (!component) {
     return { skillId, eligible: false, reason: "no-equivalence-component" };
   }
 
-  // 2. Size guard (AD5 — single-node false positive).
-  if (component.nodeIds.length < config.requireMinComponentSize) {
+  const source = transferSourceMastery(skillId, component, state);
+  if (source.size < config.requireMinComponentSize) {
     return { skillId, eligible: false, reason: "component-too-small" };
   }
-
-  // 3. Already mastered? Skip is meaningless (the student has it).
-  const targetEntry = state.get(skillId);
-  if (targetEntry && targetEntry.state === "mastered") {
+  if (state.get(skillId)?.state === "mastered") {
     return { skillId, eligible: false, reason: "already-mastered" };
   }
-
-  // 4. Source-course-only mastery mean. Excludes the target itself and any
-  //    same-course non-target node — eligibility is about the **other** course's
-  //    evidence, not a diluted average with the target's empty state.
-  const targetCourse = courseFromId(skillId);
-  let sourceSum = 0;
-  let sourceCount = 0;
-  for (const nodeId of component.nodeIds) {
-    if (nodeId === skillId) continue;
-    if (courseFromId(nodeId) === targetCourse) continue;
-    const entry = state.get(nodeId);
-    if (!hasEvidence(entry)) continue;
-    sourceSum += entry!.mastery;
-    sourceCount += 1;
-  }
-
-  if (sourceCount === 0) {
+  if (!source.sourceCourse) {
     return { skillId, eligible: false, reason: "no-source-evidence" };
   }
-
-  const componentMastery = sourceSum / sourceCount;
-
-  // 5. Threshold gate (AD4 inclusive boundary).
-  if (!isTransferEligible(componentMastery, config.eligibilityThreshold)) {
+  if (!isTransferEligible(source.mastery, config.eligibilityThreshold)) {
     return { skillId, eligible: false, reason: "insufficient-mastery" };
-  }
-
-  // 6. Reuse FR2 pipeline for the seeded mastery + source-course label.
-  //    `computeTransferCredit` uses the **full** component aggregate for the
-  //    discount; that's fine because the eligibility gate above already
-  //    locked in cross-course sufficiency.
-  const credit = computeTransferCredit(skillId, components, state);
-  if (!credit.applied) {
-    return { skillId, eligible: false, reason: "credit-not-applied" };
   }
 
   return {
     skillId,
     eligible: true,
-    sourceCourse: credit.sourceCourse,
-    componentId: credit.componentId,
-    seededMastery: credit.seededMastery,
-    componentMastery,
+    sourceCourse: source.sourceCourse,
+    componentId: component.componentId,
+    seededMastery: seedTransferMastery(source.mastery, TRANSFER_POLICY_DEFAULT),
+    componentMastery: source.mastery,
     reason: "transfer-credit",
   };
 }
@@ -323,6 +259,9 @@ export function annotateNextSkillPath(
       transferEligible: eligible,
     };
 
+    // A previously annotated path can lose its source evidence.
+    delete entry.sourceCourse;
+    delete entry.seededMastery;
     if (eligible) {
       if (record?.sourceCourse !== undefined) {
         entry.sourceCourse = record.sourceCourse;

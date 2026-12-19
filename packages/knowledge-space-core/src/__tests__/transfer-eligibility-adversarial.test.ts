@@ -26,26 +26,12 @@ import {
   transferEligibilitySchema,
 } from "../transfer-eligibility";
 import type { TransferEligibleSkill, NextSkillPathItem } from "../transfer-eligibility";
-import type { EquivalenceComponent } from "../cross-course-equivalence";
+import { makeComponent } from "./transfer-fixtures";
 import type { KnowledgeStateEntry } from "../mastery-state";
 
 // ---------------------------------------------------------------------------
 // Fixtures
 // ---------------------------------------------------------------------------
-
-function courseFromId(nodeId: string): string {
-  return nodeId.split(".").slice(0, 2).join(".");
-}
-
-function makeComponent(componentId: string, nodeIds: string[]): EquivalenceComponent {
-  const courses = [...new Set(nodeIds.map(courseFromId))].sort();
-  return {
-    componentId,
-    nodeIds: [...nodeIds].sort(),
-    courses,
-    edges: [],
-  };
-}
 
 function makeUntouchedEntry(nodeId: string): KnowledgeStateEntry {
   return {
@@ -300,4 +286,27 @@ describe("AD12 — TRANSFER_ELIGIBILITY_DEFAULT is frozen", () => {
         0.5;
     }).toThrow();
   });
+});
+
+it("removes prior transfer labels if the target has only local evidence", () => {
+  const source = "math.im2.skill.linear";
+  const target = "math.im3.skill.linear";
+  const path = [
+    {
+      skillId: target,
+      transferEligible: true,
+      sourceCourse: "math.im2",
+      seededMastery: 0.7,
+      readiness: 0.86,
+    },
+  ];
+  const flags = flagTransferEligible(
+    [target],
+    [makeComponent("pair", [source, target])],
+    new Map([[target, makeEvidencedEntry(target, 0.8, 0.8)]]),
+  );
+  expect(annotateNextSkillPath(path, flags)).toEqual([
+    { skillId: target, transferEligible: false, readiness: 0.86 },
+  ]);
+  expect(path[0].sourceCourse).toBe("math.im2");
 });

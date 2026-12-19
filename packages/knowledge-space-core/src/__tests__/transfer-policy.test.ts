@@ -8,26 +8,12 @@ import {
   revertTransferMastery,
 } from "../transfer-credit";
 import type { TransferPolicy, ComponentMasteryResult } from "../transfer-credit";
-import type { EquivalenceComponent } from "../cross-course-equivalence";
+import { makeComponent } from "./transfer-fixtures";
 import type { KnowledgeStateEntry } from "../mastery-state";
 
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
-
-function courseFromId(nodeId: string): string {
-  return nodeId.split(".").slice(0, 2).join(".");
-}
-
-function makeComponent(componentId: string, nodeIds: string[]): EquivalenceComponent {
-  const courses = [...new Set(nodeIds.map(courseFromId))].sort();
-  return {
-    componentId,
-    nodeIds: [...nodeIds].sort(),
-    courses,
-    edges: [],
-  };
-}
 
 function makeEntry(nodeId: string, mastery: number, retention: number): KnowledgeStateEntry {
   return {
@@ -222,7 +208,7 @@ describe("computeTransferCredit", () => {
       state,
     );
     expect(result.applied).toBe(true);
-    const componentMastery = (0.9 + 0.8) / 2;
+    const componentMastery = 0.9; // Only IM2 supplies transfer evidence.
     const expected = Math.min(
       componentMastery * TRANSFER_POLICY_DEFAULT.confidenceDiscount,
       TRANSFER_POLICY_DEFAULT.maxSeededMastery,
@@ -293,7 +279,7 @@ describe("computeTransferCredit", () => {
     expect(result.applied).toBe(true);
     expect(result.sourceCourse).toBeDefined();
     expect(result.sourceCourse).not.toContain("im3");
-    expect(result.sourceCourse).not.toBe(courseFromId("math.im3.skill.solve-quadratic"));
+    expect(result.sourceCourse).not.toBe("math.im3");
   });
 
   it("0-evidence nodes do not zero out transferable mastery", () => {
@@ -308,7 +294,7 @@ describe("computeTransferCredit", () => {
     ]);
     const result = computeTransferCredit("math.im3.skill.solve-quadratic", [comp], state);
     expect(result.applied).toBe(true);
-    const componentMastery = (0.9 + 0.7) / 2;
+    const componentMastery = 0.9; // Only IM2 supplies transfer evidence.
     const expected = Math.min(
       componentMastery * TRANSFER_POLICY_DEFAULT.confidenceDiscount,
       TRANSFER_POLICY_DEFAULT.maxSeededMastery,

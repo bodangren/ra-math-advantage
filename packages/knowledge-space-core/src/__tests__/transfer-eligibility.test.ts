@@ -6,26 +6,12 @@ import {
   transferEligibilitySchema,
 } from "../transfer-eligibility";
 import type { TransferEligibilityConfig, TransferEligibleSkill } from "../transfer-eligibility";
-import type { EquivalenceComponent } from "../cross-course-equivalence";
+import { makeComponent } from "./transfer-fixtures";
 import type { KnowledgeStateEntry } from "../mastery-state";
 
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
-
-function courseFromId(nodeId: string): string {
-  return nodeId.split(".").slice(0, 2).join(".");
-}
-
-function makeComponent(componentId: string, nodeIds: string[]): EquivalenceComponent {
-  const courses = [...new Set(nodeIds.map(courseFromId))].sort();
-  return {
-    componentId,
-    nodeIds: [...nodeIds].sort(),
-    courses,
-    edges: [],
-  };
-}
 
 function makeEntry(
   nodeId: string,

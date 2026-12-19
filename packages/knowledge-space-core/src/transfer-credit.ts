@@ -14,6 +14,7 @@
 // imports — boundary lint enforces it.
 
 import { z } from "zod";
+import { CORE_ID_PATTERN } from "./schemas";
 import type { EquivalenceComponent } from "./cross-course-equivalence";
 import type { KnowledgeStateEntry } from "./mastery-state";
 
@@ -247,19 +248,124 @@ export function revertTransferMastery(entry: KnowledgeStateEntry): KnowledgeStat
 // ---------------------------------------------------------------------------
 
 /**
- * Compute the transfer credit for a target skill (FR1 + FR2).
- *
- * Pipeline:
- *   1. Resolve the skill to its equivalence component (`resolveEquivalenceComponent`).
- *   2. Merge `config` onto `TRANSFER_POLICY_DEFAULT` (parsed via `transferPolicySchema`).
- *   3. Reject components smaller than `minNodesForTransfer` (AD5).
- *   4. Aggregate component mastery (`aggregateComponentMastery`).
- *   5. Reject components with no contributing (evidenced) nodes.
- *   6. Apply the seed policy (`seedTransferMastery`).
- *   7. Pick the source course from non-target contributing nodes (AD9).
- *
- * Pure: does not mutate `components`, `state`, or `config` (AD13).
+ * Only a reviewed skill equivalence with two matching course labels can
+ * carry evidence. Generators use both short and fully qualified course IDs.
+ * The pair is unordered because equivalence is symmetric.
  */
+function isTransferLink(edge: EquivalenceComponent["edges"][number]): boolean {
+  if (
+    edge.type !== "equivalent_to" ||
+    (edge.reviewStatus !== "reviewed" && edge.reviewStatus !== "approved")
+  ) {
+    return false;
+  }
+  const courses = edge.metadata?.courses;
+  if (!Array.isArray(courses) || courses.length !== 2) return false;
+  const source = courseFromId(edge.sourceId);
+  const target = courseFromId(edge.targetId);
+  if (source === target) return false;
+  if (courses.includes(source) && courses.includes(target)) return true;
+  const [sourceDomain, sourceId] = source.split(".");
+  const [targetDomain, targetId] = target.split(".");
+  return sourceDomain === targetDomain && courses.includes(sourceId) && courses.includes(targetId);
+}
+
+function isUnitScore(value: number): boolean {
+  return Number.isFinite(value) && value >= 0 && value <= 1;
+}
+
+function isObservedEntry(
+  entry: KnowledgeStateEntry | undefined,
+  id: string,
+): entry is KnowledgeStateEntry {
+  return (
+    entry?.nodeId === id &&
+    (entry.state === "inProgress" || entry.state === "decaying" || entry.state === "mastered") &&
+    typeof entry.isProficient === "boolean" &&
+    isUnitScore(entry.mastery) &&
+    isUnitScore(entry.retention)
+  );
+}
+
+// lastUpdated is the time of the state calculation. Only an observation
+// can establish the order of learner evidence across courses.
+function latestObservation(entry: KnowledgeStateEntry): number | undefined {
+  if (!Array.isArray(entry.evidence)) return undefined;
+  let latest: number | undefined;
+  for (const ref of entry.evidence) {
+    const time = ref?.observedAt;
+    if (
+      typeof ref?.sourceId === "string" &&
+      ref.sourceId.trim() &&
+      typeof time === "number" &&
+      Number.isSafeInteger(time) &&
+      time >= 0 &&
+      (latest === undefined || time > latest)
+    )
+      latest = time;
+  }
+  return latest;
+}
+
+/**
+ * Resolve evidence once for either the eligibility gate or the credit seed.
+ * A candidate component can contain draft bridges and non-skill nodes.
+ * Walk only reviewed equivalences reachable from the requested skill.
+ */
+export function transferSourceMastery(
+  targetSkillId: string,
+  component: EquivalenceComponent,
+  state: Map<string, KnowledgeStateEntry>,
+) {
+  const neighbors = new Map<string, string[]>();
+  for (const id of component.nodeIds) {
+    const parts = id.split(".");
+    if (parts.length >= 4 && parts[2] === "skill" && CORE_ID_PATTERN.test(id)) {
+      neighbors.set(id, []);
+    }
+  }
+  for (const edge of component.edges) {
+    const from = neighbors.get(edge.sourceId);
+    const to = neighbors.get(edge.targetId);
+    if (!from || !to || !isTransferLink(edge)) continue;
+    from.push(edge.targetId);
+    to.push(edge.sourceId);
+  }
+
+  const reachable = new Set([targetSkillId]);
+  for (const id of reachable) {
+    for (const other of neighbors.get(id) ?? []) reachable.add(other);
+  }
+
+  const targetCourse = courseFromId(targetSkillId);
+  const sources = [...reachable].filter((id) => courseFromId(id) !== targetCourse);
+  const target = state.get(targetSkillId);
+  const targetFailureAt =
+    isObservedEntry(target, targetSkillId) && target.state === "inProgress" && !target.isProficient
+      ? latestObservation(target)
+      : undefined;
+  const entries: KnowledgeStateEntry[] = [];
+  for (const id of sources) {
+    const entry = state.get(id);
+    if (!isObservedEntry(entry, id)) continue;
+    if (targetFailureAt !== undefined) {
+      const observedAt = latestObservation(entry);
+      if (observedAt === undefined || observedAt <= targetFailureAt) continue;
+    }
+    entries.push(entry);
+  }
+  entries.sort((a, b) => b.mastery - a.mastery || a.nodeId.localeCompare(b.nodeId));
+  const mastery = entries.length
+    ? entries.reduce((sum, e) => sum + e.mastery, 0) / entries.length
+    : 0;
+  return {
+    size: 1 + sources.length,
+    mastery,
+    sourceCourse: mastery > 0 ? courseFromId(entries[0].nodeId) : undefined,
+  };
+}
+
+/** Discount and cap the evidence supplied by other courses (FR1 + FR2). */
 export function computeTransferCredit(
   targetSkillId: string,
   components: EquivalenceComponent[],
@@ -282,59 +388,15 @@ export function computeTransferCredit(
     ...(config ?? {}),
   });
 
-  if (component.nodeIds.length < merged.minNodesForTransfer) {
-    return noCredit();
-  }
-
-  const aggregate = aggregateComponentMastery(component, state);
-  if (aggregate.contributingNodeIds.length === 0) {
-    return noCredit();
-  }
-
-  const seededMastery = seedTransferMastery(aggregate.mastery, merged);
-
-  const targetCourse = courseFromId(targetSkillId);
-  const sourceNodeId = pickSourceNodeId(aggregate.contributingNodeIds, state, targetCourse);
-
+  const source = transferSourceMastery(targetSkillId, component, state);
+  if (source.size < merged.minNodesForTransfer || !source.sourceCourse) return noCredit();
   return {
     targetSkillId,
     applied: true,
-    seededMastery,
-    sourceCourse: courseFromId(sourceNodeId),
+    seededMastery: seedTransferMastery(source.mastery, merged),
+    sourceCourse: source.sourceCourse,
     componentId: component.componentId,
   };
-}
-
-/**
- * Pick the source-course node id from the contributing nodes, preferring the
- * highest-mastery non-target contributing node. Deterministic via a tie-break
- * on sorted node id.
- *
- * Returns the first contributing node id as a final fallback (should be
- * unreachable in practice since `contributingNodeIds.length > 0`; we only
- * reach this function after that check passes).
- */
-function pickSourceNodeId(
-  contributingNodeIds: readonly string[],
-  state: Map<string, KnowledgeStateEntry>,
-  targetCourse: string,
-): string {
-  const candidates: Array<{ id: string; mastery: number }> = [];
-  for (const id of contributingNodeIds) {
-    if (courseFromId(id) === targetCourse) continue;
-    candidates.push({ id, mastery: state.get(id)?.mastery ?? 0 });
-  }
-
-  if (candidates.length > 0) {
-    candidates.sort((a, b) => b.mastery - a.mastery || a.id.localeCompare(b.id));
-    return candidates[0].id;
-  }
-
-  // No non-target contributing node — fall back to the first contributing id
-  // by deterministic order. This branch is exercised when (pathologically)
-  // every contributing node happens to be in the target course.
-  const sorted = [...contributingNodeIds].sort();
-  return sorted[0];
 }
 
 /**
