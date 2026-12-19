@@ -11,8 +11,8 @@
 | `u01-p07` | `instruction` | `1.3` | `apc_1_3` | `curriculum/source/passwater/unit-1.md` |
 | `u01-p08` | `instruction` | `1.3` | `apc_1_3` | `curriculum/source/passwater/unit-1.md` |
 | `u01-p09` | `instruction` | `1.3` | `apc_1_3` | `curriculum/source/passwater/unit-1.md` |
-| `u01-p10` | `review` | `1.1-1.3` | `apc_1_1,apc_1_2,apc_1_3` | `curriculum/source/passwater/unit-1.md` |
-| `u01-p11` | `quiz` | `1.1-1.3` | `apc_1_1,apc_1_2,apc_1_3` | `curriculum/source/passwater/unit-1.md` |
+| `u01-p10` | `review` | `1.1-1.3` | `teacher-review` | `curriculum/source/passwater/unit-1.md` |
+| `u01-p11` | `quiz` | `1.1-1.3` | `teacher-review` | `curriculum/source/passwater/unit-1.md` |
 | `u01-p12` | `instruction` | `1.4` | `apc_1_4` | `curriculum/source/passwater/unit-1.md` |
 | `u01-p13` | `instruction` | `1.4` | `apc_1_4` | `curriculum/source/passwater/unit-1.md` |
 | `u01-p14` | `instruction` | `1.4` | `apc_1_4` | `curriculum/source/passwater/unit-1.md` |
@@ -21,8 +21,8 @@
 | `u01-p17` | `instruction` | `1.5` | `apc_1_5` | `curriculum/source/passwater/unit-1.md` |
 | `u01-p18` | `instruction` | `1.6` | `apc_1_6` | `curriculum/source/passwater/unit-1.md` |
 | `u01-p19` | `instruction` | `1.6` | `apc_1_6` | `curriculum/source/passwater/unit-1.md` |
-| `u01-p20` | `review` | `1.1-1.6` | `apc_1_1,apc_1_2,apc_1_3,apc_1_4,apc_1_5,apc_1_6` | `curriculum/source/passwater/unit-1.md` |
-| `u01-p21` | `test` | `1.1-1.6` | `apc_1_1,apc_1_2,apc_1_3,apc_1_4,apc_1_5,apc_1_6` | `curriculum/source/passwater/unit-1.md` |
+| `u01-p20` | `review` | `1.1-1.6` | `teacher-review` | `curriculum/source/passwater/unit-1.md` |
+| `u01-p21` | `test` | `1.1-1.6` | `teacher-review` | `curriculum/source/passwater/unit-1.md` |
 | `u01-p22` | `instruction` | `1.7` | `apc_1_7` | `curriculum/source/passwater/unit-1.md` |
 | `u01-p23` | `instruction` | `1.7` | `apc_1_7` | `curriculum/source/passwater/unit-1.md` |
 | `u01-p24` | `instruction` | `1.7` | `apc_1_7` | `curriculum/source/passwater/unit-1.md` |
@@ -38,8 +38,8 @@
 | `u01-p34` | `instruction` | `1.11` | `apc_1_11` | `curriculum/source/passwater/unit-1.md` |
 | `u01-p35` | `instruction` | `1.11` | `apc_1_11` | `curriculum/source/passwater/unit-1.md` |
 | `u01-p36` | `instruction` | `1.11` | `apc_1_11` | `curriculum/source/passwater/unit-1.md` |
-| `u01-p37` | `review` | `1.7-1.11` | `apc_1_7,apc_1_8,apc_1_9,apc_1_10,apc_1_11` | `curriculum/source/passwater/unit-1.md` |
-| `u01-p38` | `test` | `1.7-1.11` | `apc_1_7,apc_1_8,apc_1_9,apc_1_10,apc_1_11` | `curriculum/source/passwater/unit-1.md` |
+| `u01-p37` | `review` | `1.7-1.11` | `teacher-review` | `curriculum/source/passwater/unit-1.md` |
+| `u01-p38` | `test` | `1.7-1.11` | `teacher-review` | `curriculum/source/passwater/unit-1.md` |
 | `u01-p39` | `instruction` | `1.12` | `apc_1_12` | `curriculum/source/passwater/unit-1.md` |
 | `u01-p40` | `instruction` | `1.12` | `apc_1_12` | `curriculum/source/passwater/unit-1.md` |
 | `u01-p41` | `instruction` | `1.12` | `apc_1_12` | `curriculum/source/passwater/unit-1.md` |
@@ -48,8 +48,8 @@
 | `u01-p44` | `instruction` | `1.14` | `apc_1_14` | `curriculum/source/passwater/unit-1.md` |
 | `u01-p45` | `instruction` | `1.14` | `apc_1_14` | `curriculum/source/passwater/unit-1.md` |
 | `u01-p46` | `instruction` | `1.14` | `apc_1_14` | `curriculum/source/passwater/unit-1.md` |
-| `u01-p47` | `review` | `1.1-1.14` | `apc_1_1,apc_1_2,apc_1_3,apc_1_4,apc_1_5,apc_1_6,apc_1_7,apc_1_8,apc_1_9,apc_1_10,apc_1_11,apc_1_12,apc_1_13,apc_1_14` | `curriculum/source/passwater/unit-1.md` |
-| `u01-p48` | `test` | `1.1-1.14` | `apc_1_1,apc_1_2,apc_1_3,apc_1_4,apc_1_5,apc_1_6,apc_1_7,apc_1_8,apc_1_9,apc_1_10,apc_1_11,apc_1_12,apc_1_13,apc_1_14` | `curriculum/source/passwater/unit-1.md` |
+| `u01-p47` | `review` | `1.1-1.14` | `teacher-review` | `curriculum/source/passwater/unit-1.md` |
+| `u01-p48` | `test` | `1.1-1.14` | `teacher-review` | `curriculum/source/passwater/unit-1.md` |
 | `u02-p01` | `instruction` | `2.1` | `apc_2_1` | `curriculum/source/passwater/unit-2.md` |
 | `u02-p02` | `instruction` | `2.1` | `apc_2_1` | `curriculum/source/passwater/unit-2.md` |
 | `u02-p03` | `instruction` | `2.2` | `apc_2_2` | `curriculum/source/passwater/unit-2.md` |
@@ -59,7 +59,7 @@
 | `u02-p07` | `instruction` | `2.4` | `apc_2_4` | `curriculum/source/passwater/unit-2.md` |
 | `u02-p08` | `instruction` | `2.1` | `apc_2_1` | `curriculum/source/passwater/unit-2.md` |
 | `u02-p09` | `instruction` | `2.2` | `apc_2_2` | `curriculum/source/passwater/unit-2.md` |
-| `u02-p10` | `quiz` | `2.1` | `apc_2_1` | `curriculum/source/passwater/unit-2.md` |
+| `u02-p10` | `quiz` | `2.1–2.4` | `teacher-review` | `curriculum/source/passwater/unit-2.md` |
 | `u02-p11` | `instruction` | `2.5` | `apc_2_5` | `curriculum/source/passwater/unit-2.md` |
 | `u02-p12` | `instruction` | `2.5` | `apc_2_5` | `curriculum/source/passwater/unit-2.md` |
 | `u02-p13` | `instruction` | `2.6` | `apc_2_6` | `curriculum/source/passwater/unit-2.md` |
@@ -69,7 +69,7 @@
 | `u02-p17` | `instruction` | `2.8` | `apc_2_8` | `curriculum/source/passwater/unit-2.md` |
 | `u02-p18` | `instruction` | `2.8` | `apc_2_8` | `curriculum/source/passwater/unit-2.md` |
 | `u02-p19` | `instruction` | `2.8` | `apc_2_8` | `curriculum/source/passwater/unit-2.md` |
-| `u02-p20` | `test` | `2.5` | `apc_2_5` | `curriculum/source/passwater/unit-2.md` |
+| `u02-p20` | `test` | `2.5–2.8` | `teacher-review` | `curriculum/source/passwater/unit-2.md` |
 | `u02-p21` | `instruction` | `2.9` | `apc_2_9` | `curriculum/source/passwater/unit-2.md` |
 | `u02-p22` | `instruction` | `2.9` | `apc_2_9` | `curriculum/source/passwater/unit-2.md` |
 | `u02-p23` | `instruction` | `2.9` | `apc_2_9` | `curriculum/source/passwater/unit-2.md` |
@@ -83,7 +83,7 @@
 | `u02-p31` | `instruction` | `2.13` | `apc_2_13` | `curriculum/source/passwater/unit-2.md` |
 | `u02-p32` | `instruction` | `2.9` | `apc_2_9` | `curriculum/source/passwater/unit-2.md` |
 | `u02-p33` | `instruction` | `2.10` | `apc_2_10` | `curriculum/source/passwater/unit-2.md` |
-| `u02-p34` | `test` | `2.9` | `apc_2_9` | `curriculum/source/passwater/unit-2.md` |
+| `u02-p34` | `test` | `2.9–2.13` | `teacher-review` | `curriculum/source/passwater/unit-2.md` |
 | `u02-p35` | `instruction` | `2.14` | `apc_2_14` | `curriculum/source/passwater/unit-2.md` |
 | `u02-p36` | `instruction` | `2.14` | `apc_2_14` | `curriculum/source/passwater/unit-2.md` |
 | `u02-p37` | `instruction` | `2.14` | `apc_2_14` | `curriculum/source/passwater/unit-2.md` |
@@ -94,9 +94,9 @@
 | `u02-p42` | `instruction` | `2.1` | `apc_2_1` | `curriculum/source/passwater/unit-2.md` |
 | `u02-p43` | `instruction` | `2.1` | `apc_2_1` | `curriculum/source/passwater/unit-2.md` |
 | `u02-p44` | `instruction` | `2.1` | `apc_2_1` | `curriculum/source/passwater/unit-2.md` |
-| `u02-p45` | `review` | `2.1` | `apc_2_1` | `curriculum/source/passwater/unit-2.md` |
-| `u02-p46` | `ap_task_model` | `2.1` | `apc_2_1` | `curriculum/source/passwater/unit-2.md` |
-| `u02-p47` | `test` | `2.1` | `apc_2_1` | `curriculum/source/passwater/unit-2.md` |
+| `u02-p45` | `review` | `2.1–2.15` | `teacher-review` | `curriculum/source/passwater/unit-2.md` |
+| `u02-p46` | `ap_task_model` | `2.1–2.15` | `teacher-review` | `curriculum/source/passwater/unit-2.md` |
+| `u02-p47` | `test` | `2.1–2.15` | `teacher-review` | `curriculum/source/passwater/unit-2.md` |
 | `u03-p01` | `instruction` | `3.1` | `apc_3_1` | `curriculum/source/passwater/unit-3.md` |
 | `u03-p02` | `instruction` | `3.1` | `apc_3_1` | `curriculum/source/passwater/unit-3.md` |
 | `u03-p03` | `instruction` | `3.1` | `apc_3_1` | `curriculum/source/passwater/unit-3.md` |
@@ -106,8 +106,9 @@
 | `u03-p07` | `instruction` | `3.3` | `apc_3_3` | `curriculum/source/passwater/unit-3.md` |
 | `u03-p08` | `instruction` | `3.3` | `apc_3_3` | `curriculum/source/passwater/unit-3.md` |
 | `u03-p09` | `instruction` | `3.4` | `apc_3_4` | `curriculum/source/passwater/unit-3.md` |
-| `u03-p10` | `instruction` | `3.4` | `apc_3_4` | `curriculum/source/passwater/unit-3.md` |
+| `u03-p10` | `instruction` | `3.5` | `apc_3_4` | `curriculum/source/passwater/unit-3.md` |
 | `u03-p11` | `instruction` | `3.5` | `apc_3_5` | `curriculum/source/passwater/unit-3.md` |
+| `u03-p12` | `quiz` | `3.1–3.3` | `teacher-review` | `curriculum/source/passwater/unit-3.md` |
 | `u03-p13` | `instruction` | `3.1–3.5` | `apc_3_1` | `curriculum/source/passwater/unit-3.md` |
 | `u03-p14` | `instruction` | `3.6` | `apc_3_6` | `curriculum/source/passwater/unit-3.md` |
 | `u03-p15` | `instruction` | `3.6` | `apc_3_6` | `curriculum/source/passwater/unit-3.md` |
@@ -117,6 +118,7 @@
 | `u03-p19` | `instruction` | `3.1–3.7` | `apc_3_1` | `curriculum/source/passwater/unit-3.md Worksheets D2, D3, E, F` |
 | `u03-p20` | `instruction` | `3.1–3.7` | `apc_3_1` | `curriculum/source/passwater/unit-3.md Worksheets C, G` |
 | `u03-p21` | `instruction` | `3.4–3.7` | `apc_3_4` | `curriculum/source/passwater/unit-3.md` |
+| `u03-p22` | `test` | `3.4–3.7` | `teacher-review` | `curriculum/source/passwater/unit-3.md` |
 | `u03-p23` | `instruction` | `3.8` | `apc_3_8` | `curriculum/source/passwater/unit-3.md` |
 | `u03-p24` | `instruction` | `3.8` | `apc_3_8` | `curriculum/source/passwater/unit-3.md` |
 | `u03-p25` | `instruction` | `3.9` | `apc_3_9` | `curriculum/source/passwater/unit-3.md` |
@@ -124,11 +126,13 @@
 | `u03-p27` | `instruction` | `3.10` | `apc_3_10` | `curriculum/source/passwater/unit-3.md` |
 | `u03-p28` | `instruction` | `3.10` | `apc_3_10` | `curriculum/source/passwater/unit-3.md` |
 | `u03-p29` | `instruction` | `3.8–3.10` | `apc_3_8` | `curriculum/source/passwater/unit-3.md` |
+| `u03-p30` | `test` | `3.8–3.10` | `teacher-review` | `curriculum/source/passwater/unit-3.md` |
 | `u03-p31` | `instruction` | `3.11` | `apc_3_11` | `curriculum/source/passwater/unit-3.md` |
 | `u03-p32` | `instruction` | `3.11` | `apc_3_11` | `curriculum/source/passwater/unit-3.md` |
 | `u03-p33` | `instruction` | `3.12` | `apc_3_12` | `curriculum/source/passwater/unit-3.md` |
 | `u03-p34` | `instruction` | `3.12` | `apc_3_12` | `curriculum/source/passwater/unit-3.md` |
 | `u03-p35` | `instruction` | `3.8–3.12` | `apc_3_12` | `curriculum/source/passwater/unit-3.md` |
+| `u03-p36` | `test` | `3.8–3.12` | `teacher-review` | `curriculum/source/passwater/unit-3.md` |
 | `u03-p37` | `instruction` | `3.13` | `apc_3_13` | `curriculum/source/passwater/unit-3.md` |
 | `u03-p38` | `instruction` | `3.13` | `apc_3_13` | `curriculum/source/passwater/unit-3.md` |
 | `u03-p39` | `instruction` | `3.14` | `apc_3_14` | `curriculum/source/passwater/unit-3.md` |
@@ -138,6 +142,8 @@
 | `u03-p43` | `instruction` | `3.13–3.15` | `apc_3_13` | `curriculum/source/passwater/unit-3.md` |
 | `u03-p44` | `instruction` | `3.13–3.15` | `apc_3_13` | `curriculum/source/passwater/unit-3.md` |
 | `u03-p45` | `instruction` | `3.1–3.15` | `apc_3_1` | `curriculum/source/passwater/unit-3.md` |
+| `u03-p46` | `ap_task_model` | `3.1–3.12` | `teacher-review` | `curriculum/source/passwater/unit-3.md` |
+| `u03-p47` | `test` | `3.1–3.15` | `teacher-review` | `curriculum/source/passwater/unit-3.md` |
 | `u04-p01` | `instruction` | `4.1` | `u04_4_1` | `CED-only` |
 | `u04-p02` | `instruction` | `4.1` | `u04_4_1` | `CED-only` |
 | `u04-p03` | `instruction` | `4.2` | `u04_4_2` | `CED-only` |
@@ -146,6 +152,7 @@
 | `u04-p06` | `instruction` | `4.3` | `u04_4_3` | `CED-only` |
 | `u04-p07` | `instruction` | `4.4` | `u04_4_4` | `CED-only` |
 | `u04-p08` | `instruction` | `4.4` | `u04_4_4` | `CED-only` |
+| `u04-p09` | `quiz` | `4.1–4.4` | `teacher-review` | `CED-only` |
 | `u04-p10` | `instruction` | `4.5` | `u04_4_5` | `CED-only` |
 | `u04-p11` | `instruction` | `4.5` | `u04_4_5` | `CED-only` |
 | `u04-p12` | `instruction` | `4.6` | `u04_4_6` | `CED-only` |
@@ -153,6 +160,7 @@
 | `u04-p14` | `instruction` | `4.6` | `u04_4_6` | `CED-only` |
 | `u04-p15` | `instruction` | `4.7` | `u04_4_7` | `CED-only` |
 | `u04-p16` | `instruction` | `4.7` | `u04_4_7` | `CED-only` |
+| `u04-p17` | `test` | `4.5–4.7` | `teacher-review` | `CED-only` |
 | `u04-p18` | `instruction` | `4.8` | `u04_4_8` | `CED-only` |
 | `u04-p19` | `instruction` | `4.8` | `u04_4_8` | `CED-only` |
 | `u04-p20` | `instruction` | `4.9` | `u04_4_9` | `CED-only` |
@@ -166,5 +174,7 @@
 | `u04-p28` | `instruction` | `4.12` | `u04_4_12` | `CED-only` |
 | `u04-p29` | `instruction` | `4.13` | `u04_4_13` | `CED-only` |
 | `u04-p30` | `instruction` | `4.13` | `u04_4_13` | `CED-only` |
+| `u04-p31` | `test` | `4.10–4.13` | `teacher-review` | `CED-only` |
 | `u04-p32` | `instruction` | `4.14` | `u04_4_14` | `CED-only` |
 | `u04-p33` | `instruction` | `4.14` | `u04_4_14` | `CED-only` |
+| `u04-p34` | `test` | `4.1–4.14` | `teacher-review` | `CED-only` |

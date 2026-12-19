@@ -92,7 +92,21 @@ write(
 
 | Period | Day Type | CED Topic | familyKey | Source |
 |--------|----------|-----------|-----------|--------|
-${unitPackages.flatMap((pkg) => pkg.periods.filter((period) => period.cedTopic).map((period) => `| \`${period.periodId}\` | \`${period.dayType}\` | \`${period.cedTopic.id}\` | \`${period.problemFamily ?? "teacher-review"}\` | \`${period.passwaterSource ?? pkg.sourcePriority.at(-1)}\` |`)).join("\n")}
+${unitPackages
+  .flatMap((pkg) =>
+    pkg.periods.map((period) => {
+      const scope = period.nonInstructionArtifact?.cedScope ?? period.cedTopic?.id;
+      const family = period.dayType === "instruction" ? period.problemFamily : "teacher-review";
+      const source =
+        period.nonInstructionArtifact?.source ??
+        period.passwaterSource ??
+        pkg.sourcePriority.at(-1);
+      if (!scope || !family || !source)
+        throw Error("Missing course map data for " + period.periodId);
+      return `| \`${period.periodId}\` | \`${period.dayType}\` | \`${scope}\` | \`${family}\` | \`${source}\` |`;
+    }),
+  )
+  .join("\n")}
 `,
 );
 

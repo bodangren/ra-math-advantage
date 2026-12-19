@@ -355,29 +355,7 @@
       "unit": 2,
       "period": 10,
       "dayType": "quiz",
-      "cedTopic": {
-        "id": "2.1",
-        "title": "Change in Arithmetic and Geometric Sequences",
-        "source": "curriculum/source/college-board/ced-topic-index.json",
-        "errata": "curriculum/source/college-board/clarification-guidance.md",
-        "examStatus": "assessed-on-ap-exam"
-      },
-      "competencyTarget": {
-        "learningObjectiveFamily": "2.1.A",
-        "essentialKnowledgeFamily": "2.1.A.*",
-        "mathematicalPractices": [
-          "1.A",
-          "1.B",
-          "1.C",
-          "2.A",
-          "2.B",
-          "3.A",
-          "3.B",
-          "3.C"
-        ]
-      },
       "passwaterSource": "curriculum/source/passwater/unit-2.md",
-      "problemFamily": "apc_2_1",
       "nonInstructionArtifact": {
         "artifactType": "quiz",
         "source": "curriculum/source/passwater/unit-2.md",
@@ -720,29 +698,7 @@
       "unit": 2,
       "period": 20,
       "dayType": "test",
-      "cedTopic": {
-        "id": "2.5",
-        "title": "Exponential Function Context and Data Modeling",
-        "source": "curriculum/source/college-board/ced-topic-index.json",
-        "errata": "curriculum/source/college-board/clarification-guidance.md",
-        "examStatus": "assessed-on-ap-exam"
-      },
-      "competencyTarget": {
-        "learningObjectiveFamily": "2.5.A",
-        "essentialKnowledgeFamily": "2.5.A.*",
-        "mathematicalPractices": [
-          "1.A",
-          "1.B",
-          "1.C",
-          "2.A",
-          "2.B",
-          "3.A",
-          "3.B",
-          "3.C"
-        ]
-      },
       "passwaterSource": "curriculum/source/passwater/unit-2.md",
-      "problemFamily": "apc_2_5",
       "nonInstructionArtifact": {
         "artifactType": "test",
         "source": "curriculum/source/passwater/unit-2.md",
@@ -1249,29 +1205,7 @@
       "unit": 2,
       "period": 34,
       "dayType": "test",
-      "cedTopic": {
-        "id": "2.9",
-        "title": "Logarithmic Expressions",
-        "source": "curriculum/source/college-board/ced-topic-index.json",
-        "errata": "curriculum/source/college-board/clarification-guidance.md",
-        "examStatus": "assessed-on-ap-exam"
-      },
-      "competencyTarget": {
-        "learningObjectiveFamily": "2.9.A",
-        "essentialKnowledgeFamily": "2.9.A.*",
-        "mathematicalPractices": [
-          "1.A",
-          "1.B",
-          "1.C",
-          "2.A",
-          "2.B",
-          "3.A",
-          "3.B",
-          "3.C"
-        ]
-      },
       "passwaterSource": "curriculum/source/passwater/unit-2.md",
-      "problemFamily": "apc_2_9",
       "nonInstructionArtifact": {
         "artifactType": "test",
         "source": "curriculum/source/passwater/unit-2.md",
@@ -1664,29 +1598,7 @@
       "unit": 2,
       "period": 45,
       "dayType": "review",
-      "cedTopic": {
-        "id": "2.1",
-        "title": "Change in Arithmetic and Geometric Sequences",
-        "source": "curriculum/source/college-board/ced-topic-index.json",
-        "errata": "curriculum/source/college-board/clarification-guidance.md",
-        "examStatus": "assessed-on-ap-exam"
-      },
-      "competencyTarget": {
-        "learningObjectiveFamily": "2.1.A",
-        "essentialKnowledgeFamily": "2.1.A.*",
-        "mathematicalPractices": [
-          "1.A",
-          "1.B",
-          "1.C",
-          "2.A",
-          "2.B",
-          "3.A",
-          "3.B",
-          "3.C"
-        ]
-      },
       "passwaterSource": "curriculum/source/passwater/unit-2.md",
-      "problemFamily": "apc_2_1",
       "nonInstructionArtifact": {
         "artifactType": "review",
         "source": "curriculum/source/passwater/unit-2.md",
@@ -1699,29 +1611,7 @@
       "unit": 2,
       "period": 46,
       "dayType": "ap_task_model",
-      "cedTopic": {
-        "id": "2.1",
-        "title": "Change in Arithmetic and Geometric Sequences",
-        "source": "curriculum/source/college-board/ced-topic-index.json",
-        "errata": "curriculum/source/college-board/clarification-guidance.md",
-        "examStatus": "assessed-on-ap-exam"
-      },
-      "competencyTarget": {
-        "learningObjectiveFamily": "2.1.A",
-        "essentialKnowledgeFamily": "2.1.A.*",
-        "mathematicalPractices": [
-          "1.A",
-          "1.B",
-          "1.C",
-          "2.A",
-          "2.B",
-          "3.A",
-          "3.B",
-          "3.C"
-        ]
-      },
       "passwaterSource": "curriculum/source/passwater/unit-2.md",
-      "problemFamily": "apc_2_1",
       "nonInstructionArtifact": {
         "artifactType": "ap_task_model",
         "source": "curriculum/source/passwater/unit-2.md",
@@ -1734,29 +1624,7 @@
       "unit": 2,
       "period": 47,
       "dayType": "test",
-      "cedTopic": {
-        "id": "2.1",
-        "title": "Change in Arithmetic and Geometric Sequences",
-        "source": "curriculum/source/college-board/ced-topic-index.json",
-        "errata": "curriculum/source/college-board/clarification-guidance.md",
-        "examStatus": "assessed-on-ap-exam"
-      },
-      "competencyTarget": {
-        "learningObjectiveFamily": "2.1.A",
-        "essentialKnowledgeFamily": "2.1.A.*",
-        "mathematicalPractices": [
-          "1.A",
-          "1.B",
-          "1.C",
-          "2.A",
-          "2.B",
-          "3.A",
-          "3.B",
-          "3.C"
-        ]
-      },
       "passwaterSource": "curriculum/source/passwater/unit-2.md",
-      "problemFamily": "apc_2_1",
       "nonInstructionArtifact": {
         "artifactType": "test",
         "source": "curriculum/source/passwater/unit-2.md",

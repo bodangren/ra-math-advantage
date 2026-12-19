@@ -115,3 +115,19 @@ describe('AP Precalculus implementation bridge artifacts', () => {
     expect(audit.checks.every((check) => check.status === 'pass')).toBe(true);
   });
 });
+
+it("maps every course day and keeps assessment ranges separate from single skills", () => {
+  const lines = read("practice/course-plan-map.md").split("\n").filter(row => row.startsWith("| `u"));
+  expect(lines).toHaveLength(176);
+  for (let unit = 1; unit <= 4; unit++) {
+    const { periods } = readJson<{
+      periods: Array<{periodId: string; dayType: string; nonInstructionArtifact?: {cedScope?: string}}>;
+    }>("implementation/class-period-packages/unit-" + unit + ".json");
+    for (const day of periods) {
+      const matches = lines.filter(row => row.includes("`" + day.periodId + "`"));
+      expect(matches).toHaveLength(1);
+      const scope = day.nonInstructionArtifact?.cedScope;
+      if (scope) expect(matches[0]).toContain("`" + scope + "` | `teacher-review`");
+    }
+  }
+});

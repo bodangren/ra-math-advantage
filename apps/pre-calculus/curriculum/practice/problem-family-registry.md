@@ -21,7 +21,7 @@
 | `apc_2_3` | 2 | `2.3` | Exponential Functions | planned | Source-backed by CED and Passwater Unit 2. |
 | `apc_2_4` | 2 | `2.4` | Exponential Function Manipulation | planned | Source-backed by CED and Passwater Unit 2. |
 | `apc_2_5` | 2 | `2.5` | Exponential Function Context and Data Modeling | planned | Source-backed by CED and Passwater Unit 2. |
-| `apc_2_6` | 2 | `2.6` | Competing Function Model Validation | planned | Source-backed by CED and Passwater Unit 2. |
+| `apc_2_6` | 2 | `2.6` | Competing Function Model Validation, Problem 2 | planned | Source-backed by CED and Passwater Unit 2. |
 | `apc_2_7` | 2 | `2.7` | Function Composition | planned | Source-backed by CED and Passwater Unit 2. |
 | `apc_2_8` | 2 | `2.8` | Inverse Functions | planned | Source-backed by CED and Passwater Unit 2. |
 | `apc_2_9` | 2 | `2.9` | Logarithmic Expressions | planned | Source-backed by CED and Passwater Unit 2. |
@@ -39,7 +39,7 @@
 | `apc_3_6` | 3 | `3.6` | Sinusoidal Function Transformations | planned | Source-backed by CED and Passwater Unit 3. |
 | `apc_3_7` | 3 | `3.7` | Sinusoidal Function Context and Data Modeling | planned | Source-backed by CED and Passwater Unit 3. |
 | `apc_3_8` | 3 | `3.8` | The Tangent Function | planned | Source-backed by CED and Passwater Unit 3. |
-| `apc_3_9` | 3 | `3.9` | Inverse Trigonometric Functions | planned | Source-backed by CED and Passwater Unit 3. |
+| `apc_3_9` | 3 | `3.9` | Inverse trigonometric values and compositions only | planned | Source-backed by CED and Passwater Unit 3. |
 | `apc_3_10` | 3 | `3.10` | Trigonometric Equations and Inequalities | planned | Source-backed by CED and Passwater Unit 3. |
 | `apc_3_11` | 3 | `3.11` | The Secant, Cosecant, and Cotangent Functions | planned | Source-backed by CED and Passwater Unit 3. |
 | `apc_3_12` | 3 | `3.12` | Equivalent Representations of Trigonometric Functions | planned | Source-backed by CED and Passwater Unit 3. |
