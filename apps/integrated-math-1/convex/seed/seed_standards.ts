@@ -662,6 +662,56 @@ export const seedStandards = internalMutation({
         category: "Statistics",
         isActive: true,
       },
+      {
+        code: "N-Q.A.3",
+        description: "Choose an appropriate degree of accuracy for the limits of a measurement.",
+        studentFriendlyDescription:
+          "I can use the precision of a measurement to decide how many digits to report.",
+        category: "Number and Quantity",
+        isActive: true,
+      },
+      {
+        code: "F-BF.B.4a",
+        description:
+          "Solve a simple invertible function equation for the input. Write the inverse function.",
+        studentFriendlyDescription: "I can express the input of a function in terms of its output.",
+        category: "Functions",
+        isActive: true,
+      },
+      {
+        code: "8.G.B.8",
+        description:
+          "Calculate the distance between two points on a coordinate plane with the Pythagorean theorem.",
+        studentFriendlyDescription:
+          "I can use horizontal and vertical distances to find the length of a segment.",
+        category: "Geometry",
+        isActive: true,
+      },
+      {
+        code: "7.G.B.5",
+        description:
+          "Write and solve equations for unknown angles using adjacent, vertical, complementary or supplementary angles.",
+        studentFriendlyDescription: "I can use angle relationships to write and solve an equation.",
+        category: "Geometry",
+        isActive: true,
+      },
+      {
+        code: "6.G.A.4",
+        description:
+          "Represent a solid with a net of rectangles and triangles. Use the net to calculate surface area.",
+        studentFriendlyDescription: "I can draw a net and add the areas of its faces.",
+        category: "Geometry",
+        isActive: true,
+      },
+      {
+        code: "G-SRT.B.5",
+        description:
+          "Use triangle congruence and similarity criteria to solve problems and prove geometric relationships.",
+        studentFriendlyDescription:
+          "I can use a triangle criterion to prove that sides or angles have equal measures.",
+        category: "Geometry",
+        isActive: true,
+      },
     ];
 
     const results: { code: string; id: string }[] = [];

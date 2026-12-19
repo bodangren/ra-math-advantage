@@ -6,17 +6,17 @@ interface SeedLessonStandard {
   isPrimary: boolean;
 }
 
-const module2LessonStandards: SeedLessonStandard[] = [
+export const module2LessonStandards: SeedLessonStandard[] = [
   { lessonSlug: "module-2-lesson-1", standardCode: "A-CED.A.1", isPrimary: true },
   { lessonSlug: "module-2-lesson-1", standardCode: "A-CED.A.2", isPrimary: false },
-  { lessonSlug: "module-2-lesson-2", standardCode: "8.EE.C.7", isPrimary: true },
-  { lessonSlug: "module-2-lesson-2", standardCode: "7.EE.B.3", isPrimary: false },
+  { lessonSlug: "module-2-lesson-2", standardCode: "A-REI.B.3", isPrimary: true },
+  { lessonSlug: "module-2-lesson-2", standardCode: "8.EE.C.7", isPrimary: false },
   { lessonSlug: "module-2-lesson-3", standardCode: "A-REI.B.3", isPrimary: true },
   { lessonSlug: "module-2-lesson-3", standardCode: "A-CED.A.4", isPrimary: false },
   { lessonSlug: "module-2-lesson-4", standardCode: "A-REI.B.3", isPrimary: true },
   { lessonSlug: "module-2-lesson-4", standardCode: "A-REI.A.1", isPrimary: false },
-  { lessonSlug: "module-2-lesson-5", standardCode: "A-REI.A.1", isPrimary: true },
-  { lessonSlug: "module-2-lesson-5", standardCode: "A-CED.A.1", isPrimary: false },
+  { lessonSlug: "module-2-lesson-5", standardCode: "A-CED.A.1", isPrimary: true },
+  { lessonSlug: "module-2-lesson-5", standardCode: "A-REI.B.3", isPrimary: false },
   { lessonSlug: "module-2-lesson-6", standardCode: "A-CED.A.1", isPrimary: true },
   { lessonSlug: "module-2-lesson-6", standardCode: "7.EE.B.3", isPrimary: false },
   { lessonSlug: "module-2-lesson-7", standardCode: "A-CED.A.4", isPrimary: true },
@@ -35,8 +35,8 @@ export const seedModule2LessonStandards = internalMutation({
 
       const lessonVersion = await ctx.db
         .query("lesson_versions")
-        .withIndex("by_lesson", (q) => q.eq("lessonId", lesson._id))
-        .first();
+        .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lesson._id).eq("version", 1))
+        .unique();
       if (!lessonVersion) continue;
 
       const standard = await ctx.db

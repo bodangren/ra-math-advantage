@@ -6,42 +6,16 @@ interface LessonStandardLink {
   isPrimary: boolean;
 }
 
-const module14LessonStandards: LessonStandardLink[] = [
-  {
-    lessonSlug: "module-14-lesson-1",
-    standardCode: "8.G.A.5",
-    isPrimary: true,
-  },
-  {
-    lessonSlug: "module-14-lesson-2",
-    standardCode: "G-CO.B.6",
-    isPrimary: true,
-  },
-  {
-    lessonSlug: "module-14-lesson-3",
-    standardCode: "G-CO.B.7",
-    isPrimary: true,
-  },
-  {
-    lessonSlug: "module-14-lesson-4",
-    standardCode: "G-CO.B.8",
-    isPrimary: true,
-  },
-  {
-    lessonSlug: "module-14-lesson-5",
-    standardCode: "G-CO.C.9",
-    isPrimary: true,
-  },
-  {
-    lessonSlug: "module-14-lesson-6",
-    standardCode: "G-CO.C.10",
-    isPrimary: true,
-  },
-  {
-    lessonSlug: "module-14-lesson-7",
-    standardCode: "G-GPE.B.4",
-    isPrimary: true,
-  },
+export const module14LessonStandards: LessonStandardLink[] = [
+  { lessonSlug: "module-14-lesson-1", standardCode: "8.G.A.5", isPrimary: false },
+  { lessonSlug: "module-14-lesson-2", standardCode: "G-CO.B.7", isPrimary: false },
+  { lessonSlug: "module-14-lesson-3", standardCode: "G-SRT.B.5", isPrimary: true },
+  { lessonSlug: "module-14-lesson-3", standardCode: "G-CO.B.8", isPrimary: false },
+  { lessonSlug: "module-14-lesson-4", standardCode: "G-SRT.B.5", isPrimary: true },
+  { lessonSlug: "module-14-lesson-4", standardCode: "G-CO.B.8", isPrimary: false },
+  { lessonSlug: "module-14-lesson-5", standardCode: "G-SRT.B.5", isPrimary: true },
+  { lessonSlug: "module-14-lesson-6", standardCode: "G-CO.C.10", isPrimary: true },
+  { lessonSlug: "module-14-lesson-7", standardCode: "G-GPE.B.4", isPrimary: true },
 ];
 
 export const seedModule14LessonStandards = internalMutation({
@@ -73,8 +47,8 @@ export const seedModule14LessonStandards = internalMutation({
 
         const lessonVersion = await ctx.db
           .query("lesson_versions")
-          .withIndex("by_lesson", (q) => q.eq("lessonId", lesson._id))
-          .first();
+          .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lesson._id).eq("version", 1))
+          .unique();
 
         if (!lessonVersion) {
           results.push({

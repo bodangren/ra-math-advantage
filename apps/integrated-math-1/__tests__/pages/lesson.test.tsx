@@ -200,3 +200,17 @@ it("checks the contributing step, tries a fresh question and returns to the orig
     vi.unstubAllGlobals();
   }
 });
+
+it("describes a mathematical practice without claiming content mastery for formal logic", async () => {
+  const slug = "module-12-lesson-3";
+  mocks.query.mockResolvedValueOnce({
+    title: "Deductive Reasoning",
+    version: 1,
+    staff: false,
+    standards: [],
+    phases: [],
+  });
+  render(await Lesson({ params: Promise.resolve({ slug }) }));
+  expect(screen.getByText(/Common Core mathematical practice MP3/)).toBeVisible();
+  expect(screen.queryByText("G-CO.A.2")).toBeNull();
+});

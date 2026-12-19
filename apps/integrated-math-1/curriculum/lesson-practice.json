@@ -1621,7 +1621,8 @@
         "hint": "Pair P with each other point once.",
         "explanation": "There are eight other points. Each pair with P needs its own line."
       }
-    }
+    },
+    "mathematicalPractice": "MP3. Distinguish a conclusion from an assumption. Explain how a rule justifies the conclusion."
   },
   "module-10-lesson-2": {
     "title": "Points, Lines, and Planes",
@@ -1650,7 +1651,8 @@
         "hint": "Count the original line first. Then join P to each point on it.",
         "explanation": "The first five points give one line. P gives five other lines, for a total of six."
       }
-    }
+    },
+    "mathematicalPractice": "MP6. Name each point, line and plane precisely. Describe where they intersect."
   },
   "module-10-lesson-3": {
     "title": "Line Segments",
@@ -2056,7 +2058,8 @@
         "hint": "Try positive integers in order. Look for an output with more than two factors.",
         "explanation": "The first outputs are 2, 5 and 10. Since 10 = 2 × 5, the first counterexample is n = 3."
       }
-    }
+    },
+    "mathematicalPractice": "MP3. Use a counterexample to test a conjecture."
   },
   "module-12-lesson-2": {
     "title": "Statements, Conditionals, and Biconditionals",
@@ -2085,7 +2088,8 @@
         "hint": "Reverse the two conditions. Look for a number that meets only the new hypothesis.",
         "explanation": "The converse starts with a multiple of 5. The number 5 meets that condition and fails divisibility by 20."
       }
-    }
+    },
+    "mathematicalPractice": "MP3. Decide whether a statement and its converse hold. Explain your answer."
   },
   "module-12-lesson-3": {
     "title": "Deductive Reasoning",
@@ -2114,7 +2118,8 @@
         "hint": "Apply both rules in order to find the limit for the silver ticket.",
         "explanation": "A silver ticket admits 15 people because it is a group ticket. Six places remain after 9 enter."
       }
-    }
+    },
+    "mathematicalPractice": "MP3. Decide whether each conclusion follows from the given statements."
   },
   "module-12-lesson-4": {
     "title": "Writing Proofs",
@@ -2143,7 +2148,8 @@
         "hint": "Leave out one point at a time. Check what would happen if two triples gave the same plane.",
         "explanation": "No three points can be collinear or all four would be coplanar. Each of the four triples gives a different plane because no plane contains all four points."
       }
-    }
+    },
+    "mathematicalPractice": "MP3. Give a reason for each step of the proof."
   },
   "module-12-lesson-5": {
     "title": "Proving Segment Relationships",
@@ -2172,7 +2178,8 @@
         "hint": "Substitute the given equal length for QS. Then remove QR.",
         "explanation": "QS = 28 m. Segment addition gives RS = QS − QR = 28 − 11 = 17 m."
       }
-    }
+    },
+    "mathematicalPractice": "MP3. Explain how segment addition proves the claim."
   },
   "module-12-lesson-6": {
     "title": "Proving Angle Relationships",
@@ -2462,7 +2469,8 @@
         "hint": "Find the interior angle of one octagon. Subtract both octagon angles from a full turn.",
         "explanation": "Each octagon contributes (8 − 2) × 180° ÷ 8 = 135°. That leaves 360° − 270° = 90°."
       }
-    }
+    },
+    "mathematicalPractice": "MP7. Use the angles at one vertex to determine whether a pattern can tile the plane."
   },
   "module-13-lesson-6": {
     "title": "Symmetry",
@@ -2525,9 +2533,9 @@
   "module-14-lesson-2": {
     "title": "Congruent Triangles",
     "paper": {
-      "prompt": "Triangle ABC is congruent to triangle QRP in that order. AB = 2x + 3 cm, QR = 17 cm, angle A = 48° and angle P = 62°. Find x and angle R. Write a correct congruence statement starting with triangle CAB. Explain the order.",
-      "solution": "A corresponds to Q, B to R and C to P. Thus 2x + 3 = 17 gives x = 7. Angle Q measures 48°, so angle R measures 180° − 48° − 62° = 70°. The matching order gives triangle CAB congruent to triangle PQR.",
-      "criteria": "Check all three matches before the calculations. The first vertex in the new statement must correspond to C."
+      "prompt": "Triangle ABC is congruent to triangle QRP in that order. AB = 2x + 3 cm, QR = 17 cm, angle A = 48° and angle P = 62°. Find x and angle R. Write a correct congruence statement starting with triangle CAB. Explain the order. Explain why a rigid motion from ABC to QRP preserves each match. Conversely, if all corresponding sides and angles agree, describe how to align the triangles.",
+      "solution": "A corresponds to Q, B to R and C to P. Thus 2x + 3 = 17 gives x = 7. Angle Q measures 48°, so angle R measures 180° − 48° − 62° = 70°. The matching order gives triangle CAB congruent to triangle PQR. Rigid motions preserve distances and angles. Conversely, translate A to Q and rotate to align ray AB with ray QR. Equal lengths put B at R. If needed, reflect across QR to put C on the same side as P. Equal angles at A and Q align the remaining rays. Equal lengths AC and QP put C at P.",
+      "criteria": "Check all three matches before the calculations. The first vertex in the new statement must correspond to C. Require preservation of lengths and angles and a sequence of rigid motions that matches all three vertices. Check x = 7 and angle R = 70°."
     },
     "checkpoint": {
       "prompt": "Triangle ABC is congruent to triangle FDE in that order. BC = 3x + 1 cm and DE = 25 cm. Find x.",
@@ -2554,9 +2562,9 @@
   "module-14-lesson-3": {
     "title": "Proving Triangles Congruent: SSS, SAS",
     "paper": {
-      "prompt": "Points B and D are on opposite sides of line AC. AB = AD and CB = CD. Prove triangles ABC and ADC congruent by side-side-side. Now replace CB = CD with equal angles BAC and DAC. Prove congruence again by side-angle-side.",
-      "solution": "Both triangles share AC, so AC = AC. The given AB = AD and CB = CD complete three pairs of sides. Thus triangle ABC is congruent to triangle ADC. In the second proof, AB = AD and AC = AC still hold. The equal angles at A lie between those sides, so side-angle-side proves the same match.",
-      "criteria": "Require the shared side and matching vertex order in both proofs. The second proof must use the included angles and cannot assume CB = CD."
+      "prompt": "Points B and D are on opposite sides of line AC. AB = AD and CB = CD. Prove triangles ABC and ADC congruent by side-side-side. Now replace CB = CD with equal angles BAC and DAC. Prove congruence again by side-angle-side. For each proof, explain why reflection across AC maps B to D. Do not use triangle congruence to justify the reflection.",
+      "solution": "Both triangles share AC, so AC = AC. The given AB = AD and CB = CD complete three pairs of sides. Thus triangle ABC is congruent to triangle ADC. In the second proof, AB = AD and AC = AC still hold. The equal angles at A lie between those sides, so side-angle-side proves the same match. For three equal side pairs, B and D are the two intersections of circles centered at A and C with radii AB and CB. Reflection across AC preserves both circles and swaps the intersections. For the included angle, reflection fixes A and C and takes ray AB to ray AD. Equal lengths AB and AD put B at D. Both maps fix AC.",
+      "criteria": "Require the shared side and matching vertex order in both proofs. The second proof must use the included angles and cannot assume CB = CD. Require a reflection argument from the given data for each case."
     },
     "checkpoint": {
       "prompt": "In triangles ABC and DEF, AB = DE, BC = EF and angles B and E are equal. AC = 2x + 3 cm and DF = 21 cm. Use side-angle-side congruence to find x.",
@@ -2583,9 +2591,9 @@
   "module-14-lesson-4": {
     "title": "Proving Triangles Congruent: ASA, AAS",
     "paper": {
-      "prompt": "In triangles ABC and DEF, angles A and D are congruent. Angles B and E are congruent. Give two separate congruence proofs. First assume AB = DE. Then use only BC = EF as the side condition. Explain why the theorem changes.",
-      "solution": "The angles match A to D and B to E. AB and DE lie between those angles. The first proof uses angle-side-angle. In the second proof, BC and EF lie opposite A and D. They are nonincluded sides, so angle-angle-side applies. Both proofs give triangle ABC congruent to triangle DEF.",
-      "criteria": "Require the two distinct side conditions and a reason for each theorem. Two angle pairs alone cannot establish congruence."
+      "prompt": "In triangles ABC and DEF, angles A and D are congruent. Angles B and E are congruent. Give two separate congruence proofs. First assume AB = DE. Then use only BC = EF as the side condition. Explain why the theorem changes. Use rigid motions to explain why the first set of conditions forces a match.",
+      "solution": "The angles match A to D and B to E. AB and DE lie between those angles. The first proof uses angle-side-angle. In the second proof, BC and EF lie opposite A and D. They are nonincluded sides, so angle-angle-side applies. Both proofs give triangle ABC congruent to triangle DEF. Translate A to D and rotate to align AB with DE. Equal lengths put B at E. If needed, reflect across DE so the image of C and point F are on the same side of DE. Equal angles at the endpoints align both rays to the third vertex. They intersect only at F. Thus C maps to F.",
+      "criteria": "Require the two distinct side conditions and a reason for each theorem. Two angle pairs alone cannot establish congruence. Require a rigid motion that matches the included sides and an explanation of why the rays fix the third vertex."
     },
     "checkpoint": {
       "prompt": "In triangles ABC and PQR, angle A equals angle P and angle B equals angle Q. AB = PQ, BC = 4x − 2 cm and QR = 30 cm. Use angle-side-angle congruence to find x.",

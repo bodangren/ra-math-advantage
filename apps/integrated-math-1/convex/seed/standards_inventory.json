@@ -20,6 +20,11 @@
     "framework": "CCSS-M"
   },
   {
+    "code": "6.G.A.4",
+    "source": "Common Core State Standards Initiative",
+    "framework": "CCSS-M"
+  },
+  {
     "code": "6.SP.B.4",
     "source": "Common Core State Standards Initiative",
     "framework": "CCSS-M"
@@ -46,6 +51,11 @@
   },
   {
     "code": "7.EE.B.4",
+    "source": "Common Core State Standards Initiative",
+    "framework": "CCSS-M"
+  },
+  {
+    "code": "7.G.B.5",
     "source": "Common Core State Standards Initiative",
     "framework": "CCSS-M"
   },
@@ -91,6 +101,11 @@
   },
   {
     "code": "8.G.A.5",
+    "source": "Common Core State Standards Initiative",
+    "framework": "CCSS-M"
+  },
+  {
+    "code": "8.G.B.8",
     "source": "Common Core State Standards Initiative",
     "framework": "CCSS-M"
   },
@@ -171,6 +186,11 @@
   },
   {
     "code": "F-BF.B.3",
+    "source": "Common Core State Standards Initiative",
+    "framework": "CCSS-M"
+  },
+  {
+    "code": "F-BF.B.4a",
     "source": "Common Core State Standards Initiative",
     "framework": "CCSS-M"
   },
@@ -336,6 +356,16 @@
   },
   {
     "code": "G-MG.A.3",
+    "source": "Common Core State Standards Initiative",
+    "framework": "CCSS-M"
+  },
+  {
+    "code": "G-SRT.B.5",
+    "source": "Common Core State Standards Initiative",
+    "framework": "CCSS-M"
+  },
+  {
+    "code": "N-Q.A.3",
     "source": "Common Core State Standards Initiative",
     "framework": "CCSS-M"
   },

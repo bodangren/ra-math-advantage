@@ -1,18 +1,13 @@
 import { internalMutation } from "../_generated/server";
 
-const module10LessonStandards = [
-  { lessonSlug: "module-10-lesson-1", standardCode: "G-CO.A.1", isPrimary: true },
-  { lessonSlug: "module-10-lesson-2", standardCode: "G-CO.A.2", isPrimary: true },
-  { lessonSlug: "module-10-lesson-3", standardCode: "G-CO.A.2", isPrimary: true },
-  { lessonSlug: "module-10-lesson-3", standardCode: "G-GPE.B.4", isPrimary: false },
-  { lessonSlug: "module-10-lesson-4", standardCode: "G-GPE.B.4", isPrimary: true },
+export const module10LessonStandards = [
+  { lessonSlug: "module-10-lesson-3", standardCode: "A-CED.A.1", isPrimary: false },
+  { lessonSlug: "module-10-lesson-3", standardCode: "A-REI.B.3", isPrimary: false },
+  { lessonSlug: "module-10-lesson-4", standardCode: "8.G.B.8", isPrimary: true },
   { lessonSlug: "module-10-lesson-4", standardCode: "G-MG.A.1", isPrimary: false },
-  { lessonSlug: "module-10-lesson-5", standardCode: "G-GPE.B.4", isPrimary: true },
-  { lessonSlug: "module-10-lesson-5", standardCode: "G-GPE.B.6", isPrimary: false },
+  { lessonSlug: "module-10-lesson-5", standardCode: "G-GPE.B.6", isPrimary: true },
   { lessonSlug: "module-10-lesson-6", standardCode: "G-GPE.B.6", isPrimary: true },
-  { lessonSlug: "module-10-lesson-6", standardCode: "G-GPE.B.5", isPrimary: false },
-  { lessonSlug: "module-10-lesson-7", standardCode: "G-CO.C.9", isPrimary: true },
-  { lessonSlug: "module-10-lesson-7", standardCode: "G-GPE.B.4", isPrimary: false },
+  { lessonSlug: "module-10-lesson-7", standardCode: "G-GPE.B.6", isPrimary: true },
 ];
 
 export const seedModule10LessonStandards = internalMutation({
@@ -27,8 +22,8 @@ export const seedModule10LessonStandards = internalMutation({
 
       const lessonVersion = await ctx.db
         .query("lesson_versions")
-        .withIndex("by_lesson", (q) => q.eq("lessonId", lesson._id))
-        .first();
+        .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lesson._id).eq("version", 1))
+        .unique();
       if (!lessonVersion) continue;
 
       const standard = await ctx.db

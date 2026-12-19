@@ -245,3 +245,24 @@ it("omits editorial review blocks while preserving exercises, step text and inst
     ],
   });
 });
+
+it("hides a superseded code on the original edition without creating a replacement link or changing the stored role", async () => {
+  const { rows, read } = setup();
+  rows.lesson_versions.splice(0, 1);
+  Object.assign(rows.lesson_versions[1], { version: 1, title: "Numerical Expressions" });
+  const result = await read();
+  expect(result).toMatchObject({ version: 1, standards: [{ code: "6.EE.A.1", isPrimary: false }] });
+  expect(rows.lesson_standards[1].isPrimary).toBe(true);
+  rows.lesson_standards.splice(0, 1);
+  expect(await read()).toMatchObject({ version: 1, standards: [] });
+});
+it("cannot promote a supporting standard to a primary standard from a stale database flag", async () => {
+  const { rows, read } = setup();
+  rows.lesson_versions.splice(0, 1);
+  Object.assign(rows.lesson_versions[1], { version: 1, title: "Line Segments" });
+  rows.lessons[0].slug = "module-10-lesson-3";
+  rows.competency_standards[0].code = "A-REI.B.3";
+  expect(await read("module-10-lesson-3")).toMatchObject({
+    standards: [{ code: "A-REI.B.3", isPrimary: false }],
+  });
+});

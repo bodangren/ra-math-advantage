@@ -6,42 +6,15 @@ interface LessonStandardLink {
   isPrimary: boolean;
 }
 
-const module7LessonStandards: LessonStandardLink[] = [
-  {
-    lessonSlug: "module-7-lesson-1",
-    standardCode: "A-REI.D.10",
-    isPrimary: true,
-  },
-  {
-    lessonSlug: "module-7-lesson-1",
-    standardCode: "8.EE.C.8",
-    isPrimary: false,
-  },
-  {
-    lessonSlug: "module-7-lesson-2",
-    standardCode: "A-REI.C.6",
-    isPrimary: true,
-  },
-  {
-    lessonSlug: "module-7-lesson-3",
-    standardCode: "A-REI.C.6",
-    isPrimary: true,
-  },
-  {
-    lessonSlug: "module-7-lesson-4",
-    standardCode: "A-REI.C.5",
-    isPrimary: true,
-  },
-  {
-    lessonSlug: "module-7-lesson-5",
-    standardCode: "A-REI.D.12",
-    isPrimary: true,
-  },
-  {
-    lessonSlug: "module-7-lesson-5",
-    standardCode: "A-CED.A.3",
-    isPrimary: false,
-  },
+export const module7LessonStandards: LessonStandardLink[] = [
+  { lessonSlug: "module-7-lesson-1", standardCode: "A-REI.C.6", isPrimary: true },
+  { lessonSlug: "module-7-lesson-1", standardCode: "8.EE.C.8", isPrimary: false },
+  { lessonSlug: "module-7-lesson-1", standardCode: "A-REI.D.10", isPrimary: false },
+  { lessonSlug: "module-7-lesson-2", standardCode: "A-REI.C.6", isPrimary: true },
+  { lessonSlug: "module-7-lesson-3", standardCode: "A-REI.C.6", isPrimary: true },
+  { lessonSlug: "module-7-lesson-4", standardCode: "A-REI.C.6", isPrimary: true },
+  { lessonSlug: "module-7-lesson-5", standardCode: "A-REI.D.12", isPrimary: true },
+  { lessonSlug: "module-7-lesson-5", standardCode: "A-CED.A.3", isPrimary: false },
 ];
 
 export const seedModule7LessonStandards = internalMutation({
@@ -73,8 +46,8 @@ export const seedModule7LessonStandards = internalMutation({
 
         const lessonVersion = await ctx.db
           .query("lesson_versions")
-          .withIndex("by_lesson", (q) => q.eq("lessonId", lesson._id))
-          .first();
+          .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lesson._id).eq("version", 1))
+          .unique();
 
         if (!lessonVersion) {
           results.push({

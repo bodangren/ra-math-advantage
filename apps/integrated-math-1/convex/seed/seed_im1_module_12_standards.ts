@@ -6,57 +6,15 @@ interface LessonStandardLink {
   isPrimary: boolean;
 }
 
-const module12LessonStandards: LessonStandardLink[] = [
-  {
-    lessonSlug: "module-12-lesson-1",
-    standardCode: "G-CO.A.1",
-    isPrimary: true,
-  },
-  {
-    lessonSlug: "module-12-lesson-2",
-    standardCode: "G-CO.A.3",
-    isPrimary: true,
-  },
-  {
-    lessonSlug: "module-12-lesson-3",
-    standardCode: "G-CO.A.2",
-    isPrimary: true,
-  },
-  {
-    lessonSlug: "module-12-lesson-4",
-    standardCode: "G-CO.A.4",
-    isPrimary: true,
-  },
-  {
-    lessonSlug: "module-12-lesson-5",
-    standardCode: "G-CO.B.6",
-    isPrimary: true,
-  },
-  {
-    lessonSlug: "module-12-lesson-6",
-    standardCode: "G-CO.B.7",
-    isPrimary: true,
-  },
-  {
-    lessonSlug: "module-12-lesson-7",
-    standardCode: "G-CO.A.5",
-    isPrimary: true,
-  },
-  {
-    lessonSlug: "module-12-lesson-8",
-    standardCode: "G-GPE.B.5",
-    isPrimary: true,
-  },
-  {
-    lessonSlug: "module-12-lesson-9",
-    standardCode: "G-CO.A.4",
-    isPrimary: true,
-  },
-  {
-    lessonSlug: "module-12-lesson-10",
-    standardCode: "G-GPE.B.4",
-    isPrimary: true,
-  },
+export const module12LessonStandards: LessonStandardLink[] = [
+  { lessonSlug: "module-12-lesson-6", standardCode: "G-CO.C.9", isPrimary: true },
+  { lessonSlug: "module-12-lesson-7", standardCode: "8.G.A.5", isPrimary: true },
+  { lessonSlug: "module-12-lesson-7", standardCode: "G-CO.C.9", isPrimary: false },
+  { lessonSlug: "module-12-lesson-8", standardCode: "G-GPE.B.5", isPrimary: true },
+  { lessonSlug: "module-12-lesson-9", standardCode: "G-CO.C.9", isPrimary: true },
+  { lessonSlug: "module-12-lesson-9", standardCode: "8.G.A.5", isPrimary: false },
+  { lessonSlug: "module-12-lesson-10", standardCode: "G-GPE.B.5", isPrimary: false },
+  { lessonSlug: "module-12-lesson-10", standardCode: "8.G.B.8", isPrimary: false },
 ];
 
 export const seedModule12LessonStandards = internalMutation({
@@ -71,8 +29,8 @@ export const seedModule12LessonStandards = internalMutation({
 
       const lessonVersion = await ctx.db
         .query("lesson_versions")
-        .withIndex("by_lesson", (q) => q.eq("lessonId", lesson._id))
-        .first();
+        .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lesson._id).eq("version", 1))
+        .unique();
       if (!lessonVersion) continue;
 
       const standard = await ctx.db

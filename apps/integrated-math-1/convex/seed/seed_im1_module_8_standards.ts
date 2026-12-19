@@ -6,67 +6,20 @@ interface SeedLessonStandard {
   isPrimary: boolean;
 }
 
-const module8LessonStandards: SeedLessonStandard[] = [
-  {
-    lessonSlug: "module-8-lesson-1",
-    standardCode: "F-IF.C.7e",
-    isPrimary: true,
-  },
-  {
-    lessonSlug: "module-8-lesson-1",
-    standardCode: "F-LE.A.1",
-    isPrimary: false,
-  },
-  {
-    lessonSlug: "module-8-lesson-2",
-    standardCode: "F-BF.A.1",
-    isPrimary: true,
-  },
-  {
-    lessonSlug: "module-8-lesson-2",
-    standardCode: "F-BF.B.3",
-    isPrimary: false,
-  },
-  {
-    lessonSlug: "module-8-lesson-3",
-    standardCode: "F-LE.A.2",
-    isPrimary: true,
-  },
-  {
-    lessonSlug: "module-8-lesson-3",
-    standardCode: "A-CED.A.1",
-    isPrimary: false,
-  },
-  {
-    lessonSlug: "module-8-lesson-4",
-    standardCode: "F-LE.A.4",
-    isPrimary: true,
-  },
-  {
-    lessonSlug: "module-8-lesson-4",
-    standardCode: "F-LE.B.5",
-    isPrimary: false,
-  },
-  {
-    lessonSlug: "module-8-lesson-5",
-    standardCode: "F-BF.A.2",
-    isPrimary: true,
-  },
-  {
-    lessonSlug: "module-8-lesson-5",
-    standardCode: "F-IF.A.3",
-    isPrimary: false,
-  },
-  {
-    lessonSlug: "module-8-lesson-6",
-    standardCode: "F-BF.A.2",
-    isPrimary: true,
-  },
-  {
-    lessonSlug: "module-8-lesson-6",
-    standardCode: "F-IF.A.3",
-    isPrimary: false,
-  },
+export const module8LessonStandards: SeedLessonStandard[] = [
+  { lessonSlug: "module-8-lesson-1", standardCode: "F-IF.C.7e", isPrimary: true },
+  { lessonSlug: "module-8-lesson-1", standardCode: "F-LE.A.1", isPrimary: false },
+  { lessonSlug: "module-8-lesson-2", standardCode: "F-BF.B.3", isPrimary: true },
+  { lessonSlug: "module-8-lesson-2", standardCode: "F-BF.A.1", isPrimary: false },
+  { lessonSlug: "module-8-lesson-3", standardCode: "F-LE.A.2", isPrimary: true },
+  { lessonSlug: "module-8-lesson-3", standardCode: "F-LE.B.5", isPrimary: false },
+  { lessonSlug: "module-8-lesson-4", standardCode: "F-IF.C.8", isPrimary: true },
+  { lessonSlug: "module-8-lesson-4", standardCode: "F-LE.B.5", isPrimary: false },
+  { lessonSlug: "module-8-lesson-5", standardCode: "F-LE.A.2", isPrimary: true },
+  { lessonSlug: "module-8-lesson-5", standardCode: "F-BF.A.2", isPrimary: false },
+  { lessonSlug: "module-8-lesson-5", standardCode: "F-IF.A.3", isPrimary: false },
+  { lessonSlug: "module-8-lesson-6", standardCode: "F-BF.A.2", isPrimary: true },
+  { lessonSlug: "module-8-lesson-6", standardCode: "F-IF.A.3", isPrimary: false },
 ];
 
 export const seedModule8LessonStandards = internalMutation({
@@ -81,8 +34,8 @@ export const seedModule8LessonStandards = internalMutation({
 
       const lessonVersion = await ctx.db
         .query("lesson_versions")
-        .withIndex("by_lesson", (q) => q.eq("lessonId", lesson._id))
-        .first();
+        .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lesson._id).eq("version", 1))
+        .unique();
       if (!lessonVersion) continue;
 
       const standard = await ctx.db
