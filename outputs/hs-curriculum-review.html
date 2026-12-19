@@ -60596,7 +60596,8 @@
           for (const code of skill[column].split(" | ").filter(Boolean))
             scopes.set(codeOf(code), scope);
         }
-        for (const example of examples.split(" | ")) assignments.set(example, scopes);
+        const target = Number(skill["Review row"]);
+        for (const example of examples.split(" | ")) assignments.set(example, { scopes, target });
       }
       const attempts = new Map();
       const integer = (value) =>
@@ -60608,6 +60609,7 @@
         const [at, lesson, example, ordinal, score, max, rawCode, scope, plus] = cells;
         const time = Date.parse(at);
         const task = lesson + "-" + example;
+        const assignment = assignments.get("IM3 " + task);
         const code = codeOf(rawCode ?? "");
         const standard = standardsByCode.get(code);
         if (
@@ -60621,7 +60623,7 @@
           Number(max) < 1 ||
           Number(score) > Number(max) ||
           !standard ||
-          assignments.get("IM3 " + task)?.get(code) !== scope ||
+          assignment?.scopes.get(code) !== scope ||
           !["direct", "component"].includes(scope) ||
           plus !== (standard["Grade or scope"].includes("+") ? "1" : "0")
         )
@@ -60633,7 +60635,16 @@
         const key = task + "|" + ordinal;
         let attempt = attempts.get(key);
         if (!attempt) {
-          attempt = { at, time, task, ordinal, score, max, links: new Map() };
+          attempt = {
+            at,
+            time,
+            task,
+            ordinal,
+            score,
+            max,
+            target: assignment.target,
+            links: new Map(),
+          };
           attempts.set(key, attempt);
         } else if (attempt.at !== at || attempt.score !== score || attempt.max !== max) {
           throw Error("Conflicting attempt on evidence row " + (index + 1) + ".");
@@ -60642,7 +60653,10 @@
         else attempt.links.set(code, scope);
       }
       if (!attempts.size) throw Error("Paste at least one IM3 evidence row.");
-      return { attempts: [...attempts.values()].sort((a, b) => a.time - b.time), duplicates };
+      return {
+        attempts: [...attempts.values()].sort((a, b) => a.time - b.time || a.ordinal - b.ordinal),
+        duplicates,
+      };
     }
 
     function im3ReviewPanel(summarize, clearReviewed) {
@@ -60721,8 +60735,10 @@
         const currentEnd = Date.parse(after) + 86400000;
         const inScope = data.attempts.filter((attempt) => attempt.time < currentEnd);
         const byCode = new Map();
+        const latest = new Map();
         let linkCount = 0;
         for (const attempt of inScope) {
+          if (attempt.time >= earlierEnd) latest.set(attempt.task, attempt);
           for (const [code, scope] of attempt.links) {
             if (!byCode.has(code)) byCode.set(code, [[], []]);
             byCode.get(code)[Number(attempt.time >= earlierEnd)].push({ attempt, scope });
@@ -60813,6 +60829,30 @@
             );
           })
           .join("");
+        const sheets = [...latest.values()]
+          .filter(
+            ({ target, score, max }) =>
+              Number(score) < Number(max) && prerequisiteLinks.some(([, to]) => to === target),
+          )
+          .map(
+            ({ target, task }) =>
+              '<li><a target="_blank" rel="noopener noreferrer" href="#prerequisites-' +
+              target +
+              '">IM3 ' +
+              esc(task) +
+              " · " +
+              esc(db.skills[target - 1].Skill) +
+              "</a></li>",
+          );
+        if (sheets.length)
+          list.insertAdjacentHTML(
+            "afterbegin",
+            '<section class="panel"><h4>Check earlier skills</h4>' +
+              "<p>These tasks have a missed step on the latest attempt in the current period. Check the student's work to find the step. A score alone cannot identify a weak skill.</p>" +
+              "<p>Each link opens a worksheet in a new tab. Check the link status. Choose the relevant question. Use the return task after review. This leaves all decisions unchanged.</p><ul>" +
+              sheets.join("") +
+              "</ul></section>",
+          );
         answers.hidden = byCode.size === 0;
         updateExport();
       };
@@ -61190,6 +61230,9 @@
       b.onclick = () => go(id);
       $("nav").append(b);
     }
-    go("home");
+    const sheetTarget = /^#prerequisites-([1-9]\d*)$/.exec(location.hash)?.[1];
+    if (sheetTarget && prerequisiteLinks.some(([, to]) => String(to) === sheetTarget))
+      go("prerequisites", sheetTarget);
+    else go("home");
   </script>
 </html>

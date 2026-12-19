@@ -608,9 +608,30 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   assert.match(decisionRows, /case_1\t2026-12-15\tN-CN.C.7\tM/);
   assert.match(decisionRows, /case_1\t2026-12-15\tA-REI.B.4b\tU/);
   assert.doesNotMatch(decisionRows, /\tS-ID\.B\.6\t/);
+  const sheets = page.locator("#im3-answers a");
+  assert.equal(await sheets.count(), 2);
+  const sheet = page.getByRole("link", { name: /IM3 1\.5-8/ });
+  assert.equal(await sheet.getAttribute("href"), "#prerequisites-755");
+  assert.equal(await sheet.getAttribute("rel"), "noopener noreferrer");
+  const opened = page.context().waitForEvent("page", { timeout: 10000 });
+  await sheet.click();
+  const copy = await opened;
+  await copy.waitForLoadState();
+  assert.equal(await copy.locator("#target").inputValue(), "755");
+  assert.equal(await copy.locator("#sheet [data-check]").count(), 2);
+  assert.match(await copy.locator("#relation").innerText(), /708 → 755.*Reviewed.*IM2/);
+  assert.match(await copy.locator("#relation").innerText(), /750 → 755.*Reviewed.*IM3/);
+  assert.equal(await copy.locator("#return").count(), 1);
+  assert.equal(await copy.locator(".key:visible").count(), 0);
+  assert.doesNotMatch(await copy.locator("body").innerText(), /case_1|2026-12-02T|Attempt 2/);
+  await copy.close();
+  assert.equal(await decide("N-CN.C.7", "Current").inputValue(), "M");
+  assert.equal(await exportBox.inputValue(), decisionRows);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await pull("Temporary student key (optional)").fill("bad key");
   assert.equal(await exportBox.inputValue(), "");
   await pull("Earlier cutoff (UTC)").fill("2026-12-03");
+  assert.equal(await sheets.count(), 0);
   assert.equal(await list.locator("select").count(), 0);
   assert.equal(await exportBox.inputValue(), "");
   assert.equal(await page.locator("#standard-summary").innerText(), "");
@@ -630,6 +651,30 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   await inspect.click();
   assert.match(await message.innerText(), /201 tasks · 201 attempts · 289 standard links/);
   assert.equal(await list.locator("[data-im3-code]").count(), 66);
+  assert.equal(await sheets.count(), 0);
+  const partial = Object.keys(credit.assigned).flatMap((task) =>
+    taskRows(task, "2026-12-05T00:00:00.000Z", 1, 1),
+  );
+  await evidence.fill(partial.join("\n"));
+  await inspect.click();
+  assert.equal(await sheets.count(), 25);
+  const checks = await sheets.evaluateAll((links) =>
+    links.map((a) => [a.textContent, a.getAttribute("href")]),
+  );
+  assert.equal(new Set(checks.map(([, target]) => target)).size, 17);
+  const skills = await page.evaluate(() => db.skills.map((row) => row["Skill ID"]));
+  for (const [label, target] of checks) {
+    const task = label.match(/IM3 (\d+\.\d+-\d+)/)[1];
+    assert.equal(skills[Number(target.slice("#prerequisites-".length)) - 1], credit.assigned[task]);
+  }
+  assert.equal(await list.locator('select:not(:has(option[value="U"]:checked))').count(), 0);
+  const recovered = taskRows("1.5-8", "2026-12-12T00:00:00.000Z", 3);
+  await evidence.fill([...recovered, ...current, ...earlier].join("\n"));
+  await inspect.click();
+  assert.equal(await sheets.count(), 0);
+  await evidence.fill(taskRows("1.5-8", "2026-12-01T12:00:00.000Z", 1, 1).join("\n"));
+  await inspect.click();
+  assert.equal(await sheets.count(), 0);
   await pull("Temporary student key (optional)").fill("case_1");
   await evidence.fill(earlier.join("\n"));
   await inspect.click();
