@@ -236,3 +236,56 @@ it("offers the constant review only for the published 12.5 checkpoint question",
   await t.db.patch(lessonId, { slug: "module-12-lesson-6" });
   expect((await read("module-12-lesson-6")).constantReview).toBeUndefined();
 });
+
+it("restores only the latest 12.5 checkpoint miss without changing completed work", async () => {
+  const t = await setup();
+  const slug = "module-12-lesson-5";
+  await t.db.patch(t.tables.lessons[0]._id, { slug });
+  await t.db.patch(t.second, { phaseType: "assessment" });
+  await t.db.patch(t.activity, { props: questions[slug] });
+  await invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.first });
+  const ids = { userId: t.user, phaseId: t.second, activityId: t.activity };
+  async function read() {
+    const result = await invoke<unknown, { phases: { sections: Record<string, unknown>[] }[] }>(
+      getLesson,
+      t.ctx,
+      { userId: t.user, slug },
+    );
+    return result.phases[1].sections[0];
+  }
+  async function attempt(answer: string, submissionKey: string) {
+    await invoke(submitAnswer, t.ctx, { ...ids, answer, submissionKey });
+    // The storage double does not add the Convex creation time.
+    t.tables.activity_submissions.at(-1)!._creationTime = t.tables.activity_submissions.length;
+  }
+  expect((await read()).resumeConstantReview).toBeUndefined();
+  await attempt("3", "first");
+  for (const other of [
+    { userId: "different learner" },
+    { activityId: "different checkpoint" },
+    { phaseId: t.first },
+    { maxScore: 2 },
+  ]) {
+    await t.db.insert("activity_submissions", {
+      ...ids,
+      score: 1,
+      maxScore: 1,
+      ...other,
+      _creationTime: 2,
+    });
+  }
+  const review = await read();
+  expect(review).toMatchObject({ constantReview: true, resumeConstantReview: true });
+  expect(review).not.toHaveProperty("answer");
+  expect(review).not.toHaveProperty("submissionData");
+  await expect(invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.second })).rejects.toThrow(
+    "complete_practice",
+  );
+  await attempt("18/2", "second");
+  await invoke(submitAnswer, t.ctx, { ...ids, answer: "3", submissionKey: "first" });
+  expect((await read()).resumeConstantReview).toBeUndefined();
+  await attempt("6", "third");
+  expect((await read()).resumeConstantReview).toBe(true);
+  await invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.second });
+  expect((await read()).resumeConstantReview).toBeUndefined();
+});

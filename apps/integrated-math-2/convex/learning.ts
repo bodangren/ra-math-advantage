@@ -212,6 +212,7 @@ const sectionValidator = v.union(
   v.object({
     kind: v.literal("question"),
     constantReview: v.optional(v.literal(true)),
+    resumeConstantReview: v.optional(v.literal(true)),
     id: v.id("activities"),
     prompt: v.string(),
     answerType: v.union(v.literal("numeric"), v.literal("choice")),
@@ -291,11 +292,32 @@ export const getLesson = internalQuery({
             parsed.data.kind === "numeric" &&
             parsed.data.prompt === constantCheckpoint.prompt &&
             parsed.data.answer === constantCheckpoint.answer;
+          let resumeConstantReview = false;
+          if (constantReview && !completed) {
+            // Score precedes creation time in this index. Read the latest attempt for each score.
+            const latest = (score: 0 | 1) =>
+              ctx.db
+                .query("activity_submissions")
+                .withIndex("by_user_activity_phase_score", (q) =>
+                  q
+                    .eq("userId", args.userId)
+                    .eq("activityId", activity._id)
+                    .eq("phaseId", phase._id)
+                    .eq("score", score)
+                    .eq("maxScore", 1),
+                )
+                .order("desc")
+                .first();
+            const [miss, correct] = await Promise.all([latest(0), latest(1)]);
+            resumeConstantReview =
+              !!miss && (!correct || miss._creationTime > correct._creationTime);
+          }
           content.push({
             kind: "question" as const,
             id: activity._id,
             prompt: parsed.data.prompt,
             ...(constantReview ? { constantReview: true as const } : {}),
+            ...(resumeConstantReview ? { resumeConstantReview: true as const } : {}),
             answerType: parsed.data.kind,
             choices: parsed.data.kind === "choice" ? parsed.data.choices : [],
             hint: parsed.data.hint ?? "",

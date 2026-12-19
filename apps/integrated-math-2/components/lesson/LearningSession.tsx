@@ -17,6 +17,12 @@ async function save(body: unknown) {
   if (!response.ok) throw Error(data.error ?? "Could not save your work.");
   return data;
 }
+const practiceHalf = {
+  kind: "numeric",
+  prompt: "Half of the coefficient of x",
+  answer: -5,
+  explanation: "Half of −10 is −5. Square −5 to find c.",
+} as const;
 const practiceConstant = {
   kind: "numeric",
   prompt: "Find c so that x² − 10x + c is a perfect square.",
@@ -27,6 +33,8 @@ const practiceConstant = {
 function ConstantReview({ onReturn }: { onReturn: () => void }) {
   const [answer, setAnswer] = useState("");
   const [showHint, setShowHint] = useState(false);
+  const [hasHalf, setHasHalf] = useState(false);
+  const input = useRef<HTMLInputElement>(null);
   return (
     <details className="card-surface p-6">
       <summary>Practice completing the square</summary>
@@ -34,15 +42,26 @@ function ConstantReview({ onReturn }: { onReturn: () => void }) {
         className="mt-4 space-y-4"
         onSubmit={(event) => {
           event.preventDefault();
-          if (gradeQuestion(practiceConstant, answer).score === 1) onReturn();
-          else setShowHint(true);
+          const step = hasHalf ? practiceConstant : practiceHalf;
+          if (gradeQuestion(step, answer).score !== 1) {
+            setShowHint(true);
+          } else if (hasHalf) {
+            onReturn();
+          } else {
+            setHasHalf(true);
+            setAnswer("");
+            setShowHint(false);
+            input.current?.focus();
+          }
         }}
       >
         <p>This practice earns no credit.</p>
         <p>{practiceConstant.prompt}</p>
+        {hasHalf && <p role="status">{practiceHalf.explanation}</p>}
         <label className="block">
-          Practice value of c
+          {hasHalf ? "Practice value of c" : practiceHalf.prompt}
           <input
+            ref={input}
             className="input-field w-full"
             value={answer}
             maxLength={128}
@@ -51,7 +70,13 @@ function ConstantReview({ onReturn }: { onReturn: () => void }) {
           />
         </label>
         <button className="btn-secondary">Check practice answer</button>
-        {showHint && <p role="status">Divide the coefficient of x by two. Square the result.</p>}
+        {showHint && (
+          <p role="status">
+            {hasHalf
+              ? "Multiply −5 by itself. The product of two negative numbers is positive."
+              : "Divide −10 by two. Keep the negative sign."}
+          </p>
+        )}
       </form>
     </details>
   );
@@ -69,12 +94,13 @@ function Question({
   const [pending, setPending] = useState(false);
   const [key, setKey] = useState(() => crypto.randomUUID());
   const [showHint, setShowHint] = useState(false);
-  const [showReview, setShowReview] = useState(false);
+  const [showReview, setShowReview] = useState(
+    question.constantReview === true && question.resumeConstantReview === true,
+  );
   const answerInput = useRef<HTMLInputElement>(null);
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     setPending(true);
-    setShowReview(false);
     try {
       const result = await save({
         operation: "submit",
@@ -83,9 +109,10 @@ function Question({
         answer,
         submissionKey: key,
       });
-      setShowReview(
-        question.constantReview === true && result.score === 0 && result.maxScore === 1,
-      );
+      if (question.constantReview && result.maxScore === 1) {
+        if (result.score === 0) setShowReview(true);
+        if (result.score === 1) setShowReview(false);
+      }
       setMessage(result.feedback);
       setKey(crypto.randomUUID());
     } catch (error) {

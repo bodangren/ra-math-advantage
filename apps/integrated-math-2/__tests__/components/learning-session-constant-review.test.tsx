@@ -8,7 +8,7 @@ import questions from "../../curriculum/questions.json";
 const slug = "module-12-lesson-5";
 const title = "Check your understanding";
 const source = questions[slug];
-function showQuestion(constantReview = true) {
+function showQuestion(constantReview = true, resumeConstantReview = false) {
   const question = {
     kind: "question" as const,
     id: "checkpoint" as Id<"activities">,
@@ -16,6 +16,7 @@ function showQuestion(constantReview = true) {
     answerType: "numeric" as const,
     hint: "",
     choices: [],
+    ...(resumeConstantReview ? { resumeConstantReview: true as const } : {}),
     ...(constantReview ? { constantReview: true as const } : {}),
   };
   const lesson: ComponentProps<typeof LearningSession>["lesson"] = {
@@ -51,10 +52,21 @@ it("returns to the same question without submitting or revealing its answer", as
   expect(screen.queryByText("Practice completing the square")).toBeNull();
   submit("3");
   fireEvent.click(await screen.findByText("Practice completing the square"));
+  const half = screen.getByLabelText("Half of the coefficient of x");
+  expect(screen.queryByLabelText("Practice value of c")).toBeNull();
+  fireEvent.change(half, { target: { value: "5" } });
+  fireEvent.click(screen.getByRole("button", { name: "Check practice answer" }));
+  expect(screen.getByText(/keep the negative sign/i)).toBeVisible();
+  expect(screen.queryByLabelText("Practice value of c")).toBeNull();
+  fireEvent.change(half, { target: { value: "-10/2" } });
+  fireEvent.click(screen.getByRole("button", { name: "Check practice answer" }));
   const input = screen.getByLabelText("Practice value of c");
+  expect(input).toHaveValue("");
+  expect(input).toHaveFocus();
+  expect(screen.getByText(/Half of −10 is −5/)).toBeVisible();
   fireEvent.change(input, { target: { value: "-5" } });
   fireEvent.click(screen.getByRole("button", { name: "Check practice answer" }));
-  expect(screen.getByText(/Square the result/)).toBeVisible();
+  expect(screen.getByText(/multiply −5 by itself/i)).toBeVisible();
   fireEvent.change(input, { target: { value: "50/2" } });
   fireEvent.click(screen.getByRole("button", { name: "Check practice answer" }));
   expect(screen.getByLabelText("Your answer")).toHaveFocus();
@@ -99,3 +111,26 @@ it.each([
     expect(screen.queryByText("Practice completing the square")).toBeNull();
   },
 );
+
+it("restores the review after reload until the checkpoint has a correct grade", async () => {
+  const request = vi
+    .fn()
+    .mockResolvedValueOnce(Response.json({ error: "Save failed." }, { status: 503 }))
+    .mockResolvedValueOnce(Response.json({ score: 0, maxScore: 0, feedback: "No grade." }))
+    .mockResolvedValueOnce(Response.json({ score: 1, maxScore: 1, feedback: "Correct." }));
+  vi.stubGlobal("fetch", request);
+  showQuestion(true, true);
+  expect(screen.getByText("Practice completing the square")).toBeVisible();
+  expect(screen.getByLabelText("Your answer")).toHaveValue("");
+  expect(request).not.toHaveBeenCalled();
+  submit("9");
+  expect(await screen.findByText("Save failed.")).toBeVisible();
+  expect(screen.getByText("Practice completing the square")).toBeVisible();
+  submit("9");
+  expect(await screen.findByText("No grade.")).toBeVisible();
+  expect(screen.getByText("Practice completing the square")).toBeVisible();
+  submit("9");
+  expect(await screen.findByText("Correct.")).toBeVisible();
+  expect(screen.queryByText("Practice completing the square")).toBeNull();
+  expect(request).toHaveBeenCalledTimes(3);
+});
