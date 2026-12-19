@@ -1,5 +1,7 @@
 import type { ProblemFamilyInput } from "@math-platform/practice-core";
 
+// These links identify practice that supports each standard. Mastery requires separate evidence.
+// F-TF.C.8 and F-TF.C.9 require proofs. F-TF.B.7 requires a model, technology, and interpretation.
 export const UNIT13_PROBLEM_FAMILIES: ProblemFamilyInput[] = [
   // Fundamental Trig Identities
   {
@@ -7,7 +9,7 @@ export const UNIT13_PROBLEM_FAMILIES: ProblemFamilyInput[] = [
     componentKey: "step-by-step-solver",
     displayName: "Fundamental Trig Identities",
     description: "Simplify expressions using reciprocal, quotient, and Pythagorean identities",
-    objectiveIds: ["G-SRT.C.6", "G-SRT.C.8"],
+    objectiveIds: ["F-TF.C.8"],
     difficulty: "standard",
     metadata: { unit: 13, topic: "fundamental-identities" },
   },
@@ -16,8 +18,8 @@ export const UNIT13_PROBLEM_FAMILIES: ProblemFamilyInput[] = [
     variantKey: "step-by-step-solver:pythagorean-identities",
     componentKey: "step-by-step-solver",
     displayName: "Pythagorean Identities",
-    description: "Apply and prove Pythagorean identities to simplify and verify trig expressions",
-    objectiveIds: ["G-SRT.C.6", "G-SRT.C.8"],
+    description: "Use Pythagorean identities to simplify expressions and verify trig identities",
+    objectiveIds: ["F-TF.C.8"],
     difficulty: "standard",
     metadata: { unit: 13, topic: "pythagorean-identities" },
   },
@@ -27,18 +29,18 @@ export const UNIT13_PROBLEM_FAMILIES: ProblemFamilyInput[] = [
     componentKey: "step-by-step-solver",
     displayName: "Sum and Difference Identities",
     description: "Use sum and difference formulas to find exact values of trigonometric functions",
-    objectiveIds: ["G-SRT.C.6", "G-SRT.C.8"],
+    objectiveIds: ["F-TF.C.9"],
     difficulty: "challenging",
     metadata: { unit: 13, topic: "sum-difference" },
   },
-  // Double and Half-Angle Identities
+  // Lesson 13.4 derives double-angle identities from addition formulas.
   {
     variantKey: "step-by-step-solver:double-half-angle-identities",
     componentKey: "step-by-step-solver",
     displayName: "Double and Half-Angle Identities",
     description:
       "Apply double-angle and half-angle identities to evaluate and simplify expressions",
-    objectiveIds: ["G-SRT.C.6", "G-SRT.C.8"],
+    objectiveIds: ["F-TF.C.9"],
     difficulty: "challenging",
     metadata: { unit: 13, topic: "double-half-angle" },
   },
@@ -48,7 +50,7 @@ export const UNIT13_PROBLEM_FAMILIES: ProblemFamilyInput[] = [
     componentKey: "step-by-step-solver",
     displayName: "Solving Trigonometric Equations",
     description: "Solve trigonometric equations using identities and inverse trig functions",
-    objectiveIds: ["G-SRT.C.6", "G-SRT.C.8"],
+    objectiveIds: ["F-TF.B.7"],
     difficulty: "challenging",
     metadata: { unit: 13, topic: "solving-trig" },
   },
