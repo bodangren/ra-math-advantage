@@ -35,7 +35,11 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Failed to create profile" }, { status: 500 });
     }
 
-    await fetchInternalMutation(internal.auth.upsertCredentialByUsername, {
+    if (ensureResult.created !== true) {
+      return NextResponse.json({ error: "Choose a different username." }, { status: 409 });
+    }
+
+    const result = await fetchInternalMutation(internal.auth.upsertCredentialByUsername, {
       username: username.trim(),
       role: "student",
       passwordHash,
@@ -44,6 +48,7 @@ export async function POST(request: Request) {
       isActive: true,
     });
 
+    if (!result?.ok) return NextResponse.json({ error: "Registration failed." }, { status: 500 });
     return NextResponse.json({ success: true });
   } catch {
     return NextResponse.json({ error: "Registration failed" }, { status: 500 });

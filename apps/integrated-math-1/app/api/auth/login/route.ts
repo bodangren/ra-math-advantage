@@ -10,22 +10,31 @@ import { fetchInternalQuery, internal } from "@/lib/convex/server";
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
-    const { username, password } = body;
+    const body = await request.json().catch(() => null);
+    const { username, password } = body ?? {};
 
-    if (!username || !password) {
+    if (
+      typeof username !== "string" ||
+      !username.trim() ||
+      typeof password !== "string" ||
+      !password
+    ) {
       return NextResponse.json({ error: "Username and password are required" }, { status: 400 });
     }
 
     const credential = await fetchInternalQuery(internal.auth.getCredentialByUsername, {
-      username,
+      username: username.trim(),
     });
 
     if (!credential) {
       return NextResponse.json({ error: "Invalid credentials" }, { status: 401 });
     }
 
-    const isValid = await verifyPassword(password, credential.passwordHash);
+    const isValid = await verifyPassword(password, {
+      salt: credential.passwordSalt,
+      iterations: credential.passwordHashIterations,
+      passwordHash: credential.passwordHash,
+    });
     if (!isValid) {
       return NextResponse.json({ error: "Invalid credentials" }, { status: 401 });
     }

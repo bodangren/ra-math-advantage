@@ -5,6 +5,19 @@ const roleValidator = v.union(v.literal("student"), v.literal("teacher"), v.lite
 
 export const getCredentialByUsername = internalQuery({
   args: { username: v.string() },
+  returns: v.union(
+    v.null(),
+    v.object({
+      id: v.id("auth_credentials"),
+      profileId: v.id("profiles"),
+      username: v.string(),
+      role: roleValidator,
+      organizationId: v.id("organizations"),
+      passwordHash: v.string(),
+      passwordSalt: v.string(),
+      passwordHashIterations: v.number(),
+    }),
+  ),
   handler: async (ctx, args) => {
     const credential = await ctx.db
       .query("auth_credentials")
@@ -15,7 +28,19 @@ export const getCredentialByUsername = internalQuery({
       return null;
     }
 
+    const profile = await ctx.db.get(credential.profileId);
+    if (
+      !profile ||
+      profile.username !== credential.username ||
+      profile.role !== credential.role ||
+      profile.organizationId !== credential.organizationId
+    )
+      return null;
+
     return {
+      passwordHash: credential.passwordHash,
+      passwordSalt: credential.passwordSalt,
+      passwordHashIterations: credential.passwordHashIterations,
       id: credential._id,
       profileId: credential.profileId,
       username: credential.username,
