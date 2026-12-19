@@ -66,6 +66,7 @@ describe('Module 1 Runtime Projection', () => {
       'fill-in-the-blank',
       'rate-of-change-calculator',
       'discriminant-analyzer',
+      'quadratic-formula',
     ]);
     for (const activity of activities) {
       expect(validRenderers.has(activity.rendererKey)).toBe(true);
@@ -107,7 +108,7 @@ describe('Module 1 Runtime Projection', () => {
     expect(modes.has('independent_practice')).toBe(true);
   });
 
-  it('matches fresh Guided and Independent activity eligibility to exact node readiness', () => {
+  it('requires approval of the skill and blueprint before scheduling ready practice', () => {
     const activities = projectActivityMap(graph.nodes, graph.edges, blueprints);
     const practiceActivities = activities.filter(
       activity => activity.mode === 'guided_practice' || activity.mode === 'independent_practice',
@@ -115,7 +116,13 @@ describe('Module 1 Runtime Projection', () => {
     for (const activity of practiceActivities) {
       const node = graph.nodes.find(candidate => candidate.id === activity.nodeId);
       expect(node).toBeDefined();
-      expect(activity.srsEligible).toBe(node?.independentPracticeReady === true);
+      const blueprint = blueprints.find(candidate => candidate.nodeId === activity.nodeId);
+      expect(blueprint).toBeDefined();
+      expect(activity.srsEligible).toBe(
+        node?.independentPracticeReady === true &&
+          node.reviewStatus === 'approved' &&
+          blueprint?.reviewStatus === 'approved',
+      );
     }
     const profitActivities = practiceActivities.filter(
       activity => activity.nodeId ===
@@ -126,13 +133,32 @@ describe('Module 1 Runtime Projection', () => {
       'guided_practice',
       'independent_practice',
     ]);
-    expect(profitActivities.map(activity => activity.srsEligible)).toEqual([true, true]);
+    expect(profitActivities.map(activity => activity.srsEligible)).toEqual([false, false]);
     const profitWorked = activities.find(
       activity => activity.nodeId ===
         'math.im3.skill.1.1.build-and-simplify-a-quadratic-profit-model-from-context' &&
         activity.mode === 'worked_example',
     );
     expect(profitWorked?.srsEligible).toBe(false);
+  });
+
+  it.each([
+    'math.im3.skill.1.1.graph-quadratic-functions',
+    'math.im3.skill.1.1.build-and-simplify-a-quadratic-profit-model-from-context',
+  ])('checks approval and readiness separately for %s', (id) => {
+    const node = graph.nodes.find(candidate => candidate.id === id)!;
+    const blueprint = blueprints.find(candidate => candidate.nodeId === id)!;
+    expect(node).toMatchObject({ reviewStatus: 'draft', independentPracticeReady: true });
+    expect(blueprint.reviewStatus).toBe('draft');
+    const approvedNode = { ...node, reviewStatus: 'approved' as const };
+    const approvedBlueprint = { ...blueprint, reviewStatus: 'approved' as const };
+    const eligibility = (skill: KnowledgeSpaceNode, bp: KnowledgeBlueprint) =>
+      projectActivityMap([skill], graph.edges, [bp]).map(row => row.srsEligible);
+    expect(eligibility(node, approvedBlueprint)).toEqual([false, false, false]);
+    expect(eligibility(approvedNode, blueprint)).toEqual([false, false, false]);
+    expect(eligibility({ ...approvedNode, independentPracticeReady: false }, approvedBlueprint))
+      .toEqual([false, false, false]);
+    expect(eligibility(approvedNode, approvedBlueprint)).toEqual([false, true, true]);
   });
 
   it('projects renderer-ready props for the graph-quadratic Worked, Guided, and Independent modalities', () => {
@@ -178,7 +204,7 @@ describe('Module 1 Runtime Projection', () => {
         },
       ],
     };
-    expect(activities.map((activity) => activity.srsEligible)).toEqual([false, true, true]);
+    expect(activities.map((activity) => activity.srsEligible)).toEqual([false, false, false]);
     for (const activity of activities) {
       const propsSchema = getPropsSchema(activity.rendererKey);
       expect(propsSchema?.safeParse(activity.props).success).toBe(true);

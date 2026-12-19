@@ -292,9 +292,7 @@
       "standards": [
         "math.standard.ccss.hsa-rei-b-4"
       ],
-      "prerequisites": [
-        "math.im3.skill.1.6.use-the-quadratic-formula-to-solve-equations"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -305,10 +303,9 @@
       "standards": [
         "math.standard.ccss.hsa-rei-b-4"
       ],
-      "prerequisites": [
-        "math.im3.skill.1.5.solve-quadratic-equations-by-completing-the-square"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
+      "generatorKey": "quadratic-formula",
       "generatorReady": false,
       "equivalentNodeIds": []
     },

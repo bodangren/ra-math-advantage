@@ -3085,135 +3085,67 @@
       "alignmentNodeIds": [
         "math.standard.ccss.hsa-rei-b-4"
       ],
-      "rendererKey": "step-by-step-solver",
+      "rendererKey": "quadratic-formula",
       "rendererModeMap": {
-        "worked": "step-by-step-solver",
-        "guidedPractice": "step-by-step-solver"
-      },
-      "workedExampleSpec": {
-        "prompt": "At the World Championship Punkin Chunkin contest in Bridgeville, Delaware, pumpkins are launched hundreds of yards. The path of a pumpkin can be modeled by h = -4.9t^2 + 11.7t + 42, where h is the height and t is the number of seconds after launch. Part A Use the Quadratic Formula to solve 0 = -4.9t^2 + 11.7t + 42. Part B Interpret the roots.",
-        "givens": [
-          "h = -4.9t^2 + 11.7t + 42",
-          "t is the number of seconds after launch."
-        ],
-        "target": {
-          "roots": "approximately 4.4 seconds and -2.0 seconds",
-          "contextualRoot": "The pumpkin lands after 4.4 seconds."
-        },
-        "steps": [
-          {
-            "description": "Identify the coefficients.",
-            "expression": "a = -4.9, b = 11.7, c = 42",
-            "explanation": "Use the coefficients in standard form."
-          },
-          {
-            "description": "Substitute into the Quadratic Formula.",
-            "expression": "t = (-11.7 ± sqrt((11.7)^2 - 4(-4.9)(42))) / (2(-4.9))",
-            "explanation": "Substitute a, b, and c."
-          },
-          {
-            "description": "Evaluate the discriminant.",
-            "expression": "t = (-11.7 ± sqrt(960.09)) / -9.8",
-            "explanation": "Evaluate b^2 - 4ac."
-          },
-          {
-            "description": "Rewrite with a positive denominator.",
-            "expression": "t = (11.7 ± sqrt(960.09)) / 9.8",
-            "explanation": "Multiply the numerator and denominator by -1."
-          },
-          {
-            "description": "Interpret the roots.",
-            "expression": "t ≈ 4.4 or -2.0",
-            "result": "The pumpkin lands after 4.4 seconds.",
-            "explanation": "The negative root is not meaningful in this context."
-          }
-        ],
-        "explanation": "The negative root does not make sense because the pumpkin launches at 0 seconds. The pumpkin lands after 4.4 seconds.",
-        "rendererProps": {
-          "problemType": "quadratic_formula",
-          "equation": "-4.9t^2 + 11.7t + 42 = 0",
-          "steps": [
-            {
-              "id": "formula-1",
-              "description": "Identify the coefficients.",
-              "expression": "a = -4.9, b = 11.7, c = 42",
-              "explanation": "Use the coefficients in standard form."
-            },
-            {
-              "id": "formula-2",
-              "description": "Substitute into the Quadratic Formula.",
-              "expression": "t = (-11.7 ± sqrt((11.7)^2 - 4(-4.9)(42))) / (2(-4.9))",
-              "explanation": "Substitute a, b, and c."
-            },
-            {
-              "id": "formula-3",
-              "description": "Evaluate the discriminant.",
-              "expression": "t = (-11.7 ± sqrt(960.09)) / -9.8",
-              "explanation": "Evaluate b^2 - 4ac."
-            },
-            {
-              "id": "formula-4",
-              "description": "Rewrite with a positive denominator.",
-              "expression": "t = (11.7 ± sqrt(960.09)) / 9.8",
-              "explanation": "Multiply the numerator and denominator by -1."
-            },
-            {
-              "id": "formula-5",
-              "description": "Interpret the roots.",
-              "expression": "t ≈ 4.4 or -2.0",
-              "explanation": "The negative root is not meaningful in this context."
-            }
-          ]
-        }
+        "guidedPractice": "quadratic-formula",
+        "independentPractice": "quadratic-formula"
       },
       "guidedPracticeSpec": {
-        "scaffoldedPrompt": "Solve x^2 + 4x - 17 = 0 by using the Quadratic Formula.",
-        "stepPrompts": [
-          "Identify a, b, and c.",
-          "Substitute into the Quadratic Formula.",
-          "Simplify the radical."
-        ],
-        "hints": [
-          "Write the equation in standard form.",
-          "Use a = 1, b = 4, and c = -17.",
-          "Factor 84 as 4 * 21."
-        ],
-        "checksPerStep": [
+        "scaffoldedPrompt": "Use the Quadratic Formula to solve the equation.",
+        "stepPrompts": [],
+        "hints": [],
+        "checksPerStep": [],
+        "revealPolicy": "after_attempt",
+        "rendererProps": {
+          "prompt": "Use the Quadratic Formula to solve the equation.",
+          "equation": "x^2 + 5x - 5 = 0",
+          "presentationMode": "guided",
+          "fieldHelp": {
+            "discriminant": "Calculate b² - 4ac.",
+            "x1": "Enter one root.",
+            "x2": "Enter the other root. Leave this blank for a repeated root."
+          }
+        }
+      },
+      "independentPracticeSpec": {
+        "variantParameters": {},
+        "answerSchema": {
+          "discriminant": "string",
+          "x1": "string",
+          "x2": "string"
+        },
+        "gradingRules": [
           {
-            "check": "a = 1, b = 4, c = -17"
+            "partId": "discriminant",
+            "ruleType": "custom",
+            "maxScore": 1
           },
           {
-            "check": "x = (-4 ± sqrt(84)) / 2"
+            "partId": "x1",
+            "ruleType": "custom",
+            "maxScore": 1
           },
           {
-            "check": "x = -2 ± sqrt(21)"
+            "partId": "x2",
+            "ruleType": "custom",
+            "maxScore": 1
           }
         ],
-        "revealPolicy": "one_at_a_time",
+        "replayPolicy": "any_seed",
         "rendererProps": {
-          "problemType": "quadratic_formula",
-          "equation": "x^2 + 4x - 17 = 0",
-          "steps": [
-            {
-              "id": "formula-guided-1",
-              "description": "Identify the coefficients.",
-              "expression": "a = 1, b = 4, c = -17",
-              "explanation": "Read the coefficients from standard form."
-            },
-            {
-              "id": "formula-guided-2",
-              "description": "Substitute into the Quadratic Formula.",
-              "expression": "x = (-4 ± sqrt(84)) / 2",
-              "explanation": "Substitute the coefficients."
-            },
-            {
-              "id": "formula-guided-3",
-              "description": "Simplify the radical.",
-              "expression": "x = -2 ± sqrt(21)",
-              "explanation": "Simplify the square root."
-            }
-          ]
+          "prompt": "Use the Quadratic Formula to solve the equation.",
+          "equation": "x^2 - 2x - 6 = 0",
+          "presentationMode": "independent"
         }
+      },
+      "generatorKey": "quadratic-formula",
+      "gradingSpec": {
+        "partIds": [
+          "discriminant",
+          "x1",
+          "x2"
+        ],
+        "partialCredit": true
       },
       "reviewStatus": "draft",
       "metadata": {
@@ -3399,97 +3331,14 @@
         "math.standard.ccss.hsa-rei-b-4"
       ],
       "rendererKey": "discriminant-analyzer",
-      "rendererModeMap": {
-        "worked": "discriminant-analyzer",
-        "guidedPractice": "discriminant-analyzer"
-      },
-      "workedExampleSpec": {
-        "prompt": "Examine 2x^2 - 10x + 7 = 0. Part A Find the value of the discriminant for 2x^2 - 10x + 7 = 0. Part B Describe the number and type of roots for the equation.",
-        "givens": [
-          "2x^2 - 10x + 7 = 0",
-          "a = 2, b = -10, c = 7"
-        ],
-        "target": {
-          "discriminant": 44,
-          "rootCount": 2,
-          "rootType": "two real irrational roots"
-        },
-        "steps": [
-          {
-            "description": "Identify the coefficients.",
-            "expression": "a = 2, b = -10, c = 7",
-            "explanation": "Read the coefficients from standard form."
-          },
-          {
-            "description": "Compute the discriminant.",
-            "expression": "b^2 - 4ac = (-10)^2 - 4(2)(7) = 100 - 56 = 44",
-            "explanation": "Substitute the coefficients into b^2 - 4ac."
-          },
-          {
-            "description": "Classify the roots.",
-            "expression": "44 > 0 and 44 is not a perfect square",
-            "result": "Two real irrational roots.",
-            "explanation": "A positive non-perfect-square discriminant gives two real irrational roots."
-          }
-        ],
-        "explanation": "The discriminant is 44. It is positive and not a perfect square, so the equation has two real irrational roots.",
-        "rendererProps": {
-          "equation": "2x^2 - 10x + 7 = 0",
-          "coefficients": {
-            "a": 2,
-            "b": -10,
-            "c": 7
-          }
-        }
-      },
-      "guidedPracticeSpec": {
-        "scaffoldedPrompt": "Examine -5x^2 + 10x - 15 = 0. Part A Find the value of the discriminant for -5x^2 + 10x - 15 = 0. Part B Describe the number and type of roots for the equation.",
-        "stepPrompts": [
-          "Identify a, b, and c.",
-          "Compute b^2 - 4ac.",
-          "Classify the roots."
-        ],
-        "hints": [
-          "Use a = -5, b = 10, and c = -15.",
-          "Substitute the coefficients into b^2 - 4ac.",
-          "A negative discriminant gives two complex roots."
-        ],
-        "checksPerStep": [
-          {
-            "check": "a = -5, b = 10, c = -15"
-          },
-          {
-            "check": "b^2 - 4ac = 100 - 300 = -200"
-          },
-          {
-            "check": "Two complex roots"
-          }
-        ],
-        "revealPolicy": "one_at_a_time",
-        "rendererProps": {
-          "equation": "-5x^2 + 10x - 15 = 0",
-          "coefficients": {
-            "a": -5,
-            "b": 10,
-            "c": -15
-          }
-        }
-      },
+      "rendererModeMap": {},
       "reviewStatus": "draft",
       "metadata": {
         "course": "im3",
         "module": "1",
         "lesson": "6",
         "pilotSequence": 0
-      },
-      "exceptions": [
-        {
-          "type": "generator",
-          "reason": "Generator not yet implemented for pilot",
-          "reviewer": "pilot",
-          "date": "2026-05-10"
-        }
-      ]
+      }
     },
     {
       "nodeId": "math.im3.skill.1.7.graph-quadratic-inequalities-in-two-variables",

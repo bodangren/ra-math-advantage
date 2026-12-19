@@ -2696,149 +2696,66 @@
       "srsEligible": false
     },
     {
-      "stableActivityId": "math.im3.skill.1.6.use-the-discriminant-to-determine-the-number-and-type-of-sol.worked_example",
-      "nodeId": "math.im3.skill.1.6.use-the-discriminant-to-determine-the-number-and-type-of-sol",
-      "sourceNodeIds": [
-        "math.im3.example.1.6.039",
-        "math.im3.example.1.6.040",
-        "math.im3.skill.1.aleks.discriminant-analysis",
-        "math.im3.skill.1.6.use-the-quadratic-formula-to-solve-equations"
-      ],
-      "rendererKey": "discriminant-analyzer",
-      "mode": "worked_example",
-      "alignmentNodeIds": [
-        "math.standard.ccss.hsa-rei-b-4"
-      ],
-      "props": {
-        "equation": "2x^2 - 10x + 7 = 0",
-        "coefficients": {
-          "a": 2,
-          "b": -10,
-          "c": 7
-        }
-      },
-      "gradingConfig": {},
-      "srsEligible": false
-    },
-    {
-      "stableActivityId": "math.im3.skill.1.6.use-the-discriminant-to-determine-the-number-and-type-of-sol.guided_practice",
-      "nodeId": "math.im3.skill.1.6.use-the-discriminant-to-determine-the-number-and-type-of-sol",
-      "sourceNodeIds": [
-        "math.im3.example.1.6.039",
-        "math.im3.example.1.6.040",
-        "math.im3.skill.1.aleks.discriminant-analysis",
-        "math.im3.skill.1.6.use-the-quadratic-formula-to-solve-equations"
-      ],
-      "rendererKey": "discriminant-analyzer",
-      "mode": "guided_practice",
-      "alignmentNodeIds": [
-        "math.standard.ccss.hsa-rei-b-4"
-      ],
-      "props": {
-        "equation": "-5x^2 + 10x - 15 = 0",
-        "coefficients": {
-          "a": -5,
-          "b": 10,
-          "c": -15
-        }
-      },
-      "gradingConfig": {},
-      "srsEligible": false
-    },
-    {
-      "stableActivityId": "math.im3.skill.1.6.use-the-quadratic-formula-to-solve-equations.worked_example",
-      "nodeId": "math.im3.skill.1.6.use-the-quadratic-formula-to-solve-equations",
-      "sourceNodeIds": [
-        "math.im3.example.1.6.036",
-        "math.im3.example.1.6.037",
-        "math.im3.example.1.6.038",
-        "math.im3.skill.1.aleks.quadratic-formula",
-        "math.im3.skill.1.5.solve-quadratic-equations-by-completing-the-square"
-      ],
-      "rendererKey": "step-by-step-solver",
-      "mode": "worked_example",
-      "alignmentNodeIds": [
-        "math.standard.ccss.hsa-rei-b-4"
-      ],
-      "props": {
-        "problemType": "quadratic_formula",
-        "equation": "-4.9t^2 + 11.7t + 42 = 0",
-        "steps": [
-          {
-            "id": "formula-1",
-            "description": "Identify the coefficients.",
-            "expression": "a = -4.9, b = 11.7, c = 42",
-            "explanation": "Use the coefficients in standard form."
-          },
-          {
-            "id": "formula-2",
-            "description": "Substitute into the Quadratic Formula.",
-            "expression": "t = (-11.7 ± sqrt((11.7)^2 - 4(-4.9)(42))) / (2(-4.9))",
-            "explanation": "Substitute a, b, and c."
-          },
-          {
-            "id": "formula-3",
-            "description": "Evaluate the discriminant.",
-            "expression": "t = (-11.7 ± sqrt(960.09)) / -9.8",
-            "explanation": "Evaluate b^2 - 4ac."
-          },
-          {
-            "id": "formula-4",
-            "description": "Rewrite with a positive denominator.",
-            "expression": "t = (11.7 ± sqrt(960.09)) / 9.8",
-            "explanation": "Multiply the numerator and denominator by -1."
-          },
-          {
-            "id": "formula-5",
-            "description": "Interpret the roots.",
-            "expression": "t ≈ 4.4 or -2.0",
-            "explanation": "The negative root is not meaningful in this context."
-          }
-        ]
-      },
-      "gradingConfig": {},
-      "srsEligible": false
-    },
-    {
       "stableActivityId": "math.im3.skill.1.6.use-the-quadratic-formula-to-solve-equations.guided_practice",
       "nodeId": "math.im3.skill.1.6.use-the-quadratic-formula-to-solve-equations",
       "sourceNodeIds": [
         "math.im3.example.1.6.036",
         "math.im3.example.1.6.037",
         "math.im3.example.1.6.038",
-        "math.im3.skill.1.aleks.quadratic-formula",
-        "math.im3.skill.1.5.solve-quadratic-equations-by-completing-the-square"
+        "math.im3.skill.1.aleks.quadratic-formula"
       ],
-      "rendererKey": "step-by-step-solver",
+      "rendererKey": "quadratic-formula",
       "mode": "guided_practice",
       "alignmentNodeIds": [
         "math.standard.ccss.hsa-rei-b-4"
       ],
       "props": {
-        "problemType": "quadratic_formula",
-        "equation": "x^2 + 4x - 17 = 0",
-        "steps": [
-          {
-            "id": "formula-guided-1",
-            "description": "Identify the coefficients.",
-            "expression": "a = 1, b = 4, c = -17",
-            "explanation": "Read the coefficients from standard form."
-          },
-          {
-            "id": "formula-guided-2",
-            "description": "Substitute into the Quadratic Formula.",
-            "expression": "x = (-4 ± sqrt(84)) / 2",
-            "explanation": "Substitute the coefficients."
-          },
-          {
-            "id": "formula-guided-3",
-            "description": "Simplify the radical.",
-            "expression": "x = -2 ± sqrt(21)",
-            "explanation": "Simplify the square root."
-          }
-        ]
+        "prompt": "Use the Quadratic Formula to solve the equation.",
+        "equation": "x^2 + 5x - 5 = 0",
+        "presentationMode": "guided",
+        "fieldHelp": {
+          "discriminant": "Calculate b² - 4ac.",
+          "x1": "Enter one root.",
+          "x2": "Enter the other root. Leave this blank for a repeated root."
+        }
       },
-      "gradingConfig": {},
+      "gradingConfig": {
+        "partIds": [
+          "discriminant",
+          "x1",
+          "x2"
+        ],
+        "partialCredit": true
+      },
+      "srsEligible": false
+    },
+    {
+      "stableActivityId": "math.im3.skill.1.6.use-the-quadratic-formula-to-solve-equations.independent_practice",
+      "nodeId": "math.im3.skill.1.6.use-the-quadratic-formula-to-solve-equations",
+      "sourceNodeIds": [
+        "math.im3.example.1.6.036",
+        "math.im3.example.1.6.037",
+        "math.im3.example.1.6.038",
+        "math.im3.skill.1.aleks.quadratic-formula"
+      ],
+      "rendererKey": "quadratic-formula",
+      "mode": "independent_practice",
+      "alignmentNodeIds": [
+        "math.standard.ccss.hsa-rei-b-4"
+      ],
+      "props": {
+        "prompt": "Use the Quadratic Formula to solve the equation.",
+        "equation": "x^2 - 2x - 6 = 0",
+        "presentationMode": "independent"
+      },
+      "gradingConfig": {
+        "partIds": [
+          "discriminant",
+          "x1",
+          "x2"
+        ],
+        "partialCredit": true
+      },
       "srsEligible": false
     },
     {
@@ -9125,9 +9042,7 @@
       "standards": [
         "math.standard.ccss.hsa-rei-b-4"
       ],
-      "prerequisites": [
-        "math.im3.skill.1.6.use-the-quadratic-formula-to-solve-equations"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -9138,10 +9053,9 @@
       "standards": [
         "math.standard.ccss.hsa-rei-b-4"
       ],
-      "prerequisites": [
-        "math.im3.skill.1.5.solve-quadratic-equations-by-completing-the-square"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
+      "generatorKey": "quadratic-formula",
       "generatorReady": false,
       "equivalentNodeIds": []
     },
@@ -11704,7 +11618,7 @@
         "standardsCovered": [
           "math.standard.ccss.hsa-rei-b-4"
         ],
-        "prerequisitesMet": false,
+        "prerequisitesMet": true,
         "independentPracticeReady": false,
         "equivalentNodeIds": []
       },
@@ -11715,7 +11629,7 @@
         "standardsCovered": [
           "math.standard.ccss.hsa-rei-b-4"
         ],
-        "prerequisitesMet": false,
+        "prerequisitesMet": true,
         "independentPracticeReady": false,
         "equivalentNodeIds": []
       },
@@ -12778,22 +12692,6 @@
         "title": "1k: Solve quadratic equations by completing the square",
         "missingPrerequisites": [
           "math.im3.skill.1.4.solve-quadratic-equations-by-factoring"
-        ],
-        "blockingLevel": "full"
-      },
-      {
-        "nodeId": "math.im3.skill.1.6.use-the-discriminant-to-determine-the-number-and-type-of-sol",
-        "title": "1o: Use the discriminant to determine the number and type of solutions",
-        "missingPrerequisites": [
-          "math.im3.skill.1.6.use-the-quadratic-formula-to-solve-equations"
-        ],
-        "blockingLevel": "full"
-      },
-      {
-        "nodeId": "math.im3.skill.1.6.use-the-quadratic-formula-to-solve-equations",
-        "title": "1n: Use the Quadratic Formula to solve equations",
-        "missingPrerequisites": [
-          "math.im3.skill.1.5.solve-quadratic-equations-by-completing-the-square"
         ],
         "blockingLevel": "full"
       },

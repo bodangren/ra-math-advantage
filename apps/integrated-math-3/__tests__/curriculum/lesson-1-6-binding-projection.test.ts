@@ -208,7 +208,11 @@ describe('IM3 Lesson 1-6 graph bindings', () => {
     const srs = projectSrsInputs(graphNodes, graphEdges, graphBlueprints);
     expect(ownedRows(activityMapJson.srsInputs)).toEqual(ownedRows(srs));
     expect(ownedRows(srsInputJson.srsInputs)).toEqual(ownedRows(srs));
-    expect(one(srs as JsonRecord[], 'nodeId', QF).generatorReady).toBe(true);
+    // The generator exists. The draft still cannot schedule Independent practice.
+    expect(one(srs as JsonRecord[], 'nodeId', QF)).toMatchObject({
+      generatorKey: 'quadratic-formula',
+      generatorReady: false,
+    });
     expect(one(srs as JsonRecord[], 'nodeId', DISCRIMINANT).generatorReady).toBe(false);
 
     const teacher = projectTeacherEvidence(graphNodes, graphEdges);
