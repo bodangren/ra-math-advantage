@@ -237,6 +237,23 @@ Local demonstration accounts verified the saved results for 1.1 Example 1 (7/8),
 
 All 211 focused tests passed. The full IM3 run passed 7,970 tests. It skipped the same two symbolic equivalence cases and three viewport cases. All 16 report tests passed. The curriculum audit, app build, package build, type checks, formatting, lint and Measure checks passed. The local demonstration did not join profiles or measure a correlation with school results.
 
+### AP Precalculus written work and course revisions on 20 December
+
+The [lesson sources](../../../apps/pre-calculus/curriculum/modules) and local lesson records agree on all seven sections of each revised topic. The 14 topics use version 3. Keep the earlier edition with each saved response.
+
+- Topics 1.12 and 1.13 now supply the input values and data for transformations and model choice. Topic 2.5 distinguishes continuous growth from rounded counts. Topic 2.9 corrects a false premise about an inverse.
+- Topic 3.1 gives the coordinates for each graph and the missing table value. Topic 3.4 identifies consecutive extrema. It explains why the features alone do not determine a phase shift.
+- Topic 4.4 requires a time interval for the trip. Topics 4.8 and 4.9 check vector components, dot products, angles, speed and motion. See the [College Board vector objectives](https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf#page=124).
+- Topics 4.10 through 4.13 cover multiplication, images of several points, area scale and inverse transformations. Topic 4.14 checks both [two-state model objectives](https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf#page=131). Students predict future and earlier states. They check a steady state and explain when the starting state is ambiguous. Linear systems remain available for review. The [Unit 4 calendar](../../../apps/pre-calculus/curriculum/unit-4-class-period-plan.md) includes these tasks. Unit 4 is outside the AP exam.
+
+The [Common Core vector and matrix standards](https://www.thecorestandards.org/Math/Content/HSN/VM/) distinguish vector addition and subtraction (N-VM.B.4) from scalar multiplication (N-VM.B.5). The seed corrects these labels and adds N-VM.C.12 for area. Review old decisions under the two corrected labels before reporting them. No historical score changed.
+
+Local sign-in checks loaded 58 topics with 406 sections. All 98 revised sections displayed without math errors or page overflow at a width of 390 pixels. A submission from an earlier open tab returned HTTP 409. The student kept the entered text. The teacher could read the original questions on earlier pages. A score and comment for the new response persisted for both roles. The old response stayed ungraded. A student could not request the teacher records. Written work stays in progress until review. It gives no automatic mastery credit.
+
+The isolated copy passed formatting, lint, type checks, the repository health check, both builds and 6,397 AP Precalculus tests. One inventory test requires three missing local Passwater files for Units 1 through 3. The checks used local demonstration accounts. They did not change school records.
+
+The earlier objective inventory and the draft skill graph still contain excerpts from earlier lessons. Compare the draft nodes, links, blueprints and practice map to each new edition before activation. Check the limits on class lists and lesson versions with the school roster. The local checks do not establish production readiness.
+
 ### IM2 draft standards on 20 December
 
 The 96 lessons had 149 links. The review checked the objectives, written exercises and checkpoints. The revised set has 89 main links and 75 supporting links to 71 distinct codes. Lessons 1.2, 1.4, 1.5, 2.1, 2.6, 6.8 and 13.5 have supporting codes only. Neither the code nor the checkpoint establishes mastery.

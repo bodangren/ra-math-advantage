@@ -2,8 +2,9 @@
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
    Task 3.6 is checking Integrated Math 1 (IM1) and Integrated Math 2 (IM2) delivery. All 96 IM2 lesson drafts now have a paper task, a checkpoint and two follow-up questions. The isolated run passed 480 IM2 tests and 280 shared practice tests.
-   Repair missing data and incorrect questions in AP Precalculus. Preserve the text attached to previous student work.
-   Check AP Precalculus written work. Teachers need the original question and access to earlier responses. Accept new work only for the current published version.
+   Add a teacher key for each revised AP Precalculus lesson. Verify independent work, exit tickets and short prerequisite checks.
+   The [AP Precalculus review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-precalculus-written-work-and-course-revisions-on-20-december) verified 98 revised sections across 14 topics. Topic 4.14 now checks two-state models. The course passed 6,397 tests. One source check could not run.
+   Teachers can open earlier AP Precalculus responses with their original question. The local review checked both versions and the return to the latest response.
    The [IM2 standards review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im2-draft-standards-on-20-december) verified 89 main links and 75 supporting links. All 515 IM2 tests passed.
    The [IM1 assessment review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im1-tests-and-retakes-on-20-december) covered 186 items and 36 print views. Both courses have drafts for all nine test days. Teachers must review the content and time.
    The [assessment checks](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im1-standards-and-im2-tests-on-20-december) verified all 36 IM2 print views. Teachers must review the 18 forms before use. All 492 IM2 tests passed.
