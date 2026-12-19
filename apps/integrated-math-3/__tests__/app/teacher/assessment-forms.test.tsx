@@ -1,0 +1,119 @@
+import { readFileSync } from "node:fs";
+import { render, screen } from "@testing-library/react";
+import { expect, it, vi } from "vitest";
+import Page from "@/app/teacher/assessments/page";
+import items from "@/curriculum/assessment-forms.json";
+
+const session = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/auth/server", () => ({ requireTeacherSessionClaims: session }));
+vi.mock("next/navigation", () => ({
+  notFound: () => {
+    throw Error("not found");
+  },
+}));
+const page = (params: { block?: string; form?: string; view?: string } = {}) =>
+  Page({ searchParams: Promise.resolve(params) });
+const sections = ["Fluency", "Conceptual reasoning", "Modeling and application"];
+const days = [24, 18, 16, 21, 18, 20, 21, 18, 24];
+it("requires a staff session for all assessment views", async () => {
+  for (const params of [
+    {},
+    { block: "1", form: "initial" },
+    { block: "9", form: "retake", view: "key" },
+  ]) {
+    session.mockRejectedValueOnce(Error("staff only"));
+    await expect(page(params)).rejects.toThrow("staff only");
+  }
+  expect(session).toHaveBeenCalledWith("/auth/login", "/student/dashboard");
+});
+it("rejects invalid forms and module numbers", async () => {
+  for (const p of [
+    { block: "10", form: "initial" },
+    { block: "01", form: "initial" },
+    { block: "3", form: "answers" },
+    { block: "1", form: "initial", view: "both" },
+  ]) {
+    await expect(page(p)).rejects.toThrow("not found");
+  }
+});
+it("shows the nine module tests without the questions or keys", async () => {
+  render(await page());
+  expect(screen.getAllByRole("link", { name: /Retake for/ })).toHaveLength(9);
+  expect(document.body.textContent).toContain("85%");
+  expect(document.body.textContent).toMatch(/remediation/i);
+  for (const pair of Object.values(items)) {
+    for (const form of [pair.initial, pair.retake]) {
+      expect(document.body.textContent).not.toContain(form.prompt);
+      expect(document.body.textContent).not.toContain(form.solution);
+    }
+  }
+});
+it("samples one scheduled objective per lesson and supplies 104 distinct problems", () => {
+  const prompts = new Set<string>();
+  const lessons = new Set<string>();
+  for (const [i, day] of days.entries()) {
+    const n = i + 1;
+    const source = JSON.parse(
+      readFileSync("curriculum/implementation/class-period-packages/module-" + n + ".json", "utf8"),
+    );
+    expect(source.periods[day - 1].dayType).toBe("test");
+    for (const p of source.periods) {
+      if (p.dayType !== "instruction") continue;
+      const slug = "module-" + p.sourceLesson.replace("-", "-lesson-");
+      if (lessons.has(slug)) continue;
+      lessons.add(slug);
+      const pair = items[slug as keyof typeof items];
+      expect(sections).toContain(pair.section);
+      expect(
+        source.periods.some(
+          (r: typeof p) => r.sourceLesson === p.sourceLesson && r.objectiveCode === pair.objective,
+        ),
+      ).toBe(true);
+      for (const form of [pair.initial, pair.retake]) {
+        expect(form.criteria.match(/1 point for/gi)).toHaveLength(2);
+        expect(form.solution.length).toBeGreaterThan(18);
+        expect(form.prompt).not.toContain(form.solution);
+        prompts.add(form.prompt);
+      }
+    }
+  }
+  expect(lessons.size).toBe(52);
+  expect(new Set(Object.keys(items))).toEqual(lessons);
+  expect(prompts.size).toBe(104);
+});
+it.each(days.map((d, i) => [i + 1, d]))(
+  "separates questions and worked keys for Module %i",
+  async (n, d) => {
+    const pairs = Object.entries(items).filter(([slug]) => slug.startsWith("module-" + n + "-"));
+    for (const form of ["initial", "retake"] as const) {
+      for (const view of ["questions", "key"]) {
+        const { container, unmount } = render(await page({ block: String(n), form, view }));
+        const article = container.querySelector("article")!;
+        expect(article).toHaveTextContent("Module " + n + " · Day " + d);
+        expect(article).toHaveTextContent(pairs.length * 2 + " points");
+        expect([...article.querySelectorAll("h2")].map((h) => h.textContent)).toEqual(sections);
+        expect(article.querySelectorAll("li")).toHaveLength(pairs.length);
+        for (const [slug, pair] of pairs) {
+          const problem = pair[form];
+          const section = [...article.querySelectorAll("section")].find(
+            (s) => s.querySelector("h2")?.textContent === pair.section,
+          )!;
+          const li = [...section.querySelectorAll("li")].find((el) =>
+            el.textContent?.includes(problem.prompt),
+          )!;
+          if (view === "questions") expect(li.textContent).toBe(problem.prompt);
+          else {
+            expect(li.textContent).toContain("Lesson " + n + "." + slug.split("-")[3]);
+            expect(li.textContent).toContain("Objective " + pair.objective);
+            expect(li.textContent).toContain(problem.criteria);
+            expect(li.textContent).toContain(problem.solution);
+          }
+          expect(article.textContent).not.toContain(
+            pair[form === "initial" ? "retake" : "initial"].prompt,
+          );
+        }
+        unmount();
+      }
+    }
+  },
+);

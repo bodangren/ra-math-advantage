@@ -7,7 +7,7 @@ const root = "/teacher/assessments";
 export function renderAssessmentForms(
   { block, form, view = "questions" }: AssessmentParams,
   tests: Day[],
-  items: Record<string, { initial: Task; retake: Task }>,
+  items: Record<string, { initial: Task; retake: Task; section?: string; objective?: string }>,
   course: string,
   timing: string,
   materials: (modules: number[]) => string,
@@ -65,6 +65,13 @@ export function renderAssessmentForms(
     notFound();
   const day = tests[Number(block) - 1];
   if (!day?.sourceLessons) notFound();
+  const sections = new Map<string, string[]>();
+  for (const slug of day.sourceLessons) {
+    const name = items[slug].section ?? "";
+    const group = sections.get(name);
+    if (group) group.push(slug);
+    else sections.set(name, [slug]);
+  }
   const key = view === "key";
   const path = root + "?block=" + block + "&form=" + form;
   return (
@@ -101,29 +108,38 @@ export function renderAssessmentForms(
         </>
       )}
       <p>Use graph paper and a ruler for graphs. {materials(day.assessmentModules)}</p>
-      <ol className="list-decimal pl-6 space-y-5">
-        {day.sourceLessons.map((slug) => {
-          const task = items[slug][form];
-          const [, unit, , lesson] = slug.split("-");
-          return (
-            <li
-              key={slug}
-              className="pl-1 space-y-2 break-inside-avoid leading-relaxed [overflow-wrap:anywhere]"
-            >
-              <p>{task.prompt}</p>
-              {key && (
-                <>
-                  <p className="font-semibold">
-                    Lesson {unit}.{lesson}
-                  </p>
-                  <p>{task.solution}</p>
-                  <p>{task.criteria}</p>
-                </>
-              )}
-            </li>
-          );
-        })}
-      </ol>
+      {Array.from(sections, ([name, lessons]) => (
+        <section key={name} className="space-y-3">
+          {name && <h2 className="text-lg font-semibold break-after-avoid">{name}</h2>}
+          <ol
+            start={day.sourceLessons.indexOf(lessons[0]) + 1}
+            className="list-decimal pl-6 space-y-5"
+          >
+            {lessons.map((slug) => {
+              const task = items[slug][form];
+              const [, unit, , lesson] = slug.split("-");
+              return (
+                <li
+                  key={slug}
+                  className="pl-1 space-y-2 break-inside-avoid leading-relaxed [overflow-wrap:anywhere]"
+                >
+                  <p>{task.prompt}</p>
+                  {key && (
+                    <>
+                      <p className="font-semibold">
+                        Lesson {unit}.{lesson}
+                        {items[slug].objective && " · Objective " + items[slug].objective}
+                      </p>
+                      <p>{task.solution}</p>
+                      <p>{task.criteria}</p>
+                    </>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      ))}
     </article>
   );
 }

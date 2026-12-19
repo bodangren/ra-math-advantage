@@ -1,0 +1,48 @@
+import { renderAssessmentForms, type AssessmentParams } from "@math-platform/app-shell/components";
+import { requireTeacherSessionClaims } from "@/lib/auth/server";
+import items from "../../../curriculum/assessment-forms.json";
+import module1 from "../../../curriculum/implementation/class-period-packages/module-1.json";
+import module2 from "../../../curriculum/implementation/class-period-packages/module-2.json";
+import module3 from "../../../curriculum/implementation/class-period-packages/module-3.json";
+import module4 from "../../../curriculum/implementation/class-period-packages/module-4.json";
+import module5 from "../../../curriculum/implementation/class-period-packages/module-5.json";
+import module6 from "../../../curriculum/implementation/class-period-packages/module-6.json";
+import module7 from "../../../curriculum/implementation/class-period-packages/module-7.json";
+import module8 from "../../../curriculum/implementation/class-period-packages/module-8.json";
+import module9 from "../../../curriculum/implementation/class-period-packages/module-9.json";
+
+const sections = ["Fluency", "Conceptual reasoning", "Modeling and application"];
+const tests = [module1, module2, module3, module4, module5, module6, module7, module8, module9].map(
+  ({ module, periods }) => {
+    const test = periods.find((day) => day.dayType === "test");
+    if (!test) throw Error("Missing test for Module " + module);
+    const sourceLessons = sections.flatMap((section) =>
+      Object.entries(items)
+        .filter(
+          ([slug, pair]) => slug.startsWith("module-" + module + "-") && pair.section === section,
+        )
+        .map(([slug]) => slug),
+    );
+    return {
+      number: test.period,
+      assessmentModules: [module],
+      label: "Module " + module + " · Day " + test.period,
+      sourceLessons,
+    };
+  },
+);
+export default async function AssessmentForms({
+  searchParams,
+}: {
+  searchParams: Promise<AssessmentParams>;
+}) {
+  await requireTeacherSessionClaims("/auth/login", "/student/dashboard");
+  return renderAssessmentForms(
+    await searchParams,
+    tests,
+    items,
+    "Integrated Math 3",
+    "Review the objective for each missed question. Check the prerequisite and give targeted remediation before a retake. Record the evidence for each objective separately.",
+    () => "Use exact values unless the question asks for an estimate.",
+  );
+}

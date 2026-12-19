@@ -288,11 +288,25 @@
 /* ── Print styles ── */
 @media print {
   /* Hide chrome: nav, sidebars, toggles, progress bar */
+  header,
+  footer,
   nav,
   [data-sidebar],
   [role="progressbar"],
   button {
     display: none !important;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    color-scheme: light;
+  }
+
+  body {
+    display: block !important;
+    font-size: 11pt;
   }
 
   .textbook-content {

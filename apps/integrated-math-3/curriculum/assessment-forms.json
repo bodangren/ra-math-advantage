@@ -1,0 +1,730 @@
+{
+  "module-1-lesson-1": {
+    "section": "Conceptual reasoning",
+    "objective": "1a",
+    "initial": {
+      "prompt": "Sketch y = x² − 6x + 5. Label the vertex and both x-intercepts. Explain how the vertex determines the range.",
+      "solution": "The form y = (x − 3)² − 4 gives vertex (3, −4). Sketch an upward parabola through (1, 0) and (5, 0). The minimum is −4, so y ≥ −4.",
+      "criteria": "1 point for an upward parabola with vertex (3, −4) and both intercepts. 1 point for using the minimum to justify y ≥ −4."
+    },
+    "retake": {
+      "prompt": "Sketch y = x² + 8x + 12. Label the vertex and both x-intercepts. Explain how the vertex determines the range.",
+      "solution": "The form y = (x + 4)² − 4 gives vertex (−4, −4). Sketch an upward parabola through (−6, 0) and (−2, 0). The minimum is −4, so y ≥ −4.",
+      "criteria": "1 point for an upward parabola with vertex (−4, −4) and both intercepts. 1 point for using the minimum to justify y ≥ −4."
+    }
+  },
+  "module-1-lesson-2": {
+    "section": "Modeling and application",
+    "objective": "1d",
+    "initial": {
+      "prompt": "A ball has height h(t) = −5(t − 6)(t + 1) meters from launch until it lands. Time t is in seconds after launch. Find both real zeros of the polynomial without the time restriction. Which zero gives the landing time? Explain.",
+      "solution": "The factors give t = 6 and t = −1. The negative time is before launch. The ball lands 6 seconds after launch.",
+      "criteria": "1 point for finding both zeros 6 and −1. 1 point for rejecting the time before launch and choosing 6 seconds."
+    },
+    "retake": {
+      "prompt": "A stone has height s(t) = −5(t + 2)(t − 4) meters from launch until it lands. Time t is in seconds after launch. Find both real zeros of the polynomial without the time restriction. Which zero gives the landing time? Explain.",
+      "solution": "The factors give t = −2 and t = 4. The negative time is before launch. The stone lands 4 seconds after launch.",
+      "criteria": "1 point for finding both zeros −2 and 4. 1 point for rejecting the time before launch and choosing 4 seconds."
+    }
+  },
+  "module-1-lesson-3": {
+    "section": "Fluency",
+    "objective": "1f",
+    "initial": {
+      "prompt": "Multiply (4 − 3i)(2 + 5i). Show the expansion and write the result as a + bi.",
+      "solution": "Expand to get 8 + 20i − 6i − 15i². Since i² = −1, the result is 23 + 14i.",
+      "criteria": "1 point for expanding the product with all four terms. 1 point for using i² = −1 to obtain 23 + 14i."
+    },
+    "retake": {
+      "prompt": "Multiply (3 + 4i)(6 − 2i). Show the expansion and write the result as a + bi.",
+      "solution": "Expand to get 18 − 6i + 24i − 8i². Since i² = −1, the result is 26 + 18i.",
+      "criteria": "1 point for expanding the product with all four terms. 1 point for using i² = −1 to obtain 26 + 18i."
+    }
+  },
+  "module-1-lesson-4": {
+    "section": "Fluency",
+    "objective": "1h",
+    "initial": {
+      "prompt": "Solve 3x² − 13x = 10 by factoring. Show both factors.",
+      "solution": "Move 10 to the left. Then (3x + 2)(x − 5) = 0. Thus x = −2/3 or x = 5.",
+      "criteria": "1 point for factoring as (3x + 2)(x − 5). 1 point for finding both solutions −2/3 and 5."
+    },
+    "retake": {
+      "prompt": "Solve 4x² + 9x = 9 by factoring. Show both factors.",
+      "solution": "Move 9 to the left. Then (4x − 3)(x + 3) = 0. Thus x = 3/4 or x = −3.",
+      "criteria": "1 point for factoring as (4x − 3)(x + 3). 1 point for finding both solutions 3/4 and −3."
+    }
+  },
+  "module-1-lesson-5": {
+    "section": "Modeling and application",
+    "objective": "1m",
+    "initial": {
+      "prompt": "A rectangular pen has area A(w) = −w² + 18w square meters for widths 0 < w < 18 meters. Complete the square. Find the width that maximizes the area and give that area.",
+      "solution": "Write A(w) = −(w² − 18w + 81) + 81 = −(w − 9)² + 81. The square is zero at width 9 meters. The maximum area is 81 square meters.",
+      "criteria": "1 point for completing the square to obtain −(w − 9)² + 81. 1 point for identifying the width 9 meters and maximum area 81 square meters."
+    },
+    "retake": {
+      "prompt": "A rectangular garden has area A(w) = −w² + 22w square meters for widths 0 < w < 22 meters. Complete the square. Find the width that maximizes the area and give that area.",
+      "solution": "Write A(w) = −(w² − 22w + 121) + 121 = −(w − 11)² + 121. The square is zero at width 11 meters. The maximum area is 121 square meters.",
+      "criteria": "1 point for completing the square to obtain −(w − 11)² + 121. 1 point for identifying the width 11 meters and maximum area 121 square meters."
+    }
+  },
+  "module-1-lesson-6": {
+    "section": "Conceptual reasoning",
+    "objective": "1o",
+    "initial": {
+      "prompt": "Without solving 5x² − 8x + 1 = 0, use the discriminant to classify the number and type of roots. Explain.",
+      "solution": "The discriminant is (−8)² − 4·5·1 = 44. It is positive and is not a perfect square. There are two distinct irrational real roots.",
+      "criteria": "1 point for calculating the discriminant 44. 1 point for using the positive, nonsquare discriminant to justify two irrational real roots."
+    },
+    "retake": {
+      "prompt": "Without solving 3x² + 10x + 5 = 0, use the discriminant to classify the number and type of roots. Explain.",
+      "solution": "The discriminant is 10² − 4·3·5 = 40. It is positive and is not a perfect square. There are two distinct irrational real roots.",
+      "criteria": "1 point for calculating the discriminant 40. 1 point for using the positive, nonsquare discriminant to justify two irrational real roots."
+    }
+  },
+  "module-1-lesson-7": {
+    "section": "Conceptual reasoning",
+    "objective": "1p",
+    "initial": {
+      "prompt": "Graph y > (x + 2)² − 3. Explain the boundary style. Test (0, 0) to check your shading.",
+      "solution": "Draw a dashed upward parabola with vertex (−2, −3) because equality is excluded. Shade above the curve. At (0, 0) the test 0 > 1 fails, so leave the origin unshaded.",
+      "criteria": "1 point for a dashed upward parabola with vertex (−2, −3) and a reason for the dashed line. 1 point for shading above the curve and verifying that the origin is outside."
+    },
+    "retake": {
+      "prompt": "Graph y < (x − 3)² − 5. Explain the boundary style. Test (0, 0) to check your shading.",
+      "solution": "Draw a dashed upward parabola with vertex (3, −5) because equality is excluded. Shade below the curve. At (0, 0) the test 0 < 4 passes, so shade the origin.",
+      "criteria": "1 point for a dashed upward parabola with vertex (3, −5) and a reason for the dashed line. 1 point for shading below the curve and verifying that the origin is inside."
+    }
+  },
+  "module-1-lesson-8": {
+    "section": "Fluency",
+    "objective": "1s",
+    "initial": {
+      "prompt": "Solve the system y = x² − 3x and y = x + 5. Show the equation in x and give both ordered pairs.",
+      "solution": "Equate the expressions. Then x² − 4x − 5 = (x − 5)(x + 1) = 0. Substitute in the line to get (5, 10) and (−1, 4).",
+      "criteria": "1 point for reducing the system to x² − 4x − 5 = 0. 1 point for finding both pairs (5, 10) and (−1, 4)."
+    },
+    "retake": {
+      "prompt": "Solve the system y = x² + 2x and y = −x + 10. Show the equation in x and give both ordered pairs.",
+      "solution": "Equate the expressions. Then x² + 3x − 10 = (x + 5)(x − 2) = 0. Substitute in the line to get (−5, 15) and (2, 8).",
+      "criteria": "1 point for reducing the system to x² + 3x − 10 = 0. 1 point for finding both pairs (−5, 15) and (2, 8)."
+    }
+  },
+  "module-2-lesson-1": {
+    "section": "Conceptual reasoning",
+    "objective": "2b",
+    "initial": {
+      "prompt": "Sketch P(x) = −(x + 1)²(x − 3). Mark where the graph crosses or touches the x-axis. Explain the end behavior from the leading term.",
+      "solution": "The factor (x + 1)² stays nonnegative on both sides of −1. Sketch a touch at (−1, 0) and a crossing at (3, 0) where x − 3 changes sign. The leading term −x³ puts the left end up and the right end down.",
+      "criteria": "1 point for a sketch with a touch at −1 and a crossing at 3. 1 point for using −x³ to explain both ends."
+    },
+    "retake": {
+      "prompt": "Sketch P(x) = −(x − 2)²(x + 4). Mark where the graph crosses or touches the x-axis. Explain the end behavior from the leading term.",
+      "solution": "The factor (x − 2)² stays nonnegative on both sides of 2. Sketch a touch at (2, 0) and a crossing at (−4, 0) where x + 4 changes sign. The leading term −x³ puts the left end up and the right end down.",
+      "criteria": "1 point for a sketch with a crossing at −4 and a touch at 2. 1 point for using −x³ to explain both ends."
+    }
+  },
+  "module-2-lesson-2": {
+    "section": "Conceptual reasoning",
+    "objective": "2c",
+    "initial": {
+      "prompt": "A polynomial graph passes through (1, −4), (2, −1), (3, 5) and (4, 8). Plot these points. Which consecutive inputs guarantee a zero between them? Explain.",
+      "solution": "Plot the four given pairs. The output changes from −1 to 5 between 2 and 3. A polynomial graph is continuous, so it crosses the x-axis at least once in (2, 3).",
+      "criteria": "1 point for plotting the four points and locating the interval (2, 3). 1 point for using continuity and opposite signs to justify a zero."
+    },
+    "retake": {
+      "prompt": "A polynomial graph passes through (−3, 8), (−2, 2), (−1, −3) and (0, −5). Plot these points. Which consecutive inputs guarantee a zero between them? Explain.",
+      "solution": "Plot the four given pairs. The output changes from 2 to −3 between −2 and −1. A polynomial graph is continuous, so it crosses the x-axis at least once in (−2, −1).",
+      "criteria": "1 point for plotting the four points and locating the interval (−2, −1). 1 point for using continuity and opposite signs to justify a zero."
+    }
+  },
+  "module-2-lesson-3": {
+    "section": "Modeling and application",
+    "objective": "2f",
+    "initial": {
+      "prompt": "A rectangular box has dimensions x, x + 5 and 2x − 1 centimeters, with x > 1. Write the volume as a product and as a polynomial in standard form. Include units.",
+      "solution": "The volume is x(x + 5)(2x − 1). Multiply the last two factors to get 2x² + 9x − 5. The volume is 2x³ + 9x² − 5x cubic centimeters.",
+      "criteria": "1 point for modeling volume with x(x + 5)(2x − 1). 1 point for obtaining 2x³ + 9x² − 5x cubic centimeters."
+    },
+    "retake": {
+      "prompt": "A rectangular box has dimensions x, x + 4 and 3x − 2 centimeters, with x > 1. Write the volume as a product and as a polynomial in standard form. Include units.",
+      "solution": "The volume is x(x + 4)(3x − 2). Multiply the last two factors to get 3x² + 10x − 8. The volume is 3x³ + 10x² − 8x cubic centimeters.",
+      "criteria": "1 point for modeling volume with x(x + 4)(3x − 2). 1 point for obtaining 3x³ + 10x² − 8x cubic centimeters."
+    }
+  },
+  "module-2-lesson-4": {
+    "section": "Fluency",
+    "objective": "2h",
+    "initial": {
+      "prompt": "Use synthetic division to divide 2x³ − 7x + 4 by x − 3. Show the coefficient rows. State the quotient and remainder.",
+      "solution": "Use 3 with 2, 0, −7, 4. The products are 6, 18, 33. The bottom row is 2, 6, 11, 37. The quotient is 2x² + 6x + 11 and the remainder is 37.",
+      "criteria": "1 point for using 3 with the coefficient row 2, 0, −7, 4. 1 point for the quotient 2x² + 6x + 11 and remainder 37."
+    },
+    "retake": {
+      "prompt": "Use synthetic division to divide 3x³ − 5x + 2 by x + 2. Show the coefficient rows. State the quotient and remainder.",
+      "solution": "Use −2 with 3, 0, −5, 2. The products are −6, 12, −14. The bottom row is 3, −6, 7, −12. The quotient is 3x² − 6x + 7 and the remainder is −12.",
+      "criteria": "1 point for using −2 with the coefficient row 3, 0, −5, 2. 1 point for the quotient 3x² − 6x + 7 and remainder −12."
+    }
+  },
+  "module-2-lesson-5": {
+    "section": "Fluency",
+    "objective": "2i",
+    "initial": {
+      "prompt": "Use the Binomial Theorem to expand (2x − 3)³. Show the binomial coefficients and simplify.",
+      "solution": "Use 1, 3, 3, 1. The expansion is (2x)³ + 3(2x)²(−3) + 3(2x)(−3)² + (−3)³ = 8x³ − 36x² + 54x − 27.",
+      "criteria": "1 point for applying the coefficients 1, 3, 3, 1 to the four powers. 1 point for simplifying to 8x³ − 36x² + 54x − 27."
+    },
+    "retake": {
+      "prompt": "Use the Binomial Theorem to expand (3x − 2)³. Show the binomial coefficients and simplify.",
+      "solution": "Use 1, 3, 3, 1. The expansion is (3x)³ + 3(3x)²(−2) + 3(3x)(−2)² + (−2)³ = 27x³ − 54x² + 36x − 8.",
+      "criteria": "1 point for applying the coefficients 1, 3, 3, 1 to the four powers. 1 point for simplifying to 27x³ − 54x² + 36x − 8."
+    }
+  },
+  "module-3-lesson-1": {
+    "section": "Modeling and application",
+    "objective": "3a",
+    "initial": {
+      "prompt": "A box has volume V(x) = x²(x + 5) cubic meters, with x > 0. Graph V and y = 72 for 1 ≤ x ≤ 4. Use the intersection to find x in meters.",
+      "solution": "Plot (1, 6), (2, 28), (3, 72) and (4, 144). The increasing curve meets the horizontal line at (3, 72). Thus x = 3 meters.",
+      "criteria": "1 point for graphing the volume curve and the horizontal line y = 72. 1 point for using their intersection to obtain x = 3 meters."
+    },
+    "retake": {
+      "prompt": "A box has volume V(x) = x²(x + 3) cubic meters, with x > 0. Graph V and y = 112 for 1 ≤ x ≤ 5. Use the intersection to find x in meters.",
+      "solution": "Plot (1, 4), (2, 20), (3, 54), (4, 112) and (5, 200). The increasing curve meets the line at (4, 112). Thus x = 4 meters.",
+      "criteria": "1 point for graphing the volume curve and the horizontal line y = 112. 1 point for using their intersection to obtain x = 4 meters."
+    }
+  },
+  "module-3-lesson-2": {
+    "section": "Fluency",
+    "objective": "3c",
+    "initial": {
+      "prompt": "Solve x⁴ − 29x² + 100 = 0 over the real numbers. Show the quadratic form and give every solution.",
+      "solution": "Let u = x². Then u² − 29u + 100 = (u − 4)(u − 25) = 0. Thus x² = 4 or 25. The solutions are −5, −2, 2 and 5.",
+      "criteria": "1 point for factoring the quadratic in x² to find 4 and 25. 1 point for giving all four solutions ±2 and ±5."
+    },
+    "retake": {
+      "prompt": "Solve x⁴ − 25x² + 144 = 0 over the real numbers. Show the quadratic form and give every solution.",
+      "solution": "Let u = x². Then u² − 25u + 144 = (u − 9)(u − 16) = 0. Thus x² = 9 or 16. The solutions are −4, −3, 3 and 4.",
+      "criteria": "1 point for factoring the quadratic in x² to find 9 and 16. 1 point for giving all four solutions ±3 and ±4."
+    }
+  },
+  "module-3-lesson-3": {
+    "section": "Conceptual reasoning",
+    "objective": "3d",
+    "initial": {
+      "prompt": "Prove (n + 4)² − (n − 4)² = 16n for every real n. Use the identity to calculate 54² − 46² without squaring 54 or 46.",
+      "solution": "The difference of squares factors as 8·2n = 16n. With n = 50, the difference is 16·50 = 800.",
+      "criteria": "1 point for an algebraic proof of the identity for all real n. 1 point for using n = 50 to obtain 800."
+    },
+    "retake": {
+      "prompt": "Prove (n + 3)² − (n − 3)² = 12n for every real n. Use the identity to calculate 73² − 67² without squaring 73 or 67.",
+      "solution": "The difference of squares factors as 6·2n = 12n. With n = 70, the difference is 12·70 = 840.",
+      "criteria": "1 point for an algebraic proof of the identity for all real n. 1 point for using n = 70 to obtain 840."
+    }
+  },
+  "module-3-lesson-4": {
+    "section": "Fluency",
+    "objective": "3f",
+    "initial": {
+      "prompt": "Find k so that x + 3 is a factor of P(x) = 2x³ + kx² − 5x + 12. Show how the Factor Theorem applies.",
+      "solution": "Require P(−3) = 0. Then −54 + 9k + 15 + 12 = 0. Thus 9k = 27 and k = 3.",
+      "criteria": "1 point for using P(−3) = 0 from the Factor Theorem. 1 point for substituting and solving for k = 3."
+    },
+    "retake": {
+      "prompt": "Find k so that x − 2 is a factor of P(x) = 3x³ + kx² − 7x + 6. Show how the Factor Theorem applies.",
+      "solution": "Require P(2) = 0. Then 24 + 4k − 14 + 6 = 0. Thus 4k = −16 and k = −4.",
+      "criteria": "1 point for using P(2) = 0 from the Factor Theorem. 1 point for substituting and solving for k = −4."
+    }
+  },
+  "module-3-lesson-5": {
+    "section": "Conceptual reasoning",
+    "objective": "3g",
+    "initial": {
+      "prompt": "Find all roots of (x − 2)³(x² + 16) = 0. Classify them as real or nonreal. Explain how the multiplicities account for the degree.",
+      "solution": "The real root 2 has multiplicity 3. From x² = −16 the nonreal roots are 4i and −4i, each with multiplicity 1. The total 3 + 1 + 1 = 5 matches the degree.",
+      "criteria": "1 point for finding and classifying 2 and ±4i. 1 point for using multiplicities to account for all five roots."
+    },
+    "retake": {
+      "prompt": "Find all roots of (x + 3)³(x² + 36) = 0. Classify them as real or nonreal. Explain how the multiplicities account for the degree.",
+      "solution": "The real root −3 has multiplicity 3. From x² = −36 the nonreal roots are 6i and −6i, each with multiplicity 1. The total 3 + 1 + 1 = 5 matches the degree.",
+      "criteria": "1 point for finding and classifying −3 and ±6i. 1 point for using multiplicities to account for all five roots."
+    }
+  },
+  "module-4-lesson-1": {
+    "section": "Modeling and application",
+    "objective": "4b",
+    "initial": {
+      "prompt": "A shop reduces a price p in dollars by 20%, then adds a 6-dollar delivery fee. Use D(p) = 0.8p and F(p) = p + 6. Write the composition in order. Find the total for a 75-dollar item.",
+      "solution": "The discount comes first. Thus F(D(p)) = 0.8p + 6. At p = 75 the total is 60 + 6 = 66 dollars.",
+      "criteria": "1 point for composing the functions as F(D(p)) = 0.8p + 6. 1 point for obtaining 66 dollars for the total."
+    },
+    "retake": {
+      "prompt": "A shop reduces a price p in dollars by 15%, then adds an 8-dollar delivery fee. Use D(p) = 0.85p and F(p) = p + 8. Write the composition in order. Find the total for an 80-dollar item.",
+      "solution": "The discount comes first. Thus F(D(p)) = 0.85p + 8. At p = 80 the total is 68 + 8 = 76 dollars.",
+      "criteria": "1 point for composing the functions as F(D(p)) = 0.85p + 8. 1 point for obtaining 76 dollars for the total."
+    }
+  },
+  "module-4-lesson-2": {
+    "section": "Conceptual reasoning",
+    "objective": "4d",
+    "initial": {
+      "prompt": "Let f(x) = (x + 2)² for x ≥ −2 and g(x) = √x − 2 for x ≥ 0. Verify that f and g are inverses. Show why the restriction on f matters.",
+      "solution": "For x ≥ 0, f(g(x)) = (√x)² = x. For x ≥ −2, g(f(x)) = |x + 2| − 2 = x because x + 2 ≥ 0. The restriction keeps this second equality valid.",
+      "criteria": "1 point for showing f(g(x)) = x for x ≥ 0. 1 point for using x + 2 ≥ 0 to verify g(f(x)) = x."
+    },
+    "retake": {
+      "prompt": "Let f(x) = (x − 3)² for x ≥ 3 and g(x) = √x + 3 for x ≥ 0. Verify that f and g are inverses. Show why the restriction on f matters.",
+      "solution": "For x ≥ 0, f(g(x)) = (√x)² = x. For x ≥ 3, g(f(x)) = |x − 3| + 3 = x because x − 3 ≥ 0. The restriction keeps this second equality valid.",
+      "criteria": "1 point for showing f(g(x)) = x for x ≥ 0. 1 point for using x − 3 ≥ 0 to verify g(f(x)) = x."
+    }
+  },
+  "module-4-lesson-3": {
+    "section": "Fluency",
+    "objective": "4e",
+    "initial": {
+      "prompt": "Evaluate 125^(−2/3) exactly. Write a radical expression that shows how you use the negative exponent.",
+      "solution": "The negative exponent gives the reciprocal. Write 1/(∛125)² = 1/5² = 1/25.",
+      "criteria": "1 point for the radical form 1/(∛125)² or its equivalent. 1 point for the exact value 1/25."
+    },
+    "retake": {
+      "prompt": "Evaluate 216^(−2/3) exactly. Write a radical expression that shows how you use the negative exponent.",
+      "solution": "The negative exponent gives the reciprocal. Write 1/(∛216)² = 1/6² = 1/36.",
+      "criteria": "1 point for the radical form 1/(∛216)² or its equivalent. 1 point for the exact value 1/36."
+    }
+  },
+  "module-4-lesson-4": {
+    "section": "Conceptual reasoning",
+    "objective": "4g",
+    "initial": {
+      "prompt": "Sketch y = 4 − 2√(x + 1). Label the endpoint and two other points. Use the graph to state the domain and range.",
+      "solution": "Start at (−1, 4). Draw a decreasing curve through (0, 2) and (3, 0). The graph extends right from x = −1 and down from y = 4. The domain is x ≥ −1 and the range is y ≤ 4.",
+      "criteria": "1 point for a decreasing square root graph with the endpoint and two correct points. 1 point for the domain x ≥ −1 and range y ≤ 4."
+    },
+    "retake": {
+      "prompt": "Sketch y = 5 − 3√(x − 2). Label the endpoint and two other points. Use the graph to state the domain and range.",
+      "solution": "Start at (2, 5). Draw a decreasing curve through (3, 2) and (6, −1). The graph extends right from x = 2 and down from y = 5. The domain is x ≥ 2 and the range is y ≤ 5.",
+      "criteria": "1 point for a decreasing square root graph with the endpoint and two correct points. 1 point for the domain x ≥ 2 and range y ≤ 5."
+    }
+  },
+  "module-4-lesson-5": {
+    "section": "Fluency",
+    "objective": "4k",
+    "initial": {
+      "prompt": "Rationalize the denominator of 8/(√7 − √3). Show the conjugate and simplify.",
+      "solution": "Multiply by (√7 + √3)/(√7 + √3). The denominator becomes 7 − 3 = 4. The result is 2(√7 + √3).",
+      "criteria": "1 point for using the conjugate to obtain denominator 4. 1 point for the simplified expression 2(√7 + √3)."
+    },
+    "retake": {
+      "prompt": "Rationalize the denominator of 12/(√11 − √5). Show the conjugate and simplify.",
+      "solution": "Multiply by (√11 + √5)/(√11 + √5). The denominator becomes 11 − 5 = 6. The result is 2(√11 + √5).",
+      "criteria": "1 point for using the conjugate to obtain denominator 6. 1 point for the simplified expression 2(√11 + √5)."
+    }
+  },
+  "module-4-lesson-6": {
+    "section": "Conceptual reasoning",
+    "objective": "4l",
+    "initial": {
+      "prompt": "Solve √(x + 7) = x + 1. Test each candidate in the original equation.",
+      "solution": "Squaring gives x² + x − 6 = (x + 3)(x − 2) = 0. At x = −3 the equation gives 2 = −2, which is false. At x = 2 both sides equal 3. Only 2 works.",
+      "criteria": "1 point for finding the candidates −3 and 2 after squaring. 1 point for checking both and keeping only 2."
+    },
+    "retake": {
+      "prompt": "Solve √(x + 13) = x + 1. Test each candidate in the original equation.",
+      "solution": "Squaring gives x² + x − 12 = (x + 4)(x − 3) = 0. At x = −4 the equation gives 3 = −3, which is false. At x = 3 both sides equal 4. Only 3 works.",
+      "criteria": "1 point for finding the candidates −4 and 3 after squaring. 1 point for checking both and keeping only 3."
+    }
+  },
+  "module-5-lesson-1": {
+    "section": "Conceptual reasoning",
+    "objective": "5b",
+    "initial": {
+      "prompt": "Sketch f(x) = 8·(1/2)^x + 3. Plot x = 0, 1 and 2. Give the horizontal asymptote and explain why the graph approaches it from above.",
+      "solution": "Plot (0, 11), (1, 7) and (2, 5). Draw a decreasing curve. The term 8·(1/2)^x stays positive and tends to 0 as x increases. The asymptote is y = 3.",
+      "criteria": "1 point for drawing a decreasing curve through all three points. 1 point for using the positive term that tends to zero to justify the approach to y = 3 from above."
+    },
+    "retake": {
+      "prompt": "Sketch g(x) = 18·(1/3)^x + 4. Plot x = 0, 1 and 2. Give the horizontal asymptote and explain why the graph approaches it from above.",
+      "solution": "Plot (0, 22), (1, 10) and (2, 6). Draw a decreasing curve. The term 18·(1/3)^x stays positive and tends to 0 as x increases. The asymptote is y = 4.",
+      "criteria": "1 point for drawing a decreasing curve through all three points. 1 point for using the positive term that tends to zero to justify the approach to y = 4 from above."
+    }
+  },
+  "module-5-lesson-2": {
+    "section": "Conceptual reasoning",
+    "objective": "5d",
+    "initial": {
+      "prompt": "Solve (1/3)^(2x − 1) ≥ 1/243. Explain how the base affects the inequality.",
+      "solution": "Write 1/243 as (1/3)⁵. The exponential decreases, so 2x − 1 ≤ 5. Thus x ≤ 3.",
+      "criteria": "1 point for rewriting the right side with exponent 5 and base 1/3. 1 point for reversing the comparison for a decreasing function to get x ≤ 3."
+    },
+    "retake": {
+      "prompt": "Solve (1/2)^(3x + 1) ≥ 1/128. Explain how the base affects the inequality.",
+      "solution": "Write 1/128 as (1/2)⁷. The exponential decreases, so 3x + 1 ≤ 7. Thus x ≤ 2.",
+      "criteria": "1 point for rewriting the right side with exponent 7 and base 1/2. 1 point for reversing the comparison for a decreasing function to get x ≤ 2."
+    }
+  },
+  "module-5-lesson-3": {
+    "section": "Fluency",
+    "objective": "5e",
+    "initial": {
+      "prompt": "Write (e^(3x + 2))² / e^(4x − 1) as one power of e. Show how the exponent changes.",
+      "solution": "The numerator is e^(6x + 4). Subtract the denominator exponent to get 6x + 4 − (4x − 1) = 2x + 5. The result is e^(2x + 5).",
+      "criteria": "1 point for applying the power rule to get the exponent 6x + 4. 1 point for subtracting the full denominator exponent to obtain e^(2x + 5)."
+    },
+    "retake": {
+      "prompt": "Write (e^(2x + 1))³ / e^(3x − 4) as one power of e. Show how the exponent changes.",
+      "solution": "The numerator is e^(6x + 3). Subtract the denominator exponent to get 6x + 3 − (3x − 4) = 3x + 7. The result is e^(3x + 7).",
+      "criteria": "1 point for applying the power rule to get the exponent 6x + 3. 1 point for subtracting the full denominator exponent to obtain e^(3x + 7)."
+    }
+  },
+  "module-5-lesson-4": {
+    "section": "Modeling and application",
+    "objective": "5g",
+    "initial": {
+      "prompt": "A printer uses 96 milliliters of ink on its first trial. Each later trial uses half as much as the previous one. Write a geometric sum for the first five trials. Find the total volume.",
+      "solution": "The sum is 96 + 48 + 24 + 12 + 6. Equivalently, 96(1 − (1/2)⁵)/(1 − 1/2) = 186 milliliters.",
+      "criteria": "1 point for a five-term geometric sum starting at 96 with ratio 1/2. 1 point for the total 186 milliliters."
+    },
+    "retake": {
+      "prompt": "A machine uses 144 milliliters of dye on its first trial. Each later trial uses half as much as the previous one. Write a geometric sum for the first five trials. Find the total volume.",
+      "solution": "The sum is 144 + 72 + 36 + 18 + 9. Equivalently, 144(1 − (1/2)⁵)/(1 − 1/2) = 279 milliliters.",
+      "criteria": "1 point for a five-term geometric sum starting at 144 with ratio 1/2. 1 point for the total 279 milliliters."
+    }
+  },
+  "module-5-lesson-5": {
+    "section": "Modeling and application",
+    "objective": "5h",
+    "initial": {
+      "prompt": "A display uses 5, 9, 15, 23 and 33 tiles in stages 1 through 5. Choose a linear, quadratic or exponential model. Use the pattern to justify your choice and predict the tile count in stage 6.",
+      "solution": "First differences are 4, 6, 8 and 10. Constant second differences of 2 support a quadratic model. The next difference is 12, so stage 6 uses 33 + 12 = 45 tiles.",
+      "criteria": "1 point for justifying a quadratic model with constant second differences. 1 point for extending the pattern to predict 45 tiles."
+    },
+    "retake": {
+      "prompt": "A display uses 4, 9, 17, 28 and 42 tiles in stages 1 through 5. Choose a linear, quadratic or exponential model. Use the pattern to justify your choice and predict the tile count in stage 6.",
+      "solution": "First differences are 5, 8, 11 and 14. Constant second differences of 3 support a quadratic model. The next difference is 17, so stage 6 uses 42 + 17 = 59 tiles.",
+      "criteria": "1 point for justifying a quadratic model with constant second differences. 1 point for extending the pattern to predict 59 tiles."
+    }
+  },
+  "module-6-lesson-1": {
+    "section": "Fluency",
+    "objective": "6a",
+    "initial": {
+      "prompt": "Evaluate log₂₇(1/81) exactly. Show the equivalent exponential equation and compare powers.",
+      "solution": "Let the value be y. Then 27^y = 1/81, so 3^(3y) = 3^(−4). Thus y = −4/3.",
+      "criteria": "1 point for writing the exponential equation 27^y = 1/81. 1 point for comparing exponents to find −4/3."
+    },
+    "retake": {
+      "prompt": "Evaluate log₈(1/32) exactly. Show the equivalent exponential equation and compare powers.",
+      "solution": "Let the value be y. Then 8^y = 1/32, so 2^(3y) = 2^(−5). Thus y = −5/3.",
+      "criteria": "1 point for writing the exponential equation 8^y = 1/32. 1 point for comparing exponents to find −5/3."
+    }
+  },
+  "module-6-lesson-2": {
+    "section": "Conceptual reasoning",
+    "objective": "6c",
+    "initial": {
+      "prompt": "Solve log₄(x−1)+log₄(x+2) = log₄(18). Explain which candidates satisfy the original equation.",
+      "solution": "Both arguments must be positive, so x > 1. Combine logs to get (x−1)(x+2) = 18. Then (x−4)(x+5) = 0. Keep 4 and reject −5.",
+      "criteria": "1 point for using the product rule to obtain the candidates 4 and −5. 1 point for using x > 1 to justify keeping only 4."
+    },
+    "retake": {
+      "prompt": "Solve log₇(x−2)+log₇(x+3) = log₇(24). Explain which candidates satisfy the original equation.",
+      "solution": "Both arguments must be positive, so x > 2. Combine logs to get (x−2)(x+3) = 24. Then (x−5)(x+6) = 0. Keep 5 and reject −6.",
+      "criteria": "1 point for using the product rule to obtain the candidates 5 and −6. 1 point for using x > 2 to justify keeping only 5."
+    }
+  },
+  "module-6-lesson-3": {
+    "section": "Fluency",
+    "objective": "6e",
+    "initial": {
+      "prompt": "Solve 7^(2x+1) = 40 with common logarithms. Give an exact expression for x and show the power rule.",
+      "solution": "Taking base 10 logs gives (2x+1)log(7) = log(40). Thus x = (log(40)/log(7)−1)/2.",
+      "criteria": "1 point for bringing down the exponent 2x+1 with the power rule. 1 point for isolating x in the correct exact form."
+    },
+    "retake": {
+      "prompt": "Solve 5^(3x−1) = 18 with common logarithms. Give an exact expression for x and show the power rule.",
+      "solution": "Taking base 10 logs gives (3x−1)log(5) = log(18). Thus x = (log(18)/log(5)+1)/3.",
+      "criteria": "1 point for bringing down the exponent 3x−1 with the power rule. 1 point for isolating x in the correct exact form."
+    }
+  },
+  "module-6-lesson-4": {
+    "section": "Modeling and application",
+    "objective": "6h",
+    "initial": {
+      "prompt": "The area of a stain is A(t) = 12e^(0.2t) cm² after t minutes. When will it cover 30 cm²? Use natural logarithms and give the exact time.",
+      "solution": "Divide by 12 to get e^(0.2t) = 5/2. Then 0.2t = ln(5/2). The time is 5ln(5/2) minutes.",
+      "criteria": "1 point for isolating the exponential using the ratio 5/2. 1 point for using the natural logarithm to find 5ln(5/2) minutes."
+    },
+    "retake": {
+      "prompt": "The area of a patch of moss is A(t) = 14e^(0.25t) cm² after t weeks. When will it cover 42 cm²? Use natural logarithms and give the exact time.",
+      "solution": "Divide by 14 to get e^(0.25t) = 3. Then 0.25t = ln(3). The time is 4ln(3) weeks.",
+      "criteria": "1 point for isolating the exponential using the ratio 3. 1 point for using the natural logarithm to find 4ln(3) weeks."
+    }
+  },
+  "module-6-lesson-5": {
+    "section": "Modeling and application",
+    "objective": "6j",
+    "initial": {
+      "prompt": "A sample starts at 384 grams and decays exponentially with a half-life of 7 days. Write its mass model. When will 24 grams remain?",
+      "solution": "For t days the mass is M(t) = 384(1/2)^(t/7) grams. Since 24/384 = (1/2)⁴, four half-lives give t = 28 days.",
+      "criteria": "1 point for writing a mass model with the correct half-life and initial mass. 1 point for showing that four half-lives give 28 days."
+    },
+    "retake": {
+      "prompt": "A sample starts at 560 grams and decays exponentially with a half-life of 9 days. Write its mass model. When will 70 grams remain?",
+      "solution": "For t days the mass is M(t) = 560(1/2)^(t/9) grams. Since 70/560 = (1/2)³, three half-lives give t = 27 days.",
+      "criteria": "1 point for writing a mass model with the correct half-life and initial mass. 1 point for showing that three half-lives give 27 days."
+    }
+  },
+  "module-7-lesson-1": {
+    "section": "Conceptual reasoning",
+    "objective": "7b",
+    "initial": {
+      "prompt": "Simplify [(x²−16)/(x−7)] ÷ [(x+4)/(x−7)]. State all excluded inputs and explain each restriction.",
+      "solution": "Both denominators exclude 7. The divisor is zero at −4. On the remaining domain multiply by (x−7)/(x+4). Factoring x²−16 leaves x−4.",
+      "criteria": "1 point for using the reciprocal and factoring to obtain x−4. 1 point for explaining both the zero denominators at 7 and the zero divisor at −4."
+    },
+    "retake": {
+      "prompt": "Simplify [(x²−81)/(x+2)] ÷ [(x−9)/(x+2)]. State all excluded inputs and explain each restriction.",
+      "solution": "Both denominators exclude −2. The divisor is zero at 9. On the remaining domain multiply by (x+2)/(x−9). Factoring x²−81 leaves x+9.",
+      "criteria": "1 point for using the reciprocal and factoring to obtain x+9. 1 point for explaining both the zero denominators at −2 and the zero divisor at 9."
+    }
+  },
+  "module-7-lesson-2": {
+    "section": "Fluency",
+    "objective": "7c",
+    "initial": {
+      "prompt": "Combine 5/(x−3) − 30/(x²−9). Show a common denominator, simplify and keep the original restrictions.",
+      "solution": "Over (x−3)(x+3) the numerator is 5(x+3)−30 = 5(x−3). The result is 5/(x+3), with x ≠ −3 and x ≠ 3.",
+      "criteria": "1 point for forming the correct numerator over the common denominator. 1 point for simplifying to 5/(x+3) with both exclusions."
+    },
+    "retake": {
+      "prompt": "Combine 3/(x+5) + 30/(x²−25). Show a common denominator, simplify and keep the original restrictions.",
+      "solution": "Over (x−5)(x+5) the numerator is 3(x−5)+30 = 3(x+5). The result is 3/(x−5), with x ≠ −5 and x ≠ 5.",
+      "criteria": "1 point for forming the correct numerator over the common denominator. 1 point for simplifying to 3/(x−5) with both exclusions."
+    }
+  },
+  "module-7-lesson-3": {
+    "section": "Conceptual reasoning",
+    "objective": "7f",
+    "initial": {
+      "prompt": "A graph of y = a/(x−h)+k has asymptotes x = 4 and y = −2. It passes through (6,1). Find its rule and sketch both branches.",
+      "solution": "The asymptotes give h = 4 and k = −2. Then 1 = a/2−2 gives a = 6. For y = 6/(x−4)−2 draw one branch above y = −2 on the right of 4 and one below it on the left.",
+      "criteria": "1 point for using the point and asymptotes to obtain y = 6/(x−4)−2. 1 point for placing both branches on the correct sides of the asymptotes with the given point on the right branch."
+    },
+    "retake": {
+      "prompt": "A graph of y = a/(x−h)+k has asymptotes x = −3 and y = 5. It passes through (−1,1). Find its rule and sketch both branches.",
+      "solution": "The asymptotes give h = −3 and k = 5. Then 1 = a/2+5 gives a = −8. For y = −8/(x+3)+5 draw one branch below y = 5 on the right of −3 and one above it on the left.",
+      "criteria": "1 point for using the point and asymptotes to obtain y = −8/(x+3)+5. 1 point for placing both branches on the correct sides of the asymptotes with the given point on the right branch."
+    }
+  },
+  "module-7-lesson-4": {
+    "section": "Conceptual reasoning",
+    "objective": "7h",
+    "initial": {
+      "prompt": "Find the oblique asymptote of f(x) = (x²+2x+7)/(x−2). Is the graph above or below the line for x > 2? Justify by division.",
+      "solution": "Division gives f(x) = x+4+15/(x−2). The fraction tends to 0 at both ends, so the line is y = x+4. The fraction is positive for x > 2, placing the graph above the line.",
+      "criteria": "1 point for using division to identify y = x+4. 1 point for using the positive remainder fraction to justify the position above the line."
+    },
+    "retake": {
+      "prompt": "Find the oblique asymptote of g(x) = (x²+5x−4)/(x+3). Is the graph above or below the line for x > −3? Justify by division.",
+      "solution": "Division gives g(x) = x+2−10/(x+3). The fraction tends to 0 at both ends, so the line is y = x+2. The fraction is negative for x > −3, placing the graph below the line.",
+      "criteria": "1 point for using division to identify y = x+2. 1 point for using the negative remainder fraction to justify the position below the line."
+    }
+  },
+  "module-7-lesson-5": {
+    "section": "Modeling and application",
+    "objective": "7j",
+    "initial": {
+      "prompt": "Printing time varies directly with sheet count and inversely with the number of identical printers. Four printers print 600 sheets in 15 minutes. Write the variation model. How long do three printers need for 900 sheets?",
+      "solution": "Let t = ks/p for s sheets and p printers. Then k = 15·4/600 = 1/10. For three printers, t = 900/(10·3) = 30 minutes.",
+      "criteria": "1 point for writing t = ks/p and finding k = 1/10. 1 point for using the model to obtain 30 minutes."
+    },
+    "retake": {
+      "prompt": "Packing time varies directly with box count and inversely with the number of identical machines. Three machines pack 540 boxes in 12 minutes. Write the variation model. How long do four machines need for 960 boxes?",
+      "solution": "Let t = kb/m for b boxes and m machines. Then k = 12·3/540 = 1/15. For four machines, t = 960/(15·4) = 16 minutes.",
+      "criteria": "1 point for writing t = kb/m and finding k = 1/15. 1 point for using the model to obtain 16 minutes."
+    }
+  },
+  "module-7-lesson-6": {
+    "section": "Fluency",
+    "objective": "7l",
+    "initial": {
+      "prompt": "Solve 4/(x−2) ≤ 1. Show interval signs and justify both endpoint decisions.",
+      "solution": "Use (6−x)/(x−2) ≤ 0. On the intervals split by 2 and 6, the signs from left to right are −, +, −. Exclude 2 because the rule is undefined. Include 6 because equality holds. The solution is (−∞,2) ∪ [6,∞).",
+      "criteria": "1 point for forming the single fraction and showing its three interval signs. 1 point for giving (−∞,2) ∪ [6,∞) with both endpoints justified."
+    },
+    "retake": {
+      "prompt": "Solve 5/(x+3) ≥ 1. Show interval signs and justify both endpoint decisions.",
+      "solution": "Use (2−x)/(x+3) ≥ 0. On the intervals split by −3 and 2, the signs from left to right are −, +, −. Exclude −3 because the rule is undefined. Include 2 because equality holds. The solution is (−3,2].",
+      "criteria": "1 point for forming the single fraction and showing its three interval signs. 1 point for giving (−3,2] with both endpoints justified."
+    }
+  },
+  "module-8-lesson-1": {
+    "section": "Conceptual reasoning",
+    "objective": "8a",
+    "initial": {
+      "prompt": "To estimate the fraction of households that use a town park each week, a surveyor questions the first 60 visitors at the park gate. Classify the sample. Explain one source of bias.",
+      "solution": "This is a convenience sample. The survey reaches park visitors and misses households that never visit. It can overstate weekly use.",
+      "criteria": "1 point for identifying a convenience sample. 1 point for explaining how missing nonusers can bias the estimate."
+    },
+    "retake": {
+      "prompt": "To estimate the fraction of residents who borrow books, a pollster questions the first 80 people leaving the town library. Classify the sample. Explain one source of bias.",
+      "solution": "This is a convenience sample. Residents who avoid the library have no chance to respond. The sample can overstate borrowing.",
+      "criteria": "1 point for identifying a convenience sample. 1 point for explaining how omitting residents who avoid the library can bias the estimate."
+    }
+  },
+  "module-8-lesson-2": {
+    "section": "Fluency",
+    "objective": "8c",
+    "initial": {
+      "prompt": "A fair spinner has 8 equal sectors. Three are blue. It lands on blue 34 times in 80 spins. Compare the theoretical and experimental probabilities. Give their difference in percentage points.",
+      "solution": "The theoretical probability is 3/8 = 37.5%. The experimental probability is 34/80 = 42.5%. The experimental result is higher by 5 percentage points.",
+      "criteria": "1 point for calculating both probabilities from the correct totals. 1 point for identifying the experimental result as 5 percentage points higher."
+    },
+    "retake": {
+      "prompt": "A fair spinner has 12 equal sectors. Five are gold. It lands on gold 41 times in 120 spins. Compare the theoretical and experimental probabilities. Give their difference in percentage points.",
+      "solution": "The theoretical probability is 5/12 = 50/120. The experimental probability is 41/120. The experimental result is lower by 9/120, or 7.5 percentage points.",
+      "criteria": "1 point for calculating both probabilities from the correct totals. 1 point for finding the difference in percentage points and identifying the lower result."
+    }
+  },
+  "module-8-lesson-3": {
+    "section": "Fluency",
+    "objective": "8e",
+    "initial": {
+      "prompt": "The full population of four rods has lengths 8, 14, 16 and 22 cm. Find the population mean and standard deviation. Show the squared deviations.",
+      "solution": "The mean is 60/4 = 15 cm. The squared deviations are 49, 1, 1, 49. The population standard deviation is √(100/4) = 5 cm.",
+      "criteria": "1 point for finding the mean of 15 cm and the squared deviations. 1 point for dividing by 4 and taking the square root to find 5 cm."
+    },
+    "retake": {
+      "prompt": "The full population of four wires has lengths 6, 18, 22 and 34 cm. Find the population mean and standard deviation. Show the squared deviations.",
+      "solution": "The mean is 80/4 = 20 cm. The squared deviations are 196, 4, 4, 196. The population standard deviation is √(400/4) = 10 cm.",
+      "criteria": "1 point for finding the mean of 20 cm and the squared deviations. 1 point for dividing by 4 and taking the square root to find 10 cm."
+    }
+  },
+  "module-8-lesson-4": {
+    "section": "Modeling and application",
+    "objective": "8g",
+    "initial": {
+      "prompt": "Fill volumes are approximately normal with mean 500 mL and standard deviation 8 mL. Use the Empirical Rule to estimate how many of 600 bottles hold between 508 and 516 mL. Explain.",
+      "solution": "The bounds are 1 and 2 standard deviations above the mean. By symmetry the share is about (95%−68%)/2 = 13.5%. Expect about 0.135·600 = 81 bottles.",
+      "criteria": "1 point for using symmetry to find the share between one and two standard deviations on one side. 1 point for converting the share to about 81 bottles."
+    },
+    "retake": {
+      "prompt": "Parcel masses are approximately normal with mean 850 g and standard deviation 15 g. Use the Empirical Rule to estimate how many of 800 parcels weigh between 820 and 835 g. Explain.",
+      "solution": "The bounds are 2 and 1 standard deviations below the mean. By symmetry the share is about (95%−68%)/2 = 13.5%. Expect about 0.135·800 = 108 parcels.",
+      "criteria": "1 point for using symmetry to find the share between one and two standard deviations on one side. 1 point for converting the share to about 108 parcels."
+    }
+  },
+  "module-8-lesson-5": {
+    "section": "Modeling and application",
+    "objective": "8j",
+    "initial": {
+      "prompt": "In a random sample of 600 households from a large city, 360 use transit weekly. Use z = 1.96 to find a 95% confidence interval for the city proportion. Is 65% inside it?",
+      "solution": "The sample proportion is 360/600 = 0.60. The margin is 1.96√(0.60·0.40/600) = 0.0392. The interval is 56.08% to 63.92%. The value 65% lies above it.",
+      "criteria": "1 point for finding the sample proportion and margin of error. 1 point for giving both interval bounds and excluding 65%."
+    },
+    "retake": {
+      "prompt": "In a random sample of 400 homes from a large city, 80 have solar panels. Use z = 1.96 to find a 95% confidence interval for the city proportion. Is 18% inside it?",
+      "solution": "The sample proportion is 80/400 = 0.20. The margin is 1.96√(0.20·0.80/400) = 0.0392. The interval is 16.08% to 23.92%. The value 18% lies inside it.",
+      "criteria": "1 point for finding the sample proportion and margin of error. 1 point for giving both interval bounds and including 18%."
+    }
+  },
+  "module-9-lesson-1": {
+    "section": "Modeling and application",
+    "objective": "9b",
+    "initial": {
+      "prompt": "A wheel of radius 18 cm turns through 140°. Convert the angle to radians. Find the exact distance traveled by a point on its rim about the fixed center.",
+      "solution": "The angle is 140π/180 = 7π/9 radians. The arc length is 18(7π/9) = 14π cm.",
+      "criteria": "1 point for converting 140° to 7π/9 radians. 1 point for using radius times angle to obtain 14π cm."
+    },
+    "retake": {
+      "prompt": "A turntable of radius 36 cm turns through 105°. Convert the angle to radians. Find the exact distance traveled by a mark on its edge about the fixed center.",
+      "solution": "The angle is 105π/180 = 7π/12 radians. The arc length is 36(7π/12) = 21π cm.",
+      "criteria": "1 point for converting 105° to 7π/12 radians. 1 point for using radius times angle to obtain 21π cm."
+    }
+  },
+  "module-9-lesson-2": {
+    "section": "Fluency",
+    "objective": "9d",
+    "initial": {
+      "prompt": "The terminal side of θ in standard position passes through (−8,15). Find sin θ and tan θ exactly. Show how the coordinates determine the signs.",
+      "solution": "The radius is √(64+225) = 17. The positive y gives sin θ = 15/17. The negative x gives tan θ = 15/(−8) = −15/8.",
+      "criteria": "1 point for using the radius 17 and positive y to find sin θ = 15/17. 1 point for using the signed ratio y/x to find tan θ = −15/8."
+    },
+    "retake": {
+      "prompt": "The terminal side of φ in standard position passes through (7,−24). Find sin φ and tan φ exactly. Show how the coordinates determine the signs.",
+      "solution": "The radius is √(49+576) = 25. The negative y gives sin φ = −24/25. The positive x gives tan φ = −24/7.",
+      "criteria": "1 point for using the radius 25 and negative y to find sin φ = −24/25. 1 point for using the signed ratio y/x to find tan φ = −24/7."
+    }
+  },
+  "module-9-lesson-3": {
+    "section": "Fluency",
+    "objective": "9g",
+    "initial": {
+      "prompt": "A beacon has intensity I(t) = 7+3cos(πt/4) units at t seconds. Find the period. Use periodicity to evaluate I(42).",
+      "solution": "The period is 2π/(π/4) = 8 seconds. Remove five periods to get I(42) = I(2) = 7+3cos(π/2) = 7 units.",
+      "criteria": "1 point for finding a period of 8 seconds from the cosine coefficient. 1 point for reducing to 2 seconds and finding 7 units."
+    },
+    "retake": {
+      "prompt": "A lamp has intensity L(t) = 9+4sin(πt/6) units at t seconds. Find the period. Use periodicity to evaluate L(51).",
+      "solution": "The period is 2π/(π/6) = 12 seconds. Remove four periods to get L(51) = L(3) = 9+4sin(π/2) = 13 units.",
+      "criteria": "1 point for finding a period of 12 seconds from the sine coefficient. 1 point for reducing to 3 seconds and finding 13 units."
+    }
+  },
+  "module-9-lesson-4": {
+    "section": "Modeling and application",
+    "objective": "9i",
+    "initial": {
+      "prompt": "A platform moves sinusoidally between 2 and 14 meters above ground. It starts at its highest point and completes one cycle every 20 seconds. Write a cosine model for height after t seconds. Explain its parameters.",
+      "solution": "The midline is 8 m and the amplitude is 6 m. A cycle takes 20 seconds, so use 2π/20 = π/10. Starting at the top gives H(t) = 8+6cos(πt/10) meters.",
+      "criteria": "1 point for using the heights to determine the midline and amplitude. 1 point for writing a cosine model with the correct period and initial maximum."
+    },
+    "retake": {
+      "prompt": "A lift moves sinusoidally between 3 and 19 meters above ground. It starts at its highest point and completes one cycle every 24 seconds. Write a cosine model for height after t seconds. Explain its parameters.",
+      "solution": "The midline is 11 m and the amplitude is 8 m. A cycle takes 24 seconds, so use 2π/24 = π/12. Starting at the top gives H(t) = 11+8cos(πt/12) meters.",
+      "criteria": "1 point for using the heights to determine the midline and amplitude. 1 point for writing a cosine model with the correct period and initial maximum."
+    }
+  },
+  "module-9-lesson-5": {
+    "section": "Conceptual reasoning",
+    "objective": "9k",
+    "initial": {
+      "prompt": "For y = sec(2x), find the period and all vertical asymptotes on 0 ≤ x ≤ π. Explain using cosine.",
+      "solution": "The period is 2π/2 = π. The denominator cos(2x) vanishes when 2x = π/2 or 3π/2 in the given range. The asymptotes are x = π/4 and x = 3π/4.",
+      "criteria": "1 point for finding the period π. 1 point for using the zeros of cos(2x) to obtain both asymptotes."
+    },
+    "retake": {
+      "prompt": "For y = sec(3x), find the period and all vertical asymptotes on 0 ≤ x ≤ 2π/3. Explain using cosine.",
+      "solution": "The period is 2π/3. The denominator cos(3x) vanishes when 3x = π/2 or 3π/2 in the given range. The asymptotes are x = π/6 and x = π/2.",
+      "criteria": "1 point for finding the period 2π/3. 1 point for using the zeros of cos(3x) to obtain both asymptotes."
+    }
+  },
+  "module-9-lesson-6": {
+    "section": "Conceptual reasoning",
+    "objective": "9l",
+    "initial": {
+      "prompt": "Sketch one cycle of y = sin(2x−π/2), starting at its first rising zero for x ≥ 0. Show the phase shift and label five quarter-cycle points.",
+      "solution": "Write sin(2(x−π/4)). Shift right π/4. The period is π. Draw a smooth sine curve through (π/4,0), (π/2,1), (3π/4,0), (π,−1) and (5π/4,0).",
+      "criteria": "1 point for factoring the argument to show a shift right π/4. 1 point for sketching a full cycle through all five labeled points."
+    },
+    "retake": {
+      "prompt": "Sketch one cycle of y = sin(3x−π/2), starting at its first rising zero for x ≥ 0. Show the phase shift and label five quarter-cycle points.",
+      "solution": "Write sin(3(x−π/6)). Shift right π/6. The period is 2π/3. Draw a smooth sine curve through (π/6,0), (π/3,1), (π/2,0), (2π/3,−1) and (5π/6,0).",
+      "criteria": "1 point for factoring the argument to show a shift right π/6. 1 point for sketching a full cycle through all five labeled points."
+    }
+  },
+  "module-9-lesson-7": {
+    "section": "Conceptual reasoning",
+    "objective": "9n",
+    "initial": {
+      "prompt": "Evaluate arctan(tan(11π/6)) exactly. Use the principal range to justify your answer.",
+      "solution": "Tangent has period π. Subtract 2π to get −π/6. This is in the principal interval (−π/2,π/2), so the result is −π/6.",
+      "criteria": "1 point for using tangent periodicity to identify −π/6. 1 point for justifying the result with the principal interval."
+    },
+    "retake": {
+      "prompt": "Evaluate arctan(tan(7π/4)) exactly. Use the principal range to justify your answer.",
+      "solution": "Tangent has period π. Subtract 2π to get −π/4. This is in the principal interval (−π/2,π/2), so the result is −π/4.",
+      "criteria": "1 point for using tangent periodicity to identify −π/4. 1 point for justifying the result with the principal interval."
+    }
+  }
+}
