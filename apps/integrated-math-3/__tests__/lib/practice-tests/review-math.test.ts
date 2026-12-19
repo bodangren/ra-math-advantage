@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { getModuleConfig, getRegisteredModules } from "@/lib/practice-tests/modules";
 import module2 from "@/lib/practice-tests/modules/module-2";
@@ -41,6 +42,62 @@ function question(id: string) {
   if (!item) throw new Error(`Missing question ${id}`);
   return item;
 }
+
+it("uses only scheduled objectives from the question's own lesson", () => {
+  for (const number of getRegisteredModules()) {
+    const file = `curriculum/implementation/class-period-packages/module-${number}.json`;
+    const { periods } = JSON.parse(readFileSync(file, "utf8")) as {
+      periods: { dayType: string; sourceLesson: string; objectiveCode?: string }[];
+    };
+    for (const item of getModuleConfig(number)!.questions) {
+      for (const code of item.objectiveTags) {
+        expect(
+          periods.some(
+            (row) =>
+              row.dayType === "instruction" &&
+              "lesson-" + row.sourceLesson === item.lessonId &&
+              row.objectiveCode === code,
+          ),
+          item.id,
+        ).toBe(true);
+      }
+    }
+  }
+});
+
+it.each([
+  ["m1-l6-q1", "1n"],
+  ["m1-l6-q3", "1o"],
+  ["m2-l3-q3", "2f"],
+  ["m3-l4-q2", "3f"],
+  ["m4-l4-q4", "4h"],
+  ["m5-l2-q1", "5c"],
+  ["m5-l2-q3", "5d"],
+  ["m6-l2-q3", "6d"],
+  ["m6-l5-q2-v2", "6j"],
+  ["m7-l5-q1", "7i"],
+  ["m7-l5-q2", "7j"],
+  ["m8-l2-q1-v2", "8c"],
+  ["m8-l2-q4-v2", "8d"],
+  ["m8-l3-q3-v2", "8e"],
+  ["m9-l5-q2", "9j"],
+  ["m9-l5-q4", "9k"],
+])("identifies the particular lesson objective in %s", (id, code) => {
+  expect(question(id).objectiveTags).toEqual([code]);
+});
+
+it.each([
+  "m1-l2-q4", // A y-intercept does not interpret a root.
+  "m1-l7-q4", // The response does not require a graph.
+  "m2-l4-q4", // The given remainder does not require division.
+  "m3-l3-q4", // Recognizing an identity does not prove it.
+  "m5-l3-q1", // Recalling e does not analyze an expression.
+  "m6-l5-q1", // The equation has no growth model.
+  "m8-l3-q2-v2", // The question stops at the variance.
+  "m9-l7-q3", // A range does not give a particular angle.
+])("leaves supporting question %s without a direct objective", (id) => {
+  expect(question(id).objectiveTags).toEqual([]);
+});
 
 it("keeps all 208 questions attached to the lesson shown in the score report", () => {
   const ids = new Set<string>();

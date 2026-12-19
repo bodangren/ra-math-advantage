@@ -18,7 +18,7 @@ const MODULE_5_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "(0, 1)",
     distractors: ["(0, 2)", "(1, 0)", "(1, 2)"],
     explanation: "For any exponential function a^x, the y-intercept is (0, 1) because a^0 = 1.",
-    objectiveTags: ["F-IF.7", "F-BF.3"],
+    objectiveTags: ["5a"],
   },
   {
     id: "m5-l1-q2",
@@ -33,7 +33,7 @@ const MODULE_5_QUESTIONS: PracticeTestQuestion[] = [
     ],
     explanation:
       "Adding inside the exponent shifts the graph horizontally: x + 2 shifts left by 2 units.",
-    objectiveTags: ["F-BF.3"],
+    objectiveTags: ["5a"],
   },
   {
     id: "m5-l1-q3",
@@ -43,7 +43,7 @@ const MODULE_5_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "y = -3",
     distractors: ["y = 0", "y = 2", "x = -3"],
     explanation: "The basic asymptote y = 0 shifts down 3 units, so the new asymptote is y = -3.",
-    objectiveTags: ["F-IF.7"],
+    objectiveTags: ["5a"],
   },
   {
     id: "m5-l1-q4",
@@ -53,7 +53,7 @@ const MODULE_5_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "Decay",
     distractors: ["Growth", "Neither", "Both"],
     explanation: "When the base is between 0 and 1, the exponential function represents decay.",
-    objectiveTags: ["F-IF.7"],
+    objectiveTags: [],
   },
 
   // Lesson 5-2: Solving Exponential Equations and Inequalities
@@ -65,7 +65,7 @@ const MODULE_5_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "x = 5",
     distractors: ["x = 4", "x = 6", "x = 16"],
     explanation: "32 = 2^5, so x = 5.",
-    objectiveTags: ["A-REI.4", "F-LE.4"],
+    objectiveTags: ["5c"],
   },
   {
     id: "m5-l2-q2",
@@ -75,7 +75,7 @@ const MODULE_5_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "x = 3/2",
     distractors: ["x = 2", "x = 9/2", "x = 1"],
     explanation: "27 = 3^3, so 2x = 3 and x = 3/2.",
-    objectiveTags: ["A-REI.4"],
+    objectiveTags: ["5c"],
   },
   {
     id: "m5-l2-q3",
@@ -85,7 +85,7 @@ const MODULE_5_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "x > 3",
     distractors: ["x < 3", "x > 16", "x > 2"],
     explanation: "64 = 4^3. Since the base 4 > 1, the inequality preserves direction: x > 3.",
-    objectiveTags: ["A-REI.4"],
+    objectiveTags: ["5d"],
   },
   {
     id: "m5-l2-q4",
@@ -101,7 +101,7 @@ const MODULE_5_QUESTIONS: PracticeTestQuestion[] = [
     ],
     explanation:
       "Write 25 as 5^2. The equation 5^(x+1) = 5^2 then has the same base on both sides. Equate exponents to get x + 1 = 2.",
-    objectiveTags: ["A-REI.4"],
+    objectiveTags: [],
   },
 
   // Lesson 5-3: Special Exponential Functions
@@ -113,7 +113,7 @@ const MODULE_5_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "2.718",
     distractors: ["3.142", "1.618", "1.414"],
     explanation: "The mathematical constant e is approximately 2.71828.",
-    objectiveTags: ["F-LE.4"],
+    objectiveTags: [],
   },
   {
     id: "m5-l3-q2",
@@ -124,7 +124,7 @@ const MODULE_5_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["e^5", "1", "ln(5)"],
     explanation:
       "The natural logarithm ln and the exponential function e^x are inverse functions, so ln(e^5) = 5.",
-    objectiveTags: ["F-BF.4", "F-LE.4"],
+    objectiveTags: ["5e"],
   },
   {
     id: "m5-l3-q3-v2",
@@ -135,7 +135,7 @@ const MODULE_5_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["It shifts down 4 units", "It shifts left 4 units", "It shifts right 4 units"],
     explanation:
       "Add 4 to each output. The point (0, 1) moves to (0, 5). The horizontal asymptote moves from y = 0 to y = 4.",
-    objectiveTags: ["F-BF.3"],
+    objectiveTags: ["5e"],
   },
   {
     id: "m5-l3-q4",
@@ -145,7 +145,7 @@ const MODULE_5_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "1",
     distractors: ["0", "e", "Undefined"],
     explanation: "Any nonzero number raised to the power of 0 equals 1, including e^0 = 1.",
-    objectiveTags: ["F-LE.4"],
+    objectiveTags: ["5e"],
   },
 
   // Lesson 5-4: Geometric Sequences and Series
@@ -157,7 +157,7 @@ const MODULE_5_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "2",
     distractors: ["3", "4", "1/2"],
     explanation: "Each term is multiplied by 2 to get the next term: 6/3 = 2, 12/6 = 2, etc.",
-    objectiveTags: ["F-BF.2", "F-LE.2"],
+    objectiveTags: [],
   },
   {
     id: "m5-l4-q2",
@@ -167,7 +167,7 @@ const MODULE_5_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "162",
     distractors: ["81", "48", "243"],
     explanation: "Using a_n = a_1 * r^(n-1): 2 * 3^4 = 2 * 81 = 162.",
-    objectiveTags: ["F-BF.2"],
+    objectiveTags: ["5f"],
   },
   {
     id: "m5-l4-q3",
@@ -177,7 +177,7 @@ const MODULE_5_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "15",
     distractors: ["16", "14", "31"],
     explanation: "1 + 2 + 4 + 8 = 15.",
-    objectiveTags: ["A-SSE.4"],
+    objectiveTags: ["5g"],
   },
   {
     id: "m5-l4-q4-v2",
@@ -189,7 +189,7 @@ const MODULE_5_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["3", "90", "96"],
     explanation:
       "Multiply each term by 1/2 to get the next term. Add exactly five terms to get 48 + 24 + 12 + 6 + 3 = 93.",
-    objectiveTags: ["A-SSE.4"],
+    objectiveTags: ["5g"],
   },
 
   // Lesson 5-5: Modeling Data
@@ -203,7 +203,7 @@ const MODULE_5_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["Linear model", "Quadratic model", "Constant model"],
     explanation:
       "Each value is 1.5 times the preceding value. An exponential model gives this constant ratio. The first and second differences both change.",
-    objectiveTags: ["S-ID.6", "F-LE.1"],
+    objectiveTags: ["5h"],
   },
   {
     id: "m5-l5-q2",
@@ -215,7 +215,7 @@ const MODULE_5_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["P = 500 * 2^t", "P = 500 * 3^t", "P = 500t + 2"],
     explanation:
       "The doubling time is 3 hours, so the exponent is t/3 to account for the number of doubling periods.",
-    objectiveTags: ["F-LE.2"],
+    objectiveTags: ["5h"],
   },
   {
     id: "m5-l5-q3",
@@ -227,7 +227,7 @@ const MODULE_5_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["Linear regression", "Quadratic regression", "No regression needed"],
     explanation:
       "Exponential regression models a constant multiplicative growth factor over equal time intervals.",
-    objectiveTags: ["S-ID.6"],
+    objectiveTags: ["5h"],
   },
   {
     id: "m5-l5-q4",
@@ -238,7 +238,7 @@ const MODULE_5_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["0.15", "1.15", "0.95"],
     explanation:
       "A 15% decrease means the value retains 85% each year, so the decay factor is 0.85.",
-    objectiveTags: ["F-LE.1", "F-LE.2"],
+    objectiveTags: [],
   },
 ];
 

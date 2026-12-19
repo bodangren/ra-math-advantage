@@ -19,7 +19,7 @@ const MODULE_1_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["(-3, 2)", "(3, -2)", "(0, 2)"],
     explanation:
       "The vertex form y = a(x - h)^2 + k reveals the vertex at (h, k). Here h = 3 and k = 2.",
-    objectiveTags: ["F-IF.7", "F-BF.3"],
+    objectiveTags: ["1a"],
   },
   {
     id: "m1-l1-q2",
@@ -30,7 +30,7 @@ const MODULE_1_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["y = x^2 + 4", "y = (x - 4)^2", "y = x^2 - 4"],
     explanation:
       "Shifting left requires adding inside the parentheses: y = (x + 4)^2 shifts left by 4.",
-    objectiveTags: ["F-BF.3"],
+    objectiveTags: ["1a"],
   },
   {
     id: "m1-l1-q3",
@@ -40,7 +40,7 @@ const MODULE_1_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "x = 2",
     distractors: ["x = 4", "x = -2", "x = 8"],
     explanation: "Axis of symmetry: x = -b/(2a) = -(-8)/(2·2) = 8/4 = 2.",
-    objectiveTags: ["F-IF.7"],
+    objectiveTags: ["1a"],
   },
   {
     id: "m1-l1-q4",
@@ -50,7 +50,7 @@ const MODULE_1_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "Down",
     distractors: ["Up", "Left", "Right"],
     explanation: "When the leading coefficient a is negative, the parabola opens downward.",
-    objectiveTags: ["F-IF.7"],
+    objectiveTags: ["1a"],
   },
 
   // Lesson 1-2: Solving Quadratic Equations by Graphing
@@ -62,7 +62,7 @@ const MODULE_1_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "(-3, 0) and (3, 0)",
     distractors: ["(0, -9)", "(0, 3) and (0, -3)", "(9, 0)"],
     explanation: "Set y = 0: x^2 - 9 = 0, so x^2 = 9, giving x = ±3.",
-    objectiveTags: ["A-SSE.3", "F-IF.7"],
+    objectiveTags: ["1c"],
   },
   {
     id: "m1-l2-q2",
@@ -73,7 +73,7 @@ const MODULE_1_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["x = 1 only", "x = -1 and x = -3", "x = 4"],
     explanation:
       "At the x-axis, y = 0. Factor to get (x - 1)(x - 3) = 0. The graph crosses at x = 1 and x = 3.",
-    objectiveTags: ["A-REI.4"],
+    objectiveTags: ["1c"],
   },
   {
     id: "m1-l2-q3",
@@ -83,7 +83,7 @@ const MODULE_1_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "0 real solutions",
     distractors: ["1 real solution", "2 real solutions", "Infinitely many solutions"],
     explanation: "x^2 = -4 has no real solutions since squaring any real number is non-negative.",
-    objectiveTags: ["A-SSE.3"],
+    objectiveTags: [],
   },
   {
     id: "m1-l2-q4",
@@ -97,7 +97,7 @@ const MODULE_1_QUESTIONS: PracticeTestQuestion[] = [
       "The axis of symmetry",
     ],
     explanation: "The y-intercept is the point where x = 0, giving y = 2(0)^2 - 5(0) + 1 = 1.",
-    objectiveTags: ["F-IF.7"],
+    objectiveTags: [],
   },
 
   // Lesson 1-3: Complex Numbers
@@ -109,7 +109,7 @@ const MODULE_1_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "-1",
     distractors: ["1", "i", "-i"],
     explanation: "By definition, i is the imaginary unit where i^2 = -1.",
-    objectiveTags: ["N-CN.1"],
+    objectiveTags: ["1e"],
   },
   {
     id: "m1-l3-q2",
@@ -119,7 +119,7 @@ const MODULE_1_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "4 - 2i",
     distractors: ["4 + 2i", "3 - 8i", "2 - 2i"],
     explanation: "Combine real parts: 3 + 1 = 4. Combine imaginary parts: 2i - 4i = -2i.",
-    objectiveTags: ["N-CN.2"],
+    objectiveTags: ["1f"],
   },
   {
     id: "m1-l3-q3",
@@ -129,7 +129,7 @@ const MODULE_1_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "5",
     distractors: ["3", "4 - i", "4 + i"],
     explanation: "(2 + i)(2 - i) = 4 - 2i + 2i - i^2 = 4 + 1 = 5. This is a difference of squares.",
-    objectiveTags: ["N-CN.2"],
+    objectiveTags: ["1f"],
   },
   {
     id: "m1-l3-q4",
@@ -139,7 +139,7 @@ const MODULE_1_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "3i and -3i",
     distractors: ["3 and -3", "9 and -9", "9i and -9i"],
     explanation: "x^2 = -9, so x = ±√(-9) = ±3i.",
-    objectiveTags: ["N-CN.7"],
+    objectiveTags: ["1e"],
   },
 
   // Lesson 1-4: Solve Quadratic Equations by Factoring
@@ -151,7 +151,7 @@ const MODULE_1_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "(x + 2)(x + 3)",
     distractors: ["(x + 1)(x + 6)", "(x - 2)(x - 3)", "(x + 6)(x - 1)"],
     explanation: "Find two numbers that multiply to 6 and add to 5: 2 and 3.",
-    objectiveTags: ["A-SSE.2", "A-APR.3"],
+    objectiveTags: ["1j"],
   },
   {
     id: "m1-l4-q2",
@@ -161,7 +161,7 @@ const MODULE_1_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "x = 6 or x = -2",
     distractors: ["x = 3 or x = -4", "x = 2 or x = -6", "x = 12 or x = -1"],
     explanation: "Factor: (x - 6)(x + 2) = 0. Using zero product property: x - 6 = 0 or x + 2 = 0.",
-    objectiveTags: ["A-REI.4"],
+    objectiveTags: ["1h"],
   },
   {
     id: "m1-l4-q3",
@@ -172,7 +172,7 @@ const MODULE_1_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["(2x + 3)(x + 1)", "(2x - 1)(x - 3)", "(2x + 1)(x - 3)"],
     explanation:
       "Split 7x into 6x + x. Group the terms to get 2x(x + 3) + (x + 3) = (2x + 1)(x + 3).",
-    objectiveTags: ["A-SSE.2"],
+    objectiveTags: ["1j"],
   },
   {
     id: "m1-l4-q4",
@@ -182,7 +182,7 @@ const MODULE_1_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "Square root property",
     distractors: ["Factoring", "Quadratic formula", "Completing the square"],
     explanation: "The square root property gives x = ±√16 = ±4. Both 4 and −4 have square 16.",
-    objectiveTags: ["A-REI.4"],
+    objectiveTags: [],
   },
 
   // Lesson 1-5: Solving Quadratic Equations by Completing the Square
@@ -195,7 +195,7 @@ const MODULE_1_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["(x + 6)^2 - 36", "(x + 3)^2 + 9", "(x + 6)^2"],
     explanation:
       "Half of 6 is 3. Add and subtract 9 to keep the same value. Then x^2 + 6x + 9 - 9 = (x + 3)^2 - 9.",
-    objectiveTags: ["A-REI.4", "A-SSE.3"],
+    objectiveTags: ["1m"],
   },
   {
     id: "m1-l5-q2",
@@ -205,7 +205,7 @@ const MODULE_1_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "x = 1 or x = -5",
     distractors: ["x = 2 or x = -2", "x = 5 or x = -1", "x = 4 or x = -4"],
     explanation: "Complete square: (x + 2)^2 - 4 - 5 = 0 → (x + 2)^2 = 9 → x + 2 = ±3.",
-    objectiveTags: ["A-REI.4"],
+    objectiveTags: ["1k"],
   },
   {
     id: "m1-l5-q3",
@@ -215,7 +215,7 @@ const MODULE_1_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "y = (x + 4)^2 - 13",
     distractors: ["y = (x + 4)^2 - 19", "y = (x + 8)^2 - 61", "y = (x + 4)^2 + 13"],
     explanation: "Complete square: (x + 4)^2 = x^2 + 8x + 16. So y = (x + 4)^2 - 13.",
-    objectiveTags: ["F-BF.3"],
+    objectiveTags: ["1m"],
   },
   {
     id: "m1-l5-q4",
@@ -226,7 +226,7 @@ const MODULE_1_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "Divide by 2",
     distractors: ["Divide by 5", "Divide by 8", "Divide by 1/2"],
     explanation: "Divide both sides by the leading coefficient 2. This gives x^2 + 4x + 5/2 = 0.",
-    objectiveTags: ["A-REI.4"],
+    objectiveTags: [],
   },
 
   // Lesson 1-6: Using the Quadratic Formula and the Discriminant
@@ -238,7 +238,7 @@ const MODULE_1_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "x = 5 or x = -2",
     distractors: ["x = 2 or x = -5", "x = 10 or x = -1", "x = 3 or x = -10"],
     explanation: "x = [3 ± √(9 + 40)]/2 = [3 ± √49]/2 = [3 ± 7]/2. So x = 5 or x = -2.",
-    objectiveTags: ["A-REI.4"],
+    objectiveTags: ["1n"],
   },
   {
     id: "m1-l6-q2",
@@ -253,7 +253,7 @@ const MODULE_1_QUESTIONS: PracticeTestQuestion[] = [
     ],
     explanation:
       "Discriminant: b^2 - 4ac = 16 - 16 = 0. Zero discriminant means one repeated root.",
-    objectiveTags: ["A-REI.4", "N-CN.7"],
+    objectiveTags: ["1o"],
   },
   {
     id: "m1-l6-q3",
@@ -264,7 +264,7 @@ const MODULE_1_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["Zero", "Positive", "Undefined"],
     explanation:
       "A negative discriminant means √(b^2 - 4ac) is imaginary, giving complex solutions.",
-    objectiveTags: ["N-CN.7"],
+    objectiveTags: ["1o"],
   },
   {
     id: "m1-l6-q4",
@@ -279,7 +279,7 @@ const MODULE_1_QUESTIONS: PracticeTestQuestion[] = [
     ],
     explanation:
       "Discriminant: 9 - 4(2)(5) = 9 - 40 = -31 < 0. Negative discriminant means no real solutions.",
-    objectiveTags: ["A-REI.4"],
+    objectiveTags: ["1o"],
   },
 
   // Lesson 1-7: Quadratic Inequalities
@@ -292,7 +292,7 @@ const MODULE_1_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["-1 < x < 5", "x < -5 or x > 1", "x ≤ -1 or x ≥ 5"],
     explanation:
       "Factor: (x + 1)(x - 5) > 0. The solution is where the product is positive: x < -1 or x > 5.",
-    objectiveTags: ["A-REI.4", "A-CED.1"],
+    objectiveTags: [],
   },
   {
     id: "m1-l7-q2",
@@ -306,7 +306,7 @@ const MODULE_1_QUESTIONS: PracticeTestQuestion[] = [
       "The region to the right of the vertex",
     ],
     explanation: "y ≤ means the y-values on or below the parabola are solutions.",
-    objectiveTags: ["A-REI.4"],
+    objectiveTags: ["1p"],
   },
   {
     id: "m1-l7-q3",
@@ -317,7 +317,7 @@ const MODULE_1_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["x ≤ -1", "x ≥ -1", "All real numbers"],
     explanation:
       "(x + 1)^2 ≤ 0. A squared expression is always ≥ 0, so it equals 0 only when x = -1.",
-    objectiveTags: ["A-REI.4"],
+    objectiveTags: [],
   },
   {
     id: "m1-l7-q4",
@@ -327,7 +327,7 @@ const MODULE_1_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "-4 < x < 4",
     distractors: ["x < -4 or x > 4", "x < 4", "x > -4"],
     explanation: "Taking square roots gives |x| < 4. Both endpoints are excluded, so -4 < x < 4.",
-    objectiveTags: ["A-REI.4"],
+    objectiveTags: [],
   },
 
   // Lesson 1-8: Solving Linear-Nonlinear Systems
@@ -340,7 +340,7 @@ const MODULE_1_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["0", "1", "3"],
     explanation:
       "Set equal: x^2 - 4 = x + 2 → x^2 - x - 6 = 0 → (x - 3)(x + 2) = 0. Two solutions means two intersection points.",
-    objectiveTags: ["A-REI.7"],
+    objectiveTags: [],
   },
   {
     id: "m1-l8-q2",
@@ -350,7 +350,7 @@ const MODULE_1_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "(2, 4) and (-2, 4)",
     distractors: ["(4, 2) only", "(2, 4) only", "(0, 4) only"],
     explanation: "Set x^2 = 4, so x = ±2. Both give y = 4.",
-    objectiveTags: ["A-REI.7"],
+    objectiveTags: ["1s"],
   },
   {
     id: "m1-l8-q3",
@@ -362,7 +362,7 @@ const MODULE_1_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["m must equal 0", "b must equal 0", "The line must be vertical"],
     explanation:
       "Substitute mx + b for y. The quadratic x^2 - mx - b = 0 has one real solution when its discriminant m^2 + 4b equals zero.",
-    objectiveTags: ["A-REI.7", "F-IF.7"],
+    objectiveTags: [],
   },
   {
     id: "m1-l8-q4",
@@ -373,7 +373,7 @@ const MODULE_1_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["(2, 6) only", "(3, 7) only", "(8, 4) and (3, -1)"],
     explanation:
       "Set equal: x + 4 = x^2 - 2x → 0 = x^2 - 3x - 4 → (x - 4)(x + 1) = 0. So x = 4 or x = -1.",
-    objectiveTags: ["A-REI.7"],
+    objectiveTags: ["1s"],
   },
 ];
 

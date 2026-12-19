@@ -19,7 +19,7 @@ const MODULE_6_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["3^2 = 8", "8^2 = 3", "2^8 = 3"],
     explanation:
       "A logarithm log_b(a) = c is equivalent to b^c = a. So log_2(8) = 3 becomes 2^3 = 8.",
-    objectiveTags: ["F-LE.4"],
+    objectiveTags: ["6a"],
   },
   {
     id: "m6-l1-q2",
@@ -29,7 +29,7 @@ const MODULE_6_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "2",
     distractors: ["5", "25", "1"],
     explanation: 'log_5(25) asks "5 to what power equals 25?" Since 5^2 = 25, the answer is 2.',
-    objectiveTags: ["F-LE.4"],
+    objectiveTags: [],
   },
   {
     id: "m6-l1-q3",
@@ -39,7 +39,7 @@ const MODULE_6_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "x > 3",
     distractors: ["x ≥ 3", "x < 3", "All real numbers"],
     explanation: "The argument of a logarithm must be positive, so x - 3 > 0, which means x > 3.",
-    objectiveTags: ["F-IF.7"],
+    objectiveTags: ["6b"],
   },
   {
     id: "m6-l1-q4",
@@ -50,7 +50,7 @@ const MODULE_6_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["y = x^2", "y = 2x", "y = -2^x"],
     explanation:
       "To find the inverse of an exponential function, switch to its corresponding logarithmic form: y = log_2(x).",
-    objectiveTags: ["F-BF.5"],
+    objectiveTags: [],
   },
 
   // Lesson 6-2: Properties of Logarithms
@@ -63,7 +63,7 @@ const MODULE_6_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["log_b(x) · log_b(y)", "log_b(x) - log_b(y)", "log_b(x + y)"],
     explanation:
       "Both factors are positive. The product rule gives log_b(xy) = log_b(x) + log_b(y).",
-    objectiveTags: ["F-LE.4"],
+    objectiveTags: ["6d"],
   },
   {
     id: "m6-l2-q2",
@@ -74,7 +74,7 @@ const MODULE_6_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["3", "9", "27"],
     explanation:
       "Using the product rule: log_3(27 · 3) = log_3(81). Since 3^4 = 81, the answer is 4.",
-    objectiveTags: ["F-LE.4"],
+    objectiveTags: ["6d"],
   },
   {
     id: "m6-l2-q3",
@@ -85,7 +85,7 @@ const MODULE_6_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["log(2x + y)", "log(x^2 + y)", "log(2xy)"],
     explanation:
       "The power rule gives 2 log x = log(x^2) for x > 0. Apply the product rule to get log(x^2 y). Keep both original restrictions.",
-    objectiveTags: ["F-LE.4"],
+    objectiveTags: ["6d"],
   },
   {
     id: "m6-l2-q4",
@@ -95,7 +95,7 @@ const MODULE_6_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "2",
     distractors: ["4", "8", "1"],
     explanation: "Using the quotient rule: log_2(16/4) = log_2(4). Since 2^2 = 4, the answer is 2.",
-    objectiveTags: ["F-LE.4"],
+    objectiveTags: ["6d"],
   },
 
   // Lesson 6-3: Common Logarithms
@@ -107,7 +107,7 @@ const MODULE_6_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "10",
     distractors: ["e", "2", "1"],
     explanation: "A common logarithm, written as log x, has base 10 by convention.",
-    objectiveTags: ["F-LE.4"],
+    objectiveTags: [],
   },
   {
     id: "m6-l3-q2",
@@ -117,7 +117,7 @@ const MODULE_6_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "3",
     distractors: ["2", "10", "100"],
     explanation: "log(1000) = log_10(1000). Since 10^3 = 1000, the answer is 3.",
-    objectiveTags: ["F-LE.4"],
+    objectiveTags: [],
   },
   {
     id: "m6-l3-q3",
@@ -127,7 +127,7 @@ const MODULE_6_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "x = -2",
     distractors: ["x = 2", "x = 0.1", "x = -0.01"],
     explanation: "0.01 = 1/100 = 10^(-2). Therefore, x = -2.",
-    objectiveTags: ["F-LE.4"],
+    objectiveTags: [],
   },
   {
     id: "m6-l3-q4-v2",
@@ -138,7 +138,7 @@ const MODULE_6_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["log(3)/log(11)", "log(11)/3", "log(11) − log(3)"],
     explanation:
       "Let 3^x = 11. Take common logarithms to get x log(3) = log(11). Divide by log(3) to find x = log(11)/log(3).",
-    objectiveTags: ["F-LE.4"],
+    objectiveTags: ["6f"],
   },
 
   // Lesson 6-4: Natural Logarithms
@@ -150,7 +150,7 @@ const MODULE_6_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "e",
     distractors: ["10", "2", "1"],
     explanation: "The natural logarithm ln x has base e, where e ≈ 2.71828.",
-    objectiveTags: ["F-LE.4"],
+    objectiveTags: [],
   },
   {
     id: "m6-l4-q2",
@@ -161,7 +161,7 @@ const MODULE_6_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["6", "e^5", "1"],
     explanation:
       "The product is e^(2 + 3) = e^5. The natural exponential function and the natural logarithm are inverses. The logarithm returns the exponent 5.",
-    objectiveTags: ["F-LE.4"],
+    objectiveTags: ["6g"],
   },
   {
     id: "m6-l4-q3",
@@ -171,7 +171,7 @@ const MODULE_6_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "0",
     distractors: ["1", "e", "Undefined"],
     explanation: 'ln(1) asks "e to what power equals 1?" Since e^0 = 1, the answer is 0.',
-    objectiveTags: ["F-LE.4"],
+    objectiveTags: ["6g"],
   },
   {
     id: "m6-l4-q4",
@@ -182,7 +182,7 @@ const MODULE_6_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["x = log(7)", "x = e^7", "x = 7/e"],
     explanation:
       "To undo the natural exponential function, take the natural log of both sides: ln(e^x) = ln(7), so x = ln(7).",
-    objectiveTags: ["F-LE.4"],
+    objectiveTags: ["6h"],
   },
 
   // Lesson 6-5: Using Exponential and Logarithmic Functions
@@ -194,7 +194,7 @@ const MODULE_6_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "x = 3",
     distractors: ["x = 9", "x = 27", "x = 1"],
     explanation: "27 = 3^3, so 3^x = 3^3. Therefore, x = 3.",
-    objectiveTags: ["F-LE.4"],
+    objectiveTags: [],
   },
   {
     id: "m6-l5-q2-v2",
@@ -206,7 +206,7 @@ const MODULE_6_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["After 8 days", "After 12 days", "After 24 days"],
     explanation:
       "The masses after successive half-lives are 160, 80 and 40 grams. Three half-lives take 3 × 6 = 18 days.",
-    objectiveTags: ["F-LE.1"],
+    objectiveTags: ["6j"],
   },
   {
     id: "m6-l5-q3",
@@ -216,7 +216,7 @@ const MODULE_6_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "x = 3",
     distractors: ["x = 4", "x = 15", "x = 2"],
     explanation: "16 = 2^4, so 2^(x+1) = 2^4. Therefore, x + 1 = 4, and x = 3.",
-    objectiveTags: ["F-LE.4"],
+    objectiveTags: [],
   },
   {
     id: "m6-l5-q4",
@@ -227,7 +227,7 @@ const MODULE_6_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["Linear growth", "Quadratic growth", "Periodic change"],
     explanation:
       "As t increases, the exponent rt changes continuously. A positive r gives exponential growth. A negative r gives exponential decay.",
-    objectiveTags: ["F-LE.4", "A-SSE.3"],
+    objectiveTags: [],
   },
 ];
 

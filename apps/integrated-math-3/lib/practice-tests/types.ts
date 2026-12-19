@@ -18,6 +18,7 @@ export type PracticeTestQuestion = {
   correctAnswer: string;
   distractors: string[];
   explanation: string;
+  /** Scheduled objectives directly tested in this lesson. Keep empty for supporting practice. No mastery credit. */
   objectiveTags: string[];
 };
 

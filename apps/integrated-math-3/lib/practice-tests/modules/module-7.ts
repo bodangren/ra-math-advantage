@@ -18,7 +18,7 @@ const MODULE_7_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "6x",
     distractors: ["2x", "6xy", "6x^2"],
     explanation: "The product is 36x^2y/(6xy). Cancel xy to get 6x. Keep both restrictions.",
-    objectiveTags: ["A-APR.7"],
+    objectiveTags: ["7b"],
   },
   {
     id: "m7-l1-q2",
@@ -29,7 +29,7 @@ const MODULE_7_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["(x - 3) / (x + 1)", "1", "(x + 2)^2 / [(x - 3)(x + 1)]"],
     explanation:
       "The denominators exclude 3 and −1. The divisor equals zero at −2. Multiply by (x + 1)/(x + 2) and cancel x + 2 to get (x + 1)/(x - 3).",
-    objectiveTags: ["A-APR.7"],
+    objectiveTags: ["7b"],
   },
   {
     id: "m7-l1-q3",
@@ -40,7 +40,7 @@ const MODULE_7_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["(x - 3) / 2", "x + 3", "(x + 3) / 6"],
     explanation:
       "Factor x^2 - 9 as (x - 3)(x + 3) and 2x - 6 as 2(x - 3). Cancel x + 2 and x - 3 to get (x + 3)/2. Keep both restrictions.",
-    objectiveTags: ["A-APR.7", "A-SSE.2"],
+    objectiveTags: ["7b"],
   },
   {
     id: "m7-l1-q4",
@@ -51,7 +51,7 @@ const MODULE_7_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["Factor all denominators", "Find a common denominator", "Cross-multiply"],
     explanation:
       "Keep the first expression. Multiply it by the reciprocal of the divisor. Exclude undefined inputs and any values that make the divisor zero.",
-    objectiveTags: ["A-APR.7"],
+    objectiveTags: [],
   },
 
   // Lesson 7-2: Adding and Subtracting Rational Expressions
@@ -63,7 +63,7 @@ const MODULE_7_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "8/x",
     distractors: ["8/(2x)", "15/x", "8/x^2"],
     explanation: "With a common denominator, add the numerators: (5 + 3)/x = 8/x.",
-    objectiveTags: ["A-APR.7"],
+    objectiveTags: ["7c"],
   },
   {
     id: "m7-l2-q2",
@@ -74,7 +74,7 @@ const MODULE_7_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["2 / (x^2 - 1)", "2 / (2x)", "x / (x^2 - 1)"],
     explanation:
       "Common denominator is (x + 1)(x - 1) = x^2 - 1. [(x - 1) + (x + 1)] / (x^2 - 1) = 2x / (x^2 - 1).",
-    objectiveTags: ["A-APR.7"],
+    objectiveTags: ["7c"],
   },
   {
     id: "m7-l2-q3",
@@ -85,7 +85,7 @@ const MODULE_7_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["(3x - 12)/(x - 4)^2", "3x - 12", "(3x - 12)/(2x - 8)"],
     explanation:
       "The numerator is 3x - 12 = 3(x - 4). Cancel x - 4 to get 3. The restriction x ≠ 4 still applies.",
-    objectiveTags: ["A-APR.7", "A-SSE.2"],
+    objectiveTags: ["7c"],
   },
   {
     id: "m7-l2-q4",
@@ -95,7 +95,7 @@ const MODULE_7_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "x(x + 2)",
     distractors: ["x + 2", "x^2 + 2", "2x + 4"],
     explanation: "The LCD is the product of the distinct factors in each denominator: x(x + 2).",
-    objectiveTags: ["A-APR.7"],
+    objectiveTags: [],
   },
 
   // Lesson 7-3: Graphing Reciprocal Functions
@@ -107,7 +107,7 @@ const MODULE_7_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "x = 3",
     distractors: ["y = 0", "x = 0", "y = 3"],
     explanation: "The denominator is zero when x = 3, creating a vertical asymptote at x = 3.",
-    objectiveTags: ["F-IF.7"],
+    objectiveTags: ["7f"],
   },
   {
     id: "m7-l3-q2",
@@ -117,7 +117,7 @@ const MODULE_7_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "y = 2",
     distractors: ["y = 0", "x = 2", "y = 1"],
     explanation: "As x approaches ±∞, 1/x approaches 0, so y approaches 2.",
-    objectiveTags: ["F-IF.7"],
+    objectiveTags: ["7f"],
   },
   {
     id: "m7-l3-q3",
@@ -127,7 +127,7 @@ const MODULE_7_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "(1, 1)",
     distractors: ["(0, 0)", "(1, 0)", "(0, 1)"],
     explanation: "When x = 1, y = 1/1 = 1. The point (1, 1) is on the graph.",
-    objectiveTags: ["F-IF.7"],
+    objectiveTags: [],
   },
   {
     id: "m7-l3-q4",
@@ -138,7 +138,7 @@ const MODULE_7_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["x-axis and y-axis", "y = x only", "x = 1 and y = 1"],
     explanation:
       "Write y = 1/x as xy = 1. Swapping x and y preserves the product. Swapping them and changing both signs also preserves it. These are reflections across y = x and y = −x.",
-    objectiveTags: ["F-IF.7", "F-BF.3"],
+    objectiveTags: [],
   },
 
   // Lesson 7-4: Graphing Rational Functions
@@ -151,7 +151,7 @@ const MODULE_7_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["x = -2", "y = 1", "x = 0"],
     explanation:
       "At x = 5 the denominator is zero and the numerator is 5 + 2 = 7. No factor cancels, so x = 5 is a vertical asymptote.",
-    objectiveTags: ["F-IF.7"],
+    objectiveTags: ["7g"],
   },
   {
     id: "m7-l4-q2",
@@ -162,7 +162,7 @@ const MODULE_7_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["y = 1", "y = 0", "x = 3"],
     explanation:
       "When degrees of numerator and denominator are equal, the horizontal asymptote is the ratio of leading coefficients: 3/1 = 3.",
-    objectiveTags: ["F-IF.7"],
+    objectiveTags: ["7g"],
   },
   {
     id: "m7-l4-q3",
@@ -173,7 +173,7 @@ const MODULE_7_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["(-1, 0)", "(0, -4)", "(1, 0)"],
     explanation:
       "At x = 4 the numerator is zero and the denominator is 4 + 1 = 5. The function is defined there. Its x-intercept is (4, 0).",
-    objectiveTags: ["F-IF.7"],
+    objectiveTags: ["7g"],
   },
   {
     id: "m7-l4-q4",
@@ -189,7 +189,7 @@ const MODULE_7_QUESTIONS: PracticeTestQuestion[] = [
     ],
     explanation:
       "A hole occurs if cancellation gives a finite value at the excluded input. For example, (x - 2)/(x - 2) has a hole at 2. The rule (x - 2)/(x - 2)^2 still has a vertical asymptote at 2.",
-    objectiveTags: ["F-IF.7", "A-APR.7"],
+    objectiveTags: [],
   },
 
   // Lesson 7-5: Variation
@@ -201,7 +201,7 @@ const MODULE_7_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "20",
     distractors: ["15", "8", "36"],
     explanation: "Direct variation: y = kx. k = 12/3 = 4. When x = 5, y = 4(5) = 20.",
-    objectiveTags: ["A-CED.1"],
+    objectiveTags: ["7i"],
   },
   {
     id: "m7-l5-q2",
@@ -211,7 +211,7 @@ const MODULE_7_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "4",
     distractors: ["16", "2", "32"],
     explanation: "Inverse variation: y = k/x. k = 8(2) = 16. When x = 4, y = 16/4 = 4.",
-    objectiveTags: ["A-CED.1"],
+    objectiveTags: ["7j"],
   },
   {
     id: "m7-l5-q3",
@@ -223,7 +223,7 @@ const MODULE_7_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["24", "20", "45"],
     explanation:
       "Joint variation: z = kxy. k = 30/(2*5) = 3. When x = 4 and y = 3, z = 3(4)(3) = 36.",
-    objectiveTags: ["A-CED.1"],
+    objectiveTags: ["7i"],
   },
   {
     id: "m7-l5-q4",
@@ -233,7 +233,7 @@ const MODULE_7_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "y = 10/x",
     distractors: ["y = 10x", "y = x + 10", "y = 10x^2"],
     explanation: "Inverse variation has the form y = k/x, where k is a constant.",
-    objectiveTags: ["A-CED.1"],
+    objectiveTags: ["7j"],
   },
 
   // Lesson 7-6: Solving Rational Equations and Inequalities
@@ -245,7 +245,7 @@ const MODULE_7_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "x = 1/2",
     distractors: ["x = 2", "x = 18", "x = 1/6"],
     explanation: "Multiply both sides by x: 3 = 6x, so x = 3/6 = 1/2.",
-    objectiveTags: ["A-REI.2"],
+    objectiveTags: ["7k"],
   },
   {
     id: "m7-l6-q2",
@@ -255,7 +255,7 @@ const MODULE_7_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "x = 7",
     distractors: ["x = 1", "x = 5", "x = -1"],
     explanation: "Multiply both sides by (x - 2): x + 3 = 2(x - 2) → x + 3 = 2x - 4 → 7 = x.",
-    objectiveTags: ["A-REI.2"],
+    objectiveTags: ["7k"],
   },
   {
     id: "m7-l6-q3",
@@ -266,7 +266,7 @@ const MODULE_7_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["x = 0", "x = -1", "x = 1"],
     explanation:
       "The original denominators require x ≠ 0 and x ≠ −1. Subtract 1/x from both sides. The result 0 = 1/(x + 1) is impossible because the numerator is 1.",
-    objectiveTags: ["A-REI.2"],
+    objectiveTags: ["7k"],
   },
   {
     id: "m7-l6-q4",
@@ -277,7 +277,7 @@ const MODULE_7_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["x < 1", "x > 0", "All real numbers except 1"],
     explanation:
       "The fraction is positive when the denominator is positive (since numerator is positive). Thus x - 1 > 0, so x > 1.",
-    objectiveTags: ["A-REI.2"],
+    objectiveTags: ["7l"],
   },
 ];
 

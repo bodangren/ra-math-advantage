@@ -20,29 +20,29 @@ describe("practice-tests types", () => {
     it("should accept a valid question object", () => {
       const question: PracticeTestQuestion = {
         id: "q1",
-        lessonId: "lesson-1-1",
+        lessonId: "lesson-1-2",
         lessonTitle: "Solving Quadratic Equations by Graphing",
-        prompt: "What is the x-intercept of y = x^2 - 4?",
+        prompt: "What are the x-intercepts of y = x^2 - 4?",
         correctAnswer: "(2, 0) and (-2, 0)",
         distractors: ["(0, -4)", "(1, -3)", "(4, 0)"],
         explanation: "The x-intercepts occur when y = 0, so x^2 - 4 = 0, giving x = ±2.",
-        objectiveTags: ["A-SSE.3", "F-IF.7"],
+        objectiveTags: ["1c"],
       };
       expect(question.id).toBe("q1");
       expect(question.distractors).toHaveLength(3);
-      expect(question.objectiveTags).toContain("A-SSE.3");
+      expect(question.objectiveTags).toEqual(["1c"]);
     });
 
     it("should require at least one distractor", () => {
       const question: PracticeTestQuestion = {
         id: "q2",
-        lessonId: "lesson-1-2",
-        lessonTitle: "Factoring Quadratics",
+        lessonId: "lesson-1-4",
+        lessonTitle: "Solve Quadratic Equations by Factoring",
         prompt: "Factor x^2 + 5x + 6",
         correctAnswer: "(x + 2)(x + 3)",
         distractors: ["(x + 1)(x + 6)", "(x - 2)(x - 3)"],
         explanation: "Find two numbers that multiply to 6 and add to 5: 2 and 3.",
-        objectiveTags: ["A-SSE.2"],
+        objectiveTags: ["1j"],
       };
       expect(question.distractors.length).toBeGreaterThanOrEqual(1);
     });

@@ -18,7 +18,7 @@ const MODULE_9_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "5π/6",
     distractors: ["3π/4", "2π/3", "7π/6"],
     explanation: "Multiply by π/180: 150 × π/180 = 15π/18 = 5π/6.",
-    objectiveTags: ["F-TF.1"],
+    objectiveTags: ["9b"],
   },
   {
     id: "m9-l1-q2",
@@ -28,7 +28,7 @@ const MODULE_9_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "7π/4",
     distractors: ["3π/4", "5π/4", "π/4"],
     explanation: "Add 2π to -π/4: -π/4 + 8π/4 = 7π/4.",
-    objectiveTags: ["F-TF.1"],
+    objectiveTags: ["9a"],
   },
   {
     id: "m9-l1-q3",
@@ -38,7 +38,7 @@ const MODULE_9_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "30°",
     distractors: ["60°", "45°", "210°"],
     explanation: "210° is in Quadrant III. Reference angle = 210° - 180° = 30°.",
-    objectiveTags: ["F-TF.2"],
+    objectiveTags: [],
   },
   {
     id: "m9-l1-q4",
@@ -49,7 +49,7 @@ const MODULE_9_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "2π",
     distractors: ["3π", "π", "4π"],
     explanation: "Arc length s = rθ = 6 × π/3 = 2π.",
-    objectiveTags: ["G-C.5"],
+    objectiveTags: ["9b"],
   },
 
   // Lesson 9-2: Trigonometric Functions of General Angles
@@ -62,7 +62,7 @@ const MODULE_9_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["√3/2", "-1/2", "1/2"],
     explanation:
       "300° is in Quadrant IV with reference angle 60°. Sine is negative in QIV, so sin(300°) = -√3/2.",
-    objectiveTags: ["F-TF.2", "G-SRT.6"],
+    objectiveTags: ["9e"],
   },
   {
     id: "m9-l2-q2",
@@ -73,7 +73,7 @@ const MODULE_9_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["Quadrant I", "Quadrant III", "Quadrant IV"],
     explanation:
       "Cosine is negative in QII and QIII; sine is positive in QI and QII. Both conditions are met in QII.",
-    objectiveTags: ["F-TF.2"],
+    objectiveTags: [],
   },
   {
     id: "m9-l2-q3",
@@ -84,7 +84,7 @@ const MODULE_9_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["√3/3", "-1", "√3"],
     explanation:
       "Reference angle is π/6. Tangent is negative in QII, so tan(5π/6) = -tan(π/6) = -√3/3.",
-    objectiveTags: ["F-TF.2", "G-SRT.6"],
+    objectiveTags: ["9e"],
   },
   {
     id: "m9-l2-q4",
@@ -94,7 +94,7 @@ const MODULE_9_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "-3/5",
     distractors: ["4/5", "-4/3", "3/5"],
     explanation: "r = √((-3)^2 + 4^2) = 5. cos θ = x/r = -3/5.",
-    objectiveTags: ["G-SRT.6"],
+    objectiveTags: ["9d"],
   },
 
   // Lesson 9-3: Circular and Periodic Functions
@@ -106,7 +106,7 @@ const MODULE_9_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "π/2",
     distractors: ["4π", "2π", "π/4"],
     explanation: "Period = 2π/|b| = 2π/4 = π/2.",
-    objectiveTags: ["F-TF.5"],
+    objectiveTags: [],
   },
   {
     id: "m9-l3-q2",
@@ -116,7 +116,7 @@ const MODULE_9_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "cosine",
     distractors: ["sine", "tangent", "cosecant"],
     explanation: "Cosine is even because cos(-x) = cos(x). Sine, tangent, and cosecant are odd.",
-    objectiveTags: ["F-TF.4"],
+    objectiveTags: [],
   },
   {
     id: "m9-l3-q3",
@@ -127,7 +127,7 @@ const MODULE_9_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "12 seconds",
     distractors: ["6 seconds", "2 seconds", "1/12 second"],
     explanation: "One revolution is 2π radians. Time = 2π ÷ (π/6) = 12 seconds.",
-    objectiveTags: ["F-TF.1"],
+    objectiveTags: [],
   },
   {
     id: "m9-l3-q4",
@@ -137,7 +137,7 @@ const MODULE_9_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "-1",
     distractors: ["1", "0", "undefined"],
     explanation: "sec(π) = 1/cos(π) = 1/(-1) = -1.",
-    objectiveTags: ["F-TF.2"],
+    objectiveTags: ["9f"],
   },
 
   // Lesson 9-4: Graphing Sine and Cosine Functions
@@ -149,7 +149,7 @@ const MODULE_9_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "3",
     distractors: ["1", "6", "3/2"],
     explanation: "Amplitude is |A| = |3| = 3.",
-    objectiveTags: ["F-TF.5"],
+    objectiveTags: ["9h"],
   },
   {
     id: "m9-l4-q2",
@@ -159,7 +159,7 @@ const MODULE_9_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "π",
     distractors: ["2π", "π/2", "4π"],
     explanation: "Period = 2π/|b| = 2π/2 = π.",
-    objectiveTags: ["F-TF.5"],
+    objectiveTags: ["9h"],
   },
   {
     id: "m9-l4-q3",
@@ -169,7 +169,7 @@ const MODULE_9_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "3",
     distractors: ["1", "-1", "-2"],
     explanation: "The maximum of -2 cos(x) is 2 (when cos(x) = -1). So maximum y = 2 + 1 = 3.",
-    objectiveTags: ["F-IF.7", "F-TF.5"],
+    objectiveTags: ["9h"],
   },
   {
     id: "m9-l4-q4",
@@ -180,7 +180,7 @@ const MODULE_9_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["y = sin(4x)", "y = sin(x) + 4", "y = 4 + 4sin(x)"],
     explanation:
       "The midline of y = 4 sin(x) is y = 0. The amplitude is 4, so the minimum is −4 and the maximum is 4.",
-    objectiveTags: ["F-IF.7"],
+    objectiveTags: ["9h"],
   },
 
   // Lesson 9-5: Graphing Other Trigonometric Functions
@@ -193,7 +193,7 @@ const MODULE_9_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["2π", "π/2", "1"],
     explanation:
       "Sine and cosine both change sign when x increases by π. Their ratio repeats. Consecutive zeros of tangent are π apart, so no smaller positive period works.",
-    objectiveTags: ["F-TF.5"],
+    objectiveTags: ["9j"],
   },
   {
     id: "m9-l5-q2",
@@ -204,7 +204,7 @@ const MODULE_9_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["x = 0", "x = π", "x = 2π"],
     explanation:
       "tan(x) = sin(x)/cos(x) is undefined where cos(x) = 0, which occurs at x = π/2 + nπ.",
-    objectiveTags: ["F-IF.7"],
+    objectiveTags: ["9j"],
   },
   {
     id: "m9-l5-q3",
@@ -215,7 +215,7 @@ const MODULE_9_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["[-1, 1]", "(-∞, ∞)", "[1, ∞)"],
     explanation:
       "Cosecant is 1/sin(x) for nonzero values of sin(x). Since 0 < |sin(x)| ≤ 1, the reciprocal has absolute value at least 1.",
-    objectiveTags: ["F-IF.7"],
+    objectiveTags: ["9k"],
   },
   {
     id: "m9-l5-q4",
@@ -226,7 +226,7 @@ const MODULE_9_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["y = sec(x)", "y = tan(x)", "y = sin(x)"],
     explanation:
       "Cosecant is 1/sin(x). Its numerator is 1 and its denominator is zero at every x = nπ. Each such line is a vertical asymptote.",
-    objectiveTags: ["F-IF.7"],
+    objectiveTags: ["9k"],
   },
 
   // Lesson 9-6: Translations of Trigonometric Graphs
@@ -239,7 +239,7 @@ const MODULE_9_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["π/3 to the left", "π/3 up", "π/3 down"],
     explanation:
       "y = sin(x - c) shifts right by c. Here c = π/3, so the shift is π/3 to the right.",
-    objectiveTags: ["F-BF.3"],
+    objectiveTags: ["9l"],
   },
   {
     id: "m9-l6-q2",
@@ -249,7 +249,7 @@ const MODULE_9_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "3 units up",
     distractors: ["2 units up", "3 units down", "2 units down"],
     explanation: "The +3 outside the cosine function shifts the entire graph up by 3 units.",
-    objectiveTags: ["F-BF.3"],
+    objectiveTags: ["9m"],
   },
   {
     id: "m9-l6-q3",
@@ -260,7 +260,7 @@ const MODULE_9_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "y = 2 sin(2(x + π/4))",
     distractors: ["y = 2 sin(2x - π/4)", "y = 2 sin(x/2 + π/4)", "y = 2 sin(2x) + π/4"],
     explanation: "Period π means b = 2. Shift left by π/4 means replace x with (x + π/4).",
-    objectiveTags: ["F-BF.3", "F-TF.5"],
+    objectiveTags: ["9l"],
   },
   {
     id: "m9-l6-q4",
@@ -275,7 +275,7 @@ const MODULE_9_QUESTIONS: PracticeTestQuestion[] = [
     ],
     explanation:
       "Reflect over the x-axis to get −cos(x). Then add 1. Reversing these steps gives −(cos(x) + 1) = −cos(x) − 1.",
-    objectiveTags: ["F-BF.3"],
+    objectiveTags: ["9m"],
   },
 
   // Lesson 9-7: Inverse Trigonometric Functions
@@ -288,7 +288,7 @@ const MODULE_9_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["[-π/2, π/2]", "(-∞, ∞)", "[0, π]"],
     explanation:
       "The inverse sine function is defined only for x-values between -1 and 1, inclusive.",
-    objectiveTags: ["F-TF.6"],
+    objectiveTags: [],
   },
   {
     id: "m9-l7-q2",
@@ -298,7 +298,7 @@ const MODULE_9_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "π/4",
     distractors: ["π/2", "π/3", "-π/4"],
     explanation: "sin(π/4) = √2/2, and π/4 is in the principal range [-π/2, π/2].",
-    objectiveTags: ["F-TF.6"],
+    objectiveTags: ["9n"],
   },
   {
     id: "m9-l7-q3",
@@ -309,7 +309,7 @@ const MODULE_9_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["[0, π]", "[-π/2, π/2]", "(-∞, ∞)"],
     explanation:
       "The range of inverse tangent is all real angles between -π/2 and π/2, not including the endpoints.",
-    objectiveTags: ["F-TF.6"],
+    objectiveTags: [],
   },
   {
     id: "m9-l7-q4",
@@ -320,7 +320,7 @@ const MODULE_9_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["5π/4", "π/4", "-π/4"],
     explanation:
       "cos⁻¹ returns values in [0, π]. Since cos(5π/4) = -√2/2, the angle in [0, π] with this cosine is 3π/4.",
-    objectiveTags: ["F-TF.6"],
+    objectiveTags: ["9n"],
   },
 ];
 

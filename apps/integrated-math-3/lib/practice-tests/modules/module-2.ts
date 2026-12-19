@@ -18,7 +18,7 @@ const MODULE_2_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "3",
     distractors: ["4", "7", "2"],
     explanation: "The degree is the highest exponent of x, which is 3 in this case.",
-    objectiveTags: ["A-APR.1"],
+    objectiveTags: ["2b"],
   },
   {
     id: "m2-l1-q2",
@@ -29,7 +29,7 @@ const MODULE_2_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["f(x) = x^2 + 1/x", "f(x) = √x + 2", "f(x) = |x| - 3"],
     explanation:
       "In 2x^3 - 5x + 1, each exponent of x is a nonnegative integer. A variable in a denominator, a square root of x or |x| prevents the other rules from being polynomials.",
-    objectiveTags: ["A-APR.1"],
+    objectiveTags: [],
   },
   {
     id: "m2-l1-q3",
@@ -39,7 +39,7 @@ const MODULE_2_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "-3",
     distractors: ["2", "4", "-1"],
     explanation: "The leading coefficient is the coefficient of the term with highest degree: -3.",
-    objectiveTags: ["A-APR.1"],
+    objectiveTags: ["2b"],
   },
   {
     id: "m2-l1-q4",
@@ -50,7 +50,7 @@ const MODULE_2_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["Decrease without bound", "Approach zero", "Oscillate"],
     explanation:
       "Positive leading coefficient with odd degree means the graph goes up on the right.",
-    objectiveTags: ["F-IF.7"],
+    objectiveTags: ["2b"],
   },
 
   // Lesson 2-2: Analyzing Graphs of Polynomial Functions
@@ -64,7 +64,7 @@ const MODULE_2_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["4", "2", "5"],
     explanation:
       "A polynomial of degree n can have at most n - 1 turning points. So degree 4 gives at most 3 turning points.",
-    objectiveTags: ["F-IF.7", "F-BF.3"],
+    objectiveTags: [],
   },
   {
     id: "m2-l2-q2-v2",
@@ -76,7 +76,7 @@ const MODULE_2_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["−2 and −1", "0 and 1", "No crossing is certain"],
     explanation:
       "The graph is continuous. The output changes sign from 2 to −3 as x goes from −1 to 0. The graph must cross the x-axis in that interval.",
-    objectiveTags: ["A-APR.3"],
+    objectiveTags: ["2c"],
   },
   {
     id: "m2-l2-q3",
@@ -92,7 +92,7 @@ const MODULE_2_QUESTIONS: PracticeTestQuestion[] = [
     ],
     explanation:
       "The sum of the multiplicities is even. A polynomial of even degree has the same end direction on both sides. The leading coefficient sets that direction.",
-    objectiveTags: ["F-IF.7"],
+    objectiveTags: [],
   },
   {
     id: "m2-l2-q4",
@@ -103,7 +103,7 @@ const MODULE_2_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["Exactly 1", "Exactly 3", "At most 1"],
     explanation:
       "A cubic has opposite end directions. Its graph is continuous, so it must cross the x-axis at least once.",
-    objectiveTags: ["A-APR.3"],
+    objectiveTags: [],
   },
 
   // Lesson 2-3: Operations with Polynomials
@@ -115,7 +115,7 @@ const MODULE_2_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "4x^2 - x - 4",
     distractors: ["4x^2 - x + 4", "2x^2 - x - 4", "4x^2 + 5x - 4"],
     explanation: "Combine like terms: 3x^2 + x^2 = 4x^2, 2x - 3x = -x, -5 + 1 = -4.",
-    objectiveTags: ["A-APR.1"],
+    objectiveTags: ["2e"],
   },
   {
     id: "m2-l3-q2",
@@ -125,7 +125,7 @@ const MODULE_2_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "3x^3 - 5x^2 + x + 4",
     distractors: ["3x^3 + x^2 + x - 4", "5x^3 - 5x^2 + x - 4", "3x^3 - 5x^2 - 3x + 4"],
     explanation: "Distribute the negative: 4x^3 - 2x^2 + x - x^3 - 3x^2 + 4 = 3x^3 - 5x^2 + x + 4.",
-    objectiveTags: ["A-APR.1"],
+    objectiveTags: ["2e"],
   },
   {
     id: "m2-l3-q3",
@@ -136,7 +136,7 @@ const MODULE_2_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["x^3 + 2x^2 - 3x + 2", "x^3 - x^2 + x + 2", "x^3 - 5x^2 + 2"],
     explanation:
       "Use distributive property: x(x^2 - 3x + 1) + 2(x^2 - 3x + 1) = x^3 - 3x^2 + x + 2x^2 - 6x + 2.",
-    objectiveTags: ["A-APR.1"],
+    objectiveTags: ["2f"],
   },
   {
     id: "m2-l3-q4",
@@ -146,7 +146,7 @@ const MODULE_2_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "11x^3 + 2x",
     distractors: ["11x^3 - 8", "6x^3 - 8x + 10x^3 + 10x", "16x^3 + 2x"],
     explanation: "2x(3x^2 - 4) = 6x^3 - 8x. 5x(x^2 + 2) = 5x^3 + 10x. Sum: 11x^3 + 2x.",
-    objectiveTags: ["A-APR.1"],
+    objectiveTags: ["2f"],
   },
 
   // Lesson 2-4: Dividing Polynomials
@@ -159,7 +159,7 @@ const MODULE_2_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["x + 2", "x - 3", "x^2 + 3"],
     explanation:
       "x goes into x^2: x times. Multiply back: x(x+2)=x^2+2x. Subtract: 3x+6. Repeat: 3.",
-    objectiveTags: ["A-APR.2"],
+    objectiveTags: ["2g"],
   },
   {
     id: "m2-l4-q2",
@@ -170,7 +170,7 @@ const MODULE_2_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["x + c", "cx - 1", "x/c"],
     explanation:
       "A monic linear divisor has leading coefficient 1. Setting x - c = 0 gives x = c, the number you use in synthetic division.",
-    objectiveTags: ["A-APR.2"],
+    objectiveTags: [],
   },
   {
     id: "m2-l4-q3",
@@ -181,7 +181,7 @@ const MODULE_2_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "-7",
     distractors: ["1", "-1", "0"],
     explanation: "The Remainder Theorem gives f(-3) = -54 + 45 + 12 - 10 = -7.",
-    objectiveTags: ["A-APR.2"],
+    objectiveTags: ["2h"],
   },
   {
     id: "m2-l4-q4",
@@ -192,7 +192,7 @@ const MODULE_2_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["2", "0", "7"],
     explanation:
       "By the Remainder Theorem, P(c) is the remainder when P(x) is divided by (x - c). So P(2) = 5.",
-    objectiveTags: ["A-APR.2"],
+    objectiveTags: [],
   },
 
   // Lesson 2-5: Powers of Binomials
@@ -205,7 +205,7 @@ const MODULE_2_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["x^3 + 6x^2 + 12x + 6", "x^3 + 8", "3x^3 + 12x^2 + 24x + 8"],
     explanation:
       "Use binomial expansion or Pascal's Triangle (1, 3, 3, 1): x^3 + 3(2)x^2 + 3(4)x + 8.",
-    objectiveTags: ["A-APR.5"],
+    objectiveTags: ["2i"],
   },
   {
     id: "m2-l5-q2",
@@ -215,7 +215,7 @@ const MODULE_2_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "54",
     distractors: ["27", "81", "12"],
     explanation: "Using binomial coefficients C(4,2) = 6, times 3^2 = 9: 6 × 9 = 54.",
-    objectiveTags: ["A-APR.5"],
+    objectiveTags: ["2i"],
   },
   {
     id: "m2-l5-q3",
@@ -226,7 +226,7 @@ const MODULE_2_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["1, 3, 3, 1", "1, 5, 10, 5, 1", "1, 2, 1"],
     explanation:
       "The expansion of (a + b)^n uses row n of Pascal's Triangle. Row 4 is 1, 4, 6, 4, 1.",
-    objectiveTags: ["A-APR.5"],
+    objectiveTags: [],
   },
   {
     id: "m2-l5-q4",
@@ -237,7 +237,7 @@ const MODULE_2_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["16x^2", "-8x^2", "32x^2"],
     explanation:
       "The third term is the middle term. Its binomial coefficient is 6. Compute 6(2x)^2(−1)^2 = 6·4x^2 = 24x^2.",
-    objectiveTags: ["A-APR.5"],
+    objectiveTags: ["2i"],
   },
 ];
 

@@ -20,7 +20,7 @@ const MODULE_8_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["Convenience sampling", "Stratified sampling", "Cluster sampling"],
     explanation:
       "In a simple random sample, every group of 100 students has the same chance of selection.",
-    objectiveTags: ["S-IC.1"],
+    objectiveTags: ["8a"],
   },
   {
     id: "m8-l1-q2",
@@ -32,7 +32,7 @@ const MODULE_8_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["Simple random sampling", "Voluntary response sampling", "Quota sampling"],
     explanation:
       "A systematic sample uses a fixed interval after a random start. Here the interval is 20 names.",
-    objectiveTags: ["S-IC.1"],
+    objectiveTags: ["8a"],
   },
   {
     id: "m8-l1-q3",
@@ -44,7 +44,7 @@ const MODULE_8_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["Stratified sampling", "Simple random sampling", "Systematic sampling"],
     explanation:
       "Cluster sampling divides the population into clusters (schools) and randomly selects entire clusters to survey.",
-    objectiveTags: ["S-IC.1"],
+    objectiveTags: ["8a"],
   },
   {
     id: "m8-l1-q4",
@@ -59,7 +59,7 @@ const MODULE_8_QUESTIONS: PracticeTestQuestion[] = [
     ],
     explanation:
       "Convenience sampling can introduce bias because the sample may not represent the entire population.",
-    objectiveTags: ["S-IC.1", "S-IC.3"],
+    objectiveTags: ["8a"],
   },
 
   // Lesson 8-2: Using Statistical Experiments — Probability and Simulation
@@ -73,7 +73,7 @@ const MODULE_8_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["0.10 lower", "0.20 higher", "0.20 lower"],
     explanation:
       "The fair spinner gives 3/10 = 0.30. The experiment gives 32/80 = 0.40. The experimental probability is higher by 0.40 − 0.30 = 0.10.",
-    objectiveTags: ["7.SP.6"],
+    objectiveTags: ["8c"],
   },
   {
     id: "m8-l2-q2-v2",
@@ -84,7 +84,7 @@ const MODULE_8_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "1 through 15",
     distractors: ["1 through 14", "15 through 30", "15 through 100"],
     explanation: "Use 15 of the 100 outcomes. The integers 1 through 15 give 15/100 = 0.15.",
-    objectiveTags: ["7.SP.7"],
+    objectiveTags: [],
   },
   {
     id: "m8-l2-q3-v2",
@@ -96,7 +96,7 @@ const MODULE_8_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["0.30", "0.40", "0.60"],
     explanation:
       "Count 4, 1, 2, 4 and 3. The simulated fraction is 5/10 = 0.50. One run can differ from the model probability of 0.40.",
-    objectiveTags: ["7.SP.6"],
+    objectiveTags: [],
   },
   {
     id: "m8-l2-q4-v2",
@@ -108,7 +108,7 @@ const MODULE_8_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["4", "9", "16"],
     explanation:
       "The range includes 4 and 16. A count of 20 is above 16. An unusual result suggests checking the model. One result alone cannot disprove it.",
-    objectiveTags: ["S-IC.2"],
+    objectiveTags: ["8d"],
   },
 
   // Lesson 8-3: Analyzing Population Data — Mean and Standard Deviation
@@ -121,7 +121,7 @@ const MODULE_8_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "A = 5 and B = 7",
     distractors: ["A = 7 and B = 5", "A = 20 and B = 21", "A = 5 and B = 5"],
     explanation: "Divide each total by its own population size. For A, 20/4 = 5. For B, 21/3 = 7.",
-    objectiveTags: ["S-ID.2"],
+    objectiveTags: ["8e"],
   },
   {
     id: "m8-l3-q2-v2",
@@ -132,7 +132,7 @@ const MODULE_8_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["20", "20/3", "√5"],
     explanation:
       "The mean is 6. The squared deviations are 9, 1, 1 and 9. Divide their sum by the population size to get 20/4 = 5.",
-    objectiveTags: ["S-ID.2"],
+    objectiveTags: [],
   },
   {
     id: "m8-l3-q3-v2",
@@ -143,7 +143,7 @@ const MODULE_8_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["6", "9", "√12"],
     explanation:
       "The mean is 6. Each squared deviation is 9. The population variance is 36/4 = 9. The standard deviation is √9 = 3.",
-    objectiveTags: ["S-ID.2"],
+    objectiveTags: ["8e"],
   },
   {
     id: "m8-l3-q4-v2",
@@ -159,7 +159,7 @@ const MODULE_8_QUESTIONS: PracticeTestQuestion[] = [
     ],
     explanation:
       "Both means are 6. Each value in A is 2 from the mean. Each value in B is 4 from the mean. The standard deviations are √4 = 2 for A and √16 = 4 for B.",
-    objectiveTags: ["S-ID.2"],
+    objectiveTags: ["8e"],
   },
 
   // Lesson 8-4: Normal Distributions
@@ -173,7 +173,7 @@ const MODULE_8_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["95%", "99.7%", "50%"],
     explanation:
       "The empirical rule states that about 68% of data in a normal distribution lies within one standard deviation of the mean.",
-    objectiveTags: ["S-ID.4"],
+    objectiveTags: ["8g"],
   },
   {
     id: "m8-l4-q2",
@@ -184,7 +184,7 @@ const MODULE_8_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "2",
     distractors: ["10", "1", "0"],
     explanation: "z = (x - μ) / σ = (60 - 50) / 5 = 2.",
-    objectiveTags: ["S-ID.4"],
+    objectiveTags: ["8h"],
   },
   {
     id: "m8-l4-q3",
@@ -196,7 +196,7 @@ const MODULE_8_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["About 5%", "About 16%", "About 0.3%"],
     explanation:
       "About 95% of the values lie within 2 standard deviations of the mean. Split the remaining 5% equally between the two tails to get about 2.5% in the upper tail.",
-    objectiveTags: ["S-ID.4"],
+    objectiveTags: ["8g"],
   },
   {
     id: "m8-l4-q4",
@@ -208,7 +208,7 @@ const MODULE_8_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["75", "95", "65"],
     explanation:
       "The 84th percentile is approximately one standard deviation above the mean: 75 + 10 = 85.",
-    objectiveTags: ["S-ID.4"],
+    objectiveTags: ["8h"],
   },
 
   // Lesson 8-5: Estimating Population Parameters
@@ -222,7 +222,7 @@ const MODULE_8_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["51% to 53%", "49% to 52%", "50% to 55%"],
     explanation:
       "Subtract and add 3 percentage points to 52%. The lower bound is 49%. The upper bound is 55%.",
-    objectiveTags: ["S-IC.4"],
+    objectiveTags: ["8j"],
   },
   {
     id: "m8-l5-q2",
@@ -237,7 +237,7 @@ const MODULE_8_QUESTIONS: PracticeTestQuestion[] = [
     ],
     explanation:
       "A point estimate uses a single sample statistic, such as a sample mean or proportion, to estimate a population parameter.",
-    objectiveTags: ["S-IC.4"],
+    objectiveTags: [],
   },
   {
     id: "m8-l5-q3",
@@ -249,7 +249,7 @@ const MODULE_8_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["It increases", "It stays the same", "It becomes zero"],
     explanation:
       "With a fixed estimate and confidence level, the margin of error is proportional to 1/√n. It decreases as the sample size n increases.",
-    objectiveTags: ["S-IC.4"],
+    objectiveTags: [],
   },
   {
     id: "m8-l5-q4",
@@ -265,7 +265,7 @@ const MODULE_8_QUESTIONS: PracticeTestQuestion[] = [
     ],
     explanation:
       "The estimated proportion and confidence level stay fixed. Multiply the margin by √(100/400) = 1/2. It falls to about 5 percentage points.",
-    objectiveTags: ["S-IC.4"],
+    objectiveTags: [],
   },
 ];
 

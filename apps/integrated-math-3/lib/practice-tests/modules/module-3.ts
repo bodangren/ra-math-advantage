@@ -24,7 +24,7 @@ const MODULE_3_QUESTIONS: PracticeTestQuestion[] = [
     ],
     explanation:
       "The x-intercepts of the graph correspond to the solutions of the equation when y = 0.",
-    objectiveTags: ["A-REI.4", "F-IF.7"],
+    objectiveTags: ["3a"],
   },
   {
     id: "m3-l1-q2",
@@ -36,7 +36,7 @@ const MODULE_3_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["2 real solutions", "3 real solutions", "0 real solutions"],
     explanation:
       "Real solutions correspond to x-intercepts. Exactly one intersection gives one distinct real solution. Repeated roots are counted only once.",
-    objectiveTags: ["F-IF.7", "N-CN.9"],
+    objectiveTags: ["3a"],
   },
   {
     id: "m3-l1-q3",
@@ -47,7 +47,7 @@ const MODULE_3_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "x ≈ 1.38",
     distractors: ["x ≈ 1.00", "x ≈ 2.00", "x ≈ 0.75"],
     explanation: "Graphing y = x^3 + x - 4 shows the x-intercept is approximately at x ≈ 1.38.",
-    objectiveTags: ["A-REI.4", "F-IF.7"],
+    objectiveTags: ["3a"],
   },
   {
     id: "m3-l1-q4",
@@ -58,7 +58,7 @@ const MODULE_3_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "x(x + 3)(x - 2) = 0",
     distractors: ["(x - 3)(x - 2) = 0", "x(x - 3)(x + 2) = 0", "(x + 3)(x - 2)^2 = 0"],
     explanation: "If the x-intercepts are -3, 0, and 2, the factors are (x + 3), x, and (x - 2).",
-    objectiveTags: ["A-APR.3", "F-IF.7"],
+    objectiveTags: [],
   },
 
   // Lesson 3-2: Solving Polynomial Equations Algebraically
@@ -71,7 +71,7 @@ const MODULE_3_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["x = 0 and x = 4", "x = 2 and x = -2 only", "x = 0 and x = ±4"],
     explanation:
       "Factor out x: x(x^2 - 4) = x(x + 2)(x - 2) = 0. Solutions are x = 0, x = 2, and x = -2.",
-    objectiveTags: ["A-REI.4", "A-SSE.2"],
+    objectiveTags: ["3b"],
   },
   {
     id: "m3-l2-q2",
@@ -82,7 +82,7 @@ const MODULE_3_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["x = ±1 only", "x = 1, 2, 4", "x = ±√5 and x = ±2"],
     explanation:
       "Let u = x^2. Then u^2 - 5u + 4 = 0 factors to (u - 1)(u - 4) = 0. So x^2 = 1 or x^2 = 4, giving x = ±1 and x = ±2.",
-    objectiveTags: ["A-REI.4", "A-SSE.2"],
+    objectiveTags: ["3c"],
   },
   {
     id: "m3-l2-q3",
@@ -92,7 +92,7 @@ const MODULE_3_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "x = 2",
     distractors: ["x = 4", "x = ±2", "x = 8"],
     explanation: "Add 16 and divide by 2: x^3 = 8. The only real solution is x = 2.",
-    objectiveTags: ["A-REI.4"],
+    objectiveTags: [],
   },
   {
     id: "m3-l2-q4",
@@ -103,7 +103,7 @@ const MODULE_3_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["Use the quadratic formula", "Divide by x", "Complete the square"],
     explanation:
       "Group terms: (x^3 + 2x^2) + (-9x - 18) = x^2(x + 2) - 9(x + 2) = (x^2 - 9)(x + 2) = 0.",
-    objectiveTags: ["A-SSE.2", "A-REI.4"],
+    objectiveTags: [],
   },
 
   // Lesson 3-3: Proving Polynomial Identities
@@ -116,7 +116,7 @@ const MODULE_3_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["a^3 + b^3", "a^3 + 2a^2b + 2ab^2 + b^3", "a^3 + 3ab + b^3"],
     explanation:
       "Expanding (a + b)^3 gives a^3 + 3a^2b + 3ab^2 + b^3 using the binomial theorem or repeated multiplication.",
-    objectiveTags: ["A-APR.4"],
+    objectiveTags: [],
   },
   {
     id: "m3-l3-q2",
@@ -127,7 +127,7 @@ const MODULE_3_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["Sum of cubes", "Perfect square trinomial", "Difference of squares"],
     explanation:
       "The expression a^3 - b^3 factors into (a - b)(a^2 + ab + b^2), which is the difference of cubes identity.",
-    objectiveTags: ["A-APR.4"],
+    objectiveTags: [],
   },
   {
     id: "m3-l3-q3",
@@ -137,7 +137,7 @@ const MODULE_3_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "(7x + 4)(7x - 4)",
     distractors: ["(7x - 4)^2", "(49x + 16)(49x - 16)", "(7x + 16)(7x - 16)"],
     explanation: "49x^2 = (7x)^2 and 16 = 4^2, so 49x^2 - 16 = (7x + 4)(7x - 4).",
-    objectiveTags: ["A-APR.4", "A-SSE.2"],
+    objectiveTags: [],
   },
   {
     id: "m3-l3-q4",
@@ -148,7 +148,7 @@ const MODULE_3_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["(x + y)^2 = x^2 + y^2", "(x - y)^2 = x^2 - y^2", "(x + y)^3 = x^3 + y^3"],
     explanation:
       "An identity is true for all values of the variables. Only (x + y)^2 = x^2 + 2xy + y^2 holds for all x and y.",
-    objectiveTags: ["A-APR.4"],
+    objectiveTags: [],
   },
 
   // Lesson 3-4: The Remainder and Factor Theorems
@@ -161,7 +161,7 @@ const MODULE_3_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "3",
     distractors: ["-5", "11", "0"],
     explanation: "By the Remainder Theorem, P(2) = 8 - 8 + 8 - 5 = 3.",
-    objectiveTags: ["A-APR.2"],
+    objectiveTags: [],
   },
   {
     id: "m3-l4-q2",
@@ -171,7 +171,7 @@ const MODULE_3_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "Yes",
     distractors: ["No", "Only when x = 0", "Cannot be determined"],
     explanation: "P(3) = 27 - 54 + 33 - 6 = 0. Since the remainder is 0, (x - 3) is a factor.",
-    objectiveTags: ["A-APR.2"],
+    objectiveTags: ["3f"],
   },
   {
     id: "m3-l4-q3",
@@ -181,7 +181,7 @@ const MODULE_3_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "-4",
     distractors: ["6", "4", "-6"],
     explanation: "The Factor Theorem requires P(-1) = -2 + k + 5 + 1 = k + 4 = 0. Thus k = -4.",
-    objectiveTags: ["A-APR.2"],
+    objectiveTags: ["3f"],
   },
   {
     id: "m3-l4-q4",
@@ -193,7 +193,7 @@ const MODULE_3_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["(x - 4)", "(x + 3)", "(x - 1)"],
     explanation:
       "Dividing x^3 - 3x^2 - 4x + 12 by (x - 2) gives x^2 - x - 6, which factors to (x - 3)(x + 2). So (x + 2) is also a factor.",
-    objectiveTags: ["A-APR.2", "A-SSE.2"],
+    objectiveTags: ["3f"],
   },
 
   // Lesson 3-5: Roots and Zeros
@@ -206,7 +206,7 @@ const MODULE_3_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "4, 3i, and -3i",
     distractors: ["4, 3, and -3", "4, 9, and -9", "4, i, and -i"],
     explanation: "Dividing by (x - 4) gives x^2 + 9 = 0, so x = ±3i. The zeros are 4, 3i, and -3i.",
-    objectiveTags: ["N-CN.9", "A-APR.3"],
+    objectiveTags: ["3h"],
   },
   {
     id: "m3-l5-q2",
@@ -221,7 +221,7 @@ const MODULE_3_QUESTIONS: PracticeTestQuestion[] = [
     ],
     explanation:
       "Nonreal roots of a polynomial with real coefficients occur in conjugate pairs. Include both 1 + i and 1 - i. Their factors multiply to x^2 - 2x + 2. Include x - 2 and x + 1 for the real zeros.",
-    objectiveTags: ["N-CN.9", "A-APR.3"],
+    objectiveTags: [],
   },
   {
     id: "m3-l5-q3",
@@ -233,7 +233,7 @@ const MODULE_3_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["4", "3", "6"],
     explanation:
       "The Fundamental Theorem of Algebra states that a polynomial of degree n has exactly n complex roots, counting multiplicity.",
-    objectiveTags: ["N-CN.9"],
+    objectiveTags: ["3g"],
   },
   {
     id: "m3-l5-q4",
@@ -244,7 +244,7 @@ const MODULE_3_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["-2 + i", "-2 - i", "2 + i only"],
     explanation:
       "Nonreal zeros of polynomials with real coefficients occur in conjugate pairs. The conjugate of 2 + i is 2 - i.",
-    objectiveTags: ["N-CN.9", "A-APR.3"],
+    objectiveTags: ["3h"],
   },
 ];
 
