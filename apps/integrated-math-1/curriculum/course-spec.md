@@ -1,4 +1,6 @@
-# Integrated Math 1 (Honors) -- Course Specification (2025-2026)
+# Integrated Math 1 (Honors) Course Specification
+
+Use the [180-day calendar](calendar.md) to schedule all 93 lessons in 14 modules.
 
 ## Course Overview
 
@@ -10,8 +12,8 @@ Students engage with linear and nonlinear functions, exponential functions, syst
 
 1. **Warm-Up** -- Skill activation
 2. **Concept Development** -- Exploration or mini-lesson
-3. **Guided and Independent Practice**
-4. **In-Class Assessment** -- Exit ticket or quick check
+3. **Guided and independent practice** — Use the paper task after guided work on the last day of each lesson.
+4. **In-class check** — Use the separate lesson checkpoint before reflection. Check the reasoning on paper.
 5. **CAP Reflection** -- Courage, Adaptability, Persistence
 
 ### Course Goals
@@ -49,9 +51,7 @@ Students regularly reflect on these habits to build independence and resilience.
 
 ## Planning Model for the App
 
-The app should treat the **class period** as the atomic instructional object, not the textbook lesson.
-
-Textbook lessons remain the canonical content source, but a single textbook lesson may be split across multiple class periods. In practice, class periods usually target only part of a textbook lesson's goals and typically use about **2-3 worked examples**.
+The module plans give 260 reference periods. The [calendar](calendar.md) groups these periods into 180 class days. Use the reference periods to select objectives and examples. A lesson can span two class days.
 
 ### Why the Atomic Unit Is the Class Period
 
@@ -73,7 +73,7 @@ Each class period should be labeled as one of:
 
 If a class period is labeled `instruction`, it must include:
 
-1. A **class objective** that matches an objective in `measure/course-objectives.md`
+1. The **class objectives** from the listed periods in the IM1 module plan
 2. A reference to the **source textbook lesson** (`curriculum/modules/module-*-lesson-*`)
 3. The specific **worked examples** used in that class period
 
@@ -130,7 +130,6 @@ The implementation bridge for this planning model lives in:
 - `curriculum/implementation/class-period-packages/module-*.json`
 - `curriculum/implementation/practice-v1/activity-map.json`
 - `curriculum/implementation/exceptions.json`
-- `curriculum/implementation/audit/latest.json`
 
 Each class-period package uses a stable `periodId` in the format `m##-p##`. Instruction packages include the class objective, source lesson, worked examples, and daily routine fields:
 
@@ -143,9 +142,7 @@ Each class-period package uses a stable `periodId` in the format `m##-p##`. Inst
 
 Non-instruction packages include a `nonInstructionArtifact` object for `mastery`, `jigsaw`, `review`, or `test` periods.
 
-The activity map translates package content into `practice.v1` activity candidates with stable activity IDs, source references, component keys, modes, objective codes, grading configuration, and SRS eligibility.
-
-Run `npm run curriculum:audit` to validate the source curriculum and implementation artifacts together.
+The activity map lists candidate activities for reference periods. It does not confirm that a student can submit an answer or receive credit.
 
 ### Canonical Planning Documents
 
@@ -155,48 +152,34 @@ For module-level class-period planning, the canonical source of truth should be 
 
 Those audited plan documents should be kept aligned with:
 
-- `measure/course-objectives.md`
+- `curriculum/implementation/class-period-packages/module-*.json`
 - `curriculum/modules/module-*-lesson-*`
 
 If a lesson source file is repaired or renumbered, the corresponding audited module plan should be updated so the class-period plan remains the canonical planning layer for implementation work.
 
 ### Year-Level Planning Budget
 
-For a 180-day school year, the current planning target is:
+The [180-day calendar](calendar.md) assigns one day type to each class. Of the 93 lessons, 78 use one instruction day and 15 use two.
 
-| Day Type | Days | Share |
-|----------|------|-------|
-| Textbook instruction | 108 | 60% |
-| Mastery / 20% time | 36 | 20% |
-| Jigsaw / group-work | 18 | 10% |
-| Review + test | 18 | 10% |
+| Day type | Days | Share |
+|---|---:|---:|
+| Instruction | 108 | 60% |
+| Mastery practice | 36 | 20% |
+| Jigsaw group work | 18 | 10% |
+| Review | 9 | 5% |
+| Test | 9 | 5% |
+| **Total** | **180** | **100%** |
 
-This budget is a planning framework, not a literal day-by-day calendar.
+### Review and tests
 
-### Module-Level Review and Test Structure
+Use nine assessment groups. Each group has one review day and one test day after its last lesson. For a pair of modules, include work from both. Use the earlier module's review and test periods for formative practice. The calendar shows the day type and scope.
 
-Reserve approximately **2 days per module** for end-of-module assessment structure:
+### Example of a two-day lesson
 
-- `review`
-- `test`
+Use [Module 1](module-1-class-period-plan.md) periods 1 and 2 for Lesson 1.1.
 
-If a module needs a separate test-review day, it should come from that module's broader instructional budget rather than increasing the total year budget by default.
-
-### Example of Splitting a Textbook Lesson into Class Periods
-
-Textbook Lesson `1-1` contains two objective clusters:
-
-- `1a. Evaluate expressions`
-- `1b. Simplify expressions using properties of operations`
-
-It also contains worked examples, which can be split naturally across two class periods:
-
-- Class Period A: `instruction`, objective `1a`, worked examples `1-1, Examples 1-2`
-- Class Period B: `instruction`, objective `1b`, worked examples `1-1, Examples 3-5`
-
-This is the default planning logic for the course: break textbook lessons into class periods according to objective alignment and worked-example grouping.
-
-Pilot planning note: see `curriculum/module-1-class-period-plan.md` for the first full module-level class-period breakdown.
+- Day 1 covers objective `1a`. Use Examples 1 and 2 to translate verbal descriptions into numerical expressions.
+- Day 2 covers objective `1b`. Select from Examples 4 through 7 to evaluate expressions in the correct order. Give the paper task and then the checkpoint.
 
 ## IM1 Module Overview
 
@@ -204,20 +187,20 @@ IM1 is organized into 14 modules covering expressions, equations, functions, geo
 
 | Module | Title | Lessons |
 |--------|-------|---------|
-| 1 | Expressions | 6 |
-| 2 | Equations in One Variable | 7 |
-| 3 | Relations and Functions | 6 |
-| 4 | Linear and Nonlinear Functions | 7 |
-| 5 | Creating Linear Equations | 6 |
-| 6 | Linear Inequalities | 5 |
-| 7 | Systems of Linear Equations and Inequalities | 5 |
-| 8 | Exponential Functions | 6 |
-| 9 | Statistics | 8 |
-| 10 | Tools of Geometry | 7 |
-| 11 | Angles and Geometric Figures | 8 |
-| 12 | Logical Arguments and Line Relationships | 10 |
-| 13 | Transformations and Symmetry | 6 |
-| 14 | Triangles and Congruence | 7 |
+| 1 | [Expressions](module-1-class-period-plan.md) | 6 |
+| 2 | [Equations in One Variable](module-2-class-period-plan.md) | 7 |
+| 3 | [Relations and Functions](module-3-class-period-plan.md) | 6 |
+| 4 | [Linear and Nonlinear Functions](module-4-class-period-plan.md) | 7 |
+| 5 | [Creating Linear Equations](module-5-class-period-plan.md) | 6 |
+| 6 | [Linear Inequalities](module-6-class-period-plan.md) | 5 |
+| 7 | [Systems of Linear Equations and Inequalities](module-7-class-period-plan.md) | 5 |
+| 8 | [Exponential Functions](module-8-class-period-plan.md) | 6 |
+| 9 | [Statistics](module-9-class-period-plan.md) | 7 |
+| 10 | [Tools of Geometry](module-10-class-period-plan.md) | 7 |
+| 11 | [Angles and Geometric Figures](module-11-class-period-plan.md) | 8 |
+| 12 | [Logical Arguments and Line Relationships](module-12-class-period-plan.md) | 10 |
+| 13 | [Transformations and Symmetry](module-13-class-period-plan.md) | 6 |
+| 14 | [Triangles and Congruence](module-14-class-period-plan.md) | 7 |
 
 ## Source Materials
 

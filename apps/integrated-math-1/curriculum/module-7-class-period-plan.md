@@ -15,18 +15,18 @@ It follows the planning model in `curriculum/course-spec.md`:
 
 | Day Type | Count |
 |----------|------:|
-| `instruction` | 13 |
+| `instruction` | 11 |
 | `mastery` | 3 |
 | `jigsaw` | 1 |
-| `review` | 1 |
-| `test` | 1 |
+| `review` | 2 |
+| `test` | 2 |
 | **Total** | **19** |
 
 ## Notes
 
 - This is a **planning model**, not a literal calendar.
 - Most instruction days use **2-3 worked examples**.
-- Module 7 is the final IM1 module, bringing together equation-solving, inequality reasoning, and function knowledge into systems contexts.
+- Module 7 uses equations, inequalities and functions to solve systems.
 - Lesson 7-5 (systems of inequalities) extends Module 6's two-variable inequality graphing into multi-constraint systems.
 - The three elimination methods (addition, subtraction, multiplication) build sequentially and are best taught with time between them.
 
@@ -59,16 +59,14 @@ It follows the planning model in `curriculum/course-spec.md`:
 All Module 7 course objectives appear either as a primary objective or an embedded objective:
 
 - Primary: `7a`, `7b`, `7c`, `7d`, `7e`, `7f`, `7g`, `7h`, `7i`, `7j`, `7k`
-- Embedded: none (all objectives are addressed as primary)
+- Periods 1 through 15 also use objectives `7a` through `7j` as embedded objectives.
 
 ## Why This Split Works
 
-- `7-1` splits graphing and classification (7a) from real-world modeling and decimal systems (7b), with a mastery day between them.
+- Periods 1 and 2 cover graphing and classification (7a) and modeling and decimal systems (7b). Period 3 checks mastery.
 - `7-2` uses two days for substitution: computational fluency (7c) and contextual/fraction/decimals applications (7d), keeping the jigsaw day nearby for method comparison.
 - `7-3` splits elimination addition/subtraction (7e) from subtraction and simplification (7f), reflecting the two distinct scenarios for this method.
 - `7-4` uses two days for elimination with multiplication: the core multiplication strategy (7g) and the strategic choice of which variable/equations to multiply (7h).
 - `7-5` splits into graphing systems of inequalities (7i) and writing/verifying systems (7j), with a third day (7k) for optimization problems that require the full arc of skills.
-- Two review days and two test days are allocated because Module 7 consolidates the entire IM1 course, and students benefit from additional synthesis time at the end.
-- The jigsaw day at period 6 is positioned after both substitution (7-2) and before elimination (7-3), allowing students to compare all three major methods.
-
-(End of file - total 200 lines)
+- Periods 16 and 17 review systems. Periods 18 and 19 allow time for the module test.
+- In period 6, students compare graphing and substitution and preview elimination.

@@ -131,6 +131,8 @@ describe("published IM1 lesson notes", () => {
     async (role) => {
       expect(await setup(role).read()).toEqual({
         title: "Expressions",
+        version: 2,
+        staff: role !== "student",
         phases: [
           { phaseNumber: 1, title: "Explore", sections: ["Read **sum**.", "Then group."] },
           { phaseNumber: 2, title: "Learn", sections: ["Add."] },
@@ -219,5 +221,27 @@ describe("published IM1 lesson notes", () => {
       rows.phase_sections.push({ ...rows.phase_sections[0], sequenceOrder });
     }
     expect(await read()).toBeNull();
+  });
+});
+
+it("omits editorial review blocks while preserving exercises, step text and instructional review", async () => {
+  const { rows, read } = setup();
+  rows.phase_sections[0].content = {
+    markdown: "## Mixed Exercises\n\nFind the slope.\n\n## Review Notes\n\n* Image missing.",
+  };
+  rows.phase_sections[1].content = {
+    markdown: "## Mixed Review with Structure\n\nStep 1\n> Review Note: inspect image.\nStep 2",
+  };
+  rows.phase_sections[2].content = { markdown: "## Review Notes\n\n* A diagram needs checking." };
+  expect(await read()).toMatchObject({
+    phases: [
+      {
+        phaseNumber: 1,
+        sections: [
+          "## Mixed Review with Structure\n\nStep 1\nStep 2",
+          "## Mixed Exercises\n\nFind the slope.",
+        ],
+      },
+    ],
   });
 });

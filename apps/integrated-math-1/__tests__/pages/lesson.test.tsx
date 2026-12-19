@@ -27,6 +27,8 @@ beforeEach(() => {
   mocks.session.mockResolvedValue({ role: "student", sub: "reader" });
   mocks.query.mockResolvedValue({
     title: "Representing Relations",
+    version: 1,
+    staff: false,
     phases: [
       {
         phaseNumber: 1,
@@ -91,3 +93,110 @@ it.each([
     window.history.replaceState(null, "", "/");
   },
 );
+
+it("keeps the paper key on the server unless the session and current account both allow staff access", async () => {
+  const { default: items } = await import("../../curriculum/lesson-practice.json");
+  const item = items[slug];
+  for (const role of ["student", "teacher", "admin"]) {
+    for (const staff of [false, true]) {
+      mocks.session.mockResolvedValueOnce({ role, sub: "reader" });
+      mocks.query.mockResolvedValueOnce({
+        title: item.title,
+        version: 1,
+        staff,
+        standards: [],
+        phases: [],
+      });
+      const view = render(await page());
+      expect(screen.getByText(item.paper.prompt)).toBeVisible();
+      expect(screen.getByText(item.checkpoint.prompt)).toBeVisible();
+      expect(screen.getByRole("link", { name: "Practice" })).toHaveAttribute("href", "#practice");
+      if (staff && role !== "student") {
+        fireEvent.click(screen.getByText("Teacher key"));
+        for (const text of [
+          item.paper.solution,
+          item.paper.criteria,
+          item.review.teacher,
+          item.checkpoint.explanation,
+        ])
+          expect(screen.getByText(text)).toBeVisible();
+      } else {
+        for (const text of [
+          item.paper.solution,
+          item.paper.criteria,
+          item.review.teacher,
+          item.checkpoint.explanation,
+          item.review.step.prompt,
+        ])
+          expect(screen.queryByText(text)).toBeNull();
+      }
+      view.unmount();
+    }
+  }
+});
+it.each([
+  [2, "Representing Relations"],
+  [1, "An edited lesson"],
+])("keeps only notes for a mismatched version or title", async (version, title) => {
+  mocks.query.mockResolvedValueOnce({ title, version, staff: true, standards: [], phases: [] });
+  render(await page());
+  expect(screen.getByRole("heading", { name: title })).toBeVisible();
+  expect(screen.queryByRole("link", { name: "Practice" })).toBeNull();
+  expect(screen.queryByRole("button", { name: "Check answer" })).toBeNull();
+});
+it("checks the contributing step, tries a fresh question and returns to the original response", async () => {
+  const { default: items } = await import("../../curriculum/lesson-practice.json");
+  const { checkpoint, review } = items[slug];
+  const send = vi.fn().mockRejectedValueOnce(new Error("offline"));
+  for (const response of [
+    {
+      correct: false,
+      feedback: "Check the outputs.",
+      next: { stage: "step", prompt: review.step.prompt },
+    },
+    { correct: false, feedback: review.step.hint },
+    {
+      correct: true,
+      feedback: review.step.explanation,
+      next: { stage: "retry", prompt: review.retry.prompt },
+    },
+    { correct: true, feedback: review.retry.explanation },
+    { correct: true, feedback: checkpoint.explanation },
+  ])
+    send.mockResolvedValueOnce(Response.json(response));
+  vi.stubGlobal("fetch", send);
+  try {
+    render(await page());
+    const submit = (value: string) => {
+      fireEvent.change(screen.getByLabelText("Your answer"), { target: { value } });
+      fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
+    };
+    submit("4");
+    await screen.findByText(/Could not check/);
+    expect(screen.getByLabelText("Your answer")).toHaveValue("4");
+    submit("4");
+    await screen.findByText(review.step.prompt);
+    expect(screen.queryByText(review.retry.prompt)).toBeNull();
+    submit("222");
+    await screen.findByText(review.step.hint);
+    submit(String(review.step.answer));
+    await screen.findByText(review.retry.prompt);
+    expect(screen.getByText(review.step.explanation)).toBeVisible();
+    submit(String(review.retry.answer));
+    await screen.findByText(/Try the checkpoint again/);
+    expect(screen.getByLabelText("Your answer")).toHaveFocus();
+    expect(screen.getByLabelText("Your answer")).toHaveValue("4");
+    submit(String(checkpoint.answer));
+    expect(await screen.findByText(checkpoint.explanation)).toBeVisible();
+    expect(send.mock.calls.map(([, options]) => JSON.parse(options.body).stage)).toEqual([
+      "checkpoint",
+      "checkpoint",
+      "step",
+      "step",
+      "retry",
+      "checkpoint",
+    ]);
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});

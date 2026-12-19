@@ -658,7 +658,7 @@ export const seedModule1Lessons = internalMutation({
                 sectionType: "text" as const,
                 content: {
                   markdown:
-                    "## Vocabulary\n\n* **Absolute value** — The distance of a number from zero on the number line, always nonnegative; denoted [ |x| ].\n* **Accuracy** — The positive difference between a measured or reported value and the actual value.\n* **Positive difference** — The nonnegative distance between two quantities on the number line, equivalent to the absolute value of their difference.",
+                    "## Vocabulary\n\n* **Absolute value** — The distance of a number from zero on the number line, always nonnegative; denoted [ |x| ].\n* **Absolute error** — The absolute difference between the measured value and the actual value. A smaller absolute error indicates greater accuracy.\n* **Positive difference** — The nonnegative distance between two quantities on the number line, equivalent to the absolute value of their difference.",
                 },
               },
             ],

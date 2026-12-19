@@ -13,18 +13,18 @@ It follows the planning model in `curriculum/course-spec.md`:
 
 | Day Type | Count |
 |----------|------:|
-| `instruction` | 9 |
-| `mastery` | 3 |
+| `instruction` | 11 |
+| `mastery` | 2 |
 | `jigsaw` | 1 |
 | `review` | 1 |
 | `test` | 1 |
-| **Total** | **15** |
+| **Total** | **16** |
 
 ## Notes
 
 - This is a **planning model**, not a literal calendar.
 - Most instruction days use **2-3 worked examples**.
-- Lesson 8-4 (Transforming Exponential Expressions) is lighter and combines with Lesson 8-5 in one instruction day.
+- Period 9 covers Lesson 8-4. Periods 10 and 11 cover Lesson 8-5.
 - Lesson 8-6 (Recursive Formulas) spans two instruction days due to the variety of example types.
 
 ## Period-by-Period Plan
@@ -59,8 +59,6 @@ All Module 8 course objectives appear either as a primary objective or an embedd
 - `8-1` naturally splits into an identification day and a features/application day.
 - `8-2` divides between describing transformations and writing equations from graphs.
 - `8-3` carries the two-point method and compound interest — both are dense enough to justify two days.
-- `8-4` is light and pairs efficiently with the beginning of `8-5`.
+- In `8-4`, students compare growth factors over the same time interval before they study geometric sequences in `8-5`.
 - `8-5` and `8-6` share the geometric-sequence thread; `8-6` extends into recursive thinking.
 - The non-instruction days create space for mastery consolidation and mathematical practices work.
-
-(End of file - total 98 lines)

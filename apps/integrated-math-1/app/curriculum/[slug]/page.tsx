@@ -1,4 +1,6 @@
 import Link from "next/link";
+import {lessonPractice} from "@/lib/lesson-practice";
+import {LessonPractice} from "@/components/student/LessonPractice";
 import { notFound } from "next/navigation";
 import { LessonMarkdownRenderer } from "@math-platform/lesson-renderer/markdown";
 import type { FunctionReturnType } from "convex/server";
@@ -18,6 +20,8 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
       slug,
     });
   if (!lesson) notFound();
+  const practice=lessonPractice(slug,lesson);
+  const showKey=lesson.staff && (claims.role==="teacher"||claims.role==="admin");
   return (
     <article
       id="top"
@@ -55,6 +59,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
                   </a>
                 </li>
               ))}
+              {practice && <li><a href="#practice" className="inline-block py-2 text-sm font-semibold underline text-primary">Practice</a></li>}
             </ol>
           </nav>
           {lesson.standards.length > 0 && (
@@ -99,6 +104,28 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
               })}
             </section>
           ))}
+          {practice && (
+            <section id="practice" className="scroll-mt-24 py-8 space-y-5 border-b border-border" aria-labelledby="practice-heading">
+              <h2 id="practice-heading" className="text-2xl font-display font-semibold">Practice</h2>
+              <h3 className="font-semibold">Work on paper</h3>
+              <p className="leading-7">{practice.paper.prompt}</p>
+              {showKey && (
+                <details className="rounded-lg bg-muted p-4 space-y-3">
+                  <summary className="cursor-pointer font-semibold">Teacher key</summary>
+                  <h4 className="font-semibold">Worked solution</h4>
+                  <p>{practice.paper.solution}</p>
+                  <h4 className="font-semibold">What to check</h4>
+                  <p>{practice.paper.criteria}</p>
+                  <h4 className="font-semibold">Checkpoint</h4>
+                  <p>{practice.checkpoint.explanation}</p>
+                  <p>{practice.review.teacher}</p>
+                  <h4 className="font-semibold">Practice after an error</h4>
+                  {[practice.review.step,practice.review.retry].map(task=><div key={task.prompt}><p>{task.prompt}</p><p>{task.explanation}</p></div>)}
+                </details>
+              )}
+              <LessonPractice key={slug} slug={slug} prompt={practice.checkpoint.prompt} />
+            </section>
+          )}
           <a
             className="mt-6 inline-block text-sm font-semibold text-primary underline underline-offset-4"
             href="#top"

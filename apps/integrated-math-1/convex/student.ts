@@ -12,6 +12,8 @@ export const getPublishedLesson = internalQuery({
     v.null(),
     v.object({
       title: v.string(),
+      version: v.number(),
+      staff: v.boolean(),
       phases: v.array(
         v.object({ phaseNumber: v.number(), title: v.string(), sections: v.array(v.string()) }),
       ),
@@ -85,7 +87,13 @@ export const getPublishedLesson = internalQuery({
         previousSection = row.sequenceOrder;
         if (row.sectionType !== "text") continue;
         const markdown: unknown = row.content?.markdown;
-        if (typeof markdown === "string" && markdown.trim()) sections.push(markdown);
+        if (typeof markdown !== "string") continue;
+        // The source worksheets include editorial notes after the exercise text.
+        const lessonText = markdown
+          .split(/^## Review Notes[ \t]*$/m, 1)[0]
+          .replace(/^> Review Note:[^\n]*\n?/gm, "")
+          .trim();
+        if (lessonText) sections.push(lessonText);
       }
       if (sections.length)
         notes.push({ phaseNumber: phase.phaseNumber, title: phase.title ?? "", sections });
@@ -113,7 +121,13 @@ export const getPublishedLesson = internalQuery({
     standards.sort(
       (a, b) => Number(b.isPrimary) - Number(a.isPrimary) || a.code.localeCompare(b.code),
     );
-    return { title: published.title, phases: notes, standards };
+    return {
+      title: published.title,
+      version: published.version,
+      staff: profile.role === "teacher" || profile.role === "admin",
+      phases: notes,
+      standards,
+    };
   },
 });
 

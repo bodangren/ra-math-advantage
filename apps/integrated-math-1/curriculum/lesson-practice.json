@@ -1,0 +1,2699 @@
+{
+  "module-1-lesson-1": {
+    "title": "Numerical Expressions",
+    "paper": {
+      "prompt": "A club fills 6 trays with 8 apples and 3 pears per tray. It serves 14 pieces of fruit. Write and evaluate one expression for the number left. Explain the grouping.",
+      "solution": "Each tray has 8 + 3 pieces. All six trays have 6(8 + 3) = 66 pieces. After serving, 6(8 + 3) − 14 = 52 pieces remain.",
+      "criteria": "Check that 6 multiplies both fruit counts. Subtract 14 once for all trays."
+    },
+    "checkpoint": {
+      "prompt": "Find five times the difference between 13 and 4, then add 2.",
+      "answer": 47,
+      "explanation": "Group the difference first. The value is 5(13 − 4) + 2 = 45 + 2 = 47."
+    },
+    "review": {
+      "title": "Group the words before calculating",
+      "teacher": "Ask the student to underline the quantity to multiply. Check where the parentheses end.",
+      "step": {
+        "prompt": "In three times the sum of 7 and 9, what is the value of the sum?",
+        "answer": 16,
+        "hint": "Identify the two numbers that go inside the parentheses.",
+        "explanation": "The grouped sum is 7 + 9 = 16. The factor 3 is outside the group."
+      },
+      "retry": {
+        "prompt": "Subtract 8 from four times the sum of 6 and 5. What is the result?",
+        "answer": 36,
+        "hint": "Multiply the entire sum. Subtract only after that product.",
+        "explanation": "The expression is 4(6 + 5) − 8. It gives 44 − 8 = 36."
+      }
+    }
+  },
+  "module-1-lesson-2": {
+    "title": "Algebraic Expressions",
+    "paper": {
+      "prompt": "A shop packs b boxes with 12 tiles each. It sets aside 5 tiles from the total. Write an expression for the tiles left. Explain how it differs from 12(b − 5). Evaluate your expression for 9 boxes.",
+      "solution": "The shop starts with 12b tiles. It has 12b − 5 left. The expression 12(b − 5) removes five boxes. For 9 boxes, 12(9) − 5 = 103 tiles.",
+      "criteria": "Look for a variable that counts boxes. Subtract five individual tiles once. Removing five boxes would remove 60 tiles."
+    },
+    "checkpoint": {
+      "prompt": "Evaluate the sum of 7 and three times n when n = −4.",
+      "answer": -5,
+      "explanation": "The expression is 7 + 3n. Substitution gives 7 + 3(−4) = 7 − 12 = −5."
+    },
+    "review": {
+      "title": "Substitute the signed value",
+      "teacher": "Ask the student to write the product before adding. Check that the sign stays with the input.",
+      "step": {
+        "prompt": "If q = −6, find 2q.",
+        "answer": -12,
+        "hint": "Write the coefficient times the signed value.",
+        "explanation": "The product is 2(−6) = −12."
+      },
+      "retry": {
+        "prompt": "Find the value of eight less than twice the number t when t = −3.",
+        "answer": -14,
+        "hint": "Write twice the number first. Then subtract eight.",
+        "explanation": "Twice the number is 2t. The value of 2t − 8 is 2(−3) − 8 = −14."
+      }
+    }
+  },
+  "module-1-lesson-3": {
+    "title": "Properties of Real Numbers",
+    "paper": {
+      "prompt": "Rewrite (a + 15) + (−15) as a. Name the property in each step. If a = b, explain why the original expression also equals b.",
+      "solution": "The associative property gives a + (15 + (−15)). The additive inverse property gives a + 0. The additive identity property gives a. Since a = b, the transitive property gives (a + 15) + (−15) = b.",
+      "criteria": "Check the four property names and the expressions they justify. Regrouping keeps the order of terms."
+    },
+    "checkpoint": {
+      "prompt": "What number k makes (25 + k) + 14 equal to 14?",
+      "answer": -25,
+      "explanation": "The first group must be zero. The additive inverse of 25 is −25."
+    },
+    "review": {
+      "title": "Find the identity for the operation",
+      "teacher": "Ask which number leaves a sum unchanged and which leaves a product unchanged. Check the proposed inverse in the original expression.",
+      "step": {
+        "prompt": "What number can you multiply by 17 without changing 17?",
+        "answer": 1,
+        "hint": "Use the multiplicative identity.",
+        "explanation": "The multiplicative identity is 1 because 17 × 1 = 17."
+      },
+      "retry": {
+        "prompt": "What number k makes 9 × (8 × k) equal to 9?",
+        "answer": 0.125,
+        "hint": "Make the grouped product equal to the multiplicative identity.",
+        "explanation": "The group must equal 1. The multiplicative inverse of 8 is 1/8 = 0.125."
+      }
+    }
+  },
+  "module-1-lesson-4": {
+    "title": "Distributive Property",
+    "paper": {
+      "prompt": "A rectangle has length (3x + 1) cm and width (x + 4) cm for x > 0. Write its perimeter as a simplified expression. Verify it for x = 2.",
+      "solution": "In centimeters, the perimeter is 2(3x + 1) + 2(x + 4) = 6x + 2 + 2x + 8 = 8x + 10. At x = 2 the sides are 7 cm and 6 cm. Both methods give 26 cm.",
+      "criteria": "Check two copies of each side and both constant products. A single length plus width gives half the perimeter."
+    },
+    "checkpoint": {
+      "prompt": "Expand −3(2x − 7) + 5x. What is the constant term?",
+      "answer": 21,
+      "explanation": "Distribution gives −6x + 21 + 5x = −x + 21. The term without x is 21."
+    },
+    "review": {
+      "title": "Multiply each term by the outside factor",
+      "teacher": "Ask the student to draw an arrow from the factor to each term. Check the sign of each product.",
+      "step": {
+        "prompt": "Find the product of −4 and −8.",
+        "answer": 32,
+        "hint": "Determine the sign before you multiply the magnitudes.",
+        "explanation": "Two negative factors give a positive product. The magnitude is 4 × 8 = 32."
+      },
+      "retry": {
+        "prompt": "Simplify 6 − 5(3y + 4). What is the constant term?",
+        "answer": -14,
+        "hint": "Multiply both terms in the parentheses by −5. Then combine the constants.",
+        "explanation": "The expression becomes 6 − 15y − 20. The constants give 6 − 20 = −14."
+      }
+    }
+  },
+  "module-1-lesson-5": {
+    "title": "Expressions Involving Absolute Value",
+    "paper": {
+      "prompt": "Two sensors read −6 °C and 4 °C. Write an absolute value expression for the distance between the readings. Compare it with the distance between their absolute values. Explain the difference.",
+      "solution": "The distance is |−6 − 4| = 10 °C. The second distance is ||−6| − |4|| = |6 − 4| = 2 °C. The first readings lie on opposite sides of zero. Taking their absolute values places both on the positive side.",
+      "criteria": "Check both expressions and the number line explanation. Taking absolute values before subtraction changes the distance here."
+    },
+    "checkpoint": {
+      "prompt": "When x = −8, what is the value of |x − 5|?",
+      "answer": 13,
+      "explanation": "Substitute first. The value is |−8 − 5| = |−13| = 13."
+    },
+    "review": {
+      "title": "Evaluate inside the absolute value bars",
+      "teacher": "Ask for the signed difference first. Check its distance from zero on a number line.",
+      "step": {
+        "prompt": "When a = −4, what is a − 3?",
+        "answer": -7,
+        "hint": "Start at the value of a. Move left three units.",
+        "explanation": "The difference is −4 − 3 = −7."
+      },
+      "retry": {
+        "prompt": "A lift moves from level 9 to level −3. The levels include zero. Find the absolute value of the final level minus the starting level. How many levels does it travel?",
+        "answer": 12,
+        "hint": "Write the difference of the signed level numbers. Then take its distance from zero.",
+        "explanation": "The distance is |−3 − 9| = |−12| = 12 levels."
+      }
+    }
+  },
+  "module-1-lesson-6": {
+    "title": "Descriptive Modeling and Accuracy",
+    "paper": {
+      "prompt": "A floor needs exactly 43 m² of tile. Allow 10% extra for cuts. A carton covers 4 m². Find the least number of whole cartons. Explain when to round.",
+      "solution": "The extra area is 0.10 × 43 = 4.3 m². The total is 47.3 m². Divide by 4 to get 11.825 cartons. Buy 12 cartons. Eleven cover only 44 m².",
+      "criteria": "Check that the extra area uses the original area. Round the final carton count up to cover the full requirement."
+    },
+    "checkpoint": {
+      "prompt": "A batch has 18 cracked tiles out of 75. What percentage of the tiles are cracked? Enter the number before the percent sign.",
+      "answer": 24,
+      "explanation": "The fraction is 18/75 = 0.24. Multiply by 100 to get 24%."
+    },
+    "review": {
+      "title": "Identify the whole in a ratio",
+      "teacher": "Ask the student to label the part and total. Check that the fraction has the total in the denominator.",
+      "step": {
+        "prompt": "A bin holds 8 blue beads and 12 white beads. What fraction of the beads are blue? Enter a decimal.",
+        "answer": 0.4,
+        "hint": "Add both colors to find the total. Divide the blue count by that total.",
+        "explanation": "There are 20 beads. The blue fraction is 8/20 = 0.4."
+      },
+      "retry": {
+        "prompt": "A shipment has 14 large boxes and 26 small boxes. What percentage are large? Enter the number before the percent sign.",
+        "answer": 35,
+        "hint": "Find the total number of boxes before converting the ratio to a percentage.",
+        "explanation": "The fraction is 14/(14 + 26) = 14/40 = 0.35. This gives 35%."
+      }
+    }
+  },
+  "module-2-lesson-1": {
+    "title": "Writing and Interpreting Equations",
+    "paper": {
+      "prompt": "A delivery costs 6 dollars plus 3 dollars per parcel. A bill is 33 dollars. Define a variable and write an equation. Explain what the two sides represent. Would 3(n + 6) = 33 model the bill?",
+      "solution": "Let n count parcels. The equation is 3n + 6 = 33. The left side gives the calculated cost in dollars. The right side gives the billed cost. The proposed rule adds 18 dollars because 3(n + 6) = 3n + 18. It uses the wrong fixed fee.",
+      "criteria": "Check the unit for n and both costs. The fixed fee must appear only once outside the product."
+    },
+    "checkpoint": {
+      "prompt": "Four packs each contain n black pens and 7 blue pens. There are 52 pens in all. Write the equation as 4n + k = 52. Find k.",
+      "answer": 28,
+      "explanation": "Each pack has n + 7 pens. The equation 4(n + 7) = 52 gives 4n + 28 = 52. The constant k counts the 28 blue pens."
+    },
+    "review": {
+      "title": "Count the fixed part in every group",
+      "teacher": "Ask the student to label the variable and fixed amounts in one group. Check that the group count multiplies both amounts.",
+      "step": {
+        "prompt": "Each of 9 boxes holds 5 pencils. How many pencils are there in total?",
+        "answer": 45,
+        "hint": "Multiply the number in one box by the number of boxes.",
+        "explanation": "Nine groups of 5 pencils give 9 × 5 = 45 pencils."
+      },
+      "retry": {
+        "prompt": "Six tables each have n guests and 2 hosts. There are 54 people in all. Write the equation as 6n + c = 54. Find c.",
+        "answer": 12,
+        "hint": "Count all the hosts. They form the fixed part of the total.",
+        "explanation": "Each table has n + 2 people. The equation 6(n + 2) = 54 becomes 6n + 12 = 54. Thus c = 12."
+      }
+    }
+  },
+  "module-2-lesson-2": {
+    "title": "Solving One-Step Equations",
+    "paper": {
+      "prompt": "A spool of ribbon is cut into 7 equal pieces. Each piece is 1.5 m long. Write a one-step equation for the original length. Solve it. Name the property you use and check your result.",
+      "solution": "Let L be the original length in meters. Then L/7 = 1.5. The multiplication property of equality lets us multiply both sides by 7. Thus L = 10.5 m. The check gives 10.5/7 = 1.5.",
+      "criteria": "Check the equation, the operation on both sides and the original units. Dividing by 7 again would shorten the length."
+    },
+    "checkpoint": {
+      "prompt": "Solve −6x = 42. Enter x.",
+      "answer": -7,
+      "explanation": "Divide both sides by −6. The quotient is −7. The product (−6)(−7) equals 42."
+    },
+    "review": {
+      "title": "Undo multiplication with division",
+      "teacher": "Ask the student to identify the signed coefficient. Check that both sides use the same divisor.",
+      "step": {
+        "prompt": "To isolate x in 8x = 56, divide both sides by the coefficient of x. What is this divisor?",
+        "answer": 8,
+        "hint": "Read the factor directly attached to x.",
+        "explanation": "The coefficient is 8. Dividing 8x by 8 leaves x."
+      },
+      "retry": {
+        "prompt": "Solve −4p = −54. Enter p.",
+        "answer": 13.5,
+        "hint": "Divide by the entire coefficient. Determine the sign of the quotient.",
+        "explanation": "Divide both sides by −4. This gives p = 13.5. Multiplying by −4 gives −54."
+      }
+    }
+  },
+  "module-2-lesson-3": {
+    "title": "Solving Multi-Step Equations",
+    "paper": {
+      "prompt": "Four identical kits each contain a tool and a 3 dollar case. A coupon reduces the total by 8 dollars. The final price is 52 dollars. Write and solve an equation for the cost of one tool. Verify the bill.",
+      "solution": "Let t be the price of one tool in dollars. Then 4(t + 3) − 8 = 52. Add 8 to get 4(t + 3) = 60. Divide by 4 to get t + 3 = 15. Thus t = 12 dollars. Check 4(12 + 3) − 8 = 52.",
+      "criteria": "Check that each kit has a case and that the coupon applies once. Verify the original total with the tool price."
+    },
+    "checkpoint": {
+      "prompt": "Solve 5(2x − 3) + 4 = 39. Enter x.",
+      "answer": 5,
+      "explanation": "Subtract 4 and divide by 5 to get 2x − 3 = 7. Add 3 and divide by 2 to get x = 5."
+    },
+    "review": {
+      "title": "Undo the outer operations",
+      "teacher": "Ask for the value of the whole group before solving inside it. Check by multiplying back and adding the outside constant.",
+      "step": {
+        "prompt": "If 3A + 8 = 41, what is A?",
+        "answer": 11,
+        "hint": "Remove the added amount before dividing by the multiplier.",
+        "explanation": "Subtract 8 to get 3A = 33. Division gives A = 11."
+      },
+      "retry": {
+        "prompt": "Solve 4(3y + 2) − 6 = 38. Enter y.",
+        "answer": 3,
+        "hint": "Find the value of the parentheses first. Then solve the equation inside them.",
+        "explanation": "Add 6 and divide by 4 to get 3y + 2 = 11. Then 3y = 9 and y = 3."
+      }
+    }
+  },
+  "module-2-lesson-4": {
+    "title": "Solving Equations with the Variable on Each Side",
+    "paper": {
+      "prompt": "Compare 3(x + 4) = 3x + 12 with 3(x + 4) = 3x + 7. State the solution set of each. Explain why the variable disappears.",
+      "solution": "Expand 3(x + 4) to get 3x + 12. The coefficients of x match on both sides. Subtract 3x from each side. The first equation gives 12 = 12 for every real x. The second gives 12 = 7, so it has no solution.",
+      "criteria": "Check how each remaining statement determines the solution set. Cancellation alone does not imply x = 0."
+    },
+    "checkpoint": {
+      "prompt": "Solve 7x − 16 = 3x + 8. Enter x.",
+      "answer": 6,
+      "explanation": "Subtract 3x and add 16 on both sides. Then 4x = 24 and x = 6."
+    },
+    "review": {
+      "title": "Collect the variable terms",
+      "teacher": "Ask which term the student will subtract from both sides. Check the new coefficient before working with the constants.",
+      "step": {
+        "prompt": "Write 5t − 9t as kt. What is k?",
+        "answer": -4,
+        "hint": "Subtract the coefficients in the stated order.",
+        "explanation": "The difference 5 − 9 is −4, so 5t − 9t = −4t."
+      },
+      "retry": {
+        "prompt": "Solve 2(3p + 1) = 8p − 14. Enter p.",
+        "answer": 8,
+        "hint": "Expand the left side. Subtract the smaller variable term from both sides.",
+        "explanation": "Expansion gives 6p + 2 = 8p − 14. Subtract 6p and add 14 to get 16 = 2p. Thus p = 8."
+      }
+    }
+  },
+  "module-2-lesson-5": {
+    "title": "Solving Equations Involving Absolute Value",
+    "paper": {
+      "prompt": "The length of a rod differs from 12 cm by exactly 0.3 cm. Write and solve an absolute value equation. Mark the solutions on a number line. Explain why the target itself fails.",
+      "solution": "Let L be length in centimeters. Then |L − 12| = 0.3, so L − 12 = 0.3 or L − 12 = −0.3. Mark filled points at 11.7 and 12.3 only. At 12 the difference is zero.",
+      "criteria": "Check both points and their equal distances from 12. A shaded interval would include rods with errors smaller than 0.3 cm."
+    },
+    "checkpoint": {
+      "prompt": "Find the smaller solution of |2x − 5| = 9.",
+      "answer": -2,
+      "explanation": "The two equations are 2x − 5 = −9 and 2x − 5 = 9. They give −2 and 7. The smaller solution is −2."
+    },
+    "review": {
+      "title": "Use both possible signs",
+      "teacher": "Ask for the two signed values inside the bars. Check both candidate solutions in the original equation.",
+      "step": {
+        "prompt": "If |u| = 6, what is the negative value of u?",
+        "answer": -6,
+        "hint": "Locate the point six units to the left of zero.",
+        "explanation": "Both 6 and −6 have absolute value 6. The negative value is −6."
+      },
+      "retry": {
+        "prompt": "Find the smaller solution of |3t − 18| = 12.",
+        "answer": 2,
+        "hint": "Make two equations with opposite values on the right. Solve each and compare.",
+        "explanation": "The equations 3t − 18 = −12 and 3t − 18 = 12 give t = 2 and t = 10. The smaller value is 2."
+      }
+    }
+  },
+  "module-2-lesson-6": {
+    "title": "Solving Proportions",
+    "paper": {
+      "prompt": "A map uses 3 cm for 8 km. A trail measures 10.5 cm on the map. Set up a proportion for the actual length. Solve it and explain how you kept the units in order.",
+      "solution": "Let d be the length in kilometers. Use map centimeters over actual kilometers in both ratios. Then 3/8 = 10.5/d. Cross multiplication gives 3d = 84. Thus d = 28 km. Both distances grow by a factor of 3.5.",
+      "criteria": "Check the units in both ratios and the actual length. Reversing just one ratio changes the scale."
+    },
+    "checkpoint": {
+      "prompt": "A recipe uses 6 cups of flour for 16 rolls. At this rate, how many cups does it need for 40 rolls?",
+      "answer": 15,
+      "explanation": "The scale factor is 40/16 = 2.5. Multiply 6 by 2.5 to get 15 cups."
+    },
+    "review": {
+      "title": "Find the common scale factor",
+      "teacher": "Ask the student to compare the new and original counts in the same units. Check that both quantities use the same factor.",
+      "step": {
+        "prompt": "A picture grows from 5 cm wide to 20 cm wide. By what factor did the width increase?",
+        "answer": 4,
+        "hint": "Divide the new width by the original width.",
+        "explanation": "The scale factor is 20/5 = 4."
+      },
+      "retry": {
+        "prompt": "A printer uses 8 mL of ink for 30 identical posters. At this rate, how many milliliters does it need for 75 posters?",
+        "answer": 20,
+        "hint": "Keep the ink amount over the poster count in each ratio.",
+        "explanation": "Set 8/30 = x/75. Then 30x = 600, so x = 20 mL."
+      }
+    }
+  },
+  "module-2-lesson-7": {
+    "title": "Using Formulas",
+    "paper": {
+      "prompt": "The area of a trapezoid is A = h(a + b)/2. Solve for h when the bases a and b are positive. Find the height in centimeters for A = 84 cm², a = 5 cm and b = 9 cm. Check your units.",
+      "solution": "Multiply by 2 to get 2A = h(a + b). The sum of the bases is positive. Divide by it to get h = 2A/(a + b). The height is 168/14 = 12 cm. Square centimeters divided by centimeters give centimeters.",
+      "criteria": "Check the full sum in the denominator and the factor 2. Dividing by only one base gives the wrong height."
+    },
+    "checkpoint": {
+      "prompt": "A rectangle has perimeter P = 2l + 2w. If P = 54 cm and l = 18 cm, find w in centimeters.",
+      "answer": 9,
+      "explanation": "Subtract 2l and divide by 2. The width is (54 − 36)/2 = 9 cm."
+    },
+    "review": {
+      "title": "Isolate the term with the unknown",
+      "teacher": "Ask the student to box the full term containing the unknown. Check which quantity must be subtracted before division.",
+      "step": {
+        "prompt": "If T = 4r + 13 and T = 45, what is the value of the term 4r?",
+        "answer": 32,
+        "hint": "Subtract the added constant from the total.",
+        "explanation": "The term 4r equals 45 − 13 = 32."
+      },
+      "retry": {
+        "prompt": "The cost of a ride is C = 6 + 3d dollars for d kilometers. If C = 42 dollars, how many kilometers was the ride?",
+        "answer": 12,
+        "hint": "Subtract the fixed charge before dividing by the rate.",
+        "explanation": "Solve for distance to get d = (C − 6)/3. The distance is (42 − 6)/3 = 12 km."
+      }
+    }
+  },
+  "module-3-lesson-1": {
+    "title": "Representing Relations",
+    "paper": {
+      "prompt": "A weather log shows 6 °C at 1 hour after noon, 9 °C at 3 hours and 6 °C at 5 hours. Make a table, a set of pairs, a mapping and a graph. Label the input and output. Give the domain and range.",
+      "solution": "Use hours after noon as input and temperature in °C as output. The table rows and pairs are (1, 6), (3, 9), (5, 6). Draw arrows 1 → 6, 3 → 9 and 5 → 6. Plot these three points with time on the horizontal axis. The domain is {1, 3, 5} hours. The range is {6, 9} °C.",
+      "criteria": "Check the same three pairs in all four forms. Leave the points separate. List the repeated temperature once in the range."
+    },
+    "checkpoint": {
+      "prompt": "For the relation {(1, 8), (2, 5), (3, 8), (4, 6)}, how many distinct values are in the range?",
+      "answer": 3,
+      "explanation": "The outputs are 8, 5, 8 and 6. The range is {5, 6, 8}, which has three values."
+    },
+    "review": {
+      "title": "Read the output in each pair",
+      "teacher": "Ask the student to mark the second coordinate of each point. Check that repeated outputs count once in the range.",
+      "step": {
+        "prompt": "The ordered pair (−2, 11) gives an input and its output. What is the output?",
+        "answer": 11,
+        "hint": "Read the second coordinate.",
+        "explanation": "The first coordinate is the input −2. The output is 11."
+      },
+      "retry": {
+        "prompt": "A mapping has arrows 0 → 9, 1 → 7, 2 → 7 and 3 → 9. How many distinct outputs does it have?",
+        "answer": 2,
+        "hint": "List each arrow destination once.",
+        "explanation": "The arrows end at 7 and 9. These are two distinct outputs."
+      }
+    }
+  },
+  "module-3-lesson-2": {
+    "title": "Functions",
+    "paper": {
+      "prompt": "Compare the relations A = {(1, 5), (2, 7), (3, 7)} and B = {(1, 5), (1, 7), (3, 7)}. Which defines a function of the first coordinate? Explain. For f(t) = 2t + 3, simplify f(k − 1).",
+      "solution": "A gives one output to each input. The repeated 7 is allowed. B gives both 5 and 7 to input 1, so B fails the function test. Substitute the whole input to get f(k − 1) = 2(k − 1) + 3 = 2k + 1.",
+      "criteria": "Check that the decision uses repeated inputs. The factor 2 must multiply both terms of k − 1."
+    },
+    "checkpoint": {
+      "prompt": "For f(x) = x² − 3x, find f(−4).",
+      "answer": 28,
+      "explanation": "Use the input in both terms. Then f(−4) = (−4)² − 3(−4) = 16 + 12 = 28."
+    },
+    "review": {
+      "title": "Replace every copy of the input",
+      "teacher": "Ask the student to circle each input symbol. Check that the negative sign stays inside the parentheses when squaring.",
+      "step": {
+        "prompt": "For g(t) = t², find g(−5).",
+        "answer": 25,
+        "hint": "Square the whole input, including its sign.",
+        "explanation": "The product (−5)(−5) is 25."
+      },
+      "retry": {
+        "prompt": "For h(n) = n² + 4n, find h(−2).",
+        "answer": -4,
+        "hint": "Substitute the signed input twice. Evaluate the power and the product separately.",
+        "explanation": "The value is (−2)² + 4(−2) = 4 − 8 = −4."
+      }
+    }
+  },
+  "module-3-lesson-3": {
+    "title": "Linearity and Continuity of Graphs",
+    "paper": {
+      "prompt": "A cable costs 1.5 dollars per meter plus a 4 dollar cutting fee. Buy any length from 1 to 8 meters. Graph the cost C for length x. Explain whether the graph is continuous and linear. Write the equation in standard form with integer coefficients.",
+      "solution": "The rule is C = 1.5x + 4. Draw a segment from (1, 5.5) to (8, 16) with both endpoints included. Every intermediate length is possible, so the graph is continuous. The rate stays 1.5 dollars per meter, so it is linear. Multiply by 2 and rearrange to get 3x − 2C = −8.",
+      "criteria": "Check the full segment and the constant rate separately. The cutting fee also doubles when the equation is multiplied by 2."
+    },
+    "checkpoint": {
+      "prompt": "A linear function contains the pairs (1, 4), (3, 10) and (6, y). Find the missing output y.",
+      "answer": 19,
+      "explanation": "The output increases by 6 over two input units. The next input change is 3. Add 3 × 3 to 10 to get 19."
+    },
+    "review": {
+      "title": "Compare changes over equal input steps",
+      "teacher": "Ask the student to label the input gaps. Check the output change per input unit before using a different gap.",
+      "step": {
+        "prompt": "In a linear table, x increases by 4 and y increases by 20. How much does y increase per unit of x?",
+        "answer": 5,
+        "hint": "Divide the change in output by the change in input.",
+        "explanation": "The increase per input unit is 20/4 = 5."
+      },
+      "retry": {
+        "prompt": "The points (−2, 17), (1, 11) and (5, z) lie on one line. Find z.",
+        "answer": 3,
+        "hint": "Find the signed change per input unit. Apply it over the last input gap.",
+        "explanation": "The output falls by 6 over 3 units. The next 4 units lower it by 8. Thus z = 11 − 8 = 3."
+      }
+    }
+  },
+  "module-3-lesson-4": {
+    "title": "Intercepts of Graphs",
+    "paper": {
+      "prompt": "The temperature T in °C follows T = 9 − 3t for 0 ≤ t ≤ 5 hours. Sketch the graph. Label and interpret both intercepts. State when the temperature is negative.",
+      "solution": "Draw the segment from (0, 9) to (5, −6). The vertical intercept shows a starting temperature of 9 °C. Set 9 − 3t = 0 to get the horizontal intercept (3, 0). After 3 hours the temperature passes below zero. It is negative for 3 < t ≤ 5.",
+      "criteria": "Check the axes and units. Exclude hour 3 from the negative interval because the temperature is zero then."
+    },
+    "checkpoint": {
+      "prompt": "Find the x-coordinate of the x-intercept of y = 4x − 28.",
+      "answer": 7,
+      "explanation": "At the x-intercept, y = 0. Solve 4x − 28 = 0 to get x = 7."
+    },
+    "review": {
+      "title": "Set the output equal to zero",
+      "teacher": "Ask the student to mark a point on the horizontal axis. Check which coordinate is zero before solving.",
+      "step": {
+        "prompt": "What is the y-coordinate of every point on the x-axis?",
+        "answer": 0,
+        "hint": "Think about the vertical distance from the horizontal axis.",
+        "explanation": "Points on the x-axis have the form (x, 0)."
+      },
+      "retry": {
+        "prompt": "Find the zero of f(t) = 18 + 3t.",
+        "answer": -6,
+        "hint": "Set f(t) equal to the output at the horizontal intercept.",
+        "explanation": "Solve 18 + 3t = 0. Then 3t = −18, so t = −6."
+      }
+    }
+  },
+  "module-3-lesson-5": {
+    "title": "Shapes of Graphs",
+    "paper": {
+      "prompt": "Connect (−4, 1), (−2, 5), (0, 2), (2, 5) and (4, 1) in order with segments. Give the line of symmetry. Use open intervals for increases and decreases. Find the interior local minimum and the absolute minimum.",
+      "solution": "Reflection across x = 0 pairs the outer points and fixes (0, 2). The graph increases on (−4, −2) and (0, 2). It decreases on (−2, 0) and (2, 4). The interior local minimum is 2 at x = 0. The absolute minimum is 1 at x = −4 and x = 4.",
+      "criteria": "Look for both rising and both falling intervals. Compare the middle valley with the endpoints before naming the absolute minimum."
+    },
+    "checkpoint": {
+      "prompt": "A graph consists of segments joining (−5, 1), (−1, 7) and (4, 2) in order. At which x-value does its maximum occur?",
+      "answer": -1,
+      "explanation": "The graph rises to a height of 7 and then falls. The highest point has x-coordinate −1."
+    },
+    "review": {
+      "title": "Separate a turning point from its height",
+      "teacher": "Ask the student to mark the change in direction. Check whether the question asks for the input or output there.",
+      "step": {
+        "prompt": "What is the x-coordinate of the point (6, −9)?",
+        "answer": 6,
+        "hint": "Find the horizontal coordinate.",
+        "explanation": "The first coordinate gives the horizontal position, 6."
+      },
+      "retry": {
+        "prompt": "The graph joins (0, −4), (3, 8), (5, 2) and (9, 6) with segments. At which x-value does the absolute maximum occur?",
+        "answer": 3,
+        "hint": "Compare the heights of all four points. Then read the input at the highest point.",
+        "explanation": "Each segment stays between its endpoint heights. The greatest height is 8 at x = 3."
+      }
+    }
+  },
+  "module-3-lesson-6": {
+    "title": "Sketching Graphs and Comparing Functions",
+    "paper": {
+      "prompt": "Two runners move at constant speeds for 10 seconds. Runner A starts 12 m from the start line and moves away at 3 m/s. Runner B starts at the line and moves in the same direction at 5 m/s. Graph both distances. When are the runners together? Explain who leads before and after.",
+      "solution": "Use time t in seconds. The distances in meters are A(t) = 12 + 3t and B(t) = 5t. Draw segments from (0, 12) to (10, 42) and from (0, 0) to (10, 50). Solve 12 + 3t = 5t to get t = 6. Both are at 30 m then. A leads before 6 s. B leads after 6 s.",
+      "criteria": "Check both starting distances, rates, and the intersection. The greater speed alone does not establish who leads at the start."
+    },
+    "checkpoint": {
+      "prompt": "A taxi charges 8 dollars plus 2 dollars per kilometer. A second taxi charges 4 dollars per kilometer with no fixed fee. At what distance in kilometers are the costs equal?",
+      "answer": 4,
+      "explanation": "Solve 8 + 2d = 4d. The extra 2 dollars per kilometer covers the 8 dollar difference in 4 km."
+    },
+    "review": {
+      "title": "Compare the rates of change",
+      "teacher": "Ask the student to label each starting value and rate. Check how much the gap changes in one unit.",
+      "step": {
+        "prompt": "One plant grows 11 mm each week. Another grows 6 mm each week. How many more millimeters does the first plant grow per week?",
+        "answer": 5,
+        "hint": "Compare growth over the same time interval.",
+        "explanation": "The weekly difference is 11 − 6 = 5 mm."
+      },
+      "retry": {
+        "prompt": "A print shop pays 21 dollars for setup and 2 dollars per poster. It sells each poster for 5 dollars. How many posters must it sell for revenue to equal cost? Assume it prints only the posters it sells.",
+        "answer": 7,
+        "hint": "Write revenue and cost for the same number of posters. Set the two expressions equal.",
+        "explanation": "Solve 5n = 21 + 2n. Then 3n = 21. At 7 posters both amounts are 35 dollars."
+      }
+    }
+  },
+  "module-4-lesson-1": {
+    "title": "Graphing Linear Functions",
+    "paper": {
+      "prompt": "A workshop spends exactly 36 dollars on ink at 3 dollars per bottle and paper at 4 dollars per pack. Graph 3x + 4y = 36. Label both intercepts in context. Show one purchase that uses both items.",
+      "solution": "Put bottles on the x-axis and packs on the y-axis. At y = 0, x = 12. At x = 0, y = 9. Draw the line through (12, 0) and (0, 9). The intercepts represent 12 bottles only or 9 packs only. A purchase of 4 bottles and 6 packs costs 12 + 24 = 36 dollars.",
+      "criteria": "Check the intercept labels. Accept any positive whole-number pair on the line for the mixed purchase. Fractional packages cannot count."
+    },
+    "checkpoint": {
+      "prompt": "Graph 2x + 3y = 18 using both intercepts. Enter the y-coordinate of the vertical intercept.",
+      "answer": 6,
+      "explanation": "Set x = 0 to get 3y = 18, so y = 6. The line also passes through (9, 0)."
+    },
+    "review": {
+      "title": "Find the point on the vertical axis",
+      "teacher": "Ask the student to put a point on the y-axis. Check that x is zero before dividing by the coefficient of y.",
+      "step": {
+        "prompt": "For y = 7x − 4, find the output at x = 0.",
+        "answer": -4,
+        "hint": "Replace x with zero. Keep the constant term.",
+        "explanation": "The product 7 × 0 vanishes, leaving y = −4."
+      },
+      "retry": {
+        "prompt": "Graph 5x − 2y = 16 from its intercepts. Enter the y-coordinate where the graph crosses the y-axis.",
+        "answer": -8,
+        "hint": "At the vertical axis, set the horizontal coordinate to zero. Keep the sign on the y term.",
+        "explanation": "When x = 0, −2y = 16, so y = −8. The other intercept is (3.2, 0)."
+      }
+    }
+  },
+  "module-4-lesson-2": {
+    "title": "Rate of Change and Slope",
+    "paper": {
+      "prompt": "A barrel contains 64 L at 2 minutes, 49 L at 5 minutes and 24 L at 10 minutes. Calculate both rates of change. Decide if the readings fit one line. Interpret the sign and give units.",
+      "solution": "From 2 to 5 minutes the rate is (49 − 64)/(5 − 2) = −5 L/min. From 5 to 10 minutes it is (24 − 49)/(10 − 5) = −5 L/min. Both rates agree. One line fits all three readings. The volume decreases by 5 L per minute.",
+      "criteria": "Check each time gap separately. Comparing the volume changes alone misses the unequal time gaps."
+    },
+    "checkpoint": {
+      "prompt": "Find the slope of the line through (−2, 13) and (4, 1).",
+      "answer": -2,
+      "explanation": "Use the same point order for both differences. The slope is (1 − 13)/(4 − (−2)) = −12/6 = −2."
+    },
+    "review": {
+      "title": "Keep both changes in the same order",
+      "teacher": "Ask the student to draw an arrow from the first point to the second. Check that both differences follow the arrow.",
+      "step": {
+        "prompt": "As a point moves from (−6, 2) to (3, 7), what is the signed change in x?",
+        "answer": 9,
+        "hint": "Subtract the starting x-coordinate from the final one.",
+        "explanation": "The change is 3 − (−6) = 9."
+      },
+      "retry": {
+        "prompt": "Find the slope of the line through (5, 8) and (−3, −4).",
+        "answer": 1.5,
+        "hint": "Divide the signed change in y by the signed change in x. Keep the same point order.",
+        "explanation": "The slope is (−4 − 8)/(−3 − 5) = −12/(−8) = 1.5."
+      }
+    }
+  },
+  "module-4-lesson-3": {
+    "title": "Slope-Intercept Form",
+    "paper": {
+      "prompt": "A container holds V liters after t minutes. Its rule is 6t + 2V = 48. Write the rule in slope-intercept form. Interpret the slope and intercept. Graph it from the start until the container is empty.",
+      "solution": "Subtract 6t and divide by 2 to get V = −3t + 24. It starts with 24 L and loses 3 L each minute. Put time on the horizontal axis. Join (0, 24) and (8, 0) because 24/3 = 8.",
+      "criteria": "Check the sign of the rate and the time when the container is empty. Both terms on the right must be divided by 2."
+    },
+    "checkpoint": {
+      "prompt": "Rewrite 12x + 4y = 28 as y = mx + b. What is m?",
+      "answer": -3,
+      "explanation": "Subtract 12x and divide by 4 to get y = −3x + 7. The slope is −3."
+    },
+    "review": {
+      "title": "Isolate the output variable",
+      "teacher": "Ask the student to move the x term first. Check that the coefficient of y divides both terms.",
+      "step": {
+        "prompt": "In 5y = 20x + 15, what is the coefficient of x after you solve for y?",
+        "answer": 4,
+        "hint": "Divide the x term by the coefficient of y.",
+        "explanation": "Division by 5 gives y = 4x + 3. The coefficient of x is 4."
+      },
+      "retry": {
+        "prompt": "Rewrite 3x − 6y = 12 in slope-intercept form. Enter the slope.",
+        "answer": 0.5,
+        "hint": "Move the x term. Divide by the signed coefficient of y.",
+        "explanation": "The equation becomes −6y = −3x + 12. Division gives y = 0.5x − 2. The slope is 0.5."
+      }
+    }
+  },
+  "module-4-lesson-4": {
+    "title": "Transformations of Linear Functions",
+    "paper": {
+      "prompt": "Start with f(x) = x. Shift the graph 3 units right. Then stretch it vertically by a factor of 2. Write the new rule and sketch it. Compare the graph with a vertical stretch by 2 followed by a shift 3 units down.",
+      "solution": "A shift right gives f(x − 3) = x − 3. Stretching gives y = 2(x − 3) = 2x − 6. Draw the line through (0, −6) and (3, 0). A stretch followed by the downward shift gives y = 2x − 3. Its line is parallel to the first and 3 units higher.",
+      "criteria": "Check the input change for a right shift. A downward shift subtracts from the output. Mixing these rules gives the wrong intercept."
+    },
+    "checkpoint": {
+      "prompt": "Shift f(x) = 2x right by 4 units to make g. Find g(1).",
+      "answer": -6,
+      "explanation": "A right shift replaces x with x − 4. Thus g(1) = 2(1 − 4) = −6."
+    },
+    "review": {
+      "title": "Adjust the input for a horizontal shift",
+      "teacher": "Ask the student to trace one point to its new position. Check the input in the original rule before applying its multiplier.",
+      "step": {
+        "prompt": "The point (−3, 5) moves 7 units right. What is its new x-coordinate?",
+        "answer": 4,
+        "hint": "Moving right adds the shift to the original horizontal coordinate.",
+        "explanation": "The new coordinate is −3 + 7 = 4."
+      },
+      "retry": {
+        "prompt": "Shift f(x) = −3x left by 2 units to make h. Find h(3).",
+        "answer": -15,
+        "hint": "For a left shift, use a larger input in the original rule.",
+        "explanation": "The rule is h(x) = −3(x + 2). Therefore h(3) = −3(5) = −15."
+      }
+    }
+  },
+  "module-4-lesson-5": {
+    "title": "Arithmetic Sequences",
+    "paper": {
+      "prompt": "A hall has 16 seats in row 1. Each new row has 3 more seats. Write a formula for row n. Explain the number of increases. Find the number of seats in row 18.",
+      "solution": "Row 1 needs no increase. From row 1 to row n there are n − 1 increases. Thus aₙ = 16 + 3(n − 1). Row 18 has 16 + 3(17) = 67 seats.",
+      "criteria": "Check that row 1 gives 16. Adding 3 a total of n times shifts every count by one row."
+    },
+    "checkpoint": {
+      "prompt": "An arithmetic sequence starts 31, 27, 23. What is term 10?",
+      "answer": -5,
+      "explanation": "The common difference is −4. Nine changes give 31 + 9(−4) = −5."
+    },
+    "review": {
+      "title": "Use the signed common difference",
+      "teacher": "Ask the student to subtract each term from the next. Check the number of gaps from the first term to the requested term.",
+      "step": {
+        "prompt": "What is the common difference of the arithmetic sequence 12, 5, −2, −9?",
+        "answer": -7,
+        "hint": "Subtract a term from its immediate successor.",
+        "explanation": "The difference is 5 − 12 = −7. The next change is −2 − 5 = −7."
+      },
+      "retry": {
+        "prompt": "An arithmetic sequence starts −11, −5, 1. Find term 8.",
+        "answer": 31,
+        "hint": "Count the increases after term 1. Multiply that count by the common difference.",
+        "explanation": "The common difference is 6. The eighth term is −11 + 7 × 6 = 31."
+      }
+    }
+  },
+  "module-4-lesson-6": {
+    "title": "Piecewise and Step Functions",
+    "paper": {
+      "prompt": "A printer charges 2 dollars for each started group of 10 pages. Write a rule for printing 1 to 30 whole pages. Sketch the graph. Give the domain and range. Explain the prices at 10 and 11 pages.",
+      "solution": "Let n count pages. The price is 2 dollars for 1 ≤ n ≤ 10, 4 dollars for 11 ≤ n ≤ 20 and 6 dollars for 21 ≤ n ≤ 30. Plot separate points at each integer page count. The domain is the integers 1 through 30. The range is {2, 4, 6} dollars. Page 11 starts a new group, so the price rises from 2 to 4 dollars.",
+      "criteria": "Check which group includes each multiple of 10. A connected segment would allow a fractional page count."
+    },
+    "checkpoint": {
+      "prompt": "The rule is f(x) = x + 7 for x < 3 and f(x) = 2x − 1 for x ≥ 3. Find f(3).",
+      "answer": 5,
+      "explanation": "The second condition includes 3. Substitute to get 2(3) − 1 = 5."
+    },
+    "review": {
+      "title": "Select the rule that includes the boundary",
+      "teacher": "Ask the student to underline the equality part of the correct inequality. Check the chosen rule before substitution.",
+      "step": {
+        "prompt": "Which number is the least integer in the interval 7 < x ≤ 12?",
+        "answer": 8,
+        "hint": "The left endpoint is excluded. Move to the next integer.",
+        "explanation": "The number 7 fails the strict inequality. The next integer, 8, satisfies both bounds."
+      },
+      "retry": {
+        "prompt": "The rule is g(t) = 4 − t for t ≤ −2 and g(t) = t + 3 for t > −2. Find g(−2).",
+        "answer": 6,
+        "hint": "Test the input against the two conditions. Use only the rule that allows equality there.",
+        "explanation": "The first rule includes −2. It gives 4 − (−2) = 6."
+      }
+    }
+  },
+  "module-4-lesson-7": {
+    "title": "Absolute Value Functions",
+    "paper": {
+      "prompt": "An absolute value graph has vertex (2, 7) and passes through (5, 1). Write a rule in the form y = a|x − h| + k. Sketch both rays. State the domain and range.",
+      "solution": "Use y = a|x − 2| + 7. The point gives 1 = 3a + 7, so a = −2. The rule is y = −2|x − 2| + 7. Draw downward rays from (2, 7) through (5, 1) and (−1, 1). All real x are allowed. The range is y ≤ 7.",
+      "criteria": "Check the vertex and a point on each ray. A positive multiplier would place the given point above the vertex."
+    },
+    "checkpoint": {
+      "prompt": "For y = 3|x + 4| − 5, what is the x-coordinate of the vertex?",
+      "answer": -4,
+      "explanation": "The absolute value reaches zero when x + 4 = 0. The vertex is (−4, −5)."
+    },
+    "review": {
+      "title": "Set the expression inside the bars to zero",
+      "teacher": "Ask the student to mark the input where the two rays meet. Check it in the inner expression.",
+      "step": {
+        "prompt": "What value of x makes x − 7 equal to zero?",
+        "answer": 7,
+        "hint": "Undo the subtraction.",
+        "explanation": "Add 7 to both sides of x − 7 = 0. This gives x = 7."
+      },
+      "retry": {
+        "prompt": "For y = −2|x − 3| + 6, what is the x-coordinate of the vertex?",
+        "answer": 3,
+        "hint": "A reflection changes the direction of the rays. Find where the term inside the bars is zero.",
+        "explanation": "The equation x − 3 = 0 gives x = 3. The vertex is (3, 6)."
+      }
+    }
+  },
+  "module-5-lesson-1": {
+    "title": "Writing Equations in Slope-Intercept Form",
+    "paper": {
+      "prompt": "A repair shop charges a fixed fee plus a constant hourly rate. It charges 58 dollars for 2 hours and 103 dollars for 5 hours. Write the cost in slope-intercept form. Interpret both numbers. Does 7 hours for 140 dollars fit the rule?",
+      "solution": "The rate is (103 − 58)/(5 − 2) = 15 dollars per hour. The fixed fee is 58 − 15(2) = 28 dollars. Thus C = 15h + 28 for h hours. At 7 hours, C = 105 + 28 = 133 dollars. A charge of 140 dollars does not fit.",
+      "criteria": "Check that the rule gives both quoted prices. The price for two hours includes the fixed fee and two hours of work."
+    },
+    "checkpoint": {
+      "prompt": "A line has slope −3 and passes through (4, 5). Write it as y = mx + b. Enter b.",
+      "answer": 17,
+      "explanation": "Substitute the point to get 5 = −3(4) + b. Add 12 to get b = 17."
+    },
+    "review": {
+      "title": "Use a known point to find the intercept",
+      "teacher": "Ask the student to write y = mx + b with the point and slope. Check the signed product before isolating b.",
+      "step": {
+        "prompt": "If m = −4 and x = 3, what is the value of mx?",
+        "answer": -12,
+        "hint": "Multiply the two signed factors.",
+        "explanation": "A negative factor times a positive factor gives −4 × 3 = −12."
+      },
+      "retry": {
+        "prompt": "A line of slope 2.5 passes through (−2, 3). Write y = mx + b and enter b.",
+        "answer": 8,
+        "hint": "Use the given point for x and y. Subtract mx from y.",
+        "explanation": "The point gives 3 = 2.5(−2) + b. Thus 3 = −5 + b and b = 8."
+      }
+    }
+  },
+  "module-5-lesson-2": {
+    "title": "Writing Equations in Standard and Point-Slope Forms",
+    "paper": {
+      "prompt": "Write the equation of the line through (4, −1) perpendicular to y = (2/3)x + 5. Give point-slope form and standard form with integer coefficients. Verify the point and the slope.",
+      "solution": "The perpendicular slope is −3/2 because (2/3)(−3/2) = −1. Point-slope form is y + 1 = (−3/2)(x − 4). Multiply by 2 to get 2y + 2 = −3x + 12. Standard form is 3x + 2y = 10. The point gives 12 − 2 = 10.",
+      "criteria": "Check the negative reciprocal, both coordinate signs and equivalent equations. A slope of −2/3 changes only the sign."
+    },
+    "checkpoint": {
+      "prompt": "The line through (3, 4) has slope 2. Write it as 2x − y = C. Find C.",
+      "answer": 2,
+      "explanation": "Point-slope form gives y − 4 = 2(x − 3). Rearranging gives 2x − y = 2."
+    },
+    "review": {
+      "title": "Substitute both point coordinates",
+      "teacher": "Ask the student to label x and y in the given point. Check the sign before each substituted number.",
+      "step": {
+        "prompt": "At the point (−2, 5), find 3x + y.",
+        "answer": -1,
+        "hint": "Use the horizontal coordinate for x. Keep its negative sign.",
+        "explanation": "Substitution gives 3(−2) + 5 = −1."
+      },
+      "retry": {
+        "prompt": "A line has slope −4 and passes through (−1, 7). Write it as 4x + y = C. Find C.",
+        "answer": 3,
+        "hint": "Substitute the point into the standard form and verify the slope.",
+        "explanation": "The equation y − 7 = −4(x + 1) becomes 4x + y = 3. The point gives −4 + 7 = 3."
+      }
+    }
+  },
+  "module-5-lesson-3": {
+    "title": "Scatter Plots and Lines of Fit",
+    "paper": {
+      "prompt": "Plot (1, 6), (2, 7), (3, 11), (4, 11) and (5, 15). Describe the association. Use (1, 5) and (5, 15) to draw a line of fit. Write its equation. Which prediction needs more caution, at x = 3 or at x = 20? Explain.",
+      "solution": "The points generally rise from left to right. The fit line has slope (15 − 5)/(5 − 1) = 2.5 and intercept 5 − 2.5 = 2.5. Use y = 2.5x + 2.5. It predicts 10 at x = 3 and 52.5 at x = 20. The latter extends far beyond the observed inputs 1 through 5. The trend may change.",
+      "criteria": "Check all five data points and the two specified points on the line. A fitted line need not pass through every observation. Identify the extrapolation."
+    },
+    "checkpoint": {
+      "prompt": "A line of fit passes through (2, 9) and (6, 21). What output does it predict at x = 5?",
+      "answer": 18,
+      "explanation": "The slope is (21 − 9)/(6 − 2) = 3. From x = 2 to x = 5, the predicted output rises by 9 to 18."
+    },
+    "review": {
+      "title": "Read a change along the fitted line",
+      "teacher": "Ask the student to mark two points on the line. Check the rate before moving to the requested input.",
+      "step": {
+        "prompt": "A fitted line passes through (1, 14) and (4, 8). What is its slope?",
+        "answer": -2,
+        "hint": "Divide the change in output by the change in input.",
+        "explanation": "The slope is (8 − 14)/(4 − 1) = −6/3 = −2."
+      },
+      "retry": {
+        "prompt": "A line of fit passes through (0, 30) and (8, 14). What output does it predict for x = 7?",
+        "answer": 16,
+        "hint": "Find the rate along the line. Start from its vertical intercept.",
+        "explanation": "The rate is (14 − 30)/8 = −2. The prediction is 30 − 2(7) = 16."
+      }
+    }
+  },
+  "module-5-lesson-4": {
+    "title": "Correlation and Causation",
+    "paper": {
+      "prompt": "A park records daily pairs of ice cream sales and pool visits. The pairs are (12, 40), (20, 65), (25, 60), (32, 88) and (36, 96). Draw a scatter plot. Does this show that selling more ice cream causes more pool visits? Give a possible lurking variable and explain.",
+      "solution": "Put sales on the horizontal axis and visits on the vertical axis. Plot the five separate points. The pattern rises overall despite the drop from 65 to 60. This positive association alone cannot show causation. Hot weather could increase demand for ice cream and also attract swimmers.",
+      "criteria": "Check the overall trend and the limit of the causal claim. Accept another plausible variable only if the explanation connects it to both quantities."
+    },
+    "checkpoint": {
+      "prompt": "A shop records pairs of outdoor temperature in °C and hot drinks sold. The pairs are (4, 51), (8, 43), (12, 45) and (16, 30). How many consecutive changes show fewer sales as the temperature rises?",
+      "answer": 2,
+      "explanation": "Sales fall from 51 to 43 and from 45 to 30. Two changes follow the negative trend. These observations alone cannot prove a cause."
+    },
+    "review": {
+      "title": "Check the direction of paired changes",
+      "teacher": "Ask the student to order the pairs by the first variable. Check the direction of each change and ask what else might explain the trend.",
+      "step": {
+        "prompt": "A market records 18 sales on a cool day and 31 sales on a warmer day. By how many sales did the count increase?",
+        "answer": 13,
+        "hint": "Subtract the earlier count from the later count.",
+        "explanation": "The increase is 31 − 18 = 13 sales. A difference alone cannot identify its cause."
+      },
+      "retry": {
+        "prompt": "The pairs of hours of sunshine and bike rentals are (1, 6), (2, 9), (3, 8), (4, 12) and (5, 15). How many consecutive changes show both quantities increasing?",
+        "answer": 3,
+        "hint": "Compare neighboring pairs from left to right. Count a rise only when both coordinates increase.",
+        "explanation": "Rentals rise from 6 to 9, 8 to 12 and 12 to 15. Three changes agree with the positive trend. This count cannot establish causation."
+      }
+    }
+  },
+  "module-5-lesson-5": {
+    "title": "Linear Regression",
+    "paper": {
+      "prompt": "Use a calculator to fit a least-squares line to (1, 7), (2, 7), (3, 9), (4, 13) and (5, 19). Give r to two decimal places. Plot the residuals against x. Does r alone show that a line fits well? Explain.",
+      "solution": "Linear regression gives ŷ = 3x + 2 and r ≈ 0.93. The predictions are 5, 8, 11, 14 and 17. Subtract them from the observations. Plot (1, 2), (2, −1), (3, −2), (4, −1) and (5, 2). The residuals are positive at both ends and negative in the middle. This curved pattern raises doubt about a line despite a strong positive correlation.",
+      "criteria": "Check the equation, rounded r and five signed residuals. A high correlation alone can hide a curved pattern."
+    },
+    "checkpoint": {
+      "prompt": "A regression line predicts y = 4x + 7. The observed point is (5, 24). What is the residual?",
+      "answer": -3,
+      "explanation": "At x = 5 the prediction is 27. Subtract the prediction from the observation to get 24 − 27 = −3."
+    },
+    "review": {
+      "title": "Subtract the prediction from the observation",
+      "teacher": "Ask the student to label the observed and predicted values. Check that a point above the line gives a positive residual.",
+      "step": {
+        "prompt": "A model predicts 32 kg. The measured mass is 37 kg. Find the residual in kilograms.",
+        "answer": 5,
+        "hint": "Start with the measured mass. Subtract the model value.",
+        "explanation": "The residual is 37 − 32 = 5 kg."
+      },
+      "retry": {
+        "prompt": "A regression line predicts y = 36 − 2x. The observed point is (6, 31). Find the residual.",
+        "answer": 7,
+        "hint": "Evaluate the model at the given input. Then subtract the prediction from the observed output.",
+        "explanation": "The prediction is 36 − 2(6) = 24. The residual is 31 − 24 = 7."
+      }
+    }
+  },
+  "module-5-lesson-6": {
+    "title": "Inverses of Linear Functions",
+    "paper": {
+      "prompt": "A machine cuts 3 cm from each end of a strip. All lengths are in centimeters. The remaining length is f(x) = x − 6 for original lengths x ≥ 6. Find the inverse and its domain. Explain how to graph it. Check both rules for a strip that starts at 20 cm.",
+      "solution": "From y = x − 6, solve x = y + 6. Thus f⁻¹(x) = x + 6 with x ≥ 0. The input to the inverse is the remaining length. Reflect the original ray across y = x. The endpoint (6, 0) becomes (0, 6). A 20 cm strip leaves 14 cm, and 14 + 6 gives 20 cm again.",
+      "criteria": "Check the new domain and the reflected endpoint. The inverse must restore the lost length at both ends."
+    },
+    "checkpoint": {
+      "prompt": "If f(x) = 3x − 7, find f⁻¹(14).",
+      "answer": 7,
+      "explanation": "Find the input that gives 14. Solve 3x − 7 = 14 to get x = 7."
+    },
+    "review": {
+      "title": "Find the input for a known output",
+      "teacher": "Ask the student to swap the coordinates of one input-output pair. Check the recovered input in the original rule.",
+      "step": {
+        "prompt": "A function with an inverse maps 9 to 22. What value does its inverse assign to 22?",
+        "answer": 9,
+        "hint": "The inverse reverses the direction of the mapping.",
+        "explanation": "The pair (9, 22) becomes (22, 9). The new output is 9."
+      },
+      "retry": {
+        "prompt": "If g(t) = 18 − 4t, find g⁻¹(30).",
+        "answer": -3,
+        "hint": "Set the original output equal to 30 and solve for its input.",
+        "explanation": "Solve 18 − 4t = 30. This gives −4t = 12 and t = −3. Substitution gives 30."
+      }
+    }
+  },
+  "module-6-lesson-1": {
+    "title": "Solving One-Step Inequalities",
+    "paper": {
+      "prompt": "A lift descends at 4 meters per minute. Its change in height must stay above −36 meters. Let t be the elapsed time in minutes. Write and solve an inequality. Graph the possible times. Explain the endpoints.",
+      "solution": "The change is −4t meters. Solve −4t > −36. Division by −4 reverses the inequality, so t < 9. Time starts at 0. Draw a closed point at 0 and an open point at 9. Shade between them. At 9 minutes the change equals −36 meters.",
+      "criteria": "Check for 0 ≤ t < 9 and matching endpoints. If the graph extends to the right of 9, ask the student to test 10 minutes."
+    },
+    "checkpoint": {
+      "prompt": "What is the greatest integer x that satisfies −5x ≥ −35?",
+      "answer": 7,
+      "explanation": "Divide by −5 and reverse the inequality. The solution is x ≤ 7. Equality includes 7."
+    },
+    "review": {
+      "title": "Reverse the inequality when you divide by a negative number",
+      "teacher": "Ask the student to compare two products with the same negative factor. Check the order before and after multiplication.",
+      "step": {
+        "prompt": "What is the greater numerical value of the two products −3 × 2 and −3 × 5?",
+        "answer": -6,
+        "hint": "Compare the positions of the products on a number line.",
+        "explanation": "The products are −6 and −15. The greater value is −6 because it lies farther right."
+      },
+      "retry": {
+        "prompt": "What is the least integer n that satisfies −6n < −24?",
+        "answer": 5,
+        "hint": "Divide by the negative coefficient. Check whether the endpoint is allowed.",
+        "explanation": "Division by −6 gives n > 4. The first integer above 4 is 5."
+      }
+    }
+  },
+  "module-6-lesson-2": {
+    "title": "Solving Multi-Step Inequalities",
+    "paper": {
+      "prompt": "Solve 2(3x − 4) + 5 ≤ 6x − 1. Then replace ≤ with > and solve again. Explain what happens when the variable terms cancel.",
+      "solution": "Expand the left side to get 6x − 8 + 5 = 6x − 3. Subtract 6x from both sides. The statement −3 ≤ −1 is always true, so all real numbers work. The statement −3 > −1 is false, so the second inequality has no solution.",
+      "criteria": "Require both constant comparisons and both solution sets. If the answer is x = 0, ask which values of x can change either comparison."
+    },
+    "checkpoint": {
+      "prompt": "Find the greatest integer x that satisfies 4(x − 2) + 3 ≤ 2x + 13.",
+      "answer": 9,
+      "explanation": "Expand to get 4x − 5 ≤ 2x + 13. Subtract 2x and add 5. Then 2x ≤ 18, so x ≤ 9."
+    },
+    "review": {
+      "title": "Distribute the factor to both terms",
+      "teacher": "Ask the student to expand the parentheses first. Check the sign of the constant by setting the variable to zero.",
+      "step": {
+        "prompt": "What is the constant term after you expand −3(2x − 5) + 2?",
+        "answer": 17,
+        "hint": "Multiply both terms in the parentheses by −3. Combine the constants.",
+        "explanation": "The expression becomes −6x + 15 + 2 = −6x + 17. The constant is 17."
+      },
+      "retry": {
+        "prompt": "Find the least integer t that satisfies 18 − 2(t + 3) < t.",
+        "answer": 5,
+        "hint": "Distribute −2. Gather the variable terms on one side. Check the strict inequality.",
+        "explanation": "Expand to get 12 − 2t < t. Add 2t to get 12 < 3t, so t > 4. The least integer is 5."
+      }
+    }
+  },
+  "module-6-lesson-3": {
+    "title": "Solving Compound Inequalities",
+    "paper": {
+      "prompt": "A scanner accepts a package if its mass m is at least 2 kilograms and less than 7 kilograms. Write the conditions for acceptance and rejection. Graph both sets for m ≥ 0.",
+      "solution": "Acceptance requires 2 ≤ m < 7. Shade from a closed point at 2 to an open point at 7. Rejection means 0 ≤ m < 2 or m ≥ 7. Shade from a closed point at 0 to an open point at 2. Shade to the right from a closed point at 7.",
+      "criteria": "Check that each mass belongs to exactly one set. If the rejection graph omits 7, ask whether 7 is less than 7."
+    },
+    "checkpoint": {
+      "prompt": "How many integers x satisfy −7 < 2x + 1 ≤ 5?",
+      "answer": 6,
+      "explanation": "Subtract 1 from all three parts. Divide by 2 to get −4 < x ≤ 2. The integers are −3, −2, −1, 0, 1 and 2."
+    },
+    "review": {
+      "title": "Check both interval endpoints",
+      "teacher": "Ask the student to mark the endpoints and test each one. Count all interior integers. Count an integer endpoint only if its point is closed.",
+      "step": {
+        "prompt": "How many integers are in the interval 3 ≤ x < 7?",
+        "answer": 4,
+        "hint": "Start at the included endpoint. Stop before the open endpoint.",
+        "explanation": "The integers are 3, 4, 5 and 6. The interval contains 4 integers."
+      },
+      "retry": {
+        "prompt": "How many integers n satisfy 1 ≤ 3n − 2 < 10?",
+        "answer": 3,
+        "hint": "Add the same number to all three parts. Then divide each part by the coefficient of n.",
+        "explanation": "Adding 2 gives 3 ≤ 3n < 12. Division by 3 gives 1 ≤ n < 4. The integers are 1, 2 and 3."
+      }
+    }
+  },
+  "module-6-lesson-4": {
+    "title": "Solving Absolute Value Inequalities",
+    "paper": {
+      "prompt": "A part fails inspection if its length L differs from 40 millimeters by more than 1.5 millimeters. Write an absolute value inequality for failure. Solve it for positive lengths. Graph the rejected lengths. Explain whether 38.5 millimeters passes.",
+      "solution": "Failure means |L − 40| > 1.5. Thus L − 40 < −1.5 or L − 40 > 1.5. Shade 0 < L < 38.5 and L > 41.5 with open endpoints. A length of 38.5 millimeters passes because its difference is exactly 1.5 millimeters.",
+      "criteria": "Require two separate intervals with open endpoints. If the student shades between the limits, test a length of 40 millimeters."
+    },
+    "checkpoint": {
+      "prompt": "How many integers x satisfy |2x − 6| ≤ 4?",
+      "answer": 5,
+      "explanation": "Use −4 ≤ 2x − 6 ≤ 4. Add 6 and divide by 2 to get 1 ≤ x ≤ 5. There are 5 integers."
+    },
+    "review": {
+      "title": "Find the two distance limits",
+      "teacher": "Ask the student to mark the center and move the same distance in each direction. Check the endpoints against the original inequality.",
+      "step": {
+        "prompt": "On a number line, two points are 3 units from −5. What is the coordinate of the left point?",
+        "answer": -8,
+        "hint": "Start at the center. Move left by the given distance.",
+        "explanation": "The left point is at −5 − 3 = −8."
+      },
+      "retry": {
+        "prompt": "How many integers n satisfy |3n + 3| < 12?",
+        "answer": 7,
+        "hint": "Write the two strict bounds for 3n + 3. Solve both before counting.",
+        "explanation": "The inequality is −12 < 3n + 3 < 12. Subtract 3 and divide by 3 to get −5 < n < 3. There are 7 integers from −4 through 2."
+      }
+    }
+  },
+  "module-6-lesson-5": {
+    "title": "Graphing Inequalities in Two Variables",
+    "paper": {
+      "prompt": "Two types of cable cost 3 and 2 dollars per meter. Let x and y be the lengths in meters, respectively. The total cost must be less than 18 dollars. Write an inequality. Graph it for nonnegative lengths. Test the pair (4, 3).",
+      "solution": "Use 3x + 2y < 18. Draw a dashed line through (6, 0) and (0, 9). The origin gives 0 < 18. Shade the side with the origin for x ≥ 0 and y ≥ 0. The pair (4, 3) costs 12 + 6 = 18 dollars, so it fails the strict limit.",
+      "criteria": "Check for a dashed boundary and shading toward the origin. If the student accepts (4, 3), ask whether spending exactly 18 dollars is permitted."
+    },
+    "checkpoint": {
+      "prompt": "Graph 2x + 3y ≤ 24. At x = 3, what is the greatest integer y in the shaded region?",
+      "answer": 6,
+      "explanation": "The solid boundary gives 6 + 3y = 24 at x = 3. Shade below the line and include it. Thus y ≤ 6."
+    },
+    "review": {
+      "title": "Test a point on the boundary",
+      "teacher": "Ask the student to substitute the given x into the boundary equation. Check whether equality belongs to the shaded region.",
+      "step": {
+        "prompt": "The line 4x + y = 19 passes through (2, k). What is k?",
+        "answer": 11,
+        "hint": "Use the first coordinate for x. Solve the resulting equation for y.",
+        "explanation": "Substitution gives 8 + k = 19. Thus k = 11."
+      },
+      "retry": {
+        "prompt": "Graph y > 3x − 5. At x = 4, what is the least integer y in the shaded region?",
+        "answer": 8,
+        "hint": "Find the height of the boundary at the given x. Check whether the line is dashed or solid.",
+        "explanation": "At x = 4 the dashed line has height 12 − 5 = 7. The region is above the line. The first integer above 7 is 8."
+      }
+    }
+  },
+  "module-7-lesson-1": {
+    "title": "Graphing Systems of Equations",
+    "paper": {
+      "prompt": "One print shop charges 6 dollars plus 0.50 dollars per poster. Another charges 2 dollars plus 1.50 dollars per poster. Graph both costs. Find the intersection and explain its meaning. Classify the system.",
+      "solution": "Let x count posters and y give cost in dollars. The lines y = 6 + 0.5x and y = 2 + 1.5x start at (0, 6) and (0, 2). For each 2 posters they rise 1 and 3 dollars. They meet at (4, 8). Four posters cost 8 dollars at either shop. The different slopes give one solution. The system is consistent and independent.",
+      "criteria": "Require labeled axes and a point shared by both lines. If the student gives 8 posters, ask which axis represents the count. Only whole poster counts are possible."
+    },
+    "checkpoint": {
+      "prompt": "Graph y = 2x − 1 and y = 8 − x. What is the x-coordinate of their intersection?",
+      "answer": 3,
+      "explanation": "The first line rises 2 units per unit right from (0, −1). The second falls 1 unit per unit right from (0, 8). Both pass through (3, 5). The x-coordinate is 3."
+    },
+    "review": {
+      "title": "Locate the common point",
+      "teacher": "Ask the student to mark the intercept of each line. Check that the proposed intersection gives the same y on both lines.",
+      "step": {
+        "prompt": "A line passes through (0, 2) and has slope 3. What is its y-coordinate at x = 2?",
+        "answer": 8,
+        "hint": "Count the horizontal steps. Multiply that count by the slope to find the rise.",
+        "explanation": "The line rises 2 × 3 = 6 units from height 2. The new height is 8."
+      },
+      "retry": {
+        "prompt": "Graph y = x + 6 and y = −2x. What is the x-coordinate of their intersection?",
+        "answer": -2,
+        "hint": "Plot each vertical intercept. Extend both lines to the left as well as the right.",
+        "explanation": "From (0, 6), move left 2 and down 2. From (0, 0), move left 2 and up 4. Both lines pass through (−2, 4). The x-coordinate is −2."
+      }
+    }
+  },
+  "module-7-lesson-2": {
+    "title": "Substitution",
+    "paper": {
+      "prompt": "A crate contains 34 red and blue parts in total. There are 4 more red parts than twice the number of blue parts. Write a system. Use substitution to find both counts. Check the result.",
+      "solution": "Let r and b count red and blue parts. Then r + b = 34 and r = 2b + 4. Substitute to get 2b + 4 + b = 34. Thus 3b = 30 and b = 10. Then r = 24. The counts sum to 34 and 24 = 2 × 10 + 4.",
+      "criteria": "Require both equations and the substitution step. If the student writes 2(b + 4), ask which quantity the problem doubles."
+    },
+    "checkpoint": {
+      "prompt": "Use substitution to solve y = 3x − 2 and 2x + 4y = 48. What is x?",
+      "answer": 4,
+      "explanation": "Substitute 3x − 2 for y. Then 2x + 4(3x − 2) = 48. This gives 14x − 8 = 48, so x = 4."
+    },
+    "review": {
+      "title": "Substitute the whole expression",
+      "teacher": "Ask the student to put parentheses around the replacement. Check that the outside factor multiplies each term.",
+      "step": {
+        "prompt": "If y = 2x + 5, what is the constant term when you write 3y in terms of x?",
+        "answer": 15,
+        "hint": "Replace y inside parentheses. Distribute the multiplier.",
+        "explanation": "The expression is 3(2x + 5) = 6x + 15. The constant is 15."
+      },
+      "retry": {
+        "prompt": "Use substitution to solve x = 11 − y and 3x + y = 21. What is y?",
+        "answer": 6,
+        "hint": "Replace x in the second equation. Keep the subtraction inside the parentheses.",
+        "explanation": "Substitution gives 3(11 − y) + y = 21. Thus 33 − 2y = 21 and −2y = −12. This gives y = 6."
+      }
+    }
+  },
+  "module-7-lesson-3": {
+    "title": "Elimination Using Addition and Subtraction",
+    "paper": {
+      "prompt": "Two notebooks and three pens cost 16 dollars. Two notebooks and one pen cost 12 dollars. Prices stay the same. Write a system. Explain how subtraction eliminates one price. Find and check both prices.",
+      "solution": "Let n and p be the prices in dollars of one notebook and one pen. Then 2n + 3p = 16 and 2n + p = 12. The notebook costs match, so subtraction leaves 2p = 4. Thus p = 2 and 2n + 2 = 12 gives n = 5. Check 10 + 6 = 16 and 10 + 2 = 12.",
+      "criteria": "Look for subtraction of both sides in the same order. If the student gives 4 dollars per pen, ask how many extra pens cost 4 dollars."
+    },
+    "checkpoint": {
+      "prompt": "Use elimination on 3x + 4y = 11 and 5x − 4y = 13. What is x?",
+      "answer": 3,
+      "explanation": "Add the equations to cancel 4y and −4y. Then 8x = 24, so x = 3."
+    },
+    "review": {
+      "title": "Match the coefficients before elimination",
+      "teacher": "Ask the student to choose addition or subtraction from the signs of the matching terms. Check the signs of all terms after subtraction.",
+      "step": {
+        "prompt": "Subtract 2x − 3y from 2x + 5y. What is the coefficient of y in the result?",
+        "answer": 8,
+        "hint": "Distribute the subtraction sign across the second expression.",
+        "explanation": "The x terms cancel. The coefficient of y is 5 − (−3) = 8."
+      },
+      "retry": {
+        "prompt": "Use elimination on 4x + 2y = 22 and 4x − 3y = −3. What is y?",
+        "answer": 5,
+        "hint": "The x terms have equal coefficients. Subtract the full second equation from the first.",
+        "explanation": "The x terms cancel. The y terms give 2y − (−3y) = 5y. The other side is 22 − (−3) = 25, so y = 5."
+      }
+    }
+  },
+  "module-7-lesson-4": {
+    "title": "Elimination Using Multiplication",
+    "paper": {
+      "prompt": "Solve 2x + 3y = 13 and 3x + 5y = 21 by elimination. Explain your choice of multipliers. Check the ordered pair.",
+      "solution": "Use 6 as the common x coefficient. Multiply the first equation by 3 and the second by 2. This gives 6x + 9y = 39 and 6x + 10y = 42. Subtract the first result from the second to get y = 3. Then 2x + 9 = 13 gives x = 2. Check 4 + 9 = 13 and 6 + 15 = 21.",
+      "criteria": "Accept any valid multipliers that produce (2, 3). Check that each multiplier also applies to the constant on the right."
+    },
+    "checkpoint": {
+      "prompt": "Use multiplication and elimination on 2x + 3y = 14 and 5x + 2y = 24. What is x?",
+      "answer": 4,
+      "explanation": "Multiply the first equation by 2 and the second by 3. Subtract 4x + 6y = 28 from 15x + 6y = 72. Then 11x = 44, so x = 4."
+    },
+    "review": {
+      "title": "Scale both sides of the equation",
+      "teacher": "Ask the student to identify the coefficient to match. Check the new constant by multiplying both sides by the same factor.",
+      "step": {
+        "prompt": "Multiply 3x − 2y = 7 by a number so the x coefficient becomes 12. What is the new right side?",
+        "answer": 28,
+        "hint": "Divide the desired coefficient by the original coefficient. Use that factor on both sides.",
+        "explanation": "The factor is 12 ÷ 3 = 4. The new right side is 4 × 7 = 28."
+      },
+      "retry": {
+        "prompt": "Use multiplication and elimination on 3x + 2y = 19 and 6x − 5y = −7. What is y?",
+        "answer": 5,
+        "hint": "Choose a multiplier for the first equation that makes the x coefficients equal.",
+        "explanation": "Double the first equation to get 6x + 4y = 38. Subtract the second to get 9y = 45. Thus y = 5."
+      }
+    }
+  },
+  "module-7-lesson-5": {
+    "title": "Systems of Inequalities",
+    "paper": {
+      "prompt": "A mixer combines x liters of juice with y liters of water. The batch must contain at least 6 liters and at most 10 liters. Use at least 2 liters of juice. Write and graph the constraints. Find the greatest possible amount of water. Justify your answer.",
+      "solution": "Use 6 ≤ x + y ≤ 10, x ≥ 2 and y ≥ 0. Draw solid boundaries. Shade the region with vertices (2, 4), (2, 8), (10, 0) and (6, 0). Since y ≤ 10 − x and x ≥ 2, water cannot exceed 8 liters. The pair (2, 8) meets every constraint.",
+      "criteria": "Require the overlap of all constraints and a feasible point with 8 liters of water. If the student allows 10 liters of water, check the minimum juice amount."
+    },
+    "checkpoint": {
+      "prompt": "For x = 2, how many integer values of y satisfy both y > x − 1 and 2x + y ≤ 9?",
+      "answer": 4,
+      "explanation": "At x = 2 the conditions are y > 1 and y ≤ 5. The overlap contains 2, 3, 4 and 5. There are 4 values."
+    },
+    "review": {
+      "title": "Find the overlap at a fixed input",
+      "teacher": "Ask the student to use the same x in each inequality. Check both endpoints against both conditions.",
+      "step": {
+        "prompt": "For the inequality 3x + y ≤ 16, what is the greatest possible y at x = 3?",
+        "answer": 7,
+        "hint": "Use the given x in the boundary equation. Check whether equality is allowed.",
+        "explanation": "Substitute to get 9 + y ≤ 16. Thus y ≤ 7, and equality is allowed."
+      },
+      "retry": {
+        "prompt": "For x = 3, how many integer values of y satisfy both y ≥ 2x − 5 and x + y < 10?",
+        "answer": 6,
+        "hint": "Find each bound on y at the stated x. Count only integers in the overlap.",
+        "explanation": "The conditions become y ≥ 1 and y < 7. The integers 1 through 6 satisfy both. There are 6 values."
+      }
+    }
+  },
+  "module-8-lesson-1": {
+    "title": "Exponential Functions",
+    "paper": {
+      "prompt": "At x = 0, 1, 2, 3 the values of model A are 48, 24, 12, 6. The values of model B are 48, 40, 32, 24. One model is linear. The other is exponential. Identify each model and write its rule. Give the domain, range and horizontal asymptote of the exponential model for real inputs.",
+      "solution": "Model A has a constant ratio of 0.5. Its rule is A(x) = 48(0.5)^x. It starts at 48 when x = 0. It decays toward zero and stays positive. Its domain is all real numbers. Its range is y > 0 and its horizontal asymptote is y = 0. Model B has a constant difference of −8, so B(x) = 48 − 8x.",
+      "criteria": "Check for ratios in A and differences in B. If the range includes zero, ask whether a positive number times a power of 0.5 can equal zero."
+    },
+    "checkpoint": {
+      "prompt": "An exponential function has values 81, 27 and 9 at x = 0, 1 and 2. What is its value at x = 3?",
+      "answer": 3,
+      "explanation": "Each unit increase in x divides the output by 3. The next value is 9 ÷ 3 = 3."
+    },
+    "review": {
+      "title": "Compare consecutive outputs",
+      "teacher": "Ask the student to divide each output by the previous output. Check that each pair of inputs has the same spacing.",
+      "step": {
+        "prompt": "A quantity changes from 20 to 15 in one step. What factor multiplies 20 to give 15?",
+        "answer": 0.75,
+        "hint": "Divide the new value by the starting value.",
+        "explanation": "The factor is 15 ÷ 20 = 0.75. Multiplying 20 by 0.75 gives 15."
+      },
+      "retry": {
+        "prompt": "An exponential function has values 12, 18 and 27 at x = 1, 2 and 3. What is its value at x = 4?",
+        "answer": 40.5,
+        "hint": "Compare the ratios for both unit steps. Use the common factor for the next step.",
+        "explanation": "Both 18 ÷ 12 and 27 ÷ 18 equal 1.5. The next value is 27 × 1.5 = 40.5."
+      }
+    }
+  },
+  "module-8-lesson-2": {
+    "title": "Transformations of Exponential Functions",
+    "paper": {
+      "prompt": "Let f(x) = 2^x. A graph has the form g(x) = a f(x − 1) + k. Its horizontal asymptote is y = 4. It passes through (1, 1). Find a and k. Describe the transformations. Sketch g and label a second point.",
+      "solution": "The asymptote gives k = 4. At x = 1, f(0) = 1, so a + 4 = 1 and a = −3. The rule is g(x) = −3 × 2^(x − 1) + 4. Shift right 1, reflect across the x-axis, stretch vertically by 3 and shift up 4. The curve approaches y = 4 from below on the left. It falls through (1, 1) and (2, −2).",
+      "criteria": "Check the reflection, shift directions and the labeled asymptote. If the graph rises, ask the student to compare g(1) and g(2)."
+    },
+    "checkpoint": {
+      "prompt": "Let f(x) = 3^x. Shift its graph right 2 units and up 5 units to get g. What is g(4)?",
+      "answer": 14,
+      "explanation": "The new rule is g(x) = 3^(x − 2) + 5. At x = 4 the value is 3² + 5 = 14."
+    },
+    "review": {
+      "title": "Find the input before the shift",
+      "teacher": "Ask the student to trace a point back to the parent graph. Check that the horizontal change affects the input and the vertical change affects the output.",
+      "step": {
+        "prompt": "A point moves 4 units right to x = 10. What was its original x-coordinate?",
+        "answer": 6,
+        "hint": "Undo the horizontal movement.",
+        "explanation": "Move 4 units left from 10 to get 10 − 4 = 6."
+      },
+      "retry": {
+        "prompt": "Let f(x) = 2^x. Shift its graph left 2 units and down 3 units to get h. What is h(1)?",
+        "answer": 5,
+        "hint": "Find the input of f that moves to x = 1. Apply the vertical shift last.",
+        "explanation": "The rule is h(x) = 2^(x + 2) − 3. Thus h(1) = 2³ − 3 = 5."
+      }
+    }
+  },
+  "module-8-lesson-3": {
+    "title": "Writing Exponential Functions",
+    "paper": {
+      "prompt": "A camera has a resale value of 640 dollars after 1 year and 360 dollars after 3 years. Assume a constant positive yearly factor. Write the exponential model for its value t years after purchase. Find the yearly percent decrease and the value after 4 years.",
+      "solution": "Two years give a factor of 360 ÷ 640 = 0.5625. The positive square root gives the yearly factor 0.75. The decrease is 25% per year. Starting from year 1 gives V(t) = 640(0.75)^(t − 1). Then V(4) = 360 × 0.75 = 270 dollars.",
+      "criteria": "Accept an equivalent rule that fits both years. If the student uses 0.5625 as the yearly factor, ask how many years separate the observations."
+    },
+    "checkpoint": {
+      "prompt": "The graph of f(x) = a × b^x contains (1, 10) and (3, 40). The base b is positive. Find f(0).",
+      "answer": 5,
+      "explanation": "Across two steps, b² = 40 ÷ 10 = 4. Thus b = 2. Move back one step from x = 1 to get f(0) = 10 ÷ 2 = 5."
+    },
+    "review": {
+      "title": "Find a factor for one step",
+      "teacher": "Ask the student to count the input intervals. Check whether the proposed factor gives the full ratio when used once per interval.",
+      "step": {
+        "prompt": "A positive factor applied twice multiplies a value by 49. What is the factor?",
+        "answer": 7,
+        "hint": "Find the positive square root of the total factor.",
+        "explanation": "The factor is 7 because 7 × 7 = 49."
+      },
+      "retry": {
+        "prompt": "The graph of g(x) = a × b^x contains (1, 36) and (3, 9). The base b is positive. Find g(0).",
+        "answer": 72,
+        "hint": "Find the ratio over both steps. Use its positive square root to move back one step.",
+        "explanation": "Here b² = 9 ÷ 36 = 0.25, so b = 0.5. Thus g(0) = 36 ÷ 0.5 = 72."
+      }
+    }
+  },
+  "module-8-lesson-4": {
+    "title": "Transforming Exponential Expressions",
+    "paper": {
+      "prompt": "Plan A pays 8% nominal annual interest compounded quarterly. Plan B pays 8.1% annual interest compounded once a year. Start each with 1000 units. Assume no other deposits or withdrawals. Write models for t whole years. Compare the values after one year. Explain the difference.",
+      "solution": "Plan A gives 8% ÷ 4 = 2% per quarter. Use A(t) = 1000(1.02)^(4t) and B(t) = 1000(1.081)^t. After one year A gives 1082.43216 units and B gives 1081 units. Plan A grows more because later quarters earn interest on earlier gains.",
+      "criteria": "Require four quarterly periods per year and a comparison over one year. If the student selects B, check whether the quarterly factors were added instead of multiplied."
+    },
+    "checkpoint": {
+      "prompt": "A quantity grows by 5% every six months. What is the effective annual growth rate as a percent? Enter the number before the percent sign.",
+      "answer": 10.25,
+      "explanation": "One year has two growth periods. The yearly factor is 1.05² = 1.1025. The increase is 0.1025, or 10.25%."
+    },
+    "review": {
+      "title": "Convert the rate to a growth factor",
+      "teacher": "Ask the student to distinguish the increase from the new total. Verify the factor by applying it to 100 units.",
+      "step": {
+        "prompt": "What decimal factor represents an increase of 8% in one period?",
+        "answer": 1.08,
+        "hint": "Add the decimal increase to the full starting amount of 1.",
+        "explanation": "The decimal increase is 0.08. The new amount is 1 + 0.08 = 1.08 times the original."
+      },
+      "retry": {
+        "prompt": "A quantity grows by 10% per month. What is the effective growth rate over three months as a percent? Enter the number before the percent sign.",
+        "answer": 33.1,
+        "hint": "Apply the monthly factor three times. Remove the starting amount before you convert to a percent.",
+        "explanation": "The factor is 1.1³ = 1.331. The increase is 1.331 − 1 = 0.331, or 33.1%."
+      }
+    }
+  },
+  "module-8-lesson-5": {
+    "title": "Geometric Sequences",
+    "paper": {
+      "prompt": "The first three lengths in a geometric pattern are 250, 100 and 40 centimeters. Check the common ratio twice. Write a formula for the length of piece n, starting at n = 1. Find the fifth length. Explain the exponent.",
+      "solution": "The ratios 100 ÷ 250 and 40 ÷ 100 both equal 0.4. The length is L(n) = 250(0.4)^(n − 1) centimeters. Piece 1 has no reductions. Piece n has n − 1 reductions. Piece 5 has length 250(0.4)⁴ = 6.4 centimeters.",
+      "criteria": "Require both ratios and the correct index. If the formula uses exponent n, ask the student to check the length at n = 1."
+    },
+    "checkpoint": {
+      "prompt": "A geometric sequence begins 3, −6, 12. What is the sixth term?",
+      "answer": -96,
+      "explanation": "The common ratio is −2. Five factors separate the first and sixth terms. The sixth term is 3(−2)⁵ = −96."
+    },
+    "review": {
+      "title": "Count the factors between terms",
+      "teacher": "Ask the student to mark the first term and count the jumps to the requested term. Check the sign of the ratio separately.",
+      "step": {
+        "prompt": "How many times do you multiply by the common ratio to go from the first term to the eighth term of a geometric sequence?",
+        "answer": 7,
+        "hint": "Count the gaps between consecutive term numbers.",
+        "explanation": "The first term needs no multiplication. There are 8 − 1 = 7 gaps."
+      },
+      "retry": {
+        "prompt": "A geometric sequence begins −5, 15, −45. What is the fifth term?",
+        "answer": -405,
+        "hint": "Divide adjacent terms in order to find the signed ratio. Count the steps from the first term.",
+        "explanation": "The common ratio is −3. Four factors give −5(−3)⁴ = −405."
+      }
+    }
+  },
+  "module-8-lesson-6": {
+    "title": "Recursive Formulas",
+    "paper": {
+      "prompt": "An arithmetic sequence starts at 7 and adds 4 each step. A geometric sequence has the rule b(n) = 3 × 2^(n − 1). Write a recursive rule for each sequence, including the first term. Write an explicit rule for the arithmetic sequence. Compare the fourth terms.",
+      "solution": "For the arithmetic sequence, a(1) = 7 and a(n) = a(n − 1) + 4 for n ≥ 2. Thus a(n) = 7 + 4(n − 1). For the geometric sequence, b(1) = 3 and b(n) = 2b(n − 1) for n ≥ 2. The fourth terms are a(4) = 19 and b(4) = 24. The geometric term is 5 greater.",
+      "criteria": "Check that each rule has a starting term and uses the previous term. If the student adds 2 in the geometric rule, compare b(1) and b(2)."
+    },
+    "checkpoint": {
+      "prompt": "A sequence has a(1) = 54 and a(n) = a(n − 1) ÷ 3 for n ≥ 2. What is a(4)?",
+      "answer": 2,
+      "explanation": "Divide the previous term by 3 each time. The first four terms are 54, 18, 6 and 2."
+    },
+    "review": {
+      "title": "Use the previous term",
+      "teacher": "Ask the student to list the term numbers above the values. Check that each update uses the preceding value.",
+      "step": {
+        "prompt": "A rule gives b(n) = b(n − 1) ÷ 4 for n ≥ 2. If b(5) = 36, what is b(6)?",
+        "answer": 9,
+        "hint": "Use the supplied value as the previous term.",
+        "explanation": "The previous value is 36. Dividing by 4 gives b(6) = 9."
+      },
+      "retry": {
+        "prompt": "A sequence has c(1) = 112 and c(n) = c(n − 1) ÷ 2 for n ≥ 2. What is c(5)?",
+        "answer": 7,
+        "hint": "Start with the given term. Label each term as you repeatedly divide by 2.",
+        "explanation": "The terms are 112, 56, 28, 14 and 7. Four updates give c(5) = 7."
+      }
+    }
+  },
+  "module-9-lesson-1": {
+    "title": "Measures of Center",
+    "paper": {
+      "prompt": "Six delivery times in minutes are 10, 12, 12, 14, 16 and 20. Find the mean, median and mode. For percentile rank, count only times strictly below the given time. Find the percentile rank of 14. Explain how replacing 20 by 50 changes each measure of center.",
+      "solution": "The sum is 84, so the mean is 84 ÷ 6 = 14 minutes. The median is (12 + 14) ÷ 2 = 13 minutes. The mode is 12 minutes. Three times are strictly below 14, so its percentile rank is 50. The replacement adds 30 to the sum. The mean rises by 30 ÷ 6 = 5 to 19 minutes. The middle pair and the most frequent value stay the same.",
+      "criteria": "Check that the student counts both 12s and excludes 14 for the rank. If the median changes, ask which two positions are in the middle."
+    },
+    "checkpoint": {
+      "prompt": "Find the median of the six lengths 11, 3, 14, 5, 8 and 4 centimeters. Give the answer in centimeters.",
+      "answer": 6.5,
+      "explanation": "Order the lengths as 3, 4, 5, 8, 11, 14. The two middle lengths are 5 and 8. Their mean is 13 ÷ 2 = 6.5 centimeters."
+    },
+    "review": {
+      "title": "Locate the middle pair",
+      "teacher": "Ask the student to order all values. Check that the two chosen values have equal numbers of entries to the left and right of the pair.",
+      "step": {
+        "prompt": "The ordered values are 2, 6, 9, 12, 13 and 20. What is the smaller of the two middle values?",
+        "answer": 9,
+        "hint": "Cross out one value at each end until only two values remain.",
+        "explanation": "The middle positions are third and fourth. The smaller middle value is 9."
+      },
+      "retry": {
+        "prompt": "Find the median of the eight masses 13, 6, 7, 10, 4, 16, 11 and 5 grams. Give the answer in grams.",
+        "answer": 8.5,
+        "hint": "Order the masses. Find the mean of the two middle values.",
+        "explanation": "The order is 4, 5, 6, 7, 10, 11, 13, 16. The median is (7 + 10) ÷ 2 = 8.5 grams."
+      }
+    }
+  },
+  "module-9-lesson-2": {
+    "title": "Representing Data",
+    "paper": {
+      "prompt": "Wait times in minutes are 0.4, 1.8, 2.0, 2.2, 2.9, 3.1, 4.0 and 5.6. Draw a histogram with intervals from 0 to 2, 2 to 4 and 4 to 6. Include each lower bound and exclude each upper bound. Explain why a histogram fits these data. State where 2.0 belongs.",
+      "solution": "Time is continuous, so equal intervals show how many waits fall in each range. Label the horizontal axis in minutes and the vertical axis as frequency. Draw touching bars with heights 2, 4 and 2. A time of 2.0 belongs in the second interval because its lower bound is included.",
+      "criteria": "Look for three adjacent bars whose counts total 8. If a boundary time appears twice, ask the student to label the included endpoints."
+    },
+    "checkpoint": {
+      "prompt": "A histogram shows masses in grams. The data are 5, 7, 8, 8, 9, 10, 11 and 12. What is the frequency of the interval 8 ≤ m < 12?",
+      "answer": 5,
+      "explanation": "The values 8, 8, 9, 10 and 11 belong in the interval. The upper limit 12 is excluded. The bar height is 5."
+    },
+    "review": {
+      "title": "Count values in one interval",
+      "teacher": "Ask the student to mark every qualifying observation once. Check the treatment of repeated values and the upper endpoint.",
+      "step": {
+        "prompt": "For the intervals 0 ≤ t < 3, 3 ≤ t < 6 and 6 ≤ t < 9, what is the lower bound of the interval containing t = 5.4?",
+        "answer": 3,
+        "hint": "Find the two endpoints that surround the given value. Use the smaller endpoint.",
+        "explanation": "The value 5.4 lies between 3 and 6. The interval 3 ≤ t < 6 has lower bound 3."
+      },
+      "retry": {
+        "prompt": "A histogram shows lengths in meters. The data are 0.9, 1.0, 1.2, 1.2, 1.8, 2.0 and 2.4. What is the frequency of the interval 1 ≤ L < 2?",
+        "answer": 4,
+        "hint": "Mark each value that meets both bounds. Count repeated values separately.",
+        "explanation": "The values 1.0, 1.2, 1.2 and 1.8 are in the interval. The frequency is 4."
+      }
+    }
+  },
+  "module-9-lesson-3": {
+    "title": "Using Data",
+    "paper": {
+      "prompt": "A town asks only cyclists at a trail entrance, “Should we improve our wonderful trail?” The town wants to estimate support among all residents. Explain one sampling problem and one wording problem. Propose a better sample and a neutral question.",
+      "solution": "Trail users may support improvements more often than other residents. The sample leaves out residents who never visit. The word “wonderful” encourages agreement. Select residents at random from a complete list of town residents. Ask “Do you support, oppose or have no opinion about the proposed trail improvements?”",
+      "criteria": "Require separate fixes for selection and wording. A larger group at the same trail entrance still excludes residents who do not visit."
+    },
+    "checkpoint": {
+      "prompt": "A bar graph shows 42 and 48 orders. Its vertical axis starts at 40 orders. How many times as tall is the visible bar for 48 as the visible bar for 42?",
+      "answer": 4,
+      "explanation": "The visible heights are 48 − 40 = 8 and 42 − 40 = 2. Their ratio is 8 ÷ 2 = 4. The graph exaggerates the difference."
+    },
+    "review": {
+      "title": "Measure from the graph baseline",
+      "teacher": "Ask the student to point to the start of the scale. Check each visible height by subtracting the baseline before comparing the bars.",
+      "step": {
+        "prompt": "A bar reaches 73 on a vertical scale that starts at 65. What is its visible height in scale units?",
+        "answer": 8,
+        "hint": "Measure the change from the start of the axis to the top of the bar.",
+        "explanation": "The visible height is 73 − 65 = 8 scale units."
+      },
+      "retry": {
+        "prompt": "A bar graph shows 55 and 65 packages. Its vertical axis starts at 50 packages. How many times as tall is the visible bar for 65 as the visible bar for 55?",
+        "answer": 3,
+        "hint": "Measure both heights from the displayed baseline. Divide the taller height by the shorter height.",
+        "explanation": "The visible heights are 65 − 50 = 15 and 55 − 50 = 5. Their ratio is 3. The actual counts have a much smaller ratio."
+      }
+    }
+  },
+  "module-9-lesson-4": {
+    "title": "Measures of Spread",
+    "paper": {
+      "prompt": "The lengths in a batch are 7, 2, 9, 12, 5, 15, 6 and 8 centimeters. Find the five-number summary. Use the median of each half for the quartiles. Draw a box plot. Compare the range with the interquartile range.",
+      "solution": "Order the lengths as 2, 5, 6, 7, 8, 9, 12, 15. The middle pair gives 7.5. The half medians are (5 + 6) ÷ 2 = 5.5 and (9 + 12) ÷ 2 = 10.5. Draw a box from 5.5 to 10.5 with a line at 7.5. Extend whiskers to 2 and 15. The range is 13 centimeters. The interquartile range is 5 centimeters, which is 8 centimeters less.",
+      "criteria": "Check all five positions on one scale. If the interquartile range is 13, ask the student to measure the box alone."
+    },
+    "checkpoint": {
+      "prompt": "The full population consists of 1, 5, 5, 7, 7 and 11. What is the population standard deviation?",
+      "answer": 3,
+      "explanation": "The mean is 6. The squared deviations are 25, 1, 1, 1, 1 and 25. The variance is 54 ÷ 6 = 9. Its square root is 3."
+    },
+    "review": {
+      "title": "Average the squared deviations",
+      "teacher": "Ask the student to list the squared differences from the mean. Check the population count used for division and the final square root.",
+      "step": {
+        "prompt": "The squared deviations for a population are 1, 1, 9 and 9. What is their mean?",
+        "answer": 5,
+        "hint": "Sum the squared deviations. Divide by the population size.",
+        "explanation": "The sum is 20. Dividing by 4 gives a mean of 5."
+      },
+      "retry": {
+        "prompt": "A population has two values of 2, five values of 8 and two values of 14. What is the population standard deviation?",
+        "answer": 4,
+        "hint": "Find the mean. Average the squared differences from it. Take the square root.",
+        "explanation": "The mean is 8. Four squared differences are 36 and five are zero. The population variance is 144 ÷ 9 = 16. Its square root is 4."
+      }
+    }
+  },
+  "module-9-lesson-5": {
+    "title": "Distributions of Data",
+    "paper": {
+      "prompt": "The wait times in minutes are 1, 2, 2, 3, 4, 5, 7 and 24. Draw a histogram with five intervals of width 5 starting at 0. Include lower bounds only. Describe the shape. Choose and calculate measures of center and spread that resist the effect of the long wait. Use the median of each half for the quartiles.",
+      "solution": "The bar heights are 5, 2, 0, 0 and 1. The isolated long wait gives a right tail. Use the median and interquartile range because the long wait affects the mean and standard deviation more. The median is (3 + 4) ÷ 2 = 3.5 minutes. The quartiles are 2 and 6 minutes. The interquartile range is 4 minutes.",
+      "criteria": "Check the empty intervals and the right tail. If the student chooses the mean, ask how the mean and median change when 24 becomes 60."
+    },
+    "checkpoint": {
+      "prompt": "A box plot has minimum 2, lower quartile 4, median 6, upper quartile 8 and maximum 21. The whiskers reach the extremes. How much longer is the right whisker than the left whisker?",
+      "answer": 11,
+      "explanation": "The right whisker has length 21 − 8 = 13. The left has length 4 − 2 = 2. Their difference is 11. The data extend farther on the right."
+    },
+    "review": {
+      "title": "Compare the lengths of the whiskers",
+      "teacher": "Ask the student to mark the two ends of each whisker. Check that each distance starts at the correct box edge.",
+      "step": {
+        "prompt": "A box plot has an upper quartile of 15. Its right whisker ends at 24. What is the length of this whisker?",
+        "answer": 9,
+        "hint": "Measure the distance from the right edge of the box to the whisker endpoint.",
+        "explanation": "The right edge of the box is at 15. The length is 24 − 15 = 9."
+      },
+      "retry": {
+        "prompt": "A box plot has minimum 1, lower quartile 11, median 14, upper quartile 17 and maximum 20. The whiskers reach the extremes. How much longer is the left whisker than the right whisker?",
+        "answer": 7,
+        "hint": "Find the distance from each end of the box to the nearby extreme. Compare those distances.",
+        "explanation": "The left whisker has length 11 − 1 = 10. The right has length 20 − 17 = 3. Their difference is 7. The data extend farther on the left."
+      }
+    }
+  },
+  "module-9-lesson-6": {
+    "title": "Comparing Sets of Data",
+    "paper": {
+      "prompt": "The five-number summary for data set A is 2, 4, 6, 9, 12. Set B adds 3 to every value in A. Set C doubles every value in A. Draw all three box plots on one scale. Compare their medians and interquartile ranges. Explain how each change affects the standard deviation.",
+      "solution": "Draw boxes between the second and fourth numbers. Mark the third as the median and the outer values as whisker ends. B has summary 5, 7, 9, 12, 15. C has summary 4, 8, 12, 18, 24. The medians are 6, 9 and 12. The interquartile ranges are 5, 5 and 10. Adding 3 keeps the deviations from the mean unchanged. Doubling all values doubles the deviations and the standard deviation.",
+      "criteria": "Check that the box for B shifts without changing width. The box for C must double in width. If the student adds 3 to the standard deviation, compare distances from the two means."
+    },
+    "checkpoint": {
+      "prompt": "A data set has a range of 6. Multiply each value by 3. Then add 5 to each result. What is the new range?",
+      "answer": 18,
+      "explanation": "Multiplication triples the difference between the extremes. Addition shifts both extremes equally. The new range is 3 × 6 = 18."
+    },
+    "review": {
+      "title": "Track the change in a difference",
+      "teacher": "Ask the student to transform both endpoints of a range. Check which operation changes the distance between them.",
+      "step": {
+        "prompt": "A data set has minimum 4 and maximum 13. Add 7 to every value. What is the new range?",
+        "answer": 9,
+        "hint": "Find the two new endpoints. Subtract the new minimum from the new maximum.",
+        "explanation": "The endpoints become 11 and 20. The new range is 20 − 11 = 9."
+      },
+      "retry": {
+        "prompt": "A data set has a range of 10. Multiply each value by 0.5. Then subtract 3 from each result. What is the new range?",
+        "answer": 5,
+        "hint": "Apply the multiplier to the distance between the extremes. Consider whether shifting both ends changes that distance.",
+        "explanation": "The multiplier halves the range to 5. Subtracting 3 from both endpoints leaves the range at 5."
+      }
+    }
+  },
+  "module-9-lesson-7": {
+    "title": "Summarizing Categorical Data",
+    "paper": {
+      "prompt": "A shop sells 60 mugs. Of 24 large mugs, 18 have lids. Of the remaining small mugs, 12 have lids. Make a two-way table with totals. Find the fraction of all mugs that are large with lids. Compare the fraction with lids within each size. Explain what the comparison suggests.",
+      "solution": "Use columns for lids, no lids and total. The large row is 18, 6, 24. The small row is 12, 24, 36. The totals are 30, 30, 60. The joint fraction for large mugs with lids is 18/60 = 3/10. Within sizes, 18/24 = 3/4 of large mugs and 12/36 = 1/3 of small mugs have lids. These different rates suggest an association between size and lid status.",
+      "criteria": "Look for correct row and column totals. If the student divides both lid counts by 60, ask which group each comparison describes."
+    },
+    "checkpoint": {
+      "prompt": "A shipment contains 80 boxes. Of the 30 red boxes, 18 are sealed. What percent of the red boxes are sealed? Enter the number before the percent sign.",
+      "answer": 60,
+      "explanation": "The condition limits the group to 30 red boxes. Of those, 18 are sealed. The percentage is 18 ÷ 30 × 100 = 60%."
+    },
+    "review": {
+      "title": "Choose the group for the denominator",
+      "teacher": "Ask the student to name the group for the given percentage. Check that the denominator counts that entire group.",
+      "step": {
+        "prompt": "A shelf holds 15 large books with covers, 9 large books without covers and 40 small books. To find what percent of the large books have covers, what denominator should you use?",
+        "answer": 24,
+        "hint": "Include every large book, regardless of its cover.",
+        "explanation": "The large group has 15 + 9 = 24 books. Small books are outside this group."
+      },
+      "retry": {
+        "prompt": "A batch has 120 tiles. Of the square tiles, 21 are blue and 7 are white. Each square tile has exactly one color. What percent of the square tiles are blue? Enter the number before the percent sign.",
+        "answer": 75,
+        "hint": "Find the square tile total first. Compare the blue square tiles with that total.",
+        "explanation": "There are 21 + 7 = 28 square tiles. The blue share is 21 ÷ 28 × 100 = 75%."
+      }
+    }
+  },
+  "module-10-lesson-1": {
+    "title": "The Geometric System",
+    "paper": {
+      "prompt": "A model has only points A, B, C and D. Each line contains exactly two points. Each pair of points lies on exactly one line. Draw a model and justify your count of lines. Is the count an axiom or a conclusion?",
+      "solution": "Draw four points. Join AB, AC, AD, BC, BD and CD. A crossing does not add a point to this model. Each pair occurs once. No line can cover two pairs. The six lines follow from the axioms, so the count is a conclusion.",
+      "criteria": "Require all six pairs and a reason that each needs its own line. Count AB and BA only once."
+    },
+    "checkpoint": {
+      "prompt": "A transit model has seven stops, including A. Each pair of stops has exactly one direct route between them. Each route serves only two stops. How many routes serve stop A?",
+      "answer": 6,
+      "explanation": "Each other stop needs one route to A. There are 7 − 1 = 6 other stops."
+    },
+    "review": {
+      "title": "Count the allowed partners",
+      "teacher": "Ask which other objects can pair with one fixed object. Check whether the student includes the object itself.",
+      "step": {
+        "prompt": "A team has five members. Each person can pair with any other member. How many different partners can one member choose?",
+        "answer": 4,
+        "hint": "Set aside the person choosing a partner.",
+        "explanation": "Remove the one chooser from the five members. That leaves four possible partners."
+      },
+      "retry": {
+        "prompt": "A model has nine points, including P. Each line contains exactly two points. Each pair of points lies on exactly one line. How many lines pass through point P?",
+        "answer": 8,
+        "hint": "Pair P with each other point once.",
+        "explanation": "There are eight other points. Each pair with P needs its own line."
+      }
+    }
+  },
+  "module-10-lesson-2": {
+    "title": "Points, Lines, and Planes",
+    "paper": {
+      "prompt": "A, B and C are noncollinear points in plane F. Point D lies outside F. Sketch the four points. Draw line AD. Name the intersection of AD with F. Explain why the four points cannot lie in one plane.",
+      "solution": "Draw A, B and C in the plane. Draw D above it and draw AD through A. The line meets F only at A. A second intersection would put AD in F. The three noncollinear points determine F, which excludes D.",
+      "criteria": "Check the labels and the single intersection. Require a reason that A, B and C determine the plane."
+    },
+    "checkpoint": {
+      "prompt": "Distinct points A, B and C lie on one line. D lies off that line. How many different lines do the six pairs of points determine?",
+      "answer": 4,
+      "explanation": "AB, AC and BC name the same line. AD, BD and CD give three more. The total is four."
+    },
+    "review": {
+      "title": "Identify different names for a line",
+      "teacher": "Ask the student to trace each named line. Check which names describe the same set of points.",
+      "step": {
+        "prompt": "Distinct points L, M and N are collinear. How many different lines do LM, LN and MN name?",
+        "answer": 1,
+        "hint": "Draw all three points on one straight path.",
+        "explanation": "All three pairs name the one line that contains L, M and N."
+      },
+      "retry": {
+        "prompt": "Five distinct points lie on one line. A sixth point P lies off it. How many different lines do all pairs of the six points determine?",
+        "answer": 6,
+        "hint": "Count the original line first. Then join P to each point on it.",
+        "explanation": "The first five points give one line. P gives five other lines, for a total of six."
+      }
+    }
+  },
+  "module-10-lesson-3": {
+    "title": "Line Segments",
+    "paper": {
+      "prompt": "Point M lies between K and N. KM = 2x + 3 cm, MN = 4x − 1 cm and KN = 38 cm. Draw a labeled segment. Find both parts. Explain why setting the parts equal would be incorrect.",
+      "solution": "Draw K, M and N in order. Add the parts to get 6x + 2 = 38. Then x = 6, KM = 15 cm and MN = 23 cm. Their sum is 38 cm. The given order does not make M a midpoint.",
+      "criteria": "Require the segment order, addition equation, both lengths and sum check. Equal parts would need a midpoint condition."
+    },
+    "checkpoint": {
+      "prompt": "Point B lies between A and C. AB = 3x + 4 meters, BC = 8 meters and AC = 39 meters. Find x.",
+      "answer": 9,
+      "explanation": "The lengths add to 3x + 4 + 8 = 39. Thus 3x = 27 and x = 9."
+    },
+    "review": {
+      "title": "Separate the whole from the parts",
+      "teacher": "Ask the student to underline the whole length. Check which known part to subtract.",
+      "step": {
+        "prompt": "A trail has two sections. Its total length is 21 km. The first section is 7 km. How long is the other section in kilometers?",
+        "answer": 14,
+        "hint": "Subtract the known section from the whole trail.",
+        "explanation": "The other section measures 21 − 7 = 14 km."
+      },
+      "retry": {
+        "prompt": "Point T lies between S and U. ST = 13 cm, TU = 2x − 3 cm and SU = 24 cm. Find x.",
+        "answer": 7,
+        "hint": "Subtract ST from SU to find TU first.",
+        "explanation": "TU = 24 − 13 = 11 cm. Solve 2x − 3 = 11 to get x = 7."
+      }
+    }
+  },
+  "module-10-lesson-4": {
+    "title": "Distance",
+    "paper": {
+      "prompt": "Plot A = (−3, 1), B = (2, 13), C = (5, 2) and D = (17, −3). Compare AB and CD. Show why the segments can have different directions and still be congruent.",
+      "solution": "AB has changes of 5 and 12. CD has changes of 12 and −5. Their lengths are √(25 + 144) and √(144 + 25). Each is 13 units. Equal lengths establish segment congruence.",
+      "criteria": "Check both coordinate changes and the square roots. A squared length of 169 is not the segment length."
+    },
+    "checkpoint": {
+      "prompt": "A path runs straight from (−2, 3) to (6, −3). Each grid unit is one meter. How long is the path in meters?",
+      "answer": 10,
+      "explanation": "The changes are 8 and −6. The length is √(8² + (−6)²) = √100 = 10 meters."
+    },
+    "review": {
+      "title": "Find the coordinate differences",
+      "teacher": "Ask the student to compare x with x and y with y. Check subtraction across zero.",
+      "step": {
+        "prompt": "A point has x-coordinate −7. Another has x-coordinate 5. What is their horizontal separation in units?",
+        "answer": 12,
+        "hint": "Count the distance to zero and then from zero.",
+        "explanation": "The separation is 5 − (−7) = 12 units."
+      },
+      "retry": {
+        "prompt": "On a map, one unit represents one kilometer. Find the straight distance in kilometers from (4, −6) to (−5, 6).",
+        "answer": 15,
+        "hint": "Find both coordinate differences. Square them before adding.",
+        "explanation": "The changes are −9 and 12. The distance is √(81 + 144) = 15 km."
+      }
+    }
+  },
+  "module-10-lesson-5": {
+    "title": "Locating Points on a Number Line",
+    "paper": {
+      "prompt": "S is at 14 and T is at −10 on a number line. Mark P between them so that SP is twice PT. Find the coordinate of P. Verify the ratio with lengths.",
+      "solution": "ST = 24 units. Each of three equal parts measures 8 units. Move 16 units left from S to place P at −2. SP = 16 and PT = 8, so SP is twice PT.",
+      "criteria": "Require the order T, P, S and a ratio check. Two parts start at S, even though S is on the right."
+    },
+    "checkpoint": {
+      "prompt": "On a number line, A is at −8 and B is at 12. Point P lies one quarter of the way from A to B. Find its coordinate.",
+      "answer": -3,
+      "explanation": "The change is 20. Move 20 ÷ 4 = 5 units right from −8 to reach −3."
+    },
+    "review": {
+      "title": "Find a fraction of the change",
+      "teacher": "Ask for the direction of travel. Check the move separately from the final coordinate.",
+      "step": {
+        "prompt": "A segment is 24 units long. How many units are in one third of its length?",
+        "answer": 8,
+        "hint": "Divide the whole length into three equal parts.",
+        "explanation": "Each part is 24 ÷ 3 = 8 units."
+      },
+      "retry": {
+        "prompt": "On a number line, A is at 18 and B is at −12. Point P lies two fifths of the way from A to B. Find its coordinate.",
+        "answer": 6,
+        "hint": "Use the change from A to B, including its sign.",
+        "explanation": "The change is −30. Move two fifths of −30 from 18. The coordinate is 18 − 12 = 6."
+      }
+    }
+  },
+  "module-10-lesson-6": {
+    "title": "Locating Points on a Coordinate Plane",
+    "paper": {
+      "prompt": "A path goes from A = (7, −2) to B = (−8, 8). P lies between A and B with AP three times PB. Find P. Check a claim that P is one quarter of the way from A to B.",
+      "solution": "The change is (−15, 10). AP uses three of four parts. Add (−11.25, 7.5) to A to get P = (−4.25, 5.5). The last move to B is (−3.75, 2.5). The first move is three times the last. The claim reverses the parts.",
+      "criteria": "Check both coordinates and the direction of the ratio. The shorter part begins at P and ends at B."
+    },
+    "checkpoint": {
+      "prompt": "A = (−4, 8) and B = (11, −2). P is two fifths of the way from A to B. Find the x-coordinate of P.",
+      "answer": 2,
+      "explanation": "The change in x is 15. Add two fifths of 15 to −4 to get 2."
+    },
+    "review": {
+      "title": "Scale one coordinate change",
+      "teacher": "Ask the student to subtract the starting coordinate. Check that the scaled change is added to that same start.",
+      "step": {
+        "prompt": "A point moves from (−3, 9) to (5, −7). Find the signed change in y.",
+        "answer": -16,
+        "hint": "Subtract the first y-coordinate from the final y-coordinate.",
+        "explanation": "The y-coordinate changes by −7 − 9 = −16."
+      },
+      "retry": {
+        "prompt": "From C = (1, 14) to D = (13, −10), point Q is three quarters of the way along the segment. Find the y-coordinate of Q.",
+        "answer": -4,
+        "hint": "Multiply the change in y by three quarters. Start at the y-coordinate of C.",
+        "explanation": "The y-coordinate changes by −24. Three quarters of −24 is −18. Add −18 to 14 to get −4."
+      }
+    }
+  },
+  "module-10-lesson-7": {
+    "title": "Midpoints and Bisectors",
+    "paper": {
+      "prompt": "A = (−5, 6) and M = (2, −1). M is the midpoint of AB. Find B. Sketch a line that bisects AB. Verify the midpoint with both coordinates.",
+      "solution": "Move 7 right and 7 down from A to M. Repeat that move to get B = (9, −8). The averages are (−5 + 9)/2 = 2 and (6 − 8)/2 = −1. The line x = 2 passes through M and bisects AB.",
+      "criteria": "Check both averages and a line through M distinct from AB. A bisector need not be perpendicular."
+    },
+    "checkpoint": {
+      "prompt": "A = (−3, 2) and the midpoint of AB is (5, −1). Find the x-coordinate of B.",
+      "answer": 13,
+      "explanation": "The x-coordinates must sum to 10. Subtract −3 from 10 to get 13."
+    },
+    "review": {
+      "title": "Use the midpoint as an average",
+      "teacher": "Ask which coordinates belong to the endpoints. Check that twice the midpoint coordinate equals their sum.",
+      "step": {
+        "prompt": "The endpoints of a segment on a number line are −8 and 20. Find the midpoint coordinate.",
+        "answer": 6,
+        "hint": "Average the two numbers, including their signs.",
+        "explanation": "The midpoint is (−8 + 20) ÷ 2 = 6."
+      },
+      "retry": {
+        "prompt": "Segment RS has midpoint (4, −3). R is at (7, 5). Find the y-coordinate of S.",
+        "answer": -11,
+        "hint": "Double the midpoint y-coordinate before subtracting the known endpoint coordinate.",
+        "explanation": "The y-coordinates sum to −6. The missing value is −6 − 5 = −11."
+      }
+    }
+  },
+  "module-11-lesson-1": {
+    "title": "Angles and Congruence",
+    "paper": {
+      "prompt": "Ray BD bisects angle ABC. Angle ABD measures (3x + 6)° and angle DBC measures (5x − 8)°. Sketch the rays and mark the congruent angles. Find x and the measure of the whole angle.",
+      "solution": "Draw BD inside angle ABC with vertex B. Set 3x + 6 = 5x − 8 to get 2x = 14 and x = 7. Each half measures 27°. Angle ABC measures 54°.",
+      "criteria": "Check the vertex, both equal angle marks and the equation. The whole angle is twice one half."
+    },
+    "checkpoint": {
+      "prompt": "Ray PS bisects angle QPR. Angle QPS measures 34°. Find the measure of angle QPR in degrees.",
+      "answer": 68,
+      "explanation": "Both parts measure 34°. The whole angle measures 34° + 34° = 68°."
+    },
+    "review": {
+      "title": "Separate the two parts of an angle",
+      "teacher": "Ask the student to trace the outside rays. Check which angle contains the other two.",
+      "step": {
+        "prompt": "Ray OT lies inside angle ROS. Angles ROT and TOS measure 17° and 25°. Find the measure of angle ROS in degrees.",
+        "answer": 42,
+        "hint": "Add the two adjacent parts.",
+        "explanation": "The parts fill angle ROS, so its measure is 17° + 25° = 42°."
+      },
+      "retry": {
+        "prompt": "Ray KM bisects angle JKL. Angle MKL measures 46°. Find the measure of angle JKL in degrees.",
+        "answer": 92,
+        "hint": "Find the other half before adding the two measures.",
+        "explanation": "The bisector makes both parts 46°. Their sum is 92°."
+      }
+    }
+  },
+  "module-11-lesson-2": {
+    "title": "Angle Relationships",
+    "paper": {
+      "prompt": "Segments AB and CD cross at E. E lies between A and B and between C and D. Angles AEC and BED measure (2x + 16)° and (5x − 20)°. Sketch the lines. Find x and the measures of all four angles. Explain each relationship.",
+      "solution": "Place A opposite B and C opposite D. Vertical angles give 2x + 16 = 5x − 20, so x = 12. Angles AEC and BED each measure 40°. Each adjacent linear pair totals 180°, so CEB and DEA each measure 140°.",
+      "criteria": "Check that opposite angles match and adjacent angles sum to 180°. The sketch alone cannot establish a right angle."
+    },
+    "checkpoint": {
+      "prompt": "Two supplementary angles measure (4x + 6)° and (2x + 12)°. Find x.",
+      "answer": 27,
+      "explanation": "Their sum is 180°, so 6x + 18 = 180. Divide 162 by 6 to get x = 27."
+    },
+    "review": {
+      "title": "Select the correct angle sum",
+      "teacher": "Ask which angle pair forms a straight angle. Check the total before solving for the variable.",
+      "step": {
+        "prompt": "One angle of a linear pair measures 113°. Find the other measure in degrees.",
+        "answer": 67,
+        "hint": "The pair forms one straight angle.",
+        "explanation": "The remaining measure is 180° − 113° = 67°."
+      },
+      "retry": {
+        "prompt": "Two supplementary angles measure (5t − 9)° and (3t + 5)°. Find t.",
+        "answer": 23,
+        "hint": "Add both expressions. Set the sum equal to the measure of a straight angle.",
+        "explanation": "The sum is 8t − 4 = 180. This gives 8t = 184 and t = 23."
+      }
+    }
+  },
+  "module-11-lesson-3": {
+    "title": "Two-Dimensional Figures",
+    "paper": {
+      "prompt": "Plot A = (−4, 1), B = (4, 1), C = (4, 7) and D = (−4, 7). Identify the quadrilateral. Find its perimeter and area. A circle of radius 2 units lies inside it. Find the exact area inside the rectangle but outside the circle.",
+      "solution": "Horizontal and vertical sides meet at right angles. Width 8 and height 6 give a rectangle. The perimeter is 2(8 + 6) = 28 units. The area is 8 × 6 = 48 square units. The circle covers 4π square units. The remaining area is 48 − 4π square units.",
+      "criteria": "Check the side lengths, right angles and units. Check that the student subtracts the area of the circle."
+    },
+    "checkpoint": {
+      "prompt": "A rectangle has opposite vertices (−3, 4) and (5, 9). Its sides follow the grid axes. Find its area in square units.",
+      "answer": 40,
+      "explanation": "The side lengths are 5 − (−3) = 8 and 9 − 4 = 5. The area is 8 × 5 = 40 square units."
+    },
+    "review": {
+      "title": "Measure horizontal and vertical sides",
+      "teacher": "Ask the student to mark equal coordinates. Check which coordinate changes along each side.",
+      "step": {
+        "prompt": "A vertical segment joins (3, −5) and (3, 6). Find its length in units.",
+        "answer": 11,
+        "hint": "Compare only the y-coordinates.",
+        "explanation": "The length is 6 − (−5) = 11 units."
+      },
+      "retry": {
+        "prompt": "A rectangular plot has sides parallel to the coordinate axes. Opposite corners are (−7, −2) and (2, 5). Each unit represents one meter. Find its area in square meters.",
+        "answer": 63,
+        "hint": "Find the horizontal and vertical distances. Multiply the two lengths.",
+        "explanation": "The side lengths are 9 m and 7 m. Their product gives an area of 63 square meters."
+      }
+    }
+  },
+  "module-11-lesson-4": {
+    "title": "Transformations in the Plane",
+    "paper": {
+      "prompt": "Plot triangle ABC with A = (1, 2), B = (4, 2) and C = (1, 4). Plot the image with A′ = (−1, 2), B′ = (−4, 2) and C′ = (−1, 4). Identify the rigid motion. Use two vertices to explain why a translation cannot give this image.",
+      "solution": "Each x-coordinate changes sign. Each y-coordinate stays fixed. This is a reflection across the y-axis. A moves 2 units left while B moves 8 units left. A translation would move both by the same amount.",
+      "criteria": "Check the six plotted points and reflection line. Require two different movement vectors to rule out translation."
+    },
+    "checkpoint": {
+      "prompt": "Reflect (−7, 4) across the y-axis. Find the x-coordinate of the image.",
+      "answer": 7,
+      "explanation": "Reflection across the y-axis changes the sign of x. The image is (7, 4)."
+    },
+    "review": {
+      "title": "Find the distance to the mirror line",
+      "teacher": "Ask the student to draw a perpendicular to the reflection line. Check which coordinate measures the distance.",
+      "step": {
+        "prompt": "How many units separate (−3, 8) from the y-axis?",
+        "answer": 3,
+        "hint": "Find the horizontal distance to x = 0.",
+        "explanation": "The point is 3 units left of the y-axis."
+      },
+      "retry": {
+        "prompt": "Reflect (2, 9) across the x-axis. Find the y-coordinate of the image.",
+        "answer": -9,
+        "hint": "Place the image as far below the x-axis as the original lies above it.",
+        "explanation": "The image is (2, −9), so its y-coordinate is −9."
+      }
+    }
+  },
+  "module-11-lesson-5": {
+    "title": "Three-Dimensional Figures",
+    "paper": {
+      "prompt": "A closed right rectangular prism measures 8 cm by 5 cm by 6 cm. A pyramid has the same rectangular base and perpendicular height. Find the surface area and volume of the prism. Find the volume of the pyramid. Explain the volume ratio.",
+      "solution": "The prism has three pairs of equal faces. Its surface area is 2(40 + 48 + 30) = 236 cm². Its volume is 40 × 6 = 240 cm³. The pyramid has volume 40 × 6 ÷ 3 = 80 cm³. Equal bases and heights make the prism volume three times as large.",
+      "criteria": "Require all six faces and the one-third factor for the pyramid. Check that area uses square units and volume uses cubic units."
+    },
+    "checkpoint": {
+      "prompt": "A pyramid has a rectangular base 9 cm long and 4 cm wide. Its perpendicular height is 5 cm. Find its volume in cubic centimeters.",
+      "answer": 60,
+      "explanation": "The base covers 36 cm². Multiply by 5 cm and divide by 3 to get 60 cm³."
+    },
+    "review": {
+      "title": "Find the area of the base",
+      "teacher": "Ask the student to outline the base. Check which measurements belong to that face.",
+      "step": {
+        "prompt": "A prism has a rectangular base 7 m long and 8 m wide. Find the area of the base in square meters.",
+        "answer": 56,
+        "hint": "Multiply the two dimensions of the base.",
+        "explanation": "The base area is 7 × 8 = 56 m²."
+      },
+      "retry": {
+        "prompt": "A pyramid has a square base with side length 6 m. Its perpendicular height is 7 m. Find its volume in cubic meters.",
+        "answer": 84,
+        "hint": "Square the side length. Use one third of the product of base area and height.",
+        "explanation": "The base covers 36 m². The volume is 36 × 7 ÷ 3 = 84 m³."
+      }
+    }
+  },
+  "module-11-lesson-6": {
+    "title": "Two-Dimensional Representations of Three-Dimensional Figures",
+    "paper": {
+      "prompt": "A solid rectangular box is 5 cm wide, 3 cm deep and 2 cm high. Draw its front, right and top views. Draw a net for the closed box. Show how the net gives its surface area.",
+      "solution": "The front measures 5 by 2, the right 3 by 2 and the top 5 by 3, all in centimeters. Draw a strip of height 2 with widths 5, 3, 5 and 3. Attach a 5 by 3 rectangle above and below the first face. The surface area is 2(10 + 6 + 15) = 62 cm².",
+      "criteria": "Check that corresponding dimensions agree across the views. Accept any net that folds to six faces without overlap. Three views alone count only half the area."
+    },
+    "checkpoint": {
+      "prompt": "A closed rectangular box has a net with two faces of area 12 cm², two of area 20 cm² and two of area 15 cm². Find the total surface area in square centimeters.",
+      "answer": 94,
+      "explanation": "Each face area occurs twice. The total is 2(12 + 20 + 15) = 94 cm²."
+    },
+    "review": {
+      "title": "Count each face in a pair",
+      "teacher": "Ask the student to match each face to its opposite face. Check the subtotal for one pair.",
+      "step": {
+        "prompt": "Two opposite faces of a box each measure 4 cm by 6 cm. Find their combined area in square centimeters.",
+        "answer": 48,
+        "hint": "Find the area of one rectangle, then count both faces.",
+        "explanation": "Each face covers 24 cm². The pair covers 48 cm²."
+      },
+      "retry": {
+        "prompt": "A closed triangular prism has a net with two triangles of area 6 cm² each. Its three rectangles have areas 21 cm², 28 cm² and 35 cm². Find the total area in square centimeters.",
+        "answer": 96,
+        "hint": "Count both triangular faces and all three rectangles.",
+        "explanation": "The net covers 2 × 6 + 21 + 28 + 35 = 96 cm²."
+      }
+    }
+  },
+  "module-11-lesson-7": {
+    "title": "Precision and Accuracy",
+    "paper": {
+      "prompt": "A reference rod is exactly 25 cm long. Instrument A reports 24.82 cm to the nearest hundredth. Instrument B reports 25.0 cm to the nearest tenth. Compare the measurement precision and the absolute errors. Which reading is more accurate?",
+      "solution": "A uses a smaller reporting unit, so its reading is more precise. A has absolute error |24.82 − 25| = 0.18 cm. B has absolute error |25.0 − 25| = 0 cm. B is more accurate for this rod.",
+      "criteria": "Check the last reported place and both absolute errors. A smaller reporting unit alone does not guarantee a smaller error."
+    },
+    "checkpoint": {
+      "prompt": "A ruler reading is 18.4 cm to the nearest tenth. Assume rounding is the only error. What is the largest possible absolute rounding error in centimeters? Round ties up.",
+      "answer": 0.05,
+      "explanation": "Half of 0.1 cm is 0.05 cm. A length of 18.35 cm rounds to 18.4 cm."
+    },
+    "review": {
+      "title": "Halve the rounding unit",
+      "teacher": "Ask which place was rounded. Check the distance from one reading to the halfway point.",
+      "step": {
+        "prompt": "Two neighboring marks on a tape are 0.5 cm apart. How far in centimeters is the midpoint from either mark?",
+        "answer": 0.25,
+        "hint": "Divide the gap into two equal lengths.",
+        "explanation": "Half the gap is 0.5 ÷ 2 = 0.25 cm."
+      },
+      "retry": {
+        "prompt": "A scale reports 42 g to the nearest gram. Assume only rounding error and round ties up. What is the least possible mass in grams?",
+        "answer": 41.5,
+        "hint": "Move half a gram below the reported value.",
+        "explanation": "At the lower boundary, 42 − 0.5 = 41.5 g rounds up to 42 g."
+      }
+    }
+  },
+  "module-11-lesson-8": {
+    "title": "Representing Measurements",
+    "paper": {
+      "prompt": "A rectangle measures 3.20 m by 1.4 m. Find its area and perimeter. Report the area with the correct number of significant digits. Report the perimeter to the correct decimal place. Explain why the two rules differ.",
+      "solution": "3.20 has three significant digits and 1.4 has two. The product 4.48 m² rounds to 4.5 m² with two significant digits. The sum 3.20 + 1.4 reaches the tenths place. The exact factor 2 gives perimeter 9.2 m. Products use significant digits. Sums use decimal places.",
+      "criteria": "Check that the final zero in 3.20 counts. Use the less precise factor for area and the least precise decimal place for perimeter."
+    },
+    "checkpoint": {
+      "prompt": "A rectangle measures 4.2 cm by 2.13 cm. Find its area in square centimeters. Round to the number of significant digits the measurements support.",
+      "answer": 8.9,
+      "explanation": "The factors have two and three significant digits. The product 8.946 cm² rounds to 8.9 cm²."
+    },
+    "review": {
+      "title": "Count significant digits",
+      "teacher": "Ask the student to identify the first nonzero digit. Check whether a final zero after a decimal point counts.",
+      "step": {
+        "prompt": "How many significant digits does the measurement 0.0604 m have?",
+        "answer": 3,
+        "hint": "Ignore leading zeros. Count zeros between nonzero digits.",
+        "explanation": "The digits 6, 0 and 4 count. There are three significant digits."
+      },
+      "retry": {
+        "prompt": "A rectangular card measures 5.12 cm by 3.1 cm. Report the area in square centimeters with the correct number of significant digits.",
+        "answer": 16,
+        "hint": "Multiply before rounding. Use the smaller significant digit count.",
+        "explanation": "The product is 15.872 cm². The side 3.1 cm limits the result to two significant digits, so the area rounds to 16 cm²."
+      }
+    }
+  },
+  "module-12-lesson-1": {
+    "title": "Conjectures and Counterexamples",
+    "paper": {
+      "prompt": "The first four figures in a tile pattern use 2, 5, 8 and 11 tiles. Give a rule for extending the pattern. Predict the next count. Someone claims the first four counts force that answer. Give a counterexample.",
+      "solution": "Adding 3 each time predicts 14. A second rule repeats the changes +3, +3, +3, +4 in order. It gives the same first four counts and then 15. Two possible next counts disprove the claim of a unique answer.",
+      "criteria": "Require a clear rule for each pattern. The second rule must fit all four counts and predict a different fifth count."
+    },
+    "checkpoint": {
+      "prompt": "A conjecture says that n² + n + 1 is prime for every positive integer n. Find the smallest positive integer n that gives a counterexample.",
+      "answer": 4,
+      "explanation": "For n = 1, 2 and 3 the values are 3, 7 and 13. At n = 4 the value is 21 = 3 × 7. The first counterexample occurs at 4."
+    },
+    "review": {
+      "title": "Test a proposed example",
+      "teacher": "Ask the student to test each input in order. Check for a factor other than 1 and the output itself.",
+      "step": {
+        "prompt": "The number 35 has a factor of 5. Find the other factor in this pair of positive integers.",
+        "answer": 7,
+        "hint": "Divide the product by the given factor.",
+        "explanation": "35 ÷ 5 = 7. This gives 35 = 5 × 7, so 35 is composite."
+      },
+      "retry": {
+        "prompt": "A conjecture says that n² + 1 is prime for every positive integer n. Find the smallest positive integer n that disproves it.",
+        "answer": 3,
+        "hint": "Try positive integers in order. Look for an output with more than two factors.",
+        "explanation": "The first outputs are 2, 5 and 10. Since 10 = 2 × 5, the first counterexample is n = 3."
+      }
+    }
+  },
+  "module-12-lesson-2": {
+    "title": "Statements, Conditionals, and Biconditionals",
+    "paper": {
+      "prompt": "Consider the statement that if an integer is a multiple of 8, then it is a multiple of 4. Write the converse and the contrapositive. Decide whether the biconditional is true. Justify each decision.",
+      "solution": "The original holds because 8k = 4(2k). The converse says that every multiple of 4 is a multiple of 8. The number 4 disproves it. The contrapositive says that an integer not divisible by 4 is not divisible by 8. It follows from the original. The biconditional is false because the converse fails.",
+      "criteria": "Require a reversal for the converse and a reversal with both parts negated for the contrapositive. A biconditional needs both directions."
+    },
+    "checkpoint": {
+      "prompt": "Consider the statement that if an integer is divisible by 12, it is divisible by 3. Find the smallest positive integer that makes the converse false.",
+      "answer": 3,
+      "explanation": "The converse starts with divisibility by 3. The smallest positive multiple of 3 is 3. It is not divisible by 12."
+    },
+    "review": {
+      "title": "Identify when a conditional fails",
+      "teacher": "Ask the student to name the hypothesis first. Check that it holds while the conclusion fails.",
+      "step": {
+        "prompt": "A rule says that if n is even, then n is a multiple of 6. Find the smallest positive integer n that makes the hypothesis true.",
+        "answer": 2,
+        "hint": "Focus on the condition immediately after the word if.",
+        "explanation": "The hypothesis requires an even integer. The smallest positive one is 2."
+      },
+      "retry": {
+        "prompt": "If an integer is a multiple of 20, it is a multiple of 5. Find the smallest positive integer that makes the converse false.",
+        "answer": 5,
+        "hint": "Reverse the two conditions. Look for a number that meets only the new hypothesis.",
+        "explanation": "The converse starts with a multiple of 5. The number 5 meets that condition and fails divisibility by 20."
+      }
+    }
+  },
+  "module-12-lesson-3": {
+    "title": "Deductive Reasoning",
+    "paper": {
+      "prompt": "A lab has two rules. Every copper sample receives a blue label. Every sample with a blue label goes in cabinet C. Sample M is copper. Sample N is in cabinet C. Prove where M goes. Does N have to be copper? Explain.",
+      "solution": "The Law of Syllogism links copper to a blue label and then to cabinet C. Apply the Law of Detachment to M. It goes in C. N could be a glass sample with a blue label. The rules allow it, so copper is not required.",
+      "criteria": "Require a valid chain for M and a possible example for N. A conclusion cannot reverse either rule."
+    },
+    "checkpoint": {
+      "prompt": "Every red pass is a day pass. Each day pass allows exactly 6 rides. A rider has one red pass and has used 2 of its rides. How many rides remain?",
+      "answer": 4,
+      "explanation": "The red pass is a day pass, so it allows 6 rides. Subtract the 2 used rides to get 4."
+    },
+    "review": {
+      "title": "Apply one rule to a known case",
+      "teacher": "Ask what condition activates the rule. Check which fact lets the student apply it.",
+      "step": {
+        "prompt": "Every tool in drawer A weighs 7 grams. Tool P is in drawer A. How many grams does P weigh?",
+        "answer": 7,
+        "hint": "Match the given location to the condition in the rule.",
+        "explanation": "Tool P meets the condition, so it weighs 7 grams."
+      },
+      "retry": {
+        "prompt": "All silver tickets are group tickets. Each group ticket admits exactly 15 people. A group uses a silver ticket. Nine people enter. How many more people can enter with this ticket?",
+        "answer": 6,
+        "hint": "Apply both rules in order to find the limit for the silver ticket.",
+        "explanation": "A silver ticket admits 15 people because it is a group ticket. Six places remain after 9 enter."
+      }
+    }
+  },
+  "module-12-lesson-4": {
+    "title": "Writing Proofs",
+    "paper": {
+      "prompt": "Two distinct planes F and G both contain distinct points A and B. Write a paragraph proof that the intersection of F and G is line AB. Explain why there cannot be another shared point off this line.",
+      "solution": "Two distinct points determine line AB. Each plane contains both points, so each contains AB. A shared point C off AB would give three noncollinear points in both planes. Those points determine only one plane. This contradicts the given distinct planes.",
+      "criteria": "Check that the proof puts the whole line in both planes and excludes a shared point outside it. A sketch alone does not prove either claim."
+    },
+    "checkpoint": {
+      "prompt": "Four distinct points lie in one plane. No three are collinear. A proof uses each pair of points to name a distinct line. How many lines does this give?",
+      "answer": 6,
+      "explanation": "Each pair names one line. No line contains a third point. With points A, B, C and D, the lines are AB, AC, AD, BC, BD and CD."
+    },
+    "review": {
+      "title": "Choose points that determine a figure",
+      "teacher": "Ask how many points define a line. Check that repeating a pair in reverse gives the same line.",
+      "step": {
+        "prompt": "What is the fewest number of distinct points needed to determine exactly one line?",
+        "answer": 2,
+        "hint": "Think about how many lines can pass through one point.",
+        "explanation": "Two distinct points determine exactly one line."
+      },
+      "retry": {
+        "prompt": "Four distinct points are not all in one plane. A proof uses triples of the points to determine planes. How many distinct planes do those triples determine?",
+        "answer": 4,
+        "hint": "Leave out one point at a time. Check what would happen if two triples gave the same plane.",
+        "explanation": "No three points can be collinear or all four would be coplanar. Each of the four triples gives a different plane because no plane contains all four points."
+      }
+    }
+  },
+  "module-12-lesson-5": {
+    "title": "Proving Segment Relationships",
+    "paper": {
+      "prompt": "Points A, B, C and D lie on one line in that order. AB and CD are congruent. Write a two-column proof that AC and BD are congruent. Name the common segment.",
+      "solution": "AB = CD by the given congruence. BC = BC by the reflexive property. Add BC to both lengths to get AB + BC = CD + BC. By commutativity, CD + BC = BC + CD. Segment addition gives AC = AB + BC and BD = BC + CD. Thus AC = BD, so the segments are congruent.",
+      "criteria": "Check that each statement has a reason. The shared segment is BC. Do not assume B or C is a midpoint."
+    },
+    "checkpoint": {
+      "prompt": "K, L, M and N lie on one line in that order. KL = MN and KM = 19 cm. If LM = 6 cm, find MN in centimeters.",
+      "answer": 13,
+      "explanation": "Subtract the common part LM from KM to find KL = 19 − 6 = 13 cm. MN has the same length."
+    },
+    "review": {
+      "title": "Remove the common segment",
+      "teacher": "Ask the student to mark the shared part of two segments. Check that the same length is removed from each.",
+      "step": {
+        "prompt": "Point T lies between R and S. RS = 17 cm and TS = 9 cm. Find RT in centimeters.",
+        "answer": 8,
+        "hint": "Write the whole as the sum of two parts.",
+        "explanation": "RT = RS − TS = 17 − 9 = 8 cm."
+      },
+      "retry": {
+        "prompt": "P, Q, R and S lie on one line in that order. PR = QS and QR = 11 meters. If PR = 28 meters, find RS in meters.",
+        "answer": 17,
+        "hint": "Substitute the given equal length for QS. Then remove QR.",
+        "explanation": "QS = 28 m. Segment addition gives RS = QS − QR = 28 − 11 = 17 m."
+      }
+    }
+  },
+  "module-12-lesson-6": {
+    "title": "Proving Angle Relationships",
+    "paper": {
+      "prompt": "Lines AC and BD intersect at O. O lies between A and C and between B and D. Write a two-column proof that angles AOB and COD are congruent. Use linear pairs and a shared angle. Do not assume that vertical angles are congruent.",
+      "solution": "OA and OC are opposite rays. OB and OD are opposite rays. The given order of the points establishes both pairs of opposite rays. Let a, b and c measure angles AOB, BOC and COD in degrees. Linear pairs give a + b = 180 and b + c = 180. Subtract b from each to get a = c. Equal measures give congruent angles.",
+      "criteria": "Require both linear pairs, the shared angle BOC and a reason for each step. Citing the result to be proved is circular."
+    },
+    "checkpoint": {
+      "prompt": "Two angles form a linear pair. Their measures are (3x + 5)° and (2x + 10)°. Find the measure of the first angle in degrees.",
+      "answer": 104,
+      "explanation": "The sum gives 5x + 15 = 180, so x = 33. The first measure is 3(33) + 5 = 104°."
+    },
+    "review": {
+      "title": "Use the straight angle",
+      "teacher": "Ask the student to identify the opposite rays. Check whether the requested answer is the variable or an angle measure.",
+      "step": {
+        "prompt": "One angle of a linear pair measures 108°. Find the measure of the other angle in degrees.",
+        "answer": 72,
+        "hint": "Use the sum of the two adjacent angles on a straight line.",
+        "explanation": "The second measure is 180° − 108° = 72°."
+      },
+      "retry": {
+        "prompt": "A linear pair has measures (2y + 4)° and (4y − 10)°. Find the measure of the second angle in degrees.",
+        "answer": 114,
+        "hint": "Combine the two expressions first. Then substitute into the second expression.",
+        "explanation": "Solve 6y − 6 = 180 to get y = 31. The second angle measures 4(31) − 10 = 114°."
+      }
+    }
+  },
+  "module-12-lesson-7": {
+    "title": "Parallel Lines and Transversals",
+    "paper": {
+      "prompt": "Two horizontal parallel lines have a transversal that rises to the right. Draw them. At the top crossing, the upper right angle measures 64°. Mark its corresponding angle. Mark both interior angles on the right of the transversal. Justify their measures.",
+      "solution": "The corresponding angle at the bottom crossing is above the line on the right. It measures 64° and is the lower interior angle on that side. The upper interior angle forms a linear pair with the given angle. It measures 116°. The same-side interior angles sum to 180°.",
+      "criteria": "Check the placement of the corresponding angles and the supplementary interior pair. The corresponding angle is also one of the two interior angles."
+    },
+    "checkpoint": {
+      "prompt": "Two parallel lines are cut by a transversal. One interior angle measures 73°. Find the same-side interior angle at the other crossing in degrees.",
+      "answer": 107,
+      "explanation": "Same-side interior angles are supplementary. The unknown angle measures 180° − 73° = 107°."
+    },
+    "review": {
+      "title": "Recognize a supplementary pair",
+      "teacher": "Ask the student to mark the region between the parallel lines. Check whether the angles lie on the same side of the transversal.",
+      "step": {
+        "prompt": "One of two supplementary angles measures 123°. Find the other measure in degrees.",
+        "answer": 57,
+        "hint": "Use a total of one straight angle.",
+        "explanation": "Subtract 123° from 180° to get 57°."
+      },
+      "retry": {
+        "prompt": "A transversal crosses two parallel streets. Two same-side interior angles measure (2x + 8)° and 98°. Find x.",
+        "answer": 37,
+        "hint": "Set their sum equal to the measure of a straight angle.",
+        "explanation": "The equation is 2x + 8 + 98 = 180. Thus 2x = 74 and x = 37."
+      }
+    }
+  },
+  "module-12-lesson-8": {
+    "title": "Slope and Equations of Lines",
+    "paper": {
+      "prompt": "Line L passes through (−3, 4) and (3, 8). Find equations for a parallel line and a perpendicular line through (2, −1). Verify the slopes and show that each new line contains the given point.",
+      "solution": "The slope of L is (8 − 4)/(3 + 3) = 2/3. The parallel line is y = (2/3)x − 7/3. The perpendicular line is y = (−3/2)x + 2. The parallel slope matches. The perpendicular slope gives a product of −1. Both equations give y = −1 at x = 2.",
+      "criteria": "Check the change in y over the change in x and both substitutions. A perpendicular slope needs both a sign change and a reciprocal."
+    },
+    "checkpoint": {
+      "prompt": "A line perpendicular to y = 2x + 3 passes through (4, 5). Find its y-intercept as a number.",
+      "answer": 7,
+      "explanation": "The perpendicular slope is −1/2. Substitution gives 5 = (−1/2)4 + b, so b = 7."
+    },
+    "review": {
+      "title": "Find a perpendicular slope",
+      "teacher": "Ask the student to multiply the two slopes. Check whether the product equals −1.",
+      "step": {
+        "prompt": "Find the slope of a line perpendicular to a line with slope 1/4.",
+        "answer": -4,
+        "hint": "Use the negative reciprocal.",
+        "explanation": "The product (1/4)(−4) is −1. The required slope is −4."
+      },
+      "retry": {
+        "prompt": "A line perpendicular to y = −0.5x + 8 passes through (3, −2). Find its y-intercept as a number.",
+        "answer": -8,
+        "hint": "Find the perpendicular slope. Substitute the given point into y = mx + b.",
+        "explanation": "The required slope is 2. Solve −2 = 2(3) + b to get b = −8."
+      }
+    }
+  },
+  "module-12-lesson-9": {
+    "title": "Proving Lines Parallel",
+    "paper": {
+      "prompt": "A transversal cuts two coplanar lines. Two alternate interior angles measure (3x + 8)° and (5x − 20)°. Find the value of x that makes the lines parallel. Prove that your value works. Explain why x = 12 fails.",
+      "solution": "Parallel lines require equal alternate interior angles. Solve 3x + 8 = 5x − 20 to get x = 14. Both angles then measure 50°. The converse of the alternate interior angles theorem proves the lines parallel. At x = 12, the measures are 44° and 40°, which rules out parallel lines.",
+      "criteria": "Require a check of both measures and a converse theorem. Solving an equation alone does not justify the parallel conclusion."
+    },
+    "checkpoint": {
+      "prompt": "A transversal cuts two coplanar lines. Corresponding angles measure (4x + 11)° and 95°. Find x so that the lines are parallel.",
+      "answer": 21,
+      "explanation": "Corresponding angles must be equal. Solve 4x + 11 = 95 to get x = 21. Both angles then measure 95°. The Corresponding Angles Converse proves that the lines are parallel."
+    },
+    "review": {
+      "title": "Use angle pairs to prove lines parallel",
+      "teacher": "Ask which pair would have equal measures. Check the equation before solving for the variable.",
+      "step": {
+        "prompt": "An angle measures (2x + 7)°. Find x if the angle must measure 69°.",
+        "answer": 31,
+        "hint": "Set the expression equal to the required angle measure.",
+        "explanation": "Solve 2x + 7 = 69. Then 2x = 62 and x = 31."
+      },
+      "retry": {
+        "prompt": "A transversal cuts two coplanar lines. Alternate interior angles measure (3t + 4)° and (t + 40)°. Find t that makes the lines parallel.",
+        "answer": 18,
+        "hint": "The converse theorem uses congruent alternate interior angles.",
+        "explanation": "Set 3t + 4 = t + 40. Then t = 18 and both angles measure 58°. This proves the lines parallel."
+      }
+    }
+  },
+  "module-12-lesson-10": {
+    "title": "Perpendiculars and Distance",
+    "paper": {
+      "prompt": "A path follows the line y = (3/4)x. A gate is at G = (1, 7). Find the nearest point on the path and its distance from G. Prove that the segment is perpendicular to the path.",
+      "solution": "The perpendicular slope is −4/3. Its line through G is y − 7 = (−4/3)(x − 1). Solve with y = (3/4)x to get (4, 3). The segment has changes 3 and −4, so its length is 5 units. The slope product is −1, confirming the shortest path.",
+      "criteria": "Require the foot on both lines and a perpendicular slope check. The vertical distance to the slanted line is not the shortest distance."
+    },
+    "checkpoint": {
+      "prompt": "Find the distance in units between the parallel lines y = (3/4)x and y = (3/4)x + 12.5.",
+      "answer": 10,
+      "explanation": "The origin lies on the first line. The perpendicular y = (−4/3)x meets the second line at (−6, 8). The distance is √(36 + 64) = 10 units."
+    },
+    "review": {
+      "title": "Find the perpendicular direction",
+      "teacher": "Ask the student to draw the shortest connecting segment. Check its slope against the slope of the lines.",
+      "step": {
+        "prompt": "Find the slope of a line perpendicular to y = (2/3)x + 1.",
+        "answer": -1.5,
+        "hint": "Find the negative reciprocal of the given slope.",
+        "explanation": "The negative reciprocal of 2/3 is −3/2, which equals −1.5."
+      },
+      "retry": {
+        "prompt": "Find the distance in units from P = (−9, 13) to the line y = (4/3)x.",
+        "answer": 15,
+        "hint": "Draw a line through P with slope −3/4. Find its intersection with the given line.",
+        "explanation": "The perpendicular line y − 13 = (−3/4)(x + 9) meets the given line at (3, 4). The changes from P are 12 and −9. The distance is √(144 + 81) = 15 units."
+      }
+    }
+  },
+  "module-13-lesson-1": {
+    "title": "Reflections",
+    "paper": {
+      "prompt": "Plot A = (−4, 1), B = (−1, 3) and C = (0, −2). Reflect triangle ABC across x = 2. Label the image. Verify that the reflection line is the perpendicular bisector of AA′.",
+      "solution": "For reflection across x = 2, use x′ = 4 − x and y′ = y. The images are A′ = (8, 1), B′ = (5, 3) and C′ = (4, −2). Segment AA′ is horizontal and has midpoint (2, 1). The vertical line x = 2 bisects AA′ at a right angle.",
+      "criteria": "Check all six plotted points and the midpoint and direction of AA′. Changing the sign of x alone reflects across x = 0."
+    },
+    "checkpoint": {
+      "prompt": "Reflect P = (7, −3) across the line x = −2. Find the x-coordinate of the image.",
+      "answer": -11,
+      "explanation": "P is 9 units right of x = −2. Move 9 units left from −2 to reach −11."
+    },
+    "review": {
+      "title": "Find the distance from the reflection line",
+      "teacher": "Ask the student to mark the line and measure the perpendicular gap. Check the direction of the second move.",
+      "step": {
+        "prompt": "Find the horizontal distance in units from (−3, 1) to the line x = 5.",
+        "answer": 8,
+        "hint": "Compare the two x-coordinates.",
+        "explanation": "The distance is 5 − (−3) = 8 units."
+      },
+      "retry": {
+        "prompt": "Reflect (−1, −4) across the line y = 3. Find the y-coordinate of the image.",
+        "answer": 10,
+        "hint": "Measure the gap to the horizontal line. Place the image the same distance above it.",
+        "explanation": "The gap is 3 − (−4) = 7. The image lies at y = 3 + 7 = 10."
+      }
+    }
+  },
+  "module-13-lesson-2": {
+    "title": "Translations",
+    "paper": {
+      "prompt": "A translation sends A = (−2, 5) to A′ = (3, 1). B = (4, 6) and C = (1, −1). Plot the original triangle and its image. Test the claim that C′ = (6, 3).",
+      "solution": "The change is (3 − (−2), 1 − 5) = (5, −4). Add this vector to each vertex. B′ = (9, 2) and C′ = (6, −5). The proposed C′ moves up 4 instead of down 4, so it fails the translation rule.",
+      "criteria": "Require the same displacement at every vertex. Check the plotted image and the sign of the vertical change."
+    },
+    "checkpoint": {
+      "prompt": "A translation sends (−4, 2) to (3, 6). The same translation sends (5, −2) to Q. Find the x-coordinate of Q.",
+      "answer": 12,
+      "explanation": "The horizontal change is 3 − (−4) = 7. Add 7 to 5 to get 12."
+    },
+    "review": {
+      "title": "Find the signed displacement",
+      "teacher": "Ask the student to subtract the starting coordinate from the image coordinate. Check the direction on the grid.",
+      "step": {
+        "prompt": "A translation sends (5, 4) to (−1, 7). Find the signed horizontal change.",
+        "answer": -6,
+        "hint": "Use final x minus initial x.",
+        "explanation": "Subtract 5 from −1 to get −6. This means 6 units left."
+      },
+      "retry": {
+        "prompt": "A translation sends (2, 8) to (−3, −1). It sends (7, 4) to R. Find the y-coordinate of R.",
+        "answer": -5,
+        "hint": "Find the change in y for the first point. Apply it to the second point.",
+        "explanation": "The vertical change is −1 − 8 = −9. Add −9 to 4 to get −5."
+      }
+    }
+  },
+  "module-13-lesson-3": {
+    "title": "Rotations",
+    "paper": {
+      "prompt": "Draw triangle ABC with A = (3, 1), B = (3, 4) and C = (5, 1). Rotate it 90° counterclockwise about (1, 1). Plot the image. Show that B and its image are equally far from the center.",
+      "solution": "Subtract the center, rotate each offset (u, v) to (−v, u), then add the center. The images are A′ = (1, 3), B′ = (−2, 3) and C′ = (1, 5). The offsets of B and B′ are (2, 3) and (−3, 2). Both distances are √13 units.",
+      "criteria": "Check the direction and all three image coordinates. Rotating the original coordinates directly would use the origin as center."
+    },
+    "checkpoint": {
+      "prompt": "Rotate (8, −2) by 90° counterclockwise about (2, 1). Find the x-coordinate of the image.",
+      "answer": 5,
+      "explanation": "The offset (6, −3) rotates to (3, 6). Add the center to get (5, 7), so x = 5."
+    },
+    "review": {
+      "title": "Rotate a vector at the origin",
+      "teacher": "Ask the student to draw a quarter turn. Check which coordinate changes sign after the coordinates switch places.",
+      "step": {
+        "prompt": "Rotate (2, 5) by 90° counterclockwise about the origin. Find the x-coordinate of the image.",
+        "answer": -5,
+        "hint": "After a counterclockwise quarter turn, the new x is the opposite of the old y.",
+        "explanation": "The rotation sends (2, 5) to (−5, 2). The x-coordinate is −5."
+      },
+      "retry": {
+        "prompt": "Rotate (−4, 2) by 90° counterclockwise about (1, −3). Find the y-coordinate of the image.",
+        "answer": -8,
+        "hint": "Subtract the center before rotating. Add it back after the quarter turn.",
+        "explanation": "The offset (−5, 5) rotates to (−5, −5). Add (1, −3) to get (−4, −8)."
+      }
+    }
+  },
+  "module-13-lesson-4": {
+    "title": "Compositions of Transformations",
+    "paper": {
+      "prompt": "Reflect A = (1, 1), B = (4, 1) and C = (1, 3) across x = 2 and then across x = 5. Plot both images. Use a general point to identify the equivalent single motion. Explain why the final triangle is congruent to the first.",
+      "solution": "The first image has vertices (3, 1), (0, 1) and (3, 3). The final vertices are (7, 1), (10, 1) and (7, 3). In general, x becomes 4 − x and then 10 − (4 − x) = x + 6. The y-coordinate stays fixed. A translation 6 units right preserves lengths and angles.",
+      "criteria": "Require the intermediate image and a rule for all points. The shift is twice the distance between the reflection lines."
+    },
+    "checkpoint": {
+      "prompt": "Reflect (−4, 3) across x = −1 and then across x = 4. Find the final x-coordinate.",
+      "answer": 6,
+      "explanation": "The first reflection gives x = −2 − (−4) = 2. The second gives x = 8 − 2 = 6."
+    },
+    "review": {
+      "title": "Track the intermediate image",
+      "teacher": "Ask the student to label the first image. Check that it becomes the input to the second motion.",
+      "step": {
+        "prompt": "Reflect (5, 1) across x = 1. Find the x-coordinate of the image.",
+        "answer": -3,
+        "hint": "The reflection line lies halfway between the two x-coordinates.",
+        "explanation": "The point starts 4 units right of x = 1. Move 4 units left from there to get −3."
+      },
+      "retry": {
+        "prompt": "Reflect (2, 5) across y = 3 and then across y = −2. Find the final y-coordinate.",
+        "answer": -5,
+        "hint": "Complete the first reflection before measuring the distance to the second line.",
+        "explanation": "First y becomes 6 − 5 = 1. Then y becomes −4 − 1 = −5."
+      }
+    }
+  },
+  "module-13-lesson-5": {
+    "title": "Tessellations",
+    "paper": {
+      "prompt": "Can regular pentagons alone tile a plane edge to edge? Compare them with regular hexagons. Sketch a vertex of a hexagon tiling. Explain how the pattern continues.",
+      "solution": "A regular pentagon has interior angle 108°. Three give 324°, leaving 36°. Four exceed 360°. A regular hexagon has interior angle 120°. Three fill 360°. Join regular hexagons along full edges and repeat the rows with a staggered shift to cover the plane.",
+      "criteria": "Require both angle checks and a sketch of three hexagons meeting at a vertex. A small gap prevents a tiling."
+    },
+    "checkpoint": {
+      "prompt": "An edge-to-edge tiling uses only equilateral triangles. How many triangles meet at each vertex?",
+      "answer": 6,
+      "explanation": "Each angle is 60°. Divide 360° by 60° to get six triangles."
+    },
+    "review": {
+      "title": "Find one interior angle",
+      "teacher": "Ask the student whether the angle lies inside the tile. Check the angle before counting copies around a vertex.",
+      "step": {
+        "prompt": "The six interior angles of a regular hexagon total 720°. Find one interior angle in degrees.",
+        "answer": 120,
+        "hint": "A regular polygon has equal interior angles.",
+        "explanation": "Divide 720° by 6 to get 120°."
+      },
+      "retry": {
+        "prompt": "Two regular octagons meet at a vertex in an edge-to-edge tiling. Find the remaining angle in degrees that other tiles must fill at this vertex.",
+        "answer": 90,
+        "hint": "Find the interior angle of one octagon. Subtract both octagon angles from a full turn.",
+        "explanation": "Each octagon contributes (8 − 2) × 180° ÷ 8 = 135°. That leaves 360° − 270° = 90°."
+      }
+    }
+  },
+  "module-13-lesson-6": {
+    "title": "Symmetry",
+    "paper": {
+      "prompt": "Draw a rectangle 8 units wide and 4 units tall. Show all lines of symmetry and the center of rotation. State the order of its rotational symmetry and the smallest positive rotation. Explain why a diagonal fails as a reflection line.",
+      "solution": "Draw the horizontal and vertical lines through the center. They are the only two reflection lines. Their intersection is the rotation center. A half turn and a full turn give order 2. The smallest positive rotation is 180°. A diagonal would need to exchange adjacent sides of unequal lengths, which a reflection cannot do.",
+      "criteria": "Check both midlines and the center. Require the order and angle. A quarter turn exchanges the unequal dimensions."
+    },
+    "checkpoint": {
+      "prompt": "A regular 12-sided polygon rotates about its center. Find the smallest positive angle in degrees that maps it onto itself.",
+      "answer": 30,
+      "explanation": "A turn by one vertex spacing maps the polygon onto itself. The spacing is 360° ÷ 12 = 30°."
+    },
+    "review": {
+      "title": "Connect one turn to the order",
+      "teacher": "Ask the student to mark each matching position in one full turn. Check whether the answer needs a count or an angle.",
+      "step": {
+        "prompt": "A design first matches itself after a 45° turn about its center. What is the order of its rotational symmetry?",
+        "answer": 8,
+        "hint": "Count how many matching turns fill 360°.",
+        "explanation": "The order is 360 ÷ 45 = 8."
+      },
+      "retry": {
+        "prompt": "A regular octagon rotates around its center. Find the smallest positive rotation in degrees that maps it onto itself.",
+        "answer": 45,
+        "hint": "Divide a full turn into equal steps between adjacent vertices.",
+        "explanation": "Eight equal steps fill a full turn. Each step is 360° ÷ 8 = 45°."
+      }
+    }
+  },
+  "module-14-lesson-1": {
+    "title": "Angles of Triangles",
+    "paper": {
+      "prompt": "In triangle ABC, extend BC beyond C to D. Angle A measures (2x + 6)°, angle B measures (x + 9)° and angle ACD measures 111°. Sketch the triangle. Find all interior angles. Classify the triangle by angle measure. Check your result.",
+      "solution": "The exterior angle equals the sum of the remote interior angles. Solve 3x + 15 = 111 to get x = 32. Angles A and B measure 70° and 41°. Angle C measures 180° − 111° = 69°. The sum is 180°. All three are acute.",
+      "criteria": "Check that D lies beyond C. Require the two remote angles in the equation. The exterior angle does not belong in the interior sum."
+    },
+    "checkpoint": {
+      "prompt": "An exterior angle of a triangle measures 124°. One remote interior angle measures 48°. Find the other remote interior angle in degrees.",
+      "answer": 76,
+      "explanation": "The two remote angles sum to 124°. Subtract 48° to get 76°."
+    },
+    "review": {
+      "title": "Find the interior angle at the extension",
+      "teacher": "Ask which interior angle touches the exterior angle. Check the linear pair before adding the triangle angles.",
+      "step": {
+        "prompt": "A triangle has an exterior angle of 118°. Find its adjacent interior angle in degrees.",
+        "answer": 62,
+        "hint": "The two angles form a straight angle.",
+        "explanation": "The interior angle measures 180° − 118° = 62°."
+      },
+      "retry": {
+        "prompt": "Extend side MN of triangle LMN beyond N. The exterior angle at N measures 133°. Angle M measures 64°. Find angle L in degrees.",
+        "answer": 69,
+        "hint": "Find the adjacent interior angle and use the triangle sum, or subtract the known remote angle.",
+        "explanation": "The exterior angle equals the sum of the measures at L and M. Angle L measures 133° − 64° = 69°."
+      }
+    }
+  },
+  "module-14-lesson-2": {
+    "title": "Congruent Triangles",
+    "paper": {
+      "prompt": "Triangle ABC is congruent to triangle QRP in that order. AB = 2x + 3 cm, QR = 17 cm, angle A = 48° and angle P = 62°. Find x and angle R. Write a correct congruence statement starting with triangle CAB. Explain the order.",
+      "solution": "A corresponds to Q, B to R and C to P. Thus 2x + 3 = 17 gives x = 7. Angle Q measures 48°, so angle R measures 180° − 48° − 62° = 70°. The matching order gives triangle CAB congruent to triangle PQR.",
+      "criteria": "Check all three matches before the calculations. The first vertex in the new statement must correspond to C."
+    },
+    "checkpoint": {
+      "prompt": "Triangle ABC is congruent to triangle FDE in that order. BC = 3x + 1 cm and DE = 25 cm. Find x.",
+      "answer": 8,
+      "explanation": "B matches D and C matches E. Corresponding sides are equal, so 3x + 1 = 25 and x = 8."
+    },
+    "review": {
+      "title": "Match the positions of the vertices",
+      "teacher": "Ask the student to write the two vertex orders in rows. Check that both endpoints of the selected side match.",
+      "step": {
+        "prompt": "Triangle LMN is congruent to triangle RST in that order. LM = 11 cm, MN = 13 cm and LN = 16 cm. Find RT in centimeters.",
+        "answer": 16,
+        "hint": "Use the first and third letters in each name.",
+        "explanation": "R matches L and T matches N. Thus RT = LN = 16 cm."
+      },
+      "retry": {
+        "prompt": "Triangle KLM is congruent to triangle WUV in that order. Angle L measures (4y − 5)° and angle U measures 47°. Find y.",
+        "answer": 13,
+        "hint": "Match the middle vertices. Set their angle measures equal.",
+        "explanation": "Corresponding angles give 4y − 5 = 47. Thus 4y = 52 and y = 13."
+      }
+    }
+  },
+  "module-14-lesson-3": {
+    "title": "Proving Triangles Congruent: SSS, SAS",
+    "paper": {
+      "prompt": "Points B and D are on opposite sides of line AC. AB = AD and CB = CD. Prove triangles ABC and ADC congruent by side-side-side. Now replace CB = CD with equal angles BAC and DAC. Prove congruence again by side-angle-side.",
+      "solution": "Both triangles share AC, so AC = AC. The given AB = AD and CB = CD complete three pairs of sides. Thus triangle ABC is congruent to triangle ADC. In the second proof, AB = AD and AC = AC still hold. The equal angles at A lie between those sides, so side-angle-side proves the same match.",
+      "criteria": "Require the shared side and matching vertex order in both proofs. The second proof must use the included angles and cannot assume CB = CD."
+    },
+    "checkpoint": {
+      "prompt": "In triangles ABC and DEF, AB = DE, BC = EF and angles B and E are equal. AC = 2x + 3 cm and DF = 21 cm. Use side-angle-side congruence to find x.",
+      "answer": 9,
+      "explanation": "The equal angles lie between the matched sides. Thus AC = DF. Solve 2x + 3 = 21 to get x = 9."
+    },
+    "review": {
+      "title": "Identify the included angle",
+      "teacher": "Ask the student to trace the two known sides to their common vertex. Check that this vertex names the included angle.",
+      "step": {
+        "prompt": "In triangle KLM, angle K measures 35° and angle M measures 77°. Find the angle in degrees between sides KL and LM.",
+        "answer": 68,
+        "hint": "Find the common vertex. Use the triangle angle sum.",
+        "explanation": "The sides meet at L. Its angle measures 180° − 35° − 77° = 68°."
+      },
+      "retry": {
+        "prompt": "Triangles JKL and STU have JK = ST, KL = TU and JL = SU. Angle L measures (3t + 8)° and angle U measures 53°. Use side-side-side congruence to find t.",
+        "answer": 15,
+        "hint": "Match the vertices shared by the corresponding side pairs. Compare their angle measures.",
+        "explanation": "The three side pairs show congruence with L matching U. Solve 3t + 8 = 53 to get t = 15."
+      }
+    }
+  },
+  "module-14-lesson-4": {
+    "title": "Proving Triangles Congruent: ASA, AAS",
+    "paper": {
+      "prompt": "In triangles ABC and DEF, angles A and D are congruent. Angles B and E are congruent. Give two separate congruence proofs. First assume AB = DE. Then use only BC = EF as the side condition. Explain why the theorem changes.",
+      "solution": "The angles match A to D and B to E. AB and DE lie between those angles. The first proof uses angle-side-angle. In the second proof, BC and EF lie opposite A and D. They are nonincluded sides, so angle-angle-side applies. Both proofs give triangle ABC congruent to triangle DEF.",
+      "criteria": "Require the two distinct side conditions and a reason for each theorem. Two angle pairs alone cannot establish congruence."
+    },
+    "checkpoint": {
+      "prompt": "In triangles ABC and PQR, angle A equals angle P and angle B equals angle Q. AB = PQ, BC = 4x − 2 cm and QR = 30 cm. Use angle-side-angle congruence to find x.",
+      "answer": 8,
+      "explanation": "AB and PQ are the included sides. Congruence gives BC = QR. Solve 4x − 2 = 30 to get x = 8."
+    },
+    "review": {
+      "title": "Locate the included side",
+      "teacher": "Ask the student to join the two given angle vertices. Check that this segment belongs to both angles.",
+      "step": {
+        "prompt": "In triangle JKL, JK = 9 cm, KL = 12 cm and JL = 14 cm. Find the length in centimeters of the side between angles J and L.",
+        "answer": 14,
+        "hint": "Use the angle vertices as endpoints.",
+        "explanation": "The included side is JL. Its length is 14 cm."
+      },
+      "retry": {
+        "prompt": "In triangles KLM and STU, angle K equals angle S and angle M equals angle U. KL = ST, KM = 3y + 1 cm and SU = 34 cm. Use angle-angle-side congruence to find y.",
+        "answer": 11,
+        "hint": "The given side is not the included side. Match K and M to their corresponding vertices.",
+        "explanation": "The two angle pairs and equal nonincluded sides give congruence. KM = SU, so 3y + 1 = 34 gives y = 11."
+      }
+    }
+  },
+  "module-14-lesson-5": {
+    "title": "Proving Right Triangles Congruent",
+    "paper": {
+      "prompt": "Triangles ABC and DEF have right angles at C and F. AB = DE and AC = DF. Write a short proof that BC = EF. Then replace AC = DF with equal acute angles A and D. Explain why the same conclusion follows.",
+      "solution": "AB and DE lie opposite the right angles, so they are hypotenuses. AC and DF are matched legs. Hypotenuse-leg congruence gives triangle ABC congruent to triangle DEF. Thus BC = EF. In the second case the matching hypotenuses and acute angles give hypotenuse-angle congruence. The corresponding legs still match.",
+      "criteria": "Check the right angles and hypotenuses in both proofs. Require a valid correspondence before accepting the final equality."
+    },
+    "checkpoint": {
+      "prompt": "Triangles ABC and PQR have right angles at C and R. AB = PQ and AC = PR. BC = 2x + 5 cm and QR = 27 cm. Use hypotenuse-leg congruence to find x.",
+      "answer": 11,
+      "explanation": "The matching hypotenuses and legs give congruent right triangles. BC = QR, so 2x + 5 = 27 gives x = 11."
+    },
+    "review": {
+      "title": "Identify the hypotenuse",
+      "teacher": "Ask the student to mark each right angle. Check which side lies opposite it before matching the legs.",
+      "step": {
+        "prompt": "Triangle XYZ has a right angle at Y. XY = 9 cm, YZ = 12 cm and XZ = 15 cm. Find the length of the hypotenuse in centimeters.",
+        "answer": 15,
+        "hint": "Choose the side opposite Y.",
+        "explanation": "XZ lies opposite Y. It is the hypotenuse and measures 15 cm."
+      },
+      "retry": {
+        "prompt": "Triangles KLM and STU have right angles at M and U. KM = SU and LM = TU. KL = 3t − 1 cm and ST = 23 cm. Use leg-leg congruence to find t.",
+        "answer": 8,
+        "hint": "Match the hypotenuses after checking the two pairs of legs.",
+        "explanation": "The legs give congruent right triangles. Their hypotenuses match, so 3t − 1 = 23 and t = 8."
+      }
+    }
+  },
+  "module-14-lesson-6": {
+    "title": "Isosceles and Equilateral Triangles",
+    "paper": {
+      "prompt": "In triangle ABC, AB = AC. Angle B measures (2x + 7)° and angle C measures (3x − 19)°. Find all angles. In triangle DEF, angles E and F each have the measure you found for B. Prove which sides of DEF must be equal.",
+      "solution": "Equal sides give equal opposite angles. Solve 2x + 7 = 3x − 19 to get x = 26. Both base angles measure 59°. Angle A measures 180° − 118° = 62°. In DEF, angles E and F are equal. The converse of the isosceles triangle theorem gives DF = DE.",
+      "criteria": "Require the angle sum and both directions of the theorem. Match each angle to the side across from it."
+    },
+    "checkpoint": {
+      "prompt": "An isosceles triangle has vertex angle 54° between the equal sides. Find one base angle in degrees.",
+      "answer": 63,
+      "explanation": "The equal base angles total 180° − 54° = 126°. Each is 63°."
+    },
+    "review": {
+      "title": "Find the sum of both base angles",
+      "teacher": "Ask which angle lies between the equal sides. Check the remaining sum before dividing by two.",
+      "step": {
+        "prompt": "One angle of a triangle measures 67°. Find the sum of the other two angles in degrees.",
+        "answer": 113,
+        "hint": "Remove the known angle from the triangle total.",
+        "explanation": "The remaining sum is 180° − 67° = 113°."
+      },
+      "retry": {
+        "prompt": "Triangle RST has RS = RT and angle R measures 92°. Find the measure of angle T in degrees.",
+        "answer": 44,
+        "hint": "Angles S and T are opposite the equal sides. Divide their total equally.",
+        "explanation": "The two base angles sum to 88°. Each measures 44°."
+      }
+    }
+  },
+  "module-14-lesson-7": {
+    "title": "Triangles and Coordinate Proof",
+    "paper": {
+      "prompt": "Place the base of a triangle at A = (−a, 0) and B = (a, 0). Place C at (0, b), where a and b are positive. Use coordinates to prove CA = CB. Show that the median from C is also an altitude.",
+      "solution": "CA² = a² + b² and CB² = a² + b². The lengths are positive, so CA = CB. The midpoint of AB is (0, 0). The median from C is vertical. AB is horizontal, so the median is perpendicular to AB and is an altitude.",
+      "criteria": "Check both squared distances and the midpoint. A drawing alone cannot prove the result for every positive a and b."
+    },
+    "checkpoint": {
+      "prompt": "A = (−6, 0), B = (6, 0) and C = (0, 8). Find the common length of CA and CB in units.",
+      "answer": 10,
+      "explanation": "Both squared lengths equal 6² + 8² = 100. Both lengths equal 10 units."
+    },
+    "review": {
+      "title": "Compare squared side lengths",
+      "teacher": "Ask the student to write the coordinate differences for each side. Check whether the result requested is a length or its square.",
+      "step": {
+        "prompt": "P = (−2, 1) and Q = (3, 4). Find the squared length of PQ in square units.",
+        "answer": 34,
+        "hint": "Add the squares of the coordinate changes. Stop before taking a square root.",
+        "explanation": "The changes are 5 and 3, so PQ² = 25 + 9 = 34."
+      },
+      "retry": {
+        "prompt": "A triangle has vertices L = (−4, −3), M = (−4, 7) and N = (8, 2). Find the common length of LN and MN in units.",
+        "answer": 13,
+        "hint": "Compare the horizontal and vertical changes for both segments. Take a square root for the length.",
+        "explanation": "The changes are (12, 5) and (12, −5). Both squared lengths equal 169, so each length is 13 units."
+      }
+    }
+  }
+}

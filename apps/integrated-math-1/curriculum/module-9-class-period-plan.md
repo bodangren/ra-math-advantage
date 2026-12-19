@@ -13,12 +13,12 @@ It follows the planning model in `curriculum/course-spec.md`:
 
 | Day Type | Count |
 |----------|------:|
-| `instruction` | 10 |
-| `mastery` | 3 |
+| `instruction` | 12 |
+| `mastery` | 2 |
 | `jigsaw` | 1 |
 | `review` | 1 |
 | `test` | 1 |
-| **Total** | **16** |
+| **Total** | **17** |
 
 ## Notes
 
@@ -62,7 +62,5 @@ All Module 9 course objectives appear either as a primary objective or an embedd
 - `9-4` extends to measures of spread (range, IQR, standard deviation) and visual displays (box plots).
 - `9-5` brings shape analysis (symmetric vs. skewed) together with the choice of appropriate statistics.
 - `9-6` addresses transformations of data and comparison of two data sets — practical applications.
-- `9-7` on two-way tables is its own topic and ends naturally before a test.
+- Period 15 covers two-way tables. Period 16 reviews the module before the test in period 17.
 - The jigsaw day provides practice with real-world statistical analysis and detecting misleading data.
-
-(End of file - total 122 lines)

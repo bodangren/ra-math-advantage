@@ -34,7 +34,7 @@ const LESSONS = [
                 "* **Mean** — The arithmetic average of a data set, found by summing all values and dividing by the number of values.\n" +
                 "* **Median** — The middle value of an ordered data set; for an even number of values, it is the average of the two middle values.\n" +
                 "* **Mode** — The value that occurs most frequently in a data set.\n" +
-                "* **Percentile Rank** — The percentage of values in a data set that are less than or equal to a given value.\n" +
+                "* **Percentile Rank** — In this lesson, use the percentage of values strictly below the selected value.\n" +
                 "* **Outlier** — A data value that is substantially larger or smaller than most other values in the set.",
             },
           },
@@ -79,7 +79,7 @@ const LESSONS = [
                 "* **Median** — Arrange values in order from least to greatest. If there is an odd number of values, the median is the middle one. If there is an even number, the median is the mean of the two middle values.\n" +
                 "* **Mode** — Identify the value that appears most often. A data set can have one mode, more than one mode, or no mode.\n\n" +
                 "### Key Concept: Percentile Rank\n\n" +
-                "The percentile rank of a value tells you what percentage of the data falls at or below that value.\n\n" +
+                "Count only the values strictly below the selected value. Include all values, even ties, in the total.\n\n" +
                 "\n" +
                 "\\text{Percentile Rank} = \\frac{\\text{number of values less than the selected value}}{\\text{total number of values}} \\times 100\n" +
                 "\n",
@@ -143,7 +143,7 @@ const LESSONS = [
                 "\n" +
                 "\\text{Percentile Rank} = \\frac{\\text{number of values below}}{\\text{total number of values}} \\times 100\n" +
                 "\n" +
-                "Representative problem: In a competition of 12 marching bands with scores from 0 to 100, a band's percentile rank is found by counting how many of the 12 bands scored lower and multiplying that fraction by 100.",
+                "Suppose 12 bands compete. Nine score below 80, two score 80 and one scores above 80. The percentile rank of 80 is 9 ÷ 12 × 100 = 75. Neither tied score counts in the numerator.",
             },
           },
         ],
@@ -690,7 +690,7 @@ const LESSONS = [
                 "* **Five-Number Summary** — The minimum, first quartile [ Q_1 ], median, third quartile [ Q_3 ], and maximum of a data set\n" +
                 "* **Box Plot** — A graphical display of the five-number summary that shows the spread and center of a data set\n" +
                 "* **Interquartile Range (IQR)** — The difference between the third and first quartiles, [ IQR = Q_3 - Q_1 ], representing the middle 50% of data\n" +
-                "* **Standard Deviation** — A measure of how much the values in a data set deviate from the mean",
+                "* **Population Standard Deviation** — The square root of the mean of the squared deviations from the population mean.",
             },
           },
         ],
@@ -738,10 +738,10 @@ const LESSONS = [
                 "\n" +
                 "  IQR = Q_3 - Q_1\n" +
                 "\n" +
-                "* The **standard deviation** measures the average distance of each data point from the mean. To calculate it:\n" +
-                "  1. Find the mean of the data set.\n" +
+                "* The **population standard deviation** is the square root of the population variance. Treat the full data set as the population.\n" +
+                "  1. Find the population mean.\n" +
                 "  2. Find the squared deviation of each data value from the mean.\n" +
-                "  3. Find the mean of the squared deviations (variance).\n" +
+                "  3. Divide the sum of the squared deviations by the population size to find the variance.\n" +
                 "  4. Take the square root of the variance.",
             },
           },
@@ -790,16 +790,16 @@ const LESSONS = [
                 "## Example 2 — Five-Number Summary and Box Plot\n\n" +
                 "Determine the five-number summary for a data set and use it to draw a box plot.\n\n" +
                 "### Step 1: Order the Data\n\n" +
-                "Arrange the data values from least to greatest.\n\n" +
+                "Arrange the data values from least to greatest. In this lesson, divide the ordered data into two equal halves. If the count is odd, exclude the middle observation from both halves. If the count is even, use all observations.\n\n" +
                 "### Step 2: Find the Five-Number Summary\n\n" +
                 "* **Minimum:** the smallest value\n" +
                 "* **Maximum:** the largest value\n" +
                 "* **Median:** the middle value (or average of the two middle values)\n" +
                 "* **[ Q_1 ]:** the median of the lower half of the data\n" +
                 "* **[ Q_3 ]:** the median of the upper half of the data\n\n" +
-                "For example, for smartphone prices [ 311, 309, 312, 314, 399, 312 ]:\n" +
+                "The smartphone prices are 311, 309, 312, 314, 399 and 312. The lower half is 309, 311, 312. The upper half is 312, 314, 399. Each half contains one of the two middle prices. Both middle prices equal 312, so the median is 312.\n" +
                 "\n" +
-                "\\text{Min} = 309, \\quad Q_1 = 311.5, \\quad \\text{Median} = 312, \\quad Q_3 = 313, \\quad \\text{Max} = 399\n" +
+                "\\text{Min} = 309, \\quad Q_1 = 311, \\quad \\text{Median} = 312, \\quad Q_3 = 314, \\quad \\text{Max} = 399\n" +
                 "\n" +
                 "### Step 3: Draw the Box Plot\n\n" +
                 "Mark the five-number summary on a number line. Draw a box from [ Q_1 ] to [ Q_3 ] with a line at the median, and extend whiskers to the minimum and maximum.",
@@ -827,7 +827,7 @@ const LESSONS = [
                 "\n" +
                 "IQR = Q_3 - Q_1\n" +
                 "\n" +
-                "For example, given [ 43, 36, 51, 68, 50, 27, 38, 81, 33 ], the ordered data is [ 27, 33, 36, 38, 43, 50, 51, 68, 81 ]. The median is [ 43 ], [ Q_1 = 34.5 ], and [ Q_3 = 59.5 ], so:\n" +
+                "The ordered data are 27, 33, 36, 38, 43, 50, 51, 68, 81. Exclude the median of 43 from both halves. The lower quartile is (33 + 36) ÷ 2 = 34.5. The upper quartile is (51 + 68) ÷ 2 = 59.5.\n" +
                 "\n" +
                 "IQR = 59.5 - 34.5 = 25\n" +
                 "\n" +
@@ -848,7 +848,7 @@ const LESSONS = [
             content: {
               markdown:
                 "## Example 4 — Find the Standard Deviation\n\n" +
-                "Calculate the standard deviation of a data set using the mean and squared deviations.\n\n" +
+                "Use all five values as the population. Find the population standard deviation.\n\n" +
                 "### Step 1: Find the Mean\n\n" +
                 "Add all data values and divide by the number of values:\n" +
                 "\n" +
