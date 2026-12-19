@@ -6,61 +6,7 @@ import { describe, expect, it } from "vitest";
 import { seedLesson1_1 } from "@/convex/seed/seed_lesson_1_1";
 import { PRECALCULUS_TOPIC_11_SOURCE_ACTIVITY_ID } from "@/lib/learning-evidence/precalc-pilot";
 
-type Row = Record<string, unknown> & { _id: string };
-
-function createHarness() {
-  const rows: Record<string, Row[]> = {
-    lessons: [],
-    lesson_versions: [],
-    phase_versions: [],
-    phase_sections: [],
-    activities: [],
-  };
-  const db = {
-    query: (table: string) => ({
-      withIndex: (
-        _name: string,
-        configure: (query: { eq: (field: string, value: unknown) => unknown }) => unknown,
-      ) => {
-        const filters = new Map<string, unknown>();
-        const query = {
-          eq(field: string, value: unknown) {
-            filters.set(field, value);
-            return query;
-          },
-        };
-        configure(query);
-        const matches = () =>
-          (rows[table] ?? []).filter((row) =>
-            [...filters].every(([key, value]) => row[key] === value),
-          );
-        return {
-          collect: async () => matches(),
-          first: async () => matches()[0] ?? null,
-          unique: async () => {
-            const found = matches();
-            if (found.length > 1) throw new Error(`Duplicate ${table} rows`);
-            return found[0] ?? null;
-          },
-        };
-      },
-    }),
-    insert: async (table: string, document: Record<string, unknown>) => {
-      const target = rows[table] ?? (rows[table] = []);
-      const id = `${table}:${target.length + 1}`;
-      target.push({ _id: id, ...document });
-      return id;
-    },
-    patch: async (id: string, document: Record<string, unknown>) => {
-      const row = Object.values(rows)
-        .flat()
-        .find((candidate) => candidate._id === id);
-      if (!row) throw new Error(`Missing row ${id}`);
-      Object.assign(row, document);
-    },
-  };
-  return { db, rows };
-}
+import { createHarness } from "./lesson-seed-harness";
 
 async function runSeed(harness: ReturnType<typeof createHarness>) {
   const handler = Reflect.get(seedLesson1_1, "_handler") as (

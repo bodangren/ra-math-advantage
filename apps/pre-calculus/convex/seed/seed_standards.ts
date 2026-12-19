@@ -215,6 +215,16 @@ export const seedStandards = internalMutation({
         isActive: true,
       },
 
+      {
+        code: "HSF-TF.B.6",
+        description:
+          "(+) Explain how a strictly increasing or decreasing branch of a trigonometric function permits an inverse.",
+        studentFriendlyDescription:
+          "I can restrict the domain of a trigonometric function and explain why its inverse is a function.",
+        category: "Functions",
+        isActive: true,
+      },
+
       // Unit 4 — CED-defined standards (Parametric, Vectors, Matrices)
       {
         code: "HSA-REI.C.8",

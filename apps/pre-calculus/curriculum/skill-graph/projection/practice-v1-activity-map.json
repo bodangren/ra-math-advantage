@@ -6840,11 +6840,11 @@
       "rendererKey": "lesson-written-response",
       "mode": "worked_example",
       "alignmentNodeIds": [
-        "math.standard.ccss.hsf-tf-a-4",
+        "math.standard.ccss.hsf-tf-b-6",
         "math.standard.ccss.hsf-bf-b-4"
       ],
       "props": {
-        "content": "**Example 1:** Evaluate $\\cos^{-1}(-\\sqrt{2}/2)$.\n\n**Solution:**\n- We need the angle $\\theta$ in $[0, \\pi]$ where $\\cos(\\theta) = -\\sqrt{2}/2$.\n- On the unit circle, $\\cos(\\theta) = -\\sqrt{2}/2$ at $\\theta = 3\\pi/4$ and $\\theta = 5\\pi/4$.\n- Only $3\\pi/4$ is in $[0, \\pi]$.\n- Answer: $\\cos^{-1}(-\\sqrt{2}/2) = 3\\pi/4$.\n\n**Example 2:** Evaluate $\\sin^{-1}(-\\sqrt{3}/2)$.\n\n**Solution:**\n- We need $\\theta$ in $[-\\pi/2, \\pi/2]$ where $\\sin(\\theta) = -\\sqrt{3}/2$.\n- On the unit circle, $\\sin(\\theta) = -\\sqrt{3}/2$ at $\\theta = -\\pi/3$ and $\\theta = 4\\pi/3$.\n- Only $-\\pi/3$ is in $[-\\pi/2, \\pi/2]$.\n- Answer: $\\sin^{-1}(-\\sqrt{3}/2) = -\\pi/3$.\n\n**Example 3:** Evaluate $\\tan^{-1}(\\sqrt{3})$.\n\n**Solution:**\n- We need $\\theta$ in $(-\\pi/2, \\pi/2)$ where $\\tan(\\theta) = \\sqrt{3}$.\n- $\\tan(\\pi/3) = \\sqrt{3}$ and $\\pi/3$ is in $(-\\pi/2, \\pi/2)$.\n- Answer: $\\tan^{-1}(\\sqrt{3}) = \\pi/3$."
+        "content": "**Example 1:** Construct the inverse sine graph.\n\nRestrict $y=\\sin x$ to $[-\\pi/2,\\pi/2]$. Then $x=\\sin y$ gives $y=\\arcsin x$. Its domain is $[-1,1]$. Its range is $[-\\pi/2,\\pi/2]$.\n\nReflect $(-\\pi/2,-1)$, $(0,0)$, and $(\\pi/2,1)$ across $y=x$. Plot $(-1,-\\pi/2)$, $(0,0)$, and $(1,\\pi/2)$. Since $\\sin(\\pi/4)=\\sqrt{2}/2$, add $(\\sqrt{2}/2,\\pi/4)$. Draw a smooth increasing curve. It gets steeper near both closed endpoints.\n\n![The restricted sine curve reflects across y = x. Its inverse increases from (−1, −π/2) to (1, π/2).](/inverse-sin.svg)\n\n**Example 2:** Construct the inverse cosine graph.\n\nRestrict $y=\\cos x$ to $[0,\\pi]$. Then $x=\\cos y$ gives $y=\\arccos x$. Its domain is $[-1,1]$. Its range is $[0,\\pi]$.\n\nReflect $(0,1)$, $(\\pi/2,0)$, and $(\\pi,-1)$ across $y=x$. From left to right, plot $(-1,\\pi)$, $(0,\\pi/2)$, and $(1,0)$. Add $(-\\sqrt{2}/2,3\\pi/4)$ because $\\cos(3\\pi/4)=-\\sqrt{2}/2$. Draw a smooth decreasing curve with closed endpoints.\n\n![The restricted cosine and its inverse both decrease. The inverse starts at (−1, π) and ends at (1, 0).](/inverse-cos.svg)\n\nFor a composition, let $\\theta=\\arccos(3/5)$. The angle lies in the first quadrant. A right triangle with adjacent leg 3 and hypotenuse 5 has opposite leg 4. Thus $\\sin(\\arccos(3/5))=4/5$.\n\n**Example 3:** Construct the inverse tangent graph.\n\nRestrict $y=\\tan x$ to $(-\\pi/2,\\pi/2)$. Then $x=\\tan y$ gives $y=\\arctan x$. Its domain is all real numbers. Its range is $(-\\pi/2,\\pi/2)$.\n\nReflect $(-\\pi/4,-1)$, $(0,0)$, and $(\\pi/4,1)$ across $y=x$. Plot $(-1,-\\pi/4)$, $(0,0)$, and $(1,\\pi/4)$. The vertical asymptotes $x=\\pm\\pi/2$ become horizontal asymptotes $y=\\pm\\pi/2$. Draw a smooth increasing curve. It approaches $-\\pi/2$ to the left and $\\pi/2$ to the right. It reaches neither limit.\n\n![The tangent branch has two vertical asymptotes. Its inverse passes through the origin and approaches two horizontal asymptotes.](/inverse-tan.svg)"
       },
       "gradingConfig": {},
       "srsEligible": false
@@ -6861,11 +6861,11 @@
       "rendererKey": "lesson-written-response",
       "mode": "guided_practice",
       "alignmentNodeIds": [
-        "math.standard.ccss.hsf-tf-a-4",
+        "math.standard.ccss.hsf-tf-b-6",
         "math.standard.ccss.hsf-bf-b-4"
       ],
       "props": {
-        "content": "**Problem 1:** Write $\\sin^{-1}(1/2) = \\pi/6$ using arcsine notation.\n\n**Hint:** Replace $\\sin^{-1}$ with $\\arcsin$. The statement reads the same aloud.\n\n**Problem 2:** Evaluate $\\cos^{-1}(1/2)$.\n\n**Hint:** Find the angle in $[0, \\pi]$ whose cosine is $1/2$. Check both candidate angles from the unit circle.\n\n**Problem 3:** Why is $\\sin^{-1}(2)$ undefined?\n\n**Hint:** What is the domain of $\\sin^{-1}(x)$? Is $2$ in that interval?"
+        "content": "**Problem 1:** Sketch the restricted $\\sin$ graph and its inverse. Write the inverse rule, domain, and range. Use $\\pi/6$ to find an interior point on the inverse. Mark both endpoints.\n\n**Hint:** Start with $(\\pi/6,\\sin(\\pi/6))$. Exchange the coordinates. Which original inputs give the greatest and least sine values?\n\n**Problem 2:** Repeat for $\\cos$ using $\\pi/3$. Write the rule, domain, and range. Explain which endpoint of the inverse graph is higher.\n\n**Hint:** Compare the outputs at $0$ and $\\pi$ before you reflect the points.\n\n**Problem 3:** Repeat for $\\tan$ using $\\pi/3$. Write the rule, domain, and range. Label the asymptotes of both graphs. Explain why the inverse has no endpoints.\n\n**Hint:** Trace a vertical line as you reflect it across $y=x$. What happens to a fixed input coordinate?"
       },
       "gradingConfig": {},
       "srsEligible": false
@@ -8372,7 +8372,7 @@
       "nodeId": "math.precalc.skill.3.9.evaluate-inverse-trigonometric-functions",
       "blueprintId": "math.precalc.skill.3.9.evaluate-inverse-trigonometric-functions.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-tf-a-4",
+        "math.standard.ccss.hsf-tf-b-6",
         "math.standard.ccss.hsf-bf-b-4"
       ],
       "prerequisites": [
@@ -8908,13 +8908,21 @@
         "standardId": "math.standard.ccss.hsf-tf-a-4",
         "nodeIds": [
           "math.precalc.skill.3.8.analyze-the-tangent-function-and-its-transformations",
-          "math.precalc.skill.3.9.evaluate-inverse-trigonometric-functions",
           "math.precalc.skill.3.10.solve-trigonometric-equations-on-specified-intervals",
           "math.precalc.skill.3.11.analyze-reciprocal-trigonometric-functions",
           "math.precalc.skill.3.12.apply-trigonometric-identities-and-equivalent-representations"
         ],
-        "workedExampleCount": 5,
-        "guidedPracticeCount": 5,
+        "workedExampleCount": 4,
+        "guidedPracticeCount": 4,
+        "independentPracticeCount": 0
+      },
+      {
+        "standardId": "math.standard.ccss.hsf-tf-b-6",
+        "nodeIds": [
+          "math.precalc.skill.3.9.evaluate-inverse-trigonometric-functions"
+        ],
+        "workedExampleCount": 1,
+        "guidedPracticeCount": 1,
         "independentPracticeCount": 0
       },
       {
@@ -9585,10 +9593,10 @@
       },
       {
         "nodeId": "math.precalc.skill.3.9.evaluate-inverse-trigonometric-functions",
-        "title": "Evaluate inverse trigonometric functions and compositions",
+        "title": "Construct inverse trigonometric graphs and evaluate inverse functions",
         "kind": "skill",
         "standardsCovered": [
-          "math.standard.ccss.hsf-tf-a-4",
+          "math.standard.ccss.hsf-tf-b-6",
           "math.standard.ccss.hsf-bf-b-4"
         ],
         "prerequisitesMet": true,

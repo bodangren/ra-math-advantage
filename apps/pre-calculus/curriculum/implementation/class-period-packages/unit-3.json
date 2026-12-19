@@ -884,26 +884,20 @@
         "learningObjectiveFamily": "3.9.A",
         "essentialKnowledgeFamily": "3.9.A.*",
         "mathematicalPractices": [
-          "1.A",
-          "1.B",
           "1.C",
-          "2.A",
-          "2.B",
-          "3.A",
-          "3.B",
-          "3.C"
+          "2.B"
         ]
       },
       "passwaterSource": "curriculum/source/passwater/unit-3.md",
       "problemFamily": "apc_3_9",
       "dailyPhases": {
-        "warmUp": "Evaluate arcsin(1/2). 'What angle has a sine of 1/2? But there are two such angles on [0, 2π) — which one does arcsin return?'",
-        "topicIntroduction": "Passwater lesson 3-9: Inverse trig with restricted domains. arcsin: domain [−1, 1], range [−π/2, π/2]. arccos: domain [−1, 1], range [0, π]. arctan: domain all reals, range (−π/2, π/2). Critical: sin⁻¹(x) ≠ 1/sin(x). Output is always an angle. sin⁻¹(1/2) = π/6 (only one value). Common error: sin⁻¹(−√3/2) ≠ 4π/3 (outside range), correct answer is −π/3.",
-        "scaffoldedExamples": "Example 1: cos⁻¹(−√2/2) — need angle in [0, π] with cosine = −√2/2. Unit circle gives 3π/4 and 5π/4, only 3π/4 is in [0, π]. Answer: 3π/4. Example 2: sin⁻¹(−√3/2) = −π/3 (check: −π/3 is in [−π/2, π/2]). Example 3: tan⁻¹(√3) = π/3. Composition: sin(arccos(3/5)) — draw reference triangle, adjacent = 3, hypotenuse = 5, opposite = 4, so sin = 4/5.",
-        "guidedPractice": "Students evaluate 6 inverse trig expressions: cos⁻¹(1/2), sin⁻¹(−√2/2), tan⁻¹(1), cos⁻¹(−√3/2), sin⁻¹(−1/2), tan⁻¹(−1/√3). Check each answer is in the restricted range. Evaluate sin⁻¹(1/2) − cos⁻¹(−1/2).",
-        "independentPractice": "Passwater Worksheet A: Evaluation and composition problems. Evaluate cos(arcsin(2/3)) — reference triangle with opposite 2, hypotenuse 3, adjacent = √5, so cos = √5/3.",
-        "exitEvidence": "Evaluate cos(arcsin(2/3)). Show the reference triangle. Explain why sin⁻¹(2) is undefined.",
-        "capReflection": "What courage move did you make when the output was not a standard angle?"
+        "warmUp": "Find the two angles in [0, 2π) with sine 1/2. Exchange the coordinates. Which angle can arcsine return?",
+        "topicIntroduction": "Restrict sine to [−π/2, π/2], cosine to [0, π], and tangent to (−π/2, π/2). Each inverse accepts the original outputs. It returns an angle from the restricted domain.",
+        "scaffoldedExamples": "Derive the inverse sine, cosine, and tangent rules. Reflect each graph across y = x. Exchange point coordinates and check closed endpoints. Reflect the tangent asymptotes. Use a reference triangle for sin(arccos(3/5)).",
+        "guidedPractice": "Sketch each restricted graph and its inverse. Use π/6 for sine and π/3 for cosine and tangent. Check domains, ranges, endpoints, and asymptotes.",
+        "independentPractice": "Draw the three graph pairs. Use −π/3 for sine, 5π/6 for cosine, and −π/6 for tangent. Derive each inverse rule. Label corresponding points, ranges, endpoints, and asymptotes. Show the drawings to the teacher. Find the unit-circle point at arccos(−x) for any P = (x, y) on the circle. Justify the sign of cos(arcsin(2/3)).",
+        "exitEvidence": "Which inverse graph contains (1, π/2)? Explain what happens to arctangent as its input increases without bound. Why is arcsin(2) undefined over the real numbers?",
+        "capReflection": "Which part of your restricted graph helped you check the inverse range?"
       }
     },
     {

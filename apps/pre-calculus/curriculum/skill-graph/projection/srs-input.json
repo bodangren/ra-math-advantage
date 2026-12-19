@@ -963,7 +963,7 @@
       "nodeId": "math.precalc.skill.3.9.evaluate-inverse-trigonometric-functions",
       "blueprintId": "math.precalc.skill.3.9.evaluate-inverse-trigonometric-functions.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-tf-a-4",
+        "math.standard.ccss.hsf-tf-b-6",
         "math.standard.ccss.hsf-bf-b-4"
       ],
       "prerequisites": [

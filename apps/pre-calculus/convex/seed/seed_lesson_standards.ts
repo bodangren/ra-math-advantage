@@ -1,4 +1,5 @@
 import { internalMutation } from "../_generated/server";
+import { inverseTrigSlug, inverseTrigVersion } from "./seed_lesson_3_9";
 
 interface LessonStandardLink {
   lessonSlug: string;
@@ -174,7 +175,7 @@ const unit3LessonStandards: LessonStandardLink[] = [
   { lessonSlug: "3-8-tangent-function", standardCode: "HSF-TF.A.2", isPrimary: true },
   { lessonSlug: "3-8-tangent-function", standardCode: "HSF-IF.C.7e", isPrimary: false },
   // 3-9 Inverse Trig Functions
-  { lessonSlug: "3-9-inverse-trig-functions", standardCode: "HSF-TF.A.2", isPrimary: true },
+  { lessonSlug: "3-9-inverse-trig-functions", standardCode: "HSF-TF.B.6", isPrimary: true },
   { lessonSlug: "3-9-inverse-trig-functions", standardCode: "HSF-BF.B.4", isPrimary: false },
   // 3-10 Trig Equations & Inequalities
   { lessonSlug: "3-10-trig-equations-inequalities", standardCode: "HSF-TF.A.4", isPrimary: true },
@@ -278,10 +279,13 @@ export const seedLessonStandards = internalMutation({
           continue;
         }
 
+        const version = link.lessonSlug === inverseTrigSlug ? inverseTrigVersion : 2;
         const lessonVersion = await ctx.db
           .query("lesson_versions")
-          .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lesson._id).eq("version", 2))
-          .first();
+          .withIndex("by_lesson_and_version", (q) =>
+            q.eq("lessonId", lesson._id).eq("version", version),
+          )
+          .unique();
 
         if (!lessonVersion) {
           results.push({

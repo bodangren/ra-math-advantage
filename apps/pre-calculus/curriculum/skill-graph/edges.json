@@ -7,7 +7,7 @@
     "standardEdgesMerged": 294,
     "suggestedEdges": 375,
     "totalEdges": 796,
-    "totalNodes": 360,
+    "totalNodes": 361,
     "normalizedWeights": 294
   },
   "nodes": [
@@ -787,7 +787,7 @@
     {
       "id": "math.precalc.lesson.3.9",
       "kind": "instructional_unit",
-      "title": "Evaluate inverse trigonometric functions and compositions",
+      "title": "Construct inverse trigonometric graphs and evaluate inverse functions",
       "domain": "math.precalc",
       "description": "AP Precalculus Unit 3 Lesson 9",
       "sourceRefs": [
@@ -3785,7 +3785,7 @@
     {
       "id": "math.precalc.example.3.9.001",
       "kind": "worked_example",
-      "title": "Example 1: Evaluate [cos^{-1}(-sqrt{2}/2)].",
+      "title": "Example 1: Construct the inverse sine graph.",
       "domain": "math.precalc",
       "sourceRefs": [
         "apps/pre-calculus/curriculum/modules/unit-03-trigonometric-polar/lesson-3-9/lesson.md (3-9, Example 1)"
@@ -3797,13 +3797,13 @@
         "lesson": "9",
         "exampleNumber": 1,
         "sourceLesson": "3-9",
-        "rawText": "Evaluate [cos^{-1}(-sqrt{2}/2)].\n**Solution:**\n- We need the angle [theta] in [[0, pi]] where [cos(theta) = -sqrt{2}/2].\n- On the unit circle, [cos(theta) = -sqrt{2}/2] at [theta = 3pi/4] and [theta = 5pi/4].\n- Only [3pi/4] is in [[0, pi]].\n- Answer: [cos^{-1}(-sqrt{2}/2) = 3pi/4]."
+        "rawText": "Construct the inverse sine graph.\nRestrict [y=sin x] to [[-pi/2,pi/2]]. Then [x=sin y] gives [y=arcsin x]. Its domain is [[-1,1]]. Its range is [[-pi/2,pi/2]].\nReflect [(-pi/2,-1)], [(0,0)], and [(pi/2,1)] across [y=x]. Plot [(-1,-pi/2)], [(0,0)], and [(1,pi/2)]. Since [sin(pi/4)=sqrt{2}/2], add [(sqrt{2}/2,pi/4)]. Draw a smooth increasing curve. It gets steeper near both closed endpoints."
       }
     },
     {
       "id": "math.precalc.example.3.9.002",
       "kind": "worked_example",
-      "title": "Example 2: Evaluate [sin^{-1}(-sqrt{3}/2)].",
+      "title": "Example 2: Construct the inverse cosine graph.",
       "domain": "math.precalc",
       "sourceRefs": [
         "apps/pre-calculus/curriculum/modules/unit-03-trigonometric-polar/lesson-3-9/lesson.md (3-9, Example 2)"
@@ -3815,13 +3815,13 @@
         "lesson": "9",
         "exampleNumber": 2,
         "sourceLesson": "3-9",
-        "rawText": "Evaluate [sin^{-1}(-sqrt{3}/2)].\n**Solution:**\n- We need [theta] in [[-pi/2, pi/2]] where [sin(theta) = -sqrt{3}/2].\n- On the unit circle, [sin(theta) = -sqrt{3}/2] at [theta = -pi/3] and [theta = 4pi/3].\n- Only [-pi/3] is in [[-pi/2, pi/2]].\n- Answer: [sin^{-1}(-sqrt{3}/2) = -pi/3]."
+        "rawText": "Construct the inverse cosine graph.\nRestrict [y=cos x] to [[0,pi]]. Then [x=cos y] gives [y=arccos x]. Its domain is [[-1,1]]. Its range is [[0,pi]].\nReflect [(0,1)], [(pi/2,0)], and [(pi,-1)] across [y=x]. From left to right, plot [(-1,pi)], [(0,pi/2)], and [(1,0)]. Add [(-sqrt{2}/2,3pi/4)] because [cos(3pi/4)=-sqrt{2}/2]. Draw a smooth decreasing curve with closed endpoints.\nFor a composition, let [theta=arccos(3/5)]. The angle lies in the first quadrant. A right triangle with adjacent leg 3 and hypotenuse 5 has opposite leg 4. Thus [sin(arccos(3/5))=4/5]."
       }
     },
     {
       "id": "math.precalc.example.3.9.003",
       "kind": "worked_example",
-      "title": "Example 3: Evaluate [tan^{-1}(sqrt{3})].",
+      "title": "Example 3: Construct the inverse tangent graph.",
       "domain": "math.precalc",
       "sourceRefs": [
         "apps/pre-calculus/curriculum/modules/unit-03-trigonometric-polar/lesson-3-9/lesson.md (3-9, Example 3)"
@@ -3833,7 +3833,7 @@
         "lesson": "9",
         "exampleNumber": 3,
         "sourceLesson": "3-9",
-        "rawText": "Evaluate [tan^{-1}(sqrt{3})].\n**Solution:**\n- We need [theta] in [(-pi/2, pi/2)] where [tan(theta) = sqrt{3}].\n- [tan(pi/3) = sqrt{3}] and [pi/3] is in [(-pi/2, pi/2)].\n- Answer: [tan^{-1}(sqrt{3}) = pi/3]."
+        "rawText": "Construct the inverse tangent graph.\nRestrict [y=tan x] to [(-pi/2,pi/2)]. Then [x=tan y] gives [y=arctan x]. Its domain is all real numbers. Its range is [(-pi/2,pi/2)].\nReflect [(-pi/4,-1)], [(0,0)], and [(pi/4,1)] across [y=x]. Plot [(-1,-pi/4)], [(0,0)], and [(1,pi/4)]. The vertical asymptotes [x=±π/2] become horizontal asymptotes [y=±π/2]. Draw a smooth increasing curve. It approaches [-pi/2] to the left and [pi/2] to the right. It reaches neither limit."
       }
     },
     {
@@ -5226,9 +5226,9 @@
     {
       "id": "math.precalc.skill.3.9.evaluate-inverse-trigonometric-functions",
       "kind": "skill",
-      "title": "Evaluate inverse trigonometric functions and compositions",
+      "title": "Construct inverse trigonometric graphs and evaluate inverse functions",
       "domain": "math.precalc",
-      "description": "arcsin [-π/2, π/2], arccos [0, π], arctan (-π/2, π/2). Use reference triangles for compositions like cos(arcsin(2/3)).",
+      "description": "Construct inverse rules and graphs from restricted sine, cosine, and tangent. Check the inverse range when evaluating each function or composition. The teacher reviews all three drawings.",
       "sourceRefs": [
         "apps/pre-calculus/curriculum/unit-3-class-period-plan.md",
         "apps/pre-calculus/curriculum/source/passwater/unit-3.md"
@@ -6085,6 +6085,25 @@
       "metadata": {
         "framework": "ccss",
         "code": "HSF-TF.B.5"
+      }
+    },
+    {
+      "id": "math.standard.ccss.hsf-tf-b-6",
+      "kind": "standard",
+      "title": "HSF-TF.B.6: (+) Explain how a strictly increasing or decreasing branch of a trigonometric function permits an inverse.",
+      "domain": "math",
+      "description": "(+) Explain how a strictly increasing or decreasing branch of a trigonometric function permits an inverse.",
+      "sourceRefs": [
+        {
+          "source": "seed-standards:ccss",
+          "note": "HSF-TF.B.6"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "HSF-TF.B.6",
+        "ccssPlus": true
       }
     },
     {
@@ -13878,10 +13897,10 @@
       }
     },
     {
-      "id": "math.alignment.precalc-example-3-9-001-to-ccss-hsf-tf-a-2",
+      "id": "math.alignment.precalc-example-3-9-001-to-ccss-hsf-tf-b-6",
       "type": "aligned_to_standard",
       "sourceId": "math.precalc.example.3.9.001",
-      "targetId": "math.standard.ccss.hsf-tf-a-2",
+      "targetId": "math.standard.ccss.hsf-tf-b-6",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
@@ -13897,9 +13916,9 @@
       "derived": true,
       "derivationMethod": "standards-alignment-script",
       "reviewStatus": "draft",
-      "rationale": "Aligned via CED topic 3.9",
+      "rationale": "The example restricts the domain to a strictly monotone branch and constructs its inverse.",
       "metadata": {
-        "isPrimary": false,
+        "isPrimary": true,
         "course": "precalc",
         "originalWeight": 0.7,
         "weightNormalization": "t5-review-remediation"
@@ -13934,10 +13953,10 @@
       }
     },
     {
-      "id": "math.alignment.precalc-example-3-9-002-to-ccss-hsf-tf-a-2",
+      "id": "math.alignment.precalc-example-3-9-002-to-ccss-hsf-tf-b-6",
       "type": "aligned_to_standard",
       "sourceId": "math.precalc.example.3.9.002",
-      "targetId": "math.standard.ccss.hsf-tf-a-2",
+      "targetId": "math.standard.ccss.hsf-tf-b-6",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
@@ -13953,9 +13972,9 @@
       "derived": true,
       "derivationMethod": "standards-alignment-script",
       "reviewStatus": "draft",
-      "rationale": "Aligned via CED topic 3.9",
+      "rationale": "The example restricts the domain to a strictly monotone branch and constructs its inverse.",
       "metadata": {
-        "isPrimary": false,
+        "isPrimary": true,
         "course": "precalc",
         "originalWeight": 0.7,
         "weightNormalization": "t5-review-remediation"
@@ -13990,10 +14009,10 @@
       }
     },
     {
-      "id": "math.alignment.precalc-example-3-9-003-to-ccss-hsf-tf-a-2",
+      "id": "math.alignment.precalc-example-3-9-003-to-ccss-hsf-tf-b-6",
       "type": "aligned_to_standard",
       "sourceId": "math.precalc.example.3.9.003",
-      "targetId": "math.standard.ccss.hsf-tf-a-2",
+      "targetId": "math.standard.ccss.hsf-tf-b-6",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
@@ -14009,9 +14028,9 @@
       "derived": true,
       "derivationMethod": "standards-alignment-script",
       "reviewStatus": "draft",
-      "rationale": "Aligned via CED topic 3.9",
+      "rationale": "The example restricts the domain to a strictly monotone branch and constructs its inverse.",
       "metadata": {
-        "isPrimary": false,
+        "isPrimary": true,
         "course": "precalc",
         "originalWeight": 0.7,
         "weightNormalization": "t5-review-remediation"

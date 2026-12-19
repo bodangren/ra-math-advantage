@@ -417,7 +417,7 @@
     },
     {
       "nodeId": "math.precalc.skill.3.9.evaluate-inverse-trigonometric-functions",
-      "title": "Evaluate inverse trigonometric functions and compositions",
+      "title": "Construct inverse trigonometric graphs and evaluate inverse functions",
       "unit": "3",
       "lesson": "9",
       "rendererKey": "step-by-step-solver",

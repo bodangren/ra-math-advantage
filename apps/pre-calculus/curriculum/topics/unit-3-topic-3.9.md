@@ -8,74 +8,96 @@
 - CED topic ID: `3.9`
 - Learning-objective family: `3.9.A`
 - Essential-knowledge family: `3.9.A.*`
-- Mathematical practices: `1.A`, `1.B`, `1.C`, `2.A`, `2.B`, `3.A`, `3.B`, `3.C`
+- Suggested skills: `1.C`, `2.B`
 
 ## Source References
 
-- CED topic index: `source/college-board/ced-topic-index.json`
-- CED errata: `source/college-board/clarification-guidance.md`
-- Passwater instructional source: `source/passwater/unit-3.md`
+- [College Board AP Precalculus Course and Exam Description (CED), Fall 2026, page 93](https://apcentral.collegeboard.org/sites/default/files/pdf/ap-precalculus-course-and-exam-description.pdf#page=100)
+- [Local CED topic index](../source/college-board/ced-topic-index.json)
+- [CED clarifications and corrections](../source/college-board/clarification-guidance.md)
+- [Passwater Unit 3 notes, Topic 3.9](../source/passwater/unit-3.md#topic-39-inverse-trigonometric-functions)
+- [Student lesson and diagrams](../modules/unit-03-trigonometric-polar/lesson-3-9/lesson.md)
 
 ## CED Learning Objectives
 
-- LO 3.9.A: Evaluate inverse trigonometric functions. Understand domain restrictions required to define inverses of periodic functions.
+- LO 3.9.A: Construct analytical and graphical representations of the inverse of the sine, cosine, and tangent functions over a restricted domain.
 
 ## CED Essential Knowledge
 
-- EK 3.9.A.1: The inverse of a trigonometric function switches the input and output values. The output value of an inverse trigonometric function is an angle measure.
-- EK 3.9.A.2: Because trig functions are periodic, their domains must be restricted to create corresponding inverse functions. sin⁻¹(x): domain [−1, 1], range [−π/2, π/2]. cos⁻¹(x): domain [−1, 1], range [0, π]. tan⁻¹(x): domain all reals, range (−π/2, π/2).
-- EK 3.9.A.3: Notation: sin⁻¹(x) or arcsin(x), cos⁻¹(x) or arccos(x), tan⁻¹(x) or arctan(x).
+- EK 3.9.A.1: Exchange inputs and outputs. Each inverse accepts values from the range of the corresponding function. The output here is an angle in radians.
+- EK 3.9.A.2: Arcsine, arccosine, and arctangent also use the notation $\sin^{-1}$, $\cos^{-1}$, and $\tan^{-1}$. Periodicity makes the original functions repeat values. Choose a one-to-one branch before inversion.
+- EK 3.9.A.3: Restrict sine to $[-\pi/2,\pi/2]$, cosine to $[0,\pi]$, and tangent to $(-\pi/2,\pi/2)$. These angle intervals become the inverse ranges.
 
 ## Passwater Scaffolding Notes
 
-Passwater defines inverse trigonometric functions as inverses: "As with all functions, the inverse of a trigonometric function is the result of switching the input (x) and output (y) values of the function. As a result, the output value of an inverse trigonometric function will be an angle measure." Notation: sin⁻¹(x) or arcsin(x) — "With either notation, we would say 'arcsine of x' when reading it aloud."
+Use the reference triangle from the notes for $\sin(\arccos(3/5))$.
+Use Worksheet A for further evaluation and composition.
+Use the three drawings in the lesson to assess construction.
+A correct value at one input gives only one point.
 
-The domain restriction is the critical concept: "Because trig functions are periodic, we must restrict their domains to create their corresponding inverse functions." Passwater specifies:
-- sin⁻¹(x): restricted to [−π/2, π/2] (output angle in this range)
-- cos⁻¹(x): restricted to [0, π] (output angle in this range)
-- tan⁻¹(x): restricted to (−π/2, π/2) (output angle in this range)
+## Explore and Worked Example Key
 
-The note emphasizes: "It is important to always remember and consider the domain restrictions when working with inverse trigonometric functions and values." Common student error: forgetting that sin⁻¹(−√3/2) = −π/3, not 4π/3, because the output must be in [−π/2, π/2].
+Both $\pi/6$ and $5\pi/6$ have sine $1/2$.
+The exchanged points have the same first coordinate and different second coordinates.
+Only $\pi/6$ is in the chosen sine domain.
 
-Scaffolding moves: notation conversion (Example 1: sin⁻¹(1/2) = π/6 → arcsin(1/2) = π/6) → evaluation (Example 2: cos⁻¹(−√2/2), sin⁻¹(−√3/2), tan⁻¹(√3)) → reflection problems (Example 3: identify which reflected point corresponds to given inverse trig expression).
+Use the plotted examples in the lesson.
+Ask students to trace a point across $y=x$ with the same scale on both axes.
+Check both the rule and the graph against these features.
 
-## Guided Practice
+| Inverse rule | Domain | Range | Graph features |
+| --- | --- | --- | --- |
+| $y=\arcsin x$ | $[-1,1]$ | $[-\pi/2,\pi/2]$ | Increases from $(-1,-\pi/2)$ through $(0,0)$ to $(1,\pi/2)$. Include both ends. |
+| $y=\arccos x$ | $[-1,1]$ | $[0,\pi]$ | Decreases from $(-1,\pi)$ through $(0,\pi/2)$ to $(1,0)$. Include both ends. |
+| $y=\arctan x$ | All real numbers | $(-\pi/2,\pi/2)$ | Increases through $(0,0)$. Approaches $y=-\pi/2$ on the left and $y=\pi/2$ on the right. |
 
-**Example 1:** Write sin⁻¹(1/2) = π/6 in arcsine notation. → arcsin(1/2) = π/6.
+## Guided Practice Key
 
-**Example 2:** Evaluate: a) cos⁻¹(−√2/2) = 3π/4, b) sin⁻¹(−√3/2) = −π/3, c) tan⁻¹(√3) = π/3.
+1. Sine gives $(\pi/6,1/2)$. Its reflection is $(1/2,\pi/6)$. Check the two closed endpoints in the table.
+2. Cosine gives $(\pi/3,1/2)$. Its reflection is $(1/2,\pi/3)$. The left endpoint has height $\pi$. The right endpoint has height zero.
+3. Tangent gives $(\pi/3,\sqrt{3})$. Its reflection is $(\sqrt{3},\pi/3)$. Reflect $x=\pm\pi/2$ to $y=\pm\pi/2$. Neither limiting angle gives a defined tangent. The inverse has no endpoints.
 
-**Example 3:** Angle θ in standard position, terminal ray hits unit circle at P(x,y). Q, R, S are reflections. For each expression, determine which point:
-- cos⁻¹(x) → P (x positive, angle in [0, π])
-- sin⁻¹(−y) → which point has −y in [−π/2, π/2] range
-- cos⁻¹(−x) → Q or R (−x may be positive)
-- tan⁻¹(−y/x) → depends on sign
+## Independent Practice Key
 
-## Independent Practice Description
+**Problem 1.** Inspect each drawing. Check the restricted original, the coordinate exchange, and the inverse rule.
+Use the table for intervals, direction, and endpoints or asymptotes.
+The following pairs check the three new inputs.
 
-Worksheet A: 12 problems. Problems 1–6: Evaluate expressions — cos⁻¹(1/2) = π/3, sin⁻¹(−√2/2) = −π/4, tan⁻¹(1) = π/4, cos⁻¹(−√3/2) = 5π/6, sin⁻¹(−1/2) = −π/6, tan⁻¹(−1/√3) = −π/6. Problems 7–10: Solve equations involving inverse trig — sin⁻¹(cos⁻¹(0)) = sin⁻¹(π/2) which is undefined (π/2 > 1), sin⁻¹(1/2) − cos⁻¹(−1/2) = π/6 − 2π/3 = −π/2. Problems 11–12: Reflection problems — given point S or R on unit circle, determine which reflected point corresponds to given inverse trig expressions.
+- Sine maps $-\pi/3$ to $-\sqrt{3}/2$. The inverse graph contains $(-\sqrt{3}/2,-\pi/3)$.
+- Cosine maps $5\pi/6$ to $-\sqrt{3}/2$. The inverse graph contains $(-\sqrt{3}/2,5\pi/6)$.
+- Tangent maps $-\pi/6$ to $-1/\sqrt{3}$. The inverse graph contains $(-1/\sqrt{3},-\pi/6)$.
 
-## FRQ Expectations
+Require two other correct pairs per graph. Accept any points on the chosen branches.
+For example, use both endpoints for sine and cosine.
+For tangent, use the origin and $(\pi/4,1)$ with its reflection $(1,\pi/4)$.
+Exchanging coordinates preserves the direction of a strictly increasing or decreasing function.
 
-FRQ 4 (Symbolic Manipulations, NO calculator): Subskills for 3.9: evaluating inverse trig at standard values, understanding domain/range restrictions, composing inverse trig with trig functions. AP practices: 1.A, 1.C, 3.A.
+**Problem 2.** The point is $(-x,|y|)$.
+The cosine fixes the first coordinate at $-x$.
+The unit circle gives a second coordinate with square $1-x^2=y^2$.
+The range $[0,\pi]$ puts the point on the upper semicircle, including its ends.
+Choose the nonnegative coordinate $|y|$.
+For $(3/5,-4/5)$ the point is $(-3/5,4/5)$.
+Reflecting across the horizontal axis alone would preserve the first coordinate.
+
+**Problem 3.** Let $\theta=\arcsin(2/3)$.
+The positive input puts $\theta$ in the first quadrant of the principal interval.
+The adjacent side of the reference triangle is $\sqrt{3^2-2^2}=\sqrt{5}$.
+Thus $\cos\theta=\sqrt{5}/3$.
+
+## Exit Evidence and Repair
+
+Only the inverse sine graph contains $(1,\pi/2)$.
+Inverse tangent approaches $\pi/2$ from below as its input grows without bound.
+Sine never reaches 2, so $\arcsin(2)$ has no real value.
+
+- If an inverse fails the vertical line test, check the original restriction. Remove any repeated branch. Ask for a new inverse cosine sketch through $(\sqrt{2}/2,\pi/4)$.
+- If a student closes a tangent endpoint, ask whether $\tan(\pi/2)$ exists. Have the student redraw both asymptotes and mark $(-\sqrt{3},-\pi/3)$ on the inverse.
+- If a student exchanges the restriction and the inverse domain, use $\sin(-\pi/4)=-\sqrt{2}/2$. Ask for both points and the two input intervals. Check $(-\sqrt{2}/2,-\pi/4)$ on the inverse.
 
 ## App-Build Notes
 
-- Recommended componentKey: `comprehension-quiz`
-- Rationale: Inverse trig evaluation requires rapid recall with domain restriction awareness — quiz format reinforces this.
-- Calculator requirement: NO calculator — FRQ 4 is NO calculator.
-- Graphing needs: Graph of sin⁻¹, cos⁻¹, tan⁻¹ showing restricted domains and ranges.
-- Phase package daily phases:
-  - Warm-Up: If sin θ = 1/2 and 0 ≤ θ < 2π, what are the possible values of θ? Which one would arcsin return?
-  - Topic Introduction: Passwater domain restriction — why we restrict, what each range is.
-  - Scaffolded Examples: Examples 1–2 (notation and evaluation).
-  - Guided Practice: Worksheet A Problems 1–6 (evaluation).
-  - Independent Practice: Worksheet A Problems 7–10 (composition and equations).
-  - Exit Evidence: Evaluate cos⁻¹(−√2/2) and sin⁻¹(√3/2). Explain why sin⁻¹(2) is undefined.
-  - CAP Reflection: "Why must we restrict the domain of sin to create sin⁻¹? What would go wrong if we didn't?"
-
-## Additional Notes
-
-Common student error: treating sin⁻¹(1/2) as having multiple outputs. While sin(x) = 1/2 has infinitely many solutions, sin⁻¹(1/2) returns exactly one value: π/6. The inverse function must be single-valued, which is why the domain restriction is non-negotiable. When solving sin(x) = 1/2 on [0, 2π), students find x = π/6 and x = 5π/6 — but only π/6 is the arcsin output. This distinction is tested on the AP exam. There is no separate quiz between Topics 3.9 and 3.10.
-
-The restricted ranges — [−π/2, π/2] for arcsin, [0, π] for arccos, (−π/2, π/2) for arctan — must be memorized. They determine which solution the inverse function returns when multiple angles share the same trig value.
+- The lesson uses written responses for teacher review. Students show all three paper drawings to the teacher. The response field accepts text.
+- Check each graph separately. Require a labeled curve, corresponding points, direction, and correct endpoints or asymptotes. A list of values alone gives insufficient evidence.
+- The worked and guided drafts use the componentKey `lesson-written-response`. The planned quiz can check values only. It cannot assess a drawing.
+- Use this as a no-calculator classroom task. The graph check supports skills 1.C and 2.B.

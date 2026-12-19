@@ -2,6 +2,10 @@ import { upsertLessonPhases } from "./lesson_phases";
 import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 
+export const inverseTrigSlug = "3-9-inverse-trig-functions";
+// Version 2 responses refer to evaluation prompts. Keep their phase IDs separate.
+export const inverseTrigVersion = 3;
+
 interface SeedLesson3_9Result {
   lessonId: Id<"lessons">;
   lessonVersionId: Id<"lesson_versions">;
@@ -13,7 +17,7 @@ export const seedLesson3_9 = internalMutation({
   args: {},
   handler: async (ctx): Promise<SeedLesson3_9Result> => {
     const now = Date.now();
-    const lessonSlug = "3-9-inverse-trig-functions";
+    const lessonSlug = inverseTrigSlug;
 
     const existingLesson = await ctx.db
       .query("lessons")
@@ -34,15 +38,17 @@ export const seedLesson3_9 = internalMutation({
 
     const existingLessonVersion = await ctx.db
       .query("lesson_versions")
-      .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lessonId).eq("version", 2))
-      .first();
+      .withIndex("by_lesson_and_version", (q) =>
+        q.eq("lessonId", lessonId).eq("version", inverseTrigVersion),
+      )
+      .unique();
 
     const lessonVersionId: Id<"lesson_versions"> = existingLessonVersion
       ? existingLessonVersion._id
       : await ctx.db.insert("lesson_versions", {
           lessonId,
-          version: 2,
-          title: "Inverse Trigonometric Functions",
+          version: inverseTrigVersion,
+          title: "Inverse Trigonometric Functions and Graphs",
           description: "AP Precalculus Topic 3.9: Inverse Trigonometric Functions",
           status: "published",
           createdAt: now,
@@ -60,7 +66,7 @@ export const seedLesson3_9 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "Consider the equation $\\sin(\\theta) = 1/2$. On the interval $[0, 2\\pi)$, there are two solutions: $\\theta = \\pi/6$ and $\\theta = 5\\pi/6$. But a function can only return one output for each input. So if we want to *undo* the sine function — to go from $1/2$ back to an angle — we must choose which answer to return. How do mathematicians resolve this ambiguity, and what happens when we restrict the domain?",
+                "Find both angles in $[0,2\\pi)$ with sine $1/2$. Plot each angle against its sine. Switch the coordinates. Why do the new points fail the vertical line test? Which angle lies in $[-\\pi/2,\\pi/2]$?",
             },
           },
         ],
@@ -76,7 +82,7 @@ export const seedLesson3_9 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "- **Inverse sine** $\\sin^{-1}(x)$ or $\\arcsin(x)$: The inverse of the sine function, restricted to domain $[-1, 1]$ and range $[-\\pi/2, \\pi/2]$. The output is always an angle in the fourth or first quadrant.\n- **Inverse cosine** $\\cos^{-1}(x)$ or $\\arccos(x)$: The inverse of the cosine function, restricted to domain $[-1, 1]$ and range $[0, \\pi]$. The output is always an angle in the first or second quadrant.\n- **Inverse tangent** $\\tan^{-1}(x)$ or $\\arctan(x)$: The inverse of the tangent function, with domain all reals and range $(-\\pi/2, \\pi/2)$. The output is always an angle in the fourth or first quadrant.\n- **Domain restriction**: Because trig functions are periodic (not one-to-one), we limit the input domain to a specific interval where the function is one-to-one, allowing us to define a true inverse.",
+                "- A **one-to-one function** has a different output for each distinct input.\n- A **domain restriction** limits the inputs of a function. We choose one part of each periodic graph that passes the horizontal line test.\n- An **inverse function** exchanges inputs and outputs. Its domain is the range of the restricted function. Its range is the restricted domain.\n- **Arcsine**, **arccosine**, and **arctangent** have two common forms of notation. We write $\\arcsin x=\\sin^{-1}(x)$, $\\arccos x=\\cos^{-1}(x)$, and $\\arctan x=\\tan^{-1}(x)$. Here the exponent $-1$ indicates an inverse function. The reciprocal of $\\sin x$ is $1/\\sin x$ where $\\sin x\\ne 0$.",
             },
           },
         ],
@@ -92,7 +98,7 @@ export const seedLesson3_9 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                'The inverse of a trigonometric function switches the input and output values. As a result, the output value of an inverse trigonometric function is always an **angle measure**.\n\nBecause trig functions are periodic, their domains must be restricted to create corresponding inverse functions:\n\n$$\\sin^{-1}(x): \\text{ domain } [-1, 1], \\text{ range } [-\\pi/2, \\pi/2]$$\n$$\\cos^{-1}(x): \\text{ domain } [-1, 1], \\text{ range } [0, \\pi]$$\n$$\\tan^{-1}(x): \\text{ domain } (-\\infty, \\infty), \\text{ range } (-\\pi/2, \\pi/2)$$\n\nWith either notation $\\sin^{-1}(x)$ or $\\arcsin(x)$, we say "arcsine of x" aloud.\n\n**Critical distinction**: While $\\sin(x) = 1/2$ has infinitely many solutions, $\\sin^{-1}(1/2)$ returns exactly **one** value: $\\pi/6$. The inverse function must be single-valued — that is why the domain restriction is non-negotiable.\n\n**Common error**: A student evaluates $\\sin^{-1}(-\\sqrt{3}/2)$ and answers $4\\pi/3$. But $4\\pi/3$ is outside the range $[-\\pi/2, \\pi/2]$. The correct answer is $-\\pi/3$ — always check that your output falls in the restricted range.',
+                "Use radians. First restrict the original angle inputs.\n\n- Use $\\sin$ on $[-\\pi/2,\\pi/2]$. Sine increases from $-1$ to $1$.\n- Use $\\cos$ on $[0,\\pi]$. Cosine decreases from $1$ to $-1$.\n- Use $\\tan$ on $(-\\pi/2,\\pi/2)$. Tangent increases through all real values. It is undefined at both ends.\n\nEach branch takes each value in its range once. For $y=f(x)$ on that branch, exchange $x$ and $y$. Write $x=f(y)$ and solve for the unique angle $y$. For example, $x=\\sin y$ gives $y=\\arcsin x$. The equation $\\sin y=1/2$ has many solutions. Only $\\pi/6$ lies on the chosen branch.\n\nUse equal scales on both axes. Reflect the branch across $y=x$ to map $(a,b)$ to $(b,a)$. Reflect the endpoints or asymptotes too. The inverse graph has the original output on the horizontal axis and the angle on the vertical axis.",
             },
           },
         ],
@@ -108,7 +114,7 @@ export const seedLesson3_9 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Example 1:** Evaluate $\\cos^{-1}(-\\sqrt{2}/2)$.\n\n**Solution:**\n- We need the angle $\\theta$ in $[0, \\pi]$ where $\\cos(\\theta) = -\\sqrt{2}/2$.\n- On the unit circle, $\\cos(\\theta) = -\\sqrt{2}/2$ at $\\theta = 3\\pi/4$ and $\\theta = 5\\pi/4$.\n- Only $3\\pi/4$ is in $[0, \\pi]$.\n- Answer: $\\cos^{-1}(-\\sqrt{2}/2) = 3\\pi/4$.\n\n**Example 2:** Evaluate $\\sin^{-1}(-\\sqrt{3}/2)$.\n\n**Solution:**\n- We need $\\theta$ in $[-\\pi/2, \\pi/2]$ where $\\sin(\\theta) = -\\sqrt{3}/2$.\n- On the unit circle, $\\sin(\\theta) = -\\sqrt{3}/2$ at $\\theta = -\\pi/3$ and $\\theta = 4\\pi/3$.\n- Only $-\\pi/3$ is in $[-\\pi/2, \\pi/2]$.\n- Answer: $\\sin^{-1}(-\\sqrt{3}/2) = -\\pi/3$.\n\n**Example 3:** Evaluate $\\tan^{-1}(\\sqrt{3})$.\n\n**Solution:**\n- We need $\\theta$ in $(-\\pi/2, \\pi/2)$ where $\\tan(\\theta) = \\sqrt{3}$.\n- $\\tan(\\pi/3) = \\sqrt{3}$ and $\\pi/3$ is in $(-\\pi/2, \\pi/2)$.\n- Answer: $\\tan^{-1}(\\sqrt{3}) = \\pi/3$.",
+                "**Example 1:** Construct the inverse sine graph.\n\nRestrict $y=\\sin x$ to $[-\\pi/2,\\pi/2]$. Then $x=\\sin y$ gives $y=\\arcsin x$. Its domain is $[-1,1]$. Its range is $[-\\pi/2,\\pi/2]$.\n\nReflect $(-\\pi/2,-1)$, $(0,0)$, and $(\\pi/2,1)$ across $y=x$. Plot $(-1,-\\pi/2)$, $(0,0)$, and $(1,\\pi/2)$. Since $\\sin(\\pi/4)=\\sqrt{2}/2$, add $(\\sqrt{2}/2,\\pi/4)$. Draw a smooth increasing curve. It gets steeper near both closed endpoints.\n\n![The restricted sine curve reflects across y = x. Its inverse increases from (−1, −π/2) to (1, π/2).](/inverse-sin.svg)\n\n**Example 2:** Construct the inverse cosine graph.\n\nRestrict $y=\\cos x$ to $[0,\\pi]$. Then $x=\\cos y$ gives $y=\\arccos x$. Its domain is $[-1,1]$. Its range is $[0,\\pi]$.\n\nReflect $(0,1)$, $(\\pi/2,0)$, and $(\\pi,-1)$ across $y=x$. From left to right, plot $(-1,\\pi)$, $(0,\\pi/2)$, and $(1,0)$. Add $(-\\sqrt{2}/2,3\\pi/4)$ because $\\cos(3\\pi/4)=-\\sqrt{2}/2$. Draw a smooth decreasing curve with closed endpoints.\n\n![The restricted cosine and its inverse both decrease. The inverse starts at (−1, π) and ends at (1, 0).](/inverse-cos.svg)\n\nFor a composition, let $\\theta=\\arccos(3/5)$. The angle lies in the first quadrant. A right triangle with adjacent leg 3 and hypotenuse 5 has opposite leg 4. Thus $\\sin(\\arccos(3/5))=4/5$.\n\n**Example 3:** Construct the inverse tangent graph.\n\nRestrict $y=\\tan x$ to $(-\\pi/2,\\pi/2)$. Then $x=\\tan y$ gives $y=\\arctan x$. Its domain is all real numbers. Its range is $(-\\pi/2,\\pi/2)$.\n\nReflect $(-\\pi/4,-1)$, $(0,0)$, and $(\\pi/4,1)$ across $y=x$. Plot $(-1,-\\pi/4)$, $(0,0)$, and $(1,\\pi/4)$. The vertical asymptotes $x=\\pm\\pi/2$ become horizontal asymptotes $y=\\pm\\pi/2$. Draw a smooth increasing curve. It approaches $-\\pi/2$ to the left and $\\pi/2$ to the right. It reaches neither limit.\n\n![The tangent branch has two vertical asymptotes. Its inverse passes through the origin and approaches two horizontal asymptotes.](/inverse-tan.svg)",
             },
           },
         ],
@@ -124,7 +130,7 @@ export const seedLesson3_9 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** Write $\\sin^{-1}(1/2) = \\pi/6$ using arcsine notation.\n\n**Hint:** Replace $\\sin^{-1}$ with $\\arcsin$. The statement reads the same aloud.\n\n**Problem 2:** Evaluate $\\cos^{-1}(1/2)$.\n\n**Hint:** Find the angle in $[0, \\pi]$ whose cosine is $1/2$. Check both candidate angles from the unit circle.\n\n**Problem 3:** Why is $\\sin^{-1}(2)$ undefined?\n\n**Hint:** What is the domain of $\\sin^{-1}(x)$? Is $2$ in that interval?",
+                "**Problem 1:** Sketch the restricted $\\sin$ graph and its inverse. Write the inverse rule, domain, and range. Use $\\pi/6$ to find an interior point on the inverse. Mark both endpoints.\n\n**Hint:** Start with $(\\pi/6,\\sin(\\pi/6))$. Exchange the coordinates. Which original inputs give the greatest and least sine values?\n\n**Problem 2:** Repeat for $\\cos$ using $\\pi/3$. Write the rule, domain, and range. Explain which endpoint of the inverse graph is higher.\n\n**Hint:** Compare the outputs at $0$ and $\\pi$ before you reflect the points.\n\n**Problem 3:** Repeat for $\\tan$ using $\\pi/3$. Write the rule, domain, and range. Label the asymptotes of both graphs. Explain why the inverse has no endpoints.\n\n**Hint:** Trace a vertical line as you reflect it across $y=x$. What happens to a fixed input coordinate?",
             },
           },
         ],
@@ -140,7 +146,7 @@ export const seedLesson3_9 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** Evaluate each expression:\n- $\\cos^{-1}(1/2)$\n- $\\sin^{-1}(-\\sqrt{2}/2)$\n- $\\tan^{-1}(1)$\n- $\\cos^{-1}(-\\sqrt{3}/2)$\n- $\\sin^{-1}(-1/2)$\n- $\\tan^{-1}(-1/\\sqrt{3})$\n\n**Problem 2:** Evaluate $\\sin^{-1}(1/2) - \\cos^{-1}(-1/2)$.\n\n**Hint:** Find each inverse value separately, then subtract. Check that both outputs are in their respective ranges.\n\n**Problem 3:** Angle $\\theta$ is in standard position with terminal ray hitting the unit circle at $P(x, y)$. Point $Q$ is the reflection of $P$ across the $x$-axis. Which point corresponds to the output of $\\cos^{-1}(-x)$?",
+                "**Problem 1:** On paper, make a separate graph for each pair of functions below. Work in radians without a calculator.\n\n- Use $\\sin x$ and its inverse. Include the original input $-\\pi/3$.\n- Use $\\cos x$ and its inverse. Include the original input $5\\pi/6$.\n- Use $\\tan x$ and its inverse. Include the original input $-\\pi/6$.\n\nChoose the standard one-to-one restriction for each original function. Derive each inverse rule. State its domain and range. Draw the restricted graph and its inverse on the same axes. Label at least three corresponding pairs of points, including the specified input. Mark all endpoints or asymptotes. Explain the direction of each inverse curve.\n\nShow the three drawings to your teacher. Enter the rules, intervals, point pairs, and explanations in your response.\n\n**Problem 2:** Point $P=(x,y)$ lies anywhere on the unit circle. Give the coordinates of the point on the unit circle at angle $\\cos^{-1}(-x)$. Justify both coordinates. Check your rule for $P=(3/5,-4/5)$.\n\n**Problem 3:** Find $\\cos(\\arcsin(2/3))$ exactly. Explain how the inverse range determines the sign.",
             },
           },
         ],
@@ -156,7 +162,7 @@ export const seedLesson3_9 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Exit Ticket:** Evaluate $\\cos^{-1}(-\\sqrt{2}/2)$ and $\\sin^{-1}(\\sqrt{3}/2)$. Explain why $\\sin^{-1}(2)$ is undefined.\n\n**Lesson Summary:** Inverse trig functions return angle measures, not ratios. The domain restrictions — $[-\\pi/2, \\pi/2]$ for arcsin, $[0, \\pi]$ for arccos, $(-\\pi/2, \\pi/2)$ for arctan — ensure each inverse is single-valued. Always verify that your answer falls in the correct range. The inverse function returns one specific angle; the original equation $\\sin(x) = k$ may have infinitely many solutions.",
+                "**Exit ticket.** A student draws a closed endpoint at $(1,\\pi/2)$ on the inverse tangent graph. Which of the three inverse graphs contains this point? Explain what happens to inverse tangent as its input increases without bound. Why is $\\arcsin(2)$ undefined over the real numbers?\n\n**Reflection.** Which part of your restricted graph helped you check the inverse range?",
             },
           },
         ],
