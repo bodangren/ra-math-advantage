@@ -1,3 +1,4 @@
+import { exponentialQuiz } from "./discourseCorrections";
 import { normalizeSeedProps } from "../../lib/activities/seed-props";
 import { v } from "convex/values";
 import { internalMutation } from "../_generated/server";
@@ -341,20 +342,7 @@ export const seedLesson5_2 = internalMutation({
             sectionType: "activity" as const,
             content: {
               componentKey: "comprehension-quiz",
-              props: {
-                questions: [
-                  {
-                    question: "To solve 4^(5x+1) = 64^7, what base should you rewrite 64 as?",
-                    options: ["2", "4", "8"],
-                    correctIndex: 1,
-                  },
-                  {
-                    question: "If b > 1 and b^x < b^y, what can you conclude about x and y?",
-                    options: ["x < y", "x > y", "x = y"],
-                    correctIndex: 0,
-                  },
-                ],
-              },
+              props: exponentialQuiz,
             },
           },
         ],

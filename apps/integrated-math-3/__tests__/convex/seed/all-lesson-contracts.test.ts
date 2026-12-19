@@ -2,6 +2,9 @@ import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { expect, it } from "vitest";
+import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core";
+import { gradeServerOwnedSubmission } from "@/lib/activities/server-grading";
+import { getLessonProgress } from "@/convex/student";
 import { getPropsSchema } from "@/lib/activities/schemas";
 
 const seedRoot = resolve(import.meta.dirname, "../../../convex/seed");
@@ -43,6 +46,8 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Seed documents span multiple Convex tables.
   const rows: Array<{ table: string; id: string; data: Record<string, any> }> = [];
   const db = {
+    normalizeId: (table: string, id: string) =>
+      rows.some((r) => r.id === id && r.table === table) ? id : null,
     query(table: string) {
       let read = () =>
         rows.filter((row) => row.table === table).map((row) => ({ _id: row.id, ...row.data }));
@@ -240,6 +245,168 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
     const firstWrite = structuredClone(rows);
     await seed._handler({ db }, {});
     expect(rows).toEqual(firstWrite);
+  }
+  if (file === "seed_lesson_4_6.ts" || file === "seed_lesson_5_2.ts") {
+    const radical = file === "seed_lesson_4_6.ts";
+    const sectionsFor = (type: string, order: number) =>
+      phases
+        .filter((phase) => phase.data.phaseType === type)
+        .map((phase) =>
+          rows.find(
+            (row) =>
+              row.table === "phase_sections" &&
+              row.data.phaseVersionId === phase.id &&
+              row.data.sequenceOrder === order,
+          )!,
+        );
+    const links = sectionsFor("discourse", 2);
+    expect(links).toHaveLength(2);
+    const quiz = activities.find((a) => a.id === links[0].data.content.activityId)!;
+    expect(links[1].data.content.activityId).toBe(quiz.id);
+    const questions = quiz.data.props.questions;
+    if (radical) {
+      expect(questions[0].prompt).toContain("√(3x − 5) + 2 = 6");
+      expect(questions[1].prompt).toContain("√x = −3");
+      expect(questions[1].options).toEqual([
+        "Both equations",
+        "Only the squared equation",
+        "Neither equation",
+      ]);
+      for (const section of sectionsFor("reflection", 1)) {
+        expect(section.data.content.markdown).toContain("3x - 5");
+        expect(section.data.content.markdown).toContain("\\sqrt{3x + 1} = \\sqrt{x + 9}");
+      }
+      for (const section of sectionsFor("learn", 1).filter((row) =>
+        row.data.content.markdown.startsWith("## Solving Radical Equations by Graphing"),
+      )) {
+        expect(section.data.content.markdown).toContain("\\sqrt{2x + 5}");
+      }
+    } else {
+      expect(questions[0].prompt).toContain("Keep the left side unchanged");
+    }
+    const key = radical
+      ? ["Subtract 2 from both sides", "Only the squared equation"]
+      : ["4", "x < y"];
+    for (const q1 of questions[0].options)
+      for (const q2 of questions[1].options) {
+        const result = gradeServerOwnedSubmission(
+          { id: quiz.id, componentKey: quiz.data.componentKey, props: quiz.data.props },
+          buildPracticeSubmissionEnvelope({
+            activityId: quiz.id,
+            mode: "independent_practice",
+            answers: { q1, q2 },
+          }),
+        );
+        expect(result).toMatchObject({
+          score: Number(q1 === key[0]) + Number(q2 === key[1]),
+          maxScore: 2,
+        });
+      }
+
+    // Recreate the former two-version installation with a saved answer.
+    const expected = structuredClone(quiz.data.props);
+    if (radical) {
+      Object.assign(questions[0], {
+        prompt: "What is the first step in solving a radical equation algebraically?",
+        options: [
+          "Square both sides immediately",
+          "Isolate the radical on one side",
+          "Check for extraneous solutions",
+        ],
+        correctAnswer: "Isolate the radical on one side",
+      });
+      Object.assign(questions[1], {
+        prompt: "If you solve sqrt(x) = -3 and get x = 9, what can you conclude?",
+        options: [
+          "x = 9 is the correct solution",
+          "x = 9 is an extraneous solution",
+          "The equation has no solution",
+        ],
+        correctAnswer: "x = 9 is an extraneous solution",
+      });
+      for (const reflection of sectionsFor("reflection", 1))
+        reflection.data.content = {
+          markdown:
+            "## Reflection\n\nToday you learned about solving radical equations. Consider the following:\n\n- Why must you check all results when solving radical equations?\n- How does graphing help you verify or find solutions to radical equations?\n- What questions do you still have about solving radical equations algebraically or by graphing?\n\n**Tip**: Always isolate the radical before raising both sides to a power, and always check your answers in the original equation to catch extraneous solutions.",
+        };
+      for (const learn of sectionsFor("learn", 1).filter((row) =>
+        row.data.content.markdown.startsWith("## Solving Radical Equations by Graphing"),
+      ))
+        learn.data.content = { markdown: learn.data.content.markdown.replaceAll("\\sqrt", "sqrt") };
+    } else questions[0].prompt = "To solve 4^(5x+1) = 64^7, what base should you rewrite 64 as?";
+    const saved = {
+      activityId: quiz.id,
+      score: 1,
+      submissionData: { answers: { q1: questions[0].options[0], q2: questions[1].correctAnswer } },
+    };
+    const receipt = await db.insert("activity_submissions", structuredClone(saved));
+    const previous = structuredClone(quiz);
+    const progress = await db.insert("student_progress", {
+      userId: "student",
+      phaseId: links[1].data.phaseVersionId,
+      status: "completed",
+    });
+    quiz.data.approval = { status: "approved" };
+    await seed._handler({ db }, {});
+    expect(links[1].data.content.activityId).toBe(quiz.id);
+    delete quiz.data.approval;
+    questions[0].prompt = "Teacher revision";
+    const custom = structuredClone(quiz);
+    await seed._handler({ db }, {});
+    expect(quiz).toEqual(custom);
+    expect(links[1].data.content.activityId).toBe(quiz.id);
+    quiz.data.props = structuredClone(previous.data.props);
+    await seed._handler({ db }, {});
+    expect(quiz).toEqual(previous);
+    expect(await db.get(receipt)).toEqual({ _id: receipt, ...saved });
+    expect(links[0].data.content.activityId).toBe(quiz.id);
+    const revisedId = links[1].data.content.activityId;
+    expect(revisedId).not.toBe(quiz.id);
+    expect(await db.get(revisedId)).toMatchObject({ props: expected });
+    const student = await (
+      getLessonProgress as unknown as {
+        _handler: (
+          ctx: unknown,
+          args: object,
+        ) => Promise<{
+          phases: Array<{
+            sections: Array<{
+              content: { activityId?: string; activityProps?: unknown; markdown?: string };
+            }>;
+          }>;
+        }>;
+      }
+    )._handler(
+      { db },
+      { userId: "student", lessonIdentifier: rows.find((r) => r.table === "lessons")!.id },
+    );
+    const visible = student.phases.flatMap((phase) =>
+      phase.sections.map((section) => section.content),
+    );
+    expect(visible.find((c) => c.activityId === revisedId)?.activityProps).toEqual(expected);
+    expect(visible.some((c) => c.activityId === quiz.id)).toBe(false);
+    if (radical) {
+      expect(visible.some((c) => c.markdown?.includes("\\sqrt{3x + 1} = \\sqrt{x + 9}"))).toBe(
+        true,
+      );
+      expect(visible.some((c) => c.markdown?.includes("\\sqrt{2x + 5}"))).toBe(true);
+    }
+    const upgraded = structuredClone(rows);
+    await seed._handler({ db }, {});
+    expect(rows).toEqual(upgraded);
+    expect(await db.get(progress)).toMatchObject({
+      status: "completed",
+      phaseId: links[1].data.phaseVersionId,
+    });
+    const revised = rows.find((r) => r.id === revisedId)!;
+    activities.push(revised);
+    // An unrelated graded activity must not be accepted as a repaired quiz.
+    revised.data.masteryNodeId = "different-skill";
+    await expect(seed._handler({ db }, {})).rejects.toThrow(
+      "conflicts with legacy section content",
+    );
+    delete revised.data.masteryNodeId;
+    expect(rows).toEqual(upgraded);
   }
   if (file === "seed_lesson_8_2.ts" || file === "seed_lesson_9_6.ts") {
     const worked = phases.find((phase) => phase.data.title === "Worked Example 3");

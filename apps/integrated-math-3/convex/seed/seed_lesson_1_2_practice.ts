@@ -1,3 +1,10 @@
+import {
+  radicalQuiz,
+  priorRadicalQuiz,
+  exponentialQuiz,
+  priorExponentialQuiz,
+  revisedRadicalText,
+} from "./discourseCorrections";
 import { lesson12Examples } from "../../curriculum/lesson-1-2-revised";
 import { lesson13Examples } from "../../curriculum/lesson-1-3-revised";
 import { lesson14Examples } from "../../curriculum/lesson-1-4-revised";
@@ -56,7 +63,7 @@ import {
 } from "../../lib/activities/lesson-1-1-practice";
 import { convexToJson, v, type Value } from "convex/values";
 import { internalMutation, type MutationCtx } from "../_generated/server";
-import type { Id } from "../_generated/dataModel";
+import type { Doc, Id } from "../_generated/dataModel";
 
 import { configureAuthoredIndependentCredit } from "./authored_practice_credit";
 
@@ -67,6 +74,18 @@ function sameStoredContent(left: unknown, right: unknown) {
   return (
     JSON.stringify(convexToJson(left as Value)) === JSON.stringify(convexToJson(right as Value))
   );
+}
+
+function matchesDiscourseQuiz(activity: Doc<"activities"> | null, props: typeof radicalQuiz) {
+  if (!activity) return false;
+  const { _id, _creationTime, createdAt: _createdAt, updatedAt: _updatedAt, ...stored } = activity;
+  return sameStoredContent(stored, {
+    componentKey: "comprehension-quiz",
+    displayName: "Discourse - comprehension-quiz",
+    description: "Activity for Discourse",
+    props,
+    gradingConfig: { autoGrade: true, partialCredit: true },
+  });
 }
 
 function phaseType(mode: Mode): "worked_example" | "guided_practice" | "independent_practice" {
@@ -1126,13 +1145,14 @@ async function seedLessonPracticeV2(
       .collect();
     for (const section of sections) {
       const revision = config.revisedLearn;
-      const content =
+      const sourceContent =
         revision &&
         sourcePhase.title === revision.title &&
         section.sectionType === "text" &&
         section.sequenceOrder === 1
           ? { markdown: revision.markdown }
           : section.content;
+      let content = sourceContent;
       const found = await ctx.db
         .query("phase_sections")
         .withIndex("by_phase_version_and_sequence", (q) =>
@@ -1141,6 +1161,57 @@ async function seedLessonPracticeV2(
         .take(2);
       if (found.length > 1)
         throw new Error(`Duplicate section in ${lessonLabel} v2 phase ${phaseNumber}`);
+      // Update only an exact legacy copy. Keep version 1 and its saved quiz answers intact.
+      if (
+        lessonKey === "4.6" &&
+        section.sequenceOrder === 1 &&
+        section.sectionType === "text" &&
+        "markdown" in content
+      ) {
+        const markdown = revisedRadicalText(sourcePhase.title, content.markdown);
+        if (markdown !== content.markdown) content = { markdown };
+      }
+      if (
+        (lessonKey === "4.6" || lessonKey === "5.2") &&
+        sourcePhase.phaseType === "discourse" &&
+        section.sequenceOrder === 2 &&
+        section.sectionType === "activity" &&
+        "activityId" in content &&
+        content.componentKey === "comprehension-quiz"
+      ) {
+        const id = ctx.db.normalizeId("activities", content.activityId);
+        const activity = id ? await ctx.db.get(id) : null;
+        const prior = lessonKey === "4.6" ? priorRadicalQuiz : priorExponentialQuiz;
+        const props = lessonKey === "4.6" ? radicalQuiz : exponentialQuiz;
+        if (activity && matchesDiscourseQuiz(activity, prior)) {
+          const current = found[0]?.content;
+          if (!current || sameStoredContent(current, section.content)) {
+            const activityId = await ctx.db.insert("activities", {
+              componentKey: activity.componentKey,
+              displayName: activity.displayName,
+              description: activity.description,
+              props,
+              gradingConfig: activity.gradingConfig,
+              createdAt: now,
+              updatedAt: now,
+            });
+            content = { ...content, activityId };
+          } else if ("activityId" in current && current.componentKey === "comprehension-quiz") {
+            const currentId = ctx.db.normalizeId("activities", current.activityId);
+            const corrected = currentId ? await ctx.db.get(currentId) : null;
+            if (matchesDiscourseQuiz(corrected, props)) content = current;
+          }
+        }
+      }
+      if (
+        found[0] &&
+        found[0].sectionType === section.sectionType &&
+        content !== sourceContent &&
+        sameStoredContent(found[0].content, sourceContent)
+      ) {
+        await ctx.db.patch(found[0]._id, { content });
+        continue;
+      }
       if (!found[0]) {
         await ctx.db.insert("phase_sections", {
           phaseVersionId: phaseId,

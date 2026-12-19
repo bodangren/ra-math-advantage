@@ -16,6 +16,8 @@ it("writes only schema fields to legacy activity phase sections", async () => {
   for (const file of files) {
     const rows: Array<{ table: string; id: string; data: Record<string, unknown> }> = [];
     const db = {
+      normalizeId: (table: string, id: string) =>
+        rows.some((row) => row.table === table && row.id === id) ? id : null,
       query(table: string) {
         let read = () =>
           rows.filter((row) => row.table === table).map((row) => ({ _id: row.id, ...row.data }));

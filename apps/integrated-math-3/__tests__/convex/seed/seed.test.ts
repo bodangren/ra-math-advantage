@@ -24,6 +24,8 @@ function makeSeedContext() {
     rows,
     ctx: {
       db: {
+        normalizeId: (table: string, id: string) =>
+          rows(table).some((row) => row._id === id) ? id : null,
         async get(id: string) {
           for (const stored of stores.values()) {
             const row = stored.find((candidate) => candidate._id === id);

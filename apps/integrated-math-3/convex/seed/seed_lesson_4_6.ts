@@ -1,3 +1,4 @@
+import { radicalQuiz, reflection46, graph46 } from "./discourseCorrections";
 import { normalizeSeedProps } from "../../lib/activities/seed-props";
 import { v } from "convex/values";
 import { internalMutation } from "../_generated/server";
@@ -135,7 +136,7 @@ export const seedLesson4_6 = internalMutation({
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Example 1 — Solve a Square Root Equation\n\nSolve: $\sqrt{3x - 5} + 2 = 6$\n\nIsolate the radical:\n\n$\sqrt{3x - 5} = 4$\n\nSquare both sides:\n\n$3x - 5 = 16$\n\n$3x = 21$\n\n$x = 7$\n\nCheck the result in the original equation.",
+                "## Example 1 — Solve a Square Root Equation\n\nSolve: $\\sqrt{3x - 5} + 2 = 6$\n\nIsolate the radical:\n\n$\\sqrt{3x - 5} = 4$\n\nSquare both sides:\n\n$3x - 5 = 16$\n\n$3x = 21$\n\n$x = 7$\n\nCheck the result in the original equation.",
             },
           },
           {
@@ -204,7 +205,7 @@ export const seedLesson4_6 = internalMutation({
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Example 3 — Identify Extraneous Solutions\n\nSolve: $\sqrt{x + 21} = 3 - \sqrt{x}$\n\nSquare both sides:\n\n$x + 21 = 9 - 6\sqrt{x} + x$\n\n$12 = -6\sqrt{x}$\n\n$-2 = \sqrt{x}$\n\nSquare both sides:\n\n$x = 4$\n\nCheck:\n\n$\sqrt{4 + 21} = 5$\n\n$3 - \sqrt{4} = 1$\n\nThese are not equal, so $x = 4$ is an **extraneous solution**.\n\nTherefore, there is **no real solution**.",
+                "## Example 3 — Identify Extraneous Solutions\n\nSolve: $\\sqrt{x + 21} = 3 - \\sqrt{x}$\n\nSquare both sides:\n\n$x + 21 = 9 - 6\\sqrt{x} + x$\n\n$12 = -6\\sqrt{x}$\n\n$-2 = \\sqrt{x}$\n\nSquare both sides:\n\n$x = 4$\n\nCheck:\n\n$\\sqrt{4 + 21} = 5$\n\n$3 - \\sqrt{4} = 1$\n\nThese are not equal, so $x = 4$ is an **extraneous solution**.\n\nTherefore, there is **no real solution**.",
             },
           },
           {
@@ -277,8 +278,7 @@ export const seedLesson4_6 = internalMutation({
             sequenceOrder: 1,
             sectionType: "text" as const,
             content: {
-              markdown:
-                "## Solving Radical Equations by Graphing\n\nTo solve a radical equation using a graph:\n\n- rewrite the equation with $0$ on one side and graph the related function\n- or write a system by setting each side equal to $y$\n\nThe zeros or intersections give the solution.\n\nExample:\n\nEquation: $\sqrt{2x + 5} + 1 = 4$\n\nRelated function: $f(x) = \sqrt{2x + 5} - 3$\n\nSystem:\n\n- $y = \sqrt{2x + 5} + 1$\n- $y = 4$",
+              markdown: graph46,
             },
           },
         ],
@@ -336,7 +336,7 @@ export const seedLesson4_6 = internalMutation({
             sectionType: "text" as const,
             content: {
               markdown:
-                "## Example 6 — Solve a Radical Equation by Using a System\n\nUse a graphing calculator to solve: $\sqrt{x + 6} - 5 = -\sqrt{2x} + 1$\n\n### Step 1: Write a system\n\n- $y = \sqrt{x + 6} - 5$\n- $y = -\sqrt{2x} + 1$\n\n### Step 2: Graph the system\n\nEnter both in the `Y=` list.\n\n### Step 3: Find the intersection\n\nUse the `intersect` feature.\n\nThe x-coordinate of the intersection is about $x \\approx 4.02$.",
+                "## Example 6 — Solve a Radical Equation by Using a System\n\nUse a graphing calculator to solve: $\\sqrt{x + 6} - 5 = -\\sqrt{2x} + 1$\n\n### Step 1: Write a system\n\n- $y = \\sqrt{x + 6} - 5$\n- $y = -\\sqrt{2x} + 1$\n\n### Step 2: Graph the system\n\nEnter both in the `Y=` list.\n\n### Step 3: Find the intersection\n\nUse the `intersect` feature.\n\nThe x-coordinate of the intersection is about $x \\approx 4.02$.",
             },
           },
           {
@@ -426,28 +426,7 @@ export const seedLesson4_6 = internalMutation({
             sectionType: "activity" as const,
             content: {
               componentKey: "comprehension-quiz",
-              props: {
-                questions: [
-                  {
-                    question: "What is the first step in solving a radical equation algebraically?",
-                    options: [
-                      "Square both sides immediately",
-                      "Isolate the radical on one side",
-                      "Check for extraneous solutions",
-                    ],
-                    correctIndex: 1,
-                  },
-                  {
-                    question: "If you solve sqrt(x) = -3 and get x = 9, what can you conclude?",
-                    options: [
-                      "x = 9 is the correct solution",
-                      "x = 9 is an extraneous solution",
-                      "The equation has no solution",
-                    ],
-                    correctIndex: 1,
-                  },
-                ],
-              },
+              props: radicalQuiz,
             },
           },
         ],
@@ -462,8 +441,7 @@ export const seedLesson4_6 = internalMutation({
             sequenceOrder: 1,
             sectionType: "text" as const,
             content: {
-              markdown:
-                "## Reflection\n\nToday you learned about solving radical equations. Consider the following:\n\n- Why must you check all results when solving radical equations?\n- How does graphing help you verify or find solutions to radical equations?\n- What questions do you still have about solving radical equations algebraically or by graphing?\n\n**Tip**: Always isolate the radical before raising both sides to a power, and always check your answers in the original equation to catch extraneous solutions.",
+              markdown: reflection46,
             },
           },
         ],
