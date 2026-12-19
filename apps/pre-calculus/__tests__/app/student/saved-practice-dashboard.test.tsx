@@ -1,28 +1,48 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
   auth: vi.fn(async () => ({ sub: "learner", role: "student" })),
   query: vi.fn(async (ref: string) =>
-    ref === "lessons"
-      ? [{ id: "l1", topic: "1.1", title: "Change in Tandem" }]
-      : {
-          guidedPractice: {
-            mode: "guided_practice",
-            submissionId: "saved",
-            attemptOrdinal: 4,
-            submittedAt: 10,
-            score: 2,
-            maxScore: 3,
-            feedback: "Stored feedback.",
-            deliveryState: "needs_delivery",
-          },
-          independentPractice: null,
-        },
+    ref === "dashboard"
+      ? { assignments: [], dueReviews: [] }
+      : ref === "pilot"
+        ? []
+        : ref === "lessons"
+          ? [{ id: "l1", topic: "1.1", title: "Change in Tandem" }]
+          : ref === "saved"
+            ? {
+                guidedPractice: {
+                  mode: "guided_practice",
+                  submissionId: "saved",
+                  attemptOrdinal: 4,
+                  submittedAt: 10,
+                  score: 2,
+                  maxScore: 3,
+                  feedback: "Stored feedback.",
+                  deliveryState: "needs_delivery",
+                },
+                independentPractice: {
+                  mode: "independent_practice",
+                  submissionId: "saved-independent",
+                  attemptOrdinal: 2,
+                  submittedAt: 12,
+                  score: 1,
+                  maxScore: 3,
+                  feedback: "Independent feedback.",
+                  deliveryState: "delivery_unavailable",
+                },
+              }
+            : null,
   ),
 }));
 vi.mock("@/lib/auth/server", () => ({ requireStudentSessionClaims: mocks.auth }));
 vi.mock("@/lib/convex/server", () => ({
-  internal: { course: { getLessons: "lessons" }, activities: { getSavedTopic11Practice: "saved" } },
+  internal: {
+    student: { getDashboardData: "dashboard" },
+    learningEvidence: {},
+    course: { getLessons: "lessons" },
+    activities: { getApprovedPrecalculusPilot: "pilot", getSavedTopic11Practice: "saved" },
+  },
   fetchInternalQuery: mocks.query,
 }));
 describe("student saved-practice dashboard", () => {
@@ -30,15 +50,21 @@ describe("student saved-practice dashboard", () => {
     const Page = (await import("@/app/student/dashboard/page")).default;
     render(await Page());
     expect(mocks.auth).toHaveBeenCalledWith("/student/dashboard");
-    expect(screen.getByRole("link", { name: "1.1 Change in Tandem" })).toHaveAttribute(
+    const history = within(screen.getByRole("region", { name: "Saved Topic 1.1 practice" }));
+    expect(history.getByRole("link", { name: "1.1 Change in Tandem" })).toHaveAttribute(
       "href",
       "/student/lessons/1.1",
     );
-    expect(screen.getByText("Saved score: 2/3")).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Guided practice" })).toBeInTheDocument();
-    expect(screen.getByText("Attempt 4")).toBeInTheDocument();
-    expect(screen.getByText("Stored feedback.")).toBeInTheDocument();
-    expect(screen.getByText(/retry evidence delivery/i)).toBeInTheDocument();
+    expect(mocks.query).toHaveBeenCalledWith("saved", { learnerId: "learner" });
+    expect(history.getByText("Saved score: 2/3")).toBeInTheDocument();
+    expect(history.getByRole("heading", { name: "Guided practice" })).toBeInTheDocument();
+    expect(history.getByText("Attempt 4")).toBeInTheDocument();
+    expect(history.getByText("Stored feedback.")).toBeInTheDocument();
+    expect(history.getByText(/retry evidence delivery/i)).toBeInTheDocument();
+    expect(history.getByText("Saved score: 1/3")).toBeInTheDocument();
+    expect(
+      history.getByText("Evidence delivery is unavailable for this saved attempt."),
+    ).toBeInTheDocument();
     expect(document.body).not.toHaveTextContent(/mastered|completed/i);
   });
   it("does not query dashboard data when authentication fails", async () => {

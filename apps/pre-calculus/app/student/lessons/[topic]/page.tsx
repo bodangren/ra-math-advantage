@@ -4,7 +4,11 @@ import { LessonWrittenResponse } from "@/components/course/LessonWrittenResponse
 import { requireStudentSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import { PrecalculusTopic11DailyCurriculumPilot } from "@/components/student/PrecalculusTopic11DailyCurriculumPilot";
-import { PrecalculusMasteryAdvantagePilot } from "@/components/student/PrecalculusMasteryAdvantagePilot";
+import {
+  PrecalculusMasteryAdvantagePilot,
+  SavedPrecalculusPracticeResult,
+  type SavedPrecalculusPractice,
+} from "@/components/student/PrecalculusMasteryAdvantagePilot";
 import { Topic38TangentSelfCheck } from "@/components/student/Topic38TangentSelfCheck";
 import { LessonResponse } from "@/components/course/LessonResponse";
 import type { IntervalClassificationProps } from "@math-platform/math-content/schemas";
@@ -33,7 +37,7 @@ export default async function LessonPage({ params }: { params: Promise<{ topic: 
   const [unit, number] = topic.split(".").map(Number);
   const selectedTopic = unit === 1 && number === 1;
   const tangentLessonAnchor = unit === 3 && number === 8 ? "tangent-lesson-phases" : undefined;
-  const [lesson, workedSource, deliveryState, approvedPilot] = await Promise.all([
+  const [lesson, workedSource, deliveryState, approvedPilot, savedPractice] = await Promise.all([
     fetchInternalQuery(internal.course.getLesson, {
       learnerId: claims.sub,
       unit,
@@ -50,6 +54,9 @@ export default async function LessonPage({ params }: { params: Promise<{ topic: 
     selectedTopic
       ? fetchInternalQuery(internal.activities.getApprovedPrecalculusPilot, {})
       : Promise.resolve([]),
+    selectedTopic
+      ? fetchInternalQuery(internal.activities.getSavedTopic11Practice, { learnerId: claims.sub })
+      : Promise.resolve(null),
   ]);
   if (!lesson) notFound();
   return (
@@ -153,9 +160,28 @@ export default async function LessonPage({ params }: { params: Promise<{ topic: 
                 seed={item.mode === "guided_practice" ? 0 : 2}
                 stableActivityId={item.stableActivityId}
                 activityProps={item.props}
+                savedResult={
+                  item.mode === "guided_practice"
+                    ? savedPractice?.guidedPractice
+                    : savedPractice?.independentPractice
+                }
               />
             ),
           )}
+      {savedPractice &&
+        [savedPractice.guidedPractice, savedPractice.independentPractice]
+          .filter((item): item is SavedPrecalculusPractice => Boolean(item))
+          .filter(
+            (item) =>
+              deliveryState !== "ready_for_practice" ||
+              !approvedPilot.some((activity: { mode: string }) => activity.mode === item.mode),
+          )
+          .map((item) => (
+            <SavedPrecalculusPracticeResult
+              key={`${item.submissionId}:${item.deliveryState}`}
+              result={item}
+            />
+          ))}
     </main>
   );
 }

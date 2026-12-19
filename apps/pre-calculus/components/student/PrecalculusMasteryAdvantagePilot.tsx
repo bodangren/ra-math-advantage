@@ -39,6 +39,17 @@ function createIdempotencyKey(): string {
 
 export type PrecalculusPilotMode = "guided_practice" | "independent_practice";
 
+export type SavedPrecalculusPractice = {
+  mode: PrecalculusPilotMode;
+  submissionId: string;
+  attemptOrdinal: number;
+  submittedAt: number;
+  score: number;
+  maxScore: number;
+  feedback: string;
+  deliveryState: "delivered" | "needs_delivery" | "delivery_unavailable" | "invalid_receipt";
+};
+
 async function readJson(response: Response): Promise<Record<string, unknown>> {
   const value: unknown = await response.json().catch(() => null);
   if (!value || typeof value !== "object" || Array.isArray(value)) {
@@ -127,18 +138,92 @@ function parseEvidenceReceipt(
   return value as unknown as EvidenceResponse;
 }
 
+async function sendEvidence(submissionId: string, mode: PrecalculusPilotMode) {
+  const response = await fetch("/api/learning-evidence/precalculus-pilot", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ submissionId }),
+  });
+  const body = await readJson(response);
+  if (!response.ok) throw new Error("Evidence delivery failed. Please retry.");
+
+  return parseEvidenceReceipt(body, mode);
+}
+
+export function SavedPrecalculusPracticeResult({ result }: { result: SavedPrecalculusPractice }) {
+  const router = useRouter();
+  const [deliveryState, setDeliveryState] = useState(result.deliveryState);
+  const [message, setMessage] = useState<string | null>(null);
+  const submittingRef = useRef(false);
+
+  async function retryDelivery() {
+    if (submittingRef.current) return;
+    submittingRef.current = true;
+    setMessage(null);
+    try {
+      const evidence = await sendEvidence(result.submissionId, result.mode);
+      if (!evidence.persisted) {
+        setMessage("Complete this skill with your teacher before you retry evidence delivery.");
+        return;
+      }
+      setDeliveryState("delivered");
+      router.refresh();
+    } catch (error) {
+      setMessage(
+        error instanceof Error ? error.message : "Evidence delivery failed. Please retry.",
+      );
+    } finally {
+      submittingRef.current = false;
+    }
+  }
+
+  return (
+    <div className="mb-4 rounded border border-subtle bg-background p-3">
+      <h2>Saved {result.mode === "guided_practice" ? "guided" : "independent"} attempt</h2>
+      <p>Attempt {result.attemptOrdinal}</p>
+      <p>
+        Saved score: {result.score}/{result.maxScore}
+      </p>
+      <p>{result.feedback}</p>
+      <p>
+        {deliveryState === "delivered"
+          ? "Evidence delivered."
+          : deliveryState === "needs_delivery"
+            ? "Evidence delivery is required."
+            : deliveryState === "delivery_unavailable"
+              ? "Evidence delivery is unavailable for this saved attempt."
+              : "The saved evidence receipt is invalid."}
+      </p>
+      {deliveryState === "needs_delivery" && (
+        <button
+          type="button"
+          className="btn-secondary"
+          onClick={() => {
+            void retryDelivery();
+          }}
+        >
+          Retry evidence delivery
+        </button>
+      )}
+      {message && <p role="alert">{message}</p>}
+    </div>
+  );
+}
+
 export function PrecalculusMasteryAdvantagePilot({
   knowledgeState,
   mode = "guided_practice",
   seed = 0,
   stableActivityId,
   activityProps,
+  savedResult = null,
 }: {
   knowledgeState?: PrecalculusPilotKnowledgeState;
   mode?: PrecalculusPilotMode;
   seed?: number;
   stableActivityId?: string;
   activityProps?: IntervalClassificationProps;
+  savedResult?: SavedPrecalculusPractice | null;
 }) {
   const activityId = stableActivityId ?? `${PRECALCULUS_PILOT_NODE_ID}.${mode}`;
   const [attemptKey, setAttemptKey] = useState(0);
@@ -148,6 +233,7 @@ export function PrecalculusMasteryAdvantagePilot({
   const [serverFeedback, setServerFeedback] = useState<string | null>(null);
   const [serverScore, setServerScore] = useState<{ score: number; maxScore: number } | null>(null);
   const [hasOpaqueSubmission, setHasOpaqueSubmission] = useState(false);
+  const [showFreshAttempt, setShowFreshAttempt] = useState(savedResult === null);
   const envelopeRef = useRef<Record<string, unknown> | null>(null);
   const createKeyRef = useRef<string | null>(null);
   const submissionIdRef = useRef<string | null>(null);
@@ -184,15 +270,7 @@ export function PrecalculusMasteryAdvantagePilot({
   const sharedActivityProps = activityProps ?? generatedActivityProps;
 
   async function deliverEvidence(submissionId: string) {
-    const response = await fetch("/api/learning-evidence/precalculus-pilot", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ submissionId }),
-    });
-    const body = await readJson(response);
-    if (!response.ok) throw new Error("Evidence delivery failed. Please retry.");
-
-    const evidence = parseEvidenceReceipt(body, mode);
+    const evidence = await sendEvidence(submissionId, mode);
     const reason = evidence.decision?.reason;
     if (
       reason === "awaiting_teacher_exposure" ||
@@ -290,13 +368,21 @@ export function PrecalculusMasteryAdvantagePilot({
           </p>
         </div>
       )}
-      <IntervalClassificationActivity
-        key={attemptKey}
-        {...sharedActivityProps}
-        activityId={activityId}
-        mode={mode === "guided_practice" ? "guided" : "practice"}
-        onSubmit={submit}
-      />
+      {savedResult && (
+        <SavedPrecalculusPracticeResult
+          key={`${savedResult.submissionId}:${savedResult.deliveryState}`}
+          result={savedResult}
+        />
+      )}
+      {showFreshAttempt && (
+        <IntervalClassificationActivity
+          key={attemptKey}
+          {...sharedActivityProps}
+          activityId={activityId}
+          mode={mode === "guided_practice" ? "guided" : "practice"}
+          onSubmit={submit}
+        />
+      )}
       {serverScore && (
         <p className="mt-4">{`Server score: ${serverScore.score}/${serverScore.maxScore}`}</p>
       )}
@@ -322,7 +408,7 @@ export function PrecalculusMasteryAdvantagePilot({
         </div>
       )}
 
-      {status === "ready" && (
+      {(status === "ready" || !showFreshAttempt) && (
         <button
           type="button"
           className="btn-secondary mt-4"
@@ -335,6 +421,7 @@ export function PrecalculusMasteryAdvantagePilot({
             setServerScore(null);
             setHasOpaqueSubmission(false);
             setStatus("idle");
+            setShowFreshAttempt(true);
             setAttemptKey((key) => key + 1);
           }}
         >

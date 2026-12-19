@@ -5,6 +5,7 @@ const state = vi.hoisted(() => ({
   source: null as null | Record<string, unknown>,
   lesson: null as null | Record<string, unknown>,
   saved: null as null | Record<string, unknown>,
+  pilot: [] as Array<Record<string, unknown>>,
 }));
 vi.mock("@/lib/auth/server", () => ({
   requireStudentSessionClaims: vi.fn(async () => ({ sub: "profiles:learner", role: "student" })),
@@ -28,7 +29,7 @@ vi.mock("@/lib/convex/server", () => ({
           ? state.delivery
           : ref === "saved"
             ? state.saved
-            : [],
+            : state.pilot,
   ),
 }));
 vi.mock("@/components/student/PrecalculusTopic11DailyCurriculumPilot", () => ({
@@ -63,9 +64,11 @@ function activity(content: Record<string, unknown>) {
 }
 describe("selected Topic 1.1 lesson page", () => {
   beforeEach(() => {
+    vi.clearAllMocks();
     state.delivery = "needs_acknowledgement";
     state.source = exact;
     state.saved = null;
+    state.pilot = [];
     state.lesson = lesson([
       activity({ activityId: exact.activityId, componentKey: exact.componentKey }),
     ]);
@@ -105,25 +108,31 @@ describe("selected Topic 1.1 lesson page", () => {
     expect(screen.queryByTestId("practice")).not.toBeInTheDocument();
     view.unmount();
     state.delivery = "ready_for_practice";
-    const server = await import("@/lib/convex/server");
-    vi.mocked(server.fetchInternalQuery).mockImplementation(async (ref: unknown) =>
-      ref === "lesson"
-        ? state.lesson
-        : ref === "source"
-          ? state.source
-          : ref === "delivery"
-            ? state.delivery
-            : ref === "saved"
-              ? state.saved
-              : ([
-                  { mode: "guided_practice", stableActivityId: "g", props: {} },
-                  { mode: "independent_practice", stableActivityId: "i", props: {} },
-                ] as never),
-    );
+    state.pilot = [
+      { mode: "guided_practice", stableActivityId: "g", props: {} },
+      { mode: "independent_practice", stableActivityId: "i", props: {} },
+    ];
     view = render(await Page({ params: Promise.resolve({ topic: "1.1" }) }));
     expect(screen.getAllByTestId("practice")).toHaveLength(2);
     view.unmount();
   });
+  it("keeps saved results available without an approved practice source", async () => {
+    state.delivery = "ready_for_practice";
+    state.source = null;
+    state.saved = {
+      guidedPractice: null,
+      independentPractice: {
+        mode: "independent_practice",
+        submissionId: "submission:independent",
+        score: 1,
+      },
+    };
+    const Page = (await import("@/app/student/lessons/[topic]/page")).default;
+    render(await Page({ params: Promise.resolve({ topic: "1.1" }) }));
+    expect(screen.getByText("Historical score 1")).toBeInTheDocument();
+    expect(screen.queryByTestId("practice")).not.toBeInTheDocument();
+  });
+
   it("shows historical practice when current practice is unavailable", async () => {
     state.delivery = "awaiting_teacher_confirmation";
     state.saved = {
@@ -132,6 +141,10 @@ describe("selected Topic 1.1 lesson page", () => {
     };
     const Page = (await import("@/app/student/lessons/[topic]/page")).default;
     render(await Page({ params: Promise.resolve({ topic: "1.1" }) }));
+    const server = await import("@/lib/convex/server");
+    expect(server.fetchInternalQuery).toHaveBeenCalledWith("saved", {
+      learnerId: "profiles:learner",
+    });
     expect(screen.getByText("Historical score 2")).toBeInTheDocument();
     expect(screen.queryByTestId("practice")).not.toBeInTheDocument();
   });

@@ -49,14 +49,25 @@ vi.mock("@/lib/auth/server", () => ({
 
 vi.mock("@/lib/convex/server", () => ({
   fetchInternalQuery: (ref: unknown, args: unknown) =>
-    ref === "student:getDashboardData"
-      ? Promise.resolve({ assignments: [], dueReviews: [] })
-      : ref === "activities:getApprovedPrecalculusPilot"
-        ? Promise.resolve(mocks.approvedTopic11Pilot)
-        : mocks.fetchInternalQuery(ref, args),
+    ref === "activities:getTopic11LearnerDeliveryState"
+      ? Promise.resolve("ready_for_practice")
+      : ref === "activities:getApprovedTopic11WorkedSource"
+        ? Promise.resolve(mocks.approvedTopic11Pilot[0] ?? null)
+        : ref === "activities:getSavedTopic11Practice"
+          ? Promise.resolve({ guidedPractice: null, independentPractice: null })
+          : ref === "student:getDashboardData"
+            ? Promise.resolve({ assignments: [], dueReviews: [] })
+            : ref === "activities:getApprovedPrecalculusPilot"
+              ? Promise.resolve(mocks.approvedTopic11Pilot)
+              : mocks.fetchInternalQuery(ref, args),
   internal: {
     student: { getDashboardData: "student:getDashboardData" },
-    activities: { getApprovedPrecalculusPilot: "activities:getApprovedPrecalculusPilot" },
+    activities: {
+      getTopic11LearnerDeliveryState: "activities:getTopic11LearnerDeliveryState",
+      getApprovedTopic11WorkedSource: "activities:getApprovedTopic11WorkedSource",
+      getSavedTopic11Practice: "activities:getSavedTopic11Practice",
+      getApprovedPrecalculusPilot: "activities:getApprovedPrecalculusPilot",
+    },
     learningEvidence: {
       getPrecalculusPilotKnowledgeState: "learningEvidence:getPrecalculusPilotKnowledgeState",
       getPrecalculusPhysicalContextKnowledgeState:
@@ -758,7 +769,7 @@ describe("AP Precalculus student dashboard practice sequence", () => {
       "Worked Example: Select a Physical-Context Graph",
       "Guided Practice: Select a Physical-Context Graph",
       "Independent Practice: Select a Physical-Context Graph",
-      "Worked Example: Find Increasing Intervals",
+
       "Guided Practice: Classify Graph Intervals",
       "Independent Practice: Classify Graph Intervals",
       "Worked Example: Order Pointwise Rates",
@@ -939,6 +950,7 @@ describe("AP Precalculus student dashboard practice sequence", () => {
       },
       undefined,
     );
+    expect(screen.queryByTestId("worked-example")).not.toBeInTheDocument();
     expect(mocks.masteryAdvantage).toHaveBeenCalledTimes(2);
     expect(mocks.masteryAdvantage).toHaveBeenNthCalledWith(
       1,

@@ -261,6 +261,11 @@ function envelope(activityId = GUIDED, mode = "guided_practice") {
   };
 }
 
+async function readSaved(h: ReturnType<typeof harness>) {
+  const { getSavedTopic11Practice } = await import("@/convex/activities");
+  return (getSavedTopic11Practice as any)._handler(h.ctx, { learnerId: "profiles:student" });
+}
+
 async function handler() {
   const activitiesModule = await import("@/convex/activities");
   return (activitiesModule.createServerOwnedSubmission as any)._handler as (
@@ -355,6 +360,84 @@ async function createStored(
 }
 
 describe("selected Topic 1.1 writer to actual evidence stores", () => {
+  it("reads only the latest score for this learner after approval changes without writes", async () => {
+    const h = addEvidenceTables(harness());
+    await createStored(h, GUIDED, envelope(), "first");
+    const latest = await createStored(h, GUIDED, envelope(), "second");
+    h.rows.activities[0].approval = { status: "draft" };
+    h.rows.activity_submissions.push({
+      ...h.rows.activity_submissions[1],
+      _id: "other",
+      userId: "profiles:other",
+      attemptOrdinal: 3,
+    });
+    const before = structuredClone(h.rows);
+    expect(await readSaved(h)).toEqual({
+      guidedPractice: {
+        mode: "guided_practice",
+        submissionId: latest.submissionId,
+        attemptOrdinal: 2,
+        submittedAt: h.rows.activity_submissions[1].submittedAt,
+        score: latest.score,
+        maxScore: latest.maxScore,
+        feedback: latest.feedback,
+        deliveryState: "delivery_unavailable",
+      },
+      independentPractice: null,
+    });
+    expect(h.rows).toEqual(before);
+    h.rows.auth_credentials[0].isActive = false;
+    await expect(readSaved(h)).rejects.toThrow("Inactive student identity");
+  });
+
+  it("requires a published source before offering to deliver a saved score", async () => {
+    const h = addEvidenceTables(harness());
+    const saved = await createStored(h, GUIDED, envelope(), "publication");
+    addTeacherExposure(h, h.rows.activity_submissions[0].submittedAt - 1);
+    expect((await readSaved(h)).guidedPractice.deliveryState).toBe("needs_delivery");
+    const node = catalogs.nodes.nodes[0];
+    const original = node.reviewStatus;
+    try {
+      node.reviewStatus = "draft";
+      expect((await readSaved(h)).guidedPractice).toMatchObject({
+        score: saved.score,
+        submissionId: saved.submissionId,
+        deliveryState: "delivery_unavailable",
+      });
+    } finally {
+      node.reviewStatus = original;
+    }
+    expect((await readSaved(h)).guidedPractice.deliveryState).toBe("needs_delivery");
+    expect(h.rows.learning_evidence_receipts).toHaveLength(0);
+  });
+
+  it.each([
+    { score: 0 },
+    { maxScore: 4 },
+    { feedback: "Altered" },
+    { gradedAt: NaN },
+    { createdAt: 0 },
+    { updatedAt: Infinity },
+    { updatedAt: 0 },
+    { stableActivityId: INDEPENDENT },
+  ])("hides a damaged stored result %o", async (damage) => {
+    const h = addEvidenceTables(harness());
+    await createStored(h, GUIDED, envelope(), "damaged");
+    Object.assign(h.rows.activity_submissions[0], damage);
+    expect((await readSaved(h)).guidedPractice).toBeNull();
+  });
+
+  it("does not display scores from inconsistent parts or a different activity", async () => {
+    const h = addEvidenceTables(harness());
+    await createStored(h, GUIDED, envelope(), "damaged");
+    const part = h.rows.activity_submissions[0].submissionData.parts[0];
+    part.isCorrect = !part.isCorrect;
+    expect((await readSaved(h)).guidedPractice).toBeNull();
+    part.isCorrect = !part.isCorrect;
+    h.rows.activities[0].gradingConfig.variantSeed = 2;
+    expect((await readSaved(h)).guidedPractice).toBeNull();
+  });
+
   it("stores Guided participation without an SRS row", async () => {
     const h = addEvidenceTables(harness());
     const created = await createStored(h, GUIDED, envelope(), "guided-flow");
@@ -372,6 +455,15 @@ describe("selected Topic 1.1 writer to actual evidence stores", () => {
     expect(h.rows.learning_evidence.at(-1)).not.toHaveProperty("gradedEvidence");
     expect(h.rows.srs_cards).toHaveLength(0);
     expect(h.rows.learning_evidence_receipts).toHaveLength(1);
+    expect((await readSaved(h)).guidedPractice.deliveryState).toBe("delivered");
+    h.rows.activities[0].approval = { status: "draft" };
+    expect((await readSaved(h)).guidedPractice.deliveryState).toBe("delivered");
+    const receipt = h.rows.learning_evidence_receipts[0];
+    receipt.decision.extra = "unexpected";
+    expect((await readSaved(h)).guidedPractice.deliveryState).toBe("invalid_receipt");
+    delete receipt.decision.extra;
+    h.rows.learning_evidence_receipts[0].masteryApplied = true;
+    expect((await readSaved(h)).guidedPractice.deliveryState).toBe("invalid_receipt");
   });
 
   it("creates one Independent SRS effect and replays its receipt", async () => {
@@ -400,6 +492,11 @@ describe("selected Topic 1.1 writer to actual evidence stores", () => {
       submissionId: created.submissionId,
     });
     expect(first).toMatchObject({ persisted: true, masteryApplied: true, delivery: "new" });
+    expect((await readSaved(h)).independentPractice).toMatchObject({
+      submissionId: created.submissionId,
+      deliveryState: "delivered",
+      mode: "independent_practice",
+    });
     const effectCounts = {
       evidence: h.rows.learning_evidence.length,
       receipts: h.rows.learning_evidence_receipts.length,

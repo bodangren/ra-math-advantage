@@ -21,28 +21,31 @@ vi.mock("@/lib/auth/server", () => ({
 
 vi.mock("@/lib/convex/server", () => ({
   fetchInternalQuery: (ref: unknown, args: unknown) =>
-    ref === "student:getDashboardData"
-      ? Promise.resolve({ assignments: [], dueReviews: [] })
-      : ref === dashboardMocks.approvedTopic11PilotQuery
-        ? // Hypothetical approved query result. Current draft publication is tested separately.
-          Promise.resolve(
-            projection.activities.filter(
-              (row) =>
-                row.nodeId ===
-                "math.precalc.skill.1.1.identify-intervals-of-increase-decrease-from-graphs",
-            ),
-          )
-        : ref === dashboardMocks.approvedTopic11WorkedQuery
-          ? Promise.resolve({
-              stableActivityId:
-                "math.precalc.skill.1.1.identify-intervals-of-increase-decrease-from-graphs.worked_example",
-              props: {},
-            })
-          : ref === dashboardMocks.topic11DeliveryStateQuery
-            ? Promise.resolve("ready_for_practice")
-            : dashboardMocks.fetchInternalQuery(ref, args),
+    ref === "activities:getSavedTopic11Practice"
+      ? Promise.resolve({ guidedPractice: null, independentPractice: null })
+      : ref === "student:getDashboardData"
+        ? Promise.resolve({ assignments: [], dueReviews: [] })
+        : ref === dashboardMocks.approvedTopic11PilotQuery
+          ? // Hypothetical approved query result. Current draft publication is tested separately.
+            Promise.resolve(
+              projection.activities.filter(
+                (row) =>
+                  row.nodeId ===
+                  "math.precalc.skill.1.1.identify-intervals-of-increase-decrease-from-graphs",
+              ),
+            )
+          : ref === dashboardMocks.approvedTopic11WorkedQuery
+            ? Promise.resolve({
+                stableActivityId:
+                  "math.precalc.skill.1.1.identify-intervals-of-increase-decrease-from-graphs.worked_example",
+                props: {},
+              })
+            : ref === dashboardMocks.topic11DeliveryStateQuery
+              ? Promise.resolve("ready_for_practice")
+              : dashboardMocks.fetchInternalQuery(ref, args),
   internal: {
     activities: {
+      getSavedTopic11Practice: "activities:getSavedTopic11Practice",
       getApprovedPrecalculusPilot: dashboardMocks.approvedTopic11PilotQuery,
       getApprovedTopic11WorkedSource: dashboardMocks.approvedTopic11WorkedQuery,
       getTopic11LearnerDeliveryState: dashboardMocks.topic11DeliveryStateQuery,
@@ -59,6 +62,16 @@ vi.mock("@/lib/convex/server", () => ({
 const PILOT_ACTIVITY_ID = `${PRECALCULUS_PILOT_NODE_ID}.guided_practice`;
 const INDEPENDENT_ACTIVITY_ID = `${PRECALCULUS_PILOT_NODE_ID}.independent_practice`;
 const SERVER_SUBMISSION_ID = "activity_submissions:precalc-pilot-opaque";
+const savedAttempt = {
+  mode: "guided_practice",
+  submissionId: SERVER_SUBMISSION_ID,
+  attemptOrdinal: 4,
+  submittedAt: 10,
+  score: 2,
+  maxScore: 3,
+  feedback: "Stored feedback.",
+  deliveryState: "needs_delivery",
+} as const;
 const SAFE_SERVER_FEEDBACK = "3/3 interval classifications matched the server rubric.";
 const PILOT_TITLE = "Identify intervals of increase, decrease, and constant behavior from graphs";
 const DASHBOARD_NOW = Date.parse("2026-08-21T12:00:00.000Z");
@@ -77,6 +90,7 @@ const SOURCE_CORRECT_ANSWERS = {
 type PilotComponent = React.ComponentType<{
   mode?: "guided_practice" | "independent_practice";
   seed?: number;
+  savedResult?: import("@/components/student/PrecalculusMasteryAdvantagePilot").SavedPrecalculusPractice;
 }>;
 type DashboardComponent = () => Promise<React.ReactElement>;
 
@@ -168,6 +182,220 @@ describe("PrecalculusMasteryAdvantagePilot acceptance", () => {
   afterEach(() => {
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
+  });
+
+  it("shows a saved result without a write and starts a blank new attempt", async () => {
+    const Pilot = await loadPilot();
+    render(<Pilot savedResult={{ ...savedAttempt, deliveryState: "delivered" }} />);
+    expect(screen.getByText("Saved score: 2/3")).toBeInTheDocument();
+    expect(screen.getByText("Stored feedback.")).toBeInTheDocument();
+    expect(
+      screen.queryByRole("textbox", { name: /increasing intervals/i }),
+    ).not.toBeInTheDocument();
+    expect(fetchMock).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Start new attempt" }));
+    expect(screen.getByRole("textbox", { name: /increasing intervals/i })).toHaveValue("");
+    expect(screen.getByText("Saved score: 2/3")).toBeInTheDocument();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("retries a missing receipt with only the saved submission ID", async () => {
+    fetchMock.mockResolvedValueOnce(
+      jsonResponse({
+        persisted: true,
+        masteryApplied: false,
+        kstApplied: false,
+        delivery: "replay",
+        decision: {
+          idempotency: "new",
+          exposureState: "introduced",
+          eligible: false,
+          reason: "ungraded_evidence",
+          masteryBearing: false,
+        },
+      }),
+    );
+    const Pilot = await loadPilot();
+    render(<Pilot savedResult={savedAttempt} />);
+    expect(fetchMock).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Retry evidence delivery" }));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+    expect(fetchMock.mock.calls[0]?.[0]).toBe("/api/learning-evidence/precalculus-pilot");
+    expect(requestBody(fetchMock.mock.calls[0] ?? [])).toStrictEqual({
+      submissionId: SERVER_SUBMISSION_ID,
+    });
+  });
+
+  it("keeps saved delivery separate from a fresh attempt and guards a double click", async () => {
+    fetchMock
+      .mockResolvedValueOnce(
+        jsonResponse({
+          persisted: true,
+          masteryApplied: false,
+          kstApplied: false,
+          delivery: "replay",
+          decision: {
+            idempotency: "new",
+            exposureState: "introduced",
+            eligible: false,
+            reason: "ungraded_evidence",
+            masteryBearing: false,
+          },
+        }),
+      )
+      .mockResolvedValueOnce(
+        jsonResponse({
+          submissionId: "activity_submissions:fresh",
+          score: 3,
+          maxScore: 3,
+          attemptOrdinal: 5,
+          feedback: SAFE_SERVER_FEEDBACK,
+        }),
+      )
+      .mockResolvedValueOnce(
+        jsonResponse({
+          persisted: true,
+          masteryApplied: false,
+          kstApplied: false,
+          delivery: "new",
+          decision: {
+            idempotency: "new",
+            exposureState: "introduced",
+            eligible: false,
+            reason: "ungraded_evidence",
+            masteryBearing: false,
+          },
+        }),
+      );
+    const Pilot = await loadPilot();
+    render(<Pilot savedResult={savedAttempt} />);
+    fireEvent.click(screen.getByRole("button", { name: "Start new attempt" }));
+    const retry = screen.getByRole("button", { name: "Retry evidence delivery" });
+    fireEvent.click(retry);
+    fireEvent.click(retry);
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+    completeTopicOnePointOne();
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(3));
+    expect(fetchMock.mock.calls[1]?.[0]).toBe("/api/activities/precalculus-pilot/submissions");
+    expect(requestBody(fetchMock.mock.calls[1] ?? [])).toMatchObject({
+      activityId: PILOT_ACTIVITY_ID,
+      status: "submitted",
+    });
+    expect(requestBody(fetchMock.mock.calls[2] ?? [])).toStrictEqual({
+      submissionId: "activity_submissions:fresh",
+    });
+  });
+
+  it("keeps a malformed saved delivery response available for an explicit retry", async () => {
+    fetchMock.mockResolvedValueOnce(jsonResponse({ persisted: true }));
+    const Pilot = await loadPilot();
+    render(<Pilot savedResult={savedAttempt} />);
+    fireEvent.click(screen.getByRole("button", { name: "Retry evidence delivery" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Evidence delivery failed. Please retry.",
+    );
+    expect(screen.getByRole("button", { name: "Retry evidence delivery" })).toBeInTheDocument();
+  });
+
+  it("keeps a teacher-blocked saved receipt undelivered", async () => {
+    fetchMock.mockResolvedValueOnce(
+      jsonResponse({
+        persisted: false,
+        masteryApplied: false,
+        kstApplied: false,
+        delivery: "new",
+        decision: {
+          idempotency: "new",
+          exposureState: "awaiting_teacher_exposure",
+          eligible: false,
+          reason: "awaiting_teacher_exposure",
+          masteryBearing: false,
+        },
+      }),
+    );
+    const Pilot = await loadPilot();
+    render(<Pilot savedResult={savedAttempt} />);
+    fireEvent.click(screen.getByRole("button", { name: "Retry evidence delivery" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(/teacher.*retry evidence delivery/i);
+    expect(screen.getByText("Evidence delivery is required.")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Retry evidence delivery" })).toBeInTheDocument();
+  });
+
+  it("hides retry when a refreshed receipt rejects the same saved attempt", async () => {
+    const Pilot = await loadPilot();
+    const view = render(<Pilot savedResult={savedAttempt} />);
+    expect(screen.getByRole("button", { name: "Retry evidence delivery" })).toBeInTheDocument();
+    view.rerender(<Pilot savedResult={{ ...savedAttempt, deliveryState: "invalid_receipt" }} />);
+    expect(
+      screen.queryByRole("button", { name: "Retry evidence delivery" }),
+    ).not.toBeInTheDocument();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+  it("replaces saved delivery state when the saved submission changes", async () => {
+    const Pilot = await loadPilot();
+    const view = render(
+      <Pilot
+        savedResult={{
+          mode: "guided_practice",
+          submissionId: "submission:old",
+          attemptOrdinal: 4,
+          submittedAt: 10,
+          score: 2,
+          maxScore: 3,
+          feedback: "Old feedback.",
+          deliveryState: "needs_delivery",
+        }}
+      />,
+    );
+    expect(screen.getByText("Evidence delivery is required.")).toBeInTheDocument();
+    view.rerender(
+      <Pilot
+        savedResult={{
+          mode: "guided_practice",
+          submissionId: "submission:new",
+          attemptOrdinal: 5,
+          submittedAt: 20,
+          score: 3,
+          maxScore: 3,
+          feedback: "New feedback.",
+          deliveryState: "delivered",
+        }}
+      />,
+    );
+    expect(screen.getByText("Attempt 5")).toBeInTheDocument();
+    expect(screen.getByText("Saved score: 3/3")).toBeInTheDocument();
+    expect(screen.getByText("Evidence delivered.")).toBeInTheDocument();
+    expect(screen.queryByText("Evidence delivery is required.")).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Retry evidence delivery" }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("keeps the score and removes retry if the source is no longer approved", async () => {
+    const Pilot = await loadPilot();
+    const view = render(<Pilot savedResult={savedAttempt} />);
+    expect(screen.getByRole("button", { name: "Retry evidence delivery" })).toBeInTheDocument();
+    view.rerender(
+      <Pilot savedResult={{ ...savedAttempt, deliveryState: "delivery_unavailable" }} />,
+    );
+    expect(screen.getByText("Saved score: 2/3")).toBeInTheDocument();
+    expect(
+      screen.getByText("Evidence delivery is unavailable for this saved attempt."),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Retry evidence delivery" }),
+    ).not.toBeInTheDocument();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("does not offer delivery retry for an invalid saved receipt", async () => {
+    const Pilot = await loadPilot();
+    render(<Pilot savedResult={{ ...savedAttempt, deliveryState: "invalid_receipt" }} />);
+    expect(screen.getByText("The saved evidence receipt is invalid.")).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Retry evidence delivery" }),
+    ).not.toBeInTheDocument();
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it("sends all three raw Topic 1.1 classifications to the producer, then only an opaque ID to evidence", async () => {

@@ -35,7 +35,10 @@ import { PrecalculusTopic16EquationEndBehaviorPracticePilot } from "@/components
 import { PrecalculusTopic16EquationEndBehaviorWorkedPilot } from "@/components/student/PrecalculusTopic16EquationEndBehaviorWorkedPilot";
 import { PrecalculusTopic12PracticePilot } from "@/components/student/PrecalculusTopic12PracticePilot";
 import { PrecalculusTopic12WorkedPilot } from "@/components/student/PrecalculusTopic12WorkedPilot";
-import { PrecalculusMasteryAdvantagePilot } from "@/components/student/PrecalculusMasteryAdvantagePilot";
+import {
+  PrecalculusMasteryAdvantagePilot,
+  type SavedPrecalculusPractice,
+} from "@/components/student/PrecalculusMasteryAdvantagePilot";
 import { requireStudentSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import type { IntervalClassificationProps } from "@math-platform/math-content/schemas";
@@ -45,19 +48,29 @@ export default async function StudentDashboard() {
   const dashboard = await fetchInternalQuery(internal.student.getDashboardData, {
     userId: claims.sub,
   });
-  const [approvedTopic11Pilot, topic11Worked, topic11DeliveryState] = await Promise.all([
-    fetchInternalQuery(internal.activities.getApprovedPrecalculusPilot, {}) as Promise<
-      Array<{
-        stableActivityId: string;
-        mode: "worked_example" | "guided_practice" | "independent_practice";
-        props: IntervalClassificationProps;
-      }>
-    >,
-    fetchInternalQuery(internal.activities.getApprovedTopic11WorkedSource, {}),
-    fetchInternalQuery(internal.activities.getTopic11LearnerDeliveryState, {
-      learnerId: claims.sub,
-    }),
-  ]);
+  const [approvedTopic11Pilot, topic11Worked, topic11DeliveryState, savedPractice] =
+    await Promise.all([
+      fetchInternalQuery(internal.activities.getApprovedPrecalculusPilot, {}) as Promise<
+        Array<{
+          stableActivityId: string;
+          mode: "worked_example" | "guided_practice" | "independent_practice";
+          props: IntervalClassificationProps;
+        }>
+      >,
+      fetchInternalQuery(internal.activities.getApprovedTopic11WorkedSource, {}),
+      fetchInternalQuery(internal.activities.getTopic11LearnerDeliveryState, {
+        learnerId: claims.sub,
+      }),
+      fetchInternalQuery(internal.activities.getSavedTopic11Practice, { learnerId: claims.sub }),
+    ]);
+  const savedRows = [savedPractice.guidedPractice, savedPractice.independentPractice].filter(
+    (item): item is SavedPrecalculusPractice => item !== null,
+  );
+  const savedLesson = savedRows.length
+    ? (await fetchInternalQuery(internal.course.getLessons, { learnerId: claims.sub })).find(
+        (lesson: { topic: string }) => lesson.topic === "1.1",
+      )
+    : null;
   const topic11Guided = approvedTopic11Pilot.find((item) => item.mode === "guided_practice");
   const topic11Independent = approvedTopic11Pilot.find(
     (item) => item.mode === "independent_practice",
@@ -191,6 +204,41 @@ export default async function StudentDashboard() {
             ),
           )}
         </ul>
+        {savedRows.length > 0 && (
+          <section aria-labelledby="saved-topic11">
+            <h2 id="saved-topic11" className="mt-4">
+              Saved Topic 1.1 practice
+            </h2>
+            {savedLesson && (
+              <Link className="underline" href="/student/lessons/1.1">
+                1.1 {savedLesson.title}
+              </Link>
+            )}
+            {savedRows.map((item) => (
+              <article className="mt-3 rounded border border-subtle p-3" key={item.submissionId}>
+                <h3>
+                  {item.mode === "guided_practice" ? "Guided practice" : "Independent practice"}
+                </h3>
+                <p>Attempt {item.attemptOrdinal}</p>
+                <p>
+                  Saved score: {item.score}/{item.maxScore}
+                </p>
+                <p>{item.feedback}</p>
+                <p>
+                  {item.deliveryState === "delivered"
+                    ? "Evidence delivered."
+                    : item.deliveryState === "invalid_receipt"
+                      ? "The saved evidence receipt is invalid."
+                      : item.deliveryState === "delivery_unavailable"
+                        ? "Evidence delivery is unavailable for this saved attempt."
+                        : savedLesson
+                          ? "Open Topic 1.1 to retry evidence delivery."
+                          : "Evidence delivery is required."}
+                </p>
+              </article>
+            ))}
+          </section>
+        )}
       </section>
 
       <div className="text-center py-20">

@@ -17,33 +17,36 @@ vi.mock("@/lib/auth/server", () => ({
 
 vi.mock("@/lib/convex/server", () => ({
   fetchInternalQuery: (ref: unknown, args: unknown) =>
-    ref === "student:getDashboardData"
-      ? Promise.resolve({ assignments: [], dueReviews: [] })
-      : ref === "activities:getApprovedPrecalculusPilot"
-        ? // Hypothetical approved query result. Current draft publication is tested separately.
-          Promise.resolve(
-            projection.activities.filter(
-              (row) =>
-                row.nodeId ===
-                  "math.precalc.skill.1.1.identify-intervals-of-increase-decrease-from-graphs" &&
-                row.mode !== "worked_example",
-            ),
-          )
-        : ref === "activities:getApprovedTopic11WorkedSource"
-          ? Promise.resolve({
-              ...projection.activities.find(
+    ref === "activities:getSavedTopic11Practice"
+      ? Promise.resolve({ guidedPractice: null, independentPractice: null })
+      : ref === "student:getDashboardData"
+        ? Promise.resolve({ assignments: [], dueReviews: [] })
+        : ref === "activities:getApprovedPrecalculusPilot"
+          ? // Hypothetical approved query result. Current draft publication is tested separately.
+            Promise.resolve(
+              projection.activities.filter(
                 (row) =>
                   row.nodeId ===
                     "math.precalc.skill.1.1.identify-intervals-of-increase-decrease-from-graphs" &&
-                  row.mode === "worked_example",
+                  row.mode !== "worked_example",
               ),
-              stableActivityId: "projected-worked-source",
-            })
-          : ref === "activities:getTopic11LearnerDeliveryState"
-            ? Promise.resolve(dashboardMocks.deliveryState)
-            : dashboardMocks.fetchInternalQuery(ref, args),
+            )
+          : ref === "activities:getApprovedTopic11WorkedSource"
+            ? Promise.resolve({
+                ...projection.activities.find(
+                  (row) =>
+                    row.nodeId ===
+                      "math.precalc.skill.1.1.identify-intervals-of-increase-decrease-from-graphs" &&
+                    row.mode === "worked_example",
+                ),
+                stableActivityId: "projected-worked-source",
+              })
+            : ref === "activities:getTopic11LearnerDeliveryState"
+              ? Promise.resolve(dashboardMocks.deliveryState)
+              : dashboardMocks.fetchInternalQuery(ref, args),
   internal: {
     activities: {
+      getSavedTopic11Practice: "activities:getSavedTopic11Practice",
       getApprovedPrecalculusPilot: "activities:getApprovedPrecalculusPilot",
       getApprovedTopic11WorkedSource: "activities:getApprovedTopic11WorkedSource",
       getTopic11LearnerDeliveryState: "activities:getTopic11LearnerDeliveryState",
