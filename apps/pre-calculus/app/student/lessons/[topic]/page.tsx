@@ -9,6 +9,7 @@ import {
   SavedPrecalculusPracticeResult,
   type SavedPrecalculusPractice,
 } from "@/components/student/PrecalculusMasteryAdvantagePilot";
+import { Topic18RationalSelfCheck } from "@/components/student/Topic18RationalSelfCheck";
 import { Topic38TangentSelfCheck } from "@/components/student/Topic38TangentSelfCheck";
 import { LessonResponse } from "@/components/course/LessonResponse";
 import type { IntervalClassificationProps } from "@math-platform/math-content/schemas";
@@ -19,10 +20,12 @@ type ResponseRow = {
   score?: number;
   maxScore?: number;
   feedback?: string;
+  rationalReview?: unknown;
 };
 type Phase = {
   _id: string;
   title: string;
+  canReviewRationalZeros?: boolean;
   sections: {
     _id: string;
     sectionType: string;
@@ -82,6 +85,21 @@ export default async function LessonPage({ params }: { params: Promise<{ topic: 
         ))}
       </nav>
       {lesson.phases.map((phase) => {
+        const rationalPhase = unit === 1 && number === 8 && phase.canReviewRationalZeros === true;
+        const latest = phase.responses[0];
+        const review = latest?.rationalReview;
+        const recommendation =
+          rationalPhase &&
+          (review === "restrictions" || review === "cancellation" || review === "zeros") &&
+          latest.score !== undefined &&
+          latest.maxScore !== undefined &&
+          Number.isFinite(latest.score) &&
+          Number.isFinite(latest.maxScore) &&
+          latest.score >= 0 &&
+          latest.score < latest.maxScore
+            ? review
+            : undefined;
+        const writtenWorkAnchor = `phase-${phase._id}-written-work`;
         const selectedWorkedOnly = Boolean(
           selectedTopic &&
           workedSource &&
@@ -133,7 +151,20 @@ export default async function LessonPage({ params }: { params: Promise<{ topic: 
                 )
               ) : null,
             )}
-            {!selectedWorkedOnly && <LessonResponse phaseId={phase._id} />}
+            {rationalPhase && (
+              <Topic18RationalSelfCheck
+                key={recommendation ? latest._id + recommendation : "direct-entry"}
+                recommendation={recommendation}
+                writtenWorkAnchor={writtenWorkAnchor}
+              />
+            )}
+            {rationalPhase ? (
+              <div id={writtenWorkAnchor} tabIndex={-1}>
+                <LessonResponse phaseId={phase._id} />
+              </div>
+            ) : (
+              !selectedWorkedOnly && <LessonResponse phaseId={phase._id} />
+            )}
             {phase.responses.length > 0 && (
               <details className="mt-4">
                 <summary>Your submitted work ({phase.responses.length})</summary>
