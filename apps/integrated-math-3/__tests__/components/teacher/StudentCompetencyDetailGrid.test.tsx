@@ -219,6 +219,7 @@ it("shows dated evidence even without a whole-standard score and filters by stra
   expect(screen.getByText("2026-12-19", { selector: "time" })).toBeVisible();
   expect(screen.getByText("6/7")).toBeVisible();
   expect(screen.getByText(/IM2 Lesson 12.5/)).toBeVisible();
+  expect(screen.getByText(/Find c so that x² − 10x \+ c/)).toBeVisible();
   expect(screen.getByText(/A-REI.B.4b · Component/)).toBeVisible();
   expect(screen.getByText(/F-TF.B.6 \(\+\)/)).toBeVisible();
   expect(screen.getByText(/N-CN.C.7 · Direct/)).toBeVisible();

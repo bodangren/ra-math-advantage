@@ -486,6 +486,17 @@ describe("Lesson 1.5 completing the square", () => {
         "Original left side at the larger root": "0",
       },
     ],
+    8: [
+      /2x² − 8x \+ 22 = 0/,
+      {
+        "Number added to both sides": "4",
+        "Right side of the squared equation": "-7",
+        "Real part": "2",
+        "Positive radicand": "7",
+        "Positive imaginary coefficient": "1",
+        "Negative imaginary coefficient": "-1",
+      },
+    ],
     10: [
       /y = −3x² − 24x − 37/,
       {
@@ -521,6 +532,8 @@ describe("Lesson 1.5 completing the square", () => {
     [7, "normalized", "divide", { "New coefficient of x": "-3", "New constant": "5" }],
     [7, "square-term", "constant", constant],
     [7, "check-one", "substitute", { "f(−2)": "0", "f(3)": "0", "f(0)": "-6" }],
+    [8, "square-term", "constant", constant],
+    [8, "radicand", "imaginary", { "Value of i²": "-1", "Value of k": "2", "Value of r": "3" }],
     [10, "square-term", "constant", constant],
     [
       10,
@@ -581,12 +594,30 @@ describe("Lesson 1.5 completing the square", () => {
           for (const [label, value] of Object.entries(values)) {
             enter(label, value === "Minimum" ? "Maximum" : value === "Maximum" ? "Minimum" : "999");
             fireEvent.click(button);
-            expect(panel.getByRole("status")).toBeVisible();
+            const hint = panel.getByRole("status");
+            expect(hint).toBeVisible();
+            if (review === "imaginary" && name === "Check step") {
+              if (label === "Value of i²") {
+                expect(hint).toHaveTextContent(/IM3 Lesson 1\.3/);
+                expect(hint).not.toHaveTextContent(/square factor/);
+              } else {
+                expect(hint).toHaveTextContent(/square factor of 12/);
+                expect(hint).not.toHaveTextContent(/IM3 Lesson 1\.3|i²/);
+              }
+            }
             enter(label, value);
           }
           fireEvent.click(button);
         }
-        if (review === "constant") exercise(half);
+        if (review === "constant" && number !== 8) exercise(half);
+        if (number === 8 && review === "constant") {
+          expect(panel.getByText(/IM2 Lesson 12\.5/)).toBeVisible();
+          expect(panel.getByText(/Find c so that x² − 10x \+ c/)).toBeVisible();
+        }
+        if (review === "imaginary") {
+          expect(panel.queryByText(/IM2 Lesson 12\.5/)).toBeNull();
+          expect(panel.getByText(/principal square root of −12/)).toBeVisible();
+        }
         exercise(answers);
         const [prompt, retry] = targets[number];
         expect(panel.getByText(prompt)).toBeVisible();

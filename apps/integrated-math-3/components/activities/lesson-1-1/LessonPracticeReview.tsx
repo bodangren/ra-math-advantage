@@ -162,7 +162,7 @@ export function LessonPracticeReview({
     step === "constant" && retry !== squareRetry ? "half" : "check",
   );
   const [values, setValues] = useState<Record<string, string>>({});
-  const [showHint, setShowHint] = useState(false);
+  const [hint, setHint] = useState("");
   const task = stage === "half" ? reviewChecks.half : stage === "check" ? probe : retry;
   const prompt =
     nonreal && stage === "check" && step === "radical"
@@ -174,19 +174,20 @@ export function LessonPracticeReview({
 
   function check() {
     if (!complete) return;
-    if (
-      !task.fields.every(([label, answer]) =>
-        typeof answer === "number"
-          ? lesson11NumericInput(values[label]) === answer
-          : values[label] === answer,
-      )
-    ) {
-      setShowHint(true);
+    const missed = task.fields.find(([label, answer]) =>
+      typeof answer === "number"
+        ? lesson11NumericInput(values[label]) !== answer
+        : values[label] !== answer,
+    );
+    if (missed) {
+      setHint(
+        task === reviewChecks.imaginary && missed === task.fields[0] ? task.unitHint : task.hint,
+      );
       return;
     }
     setStage(stage === "half" ? "check" : stage === "check" ? "retry" : "done");
     setValues({});
-    setShowHint(false);
+    setHint("");
   }
 
   return (
@@ -197,6 +198,9 @@ export function LessonPracticeReview({
       </h3>
       {stage !== "done" && (
         <>
+          {stage === "check" && step === "constant" && retry === squareRetry && (
+            <p className="text-sm text-muted-foreground">IM2 Lesson 12.5 · Complete the square</p>
+          )}
           <p>{prompt}</p>
           {task.fields.map(([label, , options]) => (
             <label key={label} className="block">
@@ -236,7 +240,7 @@ export function LessonPracticeReview({
           >
             {stage === "retry" ? "Check solution" : "Check step"}
           </button>
-          {showHint && <p role="status">{task.hint}</p>}
+          {hint && <p role="status">{hint}</p>}
         </>
       )}
     </section>

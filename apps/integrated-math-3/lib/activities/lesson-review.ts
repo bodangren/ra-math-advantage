@@ -12,6 +12,8 @@ export const rootTypes = [
 
 export const extrema = ["Minimum", "Maximum"] as const;
 
+const constantPrompt = "Find c so that x² − 10x + c is a perfect square.";
+
 export const reviewChecks = {
   ...polynomialChecks,
   ...functionChecks,
@@ -213,10 +215,9 @@ export const reviewChecks = {
     hint: "Divide each term by 4. Keep the sign of each term.",
   },
   constant: {
-    teacher:
-      "IM2 Lesson 12.5. In x² + bx, square half the coefficient of x. Check by expanding the binomial.",
+    teacher: `IM2 Lesson 12.5. ${constantPrompt} Ask the student to square half the coefficient of x. Check that (x − 5)² gives c = 25.`,
     title: "Check the constant",
-    prompt: "Find c so that x² − 10x + c is a perfect square.",
+    prompt: constantPrompt,
     fields: [["Value of c", 25]],
     hint: "Square half the coefficient of x. Then check by expanding the binomial.",
   },
@@ -241,15 +242,17 @@ export const reviewChecks = {
   },
   imaginary: {
     teacher:
-      "IM3 Lesson 1.3. Check the value of i² and the extraction of square factors separately.",
-    title: "Check the imaginary unit",
-    prompt: "Write the principal square root of −12 as ki√r. Use a positive square-free r.",
+      "Ask for i². If the student misses this step, review IM3 Lesson 1.3. If i² is correct, ask for the largest square factor of 12. Check that √(−12) = 2i√3.",
+    title: "Check the imaginary unit and the radical",
+    prompt:
+      "Give i². Write the principal square root of −12 as ki√r. Use a positive square-free r.",
     fields: [
       ["Value of i²", -1],
       ["Value of k", 2],
       ["Value of r", 3],
     ],
-    hint: "Use i² = −1. Factor 12 as 4 × 3. Take the positive square root of 4.",
+    unitHint: "IM3 Lesson 1.3. The imaginary unit i is a square root of −1. What is its square?",
+    hint: "Find the largest square factor of 12. Its positive square root gives k. The remaining factor gives r.",
   },
   branches: {
     teacher: "Ask for both square roots of a negative number. Check each root by squaring it.",

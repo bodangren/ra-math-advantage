@@ -115,6 +115,24 @@ describe("SubmissionReviewPanel", () => {
     expect(screen.queryByText("Incorrect")).not.toBeInTheDocument();
   });
 
+  it("asks the teacher to check i² before assigning review for a missed radicand", () => {
+    render(
+      <SubmissionReviewPanel
+        evidence={{
+          ...mockPracticeEvidence,
+          review: "imaginary",
+          submissionData: { parts: [{ partId: "radicand", rawAnswer: "-10", isCorrect: false }] },
+        }}
+        errorSummary={null}
+        isOpen
+      />,
+    );
+    const advice = screen.getByText(/IM3 Lesson 1\.3/);
+    expect(advice).toHaveTextContent(/If i² is correct/i);
+    expect(advice).toHaveTextContent(/square factor of 12/);
+    expect(screen.queryByText(/IM2 Lesson 12\.5/)).toBeNull();
+  });
+
   it("shows a written task for teacher inspection without inferring mastery", () => {
     const writtenReview = {
       partId: "plot",
