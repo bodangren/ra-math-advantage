@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import LessonPage from "@/app/student/lessons/[topic]/page";
 
 const mocks = vi.hoisted(() => ({
@@ -42,9 +42,30 @@ function checkAnswers() {
   fireEvent.click(screen.getByRole("button", { name: "Check answers" }));
 }
 
+function answerPrerequisites() {
+  answer("Signed coordinates", "(-4, 3)");
+  answer("Terminal slope", "-3/4");
+  answer("Tangent ratio", "-5/12");
+  answer("Horizontal ray", "0");
+  answer("Vertical ray", "Undefined");
+}
+
+function expectLessonLink() {
+  const target = screen.getByRole("link", { name: "Continue to the lesson" }).getAttribute("href");
+  expect(target).toBe(`#${screen.getByRole("navigation", { name: "Lesson phases" }).id}`);
+  expect(screen.getByRole("link", { name: "Explore" })).toBeInTheDocument();
+  expect(screen.getByText("Lesson response")).toBeInTheDocument();
+}
+
+function openGraph() {
+  fireEvent.click(screen.getByRole("button", { name: "Apply to the graph" }));
+}
+
 describe("Topic 3.8 tangent self-check", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.spyOn(globalThis, "fetch");
+    vi.spyOn(Storage.prototype, "setItem");
     mocks.auth.mockResolvedValue({ sub: "profiles:direct-entry", role: "student" });
     mocks.query.mockResolvedValue({
       title: "The Tangent Function",
@@ -52,63 +73,100 @@ describe("Topic 3.8 tangent self-check", () => {
     });
   });
 
-  it("checks the three skills without a prior course or a recorded submission", async () => {
-    const request = vi.spyOn(globalThis, "fetch");
+  afterEach(() => {
     try {
-      await renderLesson();
-      expect(mocks.auth).toHaveBeenCalledWith("/student/lessons/3.8");
-      expect(mocks.query).toHaveBeenCalledExactlyOnceWith("getLesson", {
-        learnerId: "profiles:direct-entry",
-        unit: 3,
-        topic: 8,
-      });
-      answer("Signed coordinates", "(-4, 3)");
-      answer("Terminal slope", "-3/4");
-      answer("Undefined tangent", /undefined because the horizontal change is zero/i);
-      checkAnswers();
-      expect(screen.getByRole("status")).toHaveTextContent("All three answers are correct.");
-      expect(request).not.toHaveBeenCalled();
+      expect(globalThis.fetch).not.toHaveBeenCalled();
+      expect(Storage.prototype.setItem).not.toHaveBeenCalled();
       expect(mocks.query).toHaveBeenCalledTimes(1);
-      const target = screen
-        .getByRole("link", { name: "Continue to the lesson" })
-        .getAttribute("href");
-      expect(target).toBe(`#${screen.getByRole("navigation", { name: "Lesson phases" }).id}`);
-      expect(screen.getByRole("link", { name: "Explore" })).toBeInTheDocument();
     } finally {
-      request.mockRestore();
+      vi.restoreAllMocks();
     }
+  });
+
+  it("checks signed ratios and both axes, then applies them to the graph", async () => {
+    await renderLesson();
+    expect(mocks.auth).toHaveBeenCalledWith("/student/lessons/3.8");
+    expect(mocks.query).toHaveBeenCalledExactlyOnceWith("getLesson", {
+      learnerId: "profiles:direct-entry",
+      unit: 3,
+      topic: 8,
+    });
+    expect(screen.getByText(/this check is optional/i)).toBeInTheDocument();
+    expectLessonLink();
+    const ratio = screen.getByRole("group", { name: "Tangent ratio" });
+    expect(ratio).toHaveAccessibleDescription(/\(-12, 5\).*tan θ/);
+    for (const choice of ["-5/12", "-12/5", "5/12", "5/13", "-12/13"]) {
+      expect(within(ratio).getByRole("radio", { name: choice })).toBeInTheDocument();
+    }
+    answerPrerequisites();
+    checkAnswers();
+    expect(screen.getByRole("status")).toHaveTextContent("Your answers are correct.");
+    openGraph();
+    expect(screen.getByRole("group", { name: "Tangent graph" })).toHaveFocus();
+    answer("Tangent graph", "A zero at π and a vertical asymptote at π/2.");
+    checkAnswers();
+    expect(screen.getByRole("status")).toHaveTextContent("Your graph answer is correct.");
+    expectLessonLink();
   });
 
   it.each([
     ["Signed coordinates", "(4, 3)", /write the horizontal coordinate first/i, "(2, -5)"],
     ["Terminal slope", "-4/3", /divide the vertical change by the horizontal change/i, "-2/5"],
-    [
-      "Undefined tangent",
-      /zero because/i,
-      /division by zero is undefined/i,
-      /undefined because the horizontal change is zero/i,
-    ],
+    ["Tangent ratio", "-12/5", /divide y by x/i, "-15/8"],
+    ["Tangent ratio", "5/13", /radius/i, "-15/8"],
+    ["Horizontal ray", "Undefined", /zero divided by a nonzero number is zero/i, "0"],
+    ["Vertical ray", "0", /division by zero is undefined/i, "Undefined"],
   ])(
-    "explains an error in %s and gives a fresh check for that step",
+    "explains %s when the learner selects %s and retries only this step",
     async (group, wrong, feedback, fresh) => {
       await renderLesson();
-      answer("Signed coordinates", "(-4, 3)");
-      answer("Terminal slope", "-3/4");
-      answer("Undefined tangent", /undefined because the horizontal change is zero/i);
+      answerPrerequisites();
       answer(group, wrong);
       const initial = screen.getByRole("group", { name: group }).textContent;
       checkAnswers();
       expect(screen.getByRole("status")).toHaveTextContent(feedback);
+      expect(screen.queryByRole("button", { name: "Apply to the graph" })).not.toBeInTheDocument();
+      expectLessonLink();
       fireEvent.click(screen.getByRole("button", { name: "Try a new question" }));
       expect(screen.getAllByRole("group")).toHaveLength(1);
       expect(screen.getByRole("group", { name: group })).not.toHaveTextContent(initial ?? "");
       expect(screen.getByRole("group", { name: group })).toHaveFocus();
       answer(group, fresh);
       checkAnswers();
-      expect(screen.getByRole("status")).toHaveTextContent("All three answers are correct.");
-      expect(screen.getByRole("link", { name: "Continue to the lesson" })).toBeInTheDocument();
+      expect(screen.getByRole("status")).toHaveTextContent("You corrected the step you practiced.");
+      openGraph();
+      expectLessonLink();
     },
   );
+
+  it("uses a new pair of angles after a graph error and keeps the lesson available", async () => {
+    await renderLesson();
+    answerPrerequisites();
+    answer("Horizontal ray", "Undefined");
+    answer("Vertical ray", "0");
+    checkAnswers();
+    fireEvent.click(screen.getByRole("button", { name: "Try new questions" }));
+    expect(screen.getAllByRole("group")).toHaveLength(2);
+    answer("Vertical ray", "Undefined");
+    answer("Horizontal ray", "0");
+    checkAnswers();
+    expect(screen.getByRole("status")).toHaveTextContent("You corrected the steps you practiced.");
+    openGraph();
+    checkAnswers();
+    expect(screen.getByRole("status")).toHaveTextContent("Select an answer for each question.");
+    answer("Tangent graph", "A vertical asymptote at π and a zero at π/2.");
+    checkAnswers();
+    expect(screen.getByRole("status")).toHaveTextContent(
+      /vertical ray gives a vertical asymptote/i,
+    );
+    expectLessonLink();
+    fireEvent.click(screen.getByRole("button", { name: "Try a new question" }));
+    expect(screen.getByRole("group", { name: "Tangent graph" })).toHaveFocus();
+    answer("Tangent graph", "A vertical asymptote at 3π/2 and a zero at 2π.");
+    checkAnswers();
+    expect(screen.getByRole("status")).toHaveTextContent("Your graph answer is correct.");
+    expectLessonLink();
+  });
 
   it("asks for missing answers without marking a skill incorrect", async () => {
     await renderLesson();

@@ -39,33 +39,95 @@ const steps = [
     ],
   },
   {
-    label: "Undefined tangent",
+    label: "Tangent ratio",
     explanation:
-      "A vertical ray has zero horizontal change. Division by zero is undefined. Tangent is the slope of the terminal ray.",
+      "To find tan θ, divide y by x. Keep both signs. Dividing by the radius gives sine or cosine.",
     questions: [
       {
-        prompt: "The terminal ray passes through (0, -1). What is the tangent of the angle?",
-        choices: [
-          "Zero because the point is on an axis.",
-          "Negative one because the point is one unit below the origin.",
-          "Undefined because the horizontal change is zero.",
-        ],
-        answer: "Undefined because the horizontal change is zero.",
+        prompt: "The terminal ray of angle θ passes through (-12, 5). What is tan θ?",
+        choices: ["-12/5", "5/13", "5/12", "-5/12", "-12/13"],
+        answer: "-5/12",
       },
       {
-        prompt: "The terminal ray passes through (0, 1). What is the tangent of the angle?",
-        choices: [
-          "Undefined because the horizontal change is zero.",
-          "Zero because the point is on an axis.",
-          "Positive one because the point is one unit above the origin.",
-        ],
-        answer: "Undefined because the horizontal change is zero.",
+        prompt: "The terminal ray of angle θ passes through (8, -15). What is tan θ?",
+        choices: ["-15/17", "-15/8", "8/17", "-8/15", "15/8"],
+        answer: "-15/8",
+      },
+    ],
+  },
+  {
+    label: "Horizontal ray",
+    explanation:
+      "On a horizontal ray, y is zero and x is nonzero. Zero divided by a nonzero number is zero.",
+    questions: [
+      {
+        prompt: "The terminal ray of angle θ passes through (-1, 0). What is tan θ?",
+        choices: ["-1", "0", "1", "Undefined"],
+        answer: "0",
+      },
+      {
+        prompt: "The terminal ray of angle θ passes through (1, 0). What is tan θ?",
+        choices: ["Undefined", "1", "-1", "0"],
+        answer: "0",
+      },
+    ],
+  },
+  {
+    label: "Vertical ray",
+    explanation:
+      "On a vertical ray, x is zero. Division by zero is undefined, so tan θ is undefined.",
+    questions: [
+      {
+        prompt: "The terminal ray of angle θ passes through (0, -1). What is tan θ?",
+        choices: ["-1", "0", "1", "Undefined"],
+        answer: "Undefined",
+      },
+      {
+        prompt: "The terminal ray of angle θ passes through (0, 1). What is tan θ?",
+        choices: ["Undefined", "1", "-1", "0"],
+        answer: "Undefined",
       },
     ],
   },
 ] as const;
 
-type Step = (typeof steps)[number];
+const graph = {
+  label: "Tangent graph",
+  explanation:
+    "On the graph of y = tan θ, a horizontal terminal ray gives a zero. A vertical ray gives a vertical asymptote. Locate each angle on the unit circle.",
+  questions: [
+    {
+      prompt: "What does the graph of y = tan θ have at θ = π and θ = π/2?",
+      choices: [
+        "A vertical asymptote at π and a zero at π/2.",
+        "A zero at both angles.",
+        "A zero at π and a vertical asymptote at π/2.",
+        "A vertical asymptote at both angles.",
+      ],
+      answer: "A zero at π and a vertical asymptote at π/2.",
+    },
+    {
+      prompt: "What does the graph of y = tan θ have at θ = 3π/2 and θ = 2π?",
+      choices: [
+        "A vertical asymptote at 3π/2 and a zero at 2π.",
+        "A vertical asymptote at both angles.",
+        "A zero at 3π/2 and a vertical asymptote at 2π.",
+        "A zero at both angles.",
+      ],
+      answer: "A vertical asymptote at 3π/2 and a zero at 2π.",
+    },
+  ],
+} as const;
+
+type Step = (typeof steps)[number] | typeof graph;
+
+function successMessage(questions: readonly Step[]) {
+  if (questions[0] === graph) return "Your graph answer is correct.";
+  if (questions === steps) return "Your answers are correct.";
+  return questions.length === 1
+    ? "You corrected the step you practiced."
+    : "You corrected the steps you practiced.";
+}
 
 export function Topic38TangentSelfCheck({ lessonAnchor }: { lessonAnchor: string }) {
   const [round, setRound] = useState<{ version: 0 | 1; steps: readonly Step[] }>({
@@ -76,6 +138,12 @@ export function Topic38TangentSelfCheck({ lessonAnchor }: { lessonAnchor: string
   const [feedback, setFeedback] = useState<"missing" | Step[] | null>(null);
   const firstQuestion = useRef<HTMLFieldSetElement>(null);
   const checked = Array.isArray(feedback);
+
+  function startRound(questions: readonly Step[], version: 0 | 1) {
+    setRound({ steps: questions, version });
+    setAnswers({});
+    setFeedback(null);
+  }
 
   useEffect(() => {
     if (round.steps !== steps) firstQuestion.current?.focus();
@@ -110,12 +178,13 @@ export function Topic38TangentSelfCheck({ lessonAnchor }: { lessonAnchor: string
             <fieldset
               key={step.label}
               ref={index === 0 ? firstQuestion : undefined}
+              aria-describedby={`tangent-prompt-${index}`}
               tabIndex={-1}
               disabled={checked}
               className="rounded-panel border border-subtle p-4"
             >
               <legend className="px-2">{step.label}</legend>
-              <p>{question.prompt}</p>
+              <p id={`tangent-prompt-${index}`}>{question.prompt}</p>
               {question.choices.map((choice) => (
                 <label key={choice} className="mt-2 flex items-start gap-2">
                   <input
@@ -142,7 +211,7 @@ export function Topic38TangentSelfCheck({ lessonAnchor }: { lessonAnchor: string
                 ))}
               </ul>
             ) : (
-              <p>All three answers are correct.</p>
+              <p>{successMessage(round.steps)}</p>
             ))}
         </div>
         <div className="flex flex-wrap items-center gap-4">
@@ -151,11 +220,7 @@ export function Topic38TangentSelfCheck({ lessonAnchor }: { lessonAnchor: string
               <button
                 type="button"
                 className="btn-primary"
-                onClick={() => {
-                  setRound({ version: round.version === 0 ? 1 : 0, steps: feedback });
-                  setAnswers({});
-                  setFeedback(null);
-                }}
+                onClick={() => startRound(feedback, round.version === 0 ? 1 : 0)}
               >
                 {feedback.length === 1 ? "Try a new question" : "Try new questions"}
               </button>
@@ -163,6 +228,11 @@ export function Topic38TangentSelfCheck({ lessonAnchor }: { lessonAnchor: string
           ) : (
             <button type="submit" className="btn-primary">
               Check answers
+            </button>
+          )}
+          {checked && feedback.length === 0 && round.steps[0] !== graph && (
+            <button type="button" className="btn-primary" onClick={() => startRound([graph], 0)}>
+              Apply to the graph
             </button>
           )}
           <a href={`#${lessonAnchor}`} className="underline">
