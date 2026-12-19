@@ -49,6 +49,7 @@ vi.mock("@/lib/convex/server", async () => {
     worked: () => activities.getApprovedTopic11WorkedSourceHandler(state.ctx),
     delivery: (args) => activities.getTopic11LearnerDeliveryStateHandler(state.ctx, args),
     practice: () => activities.getApprovedPrecalculusPilotHandler(state.ctx),
+    savedPractice: (args) => invoke(activities.getSavedTopic11Practice, args),
     candidates: (args) => course.getTopic11TeacherCandidatesHandler(state.ctx, args),
     broad: async () => ({
       standards: [],
@@ -76,6 +77,7 @@ vi.mock("@/lib/convex/server", async () => {
         getApprovedTopic11WorkedSource: "worked",
         getTopic11LearnerDeliveryState: "delivery",
         getApprovedPrecalculusPilot: "practice",
+        getSavedTopic11Practice: "savedPractice",
         createTopic11DailySubmission: "acknowledge",
         createServerOwnedSubmission: "create",
       },
@@ -97,16 +99,26 @@ import { POST as evidencePOST } from "@/app/api/learning-evidence/precalculus-pi
 
 import { PRECALCULUS_TOPIC_11_SOURCE_COMPONENT_KEY } from "@/lib/learning-evidence/precalc-pilot";
 function database() {
+  const timestamps = { createdAt: 1, updatedAt: 1 };
+  // The request claims are mocked. These values do not authenticate a user.
+  const unusedCredentialFields = {
+    passwordHash: "unused",
+    passwordSalt: "unused",
+    passwordHashIterations: 1,
+  };
   const rows: Record<string, any[]> = {
+    organizations: [{ _id: "org", name: "Test school", slug: "test-school", ...timestamps }],
     profiles: [
       {
         _id: "teacher",
+        ...timestamps,
         username: "teacher-name",
         role: "teacher",
         organizationId: "org",
       },
       {
         _id: "student",
+        ...timestamps,
         username: "student-name",
         displayName: "Student One",
         role: "student",
@@ -116,6 +128,8 @@ function database() {
     auth_credentials: [
       {
         _id: "teacher-credential",
+        ...timestamps,
+        ...unusedCredentialFields,
         profileId: "teacher",
         username: "teacher-name",
         role: "teacher",
@@ -124,6 +138,8 @@ function database() {
       },
       {
         _id: "student-credential",
+        ...timestamps,
+        ...unusedCredentialFields,
         profileId: "student",
         username: "student-name",
         role: "student",
@@ -131,10 +147,13 @@ function database() {
         isActive: true,
       },
     ],
-    classes: [{ _id: "class", teacherId: "teacher", name: "Period 1", archived: false }],
+    classes: [
+      { _id: "class", teacherId: "teacher", name: "Period 1", archived: false, ...timestamps },
+    ],
     class_enrollments: [
       {
         _id: "enrollment",
+        ...timestamps,
         classId: "class",
         studentId: "student",
         status: "active",
@@ -144,6 +163,8 @@ function database() {
     lessons: [
       {
         _id: "lesson",
+        ...timestamps,
+        slug: "1-1-change-in-tandem",
         unitNumber: 1,
         orderIndex: 1,
         title: "Change in Tandem",
@@ -152,6 +173,7 @@ function database() {
     class_lessons: [
       {
         _id: "assignment",
+        createdAt: 1,
         classId: "class",
         lessonId: "lesson",
         assignedAt: 1,
@@ -193,6 +215,7 @@ function database() {
     activities: [
       {
         _id: "physical",
+        updatedAt: 1,
         stableActivityId: SOURCE,
         componentKey: PRECALCULUS_TOPIC_11_SOURCE_COMPONENT_KEY,
         displayName: "Topic 1.1: Identify Graph Intervals with Your Teacher",
@@ -214,6 +237,7 @@ function database() {
   for (const mode of ["guided_practice", "independent_practice"])
     rows.activities.push({
       _id: `physical-${mode}`,
+      updatedAt: 1,
       stableActivityId: `${NODE}.${mode}`,
       componentKey: "precalculus-mastery-advantage-pilot",
       displayName:
@@ -266,6 +290,7 @@ function database() {
           by_lesson_version_and_phase: "phaseNumber",
           by_phase_version_and_sequence: "sequenceOrder",
           by_user_and_activity: "attemptOrdinal",
+          by_user_and_activity_and_attempt_ordinal: "attemptOrdinal",
           by_learner_and_occurred_at: "occurredAt",
         };
         const selected = () =>
@@ -403,6 +428,12 @@ it("connects the actual Worked, teacher confirmation, Guided, and Independent se
     screen.queryByRole("button", { name: "Mark worked example reviewed" }),
   ).not.toBeInTheDocument();
   expect(screen.queryByText("Your work and explanation")).not.toBeInTheDocument();
+  const savedGuided = within(
+    screen.getByRole("heading", { name: "Saved guided attempt" }).closest("section")!,
+  );
+  expect(savedGuided.getByText("Attempt 1")).toBeInTheDocument();
+  expect(savedGuided.getByText("Evidence delivery is required.")).toBeInTheDocument();
+  fireEvent.click(savedGuided.getByRole("button", { name: "Start new attempt" }));
   for (const [name, answers] of [
     ["Guided", ["[0,3] U [7,9]", "[3,7]", "none"]],
     ["Independent", ["[0,2]", "[4,8]", "[2,4]"]],
@@ -500,6 +531,19 @@ it("connects the actual Worked, teacher confirmation, Guided, and Independent se
     rows.activity_submissions.filter((row) => row.activityId === "physical-independent_practice"),
   ).toHaveLength(1);
 
+  cleanup();
+  render(await lesson());
+  for (const [mode, ordinal] of [
+    ["guided", 2],
+    ["independent", 1],
+  ] as const) {
+    const result = within(
+      screen.getByRole("heading", { name: `Saved ${mode} attempt` }).closest("section")!,
+    );
+    expect(result.getByText(`Attempt ${ordinal}`)).toBeInTheDocument();
+    expect(result.getByText("Evidence delivered.")).toBeInTheDocument();
+  }
+
   // A phase with other lesson content keeps its ordinary response form and history.
   rows.phase_sections.push({
     _id: "mixed-text",
@@ -533,7 +577,7 @@ it("connects the actual Worked, teacher confirmation, Guided, and Independent se
   render(await lesson());
   expect(screen.getByText("Your work and explanation")).toBeInTheDocument();
 
-  rows.activities[0].approval.status = "draft";
+  rows.activities[0].approval.status = "unreviewed";
   rows.phase_sections[0].content = {};
   cleanup();
   render(await lesson());
