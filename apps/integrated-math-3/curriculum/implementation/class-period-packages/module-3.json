@@ -75,7 +75,9 @@
       "objectiveCode": "3c",
       "objective": "Solve polynomial equations by writing them in quadratic form and factoring.",
       "workedExamples": "3-2, Examples 6-7 — Write Expressions in Quadratic Form; Solve Equations in Quadratic Form",
-      "embeddedObjectives": [],
+      "embeddedObjectives": [
+        "3b"
+      ],
       "aleksSrsPractice": [],
       "srsSubstitute": "Generate worked-example-derived SRS items from 3-2, Examples 6-7 — Write Expressions in Quadratic Form; Solve Equations in Quadratic Form.",
       "notes": "Quadratic-form rewriting and solving, including non-real solutions.",
@@ -153,7 +155,9 @@
       "objectiveCode": "3e",
       "objective": "Evaluate functions by using synthetic substitution.",
       "workedExamples": "3-4, Examples 1-2 — Use Synthetic Substitution to Evaluate Polynomials; Apply Polynomials to Real-World Situations",
-      "embeddedObjectives": [],
+      "embeddedObjectives": [
+        "3f"
+      ],
       "aleksSrsPractice": [],
       "srsSubstitute": "Generate worked-example-derived SRS items from 3-4, Examples 1-2 — Use Synthetic Substitution to Evaluate Polynomials; Apply Polynomials to Real-World Situations.",
       "notes": "Evaluate efficiently and interpret remainder-as-value.",
@@ -175,7 +179,9 @@
       "objectiveCode": "3f",
       "objective": "Use the Factor Theorem to determine factors of polynomials.",
       "workedExamples": "3-4, Examples 3 — Find Remaining Factors Using the Factor Theorem",
-      "embeddedObjectives": [],
+      "embeddedObjectives": [
+        "3e"
+      ],
       "aleksSrsPractice": [],
       "srsSubstitute": "Generate worked-example-derived SRS items from 3-4, Examples 3 — Find Remaining Factors Using the Factor Theorem.",
       "notes": "Factor testing and depressed-polynomial reasoning.",
@@ -253,7 +259,9 @@
       "objectiveCode": "3h",
       "objective": "Determine the number and type of roots of polynomial equations, find zeros, and use zeros to graph polynomial functions.",
       "workedExamples": "3-5, Examples 3-5 — Find All Zeros and Sketch Graphs; Write Polynomials from Graphs; Apply Zeros to Real-World Problems",
-      "embeddedObjectives": [],
+      "embeddedObjectives": [
+        "3g"
+      ],
       "aleksSrsPractice": [],
       "srsSubstitute": "Generate worked-example-derived SRS items from 3-5, Examples 3-5 — Find All Zeros and Sketch Graphs; Write Polynomials from Graphs; Apply Zeros to Real-World Problems.",
       "notes": "Full synthesis day: zeros, factors, graph behavior, and modeling reasonableness.",

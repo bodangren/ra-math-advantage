@@ -110,18 +110,6 @@ function objectiveText(objective: string): string {
 }
 
 /**
- * Extracts inline backtick-wrapped objective codes from a raw string value.
- * Returns an empty array for missing or dash-only values.
- *
- * @param value - The raw embedded-objectives string from the curriculum plan.
- * @returns An array of extracted objective code strings.
- */
-function embeddedObjectives(value: string): string[] {
-  if (!value || value === "—") return [];
-  return [...value.matchAll(/`([^`]+)`/g)].map((match) => match[1]);
-}
-
-/**
  * Expands ALEKS reference strings that may contain ranges (e.g.
  * "ALEKS M1-L2-03.01 through M1-L2-03.05") into individual topic
  * identifiers, deduplicating the result.
@@ -178,7 +166,7 @@ function packageForInstruction(
     objectiveCode: code,
     objective,
     workedExamples: period.workedExamples,
-    embeddedObjectives: embeddedObjectives(period.embeddedObjectives),
+    embeddedObjectives: period.embeddedObjectives,
     aleksSrsPractice: refs,
     srsSubstitute: hasDirectAleks
       ? undefined

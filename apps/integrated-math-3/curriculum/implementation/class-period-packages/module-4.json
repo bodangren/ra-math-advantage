@@ -97,7 +97,9 @@
       "objectiveCode": "4d",
       "objective": "Verify that two relations are inverses by using compositions.",
       "workedExamples": "4-2, Example 5 — Verify Inverse Functions",
-      "embeddedObjectives": [],
+      "embeddedObjectives": [
+        "4c"
+      ],
       "aleksSrsPractice": [],
       "srsSubstitute": "Generate worked-example-derived SRS items from 4-2, Example 5 — Verify Inverse Functions.",
       "notes": "Composition-based verification and inverse interpretation in context.",
@@ -156,7 +158,9 @@
       "objectiveCode": "4f",
       "objective": "Simplify expressions in exponential or radical form.",
       "workedExamples": "4-3, Examples 4-6 — Real-World Applications; Evaluate Expressions with Rational Exponents; Simplify Products and Powers",
-      "embeddedObjectives": [],
+      "embeddedObjectives": [
+        "4e"
+      ],
       "aleksSrsPractice": [],
       "srsSubstitute": "Generate worked-example-derived SRS items from 4-3, Examples 4-6 — Real-World Applications; Evaluate Expressions with Rational Exponents; Simplify Products and Powers.",
       "notes": "Expression simplification and evaluation in the preferred equivalent form.",
@@ -363,7 +367,9 @@
       "objectiveCode": "4m",
       "objective": "Solve radical equations by graphing systems of equations.",
       "workedExamples": "4-6, Examples 5-7 — Use a Graphing Calculator; Use a System of Equations; Geometry Applications",
-      "embeddedObjectives": [],
+      "embeddedObjectives": [
+        "4l"
+      ],
       "aleksSrsPractice": [],
       "srsSubstitute": "Generate worked-example-derived SRS items from 4-6, Examples 5-7 — Use a Graphing Calculator; Use a System of Equations; Geometry Applications.",
       "notes": "Graphing-based solution methods and technology-supported confirmation.",

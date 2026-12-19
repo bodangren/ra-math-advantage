@@ -97,7 +97,9 @@
       "objectiveCode": "9d",
       "objective": "Find values of trigonometric functions of general angles.",
       "workedExamples": "9-2, Examples 3-4 — Evaluate Trigonometric Functions Using Reference Angles; Exact Values at Special Angles",
-      "embeddedObjectives": [],
+      "embeddedObjectives": [
+        "9c"
+      ],
       "aleksSrsPractice": [],
       "srsSubstitute": "Generate worked-example-derived SRS items from 9-2, Examples 3-4 — Evaluate Trigonometric Functions Using Reference Angles; Exact Values at Special Angles.",
       "notes": "General-angle evaluation using coordinates and quadrantal cases.",
@@ -119,7 +121,9 @@
       "objectiveCode": "9e",
       "objective": "Find values of trigonometric functions by using reference angles.",
       "workedExamples": "9-2, Example 5 — Real-World Trigonometry Applications",
-      "embeddedObjectives": [],
+      "embeddedObjectives": [
+        "9d"
+      ],
       "aleksSrsPractice": [],
       "srsSubstitute": "Generate worked-example-derived SRS items from 9-2, Example 5 — Real-World Trigonometry Applications.",
       "notes": "Reference-angle exact values and contextual trig application.",
@@ -178,7 +182,9 @@
       "objectiveCode": "9g",
       "objective": "Find values of trigonometric functions that model periodic events.",
       "workedExamples": "9-3, Examples 3-5 — Determine Period from Graphs; Real-World Periodic Motion; Evaluate Expressions Using Periodicity",
-      "embeddedObjectives": [],
+      "embeddedObjectives": [
+        "9f"
+      ],
       "aleksSrsPractice": [],
       "srsSubstitute": "Generate worked-example-derived SRS items from 9-3, Examples 3-5 — Determine Period from Graphs; Real-World Periodic Motion; Evaluate Expressions Using Periodicity.",
       "notes": "Period identification and periodic-event modeling.",
@@ -263,7 +269,9 @@
       "objectiveCode": "9i",
       "objective": "Model periodic real-world situations with sine and cosine functions.",
       "workedExamples": "9-4, Example 6 — Write Functions from Real-World Situations",
-      "embeddedObjectives": [],
+      "embeddedObjectives": [
+        "9h"
+      ],
       "aleksSrsPractice": [],
       "srsSubstitute": "Generate worked-example-derived SRS items from 9-4, Example 6 — Write Functions from Real-World Situations.",
       "notes": "Periodic modeling with amplitude/frequency/period interpretation.",
@@ -326,7 +334,9 @@
       "objectiveCode": "9k",
       "objective": "Graph and analyze reciprocal trigonometric functions.",
       "workedExamples": "9-5, Examples 3-5 — Graph Cotangent Functions; Graph Secant Functions; Real-World Applications",
-      "embeddedObjectives": [],
+      "embeddedObjectives": [
+        "9j"
+      ],
       "aleksSrsPractice": [],
       "srsSubstitute": "Generate worked-example-derived SRS items from 9-5, Examples 3-5 — Graph Cotangent Functions; Graph Secant Functions; Real-World Applications.",
       "notes": "Reciprocal trig graphs and contextual feature analysis.",
@@ -385,7 +395,9 @@
       "objectiveCode": "9m",
       "objective": "Graph vertical translations of trigonometric functions.",
       "workedExamples": "9-6, Examples 3-5 — Functions with Vertical Shifts; Real-World Modeling with Translations; Write Equations from Graphs",
-      "embeddedObjectives": [],
+      "embeddedObjectives": [
+        "9l"
+      ],
       "aleksSrsPractice": [],
       "srsSubstitute": "Generate worked-example-derived SRS items from 9-6, Examples 3-5 — Functions with Vertical Shifts; Real-World Modeling with Translations; Write Equations from Graphs.",
       "notes": "Vertical shifts, translated models, and graph-to-function writing.",

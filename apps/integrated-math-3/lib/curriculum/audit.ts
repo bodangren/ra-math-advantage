@@ -39,7 +39,7 @@ interface PlannedPeriod {
   sourceLesson: string;
   objective: string;
   workedExamples: string;
-  embeddedObjectives: string;
+  embeddedObjectives: string[];
   notes: string;
 }
 
@@ -113,7 +113,7 @@ export function parseClassPeriodPlan(content: string, module: number): PlannedPe
       sourceLesson: stripTicks(row[2]),
       objective: stripTicks(row[3]),
       workedExamples: stripTicks(row[4]),
-      embeddedObjectives: stripTicks(row[5]),
+      embeddedObjectives: row[5].match(/\b\d+[a-z]\b/g) ?? [],
       notes: row[6],
     }));
 }
@@ -325,10 +325,22 @@ function checkImplementationArtifacts(rootDir: string, plannedPeriods: PlannedPe
     }
   }
 
-  const packageIds = new Set(packages.map((item) => item.periodId));
-  const missingPackages = plannedPeriods
-    .map((period) => `m${String(period.module).padStart(2, '0')}-p${String(period.period).padStart(2, '0')}`)
-    .filter((id) => !packageIds.has(id));
+  const byId = new Map(packages.map((item) => [item.periodId, item]));
+  const missingPackages: string[] = [];
+  for (const row of plannedPeriods) {
+    const id = `m${String(row.module).padStart(2, '0')}-p${String(row.period).padStart(2, '0')}`;
+    const item = byId.get(id);
+    if (!item) {
+      missingPackages.push(id);
+      continue;
+    }
+    if (item.dayType !== row.dayType) packageErrors.push('Check the day type for ' + id);
+    if (row.dayType === 'instruction' && (
+      item.sourceLesson !== row.sourceLesson ||
+      item.objectiveCode !== row.objective.split('.')[0] ||
+      JSON.stringify(item.embeddedObjectives) !== JSON.stringify(row.embeddedObjectives)
+    )) packageErrors.push('Check the lesson and objectives for ' + id);
+  }
   const invalidInstructionPackages = packages.filter((item) => {
     if (item.dayType !== 'instruction') return false;
     const phases = item.dailyPhases as Record<string, unknown> | undefined;

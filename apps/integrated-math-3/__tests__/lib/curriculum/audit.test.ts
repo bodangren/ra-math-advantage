@@ -20,7 +20,7 @@ describe('curriculum audit', () => {
         sourceLesson: '1-1',
         objective: '1a. Graph quadratic functions.',
         workedExamples: '1-1, Examples 1-3',
-        embeddedObjectives: '',
+        embeddedObjectives: [],
         notes: 'Graph features.',
       },
       {
@@ -30,10 +30,32 @@ describe('curriculum audit', () => {
         sourceLesson: '',
         objective: '',
         workedExamples: '',
-        embeddedObjectives: '',
+        embeddedObjectives: [],
         notes: 'Mastery cycle on `1a`.',
       },
     ]);
+  });
+
+  it('preserves single and multiple embedded objectives in each generated lesson', () => {
+    const root = path.join(process.cwd(), 'curriculum');
+    const codes = new Set<string>();
+    for (let n = 1; n <= 9; n++) {
+      const plan = fs.readFileSync(path.join(root, 'module-' + n + '-class-period-plan.md'), 'utf8');
+      const { periods } = JSON.parse(fs.readFileSync(
+        path.join(root, 'implementation', 'class-period-packages', 'module-' + n + '.json'), 'utf8'
+      ));
+      for (const row of parseClassPeriodPlan(plan, n)) {
+        if (row.dayType !== 'instruction') continue;
+        const lesson = periods[row.period - 1];
+        if (n === 1 && row.period === 7) expect(row.embeddedObjectives).toEqual(['1g']);
+        if (n === 1 && row.period === 11) expect(row.embeddedObjectives).toEqual(['1g', '1h', '1i']);
+        expect(lesson.embeddedObjectives, lesson.periodId).toEqual(row.embeddedObjectives);
+        codes.add(lesson.objectiveCode);
+        for (const code of lesson.embeddedObjectives) codes.add(code);
+      }
+    }
+    const source = fs.readFileSync(path.resolve('../../measure/course-objectives.md'), 'utf8');
+    expect(codes).toEqual(new Set([...source.matchAll(/^\*\*(\d+[a-z])\./gm)].map(m => m[1])));
   });
 
   it('parses ALEKS practice-map rows after the ALEKS heading', () => {

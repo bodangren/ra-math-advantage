@@ -12,7 +12,9 @@
       "objectiveCode": "6a",
       "objective": "Write logarithmic expressions in exponential form and write exponential expressions in logarithmic form.",
       "workedExamples": "6-1, Examples 1-4 — Write Equations in Exponential Form; Write Equations in Logarithmic Form; Evaluate Logarithmic Expressions; Write Equations from Real-World Contexts",
-      "embeddedObjectives": [],
+      "embeddedObjectives": [
+        "6b"
+      ],
       "aleksSrsPractice": [],
       "srsSubstitute": "Generate worked-example-derived SRS items from 6-1, Examples 1-4 — Write Equations in Exponential Form; Write Equations in Logarithmic Form; Evaluate Logarithmic Expressions; Write Equations from Real-World Contexts.",
       "notes": "Form conversion and real-world-context groundwork.",
@@ -34,7 +36,9 @@
       "objectiveCode": "6b",
       "objective": "Graph and analyze logarithmic functions.",
       "workedExamples": "6-1, Examples 5-8 — Graph Logarithmic Functions; Graph Transformed Logarithmic Functions; Compare Logarithmic Functions; Identify Transformations",
-      "embeddedObjectives": [],
+      "embeddedObjectives": [
+        "6a"
+      ],
       "aleksSrsPractice": [],
       "srsSubstitute": "Generate worked-example-derived SRS items from 6-1, Examples 5-8 — Graph Logarithmic Functions; Graph Transformed Logarithmic Functions; Compare Logarithmic Functions; Identify Transformations.",
       "notes": "Graph features, transformations, comparisons, and graph-to-rule work.",
@@ -75,7 +79,9 @@
       "objectiveCode": "6c",
       "objective": "Solve logarithmic equations using properties of equality.",
       "workedExamples": "6-2, Examples 1-2 and Apply Example 6 — Solve Logarithmic Equations; Solve Equations with Logarithms on Both Sides; Real-World Applications",
-      "embeddedObjectives": [],
+      "embeddedObjectives": [
+        "6d"
+      ],
       "aleksSrsPractice": [],
       "srsSubstitute": "Generate worked-example-derived SRS items from 6-2, Examples 1-2 and Apply Example 6 — Solve Logarithmic Equations; Solve Equations with Logarithms on Both Sides; Real-World Applications.",
       "notes": "Equation solving with checking for extraneous solutions.",
@@ -97,7 +103,9 @@
       "objectiveCode": "6d",
       "objective": "Simplify and evaluate expressions by using the properties of logarithms.",
       "workedExamples": "6-2, Examples 3-5 — Approximate Logarithms Using Known Values; Approximate Logarithms Using Known Values; Change of Base with Different Bases",
-      "embeddedObjectives": [],
+      "embeddedObjectives": [
+        "6c"
+      ],
       "aleksSrsPractice": [],
       "srsSubstitute": "Generate worked-example-derived SRS items from 6-2, Examples 3-5 — Approximate Logarithms Using Known Values; Approximate Logarithms Using Known Values; Change of Base with Different Bases.",
       "notes": "Property fluency through approximation and expression rewriting.",
@@ -134,7 +142,9 @@
       "objectiveCode": "6e",
       "objective": "Solve exponential equations by using common logarithms.",
       "workedExamples": "6-3, Examples 1-4 — Evaluate Common Logarithms with a Calculator; Apply Common Logarithms to Real-World Problems; Solve Exponential Equations; Solve Logarithmic Inequalities",
-      "embeddedObjectives": [],
+      "embeddedObjectives": [
+        "6f"
+      ],
       "aleksSrsPractice": [],
       "srsSubstitute": "Generate worked-example-derived SRS items from 6-3, Examples 1-4 — Evaluate Common Logarithms with a Calculator; Apply Common Logarithms to Real-World Problems; Solve Exponential Equations; Solve Logarithmic Inequalities.",
       "notes": "Common-log solving, technology, and inequality reasoning.",
@@ -156,7 +166,9 @@
       "objectiveCode": "6f",
       "objective": "Evaluate logarithmic expressions by using the Change of Base Formula.",
       "workedExamples": "6-3, Examples 5-6 — Express Logarithms in Terms of Common Logarithms; Use Estimation in Real-World Models",
-      "embeddedObjectives": [],
+      "embeddedObjectives": [
+        "6e"
+      ],
       "aleksSrsPractice": [],
       "srsSubstitute": "Generate worked-example-derived SRS items from 6-3, Examples 5-6 — Express Logarithms in Terms of Common Logarithms; Use Estimation in Real-World Models.",
       "notes": "Change-of-base evaluation and application modeling.",
@@ -219,7 +231,9 @@
       "objectiveCode": "6h",
       "objective": "Solve exponential equations by using natural logarithms.",
       "workedExamples": "6-4, Examples 4-5 — Solve Equations with Natural Logarithms; Solve Equations with [\\ln] Terms",
-      "embeddedObjectives": [],
+      "embeddedObjectives": [
+        "6g"
+      ],
       "aleksSrsPractice": [],
       "srsSubstitute": "Generate worked-example-derived SRS items from 6-4, Examples 4-5 — Solve Equations with Natural Logarithms; Solve Equations with [\\ln] Terms.",
       "notes": "Core natural-logarithm solving day.",
@@ -241,7 +255,9 @@
       "objectiveCode": "6h",
       "objective": "Solve exponential equations by using natural logarithms.",
       "workedExamples": "6-4, Examples 6-7 — Continuously Compounded Interest; Use Logarithmic Regression",
-      "embeddedObjectives": [],
+      "embeddedObjectives": [
+        "6g"
+      ],
       "aleksSrsPractice": [],
       "srsSubstitute": "Generate worked-example-derived SRS items from 6-4, Examples 6-7 — Continuously Compounded Interest; Use Logarithmic Regression.",
       "notes": "Applied `ln` modeling and data analysis extension.",

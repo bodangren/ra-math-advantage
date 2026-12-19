@@ -35,7 +35,8 @@
       "objective": "Graph and analyze polynomial functions.",
       "workedExamples": "2-1, Examples 3-6 — Degree and Leading Coefficient; Real-World Applications; Real Zeros from Graphs; Compare Functions",
       "embeddedObjectives": [
-        ", "
+        "2c",
+        "2d"
       ],
       "aleksSrsPractice": [],
       "srsSubstitute": "Generate worked-example-derived SRS items from 2-1, Examples 3-6 — Degree and Leading Coefficient; Real-World Applications; Real Zeros from Graphs; Compare Functions.",
@@ -77,7 +78,9 @@
       "objectiveCode": "2c",
       "objective": "Approximate zeros by graphing polynomial functions.",
       "workedExamples": "2-2, Examples 1 and 4 — Locate Zeros Using a Table; Regression Analysis",
-      "embeddedObjectives": [],
+      "embeddedObjectives": [
+        "2b"
+      ],
       "aleksSrsPractice": [],
       "srsSubstitute": "Generate worked-example-derived SRS items from 2-2, Examples 1 and 4 — Locate Zeros Using a Table; Regression Analysis.",
       "notes": "Approximate zeros from tables/graphs and use technology to inspect polynomial fit behavior.",
@@ -99,7 +102,9 @@
       "objectiveCode": "2d",
       "objective": "Find extrema of polynomial functions.",
       "workedExamples": "2-2, Examples 2-3 — Find Extrema Using a Table; Key Features from Graphs",
-      "embeddedObjectives": [],
+      "embeddedObjectives": [
+        "2b"
+      ],
       "aleksSrsPractice": [],
       "srsSubstitute": "Generate worked-example-derived SRS items from 2-2, Examples 2-3 — Find Extrema Using a Table; Key Features from Graphs.",
       "notes": "Extrema and key-feature analysis; Example 5 is included as supporting analysis, not as a separate objective code.",

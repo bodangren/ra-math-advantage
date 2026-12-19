@@ -34,7 +34,9 @@
       "objectiveCode": "7b",
       "objective": "Simplify rational expressions by multiplying and dividing.",
       "workedExamples": "7-1, Examples 3-4 — Multiply and Divide with Multiple Variables (Problems 11–16); Application Problems (Problems 17–19)",
-      "embeddedObjectives": [],
+      "embeddedObjectives": [
+        "7a"
+      ],
       "aleksSrsPractice": [],
       "srsSubstitute": "Generate worked-example-derived SRS items from 7-1, Examples 3-4 — Multiply and Divide with Multiple Variables (Problems 11–16); Application Problems (Problems 17–19).",
       "notes": "Multiplication/division with factorization and reciprocal structure.",
@@ -97,7 +99,9 @@
       "objectiveCode": "7d",
       "objective": "Simplify complex fractions.",
       "workedExamples": "7-2, Examples 4-5 — Simplify Complex Fractions (Problems 16–19); Simplify Complex Fractions (Problems 16–19)",
-      "embeddedObjectives": [],
+      "embeddedObjectives": [
+        "7c"
+      ],
       "aleksSrsPractice": [],
       "srsSubstitute": "Generate worked-example-derived SRS items from 7-2, Examples 4-5 — Simplify Complex Fractions (Problems 16–19); Simplify Complex Fractions (Problems 16–19).",
       "notes": "Complex-fraction strategies with and without shared LCDs.",
@@ -156,7 +160,9 @@
       "objectiveCode": "7f",
       "objective": "Graph and write reciprocal functions by using transformations.",
       "workedExamples": "7-3, Examples 4-5 — Graph Transformed Reciprocal Functions (Problems 13–16); Write Functions from Graphs (Problems 17–22)",
-      "embeddedObjectives": [],
+      "embeddedObjectives": [
+        "7e"
+      ],
       "aleksSrsPractice": [],
       "srsSubstitute": "Generate worked-example-derived SRS items from 7-3, Examples 4-5 — Graph Transformed Reciprocal Functions (Problems 13–16); Write Functions from Graphs (Problems 17–22).",
       "notes": "Transformations, asymptotes, and graph-to-equation writing.",
@@ -219,7 +225,9 @@
       "objectiveCode": "7h",
       "objective": "Graph and analyze rational functions with oblique asymptotes.",
       "workedExamples": "7-4, Examples 4-5 — Find Zeros and Asymptotes (Problems 11–16); Graph Functions with Point Discontinuity (Problems 17–22)",
-      "embeddedObjectives": [],
+      "embeddedObjectives": [
+        "7g"
+      ],
       "aleksSrsPractice": [],
       "srsSubstitute": "Generate worked-example-derived SRS items from 7-4, Examples 4-5 — Find Zeros and Asymptotes (Problems 11–16); Graph Functions with Point Discontinuity (Problems 17–22).",
       "notes": "Oblique asymptotes plus related discontinuity behavior.",
@@ -282,7 +290,9 @@
       "objectiveCode": "7j",
       "objective": "Recognize and solve inverse and combined variation equations.",
       "workedExamples": "7-5, Examples 3-5 — Inverse Variation (Problems 13–18); Combined Variation (Problems 19–22); Application Problems (Problems 23–25)",
-      "embeddedObjectives": [],
+      "embeddedObjectives": [
+        "7i"
+      ],
       "aleksSrsPractice": [],
       "srsSubstitute": "Generate worked-example-derived SRS items from 7-5, Examples 3-5 — Inverse Variation (Problems 13–18); Combined Variation (Problems 19–22); Application Problems (Problems 23–25).",
       "notes": "Inverse/combined models and contextual solving.",
@@ -363,7 +373,9 @@
       "objectiveCode": "7l",
       "objective": "Solve rational inequalities in one variable.",
       "workedExamples": "7-6, Examples 6-7 — Solve Rational Inequalities (Problems 19–24); Application with Inequalities (Problems 25–26)",
-      "embeddedObjectives": [],
+      "embeddedObjectives": [
+        "7k"
+      ],
       "aleksSrsPractice": [],
       "srsSubstitute": "Generate worked-example-derived SRS items from 7-6, Examples 6-7 — Solve Rational Inequalities (Problems 19–24); Application with Inequalities (Problems 25–26).",
       "notes": "Critical values, interval testing, and contextual inequality writing.",

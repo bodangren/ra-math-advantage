@@ -34,7 +34,9 @@
       "objectiveCode": "5b",
       "objective": "Graph exponential decay functions.",
       "workedExamples": "5-1, Examples 5-8 — Exponential Growth vs. Decay; Decay Functions; Complex Transformations with Decay; Piecewise Functions with Exponential Parts",
-      "embeddedObjectives": [],
+      "embeddedObjectives": [
+        "5a"
+      ],
       "aleksSrsPractice": [],
       "srsSubstitute": "Generate worked-example-derived SRS items from 5-1, Examples 5-8 — Exponential Growth vs. Decay; Decay Functions; Complex Transformations with Decay; Piecewise Functions with Exponential Parts.",
       "notes": "Distinguishing growth vs. decay, then graphing and comparing decay behavior.",
@@ -97,7 +99,9 @@
       "objectiveCode": "5d",
       "objective": "Solve exponential inequalities in one variable.",
       "workedExamples": "5-2, Examples 4 — Solve Exponential Inequalities",
-      "embeddedObjectives": [],
+      "embeddedObjectives": [
+        "5c"
+      ],
       "aleksSrsPractice": [],
       "srsSubstitute": "Generate worked-example-derived SRS items from 5-2, Examples 4 — Solve Exponential Inequalities.",
       "notes": "Single-anchor inequality day with guided comparison practice.",

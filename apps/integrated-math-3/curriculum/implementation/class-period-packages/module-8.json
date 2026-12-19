@@ -34,7 +34,9 @@
       "objectiveCode": "8b",
       "objective": "Distinguish among sample surveys, experiments, and observational studies.",
       "workedExamples": "8-1, Examples 3-6 — Classify Study Types; Design an Unbiased Survey; Draw Conclusions from a Study; Identify Control and Experimental Groups",
-      "embeddedObjectives": [],
+      "embeddedObjectives": [
+        "8a"
+      ],
       "aleksSrsPractice": [],
       "srsSubstitute": "Generate worked-example-derived SRS items from 8-1, Examples 3-6 — Classify Study Types; Design an Unbiased Survey; Draw Conclusions from a Study; Identify Control and Experimental Groups.",
       "notes": "Study-type classification, conclusions, and design critique.",
@@ -97,7 +99,9 @@
       "objectiveCode": "8d",
       "objective": "Determine whether models are consistent with results from simulations of real-life situations.",
       "workedExamples": "8-2, Example 2 — Design a Simulation",
-      "embeddedObjectives": [],
+      "embeddedObjectives": [
+        "8c"
+      ],
       "aleksSrsPractice": [],
       "srsSubstitute": "Generate worked-example-derived SRS items from 8-2, Example 2 — Design a Simulation.",
       "notes": "Build, run, and evaluate simulations against expected models.",
@@ -219,7 +223,9 @@
       "objectiveCode": "8h",
       "objective": "Analyze standardized data and distributions by using z-values.",
       "workedExamples": "8-4, Examples 5-7 — Calculate z-Values; Find Areas Under the Normal Curve; Apply Normal Distribution to Real Data",
-      "embeddedObjectives": [],
+      "embeddedObjectives": [
+        "8g"
+      ],
       "aleksSrsPractice": [],
       "srsSubstitute": "Generate worked-example-derived SRS items from 8-4, Examples 5-7 — Calculate z-Values; Find Areas Under the Normal Curve; Apply Normal Distribution to Real Data.",
       "notes": "Standardization and area/probability interpretation.",
@@ -282,7 +288,9 @@
       "objectiveCode": "8j",
       "objective": "Use sample data to infer a population proportion by using confidence intervals.",
       "workedExamples": "8-5, Examples 3-4 — Construct Confidence Intervals for Proportions; Identify Misleading Representations",
-      "embeddedObjectives": [],
+      "embeddedObjectives": [
+        "8i"
+      ],
       "aleksSrsPractice": [],
       "srsSubstitute": "Generate worked-example-derived SRS items from 8-5, Examples 3-4 — Construct Confidence Intervals for Proportions; Identify Misleading Representations.",
       "notes": "Proportion inference and critique of misleading interval claims.",

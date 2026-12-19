@@ -117,7 +117,9 @@
       "objectiveCode": "1d",
       "objective": "Interpret solutions (roots) in context.",
       "workedExamples": "1-2, Examples 4-5 — Use Tables to Determine Zeros; Solve Using the Height Formula in Physics",
-      "embeddedObjectives": [],
+      "embeddedObjectives": [
+        "1c"
+      ],
       "aleksSrsPractice": [
         "ALEKS M1-L1-2.01"
       ],
@@ -155,7 +157,9 @@
       "objectiveCode": "1e",
       "objective": "Understand and use the imaginary unit i.",
       "workedExamples": "1-3, Examples 1, 3 — Simplify Expressions with Imaginary Numbers; Solve Quadratic Equations with Complex Solutions",
-      "embeddedObjectives": [],
+      "embeddedObjectives": [
+        "1g"
+      ],
       "aleksSrsPractice": [
         "ALEKS M1-L1-3.01",
         "ALEKS M1-L1-3.02",
@@ -224,7 +228,9 @@
       "objectiveCode": "1h",
       "objective": "Solve quadratic equations by factoring.",
       "workedExamples": "1-4, Examples 1-4 — Solve Equations by Factoring; Solve Equations by Factoring; Geometry and Area Problems; Factor Trinomials with [a ≠ 1]",
-      "embeddedObjectives": [],
+      "embeddedObjectives": [
+        "1i"
+      ],
       "aleksSrsPractice": [
         "ALEKS M1-L1-4.01",
         "ALEKS M1-L1-4.02",
@@ -254,8 +260,9 @@
       "objective": "Recognize special factor patterns (GCF, trinomials, difference of squares).",
       "workedExamples": "1-4, Examples 5-7 — 7 — Difference of Squares and Perfect Squares; Example 6; Example 7",
       "embeddedObjectives": [
-        ", ",
-        ", "
+        "1g",
+        "1h",
+        "1i"
       ],
       "aleksSrsPractice": [
         "ALEKS M1-L1-4.06",
@@ -295,7 +302,9 @@
       "objectiveCode": "1k",
       "objective": "Solve quadratic equations by completing the square.",
       "workedExamples": "1-5, Examples 1-6 — 3 — Use the Square Root Property; Example 2; Example 3; Find the Value of c That Completes the Square; Solve Equations by Completing the Square; Solve Equations by Completing the Square",
-      "embeddedObjectives": [],
+      "embeddedObjectives": [
+        "1l"
+      ],
       "aleksSrsPractice": [
         "ALEKS M1-L1-5.01",
         "ALEKS M1-L1-5.02",
@@ -326,7 +335,8 @@
       "objective": "Connect completing the square to vertex form.",
       "workedExamples": "1-5, Examples 7-11 — Solve Equations with [a ≠ 1] by Completing the Square; Solve Equations with [a ≠ 1] by Completing the Square; Write Functions in Vertex Form; Write Functions in Vertex Form; Apply to Projectile Motion",
       "embeddedObjectives": [
-        ", "
+        "1k",
+        "1l"
       ],
       "aleksSrsPractice": [
         "ALEKS M1-L1-5.09",
@@ -444,7 +454,9 @@
       "objectiveCode": "1q",
       "objective": "Solve quadratic inequalities in one variable by graphing.",
       "workedExamples": "1-7, Examples 3-5 — Solve Inequalities by Graphing; Solve Inequalities by Graphing; Real-World Quadratic Inequalities",
-      "embeddedObjectives": [],
+      "embeddedObjectives": [
+        "1r"
+      ],
       "aleksSrsPractice": [
         "ALEKS M1-L1-7.01",
         "ALEKS M1-L1-7.02"
@@ -487,7 +499,9 @@
       "objectiveCode": "1s",
       "objective": "Solve systems involving a linear and a quadratic equation.",
       "workedExamples": "1-8, Examples 1-4 — Solve by Substitution or Elimination; Solve by Substitution or Elimination; Use Systems to Solve Quadratic Equations; Apply to Civil Engineering",
-      "embeddedObjectives": [],
+      "embeddedObjectives": [
+        "1u"
+      ],
       "aleksSrsPractice": [
         "ALEKS M1-L1-8.01",
         "ALEKS M1-L1-8.02"
@@ -511,7 +525,9 @@
       "objectiveCode": "1t",
       "objective": "Solve systems of two quadratic equations.",
       "workedExamples": "1-8, Examples 5-7 — Solve by Graphing; Solve Quadratic-Quadratic Systems Algebraically; More Systems Leading to Quadratic Equations",
-      "embeddedObjectives": [],
+      "embeddedObjectives": [
+        "1u"
+      ],
       "aleksSrsPractice": [
         "ALEKS M1-L1-8.03"
       ],
