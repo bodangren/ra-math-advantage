@@ -1,36 +1,74 @@
 import { describe, expect, it } from "vitest";
-import { createTopic11DailySubmission } from "@/convex/activities";
+import { createTopic11DailySubmission, hasCurrentTopic11Source } from "@/convex/activities";
 import { submitTopic11TeacherSubmission } from "@/convex/learningEvidence";
-const h = (x: unknown) => Reflect.get(x as object, "_handler") as (c: any, a: any) => Promise<any>;
+import { PRECALCULUS_TOPIC_11_SOURCE_ACTIVITY_ID } from "@/lib/learning-evidence/precalc-pilot";
+import { topic11Db } from "./topic11Db";
+
+const handler = (mutation: object) =>
+  Reflect.get(mutation, "_handler") as (
+    ctx: unknown,
+    args: Record<string, unknown>,
+  ) => Promise<unknown>;
+
+const sourceAcknowledgement = {
+  contractVersion: "practice.v1",
+  activityId: PRECALCULUS_TOPIC_11_SOURCE_ACTIVITY_ID,
+  mode: "worked_example",
+  status: "submitted",
+  answers: {},
+  parts: [],
+};
+
 describe("Topic 1.1 draft gate", () => {
-  it("rejects student acknowledgement write", async () => {
+  it("rejects a new student acknowledgement and writes no records", async () => {
+    const { ctx, rows } = topic11Db();
+    const before = structuredClone(rows);
+
     await expect(
-      h(createTopic11DailySubmission)(
-        { db: {} },
-        {
-          userId: "s",
-          activityId:
-            "math.precalc.skill.1.1.identify-intervals-of-increase-decrease-from-graphs.worked_example",
-          idempotencyKey: "k",
-          submissionData: {
-            contractVersion: "practice.v1",
-            activityId:
-              "math.precalc.skill.1.1.identify-intervals-of-increase-decrease-from-graphs.worked_example",
-            mode: "worked_example",
-            status: "submitted",
-            answers: {},
-            parts: [],
-          },
-        },
-      ),
-    ).rejects.toThrow("curriculum is not approved");
+      handler(createTopic11DailySubmission)(ctx, {
+        userId: "student",
+        activityId: PRECALCULUS_TOPIC_11_SOURCE_ACTIVITY_ID,
+        idempotencyKey: "draft-source",
+        submissionData: sourceAcknowledgement,
+      }),
+    ).rejects.toThrow("Precalculus pilot curriculum is not approved");
+    expect(rows).toEqual(before);
   });
-  it("rejects teacher exposure write", async () => {
+
+  it("rejects a teacher confirmation for the current assigned source and writes no evidence", async () => {
+    const { ctx, rows } = topic11Db();
+    const submittedAt = 100;
+    rows.activity_submissions!.push({
+      _id: "submission",
+      userId: "student",
+      activityId: "source-activity",
+      stableActivityId: PRECALCULUS_TOPIC_11_SOURCE_ACTIVITY_ID,
+      masteryContractVersion: "learning-evidence.v1",
+      createIdempotencyKey: "acknowledgement",
+      attemptOrdinal: 1,
+      submissionData: sourceAcknowledgement,
+      submittedAt,
+      createdAt: submittedAt,
+      updatedAt: submittedAt,
+    });
+    const before = structuredClone(rows);
     expect(
-      await h(submitTopic11TeacherSubmission)(
-        { db: {} },
-        { teacherId: "t", learnerId: "s", classId: "c", submissionId: "x" },
+      await hasCurrentTopic11Source(
+        ctx as never,
+        "lesson" as never,
+        "source-activity" as never,
+        submittedAt,
       ),
-    ).toEqual({ accepted: false, reason: "submission_not_found" });
+    ).toBe(true);
+
+    await expect(
+      handler(submitTopic11TeacherSubmission)(ctx, {
+        teacherId: "teacher",
+        learnerId: "student",
+        classId: "class",
+        submissionId: "submission",
+      }),
+    ).rejects.toThrow("invalid_source_assignment");
+    expect(rows).toEqual(before);
   });
 });

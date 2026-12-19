@@ -1,33 +1,37 @@
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("@/curriculum/skill-graph/nodes.json", () => ({
-  default: {
-    nodes: [
-      {
-        id: "math.precalc.skill.1.1.identify-intervals-of-increase-decrease-from-graphs",
-        kind: "skill",
-        reviewStatus: "approved",
-      },
-    ],
-  },
-}));
-vi.mock("@/curriculum/skill-graph/blueprints.json", () => ({
-  default: {
-    blueprints: [
-      {
-        nodeId: "math.precalc.skill.1.1.identify-intervals-of-increase-decrease-from-graphs",
-        reviewStatus: "approved",
-      },
-    ],
-  },
-}));
-
+vi.mock("@/curriculum/skill-graph/nodes.json", async (importOriginal) => {
+  const source = await importOriginal<{ default: { nodes: Array<Record<string, unknown>> } }>();
+  return {
+    default: {
+      ...source.default,
+      nodes: source.default.nodes.map((node) =>
+        node.id === "math.precalc.skill.1.1.identify-intervals-of-increase-decrease-from-graphs"
+          ? { ...node, kind: "skill", reviewStatus: "approved" }
+          : node,
+      ),
+    },
+  };
+});
+vi.mock("@/curriculum/skill-graph/blueprints.json", async (importOriginal) => {
+  const source = await importOriginal<{
+    default: { blueprints: Array<Record<string, unknown>> };
+  }>();
+  return {
+    default: {
+      ...source.default,
+      blueprints: source.default.blueprints.map((blueprint) =>
+        blueprint.nodeId ===
+        "math.precalc.skill.1.1.identify-intervals-of-increase-decrease-from-graphs"
+          ? { ...blueprint, reviewStatus: "approved" }
+          : blueprint,
+      ),
+    },
+  };
+});
 import { submitTopic11TeacherSubmission } from "@/convex/learningEvidence";
-import {
-  PRECALCULUS_PILOT_NODE_ID,
-  PRECALCULUS_TOPIC_11_SOURCE_ACTIVITY_ID,
-} from "@/lib/learning-evidence/precalc-pilot";
-import { PRECALCULUS_TOPIC_11_SOURCE_COMPONENT_KEY } from "@/convex/activities";
+import { PRECALCULUS_TOPIC_11_SOURCE_ACTIVITY_ID } from "@/lib/learning-evidence/precalc-pilot";
+import { topic11Db } from "./topic11Db";
 
 const handler = Reflect.get(submitTopic11TeacherSubmission as object, "_handler") as (
   context: unknown,
@@ -35,104 +39,34 @@ const handler = Reflect.get(submitTopic11TeacherSubmission as object, "_handler"
 ) => Promise<unknown>;
 
 function harness() {
-  const submittedAt = 100;
-  const rows: Record<string, Array<Record<string, unknown> & { _id: string }>> = {
-    profiles: [
-      { _id: "teacher", role: "teacher", organizationId: "org-a" },
-      { _id: "student", role: "student", organizationId: "org-a" },
-    ],
-    classes: [{ _id: "class", teacherId: "teacher", archived: false }],
-    class_enrollments: [
-      {
-        _id: "enrollment",
-        classId: "class",
-        studentId: "student",
-        status: "active",
-        enrolledAt: 10,
-      },
-    ],
-    lessons: [{ _id: "lesson", unitNumber: 1, orderIndex: 1 }],
-    class_lessons: [{ _id: "assignment", classId: "class", lessonId: "lesson", assignedAt: 20 }],
-    lesson_versions: [{ _id: "version", lessonId: "lesson", version: 1, status: "published" }],
-    phase_versions: [{ _id: "phase", lessonVersionId: "version" }],
-    phase_sections: [
-      {
-        _id: "section",
-        phaseVersionId: "phase",
-        sectionType: "activity",
-        content: { activityId: "activity" },
-      },
-    ],
-    activities: [
-      {
-        _id: "activity",
-        stableActivityId: PRECALCULUS_TOPIC_11_SOURCE_ACTIVITY_ID,
-        componentKey: PRECALCULUS_TOPIC_11_SOURCE_COMPONENT_KEY,
-        approval: { status: "approved" },
-        props: { nodeId: PRECALCULUS_PILOT_NODE_ID, mode: "worked_example", source: "teacher_led" },
-      },
-    ],
-    activity_submissions: [
-      {
-        _id: "submission",
-        userId: "student",
-        activityId: "activity",
-        stableActivityId: PRECALCULUS_TOPIC_11_SOURCE_ACTIVITY_ID,
-        attemptOrdinal: 1,
-        submittedAt,
-        submissionData: {
-          contractVersion: "practice.v1",
-          activityId: PRECALCULUS_TOPIC_11_SOURCE_ACTIVITY_ID,
-          mode: "worked_example",
-          status: "submitted",
-          answers: {},
-          parts: [],
-        },
-      },
-    ],
-    learning_evidence: [],
-    learning_evidence_receipts: [],
-    srs_cards: [],
-    srs_review_log: [],
-  };
-  const db = {
-    get: async (...args: unknown[]) =>
-      Object.values(rows)
-        .flat()
-        .find((row) => row._id === args.at(-1)) ?? null,
-    insert: async (table: string, value: Record<string, unknown>) => {
-      const id = `${table}:${rows[table]!.length + 1}`;
-      rows[table]!.push({ _id: id, ...value });
-      return id;
+  const { ctx: context, rows } = topic11Db();
+  rows.activity_submissions.push({
+    _id: "submission",
+    userId: "student",
+    activityId: "source-activity",
+    stableActivityId: PRECALCULUS_TOPIC_11_SOURCE_ACTIVITY_ID,
+    masteryContractVersion: "learning-evidence.v1",
+    attemptOrdinal: 1,
+    submittedAt: 100,
+    submissionData: {
+      contractVersion: "practice.v1",
+      activityId: PRECALCULUS_TOPIC_11_SOURCE_ACTIVITY_ID,
+      mode: "worked_example",
+      status: "submitted",
+      answers: {},
+      parts: [],
     },
-    query: (table: string) => {
-      let selected = [...rows[table]!];
-      const index = {
-        eq(field: string, value: unknown) {
-          selected = selected.filter((row) => row[field] === value);
-          return index;
-        },
-        lte(field: string, value: unknown) {
-          selected = selected.filter((row) => Number(row[field]) <= Number(value));
-          return index;
-        },
-      };
-      const result = {
-        unique: async () => selected[0] ?? null,
-        first: async () => selected[0] ?? null,
-        collect: async () => selected,
-        take: async (limit: number) => selected.slice(0, limit),
-        order: () => result,
-      };
-      return {
-        withIndex: (_name: string, configure: (query: typeof index) => unknown) => {
-          configure(index);
-          return result;
-        },
-      };
-    },
-  };
-  return { context: { db }, rows };
+  });
+  return { context, rows };
+}
+
+async function rejectSource(
+  { context, rows }: ReturnType<typeof harness>,
+  reason = "invalid_source_assignment",
+) {
+  const before = structuredClone(rows);
+  await expect(handler(context, args)).rejects.toThrow(reason);
+  expect(rows).toEqual(before);
 }
 
 const args = {
@@ -146,10 +80,8 @@ describe("Topic 1.1 teacher publication authorization", () => {
   it("rejects a learner from a different organization", async () => {
     const { context, rows } = harness();
     rows.profiles[1]!.organizationId = "org-b";
-    expect(await handler(context, args)).toEqual({
-      accepted: false,
-      reason: "submission_not_found",
-    });
+    rows.auth_credentials[1]!.organizationId = "org-b";
+    await rejectSource({ context, rows }, "unauthorized_exposure");
   });
 
   it.each([
@@ -162,16 +94,13 @@ describe("Topic 1.1 teacher publication authorization", () => {
     [
       "source absent from phase",
       (rows: ReturnType<typeof harness>["rows"]) => {
-        rows.phase_sections[0]!.content = { activityId: "other" };
+        rows.phase_sections[0]!.content.activityId = "other";
       },
     ],
   ])("rejects a %s", async (_name, change) => {
     const { context, rows } = harness();
     change(rows);
-    expect(await handler(context, args)).toEqual({
-      accepted: false,
-      reason: "submission_not_found",
-    });
+    await rejectSource({ context, rows });
   });
 
   it("accepts the exact source in a published assigned lesson phase", async () => {
@@ -182,42 +111,42 @@ describe("Topic 1.1 teacher publication authorization", () => {
     });
   });
 
-  it("accepts the canonical stable source ID in the current published phase", async () => {
+  it.each([
+    ["a stable name in place of a physical link", PRECALCULUS_TOPIC_11_SOURCE_ACTIVITY_ID],
+    ["an array containing the physical link", ["source-activity"]],
+  ])("rejects %s", async (_, value) => {
     const { context, rows } = harness();
-    rows.phase_sections[0]!.content = { activityId: PRECALCULUS_TOPIC_11_SOURCE_ACTIVITY_ID };
-    expect(await handler(context, args)).toMatchObject({
-      persisted: true,
-      decision: { reason: "teacher_led" },
-    });
+    rows.phase_sections[0]!.content.activityId = value;
+    await rejectSource({ context, rows });
   });
 
   it("rejects a source that exists only in an older published version", async () => {
     const { context, rows } = harness();
     rows.lesson_versions.push({
+      ...rows.lesson_versions[0]!,
       _id: "version-2",
       lessonId: "lesson",
-      version: 2,
+      version: 3,
       status: "published",
     });
-    rows.phase_versions.push({ _id: "phase-2", lessonVersionId: "version-2" });
+    rows.phase_versions.push({
+      ...rows.phase_versions[0]!,
+      _id: "phase-2",
+      lessonVersionId: "version-2",
+    });
     rows.phase_sections.push({
+      ...rows.phase_sections[0]!,
       _id: "section-2",
       phaseVersionId: "phase-2",
       sectionType: "activity",
       content: { activityId: "other" },
     });
-    expect(await handler(context, args)).toEqual({
-      accepted: false,
-      reason: "submission_not_found",
-    });
+    await rejectSource({ context, rows });
   });
 
   it("rejects duplicate physical activities for the canonical stable source ID", async () => {
     const { context, rows } = harness();
     rows.activities.push({ ...rows.activities[0]!, _id: "activity-duplicate" });
-    expect(await handler(context, args)).toEqual({
-      accepted: false,
-      reason: "submission_not_found",
-    });
+    await rejectSource({ context, rows });
   });
 });

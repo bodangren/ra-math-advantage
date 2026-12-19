@@ -3372,12 +3372,20 @@ export const submitTopic11TeacherSubmission = internalMutation({
         query.eq("learnerId", args.learnerId).eq("idempotencyKey", evidence.idempotencyKey),
       )
       .unique();
-    if (
-      !prior &&
-      (!isTopic11WorkedSourcePublished() ||
-        !(await hasCurrentTopic11Source(ctx, lesson._id, activity._id, submission.submittedAt)))
-    ) {
-      throw new Error("invalid_source_assignment");
+    if (!prior) {
+      if (!isTopic11WorkedSourcePublished()) throw new Error("invalid_source_assignment");
+      const sources = await ctx.db
+        .query("activities")
+        .withIndex("by_stable_activity_id", (q) =>
+          q.eq("stableActivityId", PRECALCULUS_TOPIC_11_SOURCE_ACTIVITY_ID),
+        )
+        .take(2);
+      if (
+        sources.length !== 1 ||
+        sources[0]!._id !== activity._id ||
+        !(await hasCurrentTopic11Source(ctx, lesson._id, activity._id, submission.submittedAt))
+      )
+        throw new Error("invalid_source_assignment");
     }
     const result = await runtime.process({ learnerId: String(args.learnerId), evidence });
     if (result.decision.idempotency === "conflict") throw new Error("idempotency_conflict");

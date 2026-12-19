@@ -9666,17 +9666,23 @@ export const createTopic12QuadraticNegativeRateIntervalWorkedSubmission = intern
   },
 });
 
+function topic11WorkedSourceProps(value: SelectedPilotPublication) {
+  const blueprints = value.blueprints.filter(
+    (blueprint) =>
+      blueprint.nodeId === PRECALCULUS_PILOT_NODE_ID &&
+      blueprint.rendererModeMap?.worked === "interval-classification" &&
+      topic11SameJson(blueprint.workedExampleSpec, TOPIC_11_WORKED_SPEC),
+  );
+  if (blueprints.length !== 1 || !isPrecalculusPilotPublished({ nodes: value.nodes, blueprints }))
+    return null;
+  const spec = blueprints[0]!.workedExampleSpec;
+  return selectedRecord(spec) && selectedRecord(spec.rendererProps) ? spec.rendererProps : null;
+}
+
 export function isTopic11WorkedSourcePublished(
   value: SelectedPilotPublication = selectedPilotPublication,
 ): boolean {
-  return isPrecalculusPilotPublished({
-    nodes: value.nodes,
-    blueprints: value.blueprints.filter(
-      (blueprint) =>
-        blueprint.rendererModeMap?.worked === "interval-classification" &&
-        topic11SameJson(blueprint.workedExampleSpec, TOPIC_11_WORKED_SPEC),
-    ),
-  });
+  return topic11WorkedSourceProps(value) !== null;
 }
 
 const topic11AcknowledgementValidator = v.object({
@@ -9753,10 +9759,7 @@ export async function hasCurrentTopic11Source(
     for (const section of sections) {
       if (String(phase._id) === String(workedPhase._id) && section.sequenceOrder === 2)
         workedSequence.push(section);
-      if (
-        selectedRecord(section.content) &&
-        String(section.content.activityId) === String(activityId)
-      ) {
+      if (selectedRecord(section.content) && section.content.activityId === activityId) {
         selectedLinks.push({ phase, section });
       }
     }
@@ -9797,16 +9800,8 @@ export async function getApprovedTopic11WorkedSourceHandler(
   ctx: QueryCtx,
   publication: SelectedPilotPublication = selectedPilotPublication,
 ) {
-  if (!isTopic11WorkedSourcePublished(publication)) return null;
-  const blueprints = publication.blueprints.filter(
-    (blueprint) =>
-      blueprint.nodeId === PRECALCULUS_PILOT_NODE_ID &&
-      blueprint.rendererModeMap?.worked === "interval-classification" &&
-      topic11SameJson(blueprint.workedExampleSpec, TOPIC_11_WORKED_SPEC),
-  );
-  if (blueprints.length !== 1) return null;
-  const workedSpec = blueprints[0]!.workedExampleSpec;
-  if (!selectedRecord(workedSpec) || !selectedRecord(workedSpec.rendererProps)) return null;
+  const props = topic11WorkedSourceProps(publication);
+  if (!props) return null;
   const activities = await ctx.db
     .query("activities")
     .withIndex("by_stable_activity_id", (query) =>
@@ -9832,7 +9827,7 @@ export async function getApprovedTopic11WorkedSourceHandler(
     nodeId: PRECALCULUS_PILOT_NODE_ID,
     componentKey: PRECALCULUS_TOPIC_11_SOURCE_COMPONENT_KEY,
     mode: "worked_example" as const,
-    props: workedSpec.rendererProps,
+    props,
   };
 }
 
