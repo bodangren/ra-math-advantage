@@ -49,6 +49,29 @@ The checks used local demonstration accounts and the locked dependencies in an i
 - **IM3 Lesson 1.6.** Tests covered all 28 scored fields in Examples 2–4. Only a complete Independent grade can trigger a check. The first missed step in the task determines the suggestion. The student can correct the step and try a different problem with the same type of solution. Both signed-in views showed the discriminant error first in Example 2 (6/8), the denominator in Example 3 (7/8) and the repeated-root count in Example 4 (11/12). Reload kept all three results. Each check rejected a wrong answer and returned to a fresh problem. The checks made no additional submissions. All 15 phase requests succeeded.
 - **AP Precalculus.** The Topic 1.1 written response appeared once in the teacher gradebook. It remained pending after reload. A written response cannot unlock a practice exercise. Tests restored a past graded attempt only for its owner. The three pilot activities still need review. In Topic 3.8, an incorrect sign and ratio led to two new questions. A graph error led to another graph. A correct answer returned focus to the lesson. This entry check wrote no score.
 
+### Check a suspected prerequisite
+
+Open **Prerequisites** in the [local report](../../../outputs/hs-curriculum-review.html). Choose a target and the step that the student missed. The lesson list shows all placements of each skill. Some lessons cover only part of a skill. Use the first question to check the operation. If the student repeats the error, teach that step. Then ask the student to solve the return problem without help. Use **Show teacher key** to check the reasoning. **Print student copy** hides the answers. Keep the HTML file with the teacher.
+
+For example, choose row 755 for a nonreal quadratic. Row 708 checks how to complete a square. Row 750 checks the imaginary unit. If the student completes the square correctly, preserve that evidence. Check the use of i separately. The return problem requires both operations. For row 711, ask for the vertex and axis. That task requires no root calculation.
+
+The 48 earlier skills and 61 targets give 109 questions with separate solutions. Four skills have both roles. They use different questions in each role. The links cover all 65 prerequisites in candidate `9d4950d`. The 31 reviewed links include four with weight 0.5. The 34 drafts need review. A reviewer checked the questions, keys and calculation steps. All 105 skill identifiers and 130 placements matched the candidate. Teachers can follow the four longer paths in either direction. This check leaves the audit tables intact. Row 942 in the new view identifies tangent from terminal ray coordinates. The questions have no grade or placement effect.
+
+### Additional classroom checks
+
+The IM3 Lesson 1.5 tests now cover the 22 scored fields in Examples 4, 5, 7 and 10. The server rejects a suggested review when the stored points contradict the grade. The grader accepts the tested equivalent forms, including reversed equations and alternative fraction notation. It does not recognize every algebraic form. Check the written work before assigning remediation. Examples 6, 9 and 11 remain on hold.
+
+| Example | First missed operation | Earlier lesson | Score after reload |
+|---|---|---|---|
+| 4 | Halve the signed coefficient | IM2 12.5 | 2/3 |
+| 5 | Move the constant | IM1 2.2 | 5/6 |
+| 7 | Divide every term by the leading coefficient | IM1 2.2 | 6/7 |
+| 10 | Read the axis of symmetry | IM2 12.1 | 5/6 |
+
+The signed-in teacher and student saw the same result in each case. Each check gave a hint for an incorrect response. A correct response led to a fresh problem. The run completed 34 phases with 21 submissions and no observed request errors. The four checks made no additional submissions.
+
+A new IM1 or IM2 classroom has no approved skill and blueprint pair for these pilots. The IM1 module seeds contain text sections. The IM2 seeds create draft lesson versions. Review the actual content, its skill binding and the lesson version before enabling graded work. An app build or a successful login cannot confirm access to a graded activity.
+
 ### Reporting and acceleration limits
 
 IM3 reports use the required published phases. Phase completion no longer accepts a standard from the browser. The student export uses only graded activities specific to the lesson. A zero score and missing evidence have different meanings. The teacher can filter dated work by strand. The report shows up to 40 submissions per page. Older work can lack help records. Do not count it as confirmed independent work.
@@ -57,9 +80,9 @@ All 201 assigned IM3 tasks match 126 skills. The teacher view distinguishes 71 d
 
 Shared code now requires a reviewed skill match between two courses. It preserves the time of the observation. It rejects indirect evidence and a prior success that a later scored error contradicts. Use the score and date from the same observation. All 4,787 existing cross-course equivalences in the local graphs are drafts. None authorize transfer. No app uses this check to skip a lesson. Release the reviewed graph and verify identity and evidence across courses before enabling automatic acceleration.
 
-The isolated workspace passed format, lint, type, package build and Measure checks. All four course builds passed. The full IM1 and IM2 suites passed 566 and 420 tests. The focused runs passed 465 IM3 tests and 67 AP Precalculus tests. The knowledge space package passed 744 tests. The affected shared activity passed 12 tests.
+The isolated workspace passed format, lint, type, package build and Measure checks. All four course builds passed. The full IM1 and IM2 suites passed 566 and 420 tests. The focused runs passed 540 IM3 tests and 67 AP Precalculus tests. The knowledge space package passed 744 tests. The affected shared activity passed 12 tests.
 
-The local report passed both browser tests. They cover 74 component checks and all 12 Integrated Math MAP Growth areas. Generated numbers checked the calculations. Confirm the school test version and use matched school results before reporting a correlation.
+The local report passed 11 browser tests. They cover 65 prerequisite links, 74 component checks and all 12 Integrated Math MAP Growth areas. All 232 Common Core codes match the table. The report checks 38 parent relationships. The course filter now identifies 46 component links that appeared to be direct. The report no longer sends 113 MAP rows to an unrelated check. Generated numbers checked the calculations. Confirm the school test version and use matched school results before reporting a correlation.
 
 ## Scope and method
 
@@ -147,9 +170,9 @@ Among the 39 pairs without an exact skill, three have a Worked link. Look for ea
 Open [Score comparison](../../../outputs/hs-curriculum-review.html). Choose a course and area. Select **Match dated records**. Check the course-specific version and local area mapping against the school export first. This mode accepts Common Core 2010 version 1.1 only. Use the area label shown in the report. The report uses local group names. Do not treat them as an official item blueprint.
 
 1. Choose one fixed set of assessed core codes. Use one anonymous key per student in both lists. Keep names and school identifiers out of the report.
-2. Enter one test row per key. Give the key, test date, course, version, term, area and area RIT score. Leave missing scores blank. Use commas or tabs between columns. Omit headers.
-3. Enter the key, decision date, standard code and decision for each reviewed independent result. Use M for mastered, D for developing and U for unknown. Use dates in YYYY-MM-DD format. Combine same-day decisions for the same code before entry.
-4. The report uses the latest decision strictly before the test. It excludes a test if any selected standard lacks a decision or has an unknown result. It also excludes tests with missing scores. Each selected code has equal weight. The percentage is the number mastered divided by the number selected, times 100.
+2. Enter one test row per key. Use one term within one calendar year. Give the key, test date, course, version, term, area and area RIT score. Leave missing scores blank. Use commas or tabs between columns. Omit headers.
+3. Enter the key, decision date, standard code and decision for each reviewed independent result. Use M for mastered, D for developing and U for unknown. Use dates in YYYY-MM-DD format. Combine same-day decisions for the same code before entry. The report rejects unknown codes. It ignores listed codes outside the selected scope.
+4. The report uses the latest decision strictly before the test. It excludes a test if any selected standard lacks a decision or has an unknown result. It also excludes tests with missing scores. Check the displayed test dates and decision dates. Each selected code has equal weight. The percentage is the number mastered divided by the number selected, times 100.
 
 Run `node --test measure/tracks/graph-node-practice-program_20260907/hs-report.test.mjs` with Chrome and the locked project tools. The test checked all 12 groups. The report has no connection to live student records. No matched school results were available for an observed correlation.
 

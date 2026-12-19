@@ -272,6 +272,10 @@ This is in-scope implementation. Use the existing graph repair plans as detailed
   - [x] Resolve skill scope, prerequisite direction and the three practice modes. Test direct entry and error diagnosis before adaptive use. Keep the current pilot restrictions.
   Earlier Unit 1 source reviews are in `e3cc8eec` and `3e20e0d0`. The 33 task records do not grant individual mastery. The separate catalog approval remains open.
 - [~] Task 3.6: Verify graph corrections through actual learning decisions.
+  - [x] Check every prerequisite in candidate `9d4950d`. Give teachers a separate question for the earlier operation and a new problem for the target. Show all 65 links, including draft and lower-weight links. Check mathematical keys, navigation and student printing. Preserve the audit baseline and all approval limits. `fd495f6`
+  - [x] Prevent a parent standard and its subparts from inflating progress. Check unknown codes and dates before matching MAP Growth results. Verify all 12 area comparisons. `5c6658a`
+  - [x] Check equivalent answers before suggesting an IM3 Lesson 1.5 review. Test the assigned trinomial, real solution and vertex tasks separately. Preserve the three holds. `af70ade`
+  - [x] Offer an ungraded check and a new task for IM3 Lesson 1.5 Examples 4, 5, 7 and 10. Distinguish moving a constant from division. Never infer root solving from vertex form. `de6519f`
   - [x] Apply the audit checks to the three assigned IM3 Lesson 1.6 tasks. Use a complete grade to select the first incorrect operation. Check real roots, nonreal roots and classification separately. Return to a new problem without changing credit. `f3533b8`
   - [x] Match the IM1 course outline to all 93 lessons in the 14 module seeds. Correct the extra statistics topic and check the public counts. `df884df`
   - [x] Repair IM1 sign-in for the existing student practice and teacher review paths. Pass the stored verifier inputs through the private query only. Reject inactive or mismatched profiles. Preserve existing accounts during registration. `26a31de`
