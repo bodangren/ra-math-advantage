@@ -28,6 +28,10 @@ export async function GET(
     return NextResponse.json({ error: "Invalid filename" }, { status: 400 });
   }
 
+  if (session.role !== "teacher" && session.role !== "admin") {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
+
   const fileBuffer = getDatasetAsset(filename);
   if (fileBuffer === null) {
     return NextResponse.json({ error: "File not found" }, { status: 404 });

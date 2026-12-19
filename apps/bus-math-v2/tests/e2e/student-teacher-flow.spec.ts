@@ -3,12 +3,12 @@ import { ConvexHttpClient } from "convex/browser";
 import { makeFunctionReference } from "convex/server";
 
 async function login(page: Page, username: string, password: string) {
-  await page.goto("/auth/login");
-  await page.waitForLoadState("networkidle");
-  await page.getByLabel("Username", { exact: true }).fill(username);
-  await page.getByLabel("Password", { exact: true }).fill(password);
-  await page.getByRole("button", { name: "Login", exact: true }).click();
-  await expect(page).toHaveURL(/\/(student|teacher)\/dashboard/);
+  const loginResponse = await page.request.post("/api/auth/login", {
+    data: { username, password },
+  });
+  expect(loginResponse.status()).toBe(200);
+  const session = await page.request.get("/api/auth/session");
+  expect((await session.json()).authenticated).toBe(true);
 }
 
 test("public navigation works and teacher workbooks stay private", async ({ page }) => {
@@ -25,19 +25,20 @@ test("public navigation works and teacher workbooks stay private", async ({ page
   await expect(page.getByRole("heading", { name: "Login", exact: true })).toBeVisible();
 });
 
-test("student saves graded and manual work; teacher retrieves the saved evidence", async ({
+test("student submits a workbook and the assigned teacher sets the final grade", async ({
   page,
   browser,
   baseURL,
 }) => {
-  test.setTimeout(120_000);
+  test.setTimeout(180_000);
   await login(
     page,
     process.env.BM2_E2E_TEACHER ?? "demo_teacher",
     process.env.BM2_E2E_TEACHER_PASSWORD ?? "demo123",
   );
+  const displayName = "Business Math Review " + Date.now();
   const created = await page.request.post("/api/users/create-student", {
-    data: { username: `bm2_review_${Date.now()}`, displayName: "Business Math Review Student" },
+    data: { username: `bm2_review_${Date.now()}`, displayName },
   });
   expect(created.status()).toBe(201);
   const student = await created.json();
@@ -65,10 +66,10 @@ test("student saves graded and manual work; teacher retrieves the saved evidence
     const lesson = await client.query(makeFunctionReference<"query">("api:getLessonWithContent"), {
       slug: "unit-2-lesson-1",
     });
-    const complete = (phaseNumber: number) =>
+    const complete = (phaseNumber: number, lessonId = lesson.lesson._id) =>
       learner.request.post("/api/phases/complete", {
         data: {
-          lessonId: lesson.lesson._id,
+          lessonId,
           phaseNumber,
           timeSpent: 1,
           idempotencyKey: crypto.randomUUID(),
@@ -80,9 +81,9 @@ test("student saves graded and manual work; teacher retrieves the saved evidence
     expect((await complete(3)).status()).toBe(409);
 
     await learner.goto("/student/lesson/unit-2-lesson-1?phase=3");
-    await expect(
-      learner.getByRole("button", { name: "Submit answers", exact: true }),
-    ).toBeVisible();
+    await expect(learner.getByRole("button", { name: "Submit answers", exact: true })).toBeVisible({
+      timeout: 20000,
+    });
     await learner.getByRole("textbox").fill("3,500");
     const savePromise = learner.waitForResponse(
       (response) =>
@@ -111,27 +112,45 @@ test("student saves graded and manual work; teacher retrieves the saved evidence
       .toBe("completed");
 
     await learner.goto("/student/lesson/unit-2-lesson-1?phase=4");
-    const answers = learner.locator("textarea");
-    await expect(answers).toHaveCount(2);
-    await answers
-      .nth(0)
-      .fill(
-        "Workbook: /api/workbooks/02/04/student. Cash debit 2000 and Capital credit 2000. The entry difference is 0.",
-      );
-    await answers
-      .nth(1)
-      .fill(
-        "Change the investment from 2000 to 2500. Both Cash and Capital increase by 500. The entry difference remains 0.",
-      );
-    const manualPromise = learner.waitForResponse(
-      (response) =>
-        response.url().endsWith("/api/progress/assessment") &&
-        response.request().method() === "POST",
+    const cell = (address: string) => learner.getByRole("textbox", { name: address, exact: true });
+    const journal = [
+      ["Cash", "Capital"],
+      ["Rent Expense", "Cash"],
+      ["Cash", "Service Revenue"],
+      ["Cash", "Loan Payable"],
+    ];
+    for (const [i, [debit, credit]] of journal.entries()) {
+      const row = i + 2;
+      await cell("E" + row).fill(debit);
+      await cell("G" + row).fill(credit);
+      await cell("F" + row).fill("=D" + row);
+      await cell("H" + row).fill("=D" + row);
+    }
+    await cell("F6").fill("=SUM(F2:F5)");
+    await cell("H6").fill("=SUM(H2:H5)");
+    await cell("F7").fill("=F6-H6");
+    await learner.getByRole("button", { name: "Save draft" }).click();
+    await expect(learner.getByText("Draft saved")).toBeVisible();
+    await learner.reload();
+    await expect(learner.getByText("Draft restored")).toBeVisible();
+    await expect(cell("F6")).toHaveValue("3700");
+    await cell("F7").focus();
+    await expect(cell("F7")).toHaveValue("=F6-H6");
+    const sent = learner.waitForResponse(
+      (response) => response.url().endsWith("/submit") && response.request().method() === "POST",
     );
-    await learner.getByRole("button", { name: "Save Reflection", exact: true }).click();
-    expect((await manualPromise).status()).toBe(200);
-    await expect(learner.getByText("Your work is saved for teacher review.")).toBeVisible();
-
+    await learner.getByRole("button", { name: "Submit for review" }).click();
+    const workbook = await sent;
+    expect(workbook.status()).toBe(200);
+    const receipt = await workbook.json();
+    expect(receipt.review).toEqual({ status: "pending", maxScore: 10 });
+    expect(receipt.validationResult).toBeUndefined();
+    const retry = await learner.request.post(workbook.url(), {
+      headers: { "Idempotency-Key": workbook.request().headers()["idempotency-key"] },
+      data: workbook.request().postDataJSON(),
+    });
+    expect((await retry.json()).attemptId).toBe(receipt.attemptId);
+    expect((await learner.request.get("/api/workbooks/02/04/student")).status()).toBe(403);
     const detailResponse = await page.request.get("/api/teacher/submission-detail", {
       params: { studentId: student.studentId, lessonId: lesson.lesson._id },
     });
@@ -139,7 +158,26 @@ test("student saves graded and manual work; teacher retrieves the saved evidence
     const detail = await detailResponse.json();
     const evidence = detail.phases.flatMap((phase: { evidence: unknown[] }) => phase.evidence);
     expect(JSON.stringify(evidence)).toContain("3,500");
-    expect(JSON.stringify(evidence)).toContain("entry difference remains 0");
+    expect(JSON.stringify(evidence)).toContain("=F6-H6");
+    const grade = { attemptId: receipt.attemptId, decision: "override", score: 9 };
+    expect(
+      (await learner.request.post("/api/teacher/workbook-grades", { data: grade })).status(),
+    ).toBe(403);
+    await page.goto("/teacher/units/2");
+    await page.waitForLoadState("networkidle");
+    const row = page.getByRole("row").filter({ hasText: displayName });
+    await row.getByRole("button").filter({ hasText: "Pending teacher review" }).click();
+    await expect(page.getByRole("heading", { name: "Submitted workbook" })).toBeVisible({
+      timeout: 20000,
+    });
+    if (process.env.BM2_E2E_PROPOSAL === "1")
+      await expect(page.getByRole("button", { name: "Approve preliminary grade" })).toBeVisible();
+    await page.getByLabel("Teacher score").fill("9");
+    await page.getByRole("button", { name: "Save teacher grade" }).click();
+    await expect(page.getByText("Final grade 9 / 10")).toBeVisible();
+    await expect(row).toContainText("9/10");
+    await learner.goto("/student/lesson/unit-2-lesson-1?phase=4");
+    await expect(learner.getByText(/Teacher grade.*9.*10/)).toBeVisible();
     expect(
       (
         await learner.request.get("/api/teacher/submission-detail", {
@@ -147,6 +185,123 @@ test("student saves graded and manual work; teacher retrieves the saved evidence
         })
       ).status(),
     ).toBe(403);
+    const pilot = await client.query(makeFunctionReference<"query">("api:getLessonWithContent"), {
+      slug: "unit-1-lesson-4",
+    });
+    for (const phase of [1, 2])
+      expect((await complete(phase, pilot.lesson._id)).status()).toBe(200);
+    await learner.goto("/student/lesson/unit-1-lesson-4?phase=3");
+    await expect(cell("B2")).toHaveValue("$6,700.00");
+    const codes = ["CA", "CA", "CA", "NA", "CL", "CL", "CL", "CL"];
+    for (const [i, code] of codes.entries()) await cell("C" + (i + 3)).fill(code);
+    for (const row of [13, 14, 15]) await cell("C" + row).fill("E");
+    for (const row of [18, 19, 20, 21])
+      await cell("B" + row).fill("=SUMIF(C2:C15,C" + row + ",B2:B15)");
+    await expect(cell("B25")).toHaveValue("$0.00");
+    await learner.getByRole("button", { name: "Submit Spreadsheet" }).click();
+    await expect
+      .poll(
+        async () => {
+          const response = await learner.request.get("/api/lessons/unit-1-lesson-4/progress");
+          return (await response.json()).phases[2].status;
+        },
+        { timeout: 15000 },
+      )
+      .toBe("completed");
+    await learner.goto("/student/lesson/unit-1-lesson-4?phase=4");
+    for (const [i, code] of [
+      "CA",
+      "CL",
+      "NA",
+      "E",
+      "CA",
+      "NL",
+      "CA",
+      "CL",
+      "E",
+      "CA",
+      "E",
+    ].entries())
+      await cell("C" + (i + 2)).fill(code);
+    for (const row of [14, 15, 16, 17, 18])
+      await cell("B" + row).fill("=SUMIF(C2:C12,C" + row + ",B2:B12)");
+    for (const [i, formula] of ["=B15+B14", "=SUM(B16:B17)", "=B18+B20", "=B19-B21"].entries())
+      await cell("B" + (i + 19)).fill(formula);
+    await cell("B23").fill(
+      "Assets rise by $100. Liabilities and equity stay fixed. The difference increases to $100.",
+    );
+    await learner.getByRole("button", { name: "Save draft" }).click();
+    await expect(learner.getByText("Draft saved")).toBeVisible();
+    await learner.reload();
+    await expect(cell("B22")).toHaveValue("$0.00");
+    await learner.getByRole("button", { name: "Test a change" }).click();
+    await cell("B2").fill("6100");
+    await expect(cell("B2")).toHaveValue("6100");
+    await expect(cell("B22")).toHaveValue("$100.00");
+    await learner.getByRole("button", { name: "Restore workbook" }).click();
+    await expect(cell("B22")).toHaveValue("$0.00");
+    const pilotSubmission = learner.waitForResponse(
+      (r) => r.url().endsWith("/submit") && r.request().method() === "POST",
+    );
+    await learner.getByRole("button", { name: "Submit for review" }).click();
+    const savedPilot = await pilotSubmission;
+    expect(savedPilot.status()).toBe(200);
+    const report = await page.request.get("/api/teacher/submission-detail", {
+      params: { studentId: student.studentId, lessonId: pilot.lesson._id },
+    });
+    const checked = (await report.json()).phases
+      .flatMap((p: { evidence: unknown[] }) => p.evidence)
+      .find((e: { review?: unknown }) => e.review);
+    expect(checked.validationResult.correctCells).toBe(20);
+    expect(checked.review.status).toBe("pending");
+    if (process.env.BM2_E2E_PROPOSAL === "1") {
+      await page.goto("/teacher/units/1");
+      await page.waitForLoadState("networkidle");
+      await row.getByRole("button").filter({ hasText: "Pending teacher review" }).click();
+      await page.getByRole("button", { name: "Approve preliminary grade" }).click();
+      await expect(page.getByText("Teacher approved the preliminary grade.")).toBeVisible();
+      await learner.goto("/student/lesson/unit-1-lesson-4?phase=4");
+      await expect(learner.getByText(/Teacher grade.*10.*10/)).toBeVisible();
+    }
+    // Open the actual project data as the student. Do not read a solution from the server.
+    for (const slug of [
+      "unit-3-lesson-8",
+      "unit-4-lesson-8",
+      "unit-5-lesson-8",
+      "unit-6-lesson-8",
+      "unit-7-lesson-8",
+      "unit-8-lesson-8",
+      "capstone-investor-ready-plan",
+    ]) {
+      const project = await client.query(
+        makeFunctionReference<"query">("api:getLessonWithContent"),
+        { slug },
+      );
+      for (const phase of [1, 2])
+        expect((await complete(phase, project.lesson._id)).status()).toBe(200);
+      await learner.goto("/student/lesson/" + slug + "?phase=3");
+      await expect(learner.getByRole("button", { name: "Submit for review" })).toBeVisible({
+        timeout: 15000,
+      });
+      await expect(learner.getByRole("table")).toBeVisible();
+      await expect(learner.locator("input[type=file], a[download]")).toHaveCount(0);
+    }
+    const sheet = (name: string) => learner.getByRole("button", { name, exact: true }).click();
+    await sheet("Income");
+    await cell("B1").fill("=Inputs!B3*Inputs!B1");
+    await cell("B2").fill("=Inputs!B3*Inputs!B2");
+    await cell("B3").fill("=B1-B2-Inputs!B4-Inputs!B5");
+    await cell("B4").fill("=B3-Inputs!B16");
+    await sheet("Funding");
+    await cell("B2").fill("=Income!B4+Inputs!B16");
+    await learner.getByRole("button", { name: "Save draft" }).click();
+    await expect(learner.getByText("Draft saved")).toBeVisible();
+    await learner.reload();
+    await expect(learner.getByText("Draft restored")).toBeVisible();
+    await sheet("Income");
+    await expect(cell("B4")).toHaveValue("1555");
+    await sheet("Funding");
+    await expect(cell("B2")).toHaveValue("1575");
   } finally {
     await studentContext.close();
   }

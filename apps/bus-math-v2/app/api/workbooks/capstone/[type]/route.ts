@@ -9,7 +9,7 @@ import { getWorkbookAsset } from "@/lib/server/lesson-assets";
  * @param request - The incoming Next.js request with session cookie.
  * @param context - Route params containing the type string.
  * @returns An xlsx file response with appropriate content headers.
- * @throws Returns 400 for invalid type, 403 for teacher-only access violations,
+ * @throws Returns 400 for invalid type, 403 for student requests,
  *   404 if file not found.
  */
 export async function GET(
@@ -30,7 +30,7 @@ export async function GET(
 
   const role = session.role;
 
-  if (type === "teacher" && role !== "teacher" && role !== "admin") {
+  if (role !== "teacher" && role !== "admin") {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
 

@@ -33,7 +33,7 @@ export function Footer() {
   return (
     <SharedFooter
       brandName="Math for Business Operations"
-      brandDescription="An interactive Grade 12 textbook blending applied accounting with Excel automation."
+      brandDescription="Grade 12 students use workbooks in the app to solve accounting problems."
       brandIcon="∑"
       copyright="© 2025 Daniel Bodanske"
       accentColor="oklch(0.43 0.14 157)"

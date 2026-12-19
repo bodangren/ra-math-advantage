@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import PrefacePage from "../../../app/preface/page";
@@ -10,10 +10,6 @@ vi.mock("next/link", () => ({
       {children}
     </a>
   ),
-}));
-
-vi.mock("@/components/activities/quiz/ComprehensionCheck", () => ({
-  ComprehensionCheck: () => <div data-testid="comprehension-check" />,
 }));
 
 vi.mock("@/components/activities/simulations/CashFlowChallenge", () => ({
@@ -40,10 +36,19 @@ describe("PrefacePage", () => {
     expect(screen.getByText("Closing")).toBeInTheDocument();
   });
 
-  it("renders interactive demo components", () => {
+  it("accepts the app workbook and the capstone pitch in the course quiz", () => {
     render(<PrefacePage />);
 
-    expect(screen.getByTestId("comprehension-check")).toBeInTheDocument();
+    for (const name of [
+      "In the Business Math app",
+      "60% formative, 40% summative",
+      "An investor pitch and a linked workbook",
+      "Submit answers",
+    ]) {
+      fireEvent.click(screen.getByRole("button", { name }));
+    }
+    expect(screen.getByText("3/3 correct (100%)")).toBeInTheDocument();
+    expect(screen.getByText(/submit your workbook in the app/i)).toBeInTheDocument();
     expect(screen.getByTestId("cash-flow-challenge")).toBeInTheDocument();
   });
 });

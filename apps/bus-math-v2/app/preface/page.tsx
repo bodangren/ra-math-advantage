@@ -32,11 +32,11 @@ const introQuizActivity: ComprehensionCheckActivity = {
     questions: [
       {
         id: "q1",
-        text: "Which tool will you use most to build models in this course?",
+        text: "Where do you build and submit your workbook?",
         type: "multiple-choice",
-        options: ["Excel", "Python", "Google Slides", "Photoshop"],
-        correctAnswer: "Excel",
-        explanation: "We use Excel for modeling, automation, and dashboards.",
+        options: ["In the Business Math app", "In a slide deck", "In an email", "On paper"],
+        correctAnswer: "In the Business Math app",
+        explanation: "Enter formulas, check your results, and submit your workbook in the app.",
       },
       {
         id: "q2",
@@ -53,16 +53,16 @@ const introQuizActivity: ComprehensionCheckActivity = {
       },
       {
         id: "q3",
-        text: "What is a key deliverable for the Semester 2 capstone?",
+        text: "What will you present in the capstone?",
         type: "multiple-choice",
         options: [
-          "An investor pitch and a linked Excel model",
+          "An investor pitch and a linked workbook",
           "A group poster about history",
           "A coding project in Java",
           "A lab report on chemistry",
         ],
-        correctAnswer: "An investor pitch and a linked Excel model",
-        explanation: "You will present a VC-style pitch and demo a linked workbook.",
+        correctAnswer: "An investor pitch and a linked workbook",
+        explanation: "Use your workbook to show investors how the numbers support your plan.",
       },
     ],
   },
@@ -154,7 +154,7 @@ const valuePillars = [
     number: "01",
     headline: "Build real workbooks",
     detail:
-      "Every unit ends with an Excel artifact you designed, not a worksheet you filled in. Ledgers, dashboards, financial models — all yours.",
+      "Use the assigned data to build a workbook in each unit. Check your formulas before you submit.",
   },
   {
     number: "02",
@@ -190,9 +190,8 @@ export default function PrefacePage() {
             <span style={{ color: "oklch(0.68 0.17 157)" }}>decision tools.</span>
           </h1>
           <p className="text-lg text-white/70 font-body max-w-xl mx-auto">
-            Math for Business Operations is applied accounting with Excel. You build working models,
-            present to real audiences, and finish with a capstone that shows investor-level
-            thinking.
+            Build accounting models in the Business Math app. Use your capstone workbook to explain
+            your business plan to investors.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center pt-2">
             <Link

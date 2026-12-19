@@ -129,8 +129,8 @@ export default async function CapstonePage() {
           </h1>
           <p className="text-lg md:text-xl text-white/75 font-body max-w-4xl mx-auto">
             {data.capstone?.deliverable
-              ? `${data.capstone.deliverable} — every unit artifact fuels a final, linked Excel workbook, business plan, and investor pitch.`
-              : "13 weeks of authentic business modeling where every unit artifact fuels a final, linked Excel workbook, business plan, and investor pitch."}
+              ? `${data.capstone.deliverable} — every unit artifact fuels a final, linked workbook in the app, business plan, and investor pitch.`
+              : "13 weeks of authentic business modeling where every unit artifact fuels a final, linked workbook in the app, business plan, and investor pitch."}
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-4">
             <Link
@@ -216,7 +216,7 @@ export default async function CapstonePage() {
                     )}
                     {unit.excelFocus && (
                       <p className="text-sm text-muted-foreground">
-                        <span className="font-semibold text-foreground">Excel:&nbsp;</span>
+                        <span className="font-semibold text-foreground">Workbook&nbsp;</span>
                         {unit.excelFocus}
                       </p>
                     )}

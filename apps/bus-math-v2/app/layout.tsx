@@ -12,9 +12,9 @@ const defaultUrl = process.env.VERCEL_URL
 
 export const metadata: Metadata = {
   metadataBase: new URL(defaultUrl),
-  title: "Math for Business Operations: Applied Accounting with Excel",
+  title: "Math for Business Operations",
   description:
-    "A comprehensive Grade 12 textbook integrating accounting principles, spreadsheet modeling, and entrepreneurship.",
+    "Build accounting models in the Business Math app. Apply what you learn in eight units to a capstone business plan.",
   authors: [{ name: "Daniel Bodanske" }],
 };
 

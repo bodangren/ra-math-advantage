@@ -24,7 +24,7 @@ export function HeaderSimple() {
       brandFull="Math for Business Operations"
       brandShort="Math for Business"
       brandIcon="∑"
-      brandSubtitle="Applied Accounting · Excel"
+      brandSubtitle="Applied Accounting"
       accentColor="oklch(0.60 0.16 157)"
       bgClassName="bg-forest-dark"
       userMenu={<UserMenu />}

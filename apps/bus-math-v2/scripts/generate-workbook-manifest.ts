@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 
-const PUBLIC_WORKBOOKS_DIR = path.join(process.cwd(), "public", "workbooks");
+const STUDENT_WORKBOOKS_DIR = path.join(process.cwd(), "resources", "student-workbooks");
 const PRIVATE_WORKBOOKS_DIR = path.join(process.cwd(), "resources", "workbooks");
 const OUTPUT_PATH = path.join(process.cwd(), "lib", "workbooks-manifest.json");
 
@@ -14,7 +14,7 @@ interface WorkbookManifest {
 }
 
 /**
- * Scans the public workbooks directory for .xlsx files and builds a manifest
+ * Scans the archived templates for .xlsx files and builds a manifest
  * mapping unit/lesson combinations and capstone files to student/teacher flags.
  *
  * @returns A workbook manifest with version, timestamp, file list, and
@@ -22,11 +22,11 @@ interface WorkbookManifest {
  * @throws {Error} If the workbooks directory does not exist.
  */
 function scanWorkbooks(): WorkbookManifest {
-  if (!fs.existsSync(PUBLIC_WORKBOOKS_DIR)) {
-    throw new Error(`Workbook directory not found: ${PUBLIC_WORKBOOKS_DIR}`);
+  if (!fs.existsSync(STUDENT_WORKBOOKS_DIR)) {
+    throw new Error(`Workbook directory not found: ${STUDENT_WORKBOOKS_DIR}`);
   }
   const files = [
-    ...fs.readdirSync(PUBLIC_WORKBOOKS_DIR),
+    ...fs.readdirSync(STUDENT_WORKBOOKS_DIR),
     ...(fs.existsSync(PRIVATE_WORKBOOKS_DIR) ? fs.readdirSync(PRIVATE_WORKBOOKS_DIR) : []),
   ].filter((f) => f.endsWith(".xlsx"));
 

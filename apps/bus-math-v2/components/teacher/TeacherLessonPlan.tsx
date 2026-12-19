@@ -313,13 +313,13 @@ export function TeacherLessonPlan({
         </CardContent>
       </Card>
 
-      {/* Workbook Materials */}
+      {/* Archived workbook examples */}
       {lessonHasWorkbooks(lesson.unitNumber, lessonNumber) && (
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <FileText className="h-6 w-6 text-primary" />
-              Workbook Materials
+              Archived workbook examples
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -349,22 +349,10 @@ export function TeacherLessonPlan({
                 </Button>
               </div>
             </div>
-            <div className="bg-blue-50 dark:bg-blue-950/10 p-4 rounded-lg border border-blue-200 dark:border-blue-800">
-              <h5 className="font-medium text-blue-800 dark:text-blue-200 mb-2">How-To Guide</h5>
-              <p className="text-sm text-blue-700 dark:text-blue-300">
-                Step-by-step instructions for completing this workbook are available in the lesson
-                phases below.
-              </p>
-            </div>
-            <div className="bg-amber-50 dark:bg-amber-950/10 p-4 rounded-lg border border-amber-200 dark:border-amber-800">
-              <h5 className="font-medium text-amber-800 dark:text-amber-200 mb-2">
-                40-Point Grading Rubric
-              </h5>
-              <p className="text-sm text-amber-700 dark:text-amber-300">
-                This assignment is scored on a 40-point scale. Full rubric details are included in
-                the lesson phases.
-              </p>
-            </div>
+            <p className="text-sm text-muted-foreground">
+              Use these examples for reference. Students work in the app. Review each submission
+              with its assigned criteria in the gradebook.
+            </p>
           </CardContent>
         </Card>
       )}

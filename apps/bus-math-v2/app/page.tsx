@@ -26,9 +26,9 @@ function getConvexClient() {
 const outcomes = [
   {
     number: "01",
-    headline: "Build real Excel models",
+    headline: "Build business models",
     detail:
-      "Ledgers, dashboards, financial statements, amortization schedules — every unit produces a workbook you designed from scratch.",
+      "Use workbooks in the app to record transactions, prepare financial statements, and calculate loan payments.",
   },
   {
     number: "02",

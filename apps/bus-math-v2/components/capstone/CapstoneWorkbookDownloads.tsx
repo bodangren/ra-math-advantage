@@ -5,9 +5,7 @@ import { FileSpreadsheet, Download } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
 
 /**
- * Renders download links for capstone workbooks, showing the teacher workbook only for teachers.
- *
- * @returns Download buttons for capstone Excel workbooks
+ * Open the assigned capstone lesson. Only teachers see the archived example.
  */
 export function CapstoneWorkbookDownloads() {
   const { profile } = useAuth();
@@ -16,11 +14,11 @@ export function CapstoneWorkbookDownloads() {
   return (
     <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-4">
       <Link
-        href="/api/workbooks/capstone/student"
+        href="/student/lesson/capstone-investor-ready-plan"
         className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors"
       >
         <FileSpreadsheet className="h-4 w-4" />
-        Download Investor Workbook
+        Open the capstone lesson
       </Link>
       {isTeacher && (
         <Link
@@ -28,7 +26,7 @@ export function CapstoneWorkbookDownloads() {
           className="inline-flex items-center gap-2 px-4 py-2 bg-secondary text-secondary-foreground rounded-lg text-sm font-medium hover:bg-secondary/90 transition-colors"
         >
           <Download className="h-4 w-4" />
-          Download Teacher Workbook
+          Archived teacher example
         </Link>
       )}
     </div>

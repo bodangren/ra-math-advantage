@@ -1,7 +1,7 @@
 /// <reference types="vite/client" />
 // These imports belong only to server routes. Private workbooks must be inlined
 // in the server bundle, never emitted as public asset URLs.
-const studentWorkbooks = import.meta.glob<string>("../../public/workbooks/*.xlsx", {
+const studentWorkbooks = import.meta.glob<string>("../../resources/student-workbooks/*.xlsx", {
   eager: true,
   import: "default",
   query: "?url&inline",
@@ -27,8 +27,8 @@ export function getWorkbookAsset(
   type: "student" | "teacher",
 ): Uint8Array<ArrayBuffer> | null {
   const source = type === "teacher" ? teacherWorkbooks : studentWorkbooks;
-  const directory = type === "teacher" ? "resources" : "public";
-  return decodeAsset(source[`../../${directory}/workbooks/${name}`]);
+  const directory = type === "teacher" ? "workbooks" : "student-workbooks";
+  return decodeAsset(source[`../../resources/${directory}/${name}`]);
 }
 
 export function getPdfAsset(name: string): Uint8Array<ArrayBuffer> | null {

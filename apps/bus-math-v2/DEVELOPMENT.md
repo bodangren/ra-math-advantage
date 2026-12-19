@@ -18,9 +18,19 @@ Run `npm run typecheck`, `npm run lint`, `CI=true npm test -- --maxWorkers=2`, a
 
 The published curriculum is assembled in `lib/curriculum/published-manifest.ts`. Unit 1 content is in `lib/curriculum/generated/unit1-authored.ts`. Reviewed Units 2-8 instruction is in `lib/curriculum/reviewed-instruction.json`. The capability graph is in `curriculum/skill-graph`.
 
-Student workbooks are in `public/workbooks`. Teacher solutions are in `resources/workbooks`. Never place teacher solutions in `public`. Server routes import resources into the worker bundle. They must not use a local filesystem path at runtime.
+Workbook assignments are in `lib/curriculum/workbooks`. In a starter grid, `null` makes a cell editable. The other values supply locked data. Store linked sheets in a single grid. Each sheet has a name and row count. Use local addresses in student formulas. Use positions in the full grid for rubric cells, targets and changed inputs. The teacher view converts these positions to sheet addresses.
 
-The class and group datasets for Units 2-8 use `Input,Value` columns. Match each input label to the workbook input area. Unit 1 keeps its account, account type, and balance columns. The PDF guides describe the workbook checks and presentation criteria.
+Use `../../node_modules/.bin/tsx scripts/project-business-practice.ts` after a curriculum change. Check the graph and activity tests before seeding.
+
+Archive templates in `resources/student-workbooks` and solutions in `resources/workbooks`. Keep both out of the public directory. Only staff can retrieve the archived templates and source datasets. Students use the data in the assigned grid.
+
+## Workbook review
+
+New accounts that a teacher creates join that teacher's Business Math class. The demo seed creates its own enrollment. For an existing roster, an administrator can run the internal mutation `seed:assignWorkbookRoster` with `teacherUsername` and `studentUsernames`. Use an authenticated administrator identity for the same organization. Check the returned inactive count. The command leaves withdrawn and completed memberships unchanged. Students can save drafts before enrollment. The app requires an active teacher before it records an attempt. A new assignment does not grant access to earlier submissions.
+
+The server checks the submitted formulas with changed inputs. With a configured provider, artificial intelligence proposes a score for each criterion. The teacher can approve the proposal or enter a score. If a proposal is unavailable, the teacher can still enter the grade. The latest submitted attempt determines the current review status. Each submission retains its own evidence and decision. A pending submission can complete the work phase. It cannot grant a grade or mastery.
+
+Run the browser tests on an isolated deployment with demo accounts. The tests create student accounts. Use the default test to verify manual grading. Use `BM2_E2E_PROPOSAL=1` only with a local test provider. Set `OPENROUTER_API_BASE` to the local endpoint. Return one score for each rubric item. Return full credit for the completed Lesson 1.4 and 2.1 examples. The test approves one proposal and replaces the other. The tests do not require a paid provider.
 
 ## Deployment
 
@@ -32,7 +42,7 @@ Curriculum seeding is a separate operation. Select the deployment explicitly. Ve
 
 ## Reviewed curriculum version
 
-The review corrections use version 2 for Units 2–8 and the capstone. Unit 1 Lessons 4–7 and 11 also use version 2. Other Unit 1 lessons retain version 1.
+Units 2–8 and the capstone use version 3. Unit 1 Lessons 4–7 and 11 use version 3. The other Unit 1 lessons use version 2.
 
 The seed preserves existing phase IDs for unchanged content. It rejects a content change under an existing version number. It keeps earlier lesson versions, activity records, submissions, and progress. The current dashboard shows the latest published version. Learners must complete changed tasks in that version. Do not copy old completion records to new assessments. A teacher must review earlier evidence before deciding whether a learner needs an accommodation.
 

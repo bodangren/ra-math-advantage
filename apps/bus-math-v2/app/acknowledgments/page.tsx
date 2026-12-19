@@ -34,7 +34,7 @@ export default function AcknowledgmentsPage() {
       content: [
         {
           heading: "Curriculum Design",
-          text: "This course follows a project-based learning approach that emphasizes authentic business scenarios and practical Excel skills. The curriculum is designed to meet both educational standards and real-world business needs.",
+          text: "Students use workbooks in the app to solve business problems. Each project connects accounting concepts to a business decision.",
         },
         {
           heading: "Technology & Innovation",

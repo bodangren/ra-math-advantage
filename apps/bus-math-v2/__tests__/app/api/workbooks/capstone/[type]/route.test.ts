@@ -62,7 +62,7 @@ describe("GET /api/workbooks/capstone/[type]", () => {
     expect(response.status).toBe(403);
   });
 
-  it("returns 200 with student workbook when student accesses student type", async () => {
+  it("blocks direct student workbook downloads", async () => {
     mockRequireActiveRequestSessionClaims.mockResolvedValue({
       sub: "profile_123",
       username: "student",
@@ -79,13 +79,8 @@ describe("GET /api/workbooks/capstone/[type]", () => {
       buildContext("student"),
     );
 
-    expect(response.status).toBe(200);
-    expect(response.headers.get("Content-Type")).toBe(
-      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-    );
-    expect(response.headers.get("Content-Disposition")).toBe(
-      'attachment; filename="capstone_investor_ready_workbook.xlsx"',
-    );
+    expect(response.status).toBe(403);
+    expect(mockReadFileSync).not.toHaveBeenCalled();
   });
 
   it("returns 200 with teacher workbook when teacher accesses teacher type", async () => {
@@ -118,7 +113,7 @@ describe("GET /api/workbooks/capstone/[type]", () => {
     mockRequireActiveRequestSessionClaims.mockResolvedValue({
       sub: "profile_123",
       username: "student",
-      role: "student",
+      role: "teacher",
       iat: 1,
       exp: 2,
     });

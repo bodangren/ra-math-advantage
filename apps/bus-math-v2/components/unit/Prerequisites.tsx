@@ -96,41 +96,43 @@ export function Prerequisites({ prerequisites, differentiation }: PrerequisitesP
           </CardContent>
         </Card>
 
-        <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="flex items-center gap-2">
-              <Download className="h-5 w-5 text-green-600" />
-              Downloads &amp; Resources
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            {prerequisites.resources.map((resource, index) => (
-              <div
-                key={`resource-${index}`}
-                className="flex items-center justify-between gap-4 rounded border p-2"
-              >
-                <span className="text-sm font-medium">{resource.title}</span>
-                {resource.url ? (
-                  <Button
-                    asChild
-                    variant="outline"
-                    size="sm"
-                    className="h-8"
-                    aria-label={`Open ${resource.title}`}
-                  >
-                    <a href={resource.url} target="_blank" rel="noreferrer">
+        {prerequisites.resources.length > 0 && (
+          <Card>
+            <CardHeader className="pb-3">
+              <CardTitle className="flex items-center gap-2">
+                <Download className="h-5 w-5 text-green-600" />
+                Downloads &amp; Resources
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              {prerequisites.resources.map((resource, index) => (
+                <div
+                  key={`resource-${index}`}
+                  className="flex items-center justify-between gap-4 rounded border p-2"
+                >
+                  <span className="text-sm font-medium">{resource.title}</span>
+                  {resource.url ? (
+                    <Button
+                      asChild
+                      variant="outline"
+                      size="sm"
+                      className="h-8"
+                      aria-label={`Open ${resource.title}`}
+                    >
+                      <a href={resource.url} target="_blank" rel="noreferrer">
+                        {getResourceIcon(resource.type)}
+                      </a>
+                    </Button>
+                  ) : (
+                    <Button variant="outline" size="sm" className="h-8" disabled>
                       {getResourceIcon(resource.type)}
-                    </a>
-                  </Button>
-                ) : (
-                  <Button variant="outline" size="sm" className="h-8" disabled>
-                    {getResourceIcon(resource.type)}
-                  </Button>
-                )}
-              </div>
-            ))}
-          </CardContent>
-        </Card>
+                    </Button>
+                  )}
+                </div>
+              ))}
+            </CardContent>
+          </Card>
+        )}
       </div>
 
       {differentiation ? (

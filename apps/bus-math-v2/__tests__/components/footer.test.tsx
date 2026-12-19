@@ -21,6 +21,7 @@ describe("Footer", () => {
     expect(
       screen.getByRole("heading", { name: /Math for Business Operations/i }),
     ).toBeInTheDocument();
+    expect(screen.getByText(/workbooks in the app/i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Getting Started/i })).toBeInTheDocument();
   });
 });

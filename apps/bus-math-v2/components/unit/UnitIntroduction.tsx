@@ -170,7 +170,7 @@ export function UnitIntroduction({
           <div className="grid gap-6 md:grid-cols-3">
             {[
               { label: "Content Knowledge", items: learningObjectives.content },
-              { label: "Excel Skills", items: learningObjectives.skills },
+              { label: "Spreadsheet Skills", items: learningObjectives.skills },
               { label: "Deliverables", items: learningObjectives.deliverables },
             ].map((section, index) => (
               <div key={`intro-objective-${index}`}>

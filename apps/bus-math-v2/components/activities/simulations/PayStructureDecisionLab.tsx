@@ -197,7 +197,7 @@ function hourlySheet(
     [
       { value: "Input", readOnly: true },
       { value: "Value", readOnly: true },
-      { value: "Excel idea", readOnly: true },
+      { value: "Example formula", readOnly: true },
     ],
     [
       { value: "Week 1 hours", readOnly: true },
@@ -257,7 +257,7 @@ function salarySheet(
     [
       { value: "Item", readOnly: true },
       { value: "Value", readOnly: true },
-      { value: "Excel idea", readOnly: true },
+      { value: "Example formula", readOnly: true },
     ],
     [{ value: "Annual salary", readOnly: true }, { value: inputs.annualSalary }, { value: "" }],
     [
@@ -288,7 +288,7 @@ function commissionSheet(
     [
       { value: "Item", readOnly: true },
       { value: "Value", readOnly: true },
-      { value: "Excel idea", readOnly: true },
+      { value: "Example formula", readOnly: true },
     ],
     [{ value: "Sales", readOnly: true }, { value: inputs.sales }, { value: "" }],
     [
@@ -717,7 +717,7 @@ export function PayStructureDecisionLab({ activity, onSubmit }: PayStructureDeci
           </div>
 
           <div className="space-y-2">
-            <p className="font-semibold text-green-900">See the Excel layout</p>
+            <p className="font-semibold text-green-900">Payroll workbook</p>
             <div className="overflow-x-auto bg-white rounded-lg border border-green-200 p-2">
               {renderSheet()}
             </div>

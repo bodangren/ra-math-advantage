@@ -41,8 +41,8 @@ export function Hero({ stats }: HeroProps) {
             </h1>
 
             <p className="text-lg text-white/65 font-body leading-relaxed max-w-lg">
-              Master accounting principles, spreadsheet modeling, and entrepreneurship through
-              hands-on Excel projects and real-world business applications.
+              Use workbooks in the app to track money, compare costs, and plan a business. Apply
+              what you learn in eight units to your capstone investor pitch.
             </p>
 
             {/* Stats as styled cell-badges */}

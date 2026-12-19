@@ -33,10 +33,10 @@ const DEFAULT_CATEGORIES: PeerCritiqueActivityProps["categories"] = [
   },
   {
     id: "excelSkills",
-    title: "Excel & Technical Skills",
-    description: "Accuracy, formulas, and data storytelling.",
-    prompt: "How effectively did they use Excel?",
-    placeholder: "Comment on formulas, charts, formatting, or automation...",
+    title: "Workbook Skills",
+    description: "Check the formulas and results.",
+    prompt: "Which workbook cells support their conclusion?",
+    placeholder: "Give a cell address and describe what it shows.",
   },
   {
     id: "businessInsight",

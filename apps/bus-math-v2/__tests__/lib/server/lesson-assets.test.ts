@@ -4,6 +4,7 @@ import { getWorkbookAsset, getPdfAsset, getDatasetAsset } from "@/lib/server/les
 
 describe("worker lesson assets", () => {
   it("inlines real student and teacher workbooks into server imports", () => {
+    expect(fs.existsSync("public/workbooks")).toBe(false);
     for (const type of ["student", "teacher"] as const) {
       const content = getWorkbookAsset(`unit_05_lesson_04_${type}.xlsx`, type);
       expect(Array.from(content!.slice(0, 2))).toEqual([80, 75]);

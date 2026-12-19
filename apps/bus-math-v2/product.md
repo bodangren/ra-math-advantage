@@ -25,6 +25,10 @@ Math for Business Operations v2 is a Convex-backed digital textbook for high sch
 - Treat the repository plus seed/publish pipeline as the authoring system.
 - Publish curriculum content to Convex and serve only published versions at runtime.
 
+## Business Math workbook
+
+Students build and submit spreadsheets inside the app. They use assigned data without file import or export. Artificial intelligence (AI) proposes a preliminary grade when a provider is available. The teacher reviews the submission and approves the grade or sets a different score. The teacher can also grade a submission without a proposal. The [workbook scope](../../measure/tracks/graph-node-practice-program_20260907/bm2-workbook-scope.md) defines the course requirements and pilot.
+
 ## Explicitly Deferred
 
 - In-app curriculum authoring or editing
