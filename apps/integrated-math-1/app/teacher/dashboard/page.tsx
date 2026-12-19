@@ -3,6 +3,45 @@ import { TranslationExposureForm } from "@/components/teacher/TranslationExposur
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import type { Id } from "@/convex/_generated/dataModel";
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
+import blueprints from "@/curriculum/skill-graph/blueprints.json";
+import skills from "@/curriculum/skill-graph/nodes.json";
+
+function TranslationPracticePreview() {
+  const blueprint = blueprints.blueprints.find(
+    (item) => item.generatorKey === "1-1-verbal-to-numerical",
+  );
+  const skill = skills.nodes.find((item) => item.id === blueprint?.nodeId);
+  const worked = blueprint?.workedExampleSpec?.rendererProps?.template;
+  const guided = blueprint?.guidedPracticeSpec?.rendererProps?.template;
+  const independent = blueprint?.independentPracticeSpec?.rendererProps?.template;
+  if (!skill || !blueprint || !worked || !guided || !independent) return null;
+
+  return (
+    <details className="mx-auto mt-8 max-w-2xl rounded-panel border p-4 text-left">
+      <summary className="cursor-pointer font-semibold">Preview Lesson 1.1 practice</summary>
+      <div className="mt-3 space-y-2">
+        <p>Skill review · {skill.reviewStatus}</p>
+        <p>Practice review · {blueprint.reviewStatus}</p>
+        <p>
+          Ask which numbers to group before multiplying. This preview does not publish practice or
+          confirm instruction.
+        </p>
+        <ol className="space-y-2">
+          {[
+            ["Worked", worked],
+            ["Guided", guided],
+            ["Independent", independent],
+          ].map(([mode, template]) => (
+            <li key={mode}>
+              <strong>{mode}</strong>
+              <p>{template.replace(": {{blank:expression}}", ".")}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </details>
+  );
+}
 
 export default async function TeacherDashboard() {
   const claims = await requireTeacherSessionClaims("/teacher/dashboard");
@@ -39,6 +78,7 @@ export default async function TeacherDashboard() {
             Back to Home
           </Link>
         </div>
+        <TranslationPracticePreview />
         <TranslationExposureForm candidates={candidates} />
       </div>
     </div>
