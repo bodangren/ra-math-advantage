@@ -24,6 +24,38 @@ function grade(number: number, mode: Mode, answers: Record<string, unknown>) {
 }
 
 describe("Lesson 9.2 trigonometric ratios", () => {
+  it("fixes the triangle scale wherever Example 2 grades an absolute length", () => {
+    const { guided, independent } = lesson92Examples[1];
+    expect(publicLesson11Practice(guided).prompt).toContain("adjacent leg is $15$ units");
+    expect(publicLesson11Practice(independent).prompt).toContain("hypotenuse is $9$ units");
+
+    const correctGuided = {
+      opposite: 8,
+      adjacent: 15,
+      hypotenuse: 17,
+      sine: "8/17",
+      cosine: "15/17",
+      cosecant: "17/8",
+      secant: "17/15",
+      cotangent: "15/8",
+    };
+    expect(grade(2, "guided", correctGuided).score).toBe(8);
+    expect(
+      grade(2, "guided", { ...correctGuided, opposite: 16, adjacent: 30, hypotenuse: 34 }).score,
+    ).toBe(5);
+
+    const correctIndependent = {
+      adjacent: "√65",
+      cosine: "√65/9",
+      tangent: "4/√65",
+      cosecant: "9/4",
+      secant: "9/√65",
+      cotangent: "√65/4",
+    };
+    expect(grade(2, "independent", correctIndependent).score).toBe(6);
+    expect(grade(2, "independent", { ...correctIndependent, adjacent: "2√65" }).score).toBe(5);
+  });
+
   it.each(["guided", "independent"] as const)("grades each %s example", (mode) => {
     for (const example of lesson92Examples) {
       const practice = example[mode];

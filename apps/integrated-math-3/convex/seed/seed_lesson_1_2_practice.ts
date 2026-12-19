@@ -114,6 +114,18 @@ function practiceProps(example: Example, mode: "guided" | "independent") {
   return publicLesson11Practice(example[mode]) as Record<string, unknown>;
 }
 
+// These two wording changes supply the scale of a similar triangle. The scored fields stay the same.
+const lesson92SideLengths = {
+  guided: {
+    previous: String.raw`Use Worksheet #7. In a right triangle, angle $A$ is acute and $\tan A=\frac{8}{15}$. Identify the opposite and adjacent leg lengths from the ratio. Find the hypotenuse. Then find the five remaining trigonometric functions.`,
+    clarified: String.raw`Use Worksheet #7. In a right triangle, angle $A$ is acute and $\tan A=\frac{8}{15}$. The adjacent leg is $15$ units long. Give the opposite and adjacent leg lengths. Find the hypotenuse. Then find the five remaining trigonometric functions.`,
+  },
+  independent: {
+    previous: String.raw`Use Worksheet #10. In a right triangle, angle $B$ is acute and $\sin B=\frac{4}{9}$. Find the other leg. Then find the five remaining trigonometric functions. Give exact values.`,
+    clarified: String.raw`Use Worksheet #10. In a right triangle, angle $B$ is acute and $\sin B=\frac{4}{9}$. The hypotenuse is $9$ units long. Find the adjacent leg. Then find the five remaining trigonometric functions. Give exact values.`,
+  },
+} as const;
+
 async function upsertActivity(
   ctx: MutationCtx,
   example: Example,
@@ -133,20 +145,7 @@ async function upsertActivity(
     mode === "worked"
       ? (workedProps(example) ?? { prompt: example.worked })
       : practiceProps(example, mode);
-  if (matches[0]) {
-    if (
-      matches[0].componentKey !== LESSON11_COMPONENT ||
-      !sameStoredContent(matches[0].props, props) ||
-      matches[0].srsEligible !== false
-    ) {
-      throw new Error(
-        `Lesson ${lessonKey} activity ${stableActivityId} conflicts with authored content`,
-      );
-    }
-    return matches[0]._id;
-  }
-
-  return await ctx.db.insert("activities", {
+  const authored = {
     componentKey: LESSON11_COMPONENT,
     displayName: phaseTitle(mode, example.number),
     description: example.title,
@@ -155,9 +154,38 @@ async function upsertActivity(
     srsEligible: false,
     ...(mode === "worked" ? { learningEvidenceMode: "worked_example" as const } : {}),
     gradingConfig: { autoGrade: mode !== "worked", partialCredit: true },
-    createdAt: now,
-    updatedAt: now,
-  });
+  };
+  const existing = matches[0];
+  if (!existing) {
+    return await ctx.db.insert("activities", { ...authored, createdAt: now, updatedAt: now });
+  }
+  if (
+    existing.componentKey === LESSON11_COMPONENT &&
+    existing.srsEligible === false &&
+    sameStoredContent(existing.props, props)
+  ) {
+    return existing._id;
+  }
+  if (lessonKey === "9.2" && example.number === 2 && mode !== "worked") {
+    const { previous, clarified } = lesson92SideLengths[mode];
+    const {
+      _id,
+      _creationTime,
+      createdAt: _createdAt,
+      updatedAt: _updatedAt,
+      ...stored
+    } = existing;
+    if (
+      props.prompt === clarified &&
+      sameStoredContent(stored, { ...authored, props: { ...props, prompt: previous } })
+    ) {
+      await ctx.db.patch(_id, { props, updatedAt: now });
+      return _id;
+    }
+  }
+  throw new Error(
+    `Lesson ${lessonKey} activity ${stableActivityId} conflicts with authored content`,
+  );
 }
 
 /** Add a published v2 that preserves v1 phases and expands its five Worked phases. */
