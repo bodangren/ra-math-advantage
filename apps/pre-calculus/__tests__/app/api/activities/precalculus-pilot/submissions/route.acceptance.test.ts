@@ -26,7 +26,7 @@ const SERVER_SUBMISSION_ID = "activity_submissions:server-owned-precalc-pilot";
 const SERVER_PILOT_ACTIVITY_ID = `${PRECALCULUS_PILOT_NODE_ID}.guided_practice`;
 const SERVER_INDEPENDENT_ACTIVITY_ID = `${PRECALCULUS_PILOT_NODE_ID}.independent_practice`;
 const CREATE_IDEMPOTENCY_KEY = "precalc-pilot-create-key";
-const LONG_OPAQUE_KEY = `opaque-key-${"x".repeat(257)}`;
+const LONG_OPAQUE_KEY = "opaque-key-".padEnd(256, "x");
 const SAFE_SERVER_FEEDBACK = "3/3 interval classifications matched the server rubric.";
 const SEED_TWO = generateTopic11IntervalGraph(2);
 const SEED_TWO_ANSWERS = {
@@ -106,7 +106,7 @@ describe("POST /api/activities/precalculus-pilot/submissions", () => {
     mocks.fetchInternalMutation.mockResolvedValue(SERVER_OWNED_RESULT);
   });
 
-  it("accepts a long opaque key with the student-only gate and server-owned Topic 1.1 rubric", async () => {
+  it("accepts a 256-character opaque key with the student-only gate and server-owned Topic 1.1 rubric", async () => {
     const POST = await loadPost();
     const request = makeRequest(RAW_ENVELOPE, LONG_OPAQUE_KEY);
 
@@ -190,6 +190,13 @@ describe("POST /api/activities/precalculus-pilot/submissions", () => {
     const response = await POST(makeRequest(body));
 
     expect(response.status).toBe(400);
+    expect(mocks.fetchInternalMutation).not.toHaveBeenCalled();
+  });
+
+  it("rejects a 257-character key without sending it to the writer", async () => {
+    const POST = await loadPost();
+    const result = await POST(makeRequest(RAW_ENVELOPE, LONG_OPAQUE_KEY + "x"));
+    expect(result.status).toBe(400);
     expect(mocks.fetchInternalMutation).not.toHaveBeenCalled();
   });
 
@@ -279,7 +286,7 @@ describe("POST /api/activities/precalculus-pilot/submissions", () => {
     );
   });
 
-  it("maps a producer error that only contains idempotency_conflict to safe HTTP 500", async () => {
+  it("maps a wrapped idempotency_conflict to a safe HTTP 409", async () => {
     const POST = await loadPost();
     mocks.fetchInternalMutation.mockRejectedValueOnce(
       new Error("upstream idempotency_conflict diagnostic"),
@@ -287,6 +294,16 @@ describe("POST /api/activities/precalculus-pilot/submissions", () => {
 
     const response = await POST(makeRequest(RAW_ENVELOPE));
 
+    expect(response.status).toBe(409);
+    await expect(response.json()).resolves.toEqual({
+      error: "Idempotency key was already used for a different submission",
+    });
+  });
+
+  it("does not expose an unrelated producer error", async () => {
+    const POST = await loadPost();
+    mocks.fetchInternalMutation.mockRejectedValueOnce(new Error("upstream error detail"));
+    const response = await POST(makeRequest(RAW_ENVELOPE));
     expect(response.status).toBe(500);
     await expect(response.json()).resolves.toEqual({ error: "Unable to create submission" });
   });

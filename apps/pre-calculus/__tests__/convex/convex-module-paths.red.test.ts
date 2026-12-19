@@ -49,13 +49,18 @@ describe("AP Precalculus Convex deployment module paths", () => {
       'import type * as learningEvidence from "../learningEvidence.js";',
     );
     expect(generatedApi).toContain("  learningEvidence: typeof learningEvidence;");
+    expect(generatedApi).toContain(
+      'import type * as selectedLearningEvidence from "../selectedLearningEvidence.js";',
+    );
+    expect(generatedApi).toContain("  selectedLearningEvidence: typeof selectedLearningEvidence;");
     expect(generatedApi).not.toContain("learning-evidence");
   });
 
-  it("uses only the generated internal.learningEvidence.submit reference in the public evidence route", async () => {
+  it("uses the generated submission router in the public evidence route", async () => {
     const routeSource = await readFile(EVIDENCE_ROUTE_PATH, "utf8");
 
-    expect(routeSource).toContain("internal.learningEvidence.submit");
+    expect(routeSource).toContain("internal.selectedLearningEvidence.submitRouted");
+    expect(routeSource).not.toContain("internal.learningEvidence.submit");
     expect(routeSource).not.toContain("internalApi['learning-evidence']");
     expect(routeSource).not.toContain("'learning-evidence'?:");
     expect(routeSource).not.toContain("?? internalApi");
