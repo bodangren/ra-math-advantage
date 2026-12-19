@@ -51200,6 +51200,7 @@
                   esc(b) +
                   "</span></summary><dl>" +
                   (c === "All courses" || c === "IM1" ? moduleThreePractice(id, r) : "") +
+                  (c === "All courses" || c === "APPC" ? topicOnePractice(id, r) : "") +
                   Object.entries(r)
                     .filter(([k, v]) => v)
                     .map(
@@ -51288,6 +51289,39 @@
         '<a href="../output/pdf/im1-module-3-teacher.pdf#page=' +
         page +
         '" target="_blank" rel="noopener">Teacher key</a></dd>'
+      );
+    }
+    function topicOnePractice(id, row) {
+      const reference =
+        id === "lessons"
+          ? row.Lesson
+          : id === "objectives"
+            ? row.Objective
+            : id === "skills"
+              ? row["Review row"]
+              : "";
+      const transfer =
+        "Task B. Check whether the student can sketch a continuous model after the IM1 task. Check changes in rate separately.";
+      const compare = "Task A. Compare input and output values on each interval.";
+      const construct =
+        "Task B. Draw a graph from the description of a continuous physical process.";
+      const focus = {
+        "IM1.3.6": transfer,
+        "APPC.1.1": compare + " " + construct,
+        "IM1-M03-O15": transfer,
+        "APPC-1.1.A": compare,
+        "APPC-1.1.B": construct,
+        42: transfer,
+        856: "Task A. Check the intervals of increase, decrease and constant output. This is one component of the task.",
+        857: "Task B. Check graph construction here. Check graph selection separately.",
+      }[reference];
+      if (!focus) return "";
+      return (
+        "<dt>AP Precalculus practice</dt><dd data-appc-packet>Topic 1.1 · Manual review. " +
+        esc(focus) +
+        " Use page 1 for the Worked example and Guided practice. Use page 2 for Independent practice. Use page 3 after review. No automatic credit.<br>" +
+        '<a href="../output/pdf/appc-topic-1-1-student.pdf#page=1" target="_blank" rel="noopener">Student pages</a> · ' +
+        '<a href="../output/pdf/appc-topic-1-1-teacher.pdf#page=1" target="_blank" rel="noopener">Teacher key</a></dd>'
       );
     }
     function conditionalAdvice(target) {

@@ -574,6 +574,62 @@ test("reject invalid IM3 fields and conflicting attempts before showing decision
   assert.match(await page.locator("#im3-message").innerText(), /earlier cutoff must precede/i);
 });
 
+test("locate AP Precalculus Topic 1.1 tasks for manual review", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 820 } });
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  page.setDefaultTimeout(3000);
+  const original = await page.evaluate(() => JSON.stringify(db));
+  const open = async (tab) => page.getByRole("button", { name: tab, exact: true }).click();
+  const panel = page.locator("#list [data-appc-packet]");
+  async function find(query, expected) {
+    await page.fill("#search", query);
+    assert.equal(await panel.count(), 1, query);
+    await panel.locator("xpath=ancestor::details/summary").click();
+    const text = await panel.innerText();
+    assert.match(text, expected);
+    assert.match(text, /manual review/i);
+    assert.match(text, /no automatic credit/i);
+    assert.match(text, /page 1.*worked.*guided.*page 2.*independent.*page 3.*after review/is);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+  await open("Lessons");
+  await find("IM1.3.6", /Task B.*continuous/i);
+  await find("APPC.1.1", /Task A.*interval.*Task B.*graph/i);
+  const files = [];
+  for (const [kind, label] of [
+    ["student", "Student pages"],
+    ["teacher", "Teacher key"],
+  ]) {
+    const href = await panel.getByRole("link", { name: label }).getAttribute("href");
+    const path = new URL(href, page.url());
+    assert.equal(path.hash, "#page=1");
+    assert.ok(path.pathname.endsWith("/output/pdf/appc-topic-1-1-" + kind + ".pdf"));
+    files.push(path);
+  }
+  await open("Objectives");
+  await find("IM1-M03-O15", /Task B.*continuous/i);
+  await find("APPC-1.1.A", /Task A.*interval/i);
+  await find("APPC-1.1.B", /Task B.*graph.*continuous/i);
+  await page.fill("#search", "IM1-M03-O16");
+  assert.equal(await panel.count(), 0);
+  await open("Skills");
+  await find("856", /Task A.*component/i);
+  await find("857", /Task B.*select.*separately/i);
+  await find("42", /Task B.*rate/i);
+  assert.equal(await page.locator("[data-packet]").count(), 1);
+  await page.selectOption("#course", "IM1");
+  assert.equal(await panel.count(), 0);
+  await page.selectOption("#course", "APPC");
+  assert.equal(await panel.count(), 1);
+  assert.equal(await page.locator("[data-packet]").count(), 0);
+  await page.fill("#search", "855");
+  assert.equal(await panel.count(), 0);
+  assert.equal(await page.evaluate(() => JSON.stringify(db)), original);
+  for (const file of files) assert.equal(readFileSync(file).subarray(0, 5).toString(), "%PDF-");
+});
+
 test("locate Module 3 tasks without granting wider credit", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
