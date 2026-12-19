@@ -41,7 +41,32 @@ async function renderReload(componentKey: "step-by-step-solver" | "comprehension
       id: "activity",
       sequenceOrder: 2,
       sectionType: "activity",
-      content: { activityId: "activities:saved", componentKey },
+      content: {
+        activityId: "activities:saved",
+        componentKey,
+        ...(componentKey === "comprehension-quiz"
+          ? {
+              activityProps: {
+                questions: [
+                  {
+                    id: "q1",
+                    type: "multiple_choice",
+                    prompt: "Vertical asymptote for 1/(x-3)",
+                    options: ["x = 3", "y = 3"],
+                    correctAnswer: "x = 3",
+                  },
+                  {
+                    id: "q2",
+                    type: "multiple_choice",
+                    prompt: "Shape of the graph of 1/x",
+                    options: ["Parabola", "Hyperbola"],
+                    correctAnswer: "Hyperbola",
+                  },
+                ],
+              },
+            }
+          : {}),
+      },
     },
   ];
   vi.mocked(fetchInternalQuery).mockResolvedValue({
@@ -65,6 +90,60 @@ async function renderReload(componentKey: "step-by-step-solver" | "comprehension
 }
 
 describe("reload with a saved activity", () => {
+  it("shows an unavailable activity instead of completing a section with no activity ID", async () => {
+    const { fetchInternalQuery } = await import("@/lib/convex/server");
+    vi.mocked(fetchInternalQuery).mockResolvedValue({
+      lessonTitle: "Lesson",
+      unitNumber: 1,
+      lessonNumber: 4,
+      phases: [
+        {
+          phaseId: "first",
+          phaseNumber: 1,
+          phaseType: "explore",
+          status: "available",
+          sections: [
+            {
+              id: "missing",
+              sequenceOrder: 2,
+              sectionType: "activity",
+              content: { componentKey: "step-by-step-solver" },
+            },
+          ],
+        },
+      ],
+    });
+    render(
+      await StudentLessonPage({ params: Promise.resolve({ lessonSlug: "module-1-lesson-4" }) }),
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent("This activity is unavailable.");
+    expect(screen.getByRole("button", { name: "Mark Complete" })).toBeDisabled();
+  });
+  it("shows the quiz result only after a successful retry and keeps both answers if saving fails", async () => {
+    const save = vi.mocked(submitActivity).mockReset();
+    save
+      .mockResolvedValueOnce({ success: false, error: "offline" })
+      .mockResolvedValueOnce({ success: true, submissionId: "saved", score: 2, maxScore: 2 });
+    await renderReload("comprehension-quiz", 1);
+    fireEvent.click(await screen.findByRole("radio", { name: "x = 3" }, { timeout: 5000 }));
+    fireEvent.click(screen.getByRole("radio", { name: "Hyperbola" }));
+    const submit = screen.getByRole("button", { name: "Submit All Answers" });
+    fireEvent.click(submit);
+    expect(submit).toBeDisabled();
+    expect(await screen.findByRole("alert")).toHaveTextContent("Try again");
+    expect(screen.getByText(/Saved score 1 of 2/)).toBeInTheDocument();
+    expect(screen.queryByText(/100%/)).not.toBeInTheDocument();
+    expect(screen.getByRole("radio", { name: "Hyperbola" })).toHaveAttribute(
+      "aria-checked",
+      "true",
+    );
+    fireEvent.click(submit);
+    expect(await screen.findByText(/All 2 answers are right/)).toBeVisible();
+    expect(save).toHaveBeenCalledTimes(2);
+    expect(save.mock.calls[1][0].idempotencyKey).toBe(save.mock.calls[0][0].idempotencyKey);
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(screen.queryByText(/Saved score 1 of 2/)).not.toBeInTheDocument();
+  });
   it.each(["step-by-step-solver", "comprehension-quiz"] as const)(
     "enables phase completion and prevents resubmitting the restored %s",
     async (componentKey) => {

@@ -19,7 +19,7 @@ export interface ComprehensionQuizProps {
   activityId: string;
   mode: "teaching" | "guided" | "practice";
   questions: Question[];
-  onSubmit?: (payload: unknown) => void;
+  onSubmit?: (payload: unknown) => unknown;
   onComplete?: () => void;
 }
 
@@ -28,7 +28,7 @@ interface QuizState {
   retryCounts: Record<string, number>;
   currentQuestionIndex: number;
   feedbackShown: Record<string, boolean>;
-  submitted: boolean;
+  saving: boolean;
 }
 
 /**
@@ -48,9 +48,10 @@ export function ComprehensionQuiz({
     retryCounts: {},
     currentQuestionIndex: 0,
     feedbackShown: {},
-    submitted: false,
+    saving: false,
   });
   const [submitFeedback, setSubmitFeedback] = useState("");
+  const [saveFailed, setSaveFailed] = useState(false);
 
   const MAX_RETRIES = 1;
 
@@ -68,6 +69,8 @@ export function ComprehensionQuiz({
   };
 
   const handleAnswer = (questionId: string, answer: string | string[]) => {
+    if (state.saving) return;
+    setSubmitFeedback("");
     const question = questions.find((q) => q.id === questionId);
 
     if (mode === "guided" && question) {
@@ -93,7 +96,8 @@ export function ComprehensionQuiz({
     }
   };
 
-  const handlePracticeSubmit = () => {
+  const handlePracticeSubmit = async () => {
+    if (state.saving) return;
     const answers: Record<string, unknown> = {};
     const parts = questions.map((q) => {
       const answer = state.answers[q.id];
@@ -110,11 +114,6 @@ export function ComprehensionQuiz({
 
     const correctCount = parts.filter((p) => p.isCorrect).length;
     const score = questions.length > 0 ? Math.round((correctCount / questions.length) * 100) : 0;
-    setSubmitFeedback(
-      correctCount === questions.length
-        ? `Correct! All ${questions.length} answers are right (${score}%).`
-        : `Incorrect — ${correctCount} of ${questions.length} correct (${score}%).`,
-    );
 
     const envelope = buildPracticeSubmissionEnvelope({
       activityId,
@@ -127,7 +126,22 @@ export function ComprehensionQuiz({
       analytics: { score, totalQuestions: questions.length, correctCount },
     });
 
-    onSubmit?.(envelope);
+    setSaveFailed(false);
+    setSubmitFeedback("");
+    setState((prev) => ({ ...prev, saving: true }));
+    try {
+      await onSubmit?.(envelope);
+    } catch {
+      setSaveFailed(true);
+      return;
+    } finally {
+      setState((prev) => ({ ...prev, saving: false }));
+    }
+    setSubmitFeedback(
+      correctCount === questions.length
+        ? `Correct! All ${questions.length} answers are right (${score}%).`
+        : `Incorrect — ${correctCount} of ${questions.length} correct (${score}%).`,
+    );
     onComplete?.();
   };
 
@@ -140,7 +154,7 @@ export function ComprehensionQuiz({
             question={question}
             selectedAnswer={state.answers[question.id] as string | undefined}
             onAnswer={(answer) => handleAnswer(question.id, answer)}
-            disabled={mode === "teaching"}
+            disabled={mode === "teaching" || state.saving}
             showCorrect={mode === "teaching"}
             feedbackShown={state.feedbackShown[question.id]}
           />
@@ -153,7 +167,7 @@ export function ComprehensionQuiz({
             question={question}
             selectedAnswer={state.answers[question.id] as string | undefined}
             onAnswer={(answer) => handleAnswer(question.id, answer)}
-            disabled={mode === "teaching"}
+            disabled={mode === "teaching" || state.saving}
             showCorrect={mode === "teaching"}
             feedbackShown={state.feedbackShown[question.id]}
           />
@@ -166,7 +180,7 @@ export function ComprehensionQuiz({
             question={question}
             value={(state.answers[question.id] as string) || ""}
             onChange={(value) => handleAnswer(question.id, value)}
-            disabled={mode === "teaching"}
+            disabled={mode === "teaching" || state.saving}
             showCorrect={mode === "teaching"}
             feedbackShown={state.feedbackShown[question.id]}
           />
@@ -179,7 +193,7 @@ export function ComprehensionQuiz({
             question={question}
             selectedAnswers={(state.answers[question.id] as string[]) || []}
             onAnswer={(answers) => handleAnswer(question.id, answers)}
-            disabled={mode === "teaching"}
+            disabled={mode === "teaching" || state.saving}
             showCorrect={mode === "teaching"}
             feedbackShown={state.feedbackShown[question.id]}
           />
@@ -296,9 +310,10 @@ export function ComprehensionQuiz({
       <div className="space-y-8 p-4">
         <h2 className="text-xl font-bold">Comprehension Quiz</h2>
         {/* Always-present polite live region for submit feedback (a11y) */}
-        <div role="status" aria-live="polite" className="sr-only">
-          {submitFeedback}
+        <div role="status" aria-live="polite">
+          {state.saving ? "Saving answers…" : submitFeedback}
         </div>
+        {saveFailed && <p role="alert">The quiz could not confirm the save. Try again.</p>}
         <div className="space-y-6">
           {questions.map((q, i) => (
             <div key={q.id} className="border rounded-lg p-4">
@@ -312,7 +327,7 @@ export function ComprehensionQuiz({
         <button
           type="submit"
           onClick={handlePracticeSubmit}
-          disabled={!allAnswered}
+          disabled={!allAnswered || state.saving}
           className="px-6 py-2 min-h-[44px] min-w-[44px] bg-primary text-primary-foreground rounded-md disabled:opacity-50"
         >
           Submit All Answers

@@ -240,6 +240,7 @@ function SectionBlock({
 
     case "activity": {
       const activityId = section.content.activityId as string;
+      if (!activityId) return <p role="alert">This activity is unavailable.</p>;
       if (
         lessonId === "module-1-lesson-6" &&
         phaseType === "discourse" &&

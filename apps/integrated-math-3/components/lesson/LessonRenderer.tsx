@@ -285,10 +285,12 @@ export function LessonRenderer({
     const quadraticSaved =
       visibleQuadraticFormulaAttempt?.state === "saved-awaiting-details" ||
       visibleQuadraticFormulaAttempt?.state === "final";
-    return requiredActivityIds.every((id) =>
-      id === selectedQfActivityId
-        ? quadraticSaved
-        : completedActivities.has(id) || id === savedActivity?.activityId,
+    return requiredActivityIds.every(
+      (id) =>
+        !!id &&
+        (id === selectedQfActivityId
+          ? quadraticSaved
+          : completedActivities.has(id) || id === savedActivity?.activityId),
     );
   }, [
     requiredActivityIds,
@@ -741,7 +743,8 @@ export function LessonRenderer({
               sections={activePhase.sections.flatMap<PhaseSection>((section) => {
                 if (
                   section.sectionType !== "activity" ||
-                  section.content.activityId !== savedActivity?.activityId ||
+                  !savedActivity ||
+                  section.content.activityId !== savedActivity.activityId ||
                   completedActivities.has(savedActivity.activityId)
                 ) {
                   return [section];

@@ -31,10 +31,6 @@ export function ComprehensionQuizActivity({
   onComplete,
   questions,
 }: ActivityComponentProps) {
-  const handleSubmit = (payload: unknown) => {
-    onSubmit?.(payload);
-  };
-
   const resolvedQuestions = questions ?? [
     {
       id: "q1",
@@ -76,7 +72,7 @@ export function ComprehensionQuizActivity({
         activityId={activityId}
         mode={mode}
         questions={resolvedQuestions}
-        onSubmit={handleSubmit}
+        onSubmit={onSubmit}
         onComplete={onComplete}
       />
     </div>
