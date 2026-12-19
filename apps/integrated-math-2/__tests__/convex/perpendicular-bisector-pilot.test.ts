@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { nodeId, generatePerpendicularBisector } from "@/lib/practice/perpendicular-bisector";
 import {
   getApprovedPilotHandler,
+  submitBoundedPracticeHandler,
   recordTeacherExposureHandler,
   submitPilotHandler,
 } from "@/convex/activities";
@@ -301,7 +302,7 @@ describe("IM2 perpendicular-bisector pilot", () => {
       submitPilotHandler(t.ctx as never, { ...t.args, rawResponse: "99" } as never, approved),
     ).rejects.toThrow("idempotency_conflict");
   });
-  it("stores a wrong attempt before a corrected attempt and creates evidence only for the correction", async () => {
+  it("keeps the missed attempt and the unassisted correction as separate evidence", async () => {
     const t = runtime();
     t.tables.learning_evidence.push({
       _id: "teacher-evidence",
@@ -430,6 +431,39 @@ describe("IM2 real pilot evidence flow", () => {
         approved,
       ),
     ).rejects.toThrow("idempotency_conflict");
+    const assisted = {
+      ...independentArgs,
+      rawResponse: "4",
+      hintsUsed: 1,
+      idempotencyKey: "after-distance-review",
+    };
+    const beforeHelp = structuredClone(t.tables.srs_cards);
+    const afterHelp = await submitBoundedPracticeHandler(
+      t.ctx as never,
+      assisted as never,
+      approved,
+    );
+    expect(afterHelp).toMatchObject({ score: 1, maxScore: 1, evidencePersisted: false });
+    expect(await submitBoundedPracticeHandler(t.ctx as never, assisted as never, approved)).toEqual(
+      afterHelp,
+    );
+    await expect(
+      submitBoundedPracticeHandler(
+        t.ctx as never,
+        { ...assisted, hintsUsed: 0 } as never,
+        approved,
+      ),
+    ).rejects.toThrow("idempotency_conflict");
+    expect(t.tables.activity_submissions.at(-1)).toMatchObject({
+      attemptOrdinal: 2,
+      submissionData: { hintsUsed: 1 },
+    });
+    expect(t.tables.srs_cards).toEqual(beforeHelp);
+    expect(t.tables.srs_review_log).toHaveLength(1);
+    expect(t.tables.learning_evidence).toHaveLength(2);
+    expect(
+      await getApprovedPilotHandler(t.ctx as never, "student" as never, approved),
+    ).toHaveLength(3);
     const correctArgs = {
       ...independentArgs,
       rawResponse: "4",
@@ -440,7 +474,7 @@ describe("IM2 real pilot evidence flow", () => {
     expect(await submitPilotHandler(t.ctx as never, correctArgs as never, approved)).toEqual(
       correct,
     );
-    expect(t.tables.activity_submissions).toHaveLength(4);
+    expect(t.tables.activity_submissions).toHaveLength(5);
     expect(t.tables.learning_evidence.map((row) => row.origin)).toEqual([
       "teacher_led",
       "mastery_advantage",

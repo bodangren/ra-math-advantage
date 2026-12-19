@@ -49,6 +49,12 @@ describe("IM2 activity submission route", () => {
     });
   });
 
+  it("passes an assisted retry to the grader with the help count intact", async () => {
+    const body = { ...validBody, hintsUsed: 1 };
+    expect((await POST(request(body), context)).status).toBe(200);
+    expect(mocks.mutate).toHaveBeenCalledWith("submit-bounded", expect.objectContaining(body));
+  });
+
   it.each([
     [{ ...validBody, userId: "forged-student" }, "retry-key"],
     [{ ...validBody, extra: true }, "retry-key"],
