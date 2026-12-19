@@ -1,7 +1,12 @@
 import { describe, expect, it, vi } from "vitest";
 
+import { getGenerator } from "@math-platform/math-content/knowledge-space";
+import { toConvexActivityId } from "@math-platform/practice-core/contract";
+
 import type { MutationCtx } from "@/convex/_generated/server";
 import { createIm3ServerOwnedSubmissionHandler } from "@/convex/learningEvidence";
+import { buildIm3PilotSeedDocuments } from "@/convex/seed/seed_lesson_1_1";
+import { gradeServerOwnedSubmission } from "@/lib/activities/server-grading";
 import {
   IM3_MASTERY_ADVANTAGE_ACTIVITY_ID,
   IM3_PILOT_NODE,
@@ -10,7 +15,8 @@ import {
 const LEARNER_ID = "profiles:large-attempt-history";
 const ACTIVITY_ID = "activities:large-attempt-history";
 const SUBMISSION_ID = "activity_submissions:attempt-1001";
-const MASTERY_ACTIVITY_ID = `${IM3_PILOT_NODE}.independent_practice`;
+const SUBMITTED_AT = "2026-08-19T10:00:00.000Z";
+const SUBMISSION_ATTEMPT_ORDINAL = 1001;
 
 type Row = Record<string, unknown> & { _id: string };
 
@@ -35,16 +41,44 @@ function createContext() {
       learnerId: LEARNER_ID,
       contractVersion: "learning-evidence.v1",
       nodeId: IM3_PILOT_NODE,
-      activityId: MASTERY_ACTIVITY_ID,
+      activityId: IM3_MASTERY_ADVANTAGE_ACTIVITY_ID,
       attemptOrdinal,
       origin: "mastery_advantage",
       mode: "independent_practice",
       occurredAt: Date.parse("2026-08-19T09:00:00.000Z") + attemptOrdinal,
-      gradedEvidence: { isCorrect: false, score: 0, maxScore: 6 },
+      gradedEvidence: { isCorrect: false, score: 0, maxScore: 2 },
       idempotencyKey: `im3-large-history-mastery-${attemptOrdinal}`,
       createdAt: attemptOrdinal,
     };
   });
+  const activity = {
+    _id: ACTIVITY_ID,
+    ...buildIm3PilotSeedDocuments(ACTIVITY_ID as never, 0).activity,
+    srsEligible: true,
+    approval: { status: "approved" as const },
+  };
+  const correctPoints = getGenerator("quadratic-graph-analysis").generate({
+    nodeId: IM3_PILOT_NODE,
+    seed: 0,
+    difficulty: 0.5,
+  }).expectedAnswer.table_values as Array<{ x: number; y: number }>;
+  const incorrectTable = correctPoints.map(({ x, y }) => ({ x, y: y + 1 }));
+  const grade = gradeServerOwnedSubmission(
+    { id: ACTIVITY_ID, ...activity },
+    {
+      contractVersion: "practice.v1",
+      activityId: toConvexActivityId(ACTIVITY_ID),
+      mode: "independent_practice",
+      status: "submitted",
+      attemptNumber: SUBMISSION_ATTEMPT_ORDINAL,
+      submittedAt: SUBMITTED_AT,
+      answers: { table_values: incorrectTable, placed_points: [] },
+      parts: [
+        { partId: "table_values", rawAnswer: incorrectTable },
+        { partId: "placed_points", rawAnswer: [] },
+      ],
+    },
+  );
   const rows: Record<string, Row[]> = {
     learning_evidence: [teacherExposure, ...acceptedMasteryAttempts],
     learning_evidence_receipts: [],
@@ -53,34 +87,13 @@ function createContext() {
         _id: SUBMISSION_ID,
         userId: LEARNER_ID,
         activityId: ACTIVITY_ID,
-        masteryContractVersion: "learning-evidence.v1",
-        attemptOrdinal: 1001,
-        submissionData: {
-          contractVersion: "practice.v1",
-          activityId: MASTERY_ACTIVITY_ID,
-          mode: "independent_practice",
-          status: "graded",
-          attemptNumber: 1001,
-          submittedAt: "2026-08-19T10:00:00.000Z",
-          answers: {},
-          parts: [],
-        },
-        score: 0,
-        maxScore: 6,
-        submittedAt: Date.parse("2026-08-19T10:00:00.000Z"),
+        attemptOrdinal: SUBMISSION_ATTEMPT_ORDINAL,
+        ...grade,
+        submittedAt: Date.parse(SUBMITTED_AT),
         gradedAt: Date.parse("2026-08-19T10:01:00.000Z"),
       },
     ],
-    activities: [
-      {
-        _id: ACTIVITY_ID,
-        stableActivityId: IM3_MASTERY_ADVANTAGE_ACTIVITY_ID,
-        masteryNodeId: IM3_PILOT_NODE,
-        componentKey: "graphing-explorer",
-        srsEligible: true,
-        learningEvidenceMode: "independent_practice",
-      },
-    ],
+    activities: [activity],
   };
   const inserts: string[] = [];
 

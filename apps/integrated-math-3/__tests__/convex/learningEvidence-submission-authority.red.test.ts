@@ -3,11 +3,16 @@ import { describe, expect, it, vi } from "vitest";
 import type { LearningEvidenceV1 } from "@math-platform/practice-core";
 import { getGenerator } from "@math-platform/math-content/knowledge-space";
 
-import { createIm3SubmissionLearningEvidenceHandler } from "@/convex/learningEvidence";
+import {
+  createIm3SubmissionLearningEvidenceHandler,
+  type Im3ActivitySubmission,
+} from "@/convex/learningEvidence";
 import {
   buildIm3DomainRangeGuidedSeed2Documents,
   buildIm3DomainRangeIndependentSeed2Documents,
   buildIm3GraphIndependentSeed2Documents,
+  buildIm3GuidedPilotSeedDocuments,
+  buildIm3PilotSeedDocuments,
   buildIm3ProfitMaximumGuidedSeedDocuments,
   buildIm3ProfitMaximumIndependentSeedDocuments,
   buildIm3ProfitModelIndependentSeedDocuments,
@@ -138,11 +143,10 @@ type ActivitySubmission = {
   submissionId: string;
   userId: string;
   activityId: string;
-  activity: {
+  activity: NonNullable<Im3ActivitySubmission["activity"]> & {
     stableActivityId: string;
     masteryNodeId: string;
     componentKey: string;
-    learningEvidenceMode?: "worked_example";
     srsEligible: boolean;
   };
   masteryContractVersion: "learning-evidence.v1";
@@ -310,23 +314,22 @@ function makeSubmission(overrides: Partial<ActivitySubmission> = {}): ActivitySu
     userId: LEARNER_ID,
     activityId: PILOT_ACTIVITY_DOCUMENT_ID,
     activity: {
-      stableActivityId: PILOT_STABLE_ACTIVITY_ID,
-      masteryNodeId: PILOT_NODE_ID,
-      componentKey: "graphing-explorer",
+      ...buildIm3PilotSeedDocuments(PILOT_ACTIVITY_DOCUMENT_ID as never, 0).activity,
+      approval: { status: "approved" },
       srsEligible: true,
     },
     masteryContractVersion: "learning-evidence.v1",
     attemptOrdinal: 2,
     submissionData: {
       contractVersion: "practice.v1",
-      activityId: "client-supplied-activity-id",
-      attemptNumber: 99,
+      activityId: PILOT_ACTIVITY_DOCUMENT_ID,
+      attemptNumber: 2,
       mode: "independent_practice",
       submittedAt: "2026-08-19T11:00:00.000Z",
       status: "graded",
       answers: {
-        tableValues: INCORRECT_PILOT_TABLE,
-        placedPoints: [],
+        table_values: INCORRECT_PILOT_TABLE,
+        placed_points: [],
       },
       parts: [
         {
@@ -664,18 +667,17 @@ function makeGuidedSubmission(overrides: Partial<ActivitySubmission> = {}): Acti
     submissionId: GUIDED_SUBMISSION_ID,
     activityId: GUIDED_ACTIVITY_DOCUMENT_ID,
     activity: {
-      stableActivityId: GUIDED_STABLE_ACTIVITY_ID,
-      masteryNodeId: PILOT_NODE_ID,
-      componentKey: "graphing-explorer",
+      ...buildIm3GuidedPilotSeedDocuments(GUIDED_ACTIVITY_DOCUMENT_ID as never, 0).activity,
+      approval: { status: "approved" },
       srsEligible: true,
     },
     submissionData: {
       ...makeSubmission().submissionData,
-      activityId: "client-supplied-guided-activity-id",
+      activityId: GUIDED_ACTIVITY_DOCUMENT_ID,
       mode: "guided_practice",
       answers: {
-        tableValues: GUIDED_POINTS,
-        placedPoints: GUIDED_POINTS,
+        table_values: GUIDED_POINTS,
+        placed_points: GUIDED_POINTS,
       },
       parts: [
         {
@@ -1533,6 +1535,9 @@ async function createHarness({
 
 describe("IM3 server-owned learning-evidence submissions", () => {
   it("uses the stored server grade and applies mastery, evidence, then a receipt", async () => {
+    const submission = makeSubmission();
+    submission.submissionData.activityId = "client-supplied-activity-id";
+    submission.submissionData.attemptNumber = 99;
     const {
       effectOrder,
       evidenceStore,
@@ -1540,7 +1545,7 @@ describe("IM3 server-owned learning-evidence submissions", () => {
       loadActivitySubmission,
       masteryBridge,
       receiptStore,
-    } = await createHarness();
+    } = await createHarness({ submission });
 
     const result = await handler.process({ learnerId: LEARNER_ID, submissionId: SUBMISSION_ID });
 
@@ -2936,10 +2941,9 @@ describe("IM3 server-owned learning-evidence submissions", () => {
       "a submission for a non-pilot activity",
       makeSubmission({
         activity: {
+          ...makeSubmission().activity,
           stableActivityId: "math.im3.skill.1.1.non-pilot.independent_practice",
           masteryNodeId: "math.im3.skill.1.1.non-pilot",
-          componentKey: "graphing-explorer",
-          srsEligible: true,
         },
       }),
     ],
@@ -3021,9 +3025,7 @@ describe("IM3 server-owned learning-evidence submissions", () => {
       "a non-SRS activity",
       makeSubmission({
         activity: {
-          stableActivityId: PILOT_STABLE_ACTIVITY_ID,
-          masteryNodeId: PILOT_NODE_ID,
-          componentKey: "graphing-explorer",
+          ...makeSubmission().activity,
           srsEligible: false,
         },
       }),
@@ -3032,10 +3034,8 @@ describe("IM3 server-owned learning-evidence submissions", () => {
       "a non-graphing activity",
       makeSubmission({
         activity: {
-          stableActivityId: PILOT_STABLE_ACTIVITY_ID,
-          masteryNodeId: PILOT_NODE_ID,
+          ...makeSubmission().activity,
           componentKey: "step-by-step-solver",
-          srsEligible: true,
         },
       }),
     ],

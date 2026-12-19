@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
+import { getGenerator } from "@math-platform/math-content/knowledge-space";
+import { toConvexActivityId } from "@math-platform/practice-core/contract";
 import type { LearningEvidenceV1 } from "@math-platform/practice-core";
 
 import type { MutationCtx } from "@/convex/_generated/server";
@@ -7,6 +9,8 @@ import {
   createIm3ConvexLearningEvidenceHandler,
   createIm3ServerOwnedSubmissionHandler,
 } from "@/convex/learningEvidence";
+import { buildIm3PilotSeedDocuments } from "@/convex/seed/seed_lesson_1_1";
+import { gradeServerOwnedSubmission } from "@/lib/activities/server-grading";
 import {
   IM3_MASTERY_ADVANTAGE_ACTIVITY_ID,
   IM3_PILOT_NODE,
@@ -19,6 +23,17 @@ const ACTIVITY_DOCUMENT_ID = "activities:im3-indexed-authority";
 const SUBMISSION_ID = "activity_submissions:im3-indexed-authority";
 const CANDIDATE_OCCURRED_AT = "2026-08-19T10:00:00.000Z";
 const MASTERY_ACTIVITY_ID = IM3_MASTERY_ADVANTAGE_ACTIVITY_ID;
+const approvedActivity = {
+  _id: ACTIVITY_DOCUMENT_ID,
+  ...buildIm3PilotSeedDocuments(ACTIVITY_DOCUMENT_ID as never, 0).activity,
+  srsEligible: true,
+  approval: { status: "approved" as const },
+};
+const correctPoints = getGenerator("quadratic-graph-analysis").generate({
+  nodeId: IM3_PILOT_NODE,
+  seed: 0,
+  difficulty: 0.5,
+}).expectedAnswer.table_values;
 
 type Row = Record<string, unknown> & { _id: string };
 type Predicate = {
@@ -68,7 +83,7 @@ function masteryEvidenceRows(count: number): Row[] {
       origin: "mastery_advantage",
       mode: "independent_practice",
       occurredAt: `2026-08-19T09:${String(index % 60).padStart(2, "0")}:00.000Z`,
-      gradedEvidence: { isCorrect: false, score: 0, maxScore: 6 },
+      gradedEvidence: { isCorrect: false, score: 0, maxScore: 2 },
     });
   });
 }
@@ -82,31 +97,35 @@ function masteryCandidate(overrides: Partial<LearningEvidenceV1> = {}): Learning
     origin: "mastery_advantage",
     mode: "independent_practice",
     occurredAt: CANDIDATE_OCCURRED_AT,
-    gradedEvidence: { isCorrect: true, score: 6, maxScore: 6 },
+    gradedEvidence: { isCorrect: true, score: 2, maxScore: 2 },
     idempotencyKey: "im3-indexed-authority-candidate",
     ...overrides,
   };
 }
 
 function storedMasterySubmission(attemptOrdinal: number): Row {
+  const grade = gradeServerOwnedSubmission(
+    { id: ACTIVITY_DOCUMENT_ID, ...approvedActivity },
+    {
+      contractVersion: "practice.v1",
+      activityId: toConvexActivityId(ACTIVITY_DOCUMENT_ID),
+      mode: "independent_practice",
+      status: "submitted",
+      attemptNumber: attemptOrdinal,
+      submittedAt: CANDIDATE_OCCURRED_AT,
+      answers: { table_values: correctPoints, placed_points: correctPoints },
+      parts: [
+        { partId: "table_values", rawAnswer: correctPoints },
+        { partId: "placed_points", rawAnswer: correctPoints },
+      ],
+    },
+  );
   return {
     _id: SUBMISSION_ID,
     userId: LEARNER_ID,
     activityId: ACTIVITY_DOCUMENT_ID,
-    masteryContractVersion: "learning-evidence.v1",
     attemptOrdinal,
-    submissionData: {
-      contractVersion: "practice.v1",
-      activityId: MASTERY_ACTIVITY_ID,
-      mode: "independent_practice",
-      status: "graded",
-      attemptNumber: attemptOrdinal,
-      submittedAt: CANDIDATE_OCCURRED_AT,
-      answers: {},
-      parts: [],
-    },
-    score: 6,
-    maxScore: 6,
+    ...grade,
     submittedAt: Date.parse(CANDIDATE_OCCURRED_AT),
     gradedAt: Date.parse(CANDIDATE_OCCURRED_AT),
   };
@@ -123,16 +142,7 @@ function createContext({
     learning_evidence: [...evidence],
     learning_evidence_receipts: [],
     activity_submissions: submission ? [submission] : [],
-    activities: [
-      {
-        _id: ACTIVITY_DOCUMENT_ID,
-        stableActivityId: IM3_MASTERY_ADVANTAGE_ACTIVITY_ID,
-        masteryNodeId: IM3_PILOT_NODE,
-        componentKey: "graphing-explorer",
-        srsEligible: true,
-        learningEvidenceMode: "independent_practice",
-      },
-    ],
+    activities: [approvedActivity],
   };
   const reads: IndexRead[] = [];
   const writes: Array<{ tableName: string; document: Record<string, unknown> }> = [];
@@ -367,7 +377,7 @@ describe("IM3 bounded indexed learning-evidence authority", () => {
           origin: "mastery_advantage",
           mode: "independent_practice",
           attemptOrdinal: 5000,
-          gradedEvidence: { isCorrect: true, score: 6, maxScore: 6 },
+          gradedEvidence: { isCorrect: true, score: 2, maxScore: 2 },
         }),
         evidenceRow("learning_evidence:other-node-high-ordinal", {
           nodeId: "math.im3.skill.1.2.non-pilot",
@@ -375,14 +385,14 @@ describe("IM3 bounded indexed learning-evidence authority", () => {
           origin: "mastery_advantage",
           mode: "independent_practice",
           attemptOrdinal: 5000,
-          gradedEvidence: { isCorrect: true, score: 6, maxScore: 6 },
+          gradedEvidence: { isCorrect: true, score: 2, maxScore: 2 },
         }),
         evidenceRow("learning_evidence:other-activity-high-ordinal", {
           activityId: `${IM3_PILOT_NODE}.another-activity`,
           origin: "mastery_advantage",
           mode: "independent_practice",
           attemptOrdinal: 5000,
-          gradedEvidence: { isCorrect: true, score: 6, maxScore: 6 },
+          gradedEvidence: { isCorrect: true, score: 2, maxScore: 2 },
         }),
       ],
       submission: storedMasterySubmission(candidate.attemptOrdinal),

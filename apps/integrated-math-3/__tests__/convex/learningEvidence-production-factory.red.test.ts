@@ -9,6 +9,7 @@ import {
 import {
   buildIm3DomainRangeGuidedSeed2Documents,
   buildIm3DomainRangeIndependentSeed2Documents,
+  buildIm3DomainRangeWorkedSeedDocument,
   buildIm3MaximumReadingGuidedSeedDocuments,
   buildIm3MaximumReadingIndependentSeedDocuments,
   buildIm3MaximumReadingWorkedSeedDocument,
@@ -20,6 +21,8 @@ import {
   buildIm3SymmetryWorkedSeedDocument,
   buildIm3GraphGuidedSeed2Documents,
   buildIm3GraphIndependentSeed2Documents,
+  buildIm3GuidedPilotSeedDocuments,
+  buildIm3PilotSeedDocuments,
   buildIm3ProfitModelIndependentSeedDocuments,
   buildIm3ProfitModelGuidedSeedDocuments,
   buildIm3ProfitMaximumGuidedSeedDocuments,
@@ -562,7 +565,9 @@ function makeCtx({
                                   ? PROFIT_MODEL_GUIDED_ACTIVITY_ID
                                   : profitModelIndependent
                                     ? PROFIT_MODEL_INDEPENDENT_ACTIVITY_ID
-                                    : "client-supplied-activity-id",
+                                    : guided
+                                      ? GUIDED_ACTIVITY_ID
+                                      : ACTIVITY_ID,
       attemptNumber: equationWorked
         ? 1
         : equationGuided
@@ -593,7 +598,7 @@ function makeCtx({
                                   ? 2
                                   : profitModelIndependent
                                     ? 3
-                                    : 99,
+                                    : 2,
       mode: equationWorked
         ? ("worked_example" as const)
         : equationGuided
@@ -893,8 +898,8 @@ function makeCtx({
                             : {
                                 submittedAt: CLIENT_SUBMITTED_AT,
                                 answers: guided
-                                  ? { tableValues: GUIDED_POINTS, placedPoints: GUIDED_POINTS }
-                                  : { tableValues: INCORRECT_PILOT_TABLE, placedPoints: [] },
+                                  ? { table_values: GUIDED_POINTS, placed_points: GUIDED_POINTS }
+                                  : { table_values: INCORRECT_PILOT_TABLE, placed_points: [] },
                                 parts: guided
                                   ? [
                                       {
@@ -1198,11 +1203,30 @@ function makeCtx({
       ? { learningEvidenceMode: "worked_example" as const }
       : {}),
   };
+  if (activity.stableActivityId === STABLE_ACTIVITY_ID) {
+    Object.assign(activity, buildIm3PilotSeedDocuments(ACTIVITY_ID as never, 0).activity, {
+      approval: { status: "approved" },
+      srsEligible: true,
+    });
+  }
+  if (activity.stableActivityId === GUIDED_STABLE_ACTIVITY_ID) {
+    Object.assign(
+      activity,
+      buildIm3GuidedPilotSeedDocuments(GUIDED_ACTIVITY_ID as never, 0).activity,
+      {
+        approval: { status: "approved" },
+        srsEligible: true,
+      },
+    );
+  }
   if (equationWorked && equationWorkedOverride) {
     equationWorkedOverride({
       submission: submission as unknown as Record<string, unknown>,
       activity: activity as unknown as Record<string, unknown>,
     });
+  }
+  if (domainRangeWorked) {
+    Object.assign(activity, buildIm3DomainRangeWorkedSeedDocument(0));
   }
   if (domainRangeWorked && domainRangeWorkedOverride) {
     domainRangeWorkedOverride({
@@ -2719,77 +2743,18 @@ describe("createIm3ServerOwnedSubmissionHandler production metadata", () => {
     expect(inserts).toStrictEqual(writesAfterFirst);
   });
 
-  it("persists one exact domain-range Worked source and replays without mastery effects", async () => {
+  it("rejects repeated student-owned domain-range Worked acknowledgements without evidence effects", async () => {
     const { ctx, inserts, rows } = makeCtx({ domainRangeWorked: true });
+    const args = { learnerId: LEARNER_ID, submissionId: DOMAIN_RANGE_WORKED_SUBMISSION_ID };
+    const rejection = { accepted: false, reason: "submission_not_found" };
 
-    const first = await submitHandler(ctx, {
-      learnerId: LEARNER_ID,
-      submissionId: DOMAIN_RANGE_WORKED_SUBMISSION_ID,
-    });
-
-    expect(first).toMatchObject({
-      persisted: true,
-      masteryApplied: false,
-      kstApplied: false,
-      delivery: "new",
-      decision: {
-        reason: "teacher_led",
-        masteryBearing: false,
-      },
-    });
-    expect(inserts.map((entry) => entry.tableName)).toEqual([
-      "learning_evidence",
-      "learning_evidence_receipts",
-    ]);
-    expect(rows.learning_evidence).toEqual([
-      expect.objectContaining({
-        submissionId: DOMAIN_RANGE_WORKED_SUBMISSION_ID,
-        contractVersion: "learning-evidence.v1",
-        nodeId: IM3_DOMAIN_RANGE_NODE,
-        activityId: DOMAIN_RANGE_WORKED_STABLE_ACTIVITY_ID,
-        attemptOrdinal: 1,
-        origin: "teacher_led",
-        mode: "worked_example",
-        occurredAt: Date.parse(DOMAIN_RANGE_WORKED_SUBMITTED_AT),
-      }),
-    ]);
-    expect(rows.learning_evidence[0]?.gradedEvidence).toBeUndefined();
-    expect(rows.learning_evidence_receipts).toEqual([
-      expect.objectContaining({
-        submissionId: DOMAIN_RANGE_WORKED_SUBMISSION_ID,
-        persisted: true,
-        masteryApplied: false,
-        kstApplied: false,
-        decision: expect.objectContaining({
-          reason: "teacher_led",
-          masteryBearing: false,
-        }),
-      }),
-    ]);
+    expect(await submitHandler(ctx, args)).toEqual(rejection);
+    expect(await submitHandler(ctx, args)).toEqual(rejection);
+    expect(rows.learning_evidence).toHaveLength(0);
+    expect(rows.learning_evidence_receipts).toHaveLength(0);
     expect(rows.srs_cards).toHaveLength(0);
     expect(rows.srs_review_log).toHaveLength(0);
-    const writesAfterFirst = [...inserts];
-
-    const replay = await submitHandler(ctx, {
-      learnerId: LEARNER_ID,
-      submissionId: DOMAIN_RANGE_WORKED_SUBMISSION_ID,
-    });
-
-    expect(replay).toMatchObject({
-      persisted: true,
-      masteryApplied: false,
-      kstApplied: false,
-      delivery: "replay",
-      decision: {
-        reason: "teacher_led",
-        masteryBearing: false,
-      },
-    });
-    expect(rows.learning_evidence).toHaveLength(1);
-    expect(rows.learning_evidence_receipts).toHaveLength(1);
-    expect(rows.srs_cards).toHaveLength(0);
-    expect(rows.srs_review_log).toHaveLength(0);
-    expect(inserts).toStrictEqual(writesAfterFirst);
+    expect(inserts).toEqual([]);
   });
 
   it("persists one exact profit-model Worked source and replays without mastery effects", async () => {
@@ -3690,7 +3655,9 @@ describe("createIm3ServerOwnedSubmissionHandler production metadata", () => {
   );
 
   it("passes the exact stored pilot metadata, ordinal, and server grade into mastery evidence", async () => {
-    const { ctx, inserts } = makeCtx();
+    const { ctx, inserts, submission } = makeCtx();
+    submission.submissionData.activityId = "client-supplied-activity-id";
+    submission.submissionData.attemptNumber = 99;
     const masteryBridge = vi.fn(async () => undefined);
     const handler = createIm3ServerOwnedSubmissionHandler({
       ctx,
