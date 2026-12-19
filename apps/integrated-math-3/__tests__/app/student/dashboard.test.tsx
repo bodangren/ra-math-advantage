@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 
 const mockClaims = {
   sub: "p1",
@@ -50,6 +50,17 @@ vi.mock("@/lib/convex/server", () => ({
             totalPhases: 6,
             progressPercentage: 0,
           },
+          {
+            id: "l2",
+            unitNumber: 1,
+            title: "Graph quadratic functions",
+            slug: "graph-quadratic-functions",
+            description: null,
+            completedPhases: 0,
+            totalPhases: 4,
+            progressPercentage: 0,
+            estimatedMinutes: 25,
+          },
         ],
       },
     ]);
@@ -72,7 +83,25 @@ describe("StudentDashboardPage", () => {
     const { default: DashboardPage } = await import("@/app/student/dashboard/page");
     const jsx = await DashboardPage();
     render(jsx);
-    expect(screen.getByText(/quadratic functions/i)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /quadratic functions/i })).toBeInTheDocument();
+  });
+
+  it("shows locked lessons as unavailable without creating a navigation target", async () => {
+    const { default: DashboardPage } = await import("@/app/student/dashboard/page");
+    render(await DashboardPage());
+
+    const list = within(screen.getByTestId("student-dashboard-lesson-list"));
+    const available = list.getByRole("link", { name: /intro/i });
+    const locked = list.getByRole("link", { name: /graph quadratic functions/i });
+
+    expect(available).toHaveAttribute("href", "/student/lesson/intro");
+    expect(available).toHaveAttribute("data-testid", "student-dashboard-lesson-link");
+    expect(locked).toHaveAttribute("data-testid", "student-dashboard-lesson-link");
+    expect(locked).toHaveAttribute("aria-disabled", "true");
+    expect(locked).not.toHaveAttribute("href");
+    expect(locked.tabIndex).toBe(-1);
+    expect(locked).toHaveTextContent("25 min");
+    expect(locked).toHaveTextContent("0/4");
   });
 
   it("renders daily practice card", async () => {

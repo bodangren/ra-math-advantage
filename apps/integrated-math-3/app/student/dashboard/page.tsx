@@ -171,24 +171,19 @@ export default async function StudentDashboardPage() {
             <div className="space-y-2">
               {unit.lessons.map((lesson) => {
                 const isLocked = lesson.isLocked;
-                return (
-                  <Link
-                    key={lesson.id}
-                    href={isLocked ? "#" : `/student/lesson/${lesson.slug}`}
-                    data-testid="student-dashboard-lesson-link"
-                    className={`flex items-center justify-between p-3 rounded-lg border transition-colors ${
-                      isLocked
-                        ? "border-border bg-muted/20 cursor-not-allowed opacity-60"
-                        : "border-border hover:border-primary/40 hover:bg-muted/40"
-                    }`}
-                    aria-disabled={isLocked}
-                    onClick={isLocked ? (e) => e.preventDefault() : undefined}
-                  >
+                const className = `flex items-center justify-between p-3 rounded-lg border transition-colors ${
+                  isLocked
+                    ? "border-border bg-muted/20 cursor-not-allowed opacity-60"
+                    : "border-border hover:border-primary/40 hover:bg-muted/40"
+                }`;
+                const content = (
+                  <>
                     <span
                       className={`flex items-center gap-2 text-sm ${isLocked ? "text-muted-foreground" : "text-foreground group-hover:text-primary"} transition-colors`}
                     >
                       {isLocked && (
                         <svg
+                          aria-hidden="true"
                           className="w-3.5 h-3.5"
                           fill="none"
                           stroke="currentColor"
@@ -212,6 +207,27 @@ export default async function StudentDashboardPage() {
                         {lesson.completedPhases}/{lesson.totalPhases}
                       </span>
                     </span>
+                  </>
+                );
+                return isLocked ? (
+                  <span
+                    key={lesson.id}
+                    role="link"
+                    aria-disabled="true"
+                    data-testid="student-dashboard-lesson-link"
+                    className={className}
+                  >
+                    {content}
+                  </span>
+                ) : (
+                  <Link
+                    key={lesson.id}
+                    href={`/student/lesson/${lesson.slug}`}
+                    data-testid="student-dashboard-lesson-link"
+                    aria-disabled="false"
+                    className={className}
+                  >
+                    {content}
                   </Link>
                 );
               })}
