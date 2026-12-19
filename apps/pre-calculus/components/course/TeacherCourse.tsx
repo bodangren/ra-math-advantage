@@ -16,6 +16,8 @@ type Student = {
     score?: number;
     maxScore?: number;
     feedback?: string;
+    canReviewRationalZeros?: boolean;
+    rationalReview?: "restrictions" | "cancellation" | "zeros";
   }[];
   competencies: { _id: string; standardId: string; masteryLevel: number }[];
   submissions: {
@@ -68,6 +70,7 @@ function ActionForm({ action, children }: { action: string; children: React.Reac
         if (action === "gradeResponse") {
           body.score = Number(body.score);
           body.maxScore = Number(body.maxScore);
+          if (body.rationalReview === "") delete body.rationalReview;
         }
         try {
           const response = await fetch("/api/teacher/course", {
@@ -91,6 +94,92 @@ function ActionForm({ action, children }: { action: string; children: React.Reac
       </button>
       <p role="status">{message}</p>
     </form>
+  );
+}
+function ResponseGradeForm({ response }: { response: Student["responses"][number] }) {
+  const [score, setScore] = useState(String(response.score ?? 0));
+  const [maxScore, setMaxScore] = useState(String(response.maxScore ?? 4));
+  const [review, setReview] = useState<string>(response.rationalReview ?? "");
+  const partial = score !== "" && Number(score) >= 0 && Number(score) < Number(maxScore);
+
+  return (
+    <ActionForm action="gradeResponse">
+      <input type="hidden" name="responseId" value={response._id} />
+      <label>
+        Score
+        <input
+          className="input-field w-full"
+          name="score"
+          type="number"
+          min="0"
+          step="any"
+          value={score}
+          onChange={(event) => {
+            const value = event.target.value;
+            setScore(value);
+            if (value !== "" && maxScore !== "" && Number(value) >= Number(maxScore)) setReview("");
+          }}
+          required
+        />
+      </label>
+      <label>
+        Maximum score
+        <input
+          className="input-field w-full"
+          name="maxScore"
+          type="number"
+          min="0.01"
+          step="any"
+          value={maxScore}
+          onChange={(event) => {
+            const value = event.target.value;
+            setMaxScore(value);
+            if (score !== "" && value !== "" && Number(score) >= Number(value)) setReview("");
+          }}
+          required
+        />
+      </label>
+      {response.canReviewRationalZeros === true && (
+        <div>
+          <label>
+            Topic 1.8 Independent Problem 2 review
+            <select
+              name="rationalReview"
+              aria-describedby={response._id + "-review-help"}
+              className="input-field w-full"
+              value={partial ? review : ""}
+              disabled={!partial}
+              onChange={(event) => setReview(event.target.value)}
+            >
+              <option value="">No step selected</option>
+              <option value="restrictions">
+                Find the values excluded by the original denominator
+              </option>
+              <option value="cancellation">Cancel the common factor</option>
+              <option value="zeros">Find the zeros in the domain</option>
+            </select>
+          </label>
+          <p id={response._id + "-review-help"}>
+            Check the student&apos;s work before selecting one missed step in Problem 2. Leave this
+            blank if the work does not show a specific error.
+          </p>
+          <p>Exclude x = −3 and x = 5. Cancel x + 3. The only zero is x = 3.</p>
+          <p>
+            Use Integrated Math 3 (IM3) Lesson 7.1 Example 1 for cancellation and original
+            exclusions. Use IM3 Lesson 7.4 Example 2 for algebraic zeros.
+          </p>
+        </div>
+      )}
+      <label>
+        Feedback
+        <textarea
+          className="input-field w-full"
+          name="feedback"
+          maxLength={5000}
+          defaultValue={response.feedback ?? ""}
+        />
+      </label>
+    </ActionForm>
   );
 }
 export function TeacherCourse({
@@ -217,42 +306,7 @@ export function TeacherCourse({
                     ? "Awaiting review"
                     : `Score: ${response.score}/${response.maxScore}`}
                 </p>
-                <ActionForm action="gradeResponse">
-                  <input type="hidden" name="responseId" value={response._id} />
-                  <label>
-                    Score
-                    <input
-                      className="input-field w-full"
-                      name="score"
-                      type="number"
-                      min="0"
-                      step="any"
-                      defaultValue={response.score ?? 0}
-                      required
-                    />
-                  </label>
-                  <label>
-                    Maximum score
-                    <input
-                      className="input-field w-full"
-                      name="maxScore"
-                      type="number"
-                      min="0.01"
-                      step="any"
-                      defaultValue={response.maxScore ?? 4}
-                      required
-                    />
-                  </label>
-                  <label>
-                    Feedback
-                    <textarea
-                      className="input-field w-full"
-                      name="feedback"
-                      maxLength={5000}
-                      defaultValue={response.feedback ?? ""}
-                    />
-                  </label>
-                </ActionForm>
+                <ResponseGradeForm response={response} />
               </article>
             ))}
             <h3 className="mt-4">Class enrollment</h3>

@@ -25,13 +25,16 @@ const schema = z.discriminatedUnion("action", [
     classId: z.string().min(1),
     lessonId: z.string().min(1),
   }),
-  z.object({
-    action: z.literal("gradeResponse"),
-    responseId: z.string().min(1),
-    score: z.number().min(0),
-    maxScore: z.number().positive(),
-    feedback: z.string().max(5000),
-  }),
+  z
+    .object({
+      action: z.literal("gradeResponse"),
+      responseId: z.string().min(1),
+      score: z.number().min(0),
+      maxScore: z.number().positive(),
+      feedback: z.string().max(5000),
+      rationalReview: z.enum(["restrictions", "cancellation", "zeros"]).optional(),
+    })
+    .refine((grade) => grade.rationalReview === undefined || grade.score < grade.maxScore),
   z
     .object({
       action: z.literal("recordTopic11Exposure"),
