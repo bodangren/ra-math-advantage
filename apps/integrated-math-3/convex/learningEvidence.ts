@@ -1756,8 +1756,6 @@ export function buildIm3StoredEvidence(
   )
     return null;
 
-  // A student-owned Worked acknowledgement is not trusted teacher evidence.
-  const isTeacherLed = false;
   const isMasteryAdvantage =
     ((stableActivityId === IM3_MASTERY_ADVANTAGE_ACTIVITY_ID &&
       data.mode === "independent_practice" &&
@@ -1780,7 +1778,6 @@ export function buildIm3StoredEvidence(
       isGraphIndependentSeed2) &&
     srsEligible === true;
   if (
-    !isTeacherLed &&
     !isMasteryAdvantage &&
     !isEquationWorked &&
     !isDomainRangeWorked &&
@@ -1932,22 +1929,6 @@ export function buildIm3StoredEvidence(
         contractVersion: IM3_LEARNING_EVIDENCE_CONTRACT_VERSION,
         nodeId: IM3_PROFIT_MAXIMUM_NODE,
         activityId: IM3_PROFIT_MAXIMUM_WORKED_ACTIVITY_ID,
-        attemptOrdinal,
-        origin: "teacher_led",
-        mode: "worked_example",
-        occurredAt,
-        idempotencyKey: `im3:teacher-led:submission:${submissionId}`,
-      }),
-    };
-  }
-
-  if (isTeacherLed) {
-    return {
-      masteryBearing: false,
-      evidence: normalizeLearningEvidenceV1({
-        contractVersion: IM3_LEARNING_EVIDENCE_CONTRACT_VERSION,
-        nodeId: IM3_PILOT_NODE,
-        activityId: IM3_TEACHER_LED_ACTIVITY_ID,
         attemptOrdinal,
         origin: "teacher_led",
         mode: "worked_example",
@@ -2112,15 +2093,8 @@ export function buildIm3StoredEvidence(
 }
 
 function isExactIm3TeacherLedSubmission(submission: Im3ActivitySubmission): boolean {
-  const isGraphTeacherLed =
-    submission.activity?.masteryNodeId === IM3_PILOT_NODE &&
-    submission.activity?.stableActivityId === IM3_TEACHER_LED_ACTIVITY_ID &&
-    submission.activity.componentKey === "graphing-explorer" &&
-    submission.submissionData.mode === "worked_example";
   return (
-    isGraphTeacherLed ||
     isExactIm3EquationWorkedSubmission(submission) ||
-    isExactIm3DomainRangeWorkedSubmission(submission) ||
     isExactIm3MaximumReadingWorkedSubmission(submission) ||
     isExactIm3SymmetryWorkedSubmission(submission) ||
     isExactIm3CompareMaximumWorkedSubmission(submission) ||
@@ -3096,7 +3070,7 @@ async function isActivityInPublishedLesson(
     .filter((version) => version.status === "published")
     .sort((left, right) => right.version - left.version);
   const current = versions[0];
-  if (!current) return false;
+  if (!current || versions[1]?.version === current.version) return false;
   const phases = await ctx.db
     .query("phase_versions")
     .withIndex("by_lesson_version", (query) => query.eq("lessonVersionId", current._id))
@@ -3292,7 +3266,8 @@ export async function getIm3GraphTeacherExposureCandidatesHandler(
   args: { teacherId: Id<"profiles"> },
   publication: Im3GraphPilotPublication = currentIm3GraphPilotPublication,
 ) {
-  if (!isIm3GraphPilotPublished(publication)) return [];
+  // An unavailable source differs from a current source with no responses.
+  if (!isIm3GraphPilotPublished(publication)) return null;
   const teacher = await ctx.db.get("profiles", args.teacherId);
   if (!teacher || teacher.role !== "teacher") return [];
   const lesson = await ctx.db
@@ -3314,8 +3289,8 @@ export async function getIm3GraphTeacherExposureCandidatesHandler(
     activity.masteryNodeId !== IM3_PILOT_NODE ||
     activity.learningEvidenceMode !== "worked_example"
   )
-    return [];
-  if (!(await isActivityInPublishedLesson(ctx, lesson._id, activity._id))) return [];
+    return null;
+  if (!(await isActivityInPublishedLesson(ctx, lesson._id, activity._id))) return null;
   const classes = (
     await ctx.db
       .query("classes")
@@ -3382,19 +3357,22 @@ export async function getIm3GraphTeacherExposureCandidatesHandler(
 
 export const getIm3GraphTeacherExposureCandidates = internalQuery({
   args: { teacherId: v.id("profiles") },
-  returns: v.array(
-    v.object({
-      classId: v.id("classes"),
-      studentId: v.id("profiles"),
-      submissionId: v.id("activity_submissions"),
-      className: v.string(),
-      studentName: v.string(),
-      lessonTitle: v.string(),
-      response: v.string(),
-      score: v.union(v.number(), v.null()),
-      maxScore: v.union(v.number(), v.null()),
-      submittedAt: v.number(),
-    }),
+  returns: v.union(
+    v.null(),
+    v.array(
+      v.object({
+        classId: v.id("classes"),
+        studentId: v.id("profiles"),
+        submissionId: v.id("activity_submissions"),
+        className: v.string(),
+        studentName: v.string(),
+        lessonTitle: v.string(),
+        response: v.string(),
+        score: v.union(v.number(), v.null()),
+        maxScore: v.union(v.number(), v.null()),
+        submittedAt: v.number(),
+      }),
+    ),
   ),
   handler: getIm3GraphTeacherExposureCandidatesHandler,
 });

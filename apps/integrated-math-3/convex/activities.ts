@@ -2573,7 +2573,8 @@ async function legacySubmitActivityHandler(ctx: MutationCtx, args: LegacySubmiss
     updatedAt: now,
   });
 
-  if (isIm3TeacherLedActivity || isIm3WorkedSource) {
+  // The graph and domain and range examples require separate teacher confirmation.
+  if (isIm3WorkedSource && !isIm3DomainRangeWorkedActivity) {
     await ctx.scheduler.runAfter(0, internal.learningEvidence.submit, {
       learnerId: args.userId,
       submissionId,

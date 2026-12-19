@@ -336,7 +336,7 @@ export default async function StudentsPage({ searchParams }: PageProps) {
   const students = dashboardData?.students ?? [];
 
   let detail: StudentDetail | null = null;
-  let exposureCandidates: Im3GraphExposureCandidate[] = [];
+  let exposureCandidates: Im3GraphExposureCandidate[] | null = [];
   if (selectedId) {
     [detail, exposureCandidates] = await Promise.all([
       fetchInternalQuery(internal.teacher.getTeacherStudentDetail, {
@@ -383,11 +383,18 @@ export default async function StudentsPage({ searchParams }: PageProps) {
       {showDetail ? (
         <>
           <StudentDetailView detail={detail!} scrollTarget={scrollTarget} review={review} />
-          <Im3GraphExposureForm
-            candidates={exposureCandidates.filter(
-              (candidate) => candidate.studentId === selectedId,
-            )}
-          />
+          {exposureCandidates === null ? (
+            <p className="card-workbook p-6">
+              Graph confirmation is unavailable for the current version of Lesson 1.1. It requires
+              an approved Worked example in this version.
+            </p>
+          ) : (
+            <Im3GraphExposureForm
+              candidates={exposureCandidates.filter(
+                (candidate) => candidate.studentId === selectedId,
+              )}
+            />
+          )}
         </>
       ) : (
         <div className="grid gap-3" data-testid="teacher-student-list">

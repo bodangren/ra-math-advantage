@@ -180,6 +180,20 @@ describe("StudentsPage", () => {
     );
   });
 
+  it("explains when the current lesson has no approved graph source", async () => {
+    const { fetchInternalQuery } = await import("@/lib/convex/server");
+    vi.mocked(fetchInternalQuery)
+      .mockResolvedValueOnce(mockDashboardData)
+      .mockResolvedValueOnce(mockStudentDetail)
+      .mockResolvedValueOnce(null);
+    const { default: Page } = await import("@/app/teacher/students/page");
+    render(await Page({ searchParams: Promise.resolve({ id: "student-1" }) }));
+    expect(
+      screen.getByText(/Graph confirmation is unavailable for the current version of Lesson 1.1/),
+    ).toBeVisible();
+    expect(screen.queryByTestId("im3-graph-exposure")).not.toBeInTheDocument();
+  });
+
   it("does not query submissions for a lesson outside the selected student's detail", async () => {
     const { fetchInternalQuery } = await import("@/lib/convex/server");
     const query = vi.mocked(fetchInternalQuery);

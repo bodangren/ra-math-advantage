@@ -2754,7 +2754,7 @@ describe("IM3 public server-owned create boundary", () => {
     expect(scheduled).toEqual([]);
   });
 
-  it("stores the daily teacher source and schedules opaque learning evidence", async () => {
+  it("stores the daily graph acknowledgement without scheduling teacher evidence", async () => {
     const { ctx, rows, scheduled } = createHarness();
 
     const result = await internalSubmitHandler(ctx, {
@@ -2773,12 +2773,7 @@ describe("IM3 public server-owned create boundary", () => {
         mode: "worked_example",
       }),
     });
-    expect(scheduled).toHaveLength(1);
-    const scheduledCall = scheduled[0] as unknown[] | undefined;
-    expect(scheduledCall?.[2]).toEqual({
-      learnerId: LEARNER_ID,
-      submissionId: rows.activity_submissions[0]?._id,
-    });
+    expect(scheduled).toHaveLength(0);
   });
 
   it("stores the exact equation-rate Worked source and schedules opaque learning evidence", async () => {
@@ -2836,7 +2831,7 @@ describe("IM3 public server-owned create boundary", () => {
     expect(scheduled).toHaveLength(1);
   });
 
-  it("stores the exact domain-range Worked source and schedules opaque learning evidence", async () => {
+  it("stores the exact domain-range Worked source without scheduling teacher evidence", async () => {
     const { ctx, domainRangeWorked, rows, scheduled } = createHarness();
     const submissionData = makeDomainRangeWorkedSubmission(DOMAIN_RANGE_WORKED_PHYSICAL_ID);
 
@@ -2869,17 +2864,13 @@ describe("IM3 public server-owned create boundary", () => {
     expect(storedSubmission).not.toHaveProperty("maxScore");
     expect(storedSubmission).not.toHaveProperty("gradedAt");
     expect(storedSubmission?.submissionData).toEqual(submissionData);
-    expect(scheduled).toHaveLength(1);
-    expect((scheduled[0] as unknown[] | undefined)?.[2]).toEqual({
-      learnerId: LEARNER_ID,
-      submissionId: storedSubmission?._id,
-    });
+    expect(scheduled).toHaveLength(0);
 
     const replay = await internalSubmitHandler(ctx, args);
 
     expect(replay).toEqual(first);
     expect(rows.activity_submissions).toHaveLength(1);
-    expect(scheduled).toHaveLength(1);
+    expect(scheduled).toHaveLength(0);
   });
 
   it("stores the exact maximum-reading Worked source and schedules opaque learning evidence", async () => {
@@ -4303,7 +4294,7 @@ describe("IM3 public server-owned create boundary", () => {
 
     expect(replay).toEqual(first);
     expect(rows.activity_submissions).toHaveLength(1);
-    expect(scheduled).toHaveLength(1);
+    expect(scheduled).toHaveLength(0);
   });
 
   it("rejects one daily source key reused for different raw answers", async () => {
@@ -4335,18 +4326,18 @@ describe("IM3 public server-owned create boundary", () => {
     ).rejects.toThrow(/^idempotency_conflict$/);
 
     expect(rows.activity_submissions).toHaveLength(1);
-    expect(scheduled).toHaveLength(1);
+    expect(scheduled).toHaveLength(0);
   });
 
-  it("fails the daily source mutation when evidence scheduling fails", async () => {
+  it("fails the equation-rate source mutation when evidence scheduling fails", async () => {
     const { ctx } = createHarness({ schedulerError: new Error("scheduler unavailable") });
 
     await expect(
       internalSubmitHandler(ctx, {
         userId: LEARNER_ID,
-        activityId: TEACHER_SOURCE_ACTIVITY_ID,
-        idempotencyKey: "im3-teacher-source-scheduler-failure",
-        submissionData: makeTeacherLedSourceSubmission(),
+        activityId: EQUATION_RATE_WORKED_PHYSICAL_ID,
+        idempotencyKey: "im3-equation-source-scheduler-failure",
+        submissionData: makeEquationRateWorkedSubmission(EQUATION_RATE_WORKED_PHYSICAL_ID),
       }),
     ).rejects.toThrow("scheduler unavailable");
   });

@@ -214,38 +214,105 @@ describe("IM3 graph teacher exposure boundary", () => {
     ).rejects.toThrow("unpublished_curriculum");
   });
 
-  it("does not convert a student Worked acknowledgement into teacher evidence", () => {
-    expect(
-      buildIm3StoredEvidence(
-        {
-          submissionId: "source",
-          userId: "student",
-          activityId: IM3_TEACHER_LED_ACTIVITY_ID,
-          activity: {
-            stableActivityId: IM3_TEACHER_LED_ACTIVITY_ID,
-            masteryNodeId: IM3_PILOT_NODE,
-            componentKey: "graphing-explorer",
-            learningEvidenceMode: "worked_example",
-            srsEligible: false,
-          },
-          masteryContractVersion: IM3_LEARNING_EVIDENCE_CONTRACT_VERSION,
-          attemptOrdinal: 1,
-          submittedAt: 30,
-          submissionData: {
-            contractVersion: "practice.v1",
-            activityId: IM3_TEACHER_LED_ACTIVITY_ID,
-            attemptNumber: 1,
-            mode: "worked_example",
-            status: "submitted",
-            submittedAt: new Date(30).toISOString(),
-            answers: {},
-            parts: [],
-          },
-        },
-        "student",
-        "source",
-      ),
-    ).toBeNull();
+  it("rejects old student acknowledgement jobs without a teacher record", async () => {
+    const source = {
+      submissionId: "source",
+      userId: "student",
+      activityId: IM3_TEACHER_LED_ACTIVITY_ID,
+      activity: {
+        stableActivityId: IM3_TEACHER_LED_ACTIVITY_ID,
+        masteryNodeId: IM3_PILOT_NODE,
+        componentKey: "graphing-explorer",
+        learningEvidenceMode: "worked_example",
+        srsEligible: false,
+      },
+      masteryContractVersion: IM3_LEARNING_EVIDENCE_CONTRACT_VERSION,
+      attemptOrdinal: 1,
+      submittedAt: 30,
+      submissionData: {
+        contractVersion: "practice.v1",
+        activityId: IM3_TEACHER_LED_ACTIVITY_ID,
+        attemptNumber: 1,
+        mode: "worked_example",
+        status: "submitted",
+        submittedAt: new Date(30).toISOString(),
+        answers: {},
+        parts: [],
+      },
+    } as const;
+    expect(buildIm3StoredEvidence(source, "student", "source")).toBeNull();
+    const fail = async () => {
+      throw new Error("No evidence should be processed");
+    };
+    const handler = createIm3SubmissionLearningEvidenceHandler({
+      loadActivitySubmission: async () => source,
+      evidenceStore: { findByIdempotencyKey: fail, listByLearnerAndNode: fail, append: fail },
+      receiptStore: { findBySubmissionId: async () => null, append: fail },
+      masteryBridge: fail,
+    });
+    expect(await handler.process({ learnerId: "student", submissionId: "source" })).toEqual({
+      accepted: false,
+      reason: "submission_not_found",
+    });
+  });
+
+  it.each([1, 2])(
+    "keeps a previous or ambiguous source out of version %i confirmation",
+    async (version) => {
+      const { ctx, tables } = fixture();
+      tables.lesson_versions.push({
+        _id: "new-version",
+        lessonId: "lesson",
+        version,
+        status: "published",
+      });
+      tables.phase_versions.push({
+        _id: "new-phase",
+        lessonVersionId: "new-version",
+        phaseNumber: 4,
+        phaseType: "worked_example",
+      });
+      tables.phase_sections.push({
+        _id: "new-section",
+        phaseVersionId: "new-phase",
+        sectionType: "activity",
+        content: { activityId: "new-worked", componentKey: "lesson-1-1-practice" },
+      });
+      const before = structuredClone(tables.learning_evidence);
+      expect(
+        await getIm3GraphTeacherExposureCandidatesHandler(
+          ctx as never,
+          { teacherId: "teacher" } as never,
+          approved,
+        ),
+      ).toBeNull();
+      await expect(
+        recordIm3GraphTeacherExposureHandler(
+          ctx as never,
+          {
+            teacherId: "teacher",
+            studentId: "student",
+            classId: "class",
+            submissionId: "source",
+            idempotencyKey: "old-worked",
+          } as never,
+          approved,
+        ),
+      ).rejects.toThrow("invalid_source_assignment");
+      expect(tables.learning_evidence).toEqual(before);
+    },
+  );
+  it("distinguishes no eligible students from missing approval", async () => {
+    const { ctx, tables } = fixture();
+    tables.activity_submissions = [];
+    const read = (publication: typeof approved) =>
+      getIm3GraphTeacherExposureCandidatesHandler(
+        ctx as never,
+        { teacherId: "teacher" } as never,
+        publication,
+      );
+    expect(await read(approved)).toEqual([]);
+    expect(await read({ nodes: [], blueprints: [] })).toBeNull();
   });
 
   it("keeps student history and adds one replay-safe teacher attestation", async () => {
@@ -436,7 +503,7 @@ describe("IM3 graph teacher exposure boundary", () => {
         { teacherId: "teacher" } as never,
         approved,
       ),
-    ).toEqual([]);
+    ).toBeNull();
     await expect(
       recordIm3GraphTeacherExposureHandler(
         ctx as never,
@@ -613,7 +680,7 @@ describe("IM3 teacher exposure independent regressions", () => {
         { teacherId: "teacher" } as never,
         approved,
       ),
-    ).toEqual([]);
+    ).toBeNull();
   });
 
   it("rejects a key already used for another source even when this source has an attestation", async () => {
