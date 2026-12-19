@@ -1,7 +1,32 @@
 import { internalMutation, internalQuery } from "./_generated/server";
+import type { QueryCtx } from "./_generated/server";
+import type { Id } from "./_generated/dataModel";
 import { v } from "convex/values";
 
 const roleValidator = v.union(v.literal("student"), v.literal("teacher"), v.literal("admin"));
+
+export async function activeProfile(ctx: QueryCtx, userId: Id<"profiles">) {
+  const [profile, credentials] = await Promise.all([
+    ctx.db.get(userId),
+    ctx.db
+      .query("auth_credentials")
+      .withIndex("by_profile", (q) => q.eq("profileId", userId))
+      .take(2),
+  ]);
+  const credential = credentials[0];
+  if (
+    !profile ||
+    credentials.length !== 1 ||
+    credential.isActive !== true ||
+    !["student", "teacher", "admin"].includes(profile.role) ||
+    profile.role !== credential.role ||
+    profile.username !== credential.username ||
+    profile.organizationId !== credential.organizationId
+  )
+    return null;
+
+  return profile;
+}
 
 export const getCredentialByUsername = internalQuery({
   args: { username: v.string() },

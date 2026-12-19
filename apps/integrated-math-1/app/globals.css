@@ -8,6 +8,7 @@
 @source "../../../packages/app-shell/src/layout/HeaderSimple.tsx";
 @source "../../../packages/app-shell/src/layout/Footer.tsx";
 @source "../../../packages/app-shell/src/components/UserMenu.tsx";
+@source "../../../packages/app-shell/src/components/AssessmentForms.tsx";
 @tailwind components;
 @tailwind utilities;
 

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { canReviewAssessments } from "@/convex/teacher";
 import { getPublishedLesson } from "@/convex/student";
 
 const slug = "module-1-lesson-1";
@@ -122,7 +123,13 @@ function setup(role = "student") {
         ) => Promise<unknown>;
       }
     )._handler({ db }, { userId: "user", slug: lessonSlug });
-  return { rows, read };
+  const review = (changes: Row = {}) =>
+    (
+      canReviewAssessments as unknown as {
+        _handler: (ctx: { db: typeof db }, args: Row) => Promise<boolean>;
+      }
+    )._handler({ db }, { userId: "user", ...identity, ...changes });
+  return { rows, read, review };
 }
 
 describe("published IM1 lesson notes", () => {
@@ -264,5 +271,32 @@ it("cannot promote a supporting standard to a primary standard from a stale data
   rows.competency_standards[0].code = "A-REI.B.3";
   expect(await read("module-10-lesson-3")).toMatchObject({
     standards: [{ code: "A-REI.B.3", isPrimary: false }],
+  });
+});
+
+describe("IM1 draft test access", () => {
+  it.each(["teacher", "admin"])("allows a current %s account only", async (role) => {
+    const { rows, review } = setup(role);
+    expect(await review()).toBe(true);
+    for (const change of [
+      { role: "student" },
+      { role: role === "teacher" ? "admin" : "teacher" },
+      { username: "renamed" },
+      { organizationId: "different" },
+      { userId: "missing" },
+    ]) {
+      expect(await review(change)).toBe(false);
+    }
+    const credential = rows.auth_credentials[0];
+    rows.auth_credentials.push({ ...credential });
+    expect(await review()).toBe(false);
+    rows.auth_credentials.pop();
+    credential.isActive = false;
+    expect(await review()).toBe(false);
+  });
+  it("denies a student even with an old teacher session", async () => {
+    const { review } = setup();
+    expect(await review()).toBe(false);
+    expect(await review({ role: "teacher" })).toBe(false);
   });
 });

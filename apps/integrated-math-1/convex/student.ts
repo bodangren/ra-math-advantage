@@ -1,5 +1,6 @@
 import { internalQuery } from "./_generated/server";
 import { v } from "convex/values";
+import { activeProfile } from "./auth";
 import inventory from "./seed/standards_inventory.json";
 
 import { module1LessonStandards } from "./seed/seed_im1_module_1_standards";
@@ -56,24 +57,8 @@ export const getPublishedLesson = internalQuery({
   ),
   handler: async (ctx, { userId, slug }) => {
     if (!/^module-[1-9]\d*-lesson-[1-9]\d*$/.test(slug)) return null;
-    const [profile, credentials] = await Promise.all([
-      ctx.db.get(userId),
-      ctx.db
-        .query("auth_credentials")
-        .withIndex("by_profile", (q) => q.eq("profileId", userId))
-        .take(2),
-    ]);
-    const credential = credentials[0];
-    if (
-      !profile ||
-      credentials.length !== 1 ||
-      credential.isActive !== true ||
-      !["student", "teacher", "admin"].includes(profile.role) ||
-      profile.role !== credential.role ||
-      profile.username !== credential.username ||
-      profile.organizationId !== credential.organizationId
-    )
-      return null;
+    const profile = await activeProfile(ctx, userId);
+    if (!profile) return null;
 
     const lessons = await ctx.db
       .query("lessons")

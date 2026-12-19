@@ -71,9 +71,12 @@ export default async function TeacherDashboard() {
           Review saved Guided answers. Confirm the lesson only for students who received
           instruction.
         </p>
-        <div className="flex justify-center gap-4">
+        <div className="flex flex-wrap justify-center gap-4">
           <Link href="/curriculum" className="btn-secondary">
             View Curriculum
+          </Link>
+          <Link href="/teacher/assessments" className="btn-secondary">
+            Review tests and retakes
           </Link>
           <Link href="/" className="btn-primary">
             Back to Home

@@ -33,6 +33,12 @@ By the end of the course, students will be able to:
 - Retakes allowed (max score 85%)
 - Emphasis on mastery, persistence, and growth
 
+### Tests and retakes
+
+Open **Review tests and retakes** on the teacher dashboard. Each of the nine test days has a draft test and a separate retake. Check the content and time before use. For Block 3, supply a calculator that can fit a line and give the correlation coefficient.
+
+Print the student copy. Keep the scoring guide and the retake private. Score each item out of two points. Record both raw scores separately. Apply the 85% limit to the retake grade. Check the student's reasoning before you infer mastery of a standard.
+
 ## CAP Integration (Courage, Adaptability, Persistence)
 
 - **Courage**: Attempt challenging problems and share thinking
