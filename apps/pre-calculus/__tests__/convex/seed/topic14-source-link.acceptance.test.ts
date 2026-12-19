@@ -713,7 +713,7 @@ describe("Topic 1.4 Example 1 graph capability", () => {
       blueprint.gradingSpec,
       blueprint.gradingSpec,
     ]);
-    expect(actualActivities.map((row) => row.srsEligible)).toEqual([false, true, true]);
+    expect(actualActivities.map((row) => row.srsEligible)).toEqual([false, false, false]);
     expect(expectedSrs).toHaveLength(1);
     expect(actualCombinedSrs).toHaveLength(1);
     expect(actualCombinedSrs[0]).toEqual(expectedSrs[0]);
@@ -908,7 +908,7 @@ describe("Topic 1.4 Example 1 graph capability", () => {
       "independent_practice",
     ]);
     for (const row of actualActivities) expect(row.sourceNodeIds).toContain(EXAMPLE_ONE_ID);
-    expect(actualActivities.map((row) => row.srsEligible)).toEqual([false, true, true]);
+    expect(actualActivities.map((row) => row.srsEligible)).toEqual([false, false, false]);
     expect(actualActivities.map((row) => row.props)).toEqual([
       workedProps,
       guidedProps,
@@ -1093,7 +1093,7 @@ describe("Topic 1.4 Example 1 graph capability", () => {
       "independent_practice",
     ]);
     for (const row of actualActivities) expect(row.sourceNodeIds).toContain(EXAMPLE_TWO_ID);
-    expect(actualActivities.map((row) => row.srsEligible)).toEqual([false, true, true]);
+    expect(actualActivities.map((row) => row.srsEligible)).toEqual([false, false, false]);
     expect(actualActivities.map((row) => row.props)).toEqual([
       workedProps,
       guidedProps,
@@ -1296,7 +1296,7 @@ describe("Topic 1.4 Example 1 graph capability", () => {
       `${EXAMPLE_THREE_SKILL_ID}.independent_practice`,
     ]);
     for (const row of actualActivities) expect(row.sourceNodeIds).toContain(EXAMPLE_THREE_ID);
-    expect(actualActivities.map((row) => row.srsEligible)).toEqual([false, true, true]);
+    expect(actualActivities.map((row) => row.srsEligible)).toEqual([false, false, false]);
     expect(actualActivities.map((row) => row.props)).toEqual([
       blueprint.workedExampleSpec!.rendererProps,
       blueprint.guidedPracticeSpec!.rendererProps,

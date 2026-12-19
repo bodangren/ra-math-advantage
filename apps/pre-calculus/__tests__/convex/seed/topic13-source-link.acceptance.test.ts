@@ -261,7 +261,7 @@ describe("Topic 1.3 source-to-skill graph reconciliation", () => {
     }
   });
 
-  it("keeps both Topic 1.3 blueprints and projections source-linked", () => {
+  it("keeps both Topic 1.3 generators ready and draft activities out of review", () => {
     const blueprints = (
       readDocument("blueprints.json") as {
         blueprints: Array<Record<string, unknown>>;
@@ -413,7 +413,7 @@ describe("Topic 1.3 source-to-skill graph reconciliation", () => {
     expect(classificationRows.every((row) => row.rendererKey === CLASSIFICATION_RENDERER_KEY)).toBe(
       true,
     );
-    expect(classificationRows.map((row) => row.srsEligible)).toEqual([false, true, true]);
+    expect(classificationRows.map((row) => row.srsEligible)).toEqual([false, false, false]);
     expect(new Set(projection.activities.map((row) => row.stableActivityId)).size).toBe(
       projection.activities.length,
     );
@@ -572,7 +572,7 @@ describe("Topic 1.3 source-to-skill graph reconciliation", () => {
     expect(concavityRows.every((row) => row.rendererKey === "concavity-from-rate-change")).toBe(
       true,
     );
-    expect(concavityRows.map((row) => row.srsEligible)).toEqual([false, true, true]);
+    expect(concavityRows.map((row) => row.srsEligible)).toEqual([false, false, false]);
     const expectedConcavitySrs = projectSrsInputs(nodes, edges, blueprints).find(
       (row) => row.nodeId === CONCAVITY_NODE_ID,
     );

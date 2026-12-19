@@ -514,7 +514,7 @@ describe("Passwater Topic 1.2 authored examples", () => {
     expect(projectedRows.every((row) => row.rendererKey === "table-average-rate-choice")).toBe(
       true,
     );
-    expect(projectedRows[2]!.srsEligible).toBe(true);
+    expect(projectedRows.map((row) => row.srsEligible)).toEqual([false, false, false]);
     expect(getGenerator("topic12-table-average-rate-choice").key).toBe(
       "topic12-table-average-rate-choice",
     );
@@ -564,9 +564,7 @@ describe("Passwater Topic 1.2 authored examples", () => {
     for (const row of actualActivities) {
       expect(row.rendererKey).toBe("table-average-rate-choice");
       expect(getPropsSchema(String(row.rendererKey))?.safeParse(row.props).success).toBe(true);
-      expect(row.srsEligible).toBe(
-        row.mode === "guided_practice" || row.mode === "independent_practice",
-      );
+      expect(row.srsEligible).toBe(false);
     }
 
     expect(expectedSrs).toHaveLength(1);
@@ -582,10 +580,6 @@ describe("Passwater Topic 1.2 authored examples", () => {
     const standaloneCore = actualStandaloneSrs[0]!;
     expect(standaloneCore).toEqual(expectedSrs[0]);
     expect(JSON.stringify(actualActivities)).not.toMatch(/placeholder|stub|STUB/i);
-    expect(actualActivities.filter((row) => row.srsEligible === true)).toHaveLength(2);
-    expect(actualActivities.find((row) => row.mode === "independent_practice")?.srsEligible).toBe(
-      true,
-    );
     expect(actualCombinedSrs[0]).toMatchObject({ generatorReady: true });
     expect(actualStandaloneSrs[0]).toMatchObject({ generatorReady: true });
 
@@ -752,16 +746,7 @@ describe("Passwater Topic 1.2 authored examples", () => {
     expect(actualActivities.every((row) => row.rendererKey === "graph-average-rate-choice")).toBe(
       true,
     );
-    expect(
-      actualActivities
-        .filter((row) => row.mode === "worked_example")
-        .every((row) => row.srsEligible === false),
-    ).toBe(true);
-    expect(
-      actualActivities.filter(
-        (row) => row.mode === "independent_practice" && row.srsEligible === true,
-      ),
-    ).toHaveLength(1);
+    expect(actualActivities.map((row) => row.srsEligible)).toEqual([false, false, false]);
     expect(expectedSrs).toHaveLength(1);
     expect(actualCombinedSrs).toHaveLength(1);
     expect(actualCombinedSrs).toEqual(expectedSrs);
@@ -1003,7 +988,7 @@ describe("Passwater Topic 1.2 authored examples", () => {
         );
       }),
     ).toBe(true);
-    expect(actualActivities.map((row) => row.srsEligible)).toEqual([false, true, true]);
+    expect(actualActivities.map((row) => row.srsEligible)).toEqual([false, false, false]);
     expect(
       actualActivities.every(
         (row) => getPropsSchema("pointwise-rate-ordering")?.safeParse(row.props).success,
@@ -1645,7 +1630,7 @@ describe("Passwater Topic 1.2 authored examples", () => {
     expect(actualActivities.map((row) => row.gradingConfig)).toEqual(
       expectedActivities.map((row) => row.gradingConfig),
     );
-    expect(actualActivities.map((row) => row.srsEligible)).toEqual([false, true, true]);
+    expect(actualActivities.map((row) => row.srsEligible)).toEqual([false, false, false]);
     expect(new Set(activityProjection.activities.map((row) => row.stableActivityId)).size).toBe(
       activityProjection.activities.length,
     );
@@ -1755,7 +1740,7 @@ describe("Passwater Topic 1.2 authored examples", () => {
     expect(actualActivities.map((row) => row.gradingConfig)).toEqual(
       expectedActivities.map((row) => row.gradingConfig),
     );
-    expect(actualActivities.map((row) => row.srsEligible)).toEqual([false, true, true]);
+    expect(actualActivities.map((row) => row.srsEligible)).toEqual([false, false, false]);
     const stableActivityIds = activityProjection.activities.map((row) => row.stableActivityId);
     expect(new Set(stableActivityIds).size).toBe(stableActivityIds.length);
 
@@ -1829,9 +1814,7 @@ describe("Passwater Topic 1.2 authored examples", () => {
     for (const row of actualActivities) {
       expect(row.stableActivityId).toBe(`${nodeId}.${String(row.mode)}`);
       expect(row.rendererKey).toBe("pointwise-least-rate-choice");
-      expect(row.srsEligible).toBe(
-        row.mode === "guided_practice" || row.mode === "independent_practice",
-      );
+      expect(row.srsEligible).toBe(false);
       expect(getPropsSchema(String(row.rendererKey))?.safeParse(row.props).success).toBe(true);
     }
     expect(new Set(activityProjection.activities.map((row) => row.stableActivityId)).size).toBe(
