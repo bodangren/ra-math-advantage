@@ -4,7 +4,8 @@ import { NextResponse } from "next/server";
 const mockVerifySessionToken = vi.fn();
 const mockGetAuthJwtSecret = vi.fn(() => "test-secret");
 
-vi.mock("@math-platform/core-auth", () => ({
+vi.mock("@math-platform/core-auth", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@math-platform/core-auth")>()),
   verifySessionToken: mockVerifySessionToken,
   SESSION_COOKIE_NAME: "bm_session",
   getAuthJwtSecret: mockGetAuthJwtSecret,
@@ -51,6 +52,59 @@ describe("middleware", () => {
     const { middleware } = await import("@/middleware");
     const res = await middleware(makeRequest("/dev/other"));
     expect(res).toEqual({ type: "next" });
+  });
+
+  it.each([undefined, "bm_session=expired", "bm_session=%E0%A4"])(
+    "returns a signed-out student to the requested lesson with cookie %s",
+    async (cookie) => {
+      mockVerifySessionToken.mockResolvedValue(null);
+      const { middleware } = await import("@/middleware");
+      const request = makeRequest("/student/lesson/module-2-lesson-1", cookie);
+      const response = await middleware({
+        ...request,
+        url: request.url + "?redirect=/teacher/gradebook&other=value",
+      } as typeof request);
+      expect(response).toEqual({
+        type: "redirect",
+        url: "http://localhost/auth/login?redirect=%2Fstudent%2Flesson%2Fmodule-2-lesson-1",
+      });
+      if (cookie === "bm_session=expired") {
+        expect(mockVerifySessionToken).toHaveBeenCalledWith("expired", "test-secret");
+      } else {
+        expect(mockVerifySessionToken).not.toHaveBeenCalled();
+      }
+    },
+  );
+
+  it.each(["student", "teacher", "admin"])(
+    "leaves role and active account checks to the student lesson guards for a signed-in %s",
+    async (role) => {
+      mockVerifySessionToken.mockResolvedValue({ sub: "p1", role });
+      const { middleware } = await import("@/middleware");
+      expect(
+        await middleware(
+          makeRequest("/student/lesson/module-2-lesson-1", "bm_session=valid-token"),
+        ),
+      ).toEqual({ type: "next" });
+      expect(mockVerifySessionToken).toHaveBeenCalledWith("valid-token", "test-secret");
+    },
+  );
+
+  it.each([
+    "/student/dashboard",
+    "/student/lesson/",
+    "/student/lesson/first/second",
+    "/student/lesson/%2e%2e",
+    "/student/lesson/..",
+    "/student/lesson/one%3Fredirect=two",
+    "/student/lesson/one\r\n",
+    "/teacher/lesson/module-2-lesson-1",
+    "/auth/login",
+  ])("does not create a lesson redirect for %j", async (path) => {
+    const { middleware } = await import("@/middleware");
+    expect(await middleware(makeRequest(path))).toEqual({ type: "next" });
+    expect(NextResponse.redirect).not.toHaveBeenCalled();
+    expect(mockVerifySessionToken).not.toHaveBeenCalled();
   });
 
   it("redirects to login when no cookie is present on dev component-approval route", async () => {
@@ -113,8 +167,11 @@ describe("middleware", () => {
 });
 
 describe("middleware config", () => {
-  it("matches /dev/component-approval and subpaths", async () => {
+  it("matches only the approval area and one student lesson segment", async () => {
     const { config } = await import("@/middleware");
-    expect(config.matcher).toEqual(["/dev/component-approval/:path*"]);
+    expect(config.matcher).toEqual([
+      "/dev/component-approval/:path*",
+      "/student/lesson/:lessonSlug",
+    ]);
   });
 });

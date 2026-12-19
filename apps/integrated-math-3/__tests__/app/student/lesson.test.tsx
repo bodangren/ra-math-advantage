@@ -85,11 +85,42 @@ vi.mock("@/lib/convex/server", () => ({
   internal: { student: { getLessonProgress: "mock" } },
 }));
 
+vi.mock("next/headers", () => ({ cookies: async () => ({ get: () => undefined }) }));
+
 vi.mock("next/navigation", () => ({
+  redirect: (location: string) => {
+    throw new Error(location);
+  },
   notFound: vi.fn(),
 }));
 
 describe("StudentLessonPage", () => {
+  it.each([
+    ["module-3-lesson-4", "/student/lesson/module-3-lesson-4"],
+    ["quadratic-functions", "/student/lesson/quadratic-functions"],
+    ["../auth/login", "/student/dashboard"],
+    ["lesson?phase=3&redirect=/teacher/lessons", "/student/dashboard"],
+    ["lesson%3Fphase%3D3", "/student/dashboard"],
+    ["lesson#practice", "/student/dashboard"],
+    ["lesson\r\n", "/student/dashboard"],
+  ])(
+    "preserves a safe return path for a signed-out visit to %j",
+    async (lessonSlug, destination) => {
+      const { requireStudentSessionClaims } = await import("@/lib/auth/server");
+      const guard = await vi.importActual<typeof import("@/lib/auth/server")>("@/lib/auth/server");
+      vi.mocked(requireStudentSessionClaims).mockImplementationOnce(
+        guard.requireStudentSessionClaims,
+      );
+      const { fetchInternalQuery } = await import("@/lib/convex/server");
+      vi.mocked(fetchInternalQuery).mockClear();
+      const { default: LessonPage } = await import("@/app/student/lesson/[lessonSlug]/page");
+      await expect(LessonPage({ params: Promise.resolve({ lessonSlug }) })).rejects.toThrow(
+        new Error(`/auth/login?redirect=${destination}`),
+      );
+      expect(fetchInternalQuery).not.toHaveBeenCalled();
+    },
+  );
+
   it("renders LessonRenderer", async () => {
     const { default: LessonPage } = await import("@/app/student/lesson/[lessonSlug]/page");
     const jsx = await LessonPage({

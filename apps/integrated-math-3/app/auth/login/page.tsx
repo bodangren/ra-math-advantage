@@ -1,8 +1,29 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { useAuth } from "@/components/auth/AuthProvider";
+import { useRouter } from "next/navigation";
+import { useAuth, type Profile } from "@/components/auth/AuthProvider";
+
+function loginDestination(role: Profile["role"]) {
+  const requested = new URLSearchParams(window.location.search).get("redirect");
+  const area = role === "student" ? "/student/" : "/teacher/";
+  const dashboard = area + "dashboard";
+  if (!requested) return dashboard;
+
+  // Check the path before navigation can normalize it. Keep the original query and fragment.
+  const [path] = requested.split(/[?#]/);
+  if (
+    !/^\/[\w.-]+(?:\/[\w.-]+)*\/?$/.test(path) ||
+    path.split("/").some((part) => part === "." || part === "..")
+  )
+    return dashboard;
+  if (path.startsWith(area) || ["/settings", "/curriculum", "/preface"].includes(path))
+    return requested;
+  if (role === "admin" && ["/admin/dashboard", "/dev/component-approval"].includes(path))
+    return requested;
+  return dashboard;
+}
 
 /**
  * Renders the login page with a username/password form and handles authentication.
@@ -10,23 +31,32 @@ import { useAuth } from "@/components/auth/AuthProvider";
  * @returns {JSX.Element} The rendered login page JSX.
  */
 export default function LoginPage() {
-  const { signIn } = useAuth();
+  const { signIn, user, profile, loading } = useAuth();
+  const router = useRouter();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const [submitting, setSubmitting] = useState(false);
+  const [status, setStatus] = useState<"idle" | "submitting" | "signedIn">("idle");
+  const submitting = status === "submitting";
+
+  useEffect(() => {
+    if (status !== "signedIn" || loading || !user?.id || user.id !== profile?.id) return;
+    if (profile.role !== "student" && profile.role !== "teacher" && profile.role !== "admin")
+      return;
+    router.replace(loginDestination(profile.role));
+  }, [loading, profile, router, status, user]);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setError(null);
-    setSubmitting(true);
+    setStatus("submitting");
 
     try {
       await signIn(username, password);
+      setStatus("signedIn");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Login failed");
-    } finally {
-      setSubmitting(false);
+      setStatus("idle");
     }
   };
 
@@ -87,7 +117,7 @@ export default function LoginPage() {
 
         <button
           type="submit"
-          disabled={submitting}
+          disabled={loading || submitting}
           data-testid="login-submit"
           className="w-full rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50"
         >

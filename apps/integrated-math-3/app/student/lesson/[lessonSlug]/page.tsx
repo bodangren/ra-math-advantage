@@ -35,7 +35,10 @@ interface PageProps {
  */
 export default async function StudentLessonPage({ params }: PageProps) {
   const { lessonSlug } = await params;
-  const claims = await requireStudentSessionClaims("/auth/login");
+  const returnPath = /^[\w-]+(?:\.[\w-]+)*$/.test(lessonSlug)
+    ? `/student/lesson/${lessonSlug}`
+    : "/student/dashboard";
+  const claims = await requireStudentSessionClaims(returnPath);
 
   const result: LessonProgressResult | null = await fetchInternalQuery(
     internal.student.getLessonProgress,
