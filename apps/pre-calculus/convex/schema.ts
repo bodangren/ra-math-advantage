@@ -1,6 +1,10 @@
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
 
+export const rationalReview = v.optional(
+  v.union(v.literal("restrictions"), v.literal("cancellation"), v.literal("zeros")),
+);
+
 export default defineSchema({
   organizations: defineTable({
     name: v.string(),
@@ -233,6 +237,7 @@ export default defineSchema({
     learnerId: v.id("profiles"),
     phaseId: v.id("phase_versions"),
     response: v.string(),
+    rationalReview,
     createdAt: v.number(),
     score: v.optional(v.number()),
     maxScore: v.optional(v.number()),

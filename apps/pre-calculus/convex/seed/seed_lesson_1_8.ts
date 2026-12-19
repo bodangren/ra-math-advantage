@@ -2,6 +2,9 @@ import { upsertLessonPhases } from "./lesson_phases";
 import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 
+export const topic18IndependentMarkdown =
+  "**Problem 1:** Solve $(2x) / (x + 1) < 0$. Identify all zeros and undefined values, build a sign chart, and write the solution in interval notation.\n\n**Problem 2:** Find the zeros of $f(x) = (x² - 9) / (x² - 2x - 15)$. *Hint:* Factor both numerator and denominator. Watch for factors that cancel.\n\n**Problem 3:** Solve $(x + 4) / (x - 2) ≤ 0$. Show your sign chart and explain why each endpoint is included or excluded.";
+
 interface SeedLesson1_8Result {
   lessonId: Id<"lessons">;
   lessonVersionId: Id<"lesson_versions">;
@@ -139,8 +142,7 @@ export const seedLesson1_8 = internalMutation({
             sequenceOrder: 1,
             sectionType: "text",
             content: {
-              markdown:
-                "**Problem 1:** Solve $(2x) / (x + 1) < 0$. Identify all zeros and undefined values, build a sign chart, and write the solution in interval notation.\n\n**Problem 2:** Find the zeros of $f(x) = (x² - 9) / (x² - 2x - 15)$. *Hint:* Factor both numerator and denominator. Watch for factors that cancel.\n\n**Problem 3:** Solve $(x + 4) / (x - 2) ≤ 0$. Show your sign chart and explain why each endpoint is included or excluded.",
+              markdown: topic18IndependentMarkdown,
             },
           },
         ],
