@@ -29,12 +29,12 @@ const checks = {
     help: "Factor each polynomial. Cancel only a factor that divides both the whole numerator and the whole denominator. Keep all original restrictions.",
     questions: [
       {
-        prompt: "Reduce ((x + 1)(x − 6))/((x + 1)(x + 4)). Keep the original restrictions.",
+        prompt: "On the original domain, which rule remains for ((x + 1)(x − 6))/((x + 1)(x + 4))?",
         choices: ["(x + 1)/(x + 4)", "(x + 4)/(x − 6)", "(x − 6)/(x + 4)"],
         answer: "(x − 6)/(x + 4)",
       },
       {
-        prompt: "Reduce ((x − 3)(x + 8))/((x − 3)(x − 2)). Keep the original restrictions.",
+        prompt: "On the original domain, which rule remains for ((x − 3)(x + 8))/((x − 3)(x − 2))?",
         choices: ["(x + 8)/(x − 2)", "(x + 8)/(x − 3)", "(x − 8)/(x − 2)"],
         answer: "(x + 8)/(x − 2)",
       },

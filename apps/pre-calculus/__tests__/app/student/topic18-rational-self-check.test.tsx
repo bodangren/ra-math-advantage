@@ -132,6 +132,27 @@ describe("Topic 1.8 rational zeros self-check", () => {
     },
   );
 
+  it("asks only for the reduced rule on the original domain in both cancellation questions", async () => {
+    await renderLesson([
+      { ...independent, responses: [{ ...review, rationalReview: "cancellation" }] },
+    ]);
+    const group = screen.getByRole("group", { name: "Cancel common factors" });
+    expect(group).toHaveAccessibleDescription(
+      "On the original domain, which rule remains for ((x + 1)(x − 6))/((x + 1)(x + 4))?",
+    );
+    answer("Cancel common factors", "(x + 1)/(x + 4)");
+    check();
+    fireEvent.click(screen.getByRole("button", { name: "Try a new question" }));
+    expect(
+      screen.getByRole("group", { name: "Cancel common factors" }),
+    ).toHaveAccessibleDescription(
+      "On the original domain, which rule remains for ((x − 3)(x + 8))/((x − 3)(x − 2))?",
+    );
+    answer("Cancel common factors", "(x + 8)/(x − 2)");
+    check();
+    expect(screen.getByRole("status")).toHaveTextContent("Your answers are correct.");
+  });
+
   it("explains a wrong step, gives another question and then offers a fresh complete problem", async () => {
     await renderLesson([{ ...independent, responses: [review] }]);
     answer("Original restrictions", "2 only");
