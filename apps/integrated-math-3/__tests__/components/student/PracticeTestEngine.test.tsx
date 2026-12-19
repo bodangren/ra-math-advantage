@@ -313,3 +313,72 @@ describe("PracticeTestEngine", () => {
     expect(result.score).toBe(1);
   });
 });
+
+describe("A missed practice question", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+  it.each([true, false])(
+    "checks one step, then keeps the first answer and score (step correct %s)",
+    async (correct) => {
+      const onComplete = vi.fn();
+      const api = vi
+        .fn()
+        .mockResolvedValueOnce(
+          Response.json({
+            correct: false,
+            correctAnswer: "4",
+            explanation: "Two pairs give four.",
+            review: {
+              skill: "Counting",
+              prompt: "How many dots in •••?",
+              choices: ["Three", "Two"],
+            },
+          }),
+        )
+        .mockResolvedValueOnce(new Response(null, { status: 500 }))
+        .mockResolvedValueOnce(Response.json({ correct, explanation: "Count one, two, three." }));
+      vi.stubGlobal("fetch", api);
+      render(
+        <PracticeTestEngine
+          moduleConfig={{ ...MOCK_CONFIG, questions: [MOCK_CONFIG.questions[0]] }}
+          onComplete={onComplete}
+        />,
+      );
+      const click = async (name: string) =>
+        userEvent.click(await screen.findByRole("button", { name }));
+      await click("Start Test");
+      await click("3");
+      expect(await screen.findByText("How many dots in •••?")).toBeInTheDocument();
+      expect(screen.queryByText("Count one, two, three.")).toBeNull();
+      const choice = correct ? "Three" : "Two";
+      await click(choice);
+      expect(await screen.findByRole("alert")).toHaveTextContent(/try again/i);
+      await click(choice);
+      expect(await screen.findByText("Count one, two, three.")).toBeInTheDocument();
+      expect(
+        screen.getByText(correct ? "This step is correct." : "Review this step."),
+      ).toBeInTheDocument();
+      expect(JSON.parse(api.mock.calls[2][1].body)).toEqual({
+        questionId: "q1",
+        answer: "3",
+        moduleNumber: 1,
+        reviewAnswer: choice,
+      });
+      await click("Try the original question again");
+      expect(screen.queryByText("Two pairs give four.")).toBeNull();
+      expect(screen.getByRole("button", { name: "4" })).toBeEnabled();
+      await click("4");
+      expect(screen.getByText("Correct on retry.")).toBeInTheDocument();
+      await click("Continue");
+      expect(onComplete).toHaveBeenCalledTimes(1);
+      expect(onComplete.mock.calls[0][0]).toMatchObject({
+        answers: [{ questionId: "q1", answer: "3" }],
+        score: 0,
+        questionCount: 1,
+        perLessonBreakdown: [{ lessonId: "lesson-1", correct: 0, total: 1 }],
+      });
+      expect(api).toHaveBeenCalledTimes(3);
+    },
+  );
+});

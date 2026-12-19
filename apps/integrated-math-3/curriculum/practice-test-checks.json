@@ -1,0 +1,1458 @@
+{
+  "m1-l1-q1": {
+    "skill": "Horizontal shift",
+    "prompt": "Which value makes x + 5 zero?",
+    "correctAnswer": "−5",
+    "distractor": "5",
+    "explanation": "Solve x + 5 = 0 by subtracting 5."
+  },
+  "m1-l1-q2": {
+    "skill": "Horizontal shift",
+    "prompt": "Which expression is zero when x = −6?",
+    "correctAnswer": "x + 6",
+    "distractor": "x − 6",
+    "explanation": "Substitute −6. The sum −6 + 6 equals 0."
+  },
+  "m1-l1-q3": {
+    "skill": "Signed coefficients",
+    "prompt": "For 3x² − 12x + 2, what is −b if b is the coefficient of x?",
+    "correctAnswer": "12",
+    "distractor": "−12",
+    "explanation": "Include the sign. Here b = −12, so −b = 12."
+  },
+  "m1-l1-q4": {
+    "skill": "Sign of a square",
+    "prompt": "If x is nonzero, what is the sign of −(x²)?",
+    "correctAnswer": "Negative",
+    "distractor": "Positive",
+    "explanation": "The square is positive. The minus sign outside changes the sign."
+  },
+  "m1-l2-q1": {
+    "skill": "Square roots",
+    "prompt": "Which real numbers square to 25?",
+    "correctAnswer": "5 and −5",
+    "distractor": "5 only",
+    "explanation": "Both 5·5 and (−5)(−5) equal 25."
+  },
+  "m1-l2-q2": {
+    "skill": "Reading a graph",
+    "prompt": "Which coordinate must be zero at every x-intercept?",
+    "correctAnswer": "The y-coordinate",
+    "distractor": "The x-coordinate",
+    "explanation": "Every point on the horizontal axis has height zero."
+  },
+  "m1-l2-q3": {
+    "skill": "Real squares",
+    "prompt": "Can the square of a real number equal −1?",
+    "correctAnswer": "No",
+    "distractor": "Yes",
+    "explanation": "Every real square is zero or positive."
+  },
+  "m1-l2-q4": {
+    "skill": "Initial value",
+    "prompt": "For height H(t) = 7 + 3t, which input gives the starting height?",
+    "correctAnswer": "t = 0",
+    "distractor": "t = 7",
+    "explanation": "At the start, zero time has elapsed. The output 7 is the starting height."
+  },
+  "m1-l3-q1": {
+    "skill": "Squaring a number",
+    "prompt": "How do you write z² as a product?",
+    "correctAnswer": "z·z",
+    "distractor": "2z",
+    "explanation": "An exponent of 2 means two identical factors. The expression 2z is a sum of two copies of z."
+  },
+  "m1-l3-q2": {
+    "skill": "Signed coefficients",
+    "prompt": "What is the coefficient of i in 5i − 8i?",
+    "correctAnswer": "−3",
+    "distractor": "3",
+    "explanation": "Subtract the coefficients in order. The result is 5 − 8 = −3."
+  },
+  "m1-l3-q3": {
+    "skill": "Conjugate factors",
+    "prompt": "Which identity gives (a + b)(a − b)?",
+    "correctAnswer": "a² − b²",
+    "distractor": "a² + b²",
+    "explanation": "The middle terms cancel. The last product is −b²."
+  },
+  "m1-l3-q4": {
+    "skill": "Isolating a square",
+    "prompt": "If x² + 16 = 0, what is x²?",
+    "correctAnswer": "−16",
+    "distractor": "16",
+    "explanation": "Subtract 16 from each side."
+  },
+  "m1-l4-q1": {
+    "skill": "Factor pairs",
+    "prompt": "Which pair has product 12 and sum 7?",
+    "correctAnswer": "3 and 4",
+    "distractor": "2 and 6",
+    "explanation": "Both products are 12. Only 3 + 4 gives 7."
+  },
+  "m1-l4-q2": {
+    "skill": "Zero product",
+    "prompt": "If (x + 3)(x − 7) = 0, which root comes from x + 3?",
+    "correctAnswer": "−3",
+    "distractor": "3",
+    "explanation": "Set x + 3 equal to zero and subtract 3."
+  },
+  "m1-l4-q3": {
+    "skill": "Cross products",
+    "prompt": "What is the coefficient of x in (3x + 1)(x + 2)?",
+    "correctAnswer": "7",
+    "distractor": "5",
+    "explanation": "Combine 6x and x to get 7x."
+  },
+  "m1-l4-q4": {
+    "skill": "Undoing a square",
+    "prompt": "When x² = 36, is −6 a solution?",
+    "correctAnswer": "Yes",
+    "distractor": "No",
+    "explanation": "Check the product. (−6)(−6) equals 36."
+  },
+  "m1-l5-q1": {
+    "skill": "Perfect square",
+    "prompt": "Which constant completes x² + 10x to a perfect square?",
+    "correctAnswer": "25",
+    "distractor": "5",
+    "explanation": "Half of 10 is 5. Square 5 to get 25."
+  },
+  "m1-l5-q2": {
+    "skill": "Keeping equality",
+    "prompt": "If x² + 8x = 9 and you add 16 on the left, what must the right side become?",
+    "correctAnswer": "25",
+    "distractor": "9",
+    "explanation": "Add 16 on both sides. The new right side is 9 + 16."
+  },
+  "m1-l5-q3": {
+    "skill": "Balancing a rewrite",
+    "prompt": "How can you add 4 to form a square without changing the expression?",
+    "correctAnswer": "Also subtract 4",
+    "distractor": "Also add 4",
+    "explanation": "The net change must be zero. Use +4 − 4."
+  },
+  "m1-l5-q4": {
+    "skill": "Dividing an equation",
+    "prompt": "Divide 3x² + 12x = 15 by 3. Which equation results?",
+    "correctAnswer": "x² + 4x = 5",
+    "distractor": "x² + 12x = 5",
+    "explanation": "Divide every term on both sides by 3."
+  },
+  "m1-l6-q1": {
+    "skill": "Reading coefficients",
+    "prompt": "For 2x² − 7x + 1 = 0, what is the denominator 2a?",
+    "correctAnswer": "4",
+    "distractor": "−14",
+    "explanation": "Use the coefficient of x². Twice 2 is 4."
+  },
+  "m1-l6-q2": {
+    "skill": "Repeated root",
+    "prompt": "How many distinct real numbers does 6 ± √0 represent?",
+    "correctAnswer": "One",
+    "distractor": "Two",
+    "explanation": "Adding or subtracting zero gives the same value."
+  },
+  "m1-l6-q3": {
+    "skill": "Real square roots",
+    "prompt": "Which expression has no real value?",
+    "correctAnswer": "√(−9)",
+    "distractor": "−√9",
+    "explanation": "A negative real input has no real square root. The value of −√9 is −3."
+  },
+  "m1-l6-q4": {
+    "skill": "Discriminant",
+    "prompt": "For x² + 2x + 8, which expression gives b² − 4ac?",
+    "correctAnswer": "4 − 32",
+    "distractor": "4 + 32",
+    "explanation": "Use a = 1, b = 2 and c = 8. Subtract the product 32."
+  },
+  "m1-l7-q1": {
+    "skill": "Product signs",
+    "prompt": "If both factors are negative, what is the sign of their product?",
+    "correctAnswer": "Positive",
+    "distractor": "Negative",
+    "explanation": "For example, (−2)(−3) equals 6."
+  },
+  "m1-l7-q2": {
+    "skill": "Boundary lines",
+    "prompt": "For y ≤ 2x, does the point (1, 2) belong to the solution?",
+    "correctAnswer": "Yes",
+    "distractor": "No",
+    "explanation": "It satisfies equality. The symbol ≤ includes equality."
+  },
+  "m1-l7-q3": {
+    "skill": "Minimum of a square",
+    "prompt": "When is (x − 5)² equal to zero?",
+    "correctAnswer": "x = 5",
+    "distractor": "x = −5",
+    "explanation": "Only zero has square zero. Solve x − 5 = 0."
+  },
+  "m1-l7-q4": {
+    "skill": "Distance from zero",
+    "prompt": "Which describes all real numbers less than 3 units from 0?",
+    "correctAnswer": "−3 < x < 3",
+    "distractor": "x < 3",
+    "explanation": "The distance must be less than 3 on both sides of zero."
+  },
+  "m1-l8-q1": {
+    "skill": "Comparing outputs",
+    "prompt": "At an intersection of y = f(x) and y = g(x), how are the two outputs related?",
+    "correctAnswer": "They are equal.",
+    "distractor": "Both must be zero.",
+    "explanation": "The two graphs share the same ordered pair. Its height can be nonzero."
+  },
+  "m1-l8-q2": {
+    "skill": "Ordered pairs",
+    "prompt": "If y = 9 throughout a graph, which point is on it?",
+    "correctAnswer": "(−3, 9)",
+    "distractor": "(9, −3)",
+    "explanation": "The second coordinate must equal 9."
+  },
+  "m1-l8-q3": {
+    "skill": "Tangency",
+    "prompt": "How many distinct roots does (x − 4)² = 0 have?",
+    "correctAnswer": "One",
+    "distractor": "Two",
+    "explanation": "The same factor appears twice. There is only one distinct root, 4."
+  },
+  "m1-l8-q4": {
+    "skill": "Substitution",
+    "prompt": "Which equation eliminates y from y = x − 1 and y = 2x²?",
+    "correctAnswer": "x − 1 = 2x²",
+    "distractor": "x + 1 = 2x²",
+    "explanation": "Replace y in the second equation with the complete right side of the first."
+  },
+  "m2-l1-q1": {
+    "skill": "Read an exponent",
+    "prompt": "In 9t⁶, which number tells how many factors of t to multiply?",
+    "correctAnswer": "6",
+    "distractor": "9",
+    "explanation": "The raised 6 counts the factors of t. The 9 multiplies the power."
+  },
+  "m2-l1-q2": {
+    "skill": "Check an exponent",
+    "prompt": "Which power has a nonnegative integer exponent?",
+    "correctAnswer": "t⁷",
+    "distractor": "t⁻²",
+    "explanation": "The exponent 7 is a whole number. The exponent −2 is negative."
+  },
+  "m2-l1-q3": {
+    "skill": "Read a signed coefficient",
+    "prompt": "What is the coefficient of z⁵ in −8z⁵?",
+    "correctAnswer": "−8",
+    "distractor": "8",
+    "explanation": "The term is (−8) times z⁵. Keep the minus sign with the number."
+  },
+  "m2-l1-q4": {
+    "skill": "Find the sign of a leading term",
+    "prompt": "For large positive t, what sign does 6t⁷ have?",
+    "correctAnswer": "Positive",
+    "distractor": "Negative",
+    "explanation": "All seven factors of t are positive. The multiplier 6 is also positive."
+  },
+  "m2-l2-q1": {
+    "skill": "Use a turning point bound",
+    "prompt": "A polynomial graph of degree n can have at most n − 1 turns. For n = 7, what is the bound?",
+    "correctAnswer": "6 turns",
+    "distractor": "7 turns",
+    "explanation": "Substitute 7 for n. Subtract one to get 7 − 1 = 6."
+  },
+  "m2-l2-q2-v2": {
+    "skill": "Find a sign change",
+    "prompt": "Which pair of outputs has opposite signs?",
+    "correctAnswer": "−8 and 5",
+    "distractor": "−8 and −5",
+    "explanation": "Negative outputs lie below the axis. Positive outputs lie above it. Only −8 and 5 have different signs."
+  },
+  "m2-l2-q3": {
+    "skill": "Check the sign across an even power",
+    "prompt": "What signs does (t − 5)² have at t = 3 and t = 7?",
+    "correctAnswer": "Both positive",
+    "distractor": "One negative and one positive",
+    "explanation": "At 3, the square is (−2)² = 4. At 7, it is 2² = 4."
+  },
+  "m2-l2-q4": {
+    "skill": "Use continuity",
+    "prompt": "A continuous function has values −8 at 5 and 6 at 9. Can its graph avoid the x-axis between 5 and 9?",
+    "correctAnswer": "No",
+    "distractor": "Yes",
+    "explanation": "The output changes from negative to positive. With no break, the curve must reach zero."
+  },
+  "m2-l3-q1": {
+    "skill": "Combine like terms",
+    "prompt": "Simplify 6t² − 9t².",
+    "correctAnswer": "−3t²",
+    "distractor": "−3t⁴",
+    "explanation": "The terms share t². Subtract the coefficients to get (6 − 9)t² = −3t²."
+  },
+  "m2-l3-q2": {
+    "skill": "Distribute a minus sign",
+    "prompt": "Remove the parentheses in −(7t − 9).",
+    "correctAnswer": "−7t + 9",
+    "distractor": "−7t − 9",
+    "explanation": "Multiply both terms by −1. The second product is (−1)(−9) = 9."
+  },
+  "m2-l3-q3": {
+    "skill": "Multiply by a variable",
+    "prompt": "Expand t(6t² − 8t).",
+    "correctAnswer": "6t³ − 8t²",
+    "distractor": "6t³ − 8t",
+    "explanation": "Multiply each term by t. This gives 6t³ and −8t²."
+  },
+  "m2-l3-q4": {
+    "skill": "Distribute a monomial",
+    "prompt": "Expand 4z(2z² + 7).",
+    "correctAnswer": "8z³ + 28z",
+    "distractor": "8z³ + 28",
+    "explanation": "Multiply 4z by each term. The products are 8z³ and 28z."
+  },
+  "m2-l4-q1": {
+    "skill": "Divide leading terms",
+    "prompt": "Divide the leading term 8t² by 2t. What is the first quotient term?",
+    "correctAnswer": "4t",
+    "distractor": "4t²",
+    "explanation": "Divide 8 by 2 and subtract the exponents of t. This gives 4t."
+  },
+  "m2-l4-q2": {
+    "skill": "Find the zero of a divisor",
+    "prompt": "Which input makes t + 9 equal to zero?",
+    "correctAnswer": "−9",
+    "distractor": "9",
+    "explanation": "Solve t + 9 = 0. Subtract 9 from both sides."
+  },
+  "m2-l4-q3": {
+    "skill": "Multiply and add in synthetic division",
+    "prompt": "Use −4 in synthetic division. The most recent bottom entry is 3. The next coefficient is 6. What bottom entry comes next?",
+    "correctAnswer": "−6",
+    "distractor": "18",
+    "explanation": "Multiply −4 by 3 to get −12. Then add 6 to get −6."
+  },
+  "m2-l4-q4": {
+    "skill": "Evaluate a division identity",
+    "prompt": "If H(t) = (t − 6)Q(t) + 8 for a polynomial Q, find H(6).",
+    "correctAnswer": "8",
+    "distractor": "14",
+    "explanation": "At t = 6, the factor 6 − 6 is zero. Only the constant 8 remains."
+  },
+  "m2-l5-q1": {
+    "skill": "Count products in a cube",
+    "prompt": "In (t + 7)³, how many ways can you take 7 from one factor and t from the other two?",
+    "correctAnswer": "3",
+    "distractor": "1",
+    "explanation": "The 7 can come from the first, second or third factor. These are three separate products."
+  },
+  "m2-l5-q2": {
+    "skill": "Count choices for a binomial term",
+    "prompt": "For the t³ term in (t + 5)⁵, how many ways can you choose the two factors that contribute 5?",
+    "correctAnswer": "10",
+    "distractor": "20",
+    "explanation": "There are 5 × 4 ordered choices. Each pair occurs twice, so 20 ÷ 2 = 10."
+  },
+  "m2-l5-q3": {
+    "skill": "Build Pascal’s triangle",
+    "prompt": "Two adjacent entries in a row of Pascal’s triangle are 5 and 10. What number goes between them in the next row?",
+    "correctAnswer": "15",
+    "distractor": "50",
+    "explanation": "Add the two entries above the new position. Their sum is 5 + 10 = 15."
+  },
+  "m2-l5-q4": {
+    "skill": "Square a monomial",
+    "prompt": "What is (−5t)²?",
+    "correctAnswer": "25t²",
+    "distractor": "−25t²",
+    "explanation": "Square each factor. The product of two negative fives is 25, so the result is 25t²."
+  },
+  "m3-l1-q1": {
+    "skill": "Read the input at an intercept",
+    "prompt": "The graph of y = h(t) meets the horizontal axis at (−6, 0). At which input does h(t) equal zero?",
+    "correctAnswer": "−6",
+    "distractor": "0",
+    "explanation": "The first coordinate gives the input. The second coordinate shows that h(−6) = 0."
+  },
+  "m3-l1-q2": {
+    "skill": "Count distinct zeros",
+    "prompt": "The factors of (t − 5)²(t + 8) give the list 5, 5, −8. How many different zeros are in the list?",
+    "correctAnswer": "2",
+    "distractor": "3",
+    "explanation": "Count 5 once. The other zero is −8. This gives two distinct zeros."
+  },
+  "m3-l1-q3": {
+    "skill": "Locate a sign change",
+    "prompt": "A calculator gives h(2.1) = −0.7, h(2.2) = −0.1 and h(2.3) = 0.6. Which interval has opposite signs at its endpoints?",
+    "correctAnswer": "From 2.2 to 2.3",
+    "distractor": "From 2.1 to 2.2",
+    "explanation": "Compare the outputs. The signs differ at 2.2 and 2.3 because −0.1 is negative and 0.6 is positive."
+  },
+  "m3-l1-q4": {
+    "skill": "Match a zero to a factor",
+    "prompt": "Which linear factor equals zero at t = −7?",
+    "correctAnswer": "t + 7",
+    "distractor": "t − 7",
+    "explanation": "Substitute −7 into both expressions. Only −7 + 7 equals zero."
+  },
+  "m3-l2-q1": {
+    "skill": "Factor out a variable",
+    "prompt": "Factor t out of t³ − 25t.",
+    "correctAnswer": "t(t² − 25)",
+    "distractor": "t(t² − 25t)",
+    "explanation": "Divide each term by t to get the terms t² and −25 inside the parentheses."
+  },
+  "m3-l2-q2": {
+    "skill": "Substitute for a square",
+    "prompt": "If u = t², how do you write t⁴ − 7t² in terms of u?",
+    "correctAnswer": "u² − 7u",
+    "distractor": "u⁴ − 7u",
+    "explanation": "Use t⁴ = (t²)² = u². Replace t² in the second term with u."
+  },
+  "m3-l2-q3": {
+    "skill": "Take a real cube root",
+    "prompt": "Which real number has cube −125?",
+    "correctAnswer": "−5",
+    "distractor": "5",
+    "explanation": "Three negative factors give a negative product. The product (−5)(−5)(−5) is −125."
+  },
+  "m3-l2-q4": {
+    "skill": "Find a common binomial",
+    "prompt": "Factor 6 out of 6t + 30.",
+    "correctAnswer": "6(t + 5)",
+    "distractor": "6(t + 30)",
+    "explanation": "Both terms have factor 6. Divide 30 by 6 to get 5 inside the parentheses."
+  },
+  "m3-l3-q1": {
+    "skill": "Multiply a mixed term",
+    "prompt": "What is the product of 2uv and v?",
+    "correctAnswer": "2uv²",
+    "distractor": "2u²v",
+    "explanation": "The factors contain one u and two copies of v. This gives 2uv²."
+  },
+  "m3-l3-q2": {
+    "skill": "Recognize a perfect cube",
+    "prompt": "Which power of 5 equals 125?",
+    "correctAnswer": "5³",
+    "distractor": "5²",
+    "explanation": "Compute 5 × 5 × 5 = 125. Three factors of 5 give the cube."
+  },
+  "m3-l3-q3": {
+    "skill": "Find a square base",
+    "prompt": "Which expression has square 81t²?",
+    "correctAnswer": "9t",
+    "distractor": "81t",
+    "explanation": "Squaring 9t gives 9²t² = 81t²."
+  },
+  "m3-l3-q4": {
+    "skill": "Test a proposed identity",
+    "prompt": "At t = 2, (t + 4)² = 36 and t² + 16 = 20. Can these expressions be equal for every t?",
+    "correctAnswer": "No",
+    "distractor": "Yes",
+    "explanation": "An identity must hold for every allowed value. The unequal results at t = 2 disprove the claim."
+  },
+  "m3-l4-q1": {
+    "skill": "Evaluate a polynomial",
+    "prompt": "If H(t) = t² − 7t, what is H(4)?",
+    "correctAnswer": "−12",
+    "distractor": "−6",
+    "explanation": "Substitute 4 for t in both terms. Compute 4² − 7(4) = 16 − 28 = −12."
+  },
+  "m3-l4-q2": {
+    "skill": "Interpret a zero remainder",
+    "prompt": "Dividing H(t) by t + 8 gives quotient Q(t) and remainder zero. Which equation follows?",
+    "correctAnswer": "H(t) = (t + 8)Q(t)",
+    "distractor": "H(t) = (t + 8) + Q(t)",
+    "explanation": "Multiply the divisor by the quotient and add the remainder. Adding zero leaves the product."
+  },
+  "m3-l4-q3": {
+    "skill": "Substitute a negative input",
+    "prompt": "If H(t) = kt² + 7t, what is H(−3)?",
+    "correctAnswer": "9k − 21",
+    "distractor": "−9k − 21",
+    "explanation": "Substitute −3 for t. Since (−3)² = 9, the result is 9k + 7(−3) = 9k − 21."
+  },
+  "m3-l4-q4": {
+    "skill": "Factor a quadratic quotient",
+    "prompt": "Which product equals t² + 3t − 28?",
+    "correctAnswer": "(t + 7)(t − 4)",
+    "distractor": "(t − 7)(t + 4)",
+    "explanation": "The constants must multiply to −28 and add to 3. The pair 7 and −4 works."
+  },
+  "m3-l5-q1": {
+    "skill": "Solve a negative square equation",
+    "prompt": "What are the complex solutions to t² = −25?",
+    "correctAnswer": "5i and −5i",
+    "distractor": "5 and −5",
+    "explanation": "Since i² = −1, both (5i)² and (−5i)² equal −25."
+  },
+  "m3-l5-q2": {
+    "skill": "Multiply conjugate factors",
+    "prompt": "What is (u − 4i)(u + 4i)?",
+    "correctAnswer": "u² + 16",
+    "distractor": "u² − 16",
+    "explanation": "Use the difference of squares. The product is u² − (4i)² = u² − (−16) = u² + 16."
+  },
+  "m3-l5-q3": {
+    "skill": "Count repeated factors",
+    "prompt": "How many zeros does (t + 7)³(t − 6) have when you count repeated zeros each time?",
+    "correctAnswer": "4",
+    "distractor": "2",
+    "explanation": "The factor t + 7 occurs three times and t − 6 occurs once. Count 3 + 1 = 4."
+  },
+  "m3-l5-q4": {
+    "skill": "Form a complex conjugate",
+    "prompt": "What is the conjugate of −6 − 5i?",
+    "correctAnswer": "−6 + 5i",
+    "distractor": "6 − 5i",
+    "explanation": "Keep the real part −6. Change the sign of the imaginary part from −5i to 5i."
+  },
+  "m4-l1-q1": {
+    "skill": "Add signed constants",
+    "prompt": "When you add 7t − 8 and 6t + 5, what is the constant term?",
+    "correctAnswer": "−3",
+    "distractor": "−13",
+    "explanation": "Add the constants with their signs. The sum is −8 + 5 = −3."
+  },
+  "m4-l1-q2": {
+    "skill": "Read the order of composition",
+    "prompt": "Given k(6) = 9 and h(6) = 4, what is the input to h in (h ∘ k)(6)?",
+    "correctAnswer": "9",
+    "distractor": "4",
+    "explanation": "In h(k(6)), evaluate the inner function k first. Its output 9 becomes the input to h."
+  },
+  "m4-l1-q3": {
+    "skill": "Multiply two function values",
+    "prompt": "If p(4) = 7 and q(4) = −3, find (p · q)(4).",
+    "correctAnswer": "−21",
+    "distractor": "4",
+    "explanation": "The dot means multiply the two outputs. Compute 7 × (−3) = −21."
+  },
+  "m4-l1-q4": {
+    "skill": "Find an excluded input",
+    "prompt": "For which input is the denominator of 7/(t + 6) zero?",
+    "correctAnswer": "−6",
+    "distractor": "6",
+    "explanation": "Set t + 6 equal to zero. Subtract 6 to get t = −6."
+  },
+  "m4-l2-q1": {
+    "skill": "Undo a linear operation",
+    "prompt": "If 3t − 7 = 11, which equation undoes the subtraction?",
+    "correctAnswer": "3t = 18",
+    "distractor": "3t = 4",
+    "explanation": "Add 7 to both sides. This leaves 3t = 11 + 7 = 18."
+  },
+  "m4-l2-q2": {
+    "skill": "Check for a repeated output",
+    "prompt": "A function sends −4 and 6 to the same value 9. Is it one-to-one?",
+    "correctAnswer": "No",
+    "distractor": "Yes",
+    "explanation": "A one-to-one function sends different inputs to different outputs. Here both inputs give 9."
+  },
+  "m4-l2-q3": {
+    "skill": "Reverse an ordered pair",
+    "prompt": "Which point on the inverse corresponds to (−8, 6) on a one-to-one function?",
+    "correctAnswer": "(6, −8)",
+    "distractor": "(8, −6)",
+    "explanation": "Exchange the input and output. The input to the inverse is 6 and its output is −8."
+  },
+  "m4-l2-q4": {
+    "skill": "Use the range of a function",
+    "prompt": "A one-to-one function has domain [4, 9] and range [−2, 5]. What is the domain of its inverse?",
+    "correctAnswer": "[−2, 5]",
+    "distractor": "[4, 9]",
+    "explanation": "The inverse takes the original outputs as inputs. Those outputs fill [−2, 5]."
+  },
+  "m4-l3-q1": {
+    "skill": "Read the index of a root",
+    "prompt": "Which exponent on t gives its fifth root for every positive t?",
+    "correctAnswer": "1/5",
+    "distractor": "5",
+    "explanation": "Raising the fifth root to the fifth power gives t. The exponent must satisfy 5 × (1/5) = 1."
+  },
+  "m4-l3-q2": {
+    "skill": "Find a fourth root",
+    "prompt": "What is the positive fourth root of 81?",
+    "correctAnswer": "3",
+    "distractor": "9",
+    "explanation": "The product 3 × 3 × 3 × 3 is 81. The fourth root is 3."
+  },
+  "m4-l3-q3": {
+    "skill": "Combine nested powers",
+    "prompt": "Which exponent on t gives (t³)^(1/6) for all positive t?",
+    "correctAnswer": "1/2",
+    "distractor": "18",
+    "explanation": "Multiply the exponents to get 3 × (1/6) = 3/6 = 1/2."
+  },
+  "m4-l3-q4": {
+    "skill": "Write a reciprocal as a power",
+    "prompt": "For t > 0, which power equals 1/t⁵ for every t?",
+    "correctAnswer": "t⁻⁵",
+    "distractor": "t⁵",
+    "explanation": "A negative exponent gives a reciprocal. The reciprocal of t⁵ is t⁻⁵."
+  },
+  "m4-l4-q1": {
+    "skill": "Include the square root endpoint",
+    "prompt": "For y = √(t − 8), is t = 8 allowed?",
+    "correctAnswer": "Yes",
+    "distractor": "No",
+    "explanation": "At t = 8 the radicand is zero. The square root of zero exists and equals zero."
+  },
+  "m4-l4-q2": {
+    "skill": "Find the start of a radical graph",
+    "prompt": "At which input does the graph of y = √(t + 6) start?",
+    "correctAnswer": "t = −6",
+    "distractor": "t = 6",
+    "explanation": "Set the expression under the square root to zero. Subtract 6 from both sides of t + 6 = 0 to get t = −6."
+  },
+  "m4-l4-q3": {
+    "skill": "Reverse an inequality",
+    "prompt": "Which inequality holds for every u ≥ 2?",
+    "correctAnswer": "−u ≤ −2",
+    "distractor": "−u ≥ −2",
+    "explanation": "Multiplying an inequality by −1 reverses its direction. This gives −u ≤ −2."
+  },
+  "m4-l4-q4": {
+    "skill": "Evaluate a negative cube root",
+    "prompt": "What is ∛(−27)?",
+    "correctAnswer": "−3",
+    "distractor": "3",
+    "explanation": "The product (−3)(−3)(−3) is −27. The real cube root is −3."
+  },
+  "m4-l5-q1": {
+    "skill": "Find a square factor",
+    "prompt": "What is the largest perfect square that divides 72?",
+    "correctAnswer": "36",
+    "distractor": "9",
+    "explanation": "Use 72 = 2³ × 3². A square needs pairs of equal factors. Take one pair of each to get 2² × 3² = 36."
+  },
+  "m4-l5-q2": {
+    "skill": "Read an implied coefficient",
+    "prompt": "In 8√7 − √7, what is the signed coefficient of the second term?",
+    "correctAnswer": "−1",
+    "distractor": "1",
+    "explanation": "Write the second term as (−1) × √7. The subtraction gives a negative coefficient."
+  },
+  "m4-l5-q3": {
+    "skill": "Multiply square roots",
+    "prompt": "Which single square root equals √5 × √7?",
+    "correctAnswer": "√35",
+    "distractor": "√12",
+    "explanation": "Multiply the numbers under the roots. The product is √(5 × 7) = √35."
+  },
+  "m4-l5-q4": {
+    "skill": "Remove a radical from a product",
+    "prompt": "Which factor makes the product with √11 a positive integer?",
+    "correctAnswer": "√11",
+    "distractor": "11",
+    "explanation": "The product √11 × √11 is 11. Multiplying by 11 leaves 11√11."
+  },
+  "m4-l6-q1": {
+    "skill": "Square a number",
+    "prompt": "What does 7² mean?",
+    "correctAnswer": "7 × 7",
+    "distractor": "2 × 7",
+    "explanation": "The exponent counts factors of 7. Two factors give 7 × 7 = 49."
+  },
+  "m4-l6-q2": {
+    "skill": "Square both sides",
+    "prompt": "If √(3t + 7) = 4, which equation results when you square both sides?",
+    "correctAnswer": "3t + 7 = 16",
+    "distractor": "3t + 7 = 8",
+    "explanation": "Squaring removes the square root on the left. On the right, 4² = 16."
+  },
+  "m4-l6-q3": {
+    "skill": "Check a possible solution",
+    "prompt": "Does t = −3 satisfy √(t + 12) = t?",
+    "correctAnswer": "No",
+    "distractor": "Yes",
+    "explanation": "Substitute −3 to get √9 = −3. The principal square root of 9 is 3, so the equation fails."
+  },
+  "m4-l6-q4": {
+    "skill": "Undo a cube root",
+    "prompt": "If ∛u = −4, what is u?",
+    "correctAnswer": "−64",
+    "distractor": "16",
+    "explanation": "Cube both sides. Then u = (−4)(−4)(−4) = −64."
+  },
+  "m5-l1-q1": {
+    "skill": "Locate a y-intercept",
+    "prompt": "Which point lies on the y-axis?",
+    "correctAnswer": "(0, 7)",
+    "distractor": "(7, 0)",
+    "explanation": "Every point on the y-axis has first coordinate zero. In (0, 7), the first coordinate is zero."
+  },
+  "m5-l1-q2": {
+    "skill": "Find the input for a shift",
+    "prompt": "For y = 7^(t + 5), which input makes the exponent zero?",
+    "correctAnswer": "t = −5",
+    "distractor": "t = 5",
+    "explanation": "Set t + 5 equal to zero. Subtract 5 to get t = −5."
+  },
+  "m5-l1-q3": {
+    "skill": "Shift a limiting value",
+    "prompt": "As t decreases without bound, h(t) approaches 0. What does h(t) + 6 approach?",
+    "correctAnswer": "6",
+    "distractor": "0",
+    "explanation": "Adding 6 increases each output by 6. The outputs approach 0 + 6 = 6."
+  },
+  "m5-l1-q4": {
+    "skill": "Compare consecutive powers",
+    "prompt": "Which is greater, (3/4)² or (3/4)³?",
+    "correctAnswer": "(3/4)²",
+    "distractor": "(3/4)³",
+    "explanation": "The square is 9/16 = 36/64. The cube is 27/64, which is smaller."
+  },
+  "m5-l2-q1": {
+    "skill": "Count repeated factors",
+    "prompt": "What exponent on 6 gives 6 × 6 × 6 × 6?",
+    "correctAnswer": "4",
+    "distractor": "24",
+    "explanation": "There are four factors of 6. Write their product as 6⁴."
+  },
+  "m5-l2-q2": {
+    "skill": "Solve for an exponent variable",
+    "prompt": "After you match exponents, you have 4t = 7. What is t?",
+    "correctAnswer": "7/4",
+    "distractor": "4/7",
+    "explanation": "Divide both sides by 4. The result is t = 7/4."
+  },
+  "m5-l2-q3": {
+    "skill": "Compare powers of a base above one",
+    "prompt": "For real numbers a > b, which is greater, 7ᵃ or 7ᵇ?",
+    "correctAnswer": "7ᵃ",
+    "distractor": "7ᵇ",
+    "explanation": "The base 7 is greater than 1. A larger exponent gives a larger value, so 7ᵃ > 7ᵇ."
+  },
+  "m5-l2-q4": {
+    "skill": "Rewrite a number with a given base",
+    "prompt": "Which power of 8 equals 64?",
+    "correctAnswer": "8²",
+    "distractor": "8³",
+    "explanation": "The product 8 × 8 equals 64. It contains two factors of 8."
+  },
+  "m5-l3-q1": {
+    "skill": "Use the exponential key",
+    "prompt": "Which exponent on a calculator’s eˣ key gives the base e itself?",
+    "correctAnswer": "1",
+    "distractor": "0",
+    "explanation": "An exponent of 1 gives one factor of the base. Use e¹ to display the value of e."
+  },
+  "m5-l3-q2": {
+    "skill": "Interpret a logarithm",
+    "prompt": "Since 3⁴ = 81, what is log₃(81)?",
+    "correctAnswer": "4",
+    "distractor": "3",
+    "explanation": "The logarithm asks for the exponent on the base 3. Four factors of 3 give 81."
+  },
+  "m5-l3-q3-v2": {
+    "skill": "Add to a function output",
+    "prompt": "If h(2) = 7, which point must lie on y = h(t) + 3?",
+    "correctAnswer": "(2, 10)",
+    "distractor": "(5, 7)",
+    "explanation": "Keep the input 2 and add 3 to the output 7. This gives the point (2, 10)."
+  },
+  "m5-l3-q4": {
+    "skill": "Subtract exponents in a quotient",
+    "prompt": "Write 8⁶ ÷ 8⁶ as one power of 8. What is its exponent?",
+    "correctAnswer": "0",
+    "distractor": "12",
+    "explanation": "For division with the same base, subtract the exponents. The exponent is 6 − 6 = 0."
+  },
+  "m5-l4-q1": {
+    "skill": "Find a multiplier",
+    "prompt": "What number multiplies 5 to give 20?",
+    "correctAnswer": "4",
+    "distractor": "1/4",
+    "explanation": "Solve 5r = 20 by dividing 20 by 5. This gives r = 4."
+  },
+  "m5-l4-q2": {
+    "skill": "Count changes between terms",
+    "prompt": "How many times do you multiply by the common ratio to get from the first term to the seventh term?",
+    "correctAnswer": "6 times",
+    "distractor": "7 times",
+    "explanation": "Each multiplication advances one term. The number of steps is 7 − 1 = 6."
+  },
+  "m5-l4-q3": {
+    "skill": "Add the terms of a series",
+    "prompt": "A geometric series starts 5 + 15 + 45 + 135. What is the sum of only the first three terms?",
+    "correctAnswer": "65",
+    "distractor": "45",
+    "explanation": "Stop after 45. Add 5 + 15 + 45 = 65."
+  },
+  "m5-l4-q4-v2": {
+    "skill": "Use a fractional common ratio",
+    "prompt": "A geometric sequence begins with 81 and has common ratio 1/3. What is the next term?",
+    "correctAnswer": "27",
+    "distractor": "243",
+    "explanation": "Multiply 81 by 1/3. This gives 81 ÷ 3 = 27."
+  },
+  "m5-l5-q1": {
+    "skill": "Convert percent growth to a factor",
+    "prompt": "A balance grows by 12% each year. Which factor takes it to the next year?",
+    "correctAnswer": "1.12",
+    "distractor": "0.12",
+    "explanation": "Keep the full balance and add 12% of it. The factor is 1 + 0.12 = 1.12."
+  },
+  "m5-l5-q2": {
+    "skill": "Count doubling periods",
+    "prompt": "An amount doubles every 4 days. How many doubling periods pass in 20 days?",
+    "correctAnswer": "5",
+    "distractor": "80",
+    "explanation": "Divide the elapsed time by the length of each period. This gives 20 ÷ 4 = 5 periods."
+  },
+  "m5-l5-q3": {
+    "skill": "Compare ratios over equal intervals",
+    "prompt": "Three monthly totals are 16, 24 and 36. Which stays the same from month to month?",
+    "correctAnswer": "The ratio",
+    "distractor": "The difference",
+    "explanation": "Both ratios are 1.5 because 24 ÷ 16 = 36 ÷ 24 = 1.5. The differences are 8 and 12."
+  },
+  "m5-l5-q4": {
+    "skill": "Find the percent that remains",
+    "prompt": "A machine loses 22% of its value. What percent of the original value remains?",
+    "correctAnswer": "78%",
+    "distractor": "22%",
+    "explanation": "Start with 100% and subtract the loss. This gives 100% − 22% = 78%."
+  },
+  "m6-l1-q1": {
+    "skill": "Roles in a logarithm",
+    "prompt": "If 5³ = 125, which number is the base?",
+    "correctAnswer": "5",
+    "distractor": "3",
+    "explanation": "The exponent 3 tells how many factors of 5 to multiply."
+  },
+  "m6-l1-q2": {
+    "skill": "Recognizing powers",
+    "prompt": "Which exponent on 4 gives 64?",
+    "correctAnswer": "3",
+    "distractor": "2",
+    "explanation": "Three factors of 4 give 4 × 4 × 4 = 64."
+  },
+  "m6-l1-q3": {
+    "skill": "Positive arguments",
+    "prompt": "Which x makes x + 2 strictly positive?",
+    "correctAnswer": "−1",
+    "distractor": "−2",
+    "explanation": "The input −1 gives 1. The input −2 gives zero, which is not positive."
+  },
+  "m6-l1-q4": {
+    "skill": "Inverse pairs",
+    "prompt": "If a one-to-one function sends 3 to 10, what does its inverse do to 10?",
+    "correctAnswer": "It gives 3.",
+    "distractor": "It gives 10.",
+    "explanation": "An inverse reverses the input and output of the original pair."
+  },
+  "m6-l2-q1": {
+    "skill": "Adding exponents",
+    "prompt": "For positive a, what is a²·a³?",
+    "correctAnswer": "a⁵",
+    "distractor": "a⁶",
+    "explanation": "Count the factors of a. There are 2 + 3 = 5."
+  },
+  "m6-l2-q2": {
+    "skill": "Reading powers",
+    "prompt": "If 2⁵ = 32, what is log₂(32)?",
+    "correctAnswer": "5",
+    "distractor": "32",
+    "explanation": "The logarithm asks for the exponent, which is 5."
+  },
+  "m6-l2-q3": {
+    "skill": "Power rule",
+    "prompt": "For positive x, what is x·x·x?",
+    "correctAnswer": "x³",
+    "distractor": "3x",
+    "explanation": "Three equal factors give a third power. A sum of three x terms gives 3x."
+  },
+  "m6-l2-q4": {
+    "skill": "Subtracting exponents",
+    "prompt": "What is 3⁵ divided by 3²?",
+    "correctAnswer": "3³",
+    "distractor": "3⁷",
+    "explanation": "Cancel two factors of 3. Three remain in the numerator."
+  },
+  "m6-l3-q1": {
+    "skill": "Logarithm notation",
+    "prompt": "In log₇(49) = 2, which value is the base?",
+    "correctAnswer": "7",
+    "distractor": "49",
+    "explanation": "The equivalent equation is 7² = 49. The exponent acts on the base 7."
+  },
+  "m6-l3-q2": {
+    "skill": "Powers of ten",
+    "prompt": "How many factors of 10 give 10,000?",
+    "correctAnswer": "4",
+    "distractor": "5",
+    "explanation": "Write 10 × 10 × 10 × 10. Each factor adds a zero to 1."
+  },
+  "m6-l3-q3": {
+    "skill": "Negative exponents",
+    "prompt": "Which fraction equals 10⁻³?",
+    "correctAnswer": "1/1000",
+    "distractor": "−1/1000",
+    "explanation": "A negative exponent takes a reciprocal. It leaves the value positive."
+  },
+  "m6-l3-q4-v2": {
+    "skill": "Solving for an exponent",
+    "prompt": "If y·log(5) = log(12), which expression gives y?",
+    "correctAnswer": "log(12)/log(5)",
+    "distractor": "log(5)/log(12)",
+    "explanation": "Divide both sides by the coefficient of y."
+  },
+  "m6-l4-q1": {
+    "skill": "Matching inverse functions",
+    "prompt": "Which notation gives the inverse function of y = 5^x?",
+    "correctAnswer": "y = log₅(x)",
+    "distractor": "y = x⁵",
+    "explanation": "The logarithm uses the same base as the exponential it reverses."
+  },
+  "m6-l4-q2": {
+    "skill": "Inverse operations",
+    "prompt": "For a positive base b other than 1, what is log_b(b²)?",
+    "correctAnswer": "2",
+    "distractor": "b",
+    "explanation": "The logarithm recovers the exponent on b."
+  },
+  "m6-l4-q3": {
+    "skill": "Zero exponent",
+    "prompt": "What is 6⁰?",
+    "correctAnswer": "1",
+    "distractor": "0",
+    "explanation": "Divide 6² by 6². The quotient is 1 and subtracting the exponents gives 6⁰."
+  },
+  "m6-l4-q4": {
+    "skill": "Undoing an exponential",
+    "prompt": "Which operation undoes raising e to a power?",
+    "correctAnswer": "Take the natural logarithm.",
+    "distractor": "Divide by e.",
+    "explanation": "Taking ln recovers the exponent. Division by e decreases the exponent by 1."
+  },
+  "m6-l5-q1": {
+    "skill": "Equal bases",
+    "prompt": "If 4^x = 4⁵, what is x?",
+    "correctAnswer": "5",
+    "distractor": "4",
+    "explanation": "The function with base 4 increases. Equal outputs have equal exponents."
+  },
+  "m6-l5-q2-v2": {
+    "skill": "Half-life",
+    "prompt": "How many halvings reduce 80 to 20?",
+    "correctAnswer": "2",
+    "distractor": "4",
+    "explanation": "One halving gives 40. A second gives 20."
+  },
+  "m6-l5-q3": {
+    "skill": "Solving a shifted exponent",
+    "prompt": "If x + 3 = 8, what is x?",
+    "correctAnswer": "5",
+    "distractor": "11",
+    "explanation": "Subtract 3 from both sides."
+  },
+  "m6-l5-q4": {
+    "skill": "Exponential versus linear change",
+    "prompt": "In B(t) = 7·2^t, what happens each time t increases by one?",
+    "correctAnswer": "The amount doubles.",
+    "distractor": "The amount rises by 2.",
+    "explanation": "Increasing the exponent by 1 adds a factor of 2."
+  },
+  "m7-l1-q1": {
+    "skill": "Canceling equal factors",
+    "prompt": "For x ≠ 0, what is x³/x?",
+    "correctAnswer": "x²",
+    "distractor": "x³",
+    "explanation": "Write three factors of x above one factor of x. Cancel one pair."
+  },
+  "m7-l1-q2": {
+    "skill": "Reciprocals",
+    "prompt": "For nonzero a and b, what is the reciprocal of a/b?",
+    "correctAnswer": "b/a",
+    "distractor": "−a/b",
+    "explanation": "The reciprocal gives a product of 1 with the original fraction."
+  },
+  "m7-l1-q3": {
+    "skill": "Difference of squares",
+    "prompt": "Which product equals x² − 25?",
+    "correctAnswer": "(x − 5)(x + 5)",
+    "distractor": "(x − 5)²",
+    "explanation": "The opposite middle terms cancel. The constant product is −25."
+  },
+  "m7-l1-q4": {
+    "skill": "Division by a fraction",
+    "prompt": "Which multiplication equals 8 ÷ (2/3)?",
+    "correctAnswer": "8 × (3/2)",
+    "distractor": "8 × (2/3)",
+    "explanation": "The product (2/3)(3/2) equals 1. Multiplying 8 by 3/2 gives 12, and 12 × (2/3) gives 8 again."
+  },
+  "m7-l2-q1": {
+    "skill": "Like denominators",
+    "prompt": "What is 2/9 + 4/9?",
+    "correctAnswer": "6/9",
+    "distractor": "6/18",
+    "explanation": "Add the number of ninths. The size of each part stays one ninth."
+  },
+  "m7-l2-q2": {
+    "skill": "Combining numerators",
+    "prompt": "Simplify (x − 3) + (x + 3).",
+    "correctAnswer": "2x",
+    "distractor": "2x + 6",
+    "explanation": "Combine the two x terms. The constants −3 and 3 cancel."
+  },
+  "m7-l2-q3": {
+    "skill": "Factoring a common term",
+    "prompt": "Which product equals 5x − 15?",
+    "correctAnswer": "5(x − 3)",
+    "distractor": "5(x − 15)",
+    "explanation": "Divide each term by 5 to obtain x and −3."
+  },
+  "m7-l2-q4": {
+    "skill": "Common denominators",
+    "prompt": "For x ≠ 0, which factor turns 1/x into a fraction with denominator x(x + 5) when x ≠ −5?",
+    "correctAnswer": "(x + 5)/(x + 5)",
+    "distractor": "x/x",
+    "explanation": "Multiply both numerator and denominator by the missing factor x + 5."
+  },
+  "m7-l3-q1": {
+    "skill": "Denominator zero",
+    "prompt": "Which input makes x + 6 zero?",
+    "correctAnswer": "−6",
+    "distractor": "6",
+    "explanation": "Subtract 6 from both sides of x + 6 = 0."
+  },
+  "m7-l3-q2": {
+    "skill": "End behavior",
+    "prompt": "As positive x grows without bound, what does 1/x approach?",
+    "correctAnswer": "0",
+    "distractor": "1",
+    "explanation": "The numerator stays at 1 while the denominator grows."
+  },
+  "m7-l3-q3": {
+    "skill": "Reciprocal coordinates",
+    "prompt": "When x = −4, what is 1/x?",
+    "correctAnswer": "−1/4",
+    "distractor": "4",
+    "explanation": "The reciprocal keeps the negative sign. Its product with −4 is 1."
+  },
+  "m7-l3-q4": {
+    "skill": "Reflection in y = x",
+    "prompt": "Which point is the reflection of (2, 5) in y = x?",
+    "correctAnswer": "(5, 2)",
+    "distractor": "(−2, 5)",
+    "explanation": "Reflection across y = x exchanges the two coordinates."
+  },
+  "m7-l4-q1": {
+    "skill": "Checking a possible asymptote",
+    "prompt": "At x = 2, is the numerator x + 1 zero?",
+    "correctAnswer": "No",
+    "distractor": "Yes",
+    "explanation": "Substituting 2 gives 3. This numerator cannot cancel a factor x − 2."
+  },
+  "m7-l4-q2": {
+    "skill": "Leading terms",
+    "prompt": "For nonzero x, what is 5x divided by 2x?",
+    "correctAnswer": "5/2",
+    "distractor": "5x/2",
+    "explanation": "Cancel the common factor x in both terms."
+  },
+  "m7-l4-q3": {
+    "skill": "Zero of a fraction",
+    "prompt": "When is a fraction with nonzero denominator zero?",
+    "correctAnswer": "When its numerator is zero.",
+    "distractor": "When its numerator equals its denominator.",
+    "explanation": "Zero divided by a nonzero value gives zero. Equal nonzero parts give 1."
+  },
+  "m7-l4-q4": {
+    "skill": "Remaining factors",
+    "prompt": "Cancel one factor x − 1 from (x − 1)/(x − 1)². Does a denominator factor remain?",
+    "correctAnswer": "Yes",
+    "distractor": "No",
+    "explanation": "The denominator starts with two copies. After one cancellation it still has x − 1."
+  },
+  "m7-l5-q1": {
+    "skill": "Direct proportion",
+    "prompt": "If y = kx and y = 20 at x = 4, what is k?",
+    "correctAnswer": "5",
+    "distractor": "80",
+    "explanation": "Divide the output by the input to get 20/4."
+  },
+  "m7-l5-q2": {
+    "skill": "Inverse proportion",
+    "prompt": "If xy is a nonzero constant and x doubles, what must happen to y?",
+    "correctAnswer": "It halves.",
+    "distractor": "It doubles.",
+    "explanation": "Doubling one factor requires dividing the other by 2 to keep their product."
+  },
+  "m7-l5-q3": {
+    "skill": "Joint variation",
+    "prompt": "If z = kxy and x = 3, y = 4, what multiplies k?",
+    "correctAnswer": "12",
+    "distractor": "7",
+    "explanation": "Use the product 3 × 4, not the sum."
+  },
+  "m7-l5-q4": {
+    "skill": "Constant product",
+    "prompt": "Which equation guarantees xy = 18 for x ≠ 0?",
+    "correctAnswer": "y = 18/x",
+    "distractor": "y = 18x",
+    "explanation": "Divide the product equation by x."
+  },
+  "m7-l6-q1": {
+    "skill": "Clearing a denominator",
+    "prompt": "For x ≠ 0, multiply 8/x = 4 by x. Which equation results?",
+    "correctAnswer": "8 = 4x",
+    "distractor": "8x = 4",
+    "explanation": "The x on the left cancels the denominator. The right side gains a factor of x."
+  },
+  "m7-l6-q2": {
+    "skill": "Distribution",
+    "prompt": "Expand 3(x − 4).",
+    "correctAnswer": "3x − 12",
+    "distractor": "3x − 4",
+    "explanation": "Multiply both terms inside the parentheses by 3."
+  },
+  "m7-l6-q3": {
+    "skill": "Impossible equality",
+    "prompt": "Can 1/t equal zero for a nonzero real t?",
+    "correctAnswer": "No",
+    "distractor": "Yes",
+    "explanation": "Multiplying both sides by t would give 1 = 0."
+  },
+  "m7-l6-q4": {
+    "skill": "Signs of quotients",
+    "prompt": "If the numerator is positive and the denominator is negative, what sign is the quotient?",
+    "correctAnswer": "Negative",
+    "distractor": "Positive",
+    "explanation": "Dividing numbers with opposite signs gives a negative result."
+  },
+  "m8-l1-q1": {
+    "skill": "Chance selection",
+    "prompt": "Which selection gives every student an equal chance in one draw?",
+    "correctAnswer": "Draw one name from a well-mixed box with one slip per student.",
+    "distractor": "Ask the first volunteer.",
+    "explanation": "Every name appears once in the box. Volunteers select themselves."
+  },
+  "m8-l1-q2": {
+    "skill": "Fixed intervals",
+    "prompt": "An interviewer selects names 3, 10, 17 and 24. What is the interval?",
+    "correctAnswer": "7",
+    "distractor": "3",
+    "explanation": "Subtract consecutive positions. The first position is the starting point."
+  },
+  "m8-l1-q3": {
+    "skill": "Sampling groups",
+    "prompt": "A school selects two classes by chance and surveys every member. What did it draw first?",
+    "correctAnswer": "Whole classes",
+    "distractor": "Individual students",
+    "explanation": "The classes are the units selected. Everyone in the selected groups responds."
+  },
+  "m8-l1-q4": {
+    "skill": "Coverage bias",
+    "prompt": "A survey samples only students who bought lunch today. Who cannot be selected?",
+    "correctAnswer": "Students who did not buy lunch today",
+    "distractor": "Students who bought lunch today",
+    "explanation": "The sample excludes everyone who did not buy lunch. Their opinions could differ from the buyers’ opinions."
+  },
+  "m8-l2-q1-v2": {
+    "skill": "Observed frequency",
+    "prompt": "A coin shows heads 9 times in 20 tosses. What fraction is the observed frequency of heads?",
+    "correctAnswer": "9/20",
+    "distractor": "1/2",
+    "explanation": "Use the count observed divided by the number of trials. A fair coin model predicts 1/2."
+  },
+  "m8-l2-q2-v2": {
+    "skill": "Counting outcomes",
+    "prompt": "How many integers are in the list 1 through 12, including both endpoints?",
+    "correctAnswer": "12",
+    "distractor": "11",
+    "explanation": "The count is 12 − 1 + 1. Count both endpoints."
+  },
+  "m8-l2-q3-v2": {
+    "skill": "Counting simulated events",
+    "prompt": "Values 1 and 2 count as wins. How many wins are in 2, 3, 1, 4, 2?",
+    "correctAnswer": "3",
+    "distractor": "2",
+    "explanation": "Count the two occurrences of 2 and the one occurrence of 1."
+  },
+  "m8-l2-q4-v2": {
+    "skill": "Typical simulated results",
+    "prompt": "A simulation usually gives 7 to 13 successes. Which result is outside that interval?",
+    "correctAnswer": "15",
+    "distractor": "10",
+    "explanation": "Fifteen exceeds the upper endpoint. An unusual result is still possible."
+  },
+  "m8-l3-q1-v2": {
+    "skill": "Arithmetic mean",
+    "prompt": "What is the mean of 2, 4 and 12?",
+    "correctAnswer": "6",
+    "distractor": "4",
+    "explanation": "Divide the sum 18 by the number of values, 3."
+  },
+  "m8-l3-q2-v2": {
+    "skill": "Squared deviations",
+    "prompt": "When x = 2 and the mean is 5, what is (x − 5)²?",
+    "correctAnswer": "9",
+    "distractor": "−9",
+    "explanation": "Square the entire difference. The product (−3)(−3) is positive."
+  },
+  "m8-l3-q3-v2": {
+    "skill": "Standard deviation",
+    "prompt": "A population has variance 16 cm². What is the standard deviation?",
+    "correctAnswer": "4 cm",
+    "distractor": "8 cm",
+    "explanation": "Take the nonnegative square root of the variance."
+  },
+  "m8-l3-q4-v2": {
+    "skill": "Comparing spread",
+    "prompt": "Which pair lies farther from its common mean of 10?",
+    "correctAnswer": "4 and 16",
+    "distractor": "8 and 12",
+    "explanation": "The values 4 and 16 are 6 units from 10. The values 8 and 12 are 2 units away."
+  },
+  "m8-l4-q1": {
+    "skill": "Standard deviation intervals",
+    "prompt": "The mean is 40 and the standard deviation is 3. What interval is within one standard deviation of the mean?",
+    "correctAnswer": "37 to 43",
+    "distractor": "34 to 46",
+    "explanation": "Subtract and add 3 once to the mean of 40."
+  },
+  "m8-l4-q2": {
+    "skill": "Signed distances",
+    "prompt": "A score is 6 below the mean. What is the sign of the z-score when the standard deviation is positive?",
+    "correctAnswer": "Negative",
+    "distractor": "Positive",
+    "explanation": "The numerator is score minus mean, which is −6. A positive divisor keeps its sign."
+  },
+  "m8-l4-q3": {
+    "skill": "Equal tails",
+    "prompt": "A symmetric normal curve has 6% outside a centered interval. How much is in its upper tail?",
+    "correctAnswer": "3%",
+    "distractor": "6%",
+    "explanation": "Split the outside area into two equal parts. Each gets half of 6%."
+  },
+  "m8-l4-q4": {
+    "skill": "Percentiles",
+    "prompt": "Half the area of a normal curve lies below the mean. Another 34% lies from the mean to a given score. What percentage lies below that score?",
+    "correctAnswer": "84%",
+    "distractor": "34%",
+    "explanation": "Add the two disjoint areas, 50% and 34%."
+  },
+  "m8-l5-q1": {
+    "skill": "Margin of error",
+    "prompt": "An estimate is 40% with a margin of 4 percentage points. What is the lower endpoint?",
+    "correctAnswer": "36%",
+    "distractor": "44%",
+    "explanation": "Subtract the margin from the estimate for the lower endpoint."
+  },
+  "m8-l5-q2": {
+    "skill": "Point versus interval",
+    "prompt": "Which answer uses one number to estimate a population proportion?",
+    "correctAnswer": "0.35",
+    "distractor": "0.30 to 0.40",
+    "explanation": "A point estimate is a single value. Two endpoints describe an interval."
+  },
+  "m8-l5-q3": {
+    "skill": "Inverse square root",
+    "prompt": "Which is smaller, 1/√25 or 1/√100?",
+    "correctAnswer": "1/√100",
+    "distractor": "1/√25",
+    "explanation": "The fractions are 1/5 and 1/10. A larger positive denominator gives a smaller fraction."
+  },
+  "m8-l5-q4": {
+    "skill": "Sample size factor",
+    "prompt": "If a sample grows from 25 to 100, by what factor does its square root grow?",
+    "correctAnswer": "2",
+    "distractor": "4",
+    "explanation": "The square roots are 5 and 10. Divide 10 by 5."
+  },
+  "m9-l1-q1": {
+    "skill": "Degree and radian units",
+    "prompt": "How many radians are in a half turn?",
+    "correctAnswer": "π",
+    "distractor": "2π",
+    "explanation": "A full circle has 2π radians. Half that angle is π."
+  },
+  "m9-l1-q2": {
+    "skill": "Full rotations",
+    "prompt": "Which addition leaves the terminal ray unchanged?",
+    "correctAnswer": "2π radians",
+    "distractor": "π radians",
+    "explanation": "One full turn returns the ray to its starting direction."
+  },
+  "m9-l1-q3": {
+    "skill": "Reference angles",
+    "prompt": "Which horizontal ray is nearest a terminal ray at 200°?",
+    "correctAnswer": "The ray at 180°",
+    "distractor": "The ray at 360°",
+    "explanation": "The differences are 20° and 160°. Use the smaller angle."
+  },
+  "m9-l1-q4": {
+    "skill": "Arc length units",
+    "prompt": "For an angle of 1 radian, how does arc length compare with radius?",
+    "correctAnswer": "They are equal.",
+    "distractor": "The arc is twice the radius.",
+    "explanation": "A radian measures the arc length divided by radius. A ratio of 1 means equality."
+  },
+  "m9-l2-q1": {
+    "skill": "Sine signs",
+    "prompt": "Which sign does the y-coordinate have in quadrant IV?",
+    "correctAnswer": "Negative",
+    "distractor": "Positive",
+    "explanation": "Points in quadrant IV lie below the horizontal axis."
+  },
+  "m9-l2-q2": {
+    "skill": "Coordinate signs",
+    "prompt": "If x is negative and y is positive, where is the point?",
+    "correctAnswer": "Upper left",
+    "distractor": "Lower right",
+    "explanation": "Negative x moves left. Positive y moves up."
+  },
+  "m9-l2-q3": {
+    "skill": "Tangent as a ratio",
+    "prompt": "If sine is positive and cosine is negative, what is the sign of tangent?",
+    "correctAnswer": "Negative",
+    "distractor": "Positive",
+    "explanation": "Tangent is sine divided by cosine. Their signs differ."
+  },
+  "m9-l2-q4": {
+    "skill": "Radius from coordinates",
+    "prompt": "What is the distance from (−6, 8) to the origin?",
+    "correctAnswer": "10",
+    "distractor": "14",
+    "explanation": "Compute √(36 + 64) using the Pythagorean theorem."
+  },
+  "m9-l3-q1": {
+    "skill": "Period scaling",
+    "prompt": "Solve 3T = 2π for T.",
+    "correctAnswer": "2π/3",
+    "distractor": "6π",
+    "explanation": "Divide both sides by the factor 3."
+  },
+  "m9-l3-q2": {
+    "skill": "Even functions",
+    "prompt": "Which equality is the definition of an even function on the real line?",
+    "correctAnswer": "f(−x) = f(x)",
+    "distractor": "f(−x) = −f(x)",
+    "explanation": "An even graph has mirror symmetry across the vertical axis."
+  },
+  "m9-l3-q3": {
+    "skill": "Time from a rate",
+    "prompt": "A ray rotates at π/2 radians per second. How long does it take to rotate through π radians?",
+    "correctAnswer": "2 seconds",
+    "distractor": "1/2 second",
+    "explanation": "Divide the angle by the rate. The factor π cancels."
+  },
+  "m9-l3-q4": {
+    "skill": "Secant as a reciprocal",
+    "prompt": "If cos θ = 1/2, what is sec θ?",
+    "correctAnswer": "2",
+    "distractor": "1/2",
+    "explanation": "Secant is 1 divided by cosine. Take the reciprocal of 1/2."
+  },
+  "m9-l4-q1": {
+    "skill": "Amplitude",
+    "prompt": "A wave varies from −5 to 5. What is half its vertical span?",
+    "correctAnswer": "5",
+    "distractor": "10",
+    "explanation": "The full span is 5 − (−5) = 10. Half of 10 is 5."
+  },
+  "m9-l4-q2": {
+    "skill": "Cosine cycle",
+    "prompt": "What is the least positive period of y = cos x in radians?",
+    "correctAnswer": "2π",
+    "distractor": "π",
+    "explanation": "Cosine starts at 1, reaches −1 at π and returns to 1 at 2π."
+  },
+  "m9-l4-q3": {
+    "skill": "Negative scale factor",
+    "prompt": "Which input u gives the larger output for −3u, u = −1 or u = 1?",
+    "correctAnswer": "u = −1",
+    "distractor": "u = 1",
+    "explanation": "Multiplication by −3 reverses order. The outputs are 3 and −3."
+  },
+  "m9-l4-q4": {
+    "skill": "Sine bounds",
+    "prompt": "If −1 ≤ y ≤ 1, what are the bounds on 5y?",
+    "correctAnswer": "−5 ≤ 5y ≤ 5",
+    "distractor": "−1 ≤ 5y ≤ 1",
+    "explanation": "Multiply all three parts of the inequality by 5."
+  },
+  "m9-l5-q1": {
+    "skill": "Tangent periodicity",
+    "prompt": "What happens to a nonzero ratio a/b if both a and b change sign?",
+    "correctAnswer": "It stays the same.",
+    "distractor": "It changes sign.",
+    "explanation": "Divide −a by −b. The two negative signs cancel."
+  },
+  "m9-l5-q2": {
+    "skill": "Undefined quotients",
+    "prompt": "For sin x divided by cos x, which value makes the quotient undefined?",
+    "correctAnswer": "cos x = 0",
+    "distractor": "sin x = 0",
+    "explanation": "The denominator must be nonzero. A zero numerator alone gives a value of zero."
+  },
+  "m9-l5-q3": {
+    "skill": "Reciprocal bounds",
+    "prompt": "If 0 < a ≤ 1, which bound holds for 1/a?",
+    "correctAnswer": "1/a ≥ 1",
+    "distractor": "1/a < 1",
+    "explanation": "Multiply the inequality a ≤ 1 by the positive number 1/a."
+  },
+  "m9-l5-q4": {
+    "skill": "Zeros of sine",
+    "prompt": "At an angle of 0 radians, which coordinate of the unit circle point is zero?",
+    "correctAnswer": "The sine coordinate",
+    "distractor": "The cosine coordinate",
+    "explanation": "The point is (1, 0). Its vertical coordinate gives sine."
+  },
+  "m9-l6-q1": {
+    "skill": "Horizontal shift",
+    "prompt": "Which value makes x − π/6 equal to zero?",
+    "correctAnswer": "π/6",
+    "distractor": "−π/6",
+    "explanation": "Add π/6 to both sides. This locates the shifted input."
+  },
+  "m9-l6-q2": {
+    "skill": "Output translation",
+    "prompt": "If f(2) = −1, what is f(2) + 6?",
+    "correctAnswer": "5",
+    "distractor": "−7",
+    "explanation": "Adding 6 raises the output from −1 to 5."
+  },
+  "m9-l6-q3": {
+    "skill": "Factoring an angle",
+    "prompt": "Which expression equals 3x + π/2?",
+    "correctAnswer": "3(x + π/6)",
+    "distractor": "3(x + π/2)",
+    "explanation": "Divide each term by 3 inside the parentheses. Distribute 3 to verify."
+  },
+  "m9-l6-q4": {
+    "skill": "Reflection of outputs",
+    "prompt": "A point has height 4. What is its height after reflection in the x-axis?",
+    "correctAnswer": "−4",
+    "distractor": "4",
+    "explanation": "Reflection in the horizontal axis negates the vertical coordinate."
+  },
+  "m9-l7-q1": {
+    "skill": "Allowed inverse inputs",
+    "prompt": "Can the sine of a real angle equal 1.2?",
+    "correctAnswer": "No",
+    "distractor": "Yes",
+    "explanation": "A point on a unit circle has a vertical coordinate between −1 and 1."
+  },
+  "m9-l7-q2": {
+    "skill": "Special angles",
+    "prompt": "In a right triangle with legs of length 1, what is the hypotenuse?",
+    "correctAnswer": "√2",
+    "distractor": "2",
+    "explanation": "The square of the hypotenuse is 1² + 1² = 2. Use the positive root."
+  },
+  "m9-l7-q3": {
+    "skill": "Principal branch",
+    "prompt": "At x = π/2, is tangent defined?",
+    "correctAnswer": "No",
+    "distractor": "Yes",
+    "explanation": "Tangent divides sine by cosine. At π/2 the cosine is zero."
+  },
+  "m9-l7-q4": {
+    "skill": "Cosine symmetry",
+    "prompt": "Which angle in [0, π] has the same cosine as 4π/3?",
+    "correctAnswer": "2π/3",
+    "distractor": "π/3",
+    "explanation": "Reflection across the horizontal axis keeps the x-coordinate. Subtract 4π/3 from 2π."
+  }
+}

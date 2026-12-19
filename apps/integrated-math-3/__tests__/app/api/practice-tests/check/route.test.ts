@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { getModuleConfig, getRegisteredModules } from "@/lib/practice-tests/modules";
 import { POST } from "@/app/api/practice-tests/check/route";
 
 const requireStudent = vi.hoisted(() => vi.fn());
@@ -47,7 +48,63 @@ describe("Practice test feedback", () => {
         correct,
         correctAnswer: "(3, 2)",
         explanation: expect.stringContaining("vertex"),
+        ...(correct
+          ? {}
+          : {
+              review: {
+                skill: "Horizontal shift",
+                prompt: "Which value makes x + 5 zero?",
+                choices: expect.arrayContaining(["−5", "5"]),
+              },
+            }),
       });
     },
   );
+});
+
+it("offers a separate check for every missed problem and checks only those options", async () => {
+  const prompts = new Set();
+  for (const moduleNumber of getRegisteredModules()) {
+    for (const item of getModuleConfig(moduleNumber)!.questions) {
+      const body = { moduleNumber, questionId: item.id, answer: item.distractors[0] };
+      const result = await (await submit(body)).json();
+      expect(result.correct).toBe(false);
+      const { review } = result;
+      expect(Object.keys(review).sort()).toEqual(["choices", "prompt", "skill"]);
+      expect(review.skill.length).toBeGreaterThan(3);
+      expect(review.prompt).not.toBe(item.prompt);
+      expect(review.choices.length).toBe(2);
+      expect(new Set(review.choices).size).toBe(2);
+      prompts.add(review.prompt);
+      const answers = await Promise.all(
+        review.choices.map(async (reviewAnswer: string) => {
+          const r = await submit({ ...body, reviewAnswer });
+          expect(r.status).toBe(200);
+          const checked = await r.json();
+          expect(Object.keys(checked).sort()).toEqual(["correct", "explanation"]);
+          expect(checked.explanation.length).toBeGreaterThan(15);
+          return checked.correct;
+        }),
+      );
+      expect(answers.sort()).toEqual([false, true]);
+    }
+  }
+  expect(prompts.size).toBe(208);
+});
+
+it("rejects checks for successful responses or choices from a different step", async () => {
+  for (const body of [
+    { ...response, reviewAnswer: "−5" },
+    { ...response, answer: "(-3, 2)", reviewAnswer: "unrelated" },
+  ]) {
+    expect((await submit(body)).status).toBe(400);
+  }
+  const missed = { ...response, answer: "(-3, 2)" };
+  expect(await (await submit({ ...missed, reviewAnswer: "5" })).json()).toMatchObject({
+    correct: false,
+    explanation: expect.stringContaining("subtracting"),
+  });
+  expect(await (await submit({ ...missed, reviewAnswer: "−5" })).json()).toMatchObject({
+    correct: true,
+  });
 });
