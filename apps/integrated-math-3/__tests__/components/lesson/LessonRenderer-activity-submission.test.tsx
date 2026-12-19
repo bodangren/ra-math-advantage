@@ -147,12 +147,14 @@ vi.mock("@/components/lesson/PhaseCompleteButton", () => {
       lessonId,
       phaseNumber,
       disabled,
+      activityIncomplete,
       initialStatus,
       onStatusChange,
     }: {
       lessonId: string;
       phaseNumber: number;
       disabled?: boolean;
+      activityIncomplete?: boolean;
       initialStatus?: "not_started" | "in_progress" | "completed";
       onStatusChange?: (status: "completed") => void;
     }) => {
@@ -163,7 +165,7 @@ vi.mock("@/components/lesson/PhaseCompleteButton", () => {
           data-testid="phase-complete-btn"
           data-lesson={lessonId}
           data-phase={phaseNumber}
-          disabled={disabled || isCompleted}
+          disabled={disabled || activityIncomplete || isCompleted}
           onClick={() => {
             setStatus("completed");
             onStatusChange?.("completed");

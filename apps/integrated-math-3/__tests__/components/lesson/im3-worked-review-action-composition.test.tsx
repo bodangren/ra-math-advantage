@@ -27,8 +27,14 @@ vi.mock("@/components/lesson/PhaseRenderer", async (importOriginal) => ({
   PhaseRenderer: () => <div>Worked solution</div>,
 }));
 vi.mock("@/components/lesson/PhaseCompleteButton", () => ({
-  PhaseCompleteButton: ({ disabled }: { disabled: boolean }) => (
-    <button data-testid="phase-complete-btn" disabled={disabled}>
+  PhaseCompleteButton: ({
+    disabled,
+    activityIncomplete,
+  }: {
+    disabled?: boolean;
+    activityIncomplete?: boolean;
+  }) => (
+    <button data-testid="phase-complete-btn" disabled={disabled || activityIncomplete}>
       Complete phase
     </button>
   ),

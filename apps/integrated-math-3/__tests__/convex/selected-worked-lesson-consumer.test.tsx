@@ -39,9 +39,13 @@ vi.mock("@/components/textbook/LessonPageLayout", () => ({
 vi.mock("@/components/lesson/LessonStepper", () => ({ LessonStepper: () => null }));
 vi.mock("@/components/student/LessonChatbot", () => ({ LessonChatbot: () => null }));
 vi.mock("@/components/lesson/PhaseCompleteButton", () => ({
-  PhaseCompleteButton: ({ disabled }: { disabled: boolean }) => (
-    <button disabled={disabled}>Mark complete</button>
-  ),
+  PhaseCompleteButton: ({
+    disabled,
+    activityIncomplete,
+  }: {
+    disabled?: boolean;
+    activityIncomplete?: boolean;
+  }) => <button disabled={disabled || activityIncomplete}>Mark complete</button>,
 }));
 vi.mock("@/curriculum/skill-graph/nodes.json", () => ({ default: { nodes: [graphNode] } }));
 vi.mock("@/curriculum/skill-graph/blueprints.json", () => ({

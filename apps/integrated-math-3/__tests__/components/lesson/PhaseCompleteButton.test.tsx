@@ -221,6 +221,46 @@ describe("PhaseCompleteButton", () => {
       expect(screen.getByRole("button", { name: /skip/i })).toBeInTheDocument();
     });
 
+    it("disables both controls when the phase is unavailable", () => {
+      render(
+        <PhaseCompleteButton lessonId="lesson-1" phaseNumber={1} phaseType="discourse" disabled />,
+      );
+      expect(screen.getByRole("button", { name: "Mark Complete" })).toBeDisabled();
+      expect(screen.getByRole("button", { name: "Skip" })).toBeDisabled();
+    });
+
+    it("disables both controls while skipping an optional phase with unfinished work", async () => {
+      let resolve: (value: SkipPhaseResponse) => void = () => undefined;
+      mockSkipPhase.mockReturnValueOnce(
+        new Promise((finish) => {
+          resolve = finish;
+        }),
+      );
+
+      render(
+        <PhaseCompleteButton
+          lessonId="lesson-1"
+          phaseNumber={1}
+          phaseType="discourse"
+          activityIncomplete
+        />,
+      );
+      const complete = screen.getByRole("button", { name: "Mark Complete" });
+      const skip = screen.getByRole("button", { name: "Skip" });
+      expect(complete).toBeDisabled();
+      expect(skip).toBeEnabled();
+      fireEvent.click(skip);
+      expect(complete).toBeDisabled();
+      expect(skip).toBeDisabled();
+
+      await act(async () => {
+        resolve({ success: true, nextPhaseUnlocked: true });
+      });
+      expect(screen.getByText("Skipped")).toBeInTheDocument();
+      expect(complete).toBeDisabled();
+      expect(screen.queryByRole("button", { name: "Skip" })).not.toBeInTheDocument();
+    });
+
     it("calls skipPhaseRequest on skip button click", async () => {
       mockSkipPhase.mockResolvedValueOnce({ success: true } as SkipPhaseResponse);
 

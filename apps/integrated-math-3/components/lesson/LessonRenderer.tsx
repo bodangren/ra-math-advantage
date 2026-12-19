@@ -271,8 +271,9 @@ export function LessonRenderer({
         } =>
           s.sectionType === "activity" &&
           !(
-            activePhase.phaseType === "worked_example" &&
-            s.content.componentKey === "lesson-1-1-practice"
+            (activePhase.phaseType === "worked_example" &&
+              s.content.componentKey === "lesson-1-1-practice") ||
+            (activePhase.phaseType === "explore" && s.content.componentKey === "graphing-explorer")
           ),
       )
       .map((s) => s.content.activityId);
@@ -294,6 +295,11 @@ export function LessonRenderer({
 
   const isPhaseGated =
     requiredActivityIds.length > 0 && !allActivitiesComplete && !activePhase?.completed;
+  // Auto-advance can reach the next phase before the server progress props refresh.
+  const previousPhase = phases[phases.findIndex((phase) => phase === activePhase) - 1];
+  const isPhaseLocked =
+    activePhase?.status === "locked" &&
+    (!previousPhase || !completedPhases.has(previousPhase.phaseNumber));
 
   const workedSource = useMemo<Extract<PhaseSection, { sectionType: "activity" }> | null>(() => {
     if (!activePhase || activePhase.phaseType !== "worked_example" || mode === "teaching") {
@@ -833,7 +839,8 @@ export function LessonRenderer({
                     ? "completed"
                     : "not_started"
               }
-              disabled={isPhaseGated}
+              disabled={isPhaseLocked}
+              activityIncomplete={isPhaseGated}
               onStatusChange={handlePhaseStatusChange}
             />
           )}

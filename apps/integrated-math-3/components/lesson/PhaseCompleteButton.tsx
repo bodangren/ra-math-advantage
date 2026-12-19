@@ -15,6 +15,7 @@ export interface PhaseCompleteButtonProps {
   phaseNumber: number;
   initialStatus?: ProgressStatus;
   disabled?: boolean;
+  activityIncomplete?: boolean;
   className?: string;
   idleLabel?: string;
   completedLabel?: string;
@@ -34,6 +35,7 @@ export function PhaseCompleteButton({
   phaseNumber,
   initialStatus = "not_started",
   disabled = false,
+  activityIncomplete = false,
   className,
   idleLabel = "Mark Complete",
   completedLabel = "Completed",
@@ -55,9 +57,10 @@ export function PhaseCompleteButton({
   const isSkipped = status === "skipped";
   const canSkip = phaseType && isSkippable(phaseType);
   const isDisabled = disabled || isCompleting || isSkipping || isCompleted || isSkipped;
+  const isCompletionDisabled = isDisabled || activityIncomplete;
 
   const handleComplete = useCallback(async () => {
-    if (isDisabled) return;
+    if (isCompletionDisabled) return;
 
     setIsCompleting(true);
     setRequestError(null);
@@ -82,7 +85,7 @@ export function PhaseCompleteButton({
     } finally {
       setIsCompleting(false);
     }
-  }, [isDisabled, lessonId, onStatusChange, phaseNumber, startTime]);
+  }, [isCompletionDisabled, lessonId, onStatusChange, phaseNumber, startTime]);
 
   const handleSkip = useCallback(async () => {
     if (isDisabled || !canSkip) return;
@@ -118,7 +121,7 @@ export function PhaseCompleteButton({
         type="button"
         variant={isCompleted ? "outline" : "default"}
         aria-pressed={isCompleted}
-        disabled={isDisabled}
+        disabled={isCompletionDisabled}
         onClick={handleComplete}
         data-testid="phase-complete-button"
         className={cn(
