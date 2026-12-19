@@ -1,5 +1,122 @@
 import { describe, it, expect } from "vitest";
 import { buildStudentDashboardViewModel, type StudentDashboardUnit } from "@/lib/student/dashboard";
+import { buildPublishedUnitProgressRows } from "@/lib/progress/published-curriculum";
+
+describe("direct lesson entry", () => {
+  it("does not show a start link for an unpublished lesson with no phases", () => {
+    const lesson = {
+      id: "empty",
+      unitNumber: 1,
+      title: "Unpublished",
+      slug: "empty",
+      completedPhases: 0,
+      totalPhases: 0,
+      progressPercentage: 0,
+      isLocked: false,
+    };
+    const vm = buildStudentDashboardViewModel([
+      { unitNumber: 1, unitTitle: "Unit", lessons: [lesson] },
+    ]);
+    expect(vm.nextLesson).toBeNull();
+    expect(vm.continueUrl).toBeNull();
+    expect(vm.units[0].lessons[0].isLocked).toBe(true);
+  });
+  function dashboard(
+    progressRows: Parameters<typeof buildPublishedUnitProgressRows>[0]["progressRows"],
+  ) {
+    const lessons = ["first", "other", "selected", "later"].map((slug, index) => ({
+      _id: slug,
+      slug,
+      title: slug,
+      unitNumber: index < 2 ? 1 : 2,
+      orderIndex: index,
+    }));
+    const units = buildPublishedUnitProgressRows({
+      lessons,
+      lessonVersions: [
+        ...lessons.map(({ slug }) => ({
+          _id: slug,
+          lessonId: slug,
+          version: 2,
+          status: "published",
+        })),
+        { _id: "old", lessonId: "other", version: 1, status: "published" },
+        { _id: "draft", lessonId: "later", version: 3, status: "draft" },
+      ],
+      phaseVersions: [...lessons.map(({ slug }) => slug), "old", "draft"].flatMap(
+        (lessonVersionId) =>
+          [3, 1, 2].map((phaseNumber) => ({
+            _id: lessonVersionId + phaseNumber,
+            lessonVersionId,
+            phaseNumber,
+            phaseType: phaseNumber === 1 ? "explore" : "assessment",
+          })),
+      ),
+      progressRows,
+    });
+    return buildStudentDashboardViewModel(
+      units.map((unit) => ({
+        ...unit,
+        lessons: unit.lessons.map((lesson) => ({ ...lesson, isLocked: false })),
+      })),
+    );
+  }
+
+  it("resumes the first gap in the selected lesson without credit for a required skip or earlier lessons", () => {
+    const vm = dashboard([
+      { phaseId: "selected1", status: "skipped" },
+      { phaseId: "selected2", status: "skipped" },
+      { phaseId: "selected3", status: "completed" },
+      { phaseId: "old1", status: "completed" },
+      { phaseId: "draft1", status: "completed" },
+    ]);
+    expect(vm.nextLesson).toMatchObject({
+      slug: "selected",
+      isLocked: false,
+      actionLabel: "Resume Lesson",
+    });
+    expect(vm.continueUrl).toBe("/student/lesson/selected?phase=2");
+    expect(vm.units.flatMap((unit) => unit.lessons.map((lesson) => lesson.isLocked))).toEqual([
+      false,
+      true,
+      false,
+      true,
+    ]);
+    expect(vm.summary).toMatchObject({ completedLessons: 0, inProgressLessons: 1 });
+  });
+
+  it("resumes a started first phase at zero percent without passing it", () => {
+    const vm = dashboard([{ phaseId: "selected1", status: "in_progress" }]);
+    expect(vm.nextLesson).toMatchObject({
+      slug: "selected",
+      isLocked: false,
+      actionLabel: "Resume Lesson",
+      completedPhases: 0,
+    });
+    expect(vm.continueUrl).toBe("/student/lesson/selected?phase=1");
+    expect(vm.summary.progressPercentage).toBe(0);
+  });
+
+  it("does not offer locked lessons as unit actions after only a skip", () => {
+    const vm = dashboard([{ phaseId: "selected1", status: "skipped" }]);
+    expect(vm.units[1].lessons[0].isLocked).toBe(true);
+    expect(vm.units[1].nextLesson).toBeNull();
+    expect(vm.continueUrl).toBe("/student/lesson/first?phase=1");
+  });
+
+  it("keeps a completed direct lesson available for review and applies the usual next lesson rule", () => {
+    const vm = dashboard(
+      [1, 2, 3].map((n) => ({ phaseId: "selected" + n, status: "completed" as const })),
+    );
+    expect(vm.units.flatMap((unit) => unit.lessons.map((lesson) => lesson.isLocked))).toEqual([
+      false,
+      true,
+      false,
+      false,
+    ]);
+    expect(vm.summary.completedLessons).toBe(1);
+  });
+});
 
 describe("buildStudentDashboardViewModel", () => {
   describe("estimatedMinutes", () => {

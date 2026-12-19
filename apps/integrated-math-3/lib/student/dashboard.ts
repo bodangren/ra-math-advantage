@@ -5,6 +5,8 @@ export interface StudentDashboardLesson {
   slug: string;
   description?: string | null;
   completedPhases: number;
+  hasSavedWork?: boolean;
+  nextPhaseNumber?: number;
   totalPhases: number;
   progressPercentage: number;
   estimatedMinutes?: number;
@@ -60,7 +62,7 @@ function getLessonStatus(lesson: StudentDashboardLesson): LessonStatus {
     return "completed";
   }
 
-  if (lesson.completedPhases > 0 || lesson.progressPercentage > 0) {
+  if (lesson.hasSavedWork || lesson.completedPhases > 0 || lesson.progressPercentage > 0) {
     return "in_progress";
   }
 
@@ -71,7 +73,7 @@ function getLessonStatus(lesson: StudentDashboardLesson): LessonStatus {
 function toLessonAction(lesson: StudentDashboardLesson): DashboardLessonAction | null {
   const status = getLessonStatus(lesson);
 
-  if (status === "completed") {
+  if (lesson.isLocked || status === "completed") {
     return null;
   }
 
@@ -120,7 +122,9 @@ export function buildStudentDashboardViewModel(
   }
 
   const isLessonUnlocked = (lessonIndex: number): boolean => {
-    if (lessonIndex === 0) return true;
+    const lesson = allLessonsFlat[lessonIndex];
+    if (lesson.totalPhases <= 0) return false;
+    if (lessonIndex === 0 || (lesson.hasSavedWork ?? lesson.completedPhases > 0)) return true;
     const previousLesson = allLessonsFlat[lessonIndex - 1];
     return (
       previousLesson.totalPhases > 0 && previousLesson.completedPhases >= previousLesson.totalPhases
@@ -191,18 +195,11 @@ export function buildStudentDashboardViewModel(
     );
 
   let continueUrl: string | null = null;
-  if (allLessonsFlat.length === 0) {
-    continueUrl = null;
-  } else if (allComplete) {
+  if (allComplete) {
     continueUrl = "/student/dashboard?complete=module-1";
-  } else {
-    const firstIncomplete = allLessonsFlat.find(
-      (lesson) => lesson.totalPhases === 0 || lesson.completedPhases < lesson.totalPhases,
-    );
-    if (firstIncomplete) {
-      const nextPhase = (firstIncomplete.completedPhases || 0) + 1;
-      continueUrl = `/student/lesson/${firstIncomplete.slug}?phase=${nextPhase}`;
-    }
+  } else if (nextLesson) {
+    const nextPhase = nextLesson.nextPhaseNumber ?? nextLesson.completedPhases + 1;
+    continueUrl = `/student/lesson/${nextLesson.slug}?phase=${nextPhase}`;
   }
 
   return {

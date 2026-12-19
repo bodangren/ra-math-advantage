@@ -1,6 +1,7 @@
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core";
 import { describe, expect, it, vi } from "vitest";
-import { getLessonProgress } from "@/convex/student";
+import { getDashboardData, getLessonProgress } from "@/convex/student";
+import { buildStudentDashboardViewModel, type StudentDashboardUnit } from "@/lib/student/dashboard";
 import { gradeServerOwnedSubmission } from "@/lib/activities/server-grading";
 import { normalizeSeedProps } from "@/lib/activities/seed-props";
 
@@ -120,6 +121,7 @@ function setup(example: (typeof examples)[number]) {
         .find((entry) => entry._id === id) ?? null,
     normalizeId: (_table: string, id: string) => id,
     query: (table: string) => ({
+      collect: async () => rows[table],
       withIndex(
         indexName: string,
         configure: (index: { eq(field: string, value: unknown): unknown }) => unknown,
@@ -153,10 +155,35 @@ function setup(example: (typeof examples)[number]) {
     }),
   };
   const load = () => loadProgress({ db }, { userId: learnerId, lessonIdentifier: lessonId });
-  return { activity, attempt, row, rows, reads, load };
+  const dashboard = async () => {
+    const loadDashboard = (
+      getDashboardData as unknown as {
+        _handler: (ctx: unknown, args: { userId: string }) => Promise<StudentDashboardUnit[]>;
+      }
+    )._handler;
+    return buildStudentDashboardViewModel(await loadDashboard({ db }, { userId: learnerId }));
+  };
+  return { activity, attempt, row, rows, reads, load, dashboard };
 }
 
 describe("saved work before an optional lesson phase is finished", () => {
+  it("offers the first solver again without completing the phase or using another learner's grade", async () => {
+    const { dashboard, rows, row } = setup(examples[0]);
+    const vm = await dashboard();
+    expect(vm.nextLesson?.actionLabel).toBe("Resume Lesson");
+    expect(vm.continueUrl).toBe("/student/lesson/module-1-lesson-4?phase=1");
+    expect(vm.summary.completedLessons).toBe(0);
+    expect(vm.summary.progressPercentage).toBe(0);
+    expect(rows.student_progress).toEqual([]);
+    rows.activity_submissions = [{ ...row, userId: "profiles:other" }];
+    expect((await dashboard()).nextLesson?.actionLabel).toBe("Start Lesson");
+    rows.activity_submissions = [row];
+    rows.phase_sections.push({ ...rows.phase_sections[0] });
+    expect((await dashboard()).nextLesson?.actionLabel).toBe("Start Lesson");
+    rows.phase_sections.pop();
+    rows.lesson_versions[0].status = "draft";
+    expect((await dashboard()).nextLesson).toBeNull();
+  });
   it.each(examples)("restores graded $lessonSlug work for the current learner", async (example) => {
     const { row, load, reads } = setup(example);
 

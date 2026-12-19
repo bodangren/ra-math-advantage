@@ -156,7 +156,7 @@ export const getDashboardData = internalQuery({
       .withIndex("by_user", (q) => q.eq("userId", args.userId))
       .collect();
 
-    return buildPublishedUnitProgressRows({
+    const units = buildPublishedUnitProgressRows({
       lessons: allLessons.map((lesson) => ({
         ...lesson,
         description: coerceNullableString(lesson.description),
@@ -165,6 +165,49 @@ export const getDashboardData = internalQuery({
       phaseVersions,
       progressRows: userProgress,
     });
+
+    // Lesson 1.4 starts with a graded solver. Its submission can precede any phase record.
+    const solver = units
+      .flatMap((unit) => unit.lessons)
+      .find((lesson) => lesson.slug === "module-1-lesson-4");
+    if (solver && !solver.hasSavedWork && solver.nextPhaseNumber === 1) {
+      const version = resolveLatestPublishedLessonVersion(
+        lessonVersions.filter((v) => v.lessonId === solver.id),
+      );
+      const first = phaseVersions.find(
+        (p) => p.lessonVersionId === version?._id && p.phaseNumber === 1,
+      );
+      if (first?.phaseType === "explore") {
+        const sections = (
+          await ctx.db
+            .query("phase_sections")
+            .withIndex("by_phase_version", (q) => q.eq("phaseVersionId", first._id))
+            .collect()
+        ).filter((section) => section.sequenceOrder === 2);
+        const content = sections[0]?.content as
+          | { activityId?: unknown; componentKey?: unknown }
+          | undefined;
+        if (
+          sections.length === 1 &&
+          sections[0].sectionType === "activity" &&
+          content?.componentKey === "step-by-step-solver" &&
+          typeof content.activityId === "string"
+        ) {
+          const id = ctx.db.normalizeId("activities", content.activityId);
+          const activity = id && (await ctx.db.get(id));
+          if (activity?.componentKey === content.componentKey) {
+            solver.hasSavedWork = !!(await readSavedLessonActivity(
+              ctx,
+              args.userId,
+              solver.slug,
+              first.phaseType,
+              activity,
+            ));
+          }
+        }
+      }
+    }
+    return units;
   },
 });
 

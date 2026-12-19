@@ -11,6 +11,7 @@ export interface PhaseVersionLike {
   _id: string;
   lessonVersionId: string;
   phaseType: string;
+  phaseNumber?: number;
   estimatedMinutes?: number;
 }
 
@@ -51,6 +52,8 @@ export interface UnitLessonProgressRow {
   description: string | null;
   totalPhases: number;
   completedPhases: number;
+  hasSavedWork: boolean;
+  nextPhaseNumber?: number;
   progressPercentage: number;
   estimatedMinutes?: number;
 }
@@ -288,20 +291,29 @@ export function buildPublishedUnitProgressRows<
     const versionedLesson = latestVersionByLessonId.get(lesson._id);
     const phaseIds = phaseIdsByLessonId.get(lesson._id) ?? [];
     const totalPhases = phaseIds.length;
-    const completedPhases = phaseIds.filter((phaseId) => {
-      const phase = phaseVersionById.get(phaseId);
-      return phase && phaseAllowsProgress(phase.phaseType, statusByPhaseId.get(phaseId));
-    }).length;
-    const progressPercentage =
-      totalPhases > 0 ? Math.round((completedPhases / totalPhases) * 100) : 0;
-
+    let completedPhases = 0;
+    let hasSavedWork = false;
+    let nextPhaseNumber: number | undefined;
     let estimatedMinutes: number | undefined;
     for (const phaseId of phaseIds) {
       const phaseVersion = phaseVersionById.get(phaseId);
-      if (phaseVersion?.estimatedMinutes != null) {
+      if (!phaseVersion) continue;
+      const status = statusByPhaseId.get(phaseId);
+      if (status === "completed" || status === "in_progress") hasSavedWork = true;
+      if (phaseAllowsProgress(phaseVersion.phaseType, status)) {
+        completedPhases++;
+      } else if (
+        phaseVersion.phaseNumber != null &&
+        (nextPhaseNumber == null || phaseVersion.phaseNumber < nextPhaseNumber)
+      ) {
+        nextPhaseNumber = phaseVersion.phaseNumber;
+      }
+      if (phaseVersion.estimatedMinutes != null) {
         estimatedMinutes = (estimatedMinutes ?? 0) + phaseVersion.estimatedMinutes;
       }
     }
+    const progressPercentage =
+      totalPhases > 0 ? Math.round((completedPhases / totalPhases) * 100) : 0;
 
     const unit = units.get(lesson.unitNumber) ?? {
       unitNumber: lesson.unitNumber,
@@ -323,6 +335,8 @@ export function buildPublishedUnitProgressRows<
             : null,
       totalPhases,
       completedPhases,
+      hasSavedWork,
+      nextPhaseNumber,
       progressPercentage,
       estimatedMinutes,
     });
