@@ -2,6 +2,9 @@ import { upsertLessonPhases } from "./lesson_phases";
 import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 
+export const lesson2_7Slug = "2-7-composition-of-functions";
+export const lesson2_7Version = 3;
+
 interface SeedLesson2_7Result {
   lessonId: Id<"lessons">;
   lessonVersionId: Id<"lesson_versions">;
@@ -13,7 +16,7 @@ export const seedLesson2_7 = internalMutation({
   args: {},
   handler: async (ctx): Promise<SeedLesson2_7Result> => {
     const now = Date.now();
-    const lessonSlug = "2-7-composition-of-functions";
+    const lessonSlug = lesson2_7Slug;
 
     const existingLesson = await ctx.db
       .query("lessons")
@@ -34,14 +37,16 @@ export const seedLesson2_7 = internalMutation({
 
     const existingLessonVersion = await ctx.db
       .query("lesson_versions")
-      .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lessonId).eq("version", 2))
+      .withIndex("by_lesson_and_version", (q) =>
+        q.eq("lessonId", lessonId).eq("version", lesson2_7Version),
+      )
       .first();
 
     const lessonVersionId: Id<"lesson_versions"> = existingLessonVersion
       ? existingLessonVersion._id
       : await ctx.db.insert("lesson_versions", {
           lessonId,
-          version: 2,
+          version: lesson2_7Version,
           title: "Function Composition",
           description: "AP Precalculus Topic 2.7: Function Composition",
           status: "published",
@@ -124,7 +129,7 @@ export const seedLesson2_7 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** Let $f(x) = 4x - 5$, $g(x) = x^2 - 2x + 4$, and $h(x) = 3(2)^x$.\n\na) Find $f(g(1))$.\n\nb) Find $h(h(0))$.\n\nc) Find $f(g(x))$.\n\n**Hint:** For (b), compute $h(0) = 3(2)^0 = 3$, then $h(3) = 3(2)^3$.\n\n**Problem 2:** Let $k(x) = 3 - 2x$. Find $(f \\circ g \\circ k)(1)$.\n\n**Hint:** Start with $k(1)$, then $g$ of that result, then $f$.",
+                "**Problem 1:** Let $f(x) = 4x - 5$, $g(x) = x^2 - 2x + 4$, and $h(x) = 3(2)^x$.\n\na) Find $f(g(1))$.\n\nb) Find $h(h(0))$.\n\nc) Find $f(g(x))$.\n\n**Hint:** For (b), compute $h(0) = 3(2)^0 = 3$, then $h(3) = 3(2)^3$.\n\n**Problem 2:** Use $f$ and $g$ from Problem 1. Let $k(x) = 3 - 2x$. Find $(f \\circ g \\circ k)(2)$.\n\n**Hint:** Start with $k(2)$, then $g$ of that result, then $f$.",
             },
           },
         ],
@@ -140,7 +145,7 @@ export const seedLesson2_7 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** Let $f(x) = 4x - 5$, $g(x) = x^2 - 2x + 4$, $h(x) = 3(2)^x$.\n\na) Find $g(f(0))$.\n\nb) Find $h(k(2))$ where $k(x) = 3 - 2x$.\n\nc) Find $f(f(-1))$.\n\n**Problem 2:** Find $(g \\circ f)(x)$ where $f(x) = 4x - 5$ and $g(x) = x^2 - 2x + 4$.\n\n**Problem 3:** A table gives $f$: 1 \\to 3, 3 \\to 5, 5 \\to 7. A graph shows $g(1) = 3$, $g(3) = 1$, $g(5) = 3$. Find $f(g(3))$ and $g(f(3))$.",
+                "**Problem 1:** Let $f(x) = 4x - 5$, $g(x) = x^2 - 2x + 4$, $h(x) = 3(2)^x$.\n\na) Find $g(f(0))$.\n\nb) Find $h(k(2))$ where $k(x) = 3 - 2x$.\n\nc) Find $f(f(-1))$.\n\n**Problem 2:** Find $(g \\circ f)(x)$ where $f(x) = 4x - 5$ and $g(x) = x^2 - 2x + 4$.\n\n**Problem 3:** Use $f(1)=3$, $f(3)=5$, $f(5)=7$, $g(1)=3$, $g(3)=1$ and $g(5)=1$. Find $f(g(3))$ and $g(f(3))$.",
             },
           },
         ],
@@ -156,7 +161,7 @@ export const seedLesson2_7 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Exit Ticket:** Let $f(x) = 3x - 5$ and $g(x) = 2x + 1$. Find $f(g(x))$.\n\n**Lesson Summary:** Function composition chains operations — the output of one function becomes the input of another. The notation $f(g(x))$ and $(f \\circ g)(x)$ are equivalent. Always work inside-out: evaluate the inner function first. Order matters — $f(g(x))$ and $g(f(x))$ generally produce different results. Composition works across all representations: equations, graphs, tables, and piecewise functions.",
+                "**Exit Ticket:** Let $f(x)=5-2x$ and $g(x)=3x+4$. Find $f(g(x))$. Check your expression at $x=0$.\n\n**Lesson Summary:** Function composition chains operations — the output of one function becomes the input of another. The notation $f(g(x))$ and $(f \\circ g)(x)$ are equivalent. Always work inside-out: evaluate the inner function first. Order matters — $f(g(x))$ and $g(f(x))$ generally produce different results. Composition works across all representations: equations, graphs, tables, and piecewise functions.",
             },
           },
         ],

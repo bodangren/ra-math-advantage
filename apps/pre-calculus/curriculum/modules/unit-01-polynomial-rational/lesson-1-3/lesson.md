@@ -46,7 +46,7 @@ The output differences are all $3$. Does that mean $f$ is linear? Before answeri
 
 AROCs: $\frac{1-9}{2} = -4$, $\frac{1-1}{2} = 0$, $\frac{9-1}{2} = 4$, $\frac{25-9}{2} = 8$. Each AROC increases by 4 — a linear pattern, confirming quadratic behavior with concave up.
 
-**Common misconception**: Constant output differences do NOT mean a function is linear unless the input intervals are also equal length.
+**Compare intervals.** Use raw output differences to test a linear pattern only when the input steps are equal. For unequal steps, compare average rates. A finite table can support more than one type of model.
 
 ## Worked Example
 
@@ -66,7 +66,7 @@ c) $x: 1, 1.1, 1.2, 1.3$ → $p(x): 1, 7, 11, 13$
 
 **Solution:** Successive differences: 6, 4, 2. These decrease by 2 (constant second differences of $-2$). Input intervals are equal (width 0.1). $p$ could be **quadratic** (concave down).
 
-**Example 2:** Determine concavity.
+**Example 2.** Determine the concavity of a quadratic model for these points.
 
 $x: 1, 1.1, 1.2, 1.3$ → $k(x): 4, 1, -1, -2$
 
@@ -92,12 +92,12 @@ $x: 1, 1.1, 1.2, 1.3$ → $k(x): 4, 1, -1, -2$
 
 **Problem 2:** $x: 1, 3, 5, 7, 9$ → $m(x): -2, -2, -2, -2, -2$. What type of function could produce these values?
 
-**Problem 3:** $x: 1, 3, 5, 7$ → $h(x): -1, 1, 2, 2$. Determine if the function is concave up, concave down, or neither.
+**Problem 3:** A quadratic model $h$ has inputs $1,3,5,7$ and corresponding outputs $-1,1,2,2$. Determine the concavity of the model. Use average rates to justify your answer.
 
 ## Reflection
 
 ### Section: text
 
-**Exit Ticket:** Given $x: 2, 4, 6, 8$ → $f(x): 3, 7, 13, 21$. Could $f$ be quadratic? Justify using differences.
+**Exit Ticket:** At inputs $0,3,6,9$, the outputs are $2,9,12,11$. Could a quadratic model fit all four points? Use differences to justify your answer. If so, state its concavity.
 
 **Lesson Summary:** Linear functions have constant average rates of change over equal-length intervals. Quadratic functions have AROCs that change linearly — their second differences are constant. Always verify that input intervals are equal before drawing conclusions. Concave up means AROCs are increasing; concave down means AROCs are decreasing.

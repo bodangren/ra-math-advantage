@@ -30,7 +30,7 @@ Linear and exponential functions are the continuous counterparts of arithmetic a
 | Arithmetic | Linear | $f(x) = b + mx$ | Difference ($y_2 - y_1 = m \cdot \Delta x$) |
 | Geometric | Exponential | $f(x) = a \cdot b^x$ | Ratio ($y_2 / y_1 = b^{\Delta x}$) |
 
-To determine function type from a table: compute the differences between outputs over equal-length input intervals. If differences are constant, the data is linear. If not, compute ratios. If ratios are constant, the data is exponential. If neither is constant, the data fits neither model — and "neither" is always a valid answer.
+Use equal input intervals. Constant output differences indicate a linear model. Otherwise check whether one positive factor multiplies each output to give the next. A nonzero exponential function cannot have a zero output. A table can fit neither model.
 
 To construct a model from two data points:
 - **Linear**: Use $m = (y_2 - y_1)/(x_2 - x_1)$ and write $f(x) = m(x - x_1) + y_1$.
@@ -59,13 +59,13 @@ $$g_{10} = 43 \cdot r^{(10-3)} = 43 \cdot \left(\frac{140}{43}\right)^{7/3} \app
 
 **Problem 1:** Determine if each data set is linear, exponential, or neither.
 
-a) $x$: 0, 3, 6, 9, 12 \quad $f(x)$: 7, 5, 3, 1, -1
+a) $x$: 0, 3, 6, 9, 12. $f(x)$: 7, 5, 3, 1, -1
 
-b) $x$: 1, 2, 3, 4, 5 \quad $g(x)$: 0, 1, 4, 9, 16
+b) $x$: 1, 2, 3, 4, 5. $g(x)$: 0, 1, 4, 9, 16
 
-c) $x$: 0, 2, 4, 6, 8 \quad $h(x)$: 1, 2, 4, 8, 16
+c) $x$: 0, 2, 4, 6, 8. $h(x)$: 1, 2, 4, 8, 16
 
-**Hint:** Compute differences first. If constant, it is linear. If not, compute ratios. If constant, it is exponential. If neither is constant, classify as "neither."
+**Hint:** Compare differences for equal input steps. Then check for a common positive factor. Avoid division by zero.
 
 **Problem 2:** A meme is viewed by 2,500 people at hour 3 and 20,000 at hour 6. Using a geometric model, how many people will have viewed it by hour 10?
 
@@ -77,11 +77,11 @@ c) $x$: 0, 2, 4, 6, 8 \quad $h(x)$: 1, 2, 4, 8, 16
 
 **Problem 1:** Classify as linear, exponential, or neither:
 
-a) $x$: 0, 2, 4, 6, 8 \quad $f(x)$: 1/2, 2, 8, 32, 128
+a) $x$: 0, 2, 4, 6, 8. $f(x)$: 1/2, 2, 8, 32, 128
 
-b) $x$: 1, 2, 3, 4, 5 \quad $g(x)$: -1, 0, 2, 5, 9
+b) $x$: 1, 2, 3, 4, 5. $g(x)$: -1, 0, 2, 5, 9
 
-c) $x$: 10, 20, 30, 40, 50 \quad $h(x)$: 100, 50, 25, 12.5, 6.25
+c) $x$: 10, 20, 30, 40, 50. $h(x)$: 100, 50, 25, 12.5, 6.25
 
 **Problem 2:** Airport flights are modeled by an arithmetic sequence. At 5 AM (hour 5), 11,750 passengers have been processed. At 11 AM, 22,250 have been processed. Predict passengers processed by 6 PM (hour 18).
 
@@ -91,6 +91,6 @@ c) $x$: 10, 20, 30, 40, 50 \quad $h(x)$: 100, 50, 25, 12.5, 6.25
 
 ### Section: text
 
-**Exit Ticket:** Given $x$: 10, 20, 30, 40, 50 and $h(x)$: 100, 50, 25, 12.5, 6.25 — is this linear, exponential, or neither? Justify with calculations.
+**Exit Ticket:** At $x=1,4,7,10$ the outputs are $81,27,9,3$. Is the pattern linear, exponential or neither? Use the input intervals and the output changes to justify your answer.
 
-**Lesson Summary:** Linear functions have constant additive change; exponential functions have constant proportional change. From a table, compute differences to test for linearity or ratios to test for exponentiality. Given two data points, you can construct either model — the choice depends on which quantity stays constant in the data. Not all real-world data fits either model.
+**Lesson Summary:** For equal input steps, a linear model adds a constant and an exponential model multiplies by a positive factor. Two points with distinct inputs and different positive outputs fit both models. Use the context or additional data to choose a model.

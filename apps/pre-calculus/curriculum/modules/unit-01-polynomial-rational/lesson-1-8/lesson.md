@@ -97,6 +97,6 @@ Sign chart values: $-2, 2, 5$. Testing intervals shows the expression is negativ
 
 ### Section: text
 
-**Exit Ticket:** Solve $(x + 4) / (x - 2) ≤ 0$. Show your sign chart with all critical values marked.
+**Exit Ticket:** Solve $\frac{x-5}{x+2}\geq 0$. Show the sign of the expression on each interval. Mark both critical values and explain whether each belongs to the solution.
 
 **Lesson summary.** A rational function has a zero when its numerator is zero and the input is in the original domain. Keep all restrictions after cancellation. For an inequality, test one value in each interval. Include a zero of the function only when equality is allowed.

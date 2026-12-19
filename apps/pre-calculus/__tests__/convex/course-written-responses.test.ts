@@ -138,7 +138,12 @@ it("pages past 100 entries and grades the original work after a new publication"
     response: "Private",
   });
   let result = await page();
-  expect(result.page[0]).toMatchObject({ _id: "99", version: 3, prompts: ["Different question."] });
+  expect(result.page[0]).toMatchObject({
+    _id: "99",
+    topic: "1.1",
+    version: 3,
+    prompts: ["Different question."],
+  });
   for (let n = 0; n < 10; n++) {
     expect(result.isDone).toBe(false);
     expect(result.page).toHaveLength(10);

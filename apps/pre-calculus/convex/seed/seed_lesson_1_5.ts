@@ -32,6 +32,9 @@ import {
   generateTopic15RealZerosAndMultiplicitiesOutput,
 } from "@math-platform/math-content/knowledge-space";
 
+export const lesson1_5Slug = "1-5-polynomial-functions-complex-zeros";
+export const lesson1_5Version = 3;
+
 interface SeedLesson1_5Result {
   lessonId: Id<"lessons">;
   lessonVersionId: Id<"lesson_versions">;
@@ -43,7 +46,7 @@ export const seedLesson1_5 = internalMutation({
   args: {},
   handler: async (ctx): Promise<SeedLesson1_5Result> => {
     const now = Date.now();
-    const lessonSlug = "1-5-polynomial-functions-complex-zeros";
+    const lessonSlug = lesson1_5Slug;
 
     const existingLesson = await ctx.db
       .query("lessons")
@@ -64,14 +67,16 @@ export const seedLesson1_5 = internalMutation({
 
     const existingLessonVersion = await ctx.db
       .query("lesson_versions")
-      .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lessonId).eq("version", 2))
+      .withIndex("by_lesson_and_version", (q) =>
+        q.eq("lessonId", lessonId).eq("version", lesson1_5Version),
+      )
       .first();
 
     const lessonVersionId: Id<"lesson_versions"> = existingLessonVersion
       ? existingLessonVersion._id
       : await ctx.db.insert("lesson_versions", {
           lessonId,
-          version: 2,
+          version: lesson1_5Version,
           title: "Polynomial Functions and Complex Zeros",
           description: "AP Precalculus Topic 1.5: Polynomial Functions and Complex Zeros",
           status: "published",
@@ -106,7 +111,7 @@ export const seedLesson1_5 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "- **Zero (root)**: A value $a$ where $p(a) = 0$. If $a$ is real, then $(x - a)$ is a linear factor of $p(x)$.\n- **Factor**: An expression of the form $(x - a)$ corresponding to a zero.\n- **Multiplicity**: The power of a factor. If $(x - a)^k$ is a factor, the zero $a$ has multiplicity $k$.\n- **Conjugate pairs**: Complex zeros of polynomials with real coefficients always come in pairs: if $a + bi$ is a root, then $a - bi$ is also a root.\n- **Fundamental Theorem of Algebra**: A polynomial of degree $n$ has exactly $n$ complex zeros, counting multiplicities.\n- **Sign chart**: A number-line diagram used to solve polynomial inequalities.\n- **Even function**: Symmetric over the y-axis: $f(-x) = f(x)$.\n- **Odd function**: Symmetric about the origin: $f(-x) = -f(x)$.",
+                "- **Zero (root)**: A value $a$ where $p(a) = 0$. If $a$ is real, then $(x - a)$ is a linear factor of $p(x)$.\n- **Factor**: An expression of the form $(x - a)$ corresponding to a zero.\n- **Multiplicity.** The multiplicity of a zero $a$ is the largest exponent $k$ for which $(x-a)^k$ divides the polynomial.\n- **Conjugate pairs**: Complex zeros of polynomials with real coefficients always come in pairs: if $a + bi$ is a root, then $a - bi$ is also a root.\n- **Fundamental Theorem of Algebra**: A polynomial of degree $n$ has exactly $n$ complex zeros, counting multiplicities.\n- **Sign chart**: A number-line diagram used to solve polynomial inequalities.\n- **Even function**: Symmetric over the y-axis: $f(-x) = f(x)$.\n- **Odd function**: Symmetric about the origin: $f(-x) = -f(x)$.",
             },
           },
         ],
@@ -122,7 +127,7 @@ export const seedLesson1_5 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "The conjugate-zero rule requires real coefficients. If a polynomial has real coefficients and a nonreal zero $a+bi$, then $a-bi$ is also a zero.\n\n**Multiplicity and graph behavior:**\n- **Odd multiplicity** (1, 3, 5, ...): The graph **crosses** the x-axis at the zero.\n  - Multiplicity 1: crosses cleanly.\n  - Multiplicity 3 (or higher odd): crosses with an inflection (S-shape).\n- **Even multiplicity** (2, 4, 6, ...): The graph is **tangent** to the x-axis — it touches and bounces back.\n\n**Complex zeros**: Some polynomials have zeros containing imaginary numbers. These never appear on the graph. All imaginary roots come in **conjugate pairs**: if $a + bi$ is a root, so is $a - bi$.\n\n**Fundamental Theorem of Algebra**: A polynomial of degree $n$ has exactly $n$ complex zeros when counting multiplicities.\n\n**Sign chart method** (4 steps):\n1. Solve $f(x) = 0$ to find all real zeros.\n2. Place zeros on a number line, creating intervals.\n3. Test a value in each interval to determine the sign of $f(x)$.\n4. Write the solution in interval notation, checking whether endpoints are included.",
+                "The conjugate-zero rule requires real coefficients. If a polynomial has real coefficients and a nonreal zero $a+bi$, then $a-bi$ is also a zero.\n\n**Multiplicity and graph behavior:**\n- **Odd multiplicity** (1, 3, 5, ...): The graph **crosses** the x-axis at the zero.\n  - Multiplicity 1: crosses cleanly.\n  - Multiplicity 3 (or higher odd): crosses with an inflection (S-shape).\n- **Even multiplicity** (2, 4, 6, ...): The graph is **tangent** to the x-axis — it touches and bounces back.\n\n**Nonreal zeros.** These do not give real $x$-intercepts. For a polynomial with real coefficients, nonreal zeros occur in conjugate pairs with equal multiplicities.\n\n**Fundamental Theorem of Algebra**: A polynomial of degree $n$ has exactly $n$ complex zeros when counting multiplicities.\n\n**Sign chart method** (4 steps):\n1. Solve $f(x) = 0$ to find all real zeros.\n2. Place zeros on a number line, creating intervals.\n3. Test a value in each interval to determine the sign of $f(x)$.\n4. Write the solution in interval notation, checking whether endpoints are included.",
             },
           },
         ],
@@ -138,7 +143,7 @@ export const seedLesson1_5 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Example 1:** Find all real zeros with multiplicity.\n\na) $f(x) = -2x^3(x+1)(x-4)^2$ → Degree: $3 + 1 + 2 = 6$. Zeros: $x = 0$ (mult. 3), $x = -1$ (mult. 1), $x = 4$ (mult. 2).\n\nb) $g(x) = 3(x^2 - 4)(x - 2)^4 = 3(x-2)(x+2)(x-2)^4$ → Zeros: $x = 2$ (mult. 5), $x = -2$ (mult. 1).\n\n**Example 2:** The zero $x = isqrt{3}$ is given for polynomial $f$. Since complex zeros come in conjugate pairs, $x = -isqrt{3}$ is also a zero. The graph shows at least 3 real zeros. So: 2 complex + 3 real = least degree 5.\n\n**Example 3:** Solve $(x - 3)(x + 1)(x + 4) > 0$.\n\nRoots: $x = -4$, $x = -1$, $x = 3$. Test intervals:\n- $(-\\infty, -4)$: test $x = -5$ → $(-)(-)(-) = -$. Not part of solution.\n- $(-4, -1)$: test $x = -2$ → $(-)(+)(-) = +$. **Solution.**\n- $(-1, 3)$: test $x = 0$ → $(-)(+)(+) = -$. Not part of solution.\n- $(3, \\infty)$: test $x = 4$ → $(+)(+)(+) = +$. **Solution.**\n\nSolution: $(-4, -1) \\cup (3, \\infty)$.",
+                "**Example 1:** Find all real zeros with multiplicity.\n\na) $f(x) = -2x^3(x+1)(x-4)^2$ → Degree: $3 + 1 + 2 = 6$. Zeros: $x = 0$ (mult. 3), $x = -1$ (mult. 1), $x = 4$ (mult. 2).\n\nb) $g(x) = 3(x^2 - 4)(x - 2)^4 = 3(x-2)(x+2)(x-2)^4$ → Zeros: $x = 2$ (mult. 5), $x = -2$ (mult. 1).\n\n**Example 2.** A polynomial $f$ with real coefficients has three distinct real zeros and the nonreal zero $x=i\\sqrt{3}$. What is its least possible degree?\n\nThe conjugate $-i\\sqrt{3}$ must also be a zero. The pair contributes two zeros. The three real zeros raise the minimum degree to 5. For example, $f(x)=x(x-1)(x+1)(x^2+3)$ has exactly these types of zeros.\n\n**Example 3:** Solve $(x - 3)(x + 1)(x + 4) > 0$.\n\nRoots: $x = -4$, $x = -1$, $x = 3$. Test intervals:\n- $(-\\infty, -4)$: test $x = -5$ → $(-)(-)(-) = -$. Not part of solution.\n- $(-4,-1)$ gives $(-)(-)(+)=+$ at $x=-2$. Include this interval.\n- $(-1, 3)$: test $x = 0$ → $(-)(+)(+) = -$. Not part of solution.\n- $(3, \\infty)$: test $x = 4$ → $(+)(+)(+) = +$. **Solution.**\n\nSolution: $(-4, -1) \\cup (3, \\infty)$.",
             },
           },
         ],
@@ -170,7 +175,7 @@ export const seedLesson1_5 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** $g(x) = -2x(x-5)^3(x+1)^2$. Find all zeros with multiplicity and describe the graph behavior at each.\n\n**Problem 2:** A polynomial has zeros $x = 3$ (mult. 2), $x = 3i$, and $x = 4 - i$. What is the least possible degree?\n\n**Problem 3:** Solve $(x+3)(x-1)(x-2) < 0$.",
+                "**Problem 1:** $g(x) = -2x(x-5)^3(x+1)^2$. Find all zeros with multiplicity and describe the graph behavior at each.\n\n**Problem 2:** A polynomial with real coefficients has zeros $x = 3$ (multiplicity 2), $x = 3i$, and $x = 4 - i$. What is the least possible degree? Justify your answer.\n\n**Problem 3:** Solve $(x+3)(x-1)(x-2) < 0$.",
             },
           },
         ],
@@ -186,7 +191,7 @@ export const seedLesson1_5 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Exit Ticket:** Find all zeros of $f(x) = x^3 - 4x$ with multiplicity. State whether the graph crosses or is tangent at each zero.\n\n**Lesson Summary:** The multiplicity of a zero determines how the graph behaves at the x-axis: odd multiplicities cause crossing, even multiplicities cause tangency. The Fundamental Theorem of Algebra guarantees $n$ complex zeros for a degree-$n$ polynomial. Complex zeros come in conjugate pairs. Sign charts solve polynomial inequalities by testing intervals between real zeros.",
+                "**Exit Ticket:** For $p(x)=(x+6)^2(x-4)$, find every zero and its multiplicity. State where the graph crosses the axis and where it touches the axis without crossing.\n\n**Lesson Summary.** Odd multiplicity gives a crossing. Even multiplicity gives a touch without a crossing. A degree-$n$ polynomial has $n$ complex zeros counted with multiplicity. For real coefficients, nonreal zeros come in conjugate pairs. Use a sign chart to solve polynomial inequalities.",
             },
           },
         ],

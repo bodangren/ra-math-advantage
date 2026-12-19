@@ -2,6 +2,9 @@ import { upsertLessonPhases } from "./lesson_phases";
 import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 
+export const lesson3_13Slug = "3-13-polar-coordinates";
+export const lesson3_13Version = 3;
+
 interface SeedLesson3_13Result {
   lessonId: Id<"lessons">;
   lessonVersionId: Id<"lesson_versions">;
@@ -13,7 +16,7 @@ export const seedLesson3_13 = internalMutation({
   args: {},
   handler: async (ctx): Promise<SeedLesson3_13Result> => {
     const now = Date.now();
-    const lessonSlug = "3-13-polar-coordinates";
+    const lessonSlug = lesson3_13Slug;
 
     const existingLesson = await ctx.db
       .query("lessons")
@@ -34,14 +37,16 @@ export const seedLesson3_13 = internalMutation({
 
     const existingLessonVersion = await ctx.db
       .query("lesson_versions")
-      .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lessonId).eq("version", 2))
+      .withIndex("by_lesson_and_version", (q) =>
+        q.eq("lessonId", lessonId).eq("version", lesson3_13Version),
+      )
       .first();
 
     const lessonVersionId: Id<"lesson_versions"> = existingLessonVersion
       ? existingLessonVersion._id
       : await ctx.db.insert("lesson_versions", {
           lessonId,
-          version: 2,
+          version: lesson3_13Version,
           title: "Trigonometry and Polar Coordinates",
           description: "AP Precalculus Topic 3.13: Trigonometry and Polar Coordinates",
           status: "published",
@@ -60,7 +65,7 @@ export const seedLesson3_13 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "A ship is 5 miles from a harbor at an angle of $\\pi/3$ from due east. You could describe this as the rectangular point $(2.5, 4.33)$, but that obscures the natural description: 5 miles, angle $\\pi/3$. A polar coordinate system uses distance and angle directly. How do you convert between these two systems, and why can a single point have infinitely many polar representations?",
+                "A ship is 5 miles from a harbor at an angle of $\\pi/3$ counterclockwise from due east. You could describe this approximately as the rectangular point $(2.5, 4.33)$ in miles, but that obscures the natural description: 5 miles, angle $\\pi/3$. A polar coordinate system uses distance and angle directly. How do you convert between these two systems, and why can a single point have infinitely many polar representations?",
             },
           },
         ],
@@ -76,7 +81,7 @@ export const seedLesson3_13 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "- **Polar coordinates** $(r, \\theta)$: A point defined by radius $r$ (distance from origin) and angle $\\theta$ (in standard position). The same point has many representations.\n- **Rectangular coordinates** $(x, y)$: The familiar Cartesian system. Connected to polar by $x = rcos(\\theta)$, $y = rsin(\\theta)$.\n- **Polar-to-rectangular formulas**: $x = rcos(\\theta)$, $y = rsin(\\theta)$.\n- **Rectangular-to-polar formulas**: $r^2 = x^2 + y^2$, $\\tan(\\theta) = y/x$.\n- **Polar form of a complex number**: $r(\\cos(\\theta) + i \\sin(\\theta)$ where $(r, \\theta)$ are the polar coordinates of $(a, b)$ for $a + bi$.",
+                "- **Polar coordinates** $(r,\\theta)$ use a signed radius and an angle. The distance from the origin is $|r|$.\n- **Rectangular coordinates** $(x, y)$: The familiar Cartesian system. Connected to polar by $x = r\\cos(\\theta)$, $y = r\\sin(\\theta)$.\n- **Polar-to-rectangular formulas**: $x = r\\cos(\\theta)$, $y = r\\sin(\\theta)$.\n- **Rectangular-to-polar formulas**: $r^2 = x^2 + y^2$, $\\tan(\\theta) = y/x$ when $x\\ne0$.\n- **Polar form of a complex number**: $r(\\cos(\\theta) + i \\sin(\\theta))$ where $(r, \\theta)$ are the polar coordinates of $(a, b)$ for $a + bi$.",
             },
           },
         ],
@@ -92,7 +97,7 @@ export const seedLesson3_13 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "In polar coordinates, a point $A$ is defined by $(r, \\theta)$ where $r$ is the radius of the circle on which $A$ lies and $\\theta$ is the angle in standard position whose terminal ray includes $A$.\n\n**Key insight**: The same point can be represented many different ways. The point $(5, \\pi/2)$ can also be written as $(5, 5\\pi/2)$, $(-5, 3\\pi/2)$, or $(-5, -\\pi/2)$.\n\n**Conversion formulas:**\n\nPolar to rectangular:\n$$x = rcos(\\theta), \\quad y = rsin(\\theta)$$\n\nRectangular to polar:\n$$r^2 = x^2 + y^2, \\quad \\tan(\\theta) = \\frac{y}{x}$$\n\n**Tip**: Always sketch the point first and check that your answer makes sense. When computing $\\theta$ from $\\tan(\\theta) = y/x$, check the quadrant — $\\arctan$ only gives angles in $(-\\pi/2, \\pi/2)$.\n\n**Complex numbers**: The rectangular form $a + bi$ corresponds to the point $(a, b)$. Its polar form is $r(\\cos(\\theta) + i \\sin(\\theta))$. For example, $-2 - 2i$ has $r = \\sqrt{8} = 2\\sqrt{2}$ and $\\theta = 5\\pi/4$, giving $2\\sqrt{2}(\\cos(5\\pi/4) + i \\sin(5\\pi/4))$.",
+                "For $r>0$, plot the point $r$ units from the origin on the ray at angle $\\theta$. For $r<0$, plot it $|r|$ units from the origin in direction $\\theta+\\pi$. When $r=0$, every angle represents the origin.\n\n**Key insight**: The same point can be represented many different ways. The point $(5, \\pi/2)$ can also be written as $(5, 5\\pi/2)$, $(-5, 3\\pi/2)$, or $(-5, -\\pi/2)$.\n\n**Conversion formulas:**\n\nPolar to rectangular:\n$$x = r\\cos(\\theta), \\quad y = r\\sin(\\theta)$$\n\nRectangular to polar:\n$$r^2 = x^2 + y^2, \\quad \\tan(\\theta) = \\frac{y}{x}\\quad (x\\ne0)$$\n\nFor $r>0$, use $\\pi/2$ on the positive vertical axis and $3\\pi/2$ on the negative vertical axis.\n\n**Tip**: Always sketch the point first and check that your answer makes sense. When computing $\\theta$ from $\\tan(\\theta) = y/x$, check the quadrant — $\\arctan$ only gives angles in $(-\\pi/2, \\pi/2)$.\n\n**Complex numbers**: The rectangular form $a + bi$ corresponds to the point $(a, b)$. Its polar form is $r(\\cos(\\theta) + i \\sin(\\theta))$. For example, $-2 - 2i$ has $r = \\sqrt{8} = 2\\sqrt{2}$ and $\\theta = 5\\pi/4$, giving $2\\sqrt{2}(\\cos(5\\pi/4) + i \\sin(5\\pi/4))$.",
             },
           },
         ],
@@ -140,7 +145,7 @@ export const seedLesson3_13 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** Convert to rectangular:\n- $(2, \\pi)$\n- $(7, -\\pi/2)$\n\n**Problem 2:** Convert to polar (give $r > 0$ and $0 \\leq \\theta < 2\\pi$):\n- $(2, -2)$\n- $(-1, \\sqrt{3})$\n\n**Problem 3:** Write the complex number $3 + 2i$ in polar form $r(\\cos(\\theta) + i \\sin(\\theta))$.\n\n**Hint:** Find $r = \\sqrt{a^2 + b^2}$ and $\\theta$ from the point $(3, 2)$.\n\n**Problem 4:** Convert $7(\\cos(7\\pi/6) + i \\sin(7\\pi/6))$ to rectangular form $a + bi$.",
+                "**Problem 1:** Convert to rectangular:\n- $(4, 2\\pi/3)$\n- $(-6, \\pi/6)$\n\n**Problem 2:** Convert to polar (give $r > 0$ and $0 \\leq \\theta < 2\\pi$):\n- $(3, -3\\sqrt{3})$\n- $(-4, 4)$\n\n**Problem 3:** Write the complex number $3 + 2i$ in polar form $r(\\cos(\\theta) + i \\sin(\\theta))$.\n\n**Hint:** Find $r = \\sqrt{a^2 + b^2}$ and $\\theta$ from the point $(3, 2)$.\n\n**Problem 4:** Convert $7(\\cos(7\\pi/6) + i \\sin(7\\pi/6))$ to rectangular form $a + bi$.",
             },
           },
         ],
@@ -156,7 +161,7 @@ export const seedLesson3_13 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Exit Ticket:** Convert $(5, \\pi/3)$ to rectangular coordinates. Convert $(-3, 3)$ to polar coordinates.\n\n**Lesson Summary:** Polar coordinates $(r, \\theta)$ describe points by distance and angle. Conversion uses $x = rcos(\\theta)$, $y = rsin(\\theta)$ for polar-to-rectangular and $r^2 = x^2 + y^2$, $\\tan(\\theta) = y/x$ for rectangular-to-polar. A single point has infinitely many polar representations. When converting, always sketch the point and verify the quadrant. Complex numbers connect naturally: $a + bi \\rightarrow r(\\cos(\\theta) + i \\sin(\\theta))$.",
+                "**Exit Ticket:** Convert $(5, \\pi/3)$ to rectangular coordinates. Convert $(-3, 3)$ to polar coordinates.\n\n**Lesson Summary:** Use $x=r\\cos\\theta$ and $y=r\\sin\\theta$ to convert to rectangular coordinates. The distance is $|r|$. Use the signs of both coordinates to choose the angle. The same conversions apply to complex numbers.",
             },
           },
         ],

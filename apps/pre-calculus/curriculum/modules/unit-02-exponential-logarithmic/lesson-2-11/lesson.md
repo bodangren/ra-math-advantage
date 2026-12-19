@@ -22,37 +22,33 @@ What about the end behavior? As $x \to 0^+$ (approaches 0 from the right), $\log
 
 ### Section: text
 
-- **Domain of a logarithmic function**: $(0, \infty)$ — the argument of the log must be positive.
-- **Range of a logarithmic function**: All real numbers, $(-\infty, \infty)$.
-- **Vertical asymptote**: The line $x = 0$ for the parent function $f(x) = \log_b(x)$. The graph approaches but never touches this line.
-- **End behavior (limit notation)**: $\lim_{x \to 0^+} f(x) = -\infty$ and $\lim_{x \to \infty} f(x = \infty$ for $f(x) = \log(x)$.
-- **Monotonicity**: Logarithmic functions are always increasing (base > 1) or always decreasing (0 < base < 1) — they never switch direction.
-- **Concavity**: Logarithmic functions are always concave down (base > 1, positive coefficient) or always concave up — no inflection points.
+- **Domain.** For $\log_b(x)$ the domain is $(0,\infty)$. In any real logarithm the argument must be positive.
+- **Range.** The outputs of $\log_b(x)$ are all real numbers.
+- **Vertical asymptote.** For $\log_b(x)$ the graph approaches the line $x=0$.
+- **End behavior.** For $f(x)=\log(x)$, $\lim_{x\to0^+}f(x)=-\infty$ and $\lim_{x\to\infty}f(x)=\infty$.
+- **Monotonicity** describes whether a function increases or decreases.
+- **Concavity** describes how the graph bends.
 
 ## Learn
 
-Use a logarithm base $b>0$ with $b\ne1$. Each real logarithm requires a positive argument. In expansions below, assume every variable inside a separate logarithm is positive. Without that assumption, $\log_b(x^2)=2\log_b|x|$ for $x\ne0$. Keep the original domain after simplification.
-
 ### Section: text
 
-The general form of a logarithmic function is $f(x) = a \log_b(x)$, where $b > 0$, $b \ne 1$, and $a \ne 0$. Key characteristics:
+Use $f(x)=a\log_b(x)$ with $b>0$, $b\ne1$ and $a\ne0$.
 
-**Domain and range:**
-- Domain: solve the inequality inside the log > 0. For $f(x) = \log(x)$, domain is $(0, \infty)$.
-- Range: always $(-\infty, \infty)$ for the parent function and most transformations. Vertical shifts do not change the range since $\infty + k = \infty$.
+**Direction and end behavior**
 
-**End behavior using limit notation:**
-- Left end behavior: $\lim_{x \to 0^+} a \log_b(x) = \pm \infty$ (sign depends on $a$).
-- Right end behavior: $\lim_{x \to \infty} a \log_b(x) = \pm \infty$.
+For $b>1$, the graph of $\log_b(x)$ increases and is concave down. For $0<b<1$, it decreases and is concave up. Multiplication by a negative number reverses both features.
 
-**Critical misconception:** The left end behavior is at $x \to 0^+$, NOT $x \to -\infty$. The domain does not extend to negative $x$.
+- An increasing $f$ approaches $-\infty$ as $x\to0^+$ and $\infty$ as $x\to\infty$.
+- A decreasing $f$ approaches $\infty$ as $x\to0^+$ and $-\infty$ as $x\to\infty$.
 
-**Monotonicity and concavity:**
-- $f(x) = \log_b(x)$ with $b > 1$: increasing, concave down.
-- $f(x) = -\log_b(x)$ with $b > 1$: decreasing, concave up.
-- The coefficient $a$ and the argument's behavior both affect monotonicity.
+**Domain and range after a transformation**
 
-**Transformed domain/range:** For $g(x) = 5 \log(3x - 1) - 2$, set $3x - 1 > 0$, so $x > 1/3$. Domain: $(1/3, \infty)$. Range: $(-\infty, \infty)$.
+For $g(x)=5\log(3x-1)-2$, solve $3x-1>0$. The domain is $(1/3,\infty)$. The vertical asymptote is $x=1/3$. The range is all real numbers. Multiplying by 5 and subtracting 2 preserves the full range.
+
+**Read a table**
+
+For $y=a\log_b(x)+c$, multiplying each input by a fixed factor $r>0$ adds $a\log_b(r)$ to each output. Look for equal output changes between consecutive rows.
 
 ## Worked Example
 
@@ -82,13 +78,13 @@ The general form of a logarithmic function is $f(x) = a \log_b(x)$, where $b > 0
 
 **Problem 1:** Write limit statements for $f(x) = 2 \log_3(x)$.
 
-**Hint:** As $x \to 0^+$, $2 \log_3(x) \to -\infty$. As $x \to \infty$, $2 \log_3(x) \to \infty$.
+**Hint:** Compare the base with 1. Check whether the coefficient reverses the direction.
 
 **Problem 2:** Is $g(x) = -2 \log(x)$ increasing or decreasing? Concave up or down?
 
 **Hint:** The negative coefficient flips both direction and concavity.
 
-**Problem 3:** Find $k$: x: 3, k, 27, 81 → f(x): 1, 2, 3, 4.
+**Problem 3:** A model $f(x)=a\log(x)+c$ has outputs $1,2,3,4$ at $x=3,k,27,81$ in that order. Find $k$.
 
 **Hint:** Outputs increase by 1. What multiplicative pattern gives equally-spaced outputs?
 
@@ -110,12 +106,12 @@ The general form of a logarithmic function is $f(x) = a \log_b(x)$, where $b > 0
 
 **Problem 3:** Find domain and range: $f(x) = \log_4(2x + 7)$, $g(x) = 3 - 5 \log(x - 1)$.
 
-**Problem 4:** Find $k$: x: 5, k, 45, 135 → f(x): 0, 3, 6, 9.
+**Problem 4:** A model $f(x)=a\log(x)+c$ has outputs $0,3,6,9$ at $x=5,k,45,135$ in that order. Find $k$.
 
 ## Reflection
 
 ### Section: text
 
-**Exit Ticket:** Write the limit statements for $f(x) = -\log(x)$. State the domain. Is $f$ increasing or decreasing?
+**Exit Ticket:** Let $f(x)=1-2\log_4(x-3)$. State the domain. Does $f$ increase or decrease? Write the limits at both ends of the domain.
 
-**Lesson Summary:** Log functions have domain $(0, \infty)$ and range $(-\infty, \infty)$, with a vertical asymptote at $x = 0$. Left end behavior is at $x \to 0^+$, not $x \to -\infty$. Log functions are always monotonic and always concave in one direction. For $g(x) = a \log_b(cx + d) + k$, set the argument > 0 to find the domain.
+**Lesson Summary:** Solve the inequality that makes the logarithm argument positive. Use the domain boundary to find the vertical asymptote. Check the base and the transformations before describing direction, concavity and end behavior.

@@ -5,6 +5,32 @@ export const seedStandards = internalMutation({
   args: {},
   handler: async (ctx) => {
     const standards: SeedCompetencyStandard[] = [
+      {
+        code: "HSF-IF.B.6",
+        description:
+          "Calculate and interpret the average rate of change over an interval. Estimate the rate from a graph.",
+        studentFriendlyDescription:
+          "I can find and explain the average rate of change over an interval.",
+        category: "Functions",
+        isActive: true,
+      },
+      {
+        code: "HSA-REI.D.10",
+        description:
+          "Relate the graph of an equation in two variables to all its solutions in the coordinate plane.",
+        studentFriendlyDescription:
+          "I can explain which points belong to the graph of an equation.",
+        category: "Algebra",
+        isActive: true,
+      },
+      {
+        code: "HSG-GPE.A.1",
+        description:
+          "Derive the equation of a circle from its center and radius. Complete the square to recover the center and radius.",
+        studentFriendlyDescription: "I can write a circle equation and find its center and radius.",
+        category: "Geometry",
+        isActive: true,
+      },
       // Unit 1 — Polynomial & Rational Functions
       {
         code: "HSF-IF.B.4",

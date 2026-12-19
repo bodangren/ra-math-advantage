@@ -42,7 +42,7 @@
         "scaffoldedExamples": "Lesson 4-1 Example 1: Given x=2t+1, y=t²-3, build table for t=-1,0,1,2,3 and plot points. Example 2: Eliminate the parameter — solve x=2t+1 for t, substitute into y to get y=(x-1)²/4-3.",
         "guidedPractice": "Given x=3-t and y=t²+1, find (x,y) when t=-2,0,3. Then eliminate the parameter: solve for t from the x equation, substitute into y. Students work with sentence frame: 'Solving x=___ for t gives t=___, so y=___.'",
         "independentPractice": "Problem 1: Create a table and sketch x=cos(t), y=sin(t) for t=0, π/2, π, 3π/2, 2π. What shape? Problem 2: Eliminate the parameter from x=5-2t, y=3t+1. Problem 3: Is the circle curve a function of x? Why or why not?",
-        "exitEvidence": "Eliminate the parameter from x=t-4 and y=t². Show work.",
+        "exitEvidence": "For x=t−4 and y=t² on [−1,2], eliminate t. Mark the domain in x, both endpoints and the direction on a sketch.",
         "capReflection": "What persistence move did you make when the algebra for eliminating the parameter was unfamiliar?"
       }
     },
@@ -117,7 +117,7 @@
         "topicIntroduction": "Parametric functions model planar motion by separating horizontal and vertical components. Standard form: x(t)=x₀+vₓt, y(t)=y₀+vᵧt+½at². Horizontal motion is linear (no air resistance); vertical is quadratic (gravity). Domain restriction on t reflects physical constraints.",
         "scaffoldedExamples": "Lesson 4-2 Example: Ball launched from origin with x(t)=12t, y(t)=-16t²+20t. (a) Position at t=1: (12, 4). (b) Landing: set y=0, solve -16t²+20t=0 → t=0 or t=1.25. (c) Landing position: x(1.25)=15, so (15, 0).",
         "guidedPractice": "Projectile with x(t)=8t, y(t)=-16t²+24t. Find position at t=0.5. Then find when it lands and where. Students set y=0 and solve, then evaluate x at that time.",
-        "independentPractice": "Problem 1: Model rocket with x(t)=6t, y(t)=-16t²+48t. Find maximum height and time. Problem 2: Ball thrown from (2,5) with x(t)=2+10t, y(t)=5-16t²+8t. When does it hit the ground? Problem 3: Two objects move with x₁=3t, y₁=4t and x₂=12-3t, y₂=8t. When and where do they meet?",
+        "independentPractice": "Problem 1: Model rocket with x(t)=6t, y(t)=-16t²+48t. Find maximum height and time. Problem 2: Ball thrown from (2,5) with x(t)=2+10t, y(t)=5-16t²+8t. When does it hit the ground? Problem 3: Two objects move with x₁=3t, y₁=4t and x₂=12-3t, y₂=8t. Do they meet? Check both coordinates at one time. Replace y₂ with 2t+4 and check again.",
         "exitEvidence": "For x(t)=15t and y(t)=-16t²+30t, find the landing position of the projectile.",
         "capReflection": "What courage move did you make when setting up the equation to find when the object lands?"
       }
@@ -228,12 +228,12 @@
       "problemFamily": "u04_4_3",
       "dailyPhases": {
         "warmUp": "From yesterday: Δx/Δt and Δy/Δt give separate rates. 'But what if we want the slope of the curve itself in the xy-plane? How do y-changes relate to x-changes?'",
-        "topicIntroduction": "The slope of a parametric curve: dy/dx = (Δy/Δt)/(Δx/Δt). This ratio removes t and gives the rate y changes relative to x. When Δx/Δt=0, the tangent is vertical (undefined slope). Use smaller intervals to approximate instantaneous slope.",
-        "scaffoldedExamples": "Lesson 4-3 Example: x(t)=t², y(t)=2t+1. Find slope at t=3 using interval [2,3]: Δx/Δt=(9-4)/1=5, Δy/Δt=(7-5)/1=2, so dy/dx=2/5=0.4. At t=3, the path has slope 0.4.",
-        "guidedPractice": "For x(t)=3t-1, y(t)=t², find dy/dx over [0,2]. Students compute Δx/Δt and Δy/Δt, then take the ratio. Interpret: 'The curve rises 2 units for every 3 units it runs.'",
-        "independentPractice": "Problem 1: x(t)=cos(t), y(t)=sin(t) on [0, π/2]. Find dy/dx. Problem 2: x(t)=t³-t, y(t)=t². Approximate dy/dx at t=2 using [1.5, 2]. Problem 3: At what t-values would dy/dx=0 (horizontal tangent)? At what t-values is dy/dx undefined (vertical tangent)?",
-        "exitEvidence": "For x(t)=4t, y(t)=t²-3, find dy/dx on [1,3].",
-        "capReflection": "What reasoning helped you connect the ratio dy/dx to the visual slope of the curve?"
+        "topicIntroduction": "Compute the secant slope Δy/Δx as the ratio of the two average rates over the same interval. A zero horizontal change with a nonzero vertical change gives a vertical secant. If both changes are zero, the two endpoints coincide.",
+        "scaffoldedExamples": "For x=t² and y=2t+1 the average rates on [2,3] are 5 and 2. The secant slope is 2/5. It estimates the slope near t=3.",
+        "guidedPractice": "For x=3t−1 and y=t², compare the average rates on [0,2]. Find the secant slope.",
+        "independentPractice": "Use x=t² and y=t³−4t. Compare the positions at −2 and 2. Use [−2,−1.9] and [2,2.1] to compare the two directions of travel. Find each secant slope.",
+        "exitEvidence": "For x=4t and y=t²−3, find the secant slope on [1,3]. Explain what it measures.",
+        "capReflection": "Why can the direction differ when a particle returns to the same point?"
       }
     },
     {
@@ -358,7 +358,7 @@
         "topicIntroduction": "Implicitly defined function: F(x,y)=0 relating x and y without isolating either. An implicit equation may define zero, one, or multiple functions. The circle x²+y²=25 defines upper semicircle y=√(25-x²) and lower semicircle y=-√(25-x²).",
         "scaffoldedExamples": "Lesson 4-5 Example 2: Solve x²+4y²=16 for y. 4y²=16-x² → y²=(16-x²)/4 → y=±√((16-x²)/4). Two explicit functions result — upper and lower half of ellipse.",
         "guidedPractice": "Solve x²+y²=49 explicitly for y. How many functions result? Discuss: which function represents the upper half? The lower half? What is the domain of each?",
-        "independentPractice": "Problem 1: The curve x²-y²=4 passes through (√5,1). Solve for y explicitly. Problem 2: The curve xy=6 passes through (2,3). Solve for y explicitly. Problem 3: Explain why x²+y²=-1 has no real points. What does this tell about when implicit equations define curves?",
+        "independentPractice": "Solve x²−y²=4 for y. State the domain. Sketch both branches. Then solve xy=6 for y. Explain the gap at x=0.",
         "exitEvidence": "Solve 9x²+16y²=144 for y explicitly. How many functions result?",
         "capReflection": "What adaptability did you show when implicit equations required creative algebraic manipulation?"
       }
@@ -376,8 +376,8 @@
         "examStatus": "not-assessed-on-ap-exam"
       },
       "competencyTarget": {
-        "learningObjectiveFamily": "4.5.A",
-        "essentialKnowledgeFamily": "4.5.A.*",
+        "learningObjectiveFamily": "4.5.B",
+        "essentialKnowledgeFamily": "4.5.B.*",
         "mathematicalPractices": [
           "1.A",
           "1.B",
@@ -395,9 +395,9 @@
         "warmUp": "The curve x²+y²=9 passes through (0,3). 'Without solving for y explicitly, can you estimate the slope of the curve at this point using nearby points?'",
         "topicIntroduction": "Estimating slope on implicit curves: choose nearby points on the curve and compute Δy/Δx. This approximate slope converges to the true tangent slope. Domain and range constraints: not all x-values produce real y-values (e.g., x restricted to [-5,5] for x²+y²=25).",
         "scaffoldedExamples": "Lesson 4-5 Example 1: x²+y²=9 at (0,3). Choose x=1: y=±√8≈±2.83. Using upper branch point (1,2.83): slope ≈ (2.83-3)/(1-0)=-0.17. Using x=-1: slope ≈ (2.83-3)/(-1-0)=0.17. Average ≈ 0 — horizontal tangent at the top.",
-        "guidedPractice": "x²+y²=4 passes through (2,0). Estimate the slope using x=1.5. Students find the corresponding y-value on the upper branch and compute Δy/Δx.",
+        "guidedPractice": "On x²+y²=4, draw the two secants from (2,0) to points at x=1.5. Repeat at x=1.99. Explain why no finite slope describes the tangent at (2,0).",
         "independentPractice": "Problem 1: xy=6 passes through (2,3). Find a nearby point at x=2.1 and estimate the slope at (2,3). Problem 2: x²-y²=4 passes through (√5,1). Estimate the slope using x=2.5. Problem 3: For which x-values does x²+y²=25 have real y-values? What is the domain?",
-        "exitEvidence": "x²+y²=1 passes through (√2/2, √2/2). Estimate the slope at this point using x=0.6.",
+        "exitEvidence": "On the upper branch of the unit circle, use the point at x=0.6 to estimate the slope at (√2/2,√2/2). Interpret the sign.",
         "capReflection": "What persistence did you show when the nearby-point method required careful arithmetic?"
       }
     },
@@ -507,10 +507,10 @@
       "problemFamily": "u04_4_6",
       "dailyPhases": {
         "warmUp": "Classify these quickly: (a) 3x²+3y²=27, (b) 2x²-5y²=20, (c) 7x²+2y²=14, (d) y=5x²-3x. 'What shortcut lets you classify without completing the square?'",
-        "topicIntroduction": "Quick classification from Ax²+By²+Cx+Dy+E=0: A=B≠0 → circle. A≠B, same sign → ellipse. One of A,B is 0 → parabola. Opposite signs → hyperbola. Completing the square still needed for detailed features but not for type.",
+        "topicIntroduction": "For an equation without a mixed term, inspect the squared terms to predict a conic type. Complete the square to check for a real curve, a point, lines or an empty set.",
         "scaffoldedExamples": "Lesson 4-6 Example 2: x²-4y²+6x+8y+5=0. A=1, B=-4 (opposite signs) → hyperbola. Complete the square: (x+3)²-4(y-1)²=0 → degenerate case (two intersecting lines). Discuss degenerate conics.",
         "guidedPractice": "Mixed classification set: (a) x²/16-y²/25=1, (b) 4x²+4y²-16=0, (c) y²+6y-x+5=0, (d) 5x²+3y²=60. Classify each by coefficient comparison, then verify by converting to standard form for one example.",
-        "independentPractice": "Problem 1: 4x²-y²+2x-4y+7=0 — classify and explain. Problem 2: x²+y²-2x+4y-4=0 — classify, complete the square, find center and radius. Problem 3: 9x²+4y²-36=0 — classify and find all intercepts. Problem 4: Create your own equation for a hyperbola centered at (1,-2).",
+        "independentPractice": "Problem 1: 4x²-y²+2x-4y+7=0 — classify and explain. Problem 2: x²+y²-2x+4y-4=0 — classify, complete the square, find center and radius. Problem 3: 9x²+4y²-36=0 — classify and find all intercepts. Problem 4: Create your own equation for a hyperbola centered at (1,-2). Problem 4. Write the equation of a left-opening parabola with vertex (1,−2) through (−7,0).",
         "exitEvidence": "Classify 3x²-2y²+6x-8=0 by comparing coefficients. State the conic type.",
         "capReflection": "What courage did you show in tackling the degenerate conic case from the worked example?"
       }
@@ -545,12 +545,12 @@
       "problemFamily": "u04_4_7",
       "dailyPhases": {
         "warmUp": "We know x=cos(t), y=sin(t) traces x²+y²=1. 'Can we use a similar strategy to parametrize the ellipse x²/9+y²/4=1? What trig identity connects these forms?'",
-        "topicIntroduction": "Parametrizing implicit curves: match trig identities to equation structure. Ellipse x²/a²+y²/b²=1 → x=a·cos(t), y=b·sin(t) using cos²+sin²=1. General strategy: identify conic type, choose matching identity, scale and shift.",
-        "scaffoldedExamples": "Lesson 4-7 Example 1: x²/16+y²/25=1. a=4, b=5: x=4cos(t), y=5sin(t), 0≤t≤2π. Verify: (4cos t)²/16+(5sin t)²/25=cos²t+sin²t=1. ✓ Lesson 4-7 Example 2: (x-1)²+(y+3)²=9 → x=1+3cos(t), y=-3+3sin(t).",
-        "guidedPractice": "Parametrize x²/36+y²/49=1. Students identify a=6, b=7, write x=6cos(t), y=7sin(t), verify by substitution.",
-        "independentPractice": "Problem 1: Parametrize 9x²+4y²=36. Problem 2: A circle has center (3,-2) and passes through (6,-2). Write parametric equations. Problem 3: Can x²/a²+y²/b²=1 use x=a·sin(t), y=b·cos(t) instead? Does it trace the same curve?",
-        "exitEvidence": "Parametrize x²/9+y²/16=1.",
-        "capReflection": "What persistence did you show when matching the trig identity to the conic structure?"
+        "topicIntroduction": "Set x=t and y=f(t). For an invertible function, exchange the coordinates. Preserve the original parameter domain.",
+        "scaffoldedExamples": "For y=x² with x≥0 use (t,t²) for t≥0. Its inverse has (t²,t) on the same interval.",
+        "guidedPractice": "Write parametric equations for y=2x+3 and its inverse. Verify each pair by substitution.",
+        "independentPractice": "Write parametric equations for y=(x−2)²+1 with x≥2 and for its inverse. State the parameter domain. Verify each pair by substitution.",
+        "exitEvidence": "Use parameters to represent the inverse of y=3x−4 on x≥1. Give the first point of the inverse graph.",
+        "capReflection": "Why does the parameter domain stay the same when the coordinates exchange places?"
       }
     },
     {
@@ -566,8 +566,8 @@
         "examStatus": "not-assessed-on-ap-exam"
       },
       "competencyTarget": {
-        "learningObjectiveFamily": "4.7.A",
-        "essentialKnowledgeFamily": "4.7.A.*",
+        "learningObjectiveFamily": "4.7.B",
+        "essentialKnowledgeFamily": "4.7.B.*",
         "mathematicalPractices": [
           "1.A",
           "1.B",
@@ -583,11 +583,11 @@
       "problemFamily": "u04_4_7",
       "dailyPhases": {
         "warmUp": "x²+y²-6x+4y+4=0 — 'This is not in standard form. What steps must happen before you can parametrize this curve?'",
-        "topicIntroduction": "Parametrizing shifted conics: first complete the square to find center (h,k) and semi-axes, then apply x=h+a·cos(t), y=k+b·sin(t). Hyperbolas use sec²-tan²=1 identity but are beyond the scope of full treatment here.",
+        "topicIntroduction": "Complete the square. For an ellipse use x=h+a cos(t) and y=k+b sin(t). For a horizontal hyperbola use x=h±a sec(t) and y=k+b tan(t) on (−π/2,π/2). For a vertical hyperbola use x=h+a tan(t) and y=k±b sec(t).",
         "scaffoldedExamples": "Lesson 4-7 Guided Problem 2: x²+y²-6x+4y+4=0. Complete the square: (x²-6x+9)+(y²+4y+4)=-4+9+4=9. (x-3)²+(y+2)²=9. Circle, center (3,-2), r=3: x=3+3cos(t), y=-2+3sin(t).",
         "guidedPractice": "Parametrize x²+4y²-4x+8y+4=0. Students complete the square for both x and y, identify as ellipse, write parametric equations.",
-        "independentPractice": "Problem 1: Parametrize 4x²+y²-16x+6y+21=0 (complete the square, identify ellipse). Problem 2: Parametrize x²+y²+10x-2y+17=0 (circle). Problem 3: Explain why a hyperbola x²/a²-y²/b²=1 can use x=a·sec(t), y=b·tan(t). Verify using sec²-tan²=1.",
-        "exitEvidence": "Parametrize (x+1)²/4+(y-3)²/9=1.",
+        "independentPractice": "Problem 1: Parametrize 4x²+y²-16x+6y+21=0 (complete the square, identify ellipse). Problem 2: Parametrize x²+y²+10x-2y+17=0 (circle). Problem 3: Explain why a hyperbola x²/a²-y²/b²=1 can use x=a·sec(t), y=b·tan(t). Verify using sec²-tan²=1. Include both branches and state the parameter intervals. Then parameterize y²/4−x²/9=1.",
+        "exitEvidence": "Parameterize (x−1)²/9+(y+2)²/16=1. State the interval for one turn and verify the result.",
         "capReflection": "What adaptability did you show when the equation required completing the square before parametrization?"
       }
     },

@@ -41,6 +41,9 @@ import {
   generateTopic14RateSignAndTrendOutput,
 } from "@math-platform/math-content/knowledge-space";
 
+export const lesson1_4Slug = "1-4-polynomial-functions-rates";
+export const lesson1_4Version = 3;
+
 interface SeedLesson1_4Result {
   lessonId: Id<"lessons">;
   lessonVersionId: Id<"lesson_versions">;
@@ -52,7 +55,7 @@ export const seedLesson1_4 = internalMutation({
   args: {},
   handler: async (ctx): Promise<SeedLesson1_4Result> => {
     const now = Date.now();
-    const lessonSlug = "1-4-polynomial-functions-rates";
+    const lessonSlug = lesson1_4Slug;
 
     const existingLesson = await ctx.db
       .query("lessons")
@@ -73,14 +76,16 @@ export const seedLesson1_4 = internalMutation({
 
     const existingLessonVersion = await ctx.db
       .query("lesson_versions")
-      .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lessonId).eq("version", 2))
+      .withIndex("by_lesson_and_version", (q) =>
+        q.eq("lessonId", lessonId).eq("version", lesson1_4Version),
+      )
       .first();
 
     const lessonVersionId: Id<"lesson_versions"> = existingLessonVersion
       ? existingLessonVersion._id
       : await ctx.db.insert("lesson_versions", {
           lessonId,
-          version: 2,
+          version: lesson1_4Version,
           title: "Polynomial Functions and Rates of Change",
           description: "AP Precalculus Topic 1.4: Polynomial Functions and Rates of Change",
           status: "published",
@@ -131,7 +136,7 @@ export const seedLesson1_4 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                'A **polynomial function** has the form $p(x) = a_n x^n + a_{n-1}x^{n-1} + \\cdots + a_1 x + a_0$.\n\n**Extrema** are the minimums and maximums of a function:\n- A **relative (local) extremum** is the highest or lowest point within a neighborhood.\n- An **absolute (global) extremum** is the highest or lowest point over the entire domain.\n\nKey facts about polynomials:\n- Between any two real zeros of a polynomial, there must be at least one relative minimum or relative maximum.\n- Polynomials of odd degree must have at least one relative minimum or relative maximum.\n- A polynomial of even degree with positive leading coefficient has an absolute minimum; with negative leading coefficient, it has an absolute maximum.\n- A polynomial of odd degree has neither an absolute minimum nor an absolute maximum.\n\nA **point of inflection** occurs when the graph changes from concave up to concave down (or vice versa). At a point of inflection, the rate of change switches between increasing and decreasing.\n\nConnecting graph behavior to rate of change language:\n- "Rate of change is positive and increasing" → graph is rising and getting steeper.\n- "Rate of change is positive and decreasing" → graph is rising but flattening out.\n- "Rate of change is negative and decreasing" → graph is falling and getting steeper (more negative).\n- "Rate of change is negative and increasing" → graph is falling but leveling off.',
+                'A **polynomial function** has the form $p(x) = a_n x^n + a_{n-1}x^{n-1} + \\cdots + a_1 x + a_0$.\n\n**Extrema** are the minimums and maximums of a function:\n- A **relative (local) extremum** is the highest or lowest point within a neighborhood.\n- An **absolute (global) extremum** is the highest or lowest point over the entire domain.\n\nFor a nonconstant polynomial on the full real line, use these facts.\n- Between any two real zeros of a polynomial, there must be at least one relative minimum or relative maximum.\n- An odd-degree polynomial can have no relative extrema. For example, $f(x)=x^3$ increases on the full real line.\n- An even-degree polynomial with positive leading coefficient has an absolute minimum. With negative leading coefficient it has an absolute maximum.\n- A polynomial of odd degree has neither an absolute minimum nor an absolute maximum.\n\nA **point of inflection** occurs when the graph changes from concave up to concave down (or vice versa). At a point of inflection, the rate of change switches between increasing and decreasing.\n\nConnecting graph behavior to rate of change language:\n- "Rate of change is positive and increasing" → graph is rising and getting steeper.\n- "Rate of change is positive and decreasing" → graph is rising but flattening out.\n- "Rate of change is negative and decreasing" → graph is falling and getting steeper (more negative).\n- "Rate of change is negative and increasing" → graph is falling but leveling off.',
             },
           },
         ],
@@ -147,7 +152,7 @@ export const seedLesson1_4 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Example 1:** Find the leading coefficient and degree.\n\na) $f(x) = 3x^4 + 2x - 7$ → **LC: 3, Degree: 4**\nb) $y = \\frac{1}{2}x - 7x^3 + 11$ → Rewrite: $-7x^3 + \\frac{1}{2}x + 11$. **LC: -7, Degree: 3**\nc) $g(x) = 4$ → This is $4x^0$. **LC: 4, Degree: 0**\n\n**Example 2:** On $[0,5]$, let $g(x)=-2x^3+15x^2-24x$. Its graph has a minimum at $(1,-11)$ and a maximum at $(4,16)$ on this restricted domain. At $x = 1$, the graph switches from decreasing to increasing: this is a **relative minimum**. At $x = 4$, the graph switches from increasing to decreasing: this is a **relative maximum**. The lowest value overall is at $x = 1$, so $g(1)$ is the **absolute minimum**.\n\n**Example 3:** Let $h(x)=-(x-4)^2+8$. On the interval $(3,4)$: the graph is rising (positive rate of change) but the curve is flattening (rate of change is decreasing). So the rate of change is **positive and decreasing** on $(3, 4)$.\n\n**Example 4:** $f(x) = -3x^4$. Leading term is $-3x^4$. Since degree 4 is even and LC is negative: lim(x to -infty) f(x) = -infty and lim(x to infty) f(x) = -infty.",
+                "**Example 1:** Find the leading coefficient and degree.\n\na) $f(x) = 3x^4 + 2x - 7$ → **LC: 3, Degree: 4**\nb) $y = \\frac{1}{2}x - 7x^3 + 11$ → Rewrite: $-7x^3 + \\frac{1}{2}x + 11$. **LC: -7, Degree: 3**\nc) $g(x) = 4$ → This is $4x^0$. **LC: 4, Degree: 0**\n\n**Example 2:** On $[0,5]$, let $g(x)=-2x^3+15x^2-24x$. Its graph has a minimum at $(1,-11)$ and a maximum at $(4,16)$ on this restricted domain. At $x = 1$, the graph switches from decreasing to increasing: this is a **relative minimum**. At $x = 4$, the graph switches from increasing to decreasing: this is a **relative maximum**. The lowest value overall is at $x = 1$, so $g(1)$ is the **absolute minimum**.\n\n**Example 3:** Let $h(x)=-(x-4)^2+8$. On the interval $(3,4)$: the graph is rising (positive rate of change) but the curve is flattening (rate of change is decreasing). So the rate of change is **positive and decreasing** on $(3, 4)$.\n\n**Example 4.** For $f(x) = -3x^4$, degree 4 is even and the leading coefficient is negative. Thus $\\lim_{x\\to-\\infty} f(x)=-\\infty$ and $\\lim_{x\\to\\infty} f(x)=-\\infty$.",
             },
           },
         ],
@@ -179,7 +184,7 @@ export const seedLesson1_4 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** Sketch a polynomial with two points of inflection, one absolute maximum, and no absolute minimum.\n\n**Problem 2:** Let $f(x)=-(x-4)^2+8$ on $[-1,7]$. Plot the points $(-1,-17),(0,-8),(2,4),(4,8),(6,4),(7,-1)$ and draw the parabola. Find the open interval where $f$ increases and is concave down.\n\n**Problem 3:** Use $h(x)=-(x-4)^2+8$ on $[-1,7]$. Find the open interval where the rate of change is positive and decreasing.",
+                "**Problem 1:** Sketch a polynomial with two points of inflection, one absolute maximum, and no absolute minimum.\n\n**Problem 2:** Let $f(x)=-(x-4)^2+8$ on $[-1,7]$. Plot the points $(-1,-17),(0,-8),(2,4),(4,8),(6,4),(7,-1)$ and draw the parabola. Find the open interval where $f$ increases and is concave down.\n\n**Problem 3:** Use $h(x)=-(x+2)^2+5$ on $[-6,3]$. Find the open interval where the rate of change is positive and decreasing.",
             },
           },
         ],

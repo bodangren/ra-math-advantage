@@ -2,6 +2,9 @@ import { upsertLessonPhases } from "./lesson_phases";
 import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 
+export const lesson2_12Slug = "2-12-logarithmic-equations";
+export const lesson2_12Version = 3;
+
 interface SeedLesson2_12Result {
   lessonId: Id<"lessons">;
   lessonVersionId: Id<"lesson_versions">;
@@ -13,7 +16,7 @@ export const seedLesson2_12 = internalMutation({
   args: {},
   handler: async (ctx): Promise<SeedLesson2_12Result> => {
     const now = Date.now();
-    const lessonSlug = "2-12-logarithmic-equations";
+    const lessonSlug = lesson2_12Slug;
 
     const existingLesson = await ctx.db
       .query("lessons")
@@ -34,14 +37,16 @@ export const seedLesson2_12 = internalMutation({
 
     const existingLessonVersion = await ctx.db
       .query("lesson_versions")
-      .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lessonId).eq("version", 2))
+      .withIndex("by_lesson_and_version", (q) =>
+        q.eq("lessonId", lessonId).eq("version", lesson2_12Version),
+      )
       .first();
 
     const lessonVersionId: Id<"lesson_versions"> = existingLessonVersion
       ? existingLessonVersion._id
       : await ctx.db.insert("lesson_versions", {
           lessonId,
-          version: 2,
+          version: lesson2_12Version,
           title: "Logarithmic Function Manipulation",
           description: "AP Precalculus Topic 2.12: Logarithmic Function Manipulation",
           status: "published",
@@ -92,7 +97,7 @@ export const seedLesson2_12 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "Use a logarithm base $b>0$ with $b\\ne1$. Each real logarithm requires a positive argument. In expansions below, assume every variable inside a separate logarithm is positive. Without that assumption, $\\log_b(x^2)=2\\log_b|x|$ for $x\\ne0$. Keep the original domain after simplification.\n\n**Expanding** a logarithm means writing it as a sum or difference of simpler logarithms. **Condensing** means combining multiple logarithms into a single expression.\n\n**Condensing rules:**\n- Sums of logs become logs of products: $\\log_b(x) + \\log_b(y) = \\log_b(xy)$\n- Differences of logs become logs of quotients: $\\log_b(x) - \\log_b(y) = \\log_b(\\frac{x}{y})$\n- Coefficients become exponents: $n \\cdot \\log_b(x) = \\log_b(x^n)$\n\n**Common misconceptions:**\n- $\\log(a + b) \\ne \\log(a) + \\log(b)$ — you can only split **products**, not sums.\n- $\\log(x^2) = 2 \\log(x)$, NOT $(\\log x)^2$.\n\n**Change of base and vertical dilation:** Since $\\log_a(x) = \\frac{\\log_b(x)}{\\log_b(a)}$, every log function is a vertical scaling of every other. For example, $\\log_4(x) = \\frac{\\log_9(x)}{\\log_9(4)}$, so $\\log_4$ is $\\log_9$ scaled by $\\frac{1}{\\log_9(4)} = \\log_4(9)$.\n\n**Horizontal dilation as vertical translation:** $\\log(6x) = \\log(6) + \\log(x)$, so the function $f(x) = \\log(6x)$ is just $g(x) = \\log(x)$ shifted up by $\\log(6) \\approx 0.778$.",
+                "Use a base $b>0$ with $b\\ne1$. Each real logarithm requires a positive argument. For the exercises below, assume that each variable inside a separate logarithm is positive. Keep the original domain after simplification. For example, $\\log_b(x^2)=2\\log_b|x|$ when $x\\ne0$.\n\n**Expanding** a logarithm means writing it as a sum or difference of simpler logarithms. **Condensing** means combining multiple logarithms into a single expression.\n\n**Condensing rules:**\n- Sums of logs become logs of products: $\\log_b(x) + \\log_b(y) = \\log_b(xy)$\n- Differences of logs become logs of quotients: $\\log_b(x) - \\log_b(y) = \\log_b(\\frac{x}{y})$\n- Coefficients become exponents: $n \\cdot \\log_b(x) = \\log_b(x^n)$\n\n**Common misconceptions:**\n- The identity $\\log(a)+\\log(b)=\\log(ab)$ for $a,b>0$ uses a product. It does not give a rule for $\\log(a+b)$.\n- $\\log(x^2) = 2 \\log(x)$, NOT $(\\log x)^2$.\n\n**Change of base and vertical dilation:** Since $\\log_a(x) = \\frac{\\log_b(x)}{\\log_b(a)}$, every log function is a vertical scaling of every other. For example, $\\log_4(x) = \\frac{\\log_9(x)}{\\log_9(4)}$, so $\\log_4$ is $\\log_9$ scaled by $\\frac{1}{\\log_9(4)} = \\log_4(9)$.\n\n**Horizontal dilation as vertical translation:** $\\log(6x) = \\log(6) + \\log(x)$, so the function $f(x) = \\log(6x)$ is just $g(x) = \\log(x)$ shifted up by $\\log(6) \\approx 0.778$.",
             },
           },
         ],
@@ -108,7 +113,7 @@ export const seedLesson2_12 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Example 1:** Condense to a single logarithm.\n- a) $\\log_4(x) + \\log_4(y) = \\log_4(xy)$\n- b) $\\log_3(5) - \\log_3(z) = \\log_3(\\frac{5}{z})$\n- c) $2 \\log_2(x) - 3 \\log_2(y) = \\log_2(\\frac{x^2}{y^3})$\n- d) $2 \\log_7(a) - 5 \\log_7(b) + \\log_7(4) = \\log_7(\\frac{4a^2}{b^5})$\n- e) $6 + 2 \\log(x) = \\log(10^6 x^2)$\n\n**Example 2:** Which is equivalent to $\\log_3(\\frac{x^2}{y})$?\n- (A) $\\log_3(2x) - \\log_3(y)$ — No. $\\log_3(2x) = \\log_3(2) + \\log_3(x)$\n- (B) $2(\\log_3(x) - \\log_3(y))$ — No. This equals $2 \\log_3(x) - 2 \\log_3(y)$\n- (C) $2 \\log_3(x) - \\log_3(y)$ — Yes. Power then quotient property.\n- (D) $\\log_3(x) + \\log_3(2) - \\log_3(y)$ — No.\n\n**Example 3:** Show that $f(x) = \\log(6x)$ is a vertical translation of $g(x) = \\log(x)$.\n- $\\log(6x) = \\log(6) + \\log(x) = g(x) + \\log(6)$. Vertical shift of $\\log(6) \\approx 0.778$.\n\n**Example 4:** Which is equivalent to $3 \\ln(x) - 4 \\ln(y)$?\n- (A) $\\ln(\\frac{x^3}{y^4})$ — Yes.\n- (B) $\\ln(\\frac{x^3}{4y})$ — No.\n- (C) $\\ln(3x - 4y)$ — No. You cannot take the log of a difference.\n- (D) $\\ln(3x) - \\ln(4y)$ — No.",
+                "**Example 1:** Condense to a single logarithm.\n- a) $\\log_4(x) + \\log_4(y) = \\log_4(xy)$\n- b) $\\log_3(5) - \\log_3(z) = \\log_3(\\frac{5}{z})$\n- c) $2 \\log_2(x) - 3 \\log_2(y) = \\log_2(\\frac{x^2}{y^3})$\n- d) $2 \\log_7(a) - 5 \\log_7(b) + \\log_7(4) = \\log_7(\\frac{4a^2}{b^5})$\n- e) $6 + 2 \\log(x) = \\log(10^6 x^2)$\n\n**Example 2:** For $x>0$ and $y>0$, which expression is equivalent to $\\log_3(\\frac{x^2}{y})$?\n- (A) $\\log_3(2x) - \\log_3(y)$ — No. $\\log_3(2x) = \\log_3(2) + \\log_3(x)$\n- (B) $2(\\log_3(x) - \\log_3(y))$ — No. This equals $2 \\log_3(x) - 2 \\log_3(y)$\n- (C) $2 \\log_3(x) - \\log_3(y)$ — Yes. Power then quotient property.\n- (D) $\\log_3(x)-2\\log_3(y)$. This gives $\\log_3(x/y^2)$.\n\n**Example 3:** Show that $f(x) = \\log(6x)$ is a vertical translation of $g(x) = \\log(x)$.\n- $\\log(6x) = \\log(6) + \\log(x) = g(x) + \\log(6)$. Vertical shift of $\\log(6) \\approx 0.778$.\n\n**Example 4:** Which is equivalent to $3 \\ln(x) - 4 \\ln(y)$?\n- (A) $\\ln(\\frac{x^3}{y^4})$ — Yes.\n- (B) $\\ln(\\frac{x^3}{4y})$ — No.\n- (C) $\\ln(3x - 4y)$ — No. The original expression gives the logarithm of a quotient. The difference $3x-4y$ can also be zero or negative.\n- (D) $\\ln(3x) - \\ln(4y)$ — No.",
             },
           },
         ],
@@ -140,7 +145,7 @@ export const seedLesson2_12 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** Condense each: $5 \\ln(2) + \\ln(x) - 2 \\ln(y) - \\ln(w)$, $\\log_{10}(3x) - \\log_{10}(5)$, $3 \\log_3(4) + \\log_3(z)$.\n\n**Problem 2:** Which is NOT equivalent to $2 \\log(x) - \\log(y)$?\n- (A) $\\log(\\frac{x^2}{y})$\n- (B) $\\log(x^2) - \\log(y)$\n- (C) $\\log(2x - y)$\n- (D) $\\log(x^2/y)$\n\n**Problem 3:** Let $f(x) = \\ln(x)$ and $k(x) = \\ln(8x)$. Explain the relationship using both a horizontal dilation interpretation and a vertical translation interpretation.\n\n**Problem 4:** Show that $\\log_4(x)$ is a vertical dilation of $\\log_9(x)$. What is the scale factor?",
+                "**Problem 1:** Condense each: $5 \\ln(2) + \\ln(x) - 2 \\ln(y) - \\ln(w)$, $\\log_{10}(3x) - \\log_{10}(5)$, $3 \\log_3(4) + \\log_3(z)$.\n\n**Problem 2:** Assume $x>0$ and $y>0$. Which expression is not equivalent to $2\\log(x)-\\log(y)$ on this domain?\n- (A) $\\log(\\frac{x^2}{y})$\n- (B) $\\log(x^2) - \\log(y)$\n- (C) $\\log(2x - y)$\n- (D) $2\\log(x/\\sqrt{y})$\n\n**Problem 3:** Let $f(x) = \\ln(x)$ and $k(x) = \\ln(8x)$. Explain the relationship using both a horizontal dilation interpretation and a vertical translation interpretation.\n\n**Problem 4:** Show that $\\log_8(x)$ is a vertical dilation of $\\log_4(x)$ for $x>0$. What is the scale factor?",
             },
           },
         ],
@@ -156,7 +161,7 @@ export const seedLesson2_12 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Exit Ticket:** Condense $2 \\log_7(a) - 5 \\log_7(b) + \\log_7(4)$ to a single logarithm. Why is $\\log(a + b) \\neq \\log(a) + \\log(b)$?\n\n**Lesson Summary:** Log properties — Product, Quotient, Power — derive from exponent properties. Use them to expand or condense expressions. Change of base shows all log functions are vertical dilations of each other. Key error: $\\log(a + b) \\neq \\log(a) + \\log(b)$.",
+                "**Exit Ticket:** For $a>0$ and $b>0$, condense $3\\log_5(a)-2\\log_5(b)+\\log_5(7)$. Then use a counterexample to show why $\\log(a+b)=\\log(a)+\\log(b)$ is not an identity.\n\n**Lesson Summary:** Use the product, quotient and power rules with positive arguments. Keep the original domain. Use change of base to compare logarithmic functions. A sum inside a logarithm does not have a general expansion rule.",
             },
           },
         ],

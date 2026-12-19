@@ -42,9 +42,9 @@ Key ideas:
 - A **zero average** rate means the endpoint outputs are equal. The function can vary between them.
 - The units of rate of change are units of **output** divided by units of **input** (e.g., feet per second, dollars per year).
 
-**Roller coaster analogy**: "Going up" = positive rate of change. "Going down" = negative rate of change. At the very top of a peak or bottom of a valley, the rate of change is zero — the instant between going up and going down.
+**Changing height.** A smooth track can rise, reach a level tangent at the top and then fall. The height can be positive while the rate of change is negative.
 
-**Important**: In AP Precalculus, we cannot find the exact rate of change *at* a single point (that requires calculus). But we can determine whether the rate of change at a point is positive, negative, or zero by looking at the graph.
+**Important.** Two endpoint values determine an average rate. They do not determine the rate at every point in the interval.
 
 **Common mistake**: Computing $f(b) - f(a)$ alone gives the *total change*, not the *rate*. Always divide by $b - a$.
 
@@ -72,13 +72,13 @@ Key ideas:
 - AROC on $[10, 15]$: $\frac{20200 - 18600}{5} = \frac{1600}{5} = 320$ people/year
 - The growth rate is slowing — the town is adding fewer people per year each interval.
 
-**Example 3:** Find the average rate of change of $C(t) = 500(1.08)^t$ from $t = 2$ to $t = 5$.
+**Example 3.** A cost in dollars is $C(t) = 500(1.08)^t$ after $t$ years. Find the average rate of change from $t = 2$ to $t = 5$.
 
 **Solution:**
 - $C(2) = 500(1.08)^2 \approx 583.20$
 - $C(5) = 500(1.08)^5 \approx 734.6640384$
 - AROC = $\frac{734.6640384 - 583.20}{3} \approx 50.49$ dollars per year
-- Interpretation: "The cost increases by an average of approximately $50.49 per year from year 2 to year 5."
+- The cost increases by about 50.49 dollars per year on average from year 2 to year 5.
 
 ## Guided Practice
 
@@ -106,6 +106,6 @@ Key ideas:
 
 ### Section: text
 
-**Exit Ticket:** Find the average rate of change of $g(x) = 3x - 7$ on $[2, 6]$ and state what it means.
+**Exit Ticket:** A tank holds $V(t)=80-6t$ liters after $t$ minutes for $0\le t\le 10$. Find the average rate of change on $[1,5]$. Explain the sign and the units.
 
 **Lesson Summary:** The average rate of change is $\frac{f(b) - f(a)}{b - a}$ — it equals the slope of the secant line. The sign describes the net change between endpoints. It does not prove that the function increases, decreases, or stays constant throughout the interval. Always include units in your interpretation, and remember: rate of change measures *direction of movement*, not *position*.

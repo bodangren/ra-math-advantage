@@ -42,7 +42,13 @@ The key insight: $b^c = a \rightarrow \log_b(a) = c$. We convert between exponen
 
 **Common bases:** If both sides can be written with the same base, set exponents equal. For example, $9^{2x} = 27^{x+2}$ becomes $3^{4x} = 3^{3(x+2)}$, so $4x = 3x + 6$ and $x = 6$.
 
-**Inequalities:** Follow the same conversion process, preserving inequality direction.
+**Inequalities**
+
+Check the domain of every logarithm first. The functions $b^x$ and $\log_b(x)$ increase for $b>1$. Applying either one to both sides preserves the inequality. For $0<b<1$, both functions decrease. Applying either one to both sides reverses the inequality.
+
+For example, $(1/3)^x<1/9$ is the same as $(1/3)^x<(1/3)^2$. The function decreases, so $x>2$.
+
+For $\log_2(x-1)\le3$, require $x>1$. The base is greater than 1, so $x-1\le8$. Combine the conditions to get $1<x\le9$.
 
 ## Worked Example
 
@@ -71,9 +77,12 @@ The key insight: $b^c = a \rightarrow \log_b(a) = c$. We convert between exponen
 
 ### Section: text
 
-**Problem 1:** Solve $3^{x+4} = 15$.
+**Problem 1:** Solve both parts.
 
-**Hint:** Isolate the exponential (already isolated), then convert: $x + 4 = \log_3(15)$. Solve for $x$.
+- a) $3^{x+4}=15$
+- b) $(1/2)^{x+1}\ge1/8$
+
+**Hint:** In part (a), take the base 3 logarithm. In part (b), compare powers with base $1/2$. Check the direction of change.
 
 **Problem 2:** Solve $\log(3) + \log(x+4) = \log(5x-2)$.
 
@@ -95,6 +104,7 @@ The key insight: $b^c = a \rightarrow \log_b(a) = c$. We convert between exponen
 - a) $4^{x+3} - 7 = 2$
 - b) $\log_2(x-1) = 3$
 - c) $3 \log_4(x) + 2 = -7$
+- d) $\log_{1/2}(x-2)>-2$
 
 **Problem 2:** Solve and check for extraneous solutions.
 - a) $\ln(x+1) - \ln(3x-5) = \ln(7)$
@@ -110,6 +120,6 @@ The key insight: $b^c = a \rightarrow \log_b(a) = c$. We convert between exponen
 
 ### Section: text
 
-**Exit Ticket:** Solve $\log_3(2x-1) - \log_3(x+3) = \log_3(4)$. Check for extraneous solutions.
+**Exit Ticket:** Solve $\log_2(3x-2)-\log_2(x+1)=\log_2(5)$. State the domain and check any candidate solution.
 
-**Lesson Summary:** Solving exponential and logarithmic equations follows a systematic process: isolate, convert between forms, solve, simplify. When multiple logs appear, use log properties to combine them first. When exponential expressions share a base, set the exponents equal. Always check for extraneous solutions in logarithmic equations — the argument of every log must be positive in the original equation.
+**Lesson Summary:** Isolate the expression and use an inverse function or common base. A decreasing function reverses an inequality. Check each solution in the original domain.

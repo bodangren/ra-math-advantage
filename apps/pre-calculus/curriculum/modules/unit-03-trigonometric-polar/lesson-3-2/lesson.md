@@ -28,7 +28,7 @@ Can you express the vertical position of $P$ as a ratio involving the radius? Wh
 
 ### Section: text
 
-An angle in **standard position** has its vertex at the origin with one ray on the positive x-axis. The **terminal ray** is the rotated second ray. For any point $(x, y)$ on the terminal ray at distance $r$ from the origin:
+An angle in **standard position** has its vertex at the origin with one ray on the positive x-axis. The **terminal ray** is the rotated second ray. For any point $(x, y)$ on the terminal ray at distance $r>0$ from the origin:
 
 $$\sin \theta = \frac{y}{r}, \quad \cos \theta = \frac{x}{r}, \quad \tan \theta = \frac{y}{x}$$
 
@@ -44,7 +44,7 @@ The tangent is undefined when $x = 0$ (the terminal ray is vertical), which occu
 
 ### Section: text
 
-**Example 1:** Point $P$ is on a circle of radius 5 in standard position at coordinates $(3, 4)$. Find $\sin \theta$, $\cos \theta$, and $\tan \theta$.
+**Example 1:** Point $P$ is on a circle of radius 5 centered at the origin at coordinates $(3, 4)$. Find $\sin \theta$, $\cos \theta$, and $\tan \theta$.
 
 **Solution:**
 $$\sin \theta = \frac{y}{r} = \frac{4}{5}, \quad \cos \theta = \frac{x}{r} = \frac{3}{5}, \quad \tan \theta = \frac{y}{x} = \frac{4}{3}$$
@@ -71,7 +71,7 @@ $$\sin \theta = \frac{3}{\sqrt{10}}, \quad \cos \theta = \frac{-1}{\sqrt{10}}, \
 
 ### Section: text
 
-**Problem 1:** A circle has radius 7 and point $P(-5, y)$ in quadrant II lies on it. Find $y$, then compute $\sin \theta$ and $\tan \theta$.
+**Problem 1:** A circle centered at the origin has radius 7. A point $P(-5, y)$ in quadrant II lies on it. Find $y$, then compute $\sin \theta$ and $\tan \theta$.
 
 **Hint:** Use $x^2 + y^2 = r^2$ to find $y$. Remember $y > 0$ in quadrant II.
 
@@ -87,7 +87,7 @@ $$\sin \theta = \frac{3}{\sqrt{10}}, \quad \cos \theta = \frac{-1}{\sqrt{10}}, \
 
 ### Section: text
 
-**Problem 1:** A circle has radius 10 and point $P(6, 8)$. Points $Q$, $R$, and $S$ are reflections of $P$. Find $\cos \theta$ at $Q$, $\sin \theta$ at $S$, and $\tan \theta$ at $R$.
+**Problem 1:** A circle centered at the origin has radius 10 and contains $P(6, 8)$. Reflect $P$ across the $y$-axis to get $Q$, through the origin to get $R$, and across the $x$-axis to get $S$. Use the standard position angle for each point. Find $\cos \theta$ at $Q$, $\sin \theta$ at $S$, and $\tan \theta$ at $R$.
 
 **Problem 2:** The terminal ray of $\theta$ lies on $y = -\frac{5}{7}x$ in quadrant II. Find the exact values of $\sin \theta$, $\cos \theta$, and $\tan \theta$.
 

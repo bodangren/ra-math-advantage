@@ -2,6 +2,9 @@ import { upsertLessonPhases } from "./lesson_phases";
 import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 
+export const lesson4_6Slug = "4-6-conic-sections";
+export const lesson4_6Version = 3;
+
 interface SeedLesson4_6Result {
   lessonId: Id<"lessons">;
   lessonVersionId: Id<"lesson_versions">;
@@ -13,7 +16,7 @@ export const seedLesson4_6 = internalMutation({
   args: {},
   handler: async (ctx): Promise<SeedLesson4_6Result> => {
     const now = Date.now();
-    const lessonSlug = "4-6-conic-sections";
+    const lessonSlug = lesson4_6Slug;
 
     const existingLesson = await ctx.db
       .query("lessons")
@@ -34,14 +37,16 @@ export const seedLesson4_6 = internalMutation({
 
     const existingLessonVersion = await ctx.db
       .query("lesson_versions")
-      .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lessonId).eq("version", 2))
+      .withIndex("by_lesson_and_version", (q) =>
+        q.eq("lessonId", lessonId).eq("version", lesson4_6Version),
+      )
       .first();
 
     const lessonVersionId: Id<"lesson_versions"> = existingLessonVersion
       ? existingLessonVersion._id
       : await ctx.db.insert("lesson_versions", {
           lessonId,
-          version: 2,
+          version: lesson4_6Version,
           title: "Conic Sections",
           description: "AP Precalculus Topic 4.6: Conic Sections",
           status: "published",
@@ -92,7 +97,7 @@ export const seedLesson4_6 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "The four conic sections, in standard form centered at the origin:\n\n| Conic | Standard Form | Key Feature |\n|-------|---------------|-------------|\n| Circle | $x^2 + y^2 = r^2$ | Equal coefficients for $x^2$ and $y^2$ |\n| Ellipse | $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$ | Both terms positive, different denominators |\n| Parabola | $y = ax^2$ (or $x = ay^2$) | Only one squared term |\n| Hyperbola | $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$ | Subtraction between squared terms |\n\n**Identifying from a general equation** $Ax^2 + By^2 + Cx + Dy + E = 0$:\n- $A = B \\neq 0$: circle\n- $A \\neq B$, same sign: ellipse\n- One of $A, B$ is 0: parabola\n- $A$ and $B$ have opposite signs: hyperbola\n\n**Graphing strategy**: Rewrite in standard form by completing the square, then identify center, axes, and vertices.",
+                "Use the origin as the center or the vertex in this table.\n\n| Conic | Standard Form | Key Feature |\n|-------|---------------|-------------|\n| Circle | $x^2 + y^2 = r^2$ | Equal coefficients for $x^2$ and $y^2$ |\n| Ellipse | $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$ | Both terms positive, different denominators |\n| Parabola | $y = ax^2$ (or $x = ay^2$) | Only one squared term |\n| Hyperbola | $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$ | Subtraction between squared terms |\n\n**Translated curves.** For a parabola with vertex $(h,k)$, use $y-k=a(x-h)^2$ or $x-h=a(y-k)^2$ with $a\\ne0$. The second form opens to the left when $a<0$. For a vertical hyperbola use $(y-k)^2/b^2-(x-h)^2/a^2=1$, with $a,b>0$. Its vertices are $(h,k\\pm b)$.\n\n**Possible type from an equation without a mixed product** $Ax^2 + By^2 + Cx + Dy + E = 0$:\n- $A = B \\neq 0$: circle\n- $A \\neq B$, same sign: ellipse\n- One of $A, B$ is 0: parabola\n- $A$ and $B$ have opposite signs: hyperbola\n\nFirst check that the equation gives a real curve of the indicated type. The signs alone cannot exclude a point, two lines or an empty set. If one squared term is missing, a parabola also needs a nonzero linear term in the other variable.\n\n**Graphing strategy**. Rewrite in standard form by completing the square, then identify center, axes, and vertices.",
             },
           },
         ],
@@ -108,7 +113,7 @@ export const seedLesson4_6 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Example 1:** Identify and graph $4x^2 + 9y^2 = 36$.\n\n**Solution:** Divide by 36:\n$$\\frac{x^2}{9} + \\frac{y^2}{4} = 1$$\nThis is an **ellipse** centered at the origin with $a = 3$ (x-intercepts at $\\pm 3$) and $b = 2$ (y-intercepts at $\\pm 2$).\n\n**Example 2:** Identify $x^2 - 4y^2 + 6x + 8y + 5 = 0$.\n\n**Solution:** Completing the square gives $(x + 3)^2 - 4(y - 1)^2 = 0$, a **degenerate hyperbola** (two intersecting lines: $x + 3 = \\pm 2(y - 1)$).",
+                "**Example 1:** Identify and graph $4x^2 + 9y^2 = 36$.\n\n**Solution:** Divide by 36:\n$$\\frac{x^2}{9} + \\frac{y^2}{4} = 1$$\nThis is an **ellipse** centered at the origin with $a = 3$ (x-intercepts at $\\pm 3$) and $b = 2$ (y-intercepts at $\\pm 2$).\n\n**Example 2:** Identify $x^2 - 4y^2 + 6x + 8y + 5 = 0$.\n\n**Solution:** Completing the square gives $(x + 3)^2 - 4(y - 1)^2 = 0$, a **degenerate hyperbola** (two intersecting lines: $x + 3 = \\pm 2(y - 1)$).\n\n**Example 3.** A parabola has vertex $(2,1)$ and opens horizontally through $(-6,3)$. Use $x-2=a(y-1)^2$. Then $-8=4a$ and $a=-2$. The equation is $x-2=-2(y-1)^2$.",
             },
           },
         ],
@@ -140,7 +145,7 @@ export const seedLesson4_6 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** Write the equation $\\frac{x^2}{25} + \\frac{y^2}{16} = 1$. Identify the conic and find all intercepts.\n\n**Problem 2:** Classify $y^2 - 9x^2 = 81$. What type of conic is this?\n\n**Problem 3:** Complete the square to convert $x^2 + y^2 + 8x - 10y + 5 = 0$ to standard form. Identify the center and radius.",
+                "**Problem 1:** An ellipse is centered at the origin. Its horizontal radius is 5 and its vertical radius is 4. Write its equation and find all intercepts.\n\n**Problem 2:** Classify $y^2 - 9x^2 = 81$. Write the standard form. Identify its vertices and the direction in which the branches open.\n\n**Problem 3:** Complete the square to convert $x^2 + y^2 + 8x - 10y + 5 = 0$ to standard form. Identify the center and radius.\n\n**Problem 4:** A parabola with vertex $(1,-2)$ opens to the left and passes through $(-7,0)$. Find its equation. Check the given point.",
             },
           },
         ],

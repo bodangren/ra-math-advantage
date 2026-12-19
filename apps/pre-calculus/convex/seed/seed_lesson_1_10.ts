@@ -2,6 +2,9 @@ import { upsertLessonPhases } from "./lesson_phases";
 import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 
+export const lesson1_10Slug = "1-10-rational-functions-holes";
+export const lesson1_10Version = 3;
+
 interface SeedLesson1_10Result {
   lessonId: Id<"lessons">;
   lessonVersionId: Id<"lesson_versions">;
@@ -13,7 +16,7 @@ export const seedLesson1_10 = internalMutation({
   args: {},
   handler: async (ctx): Promise<SeedLesson1_10Result> => {
     const now = Date.now();
-    const lessonSlug = "1-10-rational-functions-holes";
+    const lessonSlug = lesson1_10Slug;
 
     const existingLesson = await ctx.db
       .query("lessons")
@@ -34,14 +37,16 @@ export const seedLesson1_10 = internalMutation({
 
     const existingLessonVersion = await ctx.db
       .query("lesson_versions")
-      .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lessonId).eq("version", 2))
+      .withIndex("by_lesson_and_version", (q) =>
+        q.eq("lessonId", lessonId).eq("version", lesson1_10Version),
+      )
       .first();
 
     const lessonVersionId: Id<"lesson_versions"> = existingLessonVersion
       ? existingLessonVersion._id
       : await ctx.db.insert("lesson_versions", {
           lessonId,
-          version: 2,
+          version: lesson1_10Version,
           title: "Rational Functions and Holes",
           description: "AP Precalculus Topic 1.10: Rational Functions and Holes",
           status: "published",
@@ -92,7 +97,7 @@ export const seedLesson1_10 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**EK 1.10.A.1:** A hole occurs when a factor in the denominator **cancels completely** with a factor in the numerator. The function is undefined at that x-value, but the graph does not diverge to $±∞$.\n\n**EK 1.10.A.2:** At a hole, both one-sided limits exist and are equal. The y-coordinate of the hole is found by evaluating the **simplified** function at the canceled x-value.\n\n**EK 1.10.A.3:** Distinguishing holes from vertical asymptotes requires **fully factoring** both the numerator and denominator and identifying which denominator factors cancel.\n\n### Holes vs. Vertical Asymptotes\n\n| Feature | Hole | Vertical Asymptote |\n|---|---|---|\n| Denominator factor | Cancels with numerator | Does **not** cancel |\n| Limit behavior | Both sides equal (finite) | Sides diverge to $±∞$ |\n| Graph | Missing point | Graph shoots to infinity |\n\nFor $f(x) = (x - 1)(x + 2) / (x - 1)$: cancel $(x - 1)$ → hole at $x = 1$, $y = 3$. Both limits equal 3.\n\nFor $g(x) = (x - 3)(x + 2) / (x - 1)$: no cancellation → VA at $x = 1$. Limits diverge.",
+                "**EK 1.10.A.1:** A hole occurs when a factor in the denominator **cancels completely** with a factor in the numerator. The function is undefined at that x-value, but the graph does not diverge to $±∞$.\n\n**EK 1.10.A.2:** At a hole, both one-sided limits exist and are equal. The y-coordinate of the hole is found by evaluating the **simplified** function at the canceled x-value.\n\n**EK 1.10.A.3:** Distinguishing holes from vertical asymptotes requires **fully factoring** both the numerator and denominator and identifying which denominator factors cancel.\n\n### Holes vs. Vertical Asymptotes\n\n| Feature | Hole | Vertical Asymptote |\n|---|---|---|\n| Denominator factor | Cancels completely | Remains after all cancellation |\n| Limit behavior | Both sides equal (finite) | Sides diverge to $±∞$ |\n| Graph | Missing point | Graph shoots to infinity |\n\nFor $f(x) = (x - 1)(x + 2) / (x - 1)$: cancel $(x - 1)$ → hole at $x = 1$, $y = 3$. Both limits equal 3.\n\nFor $g(x) = (x - 3)(x + 2) / (x - 1)$: no cancellation → VA at $x = 1$. Limits diverge.",
             },
           },
         ],
@@ -108,7 +113,7 @@ export const seedLesson1_10 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Example 1:** Classify each denominator zero as a hole or VA for $f(x) = (x - 2)(x + 3) / ((x + 3)(x - 5))$.\n\nFactor and cancel $(x + 3)$: simplified form is $(x - 2) / (x - 5)$.\n\n- $x = -3$: factor canceled → **hole**. Evaluate simplified form: $f(-3) = (-5) / (-8) = 5/8$. Hole at $(-3, 5/8)$.\n- $x = 5$: factor remains in denominator → **VA at $x = 5$**.\n\n**Example 2:** Classify denominator zeros for $y = (x + 1)(x - 2)² / ((x - 2)(x + 1)²)$.\n\nCancel one $(x - 2)$ and one $(x + 1)$: simplified form is $(x + 1)(x - 2) / (x + 1)$... wait, let's recount.\n\nAfter canceling: $(x - 2) / (x + 1)$.\n\n- $x = 2$: factor fully canceled → **hole**. Simplified value: $(0) / (3)$ = 0. Hole at $(2, 0)$.\n- $x = -1$: $(x + 1)$ remains in denominator → **VA at $x = -1$**.\n\n**Example 3:** Construct a function with a hole at $x = 3$, VAs at $x = 1$ and $x = -4$.\n\nPlace $(x - 3)$ in both numerator and denominator for the hole. Place $(x - 1)$ and $(x + 4)$ in the denominator only:\n\n$f(x) = (x - 3) / ((x - 3)(x - 1)(x + 4))$",
+                "**Example 1:** Classify each denominator zero as a hole or VA for $f(x) = (x - 2)(x + 3) / ((x + 3)(x - 5))$.\n\nFactor and cancel $(x + 3)$: simplified form is $(x - 2) / (x - 5)$.\n\n- At $x=-3$, the original rule is undefined. The reduced rule gives $(-5)/(-8)=5/8$. Draw an open circle at $(-3,5/8)$.\n- $x = 5$: factor remains in denominator → **VA at $x = 5$**.\n\n**Example 2:** Classify denominator zeros for $y = (x + 1)(x - 2)² / ((x - 2)(x + 1)²)$.\n\nCancel one factor of $x-2$ and one factor of $x+1$. The reduced expression is $(x-2)/(x+1)$ for $x\\ne 2,-1$.\n\n- $x = 2$: factor fully canceled → **hole**. Simplified value: $(0) / (3)$ = 0. Hole at $(2, 0)$.\n- $x = -1$: $(x + 1)$ remains in denominator → **VA at $x = -1$**.\n\n**Example 3:** Construct a function with a hole at $x = 3$, VAs at $x = 1$ and $x = -4$.\n\nPlace $(x - 3)$ in both numerator and denominator for the hole. Place $(x - 1)$ and $(x + 4)$ in the denominator only:\n\n$f(x) = (x - 3) / ((x - 3)(x - 1)(x + 4))$",
             },
           },
         ],
@@ -156,7 +161,7 @@ export const seedLesson1_10 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Exit Ticket:** Classify each: $f(x) = (x - 3)(x + 1) / (x - 3)$ has a ___ at $x = \\underline{\\phantom{000}}$. $g(x) = (x + 2) / (x - 3)$ has a ___ at $x = \\underline{\\phantom{000}}$.\n\n**Lesson Summary:** Holes and vertical asymptotes both arise from denominator zeros, but they behave differently. A hole occurs when a factor cancels — both sides approach the same finite value. A VA occurs when a factor remains — the function diverges to $±∞$. Always factor completely and cancel before classifying.",
+                "**Exit Ticket:** Classify each: $f(x) = (x - 3)(x + 1) / (x - 3)$ has a ___ at $x = \\underline{\\phantom{000}}$. $g(x) = (x + 2) / (x - 3)$ has a ___ at $x = \\underline{\\phantom{000}}$.\n\n**Lesson Summary.** Record excluded inputs first. A hole occurs if the denominator factor cancels completely. If a denominator factor remains after simplification, the graph has a vertical asymptote at its real zero.",
             },
           },
         ],

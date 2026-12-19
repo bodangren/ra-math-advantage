@@ -14,6 +14,9 @@ import {
 } from "../../lib/learning-evidence/precalc-pilot";
 import { generateTopic16EquationEndBehaviorOutput } from "@math-platform/math-content/knowledge-space";
 
+export const lesson1_6Slug = "1-6-polynomial-functions-end-behavior";
+export const lesson1_6Version = 3;
+
 interface SeedLesson1_6Result {
   lessonId: Id<"lessons">;
   lessonVersionId: Id<"lesson_versions">;
@@ -25,7 +28,7 @@ export const seedLesson1_6 = internalMutation({
   args: {},
   handler: async (ctx): Promise<SeedLesson1_6Result> => {
     const now = Date.now();
-    const lessonSlug = "1-6-polynomial-functions-end-behavior";
+    const lessonSlug = lesson1_6Slug;
 
     const existingLesson = await ctx.db
       .query("lessons")
@@ -46,14 +49,16 @@ export const seedLesson1_6 = internalMutation({
 
     const existingLessonVersion = await ctx.db
       .query("lesson_versions")
-      .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lessonId).eq("version", 2))
+      .withIndex("by_lesson_and_version", (q) =>
+        q.eq("lessonId", lessonId).eq("version", lesson1_6Version),
+      )
       .first();
 
     const lessonVersionId: Id<"lesson_versions"> = existingLessonVersion
       ? existingLessonVersion._id
       : await ctx.db.insert("lesson_versions", {
           lessonId,
-          version: 2,
+          version: lesson1_6Version,
           title: "Polynomial Functions and End Behavior",
           description: "AP Precalculus Topic 1.6: Polynomial Functions and End Behavior",
           status: "published",
@@ -88,7 +93,7 @@ export const seedLesson1_6 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "- **End behavior**: How a function behaves as $x$ moves infinitely to the right ($x \\to \\infty$) and infinitely to the left ($x \\to -\\infty$).\n- **Limit notation**: lim(x to infty) f(x) and lim(x to -infty) f(x) describe the output values that $f$ approaches.\n- **Without bound**: Moving infinitely far in the positive or negative direction.\n- **Leading term**: The term $a_n x^n$ — the only term that matters for end behavior.",
+                "- **End behavior**: How a function behaves as $x$ moves infinitely to the right ($x \\to \\infty$) and infinitely to the left ($x \\to -\\infty$).\n- **Limit notation**: $\\lim_{x\\to \\infty} f(x)$ and $\\lim_{x\\to -\\infty} f(x)$ describe the output values that $f$ approaches.\n- **Without bound**: Moving infinitely far in the positive or negative direction.\n- **Leading term**: The term $a_n x^n$ — the only term that matters for end behavior.",
             },
           },
         ],
@@ -104,7 +109,7 @@ export const seedLesson1_6 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "The end behavior of a polynomial is determined entirely by its **leading term** $a_n x^n$.\n\n**Step 1 — Determine the RIGHT side** (as $x \\to \\infty$):\n- If the leading coefficient is **positive**: the right end goes **up** — lim(x to infty) f(x) = infty.\n- If the leading coefficient is **negative**: the right end goes **down** — lim(x to infty) f(x) = -infty.\n\n**Step 2 — Determine the LEFT side** (as $x \\to -\\infty$):\n- If the degree is **even**: the left end goes in the **same direction** as the right.\n- If the degree is **odd**: the left end goes in the **opposite direction** from the right.\n\n**Four end behavior patterns:**\n\n| Degree | LC | Left | Right |\n|---|---|---|---|\n| Even | + | up | up |\n| Even | - | down | down |\n| Odd | + | down | up |\n| Odd | - | up | down |\n\n**Common mistake**: Trying to evaluate $f(x)$ at large numbers. Instead, just look at the leading term.",
+                "For a nonconstant polynomial, the leading term $a_n x^n$ determines end behavior. A constant polynomial keeps its value at both ends.\n\n**Step 1 — Determine the RIGHT side** (as $x \\to \\infty$):\n- If the leading coefficient is **positive**: the right end goes **up** — $\\lim_{x\\to \\infty} f(x) = \\infty$.\n- If the leading coefficient is **negative**: the right end goes **down** — $\\lim_{x\\to \\infty} f(x) = -\\infty$.\n\n**Step 2 — Determine the LEFT side** (as $x \\to -\\infty$):\n- If the degree is **even**: the left end goes in the **same direction** as the right.\n- If the degree is **odd**: the left end goes in the **opposite direction** from the right.\n\n**Four end behavior patterns:**\n\n| Degree | LC | Left | Right |\n|---|---|---|---|\n| Even | + | up | up |\n| Even | - | down | down |\n| Odd | + | down | up |\n| Odd | - | up | down |\n\n**Common mistake**: Trying to evaluate $f(x)$ at large numbers. Instead, just look at the leading term.",
             },
           },
         ],
@@ -120,7 +125,7 @@ export const seedLesson1_6 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Example 1:** Determine end behavior and write limit statements.\n\na) $f(x) = 4x^5$ → Leading term: $4x^5$. Odd degree, positive LC.\n   - Right: up. lim(x to infty) f(x) = infty.\n   - Left: down (opposite). lim(x to -infty) f(x) = -infty.\n\nb) $g(x) = \\frac{1}{2}x^4$ → Even degree, positive LC.\n   - Right: up. lim(x to infty) g(x) = infty.\n   - Left: up (same direction). lim(x to -infty) g(x) = infty.\n\nc) $y = -2(x+3)^6$ → Leading term: $-2x^6$. Even degree, negative LC.\n   - Right: down. lim(x to infty) y = -infty.\n   - Left: down (same). lim(x to -infty) y = -infty.\n\n**Example 2:** The leading term may be hidden.\n\na) $h(x) = 3 - x^5 = -x^5 + 3$ → Leading term: $-x^5$. Odd, negative.\n   - Right: down. Left: up.\n   - lim(x to infty) h(x) = -infty, lim(x to -infty) h(x) = infty.\n\nb) $k(x) = 8x^2 + 4 - x^5$ → Leading term: $-x^5$. Odd, negative.\n   - Right: down. Left: up.\n\nc) $m(x) = 2x(x - 1)(6 - x)$ → Multiply leading terms: $2x \\cdot x \\cdot (-x) = -2x^3$. Odd, negative.\n   - Right: down. Left: up.\n\n**Example 3:** Write limit statements for $f(x) = -3x^4 + x - 7$.\n- Even degree, negative LC → both ends down.\n- lim(x to -infty) f(x) = -infty, lim(x to infty) f(x) = -infty.",
+                "**Example 1:** Determine end behavior and write limit statements.\n\na) $f(x) = 4x^5$ → Leading term: $4x^5$. Odd degree, positive LC.\n   - Right: up. $\\lim_{x\\to \\infty} f(x) = \\infty$.\n   - Left: down (opposite). $\\lim_{x\\to -\\infty} f(x) = -\\infty$.\n\nb) $g(x) = \\frac{1}{2}x^4$ → Even degree, positive LC.\n   - Right: up. $\\lim_{x\\to \\infty} g(x) = \\infty$.\n   - Left: up (same direction). $\\lim_{x\\to -\\infty} g(x) = \\infty$.\n\nc) $y = -2(x+3)^6$ → Leading term: $-2x^6$. Even degree, negative LC.\n   - Right: down. $\\lim_{x\\to \\infty} y = -\\infty$.\n   - Left: down (same). $\\lim_{x\\to -\\infty} y = -\\infty$.\n\n**Example 2:** The leading term may be hidden.\n\na) $h(x) = 3 - x^5 = -x^5 + 3$ → Leading term: $-x^5$. Odd, negative.\n   - Right: down. Left: up.\n   - $\\lim_{x\\to \\infty} h(x) = -\\infty$, $\\lim_{x\\to -\\infty} h(x) = \\infty$.\n\nb) $k(x) = 8x^2 + 4 - x^5$ → Leading term: $-x^5$. Odd, negative.\n   - Right: down. Left: up.\n\nc) $m(x) = 2x(x - 1)(6 - x)$ → Multiply leading terms: $2x \\cdot x \\cdot (-x) = -2x^3$. Odd, negative.\n   - Right: down. Left: up.\n\n**Example 3:** Write limit statements for $f(x) = -3x^4 + x - 7$.\n- Even degree, negative LC → both ends down.\n- $\\lim_{x\\to -\\infty} f(x) = -\\infty$, $\\lim_{x\\to \\infty} f(x) = -\\infty$.",
             },
           },
         ],
@@ -136,7 +141,7 @@ export const seedLesson1_6 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** Write limit statements for $g(x) = -2x^4 + x - 3$.\n\n**Hint:** Leading term is $-2x^4$. Even degree, negative LC — both ends go down.\n\n**Problem 2:** Sketch a polynomial where lim(x to -infty) f(x) = -infty and lim(x to infty) f(x) = infty.\n\n**Hint:** This requires an odd degree with positive LC — shape is similar to $x^3$.",
+                "**Problem 1:** Write limit statements for $g(x) = -2x^4 + x - 3$.\n\n**Hint:** Leading term is $-2x^4$. Even degree, negative LC — both ends go down.\n\n**Problem 2:** Sketch a polynomial where $\\lim_{x\\to -\\infty} f(x) = -\\infty$ and $\\lim_{x\\to \\infty} f(x) = \\infty$.\n\n**Hint:** This requires an odd degree with positive LC — shape is similar to $x^3$.",
             },
           },
         ],
@@ -152,7 +157,7 @@ export const seedLesson1_6 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** Determine end behavior and write limit statements for $f(x) = -4x^3 + 2x - 1$.\n\n**Problem 2:** $k(x) = 8x^2 + 4 - x^5$. Find the leading term, determine end behavior, and write limit statements.\n\n**Problem 3:** Match the four graph descriptions to the four equations.\n\n- Graph A: both ends rise.\n- Graph B: both ends fall.\n- Graph C: the left end falls and the right end rises.\n- Graph D: the left end rises and the right end falls.\n\nEquations: $y=-2x^3+x$, $y=3x^4-1$, $y=x^5-2x$, and $y=-x^6+4$.",
+                "**Problem 1:** Determine end behavior and write limit statements for $f(x) = -4x^3 + 2x - 1$.\n\n**Problem 2:** Let $k(x) = 6x^2 + 9 - 2x^7$. Find the leading term, determine end behavior, and write limit statements.\n\n**Problem 3:** Match the four graph descriptions to the four equations.\n\n- Graph A: both ends rise.\n- Graph B: both ends fall.\n- Graph C: the left end falls and the right end rises.\n- Graph D: the left end rises and the right end falls.\n\nEquations: $y=-2x^3+x$, $y=3x^4-1$, $y=x^5-2x$, and $y=-x^6+4$.",
             },
           },
         ],
@@ -168,7 +173,7 @@ export const seedLesson1_6 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Exit Ticket:** Write limit statements for $g(x) = -2x^4 + x - 3$.\n\n**Lesson Summary:** End behavior is controlled entirely by the leading term. Start with the right side: positive LC means up, negative LC means down. Then determine the left side using the degree: even means same direction, odd means opposite. Write end behavior using limit notation: lim(x to infty) and lim(x to -infty).",
+                "**Exit Ticket:** Write both end behavior limits for $p(x) = 4x - 7 + 3x^6$. Explain how the leading term determines both limits.\n\n**Lesson Summary.** For a nonconstant polynomial, the leading term determines the end behavior. The sign of its coefficient determines the right end. The left end follows the same direction for even degrees and the opposite direction for odd degrees. Write a limit for each end.",
             },
           },
         ],

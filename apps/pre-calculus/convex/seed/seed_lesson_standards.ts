@@ -15,8 +15,83 @@ import { linearTransformationsSlug, linearTransformationsVersion } from "./seed_
 import { matrixApplicationsSlug, matrixApplicationsVersion } from "./seed_lesson_4_13";
 import { transitionModelSlug, transitionModelVersion } from "./seed_lesson_4_14";
 
+import { lesson1_10Slug, lesson1_10Version } from "./seed_lesson_1_10";
+import { lesson1_14Slug, lesson1_14Version } from "./seed_lesson_1_14";
+import { lesson1_2Slug, lesson1_2Version } from "./seed_lesson_1_2";
+import { lesson1_3Slug, lesson1_3Version } from "./seed_lesson_1_3";
+import { lesson1_4Slug, lesson1_4Version } from "./seed_lesson_1_4";
+import { lesson1_5Slug, lesson1_5Version } from "./seed_lesson_1_5";
+import { lesson1_6Slug, lesson1_6Version } from "./seed_lesson_1_6";
+import { lesson1_7Slug, lesson1_7Version } from "./seed_lesson_1_7";
+import { lesson1_8Slug, lesson1_8Version } from "./seed_lesson_1_8";
+import { lesson2_1Slug, lesson2_1Version } from "./seed_lesson_2_1";
+import { lesson2_10Slug, lesson2_10Version } from "./seed_lesson_2_10";
+import { lesson2_11Slug, lesson2_11Version } from "./seed_lesson_2_11";
+import { lesson2_12Slug, lesson2_12Version } from "./seed_lesson_2_12";
+import { lesson2_13Slug, lesson2_13Version } from "./seed_lesson_2_13";
+import { lesson2_14Slug, lesson2_14Version } from "./seed_lesson_2_14";
+import { lesson2_15Slug, lesson2_15Version } from "./seed_lesson_2_15";
+import { lesson2_2Slug, lesson2_2Version } from "./seed_lesson_2_2";
+import { lesson2_4Slug, lesson2_4Version } from "./seed_lesson_2_4";
+import { lesson2_7Slug, lesson2_7Version } from "./seed_lesson_2_7";
+import { lesson2_8Slug, lesson2_8Version } from "./seed_lesson_2_8";
+import { lesson3_11Slug, lesson3_11Version } from "./seed_lesson_3_11";
+import { lesson3_12Slug, lesson3_12Version } from "./seed_lesson_3_12";
+import { lesson3_13Slug, lesson3_13Version } from "./seed_lesson_3_13";
+import { lesson3_14Slug, lesson3_14Version } from "./seed_lesson_3_14";
+import { lesson3_15Slug, lesson3_15Version } from "./seed_lesson_3_15";
+import { lesson3_2Slug, lesson3_2Version } from "./seed_lesson_3_2";
+import { lesson3_3Slug, lesson3_3Version } from "./seed_lesson_3_3";
+import { lesson3_5Slug, lesson3_5Version } from "./seed_lesson_3_5";
+import { lesson3_6Slug, lesson3_6Version } from "./seed_lesson_3_6";
+import { lesson3_7Slug, lesson3_7Version } from "./seed_lesson_3_7";
+import { lesson3_8Slug, lesson3_8Version } from "./seed_lesson_3_8";
+import { lesson4_1Slug, lesson4_1Version } from "./seed_lesson_4_1";
+import { lesson4_2Slug, lesson4_2Version } from "./seed_lesson_4_2";
+import { lesson4_3Slug, lesson4_3Version } from "./seed_lesson_4_3";
+import { lesson4_5Slug, lesson4_5Version } from "./seed_lesson_4_5";
+import { lesson4_6Slug, lesson4_6Version } from "./seed_lesson_4_6";
+import { lesson4_7Slug, lesson4_7Version } from "./seed_lesson_4_7";
+
 // Link revised prompts to their own versions. Earlier links belong to earlier responses.
 const revisedVersions: Record<string, number> = {
+  [lesson1_10Slug]: lesson1_10Version,
+  [lesson1_14Slug]: lesson1_14Version,
+  [lesson1_2Slug]: lesson1_2Version,
+  [lesson1_3Slug]: lesson1_3Version,
+  [lesson1_4Slug]: lesson1_4Version,
+  [lesson1_5Slug]: lesson1_5Version,
+  [lesson1_6Slug]: lesson1_6Version,
+  [lesson1_7Slug]: lesson1_7Version,
+  [lesson1_8Slug]: lesson1_8Version,
+  [lesson2_1Slug]: lesson2_1Version,
+  [lesson2_10Slug]: lesson2_10Version,
+  [lesson2_11Slug]: lesson2_11Version,
+  [lesson2_12Slug]: lesson2_12Version,
+  [lesson2_13Slug]: lesson2_13Version,
+  [lesson2_14Slug]: lesson2_14Version,
+  [lesson2_15Slug]: lesson2_15Version,
+  [lesson2_2Slug]: lesson2_2Version,
+  [lesson2_4Slug]: lesson2_4Version,
+  [lesson2_7Slug]: lesson2_7Version,
+  [lesson2_8Slug]: lesson2_8Version,
+  [lesson3_11Slug]: lesson3_11Version,
+  [lesson3_12Slug]: lesson3_12Version,
+  [lesson3_13Slug]: lesson3_13Version,
+  [lesson3_14Slug]: lesson3_14Version,
+  [lesson3_15Slug]: lesson3_15Version,
+  [lesson3_2Slug]: lesson3_2Version,
+  [lesson3_3Slug]: lesson3_3Version,
+  [lesson3_5Slug]: lesson3_5Version,
+  [lesson3_6Slug]: lesson3_6Version,
+  [lesson3_7Slug]: lesson3_7Version,
+  [lesson3_8Slug]: lesson3_8Version,
+  [lesson4_1Slug]: lesson4_1Version,
+  [lesson4_2Slug]: lesson4_2Version,
+  [lesson4_3Slug]: lesson4_3Version,
+  [lesson4_5Slug]: lesson4_5Version,
+  [lesson4_6Slug]: lesson4_6Version,
+  [lesson4_7Slug]: lesson4_7Version,
   [transformationsSlug]: transformationsVersion,
   [modelSelectionSlug]: modelSelectionVersion,
   [exponentialModelingSlug]: exponentialModelingVersion,
@@ -239,18 +314,18 @@ const unit3LessonStandards: LessonStandardLink[] = [
 
 const unit4LessonStandards: LessonStandardLink[] = [
   // 4-1 Parametric Functions
-  { lessonSlug: "4-1-parametric-functions", standardCode: "HSF-BF.A.1", isPrimary: true },
+  { lessonSlug: "4-1-parametric-functions", standardCode: "HSF-IF.A.2", isPrimary: true },
   // 4-2 Parametric Motion Modeling
-  { lessonSlug: "4-2-parametric-motion-modeling", standardCode: "HSF-BF.A.1a", isPrimary: true },
+  { lessonSlug: "4-2-parametric-motion-modeling", standardCode: "HSF-IF.B.4", isPrimary: true },
   // 4-3 Rates of Change in Parametric
-  { lessonSlug: "4-3-rates-of-change-parametric", standardCode: "HSF-IF.B.4", isPrimary: true },
+  { lessonSlug: "4-3-rates-of-change-parametric", standardCode: "HSF-IF.B.6", isPrimary: true },
+  { lessonSlug: "4-3-rates-of-change-parametric", standardCode: "HSF-IF.B.4", isPrimary: false },
   // 4-4 Parametric Circles & Lines
   { lessonSlug: "4-4-parametric-circles-lines", standardCode: "HSF-BF.A.1", isPrimary: true },
   // 4-5 Implicit Functions
-  { lessonSlug: "4-5-implicit-functions", standardCode: "HSF-BF.B.3", isPrimary: true },
+  { lessonSlug: "4-5-implicit-functions", standardCode: "HSA-REI.D.10", isPrimary: true },
   // 4-6 Conic Sections
-  { lessonSlug: "4-6-conic-sections", standardCode: "HSF-IF.C.7d", isPrimary: false },
-  { lessonSlug: "4-6-conic-sections", standardCode: "HSF-BF.A.1", isPrimary: true },
+  { lessonSlug: "4-6-conic-sections", standardCode: "HSG-GPE.A.1", isPrimary: true },
   // 4-7 Parametrization
   { lessonSlug: "4-7-parametrization", standardCode: "HSF-BF.A.1a", isPrimary: true },
   // 4-8 Vectors

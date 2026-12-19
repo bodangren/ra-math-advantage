@@ -106,7 +106,7 @@ Exponential and logarithmic functions are inverses. This means their key behavio
 **Problem 1:** Classify each table.
 - a) x: 0, 1, 2, 3 → f(x): 1, 4, 9, 16
 - b) x: 1, 2, 4, 8 → h(x): 1, 3, 5, 7
-- c) x: 0, 1, 2, 3 → g(x): 1, 4, 16, 64
+- c) x: 0, 1, 2, 3 → g(x): 24, 12, 6, 3
 
 **Problem 2:** The graph of $y = 4^x$ passes through $(0, 1), (1, 4), (2, 16), (-1, 0.25)$. Reflect each point over $y = x$ to sketch $y = \log_4(x)$.
 

@@ -14,27 +14,29 @@ You know that $\cos(\pi/3) = 1/2$. So what is $1/\cos(\pi/3)$? It is $2$ — a v
 
 ### Section: text
 
-- **Secant** $\sec(x) = 1/\cos(x)$: The reciprocal of cosine, defined where $\cos(x) \neq 0$. Vertical asymptotes at $x = \pi/2 + k\pi$. Range: $(-\infty, -1$ cup $1, \infty)$.
-- **Cosecant** $\csc(x) = 1/\sin(x)$: The reciprocal of sine, defined where $\sin(x) \neq 0$. Vertical asymptotes at $x = k\pi$. Range: $(-\infty, -1$ cup $1, \infty)$.
-- **Cotangent** $\cot(x) = 1/\tan(x) = \cos(x)/\sin(x)$: The reciprocal of tangent, defined where $\sin(x) \neq 0$. Vertical asymptotes at $x = k\pi$.
+- **Secant** $\sec(x) = 1/\cos(x)$: The reciprocal of cosine, defined where $\cos(x) \neq 0$. Vertical asymptotes at $x = \pi/2 + k\pi$. Range: $(-\infty,-1]\cup[1,\infty)$.
+- **Cosecant** $\csc(x) = 1/\sin(x)$: The reciprocal of sine, defined where $\sin(x) \neq 0$. Vertical asymptotes at $x = k\pi$. Range: $(-\infty,-1]\cup[1,\infty)$.
+- **Cotangent** $\cot x=\cos x/\sin x$ is defined when $\sin x\ne0$. Its vertical asymptotes are $x=k\pi$ for integers $k$.
 - **Vertical asymptote**: A vertical line where the function approaches $\pm \infty$ — for reciprocal trig functions, this occurs wherever the denominator equals zero.
 
 ## Learn
 
 ### Section: text
 
-Secant, cosecant, and cotangent are defined as reciprocals of the three primary trig functions:
+Use these definitions. Check the denominator in each one.
 
 $$\sec(x) = \frac{1}{\cos(x)}, \quad \cos(x) \neq 0$$
 $$\csc(x) = \frac{1}{\sin(x)}, \quad \sin(x) \neq 0$$
-$$\cot(x) = \frac{1}{\tan(x)} = \frac{\cos(x)}{\sin(x)}, \quad \sin(x) \neq 0$$
+$$\cot(x) = \frac{\cos(x)}{\sin(x)}, \quad \sin(x) \neq 0$$
+
+Where tangent is defined and nonzero, $\cot x=1/\tan x$. At $x=\pi/2$, tangent is undefined but $\cot(\pi/2)=0$.
 
 **Vertical asymptotes** appear wherever the denominator is zero:
 - $\sec(x)$ has asymptotes at $x = \pi/2 + k\pi$ (where $\cos(x) = 0$)
 - $\csc(x)$ has asymptotes at $x = k\pi$ (where $\sin(x) = 0$)
 - $\cot(x)$ has asymptotes at $x = k\pi$ (where $\sin(x) = 0$)
 
-The **ranges** of sec and csc are $(-\infty, -1$ cup $1, \infty)$ because they are reciprocals of values in $[-1, 1]$ — the reciprocal of any number with magnitude at most 1 has magnitude at least 1.
+The **ranges** of sec and csc are $(-\infty,-1]\cup[1,\infty)$ because they are reciprocals of values in $[-1, 1]$ — the reciprocal of any nonzero number with magnitude at most 1 has magnitude at least 1.
 
 **Solving strategy**: To solve equations involving reciprocal trig functions, isolate the function first, then convert to sin, cos, or tan. For example, $4\csc(3x) + 1 = 11$ becomes $\csc(3x) = 5/2$, which means $\sin(3x) = 2/5$ — a familiar equation.
 
@@ -52,8 +54,8 @@ The **ranges** of sec and csc are $(-\infty, -1$ cup $1, \infty)$ because they a
 **Example 2:** Find the range of $h(\theta) = 3\csc(\theta/2)$.
 
 **Solution:**
-- $\csc(\theta/2)$ has range $(-\infty, -1$ cup $1, \infty)$
-- Multiplying by 3: range is $(-\infty, -3$ cup $3, \infty)$
+- $\csc(\theta/2)$ has range $(-\infty,-1]\cup[1,\infty)$
+- Multiplying by 3: range is $(-\infty,-3]\cup[3,\infty)$
 
 **Example 3:** Solve $4\csc(3x) + 1 = 11$ on $[0, 2\pi)$.
 
@@ -75,9 +77,9 @@ The **ranges** of sec and csc are $(-\infty, -1$ cup $1, \infty)$ because they a
 
 **Hint:** Start with the range of $\sec(x/2)$, then scale by 5.
 
-**Problem 3:** Solve $3\sec(2x - 1) = 4$ without a calculator.
+**Problem 3:** Solve $3\sec(2x - 1) = 4$ for all real $x$ without a calculator. Use inverse cosine for an exact answer.
 
-**Hint:** Convert to $\cos(2x - 1) = 3/4$. Is this solvable with exact values?
+**Hint:** Convert to $\cos(2x - 1) = 3/4$. Find both angle families before solving for $x$.
 
 ## Independent Practice
 
@@ -103,4 +105,4 @@ The **ranges** of sec and csc are $(-\infty, -1$ cup $1, \infty)$ because they a
 
 **Exit Ticket:** Find the vertical asymptotes of $f(x) = 2\csc(3x)$ on $[0, 2\pi)$. How do you convert a sec/csc equation into a sin/cos equation?
 
-**Lesson Summary:** Sec, csc, and cot are reciprocals of cos, sin, and tan. Their graphs have vertical asymptotes where the denominator is zero, and their ranges exclude values between -1 and 1 (for sec and csc). To solve reciprocal equations, isolate the reciprocal function and convert to the primary trig function. This converts unfamiliar sec/csc/cot problems into familiar sin/cos/tan problems.
+**Lesson Summary:** Use the reciprocal of cosine for secant and the reciprocal of sine for cosecant. For cotangent, divide cosine by sine. Exclude zeros of the original denominators. The ranges of secant and cosecant include $-1$ and $1$ but exclude all values between them.

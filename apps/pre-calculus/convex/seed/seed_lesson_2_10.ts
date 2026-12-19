@@ -2,6 +2,9 @@ import { upsertLessonPhases } from "./lesson_phases";
 import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 
+export const lesson2_10Slug = "2-10-logarithmic-functions";
+export const lesson2_10Version = 3;
+
 interface SeedLesson2_10Result {
   lessonId: Id<"lessons">;
   lessonVersionId: Id<"lesson_versions">;
@@ -13,7 +16,7 @@ export const seedLesson2_10 = internalMutation({
   args: {},
   handler: async (ctx): Promise<SeedLesson2_10Result> => {
     const now = Date.now();
-    const lessonSlug = "2-10-logarithmic-functions";
+    const lessonSlug = lesson2_10Slug;
 
     const existingLesson = await ctx.db
       .query("lessons")
@@ -34,14 +37,16 @@ export const seedLesson2_10 = internalMutation({
 
     const existingLessonVersion = await ctx.db
       .query("lesson_versions")
-      .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lessonId).eq("version", 2))
+      .withIndex("by_lesson_and_version", (q) =>
+        q.eq("lessonId", lessonId).eq("version", lesson2_10Version),
+      )
       .first();
 
     const lessonVersionId: Id<"lesson_versions"> = existingLessonVersion
       ? existingLessonVersion._id
       : await ctx.db.insert("lesson_versions", {
           lessonId,
-          version: 2,
+          version: lesson2_10Version,
           title: "Inverses of Exponential Functions",
           description: "AP Precalculus Topic 2.10: Inverses of Exponential Functions",
           status: "published",
@@ -140,7 +145,7 @@ export const seedLesson2_10 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** Classify each table.\n- a) x: 0, 1, 2, 3 → f(x): 1, 4, 9, 16\n- b) x: 1, 2, 4, 8 → h(x): 1, 3, 5, 7\n- c) x: 0, 1, 2, 3 → g(x): 1, 4, 16, 64\n\n**Problem 2:** The graph of $y = 4^x$ passes through $(0, 1), (1, 4), (2, 16), (-1, 0.25)$. Reflect each point over $y = x$ to sketch $y = \\log_4(x)$.\n\n**Problem 3:** $f(x) = a^x$ contains $(1, 3)$ and $(5, 243)$. Find the average rate of change of $\\log_a(x)$ over $[3, 27]$.",
+                "**Problem 1:** Classify each table.\n- a) x: 0, 1, 2, 3 → f(x): 1, 4, 9, 16\n- b) x: 1, 2, 4, 8 → h(x): 1, 3, 5, 7\n- c) x: 0, 1, 2, 3 → g(x): 24, 12, 6, 3\n\n**Problem 2:** The graph of $y = 4^x$ passes through $(0, 1), (1, 4), (2, 16), (-1, 0.25)$. Reflect each point over $y = x$ to sketch $y = \\log_4(x)$.\n\n**Problem 3:** $f(x) = a^x$ contains $(1, 3)$ and $(5, 243)$. Find the average rate of change of $\\log_a(x)$ over $[3, 27]$.",
             },
           },
         ],

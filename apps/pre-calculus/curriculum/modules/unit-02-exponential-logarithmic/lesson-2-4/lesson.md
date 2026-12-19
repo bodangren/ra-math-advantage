@@ -8,7 +8,7 @@ AP Exam: assessed-on-ap-exam
 
 ### Section: text
 
-Consider $f(x) = 2^{(x+4)}$. Does this function produce different outputs than $g(x) = 8 \cdot 2^x$? Evaluate both at $x = 0$, $x = 1$, and $x = 3$. What do you notice? Is there a way to convert every horizontal shift of an exponential function into a vertical stretch?
+Consider $f(x) = 2^{(x+4)}$. Does this function produce different outputs than $g(x) = 8 \cdot 2^x$? Evaluate both at $x = 0$, $x = 1$, and $x = 3$. What do you notice? Find the factor that relates $f(x)$ and $g(x)$. How does a horizontal shift affect the output of an exponential function?
 
 ## Vocabulary
 
@@ -37,7 +37,7 @@ $$b^{cx} = (b^c)^x$$
 
 So $f(x) = 3^{2x} = (3^2)^x = 9^x$. The horizontal compression by $1/2$ is identical to changing the base from 3 to 9.
 
-This equivalence is unique to exponential functions — it does not work for quadratic, polynomial, or other function families. It is a consequence of the fact that $b^{(x+h)}$ factors cleanly into $b^x \cdot b^h$.
+A horizontal translation multiplies each output by the same positive factor $b^h$. The factor can also be less than 1.
 
 ## Worked Example
 
@@ -59,7 +59,13 @@ So $a = 1/9$ and $b = 3$.
 
 **Example 3:** Which is equivalent to $y = 2^{9x}$?
 
-(A) $f(x) = 3^x$ \quad (B) $f(x) = 9 \cdot 3^x$ \quad (C) $f(x) = 18^x$ \quad (D) $f(x) = 512^x$
+(A) $f(x) = 3^x$
+
+(B) $f(x) = 9 \cdot 3^x$
+
+(C) $f(x) = 18^x$
+
+(D) $f(x) = 512^x$
 
 **Solution:**
 $$2^{9x} = (2^9)^x = 512^x$$
@@ -82,7 +88,13 @@ c) $p(x) = (1/2)^{(4x-1)}$
 
 **Problem 2:** Which is equivalent to $p(x) = 2^{-3x}$?
 
-(A) $p(x) = (-9)^x$ \quad (B) $p(x) = (1/8)^x$ \quad (C) $p(x) = (1/9)^x$ \quad (D) $p(x) = -8^x$
+(A) $p(x) = (-9)^x$
+
+(B) $p(x) = (1/8)^x$
+
+(C) $p(x) = (1/9)^x$
+
+(D) $p(x) = -8^x$
 
 **Hint:** Apply $b^{-3x} = (b^{-3})^x$.
 
@@ -94,9 +106,9 @@ c) $p(x) = (1/2)^{(4x-1)}$
 
 **Problem 2:** Rewrite in the form $y = a \cdot b^x$: $s(x) = (3/5)^{2x}$
 
-**Problem 3:** Which is equivalent to $f(x) = 4 \cdot 36^x$?
+**Problem 3:** Rewrite $f(x)=4\cdot36^x$ in the form $4\cdot6^{kx}$. Find $k$.
 
-**Problem 4:** Which is equivalent to $g(x) = 25 \cdot 3^x$?
+**Problem 4:** Write $g(x)=25\cdot3^x$ as the square of an exponential function. Use the form $(a\cdot b^x)^2$ with $a>0$ and $b>0$.
 
 **Problem 5:** Rewrite in the form $y = a \cdot b^x$: $m(x) = 2^{3x}$. Identify $a$ and $b$.
 
@@ -104,6 +116,6 @@ c) $p(x) = (1/2)^{(4x-1)}$
 
 ### Section: text
 
-**Exit Ticket:** Rewrite $f(x) = 3^{(x+2)}$ in the form $y = a \cdot b^x$.
+**Exit Ticket:** Rewrite $f(x)=3^{2x-1}$ in the form $a\cdot b^x$. Identify $a$ and $b$.
 
-**Lesson Summary:** Exponent rules — Product, Power, and Negative Exponent properties — allow any exponential expression to be rewritten. The key insight is that horizontal translations $b^{(x+h)}$ equal $b^h \cdot b^x$ (a vertical dilation) and horizontal dilations $b^{cx}$ equal $(b^c)^x$ (a base change). This equivalence is unique to exponential functions and is essential for comparing and manipulating exponential models.
+**Lesson Summary:** Use the exponent sum rule to separate a constant factor. Use the power rule to find the base for a one-unit input step. A negative exponent gives a reciprocal.

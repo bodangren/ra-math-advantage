@@ -32,10 +32,10 @@ A **polynomial function** has the form $p(x) = a_n x^n + a_{n-1}x^{n-1} + \cdots
 - A **relative (local) extremum** is the highest or lowest point within a neighborhood.
 - An **absolute (global) extremum** is the highest or lowest point over the entire domain.
 
-Key facts about polynomials:
+For a nonconstant polynomial on the full real line, use these facts.
 - Between any two real zeros of a polynomial, there must be at least one relative minimum or relative maximum.
-- Polynomials of odd degree must have at least one relative minimum or relative maximum.
-- A polynomial of even degree with positive leading coefficient has an absolute minimum; with negative leading coefficient, it has an absolute maximum.
+- An odd-degree polynomial can have no relative extrema. For example, $f(x)=x^3$ increases on the full real line.
+- An even-degree polynomial with positive leading coefficient has an absolute minimum. With negative leading coefficient it has an absolute maximum.
 - A polynomial of odd degree has neither an absolute minimum nor an absolute maximum.
 
 A **point of inflection** occurs when the graph changes from concave up to concave down (or vice versa). At a point of inflection, the rate of change switches between increasing and decreasing.
@@ -60,7 +60,7 @@ c) $g(x) = 4$ → This is $4x^0$. **LC: 4, Degree: 0**
 
 **Example 3:** Let $h(x)=-(x-4)^2+8$. On the interval $(3,4)$: the graph is rising (positive rate of change) but the curve is flattening (rate of change is decreasing). So the rate of change is **positive and decreasing** on $(3, 4)$.
 
-**Example 4:** $f(x) = -3x^4$. Leading term is $-3x^4$. Since degree 4 is even and LC is negative: lim(x to -infty) f(x) = -infty and lim(x to infty) f(x) = -infty.
+**Example 4.** For $f(x) = -3x^4$, degree 4 is even and the leading coefficient is negative. Thus $\lim_{x\to-\infty} f(x)=-\infty$ and $\lim_{x\to\infty} f(x)=-\infty$.
 
 ## Guided Practice
 
@@ -82,7 +82,7 @@ c) $g(x) = 4$ → This is $4x^0$. **LC: 4, Degree: 0**
 
 **Problem 2:** Let $f(x)=-(x-4)^2+8$ on $[-1,7]$. Plot the points $(-1,-17),(0,-8),(2,4),(4,8),(6,4),(7,-1)$ and draw the parabola. Find the open interval where $f$ increases and is concave down.
 
-**Problem 3:** Use $h(x)=-(x-4)^2+8$ on $[-1,7]$. Find the open interval where the rate of change is positive and decreasing.
+**Problem 3:** Use $h(x)=-(x+2)^2+5$ on $[-6,3]$. Find the open interval where the rate of change is positive and decreasing.
 
 ## Reflection
 

@@ -62,6 +62,9 @@ import {
   generateTopic12TableAverageRateChoiceOutput,
 } from "@math-platform/math-content/knowledge-space";
 
+export const lesson1_2Slug = "1-2-rates-of-change";
+export const lesson1_2Version = 3;
+
 interface SeedLesson1_2Result {
   lessonId: Id<"lessons">;
   lessonVersionId: Id<"lesson_versions">;
@@ -73,7 +76,7 @@ export const seedLesson1_2 = internalMutation({
   args: {},
   handler: async (ctx): Promise<SeedLesson1_2Result> => {
     const now = Date.now();
-    const lessonSlug = "1-2-rates-of-change";
+    const lessonSlug = lesson1_2Slug;
 
     const existingLesson = await ctx.db
       .query("lessons")
@@ -94,14 +97,16 @@ export const seedLesson1_2 = internalMutation({
 
     const existingLessonVersion = await ctx.db
       .query("lesson_versions")
-      .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lessonId).eq("version", 2))
+      .withIndex("by_lesson_and_version", (q) =>
+        q.eq("lessonId", lessonId).eq("version", lesson1_2Version),
+      )
       .first();
 
     const lessonVersionId: Id<"lesson_versions"> = existingLessonVersion
       ? existingLessonVersion._id
       : await ctx.db.insert("lesson_versions", {
           lessonId,
-          version: 2,
+          version: lesson1_2Version,
           title: "Rates of Change",
           description: "AP Precalculus Topic 1.2: Rates of Change",
           status: "published",
@@ -152,7 +157,7 @@ export const seedLesson1_2 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                'The **average rate of change** of a function $f$ over the interval $[a, b]$ is:\n\n$$\\frac{f(b) - f(a)}{b - a}$$\n\nThis represents the **slope of the secant line** connecting $(a, f(a))$ and $(b, f(b))$.\n\nKey ideas:\n- A **positive average** rate means the final output is greater than the initial output.\n- A **negative average** rate means the final output is less than the initial output.\n- A **zero average** rate means the endpoint outputs are equal. The function can vary between them.\n- The units of rate of change are units of **output** divided by units of **input** (e.g., feet per second, dollars per year).\n\n**Roller coaster analogy**: "Going up" = positive rate of change. "Going down" = negative rate of change. At the very top of a peak or bottom of a valley, the rate of change is zero — the instant between going up and going down.\n\n**Important**: In AP Precalculus, we cannot find the exact rate of change *at* a single point (that requires calculus). But we can determine whether the rate of change at a point is positive, negative, or zero by looking at the graph.\n\n**Common mistake**: Computing $f(b) - f(a)$ alone gives the *total change*, not the *rate*. Always divide by $b - a$.',
+                "The **average rate of change** of a function $f$ over the interval $[a, b]$ is:\n\n$$\\frac{f(b) - f(a)}{b - a}$$\n\nThis represents the **slope of the secant line** connecting $(a, f(a))$ and $(b, f(b))$.\n\nKey ideas:\n- A **positive average** rate means the final output is greater than the initial output.\n- A **negative average** rate means the final output is less than the initial output.\n- A **zero average** rate means the endpoint outputs are equal. The function can vary between them.\n- The units of rate of change are units of **output** divided by units of **input** (e.g., feet per second, dollars per year).\n\n**Changing height.** A smooth track can rise, reach a level tangent at the top and then fall. The height can be positive while the rate of change is negative.\n\n**Important.** Two endpoint values determine an average rate. They do not determine the rate at every point in the interval.\n\n**Common mistake**: Computing $f(b) - f(a)$ alone gives the *total change*, not the *rate*. Always divide by $b - a$.",
             },
           },
         ],
@@ -168,7 +173,7 @@ export const seedLesson1_2 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                '**Example 1:** Find the average rate of change of $f(x) = x^2$ on $[1, 4]$.\n\n**Solution:**\n- $f(1) = 1^2 = 1$\n- $f(4) = 4^2 = 16$\n- AROC = $\\frac{16 - 1}{4 - 1} = \\frac{15}{3} = 5$\n- Interpretation: "The function increases by an average of 5 units for each 1-unit increase in $x$ on the interval $[1, 4]$."\n\n**Example 2:** A population table shows town population at 5-year intervals:\n\n| t (years) | 0 | 5 | 10 | 15 |\n|---|---|---|---|---|\n| P(t) | 12,400 | 15,800 | 18,600 | 20,200 |\n\n**Solution:**\n- AROC on $[0, 5]$: $\\frac{15800 - 12400}{5} = \\frac{3400}{5} = 680$ people/year\n- AROC on $[5, 10]$: $\\frac{18600 - 15800}{5} = \\frac{2800}{5} = 560$ people/year\n- AROC on $[10, 15]$: $\\frac{20200 - 18600}{5} = \\frac{1600}{5} = 320$ people/year\n- The growth rate is slowing — the town is adding fewer people per year each interval.\n\n**Example 3:** Find the average rate of change of $C(t) = 500(1.08)^t$ from $t = 2$ to $t = 5$.\n\n**Solution:**\n- $C(2) = 500(1.08)^2 \\approx 583.20$\n- $C(5) = 500(1.08)^5 \\approx 734.6640384$\n- AROC = $\\frac{734.6640384 - 583.20}{3} \\approx 50.49$ dollars per year\n- Interpretation: "The cost increases by an average of approximately $50.49 per year from year 2 to year 5."',
+                '**Example 1:** Find the average rate of change of $f(x) = x^2$ on $[1, 4]$.\n\n**Solution:**\n- $f(1) = 1^2 = 1$\n- $f(4) = 4^2 = 16$\n- AROC = $\\frac{16 - 1}{4 - 1} = \\frac{15}{3} = 5$\n- Interpretation: "The function increases by an average of 5 units for each 1-unit increase in $x$ on the interval $[1, 4]$."\n\n**Example 2:** A population table shows town population at 5-year intervals:\n\n| t (years) | 0 | 5 | 10 | 15 |\n|---|---|---|---|---|\n| P(t) | 12,400 | 15,800 | 18,600 | 20,200 |\n\n**Solution:**\n- AROC on $[0, 5]$: $\\frac{15800 - 12400}{5} = \\frac{3400}{5} = 680$ people/year\n- AROC on $[5, 10]$: $\\frac{18600 - 15800}{5} = \\frac{2800}{5} = 560$ people/year\n- AROC on $[10, 15]$: $\\frac{20200 - 18600}{5} = \\frac{1600}{5} = 320$ people/year\n- The growth rate is slowing — the town is adding fewer people per year each interval.\n\n**Example 3.** A cost in dollars is $C(t) = 500(1.08)^t$ after $t$ years. Find the average rate of change from $t = 2$ to $t = 5$.\n\n**Solution:**\n- $C(2) = 500(1.08)^2 \\approx 583.20$\n- $C(5) = 500(1.08)^5 \\approx 734.6640384$\n- AROC = $\\frac{734.6640384 - 583.20}{3} \\approx 50.49$ dollars per year\n- The cost increases by about 50.49 dollars per year on average from year 2 to year 5.',
             },
           },
         ],
@@ -216,7 +221,7 @@ export const seedLesson1_2 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Exit Ticket:** Find the average rate of change of $g(x) = 3x - 7$ on $[2, 6]$ and state what it means.\n\n**Lesson Summary:** The average rate of change is $\\frac{f(b) - f(a)}{b - a}$ — it equals the slope of the secant line. The sign describes the net change between endpoints. It does not prove that the function increases, decreases, or stays constant throughout the interval. Always include units in your interpretation, and remember: rate of change measures *direction of movement*, not *position*.",
+                "**Exit Ticket:** A tank holds $V(t)=80-6t$ liters after $t$ minutes for $0\\le t\\le 10$. Find the average rate of change on $[1,5]$. Explain the sign and the units.\n\n**Lesson Summary:** The average rate of change is $\\frac{f(b) - f(a)}{b - a}$ — it equals the slope of the secant line. The sign describes the net change between endpoints. It does not prove that the function increases, decreases, or stays constant throughout the interval. Always include units in your interpretation, and remember: rate of change measures *direction of movement*, not *position*.",
             },
           },
         ],

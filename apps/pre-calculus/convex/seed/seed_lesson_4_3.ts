@@ -2,6 +2,9 @@ import { upsertLessonPhases } from "./lesson_phases";
 import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 
+export const lesson4_3Slug = "4-3-rates-of-change-parametric";
+export const lesson4_3Version = 3;
+
 interface SeedLesson4_3Result {
   lessonId: Id<"lessons">;
   lessonVersionId: Id<"lesson_versions">;
@@ -13,7 +16,7 @@ export const seedLesson4_3 = internalMutation({
   args: {},
   handler: async (ctx): Promise<SeedLesson4_3Result> => {
     const now = Date.now();
-    const lessonSlug = "4-3-rates-of-change-parametric";
+    const lessonSlug = lesson4_3Slug;
 
     const existingLesson = await ctx.db
       .query("lessons")
@@ -34,14 +37,16 @@ export const seedLesson4_3 = internalMutation({
 
     const existingLessonVersion = await ctx.db
       .query("lesson_versions")
-      .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lessonId).eq("version", 2))
+      .withIndex("by_lesson_and_version", (q) =>
+        q.eq("lessonId", lessonId).eq("version", lesson4_3Version),
+      )
       .first();
 
     const lessonVersionId: Id<"lesson_versions"> = existingLessonVersion
       ? existingLessonVersion._id
       : await ctx.db.insert("lesson_versions", {
           lessonId,
-          version: 2,
+          version: lesson4_3Version,
           title: "Parametric Functions and Rates of Change",
           description: "AP Precalculus Topic 4.3: Parametric Functions and Rates of Change",
           status: "published",
@@ -60,7 +65,7 @@ export const seedLesson4_3 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "A particle moves along the path $x(t) = t^2$ and $y(t) = 2t + 1$. Between $t = 1$ and $t = 3$, how fast does the particle move horizontally? Vertically? How fast is it approaching the point $(9, 7)$? Rates of change in parametric functions require us to look at each coordinate independently.",
+                "A particle moves along the path $x(t) = t^2$ and $y(t) = 2t + 1$. Use seconds for time. From $t=1$ to $t=3$, find the average rate of change of each coordinate. By how much does its distance from $(9,7)$ decrease per second on average? Rates of change in parametric functions require us to look at each coordinate independently.",
             },
           },
         ],
@@ -92,7 +97,7 @@ export const seedLesson4_3 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "For a parametric function $(x(t), y(t))$, the **average rate of change** over $[t_1, t_2]$ is computed separately for each coordinate:\n\n$$\\frac{\\Delta x}{\\Delta t} = \\frac{x(t_2) - x(t_1)}{t_2 - t_1}, \\quad \\frac{\\Delta y}{\\Delta t} = \\frac{y(t_2) - y(t_1)}{t_2 - t_1}$$\n\nThese tell you how fast $x$ and $y$ are changing per unit of $t$.\n\n**Secant slope**: The slope between the two positions in the $xy$-plane is:\n\n$$\\frac{\\Delta y}{\\Delta x} = \\frac{\\Delta y / \\Delta t}{\\Delta x / \\Delta t}$$\n\nThis ratio removes $t$ and gives the rate at which $y$ changes relative to $x$. When $\\Delta x = 0$ and $\\Delta y ≠ 0$, the secant is vertical. If both changes are zero, the two positions do not determine a secant line.\n\n**Interpreting signs**:\n- $\\frac{\\Delta x}{\\Delta t} > 0$: net movement to the right. $\\frac{\\Delta x}{\\Delta t} < 0$: net movement to the left.\n- $\\frac{\\Delta y}{\\Delta t} > 0$: net upward movement. $\\frac{\\Delta y}{\\Delta t} < 0$: net downward movement.",
+                "For a parametric function $(x(t), y(t))$, the **average rate of change** over $[t_1, t_2]$ is computed separately for each coordinate:\n\n$$\\frac{\\Delta x}{\\Delta t} = \\frac{x(t_2) - x(t_1)}{t_2 - t_1}, \\quad \\frac{\\Delta y}{\\Delta t} = \\frac{y(t_2) - y(t_1)}{t_2 - t_1}$$\n\nThese tell you how fast $x$ and $y$ are changing per unit of $t$.\n\n**Secant slope**: The slope between the two positions in the $xy$-plane is:\n\n$$\\frac{\\Delta y}{\\Delta x} = \\frac{\\Delta y / \\Delta t}{\\Delta x / \\Delta t}$$\n\nThis ratio removes $t$ and gives the rate at which $y$ changes relative to $x$. When $\\Delta x = 0$ and $\\Delta y ≠ 0$, the secant is vertical. If both changes are zero, the two positions do not determine a secant line.\n\n**Repeated positions.** A particle can pass through the same point in different directions. For $x=t^2$, $y=t^3-t$, the times $-1$ and $1$ both give $(1,0)$. Near $-1$ the horizontal coordinate decreases. Near $1$ it increases. Use nearby times on each visit to check the direction.\n\n**Interpreting signs**:\n- $\\frac{\\Delta x}{\\Delta t} > 0$: net movement to the right. $\\frac{\\Delta x}{\\Delta t} < 0$: net movement to the left.\n- $\\frac{\\Delta y}{\\Delta t} > 0$: net upward movement. $\\frac{\\Delta y}{\\Delta t} < 0$: net downward movement.",
             },
           },
         ],
@@ -140,7 +145,7 @@ export const seedLesson4_3 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** For $x(t) = \\cos(t)$ and $y(t) = \\sin(t)$, compute $\\frac{\\Delta x}{\\Delta t}$ and $\\frac{\\Delta y}{\\Delta t}$ on $[0, \\frac{\\pi}{2}]$. What is $\\frac{\\Delta y}{\\Delta x}$ over this interval?\n\n**Problem 2:** A particle has $x(t) = t^3 - t$ and $y(t) = t^2$. Estimate the slope near $t = 2$ by computing $\\frac{\\Delta y}{\\Delta t}$ and $\\frac{\\Delta x}{\\Delta t}$ on $[1.5, 2]$.\n\n**Problem 3:** When is a secant horizontal? Explain why $\\Delta y = 0$ also requires $\\Delta x ≠ 0$.",
+                "**Problem 1:** For $x(t) = \\cos(t)$ and $y(t) = \\sin(t)$, compute $\\frac{\\Delta x}{\\Delta t}$ and $\\frac{\\Delta y}{\\Delta t}$ on $[0, \\frac{\\pi}{2}]$. What is $\\frac{\\Delta y}{\\Delta x}$ over this interval?\n\n**Problem 2:** A particle has $x(t) = t^3 - t$ and $y(t) = t^2$. Estimate the slope near $t = 2$ by computing $\\frac{\\Delta y}{\\Delta t}$ and $\\frac{\\Delta x}{\\Delta t}$ on $[1.5, 2]$.\n\n**Problem 3:** When is a secant horizontal? Explain why a horizontal secant requires both $\\Delta y=0$ and $\\Delta x\\ne0$.\n\n**Problem 4:** Use $x=t^2$, $y=t^3-4t$ for $-3\\le t\\le3$. Compare the positions at $-2$ and $2$. Use the intervals $[-2,-1.9]$ and $[2,2.1]$ to compare the directions of motion.",
             },
           },
         ],

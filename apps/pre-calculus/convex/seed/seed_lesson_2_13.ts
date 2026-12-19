@@ -2,6 +2,9 @@ import { upsertLessonPhases } from "./lesson_phases";
 import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 
+export const lesson2_13Slug = "2-13-exp-log-equations-inequalities";
+export const lesson2_13Version = 3;
+
 interface SeedLesson2_13Result {
   lessonId: Id<"lessons">;
   lessonVersionId: Id<"lesson_versions">;
@@ -13,7 +16,7 @@ export const seedLesson2_13 = internalMutation({
   args: {},
   handler: async (ctx): Promise<SeedLesson2_13Result> => {
     const now = Date.now();
-    const lessonSlug = "2-13-exp-log-equations-inequalities";
+    const lessonSlug = lesson2_13Slug;
 
     const existingLesson = await ctx.db
       .query("lessons")
@@ -35,14 +38,16 @@ export const seedLesson2_13 = internalMutation({
 
     const existingLessonVersion = await ctx.db
       .query("lesson_versions")
-      .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lessonId).eq("version", 2))
+      .withIndex("by_lesson_and_version", (q) =>
+        q.eq("lessonId", lessonId).eq("version", lesson2_13Version),
+      )
       .first();
 
     const lessonVersionId: Id<"lesson_versions"> = existingLessonVersion
       ? existingLessonVersion._id
       : await ctx.db.insert("lesson_versions", {
           lessonId,
-          version: 2,
+          version: lesson2_13Version,
           title: "Exponential and Logarithmic Equations and Inequalities",
           description:
             "AP Precalculus Topic 2.13: Exponential and Logarithmic Equations and Inequalities",
@@ -94,7 +99,7 @@ export const seedLesson2_13 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Four-step process for exponential equations:**\n1. **Isolate** the exponential expression.\n2. **Convert** to logarithmic form.\n3. **Solve** for the variable.\n4. **Simplify.**\n\n**Solving logarithmic equations:**\n- Single log: Isolate, then convert to exponential form.\n- Multiple logs: Use log properties to combine into one log, then convert.\n\n**Always check for extraneous solutions.** Logarithmic properties can produce solutions where the argument is non-positive. Verify every solution by substituting back into the original equation.\n\n**Common bases:** If both sides can be written with the same base, set exponents equal. For example, $9^{2x} = 27^{x+2}$ becomes $3^{4x} = 3^{3(x+2)}$, so $4x = 3x + 6$ and $x = 6$.\n\n**Inequalities:** Follow the same conversion process, preserving inequality direction.",
+                "**Four-step process for exponential equations:**\n1. **Isolate** the exponential expression.\n2. **Convert** to logarithmic form.\n3. **Solve** for the variable.\n4. **Simplify.**\n\n**Solving logarithmic equations:**\n- Single log: Isolate, then convert to exponential form.\n- Multiple logs: Use log properties to combine into one log, then convert.\n\n**Always check for extraneous solutions.** Logarithmic properties can produce solutions where the argument is non-positive. Verify every solution by substituting back into the original equation.\n\n**Common bases:** If both sides can be written with the same base, set exponents equal. For example, $9^{2x} = 27^{x+2}$ becomes $3^{4x} = 3^{3(x+2)}$, so $4x = 3x + 6$ and $x = 6$.\n\n**Inequalities**\n\nCheck the domain of every logarithm first. The functions $b^x$ and $\\log_b(x)$ increase for $b>1$. Applying either one to both sides preserves the inequality. For $0<b<1$, both functions decrease. Applying either one to both sides reverses the inequality.\n\nFor example, $(1/3)^x<1/9$ is the same as $(1/3)^x<(1/3)^2$. The function decreases, so $x>2$.\n\nFor $\\log_2(x-1)\\le3$, require $x>1$. The base is greater than 1, so $x-1\\le8$. Combine the conditions to get $1<x\\le9$.",
             },
           },
         ],
@@ -126,7 +131,7 @@ export const seedLesson2_13 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** Solve $3^{x+4} = 15$.\n\n**Hint:** Isolate the exponential (already isolated), then convert: $x + 4 = \\log_3(15)$. Solve for $x$.\n\n**Problem 2:** Solve $\\log(3) + \\log(x+4) = \\log(5x-2)$.\n\n**Hint:** Combine the left side using the product property: $\\log(3(x+4)) = \\log(5x-2)$. Then set arguments equal. Check for extraneous solutions.\n\n**Problem 3:** Solve $8^{3x-2} = 2^{x+5}$.\n\n**Hint:** Rewrite $8$ as $2^3$: $2^{3(3x-2)} = 2^{x+5}$. Set exponents equal.\n\n**Problem 4:** Find the inverse of $g(x) = 3^{x-2} + 1$.\n\n**Hint:** Swap $x$ and $y$, then isolate the exponential and convert to log form.",
+                "**Problem 1:** Solve both parts.\n\n- a) $3^{x+4}=15$\n- b) $(1/2)^{x+1}\\ge1/8$\n\n**Hint:** In part (a), take the base 3 logarithm. In part (b), compare powers with base $1/2$. Check the direction of change.\n\n**Problem 2:** Solve $\\log(3) + \\log(x+4) = \\log(5x-2)$.\n\n**Hint:** Combine the left side using the product property: $\\log(3(x+4)) = \\log(5x-2)$. Then set arguments equal. Check for extraneous solutions.\n\n**Problem 3:** Solve $8^{3x-2} = 2^{x+5}$.\n\n**Hint:** Rewrite $8$ as $2^3$: $2^{3(3x-2)} = 2^{x+5}$. Set exponents equal.\n\n**Problem 4:** Find the inverse of $g(x) = 3^{x-2} + 1$.\n\n**Hint:** Swap $x$ and $y$, then isolate the exponential and convert to log form.",
             },
           },
         ],
@@ -142,7 +147,7 @@ export const seedLesson2_13 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** Solve.\n- a) $4^{x+3} - 7 = 2$\n- b) $\\log_2(x-1) = 3$\n- c) $3 \\log_4(x) + 2 = -7$\n\n**Problem 2:** Solve and check for extraneous solutions.\n- a) $\\ln(x+1) - \\ln(3x-5) = \\ln(7)$\n- b) $\\log_3(2x-1) - \\log_3(x+3) = \\log_3(4)$\n\n**Problem 3:** Solve using common bases.\n- a) $3^{x-1} = 9^{2x+5}$\n- b) $4^{2x-3} = 2^x$\n\n**Problem 4:** Find the inverse of $k(x) = 3 \\log(x+1) - 2$.",
+                "**Problem 1:** Solve.\n- a) $4^{x+3} - 7 = 2$\n- b) $\\log_2(x-1) = 3$\n- c) $3 \\log_4(x) + 2 = -7$\n- d) $\\log_{1/2}(x-2)>-2$\n\n**Problem 2:** Solve and check for extraneous solutions.\n- a) $\\ln(x+1) - \\ln(3x-5) = \\ln(7)$\n- b) $\\log_3(2x-1) - \\log_3(x+3) = \\log_3(4)$\n\n**Problem 3:** Solve using common bases.\n- a) $3^{x-1} = 9^{2x+5}$\n- b) $4^{2x-3} = 2^x$\n\n**Problem 4:** Find the inverse of $k(x) = 3 \\log(x+1) - 2$.",
             },
           },
         ],
@@ -158,7 +163,7 @@ export const seedLesson2_13 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Exit Ticket:** Solve $\\log_3(2x-1) - \\log_3(x+3) = \\log_3(4)$. Check for extraneous solutions.\n\n**Lesson Summary:** Solving exponential and logarithmic equations follows a systematic process: isolate, convert between forms, solve, simplify. When multiple logs appear, use log properties to combine them first. When exponential expressions share a base, set the exponents equal. Always check for extraneous solutions in logarithmic equations — the argument of every log must be positive in the original equation.",
+                "**Exit Ticket:** Solve $\\log_2(3x-2)-\\log_2(x+1)=\\log_2(5)$. State the domain and check any candidate solution.\n\n**Lesson Summary:** Isolate the expression and use an inverse function or common base. A decreasing function reverses an inequality. Check each solution in the original domain.",
             },
           },
         ],

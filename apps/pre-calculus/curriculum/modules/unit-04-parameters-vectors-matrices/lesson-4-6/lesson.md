@@ -25,7 +25,7 @@ Slice a cone with a flat plane. Depending on the angle, you get a circle, ellips
 
 ### Section: text
 
-The four conic sections, in standard form centered at the origin:
+Use the origin as the center or the vertex in this table.
 
 | Conic | Standard Form | Key Feature |
 |-------|---------------|-------------|
@@ -34,13 +34,17 @@ The four conic sections, in standard form centered at the origin:
 | Parabola | $y = ax^2$ (or $x = ay^2$) | Only one squared term |
 | Hyperbola | $\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1$ | Subtraction between squared terms |
 
-**Identifying from a general equation** $Ax^2 + By^2 + Cx + Dy + E = 0$:
+**Translated curves.** For a parabola with vertex $(h,k)$, use $y-k=a(x-h)^2$ or $x-h=a(y-k)^2$ with $a\ne0$. The second form opens to the left when $a<0$. For a vertical hyperbola use $(y-k)^2/b^2-(x-h)^2/a^2=1$, with $a,b>0$. Its vertices are $(h,k\pm b)$.
+
+**Possible type from an equation without a mixed product** $Ax^2 + By^2 + Cx + Dy + E = 0$:
 - $A = B \neq 0$: circle
 - $A \neq B$, same sign: ellipse
 - One of $A, B$ is 0: parabola
 - $A$ and $B$ have opposite signs: hyperbola
 
-**Graphing strategy**: Rewrite in standard form by completing the square, then identify center, axes, and vertices.
+First check that the equation gives a real curve of the indicated type. The signs alone cannot exclude a point, two lines or an empty set. If one squared term is missing, a parabola also needs a nonzero linear term in the other variable.
+
+**Graphing strategy**. Rewrite in standard form by completing the square, then identify center, axes, and vertices.
 
 ## Worked Example
 
@@ -55,6 +59,8 @@ This is an **ellipse** centered at the origin with $a = 3$ (x-intercepts at $\pm
 **Example 2:** Identify $x^2 - 4y^2 + 6x + 8y + 5 = 0$.
 
 **Solution:** Completing the square gives $(x + 3)^2 - 4(y - 1)^2 = 0$, a **degenerate hyperbola** (two intersecting lines: $x + 3 = \pm 2(y - 1)$).
+
+**Example 3.** A parabola has vertex $(2,1)$ and opens horizontally through $(-6,3)$. Use $x-2=a(y-1)^2$. Then $-8=4a$ and $a=-2$. The equation is $x-2=-2(y-1)^2$.
 
 ## Guided Practice
 
@@ -72,11 +78,13 @@ This is an **ellipse** centered at the origin with $a = 3$ (x-intercepts at $\pm
 
 ### Section: text
 
-**Problem 1:** Write the equation $\frac{x^2}{25} + \frac{y^2}{16} = 1$. Identify the conic and find all intercepts.
+**Problem 1:** An ellipse is centered at the origin. Its horizontal radius is 5 and its vertical radius is 4. Write its equation and find all intercepts.
 
-**Problem 2:** Classify $y^2 - 9x^2 = 81$. What type of conic is this?
+**Problem 2:** Classify $y^2 - 9x^2 = 81$. Write the standard form. Identify its vertices and the direction in which the branches open.
 
 **Problem 3:** Complete the square to convert $x^2 + y^2 + 8x - 10y + 5 = 0$ to standard form. Identify the center and radius.
+
+**Problem 4:** A parabola with vertex $(1,-2)$ opens to the left and passes through $(-7,0)$. Find its equation. Check the given point.
 
 ## Reflection
 

@@ -2,6 +2,9 @@ import { upsertLessonPhases } from "./lesson_phases";
 import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 
+export const lesson4_1Slug = "4-1-parametric-functions";
+export const lesson4_1Version = 3;
+
 interface SeedLesson4_1Result {
   lessonId: Id<"lessons">;
   lessonVersionId: Id<"lesson_versions">;
@@ -13,7 +16,7 @@ export const seedLesson4_1 = internalMutation({
   args: {},
   handler: async (ctx): Promise<SeedLesson4_1Result> => {
     const now = Date.now();
-    const lessonSlug = "4-1-parametric-functions";
+    const lessonSlug = lesson4_1Slug;
 
     const existingLesson = await ctx.db
       .query("lessons")
@@ -34,14 +37,16 @@ export const seedLesson4_1 = internalMutation({
 
     const existingLessonVersion = await ctx.db
       .query("lesson_versions")
-      .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lessonId).eq("version", 2))
+      .withIndex("by_lesson_and_version", (q) =>
+        q.eq("lessonId", lessonId).eq("version", lesson4_1Version),
+      )
       .first();
 
     const lessonVersionId: Id<"lesson_versions"> = existingLessonVersion
       ? existingLessonVersion._id
       : await ctx.db.insert("lesson_versions", {
           lessonId,
-          version: 2,
+          version: lesson4_1Version,
           title: "Parametric Functions",
           description: "AP Precalculus Topic 4.1: Parametric Functions",
           status: "published",
@@ -60,7 +65,7 @@ export const seedLesson4_1 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "A drone launches from the ground and flies in a straight path. Its horizontal position is $x(t) = 4t$ and its vertical position is $y(t) = -16t^2 + 32t$, where $t$ is time in seconds. Neither equation alone tells the full story — we need *both* to describe the drone's path. This is the power of parametric functions: each output coordinate is its own function of a shared parameter.",
+                "A drone follows a curved path. Its position in feet after $t$ seconds is $x(t)=4t$, $y(t)=-16t^2+32t$ for $0\\le t\\le2$. Find the positions at $t=0,1,2$. Draw the path in time order. Can you tell which way the drone moves from the curve alone?",
             },
           },
         ],
@@ -140,7 +145,7 @@ export const seedLesson4_1 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** Create a table of values and sketch the parametric curve $x = \\cos(t)$, $y = \\sin(t)$ for $t = 0, \\frac{\\pi}{2}, \\pi, \\frac{3\\pi}{2}, 2\\pi$. What shape do the points form?\n\n**Problem 2:** Eliminate the parameter from $x = 5 - 2t$ and $y = 3t + 1$. Write the result as a function of $x$.\n\n**Problem 3:** Is the curve from Problem 1 a function of $x$? Why or why not?",
+                "**Problem 1:** Create a table of values and sketch the parametric curve $x = \\cos(t)$, $y = \\sin(t)$ for $t = 0, \\frac{\\pi}{2}, \\pi, \\frac{3\\pi}{2}, 2\\pi$. Draw the curve for $0\\le t\\le 2\\pi$. Mark the start, end and direction. What shape does the path trace?\n\n**Problem 2:** Eliminate the parameter from $x = 5 - 2t$ and $y = 3t + 1$. Write the result as a function of $x$.\n\n**Problem 3:** Is the curve from Problem 1 a function of $x$? Why or why not?",
             },
           },
         ],
@@ -156,7 +161,7 @@ export const seedLesson4_1 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Exit Ticket:** Eliminate the parameter from $x = t - 4$ and $y = t^2$.\n\n**Lesson Summary:** A parametric function uses a parameter $t$ to define $x$ and $y$ separately. By creating tables or eliminating the parameter, we can understand the curve's shape. Parametric curves can represent paths that Cartesian functions $y = f(x)$ cannot, including loops and self-intersections.",
+                "**Exit Ticket:** Eliminate the parameter from $x = t - 4$ and $y = t^2$ for $-1\\le t\\le2$. Find the domain in $x$. Sketch the arc. Label both endpoints and show the direction.\n\n**Lesson Summary:** A parametric function uses a parameter $t$ to define $x$ and $y$ separately. By creating tables or eliminating the parameter, we can understand the curve's shape. Parametric curves can represent paths that Cartesian functions $y = f(x)$ cannot, including loops and self-intersections.",
             },
           },
         ],

@@ -30,11 +30,11 @@ The end behavior of a rational function depends on comparing $n$ (numerator degr
 
 **Case II: $n < d$** (denominator dominates) — The horizontal asymptote is $y = 0$. The denominator grows faster, so the fraction shrinks toward zero.
 
-**Case III: $n > d$** (numerator dominates) — No horizontal asymptote. If $n = d + 1$ exactly, the function has a **slant asymptote**. If $n > d + 1$, the end behavior follows a polynomial trend (lim(x to pm infty) goes to $\pm \infty$).
+**Case III.** If $n > d$, there is no horizontal asymptote. If $n = d + 1$, polynomial division gives a slant asymptote. For $n > d + 1$, the quotient has degree at least 2.
 
 **Process**: Always start by identifying the degree of the numerator and denominator. Then classify which case applies. Write the HA equation or determine the slant asymptote. Finally, write limit statements.
 
-**Common mistake**: Trying to divide every term instead of just comparing leading terms. Only the leading terms matter for end behavior.
+**Check the intercept.** The leading terms give the slope of a slant asymptote. Use division to find the constant term of the quotient.
 
 ## Worked Example
 
@@ -53,14 +53,14 @@ d) $k(x) = \frac{3}{x^2 + 3x - 7}$ → $n = 0$, $d = 2$. **Case II**: HA at $y =
 **Example 2:** Write limit statements.
 
 a) $f(x) = \frac{2x^3 + 4x - 1}{6x^3 - x^2 + 4}$ → $n = 3$, $d = 3$. HA: $y = \frac{2}{6} = \frac{1}{3}$.
-   - lim(x to infty) f(x) = frac{1}{3}, lim(x to -infty) f(x) = frac{1}{3}
+   - $\lim_{x\to \infty} f(x) = \frac{1}{3}$, $\lim_{x\to -\infty} f(x) = \frac{1}{3}$
 
 b) $g(x) = \frac{5x^2 - 8x + 9}{2x^3 + x - 1}$ → $n = 2$, $d = 3$. HA: $y = 0$.
-   - lim(x to infty) g(x) = 0, lim(x to -infty) g(x) = 0
+   - $\lim_{x\to \infty} g(x) = 0$, $\lim_{x\to -\infty} g(x) = 0$
 
-c) $h(x) = \frac{-3x^4 - x^2 + x}{x^3 + 4x + 4}$ → $n = 4$, $d = 3$. Since $n > d + 1$, the leading ratio is $-3x$. As $x \to \infty$, $h(x) \to -\infty$. As $x \to -\infty$, $h(x) \to \infty$.
+c) $h(x) = \frac{-3x^4 - x^2 + x}{x^3 + 4x + 4}$ has $n=4$ and $d=3$. Thus $n=d+1$. The quotient is $-3x$ with remainder $11x^2+13x$. The slant asymptote is $y=-3x$. As $x \to \infty$, $h(x) \to -\infty$. As $x \to -\infty$, $h(x) \to \infty$.
 
-**Example 3:** Which functions have a slant asymptote parallel to $y = \frac{1}{2}x$?
+**Example 3.** What conditions make a rational function have a slant asymptote with the same slope as $y=\frac12x$?
 
 **Solution:** Only functions where $n = d + 1$ and the leading coefficient ratio $\frac{a}{b} = \frac{1}{2}$ qualify.
 
@@ -90,6 +90,6 @@ c) $h(x) = \frac{-3x^4 - x^2 + x}{x^3 + 4x + 4}$ → $n = 4$, $d = 3$. Since $n 
 
 ### Section: text
 
-**Exit Ticket:** Does $f(x) = \frac{5x^2 + 3}{2x^2 - 1}$ have a horizontal or slant asymptote? Write its equation and the corresponding limit statements.
+**Exit Ticket:** Does $q(x)=\frac{2-3x^2}{4x^2+x+5}$ have a horizontal or slant asymptote? Write the equation and the two end behavior limits.
 
 **Lesson Summary:** Rational functions are fractions of polynomials. Their end behavior depends on comparing numerator and denominator degrees: equal degrees give $y = a/b$, denominator-dominant gives $y = 0$, and numerator-dominant (by exactly 1) gives a slant asymptote. Always start by identifying degrees and leading coefficients — only the leading terms control end behavior.

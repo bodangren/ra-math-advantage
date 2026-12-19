@@ -2,6 +2,9 @@ import { upsertLessonPhases } from "./lesson_phases";
 import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 
+export const lesson1_14Slug = "1-14-function-model-construction";
+export const lesson1_14Version = 3;
+
 interface SeedLesson1_14Result {
   lessonId: Id<"lessons">;
   lessonVersionId: Id<"lesson_versions">;
@@ -13,7 +16,7 @@ export const seedLesson1_14 = internalMutation({
   args: {},
   handler: async (ctx): Promise<SeedLesson1_14Result> => {
     const now = Date.now();
-    const lessonSlug = "1-14-function-model-construction";
+    const lessonSlug = lesson1_14Slug;
 
     const existingLesson = await ctx.db
       .query("lessons")
@@ -34,14 +37,16 @@ export const seedLesson1_14 = internalMutation({
 
     const existingLessonVersion = await ctx.db
       .query("lesson_versions")
-      .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lessonId).eq("version", 2))
+      .withIndex("by_lesson_and_version", (q) =>
+        q.eq("lessonId", lessonId).eq("version", lesson1_14Version),
+      )
       .first();
 
     const lessonVersionId: Id<"lesson_versions"> = existingLessonVersion
       ? existingLessonVersion._id
       : await ctx.db.insert("lesson_versions", {
           lessonId,
-          version: 2,
+          version: lesson1_14Version,
           title: "Function Model Construction and Application",
           description: "AP Precalculus Topic 1.14: Function Model Construction and Application",
           status: "published",
@@ -92,7 +97,7 @@ export const seedLesson1_14 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**EK 1.14.A.1:** A regression model constructed from data can predict outputs for inputs within the data range (interpolation) and beyond it (extrapolation).\n\n**EK 1.14.A.2:** Extrapolation carries risk because the model may not continue to behave as the real-world situation does. Assess whether the model's end behavior is consistent with the context.\n\n**EK 1.14.A.3:** A residual plot with random scatter indicates a good fit. Systematic patterns indicate a poor fit or a better model type.\n\n### The Four Components of Every Regression Problem\n\n1. **Select** and justify the model type.\n2. **Write** the regression equation.\n3. **Predict** using the model (state whether it's interpolation or extrapolation).\n4. **Evaluate** appropriateness — especially for extrapolation.\n\n### Extrapolation Warnings\n\n- **Cubic models:** End behavior goes to $±∞$. Unrealistic for bounded quantities like population, stock prices, or weight.\n- **Linear models:** Extrapolation is safer when the trend is stable and the prediction is close to the data range.\n- **Always ask:** Does the prediction make sense in context?",
+                "**EK 1.14.A.1:** A regression model constructed from data can predict outputs for inputs within the data range (interpolation) and beyond it (extrapolation).\n\n**EK 1.14.A.2:** Extrapolation carries risk because the model may not continue to behave as the real-world situation does. Assess whether the model's end behavior is consistent with the context.\n\n**EK 1.14.A.3.** Residuals should be small enough for the intended use and scatter around zero without a pattern. A trend or curve can indicate a poor fit.\n\n### The Four Components of Every Regression Problem\n\n1. **Select** and justify the model type.\n2. **Write** the regression equation.\n3. **Predict** using the model (state whether it's interpolation or extrapolation).\n4. **Evaluate** appropriateness — especially for extrapolation.\n\n### Extrapolation Warnings\n\n- **Cubic models:** End behavior goes to $±∞$. Unrealistic for bounded quantities like population, stock prices, or weight.\n- **Linear models:** Extrapolation is safer when the trend is stable and the prediction is close to the data range.\n- **Always ask:** Does the prediction make sense in context?",
             },
           },
         ],
@@ -108,7 +113,7 @@ export const seedLesson1_14 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Example 1:** Baby weight: $W(t) = 0.185t + 3.545$. Predict weight at $t = 10$ weeks.\n\n$W(10) = 0.185(10) + 3.545 = 5.395$ kg.\n\nThis is **interpolation** because 10 falls within the data range $4 ≤ t ≤ 12$.\n\n**Example 2:** Federal Funds Rate data: $t$: 0, 1, 2, 3, 5 → $R(t)$: 1.5, 2.5, 1.9, 0.5, 4.5.\n\nCubic regression: $R(t) = at³ + bt² + ct + d$.\n\nPredicted rate at $t = 8$ (year 2026): extrapolation.\n\n**Is this useful for long-term prediction?** No — cubic end behavior goes to $±∞$, but interest rates cannot realistically become arbitrarily large or negative.\n\n**Example 3:** UK female doctors: $F(t) = 1.06t + 23.8$. Predicted percentage for 2021 ($t = 33$):\n\n$F(33) = 1.06(33) + 23.8 = 58.78$%.\n\nThis is **extrapolation**, but it's reasonable because the linear trend is stable and the prediction isn't far beyond the data range. Actual value was 55%. Residual = $55 - 58.78 = -3.78$%. The model slightly overestimates.",
+                "**Example 1:** Baby weight: $W(t) = 0.185t + 3.545$. Predict weight at $t = 10$ weeks.\n\n$W(10) = 0.185(10) + 3.545 = 5.395$ kg.\n\nThis is **interpolation** because 10 falls within the data range $4 ≤ t ≤ 12$.\n\n**Example 2.** A rate model uses inputs $0,1,2,3,5$ years and outputs $1.5,2.5,1.9,0.5,4.5$ percent. Fit a cubic by least squares. Predict the rate at $t=8$.\n\nThe model is $R(t)\\approx 0.293711t^3-1.899461t^2+2.759389t+1.467655$. Keep the unrounded coefficients in your calculator. The predicted rate is about 52.36%. This is extrapolation because $8>5$. The estimate is far above the observed rates. Check new observations before using this model beyond year 5.\n\n**Example 3.** Let $F(t)=1.06t+23.8$ model a percentage of doctors. Here $t$ counts years since 1988. The data cover $0\\le t\\le25$. Predict the percentage for 2008.\n\nThe input is $2008-1988=20$. The prediction is $F(20)=1.06(20)+23.8=45$. This gives 45%. The input is within the observed range, so the estimate is an interpolation.",
             },
           },
         ],
@@ -124,7 +129,7 @@ export const seedLesson1_14 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** Natural gas consumption: $t$: 0, 10, 22, 30, 37 → $N(t)$: 12.4, 21.8, 20.4, 19.3, 22.6. Cubic regression gives $N(t)$. Predict consumption for 1967 ($t = 7$). Is this interpolation or extrapolation?\n*Hint:* Check whether $t = 7$ falls within the data range.\n\n**Problem 2:** Amazon stock at $t = 16$ (April 6, 2021). The data range is $0 ≤ t ≤ 35$. Is this interpolation or extrapolation? The actual price was $168.61. If the model predicts$159.40, compute the residual.\n*Hint:* Residual = Actual − Predicted.\n\n**Problem 3:** A cubic model predicts a population will be negative in the year 2080. What does this tell you about the model's appropriateness for long-term prediction?\n*Hint:* Can population ever be negative?",
+                "**Problem 1:** A natural gas consumption index has values $12.4,21.8,20.4,19.3,22.6$ at $t=0,10,22,30,37$ years after 1960, respectively. Fit a cubic regression with a calculator. Predict the index for 1967 to the nearest hundredth. Use unrounded coefficients. Is this interpolation or extrapolation?\n*Hint:* Check whether $t = 7$ falls within the data range.\n\n**Problem 2:** A price model uses data for $0\\leq t\\leq 35$ days. At $t=16$, the recorded price is 168.61 dollars. The model predicts 159.40 dollars. Is this interpolation or extrapolation? Compute and interpret the residual.\n*Hint:* Residual = Actual − Predicted.\n\n**Problem 3:** A cubic model predicts a population will be negative in the year 2080. What does this tell you about the model's appropriateness for long-term prediction?\n*Hint:* Can population ever be negative?",
             },
           },
         ],
@@ -140,7 +145,7 @@ export const seedLesson1_14 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** Using the linear regression $W(t) = 0.185t + 3.545$ from the baby weight data, predict the weight at $t = 3$ weeks. Is this interpolation or extrapolation? Discuss reliability.\n\n**Problem 2:** A model predicts the number of registered voters will be 95,000 in 2035. The original data spans 2000–2020. The model is quadratic. Evaluate whether this extrapolation is reasonable, considering that quadratic functions have unbounded end behavior.\n\n**Problem 3:** For the UK doctors model $F(t) = 1.06t + 23.8$, the actual percentage in 2021 was 55%. Compute the residual, interpret it in context, and discuss whether the linear model remains appropriate.",
+                "**Problem 1:** A model for a baby’s weight in kilograms is $W(t)=0.185t+3.545$. The data cover ages 4 through 12 weeks. Predict the weight at $t=3$ weeks. Is this interpolation or extrapolation? Discuss reliability.\n\n**Problem 2:** A model predicts the number of registered voters will be 95,000 in 2035. The original data spans 2000–2020. The model is quadratic. Evaluate whether this extrapolation is reasonable, considering that quadratic functions have unbounded end behavior.\n\n**Problem 3:** Use $F(t)=1.06t+23.8$ for the percentage of doctors who are women. Here $t$ counts years since 1988. The data cover $0\\le t\\le25$. For 2021, use a recorded value of 55%. Compute the residual in percentage points. Interpret its sign and discuss whether the linear model remains appropriate.",
             },
           },
         ],
@@ -156,7 +161,7 @@ export const seedLesson1_14 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Exit Ticket:** A cubic model predicts the population will be negative in 2080. What does this tell you about the model's appropriateness?\n\n**Lesson Summary:** Building a regression model is only half the task — you must also evaluate when the model's predictions are trustworthy. Interpolation within the data range is generally reliable. Extrapolation beyond the data range requires critical evaluation of the model's end behavior and real-world constraints. Always state whether a prediction is interpolation or extrapolation, and assess its reliability.",
+                "**Exit Ticket:** A model predicts the percentage of seats filled on a train with $P(t)=68+4t$. The data cover years 0 through 5. Predict the percentage in year 9. Classify the prediction and explain whether the model is useful at that time.\n\n**Lesson Summary.** Compare each input with the observed range. Check residuals, the context and any physical limits before using a prediction. Interpolation alone does not guarantee accuracy.",
             },
           },
         ],

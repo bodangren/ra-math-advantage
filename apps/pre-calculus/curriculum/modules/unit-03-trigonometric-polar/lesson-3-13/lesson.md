@@ -8,33 +8,35 @@ AP Exam: assessed-on-ap-exam
 
 ### Section: text
 
-A ship is 5 miles from a harbor at an angle of $\pi/3$ from due east. You could describe this as the rectangular point $(2.5, 4.33)$, but that obscures the natural description: 5 miles, angle $\pi/3$. A polar coordinate system uses distance and angle directly. How do you convert between these two systems, and why can a single point have infinitely many polar representations?
+A ship is 5 miles from a harbor at an angle of $\pi/3$ counterclockwise from due east. You could describe this approximately as the rectangular point $(2.5, 4.33)$ in miles, but that obscures the natural description: 5 miles, angle $\pi/3$. A polar coordinate system uses distance and angle directly. How do you convert between these two systems, and why can a single point have infinitely many polar representations?
 
 ## Vocabulary
 
 ### Section: text
 
-- **Polar coordinates** $(r, \theta)$: A point defined by radius $r$ (distance from origin) and angle $\theta$ (in standard position). The same point has many representations.
-- **Rectangular coordinates** $(x, y)$: The familiar Cartesian system. Connected to polar by $x = rcos(\theta)$, $y = rsin(\theta)$.
-- **Polar-to-rectangular formulas**: $x = rcos(\theta)$, $y = rsin(\theta)$.
-- **Rectangular-to-polar formulas**: $r^2 = x^2 + y^2$, $\tan(\theta) = y/x$.
-- **Polar form of a complex number**: $r(\cos(\theta) + i \sin(\theta)$ where $(r, \theta)$ are the polar coordinates of $(a, b)$ for $a + bi$.
+- **Polar coordinates** $(r,\theta)$ use a signed radius and an angle. The distance from the origin is $|r|$.
+- **Rectangular coordinates** $(x, y)$: The familiar Cartesian system. Connected to polar by $x = r\cos(\theta)$, $y = r\sin(\theta)$.
+- **Polar-to-rectangular formulas**: $x = r\cos(\theta)$, $y = r\sin(\theta)$.
+- **Rectangular-to-polar formulas**: $r^2 = x^2 + y^2$, $\tan(\theta) = y/x$ when $x\ne0$.
+- **Polar form of a complex number**: $r(\cos(\theta) + i \sin(\theta))$ where $(r, \theta)$ are the polar coordinates of $(a, b)$ for $a + bi$.
 
 ## Learn
 
 ### Section: text
 
-In polar coordinates, a point $A$ is defined by $(r, \theta)$ where $r$ is the radius of the circle on which $A$ lies and $\theta$ is the angle in standard position whose terminal ray includes $A$.
+For $r>0$, plot the point $r$ units from the origin on the ray at angle $\theta$. For $r<0$, plot it $|r|$ units from the origin in direction $\theta+\pi$. When $r=0$, every angle represents the origin.
 
 **Key insight**: The same point can be represented many different ways. The point $(5, \pi/2)$ can also be written as $(5, 5\pi/2)$, $(-5, 3\pi/2)$, or $(-5, -\pi/2)$.
 
 **Conversion formulas:**
 
 Polar to rectangular:
-$$x = rcos(\theta), \quad y = rsin(\theta)$$
+$$x = r\cos(\theta), \quad y = r\sin(\theta)$$
 
 Rectangular to polar:
-$$r^2 = x^2 + y^2, \quad \tan(\theta) = \frac{y}{x}$$
+$$r^2 = x^2 + y^2, \quad \tan(\theta) = \frac{y}{x}\quad (x\ne0)$$
+
+For $r>0$, use $\pi/2$ on the positive vertical axis and $3\pi/2$ on the negative vertical axis.
 
 **Tip**: Always sketch the point first and check that your answer makes sense. When computing $\theta$ from $\tan(\theta) = y/x$, check the quadrant — $\arctan$ only gives angles in $(-\pi/2, \pi/2)$.
 
@@ -93,12 +95,12 @@ $$r^2 = x^2 + y^2, \quad \tan(\theta) = \frac{y}{x}$$
 ### Section: text
 
 **Problem 1:** Convert to rectangular:
-- $(2, \pi)$
-- $(7, -\pi/2)$
+- $(4, 2\pi/3)$
+- $(-6, \pi/6)$
 
 **Problem 2:** Convert to polar (give $r > 0$ and $0 \leq \theta < 2\pi$):
-- $(2, -2)$
-- $(-1, \sqrt{3})$
+- $(3, -3\sqrt{3})$
+- $(-4, 4)$
 
 **Problem 3:** Write the complex number $3 + 2i$ in polar form $r(\cos(\theta) + i \sin(\theta))$.
 
@@ -112,4 +114,4 @@ $$r^2 = x^2 + y^2, \quad \tan(\theta) = \frac{y}{x}$$
 
 **Exit Ticket:** Convert $(5, \pi/3)$ to rectangular coordinates. Convert $(-3, 3)$ to polar coordinates.
 
-**Lesson Summary:** Polar coordinates $(r, \theta)$ describe points by distance and angle. Conversion uses $x = rcos(\theta)$, $y = rsin(\theta)$ for polar-to-rectangular and $r^2 = x^2 + y^2$, $\tan(\theta) = y/x$ for rectangular-to-polar. A single point has infinitely many polar representations. When converting, always sketch the point and verify the quadrant. Complex numbers connect naturally: $a + bi \rightarrow r(\cos(\theta) + i \sin(\theta))$.
+**Lesson Summary:** Use $x=r\cos\theta$ and $y=r\sin\theta$ to convert to rectangular coordinates. The distance is $|r|$. Use the signs of both coordinates to choose the angle. The same conversions apply to complex numbers.

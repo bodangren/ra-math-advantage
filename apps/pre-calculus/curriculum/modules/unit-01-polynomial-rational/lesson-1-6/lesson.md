@@ -15,7 +15,7 @@ As $x$ gets very large — say $x = 1000$ or $x = 1{,}000{,}000$ — what happen
 ### Section: text
 
 - **End behavior**: How a function behaves as $x$ moves infinitely to the right ($x \to \infty$) and infinitely to the left ($x \to -\infty$).
-- **Limit notation**: lim(x to infty) f(x) and lim(x to -infty) f(x) describe the output values that $f$ approaches.
+- **Limit notation**: $\lim_{x\to \infty} f(x)$ and $\lim_{x\to -\infty} f(x)$ describe the output values that $f$ approaches.
 - **Without bound**: Moving infinitely far in the positive or negative direction.
 - **Leading term**: The term $a_n x^n$ — the only term that matters for end behavior.
 
@@ -23,11 +23,11 @@ As $x$ gets very large — say $x = 1000$ or $x = 1{,}000{,}000$ — what happen
 
 ### Section: text
 
-The end behavior of a polynomial is determined entirely by its **leading term** $a_n x^n$.
+For a nonconstant polynomial, the leading term $a_n x^n$ determines end behavior. A constant polynomial keeps its value at both ends.
 
 **Step 1 — Determine the RIGHT side** (as $x \to \infty$):
-- If the leading coefficient is **positive**: the right end goes **up** — lim(x to infty) f(x) = infty.
-- If the leading coefficient is **negative**: the right end goes **down** — lim(x to infty) f(x) = -infty.
+- If the leading coefficient is **positive**: the right end goes **up** — $\lim_{x\to \infty} f(x) = \infty$.
+- If the leading coefficient is **negative**: the right end goes **down** — $\lim_{x\to \infty} f(x) = -\infty$.
 
 **Step 2 — Determine the LEFT side** (as $x \to -\infty$):
 - If the degree is **even**: the left end goes in the **same direction** as the right.
@@ -51,22 +51,22 @@ The end behavior of a polynomial is determined entirely by its **leading term** 
 **Example 1:** Determine end behavior and write limit statements.
 
 a) $f(x) = 4x^5$ → Leading term: $4x^5$. Odd degree, positive LC.
-   - Right: up. lim(x to infty) f(x) = infty.
-   - Left: down (opposite). lim(x to -infty) f(x) = -infty.
+   - Right: up. $\lim_{x\to \infty} f(x) = \infty$.
+   - Left: down (opposite). $\lim_{x\to -\infty} f(x) = -\infty$.
 
 b) $g(x) = \frac{1}{2}x^4$ → Even degree, positive LC.
-   - Right: up. lim(x to infty) g(x) = infty.
-   - Left: up (same direction). lim(x to -infty) g(x) = infty.
+   - Right: up. $\lim_{x\to \infty} g(x) = \infty$.
+   - Left: up (same direction). $\lim_{x\to -\infty} g(x) = \infty$.
 
 c) $y = -2(x+3)^6$ → Leading term: $-2x^6$. Even degree, negative LC.
-   - Right: down. lim(x to infty) y = -infty.
-   - Left: down (same). lim(x to -infty) y = -infty.
+   - Right: down. $\lim_{x\to \infty} y = -\infty$.
+   - Left: down (same). $\lim_{x\to -\infty} y = -\infty$.
 
 **Example 2:** The leading term may be hidden.
 
 a) $h(x) = 3 - x^5 = -x^5 + 3$ → Leading term: $-x^5$. Odd, negative.
    - Right: down. Left: up.
-   - lim(x to infty) h(x) = -infty, lim(x to -infty) h(x) = infty.
+   - $\lim_{x\to \infty} h(x) = -\infty$, $\lim_{x\to -\infty} h(x) = \infty$.
 
 b) $k(x) = 8x^2 + 4 - x^5$ → Leading term: $-x^5$. Odd, negative.
    - Right: down. Left: up.
@@ -76,7 +76,7 @@ c) $m(x) = 2x(x - 1)(6 - x)$ → Multiply leading terms: $2x \cdot x \cdot (-x) 
 
 **Example 3:** Write limit statements for $f(x) = -3x^4 + x - 7$.
 - Even degree, negative LC → both ends down.
-- lim(x to -infty) f(x) = -infty, lim(x to infty) f(x) = -infty.
+- $\lim_{x\to -\infty} f(x) = -\infty$, $\lim_{x\to \infty} f(x) = -\infty$.
 
 ## Guided Practice
 
@@ -86,7 +86,7 @@ c) $m(x) = 2x(x - 1)(6 - x)$ → Multiply leading terms: $2x \cdot x \cdot (-x) 
 
 **Hint:** Leading term is $-2x^4$. Even degree, negative LC — both ends go down.
 
-**Problem 2:** Sketch a polynomial where lim(x to -infty) f(x) = -infty and lim(x to infty) f(x) = infty.
+**Problem 2:** Sketch a polynomial where $\lim_{x\to -\infty} f(x) = -\infty$ and $\lim_{x\to \infty} f(x) = \infty$.
 
 **Hint:** This requires an odd degree with positive LC — shape is similar to $x^3$.
 
@@ -96,7 +96,7 @@ c) $m(x) = 2x(x - 1)(6 - x)$ → Multiply leading terms: $2x \cdot x \cdot (-x) 
 
 **Problem 1:** Determine end behavior and write limit statements for $f(x) = -4x^3 + 2x - 1$.
 
-**Problem 2:** $k(x) = 8x^2 + 4 - x^5$. Find the leading term, determine end behavior, and write limit statements.
+**Problem 2:** Let $k(x) = 6x^2 + 9 - 2x^7$. Find the leading term, determine end behavior, and write limit statements.
 
 **Problem 3:** Match the four graph descriptions to the four equations.
 
@@ -111,6 +111,6 @@ Equations: $y=-2x^3+x$, $y=3x^4-1$, $y=x^5-2x$, and $y=-x^6+4$.
 
 ### Section: text
 
-**Exit Ticket:** Write limit statements for $g(x) = -2x^4 + x - 3$.
+**Exit Ticket:** Write both end behavior limits for $p(x) = 4x - 7 + 3x^6$. Explain how the leading term determines both limits.
 
-**Lesson Summary:** End behavior is controlled entirely by the leading term. Start with the right side: positive LC means up, negative LC means down. Then determine the left side using the degree: even means same direction, odd means opposite. Write end behavior using limit notation: lim(x to infty) and lim(x to -infty).
+**Lesson Summary.** For a nonconstant polynomial, the leading term determines the end behavior. The sign of its coefficient determines the right end. The left end follows the same direction for even degrees and the opposite direction for odd degrees. Write a limit for each end.

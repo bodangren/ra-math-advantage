@@ -32,7 +32,7 @@ Consider $f(x) = (x² - 4) / (x - 2)$. Factor the numerator: $(x - 2)(x + 2) / (
 
 | Feature | Hole | Vertical Asymptote |
 |---|---|---|
-| Denominator factor | Cancels with numerator | Does **not** cancel |
+| Denominator factor | Cancels completely | Remains after all cancellation |
 | Limit behavior | Both sides equal (finite) | Sides diverge to $±∞$ |
 | Graph | Missing point | Graph shoots to infinity |
 
@@ -48,14 +48,12 @@ For $g(x) = (x - 3)(x + 2) / (x - 1)$: no cancellation → VA at $x = 1$. Limits
 
 Factor and cancel $(x + 3)$: simplified form is $(x - 2) / (x - 5)$.
 
-- $x = -3$: factor canceled → **hole**. Evaluate simplified form: $f(-3) = (-5) / (-8) = 5/8$. Hole at $(-3, 5/8)$.
+- At $x=-3$, the original rule is undefined. The reduced rule gives $(-5)/(-8)=5/8$. Draw an open circle at $(-3,5/8)$.
 - $x = 5$: factor remains in denominator → **VA at $x = 5$**.
 
 **Example 2:** Classify denominator zeros for $y = (x + 1)(x - 2)² / ((x - 2)(x + 1)²)$.
 
-Cancel one $(x - 2)$ and one $(x + 1)$: simplified form is $(x + 1)(x - 2) / (x + 1)$... wait, let's recount.
-
-After canceling: $(x - 2) / (x + 1)$.
+Cancel one factor of $x-2$ and one factor of $x+1$. The reduced expression is $(x-2)/(x+1)$ for $x\ne 2,-1$.
 
 - $x = 2$: factor fully canceled → **hole**. Simplified value: $(0) / (3)$ = 0. Hole at $(2, 0)$.
 - $x = -1$: $(x + 1)$ remains in denominator → **VA at $x = -1$**.
@@ -94,4 +92,4 @@ $f(x) = (x - 3) / ((x - 3)(x - 1)(x + 4))$
 
 **Exit Ticket:** Classify each: $f(x) = (x - 3)(x + 1) / (x - 3)$ has a ___ at $x = \underline{\phantom{000}}$. $g(x) = (x + 2) / (x - 3)$ has a ___ at $x = \underline{\phantom{000}}$.
 
-**Lesson Summary:** Holes and vertical asymptotes both arise from denominator zeros, but they behave differently. A hole occurs when a factor cancels — both sides approach the same finite value. A VA occurs when a factor remains — the function diverges to $±∞$. Always factor completely and cancel before classifying.
+**Lesson Summary.** Record excluded inputs first. A hole occurs if the denominator factor cancels completely. If a denominator factor remains after simplification, the graph has a vertical asymptote at its real zero.

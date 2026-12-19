@@ -8,7 +8,7 @@ import {
 } from "./_generated/server";
 import type { Id } from "./_generated/dataModel";
 import { rationalReview } from "./schema";
-import { topic18IndependentMarkdown } from "./seed/seed_lesson_1_8";
+import { lesson1_8Version, topic18IndependentMarkdown } from "./seed/seed_lesson_1_8";
 import {
   PRECALCULUS_PILOT_NODE_ID,
   PRECALCULUS_TOPIC_11_SOURCE_ACTIVITY_ID,
@@ -257,7 +257,12 @@ async function currentRationalPhase(ctx: QueryCtx | MutationCtx) {
   const [lesson] = lessons;
   if (lessons.length !== 1 || lesson?.slug !== "1-8-rational-functions-zeros") return null;
   const version = await publishedVersion(ctx, lesson._id);
-  if (version?.version !== 2 || version.title !== "Rational Functions and Zeros") return null;
+  if (
+    !version ||
+    (version.version !== 2 && version.version !== lesson1_8Version) ||
+    version.title !== "Rational Functions and Zeros"
+  )
+    return null;
   const phases = await ctx.db
     .query("phase_versions")
     .withIndex("by_lesson_version_and_phase", (q) =>
@@ -452,6 +457,7 @@ export const getTeacherResponses = internalQuery({
         createdAt: v.number(),
         response: v.string(),
         lessonTitle: v.string(),
+        topic: v.union(v.string(), v.null()),
         phaseTitle: v.string(),
         version: v.union(v.number(), v.null()),
         prompts: v.array(v.string()),
@@ -498,6 +504,7 @@ export const getTeacherResponses = internalQuery({
         page.map(async (row) => {
           const phase = await ctx.db.get("phase_versions", row.phaseId);
           const version = phase ? await ctx.db.get("lesson_versions", phase.lessonVersionId) : null;
+          const lesson = version ? await ctx.db.get("lessons", version.lessonId) : null;
           const sections = await ctx.db
             .query("phase_sections")
             .withIndex("by_phase_version_and_sequence", (q) => q.eq("phaseVersionId", row.phaseId))
@@ -507,6 +514,7 @@ export const getTeacherResponses = internalQuery({
             createdAt: row.createdAt,
             response: row.response,
             lessonTitle: version?.title ?? "Lesson",
+            topic: lesson ? `${lesson.unitNumber}.${lesson.orderIndex}` : null,
             phaseTitle: phase?.title ?? "Lesson phase",
             version: version?.version ?? null,
             prompts: sections.flatMap((section) =>

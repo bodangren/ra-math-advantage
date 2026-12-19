@@ -75,6 +75,12 @@ async function fixture() {
   };
 }
 
+it.each([2, 3])("recognizes the unchanged Independent question in edition %i", async (edition) => {
+  const { rows, latest, eligible, lessonVersionId } = await fixture();
+  rows.lesson_versions!.find((row) => row._id === lessonVersionId)!.version = edition;
+  expect(await eligible()).toEqual([latest]);
+});
+
 it("offers the latest Topic 1.8 response only, even across pages of other work", async () => {
   const { write, eligible, latest } = await fixture();
   for (let n = 0; n < 18; n++) await write("phase");
@@ -87,7 +93,7 @@ it.each(["restrictions", "cancellation", "zeros"])(
   "saves %s on just the newest Independent response and clears it on an ordinary regrade",
   async (rationalReview) => {
     const { rows, phase, older, latest, grade, student, eligible, lessonId } = await fixture();
-    rows.lesson_versions!.push({ _id: "draft", lessonId, version: 3, status: "draft" });
+    rows.lesson_versions!.push({ _id: "draft", lessonId, version: 4, status: "draft" });
     expect(await eligible()).toEqual([latest]);
     await grade({ rationalReview });
     const phases = await student();
@@ -126,6 +132,7 @@ it.each([
   "draft",
   "new publication",
   "duplicate version",
+  "unrecognized edition",
   "wrong slug",
   "wrong phase",
   "edited problem",
@@ -137,7 +144,8 @@ it.each([
   const version = rows.lesson_versions!.find((v) => v._id === lessonVersionId)!;
   if (change === "draft") version.status = "draft";
   if (change === "new publication")
-    rows.lesson_versions!.push({ _id: "replacement", lessonId, version: 3, status: "published" });
+    rows.lesson_versions!.push({ _id: "replacement", lessonId, version: 4, status: "published" });
+  if (change === "unrecognized edition") version.version = 4;
   if (change === "duplicate version") rows.lesson_versions!.push({ ...version, _id: "duplicate" });
   if (change === "wrong slug")
     rows.lessons!.find((l) => l._id === lessonId)!.slug = "another-lesson";

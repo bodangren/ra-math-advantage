@@ -2,6 +2,9 @@ import { upsertLessonPhases } from "./lesson_phases";
 import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 
+export const lesson3_15Slug = "3-15-polar-representations";
+export const lesson3_15Version = 3;
+
 interface SeedLesson3_15Result {
   lessonId: Id<"lessons">;
   lessonVersionId: Id<"lesson_versions">;
@@ -13,7 +16,7 @@ export const seedLesson3_15 = internalMutation({
   args: {},
   handler: async (ctx): Promise<SeedLesson3_15Result> => {
     const now = Date.now();
-    const lessonSlug = "3-15-polar-representations";
+    const lessonSlug = lesson3_15Slug;
 
     const existingLesson = await ctx.db
       .query("lessons")
@@ -34,14 +37,16 @@ export const seedLesson3_15 = internalMutation({
 
     const existingLessonVersion = await ctx.db
       .query("lesson_versions")
-      .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lessonId).eq("version", 2))
+      .withIndex("by_lesson_and_version", (q) =>
+        q.eq("lessonId", lessonId).eq("version", lesson3_15Version),
+      )
       .first();
 
     const lessonVersionId: Id<"lesson_versions"> = existingLessonVersion
       ? existingLessonVersion._id
       : await ctx.db.insert("lesson_versions", {
           lessonId,
-          version: 2,
+          version: lesson3_15Version,
           title: "Rates of Change in Polar Functions",
           description: "AP Precalculus Topic 3.15: Rates of Change in Polar Functions",
           status: "published",
@@ -76,7 +81,7 @@ export const seedLesson3_15 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "- **Signed radius**: $r$ can be positive or negative. When $r < 0$, the point plots in the opposite direction from $\\theta$, but the **distance** from the origin is $|r|$.\n- **Distance-from-origin behavior**: Determined by both the sign and the monotonicity (increasing/decreasing) of $r$.\n- **Average rate of change**: $\\frac{f(b) - f(a)}{b - a}$ over the interval $[a, b]$ — the rate at which $r$ changes per radian of $\\theta$.\n- **Relative extremum**: Where $r$ changes from increasing to decreasing (relative max) or decreasing to increasing (relative min), corresponding to a point farthest from or closest to the origin.",
+                "- **Signed radius**: $r$ can be positive or negative. When $r < 0$, the point plots in the opposite direction from $\\theta$, but the **distance** from the origin is $|r|$.\n- **Distance-from-origin behavior**: Determined by both the sign and the monotonicity (increasing/decreasing) of $r$.\n- **Average rate of change**: $\\frac{f(b) - f(a)}{b - a}$ over the interval $[a, b]$ — the rate at which $r$ changes per radian of $\\theta$.\n- A **relative extremum** is a maximum or minimum compared with nearby values. Distinguish a relative extremum of $r$ from one of $|r|$.",
             },
           },
         ],
@@ -92,7 +97,7 @@ export const seedLesson3_15 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "Given a polar function $r = f(\\theta)$, the value $r$ is a **signed radius**. The actual distance from the origin is $|r|$. This means the sign of $r$ affects how we interpret increasing and decreasing behavior:\n\n| $r$ behavior | Distance to origin |\n|---|---|\n| $r$ positive and increasing | Distance increasing |\n| $r$ positive and decreasing | Distance decreasing |\n| $r$ negative and increasing | Distance **decreasing** |\n| $r$ negative and decreasing | Distance **increasing** |\n\nThe key insight: when $r$ is negative, increasing $r$ means moving *toward* zero (closer to the origin), and decreasing $r$ means moving *away from* zero (farther from the origin).\n\n**Relative extrema**: If $r$ changes from increasing to decreasing (or vice versa), the function has a relative extremum — a point closest to or farthest from the origin.\n\n**Average rate of change** of $r$ with respect to $\\theta$ over $[a, b]$:\n\n$$\\frac{f(b) - f(a)}{b - a}$$\n\nThis measures the rate at which the radius changes per radian. It can estimate $f(\\theta)$ within the interval using point-slope form: $r - r_1 = \\text{(avg rate)}(\\theta - \\theta_1)$.\n\n**AP exam tip**: It often helps to sketch $r = f(\\theta)$ in rectangular coordinates (with $\\theta$ on the horizontal axis and $r$ on the vertical axis) to visualize sign and monotonicity.",
+                "Given a polar function $r = f(\\theta)$, the value $r$ is a **signed radius**. The actual distance from the origin is $|r|$. This means the sign of $r$ affects how we interpret increasing and decreasing behavior:\n\n| $r$ behavior | Distance to origin |\n|---|---|\n| $r$ positive and increasing | Distance increasing |\n| $r$ positive and decreasing | Distance decreasing |\n| $r$ negative and increasing | Distance **decreasing** |\n| $r$ negative and decreasing | Distance **increasing** |\n\nThe key insight: when $r$ is negative, increasing $r$ means moving *toward* zero (closer to the origin), and decreasing $r$ means moving *away from* zero (farther from the origin).\n\n**Relative extrema.** For a continuous polar function, a change from increasing to decreasing gives a local maximum of $r$. If $r$ is negative nearby, this gives a local minimum of distance. At a zero of $r$, the distance is zero even if $r$ keeps increasing.\n\n**Average rate of change** of $r$ with respect to $\\theta$ over $[a, b]$:\n\n$$\\frac{f(b) - f(a)}{b - a}$$\n\nThis measures the rate at which the radius changes per radian. It can estimate $f(\\theta)$ within the interval using point-slope form: $r - r_1 = \\text{(avg rate)}(\\theta - \\theta_1)$.\n\n**AP exam tip**: It often helps to sketch $r = f(\\theta)$ in rectangular coordinates (with $\\theta$ on the horizontal axis and $r$ on the vertical axis) to visualize sign and monotonicity.",
             },
           },
         ],
@@ -140,7 +145,7 @@ export const seedLesson3_15 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** For a polar function $r = f(\\theta)$, complete the table:\n\n| Interval | $r$ positive/negative? | $r$ increasing/decreasing? | Distance behavior |\n|---|---|---|---|\n| $[0, \\pi/4]$ | positive | increasing | ? |\n| $[\\pi/4, \\pi/2]$ | positive | decreasing | ? |\n| $[\\pi/2, 3\\pi/4]$ | negative | increasing | ? |\n| $[3\\pi/4, \\pi]$ | negative | decreasing | ? |\n\n**Problem 2:** A polar function has $f(\\pi/8) = 4$ and $f(\\pi/4) = 7$. Estimate $f(3\\pi/16)$ using the average rate of change.\n\n**Problem 3:** On which interval is the average rate of change least: $[0, \\pi/3]$, $[\\pi/3, 2\\pi/3]$, $[2\\pi/3, \\pi]$? Given $f(0) = 6$, $f(\\pi/3) = 3$, $f(2\\pi/3) = -1$, $f(\\pi) = -4$.\n\n**Hint:** Compute the average rate of change for each interval and compare.",
+                "**Problem 1:** For each independent case, state whether the distance from the origin increases or decreases. Use the given signs on the open intervals.\n\n| Interval | $r$ positive/negative? | $r$ increasing/decreasing? | Distance behavior |\n|---|---|---|---|\n| $(0, \\pi/4)$ | positive | increasing | ? |\n| $(\\pi/4, \\pi/2)$ | positive | decreasing | ? |\n| $(\\pi/2, 3\\pi/4)$ | negative | increasing | ? |\n| $(3\\pi/4, \\pi)$ | negative | decreasing | ? |\n\n**Problem 2:** A polar function has $f(\\pi/8) = 4$ and $f(\\pi/4) = 7$. Estimate $f(3\\pi/16)$ using the average rate of change.\n\n**Problem 3:** On which interval is the average rate of change least: $[0, \\pi/3]$, $[\\pi/3, 2\\pi/3]$, $[2\\pi/3, \\pi]$? Given $f(0) = 6$, $f(\\pi/3) = 3$, $f(2\\pi/3) = -1$, $f(\\pi) = -4$.\n\n**Hint:** Compute the average rate of change for each interval and compare.",
             },
           },
         ],
@@ -156,7 +161,7 @@ export const seedLesson3_15 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Exit Ticket:** For a polar function, $r = 2$ when $\\theta = 0$ and $r = 5$ when $\\theta = \\pi/4$. What is the average rate of change? Estimate $r$ when $\\theta = \\pi/8$.\n\n**Lesson Summary:** The signed radius $r$ can be positive or negative, which reverses the distance interpretation when $r < 0$. When $r$ is negative and increasing, the distance from the origin is actually decreasing. The average rate of change $\\frac{f(b) - f(a)}{b - a}$ measures how fast the radius changes per radian and enables estimation via point-slope form. Sketching $r = f(\\theta)$ in rectangular coordinates helps visualize sign and monotonicity behavior.",
+                "**Exit Ticket:** For a polar function, $r = 2$ when $\\theta = 0$ and $r = 5$ when $\\theta = \\pi/4$. What is the average rate of change of $r$ per radian? Use this rate to estimate $r$ when $\\theta = \\pi/8$.\n\n**Lesson Summary:** The signed radius $r$ can be positive or negative, which reverses the distance interpretation when $r < 0$. When $r$ is negative and increasing, the distance from the origin is actually decreasing. The average rate of change $\\frac{f(b) - f(a)}{b - a}$ measures how fast the radius changes per radian and enables estimation via point-slope form. Sketching $r = f(\\theta)$ in rectangular coordinates helps visualize sign and monotonicity behavior.",
             },
           },
         ],

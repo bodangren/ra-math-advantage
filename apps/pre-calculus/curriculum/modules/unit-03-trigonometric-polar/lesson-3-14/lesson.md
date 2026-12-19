@@ -15,9 +15,9 @@ In rectangular coordinates, $y = 3\sin(3x)$ produces a wave. But in polar coordi
 ### Section: text
 
 - **Polar function** $r = f(\theta)$: The input is $\theta$ (angle), the output is $r$ (signed radius). The graph is traced in the polar coordinate system.
-- **Rose curve**: A polar graph of $r = a \sin(n\theta)$ or $r = a \cos(n\theta)$. Has $n$ petals if $n$ is odd, $2n$ petals if $n$ is even.
-- **Limaçon**: A polar graph of $r = a + bsin(\theta)$ or $r = a + bcos(\theta)$. May have an inner loop, a dimple, or be convex depending on $|a|$ vs $|b|$.
-- **Domain restriction**: Limiting $\theta$ to a sub-interval of $[0, 2\pi]$ — only part of the full polar graph is drawn.
+- **Rose curve**: A polar graph of $r = a \sin(n\theta)$ or $r = a \cos(n\theta)$. For $a\ne0$ and a positive integer $n$, it has $n$ petals if $n$ is odd, $2n$ petals if $n$ is even.
+- **Limaçon**: A polar graph of $r = a + b\sin(\theta)$ or $r = a + b\cos(\theta)$. May have an inner loop, a dimple, or be convex depending on $|a|$ vs $|b|$.
+- **Domain restriction.** A smaller interval for $\theta$ can omit parts of the graph. A curve can also trace the same points more than once.
 
 ## Learn
 
@@ -25,17 +25,17 @@ In rectangular coordinates, $y = 3\sin(3x)$ produces a wave. But in polar coordi
 
 For polar functions, $\theta$ is the independent variable and $r$ is the dependent variable. The graph of $r = f(\theta)$ is drawn by plotting points $(r, \theta)$ in the polar system.
 
-**Key AP exam fact**: Polar functions appear **only in multiple choice** on the AP Precalculus exam. You will **not** be asked to sketch by hand. The strategy is to **evaluate at several $\theta$ values** and match to a graph.
+**Graph check.** Evaluate $r$ at several angles. Plot each point with its signed radius. Track the order of the points as $\theta$ increases.
 
-**Common polar curve types:**
+**Common polar curve types.** For roses take $a\ne0$ and a positive integer $n$. For the limaçons below take $a\ne0$ and $b\ne0$.
 - **Rose curves** $r = a \sin(n\theta)$ or $r = a \cos(n\theta)$: $n$ petals if $n$ is odd, $2n$ petals if $n$ is even
-- **Limaçons** $r = a + bsin(\theta)$: inner loop if $|b| > |a|$, a cardioid if $|b| = |a|$, a dimple if $|b| < |a| < 2|b|$, convex if $|a| ≥ 2|b|$
+- **Limaçons** $r = a + b\sin(\theta)$: inner loop if $|b| > |a|$, a cardioid if $|b| = |a|$, a dimple if $|b| < |a| < 2|b|$, convex if $|a| ≥ 2|b|$
 - **Circles** $r = a$: constant radius
 - **Spirals** $r = \theta$: radius grows with angle
 
 **Negative $r$**: When $r < 0$, the point plots in the **opposite direction** — on the ray through the origin in the direction of $\theta + \pi$.
 
-**Domain restriction**: If the domain is restricted to a sub-interval, only a **portion** of the full curve appears. Matching requires evaluating at endpoints and key interior points.
+**Domain restriction**: If the domain is restricted to a sub-interval, some parts of the curve may be absent. Matching requires evaluating at endpoints and key interior points.
 
 **Symmetry**: Polar functions commonly display symmetry about the polar axis, the line $\theta = \pi/2$, or the origin.
 
@@ -49,17 +49,17 @@ For polar functions, $\theta$ is the independent variable and $r$ is the depende
 - $n = 3$ is odd, so the rose has **3 petals**.
 - Maximum $r = 3$ when $\sin(3\theta) = 1$, i.e., $3\theta = \pi/2 \rightarrow \theta = \pi/6$.
 
-**Example 2:** A graph shows a rose with 8 petals. Which equation fits?
+**Example 2:** A rose has eight petals. Give two possible equations. How can the position of a petal tip help you choose between them?
 
 **Solution:**
 - 8 petals means $2n = 8$, so $n = 4$ (even).
 - Equation: $r = a\sin(4\theta)$ or $r = a\cos(4\theta)$ for some amplitude $a$.
-- Evaluate at $\theta = 0$ to distinguish sin vs cos: $a\cos(0) = a$ (nonzero), $a\sin(0) = 0$.
+- Take $a>0$. The cosine rose has a tip at $(a,0)$ in rectangular coordinates. The sine rose has no tip on the horizontal axis.
 
-**Example 3:** The graph is a limaçon with an inner loop. Which could be $f(\theta)$?
+**Example 3:** Give two equations for limaçons with inner loops. Give one equation for a limaçon without an inner loop.
 
 **Solution:**
-- Inner loop means $|b| > |a|$ in $r = a + bsin(\theta)$.
+- Inner loop means $|b| > |a|$ in $r = a + b\sin(\theta)$.
 - Options like $2 + 4\sin(\theta)$ or $2 - 4\sin(\theta)$ qualify; $4 + 2\sin(\theta)$ does not (no loop).
 - Check whether the loop is on the positive or negative axis by evaluating at $\theta = \pi/2$.
 
@@ -83,7 +83,7 @@ For polar functions, $\theta$ is the independent variable and $r$ is the depende
 
 **Hint:** Is $n = 4$ odd or even?
 
-**Problem 3:** A graph shows a cardioid (limaçon with no inner loop) with the loop on the positive $x$-axis. Which fits: $2 + 2\cos(\theta)$ or $2 - 2\cos(\theta)$?
+**Problem 3:** A cardioid has a cusp at the origin and its farthest point on the positive $x$-axis. Which equation fits, $2 + 2\cos(\theta)$ or $2 - 2\cos(\theta)$?
 
 **Hint:** Evaluate both at $\theta = 0$ and $\theta = \pi$.
 
@@ -107,6 +107,6 @@ For polar functions, $\theta$ is the independent variable and $r$ is the depende
 
 ### Section: text
 
-**Exit Ticket:** The graph of $r = a\cos(3\theta)$ for $0 \leq \theta \leq 2\pi$ is a rose with how many petals? How does changing to $a\sin(3\theta)$ affect the graph?
+**Exit Ticket:** Let $a>0$. The graph of $r = a\cos(3\theta)$ for $0 \leq \theta \leq 2\pi$ is a rose with how many petals? How does changing to $a\sin(3\theta)$ affect the graph?
 
-**Lesson Summary:** Polar functions map $\theta$ to $r$. Rose curves $r = a\sin(n\theta)$ or $a\cos(n\theta)$ have $n$ or $2n$ petals. Limaçons $r = a + bsin(\theta)$ may loop, dimple, or bulge. On the AP exam, evaluate at key angles to match equations to graphs — you never need to sketch from scratch. Domain restrictions show only a portion of the full curve. Negative $r$ values plot in the opposite direction.
+**Lesson Summary:** Use the signs and zeros of the radius to trace polar curves. For a rose with positive integer $n$, count $n$ petals for odd $n$ and $2n$ petals for even $n$. Check endpoints and interior points when the domain is restricted.

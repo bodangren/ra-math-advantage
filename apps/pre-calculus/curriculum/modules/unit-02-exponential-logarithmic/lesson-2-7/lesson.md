@@ -84,9 +84,9 @@ c) Find $f(g(x))$.
 
 **Hint:** For (b), compute $h(0) = 3(2)^0 = 3$, then $h(3) = 3(2)^3$.
 
-**Problem 2:** Let $k(x) = 3 - 2x$. Find $(f \circ g \circ k)(1)$.
+**Problem 2:** Use $f$ and $g$ from Problem 1. Let $k(x) = 3 - 2x$. Find $(f \circ g \circ k)(2)$.
 
-**Hint:** Start with $k(1)$, then $g$ of that result, then $f$.
+**Hint:** Start with $k(2)$, then $g$ of that result, then $f$.
 
 ## Independent Practice
 
@@ -102,12 +102,12 @@ c) Find $f(f(-1))$.
 
 **Problem 2:** Find $(g \circ f)(x)$ where $f(x) = 4x - 5$ and $g(x) = x^2 - 2x + 4$.
 
-**Problem 3:** A table gives $f$: 1 \to 3, 3 \to 5, 5 \to 7. A graph shows $g(1) = 3$, $g(3) = 1$, $g(5) = 3$. Find $f(g(3))$ and $g(f(3))$.
+**Problem 3:** Use $f(1)=3$, $f(3)=5$, $f(5)=7$, $g(1)=3$, $g(3)=1$ and $g(5)=1$. Find $f(g(3))$ and $g(f(3))$.
 
 ## Reflection
 
 ### Section: text
 
-**Exit Ticket:** Let $f(x) = 3x - 5$ and $g(x) = 2x + 1$. Find $f(g(x))$.
+**Exit Ticket:** Let $f(x)=5-2x$ and $g(x)=3x+4$. Find $f(g(x))$. Check your expression at $x=0$.
 
 **Lesson Summary:** Function composition chains operations — the output of one function becomes the input of another. The notation $f(g(x))$ and $(f \circ g)(x)$ are equivalent. Always work inside-out: evaluate the inner function first. Order matters — $f(g(x))$ and $g(f(x))$ generally produce different results. Composition works across all representations: equations, graphs, tables, and piecewise functions.

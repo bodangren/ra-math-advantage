@@ -26,6 +26,9 @@ import {
   generateTopic13RatePatternClassificationOutput,
 } from "@math-platform/math-content/knowledge-space";
 
+export const lesson1_3Slug = "1-3-rates-of-change-linear-quadratic";
+export const lesson1_3Version = 3;
+
 interface SeedLesson1_3Result {
   lessonId: Id<"lessons">;
   lessonVersionId: Id<"lesson_versions">;
@@ -37,7 +40,7 @@ export const seedLesson1_3 = internalMutation({
   args: {},
   handler: async (ctx): Promise<SeedLesson1_3Result> => {
     const now = Date.now();
-    const lessonSlug = "1-3-rates-of-change-linear-quadratic";
+    const lessonSlug = lesson1_3Slug;
 
     const existingLesson = await ctx.db
       .query("lessons")
@@ -59,14 +62,16 @@ export const seedLesson1_3 = internalMutation({
 
     const existingLessonVersion = await ctx.db
       .query("lesson_versions")
-      .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lessonId).eq("version", 2))
+      .withIndex("by_lesson_and_version", (q) =>
+        q.eq("lessonId", lessonId).eq("version", lesson1_3Version),
+      )
       .first();
 
     const lessonVersionId: Id<"lesson_versions"> = existingLessonVersion
       ? existingLessonVersion._id
       : await ctx.db.insert("lesson_versions", {
           lessonId,
-          version: 2,
+          version: lesson1_3Version,
           title: "Rates of Change in Linear and Quadratic Functions",
           description:
             "AP Precalculus Topic 1.3: Rates of Change in Linear and Quadratic Functions",
@@ -118,7 +123,7 @@ export const seedLesson1_3 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Linear functions**: For a linear function, the average rate of change over *any* equal-length input interval is **constant**. This constant is the slope. If the successive differences in a table are the same and the input intervals are equal, the function could be linear.\n\n**Quadratic functions**: For a quadratic function, the average rate of change over equal-length intervals **changes linearly** — the successive differences form an arithmetic sequence. Equivalently, the **second differences** (differences of differences) are constant.\n\n**Concavity**:\n- **Concave up**: AROCs over equal-length intervals are increasing → second differences are positive → graph curves upward.\n- **Concave down**: AROCs over equal-length intervals are decreasing → second differences are negative → graph curves downward.\n\n**Key insight**: For $g(x) = x^2$, computing AROCs over equal-width intervals of 2:\n\n| x | -3 | -1 | 1 | 3 | 5 |\n|---|---|---|---|---|---|\n| g(x) | 9 | 1 | 1 | 9 | 25 |\n\nAROCs: $\\frac{1-9}{2} = -4$, $\\frac{1-1}{2} = 0$, $\\frac{9-1}{2} = 4$, $\\frac{25-9}{2} = 8$. Each AROC increases by 4 — a linear pattern, confirming quadratic behavior with concave up.\n\n**Common misconception**: Constant output differences do NOT mean a function is linear unless the input intervals are also equal length.",
+                "**Linear functions**: For a linear function, the average rate of change over *any* equal-length input interval is **constant**. This constant is the slope. If the successive differences in a table are the same and the input intervals are equal, the function could be linear.\n\n**Quadratic functions**: For a quadratic function, the average rate of change over equal-length intervals **changes linearly** — the successive differences form an arithmetic sequence. Equivalently, the **second differences** (differences of differences) are constant.\n\n**Concavity**:\n- **Concave up**: AROCs over equal-length intervals are increasing → second differences are positive → graph curves upward.\n- **Concave down**: AROCs over equal-length intervals are decreasing → second differences are negative → graph curves downward.\n\n**Key insight**: For $g(x) = x^2$, computing AROCs over equal-width intervals of 2:\n\n| x | -3 | -1 | 1 | 3 | 5 |\n|---|---|---|---|---|---|\n| g(x) | 9 | 1 | 1 | 9 | 25 |\n\nAROCs: $\\frac{1-9}{2} = -4$, $\\frac{1-1}{2} = 0$, $\\frac{9-1}{2} = 4$, $\\frac{25-9}{2} = 8$. Each AROC increases by 4 — a linear pattern, confirming quadratic behavior with concave up.\n\n**Compare intervals.** Use raw output differences to test a linear pattern only when the input steps are equal. For unequal steps, compare average rates. A finite table can support more than one type of model.",
             },
           },
         ],
@@ -134,7 +139,7 @@ export const seedLesson1_3 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Example 1:** Could each function be linear, quadratic, or neither?\n\na) $x: 1, 2, 3, 4$ → $f(x): 0, 1, 4, 9$\n\n**Solution:** Successive differences: 1, 3, 5. These increase by 2 (constant second differences). Since input intervals are equal (width 1), $f$ could be **quadratic** (concave up).\n\nb) $x: 1, 2, 5, 10$ → $g(x): 0, 1, 4, 9$\n\n**Solution:** Successive differences: 1, 3, 5 (same values as part a). But input intervals are unequal (widths 1, 3, 5). The average rates are $1/1=1$, $3/3=1$, and $5/5=1$. They are equal, so a linear model $g(x)=x-1$ fits all four points. Unequal intervals require divided differences rather than raw output differences.\n\nc) $x: 1, 1.1, 1.2, 1.3$ → $p(x): 1, 7, 11, 13$\n\n**Solution:** Successive differences: 6, 4, 2. These decrease by 2 (constant second differences of $-2$). Input intervals are equal (width 0.1). $p$ could be **quadratic** (concave down).\n\n**Example 2:** Determine concavity.\n\n$x: 1, 1.1, 1.2, 1.3$ → $k(x): 4, 1, -1, -2$\n\n**Solution:** Differences: $-3$, $-2$, $-1$. These are *increasing* (from -3 to -2 to -1). The function is **concave up**.",
+                "**Example 1:** Could each function be linear, quadratic, or neither?\n\na) $x: 1, 2, 3, 4$ → $f(x): 0, 1, 4, 9$\n\n**Solution:** Successive differences: 1, 3, 5. These increase by 2 (constant second differences). Since input intervals are equal (width 1), $f$ could be **quadratic** (concave up).\n\nb) $x: 1, 2, 5, 10$ → $g(x): 0, 1, 4, 9$\n\n**Solution:** Successive differences: 1, 3, 5 (same values as part a). But input intervals are unequal (widths 1, 3, 5). The average rates are $1/1=1$, $3/3=1$, and $5/5=1$. They are equal, so a linear model $g(x)=x-1$ fits all four points. Unequal intervals require divided differences rather than raw output differences.\n\nc) $x: 1, 1.1, 1.2, 1.3$ → $p(x): 1, 7, 11, 13$\n\n**Solution:** Successive differences: 6, 4, 2. These decrease by 2 (constant second differences of $-2$). Input intervals are equal (width 0.1). $p$ could be **quadratic** (concave down).\n\n**Example 2.** Determine the concavity of a quadratic model for these points.\n\n$x: 1, 1.1, 1.2, 1.3$ → $k(x): 4, 1, -1, -2$\n\n**Solution:** Differences: $-3$, $-2$, $-1$. These are *increasing* (from -3 to -2 to -1). The function is **concave up**.",
             },
           },
         ],
@@ -166,7 +171,7 @@ export const seedLesson1_3 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** $x: 1, 3, 5, 7, 9$ → $f(x): -2, -5, -4, 1, 10$. Could $f$ be linear? Could it be quadratic? Justify.\n\n**Problem 2:** $x: 1, 3, 5, 7, 9$ → $m(x): -2, -2, -2, -2, -2$. What type of function could produce these values?\n\n**Problem 3:** $x: 1, 3, 5, 7$ → $h(x): -1, 1, 2, 2$. Determine if the function is concave up, concave down, or neither.",
+                "**Problem 1:** $x: 1, 3, 5, 7, 9$ → $f(x): -2, -5, -4, 1, 10$. Could $f$ be linear? Could it be quadratic? Justify.\n\n**Problem 2:** $x: 1, 3, 5, 7, 9$ → $m(x): -2, -2, -2, -2, -2$. What type of function could produce these values?\n\n**Problem 3:** A quadratic model $h$ has inputs $1,3,5,7$ and corresponding outputs $-1,1,2,2$. Determine the concavity of the model. Use average rates to justify your answer.",
             },
           },
         ],
@@ -182,7 +187,7 @@ export const seedLesson1_3 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Exit Ticket:** Given $x: 2, 4, 6, 8$ → $f(x): 3, 7, 13, 21$. Could $f$ be quadratic? Justify using differences.\n\n**Lesson Summary:** Linear functions have constant average rates of change over equal-length intervals. Quadratic functions have AROCs that change linearly — their second differences are constant. Always verify that input intervals are equal before drawing conclusions. Concave up means AROCs are increasing; concave down means AROCs are decreasing.",
+                "**Exit Ticket:** At inputs $0,3,6,9$, the outputs are $2,9,12,11$. Could a quadratic model fit all four points? Use differences to justify your answer. If so, state its concavity.\n\n**Lesson Summary:** Linear functions have constant average rates of change over equal-length intervals. Quadratic functions have AROCs that change linearly — their second differences are constant. Always verify that input intervals are equal before drawing conclusions. Concave up means AROCs are increasing; concave down means AROCs are decreasing.",
             },
           },
         ],

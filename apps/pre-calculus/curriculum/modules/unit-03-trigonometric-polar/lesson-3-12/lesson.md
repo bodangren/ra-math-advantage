@@ -14,7 +14,7 @@ Is $\tan^2\theta - \sec^2\theta$ always equal to $-1$? Try $\theta = \pi/4$: $1 
 
 ### Section: text
 
-- **Reciprocal identities**: $1/\sin(x) = \csc(x)$, $1/\cos(x) = \sec(x)$, $1/\tan(x) = \cot(x)$, $\sin(x)/\cos(x) = \tan(x)$.
+- **Reciprocal and quotient identities.** Use these only where both sides are defined. $1/\sin(x) = \csc(x)$, $1/\cos(x) = \sec(x)$, $1/\tan(x) = \cot(x)$, $\sin(x)/\cos(x) = \tan(x)$.
 - **Pythagorean identities**: $\sin^2\theta + \cos^2\theta = 1$, $1 + \tan^2\theta = \sec^2\theta$, $1 + \cot^2\theta = \csc^2\theta$.
 - **Sum/difference identities**: $\sin(\alpha \pm \beta) = \sin(\alpha)\cos(\beta) \pm \cos(\alpha)\sin(\beta)$, $\cos(\alpha \pm \beta) = \cos(\alpha)\cos(\beta) \mp \sin(\alpha)\sin(\beta)$.
 - **Double angle identities**: $\sin(2\theta) = 2\sin(\theta)\cos(\theta)$, $\cos(2\theta) = \cos^2\theta - \sin^2\theta = 1 - 2\sin^2\theta = 2\cos^2\theta - 1$.
@@ -25,7 +25,7 @@ Is $\tan^2\theta - \sec^2\theta$ always equal to $-1$? Try $\theta = \pi/4$: $1 
 
 Trigonometric identities are equations that are true for every value in the domain. They let you rewrite expressions in equivalent forms — a critical skill for the AP exam.
 
-**Pythagorean identity**: $\sin^2\theta + \cos^2\theta = 1$ holds for all $\theta$. Dividing by $\cos^2\theta$ yields $1 + \tan^2\theta = \sec^2\theta$. Dividing by $\sin^2\theta$ yields $1 + \cot^2\theta = \csc^2\theta$.
+**Pythagorean identity**: $\sin^2\theta + \cos^2\theta = 1$ holds for all $\theta$. For $\cos\theta\ne0$, division by $\cos^2\theta$ gives $1 + \tan^2\theta = \sec^2\theta$. For $\sin\theta\ne0$, division by $\sin^2\theta$ gives $1 + \cot^2\theta = \csc^2\theta$.
 
 **Double angle formulas** for cosine have three equivalent forms — choose strategically:
 - $\cos(2\theta) = \cos^2\theta - \sin^2\theta$ — use when both sin and cos are present
@@ -44,7 +44,7 @@ Trigonometric identities are equations that are true for every value in the doma
 
 **Example 1:** Rewrite $f(x) = \tan(x) \cdot \csc(x)$ as a fraction involving powers of $\cos(x)$.
 
-**Solution:**
+**Solution:** Require $\sin x\ne0$ and $\cos x\ne0$ before canceling.
 - $\tan(x) \cdot \csc(x) = \frac{\sin(x)}{\cos(x)} \cdot \frac{1}{\sin(x)} = \frac{1}{\cos(x)} = \sec(x)$
 
 **Example 2:** Which is equivalent to $2\sin(\pi/14)\cos(\pi/14)$?
@@ -63,7 +63,7 @@ Trigonometric identities are equations that are true for every value in the doma
 **Example 4:** Simplify $\tan^2\theta - \sec^2\theta$.
 
 **Solution:**
-- From $1 + \tan^2\theta = \sec^2\theta$, rearrange: $\tan^2\theta - \sec^2\theta = -1$
+- Require $\cos\theta\ne0$. Use $1+\tan^2\theta=\sec^2\theta$ to get $\tan^2\theta-\sec^2\theta=-1$.
 
 ## Guided Practice
 
@@ -85,13 +85,13 @@ Trigonometric identities are equations that are true for every value in the doma
 
 ### Section: text
 
-**Problem 1:** Rewrite each expression in terms of a single function:
+**Problem 1:** Rewrite each expression using one trigonometric function. State all original domain restrictions.
 - $g(x) = \tan(x) \cdot \sec(x)$ — express using powers of $\sin(x)$
-- $h(x) = (1 - \cos^2x)/\cos^2x$ — simplify completely
+- $h(x) = (1 - \sin^2x)/\sin^2x$ — simplify completely
 - $f(x) = (\sec^2x - 1)/\sin^2x$ — express using $\sec(x)$
 
-**Problem 2:** Simplify each expression to a single value:
-- $\tan^2\theta - \sec^2\theta$
+**Problem 2:** Simplify each expression to a constant or a single trigonometric expression. Keep the original domain.
+- $\cot^2\theta - \csc^2\theta$
 - $(\sin(\theta) - \cos(\theta))^2 + (\sin(\theta) + \cos(\theta))^2$
 - $\tan^2\theta/(1 + \tan^2\theta)$
 
@@ -103,6 +103,6 @@ Trigonometric identities are equations that are true for every value in the doma
 
 ### Section: text
 
-**Exit Ticket:** Simplify $\tan^2\theta - \sec^2\theta$. Rewrite $2\sin(\pi/10)\cos(\pi/10)$ using a double angle identity.
+**Exit Ticket:** Simplify $3\sec^2\theta-3\tan^2\theta$. State the domain. Rewrite $2\sin(\pi/10)\cos(\pi/10)$ using a double angle identity.
 
 **Lesson Summary:** Trigonometric identities — reciprocal, Pythagorean, sum/difference, and double angle — let you rewrite expressions in equivalent forms. The Pythagorean identity $\sin^2\theta + \cos^2\theta = 1$ is the foundation; the other two Pythagorean identities derive from it. When simplifying, convert to sin and cos first, simplify, then express in the target function. The double angle formula for cosine has three forms — choose the one that matches your expression.

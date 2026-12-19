@@ -2,6 +2,9 @@ import { upsertLessonPhases } from "./lesson_phases";
 import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 
+export const lesson4_7Slug = "4-7-parametrization";
+export const lesson4_7Version = 3;
+
 interface SeedLesson4_7Result {
   lessonId: Id<"lessons">;
   lessonVersionId: Id<"lesson_versions">;
@@ -13,7 +16,7 @@ export const seedLesson4_7 = internalMutation({
   args: {},
   handler: async (ctx): Promise<SeedLesson4_7Result> => {
     const now = Date.now();
-    const lessonSlug = "4-7-parametrization";
+    const lessonSlug = lesson4_7Slug;
 
     const existingLesson = await ctx.db
       .query("lessons")
@@ -34,14 +37,16 @@ export const seedLesson4_7 = internalMutation({
 
     const existingLessonVersion = await ctx.db
       .query("lesson_versions")
-      .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lessonId).eq("version", 2))
+      .withIndex("by_lesson_and_version", (q) =>
+        q.eq("lessonId", lessonId).eq("version", lesson4_7Version),
+      )
       .first();
 
     const lessonVersionId: Id<"lesson_versions"> = existingLessonVersion
       ? existingLessonVersion._id
       : await ctx.db.insert("lesson_versions", {
           lessonId,
-          version: 2,
+          version: lesson4_7Version,
           title: "Parametrization of Implicitly Defined Functions",
           description: "AP Precalculus Topic 4.7: Parametrization of Implicitly Defined Functions",
           status: "published",
@@ -76,7 +81,7 @@ export const seedLesson4_7 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "- **Parametrization**: A set of parametric equations $(x(t), y(t))$ that traces out an implicitly defined curve.\n- **Trigonometric parametrization**: Using sine and cosine (or other trig functions) to parameterize a curve.\n- **Branch**: One connected piece of a curve that requires a separate parametrization.",
+                "- **Parametrization**: A set of parametric equations $(x(t), y(t))$ that traces out an implicitly defined curve.\n- **Trigonometric parametrization**: Using sine and cosine (or other trig functions) to parameterize a curve.\n- **Branch**: A connected part of a curve. A hyperbola has two branches.",
             },
           },
         ],
@@ -92,7 +97,7 @@ export const seedLesson4_7 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Ellipse**: $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$ can be parameterized as:\n$$x = a\\cos(t), \\quad y = bsin(t), \\quad 0 \\leq t \\leq 2\\pi$$\n\nThis works because $\\frac{a^2\\cos^2(t)}{a^2} + \\frac{b^2\\sin^2(t)}{b^2} = \\cos^2(t) + \\sin^2(t) = 1$. ✓\n\n**Hyperbola**: $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$ can be parameterized using **hyperbolic functions** (beyond this course) or by noting that $x = asec(t)$ and $y = btan(t)$ satisfy the equation (since $\\sec^2(t) - \\tan^2(t) = 1$). This traces the right branch; the left branch uses $x = -asec(t)$.\n\n**General strategy**:\n1. Identify the conic type from the implicit equation.\n2. Choose a trig identity that matches (e.g., $\\cos^2 + \\sin^2 = 1$ for ellipses, $\\sec^2 - \\tan^2 = 1$ for hyperbolas).\n3. Scale and shift to match the equation's parameters.",
+                "**Ellipse**: $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$ can be parameterized as:\n$$x = a\\cos(t), \\quad y = b\\sin(t), \\quad 0 \\leq t \\leq 2\\pi$$\n\nThis works because $\\frac{a^2\\cos^2(t)}{a^2} + \\frac{b^2\\sin^2(t)}{b^2} = \\cos^2(t) + \\sin^2(t) = 1$. ✓\n\n**A function and its inverse.** For $y=f(x)$ take $x=t$, $y=f(t)$ with $t$ in the domain of $f$. If $f$ is one-to-one, exchange the coordinates to trace its inverse. For $y=x^2$, $x\\ge0$, the inverse has $x=t^2$, $y=t$ for $t\\ge0$.\n\n**Hyperbola.** For $a,b>0$ use $x=a\\sec(t)$ and $y=b\\tan(t)$ on $-\\pi/2<t<\\pi/2$. This traces the right branch of $x^2/a^2-y^2/b^2=1$ because $\\sec^2(t)-\\tan^2(t)=1$. Change the sign of $x$ to get the left branch. Exclude both endpoints because cosine is zero there. For $y^2/b^2-x^2/a^2=1$, use $x=a\\tan(t)$ and $y=\\pm b\\sec(t)$ on the same interval. Choose a sign for each branch.\n\n**General strategy**:\n1. Identify the conic type from the implicit equation.\n2. Choose a trig identity that matches (e.g., $\\cos^2 + \\sin^2 = 1$ for ellipses, $\\sec^2 - \\tan^2 = 1$ for hyperbolas).\n3. Scale and shift to match the equation's parameters.",
             },
           },
         ],
@@ -124,7 +129,7 @@ export const seedLesson4_7 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** Parameterize $\\frac{x^2}{36} + \\frac{y^2}{49} = 1$.\n\n**Hint:** Identify $a$ and $b$, then use $x = a\\cos(t)$, $y = bsin(t)$.\n\n**Problem 2:** Parameterize $x^2 + y^2 - 6x + 4y + 4 = 0$.\n\n**Hint:** First complete the square to find the center and radius.",
+                "**Problem 1:** Parameterize $\\frac{x^2}{36} + \\frac{y^2}{49} = 1$.\n\n**Hint:** Identify $a$ and $b$, then use $x = a\\cos(t)$, $y = b\\sin(t)$.\n\n**Problem 2:** Parameterize $x^2 + y^2 - 6x + 4y + 4 = 0$.\n\n**Hint:** First complete the square to find the center and radius.",
             },
           },
         ],
@@ -140,7 +145,7 @@ export const seedLesson4_7 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** Parameterize $9x^2 + 4y^2 = 36$.\n\n**Problem 2:** A circle has center $(3, -2)$ and passes through $(6, -2)$. Write its parametric equations.\n\n**Problem 3:** Explain why the ellipse $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$ can use $x = a\\sin(t)$, $y = bcos(t)$ instead of cosine for $x$. Does it trace the same curve?",
+                "**Problem 1:** Parameterize $9x^2 + 4y^2 = 36$.\n\n**Problem 2:** A circle has center $(-2,4)$ and passes through $(1,8)$. Write its parametric equations.\n\n**Problem 3:** Explain why the ellipse $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$ can use $x = a\\sin(t)$, $y = b\\cos(t)$ instead of cosine for $x$. For $a,b>0$ and $0\\le t\\le2\\pi$, compare the starting points and directions.\n\n**Problem 4:** Parameterize the parabola $y=(x-2)^2+1$ for $x\\ge2$ and then its inverse. State the parameter domain. Check each equation.\n\n**Problem 5:** Parameterize both branches of $x^2/9-y^2/4=1$. State your interval and verify the equation by substitution.",
             },
           },
         ],
@@ -156,7 +161,7 @@ export const seedLesson4_7 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Exit Ticket:** Parameterize $\\frac{x^2}{9} + \\frac{y^2}{16} = 1$.\n\n**Lesson Summary:** Implicit curves can be parameterized by matching trig identities to the equation's structure. Ellipses use $\\cos$ and $\\sin$; circles are special cases. Completing the square handles centered forms.",
+                "**Exit Ticket:** Parameterize $\\frac{(x-1)^2}{9}+\\frac{(y+2)^2}{16}=1$. State an interval that traces the curve once. Verify the equation by substitution.\n\n**Lesson Summary:** Implicit curves can be parameterized by matching trig identities to the equation's structure. Ellipses use $\\cos$ and $\\sin$; circles are special cases. Completing the square handles centered forms.",
             },
           },
         ],

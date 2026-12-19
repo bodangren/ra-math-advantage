@@ -2,6 +2,9 @@ import { upsertLessonPhases } from "./lesson_phases";
 import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 
+export const lesson2_11Slug = "2-11-logarithmic-properties";
+export const lesson2_11Version = 3;
+
 interface SeedLesson2_11Result {
   lessonId: Id<"lessons">;
   lessonVersionId: Id<"lesson_versions">;
@@ -13,7 +16,7 @@ export const seedLesson2_11 = internalMutation({
   args: {},
   handler: async (ctx): Promise<SeedLesson2_11Result> => {
     const now = Date.now();
-    const lessonSlug = "2-11-logarithmic-properties";
+    const lessonSlug = lesson2_11Slug;
 
     const existingLesson = await ctx.db
       .query("lessons")
@@ -34,14 +37,16 @@ export const seedLesson2_11 = internalMutation({
 
     const existingLessonVersion = await ctx.db
       .query("lesson_versions")
-      .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lessonId).eq("version", 2))
+      .withIndex("by_lesson_and_version", (q) =>
+        q.eq("lessonId", lessonId).eq("version", lesson2_11Version),
+      )
       .first();
 
     const lessonVersionId: Id<"lesson_versions"> = existingLessonVersion
       ? existingLessonVersion._id
       : await ctx.db.insert("lesson_versions", {
           lessonId,
-          version: 2,
+          version: lesson2_11Version,
           title: "Logarithmic Functions",
           description: "AP Precalculus Topic 2.11: Logarithmic Functions",
           status: "published",
@@ -76,7 +81,7 @@ export const seedLesson2_11 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "- **Domain of a logarithmic function**: $(0, \\infty)$ — the argument of the log must be positive.\n- **Range of a logarithmic function**: All real numbers, $(-\\infty, \\infty)$.\n- **Vertical asymptote**: The line $x = 0$ for the parent function $f(x) = \\log_b(x)$. The graph approaches but never touches this line.\n- **End behavior (limit notation)**: $\\lim_{x \\to 0^+} f(x) = -\\infty$ and $\\lim_{x \\to \\infty} f(x = \\infty$ for $f(x) = \\log(x)$.\n- **Monotonicity**: Logarithmic functions are always increasing (base > 1) or always decreasing (0 < base < 1) — they never switch direction.\n- **Concavity**: Logarithmic functions are always concave down (base > 1, positive coefficient) or always concave up — no inflection points.",
+                "- **Domain.** For $\\log_b(x)$ the domain is $(0,\\infty)$. In any real logarithm the argument must be positive.\n- **Range.** The outputs of $\\log_b(x)$ are all real numbers.\n- **Vertical asymptote.** For $\\log_b(x)$ the graph approaches the line $x=0$.\n- **End behavior.** For $f(x)=\\log(x)$, $\\lim_{x\\to0^+}f(x)=-\\infty$ and $\\lim_{x\\to\\infty}f(x)=\\infty$.\n- **Monotonicity** describes whether a function increases or decreases.\n- **Concavity** describes how the graph bends.",
             },
           },
         ],
@@ -92,7 +97,7 @@ export const seedLesson2_11 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "Use a logarithm base $b>0$ with $b\\ne1$. Each real logarithm requires a positive argument. In expansions below, assume every variable inside a separate logarithm is positive. Without that assumption, $\\log_b(x^2)=2\\log_b|x|$ for $x\\ne0$. Keep the original domain after simplification.\n\nThe general form of a logarithmic function is $f(x) = a \\log_b(x)$, where $b > 0$, $b \\ne 1$, and $a \\ne 0$. Key characteristics:\n\n**Domain and range:**\n- Domain: solve the inequality inside the log > 0. For $f(x) = \\log(x)$, domain is $(0, \\infty)$.\n- Range: always $(-\\infty, \\infty)$ for the parent function and most transformations. Vertical shifts do not change the range since $\\infty + k = \\infty$.\n\n**End behavior using limit notation:**\n- Left end behavior: $\\lim_{x \\to 0^+} a \\log_b(x) = \\pm \\infty$ (sign depends on $a$).\n- Right end behavior: $\\lim_{x \\to \\infty} a \\log_b(x) = \\pm \\infty$.\n\n**Critical misconception:** The left end behavior is at $x \\to 0^+$, NOT $x \\to -\\infty$. The domain does not extend to negative $x$.\n\n**Monotonicity and concavity:**\n- $f(x) = \\log_b(x)$ with $b > 1$: increasing, concave down.\n- $f(x) = -\\log_b(x)$ with $b > 1$: decreasing, concave up.\n- The coefficient $a$ and the argument's behavior both affect monotonicity.\n\n**Transformed domain/range:** For $g(x) = 5 \\log(3x - 1) - 2$, set $3x - 1 > 0$, so $x > 1/3$. Domain: $(1/3, \\infty)$. Range: $(-\\infty, \\infty)$.",
+                "Use $f(x)=a\\log_b(x)$ with $b>0$, $b\\ne1$ and $a\\ne0$.\n\n**Direction and end behavior**\n\nFor $b>1$, the graph of $\\log_b(x)$ increases and is concave down. For $0<b<1$, it decreases and is concave up. Multiplication by a negative number reverses both features.\n\n- An increasing $f$ approaches $-\\infty$ as $x\\to0^+$ and $\\infty$ as $x\\to\\infty$.\n- A decreasing $f$ approaches $\\infty$ as $x\\to0^+$ and $-\\infty$ as $x\\to\\infty$.\n\n**Domain and range after a transformation**\n\nFor $g(x)=5\\log(3x-1)-2$, solve $3x-1>0$. The domain is $(1/3,\\infty)$. The vertical asymptote is $x=1/3$. The range is all real numbers. Multiplying by 5 and subtracting 2 preserves the full range.\n\n**Read a table**\n\nFor $y=a\\log_b(x)+c$, multiplying each input by a fixed factor $r>0$ adds $a\\log_b(r)$ to each output. Look for equal output changes between consecutive rows.",
             },
           },
         ],
@@ -124,7 +129,7 @@ export const seedLesson2_11 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** Write limit statements for $f(x) = 2 \\log_3(x)$.\n\n**Hint:** As $x \\to 0^+$, $2 \\log_3(x) \\to -\\infty$. As $x \\to \\infty$, $2 \\log_3(x) \\to \\infty$.\n\n**Problem 2:** Is $g(x) = -2 \\log(x)$ increasing or decreasing? Concave up or down?\n\n**Hint:** The negative coefficient flips both direction and concavity.\n\n**Problem 3:** Find $k$: x: 3, k, 27, 81 → f(x): 1, 2, 3, 4.\n\n**Hint:** Outputs increase by 1. What multiplicative pattern gives equally-spaced outputs?\n\n**Problem 4:** Find the domain of $h(x) = \\log(5 - 2x)$.\n\n**Hint:** Set $5 - 2x > 0$ and solve for $x$.",
+                "**Problem 1:** Write limit statements for $f(x) = 2 \\log_3(x)$.\n\n**Hint:** Compare the base with 1. Check whether the coefficient reverses the direction.\n\n**Problem 2:** Is $g(x) = -2 \\log(x)$ increasing or decreasing? Concave up or down?\n\n**Hint:** The negative coefficient flips both direction and concavity.\n\n**Problem 3:** A model $f(x)=a\\log(x)+c$ has outputs $1,2,3,4$ at $x=3,k,27,81$ in that order. Find $k$.\n\n**Hint:** Outputs increase by 1. What multiplicative pattern gives equally-spaced outputs?\n\n**Problem 4:** Find the domain of $h(x) = \\log(5 - 2x)$.\n\n**Hint:** Set $5 - 2x > 0$ and solve for $x$.",
             },
           },
         ],
@@ -140,7 +145,7 @@ export const seedLesson2_11 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** Write limit statements for $f(x) = 3 \\log(x)$, $g(x) = -\\log_2(x)$, and $h(x) = 4 - \\log_5(x)$.\n\n**Problem 2:** A graph shows $m(x)$ increasing and concave down on $(0, \\infty)$ with a vertical asymptote at $x = 0$. Which equation could represent $m$?\n- (A) $m(x) = -\\log(x)$\n- (B) $m(x) = \\log_3(x)$\n- (C) $m(x) = -2 \\log(x)$\n- (D) $m(x) = e^x$\n\n**Problem 3:** Find domain and range: $f(x) = \\log_4(2x + 7)$, $g(x) = 3 - 5 \\log(x - 1)$.\n\n**Problem 4:** Find $k$: x: 5, k, 45, 135 → f(x): 0, 3, 6, 9.",
+                "**Problem 1:** Write limit statements for $f(x) = 3 \\log(x)$, $g(x) = -\\log_2(x)$, and $h(x) = 4 - \\log_5(x)$.\n\n**Problem 2:** A graph shows $m(x)$ increasing and concave down on $(0, \\infty)$ with a vertical asymptote at $x = 0$. Which equation could represent $m$?\n- (A) $m(x) = -\\log(x)$\n- (B) $m(x) = \\log_3(x)$\n- (C) $m(x) = -2 \\log(x)$\n- (D) $m(x) = e^x$\n\n**Problem 3:** Find domain and range: $f(x) = \\log_4(2x + 7)$, $g(x) = 3 - 5 \\log(x - 1)$.\n\n**Problem 4:** A model $f(x)=a\\log(x)+c$ has outputs $0,3,6,9$ at $x=5,k,45,135$ in that order. Find $k$.",
             },
           },
         ],
@@ -156,7 +161,7 @@ export const seedLesson2_11 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Exit Ticket:** Write the limit statements for $f(x) = -\\log(x)$. State the domain. Is $f$ increasing or decreasing?\n\n**Lesson Summary:** Log functions have domain $(0, \\infty)$ and range $(-\\infty, \\infty)$, with a vertical asymptote at $x = 0$. Left end behavior is at $x \\to 0^+$, not $x \\to -\\infty$. Log functions are always monotonic and always concave in one direction. For $g(x) = a \\log_b(cx + d) + k$, set the argument > 0 to find the domain.",
+                "**Exit Ticket:** Let $f(x)=1-2\\log_4(x-3)$. State the domain. Does $f$ increase or decrease? Write the limits at both ends of the domain.\n\n**Lesson Summary:** Solve the inequality that makes the logarithm argument positive. Use the domain boundary to find the vertical asymptote. Check the base and the transformations before describing direction, concavity and end behavior.",
             },
           },
         ],

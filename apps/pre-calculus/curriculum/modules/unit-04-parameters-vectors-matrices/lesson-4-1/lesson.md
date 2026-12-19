@@ -8,7 +8,7 @@ AP Exam: not-assessed-on-ap-exam
 
 ### Section: text
 
-A drone launches from the ground and flies in a straight path. Its horizontal position is $x(t) = 4t$ and its vertical position is $y(t) = -16t^2 + 32t$, where $t$ is time in seconds. Neither equation alone tells the full story — we need *both* to describe the drone's path. This is the power of parametric functions: each output coordinate is its own function of a shared parameter.
+A drone follows a curved path. Its position in feet after $t$ seconds is $x(t)=4t$, $y(t)=-16t^2+32t$ for $0\le t\le2$. Find the positions at $t=0,1,2$. Draw the path in time order. Can you tell which way the drone moves from the curve alone?
 
 ## Vocabulary
 
@@ -75,7 +75,7 @@ This is a parabola with vertex $(1, -3)$ opening upward.
 
 ### Section: text
 
-**Problem 1:** Create a table of values and sketch the parametric curve $x = \cos(t)$, $y = \sin(t)$ for $t = 0, \frac{\pi}{2}, \pi, \frac{3\pi}{2}, 2\pi$. What shape do the points form?
+**Problem 1:** Create a table of values and sketch the parametric curve $x = \cos(t)$, $y = \sin(t)$ for $t = 0, \frac{\pi}{2}, \pi, \frac{3\pi}{2}, 2\pi$. Draw the curve for $0\le t\le 2\pi$. Mark the start, end and direction. What shape does the path trace?
 
 **Problem 2:** Eliminate the parameter from $x = 5 - 2t$ and $y = 3t + 1$. Write the result as a function of $x$.
 
@@ -85,6 +85,6 @@ This is a parabola with vertex $(1, -3)$ opening upward.
 
 ### Section: text
 
-**Exit Ticket:** Eliminate the parameter from $x = t - 4$ and $y = t^2$.
+**Exit Ticket:** Eliminate the parameter from $x = t - 4$ and $y = t^2$ for $-1\le t\le2$. Find the domain in $x$. Sketch the arc. Label both endpoints and show the direction.
 
 **Lesson Summary:** A parametric function uses a parameter $t$ to define $x$ and $y$ separately. By creating tables or eliminating the parameter, we can understand the curve's shape. Parametric curves can represent paths that Cartesian functions $y = f(x)$ cannot, including loops and self-intersections.

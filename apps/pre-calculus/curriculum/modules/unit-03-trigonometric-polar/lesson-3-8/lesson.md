@@ -31,13 +31,13 @@ The tangent function $\tan \theta = \sin \theta / \cos \theta$ has fundamentally
 - **Period**: $\pi$ — the pattern repeats every half-rotation, not a full rotation.
 - **Vertical asymptotes**: At $\theta = \pi/2 + k\pi$ for every integer $k$.
 
-Between consecutive asymptotes, the tangent function increases from $-\infty$ to $+\infty$. On $(-\pi/2, \pi/2)$: $\tan \theta$ goes from $-\infty$ (at the left asymptote) through $0$ (at $\theta = 0$) to $+\infty$ (at the right asymptote).
+Between consecutive asymptotes, the tangent function increases. On $(-\pi/2,\pi/2)$, its values approach $-\infty$ near the left endpoint and $+\infty$ near the right endpoint. The graph passes through $(0,0)$. The function has no value at either endpoint.
 
-**Transformed tangent:** For $f(\theta) = a\tan(b(\theta - c)) + d$:
+**Transformed tangent.** Use $f(\theta)=a\tan(b(\theta-c))+d$ with $a\ne0$ and $b\ne0$.
 - Vertical stretch by $|a|$ (no amplitude — the range is still all reals)
 - Period = $\pi/|b|$
 - Phase shift of $c$ units
-- Vertical translation of $d$ units (this becomes the midline of the oscillation between asymptotes)
+- Vertical translation by $d$. Each branch crosses $y=d$ halfway between its asymptotes.
 
 **Exact values** derive from $\tan \theta = \sin \theta / \cos \theta$:
 $\tan(\pi/6) = \frac{\sqrt{3}}{3}$, $\tan(\pi/4) = 1$, $\tan(\pi/3) = \sqrt{3}$, $\tan(\pi/2) = \text{undefined}$
@@ -95,6 +95,6 @@ $\tan(\pi/6) = \frac{\sqrt{3}}{3}$, $\tan(\pi/4) = 1$, $\tan(\pi/3) = \sqrt{3}$,
 
 ### Section: text
 
-**Exit Ticket:** Find the period and vertical asymptotes of $f(\theta) = 3\tan(2\theta - \pi)$.
+**Exit Ticket:** Find the period and all vertical asymptotes of $f(\theta)=2\tan(4\theta-\pi/3)+1$. Explain how you found them.
 
 **Lesson Summary:** The tangent function differs from sine and cosine in three key ways: its period is $\pi$ (not $2\pi$), it has vertical asymptotes wherever $\cos \theta = 0$, and its range is all real numbers (no amplitude). The tangent graph rises from $-\infty$ to $+\infty$ between consecutive asymptotes. Transformed tangent $a\tan(b(\theta - c)) + d$ has period $\pi/|b|$, asymptotes shifted by $c$, and a midline at $y = d$. Exact tangent values come from dividing known sine and cosine values.

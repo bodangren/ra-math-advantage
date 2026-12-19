@@ -5,6 +5,9 @@ import type { Id } from "../_generated/dataModel";
 export const topic18IndependentMarkdown =
   "**Problem 1:** Solve $(2x) / (x + 1) < 0$. Identify all zeros and undefined values, build a sign chart, and write the solution in interval notation.\n\n**Problem 2:** Find the zeros of $f(x) = (x² - 9) / (x² - 2x - 15)$. *Hint:* Factor both numerator and denominator. Watch for factors that cancel.\n\n**Problem 3:** Solve $(x + 4) / (x - 2) ≤ 0$. Show your sign chart and explain why each endpoint is included or excluded.";
 
+export const lesson1_8Slug = "1-8-rational-functions-zeros";
+export const lesson1_8Version = 3;
+
 interface SeedLesson1_8Result {
   lessonId: Id<"lessons">;
   lessonVersionId: Id<"lesson_versions">;
@@ -16,7 +19,7 @@ export const seedLesson1_8 = internalMutation({
   args: {},
   handler: async (ctx): Promise<SeedLesson1_8Result> => {
     const now = Date.now();
-    const lessonSlug = "1-8-rational-functions-zeros";
+    const lessonSlug = lesson1_8Slug;
 
     const existingLesson = await ctx.db
       .query("lessons")
@@ -37,14 +40,16 @@ export const seedLesson1_8 = internalMutation({
 
     const existingLessonVersion = await ctx.db
       .query("lesson_versions")
-      .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lessonId).eq("version", 2))
+      .withIndex("by_lesson_and_version", (q) =>
+        q.eq("lessonId", lessonId).eq("version", lesson1_8Version),
+      )
       .first();
 
     const lessonVersionId: Id<"lesson_versions"> = existingLessonVersion
       ? existingLessonVersion._id
       : await ctx.db.insert("lesson_versions", {
           lessonId,
-          version: 2,
+          version: lesson1_8Version,
           title: "Rational Functions and Zeros",
           description: "AP Precalculus Topic 1.8: Rational Functions and Zeros",
           status: "published",
@@ -158,7 +163,7 @@ export const seedLesson1_8 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Exit Ticket:** Solve $(x + 4) / (x - 2) ≤ 0$. Show your sign chart with all critical values marked.\n\n**Lesson summary.** A rational function has a zero when its numerator is zero and the input is in the original domain. Keep all restrictions after cancellation. For an inequality, test one value in each interval. Include a zero of the function only when equality is allowed.",
+                "**Exit Ticket:** Solve $\\frac{x-5}{x+2}\\geq 0$. Show the sign of the expression on each interval. Mark both critical values and explain whether each belongs to the solution.\n\n**Lesson summary.** A rational function has a zero when its numerator is zero and the input is in the original domain. Keep all restrictions after cancellation. For an inequality, test one value in each interval. Include a zero of the function only when equality is allowed.",
             },
           },
         ],

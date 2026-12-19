@@ -17,7 +17,7 @@ For $r = 3\cos(\theta)$, when $\theta = 0$ we get $r = 3$ and when $\theta = \pi
 - **Signed radius**: $r$ can be positive or negative. When $r < 0$, the point plots in the opposite direction from $\theta$, but the **distance** from the origin is $|r|$.
 - **Distance-from-origin behavior**: Determined by both the sign and the monotonicity (increasing/decreasing) of $r$.
 - **Average rate of change**: $\frac{f(b) - f(a)}{b - a}$ over the interval $[a, b]$ — the rate at which $r$ changes per radian of $\theta$.
-- **Relative extremum**: Where $r$ changes from increasing to decreasing (relative max) or decreasing to increasing (relative min), corresponding to a point farthest from or closest to the origin.
+- A **relative extremum** is a maximum or minimum compared with nearby values. Distinguish a relative extremum of $r$ from one of $|r|$.
 
 ## Learn
 
@@ -34,7 +34,7 @@ Given a polar function $r = f(\theta)$, the value $r$ is a **signed radius**. Th
 
 The key insight: when $r$ is negative, increasing $r$ means moving *toward* zero (closer to the origin), and decreasing $r$ means moving *away from* zero (farther from the origin).
 
-**Relative extrema**: If $r$ changes from increasing to decreasing (or vice versa), the function has a relative extremum — a point closest to or farthest from the origin.
+**Relative extrema.** For a continuous polar function, a change from increasing to decreasing gives a local maximum of $r$. If $r$ is negative nearby, this gives a local minimum of distance. At a zero of $r$, the distance is zero even if $r$ keeps increasing.
 
 **Average rate of change** of $r$ with respect to $\theta$ over $[a, b]$:
 
@@ -94,14 +94,14 @@ This measures the rate at which the radius changes per radian. It can estimate $
 
 ### Section: text
 
-**Problem 1:** For a polar function $r = f(\theta)$, complete the table:
+**Problem 1:** For each independent case, state whether the distance from the origin increases or decreases. Use the given signs on the open intervals.
 
 | Interval | $r$ positive/negative? | $r$ increasing/decreasing? | Distance behavior |
 |---|---|---|---|
-| $[0, \pi/4]$ | positive | increasing | ? |
-| $[\pi/4, \pi/2]$ | positive | decreasing | ? |
-| $[\pi/2, 3\pi/4]$ | negative | increasing | ? |
-| $[3\pi/4, \pi]$ | negative | decreasing | ? |
+| $(0, \pi/4)$ | positive | increasing | ? |
+| $(\pi/4, \pi/2)$ | positive | decreasing | ? |
+| $(\pi/2, 3\pi/4)$ | negative | increasing | ? |
+| $(3\pi/4, \pi)$ | negative | decreasing | ? |
 
 **Problem 2:** A polar function has $f(\pi/8) = 4$ and $f(\pi/4) = 7$. Estimate $f(3\pi/16)$ using the average rate of change.
 
@@ -113,6 +113,6 @@ This measures the rate at which the radius changes per radian. It can estimate $
 
 ### Section: text
 
-**Exit Ticket:** For a polar function, $r = 2$ when $\theta = 0$ and $r = 5$ when $\theta = \pi/4$. What is the average rate of change? Estimate $r$ when $\theta = \pi/8$.
+**Exit Ticket:** For a polar function, $r = 2$ when $\theta = 0$ and $r = 5$ when $\theta = \pi/4$. What is the average rate of change of $r$ per radian? Use this rate to estimate $r$ when $\theta = \pi/8$.
 
 **Lesson Summary:** The signed radius $r$ can be positive or negative, which reverses the distance interpretation when $r < 0$. When $r$ is negative and increasing, the distance from the origin is actually decreasing. The average rate of change $\frac{f(b) - f(a)}{b - a}$ measures how fast the radius changes per radian and enables estimation via point-slope form. Sketching $r = f(\theta)$ in rectangular coordinates helps visualize sign and monotonicity behavior.

@@ -2,6 +2,9 @@ import { upsertLessonPhases } from "./lesson_phases";
 import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 
+export const lesson2_2Slug = "2-2-linear-exponential-change";
+export const lesson2_2Version = 3;
+
 interface SeedLesson2_2Result {
   lessonId: Id<"lessons">;
   lessonVersionId: Id<"lesson_versions">;
@@ -13,7 +16,7 @@ export const seedLesson2_2 = internalMutation({
   args: {},
   handler: async (ctx): Promise<SeedLesson2_2Result> => {
     const now = Date.now();
-    const lessonSlug = "2-2-linear-exponential-change";
+    const lessonSlug = lesson2_2Slug;
 
     const existingLesson = await ctx.db
       .query("lessons")
@@ -34,14 +37,16 @@ export const seedLesson2_2 = internalMutation({
 
     const existingLessonVersion = await ctx.db
       .query("lesson_versions")
-      .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lessonId).eq("version", 2))
+      .withIndex("by_lesson_and_version", (q) =>
+        q.eq("lessonId", lessonId).eq("version", lesson2_2Version),
+      )
       .first();
 
     const lessonVersionId: Id<"lesson_versions"> = existingLessonVersion
       ? existingLessonVersion._id
       : await ctx.db.insert("lesson_versions", {
           lessonId,
-          version: 2,
+          version: lesson2_2Version,
           title: "Change in Linear and Exponential Functions",
           description: "AP Precalculus Topic 2.2: Change in Linear and Exponential Functions",
           status: "published",
@@ -92,7 +97,7 @@ export const seedLesson2_2 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                'Linear and exponential functions are the continuous counterparts of arithmetic and geometric sequences. The parallel structure is:\n\n| Sequence type | Continuous counterpart | Formula | What is constant? |\n|---|---|---|---|\n| Arithmetic | Linear | $f(x) = b + mx$ | Difference ($y_2 - y_1 = m \\cdot \\Delta x$) |\n| Geometric | Exponential | $f(x) = a \\cdot b^x$ | Ratio ($y_2 / y_1 = b^{\\Delta x}$) |\n\nTo determine function type from a table: compute the differences between outputs over equal-length input intervals. If differences are constant, the data is linear. If not, compute ratios. If ratios are constant, the data is exponential. If neither is constant, the data fits neither model — and "neither" is always a valid answer.\n\nTo construct a model from two data points:\n- **Linear**: Use $m = (y_2 - y_1)/(x_2 - x_1)$ and write $f(x) = m(x - x_1) + y_1$.\n- **Exponential**: Use $b^{(x_2 - x_1)} = y_2 / y_1$ to solve for $b$, then write $f(x) = y_1 \\cdot b^{(x - x_1)}$.',
+                "Linear and exponential functions are the continuous counterparts of arithmetic and geometric sequences. The parallel structure is:\n\n| Sequence type | Continuous counterpart | Formula | What is constant? |\n|---|---|---|---|\n| Arithmetic | Linear | $f(x) = b + mx$ | Difference ($y_2 - y_1 = m \\cdot \\Delta x$) |\n| Geometric | Exponential | $f(x) = a \\cdot b^x$ | Ratio ($y_2 / y_1 = b^{\\Delta x}$) |\n\nUse equal input intervals. Constant output differences indicate a linear model. Otherwise check whether one positive factor multiplies each output to give the next. A nonzero exponential function cannot have a zero output. A table can fit neither model.\n\nTo construct a model from two data points:\n- **Linear**: Use $m = (y_2 - y_1)/(x_2 - x_1)$ and write $f(x) = m(x - x_1) + y_1$.\n- **Exponential**: Use $b^{(x_2 - x_1)} = y_2 / y_1$ to solve for $b$, then write $f(x) = y_1 \\cdot b^{(x - x_1)}$.",
             },
           },
         ],
@@ -124,7 +129,7 @@ export const seedLesson2_2 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                '**Problem 1:** Determine if each data set is linear, exponential, or neither.\n\na) $x$: 0, 3, 6, 9, 12 \\quad $f(x)$: 7, 5, 3, 1, -1\n\nb) $x$: 1, 2, 3, 4, 5 \\quad $g(x)$: 0, 1, 4, 9, 16\n\nc) $x$: 0, 2, 4, 6, 8 \\quad $h(x)$: 1, 2, 4, 8, 16\n\n**Hint:** Compute differences first. If constant, it is linear. If not, compute ratios. If constant, it is exponential. If neither is constant, classify as "neither."\n\n**Problem 2:** A meme is viewed by 2,500 people at hour 3 and 20,000 at hour 6. Using a geometric model, how many people will have viewed it by hour 10?\n\n**Hint:** Find $r^3 = 20000/2500 = 8$, so $r = 2$. Then $g_{10} = 2500 \\cdot 2^7$.',
+                "**Problem 1:** Determine if each data set is linear, exponential, or neither.\n\na) $x$: 0, 3, 6, 9, 12. $f(x)$: 7, 5, 3, 1, -1\n\nb) $x$: 1, 2, 3, 4, 5. $g(x)$: 0, 1, 4, 9, 16\n\nc) $x$: 0, 2, 4, 6, 8. $h(x)$: 1, 2, 4, 8, 16\n\n**Hint:** Compare differences for equal input steps. Then check for a common positive factor. Avoid division by zero.\n\n**Problem 2:** A meme is viewed by 2,500 people at hour 3 and 20,000 at hour 6. Using a geometric model, how many people will have viewed it by hour 10?\n\n**Hint:** Find $r^3 = 20000/2500 = 8$, so $r = 2$. Then $g_{10} = 2500 \\cdot 2^7$.",
             },
           },
         ],
@@ -140,7 +145,7 @@ export const seedLesson2_2 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** Classify as linear, exponential, or neither:\n\na) $x$: 0, 2, 4, 6, 8 \\quad $f(x)$: 1/2, 2, 8, 32, 128\n\nb) $x$: 1, 2, 3, 4, 5 \\quad $g(x)$: -1, 0, 2, 5, 9\n\nc) $x$: 10, 20, 30, 40, 50 \\quad $h(x)$: 100, 50, 25, 12.5, 6.25\n\n**Problem 2:** Airport flights are modeled by an arithmetic sequence. At 5 AM (hour 5), 11,750 passengers have been processed. At 11 AM, 22,250 have been processed. Predict passengers processed by 6 PM (hour 18).\n\n**Problem 3:** Bald eagle nesting pairs: 417 pairs in 1963 (year 0) and 71,400 pairs in 2019 (year 56). Using a geometric model, estimate nesting pairs in the year 2000.",
+                "**Problem 1:** Classify as linear, exponential, or neither:\n\na) $x$: 0, 2, 4, 6, 8. $f(x)$: 1/2, 2, 8, 32, 128\n\nb) $x$: 1, 2, 3, 4, 5. $g(x)$: -1, 0, 2, 5, 9\n\nc) $x$: 10, 20, 30, 40, 50. $h(x)$: 100, 50, 25, 12.5, 6.25\n\n**Problem 2:** Airport flights are modeled by an arithmetic sequence. At 5 AM (hour 5), 11,750 passengers have been processed. At 11 AM, 22,250 have been processed. Predict passengers processed by 6 PM (hour 18).\n\n**Problem 3:** Bald eagle nesting pairs: 417 pairs in 1963 (year 0) and 71,400 pairs in 2019 (year 56). Using a geometric model, estimate nesting pairs in the year 2000.",
             },
           },
         ],
@@ -156,7 +161,7 @@ export const seedLesson2_2 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Exit Ticket:** Given $x$: 10, 20, 30, 40, 50 and $h(x)$: 100, 50, 25, 12.5, 6.25 — is this linear, exponential, or neither? Justify with calculations.\n\n**Lesson Summary:** Linear functions have constant additive change; exponential functions have constant proportional change. From a table, compute differences to test for linearity or ratios to test for exponentiality. Given two data points, you can construct either model — the choice depends on which quantity stays constant in the data. Not all real-world data fits either model.",
+                "**Exit Ticket:** At $x=1,4,7,10$ the outputs are $81,27,9,3$. Is the pattern linear, exponential or neither? Use the input intervals and the output changes to justify your answer.\n\n**Lesson Summary:** For equal input steps, a linear model adds a constant and an exponential model multiplies by a positive factor. Two points with distinct inputs and different positive outputs fit both models. Use the context or additional data to choose a model.",
             },
           },
         ],

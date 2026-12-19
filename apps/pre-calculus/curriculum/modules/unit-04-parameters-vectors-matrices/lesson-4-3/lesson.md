@@ -8,7 +8,7 @@ AP Exam: not-assessed-on-ap-exam
 
 ### Section: text
 
-A particle moves along the path $x(t) = t^2$ and $y(t) = 2t + 1$. Between $t = 1$ and $t = 3$, how fast does the particle move horizontally? Vertically? How fast is it approaching the point $(9, 7)$? Rates of change in parametric functions require us to look at each coordinate independently.
+A particle moves along the path $x(t) = t^2$ and $y(t) = 2t + 1$. Use seconds for time. From $t=1$ to $t=3$, find the average rate of change of each coordinate. By how much does its distance from $(9,7)$ decrease per second on average? Rates of change in parametric functions require us to look at each coordinate independently.
 
 ## Vocabulary
 
@@ -33,6 +33,8 @@ These tell you how fast $x$ and $y$ are changing per unit of $t$.
 $$\frac{\Delta y}{\Delta x} = \frac{\Delta y / \Delta t}{\Delta x / \Delta t}$$
 
 This ratio removes $t$ and gives the rate at which $y$ changes relative to $x$. When $\Delta x = 0$ and $\Delta y ≠ 0$, the secant is vertical. If both changes are zero, the two positions do not determine a secant line.
+
+**Repeated positions.** A particle can pass through the same point in different directions. For $x=t^2$, $y=t^3-t$, the times $-1$ and $1$ both give $(1,0)$. Near $-1$ the horizontal coordinate decreases. Near $1$ it increases. Use nearby times on each visit to check the direction.
 
 **Interpreting signs**:
 - $\frac{\Delta x}{\Delta t} > 0$: net movement to the right. $\frac{\Delta x}{\Delta t} < 0$: net movement to the left.
@@ -72,7 +74,9 @@ This ratio removes $t$ and gives the rate at which $y$ changes relative to $x$. 
 
 **Problem 2:** A particle has $x(t) = t^3 - t$ and $y(t) = t^2$. Estimate the slope near $t = 2$ by computing $\frac{\Delta y}{\Delta t}$ and $\frac{\Delta x}{\Delta t}$ on $[1.5, 2]$.
 
-**Problem 3:** When is a secant horizontal? Explain why $\Delta y = 0$ also requires $\Delta x ≠ 0$.
+**Problem 3:** When is a secant horizontal? Explain why a horizontal secant requires both $\Delta y=0$ and $\Delta x\ne0$.
+
+**Problem 4:** Use $x=t^2$, $y=t^3-4t$ for $-3\le t\le3$. Compare the positions at $-2$ and $2$. Use the intervals $[-2,-1.9]$ and $[2,2.1]$ to compare the directions of motion.
 
 ## Reflection
 

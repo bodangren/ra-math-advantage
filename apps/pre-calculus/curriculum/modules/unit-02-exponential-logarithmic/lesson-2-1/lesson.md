@@ -43,7 +43,7 @@ $$g_n = g_0 \cdot r^n \quad \text{or} \quad g_n = g_k \cdot r^{(n-k)}$$
 
 To classify a sequence: compute the differences between consecutive terms. If constant, the sequence is arithmetic with $d$ equal to that constant. If differences are not constant, compute ratios. If constant, the sequence is geometric with $r$ equal to that constant. If neither is constant, the sequence is neither arithmetic nor geometric.
 
-When writing a geometric formula from two given terms, use $g_n = g_k \cdot r^{(n-k)}$ with the larger index as the $g_n$ term to avoid fractional exponents.
+For two nonzero terms $g_k$ and $g_n$ with $n>k$, solve $r^{n-k}=g_n/g_k$. For an even gap, check both signs of any real nonzero root. Use extra information to choose a sign if needed.
 
 ## Worked Example
 
@@ -54,7 +54,7 @@ When writing a geometric formula from two given terms, use $g_n = g_k \cdot r^{(
 **Solution:**
 $$a_n = a_3 + d(n - 3) = 8 + (-3)(n - 3) = 8 - 3n + 9 = 17 - 3n$$
 
-Checking: $a_3 = 17 - 9 = 8$ \checkmark
+Checking: $a_3 = 17 - 9 = 8$.
 
 $$a_{12} = 17 - 3(12) = 17 - 36 = -19$$
 
@@ -89,7 +89,7 @@ c) 1, 3, 2, 6, 4, 12, ...
 
 ### Section: text
 
-**Problem 1:** Classify and write the explicit formula for: -16, -8, -4, -2, -1, ...
+**Problem 1:** Classify the sequence. Write an explicit formula. Use index 1 for the first term. The terms are $-16,-8,-4,-2,-1,\ldots$.
 
 **Problem 2:** Let $g_n$ be geometric with $g_1 = 5$ and $r = -2$. Find $g_n$ and $g_6$.
 
@@ -103,6 +103,6 @@ c) 1, 3, 2, 6, 4, 12, ...
 
 ### Section: text
 
-**Exit Ticket:** Let $a_n$ be arithmetic with $a_5 = 7$ and $a_3 = -9$. Find the explicit formula $a_n$.
+**Exit Ticket:** An arithmetic sequence has $a_2=11$ and $a_6=-1$. Find an explicit formula for $a_n$. Check both given terms.
 
 **Lesson Summary:** Arithmetic sequences have constant additive change (common difference $d$) and behave like linear functions. Geometric sequences have constant multiplicative change (common ratio $r$) and behave like exponential functions. Both are discrete — their graphs consist of unconnected points, not curves. The explicit formulas $a_n = a_k + d(n - k)$ and $g_n = g_k \cdot r^{(n-k)}$ allow direct computation of any term.
