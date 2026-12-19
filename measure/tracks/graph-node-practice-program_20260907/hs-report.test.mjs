@@ -331,6 +331,55 @@ test("show the candidate prerequisite and a separate return task without grantin
   assert.equal(await page.locator(".key:visible").count(), 0);
 });
 
+test("offer direct entry without showing earlier checks or granting credit", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  for (const [name, count] of [["Component checks", 32], ["Prerequisites", 111]]) {
+    await page.getByRole("button", { name, exact: true }).click();
+    assert.equal(await page.locator('#component option[value="entry"]').count(), 1);
+    const ids = await page.locator("#target option").evaluateAll((items) => items.map((o) => o.value));
+    assert.equal(ids.length, count);
+    for (const id of ids) {
+      await page.selectOption("#target", id);
+      await page.selectOption("#component", "");
+      const prompt = await page.locator("#return > p").innerText();
+      await page.locator("#showKey").click();
+      const solution = await page.locator("#return .key p").innerText();
+      await page.selectOption("#component", "entry");
+      assert.equal(await page.locator("#sheet article").count(), 1);
+      assert.equal(await page.locator(".key:visible, [data-check]").count(), 0);
+      assert.equal(await page.locator("#return h3").innerText(), "Direct entry");
+      assert.equal(await page.locator("#return > p").innerText(), prompt);
+      assert.match(await page.locator("#relation").innerText(), /different problem/i);
+      await page.locator("#showKey").click();
+      assert.equal(await page.locator(".key:visible p").innerText(), solution);
+    }
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.emulateMedia({ media: "print" });
+    assert.equal(await page.locator(".key:visible, .tools:visible, [data-check]").count(), 0);
+    assert.equal(await page.locator("#return:visible").count(), 1);
+    await page.emulateMedia({ media: "screen" });
+  }
+  await page.selectOption("#target", "17");
+  await page.selectOption("#component", "entry");
+  assert.match(await page.locator("#next").innerText(), /Next target 19.*Reviewed/);
+  await page.getByRole("button", { name: /Next target 19/ }).click();
+  assert.equal(await page.locator("#component").inputValue(), "entry");
+  assert.equal(await page.locator("#target").inputValue(), "19");
+  assert.equal(await page.locator(".key:visible, [data-check]").count(), 0);
+  await page.selectOption("#target", "4");
+  assert.equal(await page.locator("#component").inputValue(), "");
+  assert.match(await page.locator("#next").innerText(), /Next target 17.*Draft/);
+  await page.selectOption("#target", "939");
+  assert.match(await page.locator("#next").innerText(), /Next target 940.*Reviewed/);
+  await page.selectOption("#component", "937");
+  assert.match(await page.locator("#relation").innerText(), /Optional support/);
+  assert.equal(await page.locator("[data-check]").count(), 1);
+  assert.equal(await page.locator("#return h3").innerText(), "Return to the target");
+});
+
 test("show the reason for every conditional check without treating methods as prerequisites", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());

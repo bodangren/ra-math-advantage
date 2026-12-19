@@ -60428,9 +60428,9 @@
         (prerequisites
           ? "<p>The candidate has 122 prerequisites for 105 target skills. Six more targets have optional checks. A draft needs review. Weight 0.5 marks a weaker link. A lesson can cover only part of a skill. No link here can block a student or grant credit.</p>"
           : "") +
-        '<p>Start with a missed step in independent work. Choose the skill that could explain it. Ask the student to show the steps. If the error repeats, model that step and give a similar check. Then try the return task without help.</p><label>Target skill<select id="target">' +
+        '<p>For a new student, select Direct entry. For a missed step, choose the skill that could explain it. Ask the student to show the steps. If the error repeats, model that step and give a similar check. Then try the return task without help.</p><label>Target skill<select id="target">' +
         targets.map(option).join("") +
-        '</select></label><p id="targetName" class="small"></p><label>Possible weakness<select id="component"></select></label><div id="relation" class="small"></div><button id="showKey" aria-pressed="false">Show teacher key</button> <button id="printChecks">Print student copy</button><p class="small">Draft for teacher review. These checks do not record grades, award mastery or change placement. Use a fresh independent task to confirm readiness.</p></div><div id="sheet"></div>';
+        '</select></label><p id="targetName" class="small"></p><label>Worksheet<select id="component"></select></label><div id="relation" class="small"></div><div id="next" class="small"></div><button id="showKey" aria-pressed="false">Show teacher key</button> <button id="printChecks">Print student copy</button><p class="small">Draft for teacher review. These checks do not record grades, award mastery or change placement. Use a fresh independent task to confirm readiness.</p></div><div id="sheet"></div>';
       const target = $("#target"),
         component = $("#component"),
         key = $("#showKey");
@@ -60439,15 +60439,19 @@
         const n = target.value,
           row = skill(n);
         $("#targetName").textContent = row.Skill;
-        const ids = component.value ? [component.value] : earlier(n);
+        const entry = component.value === "entry";
+        const ids = entry ? [] : component.value ? [component.value] : earlier(n);
+        $("#relation").textContent = entry
+          ? "Give the target problem without help. Check the reasoning. If the student succeeds, confirm readiness with a different problem before you advance. If a step fails, select an earlier check. The return task repeats this target. Use a fresh problem after review."
+          : "";
         if (prerequisites) {
           const selected = checkLinks.filter(
             ([from, to]) => to === Number(n) && ids.includes(String(from)),
           );
           const later = checkLinks.filter(([from]) => from === Number(n));
           $("#targetName").textContent = row.Skill + " · " + lessons(n);
-          $("#relation").innerHTML =
-            selected
+          if (!entry)
+            $("#relation").innerHTML = selected
               .map(
                 ([from, , weight, status]) =>
                   "<p>" +
@@ -60474,19 +60478,24 @@
                     : "") +
                   "</p>",
               )
-              .join("") +
-            later
-              .map(
-                ([, to]) =>
-                  '<button data-prerequisite="' +
-                  to +
-                  '">Next target ' +
-                  to +
-                  " · " +
-                  esc(skill(to).Skill) +
-                  "</button>",
-              )
               .join("");
+          $("#next").innerHTML = later
+            .map(
+              ([, to, weight, status]) =>
+                '<button data-next="' +
+                to +
+                '">Next target ' +
+                to +
+                " · " +
+                (status === "draft" ? "Draft" : "Reviewed") +
+                (weight === null ? " · Optional support" : "") +
+                " · " +
+                esc(lessons(to)) +
+                " · " +
+                esc(skill(to).Skill) +
+                "</button>",
+            )
+            .join("");
         }
         function item(id) {
           const [prompt, answer] = prerequisites
@@ -60499,7 +60508,7 @@
             '<article class="panel" ' +
             (id === "retry" ? 'id="return"' : 'data-check="' + id + '"') +
             "><h3>" +
-            (id === "retry" ? "Return to the target" : "Check " + id) +
+            (entry ? "Direct entry" : id === "retry" ? "Return to the target" : "Check " + id) +
             "</h3><p>" +
             esc(text) +
             "</p>" +
@@ -60522,11 +60531,19 @@
           ids.map(item).join("") +
           item("retry");
       }
-      target.onchange = () => {
+      function selectTarget(entry = false) {
         component.innerHTML =
-          '<option value="">All checks for this target</option>' +
+          '<option value="">All checks for this target</option><option value="entry">Direct entry · Target only</option>' +
           earlier(target.value).map(option).join("");
+        if (entry) component.value = "entry";
         draw();
+      }
+      target.onchange = () => selectTarget();
+      $("#next").onclick = (event) => {
+        if (!event.target.dataset.next) return;
+        target.value = event.target.dataset.next;
+        selectTarget(true);
+        target.focus();
       };
       component.onchange = draw;
       key.onclick = () => {
@@ -60536,7 +60553,7 @@
         for (const el of main.querySelectorAll(".key")) el.hidden = !show;
       };
       $("#printChecks").onclick = () => window.print();
-      target.onchange();
+      selectTarget();
     }
 
     const codeOf = (s) => s.toUpperCase().replace(/^HS(?=[A-Z]-)/, "");
