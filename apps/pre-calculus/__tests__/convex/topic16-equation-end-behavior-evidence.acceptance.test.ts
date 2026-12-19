@@ -1,6 +1,7 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import type { LearningEvidenceV1 } from "@math-platform/practice-core";
+import { submitRoutedEvidenceHandler } from "@/convex/selectedLearningEvidence";
 
 import {
   createPrecalculusSubmissionLearningEvidenceHandler,
@@ -208,6 +209,43 @@ async function expectRejected(
 }
 
 describe("Topic 1.6 equation end-behavior evidence mapping", () => {
+  it.each(["guided_practice", "independent_practice"] as const)(
+    "checks the stored %s feedback through the routed handler before recording evidence",
+    async (mode) => {
+      const { submissionId, ...row } = makeSubmission(mode);
+      const args = { learnerId: LEARNER_ID, submissionId } as Parameters<
+        typeof submitRoutedEvidenceHandler
+      >[1];
+      const empty = {
+        withIndex: () => empty,
+        order: () => empty,
+        first: async () => null,
+        unique: async () => null,
+      };
+      const write = vi.fn();
+      const db = {
+        get: async (table: string, id: string) =>
+          table === "activity_submissions" && id === submissionId ? { _id: id, ...row } : null,
+        query: () => empty,
+        insert: write,
+        patch: write,
+      };
+      const ctx = { db } as unknown as Parameters<typeof submitRoutedEvidenceHandler>[0];
+      await expect(submitRoutedEvidenceHandler(ctx, args)).resolves.toMatchObject({
+        persisted: false,
+        masteryApplied: false,
+        kstApplied: false,
+        decision: { reason: "awaiting_teacher_exposure", masteryBearing: false },
+      });
+      row.feedback = "Incorrect feedback";
+      await expect(submitRoutedEvidenceHandler(ctx, args)).resolves.toEqual({
+        accepted: false,
+        reason: "submission_not_found",
+      });
+      expect(write).not.toHaveBeenCalled();
+    },
+  );
+
   it("keeps the exact Topic 1.6 node inside the evidence pilot allow-list", () => {
     expect(PRECALCULUS_LEARNING_EVIDENCE_PILOT_NODE_IDS).toContain(
       PRECALCULUS_TOPIC_16_POLYNOMIAL_EQUATION_END_BEHAVIOR_NODE_ID,

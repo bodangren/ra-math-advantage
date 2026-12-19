@@ -2334,6 +2334,7 @@ export async function submitPrecalculusLearningEvidenceHandler(
         attemptOrdinal: submission.attemptOrdinal,
         score: submission.score,
         maxScore: submission.maxScore,
+        feedback: submission.feedback,
         submittedAt: submission.submittedAt,
         gradedAt: submission.gradedAt,
       };
