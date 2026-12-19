@@ -7,7 +7,9 @@ Source: (Module 5, Lesson 5-4, Int3_0504_practice.docx)
 * Determine whether a sequence is geometric.
 * Find terms and graph geometric sequences.
 * Write equations for the nth term of a geometric sequence.
-* Find geometric means and sums of geometric series.
+* Find the missing terms of a geometric sequence.
+* Derive the formula for a finite geometric sum.
+* Use the formula to find a sum.
 * Apply geometric sequences and series to real-world problems.
 
 ## Vocabulary
@@ -15,7 +17,7 @@ Source: (Module 5, Lesson 5-4, Int3_0504_practice.docx)
 * **Geometric Sequence** — A sequence where each term is found by multiplying the previous term by a constant ratio [r].
 * **Common Ratio** — The constant multiplier [r] between consecutive terms in a geometric sequence.
 * **Geometric Series** — The sum of the terms in a geometric sequence.
-* **Geometric Mean** — The square root of the product of two terms equidistant from a given term.
+* **Geometric Mean** — For two positive numbers, the geometric mean is the positive square root of their product. When you insert terms into a geometric sequence, a negative common ratio can also give a valid sequence.
 
 ## Explore: Geometric Patterns
 
@@ -28,7 +30,7 @@ If a geometric sequence has first term [a1] and common ratio [r], how can you de
 
 ### Key Concept: Identifying Geometric Sequences
 
-A sequence is geometric if [a_n/a_(n-1) = r] is constant for all [n ≥ 2].
+A sequence is geometric if one constant [r] gives [a_n = r · a_(n-1)] for every integer [n ≥ 2]. Use [r = a_n/a_(n-1)] only when the previous term is nonzero.
 
 ### Step 1: Check Each Sequence
 
@@ -61,7 +63,7 @@ For [160, 80, 40, ...]: [a1 = 160, r = 1/2] → terms: [160, 80, 40, 20, 10, 5]
 
 ### Step 1: Apply the Context
 
-**FAMILY:** Amanda researches ancestry. 5 generations before her means great-great-great-grandparents. This is the 6th generation back (hers is generation 0). If each generation doubles, [a_6 = a_0 · r^6].
+**FAMILY:** Amanda is generation 0. She has two parents in generation 1. The number of names doubles in each earlier generation. Five generations before Amanda, the number of names is [a_5 = 2^5 = 32].
 
 **MOORE'S LAW:** Transistors double every 18 months. In year 6, how many times as many transistors?
 
@@ -104,17 +106,49 @@ From [a_n = -(2/3)(6)^(n-1)]: recursive is [a_1 = -(2/3), a_n = 6a_(n-1)]
 
 ### Step 1: Insert Geometric Means
 
-To find geometric means between [4] and [64], find [r] such that going from 4 to 64 in 4 equal ratio steps:
+Insert three terms between [4] and [64]. There are four equal ratio steps.
 
-[64 = 4 · r^4 → r^4 = 16 → r = 2] (taking positive root for this context)
+[64 = 4 · r^4] gives [r^4 = 16]. Both [r = 2] and [r = -2] work.
 
-Geometric means: [4, 8, 16, 32, 64]
+The sequences are [4, 8, 16, 32, 64] and [4, -8, 16, -32, 64].
 
-For [1] and [81]: [81 = 1 · r^4 → r = 81^(1/4) = 3]; means: [1, 3, 9, 27, 81]
+For [1] and [81], [r^4 = 81]. The ratios are [3] and [-3]. The sequences are [1, 3, 9, 27, 81] and [1, -3, 9, -27, 81].
 
 For sequences with more terms, find the intermediate terms.
 
 ## Example 6 — Geometric Series
+
+### Local lesson addition — Derive the finite sum
+
+Let [n] be a positive integer. Write the sum of the first [n] terms. Multiply the sum by [r] to shift each power up by one.
+
+[S_n = a_1 + a_1r + ... + a_1r^(n-1)]
+
+[rS_n = a_1r + a_1r^2 + ... + a_1r^n]
+
+Subtract the second row from the first. The terms with powers 1 through [n - 1] occur once in each row. They cancel. The first term in the top row and the last term in the bottom row remain.
+
+[(1 - r)S_n = a_1 - a_1r^n = a_1(1 - r^n)]
+
+If [r ≠ 1], divide by [1 - r]. This gives [S_n = a_1(1 - r^n)/(1 - r)].
+
+If [r = 1], division by [1 - r] is undefined. All [n] terms equal [a_1], so [S_n = na_1].
+
+### Local practice — Show the cancellation
+
+1. Write the sum of the first [n] terms of a geometric sequence with first term [b] and ratio [q]. Write a second row for [qS_n].
+2. Subtract the rows. Explain which terms cancel and why. Solve for [S_n]. State the condition for division.
+3. Check the rule for four terms with [b = 12] and [q = -1/2]. Add the four terms to check your result.
+4. Explain what happens when the ratio is one. Check your rule for six terms with [b = 4] and [q = 1].
+
+### Teacher criteria for local practice
+
+* Check the shift in powers and the explanation of cancellation. Accept either subtraction order with consistent signs.
+* Require [S_n = b(1 - q^n)/(1 - q)] or an equivalent rule for [q ≠ 1]. Check [12 - 6 + 3 - 1.5 = 7.5].
+* For [q = 1], require [S_n = nb] and the check [6 · 4 = 24].
+* Assess the reasoning separately. A correct calculation alone does not demonstrate the derivation.
+* In Guided Example 7 in the app, compare [3 + 6 + 12 + 24] with [6 + 12 + 24 + 48]. The subtraction gives [-S_4 = 3 - 48 = -45]. The sum is 45.
+* In Independent Example 7 in the app, check the proof before the numerical example. For [b = 5] and [q = -2], the subtraction gives [3T_5 = 5 - (-160) = 165]. The sum is 55.
 
 ### Step 1: Find Sums of Geometric Series
 
@@ -124,35 +158,37 @@ Find [a_1] for each geometric series.
 
 For [S_n = 1295, r = 6, n = 4]: [1295 = a_1(6^4 - 1)/(6 - 1) = a_1(1295)/5 → a_1 = 5]
 
-For [S_n = 1640, r = 3, n = 8]: use formula to find [a_1]
+For [S_n = 1640, r = 3, n = 8], the factor is [(3^8 - 1)/(3 - 1) = 3280]. Thus [a_1 = 1640/3280 = 1/2].
 
-For [S_n = 218 2/5, a_n = 1 2/5, r = 1/5]: find [a_1]
+If you know the last term [a_n], use [a_1r^n = ra_n]. The subtraction above gives [a_1 = (1 - r)S_n + ra_n].
 
-For [S_n = -342, a_n = -512, r = -2]: find [a_1]
+For [S_n = 218 2/5, a_n = 1 2/5, r = 1/5], [a_1 = (4/5)(218 2/5) + (1/5)(1 2/5) = 175].
+
+For [S_n = -342, a_n = -512, r = -2], [a_1 = 3(-342) + (-2)(-512) = -2].
 
 ### Step 2: Apply the Sum Formula
 
 Find the sum of each geometric series.
 
-[∑_(k=1)^7 4(-3)^(k-1)] = [4(1 - (-3)^7)/(1 - (-3)) = 4(1 + 2187)/4 = 2188/4 = 547]
+[∑_(k=1)^7 4(-3)^(k-1)] gives [S_7 = 2188] because [4(1 - (-3)^7)/(1 - (-3)) = 4(1 + 2187)/4].
 
-[∑_(k=1)^8 (-3)(-2)^(k-1)]
+[∑_(k=1)^8 (-3)(-2)^(k-1)] gives [S_8 = -3(1 - 256)/3 = 255].
 
-[∑_(k=1)^9 (-1)(4)^(k-1)]
+[∑_(k=1)^9 (-1)(4)^(k-1)] gives [S_9 = -(4^9 - 1)/3 = -87381].
 
-[∑_(k=1)^10 5(-1)^(k-1)]
+[∑_(k=1)^10 5(-1)^(k-1)] gives [S_10 = 0]. The five pairs of opposite terms cancel.
 
 ## Example 7 — Real-World Series Applications
 
 ### Step 1: Analyze the Balloon Problem
 
-Scientific balloon rises 1000 feet in first minute, then each subsequent minute rises 1% more than the previous minute. After an hour, how high?
+A balloon rises 1,000 feet in the first minute. Each minute it rises 1% farther than in the previous minute. Find its total rise after one hour. Is it in the target range of 80,000 to 90,000 feet?
 
 This is a geometric series with [a_1 = 1000, r = 1.01, n = 60]:
 
 [S_60 = 1000(1.01^60 - 1)/(1.01 - 1) = 1000(1.01^60 - 1)/0.01]
 
-[1.01^60 ≈ 1.967], so [S_60 ≈ 1000(0.967)/0.01 = 96700] feet
+[1.01^60 ≈ 1.81669669856]. Use the full precision until the last step. The height is [S_60 ≈ 81,669.67] feet.
 
 This is between 80,000 and 90,000 feet, so yes, it reaches the target height.
 
@@ -184,59 +220,59 @@ Determine whether each sequence is geometric. If yes, write the equation for the
 
 Find the sum of each geometric series to the nearest ten-thousandth.
 
-[a_1 = 36, r = 1/3, n = 8] → [S_8 = 36(1 - (1/3)^8)/(1 - 1/3) = 36(1 - 1/6561)/(2/3) = 36 · (6560/6561) · (3/2) ≈ 53.99]
+[a_1 = 36, r = 1/3, n = 8] → [S_8 = 36(1 - (1/3)^8)/(1 - 1/3)]. Thus [S_8 ≈ 53.9918].
 
-[a_1 = 16, r = 1/2, n = 9] → [S_9 = 16(1 - (1/2)^9)/(1 - 1/2) ≈ 31.98]
+[a_1 = 16, r = 1/2, n = 9] → [S_9 = 16(1 - (1/2)^9)/(1 - 1/2)]. Thus [S_9 = 31.9375].
 
-[a_1 = 240, r = 3/4, n = 7] → [S_7 = 240(1 - (3/4)^7)/(1 - 3/4) ≈ 702.4]
+[a_1 = 240, r = 3/4, n = 7] → [S_7 = 240(1 - (3/4)^7)/(1 - 3/4)]. Thus [S_7 ≈ 831.8555].
 
-[a_1 = 360, r = 4/3, n = 8] → [S_8 = 360((4/3)^8 - 1)/((4/3) - 1) ≈ 360(7.5503)/0.3333 ≈ 8154.3]
+[a_1 = 360, r = 4/3, n = 8] → [S_8 = 360((4/3)^8 - 1)/((4/3) - 1)]. Thus [S_8 ≈ 9707.8189].
 
 Find the missing term: [64, 96, 144, 216, ?] — ratio is [96/64 = 1.5], so next term is [216 · 1.5 = 324]
 
 First five terms of [a_1 = 3, r = -2]: [3, -6, 12, -24, 48]
 
-Sum of geometric series with [a_1 = 3125, a_n = 1, r = 1/5]: [S_n = 3125(1 - (1/5)^n)/(1 - 1/5) = 3125(1 - 1/5^n)/(4/5) = 3906.25(1 - 1/5^n)]
+For [a_1 = 3125, a_n = 1, r = 1/5], the terms are [3125, 625, 125, 25, 5, 1]. Their sum is [S_6 = 3906].
 
-Find [a_1] with [S_n = 3045, r = 2/5, a_n = 120]: [3045 = a_1(1 - (2/5)^8)/(1 - 2/5)]
+For [S_n = 3045, r = 2/5, a_n = 120], [a_1 = (3/5)(3045) + (2/5)(120) = 1875]. The four terms are [1875, 750, 300, 120].
 
 Find [a_1] with [S_n = -728, r = 3, n = 6]: [-728 = a_1(3^6 - 1)/(3 - 1) = a_1(728)/2 → a_1 = -2]
 
-Write an equation for the nth term of the sequence shown in the graph. (Interpret from graph)
+Use the graph for problem 57 on the worksheet. Write an equation for the nth term of the sequence.
 
 Write equation for geometric sequence [1/3, 2/9, 4/27, ...]: [r = (2/9)/(1/3) = 2/3]; [a_n = (1/3)(2/3)^(n-1)]
 
-Find missing terms in [729/64, ?, ?, ?, 324/9]: First term [= 729/64], last term [= 36], ratio [r^4 = 36/(729/64) = (36 · 64)/729 = 2304/729 = (48/27)^2 = (16/9)^2], so [r = 16/9]. Means: [729/64 · 16/9 = 81/4]; [81/4 · 16/9 = 36]; [36 · 16/9 = 64]; [64 · 16/9 = 1024/9]
+Find the missing terms in [729/64, ?, ?, ?, 324/9]. The last term is [36]. There are four ratio steps. Thus [r^4 = 36/(729/64) = 256/81]. Both [r = 4/3] and [r = -4/3] work. The sequences are [729/64, 243/16, 81/4, 27, 36] and [729/64, -243/16, 81/4, -27, 36].
 
 Find two geometric means between 3 and 375: [375 = 3 · r^3 → r^3 = 125 → r = 5]; means: [15, 75]
 
-Find two geometric means between 16 and -2: [r^3 = -2/16 = -1/8 → r = -1/2]; means: [-8, 4]
+Insert two terms between 16 and −2 to make a geometric sequence. Since [r^3 = -2/16 = -1/8], the ratio is [r = -1/2]. The inserted terms are [−8, 4].
 
-BIOLOGY: Mitosis — number of cells doubles each division.
+BIOLOGY: Mitosis — start with one cell. The number of cells doubles at each division.
 
 a. Yes, it's geometric with [r = 2]
 b. Explicit: [a_n = 2^n]; Recursive: [a_1 = 2, a_n = 2a_(n-1)]
 c. After 100 divisions: [a_100 = 2^100] cells
 
-CONSTRUCT ARGUMENTS: Compare $80 million immediate payout vs. 20 annual payments starting at $4 million and increasing 2% per year. Calculate present value of annuity option.
+CONSTRUCT ARGUMENTS: Compare $80 million immediate payout vs. 20 annual payments starting at $4 million and increasing 2% per year. To calculate a single present value, you need a discount rate and the date of the first payment.
 
 STRUCTURE: Athlete training formula [a_n = 20(1.1)^(n-1)]:
 
 a. Starting at 20 miles, increasing 10% each week
-b. Total miles after 10 weeks: [S_10 = 20(1.1^10 - 1)/(1.1 - 1) ≈ 318.87] miles
+b. The total for 10 weeks is [20(1.1^10 - 1)/(1.1 - 1) = 318.74849202] miles. To the nearest hundredth, [S_10 ≈ 318.75] miles.
 c. Will she reach 1000 miles in 20 weeks? [S_20 = 20(1.1^20 - 1)/0.1 ≈ 1145.50] — yes, exceeds 1000
-d. Another athlete reached 1000 miles in 15 weeks: find [a_1] from [S_15 = 1000]
+d. Another athlete reached 1000 miles in 15 weeks. If the weekly ratio is also [1.1], then [a_1 = 1000(1.1 - 1)/(1.1^15 - 1) ≈ 31.47] miles.
 
 USE A MODEL: Mortgage payment formula [PMT = Pr/(1 - (1+r)^(-n))]:
 
 a. 30-year $300,000 at 6%: total paid minus principal equals interest
-b. Monthly payment $1250 at 4%: find maximum mortgage amount
+b. A payment of $1250 per month at 4% per year does not determine a unique loan amount. You also need the number of monthly payments.
 
 PROOF: Derive explicit formula from recursive: [a_n = a_1 · r^(n-1)]
 
-CREATE: Geometric series with [r = 3/4] and [n = 6]. Example: [a_1 = 4, S_6 = 4(1 - (3/4)^6)/(1 - 3/4) = 4(1 - 729/4096)/(1/4) = 4(3367/4096)(4) = 13468/1024 ≈ 13.16]
+CREATE: Use [r = 3/4] and [n = 6]. For example, let [a_1 = 4]. Then [S_6 = 4(1 - (3/4)^6)/(1 - 3/4) = 3367/256 = 13.15234375]. To the nearest hundredth, [S_6 ≈ 13.15].
 
-ANALYZE: Alter [∑_(k=1)^10 3(2)^(k-1)] to start at [k = 0] instead of [k = 1]. When [k = 1], term is [3(2)^0 = 3]; when [k = 0], term is [3(2)^(-1) = 3/2]. The series would need adjustment.
+ANALYZE: Write [∑_(k=1)^10 3(2)^(k-1)] with the first index at zero. Let [j = k - 1]. The same ten terms give [∑_(j=0)^9 3(2)^j].
 
 PROOF: Prove nth term formula for geometric sequence.
 
@@ -248,13 +284,14 @@ PERSEVERE: In the right triangle with [h] as geometric mean between [x] and [y],
 
 CREATE: Geometric series with 6 terms and sum of 252. Many solutions possible, e.g., [a_1 = 1, r = 2]: [S_6 = 1(2^6 - 1)/(2-1) = 63] — need different values. Try [a_1 = 3, r = 2]: [S_6 = 3(64-1) = 189]. Try [a_1 = 4, r = 2]: [S_6 = 4(63) = 252]. So [4, 8, 16, 32, 64, 128] works.
 
-WRITE: Classify sequences: check if differences are constant (arithmetic) or ratios are constant (geometric).
-
+WRITE: Classify sequences. Check for a constant difference between terms or a constant multiplier from one term to the next.
 
 ## Objective Alignment
 
 - **5f.** Generate geometric sequences. Proficiency means a student can identify common ratios, write recursive or explicit rules, and generate terms of geometric sequences accurately.
-- **5g.** Find sums of geometric series. Proficiency means a student can use series formulas correctly, distinguish sequence from series, and compute finite geometric sums.
+- **IM3-M05-O07.** Derive the finite geometric sum formula. Show the cancellation and handle the ratio of one separately.
+- **5g.** Find sums of geometric series. Distinguish a sequence from a series and compute finite sums. This objective measures application of the formula.
+
 ## Review Notes
 
 * Image references in this lesson:
@@ -264,5 +301,3 @@ WRITE: Classify sequences: check if differences are constant (arithmetic) or rat
   * ![](media/image4.png) — geometric mean problem with right triangle
 
 Teachers should consult the original worksheet for exact diagrams, tables, and graph images.
-
-(End of file - total 365 lines)
