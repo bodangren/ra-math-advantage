@@ -1,0 +1,110 @@
+// @vitest-environment node
+import { describe, expect, it } from "vitest";
+import inventory from "../../curriculum/skill-graph/nodes.json";
+import graph from "../../curriculum/skill-graph/edges.json";
+import standards from "../../curriculum/skill-graph/standard-edges.json";
+import queue from "../../curriculum/skill-graph/standards-review-queue.json";
+import blueprints from "../../curriculum/skill-graph/blueprints.json";
+import teacher from "../../curriculum/skill-graph/projection/teacher-evidence-map.json";
+import srs from "../../curriculum/skill-graph/projection/srs-input.json";
+
+const rewrite = "a-sse-a-2";
+const pythagorean = "f-tf-c-8";
+const addition = "f-tf-c-9";
+const model = "f-tf-b-7";
+const skills = [
+  ["1.apply-reciprocal-and-quotient-identities-to-simplify-and-eva", rewrite],
+  ["1.verify-trigonometric-identities-using-fundamental-relationsh", rewrite],
+  ["2.apply-sin-cos-1-and-its-pythagorean-variants", pythagorean],
+  ["2.use-pythagorean-identities-to-find-missing-trig-values-and-s", pythagorean],
+  ["3.apply-sum-and-difference-identities-for-sine-cosine-and-tang", addition],
+  ["4.apply-double-angle-identities-for-sine-cosine-all-three-form", addition],
+  ["5.solve-trigonometric-equations-on-a-restricted-domain-using-a", model],
+  ["5.use-graphical-methods-to-verify-solutions-of-trigonometric-e", null],
+] as const;
+
+const examples = [
+  ["1.001", pythagorean],
+  ["1.002", pythagorean],
+  ["1.003", pythagorean],
+  ["1.004", "g-srt-c-7"],
+  ["1.005", pythagorean],
+  ["2.007", pythagorean],
+  ["2.008", pythagorean],
+  ["2.009", rewrite],
+  ["2.010", "f-tf-a-2"],
+  ["3.013", addition],
+  ["3.014", addition],
+  ["3.015", addition],
+  ["3.016", addition],
+  ["3.017", addition],
+  ["4.019", addition, pythagorean],
+  ["4.020", addition],
+  ["4.021", null],
+  ["4.022", null],
+  ["4.023", "8-g-a-5"],
+  ["5.025", "a-rei-b-4"],
+  ["5.026", rewrite],
+  ["5.027", model],
+  ["5.028", null],
+  ["5.029", pythagorean],
+  ["5.030", null],
+] as const;
+
+describe("IM2 Unit 13 standard support", () => {
+  it.each([
+    ...skills.map(([id, code]) => ({ nodeId: "math.im2.skill.13." + id, codes: [code] })),
+    ...examples.map(([id, ...codes]) => ({ nodeId: "math.im2.example.13." + id, codes })),
+  ])("matches the specific work in $nodeId", ({ nodeId, codes }) => {
+    const targets = codes.filter(Boolean).map((code) => "math.standard.ccss." + code);
+    const reviews = queue.items.filter((item) => item.nodeId === nodeId);
+    for (const catalog of [graph, standards]) {
+      const links = catalog.edges.filter(
+        (edge) => edge.type === "aligned_to_standard" && edge.sourceId === nodeId,
+      );
+      expect(links.map((edge) => edge.targetId).sort()).toEqual([...targets].sort());
+      expect(catalog.nodes.find((node) => node.id === nodeId)?.reviewStatus).toBe("draft");
+      for (const link of links) {
+        expect(link.reviewStatus).toBe("draft");
+        expect(link.metadata?.isPrimary).toBe(link.targetId === targets[0]);
+        expect(catalog.nodes.find((node) => node.id === link.targetId)?.kind).toBe("standard");
+        expect(link.id.endsWith("-to-ccss-" + link.targetId.split(".").at(-1))).toBe(true);
+        expect(link.rationale).not.toContain("Aligned via lesson standard mapping");
+        expect(reviews).toContainEqual(
+          expect.objectContaining({
+            edgeId: link.id,
+            standardId: link.targetId,
+            issue: "ALIGNMENT_REVIEW_REQUIRED",
+          }),
+        );
+      }
+    }
+    expect(reviews).toHaveLength(targets.length || 1);
+    if (!targets.length) expect(reviews[0].issue).toBe("ALIGNMENT_MISSING");
+    if (!nodeId.includes(".skill.")) return;
+    expect(inventory.nodes.find((node) => node.id === nodeId)?.reviewStatus).toBe("approved");
+    expect(blueprints.blueprints.find((row) => row.nodeId === nodeId)).toMatchObject({
+      alignmentNodeIds: targets,
+      reviewStatus: "draft",
+      metadata: { independentPracticeReady: false, implementationStatus: "unavailable" },
+    });
+    expect(teacher.skills.find((row) => row.nodeId === nodeId)).toMatchObject({
+      standardsCoverage: { alignedStandards: targets, hasStandardsGap: targets.length === 0 },
+      independentPracticeReady: false,
+      generatorStatus: "not_implemented",
+    });
+    expect(srs.skills.find((row) => row.nodeId === nodeId)?.srsEligible).toBe(false);
+  });
+
+  it("reconciles the graph and review counts", () => {
+    const stats = standards.metadata.alignmentStats;
+    const alignments = standards.edges.filter((edge) => edge.type === "aligned_to_standard");
+    expect(stats.totalEdges).toBe(alignments.length);
+    expect(stats.highConfidence).toBe(alignments.filter((e) => e.confidence === "high").length);
+    expect(graph.meta.totalEdges).toBe(graph.edges.length);
+    expect(queue.meta.nodesToReview).toBe(new Set(queue.items.map((item) => item.nodeId)).size);
+    expect(teacher.metadata.standardsGapCount).toBe(
+      teacher.skills.filter((row) => row.standardsCoverage.hasStandardsGap).length,
+    );
+  });
+});

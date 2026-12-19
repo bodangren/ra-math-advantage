@@ -3,7 +3,7 @@
     "course": "im2",
     "description": "Generator availability and definition coverage. These counts do not certify reviewed standards alignment or runtime practice readiness.",
     "totalSkills": 209,
-    "standardsGapCount": 59,
+    "standardsGapCount": 60,
     "generatorReadyCount": 1
   },
   "skills": [
@@ -822,8 +822,7 @@
       "lesson": "1",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.f-tf-a-1",
-          "math.standard.ccss.f-tf-a-2"
+          "math.standard.ccss.a-sse-a-2"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -840,8 +839,7 @@
       "lesson": "1",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.f-tf-a-1",
-          "math.standard.ccss.f-tf-a-2"
+          "math.standard.ccss.a-sse-a-2"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -858,8 +856,7 @@
       "lesson": "2",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.a-sse-a-2",
-          "math.standard.ccss.f-tf-c-9"
+          "math.standard.ccss.f-tf-c-8"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -876,8 +873,7 @@
       "lesson": "2",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.a-sse-a-2",
-          "math.standard.ccss.f-tf-c-9"
+          "math.standard.ccss.f-tf-c-8"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -894,8 +890,7 @@
       "lesson": "3",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.f-tf-c-8",
-          "math.standard.ccss.f-tf-a-2"
+          "math.standard.ccss.f-tf-c-9"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -912,8 +907,7 @@
       "lesson": "4",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.f-tf-b-7",
-          "math.standard.ccss.f-tf-b-6"
+          "math.standard.ccss.f-tf-c-9"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -930,8 +924,7 @@
       "lesson": "5",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.f-tf-c-9",
-          "math.standard.ccss.f-tf-c-8"
+          "math.standard.ccss.f-tf-b-7"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -947,11 +940,8 @@
       "module": "13",
       "lesson": "5",
       "standardsCoverage": {
-        "alignedStandards": [
-          "math.standard.ccss.f-tf-c-9",
-          "math.standard.ccss.f-tf-c-8"
-        ],
-        "hasStandardsGap": false,
+        "alignedStandards": [],
+        "hasStandardsGap": true,
         "placeholderCount": 0
       },
       "prerequisites": [],

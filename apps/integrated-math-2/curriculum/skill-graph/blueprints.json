@@ -3442,8 +3442,7 @@
       "nodeId": "math.im2.skill.13.1.apply-reciprocal-and-quotient-identities-to-simplify-and-eva",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.f-tf-a-1",
-        "math.standard.ccss.f-tf-a-2"
+        "math.standard.ccss.a-sse-a-2"
       ],
       "rendererKey": "step-by-step-solver",
       "rendererModeMap": {},
@@ -3466,8 +3465,7 @@
       "nodeId": "math.im2.skill.13.1.verify-trigonometric-identities-using-fundamental-relationsh",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.f-tf-a-1",
-        "math.standard.ccss.f-tf-a-2"
+        "math.standard.ccss.a-sse-a-2"
       ],
       "rendererKey": "fill-in-the-blank",
       "rendererModeMap": {},
@@ -3490,8 +3488,7 @@
       "nodeId": "math.im2.skill.13.2.apply-sin-cos-1-and-its-pythagorean-variants",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.a-sse-a-2",
-        "math.standard.ccss.f-tf-c-9"
+        "math.standard.ccss.f-tf-c-8"
       ],
       "rendererKey": "step-by-step-solver",
       "rendererModeMap": {},
@@ -3514,8 +3511,7 @@
       "nodeId": "math.im2.skill.13.2.use-pythagorean-identities-to-find-missing-trig-values-and-s",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.a-sse-a-2",
-        "math.standard.ccss.f-tf-c-9"
+        "math.standard.ccss.f-tf-c-8"
       ],
       "rendererKey": "step-by-step-solver",
       "rendererModeMap": {},
@@ -3538,8 +3534,7 @@
       "nodeId": "math.im2.skill.13.3.apply-sum-and-difference-identities-for-sine-cosine-and-tang",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.f-tf-c-8",
-        "math.standard.ccss.f-tf-a-2"
+        "math.standard.ccss.f-tf-c-9"
       ],
       "rendererKey": "step-by-step-solver",
       "rendererModeMap": {},
@@ -3562,8 +3557,7 @@
       "nodeId": "math.im2.skill.13.4.apply-double-angle-identities-for-sine-cosine-all-three-form",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.f-tf-b-7",
-        "math.standard.ccss.f-tf-b-6"
+        "math.standard.ccss.f-tf-c-9"
       ],
       "rendererKey": "step-by-step-solver",
       "rendererModeMap": {},
@@ -3586,8 +3580,7 @@
       "nodeId": "math.im2.skill.13.5.solve-trigonometric-equations-on-a-restricted-domain-using-a",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.f-tf-c-9",
-        "math.standard.ccss.f-tf-c-8"
+        "math.standard.ccss.f-tf-b-7"
       ],
       "rendererKey": "step-by-step-solver",
       "rendererModeMap": {},
@@ -3609,10 +3602,7 @@
     {
       "nodeId": "math.im2.skill.13.5.use-graphical-methods-to-verify-solutions-of-trigonometric-e",
       "sourceNodeIds": [],
-      "alignmentNodeIds": [
-        "math.standard.ccss.f-tf-c-9",
-        "math.standard.ccss.f-tf-c-8"
-      ],
+      "alignmentNodeIds": [],
       "rendererKey": "graphing-explorer",
       "rendererModeMap": {},
       "exceptions": [

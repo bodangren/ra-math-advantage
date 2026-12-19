@@ -1416,116 +1416,60 @@
       "reason": "The teaching alignment requires review against the source lesson."
     },
     {
-      "edgeId": "math.alignment.im2-example-13-1-001-to-ccss-f-tf-a-1",
+      "edgeId": "math.alignment.im2-example-13-1-001-to-ccss-f-tf-c-8",
       "nodeId": "math.im2.example.13.1.001",
-      "standardId": "math.standard.ccss.f-tf-a-1",
+      "standardId": "math.standard.ccss.f-tf-c-8",
       "title": "Example 1 \u2014 Find Exact Values Given One Trigonometric Ratio",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Use a given sine and the first quadrant to find cosine and tangent."
     },
     {
-      "edgeId": "math.alignment.im2-example-13-1-001-to-ccss-f-tf-a-2",
-      "nodeId": "math.im2.example.13.1.001",
-      "standardId": "math.standard.ccss.f-tf-a-2",
-      "title": "Example 1 \u2014 Find Exact Values Given One Trigonometric Ratio",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-example-13-1-002-to-ccss-f-tf-a-1",
+      "edgeId": "math.alignment.im2-example-13-1-002-to-ccss-f-tf-c-8",
       "nodeId": "math.im2.example.13.1.002",
-      "standardId": "math.standard.ccss.f-tf-a-1",
+      "standardId": "math.standard.ccss.f-tf-c-8",
       "title": "Example 2 \u2014 Find Values in Different Quadrants",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Find cosine from sine. Use the third quadrant to choose the negative root."
     },
     {
-      "edgeId": "math.alignment.im2-example-13-1-002-to-ccss-f-tf-a-2",
-      "nodeId": "math.im2.example.13.1.002",
-      "standardId": "math.standard.ccss.f-tf-a-2",
-      "title": "Example 2 \u2014 Find Values in Different Quadrants",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-example-13-1-003-to-ccss-f-tf-a-1",
+      "edgeId": "math.alignment.im2-example-13-1-003-to-ccss-f-tf-c-8",
       "nodeId": "math.im2.example.13.1.003",
-      "standardId": "math.standard.ccss.f-tf-a-1",
+      "standardId": "math.standard.ccss.f-tf-c-8",
       "title": "Example 3 \u2014 Simplify Trigonometric Expressions",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Factor out secant and use the tangent and secant form of the Pythagorean identity."
     },
     {
-      "edgeId": "math.alignment.im2-example-13-1-003-to-ccss-f-tf-a-2",
-      "nodeId": "math.im2.example.13.1.003",
-      "standardId": "math.standard.ccss.f-tf-a-2",
-      "title": "Example 3 \u2014 Simplify Trigonometric Expressions",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-example-13-1-004-to-ccss-f-tf-a-1",
+      "edgeId": "math.alignment.im2-example-13-1-004-to-ccss-g-srt-c-7",
       "nodeId": "math.im2.example.13.1.004",
-      "standardId": "math.standard.ccss.f-tf-a-1",
+      "standardId": "math.standard.ccss.g-srt-c-7",
       "title": "Example 4 \u2014 Simplify Cofunction Expressions",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Replace the cosine of a complementary angle with sine before rewriting cotangent."
     },
     {
-      "edgeId": "math.alignment.im2-example-13-1-004-to-ccss-f-tf-a-2",
-      "nodeId": "math.im2.example.13.1.004",
-      "standardId": "math.standard.ccss.f-tf-a-2",
-      "title": "Example 4 \u2014 Simplify Cofunction Expressions",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-example-13-1-005-to-ccss-f-tf-a-1",
+      "edgeId": "math.alignment.im2-example-13-1-005-to-ccss-f-tf-c-8",
       "nodeId": "math.im2.example.13.1.005",
-      "standardId": "math.standard.ccss.f-tf-a-1",
+      "standardId": "math.standard.ccss.f-tf-c-8",
       "title": "Example 5 \u2014 Simplify Real-World Wave Equations",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Simplify the wave expressions with the sine and cosine squares and the tangent and secant form of the identity."
     },
     {
-      "edgeId": "math.alignment.im2-example-13-1-005-to-ccss-f-tf-a-2",
-      "nodeId": "math.im2.example.13.1.005",
-      "standardId": "math.standard.ccss.f-tf-a-2",
-      "title": "Example 5 \u2014 Simplify Real-World Wave Equations",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-example-13-2-007-to-ccss-a-sse-a-2",
+      "edgeId": "math.alignment.im2-example-13-2-007-to-ccss-f-tf-c-8",
       "nodeId": "math.im2.example.13.2.007",
-      "standardId": "math.standard.ccss.a-sse-a-2",
+      "standardId": "math.standard.ccss.f-tf-c-8",
       "title": "Example 1 \u2014 Verify by Transforming One Side",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Replace tangent with a quotient to obtain the sum of the squared sine and cosine."
     },
     {
-      "edgeId": "math.alignment.im2-example-13-2-007-to-ccss-f-tf-c-9",
-      "nodeId": "math.im2.example.13.2.007",
-      "standardId": "math.standard.ccss.f-tf-c-9",
-      "title": "Example 1 \u2014 Verify by Transforming One Side",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-example-13-2-008-to-ccss-a-sse-a-2",
+      "edgeId": "math.alignment.im2-example-13-2-008-to-ccss-f-tf-c-8",
       "nodeId": "math.im2.example.13.2.008",
-      "standardId": "math.standard.ccss.a-sse-a-2",
+      "standardId": "math.standard.ccss.f-tf-c-8",
       "title": "Example 2 \u2014 Verify Using Multiple Identities",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-example-13-2-008-to-ccss-f-tf-c-9",
-      "nodeId": "math.im2.example.13.2.008",
-      "standardId": "math.standard.ccss.f-tf-c-9",
-      "title": "Example 2 \u2014 Verify Using Multiple Identities",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Expand the product and use the cotangent and cosecant form of the Pythagorean identity."
     },
     {
       "edgeId": "math.alignment.im2-example-13-2-009-to-ccss-a-sse-a-2",
@@ -1533,255 +1477,129 @@
       "standardId": "math.standard.ccss.a-sse-a-2",
       "title": "Example 3 \u2014 Transform Each Side Independently",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Recognize the square of a sum. Rewrite each side independently on the original domain."
     },
     {
-      "edgeId": "math.alignment.im2-example-13-2-009-to-ccss-f-tf-c-9",
-      "nodeId": "math.im2.example.13.2.009",
-      "standardId": "math.standard.ccss.f-tf-c-9",
-      "title": "Example 3 \u2014 Transform Each Side Independently",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-example-13-2-010-to-ccss-a-sse-a-2",
+      "edgeId": "math.alignment.im2-example-13-2-010-to-ccss-f-tf-a-2",
       "nodeId": "math.im2.example.13.2.010",
+      "standardId": "math.standard.ccss.f-tf-a-2",
+      "title": "Example 4 \u2014 Verify the Cofunction Identity",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Use a quarter turn on the unit circle to relate coordinates for real angles in radians."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-13-3-013-to-ccss-f-tf-c-9",
+      "nodeId": "math.im2.example.13.3.013",
+      "standardId": "math.standard.ccss.f-tf-c-9",
+      "title": "Example 1 \u2014 Find Exact Values Using Sum Identities",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Apply the sine sum formula to 90 degrees plus 45 degrees."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-13-3-014-to-ccss-f-tf-c-9",
+      "nodeId": "math.im2.example.13.3.014",
+      "standardId": "math.standard.ccss.f-tf-c-9",
+      "title": "Example 2 \u2014 Find cos 165 degrees Using Difference Identity",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Use the cosine difference formula for 45 degrees minus 30 degrees to evaluate cosine at 165 degrees."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-13-3-015-to-ccss-f-tf-c-9",
+      "nodeId": "math.im2.example.13.3.015",
+      "standardId": "math.standard.ccss.f-tf-c-9",
+      "title": "Example 3 \u2014 Apply Identities to Real-World Problem",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Use the sine sum formula for 75 degrees to calculate the tile area."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-13-3-016-to-ccss-f-tf-c-9",
+      "nodeId": "math.im2.example.13.3.016",
+      "standardId": "math.standard.ccss.f-tf-c-9",
+      "title": "Example 4 \u2014 Verify Identities Using Sum/Difference Formulas",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Expand a cosine sum and a sine difference to verify that the two expressions agree."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-13-3-017-to-ccss-f-tf-c-9",
+      "nodeId": "math.im2.example.13.3.017",
+      "standardId": "math.standard.ccss.f-tf-c-9",
+      "title": "Example 5 \u2014 Use Sum/Difference Identities to Write Single Expressions",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Recognize the sine sum formula in reverse and evaluate the resulting sine."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-13-4-019-to-ccss-f-tf-c-8",
+      "nodeId": "math.im2.example.13.4.019",
+      "standardId": "math.standard.ccss.f-tf-c-8",
+      "title": "Example 1 \u2014 Find sin(2theta), cos(2theta), sin(theta/2), cos(theta/2)",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Use the given sine and the second quadrant to determine the missing cosine."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-13-4-019-to-ccss-f-tf-c-9",
+      "nodeId": "math.im2.example.13.4.019",
+      "standardId": "math.standard.ccss.f-tf-c-9",
+      "title": "Example 1 \u2014 Find sin(2theta), cos(2theta), sin(theta/2), cos(theta/2)",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Apply the equal-angle case of the sine and cosine addition formulas to evaluate the double angle."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-13-4-020-to-ccss-f-tf-c-9",
+      "nodeId": "math.im2.example.13.4.020",
+      "standardId": "math.standard.ccss.f-tf-c-9",
+      "title": "Example 2 \u2014 Apply Double-Angle to Sound Wave Problem",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Apply the equal-angle case of the sine addition formula to rewrite the wave expression."
+    },
+    {
+      "nodeId": "math.im2.example.13.4.021",
+      "title": "Example 3 \u2014 Find Exact Values Using Half-Angle Formulas",
+      "issue": "ALIGNMENT_MISSING",
+      "reason": "The task applies a half-angle formula and selects a square root. It does not derive or apply an addition formula directly."
+    },
+    {
+      "nodeId": "math.im2.example.13.4.022",
+      "title": "Example 4 \u2014 Find tan 165 degrees",
+      "issue": "ALIGNMENT_MISSING",
+      "reason": "The task uses a tangent half-angle formula and a quadrant sign. Review half-angle coverage separately from addition formula proofs."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-13-4-023-to-ccss-8-g-a-5",
+      "nodeId": "math.im2.example.13.4.023",
+      "standardId": "math.standard.ccss.8-g-a-5",
+      "title": "Example 5 \u2014 Structure Problem with Isosceles Right Triangle",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Use the angle sum of the smaller triangle to find the angle between the two bisectors. This is an application of the angle sum component."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-13-5-025-to-ccss-a-rei-b-4",
+      "nodeId": "math.im2.example.13.5.025",
+      "standardId": "math.standard.ccss.a-rei-b-4",
+      "title": "Example 1 \u2014 Solve on a Restricted Interval",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Solve the quadratic in the cosine value by taking both square roots. This component precedes the search for angles on the interval."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-13-5-026-to-ccss-a-sse-a-2",
+      "nodeId": "math.im2.example.13.5.026",
       "standardId": "math.standard.ccss.a-sse-a-2",
-      "title": "Example 4 \u2014 Verify the Cofunction Identity",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-example-13-2-010-to-ccss-f-tf-c-9",
-      "nodeId": "math.im2.example.13.2.010",
-      "standardId": "math.standard.ccss.f-tf-c-9",
-      "title": "Example 4 \u2014 Verify the Cofunction Identity",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-example-13-3-013-to-ccss-f-tf-a-2",
-      "nodeId": "math.im2.example.13.3.013",
-      "standardId": "math.standard.ccss.f-tf-a-2",
-      "title": "Example 1 \u2014 Find Exact Values Using Sum Identities",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-example-13-3-013-to-ccss-f-tf-c-8",
-      "nodeId": "math.im2.example.13.3.013",
-      "standardId": "math.standard.ccss.f-tf-c-8",
-      "title": "Example 1 \u2014 Find Exact Values Using Sum Identities",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-example-13-3-014-to-ccss-f-tf-a-2",
-      "nodeId": "math.im2.example.13.3.014",
-      "standardId": "math.standard.ccss.f-tf-a-2",
-      "title": "Example 2 \u2014 Find cos 165 degrees Using Difference Identity",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-example-13-3-014-to-ccss-f-tf-c-8",
-      "nodeId": "math.im2.example.13.3.014",
-      "standardId": "math.standard.ccss.f-tf-c-8",
-      "title": "Example 2 \u2014 Find cos 165 degrees Using Difference Identity",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-example-13-3-015-to-ccss-f-tf-a-2",
-      "nodeId": "math.im2.example.13.3.015",
-      "standardId": "math.standard.ccss.f-tf-a-2",
-      "title": "Example 3 \u2014 Apply Identities to Real-World Problem",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-example-13-3-015-to-ccss-f-tf-c-8",
-      "nodeId": "math.im2.example.13.3.015",
-      "standardId": "math.standard.ccss.f-tf-c-8",
-      "title": "Example 3 \u2014 Apply Identities to Real-World Problem",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-example-13-3-016-to-ccss-f-tf-a-2",
-      "nodeId": "math.im2.example.13.3.016",
-      "standardId": "math.standard.ccss.f-tf-a-2",
-      "title": "Example 4 \u2014 Verify Identities Using Sum/Difference Formulas",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-example-13-3-016-to-ccss-f-tf-c-8",
-      "nodeId": "math.im2.example.13.3.016",
-      "standardId": "math.standard.ccss.f-tf-c-8",
-      "title": "Example 4 \u2014 Verify Identities Using Sum/Difference Formulas",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-example-13-3-017-to-ccss-f-tf-a-2",
-      "nodeId": "math.im2.example.13.3.017",
-      "standardId": "math.standard.ccss.f-tf-a-2",
-      "title": "Example 5 \u2014 Use Sum/Difference Identities to Write Single Expressions",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-example-13-3-017-to-ccss-f-tf-c-8",
-      "nodeId": "math.im2.example.13.3.017",
-      "standardId": "math.standard.ccss.f-tf-c-8",
-      "title": "Example 5 \u2014 Use Sum/Difference Identities to Write Single Expressions",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-example-13-4-019-to-ccss-f-tf-b-6",
-      "nodeId": "math.im2.example.13.4.019",
-      "standardId": "math.standard.ccss.f-tf-b-6",
-      "title": "Example 1 \u2014 Find sin(2theta), cos(2theta), sin(theta/2), cos(theta/2)",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-example-13-4-019-to-ccss-f-tf-b-7",
-      "nodeId": "math.im2.example.13.4.019",
-      "standardId": "math.standard.ccss.f-tf-b-7",
-      "title": "Example 1 \u2014 Find sin(2theta), cos(2theta), sin(theta/2), cos(theta/2)",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-example-13-4-020-to-ccss-f-tf-b-6",
-      "nodeId": "math.im2.example.13.4.020",
-      "standardId": "math.standard.ccss.f-tf-b-6",
-      "title": "Example 2 \u2014 Apply Double-Angle to Sound Wave Problem",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-example-13-4-020-to-ccss-f-tf-b-7",
-      "nodeId": "math.im2.example.13.4.020",
-      "standardId": "math.standard.ccss.f-tf-b-7",
-      "title": "Example 2 \u2014 Apply Double-Angle to Sound Wave Problem",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-example-13-4-021-to-ccss-f-tf-b-6",
-      "nodeId": "math.im2.example.13.4.021",
-      "standardId": "math.standard.ccss.f-tf-b-6",
-      "title": "Example 3 \u2014 Find Exact Values Using Half-Angle Formulas",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-example-13-4-021-to-ccss-f-tf-b-7",
-      "nodeId": "math.im2.example.13.4.021",
-      "standardId": "math.standard.ccss.f-tf-b-7",
-      "title": "Example 3 \u2014 Find Exact Values Using Half-Angle Formulas",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-example-13-4-022-to-ccss-f-tf-b-6",
-      "nodeId": "math.im2.example.13.4.022",
-      "standardId": "math.standard.ccss.f-tf-b-6",
-      "title": "Example 4 \u2014 Find tan 165 degrees",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-example-13-4-022-to-ccss-f-tf-b-7",
-      "nodeId": "math.im2.example.13.4.022",
-      "standardId": "math.standard.ccss.f-tf-b-7",
-      "title": "Example 4 \u2014 Find tan 165 degrees",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-example-13-4-023-to-ccss-f-tf-b-6",
-      "nodeId": "math.im2.example.13.4.023",
-      "standardId": "math.standard.ccss.f-tf-b-6",
-      "title": "Example 5 \u2014 Structure Problem with Isosceles Right Triangle",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-example-13-4-023-to-ccss-f-tf-b-7",
-      "nodeId": "math.im2.example.13.4.023",
-      "standardId": "math.standard.ccss.f-tf-b-7",
-      "title": "Example 5 \u2014 Structure Problem with Isosceles Right Triangle",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-example-13-5-025-to-ccss-f-tf-c-8",
-      "nodeId": "math.im2.example.13.5.025",
-      "standardId": "math.standard.ccss.f-tf-c-8",
-      "title": "Example 1 \u2014 Solve on a Restricted Interval",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-example-13-5-025-to-ccss-f-tf-c-9",
-      "nodeId": "math.im2.example.13.5.025",
-      "standardId": "math.standard.ccss.f-tf-c-9",
-      "title": "Example 1 \u2014 Solve on a Restricted Interval",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-example-13-5-026-to-ccss-f-tf-c-8",
-      "nodeId": "math.im2.example.13.5.026",
-      "standardId": "math.standard.ccss.f-tf-c-8",
       "title": "Example 2 \u2014 Solve for All Values (Radians)",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Rewrite cosine of a double angle in terms of cosine to expose a quadratic that factors."
     },
     {
-      "edgeId": "math.alignment.im2-example-13-5-026-to-ccss-f-tf-c-9",
-      "nodeId": "math.im2.example.13.5.026",
-      "standardId": "math.standard.ccss.f-tf-c-9",
-      "title": "Example 2 \u2014 Solve for All Values (Radians)",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-example-13-5-027-to-ccss-f-tf-c-8",
+      "edgeId": "math.alignment.im2-example-13-5-027-to-ccss-f-tf-b-7",
       "nodeId": "math.im2.example.13.5.027",
-      "standardId": "math.standard.ccss.f-tf-c-8",
+      "standardId": "math.standard.ccss.f-tf-b-7",
       "title": "Example 3 \u2014 Apply to Real-World Model",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Solve the tide model with inverse sine. Compare crossings with the construction time and interpret the next crossing as a clock time."
     },
     {
-      "edgeId": "math.alignment.im2-example-13-5-027-to-ccss-f-tf-c-9",
-      "nodeId": "math.im2.example.13.5.027",
-      "standardId": "math.standard.ccss.f-tf-c-9",
-      "title": "Example 3 \u2014 Apply to Real-World Model",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-example-13-5-028-to-ccss-f-tf-c-8",
       "nodeId": "math.im2.example.13.5.028",
-      "standardId": "math.standard.ccss.f-tf-c-8",
       "title": "Example 4 \u2014 Solve Trigonometric Inequalities",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-example-13-5-028-to-ccss-f-tf-c-9",
-      "nodeId": "math.im2.example.13.5.028",
-      "standardId": "math.standard.ccss.f-tf-c-9",
-      "title": "Example 4 \u2014 Solve Trigonometric Inequalities",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "issue": "ALIGNMENT_MISSING",
+      "reason": "The cosecant inequality requires a sign analysis and excluded endpoints. It does not require a trigonometric identity or an inverse model."
     },
     {
       "edgeId": "math.alignment.im2-example-13-5-029-to-ccss-f-tf-c-8",
@@ -1789,31 +1607,13 @@
       "standardId": "math.standard.ccss.f-tf-c-8",
       "title": "Example 5 \u2014 Solve Equations with Multiple Trig Functions",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Use the sum of the squared sine and cosine after squaring the equation. Check the original equation for extraneous solutions."
     },
     {
-      "edgeId": "math.alignment.im2-example-13-5-029-to-ccss-f-tf-c-9",
-      "nodeId": "math.im2.example.13.5.029",
-      "standardId": "math.standard.ccss.f-tf-c-9",
-      "title": "Example 5 \u2014 Solve Equations with Multiple Trig Functions",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-example-13-5-030-to-ccss-f-tf-c-8",
       "nodeId": "math.im2.example.13.5.030",
-      "standardId": "math.standard.ccss.f-tf-c-8",
       "title": "Example 6 \u2014 Solve with Double-Angle",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-example-13-5-030-to-ccss-f-tf-c-9",
-      "nodeId": "math.im2.example.13.5.030",
-      "standardId": "math.standard.ccss.f-tf-c-9",
-      "title": "Example 6 \u2014 Solve with Double-Angle",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "issue": "ALIGNMENT_MISSING",
+      "reason": "The task uses the period of tangent and a restricted interval. Its doubled input does not require the double-angle formula."
     },
     {
       "edgeId": "math.alignment.im2-example-2-1-001-to-ccss-g-co-c-10",
@@ -5128,132 +4928,66 @@
       "reason": "The teaching alignment requires review against the source lesson."
     },
     {
-      "edgeId": "math.alignment.im2-skill-13-1-apply-reciprocal-and-quotient-identities-to-simplify-and-eva-to-ccss-f-tf-a-1",
+      "edgeId": "math.alignment.im2-skill-13-1-apply-reciprocal-and-quotient-identities-to-simplify-and-eva-to-ccss-a-sse-a-2",
       "nodeId": "math.im2.skill.13.1.apply-reciprocal-and-quotient-identities-to-simplify-and-eva",
-      "standardId": "math.standard.ccss.f-tf-a-1",
+      "standardId": "math.standard.ccss.a-sse-a-2",
       "title": "13a: Apply reciprocal and quotient identities to simplify and evaluate trigonometric expressions",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Example 4 rewrites cotangent as cosine divided by sine. This structure exposes a common factor and the original domain restriction."
     },
     {
-      "edgeId": "math.alignment.im2-skill-13-1-apply-reciprocal-and-quotient-identities-to-simplify-and-eva-to-ccss-f-tf-a-2",
-      "nodeId": "math.im2.skill.13.1.apply-reciprocal-and-quotient-identities-to-simplify-and-eva",
-      "standardId": "math.standard.ccss.f-tf-a-2",
-      "title": "13a: Apply reciprocal and quotient identities to simplify and evaluate trigonometric expressions",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-13-1-verify-trigonometric-identities-using-fundamental-relationsh-to-ccss-f-tf-a-1",
+      "edgeId": "math.alignment.im2-skill-13-1-verify-trigonometric-identities-using-fundamental-relationsh-to-ccss-a-sse-a-2",
       "nodeId": "math.im2.skill.13.1.verify-trigonometric-identities-using-fundamental-relationsh",
-      "standardId": "math.standard.ccss.f-tf-a-1",
+      "standardId": "math.standard.ccss.a-sse-a-2",
       "title": "13b: Verify trigonometric identities using fundamental relationships",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Use equivalent forms to verify identities. Example 5 rewrites a reciprocal square before combining terms."
     },
     {
-      "edgeId": "math.alignment.im2-skill-13-1-verify-trigonometric-identities-using-fundamental-relationsh-to-ccss-f-tf-a-2",
-      "nodeId": "math.im2.skill.13.1.verify-trigonometric-identities-using-fundamental-relationsh",
-      "standardId": "math.standard.ccss.f-tf-a-2",
-      "title": "13b: Verify trigonometric identities using fundamental relationships",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-13-2-apply-sin-cos-1-and-its-pythagorean-variants-to-ccss-a-sse-a-2",
+      "edgeId": "math.alignment.im2-skill-13-2-apply-sin-cos-1-and-its-pythagorean-variants-to-ccss-f-tf-c-8",
       "nodeId": "math.im2.skill.13.2.apply-sin-cos-1-and-its-pythagorean-variants",
-      "standardId": "math.standard.ccss.a-sse-a-2",
-      "title": "13c: Apply sin\u00b2\u03b8 + cos\u00b2\u03b8 = 1 and its Pythagorean variants",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-13-2-apply-sin-cos-1-and-its-pythagorean-variants-to-ccss-f-tf-c-9",
-      "nodeId": "math.im2.skill.13.2.apply-sin-cos-1-and-its-pythagorean-variants",
-      "standardId": "math.standard.ccss.f-tf-c-9",
-      "title": "13c: Apply sin\u00b2\u03b8 + cos\u00b2\u03b8 = 1 and its Pythagorean variants",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-13-2-use-pythagorean-identities-to-find-missing-trig-values-and-s-to-ccss-a-sse-a-2",
-      "nodeId": "math.im2.skill.13.2.use-pythagorean-identities-to-find-missing-trig-values-and-s",
-      "standardId": "math.standard.ccss.a-sse-a-2",
-      "title": "13d: Use Pythagorean identities to find missing trig values and simplify expressions",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-13-2-use-pythagorean-identities-to-find-missing-trig-values-and-s-to-ccss-f-tf-c-9",
-      "nodeId": "math.im2.skill.13.2.use-pythagorean-identities-to-find-missing-trig-values-and-s",
-      "standardId": "math.standard.ccss.f-tf-c-9",
-      "title": "13d: Use Pythagorean identities to find missing trig values and simplify expressions",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-13-3-apply-sum-and-difference-identities-for-sine-cosine-and-tang-to-ccss-f-tf-a-2",
-      "nodeId": "math.im2.skill.13.3.apply-sum-and-difference-identities-for-sine-cosine-and-tang",
-      "standardId": "math.standard.ccss.f-tf-a-2",
-      "title": "13e: Apply sum and difference identities for sine, cosine, and tangent",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-13-3-apply-sum-and-difference-identities-for-sine-cosine-and-tang-to-ccss-f-tf-c-8",
-      "nodeId": "math.im2.skill.13.3.apply-sum-and-difference-identities-for-sine-cosine-and-tang",
       "standardId": "math.standard.ccss.f-tf-c-8",
-      "title": "13e: Apply sum and difference identities for sine, cosine, and tangent",
+      "title": "13c: Apply sin\u00b2\u03b8 + cos\u00b2\u03b8 = 1 and its Pythagorean variants",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Example 1 uses the sum of the squared sine and cosine. Example 2 uses its cotangent variant. These are applications of the identity."
     },
     {
-      "edgeId": "math.alignment.im2-skill-13-4-apply-double-angle-identities-for-sine-cosine-all-three-form-to-ccss-f-tf-b-6",
+      "edgeId": "math.alignment.im2-skill-13-2-use-pythagorean-identities-to-find-missing-trig-values-and-s-to-ccss-f-tf-c-8",
+      "nodeId": "math.im2.skill.13.2.use-pythagorean-identities-to-find-missing-trig-values-and-s",
+      "standardId": "math.standard.ccss.f-tf-c-8",
+      "title": "13d: Use Pythagorean identities to find missing trig values and simplify expressions",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Use the Pythagorean identity to recover a missing ratio and select its sign from the quadrant. See Lesson 13.1, Examples 1 and 2, and the Lesson 13.2 simplifications."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-13-3-apply-sum-and-difference-identities-for-sine-cosine-and-tang-to-ccss-f-tf-c-9",
+      "nodeId": "math.im2.skill.13.3.apply-sum-and-difference-identities-for-sine-cosine-and-tang",
+      "standardId": "math.standard.ccss.f-tf-c-9",
+      "title": "13e: Apply sum and difference identities for sine, cosine, and tangent",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Examples 1 and 2 use addition and subtraction formulas for exact values. This component covers application of the formulas."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-13-4-apply-double-angle-identities-for-sine-cosine-all-three-form-to-ccss-f-tf-c-9",
       "nodeId": "math.im2.skill.13.4.apply-double-angle-identities-for-sine-cosine-all-three-form",
-      "standardId": "math.standard.ccss.f-tf-b-6",
+      "standardId": "math.standard.ccss.f-tf-c-9",
       "title": "13g: Apply double-angle identities for sine, cosine (all three forms), and tangent",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "The lesson derives the double-angle identities by adding an angle to itself. Example 2 uses this special case of the sine sum formula."
     },
     {
-      "edgeId": "math.alignment.im2-skill-13-4-apply-double-angle-identities-for-sine-cosine-all-three-form-to-ccss-f-tf-b-7",
-      "nodeId": "math.im2.skill.13.4.apply-double-angle-identities-for-sine-cosine-all-three-form",
+      "edgeId": "math.alignment.im2-skill-13-5-solve-trigonometric-equations-on-a-restricted-domain-using-a-to-ccss-f-tf-b-7",
+      "nodeId": "math.im2.skill.13.5.solve-trigonometric-equations-on-a-restricted-domain-using-a",
       "standardId": "math.standard.ccss.f-tf-b-7",
-      "title": "13g: Apply double-angle identities for sine, cosine (all three forms), and tangent",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-13-5-solve-trigonometric-equations-on-a-restricted-domain-using-a-to-ccss-f-tf-c-8",
-      "nodeId": "math.im2.skill.13.5.solve-trigonometric-equations-on-a-restricted-domain-using-a",
-      "standardId": "math.standard.ccss.f-tf-c-8",
       "title": "13i: Solve trigonometric equations on a restricted domain using algebraic manipulation and identities",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Example 3 uses inverse sine and the time restriction to select a tide crossing. A restricted algebraic solution alone does not assess the complete modeling standard."
     },
     {
-      "edgeId": "math.alignment.im2-skill-13-5-solve-trigonometric-equations-on-a-restricted-domain-using-a-to-ccss-f-tf-c-9",
-      "nodeId": "math.im2.skill.13.5.solve-trigonometric-equations-on-a-restricted-domain-using-a",
-      "standardId": "math.standard.ccss.f-tf-c-9",
-      "title": "13i: Solve trigonometric equations on a restricted domain using algebraic manipulation and identities",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-13-5-use-graphical-methods-to-verify-solutions-of-trigonometric-e-to-ccss-f-tf-c-8",
       "nodeId": "math.im2.skill.13.5.use-graphical-methods-to-verify-solutions-of-trigonometric-e",
-      "standardId": "math.standard.ccss.f-tf-c-8",
       "title": "13k: Use graphical methods to verify solutions of trigonometric equations",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-13-5-use-graphical-methods-to-verify-solutions-of-trigonometric-e-to-ccss-f-tf-c-9",
-      "nodeId": "math.im2.skill.13.5.use-graphical-methods-to-verify-solutions-of-trigonometric-e",
-      "standardId": "math.standard.ccss.f-tf-c-9",
-      "title": "13k: Use graphical methods to verify solutions of trigonometric equations",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "issue": "ALIGNMENT_MISSING",
+      "reason": "Graphical verification needs a worked graph or intersection task. A-REI.D.11 is absent from this catalog. A visual check alone does not show use of an inverse function in a model."
     },
     {
       "edgeId": "math.alignment.im2-skill-2-1-find-the-sum-of-exterior-angles-and-apply-exterior-angle-rel-to-ccss-g-co-c-10",

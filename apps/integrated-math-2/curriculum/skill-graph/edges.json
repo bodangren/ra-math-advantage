@@ -2,7 +2,7 @@
   "meta": {
     "course": "IM2",
     "totalNodes": 797,
-    "totalEdges": 2027
+    "totalEdges": 1990
   },
   "nodes": [
     {
@@ -19064,23 +19064,23 @@
       }
     },
     {
-      "id": "math.alignment.im2-example-13-1-001-to-ccss-f-tf-a-1",
+      "id": "math.alignment.im2-example-13-1-001-to-ccss-f-tf-c-8",
       "type": "aligned_to_standard",
       "sourceId": "math.im2.example.13.1.001",
-      "targetId": "math.standard.ccss.f-tf-a-1",
+      "targetId": "math.standard.ccss.f-tf-c-8",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
+          "source": "curriculum/modules/module-13-lesson-1",
           "location": "module-13-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
+          "note": "Example 1 \u2014 Find Exact Values Given One Trigonometric Ratio"
         }
       ],
       "derived": true,
       "derivationMethod": "standards-alignment-script",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-1",
+      "rationale": "Use a given sine and the first quadrant to find cosine and tangent.",
       "metadata": {
         "isPrimary": true,
         "course": "im2",
@@ -19089,46 +19089,23 @@
       }
     },
     {
-      "id": "math.alignment.im2-example-13-1-001-to-ccss-f-tf-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.13.1.001",
-      "targetId": "math.standard.ccss.f-tf-a-2",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-1",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-1",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im2"
-      }
-    },
-    {
-      "id": "math.alignment.im2-example-13-1-002-to-ccss-f-tf-a-1",
+      "id": "math.alignment.im2-example-13-1-002-to-ccss-f-tf-c-8",
       "type": "aligned_to_standard",
       "sourceId": "math.im2.example.13.1.002",
-      "targetId": "math.standard.ccss.f-tf-a-1",
+      "targetId": "math.standard.ccss.f-tf-c-8",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
+          "source": "curriculum/modules/module-13-lesson-1",
           "location": "module-13-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
+          "note": "Example 2 \u2014 Find Values in Different Quadrants"
         }
       ],
       "derived": true,
       "derivationMethod": "standards-alignment-script",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-1",
+      "rationale": "Find cosine from sine. Use the third quadrant to choose the negative root.",
       "metadata": {
         "isPrimary": true,
         "course": "im2",
@@ -19137,46 +19114,23 @@
       }
     },
     {
-      "id": "math.alignment.im2-example-13-1-002-to-ccss-f-tf-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.13.1.002",
-      "targetId": "math.standard.ccss.f-tf-a-2",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-1",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-1",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im2"
-      }
-    },
-    {
-      "id": "math.alignment.im2-example-13-1-003-to-ccss-f-tf-a-1",
+      "id": "math.alignment.im2-example-13-1-003-to-ccss-f-tf-c-8",
       "type": "aligned_to_standard",
       "sourceId": "math.im2.example.13.1.003",
-      "targetId": "math.standard.ccss.f-tf-a-1",
+      "targetId": "math.standard.ccss.f-tf-c-8",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
+          "source": "curriculum/modules/module-13-lesson-1",
           "location": "module-13-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
+          "note": "Example 3 \u2014 Simplify Trigonometric Expressions"
         }
       ],
       "derived": true,
       "derivationMethod": "standards-alignment-script",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-1",
+      "rationale": "Factor out secant and use the tangent and secant form of the Pythagorean identity.",
       "metadata": {
         "isPrimary": true,
         "course": "im2",
@@ -19185,46 +19139,23 @@
       }
     },
     {
-      "id": "math.alignment.im2-example-13-1-003-to-ccss-f-tf-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.13.1.003",
-      "targetId": "math.standard.ccss.f-tf-a-2",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-1",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-1",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im2"
-      }
-    },
-    {
-      "id": "math.alignment.im2-example-13-1-004-to-ccss-f-tf-a-1",
+      "id": "math.alignment.im2-example-13-1-004-to-ccss-g-srt-c-7",
       "type": "aligned_to_standard",
       "sourceId": "math.im2.example.13.1.004",
-      "targetId": "math.standard.ccss.f-tf-a-1",
+      "targetId": "math.standard.ccss.g-srt-c-7",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
+          "source": "curriculum/modules/module-13-lesson-1",
           "location": "module-13-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
+          "note": "Example 4 \u2014 Simplify Cofunction Expressions"
         }
       ],
       "derived": true,
       "derivationMethod": "standards-alignment-script",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-1",
+      "rationale": "Replace the cosine of a complementary angle with sine before rewriting cotangent.",
       "metadata": {
         "isPrimary": true,
         "course": "im2",
@@ -19233,46 +19164,23 @@
       }
     },
     {
-      "id": "math.alignment.im2-example-13-1-004-to-ccss-f-tf-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.13.1.004",
-      "targetId": "math.standard.ccss.f-tf-a-2",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-1",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-1",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im2"
-      }
-    },
-    {
-      "id": "math.alignment.im2-example-13-1-005-to-ccss-f-tf-a-1",
+      "id": "math.alignment.im2-example-13-1-005-to-ccss-f-tf-c-8",
       "type": "aligned_to_standard",
       "sourceId": "math.im2.example.13.1.005",
-      "targetId": "math.standard.ccss.f-tf-a-1",
+      "targetId": "math.standard.ccss.f-tf-c-8",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
+          "source": "curriculum/modules/module-13-lesson-1",
           "location": "module-13-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
+          "note": "Example 5 \u2014 Simplify Real-World Wave Equations"
         }
       ],
       "derived": true,
       "derivationMethod": "standards-alignment-script",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-1",
+      "rationale": "Simplify the wave expressions with the sine and cosine squares and the tangent and secant form of the identity.",
       "metadata": {
         "isPrimary": true,
         "course": "im2",
@@ -19281,46 +19189,23 @@
       }
     },
     {
-      "id": "math.alignment.im2-example-13-1-005-to-ccss-f-tf-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.13.1.005",
-      "targetId": "math.standard.ccss.f-tf-a-2",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-1",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-1",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im2"
-      }
-    },
-    {
-      "id": "math.alignment.im2-example-13-2-007-to-ccss-a-sse-a-2",
+      "id": "math.alignment.im2-example-13-2-007-to-ccss-f-tf-c-8",
       "type": "aligned_to_standard",
       "sourceId": "math.im2.example.13.2.007",
-      "targetId": "math.standard.ccss.a-sse-a-2",
+      "targetId": "math.standard.ccss.f-tf-c-8",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
+          "source": "curriculum/modules/module-13-lesson-2",
           "location": "module-13-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
+          "note": "Example 1 \u2014 Verify by Transforming One Side"
         }
       ],
       "derived": true,
       "derivationMethod": "standards-alignment-script",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-2",
+      "rationale": "Replace tangent with a quotient to obtain the sum of the squared sine and cosine.",
       "metadata": {
         "isPrimary": true,
         "course": "im2",
@@ -19329,74 +19214,28 @@
       }
     },
     {
-      "id": "math.alignment.im2-example-13-2-007-to-ccss-f-tf-c-9",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.13.2.007",
-      "targetId": "math.standard.ccss.f-tf-c-9",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-2",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-2",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im2"
-      }
-    },
-    {
-      "id": "math.alignment.im2-example-13-2-008-to-ccss-a-sse-a-2",
+      "id": "math.alignment.im2-example-13-2-008-to-ccss-f-tf-c-8",
       "type": "aligned_to_standard",
       "sourceId": "math.im2.example.13.2.008",
-      "targetId": "math.standard.ccss.a-sse-a-2",
+      "targetId": "math.standard.ccss.f-tf-c-8",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
+          "source": "curriculum/modules/module-13-lesson-2",
           "location": "module-13-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
+          "note": "Example 2 \u2014 Verify Using Multiple Identities"
         }
       ],
       "derived": true,
       "derivationMethod": "standards-alignment-script",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-2",
+      "rationale": "Expand the product and use the cotangent and cosecant form of the Pythagorean identity.",
       "metadata": {
         "isPrimary": true,
         "course": "im2",
         "originalWeight": 0.8,
         "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im2-example-13-2-008-to-ccss-f-tf-c-9",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.13.2.008",
-      "targetId": "math.standard.ccss.f-tf-c-9",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-2",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-2",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im2"
       }
     },
     {
@@ -19408,15 +19247,15 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
+          "source": "curriculum/modules/module-13-lesson-2",
           "location": "module-13-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
+          "note": "Example 3 \u2014 Transform Each Side Independently"
         }
       ],
       "derived": true,
       "derivationMethod": "standards-alignment-script",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-2",
+      "rationale": "Recognize the square of a sum. Rewrite each side independently on the original domain.",
       "metadata": {
         "isPrimary": true,
         "course": "im2",
@@ -19425,597 +19264,296 @@
       }
     },
     {
-      "id": "math.alignment.im2-example-13-2-009-to-ccss-f-tf-c-9",
+      "id": "math.alignment.im2-example-13-2-010-to-ccss-f-tf-a-2",
       "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.13.2.009",
-      "targetId": "math.standard.ccss.f-tf-c-9",
-      "weight": 0.5,
+      "sourceId": "math.im2.example.13.2.010",
+      "targetId": "math.standard.ccss.f-tf-a-2",
+      "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
+          "source": "curriculum/modules/module-13-lesson-2",
           "location": "module-13-lesson-2",
-          "note": "Mapped via lesson standard"
+          "note": "Example 4 \u2014 Verify the Cofunction Identity"
         }
       ],
       "derived": true,
       "derivationMethod": "standards-alignment-script",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-2",
+      "rationale": "Use a quarter turn on the unit circle to relate coordinates for real angles in radians.",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im2",
+        "originalWeight": 0.8,
+        "weightNormalization": "t5-review-remediation"
+      }
+    },
+    {
+      "id": "math.alignment.im2-example-13-3-013-to-ccss-f-tf-c-9",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.example.13.3.013",
+      "targetId": "math.standard.ccss.f-tf-c-9",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-13-lesson-3",
+          "location": "module-13-lesson-3",
+          "note": "Example 1 \u2014 Find Exact Values Using Sum Identities"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "standards-alignment-script",
+      "reviewStatus": "draft",
+      "rationale": "Apply the sine sum formula to 90 degrees plus 45 degrees.",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im2",
+        "originalWeight": 0.8,
+        "weightNormalization": "t5-review-remediation"
+      }
+    },
+    {
+      "id": "math.alignment.im2-example-13-3-014-to-ccss-f-tf-c-9",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.example.13.3.014",
+      "targetId": "math.standard.ccss.f-tf-c-9",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-13-lesson-3",
+          "location": "module-13-lesson-3",
+          "note": "Example 2 \u2014 Find cos 165 degrees Using Difference Identity"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "standards-alignment-script",
+      "reviewStatus": "draft",
+      "rationale": "Use the cosine difference formula for 45 degrees minus 30 degrees to evaluate cosine at 165 degrees.",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im2",
+        "originalWeight": 0.8,
+        "weightNormalization": "t5-review-remediation"
+      }
+    },
+    {
+      "id": "math.alignment.im2-example-13-3-015-to-ccss-f-tf-c-9",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.example.13.3.015",
+      "targetId": "math.standard.ccss.f-tf-c-9",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-13-lesson-3",
+          "location": "module-13-lesson-3",
+          "note": "Example 3 \u2014 Apply Identities to Real-World Problem"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "standards-alignment-script",
+      "reviewStatus": "draft",
+      "rationale": "Use the sine sum formula for 75 degrees to calculate the tile area.",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im2",
+        "originalWeight": 0.8,
+        "weightNormalization": "t5-review-remediation"
+      }
+    },
+    {
+      "id": "math.alignment.im2-example-13-3-016-to-ccss-f-tf-c-9",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.example.13.3.016",
+      "targetId": "math.standard.ccss.f-tf-c-9",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-13-lesson-3",
+          "location": "module-13-lesson-3",
+          "note": "Example 4 \u2014 Verify Identities Using Sum/Difference Formulas"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "standards-alignment-script",
+      "reviewStatus": "draft",
+      "rationale": "Expand a cosine sum and a sine difference to verify that the two expressions agree.",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im2",
+        "originalWeight": 0.8,
+        "weightNormalization": "t5-review-remediation"
+      }
+    },
+    {
+      "id": "math.alignment.im2-example-13-3-017-to-ccss-f-tf-c-9",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.example.13.3.017",
+      "targetId": "math.standard.ccss.f-tf-c-9",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-13-lesson-3",
+          "location": "module-13-lesson-3",
+          "note": "Example 5 \u2014 Use Sum/Difference Identities to Write Single Expressions"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "standards-alignment-script",
+      "reviewStatus": "draft",
+      "rationale": "Recognize the sine sum formula in reverse and evaluate the resulting sine.",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im2",
+        "originalWeight": 0.8,
+        "weightNormalization": "t5-review-remediation"
+      }
+    },
+    {
+      "id": "math.alignment.im2-example-13-4-019-to-ccss-f-tf-c-8",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.example.13.4.019",
+      "targetId": "math.standard.ccss.f-tf-c-8",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-13-lesson-4",
+          "location": "module-13-lesson-4",
+          "note": "Example 1 \u2014 Find sin(2theta), cos(2theta), sin(theta/2), cos(theta/2)"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "standards-alignment-script",
+      "reviewStatus": "draft",
+      "rationale": "Use the given sine and the second quadrant to determine the missing cosine.",
       "metadata": {
         "isPrimary": false,
         "course": "im2"
       }
     },
     {
-      "id": "math.alignment.im2-example-13-2-010-to-ccss-a-sse-a-2",
+      "id": "math.alignment.im2-example-13-4-019-to-ccss-f-tf-c-9",
       "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.13.2.010",
+      "sourceId": "math.im2.example.13.4.019",
+      "targetId": "math.standard.ccss.f-tf-c-9",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-13-lesson-4",
+          "location": "module-13-lesson-4",
+          "note": "Example 1 \u2014 Find sin(2theta), cos(2theta), sin(theta/2), cos(theta/2)"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "standards-alignment-script",
+      "reviewStatus": "draft",
+      "rationale": "Apply the equal-angle case of the sine and cosine addition formulas to evaluate the double angle.",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im2",
+        "originalWeight": 0.8,
+        "weightNormalization": "t5-review-remediation"
+      }
+    },
+    {
+      "id": "math.alignment.im2-example-13-4-020-to-ccss-f-tf-c-9",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.example.13.4.020",
+      "targetId": "math.standard.ccss.f-tf-c-9",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-13-lesson-4",
+          "location": "module-13-lesson-4",
+          "note": "Example 2 \u2014 Apply Double-Angle to Sound Wave Problem"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "standards-alignment-script",
+      "reviewStatus": "draft",
+      "rationale": "Apply the equal-angle case of the sine addition formula to rewrite the wave expression.",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im2",
+        "originalWeight": 0.8,
+        "weightNormalization": "t5-review-remediation"
+      }
+    },
+    {
+      "id": "math.alignment.im2-example-13-4-023-to-ccss-8-g-a-5",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.example.13.4.023",
+      "targetId": "math.standard.ccss.8-g-a-5",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-13-lesson-4",
+          "location": "module-13-lesson-4",
+          "note": "Example 5 \u2014 Structure Problem with Isosceles Right Triangle"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "standards-alignment-script",
+      "reviewStatus": "draft",
+      "rationale": "Use the angle sum of the smaller triangle to find the angle between the two bisectors. This is an application of the angle sum component.",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im2",
+        "originalWeight": 0.8,
+        "weightNormalization": "t5-review-remediation"
+      }
+    },
+    {
+      "id": "math.alignment.im2-example-13-5-025-to-ccss-a-rei-b-4",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.example.13.5.025",
+      "targetId": "math.standard.ccss.a-rei-b-4",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-13-lesson-5",
+          "location": "module-13-lesson-5",
+          "note": "Example 1 \u2014 Solve on a Restricted Interval"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "standards-alignment-script",
+      "reviewStatus": "draft",
+      "rationale": "Solve the quadratic in the cosine value by taking both square roots. This component precedes the search for angles on the interval.",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im2",
+        "originalWeight": 0.8,
+        "weightNormalization": "t5-review-remediation"
+      }
+    },
+    {
+      "id": "math.alignment.im2-example-13-5-026-to-ccss-a-sse-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.example.13.5.026",
       "targetId": "math.standard.ccss.a-sse-a-2",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-2",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im2",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im2-example-13-2-010-to-ccss-f-tf-c-9",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.13.2.010",
-      "targetId": "math.standard.ccss.f-tf-c-9",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-2",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-2",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im2"
-      }
-    },
-    {
-      "id": "math.alignment.im2-example-13-3-013-to-ccss-f-tf-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.13.3.013",
-      "targetId": "math.standard.ccss.f-tf-a-2",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-3",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-3",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im2"
-      }
-    },
-    {
-      "id": "math.alignment.im2-example-13-3-013-to-ccss-f-tf-c-8",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.13.3.013",
-      "targetId": "math.standard.ccss.f-tf-c-8",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-3",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-3",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im2",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im2-example-13-3-014-to-ccss-f-tf-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.13.3.014",
-      "targetId": "math.standard.ccss.f-tf-a-2",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-3",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-3",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im2"
-      }
-    },
-    {
-      "id": "math.alignment.im2-example-13-3-014-to-ccss-f-tf-c-8",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.13.3.014",
-      "targetId": "math.standard.ccss.f-tf-c-8",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-3",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-3",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im2",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im2-example-13-3-015-to-ccss-f-tf-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.13.3.015",
-      "targetId": "math.standard.ccss.f-tf-a-2",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-3",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-3",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im2"
-      }
-    },
-    {
-      "id": "math.alignment.im2-example-13-3-015-to-ccss-f-tf-c-8",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.13.3.015",
-      "targetId": "math.standard.ccss.f-tf-c-8",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-3",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-3",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im2",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im2-example-13-3-016-to-ccss-f-tf-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.13.3.016",
-      "targetId": "math.standard.ccss.f-tf-a-2",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-3",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-3",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im2"
-      }
-    },
-    {
-      "id": "math.alignment.im2-example-13-3-016-to-ccss-f-tf-c-8",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.13.3.016",
-      "targetId": "math.standard.ccss.f-tf-c-8",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-3",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-3",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im2",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im2-example-13-3-017-to-ccss-f-tf-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.13.3.017",
-      "targetId": "math.standard.ccss.f-tf-a-2",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-3",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-3",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im2"
-      }
-    },
-    {
-      "id": "math.alignment.im2-example-13-3-017-to-ccss-f-tf-c-8",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.13.3.017",
-      "targetId": "math.standard.ccss.f-tf-c-8",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-3",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-3",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im2",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im2-example-13-4-019-to-ccss-f-tf-b-6",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.13.4.019",
-      "targetId": "math.standard.ccss.f-tf-b-6",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-4",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-4",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im2"
-      }
-    },
-    {
-      "id": "math.alignment.im2-example-13-4-019-to-ccss-f-tf-b-7",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.13.4.019",
-      "targetId": "math.standard.ccss.f-tf-b-7",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-4",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im2",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im2-example-13-4-020-to-ccss-f-tf-b-6",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.13.4.020",
-      "targetId": "math.standard.ccss.f-tf-b-6",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-4",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-4",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im2"
-      }
-    },
-    {
-      "id": "math.alignment.im2-example-13-4-020-to-ccss-f-tf-b-7",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.13.4.020",
-      "targetId": "math.standard.ccss.f-tf-b-7",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-4",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im2",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im2-example-13-4-021-to-ccss-f-tf-b-6",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.13.4.021",
-      "targetId": "math.standard.ccss.f-tf-b-6",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-4",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-4",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im2"
-      }
-    },
-    {
-      "id": "math.alignment.im2-example-13-4-021-to-ccss-f-tf-b-7",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.13.4.021",
-      "targetId": "math.standard.ccss.f-tf-b-7",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-4",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im2",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im2-example-13-4-022-to-ccss-f-tf-b-6",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.13.4.022",
-      "targetId": "math.standard.ccss.f-tf-b-6",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-4",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-4",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im2"
-      }
-    },
-    {
-      "id": "math.alignment.im2-example-13-4-022-to-ccss-f-tf-b-7",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.13.4.022",
-      "targetId": "math.standard.ccss.f-tf-b-7",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-4",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im2",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im2-example-13-4-023-to-ccss-f-tf-b-6",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.13.4.023",
-      "targetId": "math.standard.ccss.f-tf-b-6",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-4",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-4",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im2"
-      }
-    },
-    {
-      "id": "math.alignment.im2-example-13-4-023-to-ccss-f-tf-b-7",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.13.4.023",
-      "targetId": "math.standard.ccss.f-tf-b-7",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-4",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im2",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im2-example-13-5-025-to-ccss-f-tf-c-8",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.13.5.025",
-      "targetId": "math.standard.ccss.f-tf-c-8",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
+          "source": "curriculum/modules/module-13-lesson-5",
           "location": "module-13-lesson-5",
-          "note": "Mapped via lesson standard"
+          "note": "Example 2 \u2014 Solve for All Values (Radians)"
         }
       ],
       "derived": true,
       "derivationMethod": "standards-alignment-script",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-5",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im2"
-      }
-    },
-    {
-      "id": "math.alignment.im2-example-13-5-025-to-ccss-f-tf-c-9",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.13.5.025",
-      "targetId": "math.standard.ccss.f-tf-c-9",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-5",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-5",
+      "rationale": "Rewrite cosine of a double angle in terms of cosine to expose a quadratic that factors.",
       "metadata": {
         "isPrimary": true,
         "course": "im2",
@@ -20024,142 +19562,23 @@
       }
     },
     {
-      "id": "math.alignment.im2-example-13-5-026-to-ccss-f-tf-c-8",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.13.5.026",
-      "targetId": "math.standard.ccss.f-tf-c-8",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-5",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-5",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im2"
-      }
-    },
-    {
-      "id": "math.alignment.im2-example-13-5-026-to-ccss-f-tf-c-9",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.13.5.026",
-      "targetId": "math.standard.ccss.f-tf-c-9",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-5",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-5",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im2",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im2-example-13-5-027-to-ccss-f-tf-c-8",
+      "id": "math.alignment.im2-example-13-5-027-to-ccss-f-tf-b-7",
       "type": "aligned_to_standard",
       "sourceId": "math.im2.example.13.5.027",
-      "targetId": "math.standard.ccss.f-tf-c-8",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-5",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-5",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im2"
-      }
-    },
-    {
-      "id": "math.alignment.im2-example-13-5-027-to-ccss-f-tf-c-9",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.13.5.027",
-      "targetId": "math.standard.ccss.f-tf-c-9",
+      "targetId": "math.standard.ccss.f-tf-b-7",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
+          "source": "curriculum/modules/module-13-lesson-5",
           "location": "module-13-lesson-5",
-          "note": "Mapped via lesson standard (primary)"
+          "note": "Example 3 \u2014 Apply to Real-World Model"
         }
       ],
       "derived": true,
       "derivationMethod": "standards-alignment-script",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-5",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im2",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im2-example-13-5-028-to-ccss-f-tf-c-8",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.13.5.028",
-      "targetId": "math.standard.ccss.f-tf-c-8",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-5",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-5",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im2"
-      }
-    },
-    {
-      "id": "math.alignment.im2-example-13-5-028-to-ccss-f-tf-c-9",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.13.5.028",
-      "targetId": "math.standard.ccss.f-tf-c-9",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-5",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-5",
+      "rationale": "Solve the tide model with inverse sine. Compare crossings with the construction time and interpret the next crossing as a clock time.",
       "metadata": {
         "isPrimary": true,
         "course": "im2",
@@ -20172,90 +19591,19 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im2.example.13.5.029",
       "targetId": "math.standard.ccss.f-tf-c-8",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-5",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-5",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im2"
-      }
-    },
-    {
-      "id": "math.alignment.im2-example-13-5-029-to-ccss-f-tf-c-9",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.13.5.029",
-      "targetId": "math.standard.ccss.f-tf-c-9",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
+          "source": "curriculum/modules/module-13-lesson-5",
           "location": "module-13-lesson-5",
-          "note": "Mapped via lesson standard (primary)"
+          "note": "Example 5 \u2014 Solve Equations with Multiple Trig Functions"
         }
       ],
       "derived": true,
       "derivationMethod": "standards-alignment-script",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-5",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im2",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im2-example-13-5-030-to-ccss-f-tf-c-8",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.13.5.030",
-      "targetId": "math.standard.ccss.f-tf-c-8",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-5",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-5",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im2"
-      }
-    },
-    {
-      "id": "math.alignment.im2-example-13-5-030-to-ccss-f-tf-c-9",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.13.5.030",
-      "targetId": "math.standard.ccss.f-tf-c-9",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-5",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-5",
+      "rationale": "Use the sum of the squared sine and cosine after squaring the equation. Check the original equation for extraneous solutions.",
       "metadata": {
         "isPrimary": true,
         "course": "im2",
@@ -30304,119 +29652,23 @@
       }
     },
     {
-      "id": "math.alignment.im2-skill-13-1-apply-reciprocal-and-quotient-identities-to-simplify-and-eva-to-ccss-f-tf-a-1",
+      "id": "math.alignment.im2-skill-13-1-apply-reciprocal-and-quotient-identities-to-simplify-and-eva-to-ccss-a-sse-a-2",
       "type": "aligned_to_standard",
       "sourceId": "math.im2.skill.13.1.apply-reciprocal-and-quotient-identities-to-simplify-and-eva",
-      "targetId": "math.standard.ccss.f-tf-a-1",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-1",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im2",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im2-skill-13-1-apply-reciprocal-and-quotient-identities-to-simplify-and-eva-to-ccss-f-tf-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.skill.13.1.apply-reciprocal-and-quotient-identities-to-simplify-and-eva",
-      "targetId": "math.standard.ccss.f-tf-a-2",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-1",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-1",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im2"
-      }
-    },
-    {
-      "id": "math.alignment.im2-skill-13-1-verify-trigonometric-identities-using-fundamental-relationsh-to-ccss-f-tf-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.skill.13.1.verify-trigonometric-identities-using-fundamental-relationsh",
-      "targetId": "math.standard.ccss.f-tf-a-1",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-1",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im2",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im2-skill-13-1-verify-trigonometric-identities-using-fundamental-relationsh-to-ccss-f-tf-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.skill.13.1.verify-trigonometric-identities-using-fundamental-relationsh",
-      "targetId": "math.standard.ccss.f-tf-a-2",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-1",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-1",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im2"
-      }
-    },
-    {
-      "id": "math.alignment.im2-skill-13-2-apply-sin-cos-1-and-its-pythagorean-variants-to-ccss-a-sse-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.skill.13.2.apply-sin-cos-1-and-its-pythagorean-variants",
       "targetId": "math.standard.ccss.a-sse-a-2",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "curriculum/modules/module-13-lesson-1",
+          "location": "module-13-lesson-1",
+          "note": "13a: Apply reciprocal and quotient identities to simplify and evaluate trigonometric expressions"
         }
       ],
       "derived": true,
       "derivationMethod": "standards-alignment-script",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-2",
+      "rationale": "Example 4 rewrites cotangent as cosine divided by sine. This structure exposes a common factor and the original domain restriction.",
       "metadata": {
         "isPrimary": true,
         "course": "im2",
@@ -30425,46 +29677,23 @@
       }
     },
     {
-      "id": "math.alignment.im2-skill-13-2-apply-sin-cos-1-and-its-pythagorean-variants-to-ccss-f-tf-c-9",
+      "id": "math.alignment.im2-skill-13-1-verify-trigonometric-identities-using-fundamental-relationsh-to-ccss-a-sse-a-2",
       "type": "aligned_to_standard",
-      "sourceId": "math.im2.skill.13.2.apply-sin-cos-1-and-its-pythagorean-variants",
-      "targetId": "math.standard.ccss.f-tf-c-9",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-2",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-2",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im2"
-      }
-    },
-    {
-      "id": "math.alignment.im2-skill-13-2-use-pythagorean-identities-to-find-missing-trig-values-and-s-to-ccss-a-sse-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.skill.13.2.use-pythagorean-identities-to-find-missing-trig-values-and-s",
+      "sourceId": "math.im2.skill.13.1.verify-trigonometric-identities-using-fundamental-relationsh",
       "targetId": "math.standard.ccss.a-sse-a-2",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "curriculum/modules/module-13-lesson-1",
+          "location": "module-13-lesson-1",
+          "note": "13b: Verify trigonometric identities using fundamental relationships"
         }
       ],
       "derived": true,
       "derivationMethod": "standards-alignment-script",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-2",
+      "rationale": "Use equivalent forms to verify identities. Example 5 rewrites a reciprocal square before combining terms.",
       "metadata": {
         "isPrimary": true,
         "course": "im2",
@@ -30473,69 +29702,23 @@
       }
     },
     {
-      "id": "math.alignment.im2-skill-13-2-use-pythagorean-identities-to-find-missing-trig-values-and-s-to-ccss-f-tf-c-9",
+      "id": "math.alignment.im2-skill-13-2-apply-sin-cos-1-and-its-pythagorean-variants-to-ccss-f-tf-c-8",
       "type": "aligned_to_standard",
-      "sourceId": "math.im2.skill.13.2.use-pythagorean-identities-to-find-missing-trig-values-and-s",
-      "targetId": "math.standard.ccss.f-tf-c-9",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-2",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-2",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im2"
-      }
-    },
-    {
-      "id": "math.alignment.im2-skill-13-3-apply-sum-and-difference-identities-for-sine-cosine-and-tang-to-ccss-f-tf-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.skill.13.3.apply-sum-and-difference-identities-for-sine-cosine-and-tang",
-      "targetId": "math.standard.ccss.f-tf-a-2",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-3",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-3",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im2"
-      }
-    },
-    {
-      "id": "math.alignment.im2-skill-13-3-apply-sum-and-difference-identities-for-sine-cosine-and-tang-to-ccss-f-tf-c-8",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.skill.13.3.apply-sum-and-difference-identities-for-sine-cosine-and-tang",
+      "sourceId": "math.im2.skill.13.2.apply-sin-cos-1-and-its-pythagorean-variants",
       "targetId": "math.standard.ccss.f-tf-c-8",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-3",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "curriculum/modules/module-13-lesson-2",
+          "location": "module-13-lesson-2",
+          "note": "13c: Apply sin\u00b2\u03b8 + cos\u00b2\u03b8 = 1 and its Pythagorean variants"
         }
       ],
       "derived": true,
       "derivationMethod": "standards-alignment-script",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-3",
+      "rationale": "Example 1 uses the sum of the squared sine and cosine. Example 2 uses its cotangent variant. These are applications of the identity.",
       "metadata": {
         "isPrimary": true,
         "course": "im2",
@@ -30544,142 +29727,98 @@
       }
     },
     {
-      "id": "math.alignment.im2-skill-13-4-apply-double-angle-identities-for-sine-cosine-all-three-form-to-ccss-f-tf-b-6",
+      "id": "math.alignment.im2-skill-13-2-use-pythagorean-identities-to-find-missing-trig-values-and-s-to-ccss-f-tf-c-8",
       "type": "aligned_to_standard",
-      "sourceId": "math.im2.skill.13.4.apply-double-angle-identities-for-sine-cosine-all-three-form",
-      "targetId": "math.standard.ccss.f-tf-b-6",
-      "weight": 0.5,
+      "sourceId": "math.im2.skill.13.2.use-pythagorean-identities-to-find-missing-trig-values-and-s",
+      "targetId": "math.standard.ccss.f-tf-c-8",
+      "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-4",
-          "note": "Mapped via lesson standard"
+          "source": "curriculum/modules/module-13-lesson-2",
+          "location": "module-13-lesson-2",
+          "note": "13d: Use Pythagorean identities to find missing trig values and simplify expressions"
         }
       ],
       "derived": true,
       "derivationMethod": "standards-alignment-script",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-4",
+      "rationale": "Use the Pythagorean identity to recover a missing ratio and select its sign from the quadrant. See Lesson 13.1, Examples 1 and 2, and the Lesson 13.2 simplifications.",
       "metadata": {
-        "isPrimary": false,
-        "course": "im2"
+        "isPrimary": true,
+        "course": "im2",
+        "originalWeight": 0.8,
+        "weightNormalization": "t5-review-remediation"
       }
     },
     {
-      "id": "math.alignment.im2-skill-13-4-apply-double-angle-identities-for-sine-cosine-all-three-form-to-ccss-f-tf-b-7",
+      "id": "math.alignment.im2-skill-13-3-apply-sum-and-difference-identities-for-sine-cosine-and-tang-to-ccss-f-tf-c-9",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.skill.13.3.apply-sum-and-difference-identities-for-sine-cosine-and-tang",
+      "targetId": "math.standard.ccss.f-tf-c-9",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-13-lesson-3",
+          "location": "module-13-lesson-3",
+          "note": "13e: Apply sum and difference identities for sine, cosine, and tangent"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "standards-alignment-script",
+      "reviewStatus": "draft",
+      "rationale": "Examples 1 and 2 use addition and subtraction formulas for exact values. This component covers application of the formulas.",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im2",
+        "originalWeight": 0.8,
+        "weightNormalization": "t5-review-remediation"
+      }
+    },
+    {
+      "id": "math.alignment.im2-skill-13-4-apply-double-angle-identities-for-sine-cosine-all-three-form-to-ccss-f-tf-c-9",
       "type": "aligned_to_standard",
       "sourceId": "math.im2.skill.13.4.apply-double-angle-identities-for-sine-cosine-all-three-form",
+      "targetId": "math.standard.ccss.f-tf-c-9",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-13-lesson-4",
+          "location": "module-13-lesson-4",
+          "note": "13g: Apply double-angle identities for sine, cosine (all three forms), and tangent"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "standards-alignment-script",
+      "reviewStatus": "draft",
+      "rationale": "The lesson derives the double-angle identities by adding an angle to itself. Example 2 uses this special case of the sine sum formula.",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im2",
+        "originalWeight": 0.8,
+        "weightNormalization": "t5-review-remediation"
+      }
+    },
+    {
+      "id": "math.alignment.im2-skill-13-5-solve-trigonometric-equations-on-a-restricted-domain-using-a-to-ccss-f-tf-b-7",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.skill.13.5.solve-trigonometric-equations-on-a-restricted-domain-using-a",
       "targetId": "math.standard.ccss.f-tf-b-7",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-4",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im2",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im2-skill-13-5-solve-trigonometric-equations-on-a-restricted-domain-using-a-to-ccss-f-tf-c-8",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.skill.13.5.solve-trigonometric-equations-on-a-restricted-domain-using-a",
-      "targetId": "math.standard.ccss.f-tf-c-8",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
+          "source": "curriculum/modules/module-13-lesson-5",
           "location": "module-13-lesson-5",
-          "note": "Mapped via lesson standard"
+          "note": "13i: Solve trigonometric equations on a restricted domain using algebraic manipulation and identities"
         }
       ],
       "derived": true,
       "derivationMethod": "standards-alignment-script",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-5",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im2"
-      }
-    },
-    {
-      "id": "math.alignment.im2-skill-13-5-solve-trigonometric-equations-on-a-restricted-domain-using-a-to-ccss-f-tf-c-9",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.skill.13.5.solve-trigonometric-equations-on-a-restricted-domain-using-a",
-      "targetId": "math.standard.ccss.f-tf-c-9",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-5",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-5",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im2",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im2-skill-13-5-use-graphical-methods-to-verify-solutions-of-trigonometric-e-to-ccss-f-tf-c-8",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.skill.13.5.use-graphical-methods-to-verify-solutions-of-trigonometric-e",
-      "targetId": "math.standard.ccss.f-tf-c-8",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-5",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-5",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im2"
-      }
-    },
-    {
-      "id": "math.alignment.im2-skill-13-5-use-graphical-methods-to-verify-solutions-of-trigonometric-e-to-ccss-f-tf-c-9",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.skill.13.5.use-graphical-methods-to-verify-solutions-of-trigonometric-e",
-      "targetId": "math.standard.ccss.f-tf-c-9",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-13-lesson-5",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-13-lesson-5",
+      "rationale": "Example 3 uses inverse sine and the time restriction to select a tide crossing. A restricted algebraic solution alone does not assess the complete modeling standard.",
       "metadata": {
         "isPrimary": true,
         "course": "im2",
