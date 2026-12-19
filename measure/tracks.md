@@ -2,9 +2,11 @@
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
    Task 3.6 is checking Integrated Math 1 (IM1) and Integrated Math 2 (IM2) delivery. All 96 IM2 lesson drafts now have a paper task, a checkpoint and two follow-up questions. The isolated run passed 480 IM2 tests and 280 shared practice tests.
-   The IM1 calendar has nine test days. Prepare separate teacher review forms for the first sitting and retake.
+   Check AP Precalculus written work. Teachers need the original question and access to earlier responses. Accept new work only for the current published version.
+   Compare the IM2 draft Common Core links with the operations in all 96 lessons. Check the assessment and lesson versions.
+   The [IM1 assessment review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im1-tests-and-retakes-on-20-december) covered 186 items and 36 print views. Both courses have drafts for all nine test days. Teachers must review the content and time.
    The [assessment checks](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im1-standards-and-im2-tests-on-20-december) verified all 36 IM2 print views. Teachers must review the 18 forms before use. All 492 IM2 tests passed.
-   The IM1 first edition has 79 main Common Core links and 71 supporting links. Eight lessons address mathematical practice only. All 689 IM1 tests passed.
+   The IM1 first edition has 79 main Common Core links and 71 supporting links. Eight lessons address mathematical practice only. All 705 IM1 tests passed.
    The [IM1 and IM2 delivery checks](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im1-and-im2-lesson-delivery-on-20-december) verified the local teacher and student accounts. All 93 IM1 lessons now include practice. The calendar covers 180 days. All 655 IM1 tests passed. A self-check cannot change mastery or placement.
    All 13 IM2 outlines now match the source lessons. Lesson 7.2 checks an intersection. The generated periods preserve math symbols. All 187 curriculum tests passed.
    [Task 3.6 verification](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#written-review-for-the-other-172-im3-assignments) covers all 201 assigned Integrated Math 3 (IM3) tasks. Of these, 29 offer interactive checks and 172 offer written checks with worked answers. Teacher inspection remains necessary.

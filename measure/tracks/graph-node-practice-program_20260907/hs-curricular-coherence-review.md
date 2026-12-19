@@ -237,6 +237,16 @@ Local demonstration accounts verified the saved results for 1.1 Example 1 (7/8),
 
 All 211 focused tests passed. The full IM3 run passed 7,970 tests. It skipped the same two symbolic equivalence cases and three viewport cases. All 16 report tests passed. The curriculum audit, app build, package build, type checks, formatting, lint and Measure checks passed. The local demonstration did not join profiles or measure a correlation with school results.
 
+### IM1 tests and retakes on 20 December
+
+**Teacher drafts.** Open **Review tests and retakes** on the teacher dashboard. The nine test days are 26, 53, 66, 90, 102, 115, 140, 157 and 180. Each form has one two-point task for each lesson in its block. The 93 initial items and 93 retake items differ from the practice questions. Block 3 needs a calculator that can fit a line and find the correlation coefficient. Check the time for graphs and proofs before use.
+
+A second reviewer checked each pair. Corrections specify the constraints for tiling and proof tasks. The criteria accept equivalent inequalities, growth models and sequences. Students must show the steps that earn credit. A teacher must still check difficulty, time and accommodations. The application does not record the paper scores.
+
+**Access and print checks.** The teacher route verifies the account, organization, user name, role and active credential. A student who requested a teacher key returned to the student dashboard. The shared layout keeps the questions and scoring guide separate. Both courses passed checks at widths of 390 and 1,280 pixels. All 72 printed copies passed. The keys showed two one-point criteria per item. No public client file contained a complete assessment prompt, solution or scoring rule.
+
+**Verification.** The isolated copy passed 705 IM1 tests, 492 IM2 tests and two shared app shell tests. Formatting, lint, type checks, backend checks, builds and the project check passed. No school records changed.
+
 ### IM1 standards and IM2 tests on 20 December
 
 **IM1 first edition.** The original 160 links included codes for operations that the lesson did not teach. The corrected set has 150 links to 72 distinct Common Core codes. Of 93 lessons, 79 have a main content code. Six have supporting content only. Eight have a [mathematical practice](https://www.thecorestandards.org/Math/Practice/) only. These are Lessons 10.1, 10.2, 12.1 through 12.5 and 13.5. Do not use a practice or a supporting link as proof of mastery.
