@@ -47,7 +47,12 @@ it("uses only scheduled objectives from the question's own lesson", () => {
   for (const number of getRegisteredModules()) {
     const file = `curriculum/implementation/class-period-packages/module-${number}.json`;
     const { periods } = JSON.parse(readFileSync(file, "utf8")) as {
-      periods: { dayType: string; sourceLesson: string; objectiveCode?: string }[];
+      periods: {
+        dayType: string;
+        sourceLesson: string;
+        objectiveCode?: string;
+        embeddedObjectives?: string[];
+      }[];
     };
     for (const item of getModuleConfig(number)!.questions) {
       for (const code of item.objectiveTags) {
@@ -56,7 +61,7 @@ it("uses only scheduled objectives from the question's own lesson", () => {
             (row) =>
               row.dayType === "instruction" &&
               "lesson-" + row.sourceLesson === item.lessonId &&
-              row.objectiveCode === code,
+              (row.objectiveCode === code || row.embeddedObjectives?.includes(code)),
           ),
           item.id,
         ).toBe(true);
@@ -66,6 +71,11 @@ it("uses only scheduled objectives from the question's own lesson", () => {
 });
 
 it.each([
+  ["m1-l3-q4", "1g"],
+  ["m1-l4-q1-v2", "1i"],
+  ["m1-l5-q1", "1l"],
+  ["m1-l7-q3-v2", "1r"],
+  ["m1-l8-q1-v2", "1u"],
   ["m1-l6-q1", "1n"],
   ["m1-l6-q3", "1o"],
   ["m2-l3-q3", "2f"],
@@ -294,4 +304,14 @@ it("checks both numerator and denominator before reporting intercepts or asympto
   expect(question("m7-l4-q1").explanation).toContain("5 + 2 = 7");
   expect(question("m7-l4-q3").explanation).toContain("4 + 1 = 5");
   expect(question("m7-l3-q4").explanation).toContain("xy = 1");
+});
+
+it("checks the zero product, feasible time and common outputs in Module 1", () => {
+  expect(question("m1-l4-q1-v2").correctAnswer).toBe("x = −3 or x = 4");
+  expect(question("m1-l7-q3-v2").correctAnswer).toBe(
+    "From launch through 5 seconds, including both times.",
+  );
+  expect(question("m1-l8-q1-v2").correctAnswer).toBe(
+    "At 2 seconds both heights are 6 m. At 4 seconds both are 8 m.",
+  );
 });

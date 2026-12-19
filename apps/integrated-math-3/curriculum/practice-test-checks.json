@@ -83,12 +83,12 @@
     "distractor": "16",
     "explanation": "Subtract 16 from each side."
   },
-  "m1-l4-q1": {
-    "skill": "Factor pairs",
-    "prompt": "Which pair has product 12 and sum 7?",
-    "correctAnswer": "3 and 4",
-    "distractor": "2 and 6",
-    "explanation": "Both products are 12. Only 3 + 4 gives 7."
+  "m1-l4-q1-v2": {
+    "skill": "Zero product",
+    "prompt": "If ab = 0, must both a and b be zero?",
+    "correctAnswer": "No. One zero factor is enough.",
+    "distractor": "Yes. Both factors must be zero.",
+    "explanation": "For example, 0 × 7 = 0. A single zero factor makes the product zero."
   },
   "m1-l4-q2": {
     "skill": "Zero product",
@@ -181,12 +181,12 @@
     "distractor": "No",
     "explanation": "It satisfies equality. The symbol ≤ includes equality."
   },
-  "m1-l7-q3": {
-    "skill": "Minimum of a square",
-    "prompt": "When is (x − 5)² equal to zero?",
-    "correctAnswer": "x = 5",
-    "distractor": "x = −5",
-    "explanation": "Only zero has square zero. Solve x − 5 = 0."
+  "m1-l7-q3-v2": {
+    "skill": "Time domain",
+    "prompt": "Time t measures seconds since a test started. Which part of −2 ≤ t ≤ 3 is during the test if it lasts 8 seconds?",
+    "correctAnswer": "0 ≤ t ≤ 3",
+    "distractor": "−2 ≤ t ≤ 3",
+    "explanation": "The test begins at t = 0. Negative times come before the test."
   },
   "m1-l7-q4": {
     "skill": "Distance from zero",
@@ -195,7 +195,7 @@
     "distractor": "x < 3",
     "explanation": "The distance must be less than 3 on both sides of zero."
   },
-  "m1-l8-q1": {
+  "m1-l8-q1-v2": {
     "skill": "Comparing outputs",
     "prompt": "At an intersection of y = f(x) and y = g(x), how are the two outputs related?",
     "correctAnswer": "They are equal.",

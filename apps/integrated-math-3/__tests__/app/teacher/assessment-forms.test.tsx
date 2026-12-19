@@ -49,8 +49,9 @@ it("shows the nine module tests without the questions or keys", async () => {
     }
   }
 });
-it("covers the 100 scheduled objectives across practice and both written forms", () => {
+it("covers all 105 primary and embedded objectives across practice and both written forms", () => {
   const scheduled = new Map<string, string>();
+  const embedded = new Set<string>();
   const covered = new Set<string>();
   const prompts = new Set<string>();
   const testLessons = new Set<string>();
@@ -65,6 +66,7 @@ it("covers the 100 scheduled objectives across practice and both written forms",
         const slug = "module-" + p.sourceLesson.replace("-", "-lesson-");
         if (scheduled.has(p.objectiveCode)) expect(scheduled.get(p.objectiveCode)).toBe(slug);
         scheduled.set(p.objectiveCode, slug);
+        for (const code of p.embeddedObjectives) embedded.add(code);
       }
     for (const q of getModuleConfig(n)!.questions)
       for (const code of q.objectiveTags) covered.add(code);
@@ -84,7 +86,8 @@ it("covers the 100 scheduled objectives across practice and both written forms",
   }
   expect(scheduled.size).toBe(100);
   expect(testLessons.size).toBe(52);
-  expect(covered).toEqual(new Set(scheduled.keys()));
+  expect(covered).toEqual(new Set([...scheduled.keys(), ...embedded]));
+  expect(covered.size).toBe(105);
   expect(prompts.size).toBe(134);
 });
 it.each(days.map((d, i) => [i + 1, d]))(

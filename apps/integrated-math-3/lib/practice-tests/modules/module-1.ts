@@ -139,19 +139,20 @@ const MODULE_1_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "3i and -3i",
     distractors: ["3 and -3", "9 and -9", "9i and -9i"],
     explanation: "x^2 = -9, so x = ±√(-9) = ±3i.",
-    objectiveTags: ["1e"],
+    objectiveTags: ["1g"],
   },
 
   // Lesson 1-4: Solve Quadratic Equations by Factoring
   {
-    id: "m1-l4-q1",
+    id: "m1-l4-q1-v2",
     lessonId: "lesson-1-4",
     lessonTitle: "Solve Quadratic Equations by Factoring",
-    prompt: "Factor: x^2 + 5x + 6",
-    correctAnswer: "(x + 2)(x + 3)",
-    distractors: ["(x + 1)(x + 6)", "(x - 2)(x - 3)", "(x + 6)(x - 1)"],
-    explanation: "Find two numbers that multiply to 6 and add to 5: 2 and 3.",
-    objectiveTags: ["1j"],
+    prompt: "Use the Zero Product Property to solve (x + 3)(x − 4) = 0.",
+    correctAnswer: "x = −3 or x = 4",
+    distractors: ["x = 3 or x = −4", "x = 0 only", "x = −3 only"],
+    explanation:
+      "At least one factor must be zero. Solve x + 3 = 0 or x − 4 = 0. Either value makes the product zero.",
+    objectiveTags: ["1i"],
   },
   {
     id: "m1-l4-q2",
@@ -195,7 +196,7 @@ const MODULE_1_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["(x + 6)^2 - 36", "(x + 3)^2 + 9", "(x + 6)^2"],
     explanation:
       "Half of 6 is 3. Add and subtract 9 to keep the same value. Then x^2 + 6x + 9 - 9 = (x + 3)^2 - 9.",
-    objectiveTags: ["1m"],
+    objectiveTags: ["1l"],
   },
   {
     id: "m1-l5-q2",
@@ -309,15 +310,20 @@ const MODULE_1_QUESTIONS: PracticeTestQuestion[] = [
     objectiveTags: ["1p"],
   },
   {
-    id: "m1-l7-q3",
+    id: "m1-l7-q3-v2",
     lessonId: "lesson-1-7",
     lessonTitle: "Quadratic Inequalities",
-    prompt: "Solve: x^2 + 2x + 1 ≤ 0",
-    correctAnswer: "x = -1 only",
-    distractors: ["x ≤ -1", "x ≥ -1", "All real numbers"],
+    prompt:
+      "A rocket launches from a raised platform at t = 0 seconds. A sensor works while the height is at least 10 m. The height model gives (t + 1)(t − 5) ≤ 0, so −1 ≤ t ≤ 5. When does the sensor work during the flight?",
+    correctAnswer: "From launch through 5 seconds, including both times.",
+    distractors: [
+      "From 1 second before launch through 5 seconds after launch.",
+      "Only after 5 seconds.",
+      "From launch until just before 5 seconds.",
+    ],
     explanation:
-      "(x + 1)^2 ≤ 0. A squared expression is always ≥ 0, so it equals 0 only when x = -1.",
-    objectiveTags: [],
+      "Use t ≥ 0 for the flight. The interval starts at launch. The sensor still works at 5 seconds because the height equals 10 m.",
+    objectiveTags: ["1r"],
   },
   {
     id: "m1-l7-q4",
@@ -332,15 +338,20 @@ const MODULE_1_QUESTIONS: PracticeTestQuestion[] = [
 
   // Lesson 1-8: Solving Linear-Nonlinear Systems
   {
-    id: "m1-l8-q1",
+    id: "m1-l8-q1-v2",
     lessonId: "lesson-1-8",
     lessonTitle: "Solving Linear-Nonlinear Systems",
-    prompt: "How many intersection points does y = x^2 - 4 and y = x + 2 have?",
-    correctAnswer: "2",
-    distractors: ["0", "1", "3"],
+    prompt:
+      "A line and a parabola show the heights of two objects in meters against time in seconds. They intersect only at (2, 6) and (4, 8). What do both solutions mean?",
+    correctAnswer: "At 2 seconds both heights are 6 m. At 4 seconds both are 8 m.",
+    distractors: [
+      "At 6 seconds both heights are 2 m. At 8 seconds both are 4 m.",
+      "At 2 seconds the heights are 6 m and 8 m.",
+      "The objects have the same height at every time from 2 to 4 seconds.",
+    ],
     explanation:
-      "Set equal: x^2 - 4 = x + 2 → x^2 - x - 6 = 0 → (x - 3)(x + 2) = 0. Two solutions means two intersection points.",
-    objectiveTags: [],
+      "Each point gives a time and a height that both graphs share. Two intersections give two times of equal height.",
+    objectiveTags: ["1u"],
   },
   {
     id: "m1-l8-q2",
