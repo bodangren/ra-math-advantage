@@ -1,3 +1,4 @@
+import { quadraticReview } from "./lib/quadratic_review";
 import {
   internalMutation,
   internalQuery,
@@ -2806,24 +2807,6 @@ const lessonPracticeReceiptValidator = v.object({
   maxScore: v.number(),
 });
 
-// A later error can follow from the first incorrect step. Offer one check.
-// Never infer a failure from an absent grade or write mastery from a review.
-function quadraticReview(parts: Doc<"activity_submissions">["submissionData"]["parts"]) {
-  const grades = new Map(parts.map(({ partId, isCorrect }) => [partId, isCorrect]));
-  for (const [part, check] of [
-    ["normalized", "divide"],
-    ["square-term", "constant"],
-    ["squared-form", "balance"],
-    ["real-part", "shift"],
-    ["radicand", "imaginary"],
-    ["positive-branch", "branches"],
-    ["negative-branch", "branches"],
-  ] as const) {
-    const grade = grades.get(part);
-    if (grade !== true) return grade === false ? check : undefined;
-  }
-}
-
 function lessonPracticeReceipt(
   stableActivityId: string | undefined,
   submissionData: Doc<"activity_submissions">["submissionData"],
@@ -2832,11 +2815,7 @@ function lessonPracticeReceipt(
 ) {
   if (submissionData.status !== "graded" || score === undefined || maxScore === undefined)
     return null;
-  const review =
-    stableActivityId === "math.im3.lesson.1.5.example-8.independent" &&
-    submissionData.mode === "independent_practice"
-      ? quadraticReview(submissionData.parts)
-      : undefined;
+  const review = quadraticReview(stableActivityId, submissionData, score, maxScore);
   return {
     ...(review ? { review } : {}),
     answers: submissionData.answers,

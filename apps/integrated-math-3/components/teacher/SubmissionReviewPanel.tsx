@@ -1,5 +1,6 @@
 "use client";
 
+import type { LessonPracticeReceipt } from "@/lib/activities/submission";
 import { useState } from "react";
 import { WrittenPracticeResponses } from "@/components/teacher/WrittenPracticeResponses";
 import type {
@@ -8,8 +9,19 @@ import type {
 } from "@math-platform/practice-core/error-analysis";
 import { ActivityRenderer } from "@/components/lesson/ActivityRenderer";
 
+const reviewChecks: Record<NonNullable<LessonPracticeReceipt["review"]>, string> = {
+  divide: "Ask the student to divide every term by the leading coefficient. Check the signs.",
+  constant:
+    "IM2 Lesson 12.5. Ask the student to square half the coefficient of x. Check by expanding the binomial.",
+  balance: "Ask the student to add the same number to both sides and expand the square.",
+  shift: "Ask the student to isolate x after taking square roots. Check the sign of the real part.",
+  imaginary:
+    "IM3 Lesson 1.3. Check the value of i² and the extraction of square factors separately.",
+  branches: "Ask for both square roots of a negative number. Check each root by squaring it.",
+};
+
 interface SubmissionReviewPanelProps {
-  evidence: SubmissionEvidence | null;
+  evidence: (SubmissionEvidence & Pick<LessonPracticeReceipt, "review">) | null;
   errorSummary: DeterministicErrorSummary | null;
   onOpenReview?: (evidence: SubmissionEvidence) => void;
   isOpen?: boolean;
@@ -66,12 +78,25 @@ export function SubmissionReviewPanel({
         return (
           <div className="space-y-2">
             <h4 className="text-sm font-medium text-foreground">Student Answers</h4>
+            {evidence.review && (
+              <div className="rounded-lg border p-3">
+                <h5 className="font-medium">Suggested prerequisite check</h5>
+                <p>{reviewChecks[evidence.review]}</p>
+                <p className="text-sm">
+                  Confirm the difficulty before assigning review. Then try a new quadratic.
+                </p>
+              </div>
+            )}
             {data.parts.map((part, index) => (
               <div
                 key={part.partId}
                 className={[
                   "p-3 rounded-lg border",
-                  part.isCorrect ? "border-green-200 bg-green-50" : "border-red-200 bg-red-50",
+                  typeof part.isCorrect !== "boolean"
+                    ? "border-border"
+                    : part.isCorrect
+                      ? "border-green-200 bg-green-50"
+                      : "border-red-200 bg-red-50",
                 ].join(" ")}
               >
                 <div className="flex items-center justify-between">
@@ -85,10 +110,18 @@ export function SubmissionReviewPanel({
                     <span
                       className={[
                         "px-2 py-0.5 rounded text-xs font-medium",
-                        part.isCorrect ? "bg-green-200 text-green-800" : "bg-red-200 text-red-800",
+                        typeof part.isCorrect !== "boolean"
+                          ? "bg-muted"
+                          : part.isCorrect
+                            ? "bg-green-200 text-green-800"
+                            : "bg-red-200 text-red-800",
                       ].join(" ")}
                     >
-                      {part.isCorrect ? "Correct" : "Incorrect"}
+                      {typeof part.isCorrect !== "boolean"
+                        ? "Ungraded"
+                        : part.isCorrect
+                          ? "Correct"
+                          : "Incorrect"}
                     </span>
                   </div>
                 </div>

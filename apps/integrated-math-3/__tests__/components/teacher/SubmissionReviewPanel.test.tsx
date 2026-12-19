@@ -98,6 +98,23 @@ describe("SubmissionReviewPanel", () => {
     vi.clearAllMocks();
   });
 
+  it("suggests the matching prerequisite without marking an ungraded part wrong", () => {
+    render(
+      <SubmissionReviewPanel
+        evidence={{
+          ...mockPracticeEvidence,
+          review: "constant",
+          submissionData: { parts: [{ partId: "note", rawAnswer: "Explain this step" }] },
+        }}
+        errorSummary={null}
+        isOpen
+      />,
+    );
+    expect(screen.getByText(/IM2 Lesson 12.5/)).toHaveTextContent(/square half/i);
+    expect(screen.getByText("Ungraded")).toBeInTheDocument();
+    expect(screen.queryByText("Incorrect")).not.toBeInTheDocument();
+  });
+
   it("shows saved survey drafts separately from scored answers", () => {
     const question = "Would you attend prom?";
     render(

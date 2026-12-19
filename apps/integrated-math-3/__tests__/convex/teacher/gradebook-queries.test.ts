@@ -1014,6 +1014,73 @@ describe("getSubmissionDetailHandler", () => {
     expect(JSON.stringify(result)).not.toContain("PRIVATE_VARIANT");
   });
 
+  it.each([
+    ["example-8", "independent_practice", "graded", true, "constant"],
+    ["example-8", "guided_practice", "graded", true, undefined],
+    ["example-8", "independent_practice", "submitted", true, undefined],
+    ["example-8", "independent_practice", "graded", undefined, undefined],
+    ["example-9", "independent_practice", "graded", true, undefined],
+  ] as const)(
+    "selects the first verified review for %s %s %s with normalization %s",
+    async (example, mode, status, normalized, review) => {
+      const ctx = {
+        db: createMockDb({
+          profiles: [teacherProfile, studentProfile],
+          lessons: [{ _id: mockLessonId, title: "Completing the square" }],
+          lesson_versions: [
+            { _id: mockLessonVersionId, lessonId: mockLessonId, version: 1, status: "published" },
+          ],
+          phase_versions: [
+            { _id: mockPhaseVersionId, lessonVersionId: mockLessonVersionId, phaseNumber: 1 },
+          ],
+          phase_sections: [
+            {
+              phaseVersionId: mockPhaseVersionId,
+              sectionType: "activity",
+              content: { activityId: mockActivityId },
+            },
+          ],
+          activities: [
+            {
+              _id: mockActivityId,
+              componentKey: "lesson-1-1-practice",
+              stableActivityId: "math.im3.lesson.1.5." + example + ".independent",
+            },
+          ],
+          activity_submissions: [
+            {
+              userId: mockStudentId,
+              activityId: mockActivityId,
+              submittedAt: 4,
+              score: 1,
+              maxScore: 3,
+              submissionData: {
+                status,
+                mode,
+                review: "imaginary",
+                parts: [
+                  { partId: "squared-form", isCorrect: false },
+                  { partId: "normalized", isCorrect: normalized },
+                  { partId: "square-term", isCorrect: false },
+                ],
+              },
+            },
+          ],
+        }),
+      } as unknown as QueryCtx;
+      const detail = await getSubmissionDetailHandler(ctx, {
+        userId: mockTeacherId,
+        studentId: mockStudentId,
+        lessonId: mockLessonId,
+        studentName: "Student One",
+      });
+      const evidence = detail?.phases[0].evidence[0];
+      expect(evidence).toBeDefined();
+      if (review) expect(evidence).toHaveProperty("review", review);
+      else expect(evidence).not.toHaveProperty("review");
+    },
+  );
+
   it("finds written responses for the latest published lesson without a completion row", async () => {
     const written = "Would you use an exercise room if one were available?";
     const ctx = {
