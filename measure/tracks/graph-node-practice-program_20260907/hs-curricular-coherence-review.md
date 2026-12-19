@@ -237,6 +237,22 @@ Local demonstration accounts verified the saved results for 1.1 Example 1 (7/8),
 
 All 211 focused tests passed. The full IM3 run passed 7,970 tests. It skipped the same two symbolic equivalence cases and three viewport cases. All 16 report tests passed. The curriculum audit, app build, package build, type checks, formatting, lint and Measure checks passed. The local demonstration did not join profiles or measure a correlation with school results.
 
+### All 58 AP Precalculus topics on 20 December
+
+The [teacher guides](../../../apps/pre-calculus/curriculum/README.md#lesson-answer-guides) now cover 149 Guided questions, 199 Independent questions and 58 exit tickets. They include 58 checks for possible errors. In the teacher gradebook, open a student's written responses. Select **Teacher key**. The key requires an exact match with the topic, edition, phase and question. It shows the related check only for the specified phase. A successful retry gives no automatic credit.
+
+The next 37 revised lessons supply missing information and separate exit questions from worked examples. For example, the Topic 2.7 composition now gives 23. Omitting the first operation gives 11. Ask for the inner value before you diagnose an error. In Topic 4.2 the first two paths have the same horizontal coordinate at 2 seconds. Their heights differ. The second case gives an actual collision. Topics 4.5 and 4.7 now check both branches, domain restrictions and the difference between a vertical tangent and a finite secant. See the [College Board Unit 4 objectives](https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf#page=120).
+
+The school year has 176 scheduled AP Precalculus periods. The daily review changed 38 Unit 1 entries, 39 Unit 2 entries and 40 Unit 3 entries. It retained the order, total days and assessment dates. Examples include the missing periodic function value, the decay table and the sign of the radius. The review also corrected the Unit 4 motion, secant and conic tasks.
+
+The current lesson editions have 108 links to 43 distinct Common Core standards. There are 57 main links and 51 supporting links. Topic 3.10 has supporting links only. A link identifies related content. A teacher must check the assessed part before recording individual mastery. Examples include [exponential rewrites](https://www.thecorestandards.org/Math/Content/HSA/SSE/), [average rates](https://www.thecorestandards.org/Math/Content/HSF/IF/), [trigonometric identities](https://www.thecorestandards.org/Math/Content/HSF/TF/) and [complex polar form](https://www.thecorestandards.org/Math/Content/HSN/CN/). Using an identity gives no evidence that the student can prove it. In 4.6 use [G-GPE.A.1](https://www.thecorestandards.org/Math/Content/HSG/GPE/) for the circle questions only.
+
+The local course run passed 6,524 tests after the lesson and key changes. One inventory check skipped the missing files. The teacher opened the current reservoir answer and kept the earlier prompt separate. The score and feedback remained after reload. The student had no access to the key. The client files contained no teacher guide. At 390 pixels the first run showed page overflow on Topics 1.4, 2.8 and 3.6. The second run displayed all 406 sections without page overflow or math errors.
+
+The later standards pass gave five additional topics their own edition. Topic 2.6 uses version 2. The other 57 topics use version 3. The standards and key tests check these editions against every lesson. The new tests caught 43 edition or link mismatches and 25 calendar cases before the fixes. The final focused run passed all 164 checks. Formatting, lint, type checks, the repository health check and both builds passed in the isolated copy.
+
+The tests did not migrate historical data or change school records. The seed adds missing standard links. It cannot remove obsolete links from an earlier trial of the same edition. Compare stored links against the intended edition before school reporting. The shared graph and any stored draft excerpts still require review.
+
 ### AP Precalculus teacher guides on 20 December
 
 The [first 14 guides](../../../apps/pre-calculus/curriculum/README.md#lesson-answer-guides) cover 35 Guided questions, 48 Independent questions, 14 exit tickets and one optional system. Each guide identifies a possible error and tests one earlier operation. Use a worked step only if the student needs it. Ask for a new attempt and return to the named question. The check gives no automatic credit.

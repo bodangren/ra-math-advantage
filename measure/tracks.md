@@ -2,9 +2,8 @@
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
    Task 3.6 is checking Integrated Math 1 (IM1) and Integrated Math 2 (IM2) delivery. All 96 IM2 lesson drafts now have a paper task, a checkpoint and two follow-up questions. The isolated run passed 480 IM2 tests and 280 shared practice tests.
-   The [first 14 teacher guides](../apps/pre-calculus/curriculum/README.md#lesson-answer-guides) cover 97 required prompts and one optional system. The curriculum suite passed 436 checks. One source check needs the local files.
-   Correct the remaining lessons before using the guides. Check every version against its original questions. Include conics, parametric curves and the motion tasks.
-   Extend the verified answer guides to all 58 AP Precalculus topics. Check each guide against its lesson version. Keep earlier teacher decisions separate.
+   The [AP Precalculus gradebook review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#all-58-ap-precalculus-topics-on-20-december) covered 406 prompts, 58 return checks and 108 Common Core links. All 58 topics fit on a phone. The review corrected 117 daily entries in Units 1 through 3.
+   Draft separate questions, retakes and scoring guides for the 17 scheduled AP Precalculus quizzes and tests. Verify each print view and restrict the guides to teachers.
    The [AP Precalculus review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-precalculus-written-work-and-course-revisions-on-20-december) verified 98 revised sections across 14 topics. Topic 4.14 now checks two-state models. The course passed 6,397 tests. One source check could not run.
    Teachers can open earlier AP Precalculus responses with their original question. The local review checked both versions and the return to the latest response.
    The [IM2 standards review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im2-draft-standards-on-20-december) verified 89 main links and 75 supporting links. All 515 IM2 tests passed.
