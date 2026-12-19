@@ -232,8 +232,9 @@ test("show the candidate prerequisite and a separate return task without grantin
   assert.equal(await tab.count(), 1);
   await tab.click();
   const ids = await page.locator("#target option").evaluateAll((opts) => opts.map((o) => o.value));
-  assert.equal(new Set(ids).size, 61);
-  let draft = 0,
+  assert.equal(new Set(ids).size, 111);
+  let support = 0,
+    draft = 0,
     reviewed = 0,
     soft = 0;
   const questions = new Map();
@@ -253,13 +254,17 @@ test("show the candidate prerequisite and a separate return task without grantin
       await page.selectOption("#component", check);
       assert.equal(await page.locator(".key:visible").count(), 0);
       const text = await page.locator("#relation").innerText();
-      if (/Draft/.test(text)) draft++;
+      if (/Optional support/.test(text)) {
+        support++;
+        assert.doesNotMatch(text, /Weight/);
+        assert.match(text, /Draft/);
+      } else if (/Draft/.test(text)) draft++;
       else {
         assert.match(text, /Reviewed/);
         reviewed++;
       }
       if (/Weight 0\.5/.test(text)) soft++;
-      else assert.match(text, /Weight 1/);
+      else if (!/Optional support/.test(text)) assert.match(text, /Weight 1/);
       const items = await page.locator("#sheet article > p").allTextContents();
       assert.equal(items.length, 2);
       assert.ok(items.every((q) => q.length > 15));
@@ -273,9 +278,9 @@ test("show the candidate prerequisite and a separate return task without grantin
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     }
   }
-  assert.deepEqual([draft, reviewed, soft], [34, 31, 4]);
-  assert.equal(questions.size, 48);
-  assert.equal(returns.size, 61);
+  assert.deepEqual([draft, reviewed, soft, support], [95, 27, 4, 6]);
+  assert.equal(questions.size, 89);
+  assert.equal(returns.size, 111);
   for (const q of questions.values()) assert.ok(!returns.has(q));
   await page.selectOption("#target", "710");
   assert.match(await page.locator("#targetName").innerText(), /IM2 12.5 · IM3 1.5/);
@@ -291,6 +296,12 @@ test("show the candidate prerequisite and a separate return task without grantin
   for (const [id, count] of [
     ["862", 2],
     ["873", 2],
+    ["49", 1],
+    ["129", 2],
+    ["237", 1],
+    ["640", 2],
+    ["741", 2],
+    ["866", 2],
   ]) {
     await page.selectOption("#target", id);
     assert.equal(await page.locator("#sheet svg[aria-label]").count(), count);
@@ -317,4 +328,65 @@ test("show the candidate prerequisite and a separate return task without grantin
   assert.equal(await page.locator("#target").inputValue(), "755");
   assert.equal(await page.locator("[data-check]").count(), 2);
   assert.equal(await page.locator(".key:visible").count(), 0);
+});
+
+test("show the reason for every conditional check without treating methods as prerequisites", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 820 } });
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", { name: "Skills", exact: true }).click();
+  const pairs = await page.evaluate(() => {
+    const expected = db.skills.flatMap((r) =>
+      (r["Conditional check rows"].match(/\d+/g) ?? []).map((id) => id + ">" + r["Review row"]),
+    );
+    const optional = supportLinks.map(([from, to]) => from + ">" + to).sort();
+    if (optional.join() !== ["221>656", "486>488", "52>49", "52>50", "927>928", "937>939"].join())
+      throw Error("Unexpected support decisions");
+    const found = methodChecks.map(([from, to, kind, note]) => {
+      if (!db.skills[from - 1] || !db.skills[to - 1] || from === to) throw Error("Invalid skill");
+      const inGraph = prerequisiteLinks.some(([s, d]) => s === from && d === to);
+      if (inGraph !== (kind === "required")) throw Error("Wrong relation " + from + ">" + to);
+      if (!["method", "support", "required", "remove"].includes(kind) || note.length < 18)
+        throw Error("Missing decision for " + to);
+      return from + ">" + to;
+    });
+    return { expected: expected.sort(), found: found.sort() };
+  });
+  assert.equal(new Set(pairs.expected).size, 1735);
+  assert.deepEqual(pairs.found, pairs.expected);
+  for (const [target, from, decision] of [
+    [31, 8, "method"],
+    [41, 39, "remove"],
+    [4, 2, "required"],
+    [129, 121, "required"],
+    [108, 110, "method"],
+    [488, 486, "support"],
+    [656, 221, "support"],
+    [928, 927, "support"],
+    [939, 937, "support"],
+    [49, 52, "support"],
+    [658, 218, "required"],
+    [825, 345, "required"],
+    [860, 745, "required"],
+  ]) {
+    await page.fill("#search", String(target));
+    await page.locator("#list summary").click();
+    const advice = page.locator('[data-from="' + from + '"]');
+    assert.equal(await advice.count(), 1);
+    assert.equal(await advice.getAttribute("data-kind"), decision);
+    if (decision === "remove") {
+      assert.equal(await advice.locator("button").count(), 0);
+      assert.match(await advice.innerText(), /no line of symmetry/);
+    } else {
+      assert.ok((await advice.innerText()).length > 48);
+      assert.equal(await advice.locator('[data-row="' + from + '"]').count(), 1);
+    }
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+  await page.fill("#search", "31");
+  await page.locator("#list summary").click();
+  await page.locator('[data-from="8"] [data-row="8"]').click();
+  assert.equal(await page.inputValue("#search"), "8");
+  assert.equal(await page.locator("#list details[open]").count(), 1);
 });
