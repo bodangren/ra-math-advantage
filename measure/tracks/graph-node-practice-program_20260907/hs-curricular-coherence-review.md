@@ -168,6 +168,52 @@ The [fixed pilot](./precalc-runtime-unit1-report.md) has one Independent graph. 
 
 The two focused coverage runs exercised all 58 changed lines with measured executable statements in the AP Precalculus source and mastery checks and the IM3 lesson update. The source tests check mathematical results separately. Neither check verifies missing original worksheet images. The IM3 graph test now waits for the module to load before it checks the two headings and the acknowledgement.
 
+### Scored IM3 errors and AP Precalculus entry on 20 December
+
+The [teacher report test](../../../apps/integrated-math-3/__tests__/convex/teacher/gradebook-queries.test.ts) checked the 201 assigned IM3 Independent tasks. **29 tasks now offer a separate check after an error.** This includes all 25 assignments with a direct prerequisite in candidate `856fadd`. Six of those 25 have a reviewed prerequisite. The other 19 have only draft prerequisites. Four more assignments check steps within the task. The remaining 172 assignments have no interactive review of this type.
+
+The [grade reader](../../../apps/integrated-math-3/convex/lib/lesson_review.ts) checks the original Independent grade and every required part. It ignores missing, duplicate and inconsistent results. It starts with the first missed operation in the solution. A later mistake can follow from that step. Check the student's reasoning before you diagnose a weakness. The check and the return problem do not change the saved score, grant mastery or control placement.
+
+| Additional IM3 lessons and example numbers | Scored parts | Separate checks | What to check |
+|---|---:|---:|---|
+| 1.4 (7), 2.1 (1), 2.2 (5), 2.3 (6), 3.2 (4, 5) | 38 | 31 | Complex factors, end behavior, plotted points before slope, products and roots |
+| 3.4 (1, 2), 4.2 (4–6), 4.3 (5, 6) | 104 | 39 | Inputs and products in synthetic substitution, composition, domain and rational powers |
+| 6.1 (4), 7.3 (2–4), 9.2 (1, 2) | 62 | 40 | The logarithm base and argument, reciprocal graphs and the scale of a triangle |
+| 7.1 (1), 7.4 (2) | 21 | 17 | Restrictions, common factors, algebraic zeros and possible counts |
+| Total for 21 additional assignments | 225 | 127 | 20 different return problems |
+
+For Lesson 9.2 Example 2, check dates and wording. The old question gave only a ratio. Accept proportional side lengths that fit that ratio. The revised question supplies a length. For Lesson 7.4 Example 2, use the model value at six parts. A repeat load updates only the matching earlier question. It preserves other edits and saved grades. Review earlier disputed answers with the student.
+
+**From IM3 to AP Precalculus Topic 1.8**
+
+1. In IM3 Lesson 7.1 Example 1, check the original denominator before cancellation. The excluded values are 0, 4 and 8. The reduced expression is (y + 6)/(5y). A student who keeps only the restriction on 0 has lost two exclusions.
+2. In IM3 Lesson 7.4 Example 2, ask for the algebraic zero and the possible part counts separately. The rule 3 − 2/x gives zero at 2/3. Only positive integer inputs represent part counts. The graph has no physical point at that zero. Inspect the sketch on paper when the activity checks only coordinates or a description.
+3. In AP Precalculus Topic 1.8, use [Independent Problem 2](../../../apps/pre-calculus/curriculum/modules/unit-01-polynomial-rational/lesson-1-8/lesson.md). Inspect the written factors. The original denominator excludes −3 and 5. Cancel x + 3. Only 3 is a zero.
+4. In **Student work and grades**, open the student's latest response. Select the missed operation if the grade is below the maximum and the work shows the error. Otherwise leave the choice blank. Only the current published question supports this recommendation. Regrading without a recommendation clears the previous choice.
+5. Ask the student to open the [self-check](../../../apps/pre-calculus/components/student/Topic18RationalSelfCheck.tsx). A direct entrant can check all three operations. A student with a teacher recommendation starts at that step. Ask for the restrictions, reduced rule and valid zeros on the return problem. Use fresh independent work for a mastery decision.
+
+These IM3 tasks provide component evidence for A-APR.D.6 and F-IF.C.7d (+), respectively. Neither proves the full standard. Lesson 7.4 Example 5 remains withdrawn. Keep the operations distinct in the [standards review](#im3-standards-review-on-20-december). This pathway uses teacher guidance. It does not join accounts or transfer scores.
+
+The [Fall 2026 AP Precalculus framework, printed page 40](https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf#page=47) lists objective 1.8.A and essential knowledge items 1.8.A.1 and 1.8.A.2. The lesson now distinguishes numerator zeros in the domain from excluded inputs. The additional Worked example excludes 5 even after cancellation. The only zero is −5. The teacher materials keep the rational inequality applications. The graph drafts remain outside spaced review.
+
+Check the signs before you use the [class periods](../../../apps/pre-calculus/curriculum/unit-1-class-period-plan.md). Period 25 gives (−6, 2] ∪ (3, ∞). Period 26 gives (−2, 2). In period 27, the repeated root −2 does not reverse the sign. The solution is (−∞, 1] ∪ (2, ∞). The separate reciprocal problem has no solution.
+
+For [Topic 1.9](../../../apps/pre-calculus/curriculum/topics/unit-1-topic-1.9.md), apply the [multiplicity and one-sided limit conditions on printed page 41](https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf#page=48). In period 29, factor x² − x − 6 as (x − 3)(x + 2). For (x² − 9)/(x² − x − 6), the graph has a hole at (3, 6/5). The vertical asymptote is at −2. Approaching −2 from the left gives −∞. Approaching it from the right gives +∞. The Learn example has different signs. Its numerator tends to −6 at 1. The function approaches +∞ from the left and −∞ from the right.
+
+**Local verification**
+
+- A repeat IM3 load returned 52 published lessons and 1,173 phases. All lessons had standard links. The 79 lesson links used 42 codes. All 201 assigned activities matched their objective. The 289 Independent examples include the 84 holds and four withdrawals. The assignment and lesson counts use different scopes.
+- The first-error checks covered all 225 parts. Browser tests of the review component tried each of the 127 checks at widths of 390 and 1,280 pixels. Each run included 254 incorrect attempts, hint checks and correct returns. These tests used 1,452 fields at each width.
+- The built app used local demonstration accounts. Authenticated submissions and receipt reads matched all 21 added assignments. The teacher saw the corresponding suggestions. The student resumed Lesson 2.1 with a score of 5/6. Correcting the leading coefficient and completing a new problem did not create another submission.
+- The IM3 dashboard reopened the three lessons with saved work as well as the first lesson. The other 48 stayed locked. Continue used the same lesson as the heading. A signed-out link returned to Lesson 1.4 after sign-in. Reload showed 2/2. In Lesson 7.3, the quiz restored 1/2. A blocked save kept the answers. The retry restored 2/2 after reload. The local checks did not award credit for earlier lessons.
+- The review checked 43 graph openings against the assigned content. The sampling activity in Lesson 8.1 now contrasts taking the first four cards with a random sample of four without replacement. In the built app the student checked this activity and selected graphs in Lessons 1.8, 2.1, 4.1, 5.4, 6.2 and 9.4.
+- In AP Precalculus a direct entrant used all three checks. The teacher selected valid zeros on a 2/4 response. The student corrected the error and completed a new problem without a write. The score stayed at 2/4. A teacher regrade to 4/4 cleared the suggestion. A second lesson load created no phases and preserved the grade.
+- The compiled AP Precalculus app displayed both corrected lessons at 390 pixels without horizontal overflow. Each retained seven written response areas. The teacher saw the IM3 references and the same 4/4. No recommendation was available at full credit.
+
+**Verification limits.** The final isolated runs passed 7,960 IM3 tests, 6,321 AP Precalculus tests, 316 shared activity tests and 16 report tests. IM3 skipped two symbolic equivalence cases and three viewport cases. AP Precalculus skipped one source inventory check because the local source files were absent. The first quadratic and graphing activity tests timed out during concurrent builds. Both passed in isolation. The full IM3 suite then passed with more time for the initial imports. Both app builds, the package build, formatting, lint, type checks and Measure checks passed.
+
+The report tests used generated calculator inputs. They covered four areas on each of the three course tests. The school test version, local area mapping and matched school results remain unverified. Do not report a school correlation from these tests. Course accounts remain separate. The local checks did not approve or release the candidate graph.
+
 ### Lesson checks for Task 3.3
 
 **IM3 Lesson 5.4.** The [lesson notes and teacher key](../../../apps/integrated-math-3/curriculum/modules/module-5-lesson-4) correct the term indices, the alternating series and the balloon calculation. Example 7 shows why the middle terms cancel. Ask the student to derive the sum with new symbols and explain the case of ratio 1. The independent check has sum 55. Review the derivation separately for [A-SSE.B.4](https://www.thecorestandards.org/Math/Content/HSA/SSE/B/4/). The activity scores the mileage calculation. All six formula fields accept either subtraction order if both signs agree. The grader checks exact ratios separately from rounded measurements.
