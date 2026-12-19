@@ -265,13 +265,16 @@ function PracticeSequence({
       <p>{item.prompt}</p>
       {item.mode === "independent_practice" && lessonExamples.length > 0 && (
         <>
-          {independentStarted && <p>Reviewing the examples now counts as help on this problem.</p>}
+          {independentStarted && !missed && (
+            <p>Check your answer before you review the examples.</p>
+          )}
+          {missed && <p>Reviewing the examples now counts as help on this problem.</p>}
           <button
             type="button"
             className="btn-secondary"
-            disabled={isSaving}
+            disabled={isSaving || (independentStarted && !missed)}
             onClick={() => {
-              if (independentStarted) setReviewAssisted(true);
+              if (missed) setReviewAssisted(true);
               setReviewing(true);
             }}
           >

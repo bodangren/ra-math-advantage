@@ -368,6 +368,13 @@ describe("PerpendicularBisectorPilot", () => {
     fireEvent.click(screen.getByRole("button", { name: "Review Worked and Guided examples" }));
     await screen.findByText("Worked example");
     fireEvent.click(screen.getByRole("button", { name: "Return to Independent practice" }));
+    fireEvent.change(screen.getByLabelText("Your answer"), { target: { value: "9" } });
+    const reviewButton = screen.getByRole("button", { name: "Review Worked and Guided examples" });
+    expect(reviewButton).toBeDisabled();
+    fireEvent.change(screen.getByLabelText("Your answer"), { target: { value: "" } });
+    expect(reviewButton).toBeDisabled();
+    expect(screen.getByText(/check your answer before you review/i)).toBeInTheDocument();
+    expect(send).not.toHaveBeenCalled();
     check("99");
     await screen.findByText(/correct this answer for practice/i);
     fireEvent.click(screen.getByRole("button", { name: "Review Worked and Guided examples" }));
