@@ -15,6 +15,7 @@ export function HeaderSimple() {
       brandFull="Integrated Math 1"
       brandShort="IM1"
       brandIcon="1"
+      bgClassName="im1-site-header bg-text-primary text-white"
       brandSubtitle="Interactive Course"
       accentColor="oklch(0.55 0.19 40)"
       userMenu={<UserMenu />}

@@ -5,6 +5,9 @@
 @import "tailwindcss";
 @config "../tailwind.config.ts";
 @source "../";
+@source "../../../packages/app-shell/src/layout/HeaderSimple.tsx";
+@source "../../../packages/app-shell/src/layout/Footer.tsx";
+@source "../../../packages/app-shell/src/components/UserMenu.tsx";
 @tailwind components;
 @tailwind utilities;
 
@@ -107,6 +110,18 @@
 }
 
 @layer utilities {
+  .im1-site-header [class~="text-white/40"] {
+    @apply text-white/70;
+  }
+
+  .im1-site-header .bg-popover {
+    @apply text-popover-foreground;
+  }
+
+  .im1-site-header .bg-popover :is(a, button):hover {
+    @apply bg-muted;
+  }
+
   .font-display {
     font-family: var(--font-display);
   }

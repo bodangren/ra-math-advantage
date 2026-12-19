@@ -20,6 +20,7 @@ const sections = [
 export function Footer() {
   return (
     <FooterBase
+      bgClassName="bg-text-primary text-white"
       brandName="Integrated Math 1"
       brandDescription="An interactive course platform for Integrated Math 1."
       brandIcon="1"
