@@ -175,6 +175,7 @@ export type Lesson11Example = {
   number: number;
   title: string;
   worked: string;
+  teacherCheck?: Record<"worked" | "guided" | "independent", string>;
   workedAfterGraph?: string;
   workedGraph?: Lesson11Graph;
   workedChart?: ReferenceChart;

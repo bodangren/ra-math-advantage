@@ -3,6 +3,8 @@ import { lesson14Examples } from "@/curriculum/lesson-1-4-revised";
 import {
   seedLesson14PracticeV2,
   seedLesson15PracticeV2,
+  seedLesson54PracticeV2,
+  seedLesson84PracticeV2,
 } from "@/convex/seed/seed_lesson_1_2_practice";
 
 type Row = Record<string, any> & { _id: string };
@@ -167,4 +169,59 @@ describe("Lesson 1.5 published practice seed", () => {
       expect(activity?.srsEligible).toBe(false);
     }
   });
+});
+
+describe("Teacher checks after an authored activity", () => {
+  it.each([
+    ["5.4", seedLesson54PracticeV2, 9, 7, /cancel/i, /shift/i, /derive/i],
+    ["8.4", seedLesson84PracticeV2, 8, 2, /mean/i, /mean/i, /break-even/i],
+  ] as const)(
+    "keeps the %s teacher task separate from the existing score",
+    async (lesson, seed, count, number, worked, guided, independent) => {
+      const { ctx, rows } = makeContext();
+      rows.phase_versions = Array.from({ length: count }, (_, i) => ({
+        _id: "old-" + i,
+        lessonVersionId: "lesson_versions:1",
+        phaseNumber: i + 1,
+        title: "Worked Example " + (i + 1),
+        phaseType: "worked_example",
+        estimatedMinutes: 5,
+      }));
+      rows.phase_sections = [];
+      const seedAll = () => seed(ctx as never, "lessons:1" as never, 100);
+      const version = await seedAll();
+      const phases = rows.phase_versions.filter((p) => p.lessonVersionId === version);
+      expect(phases).toHaveLength(count * 3);
+      const batch = phases.slice(3 * (number - 1), 3 * number);
+      const additions = batch.map((p, i) => {
+        const sections = rows.phase_sections.filter((s) => s.phaseVersionId === p._id);
+        if (i > 0) expect(sections[0].sectionType).toBe("activity");
+        const last = sections.at(-1)!;
+        expect(last.sectionType).toBe("text");
+        expect(last.sequenceOrder).toBe(sections.length);
+        expect(last.content.markdown).toMatch([worked, guided, independent][i]);
+        if (i > 0) expect(last.content.markdown).toContain("teacher");
+        return last;
+      });
+      if (lesson === "5.4") {
+        expect(additions[0].content.markdown).toContain("(1-r)S_n");
+        expect(additions[0].content.markdown).toContain("r=1");
+        expect(additions[2].content.markdown).not.toContain("(1-r)S_n");
+      }
+      const activitySnapshot = structuredClone(rows.activities);
+      const versionSnapshot = structuredClone(rows.lesson_versions);
+      const original = rows.phase_sections.filter((s) => !additions.includes(s));
+      rows.phase_sections = [...original];
+      await seedAll();
+      expect(rows.phase_sections.slice(0, original.length)).toEqual(original);
+      const snapshot = structuredClone(rows.phase_sections);
+      await seedAll();
+      expect(rows.phase_sections).toEqual(snapshot);
+      expect(rows.activities).toEqual(activitySnapshot);
+      expect(rows.lesson_versions).toEqual(versionSnapshot);
+      expect(rows.phase_sections).toHaveLength(original.length + 3);
+      rows.phase_sections.at(-1)!.content.markdown = "Changed by a teacher";
+      await expect(seedAll()).rejects.toThrow(/conflicts/);
+    },
+  );
 });

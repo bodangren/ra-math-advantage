@@ -85,6 +85,19 @@ The variable is air pressure. It is continuous because it can take any value in 
   {
     number: 2,
     title: "Analyze a Probability Distribution",
+    teacherCheck: {
+      worked: String.raw`### Interpret the mean
+
+The prizes total 157,250 dollars for 4,000 winning wrappers. Their mean is 39.3125 dollars per winning wrapper. Equivalently, each prize contributes its amount times its probability. A single wrapper cannot pay exactly that mean. The mean describes the long-run average when you sample winning wrappers at random with replacement.`,
+      guided: String.raw`### Check the weights
+
+Use the 200 plates. What probability belongs to the 100-dollar prize? Multiply that probability by 100. Explain how this product contributes to the mean. Add the contributions for all four prizes. Check this sum by dividing the value of all prizes by 200. If the two results differ, check which count you used as the denominator. Show the calculation and interpretation to your teacher.`,
+      independent: String.raw`### Interpret the token game
+
+All 500 tokens are equally likely. Return each token before the next draw. The word fair in the activity describes the random draw. No entry fee has been set.
+
+On paper, identify the break-even entry fee for one draw. Justify it with the expected prize amount. If the fee is one dollar, find the mean net gain or loss per draw. Explain why a single draw can differ from that mean. Give your explanation to your teacher. The activity score checks the probabilities and expected prize only.`,
+    },
     workedChart: {
       kind: "discrete-bar",
       xLabel: "Prize in dollars",

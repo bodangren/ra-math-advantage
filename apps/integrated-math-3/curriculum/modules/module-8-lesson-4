@@ -11,6 +11,7 @@ Source: (Module 8, Lesson 8-4, Int3_0804_practice.docx)
 ## Vocabulary
 
 * **Probability Distribution** — A mapping of each outcome of a statistical experiment to its probability of occurrence.
+* **Expected Value** — The mean of a probability distribution. For discrete outcomes, multiply each value by its probability and add the products.
 * **Discrete Random Variable** — A random variable with a countable number of possible values.
 * **Continuous Random Variable** — A random variable that can take any value within an interval.
 * **Outcome** — The result of a single event.
@@ -36,7 +37,7 @@ Why do so many real-world data sets follow a normal distribution pattern?
 1. List all possible outcomes.
 2. Determine the probability for each outcome.
 3. Verify that probabilities sum to 1.
-4. Create a table or histogram to display the distribution.
+4. For discrete prize amounts, draw a separate bar for each amount. Use its probability as the height.
 
 ## Example 1 — Classify Random Variables
 
@@ -58,9 +59,37 @@ Identify the random variable in each distribution, and classify it as *discrete*
 
 ### Step 1: Fundraising Dinner Problem
 
-At a fundraising dinner, the underside of 200 plates were randomly tagged with a sticker to indicate winning a cash prize. The frequency table shows the number of winning plates for each prize. Construct a relative frequency table and graph the probability distribution. ![](media/image2.JPG)
+At a fundraising dinner, 200 plates have prize tags. Select one of these plates at random. Each tagged plate is equally likely. Construct a relative frequency table and graph the probability distribution. ![](media/image2.JPG)
 
-Calculate relative frequency by dividing each frequency by the total (200). Graph as a histogram with prize categories on the horizontal axis and relative frequency on the vertical axis.
+Divide each count by 200. Check that the probabilities sum to 1. Draw separate bars for the four prizes.
+
+| Prize in dollars | Tagged plates | Probability |
+| ---: | ---: | ---: |
+| 5 | 150 | 0.75 |
+| 50 | 40 | 0.20 |
+| 100 | 9 | 0.045 |
+| 1,000 | 1 | 0.005 |
+
+#### Lesson practice extension — Expected value
+
+Let X be the prize in dollars. The expected value E(X) is the mean of the distribution. Multiply each prize by its probability. Add the products.
+
+E(X) = 5(0.75) + 50(0.20) + 100(0.045) + 1000(0.005) = 23.25 dollars.
+
+The 100-dollar prize contributes 100 × 0.045 = 4.50 dollars to the mean. Ask the student to add all four contributions before checking the result. The plates pay a total of 4,650 dollars. The mean is 4,650/200 = 23.25 dollars per tagged plate. No plate pays exactly that amount.
+
+#### Teacher check — Probability and a fair entry price
+
+After Independent practice, ask the student to compare the chance of a positive prize with the mean prize. Ask what entry price gives an expected net gain of zero. Then ask what happens at a price of one dollar. Return the token after each draw. Assume one draw per entry and no other costs.
+
+Each of 500 tokens is equally likely. There are 400 tokens worth 0 dollars, 60 worth 1 dollar, 30 worth 5 dollars and 10 worth 20 dollars.
+
+* Count the 100 tokens with a positive prize. The event probability is P(X > 0) = 100/500 = 0.20, or 20%.
+* Weight each prize by its probability. The mean prize is E(X) = 0(0.80) + 1(0.12) + 5(0.06) + 20(0.02) = 0.82 dollars per draw.
+* Subtract the entry price from the mean prize. The break-even price is 0.82 dollars because 0.82 − 0.82 = 0.
+* At one dollar per entry, the expected net gain is 0.82 − 1.00 = −0.18 dollars. The player loses an average of 18 cents per draw. A single draw pays one of the four prizes.
+
+Ask the student to explain why equal chances for the tokens do not give equal chances for the four prizes. Require the counts, the weighted mean in dollars and both net gain calculations. Check the explanation separately from the five scored answers.
 
 ### Step 2: Basketball Flyer Problem
 
@@ -173,7 +202,7 @@ The z-value indicates how many standard deviations X is from the mean. The z-val
 
 ## Objective Alignment
 
-- **8f.** Classify variables and analyze probability distributions to determine expected outcomes. Proficiency means a student can identify discrete and continuous variables, interpret a probability distribution, and use it to reason about likely outcomes.
+- **8f.** Classify variables and analyze probability distributions to determine expected outcomes. Proficiency means a student can identify discrete and continuous variables, construct a probability distribution, calculate its expected value and explain what the mean represents.
 - **8g.** Analyze normally distributed variables by using the Empirical Rule. Proficiency means a student can use the 68-95-99.7 rule to estimate proportions within one, two, or three standard deviations of the mean.
 - **8h.** Analyze standardized data and distributions by using z-values. Proficiency means a student can compute and interpret z-scores and use them to compare values across distributions.
 ## Review Notes

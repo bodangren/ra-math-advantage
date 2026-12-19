@@ -1059,6 +1059,15 @@ async function seedLessonPracticeV2(
                   content: { componentKey: LESSON11_COMPONENT, activityId: activityId! },
                 },
               ];
+        // Keep the written reasoning separate from the existing graded response.
+        const check = example.teacherCheck?.[mode];
+        if (check) {
+          sections.push({
+            sequenceOrder: sections.length + 1,
+            sectionType: "text" as const,
+            content: { markdown: check },
+          });
+        }
         for (const section of sections) {
           const found = await ctx.db
             .query("phase_sections")

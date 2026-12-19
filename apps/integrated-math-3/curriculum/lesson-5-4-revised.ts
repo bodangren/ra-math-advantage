@@ -7,7 +7,7 @@ const field = (id: string, label: string, answer: string[], hint?: string) => ({
   ...(hint ? { hint } : {}),
 });
 
-const numberField = (id: string, label: string, answer: number, tolerance = 0.01) => ({
+const numberField = (id: string, label: string, answer: number, tolerance = 1e-8) => ({
   id,
   label,
   answer: { value: answer, tolerance },
@@ -357,6 +357,35 @@ The four geometric means are $162,108,72,$ and $48$.`,
   {
     number: 7,
     title: "Find the sum of a geometric series",
+    teacherCheck: {
+      worked: String.raw`### Why the finite sum formula works
+
+Let $S_n$ be the sum of the first $n$ terms. The first term is $a$. Each term is $r$ times the term before it.
+
+$$S_n = a + ar + \cdots + ar^{n-1}$$
+
+Multiply each term by $r$. This shifts the exponents by one.
+
+$$rS_n = ar + ar^2 + \cdots + ar^n$$
+
+Subtract the second line from the first. The terms with exponents 1 through $n-1$ cancel. The first line has an extra $a$. The second has an extra $ar^n$.
+
+$$(1-r)S_n=a-ar^n=a(1-r^n)$$
+
+For $r\ne 1$, divide by $1-r$ to get $S_n=a(1-r^n)/(1-r)$. For $r=1$, division would be by zero. The sum of $n$ copies of $a$ is $na$.
+
+For the six rows of dominoes, subtract $2S_6$ from $S_6$. Only $1-64$ remains. Thus $-S_6=-63$ and $S_6=63$.`,
+      guided: String.raw`### Show the cancellation
+
+Work on paper. Write $S_4=3+6+12+24$. Multiply the entire sum by 2. Line up equal terms in the two rows. Subtract the shifted row. Circle the two terms that remain. Solve for $S_4$ and check by addition.
+
+If a middle term remains, check the shift by one power. Show your teacher why the subtracted row contributes a negative last term. Your activity score covers the balloon calculation only.`,
+      independent: String.raw`### Derive the formula
+
+Use paper. Let $T_n$ be the sum of $n$ terms with first term $b$ and common ratio $q$. Derive a formula for $T_n$. Explain why each step is valid. Handle $q=1$ separately. Test your result on $5-10+20-40+80$.
+
+Give the derivation to your teacher. A correct total alone does not show how you derived the formula. The activity score covers the mileage problem only. You can round the mileage to the nearest hundredth.`,
+    },
     worked: String.raw`Kateri arranges dominoes in 6 rows. Row 1 has 1 domino. Each row has twice as many dominoes as the previous row. Find the total.
 
 ### Step 1. Identify the first term, ratio, and number of terms.
@@ -376,7 +405,7 @@ Kateri needs 63 dominoes in total.`,
         numberField("first-rise", "Rise during minute 1, in feet", 1000),
         numberField("ratio", "Common ratio", 1.01),
         numberField("terms", "Number of one-minute rises", 60),
-        field("sum-model", "Cumulative-height model", ["S_n=1000(1-1.01^n)/(1-1.01)", "1000*(1-1.01^n)/(1-1.01)"], "Add the rises through the specified minute. Use the finite sum with the first rise and the growth ratio."),
+        field("sum-model", "Cumulative-height model", ["S_n=1000(1-1.01^n)/(1-1.01)", "1000*(1-1.01^n)/(1-1.01)", "S_n=1000(1.01^n-1)/(1.01-1)", "1000*(1.01^n-1)/(1.01-1)"], "Add the rises through the specified minute. Use the finite sum with the first rise and the growth ratio."),
         numberField("h1", "Cumulative height at minute 1, in feet", 1000, 0.005),
         numberField("h2", "Cumulative height at minute 2, in feet", 2010, 0.005),
         numberField("h3", "Cumulative height at minute 3, in feet", 3030.10, 0.005),
@@ -399,8 +428,8 @@ Kateri needs 63 dominoes in total.`,
         numberField("ratio", "Weekly growth ratio", 1.1),
         numberField("interpretation", "Weekly increase as a percent", 10),
         numberField("terms", "Number of weeks", 10),
-        field("sum-model", "Geometric-series sum formula with values", ["S_10=20(1-1.1^10)/(1-1.1)", "20*(1-1.1^10)/(1-1.1)"]),
-        numberField("total", "Total target mileage after 10 weeks, in miles", 318.74849202, 0.00000001),
+        field("sum-model", "Geometric-series sum formula with values", ["S_10=20(1-1.1^10)/(1-1.1)", "20*(1-1.1^10)/(1-1.1)", "S_10=20(1.1^10-1)/(1.1-1)", "20*(1.1^10-1)/(1.1-1)"]),
+        numberField("total", "Total target mileage after 10 weeks, in miles", 318.74849202, 0.005),
         field("units", "Units for the total", ["miles", "mi"]),
       ],
     },
@@ -429,7 +458,7 @@ The first term is 11.`,
       prompt: String.raw`Worksheet #30: Find $a_1$ for a geometric series with $S_n=1295$, $r=6$, and $n=4$. Substitute all values in the finite-series formula. Show the factor multiplying $a_1$, then solve.`,
       fields: [
         numberField("sum", "Series sum S_n", 1295), numberField("ratio", "Common ratio r", 6), numberField("terms", "Number of terms n", 4),
-        field("substitution", "Substitute into the sum formula", ["1295=a_1(1-6^4)/(1-6)", "1295=a1*(1-6^4)/(1-6)"], "Use the same common ratio in the numerator and the denominator. Only the numerator raises it to n."),
+        field("substitution", "Substitute into the sum formula", ["1295=a_1(1-6^4)/(1-6)", "1295=a1*(1-6^4)/(1-6)", "1295=a_1(6^4-1)/(6-1)", "1295=a1*(6^4-1)/(6-1)"], "Use the same common ratio in the numerator and the denominator. Only the numerator raises it to n."),
         numberField("factor", "Factor multiplying a_1", 259),
         numberField("first", "First term a_1", 5),
       ],
@@ -438,7 +467,7 @@ The first term is 11.`,
       prompt: String.raw`Worksheet #31: Find $a_1$ for a geometric series with $S_n=1640$, $r=3$, and $n=8$. Show the substituted sum formula and the factor multiplying $a_1$. Then solve for $a_1$.`,
       fields: [
         numberField("sum", "Series sum S_n", 1640), numberField("ratio", "Common ratio r", 3), numberField("terms", "Number of terms n", 8),
-        field("substitution", "Substitute into the sum formula", ["1640=a_1(1-3^8)/(1-3)", "1640=a1*(1-3^8)/(1-3)"]),
+        field("substitution", "Substitute into the sum formula", ["1640=a_1(1-3^8)/(1-3)", "1640=a1*(1-3^8)/(1-3)", "1640=a_1(3^8-1)/(3-1)", "1640=a1*(3^8-1)/(3-1)"]),
         numberField("factor", "Factor multiplying a_1", 3280),
         numberField("first", "First term a_1", 0.5),
       ],
@@ -470,7 +499,7 @@ The sum is $-4080$.`,
       prompt: String.raw`Worksheet #34: Find $\displaystyle\sum_{k=1}^{7}4(-3)^{k-1}$. Identify $a_1$, $r$, and $n$. Then use the finite geometric-series formula. Also solve the labeled index-shift check $\displaystyle\sum_{k=3}^{6}2(3)^{k-1}$; find its first term from the lower index before you calculate its sum.`,
       fields: [
         numberField("a1-34", "#34 first term at k=1", 4), numberField("r-34", "#34 common ratio", -3), numberField("n-34", "#34 number of terms", 7),
-        field("substitution-34", "#34 substituted sum formula", ["S_7=4(1-(-3)^7)/(1-(-3))", "4*(1-(-3)^7)/(1-(-3))"], "Count the included indices. Use the first included term in the finite sum."),
+        field("substitution-34", "#34 substituted sum formula", ["S_7=4(1-(-3)^7)/(1-(-3))", "4*(1-(-3)^7)/(1-(-3))", "S_7=4((-3)^7-1)/((-3)-1)", "4*((-3)^7-1)/((-3)-1)"], "Count the included indices. Use the first included term in the finite sum."),
         numberField("sum-34", "#34 sum", 2188),
         numberField("first-shift", "Index-shift check: first term at k=3", 18),
         numberField("n-shift", "Index-shift check: number of terms", 4),
@@ -482,7 +511,7 @@ The sum is $-4080$.`,
       prompt: String.raw`Worksheet #35: Find $\displaystyle\sum_{k=1}^{8}(-3)(-2)^{k-1}$. Identify the first term, common ratio, and number of terms. Then use the finite geometric-series formula. Also solve the labeled lower-index check $\displaystyle\sum_{k=2}^{5}5(2)^{k-1}$; calculate its first term from the index and then find its sum.`,
       fields: [
         numberField("a1-35", "#35 first term at k=1", -3), numberField("r-35", "#35 common ratio", -2), numberField("n-35", "#35 number of terms", 8),
-        field("substitution-35", "#35 substituted sum formula", ["S_8=-3(1-(-2)^8)/(1-(-2))", "-3*(1-(-2)^8)/(1-(-2))"]),
+        field("substitution-35", "#35 substituted sum formula", ["S_8=-3(1-(-2)^8)/(1-(-2))", "-3*(1-(-2)^8)/(1-(-2))", "S_8=-3((-2)^8-1)/((-2)-1)", "-3*((-2)^8-1)/((-2)-1)"]),
         numberField("sum-35", "#35 sum", 255),
         numberField("first-shift", "Lower-index check: first term at k=2", 10),
         numberField("n-shift", "Lower-index check: number of terms", 4),

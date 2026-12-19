@@ -99,3 +99,37 @@ describe("Lesson 5.4 server grading", () => {
     },
   );
 });
+
+it.each([
+  [7, "guided", "sum-model", "S_n=1000(1.01^n-1)/(1.01-1)", "1000(1.01^n-1)/(1-1.01)"],
+  [7, "independent", "sum-model", "20(1.1^10-1)/(1.1-1)", "20(1.1^10-1)/(1-1.1)"],
+  [8, "guided", "substitution", "1295=a_1(6^4-1)/(6-1)", "1295=a_1(1-6^4)/(6-1)"],
+  [8, "independent", "substitution", "1640=a1*(3^8-1)/(3-1)", "1640=a1*(3^8-1)/(1-3)"],
+  [9, "guided", "substitution-34", "S_7=4((-3)^7-1)/((-3)-1)", "4((-3)^7-1)/(1-(-3))"],
+  [9, "independent", "substitution-35", "-3*((-2)^8-1)/((-2)-1)", "-3*((-2)^8-1)/(1-(-2))"],
+] as const)(
+  "accepts both consistent subtraction orders in Example %i %s",
+  (number, mode, key, valid, invalid) => {
+    const answers = responses(number, mode);
+    const full = grade(number, mode, answers);
+    expect(grade(number, mode, { ...answers, [key]: valid }).score).toBe(full.score);
+    const miss = grade(number, mode, { ...answers, [key]: invalid });
+    expect(miss.submissionData.parts.filter((p) => !p.isCorrect).map((p) => p.partId)).toEqual([
+      key,
+    ]);
+  },
+);
+
+it("distinguishes exact series inputs from rounded measurements", () => {
+  const guided = responses(7, "guided");
+  const first = grade(7, "guided", { ...guided, ratio: 1.005 });
+  expect(first).toMatchObject({ score: 11, maxScore: 12 });
+  const answers = responses(7, "independent");
+  for (const total of [318.74849202, 318.75]) {
+    const valid = grade(7, "independent", { ...answers, total });
+    expect(valid.score).toBe(7);
+  }
+  for (const error of [{ total: 318.74 }, { terms: 10.005 }, { ratio: 1.101 }]) {
+    expect(grade(7, "independent", { ...answers, ...error }).score).toBe(6);
+  }
+});
