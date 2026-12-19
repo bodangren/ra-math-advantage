@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
-import { TeacherCourse, type TeacherData } from "@/components/course/TeacherCourse";
+import { ResponseGradeForm } from "@/components/course/TeacherCourse";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
 afterEach(() => vi.unstubAllGlobals());
@@ -19,25 +19,11 @@ function grading(canReviewRationalZeros?: boolean, rationalReview?: "cancellatio
     canReviewRationalZeros,
     rationalReview,
   };
-  const data: TeacherData = {
-    standards: [],
-    enrollments: [],
-    classes: [],
-    lessons: [],
-    assignments: [],
-    students: [
-      {
-        id: "learner",
-        name: "Lee",
-        username: "lee",
-        responses: [response],
-        competencies: [],
-        submissions: [],
-      },
-    ],
-  };
-  render(<TeacherCourse data={data} gradebook topic11Candidates={[]} />);
-  fireEvent.click(screen.getByText(/Lee \(lee\)/));
+  render(
+    <article>
+      <ResponseGradeForm response={response} />
+    </article>,
+  );
   const form = within(screen.getByRole("article"));
   const send = async () => {
     fireEvent.click(form.getByRole("button", { name: "Save" }));

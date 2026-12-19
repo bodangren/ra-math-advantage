@@ -44,7 +44,6 @@ it("uses the stored source and only assigned active classes in the real teacher 
             id: "student",
             name: "Alex",
             username: "alex",
-            responses: [],
             competencies: [],
             submissions: [
               {
@@ -60,6 +59,10 @@ it("uses the stored source and only assigned active classes in the real teacher 
     />,
   );
   fireEvent.click(screen.getByText(/Alex \(alex\)/));
+  expect(screen.getByRole("link", { name: /review written responses/i })).toHaveAttribute(
+    "href",
+    "/teacher/gradebook/student",
+  );
   const select = screen.getByRole("combobox", { name: "Class" });
   expect(select).toHaveValue("class-b");
   expect(select.querySelectorAll("option")).toHaveLength(1);
@@ -112,7 +115,6 @@ it("excludes classes assigned or enrolled after the source acknowledgement", () 
             id: "student",
             name: "Alex",
             username: "alex",
-            responses: [],
             competencies: [],
             submissions: [
               {

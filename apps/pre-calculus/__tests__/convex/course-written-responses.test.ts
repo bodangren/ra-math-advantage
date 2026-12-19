@@ -1,0 +1,187 @@
+import { expect, it } from "vitest";
+import { getLesson, getTeacherResponses, gradeResponse, saveResponse } from "@/convex/course";
+import { topic11Db } from "./topic11Db";
+
+function handler<T>(fn: object) {
+  return Reflect.get(fn, "_handler") as (ctx: unknown, args: object) => Promise<T>;
+}
+
+function fixture() {
+  const { rows, ctx } = topic11Db();
+  rows.lesson_versions![0]!.title = "First lesson";
+  rows.phase_versions![0]!.title = "Independent practice";
+  rows.phase_sections!.push(
+    {
+      _id: "q1",
+      phaseVersionId: "phase",
+      sectionType: "text",
+      sequenceOrder: 3,
+      content: { markdown: "Find the slope." },
+    },
+    {
+      _id: "q2",
+      phaseVersionId: "phase",
+      sectionType: "text",
+      sequenceOrder: 4,
+      content: { markdown: "Explain the units." },
+    },
+  );
+  const save = () =>
+    handler<string | null>(saveResponse)(ctx, {
+      learnerId: "student",
+      phaseId: "phase",
+      response: "  4 m/s  ",
+    });
+  const page = (cursor: string | null = null, numItems = 10) =>
+    handler<{ page: { _id: string }[]; continueCursor: string; isDone: boolean }>(
+      getTeacherResponses,
+    )(ctx, {
+      teacherId: "teacher",
+      learnerId: "student",
+      paginationOpts: { cursor, numItems },
+    });
+  const grade = (responseId: string | null) =>
+    handler<null>(gradeResponse)(ctx, {
+      teacherId: "teacher",
+      responseId,
+      score: 2,
+      maxScore: 3,
+      feedback: "Check the units.",
+    });
+  return { rows, ctx, save, page, grade };
+}
+
+it.each(["superseded", "duplicate version", "duplicate phase", "archived"])(
+  "checks publication before writing a response or progress for %s",
+  async (change) => {
+    const { rows, save } = fixture();
+    const version = rows.lesson_versions![0]!;
+    if (change === "archived") version.status = "archived";
+    else if (change === "duplicate phase")
+      rows.phase_versions!.push({ ...rows.phase_versions![0], _id: "other" });
+    else
+      rows.lesson_versions!.push({
+        ...version,
+        _id: "other",
+        version: change === "superseded" ? 3 : 2,
+      });
+    await expect(save()).resolves.toBeNull();
+    expect(rows.lesson_responses ?? []).toEqual([]);
+    expect(rows.student_progress ?? []).toEqual([]);
+  },
+);
+
+it("accepts work while a draft is pending without granting completion, a score or mastery", async () => {
+  const { rows, save } = fixture();
+  rows.lesson_versions!.push({ _id: "draft", lessonId: "lesson", version: 3, status: "draft" });
+  const id = await save();
+  expect(rows.lesson_responses).toMatchObject([{ _id: id, response: "4 m/s" }]);
+  expect(rows.lesson_responses![0]).not.toHaveProperty("score");
+  expect(rows.student_progress).toMatchObject([{ status: "in_progress", phaseId: "phase" }]);
+  expect(rows.student_progress![0]).not.toHaveProperty("completedAt");
+  const progress = rows.student_progress![0]!;
+  Object.assign(progress, { status: "completed", completedAt: 123, updatedAt: 123 });
+  const completed = { ...progress };
+  await save();
+  expect(rows.student_progress).toEqual([completed]);
+  expect(rows.learning_evidence).toEqual([]);
+  expect(rows.student_competency ?? []).toEqual([]);
+});
+
+it("keeps an active teacher's access after 100 unrelated enrollments", async () => {
+  const { rows, save, page, grade } = fixture();
+  const id = await save();
+  for (let n = 0; n < 100; n++) {
+    rows.class_enrollments!.push({
+      _id: `withdrawn-${n}`,
+      classId: `unrelated-${n}`,
+      studentId: "student",
+      status: "withdrawn",
+    });
+  }
+  expect((await page()).page).toMatchObject([{ _id: id }]);
+  await expect(grade(id)).resolves.toBeNull();
+});
+
+it("pages past 100 entries and grades the original work after a new publication", async () => {
+  const { rows, ctx, save, page, grade } = fixture();
+  const original = await save();
+  rows.lesson_versions![0]!.status = "archived";
+  rows.lesson_versions!.push({
+    _id: "new",
+    lessonId: "lesson",
+    version: 3,
+    title: "Updated lesson",
+    status: "published",
+  });
+  rows.phase_versions!.push({ _id: "current", lessonVersionId: "new", phaseNumber: 4 });
+  rows.phase_sections!.push({
+    _id: "changed",
+    phaseVersionId: "current",
+    sectionType: "text",
+    sequenceOrder: 1,
+    content: { markdown: "Different question." },
+  });
+  for (let n = 0; n < 100; n++) {
+    rows.lesson_responses!.push({
+      _id: String(n),
+      learnerId: "student",
+      phaseId: "current",
+      response: "My work",
+      createdAt: 1,
+    });
+  }
+  rows.lesson_responses!.push({
+    _id: "external",
+    learnerId: "other",
+    phaseId: "phase",
+    response: "Private",
+  });
+  let result = await page();
+  expect(result.page[0]).toMatchObject({ _id: "99", version: 3, prompts: ["Different question."] });
+  for (let n = 0; n < 10; n++) {
+    expect(result.isDone).toBe(false);
+    expect(result.page).toHaveLength(10);
+    result = await page(result.continueCursor);
+  }
+  expect(result.isDone).toBe(true);
+  expect(result.page).toMatchObject([
+    {
+      _id: original,
+      response: "4 m/s",
+      version: 2,
+      phaseTitle: "Independent practice",
+      lessonTitle: "First lesson",
+      prompts: ["Find the slope.", "Explain the units."],
+    },
+  ]);
+  await grade(original);
+  expect(rows.lesson_responses![0]).toMatchObject({ score: 2, gradedBy: "teacher" });
+  const lesson = await handler<{ phases: { responses: unknown[] }[] }>(getLesson)(ctx, {
+    learnerId: "student",
+    unit: 1,
+    topic: 1,
+  });
+  expect(lesson.phases[0]!.responses).toHaveLength(10);
+  expect(lesson.phases[0]!.responses).not.toContainEqual(
+    expect.objectContaining({ _id: original }),
+  );
+  await expect(page(null, 1000)).rejects.toThrow();
+});
+
+it.each(["withdrawn", "archived", "other teacher", "student", "disabled", "other organization"])(
+  "refuses to read or grade a response for %s",
+  async (change) => {
+    const { rows, save, page, grade } = fixture();
+    const id = await save();
+    if (change === "withdrawn") rows.class_enrollments![0]!.status = "withdrawn";
+    if (change === "archived") rows.classes![0]!.archived = true;
+    if (change === "other teacher") rows.classes![0]!.teacherId = "another";
+    if (change === "student") rows.profiles![0]!.role = "student";
+    if (change === "disabled") rows.auth_credentials![0]!.isActive = false;
+    if (change === "other organization") rows.profiles![1]!.organizationId = "elsewhere";
+    await expect(page()).rejects.toThrow();
+    await expect(grade(id)).rejects.toThrow();
+    expect(rows.lesson_responses![0]).not.toHaveProperty("score");
+  },
+);

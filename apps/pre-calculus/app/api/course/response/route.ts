@@ -18,6 +18,11 @@ export async function POST(request: Request) {
       phaseId: body.phaseId,
       response: body.response,
     });
+    if (id === null)
+      return NextResponse.json(
+        { error: "This lesson version is no longer available." },
+        { status: 409 },
+      );
     return NextResponse.json({ id });
   } catch {
     return NextResponse.json({ error: "Could not save response" }, { status: 400 });

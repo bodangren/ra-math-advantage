@@ -1,3 +1,4 @@
+import { paginationOptsValidator } from "convex/server";
 import { v } from "convex/values";
 import {
   internalQuery,
@@ -204,12 +205,15 @@ async function requireRole(
     throw new Error("Forbidden");
   return profile;
 }
-async function roster(ctx: QueryCtx | MutationCtx, teacherId: Id<"profiles">) {
-  await requireRole(ctx, teacherId, "teacher");
-  const classes = await ctx.db
+function teacherClasses(ctx: QueryCtx | MutationCtx, teacherId: Id<"profiles">) {
+  return ctx.db
     .query("classes")
     .withIndex("by_teacher", (q) => q.eq("teacherId", teacherId))
     .take(100);
+}
+async function roster(ctx: QueryCtx | MutationCtx, teacherId: Id<"profiles">) {
+  await requireRole(ctx, teacherId, "teacher");
+  const classes = await teacherClasses(ctx, teacherId);
   const enrollments = (
     await Promise.all(
       classes
@@ -226,11 +230,7 @@ async function roster(ctx: QueryCtx | MutationCtx, teacherId: Id<"profiles">) {
     .filter((e) => e.status === "active");
   return { classes, enrollments };
 }
-async function publishedVersion(
-  ctx: QueryCtx | MutationCtx,
-  lessonId: Id<"lessons">,
-  requireUnique = false,
-) {
+async function publishedVersion(ctx: QueryCtx | MutationCtx, lessonId: Id<"lessons">) {
   const versions = await ctx.db
     .query("lesson_versions")
     .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lessonId))
@@ -238,7 +238,6 @@ async function publishedVersion(
     .take(20);
   const current = versions.find((version) => version.status === "published");
   if (
-    requireUnique &&
     current &&
     ((versions.length === 20 && versions.at(-1)?.version === current.version) ||
       versions.some(
@@ -257,7 +256,7 @@ async function currentRationalPhase(ctx: QueryCtx | MutationCtx) {
     .take(2);
   const [lesson] = lessons;
   if (lessons.length !== 1 || lesson?.slug !== "1-8-rational-functions-zeros") return null;
-  const version = await publishedVersion(ctx, lesson._id, true);
+  const version = await publishedVersion(ctx, lesson._id);
   if (version?.version !== 2 || version.title !== "Rational Functions and Zeros") return null;
   const phases = await ctx.db
     .query("phase_versions")
@@ -360,14 +359,26 @@ function validWrittenResponse(response: string) {
 
 export const saveResponse = internalMutation({
   args: { learnerId: v.id("profiles"), phaseId: v.id("phase_versions"), response: v.string() },
-  returns: v.id("lesson_responses"),
+  returns: v.union(v.id("lesson_responses"), v.null()),
   handler: async (ctx, { learnerId, phaseId, response }) => {
     await requireRole(ctx, learnerId, "student");
     if (!validWrittenResponse(response)) throw new Error("Write 1 to 10000 characters");
-    const phase = await ctx.db.get(phaseId);
-    if (!phase) throw new Error("Phase not found");
-    const version = await ctx.db.get(phase.lessonVersionId);
-    if (version?.status !== "published") throw new Error("Lesson is not published");
+    const phase = await ctx.db.get("phase_versions", phaseId);
+    if (!phase) return null;
+    const version = await ctx.db.get("lesson_versions", phase.lessonVersionId);
+    if (
+      version?.status !== "published" ||
+      !(await ctx.db.get("lessons", version.lessonId)) ||
+      (await publishedVersion(ctx, version.lessonId))?._id !== version._id
+    )
+      return null;
+    const phases = await ctx.db
+      .query("phase_versions")
+      .withIndex("by_lesson_version_and_phase", (q) =>
+        q.eq("lessonVersionId", version._id).eq("phaseNumber", phase.phaseNumber),
+      )
+      .take(2);
+    if (phases.length !== 1 || phases[0]?._id !== phaseId) return null;
     const now = Date.now();
     const id = await ctx.db.insert("lesson_responses", {
       learnerId,
@@ -379,55 +390,161 @@ export const saveResponse = internalMutation({
       .query("student_progress")
       .withIndex("by_user_and_phase", (q) => q.eq("userId", learnerId).eq("phaseId", phaseId))
       .unique();
-    if (progress)
-      await ctx.db.patch(progress._id, { status: "completed", completedAt: now, updatedAt: now });
-    else
+    if (progress?.status === "not_started")
+      await ctx.db.patch("student_progress", progress._id, {
+        status: "in_progress",
+        startedAt: progress.startedAt ?? now,
+        updatedAt: now,
+      });
+    else if (!progress)
       await ctx.db.insert("student_progress", {
         userId: learnerId,
         phaseId,
-        status: "completed",
+        status: "in_progress",
         startedAt: now,
-        completedAt: now,
         createdAt: now,
         updatedAt: now,
       });
     return id;
   },
 });
+
+async function requireResponseAccess(
+  ctx: QueryCtx | MutationCtx,
+  teacherId: Id<"profiles">,
+  learnerId: Id<"profiles">,
+) {
+  const teacher = await requireRole(ctx, teacherId, "teacher");
+  const credential = await ctx.db
+    .query("auth_credentials")
+    .withIndex("by_profile", (q) => q.eq("profileId", teacherId))
+    .unique();
+  if (!hasActiveCredential(teacher, credential)) throw new Error("Forbidden");
+  const learner = await requireRole(ctx, learnerId, "student");
+  if (learner.organizationId !== teacher.organizationId) throw new Error("Forbidden");
+  for (const classroom of await teacherClasses(ctx, teacherId)) {
+    if (classroom.archived) continue;
+    const enrollment = await ctx.db
+      .query("class_enrollments")
+      .withIndex("by_class_and_student", (q) =>
+        q.eq("classId", classroom._id).eq("studentId", learnerId),
+      )
+      .unique();
+    if (enrollment?.status === "active") return learner;
+  }
+  throw new Error("Forbidden");
+}
+
+export const getTeacherResponses = internalQuery({
+  args: {
+    teacherId: v.id("profiles"),
+    learnerId: v.id("profiles"),
+    paginationOpts: paginationOptsValidator,
+  },
+  returns: v.object({
+    name: v.string(),
+    username: v.string(),
+    isDone: v.boolean(),
+    continueCursor: v.string(),
+    page: v.array(
+      v.object({
+        _id: v.id("lesson_responses"),
+        createdAt: v.number(),
+        response: v.string(),
+        lessonTitle: v.string(),
+        phaseTitle: v.string(),
+        version: v.union(v.number(), v.null()),
+        prompts: v.array(v.string()),
+        score: v.optional(v.number()),
+        maxScore: v.optional(v.number()),
+        feedback: v.optional(v.string()),
+        canReviewRationalZeros: v.optional(v.boolean()),
+        rationalReview,
+      }),
+    ),
+  }),
+  handler: async (ctx, { teacherId, learnerId, paginationOpts }) => {
+    const learner = await requireResponseAccess(ctx, teacherId, learnerId);
+    if (
+      !Number.isInteger(paginationOpts.numItems) ||
+      paginationOpts.numItems < 1 ||
+      paginationOpts.numItems > 10 ||
+      paginationOpts.endCursor != null
+    )
+      throw new Error("Invalid page");
+    const { page, continueCursor, isDone } = await ctx.db
+      .query("lesson_responses")
+      .withIndex("by_learner", (q) => q.eq("learnerId", learnerId))
+      .order("desc")
+      .paginate(paginationOpts);
+    const reviewPhase = await currentRationalPhase(ctx);
+    // The newest response for this phase can be on a different page.
+    const newestReview =
+      reviewPhase && page.some((row) => row.phaseId === reviewPhase)
+        ? await ctx.db
+            .query("lesson_responses")
+            .withIndex("by_learner_and_phase", (q) =>
+              q.eq("learnerId", learnerId).eq("phaseId", reviewPhase),
+            )
+            .order("desc")
+            .first()
+        : null;
+    return {
+      name: learner.displayName ?? learner.username,
+      username: learner.username,
+      continueCursor,
+      isDone,
+      page: await Promise.all(
+        page.map(async (row) => {
+          const phase = await ctx.db.get("phase_versions", row.phaseId);
+          const version = phase ? await ctx.db.get("lesson_versions", phase.lessonVersionId) : null;
+          const sections = await ctx.db
+            .query("phase_sections")
+            .withIndex("by_phase_version_and_sequence", (q) => q.eq("phaseVersionId", row.phaseId))
+            .take(50);
+          return {
+            _id: row._id,
+            createdAt: row.createdAt,
+            response: row.response,
+            lessonTitle: version?.title ?? "Lesson",
+            phaseTitle: phase?.title ?? "Lesson phase",
+            version: version?.version ?? null,
+            prompts: sections.flatMap((section) =>
+              section.sectionType === "text" &&
+              typeof section.content?.markdown === "string" &&
+              section.content.markdown.trim()
+                ? [section.content.markdown as string]
+                : [],
+            ),
+            score: row.score,
+            maxScore: row.maxScore,
+            feedback: row.feedback,
+            ...(row._id === newestReview?._id &&
+              validWrittenResponse(row.response) && {
+                canReviewRationalZeros: true,
+                rationalReview: row.rationalReview,
+              }),
+          };
+        }),
+      ),
+    };
+  },
+});
+
 export const getTeacherData = internalQuery({
   args: { teacherId: v.id("profiles") },
   returns: v.any(),
   handler: async (ctx, { teacherId }) => {
     const { classes, enrollments } = await roster(ctx, teacherId);
     const studentIds = [...new Set(enrollments.map((e) => e.studentId))];
-    const reviewPhase = studentIds.length ? await currentRationalPhase(ctx) : null;
     const students = await Promise.all(
       studentIds.map(async (id) => {
         const profile = await ctx.db.get(id);
-        const responses = await ctx.db
-          .query("lesson_responses")
-          .withIndex("by_learner", (q) => q.eq("learnerId", id))
-          .order("desc")
-          .take(100);
         const submissions = await ctx.db
           .query("activity_submissions")
           .withIndex("by_user", (q) => q.eq("userId", id))
           .order("desc")
           .take(100);
-        const newestReview = responses.find((response) => response.phaseId === reviewPhase);
-        const responsesWithPhase = await Promise.all(
-          responses.map(async (response) => {
-            const phase = await ctx.db.get(response.phaseId);
-            const version = phase ? await ctx.db.get(phase.lessonVersionId) : null;
-            return {
-              ...response,
-              ...(response === newestReview &&
-                validWrittenResponse(response.response) && { canReviewRationalZeros: true }),
-              phaseTitle: phase?.title ?? "Lesson phase",
-              lessonTitle: version?.title ?? "Lesson",
-            };
-          }),
-        );
         const competencies = await ctx.db
           .query("student_competency")
           .withIndex("by_student", (q) => q.eq("studentId", id))
@@ -458,7 +575,6 @@ export const getTeacherData = internalQuery({
           id,
           username: profile?.username,
           name: profile?.displayName ?? profile?.username,
-          responses: responsesWithPhase,
           submissions: submissionsWithTeacherState,
           competencies,
         };
@@ -580,10 +696,9 @@ export const gradeResponse = internalMutation({
   },
   returns: v.null(),
   handler: async (ctx, { teacherId, responseId, score, maxScore, feedback, rationalReview }) => {
-    const { enrollments } = await roster(ctx, teacherId);
-    const response = await ctx.db.get(responseId);
-    if (!response || !enrollments.some((e) => e.studentId === response.learnerId))
-      throw new Error("Response not found");
+    const response = await ctx.db.get("lesson_responses", responseId);
+    if (!response) throw new Error("Response not found");
+    await requireResponseAccess(ctx, teacherId, response.learnerId);
     if (
       !Number.isFinite(score) ||
       !Number.isFinite(maxScore) ||

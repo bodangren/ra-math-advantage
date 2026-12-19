@@ -20,6 +20,10 @@ export function LessonResponse({ phaseId }: { phaseId: string }) {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ phaseId, response }),
           });
+          if (result.status === 409)
+            throw new Error(
+              "This lesson version is no longer available. Copy your work. Reopen the lesson and check the question.",
+            );
           if (!result.ok) throw new Error("Could not save your response. Try again.");
           setResponse("");
           setStatus("Response saved for teacher review.");
@@ -36,6 +40,7 @@ export function LessonResponse({ phaseId }: { phaseId: string }) {
         id={`response-${phaseId}`}
         className="input-field min-h-32"
         required
+        readOnly={saving}
         maxLength={10000}
         value={response}
         onChange={(event) => setResponse(event.target.value)}

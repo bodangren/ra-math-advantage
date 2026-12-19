@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Topic11ExposureForm } from "./Topic11ExposureForm";
 
@@ -8,17 +9,6 @@ type Student = {
   id: string;
   name: string;
   username: string;
-  responses: {
-    _id: string;
-    response: string;
-    phaseTitle: string;
-    lessonTitle: string;
-    score?: number;
-    maxScore?: number;
-    feedback?: string;
-    canReviewRationalZeros?: boolean;
-    rationalReview?: "restrictions" | "cancellation" | "zeros";
-  }[];
   competencies: { _id: string; standardId: string; masteryLevel: number }[];
   submissions: {
     _id: string;
@@ -96,8 +86,19 @@ function ActionForm({ action, children }: { action: string; children: React.Reac
     </form>
   );
 }
-function ResponseGradeForm({ response }: { response: Student["responses"][number] }) {
-  const [score, setScore] = useState(String(response.score ?? 0));
+export function ResponseGradeForm({
+  response,
+}: {
+  response: {
+    _id: string;
+    score?: number;
+    maxScore?: number;
+    feedback?: string;
+    canReviewRationalZeros?: boolean;
+    rationalReview?: "restrictions" | "cancellation" | "zeros";
+  };
+}) {
+  const [score, setScore] = useState(String(response.score ?? ""));
   const [maxScore, setMaxScore] = useState(String(response.maxScore ?? 4));
   const [review, setReview] = useState<string>(response.rationalReview ?? "");
   const partial = score !== "" && Number(score) >= 0 && Number(score) < Number(maxScore);
@@ -293,22 +294,11 @@ export function TeacherCourse({
         {data.students.map((student) => (
           <details key={student.id} className="border border-subtle rounded-panel p-4 my-3">
             <summary>
-              {student.name} ({student.username}) — {student.responses.length} lesson responses
+              {student.name} ({student.username})
             </summary>
-            {student.responses.map((response) => (
-              <article key={response._id} className="border-t border-subtle mt-4 pt-4">
-                <h3>
-                  {response.lessonTitle}: {response.phaseTitle}
-                </h3>
-                <p className="whitespace-pre-wrap">{response.response}</p>
-                <p>
-                  {response.score === undefined
-                    ? "Awaiting review"
-                    : `Score: ${response.score}/${response.maxScore}`}
-                </p>
-                <ResponseGradeForm response={response} />
-              </article>
-            ))}
+            <Link href={`/teacher/gradebook/${student.id}`} prefetch={false} className="underline">
+              Review written responses for {student.name}
+            </Link>
             <h3 className="mt-4">Class enrollment</h3>
             {data.enrollments
               .filter((e) => e.studentId === student.id)
@@ -377,9 +367,7 @@ export function TeacherCourse({
                 </li>
               ))}
             </ul>
-            <p className="text-sm mt-4">
-              Shows the latest 100 lesson responses and 100 practice submissions.
-            </p>
+            <p className="text-sm mt-4">Shows the latest 100 practice submissions.</p>
           </details>
         ))}
       </section>

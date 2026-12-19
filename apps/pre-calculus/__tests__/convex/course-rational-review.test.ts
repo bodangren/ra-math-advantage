@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { getLesson, getTeacherData, gradeResponse, saveResponse } from "@/convex/course";
+import { getLesson, getTeacherResponses, gradeResponse, saveResponse } from "@/convex/course";
 import { seedLesson1_8 } from "@/convex/seed/seed_lesson_1_8";
 import { topic11Db } from "./topic11Db";
 
@@ -12,11 +12,6 @@ function handler<T>(fn: object) {
 
 async function fixture() {
   const { rows, ctx } = topic11Db();
-  const query = ctx.db.query;
-  // The gradebook reads the complete competency index without a range.
-  ctx.db.query = (table) => ({
-    withIndex: (name, range = () => undefined) => query(table).withIndex(name, range),
-  });
   const { lessonId, lessonVersionId } = await handler<{
     lessonId: string;
     lessonVersionId: string;
@@ -54,14 +49,16 @@ async function fixture() {
         topic: 8,
       })
     )?.phases ?? [];
-  const eligible = async () =>
+  const eligible = async (cursor: string | null = null) =>
     (
-      await handler<{ students: { responses: ResponseRow[] }[] }>(getTeacherData)(ctx, {
+      await handler<{ page: ResponseRow[] }>(getTeacherResponses)(ctx, {
         teacherId: "teacher",
+        learnerId: "student",
+        paginationOpts: { cursor, numItems: 10 },
       })
-    ).students.flatMap((s) =>
-      s.responses.filter((r) => r.canReviewRationalZeros).map((r) => r._id),
-    );
+    ).page
+      .filter((r) => r.canReviewRationalZeros)
+      .map((r) => r._id);
   return {
     rows,
     phase,
@@ -74,8 +71,17 @@ async function fixture() {
     eligible,
     lessonId,
     lessonVersionId,
+    write,
   };
 }
+
+it("offers the latest Topic 1.8 response only, even across pages of other work", async () => {
+  const { write, eligible, latest } = await fixture();
+  for (let n = 0; n < 18; n++) await write("phase");
+  expect(await eligible()).toEqual([]);
+  expect(await eligible("10")).toEqual([latest]);
+  expect(await eligible("20")).toEqual([]);
+});
 
 it.each(["restrictions", "cancellation", "zeros"])(
   "saves %s on just the newest Independent response and clears it on an ordinary regrade",

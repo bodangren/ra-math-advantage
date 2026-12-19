@@ -136,6 +136,12 @@ export function topic11Db() {
       collect: async () => ordered(),
       first: async () => ordered()[0] ?? null,
       take: async (limit: number) => ordered().slice(0, limit),
+      paginate: async ({ cursor, numItems }: { cursor: string | null; numItems: number }) => {
+        const start = cursor === null ? 0 : Number(cursor);
+        const page = ordered().slice(start, start + numItems);
+        const next = start + page.length;
+        return { page, continueCursor: String(next), isDone: next >= selected.length };
+      },
       order(next: string) {
         direction = next;
         return result;

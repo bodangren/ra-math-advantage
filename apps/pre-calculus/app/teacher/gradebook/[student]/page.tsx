@@ -1,0 +1,80 @@
+import Link from "next/link";
+import type { FunctionReturnType } from "convex/server";
+import { LessonMarkdownRenderer } from "@math-platform/lesson-renderer";
+import { ResponseGradeForm } from "@/components/course/TeacherCourse";
+import { requireTeacherSessionClaims } from "@/lib/auth/server";
+import { fetchInternalQuery, internal } from "@/lib/convex/server";
+
+export default async function TeacherResponses({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ student: string }>;
+  searchParams: Promise<{ cursor?: string | string[] }>;
+}) {
+  const { student } = await params;
+  const path = `/teacher/gradebook/${encodeURIComponent(student)}`;
+  const claims = await requireTeacherSessionClaims(path);
+  const { cursor } = await searchParams;
+  const result: FunctionReturnType<typeof internal.course.getTeacherResponses> | null =
+    await fetchInternalQuery(internal.course.getTeacherResponses, {
+      teacherId: claims.sub,
+      learnerId: student,
+      paginationOpts: { cursor: typeof cursor === "string" ? cursor : null, numItems: 10 },
+    }).catch(() => null);
+  return (
+    <main className="max-w-4xl mx-auto p-6">
+      <Link href="/teacher/gradebook" className="underline">
+        Gradebook
+      </Link>
+      <h1>Written responses</h1>
+      {!result ? (
+        <p role="alert">
+          Could not open these responses. Return to the gradebook and select a student.
+        </p>
+      ) : (
+        <>
+          <p>
+            {result.name} ({result.username})
+          </p>
+          {cursor && (
+            <Link href={path} className="underline">
+              Newest responses
+            </Link>
+          )}
+          {result.page.length === 0 && <p>No written responses on this page.</p>}
+          {result.page.map((row) => (
+            <article key={row._id} className="rounded-panel border border-subtle p-4 my-6">
+              <h2>
+                {row.lessonTitle} — {row.phaseTitle}
+              </h2>
+              <p>
+                {row.version === null ? "Version unavailable" : `Version ${row.version}`} ·{" "}
+                {new Date(row.createdAt).toUTCString()}
+              </p>
+              <h3 className="mt-4">Original prompt</h3>
+              {row.prompts.length === 0 && <p>No written prompt is available for this phase.</p>}
+              {row.prompts.map((prompt, index) => (
+                <LessonMarkdownRenderer key={index} content={prompt} />
+              ))}
+              <h3 className="mt-4">Student response</h3>
+              <p className="whitespace-pre-wrap break-words">{row.response}</p>
+              <p>
+                {row.score === undefined ? "Awaiting review" : `Score ${row.score}/${row.maxScore}`}
+              </p>
+              <ResponseGradeForm response={row} />
+            </article>
+          ))}
+          {!result.isDone && (
+            <Link
+              href={`${path}?cursor=${encodeURIComponent(result.continueCursor)}`}
+              className="underline"
+            >
+              Older responses
+            </Link>
+          )}
+        </>
+      )}
+    </main>
+  );
+}
