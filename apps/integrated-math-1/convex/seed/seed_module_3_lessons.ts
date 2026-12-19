@@ -941,7 +941,8 @@ export const seedModule3Lessons = internalMutation({
 
       const existingLessonVersion = await ctx.db
         .query("lesson_versions")
-        .withIndex("by_lesson", (q) => q.eq("lessonId", lessonId))
+        .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lessonId))
+        .order("desc")
         .first();
 
       const lessonVersionId: Id<"lesson_versions"> = existingLessonVersion
@@ -955,36 +956,59 @@ export const seedModule3Lessons = internalMutation({
             createdAt: now,
           });
 
-      let phasesCreated = 0;
+      const lessonResult = { lessonId, lessonVersionId, slug: lessonData.slug, phasesCreated: 0 };
+      result.push(lessonResult);
+
+      if (
+        existingLessonVersion &&
+        (existingLessonVersion.version !== 1 ||
+          existingLessonVersion.status !== "published" ||
+          existingLessonVersion.title !== lessonData.title ||
+          existingLessonVersion.description !== lessonData.description)
+      )
+        continue;
 
       for (const phase of lessonData.phases) {
-        const existingPhase = await ctx.db
-          .query("phase_versions")
-          .withIndex("by_lesson_version_and_phase", (q) =>
-            q.eq("lessonVersionId", lessonVersionId).eq("phaseNumber", phase.phaseNumber),
+        let phaseVersionId: Id<"phase_versions">;
+        if (existingLessonVersion) {
+          // The old seed wrote every phase without sections in one mutation.
+          const existingPhase = await ctx.db
+            .query("phase_versions")
+            .withIndex("by_lesson_version_and_phase", (q) =>
+              q.eq("lessonVersionId", lessonVersionId).eq("phaseNumber", phase.phaseNumber),
+            )
+            .first();
+          if (
+            !existingPhase ||
+            existingPhase.title !== phase.title ||
+            existingPhase.phaseType !== phase.phaseType ||
+            existingPhase.estimatedMinutes !== phase.estimatedMinutes ||
+            existingPhase.metadata !== undefined
           )
-          .first();
+            continue;
 
-        if (existingPhase) continue;
+          const existingSection = await ctx.db
+            .query("phase_sections")
+            .withIndex("by_phase_version", (q) => q.eq("phaseVersionId", existingPhase._id))
+            .first();
+          if (existingSection) continue;
+          phaseVersionId = existingPhase._id;
+        } else {
+          phaseVersionId = await ctx.db.insert("phase_versions", {
+            lessonVersionId,
+            phaseNumber: phase.phaseNumber,
+            title: phase.title,
+            estimatedMinutes: phase.estimatedMinutes,
+            phaseType: phase.phaseType,
+            createdAt: now,
+          });
+          lessonResult.phasesCreated++;
+        }
 
-        await ctx.db.insert("phase_versions", {
-          lessonVersionId,
-          phaseNumber: phase.phaseNumber,
-          title: phase.title,
-          estimatedMinutes: phase.estimatedMinutes,
-          phaseType: phase.phaseType,
-          createdAt: now,
-        });
-
-        phasesCreated++;
+        for (const section of phase.sections) {
+          await ctx.db.insert("phase_sections", { phaseVersionId, ...section, createdAt: now });
+        }
       }
-
-      result.push({
-        lessonId,
-        lessonVersionId,
-        slug: lessonData.slug,
-        phasesCreated,
-      });
     }
 
     return { lessons: result };
