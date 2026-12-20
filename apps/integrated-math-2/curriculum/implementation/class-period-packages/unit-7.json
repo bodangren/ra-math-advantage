@@ -302,7 +302,7 @@
         },
         "independentPractice": {
           "sourceLesson": "module-7-lesson-6",
-          "prompt": "Of 50 students, 22 study drama, 26 study music and 8 study both. Draw a Venn diagram. Are the events mutually exclusive? For a uniformly selected student, find the probability of studying at least one subject and the probability of studying neither."
+          "prompt": "Of 50 students, 22 study drama, 26 study music and 8 study both. Draw a Venn diagram. Are the events mutually exclusive? For a uniformly selected student, find the probability of studying at least one subject and the probability of studying neither.\n\nOptional extension. A school can pay 20 dollars per delivery for a plan. The plan reduces the bill by 55 dollars if the delivery needs a lift or a second worker. It gives one reduction if the delivery needs both. The probabilities are 0.45 for a lift, 0.30 for a second worker and 0.15 for both. Another option gives a net saving of 11 dollars on every delivery. Use the addition rule to find the probability of a reduction. Find the expected net saving. Choose the option with the greater expected net saving. Explain what your result means over many similar deliveries."
         },
         "assessment": {
           "questionId": "module-7-lesson-6",

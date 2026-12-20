@@ -466,6 +466,35 @@ it("shows current Common Core lesson links without inferring mastery from the ch
   expect((await t.rows())[0].checkpoint).toBeUndefined();
   await expect(t.read()).resolves.toBeNull();
 });
+it("identifies optional extension standards without changing checkpoint credit", async () => {
+  const slug = "module-7-lesson-6";
+  const t = await checkpoint(slug);
+  for (const code of ["S-MD.A.2", "S-MD.B.5"]) {
+    const standardId = await t.db.insert("competency_standards", { code, isActive: true });
+    await t.db.insert("lesson_standards", {
+      lessonVersionId: t.version,
+      standardId,
+      isPrimary: false,
+    });
+  }
+  const expected = [
+    { code: "S-CP.A.1", isPrimary: true },
+    { code: "S-MD.A.2", isPrimary: false, isExtension: true },
+    { code: "S-MD.B.5", isPrimary: false, isExtension: true },
+  ];
+  expect((await t.read()).standards).toEqual(expected);
+  expect(await t.submit("99999", "miss")).toMatchObject({ score: 0, maxScore: 1 });
+  expect(await t.submit(String(questions[slug].answer), "correct")).toMatchObject({
+    score: 1,
+    maxScore: 1,
+  });
+  expect((await t.rows()).map((row) => row.checkpoint?.standards)).toEqual([expected, expected]);
+  await invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.second });
+  expect(t.tables.activity_submissions).toHaveLength(2);
+  expect(t.tables.learning_evidence ?? []).toHaveLength(0);
+  expect(t.tables.srs_review_log ?? []).toHaveLength(0);
+});
+
 it("excludes blanks, malformed fractions, unsupported components and conflicting saved answers", async () => {
   const t = await checkpoint("module-7-lesson-2");
   for (const answer of [" ", "2/0", "abc", "2/3/4"])

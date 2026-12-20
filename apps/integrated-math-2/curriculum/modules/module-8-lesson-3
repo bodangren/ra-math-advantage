@@ -67,6 +67,14 @@ A model for temperature is T(t) = 20 + 60/(t + 1) degrees Celsius for t >= 0. De
 
 As t increases, 60/(t + 1) approaches 0. Thus T(t) approaches 20 degrees Celsius from above. It never equals 20 at a finite nonnegative time in this model. This is a prediction of the model, not a guarantee about every real object.
 
+### Supplemental check
+
+**Worked example.** During a six-hour test, a model gives the temperature in degrees Celsius as T(t) = 6 + (t − 3)², where t is the number of hours since the test began. At 1 hour, T(1) = 6 + (1 − 3)² = 10 °C. At 3 + h hours, T(3 + h) = 6 + h² for −3 ≤ h ≤ 3. The square is nonnegative and equals zero at h = 0. The lowest modeled temperature is 6 °C at 3 hours.
+
+**Try one step.** Compare T(2) with T(2 + s) for 0 < s < 1. Can the temperature at 2 hours be the absolute minimum?
+
+**Check your work.** T(2) = 7 °C. At 2 + s hours the temperature is T(2 + s) = 6 + (s − 1)² °C. Since 0 < (s − 1)² < 1, the model gives a lower temperature between 2 and 3 hours. Thus 2 hours cannot give the absolute minimum.
+
 ## Mixed Exercises
 
 Problems 11–35 provide additional practice:

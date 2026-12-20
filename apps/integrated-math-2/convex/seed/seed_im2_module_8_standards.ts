@@ -28,6 +28,11 @@ const module8LessonStandards: LessonStandardLink[] = [
     isPrimary: true,
   },
   {
+    lessonSlug: "module-8-lesson-3",
+    standardCode: "F-IF.A.2",
+    isPrimary: false,
+  },
+  {
     lessonSlug: "module-8-lesson-4",
     standardCode: "F-IF.C.9",
     isPrimary: true,

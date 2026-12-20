@@ -459,6 +459,20 @@
     "framework": "CCSS-M"
   },
   {
+    "code": "S-MD.A.2",
+    "source": "Common Core State Standards Initiative",
+    "framework": "CCSS-M",
+    "citation": "https://www.thecorestandards.org/Math/Content/HSS/MD/A/2/",
+    "isPlus": true
+  },
+  {
+    "code": "S-MD.B.5",
+    "source": "Common Core State Standards Initiative",
+    "framework": "CCSS-M",
+    "citation": "https://www.thecorestandards.org/Math/Content/HSS/MD/B/5/",
+    "isPlus": true
+  },
+  {
     "code": "7.G.A.2",
     "source": "Common Core State Standards Initiative",
     "framework": "CCSS-M",

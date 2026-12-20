@@ -63,10 +63,12 @@ async function phaseContext(
     .take(100);
   return { phase, version, sections };
 }
-const commonCoreCodes = new Set(
-  inventory.filter((item) => item.framework === "CCSS-M").map((item) => item.code),
+const commonCoreStandards = new Map(
+  inventory.filter((item) => item.framework === "CCSS-M").map((item) => [item.code, item]),
 );
-export const lessonStandardList = v.array(v.object({ code: v.string(), isPrimary: v.boolean() }));
+export const lessonStandardList = v.array(
+  v.object({ code: v.string(), isPrimary: v.boolean(), isExtension: v.optional(v.literal(true)) }),
+);
 export async function lessonStandards(ctx: Pick<QueryCtx, "db">, version: Id<"lesson_versions">) {
   const links = await ctx.db
     .query("lesson_standards")
@@ -74,14 +76,19 @@ export async function lessonStandards(ctx: Pick<QueryCtx, "db">, version: Id<"le
     .take(101);
   if (links.length > 100) return [];
   const standards = await Promise.all(links.map((link) => ctx.db.get(link.standardId)));
-  const codes = new Map<string, boolean>();
+  const codes = new Map<string, { code: string; isPrimary: boolean; isExtension?: true }>();
   for (const [index, standard] of standards.entries()) {
-    if (!standard?.isActive || !commonCoreCodes.has(standard.code)) continue;
-    const main = links[index].isPrimary;
+    if (!standard?.isActive) continue;
+    const { code } = standard;
+    const definition = commonCoreStandards.get(code);
+    if (!definition) continue;
+    const isExtension = "isPlus" in definition && definition.isPlus;
     // An inconsistent duplicate cannot turn a supporting link into a main link.
-    codes.set(standard.code, main && codes.get(standard.code) !== false);
+    const isPrimary =
+      !isExtension && links[index].isPrimary && codes.get(code)?.isPrimary !== false;
+    codes.set(code, { code, isPrimary, ...(isExtension ? { isExtension: true } : {}) });
   }
-  return Array.from(codes, ([code, isPrimary]) => ({ code, isPrimary })).sort(
+  return [...codes.values()].sort(
     (a, b) => Number(b.isPrimary) - Number(a.isPrimary) || a.code.localeCompare(b.code),
   );
 }

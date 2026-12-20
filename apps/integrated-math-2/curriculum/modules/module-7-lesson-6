@@ -72,6 +72,22 @@ A group has five women and three men. Four women and two men are international s
 
 There are eight people, three men, six international students, and two people in both categories. The addition rule gives (3+6-2)/8 = 7/8. Subtract the overlap to avoid counting those two people twice.
 
+### Optional extension
+
+This extension is optional. It does not affect core lesson credit.
+
+Subtract the cost from the saving for each outcome. Multiply each net saving by its probability. Add the products to find the expected value. It is the long-run average per case under the stated probabilities.
+
+**Worked example.** A library can pay 30 dollars per service call for a plan. The plan reduces the bill by 80 dollars if the call needs a replacement part or an extra visit. It gives one reduction if the call needs both. The probabilities are 0.50 for a part, 0.40 for an extra visit and 0.20 for both. Another option gives a net saving of 20 dollars on every call. Which option has the greater expected net saving?
+
+The addition rule gives a coverage probability of 0.50 + 0.40 − 0.20 = 0.70. The net saving is +50 dollars with coverage and −30 dollars without it. The expected net saving is 0.70 × 50 + 0.30 × (−30) = 26 dollars per call. Choose the plan because 26 > 20.
+
+**Guided practice.** A school can pay 24 dollars per print job for a plan. It reduces the bill by 60 dollars if the job needs color correction or a reprint. It gives one reduction if the job needs both. The probabilities are 0.30 for color correction, 0.25 for a reprint and 0.10 for both. Another option gives a net saving of 5 dollars on each job. Which option has the greater expected net saving?
+
+**Hint.** Subtract the overlap to find the probability of a reduction. The school pays the fee in both outcomes.
+
+**Solution.** The probability of a reduction is 0.30 + 0.25 − 0.10 = 0.45. The net savings are +36 dollars and −24 dollars. The expected net saving is 0.45 × 36 + 0.55 × (−24) = 3 dollars per job. Choose the fixed saving of 5 dollars because 5 > 3.
+
 ## Mixed Exercises
 
 Problems 7–30 provide practice with all skills:

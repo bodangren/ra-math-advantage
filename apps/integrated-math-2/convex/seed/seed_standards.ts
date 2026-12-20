@@ -875,6 +875,24 @@ export const seedStandards = internalMutation({
         category: "Statistics",
         isActive: true,
       },
+      {
+        code: "S-MD.A.2",
+        description:
+          "(+) Calculate expected value. Interpret it as the mean of the probability distribution.",
+        studentFriendlyDescription:
+          "I can calculate a probability-weighted mean and explain what it means.",
+        category: "Statistics",
+        isActive: true,
+      },
+      {
+        code: "S-MD.B.5",
+        description:
+          "(+) Assign probabilities to the possible payoffs of a decision. Compare options by finding their expected values.",
+        studentFriendlyDescription:
+          "I can use the probabilities and payoffs to compare the expected values of two options.",
+        category: "Statistics",
+        isActive: true,
+      },
     ];
 
     const results: { code: string; id: string }[] = [];

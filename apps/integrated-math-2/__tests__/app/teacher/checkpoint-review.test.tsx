@@ -148,3 +148,43 @@ it("keeps lesson codes, possible checks and repeated attempts with the applicabl
   expect(row("3").getByText(/Check this saved score/)).toBeVisible();
   expect(row("3").queryByText(/Common Core|Possible skill|Repeated attempt/)).toBeNull();
 });
+
+it("labels advanced standards as an optional extension on a saved checkpoint", async () => {
+  fetchInternalQuery.mockResolvedValueOnce({
+    name: "Student",
+    submissions: [
+      {
+        id: "checkpoint",
+        activity: "Checkpoint",
+        answer: "0.6",
+        score: 1,
+        maxScore: 1,
+        feedback: "",
+        submittedAt: 10,
+        checkpoint: {
+          retry: false,
+          standards: [
+            { code: "S-CP.B.7", isPrimary: true },
+            { code: "S-CP.A.1", isPrimary: false },
+            { code: "S-MD.A.2", isPrimary: false, isExtension: true },
+            { code: "S-MD.B.5", isPrimary: false, isExtension: true },
+          ],
+        },
+      },
+    ],
+  });
+  render(
+    await StudentEvidence({
+      params: Promise.resolve({ id: "student" }),
+      searchParams: Promise.resolve({ classId: "class" }),
+    }),
+  );
+
+  expect(screen.getByText("Main standard · S-CP.B.7")).toBeVisible();
+  expect(screen.getByText("Supporting standard · S-CP.A.1")).toBeVisible();
+  expect(screen.getByText("Optional extension (+) · S-MD.A.2")).toBeVisible();
+  expect(screen.getByText("Optional extension (+) · S-MD.B.5")).toBeVisible();
+  expect(screen.getByText("Score: 1 / 1")).toBeVisible();
+  expect(screen.getByText(/does not establish mastery/)).toBeVisible();
+  expect(screen.queryByText(/earned independent credit/)).toBeNull();
+});

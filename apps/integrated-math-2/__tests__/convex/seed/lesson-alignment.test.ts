@@ -63,7 +63,9 @@ it("seeds relevant foundation and topic links instead of unrelated standards", a
     "6-7": ["G-GMD.A.3"],
     "7-1": ["7.SP.C.8b", "S-CP.A.1"],
     "7-3": ["7.SP.C.7a", "7.G.B.4"],
+    "7-6": ["S-CP.B.7", "S-CP.A.1", "S-MD.A.2", "S-MD.B.5"],
     "7-8": ["S-CP.A.4"],
+    "8-3": ["F-IF.B.4", "F-IF.A.2"],
     "7-7": ["S-CP.B.6", "S-CP.A.3", "S-CP.A.5"],
     "7-2": ["S-CP.A.1", "S-CP.B.7"],
     "9-8": ["A-REI.C.6"],
@@ -90,6 +92,8 @@ it("seeds relevant foundation and topic links instead of unrelated standards", a
     "6-8": null,
     "7-1": "7.SP.C.8b",
     "7-3": "7.SP.C.7a",
+    "7-6": "S-CP.B.7",
+    "8-3": "F-IF.B.4",
     "8-5": "A-REI.D.12",
     "9-1": "A-REI.B.3",
     "10-4": "N-RN.A.2",
@@ -155,4 +159,42 @@ it("uses the original curves to test candidates and requires a new graph on pape
     expect(solution).toContain("(" + angle + "°, " + (angle === 0 ? "2" : "1/2") + ")");
   }
   expect(solution).toContain("excludes 360°");
+});
+
+it("separates optional expected value work from the survey and includes the fee in both outcomes", () => {
+  const slug = "module-7-lesson-6";
+  const worked = lessons.find((l) => l.slug === slug)!.phases.at(-2)!.markdown;
+  expect(worked).toContain("### Optional extension");
+  const { prompt, solution, criteria } = paper[slug];
+  expect(prompt).toMatch(/Venn diagram[\s\S]*Optional extension.*delivery/);
+  expect(criteria).toContain("Do not require this extension");
+  expect(solution).toContain("40/50 = 4/5");
+  for (const [text, a, b, both, reduction, cost, fixed, unit] of [
+    [worked, 50, 40, 20, 80, 30, 20, "call"],
+    [worked, 30, 25, 10, 60, 24, 5, "job"],
+    [solution, 45, 30, 15, 55, 20, 11, "delivery"],
+  ] as const) {
+    const probability = (a + b - both) / 100;
+    const saving = probability * reduction - cost;
+    expect(text).toContain(
+      `${probability.toFixed(2)} × ${reduction - cost} + ${(1 - probability).toFixed(2)} × (−${cost}) = ${saving} dollars per ${unit}`,
+    );
+    expect(text).toContain(`${fixed} dollars`);
+  }
+  expect(solution).toContain("long-run average");
+});
+
+it("asks for a function decision and a new model interpretation on paper", () => {
+  const relation = "module-8-lesson-1";
+  const model = "module-8-lesson-3";
+  const worked = (slug: string) => lessons.find((l) => l.slug === slug)!.phases.at(-2)!.markdown;
+  expect(worked(relation)).toContain("Input 2 now has two outputs");
+  expect(paper[relation].prompt).toContain("(0, 2), (0, 5)");
+  expect(paper[relation].solution).toContain("S reaches both 2 and 5");
+  expect(paper[relation].criteria).toContain("conflicting outputs");
+  expect(worked(model)).toContain("T(3 + h) = 6 + h²");
+  expect(paper[model].prompt).toContain("H(3 + d) for −3 ≤ d ≤ 3");
+  expect(paper[model].solution).toContain("5 m high");
+  expect(paper[model].solution).toContain("H(3 + d) = 9 − d²");
+  expect(paper[model].criteria).toContain("bound that applies across the span");
 });

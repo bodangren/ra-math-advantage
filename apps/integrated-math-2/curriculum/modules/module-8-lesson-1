@@ -100,6 +100,14 @@ For $f(x)=\sqrt{x-2}$ with real inputs and outputs, write the domain and range i
 
 The radicand must satisfy x - 2 >= 0, so x >= 2. The domain is $\{x\in\mathbb{R}:x\geq2\}=[2,\infty)$. The principal square root is nonnegative and takes every nonnegative value. The range is $\{y\in\mathbb{R}:y\geq0\}=[0,\infty)$.
 
+### Supplemental check
+
+**Worked example.** A relation has exactly the pairs (1, 6), (2, 6) and (3, 8). Its codomain is {6, 8}. Each input has exactly one output, so the relation is a function. Inputs 1 and 2 share the output 6, so the function is not one-to-one. It reaches both values in the codomain, so it is onto. Its three inputs are isolated, so it is discrete.
+
+**Try one step.** Add (2, 8) to the relation. Does it still define a function? Give evidence.
+
+**Check your work.** Input 2 now has two outputs, 6 and 8. The new relation fails the function test. Stop before you classify it as a function.
+
 ## Mixed Exercises
 
 Problems 22–39 provide practice with all skills from the lesson:

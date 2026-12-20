@@ -10,7 +10,14 @@ const slug = "module-12-lesson-5";
 const title = "Check your understanding";
 const source = questions[slug];
 const review = checks[slug];
-function showQuestion(resume = false, selected: keyof typeof questions = slug) {
+function showQuestion(
+  resume = false,
+  selected: keyof typeof questions = slug,
+  standards: ComponentProps<typeof LearningSession>["lesson"]["standards"] = [
+    { code: "S-CP.A.1", isPrimary: true },
+    { code: "S-CP.B.7", isPrimary: false },
+  ],
+) {
   const question = {
     kind: "question" as const,
     id: "checkpoint" as Id<"activities">,
@@ -24,10 +31,7 @@ function showQuestion(resume = false, selected: keyof typeof questions = slug) {
     id: "lesson" as Id<"lessons">,
     title,
     slug: selected,
-    standards: [
-      { code: "S-CP.A.1", isPrimary: true },
-      { code: "S-CP.B.7", isPrimary: false },
-    ],
+    standards,
     phases: [
       {
         id: "phase" as Id<"phase_versions">,
@@ -46,6 +50,24 @@ function submit(answer: string) {
   fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
 }
 afterEach(() => vi.unstubAllGlobals());
+
+it("labels advanced standards as an optional extension in student practice", () => {
+  const request = vi.fn();
+  vi.stubGlobal("fetch", request);
+  showQuestion(false, "module-7-lesson-6", [
+    { code: "S-CP.B.7", isPrimary: true },
+    { code: "S-CP.A.1", isPrimary: false },
+    { code: "S-MD.A.2", isPrimary: false, isExtension: true },
+    { code: "S-MD.B.5", isPrimary: false, isExtension: true },
+  ]);
+
+  expect(screen.getByText("Main standard · S-CP.B.7")).toBeVisible();
+  expect(screen.getByText("Supporting standard · S-CP.A.1")).toBeVisible();
+  expect(screen.getByText("Optional extension (+) · S-MD.A.2")).toBeVisible();
+  expect(screen.getByText("Optional extension (+) · S-MD.B.5")).toBeVisible();
+  expect(screen.getByRole("button", { name: "Check answer" })).toBeEnabled();
+  expect(request).not.toHaveBeenCalled();
+});
 
 it("returns to the same question without submitting or revealing its answer", async () => {
   const fetchMock = vi

@@ -58,6 +58,16 @@ const module7LessonStandards: LessonStandardLink[] = [
     isPrimary: false,
   },
   {
+    lessonSlug: "module-7-lesson-6",
+    standardCode: "S-MD.A.2",
+    isPrimary: false,
+  },
+  {
+    lessonSlug: "module-7-lesson-6",
+    standardCode: "S-MD.B.5",
+    isPrimary: false,
+  },
+  {
     lessonSlug: "module-7-lesson-7",
     standardCode: "S-CP.B.6",
     isPrimary: true,

@@ -1028,3 +1028,54 @@ test("limit graphical verification to the supplemental work in IM2 Lesson 13.5",
   assert.equal(objective["Direct skill rows"], "732");
   assert.match(objective["Skill links by scope"], /733 supported_step/);
 });
+
+test("separate the IM2 function checks and optional expected value work from core credit", () => {
+  const html = readFileSync(
+    new URL("../../../outputs/hs-curriculum-review.html", import.meta.url),
+    "utf8",
+  );
+  const data = JSON.parse(
+    html.split('<script id="data" type="application/json">')[1].split("</script>")[0],
+  );
+  const skill = (id) => data.skills.find((s) => s["Review row"] === id);
+  const lesson = (id) => data.lessons.find((l) => l.Lesson === id);
+  const check = (id, objective, scope) => {
+    const row = data.objectives.find((o) => o.Objective === objective);
+    assert.ok(row["Other skill rows"].split(" | ").includes(id));
+    assert.ok(row["Skill links by scope"].split(" | ").includes(id + " " + scope));
+    assert.ok(!row["Direct skill rows"].split(" | ").includes(id));
+    assert.ok(skill(id).Objectives.split(" | ").includes(objective));
+  };
+  for (const [id, where] of [
+    ["29", "IM2.8.1"],
+    ["30", "IM2.8.3"],
+  ]) {
+    assert.equal(
+      skill(id)["All lessons and evidence status"],
+      "IM1.3.2 direct | " + where + " supported_step",
+    );
+    assert.match(skill(id)["Draft lesson review"], /worksheet/);
+    assert.match(lesson(where)["Draft lesson review"], /separately/);
+  }
+  check("29", "IM2-M08-A2", "supported_step");
+  check("29", "IM2-M08-A3", "supported_step");
+  check("30", "IM2-M08-A6", "supported_step");
+  for (const id of ["628", "629"]) {
+    const row = skill(id);
+    assert.match(row["All lessons and evidence status"], /^IM2\.7\.6 no_school_objective/);
+    assert.doesNotMatch(row.Objectives, /IM2/);
+    assert.match(row["Reason or limit"], /optional/i);
+    const code = row["Primary Common Core"];
+    const standard = data.standards.find((s) => s["Common Core"] === code);
+    assert.equal(standard["Grade or scope"], "Additional (+)");
+    assert.match(standard["IM2 status"], /Optional/);
+    assert.equal(
+      data.map.some((r) => r.Course === "IM2" && r["Common Core"] === code),
+      false,
+    );
+  }
+  assert.match(lesson("IM2.7.6")["Draft lesson review"], /optional/i);
+  check("628", "IM3-M08-O05", "partial_operation");
+  assert.equal(skill("628")["IM3 examples without a matching lesson placement"], "");
+  assert.ok(lesson("IM3.8.4")["Skill rows"].split(" | ").includes("628"));
+});

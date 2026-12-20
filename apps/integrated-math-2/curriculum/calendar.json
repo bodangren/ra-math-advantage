@@ -3192,7 +3192,7 @@
         },
         "independentPractice": {
           "sourceLesson": "module-7-lesson-6",
-          "prompt": "Of 50 students, 22 study drama, 26 study music and 8 study both. Draw a Venn diagram. Are the events mutually exclusive? For a uniformly selected student, find the probability of studying at least one subject and the probability of studying neither."
+          "prompt": "Of 50 students, 22 study drama, 26 study music and 8 study both. Draw a Venn diagram. Are the events mutually exclusive? For a uniformly selected student, find the probability of studying at least one subject and the probability of studying neither.\n\nOptional extension. A school can pay 20 dollars per delivery for a plan. The plan reduces the bill by 55 dollars if the delivery needs a lift or a second worker. It gives one reduction if the delivery needs both. The probabilities are 0.45 for a lift, 0.30 for a second worker and 0.15 for both. Another option gives a net saving of 11 dollars on every delivery. Use the addition rule to find the probability of a reduction. Find the expected net saving. Choose the option with the greater expected net saving. Explain what your result means over many similar deliveries."
         },
         "assessment": {
           "questionId": "module-7-lesson-6",
@@ -3441,7 +3441,7 @@
         },
         "independentPractice": {
           "sourceLesson": "module-8-lesson-1",
-          "prompt": "A function f has exactly the pairs (−2, 4), (0, 4), (1, 7) and (3, 9). Its codomain is {4, 7, 9, 11}. Plot the graph. State the domain and range. Decide if f is one-to-one, onto and discrete. Justify each decision."
+          "prompt": "A function f has exactly the pairs (−2, 4), (0, 4), (1, 7) and (3, 9). Its codomain is {4, 7, 9, 11}. Plot the graph. State the domain and range. Decide if f is one-to-one, onto and discrete. Justify each decision.\n\nTwo more relations have codomain {2, 5}. R has exactly the pairs (0, 2), (0, 5) and (3, 5). S has exactly the pairs (0, 2), (1, 5) and (3, 2). Decide whether each relation defines a function. Use the inputs and outputs to justify each decision. For each function, decide whether it is one-to-one, onto and discrete."
         },
         "assessment": {
           "questionId": "module-8-lesson-1",
@@ -3566,7 +3566,7 @@
         },
         "independentPractice": {
           "sourceLesson": "module-8-lesson-3",
-          "prompt": "A smooth graph rises to (−3, 5), falls to (0, −2), rises to (2, 3) and then falls. These are its only turns. Both ends fall without bound. Sketch a possible graph. List its local extrema. Decide which are absolute extrema and describe both ends."
+          "prompt": "A smooth graph rises to (−3, 5), falls to (0, −2), rises to (2, 3) and then falls. These are its only turns. Both ends fall without bound. Sketch a possible graph. List its local extrema. Decide which are absolute extrema and describe both ends.\n\nAn arch spans 6 m. Its height in meters is H(x) = 9 − (x − 3)², where x is the horizontal distance in meters from the left end and 0 ≤ x ≤ 6. Find H(1). Explain what that value measures. Find H(3 + d) for −3 ≤ d ≤ 3. Explain what the expression measures. Use it to find the greatest height and its location."
         },
         "assessment": {
           "questionId": "module-8-lesson-3",
