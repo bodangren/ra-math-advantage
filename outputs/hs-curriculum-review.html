@@ -53124,6 +53124,7 @@
     const tabs = {
       home: "Overview",
       skills: "Skills",
+      shared: "Shared skills",
       prerequisites: "Prerequisites",
       checks: "Component checks",
       lessons: "Lessons",
@@ -53143,6 +53144,20 @@
         .replaceAll('"', "&quot;");
     function options(vs) {
       return vs.map((v) => "<option>" + esc(v) + "</option>").join("");
+    }
+    const sharedIds = db.skills
+      .filter(
+        (row) =>
+          new Set(row["All lessons and evidence status"].split(" | ").map((s) => s.split(".")[0]))
+            .size > 1,
+      )
+      .map((row) => row["Review row"]);
+    function sharedLink(id) {
+      return sharedIds.includes(String(id))
+        ? '<a target="_blank" rel="noopener noreferrer" href="#shared-' +
+            id +
+            '">Check this skill across courses</a>'
+        : "";
     }
     function go(id, query = "", cc = "", area = "") {
       for (const b of document.querySelectorAll("nav button"))
@@ -53204,8 +53219,8 @@
           .querySelectorAll(".area")
           .forEach((b) => (b.onclick = () => go("map", "", b.dataset.c, b.dataset.a)));
       } else if (id === "student") student();
-      else if (id === "checks" || id === "prerequisites")
-        practiceChecks(query, id === "prerequisites");
+      else if (id === "checks" || id === "prerequisites" || id === "shared")
+        practiceChecks(query, id);
       else if (id === "compare") compare();
       else {
         const filters = {
@@ -53327,6 +53342,9 @@
                     )
                     .join("") +
                   "</dl>" +
+                  (id === "skills" && sharedIds.includes(r["Review row"])
+                    ? "<p>" + sharedLink(r["Review row"]) + "</p>"
+                    : "") +
                   (id === "skills" && checkLinks.some(([, to]) => to === Number(r["Review row"]))
                     ? '<button data-prerequisite="' +
                       r["Review row"] +
@@ -64305,13 +64323,1097 @@
         "The sine is negative with reference angle π/3 in quadrants III and IV. The solutions are 4π/3, 5π/3, 10π/3 and 11π/3. Tangent repeats every π from π/3, giving π/3, 4π/3, 7π/3 and 10π/3.",
       ],
     };
+    const sharedTasks = {
+      34: [
+        [
+          "Classify each function as discrete, continuous or neither. Explain. A bakery charges $4 per whole loaf. A tap delivers 4 liters per minute for 6 minutes at a constant rate. A parking lot charges $4 for the first hour and $7 after that through hour 2. Time can include fractions.",
+          "The cost of loaves is discrete because inputs are whole counts. Water delivered is continuous on [0, 6] because the volume increases steadily through all intermediate values. The parking charge is neither. Its inputs fill an interval, but the cost jumps just after 1 hour.",
+        ],
+        [
+          "The table lists all pairs of A as (0, 1), (1, 3) and (2, 5). B has rule y = 2x + 1 for every real x in [0, 2]. C equals x for 0 ≤ x < 1 and x + 1 for 1 ≤ x ≤ 2. Classify each as discrete, continuous or neither. Should you connect the points across x = 1?",
+          "A is discrete. Plot only its three isolated points. B is continuous, so draw the whole segment. C is neither. Its domain fills [0, 2] but the left piece approaches 1 and the value at 1 is 2. Keep the pieces separate.",
+        ],
+        [
+          "Classify these graphs as discrete, continuous or neither. Explain how to draw each. A has only the points (−1, 2), (0, 3) and (1, 2). B is y = 3 − |x| for −1 ≤ x ≤ 1. C follows B except that C(0) = 1.",
+          "A is discrete because it consists of isolated points. B is continuous. Join the three points in order, including the corner. C is neither. It accepts all inputs in [−1, 1] but has a break at 0. Open the point (0, 3) and fill (0, 1).",
+        ],
+      ],
+      37: [
+        [
+          "The graph shows temperature in °C against hours from noon. Read each intercept and explain it. When is the temperature above or below zero? Include the endpoints where appropriate. @s37a",
+          "The x-intercepts (−2, 0) and (2, 0) give 0 °C at 10 a.m. and 2 p.m. The y-intercept (0, −2) gives −2 °C at noon. The temperature is positive on [−4, −2) and (2, 3]. It is negative on (−2, 2).",
+        ],
+        [
+          "The graph shows a lifting platform’s height in meters relative to the dock. Time is in seconds from a signal. Give all intercepts with their meanings. When is the platform above the dock? When is the platform below it? @s37b",
+          "The platform is at the dock at (−2, 0) and (4, 0), two seconds before and four seconds after the signal. The y-intercept (0, 4) means 4 m above the dock at the signal. Height is positive on (−2, 4) and negative on [−3, −2) and (4, 5].",
+        ],
+        [
+          "The graph gives a tank’s level relative to a mark in centimeters. Time is in minutes from a bell. Find and interpret the intercepts. Where is the level higher or lower than the mark? @s37c",
+          "At (0, 0) the level reaches the mark when the bell rings. This point is both an x-intercept and the y-intercept. At (3, 0) it returns to the mark 3 minutes later. The level is higher on (0, 3) and lower on [−2, 0) and (3, 4].",
+        ],
+      ],
+      39: [
+        [
+          "Find any vertical line of symmetry. Explain which points match. Give the open intervals on which the graph rises, falls or stays level. @s39a",
+          "Reflection in x = 0 pairs (−4, 0) with (4, 0) and (−1, 3) with (1, 3). The function increases on (−4, −1), stays constant on (−1, 1) and decreases on (1, 4).",
+        ],
+        [
+          "Is the graph symmetric about the y-axis or another vertical line? Support your choice. Give the open intervals of increase, decrease and constant value. @s39b",
+          "The endpoints and the two ends of the level segment each have midpoint x-coordinate 1. Reflection across x = 1 matches the graph. It decreases on (−3, 0), stays constant on (0, 2) and increases on (2, 5).",
+        ],
+        [
+          "Test for a vertical line of symmetry using the endpoints. Give each open interval where the function increases, decreases or is constant. @s39c",
+          "The domain would require a symmetry line at x = −1. The two endpoint heights differ, so no such line works. The function increases on (−4, −2), decreases on (−2, 0) and stays constant on (0, 2).",
+        ],
+      ],
+      40: [
+        [
+          "Follow each arrow away from the center of the graph. Describe y as x tends to negative infinity and then to positive infinity. @downTails",
+          "The left tail rises and the right tail falls. As x → −∞, y → +∞. As x → +∞, y → −∞.",
+        ],
+        [
+          "A student says that y falls without bound as x moves far to the left. Use both ends of the graph to check this claim. Write both end limits. @entry873",
+          "Follow the left arrow toward decreasing x. It points up, so the claim is false. The right arrow also points up. As x → −∞, y → +∞. As x → +∞, y → +∞.",
+        ],
+        [
+          "Does the graph have the same behavior at both ends? Describe each end using limits. Use the arrows to justify your answer. @verify873",
+          "Yes. Both arrows point down away from the center. As x → −∞, y → −∞. As x → +∞, y → −∞.",
+        ],
+      ],
+      42: [
+        [
+          "A lift starts at ground level. It rises steadily to 12 m in 3 minutes, waits for 2 minutes and descends steadily to ground level in 3 minutes. Sketch height against time. Mark the intercepts, extrema, direction changes, end values and any vertical symmetry.",
+          "Join (0, 0), (3, 12), (5, 12) and (8, 0) by segments. The origin is on both axes. The other time intercept is 8. Height rises on (0, 3), stays at its maximum of 12 m from 3 through 5 and falls on (5, 8). Both ends are minima at 0 m. Reflection across t = 4 preserves the graph. Stop at the two endpoints.",
+        ],
+        [
+          "A runner starts 6 km from a station. She runs steadily to it in 30 minutes. She turns at once and runs steadily away to a distance of 4 km over 10 minutes. Sketch distance against time. Give the intercepts, intervals of change, extrema, endpoint behavior and any vertical symmetry.",
+          "Join (0, 6), (30, 0) and (40, 4). Distance falls on (0, 30) and rises on (30, 40). The vertical intercept is the maximum, 6 km. The time intercept is the minimum at 30 minutes. The graph starts at 6 km and ends at 4 km. The unequal endpoint heights rule out vertical symmetry. Do not extend the graph.",
+        ],
+        [
+          "A cable spans 10 m. Its ends are 8 m above a level road. It curves down smoothly to a height of 3 m at the midpoint, then rises as a mirror image. Sketch height against distance from the left end. Label intercepts, extrema, intervals of change, end values and symmetry.",
+          "Sketch a smooth curve from (0, 8) through (5, 3) to (10, 8). It decreases on (0, 5) and increases on (5, 10). The minimum is 3 m and the two ends reach the maximum of 8 m. The vertical intercept is 8. There is no horizontal intercept. The symmetry line is x = 5. The model ends at the supports.",
+        ],
+      ],
+      77: [
+        [
+          "Graph f(x) = 2x + 1 for −2 ≤ x < 1 and f(x) = 4 − x for 1 ≤ x ≤ 4. Mark the endpoints and give f(1).",
+          "Draw the first segment from (−2, −3) to (1, 3), excluding its right end. Draw the second from (1, 3) to (4, 0), including both ends. The second rule gives f(1) = 3. The joint point is filled.",
+        ],
+        [
+          "Graph g(x) = −2 for −3 < x ≤ −1 and g(x) = x + 2 for −1 < x ≤ 2. Show endpoint inclusion and give g(−1).",
+          "Draw a level segment open at (−3, −2) and closed at (−1, −2). Draw the rising segment open at (−1, 1) and closed at (2, 4). The first rule gives g(−1) = −2. Do not connect the jump.",
+        ],
+        [
+          "Sketch h(x) = 2^x for −1 ≤ x < 2 and h(x) = 5 − x for 2 ≤ x ≤ 5. Mark the endpoints and state h(2).",
+          "Draw the rising exponential from the filled point (−1, 1/2) through (0, 1) and (1, 2) to the open point (2, 4). Join (2, 3) to (5, 0) with a closed segment. The second rule gives h(2) = 3.",
+        ],
+      ],
+      108: [
+        [
+          "Line A has slope −2 and passes through (3, −4). Line B passes through (−4, 3) and (2, −1). Write each in point-slope form. Convert each to slope-intercept and integer standard forms.",
+          "A gives y + 4 = −2(x − 3), so y = −2x + 2 and 2x + y = 2. For B, the slope is −4/6 = −2/3. Thus y − 3 = (−2/3)(x + 4), so y = −2x/3 + 1/3 and 2x + 3y = 1.",
+        ],
+        [
+          "A line passes through (−4, 1) with slope 3/4. A second line joins (1, −4) and (5, 4). Write both point-slope equations. Convert each to standard form with integer coefficients and then solve for y.",
+          "First, y − 1 = (3/4)(x + 4). Multiply by 4 and collect terms to get 3x − 4y = −16, so y = 3x/4 + 4. The second slope is 8/4 = 2. Then y + 4 = 2(x − 1), giving 2x − y = 6 and y = 2x − 6.",
+        ],
+        [
+          "Use point-slope form for each line. One contains (−3, −5) and (3, 3). The other passes through (6, 2) with slope −1/3. Rewrite each in slope-intercept form and standard form with integer coefficients.",
+          "The first slope is 8/6 = 4/3. Use y − 3 = (4/3)(x − 3), giving y = 4x/3 − 1 and 4x − 3y = 3. For the other line y − 2 = (−1/3)(x − 6), giving y = −x/3 + 4 and x + 3y = 12.",
+        ],
+      ],
+      156: [
+        [
+          "Find the inverse of f(x) = 7 − 2x on the real line. Show the exchange of variables and verify your rule.",
+          "Exchange x and y to get x = 7 − 2y. Thus f⁻¹(x) = (7 − x)/2. Substitution gives 7 − 2((7 − x)/2) = x and (7 − (7 − 2x))/2 = x for every real x.",
+        ],
+        [
+          "Let g(x) = (3x + 4)/5 for all real x. Solve algebraically for g⁻¹. Check both compositions.",
+          "After interchange, 5x = 3y + 4, so g⁻¹(x) = (5x − 4)/3. Substitution gives (5x − 4 + 4)/5 = x and (3x + 4 − 4)/3 = x. Both domains are all real numbers.",
+        ],
+        [
+          "The function h(x) = −x/4 − 3 has all real inputs. Derive its inverse by exchanging variables. Verify the result in both orders.",
+          "Solve x = −y/4 − 3 to obtain h⁻¹(x) = −4x − 12. Then −(−4x − 12)/4 − 3 = x and −4(−x/4 − 3) − 12 = x. Both rules work on the real line.",
+        ],
+      ],
+      157: [
+        [
+          "Draw the segment from (−3, 1) to (2, 2). Draw y = x and reflect the segment across it to graph the inverse relation. Label both image points.",
+          "Exchange the two coordinates of each point. Join (1, −3) to (2, 2). The endpoint on y = x stays fixed.",
+        ],
+        [
+          "A graph joins (−1, −1), (1, 3) and (4, 2) with straight segments in that order. Draw the graph and y = x. Reflect the graph across that line. Label all three inverse points.",
+          "Exchange x and y. Connect (−1, −1) to (3, 1) and then to (2, 4). The first point lies on the mirror line and stays fixed. Keep both segments even though the inverse fails the vertical line test.",
+        ],
+        [
+          "Graph the horizontal segment from (−2, 1) to (3, 1). Draw its reflection in y = x. Identify the inverse endpoints and any fixed point.",
+          "Swapping coordinates gives (1, −2) and (1, 3). Connect them vertically at x = 1. The point (1, 1) lies on the mirror line, so it stays fixed.",
+        ],
+      ],
+      221: [
+        [
+          "Graph y ≤ x/2 + 2. Mark two points on the boundary. Explain the line style and shading. Test the origin.",
+          "Draw a solid line through (0, 2) and (2, 3). Equality includes the boundary. Shade below the line. The origin belongs because 0 ≤ 2.",
+        ],
+        [
+          "Sketch y < −3x + 2. Label two boundary points. Decide whether (1, −1) and (1, −2) belong. Show the shading.",
+          "Use a dashed line through (0, 2) and (1, −1). The strict inequality excludes (1, −1). At x = 1 the allowed values are below −1, so shade below the line and include (1, −2).",
+        ],
+        [
+          "Draw the solution of y ≥ −2x/3 − 1. Label two boundary points. Explain the boundary and test a point away from the line.",
+          "Use a solid line through (0, −1) and (3, −3). Include equality and shade above the line. For example, the origin satisfies 0 ≥ −1.",
+        ],
+      ],
+      230: [
+        [
+          "Use the graph to find the solution of y = x + 3 and y = −x − 1. Verify the point in both equations. @s230a",
+          "The lines cross at (−2, 1). For x = −2 the rules give −2 + 3 = 1 and −(−2) − 1 = 1. Their different slopes give only one crossing.",
+        ],
+        [
+          "Read the common point of the two lines. Check it against y = 2x − 5 and y = −x + 1. How many solutions are there? @s230b",
+          "The crossing is (2, −1). The two expressions give 2(2) − 5 = −1 and −2 + 1 = −1. The lines have different slopes, so this is the only solution.",
+        ],
+        [
+          "Read the solution of y = −2x + 1 and y = x − 2 from the graph. Explain the crossing and check both coordinates. @s230c",
+          "At (1, −1) the two lines have the same height for the same input. At x = 1 the outputs are −2(1) + 1 = −1 and 1 − 2 = −1. There is exactly one intersection.",
+        ],
+      ],
+      246: [
+        [
+          "Solve y = 3x − 5 and 2x + y = 15 by substitution. Show the equation in one variable. Verify the ordered pair.",
+          "Replace y by 3x − 5. Then 2x + (3x − 5) = 15 gives 5x = 20 and x = 4. Find y = 12 − 5 = 7. The pair (4, 7) also gives 8 + 7 = 15.",
+        ],
+        [
+          "Use the isolated expression in x = 4 − 2y to solve the system with 3x − y = −9. Show the substitution and check your answer.",
+          "Substitute to get 3(4 − 2y) − y = −9. Thus 12 − 7y = −9 and y = 3. Then x = 4 − 6 = −2. The pair (−2, 3) gives 3(−2) − 3 = −9.",
+        ],
+        [
+          "Solve −3x + 4y = 10 and y = x/2 + 2 by substitution. Write the equation after replacing y. Verify the result.",
+          "Use −3x + 4(x/2 + 2) = 10. This gives −x + 8 = 10 and x = −2. Then y = −1 + 2 = 1. The pair (−2, 1) gives 6 + 4 = 10.",
+        ],
+      ],
+      266: [
+        [
+          "A culture follows N(t) = 80(1.06)^t. A dye follows D(t) = 80(0.94)^t. Time is in hours. Classify each model and explain the direction and percentage of change per hour.",
+          "Both start positive. Each hour the culture multiplies by 1.06, above 1, so it grows by 6%. The dye multiplies by 0.94, between 0 and 1, so it decays by 6%.",
+        ],
+        [
+          "For t ≥ 0 classify A(t) = 50(3/4)^t and B(t) = 12(5/4)^t as growth or decay. Explain how each output changes in one unit of time.",
+          "Both outputs stay positive. The factor 3/4 leaves 75% each time, so A decreases by 25% per unit. The factor 5/4 gives 125% of the previous output, so B increases by 25% per unit.",
+        ],
+        [
+          "For t in days, classify P(t) = 300(1.4)^(t/2) and Q(t) = 600(0.65)^(t/2). State the direction and percentage of change over each two-day period.",
+          "An increase of 2 days raises the exponent by 1. Positive P multiplies by 1.4, so it grows by 40%. Positive Q multiplies by 0.65, so it decays by 35%.",
+        ],
+      ],
+      272: [
+        [
+          "Sketch y = 3 × 2^x for all real x. Plot the values at −1, 0 and 1. Mark the horizontal asymptote and state the range.",
+          "Plot (−1, 3/2), (0, 3) and (1, 6). Draw a smooth increasing curve. It approaches y = 0 from above as x → −∞. The range is y > 0.",
+        ],
+        [
+          "Graph y = 2(1/3)^x − 1 for real x. Mark three points, the horizontal asymptote and the range.",
+          "At −1, 0 and 1 the heights are 5, 1 and −1/3. Draw a smooth decreasing curve through these points. It approaches y = −1 from above as x → +∞. The range is y > −1.",
+        ],
+        [
+          "For all real x, sketch y = 4 − 2^(x − 1). Plot the points for x = 0, 1, 2 and 3. Identify the horizontal asymptote and range.",
+          "The points are (0, 7/2), (1, 3), (2, 2) and (3, 0). Draw a smooth decreasing curve. On the left it approaches y = 4 from below. The range is y < 4.",
+        ],
+      ],
+      284: [
+        [
+          "Write the curve as y = a × b^x + k. Use the dashed asymptote and the marked points. Verify a third point. @s284a",
+          "The asymptote gives k = −2. At x = 0, a − 2 = −1, so a = 1. At x = 1, b − 2 = 0, so b = 2. The rule y = 2^x − 2 gives 4 − 2 = 2 at x = 2.",
+        ],
+        [
+          "Find an exponential equation for the graph. Use the dashed line to account for the vertical shift. Check all marked points. @s284b",
+          "The asymptote is y = 1. Subtract 1 from the three heights at −1, 0 and 1 to get 4, 2 and 1. The factor is 1/2. Thus y = 2(1/2)^x + 1. The heights are 5, 3 and 2.",
+        ],
+        [
+          "Use the graph to write y = a × b^x + k. Explain the sign of a. Check the dashed asymptote and each marked point. @s284c",
+          "The curve is below the asymptote y = 3, so a is negative. Subtract 3 from the heights at 0, 1 and 2 to get −1, −2 and −4. These double, so y = 3 − 2^x. The heights are 2, 1 and −1. The exponential tends to zero on the left.",
+        ],
+      ],
+      285: [
+        [
+          "A deposit of $1,500 earns 4.8% nominal annual interest compounded monthly for 3 years. There are no other transactions. Find the balance to the nearest cent. Show the periodic rate and number of periods.",
+          "The monthly rate is 0.048/12 = 0.004. There are 12 × 3 = 36 periods. The balance is 1500(1.004)^36 ≈ $1,731.83.",
+        ],
+        [
+          "A student deposits $850 at a nominal annual rate of 6%, compounded quarterly for 5 years. No money enters or leaves the account. Find the rate per quarter, number of quarters and final balance to the nearest cent.",
+          "Use 0.06/4 = 0.015 per quarter and 4 × 5 = 20 quarters. The balance is 850(1.015)^20 ≈ $1,144.83.",
+        ],
+        [
+          "An account starts with $2,400. Interest compounds twice a year at a 5% nominal annual rate. No further transactions occur. Find the balance after 4 years to the nearest cent. Explain the factor and exponent.",
+          "Each half-year adds 0.05/2 = 0.025 of the current balance. The factor is 1.025. Four years give 8 periods. The balance is 2400(1.025)^8 ≈ $2,924.17.",
+        ],
+      ],
+      287: [
+        [
+          "A colony follows N(t) = 200(1.08)^t for t ≥ 0 hours. Use a graphing tool or numerical solver to find when N reaches 500. Give the time to the nearest hundredth and the first whole hour at or above 500.",
+          "Intersect y = 200(1.08)^t with y = 500. The time coordinate is about 11.9059, so use 11.91 hours. The model increases, so the first whole hour is 12.",
+        ],
+        [
+          "A sample has mass m(t) = 90(0.88)^t grams at t ≥ 0 days. Use technology to find when the mass reaches 27 grams. Round to the nearest hundredth. At which whole day will the mass first be at most 27 grams?",
+          "Solve 90(0.88)^t − 27 = 0 numerically. The root is about 9.4183, so the time is 9.42 days. The model decreases, so the first whole day is day 10.",
+        ],
+        [
+          "A plant covers A(t) = 25(1.12)^t square meters after t ≥ 0 weeks. Use a numerical solver or graph to find when it covers 45 square meters. Give the time to the nearest hundredth. When will a weekly check first show at least 45 square meters?",
+          "The graphs of y = 25(1.12)^t and y = 45 intersect at t ≈ 5.1866. The time is 5.19 weeks. The area increases, so the first weekly check at or above the target is week 6.",
+        ],
+      ],
+      291: [
+        [
+          "A new filter retains 96% of the remaining dust after each cleaning cycle. It holds 250 g at the start. Write an exponential rule for the mass still present after n complete cycles. Explain the domain and calculate the mass after two cycles.",
+          "Start with 250 g and multiply by 0.96 each cycle. Thus M(n) = 250(0.96)^n for integers n ≥ 0. After two cycles the mass is 250 × 0.9216 = 230.4 g.",
+        ],
+        [
+          "A culture covers 12 cm² initially. Its area grows by 15% each hour. Model the area after n complete hours. Give the domain and predict the area after two hours.",
+          "Each hour multiplies the area by 1 + 0.15 = 1.15. Use A(n) = 12(1.15)^n for integers n ≥ 0. At n = 2 the area is 12 × 1.3225 = 15.87 cm².",
+        ],
+        [
+          "A tank starts with 320 mL of dye. Each wash removes 25% of the dye that remains. Write a model for the amount after n washes. State the domain and find the amount after three washes.",
+          "Each wash leaves 75%, so D(n) = 320(0.75)^n for integers n ≥ 0. Three washes leave 320 × 27/64 = 135 mL.",
+        ],
+      ],
+      297: [
+        [
+          "Decide whether 96, −48, 24, −12 form a geometric sequence. Show all consecutive ratios.",
+          "Divide each term by the preceding term. The ratios −48/96, 24/(−48) and −12/24 all equal −1/2. The sequence is geometric.",
+        ],
+        [
+          "Test 5, 15, 45, 90 for a common ratio. If the pattern fails, replace only the last term to make it geometric.",
+          "The ratios are 3, 3 and 2. The last ratio differs. Multiply 45 by 3 to get 135 in place of 90.",
+        ],
+        [
+          "Test each list for a constant multiplier. A. 16, 4, 1, 1/4. B. 12, 0, 0, 3. Show all defined ratios. Explain how you handle zeros.",
+          "In A, 4/16, 1/4 and (1/4)/1 all give 1/4. A is geometric. In B the first ratio is 0. The next two require division by zero. No constant can multiply 0 to give 3, so B is not geometric.",
+        ],
+      ],
+      298: [
+        [
+          "For integers n ≥ 1, aₙ = 7(−2)^(n − 1). Evaluate a₁ and a₆. Explain the sign of a₆.",
+          "Substitute n = 1 to get 7(−2)⁰ = 7. At n = 6 the exponent is 5. The odd power is negative, so a₆ = 7(−32) = −224.",
+        ],
+        [
+          "The amount of a dye after n washes is D(n) = 256(1/2)^n milligrams. Start at n = 0. Find the initial amount and the amount after five washes.",
+          "D(0) = 256 × 1 = 256 mg. D(5) = 256/32 = 8 mg. The index counts completed washes.",
+        ],
+        [
+          "For integers k ≥ 2, bₖ = −16(3/2)^(k − 2). Evaluate the first term in this domain and b₆. Show the exponents.",
+          "The first index is 2, so b₂ = −16(3/2)⁰ = −16. At 6 the exponent is 4, so b₆ = −16 × 81/16 = −81.",
+        ],
+      ],
+      299: [
+        [
+          "Find the missing first and last terms of this geometric sequence. The terms in order are □, 12, −36, □. Verify the multiplier.",
+          "The ratio is −36/12 = −3. Work backward to get 12/(−3) = −4. Multiply forward to get 108. Each term times −3 gives the next.",
+        ],
+        [
+          "A geometric sequence has ratio 2/3 and fourth term 24. Find the second and fifth terms. Check the steps forward.",
+          "Divide 24 by 2/3 to get 36, then divide again to get 54. Multiplying by 2/3 gives 54, 36, 24, 16 in order. The second term is 54 and the fifth is 16.",
+        ],
+        [
+          "A geometric sequence has third term −10 and fifth term −40. Its common ratio is negative. Find the first, second, fourth and sixth terms.",
+          "Two steps multiply by (−40)/(−10) = 4. Thus r² = 4 and r = −2. Divide by −2 to recover 5 and −5/2. Multiply forward to get −5/2, 5, −10, 20, −40, 80.",
+        ],
+      ],
+      300: [
+        [
+          "A geometric sequence starts with 81, 27, 9, 3 at index 1. Write an explicit rule for aₙ. Check the fourth term.",
+          "The ratio is 27/81 = 1/3. There are n − 1 multiplications after the first term, so aₙ = 81(1/3)^(n − 1) for n ≥ 1. At n = 4 this gives 81/27 = 3.",
+        ],
+        [
+          "At integer times t = 0, 1, 2, 3 a geometric pattern has values 6, −12, 24, −48. Write an explicit rule for t ≥ 0. Check the starting value.",
+          "Each quotient is −2. The exponent is t because time starts at zero. Use f(t) = 6(−2)^t. Then f(0) = 6 and f(3) = −48.",
+        ],
+        [
+          "The consecutive terms a₃, a₄, a₅ of a geometric sequence are 12, 18 and 27. Write an explicit formula valid from n = 1. Verify a₁ and a₃.",
+          "Both ratios equal 3/2. Use aₙ = 12(3/2)^(n − 3). Two steps back give a₁ = 12 × 4/9 = 16/3. Two factors of 3/2 take 16/3 back to 12.",
+        ],
+      ],
+      303: [
+        [
+          "Let a₁ = 20 and aₙ = −3aₙ₋₁ for n ≥ 2. Write an explicit formula. Use both rules to check a₃.",
+          "From term 1 to term n there are n − 1 factors of −3. Thus aₙ = 20(−3)^(n − 1). The recursion gives −60 then 180. The formula gives 20 × 9 = 180.",
+        ],
+        [
+          "A sample has mass M(0) = 160 grams. Each day M(d + 1) = 0.75M(d) for integers d ≥ 0. Write a formula without recursion. Check day 2.",
+          "The sample retains 0.75 of its mass each day. Starting at day 0 gives M(d) = 160(0.75)^d grams. The recursion gives 120 then 90 grams. The formula gives 160 × 0.5625 = 90.",
+        ],
+        [
+          "A sequence begins at k = 4 with u₄ = −8. For k ≥ 4, uₖ₊₁ = (−1/2)uₖ. Give uₖ explicitly and check u₇ against the recursion.",
+          "The ratio acts k − 4 times, so uₖ = −8(−1/2)^(k − 4) for k ≥ 4. The next terms are 4, −2 and 1. At k = 7 the formula gives −8(−1/8) = 1.",
+        ],
+      ],
+      344: [
+        [
+          "Both charts show the same book counts. Find the increase. Which chart makes it look larger? Use the vertical scale to explain. @s344a",
+          "The count rises by 48 − 42 = 6 books. In B the axis starts at 40. The gap spans 6/10 of the height instead of 6/50 in A, so B exaggerates the increase.",
+        ],
+        [
+          "Compare the two displays of running times. A runner claims that the second run took half as long as the first. Test this claim. Explain the effect of scale. @s344b",
+          "The time falls by 3 seconds. The ratio is 15/18 = 5/6. In A the bars start at 10 seconds. The gap fills 3/10 of the height, twice the 3/20 in B. The truncated scale magnifies the decrease.",
+        ],
+        [
+          "A reader says Sunday had 60% more visitors than Saturday because the second bar in chart B is 60% taller. Use both scales to evaluate the claim. @s344c",
+          "In B the axis starts at 80. The visible bar heights are 10 and 16, so 6/10 = 60%. Chart A starts at zero. The actual increase is 6/90 = 1/15, about 6.7%.",
+        ],
+      ],
+      345: [
+        [
+          "A survey asks, “Should our school waste money on new uniforms?” Identify the bias and write a neutral version.",
+          "“Waste money” suggests that the purchase is a poor choice and encourages a no answer. Ask, “Should the school buy new uniforms?”",
+        ],
+        [
+          "A town asks, “Most of your neighbors recycle. Will you do your part and recycle?” Explain the bias. Rewrite the question to measure intent.",
+          "The introduction pressures people to agree with others. “Do your part” presents recycling as a duty. Ask, “Do you plan to recycle in the next month?”",
+        ],
+        [
+          "A survey asks, “How much did the new timetable improve your day?” Identify the assumption. Write a question that allows all directions of change.",
+          "The wording assumes improvement and can hide negative views. Ask, “Did the new timetable make your day better, worse or about the same?”",
+        ],
+      ],
+      347: [
+        [
+          "A library wants the views of all city residents about its hours. It asks only people inside at noon on weekdays. Who might be missing? Explain one possible bias and suggest a better sample.",
+          "Residents at work or school may be absent. The sample can overstate satisfaction with weekday hours. Draw a random sample of residents from across the city and contact them at different times.",
+        ],
+        [
+          "A school estimates average daily exercise for all students by choosing 40 names at random from team rosters. Explain why the random draw may still give a biased estimate. Improve the plan.",
+          "Students outside the teams have no chance of selection. Team practice may raise the average in this sample. Draw names at random from the full enrollment list.",
+        ],
+        [
+          "A transit agency estimates the share of all riders who use its app. It surveys a random group of riders who booked through the app. Explain the likely bias and give a better selection method.",
+          "The sample excludes riders who never use the app, so it can overstate the share. Select riders at random from a complete rider list that includes all payment methods.",
+        ],
+      ],
+      383: [
+        [
+          "Group 0, 2, 4, 4, 5, 7, 8, 11, 11 into histogram intervals [0, 4), [4, 8) and [8, 12). Give the three frequencies. Check the total.",
+          "The first interval contains 0 and 2. The second contains 4, 4, 5 and 7. The third contains 8, 11 and 11. The frequencies 2, 4 and 3 total 9.",
+        ],
+        [
+          "The data are −4, −3, −2, −2, 0, 1, 2, 2, 3, 4. Give the histogram counts for (−5, −2], (−2, 1] and (1, 4]. Explain where −2 and 1 belong.",
+          "Include each right endpoint. Both copies of −2 go in the first interval. The value 1 goes in the second. The counts are 4, 2 and 4, totaling 10.",
+        ],
+        [
+          "A set of times in seconds is 0.5, 1, 1, 1.5, 3, 3.5, 4. Use [0, 1), [1, 2), [2, 3) and [3, 4]. Give every frequency and check the total.",
+          "Only 0.5 is in the first group. Both 1s and 1.5 are in the second. The third is empty. The last includes 3, 3.5 and 4. The counts 1, 3, 0 and 3 total 7.",
+        ],
+      ],
+      413: [
+        [
+          "Choose one student at random. Find the probability that a Grade 9 student takes the bus. Then find the probability that a bus rider is in Grade 9. Explain each denominator. @s413a",
+          "Among the 20 Grade 9 students, 12 ride the bus, so the first probability is 12/20 = 3/5. Among the 15 bus riders, 12 are in Grade 9, so the reverse probability is 12/15 = 4/5.",
+        ],
+        [
+          "Select a student at random. Given that the student passed, find the probability of tutoring. Given that the student had tutoring, find the probability of passing. Why do the answers differ? @s413b",
+          "There are 18 + 12 = 30 who passed, so 18/30 = 3/5 had tutoring. There are 18 + 6 = 24 tutored students, so 18/24 = 3/4 passed. The conditions select different groups.",
+        ],
+        [
+          "Choose a tile at random. Given that it is small, find the probability it is blue. Given that it is blue, find the probability it is small. Compare both with the probability it is small and blue. @s413c",
+          "There are 8 small tiles and 10 blue tiles. Both groups contain the same 2 small blue tiles. The conditional probabilities are 2/8 = 1/4 and 2/10 = 1/5. The joint probability uses all 20 tiles and is 2/20 = 1/10.",
+        ],
+      ],
+      589: [
+        [
+          "A circular track has radius 18 meters. Convert a 140° central angle to radians. Find the exact length of its intercepted arc.",
+          "Multiply 140° by π radians/180° to get 7π/9 radians. Use s = rθ to get 18 × 7π/9 = 14π meters.",
+        ],
+        [
+          "A wheel has diameter 24 cm. A point on the rim turns through 5π/6 radians. Convert the angle to degrees. How far does the point travel along the circle?",
+          "Multiply 5π/6 by 180°/π to get 150°. The radius is 12 cm. Multiply 12 by 5π/6 to get 10π cm.",
+        ],
+        [
+          "The minor arc of a circle of radius 15 cm has central angle 96°. Find the central angle of the major arc in degrees and radians. Find the exact major arc length. Convert the radian measure back to degrees to check it.",
+          "The major angle is 360° − 96° = 264°. It equals 264π/180 = 22π/15 radians. The length is 15 × 22π/15 = 22π cm. The check gives (22π/15) × 180°/π = 264°.",
+        ],
+      ],
+      628: [
+        [
+          "A game costs 3 tokens. It pays 12 tokens with probability 1/6, 4 tokens with probability 1/3 and nothing otherwise. Find the expected net gain. Interpret it over many plays.",
+          "The remaining probability is 1/2. The expected payout is 12/6 + 4/3 + 0/2 = 10/3 tokens. Subtract 3 to get an average gain of 1/3 token per play over many plays.",
+        ],
+        [
+          "Choose a guaranteed 5 points or a random award. The random award gives 2, 6 or 10 points with probabilities 0.5, 0.3 and 0.2. Compare long-run average points. Which choice can earn more than 5 in one trial?",
+          "The random mean is 2(0.5) + 6(0.3) + 10(0.2) = 4.8 points. The guarantee has the higher mean. Only the random award can exceed 5 points in one trial.",
+        ],
+        [
+          "A bag contains five cards worth −2 points each, three worth 4 each and two worth 7 each. Draw one at random and replace it after each draw. What entry fee in points would make the expected net gain zero?",
+          "The mean award is (−2)(5/10) + 4(3/10) + 7(2/10) = 1.6 points. A fee of 1.6 points makes the long-run mean net gain zero. An individual result can still vary.",
+        ],
+      ],
+      671: [
+        [
+          "For nonzero x and y, simplify (2x³y⁻²)²/(4xy³). Use positive exponents. Identify the laws used.",
+          "The power of a product and the power rule give 4x⁶y⁻⁴ in the numerator. Divide coefficients and subtract exponents to get x⁵y⁻⁷. The negative exponent gives x⁵/y⁷.",
+        ],
+        [
+          "For nonzero a and b, simplify (a⁻²b³)⁻² × (3ab)². Explain each exponent. Use positive exponents in the result.",
+          "Multiply exponents inside each power to obtain a⁴b⁻⁶ × 9a²b². Add exponents for equal bases to get 9a⁶b⁻⁴ = 9a⁶/b⁴.",
+        ],
+        [
+          "For nonzero m and n, simplify [(6m⁴n)/(3m⁻¹n³)]² × m⁻³n⁴. Explain why one variable disappears.",
+          "Division gives 2m⁵n⁻². Squaring gives 4m¹⁰n⁻⁴. Multiplication gives 4m⁷n⁰ = 4m⁷. The powers of n cancel because n ≠ 0.",
+        ],
+      ],
+      675: [
+        [
+          "Write a^(5/2) as a radical. Write ⁵√(b³) as a rational power. State the real domains and explain the root indices.",
+          "The denominator is the root index. Use √(a⁵) for a ≥ 0 because a square root needs a nonnegative radicand. The fifth root gives b^(3/5) for every real b.",
+        ],
+        [
+          "Convert x^(4/3) to radical form and ⁴√(y⁷) to rational exponent form. Which bases may be negative over the reals?",
+          "Use ∛(x⁴) for x^(4/3). The cube root works for every real x. The fourth root gives y^(7/4). It requires y⁷ ≥ 0, so y ≥ 0.",
+        ],
+        [
+          "Use real values. Rewrite t^(−3/2) as a radical fraction. Rewrite 1/∛(z⁵) as a single rational power. Give both domains.",
+          "A negative exponent takes a reciprocal. Thus t^(−3/2) = 1/√(t³), which requires t > 0. The cube root permits either sign, so 1/∛(z⁵) = z^(−5/3) for z ≠ 0.",
+        ],
+      ],
+      676: [
+        [
+          "For real t, simplify √(108t⁶). Explain the sign of your result when t < 0.",
+          "Factor 108t⁶ = 36(t³)² × 3. The principal root is 6|t³|√3. For t < 0, |t³| = −t³, so the result is positive.",
+        ],
+        [
+          "For real x and y, simplify √(50x⁴y²). Explain which factors need absolute values. Check x = −1 and y = −3.",
+          "Extract 25(x²)²y² to obtain 5x²|y|√2. The factor x² is already nonnegative. The check gives 15√2, whose square is 450.",
+        ],
+        [
+          "For real z, simplify both √(48z²) and ∛(−54z³). Explain why their sign rules differ.",
+          "Extract 16z² to get 4|z|√3. The square root is nonnegative. Extract −27z³ from the cube root to get −3z∛2. An odd root preserves the sign of the radicand.",
+        ],
+      ],
+      687: [
+        [
+          "Classify −3x⁴ + x/2 − 8, x³ + 4/x and √x + 1. Which are polynomials in x? Give the real domain of each.",
+          "Only the first is a polynomial. It has nonnegative integer powers and admits all real x. The second has the term 4x⁻¹ and excludes 0. The third has exponent 1/2 and requires x ≥ 0.",
+        ],
+        [
+          "Compare (x² − 9)/(x − 3), (x² − 9)/3 and 5 − 2x⁻². Which define polynomial functions on all real numbers? Explain any restrictions.",
+          "Only the middle expression qualifies. Division by the constant 3 gives x²/3 − 3. The first agrees with x + 3 except at the excluded input 3. The last has a negative exponent and excludes zero.",
+        ],
+        [
+          "Test πt³ − √2, ∛t + t² and t²/(t² + 1). Identify any polynomial. Give each real domain. Does a domain of all real numbers guarantee a polynomial?",
+          "All three have real domain ℝ. Only the first is a polynomial. Irrational coefficients are allowed. The second has a fractional power. The last has a variable denominator that cannot cancel. Domain alone is insufficient.",
+        ],
+      ],
+      688: [
+        [
+          "Let P = 4x³ − 2x + 5 and Q = −x³ + 3x² − 7. Simplify P + Q and P − Q. Show how you handle the missing powers.",
+          "Use zero coefficients for x² in P and x in Q. The sum is 3x³ + 3x² − 2x − 2. Add −Q = x³ − 3x² + 7 to P to get 5x³ − 3x² − 2x + 12.",
+        ],
+        [
+          "Let A = 2a² − 5ab + b² and B = 3ab − 4b². Find A + B and B − A. Explain which terms combine.",
+          "Combine terms with the same powers of both variables. The sum is 2a² − 2ab − 3b². Add −2a² + 5ab − b² to B to get −2a² + 8ab − 5b².",
+        ],
+        [
+          "For f(t) = 3t⁴ − t² + 2t and g(t) = 3t⁴ + 5t² − 6, simplify f + g and f − g. Verify both at t = −1.",
+          "The sum is 6t⁴ + 4t² + 2t − 6. Subtract all terms of g to get −6t² + 2t + 6. Since f(−1) = 0 and g(−1) = 2, the sum gives 2 and the difference gives −2.",
+        ],
+      ],
+      707: [
+        [
+          "Construct a quadratic with zeros −2 and 5 that passes through (1, 24). Give the factored and expanded forms. Check the point.",
+          "Use f(x) = a(x + 2)(x − 5). At 1, −12a = 24, so a = −2. This gives −2(x + 2)(x − 5) = −2x² + 6x + 20. At 1 the value is 24.",
+        ],
+        [
+          "Write a least-degree polynomial with a double zero at 3 and a simple zero at −1. Its value at 0 is −27. Verify the multiplicities and the value.",
+          "Use p(x) = a(x − 3)²(x + 1). At zero, 9a = −27, so a = −3. The squared factor gives multiplicity 2 and the other gives 1. The degree is 3 and p(0) = −27.",
+        ],
+        [
+          "A polynomial graph crosses the x-axis at −3 and 2 and touches it without crossing at 0. It passes through (1, 8). Construct a polynomial of least degree. Explain the factors.",
+          "Crossings need odd multiplicity and a touch needs even multiplicity. Use f(x) = ax²(x + 3)(x − 2). At 1, −4a = 8, so a = −2. The result is −2x²(x + 3)(x − 2), of degree 4.",
+        ],
+      ],
+      708: [
+        [
+          "Find c so that x² + 18x + c is a perfect square. Write the square and check the linear term.",
+          "Half of 18 is 9. Thus c = 9² = 81. In (x + 9)², the two products 9x and 9x give 18x.",
+        ],
+        [
+          "Write x² − 13x + c as the square of a binomial. Determine c and verify by expansion.",
+          "Half of −13 is −13/2. Squaring gives c = 169/4. Expand (x − 13/2)² to get x² − 13x + 169/4.",
+        ],
+        [
+          "Find the missing constant in x² + (3/2)x + c so the trinomial is a perfect square. Prove your choice.",
+          "The signed half is (3/2)/2 = 3/4. Use c = 9/16. Expanding (x + 3/4)² gives x² + 2(3/4)x + 9/16, as required.",
+        ],
+      ],
+      713: [
+        [
+          "Use the Quadratic Formula to solve 2x² − 3x − 4 = 0. Identify the coefficients. Give exact real roots.",
+          "Use a = 2, b = −3 and c = −4. The discriminant is 9 + 32 = 41. Thus x = (3 ± √41)/4. Both signs give real roots.",
+        ],
+        [
+          "Solve 2 − x − 3x² = 0 with the Quadratic Formula. Show the coefficients and simplify each solution.",
+          "In descending order the coefficients are −3, −1 and 2. The discriminant is 1 + 24 = 25. Thus x = (1 ± 5)/(−6), giving −1 and 2/3.",
+        ],
+        [
+          "Use the Quadratic Formula to find all real solutions of 6x² = 3 − 5x. Show the standard form and give exact answers.",
+          "Write 6x² + 5x − 3 = 0. The coefficients are 6, 5 and −3. Since 5² − 4(6)(−3) = 97, the two solutions are x = (−5 ± √97)/12.",
+        ],
+      ],
+      753: [
+        [
+          "Find all distinct real zeros of (x + 6)³(x² − 7)(x² + 9). Account for every factor.",
+          "The first factor gives −6. The second gives ±√7. The last is positive for every real x. The real zeros are −6, −√7 and √7.",
+        ],
+        [
+          "Which real inputs give zero for p(x) = (3x − 1)(x² + 2x − 8)(x² + 2)? Justify the list.",
+          "The linear factor vanishes at 1/3. The quadratic x² + 2x − 8 = (x + 4)(x − 2) gives −4 and 2. The last factor cannot vanish over the reals.",
+        ],
+        [
+          "List the distinct real zeros of g(t) = t²(2t + 5)(t² − 4)²(t² + 1). Explain how you handled repeated factors.",
+          "Set each factor equal to zero. The first gives 0, the second gives −5/2 and the third gives −2 and 2. A power repeats a root without adding distinct values. The last factor has no real zero.",
+        ],
+      ],
+      767: [
+        [
+          "Use long division to divide x³ − 2x + 6 by x + 2. Show each subtraction and state the quotient and remainder.",
+          "Insert 0x². Subtract x³ + 2x² to get −2x² − 2x + 6. Subtract −2x² − 4x to get 2x + 6. Subtract 2x + 4. The quotient is x² − 2x + 2 and the remainder is 2.",
+        ],
+        [
+          "Divide 4x³ + 6x² − 6x + 8 by 2x − 1 using long division. Show the successive remainders.",
+          "Subtract 4x³ − 2x² to leave 8x² − 6x + 8. Subtract 8x² − 4x to leave −2x + 8. Subtract −2x + 1. The quotient is 2x² + 4x − 1 and the remainder is 7.",
+        ],
+        [
+          "Use polynomial long division to divide x⁴ + 3x³ − x² + 7 by x² + 2. Show your work and explain when to stop.",
+          "Include 0x. Subtract x⁴ + 2x² to leave 3x³ − 3x² + 7. Subtract 3x³ + 6x to leave −3x² − 6x + 7. Subtract −3x² − 6. The quotient is x² + 3x − 3. Stop because the remainder −6x + 13 has lower degree than the divisor.",
+        ],
+      ],
+      776: [
+        [
+          "A real polynomial has a zero −1 + 4i. Identify its required partner. Form the monic quadratic factor from this pair. Explain why the partner is required.",
+          "Real coefficients make the conjugate −1 − 4i a zero. The product (x + 1 − 4i)(x + 1 + 4i) equals (x + 1)² + 16 = x² + 2x + 17.",
+        ],
+        [
+          "A polynomial has a zero 5 − i. Must 5 + i be a zero if all coefficients are real? What if the coefficients may be nonreal? Justify each answer.",
+          "With real coefficients the conjugate 5 + i must also be a zero. For unrestricted complex coefficients, x − 5 + i has only the zero 5 − i. Thus pairing is not guaranteed.",
+        ],
+        [
+          "A cubic with real coefficients has zeros −2 and 3 + 2i. Find the third zero. Write the monic quadratic factor for the pair of nonreal zeros.",
+          "The Complex Conjugate Zeros Theorem requires 3 − 2i because the coefficients are real. Together the pair gives (x − 3)² + 4 = x² − 6x + 13.",
+        ],
+      ],
+      801: [
+        [
+          "Compare log₂(x − 3) and log base 1/2 of (x − 3). Give each domain, range, vertical asymptote, direction and both end limits.",
+          "Both require x > 3, have all real outputs and have asymptote x = 3. The base 2 function increases from −∞ as x → 3⁺ to ∞ as x → ∞. The reciprocal base changes the sign. Its graph decreases from ∞ to −∞.",
+        ],
+        [
+          "For f(x) = 1 + log₅(x + 2) and g(x) = 1 + log base 1/5 of (x + 2), give each domain, range and vertical asymptote. Describe the direction and behavior at both ends.",
+          "Both arguments require x > −2. Both ranges are all real numbers. The asymptote is x = −2. As x goes from −2⁺ to ∞, f increases from −∞ to ∞ and g decreases from ∞ to −∞. Adding 1 does not change either limit.",
+        ],
+        [
+          "Compare y = log₃(4 − x) with y = log base 1/3 of (4 − x). Find the domains, ranges and vertical asymptotes. Give the direction and both end limits for each.",
+          "The argument is positive for x < 4. Both have range ℝ and asymptote x = 4. As x increases from −∞ to 4⁻, the argument decreases from ∞ to 0. The base 3 graph decreases from ∞ to −∞. The base 1/3 graph increases from −∞ to ∞.",
+        ],
+      ],
+      803: [
+        [
+          "For x > 0 and y > 0, expand log₂(8x³/y). Separately condense 2 ln(t − 1) + ln(t + 2). Give the original domain in t.",
+          "Use the product, power and quotient rules to get 3 + 3 log₂ x − log₂ y. The second expression is ln((t − 1)²(t + 2)). Both original arguments must be positive, so retain t > 1.",
+        ],
+        [
+          "For a > 0 and b > 0, expand ln(a²√b). Then condense log₄(x + 3) − 2 log₄ x. State the original domain in x.",
+          "The product and power rules give 2 ln a + (1/2) ln b. The difference gives log₄((x + 3)/x²). The original arguments require x + 3 > 0 and x > 0, so keep x > 0.",
+        ],
+        [
+          "For u > 0 and v > 0, expand log₃(9u/v⁴). Separately write (1/2) ln(t + 5) − ln(2 − t) as one logarithm. Preserve its domain.",
+          "The expansion is 2 + log₃ u − 4 log₃ v. Convert the half to a square root and the difference to a quotient. This gives ln(√(t + 5)/(2 − t)) for −5 < t < 2. Both original arguments must be positive.",
+        ],
+      ],
+      805: [
+        [
+          "Evaluate log₄(1/8) by writing an exponential equation. Rewrite 3⁴ = 81 in logarithmic form.",
+          "Solve 4^x = 1/8. Since 2^(2x) = 2^(−3), x = −3/2. The second equation is log₃ 81 = 4.",
+        ],
+        [
+          "Find log base 1/3 of 27. Verify with an exponential equation. Write e² = w in logarithmic form.",
+          "Since (1/3)^(−3) = 27, the logarithm is −3. The equation with base e becomes ln w = 2.",
+        ],
+        [
+          "Evaluate log₉(3√3) exactly and verify using powers. Write 5^(−2) = 1/25 in logarithmic form.",
+          "Use 9^x = 3√3. This gives 3^(2x) = 3^(3/2), so x = 3/4. Indeed 9^(3/4) = 3√3. The second equation is log₅(1/25) = −2.",
+        ],
+      ],
+      818: [
+        [
+          "Find every excluded input of (x² − 16)/[(x − 4)(x + 1)]. Classify each discontinuity. Give the coordinates of any hole.",
+          "Exclude 4 and −1. Cancel x − 4 to get (x + 4)/(x + 1). The missing point is (4, 8/5). The remaining denominator vanishes at −1 while the numerator is 3, so x = −1 is a vertical asymptote.",
+        ],
+        [
+          "For f(x) = [(x + 2)(x − 5)]/[(x + 2)(x − 5)²], identify the holes and vertical asymptotes. Give all exclusions and hole coordinates.",
+          "Exclude −2 and 5. Simplifying leaves 1/(x − 5). The factor x + 2 cancels completely, giving a hole at (−2, −1/7). One factor x − 5 remains below the fraction bar. Thus x = 5 is a vertical asymptote.",
+        ],
+        [
+          "Classify all discontinuities of (2x² − 2x − 12)/(x² − 9). Give the restricted inputs, hole coordinates and vertical asymptotes.",
+          "Exclude −3 and 3. Factor to get 2(x − 3)(x + 2)/[(x − 3)(x + 3)]. At 3 the reduced rule gives 5/3, so the hole is (3, 5/3). At −3 the denominator still vanishes and the reduced numerator is −2. The vertical asymptote is x = −3.",
+        ],
+      ],
+      821: [
+        [
+          "Classify each variation and find its rule. A. xy is constant and y = 8 at x = 3. Find y at x = 6. B. yz/x is constant and y = 10 at x = 4, z = 2. Find y at x = 9, z = 3. All variables are positive.",
+          "A is inverse variation. Since xy = 24, y = 24/x gives 4. B is combined variation. The constant is 10 × 2/4 = 5. Thus y = 5x/z, giving 15.",
+        ],
+        [
+          "For positive values, classify each model and solve. A. y = k/x passes through (5, 9). Find x at y = 3. B. y = cx²/z gives 6 at x = 2 and z = 4. Find z at x = 3 and y = 9.",
+          "A is inverse variation. The product k = 45 gives x = 45/3 = 15. B combines direct variation with x² and inverse variation with z. Since 6 = c × 4/4, c = 6. Solve 9 = 54/z to get z = 6.",
+        ],
+        [
+          "Classify each relationship and solve. A. At a fixed distance, a trip takes 4 hours at 60 km/h. Find the time at 80 km/h. B. Assume travel time varies directly with distance and inversely with speed. Use the original trip to find the rule. Find the time for 300 km at 75 km/h.",
+          "A is inverse variation. The distance is 60 × 4 = 240 km, so t = 240/v gives 3 hours. B is combined variation. In t = kd/v, use 4 = k × 240/60 to find k = 1. Thus t = d/v gives 4 hours.",
+        ],
+      ],
+      843: [
+        [
+          "A beacon repeats one cycle every 12 seconds. Its only flashes in each cycle occur at seconds 0 and 4. What is the least period? Will it flash at 100 seconds? Explain.",
+          "The gaps alternate between 4 and 8 seconds. The entire pattern first repeats after 12 seconds. Since 100 = 8 × 12 + 4, the beacon flashes at 100 seconds.",
+        ],
+        [
+          "A wheel turns at a constant rate. One marked point reaches its highest position at 3 seconds and next at 11 seconds. Its height at 5 seconds is 7 meters. Give the least period of the height and the height at 45 seconds.",
+          "Successive peaks are 11 − 3 = 8 seconds apart. This is the time for one revolution. Since 45 = 5 + 5 × 8, the height is 7 meters.",
+        ],
+        [
+          "A technician measures a machine’s speed once per minute from minute 0. The readings repeat in the order 20, 40, 20, 60 revolutions per minute. Find the least period of the readings. Give the reading at minute 79.",
+          "The first 20 repeats after 2 minutes, but 40 and 60 differ. The full cycle takes 4 minutes. Since 79 = 19 × 4 + 3, use the reading at minute 3. It is 60 revolutions per minute.",
+        ],
+      ],
+      850: [
+        [
+          "Read the amplitude, midline and period. Write a sinusoidal equation for the graph. Check your equation at 90°. Use degrees. @s850a",
+          "The maximum is 3 and the minimum is −1. Half their difference is 2. Their mean gives y = 1. The peaks are 360° apart. The curve starts at a maximum, so y = 1 + 2 cos x works. At 90° it gives 1. Accept equivalent forms.",
+        ],
+        [
+          "Write a sinusoidal equation for the graph. Explain your amplitude, midline and period. Check the value at 135°. Use degrees. @s850b",
+          "The extremes 2 and −4 give amplitude 3 and midline y = −1. Peaks at 45° and 225° give period 180°. The curve starts on the midline and rises. Use y = −1 + 3 sin(2x). At 135° this gives −1 + 3 sin(270°) = −4. Accept equivalent forms.",
+        ],
+        [
+          "Model the graph with a sine or cosine function. State the period, midline and amplitude. Verify the value at 150°. Use degrees. @s850c",
+          "The minimum 0 and maximum 4 give midline y = 2 and amplitude 2. Minima are 120° apart, so the input multiplier is 360/120 = 3. Starting at a minimum gives y = 2 − 2 cos(3x). At 150° it gives 2 − 2 cos(450°) = 2. Accept equivalent forms.",
+        ],
+      ],
+      852: [
+        [
+          "On 0 ≤ x < 2π, solve sin x = −1/2 and sin x < −1/2 separately. Justify your endpoints.",
+          "The reference angle is π/6. The equation gives 7π/6 and 11π/6. Sine falls below −1/2 between them, as at 3π/2. Strict inequality gives (7π/6, 11π/6).",
+        ],
+        [
+          "On −π ≤ x ≤ π, solve 2 cos x = 1 and 2 cos x ≤ 1 separately. Show which endpoints belong.",
+          "The equality cos x = 1/2 holds at −π/3 and π/3. Near 0 the cosine is larger. The solution is [−π, −π/3] ∪ [π/3, π]. Equality is allowed and both outer endpoints give −1 for cosine.",
+        ],
+        [
+          "For 0 ≤ θ < 2π, solve tan θ = 1 and tan θ ≥ 1 separately. Explain every excluded boundary.",
+          "The equation gives π/4 and 5π/4 by the period π. Tangent increases on each branch. The solution is [π/4, π/2) ∪ [5π/4, 3π/2). Include equality. Exclude π/2 and 3π/2 because cosine is zero there.",
+        ],
+      ],
+      868: [
+        [
+          "Simplify 6x² + 4x⁷ − 3x⁵ − 4x⁷ + 8x⁵. Give the degree and leading coefficient.",
+          "The seventh powers cancel. The fifth powers combine to 5x⁵. The result is 5x⁵ + 6x², with degree 5 and leading coefficient 5.",
+        ],
+        [
+          "Find the degree and leading coefficient of (3t² − 2)(t + 1) − 3t³ − 4t². Show the simplification.",
+          "The product is 3t³ + 3t² − 2t − 2. After subtraction the result is −t² − 2t − 2. The degree is 2 and the leading coefficient is −1.",
+        ],
+        [
+          "Simplify 4 − 2z⁴ + z² − (z² + 9 − 2z⁴). State the degree and leading coefficient.",
+          "Distribute the negative sign. The terms in z⁴ and z² cancel. The nonzero constant −5 has degree 0 and leading coefficient −5.",
+        ],
+      ],
+      879: [
+        [
+          "List all real zeros and excluded inputs of (x² + x − 12)/(x² − 9). Check each candidate in the original denominator.",
+          "The numerator is (x + 4)(x − 3). Exclude −3 and 3 because the denominator vanishes there. At −4 the denominator is 7, so the only zero is −4.",
+        ],
+        [
+          "Find the real zeros and excluded values of [(t + 2)²(t − 1)]/[(t + 2)(t − 6)]. Does a factor left after cancellation always give a zero?",
+          "Exclude −2 and 6 before canceling. Although t + 2 remains in the numerator, −2 is outside the domain. At 1 the denominator is −15. Thus 1 is the only zero.",
+        ],
+        [
+          "Which real numbers are zeros of (y² − 25)/(y³ − 25y)? Give the real domain and justify your answer.",
+          "The denominator is y(y − 5)(y + 5). Exclude 0 and ±5. Both numerator zeros are excluded. The reduced rule 1/y has no zeros anywhere in the original domain.",
+        ],
+      ],
+      920: [
+        [
+          "Give exact values in radians where applicable. Find arcsin(−1/2), arcsin(sin(5π/6)) and cos(arcsin(−1/2)). Explain the principal range.",
+          "Arcsine returns angles in [−π/2, π/2]. Thus arcsin(−1/2) = −π/6. Since sin(5π/6) = 1/2, the second value is π/6. The last value is cos(−π/6) = √3/2.",
+        ],
+        [
+          "Evaluate arccos(−√2/2), arccos(cos(5π/3)) and sin(arccos(−√2/2)). Give exact answers. Explain your angle choices in radians.",
+          "Arccosine returns angles in [0, π]. The first angle is 3π/4. The cosine of 5π/3 is 1/2, so the second angle is π/3. The last expression equals sin(3π/4) = √2/2.",
+        ],
+        [
+          "Evaluate arctan(−√3), arctan(tan(3π/4)) and sin(arctan(−√3)). Give exact values. Use radians and justify the principal angles.",
+          "Arctangent returns angles in (−π/2, π/2). The first angle is −π/3. Since tan(3π/4) = −1, the second angle is −π/4. Finally sin(−π/3) = −√3/2.",
+        ],
+      ],
+      942: [
+        [
+          "One terminal ray passes through (8, −6). Another passes through (0, 7). Find the tangent for each angle and explain your results.",
+          "For a nonzero point use y/x. The first tangent is −6/8 = −3/4. The second ray is vertical. Its x-coordinate is zero, so the tangent is undefined.",
+        ],
+        [
+          "Find the tangent for terminal rays through (−12, −5) and (0, −4). Does the point (0, 0) specify a terminal ray? Explain.",
+          "The ratio y/x gives 5/12 for the first ray. For the second, division by zero makes tangent undefined. The origin alone gives no direction, so it cannot specify a ray.",
+        ],
+        [
+          "Two angles have terminal rays through (−6, 9) and (0, 12). Find each tangent. Would doubling both coordinates of each point change either result?",
+          "The first tangent is 9/(−6) = −3/2. The other is undefined because x = 0. Doubling both coordinates leaves the ratio unchanged when defined. The vertical ray stays vertical.",
+        ],
+      ],
+    };
     function picture(name) {
+      if (/^s413[abc]$/.test(name)) {
+        const [left, right, first, second] = {
+          s413a: ["Bus", "Walk", ["Grade 9", 12, 8], ["Grade 10", 3, 7]],
+          s413b: ["Pass", "Fail", ["Tutored", 18, 6], ["Untutored", 12, 14]],
+          s413c: ["Red", "Blue", ["Large", 4, 8], ["Small", 6, 2]],
+        }[name];
+        return (
+          '<table><tr><th>Group</th><th scope="col">' +
+          left +
+          '</th><th scope="col">' +
+          right +
+          "</th></tr>" +
+          [first, second]
+            .map(
+              ([label, a, b]) =>
+                '<tr><th scope="row">' + label + "</th><td>" + a + "</td><td>" + b + "</td></tr>",
+            )
+            .join("") +
+          "</table>"
+        );
+      }
+      if (/^s344[abc]$/.test(name)) {
+        const [title, labels, values, starts, max] = {
+          s344a: ["Books", ["Mon", "Tue"], [42, 48], [0, 40], 50],
+          s344b: ["Time (s)", ["Run 1", "Run 2"], [18, 15], [10, 0], 20],
+          s344c: ["Visitors", ["Sat", "Sun"], [90, 96], [0, 80], 100],
+        }[name];
+        const alt =
+          title +
+          " · " +
+          labels[0] +
+          " " +
+          values[0] +
+          " and " +
+          labels[1] +
+          " " +
+          values[1] +
+          ". Both charts have the same height. A starts at " +
+          starts[0] +
+          ". B starts at " +
+          starts[1] +
+          ". Both end at " +
+          max +
+          ".";
+        return (
+          '<svg role="img" aria-label="' +
+          esc(alt) +
+          '" viewBox="0 0 360 235" width="360" text-anchor="middle" font-size="14" fill="currentColor">' +
+          '<text x="180" y="16">' +
+          title +
+          "</text>" +
+          starts
+            .map(
+              (min, i) =>
+                '<g transform="translate(' +
+                i * 180 +
+                ' 0)"><text x="98" y="38">' +
+                (i ? "B" : "A") +
+                "</text>" +
+                Array.from({ length: 6 }, (_, j) => {
+                  const y = 204 - 30 * j;
+                  return (
+                    '<path d="M36 ' +
+                    y +
+                    'H170" stroke="#a0ada8"/><text x="30" y="' +
+                    (y + 5) +
+                    '" text-anchor="end">' +
+                    (min + (j * (max - min)) / 5) +
+                    "</text>"
+                  );
+                }).join("") +
+                values
+                  .map((v, j) => {
+                    const x = 69 + 65 * j,
+                      height = (150 * (v - min)) / (max - min);
+                    return (
+                      '<rect x="' +
+                      (x - 19) +
+                      '" y="' +
+                      (204 - height) +
+                      '" width="38" height="' +
+                      height +
+                      '" fill="#145e58"/><text x="' +
+                      x +
+                      '" y="' +
+                      (199 - height) +
+                      '">' +
+                      v +
+                      '</text><text x="' +
+                      x +
+                      '" y="224">' +
+                      labels[j] +
+                      "</text>"
+                    );
+                  })
+                  .join("") +
+                "</g>",
+            )
+            .join("") +
+          "</svg>"
+        );
+      }
+
       if (
-        /^(?:verify49|verify129|verify265|verify640|verify704|verify741|verify862|axis37|entry704|entry49|entry129|entry265|entry640|entry741|entry862|c41|c49|r49|c121|r129|c230|r640|r741|c853|r866)$/.test(
+        /^(?:s(?:37|39|230|284|850)[abc]|verify49|verify129|verify265|verify640|verify704|verify741|verify862|axis37|entry704|entry49|entry129|entry265|entry640|entry741|entry862|c41|c49|r49|c121|r129|c230|r640|r741|c853|r866)$/.test(
           name,
         )
       ) {
         const figures = {
+          s37a: {
+            bounds: [-5, 4, -3, 3],
+            labels: ["Hours from noon", "Temperature (°C)"],
+            description:
+              "Straight segments connect (−4, 2), (0, −2) and (3, 1) in order. Both endpoints belong.",
+            lines: [
+              [
+                [-4, 2],
+                [0, -2],
+                [3, 1],
+              ],
+            ],
+            points: [
+              [-4, 2],
+              [0, -2],
+              [3, 1],
+            ],
+          },
+          s37b: {
+            bounds: [-4, 6, -3, 7],
+            labels: ["Seconds from signal", "Height (m)"],
+            description:
+              "Straight segments connect (−3, −2), (1, 6) and (5, −2) in order. Both endpoints belong.",
+            lines: [
+              [
+                [-3, -2],
+                [1, 6],
+                [5, -2],
+              ],
+            ],
+            points: [
+              [-3, -2],
+              [1, 6],
+              [5, -2],
+            ],
+          },
+          s37c: {
+            bounds: [-3, 5, -4, 4],
+            labels: ["Minutes from bell", "Level (cm)"],
+            description:
+              "Straight segments connect (−2, −3), (2, 3) and (4, −3) in order. Both endpoints belong.",
+            lines: [
+              [
+                [-2, -3],
+                [2, 3],
+                [4, -3],
+              ],
+            ],
+            points: [
+              [-2, -3],
+              [2, 3],
+              [4, -3],
+            ],
+          },
+          s39a: {
+            bounds: [-5, 5, -1, 4],
+            description: "Straight segments connect (−4, 0), (−1, 3), (1, 3) and (4, 0) in order.",
+            lines: [
+              [
+                [-4, 0],
+                [-1, 3],
+                [1, 3],
+                [4, 0],
+              ],
+            ],
+            points: [
+              [-4, 0],
+              [-1, 3],
+              [1, 3],
+              [4, 0],
+            ],
+          },
+          s39b: {
+            bounds: [-4, 6, -2, 3],
+            description: "Straight segments connect (−3, 2), (0, −1), (2, −1) and (5, 2) in order.",
+            lines: [
+              [
+                [-3, 2],
+                [0, -1],
+                [2, -1],
+                [5, 2],
+              ],
+            ],
+            points: [
+              [-3, 2],
+              [0, -1],
+              [2, -1],
+              [5, 2],
+            ],
+          },
+          s39c: {
+            bounds: [-5, 3, -1, 5],
+            description: "Straight segments connect (−4, 0), (−2, 4), (0, 2) and (2, 2) in order.",
+            lines: [
+              [
+                [-4, 0],
+                [-2, 4],
+                [0, 2],
+                [2, 2],
+              ],
+            ],
+            points: [
+              [-4, 0],
+              [-2, 4],
+              [0, 2],
+              [2, 2],
+            ],
+          },
+          s230a: {
+            bounds: [-5, 4, -4, 5],
+            description:
+              "One line goes through (−5, −2) and (2, 5). The other goes through (−5, 4) and (3, −4).",
+            lines: [
+              [
+                [-5, -2],
+                [2, 5],
+              ],
+              [
+                [-5, 4],
+                [3, -4],
+              ],
+            ],
+          },
+          s230b: {
+            bounds: [-2, 5, -5, 5],
+            description:
+              "One line goes through (0, −5) and (5, 5). The other goes through (−2, 3) and (5, −4).",
+            lines: [
+              [
+                [0, -5],
+                [5, 5],
+              ],
+              [
+                [-2, 3],
+                [5, -4],
+              ],
+            ],
+          },
+          s230c: {
+            bounds: [-3, 4, -5, 5],
+            description:
+              "One line goes through (−2, 5) and (3, −5). The other goes through (−3, −5) and (4, 2).",
+            lines: [
+              [
+                [-2, 5],
+                [3, -5],
+              ],
+              [
+                [-3, -5],
+                [4, 2],
+              ],
+            ],
+          },
+          s284a: {
+            bounds: [-4, 3, -3, 7],
+            description:
+              "An increasing curve passes through (0, −1), (1, 0) and (2, 2). It approaches the dashed horizontal line at height −2 to the left.",
+            formula: (x) => 2 ** x - 2,
+            asymptote: -2,
+            points: [
+              [0, -1],
+              [1, 0],
+              [2, 2],
+            ],
+          },
+          s284b: {
+            bounds: [-2, 5, 0, 10],
+            description:
+              "A decreasing curve passes through (−1, 5), (0, 3) and (1, 2). It approaches the dashed horizontal line at height 1 to the right.",
+            formula: (x) => 2 * 0.5 ** x + 1,
+            asymptote: 1,
+            points: [
+              [-1, 5],
+              [0, 3],
+              [1, 2],
+            ],
+          },
+          s284c: {
+            bounds: [-4, 3, -6, 4],
+            description:
+              "A decreasing curve passes through (0, 2), (1, 1) and (2, −1). It approaches the dashed horizontal line at height 3 to the left.",
+            formula: (x) => 3 - 2 ** x,
+            asymptote: 3,
+            points: [
+              [0, 2],
+              [1, 1],
+              [2, -1],
+            ],
+          },
+          s850a: {
+            bounds: [0, 450, -2, 4],
+            labels: ["x (degrees)", "y"],
+            xStep: 90,
+            description:
+              "A sinusoid starts at a peak. The marked heights at 0, 90, 180, 270, 360 and 450 degrees are 3, 1, −1, 1, 3 and 1.",
+            formula: (x) => 1 + 2 * Math.cos((x * Math.PI) / 180),
+            points: [
+              [0, 3],
+              [90, 1],
+              [180, -1],
+              [270, 1],
+              [360, 3],
+              [450, 1],
+            ],
+          },
+          s850b: {
+            bounds: [0, 225, -5, 3],
+            labels: ["x (degrees)", "y"],
+            xStep: 45,
+            description:
+              "A sinusoid rises from its midline. The marked heights at 0, 45, 90, 135, 180 and 225 degrees are −1, 2, −1, −4, −1 and 2.",
+            formula: (x) => -1 + 3 * Math.sin((x * Math.PI) / 90),
+            points: [
+              [0, -1],
+              [45, 2],
+              [90, -1],
+              [135, -4],
+              [180, -1],
+              [225, 2],
+            ],
+          },
+          s850c: {
+            bounds: [0, 150, -1, 5],
+            labels: ["x (degrees)", "y"],
+            xStep: 30,
+            description:
+              "A sinusoid starts at a minimum. The marked heights at 0, 30, 60, 90, 120 and 150 degrees are 0, 2, 4, 2, 0 and 2.",
+            formula: (x) => 2 - 2 * Math.cos((x * Math.PI) / 60),
+            points: [
+              [0, 0],
+              [30, 2],
+              [60, 4],
+              [90, 2],
+              [120, 0],
+              [150, 2],
+            ],
+          },
           verify49: {
             bounds: [0, 7, 0, 9],
             labels: ["Time (hours)", "Temperature (°C)"],
@@ -64750,9 +65852,15 @@
         const paths = (figure.lines || [])
           .map(
             (points, index) =>
-              `<polyline points="${points.map(position).join(" ")}"${index === 1 ? ' stroke="#764321" stroke-dasharray="7 4"' : ""}/>`,
+              `<polyline points="${points.map(position).join(" ")}"${index === 1 ? (name.startsWith("s230") ? ' stroke="#764321"' : ' stroke="#764321" stroke-dasharray="7 4"') : ""}/>`,
           )
           .join("");
+        if (figure.formula) {
+          figure.curve = Array.from({ length: 161 }, (_, i) => {
+            const input = minX + ((maxX - minX) * i) / 160;
+            return [input, figure.formula(input)];
+          });
+        }
         const curve = figure.curve
           ? `<polyline points="${figure.curve.map(position).join(" ")}"/>`
           : "";
@@ -64777,6 +65885,7 @@
             <text transform="translate(15 125) rotate(-90)">${esc(yLabel)}</text>
           </g>
           <g fill="none" stroke="#145e58" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round">
+            ${figure.asymptote !== undefined ? `<path d="M${left} ${y(figure.asymptote)}H${right}" stroke="#764321" stroke-dasharray="7 4"/>` : ""}
             ${paths}${curve}${parabola}
           </g>
           <g>${points}</g>
@@ -64899,7 +66008,9 @@
         "</g></svg>"
       );
     }
-    function practiceChecks(start, prerequisites) {
+    function practiceChecks(start, mode) {
+      const prerequisites = mode === "prerequisites";
+      const shared = mode === "shared";
       const returnTargets = [];
       const skill = (n) => db.skills[n - 1];
       const lessons = (id) => {
@@ -64913,9 +66024,11 @@
           })
           .join(" · ");
       };
-      const targets = prerequisites
-        ? [...new Set(checkLinks.map(([, to]) => to))]
-        : Object.keys(checks);
+      const targets = shared
+        ? sharedIds
+        : prerequisites
+          ? [...new Set(checkLinks.map(([, to]) => to))]
+          : Object.keys(checks);
       const earlier = (n) =>
         prerequisites
           ? checkLinks.filter(([, to]) => to === Number(n)).map(([from]) => String(from))
@@ -64928,12 +66041,15 @@
         "</option>";
       main.innerHTML =
         '<div class="tools"><h2>' +
-        (prerequisites ? "Prerequisites" : "Component checks") +
+        tabs[mode] +
         "</h2>" +
         (prerequisites
           ? "<p>The candidate has 125 prerequisites for 108 target skills. The report also offers 48 optional support checks and 13 optional method checks. Use a method check only if it matches the student’s work. A draft needs review. Weight 0.5 marks a weaker link. A lesson can cover only part of a skill. No link here can block a student or grant credit.</p>"
           : "") +
-        '<p>Start with Direct entry. If the student succeeds, select Independent confirmation. If a step fails, select the skill that could explain the error. Ask the student to show the steps. If the error repeats, teach that step. Then select Return to the target. Give Independent confirmation later without help. Use a different problem if the student has seen it.</p><label>Target skill<select id="target">' +
+        (shared
+          ? "<p>Check the same operation in each course. A direct placement describes the lesson. A supporting step, reverse operation or partial task cannot establish the full skill. Start with Direct entry. If a step fails, check it separately before using Return to the target. Give Independent confirmation without help.</p>"
+          : "<p>Start with Direct entry. If the student succeeds, select Independent confirmation. If a step fails, select the skill that could explain the error. Ask the student to show the steps. If the error repeats, teach that step. Then select Return to the target. Give Independent confirmation later without help. Use a different problem if the student has seen it.</p>") +
+        '<label>Target skill<select id="target">' +
         targets.map(option).join("") +
         '</select></label><p id="targetName" class="small"></p><label>Worksheet<select id="component"></select></label><div id="relation" class="small"></div><div id="next" class="small"></div><button id="showKey" aria-pressed="false">Show teacher key</button> <button id="printChecks">Print student copy</button><p class="small">Draft for teacher review. These checks do not record grades, award mastery or change placement. Use a fresh independent task to confirm readiness.</p></div><div id="sheet"></div>';
       const target = $("#target"),
@@ -64949,13 +66065,41 @@
         const returning = component.value === "return";
         const targetOnly = entry || returning || confirm;
         const ids = targetOnly ? [] : component.value ? [component.value] : earlier(n);
-        $("#relation").textContent = entry
-          ? "Give this problem without help. Check the reasoning. Use Independent confirmation for a different problem before you advance. If a step fails, select an earlier check."
-          : confirm
-            ? "Give this problem without hints. Check the reasoning. If the student already saw this question, use another problem. A correct response alone cannot establish mastery."
-            : returning
-              ? "Ask the student to solve this problem without the earlier steps. Check the method. Use Independent confirmation later."
-              : "Use the earlier question to check the suspected error. Select Return to the target to print the target problem alone.";
+        $("#relation").textContent =
+          entry && shared
+            ? "Give this problem without help. Check the method. If the student has seen this task in another course, choose a new one."
+            : entry
+              ? "Give this problem without help. Check the reasoning. Use Independent confirmation for a different problem before you advance. If a step fails, select an earlier check."
+              : confirm
+                ? "Give this problem without hints. Check the reasoning. If the student already saw this question, use another problem. A correct response alone cannot establish mastery."
+                : returning
+                  ? "Ask the student to solve this problem without the earlier steps. Check the method. Use Independent confirmation later."
+                  : "Use the earlier question to check the suspected error. Select Return to the target to print the target problem alone.";
+        if (shared) {
+          $("#targetName").textContent =
+            row.Skill +
+            " · Graph review · " +
+            row["Review status"] +
+            " · " +
+            row["All lessons and evidence status"].replaceAll("_", " ");
+          const step = row["Diagnostic check"];
+          const limit = row["Cross-course credit check"] || row["Reason or limit"];
+          $("#next").innerHTML =
+            "<p><strong>After an error</strong> · " +
+            esc(step) +
+            "</p>" +
+            (limit ? "<p>" + esc(limit) + "</p>" : "") +
+            (checkLinks.some(([, to]) => to === Number(n))
+              ? '<a target="_blank" rel="noopener noreferrer" href="#prerequisites-' +
+                n +
+                '">Check earlier steps</a> '
+              : "") +
+            (checks[n]
+              ? '<a target="_blank" rel="noopener noreferrer" href="#checks-' +
+                n +
+                '">Check the parts separately</a>'
+              : "");
+        }
         if (prerequisites) {
           const selected = checkLinks.filter(
             ([from, to]) => to === Number(n) && ids.includes(String(from)),
@@ -65033,15 +66177,18 @@
               .join("");
         }
         function item(id) {
-          const [prompt, answer] = entry
-            ? entryTasks[n]
-            : confirm
-              ? confirmationTasks[n]
-              : prerequisites
-                ? id === "retry"
-                  ? prerequisiteTasks[n].slice(-2)
-                  : prerequisiteTasks[id]
-                : checks[n][id];
+          const [prompt, answer] =
+            shared && sharedTasks[n]
+              ? sharedTasks[n][entry ? 0 : confirm ? 2 : 1]
+              : entry
+                ? entryTasks[n]
+                : confirm
+                  ? confirmationTasks[n]
+                  : prerequisites || (shared && !checks[n])
+                    ? id === "retry"
+                      ? prerequisiteTasks[n].slice(-2)
+                      : prerequisiteTasks[id]
+                    : checks[n][id];
           const [text, graphic] = prompt.split(" @");
           return (
             '<article class="panel" ' +
@@ -65069,17 +66216,18 @@
         key.textContent = "Show teacher key";
         $("#sheet").innerHTML =
           "<h2>" +
-          esc(row["First lesson"]) +
+          (shared ? "Shared skill" : esc(row["First lesson"])) +
           " · " +
           n +
           "</h2><p>Show your work. Explain your answer.</p>" +
           ids.map(item).join("") +
           item("retry");
       }
-      function selectTarget(worksheet = "") {
+      function selectTarget(worksheet = shared ? "entry" : "") {
         component.innerHTML =
-          '<option value="">All checks for this target</option><option value="entry">Direct entry · Target only</option><option value="return">Return to the target · Target only</option><option value="confirm">Independent confirmation · Target only</option>' +
-          earlier(target.value).map(option).join("");
+          (shared ? "" : '<option value="">All checks for this target</option>') +
+          '<option value="entry">Direct entry · Target only</option><option value="return">Return to the target · Target only</option><option value="confirm">Independent confirmation · Target only</option>' +
+          (shared ? "" : earlier(target.value).map(option).join(""));
         component.value = worksheet;
         draw();
       }
@@ -65341,7 +66489,8 @@
               id +
               '">' +
               esc(skill["First lesson"].replace(".", " ") + " · " + skill.Skill) +
-              "</a></p>"
+              "</a></p>" +
+              sharedLink(id)
             : "") +
           "<p>" +
           earlier[step] +
@@ -66296,6 +67445,8 @@
               link.href = "#skills-" + number;
               link.target = "_blank";
               link.rel = "noopener noreferrer";
+              if (sharedIds.includes(String(number)))
+                link.insertAdjacentHTML("afterend", "<br>" + sharedLink(number));
             };
             if (from && from !== to) skillLink(from, "Check one part of this skill");
             if (from === to) add("p", "Both tasks use the same skill.", box);
@@ -66485,25 +67636,25 @@
             );
           })
           .join("");
-        const sheets = [...latest.values()]
-          .filter(
-            ({ target, score, max }) =>
-              Number(score) < Number(max) && checkLinks.some(([, to]) => to === target),
-          )
-          .map(
-            ({ target, task }) =>
-              '<li><a target="_blank" rel="noopener noreferrer" href="#prerequisites-' +
+        const sheets = [...latest.values()].flatMap(({ target, task, score, max }) => {
+          if (Number(score) >= Number(max)) return [];
+          const earlier = checkLinks.some(([, to]) => to === target);
+          const across = sharedLink(target);
+          if (!earlier && !across) return [];
+          const label = "IM3 " + esc(task) + " · " + esc(db.skills[target - 1].Skill);
+          const first = earlier
+            ? '<a target="_blank" rel="noopener noreferrer" href="#prerequisites-' +
               target +
-              '">IM3 ' +
-              esc(task) +
-              " · " +
-              esc(db.skills[target - 1].Skill) +
-              "</a></li>",
-          );
+              '">' +
+              label +
+              "</a>"
+            : label;
+          return ["<li>" + first + (across ? "<br>" + across : "") + "</li>"];
+        });
         if (sheets.length)
           list.insertAdjacentHTML(
             "afterbegin",
-            '<section class="panel"><h4>Check earlier skills</h4>' +
+            '<section class="panel"><h4>Check earlier skills and shared work</h4>' +
               "<p>These tasks have a missed step on the latest attempt in the current period. Check the student's work to find the step. A score alone cannot identify a weak skill.</p>" +
               "<p>Each link opens a worksheet in a new tab. Check the link status. Choose the question that matches the method. An optional check cannot establish a prerequisite. Use the return task after review. This leaves all decisions unchanged.</p><ul>" +
               sheets.join("") +
@@ -66685,6 +67836,21 @@
             : "No new decision");
         block.append(line);
       }
+      const latest = current.at(-1)?.[1].status;
+      const priorMastery = [...earlier, ...current.slice(0, -1)].some(([, d]) => d.status === "M");
+      const guidance = document.createElement("p");
+      guidance.dataset.recheck = rec["Common Core"];
+      guidance.textContent = !latest
+        ? "No new decision. Check recent work before using an earlier result."
+        : latest === "U"
+          ? "The latest decision is unknown. Collect new evidence. Do not treat this as an error."
+          : latest === "D"
+            ? (priorMastery
+                ? "A later review shows developing work after mastery. "
+                : "The latest review shows developing work. ") +
+              "Inspect the missed step before choosing a skill to check."
+            : "Check independent work on the same operation before using this decision in another course.";
+      block.append(guidance);
       const shared = new Map();
       for (const source of sources) {
         const note = document.createElement("p");
@@ -66733,6 +67899,7 @@
           link.textContent = "Open the worksheet for skill " + id + " in a new tab";
           note.append(document.createElement("br"), link);
         }
+        note.insertAdjacentHTML("beforeend", "<br>" + sharedLink(id));
         block.append(note);
       }
       out.append(block);
@@ -67217,7 +68384,11 @@
       $("nav").append(b);
     }
     const sheetTarget = /^#prerequisites-([1-9]\d*)$/.exec(location.hash)?.[1];
-    if (sheetTarget && checkLinks.some(([, to]) => String(to) === sheetTarget))
+    const sharedTarget = /^#shared-([1-9]\d*)$/.exec(location.hash)?.[1];
+    const componentTarget = /^#checks-([1-9]\d*)$/.exec(location.hash)?.[1];
+    if (sharedIds.includes(sharedTarget)) go("shared", sharedTarget);
+    else if (componentTarget && checks[componentTarget]) go("checks", componentTarget);
+    else if (sheetTarget && checkLinks.some(([, to]) => String(to) === sheetTarget))
       go("prerequisites", sheetTarget);
     else {
       const skill = /^#skills-([1-9]\d*)$/.exec(location.hash)?.[1];

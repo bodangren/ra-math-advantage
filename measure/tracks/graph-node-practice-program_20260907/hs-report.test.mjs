@@ -739,7 +739,8 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   assert.equal(await exportBox.inputValue(), decisionRows);
   await page.getByRole("button", { name: "Clear course comparison" }).click();
   await page.click("#series-review summary");
-  const sheets = page.locator("#im3-answers a");
+  const sheets = page.locator('#im3-answers a[href^="#prerequisites-"]');
+  const shared = page.locator('#im3-answers a[href^="#shared-"]');
   assert.equal(await sheets.count(), 2);
   const sheet = page.getByRole("link", { name: /IM3 1\.5-8/ });
   assert.equal(await sheet.getAttribute("href"), "#prerequisites-755");
@@ -803,12 +804,24 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   assert.match(await message.innerText(), /201 tasks · 201 attempts · 289 standard links/);
   assert.equal(await list.locator("[data-im3-code]").count(), 66);
   assert.equal(await sheets.count(), 0);
+  assert.equal(await shared.count(), 0);
   const partial = Object.keys(credit.assigned).flatMap((task) =>
     taskRows(task, "2026-12-05T00:00:00.000Z", 1, 1),
   );
   await evidence.fill(partial.join("\n"));
   await inspect.click();
   assert.equal(await sheets.count(), 37);
+  const rows = await page.evaluate(() => db.skills);
+  const assigned = Object.entries(credit.assigned).flatMap(([task, skill]) => {
+    const row = rows.find((r) => r["Skill ID"] === skill);
+    const courses = new Set(row["All lessons and evidence status"].split(" | ").map((v) => v.split(".")[0]));
+    return courses.size > 1 ? [[task, "#shared-" + row["Review row"]]] : [];
+  });
+  assert.ok(assigned.length > 0);
+  assert.deepEqual(
+    (await shared.evaluateAll((items) => items.map((a) => [a.closest("li").innerText.match(/IM3 (\d+\.\d+-\d+)/)[1], a.hash]))).sort(),
+    assigned.sort(),
+  );
   const checks = await sheets.evaluateAll((links) =>
     links.map((a) => [a.textContent, a.getAttribute("href")]),
   );
@@ -1959,7 +1972,7 @@ test("trace one anonymous key across course records without moving a decision da
   );
   assert.doesNotMatch(report, /2026-12-02|F-IF\.C\.7a|A_1/);
   assert.match(await panel.innerText(), /1 duplicate.*2 outside/i);
-  const sheet = summary.locator('[data-shared-skill="780"] a');
+  const sheet = summary.locator('[data-shared-skill="780"] a[href^="#prerequisites-"]');
   assert.equal(await sheet.getAttribute("rel"), "noopener noreferrer");
   const [copy] = await Promise.all([page.context().waitForEvent("page"), sheet.click()]);
   await copy.waitForLoadState();
@@ -2083,7 +2096,7 @@ test("distinguish shared skills from whole standards across course records for e
           node.dataset.standard,
           Number(node.dataset.sharedSkill),
           node.textContent,
-          node.querySelector("a")?.hash,
+          node.querySelector('a[href^="#shared-"]')?.hash,
         ]),
       );
     const expected = new Set();
@@ -2121,7 +2134,7 @@ test("distinguish shared skills from whole standards across course records for e
       assert.ok(text.includes("Skill status · " + skill["Review status"]));
       for (const placement of skill["All lessons and evidence status"].split(" | "))
         assert.ok(text.includes(placement.replaceAll("_", " ")), placement);
-      if (hash) assert.equal(hash, "#prerequisites-" + n);
+      assert.equal(hash, "#shared-" + n);
     }
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
@@ -2417,10 +2430,16 @@ test("follow explicit AP recommendations across lessons without transferring cre
     items.map((item) => ({
       topic: item.dataset.recommendation,
       text: item.innerText,
-      links: Array.from(item.querySelectorAll("a"), (a) => [a.getAttribute("href"), a.innerText]),
+      links: Array.from(item.querySelectorAll('a[href^="#skills-"]'), (a) => [a.getAttribute("href"), a.innerText]),
+      shared: Array.from(item.querySelectorAll('a[href^="#shared-"]'), (a) => a.hash),
     })),
   );
-  for (const { topic, text, links } of rendered) {
+  for (const { topic, text, links, shared } of rendered) {
+    assert.deepEqual(shared, links.flatMap(([href]) => {
+      const id = href.slice(8);
+      const placements = db.skills[Number(id) - 1]["All lessons and evidence status"].split(" | ");
+      return new Set(placements.map((v) => v.split(".")[0])).size > 1 ? ["#shared-" + id] : [];
+    }), topic);
     const c = writtenChecks[topic];
     assert.ok(
       text.includes(c.title) && text.includes(c.target) && text.includes(c.earlierLesson),
@@ -2744,6 +2763,7 @@ test("choose the actual earlier question for every IM1 and IM2 miss without infe
       await run(Object.keys(bank).map((slug) => row(slug, kind)));
       const notes = await list.locator("[data-step]").evaluateAll((elements) => elements.map((el) => ({
         text: el.innerText, href: el.querySelector('a[href^="#skills-"]')?.getAttribute("href"),
+        shared: el.querySelector('a[href^="#shared-"]')?.hash,
       })));
       assert.equal(notes.length, Object.keys(bank).length);
       for (const [i, item] of Object.values(bank).entries()) {
@@ -2756,11 +2776,14 @@ test("choose the actual earlier question for every IM1 and IM2 miss without infe
         if (check.skillId) {
           const skill = skills.get(check.skillId);
           assert.equal(href, "#skills-" + skill["Review row"]);
+          const courses = new Set(skill["All lessons and evidence status"].split(" | ").map((v) => v.split(".")[0]));
+          assert.equal(notes[i].shared, courses.size > 1 ? "#shared-" + skill["Review row"] : undefined);
           assert.ok(text.includes(skill.Skill));
           assert.ok(text.includes(skill["First lesson"].replace(".", " ")));
           matched++;
         } else {
           assert.equal(href, undefined);
+          assert.equal(notes[i].shared, undefined);
           assert.ok(text.includes(check.source ?? "This lesson"));
           local++;
         }
@@ -2829,4 +2852,118 @@ test("use the step and retry separately and retire guidance after a later correc
   await page.fill("#im1-evidence","IM1\t2026-12-02T00:00:00.000Z\tmodule-1-lesson-5\t1\tgeneral\tsolution\tnone");
   await page.locator('#im1-review button[type="submit"]').click();
   assert.match(await page.locator("#im1-list [data-step]").innerText(), /Optional practice.*Find the value inside the absolute value bars/s);
+});
+
+test("check all shared skills in three stages without credit for a narrower placement", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
+  page.setDefaultTimeout(3000);
+  const url = new URL("../../../outputs/hs-curriculum-review.html#shared-284", import.meta.url);
+  await page.goto(url.href);
+  assert.equal(await page.locator('nav [aria-pressed="true"]').innerText(), "Shared skills");
+  assert.equal(await page.inputValue("#target"), "284");
+  const rows = await page.evaluate(() => JSON.parse(document.querySelector("#data").textContent).skills);
+  const shared = rows.filter((row) =>
+    new Set(row["All lessons and evidence status"].split(" | ").map((lesson) => lesson.split(".")[0])).size > 1,
+  );
+  const ids = shared.map((r) => r["Review row"]);
+  assert.equal(ids.length, 77);
+  assert.deepEqual(await page.locator("#target option").evaluateAll((os) => os.map(o => o.value)), ids);
+  const prompts = new Set();
+  let placements = 0;
+  for (const row of shared) {
+    const id = row["Review row"];
+    await page.selectOption("#target", id);
+    assert.equal(await page.inputValue("#component"), "entry");
+    const role = await page.innerText("#targetName");
+    assert.equal(await page.innerText("#sheet h2"), "Shared skill · " + id);
+    assert.ok(role.includes("Graph review"), id);
+    assert.match(await page.innerText("#relation"), /without help/i);
+    for (const placement of row["All lessons and evidence status"].split(" | ")) {
+      placements++;
+      assert.ok(role.includes(placement.replaceAll("_", " ")), placement);
+    }
+    assert.ok(role.includes(row.Skill));
+    assert.ok(role.includes(row["Review status"]));
+    assert.equal(await page.locator("#component option").count(), 3);
+    const keys = new Set();
+    for (const step of ["entry", "return", "confirm"]) {
+      await page.selectOption("#component", step);
+      assert.equal(await page.locator("#sheet article").count(), 1);
+      assert.equal(await page.locator(".key:visible, [data-check]").count(), 0);
+      const question = await page.innerText("#return > p");
+      assert.ok(question.trim() && !question.includes("@") && !prompts.has(question), id);
+      prompts.add(question);
+      if (["37", "39", "40", "230", "284", "344", "850"].includes(id)) {
+        const image = page.locator('#return svg[aria-label][role="img"]');
+        assert.ok((await image.getAttribute("aria-label")).length > 28);
+        assert.ok(await image.isVisible());
+      }
+      if (id === "413") assert.equal(await page.locator("#return table td").count(), 4);
+      await page.locator("#showKey").click();
+      const key = await page.locator(".key:visible p").innerText();
+      assert.ok(key.trim() && !keys.has(key), id);
+      keys.add(key);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), id);
+      if (["344", "413", "850"].includes(id)) {
+        await page.emulateMedia({ media: "print" });
+        assert.equal(await page.locator(".key:visible, .tools:visible").count(), 0);
+        assert.equal(await page.locator("#return:visible").count(), 1);
+        await page.emulateMedia({ media: "screen" });
+      }
+    }
+    assert.ok((await page.innerText("#next")).includes(row["Diagnostic check"]), id);
+  }
+  assert.equal(placements, 169);
+  assert.equal(prompts.size, 231);
+  await page.selectOption("#target", "780");
+  assert.equal(await page.locator('#next a[href="#prerequisites-780"]').count(), 1);
+  await page.selectOption("#target", "75");
+  const parts = page.locator('#next a[href="#checks-75"]');
+  const [component] = await Promise.all([page.waitForEvent("popup"), parts.click()]);
+  await component.waitForLoadState();
+  assert.equal(await component.inputValue("#target"), "75");
+  assert.equal(await component.locator('nav [aria-pressed="true"]').innerText(), "Component checks");
+  await component.close();
+  await page.goto(url.href.replace("#shared-284", "?invalid#shared-1"));
+  assert.equal(await page.locator('nav [aria-pressed="true"]').innerText(), "Overview");
+});
+
+test("guide rechecks after later decisions without converting a standard into a skill result", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
+  page.setDefaultTimeout(3000);
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", { name: "Student progress" }).click();
+  await page.click("#series-review summary");
+  await page.fill("#series-key", "test");
+  await page.fill("#series-first", "2025-05-30");
+  await page.fill("#series-last", "2026-05-30");
+  await page.fill("#series-scope", "F-IF.B.4");
+  await page.fill("#series-IM1", "test,2025-05-29,F-IF.B.4,M");
+  const run = async (records) => {
+    await page.fill("#series-IM2", records);
+    await page.getByRole("button", { name: "Compare course decisions" }).click();
+    return page.locator("#series-summary [data-recheck]").innerText();
+  };
+  const later = "test,2026-04-03,F-IF.B.4,D";
+  assert.match(await run(later), /later review.*developing/i);
+  const target = page.locator('[data-shared-skill="39"] a[href="#shared-39"]');
+  assert.equal(await target.getAttribute("rel"), "noopener noreferrer");
+  const [copy] = await Promise.all([page.context().waitForEvent("page"), target.click()]);
+  await copy.waitForLoadState();
+  assert.equal(await copy.inputValue("#target"), "39");
+  assert.equal(await copy.inputValue("#component"), "entry");
+  assert.match(await copy.innerText("#targetName"), /IM2.8.2 partial operation/);
+  assert.equal(await page.inputValue("#series-export"), "test\t2025-05-29\tF-IF.B.4\tM\ntest\t2026-04-03\tF-IF.B.4\tD");
+  assert.match(await run("test,2026-04-04,F-IF.B.4,U\n" + later), /unknown/i);
+  assert.match(await run("test,2026-04-04,F-IF.B.4,M\n" + later), /independent/i);
+  assert.match(await run("test,2026-06-03,F-IF.B.4,D"), /no new decision/i);
+  await page.fill("#series-IM2", "test,2025-05-29,F-IF.B.4,D");
+  await page.getByRole("button", { name: "Compare course decisions" }).click();
+  assert.match(await page.innerText("#series-message"), /conflicting/i);
+  assert.equal(await page.inputValue("#series-export"), "");
+  assert.equal(await page.locator("[data-recheck]").count(), 0);
 });
