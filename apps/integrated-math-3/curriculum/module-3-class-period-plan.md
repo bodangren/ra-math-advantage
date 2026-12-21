@@ -51,6 +51,13 @@ It follows the planning model in `curriculum/course-spec.md`:
 | 15 | `review` | — | — | — | — | Module 3 review across `3a-3h`. |
 | 16 | `test` | — | — | — | — | Module 3 assessment. |
 
+## Lesson 3-5 practice
+
+- Period 12 covers Examples 1–2. Count repeated roots in Problem 3. Check both sign lists in Problem 17. Use factoring to distinguish possible counts from actual counts.
+- Period 13 covers Examples 3–5. Check the scale against the vertical intercept. Use seconds for Problem 44. For Problem 45, state the added condition about profit in 2014 before selecting the reflected model.
+- The lesson contains 66 worksheet problems. Select practice for the missed step. Reserve Problems 16, 22, 30 and 42 for the matching Independent tasks in the app. If students already saw these problems, give a different problem before you assess independent work.
+- Use the worksheet diagram for graph reading. The text description gives the intercepts and can check the algebra separately.
+
 ## Objective Coverage Check
 
 All Module 3 course objectives appear as a primary objective in the plan:
