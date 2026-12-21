@@ -35,7 +35,7 @@
         },
         "independentPractice": {
           "sourceLesson": "module-10-lesson-1",
-          "prompt": "A rectangle has side lengths 3a²b and 4ab³ centimeters, with a and b positive. Find its area as one monomial. Explain how the exponents change. Check the area for a = 2 and b = 1."
+          "prompt": "A rectangle has side lengths 3a²b and 4ab³ centimeters, with a and b positive. Find its area as one monomial. Explain how the exponents change. Check the area for a = 2 and b = 1.\n\nSimplify (a³)⁴ and (2ab)³. Show the factors in each product. Explain why you use a different exponent rule in each case."
         },
         "assessment": {
           "questionId": "module-10-lesson-1",
@@ -76,7 +76,7 @@
         },
         "independentPractice": {
           "sourceLesson": "module-10-lesson-2",
-          "prompt": "Simplify (18m⁷n⁴)/(6m²n⁴). State all restrictions from the original fraction. Explain why the restrictions matter after simplification."
+          "prompt": "Simplify (18m⁷n⁴)/(6m²n⁴). State all restrictions from the original fraction. Explain why the restrictions matter after simplification.\n\nSimplify (2m/(3n))³. State the restrictions for this expression. Which variable can now equal zero? Explain."
         },
         "assessment": {
           "questionId": "module-10-lesson-2",

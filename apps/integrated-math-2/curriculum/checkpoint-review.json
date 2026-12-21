@@ -1224,21 +1224,21 @@
     }
   },
   "module-10-lesson-2": {
-    "title": "Cancel matching factors",
-    "teacher": "Ask the student to show each pair of factors that cancels. Check which power remains in the numerator.",
+    "title": "Check division with multiplication",
+    "teacher": "Check whether the student adds exponents for a product. If this step is correct, ask which power times the divisor gives the dividend.",
     "source": "Integrated Math 2, Lesson 10.1",
-    "skillId": "math.us-hs.skill.apply-the-product-rule-quotient-rule-and-power-rule-to-simpl",
+    "skillId": "math.us-hs.skill.multiply-powers-with-the-same-base",
     "step": {
-      "prompt": "For t ≠ 0, divide t · t · t · t · t by t · t. How many factors of t remain in the numerator?",
-      "answer": 3,
-      "hint": "Match each factor in the denominator to one factor in the numerator.",
-      "explanation": "Two pairs cancel because t is nonzero. The numerator has 5 − 2 = 3 factors left."
+      "prompt": "Write t³ · t⁴ as one power of t. Enter the exponent.",
+      "answer": 7,
+      "hint": "Count the factors of t in both groups.",
+      "explanation": "The first group has three factors of t. The next group has four. The product is t⁷ because 3 + 4 = 7."
     },
     "retry": {
-      "prompt": "For b ≠ 0, write b¹¹ ÷ b⁴ as a single power of b. Enter the exponent.",
-      "answer": 7,
-      "hint": "Subtract the denominator exponent from the numerator exponent.",
-      "explanation": "Four pairs cancel. The remaining exponent is 11 − 4 = 7."
+      "prompt": "For b ≠ 0, write b¹² ÷ b⁴ as a single power of b. Enter the exponent.",
+      "answer": 8,
+      "hint": "Which exponent plus 4 equals 12?",
+      "explanation": "Subtract 4 from 12 to get 8. Check by multiplication. The product of b⁸ and b⁴ is b¹²."
     }
   },
   "module-10-lesson-3": {

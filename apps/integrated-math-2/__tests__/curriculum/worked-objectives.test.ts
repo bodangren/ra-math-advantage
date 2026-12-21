@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import lessons from "../../curriculum/lessons.json";
+import review from "../../curriculum/checkpoint-review.json";
 import paper from "../../curriculum/independent-paper.json";
 
 // The school objective, the lesson example and the independent task must agree.
@@ -133,4 +134,56 @@ it("shows the plotted space diagonal from the origin to A", () => {
     .find((l) => l.slug === "module-4-lesson-3")!
     .phases.find((p) => p.phaseType === "worked_example")!;
   expect(phase.markdown).toContain("](/curriculum/module-4-lesson-3/space-diagonal.svg)");
+});
+
+it("checks products, nested powers and powers of products separately in Lesson 10.1", () => {
+  const task = paper["module-10-lesson-1"];
+  expect(task.prompt).toContain("(a³)⁴");
+  expect(task.prompt).toContain("(2ab)³");
+  expect(task.solution).toContain("12a³b⁴");
+  expect(task.solution).toContain("(a³)⁴ = a¹²");
+  expect(task.solution).toContain("8a³b³");
+  expect(task.criteria).toContain("each rule separately");
+});
+
+it("checks both quotient rules and preserves the excluded value in Lesson 10.2", () => {
+  const task = paper["module-10-lesson-2"];
+  expect(task.prompt).toContain("(2m/(3n))³");
+  expect(task.solution).toContain("3m⁵");
+  expect(task.solution).toContain("8m³/(27n³)");
+  expect(task.solution).toContain("m = 0 is allowed");
+  expect(task.criteria).toContain("both parts of the fraction");
+});
+
+it("checks the inverse multiplication step before retrying division", () => {
+  const item = review["module-10-lesson-2"];
+  expect(item.skillId).toBe("math.us-hs.skill.multiply-powers-with-the-same-base");
+  expect(item.source).toBe("Integrated Math 2, Lesson 10.1");
+  expect(item.step.prompt).toContain("t³ · t⁴");
+  expect(item.step.answer).toBe(3 + 4);
+  expect(item.retry.prompt).toContain("b¹² ÷ b⁴");
+  expect(item.retry.answer).toBe(12 - 4);
+});
+
+it("distinguishes the solid cone section from its boundary", () => {
+  const phase = lessons.find((l) => l.slug === "module-6-lesson-5")?.phases.find((p) =>
+    p.title.includes("Identify Cross Section Shapes"),
+  );
+  expect(phase?.markdown).toContain("disk");
+  expect(phase?.markdown).toContain("boundary is a circle");
+  expect(phase?.markdown).toContain("3 cm");
+});
+
+it("teaches substitution with fractions and requires a separate elimination solution", () => {
+  const phase = lessons.find((l) => l.slug === "module-9-lesson-5")?.phases.find((p) =>
+    p.title.includes("Substitution with Fractional Coefficients"),
+  );
+  expect(phase?.markdown).toContain("4x + 2(4x − 8) = 16");
+  expect(phase?.markdown).toContain("x = 8/3");
+  expect(phase?.markdown).toContain("y = 8/3");
+  const task = paper["module-9-lesson-5"];
+  expect(task.prompt).toContain("by substitution");
+  expect(task.prompt).toContain("by elimination");
+  expect(task.solution).toContain("13x = 26");
+  expect(task.criteria).toContain("both methods");
 });
