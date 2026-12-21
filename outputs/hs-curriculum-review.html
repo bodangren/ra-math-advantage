@@ -54009,6 +54009,12 @@
                   "</span></summary><dl>" +
                   (c === "All courses" || c === "IM1" ? moduleThreePractice(id, r) : "") +
                   (c === "All courses" || c === "APPC" ? topicOnePractice(id, r) : "") +
+                  (id === "skills" && (c === "All courses" || c === "IM3")
+                    ? im3WrittenWork([r["Review row"]])
+                    : "") +
+                  (id === "lessons" && r.Lesson.startsWith("IM3.")
+                    ? im3WrittenWork(r["Skill rows"].split(" | "))
+                    : "") +
                   (id === "skills" && (c === "All courses" || c === "APPC")
                     ? apWrittenCheck(r)
                     : "") +
@@ -54116,6 +54122,43 @@
         page +
         '" target="_blank" rel="noopener">Teacher key</a></dd>'
       );
+    }
+    function im3WrittenCheck(n) {
+      const code = {
+        779: "4a",
+        786: "4j",
+        796: "5e",
+        800: "6a",
+        820: "7i",
+        821: "7j",
+        825: "8a",
+        829: "8c",
+        832: "8f",
+        837: "9a",
+        589: "9b",
+        842: "9g",
+      }[n];
+      if (!code) return "";
+      const row = db.skills[n - 1];
+      const lesson = row["All lessons and evidence status"].match(/IM3\.(\d+\.\d+) /)?.[1];
+      if (!lesson) return "";
+      return (
+        '<p data-im3-written="' +
+        n +
+        '"><strong>IM3 ' +
+        lesson +
+        " · " +
+        code +
+        "</strong> · " +
+        esc(row.Skill.replace(/^\d+[a-z]: /, "").replace("\\e\\", "e")) +
+        ". Open Common Core checks on the IM3 teacher dashboard. Select Go to independent skill checks. Choose " +
+        code +
+        ". Use Direct entry. After an error, use Check one step in the teacher key. If the student needs help, teach that step. Give Return after help. Use Independent confirmation on a later day. This draft gives no automatic credit.</p>"
+      );
+    }
+    function im3WrittenWork(ids) {
+      const work = ids.map(im3WrittenCheck).join("");
+      return work ? "<dt>IM3 written work</dt><dd>" + work + "</dd>" : "";
     }
     function apWrittenCheck(row) {
       const n = Number(row["Review row"]);
@@ -63400,8 +63443,8 @@
       780: [
         "Let f(x) = √(x − 1) and g(x) = 2x + 3. Find f(g(x)) and its real domain. Can you use x = −2?",
         "The inner output is 2x + 3. It must be at least 1. The result is √(2x + 2) for x ≥ −1. At −2 the inner output is −1, so the composition has no real value.",
-        "Let p(x) = 5 − x and q(x) = x² − 2. Write p(q(x)) and q(p(x)). Find both values at 1. Give both real domains. Explain why the order matters.",
-        "For p(q(x)), square and subtract 2 first. The rule is 5 − (x² − 2) = 7 − x². At 1 it gives 6. For q(p(x)), subtract x from 5 first. The rule is (5 − x)² − 2. At 1 it gives 14. Both rules accept all real inputs. Reversing the order changes which expression you square.",
+        "The pairs define the entire functions p = {(2, 1), (4, 5), (6, 8)} and q = {(1, 2), (3, 6), (5, 7)}. List the pairs and the domain for each of p(q(x)) and q(p(x)). Explain why one input fails in each order.",
+        "For p(q(x)), follow q first. The pairs are {(1, 1), (3, 8)}. The domain is {1, 3}. The output q(5) = 7 is outside the domain of p. For q(p(x)), follow p first. The pairs are {(2, 2), (4, 7)}. The domain is {2, 4}. The output p(6) = 8 is outside the domain of q.",
       ],
       782: [
         "Let f(x) = (x − 2)² for x ≥ 2 and g(x) = 2 + √x for x ≥ 0. Use both compositions to decide whether they are inverses.",
@@ -63683,8 +63726,8 @@
         "Revenue is R(x) = (8 + x)(60 − 5x). A 2-dollar increase gives a price of 10 dollars per book and sales of 50 books per day. The daily revenue is 500 dollars.",
       ],
       780: [
-        "Let f(x) = 2x − 3 and g(x) = x² + 4. Find both compositions. Evaluate each at −2. State their real domains. Explain which rule you use first.",
-        "Apply the inner rule first. f(g(x)) = 2(x² + 4) − 3 = 2x² + 5. At −2 it gives 13. In the other order, g(f(x)) = (2x − 3)² + 4. At −2 it gives 53. Both domains contain all real numbers.",
+        "Let f(x) = 2x − 3 for x ≥ 0 only. Let g(x) = x + 4 for all real x. Find f(g(x)) and g(f(x)). Give each domain. Evaluate both compositions at −2 and at 1 if possible. Explain how the order affects the allowed inputs.",
+        "For f(g(x)), the inner output x + 4 must be at least 0. The rule is 2x + 5 for x ≥ −4. For g(f(x)), f must accept the original input. The rule is 2x + 1 for x ≥ 0. At −2 the first gives 1 and the second is undefined. At 1 the values are 7 and 3.",
       ],
       4: [
         "Find (m + 2n)² − 3m when m = −4 and n = 1. Show your substitutions.",
@@ -64837,8 +64880,8 @@
         "Use denominator x + 4. The sum is (x − 2)(x + 7)/(x + 4). The difference is (x − 2)(x + 1)/(x + 4). The product is 3(x − 2)²/(x + 4). Each accepts all real x except −4, where g is undefined. The quotient simplifies to (x + 4)/3. Exclude −4 and also 2, where g is zero.",
       ],
       780: [
-        "Let f(t) = 3t + 2 and g(t) = 1 − t². Find f(g(t)) and g(f(t)). State their domains. Evaluate both at t = −1. Explain the order.",
-        "Apply the inner rule first. The first composition is 3(1 − t²) + 2 = 5 − 3t². At −1 it gives 2. The other is 1 − (3t + 2)². At −1 it gives 0. Both accept all real t. In the second composition, square the entire output of f.",
+        "Let f(t) = 3t + 2 and g(t) = √(1 − t). Find f(g(t)) and g(f(t)). Give the real domain of each composition. Evaluate both at −1 and at 0 if possible. Explain each restriction.",
+        "For f(g(t)) = 3√(1 − t) + 2, the inner square root requires t ≤ 1. For g(f(t)) = √(−3t − 1), the inner output 3t + 2 must be at most 1. Thus t ≤ −1/3. At −1 the values are 3√2 + 2 and √2. At 0 the first gives 5 and the second is undefined.",
       ],
       782: [
         "Let f(x) = (x − 5)² + 2 for x ≤ 5. Let g(x) = 5 − √(x − 2) for x ≥ 2. Are these functions inverses? Verify both compositions with their domains.",
@@ -65432,8 +65475,8 @@
       ],
       589: [
         [
-          "A circular track has radius 18 meters. Convert a 140° central angle to radians. Find the exact length of its intercepted arc.",
-          "Multiply 140° by π radians/180° to get 7π/9 radians. Use s = rθ to get 18 × 7π/9 = 14π meters.",
+          "A circular track has radius 28 meters. Convert a 67.5° central angle to radians. Find the exact length of its intercepted arc.",
+          "Multiply 67.5° by π radians/180° to get 3π/8 radians. Use s = rθ to get 28 × 3π/8 = 21π/2 meters.",
         ],
         [
           "A wheel has diameter 24 cm. A point on the rim turns through 5π/6 radians. Convert the angle to degrees. How far does the point travel along the circle?",
@@ -67734,6 +67777,9 @@
                   "</button>",
               )
               .join("");
+        }
+        if (prerequisites || shared) {
+          $("#next").insertAdjacentHTML("beforeend", [n, ...ids].map(im3WrittenCheck).join(""));
         }
         function item(id) {
           const [prompt, answer] =

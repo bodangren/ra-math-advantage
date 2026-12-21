@@ -3564,3 +3564,143 @@ test("AP practice history separates the latest missed operations from written wo
   assert.equal(await list.innerText(),"");
   assert.equal(await box.inputValue(),"");
 });
+
+test("show IM3 written checks on the matching skills and lessons without cross-course credit", async (t) => {
+  const bank = JSON.parse(readFileSync(new URL(
+    "../../../apps/integrated-math-3/curriculum/independent-skill-checks.json", import.meta.url,
+  ), "utf8"));
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 820 } });
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  const tab = (name) => page.getByRole("button", { name, exact: true }).click();
+  await tab("Skills");
+  await page.selectOption("#course", "IM3");
+  const guides = page.locator("#list [data-im3-written]");
+  const lessons = new Map();
+  for (const [code, item] of Object.entries(bank)) {
+    const { row, lesson } = item;
+    const ref = lesson.replace(" ", ".");
+    if (!lessons.has(ref)) lessons.set(ref, []);
+    lessons.get(ref).push(row);
+    await page.fill("#search", String(row));
+    assert.equal(await guides.count(), 1, code);
+    await page.locator("#list summary").click();
+    const text = await guides.innerText();
+    assert.ok(text.includes(lesson + " · " + code));
+    assert.match(text, /Common Core checks.*Go to independent skill checks/);
+    assert.match(text, /Direct entry.*Check one step.*Return after help.*Independent confirmation/);
+    assert.match(text, /no automatic credit/i);
+    assert.ok(!text.includes(item.entry.solution));
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+  for (const [row, course] of [[780, "IM3"], [589, "IM2"], [821, "APPC"]]) {
+    await page.selectOption("#course", course);
+    await page.fill("#search", String(row));
+    assert.equal(await page.locator("#list summary").count(), 1);
+    assert.equal(await guides.count(), 0);
+  }
+  await tab("Lessons");
+  for (const [ref, expected] of lessons) {
+    await page.fill("#search", ref);
+    const lesson = page.locator("#list details").filter({ hasText: ref + " · " });
+    const ids = await lesson.locator("[data-im3-written]").evaluateAll((els) =>
+      els.map((el) => Number(el.dataset.im3Written)));
+    assert.deepEqual(ids.sort(), expected.sort(), ref);
+  }
+  await page.fill("#search", "IM2.5.2");
+  assert.equal(await guides.count(), 0);
+});
+
+test("use IM3 written checks only for the selected step and keep them off student copies", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 820 } });
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html#prerequisites-904", import.meta.url).href);
+  const guide = page.locator('[data-im3-written="800"]');
+  assert.equal(await guide.count(), 1);
+  assert.match(await guide.innerText(), /IM3 6\.1 · 6a/);
+  await page.selectOption("#component", "800");
+  assert.equal(await guide.count(), 1);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.emulateMedia({ media: "print" });
+  assert.ok(!(await guide.isVisible()));
+  await page.emulateMedia({ media: "screen" });
+  await page.selectOption("#component", "return");
+  assert.equal(await guide.count(), 0);
+  await page.selectOption("#target", "779");
+  assert.equal(await page.locator('[data-im3-written="779"]').count(), 1);
+  assert.equal(await guide.count(), 0);
+});
+
+test("keep the shared arc question independent of the scheduled test and written check", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html#shared-589", import.meta.url).href);
+  const prompt = await page.innerText("#return > p");
+  assert.doesNotMatch(prompt, /140°|112\.5°/);
+  assert.match(prompt, /28 meters.*67\.5°/);
+  await page.click("#showKey");
+  assert.match(await page.innerText("#return .key"), /3π\/8.*21π\/2 meters/);
+  assert.match(await page.innerText("#next"), /IM3 9\.1 · 9b/);
+  await page.selectOption("#target", "821");
+  assert.match(await page.innerText("#next"), /IM3 7\.5 · 7j/);
+  assert.equal(await page.locator('[data-im3-written="589"]').count(), 0);
+});
+
+test("check composition domains at entry, return and confirmation for both courses", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 820 } });
+  for (const view of ["shared", "prerequisites"]) {
+    await page.goto(new URL("../../../outputs/hs-curriculum-review.html?" + view + "#" + view + "-780", import.meta.url).href);
+    for (const [stage, prompt, key] of [
+      ["entry", /2x − 3.*x ≥ 0.*x \+ 4/, /x ≥ −4.*x ≥ 0.*−2.*undefined/],
+      ["return", /p.*q.*domain.*order/, /\{1, 3\}.*\{2, 4\}/],
+      ["confirm", /3t \+ 2.*√\(1 − t\)/, /t ≤ 1.*t ≤ −1\/3.*3√2 \+ 2.*√2.*undefined/],
+    ]) {
+      await page.selectOption("#component", stage);
+      const question = await page.innerText("#return > p");
+      assert.match(question, prompt, stage);
+      assert.equal(await page.locator(".key:visible").count(), 0);
+      await page.click("#showKey");
+      assert.match(await page.innerText("#return .key"), key, stage);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+  }
+});
+
+test("follow an IM3 inverse error to the log conversion check and retire the suggestion after a correction", async (t) => {
+  const credit = JSON.parse(readFileSync(new URL(
+    "../../../apps/integrated-math-3/curriculum/skill-graph/im3-independent-practice-credit.json", import.meta.url,
+  ), "utf8"));
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", { name: "Student progress", exact: true }).click();
+  await page.getByText("Review IM3 work", { exact: true }).click();
+  await page.fill("#im3-earlier", "2026-12-01");
+  await page.fill("#im3-current", "2026-12-15");
+  const lines = (attempt, score) => credit.standards[credit.assigned["6.1-4"]].map(({code, scope, plus}) =>
+    ["2026-12-0" + (attempt + 1) + "T10:30:00.000Z", "6.1", "4", attempt, score, 3, code, scope, plus ? 1 : 0].join("\t"));
+  const review = page.getByRole("button", { name: "Review pasted evidence", exact: true });
+  const list = page.locator("#im3-review-list");
+  const worksheet = list.locator('a[href="#prerequisites-904"]');
+  await page.fill("#im3-evidence", lines(1, 2).join("\n"));
+  await review.click();
+  assert.equal(await worksheet.count(), 1);
+  assert.match(await list.innerText(), /score alone cannot identify/i);
+  assert.equal(await list.locator("[data-im3-written]").count(), 0);
+  const [sheet] = await Promise.all([page.waitForEvent("popup"), worksheet.click()]);
+  await sheet.waitForLoadState();
+  assert.match(await sheet.innerText("#relation"), /800 → 904 · Draft/);
+  assert.match(await sheet.innerText("#next"), /IM3 6\.1 · 6a/);
+  await sheet.close();
+  await page.fill("#im3-evidence", [...lines(2, 3), ...lines(1, 2)].join("\n"));
+  await review.click();
+  assert.equal(await worksheet.count(), 0);
+  assert.equal(await list.locator('option[value="M"]').count(), 0);
+  assert.match(await list.innerText(), /Attempt 2/);
+});
