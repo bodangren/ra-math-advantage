@@ -1,3 +1,5 @@
+import { DashboardExample } from "@/components/student/WorkedExampleLinks";
+import * as pilot from "@/lib/learning-evidence/precalc-pilot";
 import Link from "next/link";
 
 import { PrecalculusPhysicalContextPracticePilot } from "@/components/student/PrecalculusPhysicalContextPracticePilot";
@@ -266,7 +268,9 @@ export default async function StudentDashboard() {
           </Link>
         </div>
       </div>
-      <PrecalculusPhysicalContextWorkedPilot />
+      <DashboardExample activityId={pilot.PRECALCULUS_PHYSICAL_CONTEXT_WORKED_ACTIVITY_ID}>
+        <PrecalculusPhysicalContextWorkedPilot />
+      </DashboardExample>
       <PrecalculusPhysicalContextPracticePilot
         knowledgeState={physicalKnowledgeState}
         mode="guided_practice"
@@ -309,7 +313,11 @@ export default async function StudentDashboard() {
           activityProps={topic11Independent.props as IntervalClassificationProps}
         />
       )}
-      <PrecalculusTopic12PointwiseOrderingWorkedPilot />
+      <DashboardExample
+        activityId={pilot.PRECALCULUS_TOPIC_12_POINTWISE_RATE_ORDERING_WORKED_ACTIVITY_ID}
+      >
+        <PrecalculusTopic12PointwiseOrderingWorkedPilot />
+      </DashboardExample>
       <PrecalculusTopic12PointwiseOrderingPracticePilot
         knowledgeState={orderingKnowledgeState}
         mode="guided_practice"
@@ -318,7 +326,11 @@ export default async function StudentDashboard() {
         knowledgeState={orderingKnowledgeState}
         mode="independent_practice"
       />
-      <PrecalculusTopic12PointwiseWorkedPilot />
+      <DashboardExample
+        activityId={pilot.PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_WORKED_ACTIVITY_ID}
+      >
+        <PrecalculusTopic12PointwiseWorkedPilot />
+      </DashboardExample>
       <PrecalculusTopic12PointwisePracticePilot
         knowledgeState={pointwiseKnowledgeState}
         mode="guided_practice"
@@ -327,7 +339,11 @@ export default async function StudentDashboard() {
         knowledgeState={pointwiseKnowledgeState}
         mode="independent_practice"
       />
-      <PrecalculusTopic12GraphWorkedPilot />
+      <DashboardExample
+        activityId={pilot.PRECALCULUS_TOPIC_12_GRAPH_AVERAGE_RATE_WORKED_ACTIVITY_ID}
+      >
+        <PrecalculusTopic12GraphWorkedPilot />
+      </DashboardExample>
       <PrecalculusTopic12GraphPracticePilot
         knowledgeState={graphKnowledgeState}
         mode="guided_practice"
@@ -336,7 +352,11 @@ export default async function StudentDashboard() {
         knowledgeState={graphKnowledgeState}
         mode="independent_practice"
       />
-      <PrecalculusTopic12NegativeRateContextWorkedPilot />
+      <DashboardExample
+        activityId={pilot.PRECALCULUS_TOPIC_12_NEGATIVE_RATE_CONTEXT_WORKED_ACTIVITY_ID}
+      >
+        <PrecalculusTopic12NegativeRateContextWorkedPilot />
+      </DashboardExample>
       <PrecalculusTopic12NegativeRateContextPracticePilot
         knowledgeState={negativeRateContextKnowledgeState}
         mode="guided_practice"
@@ -345,7 +365,11 @@ export default async function StudentDashboard() {
         knowledgeState={negativeRateContextKnowledgeState}
         mode="independent_practice"
       />
-      <PrecalculusTopic12QuadraticNegativeRateIntervalWorkedPilot />
+      <DashboardExample
+        activityId={pilot.PRECALCULUS_TOPIC_12_QUADRATIC_NEGATIVE_RATE_INTERVAL_WORKED_ACTIVITY_ID}
+      >
+        <PrecalculusTopic12QuadraticNegativeRateIntervalWorkedPilot />
+      </DashboardExample>
       <PrecalculusTopic12QuadraticNegativeRateIntervalPracticePilot
         knowledgeState={quadraticNegativeRateIntervalKnowledgeState}
         mode="guided_practice"
@@ -354,7 +378,9 @@ export default async function StudentDashboard() {
         knowledgeState={quadraticNegativeRateIntervalKnowledgeState}
         mode="independent_practice"
       />
-      <PrecalculusTopic12WorkedPilot />
+      <DashboardExample activityId={pilot.PRECALCULUS_TOPIC_12_WORKED_ACTIVITY_ID}>
+        <PrecalculusTopic12WorkedPilot />
+      </DashboardExample>
       <PrecalculusTopic12PracticePilot
         knowledgeState={topic12KnowledgeState}
         mode="guided_practice"
@@ -363,7 +389,11 @@ export default async function StudentDashboard() {
         knowledgeState={topic12KnowledgeState}
         mode="independent_practice"
       />
-      <PrecalculusTopic13RatePatternClassificationWorkedPilot />
+      <DashboardExample
+        activityId={pilot.PRECALCULUS_TOPIC_13_RATE_PATTERN_CLASSIFICATION_WORKED_ACTIVITY_ID}
+      >
+        <PrecalculusTopic13RatePatternClassificationWorkedPilot />
+      </DashboardExample>
       <PrecalculusTopic13RatePatternClassificationPracticePilot
         knowledgeState={ratePatternClassificationKnowledgeState}
         mode="guided_practice"
@@ -372,7 +402,9 @@ export default async function StudentDashboard() {
         knowledgeState={ratePatternClassificationKnowledgeState}
         mode="independent_practice"
       />
-      <PrecalculusTopic13ConcavityWorkedPilot />
+      <DashboardExample activityId={pilot.PRECALCULUS_TOPIC_13_CONCAVITY_WORKED_ACTIVITY_ID}>
+        <PrecalculusTopic13ConcavityWorkedPilot />
+      </DashboardExample>
       <PrecalculusTopic13ConcavityPracticePilot
         knowledgeState={concavityKnowledgeState}
         mode="guided_practice"
@@ -381,7 +413,13 @@ export default async function StudentDashboard() {
         knowledgeState={concavityKnowledgeState}
         mode="independent_practice"
       />
-      <PrecalculusTopic14PolynomialDegreeLeadingCoefficientWorkedPilot />
+      <DashboardExample
+        activityId={
+          pilot.PRECALCULUS_TOPIC_14_POLYNOMIAL_DEGREE_LEADING_COEFFICIENT_WORKED_ACTIVITY_ID
+        }
+      >
+        <PrecalculusTopic14PolynomialDegreeLeadingCoefficientWorkedPilot />
+      </DashboardExample>
       <PrecalculusTopic14PolynomialDegreeLeadingCoefficientPracticePilot
         knowledgeState={polynomialDegreeLeadingCoefficientKnowledgeState}
         mode="guided_practice"
@@ -390,7 +428,11 @@ export default async function StudentDashboard() {
         knowledgeState={polynomialDegreeLeadingCoefficientKnowledgeState}
         mode="independent_practice"
       />
-      <PrecalculusTopic14PolynomialExtremaWorkedPilot />
+      <DashboardExample
+        activityId={pilot.PRECALCULUS_TOPIC_14_POLYNOMIAL_EXTREMA_WORKED_ACTIVITY_ID}
+      >
+        <PrecalculusTopic14PolynomialExtremaWorkedPilot />
+      </DashboardExample>
       <PrecalculusTopic14PolynomialExtremaPracticePilot
         knowledgeState={polynomialExtremaKnowledgeState}
         mode="guided_practice"
@@ -399,7 +441,11 @@ export default async function StudentDashboard() {
         knowledgeState={polynomialExtremaKnowledgeState}
         mode="independent_practice"
       />
-      <PrecalculusTopic14RateSignAndTrendWorkedPilot />
+      <DashboardExample
+        activityId={pilot.PRECALCULUS_TOPIC_14_RATE_SIGN_AND_TREND_WORKED_ACTIVITY_ID}
+      >
+        <PrecalculusTopic14RateSignAndTrendWorkedPilot />
+      </DashboardExample>
       <PrecalculusTopic14RateSignAndTrendPracticePilot
         knowledgeState={rateSignAndTrendKnowledgeState}
         mode="guided_practice"
@@ -408,7 +454,11 @@ export default async function StudentDashboard() {
         knowledgeState={rateSignAndTrendKnowledgeState}
         mode="independent_practice"
       />
-      <PrecalculusTopic14PolynomialEndBehaviorWorkedPilot />
+      <DashboardExample
+        activityId={pilot.PRECALCULUS_TOPIC_14_POLYNOMIAL_END_BEHAVIOR_WORKED_ACTIVITY_ID}
+      >
+        <PrecalculusTopic14PolynomialEndBehaviorWorkedPilot />
+      </DashboardExample>
       <PrecalculusTopic14PolynomialEndBehaviorPracticePilot
         knowledgeState={polynomialEndBehaviorKnowledgeState}
         mode="guided_practice"
@@ -417,7 +467,11 @@ export default async function StudentDashboard() {
         knowledgeState={polynomialEndBehaviorKnowledgeState}
         mode="independent_practice"
       />
-      <PrecalculusTopic15RealZerosAndMultiplicitiesWorkedPilot />
+      <DashboardExample
+        activityId={pilot.PRECALCULUS_TOPIC_15_REAL_ZEROS_AND_MULTIPLICITIES_WORKED_ACTIVITY_ID}
+      >
+        <PrecalculusTopic15RealZerosAndMultiplicitiesWorkedPilot />
+      </DashboardExample>
       <PrecalculusTopic15RealZerosAndMultiplicitiesPracticePilot
         knowledgeState={realZerosAndMultiplicitiesKnowledgeState}
         mode="guided_practice"
@@ -426,7 +480,11 @@ export default async function StudentDashboard() {
         knowledgeState={realZerosAndMultiplicitiesKnowledgeState}
         mode="independent_practice"
       />
-      <PrecalculusTopic15LeastPolynomialDegreeWorkedPilot />
+      <DashboardExample
+        activityId={pilot.PRECALCULUS_TOPIC_15_LEAST_POLYNOMIAL_DEGREE_WORKED_ACTIVITY_ID}
+      >
+        <PrecalculusTopic15LeastPolynomialDegreeWorkedPilot />
+      </DashboardExample>
       <PrecalculusTopic15LeastPolynomialDegreePracticePilot
         knowledgeState={leastPolynomialDegreeKnowledgeState}
         mode="guided_practice"
@@ -435,7 +493,11 @@ export default async function StudentDashboard() {
         knowledgeState={leastPolynomialDegreeKnowledgeState}
         mode="independent_practice"
       />
-      <PrecalculusTopic15PolynomialInequalityWorkedPilot />
+      <DashboardExample
+        activityId={pilot.PRECALCULUS_TOPIC_15_POLYNOMIAL_INEQUALITY_WORKED_ACTIVITY_ID}
+      >
+        <PrecalculusTopic15PolynomialInequalityWorkedPilot />
+      </DashboardExample>
       <PrecalculusTopic15PolynomialInequalityPracticePilot
         knowledgeState={polynomialInequalityKnowledgeState}
         mode="guided_practice"
@@ -444,7 +506,11 @@ export default async function StudentDashboard() {
         knowledgeState={polynomialInequalityKnowledgeState}
         mode="independent_practice"
       />
-      <PrecalculusTopic16EquationEndBehaviorWorkedPilot />
+      <DashboardExample
+        activityId={pilot.PRECALCULUS_TOPIC_16_POLYNOMIAL_EQUATION_END_BEHAVIOR_WORKED_ACTIVITY_ID}
+      >
+        <PrecalculusTopic16EquationEndBehaviorWorkedPilot />
+      </DashboardExample>
       <PrecalculusTopic16EquationEndBehaviorPracticePilot
         knowledgeState={topic16EquationEndBehaviorKnowledgeState}
         mode="guided_practice"

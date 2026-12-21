@@ -1,3 +1,4 @@
+import { WorkedExampleLinks } from "@/components/student/WorkedExampleLinks";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LessonWrittenResponse } from "@/components/course/LessonWrittenResponse";
@@ -28,6 +29,8 @@ type ResponseRow = {
   writtenReview?: string;
 };
 type Phase = {
+  phaseNumber: number;
+  phaseType: string;
   _id: string;
   title: string;
   canReviewRationalZeros?: boolean;
@@ -69,6 +72,7 @@ export default async function LessonPage({ params }: { params: Promise<{ topic: 
   ]);
   if (!lesson) notFound();
   const id = `${unit}.${number}`;
+  const workedPhases = lesson.phases.filter((p) => p.phaseNumber === 4);
   const optional = lessonChecks[id] ?? [];
   const check = writtenChecks[id];
   const candidates = check
@@ -192,6 +196,9 @@ export default async function LessonPage({ params }: { params: Promise<{ topic: 
                 )
               ) : null,
             )}
+            {workedPhases.length === 1 &&
+              workedPhases[0] === phase &&
+              phase.phaseType === "worked_example" && <WorkedExampleLinks topic={id} />}
             {rationalPhase && (
               <Topic18RationalSelfCheck
                 key={recommendation ? latest._id + recommendation : "direct-entry"}
