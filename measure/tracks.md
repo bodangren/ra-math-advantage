@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   The [student review checks](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#student-and-class-changes-on-22-december) prevent a second key for the same dated decisions. The report flags unchanged evidence after a change of test term or year. School identity checks remain open.
    The [AP written checks](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-written-checks-for-18-skills-on-22-december) give teachers 54 questions and keys. The gradebook and report identify all 18 skill rows. Written work still requires teacher review.
    The [AP lesson links](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-lesson-links-and-independent-practice-on-22-december) connect 17 optional examples. All 18 second questions use the original problem families. Verify separate evidence before using automatic mastery.
    The [AP classroom check](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-classroom-confirmation-on-22-december) verified 17 draft reviews and the teacher confirmation rules. Approval, lesson links and school checks remain open.

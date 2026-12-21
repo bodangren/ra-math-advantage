@@ -14,6 +14,19 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `f645646` has 976 skills, 1,155 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
+### Student and class changes on 22 December
+
+Use the [teacher report](../../../outputs/hs-curriculum-review.html) with one [temporary key](#temporary-review-keys-on-21-december) per student. Check the accounts against school records before you copy any rows.
+
+1. Check the class and dates. Integrated Math 1 and 2 check the class for the selected work. The histories in Integrated Math 3 and Advanced Placement Precalculus can include more than one class.
+2. Enter the key before you type manual decisions. If the key changes before you select **Summarize evidence**, restore the original key. To start a different student, select **Clear student work**.
+3. For older rows without a key, leave the main key blank. The first successful export or course comparison sets the key for dated decisions. Use that key for all subsequent exports and comparisons for this student.
+4. In **Score comparison**, select **Clear** before changing groups. If the test term or year changes, check each student again. Paste the verified evidence again. You can correct a test date within the same term and year.
+
+The report previously allowed a second key for the same decisions. It could also reuse unchanged evidence after a change of test term or year. Four local browser cases reproduced these errors before the correction. All 67 [report tests](./hs-report.test.mjs) passed after the correction. A separate browser run exercised 598 of 612 measured lines in the selected report functions. The four teacher views and shared export control passed 83 tests. Formatting, lint, type checks, package builds and Measure Doctor passed in the isolated copy.
+
+**Limits.** The report cannot detect two students who share a key. It cannot verify a new group in the same term. The tests used local examples. They did not establish a school correlation, verify school accounts or transfer credit.
+
 ### AP written checks for 18 skills on 22 December
 
 **Teacher procedure**
