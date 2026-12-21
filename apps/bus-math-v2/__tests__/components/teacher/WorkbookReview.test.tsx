@@ -229,6 +229,13 @@ describe("teacher workbook review", () => {
     expect(await screen.findByText("Final grade 1.5 / 4")).toBeVisible();
     expect(screen.getByText("Preliminary grade 2 / 4")).toBeVisible();
     expect(screen.queryByRole("spinbutton")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Correct grade" }));
+    expect(screen.getByText("Proposed points 2 / 4")).toBeVisible();
+    expect(screen.getByRole("spinbutton", { name: /Points for Link assets/ })).toHaveValue(null);
+    expect(
+      screen.getByRole("checkbox", { name: /Mark missing evidence for Link assets/ }),
+    ).not.toBeChecked();
+    expect(screen.getByRole("button", { name: "Save criterion scores" })).toBeDisabled();
   });
   it("keeps a manual score after a failed save and accepts zero on retry without a proposal", async () => {
     const final = { status: "final", maxScore: 4, score: 0, decision: "override" };

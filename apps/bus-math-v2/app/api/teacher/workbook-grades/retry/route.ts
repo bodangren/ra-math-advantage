@@ -19,13 +19,18 @@ export async function POST(request: Request) {
   };
   const changed = () =>
     NextResponse.json({ error: "The review changed. Reload the review." }, { status: 409 });
+  let requestedAt: number | undefined;
   try {
     const result = await fetchInternalMutation(internal.activities.retryWorkbookProposal, args);
     if (result.error === "forbidden")
       return NextResponse.json({ error: "You cannot grade this attempt." }, { status: 403 });
     if (result.error === "busy")
-      return NextResponse.json({ error: "Wait 30 seconds before you try again." }, { status: 429 });
+      return NextResponse.json(
+        { error: "A recent request is still within the wait period." },
+        { status: 429, headers: { "Retry-After": String(result.retryAfter ?? 30) } },
+      );
     if (!result.input) return changed();
+    requestedAt = result.requestedAt;
     // The submission preserves the assigned read-only cells. Ignore later edits to the activity.
     const criteria = await proposeWorkbookGrade({
       ...result.input,
@@ -42,8 +47,12 @@ export async function POST(request: Request) {
   } catch {
     // The teacher can still grade the saved workbook.
   }
+  const remaining =
+    requestedAt === undefined
+      ? 30
+      : Math.max(0, Math.ceil((requestedAt + 30_000 - Date.now()) / 1000));
   return NextResponse.json(
     { error: "No preliminary grade is available. Enter a grade or try again later." },
-    { status: 503 },
+    { status: 503, headers: { "Retry-After": String(remaining) } },
   );
 }

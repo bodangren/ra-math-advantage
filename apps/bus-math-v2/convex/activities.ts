@@ -684,6 +684,10 @@ export const getActivityById = internalQuery({
   },
 });
 
+function retryAvailableAt(attempt: Doc<"spreadsheet_submission_attempts">) {
+  return (attempt.workbook?.retryRequestedAt ?? attempt.submittedAt) + 30_000;
+}
+
 export const pendingWorkbooks = internalQuery({
   args: {
     teacherId: v.id("profiles"),
@@ -788,6 +792,7 @@ export const pendingWorkbooks = internalQuery({
       ...navigation,
       selected: {
         ...selected,
+        retryAvailableAt: retryAvailableAt(attempt),
         kind: "spreadsheet" as const,
         activityId: attempt.activityId,
         componentKey: "spreadsheet-evaluator",
@@ -817,8 +822,8 @@ export const retryWorkbookProposal = internalMutation({
     if (workbook.decision || workbook.criteria) return { error: "conflict" as const };
     const requestedAt = Date.now();
     // Cover the 15-second provider timeout and block concurrent retries.
-    if (requestedAt - (workbook.retryRequestedAt ?? attempt.submittedAt) < 30_000)
-      return { error: "busy" as const };
+    const remaining = retryAvailableAt(attempt) - requestedAt;
+    if (remaining > 0) return { error: "busy" as const, retryAfter: Math.ceil(remaining / 1000) };
     await ctx.db.patch(attempt._id, { workbook: { ...workbook, retryRequestedAt: requestedAt } });
     return {
       requestedAt,

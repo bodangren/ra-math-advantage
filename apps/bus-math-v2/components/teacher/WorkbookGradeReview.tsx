@@ -41,13 +41,10 @@ export function WorkbookGradeReview({
     const proposed = review.preliminary?.criteria.find((item) => item.id === rule.id);
     const final = decision?.finalCriteria?.find((item) => item.id === rule.id);
     const blanks = rule.cells.filter((cell) => review.missingCells?.includes(cell));
-    const points = edits[rule.id]?.points ?? String(final?.points ?? proposed?.points ?? "");
+    const initial = decision ? final : proposed;
+    const points = edits[rule.id]?.points ?? String(initial?.points ?? "");
     const missingEvidence =
-      blanks.length > 0 ||
-      (edits[rule.id]?.missingEvidence ??
-        final?.missingEvidence ??
-        proposed?.missingEvidence ??
-        false);
+      blanks.length > 0 || (edits[rule.id]?.missingEvidence ?? initial?.missingEvidence ?? false);
     const valid =
       points !== "" &&
       Number.isFinite(Number(points)) &&

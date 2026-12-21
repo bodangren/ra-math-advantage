@@ -685,7 +685,13 @@ describe("spreadsheet attempt transaction", async () => {
         },
       });
       expect(JSON.stringify(reserved)).not.toContain("student");
-      expect(await reserve()).toMatchObject({ error: "busy" });
+      clock.mockReturnValue(reserved.requestedAt + 24_530);
+      expect(await reserve()).toMatchObject({ error: "busy", retryAfter: 6 });
+      expect(
+        await source.pendingWorkbooks._handler(ctx, { teacherId: "teacher", attemptId }),
+      ).toMatchObject({
+        selected: { retryAvailableAt: reserved.requestedAt + 30_000 },
+      });
       expect(await preliminary()).toBe(false);
       const save = () =>
         source.saveWorkbookProposal._handler(ctx, {

@@ -27,6 +27,13 @@ describe("teacher workbook proposal retry", () => {
     vi.resetAllMocks();
     auth.mockResolvedValue({ sub: "t" });
   });
+  it("returns the server wait time when a second teacher requests the same attempt", async () => {
+    mutate.mockResolvedValueOnce({ error: "busy", retryAfter: 6 });
+    const response = await retry();
+    expect(response.status).toBe(429);
+    expect(response.headers.get("Retry-After")).toBe("6");
+    expect(propose).not.toHaveBeenCalled();
+  });
   it("reserves a retry before asking the provider and saves only the returned criteria", async () => {
     const input = { rubric: [], spreadsheetData: [[{ value: "A" }]] };
     const criteria = [{ id: "cash", points: 1 }];
@@ -53,14 +60,20 @@ describe("teacher workbook proposal retry", () => {
       ["conflict", 409],
     ]) {
       mutate.mockResolvedValueOnce({ error });
-      expect((await retry()).status).toBe(status);
+      const response = await retry();
+      expect(response.status).toBe(status);
+      expect(response.headers.get("Retry-After")).toBe(status === 429 ? "30" : null);
     }
     expect(propose).not.toHaveBeenCalled();
   });
   it("keeps manual grading available after a failed or stale proposal", async () => {
-    mutate.mockResolvedValueOnce({ input: {}, requestedAt: 123 });
+    const clock = vi.spyOn(Date, "now").mockReturnValue(50_000);
+    mutate.mockResolvedValueOnce({ input: {}, requestedAt: 40_000 });
     propose.mockResolvedValueOnce(null);
-    expect((await retry()).status).toBe(503);
+    const response = await retry();
+    clock.mockRestore();
+    expect(response.status).toBe(503);
+    expect(response.headers.get("Retry-After")).toBe("20");
     expect(mutate).toHaveBeenCalledTimes(1);
     mutate.mockResolvedValueOnce({ input: {}, requestedAt: 456 }).mockResolvedValueOnce(false);
     propose.mockResolvedValueOnce([]);
