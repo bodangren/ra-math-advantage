@@ -14,13 +14,42 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `f645646` has 976 skills, 1,155 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
+### AP checks after an error on 22 December
+
+In Advanced Placement (AP) Precalculus, use the [independent skill checks](#ap-independent-skill-checks-on-22-december). The server identifies incorrect parts. A missed part suggests an operation to check. It cannot establish that the student lacks an earlier skill.
+
+1. Under **Earlier steps to check**, open the operation you missed. Answer the question before reading the explanation.
+2. If the answer is correct, select **Try a new problem**. If the answer is incorrect, read the explanation. Select **Try the step again**. Then try the new problem.
+3. Select **Return to the skill check**. Select **Try another question** for a fresh scored attempt. If you already opened the next attempt, continue there.
+
+In **Practice results**, teachers can open the same earlier questions, answers and explanations. Compare the student's original parts with the new attempt. For example, a student who finds both roots of a polynomial inequality can still exclude an isolated solution. Check the boundary values. Preserve the evidence for both roots.
+
+| Topic | Scored parts | Checks | Example of distinct operations |
+| --- | ---: | ---: | --- |
+| 1.1 | 8 | 7 | Find the height rate and find the time when the rate changes. |
+| 1.2 | 25 | 17 | Calculate signed displacement and calculate total distance. |
+| 1.3 | 11 | 5 | Extend a rate pattern and check the fit at every sample. |
+| 1.4 | 15 | 11 | Find interior turns and compare all endpoints and ties. |
+| 1.5 | 14 | 11 | Identify the conjugate and count its multiplicity. |
+| 1.6 | 4 | 4 | Find the surviving coefficient and predict each end limit. |
+
+The [change](../../../apps/pre-calculus/lib/practice/change-recovery.ts), [rate](../../../apps/pre-calculus/lib/practice/rates-recovery.ts) and [polynomial](../../../apps/pre-calculus/lib/practice/polynomials-recovery.ts) questions cover 49 distinct operations in 55 places. Of the 49 operations, 14 refer to Integrated Math 1, seven to Integrated Math 2, 21 to Integrated Math 3 and seven to AP Precalculus. A reference can identify a step within the current topic. The 145 distinct prompts include 110 new questions and 35 from existing lessons.
+
+**Limits.** These references identify teaching material. They do not approve a graph link. For example, Integrated Math 3 Lesson 3.5 covers repeated factors. The AP check also asks the student to apply the odd and even multiplicity rule for crossings. Check that extension separately. The app saves the original graded parts and the new scored attempt. It does not save the optional review responses. A teacher must inspect the student's reasoning before transferring credit.
+
+**Verification.** The first tests found no missed part identifiers or specific checks. The [server tests](../../../apps/pre-calculus/__tests__/convex/transfer-practice.test.ts) reproduced one miss at a time for all 77 parts. They checked replay, reload, teacher results and the preservation of correct parts. The [question tests](../../../apps/pre-calculus/__tests__/lib/practice/transfer-recovery.test.ts) verified the checks for all 924 parts across 12 versions.
+
+In local Chrome at 390 pixels, a student missed all parts in one question per skill. The student used the keyboard to open all 55 checks. Each check included a missed first step, a correct retry and a correct return question. The student completed the next scored question correctly for each skill. The teacher saw the 36 scored attempts and the 55 checks. Optional reviews sent no additional submissions.
+
+The isolated suite passed 7,605 AP tests. One inventory check skipped the missing local Passwater files. The focused run passed 109 tests. It reached 98.27% line coverage in the selected AP grading, practice and review files. All 21 shared tests and 12 Integrated Math 2 lesson checks passed. Formatting, lint, type checks, builds and Measure Doctor passed. School accounts, deployment and curriculum approval remain unverified.
+
 ### AP independent skill checks on 22 December
 
 **Student procedure**
 
 1. Open an Advanced Placement (AP) Precalculus lesson in Topics 1.1 through 1.6. Under **Independent skill checks**, select the skill. The question opens in a new tab. Try it without help.
 2. Answer every part. Enter an exact number or fraction for a quantity. Omit units. Select **Check my work**. The result identifies each missed step.
-3. After a miss, select **Review the earlier step**. Check the prerequisite in the lesson. Close that tab to return. Select **Try another question**. The first result stays in the gradebook.
+3. After a miss, open [Earlier steps to check](#ap-checks-after-an-error-on-22-december). Select **Return to the skill check**. Then select **Try another question**. The first result stays in the gradebook.
 
 **Teacher procedure**
 
