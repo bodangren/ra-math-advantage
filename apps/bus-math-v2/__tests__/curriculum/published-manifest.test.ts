@@ -6,6 +6,19 @@ import {
 } from '@/lib/curriculum/published-manifest';
 
 describe('published curriculum manifest', () => {
+  it('uses phase minutes for lesson times and the full unit time for unit headers', () => {
+    const { lessons } = buildPublishedCurriculumManifest();
+    for (const lesson of lessons) {
+      const minutes = lesson.phases.reduce((sum, phase) => sum + phase.estimatedMinutes, 0);
+      expect(lesson.metadata.duration, lesson.slug).toBe(minutes);
+      const unitMinutes = lessons
+        .filter((item) => item.unitNumber === lesson.unitNumber)
+        .flatMap((item) => item.phases)
+        .reduce((sum, phase) => sum + phase.estimatedMinutes, 0);
+      expect(lesson.metadata.durationLabel).toBe(unitMinutes + ' minutes');
+    }
+  });
+
   it('covers the full planned curriculum footprint with authored Unit 1 detail intact', () => {
     const manifest = buildPublishedCurriculumManifest();
 

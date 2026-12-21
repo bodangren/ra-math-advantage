@@ -259,7 +259,7 @@ export function StudentUnitOverview({ unit, lessons }: StudentUnitOverviewProps)
               </div>
               <div className="flex flex-col items-start gap-3 md:items-end">
                 <Badge variant="outline" className="text-xs">
-                  {(lesson.metadata?.duration ?? 45) / 60} hrs
+                  {lesson.metadata?.duration ?? 45} min
                 </Badge>
                 <Button variant="secondary" asChild size="sm" className="gap-1">
                   <Link href={lessonPath(lesson)}>

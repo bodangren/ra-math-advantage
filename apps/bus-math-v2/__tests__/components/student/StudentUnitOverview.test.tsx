@@ -37,6 +37,7 @@ describe("StudentUnitOverview", () => {
 
     expect(screen.getByText(/Balance by Design/)).toBeInTheDocument();
     expect(screen.getByText(/Unit 1 • 2.5 Hours/)).toBeInTheDocument();
+    expect(screen.getByText("90 min")).toBeInTheDocument();
     expect(screen.getByText(/Build narrative dashboards/)).toBeInTheDocument();
     expect(screen.getByText(/Practice Test & Investor Rehearsal/)).toBeInTheDocument();
   });

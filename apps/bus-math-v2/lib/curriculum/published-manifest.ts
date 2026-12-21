@@ -681,8 +681,6 @@ function buildUnitContent(
  */
 function buildMetadata(unitContent: UnitContent, tags: string[] = ['curriculum']): LessonMetadata {
   return {
-    duration: 50,
-    durationLabel: '1 class period',
     difficulty: 'intermediate',
     tags,
     unitContent,
@@ -2213,7 +2211,14 @@ export function buildPublishedCurriculumManifest(): PublishedCurriculumManifest 
         resources: lesson.activities.map((item) => item.displayName),
       })),
     }));
-    for (const lesson of group) lesson.metadata.unitContent!.learningSequence.weeks = weeks;
+    let unitMinutes = 0;
+    for (const lesson of group) {
+      lesson.metadata.unitContent!.learningSequence.weeks = weeks;
+      lesson.metadata.duration = lesson.phases.reduce((sum, phase) => sum + phase.estimatedMinutes, 0);
+      unitMinutes += lesson.metadata.duration;
+    }
+    // The unit headers read durationLabel from the selected lesson.
+    for (const lesson of group) lesson.metadata.durationLabel = unitMinutes + ' minutes';
   }
   return { instructionalUnitCount: UNIT_PLANS.length, capstoneLessonCount: 1, lessons: published };
 }
