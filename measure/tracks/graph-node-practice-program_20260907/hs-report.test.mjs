@@ -336,6 +336,7 @@ test("offer direct entry without showing earlier checks or granting credit", asy
   t.after(() => browser.close());
   const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
   await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  const entries = new Map();
   for (const [name, count] of [["Component checks", 32], ["Prerequisites", 126]]) {
     await page.getByRole("button", { name, exact: true }).click();
     assert.equal(await page.locator('#component option[value="entry"]').count(), 1);
@@ -351,8 +352,35 @@ test("offer direct entry without showing earlier checks or granting credit", asy
       assert.equal(await page.locator("#sheet article").count(), 1);
       assert.equal(await page.locator(".key:visible, [data-check]").count(), 0);
       assert.equal(await page.locator("#return h3").innerText(), "Direct entry");
-      assert.equal(await page.locator("#return > p").innerText(), prompt);
+      const entry = await page.locator("#return > p").innerText();
+      const graph = page.locator('#return svg[role="img"][aria-label]');
+      const illustrated = ["49", "129", "168", "265", "640", "741", "862", "866", "873"].includes(id);
+      assert.equal(await graph.count(), Number(illustrated), id);
+      if (illustrated) {
+        assert.ok((await graph.getAttribute("aria-label")).length > 24, id);
+        assert.ok(await graph.isVisible());
+      }
+      assert.notEqual(entry, prompt, id);
+      assert.ok(entry.trim() && !entry.includes("@"), id);
       assert.match(await page.locator("#relation").innerText(), /different problem/i);
+      await page.locator("#showKey").click();
+      const key = await page.locator(".key:visible p").innerText();
+      assert.ok(key.trim() && key !== solution, id);
+      if (entries.has(id)) assert.deepEqual(entries.get(id), [entry, key]);
+      entries.set(id, [entry, key]);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), id);
+      if (illustrated || id === ids[0]) {
+        await page.emulateMedia({ media: "print" });
+        assert.equal(await page.locator(".key:visible, .tools:visible, [data-check]").count(), 0);
+        assert.equal(await page.locator("#return:visible").count(), 1);
+        if (illustrated) assert.ok(await graph.isVisible());
+        await page.emulateMedia({ media: "screen" });
+      }
+      await page.selectOption("#component", "confirm");
+      assert.equal(await page.locator(".key:visible, [data-check]").count(), 0);
+      assert.equal(await page.locator("#return h3").innerText(), "Independent confirmation");
+      assert.equal(await page.locator("#return > p").innerText(), prompt);
+      assert.match(await page.locator("#relation").innerText(), /already|earlier attempt/i);
       await page.locator("#showKey").click();
       assert.equal(await page.locator(".key:visible p").innerText(), solution);
     }
@@ -362,6 +390,8 @@ test("offer direct entry without showing earlier checks or granting credit", asy
     assert.equal(await page.locator("#return:visible").count(), 1);
     await page.emulateMedia({ media: "screen" });
   }
+  assert.equal(entries.size, 153);
+  assert.equal(new Set([...entries.values()].map(([prompt]) => prompt)).size, 153);
   await page.selectOption("#target", "17");
   await page.selectOption("#component", "entry");
   assert.match(await page.locator("#next").innerText(), /Next target 19.*Reviewed/);
