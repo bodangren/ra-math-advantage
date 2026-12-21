@@ -95,6 +95,11 @@ function UnitSkills({ url, unit, students }: { url: string; unit: string; studen
   const [error, setError] = useState("");
   const [revision, setRevision] = useState(0);
   const [result, setResult] = useState<{ nodeId: string; correct: boolean; explanation: string }>();
+  const feedback = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (result) feedback.current?.focus();
+  }, [result]);
 
   useEffect(() => {
     let active = true;
@@ -237,7 +242,10 @@ function UnitSkills({ url, unit, students }: { url: string; unit: string; studen
                     <span>
                       Next review{" "}
                       <time dateTime={new Date(skill.dueAt).toISOString()}>
-                        {new Date(skill.dueAt).toLocaleDateString()}
+                        {new Date(skill.dueAt).toLocaleString(undefined, {
+                          dateStyle: "medium",
+                          timeStyle: "short",
+                        })}
                       </time>
                     </span>
                   )}
@@ -251,11 +259,23 @@ function UnitSkills({ url, unit, students }: { url: string; unit: string; studen
                     </Link>
                   )}
                 </div>
-                {result?.nodeId === skill.nodeId && (
-                  <div role="status" className="rounded-md bg-secondary p-3">
+                {result?.nodeId === skill.nodeId ? (
+                  <div
+                    ref={feedback}
+                    tabIndex={-1}
+                    role="status"
+                    className="rounded-md bg-secondary p-3"
+                  >
                     <strong>{result.correct ? "Correct." : "Check your reasoning."}</strong>
                     <p>{result.explanation}</p>
                   </div>
+                ) : (
+                  skill.remediation && (
+                    <div className="rounded-md bg-secondary p-3">
+                      <strong>Review the last incorrect answer.</strong>
+                      <p>{skill.remediation}</p>
+                    </div>
+                  )
                 )}
                 {!teacher &&
                   progress.enabled === true &&

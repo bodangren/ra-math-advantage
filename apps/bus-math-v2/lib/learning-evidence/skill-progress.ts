@@ -28,6 +28,7 @@ export interface SkillProgress {
   criteria: { description: string; points: number; maxPoints: number; missing: boolean }[];
   dueAt: number | null;
   retention: number | null;
+  remediation?: string;
   history: { at: number; correct: boolean }[];
   question?: { ordinal: number; prompt: string; choices: string[] };
 }

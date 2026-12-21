@@ -269,6 +269,26 @@ describe("Business Math skill progress", () => {
     );
     expect(await screen.findByText(/50%/)).toBeInTheDocument();
     expect(screen.queryByRole("radio")).toBeNull();
+    expect(screen.getByRole("status")).toHaveFocus();
+  });
+
+  it("shows saved feedback without taking focus when the learner or teacher returns", async () => {
+    const report = {
+      ...skill,
+      question: undefined,
+      retention: null,
+      remediation: "Post the credit to rent payable.",
+    };
+    mocks.fetch.mockResolvedValue(response({ enabled: true, skills: [report] }));
+    for (const page of [StudentSkills, TeacherSkills]) {
+      const view = render(await page());
+      const unit = screen.getByRole("combobox", { name: "Unit" });
+      unit.focus();
+      expect(await screen.findByText(report.remediation)).toBeVisible();
+      expect(unit).toHaveFocus();
+      expect(screen.queryByRole("radio")).toBeNull();
+      view.unmount();
+    }
   });
 
   it("limits the teacher to the assigned roster and drops stale results after a transfer", async () => {

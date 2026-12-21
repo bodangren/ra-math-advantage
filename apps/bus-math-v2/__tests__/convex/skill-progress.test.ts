@@ -277,6 +277,84 @@ describe("skill reports and individual retrieval", () => {
     const [due] = (await get(ctx, { ...request, now: row.dueAt })).skills;
     expect(due.question.ordinal).toBe(2);
   });
+  it("shows the saved explanation after a miss and withdraws it when a new check opens", async () => {
+    const { ctx, tables } = fixture();
+    const first = buildSkillReview(nodeId, 1);
+    const clock = vi.spyOn(Date, "now").mockReturnValue(now);
+    try {
+      const read = async (teacherId?: string) =>
+        (await get(ctx, { ...request, teacherId, now: Date.now() })).skills[0];
+      const missed = await answer(ctx, { ...submission, choice: (first.correctIndex + 1) % 4 });
+      expect(missed.correct).toBe(false);
+      const row = await read();
+      expect(row.remediation).toBe(missed.explanation);
+      expect((await read("teacher")).remediation).toBe(missed.explanation);
+      expect(row.question).toBeUndefined();
+      const saved = tables.activity_submissions[1];
+      saved.userId = "different";
+      expect((await read()).remediation).toBeUndefined();
+      saved.userId = studentId;
+      clock.mockReturnValue(row.dueAt);
+      expect((await read()).remediation).toBeUndefined();
+      expect((await read()).question.ordinal).toBe(2);
+      expect((await read("teacher")).remediation).toBeUndefined();
+    } finally {
+      clock.mockRestore();
+    }
+  });
+  it("keeps student and teacher reports in sync from a lapse through recovery and correction", async () => {
+    const { ctx, tables } = fixture();
+    const clock = vi.spyOn(Date, "now").mockReturnValue(now);
+    try {
+      const read = async (teacherId?: string) =>
+        (await get(ctx, { ...request, teacherId, now: Date.now() })).skills[0];
+      for (let ordinal = 1; ordinal <= 8; ordinal++) {
+        const correct = ordinal !== 1 && ordinal !== 5;
+        const expected = buildSkillReview(nodeId, ordinal);
+        expect((await read()).question).toMatchObject({ ordinal, prompt: expected.prompt });
+        const attempt = {
+          ...submission,
+          ordinal,
+          choice: (expected.correctIndex + Number(!correct)) % 4,
+        };
+        const outcome = await answer(ctx, attempt);
+        expect(outcome.correct).toBe(correct);
+        expect(await answer(ctx, attempt)).toEqual(outcome);
+        const row = await read();
+        expect(row.history).toHaveLength(ordinal);
+        expect(row.status).toBe(ordinal % 4 === 0 ? "mastered" : "practicing");
+        expect(row.retention).toBe(correct ? 1 : null);
+        expect(await read("teacher")).toMatchObject({
+          status: row.status,
+          history: row.history,
+          dueAt: row.dueAt,
+          retention: row.retention,
+        });
+        clock.mockReturnValue(row.dueAt - 1);
+        expect((await read()).question).toBeUndefined();
+        if (correct) expect((await read()).retention).toBeLessThan(1);
+        clock.mockReturnValue(row.dueAt);
+        expect((await read()).status).toBe("due");
+      }
+      tables.activity_submissions[0].gradedAt = Date.now();
+      clock.mockReturnValue(Date.now() + 1);
+      expect(await read()).toMatchObject({
+        question: { ordinal: 9 },
+        history: [],
+        retention: null,
+      });
+      expect(await read("teacher")).toMatchObject({
+        status: "introduced",
+        history: [],
+        dueAt: null,
+      });
+      expect(tables.learning_evidence.filter((r) => r.origin === "mastery_advantage")).toHaveLength(
+        8,
+      );
+    } finally {
+      clock.mockRestore();
+    }
+  });
   it("enforces due times, replays earlier saved answers and restarts history after correction", async () => {
     const { ctx, tables } = fixture();
     const clock = vi.spyOn(Date, "now").mockReturnValue(now);

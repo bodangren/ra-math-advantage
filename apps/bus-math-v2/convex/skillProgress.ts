@@ -237,6 +237,22 @@ async function classwork(
   };
 }
 
+async function savedCheck(
+  ctx: QueryCtx,
+  studentId: ProfileId,
+  key: string,
+  ordinal: number,
+  submissionId: Id<"activity_submissions">,
+) {
+  const saved = await ctx.db.get(submissionId);
+  if (
+    saved?.userId === studentId &&
+    saved.stableActivityId === key &&
+    saved.attemptOrdinal === ordinal
+  )
+    return saved;
+}
+
 async function loadUnit(
   ctx: QueryCtx,
   studentId: ProfileId,
@@ -327,6 +343,7 @@ const progressValidator = v.object({
   ),
   dueAt: v.union(v.number(), v.null()),
   retention: v.union(v.number(), v.null()),
+  remediation: v.optional(v.string()),
   history: v.array(v.object({ at: v.number(), correct: v.boolean() })),
   question: v.optional(
     v.object({ ordinal: v.number(), prompt: v.string(), choices: v.array(v.string()) }),
@@ -357,15 +374,32 @@ export const getSkillProgress = internalQuery({
       : await workbookEnrollmentStart(ctx, undefined, studentId, now);
     const allow = enabled && !teacherId && enrollment !== null;
     const records = await loadUnit(ctx, studentId, unit, now, enrollment ?? 0, teacherId);
-    return {
-      enabled,
-      skills: records.map(({ progress, ordinal, available }) => {
+    const skills = await Promise.all(
+      records.map(async ({ progress, ordinal, available, latest }) => {
         if (!enabled) delete progress.teachingVersion;
+        // Show the saved explanation only between the missed check and the next independent task.
+        if (
+          progress.status === "practicing" &&
+          latest?.submissionId &&
+          latest.mode === "independent_practice" &&
+          latest.gradedEvidence?.isCorrect === false &&
+          latest.occurredAt === progress.history.at(-1)?.at
+        ) {
+          const saved = await savedCheck(
+            ctx,
+            studentId,
+            reviewKey(progress.nodeId),
+            ordinal - 1,
+            latest.submissionId,
+          );
+          if (saved?.feedback) progress.remediation = saved.feedback;
+        }
         if (!allow || !available) return progress;
         const { prompt, choices } = buildSkillReview(progress.nodeId, ordinal);
         return { ...progress, question: { prompt, choices, ordinal } };
       }),
-    };
+    );
+    return { enabled, skills };
   },
 });
 
@@ -419,12 +453,8 @@ export const recordSkillReview = internalMutation({
         receipt.gradedEvidence?.isCorrect === undefined
       )
         return null;
-      const saved = await ctx.db.get(receipt.submissionId);
-      return saved?.userId === studentId &&
-        saved.stableActivityId === key &&
-        saved.attemptOrdinal === ordinal &&
-        saved.submissionData.answers.choice === choice &&
-        saved.feedback
+      const saved = await savedCheck(ctx, studentId, key, ordinal, receipt.submissionId);
+      return saved?.submissionData.answers.choice === choice && saved.feedback
         ? { correct: receipt.gradedEvidence.isCorrect, explanation: saved.feedback }
         : null;
     }
