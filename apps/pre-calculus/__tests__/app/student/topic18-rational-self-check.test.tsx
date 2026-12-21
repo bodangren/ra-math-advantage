@@ -210,3 +210,42 @@ describe("Topic 1.8 rational zeros self-check", () => {
     expect(screen.queryByRole("heading", { name: "Rational zeros self-check" })).toBeNull();
   });
 });
+
+it.each(["chosen", "full", "new", "changed", "edition", "duplicate", "no choice"])(
+  "checks the written suggestion against the latest matching work (%s)",
+  async (change) => {
+    const { writtenChecks } = await import("@/lib/written-checks");
+    const { writtenPrompt } = await import("@/lib/lesson-source");
+    const practice = writtenChecks["4.1"];
+    const phase = {
+      ...independent,
+      _id: "exit",
+      title: "Reflection",
+      canReviewRationalZeros: false,
+      sections: [
+        {
+          _id: "text",
+          sectionType: "text",
+          content: { markdown: change === "changed" ? "Other" : writtenPrompt("4.1") },
+        },
+      ],
+      responses: [
+        ...(change === "new" ? [{ _id: "new", response: "New" }] : []),
+        {
+          ...review,
+          score: change === "full" ? 4 : 1,
+          writtenReview: change === "no choice" ? undefined : practice.title,
+        },
+      ],
+    };
+    mocks.query.mockResolvedValue({
+      title: "Parametric functions",
+      version: change === "edition" ? 0 : practice.version,
+      phases: change === "duplicate" ? [phase, { ...phase, _id: "extra" }] : [phase],
+    });
+    const view = render(await LessonPage({ params: Promise.resolve({ topic: "4.1" }) }));
+    expect(!!within(view.container).queryByText(/Your teacher recommends/)).toBe(
+      change === "chosen",
+    );
+  },
+);

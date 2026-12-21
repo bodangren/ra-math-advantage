@@ -238,6 +238,7 @@ export default defineSchema({
     phaseId: v.id("phase_versions"),
     response: v.string(),
     rationalReview,
+    writtenReview: v.optional(v.string()),
     createdAt: v.number(),
     score: v.optional(v.number()),
     maxScore: v.optional(v.number()),

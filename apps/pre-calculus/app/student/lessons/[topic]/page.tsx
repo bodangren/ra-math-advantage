@@ -13,6 +13,8 @@ import { Topic18RationalSelfCheck } from "@/components/student/Topic18RationalSe
 import { Topic38TangentSelfCheck } from "@/components/student/Topic38TangentSelfCheck";
 import { LessonResponse } from "@/components/course/LessonResponse";
 import { LessonChecks } from "@math-platform/lesson-renderer/components";
+import { writtenPrompt } from "@/lib/lesson-source";
+import { writtenChecks, phaseTitleFor } from "@/lib/written-checks";
 import { lessonChecks } from "@/lib/lesson-checks";
 import type { IntervalClassificationProps } from "@math-platform/math-content/schemas";
 
@@ -23,6 +25,7 @@ type ResponseRow = {
   maxScore?: number;
   feedback?: string;
   rationalReview?: unknown;
+  writtenReview?: string;
 };
 type Phase = {
   _id: string;
@@ -48,7 +51,7 @@ export default async function LessonPage({ params }: { params: Promise<{ topic: 
       learnerId: claims.sub,
       unit,
       topic: number,
-    }) as Promise<{ title: string; phases: Phase[] } | null>,
+    }) as Promise<{ title: string; version: number; phases: Phase[] } | null>,
     selectedTopic
       ? fetchInternalQuery(internal.activities.getApprovedTopic11WorkedSource, {})
       : Promise.resolve(null),
@@ -65,6 +68,33 @@ export default async function LessonPage({ params }: { params: Promise<{ topic: 
       : Promise.resolve(null),
   ]);
   if (!lesson) notFound();
+  const id = `${unit}.${number}`;
+  const optional = lessonChecks[id] ?? [];
+  const check = writtenChecks[id];
+  const candidates = check
+    ? lesson.phases.filter((p) => p.title === phaseTitleFor(check.target))
+    : [];
+  const phase = candidates.length === 1 ? candidates[0] : undefined;
+  const current =
+    check &&
+    lesson.version === check.version &&
+    phase &&
+    phase.sections.length === 1 &&
+    phase.sections[0].sectionType === "text" &&
+    phase.sections[0].content.markdown === writtenPrompt(id);
+  const latest = phase?.responses[0];
+  const recommendation =
+    current &&
+    latest?.writtenReview === check.title &&
+    latest.response.trim() &&
+    latest.score !== undefined &&
+    latest.maxScore !== undefined &&
+    Number.isFinite(latest.score) &&
+    Number.isFinite(latest.maxScore) &&
+    latest.score >= 0 &&
+    latest.score < latest.maxScore
+      ? { index: optional.length, target: check.target, returnId: "phase-" + phase._id }
+      : undefined;
   return (
     <main className="max-w-4xl mx-auto p-6">
       <Link href="/student/lessons" className="underline">
@@ -74,7 +104,11 @@ export default async function LessonPage({ params }: { params: Promise<{ topic: 
         {topic} {lesson.title}
       </h1>
       {unit === 4 && <p>Unit 4 is not assessed on the AP Exam.</p>}
-      <LessonChecks checks={lessonChecks[`${unit}.${number}`]} returnId={lessonAnchor} />
+      <LessonChecks
+        checks={current ? [...optional, check] : optional}
+        recommendation={recommendation}
+        returnId={lessonAnchor}
+      />
       {tangentLessonAnchor && <Topic38TangentSelfCheck lessonAnchor={tangentLessonAnchor} />}
       <nav
         id={lessonAnchor}

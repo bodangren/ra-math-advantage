@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { requireTeacherRequestClaims } from "@/lib/auth/server";
 import { fetchInternalMutation, internal } from "@/lib/convex/server";
+import { writtenPrompt } from "@/lib/lesson-source";
 import { z } from "zod";
 const schema = z.discriminatedUnion("action", [
   z.object({
@@ -32,9 +33,17 @@ const schema = z.discriminatedUnion("action", [
       score: z.number().min(0),
       maxScore: z.number().positive(),
       feedback: z.string().max(5000),
+      writtenReview: z
+        .string()
+        .regex(/^[1-4]\.\d{1,2}$/)
+        .optional(),
       rationalReview: z.enum(["restrictions", "cancellation", "zeros"]).optional(),
     })
-    .refine((grade) => grade.rationalReview === undefined || grade.score < grade.maxScore),
+    .refine(
+      (grade) =>
+        (!grade.rationalReview && !grade.writtenReview) ||
+        (grade.score < grade.maxScore && !(grade.rationalReview && grade.writtenReview)),
+    ),
   z
     .object({
       action: z.literal("recordTopic11Exposure"),
@@ -105,6 +114,17 @@ export async function POST(request: Request) {
       if (!safeResult.success || "accepted" in safeResult.data)
         throw new Error("Invalid Topic 1.1 exposure");
       return NextResponse.json({ delivery: safeResult.data.delivery });
+    }
+    if (requestData.action === "gradeResponse" && requestData.writtenReview) {
+      const { action, writtenReview: topic, ...grade } = requestData;
+      const prompt = writtenPrompt(topic);
+      if (!prompt) return NextResponse.json({ error: "Invalid review" }, { status: 400 });
+      await fetchInternalMutation(internal.course[action], {
+        ...grade,
+        teacherId: claims.sub,
+        writtenReview: { topic, prompt },
+      });
+      return NextResponse.json({ ok: true });
     }
     const { action, ...args } = requestData;
     await fetchInternalMutation(internal.course[action], { ...args, teacherId: claims.sub });

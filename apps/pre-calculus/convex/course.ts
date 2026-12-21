@@ -6,7 +6,8 @@ import {
   type QueryCtx,
   type MutationCtx,
 } from "./_generated/server";
-import type { Id } from "./_generated/dataModel";
+import { phaseTitleFor, writtenChecks } from "../lib/written-checks";
+import type { Doc, Id } from "./_generated/dataModel";
 import { rationalReview } from "./schema";
 import { lesson1_8Version, topic18IndependentMarkdown } from "./seed/seed_lesson_1_8";
 import {
@@ -289,6 +290,57 @@ async function currentRationalPhase(ctx: QueryCtx | MutationCtx) {
     : null;
 }
 
+async function currentWrittenWork(
+  ctx: QueryCtx | MutationCtx,
+  row: Doc<"lesson_responses">,
+  phase: Doc<"phase_versions"> | null,
+  version: Doc<"lesson_versions"> | null,
+  lesson: Doc<"lessons"> | null,
+  sections: Doc<"phase_sections">[],
+) {
+  if (!phase || !version || !lesson || !validWrittenResponse(row.response)) return null;
+  const topic = `${lesson.unitNumber}.${lesson.orderIndex}`;
+  const check = writtenChecks[topic];
+  if (!check || check.version !== version.version || phase.title !== phaseTitleFor(check.target))
+    return null;
+  const number =
+    phase.title === "Guided Practice" ? 5 : phase.title === "Independent Practice" ? 6 : 7;
+  const [section] = sections;
+  if (
+    phase.phaseNumber !== number ||
+    phase.phaseType !== phase.title.toLowerCase().replace(" ", "_") ||
+    sections.length !== 1 ||
+    section.sectionType !== "text" ||
+    section.sequenceOrder !== 1 ||
+    typeof section.content?.markdown !== "string" ||
+    !section.content.markdown.trim()
+  )
+    return null;
+  const current = await publishedVersion(ctx, lesson._id);
+  if (current?._id !== version._id) return null;
+  const matching = await ctx.db
+    .query("phase_versions")
+    .withIndex("by_lesson_version_and_phase", (q) => q.eq("lessonVersionId", version._id))
+    .take(20);
+  if (
+    matching.length === 20 ||
+    matching.some(
+      (p) => p._id !== phase._id && (p.title === phase.title || p.phaseNumber === number),
+    )
+  )
+    return null;
+  const latest = await ctx.db
+    .query("lesson_responses")
+    .withIndex("by_learner_and_phase", (q) =>
+      q.eq("learnerId", row.learnerId).eq("phaseId", row.phaseId),
+    )
+    .order("desc")
+    .first();
+  return latest?._id === row._id
+    ? { topic, title: check.title, prompt: section.content.markdown as string }
+    : null;
+}
+
 export const getLessons = internalQuery({
   args: { learnerId: v.id("profiles") },
   returns: v.any(),
@@ -337,6 +389,7 @@ export const getLesson = internalQuery({
     return {
       title: version.title ?? lesson.title,
       topic: `${unit}.${topic}`,
+      version: version.version,
       phases: await Promise.all(
         phases.map(async (phase) => ({
           ...phase,
@@ -466,6 +519,8 @@ export const getTeacherResponses = internalQuery({
         maxScore: v.optional(v.number()),
         feedback: v.optional(v.string()),
         canReviewRationalZeros: v.optional(v.boolean()),
+        canReviewWritten: v.optional(v.boolean()),
+        writtenReview: v.optional(v.string()),
         rationalReview,
       }),
     ),
@@ -529,6 +584,10 @@ export const getTeacherResponses = internalQuery({
             score: row.score,
             maxScore: row.maxScore,
             feedback: row.feedback,
+            ...((await currentWrittenWork(ctx, row, phase, version, lesson, sections)) && {
+              canReviewWritten: true,
+              writtenReview: row.writtenReview,
+            }),
             ...(row._id === newestReview?._id &&
               validWrittenResponse(row.response) && {
                 canReviewRationalZeros: true,
@@ -702,10 +761,14 @@ export const gradeResponse = internalMutation({
     score: v.number(),
     maxScore: v.number(),
     feedback: v.string(),
+    writtenReview: v.optional(v.object({ topic: v.string(), prompt: v.string() })),
     rationalReview,
   },
   returns: v.null(),
-  handler: async (ctx, { teacherId, responseId, score, maxScore, feedback, rationalReview }) => {
+  handler: async (
+    ctx,
+    { teacherId, responseId, score, maxScore, feedback, rationalReview, writtenReview },
+  ) => {
     const response = await ctx.db.get("lesson_responses", responseId);
     if (!response) throw new Error("Response not found");
     await requireResponseAccess(ctx, teacherId, response.learnerId);
@@ -718,6 +781,21 @@ export const gradeResponse = internalMutation({
       feedback.length > 5000
     )
       throw new Error("Invalid grade");
+    let suggestion: string | undefined;
+    if (writtenReview !== undefined) {
+      if (score === maxScore || rationalReview !== undefined) throw new Error("Invalid review");
+      const phase = await ctx.db.get("phase_versions", response.phaseId);
+      const version = phase ? await ctx.db.get("lesson_versions", phase.lessonVersionId) : null;
+      const lesson = version ? await ctx.db.get("lessons", version.lessonId) : null;
+      const sections = await ctx.db
+        .query("phase_sections")
+        .withIndex("by_phase_version_and_sequence", (q) => q.eq("phaseVersionId", response.phaseId))
+        .take(2);
+      const source = await currentWrittenWork(ctx, response, phase, version, lesson, sections);
+      if (!source || source.topic !== writtenReview.topic || source.prompt !== writtenReview.prompt)
+        throw new Error("Invalid review");
+      suggestion = source.title;
+    }
     if (rationalReview !== undefined) {
       if (
         score === maxScore ||
@@ -735,6 +813,7 @@ export const gradeResponse = internalMutation({
       if (newest?._id !== responseId) throw new Error("Review the latest response");
     }
     await ctx.db.patch(responseId, {
+      writtenReview: suggestion,
       rationalReview,
       score,
       maxScore,

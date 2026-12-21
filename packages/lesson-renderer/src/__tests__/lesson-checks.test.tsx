@@ -142,3 +142,29 @@ it("keeps two checks independent and resets on a new lesson", () => {
   view.rerender(<LessonChecks checks={undefined} returnId="lesson" />);
   expect(view.container.textContent).toBe("");
 });
+
+it("opens only the selected step and returns to its assigned phase", () => {
+  const other = { ...check, title: "Other", entry: question("Other entry") };
+  render(
+    <LessonChecks
+      checks={[other, check]}
+      returnId="lesson"
+      recommendation={{ index: 1, target: "exit ticket", returnId: "phase-exit" }}
+    />,
+  );
+  expect(screen.getByText("Other").closest("details")?.open).toBe(false);
+  expect(screen.getByText(/Your teacher recommends/).closest("details")?.open).toBe(true);
+  expect(screen.getByText(/Your teacher recommends/).textContent).toContain("exit ticket");
+  const selected = within(screen.getByText(/Your teacher recommends/).closest("details")!);
+  for (const [prompt, answer] of [
+    [check.step.prompt, "A"],
+    [check.retry.prompt, "B"],
+    [check.returnTask.prompt, "B"],
+  ]) {
+    expect(selected.getByRole("group", { name: prompt })).toBeTruthy();
+    fireEvent.click(selected.getByRole("radio", { name: answer }));
+    fireEvent.click(selected.getByRole("button", { name: "Check answer" }));
+    if (prompt !== check.returnTask.prompt) fireEvent.click(selected.getByRole("button"));
+  }
+  expect(selected.getByRole("link").getAttribute("href")).toBe("#phase-exit");
+});

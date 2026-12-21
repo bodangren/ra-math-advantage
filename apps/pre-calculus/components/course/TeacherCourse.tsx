@@ -110,19 +110,26 @@ function ActionForm({ action, children }: { action: string; children: React.Reac
 }
 export function ResponseGradeForm({
   response,
+  practice,
 }: {
+  practice?: { topic: string; target: string; title: string };
   response: {
     _id: string;
     score?: number;
     maxScore?: number;
     feedback?: string;
     canReviewRationalZeros?: boolean;
+    writtenReview?: string;
     rationalReview?: "restrictions" | "cancellation" | "zeros";
   };
 }) {
   const [score, setScore] = useState(String(response.score ?? ""));
   const [maxScore, setMaxScore] = useState(String(response.maxScore ?? 4));
-  const [review, setReview] = useState<string>(response.rationalReview ?? "");
+  const [review, setReview] = useState<string>(
+    practice && response.writtenReview === practice.title
+      ? practice.topic
+      : (response.rationalReview ?? ""),
+  );
   const partial = score !== "" && Number(score) >= 0 && Number(score) < Number(maxScore);
 
   return (
@@ -162,6 +169,26 @@ export function ResponseGradeForm({
           required
         />
       </label>
+      {practice && (
+        <div>
+          <label className="flex gap-2 items-start">
+            <input
+              type="checkbox"
+              name="writtenReview"
+              value={practice.topic}
+              disabled={!partial}
+              checked={partial && review === practice.topic}
+              onChange={(event) => setReview(event.target.checked ? practice.topic : "")}
+              aria-describedby={response._id + "-step"}
+            />
+            Recommend “{practice.title}” for the {practice.target}.
+          </label>
+          <p id={response._id + "-step"}>
+            Select this only if the work shows the error in the teacher key. The practice does not
+            change the grade.
+          </p>
+        </div>
+      )}
       {response.canReviewRationalZeros === true && (
         <div>
           <label>

@@ -1,17 +1,13 @@
 /// <reference types="vite/client" />
 
+import { originalPrompt } from "@/lib/lesson-source";
+
 // Only the authorized teacher page imports these source files.
 const guides = import.meta.glob<string>("../../../../curriculum/topics/unit-*-topic-*.md", {
   query: "?raw",
   import: "default",
   eager: true,
 });
-const lessons = import.meta.glob<string>("../../../../curriculum/modules/*/lesson-*/lesson.md", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-});
-
 export function teacherKey(row: {
   topic: string | null;
   version: number | null;
@@ -27,12 +23,7 @@ export function teacherKey(row: {
     /## Lesson answers\n\nUse these answers only for \[Version (\d+)\]\(\.\.\/([^)]+)\)/,
   );
   if (!link || Number(link[1]) !== row.version) return null;
-  const lesson = lessons[base + link[2]];
-  if (!lesson || !lesson.includes("\nTopic: " + row.topic + "\n")) return null;
-  const original = lesson
-    .split("## " + row.phaseTitle + "\n\n### Section: text\n\n")[1]
-    ?.split("\n## ")[0]
-    .trim();
+  const original = originalPrompt(row.topic, row.phaseTitle, link[2]);
   if (!original || original !== row.prompts[0]) return null;
   const answers = guide.split("## Lesson answers")[1].split(/^## .+\n/gm);
   const solution = answers[1 + phase]?.trim();

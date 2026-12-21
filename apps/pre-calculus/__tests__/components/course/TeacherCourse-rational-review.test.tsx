@@ -105,3 +105,23 @@ it.each([
     expect(await send()).toEqual({ ...grade, score, maxScore });
   },
 );
+
+it("requires an explicit choice and clears it at full credit", async () => {
+  const send = vi.fn().mockResolvedValue(Response.json({ ok: true }));
+  vi.stubGlobal("fetch", send);
+  const view = render(
+    <ResponseGradeForm
+      response={{ _id: "new", score: 1, maxScore: 4 }}
+      practice={{ topic: "4.1", target: "exit ticket", title: "Restrict the domain" }}
+    />,
+  );
+  const box = within(view.container).getByRole("checkbox", { name: /exit ticket/ });
+  expect(box).not.toBeChecked();
+  fireEvent.click(box);
+  fireEvent.click(within(view.container).getByRole("button", { name: "Save" }));
+  await waitFor(() => expect(send).toHaveBeenCalled());
+  expect(JSON.parse(send.mock.lastCall![1].body).writtenReview).toEqual("4.1");
+  fireEvent.change(within(view.container).getByLabelText("Score"), { target: { value: "4" } });
+  expect(box).toBeDisabled();
+  expect(box).not.toBeChecked();
+});

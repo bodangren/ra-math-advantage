@@ -47,3 +47,21 @@ it.each([
   expect((await request(fields)).status).toBe(400);
   expect(mocks.mutate).not.toHaveBeenCalled();
 });
+
+it("gets the original exit ticket from the lesson on the server", async () => {
+  expect((await request({ writtenReview: "4.1", prompt: "edited" })).status).toBe(200);
+  expect(mocks.mutate).toHaveBeenCalledWith("gradeResponse", {
+    ...grade,
+    teacherId: "teacher",
+    writtenReview: { topic: "4.1", prompt: expect.stringContaining("Exit Ticket") },
+  });
+});
+it.each([
+  { writtenReview: "1.8" },
+  { writtenReview: "1.99" },
+  { writtenReview: "4.1", score: 3 },
+  { writtenReview: "4.1", rationalReview: "zeros" },
+])("rejects incompatible suggestions", async (fields) => {
+  expect((await request(fields)).status).toBe(400);
+  expect(mocks.mutate).not.toHaveBeenCalled();
+});

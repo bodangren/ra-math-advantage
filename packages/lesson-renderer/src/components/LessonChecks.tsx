@@ -29,7 +29,9 @@ function Check({
   check,
   returnId,
   number,
+  target,
 }: {
+  target?: string;
   check: LessonCheck;
   returnId: string;
   number: number;
@@ -37,10 +39,13 @@ function Check({
   const name = useId();
   const prompt = useRef<HTMLLegendElement>(null);
   const feedback = useRef<HTMLDivElement>(null);
-  const [stage, setStage] = useState<keyof typeof stages>("entry");
+  const [stage, setStage] = useState<keyof typeof stages>(target ? "step" : "entry");
   const [choice, setChoice] = useState("");
   const [checked, setChecked] = useState(false);
-  const [review, setReview] = useState<"entry" | "returnTask" | "requested">();
+  const [review, setReview] = useState<"entry" | "returnTask" | "requested" | undefined>(
+    target ? "requested" : undefined,
+  );
+  const previousStage = useRef(stage);
   const question = check[stage];
   const correct = choice === question.answer;
   const earlier = stage === "step" || stage === "retry";
@@ -56,7 +61,8 @@ function Check({
 
   useEffect(() => {
     if (checked) feedback.current?.focus();
-    else if (stage !== "entry") prompt.current?.focus();
+    else if (stage !== previousStage.current) prompt.current?.focus();
+    previousStage.current = stage;
   }, [checked, stage]);
 
   function advance() {
@@ -68,11 +74,21 @@ function Check({
   }
 
   return (
-    <details className="my-3 rounded-lg border p-4 [overflow-wrap:anywhere]">
+    <details
+      open={target ? true : undefined}
+      className="my-3 rounded-lg border p-4 [overflow-wrap:anywhere]"
+    >
       <summary id={`optional-practice-${number}`} className="cursor-pointer py-1 font-semibold">
+        {target && "Teacher recommendation · "}
         {check.title}
       </summary>
       <div className="mt-3 space-y-3">
+        {target && (
+          <p>
+            Your teacher recommends this step. Then try a new problem and return to{" "}
+            {target === "exit ticket" ? "the exit ticket" : target}.
+          </p>
+        )}
         <p>The app does not save these answers or change your grade.</p>
         <div id={name}>
           <p className="font-semibold">{stages[stage]}</p>
@@ -153,14 +169,31 @@ function Check({
   );
 }
 
-export function LessonChecks({ checks, returnId }: { checks?: LessonCheck[]; returnId: string }) {
+export function LessonChecks({
+  checks,
+  returnId,
+  recommendation,
+}: {
+  checks?: LessonCheck[];
+  returnId: string;
+  recommendation?: { index: number; target: string; returnId: string };
+}) {
   if (!checks?.length) return null;
   return (
     <section id="optional-practice" tabIndex={-1} aria-label="Optional practice" className="my-5">
       <h2 className="text-lg font-semibold">Optional practice</h2>
-      {checks.map((check, index) => (
-        <Check number={index + 1} key={check.entry.prompt} check={check} returnId={returnId} />
-      ))}
+      {checks.map((check, index) => {
+        const selected = recommendation?.index === index ? recommendation : undefined;
+        return (
+          <Check
+            number={index + 1}
+            key={check.entry.prompt + (selected?.returnId ?? "")}
+            check={check}
+            target={selected?.target}
+            returnId={selected?.returnId ?? returnId}
+          />
+        );
+      })}
     </section>
   );
 }

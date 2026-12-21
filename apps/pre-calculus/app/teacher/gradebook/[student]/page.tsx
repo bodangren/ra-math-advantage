@@ -4,6 +4,7 @@ import { LessonMarkdownRenderer } from "@math-platform/lesson-renderer";
 import { ResponseGradeForm } from "@/components/course/TeacherCourse";
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
+import { writtenChecks } from "@/lib/written-checks";
 import { teacherKey } from "./teacherKey";
 
 function utcTime(value: number) {
@@ -64,6 +65,10 @@ export default async function TeacherResponses({
           )}
           {result.page.map((row) => {
             const key = teacherKey(row);
+            const check =
+              row.topic && row.canReviewWritten && key?.includes("### Prerequisite check")
+                ? writtenChecks[row.topic]
+                : undefined;
             const submitted = utcTime(row.createdAt);
             const graded =
               submitted && row.gradedAt !== undefined && row.gradedAt >= row.createdAt
@@ -143,7 +148,14 @@ export default async function TeacherResponses({
                       </label>
                     </details>
                   )}
-                <ResponseGradeForm response={row} />
+                <ResponseGradeForm
+                  response={row}
+                  practice={
+                    check && row.topic
+                      ? { topic: row.topic, target: check.target, title: check.title }
+                      : undefined
+                  }
+                />
               </article>
             );
           })}
