@@ -14,6 +14,22 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `f645646` has 976 skills, 1,155 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
+### Several errors in one IM3 submission on 22 December
+
+A student can miss two operations on one problem. An early mistake can also cause several wrong answers. The [grade reader](../../../apps/integrated-math-3/convex/lib/lesson_review.ts) starts with the first missed step in the solution. It offers each additional question once. It skips correct steps. The [rules for individual errors](#im3-checks-for-individual-errors-on-21-december) still apply.
+
+- **Lesson 8.4, Example 2.** A student interchanges two prize probabilities and gives an incorrect mean. Check how the student counts favorable tokens. After a correct answer or two attempts, select **Check another step** for the expected value if the student still needs help. Check how the student weights each prize. Ask the student to complete the paper problems and explain the original work.
+- **Lesson 4.2, Example 5.** A student misses one composition and both domains. Check the order of composition first. On the new problem, open **Find the allowed inputs** if needed. Check whether the variable occurs in the denominator. Return to the new problem. The app retains the answers already entered on that problem.
+- **Teacher review.** Open the submission or the dated practice history. Use **Other steps to check** or **Check another step** to inspect the remaining suggestions. Ask the student to show the work. If a correction resolves later errors, skip those checks. Use a fresh independent task before a decision on credit.
+
+Students can omit the extra checks. Each check has its own hint. The app saves the original answers, marks and score. It does not save the optional answers. The checks do not change a grade, a standard decision or course placement. Teachers still grade written explanations. See the [January grading scope](#grading-and-evidence-dates-on-21-december).
+
+**Local verification.** The first tests reproduced the missing second check. The [scored field tests](../../../apps/integrated-math-3/__tests__/convex/independent-step-check.test.ts) cover all 1,354 fields on 172 tasks with paper practice. The other 29 tasks have 282 fields. A separate local check compared all 8,308 possible pairs of missed fields within the 201 assignments with the checks for each field alone. In 813 pairs the two fields use the same question. The app showed it once. Across 199 assignments more than one distinct question is possible.
+
+Signed-in local student and teacher checks passed for both examples. Both scores stayed at 2/5 after help and reload. We verified the hint, keyboard access, phone and desktop layouts and teacher guidance. The first full test run found two outdated expectations. Lesson 1.1 has a third rate question. Lesson 3.2 has a factoring question. The [lesson page test](../../../apps/integrated-math-3/__tests__/app/student/lesson-saved-activity.test.tsx) now checks the titles and order of all 25 activities in 18 lessons and the absence of checks in Lesson 1.2.
+
+The full IM3 run passed 8,222 tests in 669 files. Two algebraic equivalence tests and three viewport tests remain skipped. Ten selected teacher report tests passed. They included the 12 course-specific MAP Growth area comparisons with test cases. Formatting, lint, type checks, builds and Measure Doctor passed. These checks used an isolated copy. School verification and the review of 98 draft prerequisites remain open.
+
 ### Shared skills on 22 December
 
 Use **Shared skills** in the [teacher report](../../../outputs/hs-curriculum-review.html#shared-39) to check work across courses. The candidate has 77 skills that appear in two courses. Only 21 have a direct placement in both courses. At least one course has a more limited role for each of the other 56 skills. A placement describes the curriculum. Check the actual work before you recommend acceleration.
