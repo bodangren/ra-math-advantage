@@ -14,6 +14,26 @@ The [student checks](#student-checks-on-21-december) now cover the 34 prerequisi
 
 The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `d1c348b` has 976 skills, 1,152 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
+### AP written recommendations on 21 December
+
+In Advanced Placement (AP) Precalculus, teachers can now recommend a specific earlier step in all 58 instructional topics. Topic 1.8 keeps the three choices for rational functions. The other 57 topics each have one [new check](../../../apps/pre-calculus/lib/written-checks.ts). These checks cover 49 Independent Practice problems, four Guided Practice problems and four exit tickets. Each check has four questions.
+
+1. Open **Gradebook**. Select a student. Open **Written responses**.
+2. Open **Teacher key**. Compare the latest answer with the error in **Prerequisite check**. A low score alone cannot identify the error.
+3. Enter the score. Select **Recommend** only if the work shows that error. Save the grade. Clear the selection if the work no longer shows the error. A full score clears the selection.
+4. Ask the student to open the lesson. The recommended check opens at the earlier step. If the student misses it, the app shows an explanation and offers another question.
+5. Ask the student to try the new problem. Select **Return to the lesson** to go back to the original assignment. Check the written work separately.
+
+For example, a student in Topic 4.8 might use the dot product as the cosine. Check whether the student can find the product of the vector lengths. Then ask for the ratio and the angle with different vectors.
+
+The student can also enter practice directly. The app does not save optional answers or assign credit for them. A new submission replaces the recommendation in the student view. A changed question or a different edition cannot use the old recommendation.
+
+**Verification.** The [response tests](../../../apps/pre-calculus/__tests__/convex/course-written-review.test.ts) use each of the 57 lesson editions. The signed-in local checks covered Topics 1.1, 1.12, 1.14, 2.6, 3.8, 4.5, 4.8 and 4.12. They included a missed step, a retry, a new problem, a return to the original assignment and a full-credit regrade. The first Topic 1.1 run timed out at the answer button. The repeat passed after the page finished loading.
+
+The isolated copy passed 6,918 AP tests and 12 shared tests. One inventory test skipped the missing local Passwater files. Formatting, lint, type checks, builds and Measure Doctor passed.
+
+**January release limits.** These checks used local accounts. Verify the school deployment, class access and student identity across courses. Review the 98 draft prerequisites, including the 29 that start in an earlier course. Confirm equivalent skills before transferring credit. Confirm the school test versions and instructional areas before using matched MAP Growth results. The [math evaluation plan](../../archive/openrouter-sdk-ai-layer_20261114/spec.md#follow-up-work) reserves artificial intelligence grading for a later evaluation with real work that teachers have scored. Teachers still grade written explanations.
+
 ### AP teacher guides and scheduled work on 21 December
 
 In Advanced Placement (AP) Precalculus, open **Gradebook**. Select a student and open **Written responses**. Select **Teacher key** on an Independent Practice response. **Objectives for this work** shows the objective code, the skill, an example and a problem. Use the numbers in the student lesson. A worksheet can use different numbers.
