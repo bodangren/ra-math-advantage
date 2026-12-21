@@ -355,9 +355,9 @@
     "criteria": "Check the reciprocal, both signs, both restrictions and the substitution. Subtracting 1 instead of −1 gives the wrong power of b.\n\nRequire the value 1 and the nonzero base condition. The excluded input must be −4."
   },
   "module-10-lesson-4": {
-    "prompt": "Write 32^(3/5) and 16^(3/4) in radical form. Evaluate each one. Explain why the results agree.",
-    "solution": "The expressions are (⁵√32)³ and (⁴√16)³. The fifth root of 32 is 2 and the positive fourth root of 16 is 2. Both expressions give 2³ = 8. The denominator specifies the root and the numerator specifies the power.",
-    "criteria": "Require both radical forms and the reason the values agree. Check for an exchange of the root index and the power."
+    "prompt": "Write 32^(3/5) and 16^(3/4) in radical form. Evaluate each one. Explain why the results agree.\n\nA closed cube has volume V = 343 cm³. Write its surface area as a power of V times a constant. Explain the exponent. Find the area with units.",
+    "solution": "The expressions are (⁵√32)³ and (⁴√16)³. The fifth root of 32 is 2 and the positive fourth root of 16 is 2. Both expressions give 2³ = 8. The denominator specifies the root and the numerator specifies the power.\n\nThe side length is V^(1/3). Each square face has area V^(2/3). The six faces have area 6V^(2/3). The cube root of 343 is 7. The area is 6 × 7² = 294 cm².",
+    "criteria": "Require both radical forms and the reason the values agree. Check for an exchange of the root index and the power. Require a model with all six faces, an explanation of the exponent and square units. A radical conversion alone does not show the model."
   },
   "module-10-lesson-5": {
     "prompt": "Simplify √12 · √18 and √150 / √5. Show the product and quotient rules. Explain why the remaining radicals cannot be simplified further.",

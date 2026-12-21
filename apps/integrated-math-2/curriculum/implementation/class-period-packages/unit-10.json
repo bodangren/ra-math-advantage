@@ -175,7 +175,7 @@
         },
         "independentPractice": {
           "sourceLesson": "module-10-lesson-4",
-          "prompt": "Write 32^(3/5) and 16^(3/4) in radical form. Evaluate each one. Explain why the results agree."
+          "prompt": "Write 32^(3/5) and 16^(3/4) in radical form. Evaluate each one. Explain why the results agree.\n\nA closed cube has volume V = 343 cm³. Write its surface area as a power of V times a constant. Explain the exponent. Find the area with units."
         },
         "assessment": {
           "questionId": "module-10-lesson-4",

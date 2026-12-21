@@ -59,3 +59,11 @@ it.each([
     expect(criteria).toContain("common binomial");
   },
 );
+
+it("uses a rational exponent to model a cube instead of only converting radicals", () => {
+  const { prompt, solution, criteria } = paper["module-10-lesson-4"];
+  expect(prompt).toContain("343 cm³");
+  expect(solution).toContain("6V^(2/3)");
+  expect(solution).toContain("294 cm²");
+  expect(criteria).toContain("square units");
+});
