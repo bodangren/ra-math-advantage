@@ -394,6 +394,8 @@ it("isolates the second problem family and gives teachers the exact missed step"
   const submission = {
     ...attempt(table, 100, 1, 2, "transfer.v1"),
     transferReview: {
+      row: 858,
+      missed: ["rate2"],
       title: "Rates over unequal intervals",
       prompt: "Compare rates.",
       attempt: 2,
@@ -405,6 +407,9 @@ it("isolates the second problem family and gives teachers the exact missed step"
   };
   show([submission]);
   expect(screen.getByText(/Rates over unequal intervals/)).toBeTruthy();
+  const earlier = screen.getByText(/Check one possible earlier step/).closest("details")!;
+  fireEvent.click(earlier.querySelector("summary")!);
+  expect(within(earlier).getAllByText("Answer")).toHaveLength(3);
   expect(screen.getByText(/Second rate.*2.*Check/)).toBeTruthy();
   expect(screen.getByText(/First rate.*4.*Correct/)).toBeTruthy();
   expect(

@@ -8,7 +8,7 @@ const task: TransferTask = {
   topic: "1.1",
   nodeId: "math.precalc.skill.1.1.test",
   row: 856,
-  review: 1,
+
   attempt: 1,
   last: null,
   prompt: "Compare two rates.",
@@ -28,7 +28,13 @@ it("keeps the work after an error, submits the exact answers, and offers help af
     .fn()
     .mockRejectedValueOnce(new Error("offline"))
     .mockResolvedValueOnce(
-      Response.json({ attempt: 1, score: 1, maxScore: 2, feedback: "Check the change in height." }),
+      Response.json({
+        attempt: 1,
+        score: 1,
+        maxScore: 2,
+        missed: ["increasing"],
+        feedback: "Check the change in height.",
+      }),
     );
   vi.stubGlobal("fetch", post);
   render(<TransferPractice task={task} />);
@@ -41,14 +47,15 @@ it("keeps the work after an error, submits the exact answers, and offers help af
   expect(screen.getByDisplayValue("-2")).toBeTruthy();
   fireEvent.click(submit);
   expect(await screen.findByText("Check the change in height.")).toBeTruthy();
+  expect(document.activeElement).toBe(screen.getByRole("status"));
   expect(JSON.parse(post.mock.calls[1][1].body)).toEqual({
     row: 856,
     attempt: 1,
     answers: { rise: "-2", direction: "Down" },
   });
-  expect(screen.getByRole("link", { name: /Review the earlier step/ }).getAttribute("href")).toBe(
-    "/student/lessons/1.1#optional-practice-1",
-  );
+  expect(
+    screen.getByRole("region", { name: "Earlier steps to check" }).querySelectorAll("details"),
+  ).toHaveLength(1);
   expect(screen.queryByRole("button", { name: "Check my work" })).toBeNull();
 });
 it("shows the previous result and labels a repeated question", () => {
@@ -57,7 +64,13 @@ it("shows the previous result and labels a repeated question", () => {
       task={{
         ...task,
         attempt: 13,
-        last: { attempt: 12, score: 2, maxScore: 2, feedback: "All parts are correct." },
+        last: {
+          attempt: 12,
+          score: 2,
+          maxScore: 2,
+          missed: [],
+          feedback: "All parts are correct.",
+        },
       }}
     />,
   );
@@ -89,4 +102,50 @@ it("keeps the zero tick readable near a small negative endpoint", () => {
   );
   const ticks = screen.getByRole("img").querySelectorAll('text[text-anchor="end"]');
   expect(Array.from(ticks, (t) => t.textContent)).toEqual(["27", "0"]);
+});
+
+it("offers distinct checks without marking an earlier skill incorrect or recording new grades", () => {
+  const post = vi.fn();
+  vi.stubGlobal("fetch", post);
+  const { container, rerender } = render(
+    <TransferPractice
+      task={{
+        ...task,
+        row: 874,
+        topic: "1.6",
+        attempt: 2,
+        last: {
+          attempt: 1,
+          score: 1,
+          maxScore: 4,
+          feedback: "Check the earlier steps.",
+          missed: ["degree", "left", "right"],
+        },
+      }}
+    />,
+  );
+  const region = screen.getByRole("region", { name: "Earlier steps to check" });
+  const cards = region.querySelectorAll("details");
+  expect(cards.length).toBeGreaterThanOrEqual(2);
+  expect(screen.queryByText(/Teacher recommendation/)).toBeNull();
+  for (const card of cards) {
+    fireEvent.click(card.querySelector("summary")!);
+    const radios = card.querySelectorAll("input");
+    expect(radios.length).toBeGreaterThanOrEqual(3);
+    fireEvent.click(radios[0]);
+    fireEvent.click(card.querySelector("button")!);
+    expect(card.textContent).toContain("Return to the skill check");
+  }
+  expect(post).not.toHaveBeenCalled();
+  expect(container.querySelector("form input:checked")).toBeNull();
+  rerender(
+    <TransferPractice
+      task={{
+        ...task,
+        attempt: 3,
+        last: { attempt: 2, score: 4, maxScore: 4, feedback: "All parts are correct.", missed: [] },
+      }}
+    />,
+  );
+  expect(screen.queryByRole("region", { name: "Earlier steps to check" })).toBeNull();
 });

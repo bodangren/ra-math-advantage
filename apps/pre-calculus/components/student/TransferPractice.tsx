@@ -1,7 +1,9 @@
 "use client";
 
+import { LessonCheckPanel } from "@math-platform/lesson-renderer/components";
+import { recoveryChecks } from "@/lib/practice/transfer-recovery";
 import { numericAnswer } from "@math-platform/practice-core";
-import { useState, type FormEvent } from "react";
+import { useState, useEffect, useRef, type FormEvent } from "react";
 import type { TransferResult, TransferTask } from "@/lib/practice/transfer-question";
 
 function Graph({ points }: { points: [number, number][] }) {
@@ -62,7 +64,14 @@ export function TransferPractice({ task }: { task: TransferTask }) {
   const [saving, setSaving] = useState(false);
   const [result, setResult] = useState<TransferResult | null>(null);
   const [error, setError] = useState("");
+  const status = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (result) status.current?.focus();
+  }, [result]);
   const latest = result ?? task.last;
+  const checks =
+    latest && latest.score < latest.maxScore ? recoveryChecks(task.row, latest.missed) : [];
+
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (saving || result) return;
@@ -102,23 +111,33 @@ export function TransferPractice({ task }: { task: TransferTask }) {
     <section className="mt-5 space-y-4">
       <p>Practice only. Your teacher can see your answers. This score gives no mastery credit.</p>
       {latest && (
-        <section role="status" className="rounded-lg border p-4 space-y-3">
-          <h2>
-            {result ? "Result" : "Previous result"} · {latest.score}/{latest.maxScore}
-          </h2>
-          <p className="whitespace-pre-line">{latest.feedback}</p>
-          {latest.score < latest.maxScore && (
-            <a
-              className="block underline"
-              href={`/student/lessons/${task.topic}#optional-practice-${task.review}`}
-              target="_blank"
-              rel="noopener"
-            >
-              Review the earlier step in Topic {task.topic} (opens in a new tab)
-            </a>
+        <section className="rounded-lg border p-4 space-y-3">
+          <div role="status" ref={status} tabIndex={-1}>
+            <h2>
+              {result ? "Result" : "Previous result"} · {latest.score}/{latest.maxScore}
+            </h2>
+            <p className="whitespace-pre-line">{latest.feedback}</p>
+          </div>
+          {checks.length > 0 && (
+            <section aria-label="Earlier steps to check">
+              <h3>Earlier steps to check</h3>
+              <p>
+                Open a check for a part you missed. If you can do that step, try the new problem.
+                These checks do not change your score.
+              </p>
+              {checks.map((check, index) => (
+                <LessonCheckPanel
+                  key={latest.attempt + "-" + check.title}
+                  check={check}
+                  number={index + 1}
+                  returnId="skill-check"
+                />
+              ))}
+            </section>
           )}
           {result && (
             <a
+              id="skill-check"
               className="inline-block underline"
               href={`/student/lessons/${task.topic}/checks/${task.row}`}
             >
@@ -127,7 +146,9 @@ export function TransferPractice({ task }: { task: TransferTask }) {
           )}
         </section>
       )}
-      <h2>Attempt {task.attempt}</h2>
+      <h2 id={result ? undefined : "skill-check"} tabIndex={-1}>
+        Attempt {task.attempt}
+      </h2>
       {task.attempt > 12 && <p>This question repeats an earlier question. Use it for review.</p>}
       <p>{task.prompt}</p>
       {task.points && <Graph points={task.points} />}

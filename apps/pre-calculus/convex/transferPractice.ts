@@ -89,11 +89,19 @@ export function transferTask(row: number, attempt: number) {
   return task;
 }
 
+function missedParts(parts: unknown): string[] {
+  if (!Array.isArray(parts)) return [];
+  return parts
+    .filter((p) => p?.isCorrect === false && typeof p.partId === "string")
+    .map((p) => p.partId);
+}
+
 function result(saved: Doc<"activity_submissions">): TransferResult {
   return {
     attempt: saved.attemptOrdinal!,
     score: saved.score!,
     maxScore: saved.maxScore!,
+    missed: missedParts(saved.submissionData?.parts),
     feedback: saved.feedback!,
   };
 }
@@ -121,28 +129,6 @@ export async function transferState(ctx: QueryCtx, learnerId: Id<"profiles">, ro
   return { skill, item, last, attempt };
 }
 type State = NonNullable<Awaited<ReturnType<typeof transferState>>>;
-// One-based links to the existing prerequisite practice within each topic.
-const reviewStep: Record<number, number> = {
-  856: 1,
-  857: 2,
-  858: 1,
-  859: 3,
-  860: 1,
-  861: 4,
-  862: 6,
-  863: 5,
-  864: 1,
-  865: 2,
-  866: 5,
-  867: 2,
-  868: 1,
-  640: 3,
-  870: 2,
-  872: 1,
-  760: 3,
-  874: 1,
-};
-
 export function transferReview(
   submission: Doc<"activity_submissions">,
 ): TransferReview | undefined {
@@ -165,6 +151,8 @@ export function transferReview(
     return;
   return {
     title: skill.title,
+    row: skill.row,
+    missed: missedParts(saved),
     attempt,
     prompt:
       question.prompt +
@@ -183,7 +171,6 @@ export function studentTask({ skill, attempt, last }: State): TransferTask {
   const { prompt, points, parts } = transferTask(skill.row, attempt);
   return {
     ...skill,
-    review: reviewStep[skill.row],
     attempt,
     prompt,
     ...(points ? { points } : {}),
@@ -261,5 +248,5 @@ export async function saveTransfer(
     createdAt: now,
     updatedAt: now,
   });
-  return { attempt, ...grade };
+  return { attempt, missed: missedParts(parts), ...grade };
 }

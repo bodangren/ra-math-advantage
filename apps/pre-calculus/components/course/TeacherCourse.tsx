@@ -1,4 +1,5 @@
 "use client";
+import { recoveryChecks } from "@/lib/practice/transfer-recovery";
 import type { TransferReview } from "@/lib/practice/transfer-question";
 import { formBLabel } from "@/lib/practice/independent-form";
 import { useState } from "react";
@@ -242,7 +243,7 @@ export function ResponseGradeForm({
     </ActionForm>
   );
 }
-function PracticeReview({ check }: { check: LessonCheck }) {
+function PracticeReview({ check }: { check: Omit<LessonCheck, "entry"> }) {
   return (
     <details className="my-2 rounded-panel border border-subtle p-3">
       <summary>Check one possible earlier step · {check.title}</summary>
@@ -373,6 +374,9 @@ function PracticeResults({ student }: { student: Student }) {
                 ))}
               </ul>
               <p className="whitespace-pre-line">{s.feedback}</p>
+              {recoveryChecks(transfer.row, transfer.missed).map((check) => (
+                <PracticeReview key={check.title} check={check} />
+              ))}
               <Link
                 href={"/teacher/assessments?skill=" + skill}
                 className="underline block my-2"

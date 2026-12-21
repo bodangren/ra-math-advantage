@@ -55,6 +55,7 @@ it("provisions a separate family per exact dashboard skill and grades all forms 
         prompts.add(JSON.stringify([q.prompt, q.points]));
         const answers = Object.fromEntries(q.parts.map((p) => [p.id, String(p.answer)]));
         const result = await submit(row, attempt, answers);
+        expect(result.missed).toEqual([]);
         expect(result.score).toBe(q.parts.length);
         expect(result.maxScore).toBe(q.parts.length);
         const stored = rows.activity_submissions!.at(-1)!;
@@ -103,6 +104,7 @@ it("preserves the first answer, checks equivalent numbers, and gives feedback fo
   expect(rows.activity_submissions).toHaveLength(0);
   const result = await submit(row, 1, partial);
   expect(result.score).toBe(q.parts.length - 1);
+  expect(result.missed).toEqual([missed.id]);
   expect(result.feedback).toContain(missed.feedback);
   expect(result.feedback).not.toContain(numeric.feedback);
   expect(await submit(row, 1, partial)).toEqual(result);
@@ -155,4 +157,63 @@ it.each([
   const answers = Object.fromEntries(q.parts.map((p) => [p.id, String(p.answer)]));
   answers[q.parts[0].id] = text;
   expect((await submit(858, 1, answers)).score).toBe(q.parts.length - Number(!correct));
+});
+
+it("uses each stored wrong answer for the same step on save, replay, reload and teacher review", async () => {
+  let count = 0;
+  for (const row of [
+    856, 857, 858, 859, 860, 861, 862, 863, 864, 865, 866, 867, 868, 640, 870, 872, 760, 874,
+  ]) {
+    const { seed, rows, submit, run, read } = setup();
+    await seed();
+    const parts = transferTask(row, 1).parts;
+    for (const [i, { id }] of parts.entries()) {
+      const attempt = i + 1;
+      const q = transferTask(row, attempt);
+      const answers = Object.fromEntries(
+        q.parts.map((p) => [
+          p.id,
+          p.id === id ? (p.choices?.find((c) => c !== p.answer) ?? "999999") : String(p.answer),
+        ]),
+      );
+      const result = await submit(row, attempt, answers);
+      expect(result.missed).toEqual([id]);
+      expect(result.score).toBe(parts.length - 1);
+      expect(await submit(row, attempt, answers)).toEqual(result);
+      expect((await read(row)).last).toEqual(result);
+      count++;
+    }
+    const data = await run(getTeacherData, { teacherId: "teacher" });
+    expect(data.students[0].submissions).toHaveLength(parts.length);
+    for (const { transferReview } of data.students[0].submissions) {
+      expect(transferReview.row).toBe(row);
+      expect(transferReview.missed).toEqual([parts[transferReview.attempt - 1].id]);
+    }
+    expect(rows.learning_evidence).toEqual([]);
+    expect(rows.srs_cards).toEqual([]);
+  }
+  expect(count).toBe(77);
+});
+
+it("clears earlier help after success without changing the original multi-part review", async () => {
+  const { seed, submit, run, read } = setup();
+  await seed();
+  const row = 874;
+  const q = transferTask(row, 1);
+  const answers = Object.fromEntries(q.parts.map((p) => [p.id, String(p.answer)]));
+  const first = await submit(row, 1, { ...answers, degree: "100", left: "0" });
+  expect(first.missed).toEqual(["degree", "left"]);
+  const current = await submit(
+    row,
+    2,
+    Object.fromEntries(transferTask(row, 2).parts.map((p) => [p.id, String(p.answer)])),
+  );
+  expect(current.missed).toEqual([]);
+  expect((await read(row)).last).toEqual(current);
+  const data = await run(getTeacherData, { teacherId: "teacher" });
+  expect(
+    data.students[0].submissions.map(
+      (s: { transferReview: { missed: string[] } }) => s.transferReview.missed,
+    ),
+  ).toEqual([[], ["degree", "left"]]);
 });
