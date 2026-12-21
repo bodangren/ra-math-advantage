@@ -32,7 +32,7 @@ The [local report](../../../outputs/hs-curriculum-review.html) passed 31 tests. 
 **Local verification.** The graph passed 39 tests and the structure check. All 1,150 placements match the report in both directions. The report lists a repeated skill and objective once per scope. The IM1, IM2 and IM3 runs passed 742, 585 and 8,177 tests respectively. Five IM3 tests did not run. All three builds passed. These checks used the locked dependencies in an isolated copy.
 
 - IM1 students and teachers opened all three revised lessons at phone and desktop widths. Students could use a hint, retry and return. Only teachers saw the keys. The optional answers do not persist.
-- In IM2 Lesson 12.5, the student reloaded a missed checkpoint, reviewed Lesson 11.7 and corrected the answer. The teacher saw both scores. The search checks at most ten attempts per score. If the history is inconclusive, the app can omit a review prompt. The teacher cannot see the results of optional steps.
+- In IM2 Lesson 12.5, the student reloaded a missed checkpoint, reviewed Lesson 11.7 and corrected the answer. The teacher saw both scores. The search checks at most ten attempts per score. If the history is inconclusive, the app can omit a review prompt. The [later check](#saved-im2-practice-on-21-december) verified that both optional steps now persist.
 - The IM3 student opened both revised lessons at phone and desktop widths. Scores of 8/9 and 0/1 persisted after reload. The teacher saw both errors. The review and history checks reject conflicting saved answers and point totals. The teacher still checks the new written work.
 
 The checks used disposable local accounts. Verify the school deployment, teacher access and saved evidence before release.
@@ -73,6 +73,22 @@ The second local check covered both pages of the administration list. It found 5
 
 **IM2 standards.** Check existing records before migration. The revised seed preserves local edits. The description of A-REI.B.4 now includes the derivation, the solution methods and complex roots. Keep four local examples open. Examples 13.4.021 and 13.4.022 apply identities. Neither proves them. Example 13.5.028 uses a cosecant inequality. Example 13.5.030 uses the tangent period. The local list lacks F-TF.A.3 and F-TF.A.4. Preserve the component links and the alignment exception in the shared graph.
 
+### Saved IM2 practice on 21 December
+
+The [student lesson](../../../apps/integrated-math-2/components/lesson/LearningSession.tsx) offers two optional questions after a verified error. The student can retry the checkpoint immediately. Each practice question allows two answers. One incorrect answer gives a hint. A second incorrect answer shows the solution. Reload restores the question and any feedback.
+
+The [server](../../../apps/integrated-math-2/convex/learning.ts) checks the active assignment, published question, latest miss and answer. It saves the practice answers with that miss. A repeated request cannot consume another try. The server sends only the current question and earned feedback. A new checkpoint attempt leaves the original grade intact. Practice cannot complete the lesson, establish mastery or authorize acceleration.
+
+In the [teacher view](../../../apps/integrated-math-2/app/teacher/students/%5Bid%5D/page.tsx), compare the earlier step with the new problem. A correct first answer on the earlier step and two errors on the new problem suggest a need to check the application. If the student needed the solution for the earlier step, check that operation on a fresh example. A blank practice history cannot establish a weakness.
+
+Four [earlier questions](../../../apps/integrated-math-2/curriculum/checkpoint-review.json) now check the referenced operation. Lesson 2.4 uses coordinates. Lesson 4.2 uses a rectangle diagonal. Lesson 4.4 orders triangle sides from angle measures. Lesson 12.7 uses substitution on two lines before the line and parabola problem. The four checkpoint answers and the new problems did not change.
+
+The [course tests](../../../apps/integrated-math-2/__tests__/convex/course-delivery.test.ts) checked all 96 lessons. Each sequence included a miss, two practice answers and a correction. Only the two checkpoint scores appeared as grades. All 599 IM2 tests passed. The four measured files had 93.6% line coverage. The app and workspace builds, backend and app type checks, formatting, lint and Measure doctor passed.
+
+A signed-in local student answered 3 in Lesson 12.5. After a hint, the student entered −10/2. On the new problem, the student entered −7 and then 98/2. Both hints and the return message survived reload. The teacher saw both results with help under the original 0/1. The student entered 9 on the checkpoint and earned 1/1.
+
+A second teacher assigned the lesson in a new class. The second class showed both earlier scores with a warning. It omitted the earlier optional answers. The first class retained those answers. The app compares the submission time with the enrollment and assignment times. It cannot distinguish two classes that both assigned the same lesson to the student before the attempt. No school records changed. IM1 self-checks still do not persist. Verify class setup, saved work and authorized teacher access in IM1.
+
 ### Prerequisite review
 
 Of the 57 proposed required operations, 22 were already prerequisites after the first repair. The second repair added 29 draft prerequisites and six support links. The six support links cover table rates, exponent rules, conjugates, two polynomial end behavior tasks and function decomposition. For example, a student can identify a correct decomposition without composing the functions. Check composition separately.
@@ -95,11 +111,11 @@ Use the first missed operation to choose a question. A wrong answer suggests a p
 | Integrated Math 1 (IM1) | 93 | 55 | 0 | 13 | 25 |
 | Integrated Math 2 (IM2) | 96 | 48 | 19 | 12 | 17 |
 
-Open the student response. Use the skill identifier from the teacher view to search **Skills** in the [local report](../../../outputs/hs-curriculum-review.html). These 122 referrals to earlier lessons are separate from the 122 graph prerequisites. The counts happen to match.
+Open the student response. Use the skill identifier from the teacher view to search **Skills** in the [local report](../../../outputs/hs-curriculum-review.html). The 122 referrals to earlier lessons differ from the 126 prerequisites in the current graph. An optional question cannot block a direct attempt.
 
 The first incorrect response to the smaller question gives a hint. The second gives a worked solution. Invalid input does not use a hint. Check the new problem. Then return to the original question. The student must submit an answer to change the score. Review alone gives no credit.
 
-Local sign-in tests covered six IM1 lessons. The IM2 checks used isolated assigned lessons. They did not publish drafts. The student and teacher checks used widths of 390 and 1,280 pixels. The IM1 run passed 735 tests. The latest IM2 run passed 540 tests. The two applications still keep separate student records.
+Local sign-in tests covered six IM1 lessons. The IM2 checks used isolated assigned lessons. They did not publish drafts. The student and teacher checks used widths of 390 and 1,280 pixels. The IM1 run passed 735 tests. The IM2 run on 20 December passed 540 tests. The two applications still keep separate student records.
 
 The IM2 lesson list now has 89 main links and 79 supporting links to 73 distinct Common Core codes. Use the following limits.
 
@@ -131,7 +147,7 @@ The app corrections do not change the shared candidate or migrate student record
 The checks used local demonstration accounts and the locked dependencies in an isolated copy. The four apps still have separate profiles.
 
 - **IM1.** The public outline now matches the 93 lessons in 14 modules. Both roles could sign in and sign out. The student saw an empty daily practice list. The teacher saw no work to confirm. Automated tests covered a missed expression, an operation and grouping check, a retry, a lost response and a new attempt after teacher confirmation. Helped attempts stay in the history. The translation activity still needs approval and a matching objective policy. The signed-in check did not exercise a graded assignment.
-- **IM2.** Automated tests restored the latest unsuccessful Lesson 12.5 attempt for the same student, phase and activity. The student must first halve −10 and then square −5. A successful check gives no credit. The original draft restriction still applies.
+- **IM2.** Automated tests restored the latest unsuccessful Lesson 12.5 attempt for the same student, phase and activity. The first practice question asks for half of −10. The new problem asks for the square of half of −14. A successful check gives no credit. The original draft restriction still applies.
 - **IM3.** A repeat of Lesson 1.5 without a concurrent build completed all 27 phases. The monitored requests had no errors. The teacher saw the same 6/7 as the student. The report showed a direct link to N-CN.C.7 and a component of A-REI.B.4b. Both views suggested the IM2 Lesson 12.5 check. The student solved the new equation with roots 2 ± i√7. The check made no new submission. The earlier local timeouts still warrant a load test.
 - **IM3 Lesson 1.6.** Tests covered all 28 scored fields in Examples 2–4. Only a complete Independent grade can trigger a check. The first missed step in the task determines the suggestion. The student can correct the step and try a different problem with the same type of solution. Both signed-in views showed the discriminant error first in Example 2 (6/8), the denominator in Example 3 (7/8) and the repeated-root count in Example 4 (11/12). Reload kept all three results. Each check rejected a wrong answer and returned to a fresh problem. The checks made no additional submissions. All 15 phase requests succeeded.
 - **AP Precalculus.** The Topic 1.1 written response appeared once in the teacher gradebook. It remained pending after reload. A written response cannot unlock a practice exercise. Tests restored a past graded attempt only for its owner. The three pilot activities still need review. In Topic 3.8, an incorrect sign and ratio led to two new questions. A graph error led to another graph. A correct answer returned focus to the lesson. This entry check wrote no score.
