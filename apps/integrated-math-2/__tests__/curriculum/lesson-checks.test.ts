@@ -4,7 +4,7 @@ import questions from "../../curriculum/questions.json";
 import reviews from "../../curriculum/checkpoint-review.json";
 import { lessonChecks } from "../../lib/lesson-checks";
 
-it("places eleven different checks and reuses only substitution in the algebra lesson", () => {
+it("places twelve checks and keeps the algebraic methods in Lesson 9.5", () => {
   expect(
     Object.fromEntries(
       Object.entries(lessonChecks).map(([slug, checks]) => [
@@ -15,8 +15,11 @@ it("places eleven different checks and reuses only substitution in the algebra l
   ).toEqual({
     "module-8-lesson-3": ["Integrated Math 1, Lesson 3.5"],
     "module-9-lesson-1": ["Integrated Math 1, Lesson 6.1"],
-    "module-9-lesson-4": ["Integrated Math 1, Lesson 7.1", "Integrated Math 1, Lesson 7.2"],
-    "module-9-lesson-5": ["Integrated Math 1, Lesson 7.2"],
+    "module-9-lesson-4": ["Integrated Math 1, Lesson 7.1"],
+    "module-9-lesson-5": [
+      "Integrated Math 1, Lesson 7.2",
+      "Integrated Math 1, Lessons 7.3 and 7.4",
+    ],
     "module-9-lesson-6": ["Integrated Math 1, Lesson 6.5"],
     "module-9-lesson-9": ["Integrated Math 1, Lesson 6.4"],
     "module-10-lesson-2": ["Integrated Math 2, Lesson 10.1"],
@@ -27,12 +30,11 @@ it("places eleven different checks and reuses only substitution in the algebra l
     ],
     "module-11-lesson-6": ["Integrated Math 2, Lesson 11.5"],
   });
-  expect(lessonChecks["module-9-lesson-5"][0]).toBe(lessonChecks["module-9-lesson-4"][1]);
 });
 
 it("gives a fresh earlier check and a new target without repeating a checkpoint or review", () => {
   const checks = new Set(Object.values(lessonChecks).flat());
-  expect(checks.size).toBe(11);
+  expect(checks.size).toBe(12);
   const prompts = new Set([
     ...Object.values(questions).map((question) => question.prompt),
     ...Object.values(reviews).flatMap((review) => [review.step.prompt, review.retry.prompt]),
@@ -72,11 +74,20 @@ it("checks number-line endpoints and reverses the sign only when solving by nega
 
 it("distinguishes reading a crossing from substituting an entire expression", () => {
   expect(answers("module-9-lesson-4")).toEqual(["(3, 4)", "(−4, 3)", "(2, −5)", "(4, 2)"]);
-  expect(answers("module-9-lesson-4", 1)).toEqual([
+  expect(answers("module-9-lesson-5")).toEqual([
     "(3, 5)",
     "5x − 2(2x + 3) = −4",
     "2x + 3(4 − x) = 7",
     "(−4, 14)",
+  ]);
+});
+
+it("uses opposite signs for addition and equal signs for subtraction in elimination", () => {
+  expect(answers("module-9-lesson-5", 1)).toEqual([
+    "3 and 2. (2, 1)",
+    "8x = 16",
+    "−11x = 44",
+    "2 and 3. (−1, 2)",
   ]);
 });
 

@@ -23,8 +23,8 @@ vi.mock("@/lib/convex/server", () => ({
 }));
 
 it.each([
-  ["module-9-lesson-4", 2],
-  ["module-9-lesson-5", 1],
+  ["module-9-lesson-4", 1],
+  ["module-9-lesson-5", 2],
   ["module-9-lesson-1", 1],
   ["module-9-lesson-3", 0],
 ] as const)("offers the matching checks for %s", async (slug, count) => {
@@ -39,19 +39,52 @@ it.each([
   const link = region!.querySelector("a")!;
   expect(document.querySelector(link.hash)).toBeTruthy();
 });
-it("starts with an empty answer when another lesson also checks substitution", async () => {
+it("clears the graphing answer when the student opens the algebra lesson", async () => {
   const lesson = async (slug: string) => {
     query.mockResolvedValueOnce({ title: "Lesson", slug, phases: [] });
     return LessonPage({ params: Promise.resolve({ slug }) });
   };
   const view = render(await lesson("module-9-lesson-4"));
-  fireEvent.click(screen.getByText("Solve a system by substitution"));
+  expect(screen.queryByText("Solve a system by substitution")).toBeNull();
+  fireEvent.click(screen.getByText("Find the intersection of two lines"));
   const radio = screen.getAllByRole("radio").at(-1)!;
   fireEvent.click(radio);
   expect(radio).toBeChecked();
   view.rerender(await lesson("module-9-lesson-5"));
+  expect(screen.getByText("Solve a system by substitution")).toBeVisible();
   expect(view.container.querySelector("input:checked")).toBeNull();
 });
+it("reviews signed equations and returns to elimination without saving a grade", async () => {
+  const slug = "module-9-lesson-5";
+  query.mockResolvedValueOnce({ title: "Systems", slug, phases: [] });
+  const send = vi.spyOn(globalThis, "fetch");
+  try {
+    render(await LessonPage({ params: Promise.resolve({ slug }) }));
+    const summary = screen.getByText("Solve a system by elimination");
+    fireEvent.click(summary);
+    const practice = within(summary.closest("details")!);
+    const click = (name: string) => fireEvent.click(practice.getByRole("button", { name }));
+    const answer = (name: string) => {
+      fireEvent.click(practice.getByRole("radio", { name }));
+      click("Check answer");
+    };
+    answer("2 and 3. (2, 1)");
+    click("Check an earlier step");
+    expect(practice.getByText("Integrated Math 1, Lessons 7.3 and 7.4")).toBeVisible();
+    answer("8x = 28");
+    click("Try the step again");
+    answer("−11x = 44");
+    expect(practice.getByText("Review the problem")).toBeVisible();
+    click("Try a new problem");
+    answer("2 and 3. (−1, 2)");
+    expect(practice.getByText("Correct.")).toBeVisible();
+    expect(practice.getByText(/Subtract the second equation/)).toBeVisible();
+    expect(send).not.toHaveBeenCalled();
+  } finally {
+    send.mockRestore();
+  }
+});
+
 it("keeps supplementary work behind lesson access", async () => {
   query.mockResolvedValueOnce(null);
   await expect(
@@ -123,7 +156,7 @@ it("preserves the selected class at sign in and clears drafts when the class cha
   });
   expect(screen.getByText(/Morning/)).toBeVisible();
   fireEvent.change(screen.getByLabelText("Your answer"), { target: { value: "12" } });
-  fireEvent.click(screen.getByText("Solve a system by substitution"));
+  fireEvent.click(screen.getByText("Find the intersection of two lines"));
   fireEvent.click(screen.getAllByRole("radio").at(-1)!);
   view.rerender(await open(second));
   expect(screen.getByText(/Afternoon/)).toBeVisible();

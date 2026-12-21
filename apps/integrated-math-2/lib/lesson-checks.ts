@@ -169,9 +169,45 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Draw the first line through (0, −2) and (2, 0). Draw the second through (0, 10) and (5, 0). At the crossing, x = 4 and both outputs equal 2.",
       },
     },
-    substitution,
   ],
-  "module-9-lesson-5": [substitution],
+  "module-9-lesson-5": [
+    substitution,
+    {
+      title: "Solve a system by elimination",
+      earlierLesson: "Integrated Math 1, Lessons 7.3 and 7.4",
+      entry: {
+        prompt:
+          "Solve 3x + 2y = 8 and 2x − 3y = 1. Eliminate y by addition. Choose the least positive integer multipliers in equation order and the solution (x, y).",
+        choices: ["2 and 3. (2, 1)", "3 and 2. (1, 2)", "3 and 2. (2, 1)", "2 and 3. (1, 2)"],
+        answer: "3 and 2. (2, 1)",
+        explanation:
+          "Multiply the first equation by 3 and the second by 2. Add 9x + 6y = 24 and 4x − 6y = 2. Then 13x = 26, so x = 2. Use 6 + 2y = 8 to get y = 1. Check that 4 − 3 = 1.",
+      },
+      step: {
+        prompt: "Add 5x − 4y = −6 and 3x + 4y = 22. Which equation remains?",
+        choices: ["8x = 28", "8x = 16", "2x = −28", "8x − 8y = 16"],
+        answer: "8x = 16",
+        explanation:
+          "The opposite terms −4y and 4y cancel. Add 5x and 3x to get 8x. Add −6 and 22 to get 16.",
+      },
+      retry: {
+        prompt:
+          "Multiply 2x + 3y = 7 by 2. Multiply 5x + 2y = −10 by −3. Add the new equations. Which equation remains?",
+        choices: ["−11x = −16", "19x = 44", "−11x = 4", "−11x = 44"],
+        answer: "−11x = 44",
+        explanation:
+          "Multiply every term on both sides. The equations become 4x + 6y = 14 and −15x − 6y = 30. The product of −3 and −10 is positive. Add to get −11x = 44.",
+      },
+      returnTask: {
+        prompt:
+          "Solve 4x + 3y = 2 and 3x + 2y = 1. Eliminate y by subtraction. Choose the least positive integer multipliers in equation order and the solution (x, y).",
+        choices: ["2 and 3. (−1, 2)", "3 and 2. (−1, 2)", "3 and 2. (1, −1)", "2 and 3. (1, −1)"],
+        answer: "2 and 3. (−1, 2)",
+        explanation:
+          "Multiply the first equation by 2 and the second by 3. This gives 8x + 6y = 4 and 9x + 6y = 3. Subtract the second equation from the first to get −x = 1. Then x = −1 and −4 + 3y = 2 gives y = 2. Check that −3 + 4 = 1.",
+      },
+    },
+  ],
   "module-9-lesson-6": [
     {
       title: "Test a point in a system of inequalities",
