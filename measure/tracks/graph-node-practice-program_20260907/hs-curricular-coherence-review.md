@@ -1,6 +1,6 @@
 # Review report for the continuous math knowledge graph
 
-Audit on 15 December 2026 · Updated on 21 December 2026 · Graph Node Practice Program · Tasks 3.3, 3.4 and 3.6
+Audit on 15 December 2026 · Updated on 22 December 2026 · Graph Node Practice Program · Tasks 3.3, 3.4 and 3.6
 
 ## Summary
 
@@ -13,6 +13,29 @@ A student can complete the square correctly and still omit the imaginary unit. T
 The [student practice guide](#student-practice-for-every-prerequisite-on-21-december) covers the 91 prerequisite links within courses and the 34 that start in a prior course. The [inverse check](#im3-inverse-functions-on-21-december) uses the new IM2 composition placement. The [IM1 proof revision](#im1-proof-lessons-and-period-counts-on-20-december) supplies missing givens. Use the [teacher guide](#teacher-guide-to-the-34-cross-course-prerequisites) to distinguish checks from approved requirements. The student checks do not change graph status.
 
 The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `f645646` has 976 skills, 1,155 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
+
+### Follow-up after practice errors on 22 December
+
+Open **Student progress** in the [teacher report](../../../outputs/hs-curriculum-review.html). Use the [temporary key instructions](#temporary-review-keys-on-21-december) for one student at a time. Use one class per course. Replace an older copy of an attempt when you copy updated practice results.
+
+**Integrated Math 1 and 2.** Select the practice or checkpoint review. Set both dates. Paste the rows from the teacher view. The report uses the last checkpoint for each lesson in the current period. After an error, it identifies the question the app gave. It shows separate advice for the earlier step and the new problem. A later correct checkpoint removes that advice. Keep the first error in the history.
+
+- If the student has not tried the earlier step, ask the question before you select a skill for review.
+- If the student needed help, use a different example to check independent work.
+- If the student answered the earlier question correctly without help, inspect the target method. Check the new problem separately.
+- In Integrated Math 2 Lesson 12.5, distinguish the general method for completing the square from squaring half the coefficient. Check the student's calculation before you select the method.
+
+The report checks 378 question choices across 189 lessons. Of these, 217 refer to a shared skill. The other 161 refer to a local or entry check. A reference identifies a skill to check. It cannot establish a weakness. The date applies to the checkpoint only. Help can come later. The report keeps practice separate from grades, Common Core decisions and MAP Growth comparisons.
+
+**Integrated Math 3.** In extra practice, the first error identifies a field and gives a hint. A second different valid error in that field gives the answer. The student must correct the field to continue. A repeated value, an equivalent fraction or an invalid entry does not count as a second error. Selected checks explain the signed half, the square, the imaginary unit and square factors. Other fields use the existing hint and the answer.
+
+**Advanced Placement Precalculus.** In Topic 1.2, use the graph to compare local slopes. In Topic 1.4, check the sign of the rate before its trend. A decreasing positive rate means the graph gets flatter. A decreasing negative rate means the graph falls more steeply. The combined score cannot identify which part the student missed. The lesson link opens the earlier question. The student can try a new problem and return to the lesson.
+
+**Local verification.** Signed-in checks passed for all four courses after separate runs. The first concurrent runs had timeouts. In Integrated Math 1 Lesson 1.1, the report distinguished help on the first step from a solution on the next problem. The two classes kept separate answers. In Integrated Math 2 Lesson 12.5, the report changed its advice after a hint and after two assisted answers. The correction removed the advice. In Integrated Math 3 Lesson 4.2, the teacher still saw 4/5 after successful extra practice. Both Precalculus links opened the specified questions. Neither sent a grade.
+
+All 58 report tests passed. The runs included 30 Integrated Math 1 lesson tests, 636 Integrated Math 2 tests, 294 targeted Integrated Math 3 tests and 6,956 Precalculus tests. One source inventory test skipped the missing local Passwater files. Formatting, lint, type checks, builds and Measure Doctor passed in the isolated copy.
+
+**Release limits.** Verify school lesson editions, access and student identity across courses. The 98 draft prerequisites still need review. Confirm equivalent work before you transfer credit. Verify the test versions and instructional areas before you use matched course-specific MAP Growth scores. The [grading plan](#grading-and-evidence-dates-on-21-december) still requires teacher review of work the app cannot verify.
 
 ### Student practice for every prerequisite on 21 December
 
@@ -351,7 +374,7 @@ The signed-in local check used disposable accounts. The student and teacher open
 
 **Integrated Math 2 (IM2).** Open the [saved answers page](../../../apps/integrated-math-2/app/teacher/students/%5Bid%5D/page.tsx) for one student in one class. Copy the checkpoint rows from each relevant page. Open **Student progress** in the [report](../../../outputs/hs-curriculum-review.html). Select **Review IM2 checkpoints**. Enter the two cutoff dates in Coordinated Universal Time (UTC). Paste all the rows together. Select **Review checkpoints**.
 
-Each row gives the course, time, lesson, attempt number and score. The rows omit names, account identifiers and written answers. Keep the rows private. The report cannot distinguish students who share a key or have no key. It skips duplicate rows and rejects conflicting scores for the same lesson, time and attempt. A new assignment can restart the attempt count.
+Each row gives the course, time, lesson, attempt number and score. A verified error can also include the question type and two [practice results](#follow-up-after-practice-errors-on-22-december). The report still accepts the earlier five fields. The rows omit names, account identifiers and written answers. Keep the rows private. The report cannot distinguish students who share a key or have no key. It skips duplicate rows and rejects conflicting scores for the same lesson, time and attempt. A new assignment can restart the attempt count.
 
 If the latest attempt in the current period has an error, check the original work. Use a worksheet only when it matches the method. The Common Core codes describe lesson skills. The report keeps these checkpoints separate from mastery, placement and MAP Growth comparisons.
 
