@@ -14,6 +14,27 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `f645646` has 976 skills, 1,155 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
+### IM3 errors and shared placement checks on 22 December
+
+**Use the scored part to select a question.** Open the student's lesson responses. For assigned work, you can also open the student's competency history. Review the marked step before you select **Open skill check**. Use only the part of the written question that matches the error. Ask the student to show the operation before you give help. After instruction, give the return problem. Ask for independent confirmation on a later day.
+
+The [lesson review](../../../apps/integrated-math-3/convex/lib/lesson_review.ts) checks the exercise, the original grade and the missed parts. It can suggest one of the [12 written checks](#im3-independent-skill-checks-on-22-december) for 132 parts in 38 exercises. Of these parts, 52 belong to assignments with skill links. The other 80 belong to exercises on hold. Inspect these exercises in the lesson view. They remain outside the competency history. Keep all 84 holds and four withdrawals.
+
+- In IM3 Lesson 8.1 Example 2, check sample bias separately from the sampling method. Use [IM1 Lesson 9.3](../../../apps/integrated-math-1/curriculum/modules/module-9-lesson-3) for missing groups and biased wording. Check 8a asks for a fair sample and a neutral question.
+- In IM3 Lesson 8.4 Example 2, check the probabilities before the weighted mean. Use 8f for a fresh distribution. A correct mean alone cannot confirm the classification of a random variable.
+- In IM3 Lesson 9.1 Example 6, an incorrect radius or arc length can suggest 9b. A rounding error alone cannot.
+- In IM3 Lesson 9.6 Example 4, check the amplitude, midline, period and tide model first. If these are correct, a wrong depth at nine hours can suggest 9g.
+
+**Use the [shared report](../../../outputs/hs-curriculum-review.html) for placement.** Under **Skills** or **Lessons**, select IM3. Open a matching row. Use the displayed lesson and code on the IM3 teacher dashboard. The report also shows the code when you select a matching prerequisite or shared skill. Teacher directions stay off the printed student worksheet.
+
+The evidence export contains scores and standard links. It omits the missed parts. For example, after a low score on IM3 Lesson 6.1 Example 4, open [skill 904](../../../outputs/hs-curriculum-review.html#prerequisites-904). Check how the student changed between logarithmic and exponential forms. Select 6a only if that step needs further evidence. A later correct attempt removes the suggestion. The report keeps the teacher's mastery decision separate.
+
+**Check the transfer of learning.** The [arc question](../../../outputs/hs-curriculum-review.html#shared-589) previously repeated the radius and angle on a scheduled test. It now uses 28 meters and 67.5°. The [composition questions](../../../outputs/hs-curriculum-review.html#shared-780) previously accepted all real inputs in both orders. Now the student must check a restricted linear rule, trace ordered pairs and test the domain of a square root. Keep numerical evaluation in IM2 separate from the full IM3 task.
+
+**Local verification.** All 75 [report tests](./hs-report.test.mjs) passed. The isolated IM3 suite passed 8,325 tests. It skipped two algebraic equivalence tests and three viewport tests. After the final changes to the review of radical products and tide depth, all 261 focused tests passed. The tests exercised each of 1,804 possible single errors across 256 written reviews. Line coverage was 99.4% for the lesson review, competency history query helper and written review component together. Formatting, lint, type checks, builds and Measure Doctor passed.
+
+In a disposable local classroom, a student supplied two incorrect probabilities and an incorrect weighted mean. The teacher saw 8f on both review screens and opened the question, key and return problem. The score stayed at 2/5. For a sampling error, the student used a hint from IM1 and returned to the IM3 task. The teacher saw 8a. The score stayed at 4/5. The student received no teacher link. These checks used demonstration accounts. They cannot confirm school access, question approval, cross-course credit or a correlation with school test results.
+
 ### IM3 independent skill checks on 22 December
 
 Twelve Integrated Math 3 (IM3) skills in the review of Modules 2–9 had no exact Independent assignment. The [teacher page](../../../apps/integrated-math-3/app/teacher/assessments/StandardCheck.tsx) now provides [36 written questions](../../../apps/integrated-math-3/curriculum/independent-skill-checks.json) for those skills. Keep these draft checks separate from the 41 Common Core checks.
