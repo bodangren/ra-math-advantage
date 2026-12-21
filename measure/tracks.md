@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   The [shared skill guide](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#shared-skills-on-22-december) covers all 77 skills in two courses. Check the lesson roles and the student’s independent work before recommending acceleration.
    The [independent confirmation guide](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#independent-confirmation-on-22-december) covers 184 targets. Keep the return problem separate from the confirmation question.
    The [practice follow-up guide](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#follow-up-after-practice-errors-on-22-december) covers earlier checks, hints and retries in all four courses. Signed-in local checks passed. Verify school access and editions before release.
    The [student practice guide](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#student-practice-for-every-prerequisite-on-21-december) covers all 125 current prerequisite links. Teachers can find each title in the report. Check the 98 draft links before using them for placement.

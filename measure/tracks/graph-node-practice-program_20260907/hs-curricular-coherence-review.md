@@ -14,6 +14,34 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `f645646` has 976 skills, 1,155 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
+### Shared skills on 22 December
+
+Use **Shared skills** in the [teacher report](../../../outputs/hs-curriculum-review.html#shared-39) to check work across courses. The candidate has 77 skills that appear in two courses. Only 21 have a direct placement in both courses. At least one course has a more limited role for each of the other 56 skills. A placement describes the curriculum. Check the actual work before you recommend acceleration.
+
+| Courses | Shared skills |
+|---|---:|
+| Integrated Math 1 and Integrated Math 2 | 18 |
+| Integrated Math 1 and Integrated Math 3 | 19 |
+| Integrated Math 1 and AP Precalculus | 2 |
+| Integrated Math 2 and Integrated Math 3 | 19 |
+| Integrated Math 2 and AP Precalculus | 1 |
+| Integrated Math 3 and AP Precalculus | 18 |
+
+1. Verify the student and the class. Use the [course comparison](#common-core-decisions-across-courses-on-21-december) to check the latest decision for the standard. A later developing result after mastery requires a review of the missed step. A dated unknown result means the teacher lacks evidence. A gap means there was no new decision in the period.
+2. Inspect the original work. Select **Check this skill across courses** when the work involves that operation. You can also select a target under **Shared skills** without a previous result. Read the lesson roles before using evidence. A student can use a method as one step without demonstrating the full skill.
+3. Use **Direct entry** without hints. If a step fails, use **After an error** to check that step before you teach it. Select **Return to the target** after help. Use **Independent confirmation** on a fresh problem. The same task can appear on another tab. Check for prior exposure.
+4. Print the student copy. Keep the teacher report private. Do not use a worksheet alone to award a whole standard or to skip a lesson. Opening a worksheet does not change grades, standards or MAP Growth comparisons.
+
+**Example.** In [skill 39](../../../outputs/hs-curriculum-review.html#shared-39), Integrated Math 1 Lesson 3.5 covers symmetry and intervals of change. Integrated Math 2 Lesson 8.2 uses part of this skill. Ask the student to identify the line of symmetry and justify the intervals separately. Correct intervals alone cannot confirm symmetry.
+
+**Coverage.** The 169 placements include 82 direct placements, 43 partial operations and 36 supporting steps. The other eight cover reverse operations, another method or missing objective references. Twenty-four shared skills already had three questions. We added 159 questions and keys for the remaining 53 skills. The [184 earlier targets](#independent-confirmation-on-22-december) and these 53 additions now cover 237 distinct skills. The candidate has 976 skills.
+
+**Local verification.** The tests initially found no shared worksheets and no link from Integrated Math 3 errors or AP teacher recommendations. They also detected the first course name on a shared worksheet. The corrected report passed all 60 [tests](./hs-report.test.mjs). All 231 shared student copies printed on one A4 page each. They omitted the teacher key and diagnostic advice. The checks covered all 77 lesson histories, 378 Integrated Math 1 and 2 question choices, 201 Integrated Math 3 assignments and 57 AP recommendation paths.
+
+A signed-in local AP Precalculus Topic 1.1 check opened the three skill 39 problems from a teacher recommendation. The student tried the earlier step and returned to the assignment. A full regrade removed the recommendation. The report left the standards record unchanged. All 768 knowledge space tests passed. The sandbox blocked one local test pipe on the first run. The isolated repeat passed. Formatting, lint, type checks, the package build and Measure Doctor passed.
+
+These checks used local accounts. The school must still verify identity, lesson editions and independent evidence before transferring credit. The candidate retains 98 draft prerequisites. Teachers must review these links before activation.
+
 ### Independent confirmation on 22 December
 
 The [teacher report](../../../outputs/hs-curriculum-review.html) gives each worksheet target three different problems. A student can start with the target even if the school has no record of earlier work.
