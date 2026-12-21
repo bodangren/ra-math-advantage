@@ -1,6 +1,6 @@
 # Review report for the continuous math knowledge graph
 
-Audit on 15 December 2026 · Updated on 20 December 2026 · Graph Node Practice Program · Tasks 3.3, 3.4 and 3.6
+Audit on 15 December 2026 · Updated on 21 December 2026 · Graph Node Practice Program · Tasks 3.3, 3.4 and 3.6
 
 ## Summary
 
@@ -12,7 +12,32 @@ A student can complete the square correctly and still omit the imaginary unit. T
 
 The [student checks](#student-checks-for-the-33-links-on-20-december) cover all 33 links that start in an earlier course. The [IM1 proof revision](#im1-proof-lessons-and-period-counts-on-20-december) supplies missing givens. Use the [teacher guide](#teacher-guide-to-the-33-cross-course-prerequisites) to distinguish checks from approved requirements. The student checks do not change graph status.
 
-The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `856fadd` has 942 skills, 1,097 skill placements and 3,505 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
+The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `143eabe` has 942 skills, 1,105 skill placements and 3,505 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
+
+### Objective and classroom checks on 21 December
+
+The [local report](../../../outputs/hs-curriculum-review.html) links 359 of 433 objectives to both a direct skill and a direct Worked example. The other 74 need review. Exclude the seven IM2 textbook topic labels from this count. A link identifies material to check. It gives no student credit.
+
+| Course | Objectives with both links | Objectives that need review |
+| --- | ---: | ---: |
+| Integrated Math 1 (IM1) | 140 of 145 | 5 |
+| Integrated Math 2 (IM2) | 94 of 123 | 29 |
+| Integrated Math 3 (IM3) | 66 of 75 | 9 |
+| AP Precalculus (APPC) | 59 of 90 | 31 |
+
+**IM2.** Twelve additions in 11 lessons give all 123 school objectives a Worked example. In 75 of 96 lessons, a skill and a Worked example share at least one direct objective. Check each remaining skill against the actual task. For example, Lesson 11.6 now shows how to split the middle term and factor by grouping. The existing skill still needs review.
+
+**AP Precalculus.** For the 15 open Unit 4 objectives, open **Objectives** and search by code. The student lesson and teacher guide show the revised tasks. For example, for APPC-4.14.B check three forward steps and two inverse steps. These classroom references do not change the graph. Check the scope of each link before you use it for mastery.
+
+**Classroom access.** All 568 IM2 tests passed in an isolated copy. The [course test](../../../apps/integrated-math-2/__tests__/convex/course-delivery.test.ts) checked all 96 lessons. It covered 978 phase completions and 192 attempts. Only an active administrator can publish a lesson. The teacher sees the paper key only when the published question matches the source.
+
+The signed-in browser check covered Lesson 4.3 only. A local administrator published the lesson. A student saw no lesson until a teacher assigned it. The student submitted 8, completed the IM1 review and a new question, then corrected the answer to 7. The result persisted after reload. The teacher saw both attempts. The student could not see the teacher key. No school records changed.
+
+**Grading.** Follow the [practice requirements](./spec.md). The server checks supported answers. A teacher checks explanations and proofs against a rubric when the software cannot verify them. The [preliminary artificial intelligence grading pilot](./bm2-workbook-scope.md) covers Business Math workbooks only. A checkpoint score cannot establish mastery of a whole standard.
+
+**IM2 standards.** Check existing records before migration. The revised seed preserves local edits. The description of A-REI.B.4 now includes the derivation, the solution methods and complex roots. Keep four local examples open. Examples 13.4.021 and 13.4.022 apply identities. Neither proves them. Example 13.5.028 uses a cosecant inequality. Example 13.5.030 uses the tangent period. The local list lacks F-TF.A.3 and F-TF.A.4. Preserve the component links and the alignment exception in the shared graph.
+
+### Prerequisite review
 
 Of the 57 proposed required operations, 22 were already prerequisites after the first repair. The second repair added 29 draft prerequisites and six support links. The six support links cover table rates, exponent rules, conjugates, two polynomial end behavior tasks and function decomposition. For example, a student can identify a correct decomposition without composing the functions. Check composition separately.
 
@@ -25,6 +50,30 @@ Candidate `9d4950d` had 65 prerequisites for 61 skills. The [conditional review]
 - APPC Topic 3.8 offers a direct entry check. The new shared skill `math.us-hs.skill.evaluate-tangent-from-terminal-ray-coordinates` separates slope and the undefined case from broad IM3 trigonometry. The two course placements and the earlier APPC Topic 3.2 introduction use one identifier. The earlier IM3 item covers only a defined value. The standard link covers part of F-TF.A.2.
 - The shared error tracker now requires a verified grade on the affected skill. The IM3 teacher score no longer adds percentages. It preserves teacher decisions and records with no identified author. Existing historical totals still need review. A self-check never changes mastery. The apps still use separate profiles. The local report accepts reviewed decisions and matched scores.
 
+### Checkpoint review and IM2 lesson links on 20 December
+
+Use the first missed operation to choose a question. A wrong answer suggests a possible error. Check the operation before assigning review. An entry check covers knowledge from before the series. A current step checks part of the lesson itself.
+
+| Course | Checkpoints | Earlier IM1 lesson | Earlier IM2 lesson | Entry check | Current step |
+|---|---:|---:|---:|---:|---:|
+| Integrated Math 1 (IM1) | 93 | 55 | 0 | 13 | 25 |
+| Integrated Math 2 (IM2) | 96 | 48 | 19 | 12 | 17 |
+
+Open the student response. Use the skill identifier from the teacher view to search **Skills** in the [local report](../../../outputs/hs-curriculum-review.html). These 122 referrals to earlier lessons are separate from the 122 graph prerequisites. The counts happen to match.
+
+The first incorrect response to the smaller question gives a hint. The second gives a worked solution. Invalid input does not use a hint. Check the new problem. Then return to the original question. The student must submit an answer to change the score. Review alone gives no credit.
+
+Local sign-in tests covered six IM1 lessons. The IM2 checks used isolated assigned lessons. They did not publish drafts. The student and teacher checks used widths of 390 and 1,280 pixels. The IM1 run passed 735 tests. The latest IM2 run passed 540 tests. The two applications still keep separate student records.
+
+The IM2 lesson list now has 89 main links and 79 supporting links to 73 distinct Common Core codes. Use the following limits.
+
+- [Lesson 7.6](../../../apps/integrated-math-2/curriculum/modules/module-7-lesson-6) uses the addition rule for its core task. The optional extension covers [expected value](https://www2.cde.ca.gov/cacs/id/web/980) and [comparison of choices](https://www2.cde.ca.gov/cacs/id/web/984). Check the cost in both outcomes. Rows 628 and 629 have no IM2 school objective. Exclude this work from core coverage.
+- [Lesson 8.1](../../../apps/integrated-math-2/curriculum/modules/module-8-lesson-1) checks the function test before classification. Repeated inputs with different outputs rule out a function. Repeated outputs alone do not. [Lesson 8.3](../../../apps/integrated-math-2/curriculum/modules/module-8-lesson-3) checks numerical and algebraic inputs. Require the meaning of both values. To verify the maximum, also require the bound and its location.
+- Lessons 13.1, 13.2, 13.4 and 13.5 now have eight more draft skill placements. Use the [paper work](../../../apps/integrated-math-2/curriculum/independent-paper.json) to check the [unit circle proof](https://www2.cde.ca.gov/cacs/id/web/810). Lesson 13.1 scores the missing value separately. The Functions area in the IM2 alignment table has six direct matches among 14 references. Three need an objective check. Two cover a component. Three lack a local match.
+- In [Lesson 13.5](../../../apps/integrated-math-2/curriculum/modules/module-13-lesson-5), compare the [two curves](../../../apps/integrated-math-2/public/curriculum/module-13-lesson-5/verify-solutions.svg). Check a different plot on paper. Ask why equal heights give solutions. This supports part of [A-REI.D.11](https://www2.cde.ca.gov/cacs/id/web/685). The numerical checkpoint alone cannot verify the graph.
+
+The draft uses the added tasks for these decisions. It preserves the limits of the original worksheets. All 25 graph checks and the structure check passed. Keep automatic credit and placement off.
+
 ### Classroom checks on 19 December
 
 Use **Component checks** in the [local report](../../../outputs/hs-curriculum-review.html). Select a target and one possible weakness. Ask the student to show the work. Compare it with the teacher key. Model the missed step if the error repeats. Give a fresh check and return to the target without help. Print the student copy. Keep the HTML file with the teacher because it includes the keys.
@@ -36,7 +85,7 @@ The signed-in checks used local demonstration classes. No school records, public
 - In IM3 Lesson 1.5, a student entered 8 at the square step. The server scored Example 8 at 6/7. The teacher saw one suggested check across 17 answer panels. Both views identified the constant step. The student corrected the constant in the check and found both roots of a new quadratic. The original score stayed at 6/7. Reloading restored the submission and suggestion. It restarted the optional check.
 - In IM3 Lesson 1.6 Example 1, the teacher confirmed the Guided score of 11/11 and the Independent score of 8/8. Reload restored eight answers. Across both lessons, the teacher saw 19 scored records. Nine receipt or submission requests and five phase completions initially returned HTTP 500. The local Convex backend reported one-second timeouts. Retries succeeded. Repeat this test without concurrent builds and check the cause before release.
 - In IM2, the teacher saw three students and no draft assignment. The student could not start Lesson 12.5. The direct link initially caused a server error. After the repair, signed-in HTTP requests for the draft and a missing lesson both returned 404. Neither response exposed content. The Chrome retry timed out. Automated tests verified access to an assigned lesson. The write path still rejects unauthorized attempts. The course must expose an approved assignment before a student can complete this lesson.
-- The five IM2 Unit 13 practice families now reference functions. The [Common Core standards](https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=71) distinguish identities from right triangle applications. The app review retained 29 draft links for eight skills and 25 examples. Graphical verification and four examples still lack an adequate match. The seed skips existing family rows. Check stored records before using these links for reporting.
+- The five IM2 Unit 13 practice families now reference functions. The [Common Core standards](https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf#page=71) distinguish identities from right triangle applications. The app review retained 29 draft links for eight skills and 25 examples. At that point, graphical verification and four examples lacked an adequate match. The [later review](#checkpoint-review-and-im2-lesson-links-on-20-december) added a graphical task. The seed skips existing family rows. Check stored records before using these links for reporting.
 - [AP Precalculus Topic 2.6](../../../apps/pre-calculus/curriculum/topics/unit-2-topic-2.6.md) separates model construction and validation. The [lesson](../../../apps/pre-calculus/curriculum/modules/unit-02-exponential-logarithmic/lesson-2-6/lesson.md) includes both tasks. The teacher must check the constructed equations separately. The draft skill covers validation. Use [S-ID.B.6](https://www.cde.ca.gov/be/cc/cd/documents/may2012item12catt2.pdf#page=58) for fitting and residual analysis. Check model construction and family choice separately. New lesson links use version 2. The change leaves prior records intact.
 
 The app corrections do not change the shared candidate or migrate student records. Cross-course history, live reporting and classroom approval remain open.
@@ -134,11 +183,11 @@ Open **Lessons**, **Objectives** or **Skills** in the [local report](../../../ou
 
 1. Open the [student competency view](../../../apps/integrated-math-3/components/teacher/StudentCompetencyDetailGrid.tsx). Choose a strand or all strands. Select **Copy Common Core evidence**. Copy each relevant page for one student. The rows omit names, student identifiers and answers. The export cannot detect a mixture of students.
 2. In the [local report](../../../outputs/hs-curriculum-review.html), open **Student progress**. Select **Review IM3 work**. Enter two cutoff dates. Paste the rows. The first period ends on the earlier cutoff. The next period starts the following day. Both dates use Coordinated Universal Time.
-3. Check the underlying work. Each decision starts at unknown. Component evidence alone cannot support mastery. A direct link identifies a task to inspect. Check the full standard and the help record before selecting mastery. A task score cannot make this decision.
+3. Check the underlying work. Each decision starts at unknown. Component evidence alone cannot support mastery. For imported IM3 work, **Mastered** requires a direct match for both the skill and the lesson. Check the full standard and the help record before selecting mastery. A task score cannot make this decision.
 4. Select **Summarize reviewed decisions** to check the change by strand. Use a separate temporary key for each student. Editing the pasted rows clears the key. Clear the review before changing students.
 5. For **Score comparison**, use the matching Integrated Math 1, 2 or 3 assessment. Confirm the test version and the local instructional area mapping. Use dated evidence from before each test. No matched school results were available. No school correlation was calculated.
 
-The 126 skills have 179 distinct skill-to-standard links. Repeated use across 201 assigned examples gives 289 task-to-standard links for 66 codes. Of those links, 114 are direct and 175 cover a component. The (+) designation applies to 44 links. The browser tests checked all 289 links, repeated rows, conflicting attempts, overlapping standards, dates, incomplete decisions and key changes. The teacher view check used local test data. It included the text selection fallback when the browser could not copy the text.
+The 126 skills have 179 distinct skill-to-standard links. Repeated use across 201 assigned examples gives 289 task-to-standard links for 66 codes. Of those links, 114 are direct at the skill level and 175 cover a component. Only 72 of the 114 also match the lesson directly. The other 42 require more evidence. The (+) designation applies to 44 links. The browser tests checked all 289 links, repeated rows, conflicting attempts, overlapping standards, dates, incomplete decisions and key changes. The teacher view check used local test data. It included the text selection fallback when the browser could not copy the text.
 
 **IM3 Lesson 1.1.** A student acknowledgement of a graph or domain and range example cannot confirm teacher instruction. Earlier scheduled requests for these examples cannot create credit. Version 2 uses a different graph. The app withholds confirmation when the current source is unavailable or ambiguous. The teacher sees this condition separately from an empty response list. Verify the version 2 binding before approval. Review the remaining Worked modes before using them for placement.
 
@@ -469,7 +518,7 @@ The earlier objective inventory and the draft skill graph still contain excerpts
 
 ### IM2 draft standards on 20 December
 
-The 96 lessons had 149 links. The review checked the objectives, written exercises and checkpoints. The revised set has 89 main links and 75 supporting links to 71 distinct codes. Lessons 1.2, 1.4, 1.5, 2.1, 2.6, 6.8 and 13.5 have supporting codes only. Neither the code nor the checkpoint establishes mastery.
+The 96 lessons had 149 links. The review checked the objectives, written exercises and checkpoints. The first revision had 89 main links and 75 supporting links to 71 distinct codes. The [later review](#checkpoint-review-and-im2-lesson-links-on-20-december) added four supporting links. Lessons 1.2, 1.4, 1.5, 2.1, 2.6, 6.8 and 13.5 have supporting codes only. Neither the code nor the checkpoint establishes mastery.
 
 - Lesson 1.5 has a parity proof. A separate exercise addresses [rational and irrational numbers](https://www.thecorestandards.org/Math/Content/HSN/RN/B/3/). The [triangle proof standard](https://www.thecorestandards.org/Math/Content/HSG/CO/C/10/) does not apply to the parity argument.
 - Lesson 4.5 distinguishes trigonometric ratios from the [complementary angle relationship](https://www.thecorestandards.org/Math/Content/HSG/SRT/C/7/).
