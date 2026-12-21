@@ -12,7 +12,7 @@ A student can complete the square correctly and still omit the imaginary unit. T
 
 The [student practice guide](#student-practice-for-every-prerequisite-on-21-december) covers the 91 prerequisite links within courses and the 34 that start in a prior course. The [inverse check](#im3-inverse-functions-on-21-december) uses the new IM2 composition placement. The [IM1 proof revision](#im1-proof-lessons-and-period-counts-on-20-december) supplies missing givens. Use the [teacher guide](#teacher-guide-to-the-34-cross-course-prerequisites) to distinguish checks from approved requirements. The student checks do not change graph status.
 
-The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `f645646` has 976 skills, 1,155 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
+The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `158ec57` has 976 skills, 1,155 skill placements and 3,575 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
 ### January 1 readiness on 22 December
 
@@ -44,6 +44,23 @@ In **Objectives**, check the following work before awarding credit.
 
 **Grading in January.** The server scores supported answers. Teachers use rubrics for work that requires judgment. The [artificial intelligence (AI) grading plan](../../archive/openrouter-sdk-ai-layer_20261114/spec.md#follow-up-work) requires a later evaluation with real work that teachers have scored. No AI score changes student mastery in these four courses.
 
+### AP Unit 3 graph and sine hint on 22 December
+
+The [student lessons](../../../apps/pre-calculus/curriculum/modules/unit-03-trigonometric-polar) contain 59 worked examples. All 59 now match the [app graph](../../../apps/pre-calculus/curriculum/skill-graph/nodes.json) and the [shared review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md). The app added seven missing records. The shared graph added three. The shared graph also retains three earlier inverse value questions. For the current inverse graph constructions in Topic 3.9, use shared records 004 through 006. The app numbers them 001 through 003.
+
+**Use the correct evidence.** All 79 shared example links to Common Core agree with the app on scope. The app retains three additional component links for the domain restrictions in Topic 3.9. The [teacher report](../../../outputs/hs-curriculum-review.html) distinguishes the example from the skill.
+
+- In 3.1 Example 2, use the six-unit period of the first graph. Example 3 uses five. In 3.6 Example 3, ask for a description of the graph.
+- In 3.8 Example 6, check horizontal compression, the shift, the center and both asymptotes. Check graph construction separately.
+- In 3.12 Example 1, keep both domain restrictions when canceling. Example 6 applies the sum formulas to unequal angles. It does not prove them.
+- In 3.14 Example 5, only the rectangular calculation that completes the square supports part of G-GPE.A.1. The student sketch in Problem 4 does not require that calculation. Keep the polar graphing skill separate.
+
+**Use [Topic 3.4 version 5](../../../apps/pre-calculus/curriculum/topics/unit-3-topic-3.4.md).** In Guided Practice Problem 2, ask students to track the vertical coordinate from π to 3π/2. The earlier hint implied that sine kept decreasing until 2π. Keep prior responses with their original edition. In a disposable class, the version change first prevented the recommendation from appearing. After the correction, the student saw the hint and returned to Independent Practice. The teacher saw one response after a lost reply and retry. A change from 1/2 to 2/2 cleared the earlier recommendation in the student view and report.
+
+**Verification.** The [graph tests](../../../apps/pre-calculus/__tests__/curriculum/unit3-graph.test.ts) first failed for all 15 topics. We checked the 59 example texts, all 30 Worked and Guided sections, individual steps, hints, lesson links and teacher records. The 50 shared tests passed. The graph structure check passed. All 976 skill decisions and 125 prerequisite checks matched the earlier results. Two runs produced the same candidate. All 80 report tests passed before the edition change. All six affected report tests passed after it. The AP suite passed 7,639 tests. One source inventory test skipped the missing local Passwater files. The focused tests covered 16 of 18 lines in the two changed TypeScript files. Formatting, lint, type checks, builds and Measure Doctor passed in the isolated copy.
+
+**Open issues.** The [local graph](../../../apps/pre-calculus/curriculum/skill-graph/edges.json) has 381 nodes and 811 edges. It passes schema validation. The course validator still reports 86 missing alignments. Unit 1 has 13 examples and 43 skills. Unit 2 has 16 skills. Unit 4 has 14 skills. Sixteen Unit 1 skills also lack generator links. Inspect the existing generators before changing readiness. No Unit 3 record has a validation error. All changes remain local. Verify content approval, the published lesson and school access before classroom use.
+
 ### AP tangent practice and placement on 22 December
 
 **Use the same task for direct entry from either course.** In Advanced Placement (AP) Precalculus, open [Topic 3.8](../../../apps/pre-calculus/curriculum/modules/unit-03-trigonometric-polar/lesson-3-8/lesson.md). Select **Construct a tangent branch from the unit circle**. Ask for a sketch. A student can try this check without an Integrated Math 3 (IM3) record. The [server](../../../apps/pre-calculus/convex/course.ts) requires the published lesson in Unit 3. A published Topic 1.8 cannot substitute for Topic 3.8.
@@ -66,7 +83,7 @@ In **Objectives**, check the following work before awarding credit.
 
 A signed-in student in a disposable class scored 6/6, 0/6 and 6/6 on three different versions. All five earlier checks appeared after the second attempt and reload. The teacher saw all 114 attempts across three pages. The report showed 19 skills and 60 suggested checks. It left the mastery fields empty. No school data or paid model was used.
 
-**Open graph issue.** The [local graph](../../../apps/pre-calculus/curriculum/skill-graph/nodes.json) lacks seven worked examples from the current Unit 3 lessons. The [shared review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) has Topic 3.1 Example 4, Topic 3.4 Example 4, Topic 3.8 Example 5 and Topic 3.12 Example 5. Both graphs still lack Topic 3.8 Example 6 on transformations, Topic 3.12 Example 6 on sum identities and Topic 3.14 Example 5 on a polar circle. Check the example text, standards and practice links before using the graph for credit.
+The [Unit 3 graph review](#ap-unit-3-graph-and-sine-hint-on-22-december) resolved the seven missing worked examples. Check the graph of the transformed tangent function separately from the six scored answers.
 
 **Release checks.** The [lesson setup](../../../apps/pre-calculus/convex/seed.ts) uses `seed:seedTransferPractice` to add missing activities. A new activity starts with status `unreviewed`. Review the material with a teacher and verify the published edition and link at school. No production data changed.
 
@@ -990,8 +1007,8 @@ Use the [student lesson](../../../apps/pre-calculus/curriculum/modules) to find 
 
 | Version | Topics |
 | --- | --- |
-| 5 | 1.14, 2.13, 3.8 and 3.12 |
-| 4 | 1.1, 1.2, 1.3, 1.5, 1.6, 1.11, 2.1, 2.2, 2.7, 2.8, 2.15, 3.1, 3.4, 3.10 and 3.14 |
+| 5 | 1.14, 2.13, 3.4, 3.8 and 3.12 |
+| 4 | 1.1, 1.2, 1.3, 1.5, 1.6, 1.11, 2.1, 2.2, 2.7, 2.8, 2.15, 3.1, 3.10 and 3.14 |
 | 3 | The other 38 instructional topics |
 | 2 | 2.6 |
 
