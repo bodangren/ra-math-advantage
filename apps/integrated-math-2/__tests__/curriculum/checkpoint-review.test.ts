@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
+import reviews from "../../curriculum/checkpoint-review.json";
 import questions from "../../curriculum/questions.json";
 import { gradeQuestion,questionSchema } from "../../lib/practice/question";
 
@@ -50,4 +51,40 @@ it("requires a general proof on paper and a separate signed value at the 13.1 ch
   expect(gradeQuestion(questionSchema.parse({ ...retry, kind: "numeric" }), "-15/17").score).toBe(
     1,
   );
+});
+
+it("uses a fixed coordinate and a distance before the rectangle problem", () => {
+  const { step, skillId } = reviews["module-2-lesson-4"];
+  expect(skillId).toContain("one-coordinate");
+  expect(step.prompt).toMatch(/\(x, 7\).*25 units.*origin.*x²/);
+  expect(step.hint).toContain("Distance Formula");
+  expect(step.answer).toBe(25 ** 2 - 7 ** 2);
+  expect(step.explanation).toContain("x² + 7² = 25²");
+});
+
+it("uses a rectangle diagonal before the right triangle problem", () => {
+  const { step, skillId } = reviews["module-4-lesson-2"];
+  expect(skillId).toContain("properties-of-rectangles");
+  expect(step.prompt).toMatch(/rectangle.*7 cm.*24 cm.*diagonal/);
+  expect(step.hint).toContain("right triangle");
+  expect(step.answer).toBe(7 ** 2 + 24 ** 2);
+  expect(step.explanation).toContain("7² + 24²");
+});
+
+it("uses given angles to order sides before the special triangle problem", () => {
+  const { step, skillId } = reviews["module-4-lesson-4"];
+  expect(skillId).toBe("math.us-hs.skill.order-triangle-sides-from-angle-measures");
+  expect(step.prompt).toMatch(/30°.*60°.*shortest side/);
+  expect(step.answer).toBe(Math.min(30, 60, 90));
+  expect(step.explanation).toContain("smallest angle");
+});
+
+it("checks substitution on two lines before the line and parabola problem", () => {
+  const { step, retry, skillId } = reviews["module-12-lesson-7"];
+  expect(skillId).toContain("one-solution-li");
+  expect(step.prompt).toContain("y = 3x and y = 2x − 7");
+  expect(step.hint).toContain("Substitute");
+  expect(3 * step.answer).toBe(2 * step.answer - 7);
+  expect(step.explanation).toContain("3x = 2x − 7");
+  expect(retry.prompt).toContain("y = x²");
 });

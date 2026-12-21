@@ -179,10 +179,10 @@
     "source": "Integrated Math 1, Lesson 10.4",
     "skillId": "math.us-hs.skill.find-possible-values-of-one-coordinate-from-a-fixed-coordinate-and-distance",
     "step": {
-      "prompt": "A right triangle has a hypotenuse of 25 cm and one leg of 7 cm. Find the square of the other leg length in square centimeters.",
+      "prompt": "Point (x, 7) is 25 units from the origin. Find x².",
       "answer": 576,
-      "hint": "Subtract the square of the known leg from the square of the hypotenuse. Stop before taking a square root.",
-      "explanation": "The missing square is 25² − 7² = 625 − 49 = 576 square centimeters."
+      "hint": "Use the Distance Formula. Square both sides. Subtract the square of the known coordinate.",
+      "explanation": "The distance gives x² + 7² = 25². Thus x² = 625 − 49 = 576. Both 24 and −24 are possible values of x."
     },
     "retry": {
       "prompt": "A rectangular screen has a diagonal of 17 inches and a height of 8 inches. Find its width in inches.",
@@ -357,10 +357,10 @@
     "source": "Integrated Math 2, Lesson 2.4",
     "skillId": "math.us-hs.skill.apply-properties-of-rectangles-to-find-angle-measures-diagon",
     "step": {
-      "prompt": "A right triangle has legs 7 cm and 24 cm. Find the square of the hypotenuse length in square centimeters.",
+      "prompt": "A rectangle has sides of 7 cm and 24 cm. Find the square of its diagonal length in square centimeters.",
       "answer": 625,
-      "hint": "Square each leg length first. Then add the squares.",
-      "explanation": "The Pythagorean theorem gives 7² + 24² = 49 + 576 = 625 square centimeters."
+      "hint": "Draw a diagonal. Identify the two legs of the right triangle. Add their squares.",
+      "explanation": "The diagonal is the hypotenuse. Its length squared is 7² + 24² = 49 + 576 = 625 square centimeters."
     },
     "retry": {
       "prompt": "Two straight paths meet at a right angle. One path extends 20 m from the junction and the other extends 21 m. Find the straight distance in meters between their other endpoints.",
@@ -391,12 +391,12 @@
     "title": "Identify the short leg",
     "teacher": "Ask the student to mark the side opposite each angle. Check the ratio between the short leg and the hypotenuse.",
     "source": "Integrated Math 2, Lesson 1.4",
-    "skillId": "math.us-hs.skill.order-triangle-angles-from-side-lengths",
+    "skillId": "math.us-hs.skill.order-triangle-sides-from-angle-measures",
     "step": {
-      "prompt": "A right triangle has acute angles of 30° and 60°. Which angle is opposite the shortest side? Enter its measure in degrees.",
+      "prompt": "In right triangle ABC, angle A measures 30° and angle B measures 60°. Order the sides from shortest to longest. Which angle is opposite the shortest side? Enter its measure in degrees.",
       "answer": 30,
       "hint": "Compare the angle measures. A shorter side is opposite a smaller angle.",
-      "explanation": "The smallest angle measures 30°, so its opposite side is the short leg."
+      "explanation": "The angles increase from A to B to C. The sides in order are BC, AC and AB. The smallest angle is A at 30°, opposite the short leg BC."
     },
     "retry": {
       "prompt": "A triangular bracket has angles of 30°, 60° and 90°. Its hypotenuse measures 23 cm. Find the length in centimeters of the side opposite 30°.",
@@ -1565,10 +1565,10 @@
     "source": "Integrated Math 1, Lesson 7.2",
     "skillId": "math.us-hs.skill.substitute-an-isolated-expression-to-solve-a-one-solution-li",
     "step": {
-      "prompt": "For y = x² and y = 2x + 7, write the intersection equation as x² − 2x + c = 0. Find c.",
+      "prompt": "Solve y = 3x and y = 2x − 7 by substitution. Find x.",
       "answer": -7,
-      "hint": "Set the two expressions for y equal. Subtract the entire linear expression from both sides.",
-      "explanation": "The equality x² = 2x + 7 becomes x² − 2x − 7 = 0, so c = −7."
+      "hint": "Substitute 3x for y in the second equation. Subtract 2x from both sides.",
+      "explanation": "The two expressions for y must agree. From 3x = 2x − 7, subtract 2x to get x = −7. Both lines give y = −21 at this input."
     },
     "retry": {
       "prompt": "Solve y = x² and y = 3x + 4 together. Enter the larger x-coordinate of intersection.",
