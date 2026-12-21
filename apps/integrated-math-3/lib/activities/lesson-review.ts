@@ -21,16 +21,17 @@ export const reviewChecks = {
   ...graphChecks,
   ...rationalChecks,
   half: {
-    teacher:
-      "IM2 Lesson 12.5. Ask for half the signed coefficient of x. Keep the sign before squaring.",
+    earlierLesson: "IM2 Lesson 12.5",
+    teacher: "Ask for half the signed coefficient of x. Keep the sign before squaring.",
     title: "Check the signed half",
     prompt: "Find half the coefficient of x in x² − 10x + c.",
     fields: [["Signed half", -5]],
     hint: "Divide the coefficient by 2. Keep its sign.",
   },
   binomial: {
+    earlierLesson: "IM2 Lesson 11.4",
     teacher:
-      "IM2 Lesson 11.4. Ask for the signed term in the binomial. Expand the square and compare all three terms.",
+      "Ask for the signed term in the binomial. Expand the square and compare all three terms.",
     title: "Expand a squared binomial",
     prompt: "Expand (x − 4)² as x² + bx + c.",
     fields: [
@@ -40,8 +41,8 @@ export const reviewChecks = {
     hint: "Multiply (x − 4) by itself. Combine the two terms in x.",
   },
   move: {
-    teacher:
-      "IM1 Lesson 2.2. Ask the student to move the constant by adding the same value to both sides.",
+    earlierLesson: "IM1 Lesson 2.2",
+    teacher: "Ask the student to move the constant by adding the same value to both sides.",
     title: "Move the constant",
     prompt: "Write x² − 6x + 8 = 0 with only x² − 6x on the left.",
     fields: [["New right side", -8]],
@@ -61,8 +62,9 @@ export const reviewChecks = {
     hint: "Use both signs for √16. Add 5 to each value of u. The two values of x can have the same sign.",
   },
   substitute: {
+    earlierLesson: "IM1 Lesson 1.2",
     teacher:
-      "IM1 Lesson 1.2. Ask the student to substitute each proposed root into the original polynomial. Compare with a value that is not a root.",
+      "Ask the student to substitute each proposed root into the original polynomial. Compare with a value that is not a root.",
     title: "Check by substitution",
     prompt: "Evaluate f(x) = x² − x − 6 at each input. A root gives zero.",
     fields: [
@@ -73,8 +75,9 @@ export const reviewChecks = {
     hint: "Put each input in parentheses. Square the input. Then subtract the input and subtract 6.",
   },
   vertexForm: {
+    earlierLesson: "IM2 Lesson 12.5",
     teacher:
-      "IM2 Lesson 12.5. Check the leading coefficient. Ask how a change inside the parentheses changes the constant outside.",
+      "Check the leading coefficient. Ask how a change inside the parentheses changes the constant outside.",
     title: "Check the outside adjustment",
     prompt:
       "Start with y = 2(x² − 6x) + 5. Add 9 inside the parentheses. What must you add outside? Write the result as y = 2(x − h)² + k.",
@@ -86,16 +89,17 @@ export const reviewChecks = {
     hint: "The increase is 2 times 9. Subtract this increase from 5 to get k.",
   },
   axis: {
+    earlierLesson: "IM2 Lesson 12.1",
     teacher:
-      "IM2 Lesson 12.1. Ask which value of x makes the squared term zero. Use it to write the vertical axis of symmetry.",
+      "Ask which value of x makes the squared term zero. Use it to write the vertical axis of symmetry.",
     title: "Find the axis of symmetry",
     prompt: "Find the axis of symmetry for y = −2(x + 5)² − 3.",
     fields: [["Axis x =", -5]],
     hint: "Find the x that makes x + 5 equal to zero.",
   },
   vertex: {
-    teacher:
-      "IM2 Lesson 12.1. Check both coordinates. Ask which x makes the squared term zero and find y there.",
+    earlierLesson: "IM2 Lesson 12.1",
+    teacher: "Check both coordinates. Ask which x makes the squared term zero and find y there.",
     title: "Find the vertex",
     prompt: "Find the vertex (h, k) of y = 4(x − 2)² − 9.",
     fields: [
@@ -105,16 +109,16 @@ export const reviewChecks = {
     hint: "Find the x that makes the square zero. Find y at that x.",
   },
   extremum: {
-    teacher:
-      "IM2 Lesson 12.1. Ask how the sign of the leading coefficient determines a maximum or minimum.",
+    earlierLesson: "IM2 Lesson 12.1",
+    teacher: "Ask how the sign of the leading coefficient determines a maximum or minimum.",
     title: "Check for a maximum or minimum",
     prompt: "Does y = 2(x + 3)² − 5 have a maximum or a minimum?",
     fields: [["Extremum", "Minimum", extrema]],
     hint: "A positive leading coefficient makes the parabola open up. A negative one makes it open down.",
   },
   extremumValue: {
-    teacher:
-      "IM2 Lesson 12.1. Check the value of y at the vertex. Distinguish it from the x-coordinate.",
+    earlierLesson: "IM2 Lesson 12.1",
+    teacher: "Check the value of y at the vertex. Distinguish it from the x-coordinate.",
     title: "Find the extremum value",
     prompt: "What is the minimum value of y = 2(x + 3)² − 5?",
     fields: [["Extremum value", -5]],
@@ -140,7 +144,8 @@ export const reviewChecks = {
     hint: "The opposite of a negative number is positive.",
   },
   denominator: {
-    teacher: "IM2 Lesson 12.6. Ask for a with its sign. Check the value of 2a.",
+    earlierLesson: "IM2 Lesson 12.6",
+    teacher: "Ask for a with its sign. Check the value of 2a.",
     title: "Check the denominator",
     prompt: "Find the denominator of the quadratic formula for −3x² + 5x + 1 = 0.",
     fields: [
@@ -150,8 +155,9 @@ export const reviewChecks = {
     hint: "Read the signed coefficient of x². Multiply it by 2.",
   },
   radical: {
+    earlierLesson: "IM2 Lesson 10.5",
     teacher:
-      "IM2 Lesson 10.5. Ask for the largest square factor of the absolute value of the discriminant. Check the remaining factor separately.",
+      "For a negative discriminant, ask the student to take out i first. Ask for the largest square factor of the absolute value of the discriminant. Check the remaining factor separately.",
     title: "Simplify the radical",
     prompt: "Write √180 as m√r. Use a positive square-free r.",
     fields: [
@@ -203,8 +209,8 @@ export const reviewChecks = {
     hint: "Zero gives a repeated root. A negative D gives nonreal conjugates. For positive D, a perfect square gives rational roots. Otherwise the roots are irrational.",
   },
   divide: {
-    teacher:
-      "IM1 Lesson 2.2. Ask the student to divide every term by the leading coefficient. Check the signs.",
+    earlierLesson: "IM1 Lesson 2.2",
+    teacher: "Ask the student to divide every term by the leading coefficient. Check the signs.",
     title: "Check division",
     prompt: "Divide 4x² − 12x + 20 = 0 by 4.",
     fields: [
@@ -214,15 +220,17 @@ export const reviewChecks = {
     hint: "Divide each term by 4. Keep the sign of each term.",
   },
   constant: {
-    teacher: `IM2 Lesson 12.5. ${constantPrompt} Ask the student to square half the coefficient of x. Check that (x − 5)² gives c = 25.`,
+    earlierLesson: "IM2 Lesson 12.5",
+    teacher:
+      "Ask the student to square half the coefficient of x. Check that (x − 5)² gives c = 25.",
     title: "Check the constant",
     prompt: constantPrompt,
     fields: [["Value of c", 25]],
     hint: "Square half the coefficient of x. Then check by expanding the binomial.",
   },
   balance: {
-    teacher:
-      "IM2 Lesson 12.5. Ask the student to add the same number to both sides and expand the square.",
+    earlierLesson: "IM2 Lesson 12.5",
+    teacher: "Ask the student to add the same number to both sides and expand the square.",
     title: "Check both sides",
     prompt: "Add 16 to each side of x² + 8x = −21. Write the result as (x + a)² = b.",
     fields: [

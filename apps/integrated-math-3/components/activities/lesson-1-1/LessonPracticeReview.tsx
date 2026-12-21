@@ -6,19 +6,44 @@ import type { LessonPracticeReceipt } from "@/lib/activities/submission";
 
 type Step = NonNullable<LessonPracticeReceipt["review"]>;
 
-const classifyRetry = {
-  title: "Classify another quadratic",
-  prompt:
-    "Find D for 2x² − 6x + 1 = 0. Count the distinct real roots and classify them without solving.",
-  fields: [
-    ["Discriminant D", 28],
-    ["Number of distinct real roots", 2],
-    ["Root type", "Two irrational real roots", rootTypes],
-  ],
-  hint: "Calculate (−6)² − 4(2)(1). Check the sign and whether the result is a perfect square.",
-  feedback:
-    "Correct. D = 28 is positive and is not a perfect square. There are two irrational real roots.",
-} as const;
+function classifyRetry(parts: LessonPracticeReceipt["parts"]) {
+  // Several incorrect entries can come from one miscalculated discriminant.
+  const cases = [
+    ["square", "2x² − 7x + 3 = 0", 25, 2, "Two distinct rational roots"],
+    ["nonsquare", "2x² − 6x + 1 = 0", 28, 2, "Two irrational real roots"],
+    ["zero", "2x² − 12x + 18 = 0", 0, 1, "One repeated rational root"],
+    ["negative", "3x² + 4x + 5 = 0", -44, 0, "Two nonreal conjugates"],
+  ] as const;
+  const missed = cases.filter(([kind]) =>
+    parts.some(({ partId, isCorrect }) => !isCorrect && partId.startsWith(kind + "-")),
+  );
+  return {
+    title: missed.length === 1 ? "Classify another quadratic" : "Classify the new quadratics",
+    prompt:
+      missed.length === 1
+        ? "Find D for " +
+          missed[0][1] +
+          ". Count the distinct real roots and classify the roots without solving."
+        : "Find D for each equation. Count the distinct real roots. Classify the roots without solving.",
+    fields: missed.flatMap(([, equation, d, count, type]) => {
+      const prefix = missed.length === 1 ? "" : equation + " · ";
+      return [
+        [prefix + "Discriminant D", d],
+        [prefix + "Number of distinct real roots", count],
+        [prefix + "Root type", type, rootTypes],
+      ] as const;
+    }),
+    hint: "Calculate D = b² − 4ac. Check its sign. If D is positive, check whether it is a perfect square.",
+    feedback:
+      "Correct. " +
+      missed
+        .map(
+          ([, equation, d, , type]) =>
+            `For ${equation}, D = ${String(d).replace(/^-/, "−")}. There ${d === 0 ? "is" : "are"} ${type.toLowerCase()}.`,
+        )
+        .join(" "),
+  };
+}
 
 const realRetry = {
   title: "Solve another quadratic",
@@ -60,16 +85,19 @@ const squareRetry = {
   feedback: "Both roots are correct. The solutions are 2 + i√7 and 2 − i√7.",
   title: "Try another quadratic",
   prompt:
-    "Solve 2x² − 8x + 22 = 0. Divide by 2. Move the constant. Complete the square. Write both roots as a + ki√r with a square-free r.",
+    "Solve 2x² − 8x + 22 = 0. Divide by 2. Keep zero on the right. Then move the constant. Write the result as (x + p)² = q after you complete the square. Write both roots as a + ki√r with a square-free r.",
   fields: [
+    ["Coefficient of x after division", -4],
+    ["Constant after division", 11],
     ["Number added to both sides", 4],
+    ["Signed term p", -2],
     ["Right side of the squared equation", -7],
     ["Real part", 2],
     ["Positive radicand", 7],
     ["Positive imaginary coefficient", 1],
     ["Negative imaginary coefficient", -1],
   ],
-  hint: "Check (x − 2)² against the normalized equation. Use both signs for the imaginary term.",
+  hint: "Divide every term by 2. Halve the new coefficient of x to get p. Add p² to both sides. Use both signs for the imaginary term.",
 } as const;
 
 const trinomialRetry = {
@@ -137,7 +165,7 @@ function quadraticRetry(parts: LessonPracticeReceipt["parts"]) {
   const hasPart = (id: string) => parts.some(({ partId }) => partId === id);
   if (hasPart("positive-imaginary-root")) return nonrealRetry;
   if (hasPart("center")) return realRetry;
-  if (hasPart("square-count")) return classifyRetry;
+  if (hasPart("square-count")) return classifyRetry(parts);
   if (hasPart("binomial")) return trinomialRetry;
   if (hasPart("add")) return monicRetry;
   if (hasPart("root-one")) return fractionRetry;
@@ -245,11 +273,11 @@ export function LessonPracticeReview({
       )}
       {stage !== "done" && (
         <>
-          {stage === "check" && step === "constant" && retry === squareRetry && (
-            <p className="text-sm text-muted-foreground">IM2 Lesson 12.5 · Complete the square</p>
-          )}
           {"earlierLesson" in task && (
-            <p className="text-sm text-muted-foreground">{task.earlierLesson}</p>
+            <p className="text-sm text-muted-foreground">
+              {task.earlierLesson}
+              {task === reviewChecks.constant && " · Complete the square"}
+            </p>
           )}
           <p>{prompt}</p>
           {task.fields.map(([label, , options], index) => (

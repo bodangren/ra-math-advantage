@@ -29,6 +29,19 @@ describe("lesson practice receipt", () => {
     ["polyRate", "IM1 Lesson 4.2"],
     ["discriminant", "IM2 Lesson 12.6"],
     ["realCount", "IM2 Lesson 12.6"],
+    ["half", "IM2 Lesson 12.5"],
+    ["move", "IM1 Lesson 2.2"],
+    ["binomial", "IM2 Lesson 11.4"],
+    ["substitute", "IM1 Lesson 1.2"],
+    ["vertexForm", "IM2 Lesson 12.5"],
+    ["axis", "IM2 Lesson 12.1"],
+    ["vertex", "IM2 Lesson 12.1"],
+    ["extremum", "IM2 Lesson 12.1"],
+    ["extremumValue", "IM2 Lesson 12.1"],
+    ["radical", "IM2 Lesson 10.5"],
+    ["divide", "IM1 Lesson 2.2"],
+    ["balance", "IM2 Lesson 12.5"],
+    ["denominator", "IM2 Lesson 12.6"],
     ["fnInput", "IM1 Lesson 3.2"],
     ["fnDirect", "IM1 Lesson 3.2"],
     ["fnYear", "IM1 Lesson 3.2"],
@@ -196,6 +209,9 @@ describe("lesson practice receipt", () => {
     expect(practice.queryByText(/25/)).toBeNull();
     for (const [label, value] of [
       ["Number added to both sides", "4"],
+      ["Coefficient of x after division", "-4"],
+      ["Constant after division", "11"],
+      ["Signed term p", "-2"],
       ["Right side of the squared equation", "-7"],
       ["Real part", "2"],
       ["Positive radicand", "7"],
@@ -234,7 +250,7 @@ describe("lesson practice receipt", () => {
     fireEvent.change(panel.getByLabelText("Value of c"), { target: { value: "25" } });
     fireEvent.click(panel.getByRole("button", { name: "Check step" }));
     const start = panel.getByLabelText("Number added to both sides");
-    expect(start).toHaveFocus();
+    expect(panel.getByLabelText("Coefficient of x after division")).toHaveFocus();
     fireEvent.change(start, { target: { value: "4" } });
     expect(panel.getByText(/One error can affect later answers/)).toBeVisible();
     expect(panel.getByText(reviewChecks.imaginary.prompt)).not.toBeVisible();
@@ -256,6 +272,9 @@ describe("lesson practice receipt", () => {
     expect(start).toHaveValue("4");
     expect(panel.getByText(reviewChecks.branches.prompt)).not.toBeVisible();
     for (const [label, value] of [
+      ["Coefficient of x after division", "-4"],
+      ["Constant after division", "11"],
+      ["Signed term p", "-2"],
       ["Right side of the squared equation", "-7"],
       ["Real part", "2"],
       ["Positive radicand", "7"],
@@ -321,7 +340,7 @@ describe("lesson practice receipt", () => {
     enter("Value of r", "3");
     fireEvent.click(check);
     expect(screen.getByText("Try another quadratic")).toBeVisible();
-    expect(screen.getByLabelText("Number added to both sides")).toHaveFocus();
+    expect(screen.getByLabelText("Coefficient of x after division")).toHaveFocus();
   });
 
   it("explains a missed ratio only after two different answers for that ratio", () => {
@@ -619,7 +638,7 @@ describe("Lesson 1.6 extra practice", () => {
         review,
         parts: [
           { partId: marker, isCorrect: true },
-          { partId: "second", isCorrect: false },
+          { partId: marker === "square-count" ? "nonsquare-type" : "second", isCorrect: false },
         ],
       });
       const complete = vi.fn();
@@ -699,6 +718,49 @@ describe("Lesson 1.6 extra practice", () => {
     },
   );
 
+  it("rechecks each missed discriminant case once, even when the saved parts are reversed", () => {
+    render(
+      <LessonPracticeReview
+        step="realCount"
+        parts={[
+          { partId: "negative-type", isCorrect: false },
+          { partId: "negative-count", isCorrect: false },
+          { partId: "zero-count", isCorrect: false },
+          { partId: "nonsquare-d", isCorrect: true },
+          { partId: "square-count", isCorrect: false },
+        ]}
+      />,
+    );
+    const enter = (label: string, value: string) =>
+      fireEvent.change(screen.getByLabelText(label), { target: { value } });
+    for (const [label, value] of reviewChecks.realCount.fields) enter(label, String(value));
+    fireEvent.click(screen.getByRole("button", { name: "Check step" }));
+    expect(screen.getAllByRole("combobox")).toHaveLength(3);
+    expect(screen.queryByText(/2x² − 6x \+ 1 = 0/)).toBeNull();
+    const solve = screen.getByRole("button", { name: "Check solution" });
+    const cases = [
+      ["2x² − 7x + 3 = 0", "25", "2", "Two distinct rational roots"],
+      ["2x² − 12x + 18 = 0", "0", "1", "One repeated rational root"],
+      ["3x² + 4x + 5 = 0", "-44", "0", "Two nonreal conjugates"],
+    ];
+    for (const [equation, d, count, type] of cases) {
+      expect(solve).toBeDisabled();
+      enter(equation + " · Discriminant D", d);
+      enter(equation + " · Number of distinct real roots", count);
+      enter(equation + " · Root type", type);
+    }
+    const last = cases[2][0] + " · Number of distinct real roots";
+    enter(last, "2");
+    fireEvent.click(solve);
+    expect(screen.getByLabelText(last)).toHaveFocus();
+    expect(screen.getByRole("status")).toHaveTextContent(/sign/);
+    enter(last, "0");
+    fireEvent.click(solve);
+    expect(screen.queryByRole("button")).toBeNull();
+    for (const [, , , type] of cases)
+      expect(screen.getByRole("heading").textContent?.toLowerCase()).toContain(type.toLowerCase());
+  });
+
   it("restores the classification review and resets the optional check on a mode change", async () => {
     const restored = vi.fn();
     const fetchReceipt = vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
@@ -727,10 +789,10 @@ describe("Lesson 1.6 extra practice", () => {
         fireEvent.change(screen.getByLabelText(label), { target: { value } });
       }
       fireEvent.keyDown(screen.getByLabelText("Discriminant D"), { key: "Enter" });
-      expect(screen.getByText(/2x² − 6x \+ 1 = 0/)).toBeVisible();
+      expect(screen.getByText(/2x² − 12x \+ 18 = 0/)).toBeVisible();
       view.rerender(<Lesson11PracticeActivity {...props} mode="guided" />);
       expect(screen.queryByRole("region", { name: "Extra practice" })).toBeNull();
-      expect(screen.queryByText(/2x² − 6x \+ 1 = 0/)).toBeNull();
+      expect(screen.queryByText(/2x² − 12x \+ 18 = 0/)).toBeNull();
       expect(restored).toHaveBeenCalledOnce();
       expect(fetchReceipt).toHaveBeenCalledOnce();
     } finally {
@@ -772,6 +834,9 @@ describe("Lesson 1.5 completing the square", () => {
       /2x² − 8x \+ 22 = 0/,
       {
         "Number added to both sides": "4",
+        "Coefficient of x after division": "-4",
+        "Constant after division": "11",
+        "Signed term p": "-2",
         "Right side of the squared equation": "-7",
         "Real part": "2",
         "Positive radicand": "7",
