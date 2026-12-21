@@ -200,12 +200,18 @@ test("student submits a workbook and the assigned teacher sets the final grade",
         return (await response.json()).skills[0];
       };
       expect(await loadSkill()).toMatchObject({ status: "unscored", history: [] });
-      await page.getByRole("button", { name: "Correct grade" }).click();
+      const correctGrade = page.getByRole("button", { name: "Correct grade" });
+      await correctGrade.press("Enter");
       const scores = page.getByRole("spinbutton", { name: /^Points for/ });
       expect(await scores.count()).toBeGreaterThan(0);
+      await expect(scores.first()).toBeFocused();
+      await page.getByRole("button", { name: "Cancel correction" }).press("Enter");
+      await expect(correctGrade).toBeFocused();
+      await correctGrade.press("Enter");
       for (const input of await scores.all()) await input.fill((await input.getAttribute("max"))!);
       await page.getByRole("button", { name: "Save criterion scores" }).click();
       await expect(page.getByText("Final grade 10 / 10")).toBeVisible();
+      await expect(correctGrade).toBeFocused();
       const waiting = await loadSkill();
       expect(waiting.status).toBe("awaiting_instruction");
       expect(waiting.question).toBeUndefined();
@@ -247,6 +253,11 @@ test("student submits a workbook and the assigned teacher sets the final grade",
       await learner.getByRole("button", { name: "Check answer" }).press("Enter");
       const response = await checked;
       expect(response.status()).toBe(200);
+      const feedback = await response.json();
+      expect(feedback.correct).toBe(false);
+      await expect(
+        learner.getByRole("status").filter({ hasText: feedback.explanation }),
+      ).toBeFocused();
       const replay = await learner.request.post("/api/skills", { data });
       expect(replay.status()).toBe(200);
       expect(await replay.json()).toEqual(await response.json());
@@ -259,6 +270,39 @@ test("student submits a workbook and the assigned teacher sets the final grade",
       });
       expect(history.dueAt).toBeGreaterThan(history.history[0].at);
       expect((await loadSkill(true)).history).toEqual(history.history);
+      await learner.reload();
+      await learner.getByRole("combobox", { name: "Unit", exact: true }).selectOption("2");
+      await expect(learner.getByText(feedback.explanation, { exact: true })).toBeVisible();
+      await expect(learner.getByRole("radio")).toHaveCount(0);
+      await learner.goto("/student/lesson/unit-2-lesson-1?phase=4");
+      await learner.getByRole("button", { name: "Revise workbook" }).press("Enter");
+      await expect(cell("E2")).toBeFocused();
+      await learner.keyboard.press("Enter");
+      await expect(learner.getByRole("button", { name: "Submit for review" })).toBeEnabled();
+      await cell("F7").fill("=SUM(F2:F5)-H6");
+      const revision = learner.waitForResponse(
+        (r) => r.url() === workbook.url() && r.request().method() === "POST",
+      );
+      await learner.getByRole("button", { name: "Submit for review" }).click();
+      expect(await (await revision).json()).toMatchObject({
+        attemptNumber: 2,
+        review: { status: "pending" },
+      });
+      for (const teacher of [false, true]) {
+        const pending = await loadSkill(teacher);
+        expect(pending).toMatchObject({ status: "pending", history: [], retention: null });
+        expect(pending.remediation).toBeUndefined();
+        expect(pending.question).toBeUndefined();
+      }
+      await learner.goto("/student/lesson/unit-2-lesson-1?phase=4");
+      await cell("F7").focus();
+      await expect(formula).toHaveValue("=SUM(F2:F5)-H6");
+      await learner.getByRole("combobox", { name: "Saved submissions" }).selectOption("1");
+      await expect(learner.getByText(/Teacher grade.*10.*10/)).toBeVisible();
+      await cell("F7").focus();
+      await expect(cell("F7")).toHaveValue("0");
+      await expect(formula).toHaveValue("=F6-H6");
+      await expect(formula).toHaveAttribute("readonly", "");
     }
     const pilot = await client.query(makeFunctionReference<"query">("api:getLessonWithContent"), {
       slug: "unit-1-lesson-4",
