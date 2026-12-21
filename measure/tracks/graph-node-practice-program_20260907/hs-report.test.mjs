@@ -320,7 +320,7 @@ test("show the candidate prerequisite and a separate return task without grantin
   assert.equal(await page.locator("[data-check]").getAttribute("data-check"), "937");
   assert.equal(await page.locator('[data-next="940"]').count(), 0);
   await page.getByRole("button", { name: /Return to target 940/ }).click();
-  assert.equal(await page.inputValue("#component"), "confirm");
+  assert.equal(await page.inputValue("#component"), "return");
   assert.equal(await page.locator("#target").inputValue(), "940");
   await page.selectOption("#target", "919");
   assert.match(await page.locator("#relation").innerText(), /APPC 3.2/);
@@ -346,6 +346,7 @@ test("offer direct entry without showing earlier checks or granting credit", asy
   const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
   await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
   const entries = new Map();
+  const confirmations = new Map();
   for (const [name, count] of [["Component checks", 32], ["Prerequisites", 157]]) {
     await page.getByRole("button", { name, exact: true }).click();
     assert.equal(await page.locator('#component option[value="entry"]').count(), 1);
@@ -388,8 +389,31 @@ test("offer direct entry without showing earlier checks or granting credit", asy
       await page.selectOption("#component", "confirm");
       assert.equal(await page.locator(".key:visible, [data-check]").count(), 0);
       assert.equal(await page.locator("#return h3").innerText(), "Independent confirmation");
+      const fresh = await page.locator("#return > p").innerText();
+      assert.ok(fresh.trim() && !fresh.includes("@") && fresh !== entry && fresh !== prompt, id);
+      assert.match(await page.locator("#relation").innerText(), /without hints/);
+      assert.equal(await graph.count(), Number(illustrated), id);
+      if (illustrated) {
+        assert.ok((await graph.getAttribute("aria-label")).length > 24, id);
+        assert.ok(await graph.isVisible());
+      }
+      await page.click("#showKey");
+      const answer = await page.locator(".key:visible p").innerText();
+      assert.ok(answer.trim() && answer !== solution && answer !== key, id);
+      if (confirmations.has(id)) assert.deepEqual(confirmations.get(id), [fresh, answer]);
+      confirmations.set(id, [fresh, answer]);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), id);
+      if (illustrated || id === ids[0]) {
+        await page.emulateMedia({ media: "print" });
+        assert.equal(await page.locator(".key:visible, .tools:visible, [data-check]").count(), 0);
+        assert.equal(await page.locator("#return:visible").count(), 1);
+        if (illustrated) assert.ok(await graph.isVisible());
+        await page.emulateMedia({ media: "screen" });
+      }
+      await page.selectOption("#component", "return");
+      assert.equal(await page.locator(".key:visible, [data-check]").count(), 0);
+      assert.equal(await page.locator("#return h3").innerText(), "Return to the target");
       assert.equal(await page.locator("#return > p").innerText(), prompt);
-      assert.match(await page.locator("#relation").innerText(), /already|earlier attempt/i);
       await page.locator("#showKey").click();
       assert.equal(await page.locator(".key:visible p").innerText(), solution);
     }
@@ -399,6 +423,8 @@ test("offer direct entry without showing earlier checks or granting credit", asy
     assert.equal(await page.locator("#return:visible").count(), 1);
     await page.emulateMedia({ media: "screen" });
   }
+  assert.equal(confirmations.size, 184);
+  assert.equal(new Set([...entries.values(), ...confirmations.values()].map(([prompt]) => prompt)).size, 368);
   assert.equal(entries.size, 184);
   assert.equal(new Set([...entries.values()].map(([prompt]) => prompt)).size, 184);
   await page.selectOption("#target", "17");
@@ -1765,7 +1791,7 @@ test("return through the exact earlier steps without assigning a different skill
     await page.click("#showKey");
     await back.click();
     assert.equal(await target.inputValue(), id);
-    assert.equal(await page.inputValue("#component"), "confirm");
+    assert.equal(await page.inputValue("#component"), "return");
     assert.equal(await page.locator(".key:visible, [data-check]").count(), 0);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   };
@@ -2327,7 +2353,7 @@ test("review AP Precalculus grades only after the latest grade and the submissio
       await sheet.click('[data-earlier="' + step + '"]');
       assert.equal(await sheet.inputValue("#target"), step);
       await sheet.click("[data-return]");
-      assert.equal(await sheet.inputValue("#component"), "confirm");
+      assert.equal(await sheet.inputValue("#component"), "return");
       assert.equal(await sheet.innerText("#return > p"), question);
     }
     assert.equal(await sheet.locator(".key:visible").count(), 0);
@@ -2629,7 +2655,7 @@ test("check each operation on fresh within-course problems before inferring an e
   }
   for (const id of ["511", "735", "771", "904", "968"]) {
     await page.selectOption("#target", id);
-    await page.selectOption("#component", "confirm");
+    await page.selectOption("#component", "return");
     assert.equal(await page.locator(".key:visible").count(), 0);
     await page.locator("#showKey").click();
     assert.equal(await page.locator("#return .key p").innerText(), tasks[id].at(-1));
