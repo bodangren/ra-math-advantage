@@ -14,6 +14,23 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `f645646` has 976 skills, 1,155 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
+### Independent confirmation on 22 December
+
+The [teacher report](../../../outputs/hs-curriculum-review.html) gives each worksheet target three different problems. A student can start with the target even if the school has no record of earlier work.
+
+1. Select **Prerequisites** or **Component checks**. Choose the target. Under **Worksheet**, select **Direct entry**. Print the student copy. Check the method and the result.
+2. If the student succeeds without help, go to step 4. Otherwise, inspect the error. Choose the earlier question that tests that step. If the same error occurs, teach the step. Preserve correct work on the other parts.
+3. Select **Return to the target**. Print only the return problem. Ask the student to work without help. If you followed earlier skills, use **Return to target** for each skill in reverse order.
+4. Use **Independent confirmation** for a fresh problem without hints. Check the reasoning and the conditions for credit. If a student has already seen this question, supply another problem. A correct answer does not change placement or grant mastery.
+
+**Example.** For [Integrated Math 3 Lesson 1.5](../../../outputs/hs-curriculum-review.html#prerequisites-755), a student can form a correct square and then give real roots for a negative square. Check the imaginary unit separately. After the return problem, the new confirmation uses 4x² − 8x + 84 = 0. Check the isolated square (x − 1)² = −20 and both roots 1 ± 2i√5.
+
+**Coverage.** The 157 prerequisite and optional check targets and the 32 component targets share five skills. The 184 distinct targets have 184 new questions and keys. By first lesson, Integrated Math 1 has 80, Integrated Math 2 has 47, Integrated Math 3 has 30 and Advanced Placement Precalculus has 27. A change of tab does not give a second independent question for the same skill. These worksheets cover part of the 976 skills in the candidate.
+
+**Verification.** Three browser tests reproduced the reuse of the return problem. All 58 [report tests](./hs-report.test.mjs) passed after the change. The checks covered 189 routes and the return through multiple earlier skills. Each of the 184 independent questions printed on one A4 page. The print check hid the teacher key even when the teacher had opened it on the screen. We checked all ten diagrams at phone width. Formatting, lint, type checks, the package build and Measure Doctor passed in the isolated copy.
+
+Keep the report with the teacher. Give students printed copies. The report does not store work. Teachers still need to review the 98 draft links and confirm that the questions give comparable evidence. The graph status and school records did not change.
+
 ### Follow-up after practice errors on 22 December
 
 Open **Student progress** in the [teacher report](../../../outputs/hs-curriculum-review.html). Use the [temporary key instructions](#temporary-review-keys-on-21-december) for one student at a time. Use one class per course. Replace an older copy of an attempt when you copy updated practice results.
@@ -392,7 +409,7 @@ We checked eight links into IM2, thirteen into IM3 and nine into AP Precalculus.
 
 **Method and evidence.** In [IM2](../../../apps/integrated-math-2/lib/lesson-checks.ts), use the graph for Lesson 9.4. Ask for the isolated expression or the elimination multipliers in Lesson 9.5. In IM3 Lesson 4.3, Example 6 can use power laws alone. Check conversion or radical extraction only when the work requires it. In IM3 Lesson 8.1, check the sample and the survey wording separately. In AP Precalculus Topic 2.6, a U-shaped residual plot suggests curvature. It cannot prove that a quadratic is necessary.
 
-**Teacher return.** Open [synthetic substitution](../../../outputs/hs-curriculum-review.html#prerequisites-774). If evaluation fails, select **Check earlier steps for 32**. If substitution fails, select **Check earlier steps for 4**. Check the order of operations. Select **Return to target 32**, then **Return to target 774**. Each return opens only the independent confirmation problem. The key stays hidden. If a student has already seen that problem, use another problem. Selecting a new target or leaving the worksheet clears the route. No result transfers to a grade.
+**Teacher return.** Open [synthetic substitution](../../../outputs/hs-curriculum-review.html#prerequisites-774). If evaluation fails, select **Check earlier steps for 32**. If substitution fails, select **Check earlier steps for 4**. Check the order of operations. Select **Return to target 32**, then **Return to target 774**. Each return now opens only the return problem. Keep the [independent confirmation](#independent-confirmation-on-22-december) for later. The key stays hidden. If a student has already seen that problem, use another problem. Selecting a new target or leaving the worksheet clears the route. No result transfers to a grade.
 
 **Local classroom checks.** These checks used disposable accounts and built apps. They did not change school records.
 
@@ -514,12 +531,12 @@ In the [teacher report](../../../outputs/hs-curriculum-review.html), choose **Pr
 
 - If the student succeeds, select **Independent confirmation**. This shows a different problem without earlier steps. Check the reasoning before you consider a later skill.
 - If the student misses a step, choose the earlier skill that could explain the error. If the error repeats, teach that step. Give the return task without help.
-- Confirmation and return use the same second problem. If the student has seen it, give another problem. Do not infer mastery from a repeated answer.
+- The [22 December update](#independent-confirmation-on-22-december) separates confirmation from the return problem. If the student has seen it, give another problem. Do not infer mastery from a repeated answer.
 - Keep the report with the teacher. The file contains the answers. A printed student copy hides the keys. The worksheets do not save results or change credit.
 
 **Example.** Choose row 755. The entry problem asks students to complete the square in 3x² + 24x + 84 = 0. If a student obtains (x + 4)² = −12 but gives real roots, check row 750 for the imaginary unit. Preserve the correct work on the square. If the square itself is wrong, check row 708. The second problem uses 2x² − 12x + 34 = 0. It requires a different constant and different roots.
 
-The 153 targets on the Prerequisites tab and 32 component targets share five skills. Each of the 180 distinct skills now has an entry problem and a teacher key. Rows 203, 227, 407, 482 and 940 use the same entry problem on both tabs. Changing tabs does not give a new attempt. The [report tests](./hs-report.test.mjs) checked all 185 routes, including the ten illustrated entry problems. All 32 tests passed in local Chrome. The checks cover distinct prompts, key visibility, print layout and the link to the next target. Teachers still need to check how well each pair measures the same skill.
+On 21 December the first 153 targets on the Prerequisites tab and 32 component targets shared five skills. Each of the 180 distinct skills had an entry problem and a teacher key. Rows 203, 227, 407, 482 and 940 use the same entry problem on both tabs. Changing tabs does not give a new attempt. The [report tests](./hs-report.test.mjs) checked all 185 routes, including the ten illustrated entry problems. All 32 tests passed in local Chrome. The checks cover distinct prompts, key visibility, print layout and the link to the next target. Teachers still need to check how well each pair measures the same skill.
 
 ### Observation order and credit on 21 December
 
