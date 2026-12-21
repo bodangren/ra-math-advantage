@@ -298,6 +298,7 @@ This is in-scope implementation. Use the existing graph repair plans as detailed
   - [x] Resolve skill scope, prerequisite direction and the three practice modes. Test direct entry and error diagnosis before adaptive use. Keep the current pilot restrictions.
   Earlier Unit 1 source reviews are in `e3cc8eec` and `3e20e0d0`. The 33 task records do not grant individual mastery. The separate catalog approval remains open.
 - [~] Task 3.6: Verify graph corrections through actual learning decisions.
+  - [x] Route 93 IM1 checkpoint errors to separate questions. Check all keys and the 42 links to earlier skills. Verify general checks, hints, returns, teacher access and saved answers. See `eb6c6b4ff` and the [IM1 review](./hs-curricular-coherence-review.md#im1-checks-for-specific-answers-on-21-december).
   - [x] Review verified IM2 checkpoint attempts by date. Keep the lesson codes separate from mastery. Test two classes, a missed answer and a correction. See `5f58517b6`.
   - [x] Show submission and latest grade times in AP Precalculus. Verify a regrade with both roles. See `9b9c01533` and the [grading review](./hs-curricular-coherence-review.md#grading-and-evidence-dates-on-21-december).
   - [x] Return to the correct worksheet after several earlier checks. Hide keys, preserve the return order and clear the route for another target. See `24c1347be`.

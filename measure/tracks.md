@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   The [IM1 checks](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im1-checks-for-specific-answers-on-21-december) match one possible error per lesson. Of 93 new questions, 42 refer to an earlier skill. Verify the school deployment.
    The [grading review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#grading-and-evidence-dates-on-21-december) covers IM2 checkpoint dates and AP Precalculus regrades. Both local classroom checks passed. Verify school access and independent evidence.
    The [review of 30 draft links](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#review-of-30-draft-links-on-21-december) moved one broad requirement to support. The teacher can return through several earlier checks. Local classroom checks passed for IM2, IM3 and AP Precalculus. Verify the school deployment.
    The [IM3 inverse check](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im3-inverse-functions-on-21-december) connects IM2 Lesson 12.9 to IM3 Lesson 4.2. The student and teacher checks passed locally. Only five of the 34 prerequisites across courses have a review decision.

@@ -14,6 +14,27 @@ The [student checks](#student-checks-on-21-december) now cover the 34 prerequisi
 
 The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `d1c348b` has 976 skills, 1,152 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
+### IM1 checks for specific answers on 21 December
+
+Each of the 93 Integrated Math 1 (IM1) lessons has a [question for one possible error](../../../apps/integrated-math-1/curriculum/lesson-practice.json). A matching number selects that question. A different incorrect number selects the original general check. Neither response proves why the error occurred.
+
+| Lesson | Original answer to investigate | Separate check | What to verify |
+| --- | --- | --- | --- |
+| 1.1 | 45 or 90/2 | Four bags hold six marbles each. Add seven loose marbles. | Did the student add seven after finding the product? The total is 31. |
+| 4.6 | 10 | Use the shipping rule for a mass of exactly 6 kg. | The second rule includes 6. The charge is 15 dollars. |
+| 5.5 | 3 | Find the residual for a point eight units below the line. | Observed minus predicted gives −8. Check the order of subtraction. |
+| 14.3 | 12 | Use equal lengths of 5t + 7 and 37 to find 5t. | Subtract seven from both sides to get 30. Check IM1 Lesson 2.2 before asking for the triangle argument. |
+
+**Student.** Try the separate question. The first miss gives a hint. The second miss gives the solution. Solve the next problem. Return to the original checkpoint and check the first answer. Select **Return to checkpoint** to skip the optional questions. Use separate independent work for a mastery decision.
+
+**Teacher.** Select **Review answers** for the assignment. The [class view](../../../apps/integrated-math-1/components/teacher/ClassAnswers.tsx) keeps the possible cause and the actual question with that attempt. Check the written method. For a related skill, expand **Check one step**. Search for the skill identifier in **Skills** in the [high school report](../../../outputs/hs-curriculum-review.html).
+
+The new questions refer to 22 earlier skills in 42 lessons. The other 51 questions use the current lesson. These references suggest practice. They do not add required prerequisites, grades or placement credit. The [server](../../../apps/integrated-math-1/convex/student.ts) keeps the original question and key if a student already answered the general check.
+
+**Verification.** Separate reviews checked all 93 pairs of answers. Tests checked 465 distinct prompts, including 93 paper tasks. The isolated copy passed 787 IM1 tests and 36 report tests. The five changed application files had 97.79% line coverage. Both type checks, formatting, lint, builds and Measure Doctor passed.
+
+The signed-in local check used disposable accounts. The student and teacher opened Lessons 1.1, 3.3, 5.5 and 14.3. They checked answers and help at phone and desktop widths. Lesson 1.1 kept personal practice and both classes separate. In Lesson 14.3, the teacher checked the algebra error. The skill identifier from the saved attempt matched only the one-step equation skill in Lesson 2.2. The student browser used the practice endpoint for the other 89 lessons. Each check covered a miss, a hint, a new problem and a correction. No school records changed. Verify the school deployment before release.
+
 ### Grading and evidence dates on 21 December
 
 **January scope.** Use automatic checks for answers that the app can verify. Use a rubric and teacher review for explanations, proofs and models when the app cannot establish correctness. The [practice specification](./spec.md) sets this rule. The [artificial intelligence (AI) plan](../../archive/openrouter-sdk-ai-layer_20261114/spec.md#follow-up-work) reserves math evaluation for later work. That work requires real student responses that teachers have graded. The current series does not use AI to award mastery.
