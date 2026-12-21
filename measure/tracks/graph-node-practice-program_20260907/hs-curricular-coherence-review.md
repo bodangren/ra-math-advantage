@@ -14,6 +14,32 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `f645646` has 976 skills, 1,155 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
+### AP practice history and earlier skills on 22 December
+
+The Advanced Placement (AP) Precalculus gradebook shows the last 100 practice submissions in the class view. Use the [skill history](../../../apps/pre-calculus/app/teacher/gradebook/%5Bstudent%5D/page.tsx) for older attempts on the 18 independent skill checks in Topics 1.1–1.6. This history covers scored skill checks. It excludes optional review answers and written grades.
+
+1. Open **Gradebook**. Select the student. Under **Practice results**, select **Review all skill checks**. Verify the student and class against school records. Work can span classes.
+2. Copy the practice rows. Use **Older practice** until you have all relevant pages. Each page examines up to 50 submissions. A page can have no skill checks. If you use a [temporary key](#temporary-review-keys-on-21-december), enter the same key on each page. Keep all rows private.
+3. Open **Student progress** in the [teacher report](../../../outputs/hs-curriculum-review.html). Select **Review AP Precalculus practice**. Enter the earlier and current dates. Paste all pages for this student together. Select **Review skill checks**.
+4. Compare attempt numbers, dates and missed parts. Check for missing attempts. Only the latest attempt in the current period can suggest earlier steps. If two missed parts use the same step, the report lists both numbers above one question.
+5. Ask the student to show the suspected step before opening **Answer and explanation**. The student may have seen this question in optional practice. Use a fresh problem for independent confirmation. Check the written task for the target skill. Select **Clear student work** before changing students.
+
+**Example.** On [skill 870](../../../outputs/hs-curriculum-review.html#skills-870), distinguish a sign error in the conjugate from an incorrect constant. Ask the student to identify the conjugate of 5 − 2i. If this step fails, check [skill 776](../../../outputs/hs-curriculum-review.html#skills-776) in Integrated Math 3 (IM3) Lesson 3.5. If only the product fails, check complex multiplication in IM3 Lesson 1.3. Preserve the correct conjugate. Then ask for a new factorization.
+
+**Evidence limits.** The [server](../../../apps/pre-calculus/convex/transferPractice.ts) checks the activity, submission time, original answers, marks and score. The copied rows omit names, school identifiers, answers and feedback. The report checks row consistency. It cannot establish the identity of a student from pasted text. Of 49 operations, 13 have a related skill link in the cited lesson. The other 36 give the lesson and question only. A check can use the same skill as the target. No practice row grants credit, changes placement or enters a MAP Growth comparison.
+
+**Local verification.** The first tests found no history query, gradebook link or practice panel. Tests checked 216 attempts over five pages. The [question test](../../../apps/pre-calculus/__tests__/lib/practice/transfer-recovery.test.ts) checked the operation and earlier question for all 924 scored parts. In a disposable local class, a student submitted one question in the browser. The same signed-in session sent 107 more attempts through the scoring route. The first browser check failed to locate the populated export field by its label. The corrected check read 50, 50 and 8 rows from the three pages. The teacher report matched all 108 results and 55 review paths. The link to skill 776 opened the correct skill. We verified the view at 390 pixels.
+
+All 70 report tests and 7,613 AP tests passed. One inventory test skipped the unavailable local Passwater files. Formatting, lint, type checks, builds and Measure Doctor passed. Verify the school accounts, current lesson editions and access before use. The 98 draft prerequisites still require review.
+
+### IM3 roots and zeros on 22 December
+
+The [Lesson 3.5 source](../../../apps/integrated-math-3/curriculum/modules/module-3-lesson-5) now distinguishes nonreal zeros from purely imaginary zeros. In Problem 3, x⁵ + 4x³ has three distinct roots. Count zero three times. Count 2i and −2i once each. In Problem 17, the two sign changes in g(x) permit two or zero positive roots. The one change in g(−x) requires one negative root. Factoring gives 1/3, 3 and −2.
+
+The source restores 32 missing problems. All 40 numbered equations match the original worksheet. The descriptions for Problems 41–43 follow the original graph order. The fish model converts minutes to seconds. The profit model explains why the two break-even years alone cannot determine the sign.
+
+The [16-period plan](../../../apps/integrated-math-3/curriculum/module-3-class-period-plan.md#lesson-3-5-practice) keeps Lesson 3.5 in periods 12 and 13. Reserve Problems 16, 22, 30 and 42 for their matching Independent tasks. Use a different question if a student has seen the problem. The curriculum audit and 40 selected tests passed. The change corrects the source and plan. It does not change stored grades or publish a new lesson.
+
 ### Independent work after an IM1 or IM2 checkpoint on 22 December
 
 The [teacher report](../../../outputs/hs-curriculum-review.html) has a new question for each of the 93 Integrated Math 1 (IM1) and 96 Integrated Math 2 (IM2) checkpoints. The app can show a solution and then return to the original checkpoint. A student can remember the answer. Check the same method with different numbers before you recommend a change in placement.
