@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   The [checks after help](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#keeping-the-original-grade-after-help-on-22-december) covered IM2 checkpoint corrections, IM3 quadratic practice and AP Precalculus written submissions after a lost reply.
    The [IM3 classroom check](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im3-held-tasks-and-retries-on-22-december) verified saved grades after a lost reply. All 84 held tasks now offer feedback without mastery credit.
    The [teacher checks for all 161 core references](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#independent-work-for-all-161-core-references-on-22-december) include 483 separate questions across IM1, IM2 and IM3. Teachers must still compare difficulty and scoring.
    The [independent checks](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#independent-checks-for-25-partial-references-on-22-december) add 75 questions for 23 partial references and two worked examples in IM1 and IM2. Check 14 uncertain matches and 63 direct matches next.
