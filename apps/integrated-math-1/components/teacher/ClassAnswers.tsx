@@ -68,7 +68,7 @@ export async function ClassAnswers({
             ))}
           </ul>
         )}
-        <h3 className="pt-2 font-semibold">What to check after an error</h3>
+        <h3 className="pt-2 font-semibold">General check after an error</h3>
         <p>{review.teacher}</p>
         <p>{review.source}</p>
         {"skillId" in review && typeof review.skillId === "string" && (
@@ -84,6 +84,7 @@ export async function ClassAnswers({
       {!page.submissions.length && <p>No saved answers on this page.</p>}
       {page.submissions.map(({ student, attemptNumber, submittedAt, parts }, i) => {
         const timestamp = new Date(submittedAt).toISOString();
+        const specific = parts[0]?.specific;
         return (
           <article key={`${submittedAt}-${i}`} className="space-y-3 rounded-panel border p-5">
             <h3 className="font-display text-xl font-semibold">
@@ -103,13 +104,33 @@ export async function ClassAnswers({
                           ? "Earlier step"
                           : "New problem"}
                     </h4>
-                    {part.stage !== "checkpoint" && <p>{review[part.stage].prompt}</p>}
+                    {part.stage === "step" && (
+                      <p>{specific ? review.specific.prompt : review.step.prompt}</p>
+                    )}
+                    {part.stage === "retry" && <p>{review.retry.prompt}</p>}
                   </>
                 )}
                 <p>
                   Student answer <span className="font-mono-num font-semibold">{part.answer}</span>
                 </p>
                 <p>{result(part)}</p>
+                {part.specific && (
+                  <>
+                    <p>{review.specific.teacher}</p>
+                    {"skillId" in review.specific && (
+                      <details>
+                        <summary className="cursor-pointer font-semibold">
+                          Check one step from {review.specific.source}
+                        </summary>
+                        <p>
+                          Open Skills in the high school report. Search for this skill ID. Check the
+                          student&apos;s method before assigning earlier work.
+                        </p>
+                        <code className="break-all select-all">{review.specific.skillId}</code>
+                      </details>
+                    )}
+                  </>
+                )}
               </div>
             ))}
           </article>

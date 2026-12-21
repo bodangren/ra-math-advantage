@@ -178,7 +178,14 @@ export default async function LessonPage({
                   <h4 className="font-semibold">Checkpoint</h4>
                   <p>{practice.checkpoint.explanation}</p>
                   <p>{practice.review.teacher}</p>
-                  <h4 className="font-semibold">Practice after an error</h4>
+                  <h4 className="font-semibold">Check an answer of {practice.review.specific.wrong}</h4>
+                  <p>{practice.review.specific.teacher}</p>
+                  {"source" in practice.review.specific && (
+                    <p>Check one step from {practice.review.specific.source}.</p>
+                  )}
+                  <p>{practice.review.specific.prompt}</p>
+                  <p>{practice.review.specific.explanation}</p>
+                  <h4 className="font-semibold">General practice after an error</h4>
                   <p>{practice.review.source}</p>
                   <p>
                     Check this step separately. One answer cannot establish mastery of a whole

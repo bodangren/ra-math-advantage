@@ -313,3 +313,84 @@ it("pages class answers in reverse order and excludes another class and another 
   ]);
   expect((await t.list({ assignment }))?.submissions).toMatchObject([{ attemptNumber: 1 }]);
 });
+
+it("checks the step suggested by each of 93 numerical errors without assigning credit", async () => {
+  for (const slug of Object.keys(items) as (keyof typeof items)[]) {
+    const t = await setup(slug);
+    const { checkpoint, review } = t.item;
+    const { specific } = review;
+    expect(specific, slug).toBeDefined();
+    const miss = await t.save(t.start, String(specific.wrong));
+    expect(miss, slug).toMatchObject({
+      stage: "step",
+      feedback: specific.title,
+      prompt: specific.prompt,
+      source: "source" in specific ? specific.source : "This lesson",
+    });
+    expect(JSON.stringify(miss)).not.toContain(specific.teacher);
+    expect(JSON.stringify(miss)).not.toContain(specific.explanation);
+    expect((await t.read())?.practice).toEqual(miss);
+    await expect(
+      t.save(miss, String(review.step.answer), { prompt: review.step.prompt }),
+    ).rejects.toThrow("stale");
+    const hint = await t.save(miss, "9999999");
+    expect(hint).toMatchObject({ stage: "step", prompt: specific.prompt, feedback: specific.hint });
+    expect((await t.read())?.practice).toEqual(hint);
+    const retry = await t.save(hint, String(specific.answer));
+    expect(retry, slug).toMatchObject({
+      stage: "retry",
+      prompt: review.retry.prompt,
+      feedback: specific.explanation,
+    });
+    const back = await t.save(retry, String(review.retry.answer));
+    expect(back).toMatchObject({
+      stage: "return",
+      prompt: checkpoint.prompt,
+      original: String(specific.wrong),
+    });
+    const done = await t.save(back, String(checkpoint.answer));
+    expect(done).toMatchObject({ stage: "solved", attemptNumber: 2 });
+    const rows = (await t.list())?.submissions;
+    expect(rows).toMatchObject([
+      { parts: [{ stage: "checkpoint", correct: true }] },
+      {
+        parts: [
+          { stage: "checkpoint", correct: false, specific: true },
+          { stage: "step", correct: false, usedHint: false },
+          { stage: "step", correct: true, usedHint: true },
+          { stage: "retry", correct: true, usedHint: false },
+        ],
+      },
+    ]);
+    for (const row of t.tables.activity_submissions) expect(row.score).toBeUndefined();
+  }
+});
+
+it("replays an equivalent fraction and preserves the original general question on older work", async () => {
+  const t = await setup();
+  const { specific, step } = t.item.review;
+  const miss = await t.save(t.start, "90/2");
+  expect(miss.prompt).toBe(specific.prompt);
+  expect(await t.save(t.start, "90/2")).toEqual(miss);
+  const hint = await t.save(miss, "999999");
+  const worked = await t.save(hint, "999998");
+  expect(worked.feedback).toBe("Worked step. " + specific.explanation);
+  expect((await t.read())?.practice).toEqual(worked);
+  const other = await setup();
+  const old = await other.save(other.start, "9999999");
+  const oldHint = await other.save(old, "999999");
+  const data = practiceSubmissionEnvelopeSchema.parse(
+    other.tables.activity_submissions[0].submissionData,
+  );
+  data.answers.checkpoint0 = "45";
+  data.parts[0].rawAnswer = "45";
+  other.tables.activity_submissions[0].submissionData = data;
+  const saved = (await other.read())?.practice;
+  expect(saved).toMatchObject({ original: "45", prompt: step.prompt, feedback: step.hint });
+  expect((await other.list())?.submissions[0]).not.toHaveProperty("parts.0.specific");
+  const retry = await other.save(oldHint, String(step.answer));
+  expect(retry.feedback).toBe(step.explanation);
+  data.artifact!.step1 = "Unrecognized step";
+  other.tables.activity_submissions[0].submissionData = data;
+  expect((await other.list())?.submissions).toEqual([]);
+});

@@ -153,3 +153,30 @@ it("requires current staff access for an unsaved preview", async () => {
   expect((await submit(slug, "step", "4", { attemptNumber: 0, position: 0 })).status).toBe(400);
   expect(mocks.save).not.toHaveBeenCalled();
 });
+
+it("previews the specific error check and its hint before returning to a fresh problem", async () => {
+  for (const key of Object.keys(items) as Key[]) {
+    const { specific, retry } = items[key].review;
+    expect(specific, key).toBeDefined();
+    const miss = await submit(key, "checkpoint", String(specific.wrong));
+    expect(await miss.json()).toEqual({
+      correct: false,
+      feedback: specific.title,
+      next: {
+        stage: "step",
+        prompt: specific.prompt,
+        source: "source" in specific ? specific.source : "This lesson",
+      },
+    });
+    const task = { prompt: specific.prompt };
+    expect(await (await submit(key, "step", "999999", task)).json()).toEqual({
+      correct: false,
+      feedback: specific.hint,
+    });
+    expect(await (await submit(key, "step", String(specific.answer), task)).json()).toEqual({
+      correct: true,
+      feedback: specific.explanation,
+      next: { stage: "retry", prompt: retry.prompt },
+    });
+  }
+});

@@ -1729,3 +1729,25 @@ test("review IM2 checkpoints by date without awarding standards or placement", a
   assert.equal(await results.innerText(),"");
   assert.equal(await manual.inputValue(), "G-CO.C.11 U D");
 });
+
+test("match IM1 answer-specific checks only to earlier lessons in the shared graph", () => {
+  const read = path => readFileSync(new URL("../../../"+path,import.meta.url),"utf8");
+  const { skills } = JSON.parse(read("outputs/hs-curriculum-review.html")
+    .split('<script id="data" type="application/json">')[1].split("</script>")[0]);
+  const byId = new Map(skills.map(skill=>[skill["Skill ID"],skill["First lesson"]]));
+  const lessons = JSON.parse(read("apps/integrated-math-1/curriculum/lesson-practice.json"));
+  const earlier = new Set();
+  let linked = 0;
+  for (const [slug,{review:{specific}}] of Object.entries(lessons)) {
+    if (specific.skillId) {
+      const first = byId.get(specific.skillId);
+      assert.ok(earlier.has(first),slug+" "+specific.skillId);
+      assert.equal(specific.source,first.replace("IM1.","Integrated Math 1, Lesson "));
+      linked++;
+    } else assert.equal(specific.source,undefined);
+    const [,unit,,lesson] = slug.split("-");
+    earlier.add("IM1."+unit+"."+lesson);
+  }
+  assert.equal(linked,42);
+  assert.equal(earlier.size,93);
+});

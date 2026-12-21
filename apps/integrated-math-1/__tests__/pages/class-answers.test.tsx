@@ -133,3 +133,49 @@ it.each([null, { ...saved, title: "Revised edition" }])(
     expect(screen.queryByRole("link")).toBeNull();
   },
 );
+
+it("pairs the possible error and question with only the matching attempt", async () => {
+  const { specific } = review;
+  query.mockResolvedValueOnce({
+    ...saved,
+    submissions: [
+      saved.submissions[0],
+      {
+        ...saved.submissions[1],
+        parts: [
+          { stage: "checkpoint", answer: String(specific.wrong), correct: false, specific: true },
+          { stage: "step", answer: String(specific.answer), correct: true },
+        ],
+      },
+    ],
+  });
+  render(await ClassAnswers(args));
+  const [current, miss] = screen.getAllByRole("article").map((row) => within(row));
+  expect(miss.getByText(specific.teacher)).toBeVisible();
+  expect(miss.getByText(specific.prompt)).toBeVisible();
+  expect(miss.queryByText(review.step.prompt)).toBeNull();
+  expect(current.queryByText(specific.teacher)).toBeNull();
+});
+
+it("keeps the earlier skill for a missed calculation with that attempt", async () => {
+  const slug = "module-14-lesson-3";
+  const lesson = items[slug];
+  const { specific } = lesson.review;
+  query.mockResolvedValueOnce({
+    ...saved,
+    slug,
+    title: lesson.title,
+    submissions: [
+      {
+        ...saved.submissions[1],
+        parts: [{ stage: "checkpoint", answer: "12", correct: false, specific: true }],
+      },
+    ],
+  });
+  render(await ClassAnswers(args));
+  const attempt = within(screen.getByRole("article"));
+  expect(attempt.getByText(specific.teacher)).toBeVisible();
+  expect(attempt.getByText(/Integrated Math 1, Lesson 2\.2/)).toBeVisible();
+  expect(attempt.getByText(specific.skillId)).toBeInTheDocument();
+  expect(attempt.queryByText(lesson.review.skillId)).toBeNull();
+});

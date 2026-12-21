@@ -1,6 +1,6 @@
 import type { Doc, Id } from "./_generated/dataModel";
 import { numericAnswer, practiceSubmissionEnvelopeSchema } from "@math-platform/practice-core";
-import { lessonPractice } from "../lib/lesson-practice";
+import { checkpointReview, lessonPractice, practiceQuestion } from "../lib/lesson-practice";
 import { internalQuery, internalMutation, type QueryCtx } from "./_generated/server";
 import { v, ConvexError, type Infer } from "convex/values";
 import { activeProfile } from "./auth";
@@ -154,6 +154,7 @@ const resultPart = v.object({
   correct: v.boolean(),
   usedHint: v.boolean(),
   worked: v.boolean(),
+  specific: v.optional(v.literal(true)),
 });
 type State = Infer<typeof stateValidator>;
 type Part = Infer<typeof resultPart>;
@@ -252,12 +253,18 @@ function initialState(item: Item): State {
 }
 
 // Recompute each answer and the amount of help from the actual sequence.
-function advance(item: Item, state: State, answer: string, previous?: Part): Part | null {
+function advance(
+  item: Item,
+  state: State,
+  answer: string,
+  previous?: Part,
+  originalStep = false,
+): Part | null {
   const stage = state.stage;
   const value = numericAnswer(answer);
   if (stage === "solved" || stage === "return" || value === undefined || answer.length > 128)
     return null;
-  const task = stage === "checkpoint" ? item.checkpoint : item.review[stage];
+  const task = practiceQuestion(item, stage, state.prompt);
   const correct = Math.abs(value - task.answer) <= 1e-9;
   const usedHint = stage !== "checkpoint" && previous?.stage === stage;
   const worked = usedHint && !correct;
@@ -265,13 +272,17 @@ function advance(item: Item, state: State, answer: string, previous?: Part): Par
   if (stage === "checkpoint") {
     state.original = answer;
     state.stage = correct ? "solved" : "step";
-    state.feedback = correct ? task.explanation : item.review.title;
-    if (!correct) {
-      state.prompt = item.review.step.prompt;
-      state.source = item.review.source;
+    if (correct) state.feedback = task.explanation;
+    else {
+      const followUp = originalStep ? item.review : checkpointReview(item.review, value);
+      state.feedback = followUp.title;
+      state.prompt = followUp.step.prompt;
+      state.source = followUp.source;
+      if (followUp.step === item.review.specific)
+        return { stage, answer, correct, usedHint, worked, specific: true };
     }
   } else if (!correct && !usedHint) {
-    state.feedback = item.review[stage].hint;
+    state.feedback = task.hint;
   } else {
     delete state.source;
     state.feedback = (worked ? "Worked step. " : "") + task.explanation;
@@ -306,6 +317,8 @@ function verifiedAttempt(item: Item, row: Doc<"activity_submissions">) {
   const state = initialState(item);
   state.attemptNumber = data.attemptNumber;
   const parts: Part[] = [];
+  // Keep the general question if the student already answered it before the new checks.
+  const originalStep = data.parts.length > 1 && data.artifact?.step1 === item.review.step.prompt;
   for (const part of data.parts) {
     if (
       typeof part.rawAnswer !== "string" ||
@@ -314,7 +327,7 @@ function verifiedAttempt(item: Item, row: Doc<"activity_submissions">) {
       data.artifact?.[part.partId] !== state.prompt
     )
       return null;
-    const result = advance(item, state, part.rawAnswer, parts.at(-1));
+    const result = advance(item, state, part.rawAnswer, parts.at(-1), originalStep);
     if (
       !result ||
       result.correct !== part.isCorrect ||

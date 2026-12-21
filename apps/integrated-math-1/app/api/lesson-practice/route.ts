@@ -4,7 +4,7 @@ import { numericAnswer } from "@math-platform/practice-core";
 import type { Id } from "@/convex/_generated/dataModel";
 import { requireRequestSessionClaims } from "@/lib/auth/server";
 import { fetchInternalMutation, fetchInternalQuery, internal } from "@/lib/convex/server";
-import { lessonPractice } from "@/lib/lesson-practice";
+import { checkpointReview, lessonPractice, practiceQuestion } from "@/lib/lesson-practice";
 
 const preview = z.strictObject({
   slug: z
@@ -79,17 +79,19 @@ export async function POST(request: Request) {
   const item = lessonPractice(slug, lesson);
   if (!item || !lesson?.staff)
     return Response.json({ error: "This practice is unavailable." }, { status: 404 });
-  const { checkpoint, review } = item;
-  const task = stage === "checkpoint" ? checkpoint : review[stage];
+  const { review } = item;
+  const task = practiceQuestion(item, stage, prompt);
   if (prompt !== task.prompt)
     return Response.json({ error: "The question changed. Reload this lesson." }, { status: 409 });
   const correct = Math.abs(value - task.answer) <= 1e-9;
-  if (!correct && stage === "checkpoint")
+  if (!correct && stage === "checkpoint") {
+    const followUp = checkpointReview(review, value);
     return Response.json({
       correct,
-      feedback: review.title,
-      next: { stage: "step", prompt: review.step.prompt, source: review.source },
+      feedback: followUp.title,
+      next: { stage: "step", prompt: followUp.step.prompt, source: followUp.source },
     });
+  }
   if ((correct || parsed.data.usedHint) && stage === "step")
     return Response.json({
       correct,
@@ -98,11 +100,6 @@ export async function POST(request: Request) {
     });
   return Response.json({
     correct,
-    feedback:
-      correct || parsed.data.usedHint
-        ? task.explanation
-        : "hint" in task
-          ? task.hint
-          : review.title,
+    feedback: correct || parsed.data.usedHint ? task.explanation : task.hint,
   });
 }
