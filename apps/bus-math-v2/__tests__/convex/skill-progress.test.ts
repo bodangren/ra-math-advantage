@@ -348,6 +348,107 @@ describe("skill reports and individual retrieval", () => {
     expect(progress.skills.slice(1).every((row: any) => !row.question)).toBe(true);
     expect((await get(ctx, { ...request, enabled: false })).skills[0].question).toBeUndefined();
   });
+  it("uses the student's schedule for co-teachers during shared enrollment only", async () => {
+    const { ctx, tables } = fixture();
+    tables.profiles.push({ ...tables.profiles[1], _id: "other" });
+    tables.auth_credentials.push({ ...tables.auth_credentials[1], profileId: "other" });
+    tables.classes.push({ _id: "second", teacherId: "other" });
+    const enrollment = { studentId, classId: "second", enrolledAt: now - 5000, status: "active" };
+    tables.class_enrollments.push(enrollment);
+    const clock = vi.spyOn(Date, "now").mockReturnValue(now);
+    try {
+      const read = async (teacherId?: string) =>
+        (await get(ctx, { ...request, teacherId, now: Date.now() })).skills[0];
+      await answer(ctx, { ...submission, choice: buildSkillReview(nodeId, 1).correctIndex });
+      clock.mockReturnValue(now + 1);
+      expect(await teach(ctx, { teacherId: "other" })).toEqual({ recorded: 1 });
+      expect(await teach(ctx, { teacherId: "other" })).toEqual({ recorded: 0 });
+      clock.mockReturnValue((await read()).dueAt);
+      await answer(ctx, {
+        ...submission,
+        ordinal: 2,
+        choice: buildSkillReview(nodeId, 2).correctIndex,
+      });
+      const student = await read();
+      expect(student.history).toHaveLength(2);
+      for (const teacherId of ["teacher", "other"]) {
+        expect(await read(teacherId)).toMatchObject({
+          history: student.history,
+          dueAt: student.dueAt,
+          retention: student.retention,
+        });
+      }
+      enrollment.enrolledAt = now + 2;
+      expect(await read("other")).toMatchObject({ history: [], criteria: [], status: "unseen" });
+      expect((await read("other")).taughtAt).toBeUndefined();
+    } finally {
+      clock.mockRestore();
+    }
+  });
+  it("keeps the guided step after transfer but requires fresh classwork, instruction and checks", async () => {
+    const { ctx, tables } = fixture();
+    const clock = vi.spyOn(Date, "now").mockReturnValue(now);
+    try {
+      const first = { ...submission, choice: buildSkillReview(nodeId, 1).correctIndex };
+      expect((await answer(ctx, first)).correct).toBe(true);
+      tables.class_enrollments[0].status = "withdrawn";
+      tables.profiles.push({ ...tables.profiles[1], _id: "newTeacher" });
+      tables.auth_credentials.push({ ...tables.auth_credentials[1], profileId: "newTeacher" });
+      tables.classes.push({ _id: "newClass", teacherId: "newTeacher" });
+      tables.class_enrollments.push({
+        studentId,
+        classId: "newClass",
+        enrolledAt: now + 10,
+        status: "active",
+      });
+      const read = async (teacherId?: string) =>
+        (await get(ctx, { ...request, teacherId, now: Date.now() }))?.skills[0];
+      clock.mockReturnValue(now + 20);
+      expect(await read("teacher")).toBeUndefined();
+      expect(await read("newTeacher")).toMatchObject({
+        status: "unseen",
+        criteria: [],
+        history: [],
+      });
+      expect(await answer(ctx, first)).toBeNull();
+      tables.activity_submissions.push({
+        ...tables.activity_submissions[0],
+        _id: "newWork",
+        submittedAt: now + 12,
+        gradedAt: now + 16,
+        gradedBy: "newTeacher",
+        attemptOrdinal: 2,
+      });
+      const previous = tables.spreadsheet_submission_attempts[0];
+      tables.spreadsheet_submission_attempts.push({
+        ...previous,
+        _id: "newAttempt",
+        submittedAt: now + 12,
+        attemptNumber: 2,
+        workbook: { ...previous.workbook, submissionId: "newWork" },
+      });
+      expect((await read()).status).toBe("awaiting_instruction");
+      expect(await teach(ctx, { teacherId: "newTeacher" })).toEqual({ recorded: 1 });
+      clock.mockReturnValue(now + 21);
+      expect(await read()).toMatchObject({
+        status: "introduced",
+        question: { ordinal: 2 },
+        history: [],
+      });
+      expect((await read("newTeacher")).history).toEqual([]);
+      expect(await answer(ctx, first)).toBeNull();
+      const second = {
+        ...submission,
+        ordinal: 2,
+        choice: buildSkillReview(nodeId, 2).correctIndex,
+      };
+      expect((await answer(ctx, second)).correct).toBe(true);
+      expect((await read("newTeacher")).history).toEqual([{ at: now + 21, correct: true }]);
+      expect(tables.student_progress[0].completedAt).toBe(now - 3000);
+    } finally {
+      clock.mockRestore();
+    }
+  });
   it("requires assigned teacher access, current evidence and earlier guided work", async () => {
     const { ctx, tables } = fixture();
     const teacher = { ...request, teacherId: "teacher" };

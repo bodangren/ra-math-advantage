@@ -79,6 +79,7 @@ async function instructionTime(
   nodeId: string,
   lesson: Lesson,
   now: number,
+  enrolledAt: number,
   teacherId?: ProfileId,
 ) {
   const records = ctx.db
@@ -97,6 +98,7 @@ async function instructionTime(
       !ref ||
       ref.lessonVersionId !== lesson.version ||
       (teacherId && ref.teacherId !== teacherId) ||
+      row.occurredAt < enrolledAt ||
       row.occurredAt > now
     )
       continue;
@@ -137,7 +139,15 @@ export const recordSkillInstruction = internalMutation({
     for (const student of roster) {
       if (
         !student ||
-        (await instructionTime(ctx, student._id, nodeId, lesson, now, teacherId)) !== undefined
+        (await instructionTime(
+          ctx,
+          student._id,
+          nodeId,
+          lesson,
+          now,
+          student.enrolledAt,
+          teacherId,
+        )) !== undefined
       )
         continue;
       await ctx.db.insert("learning_evidence", {
@@ -171,12 +181,8 @@ async function classwork(
     .query("student_progress")
     .withIndex("by_user_and_phase", (q) => q.eq("userId", studentId).eq("phaseId", guided._id))
     .unique();
-  if (
-    progress?.status !== "completed" ||
-    !progress.completedAt ||
-    progress.completedAt < enrolledAt
-  )
-    return;
+  // The same published guided step stays complete after a transfer. Only new classwork counts.
+  if (progress?.status !== "completed" || !progress.completedAt) return;
   const submissions = await ctx.db
     .query("activity_submissions")
     .withIndex("by_user_and_activity", (q) =>
@@ -244,8 +250,9 @@ async function loadUnit(
     skills.map(async (skill) => {
       const lesson = await publishedSkill(ctx, skill);
       const source = lesson && (await classwork(ctx, studentId, skill, enrolledAt, lesson));
+      // Co-teachers see the same review schedule for the period they share with the student.
       const taughtAt =
-        lesson && (await instructionTime(ctx, studentId, skill.id, lesson, now, teacherId));
+        lesson && (await instructionTime(ctx, studentId, skill.id, lesson, now, enrolledAt));
       const result = source?.result ?? assessClasswork(skill);
       // Classwork can open practice. Only later reviews count toward mastery.
       if (result.status === "introduced") {
