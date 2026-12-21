@@ -4,15 +4,26 @@ import { lessonChecks } from "../../lib/lesson-checks";
 const stages = ["entry", "step", "retry", "returnTask"] as const;
 
 describe("Integrated Math 3 optional lesson checks", () => {
-  it("covers the 15 earlier steps at their first lesson, including both uses of function evaluation", () => {
+  it("covers the 25 earlier steps at their first lesson, including both uses of function evaluation", () => {
     const placements = Object.entries(lessonChecks).map(([lesson, checks]) => [
       lesson,
       checks.map((check) => check.earlierLesson),
     ]);
     expect(Object.fromEntries(placements)).toEqual({
-      "1.1": ["Integrated Math 2, Lesson 8.1", "Integrated Math 1, Lesson 4.2"],
-      "1.5": ["Integrated Math 2, Lesson 12.5"],
-      "1.6": ["Integrated Math 2, Lesson 12.6"],
+      "1.1": [
+        "Integrated Math 2, Lesson 8.1",
+        "Integrated Math 1, Lesson 4.2",
+        "Integrated Math 3, Lesson 1.1",
+      ],
+      "3.2": ["Integrated Math 3, Lesson 1.4"],
+      "6.1": ["Integrated Math 3, Lesson 6.1"],
+      "1.3": ["Integrated Math 3, Lesson 1.3"],
+      "1.4": ["Integrated Math 3, Lesson 1.3"],
+      "1.5": ["Integrated Math 2, Lesson 12.5", "Integrated Math 3, Lesson 1.3"],
+      "1.6": ["Integrated Math 2, Lesson 12.6", "Integrated Math 3, Lesson 1.3"],
+      "1.7": ["Integrated Math 3, Lesson 1.4"],
+      "2.1": ["Integrated Math 3, Lesson 2.1"],
+      "7.4": ["Integrated Math 3, Lesson 2.4"],
       "3.4": ["Integrated Math 1, Lesson 3.2"],
       "4.1": ["Integrated Math 2, Lesson 12.9"],
       "4.2": ["Integrated Math 2, Lesson 12.9"],
@@ -26,9 +37,9 @@ describe("Integrated Math 3 optional lesson checks", () => {
 
   it("offers four distinct problems per check with one selectable answer and worked feedback", () => {
     const checks = Object.values(lessonChecks).flat();
-    expect(new Set(checks.map((check) => check.title.trim())).size).toBe(15);
+    expect(new Set(checks.map((check) => check.title.trim())).size).toBe(25);
     const questions = checks.flatMap((check) => stages.map((stage) => check[stage]));
-    expect(new Set(questions.map(({ prompt }) => prompt.trim())).size).toBe(60);
+    expect(new Set(questions.map(({ prompt }) => prompt.trim())).size).toBe(100);
     for (const { prompt, choices, answer, explanation } of questions) {
       expect(prompt).not.toMatch(/hint|integrated math|worksheet|see above/i);
       expect([3, 4]).toContain(choices.length);
@@ -82,7 +93,12 @@ describe("Integrated Math 3 optional lesson checks", () => {
   it("separates root index, principal sign, distribution and like radicals", () => {
     const [power, principal] = lessonChecks["4.3"];
     const [distribute, combine] = lessonChecks["4.5"];
-    for (const task of [distribute.entry, distribute.step, distribute.retry, distribute.returnTask]){
+    for (const task of [
+      distribute.entry,
+      distribute.step,
+      distribute.retry,
+      distribute.returnTask,
+    ]) {
       expect(task.prompt).toContain(" × (");
     }
     expect(power.entry.answer).toContain("1/25");
@@ -105,4 +121,77 @@ describe("Integrated Math 3 optional lesson checks", () => {
     expect(triangle.entry.answer).toBe("21/29, 20/29, 21/20, 29/21, 29/20, 20/21");
     expect(triangle.returnTask.answer).toBe("45/53, 28/53, 45/28, 53/45, 53/28, 28/45");
   });
+});
+
+it("separates a change from a rate, preserves zero and checks inverse domains", () => {
+  const rates = lessonChecks["1.1"][2];
+  expect(rates.entry.answer).toBe("Falls by 6 cm per hour on average");
+  expect(rates.returnTask.answer).toBe("Gains 7 L per minute on average");
+  const roots = lessonChecks["3.2"][0];
+  expect(stages.map((k) => roots[k].answer)).toEqual([
+    "0 and 5",
+    "−4 and 2",
+    "0 and −7",
+    "−3 and 4",
+  ]);
+  const inverse = lessonChecks["6.1"][0];
+  expect(inverse.entry.answer).toBe("log₂(x − 5), x > 5");
+  expect(inverse.returnTask.answer).toBe("3^x + 4, all real x");
+});
+
+function workedAnswers(lesson: string, index = 0) {
+  const check = lessonChecks[lesson][index];
+  return stages.map((stage) => check[stage].answer);
+}
+
+it("uses i squared in a product and conjugate quotient and keeps both imaginary factors", () => {
+  expect(workedAnswers("1.3")).toEqual(["22 + 7i", "−1", "−28", "5 − i"]);
+  expect(workedAnswers("1.4")).toEqual([
+    "(x − 11i)(x + 11i) = 0, x = ±11i",
+    "−64",
+    "−169",
+    "(2x − 5i)(2x + 5i) = 0, x = ±5i/2",
+  ]);
+});
+
+it("distinguishes a principal root from both solutions after completing the square or applying the formula", () => {
+  expect(workedAnswers("1.5", 1)).toEqual([
+    "(x + 3)² = −36, x = −3 ± 6i",
+    "9i",
+    "±7i",
+    "(x − 7)² = −25, x = 7 ± 5i",
+  ]);
+  expect(workedAnswers("1.6", 1)).toEqual([
+    "−68, (3 ± i√17)/2",
+    "4i√3",
+    "6i√2",
+    "−60, (−6 ± i√15)/3",
+  ]);
+});
+
+it("uses all real zeros and distinguishes excluded and included endpoints on sign charts", () => {
+  expect(workedAnswers("1.7")).toEqual([
+    "+, −, + and −6 < x < 3",
+    "−8 and 4",
+    "−5 and 0",
+    "−, +, − and x ≤ −2 or x ≥ 7",
+  ]);
+});
+
+it("checks the leading term after cancellation before predicting both tails", () => {
+  expect(workedAnswers("2.1")).toEqual([
+    "−3x⁴, down and down",
+    "3 and −7",
+    "6 and 4",
+    "2x⁵, down and up",
+  ]);
+});
+
+it("checks the first subtraction, the quotient and the remainder limit for each slant asymptote", () => {
+  expect(workedAnswers("7.4")).toEqual([
+    "y = 2x + 6, 19/(x − 3) tends to 0",
+    "4x, −12x + 9",
+    "3x, 6x − 5",
+    "y = 3x − 7, 22/(x + 2) tends to 0",
+  ]);
 });

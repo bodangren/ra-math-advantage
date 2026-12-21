@@ -77,6 +77,56 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "The elapsed time is 4 seconds. The graph gives 21/4, about 5. The exact rate is (50.4 − 29.6)/4 = 5.2 meters per second.",
       },
     },
+    {
+      title: "Interpret a rate over an interval",
+      earlierLesson: "Integrated Math 3, Lesson 1.1",
+      entry: {
+        prompt:
+          "A pond is 85 cm deep at hour 3 and 55 cm deep at hour 8. How does the depth change over this interval?",
+        choices: [
+          "Falls by 30 cm per hour on average",
+          "Rises by 6 cm per hour on average",
+          "Falls by 6 cm per hour on average",
+          "Falls by exactly 6 cm in every hour",
+        ],
+        answer: "Falls by 6 cm per hour on average",
+        explanation:
+          "The depth changes by 55 − 85 = −30 cm in 8 − 3 = 5 hours. The rate is −6 cm per hour on average. Two measurements cannot show a constant rate.",
+      },
+      step: {
+        prompt:
+          "The average rate of change in air temperature from noon to 4 p.m. is −2 °C per hour. What does this mean?",
+        choices: [
+          "The temperature fell by 2 °C in all.",
+          "The temperature fell by 2 °C per hour on average.",
+          "The temperature ended at −2 °C.",
+        ],
+        answer: "The temperature fell by 2 °C per hour on average.",
+        explanation:
+          "The sign shows a fall. The units show the average change per hour. The total fall is 4 × 2 = 8 °C.",
+      },
+      retry: {
+        prompt:
+          "The average rate of change of a tank volume over five minutes is 3 liters per minute. What is the total change?",
+        choices: ["A gain of 15 liters", "A loss of 15 liters", "A gain of 3 liters"],
+        answer: "A gain of 15 liters",
+        explanation:
+          "Multiply the positive rate by the time. The volume increases by 3 × 5 = 15 liters.",
+      },
+      returnTask: {
+        prompt:
+          "At minute 4, a tank contains 22 L. At minute 10, it contains 64 L. How does the volume change between those times?",
+        choices: [
+          "Gains 42 L per minute on average",
+          "Gains 6.4 L per minute on average",
+          "Loses 7 L per minute on average",
+          "Gains 7 L per minute on average",
+        ],
+        answer: "Gains 7 L per minute on average",
+        explanation:
+          "The change is 64 − 22 = 42 L. Divide by 10 − 4 = 6 minutes. The positive rate means a gain of 7 L per minute on average.",
+      },
+    },
   ],
   "1.5": [
     {
@@ -119,6 +169,49 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Divide by 3 and move 29 to get x² + 10x = −29. Add 25. Then (x + 5)² = −4 and x + 5 = ±2i.",
       },
     },
+    // 750 → 755
+    {
+      title: "Keep both imaginary roots after completing the square",
+      earlierLesson: "Integrated Math 3, Lesson 1.3",
+      entry: {
+        prompt:
+          "Complete the square in 2x² + 12x + 90 = 0. Which squared equation and solutions follow?",
+        choices: [
+          "(x + 3)² = −36, x = −3 ± 6",
+          "(x + 3)² = −36, x = −3 ± 6i",
+          "(x + 3)² = −36, x = −3 + 6i only",
+        ],
+        answer: "(x + 3)² = −36, x = −3 ± 6i",
+        explanation:
+          "Divide by 2 and move the constant. In x² + 6x = −45, add 3² = 9 to both sides. Then (x + 3)² = −36. Both 6i and −6i square to −36. Subtract 3 to get x = −3 ± 6i.",
+      },
+      step: {
+        prompt: "What is the principal square root of −81?",
+        choices: ["9i", "−9i", "9"],
+        answer: "9i",
+        explanation:
+          "Both 9i and −9i square to −81. For a negative real number, take the root with positive imaginary part as the principal root.",
+      },
+      retry: {
+        prompt: "Which answer gives all solutions of u² = −49?",
+        choices: ["7i only", "±7", "±7i"],
+        answer: "±7i",
+        explanation:
+          "Both 7i and −7i square to −49 because i² = −1. The equation asks for both solutions.",
+      },
+      returnTask: {
+        prompt:
+          "Solve 3x² − 42x + 222 = 0 by completing the square. Choose the squared equation and both roots.",
+        choices: [
+          "(x − 7)² = −25, x = 7 ± 5i",
+          "(x − 7)² = −25, x = 7 ± 5",
+          "(x + 7)² = −25, x = −7 ± 5i",
+        ],
+        answer: "(x − 7)² = −25, x = 7 ± 5i",
+        explanation:
+          "Divide by 3 to get x² − 14x + 74 = 0. Move 74 to the right and add (−7)² = 49 on both sides. Then (x − 7)² = −25. Solve x − 7 = ±5i to obtain x = 7 ± 5i.",
+      },
+    },
   ],
   "1.6": [
     {
@@ -159,6 +252,41 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "−15, two nonreal roots",
         explanation:
           "D = 7² − 4(2)(8) = 49 − 64 = −15. The square root of D is nonreal, so both roots are nonreal.",
+      },
+    },
+    // 750 → 757
+    {
+      title: "Simplify a negative discriminant in the quadratic formula",
+      earlierLesson: "Integrated Math 3, Lesson 1.3",
+      entry: {
+        prompt:
+          "Use the quadratic formula for 2x² − 6x + 13 = 0. Which discriminant and pair of roots are correct?",
+        choices: ["−68, (3 ± √17)/2", "−68, 3 ± i√17", "−68, (3 ± i√17)/2"],
+        answer: "−68, (3 ± i√17)/2",
+        explanation:
+          "Compute D = (−6)² − 4(2)(13) = −68. The principal square root is 2i√17. The denominator is 2(2) = 4. Both roots come from x = (6 ± 2i√17)/4 = (3 ± i√17)/2.",
+      },
+      step: {
+        prompt: "Simplify the principal square root of −48.",
+        choices: ["4√3", "4i√3", "−4i√3"],
+        answer: "4i√3",
+        explanation:
+          "Use 48 = 16 × 3 and i² = −1. The principal square root is 4i√3. Its square is −48.",
+      },
+      retry: {
+        prompt: "Simplify the principal square root of −72.",
+        choices: ["6i√2", "−6i√2", "6√2"],
+        answer: "6i√2",
+        explanation:
+          "Use 72 = 36 × 2. The principal root is i times the positive square root of 72, which gives 6i√2.",
+      },
+      returnTask: {
+        prompt:
+          "Use the quadratic formula for 3x² + 12x + 17 = 0. Select the discriminant and both solutions.",
+        choices: ["−60, (6 ± i√15)/3", "−60, (−6 ± √15)/3", "−60, (−6 ± i√15)/3"],
+        answer: "−60, (−6 ± i√15)/3",
+        explanation:
+          "Compute D = 12² − 4(3)(17) = −60. Its principal square root is 2i√15. Divide both parts of the numerator by 2(3) = 6. Then x = (−12 ± 2i√15)/6 = (−6 ± i√15)/3.",
       },
     },
   ],
@@ -607,6 +735,288 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "45/53, 28/53, 45/28, 53/45, 53/28, 28/45",
         explanation:
           "KL = √(28² + 45²) = 53. For K, JL is opposite and JK is adjacent. Use 45/53, 28/53 and 45/28. Their reciprocals are 53/45, 53/28 and 28/45.",
+      },
+    },
+  ],
+  "3.2": [
+    {
+      title: "Keep every zero when factoring",
+      earlierLesson: "Integrated Math 3, Lesson 1.4",
+      entry: {
+        prompt:
+          "Solve x³ − 10x² + 25x = 0 by factoring. Which list gives all distinct real solutions?",
+        choices: ["5 only", "0 and 5", "0 and −5", "−5 and 5"],
+        answer: "0 and 5",
+        explanation:
+          "Factor to get x(x − 5)² = 0. Either x = 0 or x − 5 = 0. The repeated factor gives one distinct value, 5. Dividing by x would lose zero.",
+      },
+      step: {
+        prompt: "What are the distinct real zeros of (x + 4)(x − 2)²?",
+        choices: ["4 and −2", "2 only", "−4 and 2"],
+        answer: "−4 and 2",
+        explanation:
+          "Set each factor equal to zero. The factor x + 4 gives −4. The repeated factor x − 2 gives 2.",
+      },
+      retry: {
+        prompt: "Find all distinct zeros of 3t²(t + 7).",
+        choices: ["0 and −7", "−7 only", "0 and 7"],
+        answer: "0 and −7",
+        explanation:
+          "The constant 3 cannot be zero. The factor t² gives zero. The factor t + 7 gives −7.",
+      },
+      returnTask: {
+        prompt:
+          "Factor and solve x³ + 2x² − 15x − 36 = 0. Which list gives all distinct real solutions?",
+        choices: ["3 and −4", "−3 and 4", "−3 only", "−4 and 4"],
+        answer: "−3 and 4",
+        explanation:
+          "Regroup as x²(x − 4) + 6x(x − 4) + 9(x − 4). This gives (x − 4)(x + 3)² = 0. Thus x = 4 or x = −3.",
+      },
+    },
+  ],
+  "6.1": [
+    {
+      title: "Switch between logarithms and powers to find an inverse",
+      earlierLesson: "Integrated Math 3, Lesson 6.1",
+      entry: {
+        prompt: "Find the inverse rule and its domain for f(x) = 2^x + 5.",
+        choices: ["log₂(x) − 5, x > 0", "log₂(x − 5), x > 5", "log₂(x + 5), x > −5"],
+        answer: "log₂(x − 5), x > 5",
+        explanation:
+          "Exchange the variables to get x − 5 = 2^y. Then y = log₂(x − 5). The argument must be positive, so x > 5. The range is all real numbers.",
+      },
+      step: {
+        prompt: "Rewrite log₃(81) = 4 in exponential form.",
+        choices: ["4³ = 81", "81⁴ = 3", "3⁴ = 81"],
+        answer: "3⁴ = 81",
+        explanation: "The base is 3. Raise it to the logarithm, 4, to obtain the argument, 81.",
+      },
+      retry: {
+        prompt: "Rewrite 5^(−2) = 1/25 as a logarithmic equation.",
+        choices: ["log₅(1/25) = −2", "log₅(−2) = 1/25", "log₅(25) = −2"],
+        answer: "log₅(1/25) = −2",
+        explanation:
+          "Keep the base 5. The power gives the argument 1/25. The exponent −2 gives the logarithm.",
+      },
+      returnTask: {
+        prompt: "Find the inverse rule and its domain for g(x) = log₃(x − 4).",
+        choices: [
+          "3^(x − 4), all real x",
+          "3^x + 4, x > 4",
+          "3^x + 4, all real x",
+          "3^x − 4, all real x",
+        ],
+        answer: "3^x + 4, all real x",
+        explanation:
+          "From x = log₃(y − 4), obtain 3^x = y − 4. Thus y = 3^x + 4 for every real x. Its range is y > 4.",
+      },
+    },
+  ],
+  "1.3": [
+    // 750 → 751
+    {
+      title: "Use i² in a complex product and quotient",
+      earlierLesson: "Integrated Math 3, Lesson 1.3",
+      entry: {
+        prompt: "Multiply (3 − 2i)(4 + 5i). Write the product in the form a + bi.",
+        choices: ["2 + 7i", "22 + 7i", "22 + 23i"],
+        answer: "22 + 7i",
+        explanation:
+          "Expand to get 12 + 15i − 8i − 10i². Replace i² by −1. The real part is 12 + 10 = 22. The imaginary terms give 7i.",
+      },
+      step: {
+        prompt: "What is the value of i² for the imaginary unit i?",
+        choices: ["−1", "1", "−i"],
+        answer: "−1",
+        explanation: "By definition, the imaginary unit satisfies i² = −1.",
+      },
+      retry: {
+        prompt: "Find (4i)(7i).",
+        choices: ["28i", "28", "−28"],
+        answer: "−28",
+        explanation:
+          "Multiply the coefficients and then the imaginary units. The result is 28i² = 28(−1) = −28.",
+      },
+      returnTask: {
+        prompt:
+          "Divide (7 + 9i) by (1 + 2i). Use the conjugate of the denominator. Write the result in the form a + bi.",
+        choices: ["5 + i", "5 − i", "−11 + 23i"],
+        answer: "5 − i",
+        explanation:
+          "Multiply the numerator and denominator by 1 − 2i. The numerator is 7 − 5i − 18i² = 25 − 5i. The denominator is 1 − 4i² = 5. Divide both parts by 5.",
+      },
+    },
+  ],
+  "1.4": [
+    // 750 → 754
+    {
+      title: "Factor a sum of squares over the complex numbers",
+      earlierLesson: "Integrated Math 3, Lesson 1.3",
+      entry: {
+        prompt:
+          "Solve x² = −121 by factoring over the complex numbers. Which factorization and complete solution set are correct?",
+        choices: [
+          "(x − 11)(x + 11) = 0, x = ±11",
+          "(x − 11i)² = 0, x = 11i",
+          "(x − 11i)(x + 11i) = 0, x = ±11i",
+        ],
+        answer: "(x − 11i)(x + 11i) = 0, x = ±11i",
+        explanation:
+          "Write x² + 121 = 0. Since (11i)² = −121, factor x² − (11i)² as (x − 11i)(x + 11i). Set each factor equal to zero. Both 11i and −11i square to −121.",
+      },
+      step: {
+        prompt: "What is (8i)²?",
+        choices: ["64", "64i", "−64"],
+        answer: "−64",
+        explanation: "Square each factor. The result is 8²i² = 64(−1) = −64.",
+      },
+      retry: {
+        prompt: "Which number is the square of −13i?",
+        choices: ["−169", "169", "−169i"],
+        answer: "−169",
+        explanation: "The square of −13 is 169. Multiply by i² = −1 to get −169.",
+      },
+      returnTask: {
+        prompt:
+          "Factor 4x² + 25 = 0 over the complex numbers. Which factors and solutions give every root?",
+        choices: [
+          "(2x − 5)(2x + 5) = 0, x = ±5/2",
+          "(2x − 5i)(2x + 5i) = 0, x = ±5i/2",
+          "(2x − 5i)(2x + 5i) = 0, x = ±5i",
+        ],
+        answer: "(2x − 5i)(2x + 5i) = 0, x = ±5i/2",
+        explanation:
+          "Write (2x)² − (5i)² = 0. The factors are 2x − 5i and 2x + 5i. Set each equal to zero to get 2x = ±5i. Both roots square to −25/4, so each satisfies the equation.",
+      },
+    },
+  ],
+  "1.7": [
+    // 753 → 760
+    {
+      title: "Mark the zeros before using a sign chart",
+      earlierLesson: "Integrated Math 3, Lesson 1.4",
+      entry: {
+        prompt:
+          "Solve (x + 6)(x − 3) < 0 with a sign chart. List the signs from left to right on the open intervals. Which signs and solution set are correct?",
+        choices: [
+          "+, −, + and −6 ≤ x ≤ 3",
+          "+, −, + and −6 < x < 3",
+          "−, +, − and x < −6 or x > 3",
+        ],
+        answer: "+, −, + and −6 < x < 3",
+        explanation:
+          "The factors vanish at −6 and 3. Test −7, 0 and 4 to get 10, −18 and 10. Only the middle interval has a negative product. Exclude both zeros.",
+      },
+      step: {
+        prompt: "Find every real zero of (t − 4)(t + 8).",
+        choices: ["−4 and 8", "4 only", "−8 and 4"],
+        answer: "−8 and 4",
+        explanation:
+          "Set each factor equal to zero. The equations t − 4 = 0 and t + 8 = 0 give 4 and −8.",
+      },
+      retry: {
+        prompt: "Which numbers are all the real zeros of −2x(x + 5)?",
+        choices: ["0 and 5", "−5 only", "−5 and 0"],
+        answer: "−5 and 0",
+        explanation:
+          "The constant −2 is nonzero. The product vanishes when x = 0 or x + 5 = 0. Both 0 and −5 are zeros.",
+      },
+      returnTask: {
+        prompt:
+          "Solve −(x + 2)(x − 7) ≤ 0 with a sign chart. Which signs from left to right and solution set are correct?",
+        choices: [
+          "−, +, − and x ≤ −2 or x ≥ 7",
+          "−, +, − and x < −2 or x > 7",
+          "+, −, + and −2 ≤ x ≤ 7",
+        ],
+        answer: "−, +, − and x ≤ −2 or x ≥ 7",
+        explanation:
+          "The zeros are −2 and 7. At −3, 0 and 8 the expression gives −10, 14 and −10. Take both outer intervals. Include both zeros because equality is allowed.",
+      },
+    },
+  ],
+  "2.1": [
+    // 868 → 867
+    {
+      title: "Combine terms before predicting both ends of a polynomial",
+      earlierLesson: "Integrated Math 3, Lesson 2.1",
+      entry: {
+        prompt:
+          "Let f(x) = 5x⁵ + x⁴ − 5x⁵ − 4x⁴ + 9. What is the leading term? Describe the left and right ends, in that order.",
+        choices: ["5x⁵, down and up", "−3x⁴, down and down", "−3x⁴, up and down"],
+        answer: "−3x⁴, down and down",
+        explanation:
+          "The fifth powers cancel. The fourth powers give −3x⁴. An even power is positive at both ends. The negative coefficient makes f(x) tend to −∞ as x tends to either −∞ or +∞.",
+      },
+      step: {
+        prompt:
+          "What are the degree and leading coefficient, in that order, of 3x⁴ − 7x³ + 2 − 3x⁴?",
+        choices: ["4 and 3", "3 and −7", "3 and 7"],
+        answer: "3 and −7",
+        explanation:
+          "The two fourth powers sum to zero. The highest remaining power is x³ and its coefficient is −7.",
+      },
+      retry: {
+        prompt: "Find the degree and leading coefficient of 6x² − x⁷ + 9x⁶ + x⁷ − 5x⁶.",
+        choices: ["6 and 4", "7 and −1", "6 and 9"],
+        answer: "6 and 4",
+        explanation:
+          "The seventh powers cancel. Combine 9x⁶ − 5x⁶ to get 4x⁶. Its exponent is 6 and its coefficient is 4.",
+      },
+      returnTask: {
+        prompt:
+          "Let p(x) = −8x⁶ + 7x⁵ + 8x⁶ − 5x⁵ − 3x. Identify the leading term and the left and right ends, in that order.",
+        choices: ["−8x⁶, down and down", "2x⁵, up and down", "2x⁵, down and up"],
+        answer: "2x⁵, down and up",
+        explanation:
+          "The sixth powers cancel. The leading term is 2x⁵. It has odd degree and positive coefficient. Thus p(x) tends to −∞ as x tends to −∞ and to +∞ as x tends to +∞.",
+      },
+    },
+  ],
+  "7.4": [
+    // 767 → 819
+    {
+      title: "Use long division to justify a slant asymptote",
+      earlierLesson: "Integrated Math 3, Lesson 2.4",
+      entry: {
+        prompt:
+          "Use polynomial long division on (2x² + 1)/(x − 3). Which line is the slant asymptote? What happens to the remainder term as x tends to either infinity?",
+        choices: [
+          "y = 2x + 6, 19/(x − 3) tends to 0",
+          "y = 2x − 6, 19/(x − 3) tends to 0",
+          "y = 2x + 6, 19/(x − 3) tends to 19",
+        ],
+        answer: "y = 2x + 6, 19/(x − 3) tends to 0",
+        explanation:
+          "Write 2x² + 0x + 1. Subtract 2x(x − 3) to get 6x + 1. Subtract 6(x − 3) to get 19. The quotient is 2x + 6. The difference from this line is 19/(x − 3), which approaches zero at both ends.",
+      },
+      step: {
+        prompt:
+          "Divide 4x² + 9 by x + 3 using long division. Give the first quotient term and the row after the first subtraction.",
+        choices: ["4x, 12x + 9", "4x, 9", "4x, −12x + 9"],
+        answer: "4x, −12x + 9",
+        explanation:
+          "Write 4x² + 0x + 9. Divide 4x² by x to get 4x. Subtract 4x² + 12x and bring down 9. The row is −12x + 9.",
+      },
+      retry: {
+        prompt:
+          "Use long division for (3x² − 5)/(x − 2). Which first quotient term and first subtraction row do you obtain?",
+        choices: ["3x, −6x − 5", "3x, 6x − 5", "3x, 6x + 5"],
+        answer: "3x, 6x − 5",
+        explanation:
+          "Write 3x² + 0x − 5. Multiply the first quotient term 3x by x − 2 to get 3x² − 6x. Subtract this product and bring down −5 to get 6x − 5.",
+      },
+      returnTask: {
+        prompt:
+          "Divide (3x² − x + 8) by x + 2 using long division. Identify the slant asymptote and the behavior of the remainder term as x tends to either infinity.",
+        choices: [
+          "y = 3x − 7, 22/(x + 2) tends to 0",
+          "y = 3x + 7, 22/(x + 2) tends to 0",
+          "y = 3x − 7, 22/(x + 2) tends to 22",
+        ],
+        answer: "y = 3x − 7, 22/(x + 2) tends to 0",
+        explanation:
+          "Subtract 3x(x + 2) to get −7x + 8. Subtract −7(x + 2) to get 22. The quotient is 3x − 7. The difference 22/(x + 2) approaches zero as x tends to −∞ or +∞. The line is y = 3x − 7.",
       },
     },
   ],
