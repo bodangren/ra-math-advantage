@@ -233,7 +233,7 @@ test("show the candidate prerequisite and a separate return task without grantin
   assert.equal(await tab.count(), 1);
   await tab.click();
   const ids = await page.locator("#target option").evaluateAll((opts) => opts.map((o) => o.value));
-  assert.equal(new Set(ids).size, 111);
+  assert.equal(new Set(ids).size, 115);
   let support = 0,
     draft = 0,
     reviewed = 0,
@@ -279,9 +279,9 @@ test("show the candidate prerequisite and a separate return task without grantin
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     }
   }
-  assert.deepEqual([draft, reviewed, soft, support], [95, 27, 4, 6]);
-  assert.equal(questions.size, 89);
-  assert.equal(returns.size, 111);
+  assert.deepEqual([draft, reviewed, soft, support], [98, 27, 4, 8]);
+  assert.equal(questions.size, 93);
+  assert.equal(returns.size, 115);
   for (const q of questions.values()) assert.ok(!returns.has(q));
   await page.selectOption("#target", "710");
   assert.match(await page.locator("#targetName").innerText(), /IM2 12.5 · IM3 1.5/);
@@ -336,7 +336,7 @@ test("offer direct entry without showing earlier checks or granting credit", asy
   t.after(() => browser.close());
   const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
   await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
-  for (const [name, count] of [["Component checks", 32], ["Prerequisites", 111]]) {
+  for (const [name, count] of [["Component checks", 32], ["Prerequisites", 115]]) {
     await page.getByRole("button", { name, exact: true }).click();
     assert.equal(await page.locator('#component option[value="entry"]').count(), 1);
     const ids = await page.locator("#target option").evaluateAll((items) => items.map((o) => o.value));
@@ -391,7 +391,7 @@ test("show the reason for every conditional check without treating methods as pr
       (r["Conditional check rows"].match(/\d+/g) ?? []).map((id) => id + ">" + r["Review row"]),
     );
     const optional = supportLinks.map(([from, to]) => from + ">" + to).sort();
-    if (optional.join() !== ["221>656", "486>488", "52>49", "52>50", "927>928", "937>939"].join())
+    if (optional.join() !== ["19>960", "221>656", "486>488", "52>49", "52>50", "927>928", "937>939", "943>946"].join())
       throw Error("Unexpected support decisions");
     const found = methodChecks.map(([from, to, kind, note]) => {
       if (!db.skills[from - 1] || !db.skills[to - 1] || from === to) throw Error("Invalid skill");
@@ -1143,8 +1143,8 @@ test("match every Independent assignment and skill placement in both directions"
   }
   assert.deepEqual(assignments, assigned);
   assert.equal(Object.keys(assigned).length, 201);
-  assert.equal(new Set(skills.map((s) => s["Skill ID"])).size, 942);
-  assert.equal(count, 1105);
+  assert.equal(new Set(skills.map((s) => s["Skill ID"])).size, 961);
+  assert.equal(count, 1135);
   assert.equal(
     lessons.reduce((sum, l) => sum + rows(l["Skill rows"]).length, 0),
     count,
@@ -1223,7 +1223,7 @@ test("follow the shared tangent skill from the skill page and the teacher key", 
   await page.getByRole("button", { name: "Skills", exact: true }).click();
   await page.fill("#search", "919");
   await page.locator("#list summary").click();
-  assert.match(await page.locator("footer").innerText(), /143eabe/);
+  assert.match(await page.locator("footer").innerText(), /57a7644/);
   const related = page.locator("#list [data-row='942']");
   assert.equal(await related.count(), 1);
   assert.match(await page.innerText("#list"), /Draft prerequisite/);
@@ -1253,7 +1253,7 @@ test("match IM2 school objectives to the revised Worked phases without adding sk
   const objectives = data.objectives.filter((o) => /^IM2-M\d+-[AEG]/.test(o.Objective));
   assert.equal(objectives.length, 123);
   assert.equal(objectives.filter((o) => o["Direct Worked examples"]).length, 123);
-  assert.equal(objectives.filter((o) => o["Direct skill rows"]).length, 94);
+  assert.equal(objectives.filter((o) => o["Direct skill rows"]).length, 118);
   const added = objectives.filter((o) => o["IM2 supplement"]);
   assert.equal(added.length, 12);
   for (const row of added) {
@@ -1283,7 +1283,7 @@ test("match IM2 school objectives to the revised Worked phases without adding sk
   );
   assert.equal(
     data.lessons.find((l) => l.Lesson === "IM2.11.6")["Lesson decision"],
-    "Check skill match",
+    "At least one shared objective",
   );
   assert.equal(
     data.lessons.find((l) => l.Lesson === "IM2.4.3")["Lesson decision"],
@@ -1303,8 +1303,14 @@ test("show the revised AP Unit 4 tasks and answer guides without promoting incom
       o.Objective.startsWith("APPC-4.") &&
       (!o["Direct Worked examples"] || !o["Direct skill rows"]),
   );
-  assert.equal(gaps.length, 15);
-  for (const row of gaps) {
+  assert.equal(gaps.length, 12);
+  const reviewed = data.objectives.filter((r) => r["Teacher check"]);
+  assert.equal(reviewed.length, 15);
+  for (const id of ["APPC-4.5.A", "APPC-4.5.B", "APPC-4.7.A"]) {
+    const match = reviewed.find((r) => r.Objective === id);
+    assert.ok(match["Direct skill rows"] && match["Direct Worked examples"], id);
+  }
+  for (const row of reviewed) {
     const topic = row.Objective.split(".")[1];
     const folder = "../../../apps/pre-calculus/curriculum/";
     const lesson = readFileSync(
@@ -1353,4 +1359,43 @@ test("show the revised AP Unit 4 tasks and answer guides without promoting incom
     "../apps/pre-calculus/curriculum/topics/unit-4-topic-4.14.md",
   );
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+});
+
+test("keep separate IM2 methods visible and limit the evidence for angle formulas", () => {
+  const html = readFileSync(
+    new URL("../../../outputs/hs-curriculum-review.html", import.meta.url),
+    "utf8",
+  );
+  const data = JSON.parse(
+    html.split('<script id="data" type="application/json">')[1].split("</script>")[0],
+  );
+  const combined = data.objectives.filter(
+    (r) => r.Objective.startsWith("IM2-") && r["Separate evidence"],
+  );
+  assert.equal(combined.length, 5);
+  for (const row of combined) {
+    assert.equal(row["Direct skill rows"], "");
+    assert.ok(row["Teacher review"].length > 30);
+    for (const id of row["Separate evidence"].split(" | ")) {
+      assert.ok(row["Other skill rows"].split(" | ").includes(id));
+    }
+  }
+  for (let i = 0; i < 5; i++) {
+    const row = data.objectives.find((r) => r.Objective === "IM2-M10-A" + (i + 2));
+    assert.equal(row["Direct skill rows"], String(i + 943));
+    assert.equal(row["Direct Common Core on direct skills"], "");
+    assert.equal(row["Other Common Core on direct skills"], "8.EE.A.1");
+  }
+  const trig = data.standards.find((r) => r["Common Core"] === "F-TF.C.9");
+  assert.equal(trig["IM2 direct rows"], "");
+  assert.equal(trig["IM2 component rows"], "729 | 730 | 731 | 957 | 958");
+  const area = data.map.filter(
+    (r) => r.Course === "IM2" && r["MAP area candidate"] === "Functions",
+  );
+  assert.equal(area.filter((r) => r["Course decision"] === "Direct skill and objective").length, 7);
+  for (const r of data.skills.slice(942)) {
+    assert.equal(r["Review status"], "draft");
+    assert.ok(r["Diagnostic check"].length > 20);
+    assert.equal(r["Direct Common Core"], "");
+  }
 });
