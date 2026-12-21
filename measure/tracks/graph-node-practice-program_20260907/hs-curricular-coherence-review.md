@@ -44,6 +44,21 @@ In **Objectives**, check the following work before awarding credit.
 
 **Grading in January.** The server scores supported answers. Teachers use rubrics for work that requires judgment. The [artificial intelligence (AI) grading plan](../../archive/openrouter-sdk-ai-layer_20261114/spec.md#follow-up-work) requires a later evaluation with real work that teachers have scored. No AI score changes student mastery in these four courses.
 
+### Optional skill checks on 22 December
+
+The [teacher report](../../../outputs/hs-curriculum-review.html) now covers all 197 optional skill links in candidate `e6fc821`. The graph marks 185 as drafts and 12 as reviewed. The skills on 82 links first occur in different courses. On 15 links, the suggested skill first occurs later in the sequence. The report flags these links. Check a later skill only when it appears in the student’s work. Do not infer a gap from a lesson that the student has yet to take.
+
+1. Select **Skills**. Search for row 801. This row covers logarithmic functions in IM3 Lesson 6.1.
+2. Select **Check optional skills**. Use **Direct entry** if you need an independent sample. If the student read a graph correctly, accept that method.
+3. If the student used an inverse and reversed the domain incorrectly, inspect row 903. AP Precalculus introduces this skill in Topic 2.10. Check whether the student can match the exponential range to the logarithm domain. Teach the step if the error repeats.
+4. Select **Return to the target**. Give **Independent confirmation** later without help. Use a different question if the student has seen the same skill in another course.
+
+**Worksheet coverage.** The report has 125 prerequisite links and 197 optional supports. Two of the 13 AP method checks also appear as supports. Each pair opens one worksheet. The 333 distinct pairs cover 247 targets. The report reuses 12 sets of shared skill questions and eight sets of component questions. The other 70 new targets each have three new questions. With 88 new skill checks, the report adds 298 questions with worked keys.
+
+**Verification.** All 83 report tests and 51 related course tests passed in the isolated copy. Formatting, lint, type checks, the build and the project health check passed. A local Chrome check matched all 197 pairs and their review status to the source graph. The **Prerequisites** tab shows 214 skill checks and three questions for each target. All 955 prompts are distinct. All keys start hidden. The browser tests also check print copies, phone layouts and the return to the same target. The **Prerequisites** and **Component checks** tabs together cover 266 distinct targets.
+
+**Limits.** A partial score can open a worksheet for 56 of the 201 IM3 assignments. These tasks cover 31 target skills. The teacher must inspect the work to identify the error. A later full score clears the suggestion for that task only. No worksheet changes a grade, grants mastery or restricts placement. School access and teacher review remain open.
+
 ### Questions after an incorrect choice on 22 December
 
 Students can try a target problem first or select **Practice an earlier step first**. The [practice panel](../../../packages/lesson-renderer/src/components/LessonChecks.tsx) shows a question about a specific operation only after the student checks an incorrect answer. A wrong choice gives a reason to check the operation. It does not establish a weakness.
@@ -1092,7 +1107,7 @@ Of the 58 topics, 28 have a direct Common Core link for at least one skill. Anot
 | 4.8 | 934. Angle between vectors | Distance between tips, the Law of Cosines and vector subtraction |
 | 4.8 | 935. Vector operations | Signed components, length and direction |
 
-The first browser check found four links without worksheets. The corrected report opens each worksheet with the answers hidden. It can return from 905 to 906 and from 935 to 934. The report now has 157 targets under **Prerequisites**. It has 184 distinct targets across **Prerequisites** and **Component checks**. Do not count a method check as a required skill.
+The first browser check found four links without worksheets. The corrected report opens each worksheet with the answers hidden. It can return from 905 to 906 and from 935 to 934. At this step the report had 157 targets under **Prerequisites**. It had 184 distinct targets across **Prerequisites** and **Component checks**. See the [current counts](#optional-skill-checks-on-22-december). Do not count a method check as a required skill.
 
 **Follow-up.** The [objective review](#ap-objective-checks-on-21-december) covers the remaining 59 objectives.
 
@@ -1495,7 +1510,7 @@ Open **Prerequisites** in the [local report](../../../outputs/hs-curriculum-revi
 
 For example, choose row 755 for a nonreal quadratic. Row 708 checks how to complete a square. Row 750 checks the imaginary unit. If the student completes the square correctly, preserve that evidence. Check the use of i separately. The return problem requires both operations. For row 711, ask for the vertex and axis. That task requires no root calculation.
 
-The Prerequisites tab has 115 earlier checks and 153 return tasks. Nineteen skills have both roles. Each role has its own question and solution. Separate entry problems cover the same 153 targets. The worksheets cover all 125 prerequisites and 48 optional links. The 27 reviewed prerequisites include four with weight 0.5. The 98 drafts need review. All 249 skill identifiers and 321 placements for these checks match the candidate. The questions record no grades.
+For [current coverage](#optional-skill-checks-on-22-december), use the 22 December review. The earlier version of the Prerequisites tab had 115 earlier checks and 153 return tasks. Nineteen skills had both roles. Each role had its own question and solution. Separate entry problems covered the same 153 targets. These worksheets covered all 125 prerequisites and 48 optional links. The 27 reviewed prerequisites include four with weight 0.5. The 98 drafts need review. All 249 skill identifiers and 321 placements for these checks match the candidate. The questions record no grades.
 
 For IM2 Lesson 10.2, check a quotient by multiplication. Cancellation is also valid. For Lesson 11.2, first check distribution. Then check multiplication of a polynomial by a monomial. If the quadratic terms cancel, inspect the remaining linear equation. Use the optional check for variables on both sides only if this pattern appears. For Lesson 11.6, check whether the student can extract a common binomial before repeating the grouping task.
 
@@ -1813,9 +1828,9 @@ In IM3 Lesson 1.5 Example 8, inspect the first incorrect step in the [server res
 
 If the student misses the radicand, check i² first. If the student gives −1, ask for the largest square factor of 12. Check that √(−12) = 2i√3. A student who can use i may still need help with the square factor. The two [hints](../../../apps/integrated-math-3/lib/activities/lesson-review.ts) address different errors. Neither check updates the grade.
 
-For an IM3 [evidence review](#im3-standards-review-on-20-december), open a link under **Check earlier skills**. Each opens a worksheet in a new tab. The link contains only the target row. Choose a possible weakness after you inspect the work. The report uses the latest imported attempt for each task in the current period. It hides the link after a full score. It keeps the teacher decisions in the first tab. Pasted rows omit the incorrect field. The report cannot diagnose an error from a total score.
+For an IM3 [evidence review](#im3-standards-review-on-20-december), open a link under **Check related skills and shared work**. Each opens a worksheet in a new tab. The link contains only the target row. Choose a possible weakness after you inspect the work. The report uses the latest imported attempt for each task in the current period. It hides the link after a full score. It keeps the teacher decisions in the first tab. Pasted rows omit the incorrect field. The report cannot diagnose an error from a total score.
 
-Of the 201 assigned tasks, 37 have a link to an earlier check for the target in this report. The worksheets cover 20 assigned target skills. In Lesson 1.5 Example 8, compare the IM2 constant check on row 708 with the IM3 imaginary unit check on row 750. Both lead to row 755. On other worksheets, check the status before use. A draft relationship cannot restrict access or award credit. To print a copy, select **Print student copy**. Use **Show teacher key** after the student responds.
+Of the 201 assigned tasks, 56 have a link to a [related skill check](#optional-skill-checks-on-22-december). The worksheets cover 31 assigned target skills. In Lesson 1.5 Example 8, compare the IM2 constant check on row 708 with the IM3 imaginary unit check on row 750. Both lead to row 755. On other worksheets, check the status before use. A draft relationship cannot restrict access or award credit. To print a copy, select **Print student copy**. Use **Show teacher key** after the student responds.
 
 ### Classroom assessments on 20 December
 
