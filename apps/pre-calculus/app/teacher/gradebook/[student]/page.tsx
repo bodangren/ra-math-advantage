@@ -69,6 +69,14 @@ export default async function TeacherResponses({
               row.topic && row.canReviewWritten && key?.includes("### Prerequisite check")
                 ? writtenChecks[row.topic]
                 : undefined;
+            const recommendation =
+              check && row.writtenReview === check.title
+                ? check.title
+                : row.topic === "1.8" &&
+                    row.phaseTitle === "Independent Practice" &&
+                    row.canReviewRationalZeros
+                  ? row.rationalReview
+                  : undefined;
             const submitted = utcTime(row.createdAt);
             const graded =
               submitted && row.gradedAt !== undefined && row.gradedAt >= row.createdAt
@@ -125,7 +133,8 @@ export default async function TeacherResponses({
                       <p>
                         Copy this row. Open Student progress. Select Review AP Precalculus grades.
                         Paste rows for one student only. Keep the rows private. Replace the row
-                        after a regrade.
+                        after a regrade or a new submission. The row includes the saved
+                        recommendation when available.
                       </p>
                       <label className="block">
                         AP Precalculus grade row
@@ -143,6 +152,7 @@ export default async function TeacherResponses({
                             graded,
                             row.score,
                             row.maxScore,
+                            ...(recommendation && row.score < row.maxScore ? [recommendation] : []),
                           ].join("\t")}
                         />
                       </label>

@@ -126,7 +126,7 @@ const checks = {
   },
   "1.4": {
     title: "Find where the graph rises as its slope decreases",
-    earlierLesson: "Integrated Math 2, Lesson 12.1",
+    earlierLesson: "Integrated Math 2, Lesson 12.2",
     entry: {
       prompt:
         "For p(x) = −2(x − 4)² + 7 on [−6, 9], find the full open interval where the rate is positive and decreasing.",
@@ -269,7 +269,7 @@ const checks = {
   },
   "1.9": {
     title: "Check the sign on each side of a vertical asymptote",
-    earlierLesson: "Integrated Math 3, Lesson 7.4",
+    earlierLesson: "AP Precalculus, Topic 1.8",
     entry: {
       prompt:
         "For f(x) = (x − 6)(x + 3)/((x + 3)(x − 2)), give the vertical asymptote and the limits from the left and right, in that order.",
@@ -304,7 +304,7 @@ const checks = {
   },
   "1.10": {
     title: "Count distinct excluded inputs after factoring",
-    earlierLesson: "AP Precalculus, Topic 1.9",
+    earlierLesson: "AP Precalculus, Topic 1.5",
     entry: {
       prompt:
         "For f(x) = (x − 3)/((x − 3)(x + 5)²(x − 8)), how many vertical asymptotes and holes are there?",
@@ -627,7 +627,7 @@ const checks = {
   },
   "2.4": {
     title: "Write an exponential function as a square",
-    earlierLesson: "Integrated Math 2, Lesson 10.7",
+    earlierLesson: "Integrated Math 2, Lesson 10.1",
     entry: {
       prompt: "Which square equals 36 × 25^x for every real x?",
       choices: ["(6 × 5^x)²", "(6 × 25^x)²", "(36 × 5^x)²"],
@@ -659,7 +659,7 @@ const checks = {
   },
   "2.5": {
     title: "Find the time factor from two measurements",
-    earlierLesson: "AP Precalculus, Topic 2.4",
+    earlierLesson: "Integrated Math 2, Lesson 10.2",
     entry: {
       prompt:
         "A model M(t) = a × b^t gives mass in grams after t hours. M(4) = 320 and M(7) = 5. What is the positive hourly factor b?",
@@ -730,7 +730,7 @@ const checks = {
   },
   "2.7": {
     title: "Expand a square in a composition",
-    earlierLesson: "AP Precalculus, Topic 1.11",
+    earlierLesson: "Integrated Math 2, Lesson 11.4",
     entry: {
       prompt: "Let f(x) = 3x − 4 and g(t) = t² + 2t. Which expression equals g(f(x))?",
       choices: ["9x² − 18x + 8", "9x² + 6x + 8", "9x² − 30x + 24"],
@@ -861,7 +861,7 @@ const checks = {
   },
   "2.11": {
     title: "Exclude the boundary of a logarithmic domain",
-    earlierLesson: "AP Precalculus, Topic 2.10",
+    earlierLesson: "Integrated Math 1, Lesson 8.1",
     entry: {
       prompt: "What is the domain of h(x) = log₂(14 − 2x)?",
       choices: ["x ≤ 7", "x < 7", "x > 7"],
@@ -899,7 +899,7 @@ const checks = {
   },
   "2.12": {
     title: "Use coefficients as powers in a logarithm",
-    earlierLesson: "AP Precalculus, Topic 2.4",
+    earlierLesson: "Write a power as a repeated product.",
     entry: {
       prompt: "For x > 0, which single logarithm equals 2 ln(7) − ln(x)?",
       choices: ["ln(49/x)", "ln(14/x)", "ln(49 − x)"],
@@ -933,7 +933,7 @@ const checks = {
   },
   "2.13": {
     title: "Solve an inequality with a decreasing logarithm",
-    earlierLesson: "AP Precalculus, Topic 2.11",
+    earlierLesson: "AP Precalculus, Topic 2.3",
     entry: {
       prompt:
         "Let f(t) be the logarithm of t to base 1/2. Find the full set of real solutions to f(x − 3) ≥ −2.",
@@ -1264,7 +1264,7 @@ const checks = {
   },
   "3.7": {
     title: "Turn rate in a height model",
-    earlierLesson: "AP Precalculus, Topic 3.2",
+    earlierLesson: "Integrated Math 3, Lesson 9.1",
     entry: {
       prompt:
         "A wheel has radius 4 cm. Its center is 11 cm high. A mark starts at the bottom. The wheel turns uniformly 4 times per second. Which model gives height in cm after t seconds?",
@@ -1452,7 +1452,7 @@ const checks = {
   },
   "3.12": {
     title: "Retain domain restrictions when factors cancel",
-    earlierLesson: "AP Precalculus, Topic 1.10",
+    earlierLesson: "Integrated Math 3, Lesson 7.1",
     entry: {
       prompt:
         "Simplify (csc² x − 1)/cos² x. Which expression and restrictions preserve the original domain?",
@@ -1642,7 +1642,7 @@ const checks = {
   },
   "4.2": {
     title: "Test both coordinates at the same time",
-    earlierLesson: "AP Precalculus, Topic 4.1",
+    earlierLesson: "Compare the coordinates of two ordered pairs.",
     entry: {
       prompt: "A(t) = (t, 2t) and B(t) = (6 − t, 5). Do the objects collide?",
       choices: ["Yes, at t = 3", "Yes, at t = 2.5", "No"],
@@ -1672,7 +1672,7 @@ const checks = {
   },
   "4.3": {
     title: "Divide the vertical rate by the horizontal rate",
-    earlierLesson: "AP Precalculus, Topic 1.2",
+    earlierLesson: "Integrated Math 1, Lesson 4.2",
     entry: {
       prompt:
         "The average rates of x and y on the same interval are −4 and 10. Find the secant slope in the xy-plane.",
@@ -1736,7 +1736,7 @@ const checks = {
   },
   "4.5": {
     title: "Compare secant signs on two semicircles",
-    earlierLesson: "AP Precalculus, Topic 1.2",
+    earlierLesson: "Integrated Math 1, Lesson 4.2",
     entry: {
       prompt:
         "On x² + y² = 25, x changes from 3 to 4. Find the upper and lower secant slopes, in order.",
@@ -1799,7 +1799,7 @@ const checks = {
   },
   "4.7": {
     title: "Choose the inverse that respects the parameter domain",
-    earlierLesson: "AP Precalculus, Topic 2.8",
+    earlierLesson: "Integrated Math 3, Lesson 4.2",
     entry: {
       prompt: "If x = t² + 5 for t ≤ 0, which inverse gives t for x ≥ 5?",
       choices: ["t = √(x − 5)", "t = −√(x − 5)", "t = ±√(x − 5)"],
@@ -1830,7 +1830,7 @@ const checks = {
   },
   "4.8": {
     title: "Scale the dot product to find the cosine",
-    earlierLesson: "Find the product of the vector lengths.",
+    earlierLesson: "AP Precalculus, Topic 4.8",
     entry: {
       prompt:
         "Two vectors have lengths 4 and 6. Their dot product is −12. Find the angle between them.",

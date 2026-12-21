@@ -46,3 +46,24 @@ it("does not repeat a prompt from another step or an existing optional check", (
   expect(new Set(prompts).size).toBe(prompts.length);
   expect(new Set(checks.map((check) => check.title.trim())).size).toBe(checks.length);
 });
+
+it.each([
+  ["1.4", "Integrated Math 2, Lesson 12.2"],
+  ["2.11", "Integrated Math 1, Lesson 8.1"],
+  ["3.7", "Integrated Math 3, Lesson 9.1"],
+  ["3.12", "Integrated Math 3, Lesson 7.1"],
+  ["1.9", "AP Precalculus, Topic 1.8"],
+  ["1.10", "AP Precalculus, Topic 1.5"],
+  ["2.4", "Integrated Math 2, Lesson 10.1"],
+  ["2.5", "Integrated Math 2, Lesson 10.2"],
+  ["2.7", "Integrated Math 2, Lesson 11.4"],
+  ["2.12", "Write a power as a repeated product."],
+  ["2.13", "AP Precalculus, Topic 2.3"],
+  ["4.2", "Compare the coordinates of two ordered pairs."],
+  ["4.3", "Integrated Math 1, Lesson 4.2"],
+  ["4.5", "Integrated Math 1, Lesson 4.2"],
+  ["4.7", "Integrated Math 3, Lesson 4.2"],
+  ["4.8", "AP Precalculus, Topic 4.8"],
+])("points to the operation used by the earlier questions in %s", (topic, lesson) => {
+  expect(writtenChecks[topic].earlierLesson).toBe(lesson);
+});

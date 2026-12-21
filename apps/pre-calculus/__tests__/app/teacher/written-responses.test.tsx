@@ -206,3 +206,56 @@ it("handles an empty last page and an inaccessible page without showing grades",
   expect(screen.getByText(/could not open/i)).toBeInTheDocument();
   expect(screen.queryByLabelText("Score")).not.toBeInTheDocument();
 });
+
+it("exports only an explicit current recommendation on a partial grade", async () => {
+  const { writtenPrompt, originalPrompt } = await import("@/lib/lesson-source");
+  const { writtenChecks } = await import("@/lib/written-checks");
+  const suggestion = writtenChecks["4.14"].title;
+  const row = {
+    ...guidedResponse(),
+    phaseTitle: "Independent Practice",
+    prompts: [writtenPrompt("4.14")],
+    writtenReview: suggestion,
+    canReviewWritten: true,
+  };
+  const rational = {
+    ...row,
+    topic: "1.8",
+    prompts: [originalPrompt("1.8", "Independent Practice")],
+    writtenReview: undefined,
+    canReviewWritten: false,
+    rationalReview: "zeros",
+    canReviewRationalZeros: true,
+  };
+  const rows = [
+    row,
+    { ...row, score: 3 },
+    { ...row, canReviewWritten: false },
+    { ...row, writtenReview: "Edited" },
+    { ...row, phaseTitle: "Guided Practice", prompts: guidedResponse().prompts },
+    rational,
+    { ...rational, score: 3 },
+    { ...rational, canReviewRationalZeros: false },
+  ];
+  mocks.query.mockResolvedValueOnce({
+    name: "Test",
+    username: "test",
+    isDone: true,
+    page: rows.map((r, i) => ({ ...r, _id: String(i) })),
+  });
+  const { container } = render(await page());
+  const grades = Array.from(container.querySelectorAll("textarea[readonly]"), (field) =>
+    (field as HTMLTextAreaElement).value.split("\t"),
+  );
+  expect(grades.map((fields) => fields.slice(8))).toEqual([
+    [suggestion],
+    [],
+    [],
+    [],
+    [],
+    ["zeros"],
+    [],
+    [],
+  ]);
+  expect(grades.flat().join(" ")).not.toMatch(/My solution|Check the model/);
+});

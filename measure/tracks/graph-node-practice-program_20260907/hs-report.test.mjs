@@ -443,7 +443,7 @@ test("show the reason for every conditional check without treating methods as pr
     });
     return { expected: expected.sort(), found: found.sort() };
   });
-  assert.equal(new Set(pairs.expected).size, 1758);
+  assert.equal(new Set(pairs.expected).size, 1796);
   assert.deepEqual(pairs.found, pairs.expected);
   for (const [target, from, decision] of [
     [31, 8, "method"],
@@ -1213,7 +1213,11 @@ test("match every Independent assignment and skill placement in both directions"
   assert.deepEqual(assignments, assigned);
   assert.equal(Object.keys(assigned).length, 201);
   assert.equal(new Set(skills.map((s) => s["Skill ID"])).size, 976);
-  assert.equal(count, 1152);
+  assert.equal(count, 1154);
+  assert.equal(skills[914]["First lesson"],"APPC.3.4");
+  assert.match(skills[914]["All lessons and evidence status"],/3\.4 cross_topic_evidence .*3\.5 direct/);
+  assert.match(skills[864]["All lessons and evidence status"],/3\.5 partial_operation/);
+  assert.equal(byLesson.get("APPC.3.4")["Component high school codes"],"F-IF.B.4");
   assert.equal(
     lessons.reduce((sum, l) => sum + rows(l["Skill rows"]).length, 0),
     count,
@@ -1292,7 +1296,7 @@ test("follow the shared tangent skill from the skill page and the teacher key", 
   await page.getByRole("button", { name: "Skills", exact: true }).click();
   await page.fill("#search", "919");
   await page.locator("#list summary").click();
-  assert.match(await page.locator("footer").innerText(), /d1c348b/);
+  assert.match(await page.locator("footer").innerText(), /b50ecae/);
   const related = page.locator("#list [data-row='942']");
   assert.equal(await related.count(), 1);
   assert.match(await page.innerText("#list"), /Draft prerequisite/);
@@ -2335,4 +2339,143 @@ test("review AP Precalculus grades only after the latest grade and the submissio
   for (const field of [earlier, current, rows]) assert.equal(await field.inputValue(), "");
   assert.equal(await results.innerText(), "");
   assert.equal(await manual.inputValue(), "F-IF.B.4 U D");
+});
+
+test("follow explicit AP recommendations across lessons without transferring credit", async (t) => {
+  const { writtenChecks, phaseTitleFor } =
+    await import("../../../apps/pre-calculus/lib/written-checks.ts");
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
+  const url = new URL("../../../outputs/hs-curriculum-review.html", import.meta.url);
+  await page.goto(url.href);
+  const db = JSON.parse(await page.locator("#data").textContent());
+  await page.getByRole("button", { name: "Student progress", exact: true }).click();
+  const panel = page.locator("#appc-review");
+  await panel.locator("summary").first().click();
+  await panel.locator("#appc-earlier").fill("2026-12-01");
+  await panel.locator("#appc-current").fill("2026-12-20");
+  const results = panel.locator("#appc-list");
+  const run = async (...lines) => {
+    await panel.locator("#appc-evidence").fill(lines.join("\n"));
+    await panel.getByRole("button", { name: "Review grades" }).click();
+  };
+  const line = (topic, version, phase, choice) =>
+    [
+      "APPC",
+      topic,
+      version,
+      phase,
+      "2026-12-02T00:00:00.000Z",
+      "2026-12-03T00:00:00.000Z",
+      "1",
+      "2",
+      choice,
+    ].join("\t");
+  const lines = Object.entries(writtenChecks).map(([topic, c]) =>
+    line(topic, c.version, phaseTitleFor(c.target), c.title),
+  );
+  assert.equal(lines.length, 57);
+  await run(...lines);
+  const suggestions = results.locator("[data-recommendation]");
+  assert.equal(await suggestions.count(), 57, await panel.getByRole("status").innerText());
+  const required = await page.evaluate(() =>
+    prerequisiteLinks.map(([from, to]) => from + ">" + to),
+  );
+  const support = new Set();
+  const rendered = await suggestions.evaluateAll((items) =>
+    items.map((item) => ({
+      topic: item.dataset.recommendation,
+      text: item.innerText,
+      links: Array.from(item.querySelectorAll("a"), (a) => [a.getAttribute("href"), a.innerText]),
+    })),
+  );
+  for (const { topic, text, links } of rendered) {
+    const c = writtenChecks[topic];
+    assert.ok(
+      text.includes(c.title) && text.includes(c.target) && text.includes(c.earlierLesson),
+      topic,
+    );
+    assert.ok(links.length >= 1, topic);
+    for (const [href, label] of links) {
+      assert.match(href, /^#skills-[1-9]\d*$/);
+      const skill = db.skills[Number(href.split("-")[1]) - 1];
+      assert.ok(label.includes(skill.Skill), topic);
+    }
+    const target = Number(links.at(-1)[0].slice(8));
+    assert.ok(
+      db.lessons
+        .find((r) => r.Lesson === "APPC." + topic)
+        ["Skill rows"].split(" | ")
+        .includes(String(target)),
+      topic + " target",
+    );
+    const prior = c.earlierLesson
+      .replace(/Integrated Math (\d), Lesson /, "IM$1.")
+      .replace("AP Precalculus, Topic ", "APPC.");
+    if (links.length === 2) {
+      const n = Number(links[0][0].slice(8));
+      const priorId = db.skills[n - 1]["Skill ID"];
+      const targetSkill = db.skills[target - 1];
+      const pair = n + ">" + target;
+      const draft = targetSkill["Draft skill support"].split(" | ").includes(priorId);
+      assert.notEqual(draft, required.includes(pair), topic + " requires one graph relation");
+      if (draft) {
+        support.add(pair);
+        assert.ok(targetSkill["Conditional check rows"].split(" | ").includes(String(n)), topic);
+      }
+      assert.notEqual(n, target);
+      assert.ok(
+        db.lessons
+          .find((r) => r.Lesson === prior)
+          ?.["Skill rows"].split(" | ")
+          .includes(String(n)),
+        topic + " prior " + prior,
+      );
+    }
+  }
+  assert.equal(support.size, 46);
+  assert.ok(db.skills[842]["Support first taught later"].includes("APPC.2.7"));
+  assert.ok(
+    db.skills[878]["Draft skill support"].split(" | ").includes(db.skills[809]["Skill ID"]),
+  );
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  const sample = lines.find((l) => l.startsWith("APPC\t4.6\t"));
+  await run(sample);
+  const earlier = results.locator('a[href="#skills-692"]');
+  assert.equal(await earlier.count(), 1);
+  const [graph] = await Promise.all([page.waitForEvent("popup"), earlier.click()]);
+  await graph.waitForLoadState();
+  assert.match(await graph.locator("#list").innerText(), /692 · 11g/);
+  await graph.close();
+  const base = sample.split("\t").slice(0, 8).join("\t");
+  for (const other of [
+    base.replace("03T", "04T"),
+    base.replace("02T", "03T"),
+    base.replace("03T", "23T"),
+  ]) {
+    await run(other, sample);
+    assert.equal(await suggestions.count(), 0);
+  }
+  for (const bad of [
+    sample.replace("Independent", "Guided"),
+    sample.replace("\t1\t2", "\t2\t2"),
+    sample + "!",
+    base + "\t",
+    base + "\tzeros",
+    sample.replace("4.6", "4.7"),
+  ]) {
+    await run(bad);
+    assert.match(await panel.getByRole("status").innerText(), /row 1/);
+    assert.equal(await results.innerText(), "");
+  }
+  for (const choice of ["restrictions", "cancellation", "zeros"]) {
+    await run(line("1.8", 3, "Independent Practice", choice));
+    assert.equal(await suggestions.count(), 1);
+    assert.match(await suggestions.innerText(), /Problem 2/);
+    assert.match(await suggestions.innerText(), /Integrated Math 3/);
+  }
+  await run(base);
+  assert.equal(await suggestions.count(), 0);
+  assert.equal(await page.locator("#standard-summary").innerText(), "");
 });
