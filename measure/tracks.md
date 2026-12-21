@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   The [IM3 independent skill checks](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im3-independent-skill-checks-on-22-december) cover 12 skills without an exact Independent assignment. All 72 local print checks passed. Teacher review and school verification remain open.
    The [IM3 skill standards](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im3-skill-standards-on-22-december) match 103 shared skills. Seven local source decisions need review. The teacher and practice records exclude 80 empty Independent records.
    The [IM3 example review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im3-worked-examples-and-standards-on-22-december) covers 289 app examples and 290 shared records. All 180 periods retain the same objectives. Verify the two Lesson 1.1 exceptions.
    The [IM3 polynomial lessons](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im3-polynomial-lessons-on-22-december) cover 252 worksheet problems and 19 examples. All 32 Common Core links match the shared graph. Keep the six mastery holds in Module 3. Verify school delivery.

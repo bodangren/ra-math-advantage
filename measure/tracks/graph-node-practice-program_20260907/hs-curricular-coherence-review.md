@@ -14,6 +14,30 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `f645646` has 976 skills, 1,155 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
+### IM3 independent skill checks on 22 December
+
+Twelve Integrated Math 3 (IM3) skills in the review of Modules 2–9 had no exact Independent assignment. The [teacher page](../../../apps/integrated-math-3/app/teacher/assessments/StandardCheck.tsx) now provides [36 written questions](../../../apps/integrated-math-3/curriculum/independent-skill-checks.json) for those skills. Keep these draft checks separate from the 41 Common Core checks.
+
+1. Open **Common Core checks** on the teacher dashboard. Select **Go to independent skill checks**.
+2. Choose a skill. Print the **Direct entry** student copy. Let the student attempt it without help.
+3. Compare the method with the teacher key. If an error suggests a missing step, use **Check one step**. Check the student's answer before you assign review. A lesson reference can cover only part of the skill.
+4. Teach the missing step. Use **Return after help**. Keep the original result.
+5. Use **Independent confirmation** on a different day without help. Check each part of the solution. Give students only the printed student copy.
+
+| IM3 lesson | Skill codes | Check |
+|---|---|---|
+| 4.1 and 4.5 | 4a, 4j | Function operations, domains and radical expressions |
+| 5.3 and 6.1 | 5e, 6a | Models with base e and logarithmic forms |
+| 7.5 | 7i, 7j | Direct, joint, inverse and combined variation |
+| 8.1, 8.2 and 8.4 | 8a, 8c, 8f | Sampling, probability and distributions |
+| 9.1 and 9.3 | 9a, 9b, 9g | Angles, arc length and periodic models |
+
+For example, a student can simplify a quotient correctly but include an input that makes the original divisor zero. Use the short division question in 4a. If the student needs help, review the restriction in IM2 Lesson 12.9. Check the domain again with a new pair of functions. For the weighted term in 8f, use IM3 Lesson 8.4 Example 2.
+
+**Verification.** The isolated IM3 run passed 8,321 tests. It skipped two algebraic equivalence tests and three viewport tests. We changed the arc and period questions to separate them from the scheduled tests. All 11 [teacher tests](../../../apps/integrated-math-3/__tests__/app/teacher/standard-checks.test.tsx) passed after the changes. Local Chrome checks denied guest and student access to the keys. A teacher opened all 36 questions and 36 keys. All 72 views fit at widths of 390 and 1,200 pixels. Each printed on one A4 page. The student copies excluded answers and teacher directions. Formatting, lint, type checks, builds and Measure Doctor passed.
+
+Teachers still need to review the questions, difficulty and scoring. Verify delivery with the school accounts. These checks do not change assignments, grades, mastery, prerequisite decisions or credit across courses.
+
 ### IM3 skill standards on 22 December
 
 All 110 local skills in Integrated Math 3 (IM3) match a skill in the [shared graph](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `f645646`. The [comparison](../../../apps/integrated-math-3/__tests__/curriculum/skill-standard-coverage.test.ts) separates 94 automatic mappings from 16 local source decisions. We corrected 81 automatic standard sets and 15 incomplete lesson identifiers. The course now agrees with the shared standards on 103 skills. A standard link identifies a teaching opportunity. It gives no automatic credit.
