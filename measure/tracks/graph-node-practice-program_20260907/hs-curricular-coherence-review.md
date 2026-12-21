@@ -88,6 +88,34 @@ All 781 IM1 tests passed. The measured files had 98.41% line coverage. The app a
 
 A signed-in local student answered 94/2 in personal practice for Lesson 1.1. In the first class, the student entered 9. The student corrected a step after a hint and saw a solution after two misses on a new problem. Reload restored the original answer. The student entered 47. The teacher saw both attempts and the help. A second class had its own answers for the same lesson. Neither class showed the personal answer. Students and teachers also opened Lessons 3.3, 5.5 and 14.3 at widths of 390 and 1,280 pixels. These checks used a disposable database. Verify the school deployment before classroom use.
 
+### IM3 checks for individual errors on 21 December
+
+All 201 assigned Independent tasks now offer an interactive check after a verified error. The original 29 tasks retain their checks and return problems. The other 172 tasks now offer a short question before the [written review](#written-review-for-the-other-172-im3-assignments).
+
+The [grade reader](../../../apps/integrated-math-3/convex/lib/lesson_review.ts) uses the first incorrect field in rubric order. It requires a complete, consistent Independent grade. It does not diagnose a weakness from a blank or conflicting record. A missed step can follow from an earlier error. Ask the student to explain the work.
+
+**Example.** In Lesson 8.4, Example 2, the student calculates four prize probabilities and the expected prize. If a probability is wrong, check how the student counts favorable tokens in IM2 Lesson 7.2. If the probabilities are correct and the mean is wrong, check how the student weights each prize. If both are wrong, check the probability first. The [submission tests](../../../apps/integrated-math-3/__tests__/convex/staged-long-division-mastery.test.ts) verify all three cases. In Lesson 9.3, Example 1, check the horizontal coordinate for cosine and the vertical coordinate for sine.
+
+| IM3 modules | Assignments | Scored fields | Distinct questions | Fields linked to IM1 or IM2 |
+|---|---:|---:|---:|---:|
+| [1–3](../../../apps/integrated-math-3/lib/activities/early-checks.ts) | 50 | 426 | 170 | 316 |
+| [4–5](../../../apps/integrated-math-3/lib/activities/middle-checks.ts) | 50 | 441 | 240 | 371 |
+| [6–7](../../../apps/integrated-math-3/lib/activities/later-checks.ts) | 35 | 285 | 181 | 119 |
+| [8–9](../../../apps/integrated-math-3/lib/activities/data-trig-checks.ts) | 37 | 202 | 128 | 91 |
+| Total | 172 | 1,354 | 719 | 897 |
+
+Several fields can test the same operation. Across 157 assignments, 574 fields refer to IM1 and 323 refer to IM2. Another 194 refer to an earlier IM3 lesson. The other 63 entry checks and 200 current steps have no earlier lesson reference. The 101 distinct lesson references match the [lesson list](./hs-lesson-coverage.csv). These references do not add required links to the shared graph.
+
+**Student procedure.** Read the marked step. Choose an answer. Select **Check my answer**. After a miss, read the hint. Choose another answer. After a correct answer or a second miss, read the explanation. Complete the paper problems. Check the original step again.
+
+**Teacher procedure.** Open the saved submission. Read the question and the lesson reference. Select **Show the check and answer**. Ask the student to explain the choice. Use the paper work to decide whether to teach the earlier skill again. The student can skip this check. The app stores the original grade. It does not save the new choice or hint use. Reload starts the check again. The check does not change mastery or placement.
+
+**Local verification.** The [field test](../../../apps/integrated-math-3/__tests__/convex/independent-step-check.test.ts) placed a single error at each of the 1,354 rubric positions. It reversed the stored order. Chrome displayed the student and teacher views at widths of 390 and 1,280 pixels. All 5,416 component views passed. These tests used controlled inputs. They do not establish how accurately a question identifies a weakness in class.
+
+A separate signed-in check used the built app and a disposable database. The student and teacher saw the same question in Lessons 1.3, 4.1, 7.6, 8.4 and 9.7. The scores remained 4/5, 2/3, 8/9, 4/5 and 0/1 after the review. A second incorrect answer in Lesson 9.7 showed the solution. The other four checks showed the explanation after a correction. No school data changed.
+
+The full IM3 run passed 8,184 tests. Two algebraic equivalence tests and three viewport tests did not run. All 286 focused tests passed. They exercised all 72 measured lines in the grade reader and review component. The IM3 curriculum audit, type checks, builds, formatting, lint and Measure doctor passed. All 39 shared graph tests and the structure check passed. Verify the school deployment and have teachers check the questions before use.
+
 ### Overlapping IM2 assignments on 21 December
 
 Open **My lessons**. Select the lesson under the correct class name. If an old link matches two assignments, the app directs the student to **My lessons**. A link with one current assignment still works. Check the class name above the lesson title before submitting an answer.
@@ -302,9 +330,9 @@ The two focused coverage runs exercised all 58 changed lines with measured execu
 
 ### Scored IM3 errors and AP Precalculus entry on 20 December
 
-The [teacher report test](../../../apps/integrated-math-3/__tests__/convex/teacher/gradebook-queries.test.ts) checked all 201 assigned IM3 Independent tasks. **29 tasks offer an interactive check. The other 172 offer a [written check](#written-review-for-the-other-172-im3-assignments).** The interactive checks include all 25 assignments with a direct prerequisite in candidate `856fadd`. Six of those 25 have a reviewed prerequisite. The other 19 have only draft prerequisites. Four more assignments check steps within the task.
+The [teacher report test](../../../apps/integrated-math-3/__tests__/convex/teacher/gradebook-queries.test.ts) checked all 201 assigned IM3 Independent tasks. At the time of this check, 29 tasks offered an interactive check. The other 172 had a [written check](#written-review-for-the-other-172-im3-assignments). The [21 December revision](#im3-checks-for-individual-errors-on-21-december) added an interactive check to those 172 tasks. The interactive checks include all 25 assignments with a direct prerequisite in candidate `856fadd`. Six of those 25 have a reviewed prerequisite. The other 19 have only draft prerequisites. Four more assignments check steps within the task.
 
-For the 29 interactive tasks, the [grade reader](../../../apps/integrated-math-3/convex/lib/lesson_review.ts) checks the original Independent grade and every required part. It ignores missing, duplicate and inconsistent results. It starts with the first missed operation in the solution. A later mistake can follow from that step. Check the student's reasoning before you diagnose a weakness. The check and the return problem do not change the saved score, grant mastery or control placement.
+For the original 29 interactive tasks, the [grade reader](../../../apps/integrated-math-3/convex/lib/lesson_review.ts) checks the original Independent grade and every required part. It ignores missing, duplicate and inconsistent results. It starts with the first missed operation in the solution. A later mistake can follow from that step. Check the student's reasoning before you diagnose a weakness. The check and the return problem do not change the saved score, grant mastery or control placement.
 
 | Additional IM3 lessons and example numbers | Scored parts | Separate checks | What to check |
 |---|---:|---:|---|
@@ -351,7 +379,7 @@ The report tests used generated calculator inputs. They covered four areas on ea
 Use this review after a student submits Independent work. The [review questions and solutions](../../../apps/integrated-math-3/curriculum/independent-written-review.json) use the lesson and example number. For example, `9.3-1` means Lesson 9.3, Example 1. Each set contains a question about one step, an explanation, a new problem and a worked solution.
 
 1. Find the marked answer in the student receipt or teacher submission. The report lists the first missed field in rubric order. Ask the student to explain the work. The first missed field can be a result of another error.
-2. Ask the student to answer **Check one step** on paper. Open **Show the explanation** after the attempt. If the student answers correctly, inspect the other steps before assigning review.
+2. Use **Check the marked step** for the specific error. Then ask the student to complete **Practice on paper**. Open **Show the explanation** after the attempt. If the student answers correctly, inspect the other steps before assigning review.
 3. Ask the student to solve **Try a new problem**. Check the work before opening **Show the solution**. Inspect the graph, explanation or model when the task requires one.
 4. Use fresh Independent work for a mastery decision. The [written review](../../../apps/integrated-math-3/components/activities/lesson-1-1/WrittenReview.tsx) has no submission or score. A student can open both keys. The review cannot verify mastery, unlock a lesson or transfer credit.
 
@@ -361,7 +389,7 @@ Use this review after a student submits Independent work. The [review questions 
 | 4–6 | 67 | Check domains, piecewise endpoints, signs, table construction and model choice. Retain repeated observations in 5.5 Example 2. Use the exact boundary for decisions before rounding in 6.3 Example 4. |
 | 7–9 | 55 | Check restrictions, survey wording, data collection, simulation design and angle sketches. In 8.5 Example 2, the new problem supplies a population standard deviation. The original uses a large sample approximation. |
 
-**Scoring limits.** This is one pair of problems per assignment. Each pair tests part of the target. The question does not change for every possible error. In Lesson 9.3, for example, a missed sine marks the vertical coordinate for inspection. The check asks what the horizontal coordinate alone determines. The new problem requires both coordinates. In Lesson 8.1 Example 3, the scored bias choice and reason stay separate from the written survey. Inspect the proposed wording and choices by hand.
+**Scoring limits.** Each assignment retains one pair of paper problems. The short interactive check depends on the marked field. In Lesson 9.3, a missed sine gives a question about the vertical coordinate. The paper question asks what the horizontal coordinate alone determines. The new problem requires both coordinates. In Lesson 8.1 Example 3, the scored bias choice and reason stay separate from the written survey. Inspect the proposed wording and choices by hand.
 
 **Verification on 20 December.** A separate check of all 1,354 scored parts verified the field labels and assignment keys. The browser displayed all 172 sets in both roles at widths of 390 and 1,280 pixels. Both keys started closed. A graph with a missing intercept in Lesson 3.1 retained the recorded score. The teacher can read the plotted coordinates. A missing or inconsistent saved answer prevents a written recommendation.
 
