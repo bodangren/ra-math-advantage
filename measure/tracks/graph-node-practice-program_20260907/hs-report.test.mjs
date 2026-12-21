@@ -2671,6 +2671,7 @@ test("keep one temporary review key across the four courses and clear the studen
     im2: "IM2\t2026-12-01T23:59:59.999Z\tmodule-2-lesson-5\t1\t1",
     im3: "2026-12-01T23:59:59.999Z\t1.5\t8\t1\t3\t3\tN-CN.C.7\tdirect\t0",
     appc: "APPC\t1.8\t3\tIndependent Practice\t2026-12-01T12:00:00.000Z\t2026-12-01T23:59:59.999Z\t1\t2\tzeros",
+    transfer: "APPC\ttransfer.v1\t2026-12-02T00:00:00.000Z\t870\t1\t4\t5\tconstant",
   };
   const prefix = "@A_12\t";
   for (const [course, row] of Object.entries(cases)) {
@@ -3458,4 +3459,108 @@ test("offer checkpoint confirmation after help or a correct answer without expor
       assert.equal(await page.locator("#standard-summary").innerText(), "");
     }
   }
+});
+
+test("AP practice history separates the latest missed operations from written work and credit", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
+  page.setDefaultTimeout(3000);
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", { name: "Student progress", exact: true }).click();
+  const panel = page.locator("#transfer-review");
+  assert.equal(await panel.count(), 1);
+  await panel.locator("summary").click();
+  const box = page.locator("#transfer-evidence");
+  const message = page.locator("#transfer-message");
+  const list = page.locator("#transfer-list");
+  const run = async (...rows) => {
+    await box.fill(rows.join("\n"));
+    await panel.locator('button[type="submit"]').click();
+  };
+  const earlier = "2026-12-01T23:59:59.999Z";
+  const current = "2026-12-02T00:00:00.000Z";
+  const late = "2026-12-16T00:00:00.000Z";
+  const row = (time, id, n, score, max, missed) =>
+    ["APPC","transfer.v1",time,id,n,score,max,missed].join("\t");
+  const prior = row(earlier,870,1,4,5,"constant");
+  const miss = row(current,870,2,3,5,"imaginary,degree");
+  const success = row(late,870,3,5,5,"-");
+  await page.fill("#transfer-earlier","2026-12-01");
+  await page.fill("#transfer-current","2026-12-01");
+  await run(prior);
+  assert.match(await message.innerText(), /earlier date/i);
+  await page.fill("#transfer-current","2026-12-15");
+  await run(success, miss, prior, miss);
+  assert.match(await message.innerText(),/2 attempts.*1 duplicate.*1 after/);
+  assert.match(await list.innerText(),/Earlier.*Attempt 1.*4\/5.*Current.*Attempt 2.*3\/5/s);
+  assert.equal(await list.locator("[data-operation]").count(),2);
+  assert.match(await list.innerText(),/Least polynomial degree/);
+  assert.match(await list.innerText(),/Count the degree contributed/);
+  assert.doesNotMatch(await list.innerText(),/Find the constant from a conjugate product|Attempt 3/);
+  assert.equal(await list.locator('a[href="#skills-870"]').count(),1);
+  assert.match(await list.innerText(), /Topic 1\.5.*Skill row 870.*Independent confirmation/s);
+  await page.fill("#transfer-current","2026-12-16");
+  assert.equal(await list.innerText(),"");
+  await run(success, prior, miss);
+  assert.equal(await list.locator("[data-operation]").count(),0);
+  assert.match(await list.innerText(),/Attempt 2.*3\/5.*Attempt 3.*5\/5/s);
+  await run(prior);
+  assert.equal(await list.locator("[data-operation]").count(),0);
+  await run(prior,success);
+  assert.match(await list.innerText(), /missing attempts/i);
+  await run(miss, row(current,870,3,4,5,"linear"));
+  assert.equal(await list.locator("[data-operation]").count(),1);
+  assert.match(await list.innerText(),/middle coefficient/);
+  for (const bad of [
+    miss.replace("transfer.v1","transfer.v2"), miss.replace("APPC","IM3"),
+    miss.replace("02T","32T"), miss.replace("870","869"), miss.replace("870","__proto__"),
+    miss.replace("imaginary,degree","imaginary,imaginary"),miss.replace("imaginary,degree","degree,imaginary"),
+    miss.replace("imaginary","toString"), miss.replace("degree","velocity1"), miss.replace("degree","<svg>"),
+    miss.replace("3\t5","2\t5"), miss.replace("3\t5","4\t6"), miss.replace("2\t3","0\t3"),
+    miss.replace("2\t3","02\t3"), miss.replace("imaginary,degree","-"), miss+"\tname",
+    miss.replace("imaginary,degree","constant,degree"),miss.replace(current,late),
+    row(earlier,870,3,5,5,"-")
+  ]) {
+    await run(miss,bad);
+    assert.match(await message.innerText(),/row 2|conflict/i,bad);
+    assert.equal(await list.innerText(),"");
+  }
+  const tasks = await page.evaluate(() => db.apPractice);
+  assert.equal(Object.keys(tasks).length,18);
+  const all = Object.entries(tasks).map(([id,task]) => {
+    const ids = Object.keys(task.parts);
+    return row(current,id,1,0,ids.length,ids.join(","));
+  });
+  await run(...all);
+  assert.equal(await list.locator("article").count(),18);
+  assert.equal(await list.locator("[data-operation]").count(),55);
+  assert.equal(await list.locator("[data-ap-written]").count(),18);
+  assert.equal(await list.locator(".key:visible").count(),0);
+  const operations = await page.evaluate(() => db.apOperations);
+  for (const [id, task] of Object.entries(tasks)) {
+    const article = list.locator('[data-practice-row="'+id+'"]');
+    const labels = [...new Set(Object.values(task.parts))];
+    const ops = article.locator("[data-operation]");
+    assert.deepEqual(await ops.evaluateAll(nodes=>nodes.map(n=>n.dataset.operation)),labels);
+    for (const [i,label] of labels.entries()) {
+      const {earlierLesson,step,skill} = operations[label];
+      const detail = ops.nth(i);
+      assert.ok((await detail.innerText()).includes(earlierLesson),label);
+      assert.ok((await detail.innerText()).includes(step.prompt),label);
+      assert.ok(!(await detail.innerText()).includes(step.explanation),label);
+      if (skill && skill !== Number(id)) assert.equal(await detail.locator('a[href="#skills-'+skill+'"]').count(),1);
+      if (skill === Number(id)) assert.match(await detail.innerText(),/same skill/i);
+      await detail.locator("summary").press("Enter");
+      assert.ok((await detail.innerText()).includes(step.explanation),label);
+    }
+  }
+  assert.equal(await page.locator("#standard-results").inputValue(),"");
+  assert.equal(await page.locator("#standard-summary").innerText(),"");
+  assert.equal(await page.locator("#appc-evidence").inputValue(),"");
+  assert.equal(await page.locator("#im3-export").inputValue(),"");
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await panel.locator('button[type="reset"]').click();
+  assert.equal(await list.innerText(),"");
+  assert.equal(await box.inputValue(),"");
 });

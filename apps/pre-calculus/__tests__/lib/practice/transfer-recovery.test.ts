@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { recoveryChecks } from "@/lib/practice/transfer-recovery";
 import { changeTransfer } from "@/lib/practice/change-transfer";
@@ -46,4 +47,47 @@ it("uses separate checks for a missed conjugate, a product, and the total degree
   expect(recoveryChecks(640, ["absolute-minimum", "local-minimum"])).toHaveLength(2);
   expect(recoveryChecks(760, ["lower", "upper", "signs", "solution"])).toHaveLength(3);
   expect(recoveryChecks(999, ["degree"])).toEqual([]);
+});
+
+it("matches the teacher report to every scored part and its actual earlier question", () => {
+  const report = JSON.parse(
+    readFileSync("../../outputs/hs-curriculum-review.html", "utf8")
+      .split('<script id="data" type="application/json">')[1]
+      .split("</script>")[0],
+  ) as {
+    apPractice: Record<string, { title: string; parts: Record<string, string> }>;
+    apOperations: Record<string, { earlierLesson: string; step: unknown; skill: number | null }>;
+    skills: { "All lessons and evidence status": string }[];
+  };
+  expect(Object.keys(report.apPractice)).toHaveLength(18);
+  const titles = new Set<string>();
+  for (const { row, title } of Object.values({ ...change, ...rates, ...polynomials })) {
+    const task = report.apPractice[row];
+    expect(task.title).toBe(title);
+    for (let seed = 0; seed < 12; seed++) {
+      const question =
+        changeTransfer(row, seed) ?? ratesTransfer(row, seed) ?? polynomialsTransfer(row, seed)!;
+      expect(Object.keys(task.parts)).toEqual(question.parts.map(({ id }) => id));
+      for (const { id } of question.parts) {
+        const [check] = recoveryChecks(row, [id]);
+        expect(task.parts[id]).toBe(check.title);
+        titles.add(check.title);
+        const op = report.apOperations[check.title];
+        expect(op.earlierLesson).toBe(check.earlierLesson);
+        expect(op.step).toEqual(check.step);
+        if (op.skill !== null) {
+          const lesson = op.earlierLesson
+            .replace(/^Integrated Math (\d), Lesson /, "IM$1.")
+            .replace(/^AP Precalculus, Topic /, "APPC.");
+          const placements =
+            report.skills[op.skill - 1]["All lessons and evidence status"].split(" | ");
+          expect(
+            placements.some((text) => text.startsWith(lesson + " ")),
+            check.title,
+          ).toBe(true);
+        }
+      }
+    }
+  }
+  expect(Object.keys(report.apOperations).sort()).toEqual([...titles].sort());
 });

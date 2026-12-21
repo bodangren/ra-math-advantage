@@ -351,6 +351,685 @@
   </main>
   <script id="data" type="application/json">
     {
+      "apPractice": {
+        "856": {
+          "title": "Intervals on a graph",
+          "parts": {
+            "increasing": "Join consecutive rising segments",
+            "decreasing": "Join consecutive falling segments",
+            "constant": "Locate a horizontal segment"
+          }
+        },
+        "857": {
+          "title": "Height in a filling tank",
+          "parts": {
+            "lowerRate": "Convert volume flow to height change",
+            "upperRate": "Convert volume flow to height change",
+            "joinTime": "Find the time to a change of rate",
+            "fillTime": "Combine the times for two stages",
+            "graph": "Place the bend and endpoint on a height graph"
+          }
+        },
+        "858": {
+          "title": "Rates over unequal intervals",
+          "parts": {
+            "rate1": "Calculate a signed rate from table values",
+            "rate2": "Calculate a signed rate from table values",
+            "rate3": "Calculate a signed rate from table values",
+            "fastest": "Compare rates on unequal intervals",
+            "largest": "Compare total rises without dividing by time"
+          }
+        },
+        "860": {
+          "title": "Average change across a graph",
+          "parts": {
+            "displacement": "Use the signed difference of endpoint positions",
+            "velocity": "Use signed displacement for average velocity",
+            "speed": "Use total distance for average speed"
+          }
+        },
+        "861": {
+          "title": "Negative rates on a quadratic graph",
+          "parts": {
+            "axis": "Negative rates on a parabola",
+            "left": "Select the falling branch and restrict its domain",
+            "right": "Select the falling branch and restrict its domain",
+            "rate": "Evaluate a factored quadratic before finding a rate"
+          }
+        },
+        "863": {
+          "title": "Choosing quantities for a negative rate",
+          "parts": {
+            "quantity": "Quantities that change in opposite directions",
+            "intercept": "Identify the balance when time starts",
+            "slope": "Find the signed rate of a decreasing balance",
+            "stop": "Find when the remaining amount reaches zero"
+          }
+        },
+        "867": {
+          "title": "Predict both ends from a leading term",
+          "parts": {
+            "coefficient": "Substitute a negative input into a power",
+            "left": "Use the sign of a power on the left",
+            "right": "Use the leading sign on the right"
+          }
+        },
+        "868": {
+          "title": "Identify the degree and leading coefficient",
+          "parts": {
+            "degree": "Polynomial degree and leading coefficient",
+            "coefficient": "Combine the cross terms in a product"
+          }
+        },
+        "872": {
+          "title": "Find real zeros and their multiplicities",
+          "parts": {
+            "lower": "Find both zeros of a difference of squares",
+            "lowerCount": "Count every copy of the same factor",
+            "upper": "Find both zeros of a difference of squares",
+            "upperCount": "Count every copy of the same factor",
+            "crossings": "Connect multiplicity to a sign change"
+          }
+        },
+        "870": {
+          "title": "Prove the least possible degree",
+          "parts": {
+            "imaginary": "Least polynomial degree",
+            "multiplicity": "Count copies of the conjugate zero",
+            "linear": "Find the middle coefficient from a conjugate sum",
+            "constant": "Find the constant from a conjugate product",
+            "degree": "Count the degree contributed by each factor"
+          }
+        },
+        "760": {
+          "title": "Solve a polynomial inequality",
+          "parts": {
+            "lower": "Polynomial inequalities with a sign chart",
+            "upper": "Polynomial inequalities with a sign chart",
+            "signs": "Test signs between consecutive roots",
+            "solution": "Include boundary and isolated solutions"
+          }
+        },
+        "874": {
+          "title": "Describe both ends from an equation",
+          "parts": {
+            "degree": "Polynomial degree and leading coefficient",
+            "coefficient": "Find the next coefficient after leading powers cancel",
+            "left": "Use the sign of a power on the left",
+            "right": "Use the leading sign on the right"
+          }
+        },
+        "859": {
+          "title": "Compare three local rates",
+          "parts": {
+            "rate1": "Calculate the slope inside a straight segment",
+            "rate2": "Calculate the slope inside a straight segment",
+            "rate3": "Calculate the slope inside a straight segment",
+            "order": "Rank signed slopes at marked inputs"
+          }
+        },
+        "862": {
+          "title": "Find the least rate at a point",
+          "parts": {
+            "rate1": "Calculate the slope inside a straight segment",
+            "rate2": "Calculate the slope inside a straight segment",
+            "rate3": "Calculate the slope inside a straight segment",
+            "rate4": "Calculate the slope inside a straight segment",
+            "least": "Rank signed slopes at marked inputs"
+          }
+        },
+        "864": {
+          "title": "Choose models from sample data",
+          "parts": {
+            "rate1": "Divide the output change by the interval width",
+            "rate2": "Divide the output change by the interval width",
+            "rate3": "Divide the output change by the interval width",
+            "prediction": "Work backward from a pattern in rates",
+            "rate4": "Divide the output change by the interval width",
+            "model": "Test the model on every interval"
+          }
+        },
+        "865": {
+          "title": "Investigate concavity using changing rates",
+          "parts": {
+            "rate1": "Divide the output change by the interval width",
+            "rate2": "Divide the output change by the interval width",
+            "rate3": "Divide the output change by the interval width",
+            "rate4": "Divide the output change by the interval width",
+            "concavity": "Check the quadratic fit before stating concavity"
+          }
+        },
+        "866": {
+          "title": "Describe the sign and trend of average rates",
+          "parts": {
+            "velocity1": "Calculate signed displacement per second",
+            "velocity2": "Calculate signed displacement per second",
+            "velocity3": "Calculate signed displacement per second",
+            "sign": "Use the direction of position change",
+            "trend": "Compare consecutive signed velocities",
+            "speed": "Compare speeds using absolute values"
+          }
+        },
+        "640": {
+          "title": "Locate local and absolute extrema",
+          "parts": {
+            "local-maximum": "Locate interior peaks and valleys",
+            "absolute-maximum": "Check endpoints, domain limits and tied extrema",
+            "local-minimum": "Locate interior peaks and valleys",
+            "absolute-minimum": "Check endpoints, domain limits and tied extrema"
+          }
+        }
+      },
+      "apOperations": {
+        "Locate interior peaks and valleys": {
+          "earlierLesson": "Integrated Math 2, Lesson 8.3",
+          "step": {
+            "prompt": "A graph rises to (−6, 8), then falls to (2, 1). At which input does it switch from rising to falling?",
+            "choices": ["8", "−6", "2", "1"],
+            "answer": "−6",
+            "explanation": "The peak is at (−6, 8). The input is the first coordinate, −6. The height is 8."
+          },
+          "skill": null
+        },
+        "Check endpoints, domain limits and tied extrema": {
+          "earlierLesson": "Integrated Math 2, Lesson 8.3",
+          "step": {
+            "prompt": "Join (0, 0), (1, 5), (3, 2) and (4, 8) with consecutive line segments. Which point has the absolute maximum on [0, 4]?",
+            "choices": ["(4, 8)", "(1, 5)", "(3, 2)"],
+            "answer": "(4, 8)",
+            "explanation": "Include both endpoints. The height 8 at the right endpoint exceeds the local maximum of 5."
+          },
+          "skill": null
+        },
+        "Polynomial inequalities with a sign chart": {
+          "earlierLesson": "Integrated Math 3, Lesson 1.4",
+          "step": {
+            "prompt": "Which inputs make (2x + 8)(x − 3) equal to zero?",
+            "choices": ["−8 and 3", "4 and −3", "−4 and 3", "−4 and −3"],
+            "answer": "−4 and 3",
+            "explanation": "Set each factor equal to zero. Solve 2x + 8 = 0 to get −4. Solve x − 3 = 0 to get 3."
+          },
+          "skill": null
+        },
+        "Test signs between consecutive roots": {
+          "earlierLesson": "Integrated Math 3, Lesson 1.7",
+          "step": {
+            "prompt": "At x = −1, what is the sign of (3 − x)(x + 4)?",
+            "choices": ["Negative", "Zero", "Positive"],
+            "answer": "Positive",
+            "explanation": "The factors are 3 − (−1) = 4 and −1 + 4 = 3. Their product is positive."
+          },
+          "skill": null
+        },
+        "Include boundary and isolated solutions": {
+          "earlierLesson": "Integrated Math 3, Lesson 1.7",
+          "step": {
+            "prompt": "A quadratic is negative between its only zeros −3 and 5 and positive outside. Where is it at most zero?",
+            "choices": ["(−3, 5)", "[−3, 5]", "(−∞, −3] ∪ [5, ∞)"],
+            "answer": "[−3, 5]",
+            "explanation": "At most zero includes negative outputs and both zeros. Use brackets at both endpoints."
+          },
+          "skill": null
+        },
+        "Join consecutive rising segments": {
+          "earlierLesson": "Integrated Math 1, Lesson 3.5",
+          "step": {
+            "prompt": "A segment joins (−9, −11) to (−4, −6). How does the output change as the input increases from −9 to −4?",
+            "choices": ["It decreases.", "It stays constant.", "It increases."],
+            "answer": "It increases.",
+            "explanation": "The output changes from −11 to −6. Since −6 is greater than −11, the segment rises."
+          },
+          "skill": null
+        },
+        "Join consecutive falling segments": {
+          "earlierLesson": "Integrated Math 1, Lesson 3.5",
+          "step": {
+            "prompt": "A graph consists of the segment from (2, −1) to (9, −7). What happens to the output from left to right?",
+            "choices": ["It decreases.", "It increases.", "It stays constant."],
+            "answer": "It decreases.",
+            "explanation": "The right endpoint has output −7. This is less than −1, so the segment falls."
+          },
+          "skill": null
+        },
+        "Locate a horizontal segment": {
+          "earlierLesson": "Integrated Math 1, Lesson 3.5",
+          "step": {
+            "prompt": "What must the endpoints of a horizontal segment have in common?",
+            "choices": ["Equal inputs", "Zero outputs", "Equal outputs"],
+            "answer": "Equal outputs",
+            "explanation": "A horizontal segment stays at the same height. The height can be any value."
+          },
+          "skill": null
+        },
+        "Convert volume flow to height change": {
+          "earlierLesson": "Integrated Math 1, Lesson 2.7",
+          "step": {
+            "prompt": "A water layer has volume V = Ah. Its area A is 12 cm² and its volume is 36 cm³. What is its height h?",
+            "choices": ["3 cm", "24 cm", "432 cm"],
+            "answer": "3 cm",
+            "explanation": "Divide volume by area. The height is 36 ÷ 12 = 3 cm."
+          },
+          "skill": null
+        },
+        "Find the time to a change of rate": {
+          "earlierLesson": "Integrated Math 1, Lesson 2.3",
+          "step": {
+            "prompt": "The water starts at 5 cm. It reaches a joint at 13 cm. How far does it rise?",
+            "choices": ["13 cm", "8 cm", "18 cm"],
+            "answer": "8 cm",
+            "explanation": "Subtract the starting height. The rise is 13 − 5 = 8 cm."
+          },
+          "skill": null
+        },
+        "Combine the times for two stages": {
+          "earlierLesson": "Integrated Math 1, Lesson 2.3",
+          "step": {
+            "prompt": "The last section is 20 cm tall. Water rises through it at 5 cm/s. How long does this section take?",
+            "choices": ["15 s", "4 s", "25 s"],
+            "answer": "4 s",
+            "explanation": "The time for this section is 20 ÷ 5 = 4 seconds."
+          },
+          "skill": null
+        },
+        "Place the bend and endpoint on a height graph": {
+          "earlierLesson": "Integrated Math 1, Lesson 4.2",
+          "step": {
+            "prompt": "A graph shows time in seconds on the horizontal axis and water height in centimeters on the vertical axis. The first segment has slope 6. The next has slope 2. What happens in the second segment?",
+            "choices": [
+              "The height rises more slowly.",
+              "The height falls.",
+              "The height rises faster.",
+              "The height stays at 2 cm."
+            ],
+            "answer": "The height rises more slowly.",
+            "explanation": "Both slopes are positive. The water gains 2 cm each second after it gained 6 cm each second."
+          },
+          "skill": null
+        },
+        "Calculate a signed rate from table values": {
+          "earlierLesson": "Integrated Math 3, Lesson 1.1",
+          "step": {
+            "prompt": "A table gives f(2) = 25 and f(6) = 13. What is the average rate of change on [2, 6]?",
+            "choices": ["−12", "3", "−3", "−2"],
+            "answer": "−3",
+            "explanation": "Subtract the outputs in the same order as the inputs. Divide to get (13 − 25)/(6 − 2) = −12/4 = −3."
+          },
+          "skill": 737
+        },
+        "Compare rates on unequal intervals": {
+          "earlierLesson": "Integrated Math 3, Lesson 1.1",
+          "step": {
+            "prompt": "A quantity rises by 24 units in 6 minutes. What is its average rate in units per minute?",
+            "choices": ["4", "18", "24"],
+            "answer": "4",
+            "explanation": "The rate is 24 ÷ 6 = 4 units per minute."
+          },
+          "skill": null
+        },
+        "Compare total rises without dividing by time": {
+          "earlierLesson": "Integrated Math 3, Lesson 1.1",
+          "step": {
+            "prompt": "The water level rises from 4 cm to 13 cm in 3 minutes. Find the total rise.",
+            "choices": ["3 cm", "9 cm", "13 cm"],
+            "answer": "9 cm",
+            "explanation": "Subtract 4 from 13. Division by time would give a rate."
+          },
+          "skill": null
+        },
+        "Calculate the slope inside a straight segment": {
+          "earlierLesson": "Integrated Math 1, Lesson 4.2",
+          "step": {
+            "prompt": "A line passes through (1, 8) and (4, −4). What is its slope?",
+            "choices": ["−4", "4", "−12", "−1/4"],
+            "answer": "−4",
+            "explanation": "The change in output is −4 − 8 = −12. The change in input is 4 − 1 = 3. The slope is −12/3 = −4."
+          },
+          "skill": 52
+        },
+        "Rank signed slopes at marked inputs": {
+          "earlierLesson": "AP Precalculus, Topic 1.2",
+          "step": {
+            "prompt": "Plot (0, −1), (2, −7) and (6, −3). Join them in order with segments. Mark K at x = 1 and L at x = 4. Which has the smaller local rate?",
+            "choices": ["K", "L", "The rates are equal."],
+            "answer": "K",
+            "explanation": "Both points are below the axis. At K the graph falls at a rate of −6/2 = −3. At L it rises at 4/4 = 1. The smaller rate is at K."
+          },
+          "skill": 859
+        },
+        "Use the signed difference of endpoint positions": {
+          "earlierLesson": "Integrated Math 3, Lesson 1.1",
+          "step": {
+            "prompt": "A cart moves from position 10 m to position 3 m. What is its signed displacement?",
+            "choices": ["7 m", "−7 m", "13 m"],
+            "answer": "−7 m",
+            "explanation": "Subtract the starting position from the ending position. The result is 3 − 10 = −7 m."
+          },
+          "skill": null
+        },
+        "Use signed displacement for average velocity": {
+          "earlierLesson": "Integrated Math 3, Lesson 1.1",
+          "step": {
+            "prompt": "Over 10 minutes the average rate of change of the water volume in a tank is −6 L/min. What does this mean?",
+            "choices": [
+              "The volume decreases by 6 L in total.",
+              "The volume increases by 6 L per minute on average.",
+              "The volume decreases by 6 L every second.",
+              "The volume decreases by 6 L per minute on average."
+            ],
+            "answer": "The volume decreases by 6 L per minute on average.",
+            "explanation": "The negative sign means a decrease. L/min means liters per minute. A decrease of 6 L per minute on average gives a total decrease of 60 L."
+          },
+          "skill": 735
+        },
+        "Use total distance for average speed": {
+          "earlierLesson": "Integrated Math 1, Lesson 2.7",
+          "step": {
+            "prompt": "A cart moves 7 m east, then 4 m west. How far does it travel?",
+            "choices": ["3 m", "−3 m", "11 m"],
+            "answer": "11 m",
+            "explanation": "Add the lengths of both movements. The change in direction does not cancel distance."
+          },
+          "skill": null
+        },
+        "Negative rates on a parabola": {
+          "earlierLesson": "Integrated Math 2, Lesson 12.1",
+          "step": {
+            "prompt": "A parabola opens down. Its graph crosses the x-axis at −4 and 10. At what x-value does it turn?",
+            "choices": ["3", "6", "7", "10"],
+            "answer": "3",
+            "explanation": "Both intercepts have height zero. The axis of symmetry is halfway between them. The vertex has x-coordinate (−4 + 10)/2 = 3."
+          },
+          "skill": null
+        },
+        "Select the falling branch and restrict its domain": {
+          "earlierLesson": "Integrated Math 2, Lesson 12.1",
+          "step": {
+            "prompt": "An upward-opening parabola has its vertex at x = 3. On which side of the vertex does the graph fall as x increases?",
+            "choices": ["Left", "Right", "Both"],
+            "answer": "Left",
+            "explanation": "The vertex is a minimum. The graph falls toward it from the left."
+          },
+          "skill": null
+        },
+        "Evaluate a factored quadratic before finding a rate": {
+          "earlierLesson": "Integrated Math 3, Lesson 1.1",
+          "step": {
+            "prompt": "For f(x) = (x + 4)(x − 2), find f(−1).",
+            "choices": ["9", "−9", "0"],
+            "answer": "−9",
+            "explanation": "Substitute −1 into both factors. Their product is 3 × (−3) = −9."
+          },
+          "skill": 738
+        },
+        "Quantities that change in opposite directions": {
+          "earlierLesson": "Integrated Math 1, Lesson 4.2",
+          "step": {
+            "prompt": "A trail profile gives elevation in meters as a function of distance along the trail in kilometers. A straight segment 3 kilometers long has slope −18. What happens on this segment?",
+            "choices": [
+              "Elevation falls 18 meters in total.",
+              "Elevation rises 18 meters per kilometer.",
+              "Elevation falls 18 meters per kilometer."
+            ],
+            "answer": "Elevation falls 18 meters per kilometer.",
+            "explanation": "The sign gives the direction of change. The units are meters per kilometer. A slope of −18 means a drop of 18 meters for each kilometer traveled."
+          },
+          "skill": null
+        },
+        "Identify the balance when time starts": {
+          "earlierLesson": "Integrated Math 1, Lesson 4.3",
+          "step": {
+            "prompt": "For y = 18 − 3t, find y when t = 0.",
+            "choices": ["−3", "15", "18"],
+            "answer": "18",
+            "explanation": "At time zero the term −3t is zero. The intercept is 18."
+          },
+          "skill": null
+        },
+        "Find the signed rate of a decreasing balance": {
+          "earlierLesson": "Integrated Math 1, Lesson 4.2",
+          "step": {
+            "prompt": "A tank loses 6 liters each minute. What is the signed rate of change of the water volume in liters per minute?",
+            "choices": ["6", "−6", "0"],
+            "answer": "−6",
+            "explanation": "The volume falls by 6 liters in one minute. A loss gives a negative rate."
+          },
+          "skill": 51
+        },
+        "Find when the remaining amount reaches zero": {
+          "earlierLesson": "Integrated Math 1, Lesson 3.4",
+          "step": {
+            "prompt": "A balance is y = b − kt with b > 0 and k > 0. Which value of y marks the time when the funds run out?",
+            "choices": ["b", "0", "k"],
+            "answer": "0",
+            "explanation": "The funds run out at the horizontal intercept. Its output is zero."
+          },
+          "skill": null
+        },
+        "Divide the output change by the interval width": {
+          "earlierLesson": "Integrated Math 3, Lesson 1.1",
+          "step": {
+            "prompt": "A table gives f(2) = 25 and f(6) = 13. What is the average rate of change on [2, 6]?",
+            "choices": ["−12", "3", "−3", "−2"],
+            "answer": "−3",
+            "explanation": "Subtract the outputs in the same order as the inputs. Divide to get (13 − 25)/(6 − 2) = −12/4 = −3."
+          },
+          "skill": 737
+        },
+        "Work backward from a pattern in rates": {
+          "earlierLesson": "AP Precalculus, Topic 1.3",
+          "step": {
+            "prompt": "Average rates on consecutive intervals of equal width increase by 3 each time. One rate is −4. What was the preceding rate?",
+            "choices": ["−1", "−7", "7"],
+            "answer": "−7",
+            "explanation": "Subtract the change to move back one step. The preceding rate was −4 − 3 = −7."
+          },
+          "skill": null
+        },
+        "Test the model on every interval": {
+          "earlierLesson": "AP Precalculus, Topic 1.3",
+          "step": {
+            "prompt": "The average rates on three consecutive equal intervals are −3, −3 and −3. Which model fits the four endpoint samples?",
+            "choices": ["Quadratic", "Neither", "Linear"],
+            "answer": "Linear",
+            "explanation": "The same slope connects every pair of consecutive samples. A line fits them all."
+          },
+          "skill": 864
+        },
+        "Check the quadratic fit before stating concavity": {
+          "earlierLesson": "AP Precalculus, Topic 1.3",
+          "step": {
+            "prompt": "A quadratic function has average rates of −9, −5 and −1 on three consecutive intervals of equal width, from left to right. What does this show?",
+            "choices": [
+              "The graph is concave down.",
+              "The graph is a line.",
+              "The graph is concave up."
+            ],
+            "answer": "The graph is concave up.",
+            "explanation": "The rate increases by 4 each time. Increasing rates on equal intervals give concave up behavior for this quadratic."
+          },
+          "skill": 865
+        },
+        "Calculate signed displacement per second": {
+          "earlierLesson": "AP Precalculus, Topic 1.2",
+          "step": {
+            "prompt": "A cart moves from position 2 m to position −7 m. What is its signed displacement?",
+            "choices": ["9 m", "−5 m", "−9 m"],
+            "answer": "−9 m",
+            "explanation": "Subtract the initial position from the final position. The change is −7 − 2 = −9 m."
+          },
+          "skill": null
+        },
+        "Use the direction of position change": {
+          "earlierLesson": "AP Precalculus, Topic 1.1",
+          "step": {
+            "prompt": "A straight segment joins (−5, −7) to (3, −7). What is the sign of its slope?",
+            "choices": ["Negative", "Zero", "Positive"],
+            "answer": "Zero",
+            "explanation": "The output is negative but constant. The vertical change is zero. Divide by the horizontal change of 8 to get a slope of zero."
+          },
+          "skill": 853
+        },
+        "Compare consecutive signed velocities": {
+          "earlierLesson": "AP Precalculus, Topic 1.3",
+          "step": {
+            "prompt": "The average velocity changes from −8 m/s to −5 m/s. How does its signed value change?",
+            "choices": ["Increases", "Decreases", "Stays constant"],
+            "answer": "Increases",
+            "explanation": "On a number line, −5 is to the right of −8. The change is +3 m/s."
+          },
+          "skill": null
+        },
+        "Compare speeds using absolute values": {
+          "earlierLesson": "Integrated Math 1, Lesson 1.5",
+          "step": {
+            "prompt": "A robot moves at a constant velocity of −7 m/s. What is its speed?",
+            "choices": ["−7 m/s", "7 m/s", "0 m/s"],
+            "answer": "7 m/s",
+            "explanation": "Speed is the magnitude of velocity. The absolute value of −7 is 7."
+          },
+          "skill": null
+        },
+        "Substitute a negative input into a power": {
+          "earlierLesson": "Integrated Math 3, Lesson 3.5",
+          "step": {
+            "prompt": "What is (−2)³?",
+            "choices": ["8", "−6", "−8"],
+            "answer": "−8",
+            "explanation": "Three negative factors give a negative product. Its magnitude is 2 × 2 × 2 = 8."
+          },
+          "skill": null
+        },
+        "Use the sign of a power on the left": {
+          "earlierLesson": "Integrated Math 3, Lesson 2.1",
+          "step": {
+            "prompt": "For x < 0, what is the sign of −3x⁵?",
+            "choices": ["Negative", "Positive", "Zero"],
+            "answer": "Positive",
+            "explanation": "The fifth power of a negative number is negative. Multiplication by −3 gives a positive result."
+          },
+          "skill": null
+        },
+        "Use the leading sign on the right": {
+          "earlierLesson": "Integrated Math 3, Lesson 2.1",
+          "step": {
+            "prompt": "For x > 0, what is the sign of −8x⁴?",
+            "choices": ["Positive", "Zero", "Negative"],
+            "answer": "Negative",
+            "explanation": "The power of a positive input is positive. Multiplication by −8 makes the term negative."
+          },
+          "skill": null
+        },
+        "Polynomial degree and leading coefficient": {
+          "earlierLesson": "Integrated Math 2, Lesson 11.1",
+          "step": {
+            "prompt": "Write 8x − 3x³ + 2x² − 5 in standard form. Which term comes first?",
+            "choices": ["8x", "−5", "2x²", "−3x³"],
+            "answer": "−3x³",
+            "explanation": "Order the powers from greatest to least. The highest exponent is 3. Keep the minus sign with −3x³."
+          },
+          "skill": null
+        },
+        "Combine the cross terms in a product": {
+          "earlierLesson": "Integrated Math 2, Lesson 11.3",
+          "step": {
+            "prompt": "In (x − 3)(x − 7), what is the coefficient of x?",
+            "choices": ["21", "−10", "10"],
+            "answer": "−10",
+            "explanation": "Add the two cross terms. Their sum is −7x − 3x = −10x."
+          },
+          "skill": null
+        },
+        "Least polynomial degree": {
+          "earlierLesson": "Integrated Math 3, Lesson 3.5",
+          "step": {
+            "prompt": "A polynomial with real coefficients has a zero at 5 − 2i. Which other zero must it have?",
+            "choices": ["−5 + 2i", "5 + 2i", "−5 − 2i"],
+            "answer": "5 + 2i",
+            "explanation": "Nonreal zeros of real polynomials occur in conjugate pairs. Keep 5 and reverse the sign of the imaginary part to get 5 + 2i."
+          },
+          "skill": 776
+        },
+        "Count copies of the conjugate zero": {
+          "earlierLesson": "Integrated Math 3, Lesson 3.5",
+          "step": {
+            "prompt": "What is the multiplicity of −2i in (x − 2i)³(x + 2i)³?",
+            "choices": ["6", "3", "1"],
+            "answer": "3",
+            "explanation": "Only x + 2i vanishes at −2i. Its exponent is 3."
+          },
+          "skill": 776
+        },
+        "Find the middle coefficient from a conjugate sum": {
+          "earlierLesson": "Integrated Math 3, Lesson 3.5",
+          "step": {
+            "prompt": "What is the sum of 4 + 3i and 4 − 3i?",
+            "choices": ["8", "−8", "6i", "25"],
+            "answer": "8",
+            "explanation": "The imaginary terms cancel. Add the two real parts to get 4 + 4 = 8."
+          },
+          "skill": null
+        },
+        "Find the constant from a conjugate product": {
+          "earlierLesson": "Integrated Math 3, Lesson 1.3",
+          "step": {
+            "prompt": "Find (3 + 2i)(3 − 2i).",
+            "choices": ["5", "13", "9"],
+            "answer": "13",
+            "explanation": "Use the difference of squares. The product is 9 − 4i² = 9 + 4 = 13."
+          },
+          "skill": null
+        },
+        "Count the degree contributed by each factor": {
+          "earlierLesson": "Integrated Math 3, Lesson 3.5",
+          "step": {
+            "prompt": "What degree does the factor (x² + 4)² contribute to a nonzero product?",
+            "choices": ["2", "4", "8"],
+            "answer": "4",
+            "explanation": "The squared quadratic has leading term x² × x² = x⁴. It contributes four to the degree."
+          },
+          "skill": 777
+        },
+        "Find both zeros of a difference of squares": {
+          "earlierLesson": "Integrated Math 2, Lesson 11.7",
+          "step": {
+            "prompt": "What are all the real zeros of x² − 64?",
+            "choices": ["8 only", "−8 and 8", "−32 and 32"],
+            "answer": "−8 and 8",
+            "explanation": "Factor x² − 64 as (x − 8)(x + 8). Each factor gives a zero."
+          },
+          "skill": null
+        },
+        "Count every copy of the same factor": {
+          "earlierLesson": "Integrated Math 3, Lesson 3.5",
+          "step": {
+            "prompt": "What is the multiplicity of 4 in (x − 4)²(x − 4)³?",
+            "choices": ["6", "3", "5"],
+            "answer": "5",
+            "explanation": "The two powers share a base. Add their exponents to get 2 + 3 = 5."
+          },
+          "skill": null
+        },
+        "Connect multiplicity to a sign change": {
+          "earlierLesson": "Integrated Math 3, Lesson 3.5",
+          "step": {
+            "prompt": "What are the signs of (x − 2)⁴ just to the left and right of 2, in that order?",
+            "choices": ["−, +", "+, +", "+, −", "−, −"],
+            "answer": "+, +",
+            "explanation": "An even power is positive on both sides of its zero. There is no change of sign."
+          },
+          "skill": null
+        },
+        "Find the next coefficient after leading powers cancel": {
+          "earlierLesson": "Integrated Math 3, Lesson 2.5",
+          "step": {
+            "prompt": "What is the coefficient of x³ in (x + 3)⁴?",
+            "choices": ["3", "81", "12"],
+            "answer": "12",
+            "explanation": "Choose the constant 3 from one of the four factors and x from each remaining factor. The coefficient is 4 × 3 = 12."
+          },
+          "skill": null
+        }
+      },
       "skills": [
         {
           "Review row": "1",
@@ -53440,12 +54119,7 @@
     }
     function apWrittenCheck(row) {
       const n = Number(row["Review row"]);
-      if (
-        ![
-          640, 760, 856, 857, 858, 859, 860, 861, 862, 863, 864, 865, 866, 867, 868, 870, 872, 874,
-        ].includes(n)
-      )
-        return "";
+      if (!Object.hasOwn(db.apPractice, n)) return "";
       const topic = row["All lessons and evidence status"].match(/APPC\.(1\.[1-6]) /)?.[1];
       if (!topic) return "";
       return (
@@ -68126,6 +68800,198 @@
         "AP Precalculus " + topic + ". " + scope + question + " " + limit,
       ]);
     }
+    function apPracticePanel() {
+      const form = $("#transfer-review form");
+      const message = $("#transfer-message");
+      const list = $("#transfer-list");
+      const clear = () => {
+        list.replaceChildren();
+        message.textContent = "";
+      };
+      form.oninput = clear;
+      form.onreset = clear;
+      form.onsubmit = (event) => {
+        event.preventDefault();
+        clear();
+        const earlier = $("#transfer-earlier").value;
+        const current = $("#transfer-current").value;
+        if (!validDate(earlier) || !validDate(current) || earlier >= current) {
+          message.textContent = "The earlier date must precede the current date.";
+          return;
+        }
+        const earlierEnd = Date.parse(earlier) + 86400000;
+        const currentEnd = Date.parse(current) + 86400000;
+        const text = studentRows($("#transfer-evidence").value, message);
+        if (text === null) return;
+        const bySkill = new Map();
+        let count = 0,
+          duplicates = 0,
+          ignored = 0;
+        for (const [index, line] of text.split("\n").entries()) {
+          if (!line.trim()) continue;
+          const fields = line.split("\t");
+          const [course, version, at, id, attempt, score, max, errors] = fields;
+          const task = Object.hasOwn(db.apPractice, id) && db.apPractice[id];
+          const parts = task ? Object.keys(task.parts) : [];
+          const missed = errors === "-" ? [] : (errors?.split(",") ?? []);
+          const positions = parts.filter((part) => missed.includes(part));
+          const time = Date.parse(at);
+          if (
+            fields.length !== 8 ||
+            course !== "APPC" ||
+            version !== "transfer.v1" ||
+            !task ||
+            !(time > 0) ||
+            new Date(time).toISOString() !== at ||
+            !/^[1-9]\d*$/.test(attempt) ||
+            !Number.isSafeInteger(Number(attempt)) ||
+            max !== String(parts.length) ||
+            score !== String(parts.length - positions.length) ||
+            errors !== (positions.join(",") || "-")
+          ) {
+            message.textContent =
+              "Check row " + (index + 1) + ". Copy the whole row from AP Precalculus skill checks.";
+            return;
+          }
+          if (!bySkill.has(id)) bySkill.set(id, new Map());
+          const attempts = bySkill.get(id);
+          const n = Number(attempt);
+          if (attempts.has(n)) {
+            if (attempts.get(n).line !== line) {
+              message.textContent =
+                "Conflicting practice results on row " +
+                (index + 1) +
+                ". Check the student and attempt.";
+              return;
+            }
+            duplicates++;
+            continue;
+          }
+          attempts.set(n, {
+            line,
+            n,
+            at,
+            time,
+            score,
+            max,
+            missed,
+            positions: positions.map((part) => parts.indexOf(part) + 1),
+          });
+          if (time >= currentEnd) ignored++;
+          else count++;
+        }
+        if (!bySkill.size) {
+          message.textContent = "Paste the practice rows for one student.";
+          return;
+        }
+        const results = document.createDocumentFragment();
+        for (const [id, attempts] of bySkill) {
+          const sorted = [...attempts.values()].sort((a, b) => a.n - b.n);
+          if (sorted.some((item, i) => i && item.time < sorted[i - 1].time)) {
+            message.textContent =
+              "Conflicting attempt dates. Check the student and submission times.";
+            return;
+          }
+          const work = sorted.filter((item) => item.time < currentEnd);
+          if (!work.length) continue;
+          const task = db.apPractice[id];
+          const target = db.skills[Number(id) - 1];
+          const last = work.at(-1);
+          const article = document.createElement("article");
+          article.className = "panel";
+          article.dataset.practiceRow = id;
+          article.innerHTML =
+            "<h4>" +
+            esc(task.title) +
+            "</h4>" +
+            '<p><a target="_blank" rel="noopener noreferrer" href="#skills-' +
+            id +
+            '">' +
+            esc(target.Skill) +
+            "</a></p>" +
+            sharedLink(id) +
+            (last.n > work.length
+              ? "<p>Missing attempts. Check earlier pages before you compare results.</p>"
+              : "") +
+            "<ul>" +
+            work
+              .map(
+                ({ at, time, n, score, max, positions }) =>
+                  "<li>" +
+                  (time < earlierEnd ? "Earlier" : "Current") +
+                  " · " +
+                  esc(at) +
+                  " · Attempt " +
+                  n +
+                  " · " +
+                  score +
+                  "/" +
+                  max +
+                  (positions.length
+                    ? " · Missed parts in question order · " + positions.join(", ")
+                    : " · All parts correct") +
+                  "</li>",
+              )
+              .join("") +
+            "</ul>";
+          if (last.time >= earlierEnd && last.missed.length) {
+            const titles = new Set(last.missed.map((part) => task.parts[part]));
+            for (const title of titles) {
+              const { earlierLesson, skill, step } = db.apOperations[title];
+              const check = document.createElement("section");
+              check.dataset.operation = title;
+              const numbers = Object.keys(task.parts).flatMap((part, i) =>
+                task.parts[part] === title && last.missed.includes(part) ? [i + 1] : [],
+              );
+              check.innerHTML =
+                "<h5>" +
+                (numbers.length > 1 ? "Parts " : "Part ") +
+                numbers.join(", ") +
+                " · " +
+                esc(title) +
+                "</h5>" +
+                "<p>" +
+                esc(earlierLesson) +
+                "</p>" +
+                (skill === Number(id)
+                  ? "<p>This checks the same skill.</p>"
+                  : skill
+                    ? '<p><a target="_blank" rel="noopener noreferrer" href="#skills-' +
+                      skill +
+                      '">Related skill · ' +
+                      esc(db.skills[skill - 1].Skill) +
+                      "</a></p>" +
+                      sharedLink(String(skill))
+                    : "<p>Check this step in the lesson. It has no separate skill link here.</p>") +
+                "<p>" +
+                esc(step.prompt) +
+                "</p><ul>" +
+                step.choices.map((choice) => "<li>" + esc(choice) + "</li>").join("") +
+                "</ul><details><summary>Answer and explanation</summary><p>" +
+                esc(step.answer) +
+                " · " +
+                esc(step.explanation) +
+                "</p></details>";
+              article.append(check);
+            }
+          }
+          article.insertAdjacentHTML("beforeend", "<dl>" + apWrittenCheck(target) + "</dl>");
+          results.append(article);
+        }
+        $("#review-key").readOnly = true;
+        message.textContent =
+          count +
+          (count === 1 ? " attempt" : " attempts") +
+          " · " +
+          duplicates +
+          (duplicates === 1 ? " duplicate" : " duplicates") +
+          " skipped · " +
+          ignored +
+          " after the current cutoff.";
+        list.append(results);
+      };
+    }
+
     function apReviewPanel() {
       const form = $("#appc-review form");
       const message = $("#appc-message");
@@ -68957,6 +69823,23 @@
             </div>
           </section>
         </details>
+        <details id="transfer-review">
+          <summary>Review AP Precalculus practice</summary>
+          <section class="panel">
+            <p>Open AP Precalculus skill checks in the gradebook. Copy all relevant pages for one student. Check the student and class. The history can include several classes. Use Coordinated Universal Time (UTC). Both dates include the full day.</p>
+            <p>Compare the latest attempt in the current period with earlier work. The questions below repeat the optional review from practice. Ask for the method before you teach a step. If the student has seen the question, use a fresh example. A missed part suggests a check. It cannot establish a weakness.</p>
+            <p>These practice scores do not change grades, mastery, placement or MAP Growth results. Use separate written work to confirm readiness.</p>
+            <form>
+              <p><label>Earlier AP practice cutoff (UTC) <input type="date" id="transfer-earlier"></label></p>
+              <p><label>Current AP practice cutoff (UTC) <input type="date" id="transfer-current"></label></p>
+              <label>AP Precalculus practice rows<textarea id="transfer-evidence" rows="5" spellcheck="false" autocomplete="off"></textarea></label>
+              <button type="submit" class="dark">Review skill checks</button>
+              <button type="reset">Clear AP practice</button>
+            </form>
+            <p id="transfer-message" role="status"></p>
+            <div id="transfer-list"></div>
+          </section>
+        </details>
         <details id="appc-review">
           <summary>Review AP Precalculus grades</summary>
           <section class="panel">
@@ -69017,6 +69900,7 @@
       seriesReviewPanel();
       checkpointReviewPanel("IM1");
       checkpointReviewPanel("IM2");
+      apPracticePanel();
       apReviewPanel();
       im3ReviewPanel(summarize, () => {
         if (summarySource === "reviewed") clear();
