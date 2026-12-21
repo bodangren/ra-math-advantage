@@ -82,6 +82,23 @@ describe("Function review", () => {
     expect(area["inverse-conclusion"]).toBe("fnAreaConclusion");
   });
 
+  it("checks the two inner values before simplifying both compositions", () => {
+    const steps = functionSteps["4.2-5"];
+    expect(steps["h-after-g"]).toBe("fnComposition");
+    expect(steps["g-after-h"]).toBe("fnComposition");
+    expect(steps["inverse-conclusion"]).toBe("fnConclusion");
+    const f = (x: number) => 2 * x - 3;
+    const g = (x: number) => x / 2 + 4;
+    expect(functionChecks.fnComposition.fields.map(([, value]) => value)).toEqual([
+      g(4),
+      f(g(4)),
+      f(4),
+      g(f(4)),
+      f(g(0)),
+      g(f(0)),
+    ]);
+  });
+
   it("separates conversion, root evaluation, power laws and real domains", () => {
     const power = functionSteps["4.3-5"];
     expect(power["radical-form"]).toBe("fnConvert");

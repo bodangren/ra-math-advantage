@@ -225,14 +225,16 @@ describe("lesson practice receipt", () => {
       ["Domain of f", "All real numbers"],
       ["Domain of g", "All real numbers"],
       ["Coefficient m in f(g(x))", "1"],
-      ["Constant b in f(g(x))", "3"],
+      ["Constant b in f(g(x))", "0"],
       ["Coefficient m in g(f(x))", "1"],
-      ["Constant b in g(f(x))", "1"],
-      ["Are the functions inverses?", "No"],
+      ["Constant b in g(f(x))", "0"],
+      ["Are the functions inverses?", "Yes"],
     ])
       enter(label, value);
     fireEvent.click(review.getByRole("button", { name: "Check solution" }));
-    expect(review.getByRole("heading")).toHaveTextContent("The compositions are x + 3 and x + 1.");
+    expect(review.getByRole("heading")).toHaveTextContent(
+      "Both compositions return x for every real input.",
+    );
     expect(screen.getByText("Score 1 of 2")).toBeVisible();
     expect(submit).toHaveBeenCalledOnce();
   });

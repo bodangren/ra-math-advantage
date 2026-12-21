@@ -242,6 +242,50 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
       },
     },
   ],
+  "4.2": [
+    {
+      title: "Verify inverses in both orders",
+      earlierLesson: "Integrated Math 2, Lesson 12.9",
+      entry: {
+        prompt:
+          "Let f(x) = x² for all real x. Let g(x) = √x for x ≥ 0. Find f(g(x)) and g(f(x)) in order. Give each domain. Are f and g inverses?",
+        choices: [
+          "x for x ≥ 0, x for all real x. Yes.",
+          "x for x ≥ 0, |x| for all real x. No.",
+          "|x| for all real x, x for x ≥ 0. No.",
+        ],
+        answer: "x for x ≥ 0, |x| for all real x. No.",
+        explanation:
+          "Squaring √x returns x for x ≥ 0. But √(x²) = |x|. For example, g(f(−2)) = 2. The second composition fails to return −2.",
+      },
+      step: {
+        prompt: "Let f(x) = x − 3 and g(x) = x² + 2. Find f(g(5)) and g(f(5)) in order.",
+        choices: ["6 and 24", "54 and 54", "24 and 6"],
+        answer: "24 and 6",
+        explanation:
+          "Use the inner output as the next input. First g(5) = 27, so f(27) = 24. In the other order, f(5) = 2, so g(2) = 6.",
+      },
+      retry: {
+        prompt: "Let a(x) = x + 1 and b(x) = 3x. Find a(b(2)) and b(a(2)) in order.",
+        choices: ["7 and 9", "9 and 7", "18 and 18"],
+        answer: "7 and 9",
+        explanation:
+          "First b(2) = 6, so a(6) = 7. In the other order, a(2) = 3, so b(3) = 9. Multiplying the two outputs gives a different result.",
+      },
+      returnTask: {
+        prompt:
+          "Let p(t) = t² + 1 for t ≥ 0. Let q(s) = √(s − 1) for s ≥ 1. Find p(q(s)) and q(p(t)) in order. Give each domain. Are p and q inverses?",
+        choices: [
+          "s for s ≥ 0, t for t ≥ 1. Yes.",
+          "s for s ≥ 1, −t for t ≥ 0. No.",
+          "s for s ≥ 1, t for t ≥ 0. Yes.",
+        ],
+        answer: "s for s ≥ 1, t for t ≥ 0. Yes.",
+        explanation:
+          "For s ≥ 1, p(q(s)) = (s − 1) + 1 = s. For t ≥ 0, q(p(t)) = √(t²) = t. Each rule returns the original input on the required domain.",
+      },
+    },
+  ],
   "4.3": [
     {
       title: "Evaluate a rational power",

@@ -83,19 +83,19 @@ const codeRetry = {
 const linearRetry = {
   title: "Test another pair of functions",
   prompt:
-    "Let f(x) = 3x + 6 and g(x) = x/3 − 1. Find both domains. Write each composition as mx + b. Decide whether f and g are inverses.",
+    "Let f(x) = 6 − 3x and g(x) = 2 − x/3. Find both domains. Write each composition as mx + b. Decide whether f and g are inverses.",
   fields: [
     ["Domain of f", "All real numbers", domains],
     ["Domain of g", "All real numbers", domains],
     ["Coefficient m in f(g(x))", 1],
-    ["Constant b in f(g(x))", 3],
+    ["Constant b in f(g(x))", 0],
     ["Coefficient m in g(f(x))", 1],
-    ["Constant b in g(f(x))", 1],
-    ["Are the functions inverses?", "No", yesNo],
+    ["Constant b in g(f(x))", 0],
+    ["Are the functions inverses?", "Yes", yesNo],
   ],
   hint: "Substitute the whole inner expression. Each composition must return x on its domain.",
   feedback:
-    "Both rules accept all real inputs. The compositions are x + 3 and x + 1. Neither returns the original input.",
+    "Both compositions return x for every real input. Each function is the inverse of the other.",
 } as const;
 
 const volumeRetry = {
@@ -352,14 +352,22 @@ export const functionChecks = {
     retry: codeRetry,
   },
   fnComposition: {
-    teacher: "Use IM3 Lesson 4.1. Check which rule runs first in each composition.",
+    earlierLesson: "IM2 Lesson 12.9",
+    teacher:
+      "Check the order first. If both numerical results are correct, review substitution in IM3 Lesson 4.1.",
     title: "Use the inner rule first",
-    prompt: "Let f(x) = 2x − 3 and g(x) = x/2 + 4. Write each composition as x + b.",
+    prompt:
+      "Let f(x) = 2x − 3 and g(x) = x/2 + 4. Evaluate both orders at 4. Then write each composition as x + b.",
     fields: [
+      ["g(4)", 6],
+      ["f(g(4))", 9],
+      ["f(4)", 5],
+      ["g(f(4))", 13 / 2],
       ["Value of b in f(g(x))", 5],
       ["Value of b in g(f(x))", 5 / 2],
     ],
-    hint: "Replace x in the outer rule with the whole inner expression. Expand before combining terms.",
+    firstHint: "For g(4), divide 4 by 2 before you add 4.",
+    hint: "Use the inner output as the next input. Substitute the entire inner expression into the outer rule. Then expand.",
     retry: linearRetry,
   },
   fnLinearDomain: {

@@ -164,6 +164,7 @@ it.each([
   ["3.4", 1, "fnInput", "IM1 Lesson 3.2", "Output → −5"],
   ["3.4", 1, "fnDirect", "IM1 Lesson 3.2", "Value of p(−3) → −14"],
   ["3.4", 2, "fnYear", "IM1 Lesson 3.2", "Estimated orders → 35"],
+  ["4.2", 5, "fnComposition", "IM2 Lesson 12.9", "g(f(4)) → 6.5"],
   ["4.3", 5, "fnConvert", "IM2 Lesson 10.4", "Root index → 5"],
   ["4.3", 6, "fnEvenDomain", "IM2 Lesson 10.4", "Root index of x^(1/2) → 2"],
   ["4.3", 5, "fnRoot", "IM2 Lesson 10.4", "Square of the root → 9"],

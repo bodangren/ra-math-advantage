@@ -4,7 +4,7 @@ import { lessonChecks } from "../../lib/lesson-checks";
 const stages = ["entry", "step", "retry", "returnTask"] as const;
 
 describe("Integrated Math 3 optional lesson checks", () => {
-  it("covers the 14 earlier steps at their first lesson, including both uses of function evaluation", () => {
+  it("covers the 15 earlier steps at their first lesson, including both uses of function evaluation", () => {
     const placements = Object.entries(lessonChecks).map(([lesson, checks]) => [
       lesson,
       checks.map((check) => check.earlierLesson),
@@ -15,6 +15,7 @@ describe("Integrated Math 3 optional lesson checks", () => {
       "1.6": ["Integrated Math 2, Lesson 12.6"],
       "3.4": ["Integrated Math 1, Lesson 3.2"],
       "4.1": ["Integrated Math 2, Lesson 12.9"],
+      "4.2": ["Integrated Math 2, Lesson 12.9"],
       "4.3": ["Integrated Math 2, Lesson 10.4", "Integrated Math 2, Lesson 10.5"],
       "4.5": ["Integrated Math 2, Lesson 10.6", "Integrated Math 2, Lesson 10.6"],
       "7.3": ["Integrated Math 1, Lesson 3.2"],
@@ -25,9 +26,9 @@ describe("Integrated Math 3 optional lesson checks", () => {
 
   it("offers four distinct problems per check with one selectable answer and worked feedback", () => {
     const checks = Object.values(lessonChecks).flat();
-    expect(new Set(checks.map((check) => check.title.trim())).size).toBe(14);
+    expect(new Set(checks.map((check) => check.title.trim())).size).toBe(15);
     const questions = checks.flatMap((check) => stages.map((stage) => check[stage]));
-    expect(new Set(questions.map(({ prompt }) => prompt.trim())).size).toBe(56);
+    expect(new Set(questions.map(({ prompt }) => prompt.trim())).size).toBe(60);
     for (const { prompt, choices, answer, explanation } of questions) {
       expect(prompt).not.toMatch(/hint|integrated math|worksheet|see above/i);
       expect([3, 4]).toContain(choices.length);
@@ -67,6 +68,15 @@ describe("Integrated Math 3 optional lesson checks", () => {
     expect(functions.returnTask.answer).toContain("x ≠ −4");
     expect(branches.entry.answer).toContain("−3, −7, undefined, 5, 1");
     expect(branches.returnTask.answer).toContain("4, 10, undefined, −6, 0");
+  });
+
+  it("checks both orders and restricts the square before the inverse return", () => {
+    const [inverse] = lessonChecks["4.2"];
+    expect(inverse.entry.answer).toBe("x for x ≥ 0, |x| for all real x. No.");
+    expect(inverse.step.answer).toBe("24 and 6");
+    expect(inverse.retry.answer).toBe("7 and 9");
+    expect(inverse.returnTask.prompt).toContain("t ≥ 0");
+    expect(inverse.returnTask.answer).toBe("s for s ≥ 1, t for t ≥ 0. Yes.");
   });
 
   it("separates root index, principal sign, distribution and like radicals", () => {

@@ -586,6 +586,7 @@ describe("isolated staged long-division evidence", () => {
 
   it.each([
     ["x+16", "all real numbers", "no", undefined],
+    ["x+8/3", "all real numbers", "yes", "fnComposition"],
     ["x+16", "x>0", "yes", "fnLinearDomain"],
     ["x+16", " ", "yes", undefined],
   ] as const)(
