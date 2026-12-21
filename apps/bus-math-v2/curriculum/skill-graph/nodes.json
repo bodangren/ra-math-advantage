@@ -8,7 +8,8 @@
       "description": "Identify how one simple business event changes Assets, Liabilities, and Equity while the accounting equation stays balanced.",
       "sourceRefs": [
         "apps/bus-math-v2/lib/curriculum/generated/unit1-authored.ts",
-        "apps/bus-math-v2/lib/curriculum/published-manifest.ts"
+        "apps/bus-math-v2/lib/curriculum/published-manifest.ts",
+        "apps/bus-math-v2/lib/practice/drafts/accounting-equation-event.ts"
       ],
       "reviewStatus": "reviewed",
       "metadata": {

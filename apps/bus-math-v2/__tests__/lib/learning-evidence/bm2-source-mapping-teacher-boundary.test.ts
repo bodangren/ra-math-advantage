@@ -15,6 +15,13 @@ const submittedAt = 1_000;
 
 function makeContext() {
   const rows: Record<string, Row[]> = {
+    auth_credentials: ["teacher", "student"].map((role) => ({
+      _id: "credential:" + role,
+      profileId: "profiles:" + role,
+      role,
+      organizationId: "org:one",
+      isActive: true,
+    })),
     profiles: [
       { _id: "profiles:teacher", role: "teacher", organizationId: "org:one" },
       { _id: "profiles:student", role: "student", organizationId: "org:one" },
@@ -116,6 +123,9 @@ function makeContext() {
           filters.every(([field, value]) => row[field] === value),
         );
       return {
+        [Symbol.asyncIterator]: async function* () {
+          yield* selected();
+        },
         collect: async () => selected(),
         take: async (count: number) => selected().slice(0, count),
         unique: async () => {

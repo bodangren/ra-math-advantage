@@ -94,10 +94,16 @@ function createHarness(options: { role?: string; active?: boolean } = {}) {
     );
   const ctx = {
     db: {
-      get: async (id: string) =>
+      get: async (...args: string[]) =>
         Object.values(rows)
           .flat()
-          .find((row) => row._id === id) ?? null,
+          .find((row) => row._id === args.at(-1)) ?? null,
+      patch: async (table: string, id: string, data: object) => {
+        Object.assign(
+          rows[table].find((row) => row._id === id)!,
+          data,
+        );
+      },
       query: (table: string) => {
         const conditions = new Map<string, unknown>();
         const query = {
@@ -108,6 +114,10 @@ function createHarness(options: { role?: string; active?: boolean } = {}) {
         };
         let descending = false;
         const result = {
+          [Symbol.asyncIterator]: async function* () {
+            yield* selected(table, conditions);
+          },
+          take: async (limit: number) => selected(table, conditions).slice(0, limit),
           unique: async () => {
             const matches = selected(table, conditions);
             if (matches.length > 1) throw new Error(`Duplicate ${table} row`);
@@ -234,7 +244,7 @@ function independentEnvelope(endingAssets = 6000): PracticeSubmissionEnvelope {
 describe("BM2 accounting equation event writer contract", () => {
   beforeEach(() => publicationReady.mockReturnValue(true));
 
-  it("keeps the new event mapping distinct and unavailable in the current catalog", async () => {
+  it("publishes only the three distinct event activities for lesson practice", async () => {
     const actual = await vi.importActual<
       typeof import("@/lib/practice/accounting-equation-event-activities")
     >("@/lib/practice/accounting-equation-event-activities");
@@ -256,7 +266,62 @@ describe("BM2 accounting equation event writer contract", () => {
       ).map((item) => item.mode),
     ).toEqual(["independent_practice"]);
     expect(actual.getBm2AccountingEquationEventActivity("unknown-event")).toBeNull();
-    expect(actual.isBm2AccountingEquationEventPublished()).toBe(false);
+    expect(actual.isBm2AccountingEquationEventPublished()).toBe(true);
+  });
+
+  it("rejects direct submissions of event rows through the generic assessment writer", async () => {
+    const { ctx, rows } = createHarness();
+    const { submitAssessment } =
+      await vi.importActual<Record<string, { _handler: Writer }>>("@/convex/activities");
+    await expect(
+      submitAssessment._handler(ctx, {
+        userId: STUDENT_ID,
+        activityId: rows.activities[2]._id,
+        submissionData: independentEnvelope(),
+        idempotencyKey: "physical-row",
+      }),
+    ).rejects.toThrow("event_submission_required");
+    expect(rows.activity_submissions).toEqual([]);
+  });
+
+  it("keeps a zero score as participation without awarding mastery", async () => {
+    const writer = await loadWriter();
+    const { ctx, rows } = createHarness();
+    const submissionData = independentEnvelope();
+    const incorrect = {
+      "owner_investment.account_categories": {
+        cash: "Liability",
+        owner_equity: "Asset",
+        bank_loan: "Asset",
+        equipment: "Equity",
+      },
+      "owner_investment.account_effects": {
+        cash: "decrease",
+        owner_equity: "decrease",
+        bank_loan: "increase",
+        equipment: "increase",
+      },
+      "owner_investment.account_amounts": { cash: 1, owner_equity: 1, bank_loan: 1, equipment: 1 },
+      "owner_investment.ending_assets": 1,
+      "owner_investment.ending_liabilities": 1,
+      "owner_investment.ending_equity": 1,
+      "owner_investment.equation_difference": 1,
+      explanation: "I need help.",
+    };
+    submissionData.answers = incorrect;
+    submissionData.parts = Object.entries(incorrect).map(([partId, rawAnswer]) => ({
+      partId,
+      rawAnswer,
+    }));
+    const result = await writer(ctx, {
+      userId: STUDENT_ID,
+      activityId: submissionData.activityId,
+      submissionData,
+      idempotencyKey: "zero",
+    });
+    expect(result).toMatchObject({ score: 0, maxScore: 16, manualReviewRequired: true });
+    expect(rows.learning_evidence).toEqual([]);
+    expect(rows.srs_cards).toEqual([]);
   });
 
   it("stores a Worked acknowledgement without grade or mastery fields", async () => {
@@ -432,5 +497,127 @@ describe("BM2 accounting equation event writer contract", () => {
       }),
     ).rejects.toThrow(/student|active|auth/i);
     expect(rows.activity_submissions).toEqual([]);
+  });
+});
+
+async function eventReviewFixture(endingAssets = 6000) {
+  const { ctx, rows } = createHarness();
+  const writer = await loadWriter();
+  const submissionData = independentEnvelope(endingAssets);
+  const teacherId = "profiles:teacher";
+  const { submissionId } = await writer(ctx, {
+    userId: STUDENT_ID,
+    activityId: submissionData.activityId,
+    submissionData,
+    idempotencyKey: "review",
+  });
+  rows.profiles.push({ _id: teacherId, role: "teacher", organizationId: ORGANIZATION_ID });
+  rows.auth_credentials = rows.profiles.map((profile) => ({
+    _id: "credential:" + profile._id,
+    profileId: profile._id,
+    role: profile.role,
+    organizationId: ORGANIZATION_ID,
+    isActive: true,
+  }));
+  rows.classes = [{ _id: "class", teacherId, archived: false }];
+  rows.class_enrollments = [
+    { _id: "enrollment", studentId: STUDENT_ID, classId: "class", status: "active", enrolledAt: 1 },
+  ];
+  rows.lessons = [{ _id: "lesson", slug: "unit-1-lesson-1" }];
+  rows.lesson_versions = [{ _id: "version", lessonId: "lesson", version: 3, status: "published" }];
+  rows.phase_versions = [3, 4].map((phaseNumber) => ({
+    _id: "phase" + phaseNumber,
+    lessonVersionId: "version",
+    phaseNumber,
+  }));
+  rows.phase_sections = [
+    {
+      _id: "section",
+      phaseVersionId: "phase4",
+      sectionType: "activity",
+      content: { required: true, activityId: rows.activities[2]._id },
+    },
+  ];
+  rows.student_progress = [
+    { _id: "prior", userId: STUDENT_ID, phaseId: "phase3", completedAt: 2, status: "completed" },
+  ];
+  const { reviewAccountingEquationEvent } = await vi.importActual<
+    Record<string, { _handler: (ctx: unknown, args: object) => Promise<object> }>
+  >("@/convex/learningEvidence");
+  const review = (eventReview = "approve") =>
+    reviewAccountingEquationEvent._handler(ctx, {
+      teacherId,
+      learnerId: STUDENT_ID,
+      submissionId,
+      eventReview,
+    });
+  return { review, rows, ctx };
+}
+
+describe("Teacher review of the independent event", () => {
+  it("records the explanation decision once and preserves the automatic criteria without granting mastery", async () => {
+    const { review, rows } = await eventReviewFixture();
+    expect(await review()).toMatchObject({ accepted: true });
+    const record = rows.activity_submissions[0];
+    const firstTime = record.gradedAt;
+    expect(record).toMatchObject({ gradedBy: "profiles:teacher", score: 16, maxScore: 16 });
+    const data = record.submissionData as PracticeSubmissionEnvelope;
+    expect(data.parts.find((part) => part.partId === "explanation")).toMatchObject({
+      isCorrect: true,
+    });
+    expect(await review()).toMatchObject({ accepted: true });
+    expect(await review("revise")).toMatchObject({ accepted: false });
+    expect(record.gradedAt).toBe(firstTime);
+    expect(rows.learning_evidence).toEqual([]);
+    expect(rows.srs_cards).toEqual([]);
+  });
+
+  it("shows only the current student their own correction request", async () => {
+    const { review, rows, ctx } = await eventReviewFixture(5000);
+    await review("revise");
+    const { getActivityById } =
+      await vi.importActual<
+        Record<
+          string,
+          { _handler: (ctx: unknown, args: object) => Promise<Record<string, unknown>> }
+        >
+      >("@/convex/activities");
+    const activityId = rows.activities[2]._id;
+    const load = (userId: string) => getActivityById._handler(ctx, { userId, activityId });
+    expect((await load(STUDENT_ID)).eventReview).toMatchObject({
+      score: 15,
+      maxScore: 16,
+      feedback: "Revise your model and explanation. Submit a new attempt.",
+      missedParts: ["Ending assets"],
+    });
+    expect((await load("different")).eventReview).toBeUndefined();
+  });
+  it("allows revision but never approves an incorrect model", async () => {
+    const { review, rows } = await eventReviewFixture(5000);
+    expect(await review()).toMatchObject({ accepted: false });
+    expect(await review("revise")).toMatchObject({ accepted: true });
+    expect(rows.activity_submissions[0]).toMatchObject({
+      score: 15,
+      submissionData: { status: "returned" },
+    });
+    expect(rows.activity_submissions[0]).not.toHaveProperty("gradedBy");
+    expect(rows.learning_evidence).toEqual([]);
+  });
+
+  it.each([
+    ["inactive teacher", "auth_credentials", 1, { isActive: false }],
+    ["student transfer", "class_enrollments", 0, { status: "inactive" }],
+    ["later enrollment", "class_enrollments", 0, { enrolledAt: Date.now() + 100000 }],
+    ["different teacher", "classes", 0, { teacherId: "other" }],
+    ["stale version", "lesson_versions", 0, { version: 2 }],
+    ["missing activity", "phase_sections", 0, { content: {} }],
+    ["missing guided work", "student_progress", 0, { status: "in_progress" }],
+    ["untrusted stored score", "activity_submissions", 0, { score: 3 }],
+    ["wrong event", "activities", 2, { stableActivityId: "other" }],
+  ] as const)("excludes %s", async (_label, table, index, patch) => {
+    const { review, rows } = await eventReviewFixture();
+    Object.assign(rows[table][index], patch);
+    expect(await review()).toMatchObject({ accepted: false });
+    expect(rows.activity_submissions[0]).not.toHaveProperty("gradedBy");
   });
 });

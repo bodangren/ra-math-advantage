@@ -1,6 +1,7 @@
 import type { Doc, Id } from "./_generated/dataModel";
 import { internalMutation, internalQuery, type QueryCtx } from "./_generated/server";
 import { v } from "convex/values";
+import { getAuthorizedTeacher, listAssignedStudents } from "./roster";
 import { practiceSubmissionEnvelopeValidator } from "./practice_submission";
 import { accountingEquationFamily } from "../lib/practice/engine/families/accounting-equation";
 import {
@@ -14,6 +15,7 @@ import {
   hasWorkbookTeacher,
   workbookEnrollmentStart,
   teacherWorkbookReview,
+  scoreWorkbookCriteria,
   workbookSummary,
 } from "./workbookReview";
 import {
@@ -22,6 +24,7 @@ import {
   workbookRubric,
   workbookCriteria,
   workbookDecision,
+  workbookFinalCriteria,
 } from "./spreadsheet_validators";
 import {
   getBm2AccountingEquationEventActivity,
@@ -263,7 +266,7 @@ export const getSpreadsheetResponse = internalQuery({
           attemptNumber,
           submittedAt,
           review: teacher
-            ? teacherWorkbookReview(workbook, score)
+            ? teacherWorkbookReview(workbook, score, spreadsheetData)
             : workbookSummary(workbook, score),
           ...(teacher ? { validationResult: attempt.validationResult } : {}),
         };
@@ -443,7 +446,12 @@ export const submitSpreadsheet = internalMutation({
         updatedAt: now,
       });
       if (args.rubric) {
-        const workbook = { submissionId, rubric: args.rubric, sheets: activity.props.sheets };
+        const workbook = {
+          submissionId,
+          rubric: args.rubric,
+          sheets: activity.props.sheets,
+          instructions: activity.props.instructions,
+        };
         await ctx.db.patch(attemptId, { workbook });
         return {
           success: true,
@@ -581,14 +589,42 @@ export const getProfileById = internalQuery({
 export const getActivityById = internalQuery({
   args: {
     activityId: v.id("activities"),
+    userId: v.optional(v.id("profiles")),
   },
   handler: async (ctx, args) => {
     const activity = await ctx.db.get(args.activityId);
     if (!activity) return null;
 
+    const userId = args.userId;
+    const event = getBm2AccountingEquationEventActivity(activity.stableActivityId ?? "");
+    const latest =
+      userId && event?.canCreateApplicationEvidence
+        ? await ctx.db
+            .query("activity_submissions")
+            .withIndex("by_user_and_activity_and_attempt_ordinal", (q) =>
+              q.eq("userId", userId).eq("activityId", activity._id),
+            )
+            .order("desc")
+            .first()
+        : null;
+    const eventReview =
+      latest && latest.stableActivityId === activity.stableActivityId
+        ? {
+            feedback: latest.feedback,
+            score: latest.score,
+            maxScore: latest.maxScore,
+            missedParts: latest.submissionData.parts
+              .filter((part) => part.isCorrect === false)
+              .map((part) => {
+                const name = part.partId.split(".").at(-1)!.replaceAll("_", " ");
+                return name.charAt(0).toUpperCase() + name.slice(1);
+              }),
+          }
+        : undefined;
     return {
       id: activity._id,
       stableActivityId: activity.stableActivityId,
+      eventReview,
       componentKey: activity.componentKey,
       displayName: activity.displayName,
       description: activity.description,
@@ -601,12 +637,114 @@ export const getActivityById = internalQuery({
   },
 });
 
+export const pendingWorkbooks = internalQuery({
+  args: { teacherId: v.id("profiles"), attemptId: v.optional(v.string()) },
+  handler: async (ctx, args) => {
+    const teacher = await getAuthorizedTeacher(ctx, args.teacherId);
+    if (!teacher) return null;
+    const limit = 20;
+    const pending: Array<{ attempt: Doc<"spreadsheet_submission_attempts">; studentName: string }> =
+      [];
+    for (const student of await listAssignedStudents(ctx, teacher)) {
+      const attempts = await ctx.db
+        .query("spreadsheet_submission_attempts")
+        .withIndex("by_student_and_decision", (q) =>
+          q
+            .eq("studentId", student._id)
+            .eq("workbook.decision", undefined)
+            .gte("submittedAt", student.enrolledAt),
+        )
+        .filter((q) => q.neq(q.field("workbook"), undefined))
+        .take(limit + 1 - pending.length);
+      for (const attempt of attempts)
+        pending.push({ attempt, studentName: student.displayName ?? student.username });
+      if (pending.length > limit) break;
+    }
+    const items = await Promise.all(
+      pending.slice(0, limit).map(async ({ attempt, studentName }) => ({
+        studentName,
+        attemptId: attempt._id,
+        activityTitle: (await ctx.db.get(attempt.activityId))?.displayName ?? "Workbook",
+        attemptNumber: attempt.attemptNumber,
+        submittedAt: new Date(attempt.submittedAt).toISOString(),
+      })),
+    );
+    const index =
+      args.attemptId === undefined
+        ? 0
+        : items.findIndex((item) => item.attemptId === args.attemptId);
+    const attempt = pending[index]?.attempt;
+    return {
+      items,
+      hasMore: pending.length > limit,
+      selected: attempt?.workbook
+        ? {
+            ...items[index],
+            kind: "spreadsheet" as const,
+            activityId: attempt.activityId,
+            componentKey: "spreadsheet-evaluator",
+            spreadsheetData: attempt.spreadsheetData,
+            validationResult: attempt.validationResult,
+            review: teacherWorkbookReview(attempt.workbook, undefined, attempt.spreadsheetData),
+          }
+        : null,
+    };
+  },
+});
+
+export const retryWorkbookProposal = internalMutation({
+  args: { teacherId: v.id("profiles"), attemptId: v.id("spreadsheet_submission_attempts") },
+  handler: async (ctx, args) => {
+    const attempt = await ctx.db.get(args.attemptId);
+    if (
+      !attempt?.workbook ||
+      !(await canReviewWorkbook(ctx, args.teacherId, attempt.studentId, attempt.submittedAt))
+    )
+      return { error: "forbidden" as const };
+    const workbook = attempt.workbook;
+    if (workbook.decision || workbook.criteria) return { error: "conflict" as const };
+    const requestedAt = Date.now();
+    // Cover the 15-second provider timeout and block concurrent retries.
+    if (requestedAt - (workbook.retryRequestedAt ?? attempt.submittedAt) < 30_000)
+      return { error: "busy" as const };
+    await ctx.db.patch(attempt._id, { workbook: { ...workbook, retryRequestedAt: requestedAt } });
+    return {
+      requestedAt,
+      input: {
+        instructions: workbook.instructions ?? "",
+        rubric: workbook.rubric,
+        sheets: workbook.sheets,
+        spreadsheetData: attempt.spreadsheetData,
+        validationResult: attempt.validationResult,
+      },
+    };
+  },
+});
+
 export const saveWorkbookProposal = internalMutation({
-  args: { attemptId: v.id("spreadsheet_submission_attempts"), criteria: workbookCriteria },
+  args: {
+    attemptId: v.id("spreadsheet_submission_attempts"),
+    criteria: workbookCriteria,
+    teacherId: v.optional(v.id("profiles")),
+    requestedAt: v.optional(v.number()),
+  },
   handler: async (ctx, args) => {
     const attempt = await ctx.db.get(args.attemptId);
     const workbook = attempt?.workbook;
-    if (!workbook || workbook.decision || workbook.criteria) return false;
+    if (
+      !attempt ||
+      !workbook ||
+      workbook.decision ||
+      workbook.criteria ||
+      workbook.retryRequestedAt !== args.requestedAt
+    )
+      return false;
+    if (
+      args.requestedAt !== undefined &&
+      (!args.teacherId ||
+        !(await canReviewWorkbook(ctx, args.teacherId, attempt.studentId, attempt.submittedAt)))
+    )
+      return false;
     await ctx.db.patch(args.attemptId, { workbook: { ...workbook, criteria: args.criteria } });
     return true;
   },
@@ -618,6 +756,8 @@ export const finalizeWorkbook = internalMutation({
     teacherId: v.id("profiles"),
     decision: workbookDecision,
     score: v.optional(v.number()),
+    criteria: v.optional(workbookFinalCriteria),
+    expectedRevision: v.optional(v.number()),
   },
   handler: async (ctx, args) => {
     const attempt = await ctx.db.get(args.attemptId);
@@ -635,22 +775,53 @@ export const finalizeWorkbook = internalMutation({
       submission.attemptOrdinal !== attempt.attemptNumber
     )
       return { error: "conflict" as const };
-    const { maxScore, preliminary } = teacherWorkbookReview(workbook);
-    const score = args.decision === "approve" ? preliminary?.score : args.score;
-    if (score === undefined) return { error: "no_proposal" as const };
-    if (!Number.isFinite(score) || score < 0 || score > maxScore)
+    const review = teacherWorkbookReview(workbook, submission.score, attempt.spreadsheetData);
+    const { maxScore, revision } = review;
+    const approval = args.decision === "approve";
+    if (approval && (args.score !== undefined || args.criteria))
       return { error: "invalid_score" as const };
+    if (approval && !workbook.criteria) return { error: "no_proposal" as const };
+    const criteria = approval ? workbook.criteria : args.criteria;
+    const finalCriteria = criteria ? scoreWorkbookCriteria(review, criteria) : undefined;
+    if (finalCriteria === null || (finalCriteria && args.score !== undefined))
+      return { error: "invalid_score" as const };
+    const score = finalCriteria?.reduce((total, item) => total + item.points, 0) ?? args.score;
+    if (score === undefined || !Number.isFinite(score) || score < 0 || score > maxScore)
+      return { error: "invalid_score" as const };
+
+    // A correction must name the displayed grade revision. A retry can only confirm the same write.
     if (workbook.decision) {
+      const sameGrade =
+        workbook.decision === args.decision &&
+        submission.score === score &&
+        submission.gradedBy === args.teacherId &&
+        workbook.finalCriteria?.length === finalCriteria?.length &&
+        (!finalCriteria ||
+          finalCriteria.every((item, i) => {
+            const stored = workbook.finalCriteria?.[i];
+            return (
+              stored?.id === item.id &&
+              stored.points === item.points &&
+              stored.missingEvidence === item.missingEvidence
+            );
+          }));
       if (
-        workbook.decision !== args.decision ||
-        submission.score !== score ||
-        submission.gradedBy !== args.teacherId
+        sameGrade &&
+        (args.expectedRevision === revision || (args.expectedRevision ?? 0) === revision - 1)
       )
-        return { error: "conflict" as const };
-      return { success: true, review: workbookSummary(workbook, score) };
+        return { success: true, review };
+      if (args.expectedRevision !== revision) return { error: "conflict" as const };
+    } else if (args.expectedRevision !== undefined) {
+      return { error: "conflict" as const };
     }
+
     const now = Date.now();
-    const reviewed = { ...workbook, decision: args.decision };
+    const reviewed = {
+      ...workbook,
+      decision: args.decision,
+      revision: revision + 1,
+      finalCriteria,
+    };
     await ctx.db.patch(attempt._id, { workbook: reviewed });
     await ctx.db.patch(submission._id, {
       score,
@@ -660,7 +831,10 @@ export const finalizeWorkbook = internalMutation({
       updatedAt: now,
       submissionData: { ...submission.submissionData, status: "graded" },
     });
-    return { success: true, review: workbookSummary(reviewed, score) };
+    return {
+      success: true,
+      review: teacherWorkbookReview(reviewed, score, attempt.spreadsheetData),
+    };
   },
 });
 
@@ -697,6 +871,8 @@ export const submitAssessment = internalMutation({
   },
   handler: async (ctx, args) => {
     const activity = await ctx.db.get(args.activityId);
+    if (activity?.componentKey === "accounting-equation-event")
+      throw new Error("event_submission_required");
     if (activity?.componentKey === "spreadsheet-evaluator" && activity.props.teacherReview === true)
       throw new Error("workbook_submission_required");
     if (

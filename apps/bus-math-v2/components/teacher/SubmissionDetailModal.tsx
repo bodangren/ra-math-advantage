@@ -6,6 +6,11 @@ import {
   SpreadsheetWrapper,
   type SpreadsheetData,
 } from "@/components/activities/spreadsheet/SpreadsheetWrapper";
+import {
+  BM2_ACCOUNTING_EQUATION_EVENT_COMPONENT_KEY,
+  getBm2AccountingEquationEventActivity,
+  getBm2AccountingEquationEventProps,
+} from "@/lib/practice/drafts/accounting-equation-event";
 import { WorkbookGradeReview } from "@/components/teacher/WorkbookGradeReview";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -233,9 +238,15 @@ function buildSnapshot(detail: SubmissionDetail): SubmissionSnapshot {
     const entryMode = typeof submissionData.mode === "string" ? submissionData.mode : null;
     modeLabel = modeLabel ?? entryMode;
     const parts = Array.isArray(submissionData.parts) ? submissionData.parts : [];
+    const caseHints = new Map<string, number>();
     for (const part of parts) {
       const partRecord = part as Record<string, unknown>;
-      if (typeof partRecord.hintsUsed === "number") hintsUsed += partRecord.hintsUsed;
+      if (typeof partRecord.hintsUsed === "number") {
+        if (entry.componentKey === BM2_ACCOUNTING_EQUATION_EVENT_COMPONENT_KEY) {
+          const id = String(partRecord.partId).split(".")[0];
+          caseHints.set(id, Math.max(caseHints.get(id) ?? 0, partRecord.hintsUsed));
+        } else hintsUsed += partRecord.hintsUsed;
+      }
       if (typeof partRecord.revealStepsSeen === "number")
         revealStepsSeen += partRecord.revealStepsSeen;
       if (typeof partRecord.changedCount === "number") editsMade += partRecord.changedCount;
@@ -246,6 +257,7 @@ function buildSnapshot(detail: SubmissionDetail): SubmissionSnapshot {
         }
       }
     }
+    for (const count of caseHints.values()) hintsUsed += count;
   }
 
   return {
@@ -476,7 +488,12 @@ function PracticeEvidenceCard({
     evidence.submissionId &&
     submissionData?.mode === "guided_practice";
 
-  const verifyBm2Exposure = async () => {
+  const event =
+    isPractice && evidence.componentKey === BM2_ACCOUNTING_EQUATION_EVENT_COMPONENT_KEY
+      ? getBm2AccountingEquationEventActivity(evidence.stableActivityId ?? "")
+      : null;
+  const [returned, setReturned] = useState(submissionData?.status === "returned");
+  const verifyBm2 = async (eventReview?: "approve" | "revise") => {
     if (!isPractice || !evidence.submissionId) return;
     setVerifying(true);
     setVerificationError(null);
@@ -484,11 +501,13 @@ function PracticeEvidenceCard({
       const response = await fetch("/api/teacher/learning-evidence/bm2-pilot", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ learnerId, submissionId: evidence.submissionId }),
+        body: JSON.stringify({ learnerId, submissionId: evidence.submissionId, eventReview }),
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error ?? "Unable to verify teacher exposure");
-      setVerified(true);
+      if (eventReview && result?.accepted !== true) throw new Error("The decision was not saved.");
+      if (eventReview === "revise") setReturned(true);
+      else setVerified(true);
     } catch (error) {
       setVerificationError(
         error instanceof Error ? error.message : "Unable to verify teacher exposure",
@@ -551,6 +570,52 @@ function PracticeEvidenceCard({
       </CardHeader>
 
       <CardContent className="space-y-4 px-4 py-4">
+        {isPractice && event && submissionData?.mode === event.mode && (
+          <div className="space-y-2 rounded-md border p-3 text-sm">
+            {getBm2AccountingEquationEventProps(event).cases.map((item) => (
+              <div key={item.id}>
+                <p>{item.eventNarrative}</p>
+                <p>
+                  Starting amounts in dollars. Assets {item.startingTotals.assets}, liabilities{" "}
+                  {item.startingTotals.liabilities}, equity {item.startingTotals.equity}.
+                </p>
+              </div>
+            ))}
+            {event.canCreateApplicationEvidence &&
+              evidence.submissionId &&
+              evidence.earlierVersion === undefined &&
+              (verified ? (
+                <p role="status">Model and explanation approved.</p>
+              ) : returned ? (
+                <p role="status">Revision requested.</p>
+              ) : (
+                <>
+                  <p>
+                    Check each account change and the ending totals below. The explanation must show
+                    why assets equal liabilities plus equity.
+                  </p>
+                  <p className="break-words">{formatValue(answers.explanation)}</p>
+                  <p>Teacher review pending. This decision does not change mastery.</p>
+                  <div className="flex flex-wrap gap-2">
+                    <Button
+                      disabled={verifying || !maxScore || score !== maxScore}
+                      onClick={() => verifyBm2("approve")}
+                    >
+                      Approve model and explanation
+                    </Button>
+                    <Button
+                      disabled={verifying}
+                      variant="outline"
+                      onClick={() => verifyBm2("revise")}
+                    >
+                      Request revision
+                    </Button>
+                  </div>
+                  {verificationError && <p role="alert">{verificationError}</p>}
+                </>
+              ))}
+          </div>
+        )}
         {canVerifyBm2 ? (
           <div className="rounded-md border p-3">
             <p className="text-sm font-medium">Accounting equation lesson review</p>
@@ -560,7 +625,7 @@ function PracticeEvidenceCard({
                 : "Verify that you reviewed this Guided lesson submission. This records lesson exposure. It does not record mastery."}
             </p>
             {!verified ? (
-              <Button className="mt-2" onClick={verifyBm2Exposure} disabled={verifying}>
+              <Button className="mt-2" onClick={() => verifyBm2()} disabled={verifying}>
                 {verifying ? "Verifying…" : "Verify teacher exposure"}
               </Button>
             ) : null}
@@ -695,14 +760,14 @@ function PracticeEvidenceCard({
                         key={`${evidence.activityId}-${index}`}
                         part={part}
                         index={index}
-                        showAll={showAllParts}
+                        showAll={event !== null || showAllParts}
                       />
                     ))
                   ) : (
                     <div className="text-sm text-muted-foreground">No parts recorded</div>
                   )}
 
-                  {parts.length > 4 && (
+                  {!event && parts.length > 4 && (
                     <Button
                       variant="outline"
                       size="sm"

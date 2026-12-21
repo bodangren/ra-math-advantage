@@ -3,6 +3,12 @@ import {units456} from './workbooks/units456';
 import {units78,capstone} from './workbooks/units78';
 import {events,snapshot,validation} from './workbooks/unit1';
 import {starter,workbookProps,type WorkbookTask} from './workbooks/task';
+import {
+  BM2_ACCOUNTING_EQUATION_EVENT_LESSON_VERSION,
+  BM2_ACCOUNTING_EQUATION_EVENT_ACTIVITIES,
+  BM2_ACCOUNTING_EQUATION_EVENT_COMPONENT_KEY,
+  getBm2AccountingEquationEventProps,
+} from '../practice/drafts/accounting-equation-event';
 import { unitAssessments } from './unit-assessments';
 import reviewedInstruction from './reviewed-instruction.json';
 import { resolveActivityComponentKey } from '../activities/component-keys';
@@ -1945,6 +1951,36 @@ function addReviewedInstruction(lesson: PublishedCurriculumLesson): PublishedCur
   };
   let { description, learningObjectives } = lesson;
   if (lessonType === 'core_instruction' && isFirst) {
+    if (index === 1) {
+      description = 'Trace a business event. Show why the accounting equation stays in balance.';
+      learningObjectives = [
+        'Identify how one event changes assets, liabilities and equity.',
+        'Calculate the new totals. Explain why both sides stay equal.',
+      ];
+      // Retain the original notebook rows for earlier work. Only the event tasks belong in these phases.
+      for (const event of BM2_ACCOUNTING_EQUATION_EVENT_ACTIVITIES) {
+        const props = getBm2AccountingEquationEventProps(event);
+        const key = event.mode === 'worked_example' ? 'instruction' : event.mode;
+        const phase = phases.find((item) => item.phaseKey === key)!;
+        phase.title = props.title;
+        phase.sections = [];
+        if (key === 'instruction') {
+          write(key, '## Check both sides of the equation\n\nAssets (A) are resources the business controls. Liabilities (L) are debts. Equity (E) is the owner’s share. Use **A = L + E**.\n\nSarah starts TechStart with $5,000 in cash. The business owes nothing. The starting equation is **5000 = 0 + 5000**. A bank loan adds cash and debt. It does not change Sarah’s share. An exchange of two assets can leave both totals unchanged.');
+          phase.sections.push(calloutSection('After the $3,000 loan, assets are 5000 + 3000 = 8000. Liabilities are 0 + 3000 = 3000. Equity stays at 5000. Check that 8000 − 3000 − 5000 = 0.', 'example'));
+        } else if (key === 'guided_practice') {
+          write(key, 'Treat each purchase as a separate case. Classify each account. Select the direction of each change. Enter the amounts and the new totals. Subtract liabilities and equity from assets. Explain why the two purchases affect total assets differently. Select **Use hint** for help.');
+        } else {
+          write(key, 'Work alone. Identify the two accounts that change. Select **No effect** for each other account. Enter zero for its change amount. Calculate all three totals and the difference. Explain why the equation stays in balance. Your teacher will review your model and explanation.');
+        }
+        attach(key, {
+          key: event.stableActivityId,
+          componentKey: BM2_ACCOUNTING_EQUATION_EVENT_COMPONENT_KEY,
+          displayName: props.title,
+          props,
+          gradingConfig: { autoGrade: false },
+        });
+      }
+    }
     const task = index === 3 ? events : index === 5 ? snapshot('correct') : index === 6 ? validation : null;
     if (task) attach('independent_practice', workbookActivity(slug + '-workbook', lesson.title, task));
     if (index === 7) {
@@ -2112,7 +2148,7 @@ function addReviewedInstruction(lesson: PublishedCurriculumLesson): PublishedCur
  * @returns The manifest with all lessons sorted by unit and order index
  */
 export function buildPublishedCurriculumManifest(): PublishedCurriculumManifest {
-  const unitOneVersions = [2, 2, 2, 3, 3, 3, 3, 2, 2, 2, 3];
+  const unitOneVersions = [BM2_ACCOUNTING_EQUATION_EVENT_LESSON_VERSION, 2, 2, 3, 3, 3, 3, 2, 2, 2, 3];
   const authoredPlanByUnit = buildAuthoredLessonMap();
   const lessons: PublishedCurriculumLesson[] = [];
 

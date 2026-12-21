@@ -6,54 +6,26 @@ import {
   workedExampleSpecSchema,
 } from "@math-platform/knowledge-space-practice";
 import { buildPublishedCurriculumManifest } from "../curriculum/published-manifest";
-import { normalizePracticeValue } from "./contract";
-import { accountingEquationEventDrafts } from "./drafts/accounting-equation-event";
+import { convexToJson } from "convex/values";
+import {
+  BM2_ACCOUNTING_EQUATION_EVENT_ACTIVITIES,
+  BM2_ACCOUNTING_EQUATION_EVENT_COMPONENT_KEY,
+  BM2_ACCOUNTING_EQUATION_EVENT_LESSON_SLUG,
+  BM2_ACCOUNTING_EQUATION_EVENT_NODE_ID,
+  getBm2AccountingEquationEventProps,
+  type Bm2AccountingEquationEventActivity,
+} from "./drafts/accounting-equation-event";
 import { accountingEquationEventPropsSchema } from "../schemas/accounting-equation-event.schema";
 
-export const BM2_ACCOUNTING_EQUATION_EVENT_NODE_ID = "math.bm2.skill.1.1.apply-accounting-equation";
-export const BM2_ACCOUNTING_EQUATION_EVENT_COMPONENT_KEY = "accounting-equation-event";
-export const BM2_ACCOUNTING_EQUATION_EVENT_LESSON_SLUG = "unit-1-lesson-1";
-
-export const BM2_ACCOUNTING_EQUATION_EVENT_ACTIVITIES = [
-  {
-    stableActivityId: "unit-1-lesson-1-accounting-equation-event-worked",
-    mode: "worked_example",
-    canCreateApplicationEvidence: false,
-  },
-  {
-    stableActivityId: "unit-1-lesson-1-accounting-equation-event-guided",
-    mode: "guided_practice",
-    canCreateApplicationEvidence: false,
-  },
-  {
-    stableActivityId: "unit-1-lesson-1-accounting-equation-event-independent",
-    mode: "independent_practice",
-    canCreateApplicationEvidence: true,
-  },
-] as const;
-
-export type Bm2AccountingEquationEventActivity =
-  (typeof BM2_ACCOUNTING_EQUATION_EVENT_ACTIVITIES)[number];
-
-export function getBm2AccountingEquationEventActivity(
-  stableActivityId: string,
-): Bm2AccountingEquationEventActivity | null {
-  return (
-    BM2_ACCOUNTING_EQUATION_EVENT_ACTIVITIES.find(
-      (activity) => activity.stableActivityId === stableActivityId,
-    ) ?? null
-  );
-}
-
-export function getBm2AccountingEquationEventProps(activity: Bm2AccountingEquationEventActivity) {
-  const draft =
-    activity.mode === "worked_example"
-      ? accountingEquationEventDrafts.worked
-      : activity.mode === "guided_practice"
-        ? accountingEquationEventDrafts.guided
-        : accountingEquationEventDrafts.independent;
-  return { ...draft, activityId: activity.stableActivityId };
-}
+export {
+  BM2_ACCOUNTING_EQUATION_EVENT_ACTIVITIES,
+  BM2_ACCOUNTING_EQUATION_EVENT_COMPONENT_KEY,
+  BM2_ACCOUNTING_EQUATION_EVENT_LESSON_SLUG,
+  BM2_ACCOUNTING_EQUATION_EVENT_NODE_ID,
+  getBm2AccountingEquationEventActivity,
+  getBm2AccountingEquationEventProps,
+  type Bm2AccountingEquationEventActivity,
+} from "./drafts/accounting-equation-event";
 
 /** True when a stored row is the exact reviewed input for the private event grader. */
 export function isBm2AccountingEquationEventStoredActivity(
@@ -68,7 +40,8 @@ export function isBm2AccountingEquationEventStoredActivity(
   return (
     parsed.success &&
     expected.success &&
-    normalizePracticeValue(parsed.data) === normalizePracticeValue(expected.data)
+    // Convex sorts record keys during storage. Compare both sets of props in that order.
+    JSON.stringify(convexToJson(parsed.data)) === JSON.stringify(convexToJson(expected.data))
   );
 }
 
@@ -94,12 +67,27 @@ export function isBm2AccountingEquationEventPublished(): boolean {
       "guidedPracticeSpec" in blueprint ? blueprint.guidedPracticeSpec : undefined,
     ).success &&
     independentPracticeSpecSchema.safeParse(blueprint.independentPracticeSpec).success &&
-    BM2_ACCOUNTING_EQUATION_EVENT_ACTIVITIES.every((expected) =>
-      lesson?.activities.some(
-        (activity) =>
-          activity.key === expected.stableActivityId &&
-          isBm2AccountingEquationEventStoredActivity(expected, activity),
-      ),
+    lesson?.version.status === "published" &&
+    blueprint.metadata.lessonVersion === lesson.version.version &&
+    BM2_ACCOUNTING_EQUATION_EVENT_ACTIVITIES.every(
+      (expected) =>
+        blueprint.metadata.activityIds.some((id) => id === expected.stableActivityId) &&
+        lesson.phases.some(
+          (phase) =>
+            phase.phaseKey ===
+              (expected.mode === "worked_example" ? "instruction" : expected.mode) &&
+            phase.sections.some(
+              (section) =>
+                section.sectionType === "activity" &&
+                section.content.activityId === expected.stableActivityId &&
+                section.content.required === true,
+            ),
+        ) &&
+        lesson.activities.some(
+          (activity) =>
+            activity.key === expected.stableActivityId &&
+            isBm2AccountingEquationEventStoredActivity(expected, activity),
+        ),
     )
   );
 }

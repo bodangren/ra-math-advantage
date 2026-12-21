@@ -10,7 +10,12 @@ vi.mock("@/lib/auth/server", () => ({
 }));
 vi.mock("@/lib/convex/server", () => ({
   fetchInternalMutation: mocks.mutate,
-  internal: { learningEvidence: { verifyTeacherExposure: "verifyTeacherExposure" } },
+  internal: {
+    learningEvidence: {
+      verifyTeacherExposure: "verifyTeacherExposure",
+      reviewAccountingEquationEvent: "event-review",
+    },
+  },
 }));
 
 import { POST } from "@/app/api/teacher/learning-evidence/bm2-pilot/route";
@@ -44,6 +49,19 @@ describe("BM2 teacher exposure route", () => {
       teacherId: "profiles:teacher",
       learnerId: "profiles:student",
       submissionId: "activity_submissions:one",
+    });
+  });
+
+  it("keeps event decisions separate from introduction", async () => {
+    const body = { learnerId: "student", submissionId: "event", eventReview: "approve" };
+    mocks.mutate.mockResolvedValueOnce({ accepted: true });
+    const response = await POST(
+      new Request("http://local.test", { method: "POST", body: JSON.stringify(body) }),
+    );
+    expect(response.status).toBe(200);
+    expect(mocks.mutate).toHaveBeenCalledWith("event-review", {
+      teacherId: "profiles:teacher",
+      ...body,
     });
   });
 

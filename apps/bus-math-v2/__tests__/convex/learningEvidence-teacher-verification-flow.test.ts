@@ -31,6 +31,13 @@ function createHarness(
   } = {},
 ) {
   const rows: Record<string, Row[]> = {
+    auth_credentials: ["teacher", "student"].map((role) => ({
+      _id: "credential:" + role,
+      profileId: "profiles:" + role,
+      role,
+      organizationId: "org:one",
+      isActive: true,
+    })),
     profiles: [
       { _id: "profiles:teacher", role: "teacher", organizationId: "org:one" },
       { _id: "profiles:student", role: "student", organizationId: "org:one" },
@@ -138,6 +145,9 @@ function createHarness(
           ),
         );
       const result = {
+        [Symbol.asyncIterator]: async function* () {
+          yield* selected();
+        },
         collect: async () => selected(),
         first: async () => selected()[0] ?? null,
         unique: async () => selected()[0] ?? null,
@@ -226,6 +236,19 @@ describe("BM2 teacher verification production boundary", () => {
       submissionId: "activity_submissions:independent",
     });
     expect(later).toMatchObject({ masteryApplied: true, decision: { eligible: true } });
+  });
+
+  it.each([0, 1])("rejects inactive account %i before verification", async (index) => {
+    const { ctx, rows } = createHarness();
+    rows.auth_credentials[index].isActive = false;
+    expect(
+      await verifyHandler(ctx, {
+        teacherId: "profiles:teacher",
+        learnerId: "profiles:student",
+        submissionId: "activity_submissions:guided",
+      }),
+    ).toEqual({ accepted: false, reason: "submission_not_found" });
+    expect(rows.activity_submissions[0]).not.toHaveProperty("gradedBy");
   });
 
   it.each([

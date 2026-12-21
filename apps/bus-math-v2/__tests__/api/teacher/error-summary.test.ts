@@ -117,6 +117,10 @@ describe("GET /api/teacher/error-summary", () => {
 
     const response = await GET(buildRequest({ lessonId: "lesson_1" }));
 
+    expect(mockFetchInternalQuery).toHaveBeenCalledWith(
+      "internal.teacher.getLessonErrorSummary",
+      expect.objectContaining({ teacherId: "teacher_profile_1", lessonId: "lesson_1" }),
+    );
     expect(response.status).toBe(200);
     const payload = await response.json();
     expect(payload.type).toBe("deterministic");

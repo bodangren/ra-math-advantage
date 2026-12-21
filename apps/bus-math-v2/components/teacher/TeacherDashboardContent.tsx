@@ -148,7 +148,10 @@ export function TeacherDashboardContent({
               Monitor student progress, highlight recent activity, and keep your classes in sync.
             </p>
           </div>
-          <div className="flex flex-col gap-2 sm:flex-row">
+          <div className="flex flex-wrap gap-2">
+            <Button asChild variant="outline">
+              <Link href="/teacher/workbooks">Review pending workbooks</Link>
+            </Button>
             <Button asChild variant="default">
               <Link href="/teacher/gradebook">View Course Gradebook</Link>
             </Button>

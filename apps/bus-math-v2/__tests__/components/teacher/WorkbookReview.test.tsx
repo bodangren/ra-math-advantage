@@ -140,6 +140,7 @@ describe("teacher workbook review", () => {
       ...first,
       earlierVersion: 1,
       activityId: "old-grid",
+      attemptId: "old-attempt",
       activityTitle: "Earlier payroll register",
       review: undefined,
     };
@@ -258,6 +259,115 @@ describe("teacher workbook review", () => {
       attemptId: "attempt-2",
       decision: "override",
       score: 0,
+    });
+  });
+  it("lets the teacher score each criterion without a proposal and keeps blank cells flagged", async () => {
+    const fetch = vi
+      .fn()
+      .mockResolvedValueOnce(
+        response(detail({ ...second, review: { ...second.review, missingCells: ["C1"] } })),
+      )
+      .mockResolvedValueOnce(response({ error: "Reload the review." }, 409));
+    vi.stubGlobal("fetch", fetch);
+    render(<SubmissionDetailModal selected={selected} onClose={() => {}} />);
+    const input = await screen.findByRole("spinbutton", { name: /Points for Link assets/ });
+    const save = screen.getByRole("button", { name: "Save criterion scores" });
+    expect(input).toHaveValue(null);
+    expect(save).toBeDisabled();
+    expect(screen.getByText("Blank cells C1")).toBeVisible();
+    expect(
+      screen.getByRole("checkbox", { name: /Mark missing evidence for Link assets/ }),
+    ).toBeDisabled();
+    fireEvent.change(input, { target: { value: "1.5" } });
+    fireEvent.click(save);
+    expect(await screen.findByRole("alert")).toBeVisible();
+    expect(JSON.parse(fetch.mock.calls[1][1].body)).toEqual({
+      attemptId: "attempt-2",
+      decision: "override",
+      criteria: [{ id: "balance", points: 1.5, missingEvidence: true }],
+    });
+  });
+
+  it("keeps the other criterion score when the teacher changes one proposal", async () => {
+    const proposal = {
+      ...pending,
+      maxScore: 6,
+      rubric: [
+        ...rubric,
+        { id: "note", description: "Explain the balance.", points: 2, cells: ["A1"] },
+      ],
+      preliminary: {
+        score: 4,
+        criteria: [
+          ...preliminary.criteria,
+          { id: "note", points: 2, missingEvidence: false, cells: ["A1"], explanation: "Correct." },
+        ],
+      },
+    };
+    const fetch = vi
+      .fn()
+      .mockResolvedValueOnce(response(detail({ ...first, review: proposal })))
+      .mockResolvedValueOnce(response({ error: "Reload this grade." }, 409));
+    vi.stubGlobal("fetch", fetch);
+    render(<SubmissionDetailModal selected={selected} onClose={() => {}} />);
+    const input = await screen.findByRole("spinbutton", { name: /Points for Link assets/ });
+    fireEvent.change(input, { target: { value: "5" } });
+    const save = screen.getByRole("button", { name: "Save criterion scores" });
+    expect(save).toBeDisabled();
+    fireEvent.change(input, { target: { value: "3" } });
+    fireEvent.click(
+      screen.getByRole("checkbox", { name: /Mark missing evidence for Link assets/ }),
+    );
+    expect(screen.getByRole("button", { name: "Approve preliminary grade" })).toBeDisabled();
+    expect(screen.getByText("Total 5 / 6")).toBeVisible();
+    fireEvent.click(save);
+    expect(await screen.findByRole("alert")).toBeVisible();
+    expect(JSON.parse(fetch.mock.calls[1][1].body)).toEqual({
+      attemptId: "attempt-1",
+      decision: "override",
+      criteria: [
+        { id: "balance", points: 3, missingEvidence: false },
+        { id: "note", points: 2, missingEvidence: false },
+      ],
+    });
+  });
+
+  it("corrects the displayed decision and preserves the proposal", async () => {
+    const final = {
+      ...pending,
+      status: "final",
+      score: 3,
+      decision: "override",
+      revision: 2,
+      finalCriteria: [{ id: "balance", points: 3, missingEvidence: true }],
+    };
+    const corrected = {
+      ...final,
+      score: 1,
+      revision: 3,
+      finalCriteria: [{ ...final.finalCriteria[0], points: 1 }],
+    };
+    const fetch = vi
+      .fn()
+      .mockResolvedValueOnce(response(detail({ ...first, review: final })))
+      .mockResolvedValueOnce(response({ success: true, review: corrected }))
+      .mockResolvedValueOnce(response(detail({ ...first, review: corrected })));
+    vi.stubGlobal("fetch", fetch);
+    render(<SubmissionDetailModal selected={selected} onClose={() => {}} />);
+    expect(await screen.findByText("Final points 3 / 4")).toBeVisible();
+    const edit = screen.getByRole("button", { name: "Correct grade" });
+    fireEvent.click(edit);
+    const input = screen.getByRole("spinbutton", { name: /Points for Link assets/ });
+    expect(input).toHaveValue(3);
+    fireEvent.change(input, { target: { value: "1" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save criterion scores" }));
+    expect(await screen.findByText("Final points 1 / 4")).toBeVisible();
+    expect(screen.getByText("Proposed points 2 / 4")).toBeVisible();
+    expect(JSON.parse(fetch.mock.calls[1][1].body)).toEqual({
+      attemptId: "attempt-1",
+      decision: "override",
+      expectedRevision: 2,
+      criteria: corrected.finalCriteria,
     });
   });
 });

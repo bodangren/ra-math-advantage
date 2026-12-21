@@ -2,7 +2,7 @@ import { requireActiveTeacherRequestClaims } from "@/lib/auth/server";
 import { fetchInternalMutation, internal } from "@/lib/convex/server";
 import type { Id } from "@/convex/_generated/dataModel";
 
-/** Verify one Guided notebook submission as trusted teacher exposure. */
+/** Keep a teacher decision on an independent event separate from lesson exposure. */
 export async function POST(request: Request): Promise<Response> {
   const claimsOrResponse = await requireActiveTeacherRequestClaims(request);
   if (claimsOrResponse instanceof Response) return claimsOrResponse;
@@ -20,20 +20,36 @@ export async function POST(request: Request): Promise<Response> {
   if (
     typeof record.learnerId !== "string" ||
     typeof record.submissionId !== "string" ||
-    Object.keys(record).some((key) => !["learnerId", "submissionId"].includes(key))
+    (record.eventReview !== undefined &&
+      record.eventReview !== "approve" &&
+      record.eventReview !== "revise") ||
+    Object.keys(record).some((key) => !["learnerId", "submissionId", "eventReview"].includes(key))
   ) {
     return Response.json({ error: "learnerId and submissionId are required" }, { status: 400 });
   }
 
   let result;
   try {
-    result = await fetchInternalMutation(internal.learningEvidence.verifyTeacherExposure, {
+    const identity = {
       teacherId: claimsOrResponse.sub as Id<"profiles">,
       learnerId: record.learnerId as Id<"profiles">,
       submissionId: record.submissionId as Id<"activity_submissions">,
-    });
+    };
+    result = record.eventReview
+      ? await fetchInternalMutation(internal.learningEvidence.reviewAccountingEquationEvent, {
+          ...identity,
+          eventReview: record.eventReview,
+        })
+      : await fetchInternalMutation(internal.learningEvidence.verifyTeacherExposure, identity);
   } catch {
-    return Response.json({ error: "Unable to verify teacher exposure" }, { status: 500 });
+    return Response.json(
+      {
+        error: record.eventReview
+          ? "Unable to save the event review."
+          : "Unable to verify teacher exposure",
+      },
+      { status: 500 },
+    );
   }
   if (result && typeof result === "object" && "accepted" in result && result.accepted === false) {
     return Response.json({ error: "Submission not found" }, { status: 404 });

@@ -1,4 +1,15 @@
 import {
+  getBm2AccountingEquationEventActivity,
+  isBm2AccountingEquationEventPublished,
+  isBm2AccountingEquationEventStoredActivity,
+} from "../lib/practice/accounting-equation-event-activities";
+import {
+  BM2_ACCOUNTING_EQUATION_EVENT_LESSON_SLUG,
+  BM2_ACCOUNTING_EQUATION_EVENT_LESSON_VERSION,
+} from "../lib/practice/drafts/accounting-equation-event";
+import { gradeAccountingEquationEventSubmission } from "../lib/practice/grading/accounting-equation-event";
+import { resolveLatestPublishedLessonVersion } from "../lib/progress/published-curriculum";
+import {
   evaluateLearningEvidenceV1,
   normalizeLearningEvidenceV1,
   type LearningEvidenceDecisionV1,
@@ -16,6 +27,7 @@ import {
 } from "@math-platform/srs-engine";
 import type { CardStore, ReviewLogStore } from "@math-platform/srs-engine/adapters";
 
+import { getAuthorizedTeacher, assignedStudent } from "./roster";
 import { internalMutation, type MutationCtx } from "./_generated/server";
 import type { Doc, Id } from "./_generated/dataModel";
 import { v, type Infer } from "convex/values";
@@ -739,28 +751,15 @@ export const verifyTeacherExposure = internalMutation({
   },
   returns: learningEvidenceResultValidator,
   handler: async (ctx, args) => {
-    const teacher = await ctx.db.get("profiles", args.teacherId);
-    const learner = await ctx.db.get("profiles", args.learnerId);
-    const enrollments = await ctx.db
-      .query("class_enrollments")
-      .withIndex("by_student", (query) => query.eq("studentId", args.learnerId))
-      .collect();
+    const teacher = await getAuthorizedTeacher(ctx, args.teacherId);
     const submission = await ctx.db.get("activity_submissions", args.submissionId);
-    const activity = submission ? await ctx.db.get("activities", submission.activityId) : null;
-    let enrollmentIsAuthorized = false;
-    for (const enrollment of enrollments) {
-      if (
-        enrollment.status !== "active" ||
-        !submission ||
-        enrollment.enrolledAt > submission.submittedAt
-      )
-        continue;
-      const cls = await ctx.db.get("classes", enrollment.classId);
-      if (cls && !cls.archived && (teacher?.role === "admin" || cls.teacherId === teacher?._id)) {
-        enrollmentIsAuthorized = true;
-        break;
-      }
-    }
+    if (!teacher || !submission || submission.userId !== args.learnerId)
+      return { accepted: false as const, reason: "submission_not_found" as const };
+    const learner = await assignedStudent(ctx, teacher, args.learnerId, {
+      asOf: submission.submittedAt,
+    });
+    if (!learner) return { accepted: false as const, reason: "submission_not_found" as const };
+    const activity = await ctx.db.get("activities", submission.activityId);
     const pilotLesson = await ctx.db
       .query("lessons")
       .withIndex("by_slug", (query) =>
@@ -768,7 +767,7 @@ export const verifyTeacherExposure = internalMutation({
       )
       .unique();
     let sourceAccessIsAuthorized = false;
-    if (pilotLesson && submission && activity && learner) {
+    if (pilotLesson && activity) {
       const versions = await ctx.db
         .query("lesson_versions")
         .withIndex("by_lesson", (query) => query.eq("lessonId", pilotLesson._id))
@@ -808,14 +807,7 @@ export const verifyTeacherExposure = internalMutation({
     }
     if (
       !isBm2PilotSourcePublished() ||
-      !teacher ||
-      (teacher.role !== "teacher" && teacher.role !== "admin") ||
-      !learner ||
-      learner.role !== "student" ||
-      teacher.organizationId !== learner.organizationId ||
-      !enrollmentIsAuthorized ||
       !sourceAccessIsAuthorized ||
-      submission?.userId !== learner._id ||
       activity?.stableActivityId !== BM2_LEARNING_EVIDENCE_PILOT.mappings[0].source.activityId ||
       submission.stableActivityId !== BM2_LEARNING_EVIDENCE_PILOT.mappings[0].source.activityId ||
       submission.submissionData.mode !== BM2_LEARNING_EVIDENCE_PILOT.mappings[0].source.mode
@@ -840,5 +832,144 @@ export const verifyTeacherExposure = internalMutation({
       updatedAt: Date.now(),
     });
     return processBm2Submission(ctx, learner._id, submission._id);
+  },
+});
+
+/** Record a teacher decision on one event model. This does not introduce a skill or update mastery. */
+export const reviewAccountingEquationEvent = internalMutation({
+  args: {
+    teacherId: v.id("profiles"),
+    learnerId: v.id("profiles"),
+    submissionId: v.id("activity_submissions"),
+    eventReview: v.union(v.literal("approve"), v.literal("revise")),
+  },
+  returns: v.object({ accepted: v.boolean() }),
+  handler: async (ctx, args) => {
+    const unavailable = { accepted: false };
+    const teacher = await getAuthorizedTeacher(ctx, args.teacherId);
+    const submission = await ctx.db.get("activity_submissions", args.submissionId);
+    if (
+      !teacher ||
+      !submission ||
+      submission.userId !== args.learnerId ||
+      !(await assignedStudent(ctx, teacher, args.learnerId, { asOf: submission.submittedAt }))
+    )
+      return unavailable;
+    const activity = await ctx.db.get("activities", submission.activityId);
+    const event = getBm2AccountingEquationEventActivity(submission.stableActivityId ?? "");
+    const data = submission.submissionData;
+    if (
+      !event?.canCreateApplicationEvidence ||
+      activity?.stableActivityId !== event.stableActivityId ||
+      data.activityId !== event.stableActivityId ||
+      data.mode !== event.mode ||
+      submission.masteryContractVersion !== "learning-evidence.v1" ||
+      !isBm2AccountingEquationEventStoredActivity(event, activity) ||
+      !isBm2AccountingEquationEventPublished()
+    )
+      return unavailable;
+
+    const lesson = await ctx.db
+      .query("lessons")
+      .withIndex("by_slug", (q) => q.eq("slug", BM2_ACCOUNTING_EQUATION_EVENT_LESSON_SLUG))
+      .unique();
+    if (!lesson) return unavailable;
+    const versions = await ctx.db
+      .query("lesson_versions")
+      .withIndex("by_lesson", (q) => q.eq("lessonId", lesson._id))
+      .order("desc")
+      .take(20);
+    const version = resolveLatestPublishedLessonVersion(versions);
+    if (version?.version !== BM2_ACCOUNTING_EQUATION_EVENT_LESSON_VERSION) return unavailable;
+    const phases = await ctx.db
+      .query("phase_versions")
+      .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", version._id))
+      .take(20);
+    const guided = phases.find((phase) => phase.phaseNumber === 3);
+    const independent = phases.find((phase) => phase.phaseNumber === 4);
+    if (!guided || !independent) return unavailable;
+    const sections = await ctx.db
+      .query("phase_sections")
+      .withIndex("by_phase_version", (q) => q.eq("phaseVersionId", independent._id))
+      .take(20);
+    if (
+      !sections.some(
+        (section) =>
+          section.sectionType === "activity" &&
+          section.content.activityId === activity._id &&
+          section.content.required === true,
+      )
+    )
+      return unavailable;
+    const progress = await ctx.db
+      .query("student_progress")
+      .withIndex("by_user_and_phase", (q) =>
+        q.eq("userId", args.learnerId).eq("phaseId", guided._id),
+      )
+      .unique();
+    if (
+      progress?.status !== "completed" ||
+      progress.completedAt === undefined ||
+      progress.completedAt > submission.submittedAt
+    )
+      return unavailable;
+
+    const approve = args.eventReview === "approve";
+    if (submission.gradedBy !== undefined)
+      return { accepted: approve && submission.gradedBy === teacher._id };
+    if (data.status === "returned") return { accepted: !approve };
+    if (data.status !== "graded" || data.parts.some((part) => part.revealStepsSeen))
+      return unavailable;
+    const latest = await ctx.db
+      .query("activity_submissions")
+      .withIndex("by_user_and_activity_and_attempt_ordinal", (q) =>
+        q.eq("userId", args.learnerId).eq("activityId", activity._id),
+      )
+      .order("desc")
+      .first();
+    if (latest?._id !== submission._id) return unavailable;
+
+    const grade = gradeAccountingEquationEventSubmission({
+      ...data,
+      status: "submitted",
+      parts: data.parts.map(({ partId, rawAnswer, hintsUsed }) => ({
+        partId,
+        rawAnswer,
+        hintsUsed,
+      })),
+    });
+    if (
+      grade.automaticScore !== submission.score ||
+      grade.automaticMaxScore !== submission.maxScore ||
+      (approve && grade.automaticScore !== grade.automaticMaxScore) ||
+      grade.parts.some((part) => {
+        const saved = data.parts.find((item) => item.partId === part.partId);
+        return (
+          saved?.score !== part.score ||
+          saved.maxScore !== part.maxScore ||
+          saved.isCorrect !== part.isCorrect
+        );
+      })
+    )
+      return unavailable;
+    const now = Date.now();
+    await ctx.db.patch("activity_submissions", submission._id, {
+      ...(approve ? { gradedBy: teacher._id } : {}),
+      gradedAt: now,
+      updatedAt: now,
+      feedback: approve
+        ? "Model and explanation approved."
+        : "Revise your model and explanation. Submit a new attempt.",
+      submissionData: {
+        ...data,
+        status: approve ? "graded" : "returned",
+        parts: data.parts.map((part) =>
+          approve && part.partId === grade.manualReview.partId
+            ? { ...part, isCorrect: true }
+            : part,
+        ),
+      },
+    });
+    return { accepted: true };
   },
 });

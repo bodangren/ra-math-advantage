@@ -214,6 +214,10 @@ describe("GET /api/teacher/ai-error-summary", () => {
 
     const response = await GET(buildRequest({ lessonId: "lesson_1", studentId: "student_1" }));
 
+    expect(mockFetchInternalQuery).toHaveBeenCalledWith(
+      "internal.teacher.getSubmissionDetail",
+      expect.objectContaining({ teacherId: "teacher_profile_1", lessonId: "lesson_1" }),
+    );
     expect(response.status).toBe(200);
     const payload = await response.json();
     expect(payload.studentName).toBe("Alice");

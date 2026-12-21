@@ -5,13 +5,14 @@ import { BM2_ACCOUNTING_EQUATION_EVENT_ACTIVITIES } from "@/lib/practice/account
 
 const requireStudent = vi.fn();
 const fetchMutation = vi.fn();
+const fetchQuery = vi.fn();
 
 vi.mock("@/lib/auth/server", () => ({
   requireActiveStudentRequestClaims: requireStudent,
 }));
 
 vi.mock("@/lib/convex/server", () => ({
-  fetchInternalQuery: vi.fn(),
+  fetchInternalQuery: fetchQuery,
   fetchInternalMutation: fetchMutation,
   internal: {
     apiRateLimits: { checkAndIncrementApiRateLimit: "rate-limit" },
@@ -60,6 +61,21 @@ describe("accounting equation event assessment route", () => {
       }
       throw new Error(`Unexpected mutation: ${name}`);
     });
+  });
+
+  it("requires the event writer when a physical activity ID is submitted", async () => {
+    fetchQuery.mockResolvedValueOnce({
+      id: "physical-id",
+      componentKey: "accounting-equation-event",
+    });
+    const body = {
+      ...workedAcknowledgement(),
+      activityId: "physical-id",
+      answers: { unverified: 1 },
+    };
+    const response = await POST(request(body));
+    expect(response.status).toBe(400);
+    expect(fetchMutation).not.toHaveBeenCalledWith("assessment-submit", expect.anything());
   });
 
   it("sends an empty Worked acknowledgement to the event writer before generic answer validation", async () => {

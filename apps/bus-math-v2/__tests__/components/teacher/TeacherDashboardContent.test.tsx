@@ -67,6 +67,10 @@ describe("TeacherDashboardContent", () => {
     );
 
     expect(screen.getByText(/Teacher Dashboard — demo_teacher/i)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Review pending workbooks" })).toHaveAttribute(
+      "href",
+      "/teacher/workbooks",
+    );
     expect(screen.getByText("Demo School")).toBeInTheDocument();
     expect(screen.getByText("1 active in the last 7 days")).toBeInTheDocument();
     expect(screen.getByText("0 students need attention")).toBeInTheDocument();

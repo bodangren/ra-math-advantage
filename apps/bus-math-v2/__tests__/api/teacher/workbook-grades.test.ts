@@ -35,6 +35,29 @@ describe("teacher workbook decisions", () => {
     expect(mutate).toHaveBeenCalledWith("grade", { ...approval, teacherId: "teacher" });
     expect(await response.json()).toMatchObject({ review: { score: 3, status: "final" } });
   });
+  it("accepts a correction by criterion and rejects ambiguous decisions", async () => {
+    const criteria = [{ id: "cost", points: 1, missingEvidence: false }];
+    const correction = {
+      attemptId: "attempt",
+      decision: "override",
+      expectedRevision: 2,
+      criteria,
+    };
+    for (const bad of [
+      { score: 1 },
+      { criteria: [] },
+      { criteria: [{ ...criteria[0], id: "" }] },
+      { expectedRevision: -1 },
+      { expectedRevision: 1.5 },
+      { decision: "approve" },
+    ]) {
+      expect((await submit({ ...correction, ...bad })).status).toBe(400);
+    }
+    expect(mutate).not.toHaveBeenCalled();
+    mutate.mockResolvedValue({ success: true, review: { status: "final", score: 1 } });
+    expect((await submit(correction)).status).toBe(200);
+    expect(mutate).toHaveBeenCalledWith("grade", { ...correction, teacherId: "teacher" });
+  });
   it("preserves access and review errors", async () => {
     auth.mockResolvedValueOnce(new Response(null, { status: 403 }));
     expect((await submit(approval)).status).toBe(403);

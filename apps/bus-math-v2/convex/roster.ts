@@ -1,5 +1,98 @@
-import type { Id } from "./_generated/dataModel";
-import type { MutationCtx } from "./_generated/server";
+import type { Doc, Id } from "./_generated/dataModel";
+import type { MutationCtx, QueryCtx } from "./_generated/server";
+
+export async function activeProfile(ctx: QueryCtx, id: Id<"profiles">) {
+  const [profile, credential] = await Promise.all([
+    ctx.db.get(id),
+    ctx.db
+      .query("auth_credentials")
+      .withIndex("by_profile", (q) => q.eq("profileId", id))
+      .unique(),
+  ]);
+  if (
+    !profile ||
+    profile.metadata?.isDeactivated ||
+    profile.metadata?.accountStatus === "deactivated" ||
+    credential?.isActive !== true ||
+    credential.role !== profile.role ||
+    credential.organizationId !== profile.organizationId
+  )
+    return null;
+  return profile;
+}
+
+export async function getAuthorizedTeacher(ctx: QueryCtx, id: Id<"profiles">) {
+  const profile = await activeProfile(ctx, id);
+  return profile?.role === "teacher" ? profile : null;
+}
+
+/** Use the first active enrollment when a teacher has the same student in two classes. */
+export async function assignedStudent(
+  ctx: QueryCtx,
+  teacher: Doc<"profiles">,
+  studentId: Id<"profiles">,
+  options: { reactivate?: boolean; asOf?: number } = {},
+) {
+  if (teacher.role !== "teacher") return null;
+  const student = options.reactivate
+    ? await ctx.db.get(studentId)
+    : await activeProfile(ctx, studentId);
+  if (student?.role !== "student" || student.organizationId !== teacher.organizationId) return null;
+  const enrollments = ctx.db
+    .query("class_enrollments")
+    .withIndex("by_student", (q) => q.eq("studentId", studentId));
+  let first: Doc<"class_enrollments"> | undefined;
+  for await (const row of enrollments) {
+    if (row.status !== "active" || row.enrolledAt > (options.asOf ?? Date.now())) continue;
+    const course = await ctx.db.get(row.classId);
+    if (
+      course &&
+      !course.archived &&
+      course.teacherId === teacher._id &&
+      (!first || first.enrolledAt > row.enrolledAt)
+    )
+      first = row;
+  }
+  return first ? { ...student, classId: first.classId, enrolledAt: first.enrolledAt } : null;
+}
+
+export type AssignedStudent = NonNullable<Awaited<ReturnType<typeof assignedStudent>>>;
+
+/** List students from the teacher's open classes. Exclude inactive and future memberships. */
+export async function listAssignedStudents(
+  ctx: QueryCtx,
+  teacher: Doc<"profiles">,
+  course?: Doc<"classes">,
+) {
+  if (teacher.role !== "teacher") return [];
+  const classes = course
+    ? [course]
+    : ctx.db.query("classes").withIndex("by_teacher", (q) => q.eq("teacherId", teacher._id));
+  const first = new Map<Id<"profiles">, Doc<"class_enrollments">>();
+  const now = Date.now();
+  for await (const cls of classes) {
+    if (cls.archived || cls.teacherId !== teacher._id) continue;
+    const enrollments = ctx.db
+      .query("class_enrollments")
+      .withIndex("by_class", (q) => q.eq("classId", cls._id));
+    for await (const row of enrollments) {
+      if (row.status !== "active" || row.enrolledAt > now) continue;
+      const existing = first.get(row.studentId);
+      if (!existing || existing.enrolledAt > row.enrolledAt) first.set(row.studentId, row);
+    }
+  }
+  const students = await Promise.all(
+    [...first.values()].map(async ({ studentId, classId, enrolledAt }) => {
+      const student = await activeProfile(ctx, studentId);
+      return student?.role === "student" && student.organizationId === teacher.organizationId
+        ? { ...student, classId, enrolledAt }
+        : null;
+    }),
+  );
+  return students
+    .filter((student) => student !== null)
+    .sort((a, b) => (a.displayName ?? a.username).localeCompare(b.displayName ?? b.username));
+}
 
 export async function profileByUsername(ctx: MutationCtx, username: string) {
   return ctx.db

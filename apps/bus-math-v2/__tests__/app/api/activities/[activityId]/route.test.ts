@@ -1,3 +1,5 @@
+import { accountingEquationEventPropsSchema } from "@/lib/schemas/accounting-equation-event.schema";
+import { convexToJson, jsonToConvex } from "convex/values";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { NextRequest } from "next/server";
 
@@ -80,6 +82,26 @@ describe("GET /api/activities/[activityId]", () => {
     expect(response.status).toBe(401);
   });
 
+  it("keeps the published loan explanation for students in the Worked example", async () => {
+    const { getBm2AccountingEquationEventProps, BM2_ACCOUNTING_EQUATION_EVENT_ACTIVITIES } =
+      await import("@/lib/practice/accounting-equation-event-activities");
+    const props = getBm2AccountingEquationEventProps(BM2_ACCOUNTING_EQUATION_EVENT_ACTIVITIES[0]);
+    mockFetchInternalQuery
+      .mockReset()
+      .mockResolvedValueOnce({ role: "student" })
+      .mockResolvedValueOnce({
+        ...fullActivity,
+        componentKey: "accounting-equation-event",
+        stableActivityId: props.activityId,
+        props: jsonToConvex(convexToJson(accountingEquationEventPropsSchema.parse(props))),
+      });
+    const response = await GET(
+      buildRequest("http://localhost/api/activities/id"),
+      buildContext("id"),
+    );
+    expect((await response.json()).props).toEqual(props);
+  });
+
   it("keeps workbook starter cells and hides private grading scenarios", async () => {
     const target = {
       cell: "C1",
@@ -130,6 +152,7 @@ describe("GET /api/activities/[activityId]", () => {
       "internal.activities.getActivityById",
       {
         activityId: "7a0bfc56-4b5a-4c41-a90e-0e5cc2e7319b",
+        userId: "profile_123",
       },
     );
   });

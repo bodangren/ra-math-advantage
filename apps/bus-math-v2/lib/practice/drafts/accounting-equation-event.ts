@@ -117,3 +117,49 @@ export const accountingEquationEventDrafts = {
   guided: guidedAccountingEquationEventDraft,
   independent: independentAccountingEquationEventDraft,
 } as const;
+
+export const BM2_ACCOUNTING_EQUATION_EVENT_NODE_ID = "math.bm2.skill.1.1.apply-accounting-equation";
+export const BM2_ACCOUNTING_EQUATION_EVENT_COMPONENT_KEY = "accounting-equation-event";
+export const BM2_ACCOUNTING_EQUATION_EVENT_LESSON_VERSION = 3;
+export const BM2_ACCOUNTING_EQUATION_EVENT_LESSON_SLUG = "unit-1-lesson-1";
+
+export const BM2_ACCOUNTING_EQUATION_EVENT_ACTIVITIES = [
+  {
+    stableActivityId: "unit-1-lesson-1-accounting-equation-event-worked",
+    mode: "worked_example",
+    canCreateApplicationEvidence: false,
+  },
+  {
+    stableActivityId: "unit-1-lesson-1-accounting-equation-event-guided",
+    mode: "guided_practice",
+    canCreateApplicationEvidence: false,
+  },
+  {
+    stableActivityId: "unit-1-lesson-1-accounting-equation-event-independent",
+    mode: "independent_practice",
+    canCreateApplicationEvidence: true,
+  },
+] as const;
+
+export type Bm2AccountingEquationEventActivity =
+  (typeof BM2_ACCOUNTING_EQUATION_EVENT_ACTIVITIES)[number];
+
+export function getBm2AccountingEquationEventActivity(
+  stableActivityId: string,
+): Bm2AccountingEquationEventActivity | null {
+  return (
+    BM2_ACCOUNTING_EQUATION_EVENT_ACTIVITIES.find(
+      (activity) => activity.stableActivityId === stableActivityId,
+    ) ?? null
+  );
+}
+
+export function getBm2AccountingEquationEventProps(activity: Bm2AccountingEquationEventActivity) {
+  const draft =
+    activity.mode === "worked_example"
+      ? accountingEquationEventDrafts.worked
+      : activity.mode === "guided_practice"
+        ? accountingEquationEventDrafts.guided
+        : accountingEquationEventDrafts.independent;
+  return { ...draft, activityId: activity.stableActivityId };
+}

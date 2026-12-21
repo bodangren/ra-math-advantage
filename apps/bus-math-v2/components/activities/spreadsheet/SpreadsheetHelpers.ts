@@ -74,33 +74,7 @@ export function coordinatesToA1(row: number, col: number): string {
   return colString + (row + 1);
 }
 
-// Convert A1 notation to coordinates
-
-/**
- * Converts an A1-notation cell reference to zero-based row and
- * column indices.
- *
- * @param a1 - Cell reference in A1 notation (e.g. "B3")
- * @returns An object with zero-based `row` and `col`
- * @throws {Error} If the input is not valid A1 notation
- */
-export function a1ToCoordinates(a1: string): { row: number; col: number } {
-  const match = a1.match(/^([A-Z]+)([0-9]+)$/);
-  if (!match) throw new Error("Invalid A1 notation");
-
-  const colString = match[1];
-  const rowString = match[2];
-
-  let col = 0;
-  for (let i = 0; i < colString.length; i++) {
-    col = col * 26 + (colString.charCodeAt(i) - 64);
-  }
-  col -= 1; // Convert to 0-based
-
-  const row = parseInt(rowString) - 1; // Convert to 0-based
-
-  return { row, col };
-}
+export { a1ToCoordinates } from "@/lib/activities/cell-address";
 
 // Create empty spreadsheet data
 

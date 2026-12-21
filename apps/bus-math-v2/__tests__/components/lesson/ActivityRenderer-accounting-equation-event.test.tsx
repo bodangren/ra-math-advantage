@@ -150,6 +150,45 @@ describe("ActivityRenderer accounting equation event integration", () => {
     expect(mockFetch.mock.calls[2]).toEqual(mockFetch.mock.calls[1]);
   });
 
+  it("shows a prior teacher decision and the specific calculation to correct", async () => {
+    mockFetch.mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({
+        ...activity("independent"),
+        eventReview: {
+          score: 15,
+          maxScore: 16,
+          feedback: "Submit a new attempt.",
+          missedParts: ["Ending assets"],
+        },
+      }),
+    });
+    render(<ActivityRenderer activityId="physical-id" lessonId="lesson-1" phaseNumber={4} />);
+    expect(await screen.findByText("Submit a new attempt.")).toBeVisible();
+    expect(screen.getByText("Check these answers. Ending assets")).toBeVisible();
+  });
+  it("loads the physical row and saves the Worked acknowledgement with its stable key", async () => {
+    const row = activity("worked");
+    const stableActivityId = "unit-1-lesson-1-accounting-equation-event-worked";
+    mockFetch
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          ...row,
+          id: "physical-id",
+          stableActivityId,
+          props: { ...row.props, activityId: stableActivityId },
+        }),
+      })
+      .mockResolvedValueOnce({ ok: true, json: async () => ({ acknowledged: true }) });
+    render(<ActivityRenderer activityId="physical-id" lessonId="lesson-1" phaseNumber={2} />);
+    fireEvent.click(await screen.findByRole("button", { name: "Continue" }));
+    await waitFor(() => expect(mockCompletePhase).toHaveBeenCalledOnce());
+    expect(JSON.parse(mockFetch.mock.calls[1]![1].body)).toMatchObject({
+      activityId: stableActivityId,
+    });
+  });
+
   it("persists a Worked acknowledgement without showing a score", async () => {
     mockFetch
       .mockResolvedValueOnce({ ok: true, json: async () => activity("worked") })

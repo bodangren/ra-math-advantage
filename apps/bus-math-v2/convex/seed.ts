@@ -23,6 +23,7 @@ import {
   type PublishedCurriculumLesson,
   type PublishedSection,
 } from "../lib/curriculum/published-manifest";
+import { getBm2AccountingEquationEventActivity } from "../lib/practice/drafts/accounting-equation-event";
 import { BM2_LEARNING_EVIDENCE_PILOT } from "../lib/learning-evidence/bm2-pilot";
 import { resolveLatestPublishedLessonVersion } from "../lib/progress/published-curriculum";
 import capabilityGraph from "../curriculum/skill-graph/nodes.json";
@@ -157,13 +158,16 @@ async function ensureActivity(
   }
 
   const pilotSource = BM2_LEARNING_EVIDENCE_PILOT.mappings[0].source;
-  const isPilot = activity.key === pilotSource.activityKey;
+  const event = getBm2AccountingEquationEventActivity(activity.key);
+  const isPilot = activity.key === pilotSource.activityKey || event !== null;
   const isProject =
     activity.componentKey === "spreadsheet-evaluator" &&
     activity.props.teacherReview === true &&
     activity.props.templateId === activity.key &&
     activity.key.endsWith("-project-evidence");
-  const stableActivityId = isPilot ? pilotSource.activityId : isProject ? activity.key : undefined;
+  const stableActivityId =
+    event?.stableActivityId ??
+    (isPilot ? pilotSource.activityId : isProject ? activity.key : undefined);
   let existing =
     (stableActivityId === undefined
       ? undefined
@@ -177,7 +181,7 @@ async function ensureActivity(
 
   if (
     existing &&
-    (isProject || referencedActivityIds.has(existing._id)) &&
+    (event || isProject || referencedActivityIds.has(existing._id)) &&
     canonicalContent([
       existing.componentKey,
       existing.displayName,
@@ -599,6 +603,7 @@ async function repairPublishedActivityPropsHandler(ctx: MutationCtx) {
 
         // Workbook changes require a new version. Preserve prior attempts and journal responses.
         if (
+          getBm2AccountingEquationEventActivity(plannedActivity.key) ||
           activityRow.props.teacherReview === true ||
           plannedActivity.props.teacherReview === true
         )

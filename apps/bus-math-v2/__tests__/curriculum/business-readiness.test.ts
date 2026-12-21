@@ -76,7 +76,7 @@ describe("Curriculum readiness simulation with the shared knowledge space engine
         /artifact described in the lesson|Goal Seek|Excel Tables/,
       );
       const mapped = activities.filter((a) => a.nodeId === node.id);
-      if (node.kind !== "skill" || lesson.slug === "unit-1-lesson-1") {
+      if (node.kind !== "skill") {
         expect(mapped).toHaveLength(0);
         continue;
       }
@@ -94,10 +94,10 @@ describe("Curriculum readiness simulation with the shared knowledge space engine
         );
       }
       expect(mapped.map((a) => a.mode).sort()).toEqual([
-        "assessment",
+        independent.componentKey === "accounting-equation-event" ? "worked_example" : "assessment",
         "guided_practice",
         "independent_practice",
-      ]);
+      ].sort());
     }
   });
 });

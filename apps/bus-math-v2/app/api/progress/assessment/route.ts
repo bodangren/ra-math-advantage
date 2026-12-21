@@ -205,6 +205,9 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Activity not found" }, { status: 404 });
     }
 
+    if (activityRecord.componentKey === "accounting-equation-event") {
+      return buildBadRequest("Use the event activity to submit this response.");
+    }
     if (activityRecord.componentKey === "spreadsheet-evaluator") {
       return buildBadRequest("Use the workbook to submit this activity.");
     }

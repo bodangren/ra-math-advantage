@@ -1,10 +1,12 @@
+import { activeProfile } from "./roster";
+import { a1ToCoordinates } from "../lib/activities/cell-address";
 import type { Doc, Id } from "./_generated/dataModel";
 import type { QueryCtx } from "./_generated/server";
 
 type Workbook = NonNullable<Doc<"spreadsheet_submission_attempts">["workbook"]>;
 
 async function* eligibleEnrollments(ctx: QueryCtx, studentId: Id<"profiles">) {
-  const student = await ctx.db.get(studentId);
+  const student = await activeProfile(ctx, studentId);
   if (student?.role !== "student") return;
   const enrollments = ctx.db
     .query("class_enrollments")
@@ -13,7 +15,7 @@ async function* eligibleEnrollments(ctx: QueryCtx, studentId: Id<"profiles">) {
     if (enrollment.status !== "active") continue;
     const course = await ctx.db.get(enrollment.classId);
     if (!course || course.archived) continue;
-    const teacher = await ctx.db.get(course.teacherId);
+    const teacher = await activeProfile(ctx, course.teacherId);
     if (teacher?.role === "teacher" && teacher.organizationId === student.organizationId)
       yield { teacherId: teacher._id, start: enrollment.enrolledAt };
   }
@@ -54,10 +56,20 @@ export function workbookSummary(workbook: Workbook, score?: number) {
     : { status: "pending" as const, maxScore };
 }
 
-export function teacherWorkbookReview(workbook: Workbook, score?: number) {
+export function teacherWorkbookReview(
+  workbook: Workbook,
+  score: number | undefined,
+  data: WorkbookData,
+) {
   const { rubric, criteria } = workbook;
   return {
     ...workbookSummary(workbook, score),
+    revision: workbook.revision ?? 0,
+    finalCriteria: workbook.finalCriteria,
+    missingCells: [...new Set(rubric.flatMap((rule) => rule.cells))].filter((address) => {
+      const { row, col } = a1ToCoordinates(address);
+      return String(data[row]?.[col]?.value ?? "").trim() === "";
+    }),
     rubric,
     sheets: workbook.sheets,
     preliminary: criteria && {
@@ -65,6 +77,28 @@ export function teacherWorkbookReview(workbook: Workbook, score?: number) {
       score: criteria.reduce((sum, item) => sum + item.points, 0),
     },
   };
+}
+
+export function scoreWorkbookCriteria(
+  review: ReturnType<typeof teacherWorkbookReview>,
+  criteria: Workbook["finalCriteria"],
+) {
+  if (!criteria || !criteria.length || criteria.length !== review.rubric.length) return null;
+  const byId = new Map(criteria.map((criterion) => [criterion.id, criterion]));
+  const result: NonNullable<Workbook["finalCriteria"]> = [];
+  for (const rule of review.rubric) {
+    const item = byId.get(rule.id);
+    if (!item || !Number.isFinite(item.points) || item.points < 0 || item.points > rule.points)
+      return null;
+    result.push({
+      id: item.id,
+      points: item.points,
+      missingEvidence:
+        item.missingEvidence || rule.cells.some((cell) => review.missingCells.includes(cell)),
+    });
+    byId.delete(rule.id);
+  }
+  return result;
 }
 
 type WorkbookData = Doc<"spreadsheet_submission_attempts">["spreadsheetData"];

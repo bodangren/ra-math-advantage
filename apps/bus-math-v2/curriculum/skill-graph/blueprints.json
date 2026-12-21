@@ -6,29 +6,119 @@
       "alignmentNodeIds": [
         "ACC-1.1"
       ],
-      "rendererKey": "notebook-organizer",
-      "rendererModeMap": {},
+      "rendererKey": "accounting-equation-event",
+      "rendererModeMap": {
+        "workedExample": "accounting-equation-event",
+        "guidedPractice": "accounting-equation-event",
+        "independentPractice": "accounting-equation-event"
+      },
       "reviewStatus": "reviewed",
       "metadata": {
         "course": "bm2",
         "lessonSlug": "unit-1-lesson-1",
-        "activityIds": [],
-        "lessonVersion": 2
+        "activityIds": [
+          "unit-1-lesson-1-accounting-equation-event-worked",
+          "unit-1-lesson-1-accounting-equation-event-guided",
+          "unit-1-lesson-1-accounting-equation-event-independent"
+        ],
+        "lessonVersion": 3
       },
       "workedExampleSpec": {
         "prompt": "Identify how a simple business event affects the accounting equation",
         "givens": [
-          "Introduce the fundamental accounting equation and explore why financial balance is the cornerstone of every business."
+          "TechStart borrows 3000 from a bank. The cash enters the business."
         ],
         "target": {
-          "objective": "Define Assets, Liabilities, and Equity in plain language"
+          "objective": "Identify how one event changes assets, liabilities and equity."
         },
         "steps": [
           {
-            "description": "## The Three Building Blocks\n\nEvery dollar in a business belongs to one of three categories:\n\n**Assets (A)** \u2014 Things the business *owns* or controls that have value.\n- TechStart examples: Cash in the bank, laptops, accounts receivable (money clients owe you)\n\n**Liabilities (L)** \u2014 Things the business *owes* to others.\n- TechStart examples: Bank loan, unpaid internet bill, credit card balance\n\n**Equity (E)** \u2014 The owner's stake in the business. What's left over after paying all debts.\n- TechStart examples: Sarah's original investment, profits kept in the business\n\n**The rule that never breaks:**\n\n> **Assets = Liabilities + Equity**\n> (What you own) = (What you owe) + (Owner's share)\n\nThink of it this way: everything TechStart owns was paid for either by borrowing money (Liabilities) or by Sarah's own contributions (Equity). There is no third option. This is why the equation *always* balances."
+            "description": "After the $3,000 loan, assets are 5000 + 3000 = 8000. Liabilities are 0 + 3000 = 3000. Equity stays at 5000. Check that 8000 \u2212 3000 \u2212 5000 = 0."
+          },
+          {
+            "description": "8000 = 3000 + 5000"
           }
         ],
-        "explanation": "## The Three Building Blocks\n\nEvery dollar in a business belongs to one of three categories:\n\n**Assets (A)** \u2014 Things the business *owns* or controls that have value.\n- TechStart examples: Cash in the bank, laptops, accounts receivable (money clients owe you)\n\n**Liabilities (L)** \u2014 Things the business *owes* to others.\n- TechStart examples: Bank loan, unpaid internet bill, credit card balance\n\n**Equity (E)** \u2014 The owner's stake in the business. What's left over after paying all debts.\n- TechStart examples: Sarah's original investment, profits kept in the business\n\n**The rule that never breaks:**\n\n> **Assets = Liabilities + Equity**\n> (What you own) = (What you owe) + (Owner's share)\n\nThink of it this way: everything TechStart owns was paid for either by borrowing money (Liabilities) or by Sarah's own contributions (Equity). There is no third option. This is why the equation *always* balances."
+        "explanation": "## Check both sides of the equation\n\nAssets (A) are resources the business controls. Liabilities (L) are debts. Equity (E) is the owner\u2019s share. Use **A = L + E**.\n\nSarah starts TechStart with $5,000 in cash. The business owes nothing. The starting equation is **5000 = 0 + 5000**. A bank loan adds cash and debt. It does not change Sarah\u2019s share. An exchange of two assets can leave both totals unchanged.\n\nAfter the $3,000 loan, assets are 5000 + 3000 = 8000. Liabilities are 0 + 3000 = 3000. Equity stays at 5000. Check that 8000 \u2212 3000 \u2212 5000 = 0.",
+        "rendererProps": {
+          "activityId": "unit-1-lesson-1-accounting-equation-event-worked"
+        }
+      },
+      "guidedPracticeSpec": {
+        "scaffoldedPrompt": "Treat each purchase as a separate case. Classify each account. Select the direction of each change. Enter the amounts and the new totals. Subtract liabilities and equity from assets. Explain why the two purchases affect total assets differently. Select **Use hint** for help.",
+        "stepPrompts": [
+          "TechStart buys a 2000 laptop with cash.",
+          "TechStart buys the same laptop on credit."
+        ],
+        "hints": [
+          "Identify how TechStart pays for the laptop.",
+          "Cash decreases. Equipment increases by the same amount.",
+          "An exchange between two assets does not change total Assets.",
+          "Identify what TechStart receives and what it now owes.",
+          "Equipment and Liabilities increase by the same amount.",
+          "Add 2000 to Assets and Liabilities. Equity does not change."
+        ],
+        "checksPerStep": [
+          {
+            "check": "cash_purchase.equation_difference"
+          },
+          {
+            "check": "credit_purchase.equation_difference"
+          }
+        ],
+        "revealPolicy": "one_at_a_time",
+        "rendererProps": {
+          "activityId": "unit-1-lesson-1-accounting-equation-event-guided"
+        }
+      },
+      "independentPracticeSpec": {
+        "variantParameters": {},
+        "answerSchema": {
+          "activityId": "unit-1-lesson-1-accounting-equation-event-independent",
+          "teacherReview": true,
+          "manualPartId": "explanation"
+        },
+        "gradingRules": [
+          {
+            "partId": "owner_investment.account_categories",
+            "ruleType": "custom",
+            "maxScore": 4
+          },
+          {
+            "partId": "owner_investment.account_effects",
+            "ruleType": "custom",
+            "maxScore": 4
+          },
+          {
+            "partId": "owner_investment.account_amounts",
+            "ruleType": "custom",
+            "maxScore": 4
+          },
+          {
+            "partId": "owner_investment.ending_assets",
+            "ruleType": "exact_match",
+            "maxScore": 1
+          },
+          {
+            "partId": "owner_investment.ending_liabilities",
+            "ruleType": "exact_match",
+            "maxScore": 1
+          },
+          {
+            "partId": "owner_investment.ending_equity",
+            "ruleType": "exact_match",
+            "maxScore": 1
+          },
+          {
+            "partId": "owner_investment.equation_difference",
+            "ruleType": "exact_match",
+            "maxScore": 1
+          }
+        ],
+        "replayPolicy": "any_seed",
+        "rendererProps": {
+          "activityId": "unit-1-lesson-1-accounting-equation-event-independent"
+        }
       }
     },
     {

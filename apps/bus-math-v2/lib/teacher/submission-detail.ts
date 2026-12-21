@@ -36,6 +36,9 @@ export interface WorkbookReview {
   maxScore: number;
   score?: number;
   decision?: "approve" | "override";
+  revision?: number;
+  finalCriteria?: Array<{ id: string; points: number; missingEvidence: boolean }>;
+  missingCells?: string[];
   rubric: NonNullable<SpreadsheetEvaluatorActivityProps["rubric"]>;
   preliminary?: {
     score: number;

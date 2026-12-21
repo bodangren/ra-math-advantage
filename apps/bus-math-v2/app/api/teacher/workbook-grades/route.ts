@@ -5,9 +5,26 @@ import { requireActiveTeacherRequestClaims } from "@/lib/auth/server";
 import { fetchInternalMutation, internal } from "@/lib/convex/server";
 
 const attemptId = z.string().trim().min(1);
-const decisionSchema = z.discriminatedUnion("decision", [
-  z.strictObject({ attemptId, decision: z.literal("approve") }),
-  z.strictObject({ attemptId, decision: z.literal("override"), score: z.number().nonnegative() }),
+const expectedRevision = z.number().int().nonnegative().optional();
+const criterion = z.strictObject({
+  id: z.string().trim().min(1),
+  points: z.number().nonnegative(),
+  missingEvidence: z.boolean(),
+});
+const decisionSchema = z.union([
+  z.strictObject({ attemptId, expectedRevision, decision: z.literal("approve") }),
+  z.strictObject({
+    attemptId,
+    expectedRevision,
+    decision: z.literal("override"),
+    score: z.number().nonnegative(),
+  }),
+  z.strictObject({
+    attemptId,
+    expectedRevision,
+    decision: z.literal("override"),
+    criteria: z.array(criterion).min(1),
+  }),
 ]);
 
 export async function POST(request: Request) {
@@ -35,10 +52,7 @@ export async function POST(request: Request) {
         { status: 409 },
       );
     if (result.error)
-      return NextResponse.json(
-        { error: "This attempt already has a grade. Reload the review." },
-        { status: 409 },
-      );
+      return NextResponse.json({ error: "The grade changed. Reload the review." }, { status: 409 });
     return NextResponse.json(result);
   } catch {
     return NextResponse.json({ error: "The app could not save this grade." }, { status: 500 });

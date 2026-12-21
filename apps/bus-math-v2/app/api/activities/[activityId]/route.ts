@@ -1,6 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireActiveRequestSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
+import {
+  getBm2AccountingEquationEventActivity,
+  isBm2AccountingEquationEventStoredActivity,
+  isBm2AccountingEquationEventPublished,
+} from "@/lib/practice/accounting-equation-event-activities";
 import type { Id } from "@/convex/_generated/dataModel";
 
 /**
@@ -42,10 +47,24 @@ export async function GET(
 
     const activity = await fetchInternalQuery(internal.activities.getActivityById, {
       activityId: activityId as Id<"activities">,
+      ...(profile.role === "student" ? { userId } : {}),
     });
 
     if (!activity) {
       return NextResponse.json({ error: "Activity not found" }, { status: 404 });
+    }
+
+    if (activity.componentKey === "accounting-equation-event") {
+      const event = getBm2AccountingEquationEventActivity(activity.stableActivityId ?? "");
+      if (
+        !event ||
+        !isBm2AccountingEquationEventStoredActivity(event, activity) ||
+        !isBm2AccountingEquationEventPublished()
+      ) {
+        return NextResponse.json({ error: "Activity not found" }, { status: 404 });
+      }
+      // Exact public props include the Worked explanation. Practice answers stay on the server.
+      return NextResponse.json({ ...activity, gradingConfig: null });
     }
 
     const responsePayload =

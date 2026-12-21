@@ -62,7 +62,7 @@ export async function GET(request: Request) {
 
     const summary = await fetchInternalQuery(internal.teacher.getLessonErrorSummary, {
       lessonId: lessonId as Id<"lessons">,
-      teacherOrgId: teacher.organizationId,
+      teacherId: userId,
     });
 
     if (!summary) {

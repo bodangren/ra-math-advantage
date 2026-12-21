@@ -62,6 +62,6 @@ describe('Business Math capability and evidence graph', () => {
     ]));
     expect(activities.filter((activity: { stableActivityId: string }) => (
       lessonOneActivityIds.includes(activity.stableActivityId)
-    ))).toEqual([]);
+    )).map((row: { rendererKey: string }) => row.rendererKey)).toEqual(Array(3).fill('accounting-equation-event'));
   });
 });

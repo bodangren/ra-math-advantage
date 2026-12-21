@@ -28,8 +28,34 @@ export function WorkbookGradeReview({
   const [scoreInput, setScoreInput] = useState("");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
-  const [saved, setSaved] = useState<Pick<WorkbookReview, "status" | "score" | "decision">>();
-  const decision = review.status === "final" ? review : saved;
+  const [saved, setSaved] = useState<WorkbookReview>();
+  const [correctingRevision, setCorrectingRevision] = useState<number>();
+  const [edits, setEdits] = useState<
+    Record<string, { points?: string; missingEvidence?: boolean }>
+  >({});
+  const decision =
+    review.status === "final" && (review.revision ?? 0) >= (saved?.revision ?? 0) ? review : saved;
+  const correcting = correctingRevision !== undefined;
+  const editing = !decision || correcting;
+  const entries = review.rubric.map((rule) => {
+    const proposed = review.preliminary?.criteria.find((item) => item.id === rule.id);
+    const final = decision?.finalCriteria?.find((item) => item.id === rule.id);
+    const blanks = rule.cells.filter((cell) => review.missingCells?.includes(cell));
+    const points = edits[rule.id]?.points ?? String(final?.points ?? proposed?.points ?? "");
+    const missingEvidence =
+      blanks.length > 0 ||
+      (edits[rule.id]?.missingEvidence ??
+        final?.missingEvidence ??
+        proposed?.missingEvidence ??
+        false);
+    const valid =
+      points !== "" &&
+      Number.isFinite(Number(points)) &&
+      Number(points) >= 0 &&
+      Number(points) <= rule.points;
+    return { rule, proposed, final, blanks, points, missingEvidence, valid };
+  });
+  const validCriteria = entries.length > 0 && entries.every((item) => item.valid);
   const score = Number(scoreInput);
   const validScore =
     scoreInput.trim() !== "" && Number.isFinite(score) && score >= 0 && score <= review.maxScore;
@@ -60,8 +86,21 @@ export function WorkbookGradeReview({
     return address;
   }
 
-  async function save(action: "approve" | "override") {
-    if (saving || decision || (action === "override" && !validScore)) return;
+  function closeEditor() {
+    setCorrectingRevision(undefined);
+    setEdits({});
+    setScoreInput("");
+    setError("");
+  }
+
+  async function save(action: "approve" | "override" | "criteria") {
+    if (
+      saving ||
+      !editing ||
+      (action === "override" && !validScore) ||
+      (action === "criteria" && !validCriteria)
+    )
+      return;
     setSaving(true);
     setError("");
     try {
@@ -70,8 +109,17 @@ export function WorkbookGradeReview({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           attemptId,
-          decision: action,
-          ...(action === "override" ? { score } : {}),
+          decision: action === "approve" ? "approve" : "override",
+          expectedRevision: correctingRevision,
+          score: action === "override" ? score : undefined,
+          criteria:
+            action === "criteria"
+              ? entries.map(({ rule, points, missingEvidence }) => ({
+                  id: rule.id,
+                  points: Number(points),
+                  missingEvidence,
+                }))
+              : undefined,
         }),
       });
       const result = await response.json();
@@ -79,6 +127,7 @@ export function WorkbookGradeReview({
         throw new Error(result.error ?? "The app could not confirm this grade.");
       }
       setSaved(result.review);
+      closeEditor();
       onGradeSaved();
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "The app could not confirm this grade.");
@@ -146,9 +195,13 @@ export function WorkbookGradeReview({
             ? `Preliminary grade ${review.preliminary.score} / ${review.maxScore}`
             : "No preliminary grade is available."}
         </p>
+        {decision && !correcting && (
+          <Button variant="outline" onClick={() => setCorrectingRevision(decision.revision ?? 0)}>
+            Correct grade
+          </Button>
+        )}
         <ul className="divide-y rounded-md border">
-          {review.rubric.map((rule) => {
-            const criterion = review.preliminary?.criteria.find((item) => item.id === rule.id);
+          {entries.map(({ rule, proposed: criterion, final, blanks, points, missingEvidence }) => {
             return (
               <li key={rule.id} className="space-y-1 p-3 text-sm">
                 <p className="font-medium">{rule.description}</p>
@@ -167,13 +220,66 @@ export function WorkbookGradeReview({
                     )}
                   </>
                 )}
+                {blanks.length > 0 && (
+                  <p className="font-semibold text-destructive">
+                    Blank cells {blanks.map(displayAddress).join(", ")}
+                  </p>
+                )}
+                {final && (
+                  <>
+                    <p className="font-semibold">
+                      Final points {final.points} / {rule.points}
+                    </p>
+                    {final.missingEvidence && (
+                      <p className="text-destructive">
+                        The teacher marked the evidence as missing.
+                      </p>
+                    )}
+                  </>
+                )}
+                {editing && (
+                  <div className="flex flex-wrap items-center gap-3 pt-2">
+                    <label className="flex items-center gap-2">
+                      Points <span className="sr-only">for {rule.description}</span>
+                      <Input
+                        type="number"
+                        className="w-24 font-mono"
+                        min={0}
+                        max={rule.points}
+                        step="any"
+                        value={points}
+                        disabled={saving}
+                        onChange={(event) =>
+                          setEdits({
+                            ...edits,
+                            [rule.id]: { ...edits[rule.id], points: event.target.value },
+                          })
+                        }
+                      />
+                    </label>
+                    <label className="flex items-center gap-2">
+                      <input
+                        type="checkbox"
+                        checked={missingEvidence}
+                        disabled={saving || blanks.length > 0}
+                        onChange={(event) =>
+                          setEdits({
+                            ...edits,
+                            [rule.id]: { ...edits[rule.id], missingEvidence: event.target.checked },
+                          })
+                        }
+                      />
+                      Mark missing evidence <span className="sr-only">for {rule.description}</span>
+                    </label>
+                  </div>
+                )}
               </li>
             );
           })}
         </ul>
       </div>
       <div className="space-y-3 rounded-md border border-primary/40 p-3">
-        {decision ? (
+        {decision && (
           <div role="status">
             <p className="font-semibold">
               Final grade {decision.score} / {review.maxScore}
@@ -184,14 +290,34 @@ export function WorkbookGradeReview({
                 : "Teacher entered the final grade."}
             </p>
           </div>
-        ) : (
+        )}
+        {editing && (
           <>
-            <p className="font-semibold">Pending teacher review</p>
-            {review.preliminary && (
-              <Button disabled={saving} onClick={() => void save("approve")}>
+            <p className="font-semibold">
+              {correcting ? "Correct this grade" : "Pending teacher review"}
+            </p>
+            {review.preliminary && !correcting && (
+              <Button
+                disabled={saving || Object.keys(edits).length > 0}
+                onClick={() => void save("approve")}
+              >
                 Approve preliminary grade
               </Button>
             )}
+            <div className="flex flex-wrap items-center gap-2">
+              <Button disabled={saving || !validCriteria} onClick={() => void save("criteria")}>
+                Save criterion scores
+              </Button>
+              <span className="text-sm" aria-live="polite">
+                {validCriteria
+                  ? `Total ${entries.reduce((total, item) => total + Number(item.points), 0)} / ${review.maxScore}`
+                  : "Enter a valid score for each criterion."}
+              </span>
+            </div>
+            <p className="text-sm">
+              You can also save only a total. This removes any final criterion scores. A total gives
+              no skill credit.
+            </p>
             <div className="flex flex-wrap items-end gap-2">
               <div>
                 <label className="block text-sm font-medium" htmlFor={inputId}>
@@ -221,13 +347,24 @@ export function WorkbookGradeReview({
                 Save teacher grade
               </Button>
             </div>
+            {correcting && (
+              <Button variant="outline" disabled={saving} onClick={closeEditor}>
+                Cancel correction
+              </Button>
+            )}
             {saving && <p role="status">Saving grade…</p>}
             {error && (
               <div>
                 <p role="alert" className="text-sm text-destructive">
                   {error}
                 </p>
-                <Button variant="outline" onClick={onReload}>
+                <Button
+                  variant="outline"
+                  onClick={() => {
+                    closeEditor();
+                    onReload();
+                  }}
+                >
                   Reload review
                 </Button>
               </div>

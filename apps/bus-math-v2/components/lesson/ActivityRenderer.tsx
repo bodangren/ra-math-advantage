@@ -80,7 +80,13 @@ export function ActivityRenderer({
   const [pendingSubmission, setPendingSubmission] = useState<ActivitySubmissionPayload | null>(
     null,
   );
-  const [activity, setActivity] = useState<Activity | null>(null);
+  const [activity, setActivity] = useState<
+    | (Activity & {
+        stableActivityId?: string;
+        eventReview?: { score: number; maxScore: number; feedback: string; missedParts: string[] };
+      })
+    | null
+  >(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [submissionResult, setSubmissionResult] = useState<AssessmentResponse | null>(null);
@@ -166,8 +172,10 @@ export function ActivityRenderer({
       const canonicalSubmission = payload;
       const answers = canonicalSubmission.answers;
       const isAccountingEquationEvent = activity.componentKey === ACCOUNTING_EQUATION_EVENT_KEY;
+      const eventId = activity.stableActivityId ?? activityId;
+      if (isAccountingEquationEvent && canonicalSubmission.activityId !== eventId) return false;
       const isWorkedAcknowledgement =
-        isAccountingEquationEvent && isWorkedEventAcknowledgement(canonicalSubmission, activityId);
+        isAccountingEquationEvent && isWorkedEventAcknowledgement(canonicalSubmission, eventId);
       if (
         !isWorkedAcknowledgement &&
         (!answers ||
@@ -323,6 +331,19 @@ export function ActivityRenderer({
         )}
       </CardHeader>
       <CardContent className="space-y-4">
+        {isAccountingEquationEvent && activity.eventReview && !submissionResult && (
+          <Alert>
+            <AlertTitle>
+              Last attempt · {activity.eventReview.score}/{activity.eventReview.maxScore}
+            </AlertTitle>
+            <AlertDescription>
+              <p>{activity.eventReview.feedback}</p>
+              {activity.eventReview.missedParts.length > 0 && (
+                <p>Check these answers. {activity.eventReview.missedParts.join(", ")}</p>
+              )}
+            </AlertDescription>
+          </Alert>
+        )}
         <Suspense fallback={<p role="status">Loading activity...</p>}>
           {createElement(
             activityComponent,

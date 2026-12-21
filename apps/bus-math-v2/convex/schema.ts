@@ -5,6 +5,7 @@ import {
   spreadsheetDataValidator,
   validationResultValidator,
   workbookCriteria,
+  workbookFinalCriteria,
   workbookDecision,
   workbookRubric,
 } from "./spreadsheet_validators";
@@ -398,9 +399,13 @@ export default defineSchema({
       v.object({
         submissionId: v.id("activity_submissions"),
         rubric: workbookRubric,
+        instructions: v.optional(v.string()),
+        retryRequestedAt: v.optional(v.number()),
         sheets: v.optional(v.array(v.object({ name: v.string(), rows: v.number() }))),
         criteria: v.optional(workbookCriteria),
         decision: v.optional(workbookDecision),
+        finalCriteria: v.optional(workbookFinalCriteria),
+        revision: v.optional(v.number()),
       }),
     ),
     aiFeedback: v.optional(
@@ -422,6 +427,7 @@ export default defineSchema({
     .index("by_student", ["studentId"])
     .index("by_activity", ["activityId"])
     .index("by_student_and_activity", ["studentId", "activityId"])
+    .index("by_student_and_decision", ["studentId", "workbook.decision", "submittedAt"])
     .index("by_student_activity_attempt", ["studentId", "activityId", "attemptNumber"]),
 
   activity_completions: defineTable({

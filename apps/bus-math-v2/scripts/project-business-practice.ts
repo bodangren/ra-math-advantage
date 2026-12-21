@@ -1,5 +1,9 @@
 /** Rebuild the Business Math review documents from the published lesson activities. */
 import { writeFileSync } from "node:fs";
+import {
+  BM2_ACCOUNTING_EQUATION_EVENT_NODE_ID,
+  type AccountingEquationEventCase,
+} from "../lib/practice/drafts/accounting-equation-event";
 import { nodes } from "../curriculum/skill-graph/nodes.json";
 import {
   buildPublishedCurriculumManifest,
@@ -37,7 +41,7 @@ const blueprints = nodes.map((node) => {
       lessonVersion: lesson.version.version,
     },
   };
-  // Project stages, assessments and the gated event pilot are not individual skill evidence.
+  // Project stages and assessments are not individual skill evidence.
   if (node.kind !== "skill") return { ...base, rendererKey: "spreadsheet-evaluator" };
   const explanation = text("instruction");
   const model = phase("instruction").sections.find((s) => s.content.variant === "example");
@@ -48,9 +52,12 @@ const blueprints = nodes.map((node) => {
     steps: [{ description: model ? String(model.content.content) : explanation }],
     explanation,
   };
-  if (lesson.slug === "unit-1-lesson-1") return { ...base, workedExampleSpec };
-  for (const mode of ["guided_practice", "independent_practice", "assessment"] as const) {
-    const item = activity(mode);
+  const event = node.id === BM2_ACCOUNTING_EQUATION_EVENT_NODE_ID;
+  const modes = event
+    ? (["worked_example", "guided_practice", "independent_practice"] as const)
+    : (["guided_practice", "independent_practice", "assessment"] as const);
+  for (const mode of modes) {
+    const item = activity(mode === "worked_example" ? "instruction" : mode);
     activityIds.push(item.key);
     activities.push({
       stableActivityId: item.key,
@@ -66,6 +73,59 @@ const blueprints = nodes.map((node) => {
   }
   const guided = activity("guided_practice");
   const independent = activity("independent_practice");
+  if (event) {
+    const worked = activity("instruction");
+    const [loan] = worked.props.cases as AccountingEquationEventCase[];
+    const purchases = guided.props.cases as AccountingEquationEventCase[];
+    const cases = independent.props.cases as AccountingEquationEventCase[];
+    return {
+      ...base,
+      rendererKey: independent.componentKey,
+      rendererModeMap: {
+        workedExample: worked.componentKey,
+        guidedPractice: guided.componentKey,
+        independentPractice: independent.componentKey,
+      },
+      workedExampleSpec: {
+        ...workedExampleSpec,
+        givens: [loan.eventNarrative],
+        steps: [...workedExampleSpec.steps, { description: loan.workedSolution!.equation }],
+        rendererProps: { activityId: worked.key },
+      },
+      guidedPracticeSpec: {
+        scaffoldedPrompt: text("guided_practice"),
+        stepPrompts: purchases.map((item) => item.eventNarrative),
+        hints: purchases.flatMap((item) => item.guidedHints!),
+        checksPerStep: purchases.map((item) => ({ check: item.id + ".equation_difference" })),
+        revealPolicy: "one_at_a_time",
+        rendererProps: { activityId: guided.key },
+      },
+      independentPracticeSpec: {
+        variantParameters: {},
+        answerSchema: {
+          activityId: independent.key,
+          teacherReview: true,
+          manualPartId: "explanation",
+        },
+        gradingRules: cases.flatMap((item) => [
+          ...["account_categories", "account_effects", "account_amounts"].map((part) => ({
+            partId: item.id + "." + part,
+            ruleType: "custom",
+            maxScore: item.accountRows.length,
+          })),
+          ...["ending_assets", "ending_liabilities", "ending_equity", "equation_difference"].map(
+            (part) => ({
+              partId: item.id + "." + part,
+              ruleType: "exact_match",
+              maxScore: 1,
+            }),
+          ),
+        ]),
+        replayPolicy: "any_seed",
+        rendererProps: { activityId: independent.key },
+      },
+    };
+  }
   const questions = guided.props.questions as { text: string }[] | undefined;
   const items = independent.props.items as { id: string }[] | undefined;
   const rubric = independent.props.rubric as

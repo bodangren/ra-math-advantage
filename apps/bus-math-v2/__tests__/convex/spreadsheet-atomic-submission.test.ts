@@ -23,7 +23,12 @@ describe("spreadsheet attempt transaction", async () => {
           collect: async () => tables[table] ?? [],
           withIndex: (_name: string, configure: (q: unknown) => void) => {
             const conditions: Array<[string, unknown]> = [];
+            const starts: Array<[string, number]> = [];
             const q = {
+              gte: (key: string, value: number) => {
+                starts.push([key, value]);
+                return q;
+              },
               eq: (key: string, value: unknown) => {
                 conditions.push([key, value]);
                 return q;
@@ -31,8 +36,14 @@ describe("spreadsheet attempt transaction", async () => {
             };
             configure(q);
             const rows = () =>
-              (tables[table] ?? []).filter((row) =>
-                conditions.every(([key, value]) => row[key] === value),
+              (tables[table] ?? []).filter(
+                (row) =>
+                  conditions.every(
+                    ([key, value]) =>
+                      (key === "workbook.decision"
+                        ? (row.workbook as { decision?: string })?.decision
+                        : row[key]) === value,
+                  ) && starts.every(([key, value]) => Number(row[key]) >= value),
               );
             return {
               filter() {
@@ -127,6 +138,13 @@ describe("spreadsheet attempt transaction", async () => {
       organizationId: "org",
       role: _id === "student" ? "student" : "teacher",
     }));
+    tables.auth_credentials = tables.profiles.map(({ _id, role }) => ({
+      _id: `credentials-${_id}`,
+      profileId: _id,
+      organizationId: "org",
+      role,
+      isActive: true,
+    }));
     tables.classes = [{ _id: "class", teacherId: "teacher", archived: false }];
     tables.class_enrollments = [
       {
@@ -137,7 +155,12 @@ describe("spreadsheet attempt transaction", async () => {
         enrolledAt: 1,
       },
     ];
-    tables.activities[0].props = { teacherReview: true, rubric, initialData: [[{ value: "" }]] };
+    tables.activities[0].props = {
+      teacherReview: true,
+      instructions: "Use the ledger.",
+      rubric,
+      initialData: [[{ value: "" }]],
+    };
     tables.activities[0].standardId = "standard";
     const submit = (
       key = "attempt-1",
@@ -175,7 +198,14 @@ describe("spreadsheet attempt transaction", async () => {
     });
     expect(await replay("other")).toBeNull();
     const review = { status: "final", decision: "approve", score: 4, maxScore: 5 };
-    expect(await grade()).toEqual({ success: true, review });
+    expect(await grade()).toMatchObject({
+      success: true,
+      review: {
+        ...review,
+        revision: 1,
+        finalCriteria: [{ id: "cost", points: 4, missingEvidence: false }],
+      },
+    });
     expect(await replay()).toMatchObject({ review, isCompleted: true });
     expect(tables.activity_submissions[0]).toMatchObject({
       gradedBy: "teacher",
@@ -184,10 +214,278 @@ describe("spreadsheet attempt transaction", async () => {
       submissionData: { status: "graded" },
     });
     const before = JSON.stringify(tables);
-    expect(await grade()).toEqual({ success: true, review });
+    expect(await grade()).toMatchObject({
+      success: true,
+      review: {
+        ...review,
+        revision: 1,
+        finalCriteria: [{ id: "cost", points: 4, missingEvidence: false }],
+      },
+    });
     expect(await grade("override", 3)).toMatchObject({ error: "conflict" });
     await preliminary();
     expect(JSON.stringify(tables)).toBe(before);
+  });
+
+  it("scores the submitted rubric once and corrects one criterion without changing the next attempt", async () => {
+    const { submit, preliminary, tables, source, ctx, replay } = await workbookFixture();
+    await submit();
+    await preliminary();
+    await submit("revised");
+    const second = JSON.stringify(tables.spreadsheet_submission_attempts[1]);
+    const decide = (fields: Record<string, unknown>) =>
+      source.finalizeWorkbook._handler(ctx, {
+        attemptId: "spreadsheet_submission_attempts:0",
+        teacherId: "teacher",
+        decision: "override",
+        ...fields,
+      });
+    const points = [{ id: "cost", points: 3, missingEvidence: false }];
+    for (const invalid of [
+      [],
+      [...points, ...points],
+      [{ ...points[0], id: "other" }],
+      ...[-1, 5.1, NaN, Infinity].map((value) => [{ ...points[0], points: value }]),
+    ]) {
+      expect(await decide({ criteria: invalid })).toMatchObject({ error: "invalid_score" });
+    }
+    expect(await decide({ criteria: points, score: 3 })).toMatchObject({ error: "invalid_score" });
+    expect(await decide({ criteria: points, expectedRevision: 1 })).toMatchObject({
+      error: "conflict",
+    });
+    expect(await decide({ criteria: points })).toMatchObject({
+      review: {
+        revision: 1,
+        score: 3,
+        finalCriteria: points,
+      },
+    });
+    const firstGrade = JSON.stringify(tables);
+    expect(await decide({ criteria: points, expectedRevision: 1 })).toMatchObject({
+      review: { revision: 1 },
+    });
+    expect(JSON.stringify(tables)).toBe(firstGrade);
+    const flagged = [{ ...points[0], missingEvidence: true }];
+    expect(await decide({ criteria: flagged })).toMatchObject({ error: "conflict" });
+    const correction = { criteria: flagged, expectedRevision: 1 };
+    expect(await decide(correction)).toMatchObject({
+      review: { score: 3, revision: 2, finalCriteria: flagged },
+    });
+    const after = JSON.stringify(tables);
+    expect(await decide(correction)).toMatchObject({ success: true });
+    expect(await decide({ criteria: points, expectedRevision: 1 })).toMatchObject({
+      error: "conflict",
+    });
+    expect(await decide({ criteria: points })).toMatchObject({ error: "conflict" });
+    expect(JSON.stringify(tables)).toEqual(after);
+    expect(await decide({ score: 4, expectedRevision: 2 })).toMatchObject({
+      review: { revision: 3, score: 4 },
+    });
+    expect(tables.spreadsheet_submission_attempts[0].workbook).toMatchObject({ criteria });
+    expect(tables.spreadsheet_submission_attempts[0].workbook).not.toHaveProperty(
+      "finalCriteria",
+      expect.anything(),
+    );
+    expect(tables.activity_submissions[0].score).toBe(4);
+    expect(JSON.stringify(tables.spreadsheet_submission_attempts[1])).toBe(second);
+    expect(tables.activity_submissions[1].score).toBeUndefined();
+    expect(await replay()).toMatchObject({ review: { status: "pending" } });
+  });
+
+  it("flags blank evidence without a proposal and derives the total from each submitted criterion", async () => {
+    const { source, tables, ctx, args, replay } = await workbookFixture();
+    const rules = [...rubric, { id: "note", description: "Explain", points: 2, cells: ["B1"] }];
+    tables.activities[0].props = {
+      teacherReview: true,
+      rubric: rules,
+      initialData: [[{ value: "" }, { value: "" }]],
+    };
+    await source.submitSpreadsheet._handler(ctx, {
+      ...args,
+      rubric: rules,
+      attemptNumber: 0,
+      spreadsheetData: [[{ value: 0 }, { value: "  " }]],
+    });
+    expect(await replay("teacher")).toMatchObject({
+      attemptHistory: [{ review: { missingCells: ["B1"] } }],
+    });
+    const manual = [
+      { id: "note", points: 1, missingEvidence: false },
+      { id: "cost", points: 4.5, missingEvidence: false },
+    ];
+    const decide = (items: typeof manual) =>
+      source.finalizeWorkbook._handler(ctx, {
+        attemptId: "spreadsheet_submission_attempts:0",
+        teacherId: "teacher",
+        decision: "override",
+        criteria: items,
+      });
+    expect(await decide([manual[1], manual[1]])).toMatchObject({ error: "invalid_score" });
+    expect(await decide(manual)).toMatchObject({
+      review: { score: 5.5, finalCriteria: [manual[1], { ...manual[0], missingEvidence: true }] },
+    });
+    expect(await decide(manual)).toMatchObject({ success: true });
+    expect(await replay("teacher")).toMatchObject({
+      attemptHistory: [
+        {
+          review: {
+            revision: 1,
+            finalCriteria: [manual[1], { ...manual[0], missingEvidence: true }],
+          },
+        },
+      ],
+    });
+    expect(JSON.stringify(await replay())).not.toMatch(
+      /missingCells|finalCriteria|rubric|preliminary/,
+    );
+  });
+
+  it.each(["student", "teacher"])(
+    "blocks workbook review when the %s account is inactive",
+    async (role) => {
+      const { submit, grade, replay, tables } = await workbookFixture();
+      await submit();
+      const profile = tables.profiles.find((item) => item._id === role)!;
+      profile.metadata = { isDeactivated: true };
+      expect(await grade("override", 2)).toEqual({ error: "forbidden" });
+      profile.metadata = {};
+      tables.auth_credentials.find((item) => item.profileId === role)!.isActive = false;
+      expect(await replay("teacher")).toBeNull();
+      expect(await grade("override", 2)).toEqual({ error: "forbidden" });
+      await expect(submit("next")).rejects.toThrow("workbook_teacher_required");
+    },
+  );
+
+  it("lists pending attempts from active classes and loads only the selected workbook", async () => {
+    const { source, ctx, tables, submit, grade, args } = await workbookFixture();
+    tables.profiles[2].displayName = "Ada";
+    tables.activities[0].displayName = "Balance sheet";
+    const read = (teacherId: string, attemptId?: string) =>
+      source.pendingWorkbooks._handler(ctx, { teacherId, attemptId });
+    await submit();
+    args.spreadsheetData = [[{ value: "updated" }]];
+    await submit("again");
+    const first = "spreadsheet_submission_attempts:0";
+    const second = "spreadsheet_submission_attempts:1";
+    expect(await read("other")).toMatchObject({ items: [], selected: null });
+    expect(await read("student")).toBeNull();
+    expect(await read("teacher", second)).toMatchObject({
+      items: [
+        { attemptId: first, studentName: "Ada", activityTitle: "Balance sheet" },
+        { attemptId: second, attemptNumber: 2 },
+      ],
+      selected: {
+        attemptId: second,
+        spreadsheetData: args.spreadsheetData,
+        review: { status: "pending" },
+      },
+    });
+    expect(JSON.stringify(await read("teacher", second))).not.toContain("=10+20");
+    await grade("override", 3);
+    expect(await read("teacher")).toMatchObject({
+      items: [{ attemptId: second }],
+      selected: { attemptId: second },
+    });
+    tables.class_enrollments[0].enrolledAt =
+      Number(tables.spreadsheet_submission_attempts[1].submittedAt) + 1;
+    expect(await read("teacher")).toMatchObject({ items: [], selected: null });
+    tables.class_enrollments[0].enrolledAt = 1;
+    tables.auth_credentials[2].isActive = false;
+    expect(await read("teacher")).toMatchObject({ items: [], selected: null });
+  });
+
+  it("limits each batch to twenty pending attempts and replaces a graded attempt", async () => {
+    const { source, ctx, tables, submit, grade } = await workbookFixture();
+    await submit();
+    const attempts = tables.spreadsheet_submission_attempts;
+    for (let index = 1; index <= 20; index++)
+      attempts.push({ ...attempts[0], _id: "attempt-" + index });
+    const read = async () =>
+      (await source.pendingWorkbooks._handler(ctx, { teacherId: "teacher" })) as {
+        items: unknown[];
+        hasMore: boolean;
+      };
+    const initial = await read();
+    expect(initial.items).toHaveLength(20);
+    expect(initial.hasMore).toBe(true);
+    await grade("override", 1);
+    const next = await read();
+    expect(next.hasMore).toBe(false);
+    expect(next.items.at(-1)).toMatchObject({ attemptId: "attempt-20" });
+  });
+
+  it("shows a retried proposal for approval without assigning a grade", async () => {
+    const { source, ctx, tables, submit, replay, grade } = await workbookFixture();
+    await submit();
+    const attempt = tables.spreadsheet_submission_attempts[0];
+    attempt.submittedAt = Number(attempt.submittedAt) - 60_000;
+    const args = { attemptId: attempt._id, teacherId: "teacher" };
+    const { requestedAt } = (await source.retryWorkbookProposal._handler(ctx, args)) as {
+      requestedAt: number;
+    };
+    const save = () =>
+      source.saveWorkbookProposal._handler(ctx, { ...args, requestedAt, criteria });
+    expect(await save()).toBe(true);
+    expect(await save()).toBe(false);
+    expect(await source.retryWorkbookProposal._handler(ctx, args)).toMatchObject({
+      error: "conflict",
+    });
+    expect(tables.activity_submissions[0].score).toBeUndefined();
+    expect(await replay("teacher")).toMatchObject({
+      review: { status: "pending", preliminary: { criteria } },
+    });
+    expect(await grade()).toMatchObject({ review: { status: "final", score: 4 } });
+  });
+
+  it("reserves one proposal retry from the saved evidence and rejects late results", async () => {
+    const { source, ctx, tables, submit, preliminary, grade, args } = await workbookFixture();
+    await submit();
+    tables.activities[0].props = { instructions: "Changed instructions." };
+    const attemptId = "spreadsheet_submission_attempts:0";
+    const reserve = (teacherId = "teacher") =>
+      source.retryWorkbookProposal._handler(ctx, { teacherId, attemptId });
+    expect(await reserve("other")).toMatchObject({ error: "forbidden" });
+    expect(await reserve()).toMatchObject({ error: "busy" });
+    const clock = vi.spyOn(Date, "now").mockReturnValue(Date.now() + 60_000);
+    try {
+      const reserved = (await reserve()) as { requestedAt: number };
+      expect(reserved).toMatchObject({
+        input: {
+          instructions: "Use the ledger.",
+          rubric,
+          spreadsheetData: args.spreadsheetData,
+          validationResult: args.validationResult,
+        },
+      });
+      expect(JSON.stringify(reserved)).not.toContain("student");
+      expect(await reserve()).toMatchObject({ error: "busy" });
+      expect(await preliminary()).toBe(false);
+      const save = () =>
+        source.saveWorkbookProposal._handler(ctx, {
+          attemptId,
+          criteria,
+          teacherId: "teacher",
+          requestedAt: reserved.requestedAt,
+        });
+      tables.class_enrollments[0].status = "withdrawn";
+      expect(await save()).toBe(false);
+      tables.class_enrollments[0].status = "active";
+      clock.mockReturnValue(reserved.requestedAt + 60_000);
+      expect(await reserve()).toMatchObject({ input: { rubric } });
+      expect(await save()).toBe(false);
+      await grade("override", 3);
+      expect(await reserve()).toMatchObject({ error: "conflict" });
+      expect(
+        await source.saveWorkbookProposal._handler(ctx, {
+          attemptId,
+          criteria,
+          teacherId: "teacher",
+          requestedAt: Date.now(),
+        }),
+      ).toBe(false);
+    } finally {
+      clock.mockRestore();
+    }
   });
 
   it("allows a manual grade after provider failure and protects later attempts from stale decisions", async () => {
@@ -296,9 +594,7 @@ describe("spreadsheet attempt transaction", async () => {
         },
       ],
     });
-    expect(await read("other")).toMatchObject({
-      phases: [{ spreadsheetData: null, evidence: [] }],
-    });
+    expect(await read("other")).toBeNull();
   });
 
   it("clears submitted drafts and rejects stale writes without losing a new revision", async () => {
@@ -461,14 +757,14 @@ describe("spreadsheet attempt transaction", async () => {
         userId,
         unitNumber: 1,
       })) as { rows: { cells: { assessments: unknown[] }[] }[] };
-      return result.rows[0].cells[0].assessments;
+      return result.rows[0]?.cells[0].assessments;
     };
     const check = expect.objectContaining({ title: "Price check", isWorkbook: false, score: 1 });
     expect(await read("teacher")).toEqual([
       expect.objectContaining({ title: "Workbook", isWorkbook: true, score: 3 }),
       check,
     ]);
-    expect(await read("other")).toEqual([check]);
+    expect(await read("other")).toBeUndefined();
     await submit("attempt-2");
     expect(await read("teacher")).toEqual([
       expect.objectContaining({
@@ -480,10 +776,10 @@ describe("spreadsheet attempt transaction", async () => {
       check,
     ]);
     tables.class_enrollments[0].enrolledAt = Number.MAX_SAFE_INTEGER;
-    expect(await read("teacher")).toEqual([check]);
+    expect(await read("teacher")).toBeUndefined();
     tables.class_enrollments[0].enrolledAt = 1;
     tables.classes[0].archived = true;
-    expect(await read("teacher")).toEqual([check]);
+    expect(await read("teacher")).toBeUndefined();
   });
   it("shows old journal evidence without marking current phases complete", async () => {
     const teacher = await vi.importActual<typeof source>("@/convex/teacher");
@@ -599,9 +895,9 @@ describe("spreadsheet attempt transaction", async () => {
         },
       ],
     });
-    expect(await read("other")).toMatchObject({ phases: [{ evidence: [] }] });
+    expect(await read("other")).toBeNull();
     tables.class_enrollments[0].status = "withdrawn";
-    expect(await read("teacher")).toMatchObject({ phases: [{ evidence: [] }] });
+    expect(await read("teacher")).toBeNull();
   });
 
   it("replays a saved submission and rejects a stale tab without clearing newer work", async () => {

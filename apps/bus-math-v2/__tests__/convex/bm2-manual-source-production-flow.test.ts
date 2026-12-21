@@ -18,6 +18,13 @@ const source = pilot.BM2_LEARNING_EVIDENCE_PILOT.mappings[0]!.source;
 function createHarness() {
   const sourceAccessAt = Date.parse("2026-08-19T09:00:00.000Z");
   const rows: Record<string, Row[]> = {
+    auth_credentials: ["teacher", "student"].map((role) => ({
+      _id: "credential:" + role,
+      profileId: "profiles:" + role,
+      role,
+      organizationId: "org:one",
+      isActive: true,
+    })),
     profiles: [
       { _id: "profiles:teacher", role: "teacher", organizationId: "org:one" },
       { _id: "profiles:student", role: "student", organizationId: "org:one" },
@@ -101,6 +108,9 @@ function createHarness() {
           ),
         );
       const result = {
+        [Symbol.asyncIterator]: async function* () {
+          yield* selected();
+        },
         collect: async () => selected(),
         first: async () => selected()[0] ?? null,
         unique: async () => {

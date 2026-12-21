@@ -43,4 +43,8 @@ export const workbookCriteria = v.array(
   }),
 );
 
+export const workbookFinalCriteria = v.array(
+  v.object({ id: v.string(), points: v.number(), missingEvidence: v.boolean() }),
+);
+
 export const workbookDecision = v.union(v.literal("approve"), v.literal("override"));

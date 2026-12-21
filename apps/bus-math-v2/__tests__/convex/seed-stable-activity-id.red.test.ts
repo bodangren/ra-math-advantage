@@ -148,6 +148,28 @@ function createHarness(initialActivities: Row[] = []) {
 }
 
 describe("BM2 published activity stable identity seed migration", () => {
+  it("seeds three distinct required event activities and preserves their physical IDs", async () => {
+    const handler = await loadSeedHandler();
+    const { ctx, tables } = createHarness();
+    await handler(ctx, {});
+    const events = () =>
+      tables.activities.filter((row) => row.componentKey === "accounting-equation-event");
+    const ids = events().map((row) => row._id);
+    expect(ids).toHaveLength(3);
+    for (const event of events()) {
+      expect(event.stableActivityId).toEqual((event.props as { activityId: string }).activityId);
+      expect(tables.phase_sections).toContainEqual(
+        expect.objectContaining({
+          content: { activityId: event._id, required: true },
+        }),
+      );
+    }
+    await handler(ctx, {});
+    expect(events().map((row) => row._id)).toEqual(ids);
+    Object.assign(events()[0], { props: { changed: true } });
+    await expect(handler(ctx, {})).rejects.toThrow(/published pilot/);
+  });
+
   it("inserts the authored source UUID as stableActivityId on a new physical activity row", async () => {
     const handler = await loadSeedHandler();
     const { ctx, tables } = createHarness();
@@ -379,6 +401,13 @@ describe("Business Math class provisioning", () => {
         organizationId: username === "other" ? "other-org" : org,
       });
     }
+    tables.auth_credentials = tables.profiles.map(({ _id, role, organizationId }) => ({
+      _id: "credential-" + _id,
+      profileId: _id,
+      role,
+      organizationId,
+      isActive: true,
+    }));
     const api =
       await vi.importActual<
         Record<string, { _handler: (ctx: MutationCtx, args: unknown) => Promise<unknown> }>

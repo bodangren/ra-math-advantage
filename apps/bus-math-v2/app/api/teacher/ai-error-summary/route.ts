@@ -81,6 +81,7 @@ export async function GET(request: Request) {
     }
 
     const detail = await fetchInternalQuery(internal.teacher.getSubmissionDetail, {
+      teacherId: userId,
       studentId: studentId as Id<"profiles">,
       lessonId: lessonId as Id<"lessons">,
       studentName: student.displayName ?? student.username ?? "Unknown",

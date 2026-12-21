@@ -142,6 +142,51 @@ describe("SubmissionDetailModal integration", () => {
     expect(within(phaseList).getByText("Assessment")).toBeInTheDocument();
   });
 
+  it("counts one hint per case and lets the teacher review the independent model and explanation", async () => {
+    const user = userEvent.setup();
+    const source = PILOT_DETAIL.phases[0].evidence[0];
+    const events = ["guided", "independent"].map((mode) => ({
+      ...source,
+      submissionId: "event-" + mode,
+      componentKey: "accounting-equation-event",
+      stableActivityId: "unit-1-lesson-1-accounting-equation-event-" + mode,
+      submissionData: {
+        ...source.submissionData,
+        mode: mode + "_practice",
+        answers: { explanation: "Both sides increase equally." },
+        parts:
+          mode === "guided"
+            ? [
+                { partId: "cash_purchase.account_categories", hintsUsed: 1 },
+                { partId: "cash_purchase.account_effects", hintsUsed: 1 },
+                { partId: "credit_purchase.account_categories", hintsUsed: 2 },
+              ]
+            : [{ partId: "explanation", rawAnswer: "Both sides increase equally." }],
+      },
+    }));
+    const detail = { ...PILOT_DETAIL, phases: [{ ...PILOT_DETAIL.phases[0], evidence: events }] };
+    mockFetch
+      .mockResolvedValueOnce({ ok: true, json: async () => detail })
+      .mockResolvedValueOnce({ ok: true, json: async () => ({ accepted: true }) });
+    render(<SubmissionDetailModal selected={SELECTED} onClose={onClose} />);
+    const approve = await screen.findByRole("button", { name: "Approve model and explanation" });
+    expect(screen.getByText(/3 hints, 0 reveals/)).toBeInTheDocument();
+    expect(screen.getByText(/Sarah invests/)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Verify teacher exposure" })).toBeNull();
+    await user.click(approve);
+    expect(mockFetch).toHaveBeenCalledWith(
+      "/api/teacher/learning-evidence/bm2-pilot",
+      expect.objectContaining({
+        body: JSON.stringify({
+          learnerId: SELECTED.studentId,
+          submissionId: "event-independent",
+          eventReview: "approve",
+        }),
+      }),
+    );
+    expect(await screen.findByText("Model and explanation approved.")).toBeInTheDocument();
+  });
+
   it("shows the exact Guided response with its student, lesson, and grade before verification", async () => {
     mockFetch.mockResolvedValue({ ok: true, json: async () => PILOT_DETAIL });
     render(<SubmissionDetailModal selected={SELECTED} onClose={onClose} />);

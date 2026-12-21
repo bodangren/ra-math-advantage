@@ -26,8 +26,26 @@ describe('BM2 Unit 1 selected source boundary', () => {
 
   it('does not claim notebook or whole-exit-ticket evidence for the event skill', () => {
     const blueprint = blueprints.blueprints.find((candidate) => candidate.nodeId === nodeId);
-    expect(blueprint?.metadata.activityIds).toEqual([]);
-    expect(activityMap.activities.filter((activity) => activity.nodeId === nodeId)).toEqual([]);
+    const lesson = buildPublishedCurriculumManifest().lessons[0];
+    const mapped = activityMap.activities.filter((activity) => activity.nodeId === nodeId);
+    expect(lesson.version.version).toBe(3);
+    expect(mapped.map((row) => row.mode)).toEqual([
+      'worked_example', 'guided_practice', 'independent_practice',
+    ]);
+    expect(blueprint?.metadata.activityIds).toEqual(mapped.map((row) => row.stableActivityId));
+    for (const [index, row] of mapped.entries()) {
+      expect(formerMappedActivityIds).not.toContain(row.stableActivityId);
+      expect(row.rendererKey).toBe('accounting-equation-event');
+      expect(row.props).toMatchObject({ activityId: row.stableActivityId, mode: row.mode });
+      const sections = lesson.phases[index + 1].sections.filter((s) => s.sectionType === 'activity');
+      expect(sections.map((s) => s.content)).toEqual([{ activityId: row.stableActivityId, required: true }]);
+    }
+    expect(blueprint?.workedExampleSpec?.steps.map((s) => s.description).join(' ')).toContain('8000 = 3000 + 5000');
+    expect(blueprint?.independentPracticeSpec?.answerSchema).toMatchObject({
+      teacherReview: true,
+      manualPartId: 'explanation',
+    });
+    expect(blueprint?.independentPracticeSpec?.gradingRules.reduce((sum, part) => sum + part.maxScore, 0)).toBe(16);
   });
 
   it('preserves the three physical Lesson 1 activities', () => {

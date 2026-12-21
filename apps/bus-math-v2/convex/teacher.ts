@@ -1,5 +1,12 @@
 import { internalQuery, type QueryCtx } from "./_generated/server";
-import { workbookEnrollmentStart, teacherWorkbookReview } from "./workbookReview";
+import {
+  activeProfile,
+  getAuthorizedTeacher,
+  assignedStudent,
+  listAssignedStudents,
+  type AssignedStudent,
+} from "./roster";
+import { teacherWorkbookReview } from "./workbookReview";
 import type { Doc, Id } from "./_generated/dataModel";
 import { v } from "convex/values";
 import { buildDeterministicSummary } from "../lib/practice/error-analysis";
@@ -103,54 +110,6 @@ const DEFAULT_PHASE_NAMES: Record<number, string> = {
 };
 
 /**
- * Sorts students alphabetically by display name, falling back to username.
- * @param students - The student list to sort.
- * @returns A new sorted array.
- */
-function sortStudentsByName<
-  T extends {
-    username: string;
-    displayName?: string | null;
-  },
->(students: T[]): T[] {
-  return [...students].sort((a, b) =>
-    (a.displayName ?? a.username).localeCompare(b.displayName ?? b.username),
-  );
-}
-
-/**
- * Returns the teacher profile if the user has a teacher or admin role.
- * @param ctx - The Convex query context.
- * @param userId - The profile ID to look up.
- * @returns The profile document, or null if unauthorized.
- */
-async function getAuthorizedTeacher(
-  ctx: QueryCtx,
-  userId: Id<"profiles">,
-): Promise<Doc<"profiles"> | null> {
-  const teacher = await ctx.db.get(userId);
-  if (!teacher || (teacher.role !== "teacher" && teacher.role !== "admin")) {
-    return null;
-  }
-  return teacher;
-}
-
-/**
- * Fetches all student profiles in the given organization, sorted by name.
- * @param ctx - The Convex query context.
- * @param organizationId - The organization to query.
- * @returns A sorted array of student profile documents.
- */
-async function listOrganizationStudents(ctx: QueryCtx, organizationId: Id<"organizations">) {
-  const allProfiles = await ctx.db
-    .query("profiles")
-    .withIndex("by_organization", (q) => q.eq("organizationId", organizationId))
-    .collect();
-
-  return sortStudentsByName(allProfiles.filter((profile) => profile.role === "student"));
-}
-
-/**
  * Returns the organization name, or a default string if not found.
  * @param ctx - The Convex query context.
  * @param organizationId - The organization to look up.
@@ -188,38 +147,25 @@ async function listActivePhaseIds(ctx: QueryCtx): Promise<Set<Id<"phase_versions
   }) as Set<Id<"phase_versions">>;
 }
 
-/**
- * Builds a progress snapshot for a student across all active phases.
- * @param ctx - The Convex query context.
- * @param studentId - The student profile ID.
- * @param activePhaseIds - The set of currently active phase version IDs.
- * @returns A snapshot with completed/total phases, percentage, and last active.
- */
-async function buildStudentProgressSnapshot(
-  ctx: QueryCtx,
-  studentId: Id<"profiles">,
-  activePhaseIds: Set<Id<"phase_versions">>,
-): Promise<TeacherProgressSnapshot> {
-  const progressRows = await ctx.db
+async function studentProgress(ctx: QueryCtx, student: AssignedStudent) {
+  const rows = await ctx.db
     .query("student_progress")
-    .withIndex("by_user", (q) => q.eq("userId", studentId))
+    .withIndex("by_user", (q) => q.eq("userId", student._id))
     .collect();
-
-  return buildPublishedProgressSnapshot({
-    activePhaseIds,
-    progressRows,
-  });
+  return rows.filter((row) => (row.completedAt ?? row.updatedAt) >= student.enrolledAt);
 }
 
-/**
- * Assembles per-unit lesson progress rows for a student detail view.
- * @param ctx - The Convex query context.
- * @param studentId - The student profile ID.
- * @returns An array of unit rows, each containing its lesson progress.
- */
+async function studentCompetencies(ctx: QueryCtx, student: AssignedStudent) {
+  const rows = await ctx.db
+    .query("student_competency")
+    .withIndex("by_student", (q) => q.eq("studentId", student._id))
+    .collect();
+  return rows.filter((row) => row.lastUpdated >= student.enrolledAt);
+}
+
 async function listStudentDetailUnits(
   ctx: QueryCtx,
-  studentId: Id<"profiles">,
+  progressRows: Doc<"student_progress">[],
 ): Promise<TeacherStudentDetailUnitRow[]> {
   const allLessons = await ctx.db.query("lessons").collect();
 
@@ -229,10 +175,6 @@ async function listStudentDetailUnits(
 
   const lessonVersions = await ctx.db.query("lesson_versions").collect();
   const phaseVersions = await ctx.db.query("phase_versions").collect();
-  const progressRows = await ctx.db
-    .query("student_progress")
-    .withIndex("by_user", (q) => q.eq("userId", studentId as never))
-    .collect();
 
   return buildPublishedUnitProgressRows({
     lessons: allLessons,
@@ -245,20 +187,19 @@ async function listStudentDetailUnits(
 export const getTeacherDashboardData = internalQuery({
   args: { userId: v.id("profiles") },
   handler: async (ctx, args) => {
-    const teacher = await getAuthorizedTeacher(ctx, args.userId);
-    if (!teacher) {
+    const teacher = await activeProfile(ctx, args.userId);
+    if (!teacher || (teacher.role !== "teacher" && teacher.role !== "admin")) {
       return null;
     }
 
     const organizationName = await getOrganizationName(ctx, teacher.organizationId);
-    const students = await listOrganizationStudents(ctx, teacher.organizationId);
-    const studentIds = students.map((s) => s._id);
+    const students = await listAssignedStudents(ctx, teacher);
     const activePhaseIds = await listActivePhaseIds(ctx);
 
     const snapshots = new Map<string, TeacherProgressSnapshot>();
-    for (const studentId of studentIds) {
-      const current = await buildStudentProgressSnapshot(ctx, studentId, activePhaseIds);
-      snapshots.set(studentId, current);
+    for (const student of students) {
+      const progressRows = await studentProgress(ctx, student);
+      snapshots.set(student._id, buildPublishedProgressSnapshot({ activePhaseIds, progressRows }));
     }
 
     const studentsWithProgress = students.map((student) => {
@@ -288,12 +229,12 @@ export const getTeacherDashboardData = internalQuery({
 export const getTeacherCourseOverviewData = internalQuery({
   args: { userId: v.id("profiles") },
   handler: async (ctx, args) => {
-    const teacher = await getAuthorizedTeacher(ctx, args.userId);
-    if (!teacher) {
+    const teacher = await activeProfile(ctx, args.userId);
+    if (!teacher || (teacher.role !== "teacher" && teacher.role !== "admin")) {
       return null;
     }
 
-    const students = await listOrganizationStudents(ctx, teacher.organizationId);
+    const students = await listAssignedStudents(ctx, teacher);
     const rawLessons = (await ctx.db.query("lessons").collect())
       .sort((a, b) => a.unitNumber - b.unitNumber || a.orderIndex - b.orderIndex)
       .map((lesson) => ({
@@ -341,14 +282,7 @@ export const getTeacherCourseOverviewData = internalQuery({
 
     const standardIds = new Set(rawPrimaryStandards.map((standard) => standard.standardId));
     const competencyRows = (
-      await Promise.all(
-        students.map((student) =>
-          ctx.db
-            .query("student_competency")
-            .withIndex("by_student", (q) => q.eq("studentId", student._id))
-            .collect(),
-        ),
-      )
+      await Promise.all(students.map((student) => studentCompetencies(ctx, student)))
     )
       .flat()
       .filter((row) => standardIds.has(row.standardId))
@@ -376,7 +310,7 @@ export const getTeacherCompetencyHeatmapData = internalQuery({
       return null;
     }
 
-    const students = await listOrganizationStudents(ctx, teacher.organizationId);
+    const students = await listAssignedStudents(ctx, teacher);
     const rawStandards = (await ctx.db.query("competency_standards").collect()).map((standard) => ({
       id: standard._id,
       code: standard.code,
@@ -399,14 +333,7 @@ export const getTeacherCompetencyHeatmapData = internalQuery({
     }));
 
     const competencyRows = (
-      await Promise.all(
-        students.map((student) =>
-          ctx.db
-            .query("student_competency")
-            .withIndex("by_student", (q) => q.eq("studentId", student._id))
-            .collect(),
-        ),
-      )
+      await Promise.all(students.map((student) => studentCompetencies(ctx, student)))
     )
       .flat()
       .filter((row) => activeStandardIds.has(row.standardId))
@@ -434,12 +361,8 @@ export const getTeacherStudentCompetencyDetail = internalQuery({
       return null;
     }
 
-    const student = await ctx.db.get(args.studentId);
-    if (
-      !student ||
-      student.role !== "student" ||
-      student.organizationId !== teacher.organizationId
-    ) {
+    const student = await assignedStudent(ctx, teacher, args.studentId);
+    if (!student) {
       return null;
     }
 
@@ -452,12 +375,7 @@ export const getTeacherStudentCompetencyDetail = internalQuery({
       isActive: standard.isActive,
     }));
 
-    const competencyRows = (
-      await ctx.db
-        .query("student_competency")
-        .withIndex("by_student", (q) => q.eq("studentId", args.studentId))
-        .collect()
-    ).map((row) => ({
+    const competencyRows = (await studentCompetencies(ctx, student)).map((row) => ({
       studentId: row.studentId,
       standardId: row.standardId,
       masteryLevel: row.masteryLevel,
@@ -559,7 +477,7 @@ export const getTeacherGradebookData = internalQuery({
         isPrimary: standard.isPrimary,
       }));
 
-    const students = await listOrganizationStudents(ctx, teacher.organizationId);
+    const students = await listAssignedStudents(ctx, teacher);
     const rawStudents = students.map((student) => ({
       id: student._id,
       username: student.username,
@@ -584,14 +502,7 @@ export const getTeacherGradebookData = internalQuery({
     const standardIds = new Set(rawPrimaryStandards.map((standard) => standard.standardId));
 
     const progressRows = (
-      await Promise.all(
-        students.map((student) =>
-          ctx.db
-            .query("student_progress")
-            .withIndex("by_user", (q) => q.eq("userId", student._id))
-            .collect(),
-        ),
-      )
+      await Promise.all(students.map((student) => studentProgress(ctx, student)))
     )
       .flat()
       .filter((row) => phaseIds.has(row.phaseId))
@@ -602,14 +513,7 @@ export const getTeacherGradebookData = internalQuery({
       }));
 
     const competencyRows = (
-      await Promise.all(
-        students.map((student) =>
-          ctx.db
-            .query("student_competency")
-            .withIndex("by_student", (q) => q.eq("studentId", student._id))
-            .collect(),
-        ),
-      )
+      await Promise.all(students.map((student) => studentCompetencies(ctx, student)))
     )
       .flat()
       .filter((row) => standardIds.has(row.standardId))
@@ -645,7 +549,6 @@ export const getTeacherGradebookData = internalQuery({
             .query("activity_submissions")
             .withIndex("by_user", (q) => q.eq("userId", student._id))
             .collect();
-          let start: number | null | undefined;
           const authorized = [];
           for (const submission of submissions) {
             const activity = activities.get(submission.activityId);
@@ -653,11 +556,7 @@ export const getTeacherGradebookData = internalQuery({
             const isWorkbook =
               activity.componentKey === "spreadsheet-evaluator" &&
               activity.props.teacherReview === true;
-            if (isWorkbook) {
-              if (start === undefined)
-                start = await workbookEnrollmentStart(ctx, args.userId, student._id);
-              if (start === null || submission.submittedAt < start) continue;
-            }
+            if (submission.submittedAt < student.enrolledAt) continue;
             authorized.push({
               id: submission._id,
               userId: submission.userId,
@@ -703,19 +602,16 @@ export const getTeacherStudentDetail = internalQuery({
       return { status: "unauthorized" as const };
     }
 
-    const student = await ctx.db.get(args.studentId);
-    if (
-      !student ||
-      student.role !== "student" ||
-      student.organizationId !== teacher.organizationId
-    ) {
+    const student = await assignedStudent(ctx, teacher, args.studentId);
+    if (!student) {
       return { status: "not_found" as const };
     }
 
     const organizationName = await getOrganizationName(ctx, teacher.organizationId);
     const activePhaseIds = await listActivePhaseIds(ctx);
-    const snapshot = await buildStudentProgressSnapshot(ctx, student._id, activePhaseIds);
-    const units = await listStudentDetailUnits(ctx, student._id);
+    const progressRows = await studentProgress(ctx, student);
+    const snapshot = buildPublishedProgressSnapshot({ activePhaseIds, progressRows });
+    const units = await listStudentDetailUnits(ctx, progressRows);
 
     return {
       status: "success" as const,
@@ -822,22 +718,16 @@ export const getTeacherLessonMonitoringData = internalQuery({
 
 export const getSubmissionDetail = internalQuery({
   args: {
-    teacherId: v.optional(v.id("profiles")),
+    teacherId: v.id("profiles"),
     studentId: v.id("profiles"),
     lessonId: v.id("lessons"),
     studentName: v.string(),
   },
   handler: async (ctx, args) => {
-    if (args.teacherId) {
-      const teacher = await getAuthorizedTeacher(ctx, args.teacherId);
-      const student = await ctx.db.get(args.studentId);
-      if (
-        !teacher ||
-        student?.role !== "student" ||
-        student.organizationId !== teacher.organizationId
-      )
-        return null;
-    }
+    const teacher = await getAuthorizedTeacher(ctx, args.teacherId);
+    if (!teacher) return null;
+    const student = await assignedStudent(ctx, teacher, args.studentId);
+    if (!student) return null;
     const lesson = await ctx.db.get(args.lessonId);
     if (!lesson) return null;
 
@@ -859,13 +749,7 @@ export const getSubmissionDetail = internalQuery({
 
     if (rawPhases.length === 0) return null;
 
-    const phaseIds = rawPhases.map((p) => p._id);
-
-    const progressRows = await ctx.db
-      .query("student_progress")
-      .withIndex("by_user", (q) => q.eq("userId", args.studentId))
-      .filter((q) => q.or(...phaseIds.map((id) => q.eq(q.field("phaseId"), id))))
-      .collect();
+    const progressRows = await studentProgress(ctx, student);
 
     const spreadsheetByPhaseNumber = new Map<number, unknown>();
     const evidenceByPhaseNumber = new Map<number, SubmissionEvidence[]>();
@@ -876,23 +760,21 @@ export const getSubmissionDetail = internalQuery({
     }
     // Older evidence remains visible to teachers. Only current phase IDs count for progress.
     const earlierVersionById = new Map<string, number>();
-    if (args.teacherId) {
-      const lastPhaseNumber = Math.max(...rawPhases.map((phase) => phase.phaseNumber));
-      for (const old of lessonVersions
-        .filter((row) => row.version < lessonVersion.version)
-        .sort((a, b) => b.version - a.version)) {
-        const phases = ctx.db
-          .query("phase_versions")
-          .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", old._id));
-        for await (const phase of phases) {
-          const phaseNumber = rawPhases.some((current) => current.phaseNumber === phase.phaseNumber)
-            ? phase.phaseNumber
-            : lastPhaseNumber;
-          for (const id of await listPhaseActivityIds(ctx, phase._id)) {
-            if (phaseByActivityId.has(id)) continue;
-            phaseByActivityId.set(id, phaseNumber);
-            earlierVersionById.set(id, old.version);
-          }
+    const lastPhaseNumber = Math.max(...rawPhases.map((phase) => phase.phaseNumber));
+    for (const old of lessonVersions
+      .filter((row) => row.version < lessonVersion.version)
+      .sort((a, b) => b.version - a.version)) {
+      const phases = ctx.db
+        .query("phase_versions")
+        .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", old._id));
+      for await (const phase of phases) {
+        const phaseNumber = rawPhases.some((current) => current.phaseNumber === phase.phaseNumber)
+          ? phase.phaseNumber
+          : lastPhaseNumber;
+        for (const id of await listPhaseActivityIds(ctx, phase._id)) {
+          if (phaseByActivityId.has(id)) continue;
+          phaseByActivityId.set(id, phaseNumber);
+          earlierVersionById.set(id, old.version);
         }
       }
     }
@@ -925,15 +807,9 @@ export const getSubmissionDetail = internalQuery({
       const scores = new Map(practiceRows.map((row) => [row._id, row.score]));
       // Group attempts by activity ID
       const attemptsByActivityId = new Map<string, typeof spreadsheetAttempts>();
-      const start =
-        args.teacherId && spreadsheetAttempts.some((attempt) => attempt.workbook)
-          ? await workbookEnrollmentStart(ctx, args.teacherId, args.studentId)
-          : null;
       for (const attempt of spreadsheetAttempts) {
-        if (attempt.workbook) {
-          workbookSubmissions.add(attempt.workbook.submissionId);
-          if (start === null || attempt.submittedAt < start) continue;
-        }
+        if (attempt.workbook) workbookSubmissions.add(attempt.workbook.submissionId);
+        if (attempt.submittedAt < student.enrolledAt) continue;
         const activityId = attempt.activityId;
         const existing = attemptsByActivityId.get(activityId) ?? [];
         existing.push(attempt);
@@ -993,7 +869,11 @@ export const getSubmissionDetail = internalQuery({
             validationResult: attempt.validationResult,
             review:
               attempt.workbook &&
-              teacherWorkbookReview(attempt.workbook, scores.get(attempt.workbook.submissionId)),
+              teacherWorkbookReview(
+                attempt.workbook,
+                scores.get(attempt.workbook.submissionId),
+                attempt.spreadsheetData,
+              ),
             attemptNumber: attempt.attemptNumber,
             aiFeedback: attempt.aiFeedback,
             teacherScoreOverride: attempt.teacherScoreOverride,
@@ -1008,7 +888,7 @@ export const getSubmissionDetail = internalQuery({
 
       const latestPracticeByActivity = new Map<string, (typeof practiceRows)[number]>();
       for (const row of practiceRows) {
-        if (workbookSubmissions.has(row._id)) continue;
+        if (row.submittedAt < student.enrolledAt || workbookSubmissions.has(row._id)) continue;
         const current = latestPracticeByActivity.get(row.activityId);
         if (!current) {
           latestPracticeByActivity.set(row.activityId, row);
@@ -1127,7 +1007,7 @@ export const getProfileWithOrg = internalQuery({
     userId: v.id("profiles"),
   },
   handler: async (ctx, args) => {
-    const profile = await ctx.db.get(args.userId);
+    const profile = await getAuthorizedTeacher(ctx, args.userId);
     if (!profile) return null;
 
     return {
@@ -1143,9 +1023,11 @@ export const getProfileWithOrg = internalQuery({
 export const getLessonErrorSummary = internalQuery({
   args: {
     lessonId: v.id("lessons"),
-    teacherOrgId: v.id("organizations"),
+    teacherId: v.id("profiles"),
   },
   handler: async (ctx, args) => {
+    const teacher = await getAuthorizedTeacher(ctx, args.teacherId);
+    if (!teacher) return null;
     const lesson = await ctx.db.get(args.lessonId);
     if (!lesson) return null;
 
@@ -1159,19 +1041,21 @@ export const getLessonErrorSummary = internalQuery({
       (await Promise.all(phases.map((phase) => listPhaseActivityIds(ctx, phase._id)))).flat(),
     );
     if (activityIds.size === 0) return null;
-    const students = await listOrganizationStudents(ctx, args.teacherOrgId);
+    const students = await listAssignedStudents(ctx, teacher);
     const studentSubmissions = (
       await Promise.all(
-        students.map((student) =>
-          ctx.db
-            .query("activity_submissions")
-            .withIndex("by_user", (q) => q.eq("userId", student._id))
-            .collect(),
+        students.map(async (student) =>
+          (
+            await ctx.db
+              .query("activity_submissions")
+              .withIndex("by_user", (q) => q.eq("userId", student._id))
+              .collect()
+          ).filter(
+            (row) => row.submittedAt >= student.enrolledAt && activityIds.has(row.activityId),
+          ),
         ),
       )
-    )
-      .flat()
-      .filter((row) => activityIds.has(row.activityId));
+    ).flat();
 
     if (studentSubmissions.length === 0) return null;
 

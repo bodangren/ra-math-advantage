@@ -1,4 +1,10 @@
-import { internalMutation, internalQuery, query } from "./_generated/server";
+import {
+  assignedStudent,
+  getAuthorizedTeacher,
+  listAssignedStudents,
+  type AssignedStudent,
+} from "./roster";
+import { internalMutation, internalQuery, query, type QueryCtx } from "./_generated/server";
 import { v, ConvexError } from "convex/values";
 import type { Doc, Id } from "./_generated/dataModel";
 import {
@@ -319,23 +325,34 @@ export const getSrsCard = query({
   },
 });
 
-/**
- * Returns the teacher profile if the user has a teacher or admin role,
- * or null if the user is not found or lacks the required role.
- *
- * @param ctx - Database context used to fetch the profile by ID.
- * @param userId - The profile ID to look up.
- * @returns The profile document if authorized, or null.
- */
-async function getAuthorizedTeacher(
-  ctx: { db: { get: (id: Id<"profiles">) => Promise<Doc<"profiles"> | null> } },
-  userId: Id<"profiles">,
-): Promise<Doc<"profiles"> | null> {
-  const profile = await ctx.db.get(userId);
-  if (!profile || (profile.role !== "teacher" && profile.role !== "admin")) {
-    return null;
-  }
-  return profile;
+async function classRoster(
+  ctx: QueryCtx,
+  args: { userId: Id<"profiles">; classId: Id<"classes"> },
+) {
+  const teacher = await getAuthorizedTeacher(ctx, args.userId);
+  const cls = await ctx.db.get(args.classId);
+  if (!teacher || !cls || cls.archived || cls.teacherId !== teacher._id)
+    throw new ConvexError("Unauthorized");
+  return listAssignedStudents(ctx, teacher, cls);
+}
+
+async function currentCards(ctx: QueryCtx, student: AssignedStudent) {
+  const cards = await ctx.db
+    .query("srs_cards")
+    .withIndex("by_student", (q) => q.eq("studentId", student._id))
+    .collect();
+  return cards.filter(
+    (card) => Date.parse(card.lastReview ?? card.createdAt) >= student.enrolledAt,
+  );
+}
+
+function currentReviews(ctx: QueryCtx, student: AssignedStudent) {
+  return ctx.db
+    .query("srs_review_log")
+    .withIndex("by_student_date", (q) =>
+      q.eq("studentId", student._id).gte("reviewedAt", student.enrolledAt),
+    )
+    .collect();
 }
 
 export const getClassSrsHealth = internalQuery({
@@ -345,39 +362,8 @@ export const getClassSrsHealth = internalQuery({
     now: v.optional(v.number()),
   },
   handler: async (ctx, args) => {
-    const profile = await ctx.db.get(args.userId);
-    if (!profile) throw new ConvexError("Profile not found");
-
-    const teacher = await getAuthorizedTeacher(ctx, profile._id);
-    if (!teacher) throw new ConvexError("Unauthorized");
-
-    const cls = await ctx.db.get(args.classId);
-    if (!cls) throw new ConvexError("Class not found");
-    if (cls.teacherId !== teacher._id) throw new ConvexError("Unauthorized");
-
-    const enrollments = await ctx.db
-      .query("class_enrollments")
-      .withIndex("by_class", (q) => q.eq("classId", args.classId))
-      .collect();
-
-    const activeStudentIds = enrollments
-      .filter((e) => e.status === "active")
-      .map((e) => e.studentId);
-
-    const students: Doc<"profiles">[] = [];
-    for (const studentId of activeStudentIds) {
-      const student = await ctx.db.get(studentId);
-      if (student) students.push(student);
-    }
-
-    const cards: Doc<"srs_cards">[] = [];
-    for (const studentId of activeStudentIds) {
-      const studentCards = await ctx.db
-        .query("srs_cards")
-        .withIndex("by_student", (q) => q.eq("studentId", studentId))
-        .collect();
-      cards.push(...studentCards);
-    }
+    const students = await classRoster(ctx, args);
+    const cards = (await Promise.all(students.map((student) => currentCards(ctx, student)))).flat();
 
     const now = args.now ?? Date.now();
     const d = new Date(now);
@@ -399,33 +385,10 @@ export const getWeakFamilies = internalQuery({
     classId: v.id("classes"),
   },
   handler: async (ctx, args) => {
-    const profile = await ctx.db.get(args.userId);
-    if (!profile) throw new ConvexError("Profile not found");
-
-    const teacher = await getAuthorizedTeacher(ctx, profile._id);
-    if (!teacher) throw new ConvexError("Unauthorized");
-
-    const cls = await ctx.db.get(args.classId);
-    if (!cls) throw new ConvexError("Class not found");
-    if (cls.teacherId !== teacher._id) throw new ConvexError("Unauthorized");
-
-    const enrollments = await ctx.db
-      .query("class_enrollments")
-      .withIndex("by_class", (q) => q.eq("classId", args.classId))
-      .collect();
-
-    const activeStudentIds = enrollments
-      .filter((e) => e.status === "active")
-      .map((e) => e.studentId);
-
-    const reviews: Doc<"srs_review_log">[] = [];
-    for (const studentId of activeStudentIds) {
-      const studentReviews = await ctx.db
-        .query("srs_review_log")
-        .withIndex("by_student", (q) => q.eq("studentId", studentId))
-        .collect();
-      reviews.push(...studentReviews);
-    }
+    const students = await classRoster(ctx, args);
+    const reviews = (
+      await Promise.all(students.map((student) => currentReviews(ctx, student)))
+    ).flat();
 
     const performance = computeFamilyPerformance(reviews);
 
@@ -443,47 +406,11 @@ export const getStrugglingStudents = internalQuery({
     now: v.optional(v.number()),
   },
   handler: async (ctx, args) => {
-    const profile = await ctx.db.get(args.userId);
-    if (!profile) throw new ConvexError("Profile not found");
-
-    const teacher = await getAuthorizedTeacher(ctx, profile._id);
-    if (!teacher) throw new ConvexError("Unauthorized");
-
-    const cls = await ctx.db.get(args.classId);
-    if (!cls) throw new ConvexError("Class not found");
-    if (cls.teacherId !== teacher._id) throw new ConvexError("Unauthorized");
-
-    const enrollments = await ctx.db
-      .query("class_enrollments")
-      .withIndex("by_class", (q) => q.eq("classId", args.classId))
-      .collect();
-
-    const activeStudentIds = enrollments
-      .filter((e) => e.status === "active")
-      .map((e) => e.studentId);
-
-    const students: Doc<"profiles">[] = [];
-    for (const studentId of activeStudentIds) {
-      const student = await ctx.db.get(studentId);
-      if (student) students.push(student);
-    }
-
-    const cards: Doc<"srs_cards">[] = [];
-    const reviews: Doc<"srs_review_log">[] = [];
-    for (const studentId of activeStudentIds) {
-      const [studentCards, studentReviews] = await Promise.all([
-        ctx.db
-          .query("srs_cards")
-          .withIndex("by_student", (q) => q.eq("studentId", studentId))
-          .collect(),
-        ctx.db
-          .query("srs_review_log")
-          .withIndex("by_student", (q) => q.eq("studentId", studentId))
-          .collect(),
-      ]);
-      cards.push(...studentCards);
-      reviews.push(...studentReviews);
-    }
+    const students = await classRoster(ctx, args);
+    const cards = (await Promise.all(students.map((student) => currentCards(ctx, student)))).flat();
+    const reviews = (
+      await Promise.all(students.map((student) => currentReviews(ctx, student)))
+    ).flat();
 
     const now = args.now ?? Date.now();
     const metrics = computeStrugglingStudents(students, cards, reviews, now);
@@ -502,30 +429,10 @@ export const resetStudentCard = internalMutation({
     problemFamilyId: v.string(),
   },
   handler: async (ctx, args) => {
-    const profile = await ctx.db.get(args.userId);
-    if (!profile) throw new ConvexError("Profile not found");
-
-    const teacher = await getAuthorizedTeacher(ctx, profile._id);
-    if (!teacher) throw new ConvexError("Unauthorized");
-
-    const enrollments = await ctx.db
-      .query("class_enrollments")
-      .withIndex("by_student", (q) => q.eq("studentId", args.studentId))
-      .collect();
-
-    let isAuthorizedStudent = false;
-    let classId: Id<"classes"> | null = null;
-    for (const enrollment of enrollments) {
-      if (enrollment.status !== "active") continue;
-      const cls = await ctx.db.get(enrollment.classId);
-      if (cls && cls.teacherId === teacher._id) {
-        isAuthorizedStudent = true;
-        classId = enrollment.classId;
-        break;
-      }
-    }
-
-    if (!isAuthorizedStudent) throw new ConvexError("Unauthorized");
+    const teacher = await getAuthorizedTeacher(ctx, args.userId);
+    const student = teacher && (await assignedStudent(ctx, teacher, args.studentId));
+    if (!student) throw new ConvexError("Unauthorized");
+    const classId = student.classId;
 
     const existing = await ctx.db
       .query("srs_cards")
@@ -578,10 +485,8 @@ export const resetStudentCard = internalMutation({
       });
     }
 
-    if (!classId) throw new ConvexError("No valid class found for intervention");
-
     await ctx.db.insert("srs_interventions", {
-      teacherId: teacher._id,
+      teacherId: args.userId,
       studentId: args.studentId,
       classId,
       problemFamilyId: args.problemFamilyId,
@@ -600,29 +505,11 @@ export const bumpFamilyPriority = internalMutation({
     problemFamilyId: v.string(),
   },
   handler: async (ctx, args) => {
-    const profile = await ctx.db.get(args.userId);
-    if (!profile) throw new ConvexError("Profile not found");
-
-    const teacher = await getAuthorizedTeacher(ctx, profile._id);
-    if (!teacher) throw new ConvexError("Unauthorized");
-
-    const cls = await ctx.db.get(args.classId);
-    if (!cls) throw new ConvexError("Class not found");
-    if (cls.teacherId !== teacher._id) throw new ConvexError("Unauthorized");
-
-    const enrollments = await ctx.db
-      .query("class_enrollments")
-      .withIndex("by_class", (q) => q.eq("classId", args.classId))
-      .collect();
-
-    const activeStudentIds = enrollments
-      .filter((e) => e.status === "active")
-      .map((e) => e.studentId);
-
+    const students = await classRoster(ctx, args);
     const now = new Date().toISOString();
     let affectedCount = 0;
 
-    for (const studentId of activeStudentIds) {
+    for (const { _id: studentId } of students) {
       const card = await ctx.db
         .query("srs_cards")
         .withIndex("by_student_family", (q) =>
@@ -637,7 +524,7 @@ export const bumpFamilyPriority = internalMutation({
     }
 
     await ctx.db.insert("srs_interventions", {
-      teacherId: teacher._id,
+      teacherId: args.userId,
       classId: args.classId,
       problemFamilyId: args.problemFamilyId,
       interventionType: "bump_priority",
@@ -653,10 +540,7 @@ export const getTeacherClasses = internalQuery({
     userId: v.id("profiles"),
   },
   handler: async (ctx, args) => {
-    const profile = await ctx.db.get(args.userId);
-    if (!profile || (profile.role !== "teacher" && profile.role !== "admin")) {
-      return [];
-    }
+    if (!(await getAuthorizedTeacher(ctx, args.userId))) return [];
 
     const classes = await ctx.db
       .query("classes")

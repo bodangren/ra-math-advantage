@@ -1,4 +1,4 @@
-import { assignRoster } from "./roster";
+import { activeProfile, assignedStudent, assignRoster } from "./roster";
 import { internalMutation, internalQuery, type MutationCtx } from "./_generated/server";
 import { v } from "convex/values";
 import { type Doc, type Id } from "./_generated/dataModel";
@@ -250,7 +250,7 @@ function asMetadataRecord(value: unknown): Record<string, unknown> {
  * @returns An object indicating success with the teacher doc, or failure with reason.
  */
 async function getTeacherProfile(ctx: MutationCtx, teacherProfileId: Id<"profiles">) {
-  const teacher = await ctx.db.get(teacherProfileId);
+  const teacher = await activeProfile(ctx, teacherProfileId);
   if (!teacher) {
     return { ok: false as const, reason: "teacher_not_found" as const };
   }
@@ -263,18 +263,22 @@ async function getTeacherProfile(ctx: MutationCtx, teacherProfileId: Id<"profile
 }
 
 /**
- * Fetches a student profile and validates it belongs to the teacher's organization.
+ * Teachers manage their assigned students. Administrators manage accounts in their organization.
  * @param ctx - The Convex mutation context.
  * @param studentProfileId - The profile ID of the student.
  * @param teacher - The authenticated teacher profile.
  * @returns An object indicating success with the student doc, or failure with reason.
  */
-async function getStudentInTeacherOrg(
+async function getManagedStudent(
   ctx: MutationCtx,
   studentProfileId: Id<"profiles">,
   teacher: TeacherProfile,
+  reactivate = false,
 ) {
-  const student = await ctx.db.get(studentProfileId);
+  const student =
+    teacher.role === "admin"
+      ? await ctx.db.get(studentProfileId)
+      : await assignedStudent(ctx, teacher, studentProfileId, { reactivate });
   if (!student || student.role !== "student" || student.organizationId !== teacher.organizationId) {
     return { ok: false as const, reason: "student_not_found" as const };
   }
@@ -523,7 +527,12 @@ export const updateStudentAccount = internalMutation({
     }
     const teacher = teacherResult.teacher;
 
-    const studentResult = await getStudentInTeacherOrg(ctx, args.studentProfileId, teacher);
+    const studentResult = await getManagedStudent(
+      ctx,
+      args.studentProfileId,
+      teacher,
+      args.deactivate === false,
+    );
     if (!studentResult.ok) {
       return studentResult;
     }
@@ -602,7 +611,7 @@ export const resetStudentPassword = internalMutation({
     }
     const teacher = teacherResult.teacher;
 
-    const studentResult = await getStudentInTeacherOrg(ctx, args.studentProfileId, teacher);
+    const studentResult = await getManagedStudent(ctx, args.studentProfileId, teacher);
     if (!studentResult.ok) {
       return studentResult;
     }
