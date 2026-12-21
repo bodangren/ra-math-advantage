@@ -233,7 +233,7 @@ test("show the candidate prerequisite and a separate return task without grantin
   assert.equal(await tab.count(), 1);
   await tab.click();
   const ids = await page.locator("#target option").evaluateAll((opts) => opts.map((o) => o.value));
-  assert.equal(new Set(ids).size, 115);
+  assert.equal(new Set(ids).size, 118);
   let support = 0,
     draft = 0,
     reviewed = 0,
@@ -279,9 +279,9 @@ test("show the candidate prerequisite and a separate return task without grantin
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     }
   }
-  assert.deepEqual([draft, reviewed, soft, support], [98, 27, 4, 8]);
-  assert.equal(questions.size, 93);
-  assert.equal(returns.size, 115);
+  assert.deepEqual([draft, reviewed, soft, support], [99, 27, 4, 11]);
+  assert.equal(questions.size, 95);
+  assert.equal(returns.size, 118);
   for (const q of questions.values()) assert.ok(!returns.has(q));
   await page.selectOption("#target", "710");
   assert.match(await page.locator("#targetName").innerText(), /IM2 12.5 · IM3 1.5/);
@@ -336,7 +336,7 @@ test("offer direct entry without showing earlier checks or granting credit", asy
   t.after(() => browser.close());
   const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
   await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
-  for (const [name, count] of [["Component checks", 32], ["Prerequisites", 115]]) {
+  for (const [name, count] of [["Component checks", 32], ["Prerequisites", 118]]) {
     await page.getByRole("button", { name, exact: true }).click();
     assert.equal(await page.locator('#component option[value="entry"]').count(), 1);
     const ids = await page.locator("#target option").evaluateAll((items) => items.map((o) => o.value));
@@ -391,7 +391,7 @@ test("show the reason for every conditional check without treating methods as pr
       (r["Conditional check rows"].match(/\d+/g) ?? []).map((id) => id + ">" + r["Review row"]),
     );
     const optional = supportLinks.map(([from, to]) => from + ">" + to).sort();
-    if (optional.join() !== ["19>960", "221>656", "486>488", "52>49", "52>50", "927>928", "937>939", "943>946"].join())
+    if (optional.join() !== ["19>960", "221>656", "486>488", "52>49", "52>50", "927>928", "935>965", "935>966", "937>939", "938>968", "943>946"].join())
       throw Error("Unexpected support decisions");
     const found = methodChecks.map(([from, to, kind, note]) => {
       if (!db.skills[from - 1] || !db.skills[to - 1] || from === to) throw Error("Invalid skill");
@@ -403,7 +403,7 @@ test("show the reason for every conditional check without treating methods as pr
     });
     return { expected: expected.sort(), found: found.sort() };
   });
-  assert.equal(new Set(pairs.expected).size, 1735);
+  assert.equal(new Set(pairs.expected).size, 1748);
   assert.deepEqual(pairs.found, pairs.expected);
   for (const [target, from, decision] of [
     [31, 8, "method"],
@@ -1143,8 +1143,8 @@ test("match every Independent assignment and skill placement in both directions"
   }
   assert.deepEqual(assignments, assigned);
   assert.equal(Object.keys(assigned).length, 201);
-  assert.equal(new Set(skills.map((s) => s["Skill ID"])).size, 961);
-  assert.equal(count, 1135);
+  assert.equal(new Set(skills.map((s) => s["Skill ID"])).size, 968);
+  assert.equal(count, 1142);
   assert.equal(
     lessons.reduce((sum, l) => sum + rows(l["Skill rows"]).length, 0),
     count,
@@ -1223,7 +1223,7 @@ test("follow the shared tangent skill from the skill page and the teacher key", 
   await page.getByRole("button", { name: "Skills", exact: true }).click();
   await page.fill("#search", "919");
   await page.locator("#list summary").click();
-  assert.match(await page.locator("footer").innerText(), /57a7644/);
+  assert.match(await page.locator("footer").innerText(), /2fe62ea/);
   const related = page.locator("#list [data-row='942']");
   assert.equal(await related.count(), 1);
   assert.match(await page.innerText("#list"), /Draft prerequisite/);
@@ -1291,7 +1291,7 @@ test("match IM2 school objectives to the revised Worked phases without adding sk
   );
 });
 
-test("show the revised AP Unit 4 tasks and answer guides without promoting incomplete skill links", async (t) => {
+test("check AP examples, separate evidence and teacher keys across the four units", async (t) => {
   const url = new URL("../../../outputs/hs-curriculum-review.html", import.meta.url);
   const data = JSON.parse(
     readFileSync(url, "utf8")
@@ -1300,34 +1300,38 @@ test("show the revised AP Unit 4 tasks and answer guides without promoting incom
   );
   const gaps = data.objectives.filter(
     (o) =>
-      o.Objective.startsWith("APPC-4.") &&
+      o.Objective.startsWith("APPC-") &&
       (!o["Direct Worked examples"] || !o["Direct skill rows"]),
   );
-  assert.equal(gaps.length, 12);
+  assert.deepEqual(gaps.map(o => o.Objective), ["APPC-2.13.A"]);
+  assert.ok(gaps[0]["Direct Worked examples"]);
+  assert.equal(gaps[0]["Separate evidence"], "905 | 906");
   const reviewed = data.objectives.filter((r) => r["Teacher check"]);
-  assert.equal(reviewed.length, 15);
+  assert.equal(reviewed.length, 31);
   for (const id of ["APPC-4.5.A", "APPC-4.5.B", "APPC-4.7.A"]) {
     const match = reviewed.find((r) => r.Objective === id);
     assert.ok(match["Direct skill rows"] && match["Direct Worked examples"], id);
   }
   for (const row of reviewed) {
-    const topic = row.Objective.split(".")[1];
+    const [course, topic] = row.Objective.split(".");
+    const unit = Number(course.at(-1));
+    const dir = ["polynomial-rational", "exponential-logarithmic", "trigonometric-polar", "parameters-vectors-matrices"][unit - 1];
     const folder = "../../../apps/pre-calculus/curriculum/";
     const lesson = readFileSync(
       new URL(
-        folder + "modules/unit-04-parameters-vectors-matrices/lesson-4-" + topic + "/lesson.md",
+        folder + `modules/unit-0${unit}-${dir}/lesson-${unit}-${topic}/lesson.md`,
         import.meta.url,
       ),
       "utf8",
     );
     const guide = readFileSync(
-      new URL(folder + "topics/unit-4-topic-4." + topic + ".md", import.meta.url),
+      new URL(folder + `topics/unit-${unit}-topic-${unit}.${topic}.md`, import.meta.url),
       "utf8",
     );
     assert.ok(row["Teacher check"]?.length > 40, row.Objective);
     assert.ok(
       lesson
-        .split("## Worked Example")[1]
+        .split(/## (?:Authored )?Worked Example/).at(-1)
         .split("## Guided")[0]
         .includes("**" + row["Classroom example"]),
       row.Objective,
@@ -1336,10 +1340,11 @@ test("show the revised AP Unit 4 tasks and answer guides without promoting incom
       lesson.split("## Independent Practice")[1].includes("**" + row["Independent problem"]),
       row.Objective,
     );
+    const key = guide.split("## Independent Practice Key")[1].split("## Exit Ticket Key")[0];
+    const label = "**" + row["Independent problem"];
     assert.ok(
-      guide
-        .split("## Independent Practice Key")[1]
-        .includes("**" + row["Independent problem"] + "."),
+      key.includes(label + ".**") ||
+        key.includes(label + " (" + row.Objective.slice(5) + ").**"),
       row.Objective,
     );
   }
@@ -1353,7 +1358,7 @@ test("show the revised AP Unit 4 tasks and answer guides without promoting incom
   const details = page.locator("#list details[open]");
   assert.match(await details.innerText(), /Step back/);
   assert.match(await details.innerText(), /two inverse steps/);
-  assert.match(await details.innerText(), /941 partial_operation/);
+  assert.match(await details.innerText(), /968 direct/);
   assert.equal(
     await details.getByRole("link", { name: "Teacher guide" }).getAttribute("href"),
     "../apps/pre-calculus/curriculum/topics/unit-4-topic-4.14.md",
