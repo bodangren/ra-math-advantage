@@ -138,6 +138,34 @@ const extraLabels: Record<string, string> = {
   "model-family": "Model family",
 };
 
+// The server saves each graded answer both in answers and in its scored part.
+// Do not infer a weakness or report a score from conflicting copies.
+export function consistentLessonGrade(
+  data: Doc<"activity_submissions">["submissionData"],
+  score: number | undefined,
+  maxScore: number | undefined,
+) {
+  return (
+    data.contractVersion === "practice.v1" &&
+    data.status === "graded" &&
+    data.mode === "independent_practice" &&
+    data.parts.length > 0 &&
+    data.parts.length === maxScore &&
+    new Set(data.parts.map((p) => p.partId)).size === maxScore &&
+    score === data.parts.filter((p) => p.isCorrect).length &&
+    data.parts.every(
+      (p) =>
+        typeof p.isCorrect === "boolean" &&
+        !p.hintsUsed &&
+        !p.revealStepsSeen &&
+        p.score === Number(p.isCorrect) &&
+        p.maxScore === 1 &&
+        Object.hasOwn(data.answers, p.partId) &&
+        JSON.stringify(p.rawAnswer) === JSON.stringify(data.answers[p.partId]),
+    )
+  );
+}
+
 // A later error can follow from the first incorrect step. Offer one check.
 // Never infer a failure from an absent grade or write mastery from a review.
 export function lessonReview(
@@ -164,27 +192,12 @@ export function lessonReview(
   )?.independent;
   if (
     !practice ||
-    data.status !== "graded" ||
-    data.mode !== "independent_practice" ||
-    score === undefined ||
-    maxScore === undefined ||
     score === maxScore ||
-    data.parts.length !== maxScore ||
-    score !== data.parts.filter((p) => p.isCorrect).length ||
-    data.parts.some(
-      (p) =>
-        typeof p.isCorrect !== "boolean" ||
-        p.hintsUsed ||
-        p.revealStepsSeen ||
-        (p.score !== undefined && p.score !== Number(p.isCorrect)) ||
-        (p.maxScore !== undefined && p.maxScore !== 1) ||
-        !answered(p.partId, p.rawAnswer, practice),
-    )
+    !consistentLessonGrade(data, score, maxScore) ||
+    data.parts.some((p) => !answered(p.partId, p.rawAnswer, practice))
   )
     return;
-  const { parts } = data;
-  const grades = new Map(parts.map(({ partId, isCorrect }) => [partId, isCorrect]));
-  if (grades.size !== parts.length) return;
+  const grades = new Map(data.parts.map(({ partId, isCorrect }) => [partId, isCorrect]));
   if (assigned && checks) {
     if (checks.length !== maxScore || checks.some(([part]) => !grades.has(part))) return;
     const review = checks.find(([part]) => grades.get(part) === false)?.[1];
@@ -193,18 +206,7 @@ export function lessonReview(
 
   // A missed field identifies work to inspect. The paper task checks one component
   // of this assignment. The field does not establish a prerequisite failure.
-  if (
-    !Object.hasOwn(written, key) ||
-    data.contractVersion !== "practice.v1" ||
-    parts.some(
-      (p) =>
-        p.score === undefined ||
-        p.maxScore === undefined ||
-        !answered(p.partId, data.answers[p.partId], practice) ||
-        JSON.stringify(p.rawAnswer) !== JSON.stringify(data.answers[p.partId]),
-    )
-  )
-    return;
+  if (!Object.hasOwn(written, key)) return;
   const rubric = gradeLesson11Practice(practice, {}, true);
   if (rubric.length !== maxScore || rubric.some((p) => !grades.has(p.partId))) return;
   const missed = rubric.find((p) => grades.get(p.partId) === false);

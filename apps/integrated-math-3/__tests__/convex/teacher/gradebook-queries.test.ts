@@ -1043,6 +1043,23 @@ describe("getSubmissionDetailHandler", () => {
   ] as const)(
     "selects the first verified review for %s %s %s with normalization %s",
     async (example, mode, status, normalized, review) => {
+      const parts = [
+        {
+          partId: "normalized",
+          isCorrect: normalized,
+          rawAnswer: "x²+6x+19=0",
+          score: 1,
+          maxScore: 1,
+        },
+        ...[
+          "squared-form",
+          "square-term",
+          "real-part",
+          "radicand",
+          "positive-branch",
+          "negative-branch",
+        ].map((partId) => ({ partId, isCorrect: false, rawAnswer: "20", score: 0, maxScore: 1 })),
+      ];
       const ctx = {
         db: createMockDb({
           profiles: [teacherProfile, studentProfile],
@@ -1078,17 +1095,9 @@ describe("getSubmissionDetailHandler", () => {
                 status,
                 mode,
                 review: "imaginary",
-                parts: [
-                  { partId: "normalized", isCorrect: normalized, rawAnswer: "x²+6x+19=0" },
-                  ...[
-                    "squared-form",
-                    "square-term",
-                    "real-part",
-                    "radicand",
-                    "positive-branch",
-                    "negative-branch",
-                  ].map((partId) => ({ partId, isCorrect: false, rawAnswer: "20" })),
-                ],
+                contractVersion: "practice.v1",
+                answers: Object.fromEntries(parts.map((part) => [part.partId, part.rawAnswer])),
+                parts,
               },
             },
           ],
@@ -1546,7 +1555,7 @@ describe("dated Independent evidence for the student standards report", () => {
     status: "graded",
     attemptNumber: 1,
     parts,
-    answers: { private: "private response" },
+    answers: Object.fromEntries(parts.map((part) => [part.partId, part.rawAnswer])),
   };
   const row = {
     _id: "attempt1",
@@ -1628,6 +1637,22 @@ describe("dated Independent evidence for the student standards report", () => {
     expect(result?.nextCursor).toBeNull();
     expect(JSON.stringify(result)).not.toContain("private response");
   });
+  it("excludes contradictory responses from the standards report even with full points", async () => {
+    for (const answers of [{}, { ...data.answers, "square-term": "a different answer" }]) {
+      for (const correct of [true, false]) {
+        const graded = correct ? parts.map((p) => ({ ...p, isCorrect: true, score: 1 })) : parts;
+        const submission = {
+          ...row,
+          score: correct ? 7 : 6,
+          submissionData: { ...data, answers, parts: graded },
+        };
+        const report = await detail({ activity_submissions: [submission] });
+        expect(report?.history).toEqual([]);
+        expect(report?.competencies).toEqual([]);
+      }
+    }
+  });
+
   it("preserves navigation through pages without matching evidence", async () => {
     const guided = { ...row, submissionData: { ...data, mode: "guided_practice" } };
     const tables = { activity_submissions: [row, ...Array.from({ length: 40 }, () => guided)] };

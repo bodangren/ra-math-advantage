@@ -698,6 +698,31 @@ describe("isolated staged long-division evidence", () => {
     },
   );
 
+  it("requires the saved response and its score to agree before an interactive check", async () => {
+    const setup = fixture();
+    setup.rows("activities")[0].stableActivityId = "math.im3.lesson.1.5.example-4.independent";
+    const answers = { half: "-9/2", constant: "81/4", binomial: "(x+9/2)^2" };
+    await POST(submissionRequest(answers));
+    const stored = setup.rows("activity_submissions")[0]
+      .submissionData as PracticeSubmissionEnvelope;
+    const receipt = async () => (await (await GET(receiptRequest())).json()).receipt;
+    expect((await receipt()).review).toBe("binomial");
+    stored.answers.binomial = "(x-9/2)^2";
+    expect((await receipt()).review).toBeUndefined();
+    delete stored.answers.binomial;
+    expect((await receipt()).review).toBeUndefined();
+    stored.answers.binomial = answers.binomial;
+    const part = stored.parts.find((p) => p.partId === "binomial")!;
+    delete part.score;
+    expect((await receipt()).review).toBeUndefined();
+    part.score = 0;
+    delete part.maxScore;
+    expect((await receipt()).review).toBeUndefined();
+    part.maxScore = 1;
+    expect(await receipt()).toMatchObject({ score: 2, maxScore: 3, review: "binomial" });
+    expect(setup.rows("student_competency")).toEqual([]);
+  });
+
   it("does not suggest a check when the stored points contradict the grade", async () => {
     const setup = fixture();
     setup.rows("activities")[0].stableActivityId = "math.im3.lesson.1.5.example-4.independent";

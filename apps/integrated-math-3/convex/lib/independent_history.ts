@@ -7,7 +7,7 @@ import {
 } from "../../lib/activities/lesson-1-1-practice";
 import type { Id, Doc } from "../_generated/dataModel";
 import type { QueryCtx } from "../_generated/server";
-import { lessonReview } from "./lesson_review";
+import { consistentLessonGrade, lessonReview } from "./lesson_review";
 
 // Read a page of submitted work. A practice score never changes standard mastery.
 // The standards are the reviewed skill links from the shared graph at 9d4950d.
@@ -19,9 +19,6 @@ const skillTitles: Readonly<Record<string, string>> = titles;
 function validIndependentScore(row: Doc<"activity_submissions">) {
   const { submissionData: data, score, maxScore, attemptOrdinal, gradedAt } = row;
   return (
-    data.contractVersion === "practice.v1" &&
-    data.status === "graded" &&
-    data.mode === "independent_practice" &&
     data.activityId === row.activityId &&
     attemptOrdinal !== undefined &&
     Number.isSafeInteger(attemptOrdinal) &&
@@ -31,23 +28,14 @@ function validIndependentScore(row: Doc<"activity_submissions">) {
     Number.isFinite(gradedAt) &&
     gradedAt >= 0 &&
     gradedAt <= 8640000000000000 &&
-    data.parts.length > 0 &&
-    maxScore === data.parts.length &&
-    new Set(data.parts.map((p) => p.partId)).size === maxScore &&
-    data.parts.every(
-      (p) =>
-        (typeof p.rawAnswer === "string"
-          ? p.rawAnswer.trim().length > 0
-          : Array.isArray(p.rawAnswer)
-            ? p.rawAnswer.length > 0
-            : typeof p.rawAnswer === "number" && Number.isFinite(p.rawAnswer)) &&
-        typeof p.isCorrect === "boolean" &&
-        p.score === Number(p.isCorrect) &&
-        p.maxScore === 1 &&
-        !p.hintsUsed &&
-        !p.revealStepsSeen,
-    ) &&
-    score === data.parts.filter((p) => p.isCorrect).length
+    consistentLessonGrade(data, score, maxScore) &&
+    data.parts.every((p) =>
+      typeof p.rawAnswer === "string"
+        ? p.rawAnswer.trim().length > 0
+        : Array.isArray(p.rawAnswer)
+          ? p.rawAnswer.length > 0
+          : typeof p.rawAnswer === "number" && Number.isFinite(p.rawAnswer),
+    )
   );
 }
 
