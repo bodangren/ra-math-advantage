@@ -39,10 +39,11 @@ async function setup() {
   await t.db.insert("class_enrollments", {
     classId: classroom,
     studentId: user,
+    enrolledAt: 0,
     status: "active",
   });
   const lesson = await t.db.insert("lessons", { slug: "module-1-lesson-1" });
-  await t.db.insert("class_lessons", { classId: classroom, lessonId: lesson });
+  await t.db.insert("class_lessons", { classId: classroom, lessonId: lesson, assignedAt: 0 });
   const version = await t.db.insert("lesson_versions", {
     lessonId: lesson,
     status: "published",
@@ -795,4 +796,37 @@ it("does not attach old practice to changed prompts or show inconsistent answers
     await expect(t.save()).rejects.toThrow("replay_conflict");
   }
   expect((await t.submit("9", "direct")).score).toBe(1);
+});
+
+it("keeps optional answers with the class period that includes the missed checkpoint", async () => {
+  const t = await missedReview();
+  const at = Number(t.original.submittedAt);
+  await t.save();
+  const enrollment = t.tables.class_enrollments[0],
+    assignment = t.tables.class_lessons[0];
+  enrollment.enrolledAt = at;
+  assignment.assignedAt = at;
+  expect((await t.rows())[0].checkpoint).toHaveProperty("practice");
+  expect((await t.rows())[0]).not.toHaveProperty("earlierWork");
+  for (const [enrolledAt, assignedAt] of [
+    [at + 1, at],
+    [at, at + 1],
+    [Number.NaN, at],
+    [at, Number.NaN],
+  ]) {
+    enrollment.enrolledAt = enrolledAt;
+    assignment.assignedAt = assignedAt;
+    const row = (await t.rows())[0];
+    expect(row).toMatchObject({ earlierWork: true, score: 0, canRecordExposure: false });
+    expect(row.checkpoint).not.toHaveProperty("practice");
+    expect(await t.resume()).toMatchObject({ position: 1, hint: t.guide.step.hint });
+  }
+  enrollment.status = "withdrawn";
+  await expect(t.rows()).rejects.toThrow("not_allowed");
+  enrollment.status = "active";
+  t.tables.classes[0].archived = true;
+  await expect(t.rows()).rejects.toThrow("not_allowed");
+  t.tables.classes[0].archived = false;
+  t.tables.class_lessons.length = 0;
+  expect(await t.rows()).toEqual([]);
 });

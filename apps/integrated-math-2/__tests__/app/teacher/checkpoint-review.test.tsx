@@ -283,3 +283,35 @@ it("keeps each optional answer and its help with the missed checkpoint", async (
   expect(worked.queryByText(guide.retry.prompt)).toBeNull();
   expect(screen.queryByText(/earned independent credit/)).toBeNull();
 });
+
+it("labels a historical checkpoint without counting it as work for the current assignment", async () => {
+  const checkpoint = { standards: [], retry: false };
+  const row = {
+    activity: "Checkpoint",
+    answer: "3",
+    score: 0,
+    maxScore: 1,
+    feedback: "",
+    submittedAt: 10,
+    checkpoint,
+  };
+  fetchInternalQuery.mockResolvedValueOnce({
+    name: "Student",
+    submissions: [
+      { ...row, id: "a", earlierWork: true },
+      { ...row, id: "b" },
+    ],
+  });
+  render(
+    await StudentEvidence({
+      params: Promise.resolve({ id: "student" }),
+      searchParams: Promise.resolve({ classId: "class" }),
+    }),
+  );
+  const [earlier, current] = screen.getAllByRole("listitem").map((x) => within(x));
+  expect(
+    earlier.getByText(/Keep this result separate from the current class assignment/),
+  ).toBeVisible();
+  expect(earlier.getByText("Score: 0 / 1")).toBeVisible();
+  expect(current.queryByText(/Keep this result separate/)).toBeNull();
+});

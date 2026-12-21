@@ -42,6 +42,12 @@ export default async function StudentEvidence({
           {evidence.submissions.map((s) => (
             <li key={s.id} className="card-surface p-5">
               <h2 className="text-xl">{s.activity}</h2>
+              {s.earlierWork && (
+                <p>
+                  The submission date is earlier than enrollment or assignment, or a date is
+                  missing. Keep this result separate from the current class assignment.
+                </p>
+              )}
               {s.prompt && <p>{s.prompt}</p>}
               <p>Answer: {s.answer}</p>
               <p>

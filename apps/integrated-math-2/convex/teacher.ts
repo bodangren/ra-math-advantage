@@ -55,6 +55,7 @@ export const getStudentEvidence = internalQuery({
         id: v.id("activity_submissions"),
         activity: v.string(),
         prompt: v.optional(v.string()),
+        earlierWork: v.optional(v.literal(true)),
         unverifiedCheckpoint: v.optional(v.literal(true)),
         checkpoint: v.optional(
           v.object({
@@ -122,11 +123,19 @@ export const getStudentEvidence = internalQuery({
       .query("class_lessons")
       .withIndex("by_class_and_lesson", (q) => q.eq("classId", args.classId))
       .take(200);
-    const rows = page.page.filter((row) => assigned.some((a) => a.lessonId === row.lessonId));
+    const assignedAt = new Map(assigned.map((a) => [a.lessonId, a.assignedAt]));
+    const rows = page.page.filter((row) => row.lessonId && assignedAt.has(row.lessonId));
     const correctIndependent = (row: (typeof rows)[number]) =>
       row.submissionData?.mode === "independent_practice" && row.score === 1 && row.maxScore === 1;
     const submissions = await Promise.all(
       rows.map(async (row) => {
+        const start = row.lessonId && assignedAt.get(row.lessonId);
+        const inClass =
+          typeof start === "number" &&
+          Number.isFinite(start) &&
+          Number.isFinite(enrollment.enrolledAt) &&
+          Number.isFinite(row.submittedAt) &&
+          row.submittedAt >= Math.max(start, enrollment.enrolledAt);
         const activity = await ctx.db.get(row.activityId);
         const source = await resolveTeacherExposureSource(ctx, args.studentId, row._id);
         const { mode, seed, difficulty, hintsUsed, revealStepsSeen, correction } =
@@ -162,7 +171,7 @@ export const getStudentEvidence = internalQuery({
             if (guide) {
               prompt = activity.props.prompt;
               const practice =
-                row.score === 0 ? checkpointPractice(guide, row)?.results : undefined;
+                inClass && row.score === 0 ? checkpointPractice(guide, row)?.results : undefined;
               detail = {
                 standards: await lessonStandards(ctx, version._id),
                 retry: row.submissionData.attemptNumber > 1,
@@ -208,6 +217,7 @@ export const getStudentEvidence = internalQuery({
           id: row._id,
           activity: activity?.displayName ?? "Practice",
           ...(prompt ? { prompt } : {}),
+          ...(!inClass ? { earlierWork: true as const } : {}),
           ...(detail ? { checkpoint: detail } : {}),
           ...(mode === "assessment" && !validGrade ? { unverifiedCheckpoint: true as const } : {}),
           ...(independent ? { independent } : {}),
@@ -261,12 +271,7 @@ export const getStudentEvidence = internalQuery({
             source !== null &&
             (source.nodeId === nodeId ? isPilotPublished() : trianglePublished(source.nodeId)) &&
             row.lessonId === source.lesson._id &&
-            row.submittedAt >=
-              Math.max(
-                enrollment.enrolledAt,
-                assigned.find((assignment) => assignment.lessonId === source.lesson._id)
-                  ?.assignedAt ?? Number.POSITIVE_INFINITY,
-              ) &&
+            inClass &&
             activity?._id === source.activity._id,
         };
       }),
