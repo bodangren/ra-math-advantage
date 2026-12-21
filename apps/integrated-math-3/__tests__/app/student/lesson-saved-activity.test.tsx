@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import StudentLessonPage from "@/app/student/lesson/[lessonSlug]/page";
+import { lessonChecks } from "@/lib/lesson-checks";
 import { submitActivity } from "@/lib/activities/submission";
 import { completePhaseRequest } from "@/lib/phase-completion/client";
 
@@ -183,16 +184,13 @@ describe("reload with a saved activity", () => {
   );
 });
 
-it.each([
-  [1, 1, 2],
-  [4, 3, 2],
-  [4, 5, 2],
-  [8, 1, 2],
-  [9, 2, 1],
-  [3, 2, 0],
-])(
-  "uses the current lesson %s.%s for optional practice",
-  async (unitNumber, lessonNumber, count) => {
+// The curriculum test checks the placements. Check that the page renders
+// each list in order and adds no practice to a lesson without checks.
+it.each([...Object.keys(lessonChecks), "1.2"])(
+  "uses the current lesson %s for optional practice",
+  async (lesson) => {
+    const [unitNumber, lessonNumber] = lesson.split(".").map(Number);
+    const checks = lessonChecks[lesson];
     const { fetchInternalQuery } = await import("@/lib/convex/server");
     vi.mocked(fetchInternalQuery).mockResolvedValueOnce({
       lessonTitle: "Lesson",
@@ -210,11 +208,13 @@ it.each([
     });
     render(await StudentLessonPage({ params: Promise.resolve({ lessonSlug: "lesson-alias" }) }));
     const region = screen.queryByRole("region", { name: "Optional practice" });
-    if (!count) {
+    if (!checks) {
       expect(region).toBeNull();
       return;
     }
-    expect(region!.querySelectorAll("summary")).toHaveLength(count);
+    expect(Array.from(region!.querySelectorAll("summary"), (node) => node.textContent)).toEqual(
+      checks.map((check) => check.title),
+    );
     const link = region!.querySelector("a")!;
     expect(document.querySelector(link.hash)).toBeTruthy();
   },
