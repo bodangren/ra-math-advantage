@@ -14,6 +14,19 @@ The [student checks](#student-checks-on-21-december) now cover the 34 prerequisi
 
 The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `f645646` has 976 skills, 1,155 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
+### Earlier lesson editions on 21 December
+
+Check the questions that students see before using scores from an existing class. Keep the earlier answers and teacher decisions.
+
+- **Integrated Math 1 (IM1).** The student and teacher pages show the corrections for 32 original sections. These sections occur in Lessons 1.5, 9.1, 9.4, 10.1, 12.4, 12.8 and 12.9. The pages check the first edition against the original text and lesson details. The stored records stay unchanged. Check custom sections and later editions separately.
+- **Integrated Math 2 (IM2).** Review the warning before you publish a new revision. Existing assignments use that revision. Students start it without credit from an earlier revision. Teachers can inspect earlier prompts, answers and scores by revision. The current review and export omit earlier scores. The app rejects an equal or lower revision number.
+- **Integrated Math 3 (IM3).** If a practice question differs from the public exercise for the current answer key, the app stops grading. Check the prompt, labels, graph and key before the student tries again. The student keeps the original score. The report withholds current advice and standards evidence for the changed task. The comparison cannot detect a change to the private key alone.
+- **Advanced Placement Precalculus.** Open **My written work** to see your earlier answers, scores and teacher feedback. Each response uses the prompt from its saved lesson version. A teacher can grade that response after a new version appears. The new version receives no credit for that response. Publish a new version when you change a prompt. The history cannot recover text that you overwrite in place.
+
+**Local checks.** We used test accounts at phone and desktop widths. We checked all seven IM1 lessons, two classes in IM2, a changed prompt in IM3 Lesson 7.6 and an earlier written grade in Precalculus Topic 1.6. In IM2, the checks covered Lessons 7.7 and 12.9. The IM3 app refused the changed exercise. It accepted the correct answer after we restored the exercise.
+
+**Verification and limits.** The isolated copy passed 797 IM1 tests, 630 IM2 tests and 509 focused IM3 tests. One Precalculus test exceeded five seconds during the first run. It passed alone at the original limit. With a 30-second limit, the full rerun passed 6,943 tests. One inventory check skipped the missing local source files. Formatting, lint, type checks, builds and Measure Doctor passed. We did not change the school deployment or student records. Verify the assigned editions and access in the school system before release.
+
 ### Prerequisites within courses on 21 December
 
 We checked all 69 draft links that start in the same course as their target. They cover 60 targets. Integrated Math 1 (IM1) has 52 links. Integrated Math 2 (IM2) has 12. Integrated Math 3 (IM3) has three. Advanced Placement Precalculus (APPC) has two. The earlier [cross-course review](#review-of-30-draft-links-on-21-december) covered the other 29 current draft links. The full tasks use the earlier operations. Keep the links in draft until curriculum approval. A checkpoint often measures only one operation.
