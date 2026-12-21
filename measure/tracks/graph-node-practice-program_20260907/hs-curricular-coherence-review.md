@@ -14,6 +14,30 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `f645646` has 976 skills, 1,155 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
+### Independent checks for 25 partial references on 22 December
+
+A teacher can now check the missing reasoning for 23 references that cover part of a standard. Two more references in Integrated Math 2 (IM2) had only a worked example in the graph. Each of the 25 has a separate question for direct entry, return after help and independent confirmation. Use the [teacher procedure](#review-one-student). Start with the work the student has already done.
+
+| Course | Partial references | Worked examples only | New questions | Total references with extra checks |
+|---|---:|---:|---:|---:|
+| [Integrated Math 1 (IM1)](../../../apps/integrated-math-1/curriculum/standard-checks.json) | 9 | 0 | 27 | 16 of 58 |
+| [IM2](../../../apps/integrated-math-2/curriculum/standard-checks.json) | 14 | 2 | 48 | 27 of 62 |
+
+**Check the two worked examples first.**
+
+- For [G-SRT.A.3](https://www.thecorestandards.org/Math/Content/HSG/SRT/), ask why two equal angle pairs establish similarity. Check the scale factor in IM2 Lesson 3.1. A student who can dilate a segment still needs to explain why the two rays locate the third vertex after alignment.
+- For [N-RN.A.1](https://www.thecorestandards.org/Math/Content/HSN/RN/), check powers of powers in IM2 Lesson 10.1. Then ask why the exponent rules require a root. A correct radical value alone gives insufficient evidence.
+
+**Check each part.** For [A-REI.C.5](https://www.thecorestandards.org/Math/Content/HSA/REI/), require the argument in both directions. Check that the student can recover the original equation. For A-REI.D.11, the IM1 questions use linear and exponential functions. Check the remaining function families in later courses. For [congruence](https://www.thecorestandards.org/Math/Content/HSG/CO/), record which arguments the student completed independently. Keep a correct proof when another proof needs work.
+
+**Compare representations.** For [F-IF.B.5 and F-IF.B.6](https://www.thecorestandards.org/Math/Content/HSF/IF/), check the possible inputs, endpoints and units. Distinguish a graph estimate from an exact rate. For [S-CP.A.2](https://www.thecorestandards.org/Math/Content/HSS/CP/), compare the joint probability with the product of the two probabilities. Check the two-way table first if the student uses an incorrect count.
+
+**Limits.** The questions supplement existing assignments. They do not change prerequisite approval, grades or placement. Review 14 uncertain objective matches and the full scope of 63 direct matches. Teachers still need to check difficulty and scoring across forms. Keep a decision unknown when the work cannot establish it.
+
+**Local verification.** Commit `0de9b758d` passed 842 IM1 tests, 642 IM2 tests and 20 focused IM3 tests. The checks first failed on the missing sets, the directions and the IM2 rate graph. The graph test compared the plotted points and the signed rates with the three keys. Tests covered all 32 lines of the shared [teacher view](../../../packages/app-shell/src/components/StandardCheck.tsx). The three courses have 252 distinct supplemental prompts.
+
+In local Chrome, a teacher opened all 120 IM1 and IM2 references. All 258 student copies and keys fit one A4 page each. The pages fit widths of 390 and 1,200 pixels. Guest and student accounts could not open the selected teacher pages. Formatting, lint, type checks, builds and Measure Doctor passed in the isolated copy. These tests did not use school accounts or change the live courses.
+
 ### IM1 and IM2 evidence for 120 course references on 22 December
 
 The two courses use 105 distinct Common Core standards. Fifteen occur in both courses. Each [Integrated Math 1 (IM1) reference](../../../apps/integrated-math-1/curriculum/standard-review.json) and [Integrated Math 2 (IM2) reference](../../../apps/integrated-math-2/curriculum/standard-review.json) identifies an actual question. A reference can identify only a supporting operation. Read the limits below the solution. A link or a correct test answer alone cannot establish mastery.
@@ -64,7 +88,7 @@ The [IM1 questions](../../../apps/integrated-math-1/curriculum/standard-checks.j
 - **IM2 numbers.** The first two forms adapt the [complex number lesson](./hs-im2-complex-bridge.md) for [N-CN.A.1, N-CN.A.2 and N-CN.C.7](https://www.thecorestandards.org/Math/Content/HSN/CN/). The confirmation problems use different numbers. Check the [rational and irrational number proofs](https://www.thecorestandards.org/Math/Content/HSN/RN/) separately. A correct radical calculation does not prove a general claim.
 - **IM2 probability.** The bicycle task in 7.7 already asks for both directions of conditioning. Check the ordinary language explanation for [S-CP.A.5](https://www.thecorestandards.org/Math/Content/HSS/CP/). A difference between the two conditional rates does not prove dependence. Compare each conditional rate with the overall rate of the same event.
 
-**Remaining work.** The graph still has 23 component-only course references, 14 that need an objective check and two that have a Worked example only. Check the two IM2 examples first. For G-SRT.A.3, require the reason that equal angles establish similarity. For N-RN.A.1, require the exponent argument for roots. Also check whether the 63 direct skill and objective matches demonstrate all required parts. Teachers still need to confirm the comparability of the drafts.
+**Follow-up.** The [new questions](#independent-checks-for-25-partial-references-on-22-december) supplement the 18 references in this table. They cover the 23 partial references and two worked examples. The graph classifications have not changed.
 
 **Local verification.** The [IM1 tests](../../../apps/integrated-math-1/__tests__/pages/assessment-forms.test.tsx) and [IM2 tests](../../../apps/integrated-math-2/__tests__/app/teacher/assessment-forms.test.tsx) checked all 120 references against the original questions, solutions and criteria. The teacher report exported U for all 58 IM1 and 62 IM2 references. The eight local comparison areas accepted the corresponding codes. We used no school scores.
 

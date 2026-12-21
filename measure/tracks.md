@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   The [independent checks](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#independent-checks-for-25-partial-references-on-22-december) add 75 questions for 23 partial references and two worked examples in IM1 and IM2. Check 14 uncertain matches and 63 direct matches next.
    The [IM1 and IM2 guide](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im1-and-im2-evidence-for-120-course-references-on-22-december) identifies questions for 120 course references. Check separate evidence before credit. The 18 references without an exact course skill have 54 extra questions.
    The [IM3 evidence guide](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im3-evidence-for-all-41-core-standards-on-22-december) covers all 41 core standards. The report requires a check of independent work for each period before a teacher can record mastery from imported IM3 work.
    The [IM3 teacher guide](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im3-checks-for-26-common-core-standards-on-22-december) covers 26 standards with 78 questions. Verify the scoring with teachers. Keep the four inference checks out of local MAP Growth comparisons.
