@@ -14,6 +14,23 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `f645646` has 976 skills, 1,155 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
+### IM3 polynomial lessons on 22 December
+
+Integrated Math 3 (IM3) Module 3 has 252 numbered worksheet problems. The first four lessons contain 186. [Lesson 3.5](#im3-roots-and-zeros-on-22-december) has 66. The [period plan](../../../apps/integrated-math-3/curriculum/module-3-class-period-plan.md) identifies problems that students will see in the app. Use a different problem for independent evidence if the student has seen a solution.
+
+| Lesson | Problems | What to check |
+|---|---:|---|
+| [3.1](../../../apps/integrated-math-3/curriculum/modules/module-3-lesson-1) | 21 | The first group includes equations of higher degree. The second group uses systems. Problem 8 has a border on all four sides. In Problem 20, use c for the unknown starting height. The source gave the answer. Problem 21 has four equations. |
+| [3.2](../../../apps/integrated-math-3/curriculum/modules/module-3-lesson-2) | 73 | In Problem 53, use the fourth root as the new variable. Check both answers in the original equation. Problems 15, 34 and 68 include the dimensions from the drawings. |
+| [3.3](../../../apps/integrated-math-3/curriculum/modules/module-3-lesson-3) | 25 | Check the radical in Problem 4. The table in Problem 16 can disprove a claim. Matching values alone cannot prove an identity. Use Problem 25 after Problem 6. |
+| [3.4](../../../apps/integrated-math-3/curriculum/modules/module-3-lesson-4) | 67 | Count Problems 25 and 37 once. The worksheet repeats the same question. Check the corrected polynomial in Problem 30. Use the tables in Problems 55 and 67. The divisor in Problem 58 contains √3. |
+
+The [course graph](../../../apps/integrated-math-3/curriculum/skill-graph/edges.json) now places all 19 worked examples in the same lessons as the app. The last three examples in Lesson 3.5 were missing. The eight instruction periods retain their objectives. The module still uses 16 periods.
+
+The old graph assigned seven standards to each graphing example. The corrected graph connects both to A-REI.D.11. The second example also uses A-CED.A.1 to write the model. All 32 example links match the reviewed standard targets and primary roles in the [shared graph](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `f645646`. The course links remain drafts. A worked example gives no mastery credit. Preserve the [six holds in this module](./im3-independent-mastery-audit.md).
+
+The isolated IM3 run passed 8,288 tests before the final standard corrections. Two algebraic equivalence tests and three viewport tests did not run. All 568 focused tests passed after the corrections. The curriculum audit passed for all 180 periods. The graph checks found no missing endpoints or cycles in containment and prerequisites. Formatting, lint, type checks, builds and Measure Doctor passed. Verify the school editions and teacher access before classroom use.
+
 ### AP practice history and earlier skills on 22 December
 
 The Advanced Placement (AP) Precalculus gradebook shows the last 100 practice submissions in the class view. Use the [skill history](../../../apps/pre-calculus/app/teacher/gradebook/%5Bstudent%5D/page.tsx) for older attempts on the 18 independent skill checks in Topics 1.1–1.6. This history covers scored skill checks. It excludes optional review answers and written grades.

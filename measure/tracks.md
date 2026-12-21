@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   The [IM3 polynomial lessons](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im3-polynomial-lessons-on-22-december) cover 252 worksheet problems and 19 examples. All 32 Common Core links match the shared graph. Keep the six mastery holds in Module 3. Verify school delivery.
    The [AP practice history](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-practice-history-and-earlier-skills-on-22-december) connects missed parts to 49 operations. The local class check passed with 108 attempts. IM3 Lesson 3.5 now includes all 66 worksheet problems. Verify school access and lesson editions.
    The [IM1 and IM2 checkpoint questions](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#independent-work-after-an-im1-or-im2-checkpoint-on-22-december) let teachers check the method for each of 189 lessons after practice. All 189 student copies printed without answers. Verify the questions with teachers.
    The [AP checks after an error](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-checks-after-an-error-on-22-december) connect 77 scored parts to 49 earlier steps. Students can check the missed operation and return to a new question. The gradebook keeps every original score.
