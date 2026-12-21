@@ -87,7 +87,7 @@ Students solve single exponential/log equations (3^(x+4) = 15, 4^(x+3) − 7 = 2
 
 ## Lesson answers
 
-Use these answers only for [Version 4](../modules/unit-02-exponential-logarithmic/lesson-2-13/lesson.md). Check the original response separately. A retry gives no automatic credit.
+Use these answers only for [Version 5](../modules/unit-02-exponential-logarithmic/lesson-2-13/lesson.md). Check the original response separately. A retry gives no automatic credit.
 
 ## Guided Practice Key
 
@@ -126,6 +126,8 @@ Use these answers only for [Version 4](../modules/unit-02-exponential-logarithmi
 **Problem 4.** From $x=3\log(y+1)-2$, obtain $\log(y+1)=(x+2)/3$. Thus $k^{-1}(x)=10^{(x+2)/3}-1$. Its domain is all real numbers and its range is $(-1,\infty)$.
 
 **Problem 5.** Write $16=(1/4)^{-2}$. A decreasing exponential gives $x-1\le-2$, so $x\le-1$. At $-1$ the two sides equal 16. Include this endpoint. Check the exponential inequality separately from the logarithmic inequality in Problem 1(d).
+
+**Problem 6.** Exchange the input and output to get $x=2^{y-1}+3$. Solve for $y$ to obtain $f^{-1}(x)=1+\log_2(x-3)$. The domain is $x>3$. The range is all real numbers. For $x>3$, $f(f^{-1}(x))=2^{\log_2(x-3)}+3=x$. For every real $x$, $f^{-1}(f(x))=1+\log_2(2^{x-1})=x$.
 
 ## Exit Ticket Key
 

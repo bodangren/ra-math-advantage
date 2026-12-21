@@ -72,6 +72,16 @@ Move all terms to one side to get $2\sin^2 x+\sin x-1=0$. Factor to get $(2\sin 
 Thus $\sin x=1/2$ or $\sin x=-1$. The positive value gives $\pi/6$ and $5\pi/6$. The negative value gives $3\pi/2$.
 At the first two angles, both sides of the original equation equal $1/2$. At $3\pi/2$, both equal $-1$. All three angles satisfy the interval.
 
+**Example 6.** Use the sum identities with two unequal angles, $3t$ and $t$. Express $\sin(4t)$ and $\cos(4t)$ as sums or differences of products.
+
+Write $4t=3t+t$. For sine, each product has one sine and one cosine. Add the products.
+
+$$\sin(4t)=\sin(3t)\cos t+\cos(3t)\sin t$$
+
+For cosine, subtract the product of sines from the product of cosines.
+
+$$\cos(4t)=\cos(3t)\cos t-\sin(3t)\sin t$$
+
 ## Guided Practice
 
 ### Section: text
@@ -108,12 +118,15 @@ At the first two angles, both sides of the original equation equal $1/2$. At $3\
 
 **Problem 3:** $\cos(\pi/8)\cos(\pi/16) - \sin(\pi/8)\sin(\pi/16)$ equals what single trig value?
 
-**Hint:** This matches the cosine sum identity $\cos(\alpha)\cos(\beta) - \sin(\alpha)\sin(\beta)$.
-
 **Problem 4:** Solve each equation on $[0,2\pi)$. State all original restrictions before you rewrite. Check each candidate in the original equation. Show your work to your teacher.
 
 - **(a)** $\cos(2x)=\cos x$
 - **(b)** $\tan x\csc x=1$
+
+**Problem 5.** Write each expression as one trigonometric function. Show the identity that justifies each rewrite.
+
+- **(a)** $\sin(5x)\cos(2x)+\cos(5x)\sin(2x)$
+- **(b)** $\cos(4x)\cos(x)-\sin(4x)\sin(x)$
 
 ## Reflection
 

@@ -81,7 +81,7 @@ Common polar curve types on the AP exam: rose curves r = a sin(nθ) or r = a cos
 
 ## Lesson answers
 
-Use these answers only for [Version 3](../modules/unit-03-trigonometric-polar/lesson-3-14/lesson.md). Check the original response separately. A retry gives no automatic credit.
+Use these answers only for [Version 4](../modules/unit-03-trigonometric-polar/lesson-3-14/lesson.md). Check the original response separately. A retry gives no automatic credit.
 
 ## Guided Practice Key
 
@@ -98,6 +98,10 @@ Use these answers only for [Version 3](../modules/unit-03-trigonometric-polar/le
 **Problem 2.** At $\pi/2,3\pi/4,\pi$ the radii are $-6,0,6$. From $(0,-6)$, the negative radius traces the right half of the lower petal through quadrant IV to the origin. The positive radius then traces the upper half of the left petal through quadrant II to $(-6,0)$.
 
 **Problem 3.** The radius increases from $-6$ at $3\pi/4$ to 0 at $\pi$. Add $\pi$ to the input angle while the radius is negative. The direction runs from $7\pi/4$ toward $2\pi$. From $(3\sqrt2,-3\sqrt2)$ the graph follows the half of the lower-right petal nearest the positive horizontal axis to the origin.
+
+**Problem 4.** In order from $-\pi/2$ to $\pi/2$, the radii are $0,2\sqrt2,4,2\sqrt2,0$. Plot $(0,0),(2,-2),(4,0),(2,2),(0,0)$ in rectangular coordinates. Draw a smooth counterclockwise circle. It starts and ends at the pole. The other horizontal intercept is $(4,0)$.
+
+Multiply by $r$ to get $x^2+y^2=4x$, or $(x-2)^2+y^2=4$. The coordinates are $x=2+2\cos(2\theta)$ and $y=2\sin(2\theta)$. The angle $2\theta$ increases by one full turn, so the graph covers the entire circle.
 
 ## Exit Ticket Key
 

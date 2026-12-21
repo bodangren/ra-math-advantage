@@ -3,7 +3,7 @@ import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 
 export const lesson1_11Slug = "1-11-equivalent-representations";
-export const lesson1_11Version = 3;
+export const lesson1_11Version = 4;
 
 interface SeedLesson1_11Result {
   lessonId: Id<"lessons">;
@@ -147,7 +147,7 @@ export const seedLesson1_11 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** For $f(x) = (x² + x - 2) / (x² - 2x - 3)$, provide: factored form, zeros, holes, VAs, horizontal asymptotes, domain, and a sketch.\n\n**Problem 2:** Use long division to find the slant asymptote of $r(x) = (2x² + 4x + 7) / (6x - 5)$.\n\n**Problem 3:** Given a graph of a rational function with a zero at $x = -1$, a hole at $x = 3$, a VA at $x = 2$, and a horizontal asymptote at $y = 1$, write a possible equation in factored form.",
+                "**Problem 1:** For $f(x) = (x² + x - 2) / (x² - 2x - 3)$, provide: factored form, zeros, holes, VAs, horizontal asymptotes, domain, and a sketch.\n\n**Problem 2:** Use long division to find the slant asymptote of $r(x) = (2x² + 4x + 7) / (6x - 5)$.\n\n**Problem 3:** Given a graph of a rational function with a zero at $x = -1$, a hole at $x = 3$, a VA at $x = 2$, and a horizontal asymptote at $y = 1$, write a possible equation in factored form.\n\n**Problem 4.** Use the binomial theorem to expand $(2x-3)^4$. Show how you obtain each coefficient and sign.",
             },
           },
         ],

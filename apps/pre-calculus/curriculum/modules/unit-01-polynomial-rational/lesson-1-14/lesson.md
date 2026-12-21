@@ -65,6 +65,10 @@ The input is $2008-1988=20$. The prediction is $F(20)=1.06(20)+23.8=45$. This gi
 
 **Solution:** The total cost is $120+3n$ dollars. Divide the total by the number of posters. The average cost is $A(n)=(120+3n)/n=3+120/n$ dollars per poster. The domain consists of positive integers. At $n=20$ the cost is $180/20=9$ dollars per poster. Larger orders spread the setup charge over more posters. The average approaches 3 dollars from above.
 
+**Example 5.** A tracking system records heights of 1, 4 and 11 meters at 0, 1 and 2 seconds. Construct a quadratic for this interval.
+
+Write $h(t)=at^2+bt+c$. The first value gives $c=1$. The coefficient equations for the other values are $a+b=3$ and $4a+2b=10$. Subtract twice the first equation from the second. Then $2a=4$, so $a=2$ and $b=1$. The model is $h(t)=2t^2+t+1$ for $0\le t\le 2$. Substitution gives 1, 4 and 11 meters. These measurements give no evidence for motion outside this interval.
+
 ## Guided Practice
 
 ### Section: text
@@ -93,6 +97,8 @@ The input is $2008-1988=20$. The prediction is $F(20)=1.06(20)+23.8=45$. This gi
 **Problem 3:** Use $F(t)=1.06t+23.8$ for the percentage of doctors who are women. Here $t$ counts years since 1988. The data cover $0\le t\le25$. For 2021, use a recorded value of 55%. Compute the residual in percentage points. Interpret its sign and discuss whether the linear model remains appropriate.
 
 **Problem 4:** A tank holds 10 liters of water with 40 grams of dissolved salt. A solution with 3 grams of salt per liter flows into the tank. The tank holds at most 50 liters. No liquid leaves. Assume the volumes add. Construct a rational function for the salt concentration after $x$ liters enter. State the domain and units. Check the model when $x=0$ and when the tank is full. Show your work to your teacher.
+
+**Problem 5.** A platform is 2 meters high at 0 seconds, 7 meters high at 1 second and 10 meters high at 2 seconds. Assume its height is a quadratic function of time. Construct a model $H(t)$ on $0\le t\le2$. Show how you find its coefficients. Verify all three heights.
 
 ## Reflection
 

@@ -94,12 +94,12 @@ Each ratio is 3 for a step of 10. The one-unit factor satisfies $b^{10}=3$, so $
 
 ### Section: text
 
-**Problem 1:** Which data sets give straight lines on a semi-log plot? Explain each choice.
+**Problem 1:** Draw a semi-log plot for each data set. Use a linear scale for $x$ and a logarithmic scale for $y$. Label both axes. Which plots support an exponential model? Use the slopes to explain each choice.
 - a) x: 1, 2, 3, 4 → y: 3, 6, 12, 24
 - b) x: 1, 2, 3, 4 → y: 2, 5, 10, 17
 - c) x: 1, 2, 3, 4 → y: 100, 50, 25, 12.5
 
-**Problem 2:** A semi-log plot of data forms a line through (0, 5) and (3, 40). Write the linear model, then find the exponential model $y = a \cdot b^x$.
+**Problem 2:** A semi-log plot uses the original positive $y$ values as labels on the logarithmic axis. The line passes through data points $(0,5)$ and $(3,40)$. Write the linear model, then find the exponential model $y = a \cdot b^x$.
 
 **Problem 3:** Table: x: 1, 3, 5, 7, 9 → f(x): 2, 18, 162, 1458, 13122.
 - a) Confirm this is exponential by checking ratios.

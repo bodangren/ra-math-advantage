@@ -72,6 +72,14 @@ $x: 1, 1.1, 1.2, 1.3$ → $k(x): 4, 1, -1, -2$
 
 **Solution:** Differences: $-3$, $-2$, $-1$. These are *increasing* (from -3 to -2 to -1). The function is **concave up**.
 
+**Example 3.** Compare the average rates of $L(x)=3x$, $Q(x)=x^2$ and the sequence $a_n=2^n$ on consecutive intervals with endpoints $1,2,3,4$. How do the rates change?
+
+**Solution.** Each input step is 1. Subtract consecutive outputs and divide by 1. Then subtract consecutive rates.
+
+- The line has outputs $3,6,9,12$. Its rates are $3,3,3$. The changes in rate are $0,0$.
+- The quadratic has outputs $1,4,9,16$. Its rates are $3,5,7$. The changes are $2,2$.
+- The sequence has terms $2,4,8,16$. Its rates are $2,4,8$. The changes are $2,4$. Use only integer indices.
+
 ## Guided Practice
 
 ### Section: text
@@ -93,6 +101,8 @@ $x: 1, 1.1, 1.2, 1.3$ → $k(x): 4, 1, -1, -2$
 **Problem 2:** $x: 1, 3, 5, 7, 9$ → $m(x): -2, -2, -2, -2, -2$. What type of function could produce these values?
 
 **Problem 3:** A quadratic model $h$ has inputs $1,3,5,7$ and corresponding outputs $-1,1,2,2$. Determine the concavity of the model. Use average rates to justify your answer.
+
+**Problem 4.** Use inputs $0,2,4,6$ for $L(x)=5-2x$, $Q(x)=x^2$ and the sequence $a_n=2^n$. Compute the three consecutive average rates for each rule. For each rule, find the two changes between consecutive rates. Explain how the patterns differ.
 
 ## Reflection
 

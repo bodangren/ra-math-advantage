@@ -63,7 +63,7 @@ import {
 } from "@math-platform/math-content/knowledge-space";
 
 export const lesson1_2Slug = "1-2-rates-of-change";
-export const lesson1_2Version = 3;
+export const lesson1_2Version = 4;
 
 interface SeedLesson1_2Result {
   lessonId: Id<"lessons">;
@@ -173,7 +173,7 @@ export const seedLesson1_2 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                '**Example 1:** Find the average rate of change of $f(x) = x^2$ on $[1, 4]$.\n\n**Solution:**\n- $f(1) = 1^2 = 1$\n- $f(4) = 4^2 = 16$\n- AROC = $\\frac{16 - 1}{4 - 1} = \\frac{15}{3} = 5$\n- Interpretation: "The function increases by an average of 5 units for each 1-unit increase in $x$ on the interval $[1, 4]$."\n\n**Example 2:** A population table shows town population at 5-year intervals:\n\n| t (years) | 0 | 5 | 10 | 15 |\n|---|---|---|---|---|\n| P(t) | 12,400 | 15,800 | 18,600 | 20,200 |\n\n**Solution:**\n- AROC on $[0, 5]$: $\\frac{15800 - 12400}{5} = \\frac{3400}{5} = 680$ people/year\n- AROC on $[5, 10]$: $\\frac{18600 - 15800}{5} = \\frac{2800}{5} = 560$ people/year\n- AROC on $[10, 15]$: $\\frac{20200 - 18600}{5} = \\frac{1600}{5} = 320$ people/year\n- The growth rate is slowing — the town is adding fewer people per year each interval.\n\n**Example 3.** A cost in dollars is $C(t) = 500(1.08)^t$ after $t$ years. Find the average rate of change from $t = 2$ to $t = 5$.\n\n**Solution:**\n- $C(2) = 500(1.08)^2 \\approx 583.20$\n- $C(5) = 500(1.08)^5 \\approx 734.6640384$\n- AROC = $\\frac{734.6640384 - 583.20}{3} \\approx 50.49$ dollars per year\n- The cost increases by about 50.49 dollars per year on average from year 2 to year 5.',
+                '**Example 1:** Find the average rate of change of $f(x) = x^2$ on $[1, 4]$.\n\n**Solution:**\n- $f(1) = 1^2 = 1$\n- $f(4) = 4^2 = 16$\n- AROC = $\\frac{16 - 1}{4 - 1} = \\frac{15}{3} = 5$\n- Interpretation: "The function increases by an average of 5 units for each 1-unit increase in $x$ on the interval $[1, 4]$."\n\n**Example 2:** A population table shows town population at 5-year intervals:\n\n| t (years) | 0 | 5 | 10 | 15 |\n|---|---|---|---|---|\n| P(t) | 12,400 | 15,800 | 18,600 | 20,200 |\n\n**Solution:**\n- AROC on $[0, 5]$: $\\frac{15800 - 12400}{5} = \\frac{3400}{5} = 680$ people/year\n- AROC on $[5, 10]$: $\\frac{18600 - 15800}{5} = \\frac{2800}{5} = 560$ people/year\n- AROC on $[10, 15]$: $\\frac{20200 - 18600}{5} = \\frac{1600}{5} = 320$ people/year\n- The growth rate is slowing — the town is adding fewer people per year each interval.\n\n**Example 3.** A cost in dollars is $C(t) = 500(1.08)^t$ after $t$ years. Find the average rate of change from $t = 2$ to $t = 5$.\n\n**Solution:**\n- $C(2) = 500(1.08)^2 \\approx 583.20$\n- $C(5) = 500(1.08)^5 \\approx 734.6640384$\n- AROC = $\\frac{734.6640384 - 583.20}{3} \\approx 50.49$ dollars per year\n- The cost increases by about 50.49 dollars per year on average from year 2 to year 5.\n\n**Example 4.** A cart travels $s(t)=t^2$ meters in $t$ seconds. Compare its rates near 1 second and 3 seconds. Use intervals of width 0.2 second centered at those times.\n\n**Solution.** At 1 second the cart has traveled 1 meter. At 3 seconds it has traveled 9 meters. On $[0.9,1.1]$ the average rate is $(1.21-0.81)/0.2=2$ meters per second. On $[2.9,3.1]$ it is $(9.61-8.41)/0.2=6$ meters per second. The cart travels farther in the second interval of the same length. These averages estimate rates near the two times.',
             },
           },
         ],
@@ -205,7 +205,7 @@ export const seedLesson1_2 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** Find the average rate of change of $f(x) = x^2 + 2x$ on $[1, 3]$. Interpret your result.\n\n**Problem 2:** A car's distance from home is modeled by $d(t)$ where $t$ is in hours. $d(1) = 30$ miles and $d(4) = 150$ miles. Find the average rate of change and explain what it means in context.\n\n**Problem 3:** The average rate of change of a function $k$ on $[2, 5]$ is $-4$. If $k(2) = 10$, find $k(5)$.",
+                "**Problem 1:** Find the average rate of change of $f(x) = x^2 + 2x$ on $[1, 3]$. Interpret your result.\n\n**Problem 2:** A car's distance from home is modeled by $d(t)$ where $t$ is in hours. $d(1) = 30$ miles and $d(4) = 150$ miles. Find the average rate of change and explain what it means in context.\n\n**Problem 3:** The average rate of change of a function $k$ on $[2, 5]$ is $-4$. If $k(2) = 10$, find $k(5)$.\n\n**Problem 4.** A platform has height $h(t)=16-(t-3)^2$ meters at $t$ seconds for $0\\le t\\le 6$. Find the heights at 1 and 4 seconds. Compare the rates near these times. Use the average rates on $[0.9,1.1]$ and $[3.9,4.1]$. Explain how the platform can be higher at 4 seconds while moving down.",
             },
           },
         ],

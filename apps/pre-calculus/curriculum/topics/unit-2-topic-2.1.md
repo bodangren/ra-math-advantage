@@ -87,7 +87,7 @@ Students classify sequences from tables and lists as arithmetic, geometric, or n
 
 ## Lesson answers
 
-Use these answers only for [Version 3](../modules/unit-02-exponential-logarithmic/lesson-2-1/lesson.md). Check the original response separately. A retry gives no automatic credit.
+Use these answers only for [Version 4](../modules/unit-02-exponential-logarithmic/lesson-2-1/lesson.md). Check the original response separately. A retry gives no automatic credit.
 
 ## Guided Practice Key
 
@@ -110,6 +110,8 @@ Use these answers only for [Version 3](../modules/unit-02-exponential-logarithmi
 **Problem 4.** The ratio is $s_{n+1}/s_n=(2\cdot3^{n+1})/(2\cdot3^n)=3$. The sequence is geometric.
 
 **Problem 5.** The difference is $d=(7-(-9))/(5-3)=8$. Thus $a_n=7+8(n-5)=8n-33$ and $a_{20}=160-33=127$.
+
+**Problem 6.** Both functions have domain $\{0,1,2,3,4\}$. Club A has the constant difference 6, so $A(n)=40+6n$. Club B has the constant ratio 2, so $B(n)=40\cdot 2^n$. At week 3 the clubs have 58 and 320 members. Check the two rules separately.
 
 ## Exit Ticket Key
 

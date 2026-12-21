@@ -92,6 +92,8 @@ $= x⁵ + 10x⁴ + 40x³ + 80x² + 80x + 32$
 
 **Problem 3:** Given a graph of a rational function with a zero at $x = -1$, a hole at $x = 3$, a VA at $x = 2$, and a horizontal asymptote at $y = 1$, write a possible equation in factored form.
 
+**Problem 4.** Use the binomial theorem to expand $(2x-3)^4$. Show how you obtain each coefficient and sign.
+
 ## Reflection
 
 ### Section: text

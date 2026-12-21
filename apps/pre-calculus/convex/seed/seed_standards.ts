@@ -153,6 +153,15 @@ export const seedStandards = internalMutation({
         isActive: true,
       },
       {
+        code: "HSA-APR.C.5",
+        description:
+          "Use the Binomial Theorem to expand a binomial raised to a positive integer power. Explain the coefficients and the powers in each term.",
+        studentFriendlyDescription:
+          "I can use the binomial theorem to expand a power of a binomial.",
+        category: "Algebra",
+        isActive: true,
+      },
+      {
         code: "HSA-APR.D.6",
         description:
           "Rewrite simple rational expressions in different forms; write a(x)/b(x) in the form q(x) + r(x)/b(x)",

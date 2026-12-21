@@ -86,7 +86,7 @@ Students plot points on semi-log axes (A(0,5), B(1,300), C(2,20), D(3,150), E(4,
 
 ## Lesson answers
 
-Use these answers only for [Version 3](../modules/unit-02-exponential-logarithmic/lesson-2-15/lesson.md). Check the original response separately. A retry gives no automatic credit.
+Use these answers only for [Version 4](../modules/unit-02-exponential-logarithmic/lesson-2-15/lesson.md). Check the original response separately. A retry gives no automatic credit.
 
 ## Guided Practice Key
 
@@ -106,7 +106,7 @@ Use these answers only for [Version 3](../modules/unit-02-exponential-logarithmi
 
 ## Independent Practice Key
 
-**Problem 1.** The input step is 1 in each table.
+**Problem 1.** The input step is 1 in each table. Check the four plotted points in each case. At equal horizontal steps, compare changes in $\log(y)$. Plot (a) gives a rising line. Plot (b) has decreasing slopes. Plot (c) gives a falling line.
 
 - **(a)** Yes. Doubling the output adds $\log(2)$ to each height.
 - **(b)** No. The ratios $5/2,10/5,17/10$ vary, so the height changes vary.

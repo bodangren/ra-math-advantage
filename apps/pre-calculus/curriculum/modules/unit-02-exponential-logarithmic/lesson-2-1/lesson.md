@@ -67,6 +67,10 @@ $$g_n = -2 \cdot (-4)^{(n-3)}$$
 
 $$g_{11} = -2 \cdot (-4)^8 = -2 \cdot 65536 = -131072$$
 
+**Example 3.** Two collections start with 12 stamps each. Each month the first collection gains 5 stamps. The second triples in size. Express each count as a function of the number of complete months through month 3.
+
+Use $n=0,1,2,3$. Addition gives $A(n)=12+5n$. The counts are 12, 17, 22 and 27. Multiplication gives $G(n)=12\cdot3^n$. The counts are 12, 36, 108 and 324. Both rules give 12 when $n=0$.
+
 ## Guided Practice
 
 ### Section: text
@@ -98,6 +102,8 @@ c) 1, 3, 2, 6, 4, 12, ...
 **Problem 4:** Classify as arithmetic, geometric, or neither: $s_n = 2 \cdot 3^n$. If it fits a type, state the common difference or ratio.
 
 **Problem 5:** Let $a_n$ be arithmetic with $a_5 = 7$ and $a_3 = -9$. Find $a_n$ and $a_{20}$.
+
+**Problem 6.** Two clubs each have 40 members in week 0. Club A adds 6 members each week. Club B doubles its membership each week. These rules apply through week 4. Write a function for each club using the whole-number week index $n$. State the domain. Check both rules in week 3.
 
 ## Reflection
 

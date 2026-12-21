@@ -3,7 +3,7 @@ import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 
 export const lesson3_10Slug = "3-10-trig-equations-inequalities";
-export const lesson3_10Version = 3;
+export const lesson3_10Version = 4;
 
 interface SeedLesson3_10Result {
   lessonId: Id<"lessons">;
@@ -145,7 +145,7 @@ export const seedLesson3_10 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** Find all solutions on $[0, 2\\pi)$: $2\\sin(x) = \\sqrt{2}$, $\\cos(x) = 1/2$, $\\tan(x) = -1$.\n\n**Problem 2:** Write the general solution for $\\cos(x) = 0$.\n\n**Hint:** Cosine is zero at $x = \\pi/2$ and $x = 3\\pi/2$ on $[0, 2\\pi)$. General solutions repeat every $2\\pi$.\n\n**Problem 3:** Find all $\\theta$ in $[0, 2\\pi)$ where $(2\\cos(\\theta) - 1)(\\sin(\\theta) + 1) < 0$.\n\n**Hint:** Find zeros of each factor, build a sign chart, and determine where the product is negative.",
+                "**Problem 1:** Find all solutions on $[0, 2\\pi)$: $2\\sin(x) = \\sqrt{2}$, $\\cos(x) = 1/2$, $\\tan(x) = -1$.\n\n**Problem 2:** Write the general solution for $\\cos(x) = 0$.\n\n**Problem 3:** Find all $\\theta$ in $[0, 2\\pi)$ where $(2\\cos(\\theta) - 1)(\\sin(\\theta) + 1) < 0$.",
             },
           },
         ],

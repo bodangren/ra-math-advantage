@@ -83,7 +83,7 @@ Tangent has period π rather than 2π because the terminal ray reaches a vertica
 
 ## Lesson answers
 
-Use these answers only for [Version 4](../modules/unit-03-trigonometric-polar/lesson-3-8/lesson.md). Check the original response separately. A retry gives no automatic credit.
+Use these answers only for [Version 5](../modules/unit-03-trigonometric-polar/lesson-3-8/lesson.md). Check the original response separately. A retry gives no automatic credit.
 
 ## Guided Practice Key
 
@@ -105,6 +105,8 @@ Use these answers only for [Version 4](../modules/unit-03-trigonometric-polar/le
 
 **Problem 4.** The circle points are $(-\sqrt{2}/2,\sqrt{2}/2),(-1,0),(-\sqrt{2}/2,-\sqrt{2}/2)$. Divide each vertical coordinate by its horizontal coordinate. Plot angle in radians horizontally and slope vertically. Draw one increasing curve through $(3\pi/4,-1),(\pi,0),(5\pi/4,1)$.
 The horizontal coordinate is negative. The vertical coordinate changes from positive to negative at $\pi$. Thus the slope changes from negative to positive through zero. The horizontal coordinate vanishes at both ends. Draw vertical asymptotes at $\theta=\pi/2$ and $\theta=3\pi/2$. From inside the interval the slope approaches $-\infty$ at the left and $+\infty$ at the right. Exclude both ends.
+
+**Problem 5.** Apply a horizontal stretch by 4, then shift right by $\pi$. Apply a vertical stretch by 5, then shift down by 2. The period is $4\pi$. The branch extends half a period to either side of $\pi$, so the asymptotes are $\theta=-\pi$ and $\theta=3\pi$. Accept an equivalent description that gives the same graph.
 
 ## Exit Ticket Key
 

@@ -38,7 +38,12 @@ it.each(cases)(
     }
     expect(independent).not.toContain(answer);
     const key = (phaseTitle: string, text: string) =>
-      teacherKey({ topic: id, version: 4, phaseTitle, prompts: [text] });
+      teacherKey({
+        topic: id,
+        version: ["1.14", "2.13"].includes(id) ? 5 : 4,
+        phaseTitle,
+        prompts: [text],
+      });
     expect(key("Independent Practice", independent)).toContain(answer);
     expect(key("Guided Practice", guided)).toBeTruthy();
     const seed = read("convex/seed/seed_lesson_" + id.replace(".", "_") + ".ts");
@@ -69,3 +74,36 @@ it("compares both models on the same interval and checks both inequality types",
   expect(key(13)).toContain("2<x<6");
   expect(key(13)).toContain("x\\le-1");
 });
+
+it.each(["1.11", "1.14", "2.1", "2.13", "2.15", "3.8", "3.10", "3.12", "3.14"])(
+  "keeps the %s practice text aligned with the current lesson without granting credit",
+  (id) => {
+    const unit = id[0];
+    const folder = ["polynomial-rational", "exponential-logarithmic", "trigonometric-polar"][
+      Number(unit) - 1
+    ];
+    const lesson = read(
+      "curriculum/modules/unit-0" +
+        unit +
+        "-" +
+        folder +
+        "/lesson-" +
+        id.replace(".", "-") +
+        "/lesson.md",
+    );
+    const [worked, guided] = lesson
+      .split(/^## .+\n\n### Section: text\n\n/gm)
+      .slice(-4)
+      .map((s) => s.trim());
+    const rows = activities.filter(
+      (row: { nodeId: string; props: { content?: string } }) =>
+        row.nodeId.startsWith("math.precalc.skill." + id + ".") &&
+        typeof row.props.content === "string",
+    );
+    expect(rows.length).toBeGreaterThanOrEqual(2);
+    for (const row of rows) {
+      expect(row.srsEligible).toBe(false);
+      expect(row.props.content).toBe(row.mode === "worked_example" ? worked : guided);
+    }
+  },
+);

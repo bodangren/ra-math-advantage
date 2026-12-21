@@ -3,7 +3,7 @@ import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 
 export const lesson2_15Slug = "2-15-semi-log-plots";
-export const lesson2_15Version = 3;
+export const lesson2_15Version = 4;
 
 interface SeedLesson2_15Result {
   lessonId: Id<"lessons">;
@@ -145,7 +145,7 @@ export const seedLesson2_15 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** Which data sets give straight lines on a semi-log plot? Explain each choice.\n- a) x: 1, 2, 3, 4 → y: 3, 6, 12, 24\n- b) x: 1, 2, 3, 4 → y: 2, 5, 10, 17\n- c) x: 1, 2, 3, 4 → y: 100, 50, 25, 12.5\n\n**Problem 2:** A semi-log plot of data forms a line through (0, 5) and (3, 40). Write the linear model, then find the exponential model $y = a \\cdot b^x$.\n\n**Problem 3:** Table: x: 1, 3, 5, 7, 9 → f(x): 2, 18, 162, 1458, 13122.\n- a) Confirm this is exponential by checking ratios.\n- b) Write the semi-log linear model.\n- c) Convert to $y = a \\cdot b^x$.\n\n**Problem 4:** Explain why equally-spaced marks on a logarithmic y-axis represent multiplicative steps. If the marks read 1, 10, 100, 1000, what is the multiplicative factor between consecutive marks?",
+                "**Problem 1:** Draw a semi-log plot for each data set. Use a linear scale for $x$ and a logarithmic scale for $y$. Label both axes. Which plots support an exponential model? Use the slopes to explain each choice.\n- a) x: 1, 2, 3, 4 → y: 3, 6, 12, 24\n- b) x: 1, 2, 3, 4 → y: 2, 5, 10, 17\n- c) x: 1, 2, 3, 4 → y: 100, 50, 25, 12.5\n\n**Problem 2:** A semi-log plot uses the original positive $y$ values as labels on the logarithmic axis. The line passes through data points $(0,5)$ and $(3,40)$. Write the linear model, then find the exponential model $y = a \\cdot b^x$.\n\n**Problem 3:** Table: x: 1, 3, 5, 7, 9 → f(x): 2, 18, 162, 1458, 13122.\n- a) Confirm this is exponential by checking ratios.\n- b) Write the semi-log linear model.\n- c) Convert to $y = a \\cdot b^x$.\n\n**Problem 4:** Explain why equally-spaced marks on a logarithmic y-axis represent multiplicative steps. If the marks read 1, 10, 100, 1000, what is the multiplicative factor between consecutive marks?",
             },
           },
         ],

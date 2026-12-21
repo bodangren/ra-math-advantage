@@ -25,7 +25,7 @@ const reviewed: Record<string, string[]> = {
   "1.7": ["HSF-IF.C.7d", "HSA-APR.D.6"],
   "1.8": ["HSF-IF.C.7d", "HSA-SSE.A.2"],
   "1.9": ["HSF-IF.C.7d"],
-  "1.11": ["HSA-APR.D.6", "HSF-IF.C.7d"],
+  "1.11": ["HSA-APR.D.6", "HSF-IF.C.7d", "HSA-APR.C.5"],
   "1.13": ["HSS-ID.B.6", "HSF-IF.B.6"],
   "1.14": ["HSS-ID.B.6", "HSF-BF.A.1"],
   "2.3": ["HSF-IF.C.7e", "HSF-LE.A.1"],
@@ -67,21 +67,25 @@ it("has one written lesson per topic in every unit", () => {
 it.each(ids)("matches the seven authored sections and keeps prior work for %s", async (id) => {
   const { db, rows } = createHarness();
   const topic = id.replace("_", ".");
-  const revised = [
+  const fifth = ["1.14", "2.13", "3.8", "3.12"];
+  const fourth = [
     "1.1",
+    "1.2",
+    "1.3",
     "1.5",
     "1.6",
-    "1.14",
+    "1.11",
+    "2.1",
     "2.2",
     "2.7",
     "2.8",
-    "2.13",
+    "2.15",
     "3.1",
     "3.4",
-    "3.8",
-    "3.12",
+    "3.10",
+    "3.14",
   ];
-  const edition = revised.includes(topic) ? 4 : topic === "2.6" ? 2 : 3;
+  const edition = fifth.includes(topic) ? 5 : fourth.includes(topic) ? 4 : topic === "2.6" ? 2 : 3;
   expect(read("topics/unit-" + topic[0] + "-topic-" + topic + ".md")).toContain(
     "[Version " + edition + "]",
   );
@@ -227,3 +231,34 @@ it("requires two graph readings in Topic 1.6 and limits the key to the new promp
   expect(teacherKey({ ...row, version: 3 })).toBeNull();
   expect(teacherKey({ ...row, prompts: [task.split("**Problem 4")[0].trim()] })).toBeNull();
 });
+
+it.each([
+  ["1_2", "Compare the rates near", "14.79-15.19", "0.9,1.1"],
+  ["1_3", "two changes between consecutive rates", "4.5,18", "integer indices"],
+  ["1_11", "(2x-3)^4", "16x^4-96x^3+216x^2-216x+81", "Pascal"],
+  ["1_14", "Verify all three heights", "H(t)=-t^2+6t+2", "coefficient equations"],
+  ["2_1", "whole-number", "40+6n", "stamps"],
+  ["2_13", "2^{x-1}+3", "1+\\log_2(x-3)", "inverse"],
+  ["2_15", "Draw a semi-log plot", "rising line", "log"],
+  ["3_8", "Describe the transformations", "horizontal stretch", "horizontal compression"],
+  ["3_10", "(\\sin(\\theta) + 1) < 0", "3\\pi/2,5\\pi/3", "cos"],
+  ["3_12", "\\sin(5x)", "\\sin(7x)", "unequal angles"],
+  ["3_14", "Sketch the complete polar graph", "(x-2)^2+y^2=4", "polar circle"],
+])(
+  "gives the student an independent task and a matching private key for %s",
+  (id, task, solution, example) => {
+    const [worked, , independent] = source(id)
+      .split(/^## .+\n\n### Section: text\n\n/gm)
+      .slice(-4)
+      .map((part) => part.trim());
+    const topic = id.replace("_", ".");
+    const version = ["1.14", "2.13", "3.8", "3.12"].includes(topic) ? 5 : 4;
+    const row = { topic, version, prompts: [independent], phaseTitle: "Independent Practice" };
+    expect(worked.toLowerCase()).toContain(example.toLowerCase());
+    expect(independent).toContain(task);
+    expect(independent).not.toContain(solution);
+    if (id === "3_10" || id === "3_12") expect(independent).not.toMatch(/\*\*Hint/);
+    expect(teacherKey(row)).toContain(solution);
+    expect(teacherKey({ ...row, version: version - 1 })).toBeNull();
+  },
+);

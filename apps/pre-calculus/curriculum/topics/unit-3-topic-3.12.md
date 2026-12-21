@@ -84,7 +84,7 @@ The matching activity in Worksheet B is a high-engagement format: each simplifie
 
 ## Lesson answers
 
-Use these answers only for [Version 4](../modules/unit-03-trigonometric-polar/lesson-3-12/lesson.md). Check the original response separately. A retry gives no automatic credit.
+Use these answers only for [Version 5](../modules/unit-03-trigonometric-polar/lesson-3-12/lesson.md). Check the original response separately. A retry gives no automatic credit.
 
 ## Guided Practice Key
 
@@ -108,6 +108,8 @@ Use these answers only for [Version 4](../modules/unit-03-trigonometric-polar/le
 
 - **(a)** Both sides exist on the full interval. Substitute $2\cos^2 x-1=\cos x$. Factor to get $(2\cos x+1)(\cos x-1)=0$. Thus $\cos x=-1/2$ or $\cos x=1$. The solutions are $0,2\pi/3,4\pi/3$. Both sides equal $1$ at zero and $-1/2$ at the other two angles. Exclude $2\pi$.
 - **(b)** Require $\sin x\ne0$ and $\cos x\ne0$. Exclude $0,\pi/2,\pi,3\pi/2$. On the remaining domain, the product equals $1/\cos x$. The equation requires $\cos x=1$. The only candidate in the interval is zero. The original cosecant is undefined there. The equation has no solution.
+
+**Problem 5.** For (a), the sine sum identity gives $\sin(5x+2x)=\sin(7x)$. For (b), the cosine sum identity gives $\cos(4x+x)=\cos(5x)$. Check the sign between the products in each identity.
 
 ## Exit Ticket Key
 

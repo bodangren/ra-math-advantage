@@ -80,7 +80,7 @@
 
 ## Lesson answers
 
-Use these answers only for [Version 3](../modules/unit-01-polynomial-rational/lesson-1-2/lesson.md). Check the original response separately. A retry gives no automatic credit.
+Use these answers only for [Version 4](../modules/unit-01-polynomial-rational/lesson-1-2/lesson.md). Check the original response separately. A retry gives no automatic credit.
 
 ## Guided Practice Key
 
@@ -95,6 +95,8 @@ Use these answers only for [Version 3](../modules/unit-01-polynomial-rational/le
 **Problem 2.** The average rate is $(150-30)/(4-1)=40$ miles per hour. On average, the distance from home increased by 40 miles each hour. The endpoints alone do not give the total distance driven.
 
 **Problem 3.** The input change is 3. The output change is $-4(3)=-12$. Thus $k(5)=10-12=-2$.
+
+**Problem 4.** The heights are $h(1)=12$ and $h(4)=15$ meters. Near 1 second the average rate is $(12.39-11.59)/0.2=4$ meters per second. Near 4 seconds it is $(14.79-15.19)/0.2=-2$ meters per second. The platform rises to 16 meters at 3 seconds. At 4 seconds it has started to fall but remains above its height at 1 second. Check the signed rates separately from the height comparison.
 
 ## Exit Ticket Key
 

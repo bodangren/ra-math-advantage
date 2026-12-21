@@ -81,7 +81,7 @@
 
 ## Lesson answers
 
-Use these answers only for [Version 3](../modules/unit-01-polynomial-rational/lesson-1-11/lesson.md). Check the original response separately. A retry gives no automatic credit.
+Use these answers only for [Version 4](../modules/unit-01-polynomial-rational/lesson-1-11/lesson.md). Check the original response separately. A retry gives no automatic credit.
 
 ## Guided Practice Key
 
@@ -102,6 +102,8 @@ Use these answers only for [Version 3](../modules/unit-01-polynomial-rational/le
 **Problem 2.** Subtract $\frac{x}{3}(6x-5)$ to get $\frac{17}{3}x+7$. Subtract $\frac{17}{18}(6x-5)$ to get $211/18$. The remainder divided by $6x-5$ tends to zero. The slant asymptote is $y=x/3+17/18$.
 
 **Problem 3.** One choice is $\frac{(x+1)(x-3)}{(x-2)(x-3)}$. The common factor gives a hole at $(3,4)$. The remaining factors give a zero at $-1$ and a vertical asymptote at $x=2$. Equal leading coefficients give $y=1$.
+
+**Problem 4.** Use the coefficients $1,4,6,4,1$. The terms are $(2x)^4$, $4(2x)^3(-3)$, $6(2x)^2(-3)^2$, $4(2x)(-3)^3$ and $(-3)^4$. Their sum is $16x^4-96x^3+216x^2-216x+81$. Check the powers of 2 and the alternating signs.
 
 ## Exit Ticket Key
 

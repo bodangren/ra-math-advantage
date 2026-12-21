@@ -180,6 +180,7 @@ const unit1LessonStandards: LessonStandardLink[] = [
   // 1-11 Equivalent Representations
   { lessonSlug: "1-11-equivalent-representations", standardCode: "HSA-APR.D.6", isPrimary: true },
   { lessonSlug: "1-11-equivalent-representations", standardCode: "HSF-IF.C.7d", isPrimary: false },
+  { lessonSlug: "1-11-equivalent-representations", standardCode: "HSA-APR.C.5", isPrimary: false },
   // 1-12 Transformations of Functions
   { lessonSlug: "1-12-transformations-of-functions", standardCode: "HSF-BF.B.3", isPrimary: true },
   // 1-13 Function Model Selection

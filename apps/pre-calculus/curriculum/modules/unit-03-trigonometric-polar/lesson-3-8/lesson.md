@@ -84,6 +84,10 @@ A half turn changes $(x,y)$ to $(-x,-y)$ and preserves the slope. Repeat the bra
 
 ![An increasing tangent branch crosses zero at angle zero. The slope is negative one at negative pi over four and one at pi over four. Dashed vertical lines mark the excluded angles.](/circle-tangent.svg)
 
+**Example 6.** Describe $y=2\tan(3(x-1))+4$ using the graph of $y=\tan x$.
+
+The factor 3 gives a horizontal compression to one third of the original width. Then shift right by 1. Double each output and shift up by 4. The center of one branch moves to $(1,4)$. The period is $\pi/3$. Its nearest asymptotes are $x=1-\pi/6$ and $x=1+\pi/6$.
+
 ## Guided Practice
 
 ### Section: text
@@ -115,6 +119,8 @@ A half turn changes $(x,y)$ to $(-x,-y)$ and preserves the slope. Repeat the bra
 **Problem 3:** Find exact values without a calculator: $\tan(17\pi/6)$, $\tan(3\pi/4)$, $\tan(2\pi/3)$, $\tan(5\pi/3)$, $\tan(11\pi/6)$, $\tan(\pi)$.
 
 **Problem 4:** Use unit circle coordinates to make a slope table at $3\pi/4,\pi,5\pi/4$. Draw the tangent graph on $(\pi/2,3\pi/2)$. Label both axes, the zero and both asymptotes. Explain the sign of the slope on each side of the zero. Describe the behavior near each end. Show your table and graph to your teacher.
+
+**Problem 5.** Describe the transformations from $y=\tan\theta$ to $y=5\tan((\theta-\pi)/4)-2$. State the period. Find the two vertical asymptotes of the branch with center $(\pi,-2)$.
 
 ## Reflection
 

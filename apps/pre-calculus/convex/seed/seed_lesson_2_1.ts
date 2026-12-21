@@ -3,7 +3,7 @@ import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 
 export const lesson2_1Slug = "2-1-arithmetic-geometric-sequences";
-export const lesson2_1Version = 3;
+export const lesson2_1Version = 4;
 
 interface SeedLesson2_1Result {
   lessonId: Id<"lessons">;
@@ -113,7 +113,7 @@ export const seedLesson2_1 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Example 1:** Let $a_n$ be arithmetic with $a_3 = 8$ and $d = -3$. Find $a_n$ and $a_{12}$.\n\n**Solution:**\n$$a_n = a_3 + d(n - 3) = 8 + (-3)(n - 3) = 8 - 3n + 9 = 17 - 3n$$\n\nChecking: $a_3 = 17 - 9 = 8$.\n\n$$a_{12} = 17 - 3(12) = 17 - 36 = -19$$\n\n**Example 2:** Let $g_n$ be geometric with $g_3 = -2$ and $g_6 = 128$. Find $g_n$ and $g_{11}$.\n\n**Solution:**\n$$128 = -2 \\cdot r^{(6-3)} \\implies 128 = -2r^3 \\implies r^3 = -64 \\implies r = -4$$\n\n$$g_n = -2 \\cdot (-4)^{(n-3)}$$\n\n$$g_{11} = -2 \\cdot (-4)^8 = -2 \\cdot 65536 = -131072$$",
+                "**Example 1:** Let $a_n$ be arithmetic with $a_3 = 8$ and $d = -3$. Find $a_n$ and $a_{12}$.\n\n**Solution:**\n$$a_n = a_3 + d(n - 3) = 8 + (-3)(n - 3) = 8 - 3n + 9 = 17 - 3n$$\n\nChecking: $a_3 = 17 - 9 = 8$.\n\n$$a_{12} = 17 - 3(12) = 17 - 36 = -19$$\n\n**Example 2:** Let $g_n$ be geometric with $g_3 = -2$ and $g_6 = 128$. Find $g_n$ and $g_{11}$.\n\n**Solution:**\n$$128 = -2 \\cdot r^{(6-3)} \\implies 128 = -2r^3 \\implies r^3 = -64 \\implies r = -4$$\n\n$$g_n = -2 \\cdot (-4)^{(n-3)}$$\n\n$$g_{11} = -2 \\cdot (-4)^8 = -2 \\cdot 65536 = -131072$$\n\n**Example 3.** Two collections start with 12 stamps each. Each month the first collection gains 5 stamps. The second triples in size. Express each count as a function of the number of complete months through month 3.\n\nUse $n=0,1,2,3$. Addition gives $A(n)=12+5n$. The counts are 12, 17, 22 and 27. Multiplication gives $G(n)=12\\cdot3^n$. The counts are 12, 36, 108 and 324. Both rules give 12 when $n=0$.",
             },
           },
         ],
@@ -145,7 +145,7 @@ export const seedLesson2_1 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** Classify the sequence. Write an explicit formula. Use index 1 for the first term. The terms are $-16,-8,-4,-2,-1,\\ldots$.\n\n**Problem 2:** Let $g_n$ be geometric with $g_1 = 5$ and $r = -2$. Find $g_n$ and $g_6$.\n\n**Problem 3:** Let $g_n$ be geometric with $g_2 = 48$ and $g_7 = 1.5$. Find $g_n$ and $g_{10}$.\n\n**Problem 4:** Classify as arithmetic, geometric, or neither: $s_n = 2 \\cdot 3^n$. If it fits a type, state the common difference or ratio.\n\n**Problem 5:** Let $a_n$ be arithmetic with $a_5 = 7$ and $a_3 = -9$. Find $a_n$ and $a_{20}$.",
+                "**Problem 1:** Classify the sequence. Write an explicit formula. Use index 1 for the first term. The terms are $-16,-8,-4,-2,-1,\\ldots$.\n\n**Problem 2:** Let $g_n$ be geometric with $g_1 = 5$ and $r = -2$. Find $g_n$ and $g_6$.\n\n**Problem 3:** Let $g_n$ be geometric with $g_2 = 48$ and $g_7 = 1.5$. Find $g_n$ and $g_{10}$.\n\n**Problem 4:** Classify as arithmetic, geometric, or neither: $s_n = 2 \\cdot 3^n$. If it fits a type, state the common difference or ratio.\n\n**Problem 5:** Let $a_n$ be arithmetic with $a_5 = 7$ and $a_3 = -9$. Find $a_n$ and $a_{20}$.\n\n**Problem 6.** Two clubs each have 40 members in week 0. Club A adds 6 members each week. Club B doubles its membership each week. These rules apply through week 4. Write a function for each club using the whole-number week index $n$. State the domain. Check both rules in week 3.",
             },
           },
         ],

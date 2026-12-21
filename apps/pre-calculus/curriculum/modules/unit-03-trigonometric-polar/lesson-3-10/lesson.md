@@ -94,11 +94,7 @@ For **trigonometric inequalities**, use a five-step sign chart method:
 
 **Problem 2:** Write the general solution for $\cos(x) = 0$.
 
-**Hint:** Cosine is zero at $x = \pi/2$ and $x = 3\pi/2$ on $[0, 2\pi)$. General solutions repeat every $2\pi$.
-
 **Problem 3:** Find all $\theta$ in $[0, 2\pi)$ where $(2\cos(\theta) - 1)(\sin(\theta) + 1) < 0$.
-
-**Hint:** Find zeros of each factor, build a sign chart, and determine where the product is negative.
 
 ## Reflection
 

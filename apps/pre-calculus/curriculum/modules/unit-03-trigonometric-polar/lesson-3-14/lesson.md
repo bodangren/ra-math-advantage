@@ -71,6 +71,10 @@ For polar functions, $\theta$ is the independent variable and $r$ is the depende
 - At $\theta=5\pi/6$, $r=0$. From $2\pi/3$ to $5\pi/6$, the curve travels from $(-3,3\sqrt3)$ to the origin along one half of the upper-left petal.
 - From $5\pi/6$ to $\pi$, the radius is negative. The plotted direction is $\theta+\pi$. This traces the lower half of the right petal from the origin to $(6,0)$.
 
+**Example 5.** Sketch the polar circle $r=2\sin\theta$ for $0\le\theta\le\pi$.
+
+Use angles $0,\pi/4,\pi/2,3\pi/4,\pi$. The radii are $0,\sqrt2,2,\sqrt2,0$. Convert with $x=r\cos\theta$ and $y=r\sin\theta$. Mark $(0,0),(1,1),(0,2),(-1,1),(0,0)$ in that order. Multiply the polar equation by $r$ to get $x^2+y^2=2y$. Complete the square to get $x^2+(y-1)^2=1$. Draw the circle of radius 1 about $(0,1)$. Use arrows to show one counterclockwise turn.
+
 ## Guided Practice
 
 ### Section: text
@@ -97,11 +101,13 @@ For polar functions, $\theta$ is the independent variable and $r$ is the depende
 - $r = 6\cos(4\theta)$
 - $r = \theta$ (for $0 \leq \theta \leq 3\pi/2$)
 
-**Problem 2:** $f(\theta) = 6\cos(2\theta)$ on $[0, 2\pi]$. If the domain is restricted to $[\pi/2, \pi]$, which portion of the rose remains?
+**Problem 2:** $f(\theta) = 6\cos(2\theta)$ on $[0, 2\pi]$. If the domain is restricted to $[\pi/2, \pi]$, which portion of the rose remains? Sketch that portion. Mark both endpoints, the pole and the direction of travel.
 
 **Problem 3:** $f(\theta) = 6\sin(2\theta)$ on $[0, 2\pi]$. Domain restricted to $[3\pi/4, \pi]$. Describe which petal portion is drawn.
 
 **Hint:** Evaluate $f$ at $3\pi/4$, $7\pi/8$, and $\pi$ to trace the curve.
+
+**Problem 4.** Sketch the complete polar graph of $r=4\cos\theta$ on $-\pi/2\le\theta\le\pi/2$. Show a table at increments of $\pi/4$. Mark the direction and the points where the graph meets the horizontal axis. Explain why the interval gives the full graph.
 
 ## Reflection
 

@@ -128,6 +128,8 @@ The logarithm requires $x>-2$. Its base exceeds 1, so it increases. The inequali
 
 **Problem 5:** Solve $(1/4)^{x-1}\ge16$. Explain the direction of the inequality and check the endpoint. Show your work to your teacher.
 
+**Problem 6.** Find the inverse of $f(x)=2^{x-1}+3$. Give the domain and range of the inverse. Check the inverse by composition.
+
 ## Reflection
 
 ### Section: text

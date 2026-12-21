@@ -27,7 +27,7 @@ import {
 } from "@math-platform/math-content/knowledge-space";
 
 export const lesson1_3Slug = "1-3-rates-of-change-linear-quadratic";
-export const lesson1_3Version = 3;
+export const lesson1_3Version = 4;
 
 interface SeedLesson1_3Result {
   lessonId: Id<"lessons">;
@@ -139,7 +139,7 @@ export const seedLesson1_3 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Example 1:** Could each function be linear, quadratic, or neither?\n\na) $x: 1, 2, 3, 4$ → $f(x): 0, 1, 4, 9$\n\n**Solution:** Successive differences: 1, 3, 5. These increase by 2 (constant second differences). Since input intervals are equal (width 1), $f$ could be **quadratic** (concave up).\n\nb) $x: 1, 2, 5, 10$ → $g(x): 0, 1, 4, 9$\n\n**Solution:** Successive differences: 1, 3, 5 (same values as part a). But input intervals are unequal (widths 1, 3, 5). The average rates are $1/1=1$, $3/3=1$, and $5/5=1$. They are equal, so a linear model $g(x)=x-1$ fits all four points. Unequal intervals require divided differences rather than raw output differences.\n\nc) $x: 1, 1.1, 1.2, 1.3$ → $p(x): 1, 7, 11, 13$\n\n**Solution:** Successive differences: 6, 4, 2. These decrease by 2 (constant second differences of $-2$). Input intervals are equal (width 0.1). $p$ could be **quadratic** (concave down).\n\n**Example 2.** Determine the concavity of a quadratic model for these points.\n\n$x: 1, 1.1, 1.2, 1.3$ → $k(x): 4, 1, -1, -2$\n\n**Solution:** Differences: $-3$, $-2$, $-1$. These are *increasing* (from -3 to -2 to -1). The function is **concave up**.",
+                "**Example 1:** Could each function be linear, quadratic, or neither?\n\na) $x: 1, 2, 3, 4$ → $f(x): 0, 1, 4, 9$\n\n**Solution:** Successive differences: 1, 3, 5. These increase by 2 (constant second differences). Since input intervals are equal (width 1), $f$ could be **quadratic** (concave up).\n\nb) $x: 1, 2, 5, 10$ → $g(x): 0, 1, 4, 9$\n\n**Solution:** Successive differences: 1, 3, 5 (same values as part a). But input intervals are unequal (widths 1, 3, 5). The average rates are $1/1=1$, $3/3=1$, and $5/5=1$. They are equal, so a linear model $g(x)=x-1$ fits all four points. Unequal intervals require divided differences rather than raw output differences.\n\nc) $x: 1, 1.1, 1.2, 1.3$ → $p(x): 1, 7, 11, 13$\n\n**Solution:** Successive differences: 6, 4, 2. These decrease by 2 (constant second differences of $-2$). Input intervals are equal (width 0.1). $p$ could be **quadratic** (concave down).\n\n**Example 2.** Determine the concavity of a quadratic model for these points.\n\n$x: 1, 1.1, 1.2, 1.3$ → $k(x): 4, 1, -1, -2$\n\n**Solution:** Differences: $-3$, $-2$, $-1$. These are *increasing* (from -3 to -2 to -1). The function is **concave up**.\n\n**Example 3.** Compare the average rates of $L(x)=3x$, $Q(x)=x^2$ and the sequence $a_n=2^n$ on consecutive intervals with endpoints $1,2,3,4$. How do the rates change?\n\n**Solution.** Each input step is 1. Subtract consecutive outputs and divide by 1. Then subtract consecutive rates.\n\n- The line has outputs $3,6,9,12$. Its rates are $3,3,3$. The changes in rate are $0,0$.\n- The quadratic has outputs $1,4,9,16$. Its rates are $3,5,7$. The changes are $2,2$.\n- The sequence has terms $2,4,8,16$. Its rates are $2,4,8$. The changes are $2,4$. Use only integer indices.",
             },
           },
         ],
@@ -171,7 +171,7 @@ export const seedLesson1_3 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** $x: 1, 3, 5, 7, 9$ → $f(x): -2, -5, -4, 1, 10$. Could $f$ be linear? Could it be quadratic? Justify.\n\n**Problem 2:** $x: 1, 3, 5, 7, 9$ → $m(x): -2, -2, -2, -2, -2$. What type of function could produce these values?\n\n**Problem 3:** A quadratic model $h$ has inputs $1,3,5,7$ and corresponding outputs $-1,1,2,2$. Determine the concavity of the model. Use average rates to justify your answer.",
+                "**Problem 1:** $x: 1, 3, 5, 7, 9$ → $f(x): -2, -5, -4, 1, 10$. Could $f$ be linear? Could it be quadratic? Justify.\n\n**Problem 2:** $x: 1, 3, 5, 7, 9$ → $m(x): -2, -2, -2, -2, -2$. What type of function could produce these values?\n\n**Problem 3:** A quadratic model $h$ has inputs $1,3,5,7$ and corresponding outputs $-1,1,2,2$. Determine the concavity of the model. Use average rates to justify your answer.\n\n**Problem 4.** Use inputs $0,2,4,6$ for $L(x)=5-2x$, $Q(x)=x^2$ and the sequence $a_n=2^n$. Compute the three consecutive average rates for each rule. For each rule, find the two changes between consecutive rates. Explain how the patterns differ.",
             },
           },
         ],

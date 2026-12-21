@@ -80,6 +80,10 @@ Key ideas:
 - AROC = $\frac{734.6640384 - 583.20}{3} \approx 50.49$ dollars per year
 - The cost increases by about 50.49 dollars per year on average from year 2 to year 5.
 
+**Example 4.** A cart travels $s(t)=t^2$ meters in $t$ seconds. Compare its rates near 1 second and 3 seconds. Use intervals of width 0.2 second centered at those times.
+
+**Solution.** At 1 second the cart has traveled 1 meter. At 3 seconds it has traveled 9 meters. On $[0.9,1.1]$ the average rate is $(1.21-0.81)/0.2=2$ meters per second. On $[2.9,3.1]$ it is $(9.61-8.41)/0.2=6$ meters per second. The cart travels farther in the second interval of the same length. These averages estimate rates near the two times.
+
 ## Guided Practice
 
 ### Section: text
@@ -101,6 +105,8 @@ Key ideas:
 **Problem 2:** A car's distance from home is modeled by $d(t)$ where $t$ is in hours. $d(1) = 30$ miles and $d(4) = 150$ miles. Find the average rate of change and explain what it means in context.
 
 **Problem 3:** The average rate of change of a function $k$ on $[2, 5]$ is $-4$. If $k(2) = 10$, find $k(5)$.
+
+**Problem 4.** A platform has height $h(t)=16-(t-3)^2$ meters at $t$ seconds for $0\le t\le 6$. Find the heights at 1 and 4 seconds. Compare the rates near these times. Use the average rates on $[0.9,1.1]$ and $[3.9,4.1]$. Explain how the platform can be higher at 4 seconds while moving down.
 
 ## Reflection
 

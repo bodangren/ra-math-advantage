@@ -3,7 +3,7 @@ import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 
 export const lesson2_13Slug = "2-13-exp-log-equations-inequalities";
-export const lesson2_13Version = 4;
+export const lesson2_13Version = 5;
 
 interface SeedLesson2_13Result {
   lessonId: Id<"lessons">;
@@ -147,7 +147,7 @@ export const seedLesson2_13 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** Solve.\n- a) $4^{x+3} - 7 = 2$\n- b) $\\log_2(x-1) = 3$\n- c) $3 \\log_4(x) + 2 = -7$\n- d) $\\log_{1/2}(x-2)>-2$\n\n**Problem 2:** Solve and check for extraneous solutions.\n- a) $\\ln(x+1) - \\ln(3x-5) = \\ln(7)$\n- b) $\\log_3(2x-1) - \\log_3(x+3) = \\log_3(4)$\n\n**Problem 3:** Solve using common bases.\n- a) $3^{x-1} = 9^{2x+5}$\n- b) $4^{2x-3} = 2^x$\n\n**Problem 4:** Find the inverse of $k(x) = 3 \\log(x+1) - 2$.\n\n**Problem 5:** Solve $(1/4)^{x-1}\\ge16$. Explain the direction of the inequality and check the endpoint. Show your work to your teacher.",
+                "**Problem 1:** Solve.\n- a) $4^{x+3} - 7 = 2$\n- b) $\\log_2(x-1) = 3$\n- c) $3 \\log_4(x) + 2 = -7$\n- d) $\\log_{1/2}(x-2)>-2$\n\n**Problem 2:** Solve and check for extraneous solutions.\n- a) $\\ln(x+1) - \\ln(3x-5) = \\ln(7)$\n- b) $\\log_3(2x-1) - \\log_3(x+3) = \\log_3(4)$\n\n**Problem 3:** Solve using common bases.\n- a) $3^{x-1} = 9^{2x+5}$\n- b) $4^{2x-3} = 2^x$\n\n**Problem 4:** Find the inverse of $k(x) = 3 \\log(x+1) - 2$.\n\n**Problem 5:** Solve $(1/4)^{x-1}\\ge16$. Explain the direction of the inequality and check the endpoint. Show your work to your teacher.\n\n**Problem 6.** Find the inverse of $f(x)=2^{x-1}+3$. Give the domain and range of the inverse. Check the inverse by composition.",
             },
           },
         ],

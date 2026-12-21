@@ -1376,7 +1376,10 @@ test("check AP examples, separate evidence and teacher keys across the four unit
   assert.ok(gaps[0]["Direct Worked examples"]);
   assert.equal(gaps[0]["Separate evidence"], "905 | 906");
   const reviewed = data.objectives.filter((r) => r["Teacher check"]);
-  assert.equal(reviewed.length, 31);
+  assert.equal(reviewed.length, 90);
+  assert.deepEqual(reviewed.map((o) => o.Objective), data.objectives
+    .filter((o) => o.Objective.startsWith("APPC-")).map((o) => o.Objective));
+  assert.equal(new Set(reviewed.map((o) => o["Teacher check"])).size, 90);
   for (const id of ["APPC-4.5.A", "APPC-4.5.B", "APPC-4.7.A"]) {
     const match = reviewed.find((r) => r.Objective === id);
     assert.ok(match["Direct skill rows"] && match["Direct Worked examples"], id);
@@ -1413,7 +1416,9 @@ test("check AP examples, separate evidence and teacher keys across the four unit
     const label = "**" + row["Independent problem"];
     assert.ok(
       key.includes(label + ".**") ||
-        key.includes(label + " (" + row.Objective.slice(5) + ").**"),
+        key.includes(label + " (" + row.Objective.slice(5) + ").**") ||
+        (["APPC-1.13.A", "APPC-1.13.B"].includes(row.Objective) &&
+          key.includes(label + " (1.13.A and 1.13.B).**")),
       row.Objective,
     );
   }
@@ -2202,7 +2207,7 @@ test("review AP Precalculus grades only after the latest grade and the submissio
   assert.match(await vectors.locator('a[href="#prerequisites-934"]').innerText(), /angle/);
   assert.match(await vectors.locator('a[href="#prerequisites-935"]').innerText(), /components/);
   assert.equal(await results.locator('a[href^="#prerequisites-"]').count(), 4);
-  assert.equal(await results.getByText(/^Independent Practice · /).count(), 31);
+  assert.equal(await results.getByText(/^Independent Practice · /).count(), 90);
   for (const id of ["905", "906", "934", "935"]) {
     const link = results.locator('a[href="#prerequisites-' + id + '"]');
     const [sheet] = await Promise.all([page.context().waitForEvent("page"), link.click()]);

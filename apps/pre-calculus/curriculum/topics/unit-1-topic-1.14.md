@@ -95,7 +95,7 @@
 
 ## Lesson answers
 
-Use these answers only for [Version 4](../modules/unit-01-polynomial-rational/lesson-1-14/lesson.md). Check the original response separately. A retry gives no automatic credit.
+Use these answers only for [Version 5](../modules/unit-01-polynomial-rational/lesson-1-14/lesson.md). Check the original response separately. A retry gives no automatic credit.
 
 ## Guided Practice Key
 
@@ -120,6 +120,8 @@ Use the calculator’s stored model at $t=1967-1960=7$. The prediction is about 
 **Problem 3.** The input is $2021-1988=33$. The prediction is $1.06(33)+23.8=58.78$ percent. The residual is $55-58.78=-3.78$ percentage points. The model overestimates by 3.78 percentage points. The prediction is eight years beyond the data. Check recent residuals. One error cannot establish a trend. The line eventually exceeds 100 percent, so it cannot remain appropriate indefinitely.
 
 **Problem 4.** The salt mass is $40+3x$ grams. The volume is $10+x$ liters. The concentration is $C(x)=(40+3x)/(10+x)$ grams per liter. The added volume can be any real number with $0\le x\le40$. The initial concentration is $40/10=4$ grams per liter. At capacity, $C(40)=160/50=3.2$ grams per liter. Check that the student includes the initial volume in the denominator.
+
+**Problem 5.** Write $H(t)=at^2+bt+c$. The first height gives $c=2$. The next two give $a+b=5$ and $4a+2b=8$. Subtract twice the first equation from the second to get $2a=-2$. Thus $a=-1$ and $b=6$. The model is $H(t)=-t^2+6t+2$ meters for $0\le t\le2$ seconds. It gives $2,7,10$ meters at the three times. Accept an equivalent quadratic with a valid derivation.
 
 ## Exit Ticket Key
 

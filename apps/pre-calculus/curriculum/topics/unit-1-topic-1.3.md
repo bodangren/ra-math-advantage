@@ -81,7 +81,7 @@
 
 ## Lesson answers
 
-Use these answers only for [Version 3](../modules/unit-01-polynomial-rational/lesson-1-3/lesson.md). Check the original response separately. A retry gives no automatic credit.
+Use these answers only for [Version 4](../modules/unit-01-polynomial-rational/lesson-1-3/lesson.md). Check the original response separately. A retry gives no automatic credit.
 
 ## Guided Practice Key
 
@@ -96,6 +96,14 @@ Use these answers only for [Version 3](../modules/unit-01-polynomial-rational/le
 **Problem 2.** The constant function $m(x)=-2$ fits all five outputs. It is a linear model with slope 0. The samples alone do not determine the function between inputs.
 
 **Problem 3.** The average rates are $2/2=1$, $1/2=0.5$ and $0/2=0$. They decrease over equal steps. The given quadratic model is concave down.
+
+**Problem 4.** Divide each output change by 2. Then subtract consecutive rates.
+
+- The line gives $5,1,-3,-7$. The rates are $-2,-2,-2$. The changes are $0,0$.
+- The quadratic gives $0,4,16,36$. The rates are $2,6,10$. The changes are $4,4$.
+- The sequence gives $1,4,16,64$. The rates are $1.5,6,24$. The changes are $4.5,18$.
+
+The line has a constant rate. The quadratic has a constant positive change in rate over these equal steps. The changes for the sequence increase.
 
 ## Exit Ticket Key
 
