@@ -5,6 +5,7 @@
 // the round-trip drift guard for ObjectiveProficiencyResult shape.
 
 import { describe, it, expect } from "vitest";
+import { getKnowledgeState, type KnowledgeStateEvidence } from "../knowledge-state-engine";
 import { makeComponent } from "./transfer-fixtures";
 import { computeTransferCredit } from "../transfer-credit";
 import { flagTransferEligible } from "../transfer-eligibility";
@@ -318,4 +319,114 @@ describe("SRS objective observations and transfer", () => {
       expect(state.get(target)?.evidence).toEqual([{ sourceId: target, observedAt: NOW - 10 }]);
     },
   );
+});
+
+describe("Observation order and transfer", () => {
+  const source = "math.im2.skill.linear";
+  const target = "math.im3.skill.linear";
+  const graph = { nodes: [makeSkillNode(source), makeSkillNode(target)], edges: [] };
+  const component = makeComponent("linear", [source, target]);
+  const pass = { sourceId: source, retention: 1, isProficient: true, observedAt: NOW - 20 };
+  const miss = { sourceId: source, retention: 0, isProficient: false, lastReviewedAt: NOW - 10 };
+
+  function checkBothOrders(records: KnowledgeStateEvidence[], allowed: boolean) {
+    const results = [records, [...records].reverse()].map((list) => {
+      const state = getKnowledgeState({ id: "test" }, list, graph, NOW);
+      expect.soft(computeTransferCredit(target, [component], state).applied).toBe(allowed);
+      expect.soft(flagTransferEligible([target], [component], state)[0].eligible).toBe(allowed);
+      return state;
+    });
+    expect(results[1]).toEqual(results[0]);
+    return results[0];
+  }
+
+  it("uses the latest scored source result even when an older success arrives last", () => {
+    const state = checkBothOrders([pass, miss], false);
+    expect(state.get(source)?.evidence).toEqual([{ sourceId: source, observedAt: NOW - 10 }]);
+    checkBothOrders([pass, miss, { ...pass, observedAt: NOW }], true);
+  });
+
+  it("does not hide a target miss behind an earlier, undated or unscored record", () => {
+    const state = checkBothOrders(
+      [
+        pass,
+        { ...miss, sourceId: target },
+        { ...pass, sourceId: target, observedAt: NOW - 30 },
+        { ...pass, sourceId: target, observedAt: undefined },
+        { sourceId: target, observedAt: NOW },
+      ],
+      false,
+    );
+    expect(state.get(target)?.state).toBe("inProgress");
+    expect(state.get(target)?.evidence).toEqual([{ sourceId: target, observedAt: NOW - 10 }]);
+  });
+
+  it("keeps the weaker result on a timestamp tie and permits an identical replay", () => {
+    const tied = { ...pass, observedAt: miss.lastReviewedAt };
+    checkBothOrders([miss, tied, tied], false);
+    checkBothOrders([{ ...miss, retention: 0.8 }, tied], false);
+    checkBothOrders([tied, tied], true);
+    const state = checkBothOrders([tied, { ...tied, retention: 0 }], false);
+    expect(state.get(source)?.retention).toBe(0);
+  });
+
+  it("does not use conflicting undated scores for credit", () => {
+    const success = { ...pass, observedAt: undefined };
+    const failure = { ...miss, lastReviewedAt: undefined, retention: 0.75 };
+    const state = checkBothOrders([success, failure, success], false);
+    expect(state.get(source)?.isProficient).toBe(false);
+    expect(state.get(source)?.evidence).toBeUndefined();
+    checkBothOrders([success, failure, pass], true);
+    checkBothOrders([success, { sourceId: source }], true);
+  });
+
+  it.each([Number.NaN, -1, 1.1, Number.POSITIVE_INFINITY])(
+    "keeps the dated failure even if its retention value is invalid (%s)",
+    (retention) => {
+      checkBothOrders([pass, { ...miss, retention }], false);
+      const state = checkBothOrders([pass, { ...miss, sourceId: target, retention }], false);
+      expect(state.get(target)?.evidence).toEqual([{ sourceId: target, observedAt: NOW - 10 }]);
+    },
+  );
+
+  it("keeps undated evidence when there is no dated result", () => {
+    checkBothOrders([{ ...pass, observedAt: undefined }], true);
+    checkBothOrders(
+      [
+        { ...pass, observedAt: undefined },
+        { ...miss, lastReviewedAt: 0 },
+      ],
+      false,
+    );
+  });
+
+  it.each([
+    { observedAt: NOW + 1 },
+    { observedAt: Number.NaN },
+    { observedAt: -1 },
+    { observedAt: NOW - 0.5 },
+    { observedAt: null, lastReviewedAt: NOW },
+    { retention: Number.POSITIVE_INFINITY },
+    { retention: 1.1 },
+    { retention: Number.NaN },
+    { isProficient: "false" },
+    { isProficient: undefined },
+  ])("cannot grant transfer from invalid or incomplete evidence %j", (fields) => {
+    const invalid = { ...pass, ...fields } as KnowledgeStateEvidence;
+    const state = checkBothOrders([invalid], false);
+    expect(state.get(source)?.mastery).toBe(0);
+    checkBothOrders([invalid, miss], false);
+  });
+
+  it("does not derive a fresher result from a future review", () => {
+    const invalid = {
+      sourceId: source,
+      stability: 10,
+      isProficient: true,
+      lastReviewedAt: NOW + 1,
+    };
+    checkBothOrders([invalid], false);
+    checkBothOrders([invalid, miss], false);
+    checkBothOrders([invalid, pass], true);
+  });
 });

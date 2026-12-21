@@ -339,18 +339,23 @@ export function transferSourceMastery(
 
   const targetCourse = courseFromId(targetSkillId);
   const sources = [...reachable].filter((id) => courseFromId(id) !== targetCourse);
-  const target = state.get(targetSkillId);
-  const targetFailureAt =
-    isObservedEntry(target, targetSkillId) && target.state === "inProgress" && !target.isProficient
-      ? latestObservation(target)
-      : undefined;
+  // A dated failure on any reviewed equivalent contradicts earlier evidence
+  // for this skill, even when the destination course has no observations yet.
+  let latestFailureAt: number | undefined;
+  for (const id of reachable) {
+    const entry = state.get(id);
+    if (!isObservedEntry(entry, id) || entry.state !== "inProgress" || entry.isProficient) continue;
+    const time = latestObservation(entry);
+    if (time !== undefined && (latestFailureAt === undefined || time > latestFailureAt))
+      latestFailureAt = time;
+  }
   const entries: KnowledgeStateEntry[] = [];
   for (const id of sources) {
     const entry = state.get(id);
     if (!isObservedEntry(entry, id)) continue;
-    if (targetFailureAt !== undefined) {
+    if (latestFailureAt !== undefined) {
       const observedAt = latestObservation(entry);
-      if (observedAt === undefined || observedAt <= targetFailureAt) continue;
+      if (observedAt === undefined || observedAt <= latestFailureAt) continue;
     }
     entries.push(entry);
   }

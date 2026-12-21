@@ -131,6 +131,53 @@ export function determineState(
   return "inProgress";
 }
 
+// Keep each score with its own observation time. A review without a result
+// can show that practice started, but cannot erase a score or supply credit.
+function latestResults(evidence: readonly KnowledgeStateEvidence[], now: number) {
+  const results = new Map<
+    string,
+    { retention: number; isProficient?: boolean; observedAt?: number }
+  >();
+  for (const ev of evidence) {
+    const { sourceId, lastReviewedAt, isProficient } = ev;
+    if (typeof isProficient !== "boolean") {
+      if (!results.has(sourceId)) results.set(sourceId, { retention: 0 });
+      continue;
+    }
+    const time = ev.observedAt === undefined ? lastReviewedAt : ev.observedAt;
+    if (time !== undefined && !isObservationTime(time, now)) continue;
+    let retention = ev.retention ?? 0;
+    if (
+      ev.retention === undefined &&
+      ev.stability !== undefined &&
+      isObservationTime(lastReviewedAt, now)
+    ) {
+      retention = stabilityToRetention(ev.stability, (now - lastReviewedAt) / 86400000);
+    }
+    // A bad retention estimate cannot erase a known failure.
+    if (!Number.isFinite(retention) || retention < 0 || retention > 1) {
+      if (isProficient) continue;
+      retention = 0;
+    }
+
+    // Dated scores take precedence over legacy aggregates. Conflicting
+    // results at the same time cannot establish credit in either order.
+    const previous = results.get(sourceId);
+    if (previous?.isProficient !== undefined) {
+      if ((time ?? -1) < (previous.observedAt ?? -1)) continue;
+      if (time === previous.observedAt) {
+        if (isProficient !== previous.isProficient) {
+          results.set(sourceId, { retention: 0, isProficient: false, observedAt: time });
+          continue;
+        }
+        retention = Math.min(retention, previous.retention);
+      }
+    }
+    results.set(sourceId, { retention, isProficient, observedAt: time });
+  }
+  return results;
+}
+
 // ---------------------------------------------------------------------------
 // getKnowledgeState — main entry point
 // ---------------------------------------------------------------------------
@@ -163,11 +210,7 @@ export function getKnowledgeState(
 ): Map<string, KnowledgeStateEntry> {
   const t: MasteryThresholds = { ...MASTERY_THRESHOLDS_DEFAULT, ...thresholds };
 
-  // Index evidence by sourceId for O(1) lookup per node
-  const evidenceByNode = new Map<string, KnowledgeStateEvidence>();
-  for (const ev of evidence) {
-    evidenceByNode.set(ev.sourceId, ev);
-  }
+  const evidenceByNode = latestResults(evidence, now);
 
   const result = new Map<string, KnowledgeStateEntry>();
 
@@ -187,22 +230,7 @@ export function getKnowledgeState(
       continue;
     }
 
-    // Compute retention from stability + time delta,
-    // or use the pre-computed value if provided
-    let retention: number;
-    if (ev.retention != null) {
-      retention = ev.retention;
-    } else if (ev.stability != null && isObservationTime(ev.lastReviewedAt, now)) {
-      const deltaMs = now - ev.lastReviewedAt;
-      const deltaDays = Math.max(0, deltaMs / (1000 * 60 * 60 * 24));
-      retention = stabilityToRetention(ev.stability, deltaDays);
-    } else {
-      // No stability info and no pre-computed retention — default to 0
-      retention = 0;
-    }
-    retention = Math.max(0, Math.min(1, retention));
-
-    const isProficient = ev.isProficient ?? false;
+    const { retention, isProficient = false, observedAt } = ev;
 
     /**
      * Mastery is a monotonic mapping from retention weighted by proficiency.
@@ -215,10 +243,6 @@ export function getKnowledgeState(
     const mastery = Math.max(0, Math.min(1, retention * proficiencyFactor));
 
     const state = determineState(isProficient, retention, prev?.state, t);
-    // A missing result must not become a dated failure when isProficient defaults to false.
-    const observedAt = ev.observedAt ?? ev.lastReviewedAt;
-    const scored = typeof ev.isProficient === "boolean" && isObservationTime(observedAt, now);
-
     result.set(node.id, {
       nodeId: node.id,
       mastery,
@@ -226,7 +250,7 @@ export function getKnowledgeState(
       isProficient,
       state,
       lastUpdated: now,
-      ...(scored ? { evidence: [{ sourceId: ev.sourceId, observedAt }] } : {}),
+      ...(observedAt === undefined ? {} : { evidence: [{ sourceId: node.id, observedAt }] }),
     });
   }
 

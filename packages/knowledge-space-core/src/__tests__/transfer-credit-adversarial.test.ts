@@ -421,6 +421,66 @@ describe("Cross-course evidence for credit and eligibility", () => {
     });
   });
 
+  it.each([undefined, 100, 200])(
+    "blocks older or concurrent credit from another reviewed source at %s",
+    (observedAt) => {
+      const component = makeComponent("chain", [target, source, bridge]);
+      const state = new Map([
+        [
+          source,
+          {
+            ...makeEvidencedEntry(source, 1, 1),
+            evidence: [{ sourceId: "first-course", observedAt }],
+          },
+        ],
+        [
+          bridge,
+          {
+            ...makeEvidencedEntry(bridge, 0.6, 1),
+            evidence: [{ sourceId: "second-course", observedAt: 200 }],
+          },
+        ],
+      ]);
+      expectNoTransfer(component, state);
+      state.delete(source);
+      expectNoTransfer(component, state);
+    },
+  );
+
+  it("allows independent recovery after the most recent failure on a reviewed skill", () => {
+    const component = makeComponent("chain", [target, source, bridge]);
+    const state = new Map([
+      [
+        target,
+        {
+          ...makeEvidencedEntry(target, 0, 0),
+          evidence: [{ sourceId: "target-check", observedAt: 50 }],
+        },
+      ],
+      [
+        bridge,
+        {
+          ...makeEvidencedEntry(bridge, 0, 0),
+          evidence: [{ sourceId: "second-course", observedAt: 200 }],
+        },
+      ],
+      [
+        source,
+        {
+          ...makeEvidencedEntry(source, 0.95, 0.95),
+          evidence: [{ sourceId: "first-course", observedAt: 300 }],
+        },
+      ],
+    ]);
+    const [flag] = flagTransferEligible([target], [component], state);
+    expect(flag).toMatchObject({ eligible: true, componentMastery: 0.95 });
+    expect(computeTransferCredit(target, [component], state).seededMastery).toBeCloseTo(0.76);
+    state.get(bridge)!.evidence[0].observedAt = 400;
+    expectNoTransfer(component, state);
+    component.edges[1].reviewStatus = "draft";
+    expect(flagTransferEligible([target], [component], state)[0].eligible).toBe(true);
+  });
+
   it("does not treat a calculation timestamp as a target observation", () => {
     const component = makeComponent("pair", [target, source]);
     const state = new Map(sourceState);

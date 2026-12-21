@@ -474,7 +474,7 @@ describe("knowledge state observation times", () => {
   });
 
   it.each([undefined, Number.NaN, Number.POSITIVE_INFINITY, -1, NOW - 0.5, NOW + 1])(
-    "discards an absent or invalid observation time %s",
+    "retains an undated aggregate but excludes an invalid observation at %s",
     (time) => {
       const state = getKnowledgeState(
         student,
@@ -486,7 +486,7 @@ describe("knowledge state observation times", () => {
         NOW,
       );
       expect(state.get(skillA.id)?.evidence).toBeUndefined();
-      expect(state.get(skillA.id)?.retention).toBe(0.85);
+      expect(state.get(skillA.id)?.retention).toBe(time === undefined ? 0.85 : 0);
       expect(state.get(skillB.id)?.evidence).toBeUndefined();
       expect(state.get(skillB.id)?.retention).toBe(0);
     },
