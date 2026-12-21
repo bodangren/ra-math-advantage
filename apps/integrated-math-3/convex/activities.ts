@@ -1,5 +1,5 @@
 import { reviewChecks } from "../lib/activities/lesson-review";
-import { lessonReview } from "./lib/lesson_review";
+import { currentLessonPractice, lessonReview } from "./lib/lesson_review";
 import {
   internalMutation,
   internalQuery,
@@ -8,7 +8,7 @@ import {
 } from "./_generated/server";
 import { internal } from "./_generated/api";
 import type { Doc, Id } from "./_generated/dataModel";
-import { convexToJson, v } from "convex/values";
+import { ConvexError, convexToJson, v } from "convex/values";
 import { practiceSubmissionEnvelopeValidator } from "./practice_submission";
 import {
   normalizePracticeValue,
@@ -2495,7 +2495,7 @@ async function legacySubmitActivityHandler(ctx: MutationCtx, args: LegacySubmiss
     const receipt =
       activity.componentKey === LESSON11_COMPONENT
         ? lessonPracticeReceipt(
-            activity.stableActivityId,
+            currentLessonPractice(activity) ? activity.stableActivityId : undefined,
             existingSubmission.submissionData,
             existingSubmission.score,
             existingSubmission.maxScore,
@@ -2508,6 +2508,10 @@ async function legacySubmitActivityHandler(ctx: MutationCtx, args: LegacySubmiss
       score: existingSubmission.score ?? 0,
       maxScore: existingSubmission.maxScore ?? 0,
     };
+  }
+
+  if (activity.componentKey === LESSON11_COMPONENT && !currentLessonPractice(activity)) {
+    throw new ConvexError("lesson_practice_changed");
   }
 
   const latestSubmission = await ctx.db
@@ -2859,7 +2863,7 @@ export const getLessonPracticeReceipt = internalQuery({
       .first();
     if (!row) return null;
     return lessonPracticeReceipt(
-      activity.stableActivityId,
+      currentLessonPractice(activity) ? activity.stableActivityId : undefined,
       row.submissionData,
       row.score,
       row.maxScore,

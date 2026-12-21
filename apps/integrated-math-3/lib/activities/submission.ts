@@ -8,6 +8,9 @@ import {
   type PracticeTimingSummary,
 } from "@math-platform/practice-core/contract";
 
+export const LESSON_PRACTICE_CHANGED =
+  "This exercise does not match the answer key. Ask your teacher to check the lesson.";
+
 export type PracticeMode = z.infer<typeof practiceModeSchema>;
 export type PracticeSubmissionStatus = z.infer<typeof practiceSubmissionStatusSchema>;
 

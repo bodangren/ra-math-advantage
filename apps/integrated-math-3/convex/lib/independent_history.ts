@@ -1,13 +1,12 @@
 import credit from "../../curriculum/skill-graph/im3-independent-practice-credit.json";
 import titles from "../../curriculum/skill-graph/prerelease-skill-titles.json";
-import { AUTHORED_LESSON_EXAMPLES } from "../../lib/activities/server-grading";
 import {
   gradeLesson11Practice,
   LESSON11_COMPONENT,
 } from "../../lib/activities/lesson-1-1-practice";
 import type { Id, Doc } from "../_generated/dataModel";
 import type { QueryCtx } from "../_generated/server";
-import { consistentLessonGrade, lessonReview } from "./lesson_review";
+import { consistentLessonGrade, currentLessonPractice, lessonReview } from "./lesson_review";
 
 // Read a page of submitted work. A practice score never changes standard mastery.
 // The standards are the reviewed skill links from the shared graph at 9d4950d.
@@ -84,9 +83,7 @@ export async function independentHistory(
           (activity.masteryNodeId ?? skillId) !== skillId
         )
           return [id, null] as const;
-        const practice = AUTHORED_LESSON_EXAMPLES[match[1]]?.find(
-          (example) => example.number === Number(match[2]),
-        )?.independent;
+        const practice = currentLessonPractice(activity);
         if (!practice) return [id, null] as const;
         const [variants, activities, linkedItems] = await Promise.all([
           ctx.db

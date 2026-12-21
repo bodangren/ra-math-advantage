@@ -1,4 +1,5 @@
 import { ConvexError } from "convex/values";
+import { LESSON_PRACTICE_CHANGED } from "@/lib/activities/submission";
 import { NextResponse } from "next/server";
 import { requireStudentRequestClaims } from "@/lib/auth/server";
 import { fetchInternalMutation, fetchInternalQuery, internal } from "@/lib/convex/server";
@@ -93,6 +94,14 @@ export async function POST(request: Request) {
       { headers: { "Cache-Control": "private, no-store" } },
     );
   } catch (error) {
+    if (error instanceof ConvexError && error.data === "lesson_practice_changed") {
+      return NextResponse.json(
+        {
+          error: LESSON_PRACTICE_CHANGED,
+        },
+        { status: 409 },
+      );
+    }
     const isConflict =
       error instanceof ConvexError
         ? error.data === IDEMPOTENCY_CONFLICT

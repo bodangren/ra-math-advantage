@@ -1,8 +1,10 @@
+import { convexToJson, type Value } from "convex/values";
 import written from "../../curriculum/independent-written-review.json";
 import credit from "../../curriculum/skill-graph/im3-independent-practice-credit.json";
 import {
   FREE_PLOT_LIMIT,
   gradeLesson11Practice,
+  publicLesson11Practice,
   type Lesson11Practice,
 } from "../../lib/activities/lesson-1-1-practice";
 import type { StepCheck } from "../../lib/activities/step-check";
@@ -149,6 +151,28 @@ const extraLabels: Record<string, string> = {
   plot: "Plotted points",
   "model-family": "Model family",
 };
+
+// The stored public exercise is what the student sees. The stable ID alone
+// cannot tell us if its prompt, labels, or graph still match the rubric.
+export function currentLessonPractice({
+  stableActivityId,
+  props,
+}: Pick<Doc<"activities">, "stableActivityId" | "props">) {
+  const match = /^math\.im3\.lesson\.(\d+\.\d+)\.example-([1-9]\d*)\.(guided|independent)$/.exec(
+    stableActivityId ?? "",
+  );
+  if (!match || !props) return;
+  const [, lesson, number, mode] = match;
+  const example = AUTHORED_LESSON_EXAMPLES[lesson]?.find((e) => e.number === Number(number));
+  if (!example) return;
+  const practice = mode === "guided" ? example.guided : example.independent;
+  const expected = publicLesson11Practice(practice);
+  if (
+    JSON.stringify(convexToJson(props as Value)) === JSON.stringify(convexToJson(expected as Value))
+  ) {
+    return practice;
+  }
+}
 
 // The server saves each graded answer both in answers and in its scored part.
 // Do not infer a weakness or report a score from conflicting copies.

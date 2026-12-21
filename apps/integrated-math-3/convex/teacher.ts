@@ -1,5 +1,5 @@
 import { independentHistory } from "./lib/independent_history";
-import { lessonReview } from "./lib/lesson_review";
+import { currentLessonPractice, lessonReview } from "./lib/lesson_review";
 import { LESSON11_COMPONENT } from "../lib/activities/lesson-1-1-practice";
 import { internalQuery, type QueryCtx } from "./_generated/server";
 import type { Id } from "./_generated/dataModel";
@@ -1111,7 +1111,7 @@ export async function getSubmissionDetailHandler(
       | PracticeSubmissionEvidence
       | Record<string, unknown>;
     const review =
-      activity?.componentKey === LESSON11_COMPONENT
+      activity?.componentKey === LESSON11_COMPONENT && currentLessonPractice(activity)
         ? lessonReview(activity.stableActivityId, row.submissionData, row.score, row.maxScore)
         : undefined;
     const evidence: SubmissionEvidence = {

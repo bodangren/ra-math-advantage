@@ -26,6 +26,7 @@ import {
 } from "@/lib/activities/lesson-1-1-practice";
 import {
   getLessonPracticeReceipt,
+  LESSON_PRACTICE_CHANGED,
   type LessonActivitySubmitResult,
   type LessonPracticeReceipt,
 } from "@/lib/activities/submission";
@@ -193,7 +194,7 @@ export function Lesson11PracticeActivity({
   const [startedVerification, setShowVerification] = useState(false);
   const [sending, setSending] = useState(false);
   const [saved, setSaved] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [failure, setFailure] = useState<"changed" | "retry">();
   const [draftZeroResult, setZeroResult] = useState<number | null>();
   const [draftSimulationSeed, setSimulationSeed] = useState<number>();
   const [calculatedNormal, setCalculatedNormal] = useState(false);
@@ -278,7 +279,7 @@ export function Lesson11PracticeActivity({
       )
     : draftPoints;
   const showVerification = startedVerification || Boolean(receipt);
-  const canEdit = !teaching && !sending && !saved && !failed && readStatus === "ready";
+  const canEdit = !teaching && !sending && !saved && !failure && readStatus === "ready";
   const rayPoint = graph?.rayFromOrigin ? (points[0] ?? graph.points?.[0]) : undefined;
   const terminalRay = rayPoint
     ? [
@@ -834,7 +835,15 @@ export function Lesson11PracticeActivity({
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (sending || saved || readStatus !== "ready" || !complete || !onSubmit) return;
+    if (
+      sending ||
+      saved ||
+      failure === "changed" ||
+      readStatus !== "ready" ||
+      !complete ||
+      !onSubmit
+    )
+      return;
     pending.current ??= buildPracticeSubmissionEnvelope({
       activityId,
       mode: mode === "guided" ? "guided_practice" : "independent_practice",
@@ -847,14 +856,16 @@ export function Lesson11PracticeActivity({
       },
     });
     setSending(true);
-    setFailed(false);
+    setFailure(undefined);
     try {
       const result = await onSubmit(pending.current);
       if (result) setReceipt(result);
       setSaved(true);
       onComplete?.();
-    } catch {
-      setFailed(true);
+    } catch (error) {
+      setFailure(
+        error instanceof Error && error.message === LESSON_PRACTICE_CHANGED ? "changed" : "retry",
+      );
     } finally {
       setSending(false);
     }
@@ -1704,11 +1715,17 @@ export function Lesson11PracticeActivity({
       <button
         className="rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground disabled:opacity-60"
         type="submit"
-        disabled={!complete || sending || saved || readStatus !== "ready"}
+        disabled={!complete || sending || saved || failure === "changed" || readStatus !== "ready"}
       >
-        {sending ? "Sending…" : failed ? "Retry submission" : "Submit responses"}
+        {sending ? "Sending…" : failure === "retry" ? "Retry submission" : "Submit responses"}
       </button>
-      {failed && <p role="alert">We could not save your responses. Try again.</p>}
+      {failure && (
+        <p role="alert">
+          {failure === "changed"
+            ? LESSON_PRACTICE_CHANGED
+            : "We could not save your responses. Try again."}
+        </p>
+      )}
       {saved && (
         <p role="status">
           {receipt ? `Score ${receipt.score} of ${receipt.maxScore}` : "Responses submitted."}

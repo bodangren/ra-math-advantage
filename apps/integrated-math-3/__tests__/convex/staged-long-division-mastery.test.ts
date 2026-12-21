@@ -1,3 +1,5 @@
+import { AUTHORED_LESSON_EXAMPLES } from "@/lib/activities/server-grading";
+import { publicLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
 import { lesson15Examples } from "@/curriculum/lesson-1-5-revised";
 import { lesson22Examples } from "@/curriculum/lesson-2-2-revised";
 import { lesson16Examples } from "@/curriculum/lesson-1-6-revised";
@@ -113,6 +115,14 @@ function fixture(linkedObjective?: string) {
       {
         _id: activityId,
         stableActivityId: "math.im3.lesson.2.4.example-2.independent",
+        get props() {
+          const [, lesson, number] = /^math\.im3\.lesson\.(\d+\.\d+)\.example-(\d+)/.exec(
+            String(this.stableActivityId),
+          )!;
+          return publicLesson11Practice(
+            AUTHORED_LESSON_EXAMPLES[lesson].find((e) => e.number === Number(number))!.independent,
+          );
+        },
         componentKey: "lesson-1-1-practice",
         srsEligible: false,
         gradingConfig: { autoGrade: true, partialCredit: true },
@@ -268,6 +278,38 @@ describe("isolated staged long-division evidence", () => {
     vi.useRealTimers();
     vi.restoreAllMocks();
     vi.resetAllMocks();
+  });
+
+  it("does not grade a changed prompt with the current rubric or queue its score", async () => {
+    const setup = fixture();
+    const task = setup.rows("activities")[0];
+    setup.rows("activities")[0] = {
+      ...task,
+      props: { ...(task.props as object), prompt: "Use a different divisor." },
+    };
+    const response = await POST(submissionRequest());
+    expect(response.status).toBe(409);
+    expect((await response.json()).error).toMatch(/teacher/i);
+    expect(setup.rows("activity_submissions")).toHaveLength(0);
+    expect(setup.scheduled).toHaveLength(0);
+  });
+
+  it("preserves saved work and replay without suggesting a check for a changed question", async () => {
+    const setup = fixture();
+    const task = setup.rows("activities")[0];
+    task.stableActivityId = "math.im3.lesson.1.5.example-4.independent";
+    const response = { half: "-9/2", constant: "81/4", binomial: "(x+9/2)^2" };
+    const saved = await (await POST(submissionRequest(response))).json();
+    const { review, ...points } = saved.receipt;
+    expect(review).toBe("binomial");
+    const previous = structuredClone(setup.rows("activity_submissions"));
+    const old = structuredClone(task.props as { fields: { label: string }[] });
+    old.fields[0].label = "Different expression";
+    setup.rows("activities")[0] = { ...task, props: old };
+    expect((await (await GET(receiptRequest())).json()).receipt).toEqual(points);
+    expect((await (await POST(submissionRequest(response))).json()).receipt).toEqual(points);
+    expect(setup.rows("activity_submissions")).toEqual(previous);
+    expect(setup.scheduled).toHaveLength(1);
   });
 
   it.each([

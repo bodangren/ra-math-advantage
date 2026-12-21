@@ -1,3 +1,4 @@
+import { currentLessonPractice } from "@/convex/lib/lesson_review";
 import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -111,6 +112,16 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
   const activities = rows.filter((row) => row.table === "activities");
   expect(activities.length).toBeGreaterThan(0);
   for (const activity of activities) {
+    const { stableActivityId, props } = activity.data;
+    if (/^math\.im3\.lesson\..*\.(guided|independent)$/.test(stableActivityId)) {
+      expect(currentLessonPractice({ stableActivityId, props }), stableActivityId).toBeDefined();
+      expect(
+        currentLessonPractice({
+          stableActivityId,
+          props: { ...props, prompt: "Earlier exercise" },
+        }),
+      ).toBeUndefined();
+    }
     const schema = getPropsSchema(activity.data.componentKey);
     expect(schema, activity.data.componentKey).toBeDefined();
     expect(schema!.safeParse(activity.data.props), `${file}: ${activity.id}`).toMatchObject({

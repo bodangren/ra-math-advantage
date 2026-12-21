@@ -239,6 +239,29 @@ describe("lesson practice receipt", () => {
     expect(submit).toHaveBeenCalledOnce();
   });
 
+  it("asks for teacher help when the saved exercise no longer matches the answer key", async () => {
+    const warning =
+      "This exercise does not match the answer key. Ask your teacher to check the lesson.";
+    const submit = vi.fn().mockRejectedValue(new Error(warning));
+    const complete = vi.fn();
+    render(
+      <Lesson11PracticeActivity
+        activityId="one"
+        mode="practice"
+        fields={fields}
+        onSubmit={submit}
+        onComplete={complete}
+      />,
+    );
+    fireEvent.change(screen.getByLabelText("First answer"), { target: { value: "7" } });
+    fireEvent.change(screen.getByLabelText("Second answer"), { target: { value: "4" } });
+    fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(warning);
+    expect(screen.queryByRole("button", { name: "Retry submission" })).not.toBeInTheDocument();
+    expect(screen.getByLabelText("First answer")).toHaveValue("7");
+    expect(complete).not.toHaveBeenCalled();
+  });
+
   it("preserves the first submission when the save fails", async () => {
     const submit = vi
       .fn()

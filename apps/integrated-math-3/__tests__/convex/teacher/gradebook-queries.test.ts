@@ -1,5 +1,8 @@
 import { AUTHORED_LESSON_EXAMPLES } from "@/lib/activities/server-grading";
-import { gradeLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
+import {
+  gradeLesson11Practice,
+  publicLesson11Practice,
+} from "@/lib/activities/lesson-1-1-practice";
 import credit from "@/curriculum/skill-graph/im3-independent-practice-credit.json";
 import titles from "@/curriculum/skill-graph/prerelease-skill-titles.json";
 import { describe, it, expect, vi } from "vitest";
@@ -1036,13 +1039,18 @@ describe("getSubmissionDetailHandler", () => {
 
   it.each([
     ["example-8", "independent_practice", "graded", true, "constant"],
+    ["example-8", "independent_practice", "graded", true, undefined, "Changed equation"],
     ["example-8", "guided_practice", "graded", true, undefined],
     ["example-8", "independent_practice", "submitted", true, undefined],
     ["example-8", "independent_practice", "graded", undefined, undefined],
     ["example-9", "independent_practice", "graded", true, undefined],
   ] as const)(
     "selects the first verified review for %s %s %s with normalization %s",
-    async (example, mode, status, normalized, review) => {
+    async (example, mode, status, normalized, review, previousPrompt?: string) => {
+      const practice = AUTHORED_LESSON_EXAMPLES["1.5"].find(
+        (e) => e.number === Number(example.split("-")[1]),
+      )!.independent;
+      const props = publicLesson11Practice(practice);
       const parts = [
         {
           partId: "normalized",
@@ -1082,6 +1090,7 @@ describe("getSubmissionDetailHandler", () => {
               _id: mockActivityId,
               componentKey: "lesson-1-1-practice",
               stableActivityId: "math.im3.lesson.1.5." + example + ".independent",
+              props: previousPrompt ? { ...props, prompt: previousPrompt } : props,
             },
           ],
           activity_submissions: [
@@ -1110,7 +1119,7 @@ describe("getSubmissionDetailHandler", () => {
         studentName: "Student One",
       });
       const evidence = detail?.phases[0].evidence[0];
-      expect(evidence).toBeDefined();
+      expect(evidence).toMatchObject({ score: 1, maxScore: 7 });
       if (review) expect(evidence).toHaveProperty("review", review);
       else expect(evidence).not.toHaveProperty("review");
     },
@@ -1571,6 +1580,9 @@ describe("dated Independent evidence for the student standards report", () => {
   const activity = {
     _id: mockActivityId,
     stableActivityId: name,
+    props: publicLesson11Practice(
+      AUTHORED_LESSON_EXAMPLES["1.5"].find((e) => e.number === 8)!.independent,
+    ),
     componentKey: "lesson-1-1-practice",
     srsEligible: false,
   };
@@ -1591,6 +1603,14 @@ describe("dated Independent evidence for the student standards report", () => {
       cursor,
     });
   }
+  it("withholds a current standard link when the saved exercise has different givens", async () => {
+    const old = { ...activity, props: { ...activity.props, prompt: "Use a different quadratic." } };
+    expect((await detail({ activities: [old] }))?.history).toEqual([]);
+    expect((await detail())?.history).toMatchObject([
+      { score: 6, maxScore: 7, review: "constant" },
+    ]);
+  });
+
   it("keeps each dated score separate and exposes the exact check without an answer or standard award", async () => {
     const later = {
       ...row,
@@ -1750,7 +1770,9 @@ describe("dated Independent evidence for the student standards report", () => {
       const parts = gradeLesson11Practice(practice, answers, true).reverse();
       const id = credit.assigned[`1.5-${example}` as const];
       const result = await detail({
-        activities: [{ ...activity, stableActivityId: stable }],
+        activities: [
+          { ...activity, stableActivityId: stable, props: publicLesson11Practice(practice) },
+        ],
         practice_items: [{ ...item, practiceItemId: stable, variantKey: stable }],
         practice_variants: [{ ...variant, variantKey: stable, objectiveIds: [id] }],
         activity_submissions: [
@@ -1777,7 +1799,9 @@ describe("dated Independent evidence for the student standards report", () => {
     };
     const parts = gradeLesson11Practice(practice, answers, true).reverse();
     const result = await detail({
-      activities: [{ ...activity, stableActivityId: stable }],
+      activities: [
+        { ...activity, stableActivityId: stable, props: publicLesson11Practice(practice) },
+      ],
       practice_items: [{ ...item, practiceItemId: stable, variantKey: stable }],
       practice_variants: [
         { ...variant, variantKey: stable, objectiveIds: [credit.assigned["1.6-3"]] },
@@ -1816,7 +1840,9 @@ describe("dated Independent evidence for the student standards report", () => {
       const parts = gradeLesson11Practice(practice, answers, true).reverse();
       const score = parts.filter((p) => p.isCorrect).length;
       const report = await detail({
-        activities: [{ ...activity, stableActivityId: stable }],
+        activities: [
+          { ...activity, stableActivityId: stable, props: publicLesson11Practice(practice) },
+        ],
         practice_items: [{ ...item, practiceItemId: stable, variantKey: stable }],
         practice_variants: [{ ...variant, variantKey: stable, objectiveIds: [skillId] }],
         activity_submissions: [
