@@ -4,7 +4,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   "1.1": [
     {
       title: "Domain and range of a flight",
-      earlierLesson: "Integrated Math 2, Lesson 8.2",
+      earlierLesson: "Integrated Math 2, Lesson 8.1",
       entry: {
         prompt:
           "A ball leaves a platform at t = 0. Its height in meters is h(t) = 20 − 5(t − 1)² until it hits the ground. Find the time interval in seconds and the height interval in meters, in that order.",

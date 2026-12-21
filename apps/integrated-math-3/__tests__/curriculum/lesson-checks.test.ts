@@ -10,7 +10,7 @@ describe("Integrated Math 3 optional lesson checks", () => {
       checks.map((check) => check.earlierLesson),
     ]);
     expect(Object.fromEntries(placements)).toEqual({
-      "1.1": ["Integrated Math 2, Lesson 8.2", "Integrated Math 1, Lesson 4.2"],
+      "1.1": ["Integrated Math 2, Lesson 8.1", "Integrated Math 1, Lesson 4.2"],
       "1.5": ["Integrated Math 2, Lesson 12.5"],
       "1.6": ["Integrated Math 2, Lesson 12.6"],
       "3.4": ["Integrated Math 1, Lesson 3.2"],
