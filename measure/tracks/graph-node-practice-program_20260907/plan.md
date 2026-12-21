@@ -250,7 +250,11 @@ This is in-scope implementation. Use the existing graph repair plans as detailed
   - [x] Correct the IM2 student lesson read. A direct link to the unavailable Lesson 12.5 returned HTTP 500. Preserve all access checks and write denials. Test an assigned lesson and an unavailable lesson. `8246a8d`.
   - [x] Check sign-in for IM2 students and teachers on a clean local backend. Use the existing demo classroom only. Keep drafts unavailable. Check access to Lesson 12.5 without changing approval status.
   - [x] Run an isolated signed-in IM3 check with the existing demonstration classroom and Lesson 1.5 and 1.6 seeds. Check server receipts, student reload and teacher responses. Keep the backend local and do not load demonstration progress.
-  - [ ] Repeat the IM3 signed-in check without concurrent builds. Check the one-second local Convex timeouts. Confirm that retries produce one grade per attempt.
+  - [x] Restore the starting position in IM3 Lesson 9.3 Example 4 from Worksheet 19. Correct only the known earlier question. Keep saved grades. See `387904fb5`.
+  - [x] Give 84 held IM3 tasks targeted checks for all 450 scored parts. Keep all holds and withdrawals. See `f29d7b005`.
+  - [x] Reject a changed table or plot on a retry. Keep the original grade. See `f29d7b005`.
+  - [x] Repeat the [IM3 signed-in check](./hs-curricular-coherence-review.md#im3-held-tasks-and-retries-on-22-december) without concurrent builds. Verify one grade per attempt after a lost reply. The one-second timeouts did not recur.
+  - [ ] Check IM3 lesson saves under classroom load. Investigate the earlier one-second timeouts if they recur. Review earlier responses to the ambiguous gear question before using the grades.
   - [~] Verify Worked, Guided and Independent student paths, assessments, reports and course transitions for each course. Record unresolved approval and release checks.
   Compare actual capability scope, representations, conditions, and evidence demands. Reject standard overlap and lesson order as sufficient proof. Test direction, hard prerequisites, equivalence closure, and missing foreign learner state.
   - [x] Review the four courses as one knowledge graph. The [review](./hs-curricular-coherence-review.md) covers all 32 prerequisites. The [skill table](./hs-prerequisite-review.csv) covers 941 skills and 1,055 placements. Local checks found 28 hard links and four soft links. Two IM1 projection tests failed. The review records the workspace check failures.
