@@ -1,10 +1,24 @@
-import { renderAssessmentForms, type AssessmentParams } from "@math-platform/app-shell/components";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import change from "@/curriculum/skill-checks/change.json";
+import rates from "@/curriculum/skill-checks/rates.json";
+import polynomials from "@/curriculum/skill-checks/polynomials.json";
+import {
+  renderStandardCheck,
+  renderAssessmentForms,
+  type AssessmentParams,
+} from "@math-platform/app-shell/components";
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
 import items from "../../../curriculum/assessment-forms.json";
 import unit1 from "../../../curriculum/implementation/class-period-packages/unit-1.json";
 import unit2 from "../../../curriculum/implementation/class-period-packages/unit-2.json";
 import unit3 from "../../../curriculum/implementation/class-period-packages/unit-3.json";
 import unit4 from "../../../curriculum/implementation/class-period-packages/unit-4.json";
+
+const checks = Object.entries({ ...change, ...rates, ...polynomials }).sort(
+  ([, a], [, b]) => a.lesson.localeCompare(b.lesson) || a.row - b.row,
+);
+const byRow = Object.fromEntries(checks.map(([, item]) => [item.row, item]));
 
 const tests = [unit1, unit2, unit3, unit4].flatMap(({ unit, periods }) =>
   periods.flatMap((day) => {
@@ -39,11 +53,19 @@ const tests = [unit1, unit2, unit3, unit4].flatMap(({ unit, periods }) =>
 export default async function AssessmentForms({
   searchParams,
 }: {
-  searchParams: Promise<AssessmentParams>;
+  searchParams: Promise<AssessmentParams & { skill?: string; standard?: string }>;
 }) {
   await requireTeacherSessionClaims("/teacher/assessments");
-  return renderAssessmentForms(
-    await searchParams,
+  const params = await searchParams;
+  const { skill, standard } = params;
+  if (skill !== undefined || standard !== undefined) {
+    if (skill !== undefined && standard !== undefined) notFound();
+    const row =
+      skill === undefined ? standard : checks.find(([id]) => id === skill)?.[1].row.toString();
+    return renderStandardCheck({ ...params, standard: row }, "AP Precalculus · Skill row", byRow);
+  }
+  const schedule = renderAssessmentForms(
+    params,
     tests,
     items,
     "AP Precalculus",
@@ -52,5 +74,41 @@ export default async function AssessmentForms({
       units.includes(4)
         ? "Use column vectors for matrix transformations."
         : "Give exact values unless the question asks for an estimate.",
+  );
+  if (params.block !== undefined) return schedule;
+  return (
+    <>
+      {schedule}
+      <section
+        id="standards"
+        aria-labelledby="written-checks"
+        className="mx-auto max-w-4xl space-y-4 px-6 pb-12"
+      >
+        <h2 id="written-checks" className="font-display text-3xl">
+          Written skill checks
+        </h2>
+        <p>
+          Use Direct entry before instruction. If a student misses a step, review it with the
+          teacher key. Give Return after help. Record the help you gave.
+        </p>
+        <p>
+          Give Independent confirmation without hints on a later day. Use a different problem if the
+          student has seen the solution. These checks do not change grades or placement.
+        </p>
+        <ul className="divide-y divide-border">
+          {checks.map(([id, item]) => (
+            <li key={id}>
+              <Link
+                className="block py-3 underline"
+                prefetch={false}
+                href={"/teacher/assessments?standard=" + item.row}
+              >
+                {item.lesson} · {item.title} · Skill row {item.row}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
   );
 }

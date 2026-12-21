@@ -1,0 +1,137 @@
+import { render, screen, within } from "@testing-library/react";
+import { beforeEach, expect, it, vi } from "vitest";
+import Page from "@/app/teacher/assessments/page";
+import { PRECALCULUS_LEARNING_EVIDENCE_PILOT_NODE_IDS as nodes } from "@/lib/learning-evidence/precalc-pilot";
+import change from "@/curriculum/skill-checks/change.json";
+import rates from "@/curriculum/skill-checks/rates.json";
+import polynomials from "@/curriculum/skill-checks/polynomials.json";
+import items from "@/curriculum/assessment-forms.json";
+
+const auth = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/auth/server", () => ({ requireTeacherSessionClaims: auth }));
+vi.mock("next/navigation", () => ({
+  notFound: () => {
+    throw Error("not found");
+  },
+}));
+const page = (params: Record<string, unknown> = {}) =>
+  Page({ searchParams: Promise.resolve(params) });
+beforeEach(() => {
+  auth.mockReset();
+  auth.mockResolvedValue({ role: "teacher" });
+});
+
+// Rows from the continuous graph, in dashboard pilot order. Four start in an earlier course.
+const rows = [
+  856, 857, 858, 860, 863, 861, 864, 865, 868, 640, 866, 867, 872, 870, 760, 874, 859, 862,
+];
+
+it("requires staff access before resolving links to questions and keys", async () => {
+  for (const request of [
+    { skill: nodes[0] },
+    { standard: "856", view: "key" },
+    { skill: "unknown" },
+  ]) {
+    auth.mockRejectedValueOnce(Error("staff only"));
+    await expect(page(request)).rejects.toThrow("staff only");
+  }
+  expect(auth).toHaveBeenCalledWith("/teacher/assessments");
+});
+
+it.each([
+  { skill: "constructor" },
+  { skill: "__proto__" },
+  { skill: nodes[0] + ".guided_practice" },
+  { skill: [nodes[0], nodes[1]] },
+  { skill: nodes[1], standard: "856" },
+  { standard: "0856" },
+  { standard: "869" },
+  { standard: "856", block: "1" },
+  { standard: "856", form: "review" },
+  { standard: "856", view: "solutions" },
+  { standard: ["856"] },
+])("rejects invalid or mixed check selection %j", async (params) => {
+  await expect(page(params)).rejects.toThrow("not found");
+});
+
+it("lists each skill once and keeps the questions out of the schedule", async () => {
+  render(await page());
+  const list = within(screen.getByRole("region", { name: "Written skill checks" }));
+  expect(list.getAllByRole("link")).toHaveLength(18);
+  expect(screen.getAllByRole("link", { name: /Retake for Block/ })).toHaveLength(17);
+  expect(list.getByText(/do not change grades or placement/)).toBeVisible();
+  for (const row of rows)
+    expect(
+      list.getByRole("link", { name: new RegExp("Skill row " + row + "\\b") }),
+    ).toHaveAttribute("href", "/teacher/assessments?standard=" + row);
+});
+
+it.each(nodes.map((node, i) => [node, rows[i]] as const))(
+  "opens the same written check for %s and its shared graph row",
+  async (node, row) => {
+    const direct = render(await page({ skill: node }));
+    expect(direct.container.querySelector("article")).toHaveTextContent("Direct entry");
+    const text = direct.container.textContent;
+    direct.unmount();
+    const alternate = render(await page({ standard: String(row) }));
+    expect(alternate.container.textContent).toBe(text);
+    expect(screen.getByRole("link", { name: "Independent confirmation" })).toHaveAttribute(
+      "href",
+      "/teacher/assessments?standard=" + row + "&form=confirmation",
+    );
+  },
+);
+
+const tasks = { ...change, ...rates, ...polynomials };
+const stages = ["entry", "return", "confirmation"] as const;
+
+it("covers all dashboard nodes with separate tasks and leaves the test questions private", async () => {
+  expect(Object.keys(tasks).sort()).toEqual([...nodes].sort());
+  const prompts = new Set(
+    Object.values(items).flatMap(({ initial, retake }) => [initial.prompt, retake.prompt]),
+  );
+  const menu = render(await page());
+  for (const node of nodes) {
+    const task = tasks[node];
+    expect(task.row).toBe(rows[nodes.indexOf(node)]);
+    expect(task.lesson).toBe("Topic " + node.split(".").slice(3, 5).join("."));
+    for (const stage of stages) {
+      const { prompt, solution } = task[stage];
+      expect(prompts.has(prompt)).toBe(false);
+      prompts.add(prompt);
+      expect(menu.container.textContent).not.toContain(prompt);
+      expect(menu.container.textContent).not.toContain(solution);
+    }
+  }
+});
+
+it.each(stages)(
+  "keeps the %s copy separate from keys, other questions and scoring guidance",
+  async (form) => {
+    for (const item of Object.values(tasks)) {
+      const standard = String(item.row);
+      const task = item[form];
+      for (const view of ["questions", "key"]) {
+        const rendered = render(await page({ standard, form, view }));
+        const sheet = rendered.container.querySelector("article")!;
+        expect(sheet.textContent).toContain(task.prompt);
+        for (const stage of stages.filter((s) => s !== form))
+          expect(sheet.textContent).not.toContain(item[stage].prompt);
+        expect(sheet.querySelectorAll("svg")).toHaveLength("graph" in task ? 1 : 0);
+        expect(sheet.querySelectorAll("form,input,button")).toHaveLength(0);
+        const key = view === "key";
+        expect(sheet).toHaveTextContent(key ? "Teacher key" : "Student copy");
+        for (const detail of [task.solution, item.criteria, item.check, item.help]) {
+          expect(sheet.textContent?.includes(detail), item.title).toBe(key);
+        }
+        expect(
+          within(sheet).getByRole("link", { name: key ? "Open student copy" : "Open teacher key" }),
+        ).toHaveAttribute(
+          "href",
+          "/teacher/assessments?standard=" + standard + "&form=" + form + (key ? "" : "&view=key"),
+        );
+        rendered.unmount();
+      }
+    }
+  },
+);

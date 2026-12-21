@@ -288,7 +288,7 @@ function latestScoredAttempt(attempts: PracticeAttempt[], max: number) {
 
 function PracticeResults({ student }: { student: Student }) {
   const { submissions } = student;
-  const reviews = new Map<PracticeAttempt, LessonCheck>();
+  const reviews = new Map<PracticeAttempt, { node: string; check?: LessonCheck }>();
   let degreeResult: PracticeAttempt | undefined;
   for (const [node, max, check] of [
     [PRECALCULUS_TOPIC_12_NODE_ID, 1, lessonChecks["1.2"][0]],
@@ -328,7 +328,8 @@ function PracticeResults({ student }: { student: Student }) {
             max,
           )
         : latest;
-    if (result && result.score !== max) reviews.set(result, check);
+    const selected = result ?? latest;
+    reviews.set(selected, { node, check: selected.score === max ? undefined : check });
   }
   return (
     <ul>
@@ -352,7 +353,7 @@ function PracticeResults({ student }: { student: Student }) {
             </li>
           );
         }
-        const check = reviews.get(s);
+        const written = reviews.get(s);
         return (
           <li key={s._id}>
             {s.stableActivityId ?? "Practice"}: {s.score ?? "Ungraded"}/{s.maxScore ?? "—"}{" "}
@@ -366,7 +367,16 @@ function PracticeResults({ student }: { student: Student }) {
                 complete factorization with all four linear factors.
               </p>
             )}
-            {check && <PracticeReview check={check} />}
+            {written?.check && <PracticeReview check={written.check} />}
+            {written && (
+              <Link
+                href={"/teacher/assessments?skill=" + written.node}
+                prefetch={false}
+                className="underline block my-2"
+              >
+                Open written checks for this skill
+              </Link>
+            )}
           </li>
         );
       })}

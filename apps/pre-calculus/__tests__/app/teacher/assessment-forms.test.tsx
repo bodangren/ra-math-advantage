@@ -62,7 +62,7 @@ it.each([
 
 it("lists only the scheduled quizzes and tests and keeps the items off the list", async () => {
   render(await page());
-  expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(17);
+  expect(screen.getAllByRole("heading", { level: 2, name: /^Block / })).toHaveLength(17);
   expect(screen.getAllByRole("heading", { name: /Quiz/ })).toHaveLength(4);
   expect(screen.getAllByRole("link", { name: /Retake for/ })).toHaveLength(17);
   expect(document.body.textContent).toContain("85%");

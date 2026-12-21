@@ -1,0 +1,188 @@
+{
+  "math.precalc.skill.1.1.identify-intervals-of-increase-decrease-from-graphs": {
+    "title": "Intervals on a graph",
+    "lesson": "Topic 1.1",
+    "row": 856,
+    "criteria": "Require every full interval of increase, decrease and constant value. Check that the student uses input values and joins segments that continue in the same direction. Accept equivalent endpoint conventions with a clear explanation.",
+    "check": "A line joins (−4,7) to (2,1). Which values describe its input interval? The inputs run from −4 to 2. The output decreases by 6.",
+    "help": "Use Integrated Math 1, Lesson 3.5. Trace the graph from left to right. Mark an input when the direction changes or the graph becomes horizontal.",
+    "entry": {
+      "prompt": "A graph joins (0,10), (1,30), (2,40), (4,20), (5,20) and (6,50) with straight segments. Give each full interval of increase, decrease and constant value. Does a change of steepness at x = 1 split an interval? Explain.",
+      "graph": {
+        "xLabel": "Input x",
+        "yLabel": "Output f(x)",
+        "points": [
+          [0, 10],
+          [1, 30],
+          [2, 40],
+          [4, 20],
+          [5, 20],
+          [6, 50]
+        ]
+      },
+      "solution": "Increasing on [0,2] and [5,6]. Decreasing on [2,4]. Constant on [4,5]. The output rises from 10 to 30 and then to 40. The smaller positive slope after x = 1 keeps the graph rising."
+    },
+    "return": {
+      "prompt": "A graph joins (0,50), (2,20), (3,10), (4,10), (5,40) and (6,30) with straight segments. Give each full interval of increase, decrease and constant value. A student ends the first decreasing interval at x = 2. Evaluate this decision.",
+      "graph": {
+        "xLabel": "Input x",
+        "yLabel": "Output g(x)",
+        "points": [
+          [0, 50],
+          [2, 20],
+          [3, 10],
+          [4, 10],
+          [5, 40],
+          [6, 30]
+        ]
+      },
+      "solution": "Increasing on [4,5]. Decreasing on [0,3] and [5,6]. Constant on [3,4]. The first decrease continues past x = 2. The output falls from 20 to 10 before the graph becomes horizontal."
+    },
+    "confirmation": {
+      "prompt": "A graph joins (0,30), (1,30), (2,10), (3,40), (5,50) and (6,50) with straight segments. Give each full interval of increase, decrease and constant value. Explain which input values separate the intervals and why.",
+      "graph": {
+        "xLabel": "Input x",
+        "yLabel": "Output h(x)",
+        "points": [
+          [0, 30],
+          [1, 30],
+          [2, 10],
+          [3, 40],
+          [5, 50],
+          [6, 50]
+        ]
+      },
+      "solution": "Increasing on [2,5]. Decreasing on [1,2]. Constant on [0,1] and [5,6]. The graph starts to fall at 1, starts to rise at 2 and becomes horizontal at 5. The slope changes at 3 but remains positive."
+    }
+  },
+  "math.precalc.skill.1.1.select-a-graph-that-models-a-physical-context": {
+    "title": "Height in a filling tank",
+    "lesson": "Topic 1.1",
+    "row": 857,
+    "criteria": "Check both height rates, the time when the rate changes and the final height and time. Require a graph choice and a labeled sketch. Accept valid volume calculations or equivalent unit reasoning.",
+    "check": "Water enters at 50 cm³/s. A tank section has a horizontal area of 25 cm². How fast does the level rise? Each centimeter needs 25 cm³. The rate is 2 cm/s.",
+    "help": "Use Integrated Math 1, Lesson 4.2. Find the vertical change for one second of inflow. Check each section separately. Keep the time and height already reached at the join.",
+    "entry": {
+      "prompt": "An empty tank fills at 60 cm³/s. Its lower section is 8 cm high with a horizontal area of 15 cm². Its upper section is 6 cm high with a horizontal area of 30 cm². Each graph uses straight segments through (time in seconds, height in cm). Graph A joins (0,0), (4,8) and (5,14). Graph B joins (0,0), (2,8) and (5,14). Choose the possible graph. Calculate both rates and sketch the graph with labels.",
+      "solution": "Graph B fits. The first rate is 60/15 = 4 cm/s. The water reaches 8 cm after 8/4 = 2 s. The second rate is 60/30 = 2 cm/s. The last 6 cm take 3 s. Join (0,0), (2,8) and (5,14) with time on the horizontal axis."
+    },
+    "return": {
+      "prompt": "A tank starts empty. Water enters at 72 cm³/s. The lower section is 6 cm high with a horizontal area of 36 cm². The upper section is 12 cm high with a horizontal area of 12 cm². Each graph uses straight segments through (time in seconds, height in cm). Graph A joins (0,0), (3,6) and (5,18). Graph B joins (0,0), (1,6) and (5,18). Which graph fits? Justify both slopes and sketch the graph with labels.",
+      "solution": "Graph A fits. The first rate is 72/36 = 2 cm/s. The lower section fills in 6/2 = 3 s. The upper rate is 72/12 = 6 cm/s. Another 12 cm take 2 s. Join (0,0), (3,6) and (5,18) with time on the horizontal axis."
+    },
+    "confirmation": {
+      "prompt": "A tank fills from empty at 90 cm³/s. Its lower section is 9 cm high with a horizontal area of 30 cm². Its upper section is 10 cm high with a horizontal area of 45 cm². Graph A is a straight line from (0,0) to (8,19). Graph B joins (0,0), (3,9) and (8,19). Each point gives (time in seconds, height in cm). Choose and sketch the possible graph. Use both height rates to explain your choice.",
+      "solution": "Graph B fits. The rates are 90/30 = 3 cm/s and 90/45 = 2 cm/s. The first 9 cm take 3 s and the next 10 cm take 5 s. Plot time horizontally. Join (0,0) to (3,9) and then to (8,19). Graph A misses the change of slope."
+    }
+  },
+  "math.precalc.skill.1.2.compare-rates-of-change-across-intervals": {
+    "title": "Rates over unequal intervals",
+    "lesson": "Topic 1.2",
+    "row": 858,
+    "criteria": "Require all three signed average rates in the correct units. Check that the student distinguishes the greatest rate from the largest total increase. A table does not establish what happens between readings.",
+    "check": "A quantity grows by 18 units in 6 minutes and then by 10 units in 2 minutes. Which rate is greater? The second rate is 5 units/min. The first is 3 units/min.",
+    "help": "Use Integrated Math 3, Lesson 1.1. Write the output change above the elapsed time for each interval. Compare the quotients.",
+    "entry": {
+      "prompt": "A sensor records water volume.\nTime (min) | 0 | 4 | 5 | 7\nVolume (L) | 12 | 36 | 46 | 40\nFind the average rate on each consecutive interval. Which interval has the greatest average rate? Does it also have the greatest volume increase? Explain.",
+      "solution": "The rates are 24/4, 10/1 and −6/2. In order they are 6, 10, −3 L/min. The greatest rate occurs on [4,5]. The greatest volume increase is 24 L on [0,4]. It takes four minutes."
+    },
+    "return": {
+      "prompt": "A weather station records air temperature.\nTime (h) | 1 | 3 | 6 | 10\nTemperature (°C) | 9 | 15 | 12 | 20\nCalculate the average rate on each consecutive interval. Identify the fastest average warming and the largest temperature rise. Explain the difference.",
+      "solution": "The rates are 6/2, −3/3 and 8/4. In order they are 3, −1, 2 °C/h. The fastest average warming occurs on [1,3]. The largest rise is 8 °C on [6,10]. It takes twice as long."
+    },
+    "confirmation": {
+      "prompt": "A technician measures the length of a spring.\nTime (s) | 2 | 5 | 10 | 12\nLength (mm) | 63 | 51 | 66 | 76\nFind each consecutive average rate. A technician chooses the largest increase in length to locate the greatest average rate. Test this method and justify your answer.",
+      "solution": "The rates are −12/3, 15/5 and 10/2. In order they are −4, 3, 5 mm/s. The greatest rate occurs on [10,12]. The largest increase is 15 mm on [5,10]. Its longer duration makes its average rate smaller."
+    }
+  },
+  "math.precalc.skill.1.2.compute-and-interpret-average-rate-of-change": {
+    "title": "Average change across a graph",
+    "lesson": "Topic 1.2",
+    "row": 860,
+    "criteria": "Require the signed change divided by the full elapsed time. Check the rate, units and explanation in context. Require a graph segment that shows why the average does not describe each part.",
+    "check": "A reading changes from 17 to 5 between seconds 3 and 7. What is the average rate? The change is −12 in 4 seconds. The rate is −3 units/s.",
+    "help": "Use Integrated Math 3, Lesson 1.1. Mark the two endpoints of the full interval. Draw the line through them. Use its slope for the average rate.",
+    "entry": {
+      "prompt": "A drone records (time in s, height in m). The graph joins (0,10), (1,30), (3,20) and (6,40). Calculate and interpret the average vertical rate over the whole flight shown. Did the drone follow that rate throughout? Give evidence from one segment.",
+      "graph": {
+        "xLabel": "Time (s)",
+        "yLabel": "Height (m)",
+        "points": [
+          [0, 10],
+          [1, 30],
+          [3, 20],
+          [6, 40]
+        ]
+      },
+      "solution": "The average vertical rate is (40 − 10)/(6 − 0) = 5 m/s. The drone gained 5 meters per second on average. From second 1 to second 3 it descended 10 m. That segment has rate −5 m/s."
+    },
+    "return": {
+      "prompt": "A container has an inlet and a drain. The graph joins (1,50), (2,20), (4,40) and (6,30). Each point gives (time in min, volume in L). Calculate and interpret the average rate over the full graph. Did the volume always change in that direction? Cite one segment.",
+      "graph": {
+        "xLabel": "Time (min)",
+        "yLabel": "Volume (L)",
+        "points": [
+          [1, 50],
+          [2, 20],
+          [4, 40],
+          [6, 30]
+        ]
+      },
+      "solution": "The average rate is (30 − 50)/(6 − 1) = −4 L/min. The container lost 4 liters per minute on average. From minute 2 to minute 4 the volume rose from 20 L to 40 L."
+    },
+    "confirmation": {
+      "prompt": "The graph of a probe reading joins (1,20), (3,50), (4,10) and (6,30). Each point gives (time in h, temperature in °C). Calculate and interpret the average rate for the entire record. Can a single straight line at this rate match every reading? Use the graph to justify your answer.",
+      "graph": {
+        "xLabel": "Time (h)",
+        "yLabel": "Temperature (°C)",
+        "points": [
+          [1, 20],
+          [3, 50],
+          [4, 10],
+          [6, 30]
+        ]
+      },
+      "solution": "The average rate is (30 − 20)/(6 − 1) = 2 °C/h. The temperature rose by 2 degrees Celsius per hour on average. A line at this rate always rises. The graph falls by 40 °C from hour 3 to hour 4."
+    }
+  },
+  "math.precalc.skill.1.2.determine-negative-rate-intervals-for-quadratics": {
+    "title": "Negative rates on a quadratic graph",
+    "lesson": "Topic 1.2",
+    "row": 861,
+    "criteria": "Check the vertex input, opening direction and full decreasing interval within the given domain. Require an explanation that applies to every pair of distinct inputs in the interval. Accept equivalent forms of the quadratic.",
+    "check": "A parabola opens upward and has vertex (−1,6). On which side does it fall as x increases? It falls to the left of x = −1.",
+    "help": "Use Integrated Math 2, Lesson 12.1. Find the axis of symmetry. Sketch the two branches. Trace each one from left to right.",
+    "entry": {
+      "prompt": "Let f(x) = x² − 6x + 11 for −2 ≤ x ≤ 6. Find the longest closed interval on which every positive-length subinterval has a negative average rate of change. Use the vertex to justify your answer.",
+      "solution": "Write f(x) = (x − 3)² + 2. The vertex is at x = 3. The graph opens upward. On [−2,3] each later input is closer to 3, so the square decreases. Every output change is negative for increasing inputs there. The graph rises after 3."
+    },
+    "return": {
+      "prompt": "For −6 ≤ x ≤ 4, let g(x) = −2x² − 8x + 1. Does the sign of g(0) tell you whether the graph is rising or falling there? Find the longest closed interval with a negative average rate on every positive-length subinterval. Justify your answer.",
+      "solution": "The value g(0) = 1 gives height only. Write g(x) = 9 − 2(x + 2)². The graph opens downward with vertex at x = −2. On [−2,4] the square grows as x increases, so every secant slope is negative. The graph rises before −2."
+    },
+    "confirmation": {
+      "prompt": "Consider h(x) = 2x² + 10x − 4 for −5 ≤ x ≤ 2. A student says that the graph falls all the way from −5 to 0 because x is negative there. Test this claim. Find the longest closed interval with a negative average rate on every positive-length subinterval. Explain your reasoning.",
+      "solution": "The vertex input is x = −2.5 because −10/(2 × 2) = −2.5. The graph opens upward. On [−5,−2.5] each increase in x reduces the distance to the vertex input. The output therefore falls for every pair of increasing inputs. After −2.5 the output rises, including from −2 to 0. The claim is false."
+    }
+  },
+  "math.precalc.skill.1.2.model-negative-rate-contexts": {
+    "title": "Choosing quantities for a negative rate",
+    "lesson": "Topic 1.2",
+    "row": 863,
+    "criteria": "Check the input and output choices, initial amount, negative slope with units and stopping point. Require a reason why the alternative output has a different rate. Accept an equivalent linear equation with the variables defined.",
+    "check": "A machine removes 2 grams each second. What is the rate for the mass left? It is −2 g/s. The rate for the mass removed is +2 g/s.",
+    "help": "Use Integrated Math 1, Lesson 4.2. Write the amount at the start and one unit of time later. Subtract in time order. Decide when the model must stop.",
+    "entry": {
+      "prompt": "A reel holds 48 m of cable. A machine unwinds 3 m per minute until the reel is empty. Let x be elapsed time in minutes. Choose the length on the reel or the length unwound as y so that the rate is negative. Write the model and its domain. Explain the sign and units of each rate.",
+      "solution": "Let y be the length on the reel in meters. Then y = 48 − 3x. The reel empties after 48/3 = 16 minutes, so 0 ≤ x ≤ 16. Each minute removes 3 m. The rate on the reel is −3 m/min. The length unwound grows at +3 m/min."
+    },
+    "return": {
+      "prompt": "A hopper holds 126 kg of grain. It delivers 7 kg per minute until empty. For x minutes since delivery started, choose a decreasing output y from the mass delivered and the mass still in the hopper. Write its equation and domain. Explain both rates with units.",
+      "solution": "Use the mass still in the hopper in kilograms. The model is y = 126 − 7x. Since 126/7 = 18, the domain is 0 ≤ x ≤ 18. The rate for the grain in the hopper is −7 kg/min. The delivered mass grows at +7 kg/min."
+    },
+    "confirmation": {
+      "prompt": "A robot starts 160 cm from a marker and moves straight toward it at 8 cm/s. It stops at the marker. Let x be time in seconds from the start. A student selects distance traveled as the output for a negative rate. Evaluate the choice. Define a suitable y, write its equation and domain, and explain both rates with units.",
+      "solution": "Distance traveled grows at +8 cm/s. Choose the distance to the marker in centimeters. Then y = 160 − 8x. Each second reduces this distance by 8 cm, so the rate is −8 cm/s. The robot arrives after 160/8 = 20 seconds. The model applies for 0 ≤ x ≤ 20."
+    }
+  }
+}

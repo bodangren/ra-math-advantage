@@ -18,6 +18,9 @@ export default async function TeacherDashboard() {
         <Link href="/teacher/assessments" className="underline">
           Tests and retakes
         </Link>
+        <Link href="/teacher/assessments#standards" className="underline">
+          Written skill checks
+        </Link>
         <Link href="/teacher/modeling" className="underline">
           Free-response practice
         </Link>

@@ -373,3 +373,19 @@ it("keeps a review without a valid time unavailable", () => {
   expect(screen.queryByRole("button", { name: "Confirm classroom introduction" })).toBeNull();
   expect(screen.getByText(/Ask the student to review the approved example/)).toBeVisible();
 });
+
+it("routes a missed Independent score and a later successful score to their exact written checks", () => {
+  show([
+    attempt(table, 10, 0, 1, "independent_practice"),
+    attempt(table, 20, 1, 1),
+    attempt(graph, 30, 1, 1, "independent_practice"),
+    attempt(zeros, 40, 1, 1),
+    attempt(ends, 50, 12, 12, "worked_example"),
+  ]);
+  const links = screen.getAllByRole("link", { name: /Open written checks/ });
+  expect(links).toHaveLength(2);
+  expect(links[0]).toHaveAttribute("href", "/teacher/assessments?skill=" + table);
+  expect(links[0].closest("li")).toHaveTextContent("Feedback 10");
+  expect(links[1]).toHaveAttribute("href", "/teacher/assessments?skill=" + graph);
+  expect(links[1].closest("li")).toHaveTextContent("Feedback 30");
+});
