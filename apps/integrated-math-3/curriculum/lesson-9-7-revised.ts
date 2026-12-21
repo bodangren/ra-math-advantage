@@ -115,6 +115,30 @@ Use the positive square root because the principal angle is in Quadrant I.`,
   {
     number: 3,
     title: "Find an Angle with a Calculator",
+    teacherCheck: {
+      worked: String.raw`### Find every solution in one turn
+
+Solve $\sin\theta=-1/2$ for $0^\circ\le\theta<360^\circ$.
+
+The principal angle is $\arcsin(-1/2)=-30^\circ$. It lies outside the interval. Add a full turn to get $330^\circ$.
+
+On the unit circle, sine is the vertical coordinate. Reflect the point across the vertical axis to keep the same height. This gives $180^\circ+30^\circ=210^\circ$.
+
+Both angles have sine $-1/2$. The horizontal line $y=-1/2$ meets the circle twice. Each point occurs once in this interval. The complete set is $\{210^\circ,330^\circ\}$.`,
+      guided: String.raw`### Check both unit circle points
+
+On paper, solve $\cos\theta=-\sqrt{3}/2$ for $0\le\theta<2\pi$. Work in radians. Which coordinate represents cosine? Find the principal angle. Reflect the point across the horizontal axis. How can you tell that you found every solution?
+
+Show your teacher both points and the corresponding angles. The activity score covers the principal angle in Worksheet #19 only.`,
+      independent: String.raw`### Find every solution in two turns
+
+On paper, solve each equation separately for $-\pi\le\theta<3\pi$. Give exact answers in radians.
+
+1. $\sin\theta=-\sqrt{2}/2$
+2. $\tan\theta=0$
+
+Explain how the period of each function gives all the solutions. Check both endpoints and verify your answers. Give both solution sets to your teacher. The activity score covers the principal angle in Worksheet #22 only.`,
+    },
     worked: String.raw`If $\sin\theta=-0.17$, find $\theta$ in degrees. Round to the nearest hundredth.
 
 ### Step 1. Set the calculator to degree mode.

@@ -1,11 +1,17 @@
 import { describe, expect, it } from "vitest";
 import { gradeLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
+import { lesson54Examples } from "@/curriculum/lesson-5-4-revised";
+import { lesson76Examples } from "@/curriculum/lesson-7-6-revised";
+import { lesson84Examples } from "@/curriculum/lesson-8-4-revised";
+import { lesson97Examples } from "@/curriculum/lesson-9-7-revised";
 import { lesson92Examples } from "@/curriculum/lesson-9-2-revised";
 import { lesson14Examples } from "@/curriculum/lesson-1-4-revised";
 import {
   seedLesson14PracticeV2,
   seedLesson15PracticeV2,
   seedLesson54PracticeV2,
+  seedLesson76PracticeV2,
+  seedLesson97PracticeV2,
   seedLesson84PracticeV2,
   seedLesson92PracticeV2,
 } from "@/convex/seed/seed_lesson_1_2_practice";
@@ -183,11 +189,31 @@ describe("Lesson 1.5 published practice seed", () => {
 
 describe("Teacher checks after an authored activity", () => {
   it.each([
-    ["5.4", seedLesson54PracticeV2, 9, 7, /cancel/i, /shift/i, /derive/i],
-    ["8.4", seedLesson84PracticeV2, 8, 2, /mean/i, /mean/i, /break-even/i],
+    ["5.4", seedLesson54PracticeV2, 9, lesson54Examples, 7, /cancel/i, /shift/i, /derive/i],
+    [
+      "7.6",
+      seedLesson76PracticeV2,
+      7,
+      lesson76Examples,
+      6,
+      /intersect/i,
+      /excluded input/i,
+      /both problems/i,
+    ],
+    [
+      "9.7",
+      seedLesson97PracticeV2,
+      4,
+      lesson97Examples,
+      3,
+      /every solution/i,
+      /reflect/i,
+      /period/i,
+    ],
+    ["8.4", seedLesson84PracticeV2, 8, lesson84Examples, 2, /mean/i, /mean/i, /break-even/i],
   ] as const)(
     "keeps the %s teacher task separate from the existing score",
-    async (lesson, seed, count, number, worked, guided, independent) => {
+    async (lesson, seed, count, examples, number, worked, guided, independent) => {
       const { ctx, rows } = makeContext();
       rows.phase_versions = Array.from({ length: count }, (_, i) => ({
         _id: "old-" + i,
@@ -218,6 +244,37 @@ describe("Teacher checks after an authored activity", () => {
         expect(additions[0].content.markdown).toContain("r=1");
         expect(additions[2].content.markdown).not.toContain("(1-r)S_n");
       }
+      const activityId = rows.phase_sections.find(
+        (section) => section.phaseVersionId === batch[2]._id && section.sectionType === "activity",
+      )!.content.activityId;
+      const practice = examples[number - 1]!.independent;
+      const answers = Object.fromEntries(practice.fields.map((field) => [field.id, "8"]));
+      const parts = gradeLesson11Practice(practice, answers, true);
+      rows.activity_submissions = [
+        {
+          _id: "activity_submissions:test",
+          userId: "profiles:test",
+          activityId,
+          submissionData: {
+            contractVersion: "practice.v1",
+            activityId,
+            mode: "independent_practice",
+            status: "graded",
+            attemptNumber: 1,
+            submittedAt: new Date(50).toISOString(),
+            answers,
+            parts,
+          },
+          score: parts.filter((part) => part.isCorrect).length,
+          maxScore: parts.length,
+          attemptOrdinal: 1,
+          createdAt: 50,
+          submittedAt: 50,
+          gradedAt: 50,
+          updatedAt: 50,
+        },
+      ];
+      const saved = structuredClone(rows.activity_submissions);
       const activitySnapshot = structuredClone(rows.activities);
       const versionSnapshot = structuredClone(rows.lesson_versions);
       const original = rows.phase_sections.filter((s) => !additions.includes(s));
@@ -228,6 +285,7 @@ describe("Teacher checks after an authored activity", () => {
       await seedAll();
       expect(rows.phase_sections).toEqual(snapshot);
       expect(rows.activities).toEqual(activitySnapshot);
+      expect(rows.activity_submissions).toEqual(saved);
       expect(rows.lesson_versions).toEqual(versionSnapshot);
       expect(rows.phase_sections).toHaveLength(original.length + 3);
       rows.phase_sections.at(-1)!.content.markdown = "Changed by a teacher";

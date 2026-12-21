@@ -519,6 +519,33 @@ Add Rosita's rate and Paola's rate to get the joint rate.
   {
     number: 6,
     title: "Solve a Rational Inequality",
+    teacherCheck: {
+      worked: String.raw`### Solve an equation and an inequality from two graphs
+
+Let $f(x)=4/(x-1)$ and $g(x)=2$. Find where $f(x)=g(x)$ and where $f(x)\le g(x)$.
+
+Exclude $x=1$. Draw the vertical asymptote there. Plot $(0,-4)$ and $(-1,-2)$ on the left branch. Plot $(2,4)$, $(3,2)$ and $(5,1)$ on the right branch. Both branches approach the horizontal axis as the distance from the asymptote increases. Draw the line $y=2$.
+
+![The two branches of the reciprocal graph lie on opposite sides of x = 1. The right branch crosses the horizontal line at (3, 2).](/im3-76-rational-comparison.svg)
+
+The graphs intersect at $(3,2)$. The equation has solution $x=3$. The entire left branch lies below the line. The right branch is on or below the line from $x=3$ onward. Thus the inequality has solution $(-\infty,1)\cup[3,\infty)$.
+
+Check both results with algebra.
+
+$$f(x)-g(x)=\frac{4-2(x-1)}{x-1}=\frac{2(3-x)}{x-1}$$
+
+The fraction equals zero at 3. Its sign is negative for $x<1$, positive for $1<x<3$ and negative for $x>3$. Include 3 because equality is allowed. Exclude 1 because the denominator is zero.`,
+      guided: String.raw`### Compare the branches
+
+On paper, graph $f(x)=6/(x+1)$ and $g(x)=3$. Mark the excluded input before you draw the two branches. Where do the graphs intersect? Where is the curve on or above the line? Solve the equation and inequality again by checking the sign of $f(x)-g(x)$.
+
+If your methods disagree, compare the graph heights on each side of the excluded input. Show both methods to your teacher. The activity score covers the original worksheet question only.`,
+      independent: String.raw`### Solve by graphing and by algebra
+
+Use the functions from Worksheet #40. Let $f(x)=-x-2$ and $g(x)=-3/x$. On paper, graph both functions on the same axes. Mark each intersection and any excluded input. Use the graphs to solve $f(x)=g(x)$ and $f(x)\le g(x)$. Give the inequality solution in interval notation.
+
+Solve both problems again with algebra. Explain each endpoint and compare your answers. Give the graph and calculations to your teacher. The activity score covers Worksheet #24 only.`,
+    },
     worked: String.raw`Solve $\frac{x}{2}-\frac{5}{x+1}>\frac{x-4}{3}$. Check the solution.
 
 ### Step 1. State the excluded value.

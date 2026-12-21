@@ -122,6 +122,16 @@ Solve each equation. Check your solutions.
 
 **24.** [x/(x + 2) + 1/(x - 1) < 3/2]
 
+### Teacher check for Example 6 — Graphs and algebra
+
+Use the written questions after each activity. Check the equation and inequality separately for each method. Keep the activity score separate.
+
+- **Worked.** For f(x) = 4/(x−1) and g(x) = 2, the curves meet at (3, 2). Exclude 1. The curve is on or below the line on (−∞,1) ∪ [3,∞). Check the sign of 2(3−x)/(x−1).
+- **Guided.** For f(x) = 6/(x+1) and g(x) = 3, exclude −1. The intersection is (1, 3). The curve lies on or above the line on (−1,1]. Check the sign of 3(1−x)/(x+1). If the student includes −1, ask for the value of f(−1).
+- **Independent, Worksheet 40.** The line y = −x−2 has slope −1 and vertical intercept −2. The curve y = −3/x has branches in quadrants II and IV. Exclude 0. The graphs intersect at (−3, 1) and (1, −3). Read the inputs where the line lies on or below the curve.
+- **Algebra check.** The difference is −(x+3)(x−1)/x. Its zeros are −3 and 1. The signs from left to right are positive, negative, positive and negative. Include both zeros. Exclude 0. The inequality solution is [−3,0) ∪ [1,∞).
+- **Return.** If the student multiplies by x without checking its sign, compare the heights at −1 and 1/2. The line is lower at −1 and higher at 1/2. Ask the student to mark the corresponding intervals on the graph and check both answers again.
+
 ## Example 7 — Application with Inequalities (Problems 25–26)
 
 ### Step 1: Write and Solve Inequality

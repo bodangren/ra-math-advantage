@@ -85,6 +85,16 @@ For expressions like [cos(sin⁻¹ x)]:
 
 For solutions in [[0, 2π]] or [[0°, 360°]], also consider supplementary angles and coterminal angles.
 
+### Teacher check for Example 3 — Complete solution sets
+
+Check all angles, the period and both endpoints. Keep this written work separate from the principal angle score.
+
+- **Worked.** For sine equal to −1/2, use the two points at height −1/2. In the turn from 0° inclusive to 360° exclusive, the solutions are 210° and 330°.
+- **Guided.** For cosine equal to −√3/2 on [0,2π), the points have the same horizontal coordinate. The solutions are 5π/6 and 7π/6. Check both by substitution.
+- **Independent 1.** On [−π,3π), sine equals −√2/2 at −3π/4, −π/4, 5π/4 and 7π/4. Use the two points below the horizontal axis. Add 2π to each negative angle. Neither endpoint has the required sine.
+- **Independent 2.** Tangent is zero at integer multiples of π. The solutions are −π, 0, π and 2π. Include the left endpoint. Exclude 3π because the interval is open on the right. At each listed angle sine is zero and cosine is nonzero.
+- **Return.** If the student gives one principal angle, ask for both points at height 1/2 in one turn. Check π/6 and 5π/6. Return to the original two turns and ask the student to justify the number of solutions.
+
 ## Example 4 — Real-World Applications
 
 ### Step 1: Set Up Trigonometric Relationships
