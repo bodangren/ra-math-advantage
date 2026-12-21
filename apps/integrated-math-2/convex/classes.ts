@@ -3,6 +3,9 @@ import { internalMutation, internalQuery } from "./_generated/server";
 import type { QueryCtx } from "./_generated/server";
 import type { Id } from "./_generated/dataModel";
 import { activeAccount } from "./auth";
+import { independentText } from "./seed/lesson_content";
+import lessons from "../curriculum/lessons.json";
+import paper from "../curriculum/independent-paper.json";
 
 export async function teacherAccount(ctx: Pick<QueryCtx, "db">, teacherId: Id<"profiles">) {
   const teacher = await activeAccount(ctx, teacherId);
@@ -85,6 +88,42 @@ export const assignLesson = internalMutation({
     return null;
   },
 });
+// A lesson ID survives changes to its student prompt. Match the published text before showing a key.
+async function assignedPaper(ctx: QueryCtx, lessonId: Id<"lessons">) {
+  const lesson = await ctx.db.get(lessonId);
+  if (!lesson || !Object.hasOwn(paper, lesson.slug)) return null;
+  const task = paper[lesson.slug as keyof typeof paper];
+  const source = lessons
+    .find((row) => row.slug === lesson.slug)
+    ?.phases.find((p) => p.phaseType === "independent_practice");
+  if (!source) return null;
+  const [version, duplicate] = await ctx.db
+    .query("lesson_versions")
+    .withIndex("by_lesson_status_version", (q) =>
+      q.eq("lessonId", lessonId).eq("status", "published"),
+    )
+    .take(2);
+  if (!version || duplicate) return null;
+  const [phase, extra] = await ctx.db
+    .query("phase_versions")
+    .withIndex("by_lesson_version_and_phase", (q) =>
+      q.eq("lessonVersionId", version._id).eq("phaseNumber", source.phaseNumber),
+    )
+    .take(2);
+  if (phase?.phaseType !== "independent_practice" || extra) return null;
+  const [section, more] = await ctx.db
+    .query("phase_sections")
+    .withIndex("by_phase_version", (q) => q.eq("phaseVersionId", phase._id))
+    .take(2);
+  if (
+    more ||
+    section?.sectionType !== "text" ||
+    section.content?.markdown !== independentText(task.prompt, source.markdown)
+  )
+    return null;
+  return { lessonId, ...task };
+}
+
 export const getClass = internalQuery({
   args: {
     teacherId: v.id("profiles"),
@@ -98,6 +137,14 @@ export const getClass = internalQuery({
     nextCursor: v.union(v.null(), v.string()),
     students: v.array(v.object({ id: v.id("profiles"), name: v.string() })),
     assignedLessonIds: v.array(v.id("lessons")),
+    paperTasks: v.array(
+      v.object({
+        lessonId: v.id("lessons"),
+        prompt: v.string(),
+        solution: v.string(),
+        criteria: v.string(),
+      }),
+    ),
   }),
   handler: async (ctx, args) => {
     const classroom = await teacherClass(ctx, args.teacherId, args.classId);
@@ -126,6 +173,9 @@ export const getClass = internalQuery({
         )
         .map((u) => ({ id: u._id, name: u.displayName ?? u.username })),
       assignedLessonIds: assignments.map((a) => a.lessonId),
+      paperTasks: (
+        await Promise.all(assignments.map((a) => assignedPaper(ctx, a.lessonId)))
+      ).filter((task) => task !== null),
     };
   },
 });

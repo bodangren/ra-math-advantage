@@ -5,6 +5,7 @@ import StudentEvidence from "@/app/teacher/students/[id]/page";
 import paper from "@/curriculum/independent-paper.json";
 import questions from "@/curriculum/questions.json";
 import reviews from "@/curriculum/checkpoint-review.json";
+import { seedModule } from "@/convex/seed/lesson_content";
 import { getClass } from "@/convex/classes";
 import { getCurriculum } from "@/convex/public";
 import { database, invoke } from "../../helpers/database";
@@ -44,14 +45,17 @@ it("shows the task and a separate teacher key only for assigned, published lesso
   const teacherId = await db.insert("profiles", account);
   await db.insert("auth_credentials", { ...account, profileId: teacherId, isActive: true });
   const classId = await db.insert("classes", { teacherId, name: "Class", archived: false });
-  for (const [orderIndex, title, status, assigned] of [
-    [1, "Perpendicular Bisectors", "published", true],
-    [2, "Angle Bisectors", "published", false],
-    [3, "Medians", "draft", true],
+  const seeded = await seedModule(ctx, 1);
+  for (const [orderIndex, status, assigned] of [
+    [1, "published", true],
+    [2, "published", false],
+    [3, "draft", true],
   ] as const) {
-    const slug = `module-1-lesson-${orderIndex}`;
-    const lessonId = await db.insert("lessons", { unitNumber: 1, orderIndex, slug, title });
-    await db.insert("lesson_versions", { lessonId, version: 1, status, title });
+    const { lessonId, lessonVersionId } = seeded.lessons[orderIndex - 1];
+    await db.patch(lessonVersionId, {
+      status,
+      ...(orderIndex === 2 && { title: "Angle Bisectors" }),
+    });
     if (assigned) await db.insert("class_lessons", { classId, lessonId });
   }
   requireTeacher.mockResolvedValueOnce({ sub: teacherId });
@@ -187,4 +191,30 @@ it("labels advanced standards as an optional extension on a saved checkpoint", a
   expect(screen.getByText("Score: 1 / 1")).toBeVisible();
   expect(screen.getByText(/does not establish mastery/)).toBeVisible();
   expect(screen.queryByText(/earned independent credit/)).toBeNull();
+});
+
+it("withholds a current key for an earlier published paper prompt even if the latest draft matches", async () => {
+  const t = database();
+  const account = { role: "teacher", username: "teacher", organizationId: "school" };
+  const teacherId = await t.db.insert("profiles", account);
+  await t.db.insert("auth_credentials", { ...account, profileId: teacherId, isActive: true });
+  const classId = await t.db.insert("classes", { teacherId, name: "Class", archived: false });
+  const { lessons } = await seedModule(t.ctx, 1);
+  const { lessonId, lessonVersionId } = lessons[0];
+  await t.db.patch(lessonVersionId, { status: "published" });
+  await t.db.insert("class_lessons", { classId, lessonId });
+  const phase = t.tables.phase_versions.find(
+    (r) => r.lessonVersionId === lessonVersionId && r.phaseType === "independent_practice",
+  )!;
+  const section = t.tables.phase_sections.find((r) => r.phaseVersionId === phase._id)!;
+  await t.db.patch(section._id, { content: { markdown: "Earlier task." } });
+  await seedModule(t.ctx, 1);
+  requireTeacher.mockResolvedValueOnce({ sub: teacherId });
+  fetchInternalQuery.mockImplementationOnce((_, args) => invoke(getClass, t.ctx, args));
+  fetchQuery.mockImplementationOnce((_, args) => invoke(getCurriculum, t.ctx, args));
+  render(await classPage(classId));
+  expect(screen.getByText(/Check the published paper task/)).toBeVisible();
+  expect(screen.queryByText("Teacher key")).toBeNull();
+  for (const text of Object.values(paper["module-1-lesson-1"]))
+    expect(screen.queryByText(text)).toBeNull();
 });

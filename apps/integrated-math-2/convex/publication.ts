@@ -9,11 +9,12 @@ import { questionSchema } from "../lib/practice/question";
 export const publishLesson = internalMutation({
   args: {
     versionId: v.id("lesson_versions"),
-    adminId: v.optional(v.id("profiles")),
+    adminId: v.id("profiles"),
   },
   returns: v.null(),
   handler: async (ctx, { versionId, adminId }) => {
-    if (adminId) await requireAdministrator(ctx, adminId);
+    if (!adminId) throw new ConvexError("not_allowed");
+    await requireAdministrator(ctx, adminId);
     const version = await ctx.db.get(versionId);
     if (!version || version.status === "archived") throw new ConvexError("not_available");
     if (version.status === "published") return null;

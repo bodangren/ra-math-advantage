@@ -2,7 +2,6 @@ import Link from "next/link";
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, fetchQuery, internal, api } from "@/lib/convex/server";
 import type { Id } from "@/convex/_generated/dataModel";
-import paper from "../../../../curriculum/independent-paper.json";
 import { assignLesson } from "../../actions";
 export default async function ClassPage({
   params,
@@ -56,9 +55,7 @@ export default async function ClassPage({
       <h2 className="text-2xl mt-8 mb-4">Assigned lessons</h2>
       <ul className="space-y-3">
         {assigned.map((lesson) => {
-          const task = Object.hasOwn(paper, lesson.slug)
-            ? paper[lesson.slug as keyof typeof paper]
-            : undefined;
+          const task = classroom.paperTasks.find((entry) => entry.lessonId === lesson.id);
           return (
             <li key={lesson.id}>
               {task ? (
@@ -80,7 +77,9 @@ export default async function ClassPage({
                   </details>
                 </details>
               ) : (
-                lesson.title
+                <span>
+                  {lesson.title} · Check the published paper task. No matching key is available.
+                </span>
               )}
             </li>
           );

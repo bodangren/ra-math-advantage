@@ -72,6 +72,10 @@ export async function getSeedRevision(ctx: MutationCtx, lessonId: Id<"lessons">)
   return { latest, previous, oldPhases, hasHistory: !!older || (!!latest && !previous) };
 }
 
+export function independentText(prompt: string, markdown: string) {
+  return `**Work on paper. Show your reasoning.**\n\n${prompt}\n\n${markdown}`;
+}
+
 /** Seed source content into a draft revision. Preserve published evidence. */
 export async function seedModule(ctx: MutationCtx, unitNumber: number) {
   const results = [];
@@ -151,7 +155,7 @@ export async function seedModule(ctx: MutationCtx, unitNumber: number) {
         const content = {
           markdown:
             phase.phaseType === "independent_practice"
-              ? `**Work on paper. Show your reasoning.**\n\n${paper[lesson.slug as keyof typeof paper].prompt}\n\n${phase.markdown}`
+              ? independentText(paper[lesson.slug as keyof typeof paper].prompt, phase.markdown)
               : phase.markdown,
         };
         if (section) await ctx.db.patch(section._id, { content, sectionType: "text" });
