@@ -11,7 +11,7 @@ interface SeedModule10Result {
   }>;
 }
 
-const lessonsData = [
+export const lessonsData = [
   {
     slug: "module-10-lesson-1",
     title: "The Geometric System",

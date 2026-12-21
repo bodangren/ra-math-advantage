@@ -11,7 +11,7 @@ interface SeedModule9LessonsResult {
   }>;
 }
 
-const LESSONS = [
+export const LESSONS = [
   {
     slug: "module-9-lesson-1",
     title: "Measures of Center",

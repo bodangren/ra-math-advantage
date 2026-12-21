@@ -4,6 +4,11 @@ import { checkpointReview, lessonPractice, practiceQuestion } from "../lib/lesso
 import { internalQuery, internalMutation, type QueryCtx } from "./_generated/server";
 import { v, ConvexError, type Infer } from "convex/values";
 import { activeProfile } from "./auth";
+import { lessons as firstModule } from "./seed/seed_module_1_lessons";
+import { LESSONS as ninthModule } from "./seed/seed_module_9_lessons";
+import { lessonsData as tenthModule } from "./seed/seed_module_10_lessons";
+import { lessonsData as twelfthModule } from "./seed/seed_module_12_lessons";
+import previousText from "./seed/previous-lesson-text.json";
 import inventory from "./seed/standards_inventory.json";
 
 import { module1LessonStandards } from "./seed/seed_im1_module_1_standards";
@@ -68,7 +73,20 @@ export async function publishedLesson(ctx: QueryCtx, slug: string) {
   return { lesson: lessons[0], published };
 }
 
-async function lessonNotes(ctx: QueryCtx, published: Doc<"lesson_versions">) {
+// Only replace an exact, unedited first-edition section from 46e580cf2.
+// Leave the saved text and the IDs used by assignments and attempts intact.
+const correctedLessons = [...firstModule, ...ninthModule, ...tenthModule, ...twelfthModule];
+async function lessonNotes(ctx: QueryCtx, published: Doc<"lesson_versions">, slug?: string) {
+  const previous: Record<string, string> | undefined =
+    published.version === 1 && slug && Object.hasOwn(previousText, slug)
+      ? previousText[slug as keyof typeof previousText]
+      : undefined;
+  const source =
+    previous &&
+    correctedLessons.find(
+      (l) =>
+        l.slug === slug && l.title === published.title && l.description === published.description,
+    );
   const phases = await ctx.db
     .query("phase_versions")
     .withIndex("by_lesson_version_and_phase", (q) => q.eq("lessonVersionId", published._id))
@@ -91,7 +109,28 @@ async function lessonNotes(ctx: QueryCtx, published: Doc<"lesson_versions">) {
         return null;
       previousSection = row.sequenceOrder;
       if (row.sectionType !== "text") continue;
-      const markdown: unknown = row.content?.markdown;
+      let markdown: unknown = row.content?.markdown;
+      if (
+        source &&
+        previous &&
+        rows.length === 1 &&
+        row.sequenceOrder === 1 &&
+        typeof markdown === "string" &&
+        markdown === previous[phase.phaseNumber] &&
+        Object.keys(row.content).length === 1 &&
+        phase.metadata === undefined
+      ) {
+        const expected = source.phases.find(
+          (p) =>
+            p.phaseNumber === phase.phaseNumber &&
+            p.title === phase.title &&
+            p.phaseType === phase.phaseType &&
+            p.estimatedMinutes === phase.estimatedMinutes,
+        );
+        const corrected = expected?.sections[0];
+        if (corrected?.sectionType === "text" && expected?.sections.length === 1)
+          markdown = corrected.content.markdown;
+      }
       if (typeof markdown !== "string") continue;
       // The source worksheets include editorial notes after the exercise text.
       const lessonText = markdown
@@ -479,7 +518,7 @@ export const getPublishedLesson = internalQuery({
     const record = await publishedLesson(ctx, slug);
     if (!record) return null;
     const { lesson, published } = record;
-    const phases = await lessonNotes(ctx, published);
+    const phases = await lessonNotes(ctx, published, slug);
     const standards = await lessonStandards(ctx, published, slug);
     if (!phases || !standards) return null;
     const staff = profile.role !== "student";
