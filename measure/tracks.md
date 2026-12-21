@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   The [review of prerequisites within courses](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#prerequisites-within-courses-on-21-december) covers 69 draft links. Candidate f645646 locates the square-root step in Integrated Math 2 Lesson 12.5. Verify the school editions.
    The [temporary review key](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#temporary-review-keys-on-21-december) checks rows from all four courses. Verify the student and class against school records.
    The [AP error checks](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-error-checks-across-courses-on-21-december) link 60 recommendations to teacher guidance. Candidate b50ecae has 41 new draft support links. Verify the original work before assigning credit.
    The [AP written recommendations](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-written-recommendations-on-21-december) cover 58 topics. Teachers select the earlier step. Check the original work separately. Verify school access.
