@@ -235,7 +235,7 @@ export function PrecalculusTopic12PointwisePracticePilot({
       )}
       <OptionalPracticeLink
         topic="1.2"
-        index={1}
+        index={5}
         blocked={status === "idle" && knowledgeState?.readiness === "blocked"}
         savedScore={status === "ready" && evidenceSaved ? serverScore : null}
       />

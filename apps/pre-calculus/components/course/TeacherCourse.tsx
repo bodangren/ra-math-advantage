@@ -270,7 +270,7 @@ function PracticeResults({ submissions }: Pick<Student, "submissions">) {
     [PRECALCULUS_TOPIC_16_POLYNOMIAL_EQUATION_END_BEHAVIOR_NODE_ID, 12, lessonChecks["1.6"][0]],
     [PRECALCULUS_PILOT_NODE_ID, 3, lessonChecks["1.1"][0]],
     [PRECALCULUS_PHYSICAL_CONTEXT_NODE_ID, 1, lessonChecks["1.1"][1]],
-    [PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_NODE_ID, 1, lessonChecks["1.2"][1]],
+    [PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_NODE_ID, 1, lessonChecks["1.2"][5]],
     [PRECALCULUS_TOPIC_12_POINTWISE_COMPARISON_NODE_ID, 1, lessonChecks["1.2"][2]],
     [PRECALCULUS_TOPIC_12_QUADRATIC_NEGATIVE_RATE_INTERVAL_NODE_ID, 1, lessonChecks["1.2"][3]],
     [PRECALCULUS_TOPIC_12_NEGATIVE_RATE_CONTEXT_NODE_ID, 1, lessonChecks["1.2"][4]],
@@ -279,7 +279,7 @@ function PracticeResults({ submissions }: Pick<Student, "submissions">) {
     [PRECALCULUS_TOPIC_14_POLYNOMIAL_DEGREE_LEADING_COEFFICIENT_NODE_ID, 6, lessonChecks["1.4"][0]],
     [PRECALCULUS_TOPIC_14_POLYNOMIAL_END_BEHAVIOR_NODE_ID, 2, lessonChecks["1.4"][1]],
     [PRECALCULUS_TOPIC_14_POLYNOMIAL_EXTREMA_NODE_ID, 3, lessonChecks["1.4"][2]],
-    [PRECALCULUS_TOPIC_14_RATE_SIGN_AND_TREND_NODE_ID, 2, lessonChecks["1.4"][3]],
+    [PRECALCULUS_TOPIC_14_RATE_SIGN_AND_TREND_NODE_ID, 2, lessonChecks["1.4"][4]],
     [PRECALCULUS_TOPIC_15_POLYNOMIAL_INEQUALITY_NODE_ID, 3, lessonChecks["1.5"][2]],
   ] as const) {
     const attempts = submissions.filter(

@@ -129,7 +129,7 @@ const checks = [
   ["end behavior", PrecalculusTopic16EquationEndBehaviorPracticePilot, "1.6", 0, 12],
   ["MasteryAdvantage", PrecalculusMasteryAdvantagePilot, "1.1", 0, 3],
   ["PhysicalContextPractice", PrecalculusPhysicalContextPracticePilot, "1.1", 1, 1],
-  ["Topic12PointwisePractice", PrecalculusTopic12PointwisePracticePilot, "1.2", 1, 1],
+  ["Topic12PointwisePractice", PrecalculusTopic12PointwisePracticePilot, "1.2", 5, 1],
   [
     "Topic12PointwiseOrderingPractice",
     PrecalculusTopic12PointwiseOrderingPracticePilot,
@@ -180,7 +180,7 @@ const checks = [
     2,
     3,
   ],
-  ["Topic14RateSignAndTrendPractice", PrecalculusTopic14RateSignAndTrendPracticePilot, "1.4", 3, 2],
+  ["Topic14RateSignAndTrendPractice", PrecalculusTopic14RateSignAndTrendPracticePilot, "1.4", 4, 2],
   [
     "Topic15PolynomialInequalityPractice",
     PrecalculusTopic15PolynomialInequalityPracticePilot,

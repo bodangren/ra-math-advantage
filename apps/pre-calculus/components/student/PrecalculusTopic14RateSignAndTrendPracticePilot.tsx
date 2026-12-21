@@ -115,7 +115,7 @@ export function PrecalculusTopic14RateSignAndTrendPracticePilot({
             "Determine whether the rate of change increases or decreases as x increases.",
           ],
           fieldHelp:
-            "A positive rate means h rises. A decreasing rate means the graph flattens as x increases.",
+            "A positive rate means h rises. If a positive rate decreases, the graph gets flatter. If a negative rate decreases, the graph falls more steeply.",
         }
       : {
           ...rendererProps,
@@ -249,7 +249,7 @@ export function PrecalculusTopic14RateSignAndTrendPracticePilot({
       )}
       <OptionalPracticeLink
         topic="1.4"
-        index={3}
+        index={4}
         blocked={status === "idle" && knowledgeState?.readiness === "blocked"}
         savedScore={status === "ready" && evidenceSaved ? serverScore : null}
       />

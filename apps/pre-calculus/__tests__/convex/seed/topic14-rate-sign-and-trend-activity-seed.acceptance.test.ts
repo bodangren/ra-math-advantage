@@ -238,7 +238,7 @@ describe("Precalculus Topic 1.4 rate sign and trend activity seed", () => {
             "Determine whether the rate of change increases or decreases as x increases.",
           ],
           fieldHelp:
-            "A positive rate means h rises. A decreasing rate means the graph flattens as x increases.",
+            "A positive rate means h rises. If a positive rate decreases, the graph gets flatter. If a negative rate decreases, the graph falls more steeply.",
         });
         expectNoAuthority(props);
       } else {

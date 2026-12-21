@@ -76,7 +76,7 @@ it.each([
   [ends, 12, "1.6", "Limits at the ends of a graph"],
   [PRECALCULUS_PILOT_NODE_ID, 3, "1.1", "Intervals of increase, decrease and constant value"],
   [PRECALCULUS_PHYSICAL_CONTEXT_NODE_ID, 1, "1.1", "Water height in a filling container"],
-  [PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_NODE_ID, 1, "1.2", "Least rate at a point"],
+  [PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_NODE_ID, 1, "1.2", "Rank local slopes on a graph"],
   [PRECALCULUS_TOPIC_12_POINTWISE_COMPARISON_NODE_ID, 1, "1.2", "Order rates at three points"],
   [
     PRECALCULUS_TOPIC_12_QUADRATIC_NEGATIVE_RATE_INTERVAL_NODE_ID,
@@ -119,7 +119,7 @@ it.each([
     PRECALCULUS_TOPIC_14_RATE_SIGN_AND_TREND_NODE_ID,
     2,
     "1.4",
-    "Sign and trend of a rate of change",
+    "Read the sign before describing the trend",
   ],
   [
     PRECALCULUS_TOPIC_15_POLYNOMIAL_INEQUALITY_NODE_ID,

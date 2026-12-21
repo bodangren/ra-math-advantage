@@ -1222,7 +1222,7 @@ describe("Topic 1.4 Example 1 graph capability", () => {
       presentationMode: "guided_practice",
       guidedSteps,
       fieldHelp:
-        "A positive rate means h rises. A decreasing rate means the graph flattens as x increases.",
+        "A positive rate means h rises. If a positive rate decreases, the graph gets flatter. If a negative rate decreases, the graph falls more steeply.",
     });
     expect(blueprint.independentPracticeSpec).toMatchObject({
       variantParameters: {

@@ -1,5 +1,6 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
+import { lessonChecks } from "@/lib/lesson-checks";
 import LessonPage from "@/app/student/lessons/[topic]/page";
 
 const query = vi.hoisted(() => vi.fn());
@@ -77,3 +78,45 @@ it("offers no check if the topic is unavailable", async () => {
     "No lesson",
   );
 });
+
+it.each([
+  ["1.2", 6],
+  ["1.4", 5],
+  ["1.5", 1],
+] as const)(
+  "opens the linked step for %s and keeps its answer on rerender",
+  async (topic, number) => {
+    window.history.replaceState(null, "", "#optional-practice-" + number);
+    try {
+      const lesson = async () => {
+        query.mockResolvedValueOnce({
+          title: "Lesson",
+          phases: [{ _id: "ex", title: "Explore", sections: [], responses: [] }],
+        });
+        return LessonPage({ params: Promise.resolve({ topic }) });
+      };
+      const view = render(await lesson());
+      const check = lessonChecks[topic][number - 1];
+      const panel = screen.getByText(check.title).closest("details")!;
+      expect(panel.open).toBe(true);
+      expect(document.querySelectorAll("#optional-practice details[open]")).toHaveLength(1);
+      expect(document.activeElement?.textContent).toBe(check.step.prompt);
+      expect(panel).not.toHaveTextContent("Teacher recommendation");
+      expect(panel).not.toHaveTextContent(check.entry.explanation);
+      expect(panel).toHaveTextContent(check.earlierLesson);
+      const card = within(panel);
+      fireEvent.click(card.getByRole("radio", { name: check.step.answer }));
+      view.rerender(await lesson());
+      expect(card.getByRole("radio", { name: check.step.answer })).toBeChecked();
+      fireEvent.click(card.getByRole("button", { name: "Check answer" }));
+      fireEvent.click(card.getByRole("button", { name: "Try a new problem" }));
+      expect(document.activeElement?.textContent).toBe(check.returnTask.prompt);
+      expect(card.getByRole("link")).toHaveAttribute(
+        "href",
+        "#" + screen.getByRole("navigation", { name: "Lesson phases" }).id,
+      );
+    } finally {
+      window.history.replaceState(null, "", "/");
+    }
+  },
+);

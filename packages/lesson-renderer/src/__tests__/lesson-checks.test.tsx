@@ -168,3 +168,49 @@ it("opens only the selected step and returns to its assigned phase", () => {
   }
   expect(selected.getByRole("link").getAttribute("href")).toBe("#phase-exit");
 });
+
+it.each([
+  "#optional-practice-0",
+  "#optional-practice-01",
+  "#optional-practice-2",
+  "#optional-practice-1a",
+  "#lesson",
+])("preserves a direct attempt for the unrelated anchor %s", (hash) => {
+  window.history.replaceState(null, "", hash);
+  try {
+    render(<LessonChecks checks={[check]} returnId="lesson" />);
+    expect(screen.getByText(check.title).closest("details")?.open).toBe(false);
+    expect(screen.getByText(check.entry.prompt)).toBeTruthy();
+    expect(screen.queryByText(check.step.prompt)).toBeNull();
+  } finally {
+    window.history.replaceState(null, "", "/");
+  }
+});
+
+it("keeps a teacher recommendation separate from an earlier step opened by a student link", () => {
+  const other = {
+    ...check,
+    title: "Other",
+    entry: question("Other entry"),
+    step: question("Other step"),
+  };
+  window.history.replaceState(null, "", "#optional-practice-2");
+  try {
+    render(
+      <LessonChecks
+        checks={[other, check]}
+        returnId="lesson"
+        recommendation={{ index: 0, target: "exit ticket", returnId: "phase-exit" }}
+      />,
+    );
+    const assigned = within(screen.getByText(/Teacher recommendation/).closest("details")!);
+    expect(assigned.getByRole("group", { name: other.step.prompt })).toBeTruthy();
+    expect(assigned.getByRole("link").getAttribute("href")).toBe("#phase-exit");
+    const linked = within(screen.getByText(check.title).closest("details")!);
+    expect(linked.getByRole("group", { name: check.step.prompt })).toBeTruthy();
+    expect(linked.getByRole("link").getAttribute("href")).toBe("#lesson");
+    expect(document.activeElement?.textContent).toBe(check.step.prompt);
+  } finally {
+    window.history.replaceState(null, "", "/");
+  }
+});

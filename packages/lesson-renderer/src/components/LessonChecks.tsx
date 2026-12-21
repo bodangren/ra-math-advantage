@@ -37,6 +37,8 @@ function Check({
   number: number;
 }) {
   const name = useId();
+  const anchor = `optional-practice-${number}`;
+  const panel = useRef<HTMLDetailsElement>(null);
   const prompt = useRef<HTMLLegendElement>(null);
   const feedback = useRef<HTMLDivElement>(null);
   const [stage, setStage] = useState<keyof typeof stages>(target ? "step" : "entry");
@@ -59,6 +61,18 @@ function Check({
         ? "returnTask"
         : null;
 
+  function requestStep() {
+    setReview("requested");
+    setStage("step");
+  }
+
+  useEffect(() => {
+    if (stage === "entry" && !choice && panel.current && window.location.hash === "#" + anchor) {
+      panel.current.open = true;
+      requestStep();
+    }
+  }, [anchor, choice, stage]);
+
   useEffect(() => {
     if (checked) feedback.current?.focus();
     else if (stage !== previousStage.current) prompt.current?.focus();
@@ -75,10 +89,11 @@ function Check({
 
   return (
     <details
+      ref={panel}
       open={target ? true : undefined}
       className="my-3 rounded-lg border p-4 [overflow-wrap:anywhere]"
     >
-      <summary id={`optional-practice-${number}`} className="cursor-pointer py-1 font-semibold">
+      <summary id={anchor} className="cursor-pointer py-1 font-semibold">
         {target && "Teacher recommendation · "}
         {check.title}
       </summary>
@@ -149,14 +164,7 @@ function Check({
             </button>
           )}
           {stage === "entry" && !choice && (
-            <button
-              type="button"
-              className="min-h-11 underline"
-              onClick={() => {
-                setReview("requested");
-                setStage("step");
-              }}
-            >
+            <button type="button" className="min-h-11 underline" onClick={requestStep}>
               Practice an earlier step first
             </button>
           )}

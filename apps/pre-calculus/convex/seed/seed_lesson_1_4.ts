@@ -506,7 +506,7 @@ export const seedLesson1_4 = internalMutation({
           "Determine whether the rate of change increases or decreases as x increases.",
         ],
         fieldHelp:
-          "A positive rate means h rises. A decreasing rate means the graph flattens as x increases.",
+          "A positive rate means h rises. If a positive rate decreases, the graph gets flatter. If a negative rate decreases, the graph falls more steeply.",
       },
       gradingConfig: PRECALCULUS_TOPIC_14_RATE_SIGN_AND_TREND_GUIDED_GRADING_CONFIG,
       updatedAt: now,

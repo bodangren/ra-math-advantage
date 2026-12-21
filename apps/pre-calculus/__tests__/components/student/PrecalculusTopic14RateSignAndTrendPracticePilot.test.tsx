@@ -23,7 +23,7 @@ const GUIDED_STEPS = [
   "Determine whether the rate of change increases or decreases as x increases.",
 ];
 const FIELD_HELP =
-  "A positive rate means h rises. A decreasing rate means the graph flattens as x increases.";
+  "A positive rate means h rises. If a positive rate decreases, the graph gets flatter. If a negative rate decreases, the graph falls more steeply.";
 const KNOWLEDGE_STATE = {
   nodeId: PRECALCULUS_TOPIC_14_RATE_SIGN_AND_TREND_NODE_ID,
   title: "Describe rate-of-change behavior on intervals using precise language",
