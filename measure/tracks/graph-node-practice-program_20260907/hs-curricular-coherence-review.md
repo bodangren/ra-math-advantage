@@ -14,6 +14,64 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `f645646` has 976 skills, 1,155 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
+### IM1 and IM2 evidence for 120 course references on 22 December
+
+The two courses use 105 distinct Common Core standards. Fifteen occur in both courses. Each [Integrated Math 1 (IM1) reference](../../../apps/integrated-math-1/curriculum/standard-review.json) and [Integrated Math 2 (IM2) reference](../../../apps/integrated-math-2/curriculum/standard-review.json) identifies an actual question. A reference can identify only a supporting operation. Read the limits below the solution. A link or a correct test answer alone cannot establish mastery.
+
+| Course | Core references | Independent work | Initial test | Retake | References with extra questions |
+|---|---:|---:|---:|---:|---:|
+| IM1 | 58 | 45 | 12 | 1 | 7 |
+| IM2 | 62 | 51 | 11 | 0 | 11 |
+
+The columns count references. One question can support several decisions. For example, a graph can show the correct scale and an incorrect intercept. Keep the work on the scale. Test the intercept separately.
+
+#### Review one student
+
+1. Open **Common Core checks** on the teacher dashboard. Select the code. Check the lesson, source and edition. Keep the page private. It contains the original question, solution and scoring criteria. Protect unused tests and retakes.
+2. Compare the student's work with **What to check before recording mastery**. Check other work before giving another problem. Use prior evidence only for the parts it demonstrates.
+3. For a code with **Extra checks**, use **Direct entry** without help if the student needs a new question. Print only the student copy. If an operation is incorrect, open the teacher key and use **Check one step**. Its lesson and skill row identify a possible source of difficulty. Verify the difficulty before assigning earlier work.
+4. Teach the missed operation. Give **Return after help**. Record the assistance. Give **Independent confirmation** without help on a separate occasion. If a student has seen a solution, choose another problem.
+5. In [Student progress](../../../outputs/hs-curriculum-review.html), use the actual decision dates. Record M for mastered, D for developing and U for unknown. Use a hyphen for a period with no decision. [Compare course records](#common-core-decisions-across-courses-on-21-december) before preparing the rows for MAP Growth. Keep one decision per student, date and code.
+
+#### The 15 standards that occur twice
+
+Use these lesson pairs to compare work. The second column identifies earlier evidence to preserve. The last column identifies what to check next. Both columns refer to the teacher pages. Some checks require an additional question.
+
+| Standard | IM1 evidence | IM2 review |
+|---|---|---|
+| [A-CED.A.1](https://www.thecorestandards.org/Math/Content/HSA/CED/) | 2.3 · Linear cost model | 12.4 · Quadratic model and feasible length |
+| A-CED.A.2 | 3.3 · Cost graph and units | 9.3 · Equivalent forms and a labeled graph |
+| A-CED.A.4 | 2.7 · Isolate height | 9.3 · Isolate a different quantity and check the restrictions |
+| [A-SSE.A.1a](https://www.thecorestandards.org/Math/Content/HSA/SSE/) | 2.1 · Interpret a fare term | 11.1 · Explain signed terms and factors in a shop model |
+| A-SSE.A.1b | 2.3 · Group a subtotal | 11.3 · Treat each binomial length as one quantity |
+| [F-BF.A.1a](https://www.thecorestandards.org/Math/Content/HSF/BF/) | 4.5 · Write a seating rule | 10.7 · Explain the initial value and factor in a filter model |
+| F-BF.A.1b | 7.1 · Combine two cost rules | 12.9 · Interpret operations on functions in a model |
+| F-BF.B.3 | 8.2 · Scale and shift | 12.2 · Compare input and output changes and recover a parameter |
+| [F-IF.B.4](https://www.thecorestandards.org/Math/Content/HSF/IF/) | 3.4 · Interpret intercepts and signs | 12.1 · Interpret a maximum and intercepts in a height model |
+| F-IF.B.5 | 3.3 · Continuous lengths within limits | 8.1 · Justify endpoints and restrictions from context |
+| F-IF.B.6 | 4.2 · Rates on unequal intervals | 8.4 · Compare rates and check a nonlinear example |
+| F-IF.C.7a | 4.1 · Graph a line | 12.1 · Graph a parabola and label its extreme value |
+| F-IF.C.9 | 8.6 · Compare sequences | 8.4 · Compare a line and a quadratic in different forms |
+| [F-LE.A.3](https://www.thecorestandards.org/Math/Content/HSF/LE/) | 8.6 · Check beyond the first few terms | 12.8 · Locate when the exponential exceeds each polynomial |
+| [G-GPE.B.4](https://www.thecorestandards.org/Math/Content/HSG/GPE/) | 14.7 · Use coordinates to prove triangle properties | 2.3 · Test a changed vertex with the diagonal midpoints |
+
+#### The 18 references without an exact course skill
+
+The [IM1 questions](../../../apps/integrated-math-1/curriculum/standard-checks.json) and [IM2 questions](../../../apps/integrated-math-2/curriculum/standard-checks.json) use the existing lesson sequence. The new copies do not add a scheduled test. They do not change the candidate graph or transfer credit.
+
+- **IM1.** Check the two expression codes, combination of functions, proof and recognition of rates, growth comparisons and [inscribed constructions](https://www.thecorestandards.org/Math/Content/HSG/CO/). Give students a graphing tool when specified. Supply a compass, an unmarked straightedge and circles as specified in the prompt. The [construction lesson](./hs-core-supplement.md) gives instruction after an unsuccessful first attempt.
+- **IM2.** Check grouping, inverses, equivalent exponential forms and growth. For both [dilation checks](https://www.thecorestandards.org/Math/Content/HSG/SRT/), supply a grid and a ruler. Check a line through the center separately from one away from the center.
+- **IM2 numbers.** The first two forms adapt the [complex number lesson](./hs-im2-complex-bridge.md) for [N-CN.A.1, N-CN.A.2 and N-CN.C.7](https://www.thecorestandards.org/Math/Content/HSN/CN/). The confirmation problems use different numbers. Check the [rational and irrational number proofs](https://www.thecorestandards.org/Math/Content/HSN/RN/) separately. A correct radical calculation does not prove a general claim.
+- **IM2 probability.** The bicycle task in 7.7 already asks for both directions of conditioning. Check the ordinary language explanation for [S-CP.A.5](https://www.thecorestandards.org/Math/Content/HSS/CP/). A difference between the two conditional rates does not prove dependence. Compare each conditional rate with the overall rate of the same event.
+
+**Remaining work.** The graph still has 23 component-only course references, 14 that need an objective check and two that have a Worked example only. Check the two IM2 examples first. For G-SRT.A.3, require the reason that equal angles establish similarity. For N-RN.A.1, require the exponent argument for roots. Also check whether the 63 direct skill and objective matches demonstrate all required parts. Teachers still need to confirm the comparability of the drafts.
+
+**Local verification.** The [IM1 tests](../../../apps/integrated-math-1/__tests__/pages/assessment-forms.test.tsx) and [IM2 tests](../../../apps/integrated-math-2/__tests__/app/teacher/assessment-forms.test.tsx) checked all 120 references against the original questions, solutions and criteria. The teacher report exported U for all 58 IM1 and 62 IM2 references. The eight local comparison areas accepted the corresponding codes. We used no school scores.
+
+The first shared package check failed because the package targets ES2020. We changed the property check and kept the target. Formatting, lint, type checks, builds and Measure Doctor passed. The three course suites passed 842 IM1 tests, 641 IM2 tests and 8,229 IM3 tests. Five existing IM3 tests remain skipped. Both shared package tests passed. Combined coverage reached all 32 measured lines of the [shared question view](../../../packages/app-shell/src/components/StandardCheck.tsx).
+
+Local Chrome checks used disposable accounts. Guests and students could not open teacher materials. Teachers opened all 120 reference pages. All 108 IM1 and IM2 student and key copies fit one A4 page each. One IM3 browser run timed out during navigation. The repeat waited for each selected page and passed all 246 IM3 print checks. The screen checks used 390 and 1,200 pixels. Confirm the school deployment, teacher access and lesson editions before use.
+
 ### IM3 evidence for all 41 core standards on 22 December
 
 Open **Common Core checks** on the Integrated Math 3 (IM3) teacher dashboard. The [teacher materials](../../../apps/integrated-math-3/curriculum/standard-checks.json) now have 123 independent questions. Each of the 41 core codes has three questions, worked solutions and a short check of one earlier operation. Use the [teacher procedure](#im3-checks-for-26-common-core-standards-on-22-december) to give only the missing parts. Review assistance separately.
