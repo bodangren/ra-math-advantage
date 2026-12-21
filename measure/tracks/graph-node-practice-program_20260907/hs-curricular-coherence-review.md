@@ -14,6 +14,20 @@ The [student checks](#student-checks-on-21-december) now cover the 34 prerequisi
 
 The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `b50ecae` has 976 skills, 1,154 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
+### Temporary review keys on 21 December
+
+Use one temporary key to check copied work across Integrated Math 1, 2 and 3 and Advanced Placement Precalculus. This check is optional. Keep the rows private.
+
+1. Verify each course account and class against the school records. Select one student. Choose a different temporary key for each student. Use letters, digits, hyphens or underscores. Omit names and school identifiers.
+2. Enter the same key in each teacher view before you copy the rows. Use **Saved answers** in Integrated Math 1 and 2. Use **Copy Common Core evidence** in Integrated Math 3. Use **Written responses** in Advanced Placement Precalculus.
+3. Open **Student progress** in the [high school report](../../../outputs/hs-curriculum-review.html). Enter the key before the first review. Copy all relevant rows for the selected student. The report checks each nonempty row before it applies date limits. Uppercase and lowercase letters must match.
+4. If a row fails, verify the account again. Copy the correct row from the teacher view. The report uses the same key for dated decisions and course comparisons.
+5. Copy any results you need. Select **Clear student work** before you change students. This clears the report fields and results. It does not change saved grades or clear the clipboard.
+
+Leave the key blank to review older rows without keys. A key cannot verify identity, detect reuse of one key for different students or distinguish classes. It does not grant credit. The school must still confirm account ownership.
+
+**Verification.** All 54 report tests passed. They include a narrow screen, mismatched keys, missing keys, dated decisions and a change of student. Signed-in checks used local test accounts. Each teacher view preserved the original rows when the teacher cleared the key. Integrated Math 3 copied all 37 rows with the correct key. Its saved score stayed the same. The Advanced Placement check covered Topics 2.7 and 3.5. The four apps passed type checks and builds in the isolated copy. The school deployment remains unverified.
+
 ### AP error checks across courses on 21 December
 
 A teacher can now follow a written recommendation from Advanced Placement (AP) Precalculus to a specific earlier skill in the [high school report](../../../outputs/hs-curriculum-review.html). Open **Student progress**. Select **Review AP Precalculus grades**. Paste current rows for one student. Select **Review grades**. The skill links open separately to preserve the grade review. They contain only the curriculum row number.
@@ -117,7 +131,7 @@ Open **Student progress** in the [high school report](../../../outputs/hs-curric
 
 **Dates.** The teacher page requires a matching topic, edition, phase and prompt. It excludes pending work, invalid scores and missing or reversed dates. Each row contains the course, topic, edition, phase, submission time, latest grade time, points and maximum points. An optional ninth field identifies the current teacher recommendation. It omits names, account identifiers, prompts, responses and feedback.
 
-The report keeps the latest grade for the same topic, phase and submission time. It applies the cutoff after this step. A regrade after the cutoff removes the earlier score from the review. The report skips duplicates. It rejects conflicting scores at the same grading time. Copy the latest rows again after a change. The report cannot detect missing revisions or rows for different students.
+The report keeps the latest grade for the same topic, phase and submission time. It applies the cutoff after this step. A regrade after the cutoff removes the earlier score from the review. The report skips duplicates. It rejects conflicting scores at the same grading time. Copy the latest rows again after a change. The report cannot detect missing revisions. It cannot distinguish students who share a key or have no key.
 
 **Coverage.** All 58 instructional topics have teacher keys for Guided Practice, Independent Practice and Reflection. Topic 1.15 is a review. The report shows 90 course objectives. The [objective review](#ap-objective-checks-on-21-december) extended the first 31 problem checks to all 90 objectives. Check the teacher key for every task. In Topic 2.13, verify both equations and inequalities. In Topic 4.8, use the triangle checks only when the student uses that method.
 
@@ -142,7 +156,7 @@ The isolated copy passed 6,725 AP tests. The teacher page had full test coverage
 
 ### Saved IM1 answers in the report on 21 December
 
-Open **Saved answers** for an Integrated Math 1 (IM1) assignment. Select **Review this attempt in the high school report**. Copy the row for each attempt. Verify the student and class before each copy. The rows omit names, account identifiers and written answers. Keep them private. The report cannot detect a mix of students.
+Open **Saved answers** for an Integrated Math 1 (IM1) assignment. Select **Review this attempt in the high school report**. Copy the row for each attempt. Verify the student and class before each copy. The rows omit names, account identifiers and written answers. Keep them private. The report cannot distinguish students who share a key or have no key.
 
 Open **Student progress** in the [high school report](../../../outputs/hs-curriculum-review.html). Select **Review IM1 practice**. Set the end dates in Coordinated Universal Time (UTC). Paste one row per line. Select **Review practice**. Each period includes its end date. The report skips duplicates. If records conflict, copy the latest saved row for that attempt.
 
@@ -253,7 +267,7 @@ The signed-in local check used disposable accounts. The student and teacher open
 
 **Integrated Math 2 (IM2).** Open the [saved answers page](../../../apps/integrated-math-2/app/teacher/students/%5Bid%5D/page.tsx) for one student in one class. Copy the checkpoint rows from each relevant page. Open **Student progress** in the [report](../../../outputs/hs-curriculum-review.html). Select **Review IM2 checkpoints**. Enter the two cutoff dates in Coordinated Universal Time (UTC). Paste all the rows together. Select **Review checkpoints**.
 
-Each row gives the course, time, lesson, attempt number and score. The rows omit names, account identifiers and written answers. Keep the rows private. The report cannot detect mixed students. It skips duplicate rows and rejects conflicting scores for the same lesson, time and attempt. A new assignment can restart the attempt count.
+Each row gives the course, time, lesson, attempt number and score. The rows omit names, account identifiers and written answers. Keep the rows private. The report cannot distinguish students who share a key or have no key. It skips duplicate rows and rejects conflicting scores for the same lesson, time and attempt. A new assignment can restart the attempt count.
 
 If the latest attempt in the current period has an error, check the original work. Use a worksheet only when it matches the method. The Common Core codes describe lesson skills. The report keeps these checkpoints separate from mastery, placement and MAP Growth comparisons.
 
