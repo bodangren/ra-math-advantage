@@ -685,65 +685,121 @@ export const getActivityById = internalQuery({
 });
 
 export const pendingWorkbooks = internalQuery({
-  args: { teacherId: v.id("profiles"), attemptId: v.optional(v.string()) },
+  args: {
+    teacherId: v.id("profiles"),
+    attemptId: v.optional(v.string()),
+    after: v.optional(v.string()),
+    before: v.optional(v.string()),
+  },
   handler: async (ctx, args) => {
     const teacher = await getAuthorizedTeacher(ctx, args.teacherId);
     if (!teacher) return null;
     const limit = 20;
-    const pending: Array<{ attempt: Doc<"spreadsheet_submission_attempts">; studentName: string }> =
-      [];
-    for (const student of await listAssignedStudents(ctx, teacher)) {
+    const students = await listAssignedStudents(ctx, teacher);
+    const empty = { items: [], selected: null, hasMore: false, hasPrevious: false };
+    const backwards = args.before !== undefined;
+    if (backwards && args.after !== undefined) return empty;
+    if (backwards) students.reverse();
+
+    async function assignedAttempt(value: string) {
+      const id = ctx.db.normalizeId("spreadsheet_submission_attempts", value);
+      const attempt = id ? await ctx.db.get(id) : null;
+      if (!attempt?.workbook) return null;
+      const student = students.find((item) => item._id === attempt.studentId);
+      if (!student || student.enrolledAt > attempt.submittedAt) return null;
+      return attempt;
+    }
+
+    // The boundary can still locate the page after another teacher grades that attempt.
+    const cursor = args.before ?? args.after;
+    const boundary = cursor === undefined ? null : await assignedAttempt(cursor);
+    if (cursor !== undefined && !boundary) return empty;
+    const start = boundary
+      ? students.findIndex((student) => student._id === boundary.studentId)
+      : 0;
+    type Attempt = Doc<"spreadsheet_submission_attempts">;
+    const pending: Attempt[] = [];
+    const order = backwards ? "desc" : "asc";
+    for (const student of students.slice(start)) {
+      const pivot = boundary?.studentId === student._id ? boundary : null;
+      // Convex adds creation time to this index. Include the rest of a tied millisecond first.
+      if (pivot) {
+        const tied = await ctx.db
+          .query("spreadsheet_submission_attempts")
+          .withIndex("by_student_and_decision", (q) => {
+            const range = q
+              .eq("studentId", student._id)
+              .eq("workbook.decision", undefined)
+              .eq("submittedAt", pivot.submittedAt);
+            return backwards
+              ? range.lt("_creationTime", pivot._creationTime)
+              : range.gt("_creationTime", pivot._creationTime);
+          })
+          .filter((q) => q.neq(q.field("workbook"), undefined))
+          .order(order)
+          .take(limit + 1);
+        pending.push(...tied);
+        if (pending.length > limit) break;
+      }
       const attempts = await ctx.db
         .query("spreadsheet_submission_attempts")
-        .withIndex("by_student_and_decision", (q) =>
-          q
-            .eq("studentId", student._id)
-            .eq("workbook.decision", undefined)
-            .gte("submittedAt", student.enrolledAt),
-        )
+        .withIndex("by_student_and_decision", (q) => {
+          const range = q.eq("studentId", student._id).eq("workbook.decision", undefined);
+          if (!pivot) return range.gte("submittedAt", student.enrolledAt);
+          return backwards
+            ? range.gte("submittedAt", student.enrolledAt).lt("submittedAt", pivot.submittedAt)
+            : range.gt("submittedAt", pivot.submittedAt);
+        })
         .filter((q) => q.neq(q.field("workbook"), undefined))
+        .order(order)
         .take(limit + 1 - pending.length);
-      for (const attempt of attempts)
-        pending.push({ attempt, studentName: student.displayName ?? student.username });
+      pending.push(...attempts);
       if (pending.length > limit) break;
     }
-    const items = await Promise.all(
-      pending.slice(0, limit).map(async ({ attempt, studentName }) => {
-        const activity = await ctx.db.get(attempt.activityId);
-        return {
-          studentName,
-          attemptId: attempt._id,
-          activityTitle: activity?.displayName ?? "Workbook",
-          capstone: isCapstoneWorkbook(activity),
-          attemptNumber: attempt.attemptNumber,
-          submittedAt: new Date(attempt.submittedAt).toISOString(),
-        };
-      }),
-    );
+    const page = pending.slice(0, limit);
+    if (backwards) page.reverse();
+    async function describeAttempt(attempt: Attempt) {
+      const activity = await ctx.db.get(attempt.activityId);
+      const student = students.find((item) => item._id === attempt.studentId)!;
+      return {
+        studentName: student.displayName ?? student.username,
+        attemptId: attempt._id,
+        activityTitle: activity?.displayName ?? "Workbook",
+        capstone: isCapstoneWorkbook(activity),
+        attemptNumber: attempt.attemptNumber,
+        submittedAt: new Date(attempt.submittedAt).toISOString(),
+      };
+    }
+    const items = await Promise.all(page.map(describeAttempt));
     const index =
       args.attemptId === undefined
         ? 0
-        : items.findIndex((item) => item.attemptId === args.attemptId);
-    const attempt = pending[index]?.attempt;
-    return {
+        : page.findIndex((attempt) => attempt._id === args.attemptId);
+    const attempt =
+      index < 0 && args.attemptId ? await assignedAttempt(args.attemptId) : page[index];
+    const navigation = {
       items,
-      hasMore: pending.length > limit,
-      selected: attempt?.workbook
-        ? {
-            ...items[index],
-            kind: "spreadsheet" as const,
-            activityId: attempt.activityId,
-            componentKey: "spreadsheet-evaluator",
-            spreadsheetData: attempt.spreadsheetData,
-            validationResult: attempt.validationResult,
-            review: teacherWorkbookReview(
-              attempt.workbook,
-              undefined,
-              attempt.spreadsheetData,
-              items[index].capstone,
-            ),
-          }
-        : null,
+      hasMore: backwards || pending.length > limit,
+      hasPrevious: backwards ? pending.length > limit : !!boundary,
+    };
+    if (!attempt?.workbook || attempt.workbook.decision) return { ...navigation, selected: null };
+    const selected = items[index] ?? (await describeAttempt(attempt));
+    return {
+      ...navigation,
+      selected: {
+        ...selected,
+        kind: "spreadsheet" as const,
+        activityId: attempt.activityId,
+        componentKey: "spreadsheet-evaluator",
+        spreadsheetData: attempt.spreadsheetData,
+        validationResult: attempt.validationResult,
+        review: teacherWorkbookReview(
+          attempt.workbook,
+          undefined,
+          attempt.spreadsheetData,
+          selected.capstone,
+        ),
+      },
     };
   },
 });

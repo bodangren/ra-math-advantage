@@ -1,12 +1,15 @@
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { afterEach, it, expect, vi } from "vitest";
 
-const { auth, query, refresh } = vi.hoisted(() => ({
+const { auth, query, refresh, redirect } = vi.hoisted(() => ({
   auth: vi.fn(),
   query: vi.fn(),
   refresh: vi.fn(),
+  redirect: vi.fn((url: string) => {
+    throw new Error("redirect " + url);
+  }),
 }));
-vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh }), redirect: vi.fn() }));
+vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh }), redirect }));
 vi.mock("@/lib/auth/server", () => ({ requireTeacherSessionClaims: auth }));
 vi.mock("@/lib/convex/server", () => ({
   fetchInternalQuery: query,
@@ -74,4 +77,47 @@ it("shows an empty queue after all reviews", async () => {
   render(await Page({ searchParams: Promise.resolve({}) }));
   expect(screen.getByText("No workbooks need review.")).toBeVisible();
   expect(screen.queryByRole("spinbutton")).toBeNull();
+});
+
+it("keeps the page in attempt links and offers both directions without grading", async () => {
+  auth.mockResolvedValue({ sub: "teacher" });
+  const item = { attemptId: "a20", attemptNumber: 1, studentName: "Ada", activityTitle: "Budget" };
+  query.mockResolvedValue({
+    items: [item, { ...item, attemptId: "a39", attemptNumber: 2 }],
+    hasMore: true,
+    hasPrevious: true,
+    selected: {
+      ...item,
+      kind: "spreadsheet",
+      spreadsheetData: [[{ value: 1 }]],
+      review: { status: "pending", maxScore: 1, rubric: [] },
+    },
+  });
+  render(await Page({ searchParams: Promise.resolve({ after: "a19" }) }));
+  expect(query).toHaveBeenCalledWith("queue", { teacherId: "teacher", after: "a19" });
+  expect(screen.getByRole("link", { name: "Previous attempts" })).toHaveAttribute(
+    "href",
+    "/teacher/workbooks?before=a20",
+  );
+  expect(screen.getByRole("link", { name: "Next attempts" })).toHaveAttribute(
+    "href",
+    "/teacher/workbooks?after=a39",
+  );
+  expect(screen.getByRole("link", { name: /Attempt 2/i })).toHaveAttribute(
+    "href",
+    "/teacher/workbooks?after=a19&attempt=a39#review",
+  );
+});
+
+it("returns to the same batch after a grade and restarts only when that page is empty", async () => {
+  auth.mockResolvedValue({ sub: "teacher" });
+  query.mockResolvedValueOnce({ items: [{ attemptId: "a21" }], selected: null });
+  await expect(
+    Page({ searchParams: Promise.resolve({ after: "a19", attempt: "a20" }) }),
+  ).rejects.toThrow("redirect /teacher/workbooks?after=a19");
+  query.mockResolvedValueOnce({ items: [], selected: null });
+  await expect(Page({ searchParams: Promise.resolve({ before: "stale" }) })).rejects.toThrow(
+    "redirect /teacher/workbooks",
+  );
+  expect(redirect).toHaveBeenLastCalledWith("/teacher/workbooks");
 });

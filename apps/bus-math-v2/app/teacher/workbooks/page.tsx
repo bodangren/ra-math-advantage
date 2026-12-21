@@ -8,17 +8,24 @@ import { PendingWorkbookReview } from "./PendingWorkbookReview";
 export default async function PendingWorkbooksPage({
   searchParams,
 }: {
-  searchParams: Promise<{ attempt?: string }>;
+  searchParams: Promise<{ attempt?: string; after?: string; before?: string }>;
 }) {
   const claims = await requireTeacherSessionClaims("/teacher/workbooks");
-  const { attempt } = await searchParams;
+  const { attempt, after, before } = await searchParams;
+  const base = "/teacher/workbooks";
+  const page = new URLSearchParams();
+  if (typeof after === "string") page.set("after", after);
+  if (typeof before === "string") page.set("before", before);
   const queue = await fetchInternalQuery(internal.activities.pendingWorkbooks, {
     teacherId: claims.sub as Id<"profiles">,
     attemptId: typeof attempt === "string" ? attempt : undefined,
+    after: page.get("after") ?? undefined,
+    before: page.get("before") ?? undefined,
   });
   if (!queue) redirect("/auth/login");
-  const { items, selected, hasMore } = queue;
-  if (attempt && !selected) redirect("/teacher/workbooks");
+  const { items, selected, hasMore, hasPrevious } = queue;
+  if (!selected && (attempt || page.size))
+    redirect(items.length && page.size ? base + "?" + page : base);
   return (
     <main className="container mx-auto space-y-6 px-4 py-10">
       <Link className="text-sm underline" href="/teacher">
@@ -28,16 +35,30 @@ export default async function PendingWorkbooksPage({
       {selected ? (
         <div className="grid gap-6 lg:grid-cols-[18rem_minmax(0,1fr)]">
           <nav className="space-y-2" aria-label="Pending attempts">
-            {hasMore && (
-              <p className="text-sm">
-                The list shows the first {items.length} attempts. Save a grade to see the next
-                attempt.
-              </p>
-            )}
+            <div className="flex flex-wrap justify-between gap-2 text-sm">
+              {hasPrevious && items.length > 0 && (
+                <Link
+                  href={base + "?before=" + encodeURIComponent(items[0].attemptId)}
+                  prefetch={false}
+                  className="underline"
+                >
+                  Previous attempts
+                </Link>
+              )}
+              {hasMore && items.length > 0 && (
+                <Link
+                  href={base + "?after=" + encodeURIComponent(items[items.length - 1].attemptId)}
+                  prefetch={false}
+                  className="underline"
+                >
+                  Next attempts
+                </Link>
+              )}
+            </div>
             {items.map((item) => (
               <Link
                 key={item.attemptId}
-                href={`/teacher/workbooks?attempt=${item.attemptId}#review`}
+                href={`${base}?${page.size ? page + "&" : ""}attempt=${encodeURIComponent(item.attemptId)}#review`}
                 prefetch={false}
                 aria-current={item.attemptId === selected.attemptId ? "page" : undefined}
                 className="block rounded-md border p-3 text-sm hover:bg-muted aria-[current=page]:border-primary aria-[current=page]:bg-muted"

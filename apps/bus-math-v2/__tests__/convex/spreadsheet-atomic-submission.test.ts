@@ -15,6 +15,8 @@ describe("spreadsheet attempt transaction", async () => {
     };
     const ctx = {
       db: {
+        normalizeId: (table: string, id: string) =>
+          tables[table]?.some((row) => row._id === id) ? id : null,
         get: async (id: string) =>
           Object.values(tables)
             .flat()
@@ -23,10 +25,19 @@ describe("spreadsheet attempt transaction", async () => {
           collect: async () => tables[table] ?? [],
           withIndex: (_name: string, configure: (q: unknown) => void) => {
             const conditions: Array<[string, unknown]> = [];
-            const starts: Array<[string, number]> = [];
+            const bounds: Array<(row: Row) => boolean> = [];
+            let descending = false;
             const q = {
               gte: (key: string, value: number) => {
-                starts.push([key, value]);
+                bounds.push((row) => Number(row[key]) >= value);
+                return q;
+              },
+              gt: (key: string, value: number) => {
+                bounds.push((row) => Number(row[key]) > value);
+                return q;
+              },
+              lt: (key: string, value: number) => {
+                bounds.push((row) => Number(row[key]) < value);
                 return q;
               },
               eq: (key: string, value: unknown) => {
@@ -43,19 +54,20 @@ describe("spreadsheet attempt transaction", async () => {
                       (key === "workbook.decision"
                         ? (row.workbook as { decision?: string })?.decision
                         : row[key]) === value,
-                  ) && starts.every(([key, value]) => Number(row[key]) >= value),
+                  ) && bounds.every((matches) => matches(row)),
               );
             return {
               filter() {
                 return this;
               },
-              order() {
+              order(direction: string) {
+                descending = direction === "desc";
                 return this;
               },
               first: async () => rows().at(-1) ?? null,
               unique: async () => rows()[0] ?? null,
               collect: async () => rows(),
-              take: async (n: number) => rows().slice(0, n),
+              take: async (n: number) => (descending ? rows().reverse() : rows()).slice(0, n),
               [Symbol.asyncIterator]: async function* () {
                 yield* rows();
               },
@@ -544,6 +556,89 @@ describe("spreadsheet attempt transaction", async () => {
     const next = await read();
     expect(next.hasMore).toBe(false);
     expect(next.items.at(-1)).toMatchObject({ attemptId: "attempt-20" });
+  });
+
+  it("pages across equal submission times and resolves a direct link beyond the first batch", async () => {
+    const { source, ctx, tables, submit } = await workbookFixture();
+    await submit();
+    const attempts = tables.spreadsheet_submission_attempts;
+    const original = attempts[0];
+    attempts.length = 0;
+    for (let i = 0; i < 43; i++)
+      attempts.push({
+        ...original,
+        _id: "a" + i,
+        submittedAt: 5 + Math.floor(i / 3),
+        _creationTime: 100 + i,
+        spreadsheetData: [[{ value: "work-" + i }]],
+      });
+    const read = async (fields: Record<string, string> = {}) =>
+      (await source.pendingWorkbooks._handler(ctx, { teacherId: "teacher", ...fields })) as {
+        items: { attemptId: string }[];
+        hasMore: boolean;
+        hasPrevious: boolean;
+        selected: { attemptId: string } | null;
+      };
+    const first = await read();
+    expect(first.hasPrevious).toBe(false);
+    const next = await read({ after: "a19" });
+    expect(next.hasPrevious).toBe(true);
+    expect(next.hasMore).toBe(true);
+    const last = await read({ after: "a39" });
+    expect(last.hasMore).toBe(false);
+    expect([...first.items, ...next.items, ...last.items].map((item) => item.attemptId)).toEqual(
+      attempts.map((row) => row._id),
+    );
+    expect((await read({ before: "a40" })).items).toEqual(next.items);
+    expect((await read({ before: "a20" })).items).toEqual(first.items);
+    expect(await read({ attemptId: "a42" })).toMatchObject({
+      selected: { attemptId: "a42", spreadsheetData: [[{ value: "work-42" }]] },
+    });
+    expect(await read({ attemptId: "a39", after: "a19" })).toMatchObject({
+      selected: { attemptId: "a39" },
+    });
+    attempts[19].workbook = { ...(original.workbook as object), decision: "override" };
+    expect((await read({ after: "a19" })).items).toEqual(next.items);
+    attempts[42].workbook = { ...(original.workbook as object), decision: "approve" };
+    expect((await read({ attemptId: "a42" })).selected).toBeNull();
+    expect((await read({ after: "a19", before: "a40" })).items).toHaveLength(0);
+    expect((await read({ after: "invalid" })).items).toHaveLength(0);
+    expect((await read({ attemptId: "invalid" })).selected).toBeNull();
+    expect((await read({ teacherId: "other", attemptId: "a41" })).selected).toBeNull();
+    expect((await read({ teacherId: "other", after: "a19" })).items).toHaveLength(0);
+    tables.class_enrollments[0].enrolledAt = 21;
+    expect((await read({ attemptId: "a41" })).selected).toBeNull();
+    expect((await read({ after: "a19" })).items).toHaveLength(0);
+  });
+
+  it("continues a queue between students in both directions", async () => {
+    const { source, ctx, tables, submit } = await workbookFixture();
+    await submit();
+    tables.profiles[2].displayName = "Ada";
+    tables.profiles.push({ ...tables.profiles[2], _id: "ben", displayName: "Ben" });
+    tables.auth_credentials.push({
+      ...tables.auth_credentials[2],
+      _id: "ben-credentials",
+      profileId: "ben",
+    });
+    tables.class_enrollments.push({
+      ...tables.class_enrollments[0],
+      _id: "other-enrollment",
+      studentId: "ben",
+    });
+    const attempts = tables.spreadsheet_submission_attempts;
+    attempts[0]._creationTime = 1;
+    attempts.push({ ...attempts[0], studentId: "ben", _id: "ben-attempt", _creationTime: 2 });
+    const read = (args: Record<string, string>) =>
+      source.pendingWorkbooks._handler(ctx, { teacherId: "teacher", ...args });
+    expect(await read({ after: attempts[0]._id })).toMatchObject({
+      items: [{ studentName: "Ben" }],
+    });
+    expect(await read({ before: "ben-attempt" })).toMatchObject({
+      items: [{ studentName: "Ada" }],
+    });
+    tables.auth_credentials[3].isActive = false;
+    expect(await read({ attemptId: "ben-attempt" })).toMatchObject({ selected: null });
   });
 
   it("shows a retried proposal for approval without assigning a grade", async () => {
