@@ -14,6 +14,45 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `f645646` has 976 skills, 1,155 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
+### IM3 evidence for all 41 core standards on 22 December
+
+Open **Common Core checks** on the Integrated Math 3 (IM3) teacher dashboard. The [teacher materials](../../../apps/integrated-math-3/curriculum/standard-checks.json) now have 123 independent questions. Each of the 41 core codes has three questions, worked solutions and a short check of one earlier operation. Use the [teacher procedure](#im3-checks-for-26-common-core-standards-on-22-december) to give only the missing parts. Review assistance separately.
+
+**How to use the imported scores**
+
+1. In the [local report](../../../outputs/hs-curriculum-review.html), open **Student progress** and **Review IM3 work**. [Import the evidence](#match-student-evidence-to-map-growth-on-22-december) for one student. Verify both dates.
+2. Check the question, the work, the score and the help record. A direct lesson link and a direct skill link allow a review. Read the specific guidance for the core code. Use earlier independent work from the period when it meets the full requirement. Give a separate question if you need more evidence.
+3. Select the box for that code and period only after you check independent work for the whole standard. This makes **M · Mastered** available. The decision stays unchanged until you choose a value. Use D for developing or U for unknown. A period without work has no decision. Use manual entry for evidence outside the imported tasks.
+4. Clear the box if the evidence is incomplete. An M returns to U. A D stays D. Check the new summary and prepare the rows again. The report clears its prepared rows when a decision changes. Replace any copies you made elsewhere.
+
+**What the 36 directly linked assignments show**
+
+Six of the following standards have just one directly linked example. Several questions can still test only one part of a standard. Each assignment number below gives the lesson and example. Check the [scheduled tests](../../../apps/integrated-math-3/curriculum/assessment-forms.json) before giving another question.
+
+| Standard | Assigned examples | What to check |
+|---|---|---|
+| [A-APR.B.2](https://www.thecorestandards.org/Math/Content/HSA/APR/) | [3.4-1 to 3](../../../apps/integrated-math-3/curriculum/lesson-3-4-revised.ts) | Relate evaluation to the remainder. Explain both directions of the factor test. |
+| A-APR.B.3 | [3.5-3](../../../apps/integrated-math-3/curriculum/lesson-3-5-revised.ts) | Ask for a sketch from the factors. Check more than one zero. A supplied plot can hide this step. |
+| A-APR.C.4 | [3.3-2](../../../apps/integrated-math-3/curriculum/lesson-3-3-revised.ts) | Check the identity proof and a numerical use. The written Lesson 3.3 test asks for both. |
+| A-APR.D.6 | [2.4-2 to 5](../../../apps/integrated-math-3/curriculum/lesson-2-4-revised.ts) | Ask for the rational expression after division. Check the degree of the remainder. |
+| [A-CED.A.1](https://www.thecorestandards.org/Math/Content/HSA/CED/) | [1.2-2](../../../apps/integrated-math-3/curriculum/lesson-1-2-revised.ts) | The number puzzle covers a quadratic equation. Check inequalities and other model types. |
+| [A-REI.A.2](https://www.thecorestandards.org/Math/Content/HSA/REI/) | [4.6-1 and 7](../../../apps/integrated-math-3/curriculum/lesson-4-6-revised.ts), [7.6-1 to 5](../../../apps/integrated-math-3/curriculum/lesson-7-6-revised.ts) | Check a rational equation and a radical equation. Ask the student to give an example of an extraneous solution and explain its cause. |
+| A-REI.D.11 | [3.1-1 and 2](../../../apps/integrated-math-3/curriculum/lesson-3-1-revised.ts), 4.6-6 | Ask why intersections give solutions. Check estimates across function types. |
+| [A-SSE.A.2](https://www.thecorestandards.org/Math/Content/HSA/SSE/) | [3.2-7](../../../apps/integrated-math-3/curriculum/lesson-3-2-revised.ts) | Omit the substitution hint. Check which structure the student recognizes. |
+| [F-BF.B.3](https://www.thecorestandards.org/Math/Content/HSF/BF/) | [9.6-1 to 3](../../../apps/integrated-math-3/curriculum/lesson-9-6-revised.ts) | Check positive and negative changes, recovery of a parameter and even and odd functions. |
+| [F-IF.C.7c](https://www.thecorestandards.org/Math/Content/HSF/IF/) | [2.1-4 and 6](../../../apps/integrated-math-3/curriculum/lesson-2-1-revised.ts), [2.2-3](../../../apps/integrated-math-3/curriculum/lesson-2-2-revised.ts) | Start with 2.1-6. Check the zeros and both ends. A graph on a restricted interval can omit an end. |
+| F-IF.C.7e | [5.3-2](../../../apps/integrated-math-3/curriculum/lesson-5-3-revised.ts), [9.4-3 and 4](../../../apps/integrated-math-3/curriculum/lesson-9-4-revised.ts) | Check the logarithmic graph as well as exponential and trigonometric graphs. |
+| [F-LE.A.4](https://www.thecorestandards.org/Math/Content/HSF/LE/) | [6.4-4 and 6](../../../apps/integrated-math-3/curriculum/lesson-6-4-revised.ts) | Check exact solutions and calculator estimates for bases 2, 10 and e. |
+| [S-IC.A.2](https://www.thecorestandards.org/Math/Content/HSS/IC/) | [8.2-2 and 3](../../../apps/integrated-math-3/curriculum/lesson-8-2-revised.ts) | Ask whether the difference gives a reason to question the model. |
+| S-IC.B.6 | [8.5-3](../../../apps/integrated-math-3/curriculum/lesson-8-5-revised.ts) | Ask the student to evaluate a report as well as calculate an interval. Check the critique in 8.5-4 if available. |
+| [S-ID.A.4](https://www.thecorestandards.org/Math/Content/HSS/ID/) | [8.4-5](../../../apps/integrated-math-3/curriculum/lesson-8-4-revised.ts) | Ask when a normal model is inappropriate. Check table and calculator work in 8.4-7 and 8.4-8. |
+
+**Scope.** The report uses the same requirement for the 14 directly linked codes outside the IM3 core list. It keeps the original scores and the direct or component labels. The 35 codes in the local MAP Growth areas include S-ID.A.4. The six inference codes have no assigned local area. The [original audit table](./hs-integrated-pathway.csv) records the earlier graph. Use the current report for the updated links.
+
+**Local verification.** The [report tests](./hs-report.test.mjs) used 201 assignment identifiers with 289 standard links. They checked all 29 direct codes, limited lesson evidence, separate periods, changes and exports. All 62 tests passed. A separate Chrome run executed 181 of 186 measured lines in the IM3 review panel before formatting. The IM3 run passed 8,229 tests with five existing skips. Formatting, lint, type checks, builds and Measure Doctor passed. Signed-in Chrome checks covered teacher access and all 246 one-page A4 copies at two screen widths. The local report accepted U for all 41 codes and included 35 in the four default comparison areas.
+
+These drafts still need teacher review of scoring and difficulty. The checks used disposable accounts. They cannot verify a school deployment, a student's identity across courses or a school correlation.
+
 ### IM3 checks for 26 Common Core standards on 22 December
 
 The report lists 41 core standards for Integrated Math 3 (IM3). Of these, 15 have at least one assigned Independent problem with a direct lesson link and a direct standard link. Check the actual question and answer before you decide what the student knows. For the other 26, check earlier independent work first. Use the [questions and teacher keys](../../../apps/integrated-math-3/curriculum/standard-checks.json) to check missing evidence.
@@ -52,7 +91,7 @@ Open the [local teacher report](../../../outputs/hs-curriculum-review.html). Mat
 5. In **Score comparison**, select the course and instructional area. [Match dated records](#match-dated-records-in-the-local-report). Use the same assessed standards for each student. Confirm the test version, area and student identity with the school.
 6. Select **Calculate correlation**. Under **Check individual matches**, open each test. Check the date, area score and the decision date for each standard. An included test shows how many standards the student mastered. An excluded test shows the missing score, missing decision or unknown status. Check unmatched keys for case differences. Review the counts for late decisions and codes outside the scope. Correct the source rows before interpreting the result.
 
-**Example.** IM3 work supports a teacher decision of M for F-BF.B.3 on 1 December. A second period ends on 15 December without new work. A 16 December comparison uses the 1 December decision. If a teacher records U on 15 December, the comparison excludes the pair. A 15 December test still uses the earlier decision. The comparison uses only decisions made before the test day.
+**Example.** A teacher checks the full independent work for F-BF.B.3 and records M on 1 December. A second period ends on 15 December without new work. A 16 December comparison uses the 1 December decision. If a teacher records U on 15 December, the comparison excludes the pair. A 15 December test still uses the earlier decision. The comparison uses only decisions made before the test day.
 
 #### IM3 evidence limits
 
@@ -853,7 +892,7 @@ Open **Lessons**, **Objectives** or **Skills** in the [local report](../../../ou
 
 1. Open the [student competency view](../../../apps/integrated-math-3/components/teacher/StudentCompetencyDetailGrid.tsx). Choose a strand or all strands. Select **Copy Common Core evidence**. Copy each relevant page for one student. The rows omit names, student identifiers and answers. The export cannot detect a mixture of students.
 2. In the [local report](../../../outputs/hs-curriculum-review.html), open **Student progress**. Select **Review IM3 work**. Enter two cutoff dates. Paste the rows. The first period ends on the earlier cutoff. The next period starts the following day. Both dates use Coordinated Universal Time.
-3. Check the underlying work. Each decision starts at unknown. Component evidence alone cannot support mastery. For imported IM3 work, **Mastered** requires a direct match for both the skill and the lesson. Check the full standard and the help record before selecting mastery. A task score cannot make this decision.
+3. Check the underlying work. Each decision starts at unknown. Component evidence alone cannot support mastery. For imported IM3 work, **Mastered** requires a direct match for both the skill and the lesson. Check the full standard and the help record. Select the [independent work box](#im3-evidence-for-all-41-core-standards-on-22-december) for the correct period before you select mastery. A task score cannot make this decision.
 4. Select **Summarize reviewed decisions** to check the change by strand. Use a separate temporary key for each student. Select **Prepare IM3 rows**. Editing the pasted rows clears the prepared rows. Select **Clear student work** before changing students.
 5. For **Score comparison**, use the matching Integrated Math 1, 2 or 3 assessment. Confirm the test version and the local instructional area mapping. Use dated evidence from before each test. No matched school results were available. No school correlation was calculated.
 
