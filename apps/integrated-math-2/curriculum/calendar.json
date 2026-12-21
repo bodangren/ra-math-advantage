@@ -5023,7 +5023,7 @@
         },
         "independentPractice": {
           "sourceLesson": "module-11-lesson-2",
-          "prompt": "Expand −2t²(3t³ − 5t + 4) + 6t⁵. Combine like terms. Explain why the degree decreases."
+          "prompt": "Expand −2t²(3t³ − 5t + 4) + 6t⁵. Combine like terms. Explain why the degree decreases.\n\nSolve 3u(u + 2) − 4 = u(3u + 1) + 11. Expand both sides. Explain why the equation becomes linear. Check your answer in the original equation."
         },
         "assessment": {
           "questionId": "module-11-lesson-2",
@@ -6002,7 +6002,7 @@
         },
         "independentPractice": {
           "sourceLesson": "module-13-lesson-3",
-          "prompt": "Find the exact values of sin 75° and sin 15° using 45° and 30°. Show both identities. Explain why the values differ."
+          "prompt": "Find the exact values of sin 75° and sin 15° using 45° and 30°. Show both identities. Explain why the values differ.\n\nVerify cos(30° + x) = sin(60° − x) for every real angle x in degrees. Expand each side with a sum or difference identity."
         },
         "assessment": {
           "questionId": "module-13-lesson-3",
@@ -6062,7 +6062,7 @@
         },
         "independentPractice": {
           "sourceLesson": "module-13-lesson-4",
-          "prompt": "Let 90° < θ < 180° and sin θ = 4/5. Find cos θ, sin(2θ), cos(2θ) and cos(θ/2). Explain how you chose the signs of the square roots."
+          "prompt": "Let 90° < θ < 180° and sin θ = 4/5. Find cos θ, sin(2θ), cos(2θ), sin(θ/2) and cos(θ/2). Explain how you chose the signs of the square roots."
         },
         "assessment": {
           "questionId": "module-13-lesson-4",

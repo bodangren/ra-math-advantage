@@ -121,7 +121,7 @@
         },
         "independentPractice": {
           "sourceLesson": "module-11-lesson-2",
-          "prompt": "Expand −2t²(3t³ − 5t + 4) + 6t⁵. Combine like terms. Explain why the degree decreases."
+          "prompt": "Expand −2t²(3t³ − 5t + 4) + 6t⁵. Combine like terms. Explain why the degree decreases.\n\nSolve 3u(u + 2) − 4 = u(3u + 1) + 11. Expand both sides. Explain why the equation becomes linear. Check your answer in the original equation."
         },
         "assessment": {
           "questionId": "module-11-lesson-2",

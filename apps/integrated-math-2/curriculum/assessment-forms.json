@@ -961,14 +961,14 @@
   },
   "module-11-lesson-6": {
     "initial": {
-      "prompt": "Factor 2x² + 7x − 15 over the integers. Show how the cross terms give the middle term.",
-      "solution": "Use (2x − 3)(x + 5). The cross terms add to 10x − 3x = 7x. The constant is −15.",
-      "criteria": "1 point for the factorization (2x − 3)(x + 5). 1 point for showing that 10x − 3x gives 7x."
+      "prompt": "Factor 2x² + 7x − 15 over the integers by grouping. Show how you split the middle term. Show the common binomial.",
+      "solution": "Find two integers with product 2(−15) = −30 and sum 7. They are 10 and −3. Split the middle term to get 2x² + 10x − 3x − 15. Group the terms to get 2x(x + 5) − 3(x + 5). Factor out x + 5 to get (2x − 3)(x + 5).",
+      "criteria": "1 point for a correct split of 7x and grouping that shows the common binomial. 1 point for (2x − 3)(x + 5) or an equivalent factorization."
     },
     "retake": {
-      "prompt": "Factor 3x² + 7x − 6 over the integers. Show how the cross terms give the middle term.",
-      "solution": "Use (3x − 2)(x + 3). The cross terms add to 9x − 2x = 7x. The constant is −6.",
-      "criteria": "1 point for the factorization (3x − 2)(x + 3). 1 point for showing that 9x − 2x gives 7x."
+      "prompt": "Factor 3x² + 7x − 6 over the integers by grouping. Show how you split the middle term. Show the common binomial.",
+      "solution": "Find two integers with product 3(−6) = −18 and sum 7. They are 9 and −2. Split the middle term to get 3x² + 9x − 2x − 6. Group the terms to get 3x(x + 3) − 2(x + 3). Factor out x + 3 to get (3x − 2)(x + 3).",
+      "criteria": "1 point for a correct split of 7x and grouping that shows the common binomial. 1 point for (3x − 2)(x + 3) or an equivalent factorization."
     }
   },
   "module-11-lesson-7": {

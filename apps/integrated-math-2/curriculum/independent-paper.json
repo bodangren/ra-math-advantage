@@ -380,9 +380,9 @@
     "criteria": "Check all three signs from B, descending powers and the classification. Keeping the negative sign on −4x when subtracting B changes the linear term."
   },
   "module-11-lesson-2": {
-    "prompt": "Expand −2t²(3t³ − 5t + 4) + 6t⁵. Combine like terms. Explain why the degree decreases.",
-    "solution": "Distribute to get −6t⁵ + 10t³ − 8t² + 6t⁵. The two fifth-degree terms sum to zero. The result is 10t³ − 8t², so its degree is 3.",
-    "criteria": "Check the three products and the cancellation. Multiplying the exponents instead of adding them changes the degree."
+    "prompt": "Expand −2t²(3t³ − 5t + 4) + 6t⁵. Combine like terms. Explain why the degree decreases.\n\nSolve 3u(u + 2) − 4 = u(3u + 1) + 11. Expand both sides. Explain why the equation becomes linear. Check your answer in the original equation.",
+    "solution": "Distribute to get −6t⁵ + 10t³ − 8t² + 6t⁵. The two fifth-degree terms sum to zero. The result is 10t³ − 8t², so its degree is 3.\n\nExpand to get 3u² + 6u − 4 = 3u² + u + 11. Subtract 3u² from both sides. This removes the only quadratic terms. Now 6u − 4 = u + 11, so 5u = 15 and u = 3. The left side gives 3 · 3 · 5 − 4 = 41. The right side gives 3 · 10 + 11 = 41.",
+    "criteria": "Check the three products and the cancellation. Multiplying the exponents instead of adding them changes the degree.\n\nCheck the two expansions and the cancellation of equal quadratic terms. Require a check of both sides of the original equation."
   },
   "module-11-lesson-3": {
     "prompt": "A rectangle has length (2x + 5) meters and width (x − 3) meters. State the possible values of x. Expand the area formula and verify it at x = 6.",
@@ -465,14 +465,14 @@
     "criteria": "Require the domain before cancellation and a symbolic argument for every allowed input. The simplified right side can be evaluated at 0°, but the original fraction cannot."
   },
   "module-13-lesson-3": {
-    "prompt": "Find the exact values of sin 75° and sin 15° using 45° and 30°. Show both identities. Explain why the values differ.",
-    "solution": "Use sin(45° ± 30°) = sin 45° cos 30° ± cos 45° sin 30°. The products are (√2/2)(√3/2) = √6/4 and (√2/2)(1/2) = √2/4. The sum gives sin 75° = (√6 + √2)/4. The difference gives sin 15° = (√6 − √2)/4. Only the second product changes sign.",
-    "criteria": "Check the two exact products and the sign for each angle. Adding or subtracting the individual sines does not give the sine of the sum or difference."
+    "prompt": "Find the exact values of sin 75° and sin 15° using 45° and 30°. Show both identities. Explain why the values differ.\n\nVerify cos(30° + x) = sin(60° − x) for every real angle x in degrees. Expand each side with a sum or difference identity.",
+    "solution": "Use sin(45° ± 30°) = sin 45° cos 30° ± cos 45° sin 30°. The products are (√2/2)(√3/2) = √6/4 and (√2/2)(1/2) = √2/4. The sum gives sin 75° = (√6 + √2)/4. The difference gives sin 15° = (√6 − √2)/4. Only the second product changes sign.\n\nExpand the left side to get cos 30° cos x − sin 30° sin x. Expand the right side to get sin 60° cos x − cos 60° sin x. Both sides reduce to (√3/2)cos x − (1/2)sin x. They agree for every real angle x.",
+    "criteria": "Check the two exact products and the sign for each angle. Adding or subtracting the individual sines does not give the sine of the sum or difference.\n\nCheck both expansions and the common expression. A check at one angle cannot establish the identity."
   },
   "module-13-lesson-4": {
-    "prompt": "Let 90° < θ < 180° and sin θ = 4/5. Find cos θ, sin(2θ), cos(2θ) and cos(θ/2). Explain how you chose the signs of the square roots.",
-    "solution": "Since θ is in quadrant II, cos θ = −√(1 − 16/25) = −3/5. Then sin(2θ) = 2(4/5)(−3/5) = −24/25 and cos(2θ) = 9/25 − 16/25 = −7/25. Since 45° < θ/2 < 90°, its cosine is positive. Thus cos(θ/2) = √((1 + cos θ)/2) = √(1/5) = √5/5.",
-    "criteria": "Require the correct quadrant for each angle and all four exact values. Using the sign of cos θ for cos(θ/2) gives the wrong root."
+    "prompt": "Let 90° < θ < 180° and sin θ = 4/5. Find cos θ, sin(2θ), cos(2θ), sin(θ/2) and cos(θ/2). Explain how you chose the signs of the square roots.",
+    "solution": "Since θ is in quadrant II, cos θ = −√(1 − 16/25) = −3/5. Then sin(2θ) = 2(4/5)(−3/5) = −24/25 and cos(2θ) = 9/25 − 16/25 = −7/25. Since 45° < θ/2 < 90°, both half-angle values are positive. Thus sin(θ/2) = √((1 − cos θ)/2) = √(4/5) = 2√5/5. Also, cos(θ/2) = √((1 + cos θ)/2) = √(1/5) = √5/5.",
+    "criteria": "Require the correct quadrant for each angle and all five exact values. Check the minus sign inside the sine formula and the plus sign inside the cosine formula. Use the quadrant of θ/2 to choose both roots."
   },
   "module-13-lesson-5": {
     "prompt": "Solve 2cos² θ − cos θ − 1 = 0 for 0° ≤ θ < 360°. Then describe all real solutions in degrees. Explain how the endpoints affect the list. Graph y = 2cos² θ and y = cos θ + 1 on the same axes in degree mode. Label both curves and the angle axis. Mark the common points in the restricted interval. Explain why their horizontal coordinates solve the original equation.",
