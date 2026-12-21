@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   The [AP dashboard review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-dashboard-evidence-on-22-december) covers 18 skills. Student reviews cannot confirm instruction. Guided success preserves an Independent error. Each skill still needs a second Independent problem family before automatic mastery.
    The [checks after help](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#keeping-the-original-grade-after-help-on-22-december) covered IM2 checkpoint corrections, IM3 quadratic practice and AP Precalculus written submissions after a lost reply.
    The [IM3 classroom check](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im3-held-tasks-and-retries-on-22-december) verified saved grades after a lost reply. All 84 held tasks now offer feedback without mastery credit.
    The [teacher checks for all 161 core references](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#independent-work-for-all-161-core-references-on-22-december) include 483 separate questions across IM1, IM2 and IM3. Teachers must still compare difficulty and scoring.

@@ -14,6 +14,35 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `f645646` has 976 skills, 1,155 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
+### AP dashboard evidence on 22 December
+
+**Classroom instruction.** A student can save a worked example. The [student record](../../../apps/pre-calculus/convex/learningEvidence.ts) records review only. The 17 student save routes keep the original request keys. A second request cannot add another record. The app ignores the former teacher label on a student review. An earlier valid teacher confirmation still applies.
+
+For the Topic 1.1 interval exercise, the [teacher view](../../../apps/pre-calculus/convex/course.ts) checks the same acknowledgement as the student view. The teacher must confirm that specific submission. The old teacher view looked for a submission field that the writer omitted. Tests checked the exact match and rejected mismatches. This check does not approve a draft.
+
+**Practice and mastery.** The [activity map](../../../apps/pre-calculus/curriculum/skill-graph/projection/practice-v1-activity-map.json) contains 54 records for these 18 dashboard skills. Each skill has one Worked example, one Guided exercise and one Independent exercise. All 54 records exclude automatic review scheduling. A student can see a server score and open an earlier step while teacher confirmation is pending. The score cannot change mastery.
+
+Each Independent problem differs from the Worked and Guided problems. A new attempt repeats the same Independent problem. The proficiency check requires two different Independent problem families. A Guided result and repeated attempts on one Independent problem cannot meet this requirement.
+
+| Topic | Skills | Scored parts in each mode | What the score checks |
+|---|---:|---:|---|
+| 1.1 | 2 | 4 | Three types of intervals and one graph choice |
+| 1.2 | 6 | 6 | One choice or ordering for each rate question |
+| 1.3 | 2 | 4 | Three rate patterns and one concavity decision |
+| 1.4 | 4 | 13 | Six degree and leading coefficient answers, two ends, three extrema and two rate answers |
+| 1.5 | 3 | 6 | Two polynomial answers, one least degree, roots, signs and the solution set |
+| 1.6 | 1 | 12 | Left and right end behavior for six equations |
+
+The Guided exercises have 45 scored parts. The Independent exercises have 45 scored parts. These counts describe the 18 dashboard skills only.
+
+**Teacher review.** In **Practice results**, check the Independent error after Guided success. The [teacher view](../../../apps/pre-calculus/components/course/TeacherCourse.tsx) keeps the earlier step visible for that error. In Topic 1.5, a full score for the least degree checks only the number. Use [Problem 2 and the Day 16 task](#ap-precalculus-practice-and-written-evidence-on-20-december) to check the conjugate pair, multiplicities and complete factorization separately.
+
+**Local checks.** In a signed-in Chrome session, a demo student saved the Topic 1.2 worked example. Classroom confirmation stayed pending after reload. The student scored 0/1 on the Independent question. The link opened the earlier step from Integrated Math 1, Lesson 4.2. The student then scored 1/1 on Guided practice. The teacher still saw the Independent error and the original score. A full score on the Topic 1.5 degree question showed the separate written checks.
+
+The AP suite passed 7,033 tests. The local source inventory skipped one check because the three Passwater files were unavailable. The AP and repository builds, formatting, lint, type checks and Measure Doctor passed.
+
+**Before activation.** Supply and verify a second Independent problem family for each skill. Check the teacher confirmation path for the other 17 skills. Verify content approval and the school deployment. Keep the current exercises available for practice only.
+
 ### Keeping the original grade after help on 22 December
 
 **Integrated Math 2 (IM2).** The [checkpoint rule](../../../apps/integrated-math-2/convex/learning.ts) now uses the latest answer that the server can verify for that class, student, activity and phase. Before the first completion, a new incorrect checkpoint answer requires correction. The student can try the checkpoint again without optional practice. The app keeps completed phases and earlier grades. If the saved records cannot establish which result came last, submit a fresh answer. See `492a67be5`.
@@ -1249,7 +1278,7 @@ In Lesson 11.2, the [monomial check](../../../outputs/hs-curriculum-review.html#
 
 **Scored IM3 work.** The [review questions](../../../apps/integrated-math-3/lib/activities/lesson-review.ts) now identify the earlier lesson for 19 additional checks. The teacher can read the same prompt and key in **Lesson responses** and **Student Competency Detail**. Both views use Coordinated Universal Time (UTC). In Lesson 9.2, check which leg is opposite the angle before you check the sine. An incorrect ratio with the correct leg needs a different explanation. The new triangle uses different lengths. The original score stays in the record.
 
-**AP Precalculus practice.** All 18 dashboard skills can open [related practice](#ap-dashboard-checks-on-21-december) in a new tab. Expand the selected title. The link can appear before work when readiness calls for review, or after a saved miss. A lesson check tests part of the task. For example, reading the limits of a graph in Topic 1.6 cannot establish that the student can identify a leading term. The table and graph rate exercises in Topic 1.2 reject an empty evidence response. Retry the delivery with the original submission.
+**AP Precalculus practice.** All 18 dashboard skills can open [related practice](#ap-dashboard-checks-on-21-december) in a new tab. The link opens the earlier step. The link can appear before work when readiness calls for review, or after a saved miss. A lesson check tests part of the task. For example, reading the limits of a graph in Topic 1.6 cannot establish that the student can identify a leading term. The table and graph rate exercises in Topic 1.2 reject an empty evidence response. Retry the delivery with the original submission.
 
 The AP classroom introduction still applies. The local Topic 1.5 graph requires evidence for the conjugate zeros theorem. The [readiness check](../../../apps/pre-calculus/convex/learningEvidence.ts) looks for two different problem families. The [lesson](../../../apps/pre-calculus/convex/seed/seed_lesson_1_5.ts) asks for the least degree. That number cannot show how a student used a conjugate. The pilot has no separate scored task for the theorem. A student can explain the conjugate pair correctly and still lack the evidence needed for automatic placement. Keep the check available. The readiness message advises the student. It does not prevent the student from submitting the degree. The [practice rules](#ap-precalculus-practice-and-written-evidence-on-20-december) keep draft scores separate from mastery.
 
@@ -1261,7 +1290,7 @@ The [evidence route](../../../apps/pre-calculus/convex/learningEvidence.ts) chec
 
 - The student and teacher still see the server score. A draft score cannot change mastery or schedule a review. The grade stays with the submission. After the introduction, the receipt records practice without a grade for mastery.
 - A missing activity, duplicate entry, wrong skill or wrong mode cannot give automatic credit. A retry of a completed delivery returns the original decision. It cannot add credit if the curriculum changes later. The repair does not change earlier scores, decisions or review cards.
-- In **Practice results**, look for **Check one possible earlier step**. The [teacher view](../../../apps/pre-calculus/components/course/TeacherCourse.tsx) now checks all 18 dashboard skills across both practice modes. It uses the latest result among the 100 displayed submissions. It omits the suggestion after a full score or when it cannot identify one valid latest score. An earlier skill can be correct even when the target answer is wrong.
+- In **Practice results**, look for **Check one possible earlier step**. The [teacher view](../../../apps/pre-calculus/components/course/TeacherCourse.tsx) now checks all 18 dashboard skills across both practice modes. It uses the latest result among the 100 displayed submissions. A full Guided score can leave an Independent error open. See the [updated checks](#ap-dashboard-evidence-on-22-december). The view omits the suggestion when it cannot identify one valid latest score. An earlier skill can be correct even when the target answer is wrong.
 - For Topic 1.5, select **Review written responses**. Check **Independent Practice**, Version 4, Problem 2. Use the [teacher key](../../../apps/pre-calculus/curriculum/topics/unit-1-topic-1.5.md#independent-practice-key) to check both conjugates and the multiplicity count. A degree of 6 alone is insufficient. Give the Day 16 polynomial separately. Ask for all four linear factors in a separate response. If the student needs help, model the division. Then give the new polynomial. Record the written score and feedback separately from the practice score.
 - In the teacher notes, the zeros in Example 5 are −2 and 5. In Worksheet E the old table implied both $f(-2)=4$ and $f(-1)=5$. Those values contradict the decreasing condition. The adapted table uses the three positive inputs. The original worksheet file was unavailable.
 
