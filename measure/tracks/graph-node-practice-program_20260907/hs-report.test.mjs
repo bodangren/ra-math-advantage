@@ -691,6 +691,21 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   assert.match(decisionRows, /case_1\t2026-12-15\tN-CN.C.7\tM/);
   assert.match(decisionRows, /case_1\t2026-12-15\tA-REI.B.4b\tU/);
   assert.doesNotMatch(decisionRows, /\tS-ID\.B\.6\t/);
+  // Use only the teacher decisions, never the raw score columns.
+  await page.click("#series-review summary");
+  await page.fill("#series-first", "2026-12-01");
+  await page.fill("#series-last", "2026-12-15");
+  await page.fill("#series-key", "case_1");
+  await page.fill("#series-scope", "N-CN.C.7 A-REI.B.4b");
+  await page.fill("#series-IM2", "case_1,2026-11-12,A-REI.B.4b,D");
+  await page.fill("#series-IM3", decisionRows);
+  await page.getByRole("button", { name: "Compare course decisions" }).click();
+  assert.match(await page.innerText("#series-summary"), /N-CN\.C\.7\s+D → M/);
+  assert.match(await page.innerText("#series-summary"), /A-REI\.B\.4b\s+U → U/);
+  assert.equal((await page.inputValue("#series-export")).split("\n").length, 5);
+  assert.equal(await exportBox.inputValue(), decisionRows);
+  await page.getByRole("button", { name: "Clear course comparison" }).click();
+  await page.click("#series-review summary");
   const sheets = page.locator("#im3-answers a");
   assert.equal(await sheets.count(), 2);
   const sheet = page.getByRole("link", { name: /IM3 1\.5-8/ });
@@ -1741,4 +1756,249 @@ test("review IM2 checkpoints by date without awarding standards or placement", a
   for(const field of [rows,start,end]) assert.equal(await field.inputValue(),"");
   assert.equal(await results.innerText(),"");
   assert.equal(await manual.inputValue(), "G-CO.C.11 U D");
+});
+
+test("trace one anonymous key across course records without moving a decision date", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  page.setDefaultTimeout(3000);
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  const tab = (name) => page.getByRole("button", { name, exact: true }).click();
+  await tab("Student progress");
+  await page.fill("#standard-results", "HSF-IF.B.6 M D\nF-IF.B.4 U D\nA-REI.B.3 D M");
+  await page.click("#progress");
+  await page.click("#manual-review summary");
+  await page.fill("#manual-earlier", "2025-12-02");
+  await page.fill("#manual-current", "2026-01-15");
+  await page.fill("#manual-key", "A_1");
+  const original = await page.inputValue("#manual-export");
+  await page.getByText("Compare decisions across courses", { exact: true }).click();
+  const panel = page.locator("#series-review");
+  await panel.getByLabel("Expected student key").fill("A_1");
+  await panel.getByLabel("First review date").fill("2026-04-30");
+  await panel.getByLabel("Second review date").fill("2026-12-01");
+  const scope = "F-IF.B.6 F-IF.B.4 A-REI.B.3 G-CO.D.13 7.SP.C.7a N-VM.C.11 F-BF.A.1c";
+  await panel.getByLabel("Standards to compare").fill(scope);
+  const put = (course, text) => panel.getByLabel(course + " reviewed decisions").fill(text);
+  await put("IM1", original);
+  await put(
+    "IM2",
+    [
+      "A_1,2026-04-30,F-IF.B.6,D",
+      "A_1,2026-02-21,F-IF.B.4,D",
+      "A_1,2026-06-01,F-BF.A.1c,D",
+      "A_1,2026-01-15,HSA-REI.B.3,M",
+      "A_1,2026-12-01,7.SP.C.7a,D",
+    ].join("\n"),
+  );
+  await put(
+    "IM3",
+    [
+      "A_1,2026-10-01,F-IF.B.6,M",
+      "A_1,2026-09-02,F-IF.B.4,M",
+      "A_1,2026-05-01,HSF-IF.B.6,D",
+      "A_1,2026-10-12,F-BF.A.1c,M",
+    ].join("\n"),
+  );
+  const ap = [
+    "A_1,2026-12-02,F-IF.B.4,D",
+    "A_1,2026-11-01,HSF-IF.B.6,U",
+    "A_1,2026-11-12,N-VM.C.11,M",
+    "A_1,2026-11-20,F-IF.C.7a,D",
+  ].join("\n");
+  await put("AP Precalculus", ap);
+  const review = () => tab("Compare course decisions");
+  await review();
+  const summary = panel.locator("#series-summary");
+  const decision = panel.getByLabel("Combined decision rows");
+  const report = await summary.innerText();
+  assert.match(report, /F-IF\.B\.4\s+D → M/);
+  assert.match(report, /F-IF\.B\.6\s+D → U/);
+  assert.match(report, /A-REI\.B\.3\s+M → U/);
+  assert.match(report, /G-CO\.D\.13\s+U → U/);
+  assert.match(report, /1 gained · 0 to recheck/);
+  assert.match(report, /Prior grade/);
+  assert.match(report, /Number and Quantity \(\+\)/);
+  assert.match(report, /IM2.*Component only/);
+  assert.match(report, /No new decision/);
+  assert.match(report, /APPC.*2026-11-01.*U/);
+  assert.match(report, /IM1.*IM2.*2026-01-15.*M/);
+  assert.match(
+    await summary.locator('[data-shared-skill="39"]').innerText(),
+    /IM2\.8\.2 partial operation/,
+  );
+  assert.match(
+    await summary.locator('[data-shared-skill="780"]').innerText(),
+    /IM2\.12\.9 partial operation.*IM3\.4\.1 direct/,
+  );
+  assert.doesNotMatch(report, /2026-12-02|F-IF\.C\.7a|A_1/);
+  assert.match(await panel.innerText(), /1 duplicate.*2 outside/i);
+  const sheet = summary.locator('[data-shared-skill="780"] a');
+  assert.equal(await sheet.getAttribute("rel"), "noopener noreferrer");
+  const [copy] = await Promise.all([page.context().waitForEvent("page"), sheet.click()]);
+  await copy.waitForLoadState();
+  assert.equal(await copy.inputValue("#target"), "780");
+  assert.match(await copy.innerText("#relation"), /32.*780/);
+  await copy.close();
+  const text = await decision.inputValue();
+  assert.equal(text.split("\n").length, 16);
+  assert.equal(text.split("\n").filter((line) => line.includes("A-REI.B.3\tM")).length, 1);
+  assert.match(text, /A_1\t2026-11-01\tF-IF.B.6\tU/);
+  assert.doesNotMatch(text, /2026-12-02|F-IF\.C\.7a|G-CO\.D\.13|2026-12-01\tA-REI/);
+  assert.equal(await page.inputValue("#manual-export"), original);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await tab("Score comparison");
+  await tab("Match dated records");
+  await page.selectOption("#pick", "IM2 · Functions");
+  await page.fill("#scope", "F-IF.B.6");
+  await page.fill("#work", text + "\nB,2026-09-02,F-IF.B.6,D\nC,2026-09-02,F-IF.B.6,D");
+  const calc = async (date) => {
+    await page.fill(
+      "#scores",
+      ["A_1", "B", "C"]
+        .map((key, i) => [key, date, "IM2", "1.1", "Fall", "Functions", i ? 180 : 210].join(","))
+        .join("\n"),
+    );
+    await tab("Calculate correlation");
+    return page.locator("output").innerText();
+  };
+  assert.match(await calc("2026-11-01"), /2026-10-01.*3 pairs · Pearson r = 1.000/);
+  assert.match(await calc("2026-11-02"), /1 excluded test .*2 pairs/);
+});
+
+test("reject ambiguity across course records and remove old results on changes", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  page.setDefaultTimeout(2500);
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  const tab = (name) => page.getByRole("button", { name, exact: true }).click();
+  await tab("Student progress");
+  await page.click("#series-review summary");
+  const panel = page.locator("#series-review");
+  const review = () => tab("Compare course decisions");
+  const results = panel.locator("#series-summary");
+  const rows = panel.getByLabel("Combined decision rows");
+  const inputs = {
+    "Expected student key": "K",
+    "First review date": "2025-10-01",
+    "Second review date": "2026-11-01",
+    "Standards to compare": "F-IF.B.6",
+    "IM1 reviewed decisions": "K,2025-09-01,F-IF.B.6,M",
+    "IM3 reviewed decisions": "K,2026-10-01,F-IF.B.6,D",
+  };
+  for (const [name, value] of Object.entries(inputs)) await panel.getByLabel(name).fill(value);
+  for (const [label, value, message] of [
+    ["IM3 reviewed decisions", "k,2028-12-01,F-IF.B.4,M", /key.*IM3.*1/i],
+    ["IM3 reviewed decisions", "K,2025-09-01,HSF-IF.B.6,D", /conflict.*IM3.*1/i],
+    ["IM3 reviewed decisions", "K,2026-02-29,F-IF.B.6,D", /IM3.*1/i],
+    ["IM3 reviewed decisions", "K,2026-02-28,F-IF.B.7,M", /IM3.*1/i],
+    ["IM3 reviewed decisions", "K,2026-02-28,F-IF.B.6,1", /IM3.*1/i],
+    ["IM3 reviewed decisions", "IM2\t2026-07-01T00:00:00.000Z\tmodule-2-lesson-5\t1\t1", /IM3.*1/i],
+    ["Expected student key", "", /key/i],
+    ["Standards to compare", "F-IF.B.7", /listed standards/i],
+    ["Standards to compare", "F-IF.B.6 HSF-IF.B.6", /duplicate/i],
+    ["Standards to compare", "6.SP.B.5,6.SP.B.5c F-IF.B.6", /broader/i],
+    ["Standards to compare", "G-CO.D.13", /no decisions/i],
+    ["First review date", "2026-11-01", /date/i],
+  ]) {
+    await review();
+    assert.match(await results.innerText(), /1 to recheck/);
+    const field = panel.getByLabel(label);
+    await field.fill(value);
+    assert.equal(await results.textContent(), "");
+    assert.equal(await rows.inputValue(), "");
+    await review();
+    assert.match(await panel.locator('[role="status"]').innerText(), message);
+    assert.equal(await rows.inputValue(), "");
+    assert.equal(await results.textContent(), "");
+    await field.fill(inputs[label]);
+  }
+  await review();
+  await tab("Clear course comparison");
+  for (const field of await panel.locator("input,textarea").all())
+    assert.equal(await field.inputValue(), "");
+  assert.equal(await results.textContent(), "");
+});
+
+test("distinguish shared skills from whole standards across course records for every placement", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 980, height: 850 } });
+  page.setDefaultTimeout(3000);
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  const { skills, standards } = await page.evaluate(() =>
+    JSON.parse(document.querySelector("#data").textContent),
+  );
+  await page.getByRole("button", { name: "Student progress", exact: true }).click();
+  await page.click("#series-review summary");
+  await page.fill("#series-key", "test");
+  await page.fill("#series-first", "2025-05-30");
+  await page.fill("#series-last", "2026-05-30");
+  const decisions = standards.map((s) => s["Common Core"]);
+  const panel = page.locator("#series-review");
+  const all = new Set();
+  for (const parents of [false, true]) {
+    const codes = standards
+      .filter((s) => Boolean(s["More specific codes"]) === parents)
+      .map((s) => s["Common Core"]);
+    await page.fill("#series-scope", codes.join(" "));
+    for (const [i, source] of ["IM1", "IM2", "IM3", "APPC"].entries()) {
+      await page.fill(
+        "#series-" + source,
+        decisions.map((code) => ["test", "2025-04-0" + (i + 1), code, "D"].join("\t")).join("\n"),
+      );
+    }
+    await panel.getByRole("button", { name: "Compare course decisions" }).click();
+    const seen = await panel
+      .locator("[data-shared-skill]")
+      .evaluateAll((nodes) =>
+        nodes.map((node) => [
+          node.dataset.standard,
+          Number(node.dataset.sharedSkill),
+          node.textContent,
+          node.querySelector("a")?.hash,
+        ]),
+      );
+    const expected = new Set();
+    for (const r of skills) {
+      const sources = new Set(
+        r["All lessons and evidence status"].split(" | ").map((s) => s.split(".")[0]),
+      );
+      if (sources.size < 2) continue;
+      for (const field of ["Direct Common Core", "Component Common Core"])
+        for (const code of r[field].split(" | "))
+          if (codes.includes(code)) expected.add(code + "|" + r["Review row"]);
+    }
+    assert.equal(seen.length, expected.size);
+    for (const [code, n, text, hash] of seen) {
+      assert.ok(expected.delete(code + "|" + n));
+      all.add(n);
+      const skill = skills[n - 1];
+      assert.ok(text.includes(skill.Skill));
+      assert.ok(text.includes(skill["Review status"]));
+      const standard = standards.find((s) => s["Common Core"] === code);
+      for (const source of ["IM1", "IM2", "IM3", "APPC"]) {
+        const direct = standard[source + " direct rows"].split(" | ").includes(String(n));
+        const component = standard[source + " component rows"].split(" | ").includes(String(n));
+        assert.equal(
+          text.includes(source + " · Component of the standard"),
+          component,
+          code + " " + n + " " + source,
+        );
+        assert.equal(
+          text.includes(source + " · Direct standard link"),
+          direct,
+          code + " " + n + " " + source,
+        );
+      }
+      assert.ok(text.includes("Skill status · " + skill["Review status"]));
+      for (const placement of skill["All lessons and evidence status"].split(" | "))
+        assert.ok(text.includes(placement.replaceAll("_", " ")), placement);
+      if (hash) assert.equal(hash, "#prerequisites-" + n);
+    }
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+  assert.equal(all.size, 77);
 });

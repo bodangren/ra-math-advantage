@@ -178,6 +178,19 @@
       grid-template-columns: 1fr 1fr 1fr;
       gap: 12px;
     }
+    .series-courses {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    #series-summary > p + div {
+      border-left: 3px solid #b2c4ba;
+      padding: 0 0 1px 12px;
+      margin-bottom: 20px;
+    }
+    #series-summary > p:has(+ div) {
+      font-weight: 600;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
     .area {
       width: 100%;
       text-align: left;
@@ -63818,6 +63831,228 @@
       };
     }
 
+    function decisionRow(line, label) {
+      const cells = line.split(/[,\t]/).map((cell) => cell.trim());
+      const [key, date, raw, status] = cells;
+      if (
+        cells.length !== 4 ||
+        !validKey(key) ||
+        !validDate(date) ||
+        !/^[MDU]$/.test(status) ||
+        !reviewedStandard(codeOf(raw))
+      )
+        throw Error("Check " + label + ". Use a key, date, listed code and M, D or U.");
+      return { key, date, code: codeOf(raw), status };
+    }
+
+    function addToStrand(groups, rec, start, end) {
+      const group = rec.Strand + (rec["Grade or scope"].includes("+") ? " (+)" : "");
+      if (!groups.has(group)) groups.set(group, []);
+      groups.get(group).push([rec["Common Core"], start, end]);
+    }
+
+    function seriesReviewPanel() {
+      const form = $("#series-review form");
+      const summary = $("#series-summary");
+      const message = $("#series-message");
+      const rows = $("#series-export");
+      function clear() {
+        message.textContent = "";
+        summary.replaceChildren();
+        rows.value = "";
+        rows.parentElement.hidden = true;
+      }
+      form.oninput = clear;
+      form.onreset = clear;
+      rows.onfocus = () => rows.select();
+      form.onsubmit = (event) => {
+        event.preventDefault();
+        clear();
+        const expected = $("#series-key").value.trim();
+        const first = $("#series-first").value;
+        const last = $("#series-last").value;
+        if (!validKey(expected)) {
+          message.textContent =
+            "Enter the expected anonymous key. Use letters, numbers, underscores or hyphens.";
+          return;
+        }
+        if (!validDate(first) || !validDate(last) || first >= last) {
+          message.textContent = "Enter two review dates. The first date must precede the second.";
+          return;
+        }
+        const scope = new Map();
+        for (const raw of $("#series-scope")
+          .value.trim()
+          .split(/[\s,]+/)) {
+          const code = codeOf(raw);
+          if (!reviewedStandard(code)) {
+            message.textContent =
+              "Enter the listed standards for both periods. Include unassessed standards.";
+            return;
+          }
+          if (scope.has(code)) {
+            message.textContent = "Duplicate standard. List each code once.";
+            return;
+          }
+          scope.set(code, new Map());
+        }
+        for (const code of scope.keys()) {
+          const parent = reviewedStandard(code)["Broader code"];
+          if (parent && scope.has(codeOf(parent))) {
+            message.textContent = "Choose the broader code or its subparts.";
+            return;
+          }
+        }
+
+        let duplicates = 0,
+          ignored = 0;
+        try {
+          for (const source of course) {
+            const input = $("#series-" + source).value.split(/\r?\n/);
+            for (const [i, line] of input.entries()) {
+              if (!line.trim()) continue;
+              const label = source + " row " + (i + 1);
+              const { key, date, code, status } = decisionRow(line, label);
+              if (key !== expected)
+                throw Error("Different student key on " + label + ". Check the school records.");
+              const dates = scope.get(code);
+              if (!dates || date > last) {
+                ignored++;
+                continue;
+              }
+              const prior = dates.get(date);
+              if (prior) {
+                if (prior.status !== status)
+                  throw Error(
+                    "Conflicting decisions on " +
+                      label +
+                      ". Resolve the same-day decisions for " +
+                      reviewedStandard(code)["Common Core"] +
+                      " before comparing.",
+                  );
+                prior.sources.add(source);
+                duplicates++;
+              } else dates.set(date, { status, sources: new Set([source]) });
+            }
+          }
+        } catch (error) {
+          message.textContent = error.message;
+          return;
+        }
+
+        const groups = new Map(),
+          history = new Map(),
+          exported = [];
+        for (const [code, dates] of scope) {
+          const rec = reviewedStandard(code);
+          const entries = [...dates].sort(([a], [b]) => a.localeCompare(b));
+          const earlier = entries.filter(([date]) => date <= first);
+          const current = entries.filter(([date]) => date > first);
+          addToStrand(
+            groups,
+            rec,
+            earlier.at(-1)?.[1].status ?? "U",
+            current.at(-1)?.[1].status ?? "U",
+          );
+          history.set(rec["Common Core"], { rec, earlier, current });
+          // Only actual dated decisions belong in the score comparison.
+          for (const [date, decision] of entries)
+            exported.push([expected, date, rec["Common Core"], decision.status].join("\t"));
+        }
+        if (!exported.length) {
+          message.textContent = "No decisions in scope through the second review date.";
+          return;
+        }
+        message.textContent =
+          exported.length +
+          (exported.length === 1 ? " dated decision · " : " dated decisions · ") +
+          duplicates +
+          (duplicates === 1 ? " duplicate row combined · " : " duplicate rows combined · ") +
+          ignored +
+          " outside the scope or after the second date.";
+        showStrands(summary, groups, history);
+        rows.value = exported.join("\n");
+        rows.parentElement.hidden = false;
+      };
+    }
+
+    function showHistory(out, { rec, earlier, current }) {
+      const sources = new Set();
+      const block = document.createElement("div");
+      block.className = "small";
+      for (const [name, entries] of [
+        ["Earlier", earlier],
+        ["Current", current],
+      ]) {
+        const line = document.createElement("p");
+        line.textContent =
+          name +
+          " · " +
+          (entries.length
+            ? entries
+                .map(([date, decision]) => {
+                  for (const source of decision.sources) sources.add(source);
+                  return (
+                    [...decision.sources].join(" and ") + " · " + date + " · " + decision.status
+                  );
+                })
+                .join(" / ")
+            : "No new decision");
+        block.append(line);
+      }
+      const shared = new Map();
+      for (const source of sources) {
+        const note = document.createElement("p");
+        note.textContent =
+          source + " · " + (rec[source + " status"] || "Prior grade. No graph or MAP link.");
+        block.append(note);
+        for (const kind of ["direct", "component"]) {
+          const ids = rec[source + " " + kind + " rows"];
+          if (!ids) continue;
+          for (const id of ids.split(" | ")) {
+            if (!shared.has(id)) shared.set(id, new Map());
+            shared.get(id).set(source, kind);
+          }
+        }
+      }
+      for (const [id, courses] of shared) {
+        if (courses.size < 2) continue;
+        const skill = db.skills[Number(id) - 1];
+        const links = [...courses].map(
+          ([source, kind]) =>
+            source +
+            (kind === "component" ? " · Component of the standard" : " · Direct standard link"),
+        );
+        const note = document.createElement("p");
+        note.dataset.standard = rec["Common Core"];
+        note.dataset.sharedSkill = id;
+        const title = document.createElement("strong");
+        title.textContent = "Shared skill " + id + " · " + skill.Skill;
+        const placements = skill["All lessons and evidence status"].replaceAll("_", " ");
+        note.append(
+          title,
+          document.createElement("br"),
+          "Skill status · " + skill["Review status"],
+          document.createElement("br"),
+          links.join(" / "),
+          document.createElement("br"),
+          placements,
+        );
+        if (skill["Cross-course credit check"])
+          note.append(document.createElement("br"), skill["Cross-course credit check"]);
+        if (checkLinks.some(([, target]) => target === Number(id))) {
+          const link = document.createElement("a");
+          link.href = "#prerequisites-" + id;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "Open the worksheet for skill " + id + " in a new tab";
+          note.append(document.createElement("br"), link);
+        }
+        block.append(note);
+      }
+      out.append(block);
+    }
+
     function student() {
       main.innerHTML = `
         <h2>Student progress by strand</h2>
@@ -63837,10 +64072,46 @@
               <p><label>Anonymous key for these decisions <input id="manual-key" autocomplete="off" spellcheck="false"></label></p>
               <p id="manual-key-message" role="status"></p>
               <label>Manual decision rows<textarea id="manual-export" rows="4" readonly autocomplete="off" spellcheck="false"></textarea></label>
-              <p>Copy these rows before you open Score comparison. Select Match dated records. Paste the rows into Reviewed independent evidence. Only decisions in the selected scope and before the test date count.</p>
+              <p>Copy these rows into Compare decisions across courses or use them in Score comparison. Select Match dated records. Paste the rows into Reviewed independent evidence. Only decisions in the selected scope and before the test date count.</p>
             </section>
           </details>
         </div>
+        <details id="series-review">
+          <summary>Compare decisions across courses</summary>
+          <div class="panel">
+            <p>Check the student against school records first. Use the same anonymous key for this student in each course. A key cannot verify identity. Omit names and school identifiers.</p>
+            <p>Use reviewed decisions for the whole standard. Enter M only after checking independent work. Use D for developing and U for unknown. Keep checkpoint scores and raw answers out of these rows.</p>
+            <form autocomplete="off">
+              <p><label>Expected student key <input id="series-key" spellcheck="false"></label></p>
+              <p><label>First review date (UTC) <input type="date" id="series-first"></label></p>
+              <p><label>Second review date (UTC) <input type="date" id="series-last"></label></p>
+              <label>Standards to compare<textarea id="series-scope" rows="2" spellcheck="false" placeholder="F-IF.B.6 A-REI.B.3"></textarea></label>
+              <p>Copy the dated rows from a manual review or a reviewed IM3 report. Use one decision per line. Enter the key, date (YYYY-MM-DD), code and status. Separate them with tabs or commas. Leave unused courses blank.</p>
+              <div class="grid series-courses">
+                ${course
+                  .map(
+                    (id) =>
+                      "<label>" +
+                      (id === "APPC" ? "AP Precalculus" : id) +
+                      ' reviewed decisions<textarea rows="3" spellcheck="false" id="series-' +
+                      id +
+                      '"></textarea></label>',
+                  )
+                  .join("")}
+              </div>
+              <button class="dark" type="submit">Compare course decisions</button>
+              <button type="reset">Clear course comparison</button>
+            </form>
+            <p class="small">The earlier period ends on the first date. The current period starts the next day and ends on the second date. Each period uses its latest decision. A gap counts as unknown in that period. The earlier decision keeps its original date.</p>
+            <p class="small">APPC means AP Precalculus. Course labels show curriculum coverage. Skill status describes the graph review. Check each shared skill in the original work. A partial task cannot establish a whole skill. This comparison cannot grant credit or change placement.</p>
+            <p role="status" id="series-message"></p>
+            <div id="series-summary"></div>
+            <label hidden>Combined decision rows for Score comparison
+              <textarea id="series-export" rows="5" readonly autocomplete="off" spellcheck="false"></textarea>
+              Copy these rows before changing tabs. In Score comparison, select Match dated records. Include all decisions through the day before the test. A gap adds no row. A dated U replaces an earlier decision and can exclude a test.
+            </label>
+          </div>
+        </details>
         <details id="im2-review">
           <summary>Review IM2 checkpoints</summary>
           <section class="panel">
@@ -63900,6 +64171,7 @@
         clear();
       };
       $("#progress").onclick = () => summarize(box.value, "manual");
+      seriesReviewPanel();
       im2ReviewPanel();
       im3ReviewPanel(summarize, () => {
         if (summarySource === "reviewed") clear();
@@ -63927,9 +64199,7 @@
             return;
           }
           items.set(code, rec);
-          const grp = rec.Strand + (rec["Grade or scope"].includes("+") ? " (+)" : "");
-          if (!groups.has(grp)) groups.set(grp, []);
-          groups.get(grp).push([rec["Common Core"], ...row.slice(1)]);
+          addToStrand(groups, rec, row[1], row[2]);
         }
         for (const item of items.values())
           if (item["Broader code"] && items.has(item["Broader code"].toUpperCase())) {
@@ -63954,44 +64224,50 @@
             exportDecisions("manual", decisions);
           };
         }
-        for (const [strand, rows] of groups) {
-          const both = rows.filter((r) => r[1] !== "U" && r[2] !== "U"),
-            count = (i, s, rr = rows) => rr.filter((r) => r[i] === s).length;
-          const heading = document.createElement("h3");
-          heading.textContent = strand;
-          out.append(heading);
-          const p = document.createElement("p");
-          p.className = "small";
-          p.textContent =
-            "Current scope of " +
-            rows.length +
-            " · " +
-            count(2, "M") +
-            " mastered · " +
-            count(2, "D") +
-            " developing · " +
-            count(2, "U") +
-            " unknown. Matched standards " +
-            both.length +
-            " · " +
-            count(1, "M", both) +
-            " → " +
-            count(2, "M", both) +
-            " mastered · " +
-            both.filter((r) => r[1] === "D" && r[2] === "M").length +
-            " gained · " +
-            both.filter((r) => r[1] === "M" && r[2] === "D").length +
-            " to recheck.";
-          out.append(p);
-          for (const [s, a, b] of rows) {
-            const t = document.createElement("p");
-            t.className = "small";
-            t.textContent = s + "   " + a + " → " + b;
-            out.append(t);
-          }
+        showStrands(out, groups);
+      }
+    }
+
+    function showStrands(out, groups, history) {
+      for (const [strand, rows] of groups) {
+        const both = rows.filter((r) => r[1] !== "U" && r[2] !== "U"),
+          count = (i, s, rr = rows) => rr.filter((r) => r[i] === s).length;
+        const heading = document.createElement("h3");
+        heading.textContent = strand;
+        out.append(heading);
+        const p = document.createElement("p");
+        p.className = "small";
+        p.textContent =
+          "Current scope of " +
+          rows.length +
+          " · " +
+          count(2, "M") +
+          " mastered · " +
+          count(2, "D") +
+          " developing · " +
+          count(2, "U") +
+          " unknown. Matched standards " +
+          both.length +
+          " · " +
+          count(1, "M", both) +
+          " → " +
+          count(2, "M", both) +
+          " mastered · " +
+          both.filter((r) => r[1] === "D" && r[2] === "M").length +
+          " gained · " +
+          both.filter((r) => r[1] === "M" && r[2] === "D").length +
+          " to recheck.";
+        out.append(p);
+        for (const [s, a, b] of rows) {
+          const t = document.createElement("p");
+          t.className = "small";
+          t.textContent = s + "   " + a + " → " + b;
+          out.append(t);
+          if (history) showHistory(out, history.get(s));
         }
       }
     }
+
     function matchRecords() {
       const [courseId, area] = $("#pick").value.split(" · ");
       const allowed = db.map
@@ -64040,20 +64316,8 @@
       let ignored = 0;
       for (const [i, line] of rows("#work")) {
         if (!line.trim()) continue;
-        const cells = split(line);
-        const [key, date, raw, status] = cells;
-        if (
-          cells.length !== 4 ||
-          !validKey(key) ||
-          !validDate(date) ||
-          !/^[MDU]$/.test(status) ||
-          !reviewedStandard(codeOf(raw))
-        )
-          throw Error(
-            "Check evidence row " + (i + 1) + ". Use a key, date, listed code and M, D or U.",
-          );
-        const code = codeOf(raw),
-          test = tests.get(key);
+        const { key, date, code, status } = decisionRow(line, "evidence row " + (i + 1));
+        const test = tests.get(key);
         if (!test || date >= test.date || !scope.includes(code)) {
           ignored++;
           continue;
