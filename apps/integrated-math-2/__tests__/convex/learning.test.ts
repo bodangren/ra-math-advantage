@@ -800,7 +800,11 @@ it("does not attach old practice to changed prompts or show inconsistent answers
     { ...attempt, answer: "1/0" },
   ]) {
     t.original.checkpointPractice = [item];
-    expect((await t.rows())[0].checkpoint).not.toHaveProperty("practice");
+    const row = (await t.rows())[0];
+    expect(row).toMatchObject({ score: 0, checkpoint: { attemptNumber: 1 } });
+    expect(row.checkpoint).not.toHaveProperty("practice");
+    expect(row.checkpoint).not.toHaveProperty("guidance");
+    expect(row.checkpoint).not.toHaveProperty("check");
     expect(await t.resume()).toBeUndefined();
     await expect(t.save()).rejects.toThrow("replay_conflict");
   }
@@ -828,6 +832,7 @@ it("keeps optional answers with the class period that includes the missed checkp
     const row = (await t.rows())[0];
     expect(row).toMatchObject({ earlierWork: true, score: 0, canRecordExposure: false });
     expect(row.checkpoint).not.toHaveProperty("practice");
+    expect(row.checkpoint).not.toHaveProperty("check");
     const lesson = await t.read();
     expect(lesson?.phases[1].sections[0]?.review).toBeUndefined();
     await expect(t.save()).rejects.toThrow();

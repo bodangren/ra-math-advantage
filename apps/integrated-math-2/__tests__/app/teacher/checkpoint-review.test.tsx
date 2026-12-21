@@ -435,3 +435,68 @@ it("prefixes every IM2 row and resets the key for another student, class or page
     expect(rows()).toHaveValue(original.join("\n"));
   }
 });
+
+it("copies the verified question and both outcomes without exposing answers or changing the score", async () => {
+  const lessonSlug = "module-12-lesson-5";
+  const { step, specific, retry } = reviews[lessonSlug];
+  const miss = (attemptNumber: number, prompt: string, practice?: unknown[]) => ({
+    id: "private-" + attemptNumber,
+    answer: "3",
+    score: 0,
+    maxScore: 1,
+    submittedAt: 1000,
+    checkpoint: { lessonSlug, attemptNumber, standards: [], check: { prompt }, practice },
+  });
+  const hint = { prompt: step.prompt, answers: ["8"], outcome: "hint" };
+  const first = { prompt: specific.prompt, answers: ["64"], outcome: "correct" };
+  const solved = { prompt: retry.prompt, answers: ["9", "49"], outcome: "correct_after_hint" };
+  fetchInternalQuery.mockResolvedValueOnce({
+    name: "Private name",
+    submissions: [
+      miss(1, specific.prompt),
+      miss(2, step.prompt, [hint]),
+      miss(3, specific.prompt, [first, solved]),
+      miss(4, step.prompt, [
+        { ...hint, answers: ["8", "-5"], outcome: "correct_after_hint" },
+        { ...solved, answers: ["9", "7"], outcome: "worked" },
+      ]),
+      miss(5, specific.prompt, [
+        { ...first, answers: ["2", "3"], outcome: "worked" },
+        { ...solved, answers: ["49"], outcome: "correct" },
+      ]),
+      miss(6, "unknown"),
+      miss(7, step.prompt, [first]),
+      miss(8, specific.prompt, [first, { ...solved, prompt: "old retry" }]),
+      { ...miss(9, step.prompt, [hint]), earlierWork: true },
+      { ...miss(10, specific.prompt), earlierRevision: 1 },
+      { ...miss(11, specific.prompt), unverifiedCheckpoint: true },
+      { ...miss(12, specific.prompt), score: 1 },
+    ],
+  });
+  render(
+    await StudentEvidence({
+      params: Promise.resolve({ id: "private" }),
+      searchParams: Promise.resolve({ classId: "private" }),
+    }),
+  );
+  const rows = screen.getByLabelText("IM2 checkpoint rows");
+  const expected = [
+    "1\t0\tspecific\tnone\tnone",
+    "2\t0\tgeneral\thint\tnone",
+    "3\t0\tspecific\tcorrect\tassisted",
+    "4\t0\tgeneral\tassisted\tsolution",
+    "5\t0\tspecific\tsolution\tcorrect",
+    "6\t0",
+    "7\t0",
+    "8\t0",
+    "12\t1",
+  ].map((end) => "IM2\t1970-01-01T00:00:01.000Z\tmodule-12-lesson-5\t" + end);
+  expect(rows).toHaveValue(expected.join("\n"));
+  fireEvent.change(screen.getByLabelText("Temporary review key (optional)"), {
+    target: { value: "T1" },
+  });
+  expect(rows).toHaveValue(expected.map((line) => "@T1\t" + line).join("\n"));
+  expect(screen.getByText(/date applies only to the checkpoint/)).toHaveTextContent(
+    /does not change the grade/,
+  );
+});

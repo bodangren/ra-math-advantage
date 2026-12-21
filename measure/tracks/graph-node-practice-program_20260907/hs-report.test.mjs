@@ -1080,12 +1080,11 @@ test("find teacher skill IDs and distinguish identity proof from a numeric check
   await page.fill("#search", "IM2.13.2");
   assert.match(await page.innerText("#list summary"), /At least one shared objective/);
   await page.locator("#list summary").click();
-  assert.deepEqual(
-    await page
-      .locator("#list button[data-row]")
-      .evaluateAll((elements) => elements.map((b) => b.dataset.row)),
-    ["725", "726", "727", "728"],
-  );
+  const skillGroup = (label) =>
+    page.locator("#list").getByText(label, { exact: true }).locator("xpath=following-sibling::dd[1]")
+      .locator("button[data-row]").evaluateAll((elements) => elements.map((b) => b.dataset.row));
+  assert.deepEqual(await skillGroup("Skill rows"), ["725", "726", "727", "728"]);
+  assert.deepEqual(await skillGroup("Specific check skill rows"), ["577"]);
   await tab("Objectives");
   await page.fill("#search", "IM2-M13-A4");
   await page.locator("#list summary").click();
@@ -2688,4 +2687,120 @@ test("show the student practice title for the selected prerequisite only", async
   await page.selectOption("#target", "954");
   await page.selectOption("#component", "8");
   assert.equal(await page.locator("#relation [data-practice]").count(), 0);
+});
+
+test("choose the actual earlier question for every IM1 and IM2 miss without inferring mastery", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  const data = JSON.parse(await page.locator("#data").textContent());
+  const skills = new Map(data.skills.map((s) => [s["Skill ID"], s]));
+  await page.getByRole("button", { name: "Student progress", exact: true }).click();
+  const key = page.locator("#review-key");
+  await key.fill("example");
+  let matched = 0, local = 0;
+  for (const [course, file] of [[1, "lesson-practice"], [2, "checkpoint-review"]]) {
+    const bank = JSON.parse(readFileSync(new URL(
+      "../../../apps/integrated-math-" + course + "/curriculum/" + file + ".json", import.meta.url), "utf8"));
+    const panel = page.locator("#im" + course + "-review");
+    await panel.locator("summary").click();
+    await panel.locator('input[type="date"]').first().fill("2026-12-01");
+    await panel.locator('input[type="date"]').last().fill("2026-12-15");
+    const list = panel.locator("#im" + course + "-list");
+    const run = async (rows) => {
+      await panel.locator("textarea").fill(rows.join("\n"));
+      await panel.locator('button[type="submit"]').click();
+    };
+    const row = (slug, kind) => ["@example", "IM" + course, "2026-12-02T00:00:00.000Z",
+      slug, "1", ...(course === 2 ? ["0"] : []), kind, "solution", "hint"].join("\t");
+    for (const kind of ["specific", "general"]) {
+      await run(Object.keys(bank).map((slug) => row(slug, kind)));
+      const notes = await list.locator("[data-step]").evaluateAll((elements) => elements.map((el) => ({
+        text: el.innerText, href: el.querySelector('a[href^="#skills-"]')?.getAttribute("href"),
+      })));
+      assert.equal(notes.length, Object.keys(bank).length);
+      for (const [i, item] of Object.values(bank).entries()) {
+        const guide = item.review ?? item;
+        const check = kind === "general" ? guide : guide.specific;
+        const { text, href } = notes[i];
+        assert.ok(text.includes(check.title), check.title);
+        assert.match(text, /Teach the earlier step/);
+        assert.match(text, /Finish the new problem/);
+        if (check.skillId) {
+          const skill = skills.get(check.skillId);
+          assert.equal(href, "#skills-" + skill["Review row"]);
+          assert.ok(text.includes(skill.Skill));
+          assert.ok(text.includes(skill["First lesson"].replace(".", " ")));
+          matched++;
+        } else {
+          assert.equal(href, undefined);
+          assert.ok(text.includes(check.source ?? "This lesson"));
+          local++;
+        }
+      }
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+  }
+  assert.deepEqual([matched, local], [217, 161]);
+  assert.equal(await page.locator("#standard-results").inputValue(), "");
+  assert.equal(await page.locator("#standard-summary").innerText(), "");
+});
+
+test("use the step and retry separately and retire guidance after a later correction", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", { name: "Student progress", exact: true }).click();
+  const panel = page.locator("#im2-review");
+  await panel.locator("summary").click();
+  await page.locator("#im2-earlier").fill("2026-12-01");
+  await page.locator("#im2-current").fill("2026-12-15");
+  const list = page.locator("#im2-list");
+  const run = async (...rows) => {
+    await page.fill("#im2-evidence", rows.join("\n"));
+    await panel.locator('button[type="submit"]').click();
+  };
+  const miss = "IM2\t2026-12-02T00:00:00.000Z\tmodule-12-lesson-5\t1\t0";
+  const later = "IM2\t2026-12-03T00:00:00.000Z\tmodule-12-lesson-5\t2\t1";
+  const specific = miss + "\tspecific\tassisted\tcorrect";
+  await run(specific);
+  const note = list.locator("[data-step]");
+  assert.equal(await note.count(), 1);
+  assert.match(await note.innerText(), /Repeat the earlier step without a hint/);
+  assert.match(await note.innerText(), /Confirm the target without help/);
+  assert.equal(await note.locator("a").first().getAttribute("href"), "#skills-692");
+  assert.match(await list.innerText(), /0\/1.*Correct after a hint.*Correct before a hint/s);
+  assert.match(await panel.innerText(), /Only the checkpoint has a date/);
+  await run(miss + "\tgeneral\tcorrect\tsolution");
+  assert.match(await note.innerText(), /Check the target method/);
+  assert.equal(await note.locator("a").first().getAttribute("href"), "#skills-698");
+  assert.doesNotMatch(await note.innerText(), /Teach the earlier step|Optional practice/);
+  await run(miss + "\tspecific\tnone\tnone");
+  assert.match(await note.innerText(), /Ask for the earlier step/);
+  await run(miss + "\tspecific\thint\tnone");
+  assert.match(await note.innerText(), /another answer after the hint/);
+  await run(later, specific);
+  assert.equal(await note.count(), 0);
+  assert.equal(await list.locator("a").count(), 0);
+  await run(specific.replace("02T","01T"));
+  assert.equal(await note.count(), 0);
+  await run(miss);
+  assert.equal(await note.count(), 0);
+  for (const bad of [later + "\tspecific\tnone\tnone", miss + "\tspecific\thint\tcorrect",
+    miss + "\tgeneral\tnone\tassisted", miss + "\tspecific\tnone", miss + "\tother\tnone\tnone",
+    miss + "\tspecific\tcorrect\t<script>", specific + "\tname"]) {
+    await run(bad);
+    assert.match(await panel.getByRole("status").innerText(), /row 1/);
+    assert.equal(await list.innerText(), "");
+  }
+  await run(specific, miss);
+  assert.match(await panel.getByRole("status").innerText(), /Conflicting/);
+  await page.locator("#im1-review summary").click();
+  await page.locator("#im1-earlier").fill("2026-12-01");
+  await page.locator("#im1-current").fill("2026-12-15");
+  await page.fill("#im1-evidence","IM1\t2026-12-02T00:00:00.000Z\tmodule-1-lesson-5\t1\tgeneral\tsolution\tnone");
+  await page.locator('#im1-review button[type="submit"]').click();
+  assert.match(await page.locator("#im1-list [data-step]").innerText(), /Optional practice.*Find the value inside the absolute value bars/s);
 });

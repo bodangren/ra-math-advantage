@@ -1,6 +1,7 @@
 import { EvidenceRows } from "@math-platform/lesson-renderer/components";
 import { LessonStandards } from "@/components/lesson/LessonStandards";
 import questions from "@/curriculum/questions.json";
+import reviews from "@/curriculum/checkpoint-review.json";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
@@ -13,6 +14,13 @@ const practiceFeedback = {
   correct: "Correct on the first attempt.",
   correct_after_hint: "Correct after a hint.",
   worked: "Both answers were incorrect. The app showed the solution.",
+};
+
+const reportOutcome = {
+  hint: "hint",
+  correct: "correct",
+  correct_after_hint: "assisted",
+  worked: "solution",
 };
 
 export default async function StudentEvidence({
@@ -64,7 +72,31 @@ export default async function StudentEvidence({
         attemptNumber < 1
       )
         return [];
-      return [["IM2", time, lessonSlug, attemptNumber, score].join("\t")];
+      const cells = ["IM2", time, lessonSlug, attemptNumber, score];
+      if (score === 0 && checkpoint.check) {
+        // A student can have a saved general question from before specific checks existed.
+        const guide = reviews[lessonSlug as keyof typeof reviews];
+        const { prompt } = checkpoint.check;
+        const kind =
+          prompt === guide.step.prompt
+            ? "general"
+            : prompt === guide.specific.prompt
+              ? "specific"
+              : undefined;
+        const [step, retry] = checkpoint.practice ?? [];
+        if (
+          kind &&
+          (!step || step.prompt === prompt) &&
+          (!retry || retry.prompt === guide.retry.prompt)
+        ) {
+          cells.push(
+            kind,
+            step ? reportOutcome[step.outcome] : "none",
+            retry ? reportOutcome[retry.outcome] : "none",
+          );
+        }
+      }
+      return [cells.join("\t")];
     },
   );
   return (
@@ -77,6 +109,10 @@ export default async function StudentEvidence({
           <p>
             Select and copy the rows on each relevant page for one student in one class. Use Older
             answers to find more pages. Dates use Coordinated Universal Time (UTC).
+          </p>
+          <p>
+            The date applies only to the checkpoint. Optional practice can include later answers and
+            help. It does not change the grade.
           </p>
           <p>
             In the high school report, open Student progress by strand. Select Review IM2

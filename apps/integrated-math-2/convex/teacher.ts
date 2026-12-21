@@ -199,14 +199,14 @@ export const getStudentEvidence = internalQuery({
             const base = lesson && checkpoint(lesson.slug, phase, sections, activity);
             if (base) {
               const replay = inClass && row.score === 0 ? checkpointPractice(base, row) : undefined;
-              const guide = replay?.guide ?? base;
+              const guide = replay?.guide;
               const practice = replay?.results;
               detail = {
                 lessonSlug: lesson.slug,
                 attemptNumber: row.submissionData.attemptNumber,
                 standards: await lessonStandards(ctx, version._id),
                 retry: row.submissionData.attemptNumber > 1,
-                ...(row.score === 0
+                ...(guide
                   ? {
                       guidance: guide.teacher,
                       ...(practice?.length ? { practice } : {}),
