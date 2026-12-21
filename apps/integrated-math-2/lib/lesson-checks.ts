@@ -259,6 +259,40 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
       },
     },
   ],
+  "module-10-lesson-2": [
+    {
+      title: "Divide powers with the same base",
+      earlierLesson: "Integrated Math 2, Lesson 10.1",
+      entry: {
+        prompt: "For m ≠ 0, simplify 18m⁸ ÷ (3m⁵).",
+        choices: ["6m¹³", "6m³", "15m³", "6/m³"],
+        answer: "6m³",
+        explanation:
+          "Divide 18 by 3 to get 6. Write m⁸ as m⁵ · m³. Cancel the common factor m⁵ to get 6m³.",
+      },
+      step: {
+        prompt: "Write t⁶ · t³ as one power of t.",
+        choices: ["t¹⁸", "t³", "t⁹", "2t⁹"],
+        answer: "t⁹",
+        explanation:
+          "The first power has six factors of t. The second has three. Multiply the powers by adding their exponents. The result is t⁹.",
+      },
+      retry: {
+        prompt: "Which power equals a² · a⁶ for every real a?",
+        choices: ["a⁸", "a⁴", "a¹²", "2a⁸"],
+        answer: "a⁸",
+        explanation:
+          "The bases are the same. Count the factors of a. There are 2 + 6 = 8, so the product is a⁸.",
+      },
+      returnTask: {
+        prompt: "For p ≠ 0, simplify 28p³ ÷ (7p⁵). Use positive exponents.",
+        choices: ["4p²", "4p⁸", "21/p²", "4/p²"],
+        answer: "4/p²",
+        explanation:
+          "Divide 28 by 7 to get 4. Write the denominator power as p³ · p². Cancel p³ from the numerator and denominator. The factor p² stays in the denominator.",
+      },
+    },
+  ],
   "module-11-lesson-2": [
     {
       title: "Multiply a polynomial by a monomial",
@@ -290,6 +324,105 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "−8t⁴ − 6t³ + 12t²",
         explanation:
           "Multiply the coefficients by −2 to get −8, −6 and 12. Add 2 to the exponents 2, 1 and 0. The product is −8t⁴ − 6t³ + 12t².",
+      },
+    },
+    {
+      title: "Solve a polynomial equation by expanding the product",
+      earlierLesson: "This lesson, multiplication by a monomial",
+      entry: {
+        prompt: "Solve x(3x + 4) − 6 = 3x² + 14. What is x?",
+        choices: ["2", "−5", "5", "20"],
+        answer: "5",
+        explanation:
+          "Multiply both terms by x. The equation becomes 3x² + 4x − 6 = 3x² + 14. Subtract 3x² from both sides. Then 4x = 20, so x = 5.",
+      },
+      step: {
+        prompt: "Expand −2t(4t − 5). Which expression gives the product?",
+        choices: ["−8t² + 10t", "−8t² − 10t", "−8t² − 5", "−8t + 10"],
+        answer: "−8t² + 10t",
+        explanation:
+          "Multiply −2t by 4t to get −8t². Multiply −2t by −5 to get 10t. Add the products to get −8t² + 10t.",
+      },
+      retry: {
+        prompt: "Expand 3m(2m + 7). Which expression gives the product?",
+        choices: ["6m² + 7", "6m + 21", "6m² + 21", "6m² + 21m"],
+        answer: "6m² + 21m",
+        explanation:
+          "Distribute 3m to both terms. The first product is 6m². The second product is 3m · 7 = 21m. Add the two products to get 6m² + 21m.",
+      },
+      returnTask: {
+        prompt: "Solve y(4y − 5) + 3 = 4y² + 18. What is y?",
+        choices: ["3", "−3", "−15", "15"],
+        answer: "−3",
+        explanation:
+          "Expand y(4y − 5) to get 4y² − 5y. Subtract 4y² from both sides. Then −5y + 3 = 18, so −5y = 15. Divide by −5 to get y = −3.",
+      },
+    },
+    {
+      title: "Solve for the variable after the squared terms cancel",
+      earlierLesson: "Integrated Math 1, Lesson 2.4",
+      entry: {
+        prompt: "Solve u(2u + 9) − 8 = 2u² + 5u + 16. What is u?",
+        choices: ["6", "2", "−6", "4"],
+        answer: "6",
+        explanation:
+          "Expand the product to get 2u² + 9u. Subtract 2u² from both sides to get 9u − 8 = 5u + 16. Subtract 5u and add 8. Then 4u = 24, so u = 6.",
+      },
+      step: {
+        prompt: "Solve 7a − 9 = 4a + 3. What is a?",
+        choices: ["−2", "4", "12", "−4"],
+        answer: "4",
+        explanation:
+          "Subtract 4a from both sides. Then 3a − 9 = 3. Add 9 to get 3a = 12. Divide by 3 to get a = 4.",
+      },
+      retry: {
+        prompt: "Solve 3b + 5 = 8b + 15. What is b?",
+        choices: ["2", "−4", "−2", "−10"],
+        answer: "−2",
+        explanation:
+          "Subtract 3b from both sides to get 5 = 5b + 15. Subtract 15 to get −10 = 5b. Divide by 5 to get b = −2.",
+      },
+      returnTask: {
+        prompt: "Solve v(5v − 4) + 7 = 5v² + 2v + 31. What is v?",
+        choices: ["4", "−12", "12", "−4"],
+        answer: "−4",
+        explanation:
+          "Expand the product and subtract 5v² from both sides. This gives −4v + 7 = 2v + 31. Subtract 2v and then 7 to get −6v = 24. Divide by −6 to get v = −4.",
+      },
+    },
+  ],
+  "module-11-lesson-6": [
+    {
+      title: "Factor a quadratic trinomial by grouping",
+      earlierLesson: "Integrated Math 2, Lesson 11.5",
+      entry: {
+        prompt:
+          "Split 7x into 9x − 2x. Which factors result when you group the terms of 6x² + 7x − 3?",
+        choices: ["(3x + 1)(2x − 3)", "(3x − 1)(2x + 3)", "(3x + 1)(2x + 3)", "(6x − 1)(x + 3)"],
+        answer: "(3x − 1)(2x + 3)",
+        explanation:
+          "Group the terms as (6x² + 9x) + (−2x − 3). Factor each group to get 3x(2x + 3) − (2x + 3). Factor out 2x + 3 to get (3x − 1)(2x + 3).",
+      },
+      step: {
+        prompt: "Factor the greatest common monomial out of 8t² − 12t. Which product results?",
+        choices: ["4t(2t − 12)", "4t(2 − 3t)", "4t(2t − 3)", "4t(2t + 3)"],
+        answer: "4t(2t − 3)",
+        explanation:
+          "The greatest common factor of 8 and 12 is 4. Both terms also have a factor of t. Remove 4t from each term to get 2t and −3.",
+      },
+      retry: {
+        prompt: "Factor out the common binomial in 5a(a − 2) + 3(a − 2). Which product results?",
+        choices: ["(5a + 3)(a − 2)", "(5a − 3)(a − 2)", "(5a + 3)(a + 2)", "8a(a − 2)"],
+        answer: "(5a + 3)(a − 2)",
+        explanation:
+          "The two terms share the factor a − 2. The remaining factors are 5a and 3. Add them to obtain (5a + 3)(a − 2).",
+      },
+      returnTask: {
+        prompt: "Which product gives the factorization of 6x² − 13x + 5 by grouping?",
+        choices: ["(3x + 5)(2x + 1)", "(3x − 1)(2x − 5)", "(3x − 5)(2x + 1)", "(3x − 5)(2x − 1)"],
+        answer: "(3x − 5)(2x − 1)",
+        explanation:
+          "The coefficients −3 and −10 have sum −13 and product 30. Split the middle term to get 6x² − 3x − 10x + 5. Group the terms to get 3x(2x − 1) − 5(2x − 1). The common binomial gives (3x − 5)(2x − 1).",
       },
     },
   ],

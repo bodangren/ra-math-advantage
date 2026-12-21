@@ -1399,3 +1399,15 @@ test("keep separate IM2 methods visible and limit the evidence for angle formula
     assert.equal(r["Direct Common Core"], "");
   }
 });
+
+test("give a new quadratic on the teacher worksheet after optional grouping practice", () => {
+  const html = readFileSync(
+    new URL("../../../outputs/hs-curriculum-review.html", import.meta.url),
+    "utf8",
+  );
+  const group = html.match(/\n      956: \[([\s\S]*?)\n      \]/)?.[1];
+  assert.ok(group);
+  assert.doesNotMatch(group, /6x² \+ 7x − 3|6x² − 13x \+ 5/);
+  assert.match(group, /12x² − 7x − 10/);
+  assert.match(group, /\(4x − 5\)\(3x \+ 2\)/);
+});

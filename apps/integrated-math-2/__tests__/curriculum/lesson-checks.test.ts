@@ -4,7 +4,7 @@ import questions from "../../curriculum/questions.json";
 import reviews from "../../curriculum/checkpoint-review.json";
 import { lessonChecks } from "../../lib/lesson-checks";
 
-it("places seven different checks and reuses only substitution in the algebra lesson", () => {
+it("places eleven different checks and reuses only substitution in the algebra lesson", () => {
   expect(
     Object.fromEntries(
       Object.entries(lessonChecks).map(([slug, checks]) => [
@@ -19,14 +19,20 @@ it("places seven different checks and reuses only substitution in the algebra le
     "module-9-lesson-5": ["Integrated Math 1, Lesson 7.2"],
     "module-9-lesson-6": ["Integrated Math 1, Lesson 6.5"],
     "module-9-lesson-9": ["Integrated Math 1, Lesson 6.4"],
-    "module-11-lesson-2": ["Integrated Math 1, Lesson 1.4"],
+    "module-10-lesson-2": ["Integrated Math 2, Lesson 10.1"],
+    "module-11-lesson-2": [
+      "Integrated Math 1, Lesson 1.4",
+      "This lesson, multiplication by a monomial",
+      "Integrated Math 1, Lesson 2.4",
+    ],
+    "module-11-lesson-6": ["Integrated Math 2, Lesson 11.5"],
   });
   expect(lessonChecks["module-9-lesson-5"][0]).toBe(lessonChecks["module-9-lesson-4"][1]);
 });
 
 it("gives a fresh earlier check and a new target without repeating a checkpoint or review", () => {
   const checks = new Set(Object.values(lessonChecks).flat());
-  expect(checks.size).toBe(7);
+  expect(checks.size).toBe(11);
   const prompts = new Set([
     ...Object.values(questions).map((question) => question.prompt),
     ...Object.values(reviews).flatMap((review) => [review.step.prompt, review.retry.prompt]),
@@ -98,5 +104,28 @@ it("keeps signed distribution and combining like terms separate from multiplying
     "−3t + 12",
     "−7m − 8",
     "−8t⁴ − 6t³ + 12t²",
+  ]);
+});
+
+it("checks products of powers before returning to a quotient with a larger denominator exponent", () => {
+  const [quotient] = lessonChecks["module-10-lesson-2"];
+  expect(quotient.entry.prompt).toContain("≠ 0");
+  expect(quotient.returnTask.prompt).toContain("≠ 0");
+  expect(answers("module-10-lesson-2")).toEqual(["6m³", "t⁹", "a⁸", "4/p²"]);
+});
+
+it("offers distinct ways to review expansion and solving after the squared terms cancel", () => {
+  const checks = lessonChecks["module-11-lesson-2"];
+  expect(new Set(checks.map((check) => check.title)).size).toBe(3);
+  expect(answers("module-11-lesson-2", 1)).toEqual(["5", "−8t² + 10t", "6m² + 21m", "−3"]);
+  expect(answers("module-11-lesson-2", 2)).toEqual(["6", "4", "−2", "−4"]);
+});
+
+it("uses reverse distribution to factor a quadratic by grouping", () => {
+  expect(answers("module-11-lesson-6")).toEqual([
+    "(3x − 1)(2x + 3)",
+    "4t(2t − 3)",
+    "(5a + 3)(a − 2)",
+    "(3x − 5)(2x − 1)",
   ]);
 });
