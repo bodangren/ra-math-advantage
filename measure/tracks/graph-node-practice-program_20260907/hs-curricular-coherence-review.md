@@ -10,9 +10,19 @@ A student can complete the square correctly and still omit the imaginary unit. T
 
 ## Implementation after the audit
 
-The [student checks](#student-checks-on-21-december) cover the earlier set of 34 links that start in a prior course. Use the teacher worksheet for the new IM2 composition placement. The [IM1 proof revision](#im1-proof-lessons-and-period-counts-on-20-december) supplies missing givens. Use the [teacher guide](#teacher-guide-to-the-35-cross-course-prerequisites) to distinguish checks from approved requirements. The student checks do not change graph status.
+The [student checks](#student-checks-on-21-december) now cover the 35 prerequisite links that start in a prior course. The [inverse check](#im3-inverse-functions-on-21-december) uses the new IM2 composition placement. The [IM1 proof revision](#im1-proof-lessons-and-period-counts-on-20-december) supplies missing givens. Use the [teacher guide](#teacher-guide-to-the-35-cross-course-prerequisites) to distinguish checks from approved requirements. The student checks do not change graph status.
 
 The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `fc15bf4` has 976 skills, 1,151 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
+
+### IM3 inverse functions on 21 December
+
+Open IM3 Lesson 4.2. Under **Optional practice**, select **Verify inverses in both orders**. Ask the student to explain why √(x²) equals |x|. A correct response opens a new problem with a restricted domain. After an error, the [earlier check](../../../apps/integrated-math-3/lib/lesson-checks.ts) asks for both orders of composition. A second error opens a different problem on that step.
+
+In Independent Example 5, a composition error opens the [IM2 Lesson 12.9 check](../../../apps/integrated-math-3/lib/activities/function-review.ts). Ask for each inner value and each final value at 4. If the student can do this, check symbolic substitution in IM3 Lesson 4.1. Check a domain error or a wrong conclusion separately. The return problem uses a pair of inverse functions. Ask the student to justify both identities on their domains. The score alone cannot verify the reasoning.
+
+**Local verification.** The student used direct entry and the earlier step in a disposable class. The scored attempt earned 4/5. The student used a hint and completed the new problem. The teacher saw the original score, the IM2 source, the key and the IM3 follow-up. Reload preserved the score and cleared the optional answers. The teacher cannot use the key as evidence that the student completed the review.
+
+An independent reviewer checked all four questions, the answer choices and both sets of calculations. The IM3 run passed 8,188 tests. Five tests did not run. The IM2, AP Precalculus and shared lesson checks passed 46 tests. Formatting, lint, type checks, builds and Measure Doctor passed in the isolated copy. Verify the school deployment before release. The check leaves placement and mastery unchanged.
 
 ### IM2 checkpoint links on 21 December
 
@@ -504,7 +514,7 @@ Open the assigned lesson in the student account. Select **Optional practice** an
 | Course | Different checks | Different questions | Where to look |
 |---|---:|---:|---|
 | [IM2](../../../apps/integrated-math-2/lib/lesson-checks.ts) | 11 | 44 | Nine lessons. Lessons 9.4 and 9.5 share a substitution check. Lesson 11.2 includes three checks. |
-| [IM3](../../../apps/integrated-math-3/lib/lesson-checks.ts) | 14 | 56 | Ten first lessons. Lessons 1.1, 4.3, 4.5 and 8.1 have two checks each. |
+| [IM3](../../../apps/integrated-math-3/lib/lesson-checks.ts) | 15 | 60 | Eleven first lessons. Lessons 1.1, 4.3, 4.5 and 8.1 have two checks each. |
 | [AP Precalculus](../../../apps/pre-calculus/lib/lesson-checks.ts) | 12 | 48 | Eleven topics. Topic 1.5 separates real zeros from the least degree. |
 
 Lesson 11.2 uses one distribution check for two links from IM1. Use it to check multiplication by a monomial. Require separate work for multiplication of binomials. The other checks distinguish expansion from the linear equation after cancellation. Lesson 10.2 uses multiplication to check a quotient. Lesson 11.6 checks extraction of a common factor before grouping.

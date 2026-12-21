@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   The [IM3 inverse check](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im3-inverse-functions-on-21-december) connects IM2 Lesson 12.9 to IM3 Lesson 4.2. The student and teacher checks passed locally. Only five of the 35 prerequisites across courses have a review decision.
    The [IM2 review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im2-checkpoint-links-on-21-december) connects 28 optional checks and one composition placement. Verify the method before assigning earlier work.
    The [transfer checks](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#observation-order-and-credit-on-21-december) exclude older scores after a dated failure on a reviewed equivalent skill. School identities and approved matches remain open.
    The [teacher worksheets](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#direct-entry-and-confirmation-on-21-december) give 180 skills separate entry and return problems. Use the second problem only once.

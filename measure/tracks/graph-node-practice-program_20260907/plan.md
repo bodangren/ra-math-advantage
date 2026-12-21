@@ -298,6 +298,7 @@ This is in-scope implementation. Use the existing graph repair plans as detailed
   - [x] Resolve skill scope, prerequisite direction and the three practice modes. Test direct entry and error diagnosis before adaptive use. Keep the current pilot restrictions.
   Earlier Unit 1 source reviews are in `e3cc8eec` and `3e20e0d0`. The 33 task records do not grant individual mastery. The separate catalog approval remains open.
 - [~] Task 3.6: Verify graph corrections through actual learning decisions.
+  - [x] Connect IM3 Lesson 4.2 to composition in IM2 Lesson 12.9. Verify direct entry, both orders, the domains and the return problem. Check the saved score and teacher key. See [inverse functions](./hs-curricular-coherence-review.md#im3-inverse-functions-on-21-december) and `d48faf6ea`.
   - [x] Prevent an older success or future score from authorizing cross-course credit after a scored error. Verify both input orders and conflicting dates in the shared engine. See `36701eb4d`.
   - [x] Give each of the 153 worksheet targets a different direct entry problem. Offer the return task alone for confirmation. Check teacher keys, print views, next steps and credit limits. See `152c41426`.
   - [x] Match the IM2 checks for factoring and composition to the tested operations. Reuse the composition skill in IM2 Lesson 12.9 and IM3 Lesson 4.1. Keep the school objective and the additional standard separate. See graph `fc15bf4` and report `6d78a134c`.
