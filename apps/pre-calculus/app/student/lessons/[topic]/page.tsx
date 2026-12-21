@@ -100,6 +100,9 @@ export default async function LessonPage({ params }: { params: Promise<{ topic: 
       <Link href="/student/lessons" className="underline">
         All lessons
       </Link>
+      <Link href="/student/lessons?view=history" className="ml-4 underline">
+        My written work
+      </Link>
       <h1 className="mt-6">
         {topic} {lesson.title}
       </h1>

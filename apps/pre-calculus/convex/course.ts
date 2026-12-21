@@ -1,4 +1,8 @@
-import { paginationOptsValidator } from "convex/server";
+import {
+  paginationOptsValidator,
+  paginationResultValidator,
+  type PaginationOptions,
+} from "convex/server";
 import { v } from "convex/values";
 import {
   internalQuery,
@@ -493,6 +497,117 @@ async function requireResponseAccess(
   throw new Error("Forbidden");
 }
 
+const writtenResponse = v.object({
+  _id: v.id("lesson_responses"),
+  createdAt: v.number(),
+  gradedAt: v.optional(v.number()),
+  response: v.string(),
+  lessonTitle: v.string(),
+  topic: v.union(v.string(), v.null()),
+  phaseTitle: v.string(),
+  version: v.union(v.number(), v.null()),
+  prompts: v.array(v.string()),
+  score: v.optional(v.number()),
+  maxScore: v.optional(v.number()),
+  feedback: v.optional(v.string()),
+});
+
+async function responsePage(
+  ctx: QueryCtx,
+  learnerId: Id<"profiles">,
+  paginationOpts: PaginationOptions,
+) {
+  if (
+    !Number.isInteger(paginationOpts.numItems) ||
+    paginationOpts.numItems < 1 ||
+    paginationOpts.numItems > 10 ||
+    paginationOpts.endCursor != null
+  )
+    throw new Error("Invalid page");
+  return ctx.db
+    .query("lesson_responses")
+    .withIndex("by_learner", (q) => q.eq("learnerId", learnerId))
+    .order("desc")
+    .paginate(paginationOpts);
+}
+
+// The phase ID belongs to the submitted edition. Never substitute the latest question.
+async function responseSource(ctx: QueryCtx, row: Doc<"lesson_responses">) {
+  const phase = await ctx.db.get("phase_versions", row.phaseId);
+  const version = phase ? await ctx.db.get("lesson_versions", phase.lessonVersionId) : null;
+  const lesson = version ? await ctx.db.get("lessons", version.lessonId) : null;
+  const sections = await ctx.db
+    .query("phase_sections")
+    .withIndex("by_phase_version_and_sequence", (q) => q.eq("phaseVersionId", row.phaseId))
+    .take(50);
+  return {
+    phase,
+    version,
+    lesson,
+    sections,
+    work: {
+      _id: row._id,
+      createdAt: row.createdAt,
+      gradedAt: row.gradedAt,
+      response: row.response,
+      lessonTitle: version?.title ?? "Lesson",
+      topic: lesson ? `${lesson.unitNumber}.${lesson.orderIndex}` : null,
+      phaseTitle: phase?.title ?? "Lesson phase",
+      version: version?.version ?? null,
+      prompts: sections.flatMap((section) =>
+        section.sectionType === "text" &&
+        typeof section.content?.markdown === "string" &&
+        section.content.markdown.trim()
+          ? [section.content.markdown as string]
+          : [],
+      ),
+      score: row.score,
+      maxScore: row.maxScore,
+      feedback: row.feedback,
+    },
+  };
+}
+
+export const getStudentResponses = internalQuery({
+  args: { learnerId: v.id("profiles"), paginationOpts: paginationOptsValidator },
+  returns: paginationResultValidator(writtenResponse.extend({ current: v.boolean() })),
+  handler: async (ctx, { learnerId, paginationOpts }) => {
+    const learner = await requireRole(ctx, learnerId, "student");
+    const credential = await ctx.db
+      .query("auth_credentials")
+      .withIndex("by_profile", (q) => q.eq("profileId", learnerId))
+      .unique();
+    if (!hasActiveCredential(learner, credential)) throw new Error("Forbidden");
+    const result = await responsePage(ctx, learnerId, paginationOpts);
+    return {
+      ...result,
+      page: await Promise.all(
+        result.page.map(async (row) => {
+          const { version, lesson, work } = await responseSource(ctx, row);
+          if (
+            !lesson ||
+            !version ||
+            (version.status !== "published" && version.status !== "archived")
+          )
+            return {
+              ...work,
+              topic: null,
+              lessonTitle: "Lesson",
+              phaseTitle: "Lesson phase",
+              version: null,
+              prompts: [],
+              current: false,
+            };
+          const current =
+            version.status === "published" &&
+            (await publishedVersion(ctx, lesson._id))?._id === version._id;
+          return { ...work, current };
+        }),
+      ),
+    };
+  },
+});
+
 export const getTeacherResponses = internalQuery({
   args: {
     teacherId: v.id("profiles"),
@@ -505,19 +620,7 @@ export const getTeacherResponses = internalQuery({
     isDone: v.boolean(),
     continueCursor: v.string(),
     page: v.array(
-      v.object({
-        _id: v.id("lesson_responses"),
-        createdAt: v.number(),
-        gradedAt: v.optional(v.number()),
-        response: v.string(),
-        lessonTitle: v.string(),
-        topic: v.union(v.string(), v.null()),
-        phaseTitle: v.string(),
-        version: v.union(v.number(), v.null()),
-        prompts: v.array(v.string()),
-        score: v.optional(v.number()),
-        maxScore: v.optional(v.number()),
-        feedback: v.optional(v.string()),
+      writtenResponse.extend({
         canReviewRationalZeros: v.optional(v.boolean()),
         canReviewWritten: v.optional(v.boolean()),
         writtenReview: v.optional(v.string()),
@@ -527,18 +630,7 @@ export const getTeacherResponses = internalQuery({
   }),
   handler: async (ctx, { teacherId, learnerId, paginationOpts }) => {
     const learner = await requireResponseAccess(ctx, teacherId, learnerId);
-    if (
-      !Number.isInteger(paginationOpts.numItems) ||
-      paginationOpts.numItems < 1 ||
-      paginationOpts.numItems > 10 ||
-      paginationOpts.endCursor != null
-    )
-      throw new Error("Invalid page");
-    const { page, continueCursor, isDone } = await ctx.db
-      .query("lesson_responses")
-      .withIndex("by_learner", (q) => q.eq("learnerId", learnerId))
-      .order("desc")
-      .paginate(paginationOpts);
+    const { page, continueCursor, isDone } = await responsePage(ctx, learnerId, paginationOpts);
     const reviewPhase = await currentRationalPhase(ctx);
     // The newest response for this phase can be on a different page.
     const newestReview =
@@ -558,32 +650,9 @@ export const getTeacherResponses = internalQuery({
       isDone,
       page: await Promise.all(
         page.map(async (row) => {
-          const phase = await ctx.db.get("phase_versions", row.phaseId);
-          const version = phase ? await ctx.db.get("lesson_versions", phase.lessonVersionId) : null;
-          const lesson = version ? await ctx.db.get("lessons", version.lessonId) : null;
-          const sections = await ctx.db
-            .query("phase_sections")
-            .withIndex("by_phase_version_and_sequence", (q) => q.eq("phaseVersionId", row.phaseId))
-            .take(50);
+          const { phase, version, lesson, sections, work } = await responseSource(ctx, row);
           return {
-            _id: row._id,
-            createdAt: row.createdAt,
-            gradedAt: row.gradedAt,
-            response: row.response,
-            lessonTitle: version?.title ?? "Lesson",
-            topic: lesson ? `${lesson.unitNumber}.${lesson.orderIndex}` : null,
-            phaseTitle: phase?.title ?? "Lesson phase",
-            version: version?.version ?? null,
-            prompts: sections.flatMap((section) =>
-              section.sectionType === "text" &&
-              typeof section.content?.markdown === "string" &&
-              section.content.markdown.trim()
-                ? [section.content.markdown as string]
-                : [],
-            ),
-            score: row.score,
-            maxScore: row.maxScore,
-            feedback: row.feedback,
+            ...work,
             ...((await currentWrittenWork(ctx, row, phase, version, lesson, sections)) && {
               canReviewWritten: true,
               writtenReview: row.writtenReview,

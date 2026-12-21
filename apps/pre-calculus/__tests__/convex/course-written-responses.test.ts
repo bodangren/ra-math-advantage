@@ -1,5 +1,11 @@
 import { expect, it, vi } from "vitest";
-import { getLesson, getTeacherResponses, gradeResponse, saveResponse } from "@/convex/course";
+import {
+  getLesson,
+  getStudentResponses,
+  getTeacherResponses,
+  gradeResponse,
+  saveResponse,
+} from "@/convex/course";
 import { topic11Db } from "./topic11Db";
 
 function handler<T>(fn: object) {
@@ -214,3 +220,113 @@ it.each(["withdrawn", "archived", "other teacher", "student", "disabled", "other
     expect(rows.lesson_responses![0]).not.toHaveProperty("score");
   },
 );
+
+it("keeps the student's older work visible after an edition change without new credit or review actions", async () => {
+  const { rows, ctx, save, grade } = fixture();
+  const old = await save();
+  rows.lesson_versions![0]!.status = "archived";
+  rows.lesson_versions!.push({
+    _id: "next",
+    lessonId: "lesson",
+    version: 3,
+    title: "New",
+    status: "published",
+  });
+  rows.phase_versions!.push({
+    _id: "newphase",
+    lessonVersionId: "next",
+    phaseNumber: 6,
+    title: "Independent Practice",
+  });
+  rows.phase_sections!.push({
+    _id: "newq",
+    phaseVersionId: "newphase",
+    sectionType: "text",
+    sequenceOrder: 1,
+    content: { markdown: "New question." },
+  });
+  await grade(old, 0);
+  Object.assign(rows.lesson_responses![0]!, {
+    writtenReview: "old suggestion",
+    rationalReview: "zeros",
+  });
+  for (let i = 0; i < 11; i++)
+    rows.lesson_responses!.push({
+      _id: "new" + i,
+      learnerId: "student",
+      phaseId: "newphase",
+      response: "Revised " + i,
+      createdAt: 123,
+    });
+  rows.lesson_responses!.push({
+    _id: "other",
+    learnerId: "someone-else",
+    phaseId: "phase",
+    response: "Private",
+    createdAt: 1,
+  });
+  const before = JSON.stringify(rows);
+  const page = (cursor: string | null) =>
+    handler<{ page: object[]; isDone: boolean; continueCursor: string }>(getStudentResponses)(ctx, {
+      learnerId: "student",
+      paginationOpts: { cursor, numItems: 10 },
+    });
+  const first = await page(null);
+  expect(first.page).toHaveLength(10);
+  expect(first.page[0]).toMatchObject({
+    response: "Revised 10",
+    version: 3,
+    prompts: ["New question."],
+    current: true,
+  });
+  const last = await page(first.continueCursor);
+  expect(last.isDone).toBe(true);
+  expect(last.page).toHaveLength(2);
+  expect(last.page[1]).toEqual({
+    _id: old,
+    createdAt: expect.any(Number),
+    gradedAt: expect.any(Number),
+    topic: "1.1",
+    lessonTitle: "First lesson",
+    phaseTitle: "Independent practice",
+    version: 2,
+    current: false,
+    prompts: ["Find the slope.", "Explain the units."],
+    response: "4 m/s",
+    score: 0,
+    maxScore: 3,
+    feedback: "Check the units.",
+  });
+  expect(JSON.stringify(rows)).toBe(before);
+});
+
+it("limits response history to an active student and a bounded page", async () => {
+  const { ctx, rows } = fixture();
+  const read = (learnerId: string, numItems = 10) =>
+    handler(getStudentResponses)(ctx, { learnerId, paginationOpts: { cursor: null, numItems } });
+  await expect(read("teacher")).rejects.toThrow("Forbidden");
+  await expect(read("missing")).rejects.toThrow("Forbidden");
+  for (const n of [0, 11, 1.5]) await expect(read("student", n)).rejects.toThrow("Invalid page");
+  rows.auth_credentials![1]!.isActive = false;
+  await expect(read("student")).rejects.toThrow("Forbidden");
+});
+
+it("does not substitute a new or unpublished question for missing historical content", async () => {
+  const { rows, ctx, save } = fixture();
+  await save();
+  rows.lesson_versions![0]!.status = "draft";
+  const read = () =>
+    handler<{ page: object[] }>(getStudentResponses)(ctx, {
+      learnerId: "student",
+      paginationOpts: { cursor: null, numItems: 10 },
+    });
+  expect((await read()).page[0]).toMatchObject({ prompts: [], response: "4 m/s", current: false });
+  rows.phase_versions = [];
+  expect((await read()).page[0]).toMatchObject({
+    prompts: [],
+    response: "4 m/s",
+    current: false,
+    topic: null,
+    version: null,
+  });
+});
