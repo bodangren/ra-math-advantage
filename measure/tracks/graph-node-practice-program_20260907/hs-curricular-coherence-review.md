@@ -14,6 +14,33 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `f645646` has 976 skills, 1,155 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
+### AP classroom confirmation on 22 December
+
+**Current use**
+
+The 17 dashboard skills in Topics 1.1 through 1.6 are available for practice. The separate Topic 1.1 interval lesson keeps its own confirmation procedure. A student can review a worked example, submit a practice answer and check a missed step. A saved review records only the student's action. The student sees **Practice only** even if an earlier introduction exists. The teacher sees **Practice only. Curriculum approval is pending.** in **Practice results**.
+
+**Teacher procedure after approval**
+
+1. Open the student's **Practice results**. Check the skill, topic and date of the review.
+2. Check that you taught this skill to this student. Select the class where you taught the skill.
+3. Select **Confirm classroom introduction**. If the reply fails, try again. A repeat confirmation keeps the first confirmation date.
+4. Ask the student to complete new Independent work. Check any prerequisite that the app identifies. Confirmation cannot change a previous score or award mastery.
+
+The [server check](../../../apps/pre-calculus/convex/dashboardIntroduction.ts) requires active accounts in the same school. The teacher must teach the class. The student must have an active enrollment. The enrollment and assignment must start no later than the review. The current published lesson must contain the exact approved example in its Worked phase. The server checks the activity, content, attempt, student review and dates again when the teacher confirms. The [teacher action](../../../apps/pre-calculus/convex/learningEvidence.ts) takes effect at confirmation. It cannot schedule a review or transfer credit.
+
+**Local verification**
+
+- The [lesson checks](../../../apps/pre-calculus/__tests__/convex/seed/dashboard-publication.test.ts) found all 17 examples in the activity list. All 17 skill records and blueprints are drafts. None of the examples has activity approval or a link in the Worked phase. With approvals simulated in memory, each example still required its own link. Adding that link in the test made each example available for teacher confirmation.
+- The [teacher test](../../../apps/pre-calculus/__tests__/convex/topic11-trusted-teacher-flow.test.ts) used the physical context example in Topic 1.1. It verified the time of the decision, the repeat request and the separate interval skill. The tests rejected duplicate sources, invalid dates, graded reviews and incorrect assignments.
+- In a signed-in local Chrome session, a demo student saved 17 reviews and completed both forms of all 17 Independent exercises. The teacher saw 17 draft notices and all 17 second scores. The app gave no option to confirm a draft. Form B had 42 correct parts. The browser reported no exceptions.
+- The isolated AP suite passed 7,233 tests. One source inventory test skipped the file check because the local Passwater files were absent. The focused server tests passed 120 checks. Formatting, lint, type checks, builds and Measure Doctor passed.
+- Six [teacher report tests](./hs-report.test.mjs) passed. They checked the AP review directions, the temporary student key, shared skills and dated comparisons for all 12 Integrated Math MAP Growth areas. The tests used numeric examples. They do not establish a correlation for students at the school.
+
+**Before school use**
+
+Review and approve the curriculum and activities. Link the approved examples to the assigned lessons. Ask students to review the published examples. Verify confirmation with the school accounts. Check the second questions separately before using them for mastery. No approval, publication or school deployment occurred during these checks.
+
 ### Second AP Independent questions on 22 December
 
 **Student steps**
@@ -43,7 +70,7 @@ The [form selection rule](../../../apps/pre-calculus/lib/practice/independent-fo
 
 **Release limits**
 
-All 18 skills now have a second practice question. The two forms share the same skill and activity. Separate approval and evidence for a second problem family are still required for automatic mastery. Verify teacher confirmation for the other 17 skills and test the school deployment before activation.
+All 18 skills now have a second practice question. The two forms share the same skill and activity. Separate approval and evidence for a second problem family are still required for automatic mastery. Use the [classroom checks](#ap-classroom-confirmation-on-22-december) before school activation.
 
 ### AP dashboard evidence on 22 December
 
@@ -72,7 +99,7 @@ The Guided exercises have 45 scored parts. The Independent exercises have 45 sco
 
 The AP suite passed 7,033 tests. The local source inventory skipped one check because the three Passwater files were unavailable. The AP and repository builds, formatting, lint, type checks and Measure Doctor passed.
 
-**Before activation.** Review each second question for suitability as separate evidence. Check the teacher confirmation path for the other 17 skills. Verify content approval and the school deployment. Keep the current exercises available for practice only.
+**Before activation.** Review each second question for suitability as separate evidence. Verify the [teacher confirmation path](#ap-classroom-confirmation-on-22-december) at school after publication. Verify content approval and the school deployment. Keep the current exercises available for practice only.
 
 ### Keeping the original grade after help on 22 December
 
