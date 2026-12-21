@@ -202,14 +202,18 @@ export function consistentLessonGrade(
   );
 }
 
-// A later error can follow from the first incorrect step. Offer one check.
+function writtenStep([source, prompt, answer, wrongA, wrongB, hint, explanation]: StepCheck) {
+  return { source, prompt, choices: [answer, wrongA, wrongB].sort(), answer, hint, explanation };
+}
+
+// One missed step can affect later answers. Keep later checks optional.
 // Never infer a failure from an absent grade or write mastery from a review.
 export function lessonReview(
   stableActivityId: string | undefined,
   data: Doc<"activity_submissions">["submissionData"],
   score: number | undefined,
   maxScore: number | undefined,
-): Pick<LessonPracticeReceipt, "review" | "writtenReview"> | undefined {
+): Pick<LessonPracticeReceipt, "review" | "otherReviews" | "writtenReview"> | undefined {
   if (!stableActivityId) return;
   const match = /^math\.im3\.lesson\.(\d+\.\d+)\.example-([1-9]\d*)\.independent$/.exec(
     stableActivityId,
@@ -236,8 +240,11 @@ export function lessonReview(
   const grades = new Map(data.parts.map(({ partId, isCorrect }) => [partId, isCorrect]));
   if (assigned && checks) {
     if (checks.length !== maxScore || checks.some(([part]) => !grades.has(part))) return;
-    const review = checks.find(([part]) => grades.get(part) === false)?.[1];
-    return review ? { review } : undefined;
+    const [review, ...otherReviews] = new Set(
+      checks.filter(([part]) => grades.get(part) === false).map(([, step]) => step),
+    );
+    if (!review) return;
+    return otherReviews.length ? { review, otherReviews } : { review };
   }
 
   // A missed field identifies work to inspect. The paper task checks one component
@@ -245,21 +252,23 @@ export function lessonReview(
   if (!Object.hasOwn(written, key)) return;
   const rubric = gradeLesson11Practice(practice, {}, true);
   if (rubric.length !== maxScore || rubric.some((p) => !grades.has(p.partId))) return;
-  const missed = rubric.find((p) => grades.get(p.partId) === false);
+  const [missed, ...later] = rubric.filter((p) => grades.get(p.partId) === false);
   if (!missed) return;
-  const step =
-    practice.fields.find((f) => f.id === missed.partId)?.label ?? extraLabels[missed.partId];
+  const label = (id: string) => practice.fields.find((f) => f.id === id)?.label ?? extraLabels[id];
+  const step = label(missed.partId);
   if (!step) return;
   const [question, explanation, problem, solution] = written[key as keyof typeof written];
   const task = { partId: missed.partId, step, question, explanation, problem, solution };
   const probe = assigned && paperChecks[key]?.[missed.partId];
   if (!probe) return { writtenReview: task };
-  const [source, prompt, answer, wrongA, wrongB, hint, reason] = probe;
-  const choices = [answer, wrongA, wrongB].sort();
-  return {
-    writtenReview: {
-      ...task,
-      check: { source, prompt, choices, answer, hint, explanation: reason },
-    },
-  };
+  const check = writtenStep(probe);
+  const prompts = new Set([check.prompt]);
+  const otherChecks = later.flatMap(({ partId }) => {
+    const next = paperChecks[key][partId];
+    const step = label(partId);
+    if (!step || !next || prompts.has(next[1])) return [];
+    prompts.add(next[1]);
+    return [{ partId, step, check: writtenStep(next) }];
+  });
+  return { writtenReview: { ...task, check, ...(otherChecks.length ? { otherChecks } : {}) } };
 }

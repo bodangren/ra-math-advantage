@@ -32,6 +32,7 @@ it("selects a short check for each scored field on every assigned paper review",
       ]),
     );
     // Exercise each possible error position independently of the order in storage.
+    const distinct = new Map<string, string>();
     for (const missed of rubric) {
       const parts = rubric
         .map(({ partId }) => ({
@@ -57,6 +58,8 @@ it("selects a short check for each scored field on every assigned paper review",
         missing.push(name);
         continue;
       }
+      expect(receipt.otherChecks, name).toBeUndefined();
+      if (!distinct.has(check.prompt)) distinct.set(check.prompt, missed.partId);
       expect(receipt.partId, name).toBe(missed.partId);
       expect(receipt.problem, name).toBe(written[key as keyof typeof written][2]);
       expect(check.source, name).toMatch(/^(?:IM[123] Lesson \d+\.\d+|Entry skill|Current step)$/);
@@ -71,7 +74,87 @@ it("selects a short check for each scored field on every assigned paper review",
         expect(text.trim(), name).not.toBe("");
       expect(check.prompt, name).not.toBe(receipt.problem);
     }
+    const allMissed = {
+      contractVersion: "practice.v1",
+      status: "graded",
+      mode: "independent_practice",
+      answers,
+      parts: rubric
+        .map(({ partId }) => ({
+          partId,
+          rawAnswer: answers[partId],
+          isCorrect: false,
+          score: 0,
+          maxScore: 1,
+        }))
+        .reverse(),
+    } as Parameters<typeof lessonReview>[1];
+    const review = lessonReview(stable, allMissed, 0, rubric.length)?.writtenReview;
+    expect([review?.partId, ...(review?.otherChecks ?? []).map((p) => p.partId)], key).toEqual([
+      ...distinct.values(),
+    ]);
+    expect(
+      [review?.check?.prompt, ...(review?.otherChecks ?? []).map((p) => p.check.prompt)],
+      key,
+    ).toEqual([...distinct.keys()]);
   }
   expect({ tasks, fields }).toEqual({ tasks: 172, fields: 1354 });
   expect(missing.slice(0, 10), missing.length + " uncovered fields").toEqual([]);
+});
+
+function reviewErrors(key: string, errors: string[]) {
+  const [lesson, example] = key.split("-");
+  const practice = AUTHORED_LESSON_EXAMPLES[lesson].find(
+    (e) => e.number === Number(example),
+  )!.independent;
+  const rubric = gradeLesson11Practice(practice, {}, true);
+  const parts = rubric
+    .map(({ partId }) => ({
+      partId,
+      rawAnswer: "response",
+      isCorrect: !errors.includes(partId),
+      score: Number(!errors.includes(partId)),
+      maxScore: 1,
+    }))
+    .reverse();
+  const data = {
+    contractVersion: "practice.v1",
+    status: "graded",
+    mode: "independent_practice",
+    answers: Object.fromEntries(parts.map((p) => [p.partId, p.rawAnswer])),
+    parts,
+  } as Parameters<typeof lessonReview>[1];
+  return lessonReview(
+    "math.im3.lesson." + lesson + ".example-" + example + ".independent",
+    data,
+    parts.length - errors.length,
+    parts.length,
+  );
+}
+
+it("suggests distinct operations in dependency order and skips correct steps", () => {
+  expect(
+    reviewErrors("1.5-8", ["negative-branch", "positive-branch", "square-term", "radicand"]),
+  ).toEqual({ review: "constant", otherReviews: ["imaginary", "branches"] });
+  expect(reviewErrors("1.5-8", ["negative-branch", "positive-branch"])).toEqual({
+    review: "branches",
+  });
+  expect(reviewErrors("1.5-8", ["radicand"])).toEqual({ review: "imaginary" });
+  expect(reviewErrors("1.5-8", [])).toBeUndefined();
+});
+
+it("uses the first missed field for each written question", () => {
+  const review = reviewErrors("8.4-2", [
+    "independent-fresh-expected-value",
+    "independent-fresh-p20",
+    "independent-fresh-p1",
+  ])?.writtenReview;
+  expect(review?.partId).toBe("independent-fresh-p1");
+  expect(review?.otherChecks).toEqual([
+    {
+      partId: "independent-fresh-expected-value",
+      step: expect.any(String),
+      check: expect.objectContaining({ prompt: expect.any(String) }),
+    },
+  ]);
 });

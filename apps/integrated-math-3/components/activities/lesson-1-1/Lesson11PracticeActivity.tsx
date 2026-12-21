@@ -1738,6 +1738,7 @@ export function Lesson11PracticeActivity({
         <LessonPracticeReview
           key={`${activityId}:${receipt.review}`}
           step={receipt.review}
+          otherReviews={receipt.otherReviews}
           parts={receipt.parts}
         />
       )}

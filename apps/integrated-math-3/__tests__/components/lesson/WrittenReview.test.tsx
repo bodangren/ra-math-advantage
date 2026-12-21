@@ -59,3 +59,56 @@ it("keeps teacher answers folded and leaves older paper checks available", () =>
   expect(screen.getByText(task.question)).toBeVisible();
   expect(screen.queryByText(task.check.prompt)).toBeNull();
 });
+
+const later = {
+  partId: "roots",
+  step: "Both roots",
+  check: {
+    source: "IM2 Lesson 12.5",
+    prompt: "Which values of x satisfy x² = 4?",
+    choices: ["2", "−2", "−2 and 2"],
+    answer: "−2 and 2",
+    hint: "Try both signs.",
+    explanation: "Both −2 and 2 have a square of 4.",
+  },
+};
+const several = { ...task, otherChecks: [later] };
+const summary = "Check another step · Both roots";
+
+it("waits for the first result and keeps the next check optional with its own hint", () => {
+  const { rerender } = render(<WrittenReview task={several} />);
+  expect(screen.queryByText(summary)).toBeNull();
+  pick("6");
+  expect(screen.queryByText(summary)).toBeNull();
+  pick("−9");
+  expect(screen.getByText(/One error can affect later answers/)).toBeVisible();
+  expect(screen.getByText(later.check.prompt)).not.toBeVisible();
+  fireEvent.click(screen.getByText(summary));
+  expect(screen.getByText(later.check.prompt)).toBeVisible();
+  expect(screen.queryByText(later.check.explanation)).toBeNull();
+  pick("2");
+  expect(screen.getByText(later.check.hint)).toBeVisible();
+  expect(screen.queryByText(later.check.explanation)).toBeNull();
+  pick("−2 and 2");
+  expect(screen.getByText(later.check.explanation)).toBeVisible();
+  expect(screen.getByText(task.check.explanation)).toBeVisible();
+  expect(screen.getByText(task.problem)).toBeVisible();
+  rerender(<WrittenReview task={{ ...several, partId: "another" }} />);
+  expect(screen.queryByText(summary)).toBeNull();
+  pick("9");
+  fireEvent.click(screen.getByText(summary));
+  expect(screen.queryByText(later.check.explanation)).toBeNull();
+  expect(screen.getByRole("radio", { name: "2" })).toBeEnabled();
+});
+
+it("lets the teacher inspect other missed steps without revealing the answer", () => {
+  render(<WrittenReview teacher task={several} />);
+  expect(screen.getByText(/Check another step only if the student still needs help/)).toBeVisible();
+  fireEvent.click(screen.getByText(summary));
+  expect(screen.getByText(later.check.prompt)).toBeVisible();
+  expect(screen.queryByRole("radio")).toBeNull();
+  expect(screen.getByText(later.check.explanation)).not.toBeVisible();
+  fireEvent.click(screen.getAllByText("Show the check and answer")[1]);
+  expect(screen.getByText(later.check.explanation)).toBeVisible();
+  expect(screen.getByText(task.check.explanation)).not.toBeVisible();
+});

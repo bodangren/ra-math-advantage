@@ -164,17 +164,21 @@ export interface SubmitActivityInput {
   knownMaxScore?: number;
 }
 
+interface WrittenStepCheck {
+  source: string;
+  prompt: string;
+  choices: string[];
+  answer: string;
+  hint: string;
+  explanation: string;
+}
+
 export interface LessonPracticeReceipt {
   review?: keyof typeof reviewChecks;
+  otherReviews?: (keyof typeof reviewChecks)[];
   writtenReview?: {
-    check?: {
-      source: string;
-      prompt: string;
-      choices: string[];
-      answer: string;
-      hint: string;
-      explanation: string;
-    };
+    check?: WrittenStepCheck;
+    otherChecks?: { partId: string; step: string; check: WrittenStepCheck }[];
     partId: string;
     step: string;
     question: string;

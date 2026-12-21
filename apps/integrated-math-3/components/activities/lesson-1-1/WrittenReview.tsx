@@ -2,10 +2,19 @@
 import { useId, useState } from "react";
 import type { LessonPracticeReceipt } from "@/lib/activities/submission";
 
-type Check = NonNullable<NonNullable<LessonPracticeReceipt["writtenReview"]>["check"]>;
+type Task = NonNullable<LessonPracticeReceipt["writtenReview"]>;
+type Check = NonNullable<Task["check"]>;
 
 // These questions are optional. A response here cannot modify the submitted work.
-function ShortCheck({ check, teacher }: { check: Check; teacher?: boolean }) {
+function ShortCheck({
+  check,
+  teacher,
+  otherChecks,
+}: {
+  check: Check;
+  teacher?: boolean;
+  otherChecks?: Task["otherChecks"];
+}) {
   const name = useId();
   const [choice, setChoice] = useState("");
   const [miss, setMiss] = useState("");
@@ -87,17 +96,29 @@ function ShortCheck({ check, teacher }: { check: Check; teacher?: boolean }) {
           </div>
         </>
       )}
+      {(teacher || result) && !!otherChecks?.length && (
+        <>
+          <p>
+            One error can affect later answers.{" "}
+            {teacher
+              ? "Check another step only if the student still needs help."
+              : "Check another step only if you still need help."}
+          </p>
+          {otherChecks.map(({ partId, step, check: next }) => (
+            <details key={partId + next.prompt}>
+              <summary className="cursor-pointer font-medium text-primary">
+                Check another step · {step}
+              </summary>
+              <ShortCheck check={next} teacher={teacher} />
+            </details>
+          ))}
+        </>
+      )}
     </div>
   );
 }
 
-export function WrittenReview({
-  task,
-  teacher,
-}: {
-  task: NonNullable<LessonPracticeReceipt["writtenReview"]>;
-  teacher?: boolean;
-}) {
+export function WrittenReview({ task, teacher }: { task: Task; teacher?: boolean }) {
   return (
     <section
       aria-label="Written review"
@@ -113,7 +134,12 @@ export function WrittenReview({
         This review does not change the score.
       </p>
       {task.check && (
-        <ShortCheck key={task.partId + task.check.prompt} check={task.check} teacher={teacher} />
+        <ShortCheck
+          key={task.partId + task.check.prompt + task.problem + (teacher ? "teacher" : "student")}
+          check={task.check}
+          teacher={teacher}
+          otherChecks={task.otherChecks}
+        />
       )}
       <p className="font-semibold">{task.check ? "Practice on paper" : "Check one step"}</p>
       <p>{task.question}</p>

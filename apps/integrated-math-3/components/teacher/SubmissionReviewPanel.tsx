@@ -2,6 +2,7 @@
 
 import type { LessonPracticeReceipt } from "@/lib/activities/submission";
 import { WrittenReview } from "@/components/activities/lesson-1-1/WrittenReview";
+import { OtherReviewSteps } from "./OtherReviewSteps";
 import { teacherReview } from "@/lib/activities/lesson-review";
 import { useState } from "react";
 import { WrittenPracticeResponses } from "@/components/teacher/WrittenPracticeResponses";
@@ -28,7 +29,10 @@ function displayAnswer(partId: string, answer: unknown) {
 }
 
 interface SubmissionReviewPanelProps {
-  evidence: (SubmissionEvidence & Pick<LessonPracticeReceipt, "review" | "writtenReview">) | null;
+  evidence:
+    | (SubmissionEvidence &
+        Pick<LessonPracticeReceipt, "review" | "otherReviews" | "writtenReview">)
+    | null;
   errorSummary: DeterministicErrorSummary | null;
   onOpenReview?: (evidence: SubmissionEvidence) => void;
   isOpen?: boolean;
@@ -92,6 +96,7 @@ export function SubmissionReviewPanel({
               <div className="rounded-lg border p-3">
                 <h5 className="font-medium">Suggested prerequisite check</h5>
                 <p>{teacherReview(evidence.review)}</p>
+                <OtherReviewSteps steps={evidence.otherReviews} />
                 <p className="text-sm">
                   Confirm the difficulty before assigning review. Then ask the student to try a new
                   problem.

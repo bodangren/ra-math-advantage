@@ -268,6 +268,16 @@ it("shows dated evidence even without a whole-standard score and filters by stra
     ],
   };
   const { rerender } = render(<StudentCompetencyDetailGrid detail={detail} />);
+  const multiple = {
+    ...detail,
+    history: [{ ...detail.history[0], score: 5, otherReviews: ["branches" as const] }],
+  };
+  rerender(<StudentCompetencyDetailGrid detail={multiple} />);
+  expect(screen.getByText(reviewChecks.branches.teacher)).not.toBeVisible();
+  fireEvent.click(screen.getByText("Other steps to check"));
+  expect(screen.getByText(reviewChecks.branches.teacher)).toBeVisible();
+  rerender(<StudentCompetencyDetailGrid detail={detail} />);
+  expect(screen.queryByText("Other steps to check")).toBeNull();
   expect(screen.getByText("2026-12-19", { selector: "time" })).toBeVisible();
   expect(screen.getByText("6/7")).toBeVisible();
   expect(screen.getByText(/IM2 Lesson 12.5/)).toBeVisible();

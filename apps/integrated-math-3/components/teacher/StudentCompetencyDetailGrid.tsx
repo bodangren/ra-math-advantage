@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { EvidenceRows } from "@math-platform/lesson-renderer/components";
 import { WrittenReview } from "@/components/activities/lesson-1-1/WrittenReview";
+import { OtherReviewSteps } from "./OtherReviewSteps";
 import { teacherReview } from "@/lib/activities/lesson-review";
 import type { independentHistory } from "@/convex/lib/independent_history";
 
@@ -221,10 +222,11 @@ function IndependentWork({ detail }: StudentCompetencyDetailGridProps) {
                 ))}
                 {entry.writtenReview && <WrittenReview task={entry.writtenReview} teacher />}
                 {entry.review && (
-                  <p className="mt-2 border-l-2 border-primary pl-3 text-sm">
+                  <div className="mt-2 border-l-2 border-primary pl-3 text-sm">
                     <strong>Check for this attempt. </strong>
                     {teacherReview(entry.review)}
-                  </p>
+                    <OtherReviewSteps steps={entry.otherReviews} />
+                  </div>
                 )}
               </div>
               <div className="font-semibold tabular-nums">

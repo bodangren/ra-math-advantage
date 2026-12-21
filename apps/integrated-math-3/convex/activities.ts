@@ -2796,18 +2796,23 @@ export const getLesson16QuizReceipt = internalQuery({
   handler: getLesson16QuizReceiptHandler,
 });
 
+const writtenStepCheck = v.object({
+  source: v.string(),
+  prompt: v.string(),
+  choices: v.array(v.string()),
+  answer: v.string(),
+  hint: v.string(),
+  explanation: v.string(),
+});
+const reviewStep = v.union(
+  ...(Object.keys(reviewChecks) as (keyof typeof reviewChecks)[]).map((key) => v.literal(key)),
+);
 const lessonPracticeReceiptValidator = v.object({
   writtenReview: v.optional(
     v.object({
-      check: v.optional(
-        v.object({
-          source: v.string(),
-          prompt: v.string(),
-          choices: v.array(v.string()),
-          answer: v.string(),
-          hint: v.string(),
-          explanation: v.string(),
-        }),
+      check: v.optional(writtenStepCheck),
+      otherChecks: v.optional(
+        v.array(v.object({ partId: v.string(), step: v.string(), check: writtenStepCheck })),
       ),
       partId: v.string(),
       step: v.string(),
@@ -2817,11 +2822,8 @@ const lessonPracticeReceiptValidator = v.object({
       solution: v.string(),
     }),
   ),
-  review: v.optional(
-    v.union(
-      ...(Object.keys(reviewChecks) as (keyof typeof reviewChecks)[]).map((key) => v.literal(key)),
-    ),
-  ),
+  review: v.optional(reviewStep),
+  otherReviews: v.optional(v.array(reviewStep)),
   answers: v.record(v.string(), v.any()),
   parts: v.array(v.object({ partId: v.string(), isCorrect: v.boolean() })),
   score: v.number(),

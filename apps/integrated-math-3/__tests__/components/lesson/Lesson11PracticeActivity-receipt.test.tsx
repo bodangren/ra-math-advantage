@@ -210,6 +210,66 @@ describe("lesson practice receipt", () => {
     expect(submit).toHaveBeenCalledOnce();
   });
 
+  it("checks another missed step without replacing the retry or changing the score", async () => {
+    const submit = vi.fn().mockResolvedValue({
+      ...receipt,
+      parts: receipt.parts.map((part) => ({ ...part, isCorrect: false })),
+      score: 0,
+      review: "constant",
+      otherReviews: ["imaginary", "branches"],
+    });
+    render(
+      <Lesson11PracticeActivity
+        activityId="one"
+        mode="practice"
+        fields={fields}
+        onSubmit={submit}
+      />,
+    );
+    for (const field of fields)
+      fireEvent.change(screen.getByLabelText(field.label), { target: { value: "4" } });
+    fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+    const panel = within(await screen.findByRole("region", { name: "Extra practice" }));
+    expect(panel.queryByText(reviewChecks.imaginary.title)).toBeNull();
+    fireEvent.change(panel.getByLabelText("Value of c"), { target: { value: "25" } });
+    fireEvent.click(panel.getByRole("button", { name: "Check step" }));
+    const start = panel.getByLabelText("Number added to both sides");
+    expect(start).toHaveFocus();
+    fireEvent.change(start, { target: { value: "4" } });
+    expect(panel.getByText(/One error can affect later answers/)).toBeVisible();
+    expect(panel.getByText(reviewChecks.imaginary.prompt)).not.toBeVisible();
+    fireEvent.click(panel.getByText(reviewChecks.imaginary.title));
+    const extra = within(panel.getByRole("region", { name: reviewChecks.imaginary.title }));
+    const unit = extra.getByLabelText("Value of i²");
+    fireEvent.change(extra.getByLabelText("Value of k"), { target: { value: "2" } });
+    fireEvent.change(extra.getByLabelText("Value of r"), { target: { value: "3" } });
+    for (const value of ["1", "0", "-1"]) {
+      fireEvent.change(unit, { target: { value } });
+      fireEvent.keyDown(unit, { key: "Enter" });
+      if (value === "1") {
+        expect(unit).toHaveFocus();
+        expect(extra.getByRole("status")).not.toHaveTextContent("i² = −1");
+      }
+      if (value === "0") expect(extra.getByRole("status")).toHaveTextContent("i² = −1");
+    }
+    expect(extra.getByText("Correct. Continue with the new problem.")).toBeVisible();
+    expect(start).toHaveValue("4");
+    expect(panel.getByText(reviewChecks.branches.prompt)).not.toBeVisible();
+    for (const [label, value] of [
+      ["Right side of the squared equation", "-7"],
+      ["Real part", "2"],
+      ["Positive radicand", "7"],
+      ["Positive imaginary coefficient", "1"],
+      ["Negative imaginary coefficient", "-1"],
+    ])
+      fireEvent.change(panel.getByLabelText(label), { target: { value } });
+    fireEvent.click(panel.getByRole("button", { name: "Check solution" }));
+    expect(panel.getByText(/Both roots are correct/)).toBeVisible();
+    expect(panel.queryByText(reviewChecks.imaginary.title)).toBeNull();
+    expect(screen.getByText("Score 0 of 2")).toBeVisible();
+    expect(submit).toHaveBeenCalledOnce();
+  });
+
   it("shows how to halve the signed coefficient before asking for the constant", () => {
     render(
       <LessonPracticeReview

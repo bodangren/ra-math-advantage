@@ -149,15 +149,19 @@ function quadraticRetry(parts: LessonPracticeReceipt["parts"]) {
 export function LessonPracticeReview({
   step,
   parts,
+  otherReviews,
+  checkOnly = false,
 }: {
   step: Step;
+  otherReviews?: Step[];
+  checkOnly?: boolean;
   parts: LessonPracticeReceipt["parts"];
 }) {
   const probe = reviewChecks[step];
   const retry = "retry" in probe ? probe.retry : quadraticRetry(parts);
   const nonreal = retry === nonrealRetry;
   const [stage, setStage] = useState<"half" | "check" | "retry" | "done">(
-    step === "constant" && retry !== squareRetry ? "half" : "check",
+    !checkOnly && step === "constant" && retry !== squareRetry ? "half" : "check",
   );
   const [values, setValues] = useState<Record<string, string>>({});
   const helpId = useId();
@@ -199,7 +203,7 @@ export function LessonPracticeReview({
       setMiss({ index, first, show, invalid });
       return;
     }
-    setStage(stage === "half" ? "check" : stage === "check" ? "retry" : "done");
+    setStage(stage === "half" ? "check" : stage === "check" && !checkOnly ? "retry" : "done");
     setValues({});
     setMiss(undefined);
   }
@@ -222,11 +226,23 @@ export function LessonPracticeReview({
   }
 
   return (
-    <section ref={panel} className="space-y-3 rounded-lg border p-4" aria-label="Extra practice">
-      <p className="text-sm text-muted-foreground">Extra practice does not change your score.</p>
-      <h3 className="font-semibold" aria-live="polite">
-        {stage === "done" ? retry.feedback : task.title}
-      </h3>
+    <section
+      ref={panel}
+      className="space-y-3 rounded-lg border p-4"
+      aria-label={checkOnly ? probe.title : "Extra practice"}
+    >
+      {checkOnly ? (
+        <p aria-live="polite">{stage === "done" && "Correct. Continue with the new problem."}</p>
+      ) : (
+        <>
+          <p className="text-sm text-muted-foreground">
+            Extra practice does not change your score.
+          </p>
+          <h3 className="font-semibold" aria-live="polite">
+            {stage === "done" ? retry.feedback : task.title}
+          </h3>
+        </>
+      )}
       {stage !== "done" && (
         <>
           {stage === "check" && step === "constant" && retry === squareRetry && (
@@ -282,6 +298,19 @@ export function LessonPracticeReview({
             </p>
           )}
         </>
+      )}
+      {stage === "retry" && !!otherReviews?.length && (
+        <div className="space-y-2 border-t pt-3">
+          <p>One error can affect later answers. Check another step only if you need help.</p>
+          {otherReviews.map((other) => (
+            <details key={other}>
+              <summary className="cursor-pointer py-2 font-medium text-primary">
+                {reviewChecks[other].title}
+              </summary>
+              <LessonPracticeReview step={other} parts={parts} checkOnly />
+            </details>
+          ))}
+        </div>
       )}
     </section>
   );

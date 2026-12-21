@@ -157,6 +157,7 @@ describe("SubmissionReviewPanel", () => {
         evidence={{
           ...mockPracticeEvidence,
           review: "imaginary",
+          otherReviews: ["branches"],
           submissionData: { parts: [{ partId: "radicand", rawAnswer: "-10", isCorrect: false }] },
         }}
         errorSummary={null}
@@ -164,6 +165,8 @@ describe("SubmissionReviewPanel", () => {
       />,
     );
     const advice = screen.getByText(/IM3 Lesson 1\.3/);
+    expect(screen.getByText(reviewChecks.branches.teacher)).not.toBeVisible();
+    expect(screen.getByText("Other steps to check")).toBeVisible();
     expect(advice).toHaveTextContent(/If i² is correct/i);
     expect(advice).toHaveTextContent(/square factor of 12/);
     expect(screen.queryByText(/IM2 Lesson 12\.5/)).toBeNull();
