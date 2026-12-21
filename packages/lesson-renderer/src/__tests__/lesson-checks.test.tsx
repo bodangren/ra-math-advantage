@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
-import { LessonChecks, type LessonCheck } from "../components/LessonChecks";
+import { LessonCheckPanel, LessonChecks, type LessonCheck } from "../components/LessonChecks";
 
 function question(prompt: string) {
   return { prompt, choices: ["A", "B", "C"], answer: "B", explanation: "Solution for " + prompt };
@@ -213,4 +213,25 @@ it("keeps a teacher recommendation separate from an earlier step opened by a stu
   } finally {
     window.history.replaceState(null, "", "/");
   }
+});
+
+it("starts scored recovery at the missed operation and returns without a teacher claim", () => {
+  const { entry, ...step } = check;
+  const network = vi.spyOn(globalThis, "fetch");
+  render(<LessonCheckPanel check={step} returnId="attempt" number={1} />);
+  expect(screen.queryByText(entry.prompt)).toBeNull();
+  expect(screen.queryByText(/Teacher recommendation/)).toBeNull();
+  fireEvent.click(screen.getByText(check.title));
+  expect(screen.getByText(check.earlierLesson)).toBeTruthy();
+  submit("A");
+  expect(screen.getByText(check.step.explanation)).toBeTruthy();
+  next(check.retry.prompt);
+  submit("B");
+  next(check.returnTask.prompt);
+  submit("B");
+  expect(screen.getByRole("link", { name: "Return to the skill check" }).getAttribute("href")).toBe(
+    "#attempt",
+  );
+  expect(screen.queryByText(/Return to the lesson/)).toBeNull();
+  expect(network).not.toHaveBeenCalled();
 });

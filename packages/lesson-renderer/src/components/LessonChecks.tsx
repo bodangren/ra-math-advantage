@@ -25,30 +25,31 @@ const stages = {
   returnTask: "Try a new problem",
 };
 
-function Check({
+export function LessonCheckPanel({
   check,
   returnId,
   number,
   target,
 }: {
   target?: string;
-  check: LessonCheck;
+  check: Omit<LessonCheck, "entry"> & { entry?: Question };
   returnId: string;
   number: number;
 }) {
   const name = useId();
-  const anchor = `optional-practice-${number}`;
+  const recovery = !check.entry;
+  const anchor = recovery ? `earlier-step-${number}` : `optional-practice-${number}`;
   const panel = useRef<HTMLDetailsElement>(null);
   const prompt = useRef<HTMLLegendElement>(null);
   const feedback = useRef<HTMLDivElement>(null);
-  const [stage, setStage] = useState<keyof typeof stages>(target ? "step" : "entry");
+  const [stage, setStage] = useState<keyof typeof stages>(target || recovery ? "step" : "entry");
   const [choice, setChoice] = useState("");
   const [checked, setChecked] = useState(false);
   const [review, setReview] = useState<"entry" | "returnTask" | "requested" | undefined>(
-    target ? "requested" : undefined,
+    target || recovery ? "requested" : undefined,
   );
   const previousStage = useRef(stage);
-  const question = check[stage];
+  const question = check[stage] ?? check.step;
   const correct = choice === question.answer;
   const earlier = stage === "step" || stage === "retry";
   const needsStep = !correct && !earlier && !review;
@@ -138,7 +139,7 @@ function Check({
               ) : (
                 stage !== "entry" && <p>{question.explanation}</p>
               )}
-              {earlier && review && review !== "requested" && !needsRetry && (
+              {earlier && review && review !== "requested" && check[review] && !needsRetry && (
                 <>
                   <p className="font-semibold">Review the problem</p>
                   <p>{check[review].prompt}</p>
@@ -148,7 +149,9 @@ function Check({
               {!correct && !needsStep && !needsRetry && (
                 <p>Ask your teacher to check your work on this problem.</p>
               )}
-              {!next && <p>Return to the lesson. Show your work on a different problem.</p>}
+              {!next && !recovery && (
+                <p>Return to the lesson. Show your work on a different problem.</p>
+              )}
             </>
           )}
         </div>
@@ -169,7 +172,7 @@ function Check({
             </button>
           )}
           <a className="underline" href={`#${returnId}`}>
-            Return to the lesson
+            {recovery ? "Return to the skill check" : "Return to the lesson"}
           </a>
         </div>
       </div>
@@ -193,7 +196,7 @@ export function LessonChecks({
       {checks.map((check, index) => {
         const selected = recommendation?.index === index ? recommendation : undefined;
         return (
-          <Check
+          <LessonCheckPanel
             number={index + 1}
             key={check.entry.prompt + (selected?.returnId ?? "")}
             check={check}
