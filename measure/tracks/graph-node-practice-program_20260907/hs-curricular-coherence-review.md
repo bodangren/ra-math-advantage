@@ -14,6 +14,21 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `f645646` has 976 skills, 1,155 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
+### IM3 skill standards on 22 December
+
+All 110 local skills in Integrated Math 3 (IM3) match a skill in the [shared graph](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `f645646`. The [comparison](../../../apps/integrated-math-3/__tests__/curriculum/skill-standard-coverage.test.ts) separates 94 automatic mappings from 16 local source decisions. We corrected 81 automatic standard sets and 15 incomplete lesson identifiers. The course now agrees with the shared standards on 103 skills. A standard link identifies a teaching opportunity. It gives no automatic credit.
+
+The 94 automatic mappings include 77 skills with an exact Independent assignment. In those skills, preserve the 70 component links. Require separate evidence for the other parts of the standard. For example, graphing a polynomial equation now points to A-REI.D.11. A correct intercept alone cannot show why the intersection solves the equation. In Lesson 8.4, check classification and distribution separately from expected value. Assignment 8.4-2 uses the earlier expected value skill.
+
+**Seven source decisions still differ.** Keep the current course decisions for the draft activities until review.
+
+- Lesson 1.1 includes three local supporting links. These are F-IF.B.4 for graph domain and range, F-IF.A.2 for the maximum profit and A-CED.A.3 for model constraints. For comparing maxima, the local review uses F-IF.C.9 alone. The shared review also uses F-IF.B.4.
+- Lesson 1.2 Examples 1–3 use A-REI.B.4 in the local skill descriptions. The shared graph uses A-REI.D.11. Example 2 also uses A-CED.A.1. For student decisions, inspect the [Independent task evidence](../../../apps/integrated-math-3/curriculum/skill-graph/im3-independent-practice-credit.json). Ask for the equation and the reason the graph gives the solution. Do not transfer credit from a local skill label.
+
+**Practice and teacher reports.** The [draft activity map](../../../apps/integrated-math-3/curriculum/skill-graph/projection/practice-v1-activity-map.json) included 80 empty Independent records. Each lacked both a question and grading instructions. The current generator produces 211 records. The 110 scheduled review records and both teacher views now match their generators. The correction preserves all 201 Independent assignment links, 84 holds and four withdrawals. It changes no student grade, schedule or placement. Of those 80 skills, 68 have an exact Independent assignment elsewhere in IM3. Twelve require a separate check.
+
+The first full run detected the 80 empty records. After correction, all 502 focused graph, placement and curriculum tests passed. Formatting, lint, type checks, builds and Measure Doctor passed. Verify the school editions and approved skill status before activation.
+
 ### IM3 worked examples and standards on 22 December
 
 The [app check](../../../apps/integrated-math-3/__tests__/curriculum/worked-example-coverage.test.ts) compares all 289 numbered examples in Integrated Math 3 (IM3) with the 108 instruction periods. The schedule retains all 180 periods and the same objectives. In Lesson 6.5, Example 1 continues into a second period. The [Module 6 plan](../../../apps/integrated-math-3/curriculum/module-6-class-period-plan.md) separates growth from the inequality.
