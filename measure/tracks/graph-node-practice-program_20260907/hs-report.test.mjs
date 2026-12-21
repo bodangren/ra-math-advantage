@@ -279,7 +279,7 @@ test("show the candidate prerequisite and a separate return task without grantin
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     }
   }
-  assert.deepEqual([draft, reviewed, soft, support], [99, 27, 4, 47]);
+  assert.deepEqual([draft, reviewed, soft, support], [98, 27, 4, 48]);
   assert.equal(questions.size, 115);
   assert.equal(returns.size, 153);
   for (const q of questions.values()) assert.ok(!returns.has(q));
@@ -421,7 +421,7 @@ test("show the reason for every conditional check without treating methods as pr
       (r["Conditional check rows"].match(/\d+/g) ?? []).map((id) => id + ">" + r["Review row"]),
     );
     const optional = supportLinks.map(([from, to]) => from + ">" + to).sort();
-    if (optional.join() !== ["19>960", "221>656", "486>488", "52>49", "52>50", "927>928", "935>965", "935>966", "937>939", "938>968", "943>946","32>969","797>970","805>971","23>972","816>973","494>974","23>975","841>976",
+    if (optional.join() !== ["8>954", "19>960", "221>656", "486>488", "52>49", "52>50", "927>928", "935>965", "935>966", "937>939", "938>968", "943>946","32>969","797>970","805>971","23>972","816>973","494>974","23>975","841>976",
       "27>29", "512>542", "449>546", "546>552", "311>554", "506>561", "559>562", "23>564", "588>591", "451>604", "456>613", "606>615", "27>636", "8>649", "21>653", "4>661", "690>691", "690>692", "37>703", "37>704", "700>704", "15>706", "4>714", "246>716", "32>721", "32>724", "15>705", "32>780"].sort().join())
       throw Error("Unexpected support decisions");
     const found = methodChecks.map(([from, to, kind, note]) => {
@@ -434,7 +434,7 @@ test("show the reason for every conditional check without treating methods as pr
     });
     return { expected: expected.sort(), found: found.sort() };
   });
-  assert.equal(new Set(pairs.expected).size, 1757);
+  assert.equal(new Set(pairs.expected).size, 1758);
   assert.deepEqual(pairs.found, pairs.expected);
   for (const [target, from, decision] of [
     [31, 8, "method"],
@@ -448,6 +448,7 @@ test("show the reason for every conditional check without treating methods as pr
     [939, 937, "support"],
     [49, 52, "support"],
     [658, 218, "required"],
+    [954, 8, "support"],
     [825, 345, "required"],
     [860, 745, "required"],
   ]) {
@@ -1175,7 +1176,7 @@ test("match every Independent assignment and skill placement in both directions"
   assert.deepEqual(assignments, assigned);
   assert.equal(Object.keys(assigned).length, 201);
   assert.equal(new Set(skills.map((s) => s["Skill ID"])).size, 976);
-  assert.equal(count, 1151);
+  assert.equal(count, 1152);
   assert.equal(
     lessons.reduce((sum, l) => sum + rows(l["Skill rows"]).length, 0),
     count,
@@ -1254,7 +1255,7 @@ test("follow the shared tangent skill from the skill page and the teacher key", 
   await page.getByRole("button", { name: "Skills", exact: true }).click();
   await page.fill("#search", "919");
   await page.locator("#list summary").click();
-  assert.match(await page.locator("footer").innerText(), /c3e54b6/);
+  assert.match(await page.locator("footer").innerText(), /d1c348b/);
   const related = page.locator("#list [data-row='942']");
   assert.equal(await related.count(), 1);
   assert.match(await page.innerText("#list"), /Draft prerequisite/);
@@ -1585,4 +1586,31 @@ test("separate IM2 graph reading from construction and check the actual algebra 
     assert.ok(target["Draft skill support"].split(" | ").includes(earlier));
     assert.ok(!required.some(([a, b]) => a === from && b === to));
   }
+});
+
+test("keep the earlier step specific to the task across courses", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 820 } });
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html#prerequisites-954", import.meta.url).href);
+  const check = async (target, source, expected) => {
+    await page.selectOption("#target", target);
+    await page.selectOption("#component", source);
+    assert.match(await page.innerText("#relation"), expected);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  };
+  await check("954", "8", /Optional support.*like terms/s);
+  await check("740", "638", /IM2 8.1.*IM2 8.2.*Example 5/s);
+  await check("655", "246", /9.5.*elimination/s);
+  await check("783", "675", /power laws/);
+  await check("898", "141", /curv.*quadratic/i);
+  await check("929", "52", /coincide/);
+  const [first, rows, earlier] = await page.evaluate(() => [
+    db.skills[637]["First lesson"],
+    db.lessons.find((r) => r.Lesson === "IM2.8.1")["Skill rows"].split(" | "),
+    db.skills[959]["Earlier hard prerequisites beyond one step"],
+  ]);
+  assert.equal(first, "IM2.8.1");
+  assert.ok(rows.includes("638"));
+  assert.equal(earlier, "");
 });
