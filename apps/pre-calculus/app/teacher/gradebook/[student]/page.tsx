@@ -9,7 +9,11 @@ import { teacherKey } from "./teacherKey";
 function utcTime(value: number) {
   const date = new Date(value);
   if (value <= 0 || !Number.isSafeInteger(value) || !Number.isFinite(date.getTime())) return null;
-  return date.toISOString().slice(0, 19).replace("T", " ") + " UTC";
+  return date.toISOString();
+}
+
+function displayTime(iso: string) {
+  return iso.slice(0, 19).replace("T", " ") + " UTC";
 }
 
 export default async function TeacherResponses({
@@ -71,7 +75,11 @@ export default async function TeacherResponses({
                   {row.lessonTitle} — {row.phaseTitle}
                 </h2>
                 <p>{row.version === null ? "Version unavailable" : `Version ${row.version}`}</p>
-                <p>{submitted ? `Submitted ${submitted}` : "Submission time unavailable"}</p>
+                <p>
+                  {submitted
+                    ? `Submitted ${displayTime(submitted)}`
+                    : "Submission time unavailable"}
+                </p>
                 <h3 className="mt-4">Original prompt</h3>
                 {row.prompts.length === 0 && <p>No written prompt is available for this phase.</p>}
                 {row.prompts.map((prompt, index) => (
@@ -91,8 +99,50 @@ export default async function TeacherResponses({
                     : `Score ${row.score}/${row.maxScore}`}
                 </p>
                 {row.score !== undefined && (
-                  <p>{graded ? `Last graded ${graded}` : "Grading time unavailable"}</p>
+                  <p>
+                    {graded ? `Last graded ${displayTime(graded)}` : "Grading time unavailable"}
+                  </p>
                 )}
+                {key &&
+                  submitted &&
+                  graded &&
+                  row.score !== undefined &&
+                  row.maxScore !== undefined &&
+                  Number.isFinite(row.score) &&
+                  Number.isFinite(row.maxScore) &&
+                  row.maxScore > 0 &&
+                  row.score >= 0 &&
+                  row.score <= row.maxScore && (
+                    <details className="my-4 space-y-2 rounded-panel border border-subtle p-3">
+                      <summary className="cursor-pointer font-semibold">
+                        Review this grade in the high school report
+                      </summary>
+                      <p>
+                        Copy this row. Open Student progress. Select Review AP Precalculus grades.
+                        Paste rows for one student only. Keep the rows private. Replace the row
+                        after a regrade.
+                      </p>
+                      <label className="block">
+                        AP Precalculus grade row
+                        <textarea
+                          className="input-field block w-full select-all font-mono text-sm"
+                          readOnly
+                          spellCheck={false}
+                          rows={3}
+                          value={[
+                            "APPC",
+                            row.topic,
+                            row.version,
+                            row.phaseTitle,
+                            submitted,
+                            graded,
+                            row.score,
+                            row.maxScore,
+                          ].join("\t")}
+                        />
+                      </label>
+                    </details>
+                  )}
                 <ResponseGradeForm response={row} />
               </article>
             );

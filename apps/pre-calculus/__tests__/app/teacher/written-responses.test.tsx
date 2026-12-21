@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, expect, it, vi } from "vitest";
 import TeacherResponses from "@/app/teacher/gradebook/[student]/page";
 
@@ -27,7 +27,7 @@ it("requires a teacher before it reads any answers", async () => {
   expect(mocks.query).not.toHaveBeenCalled();
 });
 
-it("offers a key only for the matching topic, phase, edition and original prompt", async () => {
+function guidedResponse() {
   const lesson = readFileSync(
     "curriculum/modules/unit-04-parameters-vectors-matrices/lesson-4-14/lesson.md",
     "utf8",
@@ -36,9 +36,13 @@ it("offers a key only for the matching topic, phase, edition and original prompt
     .split("## Guided Practice\n\n### Section: text")[1]
     .split("## Independent Practice")[0]
     .trim();
-  const row = {
+  return {
     _id: "match",
-    createdAt: 1,
+    createdAt: Date.parse("2026-12-20T23:59:59.987Z"),
+    gradedAt: Date.parse("2026-12-21T00:00:01.234Z"),
+    score: 0,
+    maxScore: 3,
+    feedback: "Check the model.",
     topic: "4.14",
     lessonTitle: "Matrices Modeling Transitions Between Two States",
     version: 3,
@@ -46,6 +50,10 @@ it("offers a key only for the matching topic, phase, edition and original prompt
     response: "My solution",
     prompts: [prompt],
   };
+}
+
+it("offers the teacher key and grade row only for the matching topic, phase, edition and original prompt", async () => {
+  const row = guidedResponse();
   mocks.query.mockResolvedValueOnce({
     name: "Test",
     username: "test",
@@ -53,21 +61,59 @@ it("offers a key only for the matching topic, phase, edition and original prompt
     page: [
       row,
       ...[
+        { version: null },
         { version: 2 },
         { topic: "4.13" },
         { phaseTitle: "Reflection" },
         { prompts: ["Changed"] },
-        { prompts: [prompt, "Additional prompt"] },
+        { prompts: [...row.prompts, "Additional prompt"] },
       ].map((change, i) => ({ ...row, ...change, _id: String(i) })),
     ],
   });
   const { container } = render(await page());
+  expect(screen.getByText("Version unavailable")).toBeVisible();
   expect(screen.getAllByText("Teacher key")).toHaveLength(1);
   const details = screen.getByText("Teacher key").closest("details")!;
   expect(details.open).toBe(false);
   expect(details).toHaveTextContent("Half of the water in North stays there");
   expect(details).not.toHaveTextContent("Both starting groups send");
   expect(container.querySelector(".katex-error")).toBeNull();
+  const summary = screen.getByText("Review this grade in the high school report");
+  expect(summary.closest("details")?.open).toBe(false);
+  fireEvent.click(summary);
+  expect(screen.getByText(/Student progress.*Review AP Precalculus grades/)).toBeVisible();
+  const grade = screen.getByRole("textbox", { name: "AP Precalculus grade row" });
+  expect(grade).toHaveAttribute("readonly");
+  expect(grade).toHaveValue(
+    "APPC\t4.14\t3\tGuided Practice\t2026-12-20T23:59:59.987Z\t2026-12-21T00:00:01.234Z\t0\t3",
+  );
+});
+
+it("copies valid fractional grades and excludes missing scores, invalid totals and unusable dates", async () => {
+  const row = guidedResponse();
+  mocks.query.mockResolvedValueOnce({
+    name: "Test",
+    username: "test",
+    isDone: true,
+    page: [
+      { ...row, score: 1.5, maxScore: 1.5, gradedAt: row.createdAt },
+      ...[
+        { score: undefined },
+        { score: -1 },
+        { score: 4 },
+        { maxScore: undefined },
+        { maxScore: 0 },
+        { maxScore: Infinity },
+        { gradedAt: undefined },
+        { gradedAt: row.createdAt - 1 },
+        { createdAt: 0 },
+      ].map((change, i) => ({ ...row, ...change, _id: String(i) })),
+    ],
+  });
+  render(await page());
+  expect(screen.getByLabelText("AP Precalculus grade row")).toHaveValue(
+    "APPC\t4.14\t3\tGuided Practice\t2026-12-20T23:59:59.987Z\t2026-12-20T23:59:59.987Z\t1.5\t1.5",
+  );
 });
 
 it("uses the signed teacher and renders the original version, both prompts and an empty score", async () => {

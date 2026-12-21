@@ -233,8 +233,9 @@ test("show the candidate prerequisite and a separate return task without grantin
   assert.equal(await tab.count(), 1);
   await tab.click();
   const ids = await page.locator("#target option").evaluateAll((opts) => opts.map((o) => o.value));
-  assert.equal(new Set(ids).size, 153);
-  let support = 0,
+  assert.equal(new Set(ids).size, 157);
+  let method = 0,
+    support = 0,
     draft = 0,
     reviewed = 0,
     soft = 0;
@@ -255,7 +256,11 @@ test("show the candidate prerequisite and a separate return task without grantin
       await page.selectOption("#component", check);
       assert.equal(await page.locator(".key:visible").count(), 0);
       const text = await page.locator("#relation").innerText();
-      if (/Optional support/.test(text)) {
+      if (/Optional method/.test(text)) {
+        method++;
+        assert.doesNotMatch(text, /Weight|Draft|Reviewed/);
+        assert.ok(["905", "906", "934", "935"].includes(id));
+      } else if (/Optional support/.test(text)) {
         support++;
         assert.doesNotMatch(text, /Weight/);
         assert.match(text, /Draft/);
@@ -265,7 +270,7 @@ test("show the candidate prerequisite and a separate return task without grantin
         reviewed++;
       }
       if (/Weight 0\.5/.test(text)) soft++;
-      else if (!/Optional support/.test(text)) assert.match(text, /Weight 1/);
+      else if (!/Optional support|Optional method/.test(text)) assert.match(text, /Weight 1/);
       const items = await page.locator("#sheet article > p").allTextContents();
       assert.equal(items.length, 2);
       assert.ok(items.every((q) => q.length > 15));
@@ -280,8 +285,10 @@ test("show the candidate prerequisite and a separate return task without grantin
     }
   }
   assert.deepEqual([draft, reviewed, soft, support], [98, 27, 4, 48]);
-  assert.equal(questions.size, 115);
-  assert.equal(returns.size, 153);
+  assert.match(questions.get("935"), /v − u.*2u.*dot product/);
+  assert.equal(method, 13);
+  assert.equal(questions.size, 126);
+  assert.equal(returns.size, 157);
   for (const q of questions.values()) assert.ok(!returns.has(q));
   await page.selectOption("#target", "710");
   assert.match(await page.locator("#targetName").innerText(), /IM2 12.5 · IM3 1.5/);
@@ -339,7 +346,7 @@ test("offer direct entry without showing earlier checks or granting credit", asy
   const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
   await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
   const entries = new Map();
-  for (const [name, count] of [["Component checks", 32], ["Prerequisites", 153]]) {
+  for (const [name, count] of [["Component checks", 32], ["Prerequisites", 157]]) {
     await page.getByRole("button", { name, exact: true }).click();
     assert.equal(await page.locator('#component option[value="entry"]').count(), 1);
     const ids = await page.locator("#target option").evaluateAll((items) => items.map((o) => o.value));
@@ -392,8 +399,8 @@ test("offer direct entry without showing earlier checks or granting credit", asy
     assert.equal(await page.locator("#return:visible").count(), 1);
     await page.emulateMedia({ media: "screen" });
   }
-  assert.equal(entries.size, 180);
-  assert.equal(new Set([...entries.values()].map(([prompt]) => prompt)).size, 180);
+  assert.equal(entries.size, 184);
+  assert.equal(new Set([...entries.values()].map(([prompt]) => prompt)).size, 184);
   await page.selectOption("#target", "17");
   await page.selectOption("#component", "entry");
   assert.match(await page.locator("#next").innerText(), /Next target 19.*Reviewed/);
@@ -2082,4 +2089,168 @@ test("review IM1 practice without backdating help or giving credit for correctio
   for (const field of [rows, start, end]) assert.equal(await field.inputValue(), "");
   assert.equal(await results.innerText(), "");
   assert.equal(await manual.inputValue(), "F-IF.B.6 U D");
+});
+
+test("review AP Precalculus grades only after the latest grade and the submission", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", { name: "Student progress", exact: true }).click();
+  await page.getByText("Review AP Precalculus grades", { exact: true }).click({ timeout: 2000 });
+  const panel = page.locator("#appc-review");
+  const rows = panel.getByLabel("AP Precalculus grade rows");
+  const results = panel.locator("#appc-list");
+  const message = panel.getByRole("status");
+  const earlier = panel.getByLabel("Earlier AP cutoff (UTC)");
+  const current = panel.getByLabel("Current AP cutoff (UTC)");
+  const manual = page.getByLabel("Standard results");
+  const run = async (...data) => {
+    await rows.fill(data.join("\r\n"));
+    await panel.getByRole("button", { name: "Review grades", exact: true }).click();
+  };
+  const first =
+    "APPC\t1.6\t4\tIndependent Practice\t2026-12-01T12:00:00.000Z\t2026-12-01T23:59:59.999Z\t2\t2";
+  const revised = first.replace("01T23:59:59.999", "02T00:00:00.000").replace("\t2\t2", "\t1.5\t2");
+  const guided = first.replace("Independent", "Guided").replace("\t2\t2", "\t0\t2");
+  const exit = first.replace("Independent Practice", "Reflection");
+  await manual.fill("F-IF.B.4 U D");
+  await earlier.fill("2026-12-01");
+  await current.fill("2026-12-01");
+  await run(first);
+  assert.match(await message.innerText(), /earlier/i);
+  await current.fill("2026-12-15");
+  await run();
+  assert.match(await message.innerText(), /Paste/);
+  await run(revised, first, guided, exit, revised);
+  assert.match(await message.innerText(), /3 grades.*1 duplicate.*1 replaced.*0 after/);
+  assert.match(
+    await results.innerText(),
+    /APPC-1.6.A.*Describe end behaviors of polynomial functions/s,
+  );
+  assert.match(await results.innerText(), /Component.*F-IF.C.7c/);
+  const grades = results.locator("li");
+  assert.equal(await grades.count(), 3);
+  assert.match(
+    await grades.filter({ hasText: "Independent Practice" }).innerText(),
+    /Current.*Version 4.*1\.5\/2.*Submitted.*12-01T12.*Last graded.*12-02T00/s,
+  );
+  assert.match(await grades.filter({ hasText: "Guided Practice" }).innerText(), /Earlier.*0\/2/);
+  assert.match(await grades.filter({ hasText: "Reflection" }).innerText(), /Earlier.*2\/2/);
+  assert.equal(await results.locator("select,input,button,textarea").count(), 0);
+  assert.equal(await page.locator("#standard-summary").innerText(), "");
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  const after = revised.replace("02T00", "16T00");
+  await run(first, revised, after);
+  assert.match(await message.innerText(), /0 grades.*2 replaced.*1 after/);
+  assert.equal(await results.innerText(), "");
+  await run(after, first);
+  assert.equal(await results.innerText(), "");
+  for (const bad of [
+    first.replace("APPC", "IM1"),
+    first.replace("1.6", "1.15"),
+    first.replace("1.6", "4.99"),
+    first.replace("\t4\t", "\t3\t"),
+    first.replace("Practice", "Quiz"),
+    first.replace("01T12", "02T12"),
+    first.replace("01T12", "31T12"),
+    first.replace("01T23", "32T23"),
+    first.replace(".999Z", "Z"),
+    first.replace("\t2\t2", "\t2.1\t2"),
+    first.replace("\t2\t2", "\t-1\t2"),
+    first.replace("\t2\t2", "\t0\t0"),
+    first.replace("\t2\t2", "\t\t2"),
+    first.replace("\t2\t2", "\tInfinity\tInfinity"),
+    first + "\tname",
+    first.replace("\t2\t2", "\t1\t2"),
+  ]) {
+    await run(first, bad);
+    assert.match(await message.innerText(), /row 2/);
+    assert.equal(await results.innerText(), "");
+  }
+  const lines = [];
+  for (const [unit, n] of [14, 15, 15, 14].entries()) {
+    for (let i = 1; i <= n; i++) {
+      const topic = String(unit + 1) + "." + i;
+      const source = readFileSync(
+        new URL(
+          "../../../apps/pre-calculus/curriculum/topics/unit-" +
+            (unit + 1) +
+            "-topic-" +
+            topic +
+            ".md",
+          import.meta.url,
+        ),
+        "utf8",
+      );
+      const version = source.match(/Use these answers only for \[Version (\d+)\]/)[1];
+      for (const grade of [guided, first, exit])
+        lines.push(grade.replace("1.6\t4", topic + "\t" + version));
+    }
+  }
+  await run(...lines);
+  assert.equal(await results.locator("article").count(), 58);
+  assert.equal(await grades.count(), 174);
+  assert.equal(new Set((await results.innerText()).match(/APPC-\d\.\d+\.[A-Z]/g)).size, 90);
+  assert.equal(await results.getByText(/No Common Core link/).count(), 5);
+  const combined = results.locator("article").filter({ hasText: "APPC-2.13.A" });
+  assert.match(await combined.innerText(), /Verify the combined evidence before credit/);
+  assert.match(await combined.locator('a[href="#prerequisites-905"]').innerText(), /equations/);
+  assert.match(await combined.locator('a[href="#prerequisites-906"]').innerText(), /inequalities/);
+  const vectors = results.locator("article").filter({ hasText: "APPC-4.8.D" });
+  assert.match(await vectors.innerText(), /Problem 4.*alternative triangle method/s);
+  assert.match(await vectors.locator('a[href="#prerequisites-934"]').innerText(), /angle/);
+  assert.match(await vectors.locator('a[href="#prerequisites-935"]').innerText(), /components/);
+  assert.equal(await results.locator('a[href^="#prerequisites-"]').count(), 4);
+  assert.equal(await results.getByText(/^Independent Practice · /).count(), 31);
+  for (const id of ["905", "906", "934", "935"]) {
+    const link = results.locator('a[href="#prerequisites-' + id + '"]');
+    const [sheet] = await Promise.all([page.context().waitForEvent("page"), link.click()]);
+    await sheet.locator("#target").waitFor({ timeout: 5000 });
+    assert.equal(await sheet.inputValue("#target"), id);
+    const earlier = {
+      905: [802, 803, 804, 807],
+      906: [795, 801, 905],
+      934: [436, 583, 935],
+      935: [492, 571, 851],
+    };
+    assert.deepEqual(
+      await sheet
+        .locator("[data-check]")
+        .evaluateAll((items) => items.map((el) => Number(el.dataset.check))),
+      earlier[id],
+    );
+    assert.match(await sheet.innerText("#relation"), /Optional method/);
+    if (id === "935") {
+      assert.match(await sheet.innerText("#return > p"), /counterclockwise/);
+      await sheet.selectOption("#component", "entry");
+      assert.match(await sheet.innerText("#return > p"), /counterclockwise/);
+    }
+    if (id === "934") {
+      await sheet.click("#showKey");
+      assert.match(await sheet.innerText('[data-check="935"] .key'), /\(8, 6\).*10/);
+      await sheet.click("#showKey");
+    }
+    if (id === "906" || id === "934") {
+      const step = id === "906" ? "905" : "935";
+      const question = await sheet.innerText("#return > p");
+      await sheet.click('[data-earlier="' + step + '"]');
+      assert.equal(await sheet.inputValue("#target"), step);
+      await sheet.click("[data-return]");
+      assert.equal(await sheet.inputValue("#component"), "confirm");
+      assert.equal(await sheet.innerText("#return > p"), question);
+    }
+    assert.equal(await sheet.locator(".key:visible").count(), 0);
+    await sheet.close();
+    assert.equal(await grades.count(), 174);
+  }
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await current.fill("2026-12-16");
+  assert.equal(await results.innerText(), "");
+  await run(after);
+  assert.match(await results.innerText(), /1\.5\/2/);
+  await panel.getByRole("button", { name: "Clear AP review" }).click();
+  for (const field of [earlier, current, rows]) assert.equal(await field.inputValue(), "");
+  assert.equal(await results.innerText(), "");
+  assert.equal(await manual.inputValue(), "F-IF.B.4 U D");
 });

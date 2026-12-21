@@ -52427,7 +52427,7 @@
             .join("") +
           '</div><div class="note"><b>Check first</b> &nbsp; IM2 has no local skill links for five complex-number references. IM3 has none for seven pathway geometry references. Check prior evidence before assigning review.</div><h2>Explore a student decision</h2><p>Open a skill to see what to ask next. Follow a row link to check earlier learning.</p>' +
           [755, 360, 919, 901].map(link).join(" ") +
-          '<p class="small" style="margin-top:20px">The 12 areas use the NWEA Common Core 2010 1.1 test family. The bars group 169 of 177 course references. Eight IM3 references lack an explicit area match. AP Precalculus has separate objectives. These counts measure curriculum coverage. They do not measure student mastery or MAP test weights.</p><details class="panel"> <summary>Changes after this audit · 976 skills in the review candidate</summary> <p>Candidate 9d4950d had 65 prerequisite links. Reviewers checked 31. The other 34 were drafts.</p> <p>The next review found 122 prerequisites for 105 of 942 skills. At that stage, 95 links were drafts. Six optional checks also had questions and keys. The current Skills tab covers 1,758 conditional checks.</p> <p>The candidate now has 1,152 skill placements. It has 125 prerequisites and 48 optional worksheets. Of the 34 prerequisites across courses, 29 still need review. All 201 IM3 Independent assignments now have a matching placement. Placement alone gives no credit.</p> <p>The tables include the 40 IM3 assignment repairs, the IM2 supplements and the shared tangent skill. A component can support part of a lesson. Check the full objective before granting credit. The candidate adds the median check for a five-number summary and the constant check for completing a square. Check terminal slope and the undefined case before graphing tangent. The apps do not use these draft links for placement.</p> </details>';
+          '<p class="small" style="margin-top:20px">The 12 areas use the NWEA Common Core 2010 1.1 test family. The bars group 169 of 177 course references. Eight IM3 references lack an explicit area match. AP Precalculus has separate objectives. These counts measure curriculum coverage. They do not measure student mastery or MAP test weights.</p><details class="panel"> <summary>Changes after this audit · 976 skills in the review candidate</summary> <p>Candidate 9d4950d had 65 prerequisite links. Reviewers checked 31. The other 34 were drafts.</p> <p>The next review found 122 prerequisites for 105 of 942 skills. At that stage, 95 links were drafts. Six optional checks also had questions and keys. The current Skills tab covers 1,758 conditional checks.</p> <p>The candidate now has 1,152 skill placements. It has 125 prerequisites. The report offers 48 optional support checks and 13 optional method checks. Of the 34 prerequisites across courses, 29 still need review. All 201 IM3 Independent assignments now have a matching placement. Placement alone gives no credit.</p> <p>The tables include the 40 IM3 assignment repairs, the IM2 supplements and the shared tangent skill. A component can support part of a lesson. Check the full objective before granting credit. The candidate adds the median check for a five-number summary and the constant check for completing a square. Check terminal slope and the undefined case before graphing tangent. The apps do not use these draft links for placement.</p> </details>';
         document
           .querySelectorAll(".area")
           .forEach((b) => (b.onclick = () => go("map", "", b.dataset.c, b.dataset.a)));
@@ -53379,9 +53379,6 @@
       [15, 705, null, "draft"],
       [32, 780, null, "draft"],
     ];
-    const checkLinks = [...prerequisiteLinks, ...supportLinks].sort(
-      (a, b) => a[1] - b[1] || a[0] - b[0],
-    );
     const methodChecks = [
       [
         8,
@@ -60927,7 +60924,65 @@
         "Use both unit circle points at a given height to check for a missing sine solution. A graph can also show both solutions.",
       ],
     ];
+    // These worksheets check the method the student used. They add no graph edges.
+    const apMethods = methodChecks
+      .filter(([, to, kind]) => kind === "method" && [905, 906, 934, 935].includes(to))
+      .map(([from, to]) => [from, to, null, "method"]);
+    const checkLinks = [...prerequisiteLinks, ...supportLinks, ...apMethods].sort(
+      (a, b) => a[1] - b[1] || a[0] - b[0],
+    );
     const prerequisiteTasks = {
+      802: [
+        "Solve log₂(x − 2) = log₂(8 − x). Check the original arguments.",
+        "Require 2 < x < 8. The arguments must be equal. Solve 2x = 10. At x = 5 both arguments equal 3.",
+      ],
+      803: [
+        "For x > 1, write log₃(x + 1) + log₃(x − 1) as one logarithm. Explain the rule.",
+        "The product rule gives log₃((x + 1)(x − 1)) = log₃(x² − 1). The original arguments must both be positive.",
+      ],
+      804: [
+        "Use base 10 logarithms to solve 3ˣ = 20. Give the exact answer and an estimate.",
+        "Take the logarithm of both sides. The power rule gives x log₁₀ 3 = log₁₀ 20. Divide to get x = log₁₀ 20 / log₁₀ 3 ≈ 2.727.",
+      ],
+      807: [
+        "Solve 5e^(2t) = 35 using natural logarithms. Give an exact value.",
+        "Divide by 5 to get e^(2t) = 7. Apply the natural logarithm to get 2t = ln 7. Thus t = (ln 7)/2.",
+      ],
+      795: [
+        "Solve (1/2)ˣ > (1/2)³. Explain the direction of the comparison.",
+        "The base lies between 0 and 1. The function decreases, so x < 3. At x = 3 the values are equal.",
+      ],
+      801: [
+        "For log base 1/3 of x, give the domain. Compare the outputs at 1 and 3. Describe the direction as x increases.",
+        "The domain is x > 0. The outputs are 0 and −1. The function decreases because the base is between 0 and 1.",
+      ],
+      905: [
+        "Find the boundary where log₂(x − 1) = 3. Check the domain.",
+        "The argument must be positive, so x > 1. Solve x − 1 = 8 to get x = 9. The argument is 8 at the boundary.",
+        "Solve 4^(x − 1) = 8 and log₂(x − 2) + log₂(x) = 3 separately. Check the domain.",
+        "Write 4 and 8 as powers of 2. Then 2(x − 1) = 3 gives x = 5/2. The logs require x > 2. Their sum gives x(x − 2) = 8. Factor (x − 4)(x + 2) = 0. Reject −2. At 4 the arguments are 2 and 4.",
+      ],
+      906: [
+        "Solve (1/3)^(x + 1) ≤ 9. Separately solve log base 1/2 of (x − 3) > −2. Check both boundaries of the logarithmic solution.",
+        "Write 9 as (1/3)^(−2). The base reverses the comparison, so x + 1 ≥ −2 and x ≥ −3. For the log, require 0 < x − 3 < 4 because the base is below 1. Thus 3 < x < 7. At 3 the log is undefined. At 7 it equals −2.",
+      ],
+      583: [
+        "The sides of a triangle have lengths 5, 7 and 8. Use the Law of Cosines to find the angle opposite 8.",
+        "The cosine is (5² + 7² − 8²)/(2 × 5 × 7) = 1/7. The angle is arccos(1/7) ≈ 81.8°.",
+      ],
+      571: [
+        "A right triangle has legs 5 and 12. Find its hypotenuse and explain why you take the positive root.",
+        "The square of the hypotenuse is 5² + 12² = 169. A length is positive, so the hypotenuse is 13.",
+      ],
+      851: [
+        "A ray passes through (−1, 1) from the origin. Use inverse tangent to find its direction between 0° and 360°.",
+        "The slope is −1. Inverse tangent gives −45°. The ray lies in quadrant II, so add 180° to get 135°.",
+      ],
+      934: [
+        "Two vectors start at the origin and end at (4, 0) and (−2, 2). Use the triangle between them to find the smaller angle. Then find the length of the sum.",
+        "The lengths are 4 and 2√2. The distance between tips is √40. By the Law of Cosines, cos θ = (16 + 8 − 40)/(16√2) = −1/√2. The angle is 135°. The sum (2, 2) has length 2√2.",
+      ],
+
       21: [
         "Use abs for absolute value. Solve abs(t) = 6, abs(t) = 0 and abs(t) = −6 separately. Explain how many solutions each equation has.",
         "The numbers −6 and 6 are both 6 units from zero. Only 0 has distance zero. A distance cannot be negative, so the last equation has no solution.",
@@ -61127,8 +61182,10 @@
         "Sine has period 2π. Its solutions are π/6, 5π/6, 13π/6 and 17π/6. Tangent has period π. Its solutions are π/4, 5π/4, 9π/4 and 13π/4. Neither equation holds at zero. Exclude 4π.",
       ],
       935: [
-        "Let u = (−3, 4) and v = (4, 3). Find the length of u, twice u and the dot product of u and v. What does the dot product tell you?",
-        "The length is √(9 + 16) = 5. Twice u is (−6, 8). The dot product is −12 + 12 = 0. The two nonzero vectors are perpendicular.",
+        "Find the length of v − u for u = (1, −3) and v = (9, 3). Explain what this length measures when the vectors start together. Find 2u and compare its length and direction with u. Find the dot product of u and v.",
+        "Subtract the components to get (8, 6). The length √(64 + 36) = 10 measures the distance between tips. Twice u is (2, −6). Its length is 2√10, twice the length of u. The positive factor preserves direction. The dot product is 9 − 9 = 0.",
+        "Let u = (−3, 4) and v = (4, 3). Find the length and direction of u. Measure the angle counterclockwise from the positive horizontal axis. Use 0° ≤ θ < 360°. Find 2u and u · v. What does the dot product tell you?",
+        "The length is √(9 + 16) = 5. The direction is 180° − arctan(4/3) ≈ 126.9°. Twice u is (−6, 8). The dot product is −12 + 12 = 0. The two nonzero vectors are perpendicular.",
       ],
       938: [
         "A transition matrix has rows (0.9, 0.4) and (0.1, 0.6). Find its determinant and inverse. Can you reverse a transition if the columns are identical?",
@@ -61574,6 +61631,8 @@
         "Both slopes are 2. The perpendicular through (0, 1) is y = −x/2 + 1. Its slope times either slope is −1. Solve −x/2 + 1 = 2x − 9 to get (4, −1). The segment length is √(4² + (−2)²) = 2√5 units.",
       ],
       492: [
+        "A point moves from (4, −2) to (−3, 5). Write its translation vector.",
+        "Subtract start from end in each coordinate. The displacement is (−3 − 4, 5 − (−2)) = (−7, 7).",
         "A translation maps A(−3, 2) to A′(1, −4). Find the translation vector. Use it to find the image of B(5, 1). Show both steps.",
         "Subtract the original coordinates from the image coordinates. The vector is ⟨1 − (−3), −4 − 2⟩ = ⟨4, −6⟩. Add it to B to get B′(9, −5).",
       ],
@@ -61961,6 +62020,23 @@
       ],
     };
     const entryTasks = {
+      905: [
+        "Solve 9ˣ = 27 and log₃(x − 1) + log₃(x + 1) = 1 separately. Check your answers.",
+        "Equate powers of 3 to get 2x = 3, so x = 3/2. The logarithms require x > 1. Solve x² − 1 = 3. Reject −2. At 2 the arguments are 1 and 3, so the sum is 1.",
+      ],
+      906: [
+        "Solve (1/2)^(x − 2) > 4. Separately solve log base 1/3 of (x + 2) ≤ −1. Explain the endpoints.",
+        "The exponential decreases. Since 4 = (1/2)^(−2), x − 2 < −2 and x < 0. Exclude 0 because it gives equality. The log decreases on x > −2. Thus x + 2 ≥ 3, so x ≥ 1. Include 1 because the log equals −1.",
+      ],
+      934: [
+        "Vectors from the origin end at (3, 0) and (2, 2). Use the Law of Cosines to find the angle between them. Find the length of their sum.",
+        "The side lengths are 3, √8 and √5. The side opposite the angle joins the tips. Thus cos θ = (9 + 8 − 5)/(6√8) = 1/√2. The angle is 45°. The sum (5, 2) has length √29.",
+      ],
+      935: [
+        "A vector u goes from (2, −1) to (7, −13). Let v = (3, 1). Find u, its length and its direction. Measure the angle counterclockwise from the positive horizontal axis. Use 0° ≤ θ < 360°. Find u + v.",
+        "Subtract the starting coordinates to get (5, −12). Its length is 13. The vector lies in quadrant IV, so its direction is 360° − arctan(12/5) ≈ 292.6°. The sum is (8, −11).",
+      ],
+
       29: [
         "Relation A contains exactly (−1, 2), (3, 2) and (5, 7). Relation B contains exactly (−1, 2), (3, 2) and (3, 7). Decide whether each defines y as a function of x. Explain.",
         "A is a function. Each input has one output. The two inputs with output 2 are allowed. B is not a function because input 3 has outputs 2 and 7.",
@@ -63190,7 +63266,7 @@
         (prerequisites ? "Prerequisites" : "Component checks") +
         "</h2>" +
         (prerequisites
-          ? "<p>The candidate has 125 prerequisites for 108 target skills. The report also offers 48 optional checks. A draft needs review. Weight 0.5 marks a weaker link. A lesson can cover only part of a skill. No link here can block a student or grant credit.</p>"
+          ? "<p>The candidate has 125 prerequisites for 108 target skills. The report also offers 48 optional support checks and 13 optional method checks. Use a method check only if it matches the student’s work. A draft needs review. Weight 0.5 marks a weaker link. A lesson can cover only part of a skill. No link here can block a student or grant credit.</p>"
           : "") +
         '<p>Start with Direct entry. If the student succeeds, select Independent confirmation. If a step fails, select the skill that could explain the error. Ask the student to show the steps. If the error repeats, teach that step. Then give the return task without help.</p><label>Target skill<select id="target">' +
         targets.map(option).join("") +
@@ -63228,8 +63304,10 @@
                   " → " +
                   n +
                   " · " +
-                  (status === "draft" ? "Draft" : "Reviewed") +
-                  (weight === null ? " · Optional support" : " · Weight " + weight) +
+                  (status === "method"
+                    ? "Optional method"
+                    : (status === "draft" ? "Draft" : "Reviewed") +
+                      (weight === null ? " · Optional support" : " · Weight " + weight)) +
                   " · " +
                   esc(lessons(from)) +
                   " · " +
@@ -63266,8 +63344,10 @@
                   '">Next target ' +
                   to +
                   " · " +
-                  (status === "draft" ? "Draft" : "Reviewed") +
-                  (weight === null ? " · Optional support" : "") +
+                  (status === "method"
+                    ? "Optional method"
+                    : (status === "draft" ? "Draft" : "Reviewed") +
+                      (weight === null ? " · Optional support" : "")) +
                   " · " +
                   esc(lessons(to)) +
                   " · " +
@@ -63672,6 +63752,180 @@
                   .join("") +
                 "</ul>"
               : "");
+          list.append(article);
+        }
+      };
+    }
+
+    function apReviewPanel() {
+      const form = $("#appc-review form");
+      const message = $("#appc-message");
+      const list = $("#appc-list");
+      const clear = () => {
+        list.replaceChildren();
+        message.textContent = "";
+      };
+      form.oninput = clear;
+      form.onreset = clear;
+      form.onsubmit = (event) => {
+        event.preventDefault();
+        clear();
+        const earlier = $("#appc-earlier").value;
+        const current = $("#appc-current").value;
+        if (!validDate(earlier) || !validDate(current) || earlier >= current) {
+          message.textContent = "The earlier date must precede the current date.";
+          return;
+        }
+        const earlierEnd = Date.parse(earlier) + 86400000;
+        const currentEnd = Date.parse(current) + 86400000;
+        const lessons = new Map(
+          db.lessons
+            .filter((row) => row.Lesson.startsWith("APPC.") && row["Listed objectives"])
+            .map((row) => [row.Lesson.slice(5), row]),
+        );
+        const phases = ["Guided Practice", "Independent Practice", "Reflection"];
+        // Match the editions in the teacher guides. The browser test reads all 58 guides.
+        const fourth = new Set([
+          "1.1",
+          "1.5",
+          "1.6",
+          "1.14",
+          "2.2",
+          "2.7",
+          "2.8",
+          "2.13",
+          "3.1",
+          "3.4",
+          "3.8",
+          "3.12",
+        ]);
+        const validTime = (at) => Date.parse(at) > 0 && new Date(at).toISOString() === at;
+        const validNumber = (s) => Number.isFinite(Number(s)) && String(Number(s)) === s;
+        const seen = new Map();
+        const latest = new Map();
+        let duplicates = 0;
+        for (const [index, line] of $("#appc-evidence").value.split(/\r?\n/).entries()) {
+          if (!line.trim()) continue;
+          const fields = line.split("\t");
+          const [course, topic, version, phase, submitted, graded, score, max] = fields;
+          const edition = topic === "2.6" ? "2" : fourth.has(topic) ? "4" : "3";
+          if (
+            fields.length !== 8 ||
+            course !== "APPC" ||
+            !lessons.has(topic) ||
+            edition !== version ||
+            !phases.includes(phase) ||
+            !validTime(submitted) ||
+            !validTime(graded) ||
+            Date.parse(graded) < Date.parse(submitted) ||
+            !validNumber(score) ||
+            !validNumber(max) ||
+            Number(max) <= 0 ||
+            Number(score) < 0 ||
+            Number(score) > Number(max)
+          ) {
+            message.textContent =
+              "Check row " + (index + 1) + ". Copy the current grade from Written responses.";
+            return;
+          }
+          const task = [topic, phase, submitted].join("|");
+          const eventKey = task + "|" + graded;
+          if (seen.has(eventKey)) {
+            if (seen.get(eventKey) !== line) {
+              message.textContent =
+                "Conflicting scores on row " + (index + 1) + ". Check the saved grade.";
+              return;
+            }
+            duplicates++;
+            continue;
+          }
+          seen.set(eventKey, line);
+          // Resolve changes before applying the cutoff. A later regrade invalidates the old score.
+          const time = Date.parse(graded);
+          if (!latest.has(task) || time > latest.get(task).time)
+            latest.set(task, { topic, version, phase, submitted, graded, score, max, time });
+        }
+        if (!latest.size) {
+          message.textContent = "Paste at least one AP Precalculus grade row.";
+          return;
+        }
+        const grades = [...latest.values()]
+          .filter((row) => row.time < currentEnd)
+          .sort((a, b) => a.time - b.time || Date.parse(a.submitted) - Date.parse(b.submitted));
+        message.textContent =
+          grades.length +
+          (grades.length === 1 ? " grade" : " grades") +
+          " · " +
+          duplicates +
+          (duplicates === 1 ? " duplicate" : " duplicates") +
+          " · " +
+          (seen.size - latest.size) +
+          " replaced · " +
+          (latest.size - grades.length) +
+          " after the current cutoff.";
+        for (const [topic, lesson] of lessons) {
+          const work = grades.filter((row) => row.topic === topic);
+          if (!work.length) continue;
+          const article = document.createElement("article");
+          article.className = "panel";
+          const add = (tag, text, parent = article) => {
+            const item = document.createElement(tag);
+            item.textContent = text;
+            parent.append(item);
+            return item;
+          };
+          add("h4", "AP Precalculus " + topic + " · " + lesson.Topic);
+          for (const id of lesson["Listed objectives"].split(" | ")) {
+            const objective = db.objectives.find((row) => row.Objective === id);
+            add("p", id + " · " + objective["Objective text"]);
+            if (objective["Teacher check"])
+              add(
+                "p",
+                "Independent Practice · " +
+                  objective["Independent problem"] +
+                  " · " +
+                  objective["Teacher check"],
+              );
+            if (objective["Separate evidence"]) {
+              add(
+                "p",
+                objective["Review decision"] + ". Open the checks that match the student's method.",
+              );
+              for (const row of objective["Separate evidence"].split(" | ")) {
+                const skill = db.skills[Number(row) - 1];
+                const link = add("a", skill.Skill, add("p", ""));
+                link.href = "#prerequisites-" + row;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+              }
+            }
+          }
+          const direct = lesson["Direct high school codes"];
+          const component = lesson["Component high school codes"];
+          if (direct) add("p", "Direct skill links · " + direct);
+          if (component) add("p", "Component skill links · " + component);
+          if (!direct && !component)
+            add("p", "No Common Core link for these lesson skills. Check the AP objectives.");
+          const items = document.createElement("ul");
+          for (const row of work)
+            add(
+              "li",
+              (row.time < earlierEnd ? "Earlier" : "Current") +
+                " · Version " +
+                row.version +
+                " · " +
+                row.phase +
+                " · " +
+                row.score +
+                "/" +
+                row.max +
+                " · Submitted " +
+                row.submitted +
+                " · Last graded " +
+                row.graded,
+              items,
+            );
+          article.append(items);
           list.append(article);
         }
       };
@@ -64217,6 +64471,23 @@
             </div>
           </section>
         </details>
+        <details id="appc-review">
+          <summary>Review AP Precalculus grades</summary>
+          <section class="panel">
+            <p>Copy current rows for one student from Written responses. Check the student before each copy. The report cannot detect mixed students or missing regrades. Keep these rows private.</p>
+            <p>Each period includes its end date in Coordinated Universal Time (UTC). The latest grading date sets the period. A regrade replaces the old score even if the new date falls after the cutoff.</p>
+            <p>Compare the original prompt and response with the teacher key. The objectives and Common Core links describe the lesson. A phase score cannot establish mastery of a standard. Check independent work before recording a separate decision. Do not use these grades as MAP Growth results.</p>
+            <form>
+              <p><label>Earlier AP cutoff (UTC) <input type="date" id="appc-earlier"></label></p>
+              <p><label>Current AP cutoff (UTC) <input type="date" id="appc-current"></label></p>
+              <label>AP Precalculus grade rows<textarea id="appc-evidence" rows="5" spellcheck="false" autocomplete="off"></textarea></label>
+              <button type="submit" class="dark">Review grades</button>
+              <button type="reset">Clear AP review</button>
+            </form>
+            <p id="appc-message" role="status"></p>
+            <div id="appc-list"></div>
+          </section>
+        </details>
         <p>Gained means developing followed by mastery. Recheck means mastery followed by developing. Unknown status never counts as a failed attempt. Results describe the entered standards only.</p>`;
       const box = $("#standard-results"),
         out = $("#standard-summary"),
@@ -64240,6 +64511,7 @@
       seriesReviewPanel();
       checkpointReviewPanel("IM1");
       checkpointReviewPanel("IM2");
+      apReviewPanel();
       im3ReviewPanel(summarize, () => {
         if (summarySource === "reviewed") clear();
       });
