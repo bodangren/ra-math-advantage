@@ -23,7 +23,7 @@ const SOURCE_REF =
   "apps/pre-calculus/curriculum/modules/unit-01-polynomial-rational/lesson-1-5/lesson.md (1-5, Example 3)";
 const RENDERER_KEY = "polynomial-inequality-sign-chart";
 const GENERATOR_KEY = "topic15-polynomial-inequality-sign-chart";
-const ALIGNMENT_IDS = ["math.standard.ccss.hsa-apr-b-3"] as const;
+const ALIGNMENT_IDS = ["math.standard.ccss.hsa-ced-a-1", "math.standard.ccss.hsa-apr-b-3"] as const;
 const PLACEHOLDER_IDS = [
   "math.precalc.skill.1.5.find-zeros-with-multiplicity-and-graph-behavior",
   "math.precalc.skill.1.5.apply-complex-conjugate-zeros-theorem",

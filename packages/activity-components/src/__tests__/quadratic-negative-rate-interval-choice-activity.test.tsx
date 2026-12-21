@@ -140,13 +140,13 @@ describe("QuadraticNegativeRateIntervalChoiceActivity", () => {
     expect(screen.getByText("k has a positive rate of change on -10 ≤ x ≤ 8.348.")).toBeTruthy();
     expect(screen.getByText("k has a positive rate of change on -0.663 ≤ x ≤ 5.605.")).toBeTruthy();
     expect(screen.getByText("k has a negative rate of change on -10 ≤ x ≤ 2.470.")).toBeTruthy();
-    expect(screen.getByText("k has a negative rate of change on 2.470 ≤ x ≤ 10.")).toBeTruthy();
+    expect(screen.getByText("k has a negative rate of change on 2.471 ≤ x ≤ 10.")).toBeTruthy();
 
     const radios = screen.getAllByRole("radio");
     expect(radios).toHaveLength(4);
     expect(radios.filter((radio) => (radio as HTMLInputElement).checked)).toHaveLength(1);
     expect(
-      screen.getByRole("radio", { name: /D.*negative rate of change on 2\.470/ }),
+      screen.getByRole("radio", { name: /D.*negative rate of change on 2\.471/ }),
     ).toHaveProperty("checked", true);
     for (const radio of radios) expect(radio).toHaveProperty("disabled", true);
     for (const step of output.solutionSteps)

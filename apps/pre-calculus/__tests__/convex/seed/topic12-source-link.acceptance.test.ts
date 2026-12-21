@@ -126,8 +126,8 @@ describe("Passwater Topic 1.2 authored examples", () => {
       {
         page: 16,
         title: "Example 5: Identify a negative rate interval",
-        result: "[2.470,10]",
-        content: ["3.16 + 4.2x - 0.85x^2", "-10 <= x <= 10", "[2.470,10]", "option D"],
+        result: "The corrected option D uses 2.471 <= x <= 10.",
+        content: ["3.16 + 4.2x - 0.85x^2", "-10 <= x <= 10", "[2.470,10]", "42/17", "option D"],
       },
       {
         page: 16,
@@ -409,7 +409,7 @@ describe("Passwater Topic 1.2 authored examples", () => {
     expect(blueprint).toMatchObject({
       nodeId: "math.precalc.skill.1.2.compare-rates-of-change-across-intervals",
       sourceNodeIds: ["math.precalc.example.1.2.006"],
-      alignmentNodeIds: [],
+      alignmentNodeIds: ["math.standard.ccss.hsf-if-b-6"],
       rendererKey: "table-average-rate-choice",
       rendererModeMap: {
         worked: "table-average-rate-choice",
@@ -603,7 +603,7 @@ describe("Passwater Topic 1.2 authored examples", () => {
     expect(blueprint).toMatchObject({
       nodeId: "math.precalc.skill.1.2.compute-and-interpret-average-rate-of-change",
       sourceNodeIds: ["math.precalc.example.1.2.003"],
-      alignmentNodeIds: [],
+      alignmentNodeIds: ["math.standard.ccss.hsf-if-b-6"],
       rendererKey: "graph-average-rate-choice",
       rendererModeMap: {
         worked: "graph-average-rate-choice",
@@ -797,7 +797,7 @@ describe("Passwater Topic 1.2 authored examples", () => {
     expect(blueprint).toMatchObject({
       nodeId: TOPIC12_POINTWISE_RATE_ORDERING_NODE_ID,
       sourceNodeIds: ["math.precalc.example.1.2.001"],
-      alignmentNodeIds: [],
+      alignmentNodeIds: ["math.standard.ccss.hsf-if-b-6"],
       rendererKey: "pointwise-rate-ordering",
       rendererModeMap: {
         worked: "pointwise-rate-ordering",
@@ -1003,7 +1003,7 @@ describe("Passwater Topic 1.2 authored examples", () => {
     expect(actualCombinedSrs[0]).toEqual({
       nodeId: TOPIC12_POINTWISE_RATE_ORDERING_NODE_ID,
       blueprintId: `${TOPIC12_POINTWISE_RATE_ORDERING_NODE_ID}.blueprint`,
-      standards: [],
+      standards: ["math.standard.ccss.hsf-if-b-6"],
       prerequisites: [],
       difficulty: 0.5,
       generatorKey: "topic12-pointwise-rate-ordering",
@@ -1062,7 +1062,7 @@ describe("Passwater Topic 1.2 authored examples", () => {
     expect(blueprint).toMatchObject({
       nodeId: TOPIC12_POINTWISE_LEAST_RATE_BLUEPRINT_NODE_ID,
       sourceNodeIds: ["math.precalc.example.1.2.002"],
-      alignmentNodeIds: [],
+      alignmentNodeIds: ["math.standard.ccss.hsf-if-b-6"],
       rendererKey: "pointwise-least-rate-choice",
       rendererModeMap: {
         worked: "pointwise-least-rate-choice",
@@ -1198,7 +1198,7 @@ describe("Passwater Topic 1.2 authored examples", () => {
     expect(blueprint).toMatchObject({
       nodeId,
       sourceNodeIds: ["math.precalc.example.1.2.004"],
-      alignmentNodeIds: [],
+      alignmentNodeIds: ["math.standard.ccss.hsf-if-b-6"],
       rendererKey: "negative-rate-context-choice",
       rendererModeMap: {
         worked: "negative-rate-context-choice",
@@ -1408,7 +1408,7 @@ describe("Passwater Topic 1.2 authored examples", () => {
     expect(blueprint).toMatchObject({
       nodeId,
       sourceNodeIds: ["math.precalc.example.1.2.005"],
-      alignmentNodeIds: [],
+      alignmentNodeIds: ["math.standard.ccss.hsf-if-b-4", "math.standard.ccss.hsf-if-b-6"],
       rendererKey: "quadratic-negative-rate-interval-choice",
       rendererModeMap: {
         worked: "quadratic-negative-rate-interval-choice",
@@ -1435,17 +1435,17 @@ describe("Passwater Topic 1.2 authored examples", () => {
       { id: "A", label: "A", rateSign: "positive", startInput: -10, endInput: 8.348 },
       { id: "B", label: "B", rateSign: "positive", startInput: -0.663, endInput: 5.605 },
       { id: "C", label: "C", rateSign: "negative", startInput: -10, endInput: 2.47 },
-      { id: "D", label: "D", rateSign: "negative", startInput: 2.47, endInput: 10 },
+      { id: "D", label: "D", rateSign: "negative", startInput: 2.471, endInput: 10 },
     ]);
     expect(blueprint.workedExampleSpec).toMatchObject({
       givens: [
         "The negative quadratic coefficient makes the parabola open downward.",
-        "The vertex is at x = 2.470.",
+        "The vertex is at x = 42/17, between 2.470 and 2.471.",
         "The rate of change is negative to the right of the vertex.",
       ],
       target: { selectedOptionId: "D" },
       explanation:
-        "The parabola opens downward because its quadratic coefficient is negative. Its vertex is at x = 2.470, so the rate of change is negative to the right of the vertex. Therefore, option D is correct.",
+        "The parabola opens downward. The vertex is at x = 42/17, between 2.470 and 2.471. Every input in option D lies to the right of the vertex.",
     });
     expect(blueprint.workedExampleSpec!.steps.map((step) => step.description)).toEqual(workedSteps);
     expect(guidedProps).toEqual({
@@ -1641,7 +1641,7 @@ describe("Passwater Topic 1.2 authored examples", () => {
     expect(actualCombinedSrs[0]).toEqual({
       nodeId,
       blueprintId: `${nodeId}.blueprint`,
-      standards: [],
+      standards: ["math.standard.ccss.hsf-if-b-4", "math.standard.ccss.hsf-if-b-6"],
       prerequisites: [],
       difficulty: 0.5,
       generatorKey: "topic12-quadratic-negative-rate-interval-choice",
@@ -1750,7 +1750,7 @@ describe("Passwater Topic 1.2 authored examples", () => {
     expect(actualCombinedSrs[0]).toEqual({
       nodeId,
       blueprintId: `${nodeId}.blueprint`,
-      standards: [],
+      standards: ["math.standard.ccss.hsf-if-b-6"],
       prerequisites: [],
       difficulty: 0.5,
       generatorKey: "topic12-negative-rate-context-choice",

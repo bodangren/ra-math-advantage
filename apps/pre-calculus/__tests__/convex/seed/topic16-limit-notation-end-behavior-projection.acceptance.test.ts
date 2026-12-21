@@ -18,7 +18,7 @@ import { generateTopic16LimitNotationEndBehaviorOutput } from "@math-platform/ma
 const GRAPH_DIR = path.join(process.cwd(), "curriculum/skill-graph");
 const NODE_ID = "math.precalc.skill.1.6.write-polynomial-end-behavior-in-limit-notation";
 const SOURCE_ID = "math.precalc.example.1.6.004";
-const ALIGNMENT_IDS = ["math.standard.ccss.hsf-if-b-4", "math.standard.ccss.hsf-if-c-7c"] as const;
+const ALIGNMENT_IDS = ["math.standard.ccss.hsf-if-b-4"] as const;
 const RENDERER_KEY = "polynomial-limit-notation-end-behavior";
 const GENERATOR_KEY = "topic16-limit-notation-end-behavior";
 const MODES = ["worked_example", "guided_practice", "independent_practice"] as const;

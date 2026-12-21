@@ -30,10 +30,7 @@ const GRAPH_DIR = path.resolve(
   "../../curriculum/skill-graph",
 );
 const SOURCE_NODE_ID = "math.precalc.example.1.6.003";
-const ALIGNMENT_NODE_IDS = [
-  "math.standard.ccss.hsf-if-b-4",
-  "math.standard.ccss.hsf-if-c-7c",
-] as const;
+const ALIGNMENT_NODE_IDS = ["math.standard.ccss.hsf-if-c-7c"] as const;
 const MODES = ["worked_example", "guided_practice", "independent_practice"] as const;
 const ACTIVITY_IDS = [
   PRECALCULUS_TOPIC_16_POLYNOMIAL_EQUATION_END_BEHAVIOR_WORKED_ACTIVITY_ID,

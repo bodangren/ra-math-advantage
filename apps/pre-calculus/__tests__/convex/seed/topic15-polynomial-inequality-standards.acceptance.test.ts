@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 const GRAPH_DIR = path.resolve(__dirname, "../../../curriculum/skill-graph");
 const EXAMPLE_ID = "math.precalc.example.1.5.003";
 const HSA_APR_B2_ID = "math.standard.ccss.hsa-apr-b-2";
+const HSA_CED_A1_ID = "math.standard.ccss.hsa-ced-a-1";
 const HSA_APR_B3_ID = "math.standard.ccss.hsa-apr-b-3";
 const SOURCE_REF =
   "apps/pre-calculus/curriculum/modules/unit-01-polynomial-rational/lesson-1-5/lesson.md (1-5, Example 3)";
@@ -22,61 +23,43 @@ function edgesFrom(graph: Graph, sourceId: string): Array<Record<string, unknown
 }
 
 describe("Topic 1.5 Example 3 standards alignment", () => {
-  it("keeps exactly the existing HSA-APR.B.3 alignment in both graph surfaces", () => {
-    const edges = readGraph("edges.json");
-    const standardEdges = readGraph("standard-edges.json");
-
-    expect(
-      edgesFrom(edges, EXAMPLE_ID).filter((edge) => edge.type === "aligned_to_standard"),
-    ).toEqual([
-      {
-        id: "math.alignment.precalc-example-1-5-003-to-ccss-hsa-apr-b-3",
-        type: "aligned_to_standard",
-        sourceId: EXAMPLE_ID,
-        targetId: HSA_APR_B3_ID,
-        weight: 0.75,
-        confidence: "high",
-        sourceRefs: [
-          { source: "CED:1.5", location: "1-5" },
-          { source: "CED:1.5", location: "1-5" },
-        ],
-        derived: true,
-        derivationMethod: "standards-alignment-script",
-        reviewStatus: "draft",
-        rationale: "Aligned via CED topic 1.5",
-        metadata: {
-          isPrimary: false,
-          course: "precalc",
-          originalWeight: 0.7,
-          weightNormalization: "t5-review-remediation",
+  it("limits both the inequality and its supporting zeros to components of standards", () => {
+    const expected = [
+      ["math.alignment.precalc-example-1-5-003-to-ccss-hsa-ced-a-1", HSA_CED_A1_ID, true],
+      ["math.alignment.precalc-example-1-5-003-to-ccss-hsa-apr-b-3", HSA_APR_B3_ID, false],
+    ].map(([id, targetId, isPrimary]) => ({
+      id,
+      type: "aligned_to_standard",
+      sourceId: EXAMPLE_ID,
+      targetId,
+      weight: 0.75,
+      confidence: "high",
+      sourceRefs: [
+        {
+          source:
+            "apps/pre-calculus/curriculum/modules/unit-01-polynomial-rational/lesson-1-5/lesson.md",
+          location: "Example 3",
         },
-      },
-    ]);
-
-    expect(
-      edgesFrom(standardEdges, EXAMPLE_ID).filter((edge) => edge.type === "aligned_to_standard"),
-    ).toEqual([
-      {
-        id: "math.alignment.precalc-example-1-5-003-to-ccss-hsa-apr-b-3",
-        type: "aligned_to_standard",
-        sourceId: EXAMPLE_ID,
-        targetId: HSA_APR_B3_ID,
-        weight: 0.7,
-        confidence: "high",
-        sourceRefs: [
-          { source: "CED:1.5", location: "1-5" },
-          { source: "CED:1.5", location: "1-5" },
-        ],
-        derived: true,
-        derivationMethod: "standards-alignment-script",
-        reviewStatus: "draft",
-        rationale: "Aligned via CED topic 1.5",
-        metadata: {
-          isPrimary: false,
-          course: "precalc",
-        },
-      },
-    ]);
+      ],
+      derived: true,
+      derivationMethod: "worked-example-review",
+      reviewStatus: "draft",
+      rationale:
+        "Use the zeros of a factored polynomial to partition the domain and solve the given inequality with a sign test.",
+      metadata: { isPrimary, course: "precalc", semanticStatus: "component_of_standard" },
+    }));
+    for (const file of ["edges.json", "standard-edges.json"]) {
+      const graph = readGraph(file);
+      expect(
+        edgesFrom(graph, EXAMPLE_ID).filter((edge) => edge.type === "aligned_to_standard"),
+      ).toEqual(expected);
+      const skill = "math.precalc.skill.1.5.solve-polynomial-inequalities-using-sign-charts";
+      expect(
+        edgesFrom(graph, skill)
+          .filter((edge) => edge.type === "aligned_to_standard")
+          .map(({ targetId, metadata }) => ({ targetId, metadata })),
+      ).toEqual(expected.map(({ targetId, metadata }) => ({ targetId, metadata })));
+    }
   });
 
   it("removes the unsupported HSA-APR.B.2 target from both graph surfaces", () => {

@@ -64,11 +64,10 @@ function hasExactlyLabels(values: readonly string[]): boolean {
 }
 
 function isMathematicallyTrue(option: z.infer<typeof optionSchema>, vertexX: number): boolean {
-  const tolerance = 0.001;
   if (option.rateSign === "negative") {
-    return option.startInput >= vertexX - tolerance && option.endInput > vertexX;
+    return option.startInput > vertexX;
   }
-  return option.startInput < vertexX && option.endInput <= vertexX + tolerance;
+  return option.endInput < vertexX;
 }
 
 export const quadraticNegativeRateIntervalChoiceSchema = z

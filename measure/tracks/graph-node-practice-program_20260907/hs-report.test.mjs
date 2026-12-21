@@ -3860,3 +3860,62 @@ test("count the new Unit 3 worked examples without granting polar graphing a Com
     }
   }
 });
+
+test("place AP worked examples by objective and distinguish partial operations", () => {
+  const data = JSON.parse(
+    readFileSync(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url), "utf8")
+      .split('<script id="data" type="application/json">')[1]
+      .split("</script>")[0],
+  );
+  for (const [topic, count] of [
+    ["1.1", 15], ["1.2", 10], ["1.3", 3], ["1.6", 8], ["1.14", 6],
+    ["2.1", 3], ["2.6", 4], ["4.4", 3], ["4.9", 2],
+  ]) {
+    const row = data.lessons.find(item => item.Lesson === "APPC." + topic);
+    assert.equal(Number(row["Worked example count"]), count, topic);
+  }
+  for (const [suffix, direct, other] of [
+    ["1.1.A", [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15]],
+    ["1.2.A", [1, 2, 10]],
+    ["1.2.B", [3, 4, 5, 6, 7, 8, 9]],
+    ["1.3.A", [1, 3]],
+    ["1.3.B", [1, 2, 3]],
+    ["1.6.A", [1, 3, 4, 5, 6, 7, 8]],
+    ["1.14.A", [2, 3, 5]],
+    ["1.14.C", [1, 2, 3, 6]],
+    ["2.1.A", [1, 3]],
+    ["2.1.B", [2, 3]],
+    ["2.6.A", [3], [1]],
+    ["2.6.B", [4], [2]],
+    ["4.4.A", [3], [1, 2]],
+    ["4.8.B", [1], [3]],
+    ["4.9.A", [2], [1]],
+    ["4.11.B", [1, 2], []],
+  ]) {
+    const row = data.objectives.find(item => item.Objective === "APPC-" + suffix);
+    const prefix = "math.us-hs.example.ap-precalc." + suffix.slice(0, -1);
+    const ids = numbers => numbers.map(n => prefix + String(n).padStart(3, "0")).join(" | ");
+    assert.equal(row["Direct Worked examples"], ids(direct), suffix);
+    if (other) assert.equal(row["Other Worked examples"], ids(other), suffix);
+  }
+});
+
+test("count AP worked links without granting a matrix skill for an example", () => {
+  const data = JSON.parse(
+    readFileSync(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url), "utf8")
+      .split('<script id="data" type="application/json">')[1]
+      .split("</script>")[0],
+  );
+  for (const [code, count] of [
+    ["F-BF.A.1a", 22], ["F-BF.A.2", 21], ["F-IF.A.2", 29], ["F-IF.B.4", 80],
+    ["F-IF.B.6", 38], ["F-IF.C.7c", 15], ["F-LE.A.2", 35], ["N-VM.B.4", 3],
+    ["N-VM.C.8", 3], ["N-VM.C.9", 1], ["N-VM.C.11", 3],
+  ]) {
+    const row = data.standards.find(item => item["Common Core"] === code);
+    assert.equal(Number(row["Worked links"]), count, code);
+    if (code === "N-VM.C.9") {
+      assert.equal(row["APPC status"], "Worked only");
+      assert.equal(row["APPC direct rows"] + row["APPC component rows"], "");
+    }
+  }
+});

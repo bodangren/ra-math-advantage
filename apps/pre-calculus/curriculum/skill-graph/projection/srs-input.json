@@ -17,7 +17,9 @@
     {
       "nodeId": "math.precalc.skill.1.1.determine-rate-of-change-sign-from-graphs",
       "blueprintId": "math.precalc.skill.1.1.determine-rate-of-change-sign-from-graphs.blueprint",
-      "standards": [],
+      "standards": [
+        "math.standard.ccss.hsf-if-b-4"
+      ],
       "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
@@ -26,7 +28,9 @@
     {
       "nodeId": "math.precalc.skill.1.1.identify-function-sign-on-intervals-from-graphs",
       "blueprintId": "math.precalc.skill.1.1.identify-function-sign-on-intervals-from-graphs.blueprint",
-      "standards": [],
+      "standards": [
+        "math.standard.ccss.hsf-if-b-4"
+      ],
       "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
@@ -69,8 +73,7 @@
       "nodeId": "math.precalc.skill.1.10.construct-rational-functions-with-specified-discontinuities",
       "blueprintId": "math.precalc.skill.1.10.construct-rational-functions-with-specified-discontinuities.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-if-c-7d",
-        "math.standard.ccss.hsa-apr-d-6"
+        "math.standard.ccss.hsf-if-c-7d"
       ],
       "prerequisites": [
         "math.precalc.skill.1.10.distinguish-holes-from-vertical-asymptotes"
@@ -83,8 +86,7 @@
       "nodeId": "math.precalc.skill.1.10.distinguish-holes-from-vertical-asymptotes",
       "blueprintId": "math.precalc.skill.1.10.distinguish-holes-from-vertical-asymptotes.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-if-c-7d",
-        "math.standard.ccss.hsa-apr-d-6"
+        "math.standard.ccss.hsf-if-c-7d"
       ],
       "prerequisites": [
         "math.precalc.skill.1.9.identify-vertical-asymptotes-by-factoring"
@@ -97,9 +99,7 @@
       "nodeId": "math.precalc.skill.1.11.apply-binomial-theorem-and-pascal-triangle",
       "blueprintId": "math.precalc.skill.1.11.apply-binomial-theorem-and-pascal-triangle.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-apr-c-4",
-        "math.standard.ccss.hsa-apr-d-6",
-        "math.standard.ccss.hsa-apr-b-2"
+        "math.standard.ccss.hsa-apr-c-5"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -110,9 +110,8 @@
       "nodeId": "math.precalc.skill.1.11.convert-between-equivalent-representations-of-rational-functions",
       "blueprintId": "math.precalc.skill.1.11.convert-between-equivalent-representations-of-rational-functions.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-apr-c-4",
         "math.standard.ccss.hsa-apr-d-6",
-        "math.standard.ccss.hsa-apr-b-2"
+        "math.standard.ccss.f-if-c-8"
       ],
       "prerequisites": [
         "math.precalc.skill.1.10.distinguish-holes-from-vertical-asymptotes"
@@ -125,8 +124,7 @@
       "nodeId": "math.precalc.skill.1.12.apply-function-transformations-to-polynomial-functions",
       "blueprintId": "math.precalc.skill.1.12.apply-function-transformations-to-polynomial-functions.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-bf-b-3",
-        "math.standard.ccss.hsf-bf-a-1"
+        "math.standard.ccss.hsf-bf-b-3"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -138,7 +136,7 @@
       "blueprintId": "math.precalc.skill.1.12.determine-domain-and-range-under-transformations.blueprint",
       "standards": [
         "math.standard.ccss.hsf-bf-b-3",
-        "math.standard.ccss.hsf-bf-a-1"
+        "math.standard.ccss.hsf-if-b-5"
       ],
       "prerequisites": [
         "math.precalc.skill.1.12.apply-function-transformations-to-polynomial-functions"
@@ -151,8 +149,7 @@
       "nodeId": "math.precalc.skill.1.13.distinguish-interpolation-from-extrapolation",
       "blueprintId": "math.precalc.skill.1.13.distinguish-interpolation-from-extrapolation.blueprint",
       "standards": [
-        "math.standard.ccss.hss-id-b-6",
-        "math.standard.ccss.hsf-bf-a-1a"
+        "math.standard.ccss.hss-id-b-6a"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -163,8 +160,7 @@
       "nodeId": "math.precalc.skill.1.13.select-function-models-using-successive-differences",
       "blueprintId": "math.precalc.skill.1.13.select-function-models-using-successive-differences.blueprint",
       "standards": [
-        "math.standard.ccss.hss-id-b-6",
-        "math.standard.ccss.hsf-bf-a-1a"
+        "math.standard.ccss.hss-id-b-6a"
       ],
       "prerequisites": [
         "math.precalc.skill.1.2.compute-and-interpret-average-rate-of-change"
@@ -177,8 +173,7 @@
       "nodeId": "math.precalc.skill.1.14.construct-regression-models-and-evaluate-appropriateness",
       "blueprintId": "math.precalc.skill.1.14.construct-regression-models-and-evaluate-appropriateness.blueprint",
       "standards": [
-        "math.standard.ccss.hss-id-b-6",
-        "math.standard.ccss.hsf-bf-a-1a"
+        "math.standard.ccss.hss-id-b-6a"
       ],
       "prerequisites": [
         "math.precalc.skill.1.13.select-function-models-using-successive-differences",
@@ -191,7 +186,9 @@
     {
       "nodeId": "math.precalc.skill.1.2.compare-pointwise-rates-of-change-from-graphs",
       "blueprintId": "math.precalc.skill.1.2.compare-pointwise-rates-of-change-from-graphs.blueprint",
-      "standards": [],
+      "standards": [
+        "math.standard.ccss.hsf-if-b-6"
+      ],
       "prerequisites": [],
       "difficulty": 0.5,
       "generatorKey": "topic12-pointwise-rate-ordering",
@@ -201,7 +198,9 @@
     {
       "nodeId": "math.precalc.skill.1.2.compare-rates-of-change-across-intervals",
       "blueprintId": "math.precalc.skill.1.2.compare-rates-of-change-across-intervals.blueprint",
-      "standards": [],
+      "standards": [
+        "math.standard.ccss.hsf-if-b-6"
+      ],
       "prerequisites": [
         "math.precalc.skill.1.2.compute-and-interpret-average-rate-of-change"
       ],
@@ -213,7 +212,9 @@
     {
       "nodeId": "math.precalc.skill.1.2.compute-and-interpret-average-rate-of-change",
       "blueprintId": "math.precalc.skill.1.2.compute-and-interpret-average-rate-of-change.blueprint",
-      "standards": [],
+      "standards": [
+        "math.standard.ccss.hsf-if-b-6"
+      ],
       "prerequisites": [],
       "difficulty": 0.5,
       "generatorKey": "topic12-graph-average-rate-choice",
@@ -223,7 +224,10 @@
     {
       "nodeId": "math.precalc.skill.1.2.determine-negative-rate-intervals-for-quadratics",
       "blueprintId": "math.precalc.skill.1.2.determine-negative-rate-intervals-for-quadratics.blueprint",
-      "standards": [],
+      "standards": [
+        "math.standard.ccss.hsf-if-b-4",
+        "math.standard.ccss.hsf-if-b-6"
+      ],
       "prerequisites": [],
       "difficulty": 0.5,
       "generatorKey": "topic12-quadratic-negative-rate-interval-choice",
@@ -233,7 +237,9 @@
     {
       "nodeId": "math.precalc.skill.1.2.identify-least-pointwise-rate-of-change-from-graphs",
       "blueprintId": "math.precalc.skill.1.2.identify-least-pointwise-rate-of-change-from-graphs.blueprint",
-      "standards": [],
+      "standards": [
+        "math.standard.ccss.hsf-if-b-6"
+      ],
       "prerequisites": [
         "math.precalc.skill.1.2.compare-pointwise-rates-of-change-from-graphs"
       ],
@@ -245,7 +251,9 @@
     {
       "nodeId": "math.precalc.skill.1.2.model-negative-rate-contexts",
       "blueprintId": "math.precalc.skill.1.2.model-negative-rate-contexts.blueprint",
-      "standards": [],
+      "standards": [
+        "math.standard.ccss.hsf-if-b-6"
+      ],
       "prerequisites": [],
       "difficulty": 0.5,
       "generatorKey": "topic12-negative-rate-context-choice",
@@ -255,10 +263,7 @@
     {
       "nodeId": "math.precalc.skill.1.3.classify-linear-vs-quadratic-from-rate-patterns",
       "blueprintId": "math.precalc.skill.1.3.classify-linear-vs-quadratic-from-rate-patterns.blueprint",
-      "standards": [
-        "math.standard.ccss.hsf-if-b-4",
-        "math.standard.ccss.hsf-le-a-1"
-      ],
+      "standards": [],
       "prerequisites": [],
       "difficulty": 0.5,
       "generatorKey": "topic13-rate-pattern-classification",
@@ -268,10 +273,7 @@
     {
       "nodeId": "math.precalc.skill.1.3.determine-concavity-from-rate-of-change",
       "blueprintId": "math.precalc.skill.1.3.determine-concavity-from-rate-of-change.blueprint",
-      "standards": [
-        "math.standard.ccss.hsf-if-b-4",
-        "math.standard.ccss.hsf-le-a-1"
-      ],
+      "standards": [],
       "prerequisites": [],
       "difficulty": 0.5,
       "generatorKey": "topic13-concavity-from-rate-change",
@@ -281,10 +283,7 @@
     {
       "nodeId": "math.precalc.skill.1.4.describe-rate-of-change-behavior-on-intervals",
       "blueprintId": "math.precalc.skill.1.4.describe-rate-of-change-behavior-on-intervals.blueprint",
-      "standards": [
-        "math.standard.ccss.hsf-if-c-7c",
-        "math.standard.ccss.hsf-if-b-4"
-      ],
+      "standards": [],
       "prerequisites": [
         "math.precalc.skill.1.3.determine-concavity-from-rate-of-change"
       ],
@@ -297,8 +296,7 @@
       "nodeId": "math.precalc.skill.1.4.determine-end-behavior-from-leading-term",
       "blueprintId": "math.precalc.skill.1.4.determine-end-behavior-from-leading-term.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-if-c-7c",
-        "math.standard.ccss.hsf-if-b-4"
+        "math.standard.ccss.hsf-if-c-7c"
       ],
       "prerequisites": [
         "math.precalc.skill.1.4.identify-polynomial-degree-and-leading-coefficient"
@@ -312,8 +310,7 @@
       "nodeId": "math.precalc.skill.1.4.identify-polynomial-degree-and-leading-coefficient",
       "blueprintId": "math.precalc.skill.1.4.identify-polynomial-degree-and-leading-coefficient.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-apr-a-1",
-        "math.standard.ccss.hsf-if-c-7c"
+        "math.standard.ccss.hsa-sse-a-1a"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -325,8 +322,7 @@
       "nodeId": "math.precalc.skill.1.4.identify-relative-and-absolute-extrema-from-graphs",
       "blueprintId": "math.precalc.skill.1.4.identify-relative-and-absolute-extrema-from-graphs.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-apr-a-1",
-        "math.standard.ccss.hsf-if-c-7c"
+        "math.standard.ccss.hsf-if-b-4"
       ],
       "prerequisites": [
         "math.precalc.skill.1.1.identify-intervals-of-increase-decrease-from-graphs"
@@ -340,8 +336,7 @@
       "nodeId": "math.precalc.skill.1.5.apply-complex-conjugate-zeros-theorem",
       "blueprintId": "math.precalc.skill.1.5.apply-complex-conjugate-zeros-theorem.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-apr-b-3",
-        "math.standard.ccss.n-cn-c-7"
+        "math.standard.ccss.hsn-cn-c-8"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -352,8 +347,8 @@
       "nodeId": "math.precalc.skill.1.5.determine-least-polynomial-degree-from-zeros-and-conjugate-pairs",
       "blueprintId": "math.precalc.skill.1.5.determine-least-polynomial-degree-from-zeros-and-conjugate-pairs.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-apr-b-3",
-        "math.standard.ccss.n-cn-c-7"
+        "math.standard.ccss.hsn-cn-c-9",
+        "math.standard.ccss.hsn-cn-c-8"
       ],
       "prerequisites": [
         "math.precalc.skill.1.5.apply-complex-conjugate-zeros-theorem"
@@ -367,8 +362,7 @@
       "nodeId": "math.precalc.skill.1.5.find-real-zeros-and-multiplicities-from-factored-form",
       "blueprintId": "math.precalc.skill.1.5.find-real-zeros-and-multiplicities-from-factored-form.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-apr-b-3",
-        "math.standard.ccss.n-cn-c-7"
+        "math.standard.ccss.hsa-apr-b-3"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -381,7 +375,7 @@
       "blueprintId": "math.precalc.skill.1.5.find-zeros-with-multiplicity-and-graph-behavior.blueprint",
       "standards": [
         "math.standard.ccss.hsa-apr-b-3",
-        "math.standard.ccss.n-cn-c-7"
+        "math.standard.ccss.hsf-if-c-7c"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -392,6 +386,7 @@
       "nodeId": "math.precalc.skill.1.5.solve-polynomial-inequalities-using-sign-charts",
       "blueprintId": "math.precalc.skill.1.5.solve-polynomial-inequalities-using-sign-charts.blueprint",
       "standards": [
+        "math.standard.ccss.hsa-ced-a-1",
         "math.standard.ccss.hsa-apr-b-3"
       ],
       "prerequisites": [
@@ -405,7 +400,9 @@
     {
       "nodeId": "math.precalc.skill.1.6.describe-polynomial-end-behavior-from-graphs",
       "blueprintId": "srs.math.precalc.skill.1.6.describe-polynomial-end-behavior-from-graphs",
-      "standards": [],
+      "standards": [
+        "math.standard.ccss.hsf-if-b-4"
+      ],
       "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
@@ -415,7 +412,6 @@
       "nodeId": "math.precalc.skill.1.6.determine-polynomial-end-behavior-from-equations",
       "blueprintId": "math.precalc.skill.1.6.determine-polynomial-end-behavior-from-equations.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-if-b-4",
         "math.standard.ccss.hsf-if-c-7c"
       ],
       "prerequisites": [
@@ -429,7 +425,10 @@
     {
       "nodeId": "math.precalc.skill.1.6.observe-function-end-behavior-with-a-graphing-calculator",
       "blueprintId": "srs.math.precalc.skill.1.6.observe-function-end-behavior-with-a-graphing-calculator",
-      "standards": [],
+      "standards": [
+        "math.standard.ccss.f-if-c-7",
+        "math.standard.ccss.hsf-if-b-4"
+      ],
       "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
@@ -438,7 +437,9 @@
     {
       "nodeId": "math.precalc.skill.1.6.sketch-polynomial-functions-from-end-behavior",
       "blueprintId": "srs.math.precalc.skill.1.6.sketch-polynomial-functions-from-end-behavior",
-      "standards": [],
+      "standards": [
+        "math.standard.ccss.hsf-if-c-7c"
+      ],
       "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
@@ -448,8 +449,7 @@
       "nodeId": "math.precalc.skill.1.6.write-polynomial-end-behavior-in-limit-notation",
       "blueprintId": "math.precalc.skill.1.6.write-polynomial-end-behavior-in-limit-notation.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-if-b-4",
-        "math.standard.ccss.hsf-if-c-7c"
+        "math.standard.ccss.hsf-if-b-4"
       ],
       "prerequisites": [
         "math.precalc.skill.1.6.determine-polynomial-end-behavior-from-equations"
@@ -477,8 +477,8 @@
       "nodeId": "math.precalc.skill.1.7.find-slant-asymptotes-by-long-division",
       "blueprintId": "math.precalc.skill.1.7.find-slant-asymptotes-by-long-division.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-if-c-7d",
-        "math.standard.ccss.hsa-apr-d-6"
+        "math.standard.ccss.hsa-apr-d-6",
+        "math.standard.ccss.hsf-if-c-7d"
       ],
       "prerequisites": [
         "math.precalc.skill.1.7.classify-rational-end-behavior-three-cases"
@@ -491,8 +491,7 @@
       "nodeId": "math.precalc.skill.1.8.find-rational-function-zeros-with-domain-restrictions",
       "blueprintId": "math.precalc.skill.1.8.find-rational-function-zeros-with-domain-restrictions.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-if-c-7d",
-        "math.standard.ccss.hsa-rei-a-2"
+        "math.standard.ccss.hsf-if-c-7d"
       ],
       "prerequisites": [
         "math.precalc.skill.1.5.find-real-zeros-and-multiplicities-from-factored-form"
@@ -505,8 +504,8 @@
       "nodeId": "math.precalc.skill.1.8.solve-rational-inequalities-by-sign-chart",
       "blueprintId": "math.precalc.skill.1.8.solve-rational-inequalities-by-sign-chart.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-if-c-7d",
-        "math.standard.ccss.hsa-rei-a-2"
+        "math.standard.ccss.hsa-ced-a-1",
+        "math.standard.ccss.hsf-if-c-7d"
       ],
       "prerequisites": [
         "math.precalc.skill.1.8.find-rational-function-zeros-with-domain-restrictions"
@@ -519,8 +518,7 @@
       "nodeId": "math.precalc.skill.1.9.identify-vertical-asymptotes-by-factoring",
       "blueprintId": "math.precalc.skill.1.9.identify-vertical-asymptotes-by-factoring.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-if-c-7d",
-        "math.standard.ccss.hsa-apr-d-6"
+        "math.standard.ccss.hsf-if-c-7d"
       ],
       "prerequisites": [
         "math.precalc.skill.1.8.find-rational-function-zeros-with-domain-restrictions"
@@ -533,8 +531,7 @@
       "nodeId": "math.precalc.skill.1.9.write-one-sided-limit-statements-at-vertical-asymptotes",
       "blueprintId": "math.precalc.skill.1.9.write-one-sided-limit-statements-at-vertical-asymptotes.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-if-c-7d",
-        "math.standard.ccss.hsa-apr-d-6"
+        "math.standard.ccss.hsf-if-c-7d"
       ],
       "prerequisites": [
         "math.precalc.skill.1.9.identify-vertical-asymptotes-by-factoring"
@@ -547,8 +544,8 @@
       "nodeId": "math.precalc.skill.2.1.construct-arithmetic-and-geometric-sequences",
       "blueprintId": "math.precalc.skill.2.1.construct-arithmetic-and-geometric-sequences.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-le-a-2",
-        "math.standard.ccss.hsf-bf-a-1a"
+        "math.standard.ccss.f-bf-a-2",
+        "math.standard.ccss.hsf-le-a-2"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -560,7 +557,7 @@
       "blueprintId": "math.precalc.skill.2.10.identify-inverses-of-exponential-functions.blueprint",
       "standards": [
         "math.standard.ccss.hsf-bf-b-5",
-        "math.standard.ccss.hsf-le-a-4"
+        "math.standard.ccss.hsf-bf-b-4"
       ],
       "prerequisites": [
         "math.precalc.skill.2.8.find-and-verify-inverse-functions",
@@ -575,7 +572,7 @@
       "blueprintId": "math.precalc.skill.2.11.analyze-logarithmic-function-properties.blueprint",
       "standards": [
         "math.standard.ccss.hsf-if-c-7e",
-        "math.standard.ccss.hsf-bf-b-5"
+        "math.standard.ccss.hsf-if-b-4"
       ],
       "prerequisites": [
         "math.precalc.skill.2.10.identify-inverses-of-exponential-functions"
@@ -588,8 +585,7 @@
       "nodeId": "math.precalc.skill.2.12.expand-and-condense-logarithmic-expressions",
       "blueprintId": "math.precalc.skill.2.12.expand-and-condense-logarithmic-expressions.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-bf-b-5",
-        "math.standard.ccss.hsf-le-a-4"
+        "math.standard.ccss.hsf-bf-b-5"
       ],
       "prerequisites": [
         "math.precalc.skill.2.9.evaluate-and-convert-logarithmic-expressions"
@@ -602,8 +598,8 @@
       "nodeId": "math.precalc.skill.2.13.find-inverses-of-exponential-and-logarithmic-functions",
       "blueprintId": "math.precalc.skill.2.13.find-inverses-of-exponential-and-logarithmic-functions.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-le-a-4",
-        "math.standard.ccss.hsa-rei-a-2"
+        "math.standard.ccss.hsf-bf-b-4a",
+        "math.standard.ccss.hsf-bf-b-5"
       ],
       "prerequisites": [
         "math.precalc.skill.2.8.find-and-verify-inverse-functions"
@@ -617,7 +613,7 @@
       "blueprintId": "math.precalc.skill.2.13.solve-exponential-and-logarithmic-equations.blueprint",
       "standards": [
         "math.standard.ccss.hsf-le-a-4",
-        "math.standard.ccss.hsa-rei-a-2"
+        "math.standard.ccss.hsf-bf-b-5"
       ],
       "prerequisites": [
         "math.precalc.skill.2.12.expand-and-condense-logarithmic-expressions"
@@ -630,8 +626,7 @@
       "nodeId": "math.precalc.skill.2.14.construct-logarithmic-models-from-data",
       "blueprintId": "math.precalc.skill.2.14.construct-logarithmic-models-from-data.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-le-a-4",
-        "math.standard.ccss.hsf-le-b-5"
+        "math.standard.ccss.hss-id-b-6a"
       ],
       "prerequisites": [
         "math.precalc.skill.2.13.solve-exponential-and-logarithmic-equations"
@@ -644,7 +639,7 @@
       "nodeId": "math.precalc.skill.2.15.use-semi-log-plots-to-linearize-exponential-data",
       "blueprintId": "math.precalc.skill.2.15.use-semi-log-plots-to-linearize-exponential-data.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-le-a-4",
+        "math.standard.ccss.hsf-bf-b-5",
         "math.standard.ccss.hss-id-b-6"
       ],
       "prerequisites": [
@@ -659,7 +654,7 @@
       "blueprintId": "math.precalc.skill.2.2.classify-sequences-as-arithmetic-or-geometric.blueprint",
       "standards": [
         "math.standard.ccss.hsf-le-a-1",
-        "math.standard.ccss.hsf-le-a-2"
+        "math.standard.ccss.f-bf-a-2"
       ],
       "prerequisites": [
         "math.precalc.skill.2.1.construct-arithmetic-and-geometric-sequences"
@@ -686,8 +681,7 @@
       "nodeId": "math.precalc.skill.2.4.manipulate-exponential-expressions-into-standard-form",
       "blueprintId": "math.precalc.skill.2.4.manipulate-exponential-expressions-into-standard-form.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-if-c-7e",
-        "math.standard.ccss.n-rn-a-2"
+        "math.standard.ccss.hsa-sse-b-3c"
       ],
       "prerequisites": [
         "math.precalc.skill.2.3.analyze-exponential-function-growth-and-decay"
@@ -714,8 +708,7 @@
       "nodeId": "math.precalc.skill.2.6.validate-function-models-with-residual-analysis",
       "blueprintId": "math.precalc.skill.2.6.validate-function-models-with-residual-analysis.blueprint",
       "standards": [
-        "math.standard.ccss.hss-id-b-6",
-        "math.standard.ccss.hsf-le-a-1"
+        "math.standard.ccss.hss-id-b-6b"
       ],
       "prerequisites": [
         "math.precalc.skill.1.14.construct-regression-models-and-evaluate-appropriateness"
@@ -728,8 +721,8 @@
       "nodeId": "math.precalc.skill.2.7.compute-and-analyze-function-compositions",
       "blueprintId": "math.precalc.skill.2.7.compute-and-analyze-function-compositions.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-bf-a-1",
-        "math.standard.ccss.hsf-bf-b-4"
+        "math.standard.ccss.hsf-bf-a-1c",
+        "math.standard.ccss.hsf-if-a-2"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -740,8 +733,8 @@
       "nodeId": "math.precalc.skill.2.8.find-and-verify-inverse-functions",
       "blueprintId": "math.precalc.skill.2.8.find-and-verify-inverse-functions.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-bf-b-4",
-        "math.standard.ccss.hsf-bf-b-5"
+        "math.standard.ccss.hsf-bf-b-4a",
+        "math.standard.ccss.hsf-bf-b-4b"
       ],
       "prerequisites": [
         "math.precalc.skill.2.7.compute-and-analyze-function-compositions"
@@ -754,8 +747,7 @@
       "nodeId": "math.precalc.skill.2.9.evaluate-and-convert-logarithmic-expressions",
       "blueprintId": "math.precalc.skill.2.9.evaluate-and-convert-logarithmic-expressions.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-bf-b-5",
-        "math.standard.ccss.n-rn-a-1"
+        "math.standard.ccss.hsf-bf-b-5"
       ],
       "prerequisites": [
         "math.precalc.skill.2.3.analyze-exponential-function-growth-and-decay"
@@ -963,10 +955,7 @@
     {
       "nodeId": "math.precalc.skill.4.1.represent-curves-using-parametric-functions",
       "blueprintId": "math.precalc.skill.4.1.represent-curves-using-parametric-functions.blueprint",
-      "standards": [
-        "math.standard.ccss.hsf-bf-a-1",
-        "math.standard.ccss.hsa-ced-a-2"
-      ],
+      "standards": [],
       "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
@@ -976,8 +965,7 @@
       "nodeId": "math.precalc.skill.4.10.perform-matrix-operations",
       "blueprintId": "math.precalc.skill.4.10.perform-matrix-operations.blueprint",
       "standards": [
-        "math.standard.ccss.hsn-vm-c-6",
-        "math.standard.ccss.hsn-vm-c-7"
+        "math.standard.ccss.hsn-vm-c-8"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -988,8 +976,8 @@
       "nodeId": "math.precalc.skill.4.11.compute-determinant-and-inverse-of-matrices",
       "blueprintId": "math.precalc.skill.4.11.compute-determinant-and-inverse-of-matrices.blueprint",
       "standards": [
-        "math.standard.ccss.hsn-vm-c-8",
-        "math.standard.ccss.hsn-vm-c-9"
+        "math.standard.ccss.hsn-vm-c-10",
+        "math.standard.ccss.hsn-vm-c-12"
       ],
       "prerequisites": [
         "math.precalc.skill.4.10.perform-matrix-operations"
@@ -1002,8 +990,9 @@
       "nodeId": "math.precalc.skill.4.12.apply-linear-transformations-using-matrices",
       "blueprintId": "math.precalc.skill.4.12.apply-linear-transformations-using-matrices.blueprint",
       "standards": [
-        "math.standard.ccss.hsn-vm-c-10",
-        "math.standard.ccss.hsn-vm-c-11"
+        "math.standard.ccss.hsn-vm-c-11",
+        "math.standard.ccss.g-co-a-2",
+        "math.standard.ccss.hsn-vm-c-12"
       ],
       "prerequisites": [
         "math.precalc.skill.4.10.perform-matrix-operations",
@@ -1017,8 +1006,9 @@
       "nodeId": "math.precalc.skill.4.13.interpret-matrices-as-functions",
       "blueprintId": "math.precalc.skill.4.13.interpret-matrices-as-functions.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-rei-c-9",
-        "math.standard.ccss.hsn-vm-c-6"
+        "math.standard.ccss.hsn-vm-c-12",
+        "math.standard.ccss.hsf-bf-a-1c",
+        "math.standard.ccss.hsn-vm-c-11"
       ],
       "prerequisites": [
         "math.precalc.skill.4.12.apply-linear-transformations-using-matrices"
@@ -1032,11 +1022,10 @@
       "blueprintId": "math.precalc.skill.4.14.model-contexts-with-matrices.blueprint",
       "standards": [
         "math.standard.ccss.hsn-vm-c-6",
-        "math.standard.ccss.hsa-rei-c-9"
+        "math.standard.ccss.hsn-vm-c-11"
       ],
       "prerequisites": [
-        "math.precalc.skill.4.10.perform-matrix-operations",
-        "math.precalc.skill.4.11.compute-determinant-and-inverse-of-matrices"
+        "math.precalc.skill.4.10.perform-matrix-operations"
       ],
       "difficulty": 0.5,
       "generatorReady": false,
@@ -1046,8 +1035,8 @@
       "nodeId": "math.precalc.skill.4.2.model-planar-motion-with-parametric-functions",
       "blueprintId": "math.precalc.skill.4.2.model-planar-motion-with-parametric-functions.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-bf-a-1",
-        "math.standard.ccss.hsa-ced-a-2"
+        "math.standard.ccss.hsn-vm-a-3",
+        "math.standard.ccss.hsf-if-b-4"
       ],
       "prerequisites": [
         "math.precalc.skill.4.1.represent-curves-using-parametric-functions"
@@ -1060,8 +1049,8 @@
       "nodeId": "math.precalc.skill.4.3.compute-rates-of-change-for-parametric-functions",
       "blueprintId": "math.precalc.skill.4.3.compute-rates-of-change-for-parametric-functions.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-bf-a-1",
-        "math.standard.ccss.hsf-if-a-2"
+        "math.standard.ccss.hsf-if-b-6",
+        "math.standard.ccss.hsn-vm-a-3"
       ],
       "prerequisites": [
         "math.precalc.skill.4.1.represent-curves-using-parametric-functions",
@@ -1074,10 +1063,7 @@
     {
       "nodeId": "math.precalc.skill.4.4.parametrize-lines-and-circles",
       "blueprintId": "math.precalc.skill.4.4.parametrize-lines-and-circles.blueprint",
-      "standards": [
-        "math.standard.ccss.hsf-bf-a-1",
-        "math.standard.ccss.hsa-ced-a-2"
-      ],
+      "standards": [],
       "prerequisites": [
         "math.precalc.skill.4.1.represent-curves-using-parametric-functions",
         "math.precalc.skill.3.3.find-exact-trigonometric-values-at-special-angles"
@@ -1090,8 +1076,8 @@
       "nodeId": "math.precalc.skill.4.5.work-with-implicitly-defined-functions",
       "blueprintId": "math.precalc.skill.4.5.work-with-implicitly-defined-functions.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-bf-b-3",
-        "math.standard.ccss.hsf-if-c-7d"
+        "math.standard.ccss.a-rei-d-10",
+        "math.standard.ccss.a-ced-a-4"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -1102,8 +1088,7 @@
       "nodeId": "math.precalc.skill.4.6.classify-and-analyze-conic-sections",
       "blueprintId": "math.precalc.skill.4.6.classify-and-analyze-conic-sections.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-if-c-7d",
-        "math.standard.ccss.hsa-ced-a-2"
+        "math.standard.ccss.a-rei-d-10"
       ],
       "prerequisites": [
         "math.precalc.skill.4.5.work-with-implicitly-defined-functions"
@@ -1115,10 +1100,7 @@
     {
       "nodeId": "math.precalc.skill.4.7.parametrize-implicitly-defined-conics",
       "blueprintId": "math.precalc.skill.4.7.parametrize-implicitly-defined-conics.blueprint",
-      "standards": [
-        "math.standard.ccss.hsf-bf-a-1",
-        "math.standard.ccss.hsf-bf-b-3"
-      ],
+      "standards": [],
       "prerequisites": [
         "math.precalc.skill.4.6.classify-and-analyze-conic-sections",
         "math.precalc.skill.4.4.parametrize-lines-and-circles"
@@ -1132,7 +1114,8 @@
       "blueprintId": "math.precalc.skill.4.8.perform-vector-operations.blueprint",
       "standards": [
         "math.standard.ccss.hsn-vm-a-1",
-        "math.standard.ccss.hsn-vm-a-2"
+        "math.standard.ccss.hsn-vm-b-4",
+        "math.standard.ccss.hsn-vm-b-5"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -1144,7 +1127,7 @@
       "blueprintId": "math.precalc.skill.4.9.analyze-vector-valued-functions.blueprint",
       "standards": [
         "math.standard.ccss.hsn-vm-a-3",
-        "math.standard.ccss.hsn-vm-b-4"
+        "math.standard.ccss.hsn-vm-a-2"
       ],
       "prerequisites": [
         "math.precalc.skill.4.8.perform-vector-operations"

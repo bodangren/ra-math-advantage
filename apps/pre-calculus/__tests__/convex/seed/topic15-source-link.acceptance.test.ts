@@ -47,7 +47,7 @@ describe("Topic 1.5 Example 1 source-to-skill graph link", () => {
         exampleNumber: 1,
         sourceLesson: "1-5",
         rawText:
-          "Find all real zeros with multiplicity.\na) [f(x) = -2x^3(x+1)(x-4)^2] → Degree: [3 + 1 + 2 = 6]. Zeros: [x = 0] (mult. 3), [x = -1] (mult. 1), [x = 4] (mult. 2).\nb) [g(x) = 3(x^2 - 4)(x - 2)^4 = 3(x-2)(x+2)(x-2)^4] → Zeros: [x = 2] (mult. 5), [x = -2] (mult. 1).",
+          "**Example 1:** Find all real zeros with multiplicity.\n\na) $f(x) = -2x^3(x+1)(x-4)^2$ → Degree: $3 + 1 + 2 = 6$. Zeros: $x = 0$ (mult. 3), $x = -1$ (mult. 1), $x = 4$ (mult. 2).\n\nb) $g(x) = 3(x^2 - 4)(x - 2)^4 = 3(x-2)(x+2)(x-2)^4$ → Zeros: $x = 2$ (mult. 5), $x = -2$ (mult. 1).",
       },
     };
     const nodesCatalog = readCatalog("nodes.json");
@@ -59,8 +59,7 @@ describe("Topic 1.5 Example 1 source-to-skill graph link", () => {
     const expectedSecondSource = {
       id: SECOND_SOURCE_ID,
       kind: "worked_example",
-      title:
-        "Example 2: The zero [x = isqrt{3}] is given for polynomial [f]. Since complex zeros come in",
+      title: "Example 2: Find the least degree using real zeros and a conjugate pair",
       domain: "math.precalc",
       sourceRefs: [SECOND_SOURCE_REF],
       reviewStatus: "draft",
@@ -71,11 +70,39 @@ describe("Topic 1.5 Example 1 source-to-skill graph link", () => {
         exampleNumber: 2,
         sourceLesson: "1-5",
         rawText:
-          "The zero [x = isqrt{3}] is given for polynomial [f]. Since complex zeros come in conjugate pairs, [x = -isqrt{3}] is also a zero. The graph shows at least 3 real zeros. So: 2 complex + 3 real = least degree 5.",
+          "**Example 2.** A polynomial $f$ with real coefficients has three distinct real zeros and the nonreal zero $x=i\\sqrt{3}$. What is its least possible degree?\n\nThe conjugate $-i\\sqrt{3}$ must also be a zero. The pair contributes two zeros. The three real zeros raise the minimum degree to 5. For example, $f(x)=x(x-1)(x+1)(x^2+3)$ has exactly these types of zeros.",
       },
     };
     expect(findNodes(nodesCatalog, SECOND_SOURCE_ID)).toEqual([expectedSecondSource]);
     expect(findNodes(draftCatalog, SECOND_SOURCE_ID)).toEqual([expectedSecondSource]);
+  });
+
+  it("distinguishes real factors from degree and conjugate pairs on both graph surfaces", () => {
+    const real = ["math.standard.ccss.hsa-apr-b-3"];
+    const degree = ["math.standard.ccss.hsn-cn-c-9", "math.standard.ccss.hsn-cn-c-8"];
+    for (const file of ["edges.json", "standard-edges.json"]) {
+      const edges = readCatalog(file).edges ?? [];
+      for (const [sourceId, codes] of [
+        [SOURCE_ID, real],
+        [SKILL_ID, real],
+        [SECOND_SOURCE_ID, degree],
+        [SECOND_SKILL_ID, degree],
+      ] as const) {
+        const links = edges.filter(
+          (e) => e.type === "aligned_to_standard" && e.sourceId === sourceId,
+        );
+        expect(links.map(({ targetId, metadata }) => ({ targetId, metadata }))).toEqual(
+          codes.map((targetId, index) => ({
+            targetId,
+            metadata: {
+              course: "precalc",
+              isPrimary: index === 0,
+              semanticStatus: "component_of_standard",
+            },
+          })),
+        );
+      }
+    }
   });
 
   it("mirrors the exact capability with its accepted generator and renderer keys", () => {

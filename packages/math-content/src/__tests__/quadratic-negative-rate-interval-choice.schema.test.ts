@@ -8,7 +8,7 @@ import { getPropsSchema } from "../index";
 
 const SOURCE_STEPS = [
   "The quadratic opens downward.",
-  "The vertex is at x = 2.470.",
+  "The vertex is at x = 42/17, between 2.470 and 2.471.",
   "The rate is negative to the right of the vertex, so option D is correct.",
 ] as const;
 
@@ -59,11 +59,10 @@ function isTrueStatement(
   option: ReturnType<typeof independentProps>["options"][number],
 ): boolean {
   const vertexX = -props.linearCoefficient / (2 * props.quadraticCoefficient);
-  const tolerance = 0.001;
   if (option.rateSign === "negative") {
-    return option.startInput >= vertexX - tolerance && option.endInput > vertexX;
+    return option.startInput > vertexX;
   }
-  return option.startInput < vertexX && option.endInput <= vertexX + tolerance;
+  return option.endInput < vertexX;
 }
 
 function expectRejected(value: unknown) {
@@ -180,6 +179,18 @@ describe("quadratic-negative-rate-interval-choice schema", () => {
     });
   });
 
+  it("rejects intervals that include the vertex or cross it by less than 0.001", () => {
+    for (const startInput of [2.47, 42 / 17]) {
+      const invalid = independentProps();
+      invalid.options[3]!.startInput = startInput;
+      expectRejected(invalid);
+    }
+    const invalid = independentProps();
+    invalid.options[3]!.rateSign = "positive";
+    invalid.options[0]!.endInput = 2.471;
+    expectRejected(invalid);
+  });
+
   it("requires exactly one mathematically true interval statement", () => {
     const zeroTrue = independentProps();
     zeroTrue.options[3]!.rateSign = "positive";
@@ -187,7 +198,7 @@ describe("quadratic-negative-rate-interval-choice schema", () => {
 
     const multipleTrue = independentProps();
     multipleTrue.options[2]!.rateSign = "negative";
-    multipleTrue.options[2]!.startInput = 2.47;
+    multipleTrue.options[2]!.startInput = 2.471;
     multipleTrue.options[2]!.endInput = 9;
     expectRejected(multipleTrue);
 

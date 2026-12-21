@@ -25,7 +25,7 @@ describe('Topic 1.1 source repair', () => {
       expect(document.nodes.find((entry) => entry.id === legacyId)).toMatchObject({
         reviewStatus: 'rejected',
         independentPracticeReady: false,
-        exceptions: [expect.objectContaining({ type: 'other' })],
+        exceptions: [expect.objectContaining({ type: 'other' }), expect.objectContaining({ type: 'alignment' })],
       });
       expect(document.edges?.some((edge) => edge.sourceId === legacyId || edge.targetId === legacyId) ?? false).toBe(false);
     }

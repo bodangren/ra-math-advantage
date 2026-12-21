@@ -21,7 +21,7 @@ const SOURCE_REF =
   "apps/pre-calculus/curriculum/modules/unit-01-polynomial-rational/lesson-1-5/lesson.md (1-5, Example 1)";
 const RENDERER_KEY = "real-zeros-and-multiplicities";
 const GENERATOR_KEY = "topic15-real-zeros-and-multiplicities-from-factored-form";
-const ALIGNMENT_IDS = ["math.standard.ccss.hsa-apr-b-3", "math.standard.ccss.n-cn-c-7"];
+const ALIGNMENT_IDS = ["math.standard.ccss.hsa-apr-b-3"];
 
 type JsonDocument = {
   nodes?: Array<Record<string, unknown> & { id: string }>;

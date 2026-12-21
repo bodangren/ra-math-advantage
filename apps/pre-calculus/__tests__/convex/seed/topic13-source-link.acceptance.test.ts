@@ -25,18 +25,18 @@ import type { KnowledgeBlueprint } from "@math-platform/knowledge-space-practice
 
 const EXAMPLE_ONE_ID = "math.precalc.example.1.3.001";
 const EXAMPLE_TWO_ID = "math.precalc.example.1.3.002";
+const EXAMPLE_THREE_ID = "math.precalc.example.1.3.003";
 const CLASSIFICATION_NODE_ID = TOPIC13_RATE_PATTERN_CLASSIFICATION_NODE_ID;
 const CONCAVITY_NODE_ID = TOPIC13_CONCAVITY_FROM_RATE_CHANGE_NODE_ID;
 const SOURCE_REF_ONE =
   "apps/pre-calculus/curriculum/modules/unit-01-polynomial-rational/lesson-1-3/lesson.md (1-3, Example 1)";
 const SOURCE_REF_TWO =
   "apps/pre-calculus/curriculum/modules/unit-01-polynomial-rational/lesson-1-3/lesson.md (1-3, Example 2)";
+const SOURCE_REF_THREE =
+  "apps/pre-calculus/curriculum/modules/unit-01-polynomial-rational/lesson-1-3/lesson.md (1-3, Example 3)";
 const CLASSIFICATION_RENDERER_KEY = "rate-pattern-classification";
 const CLASSIFICATION_GENERATOR_KEY = "topic13-rate-pattern-classification";
-const CLASSIFICATION_ALIGNMENTS = [
-  "math.standard.ccss.hsf-if-b-4",
-  "math.standard.ccss.hsf-le-a-1",
-] as const;
+const CONCAVITY_EXCEPTION = { type: "alignment", reason: "CCSS has no standard for concavity." };
 const GUIDED_STEPS = [
   "Find each input width.",
   "Divide each output change by its input width.",
@@ -102,7 +102,7 @@ function serializedKeys(value: unknown): string[] {
 }
 
 describe("Topic 1.3 source-to-skill graph reconciliation", () => {
-  it("keeps both authored examples exact and synchronized across graph catalogs", () => {
+  it("keeps all three authored examples exact and synchronized across graph catalogs", () => {
     const nodesCatalog = readCatalog("nodes.json");
     const draftCatalog = readCatalog("draft-nodes.json");
     const edgesCatalog = readCatalog("edges.json");
@@ -111,16 +111,50 @@ describe("Topic 1.3 source-to-skill graph reconciliation", () => {
     const expectedRawText = new Map([
       [
         EXAMPLE_ONE_ID,
-        "Could each function be linear, quadratic, or neither?\na) [x: 1, 2, 3, 4] → [f(x): 0, 1, 4, 9]\n**Solution:** Successive differences: 1, 3, 5. These increase by 2 (constant second differences). Since input intervals are equal (width 1), [f] could be **quadratic** (concave up).\nb) [x: 1, 2, 5, 10] → [g(x): 0, 1, 4, 9]\n**Solution:** The input widths are 1, 3, and 5. The output changes are also 1, 3, and 5. Each average rate is 1, so g could be linear: g(x) = x - 1.\nc) [x: 1, 1.1, 1.2, 1.3] → [p(x): 1, 7, 11, 13]\n**Solution:** Successive differences: 6, 4, 2. These decrease by 2 (constant second differences of [-2]). Input intervals are equal (width 0.1). [p] could be **quadratic** (concave down).",
+        String.raw`**Example 1:** Could each function be linear, quadratic, or neither?
+
+a) $x: 1, 2, 3, 4$ → $f(x): 0, 1, 4, 9$
+
+**Solution:** Successive differences: 1, 3, 5. These increase by 2 (constant second differences). Since input intervals are equal (width 1), $f$ could be **quadratic** (concave up).
+
+b) $x: 1, 2, 5, 10$ → $g(x): 0, 1, 4, 9$
+
+**Solution:** Successive differences: 1, 3, 5 (same values as part a). But input intervals are unequal (widths 1, 3, 5). The average rates are $1/1=1$, $3/3=1$, and $5/5=1$. They are equal, so a linear model $g(x)=x-1$ fits all four points. Unequal intervals require divided differences rather than raw output differences.
+
+c) $x: 1, 1.1, 1.2, 1.3$ → $p(x): 1, 7, 11, 13$
+
+**Solution:** Successive differences: 6, 4, 2. These decrease by 2 (constant second differences of $-2$). Input intervals are equal (width 0.1). $p$ could be **quadratic** (concave down).`,
       ],
       [
         EXAMPLE_TWO_ID,
-        "Determine concavity.\n[x: 1, 1.1, 1.2, 1.3] → [k(x): 4, 1, -1, -2]\n**Solution:** Differences: [-3], [-2], [-1]. These are *increasing* (from -3 to -2 to -1). The function is **concave up**.",
+        String.raw`**Example 2.** Determine the concavity of a quadratic model for these points.
+
+$x: 1, 1.1, 1.2, 1.3$ → $k(x): 4, 1, -1, -2$
+
+**Solution:** Differences: $-3$, $-2$, $-1$. These are *increasing* (from -3 to -2 to -1). The function is **concave up**.`,
+      ],
+      [
+        EXAMPLE_THREE_ID,
+        String.raw`**Example 3.** Compare the average rates of $L(x)=3x$, $Q(x)=x^2$ and the sequence $a_n=2^n$ on consecutive intervals with endpoints $1,2,3,4$. How do the rates change?
+
+**Solution.** Each input step is 1. Subtract consecutive outputs and divide by 1. Then subtract consecutive rates.
+
+- The line has outputs $3,6,9,12$. Its rates are $3,3,3$. The changes in rate are $0,0$.
+- The quadratic has outputs $1,4,9,16$. Its rates are $3,5,7$. The changes are $2,2$.
+- The sequence has terms $2,4,8,16$. Its rates are $2,4,8$. The changes are $2,4$. Use only integer indices.`,
       ],
     ]);
+    const lesson = fs.readFileSync(
+      path.join(
+        process.cwd(),
+        "curriculum/modules/unit-01-polynomial-rational/lesson-1-3/lesson.md",
+      ),
+      "utf8",
+    );
+    expect(lesson).toContain([...expectedRawText.values()].join("\n\n"));
 
     for (const catalog of [nodesCatalog, draftCatalog, edgesCatalog, standardEdgesCatalog]) {
-      for (const exampleId of [EXAMPLE_ONE_ID, EXAMPLE_TWO_ID]) {
+      for (const exampleId of [EXAMPLE_ONE_ID, EXAMPLE_TWO_ID, EXAMPLE_THREE_ID]) {
         expect(nodeMatches(catalog, exampleId)).toHaveLength(1);
         const example = nodeMatches(catalog, exampleId)[0]!;
         expect(example.kind).toBe("worked_example");
@@ -132,6 +166,7 @@ describe("Topic 1.3 source-to-skill graph reconciliation", () => {
     for (const [exampleId, sourceRef] of [
       [EXAMPLE_ONE_ID, SOURCE_REF_ONE],
       [EXAMPLE_TWO_ID, SOURCE_REF_TWO],
+      [EXAMPLE_THREE_ID, SOURCE_REF_THREE],
     ] as const) {
       expect(
         rootEdges.filter(
@@ -153,6 +188,35 @@ describe("Topic 1.3 source-to-skill graph reconciliation", () => {
     }
   });
 
+  it("limits average rate evidence to the worked examples that calculate rates", () => {
+    for (const file of ["edges.json", "standard-edges.json"]) {
+      const edges = readCatalog(file).edges!;
+      const targets = [
+        EXAMPLE_ONE_ID,
+        EXAMPLE_TWO_ID,
+        EXAMPLE_THREE_ID,
+        CLASSIFICATION_NODE_ID,
+        CONCAVITY_NODE_ID,
+      ];
+      const links = edges.filter(
+        (e) => e.type === "aligned_to_standard" && targets.some((id) => id === e.sourceId),
+      );
+      expect(links).toHaveLength(2);
+      for (const [sourceId, semanticStatus] of [
+        [EXAMPLE_ONE_ID, "direct_scope"],
+        [EXAMPLE_THREE_ID, "component_of_standard"],
+      ]) {
+        expect(links.find((e) => e.sourceId === sourceId)).toMatchObject({
+          targetId: "math.standard.ccss.hsf-if-b-6",
+          metadata: { semanticStatus, isPrimary: true },
+        });
+      }
+      expect(nodeMatches(readCatalog(file), EXAMPLE_TWO_ID)[0]!.exceptions).toEqual([
+        CONCAVITY_EXCEPTION,
+      ]);
+    }
+  });
+
   it("mirrors both draft skills and adds only their direct source supports", () => {
     const nodesCatalog = readCatalog("nodes.json");
     const draftCatalog = readCatalog("draft-nodes.json");
@@ -160,12 +224,18 @@ describe("Topic 1.3 source-to-skill graph reconciliation", () => {
     const expectedSkills = [
       {
         id: CLASSIFICATION_NODE_ID,
+        exception: {
+          type: "alignment",
+          reason:
+            "CCSS has no standard for the second-difference test that identifies a quadratic function.",
+        },
         rendererKey: CLASSIFICATION_RENDERER_KEY,
         generatorKey: CLASSIFICATION_GENERATOR_KEY,
         independentPracticeReady: true,
       },
       {
         id: CONCAVITY_NODE_ID,
+        exception: CONCAVITY_EXCEPTION,
         rendererKey: "concavity-from-rate-change",
         generatorKey: "topic13-concavity-from-rate-change",
         independentPracticeReady: true,
@@ -183,6 +253,7 @@ describe("Topic 1.3 source-to-skill graph reconciliation", () => {
         reviewStatus: "draft",
         rendererKey: expected.rendererKey,
       });
+      expect(rootMatches[0]!.exceptions).toEqual([expected.exception]);
       if (expected.id === CLASSIFICATION_NODE_ID) {
         expect(rootMatches[0]).toMatchObject({
           generatorKey: CLASSIFICATION_GENERATOR_KEY,
@@ -191,6 +262,7 @@ describe("Topic 1.3 source-to-skill graph reconciliation", () => {
         expect(Object.keys(rootMatches[0]!).sort()).toEqual([
           "description",
           "domain",
+          "exceptions",
           "generatorKey",
           "id",
           "independentPracticeReady",
@@ -209,6 +281,7 @@ describe("Topic 1.3 source-to-skill graph reconciliation", () => {
         expect(Object.keys(rootMatches[0]!).sort()).toEqual([
           "description",
           "domain",
+          "exceptions",
           "generatorKey",
           "id",
           "independentPracticeReady",
@@ -322,7 +395,7 @@ describe("Topic 1.3 source-to-skill graph reconciliation", () => {
     expect(classificationBlueprint).toMatchObject({
       nodeId: CLASSIFICATION_NODE_ID,
       sourceNodeIds: [EXAMPLE_ONE_ID],
-      alignmentNodeIds: [...CLASSIFICATION_ALIGNMENTS],
+      alignmentNodeIds: [],
       rendererKey: CLASSIFICATION_RENDERER_KEY,
       rendererModeMap: {
         worked: CLASSIFICATION_RENDERER_KEY,
@@ -475,7 +548,7 @@ describe("Topic 1.3 source-to-skill graph reconciliation", () => {
     expect(concavityBlueprint).toMatchObject({
       nodeId: CONCAVITY_NODE_ID,
       sourceNodeIds: [EXAMPLE_TWO_ID],
-      alignmentNodeIds: [...CLASSIFICATION_ALIGNMENTS],
+      alignmentNodeIds: [],
       rendererKey: "concavity-from-rate-change",
       rendererModeMap: {
         worked: "concavity-from-rate-change",

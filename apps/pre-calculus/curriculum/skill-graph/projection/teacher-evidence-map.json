@@ -10,7 +10,7 @@
       "title": "Describe covariation and tandem change of functions",
       "unit": "1",
       "lesson": "1",
-      "skillCount": 2,
+      "skillCount": 5,
       "sourceType": "CED + Passwater",
       "examAssessed": true,
       "frqTaskModels": [
@@ -24,7 +24,7 @@
       "title": "Compute and interpret the average rate of change",
       "unit": "1",
       "lesson": "2",
-      "skillCount": 2,
+      "skillCount": 6,
       "sourceType": "CED + Passwater",
       "examAssessed": true,
       "frqTaskModels": [
@@ -52,7 +52,7 @@
       "title": "Identify polynomial degree, leading coefficient, extrema, and inflection points",
       "unit": "1",
       "lesson": "4",
-      "skillCount": 3,
+      "skillCount": 4,
       "sourceType": "CED + Passwater",
       "examAssessed": true,
       "frqTaskModels": [
@@ -66,7 +66,7 @@
       "title": "Find polynomial zeros with multiplicity and determine graph behavior",
       "unit": "1",
       "lesson": "5",
-      "skillCount": 3,
+      "skillCount": 5,
       "sourceType": "CED + Passwater",
       "examAssessed": true,
       "frqTaskModels": [
@@ -80,7 +80,7 @@
       "title": "Write limit statements for polynomial end behavior",
       "unit": "1",
       "lesson": "6",
-      "skillCount": 1,
+      "skillCount": 5,
       "sourceType": "CED + Passwater",
       "examAssessed": true,
       "frqTaskModels": [
@@ -627,7 +627,7 @@
       "unit": "4",
       "lesson": "1",
       "skillCount": 1,
-      "sourceType": "CED-only",
+      "sourceType": "CED and classroom lessons",
       "examAssessed": false,
       "frqTaskModels": [],
       "calculatorRequired": false
@@ -638,7 +638,7 @@
       "unit": "4",
       "lesson": "2",
       "skillCount": 1,
-      "sourceType": "CED-only",
+      "sourceType": "CED and classroom lessons",
       "examAssessed": false,
       "frqTaskModels": [],
       "calculatorRequired": false
@@ -649,7 +649,7 @@
       "unit": "4",
       "lesson": "3",
       "skillCount": 1,
-      "sourceType": "CED-only",
+      "sourceType": "CED and classroom lessons",
       "examAssessed": false,
       "frqTaskModels": [],
       "calculatorRequired": false
@@ -660,7 +660,7 @@
       "unit": "4",
       "lesson": "4",
       "skillCount": 1,
-      "sourceType": "CED-only",
+      "sourceType": "CED and classroom lessons",
       "examAssessed": false,
       "frqTaskModels": [],
       "calculatorRequired": false
@@ -671,7 +671,7 @@
       "unit": "4",
       "lesson": "5",
       "skillCount": 1,
-      "sourceType": "CED-only",
+      "sourceType": "CED and classroom lessons",
       "examAssessed": false,
       "frqTaskModels": [],
       "calculatorRequired": false
@@ -682,7 +682,7 @@
       "unit": "4",
       "lesson": "6",
       "skillCount": 1,
-      "sourceType": "CED-only",
+      "sourceType": "CED and classroom lessons",
       "examAssessed": false,
       "frqTaskModels": [],
       "calculatorRequired": false
@@ -693,7 +693,7 @@
       "unit": "4",
       "lesson": "7",
       "skillCount": 1,
-      "sourceType": "CED-only",
+      "sourceType": "CED and classroom lessons",
       "examAssessed": false,
       "frqTaskModels": [],
       "calculatorRequired": false
@@ -704,7 +704,7 @@
       "unit": "4",
       "lesson": "8",
       "skillCount": 1,
-      "sourceType": "CED-only",
+      "sourceType": "CED and classroom lessons",
       "examAssessed": false,
       "frqTaskModels": [],
       "calculatorRequired": false
@@ -715,7 +715,7 @@
       "unit": "4",
       "lesson": "9",
       "skillCount": 1,
-      "sourceType": "CED-only",
+      "sourceType": "CED and classroom lessons",
       "examAssessed": false,
       "frqTaskModels": [],
       "calculatorRequired": false
@@ -726,7 +726,7 @@
       "unit": "4",
       "lesson": "10",
       "skillCount": 1,
-      "sourceType": "CED-only",
+      "sourceType": "CED and classroom lessons",
       "examAssessed": false,
       "frqTaskModels": [],
       "calculatorRequired": false
@@ -737,7 +737,7 @@
       "unit": "4",
       "lesson": "11",
       "skillCount": 1,
-      "sourceType": "CED-only",
+      "sourceType": "CED and classroom lessons",
       "examAssessed": false,
       "frqTaskModels": [],
       "calculatorRequired": false
@@ -748,7 +748,7 @@
       "unit": "4",
       "lesson": "12",
       "skillCount": 1,
-      "sourceType": "CED-only",
+      "sourceType": "CED and classroom lessons",
       "examAssessed": false,
       "frqTaskModels": [],
       "calculatorRequired": false
@@ -759,7 +759,7 @@
       "unit": "4",
       "lesson": "13",
       "skillCount": 1,
-      "sourceType": "CED-only",
+      "sourceType": "CED and classroom lessons",
       "examAssessed": false,
       "frqTaskModels": [],
       "calculatorRequired": false
@@ -770,7 +770,7 @@
       "unit": "4",
       "lesson": "14",
       "skillCount": 1,
-      "sourceType": "CED-only",
+      "sourceType": "CED and classroom lessons",
       "examAssessed": false,
       "frqTaskModels": [],
       "calculatorRequired": false

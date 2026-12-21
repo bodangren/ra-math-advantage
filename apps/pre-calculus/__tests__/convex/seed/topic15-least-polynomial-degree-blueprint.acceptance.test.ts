@@ -24,7 +24,7 @@ const SOURCE_REF =
   "apps/pre-calculus/curriculum/modules/unit-01-polynomial-rational/lesson-1-5/lesson.md (1-5, Example 2)";
 const RENDERER_KEY = "least-polynomial-degree";
 const GENERATOR_KEY = "topic15-least-polynomial-degree-from-zeros-and-conjugate-pairs";
-const ALIGNMENT_IDS = ["math.standard.ccss.hsa-apr-b-3", "math.standard.ccss.n-cn-c-7"];
+const ALIGNMENT_IDS = ["math.standard.ccss.hsn-cn-c-9", "math.standard.ccss.hsn-cn-c-8"];
 const PLACEHOLDER_IDS = [
   "math.precalc.skill.1.5.find-zeros-with-multiplicity-and-graph-behavior",
   "math.precalc.skill.1.5.apply-complex-conjugate-zeros-theorem",

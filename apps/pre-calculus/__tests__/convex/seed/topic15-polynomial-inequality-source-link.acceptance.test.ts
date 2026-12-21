@@ -38,7 +38,7 @@ describe("Topic 1.5 Example 3 source-to-skill graph link", () => {
         exampleNumber: 3,
         sourceLesson: "1-5",
         rawText:
-          "Solve [(x - 3)(x + 1)(x + 4) > 0].\nRoots: [x = -4], [x = -1], [x = 3]. Test intervals:\n- [(-infty, -4)]: test [x = -5] → [(-)(-)(-) = -]. Not part of solution.\n- [(-4, -1)]: test [x = -2] → [(-)(+)(-) = +]. **Solution.**\n- [(-1, 3)]: test [x = 0] → [(-)(+)(+) = -]. Not part of solution.\n- [(3, infty)]: test [x = 4] → [(+)(+)(+) = +]. **Solution.**\nSolution: [(-4, -1) cup (3, infty)].",
+          "**Example 3:** Solve $(x - 3)(x + 1)(x + 4) > 0$.\n\nRoots: $x = -4$, $x = -1$, $x = 3$. Test intervals:\n- $(-\\infty, -4)$: test $x = -5$ → $(-)(-)(-) = -$. Not part of solution.\n- $(-4,-1)$ gives $(-)(-)(+)=+$ at $x=-2$. Include this interval.\n- $(-1, 3)$: test $x = 0$ → $(-)(+)(+) = -$. Not part of solution.\n- $(3, \\infty)$: test $x = 4$ → $(+)(+)(+) = +$. **Solution.**\n\nSolution: $(-4, -1) \\cup (3, \\infty)$.",
       },
     };
     const nodesCatalog = readCatalog("nodes.json");

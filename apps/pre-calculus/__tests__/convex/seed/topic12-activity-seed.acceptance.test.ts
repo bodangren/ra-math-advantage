@@ -555,12 +555,12 @@ describe("Precalculus Topic 1.2 table activity seed", () => {
       { id: "A", label: "A", rateSign: "positive", startInput: -10, endInput: 8.348 },
       { id: "B", label: "B", rateSign: "positive", startInput: -0.663, endInput: 5.605 },
       { id: "C", label: "C", rateSign: "negative", startInput: -10, endInput: 2.47 },
-      { id: "D", label: "D", rateSign: "negative", startInput: 2.47, endInput: 10 },
+      { id: "D", label: "D", rateSign: "negative", startInput: 2.471, endInput: 10 },
     ]);
     expect(sourceExpectedAnswer.selectedOptionId).toBe("D");
     expect(sourceOutput.solutionSteps.map((step) => step.description)).toEqual([
       "The quadratic opens downward.",
-      "The vertex is at x = 2.470.",
+      "The vertex is at x = 42/17, between 2.470 and 2.471.",
       "The rate is negative to the right of the vertex, so option D is correct.",
     ]);
 

@@ -30,7 +30,10 @@ const GRAPH_DIR = path.resolve(
   "../../curriculum/skill-graph",
 );
 const SOURCE_NODE_ID = "math.precalc.example.1.5.003";
-const ALIGNMENT_NODE_IDS = ["math.standard.ccss.hsa-apr-b-3"] as const;
+const ALIGNMENT_NODE_IDS = [
+  "math.standard.ccss.hsa-ced-a-1",
+  "math.standard.ccss.hsa-apr-b-3",
+] as const;
 const MODES = ["worked_example", "guided_practice", "independent_practice"] as const;
 const ACTIVITY_IDS = [
   PRECALCULUS_TOPIC_15_POLYNOMIAL_INEQUALITY_WORKED_ACTIVITY_ID,

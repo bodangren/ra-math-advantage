@@ -65,8 +65,9 @@ describe("Topic 2.6 standards", () => {
     const validation = graph("blueprints").blueprints.find((b: { nodeId: string }) =>
       b.nodeId.startsWith("math.precalc.skill.2.6."),
     );
+    expect(validation.alignmentNodeIds).toEqual(["math.standard.ccss.hss-id-b-6b"]);
     for (const [example, expected] of [
-      ["001", ["math.standard.ccss.hsf-bf-a-1", "math.standard.ccss.hss-id-b-6"]],
+      ["001", ["math.standard.ccss.hsf-bf-a-1a"]],
       ["002", validation.alignmentNodeIds],
     ] as const) {
       const links = edges.filter(
@@ -77,6 +78,7 @@ describe("Topic 2.6 standards", () => {
         [...expected].sort(),
       );
       for (const link of links) {
+        expect(link.metadata.semanticStatus).toBe("component_of_standard");
         expect(link.reviewStatus).toBe("draft");
         expect(nodes).toContainEqual(
           expect.objectContaining({ id: link.targetId, kind: "standard" }),

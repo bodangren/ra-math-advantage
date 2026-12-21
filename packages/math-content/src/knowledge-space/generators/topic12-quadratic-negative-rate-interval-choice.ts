@@ -34,7 +34,7 @@ const SOURCE_OPTIONS: readonly Topic12QuadraticNegativeRateIntervalChoiceOption[
   { id: "A", label: "A", rateSign: "positive", startInput: -10, endInput: 8.348 },
   { id: "B", label: "B", rateSign: "positive", startInput: -0.663, endInput: 5.605 },
   { id: "C", label: "C", rateSign: "negative", startInput: -10, endInput: 2.47 },
-  { id: "D", label: "D", rateSign: "negative", startInput: 2.47, endInput: 10 },
+  { id: "D", label: "D", rateSign: "negative", startInput: 2.471, endInput: 10 },
 ];
 
 function roundToHundredth(value: number): number {
@@ -73,9 +73,12 @@ function generatedVariant(seed: number): Topic12QuadraticNegativeRateIntervalCho
   const linearCoefficient = roundToHundredth(-3.6 + random() * 7.2);
   const quadraticCoefficient = -roundToHundredth(0.55 + random() * 0.5);
   const domain: readonly [number, number] = [-10, 10];
-  const vertexX = -linearCoefficient / (2 * quadraticCoefficient);
-  const vertexFloor = Math.floor(vertexX * 1000) / 1000;
-  const vertexCeil = Math.ceil(vertexX * 1000) / 1000;
+  // Use integer hundredths so the first thousandth after the vertex excludes a zero rate.
+  const vertexThousandths =
+    (1000 * Math.round(linearCoefficient * 100)) / (-2 * Math.round(quadraticCoefficient * 100));
+  const vertexFloor = Math.floor(vertexThousandths) / 1000;
+  const vertexCeil = Math.ceil(vertexThousandths) / 1000;
+  const negativeStart = (Math.floor(vertexThousandths) + 1) / 1000;
   const leftOfVertex = roundToThousandth(vertexFloor - 1.5);
   const rightOfVertex = roundToThousandth(vertexCeil + 1.5);
 
@@ -86,7 +89,7 @@ function generatedVariant(seed: number): Topic12QuadraticNegativeRateIntervalCho
     { rateSign: "negative", startInput: domain[0], endInput: leftOfVertex },
     { rateSign: "positive", startInput: domain[0], endInput: rightOfVertex },
     { rateSign: "positive", startInput: leftOfVertex, endInput: domain[1] },
-    { rateSign: "negative", startInput: vertexCeil, endInput: domain[1] },
+    { rateSign: "negative", startInput: negativeStart, endInput: domain[1] },
   ];
   const options = shuffle(statements, random).map((statement, index) => ({
     ...statement,
@@ -125,10 +128,7 @@ export function generateTopic12QuadraticNegativeRateIntervalChoice(
 function correctOptionId(variant: Topic12QuadraticNegativeRateIntervalChoiceVariant): string {
   const vertexX = -variant.linearCoefficient / (2 * variant.quadraticCoefficient);
   const option = variant.options.find(
-    (candidate) =>
-      candidate.rateSign === "negative" &&
-      candidate.startInput >= vertexX - 0.001 &&
-      candidate.endInput > vertexX,
+    (candidate) => candidate.rateSign === "negative" && candidate.startInput > vertexX,
   );
   if (!option) {
     throw new Error("quadratic negative-rate interval generator has no valid negative-rate option");
@@ -143,14 +143,14 @@ function buildSolutionSteps(
   if (variant.seed === 0) {
     return [
       "The quadratic opens downward.",
-      "The vertex is at x = 2.470.",
+      "The vertex is at x = 42/17, between 2.470 and 2.471.",
       "The rate is negative to the right of the vertex, so option D is correct.",
     ];
   }
   const vertexX = -variant.linearCoefficient / (2 * variant.quadraticCoefficient);
   return [
     "The quadratic coefficient is negative, so the parabola opens downward.",
-    `The vertex is at x = ${vertexX.toFixed(3)}.`,
+    `The vertex input is approximately ${vertexX.toFixed(6)}.`,
     `The rate is negative to the right of the vertex, so option ${answer} is correct.`,
   ];
 }

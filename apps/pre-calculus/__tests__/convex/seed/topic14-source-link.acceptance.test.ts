@@ -54,6 +54,11 @@ const POLYNOMIAL_RENDERER_KEY = "polynomial-degree-leading-coefficient";
 const POLYNOMIAL_GENERATOR_KEY = "topic14-polynomial-degree-leading-coefficient";
 const EXTREMA_RENDERER_KEY = "polynomial-extrema-from-graph";
 const EXTREMA_GENERATOR_KEY = "topic14-polynomial-extrema-from-graph";
+const RATE_EXCEPTION = {
+  type: "alignment",
+  reason:
+    "CCSS names the intervals where a function increases or decreases, but no standard names a rate of change that increases or decreases.",
+};
 const RATE_RENDERER_KEY = "rate-sign-and-trend-from-graph";
 const RATE_GENERATOR_KEY = "topic14-rate-sign-and-trend";
 const END_BEHAVIOR_RENDERER_KEY = "polynomial-end-behavior";
@@ -127,6 +132,31 @@ describe("Topic 1.4 Example 1 graph capability", () => {
     ).toBe(false);
   });
 
+  it("keeps component links on the specific example or skill that uses each operation", () => {
+    const expected = [
+      [EXAMPLE_ONE_ID, ["hsa-sse-a-1a"]],
+      [NEW_SKILL_ID, ["hsa-sse-a-1a"]],
+      [EXAMPLE_TWO_ID, ["hsf-if-b-4"]],
+      [EXAMPLE_TWO_SKILL_ID, ["hsf-if-b-4"]],
+      [EXAMPLE_THREE_ID, ["hsf-if-b-6", "hsf-if-b-4"]],
+      [EXAMPLE_THREE_SKILL_ID, []],
+      [EXAMPLE_FOUR_ID, ["hsf-if-c-7c"]],
+      [EXAMPLE_FOUR_SKILL_ID, ["hsf-if-c-7c"]],
+    ] as const;
+    for (const file of ["edges.json", "standard-edges.json"]) {
+      const edges = readJson(file).edges!;
+      for (const [id, codes] of expected) {
+        const links = edges.filter((e) => e.sourceId === id && e.type === "aligned_to_standard");
+        expect(links).toHaveLength(codes.length);
+        codes.forEach((code, index) => {
+          expect(links.find((e) => e.targetId === "math.standard.ccss." + code)).toMatchObject({
+            metadata: { semanticStatus: "component_of_standard", isPrimary: index === 0 },
+          });
+        });
+      }
+    }
+  });
+
   it("preserves the authored Example 1 source and answers", () => {
     const lesson = fs.readFileSync(LESSON_PATH, "utf8");
     const example = findNodes(readJson("nodes.json").nodes!, EXAMPLE_ONE_ID);
@@ -137,8 +167,11 @@ describe("Topic 1.4 Example 1 graph capability", () => {
       kind: "worked_example",
       sourceRefs: [SOURCE_REF],
       metadata: {
-        rawText:
-          "Find the leading coefficient and degree.\na) [f(x) = 3x^4 + 2x - 7] → **LC: 3, Degree: 4**\nb) [y = frac{1}{2}x - 7x^3 + 11] → Rewrite: [-7x^3 + frac{1}{2}x + 11]. **LC: -7, Degree: 3**\nc) [g(x) = 4] → This is [4x^0]. **LC: 4, Degree: 0**",
+        rawText: String.raw`**Example 1:** Find the leading coefficient and degree.
+
+a) $f(x) = 3x^4 + 2x - 7$ → **LC: 3, Degree: 4**
+b) $y = \frac{1}{2}x - 7x^3 + 11$ → Rewrite: $-7x^3 + \frac{1}{2}x + 11$. **LC: -7, Degree: 3**
+c) $g(x) = 4$ → This is $4x^0$. **LC: 4, Degree: 0**`,
       },
     });
     expect(lesson).toContain("**LC: 3, Degree: 4**");
@@ -382,6 +415,7 @@ describe("Topic 1.4 Example 1 graph capability", () => {
       rendererKey: RATE_RENDERER_KEY,
       generatorKey: RATE_GENERATOR_KEY,
       independentPracticeReady: true,
+      exceptions: [RATE_EXCEPTION],
     };
 
     const rootMatches = findNodes(rootNodes, EXAMPLE_THREE_SKILL_ID);
@@ -394,6 +428,7 @@ describe("Topic 1.4 Example 1 graph capability", () => {
     expect(Object.keys(rootMatches[0]!).sort()).toEqual([
       "description",
       "domain",
+      "exceptions",
       "generatorKey",
       "id",
       "independentPracticeReady",
@@ -571,7 +606,7 @@ describe("Topic 1.4 Example 1 graph capability", () => {
     expect(blueprint).toMatchObject({
       nodeId: EXAMPLE_FOUR_SKILL_ID,
       sourceNodeIds: [EXAMPLE_FOUR_ID],
-      alignmentNodeIds: ["math.standard.ccss.hsf-if-c-7c", "math.standard.ccss.hsf-if-b-4"],
+      alignmentNodeIds: ["math.standard.ccss.hsf-if-c-7c"],
       rendererKey: END_BEHAVIOR_RENDERER_KEY,
       rendererModeMap: {
         worked: END_BEHAVIOR_RENDERER_KEY,
@@ -759,7 +794,7 @@ describe("Topic 1.4 Example 1 graph capability", () => {
     expect(exampleOneBlueprint).toMatchObject({
       nodeId: NEW_SKILL_ID,
       sourceNodeIds: [EXAMPLE_ONE_ID],
-      alignmentNodeIds: ["math.standard.ccss.hsa-apr-a-1", "math.standard.ccss.hsf-if-c-7c"],
+      alignmentNodeIds: ["math.standard.ccss.hsa-sse-a-1a"],
       rendererKey: POLYNOMIAL_RENDERER_KEY,
       rendererModeMap: {
         worked: POLYNOMIAL_RENDERER_KEY,
@@ -956,7 +991,7 @@ describe("Topic 1.4 Example 1 graph capability", () => {
     expect(blueprint).toMatchObject({
       nodeId: EXAMPLE_TWO_SKILL_ID,
       sourceNodeIds: [EXAMPLE_TWO_ID],
-      alignmentNodeIds: ["math.standard.ccss.hsa-apr-a-1", "math.standard.ccss.hsf-if-c-7c"],
+      alignmentNodeIds: ["math.standard.ccss.hsf-if-b-4"],
       rendererKey: EXTREMA_RENDERER_KEY,
       rendererModeMap: {
         worked: EXTREMA_RENDERER_KEY,
@@ -1151,6 +1186,7 @@ describe("Topic 1.4 Example 1 graph capability", () => {
       rendererKey: RATE_RENDERER_KEY,
       generatorKey: RATE_GENERATOR_KEY,
       independentPracticeReady: true,
+      exceptions: [RATE_EXCEPTION],
     };
     const rootMatches = findNodes(rootNodes, EXAMPLE_THREE_SKILL_ID);
     const draftMatches = findNodes(draftNodes, EXAMPLE_THREE_SKILL_ID);
@@ -1175,7 +1211,7 @@ describe("Topic 1.4 Example 1 graph capability", () => {
     expect(blueprint).toMatchObject({
       nodeId: EXAMPLE_THREE_SKILL_ID,
       sourceNodeIds: [EXAMPLE_THREE_ID],
-      alignmentNodeIds: ["math.standard.ccss.hsf-if-c-7c", "math.standard.ccss.hsf-if-b-4"],
+      alignmentNodeIds: [],
       rendererKey: RATE_RENDERER_KEY,
       rendererModeMap: {
         worked: RATE_RENDERER_KEY,

@@ -20,7 +20,7 @@ const OBSOLETE_SKILL_ID =
 const LESSON_ID = "math.precalc.lesson.1.6";
 const HSF_IF_B_4 = "math.standard.ccss.hsf-if-b-4";
 const HSF_IF_C_7C = "math.standard.ccss.hsf-if-c-7c";
-const HSF_IF_C_7D = "math.standard.ccss.hsf-if-c-7d";
+const HSF_IF_C_7A = "math.standard.ccss.hsf-if-c-7a";
 const HSA_APR_B_3 = "math.standard.ccss.hsa-apr-b-3";
 
 type JsonDocument = {
@@ -39,6 +39,37 @@ function readJson(fileName: string): JsonDocument {
 
 function findNodes(document: JsonDocument, id: string): Array<Record<string, unknown>> {
   return (document.nodes ?? []).filter((node) => node.id === id);
+}
+
+function checkComponentLinks(sourceId: string, targets: string[]) {
+  const expected = targets.map((targetId, index) => ({
+    id:
+      "math.alignment." +
+      sourceId.slice("math.".length).replaceAll(".", "-") +
+      "-to-ccss-" +
+      targetId.slice("math.standard.ccss.".length),
+    targetId,
+    metadata: {
+      isPrimary: index === 0,
+      course: "precalc",
+      semanticStatus: "component_of_standard",
+    },
+    reviewStatus: "draft",
+  }));
+  for (const file of ["edges.json", "standard-edges.json"]) {
+    const links = (readJson(file).edges ?? []).filter(
+      (edge) => edge.type === "aligned_to_standard" && edge.sourceId === sourceId,
+    );
+    expect(
+      links.map(({ id, targetId, metadata, reviewStatus }) => ({
+        id,
+        targetId,
+        metadata,
+        reviewStatus,
+      })),
+    ).toEqual(expected);
+    expect(links.some((edge) => edge.targetId === HSA_APR_B_3)).toBe(false);
+  }
 }
 
 describe("Topic 1.6 Example 1 source link", () => {
@@ -104,38 +135,8 @@ describe("Topic 1.6 Example 1 source link", () => {
         targetId: SOURCE_ID,
       },
     ]);
-    const rootAlignments = edges.filter(
-      (edge) => edge.type === "aligned_to_standard" && edge.sourceId === SOURCE_ID,
-    );
-    expect(rootAlignments).toHaveLength(2);
-    expect(rootAlignments.map(({ id, targetId }) => ({ id, targetId }))).toEqual([
-      {
-        id: "math.alignment.precalc-example-1-6-001-to-ccss-hsf-if-b-4",
-        targetId: HSF_IF_B_4,
-      },
-      {
-        id: "math.alignment.precalc-example-1-6-001-to-ccss-hsf-if-c-7c",
-        targetId: HSF_IF_C_7C,
-      },
-    ]);
-    expect(rootAlignments.some((edge) => edge.targetId === HSA_APR_B_3)).toBe(false);
-
-    const standardEdges = readJson("standard-edges.json").edges ?? [];
-    const mirroredAlignments = standardEdges.filter(
-      (edge) => edge.type === "aligned_to_standard" && edge.sourceId === SOURCE_ID,
-    );
-    expect(mirroredAlignments).toHaveLength(2);
-    expect(mirroredAlignments.map(({ id, targetId }) => ({ id, targetId }))).toEqual([
-      {
-        id: "math.alignment.precalc-example-1-6-001-to-ccss-hsf-if-c-7c",
-        targetId: HSF_IF_C_7C,
-      },
-      {
-        id: "math.alignment.precalc-example-1-6-001-to-ccss-hsf-if-b-4",
-        targetId: HSF_IF_B_4,
-      },
-    ]);
-    expect(mirroredAlignments.some((edge) => edge.targetId === HSA_APR_B_3)).toBe(false);
+    checkComponentLinks(SOURCE_ID, [HSF_IF_C_7C, HSF_IF_B_4]);
+    checkComponentLinks(SKILL_ID, [HSF_IF_B_4]);
   });
 });
 
@@ -205,38 +206,8 @@ describe("Topic 1.6 Example 2 source link", () => {
       },
     ]);
 
-    const rootAlignments = edges.filter(
-      (edge) => edge.type === "aligned_to_standard" && edge.sourceId === SECOND_SOURCE_ID,
-    );
-    expect(rootAlignments).toHaveLength(2);
-    expect(rootAlignments.map(({ id, targetId }) => ({ id, targetId }))).toEqual([
-      {
-        id: "math.alignment.precalc-example-1-6-002-to-ccss-hsf-if-b-4",
-        targetId: HSF_IF_B_4,
-      },
-      {
-        id: "math.alignment.precalc-example-1-6-002-to-ccss-hsf-if-c-7c",
-        targetId: HSF_IF_C_7C,
-      },
-    ]);
-    expect(rootAlignments.some((edge) => edge.targetId === HSA_APR_B_3)).toBe(false);
-
-    const standardEdges = readJson("standard-edges.json").edges ?? [];
-    const mirroredAlignments = standardEdges.filter(
-      (edge) => edge.type === "aligned_to_standard" && edge.sourceId === SECOND_SOURCE_ID,
-    );
-    expect(mirroredAlignments).toHaveLength(2);
-    expect(mirroredAlignments.map(({ id, targetId }) => ({ id, targetId }))).toEqual([
-      {
-        id: "math.alignment.precalc-example-1-6-002-to-ccss-hsf-if-c-7c",
-        targetId: HSF_IF_C_7C,
-      },
-      {
-        id: "math.alignment.precalc-example-1-6-002-to-ccss-hsf-if-b-4",
-        targetId: HSF_IF_B_4,
-      },
-    ]);
-    expect(mirroredAlignments.some((edge) => edge.targetId === HSA_APR_B_3)).toBe(false);
+    checkComponentLinks(SECOND_SOURCE_ID, [HSF_IF_C_7C]);
+    checkComponentLinks(SECOND_SKILL_ID, [HSF_IF_C_7C]);
   });
 });
 
@@ -306,38 +277,8 @@ describe("Topic 1.6 Example 3 source link", () => {
       },
     ]);
 
-    const rootAlignments = edges.filter(
-      (edge) => edge.type === "aligned_to_standard" && edge.sourceId === THIRD_SOURCE_ID,
-    );
-    expect(rootAlignments).toHaveLength(2);
-    expect(rootAlignments.map(({ id, targetId }) => ({ id, targetId }))).toEqual([
-      {
-        id: "math.alignment.precalc-example-1-6-003-to-ccss-hsf-if-b-4",
-        targetId: HSF_IF_B_4,
-      },
-      {
-        id: "math.alignment.precalc-example-1-6-003-to-ccss-hsf-if-c-7c",
-        targetId: HSF_IF_C_7C,
-      },
-    ]);
-    expect(rootAlignments.some((edge) => edge.targetId === HSA_APR_B_3)).toBe(false);
-
-    const standardEdges = readJson("standard-edges.json").edges ?? [];
-    const mirroredAlignments = standardEdges.filter(
-      (edge) => edge.type === "aligned_to_standard" && edge.sourceId === THIRD_SOURCE_ID,
-    );
-    expect(mirroredAlignments).toHaveLength(2);
-    expect(mirroredAlignments.map(({ id, targetId }) => ({ id, targetId }))).toEqual([
-      {
-        id: "math.alignment.precalc-example-1-6-003-to-ccss-hsf-if-c-7c",
-        targetId: HSF_IF_C_7C,
-      },
-      {
-        id: "math.alignment.precalc-example-1-6-003-to-ccss-hsf-if-b-4",
-        targetId: HSF_IF_B_4,
-      },
-    ]);
-    expect(mirroredAlignments.some((edge) => edge.targetId === HSA_APR_B_3)).toBe(false);
+    checkComponentLinks(THIRD_SOURCE_ID, [HSF_IF_C_7C]);
+    checkComponentLinks(THIRD_SKILL_ID, [HSF_IF_C_7C]);
   });
 });
 
@@ -407,38 +348,8 @@ describe("Topic 1.6 Example 4 source link", () => {
       },
     ]);
 
-    const rootAlignments = edges.filter(
-      (edge) => edge.type === "aligned_to_standard" && edge.sourceId === FOURTH_SOURCE_ID,
-    );
-    expect(rootAlignments).toHaveLength(2);
-    expect(rootAlignments.map(({ id, targetId }) => ({ id, targetId }))).toEqual([
-      {
-        id: "math.alignment.precalc-example-1-6-004-to-ccss-hsf-if-b-4",
-        targetId: HSF_IF_B_4,
-      },
-      {
-        id: "math.alignment.precalc-example-1-6-004-to-ccss-hsf-if-c-7c",
-        targetId: HSF_IF_C_7C,
-      },
-    ]);
-    expect(rootAlignments.some((edge) => edge.targetId === HSA_APR_B_3)).toBe(false);
-
-    const standardEdges = readJson("standard-edges.json").edges ?? [];
-    const mirroredAlignments = standardEdges.filter(
-      (edge) => edge.type === "aligned_to_standard" && edge.sourceId === FOURTH_SOURCE_ID,
-    );
-    expect(mirroredAlignments).toHaveLength(2);
-    expect(mirroredAlignments.map(({ id, targetId }) => ({ id, targetId }))).toEqual([
-      {
-        id: "math.alignment.precalc-example-1-6-004-to-ccss-hsf-if-c-7c",
-        targetId: HSF_IF_C_7C,
-      },
-      {
-        id: "math.alignment.precalc-example-1-6-004-to-ccss-hsf-if-b-4",
-        targetId: HSF_IF_B_4,
-      },
-    ]);
-    expect(mirroredAlignments.some((edge) => edge.targetId === HSA_APR_B_3)).toBe(false);
+    checkComponentLinks(FOURTH_SOURCE_ID, [HSF_IF_C_7C]);
+    checkComponentLinks(FOURTH_SKILL_ID, [HSF_IF_B_4]);
   });
 });
 
@@ -508,46 +419,18 @@ describe("Topic 1.6 Example 5 source link", () => {
       },
     ]);
 
-    const rootAlignments = edges.filter(
-      (edge) => edge.type === "aligned_to_standard" && edge.sourceId === FIFTH_SOURCE_ID,
-    );
-    expect(rootAlignments).toHaveLength(3);
-    expect(rootAlignments.map(({ id, targetId }) => ({ id, targetId }))).toEqual([
-      {
-        id: "math.alignment.precalc-example-1-6-005-to-ccss-hsf-if-b-4",
-        targetId: HSF_IF_B_4,
-      },
-      {
-        id: "math.alignment.precalc-example-1-6-005-to-ccss-hsf-if-c-7c",
-        targetId: HSF_IF_C_7C,
-      },
-      {
-        id: "math.alignment.precalc-example-1-6-005-to-ccss-hsf-if-c-7d",
-        targetId: HSF_IF_C_7D,
-      },
-    ]);
-    expect(rootAlignments.some((edge) => edge.targetId === HSA_APR_B_3)).toBe(false);
-
-    const standardEdges = readJson("standard-edges.json").edges ?? [];
-    const mirroredAlignments = standardEdges.filter(
-      (edge) => edge.type === "aligned_to_standard" && edge.sourceId === FIFTH_SOURCE_ID,
-    );
-    expect(mirroredAlignments).toHaveLength(3);
-    expect(mirroredAlignments.map(({ id, targetId }) => ({ id, targetId }))).toEqual([
-      {
-        id: "math.alignment.precalc-example-1-6-005-to-ccss-hsf-if-c-7c",
-        targetId: HSF_IF_C_7C,
-      },
-      {
-        id: "math.alignment.precalc-example-1-6-005-to-ccss-hsf-if-c-7d",
-        targetId: HSF_IF_C_7D,
-      },
-      {
-        id: "math.alignment.precalc-example-1-6-005-to-ccss-hsf-if-b-4",
-        targetId: HSF_IF_B_4,
-      },
-    ]);
-    expect(mirroredAlignments.some((edge) => edge.targetId === HSA_APR_B_3)).toBe(false);
+    checkComponentLinks(FIFTH_SOURCE_ID, [HSF_IF_C_7A, HSF_IF_C_7C]);
+    checkComponentLinks(FIFTH_SKILL_ID, ["math.standard.ccss.f-if-c-7", HSF_IF_B_4]);
+    for (const file of ["edges.json", "standard-edges.json"]) {
+      const links = (readJson(file).edges ?? []).filter(
+        (edge) => edge.type === "aligned_to_standard" && edge.sourceId === FIFTH_SOURCE_ID,
+      );
+      for (const link of links) {
+        expect(link.rationale).toBe(
+          "Use part (a) to check the end behavior of a quadratic on a graphing calculator. Parts (b) and (c) use rational functions. Keep them separate from the polynomial objective.",
+        );
+      }
+    }
   });
 });
 

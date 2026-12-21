@@ -15,7 +15,7 @@ import { generateTopic16EquationEndBehaviorOutput } from "@math-platform/math-co
 const GRAPH_DIR = path.join(process.cwd(), "curriculum/skill-graph");
 const NODE_ID = "math.precalc.skill.1.6.determine-polynomial-end-behavior-from-equations";
 const SOURCE_ID = "math.precalc.example.1.6.003";
-const ALIGNMENT_IDS = ["math.standard.ccss.hsf-if-b-4", "math.standard.ccss.hsf-if-c-7c"] as const;
+const ALIGNMENT_IDS = ["math.standard.ccss.hsf-if-c-7c"] as const;
 const RENDERER_KEY = "polynomial-equation-end-behavior";
 const GENERATOR_KEY = "topic16-equation-end-behavior";
 const MODES = ["worked_example", "guided_practice", "independent_practice"] as const;

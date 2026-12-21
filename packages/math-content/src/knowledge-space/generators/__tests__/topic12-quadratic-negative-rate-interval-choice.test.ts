@@ -14,19 +14,17 @@ const SOURCE_OPTIONS = [
   { id: "A", label: "A", rateSign: "positive", startInput: -10, endInput: 8.348 },
   { id: "B", label: "B", rateSign: "positive", startInput: -0.663, endInput: 5.605 },
   { id: "C", label: "C", rateSign: "negative", startInput: -10, endInput: 2.47 },
-  { id: "D", label: "D", rateSign: "negative", startInput: 2.47, endInput: 10 },
+  { id: "D", label: "D", rateSign: "negative", startInput: 2.471, endInput: 10 },
 ] as const;
 
 type Variant = ReturnType<typeof generateTopic12QuadraticNegativeRateIntervalChoice>;
 type Option = Variant["options"][number];
 
 function isMathematicallyTrue(variant: Variant, option: Option): boolean {
-  const vertexX = -variant.linearCoefficient / (2 * variant.quadraticCoefficient);
-  const roundingTolerance = 0.001;
   if (option.rateSign === "negative") {
-    return option.startInput >= vertexX - roundingTolerance && option.endInput > vertexX;
+    return variant.linearCoefficient + 2 * variant.quadraticCoefficient * option.startInput < 0;
   }
-  return option.startInput < vertexX && option.endInput <= vertexX + roundingTolerance;
+  return variant.linearCoefficient + 2 * variant.quadraticCoefficient * option.endInput > 0;
 }
 
 function serializedKeys(value: unknown): string[] {
@@ -36,7 +34,7 @@ function serializedKeys(value: unknown): string[] {
 }
 
 describe("Topic 1.2 quadratic negative-rate interval generator", () => {
-  it("reproduces the authored Example 5 at seed 0", () => {
+  it("corrects the rounded interval in Example 5 without changing its answer label", () => {
     const variant = generateTopic12QuadraticNegativeRateIntervalChoice(0);
     const output = generateTopic12QuadraticNegativeRateIntervalChoiceOutput(0);
 
@@ -53,9 +51,19 @@ describe("Topic 1.2 quadratic negative-rate interval generator", () => {
     expect(output.expectedAnswer).toEqual({ selectedOptionId: "D" });
     expect(output.solutionSteps.map((step) => step.description)).toEqual([
       "The quadratic opens downward.",
-      "The vertex is at x = 2.470.",
+      "The vertex is at x = 42/17, between 2.470 and 2.471.",
       "The rate is negative to the right of the vertex, so option D is correct.",
     ]);
+  });
+
+  it("keeps the exact vertex out of a closed negative-rate interval", () => {
+    const variant = generateTopic12QuadraticNegativeRateIntervalChoice(33);
+    const output = generateTopic12QuadraticNegativeRateIntervalChoiceOutput(33);
+    const option = variant.options.find(
+      (item) => item.id === output.expectedAnswer.selectedOptionId,
+    );
+    expect(-variant.linearCoefficient / (2 * variant.quadraticCoefficient)).toBe(1);
+    expect(option?.startInput).toBe(1.001);
   });
 
   it("resolves through the registry with the exact source skill", () => {
@@ -160,7 +168,7 @@ describe("Topic 1.2 quadratic negative-rate interval generator", () => {
     });
     expect(output.solutionSteps).toEqual([
       { description: "The quadratic opens downward." },
-      { description: "The vertex is at x = 2.470." },
+      { description: "The vertex is at x = 42/17, between 2.470 and 2.471." },
       { description: "The rate is negative to the right of the vertex, so option D is correct." },
     ]);
     expect(output.data).toEqual({

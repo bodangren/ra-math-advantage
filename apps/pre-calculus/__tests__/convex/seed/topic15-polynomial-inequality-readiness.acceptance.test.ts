@@ -15,7 +15,7 @@ const NODE_ID = "math.precalc.skill.1.5.solve-polynomial-inequalities-using-sign
 const SOURCE_ID = "math.precalc.example.1.5.003";
 const RENDERER_KEY = "polynomial-inequality-sign-chart";
 const GENERATOR_KEY = "topic15-polynomial-inequality-sign-chart";
-const STANDARD_ID = "math.standard.ccss.hsa-apr-b-3";
+const ALIGNMENT_IDS = ["math.standard.ccss.hsa-ced-a-1", "math.standard.ccss.hsa-apr-b-3"];
 const MODES = ["worked_example", "guided_practice", "independent_practice"] as const;
 
 type JsonDocument = {
@@ -120,7 +120,7 @@ describe("Topic 1.5 Example 3 graph readiness", () => {
     expect(blueprint[0]).toMatchObject({
       nodeId: NODE_ID,
       sourceNodeIds: [SOURCE_ID],
-      alignmentNodeIds: [STANDARD_ID],
+      alignmentNodeIds: ALIGNMENT_IDS,
       rendererKey: RENDERER_KEY,
       generatorKey: GENERATOR_KEY,
     });

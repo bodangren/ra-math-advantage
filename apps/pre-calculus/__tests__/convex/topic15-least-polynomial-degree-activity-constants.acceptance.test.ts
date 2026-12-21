@@ -30,8 +30,8 @@ const PROJECTION_PATH = path.resolve(
 );
 const SOURCE_NODE_ID = "math.precalc.example.1.5.002";
 const ALIGNMENT_NODE_IDS = [
-  "math.standard.ccss.hsa-apr-b-3",
-  "math.standard.ccss.n-cn-c-7",
+  "math.standard.ccss.hsn-cn-c-9",
+  "math.standard.ccss.hsn-cn-c-8",
 ] as const;
 const ACTIVITY_IDS = [
   PRECALCULUS_TOPIC_15_LEAST_POLYNOMIAL_DEGREE_WORKED_ACTIVITY_ID,

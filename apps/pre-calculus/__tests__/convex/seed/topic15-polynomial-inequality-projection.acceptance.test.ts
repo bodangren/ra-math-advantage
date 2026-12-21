@@ -97,7 +97,10 @@ describe("Topic 1.5 Example 3 polynomial-inequality projections", () => {
     );
     for (const row of actualActivities) expect(row.sourceNodeIds).toContain(SOURCE_ID);
     expect(actualActivities.map((row) => row.alignmentNodeIds)).toEqual(
-      Array.from({ length: 3 }, () => ["math.standard.ccss.hsa-apr-b-3"]),
+      Array.from({ length: 3 }, () => [
+        "math.standard.ccss.hsa-ced-a-1",
+        "math.standard.ccss.hsa-apr-b-3",
+      ]),
     );
     expect(actualActivities.every((row) => row.rendererKey === RENDERER_KEY)).toBe(true);
     expect(actualActivities.map((row) => row.srsEligible)).toEqual([false, false, false]);
