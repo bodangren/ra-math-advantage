@@ -19,6 +19,106 @@
       "solution": "FG = 3y³ − 2y² − 5y + 12y² − 8y − 20 = 3y³ + 10y² − 13y − 20. F + G = 3y² − y − 1. F − G = −3y² + 3y + 9. Sums and differences retain only powers already present. Products add nonnegative integer exponents. Two finite lists give finitely many terms in each case, so all three operations preserve polynomials."
     }
   },
+  "A-APR.B.2": {
+    "title": "Remainders and factors",
+    "lesson": "IM1 3.2",
+    "row": 30,
+    "criteria": "Check the input sign, substitution, remainder and factor decision separately. Require a reason why a zero remainder and divisibility imply each other. Correct function values alone give partial evidence.",
+    "check": "If substitution is uncertain, evaluate f(−3) for f(x) = 2x³ − x² + 4. Show both powers.",
+    "help": "Use parentheses around −3. The cube is −27 and the square is 9. Thus f(−3) = 2(−27) − 9 + 4 = −59.",
+    "entry": {
+      "prompt": "Let P(x) = x³ − 3x + 2. Without long division, find the remainders for divisors x + 2 and x − 2. Which divisors are factors? Explain why evaluating P at a gives the remainder for x − a and how this determines divisibility.",
+      "solution": "P(−2) = −8 + 6 + 2 = 0. P(2) = 8 − 6 + 2 = 4. Only x + 2 is a factor. Write P(x) = (x − a)Q(x) + r for a constant remainder r. At x = a the product vanishes, so P(a) = r. Division is exact precisely when r = 0."
+    },
+    "return": {
+      "prompt": "A student says that both x − 1 and x + 2 divide Q(x) = 2x³ + x² − 6x + 3 exactly. Test each claim by substitution. State both remainders. Explain in general why the test identifies both factors and nonfactors.",
+      "solution": "Q(1) = 2 + 1 − 6 + 3 = 0. Q(−2) = −16 + 4 + 12 + 3 = 3. Only x − 1 divides Q exactly. For Q(x) = (x − a)S(x) + r, substitution of a gives Q(a) = r. The constant remainder is zero if and only if x − a is a factor."
+    },
+    "confirmation": {
+      "prompt": "Consider R(x) = −x³ + 3x² + 2x − 6. Use the Remainder Theorem to test x + 1 and x − 3. Give the remainder and factor decision for each. Use a polynomial division equation to justify both decisions.",
+      "solution": "R(−1) = 1 + 3 − 2 − 6 = −4. R(3) = −27 + 27 + 6 − 6 = 0. Only x − 3 is a factor. For R(x) = (x − a)T(x) + r with r constant, R(a) = r because a − a = 0. The product equals R exactly when R(a) = 0."
+    }
+  },
+  "A-APR.B.3": {
+    "title": "Sketch a polynomial from its factors",
+    "lesson": "IM2 12.4",
+    "row": 705,
+    "criteria": "Require a sketch that uses the zeros. Check the intercepts, crossing or turning at each zero, signs between zeros and both tails. Accept any consistent rough shape. Exact turning points are unnecessary.",
+    "check": "If an intercept is missing, solve (x + 5)(2x − 6) = 0. Explain why both solutions count.",
+    "help": "A product is zero if either factor is zero. Solve x + 5 = 0 and 2x − 6 = 0 separately. The solutions are −5 and 3.",
+    "entry": {
+      "prompt": "Sketch y = (x + 3)(x − 1)²(x − 2) by hand. Mark the intercepts on both axes. Explain from the factors how the curve meets the axis at each zero and where both ends go.",
+      "solution": "The simple zeros −3 and 2 give crossings. The double zero 1 gives a turn at the axis. At x = 0, y = −6. The leading term x⁴ makes both ends rise. From the upper left, cross down at −3, pass through (0, −6), touch from below at 1 and cross up at 2."
+    },
+    "return": {
+      "prompt": "Use the factors of f(t) = −(t + 2)²(t + 1)(t − 3) to find all zeros. Draw a rough graph by hand. Label both types of intercept. Explain each crossing or touch and the direction of each end.",
+      "solution": "The double zero −2 gives a touch. The simple zeros −1 and 3 give crossings. The vertical intercept is (0, 12). The leading term −t⁴ makes both ends fall. From the lower left, touch from below at −2, cross up at −1, pass through (0, 12) and cross down at 3."
+    },
+    "confirmation": {
+      "prompt": "Draw a rough graph of g(x) = (2x + 2)(x − 2)(x − 3)² without a graphing tool. Mark every intercept. Use the factors to justify the shape at each zero and the behavior of both ends.",
+      "solution": "The simple zeros −1 and 2 give crossings. The double zero 3 gives a touch. The vertical intercept is (0, −36). The leading term 2x⁴ makes both ends rise. Cross down at −1, pass through (0, −36), cross up at 2 and touch the axis from above at 3 before rising."
+    }
+  },
+  "A-APR.C.4": {
+    "title": "Prove a relationship and use it with numbers",
+    "lesson": "IM2 11.3",
+    "row": 690,
+    "criteria": "Require an argument for all inputs and a separate numerical application. Check the signs and the substitution. Examples alone cannot prove an identity. Accept other valid proofs.",
+    "check": "If a cross term is missing, expand (a − 3b)². Show each product before you combine terms.",
+    "help": "Multiply (a − 3b)(a − 3b). The products are a², −3ab, −3ab and 9b². Their sum is a² − 6ab + 9b².",
+    "entry": {
+      "prompt": "Prove that (a + b)² + (a − b)² = 2(a² + b²) for all real a and b. Use the identity to calculate 104² + 96² without squaring 104 or 96. Explain your choice of a and b.",
+      "solution": "Expansion gives a² + 2ab + b² + a² − 2ab + b². The middle products cancel, leaving 2(a² + b²). The midpoint of 104 and 96 is 100. Each number is 4 from it. Set a = 100 and b = 4 to get 2(10,000 + 16) = 20,032."
+    },
+    "return": {
+      "prompt": "Show that (m + n)² − 4mn = (m − n)² for every pair of real numbers. Use this relationship to calculate 101² − 4 × 53 × 48 without multiplying 53 by 48. Explain how the numbers fit the identity.",
+      "solution": "The left side expands to m² + 2mn + n² − 4mn = m² − 2mn + n². This equals (m − n)². Since 53 + 48 = 101, use m = 53 and n = 48. The result is (53 − 48)² = 25."
+    },
+    "confirmation": {
+      "prompt": "Prove that (u + v)(u − v) + v² = u² for all real u and v. Use the result to calculate 87 × 73 + 49 without multiplying 87 by 73. Explain how you choose u and v.",
+      "solution": "Expansion gives u² − uv + uv − v² + v² = u². Since 87 and 73 are 7 above and below 80 and 49 = 7², take u = 80 and v = 7. The result is 80² = 6,400."
+    }
+  },
+  "A-APR.D.6": {
+    "title": "Rewrite a polynomial quotient",
+    "lesson": "IM2 11.1",
+    "row": 688,
+    "criteria": "Check the subtraction, quotient and remainder. Require the full rewrite with the original denominator. Check the degree condition and verify by multiplication. Record domain errors separately.",
+    "check": "If the remainder is wrong, simplify (3x³ + 2x² − 7) − (3x³ − 5x + 4). Show the sign of each term after subtraction.",
+    "help": "Distribute the minus sign. Add −3x³ + 5x − 4 to the first polynomial. The cubic terms cancel. The result is 2x² + 5x − 11.",
+    "entry": {
+      "prompt": "Write (2x³ − 3x² − 3x + 5)/(x² − 4) as a polynomial plus a fraction with the original denominator. Show the division. Explain when to stop. Verify by multiplication and give the excluded inputs.",
+      "solution": "Subtract 2x(x² − 4) to leave −3x² + 5x + 5. Subtract −3(x² − 4) to leave 5x − 7. Its degree 1 is below 2. The result is 2x − 3 + (5x − 7)/(x² − 4), with x ≠ −2 and x ≠ 2. Check (2x − 3)(x² − 4) + 5x − 7 = 2x³ − 3x² − 3x + 5."
+    },
+    "return": {
+      "prompt": "Rewrite (t³ + 3t² − 12t − 19)/(t² − t − 6) as q(t) + r(t)/(t² − t − 6). Show your work. Explain why the remainder is small enough in degree. Check the result and state where the expression is undefined.",
+      "solution": "Subtract t(t² − t − 6) to leave 4t² − 6t − 19. Subtract 4(t² − t − 6) to leave −2t + 5 of degree 1, below 2. The result is t + 4 + (−2t + 5)/(t² − t − 6). Exclude −2 and 3. Check (t + 4)(t² − t − 6) − 2t + 5 = t³ + 3t² − 12t − 19."
+    },
+    "confirmation": {
+      "prompt": "Divide 6x³ + 2x² − 23x − 5 by 2x² − 8. Write the rational expression as a polynomial plus a fraction. Show the steps and justify the stopping point. Verify the rewrite and give the domain restriction.",
+      "solution": "Subtract 3x(2x² − 8) to leave 2x² + x − 5. Subtract 2x² − 8 to leave x + 3. Its degree 1 is below 2. Write 3x + 1 + (x + 3)/(2x² − 8). Exclude −2 and 2. Check (3x + 1)(2x² − 8) + x + 3 = 6x³ + 2x² − 23x − 5."
+    }
+  },
+  "A-CED.A.1": {
+    "title": "Write and solve equations and inequalities",
+    "lesson": "IM1 2.1",
+    "row": 13,
+    "check": "A room costs $40 to reserve plus $6 per guest. There are n guests. Write the total cost. Write a condition for a budget of at most $100.",
+    "help": "The fixed fee occurs once. The total is 40 + 6n dollars. The condition is 40 + 6n ≤ 100. The boundary is possible because the budget includes $100.",
+    "criteria": "Require a model, solution and interpretation for each situation. Check equality or inequality, valid values and boundary cases. A single quadratic model does not show all four types.",
+    "entry": {
+      "prompt": "For each situation define one variable. Write and solve an equation or inequality. Explain the answer in context.\n(a) Delivery costs $12 plus $4 per box. How many whole boxes can ship for at most $46?\n(b) A 48 m² garden is 2 m longer than it is wide. Find the width.\n(c) A bus costs $240 to hire. How many riders must share the cost equally to pay at most $15 each?\n(d) A machine makes 5 parts in its first run. Each later run makes twice as many parts as the previous run. Which run first makes 80 parts?",
+      "solution": "(a) For b boxes, 12 + 4b ≤ 46 gives b ≤ 8.5. The maximum is 8 whole boxes. (b) For width w, w(w + 2) = 48 gives (w − 6)(w + 8) = 0. Only 6 m is positive. (c) For r riders, 240/r ≤ 15 with r positive gives r ≥ 16. At least 16 must ride. (d) For run n, 5 · 2^(n − 1) = 80. The exponent is 4. Run 5 makes 80 parts."
+    },
+    "return": {
+      "prompt": "Define one unknown for each problem. Build and solve an equation or inequality. Check the answer against the conditions.\n(a) A tank holds 900 L. Half the water drains each hour. At which whole hour are 112.5 L left?\n(b) A $35 fee and the price of 6 identical tickets total $119. Find the ticket price.\n(c) A square tile with side x cm has a border 1 cm wide on every side, outside the tile. The total area must be at most 81 cm². Find the possible side lengths.\n(d) A cyclist covers 48 km in 3 hours at constant speed. Write the time as distance divided by speed. Find the speed.",
+      "solution": "(a) For h hours, 900(1/2)^h = 112.5. The fraction left is 1/8, so h = 3. (b) For price p, 35 + 6p = 119 gives p = $14. (c) The outer side is x + 2. Since x > 0, (x + 2)² ≤ 81 gives 0 < x ≤ 7 cm. At 7 cm the total area is 81 cm². (d) With speed v > 0, 48/v = 3 gives v = 16 km/h."
+    },
+    "confirmation": {
+      "prompt": "For each case define one variable. Write and solve an equation or inequality. Explain which answers fit.\n(a) A rectangle has length 3 cm more than its width and area 70 cm². Find both dimensions.\n(b) A club shares a $150 fee equally. Each person also pays $2. How many people must join to keep the charge strictly below $12 per person?\n(c) A tile pattern starts with 6 tiles at stage 0. The count triples each stage. At what stage does the count first exceed 150?\n(d) A 95 L tank loses 6 L each minute. How long can it drain and still hold at least 50 L?",
+      "solution": "(a) For width w, w(w + 3) = 70 gives (w − 7)(w + 10) = 0. Reject −10. The dimensions are 7 cm by 10 cm. (b) For n people, 150/n + 2 < 12 with n positive gives n > 15. At least 16 people must join. (c) For stage s, 6 · 3^s > 150. Stage 2 has 54 and stage 3 has 162. The first is 3. (d) For t minutes, 95 − 6t ≥ 50 gives 0 ≤ t ≤ 7.5. The maximum time is 7.5 minutes."
+    }
+  },
   "A-CED.A.2": {
     "title": "Model two quantities",
     "lesson": "IM1 5.2",
@@ -79,6 +179,46 @@
       "solution": "Multiply by t₁ + t₂ to get v(t₁ + t₂) = d₁ + d₂. Divide by v, with v ≠ 0. Subtract t₁ to get t₂ = (d₁ + d₂)/v − t₁. This gives 60/15 − 1.5 = 2.5 h. The check gives 60/(1.5 + 2.5) = 15 km/h."
     }
   },
+  "A-REI.A.2": {
+    "title": "Explain why a candidate fails",
+    "lesson": "IM3 7.1",
+    "row": 810,
+    "check": "Simplify (z² − 16)/(z − 4). Can z equal 4 in the original expression? Explain.",
+    "help": "Factor the numerator as (z − 4)(z + 4). The expression equals z + 4 only when z ≠ 4. The original denominator is zero at 4. Keep that restriction after cancellation.",
+    "criteria": "Check the original domain, all candidates and substitution in both equations. Require an explanation of how a step can admit an invalid value. Verify the new example against its original equation.",
+    "entry": {
+      "prompt": "Solve (x² − 4)/(x − 2) = 5 and √(y + 6) = y. Show the candidates after clearing the denominator or squaring. Test each in the original equation. Explain how each step can introduce a false solution. Give another equation in which squaring introduces a false solution.",
+      "solution": "Exclude x = 2. Clearing gives (x − 2)(x − 3) = 0. At 2 the fraction is undefined. At 3 it equals 5. Squaring gives (y − 3)(y + 2) = 0. At −2 the root is 2, not −2. At 3 both sides equal 3. Clearing can lose a domain restriction. Squaring loses the sign. For example, √t = −1 gives t = 1 after squaring, but √1 = 1."
+    },
+    "return": {
+      "prompt": "Solve √(2u + 3) = u and (v² − 9)/(v + 3) = 1. List and test every candidate from squaring or clearing fractions. Explain the source of any invalid answer. Make a new rational equation where clearing a denominator gives an excluded value. Verify it.",
+      "solution": "Squaring gives (u − 3)(u + 1) = 0. At 3 the root is 3. At −1 the root is 1. Squaring hid the sign difference. Exclude v = −3. Clearing gives (v + 3)(v − 4) = 0. At 4 the fraction equals 1. At −3 it is undefined. The polynomial alone omits this restriction. For example, t/t = 2 gives t = 2t, or t = 0, where the original fraction is undefined."
+    },
+    "confirmation": {
+      "prompt": "Solve (a² − 1)/(a − 1) = 6 and √(12 − b) = b. Show all candidates from clearing the fraction or squaring. Check them in the originals. Explain both possible errors. Write and check a different example where squaring gives an invalid answer.",
+      "solution": "Exclude a = 1. Clearing gives (a − 1)(a − 5) = 0. At 5 the fraction is 24/4 = 6. At 1 the denominator is zero. Clearing alone loses the restriction. Squaring gives (b + 4)(b − 3) = 0. At 3 both sides equal 3. At −4 the root is 4. Squaring made opposite signs indistinguishable. For example, √(t + 1) = −3 gives t = 8 after squaring, but the root is 3."
+    }
+  },
+  "A-REI.D.11": {
+    "title": "Solve equations at graph intersections",
+    "lesson": "IM1 7.1",
+    "row": 237,
+    "criteria": "Require both directions of the intersection argument. Check the plotted curves or numerical tables, the search interval and every solution. The reported value must be the input. Include both branches of the absolute value graph.",
+    "check": "Graph y = 2x − 1 and y = 5 − x. Which input makes the outputs equal? Check the input in each rule.",
+    "help": "The lines cross at (2, 3). At x = 2 both rules give 3. The solution is the input 2.",
+    "entry": {
+      "prompt": "Explain why a graph intersection gives a solution of f(x) = g(x) and why every solution gives an intersection. Use graphs or tables to solve each equation on the indicated interval. Show your estimates. Give all solutions to the nearest hundredth.\n(a) x² = x + 3 on [−3, 4].\n(b) |x − 1| = 5/(x + 1) on [0, 5].\n(c) 2ˣ = log₂(6 − x) on [0, 2].",
+      "solution": "A crossing or touch gives one input with the same output on both graphs. Conversely, equal outputs at x put (x, f(x)) on both graphs. Graph both sides. In (a) the intersections have x ≈ −1.3028, 2.3028, so report −1.30, 2.30. In (b) the fraction stays above the left branch. It meets the rising branch at x ≈ 2.4495, giving 2.45. In (c) the rising exponential meets the falling logarithm at x ≈ 1.1817, giving 1.18."
+    },
+    "return": {
+      "prompt": "Why are the solutions exactly the x-coordinates shared at points of intersection? Use graphing technology or tables to show all solutions in each interval. Report inputs to the nearest hundredth.\n(a) |x − 2| = 7/(x + 1) on [0, 5].\n(b) 3ˣ = log₃(9 − x) on [0, 2].\n(c) x² = x + 4 on [−3, 4].",
+      "solution": "At a common point, x has one height for both functions. Every input with equal heights also supplies a common point. Plot both sides of each equation. In (a) the fraction exceeds 2 up to x = 2. It meets the rising branch at x ≈ 3.5414, giving 3.54. In (b) opposite trends give one meeting at x ≈ 0.6018, giving 0.60. In (c) the line cuts the parabola at x ≈ −1.5616, 2.5616. Report −1.56, 2.56."
+    },
+    "confirmation": {
+      "prompt": "Explain why f(x) = g(x) holds exactly at the inputs of common graph points. Show a graph or table for each pair below. Estimate all solutions in the indicated interval to two decimal places.\n(a) 2ˣ = log₂(11 − x) on [0, 2].\n(b) x² = x + 5 on [−3, 4].\n(c) |x − 3| = 8/(x + 1) on [0, 5].",
+      "solution": "The graphs meet if and only if their outputs at the same input agree. Equal outputs place the same ordered pair on both curves. In (a) the rising and falling graphs meet at x ≈ 1.6867, giving 1.69. In (b) the two intersections have x ≈ −1.7913, 2.7913. Report −1.79, 2.79. In (c) the left branch stays below the fraction since (3 − x)(x + 1) = 4 − (x − 1)² ≤ 4. The rising branch meets it at x ≈ 4.4641, giving 4.46."
+    }
+  },
   "A-SSE.A.1a": {
     "title": "Interpret an expression in context",
     "lesson": "IM1 1.2",
@@ -119,6 +259,26 @@
       "solution": "Let T = x/40 + y/60 + 0.25, the hours for one trip including the stop. The total time is 0.5 + nT hours. The extra distance adds 12/60 = 0.2 h to each T. The total increases by 0.2n hours. The daily inspection time stays fixed."
     }
   },
+  "A-SSE.A.2": {
+    "title": "Choose a useful rewrite",
+    "lesson": "IM2 11.7",
+    "row": 696,
+    "criteria": "Ask which parts the student treated as whole quantities and why the rewrite works. Require equivalent factors and an explanation. Record a sign error separately from recognition of the pattern.",
+    "check": "If the student cannot see the underlying structure, factor (2x + 1)² − 25. Check by multiplying.",
+    "help": "Treat 2x + 1 as a single quantity. The two factors are (2x + 1) − 5 and (2x + 1) + 5. Their product is (2x − 4)(2x + 6) = 4x² + 4x − 24. The original also expands to 4x² + 4x − 24.",
+    "entry": {
+      "prompt": "Rewrite (x + 4)² − (2x − 1)² as a product of linear factors. Explain what you noticed before doing the arithmetic. Use the product to find all inputs that make the original expression zero.",
+      "solution": "Treat x + 4 and 2x − 1 as the two bases of a difference of squares. Multiply their difference by their sum. This gives (5 − x)(3x + 3). The product is zero at x = 5 or x = −1."
+    },
+    "return": {
+      "prompt": "A formula contains 25t² − (3t + 8)². Find a form that shows exactly when this quantity is zero. Explain which features led you to that form. State every such value of t.",
+      "solution": "Recognize 25t² as (5t)². Use the difference and sum of 5t and the whole expression 3t + 8. This gives (2t − 8)(8t + 8). The zeros are t = 4 and t = −1."
+    },
+    "confirmation": {
+      "prompt": "Find every real y that makes (y + 2)⁴ − 10(y + 2)² + 9 equal to zero. Choose a rewrite that makes the solutions visible. Name the structure that justifies the rewrite and show the factors.",
+      "solution": "The fourth power is the square of (y + 2)². Write z = (y + 2)². Then z² − 10z + 9 = (z − 1)(z − 9). Thus (y + 2)² equals 1 or 9. From y + 2 = ±1 or ±3, obtain y = −5, −3, −1 or 1."
+    }
+  },
   "A-SSE.B.4": {
     "title": "Totals over several stages",
     "lesson": "IM1 8.5",
@@ -157,6 +317,26 @@
     "confirmation": {
       "prompt": "At an admission price of t dollars, a play attracts a(t) = 120 − 5t people. The venue charges V(t) = 250 + 2a(t) dollars. This is the only expense. Write the net earnings as a function of t alone. Justify the model and interpret its value at t = 4.",
       "solution": "Each person pays t dollars. Subtract the full venue charge from ticket sales. E(t) = t(120 − 5t) − 250 − 2(120 − 5t) = −5t² + 130t − 490. At $4 each, 100 people pay $400. The charge is $450. The play loses $50."
+    }
+  },
+  "F-BF.B.3": {
+    "title": "Predict and recover graph transformations",
+    "lesson": "IM1 4.4",
+    "row": 64,
+    "criteria": "Check both signs for all four operations. Require a prediction, a graphing experiment and a comparison. Check the unknown constant separately. Require graph symmetry and algebra for parity. If technology is unavailable, record the experiment as unobserved.",
+    "check": "The point (3, 5) lies on the graph of f. Where does it go on the graphs of f(x + 4) and f(x) + 4?",
+    "help": "Solve x + 4 = 3 to keep the original input. The first point is (−1, 5). Adding 4 to the output gives (3, 9) on the second graph.",
+    "entry": {
+      "prompt": "Let f(x) = |x − 2| + 1. For k = 2 and −2, predict how f(x) + k, kf(x), f(kx) and f(x + k) change the graph. Overlay each on f with a graphing tool. Sketch and explain the vertex and shape changes.\nPlot the V through (−6, 2), (−4, 1), (−2, 2) with its vertex at the middle point. Compare it with f and find c if it graphs f(cx).\nGraph x² and x³. Classify each as even or odd using symmetry and substitution.",
+      "solution": "Start at (2, 1). In the order k = 2, −2, adding k lifts or lowers the vertex to (2, 3), (2, −1). Scaling outputs doubles vertical distances and gives (2, 2), (2, −2). The negative scale flips the V down. Scaling inputs halves horizontal distances and gives (1, 1), (−1, 1). The negative scale reflects across the y-axis. Adding k inside shifts left or right to (0, 1), (4, 1). The new V has −4c = 2, so c = −1/2. The square is even by y-axis symmetry and (−x)² = x². The cube is odd by origin symmetry and (−x)³ = −x³."
+    },
+    "return": {
+      "prompt": "Use f(x) = |x + 3| + 2. Predict and then use graphing technology to sketch f(x) + k, kf(x), f(kx) and f(x + k) with f for k = 3 and −3. Explain changes in position, width and direction.\nPlot the inverted V with vertex (−3, −4) through (−4, −6) and (−2, −6). Compare the graphs to find c if this is cf(x).\nGraph |x| and x³ + x. Decide parity from each graph and its rule.",
+      "solution": "For k = 3, −3, shifting up or down gives vertices (−3, 5), (−3, −1). Tripling vertical distances gives (−3, 6), (−3, −6). A negative output multiplier reflects across the x-axis. Dividing horizontal distances by 3 gives (−1, 2), (1, 2). A negative input multiplier reflects across the y-axis. Shifts left and right give (−6, 2), (0, 2). At the new vertex 2c = −4, so c = −2. The absolute value is even by y-axis symmetry and |−x| = |x|. The cubic sum is odd by origin symmetry and (−x)³ − x = −(x³ + x)."
+    },
+    "confirmation": {
+      "prompt": "Let f(x) = |x − 4| + 3. Test k = 2 and −2. Predict each change to f for f(x) + k, kf(x), f(kx) and f(x + k). Use graphing software to overlay the graphs. Sketch and explain the vertex and shape changes.\nDraw the V with vertex (1, 3) through (0, 4) and (2, 4). Compare it with f. Find c if the new graph shows f(x + c).\nGraph 2x³ and x² − 3. Use symmetry and substitution to determine parity.",
+      "solution": "For k = 2, −2, the vertical shifts give (4, 5), (4, 1). Doubling vertical distances gives (4, 6), (4, −6). Only the latter opens down. Halving horizontal distances gives (2, 3), (−2, 3). The latter reflects across the y-axis. Horizontal shifts left and right give (2, 3), (6, 3) with the original width. For the new V, 1 + c = 4, so c = 3. The cubic is odd by origin symmetry and 2(−x)³ = −2x³. The quadratic is even by y-axis symmetry and (−x)² − 3 = x² − 3."
     }
   },
   "F-BF.B.4a": {
@@ -361,6 +541,46 @@
       "solution": "The square root starts at (−1, −3) and rises through (0, −2) and (3, −1). The decreasing cube root passes through (−3, 3), (−2, 2) and (−1, 1). The V has vertex (2, −2) and passes through (1, 0) and (3, 0). For (d), draw a left ray of slope −1 open at (−1, 1) and a right ray of slope 1 closed at (−1, 3). For (e), draw horizontal segments at 1 on [−4, −1) and −2 on [−1, 2)."
     }
   },
+  "F-IF.C.7c": {
+    "title": "Sketch a polynomial from its zeros",
+    "lesson": "IM2 12.4",
+    "row": 705,
+    "criteria": "Check factorization, zeros, behavior at each zero, both tails and the vertical intercept. Require a continuous sketch with the correct signs between zeros. A list of roots alone is incomplete.",
+    "check": "Find the real solutions of (x + 5)(2x − 3) = 0. Check each root in the original product.",
+    "help": "A zero product has a zero factor. Solve x + 5 = 0 or 2x − 3 = 0. The checks give 0·(−13) = 0 and (13/2)·0 = 0. The roots are −5 and 3/2.",
+    "entry": {
+      "prompt": "Sketch P(x) = (x − 1)²(x² − 4) by hand. Factor completely. Mark the intercepts. Explain where the curve crosses or touches the axis and how each end behaves.",
+      "solution": "The factors are (x − 1)²(x − 2)(x + 2). The curve crosses at −2 and 2. It touches from below at 1 because the squared factor does not change sign. P(0) = −4. Both ends rise because the leading term is x⁴. The curve is negative between −2 and 2 except at 1 and positive outside."
+    },
+    "return": {
+      "prompt": "Graph Q(x) = −(x + 2)²(x² − 1) by hand. Show the factors and intercepts. Label each crossing or touch. Justify the direction of both tails.",
+      "solution": "Write Q(x) = −(x + 2)²(x − 1)(x + 1). It touches from below at −2 and crosses at −1 and 1. Only the simple factors change sign. Q(0) = 4. The graph lies above the axis between −1 and 1. It lies below elsewhere except at −2. Both ends fall because the leading term is −x⁴."
+    },
+    "confirmation": {
+      "prompt": "By hand, sketch R(x) = −(x − 2)²(x² + x − 6). Use its factors to explain the behavior at every real zero. Show the y-intercept and explain both ends.",
+      "solution": "Factor the quadratic as (x + 3)(x − 2). Then R(x) = −(x − 2)³(x + 3). Both zeros have odd multiplicity. The graph crosses up at −3 and flattens as it crosses down at 2. R(0) = 24. The curve is positive between the zeros and negative outside. Its leading term −x⁴ sends both ends down."
+    }
+  },
+  "F-IF.C.7e": {
+    "title": "Compare three families of graphs",
+    "lesson": "IM1 8.1",
+    "row": 272,
+    "criteria": "Check each family separately. Require labeled intercepts, asymptotes and directions at both ends for the first two graphs. Check the amplitude, period, midline and five ordered points for the third graph.",
+    "check": "Make a table for y = 2ˣ at x = −1, 0, 1. Plot the points and sketch the full curve. Which line does it approach on the left?",
+    "help": "Plot (−1, 1/2), (0, 1) and (1, 2). Draw an increasing curve. It approaches y = 0 from above as x decreases.",
+    "entry": {
+      "prompt": "Graph each function on its own axes. For (a) and (b), label the intercepts and asymptotes. Describe both ends. For (c), show one cycle with five quarter-cycle points. State the amplitude, period and midline. Use radians.\n(a) y = 2ˣ − 4\n(b) y = log₂(x + 2) − 2\n(c) y = 3 sin(2x) + 1",
+      "solution": "(a) The curve rises from just above y = −4 on the left through (0, −3) and (2, 0) to infinity. (b) As x approaches −2 from the right, y falls without bound. The graph rises through (0, −1) and (2, 0) to infinity. The vertical asymptote is x = −2. (c) The amplitude is 3, period π and midline y = 1. Join (0, 1), (π/4, 4), (π/2, 1), (3π/4, −2), (π, 1) with a smooth sine curve."
+    },
+    "return": {
+      "prompt": "Sketch three separate graphs. Show and explain the intercepts, asymptotes and end behavior for (a) and (b). For (c), mark five points a quarter period apart. Label the amplitude, midline and period. Use radians.\n(a) y = 3^(−x) − 3\n(b) y = 1 − log₃(x + 1)\n(c) y = 2 cos(x/2) − 1",
+      "solution": "(a) From high on the left, the graph decreases through (−1, 0) and (0, −2) toward y = −3 from above on the right. There is no upper bound on the left. (b) At the vertical asymptote x = −1 the graph rises without bound from the right. It decreases through (0, 1) and (2, 0) toward negative infinity. (c) The amplitude is 2, midline y = −1 and period 4π. Draw a smooth cycle through (0, 1), (π, −1), (2π, −3), (3π, −1), (4π, 1)."
+    },
+    "confirmation": {
+      "prompt": "Use separate axes to graph these functions. Label each intercept and asymptote of (a) and (b). Describe both ends of each. Sketch one cycle of (c) with five points at equal input intervals. Give the amplitude, period and midline. Use radians.\n(a) y = 4 − 2ˣ\n(b) y = log₂(x + 4) − 1\n(c) y = 2 − 4 sin x",
+      "solution": "(a) On the far left the curve approaches y = 4 from below. It descends through (0, 3) and (2, 0) toward negative infinity. (b) As x approaches −4 from the right, y falls without bound. The asymptote is x = −4. The graph rises through (−2, 0) and (0, 1) to infinity. (c) The amplitude is 4, period 2π and midline y = 2. Draw a smooth cycle through (0, 2), (π/2, −2), (π, 2), (3π/2, 6), (2π, 2)."
+    }
+  },
   "F-IF.C.8": {
     "title": "Read features from equivalent formulas",
     "lesson": "IM2 12.5",
@@ -399,6 +619,26 @@
     "confirmation": {
       "prompt": "Two tracks have downward-opening quadratic profiles. Use the same origin and meters for both axes. Track A has height A(x) = 10x − x². Track B has a table of (distance, height) pairs (0, 3), (2, 27), (6, 3). Which crest is higher? Which lies farther right? Find each difference and justify your conclusions.",
       "solution": "A(x) = 25 − (x − 5)² has crest (5, 25). The equal heights on B give axis x = 3. In B(x) = k + a(x − 3)², k + a = 27 and k + 9a = 3. Hence a = −3 and k = 30. B is 5 m higher. A peaks 2 m farther right."
+    }
+  },
+  "F-LE.A.4": {
+    "title": "Find the time in an exponential model",
+    "lesson": "IM3 6.1",
+    "row": 800,
+    "criteria": "For each base, check the target ratio, logarithm, exponent coefficient, calculator result and units. Accept equivalent logarithm bases. Require the exact expression and the numerical evaluation.",
+    "check": "Write 2ᵘ = 11 as a logarithmic equation. Rewrite log₁₀(7) = v in exponential form.",
+    "help": "The logarithm gives the exponent. The first equation gives u = log₂(11). The second gives 10ᵛ = 7.",
+    "entry": {
+      "prompt": "Three laboratory readings follow the models below. Time t is in hours. When does each reading reach its target? Give an exact logarithmic expression for each time. Use a calculator to evaluate each to the nearest hundredth of an hour.\n(a) 28·2^(0.5t) reaches 90.\n(b) 17·10^(−0.2t) reaches 6.\n(c) 5e^(0.3t) reaches 14.",
+      "solution": "Divide by the starting reading. Take a logarithm in the model base and divide by the coefficient of t. The times in hours are (a) log₂(90/28)/0.5 ≈ 3.37, (b) log₁₀(6/17)/(−0.2) ≈ 2.26 and (c) ln(14/5)/0.3 ≈ 3.43. For (b), both the logarithm and the exponent coefficient are negative."
+    },
+    "return": {
+      "prompt": "Three sensors record changing light levels. Each model uses t in minutes. Find the time for each level to reach the stated value. Write logarithmic expressions first. Then use a calculator and round each time to two decimal places.\n(a) 35e^(−0.15t) falls to 11.\n(b) 20·2^(0.4t) rises to 75.\n(c) 4·10^(0.25t) rises to 9.",
+      "solution": "Divide by the initial light level before taking the logarithm. The exponent equals the logarithm of the resulting ratio. The times in minutes are (a) ln(11/35)/(−0.15) ≈ 7.72, (b) log₂(75/20)/0.4 ≈ 4.77 and (c) log₁₀(9/4)/0.25 ≈ 1.41."
+    },
+    "confirmation": {
+      "prompt": "Researchers measure three concentrations over t days. Give the time to each target as a logarithmic expression. Evaluate each expression with technology. Round to the nearest hundredth of a day.\n(a) 13·10^(−0.1t) reaches 4.\n(b) 9e^(0.2t) reaches 40.\n(c) 15·2^(0.3t) reaches 42.",
+      "solution": "After division the ratios are 4/13, 40/9 and 42/15. Take a logarithm and isolate t. The times in days are (a) log₁₀(4/13)/(−0.1) ≈ 5.12, (b) ln(40/9)/0.2 ≈ 7.46 and (c) log₂(42/15)/0.3 ≈ 4.95."
     }
   },
   "F-TF.A.1": {
@@ -561,6 +801,26 @@
       "solution": "For all 9,000 books, the unknown parameter is the proportion that need repair. The sample gives 12/75 = 0.16. Estimate 0.16 × 9,000 = 1,440 books. Every book was eligible. Another draw can include a different mix of worn books. Today's returns omit books that rarely circulate. Wear can depend on how often a book circulates."
     }
   },
+  "S-IC.A.2": {
+    "title": "Check an observed result against a model",
+    "lesson": "IM3 8.2",
+    "row": 829,
+    "criteria": "Require the event in the stated direction, its probability under the model and a decision using the rule set in advance. A rare event can occur under the model. A common result does not prove that the model is correct.",
+    "check": "A fair coin shows heads on three of four independent flips. What is the observed fraction of heads? What probability does the model give for heads on the next flip?",
+    "help": "The observed fraction is 3/4. The fair coin model gives 1/2 for heads on each flip. Earlier flips do not change that probability.",
+    "entry": {
+      "prompt": "A sorter should send each parcel left or right independently with equal probability. Before the test, an inspector suspects too many go left. She will question the model if the chance of at least the observed number going left is below 5%. All six test parcels go left. Find that probability. Apply the rule. Does the result prove a fault? Explain.",
+      "solution": "At least six left out of six means all six. Under the model, the probability is (1/2)⁶ = 1/64, about 1.56%. This is below 5%. The inspector should question the model and investigate. Six left is possible by chance, so this test alone cannot establish a fault."
+    },
+    "return": {
+      "prompt": "A game gives a bonus on each play independently with probability 1/2. A designer suspects too many bonuses. Before testing, he sets a rule. Question the model if the chance of at least the observed number of bonuses is below 5%. Seven plays give six bonuses. Count the qualifying sequences. Find their total probability. What should he conclude?",
+      "solution": "There are 2⁷ = 128 equally likely sequences. Exactly six bonuses give seven possible positions for the one miss. Seven bonuses give one more sequence. The probability is 8/128 = 6.25%. This exceeds 5%, so the result is consistent with the model under this rule. It does not prove the model."
+    },
+    "confirmation": {
+      "prompt": "A machine should stamp a star on each card independently with probability 1/3. An inspector suspects too few stars. She decides in advance to question the model if the chance of at most the observed number of stars is below 5%. No stars appear on nine cards. Calculate the probability for this test. Explain the decision and its limit.",
+      "solution": "At most zero stars means no stars. Each card has probability 2/3 of no star. Independence gives (2/3)⁹ = 512/19,683, about 2.60%. This is below 5%. The result gives reason to question the model. A run with no stars is still possible under the model."
+    }
+  },
   "S-IC.B.3": {
     "title": "How a study supports a claim",
     "lesson": "IM3 8.1",
@@ -619,6 +879,46 @@
     "confirmation": {
       "prompt": "A technician randomly assigns 12 filters to two cleaning methods, six to each. Residue in mg for A is 14, 11, 13, 12, 11, 11. For B it is 18, 15, 17, 13, 14, 19. Calculate mean A minus mean B. Explain a randomization model for no effect. Of 1,000 simulated absolute mean gaps, 920 were below 3 mg, 66 were from 3 up to but excluding 4, 13 equaled 4 and 1 exceeded 4. Estimate the two-sided tail fraction. Decide significance at 5% and interpret the direction.",
       "solution": "A averages 72/6 = 12 mg. B averages 96/6 = 16 mg. The difference is −4 mg. Under no effect, shuffle six A and six B labels among the fixed outcomes and recompute the absolute mean gap. Repeat. A gap of at least 4 occurs in (13 + 1)/1,000 = 1.4%. This is below 5%. The experiment supports less mean residue with A under these conditions."
+    }
+  },
+  "S-IC.B.6": {
+    "title": "Evaluate a published claim",
+    "lesson": "IM3 8.1",
+    "row": 827,
+    "criteria": "Check the numerical evidence and the study design separately. Require a verdict on each claim, a reason tied to the data and a defensible replacement statement. Accept other valid limits on the inference.",
+    "check": "A shop asks only customers who used its coupon whether they like coupons. A report describes all customers. Which group could not enter the sample? Why does that matter?",
+    "help": "Customers who did not use the coupon had no chance to respond. They may like coupons less. The report cannot extend the result to all customers on this evidence.",
+    "entry": {
+      "prompt": "A town bulletin says that at least 60% of all residents want a new trail. A simple random sample of 400 residents gave 248 votes in favor. The survey reports a 95% margin of error of 5 percentage points. Calculate the sample percentage and interval. Evaluate the headline using the interval and sampling method. Write a more accurate headline.",
+      "solution": "The estimate is 248/400 = 62%. The interval runs from 57% to 67%. Random sampling supports a town estimate. Values below 60% remain plausible, so the stated lower limit is too strong. A suitable headline is “Survey estimates 62% support for a trail, with a 95% interval from 57% to 67%.”"
+    },
+    "return": {
+      "prompt": "A business report says that flexible hours cut the late arrival rate by half. Workers chose their schedules. Of 120 workers with flexible hours, 9 arrived late on Monday. Of 200 with fixed hours, 30 arrived late. Check the size of the difference and the claim about its cause. Give one other explanation. Rewrite the claim to match the evidence.",
+      "solution": "The rates are 9/120 = 7.5% and 30/200 = 15%. The difference is 7.5 percentage points. The first rate is half the second. Workers chose their hours. Commute length could influence both schedule choice and lateness. The data do not establish cause. On Monday the flexible group had half the late arrival rate of the fixed group."
+    },
+    "confirmation": {
+      "prompt": "A newspaper reports that 72% of all city residents support a new bus route. It also says a large response rules out bias. A voluntary poll on the transit agency website recorded 1,800 votes in favor from 2,500 distinct residents who responded. Check the percentage. Evaluate both claims. Write a supportable statement and suggest a better way to estimate citywide support.",
+      "solution": "The calculation gives 1,800/2,500 = 72%. Visitors who choose to respond may have stronger views than other residents. A large count cannot remove that selection bias. Neither the citywide claim nor the claim about bias follows. Of the residents who responded, 72% favored the route. Draw a random sample from a complete city list and follow up with nonrespondents."
+    }
+  },
+  "S-ID.A.4": {
+    "title": "Decide when a normal model fits",
+    "lesson": "IM3 8.3",
+    "row": 831,
+    "criteria": "Require a decision from the shape of each distribution. Check the fitted mean and standard deviation, the signed z-values and the table area. Require an estimated population percentage with the correct direction. A common mean and spread do not guarantee the same shape.",
+    "check": "The four lengths 8, 8, 12 and 12 cm form a complete population. Find its mean and population standard deviation.",
+    "help": "The mean is 40/4 = 10 cm. The deviations are −2, −2, 2 and 2 cm. Divide the sum of their squares by 4 to get 4 cm². The standard deviation is 2 cm.",
+    "entry": {
+      "prompt": "Random samples from two filling lines each have mean 500 mL and standard deviation 8 mL. Line A has a symmetric bell shape. Line B has two narrow peaks with a gap between them. Choose a line for a normal model. Explain both decisions. Fit the model and estimate the percentage of all fills on that line above 512 mL. Show the z-value.\nStandard normal areas to the left are 0.6915 at z = 0.5, 0.8413 at z = 1 and 0.9332 at z = 1.5.",
+      "solution": "Line A has the single symmetric peak of a normal curve. The gap and two peaks on line B make one normal curve unsuitable. Fit a normal curve to A with mean 500 mL and standard deviation 8 mL. The cutoff gives z = (512 − 500)/8 = 1.5. The upper area is 1 − 0.9332 = 0.0668. About 6.68% of fills on A exceed 512 mL."
+    },
+    "return": {
+      "prompt": "A random sample of repair times has mean 40 min and standard deviation 10 min. Most times are short with a long right tail. A random sample of assembly times has mean 36 min and standard deviation 4 min. The shape is nearly symmetric with one bell-shaped peak. Decide which process suits a normal model and why. Fit it. Estimate the population percentage below 31 min. Show the z-value.\nStandard normal areas to the left are 0.0668 at z = −1.5, 0.1056 at z = −1.25 and 0.1587 at z = −1.",
+      "solution": "The long right tail makes a symmetric normal curve a poor fit for repair times. Assembly times have a suitable bell shape. Fit a normal curve with mean 36 min and standard deviation 4 min. For 31 min, z = (31 − 36)/4 = −1.25. The left area is 0.1056. About 10.56% of assemblies take less than 31 min."
+    },
+    "confirmation": {
+      "prompt": "Random samples of rod lengths from two machines both have mean 80 cm and standard deviation 2 cm. Machine P gives a roughly flat histogram over its range. Machine Q gives a symmetric bell shape. Choose the better candidate for a normal curve. Explain why the other shape is unsuitable. Fit the curve and estimate the percentage of all rods from the chosen machine between 79 and 82 cm. Show both z-values.\nStandard normal areas to the left are 0.1587 at z = −1, 0.3085 at z = −0.5, 0.6915 at z = 0.5 and 0.8413 at z = 1.",
+      "solution": "Use Q. Its bell shape has a central peak. P lacks that peak. Fit a normal curve to Q with mean 80 cm and standard deviation 2 cm. The bounds give z = (79 − 80)/2 = −0.5 and z = (82 − 80)/2 = 1. The area is 0.8413 − 0.3085 = 0.5328. About 53.28% of rods from Q fall in the interval."
     }
   }
 }

@@ -10,7 +10,13 @@ const stages = {
 };
 const root = "/teacher/assessments";
 const path = (code: string) => root + "?standard=" + code;
-const areas = { A: "Algebra", F: "Functions", G: "Geometry", S: "Statistical inference" };
+const areas = {
+  "A-": "Algebra",
+  "F-": "Functions",
+  "G-": "Geometry",
+  "S-ID.": "Descriptive statistics",
+  "S-IC.": "Statistical inference",
+};
 
 export function StandardList() {
   return (
@@ -20,9 +26,9 @@ export function StandardList() {
     >
       <h2 className="font-display text-3xl">Common Core checks</h2>
       <p>
-        Use these drafts when the saved practice gives only part of the evidence. Check earlier work
-        first. Give direct entry without hints. If the student needs help, use the shorter question
-        in the key. Give the return problem after instruction.
+        These drafts cover the 41 core standards in the IM3 review. Check earlier work first. Use a
+        question only when you need more evidence. Give direct entry without hints. If the student
+        needs help, use the shorter question in the key. Give the return problem after instruction.
       </p>
       <p>
         Check a fresh problem independently before you decide on mastery. Record the date and any
@@ -30,15 +36,15 @@ export function StandardList() {
         grades or placement.
       </p>
       <p>
-        Use the statistical inference checks for course decisions only. The local report has no MAP
-        Growth area for these standards.
+        Use the six statistical inference checks for course decisions only. The local report has no
+        MAP Growth area for these standards.
       </p>
       {Object.entries(areas).map(([prefix, area]) => (
         <section key={prefix} className="card-surface p-5">
           <h3 className="mb-3 font-display text-xl">{area}</h3>
           <ul className="divide-y divide-border">
             {Object.entries(checks)
-              .filter(([code]) => code.startsWith(prefix + "-"))
+              .filter(([code]) => code.startsWith(prefix))
               .map(([code, item]) => (
                 <li key={code}>
                   <Link className="flex flex-wrap gap-x-4 py-3 underline" href={path(code)}>

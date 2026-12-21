@@ -47,7 +47,7 @@ it("rejects ambiguous or unknown standard links", async () => {
   }
 });
 
-it("checks 22 area codes and four additional inference codes against their supporting lessons", () => {
+it("checks all 41 core standards against their supporting lessons and assigned coverage", () => {
   const data = checks();
   const report = JSON.parse(
     readFileSync("../../outputs/hs-curriculum-review.html", "utf8")
@@ -87,8 +87,9 @@ it("checks 22 area codes and four additional inference codes against their suppo
     "S-IC.B.4",
     "S-IC.B.5",
   ]);
-  expect(Object.keys(data).sort()).toEqual(core.filter((code) => !direct.has(code)).sort());
-  expect(Object.keys(data)).toHaveLength(26);
+  expect(core.filter((code) => direct.has(code))).toHaveLength(15);
+  expect(Object.keys(data).sort()).toEqual(core.sort());
+  expect(Object.keys(data)).toHaveLength(41);
   const used = new Set(
     Object.values(forms).flatMap((pair) => [pair.initial.prompt, pair.retake.prompt]),
   );
@@ -112,12 +113,21 @@ it("checks 22 area codes and four additional inference codes against their suppo
       examples.add(prompt);
     }
   }
-  expect(examples.size).toBe(78);
+  expect(examples.size).toBe(123);
 });
 
 it("lists every check separately from tests without embedding teacher answers", async () => {
   render(await page({}));
   expect(screen.getByRole("heading", { name: "Common Core checks" })).toBeVisible();
+  for (const [name, prefix, count] of [
+    ["Statistical inference", "S-IC.", 6],
+    ["Descriptive statistics", "S-ID.", 1],
+  ] as const) {
+    const section = screen.getByRole("heading", { name }).closest("section")!;
+    const labels = Array.from(section.querySelectorAll("strong")).map((a) => a.textContent);
+    expect(labels).toHaveLength(count);
+    expect(labels.every((code) => code?.startsWith(prefix))).toBe(true);
+  }
   const links = screen.getAllByRole("link").map((a) => a.getAttribute("href"));
   for (const [code, item] of Object.entries(checks())) {
     expect(links).toContain("/teacher/assessments?standard=" + code);
