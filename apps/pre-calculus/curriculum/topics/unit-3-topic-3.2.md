@@ -18,13 +18,17 @@
 
 ## CED Learning Objectives
 
-- LO 3.2.A: Define and compute sine, cosine, and tangent of angles in standard position using coordinates on circles. Convert between degree and radian measures and interpret angles on the unit circle.
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 3.2.A: Determine the sine, cosine, and tangent of an angle using the unit circle. Use **Example 3**. Check **Problem 2** in Independent Practice.
 
 ## CED Essential Knowledge
 
-- EK 3.2.A.1: An angle in standard position has its vertex at the origin and one ray on the positive x-axis. The terminal ray is the second ray. sin θ = y/r, cos θ = x/r, and tan θ = y/x where (x, y) is on the terminal ray and r is the distance from the origin.
-- EK 3.2.A.2: The radian measure of an angle is the ratio of the arc length to the radius. On the unit circle (r = 1), sin θ = y, cos θ = x, and tan θ = y/x.
-- EK 3.2.A.3: Positive angles are measured counterclockwise; negative angles are measured clockwise. The unit circle is a circle centered at the origin with radius 1.
+- EK 3.2.A.1: Put the vertex at the origin. Start on the positive x-axis. Use positive angles for counterclockwise turns and negative angles for clockwise turns.
+- EK 3.2.A.2: Divide directed arc length by the radius to get the angle in radians. One full positive turn is 2π radians, or 360°.
+- EK 3.2.A.3: If the terminal ray meets a circle of radius r > 0 at (x, y), then sin θ = y/r. On the unit circle, read y.
+- EK 3.2.A.4: On the same circle, cos θ = x/r. On the unit circle, read x.
+- EK 3.2.A.5: The slope of the ray gives tan θ = y/x when x ≠ 0. A vertical ray has no defined tangent.
 
 ## Passwater Scaffolding Notes
 

@@ -18,13 +18,18 @@
 
 ## CED Learning Objectives
 
-- LO 1.7.A: Describe the end behavior of a rational function by comparing the degrees of the numerator and denominator and determine horizontal or slant asymptotes.
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 1.7.A: Describe end behaviors of rational functions. Use **Example 2**. Check **Problem 3** in Independent Practice.
 
 ## CED Essential Knowledge
 
-- EK 1.7.A.1: A rational function is the quotient of two polynomials: y = f(x)/g(x) where f(x) and g(x) are polynomials and g(x) ≠ 0.
-- EK 1.7.A.2: The end behavior of a rational function is determined by the leading terms of the numerator and denominator. When the degrees of the numerator and denominator are equal, the function has a horizontal asymptote at y = a/b where a and b are the leading coefficients.
-- EK 1.7.A.3: When the degree of the numerator is less than the degree of the denominator, the horizontal asymptote is y = 0. When the degree of the numerator exceeds the degree of the denominator by exactly 1, the function has a slant (oblique) asymptote.
+- EK 1.7.A.1: A rational function r(x) = f(x)/g(x) compares two polynomials by division. Exclude every input where g(x) = 0.
+- EK 1.7.A.2: For large |x|, the leading term dominates each nonzero polynomial. Divide the leading terms to compare growth at both ends.
+- EK 1.7.A.3: If the numerator has higher degree, the quotient of the leading terms gives the direction of each end. For a degree gap of one, it gives the slope of the slant asymptote. Use division to find the intercept.
+- EK 1.7.A.4: For equal degrees, the horizontal asymptote is y = a/b. Here a and b are the leading coefficients of the numerator and denominator, respectively.
+- EK 1.7.A.5: If the denominator has higher degree, the ratio tends to zero. The horizontal asymptote is y = 0.
+- EK 1.7.A.6: A horizontal asymptote y = b means that r(x) approaches b and stays arbitrarily close to b as x → ∞ or x → −∞.
 
 ## Passwater Scaffolding Notes
 

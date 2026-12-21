@@ -17,7 +17,8 @@ const gradedProblem = "(x²−9)/(x²−2x−15)";
 
 describe("Topic 1.8 teacher notes and class periods", () => {
   it("teaches the real-zero objective and the two essential knowledge statements", () => {
-    expect(notes).toContain("LO 1.8.A: Determine the real zeros of a rational function.");
+    expect(notes).toContain("LO 1.8.A: Determine the zeros of rational functions.");
+    expect(notes).toContain("Check real zeros in the original domain.");
     expect(notes.match(/EK 1\.8\.A\.\d+/g)).toEqual(["EK 1.8.A.1", "EK 1.8.A.2"]);
     expect(notes).toMatch(/EK 1\.8\.A\.1:.*domain/);
     expect(notes).toMatch(/EK 1\.8\.A\.2:.*vertical asymptotes.*intervals/);

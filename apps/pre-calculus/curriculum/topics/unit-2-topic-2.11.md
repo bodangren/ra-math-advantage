@@ -18,13 +18,16 @@
 
 ## CED Learning Objectives
 
-- LO 2.11.A: Write limit statements for the end behavior of logarithmic functions, determine increasing/decreasing and concave up/down, and find domain and range including transformations.
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 2.11.A: Identify key characteristics of logarithmic functions. Use **Example 1**. Check **Problem 1** in Independent Practice.
 
 ## CED Essential Knowledge
 
-- EK 2.11.A.1: The general form is f(x) = a log_b(x), where b > 0, a ≠ 0, and b ≠ 1. Domain: (0, ∞) — log is only defined for positive inputs. Range: (−∞, ∞) — all real numbers. Logarithmic functions are vertically asymptotic to x = 0.
-- EK 2.11.A.2: Logarithmic and exponential functions have inverse relationships for key characteristics: always increasing or always decreasing (never switch, no local extrema), always concave up or always concave down (no inflection points).
-- EK 2.11.A.3: End behavior uses limit notation: lim_{x→0⁺} a log_b(x) = ±∞ and lim_{x→∞} a log_b(x) = ±∞. Left end behavior occurs as x → 0⁺, not x → −∞.
+- EK 2.11.A.1: For a ≠ 0, b > 0 and b ≠ 1, a·log_b(x) has domain (0, ∞) and range (−∞, ∞).
+- EK 2.11.A.2: A logarithmic function keeps one direction and one concavity. It has no interior extrema or inflection points. On a closed interval in the domain, check the endpoints.
+- EK 2.11.A.3: A horizontal shift can hide proportional input changes. For y = a·log_b(x + k), compare ratios of x + k over equal output steps. A constant ratio supports this shifted model.
+- EK 2.11.A.4: The graph of a·log_b(x) has vertical asymptote x = 0. If increasing, its limits are −∞ as x approaches 0 from the right and +∞ as x approaches +∞. If decreasing, reverse the signs.
 
 ## Passwater Scaffolding Notes
 
@@ -46,7 +49,7 @@ Passwater presents logarithmic functions as having inverse relationships with ex
 - a) f: x: 1,2,k,8,16 → f(x): 1,2,3,4,5 → k = 4 (inputs double: 1, 2, 4, 8, 16)
 - b) g: x: k,6,18,54,162 → g(x): 0,5,10,15,20 → k = 2 (inputs triple: 2, 6, 18, 54, 162)
 - c) h: x: 4,5,7,k,19 → h(x): 10,0,−10,−20,−30 → k = 11 (differences in x increase: 1, 2, 4, 8)
-- d) l: x: e^(π/7), e^(14), k, e^(28), e^(π/5·35) → l(x): 7,14,21,28,35 → k = e^(21) (inputs are e raised to multiples of 7)
+- d) l: x: e^7, e^14, k, e^28, e^35 → l(x): 7,14,21,28,35 → k = e^(21) (inputs are e raised to multiples of 7)
 
 **Example 4:** Find domain and range:
 - a) f(x) = 3 log₂(x): Domain (0, ∞), Range (−∞, ∞)

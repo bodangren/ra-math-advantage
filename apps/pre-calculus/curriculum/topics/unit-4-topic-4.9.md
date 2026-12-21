@@ -16,6 +16,17 @@
 - CED errata: `source/college-board/clarification-guidance.md`
 - Passwater instructional source: not available
 
+## CED Learning Objectives
+
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 4.9.A: Represent planar motion in terms of vector-valued functions. Use **Example 2**. Check **Problem 4** in Independent Practice.
+
+## CED Essential Knowledge
+
+- EK 4.9.A.1: Write the position vector as p(t) = ⟨x(t), y(t)⟩ = x(t)i + y(t)j. Its length gives the distance from the origin at time t.
+- EK 4.9.A.2: The signs of the velocity components give the horizontal and vertical directions of motion. A zero component means no motion along that axis at that time. The magnitude of the velocity vector gives the speed.
+
 ## Teaching notes
 
 Use the [lesson](../modules/unit-04-parameters-vectors-matrices/lesson-4-9/lesson.md) with the [class plan](../unit-4-class-period-plan.md). These tasks address the [College Board Unit 4 objectives](https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf#page=114). Unit 4 is outside the AP exam.

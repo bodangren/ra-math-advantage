@@ -18,13 +18,18 @@
 
 ## CED Learning Objectives
 
-- LO 3.5.A: Define sinusoidal functions as additive and multiplicative transformations of sine and cosine. Identify sinusoidal functions and connect them to periodic contexts.
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 3.5.A: Identify key characteristics of the sine and cosine functions. Use **Example 2**. Check **Problem 1** in Independent Practice.
 
 ## CED Essential Knowledge
 
-- EK 3.5.A.1: A sinusoidal function is any function that involves additive and multiplicative transformations of f(θ) = sin θ.
-- EK 3.5.A.2: The cosine function is a sinusoidal function because g(θ) = cos θ = sin(θ + π/2).
-- EK 3.5.A.3: Sinusoidal functions model periodic phenomena with midline, amplitude, period, and frequency as defining characteristics.
+- EK 3.5.A.1: Translations and changes of scale of a sine graph give sinusoidal graphs. In particular, cos θ = sin(θ + π/2).
+- EK 3.5.A.2: Frequency is the reciprocal of the period. For sine and cosine, one cycle takes 2π radians.
+- EK 3.5.A.3: Half the difference between the maximum and minimum gives the amplitude. For sine and cosine, the amplitude is 1.
+- EK 3.5.A.4: The mean of the maximum and minimum gives the height of the midline. For sine and cosine, the midline is y = 0.
+- EK 3.5.A.5: A sinusoidal graph is concave down above its midline and concave up below it. The concavity changes at each crossing.
+- EK 3.5.A.6: Sine is odd. Its graph has symmetry about the origin. Cosine is even. Its graph has symmetry about the vertical axis.
 
 ## Passwater Scaffolding Notes
 
@@ -40,13 +45,13 @@ Passwater emphasizes describing behavior over sub-intervals: increasing at an in
 
 **Example 2:** Graph of g(θ). Same task — students identify the four parameters.
 
-**Example 3:** h(θ) has max at (π, 8), min at (3π, −2). Students compute:
+**Example 3:** A sinusoidal function has a maximum at (π, 8). Its next minimum is at (3π, −2). Use these adjacent extrema.
 - Midline = (8 + (−2))/2 = 3
 - Amplitude = (8 − (−2))/2 = 5
 - Period = 2 × (3π − π) = 4π
 - Frequency = 1/(4π)
 
-**Example 4 — FRQ 3 Revisited:** Clock context (8-inch minute hand, 120 inches above floor, 30-minute period). Part (A): coordinates for F, G, J, K, P. Part (B): period, frequency, amplitude, midline. Part (C): two intervals where h is decreasing and concave up.
+**Example 4 — FRQ 3 Revisited:** Use the clock from Topic 3.1. Its center is 120 inches above the floor. The 8-inch minute hand starts at the top and moves twice as fast as usual. Plot its tip height at 0, 7.5, 15, 22.5 and 30 minutes. The heights are 128, 120, 112, 120, 128 inches. The period is 30 minutes. The frequency is 1/30 cycle per minute. During two turns, the height decreases and the graph is concave up on (7.5, 15) and (37.5, 45) minutes.
 
 **Behavior Analysis:** For a sinusoidal graph, describe over (0 < θ < π/2): choices include increasing/decreasing at increasing/decreasing rate; concave up/down; positive/negative and increasing/decreasing.
 

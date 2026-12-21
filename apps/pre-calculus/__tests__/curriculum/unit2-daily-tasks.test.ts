@@ -17,7 +17,7 @@ it("counts the topic days and practice days in the 41 instruction periods", () =
 });
 
 it("preserves the sign of a geometric term and uses the full three-day factor", () => {
-  expect(phases(2).scaffoldedExamples).toContain("g_6 = " + (5 * (-2) ** 5).toString().replace("-", "−"));
+  expect(phases(2).scaffoldedExamples).toContain("g_6 = " + (4 * (-2) ** 5).toString().replace("-", "−"));
   const example = phases(4).scaffoldedExamples;
   expect(example).toContain(((140 / 43) ** (1 / 3)).toFixed(4));
   expect(example).toContain(Math.round(43 * (140 / 43) ** (7 / 3)) + " people");
@@ -72,4 +72,61 @@ it("distinguishes an exact geometric pattern, a log slope and a fractional rate"
   expect(phases(41).exitEvidence).toContain("320, 160, 80, 40");
   expect(plan).not.toContain("interpret slope as growth rate");
   expect(phases(44).exitEvidence).toMatch(/log|ln\(/);
+});
+
+it("uses both clubs and extends sequence rules to a real input", () => {
+  expect(phases(1).independentPractice).toMatch(/Problem 6.*Club A.*whole-number/);
+  expect(phases(2).independentPractice).toMatch(/Problem 6.*Club B.*whole-number/);
+  expect(phases(3).independentPractice).toMatch(/difference.*ratio/);
+  expect(phases(4).independentPractice).toMatch(/Problem 4.*real inputs.*1\.5/);
+});
+
+it("keeps the original independent questions out of the worked solutions", () => {
+  expect(phases(2).scaffoldedExamples).not.toContain("g_1 = 5");
+  expect(phases(12).scaffoldedExamples).not.toMatch(/1391|1\.07/);
+  expect(phases(12).independentPractice).toMatch(/Problem 1.*120 minutes.*seconds/);
+  expect(phases(19).scaffoldedExamples).not.toContain("6/(x − 4)");
+  expect(phases(30).guidedPractice).not.toMatch(/3x − 5|2x − 1/);
+  expect(phases(30).independentPractice).toContain("Problem 2");
+});
+
+it("checks evaluation, construction, decomposition and inverse pairs separately", () => {
+  expect(phases(15).independentPractice).toMatch(/Problem 1.*For 2\.7\.B,.*Problem 2/);
+  expect(phases(16).independentPractice).toMatch(/Problem 4.*composition.*domain/);
+  expect(phases(18).independentPractice).toMatch(/Problem 5.*pairs/);
+});
+
+it("assigns the decreasing exponential inequality and both inverse types", () => {
+  expect(phases(28).independentPractice).toMatch(/Problem 5.*inequality.*endpoint/);
+  expect(phases(31).independentPractice).toMatch(/Problem 4.*Problem 6.*composition/);
+  expect(phases(41).independentPractice).toMatch(/line.*log₁₀\(y\).*residual/);
+});
+
+it.each([
+  [2, "2.1.B"],
+  [3, "2.2.B"],
+  [4, "2.2.A"],
+  [9, "2.2.B"],
+  [12, "2.5.B"],
+  [15, "2.7.A"],
+  [16, "2.7.C"],
+  [17, "2.8.B"],
+  [18, "2.8.A"],
+  [31, "2.13.B"],
+  [33, "2.13.B"],
+  [39, "2.15.A"],
+  [40, "2.15.B"],
+  [41, "2.15.B"],
+  [42, "2.1.B"],
+  [43, "2.14.A"],
+  [44, "2.5.A"],
+] as const)("uses the primary objective for period %i in both plans", (day, id) => {
+  const period = periods[day - 1];
+  const topic = id.slice(0, -2);
+  expect(period.cedTopic.id).toBe(topic);
+  expect(period.problemFamily).toBe("apc_" + topic.replace(".", "_"));
+  expect(period.competencyTarget.learningObjectiveFamily).toBe(id);
+  expect(period.competencyTarget.essentialKnowledgeFamily).toBe(id + ".*");
+  const line = plan.split("\n").find((row) => row.startsWith("| " + day + " |"));
+  expect(line?.split("|")[5]).toContain("`" + id + "`");
 });

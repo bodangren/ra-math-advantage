@@ -6,8 +6,8 @@
 - Unit title: Exponential and Logarithmic Functions
 - AP Exam status: `assessed-on-ap-exam`
 - CED topic ID: `2.8`
-- Learning-objective family: `2.8.A`
-- Essential-knowledge family: `2.8.A.*`
+- Learning-objective families: `2.8.A`, `2.8.B`
+- Essential-knowledge families: `2.8.A.*`, `2.8.B.*`
 - Mathematical practices: `1.A`, `1.B`, `1.C`, `2.A`, `2.B`, `3.A`, `3.B`, `3.C`
 
 ## Source References
@@ -18,14 +18,20 @@
 
 ## CED Learning Objectives
 
-- LO 2.8.A. Determine the input-output pairs of the inverse of a function.
-- LO 2.8.B. Find the inverse function analytically. Check the domain and verify by composition.
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 2.8.A: Determine the input-output pairs of the inverse of a function. Use **Example 4**. Check **Problem 5** in Independent Practice.
+- LO 2.8.B: Determine the inverse of a function on an invertible domain. Use **Example 2**. Check **Problem 2** in Independent Practice.
 
 ## CED Essential Knowledge
 
-- EK 2.8.A.1: An inverse relation undoes a given relation. Every inverse is found by switching each x and y value. The graphs of inverses are reflections over the line y = x.
-- EK 2.8.A.2: Two functions f and g are inverses if and only if f(g(x)) = x and g(f(x)) = x. The inverse of f(x) is written f⁻¹(x). Domain of f = Range of f⁻¹; Range of f = Domain of f⁻¹.
-- EK 2.8.A.3. A function has an inverse on its image if it is one-to-one. A continuous one-to-one function on an interval is strictly monotone. Check domain restrictions before forming the inverse.
+- EK 2.8.A.1: Each output of an invertible function comes from one input. Restrict the domain if necessary to make the function one-to-one. A continuous one-to-one function on an interval is strictly monotone.
+- EK 2.8.A.2: If f(a) = b on the chosen domain, then f⁻¹(b) = a. The pair (a,b) becomes (b,a).
+- EK 2.8.B.1: Check both compositions. For x in the domain of f, f⁻¹(f(x)) = x. For y in the range of f, f(f⁻¹(y)) = y.
+- EK 2.8.B.2: Exchange the columns of a table to obtain the inverse. The original range becomes the inverse domain. The original domain becomes the inverse range.
+- EK 2.8.B.3: Reflect the graph across the line y = x to obtain the inverse graph.
+- EK 2.8.B.4: Reverse the operations in reverse order. One method is to exchange x and y in y = f(x) and solve for y.
+- EK 2.8.B.5: Check the context after choosing an invertible domain. For example, exclude inverse outputs that would imply a negative elapsed time.
 
 ## Passwater Scaffolding Notes
 
@@ -33,7 +39,7 @@ Passwater builds inverses through three representations: numerical (tables), gra
 
 ## Guided Practice
 
-**Example 1 (Numerical):** Table: x: 1,3,4,6 → y: −1,2,0,2. Inverse: x: −1,2,0,2 → y: 1,3,4,6. Original IS a function; inverse is NOT (x = 2 maps to both 3 and 4).
+**Example 1.** The pairs (1,−1), (3,2), (4,0) and (6,2) define a function. Its inverse relation pairs 2 with both 3 and 6. Restrict the original domain before defining an inverse function.
 
 **Example 3 (Analytical):** f(x) = 3x − 7 → f⁻¹(x) = (x + 7)/3.
 
@@ -44,9 +50,9 @@ Passwater builds inverses through three representations: numerical (tables), gra
 - f(g(x)) = 2((1/2)x + 3/2) − 3 = x + 3 − 3 = x ✓
 - g(f(x)) = (1/2)(2x − 3) + 3/2 = x − 3/2 + 3/2 = x ✓
 
-**Example 8:** Show n(x) = 6/(x − 4) and p(x) = 6/x + 4 are inverses.
-- n(p(x)) = 6/((6/x + 4) − 4) = 6/(6/x) = x ✓
-- p(n(x)) = 6/(6/(x−4)) + 4 = (x − 4) + 4 = x ✓
+**Example 8.** Show that n(x) = 8/(x − 4) and p(x) = 8/x + 4 are inverses.
+- For x ≠ 0, n(p(x)) = 8/(8/x) = x.
+- For x ≠ 4, p(n(x)) = 8/(8/(x − 4)) + 4 = x.
 
 **Part II — Example 1:** Table: x: −3,−2,0,1,4,6 → f(x): 6,3,1,−1,−3,−7. g = f⁻¹.
 - a) f(f(0)) = f(1) = −1

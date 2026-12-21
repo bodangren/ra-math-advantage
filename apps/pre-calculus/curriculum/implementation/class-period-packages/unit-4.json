@@ -393,10 +393,10 @@
       "problemFamily": "u04_4_5",
       "dailyPhases": {
         "warmUp": "The curve x²+y²=9 passes through (0,3). 'Without solving for y explicitly, can you estimate the slope of the curve at this point using nearby points?'",
-        "topicIntroduction": "Estimating slope on implicit curves: choose nearby points on the curve and compute Δy/Δx. This approximate slope converges to the true tangent slope. Domain and range constraints: not all x-values produce real y-values (e.g., x restricted to [-5,5] for x²+y²=25).",
+        "topicIntroduction": "Choose nearby points on the same branch of an implicit curve. Compute Δy/Δx with Δx ≠ 0. The secant slopes approach the tangent slope if the branch has a finite derivative at the point. Check the domain first. For x² + y² = 25, the possible x-values lie in [−5, 5].",
         "scaffoldedExamples": "Lesson 4-5 Example 1: x²+y²=9 at (0,3). Choose x=1: y=±√8≈±2.83. Using upper branch point (1,2.83): slope ≈ (2.83-3)/(1-0)=-0.17. Using x=-1: slope ≈ (2.83-3)/(-1-0)=0.17. Average ≈ 0 — horizontal tangent at the top.",
         "guidedPractice": "On x²+y²=4, draw the two secants from (2,0) to points at x=1.5. Repeat at x=1.99. Explain why no finite slope describes the tangent at (2,0).",
-        "independentPractice": "Problem 1: xy=6 passes through (2,3). Find a nearby point at x=2.1 and estimate the slope at (2,3). Problem 2: x²-y²=4 passes through (√5,1). Estimate the slope using x=2.5. Problem 3: For which x-values does x²+y²=25 have real y-values? What is the domain?",
+        "independentPractice": "Problem 1: xy=6 passes through (2,3). Find a nearby point at x=2.1 and estimate the slope at (2,3). Problem 2: x²-y²=4 passes through (√5,1). Stay on the positive y branch. Estimate the slope using x=2.5. Problem 3: For which x-values does x²+y²=25 have real y-values? What is the domain?",
         "exitEvidence": "On the upper branch of the unit circle, use the point at x=0.6 to estimate the slope at (√2/2,√2/2). Interpret the sign.",
         "capReflection": "What persistence did you show when the nearby-point method required careful arithmetic?"
       }
@@ -637,7 +637,7 @@
         "topicIntroduction": "Vector: quantity with magnitude and direction, written ⟨a,b⟩ in component form. Magnitude: |v|=√(a²+b²). Operations: addition (component-wise), scalar multiplication (distribute), subtraction (add the negative). Geometric meaning: addition = tip-to-tail. Multiply a vector by a scalar to get a vector. For a dot product, multiply corresponding components and add the products. The result is a scalar.",
         "scaffoldedExamples": "Lesson 4-8 Example 1: u=⟨3,-4⟩, v=⟨-1,7⟩. (a) u+v=⟨2,3⟩. (b) |u|=√(9+16)=5. (c) Unit vector in direction v: |v|=√50=5√2, so v̂=⟨-1/(5√2), 7/(5√2)⟩=⟨-√2/10, 7√2/10⟩. For u = ⟨3, −4⟩ and v = ⟨2, 1⟩, the vector 2u is ⟨6, −8⟩. The dot product u · v is 6 − 4 = 2.",
         "guidedPractice": "Find u+v and |u+v| for u=⟨5,2⟩, v=⟨-3,4⟩. Then find 3u-2v for u=⟨1,-1⟩, v=⟨4,3⟩. Students practice component operations and magnitude computation.",
-        "independentPractice": "Problem 1: Displacement vector with magnitude 10 and direction angle θ=60°. Find component form. Problem 2: Find magnitude and direction angle of ⟨-6,8⟩. Problem 3: v=⟨3,-1⟩, find the unit vector in the direction of v. Find the dot product of ⟨2, −1⟩ and ⟨3, 4⟩. Compare the type of result with 3⟨2, −1⟩.",
+        "independentPractice": "Find the components of a displacement with magnitude 10 and direction angle 60°. Find the magnitude and direction angle of ⟨−6, 8⟩. For 4.8.B, use u = ⟨2, −1⟩ and v = ⟨3, 4⟩. Find the sum u + v, the dot product u · v and the scalar multiple 3u. Identify each result as a vector or a scalar.",
         "exitEvidence": "Find the magnitude of ⟨7,-24⟩ and the direction angle.",
         "capReflection": "What courage did you show when the component arithmetic involved fractions or radicals?"
       }
@@ -789,7 +789,7 @@
         "topicIntroduction": "For nonzero u and v, u · v = ‖u‖‖v‖ cos θ, where θ is the smaller angle between the vectors. A zero dot product means these vectors are perpendicular. Expand (u + v) · (u + v) to obtain ‖u + v‖² = ‖u‖² + 2(u · v) + ‖v‖². The zero vector has no direction.",
         "scaffoldedExamples": "Two forces have magnitudes 3 N and 4 N. Their sum has magnitude 5 N. The dot product is (25 − 9 − 16)/2 = 0. Both forces are nonzero. Thus cos θ = 0 and the angle is 90°. Check with components ⟨3, 0⟩ and ⟨0, 4⟩.",
         "guidedPractice": "Two forces have magnitudes 5 N and 5 N. Their sum has magnitude 5 N. Calculate the cosine of the included angle. Sketch both forces from a common tail. Explain why the angle exceeds 90°.",
-        "independentPractice": "Find the angle between two forces of magnitudes 3 N and 5 N if their sum has magnitude 7 N. Decide whether two such forces can have a sum of magnitude 9 N. Justify your decision.",
+        "independentPractice": "Two forces have magnitudes 3 N and 5 N. Their sum has magnitude 7 N. For 4.8.B, find their dot product. Use it to find the angle between the forces. Decide whether two forces of these magnitudes can have a sum of magnitude 9 N. Justify your decision.",
         "exitEvidence": "Two vectors each have magnitude 4. Their sum has magnitude 4√2. Find the dot product and the angle between the vectors. Explain why a zero dot product alone cannot identify the angle if one vector is zero.",
         "capReflection": "What courage did you show when translating a word problem into vector form?"
       }
@@ -824,10 +824,10 @@
       "problemFamily": "u04_4_10",
       "dailyPhases": {
         "warmUp": "Sports enrollment grid: Soccer (Freshmen 24, Sophs 31), Track (18, 27), Swim (12, 15). 'This rectangular array of numbers is a matrix. How is it organized? What information does each position hold?'",
-        "topicIntroduction": "Matrix: rectangular array of numbers in rows and columns. Dimensions: m×n (m rows, n columns). Element aᵢⱼ is the entry in row i, column j. Row matrix (1×n), column matrix (m×1). Addition: add corresponding entries (same dimensions required). Scalar multiplication: multiply every entry by the scalar.",
-        "scaffoldedExamples": "Lesson 4-10 Example 1: A=[[2,-1],[0,3]], B=[[4,1],[-2,5]]. A+B=[[6,0],[-2,8]]. 2A-B=[[0,-3],[2,1]]. Verify each entry individually.",
-        "guidedPractice": "Compute [[3,0],[-1,2]] + [[-1,5],[4,-3]]. Then compute 3·[[1,-2],[3,0]]. Students practice entry-wise addition and scalar multiplication.",
-        "independentPractice": "Problem 1: A=[[1,-2],[3,0]]. Find 3A. Problem 2: Explain why [1,2,3]·[[4,5],[6,7]] (the matrix product) would require checking dimensions. Problem 3: Create a 2×3 matrix representing test scores (3 students, 2 tests). Add it to another 2×3 matrix of retake scores.",
+        "topicIntroduction": "Matrix: rectangular array of numbers in rows and columns. Dimensions: m×n (m rows, n columns). Element aᵢⱼ is the entry in row i, column j. Row matrix (1×n), column matrix (m×1). Addition: add corresponding entries (same dimensions required). Scalar multiplication: multiply every entry by the scalar. For a matrix product, the first matrix must have as many columns as the second has rows. Take the dot product of each row with each column.",
+        "scaffoldedExamples": "Lesson 4-10 Example 1: A=[[2,-1],[0,3]], B=[[4,1],[-2,5]]. A+B=[[6,0],[-2,8]]. 2A-B=[[0,-3],[2,1]]. Verify each entry individually. For the row [2, 1] and the column [[3], [4]], the product is the one-entry matrix [[2(3) + 1(4)]] = [[10]].",
+        "guidedPractice": "Compute [[3,0],[-1,2]] + [[-1,5],[4,-3]]. Then compute 3·[[1,-2],[3,0]]. Students practice entry-wise addition and scalar multiplication. Find the product of [1, 3] and [[2, 4], [5, 1]]. Show the calculation for each output entry.",
+        "independentPractice": "Problem 1: A=[[1,-2],[3,0]]. Find 3A. Problem 2: Find the matrix product [1, 2] · [[4, 5], [6, 7]]. Explain why replacing the first row with [1, 2, 3] makes the product undefined. Problem 3: Create a 2×3 matrix representing test scores (3 students, 2 tests). Add it to another 2×3 matrix of retake scores.",
         "exitEvidence": "Compute [[2,-3],[1,4]] + [[5,1],[-2,3]].",
         "capReflection": "What adaptability did you show when tracking row and column indices?"
       }
@@ -1017,7 +1017,7 @@
         "topicIntroduction": "Determinant as area scaling factor: |det(A)| = ratio of image area to pre-image area. det(A)>0 preserves orientation; det(A)<0 reverses orientation. det(A)=0 collapses all area to zero (maps plane to a line or point). Combine transformations: rotation then stretch vs stretch then rotation — order matters.",
         "scaffoldedExamples": "Triangle with vertices (0,0),(4,0),(0,3) has area 6. Transform by A=[[2,1],[0,3]]: (0,0)→(0,0), (4,0)→(8,0), (0,3)→(3,9). Image area = ½|8·9-0·3|=36. Check: det(A)=2(3)-1(0)=6. 6×6=36. ✓",
         "guidedPractice": "A unit square (area 1) is transformed by A=[[3,2],[1,4]]. Find the image area using det(A). Students compute det, then verify by transforming vertices and computing image area.",
-        "independentPractice": "Problem 1: A circle of area π is transformed by A=[[2,0],[0,5]]. What is the area of the image? Problem 2: If the image of a shape has area 20 and det(A)=4, what was the original area? Problem 3: Two transformations: A=[[2,0],[0,1]] (stretch x by 2) and B=[[1,0],[0,3]] (stretch y by 3). Find det(AB) and det(BA). Are they equal?",
+        "independentPractice": "Problem 1: A circle of area π is transformed by A=[[2,0],[0,5]]. Find the images of the unit vectors (1, 0) and (0, 1). What is the area of the image of the circle? Problem 2: If the image of a shape has area 20 and det(A)=4, what was the original area? Problem 3: Two transformations: A=[[2,0],[0,1]] (stretch x by 2) and B=[[1,0],[0,3]] (stretch y by 3). Find det(AB) and det(BA). Are they equal?",
         "exitEvidence": "A triangle has area 10. After transformation by A, the image has area 35. What is |det(A)|?",
         "capReflection": "What adaptability did you show when using the determinant shortcut instead of transforming all vertices?"
       }
@@ -1093,7 +1093,7 @@
         "topicIntroduction": "To apply A first and B second, use BA. Undo the transformations in reverse order. The inverse of BA is A⁻¹B⁻¹ if both inverses exist.",
         "scaffoldedExamples": "A stretches the horizontal coordinate by 2. B exchanges coordinates. BA sends (x, y) to (y, 2x). Its matrix is [[0, 1], [2, 0]]. To recover (x, y) from (u, v), use (v/2, u). The inverse matrix is [[0, 1/2], [1, 0]]. Both products give the identity.",
         "guidedPractice": "Reflect in the horizontal axis. Then exchange coordinates. Write the matrix of the composition. Verify the image of (2, 3). Apply the two inverse maps in reverse order and recover the input.",
-        "independentPractice": "Stretch the horizontal coordinate by 3. Then exchange coordinates. Write the composite matrix and its inverse. Verify both products. Explain whether exchanging coordinates first would give the same map.",
+        "independentPractice": "Stretch the horizontal coordinate by 3. Then exchange coordinates. For 4.13.B, write the composite matrix. Show whether reversing the order gives the same map. For the original order, find the inverse and verify both products.",
         "exitEvidence": "A map takes (x, y) to (x + 2y, y). Write its inverse as a matrix. Apply it to (8, 3) and check the result.",
         "capReflection": "What adaptability did you show when remembering the order of matrix multiplication for composition?"
       }
@@ -1144,7 +1144,7 @@
         "topicIntroduction": "Write a two-state transition matrix. Use one column for each starting tank. Use one row for each destination. Check that each column sums to 1. Use the same units and time step throughout.",
         "scaffoldedExamples": "Each hour the first tank sends 25% to the second. The second sends 50% back. Both transfers use the starting amounts. The rows are (0.75, 0.50) and (0.25, 0.50). Starting from (80, 20) liters gives (70, 30) liters. Check the total.",
         "guidedPractice": "Use the reservoir problem in Lesson 4.14. Draw both transfers before writing the columns. Calculate two steps and verify that the total remains 90 cubic meters.",
-        "independentPractice": "Use the bike problem in Lesson 4.14. Write the transition matrix for both stations. Label rows and columns. Predict the number of bikes at each station after each of three days. Check the total each day.",
+        "independentPractice": "Use the bike problem in Lesson 4.14. Write the transition matrix for both stations. Label rows and columns. For 4.14.B, predict the number of bikes at each station after each of three days. Check the total each day.",
         "exitEvidence": "Every week 10% move from A to B and 30% from B to A. Write the transition matrix. Find the next state from (50, 50).",
         "capReflection": "How did labeling the columns help you detect a reversed transfer?"
       }

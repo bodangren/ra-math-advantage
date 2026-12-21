@@ -18,29 +18,33 @@
 
 ## CED Learning Objectives
 
-- LO 3.7.A: Construct sinusoidal models from verbal descriptions, graphical displays, numerical data tables, and algebraic properties. Interpret parameters in context.
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 3.7.A: Construct sinusoidal function models of periodic phenomena. Use **Example 1**. Check **Problem 1** in Independent Practice.
 
 ## CED Essential Knowledge
 
-- EK 3.7.A.1: To construct a sinusoidal model, connect information given verbally, graphically, numerically, and algebraically to the properties of a sinusoidal function graph.
-- EK 3.7.A.2: Sinusoidal regression can be used to fit a model to periodic data. Parameters (amplitude, period, phase shift, midline) have contextual meaning.
-- EK 3.7.A.3: Real-world sinusoidal models include daylight hours, temperature cycles, tidal patterns, population cycles, and rotational motion.
+- EK 3.7.A.1: Estimate the period from the time between consecutive peaks or consecutive troughs. Check that the pattern repeats.
+- EK 3.7.A.2: The highest and lowest values give the amplitude through their half-difference and the midline through their mean.
+- EK 3.7.A.3: Match a measured point to the model to estimate a phase shift. Use the direction of change to select the correct part of the cycle.
+- EK 3.7.A.4: Fit the model from key measurements or use sinusoidal regression. Check the fit against the data.
+- EK 3.7.A.5: Use the model to predict values in its contextual domain. Explain any limit on the time interval and the precision of the prediction.
 
 ## Passwater Scaffolding Notes
 
 Passwater introduces Topic 3.7 with the "Four Representations Framework": "To construct a model, we will need to connect information that is given **verbally, graphically, numerically, and algebraically** to the properties of a sinusoidal function graph." This framework is the organizing principle — every problem in this topic involves translating between representations.
 
-The worked examples demonstrate all four types: graphical (Example 1: read period from graph; Example 2: determine c from a reflected graph), verbal (Example 3: yo-yo on 30-inch string, 20 rotations in 5 seconds, choose appropriate function — answer: 30 sin(8πt)), verbal/graphical (Example 4: clock minute hand, h(t) = a sin(bt + c) + d, max at (0, 70), min at (30, 52), find a and d), analytical (Example 5: temperature model T(m) = 25.7 sin(π(m − 4)/6) + 61.2, interpret min/max), and numerical (Example 6: nighttime hours table with sinusoidal regression).
+Use graphs to estimate a period and a phase shift. For a verbal model, ask students to identify the initial position and the direction of motion. Use the temperature model to check the months of the extrema.
 
 The pencil sharpener FRQ (Worksheet A Problem 23) is a capstone: handle 2 inches from center, 2 rotations per second, t = 0 directly below, center 3 inches above surface. Part (A): determine coordinates for F, G, J, K, P. Part (B): find a, b, c, d for h(t) = a sin(bt + c) + d. Part (C): interval analysis.
 
 ## Guided Practice
 
-**Example 3 (Verbal):** "Yo-yo on a 30-inch string rotated at constant rate. At t = 0 starts rotating, at t = 5 completed 20 rotations. Sinusoidal function models x-coordinate. Which is appropriate?" Options: 30 sin(4πt), 30 sin(2πt/5), 30 sin(8πt). Period = 5/20 = 1/4. Angular frequency b = 2π/(1/4) = 8π. Answer: 30 sin(8πt).
+**Example 3 (Verbal):** A yo-yo moves at constant speed on a circle of radius 30 inches. Measure horizontal position from the center. At t = 0 it starts at x = 0 and moves to the right. It completes 20 turns in 5 seconds. The period is 1/4 second. The angular speed is 8π radians per second. Use x(t) = 30 sin(8πt).
 
 **Example 4 (Verbal/Graphical):** Clock minute hand. h(t) = a sin(bt + c) + d. Max at (0, 70), min at (30, 52). a = (70 − 52)/2 = 9, d = (70 + 52)/2 = 61.
 
-**Example 5 (Analytical):** T(m) = 25.7 sin(π(m − 4)/6) + 61.2. Max = 61.2 + 25.7 = 86.9°F. Min = 61.2 − 25.7 = 35.5°F. Max at m = 10 (October), min at m = 4 (April). Which statement is true? Answer: (C) Minimum temperature is 35.5°F.
+**Example 5 (Analytical):** Use T(m) = 25.7 sin(π(m − 4)/6) + 61.2 with January as month 1. July gives angle π/2 and the maximum of 86.9°F. January gives angle −π/2 and the minimum of 35.5°F. April and October both give the midline value of 61.2°F.
 
 **Example 6 (Numerical):** Table: t = 1, 3, 4, 6, 7, 8, 11, 12; N(t) = 11.4, 9.7, 8.2, 5.2, 5.0, 6.2, 10.5, 11.3. Sinusoidal regression with 16 iterations. Maximum predicted is 12 (approximately — end of cycle).
 
@@ -71,7 +75,7 @@ FRQ 3 (NO calculator): Subskills for 3.7: translating verbal context into sinuso
 
 ## Additional Notes
 
-The pencil sharpener FRQ is the capstone for this topic: handle 2 inches from center, 2 rotations per second, t = 0 directly below, center 3 inches above surface. The full solution: amplitude a = 2, period = 1/2 so b = 4π, midline d = 3 + 2 = 5 (center height plus radius), and since it starts directly below (minimum position), h(t) = −2 cos(4πt) + 5 or equivalently h(t) = 2 sin(4πt − π/2) + 5. Part (C) asks for an interval where h is both increasing and concave down — this requires students to combine monotonicity and concavity analysis from Topic 3.4.
+**After Independent Practice.** The handle starts at its lowest point. The center height is 3 inches and the radius is 2 inches. Two turns per second give an angular speed of 4π radians per second. Use h(t) = 3 − 2 cos(4πt). Check h(0) = 1 and h(1/4) = 5. On (1/8, 1/4) second the handle rises and the graph is concave down.
 
 The gear problem (Worksheet A Problem 17) is a common error trap: point P starts directly below the center, so the initial height is center minus radius. The correct model is h(t) = 6 − 4 cos(πt), not h(t) = 6 + 4 cos(πt). The negative cosine captures the downward starting position. Students who choose 10 − 6 cos(πt) confuse the amplitude and midline calculations.
 

@@ -19,7 +19,9 @@
 
 ## CED Learning Objectives
 
-- LO 1.8.A: Determine the real zeros of a rational function.
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 1.8.A: Determine the zeros of rational functions. Use **Example 3**. Check **Problem 2** in Independent Practice. Check real zeros in the original domain.
 
 ## CED Essential Knowledge
 

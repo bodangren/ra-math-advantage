@@ -6,8 +6,8 @@
 - Unit title: Exponential and Logarithmic Functions
 - AP Exam status: `assessed-on-ap-exam`
 - CED topic ID: `2.1`
-- Learning-objective family: `2.1.A`
-- Essential-knowledge family: `2.1.A.*`
+- Learning-objective families: `2.1.A`, `2.1.B`
+- Essential-knowledge families: `2.1.A.*`, `2.1.B.*`
 - Mathematical practices: `1.A`, `1.B`, `1.C`, `2.A`, `2.B`, `3.A`, `3.B`, `3.C`
 
 ## Source References
@@ -18,13 +18,19 @@
 
 ## CED Learning Objectives
 
-- LO 2.1.A: Identify sequences as arithmetic or geometric and write explicit expressions for sequences given initial terms, common differences/ratios, or two terms.
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 2.1.A: Express arithmetic sequences found in mathematical and contextual scenarios as functions of the whole numbers. Use **Example 3**. Check **Problem 6** in Independent Practice.
+- LO 2.1.B: Express geometric sequences found in mathematical and contextual scenarios as functions of the whole numbers. Use **Example 3**. Check **Problem 6** in Independent Practice.
 
 ## CED Essential Knowledge
 
-- EK 2.1.A.1: A sequence is a function whose domain is a subset of the integers. Arithmetic sequences are characterized by a constant difference between consecutive terms; geometric sequences are characterized by a constant ratio between consecutive terms.
-- EK 2.1.A.2: Arithmetic sequences have explicit formulas of the form a_n = a_0 + d·n or a_n = a_k + d·(n−k). Geometric sequences have explicit formulas of the form g_n = g_0 · r^n or g_n = g_k · r^(n−k).
-- EK 2.1.A.3: Arithmetic sequences model constant additive change and behave like linear functions; geometric sequences model constant multiplicative change and behave like exponential functions. Both are discrete (points only, no connecting lines or curves).
+- EK 2.1.A.1: A sequence assigns a real value to each whole-number index in its domain. Plot each term as a separate point.
+- EK 2.1.A.2: An arithmetic sequence adds a fixed difference d at each step. Its rate of change per index is d.
+- EK 2.1.A.3: From index 0, use a_n = a_0 + dn. From a known term at index k, use a_n = a_k + d(n − k).
+- EK 2.1.B.1: A geometric sequence multiplies each term by the same factor r. For nonzero terms, divide consecutive terms to find r.
+- EK 2.1.B.2: From index 0, use g_n = g_0·r^n. From index k, use g_n = g_k·r^(n − k) for n ≥ k. For earlier indices, require r ≠ 0.
+- EK 2.1.B.3: An increasing arithmetic sequence adds the same amount each time. An increasing geometric sequence with positive terms adds a larger amount at each step.
 
 ## Passwater Scaffolding Notes
 
@@ -48,10 +54,10 @@ Passwater introduces sequences by defining a sequence as a function from the **n
 - d = (9 − 7)/(6 − 2) = 2/4 = 1/2; a_n = 7 + (1/2)(n−2) = n/2 + 6; a_24 = 18.
 
 **Example 6:** Classify each as arithmetic, geometric, or neither:
-- a) s_n = 2 · 3^n → Geometric, r = 3
+- a) s_n = 3 · 4^n → Geometric, r = 4
 - b) s_n = (1/4) · 2^(−n) → Geometric, r = 1/2
 - c) 1, 3, 2, 6, 4, 12, 8, 24, ... → Neither (not geometric)
-- d) −16, −8, −4, −2, −1, ... → Geometric, r = 1/2
+- d) −81, −27, −9, −3, −1, ... → Geometric, r = 1/3
 
 **Example 7:** g_n geometric with g_1 = 12 and r = 2. Find g_n and g_4.
 - g_n = 12 · 2^(n−1); g_4 = 12 · 2^3 = 96.
@@ -82,7 +88,7 @@ Students classify sequences from tables and lists as arithmetic, geometric, or n
   - Scaffolded Examples: Examples 1–2 (evaluate formulas, classify arithmetic), then Examples 6–7 (classify geometric, write formulas).
   - Guided Practice: Students classify sequences from lists and write formulas given single terms and d or r.
   - Independent Practice: Worksheet A problems 1–12 (arithmetic) and 13–18 (geometric), including two-term problems like g_3 = −2 and g_6 = 128.
-  - Exit Evidence: "Let a_n be arithmetic with a_5 = 7 and a_3 = −9. Find a_n."
+  - Exit Evidence. Find the arithmetic rule if a_2 = 11 and a_6 = −1. Check both terms.
   - CAP Reflection: "Why can't we connect the dots when graphing a sequence? How does this relate to the domain?"
 
 ## Lesson answers

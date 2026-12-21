@@ -6,8 +6,8 @@
 - Unit title: Exponential and Logarithmic Functions
 - AP Exam status: `assessed-on-ap-exam`
 - CED topic ID: `2.7`
-- Learning-objective family: `2.7.A`
-- Essential-knowledge family: `2.7.A.*`
+- Learning-objective families: `2.7.A`, `2.7.B`, `2.7.C`
+- Essential-knowledge families: `2.7.A.*`, `2.7.B.*`, `2.7.C.*`
 - Mathematical practices: `1.A`, `1.B`, `1.C`, `2.A`, `2.B`, `3.A`, `3.B`, `3.C`
 
 ## Source References
@@ -18,14 +18,24 @@
 
 ## CED Learning Objectives
 
-- LO 2.7.A: Evaluate composite functions numerically, graphically, and algebraically, and find composite function expressions using f(g(x)) and (f∘g)(x) notation.
-- LO 2.7.C. Rewrite a given function as a composition of two or more functions.
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 2.7.A: Evaluate the composition of two or more functions for given values. Use **Example 1**. Check **Problem 1** in Independent Practice.
+- LO 2.7.B: Construct a representation of the composition of two or more functions. Use **Example 3**. Check **Problem 2** in Independent Practice.
+- LO 2.7.C: Rewrite a given function as a composition of two or more functions. Use **Example 5**. Check **Problem 4** in Independent Practice.
 
 ## CED Essential Knowledge
 
-- EK 2.7.A.1: A composite function chains operations: the output of one function becomes the input of another. When evaluating f(g(x)), work from the inside out — evaluate g(x) first, then use that result as the input to f.
-- EK 2.7.A.2: Two notations represent composition: f(g(x)) and (f∘g)(x) mean the same thing. Order matters — f(g(x)) ≠ g(f(x)) in general.
-- EK 2.7.A.3: Composite functions can be evaluated from equations, graphs, tables, piecewise functions, and verbal descriptions. Triple and higher-order compositions follow the same inside-out procedure.
+- EK 2.7.A.1: In (f∘g)(x) = f(g(x)), evaluate g first. Require x in the domain of g and g(x) in the domain of f.
+- EK 2.7.A.2: Use graphs, tables, formulas or descriptions to find or estimate the inner output. Use that value as the next input. For three functions, work from the inside out.
+- EK 2.7.A.3: Order matters. The functions f∘g and g∘f can have different values or different domains.
+- EK 2.7.A.4: The identity function I(x) = x leaves an input unchanged. Both g(I(x)) and I(g(x)) equal g(x) on the domain of g.
+- EK 2.7.B.1: Use composition to link quantities through an intermediate value. For example, use time to find distance and distance to find cost.
+- EK 2.7.B.2: To construct f(g(x)), replace every x in the rule for f with the entire expression for g(x).
+- EK 2.7.B.3: To make a table or graph, calculate or estimate pairs (x, f(g(x))) for permitted inputs.
+- EK 2.7.C.1: To decompose a formula, identify an inner expression. Replace each occurrence with one variable to obtain the outer rule. Check by substitution.
+- EK 2.7.C.2: For T(x) = x + k, T(f(x)) shifts the graph vertically by k. The rule f(T(x)) shifts it horizontally by −k.
+- EK 2.7.C.3: For S(x) = kx with k ≠ 0, S(f(x)) scales heights by the absolute value of k. The rule f(S(x)) scales widths by the reciprocal of the absolute value of k. A negative k also reflects the graph across the horizontal or vertical axis, respectively.
 
 ## Passwater Scaffolding Notes
 
@@ -48,7 +58,7 @@ Passwater introduces composition by "plugging an output of one function back int
 **Example 4:** h(x) = 2x − 3, k(x) = x² + 4x + 5, p(x) = √(3x + 1), m(x) = 3x + 2.
 - a) k(h(2)) = k(1) = 1 + 4 + 5 = 10
 - b) (h∘m)(−1) = h(m(−1)) = h(−1) = −5
-- c) (k∘p)(x) = k(p(x)) = (√(3x+1))² + 4√(3x+1) + 5 = 3x + 1 + 4√(3x+1) + 5 = 3x + 6 + 4√(3x+1)
+- c) (k∘p)(x) = k(p(x)) = (√(3x+1))² + 4√(3x+1) + 5 = 3x + 1 + 4√(3x+1) + 5 = 3x + 6 + 4√(3x+1) for x ≥ −1/3
 
 **Worksheet A — Problem 10:** f(g(x)) where f(x) = 4x − 5, g(x) = x² − 2x + 4.
 - f(g(x)) = 4(x² − 2x + 4) − 5 = 4x² − 8x + 16 − 5 = 4x² − 8x + 11.

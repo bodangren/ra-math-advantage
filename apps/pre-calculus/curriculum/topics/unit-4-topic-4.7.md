@@ -6,8 +6,8 @@
 - Unit title: Functions Involving Parameters, Vectors, and Matrices
 - AP Exam status: `not-assessed-on-ap-exam`
 - CED topic ID: `4.7`
-- Learning-objective family: `4.7.A`, `4.7.B`
-- Essential-knowledge family: `4.7.A.*`, `4.7.B.*`
+- Learning-objective families: `4.7.A`, `4.7.B`
+- Essential-knowledge families: `4.7.A.*`, `4.7.B.*`
 - Mathematical practices: `1.A`, `1.B`, `1.C`, `2.A`, `2.B`, `3.A`, `3.B`, `3.C`
 
 ## Source References
@@ -15,6 +15,21 @@
 - CED topic index: `source/college-board/ced-topic-index.json`
 - CED errata: `source/college-board/clarification-guidance.md`
 - Passwater instructional source: not available
+
+## CED Learning Objectives
+
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 4.7.A: Represent a curve in the plane parametrically. Use **Example 1**. Check **Problem 4** in Independent Practice.
+- LO 4.7.B: Represent conic sections parametrically. Use **Example 1**. Check **Problem 1** in Independent Practice.
+
+## CED Essential Knowledge
+
+- EK 4.7.A.1: Substitute x(t) and y(t) into the implicit equation. The equation must hold for every t in the domain. Check that the path covers the requested curve.
+- EK 4.7.A.2: For y = f(x), use (t, f(t)). If f has an inverse on the chosen domain, (f(t), t) traces the inverse there.
+- EK 4.7.B.1: For a parabola with y = f(x), use (t, f(t)). For a parabola with x = g(y), use (g(t), t).
+- EK 4.7.B.2: Use (h + a cos t, k + b sin t) for an ellipse with positive radii a and b. The interval 0 ≤ t ≤ 2π gives one turn.
+- EK 4.7.B.3: For positive a and b, use (h + a sec t, k + b tan t) for left and right branches. Use (h + a tan t, k + b sec t) for upper and lower branches. On 0 ≤ t ≤ 2π, exclude π/2 and 3π/2. Trace each branch separately.
 
 ## Teaching notes
 

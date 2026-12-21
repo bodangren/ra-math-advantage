@@ -6,8 +6,8 @@
 - Unit title: Polynomial and Rational Functions
 - AP Exam status: `assessed-on-ap-exam`
 - CED topic ID: `1.11`
-- Learning-objective family: `1.11.A`
-- Essential-knowledge family: `1.11.A.*`
+- Learning-objective families: `1.11.A`, `1.11.B`, `1.11.C`
+- Essential-knowledge families: `1.11.A.*`, `1.11.B.*`, `1.11.C.*`
 - Mathematical practices: `1.A`, `1.B`, `1.C`, `2.A`, `2.B`, `3.A`, `3.B`, `3.C`
 
 ## Source References
@@ -18,13 +18,20 @@
 
 ## CED Learning Objectives
 
-- LO 1.11.A: Convert between equivalent representations of polynomial and rational functions — factored form, expanded form, and graph — and use long division to identify slant asymptotes.
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 1.11.A: Rewrite polynomial and rational expressions in equivalent forms. Use **Example 1**. Check **Problem 1** in Independent Practice.
+- LO 1.11.B: Determine the quotient of two polynomial functions using long division. Use **Example 2**. Check **Problem 2** in Independent Practice.
+- LO 1.11.C: Rewrite the repeated product of binomials using the binomial theorem. Use **Example 3**. Check **Problem 4** in Independent Practice.
 
 ## CED Essential Knowledge
 
-- EK 1.11.A.1: A rational function can be written in factored form to reveal zeros, holes, and vertical asymptotes. The same function can be written in expanded form or represented as a graph.
-- EK 1.11.A.2: Long division of polynomials produces f(x)/g(x) = q(x) + r(x)/g(x), where q is the quotient and r is the remainder with degree less than the degree of g. The quotient q(x) gives the slant asymptote when the numerator degree exceeds the denominator degree by exactly 1.
-- EK 1.11.A.3: The Binomial Theorem provides a method for expanding (a+b)ⁿ using coefficients from Pascal's Triangle.
+- EK 1.11.A.1: Use factored form to locate real zeros and excluded inputs. Check for intercepts, holes and vertical asymptotes. Use these features to investigate the domain and range.
+- EK 1.11.A.2: Use standard form to compare leading terms and determine end behavior.
+- EK 1.11.A.3: Choose the form that reveals the feature the question asks about. Interpret the result in context.
+- EK 1.11.B.1: Divide the polynomial f by a nonzero polynomial g. Write f = gq + r, where q is the quotient. The remainder r is zero or has lower degree than g.
+- EK 1.11.B.2: Where g(x) ≠ 0, write f(x)/g(x) = q(x) + r(x)/g(x). If the numerator degree exceeds the denominator degree by one, the slant asymptote is y = q(x).
+- EK 1.11.C.1: To expand (a + b)ⁿ, use row n of Pascal’s triangle, starting from row zero. As the exponent of a decreases from n to zero, the exponent of b increases from zero to n. Apply the same rule to (x + c)ⁿ.
 
 ## Passwater Scaffolding Notes
 

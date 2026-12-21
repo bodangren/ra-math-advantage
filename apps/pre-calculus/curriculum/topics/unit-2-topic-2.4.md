@@ -18,13 +18,16 @@
 
 ## CED Learning Objectives
 
-- LO 2.4.A: Use exponent rules to rewrite exponential functions and identify equivalent forms, understanding that horizontal translations and dilations of exponential functions can be rewritten as vertical dilations and base changes.
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 2.4.A: Rewrite exponential expressions in equivalent forms. Use **Example 3**. Check **Problem 5** in Independent Practice.
 
 ## CED Essential Knowledge
 
-- EK 2.4.A.1: Exponent rules apply: Product Property b^m · b^n = b^(m+n), Power Property (b^m)^n = b^(mn), and Negative Exponent Property b^(−n) = 1/b^n.
-- EK 2.4.A.2: Every horizontal translation f(x) = b^(x+h) is equivalent to a vertical dilation f(x) = a·b^x where a = b^h. Every horizontal dilation f(x) = b^(cx) is equivalent to changing the base: f(x) = (b^c)^x.
-- EK 2.4.A.3: These equivalences are unique to exponential functions — horizontal transformations can always be rewritten as combinations of vertical dilation and base change.
+- EK 2.4.A.1: For b > 0, b^m·b^n = b^(m + n). Thus b^(x + k) = b^k·b^x. A horizontal shift has the same effect as multiplying the outputs by b^k.
+- EK 2.4.A.2: For b > 0, (b^m)^n = b^(mn). For c ≠ 0, scaling the input gives b^(cx) = (b^c)^x. This changes the base.
+- EK 2.4.A.3: A negative exponent gives the reciprocal. For b > 0, b^(−n) = 1/b^n.
+- EK 2.4.A.4: For a positive integer k, b^(1/k) denotes the kth root of b when that real root exists. Use the nonnegative root for even k.
 
 ## Passwater Scaffolding Notes
 
@@ -50,7 +53,7 @@ Passwater reviews exponent rules (product, power, negative exponent) before intr
 - (D) f(x) = 512^x — Yes, since 2^9 = 512
 
 **Worksheet A — Problem 12:** h(x) = 2 · (9/4)^x — which equivalent form?
-- (9/4)^x = (3/2)^(2x), so h(x) = 2 · (3/2)^(2x). Need to match to options.
+- (9/4)^x = (3/2)^(2x), so h(x) = 2 · (3/2)^(2x).
 
 **Worksheet A — Problem 14:** Equivalent form of p(x) = 2^(−3x)?
 - p(x) = (2^(−3))^x = (1/8)^x. Options: (A) p(x) = (−9)^x — No; (D) p(x) = (1/9)^x — No; the answer is p(x) = (1/8)^x.

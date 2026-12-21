@@ -18,13 +18,17 @@
 
 ## CED Learning Objectives
 
-- LO 2.10.A: Determine from data whether a function is logarithmic, exponential, or neither; sketch inverse (logarithmic) graphs from exponential graphs; show exponential and logarithmic functions are inverses via composition; and find average rate of change of logarithmic functions.
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 2.10.A: Construct representations of the inverse of an exponential function with an initial value of 1. Use **Example 3**. Check **Problem 2** in Independent Practice.
 
 ## CED Essential Knowledge
 
-- EK 2.10.A.1: The general form of a logarithmic function is f(x) = a log_b(x), where b > 0, b ≠ 1, and a ≠ 0. Logarithmic functions are the inverses of exponential functions.
-- EK 2.10.A.2: Exponential functions have inputs that change additively (equally spaced) and outputs that change multiplicatively. Logarithmic functions reverse this: inputs change multiplicatively and outputs change additively (equally spaced). This reversal is the signature of inverse functions.
-- EK 2.10.A.3: If f(x) = b^x and g(x) = log_b(x), then f(g(x)) = x and g(f(x)) = x. Graphs of exponential and logarithmic functions are reflections over y = x. If (x₁, y₁) is on f, then (y₁, x₁) is on f⁻¹.
+- EK 2.10.A.1: In f(x) = a·log_b(x), use a ≠ 0, b > 0 and b ≠ 1.
+- EK 2.10.A.2: Adding equal input steps multiplies exponential outputs by a fixed factor. Multiplying logarithm inputs by a fixed positive factor adds equal output changes.
+- EK 2.10.A.3: The functions b^x and log_b(x) are inverses. For every real x, log_b(b^x) = x. For x > 0, b^(log_b(x)) = x.
+- EK 2.10.A.4: Reflect the graph of y = b^x across y = x to draw y = log_b(x).
+- EK 2.10.A.5: A point (s,t) on y = b^x gives the point (t,s) on y = log_b(x).
 
 ## Passwater Scaffolding Notes
 
@@ -36,18 +40,17 @@ Passwater frames this topic as the conceptual bridge from inverse functions (Top
 - a) x: 1,2,3,4 → h(x): 16,8,4,2 → Exponential (halving, constant ratio 1/2)
 - b) x: 10,30,90,270 → k(x): 10,20,30,40 → Logarithmic (inputs ×3, outputs +10)
 - c) x: 5,50,500,5000 → p(x): 1,2,4,8 → Neither (outputs double, not linear)
-- d) x: 4,8,16,32 → l(x): −1,−4,−7,−10 → Exponential (inputs ×2, outputs −3)
+- d) x: 4,8,16,32 → l(x): −1,−4,−7,−10 → Logarithmic. Doubling each input subtracts 3 from the output.
 
 **Example 2:** Let f(x) = 3^x and g(x) = log₃x. Show they are inverses:
-- f(g(x)) = 3^(log₃x) = x ✓
+- f(g(x)) = 3^(log₃x) = x for x > 0.
 - g(f(x)) = log₃(3^x) = x ✓
 
 **Example 3:** Graph of k(x) = 2^x shown. Sketch k⁻¹(x) = log₂(x) on same grid.
 - Reflect key points over y = x: (0,1) → (1,0), (1,2) → (2,1), (2,4) → (4,2), (−1, 1/2) → (1/2, −1).
 
-**Example 4:** h(x) = a^x contains (2,3) and (6,27). Find average rate of change of y = log_a(x) over [3, 27].
-- Since h(2) = 3 and h(6) = 27, the inverse log_a has points (3,2) and (27,6).
-- Average rate of change = (6 − 2)/(27 − 3) = 4/24 = 1/6.
+**Example 4.** The function h(x) = 2^x contains (2,4) and (5,32). Find the average rate of change of its inverse on [4,32].
+- Exchange the pairs to get (4,2) and (32,5). The average rate is (5 − 2)/(32 − 4) = 3/28.
 
 **Worksheet A — Problem 3:** x: 1,2,4,8 → h(x): 1,3,5,7 → Logarithmic (inputs double, outputs increase by 2).
 

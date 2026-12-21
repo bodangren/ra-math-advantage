@@ -6,8 +6,8 @@
 - Unit title: Trigonometric and Polar Functions
 - AP Exam status: `assessed-on-ap-exam`
 - CED topic ID: `3.8`
-- Learning-objective family: `3.8.A`
-- Essential-knowledge family: `3.8.A.*`
+- Learning-objective families: `3.8.A`, `3.8.B`, `3.8.C`
+- Essential-knowledge families: `3.8.A.*`, `3.8.B.*`, `3.8.C.*`
 - Mathematical practices: `1.A`, `1.B`, `1.C`, `2.A`, `2.B`, `3.A`, `3.B`, `3.C`
 
 ## Source References
@@ -18,14 +18,28 @@
 
 ## CED Learning Objectives
 
-- LO 3.8.A. Use the unit circle to construct a table and graph of tangent. See the [tangent objectives](https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf#page=98).
-- Check the period and asymptotes of transformed graphs separately under 3.8.B and 3.8.C.
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 3.8.A: Construct representations of the tangent function using the unit circle. Use **Example 5**. Check **Problem 4** in Independent Practice.
+- LO 3.8.B: Describe key characteristics of the tangent function. Use **Example 2**. Check **Problem 2** in Independent Practice.
+- LO 3.8.C: Describe additive and multiplicative transformations involving the tangent function. Use **Example 6**. Check **Problem 5** in Independent Practice.
+
+See the [tangent objectives](https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf#page=98).
+
+Check the period and asymptotes of transformed graphs separately under 3.8.B and 3.8.C.
 
 ## CED Essential Knowledge
 
-- EK 3.8.A.1: The tangent function is defined as tan θ = sin θ / cos θ, or equivalently as the slope of the terminal ray. When the terminal ray is vertical (θ = π/2 + kπ), the slope is undefined and the tangent function has vertical asymptotes.
-- EK 3.8.A.2: The period of tan θ is π. For f(θ) = a tan(b(θ − c)) + d, the period is π/|b|.
-- EK 3.8.A.3: Transformations of the tangent function include vertical dilation by |a|, horizontal dilation by 1/b (period = π/|b|), horizontal translation of c units, and vertical translation of d units.
+- EK 3.8.A.1: Plot each angle against the slope of the ray from the origin to its unit circle point. Omit vertical rays.
+- EK 3.8.A.2: The slope gives tan θ = sin θ / cos θ when cos θ ≠ 0.
+- EK 3.8.B.1: The same slope occurs after a half-turn. The period is π.
+- EK 3.8.B.2: Vertical asymptotes occur at θ = π/2 + kπ for each integer k. Cosine is zero at these angles.
+- EK 3.8.B.3: On each branch, tangent increases. The graph changes from concave down to concave up at its center.
+- EK 3.8.C.1: Adding d shifts the graph vertically. The branch centers move to y = d.
+- EK 3.8.C.2: Replacing θ with θ + c shifts each branch horizontally by −c.
+- EK 3.8.C.3: Multiplication by a nonzero a changes the vertical scale by |a|. A negative a reflects the parent graph across the horizontal axis.
+- EK 3.8.C.4: For nonzero b, the horizontal scale in tan(bθ) is 1/|b|. A negative b also reflects the graph across the vertical axis.
+- EK 3.8.C.5: In y = a tan(b(θ − c)) + d, take a ≠ 0 and b ≠ 0. The period is π/|b|. One branch has center (c, d) and asymptotes at θ = c ± π/(2|b|).
 
 ## Passwater Scaffolding Notes
 
@@ -41,7 +55,7 @@ For transformed tangent f(θ) = a tan(b(θ − c)) + d: vertical dilation by |a|
 
 **Example 2:** h(θ) = 4 tan(2θ) + 5. Period = π/2.
 
-**Example 3:** g(θ) = 2 tan(θ − 1/3). Vertical asymptotes at x = π/2 + πk. Answer: x = π/2 + πk shifted right by 1/3.
+**Example 3:** For g(θ) = 2 tan(θ − 1/3), solve θ − 1/3 = π/2 + kπ. The vertical asymptotes are θ = 1/3 + π/2 + kπ for all integers k.
 
 **Example 5:** Exact values using unit circle:
 - tan(π/6) = √3/3, tan(π/4) = 1, tan(π/3) = √3

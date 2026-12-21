@@ -6,8 +6,8 @@
 - Unit title: Functions Involving Parameters, Vectors, and Matrices
 - AP Exam status: `not-assessed-on-ap-exam`
 - CED topic ID: `4.14`
-- Learning-objective family: `4.14.A`, `4.14.B`
-- Essential-knowledge family: `4.14.A.*`, `4.14.B.*`
+- Learning-objective families: `4.14.A`, `4.14.B`
+- Essential-knowledge families: `4.14.A.*`, `4.14.B.*`
 - Mathematical practices: `1.A`, `1.B`, `1.C`, `2.A`, `2.B`, `3.A`, `3.B`, `3.C`
 
 ## Source References
@@ -15,6 +15,20 @@
 - CED topic index: `source/college-board/ced-topic-index.json`
 - CED errata: `source/college-board/clarification-guidance.md`
 - Passwater instructional source: not available
+
+## CED Learning Objectives
+
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 4.14.A: Construct a model of a scenario involving transitions between two states using matrices. Use **Build the tank model**. Check **Problem 1** in Independent Practice.
+- LO 4.14.B: Apply matrix models to predict future and past states for n transition steps. Use **Step back**. Check **Problem 2** in Independent Practice.
+
+## CED Essential Knowledge
+
+- EK 4.14.A.1: Use the transfer percentages for one time step to build a transition matrix. For column state vectors, each column gives the fractions that stay in or leave one starting state.
+- EK 4.14.B.1: Multiply the current state vector on the left by the transition matrix to obtain the next state. For n steps with constant rates, use the nth power of the matrix.
+- EK 4.14.B.2: Repeated steps can approach a steady state. Test a candidate vector s by checking that one more step gives the same state, Ms = s.
+- EK 4.14.B.3: If the transition matrix has an inverse, multiply the current state by that inverse to recover the previous state. Repeat for each earlier step. Check that the resulting amounts are possible in the model.
 
 ## Teaching notes
 

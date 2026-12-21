@@ -97,8 +97,8 @@
         "examStatus": "assessed-on-ap-exam"
       },
       "competencyTarget": {
-        "learningObjectiveFamily": "1.1.A",
-        "essentialKnowledgeFamily": "1.1.A.*",
+        "learningObjectiveFamily": "1.1.B",
+        "essentialKnowledgeFamily": "1.1.B.*",
         "mathematicalPractices": [
           "1.A",
           "1.B",
@@ -114,11 +114,11 @@
       "problemFamily": "apc_1_1",
       "dailyPhases": {
         "warmUp": "Error analysis: 'A student says a function that is decreasing must have negative outputs. What is wrong with this reasoning?'",
-        "topicIntroduction": "Synthesis day: connect covariation to sign of rate of change. Review the graphical behavior table: increasing/decreasing describe direction; concave up/down describe how the rate of change itself changes. Preview connection to Topics 1.2-1.3.",
+        "topicIntroduction": "Synthesis day: connect covariation to sign of rate of change. Review the graphical behavior table: increasing/decreasing describe direction; concave up/down describe how the rate of change itself changes. Preview connection to Topics 1.2-1.3. For a distance graph, put elapsed time on the horizontal axis. Use the distance at the end of each stage to start the next stage.",
         "scaffoldedExamples": "Authored example. Join (−2,3), (0,−1), (2,−3) and (5,0) with straight segments. From 2 to 5 the line rises. All outputs inside (2,5) are negative. Explain how both statements can hold.",
-        "guidedPractice": "Authored practice. For y = 9−x² on (−3,0), decide whether the graph rises or falls and gets steeper or flatter. Explain how the sign of the slope differs from its direction of change.",
-        "independentPractice": "Authored practice. Use the graph of y = x²−4 on [−3,3]. On which open interval is the function negative and decreasing? Where is the rate positive and increasing? Check the claim that a negative value implies a negative rate.",
-        "exitEvidence": "Authored exit. A straight segment joins (1,−5) to (4,−2). State the sign of the output and the direction of change on (1,4). Justify both statements.",
+        "guidedPractice": "Authored practice. For y = 9−x² on (−3,0), decide whether the graph rises or falls and gets steeper or flatter. Explain how the sign of the slope differs from its direction of change. A walker starts 10 meters from home. He walks away at 2 meters per second for 3 seconds. He waits for 4 seconds. Draw both segments.",
+        "independentPractice": "Authored practice. Lesson 1.1 Problem 4. A cyclist rides away from home at 3 meters per second for 4 seconds. She stops for 2 seconds. She rides toward home at 3 meters per second for 3 seconds. Draw her distance from home against elapsed time. Label the axes and units. Mark each change in motion and the final point. Explain each segment. Show the graph to your teacher.",
+        "exitEvidence": "Authored exit. A straight segment joins (1,−5) to (4,−2). State the sign of the output and the direction of change on (1,4). Justify both statements. Draw a distance graph for a runner who starts 8 meters from home and runs toward home at 2 meters per second for 3 seconds.",
         "capReflection": "What adaptability move did you make when the graph had more features than expected?"
       }
     },
@@ -135,8 +135,8 @@
         "examStatus": "assessed-on-ap-exam"
       },
       "competencyTarget": {
-        "learningObjectiveFamily": "1.2.A",
-        "essentialKnowledgeFamily": "1.2.A.*",
+        "learningObjectiveFamily": "1.2.B",
+        "essentialKnowledgeFamily": "1.2.B.*",
         "mathematicalPractices": [
           "1.A",
           "1.B",
@@ -155,7 +155,7 @@
         "topicIntroduction": "Use the secant slope (f(b)−f(a))/(b−a) to find the average rate of change (AROC) on [a,b] for a < b. A smooth track can have a horizontal tangent at a peak. Two endpoint values alone give an average rate over the interval.",
         "scaffoldedExamples": "Use the population table in the warm-up. Divide each change by 5 years. The successive average rates are 680, 560 and 320 people per year. The population rises while its average growth rate falls.",
         "guidedPractice": "Students compute AROC of f(x) = x² on [1, 4]: f(1)=1, f(4)=16, AROC = 15/3 = 5. Interpret: 'The function increases by an average of 5 units per 1-unit increase in x.' Then compute AROC of g(x) = 3x−7 on [2, 6].",
-        "independentPractice": "Find the average rate of change of f(x) = x²+2x on [1,3]. A car is 30 miles from home after 1 hour and 150 miles from home after 4 hours. Interpret the average rate of change of its distance from home. If the average rate of k on [2,5] is −4 and k(2) = 10, find k(5).",
+        "independentPractice": "Find the average rate of change of f(x) = x²+2x on [1,3]. A car is 30 miles from home after 1 hour and 150 miles from home after 4 hours. Compare the two distances and interpret the average rate of change. Can you tell whether the car moved away from home for the entire interval? Explain. If the average rate of k on [2,5] is −4 and k(2) = 10, find k(5).",
         "exitEvidence": "A tank contains V(t) = 80−6t liters after t minutes for 0 ≤ t ≤ 10. Find the average rate on [1,5]. Explain the sign and units.",
         "capReflection": "What persistence move did you make when the numbers looked messy?"
       }
@@ -192,8 +192,8 @@
         "warmUp": "In a sample table the years are 1850, 1900, 1950, 2000. The corresponding life expectancies are 41, 50, 63, 74 years. Which consecutive interval gives the greatest average rate of change?",
         "topicIntroduction": "Rank secant slopes over specified intervals. For a comparison at individual points, use the directions and steepness of drawn tangent lines. A real-world context alone cannot determine a rate sign.",
         "scaffoldedExamples": "Use the warm-up table. Divide each increase by 50. The three average rates are 0.18, 0.26 and 0.22 years of life expectancy per calendar year. The middle interval gives the greatest rate.",
-        "guidedPractice": "A clinic reports 24 cases in week 1 and 39 in week 4. In week 7 it reports 18 cases. Compute both consecutive average rates. Explain why a rate needs a specified interval.",
-        "independentPractice": "Worksheet B extension. For g(x) = 3x³−2x+5, compute the average rates over [0.5,1.5], [0.8,1.2] and [0.9,1.1]. Estimate the slope at x = 1. Explain why a single secant gives an average.",
+        "guidedPractice": "A clinic reports 24 cases in week 1 and 39 in week 4. In week 7 it reports 18 cases. Compute both consecutive average rates. Explain why a rate needs a specified interval. For g(x) = 3x³−2x+5, find average rates on [0.5,1.5], [0.8,1.2] and [0.9,1.1]. Estimate the slope at x = 1.",
+        "independentPractice": "Lesson 1.2 Problem 4. A platform has height h(t) = 16−(t−3)² meters after t seconds for 0 ≤ t ≤ 6. Find the heights at 1 and 4 seconds. Compare the average rates on [0.9,1.1] and [3.9,4.1]. Explain how the platform can be higher at 4 seconds while moving down.",
         "exitEvidence": "At A a tangent rises 3 units per unit to the right. At B it falls 1 unit per unit to the right. At C it is horizontal. Rank the three slopes from least to greatest and justify.",
         "capReflection": "What courage move did you make when comparing rates of change at very close intervals?"
       }
@@ -211,8 +211,8 @@
         "examStatus": "assessed-on-ap-exam"
       },
       "competencyTarget": {
-        "learningObjectiveFamily": "1.2.A",
-        "essentialKnowledgeFamily": "1.2.A.*",
+        "learningObjectiveFamily": "1.2.B",
+        "essentialKnowledgeFamily": "1.2.B.*",
         "mathematicalPractices": [
           "1.A",
           "1.B",
@@ -231,7 +231,7 @@
         "topicIntroduction": "Use Worksheet C to compare average rates. Increasing rates over successive equal intervals can suggest a concave-up model. The samples alone do not fix the curve between them.",
         "scaffoldedExamples": "A graph passes through (0,0), (1,6), (3,14), (6,20). Consecutive secants have slopes 6, 4 and 2. Equal output changes in the first and last intervals give different rates because the input widths differ.",
         "guidedPractice": "Plot (0,0), (1,3), (3,13) and (6,19). Compute and rank the three consecutive secant slopes.",
-        "independentPractice": "At 0, 1, 2, 3 hours a car has traveled 0, 35, 90, 130 miles. Compute the average speed on each successive interval. Compare the rates. Explain whether the table gives the exact speed at 1.5 hours.",
+        "independentPractice": "At 0, 1, 2, 3 hours a car has traveled 0, 35, 90, 130 miles. Describe how the distance changes. Compute the average speed on each successive interval. Compare the rates. Explain whether the table gives the exact speed at 1.5 hours.",
         "exitEvidence": "The average rates on four consecutive unit intervals are 2, 4, 6, 8. Could a linear model fit the five endpoints? Could a quadratic model fit? Explain what the data tell you about the curve between samples.",
         "capReflection": "What adaptability move did you make when the graph was harder to read than the table?"
       }
@@ -269,7 +269,7 @@
         "topicIntroduction": "A linear function has constant average rate on all intervals of positive width. For a quadratic, the average rates over consecutive equal-width intervals form an arithmetic sequence. Check the input gaps before comparing raw differences.",
         "scaffoldedExamples": "For g(x) = x², consecutive unit intervals starting at 0 give average rates 1, 3, 5, 7. From the inputs −3, −1, 1, 3, 5 the rates are −4, 0, 4, 8. Each step increases the rate by 4.",
         "guidedPractice": "Find the consecutive average rates of x²−2x on the input list 0, 2, 4, 6. Compare the changes in rate. Then find the rates for the warm-up table.",
-        "independentPractice": "At inputs 1, 2, 4, 8 the outputs are 0, 1, 3, 7. At inputs 0, 2, 4, 6 the outputs of a second function are 1, 5, 17, 37. Test each for a possible linear or quadratic fit. Justify with average rates.",
+        "independentPractice": "At inputs 1, 2, 4, 8 the outputs are 0, 1, 3, 7. Test for a linear fit using average rates. In Lesson 1.3 Problem 4, use inputs 0, 2, 4, 6 for L(x) = 5−2x, Q(x) = x² and the sequence aₙ = 2ⁿ. Compute the three consecutive average rates for each rule. Save the results for day 8.",
         "exitEvidence": "Given h(x) = 2x²−x+1, compute AROC on [0,1] and [1,2]. Are they equal? What does this tell you?",
         "capReflection": "What adaptability move did you make when the pattern was not what you expected?"
       }
@@ -287,8 +287,8 @@
         "examStatus": "assessed-on-ap-exam"
       },
       "competencyTarget": {
-        "learningObjectiveFamily": "1.3.A",
-        "essentialKnowledgeFamily": "1.3.A.*",
+        "learningObjectiveFamily": "1.3.B",
+        "essentialKnowledgeFamily": "1.3.B.*",
         "mathematicalPractices": [
           "1.A",
           "1.B",
@@ -307,7 +307,7 @@
         "topicIntroduction": "For quadratic functions and equal input steps, positive second differences mean concave up. Negative second differences mean concave down. On unequal steps compare average rates and use divided differences for a quadratic fit.",
         "scaffoldedExamples": "At x = 1, 1.1, 1.2, 1.3 the values of k are 4, 1, −1, −2. Divide −3, −2, −1 by 0.1. The rates are −30, −20, −10. These values fit a concave-up quadratic. They do not determine the graph between inputs.",
         "guidedPractice": "Use x = 0, 2, 4, 6, 8 and q(x) = 0, 5, 8, 9, 8 in order. Find first and second differences. Could a quadratic fit? If so, state its concavity.",
-        "independentPractice": "Worksheet A extension. At x = 1, 3, 5, 7 the outputs of f are 2, 6, 10, 14. The outputs of g are 2, 5, 9, 16. Use differences to test each for a linear or quadratic fit.",
+        "independentPractice": "Continue Lesson 1.3 Problem 4. Check that you divide each output change by 2. Subtract consecutive rates for each rule. Explain how the patterns differ. Worksheet A extension. At x = 1, 3, 5, 7 the outputs of f are 2, 6, 10, 14. The outputs of g are 2, 5, 9, 16. Use differences to test each for a linear or quadratic fit.",
         "exitEvidence": "x: 2, 4, 6, 8 → f(x): 3, 7, 13, 21. Could f be quadratic? Justify using differences.",
         "capReflection": "What persistence move did you make when the second differences were not exactly constant?"
       }
@@ -325,8 +325,8 @@
         "examStatus": "assessed-on-ap-exam"
       },
       "competencyTarget": {
-        "learningObjectiveFamily": "1.3.A",
-        "essentialKnowledgeFamily": "1.3.A.*",
+        "learningObjectiveFamily": "1.3.B",
+        "essentialKnowledgeFamily": "1.3.B.*",
         "mathematicalPractices": [
           "1.A",
           "1.B",
@@ -345,7 +345,7 @@
         "topicIntroduction": "Use the sign of the second differences to describe the concavity of a quadratic model on equal input steps. Distinguish a pattern that fits the samples from a rule known to hold at all inputs.",
         "scaffoldedExamples": "Use the Worksheet C method. A quadratic has outputs −1, 1, 2, 2 at x = 1, 3, 5, 7. Its average rates are 1, 0.5, 0. The rates decrease, so the graph is concave down.",
         "guidedPractice": "At inputs 0, 2, 4, 6 a quadratic has outputs 7, 1, −1, 1. Compute the consecutive average rates. Justify the direction of curvature.",
-        "independentPractice": "A quadratic has outputs 3, 5, 10, 18 at inputs 0, 1, 2, 3. Use its second differences to predict the next two outputs at inputs 4 and 5. Explain each step.",
+        "independentPractice": "A quadratic has outputs 3, 5, 10, 18 at inputs 0, 1, 2, 3. Compute the consecutive average rates and the changes in these rates. Use this pattern to predict the next two outputs at inputs 4 and 5. Explain each step.",
         "exitEvidence": "A quadratic function has average rates of −1, 2, 5, 8 over four consecutive unit intervals. Is it concave up or down? Find the second difference of the outputs and justify it.",
         "capReflection": "What courage move did you make when the justification required precise mathematical language?"
       }
@@ -362,8 +362,8 @@
         "examStatus": "assessed-on-ap-exam"
       },
       "competencyTarget": {
-        "learningObjectiveFamily": "1.1.A-1.3.A",
-        "essentialKnowledgeFamily": "1.1.A.*-1.3.A.*",
+        "learningObjectiveFamily": "1.1.A-1.3.B",
+        "essentialKnowledgeFamily": "1.1.A.*-1.3.B.*",
         "mathematicalPractices": [
           "1.A",
           "1.B",
@@ -399,8 +399,8 @@
         "examStatus": "assessed-on-ap-exam"
       },
       "competencyTarget": {
-        "learningObjectiveFamily": "1.1.A-1.3.A",
-        "essentialKnowledgeFamily": "1.1.A.*-1.3.A.*",
+        "learningObjectiveFamily": "1.1.A-1.3.B",
+        "essentialKnowledgeFamily": "1.1.A.*-1.3.B.*",
         "mathematicalPractices": [
           "1.A",
           "1.B",
@@ -625,8 +625,8 @@
         "examStatus": "assessed-on-ap-exam"
       },
       "competencyTarget": {
-        "learningObjectiveFamily": "1.5.A",
-        "essentialKnowledgeFamily": "1.5.A.*",
+        "learningObjectiveFamily": "1.5.B",
+        "essentialKnowledgeFamily": "1.5.B.*",
         "mathematicalPractices": [
           "1.A",
           "1.B",
@@ -642,11 +642,11 @@
       "problemFamily": "apc_1_5",
       "dailyPhases": {
         "warmUp": "Solve (x−3)(x+1)(x+4) > 0. 'Where do we start?' Find the zeros first.",
-        "topicIntroduction": "Find all real zeros. Mark them on a number line. Test one value in each interval. Include zeros only if equality is allowed. For a polynomial with integer coefficients and nonzero constant term, possible rational zeros have a numerator dividing the constant term and a denominator dividing the leading coefficient. Include both signs.",
-        "scaffoldedExamples": "For (x−3)(x+1)(x+4) > 0, mark −4, −1, 3. At −5, −2, 0, 4 the signs of the factors in order are (−)(−)(−), (−)(−)(+), (−)(+)(+), (+)(+)(+). The solution is (−4,−1) ∪ (3,∞).",
-        "guidedPractice": "Students solve (x+2)²(x−5) ≤ 0 using sign chart. Root at x=-2 (even — tangent) and x=5 (odd — crosses). Include endpoints where f(x)=0.",
-        "independentPractice": "Worksheet D-E: Sign chart problems. Solve polynomial inequalities. Apply Rational Root Theorem: list all possible rational zeros of f(x) = 2x³−3x²+5x−6. Solve (x+3)(x−1)(x−2) < 0.",
-        "exitEvidence": "Solve (x+4)(x−2)² ≤ 0. Show a sign chart and explain how the repeated zero affects the solution.",
+        "topicIntroduction": "For all real x, an even polynomial has p(−x) = p(x). An odd polynomial has p(−x) = −p(x). Check each identity for the whole function. For a sign chart, find all real zeros. Mark them on a number line. Test one value in each interval. Include zeros only if equality is allowed. For a polynomial with integer coefficients and nonzero constant term, possible rational zeros have a numerator dividing the constant term and a denominator dividing the leading coefficient. Include both signs.",
+        "scaffoldedExamples": "For p(x) = 2x³+x, p(−x) = −2x³−x = −p(x). The polynomial is odd. For (x−3)(x+1)(x+4) > 0, mark −4, −1, 3. At −5, −2, 0, 4 the signs of the factors in order are (−)(−)(−), (−)(−)(+), (−)(+)(+), (+)(+)(+). The solution is (−4,−1) ∪ (3,∞).",
+        "guidedPractice": "Check whether x⁴+1 and x³+1 are even, odd or neither. Students solve (x+2)²(x−5) ≤ 0 using sign chart. Root at x=-2 (even — tangent) and x=5 (odd — crosses). Include endpoints where f(x)=0.",
+        "independentPractice": "Lesson 1.5 Problem 4. Classify a(x) = x⁴−3x²+2, b(x) = x³−2x and c(x) = x²+x as even, odd or neither. Justify each result for all real inputs. Worksheet D-E: Sign chart problems. Solve polynomial inequalities. Apply Rational Root Theorem: list all possible rational zeros of f(x) = 2x³−3x²+5x−6. Solve (x+3)(x−1)(x−2) < 0.",
+        "exitEvidence": "Solve (x+4)(x−2)² ≤ 0. Show a sign chart and explain how the repeated zero affects the solution. For p(x) = x²−4x+4, use p(−x) to test for symmetry. Does a double zero make a polynomial even?",
         "capReflection": "What adaptability move did you make when the inequality was ≤ instead of <?"
       }
     },
@@ -1267,8 +1267,8 @@
         "examStatus": "assessed-on-ap-exam"
       },
       "competencyTarget": {
-        "learningObjectiveFamily": "1.11.A",
-        "essentialKnowledgeFamily": "1.11.A.*",
+        "learningObjectiveFamily": "1.11.B",
+        "essentialKnowledgeFamily": "1.11.B.*",
         "mathematicalPractices": [
           "1.A",
           "1.B",
@@ -1287,7 +1287,7 @@
         "topicIntroduction": "Equivalent representations: factored form → zeros, holes, VAs. Expanded form → coefficients, degree. Graph → visual features. Long division for slant asymptotes: f(x)/g(x) = q(x) + r(x)/g(x). Binomial Theorem: (a+b)ⁿ with Pascal's Triangle coefficients.",
         "scaffoldedExamples": "Example 1: h(x) = (x²−4)/(x²+7x+10) = (x−2)(x+2)/((x+2)(x+5)). Cancel (x+2): hole at x=-2, y=-4/3. VA at x=-5. Zero at x=2. Example 2: Long division of (x²+6x+5)/(2x+1). Quotient: x/2+11/4, remainder 9/4. Slant asymptote: y=x/2+11/4. Example 3: Expand (x+2)⁵ using Pascal's Triangle row 5: 1,5,10,10,5,1 → x⁵+10x⁴+40x³+80x²+80x+32.",
         "guidedPractice": "Students use long division to find slant asymptote of f(x) = (x²−6x+7)/(x−1). Divide and identify quotient as slant asymptote.",
-        "independentPractice": "Find the slant asymptote of r(x) = (2x²+4x+7)/(6x−5) by long division. Then use the Binomial Theorem to find the coefficient of x⁴ in (x+5)⁶. Show the factors that give the coefficient.",
+        "independentPractice": "Find the slant asymptote of r(x) = (2x²+4x+7)/(6x−5) by long division. Show the quotient and remainder. Multiply the divisor by the quotient and add the remainder to check the numerator. Then use the Binomial Theorem to find the coefficient of x⁴ in (x+5)⁶. Show the factors that give the coefficient.",
         "exitEvidence": "Use long division to find slant asymptote of f(x) = (2x²+3x−1)/(x+4).",
         "capReflection": "What persistence move did you make when the long division produced fractions?"
       }
@@ -1343,8 +1343,8 @@
         "examStatus": "assessed-on-ap-exam"
       },
       "competencyTarget": {
-        "learningObjectiveFamily": "1.11.A",
-        "essentialKnowledgeFamily": "1.11.A.*",
+        "learningObjectiveFamily": "1.11.C",
+        "essentialKnowledgeFamily": "1.11.C.*",
         "mathematicalPractices": [
           "1.A",
           "1.B",
@@ -1360,11 +1360,11 @@
       "problemFamily": "apc_1_11",
       "dailyPhases": {
         "warmUp": "f(x) = (x²+x−2)/(x²−2x−3). Factor completely: (x+2)(x−1)/((x−3)(x+1)). No common factors. List all features.",
-        "topicIntroduction": "Worksheet C: comprehensive equivalent representation problems. Connect to all previous rational function topics. AP-style: 'Given the graph, write a possible equation in factored form.' Full analysis: factored form, expanded form, zeros, holes, VAs, HAs, slant asymptote, domain, sketch.",
+        "topicIntroduction": "The term with k copies of b in (a+b)ⁿ has coefficient C(n,k) and powers aⁿ⁻ᵏ and bᵏ. Include the sign of b in each power. Worksheet C: comprehensive equivalent representation problems. Connect to all previous rational function topics. AP-style: 'Given the graph, write a possible equation in factored form.' Full analysis: factored form, expanded form, zeros, holes, VAs, HAs, slant asymptote, domain, sketch.",
         "scaffoldedExamples": "Complete analysis of f(x) = (x²+x−2)/(x²−2x−3) = (x+2)(x−1)/((x−3)(x+1)). Zeros: x=-2, x=1. No holes (no common factors). VAs: x=3, x=-1. HA: n=d=2 → y=1/1=1. Domain: all reals except x=3 and x=-1.",
-        "guidedPractice": "Sketch (x²−1)/(x+1) and (x²+1)/(x+1). Compare the feature at x = −1 and the behavior at each end. Keep each original domain.",
-        "independentPractice": "Worksheet C extension. For (x²+4x+3)/(x−2) and (x²−4)/(x²−x−2), write factored forms and state the domains, zeros, holes and asymptotes. Use division when needed. Sketch both functions.",
-        "exitEvidence": "For (x²−9)/(x²−5x+6), list the domain, zeros, holes and asymptotes. Give the coordinates of each hole.",
+        "guidedPractice": "Use the binomial theorem to expand (x−2)³. Check the result at x = 1. Sketch (x²−1)/(x+1) and (x²+1)/(x+1). Compare the feature at x = −1 and the behavior at each end. Keep each original domain.",
+        "independentPractice": "Lesson 1.11 Problem 4. Expand (2x−3)⁴ using the binomial theorem. Show how you obtain each coefficient and sign. Worksheet C extension. For (x²+4x+3)/(x−2) and (x²−4)/(x²−x−2), write factored forms and state the domains, zeros, holes and asymptotes. Use division when needed. Sketch both functions.",
+        "exitEvidence": "For (x²−9)/(x²−5x+6), list the domain, zeros, holes and asymptotes. Give the coordinates of each hole. Expand (x+3)³ and justify the coefficient of x².",
         "capReflection": "What courage move did you make when the complete analysis required tracking many features?"
       }
     },
@@ -1380,8 +1380,8 @@
         "examStatus": "assessed-on-ap-exam"
       },
       "competencyTarget": {
-        "learningObjectiveFamily": "1.7.A-1.11.A",
-        "essentialKnowledgeFamily": "1.7.A.*-1.11.A.*",
+        "learningObjectiveFamily": "1.7.A-1.11.C",
+        "essentialKnowledgeFamily": "1.7.A.*-1.11.C.*",
         "mathematicalPractices": [
           "1.A",
           "1.B",
@@ -1417,8 +1417,8 @@
         "examStatus": "assessed-on-ap-exam"
       },
       "competencyTarget": {
-        "learningObjectiveFamily": "1.7.A-1.11.A",
-        "essentialKnowledgeFamily": "1.7.A.*-1.11.A.*",
+        "learningObjectiveFamily": "1.7.A-1.11.C",
+        "essentialKnowledgeFamily": "1.7.A.*-1.11.C.*",
         "mathematicalPractices": [
           "1.A",
           "1.B",
@@ -1549,7 +1549,7 @@
         "topicIntroduction": "For g(x) = −f(2x+4)+1, write 2x+4 as 2(x+2). A point (p,q) maps to (p/2−2, 1−q). Compress horizontally by a factor of 1/2, then shift left 2. Reflect over the x-axis, then shift up 1.",
         "scaffoldedExamples": "The reflected polynomial from the warm-up has zeros at 3 and −1. For a second example let f have domain [−6,9] and range [−8,10]. For g(x) = 4−2f(5−x), solve −6 ≤ 5−x ≤ 9 to get the domain [−4,11]. Map the endpoint outputs to get the range [−16,20].",
         "guidedPractice": "For f(x) = 1/(x−3), map the point (4,1) and vertical asymptote under g(x) = −f(2x+4)+1. Check by substitution.",
-        "independentPractice": "Worksheet C extension. The graph of f joins (−4,0) to (−2,0) by a line segment. It follows the upper semicircle y = √(4−x²) to (2,0), then a segment to (3,2). Sketch g(x) = ½f(x+2)+5. Map the four endpoints and the top of the arc.",
+        "independentPractice": "Worksheet C extension. The graph of f joins (−4,0) to (−2,0) by a line segment. It follows the upper semicircle y = √(4−x²) to (2,0), then a segment to (3,2). Sketch g(x) = ½f(x+2)+5. Map the four endpoints and the top of the arc. Write a new rule in terms of f. Start with the graph of f. Shift it left 3 units. Double the outputs and then shift down 4 units.",
         "exitEvidence": "For h(x) = 2f(−3(x−1))−4, describe the transformations in order. Where does the point (6,3) on f go?",
         "capReflection": "What courage move did you make when the MEGA worksheet combined everything you've learned?"
       }
@@ -1605,8 +1605,8 @@
         "examStatus": "assessed-on-ap-exam"
       },
       "competencyTarget": {
-        "learningObjectiveFamily": "1.13.A",
-        "essentialKnowledgeFamily": "1.13.A.*",
+        "learningObjectiveFamily": "1.13.B",
+        "essentialKnowledgeFamily": "1.13.B.*",
         "mathematicalPractices": [
           "1.A",
           "1.B",
@@ -1623,9 +1623,9 @@
       "dailyPhases": {
         "warmUp": "A residual plot curves upward and then downward. What does this suggest about the model fit? Explain why the pattern alone cannot determine the best degree.",
         "topicIntroduction": "In an AP-style model selection task, compare input gaps, average rates and shape. Choose a candidate, explain its limits and check residuals. A single peak alone cannot determine the degree.",
-        "scaffoldedExamples": "A stock price in dollars has values 87.58, 124.15, 164.61, 185.97, 152.60, 122.42, 90.98 at days 0, 1, 13.5, 19, 26.5, 31.5, 35. The first two average rates are 36.57 and about 3.24 dollars per day. The rates turn negative after day 19. Try a quadratic for the single peak. Compare residuals before choosing a cubic.",
+        "scaffoldedExamples": "Use Lesson 1.13 Example 2. At inputs 0, 0.4, 0.9, 1.2, 1.7, 2.2, 2.9, 3.4 the outputs are 5, 10.6, 15.4, 17.1, 18.0, 16.5, 10.2, 2.8. The first two average rates are 14 and 9.6. The rates become negative after 1.7. A quadratic model assumes one turn over this interval. The samples do not establish that pattern outside the interval.",
         "guidedPractice": "Kickoff heights are 1.4, 5.7, 8.4, 9.6, 8.4, 5.6, 2.5 at times 0.1, 0.5, 0.9, 1.5, 1.9, 2.3, 2.6. Use the shape to justify a candidate model and one assumption.",
-        "independentPractice": "Worksheet B extension. A model predicts 42.5 for an observation of 39.8. Compute and interpret the residual. If residuals curve upward then downward across the data, what should you check next?",
+        "independentPractice": "Lesson 1.13 Problem 1. At days 0, 1, 13.5, 19, 26.5, 31.5, 35 the stock prices in dollars are 87.58, 124.15, 164.61, 185.97, 152.60, 122.42, 90.98. Use average rates to choose a linear, quadratic or cubic model to try. State the observed interval, one assumption and one risk of predicting beyond the data. Worksheet B extension. A model predicts 42.5 for an observation of 39.8. Compute and interpret the residual. If residuals curve upward then downward across the data, what should you check next?",
         "exitEvidence": "At inputs 0, 1, 2, 3, 4 the outputs are 5, 9, 19, 35, 57. Choose a linear, quadratic or cubic model to try. Justify with differences.",
         "capReflection": "What adaptability move did you make when two model types seemed equally plausible?"
       }
@@ -1681,8 +1681,8 @@
         "examStatus": "assessed-on-ap-exam"
       },
       "competencyTarget": {
-        "learningObjectiveFamily": "1.14.A",
-        "essentialKnowledgeFamily": "1.14.A.*",
+        "learningObjectiveFamily": "1.14.B",
+        "essentialKnowledgeFamily": "1.14.B.*",
         "mathematicalPractices": [
           "1.A",
           "1.B",
@@ -1697,11 +1697,11 @@
       "passwaterSource": "curriculum/source/passwater/unit-1.md",
       "problemFamily": "apc_1_14",
       "dailyPhases": {
-        "warmUp": "For a percentage of doctors use F(t) = 1.06t+23.8. The data cover years 0 through 25 after 1988. Predict for 2021. Use a recorded value of 55% to compute the residual in percentage points.",
-        "topicIntroduction": "Check the prediction against the input range, units and possible outputs. One residual cannot establish stability. Compare residual patterns and seek new measurements before extrapolating.",
-        "scaffoldedExamples": "For 2021 the input is 33. The estimate F(33) = 58.78% is an extrapolation. The residual is 55−58.78 = −3.78 percentage points. This estimate is high. One comparison cannot establish the reliability of later predictions.",
-        "guidedPractice": "A cubic population model predicts a negative value in 2080. Explain what this tells you about the model for that year. Does this result alone disprove the fit within the data range?",
-        "independentPractice": "Worksheet B extension. A quadratic fitted to data from 2000 through 2020 predicts 95,000 registered voters in 2035. Classify the prediction. State one risk and one additional check before using it.",
+        "warmUp": "A model for a percentage is F(t) = 1.06t+23.8. The data cover 0 ≤ t ≤ 25. Predict at t = 30. For practice, use 54% as the observed value. Find the residual in percentage points.",
+        "topicIntroduction": "For an average cost, divide the total cost by the number of people. For concentration, divide the mass of solute by the volume of solution. Check when the denominator is positive and when the container is full. Check the prediction against the input range, units and possible outputs. One residual cannot establish stability. Compare residual patterns and seek new measurements before extrapolating.",
+        "scaffoldedExamples": "At t = 30, F(30) = 55.6% is an extrapolation. The residual is 54−55.6 = −1.6 percentage points. One comparison cannot establish reliability. For a bus rental of 120 dollars plus 3 dollars per rider, n riders pay 120+3n dollars. Each rider pays (120+3n)/n dollars. Use positive integers up to the bus capacity.",
+        "guidedPractice": "A group rents a bus for 240 dollars. Each rider pays an additional 6 dollars for admission. The bus holds 40 riders. Write a model for the average cost per rider. Give the domain. A cubic population model predicts a negative value in 2080. Explain what this tells you about the model for that year. Does this result alone disprove the fit within the data range?",
+        "independentPractice": "Lesson 1.14 Problem 4. A tank contains 40 grams of salt dissolved in 10 liters of water. The tank holds 50 liters. A solution with 3 grams of salt per liter enters the tank. No liquid leaves. Assume the volumes add. Construct a rational model for the concentration after x liters enter. State the domain and units. Check the initial and full tank concentrations. Worksheet B extension. A quadratic fitted to data from 2000 through 2020 predicts 95,000 registered voters in 2035. Classify the prediction. State one risk and one additional check before using it.",
         "exitEvidence": "A train occupancy model P(t) = 68+4t gives a percentage. Its data cover years 0 through 5. Predict for year 9. Classify and evaluate the result.",
         "capReflection": "What adaptability move did you make when evaluating whether extrapolation was reasonable?"
       }
@@ -1719,8 +1719,8 @@
         "examStatus": "assessed-on-ap-exam"
       },
       "competencyTarget": {
-        "learningObjectiveFamily": "1.14.A",
-        "essentialKnowledgeFamily": "1.14.A.*",
+        "learningObjectiveFamily": "1.14.C",
+        "essentialKnowledgeFamily": "1.14.C.*",
         "mathematicalPractices": [
           "1.A",
           "1.B",
@@ -1739,7 +1739,7 @@
         "topicIntroduction": "FRQ 2 task model full practice: given dataset, select model type, run regression, predict, state assumptions, evaluate appropriateness. Connect modeling to polynomial and rational function features from Topics 1.1-1.12. Complete FRQ-style response with all four components.",
         "scaffoldedExamples": "Compare a cubic with the quadratic candidate in the Lesson 1.13 stock example. Use days 0, 1, 13.5, 19, 26.5, 31.5, 35 and prices 87.58, 124.15, 164.61, 185.97, 152.60, 122.42, 90.98 dollars. The cubic fit is approximately −0.000909639t³−0.220752t²+8.559617t+100.426512. Use unrounded coefficients. At day 16 it gives 177.14 dollars by interpolation. At day 50 it gives −137.18 dollars by extrapolation. Reject the negative price. Check residuals before using the day 16 estimate.",
         "guidedPractice": "Use the same stock data. Fit a quadratic and compare its predictions at days 16 and 50 with the cubic estimates. Explain why a single peak cannot justify the choice of a cubic.",
-        "independentPractice": "Free-response practice. At 0, 1, 2, 3, 4 hours the heights of a test balloon are 5, 11, 15, 17, 17 meters. Choose a linear or quadratic model. Find its equation and predict at hours 2.5 and 8. State one assumption and evaluate both predictions.",
+        "independentPractice": "Lesson 1.14 Problem 3. Use F(t) = 1.06t+23.8 for the percentage of doctors who are women. The input t counts years since 1988. The data cover 0 ≤ t ≤ 25. For 2021, use a recorded value of 55%. Find the predicted percentage. Compute the residual in percentage points. Interpret the sign and evaluate the model. Free-response practice. At 0, 1, 2, 3, 4 hours the heights of a test balloon are 5, 11, 15, 17, 17 meters. Choose a linear or quadratic model. Find its equation and predict at hours 2.5 and 8. State one assumption and evaluate both predictions.",
         "exitEvidence": "A model fitted over 0 to 6 hours gives h(t) = 4+5t−t² meters above ground. Find h(7). Explain whether to use the result and why.",
         "capReflection": "What courage move did you make when writing a complete FRQ response under time pressure?"
       }
@@ -1756,8 +1756,8 @@
         "examStatus": "assessed-on-ap-exam"
       },
       "competencyTarget": {
-        "learningObjectiveFamily": "1.1.A-1.14.A",
-        "essentialKnowledgeFamily": "1.1.A.*-1.14.A.*",
+        "learningObjectiveFamily": "1.1.A-1.14.C",
+        "essentialKnowledgeFamily": "1.1.A.*-1.14.C.*",
         "mathematicalPractices": [
           "1.A",
           "1.B",
@@ -1793,8 +1793,8 @@
         "examStatus": "assessed-on-ap-exam"
       },
       "competencyTarget": {
-        "learningObjectiveFamily": "1.1.A-1.14.A",
-        "essentialKnowledgeFamily": "1.1.A.*-1.14.A.*",
+        "learningObjectiveFamily": "1.1.A-1.14.C",
+        "essentialKnowledgeFamily": "1.1.A.*-1.14.C.*",
         "mathematicalPractices": [
           "1.A",
           "1.B",

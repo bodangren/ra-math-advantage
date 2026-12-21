@@ -16,6 +16,18 @@
 - CED errata: `source/college-board/clarification-guidance.md`
 - Passwater instructional source: not available
 
+## CED Learning Objectives
+
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 4.2.A: Identify key characteristics of a parametric planar motion function that are related to position. Use **Example**. Check **Problem 1** in Independent Practice.
+
+## CED Essential Knowledge
+
+- EK 4.2.A.1: For motion in a plane, the pair (x(t), y(t)) gives the position at time t.
+- EK 4.2.A.2: Find the least and greatest values of x(t) for the horizontal limits of motion. Use y(t) for the vertical limits.
+- EK 4.2.A.3: When x(t) = 0, the point lies on the y-axis. When y(t) = 0, it lies on the x-axis. Check each time against the domain.
+
 ## Teaching notes
 
 Use the [Unit 4 class plan](../unit-4-class-period-plan.md) with the [College Board objectives](https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf#page=114). Unit 4 is outside the AP exam.

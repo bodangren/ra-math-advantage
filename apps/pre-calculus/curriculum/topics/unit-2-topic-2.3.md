@@ -18,13 +18,17 @@
 
 ## CED Learning Objectives
 
-- LO 2.3.A: Write limit statements for the end behavior of exponential functions and determine whether an exponential function is increasing or decreasing and concave up or concave down.
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 2.3.A: Identify key characteristics of exponential functions. Use **Example 2**. Check **Problem 4** in Independent Practice.
 
 ## CED Essential Knowledge
 
-- EK 2.3.A.1: The general form of an exponential function is f(x) = a(b)^x, where b > 0, a ≠ 0, and b ≠ 1. The constant a represents the initial amount and b represents the common ratio. Exponential growth occurs when a > 0 and b > 1; exponential decay occurs when a > 0 and 0 < b < 1.
-- EK 2.3.A.2: Exponential functions are always increasing or always decreasing — they never switch direction and have no relative (local) extrema. They are always concave up or always concave down — they never switch concavity and have no points of inflection.
-- EK 2.3.A.3: End behavior of exponential functions can be described using limit notation: lim_{x→±∞} a·b^x = ∞, or −∞, or 0, depending on the values of a and b.
+- EK 2.3.A.1: In f(x) = a·b^x, the initial value a is nonzero. The base b is positive and differs from 1. For a > 0, b > 1 gives growth and 0 < b < 1 gives decay.
+- EK 2.3.A.2: The domain is all real numbers. At a whole-number input n, multiply a by n factors of b.
+- EK 2.3.A.3: Equal input steps give a fixed output ratio. The graph keeps one direction and one concavity. It has no interior extrema or inflection points. On a closed interval, check the endpoints.
+- EK 2.3.A.4: A vertical shift can hide a fixed ratio. If subtracting c restores proportional change, test f(x) = a·b^x + c.
+- EK 2.3.A.5: For b > 1, a·b^x approaches 0 as x approaches −∞. It tends to +∞ or −∞ as x approaches +∞, according to the sign of a. For 0 < b < 1, exchange the two ends.
 
 ## Passwater Scaffolding Notes
 
@@ -39,14 +43,14 @@ Passwater positions exponential functions as among the most important in the rea
 
 **Example 2:** Determine increasing/decreasing and concave up/down:
 - a) f(x) = (1/3)^(4x) → Decreasing, Concave Up (0 < 1/3 < 1)
-- b) g(x) = −(2/3)^x → Decreasing (negative coefficient), Concave Down
+- b) g(x) = −(2/3)^x → Increasing and concave down. Reflection across the horizontal axis reverses the direction of decay.
 - c) h(x) = (4/3)^(2x) → Increasing, Concave Up (4/3 > 1)
 
 **Example 3:** Selected values: x: 1,6,11,16,21 → f(x): 3,5,9,17,33. Determine type.
-- First differences: 2, 4, 8, 16 (not constant — not linear). Second differences: 2, 4, 8 (not constant — not quadratic). Ratios: 5/3, 9/5, 17/9, 33/17 (not constant — not exponential). Pattern suggests none of the three.
+- The first differences are 2, 4, 8 and 16. Subtract 1 from each output to obtain 2, 4, 8, 16 and 32. A shifted exponential model is f(x) = 1 + 2·2^((x − 1)/5).
 
-**Worksheet A — Problem 11:** Sketch an exponential function where lim_{x→∞} f(x) = −∞ and lim_{x→−∞} f(x) = 0.
-- This is an exponential function with negative coefficient and base > 1: e.g., f(x) = −2^x.
+**Additional sketch.** Draw an exponential function with limit −∞ on the left and limit 0 on the right.
+- One example is f(x) = −(1/2)^x. Its graph lies below the horizontal axis and increases toward 0.
 
 **Worksheet B — Problem 6:** k exhibits exponential decay — which could be k?
 - (A) k(x) = (2/4)^(3x) = (1/2)^(3x) — Yes, decay

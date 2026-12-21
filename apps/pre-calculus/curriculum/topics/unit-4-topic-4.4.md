@@ -16,6 +16,18 @@
 - CED errata: `source/college-board/clarification-guidance.md`
 - Passwater instructional source: not available
 
+## CED Learning Objectives
+
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 4.4.A: Express motion around a circle or along a line segment parametrically. Use **Example 3**. Check **Problem 4** in Independent Practice.
+
+## CED Essential Knowledge
+
+- EK 4.4.A.1: For 0 ≤ t ≤ 2π, (cos t, sin t) traces the unit circle once counterclockwise. It starts and ends at (1, 0).
+- EK 4.4.A.2: For a circle with center (h, k) and radius r, use (h + r cos θ, k + r sin θ). Choose θ as a function of time to set the starting point, direction and speed.
+- EK 4.4.A.3: For a segment from P to Q, use P + t(Q − P) for 0 ≤ t ≤ 1. To change the travel time, adjust the component rates and the time interval together.
+
 ## Teaching notes
 
 Use the [lesson](../modules/unit-04-parameters-vectors-matrices/lesson-4-4/lesson.md) with the [class plan](../unit-4-class-period-plan.md). These tasks address the [College Board Unit 4 objectives](https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf#page=114). Unit 4 is outside the AP exam.

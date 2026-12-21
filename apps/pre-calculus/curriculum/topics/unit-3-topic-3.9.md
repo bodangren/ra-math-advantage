@@ -20,7 +20,9 @@
 
 ## CED Learning Objectives
 
-- LO 3.9.A: Construct analytical and graphical representations of the inverse of the sine, cosine, and tangent functions over a restricted domain.
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 3.9.A: Construct analytical and graphical representations of the inverse of the sine, cosine, and tangent functions over a restricted domain. Use **Example 1**. Check **Problem 1** in Independent Practice.
 
 ## CED Essential Knowledge
 

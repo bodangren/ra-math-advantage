@@ -6,8 +6,8 @@
 - Unit title: Polynomial and Rational Functions
 - AP Exam status: `assessed-on-ap-exam`
 - CED topic ID: `1.13`
-- Learning-objective family: `1.13.A`
-- Essential-knowledge family: `1.13.A.*`
+- Learning-objective families: `1.13.A`, `1.13.B`
+- Essential-knowledge families: `1.13.A.*`, `1.13.B.*`
 - Mathematical practices: `1.A`, `1.B`, `1.C`, `2.A`, `2.B`, `3.A`, `3.B`, `3.C`
 
 ## Source References
@@ -18,13 +18,26 @@
 
 ## CED Learning Objectives
 
-- LO 1.13.A: Select an appropriate function type to model a given data set, justify the selection using characteristics of the data, and articulate the assumptions and limitations of the chosen model.
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 1.13.A: Identify an appropriate function type to construct a function model for a given scenario. Use **Example 2**. Check **Problem 1** in Independent Practice.
+- LO 1.13.B: Describe assumptions and restrictions related to building a function model. Use **Example 1**. Check **Problem 1** in Independent Practice.
 
 ## CED Essential Knowledge
 
-- EK 1.13.A.1: Model selection depends on the behavior of the data: linear models fit data with approximately constant rates of change; quadratic models fit data with linearly changing rates of change; cubic and higher-degree polynomial models fit data with more complex curvature.
-- EK 1.13.A.2: Residuals (actual minus predicted values) measure how well a model fits the data. A residual plot with no pattern suggests a good model fit; a pattern in the residuals suggests the model is inappropriate.
-- EK 1.13.A.3: All models have domain restrictions and assumptions. Students must articulate what the model assumes about the context and identify when the model breaks down.
+- EK 1.13.A.1: Try a linear model when the rate of change is nearly constant.
+- EK 1.13.A.2: Try a quadratic model when the rate changes approximately linearly. Approximate symmetry about a single maximum or minimum also suggests a quadratic.
+- EK 1.13.A.3: Consider a quadratic model for area and a cubic model for volume. Check how each dimension depends on the input.
+- EK 1.13.A.4: Consider a polynomial model when the data show several real zeros or several local extrema.
+- EK 1.13.A.5: For equally spaced inputs, nearly constant nonzero differences of order n suggest a polynomial of degree n.
+- EK 1.13.A.6: A polynomial of degree at most n can fit n + 1 points with distinct inputs exactly. An exact fit alone does not justify predictions between or beyond the points.
+- EK 1.13.A.7: If the behavior changes across intervals, use a piecewise model. Assign one rule to each interval. Keep the intervals disjoint.
+- EK 1.13.B.1: State which conditions or quantities the model assumes will stay constant.
+- EK 1.13.B.2: State how the model assumes the quantities change together.
+- EK 1.13.B.3: Check the formula, the context and the observed extremes for restrictions on the domain.
+- EK 1.13.B.4: Use the formula, context and observed extremes to decide which outputs are possible. Round only when the situation requires it.
+
+Subtract each prediction from the observed value to find the residual. Look for patterns and check the size of the errors. A plot without a pattern alone cannot establish a good fit.
 
 ## Passwater Scaffolding Notes
 
@@ -38,12 +51,12 @@
 
 ## Guided Practice
 
-- Example 1: t (age in weeks): 4, 5, 6, 8, 12 → W(t) (weight in kg): 4.2, 4.4, 4.8, 5.1, 5.7.
-  - a) Linear regression model equation.
-  - b) Predicted weight at 10 weeks.
-  - c) A sixth baby weighs 5.3 kg. What is the age? (Use the model to solve for t.)
-- Example 2: Using the model from Example 1, "What is the residual for the baby that is 5 weeks old? Interpret." W(5)_predicted − W(5)_actual. Interpretation: "The model overestimates/underestimates the weight by ___ kg."
-- Example 3: "A baby that was 7.5 weeks old had a residual of −0.7 kg. What was the actual weight?" Actual = Predicted + Residual.
+- Example 1. The ages in weeks are 4, 5, 6, 8 and 12. The weights in kilograms are 4.2, 4.4, 4.8, 5.1 and 5.7.
+  - The least squares line is W(t) = 0.185t + 3.545.
+  - At 10 weeks, the model predicts 5.395 kg. This is interpolation because 10 lies between 4 and 12.
+  - For a weight of 5.3 kg, solve 0.185t + 3.545 = 5.3. The estimated age is 9.49 weeks.
+- Example 2. The model predicts 4.47 kg at 5 weeks. The residual is 4.4 − 4.47 = −0.07 kg. The model overestimates the weight by 0.07 kg.
+- Example 3. At 7.5 weeks, the model predicts 4.9325 kg. With a residual of −0.7 kg, the actual weight is 4.2325 kg.
 - Example 5: x: 0, 0.4, 0.9, 1.2, 1.7, 2.2, 2.9, 3.4 → y: 5, 10.6, 15.4, 17.1, 18.0, 16.5, 10.2, 2.8.
   - a) Which function type best models? Data rises then falls — suggests quadratic or cubic. Explain using rate-of-change pattern.
   - b) Write the regression model equation.

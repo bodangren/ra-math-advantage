@@ -18,19 +18,24 @@
 
 ## CED Learning Objectives
 
-- LO 2.12.A: Expand and condense logarithmic expressions using properties of logarithms, identify equivalent logarithmic expressions, and understand the relationship between horizontal dilations and vertical translations for logarithmic functions.
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 2.12.A: Rewrite logarithmic expressions in equivalent forms. Use **Example 1**. Check **Problem 1** in Independent Practice.
 
 ## CED Essential Knowledge
 
-- EK 12.A.1: Since logarithmic expressions can be written in exponential form, exponent properties translate to log properties: Product Property log_b(xy) = log_b(x) + log_b(y), Quotient Property log_b(x/y) = log_b(x) − log_b(y), Power Property log_b(x^n) = n · log_b(x).
-- EK 12.A.2: Change of Base: log_a(x) = log_b(x) / log_b(a), where a > 0 and a ≠ 1. This shows all logarithmic functions are vertical dilations of each other.
-- EK 12.A.3: A horizontal dilation of a log function is equivalent to a vertical translation: log(cx) = log(c) + log(x). This is analogous to the exponential function property from Topic 2.4.
+- EK 2.12.A.1: For positive inputs, log_b(xy) = log_b(x) + log_b(y). Thus scaling x by a positive k shifts the graph vertically by log_b(k). For a quotient, subtract log_b(y) from log_b(x).
+- EK 2.12.A.2: For x > 0, log_b(x^n) = n·log_b(x). Raising the input to a power scales the output. For x ≠ 0, use log_b(x²) = 2·log_b(|x|).
+- EK 2.12.A.3: For x > 0 and positive bases a and b different from 1, log_b(x) = log_a(x)/log_a(b). Changing the base multiplies the output by a constant.
+- EK 2.12.A.4: The natural logarithm ln(x) is log_e(x), where e is approximately 2.718.
 
 ## Passwater Scaffolding Notes
 
 Passwater derives log properties from exponent properties, since log expressions can be written in exponential form. Scaffolding: (1) condense sums/differences of logs into single expressions using product, quotient, and power properties, (2) identify equivalent forms in MC (e.g., which is equivalent to log₃(x²/y)?), (3) show that horizontal dilation ↔ vertical translation for logs: log(6x) = log(6) + log(x) = g(x) + log(6), so k = log 6, (4) show all log bases are vertical dilations of each other using change of base. Key misconceptions: log(a + b) ≠ log(a) + log(b) — you can only split products, not sums; log(x²) = 2 log(x), NOT (log x)².
 
 ## Guided Practice
+
+Use positive variables in Examples 1 through 5. Keep all original domain restrictions when combining logarithms.
 
 **Example 1:** Condense to single logarithm:
 - a) log₄(x) + log₄(y) = log₄(xy)

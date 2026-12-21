@@ -6,8 +6,8 @@
 - Unit title: Polynomial and Rational Functions
 - AP Exam status: `assessed-on-ap-exam`
 - CED topic ID: `1.5`
-- Learning-objective family: `1.5.A`
-- Essential-knowledge family: `1.5.A.*`
+- Learning-objective families: `1.5.A`, `1.5.B`
+- Essential-knowledge families: `1.5.A.*`, `1.5.B.*`
 - Mathematical practices: `1.A`, `1.B`, `1.C`, `2.A`, `2.B`, `3.A`, `3.B`, `3.C`
 
 ## Source References
@@ -18,14 +18,21 @@
 
 ## CED Learning Objectives
 
-- LO 1.5.A: Determine the zeros and the multiplicities of polynomial functions and relate the multiplicity of a zero to the graph of the function.
-- LO 1.5.B. Determine whether a polynomial function is even, odd or neither.
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 1.5.A: Identify key characteristics of a polynomial function related to its zeros when suitable factorizations are available or with technology. Use **Example 1**. Check **Problem 1** in Independent Practice.
+- LO 1.5.B: Determine if a polynomial function is even or odd. Use **Example 4**. Check **Problem 4** in Independent Practice.
 
 ## CED Essential Knowledge
 
-- EK 1.5.A.1: Given a polynomial function p(x), if p(a) = 0, then a is a zero or root of p(x). If a is real, then (x − a) is a linear factor of p(x).
-- EK 1.5.A.2: The multiplicity of a zero is the power of its corresponding factor. A graph is tangent to the x-axis at zeros of even multiplicity and crosses the x-axis at zeros of odd multiplicity.
-- EK 1.5.A.3: The Fundamental Theorem of Algebra states that a polynomial of degree n has exactly n complex zeros when counting multiplicities. Complex zeros of polynomials with real coefficients come in conjugate pairs.
+- EK 1.5.A.1: A complex number a is a zero of p if p(a) = 0. It is a root of the equation p(x) = 0. For real a, this holds exactly when x − a is a factor.
+- EK 1.5.A.2: The number of copies of x − a in the complete factorization gives the multiplicity of a. By the Fundamental Theorem of Algebra, a polynomial of degree n has n complex zeros when counted with multiplicity.
+- EK 1.5.A.3: Each real zero a gives an x-intercept at (a,0). Use the real zeros to divide the number line into intervals for a polynomial inequality.
+- EK 1.5.A.4: For a polynomial with real coefficients, each nonreal zero a + bi has a conjugate zero a − bi of the same multiplicity.
+- EK 1.5.A.5: Near a real zero of even multiplicity, the outputs have the same sign on both sides. The graph touches the x-axis and turns. At an odd multiplicity the graph crosses the axis.
+- EK 1.5.A.6: Use equal input steps for successive differences. For a nonconstant polynomial of degree n, the first constant row of differences is row n. A short sample alone cannot prove the degree.
+- EK 1.5.B.1: An even function satisfies f(−x) = f(x) for all inputs and has symmetry across the y-axis. A nonzero monomial of even degree is even.
+- EK 1.5.B.2: An odd function satisfies f(−x) = −f(x) for all inputs and has symmetry about the origin. A nonzero monomial of odd degree is odd.
 
 ## Passwater Scaffolding Notes
 

@@ -12,12 +12,22 @@ The original figures control graph shape and point labels. Use the repaired acce
 
 ## CED objectives
 
-- Learning Objective (LO) 1.1.A: Describe how the input and output values of a function vary together by comparing function values.
-- LO 1.1.B: Construct a graph representing two quantities that vary with respect to each other in a contextual scenario.
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
 
-Essential Knowledge (EK) 1.1.A.1 defines functions, domain, range, and input and output variables. EK 1.1.A.2 permits graphical, numerical, analytical, and verbal function rules. EK 1.1.A.3 and 1.1.A.4 define increasing and decreasing behavior.
+- Learning Objective (LO) 1.1.A: Describe how the input and output values of a function vary together by comparing function values. Use **Authored worked example A**. Check **Problem 2** in Independent Practice.
+- LO 1.1.B: Construct a graph representing two quantities that vary with respect to each other in a contextual scenario. Use **Authored worked example C**. Check **Problem 4** in Independent Practice.
 
-EK 1.1.B.3 and 1.1.B.4 link change in rate to concavity. EK 1.1.B.5 links zeros to intersections with the horizontal axis.
+## CED Essential Knowledge
+
+- EK 1.1.A.1: A function assigns one output to each input. The domain contains all allowed inputs. The range contains all resulting outputs. The input variable is independent. The output variable is dependent. Equal functions have the same domain and agree at every input.
+- EK 1.1.A.2: Use a graph, table, formula or description to show how the quantities change together. The image of an input is its output. The preimage of an output contains all inputs that give that output.
+- EK 1.1.A.3: A function increases strictly on an interval if f(a) < f(b) for every pair of inputs a < b in that interval.
+- EK 1.1.A.4: A function decreases strictly on an interval if f(a) > f(b) for every pair of inputs a < b in that interval.
+- EK 1.1.B.1: Each point on the graph pairs an input with its output. Read the points from left to right to track the change.
+- EK 1.1.B.2: Use a description of two changing quantities to draw a graph. Label the axes and mark each change in behavior.
+- EK 1.1.B.3: An increasing rate of change gives a graph that is concave up.
+- EK 1.1.B.4: A decreasing rate of change gives a graph that is concave down.
+- EK 1.1.B.5: A zero is an input with output zero. Its point on the graph lies on the horizontal axis.
 
 The CED treats Topic 1.1 as introductory. It does not require immediate proficiency during these instructional days.
 

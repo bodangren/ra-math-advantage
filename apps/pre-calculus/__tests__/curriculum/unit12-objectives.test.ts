@@ -107,3 +107,36 @@ it.each(["1.11", "1.14", "2.1", "2.13", "2.15", "3.8", "3.10", "3.12", "3.14"])(
     }
   },
 );
+
+it("distinguishes the fitted percentage line from the supplied model and checks both residuals", () => {
+  const guide = read("curriculum/topics/unit-1-topic-1.14.md");
+  const years = [0, 4, 7, 13, 17, 22, 25];
+  const values = [23, 28, 30.5, 36, 42, 47, 50];
+  const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
+  const slope = mean(years.map((x, i) => (x - mean(years)) * (values[i] - mean(values)))) /
+    mean(years.map((x) => (x - mean(years)) ** 2));
+  const prediction = mean(values) + slope * (33 - mean(years));
+  const review = guide.split("## Lesson answers")[0];
+  expect(review).toContain(prediction.toFixed(2));
+  expect(review).toContain((55 - prediction).toFixed(2).replace("-", "−"));
+  expect(review).not.toContain("The model underestimates.");
+  expect(guide).toContain("55-58.78=-3.78");
+});
+
+it("divides by each input step and subtracts the fitted value from the observation", () => {
+  const rates = read("curriculum/topics/unit-1-topic-1.3.md");
+  expect(rates).toContain("1/1 = 3/3 = 5/5 = 1");
+  expect(rates).toContain("g(x) = x − 1");
+  expect(rates).not.toContain("can't determine from unequal intervals");
+  const inputs = [4, 5, 6, 8, 12];
+  const weights = [4.2, 4.4, 4.8, 5.1, 5.7];
+  const residuals = weights.map((weight, i) => weight - (0.185 * inputs[i] + 3.545));
+  expect(residuals.reduce((sum, r) => sum + r, 0)).toBeCloseTo(0);
+  expect(residuals.reduce((sum, r, i) => sum + r * inputs[i], 0)).toBeCloseTo(0);
+  for (const number of [13, 14]) {
+    const guide = read("curriculum/topics/unit-1-topic-1." + number + ".md");
+    expect(guide).toContain("0.185t + 3.545");
+    expect(guide).toContain("4.4 − 4.47 = −0.07 kg");
+    expect(guide).not.toContain("W(5)_predicted − W(5)_actual");
+  }
+});

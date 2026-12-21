@@ -18,13 +18,18 @@
 
 ## CED Learning Objectives
 
-- LO 3.6.A: Write equations for sinusoidal functions using transformations. Identify the parameters a, b, c, d in h(t) = a sin(bt + c) + d from graphs and contextual information.
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 3.6.A: Identify the amplitude, vertical shift, period, and phase shift of a sinusoidal function. Use **Example 2**. Check **Problem 1** in Independent Practice.
 
 ## CED Essential Knowledge
 
-- EK 3.6.A.1: A vertical dilation by |a| corresponds to the amplitude. A vertical translation of d units gives the midline. A horizontal dilation by 1/b gives the period P = 2π/|b|.
-- EK 3.6.A.2: A horizontal translation of a sinusoidal function is called a phase shift. The graph of g(x) = sin(x + c) is a phase shift of sin x by −c units.
-- EK 3.6.A.3: The general sinusoidal form h(t) = a sin(bt + c) + d (or equivalently with cosine) captures all four transformations: vertical dilation, horizontal dilation, horizontal translation (phase shift), and vertical translation.
+- EK 3.6.A.1: Use a sin(bt + c) + d or a cos(bt + c) + d with a ≠ 0 and b ≠ 0. A shift of π/2 relates the two parent functions.
+- EK 3.6.A.2: Adding d to the output moves the graph vertically. The new midline is y = d.
+- EK 3.6.A.3: Replacing t with t + c shifts the graph horizontally by −c.
+- EK 3.6.A.4: Multiplication by a changes the vertical scale by |a|. A negative a also reflects the parent graph across the horizontal axis.
+- EK 3.6.A.5: Replacing t with bt changes the horizontal scale by 1/|b|. A negative b also reflects the graph across the vertical axis.
+- EK 3.6.A.6: In the combined form, the amplitude is |a|, the period is 2π/|b| and the midline is y = d. Factor b from bt + c to find the phase shift −c/b.
 
 ## Passwater Scaffolding Notes
 
@@ -33,24 +38,24 @@ Passwater connects transformations from Unit 1 directly: "The midline of a sinus
 The general form f(θ) = a sin(bθ) + d or k(θ) = a cos(bθ) + d is introduced with three properties:
 1. Vertical dilation by |a| (amplitude = |a|)
 2. Vertical translation of d units (midline = d)
-3. Horizontal dilation by 1/b (period = 2π/b)
+3. Use the horizontal scale 1/|b|. The period is 2π/|b|. Reflect across the vertical axis if b < 0.
 
-Phase shift is added separately: "A horizontal translation of a sinusoidal function is called a **phase shift**." "The graph of g(x) = sin(x + c) is a phase shift of sin x by −c units." The full form h(t) = a sin(bt + c) + d includes all constants.
+For h(t) = a sin(bt + c) + d, write bt + c as b(t + c/b). The phase shift is −c/b. Check the starting height and the direction of change.
 
 Scaffolding moves: find a, b, d from a labeled graph (Example 1) → write expression from graph (Example 2) → multiple choice on period/amplitude (Examples 3–4) → match graph to equation (Examples 5–7) → find all four constants from five labeled points (Example 8: F(2,16), G(5,11), J(8,6), K(11,11), P(14,16)). The five-point method is the capstone skill: a = (max − min)/2, d = (max + min)/2, period from horizontal span, c from phase offset.
 
 ## Guided Practice
 
-**Example 1:** Graph of sinusoidal h with amplitude, midline, period labeled. h(θ) = a sin(bθ) + d. Students read a from amplitude, b from period (b = 2π/P), d from midline.
+**Example 1:** Use h(θ) = a sin(bθ) + d with b > 0. Read |a| from the amplitude and d from the midline. Set b = 2π/P for period P. Check the direction at θ = 0 to choose the sign of a.
 
 **Example 4:** "k has a maximum at (0, 6). Next minimum at (π/2, −4). Which could be k(x)?" a = (6 − (−4))/2 = 5, d = (6 + (−4))/2 = 1, period = 2(π/2 − 0) = π, b = 2π/π = 2. Answer: k(x) = 5 cos(2x) + 1.
 
 **Example 5:** f(θ) = 3 sin(2θ) − 1. Which graph matches? Students identify amplitude 3, period π, midline −1.
 
-**Example 8:** Five points: F(2, 16), G(5, 11), J(8, 6), K(11, 11), P(14, 16). h(t) = a sin(bt + c) + d.
+**Example 8:** F(2, 16), G(5, 11), J(8, 6), K(11, 11) and P(14, 16) are consecutive quarter-cycle points. F and P are successive maxima.
 - a = (16 − 6)/2 = 5, d = (16 + 6)/2 = 11
-- Period = 2(11 − 2) = 18, b = 2π/18 = π/9
-- F is at t = 2 (max of sine), so phase: sin(π/9 · 2 + c) = 1 → 2π/9 + c = π/2 → c = 5π/18
+- The period is 14 − 2 = 12. Thus b = 2π/12 = π/6.
+- At t = 2, choose 2π/6 + c = π/2. This gives c = π/6. The model h(t) = 5 sin(πt/6 + π/6) + 11 gives 16, 11, 6, 11, 16 in order.
 
 ## Independent Practice Description
 

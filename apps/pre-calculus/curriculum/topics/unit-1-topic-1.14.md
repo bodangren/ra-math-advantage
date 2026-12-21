@@ -6,8 +6,8 @@
 - Unit title: Polynomial and Rational Functions
 - AP Exam status: `assessed-on-ap-exam`
 - CED topic ID: `1.14`
-- Learning-objective family: `1.14.A`
-- Essential-knowledge family: `1.14.A.*`
+- Learning-objective families: `1.14.A`, `1.14.B`, `1.14.C`
+- Essential-knowledge families: `1.14.A.*`, `1.14.B.*`, `1.14.C.*`
 - Mathematical practices: `1.A`, `1.B`, `1.C`, `2.A`, `2.B`, `3.A`, `3.B`, `3.C`
 
 ## Source References
@@ -18,14 +18,22 @@
 
 ## CED Learning Objectives
 
-- LO 1.14.A: Construct a function model from real-world data, use it to make predictions, and evaluate the appropriateness of the model for interpolation and extrapolation within and beyond the data's domain.
-- LO 1.14.B. Construct a rational function model from a context.
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 1.14.A: Construct a linear, quadratic, cubic, quartic, polynomial of degree n, or related piecewise-defined function model. Use **Example 5**. Check **Problem 5** in Independent Practice.
+- LO 1.14.B: Construct a rational function model based on a context. Use **Example 4**. Check **Problem 4** in Independent Practice.
+- LO 1.14.C: Apply a function model to answer questions about a data set or contextual scenario. Use **Example 3**. Check **Problem 3** in Independent Practice.
 
 ## CED Essential Knowledge
 
-- EK 1.14.A.1: A regression model can be constructed from a data set using technology. The model's equation can be used to predict output values for input values within the range of the data (interpolation) and beyond it (extrapolation).
-- EK 1.14.A.2: Extrapolation beyond the data's domain carries risk because the model may not continue to behave as the real-world situation does. Students must assess whether the model's long-term behavior (end behavior) is consistent with the context.
-- EK 1.14.A.3: The residual plot reveals whether a model captures the data's pattern. A random scatter in the residual plot indicates a good fit; systematic patterns indicate a poor fit or a better model type.
+- EK 1.14.A.1: Use restrictions from the mathematics or the situation to construct a model. For example, use known values to find coefficients.
+- EK 1.14.A.2: Transform a parent function to match the features of the data or situation.
+- EK 1.14.A.3: Use technology to fit a linear, quadratic, cubic or quartic regression model. Check the fit before using the equation.
+- EK 1.14.A.4: A piecewise model can combine different methods. Choose a rule for each interval and check the boundaries.
+- EK 1.14.B.1: A rational model can describe inverse variation. For example, if force varies inversely with the square of distance, use F(d) = k/d² for d > 0.
+- EK 1.14.C.1: Use the model to answer questions and predict values. Interpret rates, average rates and changes in rates. Use the units from the situation.
+
+Interpolation uses inputs within the observed interval. Extrapolation uses inputs outside it. Check the residuals and the long-term behavior of the model. A small error within the interval does not guarantee a reliable prediction beyond it.
 
 ## Passwater Scaffolding Notes
 
@@ -33,17 +41,17 @@
 - Key vocabulary (fill-in-the-blank): Interpolation, extrapolation, regression equation, prediction, model appropriateness, domain restriction.
 - Passwater's approach: Every regression problem includes four components: (1) select and justify model type, (2) write the regression equation, (3) use the model to predict or interpret, (4) assess extrapolation reliability.
 - Cubic regression emphasis: Problems 3 and 4 use cubic regression with explicit extrapolation warnings. "Is the cubic model useful for long-term prediction? Explain." Answer: "No, because cubic functions have end behavior of ±∞, which is unrealistic for most real-world quantities."
-- Linear regression context: Problem 5 (UK doctors) demonstrates a case where extrapolation is reasonable because the trend is approximately linear and the prediction falls within a reasonable range.
+- Linear regression context: For Problem 5, ask whether the linear trend can continue. A percentage must stay between 0 and 100. A value inside that range does not guarantee an accurate prediction.
 - Scaffolding sequence: (1) Build the regression model from data, (2) use it for interpolation (predict within the data range), (3) use it for extrapolation (predict beyond the data range), (4) critically evaluate whether the extrapolation is reasonable.
 
 ## Guided Practice
 
-- Example 1 (baby weight): t: 4, 5, 6, 8, 12 → W(t): 4.2, 4.4, 4.8, 5.1, 5.7.
-  - a) Linear regression: W(t) = 0.186t + 3.487.
-  - b) Predicted weight at 10 weeks: W(10) = 0.186(10) + 3.487 = 5.347 kg. (Interpolation — 10 is within [4, 12].)
-  - c) A sixth baby weighs 5.3 kg. Age: 5.3 = 0.186t + 3.487 → t ≈ 9.7 weeks.
-- Example 2: Residual for the 5-week-old baby: W(5)_actual = 4.4, W(5)_predicted = 0.186(5) + 3.487 = 4.417. Residual = 4.4 − 4.417 = −0.017 kg. "The model slightly overestimates the weight."
-- Example 3: Baby at 7.5 weeks with residual of −0.7 kg: Predicted = 0.186(7.5) + 3.487 = 4.882. Actual = 4.882 + (−0.7) = 4.182 kg.
+- Example 1. The ages in weeks are 4, 5, 6, 8 and 12. The weights in kilograms are 4.2, 4.4, 4.8, 5.1 and 5.7.
+  - The least squares line is W(t) = 0.185t + 3.545.
+  - At 10 weeks, the model predicts 5.395 kg. This is interpolation because 10 lies between 4 and 12.
+  - For a weight of 5.3 kg, solve 0.185t + 3.545 = 5.3. The estimated age is 9.49 weeks.
+- Example 2. The model predicts 4.47 kg at 5 weeks. The residual is 4.4 − 4.47 = −0.07 kg. The model overestimates the weight by 0.07 kg.
+- Example 3. At 7.5 weeks, the model predicts 4.9325 kg. With a residual of −0.7 kg, the actual weight is 4.2325 kg.
 - Problem 3 (Federal Funds Rate): t: 0, 1, 2, 3, 5 → R(t): 1.5, 2.5, 1.9, 0.5, 4.5.
   - a) Cubic regression: R(t) = at³ + bt² + ct + d.
   - b) Predicted rate for 2026 (t = 8): extrapolation.
@@ -51,11 +59,10 @@
 - Problem 4 (Natural gas): t: 0, 10, 22, 30, 37 → N(t): 12.4, 21.8, 20.4, 19.3, 22.6.
   - a) Cubic regression function.
   - b) Predicted consumption for 1967 (t = 7): interpolation.
-- Problem 5 (UK female doctors): t: 0, 4, 7, 13, 17, 22, 25 → F(t): 23, 28, 30.5, 36, 42, 47, 50.
-  - a) Linear regression is appropriate (approximately constant rate of change).
-  - b) Linear regression model.
-  - c) Predicted percentage for 2021 (t = 33): extrapolation — reasonable because linear trend continues.
-  - d) Actual was 55%. Residual = 55 − predicted. "The model underestimates."
+- **After Independent Practice.** Compare the line from the worksheet with the model in the lesson. The worksheet uses years 0, 4, 7, 13, 17, 22 and 25. The percentages are 23, 28, 30.5, 36, 42, 47 and 50.
+  - The fitted line is approximately F(t) = 1.0784t + 23.0859. At t = 33, it predicts 58.67%. This input is outside the data interval.
+  - The actual percentage is 55%. The residual is approximately −3.67 percentage points. The fitted line overestimates the percentage.
+  - Lesson 1.14, Problem 3 gives a different line. Use that line for the lesson. Both predictions are too high.
 
 ## Independent Practice Description
 

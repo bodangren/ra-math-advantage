@@ -1360,6 +1360,83 @@ test("match IM2 school objectives to the revised Worked phases without adding sk
   );
 });
 
+for (const unit of [1, 2, 3, 4]) {
+  const root = new URL("../../../apps/pre-calculus/curriculum/", import.meta.url);
+  const report = new URL("../../../outputs/hs-curriculum-review.html", import.meta.url);
+  const { objectives } = JSON.parse(
+    readFileSync(report, "utf8").split('<script id="data" type="application/json">')[1].split("</script>")[0],
+  );
+  const rows = objectives.filter((row) => row.Objective.startsWith("APPC-" + unit + "."));
+  const read = (path) => readFileSync(new URL(path, root), "utf8");
+
+  test("check AP teacher guide objectives in Unit " + unit, () => {
+    for (const topic of new Set(rows.map((row) => row.Objective.slice(5, -2)))) {
+      const guide = read("topics/unit-" + unit + "-topic-" + topic + ".md");
+      const expected = rows.filter((row) => row.Objective.slice(5, -2) === topic);
+      const ids = expected.map((row) => row.Objective.slice(5));
+      const statements = guide.split(/^## CED (?:Learning Objectives|objectives)$/m)[1]?.split("\n## ")[0];
+      assert.ok(statements, topic);
+      const entries = [...statements.matchAll(/^- (?:Learning Objective \(LO\)|LO) (\d+\.\d+\.[A-Z]): (.+)$/gm)];
+      assert.deepEqual(entries.map((entry) => entry[1]), ids, topic);
+      for (const [index, entry] of entries.entries()) {
+        const objective = expected[index];
+        assert.ok(entry[2].startsWith(objective["Objective text"]), entry[1]);
+        assert.ok(entry[2].includes("Use **" + objective["Classroom example"] + "**."), entry[1]);
+        assert.ok(entry[2].includes("Check **" + objective["Independent problem"] + "** in Independent Practice."), entry[1]);
+      }
+      if (topic === "1.1") continue;
+      for (const line of ["Learning-objective", "Essential-knowledge"]) {
+        const header = guide.split("\n").find((text) => text.startsWith("- " + line + " famil"));
+        const suffix = line === "Essential-knowledge" ? ".*" : "";
+        assert.deepEqual([...header.matchAll(/`([^`]+)`/g)].map((m) => m[1]), ids.map((id) => id + suffix), topic);
+      }
+    }
+  });
+
+  test("check AP essential knowledge codes in Unit " + unit, () => {
+    // Course and Exam Description, Fall 2026. Counts follow objective letters within each topic.
+    const counts = [
+      [[4, 5], [3, 3], [3, 3], [5], [6, 2], [3], [6], [2], [2], [2], [3, 2, 1], [6], [7, 4], [4, 1, 1]],
+      [[3, 3], [5, 3], [5], [4], [6, 3], [2, 2], [4, 3, 3], [2, 5], [3], [5], [4], [4], [3, 2], [6], [2, 2]],
+      [[2, 3], [5], [2], [4], [6], [6], [5], [2, 3, 5], [3], [3], [5], [2, 4, 2], [4], [3], [5]],
+      [[5], [3], [4], [3], [3, 2], [3], [2, 3], [4, 3, 2, 2], [2], [2], [4, 3], [5], [4, 2, 2], [1, 3]],
+    ][unit - 1];
+    for (const [index, families] of counts.entries()) {
+      const topic = unit + "." + (index + 1);
+      const guide = read("topics/unit-" + unit + "-topic-" + topic + ".md");
+      const section = guide.split("## CED Essential Knowledge")[1]?.split("\n## ")[0];
+      assert.ok(section, topic);
+      const expected = families.flatMap((size, letter) =>
+        Array.from({ length: size }, (_, i) => topic + "." + "ABCD"[letter] + "." + (i + 1)),
+      );
+      const labels = [...section.matchAll(/^- EK ([\w.]+)[.:] .{15,}$/gm)].map((match) => match[1]);
+      assert.deepEqual(labels, expected, topic);
+    }
+  });
+
+  test("check AP scheduled objective work in Unit " + unit, () => {
+    const { periods } = JSON.parse(read("implementation/class-period-packages/unit-" + unit + ".json"));
+    const plan = read("unit-" + unit + "-class-period-plan.md").split("\n");
+    const scheduled = new Set();
+    for (const day of periods) {
+      const topic = day.cedTopic?.id;
+      if (!/^\d+\.\d+$/.test(topic)) continue;
+      const target = day.competencyTarget;
+      const id = target.learningObjectiveFamily;
+      assert.ok(id.startsWith(topic + "."), day.periodId);
+      assert.equal(target.essentialKnowledgeFamily, id + ".*", day.periodId);
+      const row = plan.find((line) => line.startsWith("| " + day.period + " |"));
+      const work = day.dailyPhases.independentPractice;
+      assert.ok(work?.trim(), day.periodId);
+      for (const code of [id, ...(work.match(/\b\d+\.\d+\.[A-Z]\b/g) ?? [])]) {
+        assert.ok(row?.includes(code), day.periodId + " " + code);
+        scheduled.add(code);
+      }
+    }
+    assert.deepEqual([...scheduled].sort(), rows.map((row) => row.Objective.slice(5)).sort());
+  });
+}
+
 test("check AP examples, separate evidence and teacher keys across the four units", async (t) => {
   const url = new URL("../../../outputs/hs-curriculum-review.html", import.meta.url);
   const data = JSON.parse(

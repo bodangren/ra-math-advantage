@@ -6,8 +6,8 @@
 - Unit title: Trigonometric and Polar Functions
 - AP Exam status: `assessed-on-ap-exam`
 - CED topic ID: `3.12`
-- Learning-objective family: `3.12.A`
-- Essential-knowledge family: `3.12.A.*`
+- Learning-objective families: `3.12.A`, `3.12.B`, `3.12.C`
+- Essential-knowledge families: `3.12.A.*`, `3.12.B.*`, `3.12.C.*`
 - Mathematical practices: `1.A`, `1.B`, `1.C`, `2.A`, `2.B`, `3.A`, `3.B`, `3.C`
 
 ## Source References
@@ -18,18 +18,28 @@
 
 ## CED Learning Objectives
 
-- LO 3.12.A: Use trigonometric identities — including reciprocal, Pythagorean, sum/difference, and double angle — to rewrite expressions in equivalent forms.
-- LO 3.12.C. Solve equations with equivalent trigonometric expressions. Check each candidate in the original equation. See the [equation objective](https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf#page=104).
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 3.12.A: Rewrite trigonometric expressions in equivalent forms with the Pythagorean identity. Use **Example 4**. Check **Problem 2** in Independent Practice.
+- LO 3.12.B: Rewrite trigonometric expressions in equivalent forms with sine and cosine sum identities. Use **Example 6**. Check **Problem 5** in Independent Practice.
+- LO 3.12.C: Solve equations using equivalent analytic representations of trigonometric functions. Use **Example 5**. Check **Problem 4** in Independent Practice.
+
+See the [equation objective](https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf#page=104).
 
 ## CED Essential Knowledge
 
-- EK 3.12.A.1. Apply reciprocal identities only on the common domain of both expressions. Use cot x = cos x / sin x when sin x ≠ 0. The expression 1/tan x also requires cos x ≠ 0.
-- EK 3.12.A.2: Pythagorean identities: sin²θ + cos²θ = 1. Dividing by cos²θ gives 1 + tan²θ = sec²θ. Dividing by sin²θ gives 1 + cot²θ = csc²θ.
-- EK 3.12.A.3. For −1 ≤ x ≤ 1, arcsin x + arccos x = π/2.
-- EK 3.12.A.4: Sum/difference identities: sin(α ± β) = sin α cos β ± cos α sin β. cos(α ± β) = cos α cos β ∓ sin α sin β.
-- EK 3.12.A.5: Double angle identities: sin(2θ) = 2 sin θ cos θ. cos(2θ) = cos²θ − sin²θ = 1 − 2 sin²θ = 2 cos²θ − 1.
+- EK 3.12.A.1: Apply the Pythagorean theorem to a point on the unit circle. Its coordinates give cos² θ + sin² θ = 1.
+- EK 3.12.A.2: Divide by cos² θ to get 1 + tan² θ = sec² θ. Divide by sin² θ to get 1 + cot² θ = csc² θ. Each divisor must be nonzero.
+- EK 3.12.B.1: Use sin(α + β) = sin α cos β + cos α sin β.
+- EK 3.12.B.2: Use cos(α + β) = cos α cos β − sin α sin β.
+- EK 3.12.B.3: Replace β with −β for difference identities. Set β = α for double angles. For example, sin(2α) = 2 sin α cos α.
+- EK 3.12.B.4: Verify a new identity by transforming one side into the other. Retain the common domain at each step.
+- EK 3.12.C.1: Choose an equivalent form that shows a useful feature. For example, rewrite cos(2θ) as 1 − 2 sin² θ to use one trigonometric function.
+- EK 3.12.C.2: Use equivalent forms to solve equations and inequalities. Check solutions against the original restrictions.
 
 ## Passwater Scaffolding Notes
+
+For −1 ≤ x ≤ 1, arcsin x + arccos x = π/2.
 
 Passwater dedicates two sets of notes (8 total pages) to this topic, reflecting its depth. The first set covers reciprocal identities and the Pythagorean identity: "This identity is pretty remarkable: for any angle, the square of the sine of the angle plus the square of the cosine of the angle always equals 1." The derived forms 1 + tan²θ = sec²θ and 1 + cot²θ = csc²θ are obtained by dividing by cos²θ and sin²θ respectively.
 
@@ -43,13 +53,13 @@ Scaffolding moves: reciprocal substitution → Pythagorean identity application 
 
 ## Guided Practice
 
-**Example 1:** f(x) = tan x · csc x. Rewrite as fraction involving powers of cos x. tan x · csc x = (sin x/cos x)(1/sin x) = 1/cos x = sec x = 1/cos¹x.
+**Example 1:** Require sin x ≠ 0 and cos x ≠ 0 in the original product tan x · csc x. On that domain, (sin x / cos x)(1 / sin x) = 1 / cos x. Keep both restrictions after cancellation.
 
 **Example 2:** Which is equivalent to 2 sin(π/14) cos(π/14)? By double angle: 2 sin θ cos θ = sin(2θ). Answer: sin(π/7).
 
 **Example 3:** k(x) = 4 cos(2x). Equivalent form? Options: 8 sin x cos x (that's 4 sin(2x) — no), 4 − 8 sin²x (using cos(2x) = 1 − 2 sin²x, so 4(1 − 2 sin²x) = 4 − 8 sin²x — yes), 8 cos²x − 4 (using 2 cos²x − 1: 4(2 cos²x − 1) = 8 cos²x − 4 — yes).
 
-**Example 4:** cos(π/8) cos(π/16) − sin(π/8) sin(π/16) = cos(π/8 + π/16) = cos(3π/16). But the options show cos(π/16) — this uses the difference form: cos(π/8) cos(π/16) + sin(π/8) sin(π/16) = cos(π/16). The minus sign gives cos(π/8 − π/16) = cos(π/16).
+**Example 4:** Start with cos(π/6) cos(π/12) − sin(π/6) sin(π/12). The minus sign gives cos(π/6 + π/12) = cos(π/4). A plus sign between the products gives cos(π/6 − π/12) = cos(π/12). Keep the angles in Problem 3 for independent work.
 
 **Example 8:** P(−5, 11) and Q(2, 5) on circles. Find: a) cos(2α) = 1 − 2 sin²α where sin α = 11/√146. b) sin(α + β). c) cos(α − β).
 

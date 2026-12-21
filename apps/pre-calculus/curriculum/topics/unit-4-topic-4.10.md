@@ -16,6 +16,17 @@
 - CED errata: `source/college-board/clarification-guidance.md`
 - Passwater instructional source: not available
 
+## CED Learning Objectives
+
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 4.10.A: Determine the product of two matrices. Use **Example 2**. Check **Problem 2** in Independent Practice.
+
+## CED Essential Knowledge
+
+- EK 4.10.A.1: A matrix of size n × m has n rows and m columns. Give the row number before the column number.
+- EK 4.10.A.2: To form AB, the number of columns in A must equal the number of rows in B. For entry (i, j), take the dot product of row i of A and column j of B.
+
 ## Teaching notes
 
 Use the [lesson](../modules/unit-04-parameters-vectors-matrices/lesson-4-10/lesson.md) with the [class plan](../unit-4-class-period-plan.md). These tasks address the [College Board Unit 4 objectives](https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf#page=114). Unit 4 is outside the AP exam.
@@ -23,6 +34,8 @@ Use the [lesson](../modules/unit-04-parameters-vectors-matrices/lesson-4-10/less
 Ask students to check the inner dimensions first. Require the correct row and column order. Compare the products in both orders when both exist.
 
 ## Teacher check
+
+For day 23 the row times the matrix gives [16, 19]. A row with three entries cannot multiply this matrix with two rows.
 
 The day 24 exit product has one column with entries 16 and −3. The reverse product is undefined because the inner dimensions are 1 and 2.
 

@@ -117,7 +117,7 @@
         "topicIntroduction": "Use the rotating objects in the Passwater notes for free-response question (FRQ) 3 practice. Label F, G, J, K and P at consecutive quarter cycles. Give the five coordinates. On a specified interval, explain how the output changes. State the concavity and whether the rate of change increases or decreases.",
         "scaffoldedExamples": "An 8-inch clock hand starts straight up. Its center is 120 inches above the floor. One turn takes 30 minutes at constant speed. Plot the tip height every 7.5 minutes for one turn. On the first quarter turn, explain why the height decreases faster as the hand turns.",
         "guidedPractice": "A seesaw seat moves sinusoidally from a minimum of 24 inches to a maximum of 60 inches. It starts at the minimum. A cycle takes 3 seconds. Plot five points at quarter cycles. Describe each interval.",
-        "independentPractice": "A Ferris wheel has a radius of 40 feet. Its center is 50 feet above the ground. A seat starts at the lowest point. The wheel makes one turn every 30 seconds at constant speed. Sketch two cycles. Describe when the height increases and when its rate of change increases.",
+        "independentPractice": "A Ferris wheel has a radius of 40 feet. Its center is 50 feet above the ground. A seat starts at the lowest point. The wheel makes one turn every 30 seconds at constant speed. For 3.1.A, sketch two cycles. Label the five quarter-cycle points of the first turn. Describe when the height increases and when its rate of change increases.",
         "exitEvidence": "The toy car starts at the wall. Its distance varies from 0 to 40 inches during each 8-second lap at constant speed. Give the point (time, distance) at 2 seconds. Explain how the distance changes from 2 to 4 seconds.",
         "capReflection": "What adaptability move did you make when translating a physical context into coordinates on a periodic graph?"
       }
@@ -823,9 +823,9 @@
       "dailyPhases": {
         "warmUp": "Graph y = tan(x) from −π to π. 'Where are the asymptotes? What is the period? How is this different from sine and cosine?'",
         "topicIntroduction": "Passwater lesson 3-8: tan(x) = sin(x)/cos(x). Three key differences from sin/cos: period is π (not 2π), vertical asymptotes at x = π/2 + kπ (where cos = 0), range is all reals (no amplitude). Odd function: tan(−x) = −tan(x). Between consecutive asymptotes, tan increases from −∞ to +∞.",
-        "scaffoldedExamples": "Example 1: Graph y = tan(x), label asymptotes at ±π/2. Example 2: Evaluate tan(5π/4) = sin(5π/4)/cos(5π/4) = (−√2/2)/(−√2/2) = 1. tan(4π/3) = √3, tan(7π/4) = −1. Exact values: tan(π/6) = √3/3, tan(π/4) = 1, tan(π/3) = √3.",
+        "scaffoldedExamples": "Use the unit circle. At θ = π/4, the coordinates are (√2/2, √2/2). The slope y/x is 1. Plot (π/4, 1) on the tangent graph. At θ = π/2 the horizontal coordinate is zero. The slopes approach +∞ from the left and −∞ from the right. Example 1: Graph y = tan(x), label asymptotes at ±π/2. Example 2: Evaluate tan(5π/4) = sin(5π/4)/cos(5π/4) = (−√2/2)/(−√2/2) = 1. tan(4π/3) = √3, tan(7π/4) = −1. Exact values: tan(π/6) = √3/3, tan(π/4) = 1, tan(π/3) = √3.",
         "guidedPractice": "Sketch y = tan x on [−π, π]. Evaluate the tangent at −π, −π/3, −π/4, π/6, π/3 and π. Explain why tan(3π/2) is undefined.",
-        "independentPractice": "Passwater Worksheet A: Graphing tangent, evaluating at standard and non-standard angles. Find periods: f(θ) = tan(3θ), g(θ) = 5 tan(θ/4) − 2. Find exact values: tan(17π/6), tan(3π/4), tan(2π/3), tan(5π/3), tan(11π/6), tan(π).",
+        "independentPractice": "Use unit circle coordinates to make a slope table at 3π/4, π and 5π/4. Draw the tangent graph on (π/2, 3π/2). Label its zero. For 3.8.B, explain the slope signs, the least positive period and the vertical asymptotes. Describe the graph near each end. Find the exact values of tan(17π/6), tan(3π/4) and tan(5π/3).",
         "exitEvidence": "Find all vertical asymptotes of y = tan(x) on [−2π, 2π]. List them explicitly.",
         "capReflection": "How did you use the sign of cosine to check tangent on each side of an asymptote?"
       }
@@ -843,8 +843,8 @@
         "examStatus": "assessed-on-ap-exam"
       },
       "competencyTarget": {
-        "learningObjectiveFamily": "3.8.A",
-        "essentialKnowledgeFamily": "3.8.A.*",
+        "learningObjectiveFamily": "3.8.C",
+        "essentialKnowledgeFamily": "3.8.C.*",
         "mathematicalPractices": [
           "1.A",
           "1.B",
@@ -861,9 +861,9 @@
       "dailyPhases": {
         "warmUp": "Find the period and vertical asymptotes of f(θ) = 3 tan(2θ − π). 'How do you handle the horizontal transformation?'",
         "topicIntroduction": "Use the Passwater notes on f(θ) = a tan(b(θ − c)) + d with a ≠ 0 and b ≠ 0. The period is π/|b|. The range is all real numbers. The point (c, d) is a center of symmetry. For the asymptotes solve b(θ − c) = π/2 + kπ for all integers k.",
-        "scaffoldedExamples": "Example 3: g(θ) = 2 tan(θ − 1/3). Asymptotes at θ = π/2 + kπ + 1/3. Example 4: f(θ) = 3 tan(2θ − π). Period = π/2. Asymptotes: 2θ − π = π/2 + kπ → θ = 3π/4 + kπ/2.",
+        "scaffoldedExamples": "Example 3: g(θ) = 2 tan(θ − 1/3). Asymptotes at θ = π/2 + kπ + 1/3. Example 4: f(θ) = 3 tan(2θ − π). Period = π/2. Asymptotes: 2θ − π = π/2 + kπ → θ = 3π/4 + kπ/2. For 2 tan(3(θ − 1)) + 4, compress the width by a factor of 1/3. Shift right by 1. Double the outputs and shift up by 4. The branch center moves from (0, 0) to (1, 4).",
         "guidedPractice": "Students: Find vertical asymptotes of f(θ) = tan(2θ) on [0, 2π]. Asymptotes at 2θ = π/2 + kπ → θ = π/4 + kπ/2: θ = π/4, 3π/4, 5π/4, 7π/4. Find asymptotes of f(θ) = tan(θ/2).",
-        "independentPractice": "Find the period and all asymptotes of 2 tan(3θ − π/2) + 1. Write a tangent function that increases between consecutive asymptotes θ = 0 and θ = π/2 and passes through (π/4, 3). Explain your choice.",
+        "independentPractice": "Describe the transformations from y = tan θ to y = 5 tan((θ − π)/4) − 2. Give the period and both asymptotes of the branch centered at (π, −2). Write a tangent function that increases between consecutive asymptotes θ = 0 and θ = π/2 and passes through (π/4, 3). Explain your choice.",
         "exitEvidence": "Find the period and all vertical asymptotes of f(θ) = 2 tan(4θ − π/3) + 1. Show how you solve for θ.",
         "capReflection": "What adaptability move did you make when solving for the asymptote locations of a transformed tangent?"
       }
@@ -1061,7 +1061,7 @@
         "artifactType": "test",
         "source": "curriculum/source/passwater/unit-3.md",
         "cedScope": "3.8–3.10",
-        "evidence": "Local test aligned to CED competencies 3.8.A, 3.9.A, 3.10.A and Passwater Worksheets A–D"
+        "evidence": "Find the period and asymptotes of a tangent graph for 3.8.B. Sketch an inverse for 3.9.A. Solve a trigonometric equation for 3.10.A."
       }
     },
     {
@@ -1191,8 +1191,8 @@
         "examStatus": "assessed-on-ap-exam"
       },
       "competencyTarget": {
-        "learningObjectiveFamily": "3.12.A",
-        "essentialKnowledgeFamily": "3.12.A.*",
+        "learningObjectiveFamily": "3.12.B",
+        "essentialKnowledgeFamily": "3.12.B.*",
         "mathematicalPractices": [
           "1.A",
           "1.B",
@@ -1209,9 +1209,9 @@
       "dailyPhases": {
         "warmUp": "Which is equivalent to 2 sin(π/14) cos(π/14)? 'What identity connects a product of sin and cos to a single trig function?'",
         "topicIntroduction": "Passwater lesson 3-12 (continued): Double angle identities — sin(2θ) = 2 sin θ cos θ. cos(2θ) has three forms: cos²θ − sin²θ (both present), 1 − 2sin²θ (only sin), 2cos²θ − 1 (only cos). Sum/difference: sin(α ± β) = sin α cos β ± cos α sin β, cos(α ± β) = cos α cos β ∓ sin α sin β. Choose strategically based on the expression.",
-        "scaffoldedExamples": "Example 2: 2 sin(π/14) cos(π/14) = sin(2 · π/14) = sin(π/7). Example 3: Rewrite 4 cos(2x) using double angle. Using cos² − sin²: 4(cos²x − sin²x). Using 1 − 2sin²: 4 − 8sin²x. Using 2cos² − 1: 8cos²x − 4. All equivalent.",
+        "scaffoldedExamples": "Example 2: 2 sin(π/14) cos(π/14) = sin(2 · π/14) = sin(π/7). Example 3: Rewrite 4 cos(2x) using double angle. Using cos² − sin²: 4(cos²x − sin²x). Using 1 − 2sin²: 4 − 8sin²x. Using 2cos² − 1: 8cos²x − 4. All equivalent. To solve cos(2x) = sin x, use 1 − 2 sin²x = sin x. Factor (2 sin x − 1)(sin x + 1) = 0. On [0, 2π), check π/6, 5π/6 and 3π/2 in the original equation. All three work.",
         "guidedPractice": "For cos x ≠ 0, tan x · sec x = sin x/cos²x = sin x/(1 − sin²x). Write (sec²x − 1)/sin²x using sec x. Keep sin x ≠ 0 and cos x ≠ 0. Use a sum identity to simplify cos(π/8)cos(π/16) − sin(π/8)sin(π/16).",
-        "independentPractice": "Rewrite 6 cos(2x) using only sine. Combine cos(π/6)cos(π/8) + sin(π/6)sin(π/8) into one cosine. Show that (1 − sin²x)/sin²x = cot²x on its domain.",
+        "independentPractice": "Use sine and cosine sum identities to rewrite each expression as one trigonometric function. Show the identity for each. (a) sin(5x)cos(2x) + cos(5x)sin(2x). (b) cos(4x)cos(x) − sin(4x)sin(x). For 3.12.C, use a double angle identity to rewrite cos(2x) = cos x as a quadratic in cos x. Solve on [0, 2π). Check each candidate in the original equation.",
         "exitEvidence": "Rewrite 2 sin(π/10) cos(π/10) using a double angle. Rewrite (sin²x − cos²x)/sin x using cos(2x). State the restriction on x.",
         "capReflection": "What adaptability move did you make when choosing which form of cos(2θ) to use?"
       }
@@ -1228,8 +1228,8 @@
         "examStatus": "assessed-on-ap-exam"
       },
       "competencyTarget": {
-        "learningObjectiveFamily": "3.8.A–3.12.A",
-        "essentialKnowledgeFamily": "3.8.A.*–3.12.A.*",
+        "learningObjectiveFamily": "3.8.A–3.12.C",
+        "essentialKnowledgeFamily": "3.8.A.*–3.12.C.*",
         "mathematicalPractices": [
           "1.A",
           "1.B",
@@ -1248,7 +1248,7 @@
         "topicIntroduction": "FRQ 4 synthesis practice — no calculator. Identity verification, expression simplification, equation solving across reciprocal functions, Pythagorean identities, double angle, and sum/difference. Connect to FRQ 4 task model: symbolic manipulations without context.",
         "scaffoldedExamples": "Expand (sin x + cos x)² to get 1 + 2 sin x cos x. For sin x ≠ 0 and cos x ≠ 0, use tan x · csc x − cot x = sec x − cot x. Solve 2 sin²x − sin x − 1 = 0 on [0, 2π) by factoring (2 sin x + 1)(sin x − 1).",
         "guidedPractice": "Use identities to show sec x − cos x = sin x tan x on its domain. Simplify cot x · sec x and retain any exclusions. Solve 2 sin(2x) = 1 on [0, 2π).",
-        "independentPractice": "Verify (1 − cos²x)/sin²x = 1 on its domain. Simplify sec²x − tan²x. State the original domain of each expression. Solve 2 cos(2x) + 1 = 0 on [0, 2π). Rewrite 4 sin x cos x with a double angle.",
+        "independentPractice": "Verify (1 − cos²x)/sin²x = 1 on its domain. Simplify sec²x − tan²x. State the original domain of each expression. For 3.12.C, solve tan x · csc x = 1 on [0, 2π). State the restrictions before rewriting. Check each candidate in the original equation. Rewrite 4 sin x cos x with a double angle.",
         "exitEvidence": "Verify (sin x − cos x)² = 1 − sin(2x). Show each algebraic step.",
         "capReflection": "What courage move did you make when an identity verification required expanding first?"
       }
@@ -1263,7 +1263,7 @@
         "artifactType": "test",
         "source": "curriculum/source/passwater/unit-3.md",
         "cedScope": "3.8–3.12",
-        "evidence": "Local test aligned to CED competencies 3.8.A–3.12.A and Passwater Worksheets A–D"
+        "evidence": "Sample Topics 3.8–3.12. Justify a tangent period. Use the inverse range. Solve an inequality. Rewrite a reciprocal equation for 3.12.C. Simplify a double angle and preserve the original domain."
       }
     },
     {

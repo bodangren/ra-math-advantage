@@ -18,7 +18,9 @@
 
 ## CED Learning Objectives
 
-- LO 1.9.A: Determine the vertical asymptotes of a rational function and describe the function's behavior near them using limit notation.
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 1.9.A: Determine vertical asymptotes of graphs of rational functions. Use **Example 1**. Check **Problem 1** in Independent Practice.
 
 ## CED Essential Knowledge
 

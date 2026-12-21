@@ -18,13 +18,16 @@
 
 ## CED Learning Objectives
 
-- LO 1.10.A: Identify holes in the graph of a rational function and distinguish holes from vertical asymptotes using algebraic and graphical reasoning.
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 1.10.A: Determine holes in graphs of rational functions. Use **Example 1**. Check **Problem 1** in Independent Practice.
 
 ## CED Essential Knowledge
 
-- EK 1.10.A.1: A hole occurs in the graph of a rational function when a factor in the denominator cancels completely with a factor in the numerator. The function is undefined at that x-value, but the graph does not diverge to ±∞.
-- EK 1.10.A.2: At a hole, both one-sided limits exist and are equal. The y-coordinate of the hole can be found by evaluating the simplified function at the canceled x-value.
-- EK 1.10.A.3: Distinguishing holes from vertical asymptotes requires fully factoring both the numerator and denominator and identifying which denominator factors cancel.
+- EK 1.10.A.1: At a real zero of the denominator, count copies of the factor x − c. If the numerator has at least as many copies, the graph has a hole at x = c. Keep c outside the domain.
+- EK 1.10.A.2: If both one-sided limits at the hole equal L, its coordinates are (c,L). Evaluate the reduced expression at c to find L.
+
+Factor both polynomials before canceling. If any copy of x − c remains in the denominator after full cancellation, check for a vertical asymptote.
 
 ## Passwater Scaffolding Notes
 

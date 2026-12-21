@@ -6,8 +6,8 @@
 - Unit title: Functions Involving Parameters, Vectors, and Matrices
 - AP Exam status: `not-assessed-on-ap-exam`
 - CED topic ID: `4.13`
-- Learning-objective family: `4.13.A`, `4.13.B`, `4.13.C`
-- Essential-knowledge family: `4.13.A.*`, `4.13.B.*`, `4.13.C.*`
+- Learning-objective families: `4.13.A`, `4.13.B`, `4.13.C`
+- Essential-knowledge families: `4.13.A.*`, `4.13.B.*`, `4.13.C.*`
 - Mathematical practices: `1.A`, `1.B`, `1.C`, `2.A`, `2.B`, `3.A`, `3.B`, `3.C`
 
 ## Source References
@@ -15,6 +15,25 @@
 - CED topic index: `source/college-board/ced-topic-index.json`
 - CED errata: `source/college-board/clarification-guidance.md`
 - Passwater instructional source: not available
+
+## CED Learning Objectives
+
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 4.13.A: Determine the association between a linear transformation and a matrix. Use **Example 2**. Check **Problem 4** in Independent Practice.
+- LO 4.13.B: Determine the composition of two linear transformations. Use **Example 1**. Check **Problem 2** in Independent Practice.
+- LO 4.13.C: Determine the inverse of a linear transformation. Use **Example 2**. Check **Problem 4** in Independent Practice.
+
+## CED Essential Knowledge
+
+- EK 4.13.A.1: The map (x, y) ↦ (ax + by, cx + dy) has a matrix with rows (a, b) and (c, d).
+- EK 4.13.A.2: Use the images of (1, 0) and (0, 1) as the first and second columns of the matrix.
+- EK 4.13.A.3: For a counterclockwise rotation by θ about the origin, use rows (cos θ, −sin θ) and (sin θ, cos θ).
+- EK 4.13.A.4: Multiply the original area by |det(A)| to obtain the image area under the linear map A.
+- EK 4.13.B.1: Applying one linear transformation after another gives a linear transformation.
+- EK 4.13.B.2: To apply A first and B second to a column vector v, use B(Av) = (BA)v. Changing the order can change the result.
+- EK 4.13.C.1: Two linear maps are inverses if their compositions in both orders return every input vector unchanged.
+- EK 4.13.C.2: For L(v) = Av with A invertible, use L⁻¹(v) = A⁻¹v to reverse the transformation.
 
 ## Teaching notes
 

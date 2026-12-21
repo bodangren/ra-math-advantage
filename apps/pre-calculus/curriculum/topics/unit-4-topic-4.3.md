@@ -16,6 +16,19 @@
 - CED errata: `source/college-board/clarification-guidance.md`
 - Passwater instructional source: not available
 
+## CED Learning Objectives
+
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 4.3.A: Identify key characteristics of a parametric planar motion function that are related to direction and rate of change. Use **Example**. Check **Problem 1** in Independent Practice.
+
+## CED Essential Knowledge
+
+- EK 4.3.A.1: As t increases, increasing x means motion to the right. Decreasing x means motion to the left. Increasing y means upward motion. Decreasing y means downward motion.
+- EK 4.3.A.2: A particle can pass through one point at different times. Check its direction at each visit.
+- EK 4.3.A.3: Different parametrizations can trace the same curve. They can also trace it in opposite directions.
+- EK 4.3.A.4: Over one time interval, find the average rates Δx/Δt and Δy/Δt. If Δx ≠ 0, divide the vertical rate by the horizontal rate. The result is the secant slope Δy/Δx.
+
 ## Teaching notes
 
 Use the [Unit 4 class plan](../unit-4-class-period-plan.md) with the [College Board objectives](https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf#page=114). Unit 4 is outside the AP exam.

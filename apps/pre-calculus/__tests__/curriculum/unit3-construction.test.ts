@@ -90,3 +90,29 @@ it("solves by rewriting and rejects an undefined candidate in the original equat
   expect(key).toContain("no solution");
   expect(task).not.toContain("0,2\\pi/3,4\\pi/3");
 });
+
+it("checks the phase and heights in the sinusoidal teaching examples", () => {
+  const extrema = lesson(5).key.split("**Example 3:**")[1].split("**Example 4")[0];
+  expect(extrema).toMatch(/adjacent|next minimum/);
+  const model = lesson(6).key.split("**Example 8:**")[1].split("## ")[0];
+  expect(model).toContain("5 sin(πt/6 + π/6) + 11");
+  const outputs = [2, 5, 8, 11, 14].map((t) => Math.round(5 * Math.sin(Math.PI * (t + 1) / 6) + 11));
+  expect(model).toContain(outputs.join(", "));
+  const guide = lesson(7).key.split("## Lesson answers")[0];
+  expect(guide).toContain("x = 0");
+  expect(guide).toContain("July");
+  expect(guide).toContain("January");
+  expect(guide).toContain("3 − 2 cos(4πt)");
+  expect(guide).not.toContain("3 + 2 = 5");
+  for (const n of [6, 8]) expect(lesson(n).key).toContain("1/|b|");
+});
+
+it("keeps original restrictions and distinguishes signed radius from distance", () => {
+  const identities = lesson(12).key;
+  expect(identities.split("**Example 1:**")[1].split("**Example 2")[0]).toContain("sin x ≠ 0 and cos x ≠ 0");
+  expect(identities).not.toContain("But the options");
+  expect(lesson(13).key).toContain("D(−7, π/2)");
+  const distance = lesson(15).key.split("**Example 4:**")[1].split("## ")[0];
+  expect(distance).toContain("|r|");
+  expect(distance).toContain("r = 0");
+});

@@ -84,3 +84,26 @@ it("uses all four actual test days and the quiz day in the plan", () => {
   }
   expect(periods[11].nonInstructionArtifact.evidence).toContain("3.1.B");
 });
+
+it("asks for a graph and a separate description of the same periodic motion", () => {
+  expect(phases(3).independentPractice).toMatch(/3\.1\.A.*[Ss]ketch two cycles/);
+  expect(phases(3).independentPractice).toMatch(/height increases.*rate of change increases/);
+  expect(periods[2].competencyTarget.learningObjectiveFamily).toBe("3.1.B");
+});
+
+it("builds tangent from slopes before checking its features and transformations", () => {
+  expect(phases(23).independentPractice).toMatch(/unit circle.*slope table.*graph/i);
+  expect(phases(23).independentPractice).toMatch(/3\.8\.B.*period.*asymptotes/);
+  expect(periods[23].competencyTarget.learningObjectiveFamily).toBe("3.8.C");
+  expect(phases(24).independentPractice).toMatch(/transformations.*5 tan\(\(θ − π\)\/4\) − 2/);
+  expect(periods[29].nonInstructionArtifact.evidence).toContain("3.8.B");
+});
+
+it("checks both sum identities, rewriting an equation and excluding invalid roots", () => {
+  expect(periods[33].competencyTarget.learningObjectiveFamily).toBe("3.12.B");
+  const task = phases(34).independentPractice;
+  expect(task).toMatch(/sin\(5x\).*cos\(4x\)/);
+  expect(task).toMatch(/3\.12\.C.*cos\(2x\) = cos x.*original equation/);
+  expect(periods[34].competencyTarget.learningObjectiveFamily).toContain("3.12.C");
+  expect(phases(35).independentPractice).toMatch(/tan x · csc x = 1.*original equation/);
+});

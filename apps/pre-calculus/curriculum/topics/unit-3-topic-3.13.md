@@ -18,13 +18,16 @@
 
 ## CED Learning Objectives
 
-- LO 3.13.A: Convert between polar and rectangular coordinates. Represent complex numbers in polar form. Plot points in the polar coordinate system.
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 3.13.A: Determine the location of a point in the plane using both rectangular and polar coordinates. Use **Example 3**. Check **Problem 2** in Independent Practice.
 
 ## CED Essential Knowledge
 
-- EK 3.13.A.1: In polar coordinates, a point A is defined by (r, θ) where r is the radius and θ is the angle in standard position whose terminal ray includes A. The same point can be represented in multiple ways.
-- EK 3.13.A.2: Polar to rectangular: x = r cos θ, y = r sin θ. Rectangular to polar: r² = x² + y², tan θ = y/x.
-- EK 3.13.A.3: Complex numbers in rectangular form a + bi correspond to the point (a, b). In polar form, the complex number is r(cos θ + i sin θ) where (r, θ) are polar coordinates.
+- EK 3.13.A.1: Measure θ from the positive x-axis. A positive radius follows the terminal ray. A negative radius locates the point on the opposite ray.
+- EK 3.13.A.2: Use x = r cos θ and y = r sin θ. These formulas also apply to negative radii.
+- EK 3.13.A.3: For a nonnegative radius use r = √(x² + y²). Choose θ from the signs of both coordinates. If x = 0, use the vertical axis. At the origin any angle works.
+- EK 3.13.A.4: The complex number a + bi corresponds to (a, b). Its polar form is r(cos θ + i sin θ).
 
 ## Passwater Scaffolding Notes
 
@@ -44,7 +47,7 @@ Scaffolding moves: plot polar coordinates (Examples 1–2) → multiple represen
 
 **Example 1:** Plot A(2, π/3), B(3, π/2), C(4, π), D(2, −π/6) on polar grid.
 
-**Example 2:** Plot A(2, π/4), B(7, −π/2), C(9, π/2), D(5, −π/2) — shows same point can be represented with different r and θ.
+**Example 2:** Plot A(2, π/4), B(7, −π/2), C(9, π/2) and D(−7, π/2). B and D both have rectangular coordinates (0, −7). The negative radius reverses the direction of the ray.
 
 **Example 3:** Plot (5, π/2). Write two different polar representations: (5, π/2) and (5, 5π/2) or (−5, 3π/2).
 

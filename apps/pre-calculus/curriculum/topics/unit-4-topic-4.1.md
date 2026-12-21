@@ -16,6 +16,20 @@
 - CED errata: `source/college-board/clarification-guidance.md`
 - Passwater instructional source: not available
 
+## CED Learning Objectives
+
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 4.1.A: Construct a graph or table of values for a parametric function represented analytically. Use **Example 1**. Check **Problem 1** in Independent Practice.
+
+## CED Essential Knowledge
+
+- EK 4.1.A.1: A parametric function in the plane uses one parameter t. Two equations give the coordinates x(t) and y(t).
+- EK 4.1.A.2: Write f(t) = (x(t), y(t)). Use the same value of t for both coordinates of each point.
+- EK 4.1.A.3: Choose several values of t in the domain. Record t, x(t) and y(t) in a table.
+- EK 4.1.A.4: Plot the ordered pairs from the table. Trace each continuous part of the curve in order of increasing t.
+- EK 4.1.A.5: A restriction on t can limit the path. Check whether the domain includes the first and last parameter values.
+
 ## Teaching notes
 
 Use the [Unit 4 class plan](../unit-4-class-period-plan.md) with the [College Board objectives](https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf#page=114). Unit 4 is outside the AP exam.

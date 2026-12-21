@@ -6,8 +6,8 @@
 - Unit title: Polynomial and Rational Functions
 - AP Exam status: `assessed-on-ap-exam`
 - CED topic ID: `1.3`
-- Learning-objective family: `1.3.A`
-- Essential-knowledge family: `1.3.A.*`
+- Learning-objective families: `1.3.A`, `1.3.B`
+- Essential-knowledge families: `1.3.A.*`, `1.3.B.*`
 - Mathematical practices: `1.A`, `1.B`, `1.C`, `2.A`, `2.B`, `3.A`, `3.B`, `3.C`
 
 ## Source References
@@ -18,17 +18,25 @@
 
 ## CED Learning Objectives
 
-- LO 1.3.A: Identify a function as linear or quadratic based on patterns in its average rates of change over equal-length input intervals.
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 1.3.A: Determine the average rates of change for sequences and functions, including linear, quadratic, and other function types. Use **Example 3**. Check **Problem 4** in Independent Practice.
+- LO 1.3.B: Determine the change in the average rates of change for linear, quadratic, and other function types. Use **Example 3**. Check **Problem 4** in Independent Practice.
 
 ## CED Essential Knowledge
 
-- EK 1.3.A.1: For a linear function, the average rate of change over any equal-length input interval is constant. This constant rate of change is the slope of the line.
-- EK 1.3.A.2: For a quadratic function, the average rate of change over equal-length input intervals changes linearly. The successive differences in output values form an arithmetic sequence.
-- EK 1.3.A.3: A function is concave up if the average rate of change over equal-length input intervals is increasing. A function is concave down if the average rate of change over equal-length input intervals is decreasing.
+- EK 1.3.A.1: A linear function has the same average rate on every interval of positive length. This rate is the slope of the line.
+- EK 1.3.A.2: For a quadratic function, the average rates on consecutive intervals of equal width form an arithmetic sequence. They depend linearly on the starting input.
+- EK 1.3.A.3: The average rate on [a,b] is the slope of the secant line through (a,f(a)) and (b,f(b)), where a < b.
+- EK 1.3.B.1: For a linear function, subtracting successive average rates gives zero.
+- EK 1.3.B.2: For a quadratic function, subtracting successive average rates on equal input steps gives a constant nonzero change.
+- EK 1.3.B.3: Compare average rates on consecutive intervals of equal width. If the rates increase for all sufficiently small widths throughout a region, the graph is concave up there. If they decrease, it is concave down.
+
+A finite table can suggest a pattern. It cannot establish the shape of the graph between samples.
 
 ## Passwater Scaffolding Notes
 
-- Topic introduction: Passwater opens with a table where x: 1, 2, 4, 8 and f(x): 4, 7, 10, 13. Students explain why this is NOT a linear function — the input intervals are unequal (1, 2, 4), so the constant output differences do not guarantee a linear function.
+- For inputs 1, 2, 4 and 8, the outputs are 4, 7, 10 and 13. Each output change is 3. The slopes are 3, 3/2 and 3/4. No single line fits these data.
 - Key vocabulary (fill-in-the-blank): "For any linear function, the average rate of change over any length input-value interval is constant." Passwater adds: "We often think of this as the slope of the line."
 - Concavity definition (fill-in-the-blank): "Concave Up: The average rate of change over equal-length input-value intervals is increasing for all small length intervals." "Concave Down: The average rate of change over equal-length input-value intervals is decreasing for all small length intervals."
 - Scaffolding sequence: (1) Complete a table for g(x) = x² at x = −3, −1, 1, 3, 5 (equal-width intervals of 2), (2) compute AROCs for each consecutive interval, (3) observe that AROCs increase by a constant amount (linear pattern), (4) generalize to concavity definitions.
@@ -39,7 +47,7 @@
 
 - Example 3 from Passwater: Three tables — determine if each could be linear, quadratic, or neither:
   - a) x: 1, 2, 3, 4 → f(x): 0, 1, 4, 9 → differences: 1, 3, 5 (increasing by 2) → could be quadratic
-  - b) x: 1, 2, 5, 10 → g(x): 0, 1, 4, 9 → differences: 1, 3, 5 but unequal input widths → neither (can't determine from unequal intervals)
+  - b) The inputs are 1, 2, 5 and 10. The outputs are 0, 1, 4 and 9. Divide each output change by its own input step. The rates are 1/1 = 3/3 = 5/5 = 1. The linear model g(x) = x − 1 fits all four points.
   - c) x: 1, 3, 5, 7 → h(x): −1, 1, 2, 2 → differences: 2, 1, 0 (decreasing by 1) → could be quadratic (concave down)
 - Example 4 from Passwater: Three tables — determine concavity:
   - a) x: 1, 1.1, 1.2, 1.3 → k(x): 4, 1, −1, −2 → differences: −3, −2, −1 (increasing) → concave up

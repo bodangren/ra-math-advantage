@@ -6,8 +6,8 @@
 - Unit title: Functions Involving Parameters, Vectors, and Matrices
 - AP Exam status: `not-assessed-on-ap-exam`
 - CED topic ID: `4.5`
-- Learning-objective family: `4.5.A`, `4.5.B`
-- Essential-knowledge family: `4.5.A.*`, `4.5.B.*`
+- Learning-objective families: `4.5.A`, `4.5.B`
+- Essential-knowledge families: `4.5.A.*`, `4.5.B.*`
 - Mathematical practices: `1.A`, `1.B`, `1.C`, `2.A`, `2.B`, `3.A`, `3.B`, `3.C`
 
 ## Source References
@@ -15,6 +15,21 @@
 - CED topic index: `source/college-board/ced-topic-index.json`
 - CED errata: `source/college-board/clarification-guidance.md`
 - Passwater instructional source: not available
+
+## CED Learning Objectives
+
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 4.5.A: Construct a graph of an equation involving two variables. Use **Example 2**. Check **Problem 2** in Independent Practice.
+- LO 4.5.B: Determine how the two quantities related in an implicitly defined function vary together. Use **Example 1**. Check **Problem 2** in Independent Practice.
+
+## CED Essential Knowledge
+
+- EK 4.5.A.1: One equation in x and y can define one or more functions implicitly. For example, a circle has an upper and a lower branch.
+- EK 4.5.A.2: Find pairs (x, y) that satisfy the equation. Plot them to sketch the full relation.
+- EK 4.5.A.3: Solve for one variable to obtain an explicit function on a suitable domain. Each function can represent part or all of the graph.
+- EK 4.5.B.1: Compare two nearby points on the same branch. A positive Δy/Δx means both coordinates change in the same direction. A negative ratio means they change in opposite directions.
+- EK 4.5.B.2: A vertical segment has Δx/Δy = 0. A horizontal segment has Δy/Δx = 0. Use distinct points and check the denominator.
 
 ## Teaching notes
 

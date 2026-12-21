@@ -81,3 +81,24 @@ it("transforms all vertices in a single matrix product", () => {
   expect(source.split("## Independent Practice")[1]).toContain("one matrix product");
   expect(periods[26].dailyPhases.scaffoldedExamples).toContain("[[1, 3, 2], [−2, −1, −4]]");
 });
+
+it("estimates a secant slope on the branch through the specified point", () => {
+  expect(periods[10].dailyPhases.topicIntroduction).toContain("same branch");
+  expect(periods[10].dailyPhases.independentPractice).toMatch(/√5,1.*positive.*2\.5/);
+});
+
+it("requires distinct scalar, vector and angle results", () => {
+  const operations = periods[17].dailyPhases.independentPractice;
+  expect(operations).toMatch(/4\.8\.B.*sum.*dot product.*scalar multiple/);
+  expect(periods[21].dailyPhases.independentPractice).toMatch(/4\.8\.B.*dot product.*angle/);
+});
+
+it("asks for actual matrix products and output vectors before area comparisons", () => {
+  expect(periods[22].dailyPhases.independentPractice).toMatch(/\[1, 2\].*\[\[4, 5\], \[6, 7\]\]/);
+  expect(periods[27].dailyPhases.independentPractice).toMatch(/images.*\(1, 0\).*\(0, 1\).*area/);
+});
+
+it("separates composition from inversion and a transition matrix from its predictions", () => {
+  expect(periods[29].dailyPhases.independentPractice).toMatch(/4\.13\.B.*composite matrix.*inverse/);
+  expect(periods[31].dailyPhases.independentPractice).toMatch(/4\.14\.B.*three days/);
+});

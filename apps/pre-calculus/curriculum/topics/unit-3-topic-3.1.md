@@ -6,8 +6,8 @@
 - Unit title: Trigonometric and Polar Functions
 - AP Exam status: `assessed-on-ap-exam`
 - CED topic ID: `3.1`
-- Learning-objective family: `3.1.A`, `3.1.B`
-- Essential-knowledge family: `3.1.A.*`, `3.1.B.*`
+- Learning-objective families: `3.1.A`, `3.1.B`
+- Essential-knowledge families: `3.1.A.*`, `3.1.B.*`
 - Mathematical practices: `1.A`, `1.B`, `1.C`, `2.A`, `2.B`, `3.A`, `3.B`, `3.C`
 
 ## Source References
@@ -18,16 +18,18 @@
 
 ## CED Learning Objectives
 
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
 Use the [College Board objectives for periodic phenomena](https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf#page=89).
 
-- LO 3.1.A. Draw the graph of a periodic relationship from a description. Extend one cycle by translation.
-- LO 3.1.B. Use a description to identify the period and explain the changes in the output.
+- LO 3.1.A: Construct graphs of periodic relationships based on verbal representations. Use **Example 4**. Check **Problem 3** in Independent Practice.
+- LO 3.1.B: Describe key characteristics of a periodic function based on a verbal representation. Use **Example 4**. Check **Problem 3** in Independent Practice.
 
 ## CED Essential Knowledge
 
 - EK 3.1.A.1. The output pattern repeats at equal input intervals.
 - EK 3.1.A.2. Copy the full cycle to draw the graph over a longer interval.
-- EK 3.1.B.1. A period gives the length of a repeating interval.
+- EK 3.1.B.1. The fundamental period is the smallest positive step P for which f(t + P) = f(t) throughout the domain.
 - EK 3.1.B.2. Compare successive sections to estimate the shortest period. Two equal outputs alone are insufficient.
 - EK 3.1.B.3. Describe intervals of increase and decrease. Check the rate of change and concavity within a cycle.
 

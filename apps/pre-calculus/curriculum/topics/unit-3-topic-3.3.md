@@ -18,13 +18,14 @@
 
 ## CED Learning Objectives
 
-- LO 3.3.A: Evaluate sine and cosine at standard angles on the unit circle. Use symmetry and geometric reasoning to determine exact values.
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 3.3.A: Determine coordinates of points on a circle centered at the origin. Use **Example 4**. Check **Problem 3** in Independent Practice.
 
 ## CED Essential Knowledge
 
-- EK 3.3.A.1: The coordinates of point P on a circle of radius r are (r cos θ, r sin θ). On the unit circle, cos θ and sin θ are the x- and y-coordinates.
-- EK 3.3.A.2: Special angles (π/6, π/4, π/3 and their reflections) have exact sin and cos values derivable from equilateral and isosceles right triangles inscribed in the unit circle.
-- EK 3.3.A.3: The Pythagorean theorem underlies the unit circle — sin²θ + cos²θ = 1 for all θ — and is used to find coordinates when one is known.
+- EK 3.3.A.1: On a circle of radius r centered at the origin, the point at angle θ has coordinates (r cos θ, r sin θ).
+- EK 3.3.A.2: Use a 45° right triangle or half an equilateral triangle to find exact values for π/4, π/6 and π/3. Use the quadrant to determine each sign.
 
 ## Passwater Scaffolding Notes
 

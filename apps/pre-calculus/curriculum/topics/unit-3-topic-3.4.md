@@ -18,7 +18,12 @@
 
 ## CED Learning Objectives
 
-- LO 3.4.A. Use [unit circle coordinates](https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf#page=93) to make a table and graph for each of sine and cosine.
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 3.4.A: Construct representations of the sine and cosine functions using the unit circle. Use **Example 4**. Check **Problem 5** in Independent Practice.
+
+See the [unit circle coordinates](https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf#page=93).
+
 - Use [3.5.A](https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf#page=94) to check amplitude, period, frequency, midline and concavity. Record graph construction separately.
 
 ## CED Essential Knowledge

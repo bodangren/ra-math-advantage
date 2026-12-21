@@ -6,8 +6,8 @@
 - Unit title: Functions Involving Parameters, Vectors, and Matrices
 - AP Exam status: `not-assessed-on-ap-exam`
 - CED topic ID: `4.11`
-- Learning-objective family: `4.11.A`, `4.11.B`
-- Essential-knowledge family: `4.11.A.*`, `4.11.B.*`
+- Learning-objective families: `4.11.A`, `4.11.B`
+- Essential-knowledge families: `4.11.A.*`, `4.11.B.*`
 - Mathematical practices: `1.A`, `1.B`, `1.C`, `2.A`, `2.B`, `3.A`, `3.B`, `3.C`
 
 ## Source References
@@ -15,6 +15,23 @@
 - CED topic index: `source/college-board/ced-topic-index.json`
 - CED errata: `source/college-board/clarification-guidance.md`
 - Passwater instructional source: not available
+
+## CED Learning Objectives
+
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 4.11.A: Determine the inverse of a 2 × 2 matrix. Use **Example 1**. Check **Problem 2** in Independent Practice.
+- LO 4.11.B: Apply the value of the determinant to invertibility and vectors. Use **Example 2**. Check **Problem 1** in Independent Practice.
+
+## CED Essential Knowledge
+
+- EK 4.11.A.1: The identity matrix I is square. Its main diagonal contains ones. Each other entry is zero.
+- EK 4.11.A.2: For a square matrix A and an identity matrix of the same size, AI = IA = A.
+- EK 4.11.A.3: If A has an inverse, multiplying in either order gives the identity matrix. Check AA⁻¹ = A⁻¹A = I.
+- EK 4.11.A.4: For a 2 × 2 matrix with rows (a, b) and (c, d), check that ad − bc ≠ 0. The inverse has rows (d, −b) and (−c, a), each divided by ad − bc. Compute by hand or with technology.
+- EK 4.11.B.1: For A with rows (a, b) and (c, d), calculate det(A) = ad − bc. Use a direct calculation or a matrix tool.
+- EK 4.11.B.2: The two rows or the two columns span a parallelogram of area |det(A)|. Zero area means the vectors are dependent. If both are nonzero, they are parallel.
+- EK 4.11.B.3: A square matrix has an inverse exactly when its determinant is nonzero.
 
 ## Teaching notes
 

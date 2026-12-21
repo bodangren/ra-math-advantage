@@ -18,13 +18,15 @@
 
 ## CED Learning Objectives
 
-- LO 1.6.A: Describe the end behavior of a polynomial function using limit notation and relate it to the degree and leading coefficient.
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 1.6.A: Describe end behaviors of polynomial functions. Use **Example 2**. Check **Problem 2** in Independent Practice.
 
 ## CED Essential Knowledge
 
-- EK 1.6.A.1: The end behavior of a function describes how it behaves as x moves infinitely to the right (x → ∞) and infinitely to the left (x → −∞). This behavior is determined by the leading term of the polynomial.
-- EK 1.6.A.2: For a polynomial with positive leading coefficient, the right end behavior goes up (f(x) → ∞). For a negative leading coefficient, the right end behavior goes down (f(x) → −∞).
-- EK 1.6.A.3: If the degree is even, the left and right ends go in the same direction. If the degree is odd, the left and right ends go in opposite directions.
+- EK 1.6.A.1: For a nonconstant polynomial, as x → ∞, the output tends to ∞ for a positive leading coefficient and to −∞ for a negative one.
+- EK 1.6.A.2: As x → −∞, the output of a nonconstant polynomial also tends to ∞ or −∞. The two ends go in the same direction for even degree and in opposite directions for odd degree.
+- EK 1.6.A.3: For large values of |x|, the leading term dominates the lower powers. Its degree and the sign of its coefficient determine both ends.
 
 ## Passwater Scaffolding Notes
 

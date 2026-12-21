@@ -6,8 +6,8 @@
 - Unit title: Exponential and Logarithmic Functions
 - AP Exam status: `assessed-on-ap-exam`
 - CED topic ID: `2.15`
-- Learning-objective family: `2.15.A`
-- Essential-knowledge family: `2.15.A.*`
+- Learning-objective families: `2.15.A`, `2.15.B`
+- Essential-knowledge families: `2.15.A.*`, `2.15.B.*`
 - Mathematical practices: `1.A`, `1.B`, `1.C`, `2.A`, `2.B`, `3.A`, `3.B`, `3.C`
 
 ## Source References
@@ -18,13 +18,17 @@
 
 ## CED Learning Objectives
 
-- LO 2.15.A: Plot points on semi-log graphs, interpret semi-log plots, create linear models for semi-log plots, and convert between linear semi-log models and exponential models.
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 2.15.A: Determine if an exponential model is appropriate by examining a semi-log plot of a data set. Use **Example 2**. Check **Problem 1** in Independent Practice.
+- LO 2.15.B: Construct the linearization of exponential data. Use **Example 3**. Check **Problem 3** in Independent Practice.
 
 ## CED Essential Knowledge
 
-- EK 15.A.1: In a semi-log plot, the vertical (y) axis is logarithmically scaled. With a semi-log plot where the y-axis is logarithmically scaled, exponential functions will appear linear. Equally-spaced values on a log-scaled y-axis are proportional (not linear).
-- EK 15.A.2: When we "logarithmically scale" the vertical axis, we are NOT changing the actual y-values of the data — only how they are displayed.
-- EK 15.A.3: Given exponential model y = a · b^x, the linear model for the semi-log plot is log_n(y) = log_n(a) + x · log_n(b), where slope = log_n(b) and y-intercept = log_n(a). The base n corresponds to the base used for vertical axis scaling.
+- EK 2.15.A.1: A semi-log graph has one logarithmic axis. Use a linear input axis and a logarithmic output axis with base n > 1. Equal distances on the output axis represent equal factors. The original positive outputs keep their values. An exponential model gives a straight line.
+- EK 2.15.A.2: If the logarithms of the outputs approach a linear pattern at large inputs, test a transformed exponential model. A vertical shift can affect the smaller inputs. Check the fit across the full interval.
+- EK 2.15.B.1: Fit a line to the points (x, log_n(y)). Use two points or a linear regression. Convert the predictions back to the original units.
+- EK 2.15.B.2: For y = a·b^x with a > 0 and b > 0, log_n(y) = log_n(a) + x·log_n(b). The slope is log_n(b) and the intercept is log_n(a).
 
 ## Passwater Scaffolding Notes
 
@@ -41,22 +45,22 @@ Passwater introduces semi-log plots as a tool for visualizing exponential data t
 - (C) P(t) = 2 + 2 log(t) (logarithmic) — would curve on semi-log
 - (D) P(t) = 2 · 2^t (exponential) — would appear perfectly linear on semi-log ✓
 
-**Example 3:** Table: x: 1,2,3,4,5 → f(x): 40,60,90,135,203. Which graph on semi-log?
-- Ratios: 60/40 = 1.5, 90/60 = 1.5, 135/90 = 1.5, 203/135 ≈ 1.5. Constant ratio → exponential → linear on semi-log.
+**Example 3.** Inputs 1, 2, 3, 4, 5 give outputs 40, 60, 90, 135, 202.5. Plot the points with a logarithmic output axis.
+- Each ratio is 1.5. The points lie on a straight line. Rounding the last output to 203 changes the last ratio.
 
 **Example 4:** Plot on semi-log: A(0,200), B(1,25), C(2,7), D(3.2,800), E(4.6,1.5).
 - On the log-scaled y-axis, plot each point at its x-coordinate and at the log-scaled position of its y-value.
 
-**Example 5:** Semi-log plot for Example 3 data:
-- (a) Linear model: log(y) = log(a) + x · log(b). Using two points (1, 40) and (5, 203): slope = (log 203 − log 40)/(5 − 1) = log(203/40)/4 = log(5.075)/4. y-intercept = log 40 − slope · 1.
-- (b) Convert: b = 10^slope, a = 10^y-intercept. So y = a · b^x.
+**Example 5.** Use the exact data from Example 3.
+- Each input step adds log(1.5) to log(y). The line is log(y) = log(40) + (x − 1)log(1.5).
+- The exponential model is y = 40·1.5^(x − 1).
 
 **Worksheet A — Problem 3:** Table: x: 10,20,30,40,50 → g(x): 30,90,270,810,2430. Which graph on semi-log?
 - Ratios: 90/30 = 3, 270/90 = 3, 810/270 = 3, 2430/810 = 3. Constant ratio → exponential → linear on semi-log.
 
-**Worksheet A — Problem 9:** Semi-log plot for g from Problem 3:
-- (a) Linear model: log(y) = log(a) + x · log(3). With x = 10, y = 30: log(30) = log(a) + 10 log(3). So log(a) = log(30) − 10 log(3) = log(30/3^10) = log(30/59049). a = 30/59049.
-- (b) Exponential model: y = a · 3^x where a = 30/3^10 = 30/59049.
+**Worksheet A — Problem 9.** Use the values from Problem 3.
+- The outputs triple over 10 input units. The line is log(y) = log(30) + ((x − 10)/10)log(3). Its slope is log(3)/10.
+- The exponential model is y = 30·3^((x − 10)/10) = 10·3^(x/10). At x = 20, the model gives 90.
 
 ## Independent Practice Description
 

@@ -6,8 +6,8 @@
 - Unit title: Polynomial and Rational Functions
 - AP Exam status: `assessed-on-ap-exam`
 - CED topic ID: `1.2`
-- Learning-objective family: `1.2.A`
-- Essential-knowledge family: `1.2.A.*`
+- Learning-objective families: `1.2.A`, `1.2.B`
+- Essential-knowledge families: `1.2.A.*`, `1.2.B.*`
 - Mathematical practices: `1.A`, `1.B`, `1.C`, `2.A`, `2.B`, `3.A`, `3.B`, `3.C`
 
 ## Source References
@@ -18,14 +18,23 @@
 
 ## CED Learning Objectives
 
-- LO 1.2.A: Calculate and interpret the average rate of change of a function over a specified interval.
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 1.2.A: Compare the rates of change at two points using average rates of change near the points. Use **Example 4**. Check **Problem 4** in Independent Practice.
+- LO 1.2.B: Describe how two quantities vary together at different points and over different intervals of a function. Use **Example 4**. Check **Problem 4** in Independent Practice.
 
 ## CED Essential Knowledge
 
-- EK 1.2.A.1: The average rate of change of a function f over the interval [a, b] is (f(b) - f(a)) / (b - a).
-- EK 1.2.A.2: The average rate of change can be interpreted as the slope of the secant line connecting the points (a, f(a)) and (b, f(b)) on the graph of f.
-- EK 1.2.A.3: The units of the average rate of change are the units of the output divided by the units of the input.
-- EK 1.2.A.4: The average rate compares the endpoints. A positive rate means the final value is higher. A negative rate means it is lower. The sign alone does not tell you how the function changes between the endpoints.
+- EK 1.2.A.1: For a < b, the average rate is (f(b) − f(a))/(b − a). This constant rate gives the same net output change over the interval. Use output units per input unit.
+- EK 1.2.A.2: The rate at a point describes how the output changes as the input changes there. If the rate exists, estimate it with average rates on short intervals that contain the point.
+- EK 1.2.A.3: To compare rates at two points, estimate each rate on a sufficiently short interval around that point. Check that both rates exist.
+- EK 1.2.B.1: A rate measures how much one quantity changes per unit change in another.
+- EK 1.2.B.2: With a positive rate, the two quantities change in the same direction.
+- EK 1.2.B.3: With a negative rate, one quantity increases as the other decreases.
+
+An average rate compares the endpoints. Its sign alone cannot establish the direction of change throughout the interval.
+
+The average rate compares the endpoints. A positive average rate means that the final value exceeds the initial value. The function can decrease during part of the interval.
 
 ## Passwater Scaffolding Notes
 

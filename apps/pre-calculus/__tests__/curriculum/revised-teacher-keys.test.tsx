@@ -45,7 +45,17 @@ it.each(topics)(
       "Reflection",
     ].entries()) {
       const row = { topic, version, phaseTitle, prompts: [phases[i].trim()] };
-      expect(teacherKey(row)).toContain([guided, independent, exit][i].trim());
+      const result = teacherKey(row);
+      expect(result).toContain([guided, independent, exit][i].trim());
+      if (phaseTitle === "Independent Practice") {
+        const objectives = guide.split("\n").filter((line) => line.includes("** in Independent Practice."));
+        expect(objectives.length).toBeGreaterThan(0);
+        expect(result).toContain("Check each objective separately.");
+        expect(result?.split("\n").filter((line) => line.includes("** in Independent Practice."))).toEqual(objectives);
+        expect(result).not.toMatch(/CED Essential Knowledge|Scaffolding Notes|Guided Practice Key/);
+      } else {
+        expect(result).not.toContain("Objectives for this work");
+      }
       expect(teacherKey({ ...row, version: version - 1 })).toBeNull();
       expect(teacherKey({ ...row, prompts: ["Changed question"] })).toBeNull();
     }
@@ -63,6 +73,14 @@ it.each(topics)(
     expect(container.querySelector("math")).not.toBeNull();
   },
 );
+
+it("keeps the double-speed clock and shifted tangent asymptotes consistent", () => {
+  const clock = keyFor("3.5").split("**Example 4 — FRQ 3 Revisited:**")[1].split("\n\n")[0];
+  expect(clock).toContain("twice");
+  expect(clock).toContain("30 minutes");
+  expect(clock).toContain("128, 120, 112, 120, 128");
+  expect(keyFor("3.8")).toContain("θ = 1/3 + π/2 + kπ");
+});
 
 it("uses the actual starting heights and separates graph construction from feature calculations", () => {
   const periodic = keyFor("3.1");

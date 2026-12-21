@@ -18,13 +18,17 @@
 
 ## CED Learning Objectives
 
-- LO 3.11.A: Define and analyze secant, cosecant, and cotangent as reciprocal functions. Identify vertical asymptotes and ranges. Solve equations involving reciprocal trig functions.
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 3.11.A: Identify key characteristics of functions that involve quotients of the sine and cosine functions. Use **Example 1**. Check **Problem 1** in Independent Practice.
 
 ## CED Essential Knowledge
 
-- EK 3.11.A.1. Use sec x = 1/cos x when cos x ≠ 0. For sin x ≠ 0 use csc x = 1/sin x and cot x = cos x / sin x. To use cot x = 1/tan x, require both sin x and cos x to be nonzero.
-- EK 3.11.A.2: The graphs of reciprocal functions have vertical asymptotes wherever the denominator is zero. sec x has asymptotes at x = π/2 + kπ. csc x has asymptotes at x = kπ. cot x has asymptotes at x = kπ. The ranges of sec x and csc x are (−∞, −1] ∪ [1, ∞).
-- EK 3.11.A.3: To solve equations involving reciprocal trig functions, isolate the trig function first, then use reciprocal properties to rewrite in terms of sine, cosine, or tangent.
+- EK 3.11.A.1: Use sec θ = 1/cos θ when cos θ ≠ 0.
+- EK 3.11.A.2: Use csc θ = 1/sin θ when sin θ ≠ 0.
+- EK 3.11.A.3: Secant has vertical asymptotes at zeros of cosine. Cosecant has them at zeros of sine. Each has range (−∞, −1] ∪ [1, ∞).
+- EK 3.11.A.4: Use cot θ = cos θ / sin θ when sin θ ≠ 0. The form 1/tan θ also requires cos θ ≠ 0. For example, cot(π/2) = 0 even though tan(π/2) is undefined.
+- EK 3.11.A.5: Cotangent decreases between consecutive vertical asymptotes at θ = kπ for integer k.
 
 ## Passwater Scaffolding Notes
 

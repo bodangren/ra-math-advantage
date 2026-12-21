@@ -6,8 +6,8 @@
 - Unit title: Exponential and Logarithmic Functions
 - AP Exam status: `assessed-on-ap-exam`
 - CED topic ID: `2.2`
-- Learning-objective family: `2.2.A`
-- Essential-knowledge family: `2.2.A.*`
+- Learning-objective families: `2.2.A`, `2.2.B`
+- Essential-knowledge families: `2.2.A.*`, `2.2.B.*`
 - Mathematical practices: `1.A`, `1.B`, `1.C`, `2.A`, `2.B`, `3.A`, `3.B`, `3.C`
 
 ## Source References
@@ -18,15 +18,21 @@
 
 ## CED Learning Objectives
 
-- LO 2.2.A. Construct real functions that extend arithmetic and geometric sequences.
-- LO 2.2.B. Describe similarities and differences between linear and exponential functions.
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 2.2.A: Construct functions of the real numbers that are comparable to arithmetic and geometric sequences. Use **Example 3**. Check **Problem 4** in Independent Practice.
+- LO 2.2.B: Describe similarities and differences between linear and exponential functions. Use **Example 3**. Check **Problem 4** in Independent Practice.
 
 ## CED Essential Knowledge
 
-- EK 2.2.A.1: Arithmetic sequences behave like linear functions: over equal-length input intervals, output values change at a constant rate based on addition. Geometric sequences behave like exponential functions: over equal-length input intervals, output values change proportionately based on multiplication.
-- EK 2.2.A.2: Given two points, the equations of a linear function, exponential function, arithmetic sequence, or geometric sequence can all be written using the same structural patterns: linear uses slope, exponential uses ratios.
-- EK 2.2.A.3: The parallel structure between arithmetic↔linear and geometric↔exponential extends to formulas: a_n = a_0 + d·n corresponds to f(x) = b + mx; g_n = g_0 · r^n corresponds to f(x) = a·b^x.
-- EK 2.2.A.4: Given two points, the equations of a linear function, exponential function, arithmetic sequence, or geometric sequence can all be written. The choice depends on whether differences or ratios are constant in the data.
+- EK 2.2.A.1: Compare a_n = a_0 + dn with f(x) = b + mx. The starting value is a_0 or b. Each unit step adds d or m.
+- EK 2.2.A.2: A known term and difference give a_n = a_k + d(n − k). A point (u,v) and slope m give f(x) = v + m(x − u).
+- EK 2.2.A.3: Compare g_n = g_0·r^n with f(x) = a·b^x. Each unit step multiplies the previous value by a fixed factor. For the exponential model, require a ≠ 0, b > 0 and b ≠ 1.
+- EK 2.2.A.4: Compare g_n = g_k·r^(n − k) with f(x) = v·b^(x − u). Use a known nonzero value v at input u and a positive unit factor b ≠ 1.
+- EK 2.2.A.5: A sequence uses whole-number indices. Its linear or exponential extension can take real inputs. The context can restrict either domain.
+- EK 2.2.B.1: Compare outputs over equal input steps. Constant differences support a linear model. A constant positive ratio other than 1 supports an exponential model. Never divide by zero.
+- EK 2.2.B.2: Both models use an initial value. A linear model adds the same amount per unit. An exponential model multiplies by the same factor per unit.
+- EK 2.2.B.3: For two distinct inputs, use the output difference and input gap to find the slope or arithmetic difference. For compatible nonzero outputs, take the appropriate root of their ratio to find the positive unit factor. An even index gap can leave two possible signs for a geometric sequence.
 
 ## Passwater Scaffolding Notes
 
@@ -41,8 +47,8 @@ Passwater scaffolds by first reviewing the parallel between arithmetic/linear an
 - d) x: 5,10,15,20,25 → k(x): 80,40,20,10,5 → Exponential (constant ratio of 1/2)
 
 **Example 2:** A rumor spreads — 43 people heard it on day 3, 140 on day 6. Geometric sequence model. How many by day 10?
-- g_6 = g_3 · r^3 → 140 = 43 · r^3 → r^3 = 140/43 → r ≈ 1.485
-- g_10 = 43 · (140/43)^(7/3) ≈ 1012 people.
+- g_6 = g_3 · r^3 → 140 = 43 · r^3 → r^3 = 140/43 → r ≈ 1.4821
+- g_10 = 43 · (140/43)^(7/3) ≈ 676 people.
 
 **Example 3:** Theater seats — arithmetic sequence. Fifth row: 31 seats, eleventh row: 49 seats. Twenty-fifth row?
 - d = (49 − 31)/(11 − 5) = 18/6 = 3. a_25 = 31 + 3(25 − 5) = 31 + 60 = 91 seats.
@@ -50,8 +56,8 @@ Passwater scaffolds by first reviewing the parallel between arithmetic/linear an
 **Worksheet A — Problem 5:** Meme spreading — hour 3: 2500 people, hour 6: 20,000. Geometric model. How many by hour 10?
 - r^3 = 20000/2500 = 8, so r = 2. g_10 = 2500 · 2^(10−3) = 2500 · 128 = 320,000 people.
 
-**Worksheet A — Problem 7:** Bald eagle nesting pairs. 1963 (year 0): 417 pairs. 2019 (year 56): 71,400 pairs. Geometric model. How many in 2000 (year 37)?
-- 71400 = 417 · r^56 → r = (71400/417)^(1/56). g_37 = 417 · r^37.
+**Additional practice.** A population grows from 300 pairs in year 0 to 2400 in year 6. Use a positive geometric ratio. Predict the count in year 4.
+- Since r^6 = 8, r = √2. The prediction is 300·(√2)^4 = 1200 pairs.
 
 ## Independent Practice Description
 
@@ -76,7 +82,7 @@ Students receive tables and must determine function type by computing difference
   - Scaffolded Examples: Example 1 (classify from tables), Example 3 (arithmetic model from two points).
   - Guided Practice: Students classify tables from Worksheet A and construct geometric model for rumor problem.
   - Independent Practice: Worksheet A problems 1–7 (classification and modeling), Worksheet B problems 1–6.
-  - Exit Evidence: "x: 10,20,30,40,50 → h(x): 100, 50, 25, 12.5, 6.25. Is this linear, exponential, or neither? Justify."
+  - Exit Evidence. The inputs 1, 4, 7, 10 give outputs 81, 27, 9, 3. Which model fits? Give a reason.
   - CAP Reflection: "What is the difference between constant rate of change and constant proportional change? Give an example of each."
   - Extension: Students compare two data sets — one linear, one exponential — and articulate why the classification differs based on differences vs. ratios.
 

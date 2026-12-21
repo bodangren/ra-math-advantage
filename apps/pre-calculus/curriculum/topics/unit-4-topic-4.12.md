@@ -16,6 +16,20 @@
 - CED errata: `source/college-board/clarification-guidance.md`
 - Passwater instructional source: not available
 
+## CED Learning Objectives
+
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 4.12.A: Determine the output vectors of a linear transformation using a 2 × 2 matrix. Use **Example 1**. Check **Problem 1** in Independent Practice.
+
+## CED Essential Knowledge
+
+- EK 4.12.A.1: For a linear transformation, each output component is a sum of constant multiples of the input components.
+- EK 4.12.A.2: A linear transformation sends the zero vector to the zero vector.
+- EK 4.12.A.3: Write one plane vector as a 2 × 1 column. Place n such columns side by side to form a 2 × n matrix.
+- EK 4.12.A.4: Each linear map from the plane to the plane has one 2 × 2 matrix A with L(v) = Av. Each such matrix defines a linear map.
+- EK 4.12.A.5: Multiply the 2 × n matrix of input columns on the left by A. Each column of the 2 × n result gives the corresponding output vector.
+
 ## Teaching notes
 
 Use the [lesson](../modules/unit-04-parameters-vectors-matrices/lesson-4-12/lesson.md) with the [class plan](../unit-4-class-period-plan.md). These tasks address the [College Board Unit 4 objectives](https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf#page=114). Unit 4 is outside the AP exam.
@@ -23,6 +37,8 @@ Use the [lesson](../modules/unit-04-parameters-vectors-matrices/lesson-4-12/less
 Use 4.12.A to apply a matrix to a column vector. Require one product with the vertex vectors in columns. Each output column gives the image of the matching input vertex. As preparation for 4.13.A.4, compare a region and its image. Keep the sign of the determinant separate from the area factor.
 
 ## Teacher check
+
+For the first task on day 28, the images of (1, 0) and (0, 1) are (2, 0) and (0, 5). The area of the image is 10π.
 
 On day 28 an image area of 35 from an initial area of 10 gives an area factor of 3.5. The determinant could be 3.5 or −3.5. A singular matrix maps the region to zero area.
 

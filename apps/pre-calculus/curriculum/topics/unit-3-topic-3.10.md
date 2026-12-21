@@ -18,13 +18,15 @@
 
 ## CED Learning Objectives
 
-- LO 3.10.A: Solve trigonometric equations and inequalities using the unit circle, algebraic techniques, and interval analysis.
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 3.10.A: Solve equations and inequalities involving trigonometric functions. Use **Example 3**. Check **Problem 3** in Independent Practice.
 
 ## CED Essential Knowledge
 
-- EK 3.10.A.1: To solve a trigonometric equation, isolate the trigonometric function, find corresponding angle measures on the unit circle, consider domain restrictions, and write general solutions using period (2π for sin/cos, π for tan).
-- EK 3.10.A.2: sin(x) = 1/2 has solutions x = π/6 + 2kπ or x = 5π/6 + 2kπ. cos(x) = 1/2 has x = π/3 + 2kπ or x = 5π/3 + 2kπ. tan(x) = 1 has x = π/4 + kπ.
-- EK 3.10.A.3: Trigonometric inequalities use sign charts: set f(x) = 0 and solve, create sign chart with solutions, test intervals, and interpret. The notation sin²x means (sin x)².
+- EK 3.10.A.1: An inverse function gives a principal angle. Use symmetry and the unit circle to find other angles. For inequalities, check the intervals between boundary values and undefined points.
+- EK 3.10.A.2: Add integer multiples of the period to each solution in one cycle. For example, sin x = 1/2 gives x = π/6 + 2kπ or x = 5π/6 + 2kπ for integer k.
+- EK 3.10.A.3: Restrict solutions to the requested interval and the limits of the situation. Check endpoints in the original equation or inequality.
 
 ## Passwater Scaffolding Notes
 

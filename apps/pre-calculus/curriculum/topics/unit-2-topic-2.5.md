@@ -6,8 +6,8 @@
 - Unit title: Exponential and Logarithmic Functions
 - AP Exam status: `assessed-on-ap-exam`
 - CED topic ID: `2.5`
-- Learning-objective family: `2.5.A`
-- Essential-knowledge family: `2.5.A.*`
+- Learning-objective families: `2.5.A`, `2.5.B`
+- Essential-knowledge families: `2.5.A.*`, `2.5.B.*`
 - Mathematical practices: `1.A`, `1.B`, `1.C`, `2.A`, `2.B`, `3.A`, `3.B`, `3.C`
 
 ## Source References
@@ -18,13 +18,22 @@
 
 ## CED Learning Objectives
 
-- LO 2.5.A: Create exponential models from contextual data using two input-output pairs or regression, convert between time units in exponential models, and work with the natural base e.
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 2.5.A: Construct a model for situations involving proportional output values over equal-length input-value intervals. Use **Example 3**. Check **Problem 3** in Independent Practice.
+- LO 2.5.B: Apply exponential models to answer questions about a data set or contextual scenario. Use **Example 3**. Check **Problem 1** in Independent Practice.
 
 ## CED Essential Knowledge
 
-- EK 2.5.A.1: An exponential model can be constructed from the common ratio and initial value, or from two input-output pairs. If data does not display proportional growth, adding or subtracting a constant from output values may reveal proportional growth, indicating an exponential model with vertical translation.
-- EK 2.5.A.2: The natural number e ≈ 2.718 is often used as the base in exponential models of real-world phenomena. Exponential regression (ExpReg) on a graphing calculator produces a model of the form y = a · b^x.
-- EK 2.5.A.3: Converting between time units requires recalculating the base of the exponential model. For example, an annual growth rate of 13% yields monthly growth factor b^(1/12).
+- EK 2.5.A.1: Equal input steps produce proportional outputs in an exponential model. For whole-number steps, multiply the initial value by the unit factor at each step.
+- EK 2.5.A.2: Add or subtract the same constant from all outputs to test for a hidden common ratio.
+- EK 2.5.A.3: Use the initial value and unit factor to write y = a·b^x. Given two data points, substitute both and solve the two equations for a and b.
+- EK 2.5.A.4: Transform a·b^x to fit the situation. For example, use a vertical shift to represent a nonzero limiting value.
+- EK 2.5.A.5: Use exponential regression on a calculator to fit a·b^x to suitable data. Check the fit against the observations.
+- EK 2.5.A.6: The natural base e is approximately 2.718. A model such as A(t) = A_0·e^(kt) describes continuous growth or decay.
+- EK 2.5.B.1: In a·b^x, each unit step multiplies the output by b. For positive quantities, the percent change per unit is 100(b − 1)%.
+- EK 2.5.B.2: Rewrite the exponent to change the time unit. An annual factor of 1.13 gives a monthly factor of 1.13^(1/12).
+- EK 2.5.B.3: Predict an output from a given input or solve for the input that gives a specified output. Check both values against the context.
 
 ## Passwater Scaffolding Notes
 
@@ -34,11 +43,11 @@ Passwater introduces the concept that sometimes exponential data doesn't look pr
 
 **Example 1:** Find constants revealing proportional growth:
 - a) x: 0,1,2,3,4 → f(x): 7,13,25,49,97. Subtract 1: 6,12,24,48,96 — ratios of 2. Exponential.
-- b) x: 0,1,2,3,4 → g(x): 2,10,34,106,322. Subtract 2: 0,8,32,104,320 — ratios of ~4. Exponential.
+- b) For inputs 0, 1, 2, 3, 4 the outputs are 2, 10, 34, 106, 322. Add 2 to get 4, 12, 36, 108, 324. The ratio is 3. Thus g(x) = 4·3^x − 2.
 - c) x: 0,1,2,3,4 → h(x): 63,31,15,7,3. Add 1: 64,32,16,8,4 — ratios of 1/2. Exponential decay.
 
 **Example 2:** Stadium fans — F(t) = a · b^t. 47 fans at t = 2 min, 2602 fans at t = 20 min.
-- Equations: 47 = a · b^2 and 2602 = a · b^18. Divide: 2602/47 = b^16 → b = (2602/47)^(1/16).
+- Use 47 = a·b^2 and 2602 = a·b^20. Divide to obtain b^18 = 2602/47. Thus b = (2602/47)^(1/18) and a = 47/b².
 
 **Example 4:** Bacteria: B(t) = 17e^(0.31t).
 - (a) A(t) = a · b^t is equivalent — b = e^0.31 ≈ 1.363.
@@ -47,12 +56,12 @@ Passwater introduces the concept that sometimes exponential data doesn't look pr
 
 **Example 5:** Deer population — 50 deer, increases 13% each year. D(t) = a · b^t.
 - (a) a = 50, b = 1.13.
-- (b) D(6) = 50 · (1.13)^6 ≈ 103.8 deer.
+- (b) D(6) = 50 · (1.13)^6 ≈ 104.1 deer.
 - (c) Monthly: D(m) = 50 · (1.13)^(m/12), so new base k = 1.13^(1/12) ≈ 1.0102.
 
-**Worksheet A — Problem 3:** Alien video: y = 1391(1.07)^m where m is minutes.
-- (a) After 2 hours (120 min): y = 1391(1.07)^120.
-- (b) Convert to seconds: y = 1391 · b^s. Since 1 min = 60 sec, b^(60) = 1.07, so b = 1.07^(1/60).
+**Video model.** A video has 500(1.03)^m views after m minutes.
+- At 90 minutes, the model predicts 500(1.03)^90 views.
+- For s seconds, use 500(1.03)^(s/60). The factor per second is 1.03^(1/60).
 
 ## Independent Practice Description
 
@@ -76,7 +85,7 @@ Students create exponential regression models from data tables (child malaria de
   - Scaffolded Examples: Examples 1–2 (reveal proportional growth, write two equations from two points).
   - Guided Practice: Students create model for stadium fans problem and convert deer model to months.
   - Independent Practice: Worksheet A problems 1–11 (regression, time conversion, vertical translation detection).
-  - Exit Evidence: "A bacteria culture has 200 bacteria at t = 1 and 1600 at t = 4. Write two equations for B(t) = a · b^t."
+  - Exit Evidence. A sample has a mass of 90 milligrams at hour 1 and 40 milligrams at hour 3. Find the initial mass and hourly factor.
   - CAP Reflection: "Why does converting from years to months require recalculating the base, not just dividing time by 12?"
 
 ## Lesson answers

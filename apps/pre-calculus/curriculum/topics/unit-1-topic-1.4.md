@@ -18,13 +18,17 @@
 
 ## CED Learning Objectives
 
-- LO 1.4.A: Identify and classify extrema and points of inflection of a polynomial function from its graph.
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 1.4.A: Identify key characteristics of polynomial functions related to rates of change. Use **Example 3**. Check **Problem 3** in Independent Practice.
 
 ## CED Essential Knowledge
 
-- EK 1.4.A.1: A polynomial function is any function representation equivalent to the form p(x) = aₙxⁿ + aₙ₋₁xⁿ⁻¹ + ⋯ + a₁x + a₀, where n is a positive integer, each aᵢ is a real number, and aₙ is nonzero.
-- EK 1.4.A.2: A relative minimum or relative maximum occurs where a polynomial switches between decreasing and increasing. The absolute maximum is the greatest of all local maxima; the absolute minimum is the least of all local minima.
-- EK 1.4.A.3: A point of inflection occurs where a function changes concavity. At a point of inflection, the rate of change switches between increasing and decreasing.
+- EK 1.4.A.1: Write a nonconstant polynomial as p(x) = aₙxⁿ + ⋯ + a₁x + a₀. The coefficients are real. The degree n is a positive integer. The leading term is aₙxⁿ with leading coefficient aₙ ≠ 0. A nonzero constant has degree zero.
+- EK 1.4.A.2: A change from increasing to decreasing gives a local maximum. The reverse gives a local minimum. Check included endpoints on a restricted domain. An absolute maximum or minimum must be the greatest or least output on the whole domain.
+- EK 1.4.A.3: Between two distinct real zeros of a nonconstant polynomial, there is at least one local maximum or minimum.
+- EK 1.4.A.4: On the real line, an even-degree polynomial has an absolute minimum or maximum. For a quadratic, it occurs at the vertex.
+- EK 1.4.A.5: An inflection point marks a change in concavity. The rate of change switches from increasing to decreasing or from decreasing to increasing.
 
 ## Passwater Scaffolding Notes
 

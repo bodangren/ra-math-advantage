@@ -21,15 +21,17 @@
 
 ## CED Learning Objectives
 
-- LO 2.6.A: Construct linear, quadratic, and exponential equations from measurements. Explain how the context supports a model.
-- LO 2.6.B: Validate a fitted model with data. Use residual plots and the consequences of prediction errors to justify the choice.
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 2.6.A: Construct linear, quadratic, and exponential models based on a data set. Use **Example 1**. Check **Problem 1** in Independent Practice.
+- LO 2.6.B: Validate a model constructed from a data set. Use **Example 2**. Check **Problem 2** in Independent Practice.
 
 ## CED Essential Knowledge
 
-- EK 2.6.A.1: When the rate changes slightly, several model families can fit the same observations.
+- EK 2.6.A.1: A linear, quadratic or exponential model can fit data when the rate of change varies only slightly.
 - EK 2.6.A.2: Compare the models with the situation and the input interval in mind.
 - EK 2.6.B.1: Subtract the prediction from the observation. Plot the input horizontally and the residual vertically. Scatter around zero without a clear pattern supports the fit.
-- EK 2.6.B.2: The residual sign shows the direction of the difference. The absolute value gives its size. Compare intervals and decide which direction of error costs more.
+- EK 2.6.B.2: A positive residual means the model underestimates. A negative residual means it overestimates. Use the absolute residual for size. Compare intervals and decide which direction of error costs more.
 
 ## Passwater Scaffolding Notes
 

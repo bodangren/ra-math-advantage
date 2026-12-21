@@ -6,8 +6,8 @@
 - Unit title: Functions Involving Parameters, Vectors, and Matrices
 - AP Exam status: `not-assessed-on-ap-exam`
 - CED topic ID: `4.8`
-- Learning-objective family: `4.8.A`, `4.8.B`, `4.8.C`, `4.8.D`
-- Essential-knowledge family: `4.8.A.*`, `4.8.B.*`, `4.8.C.*`, `4.8.D.*`
+- Learning-objective families: `4.8.A`, `4.8.B`, `4.8.C`, `4.8.D`
+- Essential-knowledge families: `4.8.A.*`, `4.8.B.*`, `4.8.C.*`, `4.8.D.*`
 - Mathematical practices: `1.A`, `1.B`, `1.C`, `2.A`, `2.B`, `3.A`, `3.B`, `3.C`
 
 ## Source References
@@ -16,6 +16,29 @@
 - CED errata: `source/college-board/clarification-guidance.md`
 - Passwater instructional source: not available
 
+## CED Learning Objectives
+
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 4.8.A: Identify characteristics of a vector. Use **Example 1**. Check **Problem 2** in Independent Practice.
+- LO 4.8.B: Determine sums and products involving vectors. Use **Example 1**. Check **Problem 3** in Independent Practice.
+- LO 4.8.C: Determine a unit vector for a given vector. Use **Example 1**. Check **Problem 3** in Independent Practice.
+- LO 4.8.D: Determine angle measures between vectors and magnitudes of vectors involved in vector addition. Use **Example 2**. Check **Problem 4** in Independent Practice.
+
+## CED Essential Knowledge
+
+- EK 4.8.A.1: Draw a vector as a directed segment from its tail to its head. Its length is the magnitude.
+- EK 4.8.A.2: For a tail at (x₁, y₁) and a head at (x₂, y₂), the vector is ⟨x₂ − x₁, y₂ − y₁⟩. Equal endpoints give the zero vector.
+- EK 4.8.A.3: The magnitude of ⟨a, b⟩ is √(a² + b²). A nonzero vector points in the direction from the origin to (a, b). The zero vector has no direction.
+- EK 4.8.A.4: Measure θ counterclockwise from the positive x-axis. A vector of length r with direction θ has components ⟨r cos θ, r sin θ⟩.
+- EK 4.8.B.1: Multiply each component by the scalar. A positive scalar preserves direction. A negative scalar reverses it. A factor of zero gives the zero vector.
+- EK 4.8.B.2: Add corresponding components. For a drawing, place the second tail at the first head. Draw the sum from the first tail to the second head.
+- EK 4.8.B.3: The dot product is a scalar. Multiply corresponding components and add the products. Thus ⟨a, b⟩ · ⟨c, d⟩ = ac + bd.
+- EK 4.8.C.1: A unit vector has length 1. Divide each component of a nonzero vector by its magnitude to preserve its direction and obtain length 1.
+- EK 4.8.C.2: For the coordinate unit vectors i = ⟨1, 0⟩ and j = ⟨0, 1⟩, write ⟨a, b⟩ = ai + bj.
+- EK 4.8.D.1: For nonzero vectors u and v, u · v = ‖u‖‖v‖ cos θ. Here θ is the angle between them. A zero dot product then means the vectors are perpendicular.
+- EK 4.8.D.2: Draw a triangle for the vector sum. Use the Law of Sines or the Law of Cosines to find missing angles and lengths. Check whether the triangle uses the supplement of the angle between the vectors.
+
 ## Teaching notes
 
 Use the [lesson](../modules/unit-04-parameters-vectors-matrices/lesson-4-8/lesson.md) with the [class plan](../unit-4-class-period-plan.md). These tasks address the [College Board Unit 4 objectives](https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf#page=114). Unit 4 is outside the AP exam.
@@ -23,6 +46,8 @@ Use the [lesson](../modules/unit-04-parameters-vectors-matrices/lesson-4-8/lesso
 Use 4.8.A for components and magnitude. Use 4.8.B for vector sums and scalar multiplication. For 4.8.B.3, compute the dot product from the components. For 4.8.C, require a vector of length one in the original direction. For 4.8.D.1, use the dot product to find the angle between nonzero vectors. For 4.8.D.2, check the magnitude of the sum with a triangle.
 
 ## Teacher check
+
+On day 18 the sum is ⟨5, 3⟩. The dot product is 2. The scalar multiple is ⟨6, −3⟩. On day 22 the dot product of the forces is 7.5 N².
 
 On day 22 the forces of 3 N and 5 N have an included angle of 60° for a sum of 7 N. The largest possible sum is 8 N. The exit angle is 90°.
 

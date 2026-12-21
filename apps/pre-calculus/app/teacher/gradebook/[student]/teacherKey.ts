@@ -40,5 +40,14 @@ export function teacherKey(row: {
   if (!solution || !check) return null;
   const target = phase === 2 ? "exit ticket" : row.phaseTitle.toLowerCase();
   const review = check.split("**Return.**")[1]?.toLowerCase().includes(target);
-  return review ? solution + "\n\n### Prerequisite check\n\n" + check : solution;
+  const answer = review ? solution + "\n\n### Prerequisite check\n\n" + check : solution;
+  if (row.phaseTitle !== "Independent Practice") return answer;
+  const objectives = guide.match(/^- (?:Learning Objective \(LO\)|LO) \d+\.\d+\.[A-Z]: .+$/gm);
+  if (!objectives) return answer;
+  return [
+    "### Objectives for this work",
+    "Use the numbers from the student lesson. Check each objective separately. The total score alone cannot show mastery.",
+    objectives.join("\n"),
+    answer,
+  ].join("\n\n");
 }

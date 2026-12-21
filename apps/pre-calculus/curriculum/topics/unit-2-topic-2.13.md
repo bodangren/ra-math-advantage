@@ -6,8 +6,8 @@
 - Unit title: Exponential and Logarithmic Functions
 - AP Exam status: `assessed-on-ap-exam`
 - CED topic ID: `2.13`
-- Learning-objective family: `2.13.A`
-- Essential-knowledge family: `2.13.A.*`
+- Learning-objective families: `2.13.A`, `2.13.B`
+- Essential-knowledge families: `2.13.A.*`, `2.13.B.*`
 - Mathematical practices: `1.A`, `1.B`, `1.C`, `2.A`, `2.B`, `3.A`, `3.B`, `3.C`
 
 ## Source References
@@ -18,13 +18,18 @@
 
 ## CED Learning Objectives
 
-- LO 2.13.A: Solve exponential and logarithmic equations and inequalities by isolating and converting between forms, using log properties and common bases, finding inverses of exponential/log functions in general form, and checking for extraneous solutions.
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 2.13.A: Solve exponential and logarithmic equations and inequalities. Use **Example 6**. Check **Problem 5** in Independent Practice.
+- LO 2.13.B: Construct the inverse function for exponential and logarithmic functions. Use **Example 5**. Check **Problem 4** in Independent Practice.
 
 ## CED Essential Knowledge
 
-- EK 13.A.1: Converting between forms: b^c = a ↔ log_b(a) = c. Steps: (1) isolate the exponential or log, (2) convert to the alternate form, (3) solve for the variable, (4) simplify.
-- EK 13.A.2: Equations with multiple logarithms use log properties to simplify to one of two forms: log_a(x) = b (convert to exponential) or log_a(x) = log_a(y) (set x = y). Always check for extraneous solutions — log properties can create solutions outside the domain.
-- EK 13.A.3: Equations with multiple exponentials can be solved by finding common bases using exponent properties, then setting exponents equal. For inequalities, preserve the comparison when the common base is greater than 1. Reverse it when the base is between 0 and 1. Check the logarithm domains.
+- EK 2.13.A.1: Use exponent rules, logarithm rules and inverse operations to solve equations and inequalities. Compare exponents for a common base. Reverse an inequality for a decreasing function with 0 < b < 1.
+- EK 2.13.A.2: Check each candidate from a graph or equation against the original expressions and the context. Reject nonpositive logarithm arguments and inadmissible values.
+- EK 2.13.A.3: To change exponential bases, use b^x = c^(x·log_c(b)) for b > 0, c > 0 and c ≠ 1. For example, b^x = e^(x·ln(b)).
+- EK 2.13.B.1: To invert y = a·b^(x + h) + k, undo each operation in reverse order. The inverse is log_b((x − k)/a) − h. Require (x − k)/a > 0.
+- EK 2.13.B.2: To invert y = a·log_b(x + h) + k, reverse the operations. The inverse is b^((x − k)/a) − h. Its range is (−h, ∞). Both inverse rules require a ≠ 0, b > 0 and b ≠ 1.
 
 ## Passwater Scaffolding Notes
 
@@ -44,7 +49,7 @@ Passwater scaffolds equation solving in four stages: (1) single exponential/log 
 
 **Example 3:** Solve (multiple logs, check extraneous):
 - a) log(3) + log(x+4) = log(5x−2) → log(3(x+4)) = log(5x−2) → 3x + 12 = 5x − 2 → x = 7
-- b) ln(x+1) − ln(3x−5) = ln(7) → ln((x+1)/(3x−5)) = ln(7) → (x+1)/(3x−5) = 7 → x + 1 = 21x − 35 → 20x = 36 → x = 9/5. Check: 3(9/5) − 5 = 27/5 − 25/5 = 2/5 > 0 ✓
+- b) For ln(x + 5) − ln(x − 1) = ln(4), require x > 1. The equation x + 5 = 4(x − 1) gives x = 3. Check that 8/2 = 4.
 - c) log₃(x+2) + log₃(x−3) = log₃(14) → (x+2)(x−3) = 14 → x² − x − 20 = 0 → (x−5)(x+4) = 0. x = 5 ✓, x = −4 ✗ (extraneous: x − 3 = −7 < 0)
 
 **Example 7:** Solve (common bases):
@@ -54,7 +59,7 @@ Passwater scaffolds equation solving in four stages: (1) single exponential/log 
 - d) (1/2)^(5x+7) = 4^x → 2^(−5x−7) = 2^(2x) → −5x − 7 = 2x → x = −1
 
 **Part II — Example 1:** Find inverse of f(x) = 4^(3x+2) − 15.
-- y = 4^(3x+2) − 15 → y + 15 = 4^(3x+2) → log₄(y+15) = 3x+2 → x = (log₄(y+15) − 2)/3. So f⁻¹(x) = (log₄(x+15) − 2)/3.
+- y = 4^(3x+2) − 15 → y + 15 = 4^(3x+2) → log₄(y+15) = 3x+2 → x = (log₄(y+15) − 2)/3. So f⁻¹(x) = (log₄(x+15) − 2)/3 for x > −15.
 
 **Part II — Example 5:** g(x) = ln(x²+5), h(x) = ln(x+4). Find x where g(x) < h(x).
 - ln(x²+5) < ln(x+4) → x² + 5 < x + 4 → x² − x + 1 < 0. Discriminant = 1 − 4 = −3 < 0, so x² − x + 1 > 0 for all x. No solution.
@@ -82,7 +87,7 @@ Students solve single exponential/log equations (3^(x+4) = 15, 4^(x+3) − 7 = 2
   - Scaffolded Examples: Examples 1–3 (single exponential, single log, multiple logs with extraneous check).
   - Guided Practice: Students solve: 3^(x+4) = 15, 2 log₃(x+3) + 4 = 10, log(3) + log(x+4) = log(5x−2).
   - Independent Practice: Worksheet A problems 1–20 (single and multiple equations), Worksheet B problems 1–12 (common bases), Worksheet C problems 1–6 (inverses), problems 7–9 (inequalities).
-  - Exit Evidence: "Solve log₃(2x−1) − log₃(x+3) = log₃4. Check for extraneous solutions."
+  - Exit Evidence. Solve log₂(3x − 2) − log₂(x + 1) = log₂(5). State the domain. Check each candidate.
   - CAP Reflection: "Why must you always check for extraneous solutions when solving log equations?"
 
 ## Lesson answers

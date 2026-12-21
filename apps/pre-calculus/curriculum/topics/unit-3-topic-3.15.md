@@ -18,14 +18,17 @@
 
 ## CED Learning Objectives
 
-- LO 3.15.A: Analyze rates of change of polar functions. Describe how the distance from the origin changes as θ varies. Compute average rates of change over intervals and use them for estimation.
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 3.15.A: Describe characteristics of the graph of a polar function. Use **Example 2**. Check **Problem 1** in Independent Practice.
 
 ## CED Essential Knowledge
 
-- EK 3.15.A.1: Given a polar function r = f(θ), r is a "signed radius" that can be positive or negative. The distance from the origin to a point (r, θ) is |r|.
-- EK 3.15.A.2: When r is positive and increasing, the distance from the origin is increasing. When r is positive and decreasing, the distance is decreasing. When r is negative and increasing, the distance is decreasing. When r is negative and decreasing, the distance is increasing.
-- EK 3.15.A.3. Compare |r| to find distances. A relative maximum of a negative signed radius gives a local minimum of distance. Also check zeros of r and the interval endpoints.
-- EK 3.15.A.4: The average rate of change of r with respect to θ over [a, b] is (f(b) − f(a))/(b − a). This indicates the rate at which the radius is changing per radian. It can be used to estimate values of f(θ) within the interval using point-slope form.
+- EK 3.15.A.1: Distance from the pole increases when r is positive and increasing or negative and decreasing.
+- EK 3.15.A.2: Distance decreases when r is positive and decreasing or negative and increasing.
+- EK 3.15.A.3: Compare |r| at turning points, zeros and endpoints. A negative local minimum of r gives a local maximum of distance. A zero gives minimum distance.
+- EK 3.15.A.4: The average rate of change of the signed radius on [a, b] is (f(b) − f(a))/(b − a) for a < b. For distance, use |f| instead.
+- EK 3.15.A.5: To estimate the radius inside an interval, multiply the average rate by the angle change from the left endpoint. Add the starting radius.
 
 ## Passwater Scaffolding Notes
 
@@ -54,13 +57,13 @@ Note: This topic has notes-only coverage (5 pages) with no worksheets.
 
 **Example 1:** Graph of f(x) = r shown for a ≤ θ ≤ b. Complete a table: for each interval, determine whether r is positive/negative and increasing/decreasing, then determine distance behavior.
 
-**Example 2:** f(θ) = r, 0 ≤ θ ≤ 2π. Which statement is true about distance between (r, θ) and origin?
-- (A) Distance increasing for [0, π/2] because r positive and increasing. (Correct)
-- (B) Distance increasing for [π/2, π] because r negative and increasing. (Incorrect — r neg and increasing means distance decreasing)
+**Example 2:** For r = −cos θ on [0, π], decide when distance increases.
+- On [0, π/2], r increases from −1 to 0. Distance decreases from 1 to 0.
+- On [π/2, π], r increases from 0 to 1. Distance increases from 0 to 1.
 
 **Example 3:** f(θ) shown in rectangular coordinates. On which interval is the distance from the origin decreasing? Students read the rectangular graph to determine sign and monotonicity of r, then apply the table.
 
-**Example 4:** r = f(θ), 0 ≤ θ ≤ 2π. Relative minimum on interval where r changes from decreasing to increasing (distance goes from decreasing to increasing). Relative maximum where r changes from increasing to decreasing.
+**Example 4:** Use |r| for distance. Where r > 0, local maxima and minima of r have the same type for distance. Where r < 0, the types reverse. At r = 0, distance is zero and has a minimum. Check the endpoints separately.
 
 **Example 5:** Graph of polar function. Average rate of change over interval [a, b] = (f(b) − f(a))/(b − a).
 

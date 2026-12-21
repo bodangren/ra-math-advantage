@@ -18,13 +18,18 @@
 
 ## CED Learning Objectives
 
-- LO 1.12.A: Describe and apply vertical translations, horizontal translations, vertical dilations, horizontal dilations, and reflections to functions and determine the effects on domain, range, and graph behavior.
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 1.12.A: Construct a function that is an additive and/or multiplicative transformation of another function. Use **Example 1**. Check **Problem 2** in Independent Practice.
 
 ## CED Essential Knowledge
 
-- EK 1.12.A.1: g(x) = f(x) + k produces a vertical translation of k units. g(x) = f(x + h) produces a horizontal translation of −h units.
-- EK 1.12.A.2: g(x) = a·f(x) produces a vertical dilation by a factor of |a|. If a < 0, the graph reflects over the x-axis. g(x) = f(bx) produces a horizontal dilation by a factor of |1/b|. If b < 0, the graph reflects over the y-axis.
-- EK 1.12.A.3: Transformations affect the domain and range of a function. A horizontal dilation by factor |1/b| scales the domain; a vertical dilation by |a| scales the range. Translations shift both accordingly.
+- EK 1.12.A.1: For g(x) = f(x) + k, add k to each vertical coordinate. A positive k moves the graph up.
+- EK 1.12.A.2: For g(x) = f(x + h), subtract h from each horizontal coordinate. A positive h moves the graph left.
+- EK 1.12.A.3: For g(x) = af(x) with a ≠ 0, scale the vertical coordinates by |a|. If a < 0, also reflect the graph across the x-axis.
+- EK 1.12.A.4: For g(x) = f(bx) with b ≠ 0, scale the horizontal coordinates by 1/|b|. If b < 0, also reflect the graph across the y-axis.
+- EK 1.12.A.5: Combine translations, dilations and reflections. The original set of points is the preimage. The resulting set is the image.
+- EK 1.12.A.6: Check the new domain and range. For g(x) = af(b(x − h)) + k with nonzero a and b, each original point (p,q) maps to (p/b + h, aq + k). Check the order and inclusion of endpoints.
 
 ## Passwater Scaffolding Notes
 

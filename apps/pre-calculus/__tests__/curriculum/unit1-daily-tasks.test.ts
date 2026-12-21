@@ -100,10 +100,55 @@ describe("Unit 1 daily tasks", () => {
     expect(day(44).scaffoldedExamples).toContain("52.36%");
     expect(day(44).independentPractice).not.toContain("9.21");
     for (const text of [day(45).scaffoldedExamples, row(45)]) {
-      expect(text).toContain("−3.78 percentage points");
+      expect(text).toContain("−1.6 percentage points");
+      expect(text).not.toMatch(/58\.78|−3\.78/);
     }
     expect(day(46).scaffoldedExamples).toContain("177.14");
     expect(day(46).scaffoldedExamples).toContain("−137.18");
     expect(day(47).exitEvidence).toMatch(/x²/);
   });
+
+  it("requires a graph, a comparison near two points and changes between rates", () => {
+    expect(day(3).independentPractice).toMatch(/cyclist.*[Dd]raw.*distance.*time/);
+    expect(day(5).independentPractice).toContain("[0.9,1.1]");
+    expect(day(5).independentPractice).toContain("[3.9,4.1]");
+    expect(day(6).independentPractice).toMatch(/distance.*speed/);
+    expect(day(7).independentPractice).toMatch(/sequence.*2ⁿ/);
+    expect(day(8).independentPractice).toMatch(/divide.*2.*consecutive rates/i);
+  });
+
+  it("checks polynomial parity, division, full expansion and rule construction", () => {
+    expect(day(17).independentPractice).toMatch(/even, odd or neither/);
+    expect(day(17).exitEvidence).toContain("p(−x)");
+    expect(day(34).independentPractice).toMatch(/quotient.*remainder/);
+    expect(day(36).independentPractice).toMatch(/[Ee]xpand.*\(2x−3\)⁴.*coefficient/);
+    expect(day(41).independentPractice).toMatch(/[Ww]rite.*rule.*left 3/);
+  });
+
+  it("reserves the stock and percentage answers for independent work", () => {
+    expect(day(43).scaffoldedExamples).not.toMatch(/87\.58|36\.57|185\.97/);
+    expect(day(43).independentPractice).toMatch(/87\.58.*assumption.*risk/);
+    expect(day(45).warmUp).not.toContain("2021");
+    expect(day(45).independentPractice).toMatch(/salt.*concentration.*domain/);
+    expect(day(46).independentPractice).toMatch(/2021.*residual/);
+    expect(row(46)).toMatch(/balloon.*2\.5.*8/);
+  });
+});
+
+it("includes the last objective in each review and assessment range", () => {
+  for (const [day, start, end] of [
+    [10, "1.1.A", "1.3.B"],
+    [20, "1.1.A", "1.6.A"],
+    [37, "1.7.A", "1.11.C"],
+    [47, "1.1.A", "1.14.C"],
+  ] as const) {
+    for (const period of periods.slice(day - 1, day + 1)) {
+      expect(period).toMatchObject({
+        competencyTarget: {
+          learningObjectiveFamily: start + "-" + end,
+          essentialKnowledgeFamily: start + ".*-" + end + ".*",
+        },
+      });
+    }
+  }
 });

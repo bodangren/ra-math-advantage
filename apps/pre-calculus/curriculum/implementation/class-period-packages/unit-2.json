@@ -38,10 +38,10 @@
       "problemFamily": "apc_2_1",
       "dailyPhases": {
         "warmUp": "Sequence A: 3, 7, 11, 15, 19... \"What comes next? Compute the difference between consecutive terms. What stays constant?\"",
-        "topicIntroduction": "A sequence is a function from natural numbers to real numbers — discrete points, never connected. Arithmetic sequences have constant difference d. Formula: a_n = a_0 + d·n or a_n = a_k + d(n−k). Arithmetic sequences behave like linear functions.",
+        "topicIntroduction": "A sequence is a function of whole-number indices. Use the stated starting index. Plot separate points. Arithmetic sequences have constant difference d. Formula: a_n = a_0 + d·n or a_n = a_k + d(n−k). Arithmetic sequences behave like linear functions.",
         "scaffoldedExamples": "Example 1: a_n = 4n − 3. Find a_1 (=1) and a_7 (=25). Example 2: classify (a) s_n = 2−3n (arithmetic, d=−3), (b) s_n = 6−2^n (neither), (c) −7,−2,3,8... (arithmetic, d=5). Example 3: a_n arithmetic, a_3 = 8, d = −3 → a_n = 17−3n, a_12 = −19. Example 4: a_n arithmetic, a_2 = 7, a_6 = 9 → d = 1/2, a_n = (n+12)/2.",
         "guidedPractice": "Students classify Problem 1 from Worksheet A: (a) 12,7,2,−3,−8 (arithmetic, d=−5), (b) −5,10,−20,40 (geometric, r=−2), (c) 1,1,2,3,5,8 (neither — Fibonacci). Then find a_n for a_5 = −1, a_3 = −9.",
-        "independentPractice": "Use Lesson 2.1, Independent Practice Problem 5. An arithmetic sequence has a_5 = 7 and a_3 = −9. Find a_n and a_20. Check both given terms.",
+        "independentPractice": "Use Lesson 2.1, Independent Practice Problem 5. An arithmetic sequence has a_5 = 7 and a_3 = −9. Find a_n and a_20. Check both given terms. In Problem 6, write the rule for Club A. State its whole-number domain and check week 3.",
         "exitEvidence": "An arithmetic sequence has a_2 = 11 and a_6 = −1. Find an explicit formula for a_n. Check both given terms.",
         "capReflection": "What persistence move did you make when the common difference was negative?"
       }
@@ -59,8 +59,8 @@
         "examStatus": "assessed-on-ap-exam"
       },
       "competencyTarget": {
-        "learningObjectiveFamily": "2.1.A",
-        "essentialKnowledgeFamily": "2.1.A.*",
+        "learningObjectiveFamily": "2.1.B",
+        "essentialKnowledgeFamily": "2.1.B.*",
         "mathematicalPractices": [
           "1.A",
           "1.B",
@@ -77,9 +77,9 @@
       "dailyPhases": {
         "warmUp": "Sequence B: 3, 6, 12, 24, 48... \"What comes next? Compute the ratio of consecutive terms. What stays constant?\"",
         "topicIntroduction": "Each geometric term equals the previous term times r. Use g_n = g_k · r^(n−k) for n ≥ k. Divide two nonzero terms to find a power of r. An even index gap can leave two possible signs for r. Only a positive ratio gives the usual real exponential model.",
-        "scaffoldedExamples": "Use the Unit 2 notes. With g_1 = 5 and r = −2, g_n = 5·(−2)^(n−1). Thus g_6 = −160. For g_3 = −2 and g_6 = 128, r³ = −64. Then r = −4 and g_11 = −2·(−4)^8 = −131072.",
+        "scaffoldedExamples": "Use the Unit 2 notes. With g_1 = 4 and r = −2, g_n = 4·(−2)^(n−1). Thus g_6 = −128. For g_3 = −2 and g_6 = 128, r³ = −64. Then r = −4 and g_11 = −2·(−4)^8 = −131072.",
         "guidedPractice": "Use g_1 = 12 and g_4 = 96. Divide the terms to get r³ = 8. Find r and write the formula for g_n. Check g_4.",
-        "independentPractice": "Use Lesson 2.1, Independent Practice Problem 3. A geometric sequence has g_2 = 48 and g_7 = 1.5. Find g_n and g_10.",
+        "independentPractice": "Use Lesson 2.1, Independent Practice Problem 3. A geometric sequence has g_2 = 48 and g_7 = 1.5. Find g_n and g_10. In Problem 6, write the rule for Club B. State its whole-number domain and check week 3.",
         "exitEvidence": "In a geometric sequence, g_1 = 4 and r = −3. Find g_n and g_4. Explain the sign of g_4.",
         "capReflection": "What adaptability move did you make when the ratio was negative?"
       }
@@ -97,8 +97,8 @@
         "examStatus": "assessed-on-ap-exam"
       },
       "competencyTarget": {
-        "learningObjectiveFamily": "2.2.A",
-        "essentialKnowledgeFamily": "2.2.A.*",
+        "learningObjectiveFamily": "2.2.B",
+        "essentialKnowledgeFamily": "2.2.B.*",
         "mathematicalPractices": [
           "1.A",
           "1.B",
@@ -117,7 +117,7 @@
         "topicIntroduction": "Check for equal input steps first. Constant differences in the outputs fit a linear model. A constant positive ratio other than 1 fits an exponential model. Do not divide by zero. Some tables fit neither model.",
         "scaffoldedExamples": "Use inputs 0, 2, 4, 6. The outputs 1, 4, 7, 10 have difference 3. The outputs 2, 8, 32, 128 have ratio 4 per two input units. The outputs 1, 4, 9, 16 have neither pattern.",
         "guidedPractice": "For inputs 1, 2, 3, 4, compare the outputs 9, 7, 5, 3 with 8, 4, 2, 1 and 1, 4, 9, 16. Check the differences and ratios. Which model fits each table?",
-        "independentPractice": "Use Lesson 2.2, Independent Practice Problem 1. Classify each of the three tables as linear, exponential or neither. Use the input steps and output changes as evidence.",
+        "independentPractice": "Use Lesson 2.2, Independent Practice Problem 1. Classify each of the three tables as linear, exponential or neither. Use the input steps and output changes as evidence. Compare constant differences with constant ratios for equal input steps.",
         "exitEvidence": "The inputs 1, 4, 7, 10 give outputs 81, 27, 9, 3. Is this pattern linear, exponential or neither? Justify your answer.",
         "capReflection": "What courage move did you make when neither difference nor ratio was constant?"
       }
@@ -152,10 +152,10 @@
       "problemFamily": "apc_2_2",
       "dailyPhases": {
         "warmUp": "A theater adds a constant number of seats per row. Row 5 has 31 seats; row 11 has 49 seats. \"Is this arithmetic or geometric? Find the formula.\"",
-        "topicIntroduction": "To construct a model from two data points: Linear → m = (y₂−y₁)/(x₂−x₁), write f(x) = m(x−x₁) + y₁. Exponential → b^(x₂−x₁) = y₂/y₁, solve for b, write f(x) = y₁·b^(x−x₁). Real-world contexts: theater seats (linear), rumor spread (exponential), bald eagle nesting (exponential).",
+        "topicIntroduction": "Use two points with different inputs. For a linear model, find m = (y₂ − y₁)/(x₂ − x₁). Write f(x) = m(x − x₁) + y₁. For an exponential model with positive outputs, solve b^(x₂ − x₁) = y₂/y₁ for b > 0. Write f(x) = y₁·b^(x − x₁). Extend the rules to real inputs. Check that each function matches its sequence at whole-number indices.",
         "scaffoldedExamples": "Use the theater data. The difference is (49 − 31)/(11 − 5) = 3 seats per row. Row 25 has 31 + 3(20) = 91 seats. For an exponential model, 43 people know a rumor on day 3 and 140 on day 6. The daily factor is r = (140/43)^(1/3) ≈ 1.4821. On day 10 the model predicts 43·(140/43)^(7/3) ≈ 676 people.",
         "guidedPractice": "Assume exponential growth. A video has 2500 views at hour 3 and 20000 at hour 6. The factor over three hours is 8. Find the hourly factor and predict the number of views at hour 10.",
-        "independentPractice": "Use Lesson 2.2, Independent Practice Problems 2 and 3. Predict the airport passenger count at hour 18. Estimate the number of eagle pairs in 2000. Explain the input steps in both models.",
+        "independentPractice": "Use Lesson 2.2, Independent Practice Problems 2 and 3. Predict the airport passenger count at hour 18. Estimate the number of eagle pairs in 2000. Explain the input steps in both models. In Problem 4, construct both functions for real inputs. Check all three terms and evaluate both functions at 1.5. Compare the changes over equal steps.",
         "exitEvidence": "A plant has 12 leaves on day 1 and 27 leaves on day 3. Assume exponential growth. Find the daily factor and predict the leaf count on day 5.",
         "capReflection": "What persistence move did you make when deciding which model type to use?"
       }
@@ -325,8 +325,8 @@
         "examStatus": "assessed-on-ap-exam"
       },
       "competencyTarget": {
-        "learningObjectiveFamily": "2.2.A",
-        "essentialKnowledgeFamily": "2.2.A.*",
+        "learningObjectiveFamily": "2.2.B",
+        "essentialKnowledgeFamily": "2.2.B.*",
         "mathematicalPractices": [
           "1.A",
           "1.B",
@@ -345,7 +345,7 @@
         "topicIntroduction": "Check differences and ratios before you classify sequences. Check the sign of the coefficient before you describe the graph. Use exponent rules to verify each proposed rewrite.",
         "scaffoldedExamples": "Error 1: Student says −1,−3,−5,−7 is geometric because terms are decreasing. Correction: compute differences (constant d = −2) → arithmetic. Error 2: Student writes 2^(x+3) = 2^x + 8. Correction: b^(x+h) = b^h · b^x, not b^x + b^h.",
         "guidedPractice": "Correct each claim. The terms −2, −4, −8 are arithmetic. The function −2·3^x increases. The expression 5^(−x) equals −5^x. The expression 3^(x + 1) equals 3^x + 3. Give a reason for each correction.",
-        "independentPractice": "Check three claims. The terms 8, 4, 0, −4 are geometric. The expression 2^(3x) equals 6^x. The function −3·2^x approaches 0 as x tends to ∞. Correct each error and justify your work.",
+        "independentPractice": "Check three claims. The terms 8, 4, 0, −4 are geometric. The expression 2^(3x) equals 6^x. The function −3·2^x approaches 0 as x tends to ∞. Correct each error and justify your work. Compare y = 8 − 4x with y = 8·(1/2)^x over equal input steps. What stays constant in each model?",
         "exitEvidence": "A student writes: f(x) = 4^(x−1) = 4^x − 4. Find the error and write the correct form.",
         "capReflection": "What adaptability move did you make when catching your own error?"
       }
@@ -414,8 +414,8 @@
         "examStatus": "assessed-on-ap-exam"
       },
       "competencyTarget": {
-        "learningObjectiveFamily": "2.5.A",
-        "essentialKnowledgeFamily": "2.5.A.*",
+        "learningObjectiveFamily": "2.5.B",
+        "essentialKnowledgeFamily": "2.5.B.*",
         "mathematicalPractices": [
           "1.A",
           "1.B",
@@ -432,9 +432,9 @@
       "dailyPhases": {
         "warmUp": "A deer population starts at 50 and grows 13% per year. \"Write the annual model. Now — what is the monthly growth factor? Can you just divide 0.13 by 12?\"",
         "topicIntroduction": "TI-84 ExpReg procedure: enter data in L1/L2, run ExpReg → y = a·b^x. Time-unit conversion: annual b = 1.13, monthly k = 1.13^(1/12) ≈ 1.0102. The natural base e ≈ 2.718 arises in continuous growth. Interpretation: a = initial value, b = growth factor, b−1 = growth rate.",
-        "scaffoldedExamples": "Example 3: Deer D(t) = 50·(1.13)^t annual. Monthly: D(m) = 50·(1.13)^(m/12), new base k = 1.13^(1/12) ≈ 1.0102. Video viral: y = 1391(1.07)^m (m = minutes). After 2 hours (120 min): y = 1391(1.07)^120. Convert to seconds: new base = 1.07^(1/60).",
+        "scaffoldedExamples": "A deer population follows D(t) = 50·(1.13)^t for t in years. For m months, D(m) = 50·(1.13)^(m/12). The monthly factor is 1.13^(1/12) ≈ 1.0102. A video has 500(1.03)^m views after m minutes. At 90 minutes, the model gives 500(1.03)^90 views. For s seconds, use 500(1.03)^(s/60). The factor per second is 1.03^(1/60).",
         "guidedPractice": "Use ExpReg for masses of 200, 150 and 112.5 grams at 0, 5 and 10 years. The model A(t) = 200·(0.75)^(t/5) gives a 25% decrease every five years. Find the annual factor.",
-        "independentPractice": "Use ExpReg for counts of 80, 121, 179 and 271 at 0, 2, 4 and 6 hours. Predict the count at hour 8. Interpret the hourly growth factor. Estimate the doubling time from the graph.",
+        "independentPractice": "Use ExpReg for counts of 80, 121, 179 and 271 at 0, 2, 4 and 6 hours. Predict the count at hour 8. Interpret the hourly growth factor. Estimate the doubling time from the graph. In Lesson 2.5, Independent Practice Problem 1, predict the number of views at 120 minutes. Write the model in seconds. Check the factor for one minute.",
         "exitEvidence": "A MINI Cooper costs $39,645 and depreciates 17% per year. Write V(t) = a·b^t, then convert to monthly depreciation model.",
         "capReflection": "What adaptability move did you make when the r² value was not exactly 1?"
       }
@@ -536,7 +536,7 @@
         "topicIntroduction": "Composite function: (f∘g)(x) = f(g(x)). Inside-out rule: evaluate inner function first, then outer. Order matters — in general f(g(x)) ≠ g(f(x)). Notation: f(g(x)) and (f∘g)(x) are equivalent. Triple composition: (f∘g∘k)(x) means first k, then g, then f.",
         "scaffoldedExamples": "Use f(x) = 3x − 5 and g(x) = 2x + 1. Then f(g(3)) = f(7) = 16. The compositions are f(g(x)) = 6x − 2 and g(f(x)) = 6x − 9. For k(x) = x² + 4x + 5 and p(x) = √(3x + 1), k(p(x)) = 3x + 6 + 4√(3x + 1) for x ≥ −1/3.",
         "guidedPractice": "Students compute: f(x) = 4x−5, g(x) = x²−2x+4, h(x) = 3(2)^x. (a) f(g(1)) = f(3) = 7. (b) h(h(0)) = h(3) = 24. (c) f(g(x)) = 4x²−8x+11.",
-        "independentPractice": "Use Lesson 2.7, Independent Practice Problems 1 and 2. Compute each composition from the stated functions. Show the inner value first. Compare g(f(x)) with the guided result for f(g(x)).",
+        "independentPractice": "Use Lesson 2.7, Independent Practice Problem 1. Evaluate the three compositions. Show each inner value first. For 2.7.B, use Problem 2 to write a formula for g(f(x)). State its domain. Compare the result with f(g(x)) from guided practice.",
         "exitEvidence": "Let f(x) = 5 − 2x and g(x) = 3x + 4. Find f(g(x)). Check your expression at x = 0.",
         "capReflection": "What persistence move did you make when the composition created a new expression?"
       }
@@ -554,8 +554,8 @@
         "examStatus": "assessed-on-ap-exam"
       },
       "competencyTarget": {
-        "learningObjectiveFamily": "2.7.A",
-        "essentialKnowledgeFamily": "2.7.A.*",
+        "learningObjectiveFamily": "2.7.C",
+        "essentialKnowledgeFamily": "2.7.C.*",
         "mathematicalPractices": [
           "1.A",
           "1.B",
@@ -574,7 +574,7 @@
         "topicIntroduction": "For f(g(x)), check that x is in the domain of g. Then check that g(x) is in the domain of f. For a table, find g(x) and use this output as the input of f.",
         "scaffoldedExamples": "The warm-up gives √(x − 4), so x ≥ 4. For Lesson 2.7, Guided Practice Problem 2, use new functions f(x) = 4x − 5, g(x) = x² − 2x + 4 and k(x) = 3 − 2x. At x = 2, k(2) = −1, g(−1) = 7 and f(7) = 23. Thus f(g(k(2))) = 23.",
         "guidedPractice": "Use the warm-up functions f(x) = √x and g(x) = x − 4. Find g(f(x)) and its domain. Test x = 2 in both orders. Explain the difference.",
-        "independentPractice": "In Lesson 2.7, Independent Practice Problem 3, f(1) = 3, f(3) = 5, f(5) = 7, g(1) = 3, g(3) = 1 and g(5) = 1. Find f(g(3)) and g(f(3)). Show both lookups for each result.",
+        "independentPractice": "In Lesson 2.7, Independent Practice Problem 3, f(1) = 3, f(3) = 5, f(5) = 7, g(1) = 3, g(3) = 1 and g(5) = 1. Find f(g(3)) and g(f(3)). Show both lookups for each result. In Problem 4, write R(x) as a composition of two nonconstant functions. Verify the order by substitution. Give the real domain. Explain why the denominator cannot be zero.",
         "exitEvidence": "Let h(x) = √x and p(x) = 6 − 2x. Find h(p(x)) and p(h(x)). Give the domain of each composition.",
         "capReflection": "What adaptability move did you make when the domain of the composite was smaller than expected?"
       }
@@ -592,8 +592,8 @@
         "examStatus": "assessed-on-ap-exam"
       },
       "competencyTarget": {
-        "learningObjectiveFamily": "2.8.A",
-        "essentialKnowledgeFamily": "2.8.A.*",
+        "learningObjectiveFamily": "2.8.B",
+        "essentialKnowledgeFamily": "2.8.B.*",
         "mathematicalPractices": [
           "1.A",
           "1.B",
@@ -650,7 +650,7 @@
         "topicIntroduction": "Reflect each point (a, b) across y = x to get (b, a). The inverse is a function if each horizontal line meets the original graph at most once. A one-to-one function and its inverse exchange domain and range.",
         "scaffoldedExamples": "From the warm-up, f(−3) = 6 gives f⁻¹(6) = −3. Also f(4) = −3 gives f⁻¹(−3) = 4. Since f(−2) = 3, f⁻¹(f(−2)) = −2. Compare the graph y = x² on all real inputs. The line y = 4 meets it twice, so it has no inverse function on that domain.",
         "guidedPractice": "Plot only the six ordered pairs from the warm-up. Reflect them across y = x. The inverse domain is {−7, −3, −1, 1, 3, 6}. Its range is {−3, −2, 0, 1, 4, 6}. Explain why these are finite sets.",
-        "independentPractice": "Use Lesson 2.8, Independent Practice Problem 4. The function k is continuous and one-to-one on its domain [−4, 11]. Its minimum is −2 and its maximum is 8. Find the domain and range of k⁻¹.",
+        "independentPractice": "Use Lesson 2.8, Independent Practice Problem 4. The function k is continuous and one-to-one on its domain [−4, 11]. Its minimum is −2 and its maximum is 8. Find the domain and range of k⁻¹. In Problem 5, list the inverse pairs. State the domain and range. Explain why the inverse is a function.",
         "exitEvidence": "The graph of f is the closed line segment between (1, 3) and (5, 7). Give the endpoints, domain and range of the graph of f⁻¹.",
         "capReflection": "What courage move did you make when the horizontal line test failed?"
       }
@@ -684,9 +684,9 @@
       "passwaterSource": "curriculum/source/passwater/unit-2.md",
       "problemFamily": "apc_2_8",
       "dailyPhases": {
-        "warmUp": "Show that n(x) = 6/(x−4) and p(x) = 6/x + 4 are inverses. \"Verify BOTH compositions.\"",
+        "warmUp": "Show that n(x) = 8/(x − 4) and p(x) = 8/x + 4 are inverses. Verify both compositions.",
         "topicIntroduction": "Cumulative inverse practice: analytical procedure (swap and solve), graphical reflection (over y = x), domain-range swap, horizontal line test, verification by composition. FRQ 1 connections: AP exams ask students to interpret inverse values from graphs and tables, verify inverses by composition, and reason about domain/range relationships.",
-        "scaffoldedExamples": "For n(x) = 6/(x − 4) and p(x) = 6/x + 4, n(p(x)) = 6/(6/x) = x for x ≠ 0. Also p(n(x)) = 6/(6/(x − 4)) + 4 = x for x ≠ 4. The restrictions come from the inner functions.",
+        "scaffoldedExamples": "For n(x) = 8/(x − 4) and p(x) = 8/x + 4, n(p(x)) = 8/(8/x) = x for x ≠ 0. Also p(n(x)) = 8/(8/(x − 4)) + 4 = x for x ≠ 4. The restrictions come from the inner functions.",
         "guidedPractice": "Students work AP-style problem: Given f(x) = 3x−7, find f⁻¹(5). Solution: f⁻¹(5) = (5+7)/3 = 4. Verify: f(4) = 3(4)−7 = 5 ✓.",
         "independentPractice": "A function f consists of the ordered pairs (−2, 5), (1, 0) and (3, 4). Use the horizontal line test. Graph its inverse. Give its domain and range. Verify both compositions at a corresponding pair of inputs.",
         "exitEvidence": "For f(x) = (x − 1)/(x + 2), find f⁻¹(x). Verify both compositions. State each domain.",
@@ -1005,7 +1005,7 @@
         "topicIntroduction": "Isolate the exponential expression. Convert to logarithmic form, solve and simplify. If both sides have the same base b > 0 with b ≠ 1, compare the exponents. For an inequality, keep the direction when b > 1. Reverse it when 0 < b < 1.",
         "scaffoldedExamples": "Example 1: 4^(x−2) = 7 → x−2 = log₄(7) → x = 2+log₄(7). Example 2: 2^(x+3)+5 = 26 → 2^(x+3) = 21 → x = log₂(21)−3. Example 3: −7 = 3−4e^x → e^x = 5/2 → x = ln(5/2). Example 4a: 9^(2x) = 27^(x+2) → 3^(4x) = 3^(3x+6) → x = 6. Example 4b: (1/2)^(5x+7) = 4^x → 2^(−5x−7) = 2^(2x) → −5x−7 = 2x → x = −1.",
         "guidedPractice": "Solve 8^(3x − 2) = 2^(x + 5). The equation 9x − 6 = x + 5 gives x = 11/8. Next solve (1/2)^(x + 1) ≥ 1/8. Since 1/8 = (1/2)^3 and the base is less than 1, x + 1 ≤ 3 and x ≤ 2.",
-        "independentPractice": "Use Worksheet A and Lesson 2.13, Independent Practice Problems 1a and 3. Solve 4^(x + 3) − 7 = 2. Then use a common base for 3^(x − 1) = 9^(2x + 5) and 4^(2x − 3) = 2^x.",
+        "independentPractice": "Use Worksheet A and Lesson 2.13, Independent Practice Problems 1a and 3. Solve 4^(x + 3) − 7 = 2. Then use a common base for 3^(x − 1) = 9^(2x + 5) and 4^(2x − 3) = 2^x. In Problem 5, solve the exponential inequality. Explain its direction and check the endpoint.",
         "exitEvidence": "Solve 3^(x + 4) = 15. Then solve (1/3)^(2x) < 1/27. Explain the direction of the inequality.",
         "capReflection": "What persistence move did you make when the bases were not immediately the same?"
       }
@@ -1080,8 +1080,8 @@
         "warmUp": "Solve log₃(x+2) + log₃(x−3) = log₃(14). After combining: (x+2)(x−3) = 14 → x²−x−20 = 0 → x = 5 or x = −4. \"Are BOTH solutions valid? Check the original equation.\"",
         "topicIntroduction": "Each original logarithm needs a positive argument. Combining logarithms can hide invalid inputs. Record the domain first and check all candidates in the original equation.",
         "scaffoldedExamples": "Example 3: log₃(x+2)+log₃(x−3) = log₃(14). Combine: log₃((x+2)(x−3)) = log₃(14). Arguments equal: x²−x−6 = 14 → x²−x−20 = 0 → (x−5)(x+4) = 0. Check: x = 5 → positive arguments ✓. x = −4 → log₃(−2) undefined → extraneous. Solution: x = 5.",
-        "guidedPractice": "For ln(x + 1) − ln(3x − 5) = ln(7), x + 1 = 7(3x − 5) gives x = 9/5. Both arguments are positive. For log₃(2x − 1) − log₃(x + 3) = log₃(4), 2x − 1 = 4(x + 3) gives x = −13/2. Both original arguments are negative, so there is no real solution.",
-        "independentPractice": "Use the Unit 2 notes on product and quotient rules. Solve log₂(x − 2) + log₂(x + 4) = 4. Then solve ln(3x − 1) − ln(x + 1) = ln(2). Check each candidate in the original equation.",
+        "guidedPractice": "For ln(x + 5) − ln(x − 1) = ln(4), require x > 1. Then x + 5 = 4(x − 1) gives x = 3. Both arguments are positive. For log₃(2x + 4) − log₃(x + 5) = log₃(6), require x > −2. Then 2x + 4 = 6(x + 5) gives x = −13/2. Both original arguments are negative, so there is no real solution.",
+        "independentPractice": "Use the Unit 2 notes on product and quotient rules. Solve log₂(x − 2) + log₂(x + 4) = 4. Then solve ln(3x − 1) − ln(x + 1) = ln(2). Check each candidate in the original equation. In Lesson 2.13, Independent Practice Problem 2, check each candidate against both original arguments.",
         "exitEvidence": "Solve log₂(3x − 2) − log₂(x + 1) = log₂(5). State the domain and check every candidate solution.",
         "capReflection": "What persistence move did you make when checking for extraneous solutions?"
       }
@@ -1099,8 +1099,8 @@
         "examStatus": "assessed-on-ap-exam"
       },
       "competencyTarget": {
-        "learningObjectiveFamily": "2.13.A",
-        "essentialKnowledgeFamily": "2.13.A.*",
+        "learningObjectiveFamily": "2.13.B",
+        "essentialKnowledgeFamily": "2.13.B.*",
         "mathematicalPractices": [
           "1.A",
           "1.B",
@@ -1119,7 +1119,7 @@
         "topicIntroduction": "To find an inverse, exchange the input and output. Isolate the exponential or logarithmic expression. Convert to the other form. Use the original range as the inverse domain.",
         "scaffoldedExamples": "For f(x) = 4^(3x + 2) − 15, write x + 15 = 4^(3y + 2). Then log₄(x + 15) = 3y + 2. Thus f⁻¹(x) = (log₄(x + 15) − 2)/3 for x > −15.",
         "guidedPractice": "For g(x) = 3^(x − 2) + 1, solve x − 1 = 3^(y − 2). Then g⁻¹(x) = log₃(x − 1) + 2 for x > 1. Check both compositions.",
-        "independentPractice": "Use Lesson 2.13, Independent Practice Problem 4. Find the inverse of k(x) = 3log(x + 1) − 2. Use base 10. State the domain and range of each function and verify the result.",
+        "independentPractice": "Use Lesson 2.13, Independent Practice Problem 4. Find the inverse of k(x) = 3log(x + 1) − 2. Use base 10. State the domain and range of each function and verify the result. In Problem 6, find the inverse of the exponential function. Give its domain and range. Verify the inverse by composition.",
         "exitEvidence": "Find the inverse of f(x) = 5^(2x) − 3. Verify by computing f(f⁻¹(2)).",
         "capReflection": "What adaptability move did you make when the function had both an exponential and a vertical shift?"
       }
@@ -1156,7 +1156,7 @@
         "warmUp": "For positive x, y and z, expand log₃(x⁴y/z²). Then solve 2^(x + 1) = 20. Find the inverse of f(x) = 4x − 5.",
         "topicIntroduction": "Cumulative practice across 2.9–2.13: log evaluation (with and without calculator), log properties (expand/condense), exponential equations (logs and common bases), log equations (combine, convert, check extraneous), inverses of exp/log functions. FRQ 4 (no calculator) targets: evaluate/rewrite log expressions, solve equations. FRQ 1 targets: interpret inverse functions.",
         "scaffoldedExamples": "Since 3⁴ = 81, log₈₁(3) = 1/4. For positive a, b and c, 2log(a) − 3log(b) + log(c) = log(a²c/b³). For log₂(x + 1) + log₂(x − 1) = 3, require x > 1. Then x² − 1 = 8 gives ±3. Only 3 is valid.",
-        "guidedPractice": "Use the Unit 2 notes. Evaluate log₈(1/4). For x > 0, condense 2ln(x) − ln(3). Find the inverse of f(x) = 2^(x − 1) + 3. Give its domain.",
+        "guidedPractice": "Use the Unit 2 notes. Evaluate log₈(1/4). For x > 0, condense 2ln(x) − ln(3). Find the inverse of f(x) = 4^(x − 1) + 2. Give its domain.",
         "independentPractice": "Without a calculator, evaluate log₉(1/3). For x > 0, expand ln(5x³). Solve 3^(x + 2) = 27^(2x). Find the inverse of y = log₅(x − 1) + 2.",
         "exitEvidence": "Solve log₃(x + 4) + log₃(x − 4) = 2. State the domain and check each candidate.",
         "capReflection": "What persistence move did you make when switching between different problem types?"
@@ -1168,15 +1168,15 @@
       "period": 33,
       "dayType": "instruction",
       "cedTopic": {
-        "id": "2.10",
-        "title": "Inverses of Exponential Functions",
+        "id": "2.13",
+        "title": "Exponential and Logarithmic Equations and Inequalities",
         "source": "curriculum/source/college-board/ced-topic-index.json",
         "errata": "curriculum/source/college-board/clarification-guidance.md",
         "examStatus": "assessed-on-ap-exam"
       },
       "competencyTarget": {
-        "learningObjectiveFamily": "2.10.A",
-        "essentialKnowledgeFamily": "2.10.A.*",
+        "learningObjectiveFamily": "2.13.B",
+        "essentialKnowledgeFamily": "2.13.B.*",
         "mathematicalPractices": [
           "1.A",
           "1.B",
@@ -1189,7 +1189,7 @@
         ]
       },
       "passwaterSource": "curriculum/source/passwater/unit-2.md",
-      "problemFamily": "apc_2_10",
+      "problemFamily": "apc_2_13",
       "dailyPhases": {
         "warmUp": "Common error: Student writes log(a+b) = log(a) + log(b). \"Is this correct? Give a counterexample.\" Another error: student finds x = −7 as a solution to log₂(x+3)+log₂(x−1)=5 and keeps it.",
         "topicIntroduction": "The product rule does not give an identity for a sum inside a logarithm. A squared argument can be positive for a negative input. Keep the original domain when you use the power rule. Check every candidate in the original equation.",
@@ -1416,8 +1416,8 @@
         "examStatus": "assessed-on-ap-exam"
       },
       "competencyTarget": {
-        "learningObjectiveFamily": "2.15.A",
-        "essentialKnowledgeFamily": "2.15.A.*",
+        "learningObjectiveFamily": "2.15.B",
+        "essentialKnowledgeFamily": "2.15.B.*",
         "mathematicalPractices": [
           "1.A",
           "1.B",
@@ -1454,8 +1454,8 @@
         "examStatus": "assessed-on-ap-exam"
       },
       "competencyTarget": {
-        "learningObjectiveFamily": "2.15.A",
-        "essentialKnowledgeFamily": "2.15.A.*",
+        "learningObjectiveFamily": "2.15.B",
+        "essentialKnowledgeFamily": "2.15.B.*",
         "mathematicalPractices": [
           "1.A",
           "1.B",
@@ -1474,7 +1474,7 @@
         "topicIntroduction": "For y = a·b^x, the slope in x and log₁₀(y) is m = log₁₀(b). The one-unit factor is 10^m. The fractional growth rate is 10^m − 1. Use a semi-log plot to check the pattern. Use residuals in the original units to check predictions.",
         "scaffoldedExamples": "For outputs 20, 30 and 45 at hours 0, 1 and 2, the factor is 1.5. The slope is log₁₀(1.5) ≈ 0.1761. The hourly growth rate is 50%. The model predicts 67.5 at hour 3. An observed value of 65 gives residual 65 − 67.5 = −2.5.",
         "guidedPractice": "A sample has masses of 120, 60 and 30 grams at hours 0, 2 and 4. Use a semi-log plot to check for a straight line. Write an exponential model and predict the mass at hour 6. Interpret the hourly factor.",
-        "independentPractice": "Use the Unit 2 residual check. A model uses counts of 10, 20 and 40 at hours 0, 1 and 2. At hour 3 the count is 75. Fit an exponential model to the first three counts. Find the base-10 semi-log slope, hourly growth rate and residual at hour 3.",
+        "independentPractice": "Use the Unit 2 residual check. A model uses counts of 10, 20 and 40 at hours 0, 1 and 2. At hour 3 the count is 75. Fit an exponential model to the first three counts. Write the line in t and log₁₀(y) for time t and count y. Find the slope, hourly growth rate and residual at hour 3.",
         "exitEvidence": "At x = 0, 3, 6, 9, the outputs are 320, 160, 80, 40. Would the points form a line on a semi-log plot? Explain. Write an exponential model and identify the one-unit factor.",
         "capReflection": "What persistence move did you make when connecting semi-log to earlier modeling skills?"
       }
@@ -1492,8 +1492,8 @@
         "examStatus": "assessed-on-ap-exam"
       },
       "competencyTarget": {
-        "learningObjectiveFamily": "2.1.A",
-        "essentialKnowledgeFamily": "2.1.A.*",
+        "learningObjectiveFamily": "2.1.B",
+        "essentialKnowledgeFamily": "2.1.B.*",
         "mathematicalPractices": [
           "1.A",
           "1.B",
@@ -1523,15 +1523,15 @@
       "period": 43,
       "dayType": "instruction",
       "cedTopic": {
-        "id": "2.1",
-        "title": "Change in Arithmetic and Geometric Sequences",
+        "id": "2.14",
+        "title": "Logarithmic Function Context and Data Modeling",
         "source": "curriculum/source/college-board/ced-topic-index.json",
         "errata": "curriculum/source/college-board/clarification-guidance.md",
         "examStatus": "assessed-on-ap-exam"
       },
       "competencyTarget": {
-        "learningObjectiveFamily": "2.1.A",
-        "essentialKnowledgeFamily": "2.1.A.*",
+        "learningObjectiveFamily": "2.14.A",
+        "essentialKnowledgeFamily": "2.14.A.*",
         "mathematicalPractices": [
           "1.A",
           "1.B",
@@ -1544,7 +1544,7 @@
         ]
       },
       "passwaterSource": "curriculum/source/passwater/unit-2.md",
-      "problemFamily": "apc_2_1",
+      "problemFamily": "apc_2_14",
       "dailyPhases": {
         "warmUp": "Check your domain and candidate solutions from period 42. Explain which input makes a logarithm undefined. Identify any step to correct.",
         "topicIntroduction": "Targeted review: focus on common errors and weak areas. (1) Sequences: arithmetic vs geometric when terms are negative or fractional. (2) Exponential: hidden proportionality, time-unit conversion mistakes. (3) Log properties: log(a+b) error, extraneous solutions. (4) Inverses: forgetting to verify both compositions, domain/range swap. (5) Modeling: choosing between exp and log models.",
@@ -1561,15 +1561,15 @@
       "period": 44,
       "dayType": "instruction",
       "cedTopic": {
-        "id": "2.1",
-        "title": "Change in Arithmetic and Geometric Sequences",
+        "id": "2.5",
+        "title": "Exponential Function Context and Data Modeling",
         "source": "curriculum/source/college-board/ced-topic-index.json",
         "errata": "curriculum/source/college-board/clarification-guidance.md",
         "examStatus": "assessed-on-ap-exam"
       },
       "competencyTarget": {
-        "learningObjectiveFamily": "2.1.A",
-        "essentialKnowledgeFamily": "2.1.A.*",
+        "learningObjectiveFamily": "2.5.A",
+        "essentialKnowledgeFamily": "2.5.A.*",
         "mathematicalPractices": [
           "1.A",
           "1.B",
@@ -1582,7 +1582,7 @@
         ]
       },
       "passwaterSource": "curriculum/source/passwater/unit-2.md",
-      "problemFamily": "apc_2_1",
+      "problemFamily": "apc_2_5",
       "dailyPhases": {
         "warmUp": "Quick-reference sheet: all key formulas, properties, and procedures from Unit 2. \"Which three formulas are you most worried about forgetting?\"",
         "topicIntroduction": "Final review before test. Quick-reference summary of all formulas, properties, and procedures. Common test-taking strategies: read the full problem before starting, show all work for FRQ, check extraneous solutions, verify inverse compositions, interpret parameters in context.",

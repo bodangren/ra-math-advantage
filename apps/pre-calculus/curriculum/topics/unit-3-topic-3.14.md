@@ -18,13 +18,15 @@
 
 ## CED Learning Objectives
 
-- LO 3.14.A: Graph polar functions and identify their key features. Match polar functions to their graphs and determine appropriate domain restrictions.
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 3.14.A: Construct graphs of polar functions. Use **Example 5**. Check **Problem 4** in Independent Practice.
 
 ## CED Essential Knowledge
 
-- EK 3.14.A.1: For polar functions, the inputs are θ (independent variable) and the outputs are r (dependent variable). The graph of r = f(θ) is drawn in the polar coordinate system.
-- EK 3.14.A.2. Match a polar rule to a graph by checking angles and signed radii. Include the endpoints of the specified domain when they belong to it.
-- EK 3.14.A.3: Polar functions commonly display symmetry. Tables of values are a good strategy for analyzing unknown polar functions.
+- EK 3.14.A.1: Plot the signed radius r = f(θ) at each input angle θ. Keep the order of the inputs to show the direction of travel.
+- EK 3.14.A.2: Choose an interval of angles that traces the requested portion of the graph. Check both endpoints and any repeated points.
+- EK 3.14.A.3: Follow changes in angle and signed radius together. A negative radius puts the point opposite the terminal ray. At r = 0 the curve reaches the pole.
 
 ## Passwater Scaffolding Notes
 

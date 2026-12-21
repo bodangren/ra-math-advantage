@@ -16,6 +16,18 @@
 - CED errata: `source/college-board/clarification-guidance.md`
 - Passwater instructional source: not available
 
+## CED Learning Objectives
+
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 4.6.A: Represent conic sections with horizontal or vertical symmetry analytically. Use **Example 3**. Check **Problem 4** in Independent Practice.
+
+## CED Essential Knowledge
+
+- EK 4.6.A.1: For a parabola with vertex (h, k), use y − k = a(x − h)² for a vertical axis. Use x − h = a(y − k)² for a horizontal axis. In both forms, a ≠ 0.
+- EK 4.6.A.2: For an ellipse centered at (h, k), use (x − h)²/a² + (y − k)²/b² = 1. The horizontal and vertical radii are a and b. Equal radii give a circle.
+- EK 4.6.A.3: For a hyperbola centered at (h, k), let a and b be positive. Use (x − h)²/a² − (y − k)²/b² = 1 for left and right branches. Reverse the subtraction for upper and lower branches. Both forms have asymptotes y − k = ±(b/a)(x − h).
+
 ## Teaching notes
 
 Use the [Unit 4 class plan](../unit-4-class-period-plan.md) with the [College Board objectives](https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf#page=114). Unit 4 is outside the AP exam.

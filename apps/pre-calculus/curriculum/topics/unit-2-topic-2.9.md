@@ -18,17 +18,19 @@
 
 ## CED Learning Objectives
 
-- LO 2.9.A: Convert between exponential and logarithmic forms, evaluate logarithms without a calculator, and use common and natural logarithms with a calculator.
+Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
+
+- LO 2.9.A: Evaluate logarithmic expressions. Use **Example 3**. Check **Problem 3** in Independent Practice.
 
 ## CED Essential Knowledge
 
-- EK 2.9.A.1: Every operation has exactly one inverse. Just as we can write rational numbers in decimal form and fraction form (0.5 = 1/2), we can write equations in exponential form or logarithmic form: b^a = c ↔ log_b(c) = a.
-- EK 2.9.A.2: If the base of a log expression is 10, this is the common logarithm, written without a base: log 3 means log₁₀ 3. ln x means logₑ x (natural logarithm).
-- EK 2.9.A.3: Logarithmic scales allow us to view data that spans many orders of magnitude. A logarithmic scale on a graph's vertical axis transforms exponential data into a linear display.
+- EK 2.9.A.1: For b > 0, b ≠ 1 and c > 0, log_b(c) = a means b^a = c. The notation log(c) uses base 10 in this course.
+- EK 2.9.A.2: Use known powers to find exact logarithms. Use a calculator to estimate other values. Check by raising the base to the resulting exponent.
+- EK 2.9.A.3: A unit step on a logarithmic scale multiplies the quantity by the base. On a base-10 scale, 1, 10 and 100 have equal spacing.
 
 ## Passwater Scaffolding Notes
 
-Passwater motivates logarithms by stating "every operation has exactly one inverse" — just as subtraction undoes addition, logarithms undo exponentiation. The big idea: exponential form b^a = c and logarithmic form log_b(c) = a are interchangeable — converting doesn't change the problem, it's just rewriting. Scaffolding: (1) convert exponential to log form and vice versa, (2) evaluate logs without calculator by asking "what exponent gives this result?" (e.g., log₂8 = 3 since 2³ = 8), (3) evaluate with calculator using change of base, (4) plot points on log-scaled axes. Vocabulary: common logarithm (base 10, written log), natural logarithm (base e, written ln). Misconception: log without a base means base 10; ln means base e.
+Use the inverse relationship between exponentials and logarithms. Check the base before converting either way. Ask which exponent gives the output. For example, log₂(8) = 3 because 2³ = 8. Use change of base for calculator estimates. Compare common logarithms with natural logarithms. Then plot points on a logarithmic scale.
 
 ## Guided Practice
 
@@ -52,16 +54,18 @@ Passwater motivates logarithms by stating "every operation has exactly one inver
 - e) log₁₆4 = 1/2 (since 16^(1/2) = 4)
 - f) log₃1 = 0 (since 3⁰ = 1)
 - g) log 10 = 1
-- h) log₆₃6 = 2
+- h) log₆(36) = 2
 
 **Example 4:** Evaluate with calculator (4 decimal places):
 - a) log 9 ≈ 0.9542
 - b) log 6125 ≈ 3.7871
 - c) log₂10 = log 10 / log 2 ≈ 3.3219
-- d) log₇135 = log 135 / log 7 ≈ 2.4957
+- d) log₇135 = log 135 / log 7 ≈ 2.5208
 
 **Worksheet B — Challenging evaluations:**
-- log₂16 = 4, ln(e^(−3)) = −3, log₃27 = 3, log₅125 = 3, log₂₇3 = 1/3, ln(e^(1/2)) = 1/2, log 1 = 0, log₁/₆4 = log₆(1/4) / log₆(1/6) = −log₆4 / (−1) = log₆4 ≈, log₉3 = 1/2, log₄₉7 = 1/2, ln√e = 1/2.
+- Check log₂(16) = 4, ln(e^(−3)) = −3, log₃(27) = 3 and log₅(125) = 3.
+- Check ln(e^(1/2)) = 1/2, log(1) = 0, log₉(3) = 1/2 and log₄₉(7) = 1/2.
+- Use change of base for log_(1/6)(4) = ln(4)/ln(1/6) ≈ −0.7737. A negative exponent is necessary because 1/6 is between 0 and 1.
 
 ## Independent Practice Description
 
