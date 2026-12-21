@@ -61,6 +61,29 @@ const SOURCE_GRAPH_POINTS: readonly Topic12PointwiseRateOrderingPoint[] = [
   { x: 5, y: 4 },
 ];
 
+// Form B moves the turning points. The point pairs describe the tangent
+// directions in the smooth graph for students who use the text version.
+const SECOND_GRAPH_POINTS = [
+  { x: -4.5, y: 1 },
+  { x: -4, y: 0 },
+  { x: -3, y: -1 },
+  { x: -2, y: 0 },
+  { x: -1.5, y: 0.5 },
+  { x: -1, y: 1.5 },
+  { x: -0.5, y: 2.5 },
+  { x: 0.5, y: 2 },
+  { x: 1.5, y: 1 },
+  { x: 2.5, y: 0 },
+  { x: 3.5, y: -1.5 },
+  { x: 4.5, y: -2 },
+] as const;
+const SECOND_GRAPH_PROMPT =
+  GENERATED_PROMPT +
+  " Each tangent is parallel to the line through the two points listed for its label." +
+  " A uses (0.5, 2) and (2.5, 0)." +
+  " B uses (-1.5, 0.5) and (-0.5, 2.5)." +
+  " C uses (-4, 0) and (-2, 0).";
+
 function centeredSlope(
   points: readonly Topic12PointwiseRateOrderingPoint[],
   pointIndex: number,
@@ -149,15 +172,16 @@ export function generateTopic12PointwiseRateOrdering(
   }
 
   const random = mulberry32(seed);
-  const graphPoints = transformSourceGraph(random);
+  const graphPoints = seed === 4 ? SECOND_GRAPH_POINTS : transformSourceGraph(random);
   const orderedLabels = LABEL_PERMUTATIONS[Math.floor(random() * LABEL_PERMUTATIONS.length)]!;
-  const labelsByPosition = [orderedLabels[2]!, orderedLabels[0]!, orderedLabels[1]!];
+  const labelsByPosition =
+    seed === 4 ? ["C", "B", "A"] : [orderedLabels[2]!, orderedLabels[0]!, orderedLabels[1]!];
   const labeledPoints = buildLabeledPoints(graphPoints, labelsByPosition);
   const orderedPointIds = findOrderedPointIds(graphPoints, labeledPoints);
 
   return {
     seed,
-    prompt: GENERATED_PROMPT,
+    prompt: seed === 4 ? SECOND_GRAPH_PROMPT : GENERATED_PROMPT,
     domain: DOMAIN,
     range: RANGE,
     xLabel: "x",

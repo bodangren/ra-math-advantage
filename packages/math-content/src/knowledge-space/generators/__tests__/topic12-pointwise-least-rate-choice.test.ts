@@ -98,6 +98,30 @@ describe("Topic 1.2 pointwise least-rate generator", () => {
     expect(correctOptionIds.size).toBeGreaterThanOrEqual(3);
   });
 
+  it("compares two decreases, a stationary point and an increase on the second Independent graph", () => {
+    const graph = generateTopic12PointwiseLeastRateChoice(4);
+    expect(graph.labeledPoints.map((p) => [p.label, p.x, p.y])).toEqual([
+      ["A", 1.5, 1],
+      ["B", -3, 1],
+      ["C", -1.5, -2],
+      ["D", 3.5, 1.75],
+    ]);
+    expect(graph.labeledPoints.map((p) => centeredSlope(graph.graphPoints, p.pointIndex))).toEqual([
+      -2 / 3,
+      -2,
+      0,
+      2,
+    ]);
+    expect(graph.correctOptionId).toBe("B");
+    for (const point of graph.labeledPoints) {
+      const before = graph.graphPoints[point.pointIndex - 1]!;
+      const after = graph.graphPoints[point.pointIndex + 1]!;
+      expect(graph.prompt).toContain(
+        `${point.label} uses (${before.x}, ${before.y}) and (${after.x}, ${after.y})`,
+      );
+    }
+  });
+
   it("keeps 1,000 graphs bounded with one recomputed least centered slope", () => {
     for (let seed = 0; seed < 1000; seed += 1) {
       const variant = generateTopic12PointwiseLeastRateChoice(seed);

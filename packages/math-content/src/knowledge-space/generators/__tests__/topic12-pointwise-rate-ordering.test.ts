@@ -99,6 +99,26 @@ describe("Topic 1.2 pointwise rate-ordering generator", () => {
     expect(orders.size).toBeGreaterThanOrEqual(3);
   });
 
+  it("orders falling, horizontal and rising tangents on the second Independent graph", () => {
+    const graph = generateTopic12PointwiseRateOrdering(4);
+    expect(graph.labeledPoints.map((p) => [p.label, p.x, p.y])).toEqual([
+      ["A", 1.5, 1],
+      ["B", -1, 1.5],
+      ["C", -3, -1],
+    ]);
+    expect(graph.labeledPoints.map((p) => centeredSlope(graph.graphPoints, p.pointIndex))).toEqual([
+      -1, 2, 0,
+    ]);
+    expect(recomputeOrder(graph)).toEqual(["A", "C", "B"]);
+    for (const point of graph.labeledPoints) {
+      const before = graph.graphPoints[point.pointIndex - 1]!;
+      const after = graph.graphPoints[point.pointIndex + 1]!;
+      expect(graph.prompt).toContain(
+        `${point.label} uses (${before.x}, ${before.y}) and (${after.x}, ${after.y})`,
+      );
+    }
+  });
+
   it("keeps 1,000 variants bounded with a recomputed unique rate order", () => {
     for (let seed = 0; seed < 1000; seed += 1) {
       const variant = generateTopic12PointwiseRateOrdering(seed);
