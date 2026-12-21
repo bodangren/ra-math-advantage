@@ -1223,7 +1223,7 @@ test("follow the shared tangent skill from the skill page and the teacher key", 
   await page.getByRole("button", { name: "Skills", exact: true }).click();
   await page.fill("#search", "919");
   await page.locator("#list summary").click();
-  assert.match(await page.locator("footer").innerText(), /7cabb5f/);
+  assert.match(await page.locator("footer").innerText(), /143eabe/);
   const related = page.locator("#list [data-row='942']");
   assert.equal(await related.count(), 1);
   assert.match(await page.innerText("#list"), /Draft prerequisite/);
@@ -1240,4 +1240,117 @@ test("follow the shared tangent skill from the skill page and the teacher key", 
   await page.locator("#showKey").click();
   await page.locator("#sheet [data-row='942']").click();
   assert.match(await page.innerText("#list summary"), /Evaluate tangent/);
+});
+
+test("match IM2 school objectives to the revised Worked phases without adding skill credit", () => {
+  const html = readFileSync(
+    new URL("../../../outputs/hs-curriculum-review.html", import.meta.url),
+    "utf8",
+  );
+  const data = JSON.parse(
+    html.split('<script id="data" type="application/json">')[1].split("</script>")[0],
+  );
+  const objectives = data.objectives.filter((o) => /^IM2-M\d+-[AEG]/.test(o.Objective));
+  assert.equal(objectives.length, 123);
+  assert.equal(objectives.filter((o) => o["Direct Worked examples"]).length, 123);
+  assert.equal(objectives.filter((o) => o["Direct skill rows"]).length, 94);
+  const added = objectives.filter((o) => o["IM2 supplement"]);
+  assert.equal(added.length, 12);
+  for (const row of added) {
+    const { Objective: id } = row;
+    const reference = row["IM2 supplement"];
+    const [lesson, title] = reference.split(" · ");
+    const [unit, number] = lesson.split(".");
+    const slug = "module-" + unit + "-lesson-" + number;
+    const source = readFileSync(
+      new URL("../../../apps/integrated-math-2/curriculum/modules/" + slug, import.meta.url),
+      "utf8",
+    );
+    assert.ok(source.includes("### " + title + "\n"), id);
+    assert.ok(row["Direct Worked examples"].includes("math.us-hs.example.im2." + lesson + "."), id);
+    const entry = data.lessons.find((l) => l.Lesson === "IM2." + lesson);
+    assert.ok(
+      entry[row["Direct skill rows"] ? "Direct on both" : "Direct on Worked only"]
+        .split(" | ")
+        .includes(id),
+      id,
+    );
+  }
+  assert.ok(
+    !objectives
+      .find((r) => r.Objective === "IM2-M03-A8")
+      ["Other Worked examples"].includes(".3.2.006"),
+  );
+  assert.equal(
+    data.lessons.find((l) => l.Lesson === "IM2.11.6")["Lesson decision"],
+    "Check skill match",
+  );
+  assert.equal(
+    data.lessons.find((l) => l.Lesson === "IM2.4.3")["Lesson decision"],
+    "At least one shared objective",
+  );
+});
+
+test("show the revised AP Unit 4 tasks and answer guides without promoting incomplete skill links", async (t) => {
+  const url = new URL("../../../outputs/hs-curriculum-review.html", import.meta.url);
+  const data = JSON.parse(
+    readFileSync(url, "utf8")
+      .split('<script id="data" type="application/json">')[1]
+      .split("</script>")[0],
+  );
+  const gaps = data.objectives.filter(
+    (o) =>
+      o.Objective.startsWith("APPC-4.") &&
+      (!o["Direct Worked examples"] || !o["Direct skill rows"]),
+  );
+  assert.equal(gaps.length, 15);
+  for (const row of gaps) {
+    const topic = row.Objective.split(".")[1];
+    const folder = "../../../apps/pre-calculus/curriculum/";
+    const lesson = readFileSync(
+      new URL(
+        folder + "modules/unit-04-parameters-vectors-matrices/lesson-4-" + topic + "/lesson.md",
+        import.meta.url,
+      ),
+      "utf8",
+    );
+    const guide = readFileSync(
+      new URL(folder + "topics/unit-4-topic-4." + topic + ".md", import.meta.url),
+      "utf8",
+    );
+    assert.ok(row["Teacher check"]?.length > 40, row.Objective);
+    assert.ok(
+      lesson
+        .split("## Worked Example")[1]
+        .split("## Guided")[0]
+        .includes("**" + row["Classroom example"]),
+      row.Objective,
+    );
+    assert.ok(
+      lesson.split("## Independent Practice")[1].includes("**" + row["Independent problem"]),
+      row.Objective,
+    );
+    assert.ok(
+      guide
+        .split("## Independent Practice Key")[1]
+        .includes("**" + row["Independent problem"] + "."),
+      row.Objective,
+    );
+  }
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
+  await page.goto(url.href);
+  await page.getByRole("button", { name: "Objectives", exact: true }).click();
+  await page.fill("#search", "APPC-4.14.B");
+  await page.locator("#list summary").click();
+  const details = page.locator("#list details[open]");
+  assert.match(await details.innerText(), /Step back/);
+  assert.match(await details.innerText(), /two inverse steps/);
+  assert.match(await details.innerText(), /941 partial_operation/);
+  assert.equal(
+    await details.getByRole("link", { name: "Teacher guide" }).getAttribute("href"),
+    "../apps/pre-calculus/curriculum/topics/unit-4-topic-4.14.md",
+  );
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 });
