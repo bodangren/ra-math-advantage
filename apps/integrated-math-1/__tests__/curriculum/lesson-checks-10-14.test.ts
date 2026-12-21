@@ -1,0 +1,166 @@
+// @vitest-environment node
+import { expect, it } from "vitest";
+import { lessonChecks } from "../../lib/lesson-checks-10-14";
+
+function answers(lesson: string, index = 0) {
+  const [module, number] = lesson.split(".");
+  const check = lessonChecks[`module-${module}-lesson-${number}`][index];
+  return [check.entry, check.step, check.retry, check.returnTask].map((q) => q.answer);
+}
+
+it("connects each check to the lesson that teaches its earlier step", () => {
+  expect(
+    Object.values(lessonChecks)
+      .flat()
+      .map((check) => check.earlierLesson),
+  ).toEqual(
+    [
+      "10.1",
+      "10.3",
+      "10.4",
+      "11.7",
+      "12.4",
+      "4.2",
+      "5.1",
+      "13.2",
+      "12.4",
+      "12.4",
+      "12.4",
+      "14.3",
+      "12.4",
+      "12.4",
+      "12.4",
+      "12.4",
+    ].map((lesson) => "Integrated Math 1, Lesson " + lesson),
+  );
+});
+
+it("identifies the common line of two distinct planes and distinguishes a line from a segment", () => {
+  expect(answers("10.2")).toEqual([
+    "Line GH",
+    "They are the same line.",
+    "The entire line UV",
+    "Line QR",
+  ]);
+});
+
+it("uses signed differences, takes the square root, then applies the scale", () => {
+  const distance = (dx: number, dy: number) => Math.sqrt(dx ** 2 + dy ** 2);
+  expect(answers("10.4")).toEqual([
+    `${distance(-9, 12)} units and ${distance(-9, 12) * 7} m`,
+    `(−7, −24) and ${distance(-7, -24)} units`,
+    `(12, −16) and ${distance(12, -16)} units`,
+    `${distance(20, -21)} units and ${distance(20, -21) * 3} km`,
+  ]);
+});
+
+it("pairs an angle conclusion with the reason that licenses the row", () => {
+  expect(answers("12.6")).toEqual([
+    "Subtract equal measures from 180°.",
+    "Definition of an angle bisector",
+    "Subtraction property of equality",
+    "Angle addition and the definition of a right angle",
+  ]);
+});
+
+it("keeps rate units and distinguishes zero slope from an undefined slope", () => {
+  expect(answers("12.8")).toEqual(["−6 °C per hour", "Undefined", "0", "8 cm per week"]);
+  expect(answers("12.8", 1)).toEqual([
+    "y = 3x − 7 and y = −x/3 + 3",
+    "y = −2x + 1",
+    "y = x/4 − 7",
+    "y = −x/2 + 7 and y = 2x − 3",
+  ]);
+});
+
+it("applies both signed components to the second point", () => {
+  expect(answers("13.2")).toEqual([
+    "⟨−5, 8⟩ and (−3, 2)",
+    "(−3, −1)",
+    "(2, −7)",
+    "⟨6, −3⟩ and (−1, 1)",
+  ]);
+});
+
+it("uses corresponding vertices, the third angle and the definition of congruence", () => {
+  expect(answers("14.2")).toEqual([
+    "∠N ≅ ∠G and △LMN ≅ △HFG",
+    "Definition of midpoint",
+    "Transitive property of equality",
+    "∠T ≅ ∠K and △STU ≅ △JKH",
+  ]);
+});
+
+it("distinguishes three sides from two sides and their included angle", () => {
+  expect(answers("14.3")).toEqual([
+    "△EFT ≅ △GFT by SSS",
+    "Reflexive property of equality",
+    "Definition of perpendicular lines",
+    "△WXY ≅ △RXS by SAS",
+  ]);
+  expect(answers("14.3", 1)).toEqual([
+    "Vertical angles, then SAS",
+    "CD = DE",
+    "Angle addition",
+    "Three pairs of equal sides, then SSS",
+  ]);
+  expect(answers("14.3", 2)).toEqual(["∠K ≅ ∠V", "∠RQP", "∠D and ∠H", "△RST ≅ △LNM by SAS"]);
+});
+
+it("selects ASA only for a side between the two known angles", () => {
+  expect(answers("14.4")).toEqual([
+    "△FGH ≅ △KJL by ASA",
+    "Definition of congruent angles",
+    "Substitution",
+    "△CDE ≅ △RQP by AAS",
+  ]);
+  expect(answers("14.4", 1)).toEqual([
+    "AAS with the shared side",
+    "∠HJK ≅ ∠KJL",
+    "Vertical angles are congruent.",
+    "ASA with the included side",
+  ]);
+});
+
+it("checks the right angle and separates the legs from the hypotenuse", () => {
+  expect(answers("14.5")).toEqual([
+    "Hypotenuse-leg",
+    "Definition of a right angle",
+    "Reflexive property of equality",
+    "Leg-leg",
+  ]);
+});
+
+it("uses equal sides for the theorem and equal angles for its converse", () => {
+  expect(answers("14.6")).toEqual([
+    "Theorem, then converse",
+    "Definition of congruent segments",
+    "Transitive property of congruence",
+    "Converse, then theorem",
+  ]);
+});
+
+it("limits the final inference to the three side equalities", () => {
+  expect(lessonChecks["module-14-lesson-3"][1].returnTask.prompt).toContain("LM = LM directly");
+});
+
+it("rejects negative segment lengths and permits a negative variable value", () => {
+  expect(answers("10.3")).toEqual(["4 only", "AC + CB = AB", "x² + 3x = 28", "−3 only"]);
+  for (const x of [4, -5]) {
+    expect(x * x + x + 2).toBe(22);
+    expect(x + 2 > 0).toBe(x === 4);
+  }
+  for (const x of [5, -3]) {
+    expect(x * x + 3 - 2 * x).toBe(18);
+    expect(3 - 2 * x > 0).toBe(x === -3);
+  }
+});
+
+it("includes only the lower endpoint when halfway values round up", () => {
+  expect(answers("11.7")).toEqual([
+    `${4.5 * 6.5} ≤ A < ${5.5 * 7.5} cm²`,
+    "13.5 ≤ L < 14.5 cm",
+    "2.35 ≤ w < 2.45 m",
+    `${3.15 * 2.5} ≤ A < ${3.25 * 3.5} m²`,
+  ]);
+});

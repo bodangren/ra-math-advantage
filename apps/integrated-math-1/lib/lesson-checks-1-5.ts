@@ -1,0 +1,702 @@
+import type { LessonCheck } from "@math-platform/lesson-renderer/components";
+
+export const lessonChecks: Record<string, LessonCheck[]> = {
+  "module-1-lesson-2": [
+    // 2 → 4
+    {
+      title: "Substitute a negative number before squaring",
+      earlierLesson: "Integrated Math 1, Lesson 1.1",
+      entry: {
+        prompt: "Find 4x² − 7 when x = −3.",
+        choices: ["−43", "137", "29", "−19"],
+        answer: "29",
+        explanation: "Replace x with (−3). Square first. Then 4(−3)² − 7 = 4 × 9 − 7 = 29.",
+      },
+      step: {
+        prompt: "Calculate 21 − 12 ÷ 3 × 2.",
+        choices: ["13", "6", "19", "27"],
+        answer: "13",
+        explanation:
+          "Divide and multiply from left to right. The product is 4 × 2 = 8. Subtract 8 from 21.",
+      },
+      retry: {
+        prompt: "Evaluate 5 × (−2)² − 6.",
+        choices: ["−26", "94", "−16", "14"],
+        answer: "14",
+        explanation:
+          "The exponent applies to (−2) only. Its square is 4. Calculate 5 × 4 − 6 = 14.",
+      },
+      returnTask: {
+        prompt: "When t = −4, what is 8 − 3t²?",
+        choices: ["56", "−40", "80", "−136"],
+        answer: "−40",
+        explanation: "Use 8 − 3(−4)². The square is 16. Subtract 3 × 16 from 8 to get −40.",
+      },
+    },
+  ],
+  "module-1-lesson-4": [
+    // 2 → 7
+    {
+      title: "Distribute and evaluate a numerical product",
+      earlierLesson: "Integrated Math 1, Lesson 1.1",
+      entry: {
+        prompt: "Rewrite 1¼ as 1 + ¼. Which sum gives the value of 7 × 1¼ after distribution?",
+        choices: ["7 + 0.25 = 7.25", "7 + 1.75 = 8.75", "7 + 0.75 = 7.75"],
+        answer: "7 + 1.75 = 8.75",
+        explanation:
+          "Multiply each part by 7. The second product is 7 × ¼ = 1.75. Add it to 7 to get 8.75.",
+      },
+      step: {
+        prompt: "Evaluate 2 × 7 + 6 × 0.5.",
+        choices: ["17", "10", "20"],
+        answer: "17",
+        explanation: "Find both products before adding. They are 14 and 3, so the sum is 17.",
+      },
+      retry: {
+        prompt: "Find 3 × 2 − 5 × 0.3.",
+        choices: ["0.3", "5.7", "4.5"],
+        answer: "4.5",
+        explanation: "Compute 3 × 2 = 6 and 5 × 0.3 = 1.5. Subtract to obtain 4.5.",
+      },
+      returnTask: {
+        prompt: "Use 4.6 = 5 − 0.4. Which difference gives 3 × 4.6 after distribution?",
+        choices: ["15 − 0.4 = 14.6", "15 − 1.2 = 13.8", "15 − 12 = 3"],
+        answer: "15 − 1.2 = 13.8",
+        explanation:
+          "Distribute 3 to both numbers in the difference. The products are 15 and 1.2. Their difference is 13.8.",
+      },
+    },
+  ],
+  "module-1-lesson-5": [
+    // 4 → 10
+    {
+      title: "Find the value inside the absolute value bars",
+      earlierLesson: "Integrated Math 1, Lesson 1.2",
+      entry: {
+        prompt: "Find |3x + 4| − 2 when x = −5.",
+        choices: ["−13", "13", "17", "9"],
+        answer: "9",
+        explanation:
+          "Inside the bars, 3(−5) + 4 = −11. The absolute value is 11. Subtract 2 to get 9.",
+      },
+      step: {
+        prompt: "What is 2b + 5 when b = −7?",
+        choices: ["9", "19", "−9", "−4"],
+        answer: "−9",
+        explanation: "Replace b with (−7). Then 2(−7) + 5 = −14 + 5 = −9.",
+      },
+      retry: {
+        prompt: "Evaluate 6 − 3a² at a = −2.",
+        choices: ["−6", "6", "18", "−30"],
+        answer: "−6",
+        explanation: "Squaring (−2) gives 4. Then 6 − 3 × 4 = −6.",
+      },
+      returnTask: {
+        prompt: "Find 4 + 2|5p + 8| when p = −3.",
+        choices: ["−10", "18", "10", "50"],
+        answer: "18",
+        explanation:
+          "First calculate 5(−3) + 8 = −7. Its absolute value is 7. Then 4 + 2 × 7 = 18.",
+      },
+    },
+  ],
+  "module-2-lesson-2": [
+    // 15 → 16
+    {
+      title: "Write and solve a one-step model",
+      earlierLesson: "Integrated Math 1, Lesson 2.2",
+      entry: {
+        prompt:
+          "Nine identical tickets cost $108 in total. Let p be the price of one ticket. Which equation and price are correct?",
+        choices: ["9p = 108, p = $12", "p + 9 = 108, p = $99", "p ÷ 9 = 108, p = $972"],
+        answer: "9p = 108, p = $12",
+        explanation:
+          "The total is 9 times the price. Divide both sides of 9p = 108 by 9. The check is 9 × 12 = 108 dollars.",
+      },
+      step: {
+        prompt: "Solve −7u = 56. Which value of u makes the equation true?",
+        choices: ["8", "−49", "−8", "63"],
+        answer: "−8",
+        explanation: "Divide both sides by −7. Then u = −8. Check that (−7)(−8) = 56.",
+      },
+      retry: {
+        prompt: "Which value of w satisfies w − 12 = −5?",
+        choices: ["−17", "17", "7", "−7"],
+        answer: "7",
+        explanation: "Add 12 to both sides. Then w = 7. Check that 7 − 12 = −5.",
+      },
+      returnTask: {
+        prompt:
+          "After cycling 16 km of a route, Mia has 39 km left. Let d be the full distance in kilometers. Which equation and distance fit?",
+        choices: ["d + 16 = 39, d = 23 km", "d − 16 = 39, d = 55 km", "16d = 39, d = 2.4375 km"],
+        answer: "d − 16 = 39, d = 55 km",
+        explanation:
+          "Subtract the distance traveled from the full distance. Add 16 to both sides of d − 16 = 39. Check that 55 − 16 = 39 kilometers.",
+      },
+    },
+  ],
+  "module-2-lesson-3": [
+    // 4 → 17
+    {
+      title: "Check a linear equation by substitution",
+      earlierLesson: "Integrated Math 1, Lesson 1.2",
+      entry: {
+        prompt: "Solve 4x + 7 = −13. Which solution and check are correct?",
+        choices: [
+          "x = 5, 4(5) + 7 = −13",
+          "x = −5, 4(−5) + 7 = −13",
+          "x = −1.5, 4(−1.5) + 7 = −13",
+        ],
+        answer: "x = −5, 4(−5) + 7 = −13",
+        explanation:
+          "Subtract 7 from both sides to get 4x = −20. Divide by 4. With x = −5 the left side is −20 + 7 = −13.",
+      },
+      step: {
+        prompt: "Find 6x + 1 for x = −3.",
+        choices: ["19", "−12", "−19", "−17"],
+        answer: "−17",
+        explanation: "Replace x with (−3). Multiply to get −18. Add 1 to get −17.",
+      },
+      retry: {
+        prompt: "Calculate 7(t − 2) when t = 5.",
+        choices: ["21", "33", "−21", "49"],
+        answer: "21",
+        explanation:
+          "Substitute 5 for t. Find the difference inside the parentheses. Then 7(5 − 2) = 7 × 3 = 21.",
+      },
+      returnTask: {
+        prompt: "Solve 3(x − 4) = 6. Which substitution confirms the solution?",
+        choices: ["x = −2, 3(−2 − 4) = 6", "x = 10, 3(10 − 4) = 6", "x = 6, 3(6 − 4) = 6"],
+        answer: "x = 6, 3(6 − 4) = 6",
+        explanation:
+          "Divide both sides by 3 to get x − 4 = 2. Add 4 to get x = 6. The original left side becomes 3(6 − 4) = 6.",
+      },
+    },
+    // 15 → 17
+    {
+      title: "Undo one operation at a time",
+      earlierLesson: "Integrated Math 1, Lesson 2.2",
+      entry: {
+        prompt: "Solve 5x − 8 = 17. Which solution and check are correct?",
+        choices: ["x = 1.8, 5(1.8) − 8 = 17", "x = −5, 5(−5) − 8 = 17", "x = 5, 5(5) − 8 = 17"],
+        answer: "x = 5, 5(5) − 8 = 17",
+        explanation:
+          "Add 8 to both sides to get 5x = 25. Divide both sides by 5. At x = 5, the left side is 25 − 8 = 17.",
+      },
+      step: {
+        prompt: "Solve m + 9 = 2. Which operation on both sides isolates m?",
+        choices: ["Add 9, m = 11", "Subtract 9, m = −7", "Subtract 2, m = 7"],
+        answer: "Subtract 9, m = −7",
+        explanation: "Subtract 9 from both sides. Then m = 2 − 9 = −7. Check that −7 + 9 = 2.",
+      },
+      retry: {
+        prompt: "Solve t/6 = −4. Which operation on both sides isolates t?",
+        choices: ["Multiply by 6, t = −24", "Divide by 6, t = −2/3", "Multiply by −6, t = 24"],
+        answer: "Multiply by 6, t = −24",
+        explanation:
+          "Multiply both sides by 6 to undo division by 6. Then t = 6(−4) = −24. Check that −24/6 = −4.",
+      },
+      returnTask: {
+        prompt: "Solve 3(x + 1) = −21. Which solution and check are correct?",
+        choices: ["x = −6, 3(−6 + 1) = −21", "x = −8, 3(−8 + 1) = −21", "x = −7, 3(−7 + 1) = −21"],
+        answer: "x = −8, 3(−8 + 1) = −21",
+        explanation:
+          "Divide both sides by 3 to get x + 1 = −7. Subtract 1 from both sides to get x = −8. Then 3(−8 + 1) = 3(−7) = −21.",
+      },
+    },
+  ],
+  "module-2-lesson-4": [
+    // 17 → 19
+    {
+      title: "Collect variables on one side of an equation",
+      earlierLesson: "Integrated Math 1, Lesson 2.3",
+      entry: {
+        prompt: "Solve 3(x − 4) = x + 8. Which equation and solution follow?",
+        choices: ["2x = 20, x = 10", "2x = 12, x = 6", "4x = 20, x = 5"],
+        answer: "2x = 20, x = 10",
+        explanation:
+          "Distribute to get 3x − 12 = x + 8. Subtract x from both sides. Add 12 to both sides to get 2x = 20. Divide by 2. At x = 10 both sides of the original equation equal 18.",
+      },
+      step: {
+        prompt: "Solve 2(y − 3) = 18. Substitute your answer to check it.",
+        choices: ["6", "9", "12"],
+        answer: "12",
+        explanation:
+          "Divide both sides by 2. This gives y − 3 = 9. Add 3 to both sides. Check that 2(12 − 3) = 18.",
+      },
+      retry: {
+        prompt: "Solve 4x + 11 = 3. Check the original equation.",
+        choices: ["2", "−2", "3.5"],
+        answer: "−2",
+        explanation:
+          "Subtract 11 from both sides to obtain 4x = −8. Divide both sides by 4 to get x = −2. Check that 4(−2) + 11 = 3.",
+      },
+      returnTask: {
+        prompt:
+          "Solve (x + 4)/3 = (x − 1)/2. Which equation after clearing the fractions and which solution are correct?",
+        choices: ["3x + 12 = 2x − 2, x = −14", "2x + 8 = 3x − 3, x = 11", "2x + 4 = 3x − 1, x = 5"],
+        answer: "2x + 8 = 3x − 3, x = 11",
+        explanation:
+          "Multiply both sides by 6 to get 2(x + 4) = 3(x − 1). Expand to obtain 2x + 8 = 3x − 3. Subtract 2x and add 3 on both sides to get x = 11. Check that 15/3 and 10/2 both equal 5.",
+      },
+    },
+  ],
+  "module-3-lesson-2": [
+    // 4 → 32
+    {
+      title: "Evaluate a function at a negative input",
+      earlierLesson: "Integrated Math 1, Lesson 1.2",
+      entry: {
+        prompt: "Let f(x) = x² + 3x + 4. Find f(−5).",
+        choices: ["14", "44", "−44", "−36"],
+        answer: "14",
+        explanation:
+          "Use (−5) in both places. Then f(−5) = (−5)² + 3(−5) + 4 = 25 − 15 + 4 = 14. Negating f(5) would give −44.",
+      },
+      step: {
+        prompt: "What is 9 − 4a when a = −2?",
+        choices: ["1", "17", "−17", "−1"],
+        answer: "17",
+        explanation: "Use 9 − 4(−2). The product is −8, so subtracting it gives 9 + 8 = 17.",
+      },
+      retry: {
+        prompt: "For r = −6, find 2r² + r.",
+        choices: ["78", "−78", "138", "66"],
+        answer: "66",
+        explanation: "Square (−6) to get 36. Then 2 × 36 + (−6) = 66.",
+      },
+      returnTask: {
+        prompt: "For g(s) = 7 − s² + 4s, what is g(−3)?",
+        choices: ["−14", "10", "−10", "4"],
+        answer: "−14",
+        explanation: "Use g(−3) = 7 − (−3)² + 4(−3). The result is 7 − 9 − 12 = −14.",
+      },
+    },
+  ],
+  "module-4-lesson-3": [
+    // 59 → 57
+    {
+      title: "Model the starting amount and rate",
+      earlierLesson: "Integrated Math 1, Lesson 4.3",
+      entry: {
+        prompt:
+          "A printer charges $25 to set up a design and $8 per shirt. Which rule gives the total cost C in dollars for n shirts?",
+        choices: ["C = 25n + 8", "C = 33n", "C = 8n + 25"],
+        answer: "C = 8n + 25",
+        explanation:
+          "The fixed cost of $25 is the intercept. Each shirt adds $8, so the slope is 8 dollars per shirt. The cost is C = 8n + 25.",
+      },
+      step: {
+        prompt: "Which equation has slope −6 and y-intercept (0, 11)?",
+        choices: ["y = 11x − 6", "y = −6x + 11", "y = 6x + 11"],
+        answer: "y = −6x + 11",
+        explanation:
+          "The slope multiplies x. The y-intercept gives the constant term. Put −6 and 11 into y = mx + b.",
+      },
+      retry: {
+        prompt: "Choose the line with slope 4 and y-intercept (0, −9).",
+        choices: ["y = −9x + 4", "y = 4x + 9", "y = 4x − 9"],
+        answer: "y = 4x − 9",
+        explanation:
+          "Write the slope as the coefficient of x. Add the initial value −9 to get y = 4x − 9.",
+      },
+      returnTask: {
+        prompt:
+          "A feeder starts with 74 kg of grain. It releases 5 kg each hour. Which model gives the mass M in kilograms left after t whole hours, before it empties?",
+        choices: ["M = −5t + 74", "M = 5t + 74", "M = −74t + 5"],
+        answer: "M = −5t + 74",
+        explanation:
+          "The initial mass is 74 kg. The change each hour is −5 kg. Therefore M = −5t + 74.",
+      },
+    },
+  ],
+  "module-5-lesson-1": [
+    // 59 → 106
+    {
+      title: "Use a given slope and point to find the intercept",
+      earlierLesson: "Integrated Math 1, Lesson 4.3",
+      entry: {
+        prompt:
+          "A line passes through (−2, 7) with slope 4. Which equation gives this line in slope-intercept form?",
+        choices: ["y = 4x − 1", "y = 4x + 15", "y = 4x + 7"],
+        answer: "y = 4x + 15",
+        explanation:
+          "Substitute into y = 4x + b. Then 7 = −8 + b, so b = 15. Check that 4(−2) + 15 = 7.",
+      },
+      step: {
+        prompt: "Write the equation in slope-intercept form for slope 3 and y-intercept (0, −11).",
+        choices: ["y = −11x + 3", "y = 3x + 11", "y = 3x − 11"],
+        answer: "y = 3x − 11",
+        explanation: "Use m = 3 and b = −11 in y = mx + b. The result is y = 3x − 11.",
+      },
+      retry: {
+        prompt: "Which line has slope −2 and crosses the y-axis at −8?",
+        choices: ["y = −2x − 8", "y = −8x − 2", "y = −2x + 8"],
+        answer: "y = −2x − 8",
+        explanation:
+          "Use −2 for the coefficient of x and −8 for the constant term. The equation is y = −2x − 8.",
+      },
+      returnTask: {
+        prompt: "The slope is −3. The line contains (5, −8). Choose its slope-intercept equation.",
+        choices: ["y = −3x − 23", "y = −3x + 7", "y = −3x − 8"],
+        answer: "y = −3x + 7",
+        explanation: "Use −8 = −3(5) + b. Add 15 to get b = 7. Check that −3(5) + 7 = −8.",
+      },
+    },
+    // 52 → 107
+    {
+      title: "Find the slope and intercept from two points",
+      earlierLesson: "Integrated Math 1, Lesson 4.2",
+      entry: {
+        prompt: "Which slope-intercept equation fits both (1, −3) and (6, 7)?",
+        choices: ["y = 2x − 5", "y = 2x − 3", "y = x/2 − 3.5"],
+        answer: "y = 2x − 5",
+        explanation:
+          "The slope is (7 + 3)/(6 − 1) = 2. Solve −3 = 2(1) + b to get b = −5. At x = 6, the rule gives 12 − 5 = 7.",
+      },
+      step: {
+        prompt: "Find the slope from (−3, 10) to (1, −2).",
+        choices: ["3", "−1/3", "−3"],
+        answer: "−3",
+        explanation: "The change in y is −12. The change in x is 4. Divide −12 by 4 to obtain −3.",
+      },
+      retry: {
+        prompt: "Find the slope of the line through (6, 3) and (−2, −1).",
+        choices: ["2", "1/2", "−1/2"],
+        answer: "1/2",
+        explanation:
+          "Subtract in the same point order. The slope is (−1 − 3)/(−2 − 6) = (−4)/(−8) = 1/2.",
+      },
+      returnTask: {
+        prompt:
+          "A line contains (−1, 13) and (3, −3). Which equation gives the line in slope-intercept form?",
+        choices: ["y = 4x + 17", "y = −4x + 9", "y = −4x + 13"],
+        answer: "y = −4x + 9",
+        explanation:
+          "The slope is (−3 − 13)/(3 + 1) = −4. Then 13 = −4(−1) + b, so b = 9. Check that −4(3) + 9 = −3.",
+      },
+    },
+  ],
+  "module-5-lesson-2": [
+    // 116 → 113
+    {
+      title: "Use a known measurement and rate in point-slope form",
+      earlierLesson: "Integrated Math 1, Lesson 5.2",
+      entry: {
+        prompt:
+          "A candle is 46 cm tall after 3 hours. It burns at a constant rate of 2 cm per hour. Which equation models height H in centimeters at hour t while it burns?",
+        choices: ["H − 46 = −2(t − 3)", "H − 3 = −2(t − 46)", "H − 46 = 2(t − 3)"],
+        answer: "H − 46 = −2(t − 3)",
+        explanation:
+          "The known point is (3, 46). Height decreases, so the slope is −2. The height change H − 46 equals −2 times the time change t − 3.",
+      },
+      step: {
+        prompt: "Choose the point-slope equation for (−3, 8) and slope 6.",
+        choices: ["y + 8 = 6(x − 3)", "y − 8 = 6(x − 3)", "y − 8 = 6(x + 3)"],
+        answer: "y − 8 = 6(x + 3)",
+        explanation:
+          "Subtract 8 from y. Subtract −3 from x to get x + 3. Multiply that difference by 6.",
+      },
+      retry: {
+        prompt: "Choose the point-slope equation for (5, −1) and slope −4.",
+        choices: ["y − 1 = −4(x − 5)", "y + 1 = −4(x − 5)", "y + 1 = 4(x − 5)"],
+        answer: "y + 1 = −4(x − 5)",
+        explanation: "Write y − (−1) = −4(x − 5). The left side is y + 1.",
+      },
+      returnTask: {
+        prompt:
+          "After 4 weeks a club has saved $70. It saves another $9 per week. Which model gives savings S in dollars after w weeks in point-slope form?",
+        choices: ["S − 70 = 9(w + 4)", "S − 4 = 9(w − 70)", "S − 70 = 9(w − 4)"],
+        answer: "S − 70 = 9(w − 4)",
+        explanation:
+          "The point (4, 70) gives a known week and amount. Each extra week adds $9. Multiply the week difference w − 4 by 9 to get S − 70.",
+      },
+    },
+    // 52 → 117
+    {
+      title: "Calculate the slope before writing a point-slope equation",
+      earlierLesson: "Integrated Math 1, Lesson 4.2",
+      entry: {
+        prompt: "Which point-slope equation fits (−3, 5) and (1, −3)?",
+        choices: ["y − 5 = −2(x + 3)", "y − 5 = 2(x + 3)", "y − 5 = −(x + 3)/2"],
+        answer: "y − 5 = −2(x + 3)",
+        explanation:
+          "The slope is (−3 − 5)/(1 + 3) = −2. Use (−3, 5) as the known point. At (1, −3), both sides equal −8.",
+      },
+      step: {
+        prompt: "Which slope connects (−4, −9) and (2, 9)?",
+        choices: ["−3", "3", "1/3"],
+        answer: "3",
+        explanation:
+          "The vertical change is 9 − (−9) = 18. The horizontal change is 2 − (−4) = 6. The slope is 18/6 = 3.",
+      },
+      retry: {
+        prompt: "Calculate the slope from (8, −4) to (−2, 1).",
+        choices: ["1/2", "−2", "−1/2"],
+        answer: "−1/2",
+        explanation: "Use (1 + 4)/(−2 − 8). The ratio is 5/(−10) = −1/2.",
+      },
+      returnTask: {
+        prompt: "Which line in point-slope form passes through (1, −5) and (4, 7)?",
+        choices: ["y + 5 = 4(x − 1)", "y + 5 = (x − 1)/4", "y + 5 = −4(x − 1)"],
+        answer: "y + 5 = 4(x − 1)",
+        explanation:
+          "The slope is (7 + 5)/(4 − 1) = 4. Use (1, −5) for the differences. At (4, 7), both sides equal 12.",
+      },
+    },
+    // 116 → 117
+    {
+      title: "Use the correct coordinate signs in a two-point problem",
+      earlierLesson: "Integrated Math 1, Lesson 5.2",
+      entry: {
+        prompt:
+          "Use (−2, −7) and (2, 5) to write a point-slope equation. Which equation fits both points?",
+        choices: ["y − 7 = 3(x + 2)", "y + 7 = 3(x − 2)", "y + 7 = 3(x + 2)"],
+        answer: "y + 7 = 3(x + 2)",
+        explanation:
+          "The slope is (5 + 7)/(2 + 2) = 3. Subtract the negative coordinates to get y + 7 and x + 2. At (2, 5), both sides equal 12.",
+      },
+      step: {
+        prompt:
+          "A line of slope 2 goes through (−4, −8). Which equation uses this point correctly?",
+        choices: ["y − 8 = 2(x + 4)", "y + 8 = 2(x + 4)", "y + 8 = 2(x − 4)"],
+        answer: "y + 8 = 2(x + 4)",
+        explanation:
+          "Subtract each coordinate from the matching variable. The differences are y − (−8) and x − (−4). Both simplify to sums.",
+      },
+      retry: {
+        prompt: "Select the point-slope form for slope −3 through (7, 9).",
+        choices: ["y − 9 = −3(x − 7)", "y + 9 = −3(x − 7)", "y − 9 = −3(x + 7)"],
+        answer: "y − 9 = −3(x − 7)",
+        explanation:
+          "The point gives y − 9 and x − 7. The negative sign of the slope stays with the factor −3.",
+      },
+      returnTask: {
+        prompt: "Use (−1, 6) and (2, −9). Which point-slope equation fits both points?",
+        choices: ["y + 6 = −5(x + 1)", "y − 6 = −5(x − 1)", "y − 6 = −5(x + 1)"],
+        answer: "y − 6 = −5(x + 1)",
+        explanation:
+          "The slope is (−9 − 6)/(2 + 1) = −5. The point (−1, 6) gives y − 6 and x + 1. At (2, −9), both sides equal −15.",
+      },
+    },
+  ],
+  "module-5-lesson-3": [
+    // 121 → 129
+    {
+      title: "Describe the direction of an association in context",
+      earlierLesson: "Integrated Math 1, Lesson 5.3",
+      entry: {
+        prompt:
+          "A scatter plot shows tree height in meters and trunk width in centimeters. The points are (3, 8), (5, 13), (6, 12), (8, 19) and (10, 22). What trend do they show?",
+        choices: [
+          "Taller trees tend to have narrower trunks.",
+          "Taller trees tend to have wider trunks.",
+          "Every taller tree has a wider trunk.",
+        ],
+        answer: "Taller trees tend to have wider trunks.",
+        explanation:
+          "The points generally rise from left to right. The 6 m tree has a narrower trunk than the 5 m tree. A trend allows exceptions.",
+      },
+      step: {
+        prompt:
+          "Classify the correlation in a plot with points (1, 14), (2, 9), (3, 10), (4, 6) and (5, 3).",
+        choices: ["Positive", "Negative", "No clear trend"],
+        answer: "Negative",
+        explanation:
+          "As x increases, y falls overall. The small rise from 9 to 10 does not reverse the trend.",
+      },
+      retry: {
+        prompt:
+          "Plot (2, 3), (4, 7), (6, 6), (8, 11) and (10, 15). What is the direction of correlation?",
+        choices: ["Negative", "No clear trend", "Positive"],
+        answer: "Positive",
+        explanation:
+          "The points generally rise from left to right. The dip at x = 6 is an exception.",
+      },
+      returnTask: {
+        prompt:
+          "An electric bike starts each trip fully charged. The plot of trip length in kilometers and percent charge left shows (4, 88), (8, 77), (12, 80), (16, 59) and (20, 47). What trend do the points show?",
+        choices: [
+          "Longer trips tend to leave less charge.",
+          "Longer trips tend to leave more charge.",
+          "Every longer trip leaves less charge.",
+        ],
+        answer: "Longer trips tend to leave less charge.",
+        explanation:
+          "The overall direction is downward. After 12 km the charge is higher than after 8 km. The downward trend allows this exception.",
+      },
+    },
+    // 107 → 132
+    {
+      title: "Write a line of fit through two selected points",
+      earlierLesson: "Integrated Math 1, Lesson 5.1",
+      entry: {
+        prompt:
+          "A scatter plot contains (1, 6), (3, 14) and (6, 21). The marked points on the line of fit are (2, 10) and (5, 19). Which equation gives that line in slope-intercept form?",
+        choices: ["y = 3x + 4", "y = 3x + 3", "y = x/3 + 4"],
+        answer: "y = 3x + 4",
+        explanation:
+          "Use the two marked points. The slope is (19 − 10)/(5 − 2) = 3. Then 10 = 3(2) + b, so b = 4. At x = 5 the line gives 19.",
+      },
+      step: {
+        prompt: "Choose the slope-intercept equation through (1, 6) and (4, 0).",
+        choices: ["y = −2x + 6", "y = 2x + 4", "y = −2x + 8"],
+        answer: "y = −2x + 8",
+        explanation:
+          "The slope is (0 − 6)/(4 − 1) = −2. Use 6 = −2(1) + b to find b = 8. At x = 4 the line gives 0.",
+      },
+      retry: {
+        prompt: "Write a line in slope-intercept form through (−1, −6) and (3, 14).",
+        choices: ["y = 5x − 1", "y = 5x + 1", "y = x/5 − 1"],
+        answer: "y = 5x − 1",
+        explanation:
+          "The slope is (14 + 6)/(3 + 1) = 5. Solve −6 = −5 + b to obtain b = −1. The line gives 14 at x = 3.",
+      },
+      returnTask: {
+        prompt:
+          "A scatter plot includes (2, 24), (4, 16) and (7, 9). Use the marked fit points (3, 20) and (8, 5). Which slope-intercept equation represents the line of fit?",
+        choices: ["y = −3x + 30", "y = −3x + 29", "y = −3x + 20"],
+        answer: "y = −3x + 29",
+        explanation:
+          "Use the points on the line. The slope is (5 − 20)/(8 − 3) = −3. Then 20 = −9 + b gives b = 29. At x = 8 the line gives 5.",
+      },
+    },
+  ],
+  "module-5-lesson-4": [
+    // 137 → 135
+    {
+      title: "Evaluate a claim about cause and effect",
+      earlierLesson: "Integrated Math 1, Lesson 5.4",
+      entry: {
+        prompt:
+          "At stadium games, higher sales of programs tend to occur with higher snack sales. A vendor claims that selling programs makes people buy snacks. Which response fits the data?",
+        choices: [
+          "Buying a program must make people hungry.",
+          "Buying snacks must cause people to buy programs.",
+          "Both counts tend to rise together. A larger crowd could increase both.",
+        ],
+        answer: "Both counts tend to rise together. A larger crowd could increase both.",
+        explanation:
+          "The sales records show an association. More spectators could buy both items. The records cannot establish a direct cause in either direction.",
+      },
+      step: {
+        prompt:
+          "A town uses more heating fuel on days with higher sales of gloves. Which explanation gives a possible common cause?",
+        choices: [
+          "Buying gloves forces people to use more fuel.",
+          "A colder day could increase both.",
+          "Burning fuel forces people to buy gloves.",
+        ],
+        answer: "A colder day could increase both.",
+        explanation:
+          "Cold weather can increase the need for both heat and gloves. The pattern alone cannot show that one purchase causes the other.",
+      },
+      retry: {
+        prompt:
+          "Towns with more schools tend to have more grocery stores. What could explain the pattern without a direct effect between the two counts?",
+        choices: [
+          "A larger town could have more of both.",
+          "Opening a school must create a store.",
+          "Opening a store must create a school.",
+        ],
+        answer: "A larger town could have more of both.",
+        explanation:
+          "A larger population can increase demand for both schools and stores. Neither count must cause the other to increase.",
+      },
+      returnTask: {
+        prompt:
+          "A city records more taxi trips on days with more raincoat sales. A shop owner claims that selling raincoats causes people to take taxis. Which conclusion is justified?",
+        choices: [
+          "Raincoat purchases must cause taxi trips.",
+          "Taxi trips must cause raincoat purchases.",
+          "The counts are related. More rain could increase both.",
+        ],
+        answer: "The counts are related. More rain could increase both.",
+        explanation:
+          "The records show a positive association. Rain could increase demand for both. These data alone cannot show which action causes the other.",
+      },
+    },
+  ],
+  "module-5-lesson-6": [
+    // 158 → 164
+    {
+      title: "Use an inverse rule to recover time",
+      earlierLesson: "Integrated Math 1, Lesson 5.6",
+      entry: {
+        prompt:
+          "A boat rental costs C(h) = 12h + 19 dollars for h hours. What does C⁻¹(103) equal?",
+        choices: ["7 hours", "7 dollars", "10 hours"],
+        answer: "7 hours",
+        explanation:
+          "The input to the inverse is the cost in dollars. Solve 12h + 19 = 103. Subtract 19 and divide 84 by 12 to obtain 7 hours.",
+      },
+      step: {
+        prompt:
+          "A runner moves forward at a constant positive speed. D(s) gives distance in meters after s seconds. Which units does D⁻¹ use?",
+        choices: ["Seconds in, meters out", "Meters in, seconds out", "Meters in, meters out"],
+        answer: "Meters in, seconds out",
+        explanation:
+          "D converts time to distance. Its inverse uses a distance to find the time in seconds.",
+      },
+      retry: {
+        prompt:
+          "A price rule P(k) = 6k gives the cost in dollars for k kilograms of fruit. Which units does P⁻¹ use?",
+        choices: [
+          "Kilograms in, dollars out",
+          "Dollars in, dollars out",
+          "Dollars in, kilograms out",
+        ],
+        answer: "Dollars in, kilograms out",
+        explanation:
+          "The original input is mass in kilograms. The inverse takes a cost in dollars and returns that mass.",
+      },
+      returnTask: {
+        prompt:
+          "A diver rises from a depth of 42 meters. The depth after t minutes is D(t) = 42 − 5t until the diver reaches the surface. Find D⁻¹(12).",
+        choices: ["6 minutes", "6 meters", "10.8 minutes"],
+        answer: "6 minutes",
+        explanation:
+          "The inverse takes a depth in meters and gives time in minutes. Solve 12 = 42 − 5t. The diver rises 30 meters at 5 meters per minute. This takes 6 minutes.",
+      },
+    },
+    // 154 → 166
+    {
+      title: "Check every pair in an inverse relation",
+      earlierLesson: "Integrated Math 1, Lesson 5.6",
+      entry: {
+        prompt:
+          "A relation is {(−5, 8), (3, 8), (2, 7)}. A student gives {(8, −5), (7, 2)} as the inverse. Is the answer complete?",
+        choices: ["No. Add (3, 8).", "No. Add (8, 3).", "Yes. Each output needs only one pair."],
+        answer: "No. Add (8, 3).",
+        explanation:
+          "Reverse each pair to get (8, −5), (8, 3) and (7, 2). Both pairs with first coordinate 8 belong in the inverse relation.",
+      },
+      step: {
+        prompt: "Find the inverse relation of {(−1, 6), (4, 6), (9, 3)}.",
+        choices: ["{(6, −1), (3, 9)}", "{(−1, 6), (4, 6), (9, 3)}", "{(6, −1), (6, 4), (3, 9)}"],
+        answer: "{(6, −1), (6, 4), (3, 9)}",
+        explanation:
+          "Switch the two coordinates of each pair. Both −1 and 4 gave the output 6. Keep (6, −1) and (6, 4) along with (3, 9).",
+      },
+      retry: {
+        prompt: "Which set reverses every pair in {(7, −2), (0, 4), (1, 4)}?",
+        choices: ["{(2, 7), (4, 0), (4, 1)}", "{(−2, 7), (4, 0), (4, 1)}", "{(−2, 7), (4, 1)}"],
+        answer: "{(−2, 7), (4, 0), (4, 1)}",
+        explanation:
+          "Keep the negative sign when reversing (7, −2). Both pairs with output 4 give a pair with input 4.",
+      },
+      returnTask: {
+        prompt:
+          "A relation is {(6, 2), (−3, 9), (4, 2)}. Is {(2, 4), (9, −3), (2, 6)} its inverse relation?",
+        choices: [
+          "Yes. All three pairs are reversed.",
+          "No. The input 2 cannot occur twice in a relation.",
+          "No. The reversed pairs must appear in the original order.",
+        ],
+        answer: "Yes. All three pairs are reversed.",
+        explanation:
+          "Reversing each pair gives (2, 6), (9, −3) and (2, 4). The order in a set does not matter. A relation can have more than one output for the same input.",
+      },
+    },
+  ],
+};

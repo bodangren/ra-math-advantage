@@ -1,0 +1,117 @@
+// @vitest-environment node
+import { expect, it } from "vitest";
+import { lessonChecks } from "../../lib/lesson-checks-1-5";
+
+function keys(lesson: string, index = 0) {
+  const [module, number] = lesson.split(".");
+  const check = lessonChecks[`module-${module}-lesson-${number}`][index];
+  return [check.entry, check.step, check.retry, check.returnTask].map((q) => q.answer);
+}
+
+it("uses grouping, distribution and substitution before absolute value", () => {
+  expect(keys("1.2").map((value) => Number(value.replace("−", "-")))).toEqual([
+    4 * (-3) ** 2 - 7,
+    21 - (12 / 3) * 2,
+    5 * (-2) ** 2 - 6,
+    8 - 3 * (-4) ** 2,
+  ]);
+  expect(keys("1.4")).toEqual(["7 + 1.75 = 8.75", "17", "4.5", "15 − 1.2 = 13.8"]);
+  expect(keys("1.5").map((value) => Number(value.replace("−", "-")))).toEqual([
+    Math.abs(3 * -5 + 4) - 2,
+    2 * -7 + 5,
+    6 - (-2) ** 2 * 3,
+    4 + 2 * Math.abs(5 * -3 + 8),
+  ]);
+});
+
+it("checks the equation, its solution and the signs of substituted inputs", () => {
+  expect(keys("2.2")).toEqual(["9p = 108, p = $12", "−8", "7", "d − 16 = 39, d = 55 km"]);
+  expect(keys("2.3")).toEqual(["x = −5, 4(−5) + 7 = −13", "−17", "21", "x = 6, 3(6 − 4) = 6"]);
+  expect(keys("3.2").map((value) => Number(value.replace("−", "-")))).toEqual([
+    (-5) ** 2 + 3 * -5 + 4,
+    9 - 4 * -2,
+    2 * (-6) ** 2 + -6,
+    7 - (-3) ** 2 + 4 * -3,
+  ]);
+});
+
+it("checks the selected equations against both given points", () => {
+  const pairs = [
+    [keys("5.1", 1)[0], 1, -3, 6, 7],
+    [keys("5.1", 1)[3], -1, 13, 3, -3],
+    [keys("5.3", 1)[0], 2, 10, 5, 19],
+    [keys("5.3", 1)[1], 1, 6, 4, 0],
+    [keys("5.3", 1)[2], -1, -6, 3, 14],
+    [keys("5.3", 1)[3], 3, 20, 8, 5],
+  ] as const;
+  for (const [answer, x1, y1, x2, y2] of pairs) {
+    const m = (y2 - y1) / (x2 - x1);
+    const b = y1 - m * x1;
+    expect(answer).toBe(`y = ${m}x ${b < 0 ? "−" : "+"} ${Math.abs(b)}`.replace("-", "−"));
+  }
+});
+
+it("distinguishes the rate and initial amount and solves for missing intercepts", () => {
+  expect(keys("4.3")).toEqual(["C = 8n + 25", "y = −6x + 11", "y = 4x − 9", "M = −5t + 74"]);
+  expect(keys("5.1")).toEqual(["y = 4x + 15", "y = 3x − 11", "y = −2x − 8", "y = −3x + 7"]);
+  expect(keys("5.1", 1).slice(1, 3)).toEqual(["−3", "1/2"]);
+});
+
+it("distinguishes finding a slope from using a known point in point-slope form", () => {
+  expect(keys("5.2")).toEqual([
+    "H − 46 = −2(t − 3)",
+    "y − 8 = 6(x + 3)",
+    "y + 1 = −4(x − 5)",
+    "S − 70 = 9(w − 4)",
+  ]);
+  expect(keys("5.2", 1)).toEqual(["y − 5 = −2(x + 3)", "3", "−1/2", "y + 5 = 4(x − 1)"]);
+  expect(keys("5.2", 2)).toEqual([
+    "y + 7 = 3(x + 2)",
+    "y + 8 = 2(x + 4)",
+    "y − 9 = −3(x − 7)",
+    "y − 6 = −5(x + 1)",
+  ]);
+});
+
+it("interprets trends without inferring a cause", () => {
+  expect(keys("5.3")).toEqual([
+    "Taller trees tend to have wider trunks.",
+    "Negative",
+    "Positive",
+    "Longer trips tend to leave less charge.",
+  ]);
+  expect(keys("5.4")).toEqual([
+    "Both counts tend to rise together. A larger crowd could increase both.",
+    "A colder day could increase both.",
+    "A larger town could have more of both.",
+    "The counts are related. More rain could increase both.",
+  ]);
+});
+
+it("recovers input units and retains all pairs when an output occurs twice", () => {
+  expect(keys("5.6")).toEqual([
+    "7 hours",
+    "Meters in, seconds out",
+    "Dollars in, kilograms out",
+    "6 minutes",
+  ]);
+  expect(keys("5.6", 1)).toEqual([
+    "No. Add (8, 3).",
+    "{(6, −1), (6, 4), (3, 9)}",
+    "{(−2, 7), (4, 0), (4, 1)}",
+    "Yes. All three pairs are reversed.",
+  ]);
+});
+
+it("checks an inverse operation before solving and checking the original equation", () => {
+  expect(keys("2.3", 1)).toEqual([
+    "x = 5, 5(5) − 8 = 17",
+    "Subtract 9, m = −7",
+    "Multiply by 6, t = −24",
+    "x = −8, 3(−8 + 1) = −21",
+  ]);
+});
+
+it("collects terms on both sides after expanding or clearing denominators", () => {
+  expect(keys("2.4")).toEqual(["2x = 20, x = 10", "12", "−2", "2x + 8 = 3x − 3, x = 11"]);
+});

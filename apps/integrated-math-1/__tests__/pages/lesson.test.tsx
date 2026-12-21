@@ -626,3 +626,29 @@ it("does not send saved student data in the teacher preview", async () => {
     vi.unstubAllGlobals();
   }
 });
+
+it("offers separate checks for the three methods in Lesson 5.2 only on the matching edition", async () => {
+  const { default: items } = await import("../../curriculum/lesson-practice.json");
+  const slug = "module-5-lesson-2";
+  for (const version of [1, 2]) {
+    mocks.query.mockResolvedValueOnce({
+      title: items[slug].title,
+      version,
+      staff: false,
+      phases: [],
+      standards: [],
+    });
+    const view = render(await Lesson({ params: Promise.resolve({ slug }) }));
+    const checks = screen.queryByRole("region", { name: "Optional practice" });
+    if (version === 1) {
+      expect(screen.getByRole("link", { name: "Optional practice" })).toHaveAttribute(
+        "href",
+        "#optional-practice",
+      );
+      expect(checks?.querySelectorAll("summary")).toHaveLength(3);
+      expect(checks?.querySelectorAll('a[href="#practice"]')).toHaveLength(3);
+      expect(checks).not.toHaveTextContent(items[slug].paper.solution);
+    } else expect(checks).toBeNull();
+    view.unmount();
+  }
+});

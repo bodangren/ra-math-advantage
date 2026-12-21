@@ -1,4 +1,8 @@
 import Link from "next/link";
+import { LessonChecks } from "@math-platform/lesson-renderer/components";
+import { lessonChecks as early } from "@/lib/lesson-checks-1-5";
+import { lessonChecks as middle } from "@/lib/lesson-checks-6-9";
+import { lessonChecks as later } from "@/lib/lesson-checks-10-14";
 import { lessonPractice } from "@/lib/lesson-practice";
 import { LessonPractice } from "@/components/student/LessonPractice";
 import { notFound } from "next/navigation";
@@ -37,6 +41,7 @@ export default async function LessonPage({
     });
   if (!lesson) notFound();
   const practice = lessonPractice(slug, lesson);
+  const checks = practice && (early[slug] ?? middle[slug] ?? later[slug]);
   const saved = claims.role === "student" && !lesson.staff ? lesson.practice : undefined;
   if (assignment && (!practice || !saved?.className)) notFound();
   const showKey = lesson.staff && (claims.role === "teacher" || claims.role === "admin");
@@ -84,6 +89,16 @@ export default async function LessonPage({
                     className="inline-block py-2 text-sm font-semibold underline text-primary"
                   >
                     Practice
+                  </a>
+                </li>
+              )}
+              {checks && (
+                <li>
+                  <a
+                    href="#optional-practice"
+                    className="inline-block py-2 text-sm font-semibold underline text-primary"
+                  >
+                    Optional practice
                   </a>
                 </li>
               )}
@@ -178,7 +193,9 @@ export default async function LessonPage({
                   <h4 className="font-semibold">Checkpoint</h4>
                   <p>{practice.checkpoint.explanation}</p>
                   <p>{practice.review.teacher}</p>
-                  <h4 className="font-semibold">Check an answer of {practice.review.specific.wrong}</h4>
+                  <h4 className="font-semibold">
+                    Check an answer of {practice.review.specific.wrong}
+                  </h4>
                   <p>{practice.review.specific.teacher}</p>
                   {"source" in practice.review.specific && (
                     <p>Check one step from {practice.review.specific.source}.</p>
@@ -217,6 +234,11 @@ export default async function LessonPage({
               />
             </section>
           )}
+          <LessonChecks
+            key={`${claims.sub}:${slug}:${assignment ?? ""}`}
+            checks={checks}
+            returnId="practice"
+          />
           <a
             className="mt-6 inline-block text-sm font-semibold text-primary underline underline-offset-4"
             href="#top"
