@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   The [questions after an incorrect choice](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#questions-after-an-incorrect-choice-on-22-december) cover 1,027 choices. All four courses passed local classroom checks. The questions give no credit. Verify school access and teacher review.
    The [AP classroom review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-classroom-examples-and-practice-generators-on-22-december) covers all 198 examples and 16 generator links. The AP graph passes validation. Check school delivery, scoring and credit separately.
    The [AP Unit 3 review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-unit-3-graph-and-sine-hint-on-22-december) connects all 59 examples and 30 written sections. Topic 3.4 uses version 5. The later classroom review resolved the 86 alignment findings and 16 generator findings.
    The [January 1 readiness review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#january-1-readiness-on-22-december) identifies 11 objectives that require combined evidence. School delivery and automatic placement remain open.

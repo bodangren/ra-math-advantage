@@ -44,6 +44,31 @@ In **Objectives**, check the following work before awarding credit.
 
 **Grading in January.** The server scores supported answers. Teachers use rubrics for work that requires judgment. The [artificial intelligence (AI) grading plan](../../archive/openrouter-sdk-ai-layer_20261114/spec.md#follow-up-work) requires a later evaluation with real work that teachers have scored. No AI score changes student mastery in these four courses.
 
+### Questions after an incorrect choice on 22 December
+
+Students can try a target problem first or select **Practice an earlier step first**. The [practice panel](../../../packages/lesson-renderer/src/components/LessonChecks.tsx) shows a question about a specific operation only after the student checks an incorrect answer. A wrong choice gives a reason to check the operation. It does not establish a weakness.
+
+For example, in Integrated Math 3 Lesson 1.1, a ball leaves a platform at time zero. If a student includes a negative time, ask whether the flight includes time before launch. If the student uses the launch height as the maximum, ask the student to compare that height with the vertex.
+
+1. Select **Check an earlier step** after an incorrect answer. Ask the student to show the calculation.
+2. If the earlier answer is correct, check the original explanation. If the student misses the earlier step, read the explanation and try a different question.
+3. Select **Try a new problem** when available. If the student needs more help after the return, check the written method. Use separate independent work before recording mastery.
+
+| Course | Optional lesson checks | Incorrect choices on entry and return |
+|---|---:|---:|
+| Integrated Math 1 | 61 | 264 |
+| Integrated Math 2 | 23 | 130 |
+| Integrated Math 3 | 25 | 109 |
+| AP Precalculus | 33 | 190 |
+
+The 57 additional [AP written review checks](../../../apps/pre-calculus/lib/written-checks.ts) cover 228 choices. The [AP practice review](../../../apps/pre-calculus/lib/practice/transfer-recovery.ts) uses 54 return questions after scored errors. Seven reuse lesson questions. The other 47 add 106 choices. In total, 1,027 incorrect choices now have specific prompts. The answer keys, grading rules and earlier steps remain unchanged. The panel does not save responses.
+
+**Classroom checks in a local copy.** We built each course and signed in with temporary accounts. At a width of 390 pixels, we checked the selected prompt, keyboard focus, earlier step, retry and return. We checked IM1 Lessons 1.2, 7.4 and 12.8, IM2 Lesson 7.7, IM3 Lessons 1.5 and 1.6, and AP Topic 1.6. In IM2, two classes assigned the same lesson. The teacher saw no new grades after optional practice.
+
+In AP Topic 3.4, the teacher recommended an earlier step after a written score of 1/2. The student saw the prompt after missing the return question. A regrade to 2/2 cleared the recommendation. In Topic 3.8, all five earlier checks preserved the score of 0/6. The student could try a fresh problem. The teacher history showed all 114 practice attempts on three pages. The report linked 60 earlier steps to 19 skills.
+
+**Verification.** New tests failed before the change. All 24 renderer tests passed. They covered all lines in the practice panel. The selected app tests passed for IM1 (77), IM2 (32) and IM3 (126). The AP suite passed 7,748 tests. One AP source inventory check skipped missing local files. Formatting, lint, type checks, builds for all four courses and Measure Doctor passed. The [AP tests](../../../apps/pre-calculus/__tests__/lib/practice/transfer-recovery.test.ts) checked all 996 scored part variations. Teachers still need to review the prompts and the 98 draft prerequisites. Verify the published school editions before use.
+
 ### AP classroom examples and practice generators on 22 December
 
 The [AP app graph](../../../apps/pre-calculus/curriculum/skill-graph/edges.json) now passes schema and course validation. We checked 139 examples in Units 1, 2 and 4. The earlier Unit 3 review covered 59. These 198 classroom examples include 12 original examples in Topic 1.1. The app keeps 12 more records for separate packet tasks. The [shared graph](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) also keeps earlier tasks and a partial example. Keep the original task with each student response.
