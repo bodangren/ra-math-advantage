@@ -14,6 +14,25 @@ The [student checks](#student-checks-on-21-december) now cover the 34 prerequisi
 
 The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `d1c348b` has 976 skills, 1,152 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
+### Saved IM1 answers in the report on 21 December
+
+Open **Saved answers** for an Integrated Math 1 (IM1) assignment. Select **Review this attempt in the high school report**. Copy the row for each attempt. Verify the student and class before each copy. The rows omit names, account identifiers and written answers. Keep them private. The report cannot detect a mix of students.
+
+Open **Student progress** in the [high school report](../../../outputs/hs-curriculum-review.html). Select **Review IM1 practice**. Set the end dates in Coordinated Universal Time (UTC). Paste one row per line. Select **Review practice**. Each period includes its end date. The report skips duplicates. If records conflict, copy the latest saved row for that attempt.
+
+Only the first answer has a date. The earlier step and the new problem show the latest saved responses. The student can use a hint or see a solution after the cutoff. A later correct answer can follow a worked solution. Review the method and ask for fresh independent work. These rows give no grade, mastery decision, placement or test score comparison.
+
+The report separates high school links from earlier grades. The links describe lesson skills. They do not specify which standards a single question assesses.
+
+| Course | High school only | Both | Earlier grades only | No content link | Total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| IM1 | 42 | 45 | 2 | 4 | 93 |
+| Integrated Math 2 (IM2) | 84 | 7 | 4 | 1 | 96 |
+
+Review the course objectives for IM1 Lessons 10.1, 12.2, 12.3 and 13.5 and IM2 Lesson 1.5. The graph has no matching Common Core content code for these lesson skills. Do not assign a nearby standard solely to fill the gap.
+
+**Local verification.** The signed-in student made an error, corrected a step after a hint, saw a solution and answered the checkpoint again. The teacher copied both attempts. The report showed the two attempts and the earlier grade codes. It left the mastery record empty. Personal practice and two classes stayed separate. The checks passed at widths of 390 and 1,280 pixels. The 788 IM1 tests and 39 report tests passed. The changed teacher component had full test coverage. School access and matching still need verification.
+
 ### Common Core decisions across courses on 21 December
 
 Open **Student progress** in the [high school report](../../../outputs/hs-curriculum-review.html). Select **Compare decisions across courses**. This view compares teacher decisions for one student in Integrated Math 1 (IM1), Integrated Math 2 (IM2), Integrated Math 3 (IM3) and Advanced Placement Precalculus (APPC).
