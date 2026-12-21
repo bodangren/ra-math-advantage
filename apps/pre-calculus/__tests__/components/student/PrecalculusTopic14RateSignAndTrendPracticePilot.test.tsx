@@ -177,6 +177,9 @@ describe("PrecalculusTopic14RateSignAndTrendPracticePilot", () => {
       screen.getByRole("heading", { name: "Guided Practice: Rate Sign and Trend" }),
     ).toBeTruthy();
     expect(screen.getByText(guidedProps.prompt)).toBeTruthy();
+    expect(
+      screen.getByText("Use the average rates between consecutive points.", { exact: false }),
+    ).toBeVisible();
     const table = screen.getByRole("table", { name: "Graph data for h" });
     for (const point of guidedProps.points) {
       expect(table.textContent).toContain(String(point.x));
@@ -245,6 +248,9 @@ describe("PrecalculusTopic14RateSignAndTrendPracticePilot", () => {
       screen.getByRole("heading", { name: "Independent Practice: Rate Sign and Trend" }),
     ).toBeTruthy();
     expect(screen.getByText(independentProps.prompt)).toBeTruthy();
+    expect(
+      screen.getByText("Use the average rates between consecutive points.", { exact: false }),
+    ).toBeVisible();
     expect(screen.getByRole("table", { name: "Graph data for h" })).toBeTruthy();
     for (const step of GUIDED_STEPS) expect(screen.queryByText(step)).toBeNull();
     expect(screen.queryByText(FIELD_HELP)).toBeNull();

@@ -211,6 +211,9 @@ export function PrecalculusPhysicalContextPracticePilot({
           <p>Readiness: {practiceReadiness(knowledgeState)}</p>
         </div>
       )}
+      {variant.containerProfile === "constant-width" && (
+        <p>Every horizontal cross section has the same area.</p>
+      )}
       <PhysicalContextGraphChoiceActivity
         key={attemptKey}
         {...sharedActivityProps}

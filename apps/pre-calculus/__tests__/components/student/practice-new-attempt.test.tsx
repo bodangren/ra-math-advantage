@@ -587,17 +587,23 @@ it.each(checks)(
         }),
       );
       const { unmount } = render(<Pilot mode={mode} />);
+      const cylinder = /Every horizontal cross section has the same area/;
+      expect(screen.queryByText(cylinder)).toBeNull();
       const submit = () => fireEvent.click(screen.getByText("Submit fixture"));
       const next = async () =>
         fireEvent.click(await screen.findByRole("button", { name: "Start new attempt" }));
       submit();
       await next();
+      if (Pilot === PrecalculusPhysicalContextPracticePilot && mode === "independent_practice")
+        expect(screen.getByText(cylinder)).toBeVisible();
+      else expect(screen.queryByText(cylinder)).toBeNull();
       if (mode === "independent_practice")
         expect(screen.getByText("Form B · Practice only")).toBeVisible();
       else expect(screen.queryByText("Form B · Practice only")).toBeNull();
       submit();
       fireEvent.click(await screen.findByRole("button", { name: "Retry submission" }));
       await next();
+      expect(screen.queryByText(cylinder)).toBeNull();
       expect(screen.queryByText("Form B · Practice only")).toBeNull();
       submit();
       await screen.findByRole("button", { name: "Start new attempt" });

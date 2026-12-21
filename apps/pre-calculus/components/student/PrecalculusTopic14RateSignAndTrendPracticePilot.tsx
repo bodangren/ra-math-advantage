@@ -232,6 +232,7 @@ export function PrecalculusTopic14RateSignAndTrendPracticePilot({
           <p>Readiness: {practiceReadiness(knowledgeState)}</p>
         </div>
       )}
+      <p>Use the average rates between consecutive points. Read the graph from left to right.</p>
       <RateSignAndTrendFromGraphActivity
         key={attemptKey}
         {...sharedActivityProps}

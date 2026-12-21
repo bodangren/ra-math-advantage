@@ -95,6 +95,11 @@ describe("PrecalculusTopic13ConcavityWorkedPilot", () => {
       screen.getByRole("heading", { name: "Worked Example: Determine Concavity" }),
     ).toBeTruthy();
     expect(screen.getByText(SOURCE_PROMPT)).toBeTruthy();
+    expect(
+      screen.getByText(
+        "Compare the average rates between consecutive samples. The table alone cannot prove concavity between samples.",
+      ),
+    ).toBeVisible();
 
     const table = screen.getByRole("table", { name: "k(x) values" });
     expect(within(table).getAllByRole("row")).toHaveLength(2);

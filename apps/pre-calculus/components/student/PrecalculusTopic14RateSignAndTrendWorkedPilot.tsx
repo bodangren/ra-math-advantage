@@ -149,6 +149,7 @@ export function PrecalculusTopic14RateSignAndTrendWorkedPilot() {
       data-testid="precalc-topic-1-4-rate-sign-and-trend-worked"
     >
       <p>Review the graph, answers, and reasoning. Then save this Worked review.</p>
+      <p>The slope of each line segment gives the average rate between two samples.</p>
       <RateSignAndTrendFromGraphActivity
         {...workedProps}
         activityId={PRECALCULUS_TOPIC_14_RATE_SIGN_AND_TREND_WORKED_ACTIVITY_ID}

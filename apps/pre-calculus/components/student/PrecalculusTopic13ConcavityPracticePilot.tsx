@@ -234,6 +234,10 @@ export function PrecalculusTopic13ConcavityPracticePilot({
           <p>Readiness: {practiceReadiness(knowledgeState)}</p>
         </div>
       )}
+      <p>
+        Classify the pattern in the table. The samples do not show how the curve bends between
+        points.
+      </p>
       <ConcavityFromRateChangeActivity
         key={attemptKey}
         {...sharedActivityProps}

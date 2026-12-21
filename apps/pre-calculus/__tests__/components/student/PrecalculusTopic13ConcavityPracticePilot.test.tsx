@@ -151,6 +151,11 @@ describe("PrecalculusTopic13ConcavityPracticePilot", () => {
       screen.getByRole("heading", { name: "Guided Practice: Determine Concavity" }),
     ).toBeTruthy();
     expect(screen.getByText(guidedVariant.prompt)).toBeTruthy();
+    expect(
+      screen.getByText("The samples do not show how the curve bends between points.", {
+        exact: false,
+      }),
+    ).toBeVisible();
     assertTable(guidedVariant);
     expectNoAuthority(guidedVariant);
     for (const step of GUIDED_STEPS) expect(screen.getByText(step)).toBeTruthy();
@@ -223,6 +228,11 @@ describe("PrecalculusTopic13ConcavityPracticePilot", () => {
       screen.getByRole("heading", { name: "Independent Practice: Determine Concavity" }),
     ).toBeTruthy();
     expect(screen.getByText(independentVariant.prompt)).toBeTruthy();
+    expect(
+      screen.getByText("The samples do not show how the curve bends between points.", {
+        exact: false,
+      }),
+    ).toBeVisible();
     assertTable(independentVariant);
     expectNoAuthority(independentVariant);
     for (const step of GUIDED_STEPS) expect(screen.queryByText(step)).toBeNull();

@@ -108,6 +108,10 @@ export function PrecalculusTopic13ConcavityWorkedPilot() {
       className="mx-auto mt-10 max-w-2xl rounded-panel border border-subtle bg-surface p-6 shadow-sm"
       data-testid="precalc-topic-1-3-concavity-worked"
     >
+      <p>
+        Compare the average rates between consecutive samples. The table alone cannot prove
+        concavity between samples.
+      </p>
       <ConcavityFromRateChangeActivity
         {...workedProps}
         activityId={PRECALCULUS_TOPIC_13_CONCAVITY_WORKED_ACTIVITY_ID}

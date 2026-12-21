@@ -1,5 +1,6 @@
 "use client";
 import { formBLabel, practiceSeed } from "@/lib/practice/independent-form";
+import { TangentDirections } from "./TangentDirections";
 import { OptionalPracticeLink } from "./OptionalPracticeLink";
 
 import { useRef, useState } from "react";
@@ -224,6 +225,7 @@ export function PrecalculusTopic12PointwiseOrderingPracticePilot({
           <p>Readiness: {practiceReadiness(knowledgeState)}</p>
         </div>
       )}
+      {mode === "independent_practice" && !alternate && <TangentDirections graph={variant} />}
       <PointwiseRateOrderingActivity
         key={attemptKey}
         {...activityProps}

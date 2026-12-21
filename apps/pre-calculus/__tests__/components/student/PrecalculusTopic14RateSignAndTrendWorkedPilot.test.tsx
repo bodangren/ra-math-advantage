@@ -88,6 +88,12 @@ describe("PrecalculusTopic14RateSignAndTrendWorkedPilot", () => {
       screen.getByRole("heading", { name: "Worked Example: Rate Sign and Trend" }),
     ).toBeTruthy();
     expect(screen.getByText(VARIANT.prompt)).toBeTruthy();
+    expect(
+      screen.getByText(
+        "The slope of each line segment gives the average rate between two samples.",
+        { exact: false },
+      ),
+    ).toBeVisible();
     expect(screen.getByText("Open interval: (3, 4)")).toBeTruthy();
     expect(screen.getByRole("img", { name: /Graph of h.*interval \(3, 4\)/ })).toBeTruthy();
     const table = screen.getByRole("table", { name: "Graph data for h" });

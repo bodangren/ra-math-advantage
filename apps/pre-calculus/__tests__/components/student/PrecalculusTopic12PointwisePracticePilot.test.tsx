@@ -89,6 +89,23 @@ describe("PrecalculusTopic12PointwisePracticePilot", () => {
       );
 
       expect(screen.getByText(variant.prompt)).toBeTruthy();
+      const directions = screen.queryByRole("list", { name: "Tangent directions" });
+      if (mode === "independent_practice") {
+        expect(directions).toBeVisible();
+        expect(screen.getByText(/Each tangent is parallel.*three decimal places/)).toBeVisible();
+        const rows = Array.from(directions!.querySelectorAll("li"));
+        expect(rows).toHaveLength(variant.labeledPoints.length);
+        const rates = rows.map((row, i) => {
+          expect(row.textContent).toMatch(new RegExp("^" + variant.labeledPoints[i]!.label + " "));
+          const [x1, y1, x2, y2] = row.textContent!.match(/-?\d+\.\d{3}/g)!.map(Number);
+          return (y2! - y1!) / (x2! - x1!);
+        });
+        [-0.7212, 0.6585, 0.8552, -3.1356].forEach((rate, i) =>
+          expect(rates[i]).toBeCloseTo(rate, 2),
+        );
+      } else {
+        expect(directions).toBeNull();
+      }
       const graphDescription = variant.labeledPoints
         .map((point) => `${point.label}\\(${point.x}, ${point.y}\\)`)
         .join(".*");
@@ -187,7 +204,8 @@ describe("PrecalculusTopic12PointwisePracticePilot", () => {
             name: /A\(1.5, 1\).*B\(-3, 1\).*C\(-1.5, -2\).*D\(3.5, 1.75\)/,
           }),
         ).toBeInTheDocument();
-        expect(screen.getByText(/Each tangent is parallel/)).toBeVisible();
+        expect(screen.getByText(generateTopic12PointwiseLeastRateChoice(4).prompt)).toBeVisible();
+        expect(screen.queryByRole("list", { name: "Tangent directions" })).toBeNull();
         expect(screen.getByRole("button", { name: "Submit answer" })).toBeDisabled();
         expect(screen.queryByText("Server score: 1/1")).not.toBeInTheDocument();
       }
