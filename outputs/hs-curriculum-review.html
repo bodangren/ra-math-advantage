@@ -54100,9 +54100,21 @@
                         "</dt><dd>" +
                         (id === "skills" && k === "Conditional check rows"
                           ? conditionalAdvice(Number(r["Review row"]))
-                          : /rows$/.test(k)
-                            ? v.split(" | ").map(link).join(" ")
-                            : esc(v)) +
+                          : id === "skills" &&
+                              (k === "Draft skill support" || k === "Reviewed skill support")
+                            ? v
+                                .split(" | ")
+                                .map((key) => {
+                                  const from = skillNumbers.get(key);
+                                  const note = supportNotes[from + ">" + r["Review row"]]
+                                    ? supportNote(from, Number(r["Review row"]))
+                                    : "";
+                                  return link(from) + (note ? "<p>" + esc(note) + "</p>" : "");
+                                })
+                                .join("<br>")
+                            : /rows$/.test(k)
+                              ? v.split(" | ").map(link).join(" ")
+                              : esc(v)) +
                         "</dd>",
                     )
                     .join("") +
@@ -54113,7 +54125,11 @@
                   (id === "skills" && checkLinks.some(([, to]) => to === Number(r["Review row"]))
                     ? '<button data-prerequisite="' +
                       r["Review row"] +
-                      '">Check prerequisites</button> '
+                      '">' +
+                      (prerequisiteLinks.some(([, to]) => to === Number(r["Review row"]))
+                        ? "Check prerequisites"
+                        : "Check optional skills") +
+                      "</button> "
                     : "") +
                   (id === "skills" && r["Component rows"]
                     ? '<button data-target="' + r["Review row"] + '">Open component checks</button>'
@@ -54310,11 +54326,11 @@
             "</strong> · " +
             reference +
             "<p>" +
-            esc(note) +
+            esc(supportNote(from, target, note)) +
             "</p>" +
             (kind === "remove"
               ? ""
-              : '<p class="small">Earlier check · ' + esc(row["Diagnostic check"]) + "</p>") +
+              : '<p class="small">Skill check · ' + esc(row["Diagnostic check"]) + "</p>") +
             "</div>"
           );
         })
@@ -54974,56 +54990,134 @@
       [954, 960, 1, "draft", "IM2 11.2 · Solve a polynomial equation by expanding the product"],
       [937, 968, 1, "draft", "APPC 4.14 · Check whether a past state is possible and unique"],
     ];
-    const supportLinks = [
-      [8, 954, null, "draft"],
-      [32, 969, null, "draft"],
-      [797, 970, null, "draft"],
-      [805, 971, null, "draft"],
-      [23, 972, null, "draft"],
-      [816, 973, null, "draft"],
-      [494, 974, null, "draft"],
-      [23, 975, null, "draft"],
-      [841, 976, null, "draft"],
-      [935, 965, null, "draft"],
-      [935, 966, null, "draft"],
-      [938, 968, null, "draft"],
-      [943, 946, null, "draft"],
-      [19, 960, null, "draft"],
-      [52, 49, null, "draft"],
-      [52, 50, null, "draft"],
-      [486, 488, null, "draft"],
-      [221, 656, null, "draft"],
-      [927, 928, null, "draft"],
-      [937, 939, null, "draft"],
-      [27, 29, null, "draft"],
-      [512, 542, null, "draft"],
-      [449, 546, null, "draft"],
-      [546, 552, null, "draft"],
-      [311, 554, null, "draft"],
-      [506, 561, null, "draft"],
-      [559, 562, null, "draft"],
-      [23, 564, null, "draft"],
-      [588, 591, null, "draft"],
-      [451, 604, null, "draft"],
-      [456, 613, null, "draft"],
-      [606, 615, null, "draft"],
-      [27, 636, null, "draft"],
-      [8, 649, null, "draft"],
-      [21, 653, null, "draft"],
-      [4, 661, null, "draft"],
-      [690, 691, null, "draft"],
-      [690, 692, null, "draft"],
-      [37, 703, null, "draft"],
-      [37, 704, null, "draft"],
-      [700, 704, null, "draft"],
-      [15, 706, null, "draft"],
-      [4, 714, null, "draft"],
-      [246, 716, null, "draft"],
-      [32, 721, null, "draft"],
-      [32, 724, null, "draft"],
-      [15, 705, null, "draft"],
-      [32, 780, null, "draft"],
-    ];
+    const skillNumbers = new Map(db.skills.map((row, i) => [row["Skill ID"], i + 1]));
+    const supportLinks = db.skills.flatMap((row, i) =>
+      ["Draft", "Reviewed"].flatMap((status) =>
+        row[status + " skill support"]
+          .split(" | ")
+          .filter(Boolean)
+          .map((id) => [skillNumbers.get(id), i + 1, null, status.toLowerCase()]),
+      ),
+    );
+    // Use the conditional check where one exists. These other links need a separate question.
+    const supportNotes = {
+      "444>438":
+        "Ask how far to move from the first endpoint on one axis. Apply the same fraction of the signed change on the other axis.",
+      "23>25":
+        "If two ratios are equal, ask which denominators must be nonzero. Check the cross products. For other formulas, check the inverse operation.",
+      "895>896":
+        "If a rewrite changes growth to decay, compare the original and new factors for a one-unit increase in the input.",
+      "878>819":
+        "If the student expects a slant line, compare the degrees after simplification. Check the division separately.",
+      "856>640":
+        "Ask how the function changes on each side of a turning point. For absolute extrema, compare all possible values, including those at closed endpoints.",
+      "184>192":
+        "If one bound is wrong, solve that inequality alone. Then check whether the connector requires both conditions or either one.",
+      "472>427":
+        "If the student relies on an example, ask which postulate guarantees the conclusion. Accept a valid reason without a label for the argument.",
+      "704>705":
+        "If the student used a graph to check the factors, compare the intercepts with the roots. Check the factorization separately.",
+      "899>901":
+        "If verification fails, ask which function acts first. Check each composition on its own domain.",
+      "515>517":
+        "If the proof uses two angles and a side, ask whether the side lies between the angles. Accept another valid right triangle argument.",
+      "911>923":
+        "For a unit circle argument, ask which coordinate gives each ratio. Check the identity substitution separately.",
+      "805>803":
+        "If the logarithm law is unclear, ask which exponent gives the argument. Then check the operation on the arguments.",
+      "913>912":
+        "For an exact special angle, check the cosine and sine signs before multiplying by the radius. Other angles may require estimates.",
+      "913>852":
+        "If the equation uses a special angle, check the exact value and quadrant. Then check the interval for other solutions.",
+      "509>512":
+        "Ask which two sides meet at the selected angle. A full proof is unnecessary to identify that angle.",
+      "511>516":
+        "If the student uses three sides or two sides and an angle, ask which equalities the diagram establishes. Check the angle facts for an angle-based proof.",
+      "903>801":
+        "For an inverse argument, ask how the exponential range determines the logarithm domain. Accept a correct reading from a graph.",
+      "44>47":
+        "If the student drew the line, check two plotted points. For a given graph, check the order of the differences instead.",
+      "710>713":
+        "If the student derives the formula, check the square added to both sides. If the student uses the formula directly, check the coefficients.",
+      "913>930":
+        "For a circular path, check the starting coordinates and direction at a known angle. A line segment needs no angle values.",
+      "486>490":
+        "If the image lies on the wrong side, compare the perpendicular distances to the mirror line. Check the midpoint of the two points.",
+      "502>505":
+        "If a repeated pattern looks symmetric, ask for a rotation of less than one turn that maps the figure onto itself. A repeated translation is insufficient.",
+      "120>133":
+        "If the student infers a cause from a trend, ask what the scatter plot shows and what other variable could explain it.",
+      "901>904":
+        "If the inverse fails, check the exchange of input and output. Check domain restrictions before testing both compositions.",
+      "895>805":
+        "Ask which power gives the argument. A description of growth or decay alone cannot verify a logarithm.",
+      "705>710":
+        "If the square is incorrect, ask the student to expand the proposed binomial square. General factoring is optional.",
+      "713>714":
+        "Ask which part of the formula determines the number of distinct real roots. The student need not compute the roots.",
+      "892>895":
+        "Compare outputs at equal input steps. Ask whether the same factor applies at each step and what the factor means.",
+      "758>762":
+        "If the student shades a region, ask which points satisfy both equations exactly. Verify each intersection in both equations.",
+      "168>184":
+        "If the algebra is correct, check the open or closed endpoint and the direction of the ray separately.",
+      "734>704":
+        "When the student constructs a graph, check points on each side of the vertex. On a given graph, ask where the output is zero.",
+      "891>892":
+        "Ask for successive differences and ratios where defined. Writing a new sequence is optional.",
+      "881>818":
+        "If the student marks every excluded input as an asymptote, ask which zeros remain in the denominator after full cancellation.",
+      "48>55":
+        "For a model, ask which quantity gives the rate per input unit. If the slope is given, check its position in the equation.",
+      "75>88":
+        "If the student draws separate branches, check their common vertex and domains. A correct transformation of the parent graph also works.",
+      "901>920":
+        "If the student cancels an inverse incorrectly, ask whether the angle belongs to the restricted range of the inverse.",
+      "920>852":
+        "If the student gives only the inverse value, ask which other angles on the interval give the same ratio.",
+      "852>922":
+        "For a reciprocal equation, ask where the denominator is zero. For a graph, check the excluded inputs directly.",
+      "879>881":
+        "If a numerator zero appears as an asymptote, check the remaining denominator after cancellation. Keep the original exclusions.",
+      "13>15":
+        "If the student wrote the equation, check the translation first. For a given equation, check the inverse operation.",
+      "734>761":
+        "For a graph solution, check the shape and position of the parabola. For an algebraic solution, verify each pair by substitution.",
+      "55>60":
+        "If the student rewrites a line, ask which coefficient changed and where the new line crosses the vertical axis.",
+      "872>760":
+        "Ask which zeros separate the intervals. Check the signs with test values if the student does not use multiplicity.",
+      "872>879":
+        "Check the numerator zeros against the original denominator. Ask for multiplicity only when the task uses it.",
+      "682>684":
+        "If the bases look different, ask for a common base. Check the exponent rule used in that rewrite.",
+      "50>737":
+        "If the student divides by the last input, ask for the change in each column. Check the interval choice separately.",
+      "750>776":
+        "If the conjugate is missing, ask which sign changes. Check that the polynomial has real coefficients before requiring a conjugate pair.",
+      "868>874":
+        "If the tails are incorrect, ask for the highest nonzero term. Check the degree parity and the sign of its coefficient.",
+      "780>900":
+        "Ask the student to compose the proposed functions in order. Compare the result and its domain with the original.",
+      "943>946":
+        "If the student adds the exponents in a quotient, ask which product of the quotient and divisor gives the dividend.",
+      "19>960":
+        "After expansion, check which terms cancel. If variables remain on both sides, ask the student to collect them before solving.",
+    };
+    function supportNote(from, to, advice) {
+      const note =
+        advice ||
+        methodChecks.find(([a, b]) => a === from && b === to)?.[3] ||
+        supportNotes[from + ">" + to];
+      const source = db.skills[from - 1];
+      const later = db.skills[to - 1]["Support first taught later"]
+        .split(" | ")
+        .includes(source["First lesson"] + " " + source["Skill ID"]);
+      return later
+        ? "The course sequence introduces this skill later. Use it only if the student used this method. " +
+            note
+        : note;
+    }
     const methodChecks = [
       [
         8,
@@ -62573,10 +62667,503 @@
     const apMethods = methodChecks
       .filter(([, to, kind]) => kind === "method" && [905, 906, 934, 935].includes(to))
       .map(([from, to]) => [from, to, null, "method"]);
-    const checkLinks = [...prerequisiteLinks, ...supportLinks, ...apMethods].sort(
-      (a, b) => a[1] - b[1] || a[0] - b[0],
-    );
+    // Two AP methods also appear as graph supports. Give each pair one worksheet.
+    const checkLinks = [
+      ...prerequisiteLinks,
+      ...supportLinks,
+      ...apMethods.filter(([a, b]) => !supportLinks.some(([x, y]) => x === a && y === b)),
+    ].sort((a, b) => a[1] - b[1] || a[0] - b[0]);
+    function relationLabel(from, to, weight, status) {
+      if (status === "method") return "Optional method";
+      const review = status === "draft" ? "Draft" : "Reviewed";
+      if (weight !== null) return review;
+      const method = apMethods.some(([a, b]) => a === from && b === to);
+      return review + " · Optional support" + (method ? " · Optional method" : "");
+    }
     const prerequisiteTasks = {
+      1: [
+        "Write a numerical expression for six less than four times the sum of nine and two. Show the grouping.",
+        "Add 9 and 2 first. Multiply that sum by 4 and subtract 6. The expression is 4 × (9 + 2) − 6.",
+      ],
+      3: [
+        "Write an expression for “the quotient of the sum of x and six and the number three.” Describe x/3 + 6 in words.",
+        "Divide the entire sum to get (x + 6)/3. The other expression means six more than one third of x.",
+      ],
+      13: [
+        "One shop charges 15 dollars plus 3 dollars per poster. Another charges 7 dollars plus 5 dollars per poster. Define a variable and write an equation for equal costs.",
+        "Let n be the number of posters. The first cost is 15 + 3n and the second is 7 + 5n. Set 15 + 3n = 7 + 5n.",
+      ],
+      25: [
+        "Rearrange C = a + bn to isolate n. Explain the case b = 0.",
+        "Subtract a and divide by b to get n = (C − a)/b for b ≠ 0. If b = 0, every n works when C = a and none works otherwise.",
+      ],
+      39: [
+        "Connect (−2, 5), (1, 1), (5, 1) and (8, 5) in order with straight segments. Identify the vertical symmetry line. Give open intervals of increase, decrease and constant value.",
+        "Both pairs of equal heights have midpoint x = 3. Reflect across x = 3. The graph rises on (5, 8), falls on (−2, 1) and stays level on (1, 5).",
+      ],
+      44: [
+        "Make a table for 3x − 2y = 12 with x = 0, 2, 4. Identify and plot both intercepts. Draw the line.",
+        "Use y = 3x/2 − 6. The table gives (0, −6), (2, −3), (4, 0). Draw a line through the first and last points, the y- and x-intercepts.",
+      ],
+      47: [...checks[47].retry],
+      48: [
+        "A trail descends from 830 m to 710 m over 4 horizontal kilometers. Find the average slope in meters per kilometer. Explain its sign.",
+        "(710 − 830)/4 = −30 m per km. The elevation drops 30 meters per horizontal kilometer on average.",
+      ],
+      54: [
+        "The slope from (−3, 8) to (5, k) is −3/4. Write the slope equation and find k.",
+        "(k − 8)/(5 + 3) = −3/4 gives k − 8 = −6. Thus k = 2.",
+      ],
+      55: [
+        "Write a line with slope −4 and vertical intercept 7. Rewrite 8x + 2y = 10 in slope-intercept form. Compare the slopes and intercepts.",
+        "The first line is y = −4x + 7. The second gives 2y = −8x + 10, so y = −4x + 5. They have equal slopes and different intercepts.",
+        ...checks[55].retry,
+      ],
+      60: [...checks[60].retry],
+      75: [
+        "Graph f(x) = 2x on [0, 2) and f(x) = 6 on [2, 4]. Separately graph g(x) = ⌊x⌋ on [−1, 2). Give each domain and range.",
+        "For f, join closed (0, 0) to open (2, 4). Draw a closed segment from (2, 6) to (4, 6). The domain is [0, 4] and range is [0, 4) ∪ {6}. For g, draw height n on [n, n + 1) for n = −1, 0, 1. The domain is [−1, 2) and range is {−1, 0, 1}.",
+      ],
+      88: [...checks[88].retry],
+      97: [
+        "Write two lines in slope-intercept form. One passes through (4, −1) with slope 3/2. The other passes through (−3, 8) and (1, 0).",
+        "The first intercept is −1 − 6 = −7, so y = 3x/2 − 7. The second slope is −8/4 = −2. Use 0 = −2 + b to get y = −2x + 2.",
+      ],
+      120: [
+        "Plot the pairs of bicycle age in years and resale price in dollars (1, 260), (2, 230), (3, 240), (4, 190), (5, 160). Classify the trend and interpret it.",
+        "The points generally fall from left to right. The association is negative. Older bicycles tend to sell for less despite a small rise at year 3.",
+      ],
+      133: [...checks[133].retry],
+      168: [
+        "Solve 5x > −15 and draw the solution on a number line. A second number line has a closed dot at 8 and shading to the left. Write its inequality.",
+        "Divide by 5 to get x > −3. Draw an open circle at −3 and shade right. The second graph includes 8 and all smaller numbers, so x ≤ 8.",
+      ],
+      184: [
+        "Solve −3(2x + 5) + 2x ≥ 1. Explain any change of direction.",
+        "Combine −6x − 15 + 2x ≥ 1 to get −4x ≥ 16. Dividing by −4 reverses the inequality, so x ≤ −4.",
+        ...checks[184].retry,
+      ],
+      201: [
+        "Solve −8 ≤ 4 − 3x < 16. Show each operation on all three parts.",
+        "Subtract 4 to get −12 ≤ −3x < 12. Divide by −3 and reverse both signs to get 4 ≥ x > −4. Thus −4 < x ≤ 4.",
+      ],
+      263: [
+        "Graph x > −2 and 2x + y ≤ 4. Mark the overlap and check (−1, 5).",
+        "Draw x = −2 dashed and y = 4 − 2x solid. Shade right of the vertical line and on or below the other. The point fits since −1 > −2 and 3 ≤ 4.",
+      ],
+      269: [
+        "Find the domain and range of y = 5 − 2ˣ. Can y reach 5? Explain.",
+        "Every real input is allowed. Since 2ˣ > 0 and approaches 0 as x tends to −∞, the range is (−∞, 5). The output never reaches 5.",
+      ],
+      292: [
+        "A battery loses 4% of its remaining charge each day. Another loses 25% each week. Which loses a larger fraction in seven days?",
+        "The daily model retains 0.96⁷ ≈ 0.7514. Its weekly loss is about 24.86%, so the second battery loses more.",
+      ],
+      294: [
+        "A machine has value V(t) = 900(0.81)ᵗ dollars after t years. Write an equivalent model for h half-years. Check the factor for one year.",
+        "Use t = h/2. The half-year factor is √0.81 = 0.9, so V = 900(0.9)ʰ. Two half-years give 0.9² = 0.81.",
+      ],
+      299: [
+        "Four consecutive terms of a geometric sequence have second term 45 and third term 15. Find the first and fourth terms. Verify the ratio.",
+        "The ratio is 15/45 = 1/3. The first term is 45 ÷ (1/3) = 135. The fourth is 15/3 = 5. Multiplying 135, 45 and 15 by 1/3 gives 45, 15 and 5.",
+      ],
+      300: [
+        "The first four terms at n = 1, 2, 3, 4 are 10, 15, 22.5, 33.75. Write an explicit geometric rule and check n = 1.",
+        "Successive ratios equal 3/2. Use aₙ = 10(3/2)^(n − 1). At n = 1 the exponent is zero, so a₁ = 10.",
+      ],
+      398: [
+        "Club A has 12 of 16 members who play chess. Club B has 27 of 36. Compare the chess rates and assess the association between club and chess participation.",
+        "12/16 = 75% and 27/36 = 75%. The conditional percentages match. These data show no association between club and chess participation.",
+      ],
+      425: [
+        "Plot A(0, 0), B(2, 0), C(5, 0) and D(2, 4). Draw the line through A and C. Name the point between them, the line and a plane containing D.",
+        "B lies between A and C on line AC. Points A, C and D are noncollinear, so they name plane ACD.",
+      ],
+      429: [
+        "On a number line, A is at −7.5 and B is at 2. Find AB and BA.",
+        "From A to B the change is 9.5. Reversing gives −9.5. Both lengths are 9.5 units.",
+      ],
+      430: [
+        "Points W, X, Y and Z lie in that order on a line. If WX = 8 m, XY = 6 m and WZ = 23 m, find YZ.",
+        "WX + XY + YZ = WZ, so YZ = 23 − 8 − 6 = 9 m.",
+      ],
+      438: [
+        "Point Q lies between C(8, −6) and D(−4, 14). The length CQ is three times QD. Find Q.",
+        "From C move 3/4 of (−12, 20). Add (−9, 15) to obtain Q(−1, 9).",
+      ],
+      444: [
+        "A is at −9 and B is at 16 on a number line. Point P lies between them. Find P if AP to PB is 2 to 3. Show the fraction of AB used.",
+        "AP is 2/(2 + 3) = 2/5 of AB. The length is 16 − (−9) = 25. Move 10 units right from −9 to reach P = 1.",
+      ],
+      447: [
+        "Draw ∠STU. Label its vertex and name the two rays that form its sides. Explain the order of the letters.",
+        "T is the middle letter and the common endpoint. Draw ray TS and ray TU. Each ray name starts with T.",
+      ],
+      455: [
+        "Which of a triangular prism and a circular cone is a polyhedron? Explain using the bounding surfaces.",
+        "The prism has only flat polygonal faces. It is a polyhedron. The cone has a curved surface, so it is not a polyhedron.",
+      ],
+      458: [
+        "Use unit cubes on a grid with three columns. The top view shows the full front row and only the middle back square. Front heights left to right are 2, 4, 1. Side heights front to back are 2, 4. Give one model and check the views.",
+        "Use front heights (2, 1, 1) and back heights (0, 4, 0). Zero marks an empty square. The footprint matches. Column maxima are 2, 4, 1 and row maxima are 2, 4.",
+      ],
+      461: [
+        "A 50 g mass gives readings of 53.0, 53.1 and 53.0 g. Do the readings meet a precision limit of 0.2 g for the spread? Are they accurate within 0.5 g?",
+        "The spread is 0.1 g. It meets the precision limit. Each error is at least 3 g. None meets the accuracy requirement.",
+      ],
+      465: [
+        "How many significant digits does 20.030 m have? Explain the zeros.",
+        "Two zeros lie between 2 and 3. The final zero records decimal precision. All five digits count.",
+      ],
+      470: [
+        "Consider the statement “If an integer is divisible by 8, then it is even.” Identify the hypothesis and conclusion. Write the converse, inverse and contrapositive.",
+        "The hypothesis is divisibility by 8. The conclusion is evenness. The converse says every even integer is divisible by 8. The inverse says every integer not divisible by 8 is odd. The contrapositive says no odd integer is divisible by 8.",
+      ],
+      472: [
+        "Jo checks five odd numbers and predicts every odd square is odd. Li writes (2k + 1)² = 2(2k² + 2k) + 1 for any integer k. Classify each argument and explain.",
+        "Jo uses induction from examples to make a conjecture. Li uses deduction because the expression is twice an integer plus 1 for every integer k.",
+      ],
+      473: [
+        "If a number is divisible by 18, it is divisible by 9. Every multiple of 9 is a multiple of 3. Given that n is divisible by 18, use both laws of inference to conclude something about n.",
+        "By syllogism, divisibility by 18 implies divisibility by 3. By detachment, n is divisible by 3.",
+      ],
+      477: [
+        "M is the midpoint of AB. Complete a two-column proof. Row 1 states the given. Row 2 states AM = MB with the reason missing. Row 3 has a missing statement with reason Segment Addition. Supply both blanks.",
+        "Row 2 uses the definition of midpoint. Row 3 states AM + MB = AB by segment addition.",
+        "Ray BD bisects ∠ABC and m∠ABC = 74°. Complete a statement and reason proof. Give the reason for m∠ABD = m∠DBC. Write the angle addition equation. Use it to prove m∠ABD = 37°.",
+        "Use the definition of angle bisector. Angle addition gives m∠ABD + m∠DBC = 74°. Substitute to get 2m∠ABD = 74°. Division by 2 gives 37°.",
+      ],
+      490: [
+        "Find the reflection of (6, 3) across y = −2. Explain which coordinate stays fixed.",
+        "The x-coordinate stays 6. Move from 5 units above the line to 5 below it to get (6, −7).",
+      ],
+      496: [
+        "Plot A(1, 2), B(4, 2) and C(1, 5). Reflect triangle ABC across the x-axis. Then slide it 3 units right. Graph and label both images.",
+        "Reflection gives (1, −2), (4, −2), (1, −5). Add 3 to each x to get (4, −2), (7, −2), (4, −5). Join each set in vertex order.",
+        "Graph triangle R(1, 1), S(2, 4), T(4, 1). Rotate 90° counterclockwise about the origin, then move 2 units up. Plot both images.",
+        "Use (−y, x) to get (−1, 1), (−4, 2), (−1, 4). Add 2 to y to get (−1, 3), (−4, 4), (−1, 6). Join each triple.",
+      ],
+      500: [
+        "A 90° counterclockwise rotation about the origin followed by a move 4 units right gives (1, −6). Recover and verify the start.",
+        "Move left to (−3, −6). Rotate clockwise to (−6, 3). Forward, (−6, 3) → (−3, −6) → (1, −6).",
+      ],
+      502: [
+        "Can copies of a 3 cm by 5 cm rectangle tile the plane? Describe a repeating patch and its motions. Check the angles and edges.",
+        "Yes. Place the 5 cm sides horizontally. Translate by 5 cm across and 3 cm up or down to form rows. Equal edges meet and four 90° corners fill 360° without gaps or overlaps.",
+      ],
+      505: [
+        "A triangle has sides of lengths 4, 5 and 7. Can a positive rotation of less than 360° map it onto itself? Justify your decision using the vertices.",
+        "No. Each vertex joins a unique pair of side lengths. A matching rotation must fix all three vertices. A nontrivial turn can fix only its center.",
+      ],
+      508: [
+        "Congruent triangles match A to R, B to T and C to S. Write a congruence statement. List all corresponding side and angle pairs.",
+        "Preserve vertex order to get △ABC ≅ △RTS. The side pairs are AB and RT, BC and TS, AC and RS. The angle pairs are A and R, B and T, C and S.",
+      ],
+      510: [
+        "Quadrilateral PQRS is congruent to WXYZ in that order. Angle Y measures 98° and angle R measures (4t + 6)°. Find t.",
+        "The third vertices match, so 4t + 6 = 98. Divide 92 by 4 to get t = 23.",
+      ],
+      516: [
+        "Ray QS bisects ∠PQR. Point S lies on PR and ∠QPS ≅ ∠QRS. Show that △PQS ≅ △RQS using two angles and one side.",
+        "The bisector gives ∠PQS ≅ ∠RQS. The angles at P and R match by the given fact. QS is common and lies outside the angle pair. Use AAS.",
+      ],
+      517: [
+        "Triangles JKL and PQR are right at K and Q. JL = PR and ∠J ≅ ∠P. Prove congruence. Which theorem would apply if JK = PQ replaced JL = PR?",
+        "JL and PR are hypotenuses. Equal hypotenuses and matching acute angles give △JKL ≅ △PQR by Hypotenuse-Angle. With matching legs JK and PQ instead, use Leg-Angle.",
+      ],
+      521: [
+        "Place a right triangle ABC with right angle B at the origin, AB = 7 and BC = 4. Put A on the negative horizontal axis and C above B. Label and verify the coordinates.",
+        "Use B(0, 0), A(−7, 0) and C(0, 4). The horizontal leg has length 7 and the vertical leg has length 4. The axes meet at 90°.",
+      ],
+      522: [
+        "In triangle PQR, P(−2, 1), Q(4, 5) and R(6, −3). Use coordinates to prove the segment joining the midpoints of PQ and PR is parallel to QR and half its length.",
+        "The midpoints are (1, 3) and (2, −1). The change between them is (1, −4). From Q to R the change is (2, −8). Both slopes are −4. The lengths are √17 and 2√17.",
+      ],
+      673: [
+        "Rewrite 5x⁻³y² using only positive exponents. State the excluded input.",
+        "Since x⁻³ = 1/x³, use 5y²/x³ with x ≠ 0.",
+      ],
+      682: [
+        "Rewrite 8^(x + 2) ÷ 4^x as a single power of 2.",
+        "Use 8 = 2³ and 4 = 2². Subtract exponents to get 2^(3x + 6 − 2x) = 2^(x + 6).",
+      ],
+      684: [
+        "Solve 9^(2x + 1) = 27^(x − 1) with a common base.",
+        "Base 3 gives 4x + 2 = 3x − 3. Thus x = −5.",
+      ],
+      701: [
+        "Describe how y = 3(x + 2)² − 4 comes from y = x². Use the vertex and a point one unit to its right to check the changes.",
+        "Stretch vertically by 3, shift left 2 and down 4. The vertex is (−2, −4). At x = −1 the output is −1, a rise of 3 compared with the parent rise of 1.",
+      ],
+      713: [
+        "Use the quadratic formula to solve 4x² + 7 = 5x over the real numbers. Give the signed coefficients.",
+        "In 4x² − 5x + 7 = 0, a = 4, b = −5 and c = 7. The formula gives x = (5 ± √(25 − 112))/8. The discriminant is −87, so there are no real roots.",
+      ],
+      734: [
+        "Make a table for y = x² + 2x − 3 at x = −3, −2, −1, 0, 1. Plot the points and draw the parabola. Show the substitution for −2.",
+        "At −2, y = 4 − 4 − 3 = −3. Plot (−3, 0), (−2, −3), (−1, −4), (0, −3), (1, 0). Draw a smooth upward curve with vertex (−1, −4).",
+      ],
+      737: [
+        "A table gives f(0) = 11, f(2) = −6 and f(7) = 9. What is the average rate of change from 2 to 7?",
+        "The output increases by 9 − (−6) = 15 as x increases by 7 − 2 = 5. Divide to get 3.",
+      ],
+      758: [
+        "Graph y < x² − 4. Test the origin to choose a side.",
+        "Draw a dashed parabola through (0, −4) and (±2, 0). Since 0 < −4 is false, shade below.",
+        "Graph y > (x − 2)² − 1. Test (2, 0).",
+        "Use a dashed upward parabola with vertex (2, −1) through (1, 0) and (3, 0). Shade above since 0 > −1.",
+      ],
+      759: [
+        "Sketch y = −x² + 4x + 5. Use the graph to find where the output is nonnegative. State whether the endpoints belong.",
+        "The graph opens down through (−1, 0) and (5, 0) with vertex (2, 9). It lies on or above the axis for −1 ≤ x ≤ 5. Include both endpoints.",
+      ],
+      761: [
+        "Solve y = x² + 3 and y = 4x − 1 together. How many intersections occur? Verify the coordinates.",
+        "The equation x² − 4x + 4 = (x − 2)² = 0 has one root. At x = 2 both outputs equal 7, so the only intersection is (2, 7).",
+      ],
+      762: [
+        "Find every point shared by y = x² − x and y = 2x² − 5x + 3. Verify the coordinates.",
+        "Subtract the equations to get 0 = x² − 4x + 3 = (x − 1)(x − 3). Both rules give 0 at 1 and 6 at 3. The points are (1, 0) and (3, 6).",
+      ],
+      781: [
+        "Invert the relation {(2, 5), (3, 6), (4, 5)}. Is the inverse a function?",
+        "Swap coordinates to get {(5, 2), (6, 3), (5, 4)}. Input 5 has two outputs, so no.",
+      ],
+      810: [
+        "Simplify (x² − 16)/(x² + 3x − 4). Give all original exclusions.",
+        "Factor as (x − 4)(x + 4)/((x + 4)(x − 1)). The result is (x − 4)/(x − 1) with x ≠ −4, 1.",
+      ],
+      822: [
+        "Solve 3/(x − 2) = x/(x − 2). Give the restriction and verify.",
+        "Exclude 2. Multiply by x − 2 to get 3 = x. At x = 3 both sides equal 3.",
+      ],
+      824: [
+        "Graph both sides of (x² − 4)/(x − 2) = 4. Mark any hole and use the graph to determine the solutions.",
+        "The first graph is y = x + 2 with a hole at (2, 4). The horizontal line y = 4 meets the extended line only at that hole. Division by zero excludes 2. There is no solution.",
+      ],
+      839: [
+        "The terminal ray of θ contains (−8, 15). Find the radius and all six trigonometric ratios.",
+        "The radius is √(64 + 225) = 17. Thus sin θ = 15/17, cos θ = −8/17 and tan θ = −15/8. Their reciprocals give csc θ = 17/15, sec θ = −17/8 and cot θ = −8/15.",
+      ],
+      843: [
+        "A pump repeats a triangular pressure graph through (0, 2), (3, 8), (6, 2) in seconds and kPa. Sketch the next cycle. Find the least period and pressure at 45 s.",
+        "Join (6, 2), (9, 8), (12, 2). Peaks are 6 s apart. Since 45 = 7 × 6 + 3, pressure is 8 kPa.",
+      ],
+      852: [
+        "For 0 ≤ x < 2π, solve cos x = 1/2 and cos x ≤ 1/2. Explain which boundary points belong.",
+        "Cosine is 1/2 at π/3 and 5π/3. At π it is −1, and at 0 it is 1. Include equality to get [π/3, 5π/3] for the inequality.",
+      ],
+      856: [
+        "Join (−2, 4), (1, 0) and (6, 3) with straight segments. Give open intervals of increase and decrease.",
+        "Inputs before 1 give a falling segment on (−2, 1). The graph rises on (1, 6).",
+        "Join (−6, −1), (−3, −1), (0, −5), (4, −2) with straight segments. Give each open interval of increase, decrease and constant value.",
+        "Read left to right. The graph stays level on (−6, −3), falls on (−3, 0) and rises on (0, 4).",
+      ],
+      858: [
+        "Compare the average rates of g(x) = x² − 2 on [−3, −1] and [−1, 4]. Which is larger?",
+        "The outputs are 7, −1 and 14. The rates are −8/2 = −4 and 15/5 = 3. The second is larger.",
+      ],
+      865: [
+        "A quadratic has average rates −8, −5 and −2 on three consecutive equal intervals. Compare the rates and state its concavity.",
+        "The rates increase by 3 each time. The slopes become less negative, so the quadratic is concave up.",
+        "For f(x) = 2x² − 9x + 1, use x = 0, 1, 2, 3. Find three average rates and the two second differences. Explain what they show about curvature.",
+        "The outputs are 1, −6, −9, −8. The rates are −7, −3, 1. Both second differences are 4. Increasing rates show that the graph is concave up.",
+      ],
+      874: [
+        "Simplify 5x⁵ − 2x³ − 5x⁵ + 4x. State the leading sign, degree parity and direction of each end.",
+        "The fifth powers cancel. The leading term −2x³ has negative coefficient and odd degree. The left end rises and the right end falls.",
+        "Give the degree and leading sign of g(x) = 9 − 4x²(x + 1)⁴. Describe its tails.",
+        "The leading term is −4x⁶. The degree is even and the coefficient is negative. Both ends fall.",
+      ],
+      877: [
+        "Write both end limits of g(x) = 5 − x² + 3x⁶ using its leading term.",
+        "The term 3x⁶ dominates. lim g(x) = +∞ as x → −∞ and lim g(x) = +∞ as x → +∞.",
+      ],
+      881: [
+        "Find the vertical asymptotes of (x − 3)²/[(x − 3)³(x + 4)]. Explain how many copies of each denominator factor remain.",
+        "Cancel two copies of x − 3. The denominator still contains one x − 3 and one x + 4. Both x = 3 and x = −4 are vertical asymptotes.",
+        "Find all vertical asymptotes and holes of (x² + 6x + 9)/[(x + 3)(x − 1)²]. Explain the cancellations.",
+        "The numerator is (x + 3)². Cancel one copy to leave (x + 3)/(x − 1)². The original input −3 gives a hole at (−3, 0). The double denominator factor gives a vertical asymptote at x = 1.",
+      ],
+      882: [
+        "Find every vertical asymptote of −(x + 3)/(x + 3)³. Give each one-sided limit.",
+        "Cancel one factor of x + 3 to get −1/(x + 3)² for x ≠ −3. The denominator approaches zero through positive values, so both limits at x = −3 are −∞.",
+      ],
+      885: [
+        "Expand the numerator and denominator of (x + 2)(x − 5)/((x + 2)(x − 1)). Use the factors to locate the hole, vertical asymptote and zero.",
+        "The expanded rule is (x² − 3x − 10)/(x² + x − 2). Exclude −2 and 1. Cancel x + 2 to get (x − 5)/(x − 1). The hole is (−2, 7/3), the asymptote is x = 1 and the zero is 5.",
+      ],
+      886: [
+        "If (6, −2) lies on y = f(x), locate its image on y = −3f(2(x − 1)) + 4. Show both steps.",
+        "Solve 2(x − 1) = 6 to get x = 4. Then y = −3(−2) + 4 = 10. The image is (4, 10).",
+      ],
+      887: [
+        "Function h has domain (0, 8] and range [−3, 2). Find the domain and range of p(x) = 3h(2x + 4) − 1. Track open endpoints.",
+        "Solve 0 < 2x + 4 ≤ 8 to get domain (−2, 2]. Map −3 to −10 and the excluded 2 to 5. The range is [−10, 5).",
+      ],
+      888: [
+        "Data cover ages 8 through 16. Classify model estimates at ages 12 and 20. Which needs more caution and why?",
+        "Age 12 lies inside [8, 16], so it uses interpolation. Age 20 uses extrapolation. The trend may change beyond age 16.",
+      ],
+      889: [
+        "Inputs are 1, 3, 5. Outputs are 4, 8, 12. Check spacing and differences. Find the last residual if the prediction is 11.",
+        "Inputs rise by 2 and outputs by 4. The last residual is 12 − 11 = 1.",
+        "At x = 0, 2, 4, 6 the outputs are 9, 7, 5, 3. Choose linear or quadratic. Plot residuals for y = 8 − x and explain.",
+        "Equal steps give differences −2 throughout, so choose linear. Observed minus predicted is 1 at all four inputs. The horizontal residual row shows underprediction.",
+      ],
+      890: [
+        "Days 0, 1, 2 and 3 give counts 10, 14, 18 and 22. Select and run a regression. Predict day 5 and state one limitation.",
+        "Equal differences of 4 support linear regression. The fit is y = 10 + 4t, so y(5) = 30. Day 5 is beyond the data. A constant increase may not continue.",
+        "A ball has heights 4, 10, 12, 10 and 4 m at seconds 0 through 4. Choose and run a regression on a TI-84. Predict second 6. Is the estimate valid above level ground?",
+        "Second differences are −4. QuadReg gives h(t) = −2t² + 8t + 4. At 6 seconds it gives −20 m. The model falls without bound and cannot describe the ball after landing.",
+      ],
+      891: [
+        "An arithmetic sequence has a₂ = 11 and a₅ = −1. A geometric sequence has g₂ = 3 and g₅ = 81. Find the common difference and common ratio.",
+        "Each gap has three steps. The difference is (−1 − 11)/3 = −4. The ratio satisfies r³ = 81/3 = 27, so r = 3.",
+        "At indices 3 and 6 an arithmetic sequence gives 13 and 1. A geometric sequence gives 6 and −48 at those indices. Find both explicit formulas.",
+        "The difference is (1 − 13)/3 = −4. Thus a(n) = 13 − 4(n − 3). The ratio satisfies r³ = −48/6 = −8, giving g(n) = 6(−2)^(n − 3).",
+      ],
+      892: [
+        "Is 2, 5, 9, 14 arithmetic, geometric or neither? Check both patterns.",
+        "Differences 3 and 4 differ. Ratios 5/2 and 9/5 differ. Neither pattern fits.",
+        "Test 4, 12, 36, 108 for arithmetic and geometric behavior. Model the terms from index 0.",
+        "Differences 8 and 24 differ. Ratios equal 3. The geometric rule is aₙ = 4 · 3ⁿ.",
+      ],
+      894: [
+        "A geometric sequence with positive ratio has a₁ = 5 and a₃ = 80. Write its exponential extension for real x. Find f(1.5).",
+        "The ratio satisfies r² = 16, so r = 4. Then f(x) = 5 × 4^(x − 1) and f(1.5) = 5√4 = 10.",
+      ],
+      895: [
+        "For f(x) = −3(1/2)ˣ, classify the base as growth or decay. Does f increase or decrease? Give its range.",
+        "The base 1/2 gives decay before reflection. The negative multiplier reflects the graph across the horizontal axis. The outputs rise toward 0 from below. The range is (−∞, 0).",
+        "For g(x) = −2·5ˣ, classify the base and explain the graph’s direction after reflection. State the domain, range and both limits at infinity.",
+        "The base 5 gives growth. Reflection makes the graph decrease. Domain is all real x and range is (−∞, 0). As x → −∞, g(x) → 0 from below. As x → ∞, g(x) → −∞.",
+      ],
+      896: [
+        "Write 5^(x + 2) as a × b^x. Check both forms at x = 0.",
+        "Split the exponent to get 5² × 5^x = 25 × 5^x. Both forms give 25 at zero.",
+        "Express 4e^(−3x + 2) as a × b^x and identify the growth or decay factor.",
+        "Split the exponent to obtain 4e² × (e⁻³)^x. The factor e⁻³ is between 0 and 1, so this is decay.",
+      ],
+      897: [
+        "At consecutive times the readings are 7, 11, 19. Subtract the baseline 3 and test for proportional growth.",
+        "Adjusted readings 4, 8, 16 have common ratio 2.",
+        "Readings at t = 0, 1, 2 are 37, 21, 13. Fit exponential regression after removing a baseline of 5. Interpret the restored rule.",
+        "Adjusted values 32, 16, 8 halve each step. The fit gives 5 + 32(1/2)ᵗ. The initial excess is 32.",
+      ],
+      900: [
+        "Decompose p(x) = √(9 − x²) into two nonconstant functions. Verify the composition and its real domain.",
+        "Use inner g(x) = 9 − x² and outer f(u) = √u. Then f(g(x)) = √(9 − x²). The input must satisfy x² ≤ 9, so −3 ≤ x ≤ 3.",
+      ],
+      901: [
+        "For f(x) = 3x − 6 on [0, ∞), find the inverse. Give both domains and ranges. Verify both compositions and graph both rays with a reflected point pair.",
+        "Solve y = 3x − 6 to get g(x) = (x + 6)/3. The domain and range of f are [0, ∞) and [−6, ∞). For g they swap. Then f(g(x)) = x + 6 − 6 = x for x ≥ −6 and g(f(x)) = (3x − 6 + 6)/3 = x for x ≥ 0. Draw rays from (0, −6) through (2, 0) and from (−6, 0) through (0, 2).",
+        ...checks[901].retry,
+      ],
+      903: [
+        "Invert the pair (3, 125) on y = 5ˣ. Verify it using a logarithm.",
+        "Swap to (125, 3). Since 5³ = 125, log₅ 125 = 3.",
+        "Identify the logarithmic pattern through (1/3, −1), (1, 0), (3, 1). Give its inverse and check both compositions.",
+        "Tripling adds 1. The rule is log₃ x and its inverse is 3ˣ. For x > 0, 3^(log₃ x) = x. For real x, log₃(3ˣ) = x.",
+      ],
+      907: [
+        "A score is 11 at trial 2 and 19 at trial 8. Fit S(x) = a + b ln(x). Interpret a and give the score change for a factor of e in x.",
+        "Subtract 11 = a + b ln 2 from 19 = a + b ln 8. Then b = 8/ln 4 and a = 7. Thus S(x) = 7 + (8/ln 4) ln x. Trial 1 has predicted score 7. Multiplying x by e adds b points.",
+      ],
+      909: [
+        "At x = 0, 1, 2, the outputs are 1000, 100, 10. Plot (x, log₁₀ y). Use the slope and intercept to write an exponential model.",
+        "Plot (0, 3), (1, 2), (2, 1). The slope is −1 and intercept is 3. From log₁₀ y = 3 − x obtain y = 1000(0.1)ˣ.",
+      ],
+      912: [
+        "Give positive- and negative-radius polar forms of (−3, −3).",
+        "The distance is 3√2 in quadrant III. Use (3√2, 5π/4) or (−3√2, π/4).",
+        "Find polar forms of (3, −3√3) with both signs of r. Check by converting back.",
+        "The radius is √36 = 6. In quadrant IV use (6, 5π/3) or (−6, 2π/3). Multiplying cosine and sine by 6 gives (3, −3√3).",
+      ],
+      914: [
+        "Mark the unit circle points at 0 and π/2. Use them to plot the corresponding points on both parent sine and cosine graphs.",
+        "The circle points are (1, 0) and (0, 1). Plot the vertical coordinates for sine at (0, 0) and (π/2, 1). Plot the horizontal coordinates for cosine at (0, 1) and (π/2, 0).",
+        "Draw sine and cosine from −π to π using the unit circle at steps of π/2. Label the intercepts and verify each output at −π/4.",
+        "Plot sine from the heights 0, −1, 0, 1, 0 and cosine from the horizontal coordinates −1, 0, 1, 0, −1. Join smoothly. Sine zeros occur at −π, 0, π. Cosine zeros occur at ±π/2. The y-intercepts are (0, 0) for sine and (0, 1) for cosine. At −π/4 sine is −√2/2 and cosine is √2/2.",
+      ],
+      915: [
+        "A sinusoid has maximum 17 and minimum −3. Find its amplitude and midline.",
+        "The amplitude is (17 − (−3))/2 = 10. The midline is y = (17 − 3)/2 = 7.",
+        "A sinusoidal tide reaches a high of 8 m at hour 2 and its next low of 2 m at hour 8. Find the midline, amplitude, period and frequency.",
+        "The mean height is 5 m and the amplitude is 3 m. The 6 hours from high to low are half a cycle. The period is 12 hours and frequency is 1/12 cycle per hour.",
+      ],
+      916: [
+        "Does h(t) = 3 cos(πt/2) + 4 have a peak at (4, 7) and pass through (5, 4)? Verify.",
+        "At 4 the cosine is 1, so 7 is the maximum. At 5 the cosine is zero and h(5) = 4.",
+        "A sinusoid crosses its midline of 3 at t = 0 and rises to its first peak 8 at t = 3. Give a sine rule and five points for one cycle.",
+        "Amplitude is 5. The period is 12. Use 3 + 5 sin(πt/6). Points are (0, 3), (3, 8), (6, 3), (9, −2), (12, 3).",
+      ],
+      917: [
+        "A float moves sinusoidally between 2 m and 10 m. It completes one full cycle every 12 s. It starts at the midline moving downward. Write a height model. Check a quarter cycle and the first full period.",
+        "The midline is 6 and amplitude is 4. Use h(t) = 6 − 4 sin(πt/6). It starts at 6 m, falls to 2 m at 3 s and returns to 6 m moving down at 12 s.",
+      ],
+      918: [
+        "Find the two vertical asymptotes nearest zero for y = tan(3x). State their spacing.",
+        "Set 3x = ±π/2. The lines are x = ±π/6. Their spacing is π/3.",
+        "Find the period of y = tan(2x − π/2). Give two consecutive vertical asymptotes and the zero between them.",
+        "The period is π/2. Set the input to −π/2 and π/2 to get x = 0 and x = π/2. The input is zero at x = π/4.",
+      ],
+      920: [
+        "State the principal interval for arctangent and find sin(arctan(−8/15)).",
+        "The interval is (−π/2, π/2). The angle lies in quadrant IV. A triangle with legs 8 and 15 has hypotenuse 17, so the sine is −8/17.",
+      ],
+      921: [
+        "Give the principal restriction for cosine. Reflect its graph in y = x to sketch the inverse. Mark endpoints and asymptotes.",
+        "Cosine decreases on [0, π]. The inverse y = arccos x decreases through (−1, π), (0, π/2), (1, 0). Include both endpoints. There are no asymptotes.",
+      ],
+      922: [
+        "Find the vertical asymptotes and range of y = 2 csc x. Solve 2 csc x = 4 for 0 ≤ x < 2π.",
+        "Write 2/sin x. Asymptotes occur at x = kπ for integer k. The range is (−∞, −2] ∪ [2, ∞). Solve sin x = 1/2 to get π/6 and 5π/6.",
+      ],
+      923: [
+        "Use a sum identity to find sin(75°) and a double-angle identity to find sin(60°). Show the difference in the substitutions.",
+        "Use sin(45° + 30°) = sin 45° cos 30° + cos 45° sin 30° = (√6 + √2)/4. With equal angles, sin(60°) = 2 sin 30° cos 30° = √3/2.",
+      ],
+      925: [
+        "For r = 6 sin(2θ), plot the point at θ = 3π/4. Does the interval from 0 to π trace every petal?",
+        "The radius is −6. Plot (3√2, −3√2). The interval traces only two petals between consecutive zeros. The full rose has four.",
+        "Sketch r = 2 sin(4θ) on [0, π/2]. How many petals appear here and on the full rose? Plot a negative radius.",
+        "Zeros at 0, π/4 and π/2 bound two petals. Plot tips (2, π/8) and (−2, 3π/8) in polar form. Even 4 gives eight petals in a full turn.",
+      ],
+      930: [
+        "Parametrize the segment from (−1, 2) to (5, −2) on 0 ≤ t ≤ 1. Check the endpoints in order.",
+        "The displacement is (6, −4). Use x = −1 + 6t and y = 2 − 4t. At 0 and 1 the points are (−1, 2) and (5, −2).",
+        "Parametrize the clockwise quarter circle centered at (3, 2) from (7, 2) to (3, −2). Give the interval and check both endpoints.",
+        "The radius is 4. Use (3 + 4 cos t, 2 − 4 sin t) on [0, π/2]. This starts at (7, 2), moves down and ends at (3, −2).",
+      ],
+      931: [
+        "Test (3, −4) in x² + y² = 25. Solve for both branches of y. Give both outputs at x = 3.",
+        "9 + 16 = 25, so the point lies on the circle. The branches are y = ±√(25 − x²). At x = 3 the outputs are −4 and 4.",
+        "Solve y² = x + 4 for both branches. Test (5, −3). Sketch the graph and describe both branches as x increases from −4.",
+        "The branches y = ±√(x + 4) start at (−4, 0). The point fits since 9 = 5 + 4. Draw a right-opening parabola. The upper branch rises as x increases and the lower branch falls.",
+      ],
+      932: [
+        "Classify (x − 1)²/9 − (y + 4)²/16 = 1. Find its center and opening direction.",
+        "Opposite signs give a hyperbola centered at (1, −4). The positive x term gives horizontal opening.",
+        "Classify (y − 3)²/4 − (x + 1)²/9 = 1. Give center, vertices and asymptotes.",
+        "The positive y term gives a vertical hyperbola centered at (−1, 3). Vertices are (−1, 1), (−1, 5). The asymptotes are y − 3 = ±2(x + 1)/3.",
+      ],
+      933: [
+        "Parametrize the upper half of (x − 1)²/16 + (y + 2)²/9 = 1 from right to left. Verify it.",
+        "Use x = 1 + 4 cos t and y = −2 + 3 sin t for 0 ≤ t ≤ π. The sum is cos²t + sin²t = 1. Since sin t ≥ 0, the path runs above the center from (5, −2) to (−3, −2).",
+      ],
+      936: [
+        "A boat’s position in kilometers east and north is p(t) = (t², 10 − 2t). Compare its positions at hours 1 and 4. Find the displacement and interpret both components.",
+        "The positions are (1, 8) and (16, 2). The displacement is (16 − 1, 2 − 8) = (15, −6) km. The boat ends 15 km east and 6 km south of the earlier position.",
+      ],
+      941: [
+        "Each week 25% of users in X switch to Y and 10% in Y switch to X. Others stay. Build the transition matrix for a column in order X, Y. Starting from (80, 20), find next week’s counts and check the total.",
+        "The rows are (0.75, 0.10) and (0.25, 0.90). Each column sums to 1. Multiplication gives (60 + 2, 20 + 18) = (62, 38). The total remains 100 users.",
+      ],
+      945: [
+        "Simplify (−2pq³)³. Show how the power applies to each factor.",
+        "Cube −2 to get −8. The variables give p³ and q⁹, so the product is −8p³q⁹.",
+      ],
       802: [
         "Solve log₂(x − 2) = log₂(8 − x). Check the original arguments.",
         "Require 2 < x < 8. The arguments must be equal. Solve 2x = 10. At x = 5 both arguments equal 3.",
@@ -62651,6 +63238,8 @@
       449: [
         "Two angles form a linear pair. Their measures are (3x + 7)° and (2x + 23)°. Find x and both measures.",
         "A linear pair is supplementary. Solve 5x + 30 = 180 to get x = 30. The measures are 97° and 83°. Their sum is 180°.",
+        "Two vertical angles measure (5t − 6)° and (3t + 22)°. Solve for t and give both measures.",
+        "Vertical angles are equal. From 5t − 6 = 3t + 22, get 2t = 28 and t = 14. Each angle measures 64°.",
       ],
       451: [
         "Triangle ABC has A(0, 0), B(9, 0) and C(0, 12). Each grid unit is 1 cm. Find its perimeter and area.",
@@ -62743,6 +63332,8 @@
         "The sides are positive when t > 5/2. The area in m² is (2t − 5)(t + 4) = 2t² + 8t − 5t − 20 = 2t² + 3t − 20. At 4 the polynomial gives 32 + 12 − 20 = 24. The side lengths give 3 × 8 = 24 m².",
       ],
       692: [
+        "Expand (2a + 5)², (2a − 5)² and (2a + 5)(2a − 5). Compare the middle terms.",
+        "The squares give 4a² + 20a + 25 and 4a² − 20a + 25. The conjugate product gives 4a² − 25 because 10a and −10a cancel.",
         "Expand (5 − 2y)(5 + 2y), (5 − 2y)² and (5 + 2y)². Explain why one expansion has no linear term.",
         "The products are 25 − 4y², 25 − 20y + 4y² and 25 + 20y + 4y². Opposite terms of 10y and −10y cancel in the first product. In each square the two cross products have the same sign and add.",
       ],
@@ -62755,10 +63346,14 @@
         "Each crossing represents zero profit at the stated price. The price of 3 dollars is in the model domain. The price of 11 dollars is outside it. Only 3 dollars per item is a valid break-even price here.",
       ],
       704: [
+        "Sketch y = x² − 5 using integer inputs from −3 to 3. Estimate both real solutions of x² − 5 = 0 to the nearest tenth from the x-intercepts.",
+        "The outputs in order are 4, −1, −4, −5, −4, −1, 4. Draw a smooth parabola. It crosses near (−2.2, 0) and (2.2, 0), so x ≈ ±2.2.",
         "Make a table for y = 2x² − 8x at the integers from −1 to 5. Draw the parabola. Use the graph to solve 2x² − 8x = 0. Explain how the number of real zeros changes if the graph moves up 9 units.",
         "The outputs are 10, 0, −6, −8, −6, 0 and 10. The graph has vertex (2, −8). The crossings (0, 0) and (4, 0) give x = 0 and x = 4. The new minimum is 1. The number of real zeros changes from two to zero.",
       ],
       705: [
+        "Solve 2x² + 7x = 4 by factoring. Show both zero-product equations and check each root in the original equation.",
+        "Factor 2x² + 7x − 4 = (2x − 1)(x + 4) = 0. A zero product requires 2x − 1 = 0 or x + 4 = 0. At x = 1/2, 1/2 + 7/2 = 4. At x = −4, 32 − 28 = 4.",
         "Use factoring to solve 2x² − 9x + 4 = 0 over the real numbers. Explain why you set each factor to zero. Check both answers.",
         "The product (2x − 1)(x − 4) is zero. At least one factor must be zero, so x = 1/2 or x = 4. The original expression gives 1/2 − 9/2 + 4 = 0 or 32 − 36 + 4 = 0.",
       ],
@@ -62819,6 +63414,8 @@
         "Start on the positive horizontal axis. Turn clockwise one full turn and another quarter turn. End on the negative vertical axis.",
       ],
       975: [
+        "Convert 240° to radians and −3π/4 radians to degrees. Use the measure of a half turn in each conversion.",
+        "A half turn is 180° or π radians. Use (240/180)π = 4π/3 radians and (−3π/4)(180°/π) = −135°.",
         "Convert −225° to radians and 7π/6 radians to degrees. Show the factors.",
         "Multiply −225° by π radians per 180° to obtain −5π/4 radians. Multiply 7π/6 by 180° per π radians to obtain 210°.",
       ],
@@ -62835,6 +63432,8 @@
       938: [
         "A transition matrix has rows (0.9, 0.4) and (0.1, 0.6). Find its determinant and inverse. Can you reverse a transition if the columns are identical?",
         "The determinant is 0.54 − 0.04 = 0.5. The inverse has rows (1.2, −0.8) and (−0.2, 1.8). Identical columns give determinant zero. They cannot distinguish the two starting states.",
+        "A matrix has rows (2, −6) and (−1, 3). Compute its determinant, determine invertibility and find the area of the column parallelogram.",
+        "The determinant is 2 × 3 − (−6)(−1) = 0. No inverse exists. The columns are parallel, so the area is 0.",
       ],
       965: [
         "Find a unit vector in the direction of (−5, 12). Check its length and direction. Can you repeat the procedure for (0, 0)?",
@@ -62853,6 +63452,8 @@
         "The product is p⁹. Three factors and six more give nine.",
       ],
       946: [
+        "Simplify m¹⁷/m⁶. Give the original restriction and verify by multiplication.",
+        "Keep m ≠ 0. Subtract 6 from 17 to get m¹¹. Then m¹¹ · m⁶ = m¹⁷.",
         "For z ≠ 0, simplify z¹⁴ ÷ z⁵. Verify the result.",
         "The quotient is z⁹. Multiplication gives z⁹ · z⁵ = z¹⁴. Keep z ≠ 0.",
       ],
@@ -62893,12 +63494,16 @@
         "−6z − 15 + 4z = −2z − 15. For the second expression, −3m + 4 + 5m = 2m + 4.",
       ],
       10: [
+        "Evaluate 2|3x + 1| − |x − 4| at x = −3. Show both expressions inside the bars.",
+        "3(−3) + 1 = −8 and −3 − 4 = −7. Thus 2|−8| − |−7| = 16 − 7 = 9.",
         "For a = −2 and b = 5, calculate 3 × abs(a − b) − abs(2a + b), where abs means absolute value.",
         "3 × abs(−7) − abs(1) = 21 − 1 = 20.",
       ],
       15: [
         "Solve each equation. Name the operation you apply to both sides. x + 9 = 4, y − 7 = 12, 5a = −15, b/4 = 6.",
         "Subtract 9 to get x = −5. Add 7 to get y = 19. Divide by 5 to get a = −3. Multiply by 4 to get b = 24.",
+        "For each equation, apply the same inverse operation to both sides. Show the operation and solution. Solve 15 = a − 6, −8 = b + 3, c/(−5) = 4 and 7d = −21.",
+        "Add 6 to get a = 21. Subtract 3 to get b = −11. Multiply by −5 to get c = −20. Divide by 7 to get d = −3.",
       ],
       16: [
         "After a driver adds 8 liters of fuel, a tank holds 21 liters. Define a variable for the original amount. Write and solve one equation. Name the property you use. Check your answer.",
@@ -62941,6 +63546,8 @@
         "(23 − 33) ÷ (50 − 10) = −0.25 L/km. The fuel volume decreases by 0.25 liter per kilometer.",
       ],
       50: [
+        "A table lists days 2, 5 and 6 with corresponding balances of 95, 74 and 80 dollars. Find the average rate from day 2 to day 5.",
+        "The change is 74 − 95 = −21 dollars over 5 − 2 = 3 days. The rate is −7 dollars per day.",
         "An ice block has masses of 8.4, 7.8, and 6.9 kg at 0, 4, and 10 hours, respectively. Find the average rate from hour 4 to hour 10 and give its units.",
         "(6.9 − 7.8) ÷ (10 − 4) = −0.15 kg/h.",
       ],
@@ -63048,6 +63655,7 @@
       192: [
         "Solve 2x > −4 and x + 3 ≤ 7. Then solve 2x > −4 or x + 3 ≤ 7. Explain how the connector changes the solution.",
         "The bounds are x > −2 and x ≤ 4. Their intersection is −2 < x ≤ 4. Their union is all real numbers because each number satisfies at least one bound.",
+        ...checks[192].retry,
       ],
       199: [
         "Find all numbers that satisfy x ≥ −3 and x < 2. Write one compound inequality. Explain which endpoints belong.",
@@ -63094,6 +63702,8 @@
         "Subtract 2x and divide by positive 4 to get y ≤ −x/2 + 3. The direction stays the same. Draw a solid line through (0, 3) and (6, 0). Shade below it and include the line.",
       ],
       226: [
+        "Graph y ≥ 2x − 3. Explain the boundary style. Test a point off the line to select the shaded side.",
+        "Draw a solid line through (0, −3) and (2, 1) because equality is allowed. At (0, 0), 0 ≥ −3 is true. Shade above the line.",
         "Graph x − y ≥ 2. State whether the boundary belongs. Choose a test point off the boundary, show the substitution and use it to select the correct side.",
         "Draw a solid line through (2, 0) and (0, −2). The origin gives 0 − 0 = 0, which is less than 2. Shade the side away from the origin, below the line. Include the boundary.",
       ],
@@ -63286,18 +63896,26 @@
         "Add the first component to x and the second to y. The image is P′(2 − 7, −5 + 3) = P′(−5, −2).",
       ],
       509: [
+        "In △ABC and △RST, AB = ST, BC = TR, CA = RS, ∠A ≅ ∠S and ∠B ≅ ∠T. Give the last two statement and reason rows of a proof by definition. Restate the proof in words.",
+        "∠C ≅ ∠R by the third angles theorem. △ABC ≅ △STR by definition. The two given angle matches force the third. All three given side pairs match that same order.",
         "In triangles DEF and XYZ, DE = XZ, EF = ZY and DF = XY. Also ∠D ≅ ∠X and ∠F ≅ ∠Y. Prove congruence by matching all six parts. Give a two-column proof and a paragraph proof.",
         "Two-column rows give the statement then the reason. DE = XZ, EF = ZY and DF = XY — given. ∠D ≅ ∠X and ∠F ≅ ∠Y — given. ∠E ≅ ∠Z — third angles theorem. △DEF ≅ △XZY — definition of congruence. Paragraph proof. The given pairs match D with X and F with Y. The third angles theorem matches E with Z. The three given side pairs also match in this order. Thus △DEF ≅ △XZY by definition.",
       ],
       511: [
+        "In △PQR and △XYZ, PQ = XY and QR = YZ. Give a short congruence proof if PR = XZ. Then replace that fact with ∠Q ≅ ∠Y and prove congruence again.",
+        "All three corresponding sides match in the first case, giving △PQR ≅ △XYZ by SSS. The replacement angles lie between the given sides, so SAS gives the same match.",
         "Segments RT and SU intersect at V. V is the midpoint of both segments. For case 1, you also know RS = TU. Prove △RVS ≅ △TVU by side-side-side. For case 2, use only the midpoint facts and prove the same result by side-angle-side. Give a two-column proof, a paragraph proof and a flow proof for each case.",
         "Case 1. Two-column proof. V bisects RT and SU — given. RV = TV and SV = UV — midpoint definition. RS = TU — given. △RVS ≅ △TVU — side-side-side. Paragraph proof. The midpoints give two pairs of equal lengths. The given third pair completes the side-side-side proof. Flow proof. Midpoints → two pairs of equal halves. Add RS = TU → congruence by side-side-side. Case 2. Two-column proof. V bisects RT and SU — given. RV = TV and SV = UV — midpoint definition. ∠RVS ≅ ∠TVU — vertical angles. △RVS ≅ △TVU — side-angle-side. Paragraph proof. The vertical angles lie between the two pairs of equal halves. The triangles are congruent by side-angle-side. Flow proof. Midpoints → equal halves. Intersection → congruent vertical angles. Both results → congruence by side-angle-side.",
       ],
       512: [
         "In △LMN, which angle lies between LM and MN? In △PQR, PQ = LM, QR = MN and ∠PQR ≅ ∠LMN. State the triangle congruence and justify it. Would ∠MLN ≅ ∠PQR instead give the same justification?",
         "LM and MN meet at M. PQ and QR meet at Q. The equal sides and the congruent included angles give △LMN ≅ △PQR by side-angle-side. The vertex of ∠MLN is L. It is not the included angle, so the same justification fails.",
+        "Given PQ = YZ, QR = ZX and ∠PQR ≅ ∠YZX, identify the included vertices and write the triangle congruence in matching order. Explain why SAS applies.",
+        "The sides meet at Q and Z. The included angles match between the two pairs of equal sides. By SAS, triangle PQR is congruent to triangle YZX.",
       ],
       515: [
+        "In △GHJ and △MNP, ∠G ≅ ∠N and ∠H ≅ ∠P. Give a short congruence proof using GH = NP. Then use HJ = PM instead.",
+        "GH and NP join the matched angles. Thus △GHJ ≅ △NPM by ASA. HJ and PM lie outside the angle pair, so AAS gives the same order.",
         "In triangles ABC and PQR, ∠A ≅ ∠P and ∠C ≅ ∠R. First assume AC = PR. Prove △ABC ≅ △PQR by angle-side-angle. Then replace AC = PR with AB = PQ and use angle-angle-side. For each case give a two-column proof, a paragraph proof and a flow proof.",
         "First case, two-column rows. ∠A ≅ ∠P and ∠C ≅ ∠R — given. AC = PR — given. △ABC ≅ △PQR — angle-side-angle. Paragraph proof. AC and PR connect the two corresponding angle pairs. The given included sides are equal, so △ABC ≅ △PQR by angle-side-angle. Flow proof. Both angle pairs (given) + AC = PR (given) → △ABC ≅ △PQR (angle-side-angle). Second case, two-column rows. ∠A ≅ ∠P and ∠C ≅ ∠R — given. AB = PQ — given. △ABC ≅ △PQR — angle-angle-side. Paragraph proof. AB and PQ each touch only one of the given angles. The two angle pairs and these equal nonincluded sides prove △ABC ≅ △PQR by angle-angle-side. Flow proof. Both angle pairs (given) + AB = PQ (given) → △ABC ≅ △PQR (angle-angle-side).",
       ],
@@ -63410,6 +64028,8 @@
         "Start with −5(t² − 4t) + 25. Half of −4 is −2. Add 4 inside and 20 outside to offset the factor −5. Then h(t) = −5(t − 2)² + 45. The vertex gives a maximum of 45 m at 2 s. For impact, set h(t) = 0. Then (t − 2)² = 9, so t = −1 or 5. Only 5 s is after launch.",
       ],
       710: [
+        "Complete the square to solve x² − 10x + 28 = 0 over the real numbers. Explain how many solutions exist.",
+        "Add 25 to both sides of x² − 10x = −28. Then (x − 5)² = −3. No real square is negative, so there are no real solutions.",
         "Solve 2x² + 12x − 10 = 0 over the real numbers by completing the square. Show the number you add to both sides. Explain how many real roots there are.",
         "Divide by 2 and move the constant to get x² + 6x = 5. Add (6/2)² = 9 to both sides. Then (x + 3)² = 14. Since 14 is positive, x + 3 = ±√14 gives two distinct real roots, x = −3 ± √14.",
       ],
@@ -63478,6 +64098,8 @@
         "Here −b = 6, b² − 4ac = 36 − 60 = −24 and 2a = 6. Since i² = −1, √(−24) = 2i√6. The formula gives x = (6 ± 2i√6)/6. Divide both terms by 6 to get x = 1 ± i√6/3.",
       ],
       760: [
+        "Solve (x − 6)(x + 1)(x + 5) ≥ 0. Show a sign chart and write the answer in interval notation.",
+        "The zeros are −5, −1 and 6. Tests at −6, −2, 0 and 7 give −, +, − and +. Include all zeros to get [−5, −1] ∪ [6, ∞).",
         "Use a sign chart to solve (x + 2)(x − 1)²(x − 4) ≤ 0. Explain each endpoint.",
         "The zeros are −2, 1 and 4. The signs are +, −, −, +. The double root at 1 gives no sign change. Include the endpoints −2 and 4. The interior zero 1 also satisfies the inequality. The solution is [−2, 4].",
       ],
@@ -63566,6 +64188,8 @@
         "The rate is negative because the graph falls. The rate increases because the slope becomes less negative as the graph flattens. Consecutive unit changes are −5, −3, and −1. On (3, 5) the height is constant, so the rate is zero throughout. It neither increases nor decreases.",
       ],
       867: [
+        "Identify the leading term of p(x) = −7x⁴ + 2x³ − 9x + 5. State both end limits and explain how parity and sign determine them.",
+        "The leading term −7x⁴ has even degree and a negative coefficient. Both ends fall. As x → −∞, p(x) → −∞. As x → +∞, p(x) → −∞.",
         "For p(x) = 4x⁵ − x⁶ + 2x³ − 4x⁵ − 7, identify the leading term. Use it to describe both ends.",
         "The x⁵ terms cancel. The leading term is −x⁶. The degree is even and the leading coefficient is negative. As x tends to either −∞ or +∞, p(x) tends to −∞.",
       ],
@@ -63578,6 +64202,8 @@
         "The conjugate 1 − i is required. Counting both conjugates and the double root gives degree 4. One example is (x − 4)²[(x − 1)² + 1].",
       ],
       872: [
+        "Find each real zero of x²(x + 7)³(x² + 4) and give its multiplicity.",
+        "x² gives 0 twice. The cubic factor gives −7 three times. The last factor is always positive.",
         "Find every real zero of (2x − 1)³(x + 4)²(x² + 9). Give each multiplicity. Does the graph cross or touch the axis there?",
         "At 1/2 the multiplicity is 3, so the graph crosses. At −4 the multiplicity is 2, so it touches without crossing. The last factor has no real zeros.",
       ],
@@ -63586,6 +64212,8 @@
         "lim (x → −∞) p(x) = +∞ and lim (x → +∞) p(x) = −∞. Check the input direction at each end.",
       ],
       878: [
+        "Compare degrees and leading coefficients for (2x + 1)/(x² + 3), (8 − 6x²)/(3x² + 2) and (x² + 3x + 1)/(x + 2). Describe both tails and give each horizontal or slant asymptote.",
+        "The first has lower numerator degree, so both ends approach y = 0. Equal degrees give the second limit −6/3 = −2 at both ends. The third equals x + 1 − 1/(x + 2). Both ends approach y = x + 1, falling left and rising right.",
         "Compare the degrees and leading coefficients of each numerator and denominator. Describe the behavior at both ends. Give each horizontal or slant asymptote if one exists. A. (4x² + 1)/(2x³ − x + 5). B. (2 − 7x²)/(4x² + 9). C. (2x² − x + 4)/(x − 2). D. (−3x² + 1)/2.",
         "A has degrees 2 and 3 with leading coefficients 4 and 2. Both ends approach y = 0. B has degrees 2 and 2 with coefficients −7 and 4. Both ends approach y = −7/4. C has degrees 2 and 1 with coefficients 2 and 1. Dividing gives 2x + 3 + 10/(x − 2). The slant asymptote is y = 2x + 3. The left end tends to −∞ and the right end to +∞. D has degrees 2 and 0 with coefficients −3 and 2. The leading term is −3x²/2. Both ends tend to −∞. There is no horizontal or slant asymptote.",
       ],
@@ -63594,6 +64222,8 @@
         "The numerator factors as (x − 3)(x + 3). Only −3 is a zero. The denominator vanishes at 3, so 3 is excluded even after cancellation.",
       ],
       880: [
+        "Use a sign chart to solve (x − 5)(x + 1)/[(x + 1)(x − 2)] ≤ 0. Mark the excluded inputs and test every interval.",
+        "Exclude −1 and 2. The simplified ratio is (x − 5)/(x − 2). At −2, 0, 3 and 6 the signs are +, +, − and +. Include the zero 5. The solution is (2, 5].",
         "Use a sign chart to solve [(x − 1)(x + 3)] / [(x − 1)(x + 2)²] ≥ 0. Identify all zeros and excluded inputs. Explain where the sign changes.",
         "Exclude −2 and 1. Cancel x − 1 and keep 1 excluded. The denominator (x + 2)² is positive on both sides of −2. The only zero is −3. The signs on the intervals cut by −3, −2 and 1 are −, +, +, +. Include −3. The solution is [−3, −2) ∪ (−2, 1) ∪ (1, ∞).",
       ],
@@ -63606,6 +64236,8 @@
         "Use observed minus predicted. L gives 1, −1, −1, 1. The signs show a curved pattern. Q gives four zeros. It fits these observations exactly. This does not establish accuracy beyond the data.",
       ],
       899: [
+        "Let g(x) = 2x − 5 and f(u) = √(u + 1). Find f(g(x)) and its domain. Can x = 1 be used?",
+        "Substitute to obtain √(2x − 4). Require 2x − 4 ≥ 0, so x ≥ 2. At x = 1 the intermediate value is −3 and the radicand is −2. Exclude that input.",
         "A square has area A(t) = 20 − 4t square meters at time t ≥ 0 minutes, until its area reaches zero. Write its side length as a composition. Give the time domain and the length at t = 4.",
         "Use s(a) = √a and s(A(t)) = √(20 − 4t). The area must be nonnegative, so 0 ≤ t ≤ 5. At t = 4 the area is 4 m² and the length is 2 m.",
       ],
@@ -63620,8 +64252,12 @@
       911: [
         "A terminal ray meets the unit circle at (−√3/2, 1/2). Give the sine, cosine and tangent. Repeat for (0, −1).",
         "Use y, x and y/x. At the first point they are 1/2, −√3/2 and −√3/3. At the second they are −1, 0 and undefined because x is zero.",
+        "A ray meets the unit circle at (0, 1). Give its angle in [0, 2π) and its sine, cosine and tangent.",
+        "The angle is π/2. The y-coordinate gives sine 1 and the x-coordinate gives cosine 0. Tangent is undefined because 1/0 is undefined.",
       ],
       913: [
+        "Derive the unit circle point at π/3 by bisecting an equilateral triangle of side 2. Rotate the point half a turn. Give sine, cosine and tangent at 4π/3.",
+        "The half base is 1 and the altitude is √3. Divide by 2 to get (1/2, √3/2). A half turn gives (−1/2, −√3/2). Sine is −√3/2, cosine is −1/2 and tangent is √3.",
         "Use a 45° right triangle to derive the unit circle coordinates at π/4. Reflect to 3π/4. Give the exact sine, cosine and tangent there.",
         "Equal legs on a unit hypotenuse have length √2/2. Reflection in the y-axis gives (−√2/2, √2/2). Sine is √2/2, cosine is −√2/2 and tangent is −1.",
       ],
@@ -63636,18 +64272,24 @@
       927: [
         "A point moves on y = x² from (2, 4) to (−2, 4). Give parametric equations for 0 ≤ t ≤ 4 with constant horizontal velocity. Check the midpoint in time.",
         "Use x(t) = 2 − t and y(t) = (2 − t)². At t = 0, 2 and 4 the points are (2, 4), (0, 0) and (−2, 4). Horizontal velocity is −1.",
+        "For x = 2t + 1 and y = 5 − 3t, make a table at t = 0, 1, 2, 3. Draw the path on 0 ≤ t ≤ 3 and mark its direction.",
+        "The pairs are (1, 5), (3, 2), (5, −1), (7, −4). Each unit of time moves the point 2 right and 3 down. Draw the directed segment from (1, 5) to (7, −4).",
       ],
       928: [
         "A point follows x(t) = 3t − 2 and y(t) = 4t − t² for t ≥ 0. When does it first return to the x-axis after leaving it? Find the position and describe the crossing.",
         "Set y = t(4 − t) = 0. Exclude t = 0. At t = 4, x = 10. The point crosses at (10, 0) from above to below while moving right.",
       ],
       929: [
+        "For x(t) = 3t + 2 and y(t) = t² − 1 on [1, 5], find both average coordinate rates and the secant slope. Show each denominator.",
+        "The points are (5, 0) and (17, 24). Over 4 time units the horizontal rate is 12/4 = 3 and the vertical rate is 24/4 = 6. The slope is 24/12 = 2.",
         "For x(t) = (t − 2)² and y(t) = 3t − 1, find the average horizontal and vertical rates on [1, 3]. Give the secant slope if it exists. Repeat for [1, 2] and [2, 3]. Explain the change of direction.",
         "On [1, 3] the endpoints are (1, 2) and (1, 8). Divide the changes by 2. The rates are 0 and 3. The vertical secant has undefined slope. At t = 2 the position is (0, 5). The rates on [1, 2] are −1 and 3, so the slope is −3. On [2, 3] they are 1 and 3, so the slope is 3. Motion changes from up and left to up and right.",
       ],
       937: [
         "Can a 2 × 3 matrix multiply a 3 × 1 column on the right? State the result size. Multiply the matrix with rows (1, 2, −1) and (0, 3, 4) by the column (2, 1, −1). Can the same 2 × 3 matrix multiply a 2 × 1 column on the right? Explain.",
         "Both inner dimensions are 3. The product is 2 × 1. The entries are 2 + 2 + 1 = 5 and 0 + 3 − 4 = −1. A 2 × 1 column gives inner dimensions 3 and 2. The product is undefined.",
+        "A has one row (3, 1, −2). B has rows (1, 2), (4, −1), (0, 3). Find AB and decide if BA exists.",
+        "Inner dimensions 3 match. The single row of AB is (3 + 4, 6 − 1 − 6) = (7, −1). BA fails because 2 ≠ 1.",
       ],
       939: [
         "Matrix A has rows (2, 1) and (0, 1). Apply A to the column vectors (1, 0), (0, 1) and (−1, 3).",
@@ -63665,6 +64307,286 @@
       ],
     };
     const entryTasks = {
+      3: [
+        "Translate “seven less than twice n” into algebra. Write 7 − 2n in words.",
+        "Twice n is 2n. Seven less gives 2n − 7. The second expression means seven minus twice n.",
+      ],
+      15: [
+        "Solve x + 8 = −3, y − 5 = −9, −4p = 28 and q/6 = −2. Name the operation on both sides each time.",
+        "Subtract 8 to get x = −11. Add 5 to get y = −4. Divide by −4 to get p = −7. Multiply by 6 to get q = −12.",
+      ],
+      25: [
+        "Solve V = πr²h for h. What happens when r = 0?",
+        "For r ≠ 0, divide by πr² to get h = V/(πr²). At r = 0, any h works if V = 0. Otherwise no h works.",
+      ],
+      263: [
+        "Graph y ≥ 2x − 3 and y < 5 − x. Shade their common region. Test (1, 2).",
+        "Draw the rising line solid and the falling line dashed. Shade on or above the first and below the second, left of their intersection at x = 8/3. At x = 1, −1 ≤ 2 < 4.",
+      ],
+      292: [
+        "One fund grows 1% each month. Another grows 12.4% each year. Compare the annual growth rates with compounding.",
+        "The monthly plan has annual factor 1.01¹² ≈ 1.1268. Its growth of about 12.68% exceeds 12.4%.",
+      ],
+      398: [
+        "In Grade 9, 18 of 30 students ride a bus. In Grade 10, 20 of 50 do. Compare the bus percentages. Does bus use appear associated with grade in this sample?",
+        "Grade 9 has 18/30 = 60% and Grade 10 has 20/50 = 40%. The 20 percentage point difference suggests an association. Bus use is more common in Grade 9.",
+      ],
+      430: [
+        "Point B lies between A and C. If AC = 31 cm and AB = 12 cm, find BC.",
+        "AB + BC = AC. Thus BC = 31 − 12 = 19 cm.",
+      ],
+      438: [
+        "Find P on the segment from A(−4, 5) to B(11, −5) so that AP to PB is 2 to 3.",
+        "Move 2/5 of (15, −10) from A. Add (6, −4) to get P(2, 1).",
+      ],
+      449: [
+        "Two complementary angles measure (2x + 4)° and (x + 11)°. Find x and both measures.",
+        "Their sum is 90°, so 3x + 15 = 90. Then x = 25. The angles measure 54° and 36°.",
+      ],
+      458: [
+        "Build a unit cube model with a full 2 by 2 footprint. Front heights from left to right are 3, 1. Side heights from front to back are 1, 3. Give the stack heights in each row from left to right. Verify all views.",
+        "Use front row (1, 1) and back row (3, 1). All four positions are filled. Column maxima are 3, 1. Row maxima are 1, 3.",
+      ],
+      465: [
+        "Count the significant digits in 0.004070 kg. Explain which zeros count.",
+        "Ignore the leading zeros. Both the zero between 4 and 7 and the final decimal zero count. There are four significant digits.",
+      ],
+      473: [
+        "Every square is a rectangle. Every rectangle has equal diagonals. ABCD is a square. Use syllogism and detachment to state a conclusion about its diagonals.",
+        "Syllogism links the rules through rectangles. Every square has equal diagonals. Detachment gives AC = BD for ABCD.",
+      ],
+      477: [
+        "B lies between A and C. AB = BC and AC = 18. Finish the two-column proof that AB = 9. Give the missing reason for AB + BC = AC. Supply the next equation by substitution and the final reason.",
+        "Use segment addition. Substitute BC = AB and AC = 18 to obtain 2AB = 18. Divide both sides by 2 to get AB = 9.",
+      ],
+      490: [
+        "Reflect P(−5, 4) across x = 2. Find the image and check its distance from the line.",
+        "P is 7 units left of the line. Its image is 7 units right at (9, 4).",
+      ],
+      496: [
+        "Draw the segment from P(−3, 1) to Q(2, 4). Shift it down 5 units, then reflect across the y-axis. Graph both images and list the endpoints.",
+        "Subtract 5 from each y to get (−3, −4), (2, −1). Negate x to get (3, −4), (−2, −1). Join each endpoint pair.",
+      ],
+      500: [
+        "Translate by (3, −2), then reflect across the y-axis. The final point is (−8, 5). Find and check the original.",
+        "Undo the reflection to get (8, 5). Subtract (3, −2) to get (5, 7). Forward, (5, 7) → (8, 5) → (−8, 5).",
+      ],
+      505: [
+        "Plot A(−3, −1), B(3, −1), C(3, 1), D(−3, 1). Does rectangle ABCD have rotational symmetry? Give a turn less than 360° and justify it.",
+        "A 180° turn about the origin sends (x, y) to (−x, −y). It exchanges A with C and B with D. The rectangle maps onto itself.",
+      ],
+      510: [
+        "Given △ABC ≅ △LMN, BC = 5x − 3 and MN = 27. Find x.",
+        "BC corresponds to MN. Solve 5x − 3 = 27 to get x = 6.",
+      ],
+      512: [
+        "In triangles ABC and DEF, AB = DE and AC = DF. Name the included angles. Both measure 42°. State and justify the congruence in matching order.",
+        "The side pairs meet at A and D. Thus ∠BAC and ∠EDF are the equal included angles. Triangle ABC is congruent to triangle DEF by SAS.",
+      ],
+      516: [
+        "Segments AC and BD cross at M, the midpoint of AC. Also AB ∥ CD. Prove △AMB ≅ △CMD using two angle pairs and one side.",
+        "AM = CM by the midpoint definition. The angles at M are vertical. ∠BAM ≅ ∠DCM by alternate interior angles. The included sides give ASA.",
+      ],
+      517: [
+        "Triangles ABC and DEF are right at C and F. Given AC = DF and BC = EF, prove congruence. Which theorem applies?",
+        "Both pairs are corresponding legs because they meet at the right angles. Leg-Leg gives △ABC ≅ △DEF.",
+      ],
+      522: [
+        "Use coordinates A(−4, 1), B(6, 1) and C(1, 7). Prove triangle ABC is isosceles and state the equal sides.",
+        "AC² = 5² + 6² = 61 and BC² = (−5)² + 6² = 61. Equal positive lengths AC and BC prove the claim.",
+      ],
+      684: [
+        "Solve 8^(x − 1) = 16 by writing both sides with base 2.",
+        "The exponents satisfy 3(x − 1) = 4, so x = 7/3.",
+      ],
+      737: [
+        "A table pairs inputs −3, 1 and 5 with outputs 14, 8 and −2. Find the average rate on [−3, 5].",
+        "Use the endpoint changes. The rate is (−2 − 14)/(5 − (−3)) = −16/8 = −2.",
+      ],
+      758: [
+        "Graph y ≥ 3 − x². State whether (0, 4) belongs.",
+        "Draw the solid downward parabola with vertex (0, 3) through (±1, 2). Shade above. The point fits since 4 ≥ 3.",
+      ],
+      759: [
+        "Graph y = x² − x − 6. Use the graph to solve x² − x − 6 > 0. Explain the endpoint choices.",
+        "The upward parabola crosses at −2 and 3 since y = (x + 2)(x − 3). It lies above the axis for x < −2 or x > 3. Exclude both zeros.",
+      ],
+      761: [
+        "Find and verify every intersection of y = x² − 2 and y = x + 4.",
+        "Equating outputs gives x² − x − 6 = (x − 3)(x + 2) = 0. At x = 3 both outputs equal 7. At x = −2 both equal 2. The points are (3, 7) and (−2, 2).",
+      ],
+      762: [
+        "Solve y = x² + 2 and y = 10 − x². Check each intersection in both equations.",
+        "Set the outputs equal. Then 2x² = 8, so x = ±2. Both rules give 6 at each input. The points are (−2, 6) and (2, 6).",
+      ],
+      824: [
+        "Graph y = 8/x and y = x + 2 on the same axes. Solve 8/x = x + 2 by reading the intersections. Verify that each input is allowed.",
+        "The curves meet at (−4, −2) and (2, 4). Both inputs are nonzero. Check 8/(−4) = −2 and 8/2 = 4, matching the line. The solutions are −4 and 2.",
+      ],
+      856: [
+        "Connect (0, 1), (2, 6), (5, 6), (8, 3) in order with straight segments. Give open intervals of increase, decrease and constant value.",
+        "Heights rise on (0, 2), fall on (5, 8) and stay at 6 on (2, 5).",
+      ],
+      858: [
+        "A function has f(1) = 4, f(4) = 16 and f(10) = 34. Compare the average rates on [1, 4] and [4, 10].",
+        "The rates are (16 − 4)/3 = 4 and (34 − 16)/6 = 3. The first is greater.",
+      ],
+      865: [
+        "A quadratic has values 1, 7, 9, 7 at x = 0, 2, 4, 6. Compute consecutive average rates and second differences. Explain the graph’s concavity.",
+        "Divide the changes 6, 2, −2 by 2. The rates 3, 1, −1 decrease. The second differences of the outputs are −4 and −4, so the graph is concave down.",
+      ],
+      874: [
+        "For f(x) = (x − 3)²(2x + 1), identify the leading term and describe each end in words.",
+        "Multiply x² by 2x to get 2x³. The degree is odd and the leading coefficient is positive. The left end falls and the right end rises.",
+      ],
+      877: [
+        "For f(x) = −7x³ + 12x, give the leading term and both limits at infinity.",
+        "The odd leading term −7x³ gives lim f(x) = +∞ as x → −∞ and lim f(x) = −∞ as x → +∞.",
+      ],
+      881: [
+        "Factor (x² − 16)/(x² − 2x − 8). Classify every excluded input as a hole or a vertical asymptote.",
+        "The ratio is (x − 4)(x + 4)/[(x − 4)(x + 2)]. At x = 4 the common factor cancels, giving a hole at (4, 4/3). The remaining denominator gives a vertical asymptote at x = −2.",
+      ],
+      882: [
+        "Find the vertical asymptote and both one-sided limits of (x − 2)/(x − 2)².",
+        "Cancel one factor to get 1/(x − 2). At x = 2 the left limit is −∞ and the right limit is +∞.",
+      ],
+      885: [
+        "Factor (x² − 16)/(x² − x − 12). Give the original excluded inputs, hole, vertical asymptote and x-intercept.",
+        "The factors give (x − 4)(x + 4)/((x − 4)(x + 3)). Exclude 4 and −3. The reduced rule gives a hole at (4, 8/7), a vertical asymptote at x = −3 and an intercept at (−4, 0).",
+      ],
+      887: [
+        "Function f has domain [−2, 6) and range (1, 5]. Give the domain and range of g(x) = −2f(3 − x) + 4. Show which endpoints are excluded.",
+        "From −2 ≤ 3 − x < 6 obtain −3 < x ≤ 5. Outputs 5 and 1 map to −6 and 2. The domain is (−3, 5] and range [−6, 2). Exclude −3 and 2 in their respective intervals.",
+      ],
+      889: [
+        "For x = 0, 1, 2, 3 the outputs are 1, 4, 9, 16. Choose linear or quadratic. Plot residuals for y = 5x using the same inputs. Interpret.",
+        "First differences are 3, 5, 7. Second differences equal 2, so choose quadratic. Plot (0, 1), (1, −1), (2, −1), (3, 1). The bend indicates missing curvature.",
+      ],
+      890: [
+        "A tank has 40, 35, 30 and 25 L at hours 0, 1, 2 and 3. Select a regression on a TI-84. Predict hour 9 and judge the result.",
+        "The constant loss suggests LinReg. V(t) = 40 − 5t gives V(9) = −5 L. The line keeps falling after hour 8. An empty tank cannot hold a negative volume.",
+      ],
+      891: [
+        "An arithmetic sequence has terms 4 and 24 at indices 2 and 7. A geometric sequence has terms 5 and 40 at indices 2 and 5. Write each explicit rule using index n.",
+        "The difference is (24 − 4)/5 = 4, so a(n) = 4 + 4(n − 2). The ratio satisfies r³ = 40/5 = 8. Thus g(n) = 5·2^(n − 2).",
+      ],
+      892: [
+        "Classify 18, 12, 6, 0 and write an explicit rule starting at n = 1.",
+        "Differences equal −6. Ratios 2/3 and 1/2 differ. The arithmetic rule is aₙ = 18 − 6(n − 1).",
+      ],
+      894: [
+        "An arithmetic sequence has a₂ = 9 and a₅ = 21. Extend it to a linear function of real x and evaluate it at 2.5.",
+        "The slope is (21 − 9)/3 = 4. Use f(x) = 9 + 4(x − 2). Then f(2.5) = 11.",
+      ],
+      895: [
+        "For f(x) = 4·3ˣ, classify growth or decay and state the direction, domain, range and both end limits.",
+        "The base 3 exceeds 1, so the graph increases by exponential growth. Domain is all real x and range is (0, ∞). As x → −∞, f(x) → 0. As x → ∞, f(x) → ∞.",
+      ],
+      896: [
+        "Rewrite 3^(2x − 1) in the form a × b^x. Give the value at zero.",
+        "Use 3^(−1) × (3²)^x = (1/3) × 9^x. The value at zero is 1/3.",
+      ],
+      897: [
+        "At t = 0, 1, 2 the readings are 8, 14, 26. Subtract 2 and run exponential regression. Restore the offset and interpret the model.",
+        "Fit 6, 12, 24 to get 6 · 2ᵗ. The rule is 2 + 6 · 2ᵗ. The excess starts at 6 and doubles per step.",
+      ],
+      900: [
+        "Write H(x) = (5x − 4)³ as a composition of two nonconstant functions. Name the inner and outer rules and verify their order.",
+        "Choose inner g(x) = 5x − 4 and outer f(u) = u³. Then f(g(x)) = (5x − 4)³ = H(x).",
+      ],
+      903: [
+        "The table (1, 0), (2, 1), (4, 2) follows a logarithmic rule. Explain the pattern. Find both rules and verify both compositions.",
+        "Doubling adds 1. Use log₂ x and 2ˣ. Then log₂(2ˣ) = x for all real x and 2^(log₂ x) = x for x > 0.",
+      ],
+      907: [
+        "At times 1 and 4 hours the temperature is 8 and 14°C. Fit L(t) = a + b ln(t). Interpret a and b, including the change when time doubles.",
+        "At 1 hour a = 8. At 4 hours 14 = 8 + b ln 4, so b = 6/ln 4. The model starts this interval at 8°C and adds b degrees per unit of ln(t). Doubling time adds b ln 2 = 3°C.",
+      ],
+      909: [
+        "For y = 8·2ˣ, plot the transformed points (x, log₂ y) at x = 0, 1, 2. Find the slope and intercept. Recover the exponential rule from the line.",
+        "The points are (0, 3), (1, 4), (2, 5). The line is log₂ y = 3 + x with slope 1 and intercept 3. Exponentiating gives y = 2³·2ˣ = 8·2ˣ.",
+      ],
+      911: [
+        "Find sine, cosine and tangent at 5π/6 using the unit circle. Which sign comes from each coordinate?",
+        "The point is (−√3/2, 1/2). The y-coordinate gives sine 1/2 and the x-coordinate gives cosine −√3/2. Tangent is y/x = −√3/3.",
+      ],
+      912: [
+        "Convert (4, 2π/3) from polar to rectangular form. Recover the angle from the coordinates and give a negative-radius form.",
+        "Scale the unit vector to get (−2, 2√3). The ratio −√3 in quadrant II gives 2π/3. Use (−4, 5π/3).",
+      ],
+      914: [
+        "Use unit circle coordinates at quarter turns from 0 to 2π to sketch sine and cosine. Check both curves at π/3. Give the period and amplitude.",
+        "As the circle point turns from (1, 0), the heights are 0, 1, 0, −1, 0 and the horizontal coordinates are 1, 0, −1, 0, 1. Draw smooth sine and cosine curves through these values. At π/3 the point (1/2, √3/2) gives sine √3/2 and cosine 1/2. Both periods are 2π and amplitudes are 1.",
+      ],
+      915: [
+        "A sinusoid has consecutive peaks at (1, 9) and (7, 9). Its minimum is −1. Give the amplitude, midline, period and frequency.",
+        "The amplitude is (9 + 1)/2 = 5 and the midline is y = 4. The period is 7 − 1 = 6. Frequency is 1/6 cycle per input unit.",
+      ],
+      916: [
+        "A sinusoid has a peak of 9 at t = 0 and reaches its next trough 1 at t = 4. Write a model and list five quarter-cycle points.",
+        "The midline is 5, amplitude 4 and period 8. Use 5 + 4 cos(πt/4). Plot (0, 9), (2, 5), (4, 1), (6, 5), (8, 9).",
+      ],
+      917: [
+        "A wheel of radius 4 m has its center 7 m above ground. A seat starts at the bottom. One turn takes 20 s at constant speed. Model height against seconds. Check the initial direction and first return.",
+        "Use h(t) = 7 − 4 cos(πt/10). The midline is 7 m and amplitude is 4 m. It starts at 3 m and rises to 7 m by 5 s. At 20 s the height returns to 3 m.",
+      ],
+      918: [
+        "For y = 2 tan(4x), find the period and the asymptotes bounding the branch through the origin. Explain why they occur.",
+        "The period is π/4. At 4x = ±π/2 the cosine denominator vanishes. The bounding lines are x = ±π/8.",
+      ],
+      921: [
+        "Restrict sine to its principal branch. Exchange coordinates to sketch its inverse. Label endpoints and asymptotes.",
+        "Sine increases on [−π/2, π/2]. Swapping gives y = arcsin x rising from (−1, −π/2) through (0, 0) to (1, π/2). Both endpoints belong. No asymptotes occur.",
+      ],
+      922: [
+        "Give the vertical asymptotes and range of y = sec x. Solve sec x = −2 on [0, 2π).",
+        "Use 1/cos x. Zeros of cosine give asymptotes x = π/2 + kπ for integer k. The range is (−∞, −1] ∪ [1, ∞). Solve cos x = −1/2 to get 2π/3 and 4π/3.",
+      ],
+      923: [
+        "Given sin θ = 3/5 in quadrant II, use identities to find cos θ, sin(2θ) and cos(2θ).",
+        "Cosine is negative, so cos θ = −√(1 − 9/25) = −4/5. The double-angle formulas give sin(2θ) = 2(3/5)(−4/5) = −24/25 and cos(2θ) = 16/25 − 9/25 = 7/25.",
+      ],
+      925: [
+        "Sketch r = 3 sin(3θ) on [0, π]. Give the full petal count and check one negative radius.",
+        "Zeros occur every π/3. Odd 3 gives three petals, all traced here. The tips occur at θ = π/6, π/2 and 5π/6. At π/2, r = −3 places the tip at (0, −3) in direction 3π/2.",
+      ],
+      927: [
+        "For x = 3 − t and y = t², tabulate both coordinates at t = −2, −1, 0, 1, 2. Plot the points and sketch the curve with direction arrows.",
+        "Plot (5, 4), (4, 1), (3, 0), (2, 1), (1, 4) in order. Since t = 3 − x, the curve follows y = (3 − x)² from right to left.",
+      ],
+      930: [
+        "Write coordinate functions for the segment from (2, 7) at t = 1 to (8, 3) at t = 3. Then parametrize the unit circle’s first-quadrant arc from (1, 0) to (0, 1).",
+        "The segment has rates 3 and −2. Use (2 + 3(t − 1), 7 − 2(t − 1)) for 1 ≤ t ≤ 3. Use (cos t, sin t) for 0 ≤ t ≤ π/2. The arc goes counterclockwise.",
+      ],
+      931: [
+        "Sketch x² + y² = 16 using both branches. Test (2, 3). Explain how y changes as x increases from 0 to 4 on each branch.",
+        "Draw the circle centered at the origin with radius 4. The point fails since 4 + 9 = 13. In y = ±√(16 − x²), the upper branch falls from 4 to 0 and the lower rises from −4 to 0.",
+      ],
+      932: [
+        "Classify (x + 3)²/25 + (y − 2)²/9 = 1. Find the center, axis directions, lengths and vertices.",
+        "The sum gives an ellipse centered at (−3, 2). Semiaxes 5 and 3 give horizontal length 10 and vertical length 6. The major vertices are (−8, 2) and (2, 2).",
+      ],
+      933: [
+        "Parametrize x²/9 + y²/4 = 1 once counterclockwise starting at (3, 0). Verify the equation and interval.",
+        "Use x = 3 cos t, y = 2 sin t on [0, 2π]. The sum becomes cos²t + sin²t = 1. The point starts at (3, 0), moves up and returns after one turn.",
+      ],
+      936: [
+        "A cart has position r(t) = (4t − 1, 7 − t) in meters. Find its positions at 2 and 5 seconds and its displacement. Describe the directions.",
+        "The positions are (7, 5) and (19, 2). Subtract the initial position from the final one to get (12, −3) m. The cart moves 12 m right and 3 m down.",
+      ],
+      937: [
+        "A has rows (2, −1), (3, 4). B has rows (1, 5), (−2, 0). Check dimensions and give the rows of AB.",
+        "Inner dimensions are 2. The 2 × 2 product has rows (2 + 2, 10) and (3 − 8, 15), giving (4, 10) and (−5, 15).",
+      ],
+      938: [
+        "Matrix A has rows (3, 1) and (2, 1). Find its determinant and inverse. Verify the inverse and give the area spanned by its columns.",
+        "The determinant is 3 − 2 = 1, so the area is 1. The inverse has rows (1, −1) and (−2, 3). Multiplication gives rows (3 − 2, −3 + 3) and (2 − 2, −2 + 3), the identity.",
+      ],
+      941: [
+        "Each day 80% of riders in A stay in A and 30% in B switch to A. Everyone else goes to B. Use column order A, B. Build a matrix and predict tomorrow’s counts from (60, 40). Check the total.",
+        "The matrix rows are (0.8, 0.3) and (0.2, 0.7). Each column sums to 1. The next counts are (48 + 12, 12 + 28) = (60, 40). The total stays 100 and this distribution is steady.",
+      ],
       905: [
         "Solve 9ˣ = 27 and log₃(x − 1) + log₃(x + 1) = 1 separately. Check your answers.",
         "Equate powers of 3 to get 2x = 3, so x = 3/2. The logarithms require x > 1. Solve x² − 1 = 3. Reject −2. At 2 the arguments are 1 and 3, so the sum is 1.",
@@ -64404,6 +65326,286 @@
       ],
     };
     const confirmationTasks = {
+      3: [
+        "Write “four times the difference of nine and p” in symbols. Describe 9 − 4p in words.",
+        "Take the difference first to get 4(9 − p). The second expression means nine minus the product of four and p.",
+      ],
+      15: [
+        "Solve the four equations and explain how you keep each equality true. Use m + (−7) = 6, n − 11 = −2, −3r = −18 and s/8 = 5.",
+        "Operate on both sides. Add 7 for m = 13. Add 11 for n = 9. Divide by −3 for r = 6. Multiply by 8 for s = 40.",
+      ],
+      25: [
+        "Solve T = k(u − v) for v. State when there is no unique solution.",
+        "If k ≠ 0, divide by k to get u − v = T/k. Then v = u − T/k. If k = 0, every v works for T = 0 and none works for T ≠ 0.",
+      ],
+      263: [
+        "Graph y > x + 1 and y ≤ 3x − 5. Identify the shared region. Is their crossing included?",
+        "Draw the first line dashed and the second solid. Shade above the first and on or below the second for x > 3. The crossing (3, 4) fails 4 > 4.",
+      ],
+      292: [
+        "Plan A grows 9% every six months. Plan B grows 4.5% each quarter. Which grows faster over a year? Compare equivalent percentages.",
+        "Plan A grows by 1.09² − 1 = 18.81%. Plan B grows by 1.045⁴ − 1 ≈ 19.25%. Plan B grows faster.",
+      ],
+      398: [
+        "Of 40 morning orders, 14 include tea. Of 24 afternoon orders, 12 include tea. Compare the rates. Is tea ordering associated with time of day in this sample?",
+        "14/40 = 35% and 12/24 = 50%. Tea is 15 percentage points more common in afternoon orders. The different rates indicate an association.",
+      ],
+      430: [
+        "M lies between L and N. LM = 2x + 1, MN = x + 5 and LN = 24. Find x and both shorter lengths.",
+        "Add the parts to get 3x + 6 = 24. Then x = 6, LM = 13 and MN = 11. Their sum is 24.",
+      ],
+      438: [
+        "Find T between R(−7, −3) and S(14, 11) if RT to TS is 5 to 2.",
+        "RT is 5/7 of RS. Add (15, 10) to R to get T(8, 7).",
+      ],
+      449: [
+        "Two supplementary angles measure (4n − 5)° and (2n + 11)°. Find n and both angles.",
+        "Their sum gives 6n + 6 = 180. Thus n = 29. The angles measure 111° and 69°.",
+      ],
+      458: [
+        "A top view shows two squares in front and only the left square behind. Front heights are 3, 2 from left to right. Side heights are 2, 3 from front to back. Test the proposed rows (3, 2) and (1, 0). Give one correction to the unit cube model if needed.",
+        "The proposed side heights are 3, 1. Use front row (1, 2) or (2, 2) with back row (3, 0). The back right stays empty. Front heights are 3, 2 and side heights are 2, 3.",
+      ],
+      465: [
+        "A scale displays 0.0900 g. Count the significant digits and justify the count.",
+        "The zeros before 9 are placeholders. Both zeros after 9 count, giving three significant digits.",
+      ],
+      473: [
+        "All equilateral triangles are equiangular. Each angle in an equiangular triangle measures 60°. Triangle PQR is equilateral. State the general implication and use it to find ∠Q.",
+        "Syllogism gives 60° angles for all equilateral triangles. Detachment applies this rule to PQR, so ∠Q measures 60°.",
+      ],
+      477: [
+        "Complete a two-column proof. Given PQ = RS and RS = TU, row 2 states PQ = TU with no reason. Row 3 uses addition of VW on both sides. Supply its statement. Give the final reason for TU + VW = PQ + VW.",
+        "Row 2 uses the transitive property of equality. Row 3 gives PQ + VW = TU + VW. The symmetric property of equality reverses the two sides.",
+      ],
+      490: [
+        "Reflect (4, −8) in x = −3. Verify the midpoint lies on the mirror.",
+        "The new x is 2(−3) − 4 = −10. The image is (−10, −8). The midpoint is (−3, −8).",
+      ],
+      496: [
+        "Plot the segment with ends (−2, 3) and (0, 6). Reflect it over y = x, then translate by (1, 1). Draw both images and give their endpoints.",
+        "Swap coordinates to get (3, −2) and (6, 0). Add 1 to both coordinates to get (4, −1) and (7, 1). Connect each pair.",
+      ],
+      500: [
+        "Reflect across y = x, then rotate 180° about the origin. The image is (7, −2). Find the source point and verify.",
+        "Undo the rotation to get (−7, 2). Swap coordinates to get (2, −7). Forward, (2, −7) → (−7, 2) → (7, −2).",
+      ],
+      505: [
+        "A regular hexagon has consecutive vertices P, Q, R, S, T, U. Find the smallest positive turn about its center that maps it onto itself. Explain where the vertices go.",
+        "The equal central angles measure 360°/6 = 60°. Turn toward the next vertex. Each vertex reaches its neighbor, including U reaching P. A smaller turn reaches no other vertex.",
+      ],
+      510: [
+        "Given △DEF ≅ △KJL, DF = 3a + 2 and KL = 5a − 10. Find the length of DF.",
+        "The first and third vertices match. Solve 3a + 2 = 5a − 10 to get a = 6. Thus DF = 20.",
+      ],
+      512: [
+        "In triangles HJK and NMP, HJ = NM and JK = MP. A student gives ∠JHK ≅ ∠MNP for SAS. Does that justify SAS? Name the angle pair needed and the resulting congruence.",
+        "No. The given angles are at H and N. The matched sides meet at J and M. If ∠HJK ≅ ∠NMP, then triangle HJK is congruent to triangle NMP by SAS.",
+      ],
+      516: [
+        "In parallelogram ABCD, draw diagonal AC. Use both pairs of parallel sides to prove △ABC ≅ △CDA with two angles and a side.",
+        "AB ∥ CD gives ∠BAC ≅ ∠DCA. BC ∥ AD gives ∠BCA ≅ ∠DAC. Both use alternate interior angles. AC is the shared included side, so ASA applies.",
+      ],
+      517: [
+        "Triangle MNP is right at M and triangle STU is right at S. NP = TU and MP = SU. Prove the triangles congruent and name the theorem.",
+        "NP and TU lie opposite the right angles. MP and SU are corresponding legs. Hypotenuse-Leg gives △MNP ≅ △STU.",
+      ],
+      522: [
+        "Prove that the triangle with vertices S(1, 2), T(5, 4) and U(−2, 8) has a right angle at S. Use a coordinate argument.",
+        "The slope of ST is 2/4 = 1/2. The slope of SU is 6/(−3) = −2. The slopes have product −1, so ST and SU are perpendicular at S.",
+      ],
+      684: [
+        "Find x if 25^(x + 2) = 1/125. Show the common base.",
+        "Rewrite as powers of 5. Then 2x + 4 = −3 and x = −7/2.",
+      ],
+      737: [
+        "A time table gives depths of 9.5, 8 and 6 meters at 1, 4 and 9 hours. Find the average rate of depth change on [1, 4].",
+        "Use (8 − 9.5)/(4 − 1) = −1.5/3 = −0.5 meter per hour.",
+      ],
+      758: [
+        "Plot y ≤ 2 − (x + 1)². Check (0, 0) and indicate boundary inclusion.",
+        "Draw a solid downward parabola through (−2, 1), (−1, 2), (0, 1). Shade below since 0 ≤ 1.",
+      ],
+      759: [
+        "Solve x² + 6x + 9 ≤ 0 by graphing the left side. Describe how the graph meets the axis and give the solution set.",
+        "The graph y = (x + 3)² opens up and touches the axis at (−3, 0). It never falls below zero. Equality is allowed, so the only solution is x = −3.",
+      ],
+      761: [
+        "Solve the system x + y = 8 and y = 10 − x². Check both equations at each solution.",
+        "Use y = 8 − x to obtain x² − x − 2 = 0. The solutions are (2, 6) and (−1, 9). Check 2 + 6 = 8 and 10 − 4 = 6. Also −1 + 9 = 8 and 10 − 1 = 9.",
+      ],
+      762: [
+        "Solve the system y = (x + 2)² − 3 and y = 5 − (x + 2)². Check all solutions.",
+        "Equating outputs gives (x + 2)² = 4. Thus x = −4 or 0. Both formulas give 1 for either input, so the solutions are (−4, 1) and (0, 1).",
+      ],
+      824: [
+        "Plot y = 3/(x + 1) and y = 1.5. Solve the equation where the graphs meet. Check the input against the denominator.",
+        "The horizontal line meets the right branch at (1, 1.5). At x = 1 the denominator is 2, and 3/2 = 1.5. The other branch has negative outputs, so x = 1 is the only solution.",
+      ],
+      856: [
+        "Plot and connect (−4, 2), (−1, 5), (1, 0), (3, 0), (7, 4) with straight segments. List the open intervals of increase, decrease and constant value.",
+        "Slopes are positive on (−4, −1) and (3, 7), negative on (−1, 1) and zero on (1, 3).",
+      ],
+      858: [
+        "At minutes 0, 2 and 7, a tank holds 60, 50 and 35 L. Compare the signed average volume rates on the two intervals. Which is greater?",
+        "The rates are −10/2 = −5 L/min and −15/5 = −3 L/min. The later rate is greater because −3 > −5.",
+      ],
+      865: [
+        "A quadratic has outputs −10, 5, 14, 17 at inputs −3, 0, 3, 6. Use average rates and second differences to explain how the graph bends even as it rises.",
+        "The rises are 15, 9, 3 over widths of 3. Rates 5, 3, 1 decrease. Both second differences of the outputs are −6. The graph rises and is concave down.",
+      ],
+      874: [
+        "Describe the left and right ends of p(x) = (3 − x³)² − 8x⁵. Justify them using the leading term.",
+        "Squaring −x³ gives x⁶, which dominates −8x⁵. With even degree and a positive leading coefficient, both ends rise.",
+      ],
+      877: [
+        "Give the leading term and two end limits of p(x) = 2x²(x − 3)³.",
+        "The leading term is 2x⁵. lim p(x) = −∞ as x → −∞ and lim p(x) = +∞ as x → +∞.",
+      ],
+      881: [
+        "Factor (x² − 1)/(x³ − x²). Identify the vertical asymptotes and any removable gap. Justify both classifications.",
+        "Factor to get (x − 1)(x + 1)/[x²(x − 1)]. The remaining denominator x² gives a vertical asymptote at x = 0. Excluding the canceled input gives a hole at (1, 2).",
+      ],
+      882: [
+        "For (x − 1)/((x − 1)²(x + 2)), locate both vertical asymptotes and give the limits on each side.",
+        "Simplify to 1/((x − 1)(x + 2)). At −2 the signs change from positive to negative, giving +∞ then −∞. At 1 the limits are −∞ then +∞.",
+      ],
+      885: [
+        "Use factors to find the graph features of (x² + x − 6)/(x² − 4). State all excluded inputs, the hole, the vertical asymptote and the zero.",
+        "Write (x + 3)(x − 2)/((x − 2)(x + 2)). Exclude ±2. The reduced rule (x + 3)/(x + 2) gives a hole at (2, 5/4), an asymptote at x = −2 and a zero at −3.",
+      ],
+      887: [
+        "A function f has domain [1, 7) and range [0, 9]. Find the domain and range of k(x) = 5 − f(−2(x − 1))/3. Explain the endpoint order.",
+        "Solve 1 ≤ −2(x − 1) < 7 to get (−5/2, 1/2]. Larger original outputs give smaller new outputs. The endpoints 0 and 9 become 5 and 2. The range is [2, 5].",
+      ],
+      889: [
+        "Inputs 1, 2, 3, 4 give outputs 12, 7, 4, 3. Use differences to choose a model. Plot residuals for y = 15 − 3x. Interpret.",
+        "Differences −5, −3, −1 give constant second differences of 2. Choose quadratic. Plot (1, 0), (2, −2), (3, −2), (4, 0). The middle overestimates show curvature.",
+      ],
+      890: [
+        "A seedling measures 11, 12, 15 and 20 cm at weeks 0, 1, 2 and 3. Choose a regression on a TI-84. Estimate week 5 and explain the risk of long-term use.",
+        "The differences 1, 3, 5 suggest QuadReg. The fit h(t) = t² + 11 predicts 36 cm at week 5. This is extrapolation. Growth cannot accelerate forever as the model predicts.",
+      ],
+      891: [
+        "Write explicit rules for an arithmetic sequence with a₄ = −8 and a₈ = 2, and a geometric sequence with g₁ = 64 and g₄ = 8. Check the later terms.",
+        "The difference is 10/4 = 5/2, so a(n) = −8 + (5/2)(n − 4). The ratio is the cube root of 8/64, so g(n) = 64(1/2)^(n − 1). The later values are −8 + 10 = 2 and 64/8 = 8.",
+      ],
+      892: [
+        "At n = 1, 2, 3, 4 a sequence gives 16, −8, 4, −2. Choose the pattern and write its formula.",
+        "Differences change sign. The constant ratio is −1/2. Use aₙ = 16(−1/2)^(n − 1).",
+      ],
+      894: [
+        "The sequence is aₙ = 72(1/9)^(n − 2). Write an exponential function on the real numbers matching it and verify its value at x = 2.5.",
+        "Replace n by x to give f(x) = 72(1/9)^(x − 2). Since √(1/9) = 1/3, f(2.5) = 24.",
+      ],
+      895: [
+        "Analyze h(x) = 7(2/3)ˣ. State its growth or decay, direction, domain, range and limits at both ends.",
+        "The base lies between 0 and 1, so the positive outputs decay as x increases. Domain is all real x and range is (0, ∞). As x → −∞, h(x) → ∞. As x → ∞, h(x) → 0.",
+      ],
+      896: [
+        "Rewrite 2 × 7^(x + 1) first as a × b^x and then with base e. Check the initial value.",
+        "Extract 7 to get 14 × 7^x = 14e^(x ln 7). Both forms give 14 at x = 0.",
+      ],
+      897: [
+        "At t = 1, 2, 3 the outputs are 10, 22, 58. Remove the offset 4. Use the first two points to model growth. Check by exponential regression and interpret.",
+        "Excesses 6, 18, 54 triple. At zero the excess is 6/3 = 2. Regression confirms y = 4 + 2 · 3ᵗ after restoring the baseline.",
+      ],
+      900: [
+        "Choose an inner function and an outer function for q(x) = 6/(x² + 2). Neither may be the identity. Verify by substitution.",
+        "Let the inner function be g(x) = x² + 2 and the outer function be f(u) = 6/u. Then f(g(x)) = 6/(x² + 2). The inner output is always positive.",
+      ],
+      903: [
+        "From (1, 0), (4, 1), (16, 2), identify the input and output pattern. Write a log model. Verify its inverse in both orders.",
+        "Multiplying inputs by 4 adds 1 to outputs. Use log₄ x and 4ˣ. For real x, log₄(4ˣ) = x. For positive x, 4^(log₄ x) = x.",
+      ],
+      907: [
+        "At hours 1, 2 and 4, lengths are 3, 6 and 7 cm. Use TI-84 LnReg and compare it with the logarithmic model through the endpoints. Interpret each coefficient.",
+        "LnReg gives L(t) ≈ 3.333 + 2.885 ln t. The endpoint fit is 3 + (4/ln 4) ln t. Both add about 2.885 cm when time scales by e. At hour 1 they predict 3.333 and 3 cm. Regression uses all three measurements.",
+      ],
+      909: [
+        "A plot of (x, log₃ y) is linear through (1, 4) and (4, 10). Find the slope, intercept and exponential rule. Check the point at x = 1.",
+        "The slope is (10 − 4)/3 = 2. The intercept is 4 − 2 = 2. Thus log₃ y = 2 + 2x and y = 9·9ˣ. At x = 1, y = 81 and log₃ 81 = 4.",
+      ],
+      911: [
+        "At 5π/4 radians, use the unit circle to evaluate sine, cosine and tangent.",
+        "The third-quadrant point is (−√2/2, −√2/2). Sine and cosine are both −√2/2. Tangent is y/x = 1.",
+      ],
+      912: [
+        "Convert (−8, π/4) to Cartesian coordinates. Find a positive radius and two equivalent angles.",
+        "Both coordinates are −8√2/2 = −4√2. The distance is 8. The point lies in quadrant III at 5π/4 or 13π/4.",
+      ],
+      914: [
+        "Construct both parent graphs from π/2 to 5π/2. Use the circle coordinates every quarter turn. Mark the minimum of each curve and check both at 7π/6.",
+        "Plot the heights 1, 0, −1, 0, 1 for sine and horizontal values 0, −1, 0, 1, 0 for cosine. Draw smooth curves. Sine reaches −1 at 3π/2 and cosine reaches −1 at π. At 7π/6 the point (−√3/2, −1/2) gives sine −1/2 and cosine −√3/2.",
+      ],
+      915: [
+        "A repeating triangular wave joins (0, 2), (2, 10) and (4, 2) with straight lines each cycle. Find the midline, amplitude, period and frequency. Is it sinusoidal?",
+        "The midline is y = 6 and half the height difference is 4. The period is 4 and frequency is 1/4 cycle per unit. Sharp corners rule out a sinusoid.",
+      ],
+      916: [
+        "A sinusoid reaches a minimum of −2 at t = 1 and the next maximum of 10 at t = 6. Give its rule and five quarter-cycle points.",
+        "Midline 4, amplitude 6 and period 10 give 4 − 6 cos(π(t − 1)/5). Use (1, −2), (3.5, 4), (6, 10), (8.5, 4), (11, −2).",
+      ],
+      917: [
+        "A sensor records heights of 13, 8, 3, 8, 13 cm at times 0, 2, 4, 6, 8 seconds. Use sinusoidal regression with a period of 8 seconds. Interpret its parameters and check the initial direction and repeat.",
+        "The midline is 8 cm, amplitude is 5 cm and angular frequency is 2π/8 = π/4. Fit a + b cos(πt/4) + c sin(πt/4). The coefficients a = 8, b = 5 and c = 0 give zero error at all five times. Accept equivalent forms. It falls from 13 to 8 cm and returns to 13 cm at 8 seconds.",
+      ],
+      918: [
+        "Use symmetry to simplify tan(−x/2). Give the period and the two vertical asymptotes nearest x = 0.",
+        "Odd symmetry gives −tan(x/2). The period is π/(1/2) = 2π. Cosine vanishes at x/2 = ±π/2, so the lines are x = ±π.",
+      ],
+      921: [
+        "Use the central tangent branch to construct the inverse graph. State the restriction, three swapped points and limiting lines.",
+        "Tangent increases on (−π/2, π/2). Swapping gives y = arctan x through (−1, −π/4), (0, 0), (1, π/4). The horizontal asymptotes y = ±π/2 are excluded.",
+      ],
+      922: [
+        "Write cot x as a quotient. Give its vertical asymptotes and range. Solve cot x = −1 on [0, 2π).",
+        "Use cos x/sin x. The denominator vanishes at x = kπ for integer k. The range is all real numbers. Cosine and sine have opposite signs and equal magnitudes at 3π/4 and 7π/4.",
+      ],
+      923: [
+        "If cos t = 12/13 in quadrant IV, use identities to find sin t, cos(2t) and cos(t − π/2).",
+        "Use sin²t = 1 − 144/169 and the quadrant to get sin t = −5/13. Then cos(2t) = 2(144/169) − 1 = 119/169. Expand the difference to get cos t × 0 + sin t × 1 = −5/13.",
+      ],
+      925: [
+        "Sketch the limaçon r = 1 + 2 sin θ over one turn. Which interval traces the inner loop? Mark the pole crossings and a negative radius.",
+        "Plot (1, 0), (0, 3), (−1, 0) in rectangular coordinates. The radius vanishes at 7π/6 and 11π/6. Between them it is negative. At 3π/2 it gives (0, 1) on the inner loop.",
+      ],
+      927: [
+        "Plot the path x = 2 cos t, y = −3 sin t for 0 ≤ t ≤ 2π. Tabulate both coordinates every π/2. Mark the tracing direction.",
+        "The points in order are (2, 0), (0, −3), (−2, 0), (0, 3), (2, 0). Draw a smooth ellipse. It moves down from the right endpoint and traces clockwise.",
+      ],
+      930: [
+        "Give a parametrization of the upper semicircle from (−3, 1) to (7, 1) with these points as diameter endpoints. State the direction and interval.",
+        "The center is (2, 1) and radius 5. Use (2 − 5 cos t, 1 + 5 sin t) for 0 ≤ t ≤ π. It travels clockwise from (−3, 1) through (2, 6) to (7, 1).",
+      ],
+      931: [
+        "Sketch x²/9 + y²/4 = 1. Check (0, 2). Find the branches and describe their changes as x moves from −3 to 0.",
+        "The ellipse meets the axes at (±3, 0) and (0, ±2). At (0, 2), 0 + 4/4 = 1. For y = ±2√(1 − x²/9), the upper branch rises from 0 to 2 and the lower falls from 0 to −2.",
+      ],
+      932: [
+        "Classify (y + 5)² = −12(x − 4). Give the vertex, axis and opening direction.",
+        "Only y is squared, so this is a parabola with vertex (4, −5) and axis y = −5. The negative coefficient makes it open left.",
+      ],
+      933: [
+        "Trace (x + 3)²/4 + (y − 1)²/25 = 1 clockwise once from its rightmost point. Give equations, interval and a substitution check.",
+        "Use x = −3 + 2 cos t, y = 1 − 5 sin t on [0, 2π]. The sum is cos²t + sin²t = 1. Starting at (−1, 1), the point moves down and completes one turn.",
+      ],
+      936: [
+        "For r(t) = (6 − 3t, t² − 4t) meters, compare the positions at 1 and 3 seconds. Find displacement. Did the particle stay at one height? Check at 2 seconds.",
+        "The positions are (3, −3) and (−3, −3). Displacement is (−6, 0) m. At 2 seconds the position is (0, −4), so the particle dipped before returning to its earlier height.",
+      ],
+      937: [
+        "A has one column (2, −3)ᵀ and B has one row (4, −1). Compute AB and BA. Give each size.",
+        "For AB the inner dimensions are 1. The 2 × 2 rows are (8, −2) and (−12, 3). For BA the inner dimensions are 2. The 1 × 1 entry is 8 + 3 = 11.",
+      ],
+      938: [
+        "For a matrix with rows (1, 3) and (2, 2), find its determinant, area of the column parallelogram and inverse if possible. Check the product.",
+        "The determinant is 2 − 6 = −4, so the area is 4. The inverse has rows (−1/2, 3/4) and (1/2, −1/4). The product has rows (−1/2 + 3/2, 3/4 − 3/4) and (−1 + 1, 6/4 − 2/4), the identity.",
+      ],
+      941: [
+        "Each turn 40% in state P move to Q and 20% in Q move to P. Others stay. Build a transition matrix for a column ordered P, Q. Starting from (50%, 50%), find the next two distributions.",
+        "The rows are (0.6, 0.2) and (0.4, 0.8). Both columns sum to 1. First get (0.4, 0.6). Then get (0.24 + 0.12, 0.16 + 0.48) = (0.36, 0.64), or 36% in P and 64% in Q.",
+      ],
       4: [
         "For a = −3 and b = 4, find 2a² − (a + b)³. Show how you use each value.",
         "Substitute before taking powers. The result is 2(−3)² − (−3 + 4)³ = 2(9) − 1 = 17.",
@@ -67706,7 +68908,7 @@
         tabs[mode] +
         "</h2>" +
         (prerequisites
-          ? "<p>The candidate has 125 prerequisites for 108 target skills. The report also offers 48 optional support checks and 13 optional method checks. Use a method check only if it matches the student’s work. A draft needs review. Weight 0.5 marks a weaker link. A lesson can cover only part of a skill. No link here can block a student or grant credit.</p>"
+          ? "<p>The candidate has 125 prerequisites for 108 target skills. The report covers 197 optional supports and 13 AP method checks. Two methods also appear as supports. Use a method check only if it matches the student’s work. A draft needs review. Weight 0.5 marks a weaker link. A lesson can cover only part of a skill. No link here can block a student or grant credit.</p>"
           : "") +
         (shared
           ? "<p>Check the same operation in each course. A direct placement describes the lesson. A supporting step, reverse operation or partial task cannot establish the full skill. Start with Direct entry. If a step fails, check it separately before using Return to the target. Give Independent confirmation without help.</p>"
@@ -67780,15 +68982,13 @@
                   " → " +
                   n +
                   " · " +
-                  (status === "method"
-                    ? "Optional method"
-                    : (status === "draft" ? "Draft" : "Reviewed") +
-                      (weight === null ? " · Optional support" : " · Weight " + weight)) +
+                  relationLabel(from, Number(n), weight, status) +
+                  (weight === null ? "" : " · Weight " + weight) +
                   " · " +
                   esc(lessons(from)) +
                   " · " +
                   esc(
-                    methodChecks.find(([b, t]) => b === from && t === Number(n))?.[3] ||
+                    supportNote(from, Number(n)) ||
                       row["Cross-course credit check"] ||
                       skill(from)["Diagnostic check"] ||
                       "Check the ratio and a vertical ray.",
@@ -67800,10 +69000,13 @@
                       (alternate ? " or " + esc(alternate) : "") +
                       ". "
                     : "") +
-                  (targets.includes(from)
+                  (targets.includes(from) && !returnTargets.includes(String(from))
                     ? ' <button data-earlier="' +
                       from +
-                      '">Check earlier steps for ' +
+                      '">' +
+                      (weight === null && status !== "method"
+                        ? "Check related steps for "
+                        : "Check earlier steps for ") +
                       from +
                       "</button>"
                     : "") +
@@ -67827,10 +69030,7 @@
                   '">Next target ' +
                   to +
                   " · " +
-                  (status === "method"
-                    ? "Optional method"
-                    : (status === "draft" ? "Draft" : "Reviewed") +
-                      (weight === null ? " · Optional support" : "")) +
+                  relationLabel(Number(n), to, weight, status) +
                   " · " +
                   esc(lessons(to)) +
                   " · " +
@@ -67844,7 +69044,7 @@
         }
         function item(id) {
           const [prompt, answer] =
-            shared && sharedTasks[n]
+            (shared || (prerequisites && id === "retry")) && sharedTasks[n]
               ? sharedTasks[n][entry ? 0 : confirm ? 2 : 1]
               : entry
                 ? entryTasks[n]
@@ -69552,8 +70752,8 @@
         if (sheets.length)
           list.insertAdjacentHTML(
             "afterbegin",
-            '<section class="panel"><h4>Check earlier skills and shared work</h4>' +
-              "<p>These tasks have a missed step on the latest attempt in the current period. Check the student's work to find the step. A score alone cannot identify a weak skill.</p>" +
+            '<section class="panel"><h4>Check related skills and shared work</h4>' +
+              "<p>The latest attempt in this period received less than full credit. Check the student's work to find the step. A score alone cannot identify a weak skill.</p>" +
               "<p>Each link opens a worksheet in a new tab. Check the link status. Choose the question that matches the method. An optional check cannot establish a prerequisite. Use the return task after review. This leaves all decisions unchanged.</p><ul>" +
               sheets.join("") +
               "</ul></section>",

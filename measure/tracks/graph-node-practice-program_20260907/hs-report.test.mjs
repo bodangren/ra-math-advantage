@@ -263,6 +263,58 @@ test("isolate each component before returning to the target", async (t) => {
   assert.equal(await page.locator("[data-check]").count(), 2);
 });
 
+test("offer each graph support once with its review status and no placement weight", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  const result = await page.evaluate(() => {
+    const expected = [];
+    for (const target of db.skills) {
+      for (const status of ["Draft", "Reviewed"]) {
+        for (const id of target[status + " skill support"].split(" | ").filter(Boolean)) {
+          const from = db.skills.findIndex((s) => s["Skill ID"] === id) + 1;
+          expected.push([from, Number(target["Review row"]), null, status.toLowerCase()]);
+        }
+      }
+    }
+    const notes = supportLinks.map(([s, d]) => supportNote(s, d));
+    if (notes.some((note) => !note || note.length < 18 || note.endsWith(" undefined")))
+      throw Error("Missing support advice");
+    return {
+      warnings: notes.filter((note) => note.includes("introduces this skill later")).length,
+      expected: expected.sort(),
+      actual: supportLinks.slice().sort(),
+      pairs: checkLinks.map(([a, b]) => a + ">" + b),
+    };
+  });
+  assert.equal(result.warnings, 15);
+  assert.equal(result.expected.length, 197);
+  assert.equal(result.actual.length, 197);
+  assert.deepEqual(result.actual, result.expected);
+  assert.equal(result.pairs.length, 333);
+  assert.equal(new Set(result.pairs).size, 333);
+  await page.getByRole("button", { name: "Skills", exact: true }).click();
+  await page.fill("#search", "801");
+  await page.locator("#list summary").click();
+  assert.match(await page.innerText("#list"), /introduces this skill later.*inverse argument/);
+  await page.getByRole("button", { name: "Check optional skills", exact: true }).click({ timeout: 1800 });
+  assert.equal(await page.inputValue("#target"), "801");
+  await page.getByRole("button", { name: "Prerequisites", exact: true }).click();
+  for (const [from, target, expected] of [
+    ["903", "801", /introduces this skill later.*inverse argument/],
+    ["803", "905", /Draft · Optional support · Optional method/],
+    ["583", "934", /Reviewed · Optional support · Optional method/],
+  ]) {
+    await page.selectOption("#target", target);
+    await page.selectOption("#component", from);
+    const advice = await page.innerText("#relation");
+    assert.match(advice, expected);
+    assert.doesNotMatch(advice, /Weight/);
+    assert.equal(await page.locator("[data-check]").count(), 1);
+  }
+});
+
 test("show the candidate prerequisite and a separate return task without granting credit", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
@@ -272,7 +324,7 @@ test("show the candidate prerequisite and a separate return task without grantin
   assert.equal(await tab.count(), 1);
   await tab.click();
   const ids = await page.locator("#target option").evaluateAll((opts) => opts.map((o) => o.value));
-  assert.equal(new Set(ids).size, 157);
+  assert.equal(new Set(ids).size, 247);
   let method = 0,
     support = 0,
     draft = 0,
@@ -287,9 +339,9 @@ test("show the candidate prerequisite and a separate return task without grantin
       .evaluateAll((items) => items.map((el) => el.dataset.check));
     assert.ok(earlier.length && !earlier.includes(id));
     if (id === "755") assert.deepEqual(earlier, ["708", "750"]);
-    if (id === "710") assert.deepEqual(earlier, ["706", "708"]);
+    if (id === "710") assert.deepEqual(earlier, ["705", "706", "708"]);
     if (id === "711") assert.deepEqual(earlier, ["708"]);
-    if (id === "919") assert.deepEqual(earlier, ["942"]);
+    if (id === "919") assert.deepEqual(earlier, ["841", "942"]);
     if (id === "940") assert.deepEqual(earlier, ["939"]);
     for (const check of earlier) {
       await page.selectOption("#component", check);
@@ -297,12 +349,16 @@ test("show the candidate prerequisite and a separate return task without grantin
       const text = await page.locator("#relation").innerText();
       if (/Optional method/.test(text)) {
         method++;
-        assert.doesNotMatch(text, /Weight|Draft|Reviewed/);
+        assert.doesNotMatch(text, /Weight/);
         assert.ok(["905", "906", "934", "935"].includes(id));
-      } else if (/Optional support/.test(text)) {
+        if (!/Optional support/.test(text)) assert.doesNotMatch(text, /Draft|Reviewed/);
+      }
+      if (/Optional support/.test(text)) {
         support++;
         assert.doesNotMatch(text, /Weight/);
-        assert.match(text, /Draft/);
+        assert.match(text, /Draft|Reviewed/);
+      } else if (/Optional method/.test(text)) {
+        assert.doesNotMatch(text, /Weight/);
       } else if (/Draft/.test(text)) draft++;
       else {
         assert.match(text, /Reviewed/);
@@ -323,11 +379,11 @@ test("show the candidate prerequisite and a separate return task without grantin
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     }
   }
-  assert.deepEqual([draft, reviewed, soft, support], [98, 27, 4, 48]);
+  assert.deepEqual([draft, reviewed, soft, support], [98, 27, 4, 197]);
   assert.match(questions.get("935"), /v − u.*2u.*dot product/);
   assert.equal(method, 13);
-  assert.equal(questions.size, 126);
-  assert.equal(returns.size, 157);
+  assert.equal(questions.size, 214);
+  assert.equal(returns.size, 247);
   for (const q of questions.values()) assert.ok(!returns.has(q));
   await page.selectOption("#target", "710");
   assert.match(await page.locator("#targetName").innerText(), /IM2 12.5 · IM3 1.5/);
@@ -356,12 +412,13 @@ test("show the candidate prerequisite and a separate return task without grantin
   await page.selectOption("#target", "940");
   await page.getByRole("button", { name: "Check earlier steps for 939" }).click();
   assert.equal(await page.locator("#target").inputValue(), "939");
-  assert.equal(await page.locator("[data-check]").getAttribute("data-check"), "937");
+  assert.deepEqual(await page.locator("[data-check]").evaluateAll((els) => els.map((el) => el.dataset.check)), ["10", "935", "937"]);
   assert.equal(await page.locator('[data-next="940"]').count(), 0);
   await page.getByRole("button", { name: /Return to target 940/ }).click();
   assert.equal(await page.inputValue("#component"), "return");
   assert.equal(await page.locator("#target").inputValue(), "940");
   await page.selectOption("#target", "919");
+  await page.selectOption("#component", "942");
   assert.match(await page.locator("#relation").innerText(), /APPC 3.2/);
   assert.match(await page.locator("#sheet").innerText(), /vertical|undefined/i);
   await page.locator("#showKey").click();
@@ -386,7 +443,7 @@ test("offer direct entry without showing earlier checks or granting credit", asy
   await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
   const entries = new Map();
   const confirmations = new Map();
-  for (const [name, count] of [["Component checks", 32], ["Prerequisites", 157]]) {
+  for (const [name, count] of [["Component checks", 32], ["Prerequisites", 247]]) {
     await page.getByRole("button", { name, exact: true }).click();
     assert.equal(await page.locator('#component option[value="entry"]').count(), 1);
     const ids = await page.locator("#target option").evaluateAll((items) => items.map((o) => o.value));
@@ -462,10 +519,10 @@ test("offer direct entry without showing earlier checks or granting credit", asy
     assert.equal(await page.locator("#return:visible").count(), 1);
     await page.emulateMedia({ media: "screen" });
   }
-  assert.equal(confirmations.size, 184);
-  assert.equal(new Set([...entries.values(), ...confirmations.values()].map(([prompt]) => prompt)).size, 368);
-  assert.equal(entries.size, 184);
-  assert.equal(new Set([...entries.values()].map(([prompt]) => prompt)).size, 184);
+  assert.equal(confirmations.size, 266);
+  assert.equal(new Set([...entries.values(), ...confirmations.values()].map(([prompt]) => prompt)).size, 532);
+  assert.equal(entries.size, 266);
+  assert.equal(new Set([...entries.values()].map(([prompt]) => prompt)).size, 266);
   await page.selectOption("#target", "17");
   await page.selectOption("#component", "entry");
   assert.match(await page.locator("#next").innerText(), /Next target 19.*Reviewed/);
@@ -495,8 +552,8 @@ test("show the reason for every conditional check without treating methods as pr
       (r["Conditional check rows"].match(/\d+/g) ?? []).map((id) => id + ">" + r["Review row"]),
     );
     const optional = supportLinks.map(([from, to]) => from + ">" + to).sort();
-    if (optional.join() !== ["8>954", "19>960", "221>656", "486>488", "52>49", "52>50", "927>928", "935>965", "935>966", "937>939", "938>968", "943>946","32>969","797>970","805>971","23>972","816>973","494>974","23>975","841>976",
-      "27>29", "512>542", "449>546", "546>552", "311>554", "506>561", "559>562", "23>564", "588>591", "451>604", "456>613", "606>615", "27>636", "8>649", "21>653", "4>661", "690>691", "690>692", "37>703", "37>704", "700>704", "15>706", "4>714", "246>716", "32>721", "32>724", "15>705", "32>780"].sort().join())
+    if (!["8>954", "19>960", "221>656", "486>488", "52>49", "52>50", "927>928", "935>965", "935>966", "937>939", "938>968", "943>946","32>969","797>970","805>971","23>972","816>973","494>974","23>975","841>976",
+      "27>29", "512>542", "449>546", "546>552", "311>554", "506>561", "559>562", "23>564", "588>591", "451>604", "456>613", "606>615", "27>636", "8>649", "21>653", "4>661", "690>691", "690>692", "37>703", "37>704", "700>704", "15>706", "4>714", "246>716", "32>721", "32>724", "15>705", "32>780"].every((pair) => optional.includes(pair)))
       throw Error("Unexpected support decisions");
     const found = methodChecks.map(([from, to, kind, note]) => {
       if (!db.skills[from - 1] || !db.skills[to - 1] || from === to) throw Error("Invalid skill");
@@ -936,7 +993,7 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   );
   await evidence.fill(partial.join("\n"));
   await inspect.click();
-  assert.equal(await sheets.count(), 37);
+  assert.equal(await sheets.count(), 56);
   const rows = await page.evaluate(() => db.skills);
   const assigned = Object.entries(credit.assigned).flatMap(([task, skill]) => {
     const row = rows.find((r) => r["Skill ID"] === skill);
@@ -951,7 +1008,9 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   const checks = await sheets.evaluateAll((links) =>
     links.map((a) => [a.textContent, a.getAttribute("href")]),
   );
-  assert.equal(new Set(checks.map(([, target]) => target)).size, 20);
+  assert.equal(new Set(checks.map(([, target]) => target)).size, 31);
+  assert.equal(new Set(checks.map(([label]) => label.match(/IM3 (\d+\.\d+-\d+)/)[1])).size, 56);
+  assert.equal(await sheets.filter({ hasText: "IM3 6.1-5 " }).getAttribute("href"), "#prerequisites-801");
   const skills = await page.evaluate(() => db.skills.map((row) => row["Skill ID"]));
   for (const [label, target] of checks) {
     const task = label.match(/IM3 (\d+\.\d+-\d+)/)[1];
@@ -959,6 +1018,13 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   }
   assert.equal(await list.locator('select:enabled:not(:has(option[value="U"]:checked))').count(), 0);
   assert.equal(await list.locator('select:disabled:not(:has(option[value="-"]:checked))').count(), 0);
+  const corrected = taskRows("6.1-5", "2026-12-12T00:00:00.000Z", 2);
+  await evidence.fill([...partial, ...corrected].join("\n"));
+  await inspect.click();
+  assert.equal(await sheets.count(), 55);
+  assert.equal(await sheets.filter({ hasText: "IM3 6.1-5 " }).count(), 0);
+  assert.equal(await sheets.filter({ hasText: "IM3 6.1-7 " }).count(), 1);
+  assert.equal(await list.locator('select:enabled:not(:has(option[value="U"]:checked))').count(), 0);
   const recovered = taskRows("1.5-8", "2026-12-12T00:00:00.000Z", 3);
   await evidence.fill([...recovered, ...current, ...earlier].join("\n"));
   await inspect.click();
@@ -1875,8 +1941,9 @@ test("separate IM2 graph reading from construction and check the actual algebra 
     const earlier = data.skills[from - 1]["Skill ID"];
     const target = data.skills[to - 1];
     assert.equal(weight, null);
-    assert.equal(status, "draft");
-    assert.ok(target["Draft skill support"].split(" | ").includes(earlier));
+    if (links.some(([a, b]) => a === from && b === to)) assert.equal(status, "draft");
+    const field = status === "draft" ? "Draft skill support" : "Reviewed skill support";
+    assert.ok(target[field].split(" | ").includes(earlier));
     assert.ok(!required.some(([a, b]) => a === from && b === to));
   }
 });
@@ -2467,7 +2534,7 @@ test("review AP Precalculus grades only after the latest grade and the submissio
     assert.equal(await sheet.inputValue("#target"), id);
     const earlier = {
       905: [802, 803, 804, 807],
-      906: [795, 801, 905],
+      906: [795, 801, 895, 905],
       934: [436, 583, 935],
       935: [492, 571, 851],
     };
@@ -2783,9 +2850,9 @@ test("check each operation on fresh within-course problems before inferring an e
   assert.match(tasks[481][1], /vertical.*undefined/i);
   assert.match(entry[481][1], /horizontal.*zero/i);
   assert.match(tasks[512][1], /△LMN ≅ △PQR/);
-  assert.doesNotMatch(tasks[511][0], /AB = AD/);
-  assert.match(tasks[511][1], /vertical angles/i);
-  assert.match(tasks[511][1], /flow proof/i);
+  assert.doesNotMatch(tasks[511].at(-2), /AB = AD/);
+  assert.match(tasks[511].at(-1), /vertical angles/i);
+  assert.match(tasks[511].at(-1), /flow proof/i);
   // Using a single distance divided by the final time must give a different rate.
   const [a, b, c, d] = tasks[735][0].match(/\d+/g).map(Number);
   assert.notEqual((c - a) / (d - b), c / d);
