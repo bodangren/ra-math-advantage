@@ -14,6 +14,26 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `f645646` has 976 skills, 1,155 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
+### IM3 worked examples and standards on 22 December
+
+The [app check](../../../apps/integrated-math-3/__tests__/curriculum/worked-example-coverage.test.ts) compares all 289 numbered examples in Integrated Math 3 (IM3) with the 108 instruction periods. The schedule retains all 180 periods and the same objectives. In Lesson 6.5, Example 1 continues into a second period. The [Module 6 plan](../../../apps/integrated-math-3/curriculum/module-6-class-period-plan.md) separates growth from the inequality.
+
+The [course graph](../../../apps/integrated-math-3/curriculum/skill-graph/nodes.json) now includes all 290 worked examples from the [shared candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `f645646`. It lacked 23 numbered examples and four explanations. Match the lesson and example number. The last digits of an identifier can differ from the printed example number. In Lesson 4.1, the identifier ending in 002 refers to Example 4. The identifier ending in 006 refers to Example 2.
+
+- **286 numbered examples** have a matching shared source. The teacher can locate the corresponding lesson from each example.
+- **Three worksheet substitutes** supply the other app examples. Retain the [independent task decisions](./im3-independent-mastery-audit.md). Hold Lesson 1.5 Example 6 and Lesson 4.1 Example 3. Lesson 2.3 Example 6 scores each partial product and their sum. It can support the multiplication skill.
+- **Four explanations** supplement existing examples. In Lesson 5.4 Example 7, ask students to derive the sum. In Lesson 7.6 Example 6, compare the graph with the algebra. In Lesson 8.4 Examples 1 and 2, check the variable type and the weighted mean together. In Lesson 9.7 Example 3, check every solution in one turn. These explanations have no separate assignment. Exclude their pending standards from the coverage count.
+
+**Standards for examples**
+
+The course now has 448 example links to 80 distinct standards. We removed 429 automatic links and added 291 links. The [teacher coverage table](../../../apps/integrated-math-3/curriculum/skill-graph/projection/teacher-evidence-map.json) counts where a standard occurs. Counts cannot show whether a student mastered a standard.
+
+Of the 446 reviewed shared links, 445 match. Two examples retain the course review of the printed text. In Lesson 1.1 Example 1, the course uses F-IF.C.7a alone. The shared record also uses F-IF.A.1. In Example 3, the course includes three additional supporting links. These are A-APR.A.1, F-IF.A.2 and A-CED.A.3. Resolve both differences before transferring evidence. Keep the five unreviewed links out of the teacher counts. These include the four explanations and N-CN.C.8 for Lesson 1.4 Example 7.
+
+The first run found outdated teacher counts. The module file also lacked 32 return links and used 20 incomplete lesson identifiers. The corrected files passed schema validation and the graph checks. All 52 lessons, 105 objectives and 180 periods passed the curriculum audit. The correction preserves activity identifiers, practice scores and review schedules.
+
+The full local IM3 run passed 8,313 tests in 676 files. Two algebraic equivalence tests and three viewport tests did not run. Formatting, lint, type checks, builds and Measure Doctor passed. The local review found a separate mismatch in the standards for 88 of 110 skills. Check the skill links before using the combined teacher counts.
+
 ### IM3 polynomial lessons on 22 December
 
 Integrated Math 3 (IM3) Module 3 has 252 numbered worksheet problems. The first four lessons contain 186. [Lesson 3.5](#im3-roots-and-zeros-on-22-december) has 66. The [period plan](../../../apps/integrated-math-3/curriculum/module-3-class-period-plan.md) identifies problems that students will see in the app. Use a different problem for independent evidence if the student has seen a solution.
