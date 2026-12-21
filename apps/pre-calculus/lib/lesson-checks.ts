@@ -313,6 +313,43 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "For each meter the cart moves away from the gate, the distance to the wall falls by one meter. These distances add to the fixed track length.",
       },
     },
+    // 859 → 862
+    {
+      title: "Rank local slopes on a graph",
+      earlierLesson: "AP Precalculus, Topic 1.2",
+      entry: {
+        prompt:
+          "Join (0, 6), (4, 2), (6, −4) and (10, 4) in order with straight segments. Label the points at x = 1, 5 and 8 as A, B and C, respectively. Which point has the least rate of change? Order the rates from least to greatest.",
+        choices: ["A, B, C", "B, C, A", "B, A, C", "C, A, B"],
+        answer: "B, A, C",
+        explanation:
+          "Each point lies inside a segment. The slopes are −4/4 = −1 at A, −6/2 = −3 at B and 8/4 = 2 at C. The least rate is −3 at B. Then come A and C.",
+      },
+      step: {
+        prompt:
+          "Plot (0, −1), (2, −7) and (6, −3). Join them in order with segments. Mark K at x = 1 and L at x = 4. Which has the smaller local rate?",
+        choices: ["K", "L", "The rates are equal."],
+        answer: "K",
+        explanation:
+          "Both points are below the axis. At K the graph falls at a rate of −6/2 = −3. At L it rises at 4/4 = 1. The smaller rate is at K.",
+      },
+      retry: {
+        prompt:
+          "Join (0, −2), (6, −8) and (8, −12) with consecutive line segments. Mark M at x = 3 and N at x = 7. At which point is the slope smaller?",
+        choices: ["M", "The slopes are equal.", "N"],
+        answer: "N",
+        explanation:
+          "The first segment falls farther but spans more horizontal units. Its slope at M is −6/6 = −1. At N the slope is −4/2 = −2. The smaller slope is at N.",
+      },
+      returnTask: {
+        prompt:
+          "Graph consecutive segments through (0, −6), (2, −6), (6, 6) and (10, −2). Label the points at x = 1, 4 and 8 as P, Q and R. Identify the least rate and rank all three from least to greatest.",
+        choices: ["P, R, Q", "R, P, Q", "Q, P, R", "R, Q, P"],
+        answer: "R, P, Q",
+        explanation:
+          "The graph is horizontal at P, so the rate is 0. At Q it is 12/4 = 3. At R it is −8/4 = −2. R has the least slope even though P has the lowest height.",
+      },
+    },
   ],
   "1.3": [
     {
@@ -565,6 +602,51 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "Negative and increasing",
         explanation:
           "The slope is negative because the graph falls. As the graph gets less steep, the slope moves closer to zero. A change from −6 to −2 is an increase.",
+      },
+    },
+    {
+      title: "Read the sign before describing the trend",
+      earlierLesson: "AP Precalculus, Topic 1.1",
+      entry: {
+        prompt:
+          "A quadratic graph falls as x increases. Its downward slope gets steeper throughout the interval. What are the sign and trend of its rate of change?",
+        choices: [
+          "Positive and decreasing",
+          "Negative and increasing",
+          "Negative and decreasing",
+          "Positive and increasing",
+        ],
+        answer: "Negative and decreasing",
+        explanation:
+          "The graph falls, so the rate is negative. As the descent gets steeper, the slope becomes more negative. For example, a change from −2 to −6 is a decrease.",
+      },
+      step: {
+        prompt: "A straight segment joins (−5, −7) to (3, −7). What is the sign of its slope?",
+        choices: ["Negative", "Zero", "Positive"],
+        answer: "Zero",
+        explanation:
+          "The output is negative but constant. The vertical change is zero. Divide by the horizontal change of 8 to get a slope of zero.",
+      },
+      retry: {
+        prompt:
+          "A graph is a straight segment from (−6, 12) to (−2, 7). What is the sign of its rate of change?",
+        choices: ["Negative", "Positive", "Zero"],
+        answer: "Negative",
+        explanation:
+          "Read from left to right. The output falls by 5 as the input increases by 4. The slope is −5/4.",
+      },
+      returnTask: {
+        prompt:
+          "A quadratic graph stays below the x-axis and rises throughout an interval. Its slope moves closer to zero. Describe the rate of change.",
+        choices: [
+          "Negative and decreasing",
+          "Positive and increasing",
+          "Negative and increasing",
+          "Positive and decreasing",
+        ],
+        answer: "Positive and decreasing",
+        explanation:
+          "The output is negative, but the graph rises. Its slope is positive. A positive slope that approaches zero decreases.",
       },
     },
   ],
@@ -1094,6 +1176,256 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "3, −9, −3",
         explanation:
           "The positions are (−2, −8) and (4, −26). Divide each change by 2 s. The rates are 6/2 = 3 m/s and −18/2 = −9 m/s. The slope is −18/6 = −3.",
+      },
+    },
+    // 860 → 929
+    {
+      title: "Compare coordinate changes per second with slope",
+      earlierLesson: "AP Precalculus, Topic 1.2",
+      entry: {
+        prompt:
+          "A point has coordinates x(t) = t² − 9t and y(t) = 6t + 2 in meters. From t = 2 to t = 4 seconds, find the average x and y rates in m/s and then the secant slope.",
+        choices: ["−6, 12, −2", "−3, 6, −1/2", "−3, 6, −2", "3, 6, 2"],
+        answer: "−3, 6, −2",
+        explanation:
+          "The point moves from (−14, 14) to (−20, 26). Divide each change by 2 seconds. The horizontal rate is −3 m/s and the vertical rate is 6 m/s. The secant slope is 12/(−6) = −2.",
+      },
+      step: {
+        prompt:
+          "A plant is 9 cm tall on day 2 and 44 cm tall on day 7. What does its average rate of change in height represent?",
+        choices: ["A gain of 7 cm per day", "A gain of 35 cm per day", "A loss of 7 cm per day"],
+        answer: "A gain of 7 cm per day",
+        explanation:
+          "Height increases by 44 − 9 = 35 cm over 7 − 2 = 5 days. The plant gains an average of 35/5 = 7 cm per day.",
+      },
+      retry: {
+        prompt:
+          "A balloon is 32 m above the ground at 6 seconds and 14 m above it at 15 seconds. Interpret the average rate of change in height.",
+        choices: [
+          "A loss of 18 m per second",
+          "A loss of 2 m per second",
+          "A gain of 2 m per second",
+        ],
+        answer: "A loss of 2 m per second",
+        explanation:
+          "The change is 14 − 32 = −18 m in 15 − 6 = 9 seconds. The average rate is −18/9 = −2 m per second. The balloon ends lower.",
+      },
+      returnTask: {
+        prompt:
+          "A particle has x(t) = t² − 10t and y(t) = 50 − 5t in meters. From 3 to 7 seconds, give its average horizontal and vertical rates in m/s and then its secant slope.",
+        choices: ["0, −5, 0", "0, −20, undefined", "−5, 0, 0", "0, −5, undefined"],
+        answer: "0, −5, undefined",
+        explanation:
+          "The endpoints are (−21, 35) and (−21, 15). The average rates are 0/4 = 0 m/s and −20/4 = −5 m/s. The endpoints are distinct and have the same x-coordinate. The vertical secant has undefined slope.",
+      },
+    },
+  ],
+  "2.13": [
+    {
+      title: "Invert a shifted logarithm or exponential function",
+      earlierLesson: "Integrated Math 3, Lesson 6.1",
+      entry: {
+        prompt: "Let f(x) = 1 + log₂(x + 3). Which rule and domain describe its inverse?",
+        choices: [
+          "2^(x + 1) − 3, all real x",
+          "2^(x − 1) − 3, all real x",
+          "2^(x − 1) + 3, x > −3",
+          "2^(x − 1) − 3, x > −3",
+        ],
+        answer: "2^(x − 1) − 3, all real x",
+        explanation:
+          "Exchange x and y. Convert x − 1 = log₂(y + 3) to 2^(x − 1) = y + 3. Subtract 3. The inverse accepts every real input and has range y > −3.",
+      },
+      step: {
+        prompt: "Which exponential equation is equivalent to log₅(125) = 3?",
+        choices: ["3⁵ = 125", "125³ = 5", "5³ = 125"],
+        answer: "5³ = 125",
+        explanation:
+          "The logarithm is the exponent. Raise the base 5 to the third power to get 125.",
+      },
+      retry: {
+        prompt: "Which logarithmic equation restates 4^(−2) = 1/16?",
+        choices: ["log₄(1/16) = −2", "log₄(16) = −2", "log₄(−2) = 1/16"],
+        answer: "log₄(1/16) = −2",
+        explanation:
+          "The argument is the positive result 1/16. The exponent −2 is the value of the logarithm to base 4.",
+      },
+      returnTask: {
+        prompt: "Let g(x) = 3^(x − 4) − 2. Which rule and domain describe its inverse?",
+        choices: ["log₃(x − 2) − 4, x > 2", "log₃(x + 2) − 4, x > −2", "log₃(x + 2) + 4, x > −2"],
+        answer: "log₃(x + 2) + 4, x > −2",
+        explanation:
+          "Exchange x and y to get x + 2 = 3^(y − 4). Take the logarithm to base 3. Add 4 to obtain y = log₃(x + 2) + 4. The input must exceed −2. The range is all real numbers.",
+      },
+    },
+  ],
+  "4.14": [
+    {
+      title: "Check whether a past state is possible and unique",
+      earlierLesson: "AP Precalculus, Topic 4.10",
+      entry: {
+        prompt:
+          "A transition multiplies a column of two nonnegative counts by [[0.5, 0.5], [0.5, 0.5]]. Today the counts are (12, 12). How many past states can give this result in one step?",
+        choices: ["Exactly one", "No feasible state", "More than one"],
+        answer: "More than one",
+        explanation:
+          "Both rows give half the total. Any pair of nonnegative counts with sum 24 works. For example, both (24, 0) and (10, 14) give (12, 12). The matrix is singular.",
+      },
+      step: {
+        prompt:
+          "Multiply [[1, 0.5], [0, 0.5]] by the column with entries (8, 12). What are the new entries?",
+        choices: ["(14, 6)", "(8, 6)", "(6, 14)"],
+        answer: "(14, 6)",
+        explanation:
+          "Multiply each row by the column. The first entry is 8 + 0.5 × 12 = 14. The second is 0.5 × 12 = 6.",
+      },
+      retry: {
+        prompt:
+          "The next state is [[0.5, 0.25], [0.5, 0.75]] times the current column (16, 8). Which pair gives the next state?",
+        choices: ["(8, 16)", "(14, 10)", "(10, 14)"],
+        answer: "(10, 14)",
+        explanation:
+          "The first row gives 8 + 2 = 10. The second row gives 8 + 6 = 14. The total remains 24.",
+      },
+      returnTask: {
+        prompt:
+          "A transition multiplies a column of nonnegative counts by [[1, 0.5], [0, 0.5]]. Today the counts are (3, 7). Which past state could give this result in one step?",
+        choices: ["(−4, 14)", "(4, 6)", "No feasible state", "(3, 7)"],
+        answer: "No feasible state",
+        explanation:
+          "The second count must have been 14. The first count must then have been 3 − 7 = −4. This unique algebraic solution would require a negative count. No past state is feasible.",
+      },
+    },
+  ],
+  "3.3": [
+    // 911 → 913
+    {
+      title: "Find exact values from a reference triangle",
+      earlierLesson: "AP Precalculus, Topic 3.2",
+      entry: {
+        prompt:
+          "Bisect an equilateral triangle of side 2 with an altitude. Use the resulting right triangle to find the unit circle point at π/3. Reflect across the y-axis. What are the sine, cosine and tangent at 2π/3, in that order?",
+        choices: ["−√3/2, 1/2, −√3", "√3/2, −1/2, −√3", "1/2, −√3/2, −√3/3", "√3/2, −1/2, √3"],
+        answer: "√3/2, −1/2, −√3",
+        explanation:
+          "The half base is 1 and the altitude is √(4 − 1) = √3. Divide both by the hypotenuse 2. Reflection changes (1/2, √3/2) to (−1/2, √3/2). Use y for sine, x for cosine and y/x = −√3 for tangent.",
+      },
+      step: {
+        prompt:
+          "The terminal ray of an angle meets the unit circle at (3/5, −4/5). Find its sine, cosine and tangent in that order.",
+        choices: ["3/5, −4/5, −3/4", "−4/5, 3/5, −3/4", "−4/5, 3/5, −4/3"],
+        answer: "−4/5, 3/5, −4/3",
+        explanation:
+          "Sine is the y-coordinate −4/5. Cosine is the x-coordinate 3/5. Divide y by x to get (−4/5)/(3/5) = −4/3.",
+      },
+      retry: {
+        prompt:
+          "At the unit circle point (0, 1), which list gives sine, cosine and tangent in that order?",
+        choices: ["1, 0, undefined", "0, 1, 0", "1, 0, 0"],
+        answer: "1, 0, undefined",
+        explanation: "Sine is 1 and cosine is 0. Tangent is y/x. Division by zero is undefined.",
+      },
+      returnTask: {
+        prompt:
+          "Use an isosceles right triangle with hypotenuse 1 to locate the point at π/4. Rotate it half a turn about the origin. Give the sine, cosine and tangent at 5π/4, in that order.",
+        choices: ["√2/2, √2/2, 1", "−√2/2, −√2/2, −1", "−√2/2, √2/2, −1", "−√2/2, −√2/2, 1"],
+        answer: "−√2/2, −√2/2, 1",
+        explanation:
+          "For equal legs of length a, 2a² = 1, so a = √2/2. A half turn makes both coordinates negative. Sine and cosine are each −√2/2. Their quotient is 1.",
+      },
+    },
+  ],
+  "3.15": [
+    // 860 → 926
+    {
+      title: "Compare signed radial change and change in distance",
+      earlierLesson: "AP Precalculus, Topic 1.2",
+      entry: {
+        prompt:
+          "For r(θ) = 1 + 3 cos(2θ), use θ from 0 to π/2. Find the average rates of change per radian of r and of distance from the pole, in that order.",
+        choices: ["−4/π and −12/π", "−12/π and −4/π", "−12/π and −12/π", "−6 and −2"],
+        answer: "−12/π and −4/π",
+        explanation:
+          "The cosine changes from 1 to −1 at the endpoints. The signed radius goes from 4 to −2. Distance is |r|, so it goes from 4 to 2. Divide −6 and −2 by π/2 to get −12/π and −4/π per radian.",
+      },
+      step: {
+        prompt:
+          "A reservoir contains 46 L at minute 4 and 25 L at minute 11. What does the average rate of change mean for this interval?",
+        choices: [
+          "A loss of 21 L per minute",
+          "A gain of 3 L per minute",
+          "A loss of 3 L per minute",
+        ],
+        answer: "A loss of 3 L per minute",
+        explanation:
+          "The volume changes by 25 − 46 = −21 L. The interval lasts 11 − 4 = 7 minutes. The rate is −21/7 = −3 L per minute. The reservoir loses 3 L per minute on average.",
+      },
+      retry: {
+        prompt:
+          "A lift moves from a height of −7 m at 3 seconds to 23 m at 9 seconds. Interpret its average rate of change in height.",
+        choices: [
+          "A gain of 5 m per second",
+          "A gain of 30 m per second",
+          "A loss of 5 m per second",
+        ],
+        answer: "A gain of 5 m per second",
+        explanation:
+          "The change in height is 23 − (−7) = 30 m. The elapsed time is 9 − 3 = 6 seconds. The rate is 30/6 = 5 m per second. The lift ends higher.",
+      },
+      returnTask: {
+        prompt:
+          "For r(θ) = 3 − 4 cos θ, the angle increases from 0 to π/2. Which pair gives the average changes in signed radius and distance from the pole per radian, respectively?",
+        choices: ["4/π and 8/π", "8/π and 8/π", "4 and 2", "8/π and 4/π"],
+        answer: "8/π and 4/π",
+        explanation:
+          "At the endpoints r is −1 and 3, so its change is 4. Distance changes from 1 to 3, a gain of 2. Divide each change by π/2. The rates are 8/π and 4/π per radian.",
+      },
+    },
+  ],
+  "4.13": [
+    // 939 → 940
+    {
+      title: "Compare both orders of two matrix transformations",
+      earlierLesson: "AP Precalculus, Topic 4.12",
+      entry: {
+        prompt:
+          "Use column vectors. First apply [[1, 0], [0, −1]], then [[1, 2], [0, 1]]. Give the combined matrix, the image of (1, 3) and the image if you reverse the order.",
+        choices: [
+          "[[1, 2], [0, −1]], (7, −3), (−5, −3)",
+          "[[1, −2], [0, −1]], (−5, −3), (7, −3)",
+          "[[1, −2], [0, −1]], (−5, −3), (−5, −3)",
+        ],
+        answer: "[[1, −2], [0, −1]], (−5, −3), (7, −3)",
+        explanation:
+          "Reflect (x, y) to (x, −y). The second map gives (x − 2y, −y), so the product has rows (1, −2) and (0, −1). The image is (−5, −3). In reverse, (1, 3) goes to (7, 3) and then (7, −3).",
+      },
+      step: {
+        prompt:
+          "Apply [[3, 1], [2, −1]] to the column vectors (1, 0) and (2, 1), in that order. What are the images?",
+        choices: ["(3, 1) and (8, 1)", "(3, 2) and (7, 5)", "(3, 2) and (7, 3)"],
+        answer: "(3, 2) and (7, 3)",
+        explanation:
+          "The first basis vector selects the first column, (3, 2). The second input gives twice that column plus (1, −1). The result is (6 + 1, 4 − 1) = (7, 3).",
+      },
+      retry: {
+        prompt:
+          "A matrix has rows (1, −2) and (−3, 1). Multiply it by the column vectors (0, 1) and (−1, 3). Which outputs match the inputs in order?",
+        choices: ["(−2, 1) and (−7, 6)", "(−3, 1) and (−10, 5)", "(−2, 1) and (−7, 0)"],
+        answer: "(−2, 1) and (−7, 6)",
+        explanation:
+          "The second basis vector selects the second column (−2, 1). Multiply each row by the other input to get (−1 − 6, 3 + 3) = (−7, 6).",
+      },
+      returnTask: {
+        prompt:
+          "Use column vectors. Rotate 90° counterclockwise about the origin. Then triple the horizontal coordinate. Find the product matrix, the image of (−1, 2) and the image in reverse order.",
+        choices: [
+          "[[0, −1], [3, 0]], (−2, −3), (−6, −1)",
+          "[[0, 3], [−1, 0]], (6, 1), (2, 3)",
+          "[[0, −3], [1, 0]], (−6, −1), (−2, −3)",
+        ],
+        answer: "[[0, −3], [1, 0]], (−6, −1), (−2, −3)",
+        explanation:
+          "Rotation gives (−y, x). Tripling the first coordinate gives (−3y, x), so the product has rows (0, −3) and (1, 0). This gives (−6, −1). Reversing the order gives (−3, 2) before rotation and (−2, −3) after it.",
       },
     },
   ],

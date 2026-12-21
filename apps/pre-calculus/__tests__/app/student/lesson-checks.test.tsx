@@ -30,14 +30,19 @@ vi.mock("@/components/student/PrecalculusTopic11DailyCurriculumPilot", () => ({}
 vi.mock("@/components/student/PrecalculusMasteryAdvantagePilot", () => ({}));
 it.each([
   ["1.1", 2],
-  ["1.2", 5],
+  ["1.2", 6],
   ["1.3", 2],
-  ["1.4", 4],
+  ["1.4", 5],
+  ["2.13", 1],
+  ["4.14", 1],
   ["1.5", 3],
   ["1.05", 3],
   ["1.10", 1],
   ["2.10", 1],
-  ["4.3", 1],
+  ["3.3", 1],
+  ["3.15", 1],
+  ["4.3", 2],
+  ["4.13", 1],
   ["1.9", 0],
 ] as const)("uses the published topic number for %s", async (topic, count) => {
   query.mockResolvedValueOnce({
