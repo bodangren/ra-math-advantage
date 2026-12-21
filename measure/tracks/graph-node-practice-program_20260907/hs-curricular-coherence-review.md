@@ -12,7 +12,29 @@ A student can complete the square correctly and still omit the imaginary unit. T
 
 The [student checks](#student-checks-on-21-december) now cover the 34 prerequisite links that start in a prior course. The [inverse check](#im3-inverse-functions-on-21-december) uses the new IM2 composition placement. The [IM1 proof revision](#im1-proof-lessons-and-period-counts-on-20-december) supplies missing givens. Use the [teacher guide](#teacher-guide-to-the-34-cross-course-prerequisites) to distinguish checks from approved requirements. The student checks do not change graph status.
 
-The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `d1c348b` has 976 skills, 1,152 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
+The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `b50ecae` has 976 skills, 1,154 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
+
+### AP error checks across courses on 21 December
+
+A teacher can now follow a written recommendation from Advanced Placement (AP) Precalculus to a specific earlier skill in the [high school report](../../../outputs/hs-curriculum-review.html). Open **Student progress**. Select **Review AP Precalculus grades**. Paste current rows for one student. Select **Review grades**. The skill links open separately to preserve the grade review. They contain only the curriculum row number.
+
+For example, a student can substitute correctly in Topic 2.7 and then omit the middle term when expanding a square. Check the substitution first. Accept an equivalent unexpanded answer. For an incorrect expansion, open the earlier skill in Integrated Math 2 Lesson 11.4. Check the two cross products. Return to the composition task. Check the order of the functions independently.
+
+**Scope.** The report covers all 60 choices in the 58 instructional topics. A score alone gives no recommendation. The 35 choices that refer to Integrated Math include two checks of a skill that the courses share. The report links directly to that skill when both steps use it.
+
+| Type of check | Choices | Use |
+|---|---:|---|
+| Different skill | 53 | Check the operation used in the written work. Two Topic 1.8 choices use the same pair. |
+| Same skill | 4 | Review one step in Topics 1.8, 1.11, 3.5 or 3.13. Do not create a prerequisite from a skill to itself. |
+| Separate operation | 3 | Check repeated multiplication in 2.12, ordered pairs in 4.2 and signed products in 4.11. These steps lack a precise separate skill in this graph. |
+
+**Graph.** The 52 distinct pairs include five existing prerequisites and six existing support links. The 41 new draft support links use 11 earlier tasks in Integrated Math 1, eight in Integrated Math 2, nine in Integrated Math 3 and 13 in AP Precalculus. Two new lesson placements distinguish period from graph construction in Topic 3.4 and concavity from direction in Topic 3.5. Check the task before using a link. The composition check in AP Topic 3.1 cannot restrict entry to periodic functions in Integrated Math 3.
+
+**Verification.** The candidate passed 47 tests and structural validation. The report matched all 1,154 placements, 197 support links between skills and 125 prerequisites. Separate application tests verified unchanged readiness and credit for the 41 new links. The Skills tab includes 1,796 conditional checks. We corrected 16 earlier-step labels in the student practice.
+
+Signed-in local checks covered Topics 1.8, 2.5, 2.7, 3.4, 3.5, 4.7 and 4.12. The teacher saved a recommendation. The student saw it. The copied grade opened the correct target in the report. Full credit removed the recommendation. The checks used disposable accounts. Verify the student and replace earlier rows after a new submission or regrade. The report cannot detect a missing submission or a different student.
+
+The isolated copy passed 6,935 AP tests and 53 report tests. One inventory test skipped the missing local Passwater files. Formatting, lint, type checks, builds and Measure Doctor passed. The school deployment and credit transfer remain unverified.
 
 ### AP written recommendations on 21 December
 
@@ -93,7 +115,7 @@ In Advanced Placement (AP) Precalculus, open **Gradebook**. Select a student. Op
 
 Open **Student progress** in the [high school report](../../../outputs/hs-curriculum-review.html). Select **Review AP Precalculus grades**. Enter two end dates in Coordinated Universal Time (UTC). Paste one row per line. Select **Review grades**.
 
-**Dates.** The teacher page requires a matching topic, edition, phase and prompt. It excludes pending work, invalid scores and missing or reversed dates. Each row contains the course, topic, edition, phase, submission time, latest grade time, points and maximum points. It omits names, account identifiers, prompts, responses and feedback.
+**Dates.** The teacher page requires a matching topic, edition, phase and prompt. It excludes pending work, invalid scores and missing or reversed dates. Each row contains the course, topic, edition, phase, submission time, latest grade time, points and maximum points. An optional ninth field identifies the current teacher recommendation. It omits names, account identifiers, prompts, responses and feedback.
 
 The report keeps the latest grade for the same topic, phase and submission time. It applies the cutoff after this step. A regrade after the cutoff removes the earlier score from the review. The report skips duplicates. It rejects conflicting scores at the same grading time. Copy the latest rows again after a change. The report cannot detect missing revisions or rows for different students.
 
