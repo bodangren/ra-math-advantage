@@ -1,3 +1,4 @@
+import { practiceSeed } from "../lib/practice/independent-form";
 import {
   evaluateLearningEvidenceV1,
   normalizeLearningEvidenceV1,
@@ -264,6 +265,7 @@ const pilotKnowledgeStateValidator = v.object({
 export interface PrecalculusActivitySubmission {
   /** Set by the server from the curriculum, never from the submitted answers. */
   practiceOnly?: boolean;
+  alternate?: true;
   submissionId: string;
   userId: string;
   activityId: string;
@@ -761,6 +763,8 @@ function buildPrecalculusStoredEvidence(
                                                                             : null;
   if (
     !activityMode ||
+    (submission.alternate !== undefined &&
+      (submission.alternate !== true || activityMode.mode !== "independent_practice")) ||
     typeof submission.attemptOrdinal !== "number" ||
     !Number.isInteger(submission.attemptOrdinal) ||
     submission.attemptOrdinal < 1
@@ -933,7 +937,11 @@ function buildPrecalculusStoredEvidence(
       activityMode.mode === "guided_practice"
         ? PRECALCULUS_TOPIC_15_POLYNOMIAL_INEQUALITY_GUIDED_ACTIVITY_ID
         : PRECALCULUS_TOPIC_15_POLYNOMIAL_INEQUALITY_INDEPENDENT_ACTIVITY_ID;
-    const expectedSeed = activityMode.mode === "guided_practice" ? 1 : 2;
+    const expectedSeed = practiceSeed(
+      expectedActivityId,
+      activityMode.mode === "guided_practice" ? 1 : 2,
+      submission.alternate,
+    );
     const answers = data.answers;
     const parts = data.parts;
     const graded = gradeTopic15PolynomialInequalitySignChart(
@@ -1043,7 +1051,11 @@ function buildPrecalculusStoredEvidence(
       activityMode.mode === "guided_practice"
         ? PRECALCULUS_TOPIC_16_POLYNOMIAL_EQUATION_END_BEHAVIOR_GUIDED_ACTIVITY_ID
         : PRECALCULUS_TOPIC_16_POLYNOMIAL_EQUATION_END_BEHAVIOR_INDEPENDENT_ACTIVITY_ID;
-    const expectedSeed = activityMode.mode === "guided_practice" ? 1 : 2;
+    const expectedSeed = practiceSeed(
+      expectedActivityId,
+      activityMode.mode === "guided_practice" ? 1 : 2,
+      submission.alternate,
+    );
     const answers = data.answers;
     const parts = data.parts;
     const answerRecord = isRecord(answers) ? answers : null;
@@ -1152,8 +1164,10 @@ function buildPrecalculusStoredEvidence(
     }
   }
 
+  // The approval of the first problem does not cover Form B.
+  const practiceOnly = submission.practiceOnly || submission.alternate;
   const masteryBearing =
-    !submission.practiceOnly &&
+    !practiceOnly &&
     !(activityMode.nodeId === PRECALCULUS_PILOT_NODE_ID && activityMode.mode === "guided_practice");
   return {
     masteryBearing,
@@ -1165,7 +1179,7 @@ function buildPrecalculusStoredEvidence(
       origin: "mastery_advantage",
       mode: activityMode.mode,
       occurredAt,
-      ...(!submission.practiceOnly
+      ...(!practiceOnly
         ? { gradedEvidence: { isCorrect: score === maxScore, score, maxScore } }
         : {}),
       idempotencyKey: `precalc:mastery-advantage:submission:${submissionId}`,
@@ -2291,6 +2305,7 @@ export async function submitPrecalculusLearningEvidenceHandler(
           (row.mode === "guided_practice" || row.mode === "independent_practice"));
       return {
         practiceOnly: !eligible,
+        alternate: submission.alternate,
         submissionId: String(submission._id),
         userId: String(submission.userId),
         activityId: String(submission.activityId),

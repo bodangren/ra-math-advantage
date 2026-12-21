@@ -486,6 +486,57 @@ describe("selected Topic 1.1 writer to actual evidence stores", () => {
     expect((await readSaved(h)).guidedPractice.deliveryState).toBe("invalid_receipt");
   });
 
+  it("regrades and restores Form B without applying the approval of the first problem", async () => {
+    const h = addEvidenceTables(harness(INDEPENDENT));
+    const generated = (
+      await import("@/lib/practice/topic11-interval-graph")
+    ).generateTopic11IntervalGraph(4);
+    const answer = (value: readonly (readonly [number, number])[]) =>
+      value.length ? value.map(([a, b]) => `[${a},${b}]`).join("U") : "none";
+    const body = envelope(INDEPENDENT, "independent_practice");
+    body.answers = {
+      increasingIntervals: answer(generated.increasingIntervals),
+      decreasingIntervals: answer(generated.decreasingIntervals),
+      constantIntervals: answer(generated.constantIntervals),
+    };
+    body.parts = Object.entries(body.answers).map(([partId, rawAnswer]) => ({
+      partId,
+      rawAnswer,
+      hintsUsed: 1,
+    }));
+    const create = await handler();
+    const args = {
+      userId: "profiles:student",
+      activityId: INDEPENDENT,
+      submissionData: body,
+      idempotencyKey: "form-b",
+    };
+    const created = await create(h.ctx, { ...args, alternate: true });
+    expect(created.score).toBe(3);
+    expect(h.rows.activity_submissions[0].alternate).toBe(true);
+    await expect(create(h.ctx, { ...args, alternate: true })).resolves.toEqual(created);
+    await expect(create(h.ctx, args)).rejects.toThrow("idempotency_conflict");
+    addTeacherExposure(h, h.rows.activity_submissions[0].submittedAt - 1);
+    const consume = await evidenceHandler();
+    const input = { learnerId: "profiles:student" as any, submissionId: created.submissionId };
+    const receipt = await consume(h.ctx as any, input);
+    expect(receipt).toMatchObject({
+      persisted: true,
+      masteryApplied: false,
+      decision: { reason: "ungraded_evidence", masteryBearing: false },
+    });
+    await expect(consume(h.ctx as any, input)).resolves.toEqual({ ...receipt, delivery: "replay" });
+    expect((await readSaved(h)).independentPractice).toMatchObject({
+      alternate: true,
+      score: 3,
+      deliveryState: "delivered",
+    });
+    expect(h.rows.srs_cards).toHaveLength(0);
+    expect(h.rows.srs_review_log).toHaveLength(0);
+    delete h.rows.activity_submissions[0].alternate;
+    expect((await readSaved(h)).independentPractice).toBeNull();
+  });
+
   it("creates one Independent SRS effect and replays its receipt", async () => {
     const h = addEvidenceTables(harness(INDEPENDENT));
     const generated = (

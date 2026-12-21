@@ -189,6 +189,20 @@ describe("PrecalculusTopic12PointwiseOrderingPracticePilot", () => {
       expect(requestBody(evidenceCall)).toEqual({ submissionId: `${mode}-submission` });
       expect(Object.keys(requestBody(evidenceCall))).toEqual(["submissionId"]);
       expect(label).toBe(mode === "guided_practice" ? "Guided" : "Independent");
+      if (mode === "independent_practice") {
+        const curve = screen.getByTestId("pointwise-ordering-graph-curve");
+        const path = curve.getAttribute("d");
+        fireEvent.click(screen.getByRole("button", { name: "Start new attempt" }));
+        expect(screen.getByTestId("pointwise-ordering-graph-curve").getAttribute("d")).not.toBe(
+          path,
+        );
+        expect(
+          screen.getByRole("img", { name: /A\(1.5, 1\).*B\(-1, 1.5\).*C\(-3, -1\)/ }),
+        ).toBeInTheDocument();
+        expect(screen.getByText(/Each tangent is parallel/)).toBeVisible();
+        expect(screen.getByRole("button", { name: "Submit answer" })).toBeDisabled();
+        expect(screen.queryByText("Server score: 1/1")).not.toBeInTheDocument();
+      }
     },
   );
 

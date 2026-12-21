@@ -1,4 +1,5 @@
 "use client";
+import { formBLabel, practiceSeed } from "@/lib/practice/independent-form";
 import { OptionalPracticeLink } from "./OptionalPracticeLink";
 import { canReviewScore, parseEvidenceResponse } from "@/lib/practice/submission-client";
 
@@ -61,8 +62,6 @@ function hasExactKeys(value: Record<string, unknown>, keys: string): boolean {
   return Object.keys(value).sort().join("|") === keys;
 }
 
-const validateEvidenceResponse = (value: unknown) => parseEvidenceResponse(value, PRACTICE_ERROR);
-
 function validateCreateResult(value: unknown): {
   submissionId: string;
   score: number;
@@ -105,13 +104,14 @@ export function PrecalculusTopic14PolynomialDegreeLeadingCoefficientPracticePilo
   knowledgeState?: PrecalculusTopic14PolynomialDegreeLeadingCoefficientKnowledgeState;
 }) {
   const mode = requestedMode ?? "guided_practice";
-  const seed = mode === "guided_practice" ? 1 : 2;
+  const [attemptKey, setAttemptKey] = useState(0);
+  const alternate = mode === "independent_practice" && attemptKey % 2 === 1;
   const activityId =
     mode === "guided_practice"
       ? PRECALCULUS_TOPIC_14_POLYNOMIAL_DEGREE_LEADING_COEFFICIENT_GUIDED_ACTIVITY_ID
       : PRECALCULUS_TOPIC_14_POLYNOMIAL_DEGREE_LEADING_COEFFICIENT_INDEPENDENT_ACTIVITY_ID;
+  const seed = practiceSeed(activityId, mode === "guided_practice" ? 1 : 2, alternate);
   const variant = generateTopic14PolynomialDegreeLeadingCoefficient(seed);
-  const [attemptKey, setAttemptKey] = useState(0);
   const router = useRouter();
   const [status, setStatus] = useState<PracticeStatus>("idle");
   const [feedback, setFeedback] = useState<string | null>(null);
@@ -156,7 +156,7 @@ export function PrecalculusTopic14PolynomialDegreeLeadingCoefficientPracticePilo
     const body = await readJson(response);
     if (!response.ok) throw new Error(PRACTICE_ERROR);
 
-    const evidence = validateEvidenceResponse(body);
+    const evidence = parseEvidenceResponse(body, PRACTICE_ERROR, alternate);
     if (
       evidence.decision.reason === "awaiting_teacher_exposure" ||
       evidence.decision.exposureState === "awaiting_teacher_exposure"
@@ -197,6 +197,7 @@ export function PrecalculusTopic14PolynomialDegreeLeadingCoefficientPracticePilo
           headers: {
             "content-type": "application/json",
             "Idempotency-Key": createKeyRef.current ?? createIdempotencyKey(),
+            ...(alternate ? { "X-Practice-Form": "B" } : {}),
           },
           body: JSON.stringify(envelopeRef.current),
         });
@@ -224,6 +225,7 @@ export function PrecalculusTopic14PolynomialDegreeLeadingCoefficientPracticePilo
       id={knowledgeState ? `${knowledgeState.nodeId}-${mode}` : undefined}
       className="mx-auto mt-10 max-w-2xl rounded-panel border border-subtle bg-surface p-6 shadow-sm"
     >
+      {alternate && <p className="mb-2 text-sm font-semibold">{formBLabel}</p>}
       {knowledgeState && (
         <div className="mt-4 rounded border border-subtle bg-background p-3">
           <p>{knowledgeState.title}</p>

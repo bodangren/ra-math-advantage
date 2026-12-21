@@ -1,3 +1,4 @@
+import { parsePracticeForm } from "@/lib/practice/alternate-request";
 import { requireStudentRequestClaims } from "@/lib/auth/server";
 import { fetchInternalMutation, internal } from "@/lib/convex/server";
 import {
@@ -164,6 +165,9 @@ export async function POST(request: Request): Promise<Response> {
     return jsonResponse({ error: "Invalid Topic 1.3 concavity submission" }, 400);
   }
 
+  const form = parsePracticeForm(request, submissionData.mode);
+  if (!form) return jsonResponse({ error: "Invalid practice form" }, 400);
+
   try {
     const result = validateSubmissionResult(
       await fetchInternalMutation(internal.activities.createTopic13ConcavitySubmission, {
@@ -171,6 +175,7 @@ export async function POST(request: Request): Promise<Response> {
         activityId: submissionData.activityId,
         submissionData,
         idempotencyKey,
+        ...form,
       }),
     );
     return jsonResponse(result, 200);

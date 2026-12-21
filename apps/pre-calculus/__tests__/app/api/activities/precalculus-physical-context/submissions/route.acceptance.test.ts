@@ -1,3 +1,4 @@
+import { checkPracticeForms } from "../../alternate-request";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
@@ -99,6 +100,7 @@ describe("POST /api/activities/precalculus-physical-context/submissions", () => 
           idempotencyKey: IDEMPOTENCY_KEY,
         },
       );
+      await checkPracticeForms(POST, makeRequest(submissionData), mocks.fetchInternalMutation);
     },
   );
 

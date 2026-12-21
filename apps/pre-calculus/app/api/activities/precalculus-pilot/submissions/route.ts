@@ -1,3 +1,4 @@
+import { parsePracticeForm } from "@/lib/practice/alternate-request";
 import { requireStudentRequestClaims } from "@/lib/auth/server";
 import { fetchInternalMutation, internal } from "@/lib/convex/server";
 import { PRECALCULUS_PILOT_NODE_ID } from "@/lib/learning-evidence/precalc-pilot";
@@ -59,6 +60,7 @@ export interface PrecalculusPilotSubmissionRouteDependencies {
     activityId: string;
     submissionData: Record<string, unknown>;
     idempotencyKey: string;
+    alternate?: true;
   }) => Promise<SubmissionResult>;
 }
 
@@ -202,6 +204,9 @@ export function createPrecalculusPilotSubmissionRoute({
         return jsonResponse({ error: "Invalid Precalculus pilot submission" }, 400);
       }
 
+      const form = parsePracticeForm(request, submissionData.mode);
+      if (!form) return jsonResponse({ error: "Invalid practice form" }, 400);
+
       try {
         const activityId = submissionData.activityId;
         if (typeof activityId !== "string") {
@@ -212,6 +217,7 @@ export function createPrecalculusPilotSubmissionRoute({
           activityId,
           submissionData,
           idempotencyKey,
+          ...form,
         });
         return jsonResponse(projectSubmissionResult(result), 200);
       } catch (error) {
@@ -233,13 +239,8 @@ export function createPrecalculusPilotSubmissionRoute({
 export async function POST(request: Request): Promise<Response> {
   return createPrecalculusPilotSubmissionRoute({
     requireStudentSession: (input) => requireStudentRequestClaims(input),
-    createSubmission: ({ userId, activityId, submissionData, idempotencyKey }) =>
-      fetchInternalMutation(internal.activities.createServerOwnedSubmission, {
-        userId,
-        activityId,
-        submissionData,
-        idempotencyKey,
-      }),
+    createSubmission: (input) =>
+      fetchInternalMutation(internal.activities.createServerOwnedSubmission, input),
   }).POST(request);
 }
 

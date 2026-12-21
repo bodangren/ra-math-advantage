@@ -464,3 +464,108 @@ it("offers interval help on a delivered miss but not on pending or unavailable w
     unmount();
   }
 });
+
+it.each(checks)(
+  "keeps the same %s form on a lost reply and changes only Independent questions on a new attempt",
+  async (_, Pilot, _topic, _index, maxScore) => {
+    for (const mode of ["independent_practice", "guided_practice"] as const) {
+      const requests: RequestInit[] = [];
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(async (url: string, init: RequestInit) => {
+          requests.push(init);
+          if (requests.length === 3) throw new Error("Lost reply");
+          const approved =
+            Pilot === PrecalculusMasteryAdvantagePilot &&
+            mode === "independent_practice" &&
+            requests.length !== 5;
+          const receipt = approved
+            ? {
+                ...saved,
+                masteryApplied: true,
+                decision: {
+                  ...saved.decision,
+                  reason: "eligible",
+                  masteryBearing: true,
+                  eligible: true,
+                },
+              }
+            : saved;
+          return Response.json(
+            url.includes("/submissions")
+              ? {
+                  submissionId: "submission-" + requests.length,
+                  score: 0,
+                  maxScore,
+                  attemptOrdinal: requests.length,
+                  feedback: "Checked.",
+                }
+              : receipt,
+          );
+        }),
+      );
+      const { unmount } = render(<Pilot mode={mode} />);
+      const submit = () => fireEvent.click(screen.getByText("Submit fixture"));
+      const next = async () =>
+        fireEvent.click(await screen.findByRole("button", { name: "Start new attempt" }));
+      submit();
+      await next();
+      if (mode === "independent_practice")
+        expect(screen.getByText("Form B · Practice only")).toBeVisible();
+      else expect(screen.queryByText("Form B · Practice only")).toBeNull();
+      submit();
+      fireEvent.click(await screen.findByRole("button", { name: "Retry submission" }));
+      await next();
+      expect(screen.queryByText("Form B · Practice only")).toBeNull();
+      submit();
+      await screen.findByRole("button", { name: "Start new attempt" });
+      const alternate = mode === "independent_practice" ? "B" : null;
+      expect(requests.map((r) => new Headers(r.headers).get("X-Practice-Form"))).toEqual([
+        null,
+        null,
+        alternate,
+        alternate,
+        null,
+        null,
+        null,
+      ]);
+      expect(requests[2].body).toBe(requests[3].body);
+      const key = (i: number) => new Headers(requests[i].headers).get("Idempotency-Key");
+      expect(key(2)).toBeTruthy();
+      expect(key(2)).toBe(key(3));
+      expect(new Set([key(0), key(2), key(5)]).size).toBe(3);
+      unmount();
+    }
+  },
+);
+
+it.each(dashboardChecks)(
+  "rejects a claim of mastery for the unapproved %s alternate",
+  async (_, Pilot, _topic, _index, maxScore) => {
+    const request = respond(0, maxScore);
+    render(<Pilot mode="independent_practice" />);
+    fireEvent.click(screen.getByText("Submit fixture"));
+    fireEvent.click(await screen.findByRole("button", { name: "Start new attempt" }));
+    request
+      .mockResolvedValueOnce(
+        Response.json({
+          submissionId: "second",
+          score: maxScore,
+          maxScore,
+          attemptOrdinal: 2,
+          feedback: "Checked.",
+        }),
+      )
+      .mockResolvedValueOnce(
+        Response.json({
+          ...saved,
+          masteryApplied: true,
+          decision: { ...saved.decision, eligible: true, reason: "eligible", masteryBearing: true },
+        }),
+      );
+    fireEvent.click(screen.getByText("Submit fixture"));
+    await waitFor(() => expect(request).toHaveBeenCalledTimes(4));
+    expect(screen.queryByText(/Mastery Advantage updated/)).toBeNull();
+    expect(await screen.findByRole("button", { name: "Retry evidence delivery" })).toBeVisible();
+  },
+);

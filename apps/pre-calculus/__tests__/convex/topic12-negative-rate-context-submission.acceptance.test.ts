@@ -24,6 +24,7 @@ type Handler = (
     activityId: string;
     idempotencyKey: string;
     submissionData: SubmissionData;
+    alternate?: true;
   },
 ) => Promise<{
   submissionId: string;
@@ -157,6 +158,36 @@ function makeEnvelope(
 }
 
 describe("Topic 1.2 negative-rate context server submission", () => {
+  it("grades only the requested form and preserves it on replay", async () => {
+    const create = await loadHandler();
+    const h = createHarness("independent_practice", true);
+    const args = {
+      userId: LEARNER_ID,
+      activityId: h.activityId,
+      idempotencyKey: "alternate",
+      submissionData: makeEnvelope("independent_practice", expectedAnswer(4)),
+    };
+    const result = await create(h.ctx, { ...args, alternate: true });
+    expect(result).toMatchObject({ score: 1, maxScore: 1, attemptOrdinal: 1 });
+    expect(h.rows.activity_submissions[0]).toMatchObject({ alternate: true });
+    await expect(create(h.ctx, { ...args, alternate: true })).resolves.toEqual(result);
+    await expect(create(h.ctx, args)).rejects.toThrow("idempotency_conflict");
+    await expect(create(h.ctx, { ...args, idempotencyKey: "first" })).resolves.toMatchObject({
+      score: 0,
+      attemptOrdinal: 2,
+    });
+    await expect(
+      create(h.ctx, {
+        ...args,
+        alternate: true,
+        activityId: activityIdForMode("guided_practice"),
+        idempotencyKey: "guided",
+        submissionData: makeEnvelope("guided_practice", expectedAnswer(1)),
+      }),
+    ).rejects.toThrow(/form/i);
+    expect(h.rows.activity_submissions).toHaveLength(2);
+  });
+
   it.each([
     ["guided_practice", 1],
     ["independent_practice", 2],

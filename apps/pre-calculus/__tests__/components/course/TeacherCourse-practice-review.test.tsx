@@ -250,3 +250,15 @@ it("shows the degree limit for an incomplete score without attaching it to anoth
   expect(note.closest("li")).toHaveTextContent("0/1 Feedback 1");
   expect(note.closest("li")).toHaveTextContent("Check one possible earlier step");
 });
+
+it("identifies Form B as practice on the correct Independent score", () => {
+  const original = attempt(degree, 1, 0, 1, "independent_practice");
+  const alternate = {
+    ...attempt(degree, 2, 1, 1, "independent_practice"),
+    alternate: true as const,
+  };
+  show([original, alternate]);
+  const row = screen.getByText("Form B · Practice only").closest("li");
+  expect(row).toHaveTextContent("1/1 Feedback 2");
+  expect(row).not.toHaveTextContent("Feedback 1");
+});

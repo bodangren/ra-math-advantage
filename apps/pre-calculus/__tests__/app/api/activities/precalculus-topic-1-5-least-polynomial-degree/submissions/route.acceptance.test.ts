@@ -1,3 +1,4 @@
+import { checkPracticeForms } from "../../alternate-request";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
@@ -137,6 +138,7 @@ describe("POST /api/activities/precalculus-topic-1-5-least-polynomial-degree/sub
       /answerKey|correctAnswer|expectedAnswer|grading|score|maxScore|solution|authority/,
     );
     expect(internal).not.toHaveProperty("learningEvidence");
+    await checkPracticeForms(POST, makeRequest(submissionData), mocks.fetchInternalMutation);
   });
 
   it("authenticates before reading the body or calling the mutation", async () => {

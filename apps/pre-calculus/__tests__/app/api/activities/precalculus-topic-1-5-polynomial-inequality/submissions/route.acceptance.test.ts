@@ -1,3 +1,4 @@
+import { checkPracticeForms } from "../../alternate-request";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
@@ -188,6 +189,7 @@ describe("POST /api/activities/precalculus-topic-1-5-polynomial-inequality/submi
       ).toStrictEqual([answers.roots, answers.intervalSigns, answers.solution]);
       expect(internal).not.toHaveProperty("learningEvidence");
       expect(mocks.fetchInternalMutation).toHaveBeenCalledTimes(1);
+      await checkPracticeForms(POST, makeRequest(submissionData), mocks.fetchInternalMutation);
     },
   );
 

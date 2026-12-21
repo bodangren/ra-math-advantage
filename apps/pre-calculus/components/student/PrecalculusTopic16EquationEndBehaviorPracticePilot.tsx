@@ -1,4 +1,5 @@
 "use client";
+import { formBLabel, practiceSeed } from "@/lib/practice/independent-form";
 import { canReviewScore, parseEvidenceResponse } from "@/lib/practice/submission-client";
 
 import { useRef, useState } from "react";
@@ -87,8 +88,6 @@ function validateCreateResult(value: unknown): {
   };
 }
 
-const validateEvidenceResponse = (value: unknown) => parseEvidenceResponse(value, PRACTICE_ERROR);
-
 export function PrecalculusTopic16EquationEndBehaviorPracticePilot({
   mode: requestedMode = "guided_practice",
   knowledgeState,
@@ -97,11 +96,13 @@ export function PrecalculusTopic16EquationEndBehaviorPracticePilot({
   knowledgeState?: PrecalculusTopic16PolynomialEquationEndBehaviorKnowledgeState;
 }) {
   const mode = requestedMode;
-  const seed = mode === "guided_practice" ? 1 : 2;
+  const [attemptKey, setAttemptKey] = useState(0);
+  const alternate = mode === "independent_practice" && attemptKey % 2 === 1;
   const activityId =
     mode === "guided_practice"
       ? PRECALCULUS_TOPIC_16_POLYNOMIAL_EQUATION_END_BEHAVIOR_GUIDED_ACTIVITY_ID
       : PRECALCULUS_TOPIC_16_POLYNOMIAL_EQUATION_END_BEHAVIOR_INDEPENDENT_ACTIVITY_ID;
+  const seed = practiceSeed(activityId, mode === "guided_practice" ? 1 : 2, alternate);
   const output = generateTopic16EquationEndBehaviorOutput(seed);
   const rendererProps = output.data.rendererProps as Record<string, unknown>;
   const sharedActivityProps: PolynomialEquationEndBehaviorProps =
@@ -116,7 +117,6 @@ export function PrecalculusTopic16EquationEndBehaviorPracticePilot({
           ...rendererProps,
           presentationMode: "independent_practice",
         });
-  const [attemptKey, setAttemptKey] = useState(0);
   const router = useRouter();
   const [status, setStatus] = useState<PracticeStatus>("idle");
   const [serverResult, setServerResult] = useState<{
@@ -141,7 +141,11 @@ export function PrecalculusTopic16EquationEndBehaviorPracticePilot({
       body: evidenceBody,
     });
     if (!response.ok) throw new Error(PRACTICE_ERROR);
-    const evidence = validateEvidenceResponse(await response.json().catch(() => null));
+    const evidence = parseEvidenceResponse(
+      await response.json().catch(() => null),
+      PRACTICE_ERROR,
+      alternate,
+    );
     const message =
       evidence.decision.reason === "node_not_enabled" ||
       evidence.decision.reason === "awaiting_teacher_exposure" ||
@@ -182,6 +186,7 @@ export function PrecalculusTopic16EquationEndBehaviorPracticePilot({
           headers: {
             "content-type": "application/json",
             "Idempotency-Key": idempotencyKey,
+            ...(alternate ? { "X-Practice-Form": "B" } : {}),
           },
           body,
         });
@@ -209,6 +214,7 @@ export function PrecalculusTopic16EquationEndBehaviorPracticePilot({
       id={knowledgeState ? `${knowledgeState.nodeId}-${mode}` : undefined}
       className="mx-auto mt-10 max-w-2xl rounded-panel border border-subtle bg-surface p-6 shadow-sm"
     >
+      {alternate && <p className="mb-2 text-sm font-semibold">{formBLabel}</p>}
       {knowledgeState && (
         <div className="mt-4 rounded border border-subtle bg-background p-3">
           <p>{knowledgeState.title}</p>

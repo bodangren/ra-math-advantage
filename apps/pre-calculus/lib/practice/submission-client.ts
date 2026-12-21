@@ -26,9 +26,11 @@ const evidenceResponseSchema = z
   })
   .strict();
 
-export function parseEvidenceResponse(value: unknown, message: string) {
+export function parseEvidenceResponse(value: unknown, message: string, alternate = false) {
   const result = evidenceResponseSchema.safeParse(value);
   if (!result.success) throw new Error(message);
+  if (alternate && (!canReviewScore(result.data) || result.data.masteryApplied))
+    throw new Error(message);
   return result.data;
 }
 

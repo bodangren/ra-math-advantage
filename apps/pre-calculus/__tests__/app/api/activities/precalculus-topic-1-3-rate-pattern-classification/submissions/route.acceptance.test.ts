@@ -1,3 +1,4 @@
+import { checkPracticeForms } from "../../alternate-request";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { generateTopic13RatePatternClassificationOutput } from "@math-platform/math-content/knowledge-space";
@@ -126,6 +127,7 @@ describe("POST /api/activities/precalculus-topic-1-3-rate-pattern-classification
         /expectedAnswer|correctAnswer|gradingMetadata|solutionSteps|score|correctness/,
       );
       expect(internal).not.toHaveProperty("learningEvidence");
+      await checkPracticeForms(POST, makeRequest(submissionData), mocks.fetchInternalMutation);
     },
   );
 

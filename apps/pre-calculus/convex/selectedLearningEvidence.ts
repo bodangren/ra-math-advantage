@@ -1,3 +1,4 @@
+import { practiceSeed } from "../lib/practice/independent-form";
 import {
   evaluateLearningEvidenceV1,
   learningEvidenceV1Schema,
@@ -521,6 +522,7 @@ type SelectedReceipt = {
 };
 
 type SelectedStoredSubmission = {
+  alternate?: true;
   submissionId: string;
   userId: string;
   activityId: string;
@@ -595,6 +597,8 @@ function selectedStoredEvidence(
         : null;
   if (
     !expectedActivityId ||
+    (submission.alternate !== undefined &&
+      (submission.alternate !== true || mode !== "independent_practice")) ||
     submission.userId !== learnerId ||
     submission.stableActivityId !== expectedActivityId ||
     envelope.activityId !== expectedActivityId ||
@@ -624,11 +628,14 @@ function selectedStoredEvidence(
     typeof answers.constantIntervals !== "string"
   )
     return null;
-  const grade = gradeTopic11IntervalGraph(mode === "guided_practice" ? 0 : 2, {
-    increasingIntervals: answers.increasingIntervals,
-    decreasingIntervals: answers.decreasingIntervals,
-    constantIntervals: answers.constantIntervals,
-  });
+  const grade = gradeTopic11IntervalGraph(
+    practiceSeed(expectedActivityId, mode === "guided_practice" ? 0 : 2, submission.alternate),
+    {
+      increasingIntervals: answers.increasingIntervals,
+      decreasingIntervals: answers.decreasingIntervals,
+      constantIntervals: answers.constantIntervals,
+    },
+  );
   if (
     grade.score !== submission.score ||
     grade.maxScore !== submission.maxScore ||
@@ -652,9 +659,10 @@ function selectedStoredEvidence(
   )
     return null;
   const occurredAt = new Date(submission.submittedAt).toISOString();
+  const masteryBearing = mode === "independent_practice" && !submission.alternate;
   return {
     envelope,
-    masteryBearing: mode === "independent_practice",
+    masteryBearing,
     evidence: normalizeLearningEvidenceV1({
       contractVersion: "learning-evidence.v1",
       nodeId: PRECALCULUS_PILOT_NODE_ID,
@@ -663,7 +671,7 @@ function selectedStoredEvidence(
       origin: "mastery_advantage",
       mode,
       occurredAt,
-      ...(mode === "independent_practice"
+      ...(masteryBearing
         ? {
             gradedEvidence: {
               isCorrect: grade.score === grade.maxScore,

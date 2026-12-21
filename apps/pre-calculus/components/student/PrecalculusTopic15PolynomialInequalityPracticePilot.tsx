@@ -1,4 +1,5 @@
 "use client";
+import { formBLabel, practiceSeed } from "@/lib/practice/independent-form";
 import { OptionalPracticeLink } from "./OptionalPracticeLink";
 import {
   canReviewScore,
@@ -95,8 +96,6 @@ function validateCreateResult(value: unknown): {
   };
 }
 
-const validateEvidenceResponse = (value: unknown) => parseEvidenceResponse(value, PRACTICE_ERROR);
-
 export function PrecalculusTopic15PolynomialInequalityPracticePilot({
   mode: requestedMode,
   knowledgeState,
@@ -105,11 +104,13 @@ export function PrecalculusTopic15PolynomialInequalityPracticePilot({
   knowledgeState?: PrecalculusTopic15PolynomialInequalityKnowledgeState;
 }) {
   const mode = requestedMode ?? "guided_practice";
-  const seed = mode === "guided_practice" ? 1 : 2;
+  const [attemptKey, setAttemptKey] = useState(0);
+  const alternate = mode === "independent_practice" && attemptKey % 2 === 1;
   const activityId =
     mode === "guided_practice"
       ? PRECALCULUS_TOPIC_15_POLYNOMIAL_INEQUALITY_GUIDED_ACTIVITY_ID
       : PRECALCULUS_TOPIC_15_POLYNOMIAL_INEQUALITY_INDEPENDENT_ACTIVITY_ID;
+  const seed = practiceSeed(activityId, mode === "guided_practice" ? 1 : 2, alternate);
   const rendererProps = polynomialInequalitySignChartSchema.parse(
     generateTopic15PolynomialInequalityOutput(seed).data.rendererProps,
   );
@@ -125,7 +126,6 @@ export function PrecalculusTopic15PolynomialInequalityPracticePilot({
           ...rendererProps,
           presentationMode: "independent_practice",
         });
-  const [attemptKey, setAttemptKey] = useState(0);
   const router = useRouter();
   const [status, setStatus] = useState<PracticeStatus>("idle");
   const [showReview, setShowReview] = useState(false);
@@ -139,8 +139,10 @@ export function PrecalculusTopic15PolynomialInequalityPracticePilot({
   const inFlightRef = useRef(false);
 
   async function deliverEvidence(submissionId: string) {
-    const evidence = validateEvidenceResponse(
+    const evidence = parseEvidenceResponse(
       await postPracticeJson(EVIDENCE_URL, JSON.stringify({ submissionId }), PRACTICE_ERROR),
+      PRACTICE_ERROR,
+      alternate,
     );
     if (
       evidence.decision.reason === "awaiting_teacher_exposure" ||
@@ -183,6 +185,7 @@ export function PrecalculusTopic15PolynomialInequalityPracticePilot({
           headers: {
             "content-type": "application/json",
             "Idempotency-Key": idempotencyKey,
+            ...(alternate ? { "X-Practice-Form": "B" } : {}),
           },
           body,
         });
@@ -207,6 +210,7 @@ export function PrecalculusTopic15PolynomialInequalityPracticePilot({
       id={knowledgeState ? `${knowledgeState.nodeId}-${mode}` : undefined}
       className="mx-auto mt-10 max-w-2xl rounded-panel border border-subtle bg-surface p-6 shadow-sm"
     >
+      {alternate && <p className="mb-2 text-sm font-semibold">{formBLabel}</p>}
       {knowledgeState && (
         <div className="mt-4 rounded border border-subtle bg-background p-3">
           <p>{knowledgeState.title}</p>

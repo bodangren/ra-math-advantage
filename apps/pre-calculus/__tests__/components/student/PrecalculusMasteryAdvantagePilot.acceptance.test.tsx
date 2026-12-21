@@ -88,6 +88,7 @@ const SOURCE_CORRECT_ANSWERS = {
 };
 
 type PilotComponent = React.ComponentType<{
+  activityProps?: import("@math-platform/math-content/schemas").IntervalClassificationProps;
   mode?: "guided_practice" | "independent_practice";
   seed?: number;
   savedResult?: import("@/components/student/PrecalculusMasteryAdvantagePilot").SavedPrecalculusPractice;
@@ -198,6 +199,71 @@ describe("PrecalculusMasteryAdvantagePilot acceptance", () => {
     expect(screen.getByText("Saved score: 2/3")).toBeInTheDocument();
     expect(fetchMock).not.toHaveBeenCalled();
   });
+
+  it.each([true, false])(
+    "restores an Independent score and switches from saved Form B = %s to the opposite graph",
+    async (alternate) => {
+      const Pilot = await loadPilot();
+      render(
+        <Pilot
+          mode="independent_practice"
+          seed={2}
+          activityProps={{
+            prompt: "Classify each interval.",
+            domain: [...SEED_TWO_GRAPH.domain],
+            points: SEED_TWO_GRAPH.points.map((point) => ({ ...point })),
+            changePoints: [...SEED_TWO_GRAPH.changePoints],
+            presentationMode: "independent_practice",
+          }}
+          savedResult={{
+            ...savedAttempt,
+            mode: "independent_practice",
+            deliveryState: "delivered",
+            ...(alternate ? { alternate: true } : {}),
+          }}
+        />,
+      );
+      fireEvent.click(screen.getByRole("button", { name: "Start new attempt" }));
+      const graph = screen.getByRole("img", { name: /interval graph/i });
+      expect(graph).toHaveTextContent(alternate ? "Domain 0 to 8" : "Domain 0 to 9");
+      expect(screen.getByText("Saved score: 2/3")).toBeInTheDocument();
+      expect(fetchMock).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each([true, false])(
+    "accepts only practice evidence on saved Form B when a receipt claims credit = %s",
+    async (credit) => {
+      fetchMock.mockResolvedValueOnce(
+        jsonResponse({
+          persisted: true,
+          masteryApplied: credit,
+          kstApplied: false,
+          delivery: "replay",
+          decision: {
+            idempotency: "new",
+            exposureState: "introduced",
+            eligible: credit,
+            reason: credit ? "eligible" : "ungraded_evidence",
+            masteryBearing: credit,
+          },
+        }),
+      );
+      const Pilot = await loadPilot();
+      render(
+        <Pilot
+          mode="independent_practice"
+          seed={2}
+          savedResult={{ ...savedAttempt, mode: "independent_practice", alternate: true }}
+        />,
+      );
+      fireEvent.click(screen.getByRole("button", { name: "Retry evidence delivery" }));
+      if (credit)
+        expect(await screen.findByRole("alert")).toHaveTextContent("Evidence delivery failed.");
+      else expect(await screen.findByText("Evidence delivered.")).toBeInTheDocument();
+      expect(requestHeader(fetchMock.mock.calls[0] ?? [], "X-Practice-Form")).toBeNull();
+    },
+  );
 
   it("retries a missing receipt with only the saved submission ID", async () => {
     fetchMock.mockResolvedValueOnce(

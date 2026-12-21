@@ -1,3 +1,4 @@
+import { checkPracticeForms } from "../../alternate-request";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { generateTopic12QuadraticNegativeRateIntervalChoiceOutput } from "@math-platform/math-content/knowledge-space";
@@ -111,6 +112,7 @@ describe("POST /api/activities/precalculus-topic-1-2-quadratic-negative-rate-int
         },
       );
       expect(internal).not.toHaveProperty("learningEvidence");
+      await checkPracticeForms(POST, makeRequest(submissionData), mocks.fetchInternalMutation);
     },
   );
 

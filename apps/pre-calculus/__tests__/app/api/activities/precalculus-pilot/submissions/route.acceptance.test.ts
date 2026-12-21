@@ -1,3 +1,4 @@
+import { checkPracticeForms } from "../../alternate-request";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { PRECALCULUS_PILOT_NODE_ID } from "@/lib/learning-evidence/precalc-pilot";
@@ -134,6 +135,7 @@ describe("POST /api/activities/precalculus-pilot/submissions", () => {
     expect(SERVER_OWNED_RESULT.feedback).not.toContain("[-3,-1]");
     expect(SERVER_OWNED_RESULT.feedback).not.toContain("[-1,3]");
     expect(SERVER_OWNED_RESULT.feedback).not.toContain("[3,5]");
+    await checkPracticeForms(POST, makeRequest(RAW_ENVELOPE), mocks.fetchInternalMutation);
   });
 
   it("accepts the exact Independent activity and forwards its exact activity and mode pair", async () => {
@@ -160,6 +162,7 @@ describe("POST /api/activities/precalculus-pilot/submissions", () => {
         submissionData: independentEnvelope,
       }),
     );
+    await checkPracticeForms(POST, makeRequest(independentEnvelope), mocks.fetchInternalMutation);
   });
 
   it.each([

@@ -1,3 +1,4 @@
+import { parsePracticeForm } from "@/lib/practice/alternate-request";
 import { requireStudentRequestClaims } from "@/lib/auth/server";
 import { fetchInternalMutation, internal } from "@/lib/convex/server";
 import {
@@ -193,12 +194,16 @@ export async function POST(request: Request): Promise<Response> {
     return jsonResponse({ error: "Invalid Topic 1.6 equation end behavior submission" }, 400);
   }
 
+  const form = parsePracticeForm(request, submissionData.mode);
+  if (!form) return jsonResponse({ error: "Invalid practice form" }, 400);
+
   try {
     const result = validateSubmissionResult(
       await fetchInternalMutation(internal.activities.createTopic16EquationEndBehaviorSubmission, {
         userId: claimsOrResponse.sub,
         activityId: submissionData.activityId,
         idempotencyKey,
+        ...form,
         submissionData,
       }),
     );

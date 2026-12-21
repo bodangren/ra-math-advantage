@@ -1,4 +1,5 @@
 "use client";
+import { formBLabel, practiceSeed } from "@/lib/practice/independent-form";
 import { canReviewScore, parseEvidenceResponse } from "@/lib/practice/submission-client";
 
 import { useRef, useState } from "react";
@@ -82,8 +83,6 @@ function validateCreateResult(value: unknown): {
   };
 }
 
-const validateEvidenceResponse = (value: unknown) => parseEvidenceResponse(value, PRACTICE_ERROR);
-
 export function PrecalculusTopic15RealZerosAndMultiplicitiesPracticePilot({
   mode: requestedMode,
   knowledgeState,
@@ -92,11 +91,13 @@ export function PrecalculusTopic15RealZerosAndMultiplicitiesPracticePilot({
   knowledgeState?: PrecalculusTopic15RealZerosAndMultiplicitiesKnowledgeState;
 }) {
   const mode = requestedMode ?? "guided_practice";
-  const seed = mode === "guided_practice" ? 1 : 2;
+  const [attemptKey, setAttemptKey] = useState(0);
+  const alternate = mode === "independent_practice" && attemptKey % 2 === 1;
   const activityId =
     mode === "guided_practice"
       ? PRECALCULUS_TOPIC_15_REAL_ZEROS_AND_MULTIPLICITIES_GUIDED_ACTIVITY_ID
       : PRECALCULUS_TOPIC_15_REAL_ZEROS_AND_MULTIPLICITIES_INDEPENDENT_ACTIVITY_ID;
+  const seed = practiceSeed(activityId, mode === "guided_practice" ? 1 : 2, alternate);
   const rendererProps = realZerosAndMultiplicitiesSchema.parse(
     generateTopic15RealZerosAndMultiplicitiesOutput(seed).data.rendererProps,
   );
@@ -115,7 +116,6 @@ export function PrecalculusTopic15RealZerosAndMultiplicitiesPracticePilot({
           ...rendererProps,
           presentationMode: "independent_practice",
         };
-  const [attemptKey, setAttemptKey] = useState(0);
   const router = useRouter();
   const [status, setStatus] = useState<PracticeStatus>("idle");
   const [serverFeedback, setServerFeedback] = useState<string | null>(null);
@@ -136,7 +136,7 @@ export function PrecalculusTopic15RealZerosAndMultiplicitiesPracticePilot({
     });
     if (!response.ok) throw new Error(PRACTICE_ERROR);
     const body: unknown = await response.json().catch(() => null);
-    const evidence = validateEvidenceResponse(body);
+    const evidence = parseEvidenceResponse(body, PRACTICE_ERROR, alternate);
     if (
       evidence.decision.reason === "awaiting_teacher_exposure" ||
       evidence.decision.exposureState === "awaiting_teacher_exposure"
@@ -172,6 +172,7 @@ export function PrecalculusTopic15RealZerosAndMultiplicitiesPracticePilot({
           headers: {
             "content-type": "application/json",
             "Idempotency-Key": createKeyRef.current ?? createIdempotencyKey(),
+            ...(alternate ? { "X-Practice-Form": "B" } : {}),
           },
           body: envelopeBodyRef.current,
         });
@@ -196,6 +197,7 @@ export function PrecalculusTopic15RealZerosAndMultiplicitiesPracticePilot({
       id={knowledgeState ? `${knowledgeState.nodeId}-${mode}` : undefined}
       className="mx-auto mt-10 max-w-2xl rounded-panel border border-subtle bg-surface p-6 shadow-sm"
     >
+      {alternate && <p className="mb-2 text-sm font-semibold">{formBLabel}</p>}
       {knowledgeState && (
         <div className="mt-4 rounded border border-subtle bg-background p-3">
           <p>{knowledgeState.title}</p>

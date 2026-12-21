@@ -1,3 +1,4 @@
+import { checkPracticeForms } from "../../alternate-request";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { generateTopic14PolynomialExtremaFromGraphOutput } from "@math-platform/math-content/knowledge-space";
@@ -128,6 +129,7 @@ describe("POST /api/activities/precalculus-topic-1-4-polynomial-extrema/submissi
         /answerKey|correctAnswer|expectedAnswer|grading|score|solution|authority/,
       );
       expect(internal).not.toHaveProperty("learningEvidence");
+      await checkPracticeForms(POST, makeRequest(submissionData), mocks.fetchInternalMutation);
     },
   );
 

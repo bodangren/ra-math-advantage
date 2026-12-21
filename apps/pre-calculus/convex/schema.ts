@@ -272,6 +272,7 @@ export default defineSchema({
     .index("by_user_and_phase", ["userId", "phaseId"]),
 
   activity_submissions: defineTable({
+    alternate: v.optional(v.literal(true)),
     userId: v.id("profiles"),
     activityId: v.id("activities"),
     stableActivityId: v.optional(v.string()),

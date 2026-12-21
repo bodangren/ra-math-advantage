@@ -89,7 +89,6 @@ function requestBody(call: unknown[]): Record<string, unknown> {
 function assertTables(
   cases: readonly {
     id: string;
-    functionName: string;
     xValues: readonly number[];
     yValues: readonly number[];
   }[],
@@ -100,16 +99,15 @@ function assertTables(
       : value.toFixed(3).replace(/0+$/, "").replace(/\.$/, "");
   const tables = screen.getAllByRole("table");
   expect(tables).toHaveLength(3);
-  for (const tableCase of cases) {
+  for (const [index, tableCase] of cases.entries()) {
+    const name = ["f", "g", "p"][index];
     const table = screen.getByRole("table", {
-      name: `Case ${tableCase.id}: ${tableCase.functionName}`,
+      name: `Case ${tableCase.id}: ${name}`,
     });
     const rows = within(table).getAllByRole("row");
     expect(rows).toHaveLength(2);
     expect(rows[0]?.textContent).toBe(`x${tableCase.xValues.map(formatValue).join("")}`);
-    expect(rows[1]?.textContent).toBe(
-      `${tableCase.functionName}(x)${tableCase.yValues.map(formatValue).join("")}`,
-    );
+    expect(rows[1]?.textContent).toBe(`${name}(x)${tableCase.yValues.map(formatValue).join("")}`);
   }
 }
 
@@ -298,6 +296,9 @@ describe("PrecalculusTopic13RatePatternClassificationPracticePilot", () => {
     ]);
     expect(() => practiceSubmissionEnvelopeSchema.parse(envelope)).not.toThrow();
     expectNoAuthority(envelope);
+
+    fireEvent.click(screen.getByRole("button", { name: "Start new attempt" }));
+    assertTables(generateTopic13RatePatternClassification(3).cases);
   });
 
   it("keeps the default Guided mode and omits the optional knowledge state", () => {

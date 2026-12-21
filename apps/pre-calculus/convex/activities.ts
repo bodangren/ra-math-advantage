@@ -1,3 +1,4 @@
+import { practiceSeed } from "../lib/practice/independent-form";
 import { internalMutation, internalQuery, type QueryCtx } from "./_generated/server";
 import type { Id } from "./_generated/dataModel";
 import { v } from "convex/values";
@@ -2947,6 +2948,7 @@ export const createServerOwnedSubmission = internalMutation({
     activityId: v.string(),
     submissionData: selectedDataValidator,
     idempotencyKey: v.string(),
+    alternate: v.optional(v.literal(true)),
   },
   returns: selectedResultValidator,
   handler: async (ctx, args) => {
@@ -2979,7 +2981,10 @@ export const createServerOwnedSubmission = internalMutation({
     const expected = selectedExpectedActivity(mode);
     const submitted = canonicalSelectedSubmission(args.submissionData, args.activityId, mode);
     const answers = submitted.answers;
-    const graded = gradeTopic11IntervalGraph(expected.variantSeed, answers);
+    const graded = gradeTopic11IntervalGraph(
+      practiceSeed(args.activityId, expected.variantSeed, args.alternate),
+      answers,
+    );
     const existing = await ctx.db
       .query("activity_submissions")
       .withIndex("by_user_and_create_idempotency_key", (q) =>
@@ -2987,6 +2992,7 @@ export const createServerOwnedSubmission = internalMutation({
       )
       .unique();
     if (existing) {
+      if (existing.alternate !== args.alternate) throw new Error("idempotency_conflict");
       const originalActivity = await ctx.db.get("activities", existing.activityId);
       const stored = selectedRecord(existing.submissionData) ? existing.submissionData : null;
       const storedEnvelopeValid =
@@ -3092,6 +3098,7 @@ export const createServerOwnedSubmission = internalMutation({
       rawAnswer: answers[part.partId as keyof typeof answers],
     }));
     const submissionId = await ctx.db.insert("activity_submissions", {
+      ...(args.alternate ? { alternate: true as const } : {}),
       userId: args.userId,
       activityId: activity._id,
       stableActivityId: args.activityId,
@@ -3132,6 +3139,7 @@ export const createPhysicalContextSubmission = internalMutation({
     userId: v.id("profiles"),
     activityId: v.string(),
     idempotencyKey: v.string(),
+    alternate: v.optional(v.literal(true)),
     submissionData: physicalContextSubmissionDataValidator,
   },
   returns: pilotSubmissionReturnValidator,
@@ -3176,7 +3184,10 @@ export const createPhysicalContextSubmission = internalMutation({
     ) {
       throw new Error("Physical-context activity has invalid grading configuration");
     }
-    const graded = gradeTopic11PhysicalContextGraphChoice(gradingConfig.variantSeed, answers);
+    const graded = gradeTopic11PhysicalContextGraphChoice(
+      practiceSeed(args.activityId, gradingConfig.variantSeed, args.alternate),
+      answers,
+    );
     const expectedPart = graded.parts[0]!;
 
     const existing = await ctx.db
@@ -3186,6 +3197,7 @@ export const createPhysicalContextSubmission = internalMutation({
       )
       .unique();
     if (existing) {
+      if (existing.alternate !== args.alternate) throw new Error("idempotency_conflict");
       const existingSubmissionData = isRecord(existing.submissionData)
         ? existing.submissionData
         : null;
@@ -3263,6 +3275,7 @@ export const createPhysicalContextSubmission = internalMutation({
       parts: graded.parts,
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      ...(args.alternate ? { alternate: true as const } : {}),
       userId: args.userId,
       activityId: activity._id,
       stableActivityId: args.activityId,
@@ -3293,6 +3306,7 @@ export const createTopic12TableAverageRateSubmission = internalMutation({
     userId: v.id("profiles"),
     activityId: v.string(),
     idempotencyKey: v.string(),
+    alternate: v.optional(v.literal(true)),
     submissionData: physicalContextSubmissionDataValidator,
   },
   returns: pilotSubmissionReturnValidator,
@@ -3351,7 +3365,10 @@ export const createTopic12TableAverageRateSubmission = internalMutation({
       throw new Error("Topic 1.2 activity has invalid grading configuration");
     }
 
-    const graded = gradeTopic12TableAverageRateChoice(gradingConfig.variantSeed, answers);
+    const graded = gradeTopic12TableAverageRateChoice(
+      practiceSeed(args.activityId, gradingConfig.variantSeed, args.alternate),
+      answers,
+    );
     const expectedPart = graded.parts[0]!;
     const existing = await ctx.db
       .query("activity_submissions")
@@ -3360,6 +3377,7 @@ export const createTopic12TableAverageRateSubmission = internalMutation({
       )
       .unique();
     if (existing) {
+      if (existing.alternate !== args.alternate) throw new Error("idempotency_conflict");
       const existingData = isRecord(existing.submissionData) ? existing.submissionData : null;
       const existingAnswers =
         existingData && isRecord(existingData.answers) ? existingData.answers : null;
@@ -3439,6 +3457,7 @@ export const createTopic12TableAverageRateSubmission = internalMutation({
     const maxScore = graded.maxScore;
     const feedback = `${score}/${maxScore} table interval selections matched the server rubric.`;
     const submissionId = await ctx.db.insert("activity_submissions", {
+      ...(args.alternate ? { alternate: true as const } : {}),
       userId: args.userId,
       activityId: activity._id,
       stableActivityId: args.activityId,
@@ -3469,6 +3488,7 @@ export const createTopic12GraphAverageRateSubmission = internalMutation({
     userId: v.id("profiles"),
     activityId: v.string(),
     idempotencyKey: v.string(),
+    alternate: v.optional(v.literal(true)),
     submissionData: physicalContextSubmissionDataValidator,
   },
   returns: pilotSubmissionReturnValidator,
@@ -3528,7 +3548,10 @@ export const createTopic12GraphAverageRateSubmission = internalMutation({
       throw new Error("Topic 1.2 graph activity has invalid grading configuration");
     }
 
-    const graded = gradeTopic12GraphAverageRateChoice(gradingConfig.variantSeed, answers);
+    const graded = gradeTopic12GraphAverageRateChoice(
+      practiceSeed(args.activityId, gradingConfig.variantSeed, args.alternate),
+      answers,
+    );
     const expectedPart = graded.parts[0]!;
     const feedback = `${graded.score}/${graded.maxScore} graph selections matched the server rubric.`;
     const existing = await ctx.db
@@ -3538,6 +3561,7 @@ export const createTopic12GraphAverageRateSubmission = internalMutation({
       )
       .unique();
     if (existing) {
+      if (existing.alternate !== args.alternate) throw new Error("idempotency_conflict");
       const existingData = isRecord(existing.submissionData) ? existing.submissionData : null;
       const existingAnswers =
         existingData && isRecord(existingData.answers) ? existingData.answers : null;
@@ -3614,6 +3638,7 @@ export const createTopic12GraphAverageRateSubmission = internalMutation({
       parts: graded.parts,
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      ...(args.alternate ? { alternate: true as const } : {}),
       userId: args.userId,
       activityId: activity._id,
       stableActivityId: args.activityId,
@@ -3644,6 +3669,7 @@ export const createTopic12PointwiseLeastRateSubmission = internalMutation({
     userId: v.id("profiles"),
     activityId: v.string(),
     idempotencyKey: v.string(),
+    alternate: v.optional(v.literal(true)),
     submissionData: physicalContextSubmissionDataValidator,
   },
   returns: pilotSubmissionReturnValidator,
@@ -3703,7 +3729,10 @@ export const createTopic12PointwiseLeastRateSubmission = internalMutation({
       throw new Error("Topic 1.2 pointwise least-rate activity has invalid grading configuration");
     }
 
-    const graded = gradeTopic12PointwiseLeastRateChoice(gradingConfig.variantSeed, answers);
+    const graded = gradeTopic12PointwiseLeastRateChoice(
+      practiceSeed(args.activityId, gradingConfig.variantSeed, args.alternate),
+      answers,
+    );
     const expectedPart = graded.parts[0]!;
     const feedback = `${graded.score}/${graded.maxScore} pointwise selections matched the server rubric.`;
     const existing = await ctx.db
@@ -3713,6 +3742,7 @@ export const createTopic12PointwiseLeastRateSubmission = internalMutation({
       )
       .unique();
     if (existing) {
+      if (existing.alternate !== args.alternate) throw new Error("idempotency_conflict");
       const existingData = isRecord(existing.submissionData) ? existing.submissionData : null;
       const existingAnswers =
         existingData && isRecord(existingData.answers) ? existingData.answers : null;
@@ -3799,6 +3829,7 @@ export const createTopic12PointwiseLeastRateSubmission = internalMutation({
       parts: graded.parts,
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      ...(args.alternate ? { alternate: true as const } : {}),
       userId: args.userId,
       activityId: activity._id,
       stableActivityId: args.activityId,
@@ -3829,6 +3860,7 @@ export const createTopic12NegativeRateContextSubmission = internalMutation({
     userId: v.id("profiles"),
     activityId: v.string(),
     idempotencyKey: v.string(),
+    alternate: v.optional(v.literal(true)),
     submissionData: physicalContextSubmissionDataValidator,
   },
   returns: pilotSubmissionReturnValidator,
@@ -3893,7 +3925,10 @@ export const createTopic12NegativeRateContextSubmission = internalMutation({
       throw new Error("Topic 1.2 negative-rate context activity has invalid grading configuration");
     }
 
-    const graded = gradeTopic12NegativeRateContextChoice(gradingConfig.variantSeed, answers);
+    const graded = gradeTopic12NegativeRateContextChoice(
+      practiceSeed(args.activityId, gradingConfig.variantSeed, args.alternate),
+      answers,
+    );
     const expectedPart = graded.parts[0]!;
     const feedback = `${graded.score}/${graded.maxScore} negative-rate context selections matched the server rubric.`;
     const existing = await ctx.db
@@ -3903,6 +3938,7 @@ export const createTopic12NegativeRateContextSubmission = internalMutation({
       )
       .unique();
     if (existing) {
+      if (existing.alternate !== args.alternate) throw new Error("idempotency_conflict");
       const existingData = isRecord(existing.submissionData) ? existing.submissionData : null;
       const existingAnswers =
         existingData && isRecord(existingData.answers) ? existingData.answers : null;
@@ -3990,6 +4026,7 @@ export const createTopic12NegativeRateContextSubmission = internalMutation({
       parts: graded.parts,
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      ...(args.alternate ? { alternate: true as const } : {}),
       userId: args.userId,
       activityId: activity._id,
       stableActivityId: args.activityId,
@@ -4020,6 +4057,7 @@ export const createTopic12QuadraticNegativeRateIntervalSubmission = internalMuta
     userId: v.id("profiles"),
     activityId: v.string(),
     idempotencyKey: v.string(),
+    alternate: v.optional(v.literal(true)),
     submissionData: physicalContextSubmissionDataValidator,
   },
   returns: pilotSubmissionReturnValidator,
@@ -4090,7 +4128,7 @@ export const createTopic12QuadraticNegativeRateIntervalSubmission = internalMuta
     }
 
     const graded = gradeTopic12QuadraticNegativeRateIntervalChoice(
-      gradingConfig.variantSeed,
+      practiceSeed(args.activityId, gradingConfig.variantSeed, args.alternate),
       answers,
     );
     const expectedPart = graded.parts[0]!;
@@ -4102,6 +4140,7 @@ export const createTopic12QuadraticNegativeRateIntervalSubmission = internalMuta
       )
       .unique();
     if (existing) {
+      if (existing.alternate !== args.alternate) throw new Error("idempotency_conflict");
       const existingData = isRecord(existing.submissionData) ? existing.submissionData : null;
       const existingAnswers =
         existingData && isRecord(existingData.answers) ? existingData.answers : null;
@@ -4189,6 +4228,7 @@ export const createTopic12QuadraticNegativeRateIntervalSubmission = internalMuta
       parts: graded.parts,
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      ...(args.alternate ? { alternate: true as const } : {}),
       userId: args.userId,
       activityId: activity._id,
       stableActivityId: args.activityId,
@@ -4219,6 +4259,7 @@ export const createTopic13RatePatternClassificationSubmission = internalMutation
     userId: v.id("profiles"),
     activityId: v.string(),
     idempotencyKey: v.string(),
+    alternate: v.optional(v.literal(true)),
     submissionData: topic13RatePatternClassificationSubmissionDataValidator,
   },
   returns: pilotSubmissionReturnValidator,
@@ -4283,7 +4324,10 @@ export const createTopic13RatePatternClassificationSubmission = internalMutation
       );
     }
 
-    const graded = gradeTopic13RatePatternClassification(gradingConfig.variantSeed, answers);
+    const graded = gradeTopic13RatePatternClassification(
+      practiceSeed(args.activityId, gradingConfig.variantSeed, args.alternate),
+      answers,
+    );
     const feedback = `${graded.score}/${graded.maxScore} rate-pattern classifications matched the server rubric.`;
     const existing = await ctx.db
       .query("activity_submissions")
@@ -4292,6 +4336,7 @@ export const createTopic13RatePatternClassificationSubmission = internalMutation
       )
       .unique();
     if (existing) {
+      if (existing.alternate !== args.alternate) throw new Error("idempotency_conflict");
       const existingData = isRecord(existing.submissionData) ? existing.submissionData : null;
       const existingAnswers =
         existingData && isRecord(existingData.answers) ? existingData.answers : null;
@@ -4388,6 +4433,7 @@ export const createTopic13RatePatternClassificationSubmission = internalMutation
       parts: graded.parts,
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      ...(args.alternate ? { alternate: true as const } : {}),
       userId: args.userId,
       activityId: activity._id,
       stableActivityId: args.activityId,
@@ -4418,6 +4464,7 @@ export const createTopic14PolynomialDegreeLeadingCoefficientSubmission = interna
     userId: v.id("profiles"),
     activityId: v.string(),
     idempotencyKey: v.string(),
+    alternate: v.optional(v.literal(true)),
     submissionData: topic14PolynomialDegreeLeadingCoefficientSubmissionDataValidator,
   },
   returns: pilotSubmissionReturnValidator,
@@ -4484,7 +4531,7 @@ export const createTopic14PolynomialDegreeLeadingCoefficientSubmission = interna
     }
 
     const graded = gradeTopic14PolynomialDegreeLeadingCoefficient(
-      gradingConfig.variantSeed,
+      practiceSeed(args.activityId, gradingConfig.variantSeed, args.alternate),
       answers,
     );
     const feedback = `${graded.score}/${graded.maxScore} degree and leading coefficient responses matched the server rubric.`;
@@ -4495,6 +4542,7 @@ export const createTopic14PolynomialDegreeLeadingCoefficientSubmission = interna
       )
       .unique();
     if (existing) {
+      if (existing.alternate !== args.alternate) throw new Error("idempotency_conflict");
       const existingData = isRecord(existing.submissionData) ? existing.submissionData : null;
       const existingAnswers =
         existingData && isRecord(existingData.answers) ? existingData.answers : null;
@@ -4598,6 +4646,7 @@ export const createTopic14PolynomialDegreeLeadingCoefficientSubmission = interna
       parts: graded.parts,
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      ...(args.alternate ? { alternate: true as const } : {}),
       userId: args.userId,
       activityId: activity._id,
       stableActivityId: args.activityId,
@@ -4843,6 +4892,7 @@ export const createTopic14PolynomialExtremaFromGraphSubmission = internalMutatio
     userId: v.id("profiles"),
     activityId: v.string(),
     idempotencyKey: v.string(),
+    alternate: v.optional(v.literal(true)),
     submissionData: topic14PolynomialExtremaSubmissionDataValidator,
   },
   returns: pilotSubmissionReturnValidator,
@@ -4904,7 +4954,10 @@ export const createTopic14PolynomialExtremaFromGraphSubmission = internalMutatio
       throw new Error("Topic 1.4 polynomial extrema activity has invalid grading configuration");
     }
 
-    const graded = gradeTopic14PolynomialExtremaFromGraph(expectedConfig.variantSeed, answers);
+    const graded = gradeTopic14PolynomialExtremaFromGraph(
+      practiceSeed(args.activityId, expectedConfig.variantSeed, args.alternate),
+      answers,
+    );
     const feedback = `${graded.score}/${graded.maxScore} extrema responses matched the server rubric.`;
     const existing = await ctx.db
       .query("activity_submissions")
@@ -4913,6 +4966,7 @@ export const createTopic14PolynomialExtremaFromGraphSubmission = internalMutatio
       )
       .unique();
     if (existing) {
+      if (existing.alternate !== args.alternate) throw new Error("idempotency_conflict");
       const existingData = isRecord(existing.submissionData) ? existing.submissionData : null;
       const existingAnswers =
         existingData && isRecord(existingData.answers) ? existingData.answers : null;
@@ -5031,6 +5085,7 @@ export const createTopic14PolynomialExtremaFromGraphSubmission = internalMutatio
       parts: graded.parts,
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      ...(args.alternate ? { alternate: true as const } : {}),
       userId: args.userId,
       activityId: activity._id,
       stableActivityId: args.activityId,
@@ -5272,6 +5327,7 @@ export const createTopic14RateSignAndTrendSubmission = internalMutation({
     userId: v.id("profiles"),
     activityId: v.string(),
     idempotencyKey: v.string(),
+    alternate: v.optional(v.literal(true)),
     submissionData: topic14RateSignAndTrendSubmissionDataValidator,
   },
   returns: pilotSubmissionReturnValidator,
@@ -5333,7 +5389,10 @@ export const createTopic14RateSignAndTrendSubmission = internalMutation({
       throw new Error("Topic 1.4 rate sign and trend activity has invalid grading configuration");
     }
 
-    const graded = gradeTopic14RateSignAndTrend(expectedConfig.variantSeed, answers);
+    const graded = gradeTopic14RateSignAndTrend(
+      practiceSeed(args.activityId, expectedConfig.variantSeed, args.alternate),
+      answers,
+    );
     const feedback = `${graded.score}/${graded.maxScore} rate sign and trend responses matched the server rubric.`;
     const existing = await ctx.db
       .query("activity_submissions")
@@ -5342,6 +5401,7 @@ export const createTopic14RateSignAndTrendSubmission = internalMutation({
       )
       .unique();
     if (existing) {
+      if (existing.alternate !== args.alternate) throw new Error("idempotency_conflict");
       const existingData = isRecord(existing.submissionData) ? existing.submissionData : null;
       const existingAnswers =
         existingData && isRecord(existingData.answers) ? existingData.answers : null;
@@ -5455,6 +5515,7 @@ export const createTopic14RateSignAndTrendSubmission = internalMutation({
       parts: graded.parts,
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      ...(args.alternate ? { alternate: true as const } : {}),
       userId: args.userId,
       activityId: activity._id,
       stableActivityId: args.activityId,
@@ -5701,6 +5762,7 @@ export const createTopic14PolynomialEndBehaviorSubmission = internalMutation({
     userId: v.id("profiles"),
     activityId: v.string(),
     idempotencyKey: v.string(),
+    alternate: v.optional(v.literal(true)),
     submissionData: topic14PolynomialEndBehaviorSubmissionDataValidator,
   },
   returns: pilotSubmissionReturnValidator,
@@ -5764,7 +5826,10 @@ export const createTopic14PolynomialEndBehaviorSubmission = internalMutation({
       );
     }
 
-    const graded = gradeTopic14PolynomialEndBehavior(expectedConfig.variantSeed, answers);
+    const graded = gradeTopic14PolynomialEndBehavior(
+      practiceSeed(args.activityId, expectedConfig.variantSeed, args.alternate),
+      answers,
+    );
     const feedback = `${graded.score}/${graded.maxScore} polynomial end-behavior responses matched the server rubric.`;
     const existing = await ctx.db
       .query("activity_submissions")
@@ -5773,6 +5838,7 @@ export const createTopic14PolynomialEndBehaviorSubmission = internalMutation({
       )
       .unique();
     if (existing) {
+      if (existing.alternate !== args.alternate) throw new Error("idempotency_conflict");
       const existingData = isRecord(existing.submissionData) ? existing.submissionData : null;
       const existingAnswers =
         existingData && isRecord(existingData.answers) ? existingData.answers : null;
@@ -5887,6 +5953,7 @@ export const createTopic14PolynomialEndBehaviorSubmission = internalMutation({
       parts: graded.parts,
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      ...(args.alternate ? { alternate: true as const } : {}),
       userId: args.userId,
       activityId: activity._id,
       stableActivityId: args.activityId,
@@ -6178,6 +6245,7 @@ export const createTopic16EquationEndBehaviorSubmission = internalMutation({
     userId: v.id("profiles"),
     activityId: v.string(),
     idempotencyKey: v.string(),
+    alternate: v.optional(v.literal(true)),
     submissionData: topic16EquationEndBehaviorSubmissionDataValidator,
   },
   returns: pilotSubmissionReturnValidator,
@@ -6243,7 +6311,10 @@ export const createTopic16EquationEndBehaviorSubmission = internalMutation({
       throw new Error("Topic 1.6 equation end behavior activity has invalid grading configuration");
     }
 
-    const graded = gradeTopic16EquationEndBehavior(expectedConfig.variantSeed, answers);
+    const graded = gradeTopic16EquationEndBehavior(
+      practiceSeed(args.activityId, expectedConfig.variantSeed, args.alternate),
+      answers,
+    );
     const feedback = `${graded.score}/${graded.maxScore} polynomial equation end-behavior responses matched the server rubric.`;
     const existing = await ctx.db
       .query("activity_submissions")
@@ -6252,6 +6323,7 @@ export const createTopic16EquationEndBehaviorSubmission = internalMutation({
       )
       .unique();
     if (existing) {
+      if (existing.alternate !== args.alternate) throw new Error("idempotency_conflict");
       const existingData = isRecord(existing.submissionData) ? existing.submissionData : null;
       const existingAnswers =
         existingData && isRecord(existingData.answers) ? existingData.answers : null;
@@ -6380,6 +6452,7 @@ export const createTopic16EquationEndBehaviorSubmission = internalMutation({
       parts: graded.parts,
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      ...(args.alternate ? { alternate: true as const } : {}),
       userId: args.userId,
       activityId: activity._id,
       stableActivityId: args.activityId,
@@ -6642,6 +6715,7 @@ export const createTopic15RealZerosAndMultiplicitiesSubmission = internalMutatio
     userId: v.id("profiles"),
     activityId: v.string(),
     idempotencyKey: v.string(),
+    alternate: v.optional(v.literal(true)),
     submissionData: topic15RealZerosAndMultiplicitiesSubmissionDataValidator,
   },
   returns: pilotSubmissionReturnValidator,
@@ -6707,7 +6781,10 @@ export const createTopic15RealZerosAndMultiplicitiesSubmission = internalMutatio
       );
     }
 
-    const graded = gradeTopic15RealZerosAndMultiplicities(expectedConfig.variantSeed, answers);
+    const graded = gradeTopic15RealZerosAndMultiplicities(
+      practiceSeed(args.activityId, expectedConfig.variantSeed, args.alternate),
+      answers,
+    );
     const feedback = `${graded.score}/${graded.maxScore} real-zero and multiplicity responses matched the server rubric.`;
     const existing = await ctx.db
       .query("activity_submissions")
@@ -6716,6 +6793,7 @@ export const createTopic15RealZerosAndMultiplicitiesSubmission = internalMutatio
       )
       .unique();
     if (existing) {
+      if (existing.alternate !== args.alternate) throw new Error("idempotency_conflict");
       const existingData = isRecord(existing.submissionData) ? existing.submissionData : null;
       const existingAnswers =
         existingData && isRecord(existingData.answers) ? existingData.answers : null;
@@ -6830,6 +6908,7 @@ export const createTopic15RealZerosAndMultiplicitiesSubmission = internalMutatio
       parts: graded.parts,
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      ...(args.alternate ? { alternate: true as const } : {}),
       userId: args.userId,
       activityId: activity._id,
       stableActivityId: args.activityId,
@@ -7314,6 +7393,7 @@ export const createTopic15PolynomialInequalitySubmission = internalMutation({
     userId: v.id("profiles"),
     activityId: v.string(),
     idempotencyKey: v.string(),
+    alternate: v.optional(v.literal(true)),
     submissionData: topic15PolynomialInequalitySubmissionDataValidator,
   },
   returns: pilotSubmissionReturnValidator,
@@ -7368,7 +7448,10 @@ export const createTopic15PolynomialInequalitySubmission = internalMutation({
       throw new Error("Topic 1.5 polynomial inequality activity has invalid grading configuration");
     }
 
-    const graded = gradeTopic15PolynomialInequalitySignChart(expectedConfig.variantSeed, answers);
+    const graded = gradeTopic15PolynomialInequalitySignChart(
+      practiceSeed(args.activityId, expectedConfig.variantSeed, args.alternate),
+      answers,
+    );
     const feedback = `${graded.score}/${graded.maxScore} polynomial-inequality-sign-chart response matched the server rubric.`;
     const existing = await ctx.db
       .query("activity_submissions")
@@ -7377,6 +7460,7 @@ export const createTopic15PolynomialInequalitySubmission = internalMutation({
       )
       .unique();
     if (existing) {
+      if (existing.alternate !== args.alternate) throw new Error("idempotency_conflict");
       const existingData = isRecord(existing.submissionData) ? existing.submissionData : null;
       const existingAnswers =
         existingData && isRecord(existingData.answers) ? existingData.answers : null;
@@ -7523,6 +7607,7 @@ export const createTopic15PolynomialInequalitySubmission = internalMutation({
       parts: graded.parts,
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      ...(args.alternate ? { alternate: true as const } : {}),
       userId: args.userId,
       activityId: activity._id,
       stableActivityId: args.activityId,
@@ -7553,6 +7638,7 @@ export const createTopic15LeastPolynomialDegreeSubmission = internalMutation({
     userId: v.id("profiles"),
     activityId: v.string(),
     idempotencyKey: v.string(),
+    alternate: v.optional(v.literal(true)),
     submissionData: topic15LeastPolynomialDegreeSubmissionDataValidator,
   },
   returns: pilotSubmissionReturnValidator,
@@ -7609,7 +7695,10 @@ export const createTopic15LeastPolynomialDegreeSubmission = internalMutation({
       );
     }
 
-    const graded = gradeTopic15LeastPolynomialDegree(expectedConfig.variantSeed, answers);
+    const graded = gradeTopic15LeastPolynomialDegree(
+      practiceSeed(args.activityId, expectedConfig.variantSeed, args.alternate),
+      answers,
+    );
     const feedback = `${graded.score}/${graded.maxScore} least-polynomial-degree response matched the server rubric.`;
     const existing = await ctx.db
       .query("activity_submissions")
@@ -7618,6 +7707,7 @@ export const createTopic15LeastPolynomialDegreeSubmission = internalMutation({
       )
       .unique();
     if (existing) {
+      if (existing.alternate !== args.alternate) throw new Error("idempotency_conflict");
       const existingData = isRecord(existing.submissionData) ? existing.submissionData : null;
       const existingAnswers =
         existingData && isRecord(existingData.answers) ? existingData.answers : null;
@@ -7731,6 +7821,7 @@ export const createTopic15LeastPolynomialDegreeSubmission = internalMutation({
       parts: graded.parts,
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      ...(args.alternate ? { alternate: true as const } : {}),
       userId: args.userId,
       activityId: activity._id,
       stableActivityId: args.activityId,
@@ -7993,6 +8084,7 @@ export const createTopic13ConcavitySubmission = internalMutation({
     userId: v.id("profiles"),
     activityId: v.string(),
     idempotencyKey: v.string(),
+    alternate: v.optional(v.literal(true)),
     submissionData: topic13ConcavitySubmissionDataValidator,
   },
   returns: pilotSubmissionReturnValidator,
@@ -8053,7 +8145,10 @@ export const createTopic13ConcavitySubmission = internalMutation({
       throw new Error("Topic 1.3 concavity activity has invalid grading configuration");
     }
 
-    const graded = gradeTopic13ConcavityFromRateChange(gradingConfig.variantSeed, answers);
+    const graded = gradeTopic13ConcavityFromRateChange(
+      practiceSeed(args.activityId, gradingConfig.variantSeed, args.alternate),
+      answers,
+    );
     const expectedPart = graded.parts[0]!;
     const feedback = `${graded.score}/${graded.maxScore} concavity classifications matched the server rubric.`;
     const existing = await ctx.db
@@ -8063,6 +8158,7 @@ export const createTopic13ConcavitySubmission = internalMutation({
       )
       .unique();
     if (existing) {
+      if (existing.alternate !== args.alternate) throw new Error("idempotency_conflict");
       const existingData = isRecord(existing.submissionData) ? existing.submissionData : null;
       const existingAnswers =
         existingData && isRecord(existingData.answers) ? existingData.answers : null;
@@ -8150,6 +8246,7 @@ export const createTopic13ConcavitySubmission = internalMutation({
       parts: graded.parts,
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      ...(args.alternate ? { alternate: true as const } : {}),
       userId: args.userId,
       activityId: activity._id,
       stableActivityId: args.activityId,
@@ -8536,6 +8633,7 @@ export const createTopic12PointwiseRateOrderingSubmission = internalMutation({
     userId: v.id("profiles"),
     activityId: v.string(),
     idempotencyKey: v.string(),
+    alternate: v.optional(v.literal(true)),
     submissionData: topic12PointwiseRateOrderingSubmissionDataValidator,
   },
   returns: pilotSubmissionReturnValidator,
@@ -8597,7 +8695,10 @@ export const createTopic12PointwiseRateOrderingSubmission = internalMutation({
       );
     }
 
-    const graded = gradeTopic12PointwiseRateOrdering(gradingConfig.variantSeed, answers);
+    const graded = gradeTopic12PointwiseRateOrdering(
+      practiceSeed(args.activityId, gradingConfig.variantSeed, args.alternate),
+      answers,
+    );
     const expectedPart = graded.parts[0]!;
     const feedback = `${graded.score}/${graded.maxScore} pointwise selections matched the server rubric.`;
     const existing = await ctx.db
@@ -8607,6 +8708,7 @@ export const createTopic12PointwiseRateOrderingSubmission = internalMutation({
       )
       .unique();
     if (existing) {
+      if (existing.alternate !== args.alternate) throw new Error("idempotency_conflict");
       const existingData = isRecord(existing.submissionData) ? existing.submissionData : null;
       const existingAnswers =
         existingData && isRecord(existingData.answers) ? existingData.answers : null;
@@ -8702,6 +8804,7 @@ export const createTopic12PointwiseRateOrderingSubmission = internalMutation({
       parts: graded.parts,
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      ...(args.alternate ? { alternate: true as const } : {}),
       userId: args.userId,
       activityId: activity._id,
       stableActivityId: args.activityId,
@@ -9907,6 +10010,7 @@ async function activeTopic11Student(ctx: QueryCtx, learnerId: Id<"profiles">) {
 }
 
 const savedPracticeValidator = v.object({
+  alternate: v.optional(v.literal(true)),
   mode: v.union(v.literal("guided_practice"), v.literal("independent_practice")),
   submissionId: v.id("activity_submissions"),
   attemptOrdinal: v.number(),
@@ -9922,11 +10026,7 @@ const savedPracticeValidator = v.object({
   ),
 });
 
-function validStoredReceipt(
-  receipt: Record<string, unknown>,
-  mode: "guided_practice" | "independent_practice",
-  now: number,
-) {
+function validStoredReceipt(receipt: Record<string, unknown>, independent: boolean, now: number) {
   if (
     !Number.isFinite(receipt.createdAt) ||
     Number(receipt.createdAt) < 0 ||
@@ -9935,7 +10035,6 @@ function validStoredReceipt(
     receipt.kstApplied !== false
   )
     return false;
-  const independent = mode === "independent_practice";
   return (
     receipt.masteryApplied === independent &&
     selectedSameRecord(receipt.decision, {
@@ -9972,6 +10071,8 @@ async function readSavedPractice(
     submission.userId !== learnerId ||
     submission.activityId !== activity._id ||
     submission.stableActivityId !== expected.stableActivityId ||
+    (submission.alternate !== undefined &&
+      (mode !== "independent_practice" || submission.alternate !== true)) ||
     submission.masteryContractVersion !== "learning-evidence.v1" ||
     !Number.isSafeInteger(submission.attemptOrdinal) ||
     (submission.attemptOrdinal ?? 0) < 1 ||
@@ -10015,7 +10116,10 @@ async function readSavedPractice(
   } catch {
     return null;
   }
-  const graded = gradeTopic11IntervalGraph(expected.variantSeed, submitted.answers);
+  const graded = gradeTopic11IntervalGraph(
+    practiceSeed(expected.stableActivityId, expected.variantSeed, submission.alternate),
+    submitted.answers,
+  );
   const feedback = `${graded.score}/${graded.maxScore} interval classifications matched the server rubric.`;
   if (
     submission.score !== graded.score ||
@@ -10049,11 +10153,12 @@ async function readSavedPractice(
           Number.isFinite(receipt.updatedAt) &&
           receipt.updatedAt >= receipt.createdAt &&
           receipt.updatedAt <= now &&
-          validStoredReceipt(receipt, mode, now)
+          validStoredReceipt(receipt, mode === "independent_practice" && !submission.alternate, now)
         ? "delivered"
         : "invalid_receipt";
   return {
     mode,
+    ...(submission.alternate ? { alternate: true as const } : {}),
     submissionId: submission._id,
     attemptOrdinal: submission.attemptOrdinal!,
     submittedAt: submission.submittedAt,

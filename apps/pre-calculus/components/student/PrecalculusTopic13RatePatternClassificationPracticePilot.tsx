@@ -1,4 +1,5 @@
 "use client";
+import { formBLabel, practiceSeed } from "@/lib/practice/independent-form";
 import { OptionalPracticeLink } from "./OptionalPracticeLink";
 import { canReviewScore, parseEvidenceResponse } from "@/lib/practice/submission-client";
 
@@ -30,6 +31,8 @@ export type PrecalculusTopic13RatePatternClassificationKnowledgeState = {
   readiness: "ready" | "blocked" | "awaiting_teacher_exposure";
 };
 
+// The generator uses l for linear and q for quadratic. Use names that do not reveal the class.
+const FUNCTION_NAMES = { a: "f", b: "g", c: "p" };
 const GUIDED_STEPS = [
   "Find each input width.",
   "Divide each output change by its input width.",
@@ -58,9 +61,6 @@ function hasExactKeys(value: Record<string, unknown>, keys: string): boolean {
   return Object.keys(value).sort().join("|") === keys;
 }
 
-const validateEvidenceResponse = (value: unknown) =>
-  parseEvidenceResponse(value, RATE_PATTERN_CLASSIFICATION_PRACTICE_ERROR);
-
 export function PrecalculusTopic13RatePatternClassificationPracticePilot({
   mode: requestedMode,
   knowledgeState,
@@ -69,13 +69,14 @@ export function PrecalculusTopic13RatePatternClassificationPracticePilot({
   knowledgeState?: PrecalculusTopic13RatePatternClassificationKnowledgeState;
 }) {
   const mode = requestedMode ?? "guided_practice";
-  const seed = mode === "guided_practice" ? 1 : 2;
+  const [attemptKey, setAttemptKey] = useState(0);
+  const alternate = mode === "independent_practice" && attemptKey % 2 === 1;
   const activityId =
     mode === "guided_practice"
       ? PRECALCULUS_TOPIC_13_RATE_PATTERN_CLASSIFICATION_GUIDED_ACTIVITY_ID
       : PRECALCULUS_TOPIC_13_RATE_PATTERN_CLASSIFICATION_INDEPENDENT_ACTIVITY_ID;
+  const seed = practiceSeed(activityId, mode === "guided_practice" ? 1 : 2, alternate);
   const variant = generateTopic13RatePatternClassification(seed);
-  const [attemptKey, setAttemptKey] = useState(0);
   const router = useRouter();
   const [status, setStatus] = useState<PracticeStatus>("idle");
   const [feedback, setFeedback] = useState<string | null>(null);
@@ -88,7 +89,7 @@ export function PrecalculusTopic13RatePatternClassificationPracticePilot({
   const submissionIdRef = useRef<string | null>(null);
   const cases = variant.cases.map((tableCase) => ({
     id: tableCase.id,
-    functionName: tableCase.functionName,
+    functionName: FUNCTION_NAMES[tableCase.id],
     xValues: [...tableCase.xValues],
     yValues: [...tableCase.yValues],
   }));
@@ -117,7 +118,11 @@ export function PrecalculusTopic13RatePatternClassificationPracticePilot({
     const body = await readJson(response);
     if (!response.ok) throw new Error("Evidence delivery failed.");
 
-    const evidence = validateEvidenceResponse(body);
+    const evidence = parseEvidenceResponse(
+      body,
+      RATE_PATTERN_CLASSIFICATION_PRACTICE_ERROR,
+      alternate,
+    );
     const reason = evidence.decision.reason;
     if (
       reason === "awaiting_teacher_exposure" ||
@@ -171,6 +176,7 @@ export function PrecalculusTopic13RatePatternClassificationPracticePilot({
           headers: {
             "content-type": "application/json",
             "Idempotency-Key": createKeyRef.current,
+            ...(alternate ? { "X-Practice-Form": "B" } : {}),
           },
           body: JSON.stringify(envelopeRef.current),
         });
@@ -212,6 +218,7 @@ export function PrecalculusTopic13RatePatternClassificationPracticePilot({
       id={knowledgeState ? `${knowledgeState.nodeId}-${mode}` : undefined}
       className="mx-auto mt-10 max-w-2xl rounded-panel border border-subtle bg-surface p-6 shadow-sm"
     >
+      {alternate && <p className="mb-2 text-sm font-semibold">{formBLabel}</p>}
       {knowledgeState && (
         <div className="mt-4 rounded border border-subtle bg-background p-3">
           <p>{knowledgeState.title}</p>

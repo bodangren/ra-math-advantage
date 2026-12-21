@@ -1,3 +1,4 @@
+import { checkPracticeForms } from "../../alternate-request";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
@@ -168,6 +169,7 @@ describe("POST /api/activities/precalculus-topic-1-5-real-zeros-and-multipliciti
         /answerKey|correctAnswer|expectedAnswer|grading|score|solution|authority/,
       );
       expect(internal).not.toHaveProperty("learningEvidence");
+      await checkPracticeForms(POST, makeRequest(submissionData), mocks.fetchInternalMutation);
     },
   );
 

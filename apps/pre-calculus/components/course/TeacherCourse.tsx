@@ -1,4 +1,5 @@
 "use client";
+import { formBLabel } from "@/lib/practice/independent-form";
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -38,6 +39,7 @@ type Student = {
     maxScore?: number;
     feedback?: string;
     stableActivityId?: string;
+    alternate?: true;
     submittedAt: number;
     topic11TeacherConfirmed?: boolean;
   }[];
@@ -329,6 +331,7 @@ function PracticeResults({ submissions }: Pick<Student, "submissions">) {
           <li key={s._id}>
             {s.stableActivityId ?? "Practice"}: {s.score ?? "Ungraded"}/{s.maxScore ?? "—"}{" "}
             {s.feedback}
+            {s.alternate && <p>{formBLabel}</p>}
             {s === degreeResult && (
               <p className="mt-2">
                 This score checks only the least degree. In Topic 1.5 Independent Practice, Problem

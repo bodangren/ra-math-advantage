@@ -1,3 +1,4 @@
+import { checkPracticeForms } from "../../alternate-request";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { generateTopic12NegativeRateContextChoiceOutput } from "@math-platform/math-content/knowledge-space";
@@ -110,6 +111,7 @@ describe("POST /api/activities/precalculus-topic-1-2-negative-rate-context/submi
         },
       );
       expect(internal).not.toHaveProperty("learningEvidence");
+      await checkPracticeForms(POST, makeRequest(submissionData), mocks.fetchInternalMutation);
     },
   );
 

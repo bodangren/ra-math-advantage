@@ -1,4 +1,5 @@
 "use client";
+import { formBLabel, practiceSeed } from "@/lib/practice/independent-form";
 import { OptionalPracticeLink } from "./OptionalPracticeLink";
 
 import { useRef, useState } from "react";
@@ -41,6 +42,7 @@ function createIdempotencyKey(): string {
 export type PrecalculusPilotMode = "guided_practice" | "independent_practice";
 
 export type SavedPrecalculusPractice = {
+  alternate?: true;
   mode: PrecalculusPilotMode;
   submissionId: string;
   attemptOrdinal: number;
@@ -93,6 +95,7 @@ function parseSubmissionReceipt(value: Record<string, unknown>) {
 function parseEvidenceReceipt(
   value: Record<string, unknown>,
   mode: PrecalculusPilotMode,
+  alternate: boolean,
 ): EvidenceResponse {
   if (
     !hasExactKeys(value, ["persisted", "masteryApplied", "kstApplied", "delivery", "decision"]) ||
@@ -125,7 +128,10 @@ function parseEvidenceReceipt(
     throw new Error("Evidence delivery failed. Please retry.");
   const awaiting = decision.reason === "awaiting_teacher_exposure";
   const independent = decision.reason === "eligible";
-  if (!awaiting && (mode === "guided_practice") !== (decision.reason === "ungraded_evidence"))
+  if (
+    !awaiting &&
+    (mode === "guided_practice" || alternate) !== (decision.reason === "ungraded_evidence")
+  )
     throw new Error("Evidence delivery failed. Please retry.");
   if (
     decision.eligible !== independent ||
@@ -139,7 +145,7 @@ function parseEvidenceReceipt(
   return value as unknown as EvidenceResponse;
 }
 
-async function sendEvidence(submissionId: string, mode: PrecalculusPilotMode) {
+async function sendEvidence(submissionId: string, mode: PrecalculusPilotMode, alternate: boolean) {
   const response = await fetch("/api/learning-evidence/precalculus-pilot", {
     method: "POST",
     headers: { "content-type": "application/json" },
@@ -148,7 +154,7 @@ async function sendEvidence(submissionId: string, mode: PrecalculusPilotMode) {
   const body = await readJson(response);
   if (!response.ok) throw new Error("Evidence delivery failed. Please retry.");
 
-  return parseEvidenceReceipt(body, mode);
+  return parseEvidenceReceipt(body, mode, alternate);
 }
 
 export function SavedPrecalculusPracticeResult({
@@ -168,7 +174,11 @@ export function SavedPrecalculusPracticeResult({
     submittingRef.current = true;
     setMessage(null);
     try {
-      const evidence = await sendEvidence(result.submissionId, result.mode);
+      const evidence = await sendEvidence(
+        result.submissionId,
+        result.mode,
+        result.alternate === true,
+      );
       if (!evidence.persisted) {
         setMessage("Complete this skill with your teacher before you retry evidence delivery.");
         return;
@@ -188,6 +198,7 @@ export function SavedPrecalculusPracticeResult({
     <div className="mb-4 rounded border border-subtle bg-background p-3">
       <h2>Saved {result.mode === "guided_practice" ? "guided" : "independent"} attempt</h2>
       <p>Attempt {result.attemptOrdinal}</p>
+      {result.alternate && <p>{formBLabel}</p>}
       <p>
         Saved score: {result.score}/{result.maxScore}
       </p>
@@ -240,7 +251,8 @@ export function PrecalculusMasteryAdvantagePilot({
   savedResult?: SavedPrecalculusPractice | null;
 }) {
   const activityId = stableActivityId ?? `${PRECALCULUS_PILOT_NODE_ID}.${mode}`;
-  const [attemptKey, setAttemptKey] = useState(0);
+  const [attemptKey, setAttemptKey] = useState(savedResult?.alternate ? 1 : 0);
+  const alternate = mode === "independent_practice" && attemptKey % 2 === 1;
   const router = useRouter();
   const [status, setStatus] = useState<"idle" | "saving" | "ready" | "error">("idle");
   const [feedback, setFeedback] = useState<string | null>(null);
@@ -253,7 +265,7 @@ export function PrecalculusMasteryAdvantagePilot({
   const createKeyRef = useRef<string | null>(null);
   const submissionIdRef = useRef<string | null>(null);
   const submittingRef = useRef(false);
-  const intervalGraph = generateTopic11IntervalGraph(seed);
+  const intervalGraph = generateTopic11IntervalGraph(practiceSeed(activityId, seed, alternate));
   const generatedActivityProps: IntervalClassificationProps =
     mode === "guided_practice"
       ? {
@@ -282,10 +294,12 @@ export function PrecalculusMasteryAdvantagePilot({
           points: intervalGraph.points.map(({ x, y }) => ({ x, y })),
           presentationMode: "independent_practice",
         };
-  const sharedActivityProps = activityProps ?? generatedActivityProps;
+  const sharedActivityProps = alternate
+    ? generatedActivityProps
+    : (activityProps ?? generatedActivityProps);
 
   async function deliverEvidence(submissionId: string) {
-    const evidence = await sendEvidence(submissionId, mode);
+    const evidence = await sendEvidence(submissionId, mode, alternate);
     const reason = evidence.decision?.reason;
     if (
       reason === "awaiting_teacher_exposure" ||
@@ -343,6 +357,7 @@ export function PrecalculusMasteryAdvantagePilot({
           headers: {
             "content-type": "application/json",
             "Idempotency-Key": createKeyRef.current,
+            ...(alternate ? { "X-Practice-Form": "B" } : {}),
           },
           body: JSON.stringify(envelopeRef.current),
         });
@@ -370,6 +385,7 @@ export function PrecalculusMasteryAdvantagePilot({
       id={knowledgeState ? `${knowledgeState.nodeId}-${mode}` : undefined}
       className="mx-auto mt-10 max-w-2xl rounded-panel border border-subtle bg-surface p-6 shadow-sm"
     >
+      {alternate && showFreshAttempt && <p className="mb-2 text-sm font-semibold">{formBLabel}</p>}
       {knowledgeState && (
         <div className="mt-4 rounded border border-subtle bg-background p-3">
           <p>{knowledgeState.title}</p>

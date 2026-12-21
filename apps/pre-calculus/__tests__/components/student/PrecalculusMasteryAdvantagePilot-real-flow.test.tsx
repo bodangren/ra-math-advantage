@@ -336,16 +336,16 @@ it.each([GUIDED, INDEPENDENT])(
   async (stableActivityId) => {
     const h = addEvidenceTables(harness(stableActivityId));
     addTeacherExposure(h, Date.now() - 1);
+    const [write, deliver] = await Promise.all([handler(), evidenceHandler()]);
     const create = createPrecalculusPilotSubmissionRoute({
       requireStudentSession: async () => ({ sub: "profiles:student" }),
-      createSubmission: async (input) => (await handler())(h.ctx as any, input),
+      createSubmission: async (input) => write(h.ctx as any, input),
     });
     const consume = createPrecalculusPilotRoute({
       getServerSession: async () => ({
         user: { id: "profiles:student", role: "student" },
       }),
-      submitLearningEvidence: async (input) =>
-        (await evidenceHandler())(h.ctx as any, input as never),
+      submitLearningEvidence: async (input) => deliver(h.ctx as any, input as never),
     });
     vi.stubGlobal("fetch", (url: string, init: RequestInit) => {
       const request = new Request(`http://local.test${url}`, init);
@@ -374,5 +374,31 @@ it.each([GUIDED, INDEPENDENT])(
     expect(h.rows.learning_evidence_receipts).toHaveLength(1);
     expect(h.rows.srs_review_log).toHaveLength(mode === "guided_practice" ? 0 : 1);
     expect(h.rows.srs_cards).toHaveLength(mode === "guided_practice" ? 0 : 1);
+    if (mode === "independent_practice") {
+      fireEvent.click(screen.getByText("Start new attempt"));
+      expect(screen.getByText("Form B · Practice only")).toBeVisible();
+      const second = (
+        await import("@/lib/practice/topic11-interval-graph")
+      ).generateTopic11IntervalGraph(4);
+      fill({
+        increasing: answer(second.increasingIntervals),
+        decreasing: answer(second.decreasingIntervals),
+        constant: answer(second.constantIntervals),
+      });
+      await screen.findByText("Start new attempt");
+      expect(screen.getByText("Server score: 3/3")).toBeVisible();
+      expect(h.rows.activity_submissions).toHaveLength(2);
+      expect(h.rows.activity_submissions[1]).toMatchObject({
+        alternate: true,
+        score: 3,
+        attemptOrdinal: 2,
+      });
+      expect(h.rows.learning_evidence_receipts[1]).toMatchObject({
+        masteryApplied: false,
+        decision: { reason: "ungraded_evidence" },
+      });
+      expect(h.rows.srs_review_log).toHaveLength(1);
+      expect(h.rows.srs_cards).toHaveLength(1);
+    }
   },
 );

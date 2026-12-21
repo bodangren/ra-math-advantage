@@ -1,4 +1,5 @@
 "use client";
+import { formBLabel, practiceSeed } from "@/lib/practice/independent-form";
 import { canReviewScore, parseEvidenceResponse } from "@/lib/practice/submission-client";
 
 import { useRef, useState } from "react";
@@ -48,13 +49,14 @@ export function PrecalculusTopic12GraphPracticePilot({
   knowledgeState?: PrecalculusTopic12GraphKnowledgeState;
 }) {
   const mode = requestedMode ?? "guided_practice";
-  const seed = mode === "guided_practice" ? 1 : 2;
+  const [attemptKey, setAttemptKey] = useState(0);
+  const alternate = mode === "independent_practice" && attemptKey % 2 === 1;
   const activityId =
     mode === "guided_practice"
       ? PRECALCULUS_TOPIC_12_GRAPH_AVERAGE_RATE_GUIDED_ACTIVITY_ID
       : PRECALCULUS_TOPIC_12_GRAPH_AVERAGE_RATE_INDEPENDENT_ACTIVITY_ID;
+  const seed = practiceSeed(activityId, mode === "guided_practice" ? 1 : 2, alternate);
   const variant = generateTopic12GraphAverageRateChoice(seed);
-  const [attemptKey, setAttemptKey] = useState(0);
   const router = useRouter();
   const [status, setStatus] = useState<"idle" | "saving" | "ready" | "error">("idle");
   const [feedback, setFeedback] = useState<string | null>(null);
@@ -100,7 +102,11 @@ export function PrecalculusTopic12GraphPracticePilot({
     const body = await readJson(response);
     if (!response.ok) throw new Error("Evidence delivery failed. Please retry.");
 
-    const evidence = parseEvidenceResponse(body, "Evidence delivery failed. Please retry.");
+    const evidence = parseEvidenceResponse(
+      body,
+      "Evidence delivery failed. Please retry.",
+      alternate,
+    );
     const reason = evidence.decision.reason;
     if (
       reason === "awaiting_teacher_exposure" ||
@@ -154,6 +160,7 @@ export function PrecalculusTopic12GraphPracticePilot({
           headers: {
             "content-type": "application/json",
             "Idempotency-Key": createKeyRef.current,
+            ...(alternate ? { "X-Practice-Form": "B" } : {}),
           },
           body: JSON.stringify(envelopeRef.current),
         });
@@ -190,6 +197,7 @@ export function PrecalculusTopic12GraphPracticePilot({
       id={knowledgeState ? `${knowledgeState.nodeId}-${mode}` : undefined}
       className="mx-auto mt-10 max-w-2xl rounded-panel border border-subtle bg-surface p-6 shadow-sm"
     >
+      {alternate && <p className="mb-2 text-sm font-semibold">{formBLabel}</p>}
       {knowledgeState && (
         <div className="mt-4 rounded border border-subtle bg-background p-3">
           <p>{knowledgeState.title}</p>
