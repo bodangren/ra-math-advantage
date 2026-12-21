@@ -9,6 +9,19 @@ afterEach(() => {
   propose.mockReset();
 });
 
+const usage = {
+  input_tokens: 600,
+  output_tokens: 121,
+  input_tokens_details: { cached_tokens: 50 },
+};
+const scores = (caseNumber: number) => ({
+  caseNumber,
+  criteria: ["accounts", "totals", "chart", "transfer"].map((id, i) => ({
+    id,
+    points: [3, 4, 3, caseNumber === 1 ? 4 : 0][i],
+    missingEvidence: caseNumber === 3 && id === "transfer",
+  })),
+});
 describe("synthetic workbook reference grades", () => {
   it("verifies three examples per unit and capstone locally", async () => {
     const report = await runBenchmark([]);
@@ -71,27 +84,87 @@ describe("synthetic workbook reference grades", () => {
     expect(propose).not.toHaveBeenCalled();
   });
 
+  it("uses the actual Unit 8 interest change and a fully attempted wrong model tour", async () => {
+    vi.stubEnv("BM2_WORKBOOK_PROVIDER", "openai");
+    const offline = await runBenchmark([]);
+    if (offline.mode !== "offline") throw new Error("Expected draft cases.");
+    const marks = offline.cases
+      .slice(-3)
+      .map((item, i) => ({ caseNumber: 25 + i, criteria: item.reference }));
+    for (const row of marks)
+      propose.mockImplementationOnce(async (_input, record) => {
+        record(usage);
+        return row.criteria;
+      });
+    await runBenchmark(["--live", "--limit", "3", "--offset", "24"], marks);
+    const values = propose.mock.calls.map((call) => call[0].spreadsheetData);
+    expect(values[0][43][1].value).toMatch(/190.*191/);
+    expect(values[0][43][1].value).not.toContain("changed Income!B4");
+    expect(values[1][46][1].value).toMatch(/seconds.*150.*cash.*investor/i);
+    expect(values[2][46][1].value).toBe("");
+  });
+  it("requires all requested teacher cases before a paid call and rejects invalid or extra evidence", async () => {
+    vi.stubEnv("BM2_WORKBOOK_PROVIDER", "openai");
+    const row = scores(1);
+    const bad = scores(2);
+    bad.criteria[0].points = 4;
+    const twice = scores(2);
+    twice.criteria[1].id = "accounts";
+    for (const input of [
+      undefined,
+      [],
+      [row],
+      [row, row],
+      [row, bad],
+      [row, twice],
+      [row, { ...scores(2), studentName: "private" }],
+      [row, { ...scores(2), criteria: [] }],
+      [row, { ...scores(2), caseNumber: 28 }],
+    ]) {
+      await expect(runBenchmark(["--live", "--limit", "2"], input)).rejects.toThrow();
+    }
+    expect(propose).not.toHaveBeenCalled();
+  }, 30000);
+  it("validates teacher points locally without any request or draft substitutions", async () => {
+    const first = scores(1);
+    first.criteria[0].points = 2.5;
+    first.criteria[3].missingEvidence = true;
+    const report = await runBenchmark(["--check-scores", "--limit", "1"], [first]);
+    expect(report).toMatchObject({
+      mode: "teacher",
+      cases: [{ caseNumber: 1, referenceScore: 13.5, missingEvidence: ["transfer"] }],
+    });
+    expect(propose).not.toHaveBeenCalled();
+  });
   it("checks score and evidence separately and omits answers and provider text", async () => {
     vi.stubEnv("BM2_WORKBOOK_PROVIDER", "openai");
     propose.mockImplementation(
-      async ({ rubric }: { rubric: { id: string; points: number; cells: string[] }[] }) =>
-        rubric.map((rule) => ({
+      async (
+        { rubric }: { rubric: { id: string; points: number; cells: string[] }[] },
+        capture: (u: unknown) => void,
+      ) => {
+        capture(usage);
+        return rubric.map((rule) => ({
           ...rule,
           points: rule.id === "accounts" ? 1 : rule.points,
           missingEvidence: rule.id === "totals",
           explanation: "Private provider text",
-        })),
+        }));
+      },
     );
-    const report = await runBenchmark(["--live", "--limit", "1"]);
+    const first = scores(1);
+    first.criteria[0].points = 2;
+    const report = await runBenchmark(["--live", "--limit", "2"], [scores(2), first]);
     expect(propose).toHaveBeenCalledOnce();
     expect(propose.mock.calls[0][0].validationResult.isComplete).toBe(true);
     expect(report.cases[0]).toMatchObject({
       id: "unit-1-complete",
       durationMs: expect.any(Number),
-      referenceScore: 14,
+      referenceScore: 13,
+      usage,
       proposedScore: 12,
       differences: [
-        { id: "accounts", expectedPoints: 3, actualPoints: 1 },
+        { id: "accounts", expectedPoints: 2, actualPoints: 1 },
         { id: "totals", expectedMissingEvidence: false, actualMissingEvidence: true },
       ],
     });
@@ -99,15 +172,40 @@ describe("synthetic workbook reference grades", () => {
       /Private provider text|spreadsheetData|=SUM|receivable/i,
     );
   });
-  it("preserves an unavailable result and limits the run to the requested cases", async () => {
+  it("stops on a missing proposal, error or missing usage", async () => {
     vi.stubEnv("BM2_WORKBOOK_PROVIDER", "openai");
-    propose.mockResolvedValueOnce(null).mockRejectedValueOnce(new Error("confidential"));
-    const report = await runBenchmark(["--live", "--limit", "2", "--offset", "25"]);
-    expect(propose).toHaveBeenCalledTimes(2);
-    expect(report.cases).toMatchObject([
-      { id: "capstone-incorrect", proposedScore: null },
-      { id: "capstone-missing", proposedScore: null, missingEvidence: ["tour"] },
-    ]);
-    expect(JSON.stringify(report)).not.toMatch(/confidential|Sarah|investor/i);
+    propose
+      .mockResolvedValueOnce(null)
+      .mockRejectedValueOnce(new Error("confidential"))
+      .mockResolvedValueOnce(scores(1).criteria);
+    for (let i = 0; i < 3; i++) {
+      const report = await runBenchmark(["--live", "--limit", "2"], [scores(1), scores(2)]);
+      expect(report.cases).toHaveLength(1);
+      expect(report.cases[0]).toMatchObject({
+        id: "unit-1-complete",
+        usage: null,
+        proposedScore: i === 2 ? 14 : null,
+      });
+      expect(JSON.stringify(report)).not.toMatch(/confidential|Sarah|investor/i);
+    }
+    expect(propose).toHaveBeenCalledTimes(3);
   }, 15000);
+  it("handles case offsets, shuffled teacher rows and successful comparisons", async () => {
+    vi.stubEnv("BM2_WORKBOOK_PROVIDER", "openai");
+    for (const n of [2, 3])
+      propose.mockImplementationOnce(async (_input, record) => {
+        record(usage);
+        return scores(n).criteria;
+      });
+    const report = await runBenchmark(
+      ["--live", "--limit", "2", "--offset", "1"],
+      [scores(3), scores(2), scores(1)],
+    );
+    expect(report.cases).toMatchObject([
+      { caseNumber: 2, proposedScore: 10, differences: [] },
+      { caseNumber: 3, proposedScore: 10, differences: [] },
+    ]);
+    expect(propose).toHaveBeenCalledTimes(2);
+    expect(propose.mock.calls[0][0]).not.toHaveProperty("reference");
+  });
 });

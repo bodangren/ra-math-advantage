@@ -1,6 +1,9 @@
 // In apps/bus-math-v2, run "node --import tsx scripts/check-workbook-grading.ts" for offline checks.
 // After spending approval, set BM2_WORKBOOK_PROVIDER=openai. Append "--live --limit N [--offset N]".
-// Each case calls the provider at most once. The offset starts at zero.
+// Supply teacher scores on standard input. Use --check-scores instead of --live to verify them offline.
+// The offset starts at zero. Stop at the first mismatch, failure or unavailable usage report.
+import { readFileSync } from "node:fs";
+import { z } from "zod";
 import { fileURLToPath } from "node:url";
 import { buildPublishedCurriculumManifest } from "@/lib/curriculum/published-manifest";
 import {
@@ -9,7 +12,7 @@ import {
   validateSubmission,
 } from "@/lib/activities/spreadsheet-validation";
 import { spreadsheetActivityPropsSchemas } from "@/lib/schemas/activities-spreadsheet";
-import type { proposeWorkbookGrade } from "@/lib/ai/workbook-grade";
+import type { proposeWorkbookGrade, WorkbookUsage } from "@/lib/ai/workbook-grade";
 
 type Input = Parameters<typeof proposeWorkbookGrade>[0];
 type Example = {
@@ -31,8 +34,8 @@ const examples: Example[] = [
       B23: "Accept A for Cash. Reject X. Compare source references and dates with amounts to find the same cash receipt twice.",
     },
     incorrect: {
-      B22: "Both transactions decrease equity.",
-      B23: "Accept every category. Skip the duplicate check.",
+      B22: "The investment reduces Cash and Capital by $500. The equipment purchase reduces Equipment by $200 and increases Cash by $200. Assets of $8,300 equal liabilities of $4,000 plus equity of $4,300.",
+      B23: "Accept X for Cash and reject A. Different row numbers prove that the same cash receipt was entered only once.",
     },
     incorrectCriterion: "transfer",
     missingCriterion: "transfer",
@@ -47,7 +50,7 @@ const examples: Example[] = [
       B19: "=0",
       B20: "=0",
       B21: "=0",
-      B22: "Invoices never affect net income.",
+      B22: "For INV-53, debit Service Revenue and credit Accounts Receivable for $680. Net income falls by $680 when we bill the customer.",
     },
     incorrectCriterion: "statement",
     missingCriterion: "statement",
@@ -57,7 +60,9 @@ const examples: Example[] = [
     answers: {
       B42: "Income!B5 shows $2,660 in profit. CashFlow!B5 shows $2,515 in operating cash. Subtract the $530 in uncollected revenue and add back $385 in noncash depreciation.",
     },
-    incorrect: { B42: "Cash and profit are always equal." },
+    incorrect: {
+      B42: "Start with $2,660 from Income!B5. Add the $530 in unpaid sales and subtract $385 for depreciation. CashFlow!B5 should show $2,805 in operating cash.",
+    },
     incorrectCriterion: "explain",
     missingCriterion: "explain",
     omit: ["B42"],
@@ -93,7 +98,9 @@ const examples: Example[] = [
     answers: {
       B21: "Choose the second offer. Downside cash covers 1.56 times the payment instead of 0.78 times. The first offer keeps all ownership but risks a missed payment. The second gives up 15% ownership. A further cash drop below $1,128.05 could still cause a missed payment.",
     },
-    incorrect: { B21: "Both offers have the same risk, coverage and ownership." },
+    incorrect: {
+      B21: "Choose the first offer. It gives 1.56 times coverage and the second gives 0.78 times. The first gives up 15% ownership. The second keeps full ownership. A further drop in available cash will raise coverage.",
+    },
     incorrectCriterion: "explain",
     missingCriterion: "explain",
     omit: ["B21"],
@@ -110,13 +117,15 @@ const examples: Example[] = [
   {
     answers: {
       B40: "Plan for 200 units and $3,445 in closing cash. The minimum is 191 units for $1,271.50 in net income. At 190 units income is $1,240. At 150 units the business loses $20 and cash falls to $1,870. Both opening and closing balance differences are zero.",
-      B44: "I reused the Unit 8 Income!B1:B3 links and changed Income!B4 to deduct $20 interest. I revised Dashboard!B4 to include interest in the minimum volume.",
+      B44: "I reused the Unit 8 formulas in Income!B1:B4 and Dashboard!B4. The new $20 interest reduces net income from $1,575 to $1,555. I revised the minimum sales target from 190 to 191 units. I added Funding!B1:B2 to compare the loan with investor funding.",
       B45: "Use the $735 loan to fund production at 200 units. The 9.375% operating margin and 9.256% net margin support the $20 interest payment. Cash ends at $3,445. Investor funding raises profit to $1,575 from $1,555 but gives up 4% ownership. The loan keeps full ownership and ends with $3,360 in principal.",
       B46: "Sell 200 units at $84 each. Keep variable cost at $52.50 and fixed cash costs at $4,095. Review orders each week. Reduce purchases if projected sales fall below 191 units.",
       B47: "In 20 seconds show sales of 200 units. In 40 seconds change Inputs!B3 to 150. Trace the $20 loss to lower operating cash, $1,870 closing cash and lower retained earnings on Balance. In 30 seconds answer the investor question. Can sales fall to 190 units and meet the goal? No. Net income falls to $1,240, below $1,260.",
       B48: "I tested both volume cases and reconciled both balance checks. Late collections can reduce cash below the forecast. Review unpaid invoices each week.",
     },
-    incorrect: { B47: "Read the title slide." },
+    incorrect: {
+      B47: "In 20 seconds show sales of 200 units. In 40 seconds change Inputs!B3 to 150 units. Show how lower volume increases profit by $1,575, raises cash to $5,020 and raises retained earnings. In 30 seconds answer the investor question. Can we sell 150 units and meet the goal? Yes. Net income rises to $3,130.",
+    },
     incorrectCriterion: "tour",
     missingCriterion: "tour",
     omit: ["B47"],
@@ -194,6 +203,7 @@ function prepare(
     reference,
     summary: {
       id,
+      caseNumber: index + 1,
       referenceScore: reference.reduce((sum, item) => sum + item.points, 0),
       failedChecks,
       missingEvidence: reference.filter((item) => item.missingEvidence).map((item) => item.id),
@@ -201,37 +211,86 @@ function prepare(
   };
 }
 
-export async function runBenchmark(args: string[]) {
+const marks = z
+  .array(
+    z.strictObject({
+      caseNumber: z
+        .number()
+        .int()
+        .min(1)
+        .max(examples.length * variants.length),
+      criteria: z.array(
+        z.strictObject({
+          id: z.string(),
+          points: z.number().nonnegative(),
+          missingEvidence: z.boolean(),
+        }),
+      ),
+    }),
+  )
+  .max(examples.length * variants.length);
+
+export async function runBenchmark(args: string[], teacherScores?: unknown) {
   const total = examples.length * variants.length;
-  const live = args.length > 0;
+  const live = args[0] === "--live";
+  const offline = args.length === 0;
   let limit = total;
   let offset = 0;
-  if (live) {
+  if (!offline) {
     const valid =
+      (live || args[0] === "--check-scores") &&
       (args.length === 3 ||
         (args.length === 5 && args[3] === "--offset" && /^\d+$/.test(args[4]))) &&
-      args[0] === "--live" &&
       args[1] === "--limit" &&
       /^[1-9]\d*$/.test(args[2]);
     limit = Number(args[2]);
     offset = Number(args[4] ?? 0);
     if (!valid || offset + limit > total)
-      throw new Error("Use --live --limit N [--offset N] within the case count.");
-    if (process.env.BM2_WORKBOOK_PROVIDER !== "openai")
+      throw new Error("Specify a case limit and an optional offset within the case count.");
+    if (live && process.env.BM2_WORKBOOK_PROVIDER !== "openai")
       throw new Error("Select the openai provider.");
   }
   const lessons = buildPublishedCurriculumManifest().lessons;
   const cases = Array.from({ length: limit }, (_, i) => prepare(offset + i, lessons));
-  if (!live)
+  if (offline)
     return {
       mode: "offline" as const,
+      cases: cases.map(({ summary, reference }) => ({ ...summary, reference })),
+    };
+  const parsed = marks.safeParse(teacherScores);
+  if (
+    !parsed.success ||
+    new Set(parsed.data.map((row) => row.caseNumber)).size !== parsed.data.length
+  )
+    throw new Error("Supply teacher scores with distinct case numbers.");
+  // Validate the entire requested set before importing the live grading client.
+  for (const item of cases) {
+    const { summary, input } = item;
+    const criteria = parsed.data.find((row) => row.caseNumber === summary.caseNumber)?.criteria;
+    const invalid = () =>
+      new Error("Check the teacher scores for case " + summary.caseNumber + ".");
+    if (!criteria || criteria.length !== input.rubric.length) throw invalid();
+    item.reference = input.rubric.map((rule) => {
+      const score = criteria.find((c) => c.id === rule.id);
+      if (!score || score.points > rule.points) throw invalid();
+      return score;
+    });
+    summary.referenceScore = item.reference.reduce((sum, c) => sum + c.points, 0);
+    summary.missingEvidence = item.reference.filter((c) => c.missingEvidence).map((c) => c.id);
+  }
+  if (!live)
+    return {
+      mode: "teacher" as const,
       cases: cases.map(({ summary, reference }) => ({ ...summary, reference })),
     };
   const { proposeWorkbookGrade: propose } = await import("@/lib/ai/workbook-grade");
   const results = [];
   for (const { summary, input, reference } of cases) {
     const start = performance.now();
-    const proposal = await propose(input).catch(() => null);
+    let usage: WorkbookUsage | null = null;
+    const proposal = await propose(input, (value) => {
+      usage = value;
+    }).catch(() => null);
     const durationMs = Math.round(performance.now() - start);
     const differences = [];
     if (proposal)
@@ -249,25 +308,32 @@ export async function runBenchmark(args: string[]) {
     results.push({
       ...summary,
       durationMs,
+      usage,
       proposedScore: proposal?.reduce((sum, item) => sum + item.points, 0) ?? null,
       differences,
     });
+    if (!proposal || !usage || differences.length) break;
   }
   return { mode: "live" as const, cases: results };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   try {
-    const report = await runBenchmark(process.argv.slice(2));
+    const args = process.argv.slice(2);
+    const scores =
+      args.length && !process.stdin.isTTY ? JSON.parse(readFileSync(0, "utf8")) : undefined;
+    const report = await runBenchmark(args, scores);
     console.log(JSON.stringify(report, null, 2));
     if (
       report.mode === "live" &&
-      report.cases.some((item) => item.proposedScore === null || item.differences.length > 0)
+      report.cases.some(
+        (item) => item.proposedScore === null || !item.usage || item.differences.length > 0,
+      )
     )
       process.exitCode = 1;
   } catch {
     console.error(
-      "Benchmark failed. Check the course fixtures, provider selection and case limit.",
+      "Benchmark failed. Check the teacher scores, course fixtures, provider selection and case limit.",
     );
     process.exitCode = 1;
   }

@@ -107,6 +107,105 @@ describe("Business Math grading providers", () => {
     vi.unstubAllEnvs();
     vi.useRealTimers();
   });
+  it("reports only verified usage counts, including a billed incomplete response", async () => {
+    const report = vi.fn();
+    const usage = {
+      input_tokens: 2000,
+      output_tokens: 412,
+      input_tokens_details: { cached_tokens: 1024, cache_write_tokens: 60 },
+      output_tokens_details: { reasoning_tokens: 115 },
+    };
+    for (const status of ["completed", "incomplete"]) {
+      send.mockResolvedValueOnce(
+        Response.json({
+          ...completed,
+          status,
+          usage: {
+            ...usage,
+            notes: "private",
+            input_tokens_details: { ...usage.input_tokens_details, extra: "private" },
+          },
+        }),
+      );
+      expect(await proposeWorkbookGrade(input, report)).toEqual(
+        status === "completed" ? [criterion] : null,
+      );
+    }
+    expect(report.mock.calls).toEqual([[usage], [usage]]);
+  });
+  it("does not estimate missing counts or discard a valid grade for bad usage metadata", async () => {
+    const report = vi.fn();
+    for (const usage of [
+      undefined,
+      { input_tokens: 10, output_tokens: -1 },
+      { input_tokens: 10, output_tokens: 1, input_tokens_details: { cached_tokens: 11 } },
+      {
+        input_tokens: 10,
+        output_tokens: 5,
+        input_tokens_details: { cached_tokens: 8, cache_write_tokens: 4 },
+      },
+    ]) {
+      send.mockResolvedValueOnce(Response.json({ ...completed, usage }));
+      expect(await proposeWorkbookGrade(input, report)).toEqual([criterion]);
+    }
+    expect(report).not.toHaveBeenCalled();
+  });
+  it("runs all synthetic cases through the direct adapter without sending teacher scores", async () => {
+    const { runBenchmark } = await import("../../../scripts/check-workbook-grading");
+    const draft = await runBenchmark([]);
+    if (draft.mode !== "offline") throw new Error("Expected offline references.");
+    const marks = draft.cases.map((c) => ({ caseNumber: c.caseNumber, criteria: c.reference }));
+    // Give one case a different score to verify the independent reference path.
+    marks[0].criteria[0].points = 2.5;
+    let next = 0;
+    send.mockImplementation(async (_url, options) => {
+      const data = JSON.parse(options.body);
+      const assignment = JSON.parse(data.input[1].content);
+      expect(Object.keys(assignment).sort()).toEqual(
+        [
+          "instructions",
+          "lockedCells",
+          "rubric",
+          "cells",
+          "checks",
+          ...(assignment.sheets ? ["sheets"] : []),
+        ].sort(),
+      );
+      const criteria = marks[next++].criteria.map((mark) => ({
+        ...mark,
+        cells: assignment.rubric.find((r: { id: string }) => r.id === mark.id).cells,
+        explanation: "Mock response.",
+      }));
+      return Response.json({
+        status: "completed",
+        usage: {
+          input_tokens: 1000,
+          output_tokens: 500,
+          input_tokens_details: { cached_tokens: 0 },
+        },
+        output: [
+          {
+            type: "message",
+            status: "completed",
+            role: "assistant",
+            content: [{ type: "output_text", text: JSON.stringify({ criteria }) }],
+          },
+        ],
+      });
+    });
+    const report = await runBenchmark(["--live", "--limit", "27"], marks);
+    if (report.mode !== "live") throw new Error("Expected a simulated comparison.");
+    expect(report.cases).toHaveLength(27);
+    expect(send).toHaveBeenCalledTimes(27);
+    expect(report.cases[0].referenceScore).toBe(13.5);
+    expect(
+      report.cases.every(
+        (c) =>
+          c.proposedScore === c.referenceScore && c.differences.length === 0 && c.usage !== null,
+      ),
+    ).toBe(true);
+    expect(provider).not.toHaveBeenCalled();
+  }, 30000);
   it("uses direct structured output, without storage or unrelated student data", async () => {
     send.mockResolvedValue(Response.json(completed));
     expect(await proposeWorkbookGrade(input)).toEqual([criterion]);
@@ -115,7 +214,7 @@ describe("Business Math grading providers", () => {
     const [url, init] = send.mock.calls[0];
     expect(url).toBe("https://api.openai.com/v1/responses");
     expect(init).toMatchObject({
-      redirect: "error",
+      redirect: "manual",
       method: "POST",
       headers: { Authorization: "Bearer test-only" },
     });
@@ -136,6 +235,18 @@ describe("Business Math grading providers", () => {
     expect(init.body).not.toContain("student label");
     expect(init.body).not.toContain("private name");
     expect(init.body).not.toContain("test-only");
+  });
+  it("rejects redirects without sending workbook evidence to a second address", async () => {
+    send.mockResolvedValue(
+      Response.json(completed, {
+        status: 307,
+        headers: { Location: "https://example.invalid/redirect" },
+      }),
+    );
+    expect(await proposeWorkbookGrade(input)).toBeNull();
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(send.mock.calls[0][1].redirect).toBe("manual");
+    expect(provider).not.toHaveBeenCalled();
   });
   it.each([
     ["OPENAI_API_KEY", " "],
