@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   The [IM3 teacher guide](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im3-checks-for-26-common-core-standards-on-22-december) covers 26 standards with 78 questions. Verify the scoring with teachers. Keep the four inference checks out of local MAP Growth comparisons.
    The [student matching guide](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#match-student-evidence-to-map-growth-on-22-december) covers same-name accounts, gaps between decisions and individual MAP Growth comparisons. It lists the 22 IM3 core codes that need separate evidence.
    The [IM3 review guide](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#several-errors-in-one-im3-submission-on-22-december) covers several errors in one submission. Local checks passed for all 8,308 pairs of scored fields. The original scores stayed in place.
    The [shared skill guide](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#shared-skills-on-22-december) covers all 77 skills in two courses. Check the lesson roles and the student’s independent work before recommending acceleration.

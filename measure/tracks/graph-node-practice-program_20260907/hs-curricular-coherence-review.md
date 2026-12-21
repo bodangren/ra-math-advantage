@@ -14,6 +14,33 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `f645646` has 976 skills, 1,155 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
+### IM3 checks for 26 Common Core standards on 22 December
+
+The report lists 41 core standards for Integrated Math 3 (IM3). Of these, 15 have at least one assigned Independent problem with a direct lesson link and a direct standard link. Check the actual question and answer before you decide what the student knows. For the other 26, check earlier independent work first. Use the [questions and teacher keys](../../../apps/integrated-math-3/curriculum/standard-checks.json) to check missing evidence.
+
+| Area | Standards with new checks | Common Core scope |
+|---|---:|---|
+| Algebra | 7 | [Polynomial arithmetic](https://www.thecorestandards.org/Math/Content/HSA/APR/), [equations](https://www.thecorestandards.org/Math/Content/HSA/CED/) and [expressions](https://www.thecorestandards.org/Math/Content/HSA/SSE/) |
+| Functions | 11 | [Building functions](https://www.thecorestandards.org/Math/Content/HSF/BF/), [interpreting functions](https://www.thecorestandards.org/Math/Content/HSF/IF/) and [trigonometry](https://www.thecorestandards.org/Math/Content/HSF/TF/) |
+| Geometry | 4 | [Cross sections and rotations](https://www.thecorestandards.org/Math/Content/HSG/GMD/) and [geometric models](https://www.thecorestandards.org/Math/Content/HSG/MG/). These checks reuse the [geometry review](./hs-im3-geometry-bridge.md#core-tasks). |
+| Statistical inference | 4 | [S-IC.A.1, S-IC.B.3, S-IC.B.4 and S-IC.B.5](https://www.thecorestandards.org/Math/Content/HSS/IC/). The other two inference standards have assigned examples. |
+
+**Teacher procedure**
+
+1. Open **Common Core checks** on the IM3 teacher dashboard. Select the standard. Print **Direct entry**. Give the student only the question. Keep the teacher key private.
+2. Check each part with the key. Accept equivalent methods. If the student succeeds independently, omit the extra instruction. Keep evidence for each correct part.
+3. If a step is wrong, use **Check one step** to test a possible cause. The lesson and skill row identify earlier work. They do not prove that the student needs that lesson. Teach the missing operation only if the student needs it.
+4. Give **Return after help**. Record any help. Use **Independent confirmation** on a separate occasion without help. If the student saw the solution, use another problem.
+5. Use the [local report](../../../outputs/hs-curriculum-review.html) under **Student progress**. Record each dated decision. Use M for mastered, D for developing and U for unknown. Leave a gap with a hyphen if no review took place. Follow the [student matching instructions](#match-student-evidence-to-map-growth-on-22-december).
+
+For example, a student can calculate an exact rate from a formula and read the wrong scale on a graph. Keep the formula evidence. Check how the student reads the two endpoints. Do not infer a subtraction error from the final rate alone.
+
+**Limits.** These drafts support teacher decisions. Teachers still need to check comparable difficulty and agree on how to score partial work. The pages do not save responses, award credit or change placement. Only 22 of these codes appear in the [local MAP Growth areas](#im3-evidence-limits). Keep all six inference standards out of those comparisons. The school must confirm its test versions and area mapping.
+
+**Verification.** The [assessment tests](../../../apps/integrated-math-3/__tests__/app/teacher/standard-checks.test.tsx) checked the 26 supporting lesson links and 78 distinct questions. Local Chrome checks used disposable accounts. Guests and students could not open the key. All 78 student copies and 78 teacher keys fit one A4 page each. We checked the screen layout at widths of 390 and 1,200 pixels. The report accepted all 26 codes with U and kept the four inference checks out of the default comparison areas. No school data entered the tests.
+
+The isolated IM3 run passed 8,229 tests in 670 files. Two algebraic equivalence tests and three viewport tests remain skipped. Formatting, lint, type checks, builds and Measure Doctor passed.
+
 ### Match student evidence to MAP Growth on 22 December
 
 Open the [local teacher report](../../../outputs/hs-curriculum-review.html). Match one student at a time. Keep school records and the list of temporary keys separate from the report.
@@ -29,7 +56,7 @@ Open the [local teacher report](../../../outputs/hs-curriculum-review.html). Mat
 
 #### IM3 evidence limits
 
-The local area mapping includes 35 core codes in the four areas below. The 201 assigned IM3 Independent examples have both a direct lesson link and a direct skill link for 13 of the 35 codes. A link permits a teacher to inspect evidence. A score alone cannot establish mastery. The other 22 codes need earlier independent work or a separate assessment.
+The local area mapping includes 35 core codes in the four areas below. The 201 assigned IM3 Independent examples have both a direct lesson link and a direct skill link for 13 of the 35 codes. A link permits a teacher to inspect evidence. A score alone cannot establish mastery. The other 22 codes need earlier independent work or a [separate assessment](#im3-checks-for-26-common-core-standards-on-22-december).
 
 | Local area | Codes with both links | Codes that need separate evidence |
 |---|---:|---|
