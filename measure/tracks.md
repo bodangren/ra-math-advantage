@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   The [student matching guide](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#match-student-evidence-to-map-growth-on-22-december) covers same-name accounts, gaps between decisions and individual MAP Growth comparisons. It lists the 22 IM3 core codes that need separate evidence.
    The [IM3 review guide](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#several-errors-in-one-im3-submission-on-22-december) covers several errors in one submission. Local checks passed for all 8,308 pairs of scored fields. The original scores stayed in place.
    The [shared skill guide](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#shared-skills-on-22-december) covers all 77 skills in two courses. Check the lesson roles and the student’s independent work before recommending acceleration.
    The [independent confirmation guide](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#independent-confirmation-on-22-december) covers 184 targets. Keep the return problem separate from the confirmation question.

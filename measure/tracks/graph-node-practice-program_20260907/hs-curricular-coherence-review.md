@@ -14,6 +14,36 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `f645646` has 976 skills, 1,155 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
+### Match student evidence to MAP Growth on 22 December
+
+Open the [local teacher report](../../../outputs/hs-curriculum-review.html). Match one student at a time. Keep school records and the list of temporary keys separate from the report.
+
+1. Check the student and the class against the school records. Integrated Math 1 (IM1) and Integrated Math 2 (IM2) now show the username when two students have the same display name. In IM2, check the class name above the saved answers. Copy the evidence with the same [temporary key](#temporary-review-keys-on-21-december) for that student in each course. The copied text omits names, usernames and class identifiers.
+2. Under **Student progress**, use M for mastered and D for developing. Use U when a review leaves the standard status unknown. Use a hyphen (-) if no review took place. A gap does not change an earlier decision. Neither U nor a gap counts as a gain or a loss.
+3. Check each date and key. Select **Prepare manual rows** or **Prepare IM3 rows**. A change clears the prepared rows. For Integrated Math 3 (IM3), a period without work produces no row. If the period has work, check each decision before copying. A later U can exclude a score.
+4. For multiple courses, [compare decisions across courses](#common-core-decisions-across-courses-on-21-december). Copy the combined rows before changing tabs. Select **Clear student work** before you review another student.
+5. In **Score comparison**, select the course and instructional area. [Match dated records](#match-dated-records-in-the-local-report). Use the same assessed standards for each student. Confirm the test version, area and student identity with the school.
+6. Select **Calculate correlation**. Under **Check individual matches**, open each test. Check the date, area score and the decision date for each standard. An included test shows how many standards the student mastered. An excluded test shows the missing score, missing decision or unknown status. Check unmatched keys for case differences. Review the counts for late decisions and codes outside the scope. Correct the source rows before interpreting the result.
+
+**Example.** IM3 work supports a teacher decision of M for F-BF.B.3 on 1 December. A second period ends on 15 December without new work. A 16 December comparison uses the 1 December decision. If a teacher records U on 15 December, the comparison excludes the pair. A 15 December test still uses the earlier decision. The comparison uses only decisions made before the test day.
+
+#### IM3 evidence limits
+
+The local area mapping includes 35 core codes in the four areas below. The 201 assigned IM3 Independent examples have both a direct lesson link and a direct skill link for 13 of the 35 codes. A link permits a teacher to inspect evidence. A score alone cannot establish mastery. The other 22 codes need earlier independent work or a separate assessment.
+
+| Local area | Codes with both links | Codes that need separate evidence |
+|---|---:|---|
+| Algebra and number | 8 of 15 | A-APR.A.1, A-CED.A.2, A-CED.A.3, A-CED.A.4, A-SSE.A.1a, A-SSE.A.1b, A-SSE.B.4 |
+| Functions | 4 of 15 | F-BF.A.1b, F-BF.B.4a, F-IF.B.4, F-IF.B.5, F-IF.B.6, F-IF.C.7b, F-IF.C.8, F-IF.C.9, F-TF.A.1, F-TF.A.2, F-TF.B.5 |
+| Geometry | 0 of 4 | [G-GMD.B.4, G-MG.A.1, G-MG.A.2, G-MG.A.3](./hs-im3-geometry-bridge.md#core-tasks) |
+| Descriptive statistics | 1 of 1 | The single code S-ID.A.4 permits only 0% or 100% for a complete pair. Report the code with the result. |
+
+**Local verification.** Tests first reproduced the incorrect unknown row, the reuse of earlier decisions after a key change and the absence of individual match results. All 62 [teacher report tests](./hs-report.test.mjs) passed. They covered the 12 course-specific areas, date order, gaps, unknown status, unmatched keys and edits. A separate browser coverage run reached 450 of 460 measured lines in the selected functions.
+
+Signed-in local checks used two students with the same display name in each course tested. IM1 showed three attempts. Two teachers assigned IM2 Lesson 12.5 to the same student. Only the correct account and class showed the attempt. Both apps kept school identifiers out of the copied rows. All 839 IM1 tests and 638 IM2 tests passed. The sandbox blocked a local test pipe on the first IM2 run. The isolated repeat passed. Formatting, lint, type checks, builds and Measure Doctor passed.
+
+**Release limits.** A temporary key cannot prove account ownership. The local checks used disposable accounts and test cases. The school must still verify the account matches, course editions, test versions and area mapping. No school correlation or transfer of credit took place.
+
 ### Several errors in one IM3 submission on 22 December
 
 A student can miss two operations on one problem. An early mistake can also cause several wrong answers. The [grade reader](../../../apps/integrated-math-3/convex/lib/lesson_review.ts) starts with the first missed step in the solution. It offers each additional question once. It skips correct steps. The [rules for individual errors](#im3-checks-for-individual-errors-on-21-december) still apply.
@@ -346,7 +376,7 @@ Review the course objectives for IM1 Lessons 10.1, 12.2, 12.3 and 13.5 and IM2 L
 Open **Student progress** in the [high school report](../../../outputs/hs-curriculum-review.html). Select **Compare decisions across courses**. This view compares teacher decisions for one student in Integrated Math 1 (IM1), Integrated Math 2 (IM2), Integrated Math 3 (IM3) and Advanced Placement Precalculus (APPC).
 
 1. Match each course account to the student in the school records. Give that student one temporary anonymous key. Keep names and school identifiers out of the report. A matching key cannot prove that two accounts belong to one student.
-2. Use **Prepare dated decisions for score comparison** after a manual review. You can also use the decision rows from **Review IM3 work**. Check the underlying work and the help record before you select mastery. A score alone cannot establish mastery. Check each exported U. A missing period in a source review can produce a U.
+2. Use **Prepare dated decisions for score comparison** after a manual review. You can also use the decision rows from **Review IM3 work**. Check the underlying work and the help record before you select mastery. A score alone cannot establish mastery. Check each U. Select **Prepare manual rows** or **Prepare IM3 rows**. A [period without work](#match-student-evidence-to-map-growth-on-22-december) in IM3 adds no row.
 3. Enter the key and two review dates. Use Coordinated Universal Time (UTC). List each standard once. Include unassessed standards. Choose a broader standard or its parts. Paste the decision rows under the course that supplied the evidence. Keep raw checkpoint rows in the separate checkpoint review.
 4. Select **Compare course decisions**. The report counts each standard once per period. The first period ends on the first date. The second starts the next day. Each uses its latest decision. The report shows earlier work when the current period has no decision. This gap contributes no gain or loss.
 5. Inspect the shared skills. The course label describes how the curriculum addresses a standard. The skill status describes the graph review. Neither grants placement. Use a linked worksheet only after you identify the operation in the work. Check each method separately.
@@ -797,7 +827,7 @@ Open **Lessons**, **Objectives** or **Skills** in the [local report](../../../ou
 1. Open the [student competency view](../../../apps/integrated-math-3/components/teacher/StudentCompetencyDetailGrid.tsx). Choose a strand or all strands. Select **Copy Common Core evidence**. Copy each relevant page for one student. The rows omit names, student identifiers and answers. The export cannot detect a mixture of students.
 2. In the [local report](../../../outputs/hs-curriculum-review.html), open **Student progress**. Select **Review IM3 work**. Enter two cutoff dates. Paste the rows. The first period ends on the earlier cutoff. The next period starts the following day. Both dates use Coordinated Universal Time.
 3. Check the underlying work. Each decision starts at unknown. Component evidence alone cannot support mastery. For imported IM3 work, **Mastered** requires a direct match for both the skill and the lesson. Check the full standard and the help record before selecting mastery. A task score cannot make this decision.
-4. Select **Summarize reviewed decisions** to check the change by strand. Use a separate temporary key for each student. Editing the pasted rows clears the key. Clear the review before changing students.
+4. Select **Summarize reviewed decisions** to check the change by strand. Use a separate temporary key for each student. Select **Prepare IM3 rows**. Editing the pasted rows clears the prepared rows. Select **Clear student work** before changing students.
 5. For **Score comparison**, use the matching Integrated Math 1, 2 or 3 assessment. Confirm the test version and the local instructional area mapping. Use dated evidence from before each test. No matched school results were available. No school correlation was calculated.
 
 The 126 skills have 179 distinct skill-to-standard links. Repeated use across 201 assigned examples gives 289 task-to-standard links for 66 codes. Of those links, 114 are direct at the skill level and 175 cover a component. Only 72 of the 114 also match the lesson directly. The other 42 require more evidence. The (+) designation applies to 44 links. The browser tests checked all 289 links, repeated rows, conflicting attempts, overlapping standards, dates, incomplete decisions and key changes. The teacher view check used local test data. It included the text selection fallback when the browser could not copy the text.
@@ -1079,7 +1109,7 @@ The [IM3 lesson links](../../../apps/integrated-math-3/convex/seed/seed_lesson_s
 
 A clean setup adds 14 missing codes. A setup that finds an unexpected link or conflicting primary flag reports the affected edition. It leaves its existing links intact. No correction to stored descriptions or published links was run. Review those records before school use.
 
-A clean setup has 519 lesson links to 164 distinct codes across the four courses after normalization. Eight IM1 lessons link only to mathematical practices. In [Student progress](../../../outputs/hs-curriculum-review.html), enter reviewed decisions for the same student at two dates. Select **Summarize evidence**. Open **Prepare dated decisions for score comparison**. Enter both dates and a temporary anonymous key. Copy the rows before changing tabs. Follow [Match dated records](#match-dated-records-in-the-local-report). The IM2 prerequisites 7.G.A.2 and 7.SP.C.7a are available for manual review only. The 12 MAP Growth areas are unchanged. No school correlation was calculated.
+A clean setup has 519 lesson links to 164 distinct codes across the four courses after normalization. Eight IM1 lessons link only to mathematical practices. In [Student progress](../../../outputs/hs-curriculum-review.html), enter reviewed decisions for the same student at two dates. Select **Summarize evidence**. Open **Prepare dated decisions for score comparison**. Enter both dates and a temporary anonymous key. Select **Prepare manual rows**. Copy the rows before changing tabs. Follow [Match dated records](#match-dated-records-in-the-local-report). The IM2 prerequisites 7.G.A.2 and 7.SP.C.7a are available for manual review only. The 12 MAP Growth areas are unchanged. No school correlation was calculated.
 
 ### Local verification for the four courses
 
