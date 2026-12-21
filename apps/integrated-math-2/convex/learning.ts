@@ -235,8 +235,20 @@ type PracticeResult = {
   answers: string[];
   outcome: "hint" | "correct" | "correct_after_hint" | "worked";
 };
+function reviewForAnswer(guide: Guide, answer: string, savedPrompt?: string) {
+  // Keep a general step that the student answered before specific steps were available.
+  const { specific } = guide;
+  const value = numericAnswer(answer);
+  if (
+    savedPrompt === guide.step.prompt ||
+    value === undefined ||
+    Math.abs(value - specific.wrong) > 1e-9
+  )
+    return guide;
+  return { ...specific, step: specific, retry: guide.retry };
+}
 function startReview(
-  guide: Guide,
+  guide: ReturnType<typeof reviewForAnswer>,
   submissionId: Id<"activity_submissions">,
 ): Infer<typeof reviewState> {
   return {
@@ -251,9 +263,10 @@ function startReview(
 
 // Replay at most two answers per question. A changed prompt or inconsistent grade
 // cannot establish which step the student completed.
-export function checkpointPractice(guide: Guide, row: Doc<"activity_submissions">) {
+export function checkpointPractice(base: Guide, row: Doc<"activity_submissions">) {
   const attempts = row.checkpointPractice ?? [];
   if (row.score !== 0 || attempts.length > 4) return;
+  const guide = reviewForAnswer(base, row.submissionData.answers.response, attempts[0]?.prompt);
   const results: PracticeResult[] = [];
   const review = startReview(guide, row._id);
   for (const { prompt, answer, correct } of attempts) {
@@ -284,7 +297,7 @@ export function checkpointPractice(guide: Guide, row: Doc<"activity_submissions"
     review.stage = review.stage === "step" ? "retry" : "return";
     review.prompt = review.stage === "retry" ? guide.retry.prompt : "";
   }
-  return { review, results };
+  return { review, results, guide };
 }
 const checkpointHistoryLimit = 10;
 async function latestMiss(
@@ -456,7 +469,7 @@ export const submitAnswer = internalMutation({
       updatedAt: now,
     });
     return result.score === 0 && guide
-      ? { ...result, review: startReview(guide, submissionId) }
+      ? { ...result, review: startReview(reviewForAnswer(guide, args.answer), submissionId) }
       : result;
   },
 });
@@ -502,15 +515,17 @@ export const submitReview = internalMutation({
       (await latestMiss(ctx, userId, activity, phaseId, scope))?._id !== submissionId
     )
       throw new ConvexError("replay_conflict");
-    const current = checkpointPractice(guide, row)?.review;
-    if (!current || !Number.isInteger(position) || position < 0 || position > 3)
+    const replay = checkpointPractice(guide, row);
+    if (!replay || !Number.isInteger(position) || position < 0 || position > 3)
       throw new ConvexError("replay_conflict");
+    const current = replay.review;
     // An exact retry after a lost response returns the current step without consuming another try.
     const saved = row.checkpointPractice?.[position];
     if (saved && saved.prompt === prompt && saved.answer === answer) return current;
     if (position !== current.position || current.stage === "return" || prompt !== current.prompt)
       throw new ConvexError("replay_conflict");
-    const correct = gradeQuestion({ ...guide[current.stage], kind: "numeric" }, answer).score === 1;
+    const correct =
+      gradeQuestion({ ...replay.guide[current.stage], kind: "numeric" }, answer).score === 1;
     const checkpointPracticeAnswers = [
       ...(row.checkpointPractice ?? []),
       { prompt, answer, correct },

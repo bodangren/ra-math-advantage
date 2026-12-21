@@ -236,7 +236,7 @@ it.each([
     expect(exercise).not.toHaveProperty("review");
     expect(exercise).not.toHaveProperty("explanation");
     const request = { userId, phaseId, activityId: exercise.id };
-    const miss = { ...request, answer: String(answer + 1), submissionKey: slug + "-miss" };
+    const miss = { ...request, answer: "99999999", submissionKey: slug + "-miss" };
     const initialMiss: FunctionReturnType<typeof internal.learning.submitAnswer> = await invoke(
       submitAnswer,
       ctx,
@@ -272,6 +272,70 @@ it.each([
     await expect(invoke(completePhase, ctx, { userId, phaseId })).rejects.toThrow(
       "complete_practice",
     );
+    const { specific } = review;
+    expect(specific, slug).toBeDefined();
+    const targeted = {
+      ...request,
+      answer: String(specific.wrong),
+      submissionKey: slug + "-specific",
+    };
+    const error: FunctionReturnType<typeof internal.learning.submitAnswer> = await invoke(
+      submitAnswer,
+      ctx,
+      targeted,
+    );
+    expect(error).toMatchObject({
+      score: 0,
+      maxScore: 1,
+      review: {
+        stage: "step",
+        prompt: specific.prompt,
+        title: specific.title,
+        source: specific.source,
+        position: 0,
+      },
+    });
+    if (!error.review) throw Error("No specific step for " + slug);
+    for (const field of ["teacher", "answer", "explanation", "skillId", "hint", "wrong"])
+      expect(error.review).not.toHaveProperty(field);
+    expect((await load(slug))?.phases.at(-1)?.sections[0]).toMatchObject({ review: error.review });
+    const step = {
+      userId,
+      phaseId,
+      submissionId: error.review.submissionId,
+      prompt: specific.prompt,
+      position: 0,
+      answer: "99999999",
+    };
+    await expect(
+      invoke(submitReview, ctx, { ...step, prompt: review.step.prompt }),
+    ).rejects.toThrow("replay_conflict");
+    const hint = await invoke(submitReview, ctx, step);
+    expect(hint).toMatchObject({ position: 1, stage: "step", hint: specific.hint });
+    expect(await invoke(submitReview, ctx, step)).toEqual(hint);
+    expect((await load(slug))?.phases.at(-1)?.sections[0]).toMatchObject({ review: hint });
+    const retry = await invoke(submitReview, ctx, {
+      ...step,
+      position: 1,
+      answer: String(specific.answer),
+    });
+    expect(retry).toMatchObject({
+      stage: "retry",
+      position: 2,
+      feedback: specific.explanation,
+      prompt: review.retry.prompt,
+    });
+    const back = await invoke(submitReview, ctx, {
+      ...step,
+      position: 2,
+      prompt: review.retry.prompt,
+      answer: String(review.retry.answer),
+    });
+    expect(back).toMatchObject({ stage: "return", feedback: review.retry.explanation });
+    expect(await invoke(submitAnswer, ctx, targeted)).toMatchObject({ score: 0, review: back });
+    await expect(invoke(completePhase, ctx, { userId, phaseId })).rejects.toThrow(
+      "complete_practice",
+    );
     const correct = { ...request, answer: String(answer), submissionKey: slug + "-correct" };
     const result = await invoke(submitAnswer, ctx, correct);
     expect(result).toMatchObject({
@@ -302,24 +366,53 @@ it.each([
       { ...classroom, studentId: userId, cursor: cursor ?? undefined },
     );
     attempts.push(...page.submissions);
-    expect(attempts.length).toBeLessThanOrEqual(lessons.length * 2);
+    expect(attempts.length).toBeLessThanOrEqual(lessons.length * 3);
     cursor = page.nextCursor;
   } while (cursor);
-  expect(attempts).toHaveLength(lessons.length * 2);
+  expect(attempts).toHaveLength(lessons.length * 3);
   for (const [index, lesson] of lessons.toReversed().entries()) {
     const slug = lesson.slug as keyof typeof questions;
     const { prompt, answer, explanation } = questions[slug];
     const guide = reviews[slug];
-    expect(attempts[index * 2]).toMatchObject({
+    expect(attempts[index * 3]).toMatchObject({
       prompt,
       answer: String(answer),
       score: 1,
       feedback: expect.stringContaining(explanation),
-      checkpoint: { lessonSlug: slug, attemptNumber: 2, retry: true },
+      checkpoint: { lessonSlug: slug, attemptNumber: 3, retry: true },
     });
-    expect(attempts[index * 2 + 1]).toMatchObject({
+    const { specific } = guide;
+    const missed = attempts[index * 3 + 1];
+    expect(missed).toMatchObject({
       prompt,
-      answer: String(answer + 1),
+      answer: String(specific.wrong),
+      score: 0,
+      checkpoint: {
+        lessonSlug: slug,
+        attemptNumber: 2,
+        retry: true,
+        guidance: specific.teacher,
+        check: {
+          source: specific.source,
+          prompt: specific.prompt,
+          explanation: specific.explanation,
+        },
+        practice: [
+          {
+            prompt: specific.prompt,
+            answers: ["99999999", String(specific.answer)],
+            outcome: "correct_after_hint",
+          },
+          { prompt: guide.retry.prompt, answers: [String(guide.retry.answer)], outcome: "correct" },
+        ],
+      },
+    });
+    expect(missed.checkpoint?.check?.skillId).toBe(
+      "skillId" in specific ? specific.skillId : undefined,
+    );
+    expect(attempts[index * 3 + 2]).toMatchObject({
+      prompt,
+      answer: "99999999",
       score: 0,
       checkpoint: {
         lessonSlug: slug,

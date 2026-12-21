@@ -992,8 +992,10 @@ test("locate each IM1 and IM2 recovery step in the shared graph or identify a lo
     );
     assert.equal(rows.length, count);
     const totals = {};
+    const targeted = {};
     for (const [slug, item] of rows) {
-      const { source, skillId } = item.review ?? item;
+      const review = item.review ?? item;
+      const { source, skillId } = review;
       const [, unit, , lesson] = slug.split("-");
       if (skillId) {
         const first = skills.get(skillId);
@@ -1002,8 +1004,19 @@ test("locate each IM1 and IM2 recovery step in the shared graph or identify a lo
       } else assert.ok(["Entry skill", "This lesson"].includes(source), slug);
       const origin = skillId ? skills.get(skillId).split(".")[0] : source;
       totals[origin] = (totals[origin] ?? 0) + 1;
+      const specific = review.specific;
+      assert.ok(specific, slug);
+      if (specific.skillId) {
+        const first = skills.get(specific.skillId);
+        assert.ok(earlier.has(first), slug + " " + specific.skillId);
+        assert.equal(specific.source, first.replace(/^IM(\d)\./, "Integrated Math $1, Lesson "));
+        const from = first.split(".")[0];
+        targeted[from] = (targeted[from] ?? 0) + 1;
+      } else assert.equal(specific.source, course === 1 ? undefined : "This lesson");
       earlier.add(`IM${course}.${unit}.${lesson}`);
     }
+    assert.deepEqual(targeted, course === 1 ? { IM1: 42 } : { IM1: 36, IM2: 17 });
+    assert.equal(earlier.size, course === 1 ? 93 : 189);
     assert.deepEqual(
       totals,
       course === 1
@@ -1728,26 +1741,4 @@ test("review IM2 checkpoints by date without awarding standards or placement", a
   for(const field of [rows,start,end]) assert.equal(await field.inputValue(),"");
   assert.equal(await results.innerText(),"");
   assert.equal(await manual.inputValue(), "G-CO.C.11 U D");
-});
-
-test("match IM1 answer-specific checks only to earlier lessons in the shared graph", () => {
-  const read = path => readFileSync(new URL("../../../"+path,import.meta.url),"utf8");
-  const { skills } = JSON.parse(read("outputs/hs-curriculum-review.html")
-    .split('<script id="data" type="application/json">')[1].split("</script>")[0]);
-  const byId = new Map(skills.map(skill=>[skill["Skill ID"],skill["First lesson"]]));
-  const lessons = JSON.parse(read("apps/integrated-math-1/curriculum/lesson-practice.json"));
-  const earlier = new Set();
-  let linked = 0;
-  for (const [slug,{review:{specific}}] of Object.entries(lessons)) {
-    if (specific.skillId) {
-      const first = byId.get(specific.skillId);
-      assert.ok(earlier.has(first),slug+" "+specific.skillId);
-      assert.equal(specific.source,first.replace("IM1.","Integrated Math 1, Lesson "));
-      linked++;
-    } else assert.equal(specific.source,undefined);
-    const [,unit,,lesson] = slug.split("-");
-    earlier.add("IM1."+unit+"."+lesson);
-  }
-  assert.equal(linked,42);
-  assert.equal(earlier.size,93);
 });

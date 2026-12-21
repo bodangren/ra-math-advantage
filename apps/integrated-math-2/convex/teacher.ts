@@ -178,11 +178,12 @@ export const getStudentEvidence = internalQuery({
               .query("phase_sections")
               .withIndex("by_phase_version_and_sequence", (q) => q.eq("phaseVersionId", phase._id))
               .take(2);
-            const guide = lesson && checkpoint(lesson.slug, phase, sections, activity);
-            if (guide) {
+            const base = lesson && checkpoint(lesson.slug, phase, sections, activity);
+            if (base) {
               prompt = activity.props.prompt;
-              const practice =
-                inClass && row.score === 0 ? checkpointPractice(guide, row)?.results : undefined;
+              const replay = inClass && row.score === 0 ? checkpointPractice(base, row) : undefined;
+              const guide = replay?.guide ?? base;
+              const practice = replay?.results;
               detail = {
                 lessonSlug: lesson.slug,
                 attemptNumber: row.submissionData.attemptNumber,

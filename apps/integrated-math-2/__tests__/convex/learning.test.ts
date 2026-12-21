@@ -303,7 +303,7 @@ it("restores only the latest 12.5 checkpoint miss without changing completed wor
     });
   }
   const review = await read();
-  expect(review).toMatchObject({ review: { title: "Practice completing the square" } });
+  expect(review).toMatchObject({ review: { title: reviews[slug].specific.title } });
   expect(review).not.toHaveProperty("answer");
   expect(review).not.toHaveProperty("submissionData");
   await expect(invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.second })).rejects.toThrow(
@@ -671,7 +671,7 @@ async function missedReview() {
   const slug = "module-12-lesson-5";
   const t = await checkpoint(slug);
   const guide = reviews[slug];
-  const first = await t.submit("3");
+  const first = await t.submit("6");
   const original = t.tables.activity_submissions[0];
   original._creationTime = 1;
   const step = {
@@ -896,14 +896,14 @@ it("separates two current assignments through correction, retry, review and comp
       phaseId: t.second,
       submissionId: row._id,
       position: 0,
-      prompt: reviews[slug].step.prompt,
+      prompt: reviews[slug].specific.prompt,
       answer: "5",
     });
   await review(a);
   await expect(review(b)).rejects.toThrow("replay_conflict");
   await expect(submit(b, "3", "miss")).rejects.toThrow("replay_conflict");
   expect(await second()).toMatchObject({ submissions: [] });
-  expect(JSON.stringify(await load(b))).not.toContain(reviews[slug].step.hint);
+  expect(JSON.stringify(await load(b))).not.toContain(reviews[slug].specific.hint);
   await submit(b, "9", "second-correct");
   await finish(b);
   await expect(finish(a)).rejects.toThrow("complete_practice");
@@ -913,7 +913,7 @@ it("separates two current assignments through correction, retry, review and comp
   expect(await t.rows()).toMatchObject([
     { answer: "3", checkpoint: { practice: [{ answers: ["5"], outcome: "hint" }] } },
   ]);
-  expect(JSON.stringify(await load(a))).toContain(reviews[slug].step.hint);
+  expect(JSON.stringify(await load(a))).toContain(reviews[slug].specific.hint);
   expect(await load(b)).toMatchObject({ phases: [{ completed: true }, { completed: true }] });
   await submit(a, "9", "first-correct");
   await finish(a);
@@ -966,4 +966,64 @@ it("ignores invalid class dates even if the other date is valid", async () => {
     await expect(t.save()).rejects.toThrow("not_allowed");
     row[key] = 0;
   }
+});
+
+it("distinguishes a missing square from a missed half and preserves the general question on existing work", async () => {
+  const slug = "module-12-lesson-5";
+  const { step, specific, retry } = reviews[slug];
+  const t = await checkpoint(slug);
+  const miss = await t.submit("6/2");
+  expect(miss.review?.prompt).not.toBe(step.prompt);
+  expect(miss.review?.prompt).toBe(specific.prompt);
+  const saved = t.tables.activity_submissions[0];
+  saved._creationTime = 1;
+  const args = {
+    userId: t.user,
+    phaseId: t.second,
+    submissionId: saved._id,
+    prompt: step.prompt,
+    position: 0,
+    answer: "6",
+  };
+  await expect(invoke(submitReview, t.ctx, args)).rejects.toThrow("replay_conflict");
+  saved.checkpointPractice = [{ prompt: step.prompt, answer: "6", correct: false }];
+  expect((await t.read()).phases[1].sections[0].review).toMatchObject({
+    prompt: step.prompt,
+    hint: step.hint,
+  });
+  expect((await t.rows())[0].checkpoint).toMatchObject({
+    guidance: reviews[slug].teacher,
+    check: { prompt: step.prompt },
+  });
+  expect(
+    await invoke(submitReview, t.ctx, { ...args, position: 1, answer: String(step.answer) }),
+  ).toMatchObject({ stage: "retry", prompt: retry.prompt, feedback: step.explanation });
+  expect(saved.score).toBe(0);
+  expect(t.tables.activity_submissions).toHaveLength(1);
+});
+
+it("shows a worked solution after two missed attempts on the specific step", async () => {
+  const slug = "module-12-lesson-5";
+  const t = await checkpoint(slug);
+  const { specific, retry } = reviews[slug];
+  const miss = await t.submit("3");
+  t.tables.activity_submissions[0]._creationTime = 1;
+  const args = {
+    userId: t.user,
+    phaseId: t.second,
+    submissionId: miss.review!.submissionId,
+    prompt: specific.prompt,
+    answer: "99999999",
+  };
+  await invoke(submitReview, t.ctx, { ...args, position: 0 });
+  const next = await invoke(submitReview, t.ctx, { ...args, position: 1 });
+  expect(next).toMatchObject({
+    stage: "retry",
+    prompt: retry.prompt,
+    feedback: "Worked step. " + specific.explanation,
+  });
+  expect((await t.rows())[0].checkpoint).toMatchObject({
+    practice: [{ prompt: specific.prompt, outcome: "worked" }],
+  });
+  expect(await t.submit("9", "direct")).toMatchObject({ score: 1 });
 });
