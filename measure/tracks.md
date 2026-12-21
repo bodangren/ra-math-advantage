@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   The [AP lesson links](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-lesson-links-and-independent-practice-on-22-december) connect 17 optional examples. All 18 second questions use the original problem families. Verify separate evidence before using automatic mastery.
    The [AP classroom check](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-classroom-confirmation-on-22-december) verified 17 draft reviews and the teacher confirmation rules. Approval, lesson links and school checks remain open.
    The [second AP Independent questions](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#second-ap-independent-questions-on-22-december) cover all 18 dashboard skills. Local browser checks verified 17 scores and 17 lost replies. The interval test used an approved fixture. Automatic mastery still needs separate evidence for a second problem family.
    The [AP dashboard review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-dashboard-evidence-on-22-december) covers 18 skills. Student reviews cannot confirm instruction. Guided success preserves an Independent error.

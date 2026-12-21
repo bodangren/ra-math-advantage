@@ -14,6 +14,41 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `f645646` has 976 skills, 1,155 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
+### AP lesson links and Independent practice on 22 December
+
+**Student steps**
+
+1. Open Topic 1.1, 1.2, 1.3, 1.4, 1.5 or 1.6. Go to **Worked Example**. Under **Optional worked examples**, select a skill.
+2. Review the example in the new tab. Save your review. Try the Guided and Independent questions below the example.
+3. Close the new tab to continue writing in the original lesson. If you started on the dashboard, select **Return to Topic** and the topic number.
+
+The [lesson links](../../../apps/pre-calculus/components/student/WorkedExampleLinks.tsx) use the existing skill identifiers. They open the correct examples even while the curriculum is in draft. They give no credit. Topic 1.1 keeps its separate interval exercise.
+
+**Teacher and release checks**
+
+The [lesson update](../../../apps/pre-calculus/convex/seed/dashboard_worked.ts) can now link each approved example to the Worked phase. It checks the same [approval and content rules](../../../apps/pre-calculus/convex/dashboardIntroduction.ts) as the teacher action. It preserves the original update date for unchanged work. A change to a reviewed example requires a new review. Each example keeps its own place when a different example receives approval. An occupied position stops the update.
+
+After curriculum review, verify the skill, blueprint and activity approvals. Load the affected lesson. Check the assigned version and the exact example. Have the student submit a new review. Confirm instruction only if you taught the skill. The [publication tests](../../../apps/pre-calculus/__tests__/convex/seed/dashboard-publication.test.ts) use simulated approvals. No school activity received approval in this check.
+
+**What a second score shows**
+
+The [first eight pairs](../../../apps/pre-calculus/__tests__/curriculum/independent-early-variants.test.ts) and the [other ten pairs](../../../apps/pre-calculus/__tests__/curriculum/independent-later-variants.test.ts) have correct answer keys. Each pair uses the same generator, skill and Independent activity. The [proficiency rule](../../../apps/pre-calculus/convex/learningEvidence.ts) requires two problem families. A new set of numbers does not establish another family. Keep Form B for practice.
+
+| Topic | Skills | What to check before using a separate assessment |
+| --- | ---: | --- |
+| 1.1 | 2 | Check a constant interval and several rising intervals. Ask why a larger horizontal area changes the height rate at a fixed volume rate. The straight container question now states that the area stays constant. |
+| 1.2 | 6 | Use intervals of unequal lengths. Include two positive rates. Require a comparison of their sizes. Check decreasing quantities, the decreasing side of a parabola and both tangent comparisons. [Point pairs](../../../apps/pre-calculus/components/student/TangentDirections.tsx) now give the directions of all seven tangents on the first forms without giving the answers. |
+| 1.3 | 2 | Require the student to compare rates and justify a pattern. A finite table alone cannot establish concavity between samples. Both views now explain this limit. |
+| 1.4 | 4 | Check the degree and leading coefficient, both ends, extrema and the sign and trend of rates. The graph instructions now identify the rates between successive points as average rates. |
+| 1.5 | 3 | Check multiplicities and sign changes. Require both conjugates and a polynomial of least degree. The degree score alone checks only the number. |
+| 1.6 | 1 | Ask for each leading term and both end directions. Eleven of the twelve Form B directions match Guided practice. Eight match Form A. A high score can result from repeating these choices. |
+
+**Verification**
+
+The local Chrome checks opened all 17 examples at phone and desktop widths. Each review reached the teacher as practice only. Each return link opened the correct lesson section. Each original tab kept an unsent written response. The desktop check also submitted both water-height questions. The first position check rejected a vertical offset of less than half a pixel. The repeat desktop check required each return to land within one pixel.
+
+The isolated suite passed 7,240 tests. One source inventory check skipped the missing local Passwater files. The final water model checks passed 174 tests. The 252 lesson load tests passed. Formatting, lint, type checks, builds and Measure Doctor passed. The school deployment, student identity and evidence transfer remain open.
+
 ### AP classroom confirmation on 22 December
 
 **Current use**
@@ -39,7 +74,7 @@ The [server check](../../../apps/pre-calculus/convex/dashboardIntroduction.ts) r
 
 **Before school use**
 
-Review and approve the curriculum and activities. Link the approved examples to the assigned lessons. Ask students to review the published examples. Verify confirmation with the school accounts. Check the second questions separately before using them for mastery. No approval, publication or school deployment occurred during these checks.
+Review and approve the curriculum and activities. Run the [lesson update](#ap-lesson-links-and-independent-practice-on-22-december) after approval. Verify each assigned lesson. Ask students to review the published examples. Verify confirmation with the school accounts. Use separate approved problem families for mastery. No approval, publication or school deployment occurred during these checks.
 
 ### Second AP Independent questions on 22 December
 
@@ -99,7 +134,7 @@ The Guided exercises have 45 scored parts. The Independent exercises have 45 sco
 
 The AP suite passed 7,033 tests. The local source inventory skipped one check because the three Passwater files were unavailable. The AP and repository builds, formatting, lint, type checks and Measure Doctor passed.
 
-**Before activation.** Review each second question for suitability as separate evidence. Verify the [teacher confirmation path](#ap-classroom-confirmation-on-22-december) at school after publication. Verify content approval and the school deployment. Keep the current exercises available for practice only.
+**Before activation.** Keep Form B in the original problem family. Verify the [teacher confirmation path](#ap-classroom-confirmation-on-22-december) at school after publication. Verify content approval and the school deployment. Keep the current exercises available for practice only.
 
 ### Keeping the original grade after help on 22 December
 
