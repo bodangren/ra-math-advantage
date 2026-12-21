@@ -68,6 +68,9 @@ export default async function StudentDashboard() {
                 </CardDescription>
                 <div className="flex flex-wrap gap-3">
                   <Button asChild variant="outline">
+                    <Link href="/student/skills">Skill progress</Link>
+                  </Button>
+                  <Button asChild variant="outline">
                     <Link href="/student/study">
                       <GraduationCap className="mr-2 h-4 w-4" />
                       Study Hub

@@ -150,6 +150,9 @@ export function TeacherDashboardContent({
           </div>
           <div className="flex flex-wrap gap-2">
             <Button asChild variant="outline">
+              <Link href="/teacher/skills">Skill progress</Link>
+            </Button>
+            <Button asChild variant="outline">
               <Link href="/teacher/workbooks">Review pending workbooks</Link>
             </Button>
             <Button asChild variant="default">

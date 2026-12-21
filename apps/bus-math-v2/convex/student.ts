@@ -208,3 +208,4 @@ export const completePhase = internalMutation({
     };
   },
 });
+export { getSkillProgress, recordSkillReview } from "./skillProgress";

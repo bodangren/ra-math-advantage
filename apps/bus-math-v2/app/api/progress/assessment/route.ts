@@ -213,6 +213,13 @@ export async function POST(request: Request) {
     }
 
     const isAuthoredPilotSource = activityRecord.stableActivityId === BM2_PILOT_SOURCE_ACTIVITY_ID;
+    if (
+      activityRecord.componentKey === "notebook-organizer" &&
+      !isAuthoredPilotSource &&
+      submission.mode !== activityRecord.props.mode
+    ) {
+      return buildBadRequest("The notebook mode does not match this phase.");
+    }
     const idempotencyKey = request.headers.get("Idempotency-Key")?.trim() || submission.submittedAt;
     if (isAuthoredPilotSource && !request.headers.get("Idempotency-Key")?.trim()) {
       return buildBadRequest("Idempotency-Key is required for the authored pilot.");

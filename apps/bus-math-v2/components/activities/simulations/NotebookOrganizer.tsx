@@ -179,6 +179,7 @@ function resolveNotebookCategory(droppableId: string): NotebookItem["category"] 
  */
 export function NotebookOrganizer({ activity, onComplete, onSubmit }: NotebookOrganizerProps) {
   const { items, successMessage, initialMessage } = activity.props;
+  const guided = activity.props.mode === "guided_practice";
   const [placedItems, setPlacedItems] = useState<Record<string, string>>({});
   const [showInstructions, setShowInstructions] = useState(false);
   const [isComplete, setIsComplete] = useState(false);
@@ -499,26 +500,28 @@ export function NotebookOrganizer({ activity, onComplete, onSubmit }: NotebookOr
               {equationBalanced ? "Balanced" : "Not balanced"}
             </Badge>
           </div>
-          <div className="flex justify-center">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setShowInstructions((value) => !value)}
-              className="flex items-center gap-2"
-            >
-              <HelpCircle className="h-4 w-4" />
-              How to Sort
-              {showInstructions ? (
-                <ChevronUp className="h-4 w-4" />
-              ) : (
-                <ChevronDown className="h-4 w-4" />
-              )}
-            </Button>
-          </div>
+          {guided && (
+            <div className="flex justify-center">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setShowInstructions((value) => !value)}
+                className="flex items-center gap-2"
+              >
+                <HelpCircle className="h-4 w-4" />
+                How to Sort
+                {showInstructions ? (
+                  <ChevronUp className="h-4 w-4" />
+                ) : (
+                  <ChevronDown className="h-4 w-4" />
+                )}
+              </Button>
+            </div>
+          )}
         </CardHeader>
       </Card>
 
-      {showInstructions ? (
+      {guided && showInstructions ? (
         <Card className="border-amber-200 bg-amber-50">
           <CardContent className="space-y-4 p-6">
             <p className="leading-relaxed text-amber-900">

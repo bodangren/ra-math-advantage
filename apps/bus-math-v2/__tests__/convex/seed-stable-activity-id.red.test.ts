@@ -1,4 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
+import { buildPracticeSubmissionEnvelope } from "@/lib/practice/contract";
+import { calculateScore } from "@/lib/assessments/scoring";
+import type { Activity } from "@/lib/schemas/activity-schemas";
 
 import type { MutationCtx } from "@/convex/_generated/server";
 import * as manifest from "@/lib/curriculum/published-manifest";
@@ -148,6 +151,67 @@ function createHarness(initialActivities: Row[] = []) {
 }
 
 describe("BM2 published activity stable identity seed migration", () => {
+  it("resolves Lesson 1.2 notebook modes on read and saves the two server scores", async () => {
+    const seed = await loadSeedHandler();
+    const { ctx, tables } = createHarness();
+    await seed(ctx, {});
+    const api =
+      await vi.importActual<
+        Record<string, { _handler: (ctx: MutationCtx, args: unknown) => Promise<unknown> }>
+      >("@/convex/activities");
+    const lesson = tables.lessons.find((row) => row.slug === "unit-1-lesson-2")!;
+    const version = tables.lesson_versions.find(
+      (row) => row.lessonId === lesson._id && row.status === "published",
+    )!;
+    const load = (activityId: string) =>
+      api.getActivityById._handler(ctx, { activityId, userId: "student" });
+    for (const [phaseNumber, mode, itemCount] of [
+      [3, "guided_practice", 11],
+      [4, "independent_practice", 12],
+    ] as const) {
+      const phase = tables.phase_versions.find(
+        (row) => row.lessonVersionId === version._id && row.phaseNumber === phaseNumber,
+      )!;
+      const section = tables.phase_sections.find(
+        (row) => row.phaseVersionId === phase._id && row.sectionType === "activity",
+      )!;
+      const { activityId } = section.content as { activityId: string };
+      const stored = tables.activities.find((row) => row._id === activityId)!;
+      const original = structuredClone(stored);
+      const activity = (await load(activityId)) as Activity & {
+        props: { mode: typeof mode; items: { id: string; category: string }[] };
+      };
+      expect(activity.props.mode).toBe(mode);
+      expect(stored).toEqual(original);
+      const answers = Object.fromEntries(
+        activity.props.items.map(({ id, category }) => [id, category]),
+      );
+      const submissionData = buildPracticeSubmissionEnvelope({
+        activityId,
+        mode: activity.props.mode,
+        answers,
+      });
+      const { score, maxScore } = calculateScore(activity, answers);
+      await api.submitAssessment._handler(ctx, {
+        userId: "student",
+        activityId,
+        submissionData,
+        score,
+        maxScore,
+      });
+      expect(tables.activity_submissions.at(-1)).toMatchObject({
+        activityId,
+        score: itemCount,
+        maxScore: itemCount,
+        gradedAt: expect.any(Number),
+        submissionData: { mode, status: "graded" },
+      });
+      version.status = "archived";
+      expect(await load(activityId)).toBeNull();
+      version.status = "published";
+    }
+  });
+
   it("seeds three distinct required event activities and preserves their physical IDs", async () => {
     const handler = await loadSeedHandler();
     const { ctx, tables } = createHarness();

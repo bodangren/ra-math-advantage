@@ -183,6 +183,21 @@ describe("NotebookOrganizer", () => {
     expect(screen.queryByText("Balanced and sorted.")).not.toBeInTheDocument();
   });
 
+  it("hides the guided sorting examples when independent practice starts", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<NotebookOrganizer activity={activity} />);
+    await user.click(screen.getByRole("button", { name: /how to sort/i }));
+    expect(screen.getByText(/assets: cash, equipment/i)).toBeInTheDocument();
+
+    rerender(
+      <NotebookOrganizer
+        activity={{ ...activity, props: { ...activity.props, mode: "independent_practice" } }}
+      />,
+    );
+    expect(screen.queryByRole("button", { name: /how to sort/i })).not.toBeInTheDocument();
+    expect(screen.queryByText(/assets: cash, equipment/i)).not.toBeInTheDocument();
+  });
+
   it("preserves the authored Independent mode in the submission envelope", async () => {
     const onSubmit = vi.fn().mockResolvedValue(true);
     render(

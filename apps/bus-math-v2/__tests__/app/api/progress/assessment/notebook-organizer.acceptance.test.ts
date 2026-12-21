@@ -271,6 +271,30 @@ describe("BM2 public daily producer with the authored notebook-organizer source"
     });
   });
 
+  it("rejects a guided mode for the independent Lesson 1.2 notebook", async () => {
+    const source = buildPublishedCurriculumManifest()
+      .lessons.find((lesson) => lesson.slug === "unit-1-lesson-2")!
+      .activities.find((a) => a.key === "unit-1-lesson-2-activity-2")!;
+    mocks.fetchInternalQuery.mockResolvedValueOnce({
+      ...source,
+      id: "notebook",
+      props: { ...source.props, mode: "independent_practice" },
+      createdAt: SERVER_NOW,
+      updatedAt: SERVER_NOW,
+    });
+    const answers = Object.fromEntries(
+      getNotebookItems(source).map((item) => [item.id, item.category]),
+    );
+    const response = await POST(
+      makeRequest({ activityId: "notebook", mode: "guided_practice", answers }),
+    );
+    expect(response.status).toBe(400);
+    expect(mocks.fetchInternalMutation).not.toHaveBeenCalledWith(
+      "internal.activities.submitAssessment",
+      expect.anything(),
+    );
+  });
+
   it.each([["missing", undefined]] as const)(
     "rejects a %s Idempotency-Key before it writes the exact authored pilot submission",
     async (_label, idempotencyKey) => {

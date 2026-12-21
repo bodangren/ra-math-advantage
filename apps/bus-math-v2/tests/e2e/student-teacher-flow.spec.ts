@@ -185,6 +185,41 @@ test("student submits a workbook and the assigned teacher sets the final grade",
         })
       ).status(),
     ).toBe(403);
+    if (process.env.BM2_SKILL_REVIEWS === "enabled") {
+      const skillUrl = "/api/skills?unit=2";
+      const loadSkill = async (teacher = false) => {
+        const response = teacher
+          ? await page.request.get(skillUrl + "&studentId=" + student.studentId)
+          : await learner.request.get(skillUrl);
+        expect(response.status()).toBe(200);
+        return (await response.json()).skills[0];
+      };
+      expect(await loadSkill()).toMatchObject({ status: "unscored", history: [] });
+      await page.getByRole("button", { name: "Correct grade" }).click();
+      const scores = page.getByRole("spinbutton", { name: /^Points for/ });
+      expect(await scores.count()).toBeGreaterThan(0);
+      for (const input of await scores.all()) await input.fill((await input.getAttribute("max"))!);
+      await page.getByRole("button", { name: "Save criterion scores" }).click();
+      await expect(page.getByText("Final grade 10 / 10")).toBeVisible();
+      const intro = await loadSkill();
+      expect(intro).toMatchObject({ status: "introduced", question: { ordinal: 1 }, history: [] });
+      expect((await loadSkill(true)).question).toBeUndefined();
+      const data = { nodeId: intro.nodeId, ordinal: 1, choice: 0 };
+      const response = await learner.request.post("/api/skills", { data });
+      expect(response.status()).toBe(200);
+      const replay = await learner.request.post("/api/skills", { data });
+      expect(replay.status()).toBe(200);
+      expect(await replay.json()).toEqual(await response.json());
+      const changed = await learner.request.post("/api/skills", { data: { ...data, choice: 1 } });
+      expect(changed.status()).toBe(409);
+      const history = await loadSkill();
+      expect(history).toMatchObject({
+        status: "practicing",
+        history: [{ correct: (await response.json()).correct }],
+      });
+      expect(history.dueAt).toBeGreaterThan(history.history[0].at);
+      expect((await loadSkill(true)).history).toEqual(history.history);
+    }
     const pilot = await client.query(makeFunctionReference<"query">("api:getLessonWithContent"), {
       slug: "unit-1-lesson-4",
     });
@@ -302,6 +337,25 @@ test("student submits a workbook and the assigned teacher sets the final grade",
     await expect(cell("B4")).toHaveValue("1555");
     await sheet("Funding");
     await expect(cell("B2")).toHaveValue("1575");
+    const submission = learner.waitForResponse(
+      (response) => response.url().endsWith("/submit") && response.request().method() === "POST",
+    );
+    await learner.getByRole("button", { name: "Submit for review" }).click();
+    const capstone = await submission;
+    expect(capstone.status()).toBe(200);
+    const { attemptId } = await capstone.json();
+    await page.goto("/teacher/workbooks?attempt=" + attemptId);
+    await page.waitForLoadState("networkidle");
+    await page.getByLabel("Observed outcome").selectOption("revise");
+    const feedback = "Show how the change affects the cash balance.";
+    await page.getByLabel("Defense feedback for the student").fill(feedback);
+    await page.getByRole("button", { name: "Save observed defense" }).click({ timeout: 10000 });
+    await expect(
+      page.getByText("The student can see the saved outcome and feedback."),
+    ).toBeVisible();
+    await learner.goto("/student/lesson/capstone-investor-ready-plan?phase=3");
+    await expect(learner.getByText(feedback)).toBeVisible();
+    await expect(learner.getByText("Live defense · Try again")).toBeVisible();
   } finally {
     await studentContext.close();
   }

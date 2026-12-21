@@ -112,6 +112,10 @@ describe("StudentDashboard", () => {
     render(page);
 
     expect(screen.getByRole("heading", { name: /student progress hub/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Skill progress" })).toHaveAttribute(
+      "href",
+      "/student/skills",
+    );
     expect(screen.getByText(/course progress/i)).toBeInTheDocument();
     expect(screen.getByText(/continue learning/i)).toBeInTheDocument();
     expect(screen.getAllByRole("link", { name: /resume lesson/i })[0]).toHaveAttribute(
