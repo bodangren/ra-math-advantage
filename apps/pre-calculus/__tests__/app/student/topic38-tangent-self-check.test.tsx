@@ -193,3 +193,26 @@ describe("Topic 3.8 tangent self-check", () => {
     expect(screen.queryByRole("heading", { name: "Tangent self-check" })).not.toBeInTheDocument();
   });
 });
+
+it("opens the scored check in Topic 3.8 only with a matching question", async () => {
+  const { default: checkPage } = await import("@/app/student/lessons/[topic]/checks/[row]/page");
+  const open = (topic: string) => checkPage({ params: Promise.resolve({ topic, row: "919" }) });
+  mocks.auth.mockResolvedValue({ sub: "profiles:direct-entry" });
+  mocks.query.mockResolvedValue({
+    topic: "3.8",
+    title: "Tangent branch",
+    nodeId: "shared",
+    attempt: 1,
+    parts: [],
+    prompt: "Draw the branch.",
+    last: null,
+  });
+  render(await open("3.8"));
+  expect(screen.getByRole("link", { name: "Return to Topic 3.8" })).toHaveAttribute(
+    "href",
+    "/student/lessons/3.8#independent-checks",
+  );
+  await expect(open("1.4")).rejects.toThrow("Lesson not found");
+  mocks.query.mockResolvedValue(null);
+  await expect(open("3.8")).rejects.toThrow("Lesson not found");
+});

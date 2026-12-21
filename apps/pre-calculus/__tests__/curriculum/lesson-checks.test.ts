@@ -99,10 +99,10 @@ it("uses the correct tail directions, leading terms and asymptotes", () => {
 
 it("keeps holes out of solution sets and checks the limiting height in a construction", () => {
   expect(keys("1.8")).toEqual([
-    "[−4, −1) ∪ (−1, 2)",
+    "(−∞, −2) ∪ (−2, 1) ∪ {3}",
     "Exclude −6 and 3. Zero at −2.",
     "Exclude −5 and 4. Zero at 1.",
-    "(−∞, −3) ∪ [2, 5) ∪ (5, ∞)",
+    "{−4} ∪ (−1, 6) ∪ (6, ∞)",
   ]);
   expect(keys("1.10")).toEqual([
     "12(x − 4)/[(x − 4)(x + 2)]",
@@ -114,35 +114,73 @@ it("keeps holes out of solution sets and checks the limiting height in a constru
   expect(-15 / (-1 - 4)).toBe(3);
 });
 
+it("checks the sign on both sides of a double zero and keeps the hole excluded", () => {
+  const [signs] = lessonChecks["1.8"];
+  expect(signs.entry.prompt).toContain("[(x − 3)²(x + 2)]/[(x + 2)(x − 1)] ≤ 0");
+  expect(signs.entry.choices).toContain("(−∞, 1) ∪ {3}");
+  expect(signs.entry.choices).toContain("(−∞, −2) ∪ (−2, 1)");
+  expect(signs.entry.explanation).toContain("positive on both sides of 3");
+  expect(signs.returnTask.prompt).toContain("[(x + 4)²(x − 6)]/[(x − 6)(x + 1)] ≥ 0");
+  expect(signs.returnTask.choices).toContain("{−4} ∪ (−1, ∞)");
+  expect(signs.returnTask.choices).toContain("(−1, 6) ∪ (6, ∞)");
+  expect(signs.returnTask.explanation).toContain("negative on both sides of −4");
+});
+
 it("compares signed errors, restricts time and reflects points and asymptotes", () => {
   expect(keys("2.6")).toEqual(["Q with −1, −1, −1", "−3", "4", "L with −1, 0, 0"]);
   expect(keys("2.7")).toEqual([
     "√(49 − 5t), 0 ≤ t ≤ 9.8, 3 m",
     "√(2x − 6), x ≥ 3",
-    "√(12 − 3x), x ≤ 4",
-    "√(64 − 4t), 0 ≤ t ≤ 16, 6 m/s",
+    "1/√(12 − 3x), x < 4",
+    "12/√(40 − 4t), 0 ≤ t < 10, 3",
   ]);
   expect(keys("2.10")).toEqual([
-    "(3, 0) and (5, 1), x = 2",
+    "(1, 0) and (9, 1), x = 0, x > 0",
     "(6, −1), x = 4",
     "(−3, 0), x = −5",
-    "(−3, 0) and (−2, 1), x = −4",
+    "(1, 0) and (10, 1), x = 0, x > 0",
   ]);
+});
+
+it("distinguishes zero area from a zero divisor in compositions", () => {
+  const [composition] = lessonChecks["2.7"];
+  expect(composition.entry.explanation).toContain("nonnegative");
+  expect(composition.retry.explanation).toContain("12 − 3x > 0");
+  expect(composition.returnTask.explanation).toContain("40 − 4t > 0");
+  expect(composition.returnTask.explanation).toContain("12/√16 = 3");
+  expect(composition.returnTask.choices).toContain("12/√(40 − 4t), 0 ≤ t ≤ 10, 3");
+});
+
+it("reflects unshifted exponential graphs with initial value one", () => {
+  const [inverse] = lessonChecks["2.10"];
+  for (const [task, base] of [[inverse.entry, 9], [inverse.returnTask, 10]] as const) {
+    expect(task.prompt).toContain(`y = ${base}ˣ.`);
+    expect(task.explanation).toContain("(0, 1)");
+    expect(task.explanation).toContain(`(1/${base}, −1)`);
+    expect(task.explanation).toContain(`(${base * base}, 2)`);
+    expect(task.explanation).toContain("x > 0");
+  }
 });
 
 it("separates a vertical ray or secant from a zero and distinguishes rates from slope", () => {
   expect(keys("3.8")).toEqual([
-    "Increasing, (0, 1), ±π/4, period π/2",
+    "−1, 1, 3. Increasing. Asymptotes ±π/5. Period 2π/5.",
     "−1/2 and undefined",
     "−4 and undefined",
-    "Decreasing, (0, −2), ±3π/2, period 3π",
+    "−1, −2, −3. Decreasing. Asymptotes ±5π/2. Period 5π.",
   ]);
   expect(keys("4.3")).toEqual(["0, 2, undefined", "Undefined", "−2 and undefined", "3, −9, −3"]);
 });
 
 it("connects both tangent graphs to the undefined ratio at a vertical ray", () => {
   const [tangent] = lessonChecks["3.8"];
+  expect(tangent.entry.prompt).toContain("−π/10, 0 and π/10");
+  expect(tangent.returnTask.prompt).toContain("−5π/4, 0 and 5π/4");
+  expect(tangent.step.explanation).toContain("Lesson 9.2");
+  expect(tangent.retry.prompt).not.toContain("(0, −7)");
   for (const task of [tangent.entry, tangent.returnTask]) {
+    expect(task.prompt).toMatch(/unit circle/i);
+    expect(task.explanation).toContain("−1, 0 and 1");
     expect(task.explanation).toContain("±π/2");
     expect(task.explanation).toContain("y/x is undefined");
   }

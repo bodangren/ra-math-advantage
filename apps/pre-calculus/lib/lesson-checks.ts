@@ -861,11 +861,16 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
       title: "Sign intervals of rational functions",
       earlierLesson: "Integrated Math 3, Lesson 7.4",
       entry: {
-        prompt: "Which set solves [(x + 1)(x + 4)]/[(x + 1)(x − 2)] ≤ 0?",
-        choices: ["[−4, 2)", "[−4, −1) ∪ (−1, 2)", "(−4, −1) ∪ (−1, 2]", "(−∞, −4] ∪ (2, ∞)"],
-        answer: "[−4, −1) ∪ (−1, 2)",
+        prompt: "Use a sign chart. Which set solves [(x − 3)²(x + 2)]/[(x + 2)(x − 1)] ≤ 0?",
+        choices: [
+          "(−∞, 1) ∪ {3}",
+          "(−∞, −2) ∪ (−2, 1) ∪ {3}",
+          "(−∞, −2) ∪ (−2, 1)",
+          "(−∞, −2) ∪ (−2, 1] ∪ {3}",
+        ],
+        answer: "(−∞, −2) ∪ (−2, 1) ∪ {3}",
         explanation:
-          "Exclude −1 and 2 before canceling x + 1. The ratio (x + 4)/(x − 2) is negative between −4 and 2 except at the hole. Include the zero −4. Omit −1 and 2.",
+          "Exclude −2 and 1 before canceling x + 2. The quotient (x − 3)²/(x − 1) is negative below 1 except at the hole. It is positive on both sides of 3 near that point. Include 3 alone above 1 because the quotient equals zero there.",
       },
       step: {
         prompt:
@@ -892,16 +897,16 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Both −5 and 4 make the denominator zero. Of the two numerator zeros, only 1 belongs to the domain.",
       },
       returnTask: {
-        prompt: "Which set solves [(x − 5)(x − 2)]/[(x − 5)(x + 3)] ≥ 0?",
+        prompt: "Use a sign chart. Which set solves [(x + 4)²(x − 6)]/[(x − 6)(x + 1)] ≥ 0?",
         choices: [
-          "(−∞, −3) ∪ [2, ∞)",
-          "(−3, 2]",
-          "(−∞, −3] ∪ (2, 5) ∪ (5, ∞)",
-          "(−∞, −3) ∪ [2, 5) ∪ (5, ∞)",
+          "{−4} ∪ (−1, ∞)",
+          "(−1, 6) ∪ (6, ∞)",
+          "[−4, −1) ∪ (−1, 6) ∪ (6, ∞)",
+          "{−4} ∪ (−1, 6) ∪ (6, ∞)",
         ],
-        answer: "(−∞, −3) ∪ [2, 5) ∪ (5, ∞)",
+        answer: "{−4} ∪ (−1, 6) ∪ (6, ∞)",
         explanation:
-          "Exclude −3 and 5. After cancellation, x − 2 and x + 3 have the same sign below −3 or above 2. Include the zero 2. Split the upper interval at the hole x = 5.",
+          "Exclude −1 and 6. After cancellation, (x + 4)²/(x + 1) is positive above −1 except at the hole. It is negative on both sides of −4 near that point. Include −4 because the numerator is zero there and the denominator is nonzero.",
       },
     },
   ],
@@ -1022,29 +1027,29 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Apply h to the whole output of g. For √(2x − 6) to be real, 2x − 6 must be at least 0. Thus x ≥ 3.",
       },
       retry: {
-        prompt: "Let f(x) = 12 − 3x and g(x) = √x. Find g(f(x)) and its real domain.",
+        prompt: "Let f(x) = 12 − 3x and g(x) = 1/√x. Find g(f(x)) and its real domain.",
         choices: [
-          "√(12 − 3x), x ≥ 4",
-          "12 − 3√x, x ≥ 0",
-          "√(12 − 3x), 0 ≤ x ≤ 4",
-          "√(12 − 3x), x ≤ 4",
+          "1/√(12 − 3x), x ≥ 4",
+          "12 − 3/√x, x > 0",
+          "1/√(12 − 3x), x ≤ 4",
+          "1/√(12 − 3x), x < 4",
         ],
-        answer: "√(12 − 3x), x ≤ 4",
+        answer: "1/√(12 − 3x), x < 4",
         explanation:
-          "Substitute 12 − 3x into g. Solve 12 − 3x ≥ 0 to get x ≤ 4. Negative inputs also work here.",
+          "Substitute 12 − 3x into g. The square root is in the denominator, so 12 − 3x > 0. Divide by −3 and reverse the inequality. Only x < 4 works. At 4 the denominator is zero.",
       },
       returnTask: {
         prompt:
-          "A braking model gives a cart’s squared speed as S(t) = 64 − 4t in (m/s)². Time t runs from 0 s through the instant the cart stops. Choose the speed rule, the time domain and the speed at 7 s.",
+          "A sensor records S(t) = 40 − 4t for 0 ≤ t ≤ 12 seconds. Its display uses D(s) = 12/√s. Choose the rule for D(S(t)), the times when the display has a real value and its value at 6 seconds.",
         choices: [
-          "√(64 − 4t), 0 ≤ t ≤ 16, 36 m/s",
-          "√(64 − 4t), t ≥ 0, 6 m/s",
-          "√(64 − 4t), 0 ≤ t ≤ 16, 6 m/s",
-          "8 − 2t, 0 ≤ t ≤ 4, no value at 7 s",
+          "12/√(40 − 4t), 0 ≤ t ≤ 10, 3",
+          "12/√(40 − 4t), 0 ≤ t ≤ 12, 3",
+          "12/√(40 − 4t), 0 ≤ t < 10, 3",
+          "12/(40 − 4t), 0 ≤ t < 10, 0.75",
         ],
-        answer: "√(64 − 4t), 0 ≤ t ≤ 16, 6 m/s",
+        answer: "12/√(40 − 4t), 0 ≤ t < 10, 3",
         explanation:
-          "Speed is the nonnegative square root of squared speed. Solve 64 − 4t = 0 to get the stopping time 16 s. At 7 s the speed is √(64 − 28) = 6 m/s.",
+          "Use the entire reading as the input to D. A square root in the denominator requires 40 − 4t > 0. Intersect t < 10 with the recording interval to get 0 ≤ t < 10. At 6 seconds the reading is 16. The display gives 12/√16 = 3.",
       },
     },
   ],
@@ -1054,16 +1059,16 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
       earlierLesson: "Integrated Math 1, Lesson 5.6",
       entry: {
         prompt:
-          "The graph of y = 3ˣ + 2 has points at x = 0 and x = 1. Which choice gives their images on the inverse graph and the asymptote of that graph?",
+          "Sketch y = 9ˣ. Reflect the points at x = −1, 0, 1 and 2 across y = x. Draw the inverse. Which choice gives the images of the points at x = 0 and x = 1, the inverse asymptote and the inverse domain?",
         choices: [
-          "(0, 3) and (1, 5), y = 2",
-          "(3, 0) and (5, 1), y = 2",
-          "(3, 0) and (5, 1), x = 2",
-          "(1, 0) and (3, 1), x = 0",
+          "(0, 1) and (1, 9), x = 0, x > 0",
+          "(1, 0) and (9, 1), y = 0, x > 0",
+          "(1, 0) and (9, 1), x = 0, x > 0",
+          "(1, 0) and (9, 1), x = 0, all real x",
         ],
-        answer: "(3, 0) and (5, 1), x = 2",
+        answer: "(1, 0) and (9, 1), x = 0, x > 0",
         explanation:
-          "The original points are (0, 3) and (1, 5). Swap each pair of coordinates to get (3, 0) and (5, 1). The horizontal asymptote y = 2 reflects to x = 2.",
+          "Exchange the coordinates. The point (0, 1) becomes (1, 0). The four reflected points in order are (1/9, −1), (1, 0), (9, 1) and (81, 2). The asymptote y = 0 becomes x = 0. All exponential outputs are positive, so the inverse has domain x > 0. Its graph is increasing and concave down.",
       },
       step: {
         prompt: "Reflect the point (−1, 6) and the line y = 4 across y = x. What are their images?",
@@ -1081,16 +1086,16 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
       },
       returnTask: {
         prompt:
-          "For y = 2ˣ − 4, take the points at x = 0 and x = 1. Find their images on the inverse graph and the asymptote of the inverse.",
+          "Sketch y = 10ˣ. Reflect the points at x = −1, 0, 1 and 2 across y = x. Draw the inverse. Which choice gives the images of the points at x = 0 and x = 1, the inverse asymptote and the inverse domain?",
         choices: [
-          "(−3, 0) and (−2, 1), y = −4",
-          "(0, −3) and (1, −2), x = −4",
-          "(5, 0) and (6, 1), x = 4",
-          "(−3, 0) and (−2, 1), x = −4",
+          "(0, 1) and (1, 10), x = 0, x > 0",
+          "(1, 0) and (10, 1), x = 0, x > 0",
+          "(1, 0) and (10, 1), y = 0, x > 0",
+          "(1, 0) and (10, 1), x = 0, all real x",
         ],
-        answer: "(−3, 0) and (−2, 1), x = −4",
+        answer: "(1, 0) and (10, 1), x = 0, x > 0",
         explanation:
-          "The original points (0, −3) and (1, −2) reflect to (−3, 0) and (−2, 1). The line y = −4 reflects to the vertical asymptote x = −4.",
+          "Exchange the coordinates. The point (0, 1) becomes (1, 0). The four reflected points in order are (1/10, −1), (1, 0), (10, 1) and (100, 2). The asymptote y = 0 becomes x = 0. All exponential outputs are positive, so the inverse has domain x > 0. Its graph is increasing and concave down.",
       },
     },
   ],
@@ -1100,16 +1105,16 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
       earlierLesson: "Integrated Math 3, Lesson 9.3",
       entry: {
         prompt:
-          "Consider y = 2 tan(2θ) + 1 in radians. Which choice describes the branch through θ = 0? Give its direction, center, two bounding asymptote angles and the graph’s least positive period.",
+          "Use unit circle coordinates to sketch the branch of y = 2 tan(5θ/2) + 1 through θ = 0. Mark the outputs at θ = −π/10, 0 and π/10. Which choice gives those outputs in order, the direction, the two bounding asymptotes and the least positive period?",
         choices: [
-          "Increasing, (0, 1), ±π/2, period π",
-          "Increasing, (0, 1), ±π/4, period π/2",
-          "Decreasing, (0, 1), ±π/4, period π/2",
-          "Increasing, (0, 2), ±π/4, period π/2",
+          "−1, 1, 3. Increasing. Asymptotes ±π/2. Period π.",
+          "−1, 1, 3. Increasing. Asymptotes ±π/5. Period 2π/5.",
+          "3, 1, −1. Decreasing. Asymptotes ±π/5. Period 2π/5.",
+          "−2, 0, 2. Increasing. Asymptotes ±π/5. Period 2π/5.",
         ],
-        answer: "Increasing, (0, 1), ±π/4, period π/2",
+        answer: "−1, 1, 3. Increasing. Asymptotes ±π/5. Period 2π/5.",
         explanation:
-          "The branch increases through (0, 1). At angles ±π/2 on the unit circle, x = 0 and y/x is undefined. Solve 2θ = ±π/2 to get θ = ±π/4. The next branch repeats after π/2.",
+          "The angles 5θ/2 are −π/4, 0 and π/4. Divide the vertical coordinate by the horizontal coordinate. The slopes are −1, 0 and 1. Double each slope and add 1. The branch increases through (0, 1). At angles ±π/2 the horizontal coordinate is zero, so y/x is undefined. Solve 5θ/2 = ±π/2 to get θ = ±π/5. A half turn repeats the slopes after a change of 2π/5 in θ.",
       },
       step: {
         prompt:
@@ -1117,11 +1122,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         choices: ["−2 and 0", "1/2 and undefined", "−1/2 and undefined", "−1/2 and 0"],
         answer: "−1/2 and undefined",
         explanation:
-          "Tangent is the slope y/x. The first ray gives 3/(−6) = −1/2. On the vertical ray the horizontal coordinate is zero, so 5/0 is undefined.",
+          "Tangent is the slope y/x. The first ray gives 3/(−6) = −1/2. On the vertical ray the horizontal coordinate is zero, so 5/0 is undefined. Review Examples 3 and 4 in Integrated Math 3, Lesson 9.2 for these two cases.",
       },
       retry: {
         prompt:
-          "One terminal ray passes through (2, −8). A second passes through (0, −7). Find the two tangent values in order.",
+          "One terminal ray passes through (2, −8). A second passes through (0, −11). Find the two tangent values in order.",
         choices: ["−4 and 0", "−1/4 and undefined", "4 and undefined", "−4 and undefined"],
         answer: "−4 and undefined",
         explanation:
@@ -1129,16 +1134,16 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
       },
       returnTask: {
         prompt:
-          "For y = −tan(θ/3) − 2 in radians, describe the branch through θ = 0. Give its direction, center, two bounding asymptote angles and the graph’s least positive period.",
+          "Use the unit circle to sketch the branch of y = −tan(θ/5) − 2 through θ = 0. Mark the outputs at θ = −5π/4, 0 and 5π/4. Which choice gives those outputs in order, the direction, the two bounding asymptotes and the least positive period?",
         choices: [
-          "Decreasing, (0, −2), ±3π/2, period 3π",
-          "Increasing, (0, −2), ±3π/2, period 3π",
-          "Decreasing, (0, −2), ±π/6, period π/3",
-          "Decreasing, (0, 2), ±3π/2, period 3π",
+          "−3, −2, −1. Increasing. Asymptotes ±5π/2. Period 5π.",
+          "−1, −2, −3. Decreasing. Asymptotes ±5π. Period 10π.",
+          "3, 2, 1. Decreasing. Asymptotes ±5π/2. Period 5π.",
+          "−1, −2, −3. Decreasing. Asymptotes ±5π/2. Period 5π.",
         ],
-        answer: "Decreasing, (0, −2), ±3π/2, period 3π",
+        answer: "−1, −2, −3. Decreasing. Asymptotes ±5π/2. Period 5π.",
         explanation:
-          "The negative sign makes the branch decrease through (0, −2). At angles ±π/2 the ray is vertical, so y/x is undefined. Solve θ/3 = ±π/2 to get θ = ±3π/2. The next branch repeats after 3π.",
+          "The angles θ/5 are −π/4, 0 and π/4. The unit circle slopes y/x are −1, 0 and 1. Reverse each sign and subtract 2. The branch decreases through (0, −2). At angles ±π/2 the ray is vertical, so y/x is undefined. Solve θ/5 = ±π/2 to get θ = ±5π/2. Each half turn in the argument takes 5π radians in θ.",
       },
     },
   ],

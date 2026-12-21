@@ -11,7 +11,7 @@ export default async function TransferPage({
   params: Promise<{ topic: string; row: string }>;
 }) {
   const { topic, row } = await params;
-  if (!/^1\.[1-6]$/.test(topic) || !/^\d{3}$/.test(row)) notFound();
+  if (!/^[1-4]\.[1-9]\d?$/.test(topic) || !/^\d{3}$/.test(row)) notFound();
   const claims = await requireStudentSessionClaims(`/student/lessons/${topic}/checks/${row}`);
   const task: TransferTask | null = await fetchInternalQuery(internal.course.getTransferPractice, {
     learnerId: claims.sub,

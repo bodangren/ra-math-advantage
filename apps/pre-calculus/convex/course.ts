@@ -1038,10 +1038,10 @@ async function currentTransfer(ctx: QueryCtx, learnerId: Id<"profiles">, row: nu
   if (!(await activeProfile(ctx, learnerId, "student"))) return null;
   const state = await transferState(ctx, learnerId, row);
   if (!state) return null;
-  const topic = Number(state.skill.topic.split(".")[1]);
+  const [unit, topic] = state.skill.topic.split(".").map(Number);
   const lesson = await ctx.db
     .query("lessons")
-    .withIndex("by_unit_and_order", (q) => q.eq("unitNumber", 1).eq("orderIndex", topic))
+    .withIndex("by_unit_and_order", (q) => q.eq("unitNumber", unit).eq("orderIndex", topic))
     .unique();
   return lesson && (await publishedVersion(ctx, lesson._id)) ? state : null;
 }

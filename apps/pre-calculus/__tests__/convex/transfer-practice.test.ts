@@ -23,6 +23,15 @@ function setup() {
       status: "published",
     });
   }
+  for (const unit of [1, 3]) {
+    rows.lessons!.push({ _id: "lesson" + unit + "-8", unitNumber: unit, orderIndex: 8 });
+    rows.lesson_versions!.push({
+      _id: "version" + unit + "-8",
+      lessonId: "lesson" + unit + "-8",
+      version: 1,
+      status: "published",
+    });
+  }
   const run = (fn: object, args: object = {}) => Reflect.get(fn, "_handler")(ctx, args);
   const seed = () => run(seedTransferPractice);
   const read = (row: number, learnerId = "student") => run(getTransferPractice, { row, learnerId });
@@ -40,7 +49,7 @@ function setup() {
 it("provisions a separate family per exact dashboard skill and grades all forms on the server", async () => {
   const { rows, seed, run, read, submit, history } = setup();
   expect(await read(856)).toBeNull();
-  expect(await seed()).toBe(18);
+  expect(await seed()).toBe(19);
   expect(await seed()).toBe(0);
   const ids = new Set<string>();
   const covered = new Set<string>();
@@ -195,7 +204,7 @@ it.each([
 it("uses each stored wrong answer for the same step on save, replay, reload and teacher review", async () => {
   let count = 0;
   for (const row of [
-    856, 857, 858, 859, 860, 861, 862, 863, 864, 865, 866, 867, 868, 640, 870, 872, 760, 874,
+    856, 857, 858, 859, 860, 861, 862, 863, 864, 865, 866, 867, 868, 640, 870, 872, 760, 874, 919,
   ]) {
     const { seed, rows, submit, run, read } = setup();
     await seed();
@@ -225,7 +234,7 @@ it("uses each stored wrong answer for the same step on save, replay, reload and 
     expect(rows.learning_evidence).toEqual([]);
     expect(rows.srs_cards).toEqual([]);
   }
-  expect(count).toBe(77);
+  expect(count).toBe(83);
 });
 
 it("clears earlier help after success without changing the original multi-part review", async () => {
@@ -363,4 +372,67 @@ it("rechecks the question and the recorded marks before including an attempt in 
   rows.activities!.pop();
   activity.props.row = 874;
   expect(await history()).toMatchObject({ page: [], invalid: 1 });
+});
+
+it("requires published Topic 3.8 even if Topic 1.8 is available and accepts all twelve tangent forms", async () => {
+  const { rows, seed, run, read, submit, history } = setup();
+  await seed();
+  const version = rows.lesson_versions!.find((v) => v.lessonId === "lesson3-8")!;
+  version.status = "draft";
+  expect(await read(919)).toBeNull();
+  expect(await submit(919, 1, {})).toBeNull();
+  version.status = "published";
+  const lesson = await run(getLesson, { learnerId: "student", unit: 3, topic: 8 });
+  expect(lesson.transferChecks).toEqual([
+    { row: 919, title: "Construct a tangent branch from the unit circle" },
+  ]);
+  const other = await run(getLesson, { learnerId: "student", unit: 1, topic: 8 });
+  expect(other.transferChecks).toEqual([]);
+  const seen = new Set<string>();
+  for (let attempt = 1; attempt <= 12; attempt++) {
+    const task = await read(919);
+    expect(task).toMatchObject({
+      topic: "3.8",
+      nodeId: "math.us-hs.skill.construct-the-tangent-graph-from-the-unit-circle",
+      attempt,
+    });
+    expect(JSON.stringify(task.parts)).not.toMatch(/"feedback"|"answer"/);
+    const q = transferTask(919, attempt);
+    const n = Number(q.prompt.match(/centered at θ = (−?\d+)π/)![1].replace("−", "-"));
+    const [a, b] = q.prompt
+      .match(/α = (−?\d+)π\/(\d+)/)!
+      .slice(1)
+      .map((x) => Number(x.replace("−", "-")));
+    expect(Math.abs(a / b - n)).toBeLessThan(0.5);
+    const coords = q.prompt.match(/unit circle point is \(([^,]+), ([^)]+)\)/)!.slice(1);
+    for (const [i, c] of coords.entries()) {
+      const magnitude = Number(c.replace("−", "").replace("√", "").split("/")[0]);
+      const coordinate = ((c.startsWith("−") ? -1 : 1) * Math.sqrt(magnitude)) / 2;
+      expect(coordinate).toBeCloseTo((i ? Math.sin : Math.cos)((a / b) * Math.PI), 10);
+    }
+    const slope = Math.tan((a / b) * Math.PI);
+    const value = Math.abs(slope) > 1.5 ? "√3" : Math.abs(slope) < 0.75 ? "√3/3" : "1";
+    const right = q.prompt.includes("right endpoint");
+    const answers = {
+      slope: (slope < 0 ? "−" : "") + value,
+      axes: q.prompt.includes("vertical ray first") ? "Undefined, then 0" : "0, then undefined",
+      left: 2 * n - 1 + "/2",
+      right: 2 * n + 1 + "/2",
+      limit: right ? "+∞" : "−∞",
+      adjacent: String(n + (q.prompt.includes("next branch to the right") ? 1 : -1)),
+    };
+    seen.add(JSON.stringify(answers));
+    const score = await submit(919, attempt, answers);
+    expect(score, q.prompt).toMatchObject({ score: 6, maxScore: 6, missed: [] });
+    expect(await submit(919, attempt, answers)).toEqual(score);
+    if (attempt === 1) {
+      version.status = "draft";
+      expect(await submit(919, 2, answers)).toBeNull();
+      version.status = "published";
+    }
+  }
+  expect(seen.size).toBe(12);
+  expect((await history(null, 50)).page).toHaveLength(12);
+  expect(rows.learning_evidence).toEqual([]);
+  expect(rows.srs_cards).toEqual([]);
 });

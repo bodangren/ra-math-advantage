@@ -3205,7 +3205,7 @@ test("keep a gap out of dated rows and clear exported work when dates change", a
 });
 
 test("match AP written checks to the actual high school skill and AP placement", async (t) => {
-  const checks = ["change", "rates", "polynomials"].flatMap((file) =>
+  const checks = ["change", "rates", "polynomials", "tangent"].flatMap((file) =>
     Object.entries(
       JSON.parse(
         readFileSync(
@@ -3215,7 +3215,7 @@ test("match AP written checks to the actual high school skill and AP placement",
       ),
     ),
   );
-  assert.equal(checks.length, 18);
+  assert.equal(checks.length, 19);
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
   const page = await browser.newPage({ viewport: { width: 390, height: 820 } });
@@ -3527,15 +3527,15 @@ test("AP practice history separates the latest missed operations from written wo
     assert.equal(await list.innerText(),"");
   }
   const tasks = await page.evaluate(() => db.apPractice);
-  assert.equal(Object.keys(tasks).length,18);
+  assert.equal(Object.keys(tasks).length,19);
   const all = Object.entries(tasks).map(([id,task]) => {
     const ids = Object.keys(task.parts);
     return row(current,id,1,0,ids.length,ids.join(","));
   });
   await run(...all);
-  assert.equal(await list.locator("article").count(),18);
-  assert.equal(await list.locator("[data-operation]").count(),55);
-  assert.equal(await list.locator("[data-ap-written]").count(),18);
+  assert.equal(await list.locator("article").count(),19);
+  assert.equal(await list.locator("[data-operation]").count(),60);
+  assert.equal(await list.locator("[data-ap-written]").count(),19);
   assert.equal(await list.locator(".key:visible").count(),0);
   const operations = await page.evaluate(() => db.apOperations);
   for (const [id, task] of Object.entries(tasks)) {
@@ -3703,4 +3703,139 @@ test("follow an IM3 inverse error to the log conversion check and retire the sug
   assert.equal(await worksheet.count(), 0);
   assert.equal(await list.locator('option[value="M"]').count(), 0);
   assert.match(await list.innerText(), /Attempt 2/);
+});
+
+test("check the allowed input of a composition and reflect exponentials with initial value one", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 820 } });
+  await page.goto(
+    new URL("../../../outputs/hs-curriculum-review.html#prerequisites-899", import.meta.url).href,
+  );
+  const question = page.locator("#return > p");
+  const key = page.locator("#return .key");
+  for (const [stage, prompt, answer] of [
+    ["entry", /43 − 3t/, /0 ≤ t ≤ 43\/3.*4 cm/],
+    ["return", /20 − 4t/, /0 ≤ t ≤ 5.*2 m/],
+    ["confirm", /6\/√\(u − 4\)/, /0 ≤ t < 7.*zero.*negative.*6\/√21.*t = 4/],
+  ]) {
+    await page.selectOption("#component", stage);
+    assert.match(await question.innerText(), prompt);
+    assert.equal(await key.isVisible(), false);
+    await page.click("#showKey");
+    assert.match(await key.innerText(), answer);
+  }
+  await page.selectOption("#target", "902");
+  for (const [stage, base] of [
+    ["entry", 6],
+    ["return", 7],
+    ["confirm", 8],
+  ]) {
+    await page.selectOption("#component", stage);
+    assert.ok((await question.innerText()).includes("y = " + base + "ˣ."));
+    assert.equal(await key.isVisible(), false);
+    await page.click("#showKey");
+    const answer = await key.innerText();
+    for (const x of [-1, 0, 1, 2]) {
+      const pair = x === -1 ? "(1/" + base + ", −1)" : "(" + base ** x + ", " + x + ")";
+      assert.ok(answer.includes(pair), stage + " " + pair);
+    }
+    assert.match(answer, /x = 0/);
+    assert.match(answer, /x > 0/);
+    assert.match(answer, /increasing.*concave down/);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+});
+
+
+test("construct three fresh tangent branches from unit circle slopes", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 820 } });
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html#prerequisites-919", import.meta.url).href);
+  for (const [stage, bounds, labels, values] of [
+    ["entry", "−5π/2 < θ < −3π/2", "−13π/6, −2π, −11π/6", "−√3/3, 0, √3/3"],
+    ["return", "3π/2 < θ < 5π/2", "5π/3, 2π, 9π/4", "−√3, 0, 1"],
+    ["confirm", "5π/2 < θ < 7π/2", "17π/6, 3π, 10π/3", "−√3/3, 0, √3"],
+  ]) {
+    await page.selectOption("#component", stage);
+    assert.equal(await page.locator("#sheet [data-check], #sheet .key:visible").count(), 0);
+    const prompt = await page.innerText("#return > p");
+    assert.ok(prompt.includes(bounds) && prompt.includes(labels), stage);
+    assert.match(prompt, /unit circle/i);
+    assert.match(prompt, /asymptotes/);
+    await page.click("#showKey");
+    const key = await page.innerText("#return .key");
+    assert.ok(key.includes(values), stage);
+    assert.match(key, /y\/x/);
+    assert.match(key, /−∞.*\+∞/);
+    assert.match(key, /half turn/i);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+});
+
+
+test("separate direction, inverse maps and feasible recovery in Unit 4 placement", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 820 } });
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html#prerequisites-929", import.meta.url).href);
+  async function problem(id, stage) {
+    await page.selectOption("#target", id);
+    await page.selectOption("#component", stage);
+    assert.equal(await page.locator(".key:visible, [data-check]").count(), 0);
+    const question = await page.innerText("#return > p");
+    await page.click("#showKey");
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    return [question, await page.innerText("#return .key p")];
+  }
+  const [motion, rates] = await problem("929", "confirm");
+  assert.match(motion, /2s².*3s\(s² − 1\).*\[1, 3\]/);
+  assert.match(rates, /0 and 9.*vertical.*undefined.*same point.*no unique secant.*horizontal.*slope 0.*6 and 18.*slope (?:is )?(?:18\/6 = )?3/i);
+  for (const [stage, inverse, input] of [
+    ["entry", "(0, 1/2) and (1, 0)", "(2, 6)"],
+    ["return", "(0, 1) and (−1, 2)", "(−3, −10)"],
+    ["confirm", "(1, −1/2) and (0, 1/2)", "(−2, 5)"],
+  ]) {
+    const [question, key] = await problem("940", stage);
+    assert.match(question, /reverse order.*inverse.*both products/i);
+    assert.ok(key.includes(inverse) && key.includes(input), stage);
+    assert.match(key, /MN = NM = I/);
+  }
+  for (const [stage, observed, recovered] of [
+    ["entry", "(44, 76)", "(65, 55)"],
+    ["return", "(35, 65)", "(20, 80)"],
+    ["confirm", "(64, 76)", "(85, 55)"],
+  ]) {
+    const [question, key] = await problem("968", stage);
+    assert.ok(question.includes(observed) && !question.includes(recovered), stage);
+    assert.ok(key.includes(recovered), stage);
+    assert.match(key, /forward/i);
+    if (stage === "confirm") assert.match(key, /−0\.4.*\(90, 50\).*\(−15, 155\)/);
+  }
+  await page.getByRole("button", { name: "Component checks" }).click();
+  const [, inverse] = await problem("940", "return");
+  assert.match(inverse, /MN = NM = I.*\(1, 2\)/);
+});
+test("separate double zeros, holes and repeated denominator factors on rational sign charts", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 820 } });
+  await page.goto(
+    new URL("../../../outputs/hs-curriculum-review.html#prerequisites-880", import.meta.url).href,
+  );
+  for (const [stage, factor, exclusions, result] of [
+    ["entry", "(x − 4)²", "Exclude −6 and −3", "(−∞, −6) ∪ (−6, −3) ∪ {4}"],
+    ["return", "(x + 2)²", "Exclude −2 and 1", "[−3, −2) ∪ (−2, 1) ∪ (1, ∞)"],
+    ["confirm", "(x + 1)²", "Exclude −5 and 2", "(−5, −1) ∪ (−1, 2) ∪ (2, ∞)"],
+  ]) {
+    await page.selectOption("#component", stage);
+    assert.ok((await page.innerText("#return > p")).includes(factor));
+    assert.equal(await page.locator(".key:visible").count(), 0);
+    await page.click("#showKey");
+    const text = await page.innerText("#return .key");
+    assert.ok(text.includes(exclusions));
+    assert.ok(text.includes(result));
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
 });

@@ -1,0 +1,22 @@
+{
+  "math.us-hs.skill.construct-the-tangent-graph-from-the-unit-circle": {
+    "title": "Construct a tangent branch from the unit circle",
+    "lesson": "Topic 3.8",
+    "row": 919,
+    "criteria": "Require a labeled sketch. Check the ratio, signs, zero, two bounding asymptotes and behavior inside the branch. Require an explanation of the period from the coordinates.",
+    "check": "Ask for the slopes from the origin to (5, −2) and (0, 1). The first is −2/5. The second is undefined because the horizontal change is zero.",
+    "help": "Review Integrated Math 3, Lesson 9.3 for slopes. Use AP Precalculus, Topic 3.2 for unit circle coordinates. Draw a horizontal ray and the two nearest vertical rays. Then find the sign of y/x on each side of the horizontal ray.",
+    "entry": {
+      "prompt": "Sketch the branch of y = tan θ centered at −3π. Use the unit circle to mark the zero and the point at −17π/6. Label both asymptotes. Describe the behavior at each end from inside the branch. Explain why a half turn repeats the branch.",
+      "solution": "At −3π the point is (−1, 0), so the slope is 0. At −17π/6 the point is (−√3/2, −1/2), so the slope is √3/3. Draw an increasing curve through (−3π, 0) and (−17π/6, √3/3). As θ approaches −7π/2 from the right, the slope approaches −∞. As θ approaches −5π/2 from the left, it approaches +∞. Both endpoints have x = 0. A half turn negates both coordinates and preserves their ratio."
+    },
+    "return": {
+      "prompt": "A student draws a decreasing tangent branch through (4π, 0). Check the claim with unit circle points at 15π/4 and 25π/6. Sketch the correct branch. Mark its asymptotes and describe the behavior at both ends. Use the circle to find the next zero on the right.",
+      "solution": "The points are (√2/2, −√2/2) and (√3/2, 1/2). The slopes are −1 and √3/3. Draw an increasing curve through (15π/4, −1), (4π, 0) and (25π/6, √3/3). The slope approaches −∞ just right of 7π/2 and +∞ just left of 9π/2. The vertical rays have x = 0. A half turn negates both coordinates, so the slopes repeat. The next zero is at 5π."
+    },
+    "confirmation": {
+      "prompt": "Sketch the branch of y = tan θ that contains θ = −13π/3. Derive the value there from unit circle coordinates. Identify the zero, the two vertical asymptotes and the limit from inside the branch at each asymptote. Explain why the nearest zero to the left of this branch is one half turn from its center.",
+      "solution": "The point at −13π/3 is (1/2, −√3/2). Its slope is −√3. Draw an increasing curve through (−13π/3, −√3) and (−4π, 0). At the vertical rays x = 0. From inside the branch the slope approaches −∞ at −9π/2 and +∞ at −7π/2. The next horizontal ray to the left occurs at −5π. A half turn changes both signs and preserves the ratio. No horizontal ray occurs between the two zeros."
+    }
+  }
+}

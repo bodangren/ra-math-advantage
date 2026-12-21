@@ -4,6 +4,7 @@ import type { QueryCtx, MutationCtx } from "./_generated/server";
 import { sameActivityJson } from "./activities";
 import { changeTransfer } from "../lib/practice/change-transfer";
 import { polynomialsTransfer } from "../lib/practice/polynomials-transfer";
+import { tangentTransfer } from "../lib/practice/tangent-transfer";
 import { ratesTransfer } from "../lib/practice/rates-transfer";
 import type {
   TransferTask,
@@ -13,9 +14,10 @@ import type {
 import change from "../curriculum/skill-checks/change.json";
 import rates from "../curriculum/skill-checks/rates.json";
 import polynomials from "../curriculum/skill-checks/polynomials.json";
+import tangent from "../curriculum/skill-checks/tangent.json";
 
 // Reuse the written checks' exact node and lesson. No teacher content leaves the server.
-const skills = Object.entries({ ...change, ...rates, ...polynomials }).map(
+const skills = Object.entries({ ...change, ...rates, ...polynomials, ...tangent }).map(
   ([nodeId, { row, title, lesson }]) => ({
     nodeId,
     row,
@@ -85,7 +87,10 @@ export async function transferLinks(ctx: QueryCtx, topic: string) {
 export function transferTask(row: number, attempt: number) {
   const seed = (attempt - 1) % 12;
   const task =
-    changeTransfer(row, seed) ?? ratesTransfer(row, seed) ?? polynomialsTransfer(row, seed);
+    changeTransfer(row, seed) ??
+    ratesTransfer(row, seed) ??
+    polynomialsTransfer(row, seed) ??
+    tangentTransfer(row, seed);
   if (!task) throw new Error("Unknown transfer question");
   return task;
 }

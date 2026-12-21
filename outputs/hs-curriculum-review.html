@@ -352,6 +352,17 @@
   <script id="data" type="application/json">
     {
       "apPractice": {
+        "919": {
+          "title": "Construct a tangent branch from the unit circle",
+          "parts": {
+            "slope": "Divide the vertical coordinate by the horizontal coordinate",
+            "axes": "Distinguish zero slope from undefined slope",
+            "left": "Locate the nearest vertical ray",
+            "right": "Locate the nearest vertical ray",
+            "limit": "Check the sign of a ratio near a vertical ray",
+            "adjacent": "Find the least positive rotation that repeats a slope"
+          }
+        },
         "856": {
           "title": "Intervals on a graph",
           "parts": {
@@ -521,6 +532,56 @@
         }
       },
       "apOperations": {
+        "Divide the vertical coordinate by the horizontal coordinate": {
+          "earlierLesson": "Integrated Math 3, Lesson 9.3",
+          "step": {
+            "prompt": "A ray from the origin goes through (4, −7). What is its slope?",
+            "choices": ["−4/7", "7/4", "−7/4"],
+            "answer": "−7/4",
+            "explanation": "The vertical change is −7. Divide by the horizontal change of 4."
+          },
+          "skill": 942
+        },
+        "Distinguish zero slope from undefined slope": {
+          "earlierLesson": "AP Precalculus, Topic 3.2",
+          "step": {
+            "prompt": "A terminal ray passes through (0, −1). What is its slope?",
+            "choices": ["0", "−1", "Undefined"],
+            "answer": "Undefined",
+            "explanation": "The horizontal change is zero. Division by zero is undefined."
+          },
+          "skill": 942
+        },
+        "Locate the nearest vertical ray": {
+          "earlierLesson": "AP Precalculus, Topic 3.2",
+          "step": {
+            "prompt": "Turn counterclockwise from (1, 0) on the unit circle. At what first positive angle is x zero?",
+            "choices": ["π/4", "π/2", "π"],
+            "answer": "π/2",
+            "explanation": "A quarter turn reaches (0, 1). A full turn is 2π."
+          },
+          "skill": 911
+        },
+        "Check the sign of a ratio near a vertical ray": {
+          "earlierLesson": "AP Precalculus, Topic 3.8",
+          "step": {
+            "prompt": "As x approaches 0 through negative values, y approaches 1. What does y/x approach?",
+            "choices": ["+∞", "−∞", "0"],
+            "answer": "−∞",
+            "explanation": "The quotient is negative. Its magnitude increases without bound."
+          },
+          "skill": 919
+        },
+        "Find the least positive rotation that repeats a slope": {
+          "earlierLesson": "AP Precalculus, Topic 3.8",
+          "step": {
+            "prompt": "What is the smallest positive rotation that takes a point on the unit circle to its opposite?",
+            "choices": ["π/2", "2π", "π"],
+            "answer": "π",
+            "explanation": "A half turn gives the opposite point (−x, −y)."
+          },
+          "skill": 919
+        },
         "Locate interior peaks and valleys": {
           "earlierLesson": "Integrated Math 2, Lesson 8.3",
           "step": {
@@ -54163,7 +54224,7 @@
     function apWrittenCheck(row) {
       const n = Number(row["Review row"]);
       if (!Object.hasOwn(db.apPractice, n)) return "";
-      const topic = row["All lessons and evidence status"].match(/APPC\.(1\.[1-6]) /)?.[1];
+      const topic = row["All lessons and evidence status"].match(/APPC\.([1-4]\.\d+) /)?.[1];
       if (!topic) return "";
       return (
         '<dt>AP Precalculus written work</dt><dd data-ap-written="' +
@@ -54743,8 +54804,8 @@
           "(−2, 3). The rule (x, y) ↦ (−y, x) rotates a point 90° counterclockwise about the origin.",
         ],
         retry: [
-          "First reflect in the x-axis. Then rotate 90° counterclockwise about the origin. Write the product matrix for column vectors. Apply it to (2, 5). What changes if you reverse the order?",
-          "The matrix has rows (0, 1) and (1, 0). It reflects in y = x and sends (2, 5) to (5, 2). The reverse product reflects in y = −x and gives (−5, −2).",
+          "Reflect in the x-axis. Then apply the rule (u, v) ↦ (u − 3v, v). Use column vectors. Find the matrix M from the images of the two unit basis vectors. Give the area factor. Compare the image of (2, 5) with the image in reverse order. Find the inverse N of M. Verify both products. Which input gives (7, −2) under M?",
+          "A. The columns of M are (1, 0) and (3, −1). The area factor is |−1| = 1. B. The rule (x + 3y, −y) gives (17, −5). The reverse order gives (x − 3y, −y), or (−13, −5). C. Applying the rule twice gives (x + 3y − 3y, y). Thus N = M and MN = NM = I. The input is (1, 2).",
         ],
       },
     };
@@ -62784,8 +62845,8 @@
         "The dot product is −9. Divide by 3 times 3√2 to get cos θ = −1/√2. The angle is 135°. The sum (0, 3) has length 3.",
       ],
       968: [
-        "A transition matrix has rows (0.7, 0.2) and (0.3, 0.8). Start with the column (60, 40). Predict the next two states. Recover the first state from the last one and check the total. Verify recovery by moving forward. Now replace the second column with a copy of the first. Can you recover a unique past state from (70, 30)? Can you reach (60, 40) in one step from any state with total 100?",
-        "The states are (50, 50) and (45, 55). Each total is 100. The determinant is 0.5. Use inverse rows (1.6, −0.4) and (−0.6, 1.4) twice to recover (50, 50) and then (60, 40). The forward products give (50, 50) and (45, 55). With identical columns the determinant is zero. Both (100, 0) and (0, 100) give (70, 30). Every input with total 100 gives that same output. Recovery is not unique for (70, 30). No such input gives (60, 40).",
+        "A transition matrix has rows (0.7, 0.2) and (0.3, 0.8). Predict two steps from the column (60, 40). A separate run ends at (35, 65). Recover the state two steps earlier. Check forward. Now copy the first column into the second. Does (70, 30) have a unique predecessor? Can (60, 40) have a predecessor? Use nonnegative counts totaling 100.",
+        "The next states are (50, 50) and (45, 55). The determinant is 0.5. The inverse has rows (1.6, −0.4) and (−0.6, 1.4). The separate run had (30, 70) and before that (20, 80). Check forward from (20, 80) to (30, 70) to (35, 65). With identical columns the determinant is zero. Every state gives (70, 30), so its predecessor is not unique. No state gives (60, 40).",
       ],
       943: [
         "For p ≠ 0, write p³ · p⁶ as one power. Explain the exponent.",
@@ -63533,8 +63594,8 @@
         "The numerator factors as (x − 3)(x + 3). Only −3 is a zero. The denominator vanishes at 3, so 3 is excluded even after cancellation.",
       ],
       880: [
-        "Use a sign chart to solve [(x − 1)(x + 2)] / [(x − 1)(x − 3)] ≥ 0. Show the excluded inputs.",
-        "Exclude 1 and 3. The only zero is −2. The signs on the four intervals cut by −2, 1 and 3 are +, −, −, +. Include −2 only among the critical inputs. The solution is (−∞, −2] ∪ (3, ∞).",
+        "Use a sign chart to solve [(x − 1)(x + 3)] / [(x − 1)(x + 2)²] ≥ 0. Identify all zeros and excluded inputs. Explain where the sign changes.",
+        "Exclude −2 and 1. Cancel x − 1 and keep 1 excluded. The denominator (x + 2)² is positive on both sides of −2. The only zero is −3. The signs on the intervals cut by −3, −2 and 1 are −, +, +, +. Include −3. The solution is [−3, −2) ∪ (−2, 1) ∪ (1, ∞).",
       ],
       883: [
         "Construct a rational function with a hole at (2, 1), vertical asymptote x = −1 and horizontal asymptote y = 0. Verify each property.",
@@ -63549,8 +63610,8 @@
         "Use s(a) = √a and s(A(t)) = √(20 − 4t). The area must be nonnegative, so 0 ≤ t ≤ 5. At t = 4 the area is 4 m² and the length is 2 m.",
       ],
       902: [
-        "Sketch y = 2ˣ + 1 and its inverse. Reflect two points and the asymptote across y = x. Give the inverse rule and domain.",
-        "Reflect (0, 2) and (1, 3) to (2, 0) and (3, 1). The horizontal asymptote y = 1 becomes x = 1. Draw the increasing curve y = log₂(x − 1) for x > 1.",
+        "Sketch y = 7ˣ. Reflect the points with inputs −1, 0, 1 and 2 and the asymptote across y = x. Draw the inverse graph. Give its rule, domain and shape.",
+        "Exchange the coordinates to get (1/7, −1), (1, 0), (7, 1) and (49, 2). The horizontal asymptote y = 0 reflects to x = 0. The exponential range gives the inverse domain x > 0. The graph of y = log₇(x) is increasing and concave down.",
       ],
       904: [
         "Find the inverse rules and the domain and range of each inverse for p(x) = 2 · 5^(x + 1) − 3 and q(x) = 4 + 2log₃(x − 2). Show the conversion between exponential and logarithmic form.",
@@ -63565,8 +63626,8 @@
         "Equal legs on a unit hypotenuse have length √2/2. Reflection in the y-axis gives (−√2/2, √2/2). Sine is √2/2, cosine is −√2/2 and tangent is −1.",
       ],
       919: [
-        "Use unit circle coordinates to find tan(π/4) and explain what happens at π/2. Sketch y = tan θ for −π/2 < θ < π/2. Mark three points and both asymptotes. Show the next branch to the right.",
-        "At π/4 the ratio is (√2/2)/(√2/2) = 1. At π/2 the x-coordinate is zero, so y/x is undefined. Near either vertical ray, |y| approaches 1 and |x| approaches 0. The magnitude of y/x grows without bound. Plot (−π/4, −1), (0, 0) and (π/4, 1). Draw an increasing branch between the asymptotes at θ = ±π/2. Shift by π for the next branch through (π, 0).",
+        "Use the unit circle to sketch y = tan θ for 3π/2 < θ < 5π/2. Mark the slopes at 5π/3, 2π, 9π/4. Label the zero and both vertical asymptotes. Explain the behavior near each end. How do you draw the next branch to the right?",
+        "The circle points are (1/2, −√3/2), (1, 0) and (√2/2, √2/2). Their slopes y/x are −√3, 0, 1. Draw an increasing curve through (2π, 0). At 3π/2 and 5π/2 the horizontal coordinate is zero. From inside the branch, x approaches zero from above. The slope approaches −∞ on the left and +∞ on the right. A half turn reverses both signs and preserves the slope. Shift the branch right by π.",
       ],
       926: [
         "For r(θ) = 2 cos θ, find the average change in signed radius per radian from θ = 0 to θ = 2π/3. Compare it with the change in distance from the pole per radian.",
@@ -63581,8 +63642,8 @@
         "Set y = t(4 − t) = 0. Exclude t = 0. At t = 4, x = 10. The point crosses at (10, 0) from above to below while moving right.",
       ],
       929: [
-        "For x(t) = (t − 2)² and y(t) = 3t − 1, find the average horizontal and vertical rates on [1, 3]. Give the slope of the line through the endpoints if it exists. Repeat the calculation for [1, 2].",
-        "The endpoints are (1, 2) and (1, 8). Divide changes by 2. The horizontal rate is 0 and the vertical rate is 3. The line is vertical, so its slope is undefined. On [1, 2] the endpoints are (1, 2) and (0, 5). The rates are −1 and 3. The slope is 3/(−1) = −3.",
+        "For x(t) = (t − 2)² and y(t) = 3t − 1, find the average horizontal and vertical rates on [1, 3]. Give the secant slope if it exists. Repeat for [1, 2] and [2, 3]. Explain the change of direction.",
+        "On [1, 3] the endpoints are (1, 2) and (1, 8). Divide the changes by 2. The rates are 0 and 3. The vertical secant has undefined slope. At t = 2 the position is (0, 5). The rates on [1, 2] are −1 and 3, so the slope is −3. On [2, 3] they are 1 and 3, so the slope is 3. Motion changes from up and left to up and right.",
       ],
       937: [
         "Can a 2 × 3 matrix multiply a 3 × 1 column on the right? State the result size. Multiply the matrix with rows (1, 2, −1) and (0, 3, 4) by the column (2, 1, −1). Can the same 2 × 3 matrix multiply a 2 × 1 column on the right? Explain.",
@@ -63595,8 +63656,8 @@
         "Use the images as columns. The rows are (1, −1) and (2, 0). The image is (3 − 2, 6)ᵀ = (1, 6)ᵀ.",
       ],
       940: [
-        "Rotate a column vector 90° counterclockwise about the origin. Then reflect in the x-axis. Give the combined matrix. Compare both orders on (2, 1).",
-        "Rotation sends (x, y) to (−y, x). Reflection then gives (−y, −x). The product has rows (0, −1) and (−1, 0). The result is (−1, −2). Reversing the order gives (1, 2).",
+        "Rotate 90° counterclockwise about the origin. Then apply the rule (u, v) ↦ (u + 2v, v). Use column vectors. Find the matrix M from the images of the two unit basis vectors. Give the area factor. Compare the image of (2, 1) with the image in reverse order. Find the inverse N of M. Verify both products. Which input gives (4, −3) under M?",
+        "A. The columns of M are (2, 1) and (−1, 0). The area factor is |1| = 1. B. The rule (2x − y, x) gives (3, 2). The reverse order gives (−y, x + 2y), or (−1, 4). C. N has rows (0, 1) and (−1, 2). Applying N after M gives (x, −(2x − y) + 2x). Applying M after N gives (2y − (−x + 2y), y). Both give (x, y), so MN = NM = I. The input is (−3, −10).",
       ],
       942: [
         "A terminal ray passes through (−3, 4). Find tan θ from its coordinates. Repeat for a vertical ray through (0, −2). Explain both results.",
@@ -64226,8 +64287,8 @@
         "In numerator and denominator order, A has degrees (1, 2) and leading coefficients (3, 1). B has (2, 2) and (6, 2). C has (2, 1) and (1, 1). D has (3, 1) and (1, 1). A has lower numerator degree and tends to 0 at both ends. B has equal degrees and tends to 6/2 = 3 at both ends. These limits give horizontal asymptotes. C equals x − 1 + 5/(x + 1). It follows y = x − 1 down on the left and up on the right. D behaves like x² and tends to +∞ at both ends. It has neither type of line asymptote.",
       ],
       880: [
-        "Use a sign chart to solve [(x + 1)(x − 4)] / [(x + 1)(x + 3)] ≤ 0. List every excluded value.",
-        "Exclude −3 and −1. The reduced quotient (x − 4)/(x + 3) has signs +, −, −, + on the intervals cut by −3, −1 and 4. Include the zero at 4. The solution is (−3, −1) ∪ (−1, 4].",
+        "Use a sign chart to solve [(x + 6)(x − 4)²] / [(x + 6)(x + 3)] ≤ 0. List all excluded inputs and zeros. Explain what happens to the sign at each.",
+        "Exclude −6 and −3. Cancel x + 6 and keep the hole at −6. The only zero is 4. The signs on the four intervals cut by −6, −3 and 4 are −, −, +, +. Only x + 3 changes the sign. Include 4 because equality is allowed. The solution is (−∞, −6) ∪ (−6, −3) ∪ {4}.",
       ],
       883: [
         "Construct a rational function with a hole at (−2, 2), a vertical asymptote at x = 1 and a horizontal asymptote at y = 0. Justify each feature.",
@@ -64238,16 +64299,16 @@
         "Subtract each prediction from its observation. L gives 1, −1, −1, 2. E gives 0, 0, 0, −1. The sums of squares are 7 and 1. E fits these data better by this measure.",
       ],
       899: [
-        "A circular stain covers A(t) = π(4 + 3t) square centimeters for 0 ≤ t ≤ 7 seconds. Write the radius as a composition of two functions. Give the time domain and the radius at 4 seconds.",
-        "Use R(a) = √(a/π) for a ≥ 0. Then R(A(t)) = √(4 + 3t) for 0 ≤ t ≤ 7. At 4 seconds the radius is 4 cm.",
+        "A circular patch shrinks from time t = 0 until its area reaches zero. Include both endpoints. At t seconds its area is A(t) = π(43 − 3t) square centimeters. The radius for area a is R(a) = √(a/π). Write R(A(t)). Give its time domain and the radius at 9 seconds. Explain the upper endpoint.",
+        "The radius is √(43 − 3t). The area must be nonnegative, so 0 ≤ t ≤ 43/3. Zero area gives zero radius. At 9 seconds the radius is √(43 − 27) = 4 cm.",
       ],
       901: [
         "Find the inverse of f(x) = (x − 2)² for x ≤ 2. Give its domain. Verify both compositions. Sketch the graphs and mark a reflected pair.",
         "The inverse is g(x) = 2 − √x for x ≥ 0. Then f(g(x)) = x. For x ≤ 2, √((x − 2)²) = 2 − x, so g(f(x)) = x. Reflect the left branch with vertex (2, 0) across y = x. The point (1, 1) stays fixed and (0, 4) maps to (4, 0).",
       ],
       902: [
-        "Sketch y = 3ˣ − 2. Use reflection to construct the inverse graph. Show two point pairs and both asymptotes. Give the inverse equation and domain.",
-        "Reflect (0, −1) and (1, 1) to (−1, 0) and (1, 1) across y = x. The horizontal asymptote y = −2 becomes x = −2. The increasing inverse is y = log₃(x + 2) for x > −2.",
+        "Sketch y = 6ˣ. Use the points at inputs −1, 0, 1 and 2 to construct the inverse graph by reflection. Show both asymptotes. Explain the domain and shape of the inverse. Give its rule.",
+        "Exchange the coordinates to get (1/6, −1), (1, 0), (6, 1) and (36, 2). The horizontal asymptote y = 0 reflects to x = 0. The exponential range gives the inverse domain x > 0. The graph of y = log₆(x) is increasing and concave down.",
       ],
       904: [
         "Find the inverse of each function. Give the domain and range of each inverse. Show the conversion steps for f(x) = 3 × 2^(x − 2) + 1 and g(x) = 2log₅(x + 1) − 3.",
@@ -64258,8 +64319,8 @@
         "Divide the side lengths √3 and 1 by the hypotenuse 2. Reflect (√3/2, 1/2) to (√3/2, −1/2). The sine is −1/2, the cosine is √3/2 and the tangent is −√3/3.",
       ],
       919: [
-        "Construct the graph of y = tan θ for π/2 < θ < 3π/2. Use the unit circle to label the values at 3π/4, π and 5π/4. Explain the asymptotes. Show the next branch to the right.",
-        "Use y/x on the unit circle. The coordinate signs at the two diagonal rays give −1 and 1. At π the ratio is 0/(−1) = 0. Draw an increasing branch through the three points. At the bounding rays x approaches 0 while y approaches 1 or −1. The vertical asymptotes are θ = π/2 and 3π/2. Shift right by π for the next branch through (2π, 0).",
+        "Use unit circle coordinates to construct y = tan θ for −5π/2 < θ < −3π/2. Find the slopes at −13π/6, −2π, −11π/6. Plot the three points. Label both asymptotes. Explain the direction of the graph and the behavior at both ends. Show the next branch to the left.",
+        "The circle points are (√3/2, −1/2), (1, 0) and (√3/2, 1/2). The slopes y/x are −√3/3, 0, √3/3. Draw an increasing branch through (−2π, 0). At −5π/2 and −3π/2 the horizontal coordinate is zero. From inside the branch, x approaches zero from above. The slope approaches −∞ on the left and +∞ on the right. A half turn reverses both signs and preserves the ratio. Shift left by π to the zero at −3π.",
       ],
       926: [
         "For r(θ) = 4 sin θ, compare the average rates of change of signed radius and distance from the pole from π/2 to 7π/6. Give each change per radian.",
@@ -64270,16 +64331,16 @@
         "Solve t(t − 3) = 0. At t = 3 the position is (−1, 0). The y-coordinate changes from negative to positive while x decreases. The point crosses upward and moves left.",
       ],
       929: [
-        "Let x(t) = t² − 2t and y(t) = 6 − 2t. Find both average coordinate rates and the slope through the endpoints on [0, 2]. Repeat on [1, 3].",
-        "On [0, 2] the points are (0, 6) and (0, 2). The rates are 0 and −2. The vertical line has undefined slope. On [1, 3] the points are (−1, 4) and (3, 0). The rates are 2 and −2. The slope is −1.",
+        "Let x(t) = t² − 2t and y(t) = 6 − 2t. Find both average coordinate rates and the secant slope on [0, 2] and [1, 3]. Describe the net motion in each interval. Does a zero average horizontal rate mean x stayed constant?",
+        "On [0, 2] the endpoints are (0, 6) and (0, 2). The rates are 0 and −2. The net motion is down. The vertical secant has undefined slope. At t = 1, x = −1, so x changed. On [1, 3] the endpoints are (−1, 4) and (3, 0). The rates are 2 and −2. The net motion is right and down. The slope is −1.",
       ],
       939: [
         "A linear transformation maps (1, 0) to (2, −1) and (0, 1) to (3, 1). Write its matrix for column vectors. Transform (−2, 4).",
         "Use the basis images as columns. The rows are (2, 3) and (−1, 1). The result is (−4 + 12, 2 + 4)ᵀ = (8, 6)ᵀ.",
       ],
       940: [
-        "Double the horizontal coordinate. Then reflect across y = x. Write the combined matrix for column vectors. Apply it to (3, −1). Compare with the reverse order.",
-        "First map (x, y) to (2x, y), then to (y, 2x). The product has rows (0, 1) and (2, 0). It gives (−1, 6). Reversing the operations gives (2y, x), or (−2, 3).",
+        "Double the horizontal coordinate. Then reflect across y = x. Use column vectors. Find the matrix M from the images of the two unit basis vectors. Give the area factor. Compare the image of (3, −1) with the image in reverse order. Find the inverse N of M. Verify both products. Which input gives (6, 4) under M?",
+        "A. The images (0, 2) and (1, 0) form the columns of M. The area factor is |−2| = 2. B. The rule (y, 2x) gives (−1, 6). The reverse order gives (2y, x), or (−2, 3). C. From (u, v) = (y, 2x), recover (v/2, u). N has rows (0, 1/2) and (1, 0). Both compositions swap back and cancel the factor 2, so MN = NM = I. The input is (2, 6).",
       ],
       946: [
         "For a ≠ 0, simplify a¹¹/a⁷ and verify the result by multiplication.",
@@ -64306,8 +64367,8 @@
         "The dot product is 4. The cosine is 4/(2√2 × 2) = √2/2, so the angle is 45°. The sum is (2, 4) and its magnitude is √20 = 2√5.",
       ],
       968: [
-        "A transition matrix has rows (0.8, 0.3) and (0.2, 0.7). Start with the column (20, 80). Compute two transitions. Work back from the final state. Check the totals. Verify recovery by moving forward. Is the past state unique? With the same matrix, can (90, 10) follow a nonnegative state with total 100? Explain.",
-        "The states are (40, 60) and (50, 50). Each total is 100. The determinant is 0.5. Apply the inverse with rows (1.4, −0.6) and (−0.4, 1.6) twice to recover (40, 60) and then (20, 80). Forward multiplication gives (40, 60) and (50, 50). The nonzero determinant guarantees a unique algebraic solution. The inverse sends (90, 10) to (120, −20). A negative count is impossible, so no such state exists.",
+        "A transition matrix has rows (0.6, 0.2) and (0.4, 0.8). Use column vectors of nonnegative volumes in liters. Predict two steps from (90, 30). A separate run ends at (44, 76). Recover its state two steps earlier. Is it unique? Check forward. Could (90, 30) follow any state in one step?",
+        "The next states are (60, 60) and (48, 72). The total stays at 120 L. The determinant 0.4 is nonzero. The inverse has rows (2, −0.5) and (−1, 1.5). Applying it twice gives (50, 70) and then (65, 55). This state is unique. Check forward from (65, 55) to (50, 70) to (44, 76). For (90, 30) the previous state would be (165, −45). A negative volume is impossible.",
       ],
       969: [
         "Prove that x³ + x − 5 has a zero in (1, 2). Does a sign change at the endpoints prove the same claim for 1/(2x − 3)? Explain.",
@@ -64948,8 +65009,8 @@
         "In A the denominator has higher degree. The limit is 0 at both ends. In B equal degrees give y = −3/2 at both ends as a horizontal asymptote. In C division gives x − 1 + 3/(x − 1). The graph approaches y = x − 1, falling without bound on the left and rising without bound on the right.",
       ],
       880: [
-        "Use a sign chart to solve [(x − 2)(x + 1)] / [(x − 2)(x − 5)] < 0. Explain every exclusion.",
-        "Exclude 2 and 5 before cancellation. The remaining quotient (x + 1)/(x − 5) has signs +, −, −, + on the intervals cut by −1, 2 and 5. Omit the zero at −1 for a strict inequality. The solution is (−1, 2) ∪ (2, 5).",
+        "Use a sign chart to solve [(x − 2)(x + 1)²] / [(x − 2)(x + 5)] > 0. Explain why each critical input belongs or does not belong to the solution.",
+        "Exclude −5 and 2 because the original denominator is zero at both values. The reduced quotient (x + 1)²/(x + 5) has signs −, +, +, + on the intervals cut by −5, −1 and 2. The double zero at −1 gives no sign change. Omit it because the inequality is strict. The solution is (−5, −1) ∪ (−1, 2) ∪ (2, ∞).",
       ],
       883: [
         "Construct a rational function with a hole at (3, −1), a vertical asymptote at x = −1 and a horizontal asymptote at y = 2. Verify each feature.",
@@ -64960,16 +65021,16 @@
         "Subtract predicted from observed. L gives residuals 2, −2, −4, 2. E gives 0, 0, −1, 0. The sums of squares are 28 and 1. E fits these data better. Four observations cannot confirm the pattern outside this interval.",
       ],
       899: [
-        "A square panel has area A(t) = 9 + 4t square meters at time t in minutes for 0 ≤ t ≤ 10. Write its perimeter as a composition. Give the domain and range. When does it reach 20 meters?",
-        "The perimeter from area a is P(a) = 4√a. Thus P(A(t)) = 4√(9 + 4t) for t in [0, 10]. It increases from 12 to 28 meters. For 20 meters the area must be 25, so t = 4 minutes.",
+        "A device records S(t) = 25 − 3t for 0 ≤ t ≤ 8 seconds. It transforms each reading u with H(u) = 6/√(u − 4). Write H(S(t)). Give the real time domain and range. Explain what happens at 7 and 8 seconds. When does the output equal 2?",
+        "The rule is 6/√(21 − 3t). The denominator requires 21 − 3t > 0, so 0 ≤ t < 7. At 7 the divisor is zero. At 8 the radicand is negative. The denominator decreases toward zero, so the range is [6/√21, ∞). For an output of 2, the denominator must be 3. Thus 21 − 3t = 9 and t = 4 seconds.",
       ],
       901: [
         "Find the inverse of f(x) = 5 − (x + 1)² for x ≥ −1. Give the inverse domain. Verify both compositions and sketch the two graphs. Mark a reflected pair.",
         "The restriction gives x + 1 ≥ 0. Solve to obtain g(x) = −1 + √(5 − x) for x ≤ 5. Then f(g(x)) = 5 − (5 − x) = x. Also g(f(x)) = −1 + |x + 1| = x for x ≥ −1. Reflect the right half of the downward parabola across y = x. The vertex (−1, 5) maps to (5, −1).",
       ],
       902: [
-        "Sketch y = 4^(x + 1). Construct the inverse graph by reflection. Label two pairs of points and both asymptotes. Give the inverse equation and domain.",
-        "Reflect (−1, 1) and (0, 4) in y = x to obtain (1, −1) and (4, 0). The horizontal asymptote y = 0 becomes x = 0. The increasing inverse is y = log₄ x − 1 for x > 0.",
+        "Sketch y = 8ˣ. A student says its inverse accepts every real input. Test the claim by reflecting the points at inputs −1, 0, 1 and 2 and the asymptote. Sketch the inverse. Give its rule, domain and shape.",
+        "Exchange the coordinates to get (1/8, −1), (1, 0), (8, 1) and (64, 2). The horizontal asymptote y = 0 reflects to x = 0. The exponential range gives the inverse domain x > 0. The graph of y = log₈(x) is increasing and concave down. The claim is false because the original function never gives a zero or negative output.",
       ],
       904: [
         "Find the inverses of f(x) = 2 − 3 × 5^x and g(x) = log₂(x + 4) − 3. Give the domain and range of each inverse.",
@@ -64988,8 +65049,8 @@
         "The unit hypotenuse gives legs 1/2 and √3/2 at π/3. Reflect across the y-axis to get (−1/2, √3/2). Sine is √3/2, cosine is −1/2 and tangent is −√3.",
       ],
       919: [
-        "Construct the tangent graph for −π/2 < θ < π/2 from the unit circle. Mark −π/3, 0 and π/3. Explain the behavior at each end and the period.",
-        "Divide the vertical coordinate by the horizontal coordinate. The three ratios are −√3, 0 and √3. The horizontal coordinate approaches zero from above near each end. The curve rises from −∞ to ∞ between the two vertical asymptotes. A half turn changes both signs and preserves the ratio. The period is π.",
+        "Construct the graph of y = tan θ from the unit circle for 5π/2 < θ < 7π/2. Give the coordinates and slopes at 17π/6, 3π, 10π/3. Plot the angle horizontally and the slope vertically. Label both asymptotes. Explain the behavior at each end and the least positive period.",
+        "The circle points are (−√3/2, 1/2), (−1, 0) and (−1/2, −√3/2). The slopes y/x are −√3/3, 0, √3. Draw an increasing branch through (3π, 0). At 5π/2 and 7π/2 the horizontal coordinate is zero. Inside this branch, x is negative. As x approaches zero, y approaches 1 on the left and −1 on the right. Thus the slope approaches −∞ on the left and +∞ on the right. A half turn reverses both signs and preserves the slope. Consecutive zeros are π apart, so the least positive period is π.",
       ],
       926: [
         "For r(θ) = 6 cos θ, compare the average rates of change of signed radius and distance from the pole over [π/3, π]. Give exact rates per radian.",
@@ -65000,8 +65061,8 @@
         "The zeros of y are 0 and 5. At t = 5 the particle is at (11, 0). It moves right as x increases. It moves down since y falls through zero after its maximum at t = 5/2.",
       ],
       929: [
-        "For x(t) = (t − 3)² and y(t) = 2t + 1, find both average coordinate rates and the slope of the line through the endpoints on [0, 2] and on [1, 5].",
-        "From (9, 1) to (1, 5), divide the changes by 2 to obtain rates −4 and 2. The slope is −1/2. From (4, 3) to (4, 11), the rates are 0 and 2. This line is vertical, so the slope is undefined.",
+        "Let s = t − 2. A point moves with x(t) = 2s² and y(t) = 3s(s² − 1). For [0, 4], [1, 3], [1, 2] and [3, 4], find both average coordinate rates and the net direction, if any. Give each secant slope or explain why you cannot.",
+        "At times 0 through 4 the positions are (8, −18), (2, 0), (0, 0), (2, 0) and (8, 18). On [0, 4] the rates are 0 and 9. The net motion is up. The vertical secant has undefined slope. On [1, 3] the rates are both 0. The point moves but returns to the same point. There is no net motion and no unique secant. On [1, 2] the rates are −2 and 0. The net motion is left. The horizontal secant has slope 0. On [3, 4] the rates are 6 and 18. The net motion is right and up. The slope is 18/6 = 3.",
       ],
       934: [
         "Vectors u and v start at the origin. They end at (0, 3) and (4, −3). Use the Law of Cosines to find the angle between them to the nearest degree. Find the length of u + v.",
@@ -65016,8 +65077,8 @@
         "The images are the columns. The matrix rows are (−1, 2) and (3, 0). The output is (−4 − 6, 12 + 0) = (−10, 12).",
       ],
       940: [
-        "Triple the vertical coordinate of a column vector. Then rotate it 90° counterclockwise about the origin. Write the combined matrix. Apply it to (−2, 5). Compare with the reverse order.",
-        "The stretch gives (x, 3y). Rotation then gives (−3y, x). The matrix rows are (0, −3) and (1, 0). The image is (−15, −2). Reversing the order gives (−y, 3x) and the image (−5, −6).",
+        "Apply the rule (x, y) ↦ (x + y, y). Then double the vertical coordinate. Use column vectors. Find the matrix M from the images of the two unit basis vectors. Give the area factor. Compare the image of (4, −1) with the image in reverse order. Find the inverse N of M. Verify both products. Which input gives (3, 10) under M?",
+        "A. The columns of M are (1, 0) and (1, 2). The area factor is |2| = 2. B. The rule (x + y, 2y) gives (3, −2). The reverse order gives (x + 2y, 2y), or (2, −2). C. N has rows (1, −1/2) and (0, 1/2). Applying N after M gives (x + y − y, y). Applying M after N gives (x − y/2 + y/2, y). Thus MN = NM = I. The input is (−2, 5).",
       ],
       946: [
         "Simplify t¹³/t⁸ for t ≠ 0. Verify your result without division.",
@@ -65044,8 +65105,8 @@
         "The dot product is −2 and the lengths are √2 and 2. Thus cos θ = −1/√2 and θ = 135°. The sum (−1, −1) has length √2.",
       ],
       968: [
-        "A transition matrix has rows (0.9, 0.4) and (0.1, 0.6). Apply it twice to the column (40, 60). Use the final state to recover the starting state. Explain why recovery is unique. Could (20, 80) follow a nonnegative state with total 100? Explain.",
-        "The states are (60, 40) and (70, 30). For a total of 100, the next first count is 0.5x + 40. Solve backward with x = 2(next count − 40) to get 60 and then 40. The other count is 60. The determinant 0.5 is nonzero. The first output must be at least 40, so (20, 80) is impossible.",
+        "A transition matrix has rows (0.2, 0.6) and (0.8, 0.4). Use columns of nonnegative volumes totaling 140 L. Predict two steps from (35, 105). A separate run ends at (64, 76). Recover its state two steps earlier. Is it unique? Check forward. Test whether (60, 80) is steady. Could (48, 92) occur after one step? After two steps?",
+        "The next states are (70, 70) and (56, 84). The determinant −0.4 is nonzero. The inverse has rows (−1, 1.5) and (2, −0.5). The unique earlier states are (50, 90) and then (85, 55). Check forward from (85, 55) to (50, 90) to (64, 76). One step sends (60, 80) to itself. For (48, 92) one step back gives (90, 50), which is feasible. Two steps back give (−15, 155). A negative volume is impossible.",
       ],
       969: [
         "Use the Intermediate Value Theorem to locate a zero of x³ − 7 in (1, 3). Would opposite endpoint signs suffice for (x + 1)/(x − 2) on this interval?",

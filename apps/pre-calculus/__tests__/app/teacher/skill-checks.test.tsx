@@ -5,6 +5,7 @@ import { PRECALCULUS_LEARNING_EVIDENCE_PILOT_NODE_IDS as nodes } from "@/lib/lea
 import change from "@/curriculum/skill-checks/change.json";
 import rates from "@/curriculum/skill-checks/rates.json";
 import polynomials from "@/curriculum/skill-checks/polynomials.json";
+import tangent from "@/curriculum/skill-checks/tangent.json";
 import items from "@/curriculum/assessment-forms.json";
 
 const auth = vi.hoisted(() => vi.fn());
@@ -57,7 +58,7 @@ it.each([
 it("lists each skill once and keeps the questions out of the schedule", async () => {
   render(await page());
   const list = within(screen.getByRole("region", { name: "Written skill checks" }));
-  expect(list.getAllByRole("link")).toHaveLength(18);
+  expect(list.getAllByRole("link")).toHaveLength(19);
   expect(screen.getAllByRole("link", { name: /Retake for Block/ })).toHaveLength(17);
   expect(list.getByText(/do not change grades or placement/)).toBeVisible();
   for (const row of rows)
@@ -82,11 +83,11 @@ it.each(nodes.map((node, i) => [node, rows[i]] as const))(
   },
 );
 
-const tasks = { ...change, ...rates, ...polynomials };
+const tasks = { ...change, ...rates, ...polynomials, ...tangent };
 const stages = ["entry", "return", "confirmation"] as const;
 
 it("covers all dashboard nodes with separate tasks and leaves the test questions private", async () => {
-  expect(Object.keys(tasks).sort()).toEqual([...nodes].sort());
+  expect(Object.keys(tasks).sort()).toEqual([...nodes, ...Object.keys(tangent)].sort());
   const prompts = new Set(
     Object.values(items).flatMap(({ initial, retake }) => [initial.prompt, retake.prompt]),
   );
@@ -135,3 +136,11 @@ it.each(stages)(
     }
   },
 );
+
+it("uses the narrow shared graph skill for tangent construction without changing pilot credit", async () => {
+  const id = "math.us-hs.skill.construct-the-tangent-graph-from-the-unit-circle";
+  const sheet = render(await page({ skill: id }));
+  expect(sheet.container.querySelector("article")).toHaveTextContent("Skill row · 919");
+  expect(sheet.container.querySelector("article")).toHaveTextContent(/unit circle/i);
+  expect(nodes).not.toContain(id);
+});

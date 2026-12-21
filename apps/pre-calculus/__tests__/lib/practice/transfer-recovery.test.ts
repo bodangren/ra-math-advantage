@@ -4,15 +4,20 @@ import { recoveryChecks } from "@/lib/practice/transfer-recovery";
 import { changeTransfer } from "@/lib/practice/change-transfer";
 import { ratesTransfer } from "@/lib/practice/rates-transfer";
 import { polynomialsTransfer } from "@/lib/practice/polynomials-transfer";
+import { tangentTransfer } from "@/lib/practice/tangent-transfer";
 import change from "@/curriculum/skill-checks/change.json";
 import rates from "@/curriculum/skill-checks/rates.json";
 import polynomials from "@/curriculum/skill-checks/polynomials.json";
-it("routes all 924 parts to a specific earlier step, retry and return with one copy per operation", () => {
+import tangent from "@/curriculum/skill-checks/tangent.json";
+it("routes all 996 parts to a specific earlier step, retry and return with one copy per operation", () => {
   let count = 0;
-  for (const { row } of Object.values({ ...change, ...rates, ...polynomials })) {
+  for (const { row } of Object.values({ ...change, ...rates, ...polynomials, ...tangent })) {
     for (let seed = 0; seed < 12; seed++) {
       const q =
-        changeTransfer(row, seed) ?? ratesTransfer(row, seed) ?? polynomialsTransfer(row, seed)!;
+        changeTransfer(row, seed) ??
+        ratesTransfer(row, seed) ??
+        polynomialsTransfer(row, seed) ??
+        tangentTransfer(row, seed)!;
       const ids = q.parts.map((p) => p.id);
       const individual = ids.map((id) => {
         const checks = recoveryChecks(row, [id]);
@@ -39,7 +44,7 @@ it("routes all 924 parts to a specific earlier step, retry and return with one c
       expect(recoveryChecks(row, ["unrelated"])).toEqual([]);
     }
   }
-  expect(count).toBe(924);
+  expect(count).toBe(996);
 });
 it("uses separate checks for a missed conjugate, a product, and the total degree", () => {
   expect(recoveryChecks(870, ["imaginary", "constant", "degree"])).toHaveLength(3);
@@ -59,14 +64,17 @@ it("matches the teacher report to every scored part and its actual earlier quest
     apOperations: Record<string, { earlierLesson: string; step: unknown; skill: number | null }>;
     skills: { "All lessons and evidence status": string }[];
   };
-  expect(Object.keys(report.apPractice)).toHaveLength(18);
+  expect(Object.keys(report.apPractice)).toHaveLength(19);
   const titles = new Set<string>();
-  for (const { row, title } of Object.values({ ...change, ...rates, ...polynomials })) {
+  for (const { row, title } of Object.values({ ...change, ...rates, ...polynomials, ...tangent })) {
     const task = report.apPractice[row];
     expect(task.title).toBe(title);
     for (let seed = 0; seed < 12; seed++) {
       const question =
-        changeTransfer(row, seed) ?? ratesTransfer(row, seed) ?? polynomialsTransfer(row, seed)!;
+        changeTransfer(row, seed) ??
+        ratesTransfer(row, seed) ??
+        polynomialsTransfer(row, seed) ??
+        tangentTransfer(row, seed)!;
       expect(Object.keys(task.parts)).toEqual(question.parts.map(({ id }) => id));
       for (const { id } of question.parts) {
         const [check] = recoveryChecks(row, [id]);
@@ -90,4 +98,36 @@ it("matches the teacher report to every scored part and its actual earlier quest
     }
   }
   expect(Object.keys(report.apOperations).sort()).toEqual([...titles].sort());
+});
+
+it("distinguishes a wrong unit-circle ratio, vertical ray, boundary, limit and repeat", () => {
+  const checks = recoveryChecks(919, ["slope", "axes", "left", "right", "limit", "adjacent"]);
+  expect(checks).toHaveLength(5);
+  expect(checks[0].earlierLesson).toBe("Integrated Math 3, Lesson 9.3");
+  expect(checks[1].earlierLesson).toBe("AP Precalculus, Topic 3.2");
+  expect(checks[0].step.answer).toBe("−7/4");
+  expect(checks[1].step.answer).toBe("Undefined");
+  expect(checks[2].step.answer).toBe("π/2");
+  expect(checks[3].step.answer).toBe("−∞");
+  expect(checks[4].step.answer).toBe("π");
+  expect(recoveryChecks(919, ["axes"])).toEqual([checks[1]]);
+  expect(recoveryChecks(919, ["unrelated"])).toEqual([]);
+});
+
+it("reserves the labeled angles on the teacher sheets for independent work", () => {
+  const sheet = Object.values(tangent)[0];
+  const report = readFileSync("../../outputs/hs-curriculum-review.html", "utf8");
+  const prompts = [
+    sheet.entry.prompt,
+    sheet.return.prompt,
+    sheet.confirmation.prompt,
+    ...Array.from(report.matchAll(/919: \[\s*"([^"]*unit circle[^"]*)"/g), (m) => m[1]),
+  ];
+  expect(prompts).toHaveLength(6);
+  const labels = prompts.flatMap((p) => p.match(/−?\d+π\/\d+/g) ?? []);
+  for (let seed = 0; seed < 12; seed++) {
+    const angle = tangentTransfer(919, seed)!.prompt.match(/α = (−?\d+π\/\d+)/)![1];
+    expect(labels).not.toContain(angle);
+  }
+  expect(tangentTransfer(918, 0)).toBeUndefined();
 });

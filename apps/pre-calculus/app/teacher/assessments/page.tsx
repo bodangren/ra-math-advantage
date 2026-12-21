@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import change from "@/curriculum/skill-checks/change.json";
 import rates from "@/curriculum/skill-checks/rates.json";
 import polynomials from "@/curriculum/skill-checks/polynomials.json";
+import tangent from "@/curriculum/skill-checks/tangent.json";
 import {
   renderStandardCheck,
   renderAssessmentForms,
@@ -15,7 +16,7 @@ import unit2 from "../../../curriculum/implementation/class-period-packages/unit
 import unit3 from "../../../curriculum/implementation/class-period-packages/unit-3.json";
 import unit4 from "../../../curriculum/implementation/class-period-packages/unit-4.json";
 
-const checks = Object.entries({ ...change, ...rates, ...polynomials }).sort(
+const checks = Object.entries({ ...change, ...rates, ...polynomials, ...tangent }).sort(
   ([, a], [, b]) => a.lesson.localeCompare(b.lesson) || a.row - b.row,
 );
 const byRow = Object.fromEntries(checks.map(([, item]) => [item.row, item]));
