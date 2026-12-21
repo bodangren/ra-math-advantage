@@ -575,6 +575,8 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
 - [x] Task BM-D. Commit `54fd1e2bf`. Support teacher decisions by criterion, corrections, revisions and pending reviews.
 - [x] Task BM-E. Commit `b621e49d8`. Connect confirmed evidence to skill history, remediation, review and student and teacher reports.
 - [~] Task BM-F. Commit `c3c45ee79` records the defense. Commit `6115e245a` corrects the time estimates. Verify the timetable, accessibility, review workload and shared-network sign-in.
+  - [x] Commits `ba65f2dca` and `86960b3d4`. Check keyboard access and the full pending review queue. Verify 2,176 submissions for 25 synthetic learners.
+  - [x] Commit `5658ee8a2`. Require the assigned teacher to confirm instruction. Check the 56 published links, feedback, saved answers and corrections.
 - [~] Task BM-G. Commit `f2d5386f5` checks 27 synthetic cases. Compare live grades with teacher decisions after secure setup and spending approval.
 - [~] Task BM-H. A local update and rollback preserved prior work. Complete the release, curriculum approval and classroom checks.
 
