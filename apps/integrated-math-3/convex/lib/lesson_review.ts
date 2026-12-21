@@ -5,6 +5,11 @@ import {
   gradeLesson11Practice,
   type Lesson11Practice,
 } from "../../lib/activities/lesson-1-1-practice";
+import type { StepCheck } from "../../lib/activities/step-check";
+import { earlyChecks } from "../../lib/activities/early-checks";
+import { middleChecks } from "../../lib/activities/middle-checks";
+import { laterChecks } from "../../lib/activities/later-checks";
+import { dataAndTrigChecks } from "../../lib/activities/data-trig-checks";
 import { functionSteps } from "../../lib/activities/function-review";
 import { graphSteps } from "../../lib/activities/graph-review";
 import { polynomialSteps } from "../../lib/activities/polynomial-review";
@@ -30,6 +35,13 @@ const steps: Readonly<Record<string, Readonly<Record<string, Check[1]>>>> = {
   ...functionSteps,
   ...graphSteps,
   ...rationalSteps,
+};
+
+const paperChecks: Record<string, Record<string, StepCheck>> = {
+  ...earlyChecks,
+  ...middleChecks,
+  ...laterChecks,
+  ...dataAndTrigChecks,
 };
 
 function quadraticChecks(stable: string): readonly Check[] | undefined {
@@ -215,7 +227,15 @@ export function lessonReview(
     practice.fields.find((f) => f.id === missed.partId)?.label ?? extraLabels[missed.partId];
   if (!step) return;
   const [question, explanation, problem, solution] = written[key as keyof typeof written];
+  const task = { partId: missed.partId, step, question, explanation, problem, solution };
+  const probe = assigned && paperChecks[key]?.[missed.partId];
+  if (!probe) return { writtenReview: task };
+  const [source, prompt, answer, wrongA, wrongB, hint, reason] = probe;
+  const choices = [answer, wrongA, wrongB].sort();
   return {
-    writtenReview: { partId: missed.partId, step, question, explanation, problem, solution },
+    writtenReview: {
+      ...task,
+      check: { source, prompt, choices, answer, hint, explanation: reason },
+    },
   };
 }

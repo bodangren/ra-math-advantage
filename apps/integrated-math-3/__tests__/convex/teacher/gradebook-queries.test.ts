@@ -1838,6 +1838,7 @@ describe("dated Independent evidence for the student standards report", () => {
         expect(entry.writtenReview).toBeUndefined();
       } else {
         expect(entry.writtenReview, key).toBeDefined();
+        expect(entry.writtenReview?.check?.prompt, key).toMatch(/\S/);
         const { step, question, explanation, problem, solution } = entry.writtenReview!;
         for (const text of [step, question, explanation, problem, solution])
           expect(text.trim().length, key).toBeGreaterThan(0);

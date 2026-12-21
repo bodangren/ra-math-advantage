@@ -2795,6 +2795,16 @@ export const getLesson16QuizReceipt = internalQuery({
 const lessonPracticeReceiptValidator = v.object({
   writtenReview: v.optional(
     v.object({
+      check: v.optional(
+        v.object({
+          source: v.string(),
+          prompt: v.string(),
+          choices: v.array(v.string()),
+          answer: v.string(),
+          hint: v.string(),
+          explanation: v.string(),
+        }),
+      ),
       partId: v.string(),
       step: v.string(),
       question: v.string(),

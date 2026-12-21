@@ -335,6 +335,36 @@ describe("isolated staged long-division evidence", () => {
   }
 
   it.each([
+    ["0.1", "0.82", "independent-fresh-p0", "IM2 Lesson 7.2", "0.16"],
+    ["0.8", "1", "independent-fresh-expected-value", "Current step", "$1.50"],
+    ["0.1", "1", "independent-fresh-p0", "IM2 Lesson 7.2", "0.16"],
+  ])(
+    "checks probability before weighting a prize for %s and %s",
+    async (p0, mean, partId, source, answer) => {
+      const setup = fixture();
+      setup.rows("activities")[0].stableActivityId = "math.im3.lesson.8.4.example-2.independent";
+      const response = {
+        "independent-fresh-p0": p0,
+        "independent-fresh-p1": "0.12",
+        "independent-fresh-p5": "0.06",
+        "independent-fresh-p20": "0.02",
+        "independent-fresh-expected-value": mean,
+      };
+      const { receipt } = await (await POST(submissionRequest(response))).json();
+      expect(receipt.writtenReview).toMatchObject({ partId, check: { source, answer } });
+      expect(receipt.score).toBe(3 + Number(p0 === "0.8") + Number(mean === "0.82"));
+      const saved = setup.rows("activity_submissions")[0]
+        .submissionData as PracticeSubmissionEnvelope;
+      saved.parts.reverse();
+      expect((await (await GET(receiptRequest())).json()).receipt.writtenReview).toEqual(
+        receipt.writtenReview,
+      );
+      expect(setup.rows("activity_submissions")).toHaveLength(1);
+      expect(setup.rows("student_competency")).toEqual([]);
+    },
+  );
+
+  it.each([
     ["1/6", "√35/6", "sin θ"],
     ["-1/6", "√35/6", "cos θ"],
     ["1/6", "-√35/6", undefined],
@@ -345,10 +375,18 @@ describe("isolated staged long-division evidence", () => {
     const response = { cosine, sine };
     const result = await (await POST(submissionRequest(response))).json();
     expect(result.receipt.writtenReview?.step).toBe(step);
+    expect(result.receipt.writtenReview?.check?.prompt).toEqual(
+      step === "sin θ"
+        ? expect.stringContaining("sin θ")
+        : step === "cos θ"
+          ? expect.stringContaining("cos θ")
+          : undefined,
+    );
     expect(result.receipt.review).toBeUndefined();
     const stored = setup.rows("activity_submissions")[0]
       .submissionData as PracticeSubmissionEnvelope;
     expect(stored).not.toHaveProperty("writtenReview");
+    expect(stored).not.toHaveProperty("check");
     stored.parts.reverse();
     expect((await (await GET(receiptRequest())).json()).receipt.writtenReview).toEqual(
       result.receipt.writtenReview,
