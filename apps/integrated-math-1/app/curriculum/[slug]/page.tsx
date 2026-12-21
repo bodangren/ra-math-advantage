@@ -129,8 +129,20 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
               <h2 id="practice-heading" className="text-2xl font-display font-semibold">
                 Practice
               </h2>
+              {"workedExample" in practice && (
+                <LessonMarkdownRenderer
+                  content={practice.workedExample}
+                  className="leading-7 [&_img]:max-w-full [&_li]:my-1 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:my-3 [&_table]:block [&_table]:overflow-x-auto"
+                />
+              )}
               <h3 className="font-semibold">Work on paper</h3>
               <p className="leading-7">{practice.paper.prompt}</p>
+              {"construction" in practice && (
+                <>
+                  <h3 className="font-semibold">Construction on paper</h3>
+                  <p className="leading-7">{practice.construction.prompt}</p>
+                </>
+              )}
               {showKey && (
                 <details className="rounded-lg bg-muted p-4 space-y-3">
                   <summary className="cursor-pointer font-semibold">Teacher key</summary>
@@ -138,6 +150,13 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
                   <p>{practice.paper.solution}</p>
                   <h4 className="font-semibold">What to check</h4>
                   <p>{practice.paper.criteria}</p>
+                  {"construction" in practice && (
+                    <>
+                      <h4 className="font-semibold">Construction on paper</h4>
+                      <p>{practice.construction.solution}</p>
+                      <p>{practice.construction.criteria}</p>
+                    </>
+                  )}
                   <h4 className="font-semibold">Checkpoint</h4>
                   <p>{practice.checkpoint.explanation}</p>
                   <p>{practice.review.teacher}</p>

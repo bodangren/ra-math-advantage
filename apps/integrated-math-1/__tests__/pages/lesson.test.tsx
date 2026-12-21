@@ -270,3 +270,81 @@ it("gives a hint first for each question and keeps the original answer after two
     vi.unstubAllGlobals();
   }
 });
+
+it.each([
+  ["module-3-lesson-3", "Write a linear function in standard form", "x + 6y = −18"],
+  ["module-5-lesson-5", "Plot residuals and judge the fit", "No clear curve appears"],
+  ["module-14-lesson-3", "Construct a congruent triangle", "The two arcs meet at F"],
+] as const)(
+  "shows the worked steps and keeps the original task for %s",
+  async (slug, heading, check) => {
+    const { default: items } = await import("../../curriculum/lesson-practice.json");
+    const item = items[slug];
+    mocks.query.mockResolvedValueOnce({
+      title: item.title,
+      version: 1,
+      staff: false,
+      standards: [],
+      phases: [],
+    });
+    const { container } = render(await Lesson({ params: Promise.resolve({ slug }) }));
+    expect(screen.getByRole("heading", { name: heading })).toBeVisible();
+    expect(screen.getByText(item.paper.prompt)).toBeVisible();
+    expect(screen.getByText(item.checkpoint.prompt)).toBeVisible();
+    expect(container).toHaveTextContent(check);
+    expect(container.querySelector(".katex-error")).toBeNull();
+    if (slug === "module-5-lesson-5") {
+      expect(screen.getByRole("img", { name: /residuals/i })).toHaveAttribute(
+        "src",
+        "/curriculum/sunlight-residuals.svg",
+      );
+      const rows = within(screen.getByRole("table")).getAllByRole("row").slice(1);
+      expect(rows).toHaveLength(11);
+      for (const row of rows) {
+        const [hours, height, residual] = within(row)
+          .getAllByRole("cell")
+          .map((cell) => Number(cell.textContent?.replace("−", "-")));
+        expect(residual).toBeCloseTo(height - (0.591837 * hours + 1.510204), 2);
+      }
+    }
+    if (slug === "module-14-lesson-3") {
+      expect(screen.getByRole("img", { name: /arcs/i })).toHaveAttribute(
+        "src",
+        "/curriculum/copy-triangle.svg",
+      );
+      expect(screen.getByText(/Construct triangle PQR/)).toBeVisible();
+      expect(container).not.toHaveTextContent("PQ = 7");
+      expect(container).not.toHaveTextContent("Require the two arc marks");
+    }
+  },
+);
+
+it.each([
+  ["teacher", true, 1, true],
+  ["teacher", false, 1, false],
+  ["student", true, 1, false],
+  ["teacher", true, 2, false],
+] as const)(
+  "checks both roles and the lesson edition before showing a construction key to %s with staff=%s on version %i",
+  async (role, staff, version, allowed) => {
+    const slug = "module-14-lesson-3";
+    mocks.session.mockResolvedValueOnce({ role, sub: "reader" });
+    mocks.query.mockResolvedValueOnce({
+      title: "Proving Triangles Congruent: SSS, SAS",
+      version,
+      staff,
+      standards: [],
+      phases: [],
+    });
+    const { container } = render(await Lesson({ params: Promise.resolve({ slug }) }));
+    if (allowed) {
+      fireEvent.click(screen.getByText("Teacher key"));
+      expect(screen.getByText(/PQ = 7/)).toBeVisible();
+      expect(screen.getByText(/Require the two arc marks/)).toBeVisible();
+    } else {
+      expect(container).not.toHaveTextContent("PQ = 7");
+      expect(container).not.toHaveTextContent("Require the two arc marks");
+    }
+    expect(Boolean(screen.queryByText(/Construct triangle PQR/))).toBe(version === 1);
+  },
+);

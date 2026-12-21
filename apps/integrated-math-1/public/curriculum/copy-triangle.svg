@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 368 280" width="368" height="280" role="img" aria-labelledby="title desc">
+  <title id="title">A triangle copied with a compass</title>
+  <desc id="desc">The base DE measures 5 cm. The arc centered at D has radius 4 cm. The arc centered at E has radius 3 cm. They intersect above the base at F.</desc>
+  <rect width="368" height="280" rx="12" fill="#f5f9fc"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M56 207H342" stroke="#64748b" stroke-width="1.5"/>
+    <path d="M56 207L336 207M336 202l7 5-7 5" stroke="#64748b" stroke-width="1.5"/>
+    <path d="M56 207L216 87L306 207Z" fill="#e2f2f0" stroke="#164c66" stroke-width="2.5"/>
+    <path d="M176 47A200 200 0 0 1 248 151" stroke="#006d64" stroke-width="3"/>
+    <path d="M162 165A150 150 0 0 1 264 63" stroke="#ab430e" stroke-width="3" stroke-dasharray="7 4"/>
+  </g>
+  <g fill="#132f45">
+    <circle cx="56" cy="207" r="4"/>
+    <circle cx="306" cy="207" r="4"/>
+    <circle cx="216" cy="87" r="4"/>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="17" text-anchor="middle" fill="#132f45">
+    <g font-weight="700">
+      <text x="46" y="232">D</text>
+      <text x="311" y="232">E</text>
+      <text x="215" y="55">F</text>
+    </g>
+    <text x="181" y="231">5 cm</text>
+    <text x="105" y="140" fill="#00675d">4 cm</text>
+    <text x="301" y="146" fill="#973708">3 cm</text>
+  </g>
+</svg>
