@@ -14,6 +14,37 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `f645646` has 976 skills, 1,155 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
+### Second AP Independent questions on 22 December
+
+**Student steps**
+
+1. Submit the Independent answer. Read the score. If the link appears, open the earlier step and complete it.
+2. Return to the original tab. Select **Start new attempt**. The next question shows **Form B · Practice only**.
+3. Submit the new answer. Use **Retry submission** if the reply fails. Use **Retry evidence delivery** if the score is already saved. Both retries keep the same question.
+4. Select **Start new attempt** again to return to the first question. Guided practice keeps its original example.
+
+The two questions alternate in the current session. The Topic 1.1 interval lesson also uses the saved form to select the next question. Other dashboard exercises start with the original question after a page reload.
+
+**Teacher steps**
+
+In **Practice results**, look for **Form B · Practice only** beside the new score. Compare the two attempts. A correct second answer can resolve the practice suggestion. It cannot confirm classroom instruction, schedule a review or award mastery. Use the written task when the score does not show the reasoning.
+
+**Question checks**
+
+The [first eight exercises](../../../apps/pre-calculus/__tests__/curriculum/independent-early-variants.test.ts) cover intervals, physical models and rates. The two slope comparisons use different curves. Coordinate pairs specify the tangent directions. The [other ten exercises](../../../apps/pre-calculus/__tests__/curriculum/independent-later-variants.test.ts) cover rate patterns, concavity and polynomial behavior. Topic 1.3 uses neutral table names. Topic 1.5 checks all three roots, the signs and the solution set.
+
+The [form selection rule](../../../apps/pre-calculus/lib/practice/independent-form.ts) supplies the same question to the student view and the server grader. The browser can request the second form only for Independent practice. The server rejects an unknown form or a changed form on a repeated request. Existing scores keep their original meaning.
+
+**Verification**
+
+- Local Chrome sessions covered all 17 exercises available on the student dashboard. The server scored all 42 parts of Form B correctly. The teacher saw all 17 scores. A second run dropped the first save reply for each Form B submission. Each retry returned the same submission, attempt number and score. The gradebook showed one Form B row per exercise.
+- The Topic 1.1 interval exercise requires publication and teacher confirmation. It stayed unavailable in the local class. The [integration test](../../../apps/pre-calculus/__tests__/components/student/PrecalculusMasteryAdvantagePilot-real-flow.test.tsx) used a test fixture with approval. It submitted both forms through the student component, routes and server functions. Form B earned 3/3. It added no mastery credit or review card. The test loads the server functions before timing the interaction. The earlier run timed out during module loading.
+- The math content suite passed 949 tests. The AP suite passed 7,101 tests. One source inventory check skipped the unavailable Passwater files. Formatting, lint, type checks, builds and Measure Doctor passed in the isolated copy.
+
+**Release limits**
+
+All 18 skills now have a second practice question. The two forms share the same skill and activity. Separate approval and evidence for a second problem family are still required for automatic mastery. Verify teacher confirmation for the other 17 skills and test the school deployment before activation.
+
 ### AP dashboard evidence on 22 December
 
 **Classroom instruction.** A student can save a worked example. The [student record](../../../apps/pre-calculus/convex/learningEvidence.ts) records review only. The 17 student save routes keep the original request keys. A second request cannot add another record. The app ignores the former teacher label on a student review. An earlier valid teacher confirmation still applies.
@@ -22,7 +53,7 @@ For the Topic 1.1 interval exercise, the [teacher view](../../../apps/pre-calcul
 
 **Practice and mastery.** The [activity map](../../../apps/pre-calculus/curriculum/skill-graph/projection/practice-v1-activity-map.json) contains 54 records for these 18 dashboard skills. Each skill has one Worked example, one Guided exercise and one Independent exercise. All 54 records exclude automatic review scheduling. A student can see a server score and open an earlier step while teacher confirmation is pending. The score cannot change mastery.
 
-Each Independent problem differs from the Worked and Guided problems. A new attempt repeats the same Independent problem. The proficiency check requires two different Independent problem families. A Guided result and repeated attempts on one Independent problem cannot meet this requirement.
+Each Independent problem differs from the Worked and Guided problems. The [second question](#second-ap-independent-questions-on-22-december) now appears on a new Independent attempt. The proficiency check requires two different Independent problem families. A Guided result and repeated attempts on one Independent problem cannot meet this requirement.
 
 | Topic | Skills | Scored parts in each mode | What the score checks |
 |---|---:|---:|---|
@@ -41,7 +72,7 @@ The Guided exercises have 45 scored parts. The Independent exercises have 45 sco
 
 The AP suite passed 7,033 tests. The local source inventory skipped one check because the three Passwater files were unavailable. The AP and repository builds, formatting, lint, type checks and Measure Doctor passed.
 
-**Before activation.** Supply and verify a second Independent problem family for each skill. Check the teacher confirmation path for the other 17 skills. Verify content approval and the school deployment. Keep the current exercises available for practice only.
+**Before activation.** Review each second question for suitability as separate evidence. Check the teacher confirmation path for the other 17 skills. Verify content approval and the school deployment. Keep the current exercises available for practice only.
 
 ### Keeping the original grade after help on 22 December
 
