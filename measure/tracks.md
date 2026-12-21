@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   The [AP dashboard checks](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-dashboard-checks-on-21-december) cover all 18 practice skills. Local browser checks passed for 25 optional checks in 14 topics. Verify the school deployment.
    The [IM2 checks](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im2-checks-for-specific-answers-on-21-december) match one possible error per lesson. Of 96 new questions, 53 refer to an earlier skill. Verify the school deployment.
    The [IM1 checks](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im1-checks-for-specific-answers-on-21-december) match one possible error per lesson. Of 93 new questions, 42 refer to an earlier skill. Verify the school deployment.
    The [grading review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#grading-and-evidence-dates-on-21-december) covers IM2 checkpoint dates and AP Precalculus regrades. Both local classroom checks passed. Verify school access and independent evidence.

@@ -14,6 +14,37 @@ The [student checks](#student-checks-on-21-december) now cover the 34 prerequisi
 
 The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `d1c348b` has 976 skills, 1,152 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
+### AP dashboard checks on 21 December
+
+All 18 Advanced Placement (AP) Precalculus dashboard skills now offer [related practice](../../../apps/pre-calculus/lib/lesson-checks.ts). The 13 new checks add 52 questions. The two average rate exercises share a check. The course has 25 optional checks in 14 topics. Other lessons have written tasks that need separate review.
+
+**Student.** After a saved error, open the optional practice link. The new tab goes to the matching question title. Expand the title. Try the problem or select **Practice an earlier step first**. After help, solve the new problem. Return to the original tab to inspect the score. Optional practice does not save a score or change lesson access.
+
+**Teacher.** Open **Practice results**. Expand **Check one possible earlier step**. The [gradebook](../../../apps/pre-calculus/components/course/TeacherCourse.tsx) checks the latest attempt for each skill across both modes in the displayed records. A full score clears the suggestion. A tied time or an invalid latest result also prevents a suggestion. Compare the written work with the proposed step. A partial score alone cannot identify the error.
+
+Use these row numbers in **Skills** in the [shared graph report](../../../outputs/hs-curriculum-review.html). The rows locate possible support. They do not add required prerequisites.
+
+| Topic | New check | Earlier lesson and graph row |
+| --- | --- | --- |
+| 1.1 | Read rising, falling and constant intervals. | Integrated Math 1 (IM1) 3.5, row 39 |
+| 1.1 | Relate a filling container to the slope of a height graph. | IM1 4.2, row 48 |
+| 1.2 | Find the least rate at a point. Order three rates. | IM1 4.2, rows 52 and 49 |
+| 1.2 | Find where a parabola decreases. | Integrated Math 2 (IM2) 12.1, row 699 |
+| 1.2 | Choose quantities with a negative rate. | IM1 4.2, row 48 |
+| 1.3 | Distinguish linear and quadratic patterns. | IM1 4.2, row 53 |
+| 1.3 | Determine concavity from changing rates. | Integrated Math 3 (IM3) 1.1, row 737 |
+| 1.4 | Identify degree and leading coefficient after cancellation. | IM2 11.1, row 686 |
+| 1.4 | Predict both ends of the graph. | IM3 2.1, row 868 |
+| 1.4 | Distinguish relative and absolute extrema. | IM2 8.3, row 640 |
+| 1.4 | Separate the sign of a rate from its trend. | AP Precalculus 1.3, row 865 |
+| 1.5 | Solve a polynomial inequality with a sign chart. | IM3 1.4, row 753 |
+
+**Rate checks.** A positive average rate means the final value exceeds the initial value. For example, on [−1, 2], the function f(x) = x² falls from 1 to 0 and then rises to 4. Its average rate is 1. The [Topic 1.2 notes](../../../apps/pre-calculus/curriculum/topics/unit-1-topic-1.2.md) now separate these claims. In the basketball example, use scoring events with strictly decreasing clock readings. An unchanged score can occur at multiple times in ordinary play. Require a separate reading from a smooth graph after the pointwise questions on straight segments.
+
+**Verification.** Independent reviewers checked all 52 new questions. In a disposable class, the student saved the example and selected a positive rate in a negative rate task. The original 0/1 stayed visible. The link opened the fifth check in Topic 1.2. The teacher saw the score and the same IM1 reference. The score gave no mastery credit. All 25 checks passed direct entry at desktop width and assisted entry at phone width. The keyboard checks covered a missed earlier step, a retry and a new target. No optional response went to the server.
+
+The isolated AP run passed 6,724 tests. The source inventory skipped one check because the Unit 1 to 3 Passwater files were unavailable. The changed AP components had 97.04% line coverage. The shared renderer passed 11 tests with full line coverage on the check component. The affected IM2 and IM3 pages and curriculum passed 24 and 38 tests. Formatting, lint, type checks, builds and Measure Doctor passed. Verify the school deployment and independent work before a placement decision.
+
 ### IM2 checks for specific answers on 21 December
 
 Each of the 96 Integrated Math 2 (IM2) checkpoints has a [separate question for one possible error](../../../apps/integrated-math-2/curriculum/checkpoint-review.json). An equivalent fraction selects the same question. Other incorrect answers keep the general check. Ask the student to explain the method before you identify a weakness.
@@ -590,7 +621,7 @@ Open the assigned lesson in the student account. Select **Optional practice** an
 |---|---:|---:|---|
 | [IM2](../../../apps/integrated-math-2/lib/lesson-checks.ts) | 12 | 48 | Nine lessons. Lesson 9.4 checks graphing. Lesson 9.5 separates substitution from elimination. Lesson 11.2 includes three checks. |
 | [IM3](../../../apps/integrated-math-3/lib/lesson-checks.ts) | 15 | 60 | Eleven first lessons. Lessons 1.1, 4.3, 4.5 and 8.1 have two checks each. |
-| [AP Precalculus](../../../apps/pre-calculus/lib/lesson-checks.ts) | 12 | 48 | Eleven topics. Topic 1.5 separates real zeros from the least degree. |
+| [AP Precalculus](../../../apps/pre-calculus/lib/lesson-checks.ts) | 25 | 100 | Fourteen topics. Topic 1.5 separates real zeros, least degree and inequalities. |
 
 In Lesson 11.2, the [monomial check](../../../outputs/hs-curriculum-review.html#prerequisites-954) uses distribution as optional support. Use it to check multiplication by a monomial. Require separate work for multiplication of binomials. The other checks distinguish expansion from the linear equation after cancellation. Lesson 10.2 uses multiplication to check a quotient. Lesson 11.6 checks extraction of a common factor before grouping.
 
@@ -604,7 +635,7 @@ In Lesson 11.2, the [monomial check](../../../outputs/hs-curriculum-review.html#
 
 **Scored IM3 work.** The [review questions](../../../apps/integrated-math-3/lib/activities/lesson-review.ts) now identify the earlier lesson for 19 additional checks. The teacher can read the same prompt and key in **Lesson responses** and **Student Competency Detail**. Both views use Coordinated Universal Time (UTC). In Lesson 9.2, check which leg is opposite the angle before you check the sine. An incorrect ratio with the correct leg needs a different explanation. The new triangle uses different lengths. The original score stays in the record.
 
-**AP Precalculus practice.** The table and graph rate exercises in Topic 1.2, two polynomial exercises in Topic 1.5 and the equation exercise in Topic 1.6 can open related practice in a new tab. Follow the title on the link. The link can appear before work when readiness calls for review, or after a saved miss. A lesson check tests part of the task. For example, reading the limits of a graph in Topic 1.6 cannot establish that the student can identify a leading term. The two Topic 1.2 exercises now reject an empty evidence response. Retry the delivery with the original submission.
+**AP Precalculus practice.** All 18 dashboard skills can open [related practice](#ap-dashboard-checks-on-21-december) in a new tab. Expand the selected title. The link can appear before work when readiness calls for review, or after a saved miss. A lesson check tests part of the task. For example, reading the limits of a graph in Topic 1.6 cannot establish that the student can identify a leading term. The table and graph rate exercises in Topic 1.2 reject an empty evidence response. Retry the delivery with the original submission.
 
 The AP classroom introduction still applies. The local Topic 1.5 graph requires evidence for the conjugate zeros theorem. The [readiness check](../../../apps/pre-calculus/convex/learningEvidence.ts) looks for two different problem families. The [lesson](../../../apps/pre-calculus/convex/seed/seed_lesson_1_5.ts) asks for the least degree. That number cannot show how a student used a conjugate. The pilot has no separate scored task for the theorem. A student can explain the conjugate pair correctly and still lack the evidence needed for automatic placement. Keep the check available. The readiness message advises the student. It does not prevent the student from submitting the degree. The [practice rules](#ap-precalculus-practice-and-written-evidence-on-20-december) keep draft scores separate from mastery.
 
@@ -616,7 +647,7 @@ The [evidence route](../../../apps/pre-calculus/convex/learningEvidence.ts) chec
 
 - The student and teacher still see the server score. A draft score cannot change mastery or schedule a review. The grade stays with the submission. After the introduction, the receipt records practice without a grade for mastery.
 - A missing activity, duplicate entry, wrong skill or wrong mode cannot give automatic credit. A retry of a completed delivery returns the original decision. It cannot add credit if the curriculum changes later. The repair does not change earlier scores, decisions or review cards.
-- In **Practice results**, look for **Check one possible earlier step**. The [teacher view](../../../apps/pre-calculus/components/course/TeacherCourse.tsx) checks each of the five linked skills across both practice modes. It uses the latest result among the 100 displayed submissions. It omits the suggestion after a full score or when it cannot identify one valid latest score. An earlier skill can be correct even when the target answer is wrong.
+- In **Practice results**, look for **Check one possible earlier step**. The [teacher view](../../../apps/pre-calculus/components/course/TeacherCourse.tsx) now checks all 18 dashboard skills across both practice modes. It uses the latest result among the 100 displayed submissions. It omits the suggestion after a full score or when it cannot identify one valid latest score. An earlier skill can be correct even when the target answer is wrong.
 - For Topic 1.5, select **Review written responses**. Check **Independent Practice**, Version 4, Problem 2. Use the [teacher key](../../../apps/pre-calculus/curriculum/topics/unit-1-topic-1.5.md#independent-practice-key) to check both conjugates and the multiplicity count. A degree of 6 alone is insufficient. Give the Day 16 polynomial separately. Ask for all four linear factors in a separate response. If the student needs help, model the division. Then give the new polynomial. Record the written score and feedback separately from the practice score.
 - In the teacher notes, the zeros in Example 5 are −2 and 5. In Worksheet E the old table implied both $f(-2)=4$ and $f(-1)=5$. Those values contradict the decreasing condition. The adapted table uses the three positive inputs. The original worksheet file was unavailable.
 
