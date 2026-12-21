@@ -3200,3 +3200,52 @@ test("keep a gap out of dated rows and clear exported work when dates change", a
   assert.equal(await page.inputValue("#manual-export"), "");
   assert.equal(await page.inputValue("#manual-key"), "key_1");
 });
+
+test("match AP written checks to the actual high school skill and AP placement", async (t) => {
+  const checks = ["change", "rates", "polynomials"].flatMap((file) =>
+    Object.entries(
+      JSON.parse(
+        readFileSync(
+          new URL("../../../apps/pre-calculus/curriculum/skill-checks/" + file + ".json", import.meta.url),
+          "utf8",
+        ),
+      ),
+    ),
+  );
+  assert.equal(checks.length, 18);
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 820 } });
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", { name: "Skills", exact: true }).click();
+  await page.selectOption("#course", "APPC");
+  const skills = await page.evaluate(() => db.skills);
+  const links = page.locator("#list [data-ap-written]");
+  const shared = [];
+  for (const [node, item] of checks) {
+    const { row, lesson } = item;
+    const skill = skills[row - 1];
+    assert.equal(skill["Skill ID"], "math.us-hs.skill." + node.split(".").at(-1));
+    assert.ok(skill["All lessons and evidence status"].includes(lesson.replace("Topic ", "APPC.") + " "));
+    if (!skill["First lesson"].startsWith("APPC.")) shared.push(row);
+    await page.fill("#search", String(row));
+    const guide = page.locator('[data-ap-written="' + row + '"]');
+    assert.equal(await guide.count(), 1, node);
+    await guide.locator("xpath=ancestor::details/summary").click();
+    const text = await guide.innerText();
+    assert.ok(text.includes(lesson + " · Skill row " + row));
+    assert.match(text, /teacher dashboard.*Written skill checks/);
+    assert.match(text, /Direct entry.*Return after help.*Independent confirmation/);
+    assert.match(text, /no automatic credit/i);
+    assert.ok(!text.includes(item.entry.solution));
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+  assert.deepEqual(shared.sort(), [640, 760, 867, 868]);
+  for (const row of [869, 871, 873, 875]) {
+    await page.fill("#search", String(row));
+    assert.equal(await links.count(), 0);
+  }
+  await page.fill("#search", "640");
+  await page.selectOption("#course", "IM2");
+  assert.equal(await links.count(), 0);
+});

@@ -53330,6 +53330,7 @@
                   "</span></summary><dl>" +
                   (c === "All courses" || c === "IM1" ? moduleThreePractice(id, r) : "") +
                   (c === "All courses" || c === "APPC" ? topicOnePractice(id, r) : "") +
+                  (id === "skills" && (c === "All courses" || c === "APPC") ? apWrittenCheck(r) : "") +
                   apLessonReview(id, r) +
                   (id === "map" && r.Scope === "Core"
                     ? "<dt>Independent work</dt><dd>" +
@@ -53430,6 +53431,18 @@
         '<a href="../output/pdf/im1-module-3-teacher.pdf#page=' +
         page +
         '" target="_blank" rel="noopener">Teacher key</a></dd>'
+      );
+    }
+    function apWrittenCheck(row) {
+      const n = Number(row["Review row"]);
+      if (![640, 760, 856, 857, 858, 859, 860, 861, 862, 863, 864, 865, 866, 867, 868, 870, 872, 874].includes(n))
+        return "";
+      const topic = row["All lessons and evidence status"].match(/APPC\.(1\.[1-6]) /)?.[1];
+      if (!topic) return "";
+      return (
+        '<dt>AP Precalculus written work</dt><dd data-ap-written="' + n + '">' +
+        "AP Precalculus teacher dashboard · Open Written skill checks. Select Topic " + topic + " · Skill row " + n +
+        ". Give Direct entry before instruction. Review the missed step. Use Return after help. Give Independent confirmation without hints on a later day. Check the scope in each course. This work gives no automatic credit.</dd>"
       );
     }
     function apLessonReview(id, row) {
