@@ -1,3 +1,4 @@
+import { EvidenceRows } from "@math-platform/lesson-renderer/components";
 import { LessonStandards } from "@/components/lesson/LessonStandards";
 import questions from "@/curriculum/questions.json";
 import Link from "next/link";
@@ -78,16 +79,13 @@ export default async function StudentEvidence({
             checkpoints. Paste the rows together. Common Core references describe the lesson. A
             checkpoint score does not show mastery of a standard.
           </p>
-          <label className="block">
-            IM2 checkpoint rows
-            <textarea
-              className="input-field block w-full select-all font-mono text-sm"
-              readOnly
-              spellCheck={false}
-              rows={Math.min(rows.length, 5)}
-              value={rows.join("\n")}
-            />
-          </label>
+          <EvidenceRows
+            key={JSON.stringify([id, classId, query.cursor])}
+            label="IM2 checkpoint rows"
+            className="input-field block w-full select-all font-mono text-sm"
+            rows={Math.min(rows.length, 5)}
+            value={rows.join("\n")}
+          />
         </section>
       )}
       {submissions.length === 0 ? (

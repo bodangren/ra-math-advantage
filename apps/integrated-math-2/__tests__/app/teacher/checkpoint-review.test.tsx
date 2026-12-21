@@ -390,3 +390,41 @@ it("labels a historical checkpoint without counting it as work for the current a
   expect(earlier.getByText("Score: 0 / 1")).toBeVisible();
   expect(current.queryByText(/Keep this result separate/)).toBeNull();
 });
+
+it("prefixes every IM2 row and resets the key for another student, class or page", async () => {
+  const page = (id: string, classId: string, cursor?: string) => {
+    fetchInternalQuery.mockResolvedValueOnce({
+      name: "Same display name",
+      submissions: [1, 2].map((attemptNumber) => ({
+        id: "private-" + attemptNumber,
+        score: 1,
+        maxScore: 1,
+        submittedAt: 1000,
+        checkpoint: { lessonSlug: "module-1-lesson-1", attemptNumber, standards: [] },
+      })),
+    });
+    return StudentEvidence({
+      params: Promise.resolve({ id }),
+      searchParams: Promise.resolve({ classId, cursor }),
+    });
+  };
+  const label = "Temporary review key (optional)";
+  const rows = () => screen.getByLabelText("IM2 checkpoint rows");
+  const original = [1, 2].map(
+    (n) => "IM2\t1970-01-01T00:00:01.000Z\tmodule-1-lesson-1\t" + n + "\t1",
+  );
+  const view = render(await page("first", "class"));
+  fireEvent.change(screen.getByLabelText(label), { target: { value: "A 12" } });
+  expect(rows()).toHaveValue("");
+  for (const [id, classId, cursor] of [
+    ["second", "class"],
+    ["second", "other"],
+    ["second", "other", "older"],
+  ]) {
+    fireEvent.change(screen.getByLabelText(label), { target: { value: "A_12" } });
+    expect(rows()).toHaveValue(original.map((row) => "@A_12\t" + row).join("\n"));
+    view.rerender(await page(id, classId, cursor));
+    expect(screen.getByLabelText(label)).toHaveValue("");
+    expect(rows()).toHaveValue(original.join("\n"));
+  }
+});

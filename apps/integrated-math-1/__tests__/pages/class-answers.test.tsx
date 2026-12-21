@@ -216,3 +216,42 @@ it("gives each attempt a private report row with the first answer time and lates
     expect(row).toHaveValue(expected[index]);
   });
 });
+
+it("keeps a temporary review key on one IM1 attempt and clears it when the view changes", async () => {
+  query.mockResolvedValueOnce(saved);
+  const view = render(await ClassAnswers(args));
+  const label = "Temporary review key (optional)";
+  const firstKey = () => screen.getAllByLabelText(label)[0];
+  const firstRow = () => screen.getAllByLabelText("IM1 practice row")[0];
+  const original = "IM1\t1970-01-01T00:00:02.000Z\tmodule-3-lesson-3\t2\tcorrect\tnone\tnone";
+  const setKey = () => {
+    fireEvent.change(firstKey(), { target: { value: "A_12" } });
+    expect(firstRow()).toHaveValue("@A_12\t" + original);
+  };
+  setKey();
+  expect(screen.getAllByLabelText(label)[1]).toHaveValue("");
+  expect(screen.getAllByLabelText("IM1 practice row")[1]).toHaveValue(
+    "IM1\t1970-01-01T00:00:01.000Z\tmodule-3-lesson-3\t1\tgeneral\tassisted\tsolution",
+  );
+  fireEvent.change(firstKey(), { target: { value: "A 12" } });
+  expect(firstRow()).toHaveValue("");
+  for (const [data, options] of [
+    [{ ...saved, submissions: [{ ...saved.submissions[0], student: "Jordan" }] }, args],
+    [
+      { ...saved, submissions: [{ ...saved.submissions[0], student: "Jordan" }] },
+      { ...args, cursor: "older" },
+    ],
+    [saved, args],
+    [saved, { ...args, assignment: "other" }],
+    [
+      { ...saved, classId: "another" },
+      { ...args, assignment: "other" },
+    ],
+  ] as const) {
+    setKey();
+    query.mockResolvedValueOnce(data);
+    view.rerender(await ClassAnswers(options));
+    expect(firstKey()).toHaveValue("");
+    expect(firstRow()).toHaveValue(original);
+  }
+});

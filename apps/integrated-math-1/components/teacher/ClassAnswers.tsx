@@ -1,3 +1,4 @@
+import { EvidenceRows } from "@math-platform/lesson-renderer/components";
 import Link from "next/link";
 import type { FunctionReturnType } from "convex/server";
 import type { Id } from "@/convex/_generated/dataModel";
@@ -149,24 +150,21 @@ export async function ClassAnswers({
                 student in one class. Keep the rows private.
               </p>
               <p>The date and time apply to the first answer only. This practice earns no grade.</p>
-              <label className="block">
-                IM1 practice row
-                <textarea
-                  className="block w-full select-all rounded-panel border p-2 font-mono text-sm"
-                  readOnly
-                  spellCheck={false}
-                  rows={3}
-                  value={[
-                    "IM1",
-                    timestamp,
-                    page.slug,
-                    attemptNumber,
-                    parts[0].correct ? "correct" : specific ? "specific" : "general",
-                    stageResult(parts, "step"),
-                    stageResult(parts, "retry"),
-                  ].join("\t")}
-                />
-              </label>
+              <EvidenceRows
+                key={JSON.stringify([assignment, page.classId, cursor, student, attemptNumber])}
+                label="IM1 practice row"
+                className="block w-full select-all rounded-panel border p-2 font-mono text-sm"
+                rows={3}
+                value={[
+                  "IM1",
+                  timestamp,
+                  page.slug,
+                  attemptNumber,
+                  parts[0].correct ? "correct" : specific ? "specific" : "general",
+                  stageResult(parts, "step"),
+                  stageResult(parts, "retry"),
+                ].join("\t")}
+              />
             </details>
           </article>
         );

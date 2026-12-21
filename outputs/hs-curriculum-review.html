@@ -63632,6 +63632,32 @@
       new Date(s).toISOString().slice(0, 10) === s;
     const validKey = (key) => /^[A-Za-z0-9_-]+$/.test(key);
 
+    function reviewKeyValid(message) {
+      const key = $("#review-key").value;
+      if (!key || validKey(key)) return true;
+      message.textContent = "Use only letters, numbers, underscores or hyphens in the review key.";
+      return false;
+    }
+
+    function studentRows(text, message) {
+      if (!reviewKeyValid(message)) return null;
+      const key = $("#review-key").value;
+      const prefix = "@" + key + "\t";
+      const lines = text.split(/\r?\n/);
+      for (const [i, line] of lines.entries()) {
+        if (!line.trim()) continue;
+        if (key ? !line.startsWith(prefix) : line.startsWith("@")) {
+          message.textContent =
+            "Check the review key on row " +
+            (i + 1) +
+            ". Use the same key for all rows. Check the school records.";
+          return null;
+        }
+        if (key) lines[i] = line.slice(prefix.length);
+      }
+      return lines.join("\n");
+    }
+
     function exportDecisions(prefix, rows) {
       const field = (name) => $("#" + prefix + "-" + name);
       const before = field("earlier").value;
@@ -63801,9 +63827,9 @@
         const byLesson = new Map();
         let duplicates = 0,
           ignored = 0;
-        for (const [index, line] of $(prefix + "evidence")
-          .value.split(/\r?\n/)
-          .entries()) {
+        const text = studentRows($(prefix + "evidence").value, message);
+        if (text === null) return;
+        for (const [index, line] of text.split("\n").entries()) {
           if (!line.trim()) continue;
           const cells = line.split("\t");
           const [course, at, slug, ordinal, score, step, retry] = cells;
@@ -63850,6 +63876,7 @@
           message.textContent = "Paste at least one " + expectedCourse + " row.";
           return;
         }
+        $("#review-key").readOnly = true;
         const count = seen.size - ignored;
         message.textContent =
           count +
@@ -64544,7 +64571,9 @@
         const seen = new Map();
         const latest = new Map();
         let duplicates = 0;
-        for (const [index, line] of $("#appc-evidence").value.split(/\r?\n/).entries()) {
+        const text = studentRows($("#appc-evidence").value, message);
+        if (text === null) return;
+        for (const [index, line] of text.split("\n").entries()) {
           if (!line.trim()) continue;
           const fields = line.split("\t");
           const [course, topic, version, phase, submitted, graded, score, max, choice] = fields;
@@ -64603,6 +64632,7 @@
           message.textContent = "Paste at least one AP Precalculus grade row.";
           return;
         }
+        $("#review-key").readOnly = true;
         const grades = [...latest.values()]
           .filter((row) => row.time < currentEnd)
           .sort((a, b) => a.time - b.time || Date.parse(a.submitted) - Date.parse(b.submitted));
@@ -64750,7 +64780,7 @@
       }
 
       form.oninput = (event) => {
-        if (event.target === find("#im3-evidence")) alias.value = "";
+        if (event.target === find("#im3-evidence")) alias.value = $("#review-key").value;
         clearReview();
       };
       alias.oninput = updateExport;
@@ -64760,7 +64790,7 @@
       };
       find("#im3-clear").onclick = () => {
         form.reset();
-        alias.value = "";
+        alias.value = $("#review-key").value;
         clearReview();
       };
       find("#im3-use").onclick = () =>
@@ -64783,7 +64813,10 @@
         }
         let data;
         try {
-          data = readIm3Evidence(find("#im3-evidence").value);
+          const text = studentRows(find("#im3-evidence").value, message);
+          if (text === null) return;
+          data = readIm3Evidence(text);
+          $("#review-key").readOnly = true;
         } catch (error) {
           message.textContent = error.message;
           return;
@@ -64956,6 +64989,7 @@
       form.onsubmit = (event) => {
         event.preventDefault();
         clear();
+        if (!reviewKeyValid(message)) return;
         const expected = $("#series-key").value.trim();
         const first = $("#series-first").value;
         const last = $("#series-last").value;
@@ -65028,6 +65062,7 @@
           return;
         }
 
+        $("#review-key").readOnly = true;
         const groups = new Map(),
           history = new Map(),
           exported = [];
@@ -65144,6 +65179,14 @@
     function student() {
       main.innerHTML = `
         <h2>Student progress by strand</h2>
+        <section class="panel">
+          <label>Review key for all courses (optional)
+            <input id="review-key" type="text" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="review-help">
+          </label>
+          <p id="review-help">Check each account against the school records. Enter the same temporary key here and in each teacher view before copying rows. Omit names and school identifiers. A key can detect a mismatch. It cannot verify identity.</p>
+          <p>Leave the field blank for rows without a key. The field locks after the first successful review. Copy any results you need before you clear this page.</p>
+          <button type="button" id="clear-student">Clear student work</button>
+        </section>
         <p>Use one student and two dates. Enter each standard in the planned scope once. Include unassessed standards. Omit names and identifiers.</p>
         <div class="panel">
           <p>Enter a Common Core code, earlier status and current status on each line. Use M for demonstrated mastery, D for developing and U for unknown. Require verified independent evidence for M. Keep partial skills and inferred credit separate.</p>
@@ -65154,7 +65197,7 @@
           <details id="manual-review" hidden>
             <summary>Prepare dated decisions for score comparison</summary>
             <section class="panel">
-              <p>Use the two review dates for all the decisions above. Include only evidence available on each date. Use a temporary anonymous key for one student. Changing either date clears the key. Clear the review before changing students.</p>
+              <p>Use the two review dates for all the decisions above. Include only evidence available on each date. Use a temporary anonymous key for one student. Changing either date clears a separately entered key. Clear the review before changing students.</p>
               <p><label>Earlier decision date (UTC) <input id="manual-earlier" type="date" autocomplete="off"></label></p>
               <p><label>Current decision date (UTC) <input id="manual-current" type="date" autocomplete="off"></label></p>
               <p><label>Anonymous key for these decisions <input id="manual-key" autocomplete="off" spellcheck="false"></label></p>
@@ -65203,7 +65246,7 @@
         <details id="im1-review">
           <summary>Review IM1 practice</summary>
           <section class="panel">
-            <p>Copy each row from Saved answers for one student in one class. Check the student before you copy each row. The report cannot detect rows from different students. Keep these rows private. Use Coordinated Universal Time (UTC). Each period includes its end date. The current period starts the day after the earlier date.</p>
+            <p>Copy each row from Saved answers for one student in one class. Check the student before you copy each row. The report cannot distinguish students who share a key or have no key. Keep these rows private. Use Coordinated Universal Time (UTC). Each period includes its end date. The current period starts the day after the earlier date.</p>
             <p>Only the first answer has a date. The earlier step and the new problem show the latest saved work. They can include help or corrections after the cutoff. A correct answer on a later attempt can follow a worked solution. This practice earns no grade.</p>
             <p>Check the original question and the student's method. The codes describe skills in the lesson. A checkpoint alone cannot establish mastery or a missing prerequisite. Use separate independent work for the standard decisions above.</p>
             <form>
@@ -65259,7 +65302,7 @@
         <details id="appc-review">
           <summary>Review AP Precalculus grades</summary>
           <section class="panel">
-            <p>Copy current rows for one student from Written responses. Check the student before each copy. Replace old rows after a new submission or regrade. The report cannot detect mixed students or missing regrades. Keep these rows private.</p>
+            <p>Copy current rows for one student from Written responses. Check the student before each copy. Replace old rows after a new submission or regrade. The report cannot detect missing regrades. It cannot distinguish students who share a key or have no key. Keep these rows private.</p>
             <p>Each period includes its end date in Coordinated Universal Time (UTC). The latest grading date sets the period. A regrade replaces the old score even if the new date falls after the cutoff.</p>
             <p>A saved teacher recommendation links to the earlier step and the target. A score alone cannot identify the error. Compare the original prompt and response with the teacher key. The objectives and Common Core links describe the lesson. A phase score cannot establish mastery of a standard. Check independent work before recording a separate decision. Do not use these grades as MAP Growth results.</p>
             <form>
@@ -65274,6 +65317,18 @@
           </section>
         </details>
         <p>Gained means developing followed by mastery. Recheck means mastery followed by developing. Unknown status never counts as a failed attempt. Results describe the entered standards only.</p>`;
+      const reviewKey = $("#review-key");
+      reviewKey.oninput = () => {
+        for (const name of ["manual", "series", "im3"]) {
+          const alias = $("#" + name + "-key");
+          alias.value = alias.defaultValue = reviewKey.value;
+          alias.readOnly = !!reviewKey.value;
+        }
+      };
+      $("#clear-student").onclick = () => {
+        student();
+        $("#review-key").focus();
+      };
       const box = $("#standard-results"),
         out = $("#standard-summary"),
         manual = $("#manual-review");
@@ -65284,6 +65339,7 @@
         manual.hidden = true;
         manual.oninput = null;
         for (const field of manual.querySelectorAll("input, textarea")) field.value = "";
+        $("#manual-key").value = reviewKey.value;
         $("#manual-key-message").textContent = "";
         summarySource = "";
       };
@@ -65335,6 +65391,8 @@
           out.textContent = "Enter at least one standard.";
           return;
         }
+        if (!reviewKeyValid(out)) return;
+        reviewKey.readOnly = true;
         summarySource = source;
         if (source === "reviewed") {
           const heading = document.createElement("p");
@@ -65344,7 +65402,7 @@
           manual.hidden = false;
           const decisions = [...groups.values()].flat();
           manual.oninput = (event) => {
-            if (event.target.type === "date") $("#manual-key").value = "";
+            if (event.target.type === "date") $("#manual-key").value = reviewKey.value;
             exportDecisions("manual", decisions);
           };
         }

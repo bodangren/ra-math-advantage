@@ -259,3 +259,51 @@ it("exports only an explicit current recommendation on a partial grade", async (
   ]);
   expect(grades.flat().join(" ")).not.toMatch(/My solution|Check the model/);
 });
+
+it("keeps the temporary key and recommendation on the selected response only", async () => {
+  const { writtenPrompt } = await import("@/lib/lesson-source");
+  const { writtenChecks } = await import("@/lib/written-checks");
+  const suggestion = writtenChecks["4.14"].title;
+  const selected = {
+    ...guidedResponse(),
+    phaseTitle: "Independent Practice",
+    prompts: [writtenPrompt("4.14")],
+    writtenReview: suggestion,
+    canReviewWritten: true,
+  };
+  const show = (student: string, response: string) => {
+    mocks.query.mockResolvedValueOnce({
+      name: "Student",
+      username: student,
+      isDone: true,
+      page: [
+        { ...selected, _id: response },
+        { ...guidedResponse(), _id: "other" },
+      ],
+    });
+    return TeacherResponses({
+      params: Promise.resolve({ student }),
+      searchParams: Promise.resolve({}),
+    });
+  };
+  const view = render(await show("first", "original"));
+  const keys = () => screen.getAllByLabelText("Temporary review key (optional)");
+  const rows = () => screen.getAllByLabelText("AP Precalculus grade row");
+  const grade =
+    "APPC\t4.14\t3\tIndependent Practice\t2026-12-20T23:59:59.987Z\t2026-12-21T00:00:01.234Z\t0\t3\t" +
+    suggestion;
+  expect(rows()[0]).toHaveValue(grade);
+  fireEvent.change(keys()[0], { target: { value: "A_12" } });
+  expect(rows()[0]).toHaveValue("@A_12\t" + grade);
+  expect(keys()[1]).toHaveValue("");
+  expect(rows()[1]).toHaveValue(
+    "APPC\t4.14\t3\tGuided Practice\t2026-12-20T23:59:59.987Z\t2026-12-21T00:00:01.234Z\t0\t3",
+  );
+  view.rerender(await show("second", "original"));
+  expect(keys()[0]).toHaveValue("");
+  expect(rows()[0]).toHaveValue(grade);
+  fireEvent.change(keys()[0], { target: { value: "A_12" } });
+  view.rerender(await show("second", "next"));
+  expect(keys()[0]).toHaveValue("");
+  expect(rows()[0]).toHaveValue(grade);
+});

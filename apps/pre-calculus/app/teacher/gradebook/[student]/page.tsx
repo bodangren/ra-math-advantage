@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { FunctionReturnType } from "convex/server";
 import { LessonMarkdownRenderer } from "@math-platform/lesson-renderer";
+import { EvidenceRows } from "@math-platform/lesson-renderer/components";
 import { ResponseGradeForm } from "@/components/course/TeacherCourse";
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
@@ -136,26 +137,23 @@ export default async function TeacherResponses({
                         after a regrade or a new submission. The row includes the saved
                         recommendation when available.
                       </p>
-                      <label className="block">
-                        AP Precalculus grade row
-                        <textarea
-                          className="input-field block w-full select-all font-mono text-sm"
-                          readOnly
-                          spellCheck={false}
-                          rows={3}
-                          value={[
-                            "APPC",
-                            row.topic,
-                            row.version,
-                            row.phaseTitle,
-                            submitted,
-                            graded,
-                            row.score,
-                            row.maxScore,
-                            ...(recommendation && row.score < row.maxScore ? [recommendation] : []),
-                          ].join("\t")}
-                        />
-                      </label>
+                      <EvidenceRows
+                        key={`${student}:${row._id}`}
+                        label="AP Precalculus grade row"
+                        className="input-field block w-full select-all font-mono text-sm"
+                        rows={3}
+                        value={[
+                          "APPC",
+                          row.topic,
+                          row.version,
+                          row.phaseTitle,
+                          submitted,
+                          graded,
+                          row.score,
+                          row.maxScore,
+                          ...(recommendation && row.score < row.maxScore ? [recommendation] : []),
+                        ].join("\t")}
+                      />
                     </details>
                   )}
                 <ResponseGradeForm

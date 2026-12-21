@@ -2479,3 +2479,90 @@ test("follow explicit AP recommendations across lessons without transferring cre
   assert.equal(await suggestions.count(), 0);
   assert.equal(await page.locator("#standard-summary").innerText(), "");
 });
+
+test("keep one temporary review key across the four courses and clear the student before switching", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
+  page.setDefaultTimeout(3500);
+  const url = new URL("../../../outputs/hs-curriculum-review.html", import.meta.url);
+  await page.goto(url.href);
+  await page.getByRole("button", { name: "Student progress", exact: true }).click();
+  const key = page.getByLabel("Review key for all courses (optional)", { exact: true });
+  const cases = {
+    im1: "IM1\t2026-12-01T23:59:59.999Z\tmodule-3-lesson-3\t1\tspecific\tassisted\tsolution",
+    im2: "IM2\t2026-12-01T23:59:59.999Z\tmodule-2-lesson-5\t1\t1",
+    im3: "2026-12-01T23:59:59.999Z\t1.5\t8\t1\t3\t3\tN-CN.C.7\tdirect\t0",
+    appc: "APPC\t1.8\t3\tIndependent Practice\t2026-12-01T12:00:00.000Z\t2026-12-01T23:59:59.999Z\t1\t2\tzeros",
+  };
+  const prefix = "@A_12\t";
+  for (const [course, row] of Object.entries(cases)) {
+    const panel = page.locator("#" + course + "-review");
+    await panel.locator("summary").first().click();
+    const at = (id) => page.locator("#" + course + "-" + id);
+    await at("earlier").fill("2026-12-01");
+    await at("current").fill("2026-12-15");
+    const run = async (text) => {
+      await at("evidence").fill(text);
+      await panel.locator('button[type="submit"]').click();
+    };
+    const list = at(course === "im3" ? "review-list" : "list");
+    if (course === "im1") {
+      await run(prefix + row);
+      assert.match(await at("message").innerText(), /review key/i);
+      await key.fill("A Name");
+      await run(row);
+      assert.match(await at("message").innerText(), /review key/i);
+      await key.fill("A_12");
+    }
+    await run(prefix + row);
+    assert.ok(
+      (await list.innerText()).length > 20,
+      course + " " + (await at("message").innerText()),
+    );
+    assert.equal(await key.evaluate((field) => field.readOnly), true);
+    if (course === "appc") assert.equal(await list.locator("[data-recommendation]").count(), 1);
+    if (course === "im3") {
+      assert.equal(await at("key").inputValue(), "A_12");
+      assert.match(await at("export").inputValue(), /^A_12\t/);
+      await at("use").click();
+      assert.match(await page.locator("#standard-summary").innerText(), /IM3/);
+    }
+    for (const wrong of [row, "@a_12\t" + row, "@B\t" + row, "@\t" + row]) {
+      await run(prefix + row + "\n" + wrong);
+      assert.match(await at("message").innerText(), /review key.*row 2/i);
+      assert.equal(await list.innerText(), "");
+      if (course === "im3") {
+        assert.equal(await at("export").inputValue(), "");
+        assert.equal(await page.locator("#standard-summary").innerText(), "");
+      }
+    }
+    await run(prefix + row);
+    assert.ok(
+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+      course,
+    );
+  }
+  await page.locator("#standard-results").fill("F-IF.B.4 D M");
+  await page.locator("#progress").click();
+  await page.locator("#manual-review summary").click();
+  for (const name of ["manual", "series", "im3"]) {
+    const alias = page.locator("#" + name + "-key");
+    assert.equal(await alias.inputValue(), "A_12");
+    assert.ok(await alias.evaluate((el) => el.readOnly));
+  }
+  await page.locator("#manual-earlier").fill("2026-12-01");
+  await page.locator("#manual-current").fill("2026-12-15");
+  assert.match(await page.locator("#manual-export").inputValue(), /^A_12\t/);
+  assert.equal(page.url(), url.href);
+  await page.getByRole("button", { name: "Clear student work", exact: true }).click();
+  assert.equal(await key.inputValue(), "");
+  assert.equal(await key.evaluate((el) => el.readOnly), false);
+  for (const course of Object.keys(cases))
+    assert.equal(await page.locator("#" + course + "-evidence").inputValue(), "");
+  assert.equal(await page.locator("#manual-export").inputValue(), "");
+  assert.equal(await page.locator("#im3-export").inputValue(), "");
+  assert.equal(await page.locator("#standard-summary").innerText(), "");
+  await key.fill("B");
+  assert.equal(await page.locator("#series-key").inputValue(), "B");
+});

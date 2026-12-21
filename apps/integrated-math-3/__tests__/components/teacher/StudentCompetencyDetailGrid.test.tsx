@@ -343,3 +343,68 @@ it("omits the transfer control when this page has no linked work", () => {
   expect(screen.queryByText("Copy Common Core evidence")).not.toBeInTheDocument();
   expect(screen.getByRole("link", { name: "Older work" })).toBeVisible();
 });
+
+it("copies the review key on every visible row and clears it on a student or page change", async () => {
+  const writeText = vi.fn<(value: string) => Promise<void>>().mockResolvedValue(undefined);
+  vi.stubGlobal("navigator", Object.create(navigator, { clipboard: { value: { writeText } } }));
+  try {
+    const detail = {
+      ...createMockDetail(),
+      nextCursor: "older",
+      history: [
+        {
+          lesson: "1.5",
+          example: 8,
+          attempt: 1,
+          score: 6,
+          maxScore: 7,
+          at: Date.UTC(2026, 11, 19),
+          skill: "Solve a nonreal quadratic",
+          standards: [
+            { code: "N-CN.C.7", scope: "direct" },
+            { code: "A-REI.B.4b", scope: "component" },
+          ],
+        },
+      ],
+    };
+    const { rerender } = render(<StudentCompetencyDetailGrid detail={detail} />);
+    const key = () => screen.getByLabelText("Temporary review key (optional)");
+    const rows = () => screen.getByLabelText("Common Core evidence text");
+    const open = () => {
+      const summary = screen.getByText("Copy Common Core evidence");
+      if (!summary.closest("details")?.open) fireEvent.click(summary);
+    };
+    open();
+    const original = [
+      "2026-12-19T00:00:00.000Z\t1.5\t8\t1\t6\t7\tN-CN.C.7\tdirect\t0",
+      "2026-12-19T00:00:00.000Z\t1.5\t8\t1\t6\t7\tA-REI.B.4b\tcomponent\t0",
+    ];
+    const prefixed = original.map((row) => "@A_12\t" + row);
+    fireEvent.change(key(), { target: { value: "A_12" } });
+    expect(rows()).toHaveValue(prefixed.join("\n"));
+    fireEvent.click(screen.getByRole("button", { name: "Copy evidence text" }));
+    expect(await screen.findByText("Evidence text copied.")).toBeVisible();
+    expect(writeText).toHaveBeenCalledWith(prefixed.join("\n"));
+    fireEvent.change(screen.getByLabelText("Strand on this page"), {
+      target: { value: "Algebra" },
+    });
+    expect(rows()).toHaveValue(prefixed[1]);
+    expect(screen.queryByText("Evidence text copied.")).toBeNull();
+    fireEvent.change(key(), { target: { value: "A 12" } });
+    expect(rows()).toHaveValue("");
+    fireEvent.change(key(), { target: { value: "A_12" } });
+    fireEvent.change(screen.getByLabelText("Strand on this page"), { target: { value: "" } });
+    const other = { ...detail, studentId: "s2" };
+    rerender(<StudentCompetencyDetailGrid detail={other} />);
+    open();
+    expect(key()).toHaveValue("");
+    expect(rows()).toHaveValue(original.join("\n"));
+    fireEvent.change(key(), { target: { value: "B-34" } });
+    rerender(<StudentCompetencyDetailGrid detail={{ ...other, nextCursor: null }} />);
+    open();
+    expect(key()).toHaveValue("");
+    expect(rows()).toHaveValue(original.join("\n"));
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});

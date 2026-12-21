@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { EvidenceRows } from "@math-platform/lesson-renderer/components";
 import { WrittenReview } from "@/components/activities/lesson-1-1/WrittenReview";
 import { teacherReview } from "@/lib/activities/lesson-review";
 import type { independentHistory } from "@/convex/lib/independent_history";
@@ -48,7 +49,12 @@ export function StudentCompetencyDetailGrid({ detail }: StudentCompetencyDetailG
         </p>
       </section>
 
-      {detail.history && <IndependentWork detail={detail} />}
+      {detail.history && (
+        <IndependentWork
+          key={JSON.stringify([detail.studentId, detail.nextCursor])}
+          detail={detail}
+        />
+      )}
       {competencies.length > 0 && (
         <div className="rounded-xl border border-border overflow-x-auto">
           <table className="w-full text-xs" aria-label="Student competency detail">
@@ -123,7 +129,6 @@ function strand(code: string) {
 function IndependentWork({ detail }: StudentCompetencyDetailGridProps) {
   const { history = [], nextCursor, studentId } = detail;
   const [selected, setSelected] = useState("");
-  const [copyResult, setCopyResult] = useState<{ evidence: string; message: string } | null>(null);
   const choices: string[] = [
     ...new Set(history.flatMap((entry) => entry.standards.map((link) => strand(link.code)))),
   ].sort();
@@ -146,16 +151,6 @@ function IndependentWork({ detail }: StudentCompetencyDetailGridProps) {
         .map(({ code, scope, plus }) => [...fields, code, scope, plus ? 1 : 0].join("\t"));
     })
     .join("\n");
-
-  async function copyEvidence() {
-    let message = "Evidence text copied.";
-    try {
-      await navigator.clipboard.writeText(evidence);
-    } catch {
-      message = "Select and copy the evidence text below.";
-    }
-    setCopyResult({ evidence, message });
-  }
 
   const path = "/teacher/students/" + encodeURIComponent(studentId) + "/competency";
   return (
@@ -192,27 +187,13 @@ function IndependentWork({ detail }: StudentCompetencyDetailGridProps) {
             This export uses only this page and the current strand filter. Open older work to copy
             evidence from another page.
           </p>
-          <button
-            type="button"
-            className="rounded-md border border-border px-3 py-1.5 text-sm font-medium"
-            onClick={copyEvidence}
-          >
-            Copy evidence text
-          </button>
-          <p aria-live="polite" className="text-sm">
-            {copyResult?.evidence === evidence ? copyResult.message : ""}
-          </p>
-          <label className="block text-sm font-medium">
-            Common Core evidence text
-            <textarea
-              className="mt-1 block w-full rounded-md border border-border bg-background p-2 font-mono text-sm"
-              rows={4}
-              readOnly
-              spellCheck={false}
-              value={evidence}
-              onFocus={(event) => event.currentTarget.select()}
-            />
-          </label>
+          <EvidenceRows
+            label="Common Core evidence text"
+            value={evidence}
+            rows={4}
+            className="mt-1 block w-full rounded-md border border-border bg-background p-2 font-mono text-sm"
+            copy
+          />
         </details>
       )}
       {visible.length === 0 ? (
