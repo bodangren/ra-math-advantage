@@ -4,7 +4,7 @@ import questions from "../../curriculum/questions.json";
 import reviews from "../../curriculum/checkpoint-review.json";
 import { lessonChecks } from "../../lib/lesson-checks";
 
-it("places twelve checks and keeps the algebraic methods in Lesson 9.5", () => {
+it("places 23 checks and keeps the algebraic methods in Lesson 9.5", () => {
   expect(
     Object.fromEntries(
       Object.entries(lessonChecks).map(([slug, checks]) => [
@@ -13,6 +13,17 @@ it("places twelve checks and keeps the algebraic methods in Lesson 9.5", () => {
       ]),
     ),
   ).toEqual({
+    "module-4-lesson-6": ["Integrated Math 2, Lesson 4.5"],
+    "module-7-lesson-7": ["Integrated Math 2, Lesson 7.7"],
+    "module-9-lesson-7": ["Integrated Math 2, Lesson 9.6"],
+    "module-10-lesson-6": Array(3).fill("Integrated Math 2, Lesson 10.6"),
+    "module-12-lesson-5": [
+      "Integrated Math 2, Lesson 12.5",
+      "Integrated Math 2, Lesson 12.5",
+      "Integrated Math 2, Lesson 12.4",
+      "Integrated Math 2, Lesson 12.5",
+    ],
+    "module-12-lesson-9": ["Integrated Math 2, Lesson 12.9"],
     "module-8-lesson-3": ["Integrated Math 1, Lesson 3.5"],
     "module-9-lesson-1": ["Integrated Math 1, Lesson 6.1"],
     "module-9-lesson-4": ["Integrated Math 1, Lesson 7.1"],
@@ -34,7 +45,7 @@ it("places twelve checks and keeps the algebraic methods in Lesson 9.5", () => {
 
 it("gives a fresh earlier check and a new target without repeating a checkpoint or review", () => {
   const checks = new Set(Object.values(lessonChecks).flat());
-  expect(checks.size).toBe(12);
+  expect(checks.size).toBe(23);
   const prompts = new Set([
     ...Object.values(questions).map((question) => question.prompt),
     ...Object.values(reviews).flatMap((review) => [review.step.prompt, review.retry.prompt]),
@@ -138,5 +149,47 @@ it("uses reverse distribution to factor a quadratic by grouping", () => {
     "4t(2t − 3)",
     "(5a + 3)(a − 2)",
     "(3x − 5)(2x − 1)",
+  ]);
+});
+
+it("distinguishes conditional counts, feasible vertices and whole-number inputs", () => {
+  expect(answers("module-7-lesson-7")).toEqual(["3/5", "2/7", "5/9", "4/7"]);
+  expect(answers("module-9-lesson-7")).toEqual([
+    "(3, 4)",
+    "1 ≤ y ≤ 8 − 2x",
+    "x/2 − 3 < y ≤ 4",
+    "(5, 3)",
+  ]);
+  expect(answers("module-12-lesson-9")).toEqual(["7n − 30", "3x + 9", "2x² − 3x + 2", "6n + 18"]);
+});
+it("checks combining like terms separately from distribution and radical simplification", () => {
+  expect(answers("module-10-lesson-6", 0)).toEqual(["6√3 + 2√5", "5√7", "−3√2", "2√2 − √3"]);
+  expect(answers("module-10-lesson-6", 1)).toEqual(["6 + 3√10", "6√6", "7 − 2√7", "10 − 4√15"]);
+  expect(answers("module-10-lesson-6", 2)).toEqual(["7√2", "−2√3", "9√5", "3√3"]);
+});
+it("separates compensation, both roots, optimization and the vertex", () => {
+  const checks = lessonChecks["module-12-lesson-5"];
+  expect(checks.map((c) => c.step.answer)).toEqual(["16", "25", "−4 and 10", "36"]);
+  expect(checks.map((c) => c.returnTask.answer)).toEqual([
+    "6 m, 36 m²",
+    "−9 and 1",
+    "−3 and 7",
+    "(−5, 2), x = −5",
+  ]);
+});
+
+it("defines the population and random selection for every conditional probability", () => {
+  const c = lessonChecks["module-7-lesson-7"][0];
+  for (const q of [c.entry, c.step, c.retry, c.returnTask]) expect(q.prompt).toContain("at random");
+  expect(c.returnTask.prompt).toContain("30 students");
+});
+
+it("uses the horizontal reference, an eye height and an inverse ratio for depression", () => {
+  const deg = Math.PI / 180;
+  expect(answers("module-4-lesson-6")).toEqual([
+    (1.5 + 24 * Math.tan(35 * deg)).toFixed(1) + " m",
+    (17 * Math.sin(40 * deg)).toFixed(1) + " cm",
+    (Math.atan(7 / 15) / deg).toFixed(1) + "°",
+    (Math.atan((32 - 2) / 42) / deg).toFixed(1) + "°",
   ]);
 });

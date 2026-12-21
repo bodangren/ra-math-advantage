@@ -462,4 +462,373 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
       },
     },
   ],
+  "module-7-lesson-7": [
+    {
+      title: "Find the group that sets the denominator",
+      earlierLesson: "Integrated Math 2, Lesson 7.7",
+      entry: {
+        prompt:
+          "Of 40 people, 20 swim, 18 run and 12 do both. Draw a Venn diagram. Choose one person at random. Given that the person swims, what is the probability that the person runs?",
+        choices: ["3/10", "2/3", "3/5", "1/5"],
+        answer: "3/5",
+        explanation:
+          "Place 12 in both circles, 8 in swimming only and 6 in running only. That leaves 14 outside. Of the 20 swimmers, 12 run. The probability is 12/20 = 3/5.",
+      },
+      step: {
+        prompt:
+          "A group has 14 cyclists and 6 other people. Four cyclists wear blue. Choose one person at random. Given that the person cycles, what is the probability that the person wears blue?",
+        choices: ["2/7", "1/5", "3/7"],
+        answer: "2/7",
+        explanation:
+          "Use only the 14 cyclists. Four of them wear blue. Divide 4 by 14 and simplify to 2/7.",
+      },
+      retry: {
+        prompt:
+          "A box holds 12 red blocks and 8 green blocks. Nine blocks are cubes. Five of those cubes are green. Choose one block at random. Given that the block is a cube, what is the probability that it is green?",
+        choices: ["5/8", "5/9", "1/4"],
+        answer: "5/9",
+        explanation:
+          "The condition leaves nine cubes. Five of them are green. The denominator is 9, even though there are 8 green blocks.",
+      },
+      returnTask: {
+        prompt:
+          "Make a two-way table for a class of 30 students. Of 12 walkers, 8 carry lunch. Of 18 bus riders, 6 carry lunch. Choose one student at random. Given that the student carries lunch, what is the probability that the student walks?",
+        choices: ["2/3", "4/15", "3/7", "4/7"],
+        answer: "4/7",
+        explanation:
+          "The walker row has 8 with lunch and 4 without. The bus row has 6 with lunch and 12 without. Of the 14 who carry lunch, 8 walk. Divide to get 8/14 = 4/7.",
+      },
+    },
+  ],
+  "module-9-lesson-7": [
+    {
+      title: "Graph the boundaries and find the corner",
+      earlierLesson: "Integrated Math 2, Lesson 9.6",
+      entry: {
+        prompt:
+          "Graph x ≥ 0, y ≥ 0, y ≤ 4 and x + y ≤ 7. Which vertex of the feasible region lies off both axes?",
+        choices: ["(4, 3)", "(3, 4)", "(7, 4)", "(4, 4)"],
+        answer: "(3, 4)",
+        explanation:
+          "Draw solid boundaries in the first quadrant. Shade below both upper bounds. The two upper boundaries meet where y = 4 and x + 4 = 7. The vertices are (0, 0), (7, 0), (3, 4) and (0, 4).",
+      },
+      step: {
+        prompt: "Graph 2x + y ≤ 8 and y ≥ 1. What describes the overlap?",
+        choices: ["1 < y < 8 − 2x", "8 − 2x ≤ y ≤ 1", "1 ≤ y ≤ 8 − 2x"],
+        answer: "1 ≤ y ≤ 8 − 2x",
+        explanation:
+          "Solve for y to get y ≤ 8 − 2x. Shade on or below this line and on or above y = 1. Include both boundaries where they meet the other condition.",
+      },
+      retry: {
+        prompt: "Graph x − 2y < 6 and y ≤ 4. What describes the overlap?",
+        choices: ["x/2 − 3 < y ≤ 4", "4 ≤ y < x/2 − 3", "x/2 − 3 ≤ y < 4"],
+        answer: "x/2 − 3 < y ≤ 4",
+        explanation:
+          "Divide −2y < 6 − x by −2 and reverse the inequality. Then y > x/2 − 3. Shade above the dashed line and on or below the solid line y = 4.",
+      },
+      returnTask: {
+        prompt:
+          "Graph x ≥ 0, y ≥ 0, x ≤ 5 and x + 2y ≤ 11. Which feasible vertex lies off both axes?",
+        choices: ["(3, 5)", "(5, 6)", "(5, 3)", "(5, 5.5)"],
+        answer: "(5, 3)",
+        explanation:
+          "Shade the first quadrant to the left of x = 5 and below y = (11 − x)/2. Include all boundaries. At x = 5, the sloping boundary gives y = 3. The other vertices are (0, 0), (5, 0) and (0, 5.5).",
+      },
+    },
+  ],
+  "module-10-lesson-6": [
+    {
+      title: "Combine like radicals after subtraction",
+      earlierLesson: "Integrated Math 2, Lesson 10.6",
+      entry: {
+        prompt: "Simplify (8√3 + 5√5) − (2√3 + 3√5).",
+        choices: ["6√3 + 8√5", "6√3 + 2√5", "8√8"],
+        answer: "6√3 + 2√5",
+        explanation:
+          "Subtract both terms in the second group. The coefficients of √3 give 8 − 2 = 6. The coefficients of √5 give 5 − 3 = 2. Keep the two radicals separate.",
+      },
+      step: {
+        prompt: "Simplify 9√7 − 4√7.",
+        choices: ["5√7", "5", "13√7"],
+        answer: "5√7",
+        explanation:
+          "Both terms have the same radical factor. Subtract the coefficients to get (9 − 4)√7 = 5√7.",
+      },
+      retry: {
+        prompt: "Combine −8√2 + 5√2.",
+        choices: ["−13√2", "3√2", "−3√2"],
+        answer: "−3√2",
+        explanation: "Add the signed coefficients. Since −8 + 5 = −3, the result is −3√2.",
+      },
+      returnTask: {
+        prompt: "Simplify (5√2 − 4√3) − (3√2 − 3√3).",
+        choices: ["2√2 − 7√3", "8√2 − √3", "2√2 + √3", "2√2 − √3"],
+        answer: "2√2 − √3",
+        explanation:
+          "Change both signs in the second group. The coefficients are 5 − 3 = 2 and −4 + 3 = −1. This gives 2√2 − √3.",
+      },
+    },
+    {
+      title: "Distribute a radical across two terms",
+      earlierLesson: "Integrated Math 2, Lesson 10.6",
+      entry: {
+        prompt: "Simplify 3√2(√2 + √5).",
+        choices: ["6 + √5", "3√14", "6 + 3√10"],
+        answer: "6 + 3√10",
+        explanation:
+          "Multiply both terms by 3√2. The first product is 3 × 2 = 6. The second is 3√10.",
+      },
+      step: {
+        prompt: "Multiply 2√3 by 3√2.",
+        choices: ["5√5", "6√6", "6√5"],
+        answer: "6√6",
+        explanation:
+          "The coefficients give 2 × 3 = 6. For the radical factor, multiply 3 by 2 inside the square root.",
+      },
+      retry: {
+        prompt: "Expand √7(√7 − 2).",
+        choices: ["7 − 2√7", "7 − 2", "√7 − 2√7"],
+        answer: "7 − 2√7",
+        explanation: "The product √7 × √7 is 7. Multiply −2 by √7 as well to get −2√7.",
+      },
+      returnTask: {
+        prompt: "Simplify 2√5(√5 − 2√3).",
+        choices: ["10 − 2√3", "10 − 4√15", "5 − 4√15", "10 + 4√15"],
+        answer: "10 − 4√15",
+        explanation:
+          "The first product is 2 × 5 = 10. The second product is −4√15 because the coefficients multiply to −4 and 5 × 3 = 15.",
+      },
+    },
+    {
+      title: "Simplify each radical before combining terms",
+      earlierLesson: "Integrated Math 2, Lesson 10.6",
+      entry: {
+        prompt: "Simplify √50 + √8.",
+        choices: ["√58", "7√2", "3√2"],
+        answer: "7√2",
+        explanation:
+          "Factor out perfect squares. Use √50 = 5√2 and √8 = 2√2. Add the coefficients to get 7√2.",
+      },
+      step: {
+        prompt: "Simplify 4√3 − 6√3.",
+        choices: ["2√3", "−2", "−2√3"],
+        answer: "−2√3",
+        explanation: "Keep the common factor √3. The difference of the coefficients is 4 − 6 = −2.",
+      },
+      retry: {
+        prompt: "What is 2√5 + 7√5?",
+        choices: ["9√5", "9√10", "14√5"],
+        answer: "9√5",
+        explanation: "Factor out √5. Add 2 and 7 to obtain the coefficient 9.",
+      },
+      returnTask: {
+        prompt: "Simplify √75 − √12.",
+        choices: ["√63", "7√3", "3√3"],
+        answer: "3√3",
+        explanation:
+          "Since 75 = 25 × 3 and 12 = 4 × 3, the expression is 5√3 − 2√3. Subtract to get 3√3.",
+      },
+    },
+  ],
+  "module-12-lesson-5": [
+    {
+      title: "Find a maximum by completing the square",
+      earlierLesson: "Integrated Math 2, Lesson 12.5",
+      entry: {
+        prompt:
+          "The height of a ball in meters is h(t) = −5t² + 20t + 1 for time t in seconds during flight. Complete the square. When does the ball reach its greatest height and what is that height?",
+        choices: ["2 s, 21 m", "4 s, 1 m", "2 s, 5 m", "−2 s, 21 m"],
+        answer: "2 s, 21 m",
+        explanation:
+          "Factor −5 from the variable terms. Write t² − 4t = (t − 2)² − 4. Then h(t) = −5(t − 2)² + 21. The square is zero at 2 seconds, so the maximum is 21 meters.",
+      },
+      step: {
+        prompt: "Which constant completes t² − 8t + c as a perfect square?",
+        choices: ["−4", "4", "16"],
+        answer: "16",
+        explanation: "Half of −8 is −4. Its square is 16. The complete square is (t − 4)².",
+      },
+      retry: {
+        prompt: "Which constant must you add to x² + 14x to make a perfect square?",
+        choices: ["7", "49", "196"],
+        answer: "49",
+        explanation: "Half of 14 is 7. Square 7 to obtain 49. The trinomial equals (x + 7)².",
+      },
+      returnTask: {
+        prompt:
+          "A rectangle has perimeter 24 m. Let its width be w meters. Complete the square in the area formula. Which width gives the greatest area and what is that area?",
+        choices: ["12 m, 144 m²", "6 m, 36 m²", "4 m, 32 m²", "6 m, 72 m²"],
+        answer: "6 m, 36 m²",
+        explanation:
+          "The length is 12 − w and 0 < w < 12. The area is −w² + 12w = −(w − 6)² + 36. The maximum is 36 m² when w = 6.",
+      },
+    },
+    {
+      title: "Add the same constant on both sides",
+      earlierLesson: "Integrated Math 2, Lesson 12.5",
+      entry: {
+        prompt: "Complete the square to solve x² − 8x = 9. Which pair gives all solutions?",
+        choices: ["1 and 7", "−9 and 1", "−1 and 9"],
+        answer: "−1 and 9",
+        explanation:
+          "Add 16 to both sides to get (x − 4)² = 25. Then x − 4 = ±5, so x = −1 or x = 9.",
+      },
+      step: {
+        prompt: "What number must you add to both sides of x² + 10x = 6 to complete the square?",
+        choices: ["25", "5", "100"],
+        answer: "25",
+        explanation:
+          "Half of 10 is 5. Its square is 25. Add 25 on both sides to get (x + 5)² = 31.",
+      },
+      retry: {
+        prompt: "For t² − 12t = 4, what is the new right side after you complete the square?",
+        choices: ["10", "36", "40"],
+        answer: "40",
+        explanation: "Half of −12 is −6. Add 36 to both sides. The equation becomes (t − 6)² = 40.",
+      },
+      returnTask: {
+        prompt: "Complete the square to solve x² + 8x = 9. What are both roots?",
+        choices: ["−1 and 9", "−9 and 1", "−7 and −1"],
+        answer: "−9 and 1",
+        explanation:
+          "Add 16 to both sides. Then (x + 4)² = 25 and x + 4 = ±5. Subtract 4 to obtain −9 and 1.",
+      },
+    },
+    {
+      title: "Keep both signs after completing the square",
+      earlierLesson: "Integrated Math 2, Lesson 12.4",
+      entry: {
+        prompt: "Complete the square in x² + 6x = 7. What is the full solution set?",
+        choices: ["1 only", "−7 and 1", "−1 and 7", "−7 only"],
+        answer: "−7 and 1",
+        explanation:
+          "Add 9 to obtain (x + 3)² = 16. Both 4 and −4 have square 16. Subtract 3 from each value to get 1 and −7.",
+      },
+      step: {
+        prompt: "Find all real solutions of (x − 3)² = 49.",
+        choices: ["10 only", "−10 and 4", "−4 and 10"],
+        answer: "−4 and 10",
+        explanation:
+          "Use x − 3 = 7 or x − 3 = −7. Add 3 to each value. The two solutions are 10 and −4.",
+      },
+      retry: {
+        prompt: "Find all real solutions of (y + 2)² = 36.",
+        choices: ["−8 and 4", "4 only", "−4 and 8"],
+        answer: "−8 and 4",
+        explanation:
+          "The numbers 6 and −6 both give 36 when squared. Subtract 2 from each to get 4 and −8.",
+      },
+      returnTask: {
+        prompt: "Use completing the square to solve z² − 4z = 21. Which list is complete?",
+        choices: ["7 only", "−7 and 3", "−3 only", "−3 and 7"],
+        answer: "−3 and 7",
+        explanation: "Add 4 to get (z − 2)² = 25. Use z − 2 = ±5. Add 2 to get 7 and −3.",
+      },
+    },
+    {
+      title: "Find the vertex and axis by completing the square",
+      earlierLesson: "Integrated Math 2, Lesson 12.5",
+      entry: {
+        prompt:
+          "Complete the square for y = x² − 6x + 13. What are the vertex and axis of symmetry?",
+        choices: ["(3, 4), x = 3", "(−3, 4), x = −3", "(3, 13), x = 3"],
+        answer: "(3, 4), x = 3",
+        explanation:
+          "Write y = (x − 3)² − 9 + 13 = (x − 3)² + 4. At x = 3, the square is zero. The vertex is (3, 4) and the axis is x = 3.",
+      },
+      step: {
+        prompt: "What constant makes x² − 12x + c a perfect square?",
+        choices: ["−6", "36", "144"],
+        answer: "36",
+        explanation: "Divide −12 by 2 and square the result. The constant is (−6)² = 36.",
+      },
+      retry: {
+        prompt: "Which expression equals x² + 16x?",
+        choices: ["(x + 8)² + 64", "(x + 8)² − 8", "(x + 8)² − 64"],
+        answer: "(x + 8)² − 64",
+        explanation: "Squaring x + 8 adds 64 to x² + 16x. Subtract 64 to preserve the expression.",
+      },
+      returnTask: {
+        prompt:
+          "Complete the square for y = x² + 10x + 27. Which pair gives the vertex and the axis?",
+        choices: ["(5, 2), x = 5", "(−5, 2), x = −5", "(−5, 52), x = −5"],
+        answer: "(−5, 2), x = −5",
+        explanation:
+          "Write y = (x + 5)² − 25 + 27 = (x + 5)² + 2. The square is zero at x = −5. The vertex is (−5, 2) and the axis is x = −5.",
+      },
+    },
+  ],
+  "module-12-lesson-9": [
+    {
+      title: "Choose a sum or a difference for a model",
+      earlierLesson: "Integrated Math 2, Lesson 12.9",
+      entry: {
+        prompt:
+          "A club sells n tickets at $11 each. Costs are $30 plus $4 per ticket. For whole numbers n from 0 to 80, which rule gives profit in dollars?",
+        choices: ["15n + 30", "7n + 30", "7n − 30", "11n − 30"],
+        answer: "7n − 30",
+        explanation:
+          "Revenue is 11n. Subtract the entire cost, 4n + 30. Profit is 11n − (4n + 30) = 7n − 30. Only whole ticket counts from 0 to 80 apply.",
+      },
+      step: {
+        prompt: "If f(x) = 8x + 2 and g(x) = 5x − 7, what is (f − g)(x)?",
+        choices: ["3x + 9", "3x − 5", "13x − 5"],
+        answer: "3x + 9",
+        explanation: "Subtract both terms of g. The result is 8x + 2 − 5x + 7 = 3x + 9.",
+      },
+      retry: {
+        prompt: "If u(x) = 2x² + x − 1 and v(x) = 3 − 4x, what is (u + v)(x)?",
+        choices: ["2x² + 5x − 4", "2x² − 3x + 2", "−x² + 2"],
+        answer: "2x² − 3x + 2",
+        explanation:
+          "Add the rules at the same input. Combine x − 4x = −3x and −1 + 3 = 2. Keep the quadratic term.",
+      },
+      returnTask: {
+        prompt:
+          "For n kits, materials cost 4n + 10 dollars and shipping costs 2n + 8 dollars. Orders contain 1 to 25 whole kits. Which rule gives the total cost in dollars?",
+        choices: ["2n + 2", "6n + 10", "8n + 42", "6n + 18"],
+        answer: "6n + 18",
+        explanation:
+          "Use the same number of kits for both costs. Add 4n + 10 and 2n + 8 to get 6n + 18 for whole n from 1 to 25.",
+      },
+    },
+  ],
+  "module-4-lesson-6": [
+    {
+      title: "Use a horizontal line to measure elevation and depression",
+      earlierLesson: "Integrated Math 2, Lesson 4.5",
+      entry: {
+        prompt:
+          "A student stands 24 m from a vertical pole on level ground. The student’s eyes are 1.5 m above the ground. The angle of elevation to the top is 35°. Sketch the sight line. How tall is the pole to the nearest tenth of a meter?",
+        choices: ["16.8 m", "18.3 m", "15.3 m", "35.8 m"],
+        answer: "18.3 m",
+        explanation:
+          "Draw a horizontal line at eye level. The rise above that line is 24 tan(35°), about 16.8 m. Add the eye height of 1.5 m. The pole is about 18.3 m tall.",
+      },
+      step: {
+        prompt:
+          "A right triangle has a hypotenuse of 17 cm. Find the length of the side opposite the 40° angle to the nearest tenth of a centimeter.",
+        choices: ["13.0 cm", "14.3 cm", "10.9 cm"],
+        answer: "10.9 cm",
+        explanation:
+          "Sine is the opposite length divided by the hypotenuse. Multiply 17 by sin(40°) to get about 10.9 cm.",
+      },
+      retry: {
+        prompt:
+          "The opposite and adjacent legs for an acute angle are 7 cm and 15 cm. Find the angle to the nearest tenth of a degree.",
+        choices: ["25.0°", "65.0°", "27.8°"],
+        answer: "25.0°",
+        explanation:
+          "Divide the opposite length by the adjacent length. Use inverse tangent in degree mode. The angle is arctan(7/15), about 25.0°.",
+      },
+      returnTask: {
+        prompt:
+          "A camera 32 m above level ground points at a marker 2 m above the same ground. Their horizontal separation is 42 m. Draw the horizontal through the camera. Find the angle of depression to the nearest tenth of a degree.",
+        choices: ["37.3°", "54.5°", "35.5°", "45.6°"],
+        answer: "35.5°",
+        explanation:
+          "Measure down from the horizontal. The drop is 32 − 2 = 30 m. The adjacent leg is 42 m. Use arctan(30/42) to get about 35.5°.",
+      },
+    },
+  ],
 };
