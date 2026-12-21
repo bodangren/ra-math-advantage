@@ -63472,6 +63472,149 @@
       };
     }
 
+    function im2ReviewPanel() {
+      const form = $("#im2-review form");
+      const message = $("#im2-message");
+      const list = $("#im2-list");
+      const clear = () => {
+        message.textContent = "";
+        list.replaceChildren();
+      };
+      form.oninput = clear;
+      form.onreset = clear;
+      form.onsubmit = (event) => {
+        event.preventDefault();
+        clear();
+        const before = $("#im2-earlier").value;
+        const after = $("#im2-current").value;
+        if (!validDate(before) || !validDate(after) || before >= after) {
+          message.textContent = "The earlier date must precede the current date.";
+          return;
+        }
+        const earlierEnd = Date.parse(before) + 86400000;
+        const currentEnd = Date.parse(after) + 86400000;
+        const lessons = new Map();
+        for (const lesson of db.lessons) {
+          const [course, unit, number] = lesson.Lesson.split(".");
+          if (course === "IM2") lessons.set("module-" + unit + "-lesson-" + number, lesson);
+        }
+        const seen = new Map();
+        const byLesson = new Map();
+        let duplicates = 0,
+          ignored = 0;
+        for (const [index, line] of $("#im2-evidence").value.split(/\r?\n/).entries()) {
+          if (!line.trim()) continue;
+          const cells = line.split("\t");
+          const [course, at, slug, ordinal, score] = cells;
+          const time = Date.parse(at);
+          const lesson = lessons.get(slug);
+          if (
+            cells.length !== 5 ||
+            course !== "IM2" ||
+            !lesson ||
+            !Number.isFinite(time) ||
+            time < 0 ||
+            new Date(time).toISOString() !== at ||
+            !/^[1-9]\d*$/.test(ordinal) ||
+            !Number.isSafeInteger(Number(ordinal)) ||
+            !["0", "1"].includes(score)
+          ) {
+            message.textContent =
+              "Check row " + (index + 1) + ". Use five fields from the IM2 teacher view.";
+            return;
+          }
+          // Attempt numbers can restart when the assignment changes.
+          const key = [slug, at, ordinal].join("|");
+          if (seen.has(key)) {
+            if (seen.get(key) !== score) {
+              message.textContent = "Conflicting checkpoint score on row " + (index + 1) + ".";
+              return;
+            }
+            duplicates++;
+            continue;
+          }
+          seen.set(key, score);
+          if (time >= currentEnd) {
+            ignored++;
+            continue;
+          }
+          if (!byLesson.has(lesson)) byLesson.set(lesson, []);
+          byLesson.get(lesson).push({ at, time, ordinal, score });
+        }
+        if (!seen.size) {
+          message.textContent = "Paste at least one IM2 checkpoint row.";
+          return;
+        }
+        const count = seen.size - ignored;
+        message.textContent =
+          count +
+          (count === 1 ? " attempt" : " attempts") +
+          " · " +
+          duplicates +
+          (duplicates === 1 ? " duplicate" : " duplicates") +
+          " skipped · " +
+          ignored +
+          " after the current cutoff.";
+        for (const [lesson, attempts] of byLesson) {
+          attempts.sort((a, b) => a.time - b.time || a.ordinal - b.ordinal);
+          const last = attempts.at(-1);
+          const codes = new Set(
+            [lesson["Direct high school codes"], lesson["Component high school codes"]].flatMap(
+              (value) => value.split(" | ").filter(Boolean),
+            ),
+          );
+          const targets =
+            last.time >= earlierEnd && last.score === "0"
+              ? lesson["Skill rows"]
+                  .split(" | ")
+                  .map(Number)
+                  .filter((id) => checkLinks.some(([, to]) => to === id))
+              : [];
+          const article = document.createElement("article");
+          article.className = "panel";
+          article.innerHTML =
+            "<h4>" +
+            esc(lesson.Lesson.replace(".", " ") + " · " + lesson.Topic) +
+            "</h4><ul>" +
+            attempts
+              .map(
+                ({ at, time, ordinal, score }) =>
+                  "<li>" +
+                  (time < earlierEnd ? "Earlier" : "Current") +
+                  " · " +
+                  esc(at) +
+                  " · Attempt " +
+                  ordinal +
+                  " · " +
+                  score +
+                  "/1</li>",
+              )
+              .join("") +
+            "</ul>" +
+            (codes.size
+              ? '<p class="small">Common Core links for skills in this lesson · ' +
+                esc([...codes].join(" · ")) +
+                "</p>"
+              : "") +
+            (targets.length
+              ? "<p>The latest checkpoint has an error. Compare the work with these lesson skills. Open only a worksheet that matches the method.</p><ul>" +
+                targets
+                  .map(
+                    (id) =>
+                      '<li><a target="_blank" rel="noopener noreferrer" href="#prerequisites-' +
+                      id +
+                      '">' +
+                      esc(db.skills[id - 1].Skill) +
+                      "</a></li>",
+                  )
+                  .join("") +
+                "</ul>"
+              : "");
+          list.append(article);
+        }
+      };
+    }
+
     function im3ReviewPanel(summarize, clearReviewed) {
       const panel = document.querySelector("#im3-review");
       const find = (selector) => panel.querySelector(selector);
@@ -63698,6 +63841,22 @@
             </section>
           </details>
         </div>
+        <details id="im2-review">
+          <summary>Review IM2 checkpoints</summary>
+          <section class="panel">
+            <p>Paste all relevant pages for one student in one class. Omit names. Use Coordinated Universal Time (UTC). Each period includes its end date. The current period starts the day after the earlier date.</p>
+            <p>Check the original question and the student's method. The codes describe skills in the lesson. A checkpoint alone cannot establish mastery or a missing prerequisite. Use separate independent work for the standard decisions above.</p>
+            <form>
+              <p><label>Earlier IM2 cutoff (UTC) <input type="date" id="im2-earlier"></label></p>
+              <p><label>Current IM2 cutoff (UTC) <input type="date" id="im2-current"></label></p>
+              <label>IM2 checkpoint rows<textarea id="im2-evidence" rows="5" spellcheck="false" autocomplete="off"></textarea></label>
+              <button type="submit" class="dark">Review checkpoints</button>
+              <button type="reset">Clear IM2 review</button>
+            </form>
+            <p id="im2-message" role="status"></p>
+            <div id="im2-list"></div>
+          </section>
+        </details>
         <details id="im3-review">
           <summary>Review IM3 work</summary>
           <section class="panel">
@@ -63741,6 +63900,7 @@
         clear();
       };
       $("#progress").onclick = () => summarize(box.value, "manual");
+      im2ReviewPanel();
       im3ReviewPanel(summarize, () => {
         if (summarySource === "reviewed") clear();
       });

@@ -1,4 +1,5 @@
 import { LessonStandards } from "@/components/lesson/LessonStandards";
+import questions from "@/curriculum/questions.json";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
@@ -31,15 +32,69 @@ export default async function StudentEvidence({
     studentId: id as Id<"profiles">,
     cursor: query.cursor,
   });
+  const submissions = evidence.submissions.map((row) => {
+    const date = new Date(row.submittedAt);
+    const time =
+      Number.isSafeInteger(row.submittedAt) && row.submittedAt >= 0 && date.getUTCFullYear() <= 9999
+        ? date.toISOString()
+        : null;
+    return { ...row, time };
+  });
+  const rows = submissions.flatMap(
+    ({ checkpoint, earlierWork, unverifiedCheckpoint, score, maxScore, time }) => {
+      if (
+        !checkpoint ||
+        earlierWork ||
+        unverifiedCheckpoint ||
+        !time ||
+        maxScore !== 1 ||
+        (score !== 0 && score !== 1)
+      )
+        return [];
+      const { lessonSlug, attemptNumber } = checkpoint;
+      if (
+        typeof lessonSlug !== "string" ||
+        !Object.hasOwn(questions, lessonSlug) ||
+        !Number.isSafeInteger(attemptNumber) ||
+        attemptNumber < 1
+      )
+        return [];
+      return [["IM2", time, lessonSlug, attemptNumber, score].join("\t")];
+    },
+  );
   return (
     <div className="max-w-4xl mx-auto px-6 py-12">
       <Link href={`/teacher/classes/${query.classId}`}>Class</Link>
       <h1 className="text-3xl font-display my-6">{evidence.name}: saved answers</h1>
-      {evidence.submissions.length === 0 ? (
+      {rows.length > 0 && (
+        <section className="card-surface mb-6 space-y-2 p-5">
+          <h2 className="text-xl">Copy IM2 checkpoints</h2>
+          <p>
+            Select and copy the rows on each relevant page for one student in one class. Use Older
+            answers to find more pages. Dates use Coordinated Universal Time (UTC).
+          </p>
+          <p>
+            In the high school report, open Student progress by strand. Select Review IM2
+            checkpoints. Paste the rows together. Common Core references describe the lesson. A
+            checkpoint score does not show mastery of a standard.
+          </p>
+          <label className="block">
+            IM2 checkpoint rows
+            <textarea
+              className="input-field block w-full select-all font-mono text-sm"
+              readOnly
+              spellCheck={false}
+              rows={Math.min(rows.length, 5)}
+              value={rows.join("\n")}
+            />
+          </label>
+        </section>
+      )}
+      {submissions.length === 0 ? (
         <p>No saved answers on this page.</p>
       ) : (
         <ul className="space-y-6">
-          {evidence.submissions.map((s) => (
+          {submissions.map((s) => (
             <li key={s.id} className="card-surface p-5">
               <h2 className="text-xl">{s.activity}</h2>
               {s.earlierWork && (
@@ -129,9 +184,11 @@ export default async function StudentEvidence({
                   {s.independent.usedHelp && <p>The student used help.</p>}
                 </>
               )}
-              <time dateTime={new Date(s.submittedAt).toISOString()}>
-                {new Date(s.submittedAt).toISOString()}
-              </time>
+              {s.time ? (
+                <time dateTime={s.time}>{s.time}</time>
+              ) : (
+                <p>Submission date unavailable.</p>
+              )}
               {s.canRecordExposure && (
                 <PerpendicularBisectorExposureForm
                   classId={classId}

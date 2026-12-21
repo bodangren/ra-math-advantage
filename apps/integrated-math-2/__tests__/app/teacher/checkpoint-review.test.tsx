@@ -284,6 +284,81 @@ it("keeps each optional answer and its help with the missed checkpoint", async (
   expect(screen.queryByText(/earned independent credit/)).toBeNull();
 });
 
+it("copies only dated, verified checkpoint results for one student and class", async () => {
+  const checkpoint = {
+    lessonSlug: "module-1-lesson-1",
+    attemptNumber: 1,
+    retry: false,
+    standards: [{ code: "G-CO.C.9", isPrimary: true }],
+  };
+  const row = {
+    activity: "Private title",
+    prompt: "Private question",
+    answer: "Private response",
+    feedback: "Private feedback",
+    submittedAt: Date.parse("2026-12-07T16:30:45.001Z"),
+    score: 0,
+    maxScore: 1,
+    checkpoint,
+  };
+  fetchInternalQuery.mockResolvedValueOnce({
+    name: "Private name",
+    submissions: [
+      { ...row, score: 1, checkpoint: { ...checkpoint, retry: true, attemptNumber: 2 } },
+      row,
+      { ...row, earlierWork: true },
+      { ...row, unverifiedCheckpoint: true },
+      { ...row, checkpoint: undefined },
+      { ...row, checkpoint: { ...checkpoint, lessonSlug: "module-99-lesson-1" } },
+      { ...row, checkpoint: { ...checkpoint, lessonSlug: "module-1-lesson-1\tPrivate" } },
+      { ...row, checkpoint: { ...checkpoint, attemptNumber: 0 } },
+      { ...row, checkpoint: { ...checkpoint, attemptNumber: 1.5 } },
+      { ...row, maxScore: 2 },
+      { ...row, score: 0.5 },
+      { ...row, submittedAt: -1 },
+      { ...row, submittedAt: Number.MAX_SAFE_INTEGER },
+    ].map((entry, index) => ({ ...entry, id: "private-" + index })),
+    nextCursor: "older",
+  });
+  render(
+    await StudentEvidence({
+      params: Promise.resolve({ id: "student" }),
+      searchParams: Promise.resolve({ classId: "class" }),
+    }),
+  );
+  const rows = screen.getByRole("textbox", { name: "IM2 checkpoint rows" });
+  expect(rows).toHaveAttribute("readonly");
+  expect(rows).toHaveValue(
+    "IM2\t2026-12-07T16:30:45.001Z\tmodule-1-lesson-1\t2\t1\n" +
+      "IM2\t2026-12-07T16:30:45.001Z\tmodule-1-lesson-1\t1\t0",
+  );
+  expect(screen.getByText(/Student progress by strand/)).toHaveTextContent(
+    /Review IM2 checkpoints/,
+  );
+  expect(screen.getByRole("link", { name: "Older answers" })).toBeVisible();
+});
+
+it("keeps pagination when the current page has no answers for this class", async () => {
+  fetchInternalQuery.mockResolvedValueOnce({ name: "Student", submissions: [], nextCursor: "a/b" });
+  render(
+    await StudentEvidence({
+      params: Promise.resolve({ id: "student" }),
+      searchParams: Promise.resolve({ classId: "class", cursor: "before" }),
+    }),
+  );
+  expect(fetchInternalQuery).toHaveBeenCalledWith("evidence", {
+    teacherId: "teacher",
+    studentId: "student",
+    classId: "class",
+    cursor: "before",
+  });
+  expect(screen.queryByRole("textbox")).toBeNull();
+  expect(screen.getByRole("link", { name: "Older answers" })).toHaveAttribute(
+    "href",
+    "/teacher/students/student?classId=class&cursor=a%2Fb",
+  );
+});
+
 it("labels a historical checkpoint without counting it as work for the current assignment", async () => {
   const checkpoint = { standards: [], retry: false };
   const row = {

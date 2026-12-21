@@ -59,6 +59,8 @@ export const getStudentEvidence = internalQuery({
         unverifiedCheckpoint: v.optional(v.literal(true)),
         checkpoint: v.optional(
           v.object({
+            lessonSlug: v.string(),
+            attemptNumber: v.number(),
             standards: lessonStandardList,
             retry: v.boolean(),
             guidance: v.optional(v.string()),
@@ -182,6 +184,8 @@ export const getStudentEvidence = internalQuery({
               const practice =
                 inClass && row.score === 0 ? checkpointPractice(guide, row)?.results : undefined;
               detail = {
+                lessonSlug: lesson.slug,
+                attemptNumber: row.submissionData.attemptNumber,
                 standards: await lessonStandards(ctx, version._id),
                 retry: row.submissionData.attemptNumber > 1,
                 ...(row.score === 0

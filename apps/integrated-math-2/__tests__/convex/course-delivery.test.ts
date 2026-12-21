@@ -315,13 +315,15 @@ it.each([
       answer: String(answer),
       score: 1,
       feedback: expect.stringContaining(explanation),
-      checkpoint: { retry: true },
+      checkpoint: { lessonSlug: slug, attemptNumber: 2, retry: true },
     });
     expect(attempts[index * 2 + 1]).toMatchObject({
       prompt,
       answer: String(answer + 1),
       score: 0,
       checkpoint: {
+        lessonSlug: slug,
+        attemptNumber: 1,
         retry: false,
         guidance: guide.teacher,
         practice: [
