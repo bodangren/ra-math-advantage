@@ -5,6 +5,7 @@ import {
   getTransferPractice,
   submitTransferPractice,
   getTeacherData,
+  getTeacherPractice,
   getLesson,
 } from "@/convex/course";
 import { transferTask } from "@/convex/transferPractice";
@@ -27,11 +28,17 @@ function setup() {
   const read = (row: number, learnerId = "student") => run(getTransferPractice, { row, learnerId });
   const submit = (row: number, attempt: number, answers: Record<string, string>) =>
     run(submitTransferPractice, { row, learnerId: "student", attempt, answers });
-  return { rows, run, seed, read, submit };
+  const history = (cursor: string | null = null, numItems = 10) =>
+    run(getTeacherPractice, {
+      teacherId: "teacher",
+      learnerId: "student",
+      paginationOpts: { cursor, numItems },
+    });
+  return { rows, run, seed, read, submit, history };
 }
 
 it("provisions a separate family per exact dashboard skill and grades all forms on the server", async () => {
-  const { rows, seed, run, read, submit } = setup();
+  const { rows, seed, run, read, submit, history } = setup();
   expect(await read(856)).toBeNull();
   expect(await seed()).toBe(18);
   expect(await seed()).toBe(0);
@@ -80,6 +87,32 @@ it("provisions a separate family per exact dashboard skill and grades all forms 
   expect(covered).toEqual(new Set(nodes));
   expect(ids.size).toBe(18);
   expect(rows.activity_submissions).toHaveLength(216);
+  const expected = rows.activity_submissions!.map((s) => {
+    const activity = rows.activities!.find((a) => a._id === s.activityId)!;
+    return {
+      title: activity.displayName,
+      row: activity.props.row,
+      submittedAt: s.submittedAt,
+      attempt: s.attemptOrdinal,
+      score: s.score,
+      maxScore: s.maxScore,
+      missed: [],
+    };
+  });
+  const actual = [];
+  let cursor: string | null = null;
+  for (let i = 0; i < 5; i++) {
+    const result = await history(cursor, 50);
+    expect(result).toMatchObject({
+      name: "student",
+      username: "student",
+      invalid: 0,
+      isDone: i === 4,
+    });
+    actual.push(...result.page);
+    cursor = result.continueCursor;
+  }
+  expect(actual).toEqual(expected.reverse());
   expect(rows.learning_evidence).toEqual([]);
   expect(rows.srs_cards).toEqual([]);
 });
@@ -216,4 +249,118 @@ it("clears earlier help after success without changing the original multi-part r
       (s: { transferReview: { missed: string[] } }) => s.transferReview.missed,
     ),
   ).toEqual([[], ["degree", "left"]]);
+});
+
+it("keeps the practice cursor through unrelated attempts and excludes other learners and answer text", async () => {
+  const { rows, seed, submit, history } = setup();
+  await seed();
+  const parts = transferTask(874, 1).parts;
+  const answers = Object.fromEntries(parts.map((p) => [p.id, String(p.answer)]));
+  const result = await submit(874, 1, { ...answers, degree: "100", left: "0" });
+  const all = rows.activity_submissions!;
+  const saved = all[0]!;
+  all.push({ userId: "student", stableActivityId: "unrelated" });
+  all.push({ ...saved, userId: "other" });
+  const first = await history(null, 1);
+  expect(first).toMatchObject({ page: [], isDone: false, invalid: 0 });
+  const last = await history(first.continueCursor, 1);
+  expect(last).toMatchObject({ isDone: true, invalid: 0 });
+  expect(last.page).toEqual([
+    {
+      title: rows.activities!.find((a) => a._id === saved.activityId)!.displayName,
+      row: 874,
+      attempt: 1,
+      submittedAt: saved.submittedAt,
+      score: result.score,
+      maxScore: result.maxScore,
+      missed: ["degree", "left"],
+    },
+  ]);
+});
+
+it("applies the same teacher and roster checks on each page of skill practice", async () => {
+  const { history, rows, run } = setup();
+  await expect(history(null, 51)).rejects.toThrow("Invalid page");
+  await expect(history(null, 0)).rejects.toThrow("Invalid page");
+  await expect(
+    run(getTeacherPractice, {
+      teacherId: "student",
+      learnerId: "student",
+      paginationOpts: { cursor: null, numItems: 10 },
+    }),
+  ).rejects.toThrow();
+  await expect(
+    run(getTeacherPractice, {
+      teacherId: "teacher",
+      learnerId: "student",
+      paginationOpts: { cursor: null, numItems: 10, endCursor: "1" },
+    }),
+  ).rejects.toThrow("Invalid page");
+  rows.profiles![1]!.organizationId = "other";
+  await expect(history()).rejects.toThrow("Forbidden");
+  rows.profiles![1]!.organizationId = "org";
+  rows.classes![0]!.archived = true;
+  await expect(history()).rejects.toThrow("Forbidden");
+  rows.classes![0]!.archived = false;
+  rows.auth_credentials![0]!.isActive = false;
+  await expect(history()).rejects.toThrow("Forbidden");
+  rows.auth_credentials![0]!.isActive = true;
+  rows.class_enrollments![0]!.status = "inactive";
+  await expect(history("1")).rejects.toThrow("Forbidden");
+});
+
+it("rechecks the question and the recorded marks before including an attempt in the report", async () => {
+  const { history, seed, submit, rows } = setup();
+  await seed();
+  const q = transferTask(858, 1);
+  const answers = Object.fromEntries(q.parts.map((p) => [p.id, String(p.answer)]));
+  answers[q.parts[0].id] = "12 / 2";
+  await submit(858, 1, answers);
+  const saved = rows.activity_submissions![0]!;
+  const { submissionData: data } = saved;
+  const badAnswers = { ...answers, [q.parts[0].id]: "6.0000000000000001" };
+  const forgedParts = structuredClone(data.parts);
+  forgedParts[0].rawAnswer = badAnswers[q.parts[0].id];
+  const otherParts = structuredClone(data.parts);
+  otherParts[0].isCorrect = false;
+  otherParts[0].score = 0;
+  const changes = [
+    { stableActivityId: undefined },
+    { stableActivityId: "unknown.transfer.v1" },
+    { activityId: "guided-activity" },
+    { attemptOrdinal: 0 },
+    { attemptOrdinal: 2 },
+    { submittedAt: NaN },
+    { submittedAt: 0 },
+    { submittedAt: Number.MAX_SAFE_INTEGER },
+    { gradedAt: undefined },
+    { createdAt: 0 },
+    { gradedBy: "teacher" },
+    { updatedAt: 0 },
+    { alternate: true },
+    { score: 0 },
+    { maxScore: 0 },
+    { submissionData: null },
+    { submissionData: { ...data, answers: null } },
+    { submissionData: { ...data, activityId: "unrelated" } },
+    { submissionData: { ...data, mode: "guided_practice" } },
+    { submissionData: { ...data, status: "draft" } },
+    { submissionData: { ...data, submittedAt: "invalid" } },
+    { submissionData: { ...data, contractVersion: "other" } },
+    { submissionData: { ...data, parts: [] } },
+    { submissionData: { ...data, answers: badAnswers, parts: forgedParts } },
+    { submissionData: { ...data, parts: otherParts }, score: q.parts.length - 1 },
+  ];
+  for (const change of changes) {
+    rows.activity_submissions![0] = { ...saved, ...change };
+    expect(await history(), JSON.stringify(change)).toMatchObject({ page: [], invalid: 1 });
+  }
+  rows.activity_submissions![0] = saved;
+  expect((await history()).page).toHaveLength(1);
+  const activity = rows.activities!.find((a) => a._id === saved.activityId)!;
+  rows.activities!.push({ ...activity, _id: "duplicate" });
+  await expect(history()).resolves.toMatchObject({ page: [], invalid: 1 });
+  rows.activities!.pop();
+  activity.props.row = 874;
+  expect(await history()).toMatchObject({ page: [], invalid: 1 });
 });

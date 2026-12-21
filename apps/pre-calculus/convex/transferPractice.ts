@@ -37,10 +37,11 @@ function expected(skill: Skill) {
 }
 
 async function activity(ctx: QueryCtx, skill: Skill) {
-  const row = await ctx.db
+  const [row, duplicate] = await ctx.db
     .query("activities")
     .withIndex("by_stable_activity_id", (q) => q.eq("stableActivityId", stableId(skill)))
-    .unique();
+    .take(2);
+  if (duplicate) return false;
   if (!row) return null;
   const fields = expected(skill);
   return row.componentKey === componentKey &&
@@ -191,6 +192,88 @@ function exactAmount(text: string, expected: number) {
   return a * d * y === b * c * x;
 }
 
+function gradeTransfer(
+  skill: Skill,
+  attempt: number,
+  answers: Record<string, string>,
+  now: number,
+) {
+  const question = transferTask(skill.row, attempt);
+  if (Object.keys(answers).length !== question.parts.length) return null;
+  const parts = [];
+  const missed: string[] = [];
+  for (const part of question.parts) {
+    const rawAnswer = answers[part.id];
+    if (typeof rawAnswer !== "string" || rawAnswer.length > 240 || !rawAnswer.trim()) return null;
+    const value = part.choices ? rawAnswer : numericAnswer(rawAnswer);
+    if (value === undefined || (part.choices && !part.choices.includes(rawAnswer))) return null;
+    const isCorrect =
+      typeof part.answer === "number" ? exactAmount(rawAnswer, part.answer) : value === part.answer;
+    if (!isCorrect) missed.push(part.label + " — " + part.feedback);
+    parts.push({ partId: part.id, rawAnswer, isCorrect, score: Number(isCorrect), maxScore: 1 });
+  }
+  const stableActivityId = stableId(skill);
+  return {
+    stableActivityId,
+    maxScore: parts.length,
+    score: parts.length - missed.length,
+    feedback: missed.length ? missed.join("\n") : "All parts are correct.",
+    submissionData: {
+      contractVersion: "practice.v1",
+      activityId: stableActivityId,
+      mode: "independent_practice",
+      status: "submitted",
+      attemptNumber: attempt,
+      submittedAt: new Date(now).toISOString(),
+      answers,
+      parts,
+    },
+  };
+}
+
+// Recheck the original question before exporting an attempt. Never export student answers.
+export async function verifiedTransfer(ctx: QueryCtx, saved: Doc<"activity_submissions">) {
+  const skill = skills.find((s) => stableId(s) === saved.stableActivityId);
+  const { attemptOrdinal: attempt, submittedAt, submissionData } = saved;
+  const answers = submissionData?.answers;
+  if (
+    !skill ||
+    !attempt ||
+    !Number.isSafeInteger(attempt) ||
+    attempt < 1 ||
+    !Number.isSafeInteger(submittedAt) ||
+    submittedAt <= 0 ||
+    !Number.isFinite(new Date(submittedAt).getTime()) ||
+    saved.gradedAt !== submittedAt ||
+    saved.createdAt !== submittedAt ||
+    saved.updatedAt !== submittedAt ||
+    saved.gradedBy !== undefined ||
+    saved.alternate ||
+    !answers ||
+    typeof answers !== "object" ||
+    Array.isArray(answers) ||
+    (await available(ctx, skill))?._id !== saved.activityId
+  )
+    return null;
+  const grade = gradeTransfer(skill, attempt, answers, submittedAt);
+  if (
+    !grade ||
+    grade.score !== saved.score ||
+    grade.maxScore !== saved.maxScore ||
+    !sameActivityJson(grade.submissionData, submissionData)
+  )
+    return null;
+  return {
+    row: skill.row,
+    title: skill.title,
+    attempt,
+    submittedAt,
+    score: grade.score,
+    maxScore: grade.maxScore,
+    missed: missedParts(grade.submissionData.parts),
+  };
+}
+
 export async function saveTransfer(
   ctx: MutationCtx,
   state: State,
@@ -206,47 +289,19 @@ export async function saveTransfer(
       ? result(last)
       : null;
   }
-  const question = transferTask(skill.row, attempt);
-  if (Object.keys(answers).length !== question.parts.length) return null;
-  const parts = [];
-  const missed: string[] = [];
-  for (const part of question.parts) {
-    const rawAnswer = answers[part.id];
-    if (typeof rawAnswer !== "string" || rawAnswer.length > 240 || !rawAnswer.trim()) return null;
-    const value = part.choices ? rawAnswer : numericAnswer(rawAnswer);
-    if (value === undefined || (part.choices && !part.choices.includes(rawAnswer))) return null;
-    const isCorrect =
-      typeof part.answer === "number" ? exactAmount(rawAnswer, part.answer) : value === part.answer;
-    if (!isCorrect) missed.push(part.label + " — " + part.feedback);
-    parts.push({ partId: part.id, rawAnswer, isCorrect, score: Number(isCorrect), maxScore: 1 });
-  }
   const now = Date.now();
-  const stableActivityId = stableId(skill);
-  const grade = {
-    maxScore: parts.length,
-    score: parts.length - missed.length,
-    feedback: missed.length ? missed.join("\n") : "All parts are correct.",
-  };
+  const grade = gradeTransfer(skill, attempt, answers, now);
+  if (!grade) return null;
   await ctx.db.insert("activity_submissions", {
     userId: learnerId,
     activityId: item._id,
-    stableActivityId,
     attemptOrdinal: attempt,
-    submissionData: {
-      contractVersion: "practice.v1",
-      activityId: stableActivityId,
-      mode: "independent_practice",
-      status: "submitted",
-      attemptNumber: attempt,
-      submittedAt: new Date(now).toISOString(),
-      answers,
-      parts,
-    },
     ...grade,
     submittedAt: now,
     gradedAt: now,
     createdAt: now,
     updatedAt: now,
   });
-  return { attempt, missed: missedParts(parts), ...grade };
+  const { score, maxScore, feedback, submissionData } = grade;
+  return { attempt, missed: missedParts(submissionData.parts), score, maxScore, feedback };
 }

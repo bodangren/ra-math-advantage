@@ -7,7 +7,7 @@ const mocks = vi.hoisted(() => ({ auth: vi.fn(), query: vi.fn() }));
 vi.mock("@/lib/auth/server", () => ({ requireTeacherSessionClaims: mocks.auth }));
 vi.mock("@/lib/convex/server", () => ({
   fetchInternalQuery: mocks.query,
-  internal: { course: { getTeacherResponses: "responses" } },
+  internal: { course: { getTeacherResponses: "responses", getTeacherPractice: "practice" } },
 }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
 
@@ -306,4 +306,100 @@ it("keeps the temporary key and recommendation on the selected response only", a
   view.rerender(await show("second", "next"));
   expect(keys()[0]).toHaveValue("");
   expect(rows()[0]).toHaveValue(grade);
+});
+
+function practicePage(student = "learner", cursor?: string) {
+  return TeacherResponses({
+    params: Promise.resolve({ student }),
+    searchParams: Promise.resolve({ cursor, practice: "1" }),
+  });
+}
+
+const practiceHistory = {
+  name: "Test learner",
+  username: "testAccount",
+  isDone: false,
+  continueCursor: "older+/=",
+  invalid: 1,
+  page: [2, 1].map((attempt) => ({
+    title: "Solve a polynomial inequality",
+    row: 760,
+    attempt,
+    submittedAt: Date.parse("2026-12-20T23:59:59.987Z") + (attempt - 1) * 2000,
+    score: attempt === 1 ? 2 : 4,
+    maxScore: 4,
+    missed: attempt === 1 ? ["lower", "signs"] : [],
+  })),
+};
+
+it("exports only the scored practice fields and clears the review key on a page or learner change", async () => {
+  mocks.query.mockResolvedValue(practiceHistory);
+  const view = render(await practicePage());
+  expect(mocks.auth).toHaveBeenCalledWith("/teacher/gradebook/learner");
+  expect(mocks.query).toHaveBeenCalledWith("practice", {
+    teacherId: "teacher",
+    learnerId: "learner",
+    paginationOpts: { cursor: null, numItems: 50 },
+  });
+  expect(screen.getByText("Test learner (testAccount)")).toBeVisible();
+  expect(screen.getByText(/Student progress.*Review AP Precalculus practice/)).toBeVisible();
+  expect(screen.getByText(/no mastery credit/)).toBeVisible();
+  expect(screen.getByText(/Excluded attempts on this page · 1/)).toBeVisible();
+  expect(screen.getAllByRole("listitem")).toHaveLength(2);
+  expect(screen.getAllByRole("listitem")[0]).toHaveTextContent(
+    /Solve a polynomial inequality.*Attempt 2.*4\/4.*2026-12-21 00:00:01 UTC/,
+  );
+  const text = () => screen.getByLabelText("AP Precalculus practice rows");
+  const key = () => screen.getByLabelText(/Temporary review key/);
+  const first = "APPC\ttransfer.v1\t2026-12-21T00:00:01.987Z\t760\t2\t4\t4\t-";
+  const second = "APPC\ttransfer.v1\t2026-12-20T23:59:59.987Z\t760\t1\t2\t4\tlower,signs";
+  expect(text()).toHaveAttribute("readonly");
+  expect(text()).toHaveValue(first + "\n" + second);
+  expect(screen.getByRole("button", { name: "Copy evidence text" })).toBeEnabled();
+  fireEvent.change(key(), { target: { value: "k_1" } });
+  expect(text()).toHaveValue("@k_1\t" + first + "\n@k_1\t" + second);
+  expect(screen.getByRole("link", { name: "Older practice" })).toHaveAttribute(
+    "href",
+    "/teacher/gradebook/learner?practice=1&cursor=older%2B%2F%3D",
+  );
+  view.rerender(await practicePage("learner", "older+/="));
+  expect(key()).toHaveValue("");
+  fireEvent.change(key(), { target: { value: "k_1" } });
+  view.rerender(await practicePage("other", "older+/="));
+  expect(key()).toHaveValue("");
+  expect(screen.queryByLabelText("Score")).toBeNull();
+});
+
+it("continues through a practice page with no skill checks", async () => {
+  mocks.query.mockResolvedValueOnce({ ...practiceHistory, page: [], invalid: 0 });
+  render(await practicePage("learner", "next"));
+  expect(mocks.query).toHaveBeenCalledWith("practice", {
+    teacherId: "teacher",
+    learnerId: "learner",
+    paginationOpts: { cursor: "next", numItems: 50 },
+  });
+  expect(screen.getByText("No skill checks on this page.")).toBeVisible();
+  expect(screen.getByRole("link", { name: "Older practice" })).toHaveAttribute(
+    "href",
+    "/teacher/gradebook/learner?practice=1&cursor=older%2B%2F%3D",
+  );
+  expect(screen.getByRole("link", { name: "Newest practice" })).toHaveAttribute(
+    "href",
+    "/teacher/gradebook/learner?practice=1",
+  );
+  expect(screen.queryByLabelText("AP Precalculus practice rows")).toBeNull();
+});
+
+it("ends the practice history at the last page and withholds results after access changes", async () => {
+  mocks.auth.mockRejectedValueOnce(new Error("Sign in"));
+  await expect(practicePage()).rejects.toThrow("Sign in");
+  expect(mocks.query).not.toHaveBeenCalled();
+  mocks.query.mockResolvedValueOnce({ ...practiceHistory, isDone: true, invalid: 0 });
+  const view = render(await practicePage());
+  expect(screen.queryByRole("link", { name: "Older practice" })).toBeNull();
+  mocks.query.mockRejectedValueOnce(new Error("Private error"));
+  view.rerender(await practicePage());
+  expect(screen.getByRole("alert")).toHaveTextContent("Could not open these skill checks");
+  expect(screen.queryByText(/Private error/)).toBeNull();
+  expect(screen.queryByLabelText("AP Precalculus practice rows")).toBeNull();
 });

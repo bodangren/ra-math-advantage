@@ -416,3 +416,12 @@ it("isolates the second problem family and gives teachers the exact missed step"
     screen.getByRole("link", { name: "Open written checks for this skill" }).getAttribute("href"),
   ).toBe("/teacher/assessments?skill=" + table);
 });
+
+it("opens the full skill check history for each learner even without a recent attempt", () => {
+  show([], []);
+  for (const id of [0, 1]) {
+    expect(
+      screen.getByRole("link", { name: "Review all skill checks for Learner " + id }),
+    ).toHaveAttribute("href", "/teacher/gradebook/" + id + "?practice=1");
+  }
+});

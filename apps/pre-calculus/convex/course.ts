@@ -1,5 +1,6 @@
 import {
   transferReview,
+  verifiedTransfer,
   saveTransfer,
   studentTask,
   transferState,
@@ -536,18 +537,22 @@ const writtenResponse = v.object({
   feedback: v.optional(v.string()),
 });
 
+function checkPageSize(paginationOpts: PaginationOptions, limit: number) {
+  if (
+    !Number.isInteger(paginationOpts.numItems) ||
+    paginationOpts.numItems < 1 ||
+    paginationOpts.numItems > limit ||
+    paginationOpts.endCursor != null
+  )
+    throw new Error("Invalid page");
+}
+
 async function responsePage(
   ctx: QueryCtx,
   learnerId: Id<"profiles">,
   paginationOpts: PaginationOptions,
 ) {
-  if (
-    !Number.isInteger(paginationOpts.numItems) ||
-    paginationOpts.numItems < 1 ||
-    paginationOpts.numItems > 10 ||
-    paginationOpts.endCursor != null
-  )
-    throw new Error("Invalid page");
+  checkPageSize(paginationOpts, 10);
   return ctx.db
     .query("lesson_responses")
     .withIndex("by_learner", (q) => q.eq("learnerId", learnerId))
@@ -632,12 +637,58 @@ export const getStudentResponses = internalQuery({
   },
 });
 
-export const getTeacherResponses = internalQuery({
-  args: {
-    teacherId: v.id("profiles"),
-    learnerId: v.id("profiles"),
-    paginationOpts: paginationOptsValidator,
+const teacherHistoryArgs = {
+  teacherId: v.id("profiles"),
+  learnerId: v.id("profiles"),
+  paginationOpts: paginationOptsValidator,
+};
+
+export const getTeacherPractice = internalQuery({
+  args: teacherHistoryArgs,
+  returns: paginationResultValidator(
+    v.object({
+      row: v.number(),
+      title: v.string(),
+      attempt: v.number(),
+      submittedAt: v.number(),
+      score: v.number(),
+      maxScore: v.number(),
+      missed: v.array(v.string()),
+    }),
+  ).extend({ name: v.string(), username: v.string(), invalid: v.number() }),
+  handler: async (ctx, { teacherId, learnerId, paginationOpts }) => {
+    const learner = await requireResponseAccess(ctx, teacherId, learnerId);
+    checkPageSize(paginationOpts, 50);
+    // Keep the cursor even when every submission on this page is for another activity.
+    const { page, continueCursor, isDone } = await ctx.db
+      .query("activity_submissions")
+      .withIndex("by_user", (q) => q.eq("userId", learnerId))
+      .order("desc")
+      .paginate(paginationOpts);
+    const attempts = await Promise.all(
+      page
+        .filter(
+          (s) =>
+            s.stableActivityId?.endsWith(".transfer.v1") ||
+            (typeof s.submissionData?.activityId === "string" &&
+              s.submissionData.activityId.endsWith(".transfer.v1")),
+        )
+        .map((s) => verifiedTransfer(ctx, s)),
+    );
+    const verified = attempts.filter((row) => row !== null);
+    return {
+      name: learner.displayName ?? learner.username,
+      username: learner.username,
+      continueCursor,
+      isDone,
+      invalid: attempts.length - verified.length,
+      page: verified,
+    };
   },
+});
+
+export const getTeacherResponses = internalQuery({
+  args: teacherHistoryArgs,
   returns: v.object({
     name: v.string(),
     username: v.string(),

@@ -609,6 +609,13 @@ export function TeacherCourse({
               These scores can include draft activities. Check independent work before recording
               mastery. A saved worked example does not confirm classroom instruction.
             </p>
+            <Link
+              href={`/teacher/gradebook/${encodeURIComponent(student.id)}?practice=1`}
+              prefetch={false}
+              className="my-2 block underline"
+            >
+              Review all skill checks for {student.name}
+            </Link>
             <PracticeResults student={student} />
             <p className="text-sm mt-4">Shows the latest 100 practice submissions.</p>
           </details>

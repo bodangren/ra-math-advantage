@@ -23,12 +23,110 @@ export default async function TeacherResponses({
   searchParams,
 }: {
   params: Promise<{ student: string }>;
-  searchParams: Promise<{ cursor?: string | string[] }>;
+  searchParams: Promise<{ cursor?: string | string[]; practice?: string | string[] }>;
 }) {
   const { student } = await params;
   const path = `/teacher/gradebook/${encodeURIComponent(student)}`;
   const claims = await requireTeacherSessionClaims(path);
-  const { cursor } = await searchParams;
+  const { cursor, practice } = await searchParams;
+  if (practice === "1") {
+    const newest = path + "?practice=1";
+    const pageCursor = typeof cursor === "string" ? cursor : null;
+    const history: FunctionReturnType<typeof internal.course.getTeacherPractice> | null =
+      await fetchInternalQuery(internal.course.getTeacherPractice, {
+        teacherId: claims.sub,
+        learnerId: student,
+        paginationOpts: { cursor: pageCursor, numItems: 50 },
+      }).catch(() => null);
+    return (
+      <main className="max-w-4xl mx-auto space-y-4 p-6">
+        <Link href="/teacher/gradebook" className="underline">
+          Gradebook
+        </Link>
+        <h1>AP Precalculus skill checks</h1>
+        {!history ? (
+          <p role="alert">
+            Could not open these skill checks. Return to the gradebook and select a student.
+          </p>
+        ) : (
+          <>
+            <p>
+              {history.name} ({history.username})
+            </p>
+            <p>
+              These practice scores give no mastery credit. This history can include several
+              classes. Check the student and the dates. Times use Coordinated Universal Time (UTC).
+            </p>
+            {pageCursor && (
+              <Link href={newest} className="block underline">
+                Newest practice
+              </Link>
+            )}
+            {history.invalid > 0 && (
+              <p role="alert">
+                Excluded attempts on this page · {history.invalid}. Check the original results
+                before you use these rows.
+              </p>
+            )}
+            {history.page.length === 0 ? (
+              <p>No skill checks on this page.</p>
+            ) : (
+              <>
+                <p>
+                  Copy the rows from each relevant page. Open Student progress in the high school
+                  report. Select Review AP Precalculus practice. Paste rows for one student only.
+                  Keep the rows private.
+                </p>
+                <EvidenceRows
+                  key={`${student}:${pageCursor ?? ""}`}
+                  label="AP Precalculus practice rows"
+                  className="input-field block w-full select-all font-mono text-sm"
+                  rows={5}
+                  copy
+                  value={history.page
+                    .map((item) =>
+                      [
+                        "APPC",
+                        "transfer.v1",
+                        new Date(item.submittedAt).toISOString(),
+                        item.row,
+                        item.attempt,
+                        item.score,
+                        item.maxScore,
+                        item.missed.join(",") || "-",
+                      ].join("\t"),
+                    )
+                    .join("\n")}
+                />
+                <ul className="space-y-3">
+                  {history.page.map((item) => (
+                    <li
+                      className="rounded-panel border border-subtle p-3"
+                      key={`${item.row}:${item.attempt}`}
+                    >
+                      <strong>{item.title}</strong>
+                      <p>
+                        Attempt {item.attempt} · {item.score}/{item.maxScore} ·{" "}
+                        {displayTime(new Date(item.submittedAt).toISOString())}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {!history.isDone && (
+              <Link
+                href={`${newest}&cursor=${encodeURIComponent(history.continueCursor)}`}
+                className="block underline"
+              >
+                Older practice
+              </Link>
+            )}
+          </>
+        )}
+      </main>
+    );
+  }
   const result: FunctionReturnType<typeof internal.course.getTeacherResponses> | null =
     await fetchInternalQuery(internal.course.getTeacherResponses, {
       teacherId: claims.sub,
