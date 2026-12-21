@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { flushSync } from "react-dom";
 import { ArrowDownToLine, LockKeyhole } from "lucide-react";
 import { evaluateSheet, type WorkbookSheet } from "@/lib/activities/spreadsheet-validation";
@@ -55,6 +55,8 @@ export function WorkbookGrid({ data, sheets, disabled, onChange }: GridProps) {
   const [index, setIndex] = useState(0);
   const [selected, select] = useState({ row: 0, col: 0 });
   const [editing, edit] = useState(false);
+  const gridId = useId();
+  const formula = useRef<HTMLInputElement>(null);
   const table = useRef<HTMLTableElement>(null);
   const calculated = useMemo(() => evaluateSheet(data, sheets), [data, sheets]);
   const bars = calculated.flatMap((row) =>
@@ -82,10 +84,45 @@ export function WorkbookGrid({ data, sheets, disabled, onChange }: GridProps) {
   function move(row: number, col: number) {
     if (!visible[row]?.[col]) return;
     table.current
-      ?.querySelector<HTMLInputElement | HTMLSelectElement>(
-        '[aria-label="' + coordinatesToA1(row, col) + '"]',
-      )
+      ?.querySelector<HTMLElement>('[data-cell="' + coordinatesToA1(row, col) + '"]')
       ?.focus();
+  }
+
+  function navigate(e: KeyboardEvent<HTMLElement>, row: number, col: number) {
+    if (
+      e.nativeEvent.isComposing ||
+      e.altKey ||
+      e.ctrlKey ||
+      e.metaKey ||
+      (e.shiftKey && e.key !== "Enter")
+    )
+      return;
+    if (e.key === "F2") {
+      e.preventDefault();
+      formula.current?.focus();
+      return;
+    }
+    const target = e.currentTarget;
+    // Keep the native keyboard controls for category choices and text selection.
+    if (target instanceof HTMLSelectElement) return;
+    if (
+      target instanceof HTMLInputElement &&
+      !target.readOnly &&
+      (e.key === "ArrowLeft" || e.key === "ArrowRight") &&
+      (target.selectionStart !== target.selectionEnd ||
+        target.selectionStart !== (e.key === "ArrowLeft" ? 0 : target.value.length))
+    )
+      return;
+    const next = {
+      Enter: [row + (e.shiftKey ? -1 : 1), col],
+      ArrowUp: [row - 1, col],
+      ArrowDown: [row + 1, col],
+      ArrowLeft: [row, col - 1],
+      ArrowRight: [row, col + 1],
+    }[e.key];
+    if (!next || !visible[next[0]]?.[next[1]]) return;
+    e.preventDefault();
+    move(next[0], next[1]);
   }
   return (
     <div className="overflow-hidden rounded-lg border bg-background">
@@ -131,12 +168,14 @@ export function WorkbookGrid({ data, sheets, disabled, onChange }: GridProps) {
         </span>
         <input
           className="min-w-28 flex-1 rounded border px-2 py-1 font-mono text-sm focus-visible:outline-primary"
+          ref={formula}
           aria-label={"Formula for " + address}
+          aria-describedby={gridId + "-" + address + " " + gridId + "-help"}
           value={current.value}
           readOnly={locked}
-          onChange={(e) => change(selected.row, selected.col, e.target.value)}
+          onChange={(e) => !locked && change(selected.row, selected.col, e.target.value)}
           onKeyDown={(e) => {
-            if (e.key === "Enter") {
+            if (e.key === "Enter" && !e.nativeEvent.isComposing) {
               e.preventDefault();
               move(selected.row, selected.col);
             }
@@ -147,7 +186,11 @@ export function WorkbookGrid({ data, sheets, disabled, onChange }: GridProps) {
           variant="outline"
           type="button"
           disabled={locked || !above || above.value === ""}
-          onClick={() => above && change(selected.row, selected.col, copyDown(above.value))}
+          onClick={() => {
+            if (!above || locked) return;
+            change(selected.row, selected.col, copyDown(above.value));
+            move(selected.row, selected.col);
+          }}
         >
           <ArrowDownToLine aria-hidden size={15} />
           Fill down
@@ -189,10 +232,19 @@ export function WorkbookGrid({ data, sheets, disabled, onChange }: GridProps) {
                     typeof result === "number" && cell.className?.endsWith("dollar")
                       ? dollars.format(result)
                       : result;
+                  const readOnly = disabled || !!cell.readOnly;
+                  const category = cell.className === "category";
                   const label =
-                    cell.readOnly &&
+                    (cell.readOnly || (disabled && category)) &&
                     typeof result === "string" &&
                     !String(cell.value).startsWith("=");
+                  const descriptionId = gridId + "-" + id;
+                  const navigation = {
+                    "data-cell": id,
+                    "aria-describedby": descriptionId,
+                    tabIndex: readOnly && (r !== 0 || c !== 0) ? -1 : 0,
+                    onKeyDown: (e: KeyboardEvent<HTMLElement>) => navigate(e, r, c),
+                  };
                   return (
                     <td
                       key={c}
@@ -201,11 +253,19 @@ export function WorkbookGrid({ data, sheets, disabled, onChange }: GridProps) {
                       }
                     >
                       {label ? (
-                        <span className="block min-w-40 max-w-96 whitespace-normal px-2 py-2">
-                          {result}
+                        <span
+                          {...navigation}
+                          onFocus={() => {
+                            select({ row: r, col: c });
+                            edit(false);
+                          }}
+                          className="block min-h-9 min-w-40 max-w-96 whitespace-normal px-2 py-2 focus:outline-2 focus:-outline-offset-2 focus:outline-primary"
+                        >
+                          {result || (category ? "No selection" : "")}
                         </span>
-                      ) : cell.className === "category" ? (
+                      ) : category ? (
                         <select
+                          {...navigation}
                           aria-label={id}
                           value={cell.value}
                           disabled={disabled}
@@ -227,11 +287,12 @@ export function WorkbookGrid({ data, sheets, disabled, onChange }: GridProps) {
                         </select>
                       ) : (
                         <input
+                          {...navigation}
                           aria-label={id}
-                          readOnly={disabled || cell.readOnly}
+                          readOnly={readOnly}
                           autoComplete="off"
                           spellCheck={false}
-                          value={active && editing ? cell.value : display}
+                          value={active && editing && !readOnly ? cell.value : display}
                           title={String(cell.value)}
                           className={
                             "block w-full min-w-36 px-2 py-2 font-mono tabular-nums focus:outline-2 focus:-outline-offset-2 focus:outline-primary " +
@@ -246,29 +307,25 @@ export function WorkbookGrid({ data, sheets, disabled, onChange }: GridProps) {
                               select({ row: r, col: c });
                               edit(true);
                             });
-                            event.currentTarget.select();
+                            if (!readOnly) event.currentTarget.select();
                           }}
                           onBlur={() => edit(false)}
-                          onKeyDown={(e) => {
-                            const next = {
-                              Enter: [r + (e.shiftKey ? -1 : 1), c],
-                              ArrowUp: [r - 1, c],
-                              ArrowDown: [r + 1, c],
-                              ArrowLeft: [r, c - 1],
-                              ArrowRight: [r, c + 1],
-                            }[e.key];
-                            if (
-                              !next ||
-                              (e.key === "ArrowLeft" && e.currentTarget.selectionStart !== 0) ||
-                              (e.key === "ArrowRight" &&
-                                e.currentTarget.selectionEnd !== e.currentTarget.value.length)
-                            )
-                              return;
-                            e.preventDefault();
-                            move(next[0], next[1]);
-                          }}
                         />
                       )}
+                      <span id={descriptionId} hidden>
+                        {label ? id + ". " : ""}
+                        {c > 0 && row[0]?.readOnly && row[0].value
+                          ? String(row[0].value) + ". "
+                          : ""}
+                        {r > 0 && visible[0][c]?.readOnly && visible[0][c]?.value
+                          ? String(visible[0][c]?.value) + ". "
+                          : ""}
+                        {readOnly ? "Read only. " : ""}
+                        {category || (r > 0 && visible[0][c]?.value === "Category")
+                          ? "A means Asset. L means Liability. E means Equity."
+                          : ""}
+                        {String(cell.value).startsWith("=") ? "Result " + display + "." : ""}
+                      </span>
                     </td>
                   );
                 })}
@@ -299,9 +356,10 @@ export function WorkbookGrid({ data, sheets, disabled, onChange }: GridProps) {
           ))}
         </figure>
       )}
-      <p className="border-t px-3 py-2 text-xs text-muted-foreground">
-        Shaded cells contain assigned data. Select a cell to see its formula. Use Fill down to copy
-        the cell above.
+      <p id={gridId + "-help"} className="border-t px-3 py-2 text-xs text-muted-foreground">
+        Shaded cells contain assigned data. Use Tab to reach editable cells. Use the arrow keys to
+        inspect nearby cells. Press F2 to go to the formula bar. Press Enter there to return to the
+        cell. Use Fill down to copy the cell above.
       </p>
     </div>
   );
