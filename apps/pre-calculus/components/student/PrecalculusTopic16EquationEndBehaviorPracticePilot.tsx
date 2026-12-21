@@ -1,6 +1,11 @@
 "use client";
 import { formBLabel, practiceSeed } from "@/lib/practice/independent-form";
-import { canReviewScore, parseEvidenceResponse } from "@/lib/practice/submission-client";
+import {
+  canReviewScore,
+  practiceReadiness,
+  pendingPracticeMessage,
+  parseEvidenceResponse,
+} from "@/lib/practice/submission-client";
 
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -24,13 +29,13 @@ export type PrecalculusTopic16PolynomialEquationEndBehaviorKnowledgeState = {
   title: string;
   status: "not_started" | "in_progress" | "mastered" | "decaying";
   readiness: "ready" | "blocked" | "awaiting_teacher_exposure";
+  practiceOnly?: boolean;
 };
 
 const CREATE_URL = "/api/activities/precalculus-topic-1-6-equation-end-behavior/submissions";
 const EVIDENCE_URL = "/api/learning-evidence/precalculus-pilot";
 const PRACTICE_ERROR = "Unable to save the Topic 1.6 polynomial end-behavior practice.";
 const SUCCESS_MESSAGE = "Your practice was saved.";
-const TEACHER_MESSAGE = "Complete this skill with your teacher before using Mastery Advantage.";
 const MASTERY_MESSAGE = "Mastery Advantage updated your practice record.";
 const GUIDED_STEPS = [
   "Identify the leading term for each polynomial.",
@@ -144,13 +149,13 @@ export function PrecalculusTopic16EquationEndBehaviorPracticePilot({
     const evidence = parseEvidenceResponse(
       await response.json().catch(() => null),
       PRACTICE_ERROR,
-      alternate,
+      alternate || knowledgeState?.practiceOnly,
     );
     const message =
       evidence.decision.reason === "node_not_enabled" ||
       evidence.decision.reason === "awaiting_teacher_exposure" ||
       evidence.decision.exposureState === "awaiting_teacher_exposure"
-        ? TEACHER_MESSAGE
+        ? pendingPracticeMessage(knowledgeState?.practiceOnly)
         : evidence.masteryApplied
           ? MASTERY_MESSAGE
           : SUCCESS_MESSAGE;
@@ -219,14 +224,7 @@ export function PrecalculusTopic16EquationEndBehaviorPracticePilot({
         <div className="mt-4 rounded border border-subtle bg-background p-3">
           <p>{knowledgeState.title}</p>
           <p>Mastery state: {knowledgeState.status.replace("_", " ")}</p>
-          <p>
-            Readiness:{" "}
-            {knowledgeState.readiness === "blocked"
-              ? "Review prerequisite skills"
-              : knowledgeState.readiness === "awaiting_teacher_exposure"
-                ? "Complete the classroom introduction"
-                : "Ready"}
-          </p>
+          <p>Readiness: {practiceReadiness(knowledgeState)}</p>
         </div>
       )}
       <PolynomialEquationEndBehaviorActivity

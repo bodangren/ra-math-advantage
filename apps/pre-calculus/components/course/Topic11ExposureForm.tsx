@@ -2,6 +2,8 @@
 
 import { useRef, useState } from "react";
 
+export type PracticeReviewStatus = "draft" | "unavailable" | "pending" | "confirmed";
+
 type Props = {
   studentId: string;
   studentName: string;
@@ -9,6 +11,7 @@ type Props = {
   lessonTitle: string;
   submittedAt: number;
   teacherConfirmed?: boolean;
+  practiceReview?: { topic: string; status: PracticeReviewStatus };
   classes: { id: string; name: string }[];
 };
 
@@ -20,6 +23,7 @@ export function Topic11ExposureForm({
   submittedAt,
   classes,
   teacherConfirmed = false,
+  practiceReview,
 }: Props) {
   const [saving, setSaving] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
@@ -27,18 +31,31 @@ export function Topic11ExposureForm({
   const [retryLocked, setRetryLocked] = useState(false);
   const pending = useRef(false);
   const retryBody = useRef<string | null>(null);
+  const reviewed = new Date(submittedAt);
+  const validTime = Number.isFinite(reviewed.getTime());
   return (
     <section className="my-4 rounded-panel border border-subtle p-4">
-      <h4>Unit 1 Topic 1.1: {lessonTitle}</h4>
+      <h4>
+        {practiceReview
+          ? `Topic ${practiceReview.topic} · ${lessonTitle}`
+          : `Unit 1 Topic 1.1: ${lessonTitle}`}
+      </h4>
       <p>{studentName}</p>
-      <p>Worked example: Intervals of increase and decrease</p>
-      <p>
-        Submitted:{" "}
-        <time dateTime={new Date(submittedAt).toISOString()}>
-          {new Date(submittedAt).toLocaleString()}
-        </time>
-      </p>
-      {confirmed || teacherConfirmed ? (
+      {!practiceReview && <p>Worked example: Intervals of increase and decrease</p>}
+      {validTime && (
+        <p>
+          {practiceReview ? "Student reviewed the worked example on " : "Submitted: "}
+          <time dateTime={reviewed.toISOString()}>{reviewed.toLocaleString()}</time>
+        </p>
+      )}
+      {practiceReview?.status === "draft" ? (
+        <p>Practice only. Curriculum approval is pending.</p>
+      ) : !validTime ||
+        (practiceReview &&
+          practiceReview.status !== "pending" &&
+          practiceReview.status !== "confirmed") ? (
+        <p>Ask the student to review the approved example in the current assigned lesson.</p>
+      ) : confirmed || teacherConfirmed || practiceReview?.status === "confirmed" ? (
         <p role="status">Classroom introduction confirmed.</p>
       ) : (
         <>
@@ -55,7 +72,7 @@ export function Topic11ExposureForm({
                 const body =
                   retryBody.current ??
                   JSON.stringify({
-                    action: "recordTopic11Exposure",
+                    action: practiceReview ? "recordPracticeExposure" : "recordTopic11Exposure",
                     classId,
                     studentId,
                     submissionId,

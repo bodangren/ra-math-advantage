@@ -13,7 +13,12 @@ import {
   PRECALCULUS_PHYSICAL_CONTEXT_GUIDED_ACTIVITY_ID,
   PRECALCULUS_PHYSICAL_CONTEXT_INDEPENDENT_ACTIVITY_ID,
 } from "@/lib/learning-evidence/precalc-pilot";
-import { canReviewScore, parseEvidenceResponse } from "@/lib/practice/submission-client";
+import {
+  canReviewScore,
+  practiceReadiness,
+  pendingPracticeMessage,
+  parseEvidenceResponse,
+} from "@/lib/practice/submission-client";
 
 export type PrecalculusPhysicalContextPracticeMode = "guided_practice" | "independent_practice";
 
@@ -22,6 +27,7 @@ export type PrecalculusPhysicalContextKnowledgeState = {
   title: string;
   status: "not_started" | "in_progress" | "mastered" | "decaying";
   readiness: "ready" | "blocked" | "awaiting_teacher_exposure";
+  practiceOnly?: boolean;
 };
 
 function createIdempotencyKey(): string {
@@ -103,14 +109,14 @@ export function PrecalculusPhysicalContextPracticePilot({
     const evidence = parseEvidenceResponse(
       body,
       "Evidence delivery failed. Please retry.",
-      alternate,
+      alternate || knowledgeState?.practiceOnly,
     );
     const reason = evidence.decision.reason;
     if (
       reason === "awaiting_teacher_exposure" ||
       evidence.decision.exposureState === "awaiting_teacher_exposure"
     ) {
-      setFeedback("Complete this skill with your teacher before using Mastery Advantage.");
+      setFeedback(pendingPracticeMessage(knowledgeState?.practiceOnly));
     } else if (evidence.masteryApplied === true) {
       setFeedback("Mastery Advantage updated your practice record.");
     } else {
@@ -202,14 +208,7 @@ export function PrecalculusPhysicalContextPracticePilot({
         <div className="mt-4 rounded border border-subtle bg-background p-3">
           <p>{knowledgeState.title}</p>
           <p>Mastery state: {knowledgeState.status.replace("_", " ")}</p>
-          <p>
-            Readiness:{" "}
-            {knowledgeState.readiness === "blocked"
-              ? "Review prerequisite skills"
-              : knowledgeState.readiness === "awaiting_teacher_exposure"
-                ? "Complete the classroom introduction"
-                : "Ready"}
-          </p>
+          <p>Readiness: {practiceReadiness(knowledgeState)}</p>
         </div>
       )}
       <PhysicalContextGraphChoiceActivity

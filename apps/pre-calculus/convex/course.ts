@@ -1,3 +1,4 @@
+import { dashboardIntroduction, hasActiveCredential } from "./dashboardIntroduction";
 import {
   paginationOptsValidator,
   paginationResultValidator,
@@ -37,19 +38,6 @@ const topic11Publication: SelectedPilotPublication = {
   nodes: nodesDocument.nodes,
   blueprints: blueprintsDocument.blueprints,
 };
-
-function hasActiveCredential(
-  profile: Record<string, unknown>,
-  credential: Record<string, unknown> | null,
-): boolean {
-  return (
-    Boolean(credential?.isActive) &&
-    credential?.profileId === profile._id &&
-    credential?.username === profile.username &&
-    credential?.role === profile.role &&
-    credential?.organizationId === profile.organizationId
-  );
-}
 
 async function hasTopic11TeacherConfirmation(
   ctx: QueryCtx,
@@ -717,12 +705,31 @@ export const getTeacherData = internalQuery({
           .withIndex("by_student", (q) => q.eq("studentId", id))
           .take(100);
         const submissionsWithTeacherState = await Promise.all(
-          submissions.map(async (submission) => ({
-            ...submission,
-            topic11TeacherConfirmed:
-              isStoredTopic11Acknowledgement(submission, id, submission.activityId, now) &&
-              (await hasTopic11TeacherConfirmation(ctx, submission)),
-          })),
+          submissions.map(async (submission) => {
+            const introduction = await dashboardIntroduction(
+              ctx,
+              teacherId,
+              classes,
+              submission,
+              now,
+            );
+            return {
+              ...submission,
+              ...(introduction
+                ? {
+                    dashboardIntroduction: {
+                      topic: introduction.topic,
+                      skillTitle: introduction.skillTitle,
+                      status: introduction.status,
+                      classChoices: introduction.classChoices,
+                    },
+                  }
+                : {}),
+              topic11TeacherConfirmed:
+                isStoredTopic11Acknowledgement(submission, id, submission.activityId, now) &&
+                (await hasTopic11TeacherConfirmation(ctx, submission)),
+            };
+          }),
         );
         return {
           id,

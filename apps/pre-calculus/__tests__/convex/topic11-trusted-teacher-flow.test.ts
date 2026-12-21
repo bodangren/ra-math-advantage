@@ -6,7 +6,7 @@ vi.mock("@/curriculum/skill-graph/nodes.json", async (importOriginal) => {
     default: {
       ...source.default,
       nodes: source.default.nodes.map((node) =>
-        node.id === "math.precalc.skill.1.1.identify-intervals-of-increase-decrease-from-graphs"
+        String(node.id).startsWith("math.precalc.skill.1.1.")
           ? { ...node, kind: "skill", reviewStatus: "approved" }
           : node,
       ),
@@ -21,8 +21,7 @@ vi.mock("@/curriculum/skill-graph/blueprints.json", async (importOriginal) => {
     default: {
       ...source.default,
       blueprints: source.default.blueprints.map((blueprint) =>
-        blueprint.nodeId ===
-        "math.precalc.skill.1.1.identify-intervals-of-increase-decrease-from-graphs"
+        String(blueprint.nodeId).startsWith("math.precalc.skill.1.1.")
           ? { ...blueprint, reviewStatus: "approved" }
           : blueprint,
       ),
@@ -33,7 +32,20 @@ import {
   createTopic11DailySubmission,
   PRECALCULUS_TOPIC_11_SOURCE_COMPONENT_KEY,
 } from "@/convex/activities";
-import { submitTopic11TeacherSubmission } from "@/convex/learningEvidence";
+import { getTeacherData } from "@/convex/course";
+import map from "@/curriculum/skill-graph/projection/practice-v1-activity-map.json";
+import {
+  PRECALCULUS_PHYSICAL_CONTEXT_NODE_ID as physical,
+  PRECALCULUS_TOPIC_12_NODE_ID as rates,
+} from "@/lib/learning-evidence/precalc-pilot";
+import { PRECALCULUS_PHYSICAL_CONTEXT_WORKED_GRADING_CONFIG } from "@/convex/activities";
+import {
+  submitDashboardTeacherSubmission,
+  submitPhysicalContextWorkedSubmission,
+  getPracticeReadiness,
+  getPrecalculusTopic12KnowledgeState,
+  submitTopic11TeacherSubmission,
+} from "@/convex/learningEvidence";
 import { evaluateLearningEvidenceV1 } from "@math-platform/practice-core";
 const S = `${N}.worked_example`,
   h = (x: unknown) => Reflect.get(x as object, "_handler") as (c: any, a: any) => Promise<any>;
@@ -133,7 +145,7 @@ function db() {
         order: (x: string) => ((dir = x), z),
         take: async (limit: number) => a.slice(0, limit),
       };
-      return { withIndex: (_n: string, f: any) => (f(q), z) };
+      return { withIndex: (_n: string, f: any) => (f?.(q), z) };
     },
   };
   return { ctx: { db: d }, r };
@@ -273,5 +285,169 @@ describe("trusted Topic 1.1 teacher flow", () => {
     ).rejects.toThrow(reason);
     expect(r.learning_evidence).toEqual([]);
     expect(r.learning_evidence_receipts).toEqual([]);
+  });
+});
+
+describe("AP dashboard teacher confirmation", () => {
+  const args = { teacherId: "t", learnerId: "s", classId: "c", submissionId: "review" };
+  beforeEach(() => vi.spyOn(Date, "now").mockReturnValue(20));
+  async function setup() {
+    const { ctx, r } = db();
+    const activityId = physical + ".worked_example";
+    const projection = map.activities.find((a) => a.stableActivityId === activityId)!;
+    const activity = r.activities[0];
+    Object.assign(activity, {
+      stableActivityId: activityId,
+      componentKey: projection.rendererKey,
+      props: projection.props,
+      gradingConfig: PRECALCULUS_PHYSICAL_CONTEXT_WORKED_GRADING_CONFIG,
+      updatedAt: 1,
+    });
+    r.classes[0].name = "AP 1";
+    r.student_competency = [];
+    r.competency_standards = [];
+    r.phase_sections[0].content.componentKey = activity.componentKey;
+    r.activity_submissions.push({
+      _id: "review",
+      userId: "s",
+      activityId: "x",
+      stableActivityId: activityId,
+      attemptOrdinal: 1,
+      submittedAt: 10,
+      updatedAt: 10,
+      createdAt: 10,
+      createIdempotencyKey: "worked",
+      submissionData: {
+        contractVersion: "practice.v1",
+        activityId,
+        mode: "worked_example",
+        status: "submitted",
+        attemptNumber: 1,
+        submittedAt: new Date(10).toISOString(),
+        answers: { selectedOptionId: "D" },
+        parts: [{ partId: "selectedOptionId", rawAnswer: "D" }],
+      },
+    });
+    expect(
+      await h(submitPhysicalContextWorkedSubmission)(ctx, {
+        learnerId: "s",
+        submissionId: "review",
+      }),
+    ).toMatchObject({ persisted: true, masteryApplied: false });
+    const view = async () =>
+      (await h(getTeacherData)(ctx, { teacherId: "t" })).students[0].submissions[0]
+        .dashboardIntroduction;
+    const ready = (now: number) => getPracticeReadiness(ctx as never, "s" as never, physical, now);
+    return { ctx, r, ready, view };
+  }
+  it("projects a draft without a confirmation control and keeps practice separate", async () => {
+    const { ctx, r, view } = await setup();
+    r.activity_submissions[0].stableActivityId =
+      r.activity_submissions[0].submissionData.activityId = rates + ".worked_example";
+    expect(await view()).toMatchObject({ topic: "1.2", status: "draft", classChoices: [] });
+    expect(
+      await h(getPrecalculusTopic12KnowledgeState)(ctx, { learnerId: "s", now: 20 }),
+    ).toMatchObject({ practiceOnly: true, readiness: "awaiting_teacher_exposure" });
+    await expect(h(submitDashboardTeacherSubmission)(ctx, args)).rejects.toThrow();
+    expect(r.learning_evidence).toHaveLength(1);
+  });
+  it("requires a real teacher decision for the reviewed skill, without backdating or awarding mastery", async () => {
+    const { ctx, r, view, ready } = await setup();
+    expect(await ready(20)).toBe("awaiting_teacher_exposure");
+    expect(await view()).toMatchObject({
+      topic: "1.1",
+      status: "pending",
+      classChoices: [{ classId: "c", className: "AP 1" }],
+    });
+    const write = h(submitDashboardTeacherSubmission);
+    expect(await write(ctx, args)).toMatchObject({
+      delivery: "new",
+      persisted: true,
+      masteryApplied: false,
+      kstApplied: false,
+      decision: { reason: "teacher_led", eligible: false },
+    });
+    expect(await ready(19)).toBe("awaiting_teacher_exposure");
+    expect(await ready(20)).not.toBe("awaiting_teacher_exposure");
+    expect(await getPracticeReadiness(ctx as never, "s" as never, N, 20)).toBe(
+      "awaiting_teacher_exposure",
+    );
+    expect(await view()).toMatchObject({ status: "confirmed", classChoices: [] });
+    vi.mocked(Date.now).mockReturnValue(35);
+    expect(await write(ctx, args)).toMatchObject({ delivery: "replay", persisted: false });
+    expect(r.learning_evidence).toHaveLength(2);
+    expect(r.learning_evidence[1]).toMatchObject({
+      learnerId: "s",
+      nodeId: physical,
+      mode: "teaching",
+      occurredAt: 20,
+      origin: "teacher_led",
+    });
+    expect(r.srs_cards).toHaveLength(0);
+    expect(r.srs_review_log).toHaveLength(0);
+  });
+  it("rejects a confirmation before the review record existed", async () => {
+    const { ctx, r, view } = await setup();
+    await h(submitDashboardTeacherSubmission)(ctx, args);
+    r.learning_evidence[1].occurredAt = 19;
+    expect(await view()).toMatchObject({ status: "unavailable", classChoices: [] });
+    await expect(h(submitDashboardTeacherSubmission)(ctx, args)).rejects.toThrow();
+    expect(r.learning_evidence).toHaveLength(2);
+  });
+  it.each([
+    ["different teacher", "classes", { teacherId: "o" }],
+    ["archived class", "classes", { archived: true }],
+    ["late assignment", "class_lessons", { assignedAt: 11 }],
+    ["other lesson", "class_lessons", { lessonId: "other" }],
+    ["late enrollment", "class_enrollments", { enrolledAt: 11 }],
+    ["withdrawn student", "class_enrollments", { status: "withdrawn" }],
+    ["other organization", "profiles", { organizationId: "elsewhere" }],
+    ["admin", "profiles", { role: "admin" }],
+    ["inactive teacher", "auth_credentials", { isActive: false }],
+    ["unapproved activity", "activities", { approval: undefined }],
+    ["changed content", "activities", { updatedAt: 3 }],
+    ["unrelated renderer", "activities", { componentKey: "other" }],
+    ["other props", "activities", { props: { presentationMode: "worked_example" } }],
+    [
+      "wrong seed",
+      "activities",
+      { gradingConfig: { ...PRECALCULUS_PHYSICAL_CONTEXT_WORKED_GRADING_CONFIG, variantSeed: 2 } },
+    ],
+    [
+      "other review",
+      "learning_evidence",
+      { idempotencyKey: "precalc:physical-context:teacher-led:submission:other" },
+    ],
+    ["legacy review", "learning_evidence", { origin: "teacher_led" }],
+    ["other submission", "learning_evidence", { submissionId: "other" }],
+    ["future review", "learning_evidence", { createdAt: 21 }],
+    ["premature review", "learning_evidence", { createdAt: 9 }],
+    ["graded by", "activity_submissions", { gradedBy: "t" }],
+    ["wrong attempt", "learning_evidence", { attemptOrdinal: 2 }],
+    ["different learner", "activity_submissions", { userId: "other" }],
+    ["graded acknowledgement", "activity_submissions", { score: 1 }],
+    ["wrong item", "activity_submissions", { stableActivityId: S }],
+    ["missing source", "phase_sections", { content: {} }],
+    ["misplaced link", "phase_versions", { phaseType: "guided_practice" }],
+    ["new version", "lesson_versions", { createdAt: 15 }],
+    ["unpublished lesson", "lesson_versions", { status: "draft" }],
+  ] as const)("denies %s without a teacher event", async (_, table, change) => {
+    const { ctx, r } = await setup();
+    Object.assign(r[table][0], change);
+    await expect(h(submitDashboardTeacherSubmission)(ctx, args)).rejects.toThrow();
+    expect(r.learning_evidence).toHaveLength(1);
+  });
+  it.each([
+    "learning_evidence",
+    "class_enrollments",
+    "class_lessons",
+    "activities",
+    "phase_sections",
+    "lesson_versions",
+  ])("rejects ambiguous %s", async (table) => {
+    const { ctx, r, view } = await setup();
+    r[table].push({ ...r[table][0], _id: "duplicate" });
+    expect(await view()).toMatchObject({ status: "unavailable", classChoices: [] });
+    await expect(h(submitDashboardTeacherSubmission)(ctx, args)).rejects.toThrow();
   });
 });

@@ -5,7 +5,10 @@ vi.mock("@/lib/auth/server", () => ({ requireTeacherRequestClaims: mocks.claims 
 vi.mock("@/lib/convex/server", () => ({
   fetchInternalMutation: mocks.mutate,
   internal: {
-    learningEvidence: { submitTopic11TeacherSubmission: "topic11TeacherSubmission" },
+    learningEvidence: {
+      submitTopic11TeacherSubmission: "topic11TeacherSubmission",
+      submitDashboardTeacherSubmission: "dashboardTeacherSubmission",
+    },
     course: {},
   },
 }));
@@ -20,7 +23,11 @@ function request(body: unknown) {
   });
 }
 
-describe("Topic 1.1 teacher exposure route", () => {
+describe.each([
+  ["recordTopic11Exposure", "topic11TeacherSubmission"],
+  ["recordPracticeExposure", "dashboardTeacherSubmission"],
+])("%s teacher exposure route", (action, writer) => {
+  const payload = { action, classId: "class", studentId: "student", submissionId: "submission" };
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.claims.mockResolvedValue({ sub: "teacher" });
@@ -40,16 +47,9 @@ describe("Topic 1.1 teacher exposure route", () => {
   });
 
   it("uses the session teacher and passes only stored identity fields", async () => {
-    const response = await POST(
-      request({
-        action: "recordTopic11Exposure",
-        classId: "class",
-        studentId: "student",
-        submissionId: "submission",
-      }),
-    );
+    const response = await POST(request(payload));
     expect(response.status).toBe(200);
-    expect(mocks.mutate).toHaveBeenCalledWith("topic11TeacherSubmission", {
+    expect(mocks.mutate).toHaveBeenCalledWith(writer, {
       teacherId: "teacher",
       learnerId: "student",
       classId: "class",
@@ -58,30 +58,33 @@ describe("Topic 1.1 teacher exposure route", () => {
     expect(await response.json()).toEqual({ delivery: "new" });
   });
 
-  it("rejects every unknown client trust field before the mutation", async () => {
-    const response = await POST(
-      request({
-        action: "recordTopic11Exposure",
-        classId: "class",
-        studentId: "student",
-        submissionId: "submission",
-        trusted: true,
-      }),
-    );
+  it.each([401, 403])("stops before mutation when the session check returns %i", async (status) => {
+    mocks.claims.mockResolvedValueOnce(new Response(null, { status }));
+    const response = await POST(request(payload));
+    expect(response.status).toBe(status);
+    expect(mocks.mutate).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    { trusted: true },
+    { teacherId: "other" },
+    { skillId: "skill" },
+    { nodeId: "node" },
+    { occurredAt: 1234 },
+    { submittedAt: 1234 },
+    { score: 1 },
+    { studentId: "" },
+    { classId: " " },
+    { submissionId: undefined },
+  ])("rejects client trust fields and invalid identifiers %j", async (extra) => {
+    const response = await POST(request({ ...payload, ...extra }));
     expect(response.status).toBe(400);
     expect(mocks.mutate).not.toHaveBeenCalled();
   });
 
   it("does not expose a server authorization reason", async () => {
     mocks.mutate.mockResolvedValueOnce({ accepted: false, reason: "submission_not_found" });
-    const response = await POST(
-      request({
-        action: "recordTopic11Exposure",
-        classId: "class",
-        studentId: "student",
-        submissionId: "submission",
-      }),
-    );
+    const response = await POST(request(payload));
     expect(response.status).toBe(400);
     expect(await response.json()).toEqual({
       error: "Could not complete this action. Check the selected class, student, and lesson.",
@@ -158,14 +161,7 @@ describe("Topic 1.1 teacher exposure route", () => {
     },
   ])("rejects a malformed teacher result without exposing it", async (result) => {
     mocks.mutate.mockResolvedValueOnce(result);
-    const response = await POST(
-      request({
-        action: "recordTopic11Exposure",
-        classId: "class",
-        studentId: "student",
-        submissionId: "submission",
-      }),
-    );
+    const response = await POST(request(payload));
     expect(response.status).toBe(400);
     expect(await response.json()).toEqual({
       error: "Could not complete this action. Check the selected class, student, and lesson.",
@@ -186,14 +182,14 @@ describe("Topic 1.1 teacher exposure route", () => {
         masteryBearing: false,
       },
     });
-    const response = await POST(
-      request({
-        action: "recordTopic11Exposure",
-        classId: "class",
-        studentId: "student",
-        submissionId: "submission",
-      }),
-    );
+    const response = await POST(request(payload));
+    expect(response.status).toBe(200);
+    expect(mocks.mutate).toHaveBeenCalledWith(writer, {
+      teacherId: "teacher",
+      learnerId: "student",
+      classId: "class",
+      submissionId: "submission",
+    });
     expect(await response.json()).toEqual({ delivery: "replay" });
   });
 });

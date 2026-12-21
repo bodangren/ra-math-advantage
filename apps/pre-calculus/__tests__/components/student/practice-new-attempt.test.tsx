@@ -337,6 +337,88 @@ const waiting = {
 const dashboardChecks = checks.filter(([, Pilot]) => Pilot !== PrecalculusMasteryAdvantagePilot);
 
 it.each(dashboardChecks)(
+  "keeps %s practice only after a previous introduction and preserves prerequisite help",
+  (_, Pilot, topic, index) => {
+    const { rerender } = render(
+      <Pilot knowledgeState={{ ...blocked, readiness: "ready", practiceOnly: true }} />,
+    );
+    expect(screen.getByText("Readiness: Practice only")).toBeVisible();
+    rerender(<Pilot knowledgeState={{ ...blocked, practiceOnly: true }} />);
+    expect(screen.getByText(/Readiness: Practice only\. /)).toBeVisible();
+    expectPracticeLink(topic, index);
+  },
+);
+
+it.each(dashboardChecks)(
+  "shows %s as practice only while a draft is awaiting teacher exposure",
+  async (_, Pilot, topic, index, maxScore) => {
+    for (const mode of ["guided_practice", "independent_practice"] as const) {
+      respond(maxScore - 1, maxScore, waiting);
+      const { unmount } = render(
+        <Pilot
+          mode={mode}
+          knowledgeState={{
+            ...blocked,
+            readiness: "awaiting_teacher_exposure",
+            practiceOnly: true,
+          }}
+        />,
+      );
+      expect(screen.getByText("Readiness: Practice only")).toBeVisible();
+      expect(screen.queryByText(/Complete the classroom introduction/)).toBeNull();
+      fireEvent.click(screen.getByText("Submit fixture"));
+      const again = await screen.findByRole("button", { name: "Start new attempt" });
+      expect(
+        screen.getByText(/Practice only\. This score does not count toward mastery\./),
+      ).toBeVisible();
+      expect(
+        screen.queryByText(/Complete this skill with your teacher|Mastery Advantage updated/),
+      ).toBeNull();
+      expect(screen.getByText("Server score: " + (maxScore - 1) + "/" + maxScore)).toBeVisible();
+      expectPracticeLink(topic, index);
+      fireEvent.click(again);
+      expect(screen.queryByRole("link")).toBeNull();
+      unmount();
+    }
+  },
+);
+
+it.each(dashboardChecks)(
+  "rejects a mastery receipt for a draft %s in either practice mode",
+  async (_, Pilot, topic, index, maxScore) => {
+    for (const mode of ["guided_practice", "independent_practice"] as const) {
+      const request = respond(maxScore - 1, maxScore, {
+        ...saved,
+        masteryApplied: true,
+        decision: { ...saved.decision, eligible: true, reason: "eligible", masteryBearing: true },
+      });
+      const { unmount } = render(
+        <Pilot mode={mode} knowledgeState={{ ...blocked, practiceOnly: true }} />,
+      );
+      expect(
+        screen.getByText(
+          Pilot === PrecalculusTopic15LeastPolynomialDegreePracticePilot
+            ? /degree score does not give credit for conjugate zeros/
+            : /Review prerequisite skills/,
+        ),
+      ).toBeVisible();
+      expectPracticeLink(topic, index);
+      fireEvent.click(screen.getByText("Submit fixture"));
+      await waitFor(() => expect(request).toHaveBeenCalledTimes(2));
+      expect(screen.queryByText(/Mastery Advantage updated/)).toBeNull();
+      const retry = await screen.findByRole("button", { name: "Retry evidence delivery" });
+      request.mockResolvedValueOnce(Response.json(saved));
+      fireEvent.click(retry);
+      await screen.findByRole("button", { name: "Start new attempt" });
+      expect(screen.getByText(/Your practice was saved/)).toBeVisible();
+      expectPracticeLink(topic, index);
+      expect(request).toHaveBeenCalledTimes(3);
+      unmount();
+    }
+  },
+);
+
+it.each(dashboardChecks)(
   "keeps %s help after a saved error while teacher introduction is pending",
   async (_, Pilot, topic, index, maxScore) => {
     for (const mode of ["guided_practice", "independent_practice"] as const) {

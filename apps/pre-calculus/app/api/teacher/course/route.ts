@@ -3,6 +3,7 @@ import { requireTeacherRequestClaims } from "@/lib/auth/server";
 import { fetchInternalMutation, internal } from "@/lib/convex/server";
 import { writtenPrompt } from "@/lib/lesson-source";
 import { z } from "zod";
+const exposureId = z.string().regex(/^\S+$/);
 const schema = z.discriminatedUnion("action", [
   z.object({
     action: z.literal("setEnrollmentStatus"),
@@ -44,54 +45,31 @@ const schema = z.discriminatedUnion("action", [
         (!grade.rationalReview && !grade.writtenReview) ||
         (grade.score < grade.maxScore && !(grade.rationalReview && grade.writtenReview)),
     ),
-  z
-    .object({
-      action: z.literal("recordTopic11Exposure"),
-      classId: z.string().min(1),
-      studentId: z.string().min(1),
-      submissionId: z.string().min(1),
-    })
-    .strict(),
+  z.strictObject({
+    action: z.enum(["recordTopic11Exposure", "recordPracticeExposure"]),
+    classId: exposureId,
+    studentId: exposureId,
+    submissionId: exposureId,
+  }),
 ]);
-const topic11DecisionSchema = z
-  .object({
-    idempotency: z.enum(["new", "replay", "conflict"]),
-    exposureState: z.enum(["awaiting_teacher_exposure", "introduced"]),
-    eligible: z.boolean(),
-    reason: z.enum([
-      "node_not_enabled",
-      "idempotency_conflict",
-      "teacher_led",
-      "awaiting_teacher_exposure",
-      "ungraded_evidence",
-      "eligible",
-    ]),
-    masteryBearing: z.boolean(),
+const teacherResultSchema = z
+  .strictObject({
+    persisted: z.boolean(),
+    masteryApplied: z.literal(false),
+    kstApplied: z.literal(false),
+    delivery: z.enum(["new", "replay"]),
+    decision: z.strictObject({
+      idempotency: z.enum(["new", "replay"]),
+      exposureState: z.literal("introduced"),
+      eligible: z.literal(false),
+      reason: z.literal("teacher_led"),
+      masteryBearing: z.literal(false),
+    }),
   })
-  .strict();
-const topic11TeacherResultSchema = z
-  .union([
-    z
-      .object({
-        persisted: z.boolean(),
-        masteryApplied: z.literal(false),
-        kstApplied: z.literal(false),
-        delivery: z.enum(["new", "replay"]),
-        decision: topic11DecisionSchema,
-      })
-      .strict(),
-    z.object({ accepted: z.literal(false), reason: z.literal("submission_not_found") }).strict(),
-  ])
   .refine(
     (result) =>
-      "accepted" in result ||
-      (result.decision.exposureState === "introduced" &&
-        result.decision.eligible === false &&
-        result.decision.reason === "teacher_led" &&
-        result.decision.masteryBearing === false &&
-        result.decision.idempotency === result.delivery &&
-        result.persisted === (result.delivery === "new")),
-    "Invalid Topic 1.1 teacher result",
+      result.decision.idempotency === result.delivery &&
+      result.persisted === (result.delivery === "new"),
   );
 export async function POST(request: Request) {
   const claims = await requireTeacherRequestClaims(request);
@@ -100,9 +78,14 @@ export async function POST(request: Request) {
   if (!parsed.success) return NextResponse.json({ error: "Invalid request" }, { status: 400 });
   const requestData = parsed.data;
   try {
-    if (requestData.action === "recordTopic11Exposure") {
+    if (
+      requestData.action === "recordTopic11Exposure" ||
+      requestData.action === "recordPracticeExposure"
+    ) {
       const result = await fetchInternalMutation(
-        internal.learningEvidence.submitTopic11TeacherSubmission,
+        requestData.action === "recordTopic11Exposure"
+          ? internal.learningEvidence.submitTopic11TeacherSubmission
+          : internal.learningEvidence.submitDashboardTeacherSubmission,
         {
           teacherId: claims.sub,
           learnerId: requestData.studentId,
@@ -110,9 +93,8 @@ export async function POST(request: Request) {
           submissionId: requestData.submissionId,
         },
       );
-      const safeResult = topic11TeacherResultSchema.safeParse(result);
-      if (!safeResult.success || "accepted" in safeResult.data)
-        throw new Error("Invalid Topic 1.1 exposure");
+      const safeResult = teacherResultSchema.safeParse(result);
+      if (!safeResult.success) throw new Error("Invalid classroom confirmation");
       return NextResponse.json({ delivery: safeResult.data.delivery });
     }
     if (requestData.action === "gradeResponse" && requestData.writtenReview) {

@@ -26,10 +26,27 @@ const evidenceResponseSchema = z
   })
   .strict();
 
-export function parseEvidenceResponse(value: unknown, message: string, alternate = false) {
+export function practiceReadiness(
+  state: { readiness: "ready" | "blocked" | "awaiting_teacher_exposure"; practiceOnly?: boolean },
+  blockedMessage = "Review prerequisite skills",
+) {
+  if (state.practiceOnly)
+    return state.readiness === "blocked" ? "Practice only. " + blockedMessage : "Practice only";
+  if (state.readiness === "blocked") return blockedMessage;
+  if (state.readiness === "ready") return "Ready";
+  return "Complete the classroom introduction";
+}
+
+export function pendingPracticeMessage(practiceOnly?: boolean) {
+  return practiceOnly
+    ? "Practice only. This score does not count toward mastery."
+    : "Complete this skill with your teacher before using Mastery Advantage.";
+}
+
+export function parseEvidenceResponse(value: unknown, message: string, practiceOnly = false) {
   const result = evidenceResponseSchema.safeParse(value);
   if (!result.success) throw new Error(message);
-  if (alternate && (!canReviewScore(result.data) || result.data.masteryApplied))
+  if (practiceOnly && (!canReviewScore(result.data) || result.data.masteryApplied))
     throw new Error(message);
   return result.data;
 }

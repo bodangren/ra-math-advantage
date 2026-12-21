@@ -3,6 +3,8 @@ import { formBLabel, practiceSeed } from "@/lib/practice/independent-form";
 import { OptionalPracticeLink } from "./OptionalPracticeLink";
 import {
   canReviewScore,
+  practiceReadiness,
+  pendingPracticeMessage,
   parseEvidenceResponse,
   postPracticeJson,
 } from "@/lib/practice/submission-client";
@@ -29,6 +31,7 @@ export type PrecalculusTopic15PolynomialInequalityKnowledgeState = {
   title: string;
   status: "not_started" | "in_progress" | "mastered" | "decaying";
   readiness: "ready" | "blocked" | "awaiting_teacher_exposure";
+  practiceOnly?: boolean;
 };
 
 type PracticeStatus = "idle" | "saving" | "saved" | "error";
@@ -142,13 +145,13 @@ export function PrecalculusTopic15PolynomialInequalityPracticePilot({
     const evidence = parseEvidenceResponse(
       await postPracticeJson(EVIDENCE_URL, JSON.stringify({ submissionId }), PRACTICE_ERROR),
       PRACTICE_ERROR,
-      alternate,
+      alternate || knowledgeState?.practiceOnly,
     );
     if (
       evidence.decision.reason === "awaiting_teacher_exposure" ||
       evidence.decision.exposureState === "awaiting_teacher_exposure"
     ) {
-      setFeedback("Complete this skill with your teacher before using Mastery Advantage.");
+      setFeedback(pendingPracticeMessage(knowledgeState?.practiceOnly));
     } else if (evidence.masteryApplied) {
       setFeedback("Mastery Advantage updated your practice record.");
     } else {
@@ -215,14 +218,7 @@ export function PrecalculusTopic15PolynomialInequalityPracticePilot({
         <div className="mt-4 rounded border border-subtle bg-background p-3">
           <p>{knowledgeState.title}</p>
           <p>Mastery state: {knowledgeState.status.replace("_", " ")}</p>
-          <p>
-            Readiness:{" "}
-            {knowledgeState.readiness === "blocked"
-              ? "Review prerequisite skills"
-              : knowledgeState.readiness === "awaiting_teacher_exposure"
-                ? "Complete the classroom introduction"
-                : "Ready"}
-          </p>
+          <p>Readiness: {practiceReadiness(knowledgeState)}</p>
         </div>
       )}
       <PolynomialInequalitySignChartActivity

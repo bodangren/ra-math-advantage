@@ -1,3 +1,4 @@
+import { dashboardIntroduction, dashboardSource } from "./dashboardIntroduction";
 import { practiceSeed } from "../lib/practice/independent-form";
 import {
   evaluateLearningEvidenceV1,
@@ -247,6 +248,7 @@ const topic11TeacherLedLearningEvidenceResultValidator = v.union(
 );
 
 const pilotKnowledgeStateValidator = v.object({
+  practiceOnly: v.optional(v.boolean()),
   nodeId: v.string(),
   title: v.string(),
   status: v.union(
@@ -1813,6 +1815,7 @@ export const getPrecalculusPhysicalContextKnowledgeState = internalQuery({
     const state = await getPrecalculusPhysicalContextKnowledgeStateHandler(ctx, args);
     return {
       ...state,
+      practiceOnly: !dashboardSource(`${state.nodeId}.worked_example`)?.approved,
       readiness: await getPracticeReadiness(ctx, args.learnerId, state.nodeId, args.now),
     };
   },
@@ -1840,6 +1843,7 @@ export const getPrecalculusTopic12KnowledgeState = internalQuery({
     const state = await getPrecalculusTopic12KnowledgeStateHandler(ctx, args);
     return {
       ...state,
+      practiceOnly: !dashboardSource(`${state.nodeId}.worked_example`)?.approved,
       readiness: await getPracticeReadiness(ctx, args.learnerId, state.nodeId, args.now),
     };
   },
@@ -1867,6 +1871,7 @@ export const getPrecalculusTopic12GraphAverageRateKnowledgeState = internalQuery
     const state = await getPrecalculusTopic12GraphAverageRateKnowledgeStateHandler(ctx, args);
     return {
       ...state,
+      practiceOnly: !dashboardSource(`${state.nodeId}.worked_example`)?.approved,
       readiness: await getPracticeReadiness(ctx, args.learnerId, state.nodeId, args.now),
     };
   },
@@ -1894,6 +1899,7 @@ export const getPrecalculusTopic12PointwiseLeastRateKnowledgeState = internalQue
     const state = await getPrecalculusTopic12PointwiseLeastRateKnowledgeStateHandler(ctx, args);
     return {
       ...state,
+      practiceOnly: !dashboardSource(`${state.nodeId}.worked_example`)?.approved,
       readiness: await getPracticeReadiness(ctx, args.learnerId, state.nodeId, args.now),
     };
   },
@@ -1921,6 +1927,7 @@ export const getPrecalculusTopic12PointwiseRateOrderingKnowledgeState = internal
     const state = await getPrecalculusTopic12PointwiseRateOrderingKnowledgeStateHandler(ctx, args);
     return {
       ...state,
+      practiceOnly: !dashboardSource(`${state.nodeId}.worked_example`)?.approved,
       readiness: await getPracticeReadiness(ctx, args.learnerId, state.nodeId, args.now),
     };
   },
@@ -1948,6 +1955,7 @@ export const getPrecalculusTopic12NegativeRateContextKnowledgeState = internalQu
     const state = await getPrecalculusTopic12NegativeRateContextKnowledgeStateHandler(ctx, args);
     return {
       ...state,
+      practiceOnly: !dashboardSource(`${state.nodeId}.worked_example`)?.approved,
       readiness: await getPracticeReadiness(ctx, args.learnerId, state.nodeId, args.now),
     };
   },
@@ -1978,6 +1986,7 @@ export const getPrecalculusTopic12QuadraticNegativeRateIntervalKnowledgeState = 
     );
     return {
       ...state,
+      practiceOnly: !dashboardSource(`${state.nodeId}.worked_example`)?.approved,
       readiness: await getPracticeReadiness(ctx, args.learnerId, state.nodeId, args.now),
     };
   },
@@ -2008,6 +2017,7 @@ export const getPrecalculusTopic13RatePatternClassificationKnowledgeState = inte
     );
     return {
       ...state,
+      practiceOnly: !dashboardSource(`${state.nodeId}.worked_example`)?.approved,
       readiness: await getPracticeReadiness(ctx, args.learnerId, state.nodeId, args.now),
     };
   },
@@ -2035,6 +2045,7 @@ export const getPrecalculusTopic13ConcavityKnowledgeState = internalQuery({
     const state = await getPrecalculusTopic13ConcavityKnowledgeStateHandler(ctx, args);
     return {
       ...state,
+      practiceOnly: !dashboardSource(`${state.nodeId}.worked_example`)?.approved,
       readiness: await getPracticeReadiness(ctx, args.learnerId, state.nodeId, args.now),
     };
   },
@@ -2065,6 +2076,7 @@ export const getTopic14PolynomialDegreeLeadingCoefficientKnowledgeState = intern
     );
     return {
       ...state,
+      practiceOnly: !dashboardSource(`${state.nodeId}.worked_example`)?.approved,
       readiness: await getPracticeReadiness(ctx, args.learnerId, state.nodeId, args.now),
     };
   },
@@ -2092,6 +2104,7 @@ export const getPrecalculusTopic14PolynomialExtremaKnowledgeState = internalQuer
     const state = await getPrecalculusTopic14PolynomialExtremaKnowledgeStateHandler(ctx, args);
     return {
       ...state,
+      practiceOnly: !dashboardSource(`${state.nodeId}.worked_example`)?.approved,
       readiness: await getPracticeReadiness(ctx, args.learnerId, state.nodeId, args.now),
     };
   },
@@ -2119,6 +2132,7 @@ export const getPrecalculusTopic14RateSignAndTrendKnowledgeState = internalQuery
     const state = await getPrecalculusTopic14RateSignAndTrendKnowledgeStateHandler(ctx, args);
     return {
       ...state,
+      practiceOnly: !dashboardSource(`${state.nodeId}.worked_example`)?.approved,
       readiness: await getPracticeReadiness(ctx, args.learnerId, state.nodeId, args.now),
     };
   },
@@ -2146,6 +2160,7 @@ export const getPrecalculusTopic14PolynomialEndBehaviorKnowledgeState = internal
     const state = await getPrecalculusTopic14PolynomialEndBehaviorKnowledgeStateHandler(ctx, args);
     return {
       ...state,
+      practiceOnly: !dashboardSource(`${state.nodeId}.worked_example`)?.approved,
       readiness: await getPracticeReadiness(ctx, args.learnerId, state.nodeId, args.now),
     };
   },
@@ -2176,6 +2191,7 @@ export const getPrecalculusTopic15RealZerosAndMultiplicitiesKnowledgeState = int
     );
     return {
       ...state,
+      practiceOnly: !dashboardSource(`${state.nodeId}.worked_example`)?.approved,
       readiness: await getPracticeReadiness(ctx, args.learnerId, state.nodeId, args.now),
     };
   },
@@ -2203,6 +2219,7 @@ export const getPrecalculusTopic15LeastPolynomialDegreeKnowledgeState = internal
     const state = await getPrecalculusTopic15LeastPolynomialDegreeKnowledgeStateHandler(ctx, args);
     return {
       ...state,
+      practiceOnly: !dashboardSource(`${state.nodeId}.worked_example`)?.approved,
       readiness: await getPracticeReadiness(ctx, args.learnerId, state.nodeId, args.now),
     };
   },
@@ -2230,6 +2247,7 @@ export const getPrecalculusTopic15PolynomialInequalityKnowledgeState = internalQ
     const state = await getPrecalculusTopic15PolynomialInequalityKnowledgeStateHandler(ctx, args);
     return {
       ...state,
+      practiceOnly: !dashboardSource(`${state.nodeId}.worked_example`)?.approved,
       readiness: await getPracticeReadiness(ctx, args.learnerId, state.nodeId, args.now),
     };
   },
@@ -2260,6 +2278,7 @@ export const getPrecalculusTopic16PolynomialEquationEndBehaviorKnowledgeState = 
     );
     return {
       ...state,
+      practiceOnly: !dashboardSource(`${state.nodeId}.worked_example`)?.approved,
       readiness: await getPracticeReadiness(ctx, args.learnerId, state.nodeId, args.now),
     };
   },
@@ -3244,6 +3263,53 @@ function isExactTopic11Acknowledgement(
 }
 
 /** Confirms a verified learner acknowledgement as teacher-led exposure. */
+export const submitDashboardTeacherSubmission = internalMutation({
+  args: {
+    teacherId: v.id("profiles"),
+    learnerId: v.id("profiles"),
+    classId: v.id("classes"),
+    submissionId: v.id("activity_submissions"),
+  },
+  returns: topic11TeacherLedLearningEvidenceResultValidator,
+  handler: async (ctx, args) => {
+    const [classroom, submission] = await Promise.all([
+      ctx.db.get("classes", args.classId),
+      ctx.db.get("activity_submissions", args.submissionId),
+    ]);
+    if (!classroom || !submission || submission.userId !== args.learnerId)
+      throw new Error("unauthorized_exposure");
+    const introduction = await dashboardIntroduction(
+      ctx,
+      args.teacherId,
+      [classroom],
+      submission,
+      Date.now(),
+    );
+    if (!introduction || !("evidence" in introduction))
+      throw new Error("invalid_source_submission");
+    // A teacher action takes effect now. A retry retains its original time.
+    const evidence = normalizeLearningEvidenceV1({
+      contractVersion: "learning-evidence.v1",
+      ...introduction.evidence,
+      origin: "teacher_led",
+      mode: "teaching",
+    });
+    const runtime = createPrecalculusLearningEvidenceRuntime({
+      store: createEvidenceStore(ctx),
+      masteryBridge: async () => undefined,
+    });
+    const result = await runtime.process({ learnerId: String(args.learnerId), evidence });
+    if (result.decision.idempotency === "conflict" || result.decision.reason !== "teacher_led")
+      throw new Error("invalid_source_submission");
+    return {
+      ...result,
+      masteryApplied: false as const,
+      kstApplied: false as const,
+      delivery: result.decision.idempotency === "replay" ? ("replay" as const) : ("new" as const),
+    };
+  },
+});
+
 export const submitTopic11TeacherSubmission = internalMutation({
   args: {
     teacherId: v.id("profiles"),

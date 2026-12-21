@@ -9824,6 +9824,22 @@ export async function hasCurrentTopic11Source(
   activityId: Id<"activities">,
   acknowledgedAt: number,
 ): Promise<boolean> {
+  return hasCurrentWorkedSource(
+    ctx,
+    lessonId,
+    activityId,
+    acknowledgedAt,
+    PRECALCULUS_TOPIC_11_SOURCE_COMPONENT_KEY,
+  );
+}
+
+export async function hasCurrentWorkedSource(
+  ctx: Pick<QueryCtx, "db">,
+  lessonId: Id<"lessons">,
+  activityId: Id<"activities">,
+  acknowledgedAt: number,
+  componentKey: string,
+): Promise<boolean> {
   const versions = (
     await ctx.db
       .query("lesson_versions")
@@ -9853,21 +9869,20 @@ export async function hasCurrentTopic11Source(
     return false;
   const workedPhase = workedPhases[0]!;
   const selectedLinks: unknown[] = [];
-  const workedSequence: unknown[] = [];
+  const workedSequence: number[] = [];
   for (const phase of phases) {
     const sections = await ctx.db
       .query("phase_sections")
       .withIndex("by_phase_version", (query) => query.eq("phaseVersionId", phase._id))
       .collect();
     for (const section of sections) {
-      if (String(phase._id) === String(workedPhase._id) && section.sequenceOrder === 2)
-        workedSequence.push(section);
+      if (String(phase._id) === String(workedPhase._id)) workedSequence.push(section.sequenceOrder);
       if (selectedRecord(section.content) && section.content.activityId === activityId) {
         selectedLinks.push({ phase, section });
       }
     }
   }
-  if (selectedLinks.length !== 1 || workedSequence.length !== 1) return false;
+  if (selectedLinks.length !== 1) return false;
   const selectedLink = selectedLinks[0] as {
     phase: Record<string, unknown>;
     section: Record<string, unknown>;
@@ -9877,10 +9892,13 @@ export async function hasCurrentTopic11Source(
     : null;
   return (
     String(selectedLink.phase._id) === String(workedPhase._id) &&
-    selectedLink.section === workedSequence[0] &&
-    selectedLink.section.sequenceOrder === 2 &&
+    Number.isSafeInteger(selectedLink.section.sequenceOrder) &&
+    Number(selectedLink.section.sequenceOrder) > 0 &&
+    (componentKey !== PRECALCULUS_TOPIC_11_SOURCE_COMPONENT_KEY ||
+      selectedLink.section.sequenceOrder === 2) &&
+    workedSequence.filter((order) => order === selectedLink.section.sequenceOrder).length === 1 &&
     selectedLink.section.sectionType === "activity" &&
-    content?.componentKey === PRECALCULUS_TOPIC_11_SOURCE_COMPONENT_KEY &&
+    content?.componentKey === componentKey &&
     Number.isFinite(selectedLink.section.createdAt) &&
     Number(selectedLink.section.createdAt) <= acknowledgedAt
   );

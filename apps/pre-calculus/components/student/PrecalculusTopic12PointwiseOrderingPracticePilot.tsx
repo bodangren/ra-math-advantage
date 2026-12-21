@@ -13,7 +13,12 @@ import {
   PRECALCULUS_TOPIC_12_POINTWISE_RATE_ORDERING_GUIDED_ACTIVITY_ID,
   PRECALCULUS_TOPIC_12_POINTWISE_RATE_ORDERING_INDEPENDENT_ACTIVITY_ID,
 } from "@/lib/learning-evidence/precalc-pilot";
-import { canReviewScore, parseEvidenceResponse } from "@/lib/practice/submission-client";
+import {
+  canReviewScore,
+  practiceReadiness,
+  pendingPracticeMessage,
+  parseEvidenceResponse,
+} from "@/lib/practice/submission-client";
 
 export type PrecalculusTopic12PointwiseOrderingPracticeMode =
   | "guided_practice"
@@ -24,6 +29,7 @@ export type PrecalculusTopic12PointwiseOrderingKnowledgeState = {
   title: string;
   status: "not_started" | "in_progress" | "mastered" | "decaying";
   readiness: "ready" | "blocked" | "awaiting_teacher_exposure";
+  practiceOnly?: boolean;
 };
 
 const ORDERING_PRACTICE_ERROR = "Unable to save the Topic 1.2 pointwise ordering practice.";
@@ -125,14 +131,14 @@ export function PrecalculusTopic12PointwiseOrderingPracticePilot({
     const evidence = parseEvidenceResponse(
       body,
       "Evidence delivery failed. Please retry.",
-      alternate,
+      alternate || knowledgeState?.practiceOnly,
     );
     const reason = evidence.decision.reason;
     if (
       reason === "awaiting_teacher_exposure" ||
       evidence.decision.exposureState === "awaiting_teacher_exposure"
     ) {
-      setFeedback("Complete this skill with your teacher before using Mastery Advantage.");
+      setFeedback(pendingPracticeMessage(knowledgeState?.practiceOnly));
     } else if (evidence.masteryApplied === true) {
       setFeedback("Mastery Advantage updated your practice record.");
     } else {
@@ -215,14 +221,7 @@ export function PrecalculusTopic12PointwiseOrderingPracticePilot({
         <div className="mt-4 rounded border border-subtle bg-background p-3">
           <p>{knowledgeState.title}</p>
           <p>Mastery state: {knowledgeState.status.replace("_", " ")}</p>
-          <p>
-            Readiness:{" "}
-            {knowledgeState.readiness === "blocked"
-              ? "Review prerequisite skills"
-              : knowledgeState.readiness === "awaiting_teacher_exposure"
-                ? "Complete the classroom introduction"
-                : "Ready"}
-          </p>
+          <p>Readiness: {practiceReadiness(knowledgeState)}</p>
         </div>
       )}
       <PointwiseRateOrderingActivity

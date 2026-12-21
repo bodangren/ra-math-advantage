@@ -9,6 +9,7 @@ export function createHarness() {
     activities: [],
   };
   const db = {
+    get: async (table: string, id: string) => rows[table]?.find((row) => row._id === id) ?? null,
     query: (table: string) => ({
       withIndex: (
         _name: string,
@@ -28,6 +29,7 @@ export function createHarness() {
           );
         return {
           collect: async () => matches(),
+          take: async (limit: number) => matches().slice(0, limit),
           first: async () => matches()[0] ?? null,
           unique: async () => {
             const found = matches();

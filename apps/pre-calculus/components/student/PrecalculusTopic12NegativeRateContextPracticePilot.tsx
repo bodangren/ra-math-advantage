@@ -1,7 +1,12 @@
 "use client";
 import { formBLabel, practiceSeed } from "@/lib/practice/independent-form";
 import { OptionalPracticeLink } from "./OptionalPracticeLink";
-import { canReviewScore, parseEvidenceResponse } from "@/lib/practice/submission-client";
+import {
+  canReviewScore,
+  practiceReadiness,
+  pendingPracticeMessage,
+  parseEvidenceResponse,
+} from "@/lib/practice/submission-client";
 
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -27,6 +32,7 @@ export type PrecalculusTopic12NegativeRateContextKnowledgeState = {
   title: string;
   status: "not_started" | "in_progress" | "mastered" | "decaying";
   readiness: "ready" | "blocked" | "awaiting_teacher_exposure";
+  practiceOnly?: boolean;
 };
 
 function createIdempotencyKey(): string {
@@ -105,13 +111,17 @@ export function PrecalculusTopic12NegativeRateContextPracticePilot({
     const body = await readJson(response);
     if (!response.ok) throw new Error("Evidence delivery failed.");
 
-    const evidence = parseEvidenceResponse(body, NEGATIVE_RATE_CONTEXT_PRACTICE_ERROR, alternate);
+    const evidence = parseEvidenceResponse(
+      body,
+      NEGATIVE_RATE_CONTEXT_PRACTICE_ERROR,
+      alternate || knowledgeState?.practiceOnly,
+    );
     const reason = evidence.decision.reason;
     if (
       reason === "awaiting_teacher_exposure" ||
       evidence.decision.exposureState === "awaiting_teacher_exposure"
     ) {
-      setFeedback("Complete this skill with your teacher before using Mastery Advantage.");
+      setFeedback(pendingPracticeMessage(knowledgeState?.practiceOnly));
     } else if (evidence.masteryApplied) {
       setFeedback("Mastery Advantage updated your practice record.");
     } else {
@@ -207,14 +217,7 @@ export function PrecalculusTopic12NegativeRateContextPracticePilot({
         <div className="mt-4 rounded border border-subtle bg-background p-3">
           <p>{knowledgeState.title}</p>
           <p>Mastery state: {knowledgeState.status.replace("_", " ")}</p>
-          <p>
-            Readiness:{" "}
-            {knowledgeState.readiness === "blocked"
-              ? "Review prerequisite skills"
-              : knowledgeState.readiness === "awaiting_teacher_exposure"
-                ? "Complete the classroom introduction"
-                : "Ready"}
-          </p>
+          <p>Readiness: {practiceReadiness(knowledgeState)}</p>
         </div>
       )}
       <NegativeRateContextChoiceActivity

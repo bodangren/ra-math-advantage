@@ -25,7 +25,7 @@ import {
   PRECALCULUS_TOPIC_16_POLYNOMIAL_EQUATION_END_BEHAVIOR_NODE_ID,
 } from "@/lib/learning-evidence/precalc-pilot";
 import { lessonChecks } from "@/lib/lesson-checks";
-import { Topic11ExposureForm } from "./Topic11ExposureForm";
+import { Topic11ExposureForm, type PracticeReviewStatus } from "./Topic11ExposureForm";
 
 type Classroom = { _id: string; name: string };
 type Student = {
@@ -42,6 +42,12 @@ type Student = {
     alternate?: true;
     submittedAt: number;
     topic11TeacherConfirmed?: boolean;
+    dashboardIntroduction?: {
+      topic: string;
+      skillTitle: string;
+      status: PracticeReviewStatus;
+      classChoices: { classId: string; className: string }[];
+    };
   }[];
 };
 export type Topic11TeacherCandidate = {
@@ -280,7 +286,8 @@ function latestScoredAttempt(attempts: PracticeAttempt[], max: number) {
     return attempt;
 }
 
-function PracticeResults({ submissions }: Pick<Student, "submissions">) {
+function PracticeResults({ student }: { student: Student }) {
+  const { submissions } = student;
   const reviews = new Map<PracticeAttempt, LessonCheck>();
   let degreeResult: PracticeAttempt | undefined;
   for (const [node, max, check] of [
@@ -326,6 +333,25 @@ function PracticeResults({ submissions }: Pick<Student, "submissions">) {
   return (
     <ul>
       {submissions.map((s) => {
+        const review = s.dashboardIntroduction;
+        if (review) {
+          return (
+            <li key={s._id}>
+              <Topic11ExposureForm
+                studentId={student.id}
+                studentName={student.name}
+                submissionId={s._id}
+                lessonTitle={review.skillTitle}
+                submittedAt={s.submittedAt}
+                practiceReview={review}
+                classes={review.classChoices.map(({ classId, className }) => ({
+                  id: classId,
+                  name: className,
+                }))}
+              />
+            </li>
+          );
+        }
         const check = reviews.get(s);
         return (
           <li key={s._id}>
@@ -357,6 +383,13 @@ export function TeacherCourse({
   topic11Candidates: Topic11TeacherCandidate[];
   gradebook?: boolean;
 }) {
+  const pendingReviews = data.students.some((student) =>
+    student.submissions.some(
+      ({ dashboardIntroduction }) =>
+        dashboardIntroduction?.status === "pending" &&
+        dashboardIntroduction.classChoices.length > 0,
+    ),
+  );
   const classSelect = (
     <label>
       Class
@@ -372,9 +405,13 @@ export function TeacherCourse({
   return (
     <div className="grid gap-6">
       <section>
-        <h2>Topic 1.1 classroom introductions</h2>
-        {topic11Candidates.length === 0 && (
-          <p>No Topic 1.1 classroom introductions are waiting for confirmation.</p>
+        <h2>{pendingReviews ? "Classroom introductions" : "Topic 1.1 classroom introductions"}</h2>
+        {pendingReviews ? (
+          <p>Open a student’s practice results to check classroom introductions.</p>
+        ) : (
+          topic11Candidates.length === 0 && (
+            <p>No Topic 1.1 classroom introductions are waiting for confirmation.</p>
+          )
         )}
         {topic11Candidates.map((candidate) => (
           <Topic11ExposureForm
@@ -528,7 +565,7 @@ export function TeacherCourse({
               These scores can include draft activities. Check independent work before recording
               mastery. A saved worked example does not confirm classroom instruction.
             </p>
-            <PracticeResults submissions={student.submissions} />
+            <PracticeResults student={student} />
             <p className="text-sm mt-4">Shows the latest 100 practice submissions.</p>
           </details>
         ))}
