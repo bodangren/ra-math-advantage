@@ -136,7 +136,7 @@ export async function independentHistory(
       !row.submissionData.parts.every((p) => expected.has(p.partId))
     )
       return [];
-    const review = lessonReview(stable, row.submissionData, row.score, row.maxScore);
+    const review = lessonReview(stable, row.submissionData, row.score, row.maxScore, "teacher");
     return [
       {
         ...detail,

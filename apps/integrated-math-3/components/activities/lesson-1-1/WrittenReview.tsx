@@ -141,6 +141,21 @@ export function WrittenReview({ task, teacher }: { task: Task; teacher?: boolean
           otherChecks={task.otherChecks}
         />
       )}
+      {teacher && task.teacherCheck && (
+        <p>
+          For <strong>{task.teacherCheck.step}</strong>, check the work first. If you need more
+          evidence,{" "}
+          <a
+            className="font-medium text-primary underline"
+            target="_blank"
+            rel="noopener noreferrer"
+            href={"/teacher/assessments?standard=" + task.teacherCheck.code}
+          >
+            open skill check {task.teacherCheck.code} in a new tab
+          </a>
+          . Use only the part that matches the error. This draft gives no automatic credit.
+        </p>
+      )}
       <p className="font-semibold">{task.check ? "Practice on paper" : "Check one step"}</p>
       <p>{task.question}</p>
       <details>

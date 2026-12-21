@@ -1,3 +1,4 @@
+import type skillChecks from "../../curriculum/independent-skill-checks.json";
 import type { reviewChecks } from "./lesson-review";
 import { z } from "zod";
 import {
@@ -177,6 +178,10 @@ export interface LessonPracticeReceipt {
   review?: keyof typeof reviewChecks;
   otherReviews?: (keyof typeof reviewChecks)[];
   writtenReview?: {
+    teacherCheck?: {
+      code: keyof typeof skillChecks;
+      step: string;
+    };
     check?: WrittenStepCheck;
     otherChecks?: { partId: string; step: string; check: WrittenStepCheck }[];
     partId: string;

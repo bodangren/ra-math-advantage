@@ -1112,7 +1112,13 @@ export async function getSubmissionDetailHandler(
       | Record<string, unknown>;
     const review =
       activity?.componentKey === LESSON11_COMPONENT && currentLessonPractice(activity)
-        ? lessonReview(activity.stableActivityId, row.submissionData, row.score, row.maxScore)
+        ? lessonReview(
+            activity.stableActivityId,
+            row.submissionData,
+            row.score,
+            row.maxScore,
+            "teacher",
+          )
         : undefined;
     const evidence: SubmissionEvidence = {
       kind: "practice",

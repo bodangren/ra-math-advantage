@@ -4,9 +4,11 @@ import { lessonReview } from "@/convex/lib/lesson_review";
 import { AUTHORED_LESSON_EXAMPLES } from "@/lib/activities/server-grading";
 import { gradeLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
 import credit from "@/curriculum/skill-graph/im3-independent-practice-credit.json";
+import bank from "@/curriculum/independent-skill-checks.json";
 import written from "@/curriculum/independent-written-review.json";
 
 it("selects a short check for each scored field on every assigned or held paper review", () => {
+  const selected = new Set<string>();
   let fields = 0;
   let tasks = 0;
   const missing: string[] = [];
@@ -56,6 +58,41 @@ it("selects a short check for each scored field on every assigned or held paper 
         parts,
       } as Parameters<typeof lessonReview>[1];
       const receipt = lessonReview(stable, data, parts.length - 1, parts.length)?.writtenReview;
+      expect(receipt).not.toHaveProperty("teacherCheck");
+      const teacher = lessonReview(
+        stable,
+        data,
+        parts.length - 1,
+        parts.length,
+        "teacher",
+      )?.writtenReview;
+      if (key === "9.6-4") {
+        expect(teacher?.teacherCheck?.code, missed.partId).toBe(
+          missed.partId === "i4-at-9" ? "9g" : undefined,
+        );
+        if (missed.partId === "i4-at-9") {
+          for (const dependency of ["i4-period", "i4-model", "i4-amplitude", "i4-midline"]) {
+            const both = parts.map((p) =>
+              p.partId === dependency ? { ...p, isCorrect: false, score: 0 } : p,
+            );
+            const result = lessonReview(
+              stable,
+              { ...data, parts: both },
+              parts.length - 2,
+              parts.length,
+              "teacher",
+            );
+            expect(result?.writtenReview?.check?.prompt, dependency).toBeTruthy();
+            expect(result?.writtenReview?.teacherCheck, dependency).toBeUndefined();
+          }
+        }
+      }
+      const nameOfSkill = teacher?.teacherCheck;
+      if (nameOfSkill) {
+        expect(Object.hasOwn(bank, nameOfSkill.code)).toBe(true);
+        expect(nameOfSkill.step).toBe(receipt?.step);
+        selected.add(nameOfSkill.code);
+      }
       const check = receipt?.check;
       const name = key + " / " + missed.partId;
       fields++;
@@ -103,11 +140,12 @@ it("selects a short check for each scored field on every assigned or held paper 
       key,
     ).toEqual([...distinct.keys()]);
   }
+  expect([...selected].sort()).toEqual(Object.keys(bank).sort());
   expect({ tasks, fields }).toEqual({ tasks: 256, fields: 1804 });
   expect(missing.slice(0, 10), missing.length + " uncovered fields").toEqual([]);
 });
 
-function reviewErrors(key: string, errors: string[]) {
+function reviewErrors(key: string, errors: string[], audience: "student" | "teacher" = "student") {
   const [lesson, example] = key.split("-");
   const practice = AUTHORED_LESSON_EXAMPLES[lesson].find(
     (e) => e.number === Number(example),
@@ -134,6 +172,7 @@ function reviewErrors(key: string, errors: string[]) {
     data,
     parts.length - errors.length,
     parts.length,
+    audience,
   );
 }
 
@@ -182,4 +221,51 @@ it("checks each expression for the ticket model in IM1 before combining them", (
     expect(task?.partId).toBe(field);
     expect(task?.check?.source).toBe("IM1 Lesson 1.2");
   }
+});
+
+it("uses the IM1 source for sample bias and question wording without prescribing it for all errors", () => {
+  for (const [key, field] of [
+    ["8.1-2", "independent-5-bias"],
+    ["8.1-2", "independent-5-reason"],
+    ["8.1-3", "independent-10-bias"],
+    ["8.1-3", "independent-10-reason"],
+  ])
+    expect(reviewErrors(key, [field])?.writtenReview?.check?.source).toBe("IM1 Lesson 9.3");
+  expect(reviewErrors("8.1-2", ["independent-5-method"])?.writtenReview?.check?.source).toBe(
+    "Current step",
+  );
+});
+
+it("offers a matching teacher task for a missed operation only", () => {
+  for (const [key, field, code] of [
+    ["4.1-2", "independent-excluded-input", "4a"],
+    ["4.5-4", "independent-combined", "4j"],
+    ["4.5-4", "independent-factorization"],
+    ["4.5-5", "product-2", "4j"],
+    ["5.3-3", "substitution", "5e"],
+    ["6.1-1", "independent-4-base", "6a"],
+    ["7.5-1", "independent-2-model", "7i"],
+    ["7.5-4", "independent-20-constant", "7j"],
+    ["8.1-2", "independent-5-bias", "8a"],
+    ["8.2-2", "independent-17-compare", "8c"],
+    ["8.4-2", "independent-fresh-p0", "8f"],
+    ["9.1-1", "terminal-angle-degrees", "9a"],
+    ["9.1-6", "arc-length-exact", "9b"],
+    ["9.3-3", "period", "9g"],
+    ["4.5-5", "setup"],
+    ["6.1-3", "independent-17-common-base"],
+    ["8.2-2", "independent-17-random-cutoff"],
+    ["9.1-6", "direction"],
+    ["9.1-6", "arc-length-approx"],
+    ["9.2-6", "reference-angle"],
+    ["9.3-3", "first-maximum"],
+  ]) {
+    const review = reviewErrors(key, [field], "teacher")?.writtenReview;
+    expect(review?.partId, key).toBe(field);
+    expect(review?.teacherCheck?.code, key + " " + field).toBe(code);
+    expect(reviewErrors(key, [], "teacher")).toBeUndefined();
+  }
+  const review = reviewErrors("4.5-5", ["setup", "product-2"], "teacher")?.writtenReview;
+  expect(review?.partId).toBe("setup");
+  expect(review?.teacherCheck).toEqual({ code: "4j", step: review?.otherChecks?.[0].step });
 });

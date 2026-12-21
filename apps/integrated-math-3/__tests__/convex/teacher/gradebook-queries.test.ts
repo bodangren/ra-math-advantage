@@ -1859,6 +1859,8 @@ describe("dated Independent evidence for the student standards report", () => {
         },
       ]);
       const entry = report!.history[0];
+      if (key === "8.4-2") expect(entry.writtenReview?.teacherCheck?.code).toBe("8f");
+      if (key === "4.1-4") expect(entry.writtenReview?.teacherCheck).toBeUndefined();
       if (entry.review) {
         withReview.push(key);
         expect(entry.writtenReview).toBeUndefined();

@@ -112,3 +112,17 @@ it("lets the teacher inspect other missed steps without revealing the answer", (
   expect(screen.getByText(later.check.explanation)).toBeVisible();
   expect(screen.getByText(task.check.explanation)).not.toBeVisible();
 });
+
+it("keeps the independent skill question in the teacher view and names the relevant step", () => {
+  const written = { ...task, teacherCheck: { code: "8f" as const, step: "Probability of zero" } };
+  const { rerender } = render(<WrittenReview task={written} />);
+  expect(screen.queryByRole("link")).toBeNull();
+  rerender(<WrittenReview teacher task={written} />);
+  const link = screen.getByRole("link", { name: /skill check 8f/i });
+  expect(link).toHaveAttribute("href", "/teacher/assessments?standard=8f");
+  expect(link).toHaveAttribute("target", "_blank");
+  expect(screen.getByText(/Probability of zero/)).toBeVisible();
+  expect(screen.getByText(/no automatic credit/i)).toBeVisible();
+  rerender(<WrittenReview teacher task={task} />);
+  expect(screen.queryByRole("link")).toBeNull();
+});

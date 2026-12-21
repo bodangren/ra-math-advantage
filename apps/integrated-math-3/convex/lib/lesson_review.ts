@@ -206,6 +206,89 @@ function writtenStep([source, prompt, answer, wrongA, wrongB, hint, explanation]
   return { source, prompt, choices: [answer, wrongA, wrongB].sort(), answer, hint, explanation };
 }
 
+// Only the marked operation can suggest a written check. A lesson score cannot.
+function writtenSkill(key: string, part: string, grades: ReadonlyMap<string, boolean | undefined>) {
+  switch (key) {
+    case "4.1-1":
+    case "4.1-2":
+      return "4a";
+    case "4.1-3":
+      return part === "independent-combined-function" ? "4a" : undefined;
+    case "4.5-3":
+      return "4j";
+    case "4.5-4":
+      return part === "independent-combined" ? "4j" : undefined;
+    case "4.5-5":
+      return /^(product|simplified)-[1-4]$/.test(part) ? "4j" : undefined;
+    case "5.3-1":
+      return /^independent-(3|5|9)-(exponents|answer)$/.test(part) ? "5e" : undefined;
+    case "5.3-2":
+      return /^independent-(rule|y-neg[2347]|asymptote)$/.test(part) ? "5e" : undefined;
+    case "5.3-3":
+      return "5e";
+    case "5.3-4":
+      return ["exponential-rule", "v129", "v128"].includes(part) ? "5e" : undefined;
+    case "6.1-1":
+    case "6.1-2":
+      return "6a";
+    case "6.1-3":
+      return ["independent-17-base", "independent-17-argument"].includes(part) ? "6a" : undefined;
+    case "7.5-1":
+    case "7.5-2":
+      return "7i";
+    case "7.5-3":
+    case "7.5-4":
+      return "7j";
+    case "8.1-1":
+    case "8.1-2":
+    case "8.1-3":
+      return "8a";
+    case "8.1-4":
+    case "8.1-5":
+      return /^independent-(11|16)-(sample|population)$/.test(part) ? "8a" : undefined;
+    case "8.2-2":
+      return /^independent-17-(ace-probability|trial-count|observed-aces|experimental-probability|compare)$/.test(
+        part,
+      )
+        ? "8c"
+        : undefined;
+    case "8.2-3":
+      return /^independent-15-(theoretical-probability|raffle-count|all-basketball-count|frequency|compare)$/.test(
+        part,
+      )
+        ? "8c"
+        : undefined;
+    case "8.4-1":
+    case "8.4-2":
+      return "8f";
+    case "9.1-1":
+    case "9.1-2":
+    case "9.1-3":
+      return "9a";
+    case "9.1-4":
+    case "9.1-5":
+      return "9b";
+    case "9.1-6":
+      return ["radius", "central-angle", "arc-length-exact"].includes(part) ? "9b" : undefined;
+    case "9.2-5":
+      return ["terminal-angle", "coterminal-angle-degrees"].includes(part) ? "9a" : undefined;
+    case "9.2-6":
+    case "9.3-5":
+      return part === "coterminal-angle" ? "9a" : undefined;
+    case "9.6-4":
+      // A wrong tide model can also produce a wrong depth at nine hours.
+      return part === "i4-at-9" &&
+        ["i4-amplitude", "i4-midline", "i4-period", "i4-model"].every(
+          (id) => grades.get(id) === true,
+        )
+        ? "9g"
+        : undefined;
+    case "9.3-3":
+    case "9.3-4":
+      return part === "period" ? "9g" : undefined;
+  }
+}
+
 // One missed step can affect later answers. Keep later checks optional.
 // Never infer a failure from an absent grade or write mastery from a review.
 export function lessonReview(
@@ -213,6 +296,7 @@ export function lessonReview(
   data: Doc<"activity_submissions">["submissionData"],
   score: number | undefined,
   maxScore: number | undefined,
+  audience: "student" | "teacher" = "student",
 ): Pick<LessonPracticeReceipt, "review" | "otherReviews" | "writtenReview"> | undefined {
   if (!stableActivityId) return;
   const match = /^math\.im3\.lesson\.(\d+\.\d+)\.example-([1-9]\d*)\.independent$/.exec(
@@ -258,7 +342,24 @@ export function lessonReview(
   const step = label(missed.partId);
   if (!step) return;
   const [question, explanation, problem, solution] = written[key as keyof typeof written];
-  const task = { partId: missed.partId, step, question, explanation, problem, solution };
+  const task: NonNullable<LessonPracticeReceipt["writtenReview"]> = {
+    partId: missed.partId,
+    step,
+    question,
+    explanation,
+    problem,
+    solution,
+  };
+  if (audience === "teacher") {
+    for (const { partId } of [missed, ...later]) {
+      const code = writtenSkill(key, partId, grades);
+      const marked = label(partId);
+      if (code && marked) {
+        task.teacherCheck = { code, step: marked };
+        break;
+      }
+    }
+  }
   const probe = paperChecks[key]?.[missed.partId];
   if (!probe) return { writtenReview: task };
   const check = writtenStep(probe);

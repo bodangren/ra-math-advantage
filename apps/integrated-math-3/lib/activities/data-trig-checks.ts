@@ -28,7 +28,7 @@ const systematic: StepCheck = [
   "The interval stays at five entries. A census would include every entry.",
 ];
 const samplingBias: StepCheck = [
-  "Current step",
+  "IM1 Lesson 9.3",
   "Which sample is most likely to overstate school interest in chess?",
   "Chess club members only",
   "All students",
@@ -37,7 +37,7 @@ const samplingBias: StepCheck = [
   "Students outside the club have no opportunity to respond to the club survey.",
 ];
 const coverage: StepCheck = [
-  "Current step",
+  "IM1 Lesson 9.3",
   "A survey of all residents uses a list of homeowners. Who has no chance of selection if excluded from this list?",
   "Renters who own no home",
   "Homeowners on the list",
@@ -46,7 +46,7 @@ const coverage: StepCheck = [
   "Random selection from a list still leaves out anyone absent from that list.",
 ];
 const leading: StepCheck = [
-  "Current step",
+  "IM1 Lesson 9.3",
   "Which question encourages a yes answer?",
   "Should we keep our wonderful library?",
   "Should we keep the library?",
@@ -55,7 +55,7 @@ const leading: StepCheck = [
   "The adjective “wonderful” suggests a favorable judgment.",
 ];
 const neutral: StepCheck = [
-  "Current step",
+  "IM1 Lesson 9.3",
   "Which replacement asks for a preference without suggesting one?",
   "Which route do you prefer?",
   "Why prefer the slow route?",
