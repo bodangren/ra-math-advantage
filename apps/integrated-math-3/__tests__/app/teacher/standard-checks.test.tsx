@@ -216,3 +216,112 @@ it("opens a clean entry copy and keeps the selected stage when switching views",
     href + "&form=return",
   );
 });
+
+function skillChecks(): Record<string, Task> {
+  return JSON.parse(readFileSync("curriculum/independent-skill-checks.json", "utf8"));
+}
+
+it("separates the twelve skill checks from the 41 Common Core checks", async () => {
+  const { container } = render(await page({}));
+  expect(screen.getByRole("heading", { name: "Independent skill checks" })).toBeVisible();
+  expect(container.querySelectorAll("#standards li a")).toHaveLength(41);
+  expect(container.querySelectorAll("#skill-checks a")).toHaveLength(12);
+  for (const [code, item] of Object.entries(skillChecks())) {
+    const a = container.querySelector(
+      `#skill-checks a[href="/teacher/assessments?standard=${code}"]`,
+    );
+    expect(a).toHaveTextContent(item.title);
+    expect(container.textContent).not.toContain(item.entry.prompt);
+  }
+});
+
+it("covers the twelve exact skill rows without assigning credit or repeating a question", () => {
+  const report = JSON.parse(
+    readFileSync("../../outputs/hs-curriculum-review.html", "utf8")
+      .split('<script id="data" type="application/json">')[1]
+      .split("</script>")[0],
+  ) as { skills: Record<string, string>[] };
+  const rows = {
+    "4a": 779,
+    "4j": 786,
+    "5e": 796,
+    "6a": 800,
+    "7i": 820,
+    "7j": 821,
+    "8a": 825,
+    "8c": 829,
+    "8f": 832,
+    "9a": 837,
+    "9b": 589,
+    "9g": 842,
+  };
+  const prompts = new Set([
+    ...Object.values(checks()).flatMap((c) => stages.map((stage) => c[stage].prompt)),
+    ...Object.values(forms).flatMap((c) => [c.initial.prompt, c.retake.prompt]),
+  ]);
+  const items = skillChecks();
+  expect(Object.keys(items).sort()).toEqual(Object.keys(rows).sort());
+  for (const [code, number] of Object.entries(rows)) {
+    const item = items[code];
+    expect(item.row).toBe(number);
+    const skill = report.skills.find((s) => Number(s["Review row"]) === number)!;
+    expect(
+      skill["All lessons and evidence status"].split(" | ").map((l) => l.split(" ")[0]),
+    ).toContain(item.lesson.replace(" ", "."));
+    expect(Object.values(credit.assigned)).not.toContain(skill["Skill ID"]);
+    for (const stage of stages) {
+      const { prompt, solution } = item[stage];
+      expect(prompts.has(prompt)).toBe(false);
+      prompts.add(prompt);
+      expect(prompt).not.toContain(solution);
+      expect(solution.length).toBeGreaterThan(30);
+    }
+    expect(prompts.has(item.check)).toBe(false);
+    prompts.add(item.check);
+  }
+});
+it("protects each skill key and keeps the missed step out of all student copies", async () => {
+  session.mockRejectedValueOnce(Error("staff only"));
+  await expect(page({ standard: "4a", view: "key" })).rejects.toThrow("staff only");
+  for (const [standard, item] of Object.entries(skillChecks())) {
+    for (const form of stages)
+      for (const view of ["questions", "key"]) {
+        const { container, unmount } = render(await page({ standard, form, view }));
+        const text = container.querySelector("article")!.textContent!;
+        expect(text).toContain(item[form].prompt);
+        for (const other of stages)
+          if (other !== form) expect(text).not.toContain(item[other].prompt);
+        for (const part of [
+          item[form].solution,
+          item.check,
+          item.help,
+          item.criteria,
+          "Skill row " + item.row,
+        ]) {
+          expect(text.includes(part), standard + " " + form).toBe(view === "key");
+        }
+        unmount();
+      }
+  }
+});
+
+it("keeps the arc and period questions distinct from both scheduled Module 9 tests", () => {
+  const tasks = skillChecks();
+  const arc = tasks["9b"];
+  expect(arc.entry.prompt).toContain("24 cm");
+  expect(arc.entry.prompt).toContain("112.5°");
+  expect(arc.entry.solution).toContain("15π cm");
+  expect((24 * 112.5) / 180).toBe(15);
+  expect(arc.return.prompt).toContain("126°");
+  expect(arc.return.solution).toContain("−7π/10");
+  const entry = tasks["9g"].entry;
+  expect(entry.prompt).toContain("sin(πt/12)");
+  expect(entry.prompt).toContain("t = 58");
+  expect(80 + 12 * Math.sin((Math.PI * 58) / 12)).toBeCloseTo(86);
+  expect(entry.solution).toContain("86 cm");
+  const final = tasks["9g"].confirmation;
+  expect(final.prompt).toContain("sin(πt/8)");
+  expect(final.prompt).toContain("t = 42");
+  expect(8 * Math.sin((Math.PI * 42) / 8)).toBeCloseTo(-4 * Math.sqrt(2));
+  expect(final.solution).toContain("30 − 4√2 mm");
+});

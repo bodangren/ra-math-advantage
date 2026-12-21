@@ -1,0 +1,242 @@
+{
+  "4a": {
+    "title": "Four operations on functions",
+    "lesson": "IM3 4.1",
+    "row": 779,
+    "criteria": "Check all four rules and their domains separately. Require the common input domain and every original divisor restriction. A simplified formula alone cannot establish the quotient domain.",
+    "check": "Let p(x) = 3(x + 8) and q(x) = x + 8. Is p/q the constant function 3 on all real numbers? Explain.",
+    "help": "Check the original divisor first. At −8 the quotient is 0/0. Cancel x + 8 only for x ≠ −8. The quotient equals 3 on that smaller domain. Review IM2 12.9, row 722.",
+    "entry": {
+      "prompt": "Let f(x) = x² + x − 12 and g(x) = x − 3 for real x. Find f + g, f − g, fg and f/g. Expand the product and simplify the quotient. Give the domain of each result. Explain whether x = 3 works in each rule.",
+      "solution": "The sum is x² + 2x − 15. The difference is x² − 9. The product is x³ − 2x² − 15x + 36. All three accept every real input, including 3. Since f(x) = (x − 3)(x + 4), the quotient is x + 4 for x ≠ 3. At 3 the original divisor is zero."
+    },
+    "return": {
+      "prompt": "A sensor gives A(t) = 2t + 1 for 0 ≤ t ≤ 9 and B(t) = 6 − t for 2 ≤ t ≤ 11. Find B − A, A + B, AB and A/B. State the allowed times for each rule. Which outputs exist at t = 6?",
+      "solution": "Both readings exist from 2 through 9. On [2, 9], B − A = 5 − 3t, A + B = t + 7 and AB = −2t² + 11t + 6. At 6 these give −13, 13 and 0. The quotient (2t + 1)/(6 − t) uses the same interval except t = 6, where B is zero."
+    },
+    "confirmation": {
+      "prompt": "For real x let u(x) = x + 2 and v(x) = x² − 4. A student gives 1/(x − 2) as the full rule for u/v. Check the claim. Also find u − v, u + v and uv. State the domain of each result and explain the restrictions.",
+      "solution": "Factor v(x) = (x + 2)(x − 2). The quotient simplifies to 1/(x − 2), but both −2 and 2 make the original denominator zero. Exclude both from the real domain. The difference is −x² + x + 6. The sum is x² + x − 2. The product is x³ + 2x² − 4x − 8. These three rules accept every real number."
+    }
+  },
+  "4j": {
+    "title": "Sums, differences and products of radicals",
+    "lesson": "IM3 4.5",
+    "row": 786,
+    "criteria": "Require extraction of all perfect powers, correct signs and separate treatment of unlike radicals. Check multiplication independently. These operations give only part of the evidence for N-RN.A.2.",
+    "check": "Simplify √75 − √27 + √7. Then expand √3(√3 + √7). Which terms can you combine?",
+    "help": "Extract squares first. The difference is 5√3 − 3√3 = 2√3. Keep √7 separate, so the sum is 2√3 + √7. Distribution gives 3 + √21. Review IM2 10.6, rows 681, 678 and 680.",
+    "entry": {
+      "prompt": "Let A = √72 + √5 and B = √32 − 2√5. Find A + B, A − B and AB. Show the products before combining terms. Give exact answers in simplest form.",
+      "solution": "A = 6√2 + √5 and B = 4√2 − 2√5. Adding gives 10√2 − √5. Subtracting gives 2√2 + 3√5. The product is 48 − 12√10 + 4√10 − 10 = 38 − 8√10. The remaining radicals in each sum have different radicands."
+    },
+    "return": {
+      "prompt": "A rectangle has length (√108 + √2) cm and width (√48 − √2) cm. Find the sum of the two dimensions, the difference between the length and width, and the area. Show each operation. Give simplified exact results with units.",
+      "solution": "The length is (6√3 + √2) cm. The width is (4√3 − √2) cm. The sum is 10√3 cm. Subtract the entire width to get (2√3 + 2√2) cm. The area is (72 − 6√6 + 4√6 − 2) cm² = (70 − 2√6) cm²."
+    },
+    "confirmation": {
+      "prompt": "Simplify √98 − 2√8 + √18 − √11. Then expand (√14 + 3√2)(√14 − 3√2). Explain why the two middle terms cancel in the product and why one radical stays separate in the first expression.",
+      "solution": "The first expression is 7√2 − 4√2 + 3√2 − √11 = 6√2 − √11. The squarefree radicands 2 and 11 differ. The product is 14 − 3√28 + 3√28 − 18 = −4. The middle products have equal magnitudes and opposite signs."
+    }
+  },
+  "5e": {
+    "title": "Expressions and models with base e",
+    "lesson": "IM3 5.3",
+    "row": 796,
+    "criteria": "Check the exponent rule, initial value, second value, graph and target time separately. Require an explanation of continuous change in the model. This work covers parts of F-IF.C.7e and F-LE.B.5.",
+    "check": "A culture has mass M(t) = 23e^(−t/7) grams after t hours. Find M(0) and M(7) exactly. Which mass is smaller?",
+    "help": "Substitute each time. Since e⁰ = 1, M(0) = 23 g. Since e⁻¹ = 1/e, M(7) = 23/e g. This is smaller because e > 1. Review IM1 8.1, row 271.",
+    "entry": {
+      "prompt": "A model gives the area of a colony in cm² after t hours as A(t) = 2 + 18e^(t/2)/(3e^(t/4)), t ≥ 0. Simplify. Find A(0) and A(4) to the nearest hundredth. Sketch the curve and name its horizontal asymptote for the full real extension. Explain how A − 2 changes in four hours. Use a graph or table to find when A = 14 to the nearest thousandth of an hour.",
+      "solution": "Divide the coefficients and subtract exponents. A(t) = 2 + 6e^(t/4). The curve rises from (0, 8) through (4, 18.31) and grows without bound. Its extension approaches y = 2 as t decreases without bound. The excess above 2 grows continuously. Every four hours the exponent increases by 1, so the excess multiplies by e. The graph meets y = 14 at about 2.773 hours. At 2.7725 and 2.773 hours the areas are about 13.99973 and 14.00123 cm²."
+    },
+    "return": {
+      "prompt": "After t minutes a sensor reads B(t) = 4 + 14e^t · e^(−4t/3) volts for t ≥ 0. Combine the powers. Sketch the graph. Give its horizontal asymptote and its values at 0 and 3 minutes to the nearest hundredth. Explain what happens to the voltage above 4 volts every three minutes. Use technology to estimate when the sensor reads 10 volts to the nearest thousandth of a minute.",
+      "solution": "Add exponents to get t − 4t/3 = −t/3. Thus B(t) = 4 + 14e^(−t/3). Draw a decreasing curve from (0, 18) through (3, 9.15). It approaches y = 4 from above. The excess decays continuously. Every three minutes the exponent decreases by 1, so divide the excess by e. The readings at 2.5415 and 2.542 minutes are about 10.00079 and 9.99979 volts. The time is about 2.542 minutes."
+    },
+    "confirmation": {
+      "prompt": "A liquid warms in a room. Its temperature in degrees Celsius after t minutes is C(t) = 45 − 18(e^(−t/8))² for t ≥ 0. Simplify the power. Sketch the graph with its horizontal asymptote. Mark the values at t = 0 and t = 4 to the nearest hundredth. Explain why the temperature rises although the exponent decreases. Describe the change in the gap to 45 every four minutes. Use a graph or table to find when C = 40 to the nearest thousandth of a minute.",
+      "solution": "Multiply the exponent by 2. Then C(t) = 45 − 18e^(−t/4). The positive gap 45 − C decays continuously. Every four minutes it divides by e. Subtracting a smaller gap raises the temperature. Draw a rising curve from (0, 27) through (4, 38.38) toward y = 45 from below. At 5.1235 and 5.124 minutes the values are about 39.99971 and 40.00033 °C. The time is about 5.124 minutes."
+    }
+  },
+  "6a": {
+    "title": "Logarithmic and exponential forms",
+    "lesson": "IM3 6.1",
+    "row": 800,
+    "criteria": "Require both conversion directions, valid bases and positive arguments. Check that the student identifies the exponent and explains the inverse relationship. One direction alone gives partial evidence.",
+    "check": "Solve 16^x = 1/8 by writing both sides with base 2. Which number is the exponent on 16?",
+    "help": "Write 2^(4x) = 2^(−3). The common base is positive and differs from 1. Equal powers give 4x = −3, so the exponent on 16 is −3/4. Review IM2 10.7, row 684.",
+    "entry": {
+      "prompt": "Write log₉(1/27) = −3/2 in exponential form. Write 11³ = 1331 in logarithmic form. Identify each exponent and check the base and argument. Explain why converting in either direction preserves the statement.",
+      "solution": "The first statement gives 9^(−3/2) = 1/27 because √9 = 3 and 1/3³ = 1/27. The second gives log₁₁(1331) = 3. The exponents are −3/2 and 3. Both bases are positive and differ from 1. Both arguments are positive. A logarithm returns the exponent needed to produce its argument from its base."
+    },
+    "return": {
+      "prompt": "A signal keeps one fifth of its strength each minute. Write (1/5)⁴ = 1/625 in logarithmic form and interpret the result. Convert log₈(4) = 2/3 to exponential form and verify it. Check both bases and arguments. Explain what operation the logarithm reverses.",
+      "solution": "The log base 1/5 of 1/625 equals 4. The exponent 4 gives the number of minutes until 1/625 of the strength remains. The second equation is 8^(2/3) = 4 because the cube root of 8 is 2 and 2² = 4. Both bases are positive and unequal to 1. Both arguments are positive. Taking the logarithm with the same base recovers the exponent."
+    },
+    "confirmation": {
+      "prompt": "A student changes log₁₃(169) = 2 into 2¹³ = 169. Correct the equation and explain the error. Convert 36^(−1/2) = 1/6 into logarithmic form. Check the bases and arguments. Explain why the same conversion rule cannot give a unique answer for log₁(1).",
+      "solution": "The student switched the base and exponent. Keep 13 as the base to get 13² = 169. The second statement gives log₃₆(1/6) = −1/2 because 1/√36 = 1/6. Both bases are positive and differ from 1. Both arguments are positive. A logarithm gives the unique exponent for that output. Every real exponent on 1 gives 1, so the inverse cannot select one exponent."
+    }
+  },
+  "7i": {
+    "title": "Direct and joint variation",
+    "lesson": "IM3 7.5",
+    "row": 820,
+    "criteria": "Check both models. Require the correct constant ratio, the equation and the new value for each. Accept equivalent equations. One model alone gives partial evidence. Check graphing separately for A-CED.A.2.",
+    "check": "In P = abc, solve for b. What must be true of a and c? Find b when P = −42, a = 7 and c = −2.",
+    "help": "Divide both sides by ac. If a and c are nonzero, b = P/(ac) = −42/(−14) = 3. Check that 7 × 3 × (−2) = −42. Review IM1 2.7, row 25, for isolating a variable.",
+    "entry": {
+      "prompt": "One rule shows direct variation. The other shows joint variation. A has pairs (x, y) of (4, −6) and (10, −15). B has triples (x, z, y) of (2, 3, 24), (2, 5, 40) and (3, 5, 60). Classify each rule. Show the constant ratio and write each equation. Find y for A at x = −8 and for B at x = 4, z = 7.",
+      "solution": "A is direct. The ratios −6/4 and −15/10 both equal −3/2. Thus y = −3x/2. At −8, y = 12. B is joint. At fixed x, y changes with z. At fixed z, y changes with x. The ratios y/(xz) are 24/6, 40/10 and 60/15. Each equals 4. Thus y = 4xz. At (4, 7), y = 112."
+    },
+    "return": {
+      "prompt": "A shop charges a fixed price per square metre of fabric. A piece 2 m wide and 5 m long costs $85. The shop charges a fixed price per metre of cord. Six metres cost $15. Each cost follows direct or joint variation. Identify each type and explain why. Find the constants and write the cost equations. A customer spends $102 on fabric 3 m wide and $35 on cord. Find both lengths.",
+      "solution": "Fabric cost varies jointly with width w and length L because area is wL. The rate is 85/(2 × 5) = $8.50 per square metre. C = 8.5wL, so 102 = 8.5 × 3 × L gives L = 4 m. Cord cost varies directly with length alone. The rate is 15/6 = $2.50 per metre. C = 2.5L, so L = 35/2.5 = 14 m."
+    },
+    "confirmation": {
+      "prompt": "Two rules have nonzero inputs. In A, the output divided by the product of inputs u and v is constant. In B, the output divided by the single input u is constant. At u = −3 and v = 4, A gives 18. At u = −3, B gives 18. A student says the rules are identical. Classify each type of variation, find its constant and write its equation. Test the claim using u = 6 and v = 2.",
+      "solution": "A has joint variation. Its constant is 18/(−3 × 4) = −3/2, so A = −3uv/2. B has direct variation. Its constant is 18/(−3) = −6, so B = −6u. The new outputs are −18 and −36. The claim is false. Changing v alone changes A and leaves B unchanged."
+    }
+  },
+  "7j": {
+    "title": "Inverse and combined variation",
+    "lesson": "IM3 7.5",
+    "row": 821,
+    "criteria": "Require a separate inverse model and a combined model. Check the constant, the position of each factor, the denominator restriction and the solution. Solving only one model gives partial evidence. Check graphing and broader model selection separately.",
+    "check": "Solve 9/u = 6/14. State the excluded value. Check the answer in the original proportion.",
+    "help": "Exclude u = 0. Multiply by 14u to get 126 = 6u. Thus u = 21. Both sides equal 3/7. Review IM1 2.6, row 23, for proportions with a variable denominator.",
+    "entry": {
+      "prompt": "Each table follows inverse or combined variation. A gives (x, y) as (3, 20), (5, 12) and (10, 6). B gives (x, z, y) as (2, 3, 10), (4, 3, 20) and (4, 6, 10). Classify both. Show what stays constant. Write both rules and exclude zero denominators. For A, find x when y = 15. For B, find z when x = 6 and y = 9.",
+      "solution": "In A, xy = 60 in all three rows. This is inverse variation. Write y = 60/x with x ≠ 0. Then x = 60/15 = 4. In B, doubling x alone doubles y. Doubling z alone halves y. The ratio yz/x equals 10 × 3/2, 20 × 3/4 and 10 × 6/4. Each gives 15. This is combined variation. Write y = 15x/z with z ≠ 0. Then 9z = 90, so z = 10."
+    },
+    "return": {
+      "prompt": "Identical pumps run at a constant rate. For a fixed tank, 4 pumps take 18 minutes to fill it. In a second system, the fill time depends on both volume and pump count. Three identical pumps in that system fill 540 litres in 12 minutes. Classify each time model as inverse or combined variation. Explain the effect of each input. Find both constants and write the equations. How long do 6 pumps take for the fixed tank? How many pumps in the second system fill 900 litres in 10 minutes? State the allowed pump counts.",
+      "solution": "For the fixed tank, twice as many pumps halve the time. This is inverse variation. With p pumps, tp = 18 × 4 = 72, so t = 72/p. Six pumps take 12 minutes. In the second system, time increases in proportion to volume V and decreases in inverse proportion to p. This is combined variation. The constant tp/V = 12 × 3/540 = 1/15 gives t = V/(15p). Then 10 = 900/(15p), so p = 6. Both systems require positive whole numbers of pumps."
+    },
+    "confirmation": {
+      "prompt": "In one rule, the product of the output m and input a is constant. When a = −8, m = 6. In a second rule, the output n is proportional to b and to the reciprocal of c. When b = 9 and c = −2, n = 27. A student calls both rules inverse variation in one variable. Assess the claim. Find both constants, write the rules and state the denominator restrictions. Find m at a = 16 and b when n = −12 and c = 5.",
+      "solution": "Only the first rule is inverse variation in one variable. Its constant ma = 6 × (−8) = −48 gives m = −48/a, with a ≠ 0. At 16, m = −3. The second rule has combined variation. It includes a direct factor b and an inverse factor 1/c. Its constant nc/b = 27 × (−2)/9 = −6 gives n = −6b/c, with c ≠ 0. Then −12 = −6b/5 gives b = 10."
+    }
+  },
+  "8a": {
+    "title": "Sampling methods and survey bias",
+    "lesson": "IM3 8.1",
+    "row": 825,
+    "criteria": "Check the selection method, population coverage and question wording separately. Ask how each flaw could affect the conclusion. Require a fair selection plan and a neutral question with balanced choices. A method name alone gives partial evidence. Accept other valid repairs.",
+    "check": "A town wants the views of all residents. It draws 30 names at random from the list of dog owners. Who cannot be selected? Why does that matter for a survey about dog parks?",
+    "help": "Residents without dogs have no chance of selection. Their views could differ from those of dog owners. A random draw within one group cannot correct the missing coverage. Review IM1 9.3, row 347, for sample bias.",
+    "entry": {
+      "prompt": "A library wants to know what proportion of its registered members support longer weekend hours. A librarian asks the first 40 visitors on Saturday, “Should we offer the extra weekend hours our community deserves?” Identify the population and classify the sample. Explain how selection and wording could each affect the result. Give a random sampling plan for this population. Rewrite the question and give balanced responses.",
+      "solution": "The population is all registered members. Taking the first visitors at a convenient time gives a convenience sample. Members who cannot visit on Saturday are excluded. Visitors may value weekend hours differently. The word “deserves” encourages support. Draw 40 distinct names uniformly at random from the complete membership list. Ask, “Should weekend opening hours increase, stay the same or decrease?” Offer those three choices and “unsure.”"
+    },
+    "return": {
+      "prompt": "A company wants the views of all employees on a later start time. A manager lists only day shift employees. She chooses a random starting position from 1 to 8 and selects every eighth name. She asks, “Do you support a later start and a shorter lunch?” Name the population and sampling method. Explain one risk from the list and one from the question. Repair both. Give response choices for the revised question about start time.",
+      "solution": "All employees form the population. A random start and fixed interval give a systematic sample. The list excludes other shifts. Their start time preferences may differ. The question joins two decisions. An employee could support one change and oppose the other. Select a random sample from each shift in proportion to its size. Ask, “Would you prefer your shift to start earlier, at the current time or later?” Offer those choices and “no preference.” Ask about lunch separately."
+    },
+    "confirmation": {
+      "prompt": "A town wants the views of all adult residents on a new bus stop. Plan A takes volunteers who reply to an online notice. Plan B uses a complete list of adults in each district. It randomly selects 10% of each district’s adults. Both plans ask, “Should the town waste money on another bus stop?” Classify both samples. Explain which plan better supports a townwide conclusion and what bias could remain. Revise the question and give balanced choices.",
+      "solution": "Plan A uses a self-selected sample. Adults with strong views may reply more often. People who miss the notice cannot respond. Plan B uses a stratified random sample. Each district contributes in proportion to its size. Plan B better represents the town if selected adults respond. Nonresponse could still affect the result. The word “waste” encourages opposition in either plan. Ask, “Do you support or oppose adding a bus stop at the proposed site?” Offer “support,” “oppose,” “neither” and “unsure.”"
+    }
+  },
+  "8c": {
+    "title": "Theoretical and experimental probabilities",
+    "lesson": "IM3 8.2",
+    "row": 829,
+    "criteria": "Check the equally likely outcomes and the trial count separately. Require both probabilities, their order or equality and the size of the difference. Two probabilities alone give partial evidence. A single comparison cannot establish that a model is correct or incorrect.",
+    "check": "A machine selects one number from 1 through 10. List the possible outcomes. Which outcomes belong to the event “a multiple of 3”?",
+    "help": "The sample space is {1, 2, 3, 4, 5, 6, 7, 8, 9, 10}. The event is {3, 6, 9}. Review IM2 7.1, row 620, for sample spaces and event sets.",
+    "entry": {
+      "prompt": "A fair spinner has 12 equal sectors. Three sectors are blue. The spinner lands on blue 28 times in 100 spins. Find the theoretical and experimental probabilities of blue. Which is greater? Give the difference in percentage points. Explain whether the difference alone proves that the spinner is unfair.",
+      "solution": "The theoretical probability is 3/12 = 25%. The experimental probability is 28/100 = 28%. The experimental rate is higher by 3 percentage points. A fair spinner can give different counts in different sets of 100 spins. This difference alone does not prove bias."
+    },
+    "return": {
+      "prompt": "A bag has 5 gold and 3 silver tokens. Each token is equally likely on each draw. Replace the token and mix after each draw. There are 92 gold results in 160 draws. Find the theoretical and experimental probabilities of gold. Compare them in percentage points. A student says the next draw must be gold to reduce the gap. Evaluate that claim.",
+      "solution": "The theoretical probability is 5/8 = 62.5%. The experimental probability is 92/160 = 57.5%. The experimental rate is lower by 5 percentage points. Replacement and mixing keep the probability of gold at 5/8 on the next draw. Silver is still possible."
+    },
+    "confirmation": {
+      "prompt": "Roll two independent fair six-sided dice. The event is a total of 9. In 90 trials the event occurs 10 times. Determine the theoretical and experimental probabilities. Show the favorable outcomes. State which probability is larger or whether they are equal. Give the exact difference. Does this result guarantee the same event count in the next 90 trials?",
+      "solution": "The favorable ordered pairs are (3, 6), (4, 5), (5, 4) and (6, 3). There are 36 equally likely ordered pairs. The theoretical probability is 4/36 = 1/9. The experimental probability is 10/90 = 1/9. They are equal. The difference is zero. Random variation can give a different count in the next 90 trials."
+    }
+  },
+  "8f": {
+    "title": "Classify random variables and interpret a probability distribution",
+    "lesson": "IM3 8.4",
+    "row": 832,
+    "criteria": "Require reasons for both classifications. Check each possible count, its probability, the total and the requested event. Check the weighted mean and its interpretation separately for expected value. A classification alone gives no evidence for the distribution or the mean.",
+    "check": "A tray holds 12 packets. Five contain 1 seed, four contain 2 seeds and three contain 4 seeds. Choose one packet at random. List the possible counts and their probabilities. Check the total. How much does the count 4 contribute to the mean?",
+    "help": "List only the counts that can occur. The probabilities for 1, 2 and 4 are 5/12, 4/12 and 3/12. They sum to 1. The last contribution is 4 × 3/12 = 1 seed per packet. Check outcomes in IM2 7.1, row 620. Review the weighted term in IM3 8.4, Example 2, row 628.",
+    "entry": {
+      "prompt": "For a future bus trip, classify the number of empty seats and the exact trip duration as discrete or continuous. Explain each choice. Now select a trip at random from 20 records. Six trips had no empty seats, nine had one and five had two. Make a probability table for the seat count. Check its total. Find the probability of at least one empty seat. Find and interpret the expected count.",
+      "solution": "Empty seats form a discrete count. Duration varies continuously because a time can fall anywhere in an interval. For 0, 1 and 2 empty seats the probabilities are 6/20, 9/20 and 5/20. They sum to 20/20 = 1. At least one seat is empty with probability 14/20 = 0.7. The mean is (0 × 6 + 1 × 9 + 2 × 5)/20 = 0.95 empty seats per trip. This is the long-run average for repeated random selections with replacement."
+    },
+    "return": {
+      "prompt": "A factory packs tiles. Classify the tile count and exact mass of a future box as discrete or continuous. Explain why. From a batch of 30 boxes, choose one uniformly at random. Each contains 2, 3 or 5 tiles. Eight contain 2 tiles and ten contain 5. Build and check the probability distribution of the count. Is a box more likely to contain fewer than 5 tiles or exactly 5? Calculate the expected tile count and explain its meaning.",
+      "solution": "Tile count is discrete because tiles come in whole numbers. Mass is continuous because it can vary over an interval. There are 30 − 8 − 10 = 12 boxes with 3 tiles. For counts 2, 3 and 5, the probabilities are 8/30, 12/30 and 10/30. They sum to 1. Fewer than 5 has probability 20/30, twice the probability of 5. The mean is (2 × 8 + 3 × 12 + 5 × 10)/30 = 3.4 tiles per box. This is the average over all boxes, although no box contains 3.4 tiles."
+    },
+    "confirmation": {
+      "prompt": "At a feeder, classify the bird count and exact duration of a future visit as discrete or continuous. Justify each answer. Pick one of 24 recorded visits at random. There was 1 bird on 9 visits, 2 on 7 visits, 3 on 6 visits and 4 on 2 visits. Show the probability table for the count and check the sum. A student claims that at least 3 birds came on half the visits. Test the claim. Find and interpret the expected count.",
+      "solution": "Bird count is discrete because only whole numbers occur. The length of a visit is continuous because time can vary over an interval. Counts 1, 2, 3 and 4 have probabilities 9/24, 7/24, 6/24 and 2/24. The sum is 24/24 = 1. At least 3 birds occurred on 8/24 = 1/3 of the visits. The claim is false. The mean is (9 + 14 + 18 + 8)/24 = 49/24 birds per visit. The visits averaged about 2.04 birds each."
+    }
+  },
+  "9a": {
+    "title": "Draw angles and identify coterminal angles",
+    "lesson": "IM3 9.1",
+    "row": 837,
+    "criteria": "Check the vertex, initial ray, direction, complete turns and terminal ray in the drawing. Require positive and negative examples with a full-turn justification. A numerical list alone cannot show the drawing skill. This task checks only part of F-TF.A.2.",
+    "check": "A wheel turns clockwise through 2/5 of a revolution. Give the signed angle in degrees and radians. What signed measures describe one more full clockwise turn by itself?",
+    "help": "Clockwise rotation has a negative sign. Multiply −2/5 by 360° and by 2π to get −144° and −4π/5 radians. One full clockwise turn is −360° or −2π radians. Review turn measures in IM2 5.2, row 589.",
+    "entry": {
+      "prompt": "Draw −515° in standard position. Use an arrow to show the entire turn. Label the terminal ray and its quadrant. Give a positive and a negative coterminal angle, each different from −515°. Explain why both end on that ray.",
+      "solution": "Start at the origin on the positive x-axis. Draw one full clockwise turn and 155° more clockwise. The terminal ray lies in quadrant III, 25° below the negative x-axis. Adding 360° gives −155°. Adding another 360° gives 205°. Each addition changes the rotation by a full turn and preserves the ray."
+    },
+    "return": {
+      "prompt": "A pointer turns counterclockwise through 17π/6 radians. Draw the rotation in standard position. Mark each full turn and the final direction. A student proposes −π/6 as a coterminal angle. Check the proposal. Give one other positive and one negative angle that share the final ray. Explain your choices.",
+      "solution": "Place the vertex at the origin. Start on the positive x-axis. Draw one full counterclockwise turn and then 5π/6 more. The ray lies in quadrant II, π/6 above the negative x-axis. The proposed −π/6 ends in quadrant IV. Subtract 2π from 17π/6 to get 5π/6. Subtract another 2π to get −7π/6. Removing complete turns preserves the terminal ray."
+    },
+    "confirmation": {
+      "prompt": "A tracking arm rotates clockwise through 785°. Draw this rotation in standard position. Show the full turns and label the terminal ray. Which of 65°, 295° and −425° are coterminal with the rotation? Justify each decision. Write a rule for all coterminal angles in degrees.",
+      "solution": "Start at the origin on the positive x-axis. Show two clockwise turns and then 65° more clockwise. The terminal ray lies in quadrant IV, 65° below the positive x-axis. The angle 65° ends in quadrant I. Adding 3 × 360° to −785° gives 295°. Adding 360° gives −425°. Both end on the required ray. All angles have the form −785° + 360°k for an integer k."
+    }
+  },
+  "9b": {
+    "title": "Convert angle measures and find arc length",
+    "lesson": "IM3 9.1",
+    "row": 589,
+    "criteria": "Check each conversion independently. Require the correct radius, the angle in radians for s = rθ or an equivalent fraction of a turn, and length units. A correct arc alone cannot confirm both conversions. This task does not establish the full geometry standard or transfer credit to IM2.",
+    "check": "A circular track has circumference 26π m. What are its radius and diameter? Two points divide it into arcs. The shorter arc measures 80°. What is the measure of the longer arc?",
+    "help": "Use C = 2πr. The radius is 13 m and the diameter is 26 m. The two arcs make a full turn. The longer arc measures 360° − 80° = 280°. See IM2 5.1, row 586, for radius and IM2 5.2, row 588, for arc measure.",
+    "entry": {
+      "prompt": "A paint arm has its tip 24 cm from the pivot. It sweeps through 112.5°. Convert the sweep to radians. Find the exact length of the path of the tip. Explain how the radius and radian measure determine that length. A separate setting specifies 11π/12 radians. Convert that setting to degrees.",
+      "solution": "Multiply 112.5° by π/180° to get 5π/8 radians. The radian measure is the arc length divided by the radius. Thus the arc length is 24 × 5π/8 = 15π cm. The second setting is (11π/12) × 180°/π = 165°."
+    },
+    "return": {
+      "prompt": "A pulley has diameter 32 cm. It turns through 13π/8 radians without slipping. Convert the turn to degrees. Find the exact length of belt that passes a fixed point. Explain why the belt travels that distance. The pulley then turns back through 126°. Express this second rotation in radians with the opposite sign.",
+      "solution": "The first angle is (13π/8) × 180°/π = 292.5°. The radius is 16 cm. With no slip, the belt travels the same distance as the rim. Each radian moves the rim by one radius. The belt travels 16 × 13π/8 = 26π cm. The reverse turn is −126° × π/180° = −7π/10 radians."
+    },
+    "confirmation": {
+      "prompt": "Two points on a circular path of radius 21 m bound a minor arc of 100°. A walker follows the major arc between the points. Find the angle for the walk in degrees and convert it to radians. Find the exact distance walked. Explain the relation between the radian measure and distance. A second walker covers 5π/14 radians. Convert this angle to degrees exactly.",
+      "solution": "The major arc covers 360° − 100° = 260°. This is 260° × π/180° = 13π/9 radians. The arc spans 13π/9 radii. The distance is 21 × 13π/9 = 91π/3 m. The second angle is (5π/14) × 180°/π = 450°/7."
+    }
+  },
+  "9g": {
+    "title": "Evaluate a trigonometric model of a periodic event",
+    "lesson": "IM3 9.3",
+    "row": 842,
+    "criteria": "Check the period, elapsed fraction of a cycle, angle, trigonometric value and final units. Require an interpretation of the value in context. Finding a period alone gives partial evidence. Evaluating a supplied model does not show that the student can choose a model.",
+    "check": "A beacon turns at a constant rate. It completes one turn every 16 seconds. It points east at time zero. How many full turns has it made after 38 seconds? What fraction of the next turn has elapsed? Give an earlier nonnegative time with the same direction.",
+    "help": "Divide 38 by 16. Two full turns take 32 seconds. The remaining 6 seconds are 6/16 = 3/8 of a turn. The direction repeats at 6, 22 and 38 seconds. Review equivalent inputs in IM3 9.3, row 843.",
+    "entry": {
+      "prompt": "A floating marker has height h(t) = 80 + 12 sin(πt/12) cm above a fixed point. Time t is in seconds. Use radians. Find the period. At t = 58, how far through the current cycle is the marker? Show the equivalent angle within one turn. Find its exact height and explain its position relative to the mean.",
+      "solution": "An increase of 2π in the angle takes 24 s. After 58 s, two cycles have passed and 5/12 of the next cycle has elapsed. The reduced angle is 5π/6. Its sine is 1/2. The height is 80 + 12 × 1/2 = 86 cm above the fixed point. The marker is 6 cm above its mean height."
+    },
+    "return": {
+      "prompt": "A moving platform has height H(t) = 7 − 4 cos(π(t − 2)/9) m. Time t is in seconds. A cycle starts at the minimum at t = 2. Find the period. For t = 44, find the elapsed fraction of the current cycle and the angle in radians within one turn. Calculate the exact height. Is the platform above or below its middle height? By how much?",
+      "solution": "The angle increases by 2π every 18 s. The time since the minimum at 2 s is 42 s. Subtract 36 s for two cycles. The remaining 6 s give 6/18 = 1/3 of a cycle. At 2π/3 radians the cosine is −1/2. Thus H(44) = 7 − 4 × (−1/2) = 9 m. The platform is 2 m above its middle height."
+    },
+    "confirmation": {
+      "prompt": "A sensor moves along a rail. Its position in millimeters is x(t) = 30 + 8 sin(πt/8), where t is in seconds. Use radians. The sensor should be within 5 mm of the 30 mm mark at t = 42. Find the period. Show the fraction of the cycle and the equivalent angle within one turn at that time. Calculate the exact position. Decide whether the sensor meets the requirement.",
+      "solution": "The period is 16 s because π × 16/8 = 2π. At 42 s, two cycles and 5/8 of the next cycle have elapsed. The angle reduces to 5π/4. Its sine is −√2/2. The position is 30 − 4√2 mm. This is 4√2 mm from the mark in the negative direction. Since (4√2)² = 32 > 25, the distance exceeds 5 mm. The sensor misses the requirement."
+    }
+  }
+}
