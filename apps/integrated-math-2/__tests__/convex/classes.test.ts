@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { it, expect } from "vitest";
 import { createClass, assignLesson, getClass } from "../../convex/classes";
+import { getGradebook, getStudentEvidence } from "../../convex/teacher";
 import { database, invoke } from "../helpers/database";
 async function setup() {
   const t = database();
@@ -151,4 +152,64 @@ it("paginates a large roster without failing or repeating students", async () =>
   } while (cursor);
   expect(names).toHaveLength(205);
   expect(new Set(names).size).toBe(205);
+});
+
+it("distinguishes students who share a name across the roster, gradebook and saved answers", async () => {
+  const { db, ctx, teacher: teacherId } = await setup();
+  const classId = await db.insert("classes", { teacherId, name: "Section A", archived: false });
+  const other = await db.insert("classes", { teacherId, name: "Section B", archived: false });
+  const roster = { teacherId, classId };
+  const students = [];
+  for (const username of ["first", "second", "third"]) {
+    const displayName = username === "third" ? username : "Lee";
+    const id = await db.insert("profiles", {
+      username,
+      displayName,
+      role: "student",
+      organizationId: "org1",
+    });
+    await db.insert("class_enrollments", {
+      classId,
+      studentId: id,
+      status: "active",
+      enrolledAt: 1,
+    });
+    const name = username === "third" ? "third" : "Lee (@" + username + ")";
+    students.push({ id, name });
+  }
+  expect(await invoke(getClass, ctx, roster)).toMatchObject({ students });
+  expect(await invoke(getGradebook, ctx, { ...roster, unitNumber: 1 })).toMatchObject({ students });
+  for (const { id, name } of students) {
+    expect(await invoke(getStudentEvidence, ctx, { ...roster, studentId: id })).toMatchObject({
+      name,
+      className: "Section A",
+    });
+  }
+  const studentId = students[0].id;
+  await db.insert("class_enrollments", {
+    classId: other,
+    studentId,
+    status: "active",
+    enrolledAt: 2,
+  });
+  expect(
+    await invoke(getStudentEvidence, ctx, { teacherId, classId: other, studentId }),
+  ).toMatchObject({ name: "Lee (@first)", className: "Section B" });
+});
+
+it("keeps nonstudent labels out of the gradebook and saved answers", async () => {
+  const { db, ctx, teacher: teacherId } = await setup();
+  const classId = await db.insert("classes", { teacherId, name: "Section A", archived: false });
+  await db.insert("class_enrollments", {
+    classId,
+    studentId: teacherId,
+    status: "active",
+    enrolledAt: 1,
+  });
+  expect(await invoke(getGradebook, ctx, { teacherId, classId, unitNumber: 1 })).toMatchObject({
+    students: [],
+  });
+  await expect(
+    invoke(getStudentEvidence, ctx, { teacherId, classId, studentId: teacherId }),
+  ).rejects.toThrow("not_allowed");
 });

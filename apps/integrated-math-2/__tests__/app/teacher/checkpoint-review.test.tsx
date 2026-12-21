@@ -401,7 +401,8 @@ it("labels a historical checkpoint without counting it as work for the current a
 it("prefixes every IM2 row and resets the key for another student, class or page", async () => {
   const page = (id: string, classId: string, cursor?: string) => {
     fetchInternalQuery.mockResolvedValueOnce({
-      name: "Same display name",
+      name: "Same display name (@" + id + ")",
+      className: "Section " + classId,
       submissions: [1, 2].map((attemptNumber) => ({
         id: "private-" + attemptNumber,
         score: 1,
@@ -431,6 +432,13 @@ it("prefixes every IM2 row and resets the key for another student, class or page
     fireEvent.change(screen.getByLabelText(label), { target: { value: "A_12" } });
     expect(rows()).toHaveValue(original.map((row) => "@A_12\t" + row).join("\n"));
     view.rerender(await page(id, classId, cursor));
+    expect(
+      screen.getByRole("heading", { name: "Saved answers for Same display name (@" + id + ")" }),
+    ).toBeVisible();
+    expect(screen.getByRole("link", { name: "Class · Section " + classId })).toHaveAttribute(
+      "href",
+      "/teacher/classes/" + classId,
+    );
     expect(screen.getByLabelText(label)).toHaveValue("");
     expect(rows()).toHaveValue(original.join("\n"));
   }

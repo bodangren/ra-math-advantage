@@ -73,7 +73,7 @@ export default async function Gradebook({
               <tbody>
                 {book.students.map((s) => (
                   <tr key={s.id}>
-                    <th scope="row">
+                    <th scope="row" className="min-w-36 [overflow-wrap:anywhere]">
                       <Link href={`/teacher/students/${s.id}?classId=${classId}`}>{s.name}</Link>
                     </th>
                     {s.completed.map((count, i) => (

@@ -1,7 +1,7 @@
 import { v, ConvexError } from "convex/values";
 import { internalMutation, internalQuery } from "./_generated/server";
 import type { QueryCtx } from "./_generated/server";
-import type { Id } from "./_generated/dataModel";
+import type { Doc, Id } from "./_generated/dataModel";
 import { activeAccount } from "./auth";
 import { independentText } from "./seed/lesson_content";
 import lessons from "../curriculum/lessons.json";
@@ -124,6 +124,14 @@ async function assignedPaper(ctx: QueryCtx, lessonId: Id<"lessons">) {
   return { lessonId, ...task };
 }
 
+export function studentLabel({
+  displayName,
+  username,
+}: Pick<Doc<"profiles">, "displayName" | "username">) {
+  const name = displayName?.trim();
+  return name && name !== username ? `${name} (@${username})` : username;
+}
+
 export const getClass = internalQuery({
   args: {
     teacherId: v.id("profiles"),
@@ -171,7 +179,7 @@ export const getClass = internalQuery({
           (u): u is NonNullable<typeof u> =>
             u !== null && u.role === "student" && u.organizationId === teacher.organizationId,
         )
-        .map((u) => ({ id: u._id, name: u.displayName ?? u.username })),
+        .map((u) => ({ id: u._id, name: studentLabel(u) })),
       assignedLessonIds: assignments.map((a) => a.lessonId),
       paperTasks: (
         await Promise.all(assignments.map((a) => assignedPaper(ctx, a.lessonId)))

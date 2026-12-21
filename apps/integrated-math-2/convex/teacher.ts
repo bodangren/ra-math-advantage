@@ -18,7 +18,7 @@ import {
   trianglePublished,
 } from "./activities";
 import { completedCounts } from "./student";
-import { teacherAccount, teacherClass } from "./classes";
+import { studentLabel, teacherAccount, teacherClass } from "./classes";
 export const getTeacherDashboardData = internalQuery({
   args: { teacherId: v.id("profiles") },
   returns: v.object({
@@ -51,6 +51,7 @@ export const getStudentEvidence = internalQuery({
   },
   returns: v.object({
     name: v.string(),
+    className: v.string(),
     nextCursor: v.union(v.null(), v.string()),
     submissions: v.array(
       v.object({
@@ -104,7 +105,7 @@ export const getStudentEvidence = internalQuery({
     ),
   }),
   handler: async (ctx, args) => {
-    await teacherClass(ctx, args.teacherId, args.classId);
+    const classroom = await teacherClass(ctx, args.teacherId, args.classId);
     const enrollment = await ctx.db
       .query("class_enrollments")
       .withIndex("by_class_and_student", (q) =>
@@ -114,7 +115,7 @@ export const getStudentEvidence = internalQuery({
     const student = await ctx.db.get(args.studentId);
     const teacher = await ctx.db.get(args.teacherId);
     if (
-      !student ||
+      student?.role !== "student" ||
       enrollment?.status !== "active" ||
       student.organizationId !== teacher?.organizationId
     )
@@ -309,7 +310,8 @@ export const getStudentEvidence = internalQuery({
       }),
     );
     return {
-      name: student.displayName ?? student.username,
+      name: studentLabel(student),
+      className: classroom.name,
       submissions,
       nextCursor: page.isDone ? null : page.continueCursor,
     };
@@ -386,14 +388,14 @@ export const getGradebook = internalQuery({
       const student = await ctx.db.get(enrollment.studentId);
       if (
         enrollment.status !== "active" ||
-        !student ||
+        student?.role !== "student" ||
         student.organizationId !== teacher?.organizationId
       )
         continue;
       const completed = await completedCounts(ctx, student._id, groups, enrollment.enrolledAt);
       students.push({
         id: student._id,
-        name: student.displayName ?? student.username,
+        name: studentLabel(student),
         completed,
       });
     }

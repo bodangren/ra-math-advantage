@@ -101,8 +101,12 @@ export default async function StudentEvidence({
   );
   return (
     <div className="max-w-4xl mx-auto px-6 py-12">
-      <Link href={`/teacher/classes/${query.classId}`}>Class</Link>
-      <h1 className="text-3xl font-display my-6">{evidence.name}: saved answers</h1>
+      <Link className="[overflow-wrap:anywhere]" href={`/teacher/classes/${classId}`}>
+        Class · {evidence.className}
+      </Link>
+      <h1 className="text-3xl font-display my-6 [overflow-wrap:anywhere]">
+        Saved answers for {evidence.name}
+      </h1>
       {rows.length > 0 && (
         <section className="card-surface mb-6 space-y-2 p-5">
           <h2 className="text-xl">Copy IM2 checkpoints</h2>

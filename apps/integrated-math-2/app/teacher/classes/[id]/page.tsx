@@ -30,7 +30,7 @@ export default async function ClassPage({
   return (
     <div className="max-w-4xl mx-auto px-6 py-12">
       <Link href="/teacher/dashboard">My classes</Link>
-      <h1 className="text-3xl font-display my-6">{classroom.name}</h1>
+      <h1 className="text-3xl font-display my-6 [overflow-wrap:anywhere]">{classroom.name}</h1>
       <p>Give students this class code when they register:</p>
       <p className="font-mono my-3 select-all">
         {classroom.joinCode || "This class has no registration code."}
@@ -91,7 +91,7 @@ export default async function ClassPage({
       ) : (
         <ul>
           {classroom.students.map((student) => (
-            <li key={student.id}>
+            <li key={student.id} className="[overflow-wrap:anywhere]">
               <Link href={`/teacher/students/${student.id}?classId=${id}`}>{student.name}</Link>
             </li>
           ))}
