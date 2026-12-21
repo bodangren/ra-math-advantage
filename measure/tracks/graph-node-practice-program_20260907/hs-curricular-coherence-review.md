@@ -88,6 +88,29 @@ All 781 IM1 tests passed. The measured files had 98.41% line coverage. The app a
 
 A signed-in local student answered 94/2 in personal practice for Lesson 1.1. In the first class, the student entered 9. The student corrected a step after a hint and saw a solution after two misses on a new problem. Reload restored the original answer. The student entered 47. The teacher saw both attempts and the help. A second class had its own answers for the same lesson. Neither class showed the personal answer. Students and teachers also opened Lessons 3.3, 5.5 and 14.3 at widths of 390 and 1,280 pixels. These checks used a disposable database. Verify the school deployment before classroom use.
 
+### Direct entry and confirmation on 21 December
+
+In the [teacher report](../../../outputs/hs-curriculum-review.html), choose **Prerequisites** or **Component checks**. Select the target skill. Under **Worksheet**, select **Direct entry**. Print the student copy. Ask the student to solve the problem independently and explain the steps.
+
+- If the student succeeds, select **Independent confirmation**. This shows a different problem without earlier steps. Check the reasoning before you consider a later skill.
+- If the student misses a step, choose the earlier skill that could explain the error. If the error repeats, teach that step. Give the return task without help.
+- Confirmation and return use the same second problem. If the student has seen it, give another problem. Do not infer mastery from a repeated answer.
+- Keep the report with the teacher. The file contains the answers. A printed student copy hides the keys. The worksheets do not save results or change credit.
+
+**Example.** Choose row 755. The entry problem asks students to complete the square in 3x² + 24x + 84 = 0. If a student obtains (x + 4)² = −12 but gives real roots, check row 750 for the imaginary unit. Preserve the correct work on the square. If the square itself is wrong, check row 708. The second problem uses 2x² − 12x + 34 = 0. It requires a different constant and different roots.
+
+The 126 prerequisite targets and 32 component targets share five skills. Each of the 153 distinct skills now has an entry problem and a teacher key. Rows 203, 227, 407, 482 and 940 use the same entry problem on both tabs. Changing tabs does not give a new attempt. The [report tests](./hs-report.test.mjs) checked all 158 routes, including the nine illustrated entry problems. All 31 tests passed in local Chrome. The checks cover distinct prompts, key visibility, print layout and the link to the next target. Teachers still need to check how well each pair measures the same skill.
+
+### Observation order and credit on 21 December
+
+The [state engine](../../../packages/knowledge-space-core/src/knowledge-state-engine.ts) previously used the last record in the list. A success from an earlier date could replace a later error. The engine now uses the most recent valid scored observation for each skill. It excludes future scores. A failure takes precedence over a success at the same time. For equal results at the same time, the engine keeps the lower retention estimate. A review without a result cannot erase a scored attempt. Earlier records without dates can supply an aggregate only when a dated score is absent.
+
+The [transfer calculation](../../../packages/knowledge-space-core/src/transfer-credit.ts) checks the most recent dated failure on the target and its reviewed equivalents. For example, a later IM2 failure can rule out an earlier IM1 success before an IM3 attempt exists. A score without a date cannot resolve the conflict. A subsequent success can supply evidence again. A draft link cannot transfer credit or cancel a reviewed result.
+
+The [order tests](../../../packages/knowledge-space-core/src/__tests__/srs-bridge-pipeline.test.ts) and [three-course tests](../../../packages/knowledge-space-core/src/__tests__/transfer-credit-adversarial.test.ts) use controlled inputs. All 768 package tests passed. Coverage included all 143 measured lines in the two changed modules. The focused IM3 and AP Precalculus runs passed 536 and 2,667 tests respectively. Formatting, lint, type checks, package builds and Measure doctor passed. The four apps still need verified student identities and approved skill matches before automatic transfer. These checks did not activate a skip or change a school record.
+
+**Graph review still open.** In IM2 Lesson 12.3, distinguish reading the intercepts of a supplied graph from constructing the graph. The [checkpoint](../../../apps/integrated-math-2/curriculum/checkpoint-review.json) checks the height of a point on the horizontal axis. The [written task](../../../apps/integrated-math-2/curriculum/independent-paper.json) requires a table and a graph. Review the two conditional links from rows 37 and 700 to row 704 in the [skill review](./hs-prerequisite-review.csv). The existing support from IM3 Lesson 1.1 applies to the later use in IM3 Lesson 1.2. It cannot establish the IM2 student's earlier construction skill.
+
 ### IM3 checks for individual errors on 21 December
 
 All 201 assigned Independent tasks now offer an interactive check after a verified error. The original 29 tasks retain their checks and return problems. The other 172 tasks now offer a short question before the [written review](#written-review-for-the-other-172-im3-assignments).
@@ -412,7 +435,7 @@ Count a skill once in each course that contains it. Include later uses of the sa
 
 Of the 976 skills, 109 have a prerequisite. Only 25 have a reviewed prerequisite. Rows 17 and 929 each have a reviewed link and a draft link. The prerequisite graph has no cycles. Its longest paths have three links. With only reviewed links, just one target has a two-step path. The other 867 skills outside the 109 targets have no incoming prerequisite in this candidate. Some are entry skills. Do not add a restriction on the basis of course order. No prerequisite first appears after its target when lessons follow the course sequence. This order check cannot establish that two skills are equivalent.
 
-**Direct entry.** In **Prerequisites** or **Component checks**, choose a target skill. The lists provide 126 and 32 target problems respectively. Under **Worksheet**, select **Direct entry · Target only**. Print the student copy. Use this option before you show the student any steps. Ask for independent work. If the student succeeds, check a different problem before you consider a later skill. If the student needs help, check the first incorrect step. Select the relevant earlier task. Teach the step. Use a different problem to verify the return. The target question on the worksheet repeats the entry question. A repeated answer cannot establish mastery.
+Use the [direct entry and confirmation procedure](#direct-entry-and-confirmation-on-21-december). The entry problem now differs from the return problem.
 
 ### Teacher guide to the 34 cross-course prerequisites
 

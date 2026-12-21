@@ -1,6 +1,8 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   The [transfer checks](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#observation-order-and-credit-on-21-december) exclude older scores after a dated failure on a reviewed equivalent skill. School identities and approved matches remain open.
+   The [teacher worksheets](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#direct-entry-and-confirmation-on-21-december) give 153 skills separate entry and return problems. Use the second problem only once.
    The [IM3 error checks](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im3-checks-for-individual-errors-on-21-december) cover all 201 assigned Independent tasks. The 172 paper reviews now have 719 short questions. Verify the school deployment.
    The [IM2 class check](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#overlapping-im2-assignments-on-21-december) kept answers, hints and phase credit separate for two teachers. Review older records before school use.
    The [IM1 class review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#saved-im1-practice-on-21-december) covers all 93 lessons. A local student kept separate answers for two classes and personal practice. Verify the school deployment.

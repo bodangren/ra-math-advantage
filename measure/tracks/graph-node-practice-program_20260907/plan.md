@@ -298,6 +298,9 @@ This is in-scope implementation. Use the existing graph repair plans as detailed
   - [x] Resolve skill scope, prerequisite direction and the three practice modes. Test direct entry and error diagnosis before adaptive use. Keep the current pilot restrictions.
   Earlier Unit 1 source reviews are in `e3cc8eec` and `3e20e0d0`. The 33 task records do not grant individual mastery. The separate catalog approval remains open.
 - [~] Task 3.6: Verify graph corrections through actual learning decisions.
+  - [x] Prevent an older success or future score from authorizing cross-course credit after a scored error. Verify both input orders and conflicting dates in the shared engine. See `36701eb4d`.
+  - [x] Give each of the 153 worksheet targets a different direct entry problem. Offer the return task alone for confirmation. Check teacher keys, print views, next steps and credit limits. See `152c41426`.
+  - [ ] Check the conditional links for IM2 Lesson 12.3 in the shared candidate. Separate reading intercepts on a supplied graph from constructing the graph. Review rows 37 and 700 for target 704. See the [lesson evidence](./hs-curricular-coherence-review.md#observation-order-and-credit-on-21-december).
   - [x] Check all 1,354 scored fields on the 172 assigned IM3 tasks that use written review. Match the first error to a short check. Preserve the paper problems and the 29 existing interactive routes. Test student and teacher delivery. See `593fe0a1f`.
   - [x] Bind IM2 lessons, attempts, hints and phase completion to the selected class assignment. Test overlapping classes, earlier records and teacher review. Verify the signed-in flow. See `e84008e4e`.
   - [x] Give IM1 teachers a class, enrollment code and lesson assignment controls. Let students open the correct class assignment. Verify access at each operation. See `b1f1bb616`.
