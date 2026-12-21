@@ -62,4 +62,20 @@ The local tests used 25 synthetic students. This is a test size. The actual clas
 
 Run `node --import tsx scripts/check-workbook-grading.ts` in `apps/bus-math-v2` for the offline check. The 27 cases cover complete, incorrect and incomplete work for each unit assessment and the capstone. The 234 draft criterion scores need independent teacher review. Case numbers start at 1. The live offset starts at 0.
 
-After secure configuration, teacher review and explicit spending approval, use `--live --limit 3` for the first three cases. Check the cost, time, point differences, missing evidence and any response failures. Stop for review if a result differs. Use `--offset 3` with an approved limit to continue without repeating those cases. Use only synthetic work. No live test or production deployment has run for these changes.
+1. Ask a teacher to score the three Unit 1 cases independently. Use the offline teacher review sheet. Record points and missing evidence for all 12 criteria. Use **Show scores** and **Select scores**. Copy only the anonymous scores. The sheet does not save entries.
+2. Supply the scores as JSON on standard input. Run `node --import tsx scripts/check-workbook-grading.ts --check-scores --limit 3`. The checker requires one record per requested case. Each record has a `caseNumber` and a `criteria` list. Each item has an `id`, `points` and `missingEvidence`. This step makes no model requests.
+3. Confirm the model, current rates and spending limit with Daniel. Request a new key by secure secret card. Use only synthetic work. With explicit spending approval, supply the same scores on standard input. Replace `--check-scores` with `--live`. The script validates the selected cases before it sends the first request. It keeps teacher scores out of the request.
+4. Check elapsed time, differences by criterion and missing evidence. Check input, cached input, cache writes, output and reasoning token counts. Use the selected model rates to check cost. Count reasoning tokens as part of output. The script stops on a difference, missing usage or a missing proposal. Check charges before a retry. The case limit controls the number of requests. It does not enforce a spending limit.
+5. Review each difference with the teacher. After approval, use `--offset 3` and a new limit to start at case 4. Complete all eight units and the capstone. No live comparison or production release has run for these changes.
+
+## Built Worker checks
+
+The first local test with a simulated OpenAI service found a request failure. The Worker rejected the redirect setting before it sent the request. The server now uses manual redirect handling and rejects redirect responses. The tests ran the production bundle with a matching local Convex backend on a database copy. The simulator blocked external requests.
+
+Both Chrome tests passed with manual grading. Both passed with simulated proposals after the fix. The teacher approved a proposal and replaced another one. The tests checked a correction, teacher confirmation of instruction, independent practice and the recorded capstone defense. Three model requests reached the simulator. The repeated submission did not cause another request.
+
+Both tests also passed when the simulator returned HTTP 307 for each of the three requests. The Worker did not contact the redirect destination. The teacher could still grade the saved attempt. The queue shows the wait time before a retry. It also warns the teacher that another request can incur a charge. When the teacher saves a total only, the correction form clears the previous criterion scores.
+
+The offline scoring sheet passed checks at widths of 390 and 1,280 pixels. The checker accepted simulated teacher marks for the three Unit 1 cases and for all 27 cases. These tests verify the scoring process. They do not measure agreement with a teacher.
+
+After the redirect change, 475 tests passed in 49 suites. The focused run passed 78 tests in six suites. It covered 295 of 310 lines across the five measured files. The root format, lint, type and build checks passed. The Business Math type check and production build passed.

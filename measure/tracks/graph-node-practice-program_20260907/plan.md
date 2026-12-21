@@ -579,7 +579,9 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
   - [x] Commits `ba65f2dca` and `86960b3d4`. Check keyboard access and the full pending review queue. Verify 2,176 submissions for 25 synthetic learners.
   - [x] Commit `5658ee8a2`. Require the assigned teacher to confirm instruction. Check the 56 published links, feedback, saved answers and corrections.
 - [~] Task BM-G. Commit `f2d5386f5` checks 27 synthetic cases. Compare live grades with teacher decisions after secure setup and spending approval.
+  - [x] Commits `4f701b2e1` and `c9f071302`. Verify the teacher score comparison, usage report, stop conditions, corrections and retry delay with simulated responses.
 - [~] Task BM-H. A local update and rollback preserved prior work. Complete the release, curriculum approval and classroom checks.
+  - [x] Commit `4f701b2e1`. Test the built Worker and matching backend on an isolated copy. Check manual grading, simulated proposals and blocked redirects.
 
 - [ ] Task 6.1: Verify every accepted row against the real app registry and server grading path.
   Execute real seed/projection consumers in suitable tests. Assert rendered behavior and stored results. Do not rely on source-text searches alone.

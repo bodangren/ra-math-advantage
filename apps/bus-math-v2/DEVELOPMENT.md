@@ -30,7 +30,11 @@ New accounts that a teacher creates join that teacher's Business Math class. The
 
 The server checks the submitted formulas with changed inputs. With a configured provider, artificial intelligence proposes a score for each criterion. The teacher can approve the proposal or enter a score. If a proposal is unavailable, the teacher can still enter the grade. The latest submitted attempt determines the current review status. Each submission retains its own evidence and decision. A pending submission can complete the work phase. It cannot grant a grade or mastery.
 
-Run the browser tests on an isolated deployment with demo accounts. The tests create student accounts. Use the default test to verify manual grading. Use `BM2_E2E_PROPOSAL=1` only with a local test provider. Set `OPENROUTER_API_BASE` to the local endpoint. Return one score for each rubric item. Return full credit for the completed Lesson 1.4 and 2.1 examples. The test approves one proposal and replaces the other. The tests do not require a paid provider.
+Use `BM2_WORKBOOK_PROVIDER=manual` to disable workbook model requests. Leave the variable unset to use the OpenRouter spreadsheet role. For direct OpenAI grading, set `BM2_WORKBOOK_PROVIDER=openai` and `BM2_OPENAI_GRADING_MODEL` on the server. Supply `OPENAI_API_KEY` through the runtime secret service. Keep the key out of files and browser settings. The server rejects redirects. A failed request leaves the attempt available for manual review. A teacher can request another proposal after the waiting period. A retry can incur a charge.
+
+Run the browser tests on an isolated deployment with demo accounts. The tests create student accounts. Use the default test to verify manual grading. Use `BM2_E2E_PROPOSAL=1` only with a local simulator. For OpenRouter, set `OPENROUTER_API_BASE` to the local endpoint. For OpenAI, intercept the Responses request in the local Worker simulator. Block external requests. Return one score for each rubric item. Return full credit for the completed Lesson 1.4 and 2.1 examples. The test approves one proposal and replaces the other.
+
+Keep independent skill practice off until the teacher approves the mappings, prerequisites, questions and answer keys. Then set `BM2_SKILL_REVIEWS=enabled` on the approved server. Follow the [classroom checks](../../measure/tracks/graph-node-practice-program_20260907/bm2-classroom.md) for grading and mastery.
 
 ## Deployment
 
@@ -42,7 +46,7 @@ Curriculum seeding is a separate operation. Select the deployment explicitly. Ve
 
 ## Reviewed curriculum version
 
-Units 2–8 and the capstone use version 3. Unit 1 Lessons 4–7 and 11 use version 3. The other Unit 1 lessons use version 2.
+Units 2–8 and the capstone use version 3. Unit 1 Lessons 1, 4–7 and 11 use version 3. The other Unit 1 lessons use version 2.
 
 The seed preserves existing phase IDs for unchanged content. It rejects a content change under an existing version number. It keeps earlier lesson versions, activity records, submissions, and progress. The current dashboard shows the latest published version. Learners must complete changed tasks in that version. Do not copy old completion records to new assessments. A teacher must review earlier evidence before deciding whether a learner needs an accommodation.
 
