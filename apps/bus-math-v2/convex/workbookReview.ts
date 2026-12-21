@@ -29,12 +29,13 @@ export async function hasWorkbookTeacher(ctx: QueryCtx, studentId: Id<"profiles"
 
 export async function workbookEnrollmentStart(
   ctx: QueryCtx,
-  teacherId: Id<"profiles">,
+  teacherId: Id<"profiles"> | undefined,
   studentId: Id<"profiles">,
+  asOf = Infinity,
 ) {
   let start: number | null = null;
   for await (const enrollment of eligibleEnrollments(ctx, studentId))
-    if (enrollment.teacherId === teacherId)
+    if (enrollment.start <= asOf && (!teacherId || enrollment.teacherId === teacherId))
       start = Math.min(start ?? enrollment.start, enrollment.start);
   return start;
 }
@@ -49,22 +50,39 @@ export async function canReviewWorkbook(
   return start !== null && submittedAt >= start;
 }
 
+export const CAPSTONE_WORKBOOK_ID = "capstone-investor-ready-plan-project-evidence";
+
+export function isCapstoneWorkbook(activity: Doc<"activities"> | null) {
+  return (
+    activity?.componentKey === "spreadsheet-evaluator" &&
+    activity.stableActivityId === CAPSTONE_WORKBOOK_ID &&
+    activity.props.templateId === CAPSTONE_WORKBOOK_ID &&
+    activity.props.teacherReview === true
+  );
+}
+
 export function workbookSummary(workbook: Workbook, score?: number) {
   const maxScore = workbook.rubric.reduce((sum, rule) => sum + rule.points, 0);
+  const defense = workbook.defense && {
+    outcome: workbook.defense.outcome,
+    feedback: workbook.defense.feedback,
+  };
   return workbook.decision && score !== undefined
-    ? { status: "final" as const, decision: workbook.decision, score, maxScore }
-    : { status: "pending" as const, maxScore };
+    ? { status: "final" as const, decision: workbook.decision, score, maxScore, defense }
+    : { status: "pending" as const, maxScore, defense };
 }
 
 export function teacherWorkbookReview(
   workbook: Workbook,
   score: number | undefined,
   data: WorkbookData,
+  capstone = false,
 ) {
   const { rubric, criteria } = workbook;
   return {
     ...workbookSummary(workbook, score),
     revision: workbook.revision ?? 0,
+    defenseRevision: capstone ? (workbook.defense?.revision ?? 0) : undefined,
     finalCriteria: workbook.finalCriteria,
     missingCells: [...new Set(rubric.flatMap((rule) => rule.cells))].filter((address) => {
       const { row, col } = a1ToCoordinates(address);

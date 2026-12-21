@@ -27,7 +27,7 @@ export function LearningSequence({ learningSequence }: LearningSequenceProps) {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Badge variant="outline" className="bg-purple-100 text-purple-800">
-                  Week {week.weekNumber}
+                  Part {week.weekNumber}
                 </Badge>
                 <span>{week.title}</span>
               </CardTitle>
@@ -42,7 +42,7 @@ export function LearningSequence({ learningSequence }: LearningSequenceProps) {
                   >
                     <div className="mb-2 flex flex-wrap items-center gap-3">
                       <Badge variant="secondary" className="text-xs">
-                        Day {day.day}
+                        Lesson {day.day}
                       </Badge>
                       <h4 className="font-medium">{day.focus}</h4>
                       {day.milestone ? (

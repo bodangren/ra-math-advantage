@@ -4,7 +4,7 @@ const { auth, mutate } = vi.hoisted(() => ({ auth: vi.fn(), mutate: vi.fn() }));
 vi.mock("@/lib/auth/server", () => ({ requireActiveTeacherRequestClaims: auth }));
 vi.mock("@/lib/convex/server", () => ({
   fetchInternalMutation: mutate,
-  internal: { activities: { finalizeWorkbook: "grade" } },
+  internal: { activities: { finalizeWorkbook: "grade", recordWorkbookDefense: "defense" } },
 }));
 const { POST } = await import("@/app/api/teacher/workbook-grades/route");
 
@@ -72,4 +72,48 @@ describe("teacher workbook decisions", () => {
       expect((await submit({ ...approval, decision: "override", score: 4 })).status).toBe(status);
     }
   });
+});
+
+it("records only a teacher observation and rejects injected grade and identity fields", async () => {
+  const { POST: observe } = await import("@/app/api/teacher/workbook-grades/defense/route");
+  const body = {
+    attemptId: "attempt",
+    outcome: "met",
+    feedback: "You explained the risk.",
+    expectedRevision: 0,
+  };
+  const post = (changes: Record<string, unknown> = {}) =>
+    observe(
+      new Request("http://localhost/api/teacher/workbook-grades/defense", {
+        method: "POST",
+        body: JSON.stringify({ ...body, ...changes }),
+      }),
+    );
+  vi.clearAllMocks();
+  auth
+    .mockResolvedValueOnce(new Response(null, { status: 403 }))
+    .mockResolvedValue({ sub: "teacher" });
+  expect((await post()).status).toBe(403);
+  for (const invalid of [
+    { outcome: "planned" },
+    { feedback: " " },
+    { feedback: "x".repeat(501) },
+    { score: 5 },
+    { teacherId: "other" },
+    { expectedRevision: -1 },
+  ]) {
+    expect((await post(invalid)).status).toBe(400);
+  }
+  expect(mutate).not.toHaveBeenCalled();
+  mutate.mockResolvedValueOnce({ success: true });
+  expect((await post()).status).toBe(200);
+  expect(mutate).toHaveBeenCalledWith("defense", { ...body, teacherId: "teacher" });
+  for (const [error, status] of [
+    ["forbidden", 403],
+    ["conflict", 409],
+    ["invalid_feedback", 400],
+  ]) {
+    mutate.mockResolvedValueOnce({ error });
+    expect((await post()).status).toBe(status);
+  }
 });

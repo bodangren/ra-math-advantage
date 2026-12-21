@@ -37,6 +37,8 @@ export interface WorkbookReview {
   score?: number;
   decision?: "approve" | "override";
   revision?: number;
+  defense?: { outcome: "met" | "revise"; feedback: string };
+  defenseRevision?: number;
   finalCriteria?: Array<{ id: string; points: number; missingEvidence: boolean }>;
   missingCells?: string[];
   rubric: NonNullable<SpreadsheetEvaluatorActivityProps["rubric"]>;

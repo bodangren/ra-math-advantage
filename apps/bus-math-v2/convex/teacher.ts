@@ -6,7 +6,7 @@ import {
   listAssignedStudents,
   type AssignedStudent,
 } from "./roster";
-import { teacherWorkbookReview } from "./workbookReview";
+import { isCapstoneWorkbook, teacherWorkbookReview } from "./workbookReview";
 import type { Doc, Id } from "./_generated/dataModel";
 import { v } from "convex/values";
 import { buildDeterministicSummary } from "../lib/practice/error-analysis";
@@ -822,6 +822,7 @@ export const getSubmissionDetail = internalQuery({
           displayName: string;
           componentKey: string;
           stableActivityId?: string;
+          capstone: boolean;
         }
       >();
       for (const [activityId, activity] of activityRows) {
@@ -834,6 +835,7 @@ export const getSubmissionDetail = internalQuery({
               : `${activity.displayName} (earlier lesson version ${earlierVersion})`,
           componentKey: activity.componentKey,
           stableActivityId: activity.stableActivityId,
+          capstone: isCapstoneWorkbook(activity),
         });
       }
 
@@ -873,6 +875,7 @@ export const getSubmissionDetail = internalQuery({
                 attempt.workbook,
                 scores.get(attempt.workbook.submissionId),
                 attempt.spreadsheetData,
+                activity?.capstone,
               ),
             attemptNumber: attempt.attemptNumber,
             aiFeedback: attempt.aiFeedback,

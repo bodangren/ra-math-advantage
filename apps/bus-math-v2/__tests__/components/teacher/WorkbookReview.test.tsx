@@ -98,6 +98,7 @@ describe("teacher workbook review", () => {
     expect(attempt.getByText("Missing evidence")).toBeVisible();
     expect(attempt.getByText("Preliminary grade 2 / 4")).toBeVisible();
     expect(attempt.getByText("Cited cells B1")).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Save observed defense" })).toBeNull();
     expect(screen.getAllByRole("button", { name: "Approve preliminary grade" })).toHaveLength(1);
   });
   it("uses the submitted sheet names and local addresses for rows, checks and rubric citations", async () => {
@@ -369,5 +370,55 @@ describe("teacher workbook review", () => {
       expectedRevision: 2,
       criteria: corrected.finalCriteria,
     });
+  });
+});
+
+it("records and corrects a live defense separately from a final workbook score", async () => {
+  const review = {
+    ...pending,
+    status: "final",
+    decision: "override",
+    score: 4,
+    revision: 5,
+    defenseRevision: 0,
+  };
+  const defense = { outcome: "revise", feedback: "Trace the change to cash." };
+  const fetch = vi
+    .fn()
+    .mockResolvedValueOnce(response(detail({ ...first, review })))
+    .mockResolvedValueOnce(response({ success: true }))
+    .mockResolvedValueOnce(
+      response(detail({ ...first, review: { ...review, defenseRevision: 1, defense } })),
+    )
+    .mockResolvedValueOnce(response({ error: "Reload the review." }, 409));
+  vi.stubGlobal("fetch", fetch);
+  render(<SubmissionDetailModal selected={selected} onClose={() => {}} />);
+  const save = await screen.findByRole("button", { name: "Save observed defense" });
+  expect(save).toBeDisabled();
+  fireEvent.change(screen.getByRole("combobox", { name: "Observed outcome" }), {
+    target: { value: "revise" },
+  });
+  fireEvent.change(screen.getByRole("textbox", { name: "Defense feedback for the student" }), {
+    target: { value: defense.feedback },
+  });
+  fireEvent.click(save);
+  const correct = await screen.findByRole("button", { name: "Save defense correction" });
+  expect(fetch.mock.calls[1][0]).toBe("/api/teacher/workbook-grades/defense");
+  expect(JSON.parse(fetch.mock.calls[1][1].body)).toEqual({
+    ...defense,
+    attemptId: "attempt-1",
+    expectedRevision: 0,
+  });
+  expect(screen.getByText("Final grade 4 / 4")).toBeVisible();
+  fireEvent.change(screen.getByRole("combobox", { name: "Observed outcome" }), {
+    target: { value: "met" },
+  });
+  fireEvent.click(correct);
+  expect(await screen.findByRole("alert")).toHaveTextContent("Reload the review.");
+  expect(JSON.parse(fetch.mock.calls[3][1].body)).toEqual({
+    ...defense,
+    outcome: "met",
+    attemptId: "attempt-1",
+    expectedRevision: 1,
   });
 });

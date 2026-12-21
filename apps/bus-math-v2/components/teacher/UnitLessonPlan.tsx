@@ -146,7 +146,7 @@ export function UnitLessonPlan({
     unitContent?.learningSequence?.weeks?.map((week) => ({
       title: week.title,
       description: week.description,
-      days: `Week ${week.weekNumber}`,
+      days: `Part ${week.weekNumber}`,
     })) || [];
 
   return (

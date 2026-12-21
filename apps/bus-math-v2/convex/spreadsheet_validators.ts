@@ -48,3 +48,5 @@ export const workbookFinalCriteria = v.array(
 );
 
 export const workbookDecision = v.union(v.literal("approve"), v.literal("override"));
+
+export const defenseOutcome = v.union(v.literal("met"), v.literal("revise"));

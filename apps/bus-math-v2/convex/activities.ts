@@ -2,6 +2,7 @@ import type { Doc, Id } from "./_generated/dataModel";
 import { internalMutation, internalQuery, type QueryCtx } from "./_generated/server";
 import { v } from "convex/values";
 import { getAuthorizedTeacher, listAssignedStudents } from "./roster";
+import { resolveLatestPublishedLessonVersion } from "../lib/progress/published-curriculum";
 import { practiceSubmissionEnvelopeValidator } from "./practice_submission";
 import { accountingEquationFamily } from "../lib/practice/engine/families/accounting-equation";
 import {
@@ -12,6 +13,8 @@ import {
 import {
   applyWorkbookStarter,
   canReviewWorkbook,
+  CAPSTONE_WORKBOOK_ID,
+  isCapstoneWorkbook,
   hasWorkbookTeacher,
   workbookEnrollmentStart,
   teacherWorkbookReview,
@@ -24,6 +27,7 @@ import {
   workbookRubric,
   workbookCriteria,
   workbookDecision,
+  defenseOutcome,
   workbookFinalCriteria,
 } from "./spreadsheet_validators";
 import {
@@ -137,7 +141,7 @@ async function previousProjectGrid(
   )
     return null;
   const key = activity.stableActivityId;
-  const capstone = key === "capstone-investor-ready-plan-project-evidence";
+  const capstone = key === CAPSTONE_WORKBOOK_ID;
   const stage = /^unit-([1-8])-lesson-(9|10)-project-evidence$/.exec(key);
   if (!stage && !capstone) return null;
   const previousKey = stage
@@ -239,10 +243,10 @@ export const getSpreadsheetResponse = internalQuery({
       .take(response.maxAttempts ?? 3);
 
     const teacher = args.requesterId !== args.studentId;
+    const activity = teacher ? await ctx.db.get(args.activityId) : null;
     const reviewed =
       teacher &&
-      (attempts.some((attempt) => attempt.workbook) ||
-        (await ctx.db.get(args.activityId))?.props.teacherReview === true);
+      (attempts.some((attempt) => attempt.workbook) || activity?.props.teacherReview === true);
     let visible = attempts;
     if (reviewed) {
       const start = await workbookEnrollmentStart(ctx, args.requesterId, args.studentId);
@@ -266,7 +270,7 @@ export const getSpreadsheetResponse = internalQuery({
           attemptNumber,
           submittedAt,
           review: teacher
-            ? teacherWorkbookReview(workbook, score, spreadsheetData)
+            ? teacherWorkbookReview(workbook, score, spreadsheetData, isCapstoneWorkbook(activity))
             : workbookSummary(workbook, score),
           ...(teacher ? { validationResult: attempt.validationResult } : {}),
         };
@@ -586,6 +590,43 @@ export const getProfileById = internalQuery({
   },
 });
 
+/** Lesson 1.2 omits mode. Read the current phase link without changing the published activity. */
+async function notebookMode(ctx: QueryCtx, activityId: Id<"activities">) {
+  const lesson = await ctx.db
+    .query("lessons")
+    .withIndex("by_slug", (q) => q.eq("slug", "unit-1-lesson-2"))
+    .unique();
+  if (!lesson || lesson.unitNumber !== 1 || lesson.orderIndex !== 2) return null;
+  const versions = await ctx.db
+    .query("lesson_versions")
+    .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lesson._id))
+    .order("desc")
+    .take(20);
+  const version = resolveLatestPublishedLessonVersion(versions);
+  if (!version) return null;
+  for (const phaseNumber of [3, 4]) {
+    const phase = await ctx.db
+      .query("phase_versions")
+      .withIndex("by_lesson_version_and_phase", (q) =>
+        q.eq("lessonVersionId", version._id).eq("phaseNumber", phaseNumber),
+      )
+      .unique();
+    if (!phase) continue;
+    const sections = ctx.db
+      .query("phase_sections")
+      .withIndex("by_phase_version", (q) => q.eq("phaseVersionId", phase._id));
+    for await (const section of sections) {
+      if (
+        section.sectionType === "activity" &&
+        section.content.activityId === activityId &&
+        section.content.required === true
+      )
+        return phaseNumber === 3 ? "guided_practice" : "independent_practice";
+    }
+  }
+  return null;
+}
+
 export const getActivityById = internalQuery({
   args: {
     activityId: v.id("activities"),
@@ -595,6 +636,12 @@ export const getActivityById = internalQuery({
     const activity = await ctx.db.get(args.activityId);
     if (!activity) return null;
 
+    let props = activity.props;
+    if (activity.componentKey === "notebook-organizer" && props.mode === undefined) {
+      const mode = await notebookMode(ctx, activity._id);
+      if (!mode) return null;
+      props = { ...props, mode };
+    }
     const userId = args.userId;
     const event = getBm2AccountingEquationEventActivity(activity.stableActivityId ?? "");
     const latest =
@@ -628,7 +675,7 @@ export const getActivityById = internalQuery({
       componentKey: activity.componentKey,
       displayName: activity.displayName,
       description: activity.description,
-      props: activity.props,
+      props,
       gradingConfig: activity.gradingConfig,
       standardId: activity.standardId,
       createdAt: activity.createdAt,
@@ -661,13 +708,17 @@ export const pendingWorkbooks = internalQuery({
       if (pending.length > limit) break;
     }
     const items = await Promise.all(
-      pending.slice(0, limit).map(async ({ attempt, studentName }) => ({
-        studentName,
-        attemptId: attempt._id,
-        activityTitle: (await ctx.db.get(attempt.activityId))?.displayName ?? "Workbook",
-        attemptNumber: attempt.attemptNumber,
-        submittedAt: new Date(attempt.submittedAt).toISOString(),
-      })),
+      pending.slice(0, limit).map(async ({ attempt, studentName }) => {
+        const activity = await ctx.db.get(attempt.activityId);
+        return {
+          studentName,
+          attemptId: attempt._id,
+          activityTitle: activity?.displayName ?? "Workbook",
+          capstone: isCapstoneWorkbook(activity),
+          attemptNumber: attempt.attemptNumber,
+          submittedAt: new Date(attempt.submittedAt).toISOString(),
+        };
+      }),
     );
     const index =
       args.attemptId === undefined
@@ -685,7 +736,12 @@ export const pendingWorkbooks = internalQuery({
             componentKey: "spreadsheet-evaluator",
             spreadsheetData: attempt.spreadsheetData,
             validationResult: attempt.validationResult,
-            review: teacherWorkbookReview(attempt.workbook, undefined, attempt.spreadsheetData),
+            review: teacherWorkbookReview(
+              attempt.workbook,
+              undefined,
+              attempt.spreadsheetData,
+              items[index].capstone,
+            ),
           }
         : null,
     };
@@ -750,6 +806,74 @@ export const saveWorkbookProposal = internalMutation({
   },
 });
 
+async function submittedWorkbook(
+  ctx: QueryCtx,
+  attemptId: Id<"spreadsheet_submission_attempts">,
+  teacherId: Id<"profiles">,
+) {
+  const attempt = await ctx.db.get(attemptId);
+  if (
+    !attempt?.workbook ||
+    !(await canReviewWorkbook(ctx, teacherId, attempt.studentId, attempt.submittedAt))
+  )
+    return { error: "forbidden" as const };
+  const workbook = attempt.workbook;
+  const submission = await ctx.db.get(workbook.submissionId);
+  if (
+    !submission ||
+    submission.userId !== attempt.studentId ||
+    submission.activityId !== attempt.activityId ||
+    submission.attemptOrdinal !== attempt.attemptNumber ||
+    submission.submissionData.mode !== "assessment" ||
+    (submission.submissionData.status !== "submitted" &&
+      submission.submissionData.status !== "graded")
+  )
+    return { error: "conflict" as const };
+  return { attempt, workbook, submission };
+}
+
+export const recordWorkbookDefense = internalMutation({
+  args: {
+    attemptId: v.id("spreadsheet_submission_attempts"),
+    teacherId: v.id("profiles"),
+    expectedRevision: v.number(),
+    outcome: defenseOutcome,
+    feedback: v.string(),
+  },
+  handler: async (ctx, args) => {
+    const record = await submittedWorkbook(ctx, args.attemptId, args.teacherId);
+    if (record.error) return { error: record.error };
+    const { workbook, attempt } = record;
+    if (!isCapstoneWorkbook(await ctx.db.get(attempt.activityId)))
+      return { error: "forbidden" as const };
+    const feedback = args.feedback.trim();
+    if (!feedback || feedback.length > 500) return { error: "invalid_feedback" as const };
+    const current = workbook.defense;
+    const revision = current?.revision ?? 0;
+    if (
+      current?.teacherId === args.teacherId &&
+      current.outcome === args.outcome &&
+      current.feedback === feedback &&
+      (args.expectedRevision === revision || args.expectedRevision === revision - 1)
+    )
+      return { success: true };
+    if (args.expectedRevision !== revision) return { error: "conflict" as const };
+    await ctx.db.patch(attempt._id, {
+      workbook: {
+        ...workbook,
+        defense: {
+          feedback,
+          outcome: args.outcome,
+          teacherId: args.teacherId,
+          recordedAt: Date.now(),
+          revision: revision + 1,
+        },
+      },
+    });
+    return { success: true };
+  },
+});
+
 export const finalizeWorkbook = internalMutation({
   args: {
     attemptId: v.id("spreadsheet_submission_attempts"),
@@ -760,21 +884,9 @@ export const finalizeWorkbook = internalMutation({
     expectedRevision: v.optional(v.number()),
   },
   handler: async (ctx, args) => {
-    const attempt = await ctx.db.get(args.attemptId);
-    if (
-      !attempt?.workbook ||
-      !(await canReviewWorkbook(ctx, args.teacherId, attempt.studentId, attempt.submittedAt))
-    )
-      return { error: "forbidden" as const };
-    const workbook = attempt.workbook;
-    const submission = await ctx.db.get(workbook.submissionId);
-    if (
-      !submission ||
-      submission.userId !== attempt.studentId ||
-      submission.activityId !== attempt.activityId ||
-      submission.attemptOrdinal !== attempt.attemptNumber
-    )
-      return { error: "conflict" as const };
+    const record = await submittedWorkbook(ctx, args.attemptId, args.teacherId);
+    if (record.error) return { error: record.error };
+    const { attempt, workbook, submission } = record;
     const review = teacherWorkbookReview(workbook, submission.score, attempt.spreadsheetData);
     const { maxScore, revision } = review;
     const approval = args.decision === "approve";

@@ -5,7 +5,7 @@ import { LearningSequence } from "../../../components/unit/LearningSequence";
 import { buildUnitContent } from "@/lib/test-utils/mock-factories";
 
 describe("LearningSequence", () => {
-  it("renders weeks, days, activities, and milestones", () => {
+  it("renders unit parts, lessons, activities, and milestones", () => {
     const unitContent = buildUnitContent({
       learningSequence: {
         weeks: [
@@ -29,7 +29,9 @@ describe("LearningSequence", () => {
 
     render(<LearningSequence learningSequence={unitContent.learningSequence} />);
 
-    expect(screen.getByText(/Week 1/)).toBeInTheDocument();
+    expect(screen.getByText(/Part 1/)).toBeInTheDocument();
+    expect(screen.getByText("Lesson 1")).toBeInTheDocument();
+    expect(screen.queryByText("Week 1")).not.toBeInTheDocument();
     expect(screen.getByText(/Launch/)).toBeInTheDocument();
     expect(screen.getByText(/Watch Sarah's story/)).toBeInTheDocument();
     expect(screen.getByText(/Define challenge/)).toBeInTheDocument();

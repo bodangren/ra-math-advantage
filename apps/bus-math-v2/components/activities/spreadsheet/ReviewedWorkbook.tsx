@@ -7,7 +7,12 @@ import type { SpreadsheetEvaluatorActivity } from "./SpreadsheetEvaluator";
 import type { SpreadsheetData } from "./SpreadsheetHelpers";
 import { WorkbookGrid } from "./WorkbookGrid";
 
-type Review = { status: "pending" | "final"; score?: number; maxScore: number };
+type Review = {
+  status: "pending" | "final";
+  score?: number;
+  maxScore: number;
+  defense?: { outcome: "met" | "revise"; feedback: string };
+};
 type HistoryEntry = { attemptNumber: number; spreadsheetData: SpreadsheetData; review: Review };
 type Props = { activity: SpreadsheetEvaluatorActivity; onComplete?: () => void | Promise<void> };
 
@@ -253,6 +258,14 @@ export function ReviewedWorkbook({ activity, onComplete }: Props) {
         onChange={scenario ? setScenario : change}
         disabled={!scenario && (busy || !!review || !!previous)}
       />
+      {grade?.defense && (
+        <div className="space-y-1 rounded-md border p-3 text-sm">
+          <h4 className="font-semibold">
+            Live defense · {grade.defense.outcome === "met" ? "Meets expectations" : "Try again"}
+          </h4>
+          <p className="whitespace-pre-wrap break-words">{grade.defense.feedback}</p>
+        </div>
+      )}
       {error && (
         <p role="alert" className="text-sm text-destructive">
           {error}

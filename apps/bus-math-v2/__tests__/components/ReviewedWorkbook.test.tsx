@@ -115,6 +115,34 @@ describe("Student workbook", () => {
     expect(request.mock.calls[2][1]).toEqual(post);
     expect(JSON.parse(post.body)).toEqual({ spreadsheetData: draft, attemptNumber: 1 });
   });
+  it("shows observed defense feedback only for the selected submission", async () => {
+    const reviewed = {
+      status: "final",
+      score: 7,
+      maxScore: 10,
+      defense: { outcome: "revise", feedback: "Trace the cash change." },
+    };
+    request.mockResolvedValueOnce(
+      reply({
+        attempts: 2,
+        spreadsheetData: initialData,
+        review: pending,
+        attemptHistory: [
+          { attemptNumber: 1, spreadsheetData: initialData, review: reviewed },
+          { attemptNumber: 2, spreadsheetData: initialData, review: pending },
+        ],
+      }),
+    );
+    await open();
+    expect(screen.queryByText(reviewed.defense.feedback)).toBeNull();
+    fireEvent.change(screen.getByRole("combobox", { name: "Saved submissions" }), {
+      target: { value: "1" },
+    });
+    expect(screen.getByText("Live defense · Try again")).toBeVisible();
+    expect(screen.getByText(reviewed.defense.feedback)).toBeVisible();
+    expect(screen.getByText("Teacher grade · 7 / 10")).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Save observed defense" })).toBeNull();
+  });
   it("restores the final grade and starts a distinct revision", async () => {
     request.mockResolvedValueOnce(
       reply({

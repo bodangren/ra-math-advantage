@@ -356,6 +356,138 @@ describe("spreadsheet attempt transaction", async () => {
     },
   );
 
+  it("records the observed capstone defense independently and limits changes to the reviewed attempt", async () => {
+    const { source, ctx, tables, grade, args, replay } = await workbookFixture();
+    const { buildPublishedCurriculumManifest } =
+      await import("@/lib/curriculum/published-manifest");
+    const activity = buildPublishedCurriculumManifest()
+      .lessons.find((lesson) => lesson.lessonType === "capstone")!
+      .activities.find((item) => item.componentKey === "spreadsheet-evaluator")!;
+    Object.assign(tables.activities[0], {
+      stableActivityId: activity.key,
+      componentKey: activity.componentKey,
+      props: activity.props,
+    });
+    const submit = (attemptNumber: number) =>
+      source.submitSpreadsheet._handler(ctx, {
+        ...args,
+        attemptNumber,
+        idempotencyKey: "capstone-" + attemptNumber,
+        rubric: activity.props.rubric,
+        spreadsheetData: activity.props.initialData,
+      });
+    await submit(0);
+    const attemptId = "spreadsheet_submission_attempts:0";
+    const argsForTeacher = { teacherId: "teacher", attemptId };
+    const defense = { outcome: "revise", feedback: "Explain how a change in sales affects cash." };
+    const record = (changes: Record<string, unknown> = {}) =>
+      source.recordWorkbookDefense._handler(ctx, {
+        ...argsForTeacher,
+        ...defense,
+        expectedRevision: 0,
+        ...changes,
+      });
+    expect(await source.pendingWorkbooks._handler(ctx, argsForTeacher)).toMatchObject({
+      selected: { review: { defenseRevision: 0 } },
+    });
+    expect(await record({ teacherId: "other" })).toMatchObject({ error: "forbidden" });
+    expect(await record({ teacherId: "student" })).toMatchObject({ error: "forbidden" });
+    expect(await record({ feedback: "  " })).toMatchObject({ error: "invalid_feedback" });
+    expect(await record({ feedback: "x".repeat(501) })).toMatchObject({
+      error: "invalid_feedback",
+    });
+    const before = JSON.stringify(tables.activity_submissions);
+    expect(await record()).toMatchObject({ success: true });
+    expect(JSON.stringify(tables.activity_submissions)).toBe(before);
+    expect(await replay()).toMatchObject({ review: { status: "pending", defense } });
+    expect(JSON.stringify(await replay())).not.toMatch(/teacherId|recordedAt|defenseRevision/);
+    expect(await replay("teacher")).toMatchObject({ review: { defenseRevision: 1, defense } });
+    const saved = JSON.stringify(tables);
+    expect(await record()).toMatchObject({ success: true });
+    expect(await record({ outcome: "met" })).toMatchObject({ error: "conflict" });
+    expect(JSON.stringify(tables)).toBe(saved);
+    tables.spreadsheet_submission_attempts[0].submittedAt = Date.now() - 60_000;
+    const retry = await source.retryWorkbookProposal._handler(ctx, argsForTeacher);
+    expect(JSON.stringify(retry)).not.toContain(defense.feedback);
+    expect(await grade("override", 19)).toMatchObject({ review: { status: "final", score: 19 } });
+    await submit(1);
+    const graded = JSON.stringify(tables.activity_submissions);
+    const corrected = { outcome: "met", feedback: "You traced the cash change correctly." };
+    expect(await record({ ...corrected, expectedRevision: 1 })).toMatchObject({ success: true });
+    expect(await replay("teacher")).toMatchObject({
+      attemptHistory: [
+        { review: { score: 19, revision: 1, defenseRevision: 2, defense: corrected } },
+        { review: { status: "pending", defenseRevision: 0 } },
+      ],
+    });
+    const teacher = await vi.importActual<typeof source>("@/convex/teacher");
+    tables.lessons = [{ _id: "capstone", title: "Investor plan" }];
+    tables.lesson_versions = [
+      { _id: "version", status: "published", lessonId: "capstone", version: 1 },
+    ];
+    tables.phase_versions = [{ _id: "phase", lessonVersionId: "version", phaseNumber: 3 }];
+    tables.phase_sections = [
+      {
+        _id: "section",
+        phaseVersionId: "phase",
+        sectionType: "activity",
+        content: { activityId: "activity" },
+      },
+    ];
+    const detail = await teacher.getSubmissionDetail._handler(ctx, {
+      teacherId: "teacher",
+      studentId: "student",
+      studentName: "Student",
+      lessonId: "capstone",
+    });
+    expect(detail).toMatchObject({
+      phases: [
+        {
+          evidence: [
+            { attemptId, review: { score: 19, defenseRevision: 2, defense: corrected } },
+            { review: { status: "pending", defenseRevision: 0 } },
+          ],
+        },
+      ],
+    });
+    expect(JSON.stringify(tables.activity_submissions)).toBe(graded);
+    expect(tables.student_competency).toBeUndefined();
+    expect(tables.spreadsheet_submission_attempts[0].workbook).toMatchObject({
+      defense: { ...corrected, teacherId: "teacher", recordedAt: expect.any(Number) },
+    });
+    expect(tables.spreadsheet_submission_attempts[1].workbook).not.toHaveProperty("defense");
+    tables.class_enrollments[0].status = "withdrawn";
+    expect(await record({ expectedRevision: 2 })).toMatchObject({ error: "forbidden" });
+  });
+
+  it("requires a capstone workbook and a matching submitted assessment for the observed defense", async () => {
+    const { source, ctx, tables, submit } = await workbookFixture();
+    await submit();
+    const save = () =>
+      source.recordWorkbookDefense._handler(ctx, {
+        attemptId: "spreadsheet_submission_attempts:0",
+        teacherId: "teacher",
+        outcome: "met",
+        feedback: "Good trace.",
+        expectedRevision: 0,
+      });
+    expect(await save()).toMatchObject({ error: "forbidden" });
+    const key = "capstone-investor-ready-plan-project-evidence";
+    const activity = tables.activities[0];
+    activity.stableActivityId = key;
+    expect(await save()).toMatchObject({ error: "forbidden" });
+    activity.props = { teacherReview: true, templateId: key };
+    activity.componentKey = "reflection-journal";
+    expect(await save()).toMatchObject({ error: "forbidden" });
+    activity.componentKey = "spreadsheet-evaluator";
+    tables.activity_submissions[0].attemptOrdinal = 2;
+    expect(await save()).toMatchObject({ error: "conflict" });
+    tables.activity_submissions[0].attemptOrdinal = 1;
+    tables.activity_submissions[0].submissionData = { mode: "assessment", status: "draft" };
+    expect(await save()).toMatchObject({ error: "conflict" });
+    expect(tables.spreadsheet_submission_attempts[0].workbook).not.toHaveProperty("defense");
+  });
+
   it("lists pending attempts from active classes and loads only the selected workbook", async () => {
     const { source, ctx, tables, submit, grade, args } = await workbookFixture();
     tables.profiles[2].displayName = "Ada";

@@ -278,6 +278,14 @@ export function WorkbookGradeReview({
           })}
         </ul>
       </div>
+      {review.defenseRevision !== undefined && (
+        <LiveDefense
+          key={review.defenseRevision}
+          review={review}
+          attemptId={attemptId}
+          onReload={onReload}
+        />
+      )}
       <div className="space-y-3 rounded-md border border-primary/40 p-3">
         {decision && (
           <div role="status">
@@ -373,5 +381,93 @@ export function WorkbookGradeReview({
         )}
       </div>
     </section>
+  );
+}
+
+function LiveDefense({
+  review,
+  attemptId,
+  onReload,
+}: Pick<Props, "review" | "attemptId" | "onReload">) {
+  const [outcome, setOutcome] = useState<string>(review.defense?.outcome ?? "");
+  const [feedback, setFeedback] = useState(review.defense?.feedback ?? "");
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+  async function save() {
+    setSaving(true);
+    setError("");
+    try {
+      const response = await fetch("/api/teacher/workbook-grades/defense", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          attemptId,
+          expectedRevision: review.defenseRevision,
+          outcome,
+          feedback: feedback.trim(),
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) setError(result.error ?? "Reload the review.");
+      else onReload();
+    } catch {
+      setError("The app could not save the defense.");
+    } finally {
+      setSaving(false);
+    }
+  }
+  return (
+    <fieldset className="space-y-3 rounded-md border p-3 text-sm" disabled={saving}>
+      <legend className="font-semibold">Live capstone defense</legend>
+      <p>
+        Record what you observed during the presentation. Check how the student traced a changed
+        input and explained the risk. This decision does not change the workbook grade.
+      </p>
+      <label className="block">
+        Observed outcome
+        <select
+          className="mt-1 block rounded-md border bg-background p-2"
+          value={outcome}
+          onChange={(event) => setOutcome(event.target.value)}
+        >
+          <option value="">Select an outcome</option>
+          <option value="met">Meets expectations</option>
+          <option value="revise">Try again</option>
+        </select>
+      </label>
+      <label className="block">
+        Defense feedback for the student
+        <textarea
+          className="mt-1 block w-full rounded-md border bg-background p-2"
+          rows={3}
+          maxLength={500}
+          value={feedback}
+          onChange={(event) => setFeedback(event.target.value)}
+        />
+      </label>
+      <Button
+        type="button"
+        variant="outline"
+        disabled={
+          !outcome ||
+          !feedback.trim() ||
+          (outcome === review.defense?.outcome && feedback.trim() === review.defense.feedback)
+        }
+        onClick={() => void save()}
+      >
+        {review.defense ? "Save defense correction" : "Save observed defense"}
+      </Button>
+      {review.defense && <p role="status">The student can see the saved outcome and feedback.</p>}
+      {error && (
+        <div>
+          <p role="alert" className="text-destructive">
+            {error}
+          </p>
+          <Button variant="outline" onClick={onReload}>
+            Reload review
+          </Button>
+        </div>
+      )}
+    </fieldset>
   );
 }

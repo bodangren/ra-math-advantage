@@ -174,7 +174,7 @@ describe("UnitLessonPlan", () => {
 
     expect(screen.getByText("Learning Sequence Overview")).toBeInTheDocument();
     expect(screen.getByText("Foundation Week")).toBeInTheDocument();
-    expect(screen.getByText("Week 1")).toBeInTheDocument();
+    expect(screen.getByText("Part 1")).toBeInTheDocument();
   });
 
   it("handles lesson with minimal metadata", () => {

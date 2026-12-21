@@ -7,6 +7,7 @@ import {
   workbookCriteria,
   workbookFinalCriteria,
   workbookDecision,
+  defenseOutcome,
   workbookRubric,
 } from "./spreadsheet_validators";
 import {
@@ -405,6 +406,15 @@ export default defineSchema({
         criteria: v.optional(workbookCriteria),
         decision: v.optional(workbookDecision),
         finalCriteria: v.optional(workbookFinalCriteria),
+        defense: v.optional(
+          v.object({
+            outcome: defenseOutcome,
+            feedback: v.string(),
+            teacherId: v.id("profiles"),
+            recordedAt: v.number(),
+            revision: v.number(),
+          }),
+        ),
         revision: v.optional(v.number()),
       }),
     ),
