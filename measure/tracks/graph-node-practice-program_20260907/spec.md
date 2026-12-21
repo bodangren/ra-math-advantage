@@ -13,6 +13,8 @@ the same contracts and interactions apply.
 
 ## Business Math scope update · 15 December 2026
 
+The [classroom acceptance criteria](./bm2-classroom.md) extend this scope on 21 December 2026. Keep production work in the designated release tracks.
+
 Apply the [Business Math workbook and grading scope](./bm2-workbook-scope.md) to Tasks 3.5, 4.6 and 5.5. Keep the current unit sequence, duration and main finance and business math objectives. Replace external spreadsheet work with in-app workbooks. Exclude file import and export. The teacher approves or overrides each preliminary workbook grade. Extend the existing teacher grading flow for this purpose.
 
 ## Role of the graph

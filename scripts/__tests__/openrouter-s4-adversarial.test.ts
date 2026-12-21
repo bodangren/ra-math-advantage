@@ -110,7 +110,7 @@ describe("openrouter-s4-adversarial", () => {
     expect(caseCount, "Removal gate case count").toBe(3);
   });
 
-  it("ADV-S4-1: no scanned file under apps or packages holds a banned token", () => {
+  it("ADV-S4-1: provider references stay within the allowed files", () => {
     const files = [
       ...listFiles(path.join(REPO_ROOT, "apps")),
       ...listFiles(path.join(REPO_ROOT, "packages")),
@@ -204,4 +204,33 @@ describe("openrouter-s4-adversarial", () => {
     }
     expect(empty, `Guards with zero cases: ${empty.length}`).toEqual([]);
   });
+});
+
+it("limits the direct OpenAI exception to Business Math workbook grading and its tests", () => {
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), "bm-grading-"));
+  try {
+    const paths = [
+      "apps/bus-math-v2/lib/ai/workbook-grade.ts",
+      "apps/bus-math-v2/__tests__/lib/ai/workbook-grade.test.ts",
+      "apps/bus-math-v2/lib/ai/other.ts",
+      "apps/math/lib/ai/workbook-grade.ts",
+    ];
+    const files = paths.map((rel) => {
+      const file = path.join(temp, rel);
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.writeFileSync(file, BANNED_TOKENS.join(" "));
+      return file;
+    });
+    expect(scanFilesForBannedTokens(files, BANNED_TOKENS, isBinaryPath, temp)).toEqual(
+      paths
+        .flatMap((rel, i) =>
+          (i < 2 ? ["api.anthropic.com", "AI_INTERPRETATION_"] : BANNED_TOKENS).map(
+            (token) => rel + ": " + token,
+          ),
+        )
+        .sort(),
+    );
+  } finally {
+    fs.rmSync(temp, { recursive: true, force: true });
+  }
 });

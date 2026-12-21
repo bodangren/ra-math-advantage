@@ -68,6 +68,8 @@ custom JWT auth in the math app and in BM2 (planned: math-app-base_20261114)
 
 ## AI Layer
 
+The Business Math classroom scope adds an optional direct OpenAI Responses API call for workbook grades. Use server-side fetch and the existing Zod schema. Select it with `BM2_WORKBOOK_PROVIDER=openai`. Require the server-side OpenAI secret and `BM2_OPENAI_GRADING_MODEL` at runtime. Keep OpenRouter as the default provider. Never switch providers after a failed request.
+
 | Layer | Technology | Notes |
 |-------|-----------|-------|
 | Provider | OpenRouter API through `@openrouter/sdk` | `packages/ai-tutoring/src/openrouter-client.ts`, `providers.ts`, and `structured.ts` |

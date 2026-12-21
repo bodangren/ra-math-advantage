@@ -78,7 +78,7 @@ function findBannedTokenMatches(files: string[]): string[] {
 }
 
 describe("openrouter-only", () => {
-  it("case 1: no file under apps or packages holds an OpenAI or Anthropic token", () => {
+  it("case 1: only Business Math workbook grading can use the direct OpenAI provider", () => {
     const files = listScannedFiles();
     expect(files.length).toBeGreaterThan(0);
     expect(files).toContain(path.join(REPO_ROOT, "packages/practice-core/src/index.ts"));
