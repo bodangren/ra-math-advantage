@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { Button } from "@/components/ui/button";
 import { validateSpreadsheetData } from "@/lib/activities/spreadsheet-validation";
 import type { SpreadsheetEvaluatorActivity } from "./SpreadsheetEvaluator";
@@ -289,7 +290,22 @@ export function ReviewedWorkbook({ activity, onComplete }: Props) {
                 </Button>
               )}
               {attempt < limit && (
-                <Button variant="outline" onClick={() => setReview(undefined)}>
+                <Button
+                  variant="outline"
+                  onClick={(event) => {
+                    const workbook = event.currentTarget.closest("section");
+                    // Enable the cells before moving focus off the button that becomes Submit.
+                    flushSync(() => setReview(undefined));
+                    const target =
+                      workbook?.querySelector<HTMLElement>(
+                        "input[data-cell]:not([readonly]), select[data-cell]:enabled",
+                      ) ??
+                      workbook?.querySelector<HTMLElement>(
+                        'button[aria-pressed="true"], [data-cell]',
+                      );
+                    target?.focus();
+                  }}
+                >
                   Revise workbook
                 </Button>
               )}

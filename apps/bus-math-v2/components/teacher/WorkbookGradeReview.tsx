@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import {
   a1ToCoordinates,
   coordinatesToA1,
@@ -37,6 +37,17 @@ export function WorkbookGradeReview({
     review.status === "final" && (review.revision ?? 0) >= (saved?.revision ?? 0) ? review : saved;
   const correcting = correctingRevision !== undefined;
   const editing = !decision || correcting;
+  const wasEditing = useRef(editing);
+  const firstScore = useRef<HTMLInputElement>(null);
+  const correctButton = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (wasEditing.current === editing) return;
+    wasEditing.current = editing;
+    if (editing) firstScore.current?.focus();
+    else if (document.activeElement === document.body) correctButton.current?.focus();
+  }, [editing]);
+
   const entries = review.rubric.map((rule) => {
     const proposed = review.preliminary?.criteria.find((item) => item.id === rule.id);
     const final = decision?.finalCriteria?.find((item) => item.id === rule.id);
@@ -193,7 +204,11 @@ export function WorkbookGradeReview({
             : "No preliminary grade is available."}
         </p>
         {decision && !correcting && (
-          <Button variant="outline" onClick={() => setCorrectingRevision(decision.revision ?? 0)}>
+          <Button
+            ref={correctButton}
+            variant="outline"
+            onClick={() => setCorrectingRevision(decision.revision ?? 0)}
+          >
             Correct grade
           </Button>
         )}
@@ -239,6 +254,7 @@ export function WorkbookGradeReview({
                     <label className="flex items-center gap-2">
                       Points <span className="sr-only">for {rule.description}</span>
                       <Input
+                        ref={rule === review.rubric[0] ? firstScore : undefined}
                         type="number"
                         className="w-24 font-mono"
                         min={0}
@@ -332,6 +348,7 @@ export function WorkbookGradeReview({
                   Enter 0 to {review.maxScore} points.
                 </p>
                 <Input
+                  ref={entries.length === 0 ? firstScore : undefined}
                   id={inputId}
                   aria-describedby={`${inputId}-range`}
                   className="mt-1 w-24 font-mono"

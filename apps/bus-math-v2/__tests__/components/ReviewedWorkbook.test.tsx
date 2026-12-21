@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   SpreadsheetEvaluator,
@@ -144,6 +145,7 @@ describe("Student workbook", () => {
     expect(screen.queryByRole("button", { name: "Save observed defense" })).toBeNull();
   });
   it("restores the final grade and starts a distinct revision", async () => {
+    const user = userEvent.setup();
     request.mockResolvedValueOnce(
       reply({
         attempts: 2,
@@ -154,9 +156,25 @@ describe("Student workbook", () => {
     );
     await open();
     expect(screen.getByText(/Teacher grade.*7.*10/)).toBeVisible();
-    fireEvent.click(screen.getByRole("button", { name: "Revise workbook" }));
+    screen.getByRole("button", { name: "Revise workbook" }).focus();
+    await user.keyboard("{Enter}");
+    expect(get("B1")).toHaveFocus();
     expect(get("B1")).not.toHaveAttribute("readonly");
     expect(screen.getByRole("button", { name: "Submit for review" })).toBeEnabled();
+    await user.keyboard("{Enter}");
+    expect(get("B2")).toHaveFocus();
+    expect(request).toHaveBeenCalledTimes(1);
+  });
+  it("returns to the sheet controls when a revision starts on a locked sheet", async () => {
+    const user = userEvent.setup();
+    request.mockResolvedValueOnce(
+      reply({ attempts: 1, spreadsheetData: initialData, review: pending }),
+    );
+    render(<SpreadsheetEvaluator activity={activity} />);
+    await user.click(await screen.findByRole("button", { name: "Revise workbook" }));
+    expect(screen.getByRole("button", { name: "Inputs" })).toHaveFocus();
+    await user.tab();
+    expect(screen.getByRole("button", { name: "Cost" })).toHaveFocus();
   });
   it("does not replace an inaccessible saved workbook with a blank draft", async () => {
     request.mockResolvedValueOnce(reply({}, 500));

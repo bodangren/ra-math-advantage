@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { SubmissionDetailModal } from "@/components/teacher/SubmissionDetailModal";
 
 const selected = {
@@ -341,6 +342,7 @@ describe("teacher workbook review", () => {
   });
 
   it("corrects the displayed decision and preserves the proposal", async () => {
+    const user = userEvent.setup();
     const final = {
       ...pending,
       status: "final",
@@ -364,12 +366,19 @@ describe("teacher workbook review", () => {
     render(<SubmissionDetailModal selected={selected} onClose={() => {}} />);
     expect(await screen.findByText("Final points 3 / 4")).toBeVisible();
     const edit = screen.getByRole("button", { name: "Correct grade" });
-    fireEvent.click(edit);
+    expect(edit).not.toHaveFocus();
+    edit.focus();
+    await user.keyboard("{Enter}");
+    expect(screen.getByRole("spinbutton", { name: /Points for Link assets/ })).toHaveFocus();
+    await user.click(screen.getByRole("button", { name: "Cancel correction" }));
+    expect(screen.getByRole("button", { name: "Correct grade" })).toHaveFocus();
+    await user.keyboard("{Enter}");
     const input = screen.getByRole("spinbutton", { name: /Points for Link assets/ });
     expect(input).toHaveValue(3);
     fireEvent.change(input, { target: { value: "1" } });
-    fireEvent.click(screen.getByRole("button", { name: "Save criterion scores" }));
+    await user.click(screen.getByRole("button", { name: "Save criterion scores" }));
     expect(await screen.findByText("Final points 1 / 4")).toBeVisible();
+    expect(screen.getByRole("button", { name: "Correct grade" })).toHaveFocus();
     expect(screen.getByText("Proposed points 2 / 4")).toBeVisible();
     expect(JSON.parse(fetch.mock.calls[1][1].body)).toEqual({
       attemptId: "attempt-1",
