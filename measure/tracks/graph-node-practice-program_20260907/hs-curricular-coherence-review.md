@@ -14,6 +14,46 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `f645646` has 976 skills, 1,155 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
+### AP written checks for 18 skills on 22 December
+
+**Teacher procedure**
+
+1. Open **Written skill checks** on the AP Precalculus teacher dashboard. Select a topic and skill row. You can also select **Open written checks for this skill** beside a practice result in the gradebook.
+2. Review the question and teacher key. Use **Open student copy** before printing. Give the student only the question. Ask for written reasoning. Keep the solution private.
+3. Use **Direct entry** to check what the student can do without instruction. If the student makes an error, keep the correct steps. Give the short check in the key before deciding which operation needs review.
+4. Teach the missed operation. Give **Return after help**. Record the help with the response.
+5. On a later day, give **Independent confirmation** without hints. Use another question if the student has seen the solution. Check the operation and reasoning before recording any decision.
+
+The [assessment page](../../../apps/pre-calculus/app/teacher/assessments/page.tsx) supplies 54 new questions and separate keys. The [gradebook](../../../apps/pre-calculus/components/course/TeacherCourse.tsx) keeps the link with the relevant scored attempt. A later correct Guided answer cannot clear an Independent error. The printed tasks use the existing staff access rules. The app does not collect or score these written answers.
+
+**Coverage and limits**
+
+| Topic | Skill rows | Evidence to check |
+| --- | --- | --- |
+| 1.1 | 856, 857 | Read full intervals from a graph. Select and sketch a water model. Justify each change of height from the horizontal area and the volume rate. |
+| 1.2 | 858–863 | Compare rates on intervals of unequal length. Interpret the units. Check the negative rate in a context and on a parabola. The two tangent tasks supply the segments. Check whether the student can locate a tangent separately. |
+| 1.3 | 864, 865 | Compare consecutive rates. Ask which models fit the samples. Distinguish the observed pattern from claims about the whole curve. |
+| 1.4 | 640, 866–868 | Separate the sign and trend of rates. Compare local and absolute extrema. Check degree and coefficient after cancellation. Explain the effect of the sign and parity on both ends. |
+| 1.5 | 760, 870, 872 | Check each root against the inequality. Require a construction to justify the minimum degree. Record multiplicity and graph behavior separately. |
+| 1.6 | 874 | Find the leading term from a full equation. Describe both ends in words. Check limit notation separately. |
+
+The [change questions](../../../apps/pre-calculus/curriculum/skill-checks/change.json), [rate questions](../../../apps/pre-calculus/curriculum/skill-checks/rates.json) and [polynomial questions](../../../apps/pre-calculus/curriculum/skill-checks/polynomials.json) use the original AP skill identifiers. Form B remains practice only. These written questions provide a different way to check a skill. They do not add a second automatic problem family or change mastery, grades or placement.
+
+**Cross-course use**
+
+In the [teacher report](../../../outputs/hs-curriculum-review.html), open **Skills**. Select **APPC** or **All courses**. Search for the row. The directions give the AP topic and the row to select on the teacher dashboard.
+
+- Row 640 starts in Integrated Math 2, Lesson 8.3. Check the endpoints and ties before accepting the extrema result.
+- Row 760 starts in Integrated Math 3, Lesson 1.7. Check the sign chart and each included endpoint. A correct root alone is insufficient.
+- Rows 867 and 868 start in Integrated Math 3, Lesson 2.1. Check each operation separately before using work from the earlier lesson.
+- Rows 858 and 860 link directly to Common Core F-IF.B.6. Review the student's reasoning with both a table and a graph. A single score cannot establish the full standard. These checks supply no AP MAP Growth score.
+
+**Verification**
+
+The first page tests failed on missing routes. The [question checks](../../../apps/pre-calculus/__tests__/app/teacher/skill-checks.test.tsx) verified all 54 student copies against their keys. A second review led to separate criteria for graph behavior and limit notation. In local Chrome, a student missed a water model question. The teacher opened row 857 from that result. The student could not open a teacher key. At phone width, the teacher opened all 54 questions, opened every key and returned to each student copy. The print style hid the navigation controls.
+
+The isolated AP suite passed 7,314 tests. One source inventory test skipped the missing local Passwater files. All 64 teacher report tests passed. The MAP comparisons used numeric test cases. Formatting, lint, type checks, builds and Measure Doctor passed. Teachers must still check difficulty, approve the materials and verify the school accounts. The checks used local accounts only.
+
 ### AP lesson links and Independent practice on 22 December
 
 **Student steps**
