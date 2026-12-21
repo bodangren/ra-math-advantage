@@ -5,7 +5,7 @@
     "description": "SRS input projection for AP Precalculus skill graph"
   },
   "inputs": [
-        {
+    {
       "nodeId": "math.precalc.skill.1.1.describe-covariation-in-tandem-change",
       "blueprintId": "srs.math.precalc.skill.1.1.describe-covariation-in-tandem-change",
       "standards": [],
@@ -768,8 +768,7 @@
       "nodeId": "math.precalc.skill.3.1.analyze-periodic-phenomena-and-periodic-functions",
       "blueprintId": "math.precalc.skill.3.1.analyze-periodic-phenomena-and-periodic-functions.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-tf-b-5",
-        "math.standard.ccss.hsf-tf-a-2"
+        "math.standard.ccss.hsf-if-b-4"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -780,8 +779,8 @@
       "nodeId": "math.precalc.skill.3.10.solve-trigonometric-equations-on-specified-intervals",
       "blueprintId": "math.precalc.skill.3.10.solve-trigonometric-equations-on-specified-intervals.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-tf-a-4",
-        "math.standard.ccss.hsa-rei-a-2"
+        "math.standard.ccss.f-tf-b-7",
+        "math.standard.ccss.hsa-ced-a-1"
       ],
       "prerequisites": [
         "math.precalc.skill.3.3.find-exact-trigonometric-values-at-special-angles",
@@ -795,8 +794,7 @@
       "nodeId": "math.precalc.skill.3.11.analyze-reciprocal-trigonometric-functions",
       "blueprintId": "math.precalc.skill.3.11.analyze-reciprocal-trigonometric-functions.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-if-c-7e",
-        "math.standard.ccss.hsf-tf-a-4"
+        "math.standard.ccss.hsf-if-c-7e"
       ],
       "prerequisites": [
         "math.precalc.skill.3.10.solve-trigonometric-equations-on-specified-intervals"
@@ -809,8 +807,8 @@
       "nodeId": "math.precalc.skill.3.12.apply-trigonometric-identities-and-equivalent-representations",
       "blueprintId": "math.precalc.skill.3.12.apply-trigonometric-identities-and-equivalent-representations.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-tf-a-4",
-        "math.standard.ccss.hsa-sse-b-3"
+        "math.standard.ccss.f-tf-c-9",
+        "math.standard.ccss.f-tf-c-8"
       ],
       "prerequisites": [
         "math.precalc.skill.3.2.evaluate-sine-cosine-and-tangent-using-the-unit-circle"
@@ -822,10 +820,7 @@
     {
       "nodeId": "math.precalc.skill.3.13.convert-between-polar-and-rectangular-coordinates",
       "blueprintId": "math.precalc.skill.3.13.convert-between-polar-and-rectangular-coordinates.blueprint",
-      "standards": [
-        "math.standard.ccss.hsf-tf-a-1",
-        "math.standard.ccss.hsf-tf-a-2"
-      ],
+      "standards": [],
       "prerequisites": [
         "math.precalc.skill.3.3.find-exact-trigonometric-values-at-special-angles"
       ],
@@ -836,10 +831,7 @@
     {
       "nodeId": "math.precalc.skill.3.14.classify-and-graph-polar-functions",
       "blueprintId": "math.precalc.skill.3.14.classify-and-graph-polar-functions.blueprint",
-      "standards": [
-        "math.standard.ccss.hsf-if-c-7e",
-        "math.standard.ccss.hsf-tf-a-2"
-      ],
+      "standards": [],
       "prerequisites": [
         "math.precalc.skill.3.13.convert-between-polar-and-rectangular-coordinates"
       ],
@@ -851,8 +843,7 @@
       "nodeId": "math.precalc.skill.3.15.analyze-rates-of-change-in-polar-functions",
       "blueprintId": "math.precalc.skill.3.15.analyze-rates-of-change-in-polar-functions.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-tf-a-2",
-        "math.standard.ccss.hsf-tf-b-5"
+        "math.standard.ccss.hsf-if-b-6"
       ],
       "prerequisites": [
         "math.precalc.skill.3.14.classify-and-graph-polar-functions",
@@ -866,7 +857,6 @@
       "nodeId": "math.precalc.skill.3.2.evaluate-sine-cosine-and-tangent-using-the-unit-circle",
       "blueprintId": "math.precalc.skill.3.2.evaluate-sine-cosine-and-tangent-using-the-unit-circle.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-tf-a-1",
         "math.standard.ccss.hsf-tf-a-2"
       ],
       "prerequisites": [],
@@ -878,7 +868,7 @@
       "nodeId": "math.precalc.skill.3.3.find-exact-trigonometric-values-at-special-angles",
       "blueprintId": "math.precalc.skill.3.3.find-exact-trigonometric-values-at-special-angles.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-tf-a-1",
+        "math.standard.ccss.hsf-tf-a-3",
         "math.standard.ccss.hsf-tf-a-2"
       ],
       "prerequisites": [
@@ -892,8 +882,7 @@
       "nodeId": "math.precalc.skill.3.4.graph-sine-and-cosine-parent-functions",
       "blueprintId": "math.precalc.skill.3.4.graph-sine-and-cosine-parent-functions.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-if-c-7e",
-        "math.standard.ccss.hsf-tf-a-2"
+        "math.standard.ccss.hsf-if-c-7e"
       ],
       "prerequisites": [
         "math.precalc.skill.3.1.analyze-periodic-phenomena-and-periodic-functions",
@@ -907,8 +896,7 @@
       "nodeId": "math.precalc.skill.3.5.identify-sinusoidal-function-parameters",
       "blueprintId": "math.precalc.skill.3.5.identify-sinusoidal-function-parameters.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-tf-b-5",
-        "math.standard.ccss.hsf-tf-a-2"
+        "math.standard.ccss.hsf-if-b-4"
       ],
       "prerequisites": [
         "math.precalc.skill.3.4.graph-sine-and-cosine-parent-functions"
@@ -921,8 +909,8 @@
       "nodeId": "math.precalc.skill.3.6.write-and-graph-sinusoidal-function-transformations",
       "blueprintId": "math.precalc.skill.3.6.write-and-graph-sinusoidal-function-transformations.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-tf-b-5",
-        "math.standard.ccss.hsf-bf-b-3"
+        "math.standard.ccss.hsf-bf-b-3",
+        "math.standard.ccss.hsf-if-c-7e"
       ],
       "prerequisites": [
         "math.precalc.skill.3.5.identify-sinusoidal-function-parameters"
@@ -935,8 +923,7 @@
       "nodeId": "math.precalc.skill.3.7.model-periodic-contexts-with-sinusoidal-functions",
       "blueprintId": "math.precalc.skill.3.7.model-periodic-contexts-with-sinusoidal-functions.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-tf-b-5",
-        "math.standard.ccss.hsf-bf-a-1"
+        "math.standard.ccss.hsf-tf-b-5"
       ],
       "prerequisites": [
         "math.precalc.skill.3.6.write-and-graph-sinusoidal-function-transformations"
@@ -949,8 +936,8 @@
       "nodeId": "math.precalc.skill.3.8.analyze-the-tangent-function-and-its-transformations",
       "blueprintId": "math.precalc.skill.3.8.analyze-the-tangent-function-and-its-transformations.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-if-c-7e",
-        "math.standard.ccss.hsf-tf-a-4"
+        "math.standard.ccss.hsf-bf-b-3",
+        "math.standard.ccss.hsf-if-c-7e"
       ],
       "prerequisites": [
         "math.precalc.skill.3.2.evaluate-sine-cosine-and-tangent-using-the-unit-circle"

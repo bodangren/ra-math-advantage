@@ -1173,7 +1173,7 @@ const checks = {
         "The half cycle lasts 7π − 2π = 5π seconds. A full cycle lasts 10π seconds. Take the reciprocal of the entire period to get 1/(10π).",
     },
     target: "Independent Practice Problem 2",
-    version: 4,
+    version: 5,
   },
   "3.5": {
     title: "Concavity when a sinusoid falls",

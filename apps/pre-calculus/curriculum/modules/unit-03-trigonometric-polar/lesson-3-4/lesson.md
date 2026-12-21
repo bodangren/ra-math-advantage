@@ -89,7 +89,7 @@ Draw a smooth curve through each set of points. Both graphs repeat every $2\pi$ 
 
 **Problem 2:** On the interval $(\pi, 3\pi/2)$, is $\sin \theta$ increasing or decreasing? Is it concave up or concave down?
 
-**Hint:** Sine is below the midline on $(\pi, 2\pi)$ and heading toward its minimum.
+**Hint:** Follow the vertical coordinate on $(\pi, 3\pi/2)$. How does the slope change as the point approaches the bottom of the circle?
 
 **Problem 3:** A sinusoidal function $g$ has a minimum at $(\pi/2, 0)$ and a maximum at $(\pi, 1)$. Find the midline and amplitude.
 

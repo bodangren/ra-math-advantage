@@ -3,7 +3,7 @@ import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 
 export const sineCosineSlug = "3-4-graphs-transformations";
-export const sineCosineVersion = 4;
+export const sineCosineVersion = 5;
 
 interface SeedLesson3_4Result {
   lessonId: Id<"lessons">;
@@ -129,7 +129,7 @@ export const seedLesson3_4 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** A sinusoidal graph has a maximum of $12$ at $\\theta = 0$ and the next minimum of $4$ at $\\theta = \\pi$. Find the midline, amplitude, period, and frequency.\n\n**Hint:** The midline is the average of max and min. The period is twice the horizontal distance from a maximum to the next minimum.\n\n**Problem 2:** On the interval $(\\pi, 3\\pi/2)$, is $\\sin \\theta$ increasing or decreasing? Is it concave up or concave down?\n\n**Hint:** Sine is below the midline on $(\\pi, 2\\pi)$ and heading toward its minimum.\n\n**Problem 3:** A sinusoidal function $g$ has a minimum at $(\\pi/2, 0)$ and a maximum at $(\\pi, 1)$. Find the midline and amplitude.\n\n**Hint:** Midline = $(1 + 0)/2 = 0.5$. Amplitude = $(1 - 0)/2 = 0.5$.\n\n**Problem 4:** Use the unit circle to sketch both graphs from $0$ to $\\pi$. Add the points for $5\\pi/6$ to both graphs.\n\n**Hint:** Start with the reference angle $\\pi/6$. Which coordinate is negative in quadrant II?",
+                "**Problem 1:** A sinusoidal graph has a maximum of $12$ at $\\theta = 0$ and the next minimum of $4$ at $\\theta = \\pi$. Find the midline, amplitude, period, and frequency.\n\n**Hint:** The midline is the average of max and min. The period is twice the horizontal distance from a maximum to the next minimum.\n\n**Problem 2:** On the interval $(\\pi, 3\\pi/2)$, is $\\sin \\theta$ increasing or decreasing? Is it concave up or concave down?\n\n**Hint:** Follow the vertical coordinate on $(\\pi, 3\\pi/2)$. How does the slope change as the point approaches the bottom of the circle?\n\n**Problem 3:** A sinusoidal function $g$ has a minimum at $(\\pi/2, 0)$ and a maximum at $(\\pi, 1)$. Find the midline and amplitude.\n\n**Hint:** Midline = $(1 + 0)/2 = 0.5$. Amplitude = $(1 - 0)/2 = 0.5$.\n\n**Problem 4:** Use the unit circle to sketch both graphs from $0$ to $\\pi$. Add the points for $5\\pi/6$ to both graphs.\n\n**Hint:** Start with the reference angle $\\pi/6$. Which coordinate is negative in quadrant II?",
             },
           },
         ],

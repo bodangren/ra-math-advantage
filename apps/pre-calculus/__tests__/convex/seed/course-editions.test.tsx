@@ -67,7 +67,7 @@ it("has one written lesson per topic in every unit", () => {
 it.each(ids)("matches the seven authored sections and keeps prior work for %s", async (id) => {
   const { db, rows } = createHarness();
   const topic = id.replace("_", ".");
-  const fifth = ["1.14", "2.13", "3.8", "3.12"];
+  const fifth = ["1.14", "2.13", "3.4", "3.8", "3.12"];
   const fourth = [
     "1.1",
     "1.2",
@@ -81,7 +81,6 @@ it.each(ids)("matches the seven authored sections and keeps prior work for %s", 
     "2.8",
     "2.15",
     "3.1",
-    "3.4",
     "3.10",
     "3.14",
   ];
@@ -240,6 +239,7 @@ it.each([
   ["2_1", "whole-number", "40+6n", "stamps"],
   ["2_13", "2^{x-1}+3", "1+\\log_2(x-3)", "inverse"],
   ["2_15", "Draw a semi-log plot", "rising line", "log"],
+  ["3_4", "4\\pi/3", "(-1/2", "unit circle"],
   ["3_8", "Describe the transformations", "horizontal stretch", "horizontal compression"],
   ["3_10", "(\\sin(\\theta) + 1) < 0", "3\\pi/2,5\\pi/3", "cos"],
   ["3_12", "\\sin(5x)", "\\sin(7x)", "unequal angles"],
@@ -252,7 +252,7 @@ it.each([
       .slice(-4)
       .map((part) => part.trim());
     const topic = id.replace("_", ".");
-    const version = ["1.14", "2.13", "3.8", "3.12"].includes(topic) ? 5 : 4;
+    const version = ["1.14", "2.13", "3.4", "3.8", "3.12"].includes(topic) ? 5 : 4;
     const row = { topic, version, prompts: [independent], phaseTitle: "Independent Practice" };
     expect(worked.toLowerCase()).toContain(example.toLowerCase());
     expect(independent).toContain(task);

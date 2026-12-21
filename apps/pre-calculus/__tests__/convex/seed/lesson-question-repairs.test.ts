@@ -14,7 +14,7 @@ const topics = [
   ["1-13-function-model-selection", seedLesson1_13, ["HSS-ID.B.6", "HSF-IF.B.6"], 3],
   ["2-9-logarithmic-expressions", seedLesson2_9, ["HSF-BF.B.5"], 3],
   ["3-1-periodic-phenomena", seedLesson3_1, ["HSF-IF.B.4", "HSF-IF.A.2"], 4],
-  ["3-4-graphs-transformations", seedLesson3_4, ["HSF-IF.C.7e", "HSF-BF.B.3"], 4],
+  ["3-4-graphs-transformations", seedLesson3_4, ["HSF-IF.C.7e", "HSF-BF.B.3"], 5],
 ] as const;
 
 function source(topic: string) {
@@ -92,6 +92,12 @@ it("specifies adjacent extrema so their separation determines half the period", 
     /minimum at \$\(\\pi, -10\)\$ and the next maximum at \$\(4\\pi, 0\)\$/,
   );
   expect(guided).toContain("from a maximum to the next minimum");
+  const sineHint = guided
+    .split("**Problem 2:**")[1]
+    .split("**Problem 3:**")[0]
+    .split("**Hint:**")[1];
+  expect(sineHint).toContain("(\\pi, 3\\pi/2)");
+  expect(sineHint).not.toContain("2\\pi");
   expect(reflection).not.toContain("Four parameters define");
   expect(reflection).toContain("horizontal shift");
 });

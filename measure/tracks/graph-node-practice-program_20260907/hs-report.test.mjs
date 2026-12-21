@@ -3839,3 +3839,24 @@ test("separate double zeros, holes and repeated denominator factors on rational 
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
 });
+
+test("count the new Unit 3 worked examples without granting polar graphing a Common Core skill", () => {
+  const data = JSON.parse(
+    readFileSync(new URL("../../../outputs/hs-curriculum-review.html",import.meta.url),"utf8")
+      .split('<script id="data" type="application/json">')[1].split("</script>")[0],
+  );
+  const circle = data.standards.find(row=>row["Common Core"]==="G-GPE.A.1");
+  assert.equal(circle["APPC status"],"Worked only");
+  assert.equal(circle["APPC direct rows"]+circle["APPC component rows"],"");
+  for(const [topic,number,objectives] of [["3.8",6,["B","C"]],["3.12",6,["B"]],["3.14",5,["A"]]]){
+    const lesson = data.lessons.find(x=>x.Lesson==="APPC."+topic);
+    assert.equal(Number(lesson["Worked example count"]),number);
+    const id = "math.us-hs.example.ap-precalc."+topic+".00"+number;
+    const matches = data.objectives.filter(x=>x["Direct Worked examples"].split(" | ").includes(id));
+    assert.deepEqual(matches.map(x=>x.Objective),objectives.map(x=>"APPC-"+topic+"."+x));
+    if(topic==="3.14"){
+      assert.equal(lesson["Direct high school codes"],"");
+      assert.equal(lesson["Component high school codes"],"");
+    }
+  }
+});

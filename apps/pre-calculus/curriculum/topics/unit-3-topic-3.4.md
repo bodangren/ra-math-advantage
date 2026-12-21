@@ -88,7 +88,7 @@ The concavity analysis is new for many students: a sinusoidal graph is concave d
 
 ## Lesson answers
 
-Use these answers only for [Version 4](../modules/unit-03-trigonometric-polar/lesson-3-4/lesson.md). Check the original response separately. A retry gives no automatic credit.
+Use these answers only for [Version 5](../modules/unit-03-trigonometric-polar/lesson-3-4/lesson.md). Check the original response separately. A retry gives no automatic credit.
 
 ## Guided Practice Key
 
