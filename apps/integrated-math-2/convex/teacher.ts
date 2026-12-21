@@ -9,6 +9,7 @@ import {
   resolveTeacherExposureSource,
   trianglePublished,
 } from "./activities";
+import { completedCounts } from "./student";
 import { teacherAccount, teacherClass } from "./classes";
 export const getTeacherDashboardData = internalQuery({
   args: { teacherId: v.id("profiles") },
@@ -287,7 +288,7 @@ export const getGradebook = internalQuery({
       .withIndex("by_unit_and_order", (q) => q.eq("unitNumber", args.unitNumber))
       .take(30);
     const lessons: Array<{ id: Id<"lessons">; title: string; total: number }> = [];
-    const phaseIds: Array<Set<Id<"phase_versions">>> = [];
+    const groups: { id: Id<"lessons">; phaseIds: Id<"phase_versions">[] }[] = [];
     for (const lesson of rows.filter((row) => assigned.some((a) => a.lessonId === row._id))) {
       const version = await ctx.db
         .query("lesson_versions")
@@ -306,7 +307,7 @@ export const getGradebook = internalQuery({
         title: version.title ?? lesson.title,
         total: phases.length,
       });
-      phaseIds.push(new Set(phases.map((p) => p._id)));
+      groups.push({ id: lesson._id, phaseIds: phases.map((p) => p._id) });
     }
     const page = await ctx.db
       .query("class_enrollments")
@@ -322,20 +323,7 @@ export const getGradebook = internalQuery({
         student.organizationId !== teacher?.organizationId
       )
         continue;
-      const completed = [];
-      for (let i = 0; i < lessons.length; i++) {
-        let count = 0;
-        for (const phaseId of phaseIds[i]) {
-          const progress = await ctx.db
-            .query("student_progress")
-            .withIndex("by_user_and_phase", (q) =>
-              q.eq("userId", student._id).eq("phaseId", phaseId),
-            )
-            .unique();
-          if (progress?.status === "completed") count++;
-        }
-        completed.push(count);
-      }
+      const completed = await completedCounts(ctx, student._id, groups);
       students.push({
         id: student._id,
         name: student.displayName ?? student.username,

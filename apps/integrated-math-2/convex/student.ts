@@ -1,7 +1,52 @@
 import { internalQuery } from "./_generated/server";
 import { v, ConvexError } from "convex/values";
+import type { QueryCtx } from "./_generated/server";
 import type { Id } from "./_generated/dataModel";
 import { activeAccount } from "./auth";
+
+// Old progress records can lack a lesson ID. Count only the published phase IDs.
+export async function completedCounts(
+  ctx: QueryCtx,
+  userId: Id<"profiles">,
+  lessons: { id: Id<"lessons">; phaseIds: Id<"phase_versions">[] }[],
+) {
+  const read = (lessonId?: Id<"lessons">) =>
+    ctx.db
+      .query("student_progress")
+      .withIndex("by_user_and_lesson", (q) => q.eq("userId", userId).eq("lessonId", lessonId))
+      .take(101);
+  const legacy = await read();
+  return Promise.all(
+    lessons.map(async ({ id, phaseIds }) => {
+      const rows = await read(id);
+      // A published revision has at most 100 phases. A longer history needs exact lookups.
+      if (rows.length > 100 || legacy.length > 100) {
+        const exact = await Promise.all(
+          phaseIds.map((phaseId) =>
+            ctx.db
+              .query("student_progress")
+              .withIndex("by_user_and_phase", (q) => q.eq("userId", userId).eq("phaseId", phaseId))
+              .unique(),
+          ),
+        );
+        return exact.filter(
+          (r) => r?.status === "completed" && (r.lessonId === undefined || r.lessonId === id),
+        ).length;
+      }
+      const current = new Set(phaseIds);
+      const seen = new Set<Id<"phase_versions">>();
+      let count = 0;
+      for (const row of [...rows, ...legacy]) {
+        if (!current.has(row.phaseId)) continue;
+        if (seen.has(row.phaseId)) throw new ConvexError("duplicate_progress");
+        seen.add(row.phaseId);
+        if (row.status === "completed") count++;
+      }
+      return count;
+    }),
+  );
+}
+
 export const getDashboardData = internalQuery({
   args: { userId: v.id("profiles") },
   returns: v.array(
@@ -57,26 +102,19 @@ export const getDashboardData = internalQuery({
         .query("phase_versions")
         .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", version._id))
         .take(100);
-      let completed = 0;
-      for (const phase of phases) {
-        const progress = await ctx.db
-          .query("student_progress")
-          .withIndex("by_user_and_phase", (q) =>
-            q.eq("userId", args.userId).eq("phaseId", phase._id),
-          )
-          .unique();
-        if (progress?.status === "completed") completed++;
-      }
       result.push({
         id: lessonId,
         title: version.title ?? lesson.title,
         slug: lesson.slug,
         unitNumber: lesson.unitNumber,
         orderIndex: lesson.orderIndex,
-        completed,
+        phaseIds: phases.map((p) => p._id),
         total: phases.length,
       });
     }
-    return result.sort((a, b) => a.unitNumber - b.unitNumber || a.orderIndex - b.orderIndex);
+    const counts = await completedCounts(ctx, args.userId, result);
+    return result
+      .map(({ phaseIds: _phaseIds, ...row }, index) => ({ ...row, completed: counts[index] }))
+      .sort((a, b) => a.unitNumber - b.unitNumber || a.orderIndex - b.orderIndex);
   },
 });

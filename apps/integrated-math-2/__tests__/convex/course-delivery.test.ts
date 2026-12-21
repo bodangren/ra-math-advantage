@@ -1,0 +1,298 @@
+// @vitest-environment node
+import { expect, it, vi } from "vitest";
+import type { FunctionReturnType } from "convex/server";
+import type { api, internal } from "../../convex/_generated/api";
+import { database, invoke } from "../helpers/database";
+import { assignLesson, createClass, getClass, joinClass } from "../../convex/classes";
+import { completePhase, getLesson, submitAnswer } from "../../convex/learning";
+import { getCurriculum } from "../../convex/public";
+import { listDrafts, previewDraft, publishLesson } from "../../convex/publication";
+import { getDashboardData } from "../../convex/student";
+import { getGradebook, getStudentEvidence } from "../../convex/teacher";
+import { seedModule } from "../../convex/seed/lesson_content";
+import course from "../../curriculum/lessons.json";
+import questions from "../../curriculum/questions.json";
+import paper from "../../curriculum/independent-paper.json";
+import reviews from "../../curriculum/checkpoint-review.json";
+import { seedStandards } from "../../convex/seed/seed_standards";
+import { seedModule1LessonStandards } from "../../convex/seed/seed_im2_module_1_standards";
+import { seedModule2LessonStandards } from "../../convex/seed/seed_im2_module_2_standards";
+import { seedModule3LessonStandards } from "../../convex/seed/seed_im2_module_3_standards";
+import { seedModule4LessonStandards } from "../../convex/seed/seed_im2_module_4_standards";
+import { seedModule5LessonStandards } from "../../convex/seed/seed_im2_module_5_standards";
+import { seedModule6LessonStandards } from "../../convex/seed/seed_im2_module_6_standards";
+import { seedModule7LessonStandards } from "../../convex/seed/seed_im2_module_7_standards";
+import { seedModule8LessonStandards } from "../../convex/seed/seed_im2_module_8_standards";
+import { seedModule9LessonStandards } from "../../convex/seed/seed_im2_module_9_standards";
+import { seedModule10LessonStandards } from "../../convex/seed/seed_im2_module_10_standards";
+import { seedModule11LessonStandards } from "../../convex/seed/seed_im2_module_11_standards";
+import { seedModule12LessonStandards } from "../../convex/seed/seed_im2_module_12_standards";
+import { seedModule13LessonStandards } from "../../convex/seed/seed_im2_module_13_standards";
+
+// This is a disposable database. Publication here cannot change a school lesson.
+async function releaseToClass(lessons: typeof course) {
+  const { ctx, db, tables } = database();
+  const account = async (role: "teacher" | "student" | "admin") => {
+    const profile = { role, username: role, organizationId: "school" };
+    const profileId = await db.insert("profiles", profile);
+    await db.insert("auth_credentials", { ...profile, profileId, isActive: true });
+    return profileId;
+  };
+  const adminId = await account("admin");
+  const teacherId = await account("teacher");
+  const userId = await account("student");
+  const classCode = "delivery-test-class";
+  const classId: string = await invoke(createClass, ctx, {
+    teacherId,
+    name: "IM2",
+    joinCode: classCode,
+  });
+  await invoke(joinClass, ctx, { studentId: userId, classCode });
+  const classroom = { teacherId, classId };
+  const load = (slug: string): Promise<FunctionReturnType<typeof internal.learning.getLesson>> =>
+    invoke(getLesson, ctx, { userId, slug });
+  const dashboard = (): Promise<FunctionReturnType<typeof internal.student.getDashboardData>> =>
+    invoke(getDashboardData, ctx, { userId });
+
+  await invoke(seedStandards, ctx, {});
+  const standards = [
+    seedModule1LessonStandards,
+    seedModule2LessonStandards,
+    seedModule3LessonStandards,
+    seedModule4LessonStandards,
+    seedModule5LessonStandards,
+    seedModule6LessonStandards,
+    seedModule7LessonStandards,
+    seedModule8LessonStandards,
+    seedModule9LessonStandards,
+    seedModule10LessonStandards,
+    seedModule11LessonStandards,
+    seedModule12LessonStandards,
+    seedModule13LessonStandards,
+  ];
+  for (const unit of new Set(lessons.map((l) => l.unitNumber))) {
+    await seedModule(ctx, unit);
+    await invoke(standards[unit - 1], ctx, {});
+  }
+  expect(await invoke(getCurriculum, ctx, {})).toEqual([]);
+  expect(await dashboard()).toEqual([]);
+
+  await expect(invoke(listDrafts, ctx, { adminId: teacherId })).rejects.toThrow("not_allowed");
+  const drafts: string[] = [];
+  let cursor: string | null = null;
+  do {
+    const page: FunctionReturnType<typeof internal.publication.listDrafts> = await invoke(
+      listDrafts,
+      ctx,
+      { adminId, cursor: cursor ?? undefined },
+    );
+    drafts.push(...page.drafts.map((d) => d.id));
+    expect(drafts.length).toBeLessThanOrEqual(lessons.length);
+    cursor = page.nextCursor;
+  } while (cursor);
+  expect(drafts).toHaveLength(lessons.length);
+  expect(new Set(drafts).size).toBe(lessons.length);
+
+  const source = new Map(lessons.map((l) => [l.slug, l]));
+  for (const versionId of drafts) {
+    const preview: FunctionReturnType<typeof internal.publication.previewDraft> = await invoke(
+      previewDraft,
+      ctx,
+      { adminId, versionId },
+    );
+    if (!preview) throw Error("Missing draft " + versionId);
+    expect(preview.status).toBe("draft");
+    const slug = preview.slug as keyof typeof questions;
+    const lesson = source.get(slug)!;
+    const question = questions[slug];
+    expect(preview.phases).toHaveLength(lesson.phases.length + 1);
+    const task = preview.phases.find((p) => p.title === "Mixed Exercises");
+    expect(task?.sections[0].body).toContain(paper[slug].prompt);
+    const checkpoint = preview.phases.at(-1)!.sections[0].body;
+    expect(checkpoint).toContain(question.prompt);
+    expect(checkpoint).toContain("Answer: " + question.answer);
+    expect(checkpoint).toContain(question.explanation);
+    const lessonId = tables.lessons.find((l) => l.slug === slug)!._id;
+    const assignment = { ...classroom, lessonId };
+    await expect(invoke(assignLesson, ctx, assignment)).rejects.toThrow("not_available");
+    await invoke(publishLesson, ctx, { adminId, versionId });
+    expect(await load(slug)).toBeNull();
+    await invoke(assignLesson, ctx, assignment);
+  }
+  const published: FunctionReturnType<typeof api.public.getCurriculum> = await invoke(
+    getCurriculum,
+    ctx,
+    {},
+  );
+  expect(published.flatMap((unit) => unit.lessons.map((lesson) => lesson.slug))).toEqual(
+    lessons.map((l) => l.slug),
+  );
+  expect(await invoke(listDrafts, ctx, { adminId })).toEqual({ drafts: [], nextCursor: null });
+  const roster: FunctionReturnType<typeof internal.classes.getClass> = await invoke(
+    getClass,
+    ctx,
+    classroom,
+  );
+  expect(roster.assignedLessonIds).toHaveLength(lessons.length);
+  expect(roster.paperTasks).toHaveLength(lessons.length);
+  for (const row of published.flatMap((unit) => unit.lessons)) {
+    expect(roster.paperTasks.find((t) => t.lessonId === row.id)).toEqual({
+      lessonId: row.id,
+      ...paper[row.slug as keyof typeof paper],
+    });
+  }
+  expect(roster.students).toEqual([{ id: userId, name: "student" }]);
+  const initial = await dashboard();
+  expect(initial.map((l) => l.slug)).toEqual(lessons.map((l) => l.slug));
+  return { ctx, db, tables, classroom, userId, initial, source, load, dashboard };
+}
+
+it("shows all 96 lessons on the roster and dashboard after review, publication and assignment", async () => {
+  expect(course).toHaveLength(96);
+  const { initial, db, ctx, userId, classroom, dashboard, tables } = await releaseToClass(course);
+  expect(initial.reduce((total, l) => total + l.total, 0)).toBe(978);
+  const firstLesson = initial[0].id;
+  const firstVersion = tables.lesson_versions.find((v) => v.lessonId === firstLesson)!;
+  const phases = tables.phase_versions.filter((p) => p.lessonVersionId === firstVersion._id);
+  await db.insert("student_progress", {
+    userId: userId,
+    phaseId: phases[0]._id,
+    status: "completed",
+    createdAt: 1,
+    updatedAt: 1,
+  });
+  await db.insert("student_progress", {
+    userId: userId,
+    lessonId: firstLesson,
+    phaseId: phases[1]._id,
+    status: "in_progress",
+    createdAt: 1,
+    updatedAt: 1,
+  });
+  const spy = vi.spyOn(ctx.db, "query");
+  const reads = () => spy.mock.calls.filter(([table]) => table === "student_progress").length;
+  expect((await dashboard())[0].completed).toBe(1);
+  expect(reads()).toBeLessThanOrEqual(course.length + 1);
+  spy.mockClear();
+  const gradebook: FunctionReturnType<typeof internal.teacher.getGradebook> = await invoke(
+    getGradebook,
+    ctx,
+    { ...classroom, unitNumber: 1 },
+  );
+  expect(gradebook.students[0].completed[0]).toBe(1);
+  expect(reads()).toBeLessThanOrEqual(gradebook.lessons.length + 1);
+  spy.mockRestore();
+  expect(initial.map((row) => row.total)).toEqual(course.map((lesson) => lesson.phases.length + 1));
+});
+
+// Each group exercises multiple pages of teacher evidence on a fresh class.
+it.each([
+  [1, 4],
+  [5, 8],
+  [9, 13],
+])("retains misses and corrections across modules %i through %i", async (first, last) => {
+  const lessons = course.filter((l) => first <= l.unitNumber && l.unitNumber <= last);
+  const { ctx, tables, classroom, userId, initial, source, load, dashboard } =
+    await releaseToClass(lessons);
+  for (const row of initial) {
+    const slug = row.slug as keyof typeof questions;
+    const { prompt, answer } = questions[slug];
+    const review = reviews[slug];
+    const student = (await load(slug))!;
+    expect(student.standards?.length).toBeGreaterThan(0);
+    expect(student.phases).toHaveLength(source.get(slug)!.phases.length + 1);
+    expect(row.completed).toBe(0);
+    expect(row.total).toBe(student.phases.length);
+    const phaseId = student.phases.at(-1)!.id;
+    expect(student.phases.at(-1)).toMatchObject({ unlocked: false, sections: [] });
+    for (const phase of student.phases.slice(0, -1))
+      await invoke(completePhase, ctx, { userId, phaseId: phase.id });
+    const ready = (await load(slug))!;
+    const onPaper = ready.phases.find((p) => p.title === "Mixed Exercises")?.sections[0];
+    expect(onPaper).toMatchObject({
+      kind: "text",
+      markdown: expect.stringContaining(paper[slug].prompt),
+    });
+    const exercise = ready.phases.at(-1)!.sections[0];
+    if (exercise.kind !== "question") throw Error("Missing checkpoint for " + slug);
+    expect(exercise.prompt).toBe(prompt);
+    expect(exercise).not.toHaveProperty("answer");
+    expect(exercise).not.toHaveProperty("review");
+    expect(exercise).not.toHaveProperty("explanation");
+    const request = { userId, phaseId, activityId: exercise.id };
+    const miss = { ...request, answer: String(answer + 1), submissionKey: slug + "-miss" };
+    expect(await invoke(submitAnswer, ctx, miss)).toMatchObject({
+      score: 0,
+      maxScore: 1,
+      review: { source: review.source, step: review.step, retry: review.retry },
+    });
+    expect((await load(slug))?.phases.at(-1)?.sections[0]).toMatchObject({
+      review: { step: review.step },
+    });
+    await expect(invoke(completePhase, ctx, { userId, phaseId })).rejects.toThrow(
+      "complete_practice",
+    );
+    const correct = { ...request, answer: String(answer), submissionKey: slug + "-correct" };
+    const result = await invoke(submitAnswer, ctx, correct);
+    expect(result).toMatchObject({
+      score: 1,
+      maxScore: 1,
+      feedback: expect.stringContaining(questions[slug].explanation),
+    });
+    expect(await invoke(submitAnswer, ctx, correct)).toEqual(result);
+    await invoke(completePhase, ctx, { userId, phaseId });
+  }
+  const complete = await dashboard();
+  expect(complete).toHaveLength(lessons.length);
+  expect(complete.every((row) => row.completed === row.total)).toBe(true);
+  await expect(
+    invoke(getStudentEvidence, ctx, {
+      teacherId: userId,
+      classId: classroom.classId,
+      studentId: userId,
+    }),
+  ).rejects.toThrow("not_allowed");
+  let cursor: string | null = null;
+  const attempts: FunctionReturnType<typeof internal.teacher.getStudentEvidence>["submissions"] =
+    [];
+  do {
+    const page: FunctionReturnType<typeof internal.teacher.getStudentEvidence> = await invoke(
+      getStudentEvidence,
+      ctx,
+      { ...classroom, studentId: userId, cursor: cursor ?? undefined },
+    );
+    attempts.push(...page.submissions);
+    expect(attempts.length).toBeLessThanOrEqual(lessons.length * 2);
+    cursor = page.nextCursor;
+  } while (cursor);
+  expect(attempts).toHaveLength(lessons.length * 2);
+  for (const [index, lesson] of lessons.toReversed().entries()) {
+    const slug = lesson.slug as keyof typeof questions;
+    const { prompt, answer, explanation } = questions[slug];
+    const guide = reviews[slug];
+    expect(attempts[index * 2]).toMatchObject({
+      prompt,
+      answer: String(answer),
+      score: 1,
+      feedback: expect.stringContaining(explanation),
+      checkpoint: { retry: true },
+    });
+    expect(attempts[index * 2 + 1]).toMatchObject({
+      prompt,
+      answer: String(answer + 1),
+      score: 0,
+      checkpoint: {
+        retry: false,
+        guidance: guide.teacher,
+        check: {
+          source: guide.source,
+          prompt: guide.step.prompt,
+          ...("skillId" in guide ? { skillId: guide.skillId } : {}),
+        },
+      },
+    });
+  }
+  expect(tables.learning_evidence ?? []).toHaveLength(0);
+  expect(tables.srs_cards ?? []).toHaveLength(0);
+  expect(tables.srs_review_log ?? []).toHaveLength(0);
+});
