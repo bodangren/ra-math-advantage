@@ -136,6 +136,11 @@ test("student submits a workbook and the assigned teacher sets the final grade",
     await expect(cell("F6")).toHaveValue("3700");
     await cell("F7").focus();
     await expect(cell("F7")).toHaveValue("=F6-H6");
+    await cell("F7").press("F2");
+    const formula = learner.getByRole("textbox", { name: "Formula for F7" });
+    await expect(formula).toBeFocused();
+    await formula.press("Enter");
+    await expect(cell("F7")).toBeFocused();
     const sent = learner.waitForResponse(
       (response) => response.url().endsWith("/submit") && response.request().method() === "POST",
     );
@@ -201,11 +206,46 @@ test("student submits a workbook and the assigned teacher sets the final grade",
       for (const input of await scores.all()) await input.fill((await input.getAttribute("max"))!);
       await page.getByRole("button", { name: "Save criterion scores" }).click();
       await expect(page.getByText("Final grade 10 / 10")).toBeVisible();
+      const waiting = await loadSkill();
+      expect(waiting.status).toBe("awaiting_instruction");
+      expect(waiting.question).toBeUndefined();
+      const teacherReport = await loadSkill(true);
+      const confirmation = {
+        nodeId: waiting.nodeId,
+        version: teacherReport.teachingVersion,
+        studentIds: [student.studentId],
+      };
+      expect(
+        (await learner.request.post("/api/teacher/skills", { data: confirmation })).status(),
+      ).toBe(403);
+      await page.goto("/teacher/skills");
+      await page.waitForLoadState("networkidle");
+      await page
+        .getByRole("combobox", { name: "Student", exact: true })
+        .selectOption(student.studentId);
+      await page.getByRole("combobox", { name: "Unit", exact: true }).selectOption("2");
+      await page
+        .getByRole("button", { name: "Record instruction for lesson 2.1" })
+        .click({ timeout: 15000 });
+      await page.getByRole("checkbox", { name: displayName, exact: true }).check();
+      await page.getByRole("button", { name: "Confirm instruction" }).click();
+      await expect(page.getByText("Recorded instruction for 1 student.")).toBeVisible();
+      const repeat = await page.request.post("/api/teacher/skills", { data: confirmation });
+      expect(await repeat.json()).toEqual({ recorded: 0 });
       const intro = await loadSkill();
       expect(intro).toMatchObject({ status: "introduced", question: { ordinal: 1 }, history: [] });
       expect((await loadSkill(true)).question).toBeUndefined();
       const data = { nodeId: intro.nodeId, ordinal: 1, choice: 0 };
-      const response = await learner.request.post("/api/skills", { data });
+      await learner.goto("/student/skills");
+      await learner.waitForLoadState("networkidle");
+      await learner.getByRole("combobox", { name: "Unit", exact: true }).selectOption("2");
+      const choice = learner.getByRole("radio").first();
+      await choice.press("Space", { timeout: 15000 });
+      const checked = learner.waitForResponse(
+        (r) => r.url().endsWith("/api/skills") && r.request().method() === "POST",
+      );
+      await learner.getByRole("button", { name: "Check answer" }).press("Enter");
+      const response = await checked;
       expect(response.status()).toBe(200);
       const replay = await learner.request.post("/api/skills", { data });
       expect(replay.status()).toBe(200);

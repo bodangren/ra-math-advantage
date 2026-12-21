@@ -271,6 +271,13 @@ export default defineSchema({
     activityId: v.string(),
     attemptOrdinal: v.number(),
     origin: v.union(v.literal("teacher_led"), v.literal("mastery_advantage")),
+    instruction: v.optional(
+      v.object({
+        teacherId: v.id("profiles"),
+        classId: v.id("classes"),
+        lessonVersionId: v.id("lesson_versions"),
+      }),
+    ),
     mode: v.union(
       v.literal("worked_example"),
       v.literal("guided_practice"),

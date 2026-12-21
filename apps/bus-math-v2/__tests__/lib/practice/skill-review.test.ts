@@ -60,6 +60,7 @@ describe("Business Math skill review", () => {
         expect(new Set(item.choices).size, item.prompt).toBe(4);
         expect(item.choices[item.correctIndex]).toBeTruthy();
         expect(item.explanation.length).toBeGreaterThan(20);
+        expect(item.explanation, item.prompt).toContain(item.choices[item.correctIndex]);
         expect(JSON.stringify(item)).not.toMatch(/NaN|undefined|Infinity|\$-/);
         positions.add(item.correctIndex);
         keys.add(item.choices[item.correctIndex]);
@@ -84,6 +85,42 @@ describe("Business Math skill review", () => {
       const item = buildSkillReview("math.bm2.skill." + id, variant);
       expect(item.choices[item.correctIndex], item.prompt).toBe(answer);
     }
+  });
+
+  it("uses three distinct decisions for the first three conceptual checks", () => {
+    for (const [lesson, third] of [
+      ["1.1.apply-accounting-equation", "No totals change."],
+      ["1.2", "Asset"],
+      ["1.3", "Equipment increases. Accounts Payable increases."],
+      ["1.6", "Both checks fail."],
+      ["2.1", "Debit Rent Payable. Credit Cash."],
+      ["2.3", "Accounts Receivable"],
+    ]) {
+      const checks = [1, 2, 3].map((variant) =>
+        buildSkillReview("math.bm2.skill." + lesson, variant),
+      );
+      expect(new Set(checks.map((q) => q.prompt.replace(/\d+/g, "#"))).size, lesson).toBe(3);
+      expect(checks[2].choices[checks[2].correctIndex]).toBe(third);
+      for (const q of checks) expect(q.explanation, q.prompt).toContain(q.choices[q.correctIndex]);
+    }
+  });
+  it("asks students to separate financing receipts from sales without giving the answer", () => {
+    for (const variant of [0, 1, 2, 3]) {
+      const q = buildSkillReview("math.bm2.skill.7.1", variant);
+      const answer = q.choices[q.correctIndex];
+      expect(q.prompt).not.toContain(answer);
+      expect(q.explanation).toContain(answer);
+    }
+  });
+
+  it("identifies the appropriate denominator for margin and markup", () => {
+    const margin = buildSkillReview("math.bm2.skill.6.5", 1);
+    expect(margin.choices[margin.correctIndex]).toBe("25%");
+    expect(margin.explanation).toContain("by sales");
+    const markup = buildSkillReview("math.bm2.skill.6.5", 3);
+    expect(markup.prompt).toContain("markup");
+    expect(markup.choices[markup.correctIndex]).toBe("35%");
+    expect(markup.explanation).toContain("by cost");
   });
 
   it("rejects invalid variants, task IDs and aliases", () => {

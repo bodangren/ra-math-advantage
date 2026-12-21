@@ -1091,3 +1091,5 @@ export const getLessonErrorSummary = internalQuery({
     return buildDeterministicSummary(args.lessonId, envelopes as never, studentIdMap);
   },
 });
+
+export { recordSkillInstruction } from "./skillProgress";

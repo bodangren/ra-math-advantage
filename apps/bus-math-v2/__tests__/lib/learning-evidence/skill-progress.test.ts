@@ -79,9 +79,42 @@ describe("Business Math verified skill history", () => {
       now + 25 * day,
     );
     expect(lapse.status).toBe("practicing");
+    expect(lapse.retention).toBeNull();
+    expect(lapse.dueAt).toBeGreaterThan(now + 25 * day);
     expect(
       skillProgress(balance, { ...record, at: now + 26 * day }, reviews, now + 26 * day).status,
     ).toBe("introduced");
+  });
+  it("does not show prior review history for a new pending or withdrawn assignment", () => {
+    for (const source of [
+      assessClasswork(balance),
+      assessClasswork(balance, { ...verified, status: "submitted" }),
+    ]) {
+      expect(skillProgress(balance, source, reviews, now + 26 * day).history).toEqual([]);
+    }
+  });
+  it("requires a successful check on each of the five prerequisite links", () => {
+    const prerequisites = [
+      [0, 2],
+      [1, 2],
+      [1, 3],
+      [7, 9],
+      [25, 27],
+    ];
+    const rows = businessSkills.map((skill) => skillProgress(skill, record, [], now));
+    expect(applyPrerequisites(rows).flatMap((row) => row.gaps)).toHaveLength(5);
+    for (const [from, to] of prerequisites) {
+      expect(applyPrerequisites(rows)[to].gaps).toContain(rows[from].title);
+      rows[from] = skillProgress(businessSkills[from], record, reviews.slice(0, 1), now + day);
+      expect(applyPrerequisites(rows)[to].gaps).not.toContain(rows[from].title);
+      rows[from] = skillProgress(
+        businessSkills[from],
+        record,
+        [{ at: now + day, correct: false }],
+        now + day,
+      );
+      expect(applyPrerequisites(rows)[to].gaps).toContain(rows[from].title);
+    }
   });
   it("identifies only the missing operations and leaves unrelated units available", () => {
     const rows = businessSkills.map((skill) => skillProgress(skill, record, [], now));

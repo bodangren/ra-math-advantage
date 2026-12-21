@@ -25,6 +25,7 @@ const skill = {
   lessonSlug: "unit-1-lesson-3",
   title: "Record both effects",
   status: "practicing",
+  taughtAt: Date.UTC(2026, 8, 8, 12),
   gaps: [],
   criteria: [{ description: "Check the ending balance.", points: 1, maxPoints: 2, missing: false }],
   dueAt: null,
@@ -90,6 +91,158 @@ describe("Business Math skill progress", () => {
       "/student/lesson/unit-1-lesson-3",
     );
     expect(screen.queryByRole("radio")).toBeNull();
+  });
+
+  it("shows instruction for each skill and withholds practice until instruction is recorded", async () => {
+    mocks.fetch.mockResolvedValueOnce(
+      response({
+        enabled: true,
+        skills: [
+          { ...skill, teachingVersion: "v1" },
+          {
+            ...skill,
+            nodeId: "another",
+            lesson: 4,
+            title: "Update a ledger",
+            taughtAt: undefined,
+            status: "awaiting_instruction",
+          },
+        ],
+      }),
+    );
+    render(await StudentSkills());
+    expect(await screen.findByText("Awaiting instruction")).toBeVisible();
+    expect(
+      screen.getByText("Your teacher must record instruction before you can practice."),
+    ).toBeVisible();
+    expect(screen.getByText(new Date(skill.taughtAt).toLocaleDateString())).toHaveAttribute(
+      "datetime",
+      new Date(skill.taughtAt).toISOString(),
+    );
+    expect(screen.getAllByRole("radio")).toHaveLength(2);
+    expect(screen.queryByRole("button", { name: /Record instruction/ })).toBeNull();
+  });
+
+  it("records only selected students for the correct lesson and refreshes the displayed report", async () => {
+    const user = userEvent.setup();
+    const pending = {
+      ...skill,
+      status: "awaiting_instruction",
+      teachingVersion: "v3",
+      taughtAt: undefined,
+    };
+    mocks.fetch
+      .mockResolvedValueOnce(response({ enabled: true, skills: [pending] }))
+      .mockResolvedValueOnce(response({ recorded: 1 }))
+      .mockResolvedValueOnce(
+        response({ enabled: true, skills: [{ ...skill, teachingVersion: "v3" }] }),
+      );
+    render(await TeacherSkills());
+    const open = await screen.findByRole("button", { name: "Record instruction for lesson 1.3" });
+    expect(screen.queryByRole("radio")).toBeNull();
+    await user.click(open);
+    expect(screen.getByText(/does not award mastery/)).toBeVisible();
+    const confirm = screen.getByRole("button", { name: "Confirm instruction" });
+    const ada = screen.getByRole("checkbox", { name: "Ada" });
+    const lee = screen.getByRole("checkbox", { name: "lee" });
+    expect(confirm).toBeDisabled();
+    expect(ada).not.toBeChecked();
+    expect(lee).not.toBeChecked();
+    await user.click(screen.getByRole("button", { name: "Select all students" }));
+    expect(ada).toBeChecked();
+    expect(lee).toBeChecked();
+    await user.click(lee);
+    await user.click(confirm);
+    expect(await screen.findByText("Recorded instruction for 1 student.")).toBeVisible();
+    expect(mocks.fetch).toHaveBeenNthCalledWith(
+      2,
+      "/api/teacher/skills",
+      expect.objectContaining({
+        method: "POST",
+        body: JSON.stringify({ nodeId: skill.nodeId, version: "v3", studentIds: ["a"] }),
+      }),
+    );
+    expect(mocks.fetch).toHaveBeenLastCalledWith(
+      "/api/skills?unit=1&studentId=a",
+      expect.anything(),
+    );
+    expect(await screen.findByText(new Date(skill.taughtAt).toLocaleDateString())).toBeVisible();
+    expect(screen.queryByText("Awaiting instruction")).toBeNull();
+    expect(open).toHaveFocus();
+    await user.click(open);
+    expect(screen.getByRole("checkbox", { name: "Ada" })).not.toBeChecked();
+  });
+
+  it("preserves the selection after an error and supports retry for multiple students", async () => {
+    const report = { enabled: true, skills: [{ ...skill, teachingVersion: "v3" }] };
+    mocks.fetch
+      .mockResolvedValueOnce(response(report))
+      .mockResolvedValueOnce(response({ error: "Could not save." }, false))
+      .mockResolvedValueOnce(response({ recorded: 2 }))
+      .mockResolvedValueOnce(response(report));
+    render(await TeacherSkills());
+    fireEvent.click(await screen.findByRole("button", { name: /Record instruction/ }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "lee" }));
+    fireEvent.click(screen.getByRole("button", { name: "Clear selection" }));
+    const confirm = screen.getByRole("button", { name: "Confirm instruction" });
+    expect(confirm).toBeDisabled();
+    fireEvent.click(screen.getByRole("button", { name: "Select all students" }));
+    fireEvent.click(confirm);
+    expect(await screen.findByRole("alert")).toHaveTextContent("Could not save.");
+    expect(screen.getByRole("checkbox", { name: "lee" })).toBeChecked();
+    fireEvent.click(confirm);
+    expect(await screen.findByText("Recorded instruction for 2 students.")).toBeVisible();
+    expect(mocks.fetch).toHaveBeenNthCalledWith(
+      3,
+      "/api/teacher/skills",
+      expect.objectContaining({
+        body: JSON.stringify({ nodeId: skill.nodeId, version: "v3", studentIds: ["a", "b"] }),
+      }),
+    );
+  });
+
+  it("hides teacher controls when reviews are disabled or no teaching version is available", async () => {
+    mocks.fetch
+      .mockResolvedValueOnce(
+        response({
+          enabled: false,
+          skills: [{ ...skill, teachingVersion: "v3", taughtAt: undefined }],
+        }),
+      )
+      .mockResolvedValueOnce(response(progress));
+    render(await TeacherSkills());
+    expect(await screen.findByText(/Skill practice is off/)).toBeVisible();
+    expect(screen.queryByText(/instruction/i)).toBeNull();
+    fireEvent.change(screen.getByRole("combobox", { name: "Student" }), { target: { value: "b" } });
+    expect(await screen.findByText(skill.title)).toBeVisible();
+    expect(screen.queryByRole("button", { name: /Record instruction/ })).toBeNull();
+  });
+
+  it("allows exclusions to meet the server limit and reports previously recorded instruction", async () => {
+    const report = { enabled: true, skills: [{ ...skill, teachingVersion: "v3" }] };
+    mocks.roster.mockResolvedValueOnce({
+      students: Array.from({ length: 101 }, (_, index) => ({
+        id: String(index),
+        username: "Student " + index,
+      })),
+    });
+    mocks.fetch
+      .mockResolvedValueOnce(response(report))
+      .mockResolvedValueOnce(response({ recorded: 0 }))
+      .mockResolvedValueOnce(response(report));
+    render(await TeacherSkills());
+    fireEvent.click(await screen.findByRole("button", { name: /Record instruction/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Select all students" }));
+    const confirm = screen.getByRole("button", { name: "Confirm instruction" });
+    expect(confirm).toBeDisabled();
+    expect(screen.getByText("Select up to 100 students at a time.")).toBeVisible();
+    fireEvent.click(screen.getByRole("checkbox", { name: "Student 15" }));
+    expect(confirm).toBeEnabled();
+    fireEvent.click(confirm);
+    expect(
+      await screen.findByText("Instruction was already recorded for the selected students."),
+    ).toBeVisible();
+    expect(mocks.fetch).toHaveBeenCalledTimes(3);
   });
 
   it("posts one exact choice and shows the explanation after reloading progress", async () => {

@@ -13,6 +13,7 @@ export function buildSkillReview(nodeId: string, variant: number) {
   const a = 5000 + 100 * lesson + 5 * (sample % 1001);
   const b = 100 + Math.floor(sample / 1001);
   const offset = 1 + (variant % 5);
+  const thirdCase = variant > 0 && variant % 3 === 0;
 
   function choose(
     prompt: string,
@@ -49,6 +50,13 @@ export function buildSkillReview(nodeId: string, variant: number) {
 
   switch (skill) {
     case "1.1.apply-accounting-equation": {
+      if (thirdCase)
+        return choose(
+          `A client pays a business $${value} in cash for a recorded receivable. Which totals change in the accounting equation?`,
+          "No totals change.",
+          ["Assets and liabilities increase.", "Assets and equity increase.", "Assets decrease."],
+          "No totals change. Cash replaces the receivable. Both are assets. The business recorded the revenue earlier.",
+        );
       const loan = variant % 2 === 0;
       return choose(
         `${loan ? "A bank lends" : "An owner contributes"} $${value} in cash to a business. Which totals increase?`,
@@ -59,8 +67,8 @@ export function buildSkillReview(nodeId: string, variant: number) {
           "Assets only",
         ],
         loan
-          ? "Cash increases assets. The obligation to repay increases liabilities by the same amount."
-          : "Cash increases assets. The owner's contribution increases equity by the same amount.",
+          ? "Assets and liabilities increase. The business receives cash and owes the bank the same amount."
+          : "Assets and equity increase. The business receives cash and the owner's claim increases by the same amount.",
       );
     }
     case "1.2": {
@@ -72,7 +80,22 @@ export function buildSkillReview(nodeId: string, variant: number) {
           "Equity",
           "Capital represents the owner's claim on net assets.",
         ],
-      ][variant % 3];
+        [
+          "The business holds inventory worth",
+          "Asset",
+          "Inventory is a resource the business can sell.",
+        ],
+        [
+          "The business must repay a bank loan of",
+          "Liability",
+          "The loan creates an obligation to repay the bank.",
+        ],
+        [
+          "The business has retained earnings of",
+          "Equity",
+          "The earnings that remain in the business belong to its owners.",
+        ],
+      ][variant % 6];
       return choose(
         `${event} $${value}. How do you classify this balance?`,
         answer,
@@ -81,10 +104,21 @@ export function buildSkillReview(nodeId: string, variant: number) {
           string,
           string,
         ],
-        reason,
+        `${answer}. ${reason}`,
       );
     }
     case "1.3": {
+      if (thirdCase)
+        return choose(
+          `A shop buys equipment for $${value} on credit. It will pay the supplier next month. Which entries record the purchase?`,
+          "Equipment increases. Accounts Payable increases.",
+          [
+            "Equipment increases. Cash decreases.",
+            "Equipment decreases. Accounts Payable decreases.",
+            "Equipment increases. Accounts Payable decreases.",
+          ],
+          "Equipment increases. Accounts Payable increases. The shop receives the equipment and owes the supplier the purchase price.",
+        );
       const buy = variant % 2 === 0;
       return choose(
         buy
@@ -97,8 +131,8 @@ export function buildSkillReview(nodeId: string, variant: number) {
           "Cash and Equipment decrease.",
         ],
         buy
-          ? "The shop pays cash and receives equipment of equal value."
-          : "The shop receives cash and removes the equipment at its book value.",
+          ? "Cash decreases. Equipment increases. The shop exchanges one asset for another of equal value."
+          : "Cash increases. Equipment decreases. The shop receives cash and removes the equipment at its book value.",
       );
     }
     case "1.4":
@@ -126,10 +160,10 @@ export function buildSkillReview(nodeId: string, variant: number) {
       ];
       const answer = checks.splice(variant % 4, 1)[0];
       return choose(
-        `A sheet requires code A for assets. Accumulated depreciation must be negative. The row shows ${code} and ${negative ? "−" : "+"}$${value}. Which checks pass?`,
+        `A sheet requires code A and a negative amount for accumulated depreciation. The row shows ${code} and ${negative ? "−" : "+"}$${value}. Which checks pass?`,
         answer,
         checks as [string, string, string],
-        `${code === "A" ? "The asset code is correct." : "Use code A for this account."} ${negative ? "The negative amount reduces asset value." : "The positive amount fails the sign rule."}`,
+        `${answer} ${code === "A" ? "The asset code is correct." : "Use code A for this account."} ${negative ? "The negative amount reduces asset value." : "The positive amount fails the sign rule."}`,
       );
     }
     case "1.7":
@@ -141,6 +175,17 @@ export function buildSkillReview(nodeId: string, variant: number) {
       );
 
     case "2.1": {
+      if (thirdCase)
+        return choose(
+          `A business pays $${value} in cash for last month's rent. It already recorded the expense and the rent payable. Which entry records the payment?`,
+          "Debit Rent Payable. Credit Cash.",
+          [
+            "Debit Rent Expense. Credit Cash.",
+            "Debit Cash. Credit Rent Payable.",
+            "Debit Rent Expense. Credit Rent Payable.",
+          ],
+          "Debit Rent Payable. Credit Cash. Paying the bill reduces both the liability and the cash balance.",
+        );
       const paid = variant % 2 === 0;
       return choose(
         `A business ${paid ? "pays" : "owes"} $${value} for this month's rent. ${paid ? "It pays in cash." : "It will pay next month."} Which entry records the rent for the first time?`,
@@ -150,7 +195,9 @@ export function buildSkillReview(nodeId: string, variant: number) {
           "Debit Cash. Credit Rent Expense.",
           "Debit Rent Payable. Credit Rent Expense.",
         ],
-        `Debit Rent Expense to increase the expense. ${paid ? "Credit Cash for the payment." : "Credit Rent Payable for the debt."}`,
+        paid
+          ? "Debit Rent Expense. Credit Cash. The expense increases and cash decreases."
+          : "Debit Rent Expense. Credit Rent Payable. The expense increases and the business owes the landlord.",
       );
     }
     case "2.2":
@@ -161,6 +208,13 @@ export function buildSkillReview(nodeId: string, variant: number) {
         `The invoice creates a debt. The payment reduces it. Subtract ${a} − ${b}`,
       );
     case "2.3": {
+      if (thirdCase)
+        return choose(
+          `A client pays a $${value} invoice in cash. The business recorded the service revenue and the receivable last month. The bookkeeper debits Cash. Which account receives the equal credit?`,
+          "Accounts Receivable",
+          ["Service Revenue", "Deferred Revenue", "Cash"],
+          "Credit Accounts Receivable. The payment reduces the amount the client owes. The business already recorded the revenue.",
+        );
       const earned = variant % 2 === 0;
       return choose(
         `A client pays $${value} in cash ${earned ? "as a service ends" : "before any work begins"}. No previous entry exists. The bookkeeper debits Cash. Which account receives the equal credit?`,
@@ -260,7 +314,7 @@ export function buildSkillReview(nodeId: string, variant: number) {
     case "4.2": {
       const rate = 4 + offset;
       return calculate(
-        `A worker earns a ${rate}% commission on sales of $${20 * value}. What is the commission to the nearest cent?`,
+        `A worker earns ${rate}% commission on sales of $${20 * value}. What is the commission to the nearest cent?`,
         20 * value * rate,
         [20 * value, 200 * value * rate, 20 * value * (100 - rate)],
         `Multiply sales by the commission rate. Calculate $${20 * value} × ${rate}%`,
@@ -393,12 +447,14 @@ export function buildSkillReview(nodeId: string, variant: number) {
         `Apply labor and overhead to the same hours. Calculate ${a} + ${b} × (12 + 8)`,
       );
     case "6.5": {
-      const margin = 15 + 5 * offset;
+      const rate = 15 + 5 * offset;
+      const sales = (thirdCase ? 100 + rate : 100) * value;
+      const cost = sales - rate * value;
       return calculate(
-        `Sales are $${100 * value}. Cost of goods sold is $${(100 - margin) * value}. What is the gross margin as a percentage of sales?`,
-        margin,
-        [margin + 5, 100 - margin, margin - 5],
-        `Divide gross profit by sales. Calculate ${margin * value} ÷ ${100 * value} × 100`,
+        `Sales are $${sales}. Cost of goods sold is $${cost}. What is the ${thirdCase ? "markup" : "gross margin"} percentage?`,
+        rate,
+        [rate + 5, 100 - rate, rate - 5],
+        `Divide gross profit by ${thirdCase ? "cost" : "sales"}. Calculate (${sales} − ${cost}) ÷ ${thirdCase ? cost : sales} × 100`,
         "%",
       );
     }
@@ -411,7 +467,7 @@ export function buildSkillReview(nodeId: string, variant: number) {
       );
     case "6.7":
       return calculate(
-        `Variable cost is $7 per unit. At $12, the shop expects to sell ${a} units. At $17, it expects ${a - b} sales. How much more total contribution does the higher price give?`,
+        `Variable cost is $7 per unit. At $12, the shop expects to sell ${a} units. At $17, it expects to sell ${a - b} units. How much more total contribution does the higher price give?`,
         5 * a - 10 * b,
         [5 * a, 10 * (a - b), 5 * (a - b)],
         `Compare contribution after variable cost at each volume. Calculate 10 × ${a - b} − 5 × ${a}`,
@@ -419,7 +475,7 @@ export function buildSkillReview(nodeId: string, variant: number) {
 
     case "7.1":
       return calculate(
-        `A shop collects $${3 * value} for sales made today. It receives $${2 * value} from a bank loan and $${5 * value} as an owner contribution. How much of the cash is sales revenue?`,
+        `A shop receives $${10 * value} in cash today. A bank loan provides $${2 * value}. The owner contributes $${5 * value}. The rest comes from today's sales. How much of the cash is sales revenue?`,
         3 * value,
         [10 * value, 7 * value, 5 * value],
         `Exclude the loan and owner contribution from total receipts. Calculate ${10 * value} − ${2 * value} − ${5 * value}`,

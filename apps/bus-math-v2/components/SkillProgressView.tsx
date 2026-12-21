@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -13,6 +13,7 @@ const labels = {
   pending: "Teacher review pending",
   unscored: "Final grade without criterion scores",
   revise: "Revision needed",
+  awaiting_instruction: "Awaiting instruction",
   introduced: "Introduced",
   practicing: "In practice",
   mastered: "Mastered",
@@ -22,7 +23,9 @@ const labels = {
 const selectClass =
   "mt-1 block min-h-11 w-full rounded-md border border-input bg-background px-3 text-base font-normal focus-visible:outline-primary";
 
-export function SkillProgressView({ students }: { students?: { id: string; name: string }[] }) {
+type Student = { id: string; name: string };
+
+export function SkillProgressView({ students }: { students?: Student[] }) {
   const [studentId, setStudentId] = useState(students?.[0]?.id);
   const [unit, setUnit] = useState("1");
   const url =
@@ -80,13 +83,14 @@ export function SkillProgressView({ students }: { students?: { id: string; name:
       {students && !studentId ? (
         <p>No active students are assigned to you.</p>
       ) : (
-        <UnitSkills key={url} url={url} unit={unit} teacher={students !== undefined} />
+        <UnitSkills key={url} url={url} unit={unit} students={students} />
       )}
     </main>
   );
 }
 
-function UnitSkills({ url, unit, teacher }: { url: string; unit: string; teacher: boolean }) {
+function UnitSkills({ url, unit, students }: { url: string; unit: string; students?: Student[] }) {
+  const teacher = students !== undefined;
   const [progress, setProgress] = useState<{ enabled: boolean; skills: SkillProgress[] }>();
   const [error, setError] = useState("");
   const [revision, setRevision] = useState(0);
@@ -150,6 +154,32 @@ function UnitSkills({ url, unit, teacher }: { url: string; unit: string; teacher
                     {labels[skill.status]}
                   </Badge>
                 </div>
+                {skill.taughtAt !== undefined ? (
+                  <p className="text-sm">
+                    Instruction recorded on{" "}
+                    <time dateTime={new Date(skill.taughtAt).toISOString()}>
+                      {new Date(skill.taughtAt).toLocaleDateString()}
+                    </time>
+                  </p>
+                ) : (
+                  progress.enabled && (
+                    <p className="text-sm">
+                      {teacher
+                        ? "Record instruction before this student can practice."
+                        : "Your teacher must record instruction before you can practice."}
+                    </p>
+                  )
+                )}
+                {students && progress.enabled && skill.teachingVersion && (
+                  <RecordInstruction
+                    key={skill.teachingVersion}
+                    lesson={lesson}
+                    nodeId={skill.nodeId}
+                    version={skill.teachingVersion}
+                    students={students}
+                    onRecorded={refresh}
+                  />
+                )}
                 {skill.gaps.length > 0 && (
                   <div className="border-l-2 border-accent pl-3 text-sm">
                     <p className="font-semibold">Review these skills first.</p>
@@ -227,23 +257,151 @@ function UnitSkills({ url, unit, teacher }: { url: string; unit: string; teacher
                     <p>{result.explanation}</p>
                   </div>
                 )}
-                {!teacher && progress.enabled === true && skill.question && (
-                  <SkillQuestion
-                    key={skill.question.ordinal}
-                    nodeId={skill.nodeId}
-                    question={skill.question}
-                    onResult={(answer) => {
-                      setResult({ nodeId: skill.nodeId, ...answer });
-                      refresh();
-                    }}
-                  />
-                )}
+                {!teacher &&
+                  progress.enabled === true &&
+                  skill.taughtAt !== undefined &&
+                  skill.question && (
+                    <SkillQuestion
+                      key={skill.question.ordinal}
+                      nodeId={skill.nodeId}
+                      question={skill.question}
+                      onResult={(answer) => {
+                        setResult({ nodeId: skill.nodeId, ...answer });
+                        refresh();
+                      }}
+                    />
+                  )}
               </div>
             </li>
           );
         })}
       </ol>
     </section>
+  );
+}
+
+function RecordInstruction({
+  lesson,
+  nodeId,
+  version,
+  students,
+  onRecorded,
+}: {
+  lesson: string;
+  nodeId: string;
+  version: string;
+  students: Student[];
+  onRecorded: () => void;
+}) {
+  const toggle = useRef<HTMLButtonElement>(null);
+  const [open, setOpen] = useState(false);
+  const [studentIds, setStudentIds] = useState<string[]>([]);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+  const [recorded, setRecorded] = useState<number>();
+  const tooMany = studentIds.length > 100;
+  const canConfirm = !saving && studentIds.length > 0 && !tooMany;
+
+  async function confirm() {
+    if (!canConfirm) return;
+    setSaving(true);
+    setError("");
+    try {
+      const response = await fetch("/api/teacher/skills", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nodeId, version, studentIds }),
+      });
+      const data = await response.json();
+      if (!response.ok || !Number.isInteger(data?.recorded))
+        throw new Error(data?.error || "Could not record instruction.");
+      setRecorded(data.recorded);
+      setOpen(false);
+      setStudentIds([]);
+      toggle.current?.focus();
+      onRecorded();
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Could not record instruction.");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return (
+    <div className="space-y-2 text-sm">
+      <Button
+        ref={toggle}
+        variant="outline"
+        className="h-auto whitespace-normal"
+        aria-expanded={open}
+        aria-disabled={saving}
+        onClick={() => {
+          if (saving) return;
+          setOpen(!open);
+          setStudentIds([]);
+          setError("");
+          setRecorded(undefined);
+        }}
+      >
+        Record instruction for lesson {lesson}
+      </Button>
+      {open && (
+        <fieldset disabled={saving} className="min-w-0 space-y-2 rounded-md border p-3">
+          <legend className="font-medium">Students taught in lesson {lesson}</legend>
+          <p>Select only the students you taught in this lesson. This does not award mastery.</p>
+          <div className="flex flex-wrap gap-2">
+            <Button variant="secondary" onClick={() => setStudentIds(students.map((s) => s.id))}>
+              Select all students
+            </Button>
+            <Button variant="outline" onClick={() => setStudentIds([])}>
+              Clear selection
+            </Button>
+          </div>
+          <div className="grid sm:grid-cols-2">
+            {students.map(({ id, name }) => (
+              <label key={id} className="flex min-h-11 cursor-pointer items-center gap-2">
+                <input
+                  type="checkbox"
+                  className="size-4 accent-primary"
+                  checked={studentIds.includes(id)}
+                  onChange={(event) =>
+                    setStudentIds(
+                      event.target.checked
+                        ? [...studentIds, id]
+                        : studentIds.filter((selected) => selected !== id),
+                    )
+                  }
+                />
+                {name}
+              </label>
+            ))}
+          </div>
+          <p>
+            {studentIds.length} of {students.length} selected
+          </p>
+          {tooMany && (
+            <p role="alert" className="text-destructive">
+              Select up to 100 students at a time.
+            </p>
+          )}
+          {error && (
+            <p role="alert" className="text-destructive">
+              {error}
+            </p>
+          )}
+          <Button disabled={!canConfirm} onClick={confirm}>
+            {saving ? "Saving…" : "Confirm instruction"}
+          </Button>
+        </fieldset>
+      )}
+      {recorded !== undefined && (
+        <p role="status">
+          {recorded === 0
+            ? "Instruction was already recorded for the selected students."
+            : `Recorded instruction for ${recorded} ${recorded === 1 ? "student" : "students"}.`}
+        </p>
+      )}
+    </div>
   );
 }
 

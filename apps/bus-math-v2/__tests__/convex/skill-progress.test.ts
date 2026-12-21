@@ -1,6 +1,7 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { buildSkillReview } from "@/lib/practice/skill-review";
 import * as api from "@/convex/student";
+import * as teacherApi from "@/convex/teacher";
 const subject = api as unknown as Record<
   string,
   { _handler: (ctx: unknown, args: unknown) => Promise<any> }
@@ -12,6 +13,14 @@ const studentId = "student";
 const nodeId = "math.bm2.skill.2.1";
 const request = { studentId, unit: 2, enabled: true, now };
 const submission = { studentId, nodeId, ordinal: 1, choice: 0 };
+const teach = (ctx: unknown, extra = {}) =>
+  (teacherApi as unknown as typeof subject).recordSkillInstruction._handler(ctx, {
+    teacherId: "teacher",
+    nodeId,
+    studentIds: [studentId],
+    version: "version",
+    ...extra,
+  });
 function fixture() {
   type Row = Record<string, any>;
   const tables: Record<string, Row[]> = {
@@ -35,13 +44,19 @@ function fixture() {
       {
         phaseVersionId: "independent",
         sectionType: "activity",
-        content: { activityId: "exercise" },
+        content: { activityId: "exercise", required: true },
+      },
+      {
+        phaseVersionId: "guided",
+        sectionType: "activity",
+        content: { activityId: "guide", required: true },
       },
     ],
     student_progress: [
       { userId: studentId, phaseId: "guided", status: "completed", completedAt: now - 3000 },
     ],
     activities: [
+      { _id: "guide", componentKey: "quiz" },
       { _id: "exercise", componentKey: "spreadsheet-evaluator", props: { teacherReview: true } },
     ],
     spreadsheet_submission_attempts: [
@@ -73,7 +88,17 @@ function fixture() {
         submissionData: { status: "graded", mode: "assessment", parts: [] },
       },
     ],
-    learning_evidence: [],
+    learning_evidence: [
+      {
+        origin: "teacher_led",
+        mode: "teaching",
+        studentId,
+        nodeId,
+        activityId: "guide",
+        occurredAt: now - 4000,
+        instruction: { teacherId: "teacher", classId: "class", lessonVersionId: "version" },
+      },
+    ],
   };
   const ctx = {
     db: {
@@ -116,10 +141,194 @@ function fixture() {
   return { ctx, tables };
 }
 describe("skill reports and individual retrieval", () => {
+  it("does not infer teacher instruction from a grade, completed phases or student checks", async () => {
+    const { ctx, tables } = fixture();
+    tables.learning_evidence = [];
+    const [item] = (await get(ctx, request)).skills;
+    expect(item.status).toBe("awaiting_instruction");
+    expect(item.question).toBeUndefined();
+    expect(item.teachingVersion).toBeUndefined();
+    expect(await answer(ctx, submission)).toBeNull();
+    expect(tables.learning_evidence).toHaveLength(0);
+    const teacher = { ...request, teacherId: "teacher" };
+    expect((await get(ctx, teacher)).skills[0].teachingVersion).toBe("version");
+    expect(
+      (await get(ctx, { ...teacher, enabled: false })).skills[0].teachingVersion,
+    ).toBeUndefined();
+  });
+  it("records instruction once per learner in the current class and version without awarding credit", async () => {
+    const { ctx, tables } = fixture();
+    tables.learning_evidence = [];
+    tables.student_progress = [];
+    expect(await teach(ctx)).toEqual({ recorded: 1 });
+    expect(await teach(ctx)).toEqual({ recorded: 0 });
+    expect(tables.learning_evidence).toHaveLength(1);
+    const [record] = tables.learning_evidence;
+    expect(record).toMatchObject({
+      origin: "teacher_led",
+      mode: "teaching",
+      studentId,
+      nodeId,
+      activityId: "guide",
+      instruction: { classId: "class", lessonVersionId: "version", teacherId: "teacher" },
+    });
+    expect(record.gradedEvidence).toBeUndefined();
+    const [item] = (await get(ctx, { ...request, now: Date.now() + 1 })).skills;
+    expect(item).toMatchObject({ status: "unseen", taughtAt: record.occurredAt, history: [] });
+    expect(item.question).toBeUndefined();
+    expect(await answer(ctx, submission)).toBeNull();
+  });
+  it("rejects a stale version or invalid roster atomically", async () => {
+    const { ctx, tables } = fixture();
+    tables.learning_evidence = [];
+    for (const invalid of [
+      { teacherId: studentId },
+      { studentIds: [] },
+      { studentIds: [studentId, "other"] },
+      { studentIds: [studentId, studentId] },
+      { version: "old" },
+      { nodeId: "invented" },
+    ])
+      expect(await teach(ctx, invalid)).toBeNull();
+    tables.class_enrollments[0].status = "withdrawn";
+    expect(await teach(ctx)).toBeNull();
+    tables.class_enrollments[0].status = "active";
+    tables.lesson_versions[0].status = "draft";
+    expect(await teach(ctx)).toBeNull();
+    expect(tables.learning_evidence).toEqual([]);
+  });
+  it("excludes earlier class records, unauthenticated introductions and reviews before instruction", async () => {
+    const { ctx, tables } = fixture();
+    const record = tables.learning_evidence[0];
+    const read = async () => (await get(ctx, request)).skills[0];
+    for (const invalid of [
+      { classId: "another" },
+      { teacherId: "other" },
+      { lessonVersionId: "old" },
+    ]) {
+      tables.learning_evidence[0] = {
+        ...record,
+        instruction: { ...record.instruction, ...invalid },
+      };
+      expect((await read()).question).toBeUndefined();
+    }
+    tables.learning_evidence[0] = { ...record, instruction: undefined };
+    expect((await read()).question).toBeUndefined();
+    tables.learning_evidence[0] = { ...record, occurredAt: now - 10000 };
+    expect((await read()).question).toBeUndefined();
+    tables.learning_evidence[0] = { ...record, occurredAt: now - 50 };
+    tables.learning_evidence.push({
+      origin: "mastery_advantage",
+      mode: "independent_practice",
+      nodeId,
+      studentId,
+      activityId: "bm2-review-" + nodeId,
+      attemptOrdinal: 1,
+      occurredAt: now - 100,
+      gradedEvidence: { isCorrect: true },
+    });
+    expect(await read()).toMatchObject({
+      history: [],
+      status: "introduced",
+      question: { ordinal: 2 },
+    });
+  });
+  it("uses only a unique required assignment, even when optional activities come first", async () => {
+    const { ctx, tables } = fixture();
+    const section = tables.phase_sections[0];
+    const read = async () => (await get(ctx, request)).skills[0].question;
+    section.content.required = false;
+    expect(await read()).toBeUndefined();
+    expect(await answer(ctx, submission)).toBeNull();
+    tables.phase_sections.push({ ...section, content: { activityId: "exercise", required: true } });
+    section.content.activityId = "optional";
+    expect((await read()).ordinal).toBe(1);
+    section.content.required = true;
+    expect(await read()).toBeUndefined();
+  });
+  it("excludes assisted or ungraded history from the review schedule", async () => {
+    const { ctx, tables } = fixture();
+    await answer(ctx, submission);
+    const review = tables.learning_evidence.at(-1)!;
+    const read = async () => (await get(ctx, { ...request, now: Date.now() })).skills[0];
+    review.mode = "guided_practice";
+    expect((await read()).history).toEqual([]);
+    review.mode = "independent_practice";
+    review.gradedEvidence = undefined;
+    expect((await read()).history).toEqual([]);
+  });
+  it("keeps the next review and exact receipt after other practice on the same skill", async () => {
+    const { ctx, tables } = fixture();
+    const first = await answer(ctx, submission);
+    const original = tables.learning_evidence.at(-1)!;
+    for (let i = 1; i <= 100; i++) {
+      tables.learning_evidence.push({
+        ...original,
+        activityId: "other-practice",
+        attemptOrdinal: i,
+      });
+    }
+    expect(await answer(ctx, submission)).toEqual(first);
+    expect(
+      tables.learning_evidence.filter((row) => row.activityId === original.activityId),
+    ).toHaveLength(1);
+    const [row] = (await get(ctx, { ...request, now: Date.now() })).skills;
+    expect(row.history).toHaveLength(1);
+    const [due] = (await get(ctx, { ...request, now: row.dueAt })).skills;
+    expect(due.question.ordinal).toBe(2);
+  });
+  it("enforces due times, replays earlier saved answers and restarts history after correction", async () => {
+    const { ctx, tables } = fixture();
+    const clock = vi.spyOn(Date, "now").mockReturnValue(now);
+    try {
+      const read = async () => (await get(ctx, { ...request, now: Date.now() })).skills[0];
+      const first = { ...submission, choice: (buildSkillReview(nodeId, 1).correctIndex + 1) % 4 };
+      const receipt = await answer(ctx, first);
+      expect(receipt.correct).toBe(false);
+      const dueAt = (await read()).dueAt;
+      expect(dueAt).toBeGreaterThan(now);
+      const second = {
+        ...submission,
+        ordinal: 2,
+        choice: buildSkillReview(nodeId, 2).correctIndex,
+      };
+      clock.mockReturnValue(dueAt - 1);
+      expect(await answer(ctx, second)).toBeNull();
+      clock.mockReturnValue(dueAt);
+      expect((await read()).question.ordinal).toBe(2);
+      expect((await answer(ctx, second)).correct).toBe(true);
+      expect(await answer(ctx, first)).toEqual(receipt);
+      expect(await answer(ctx, { ...first, choice: (first.choice + 1) % 4 })).toBeNull();
+      const reviewCount = () =>
+        tables.learning_evidence.filter((row) => row.origin === "mastery_advantage").length;
+      expect(reviewCount()).toBe(2);
+      tables.activity_submissions[0].gradedAt = dueAt + 1;
+      clock.mockReturnValue(dueAt + 2);
+      expect(await read()).toMatchObject({
+        history: [],
+        status: "introduced",
+        question: { ordinal: 3 },
+      });
+      expect(
+        (
+          await answer(ctx, {
+            ...submission,
+            ordinal: 3,
+            choice: buildSkillReview(nodeId, 3).correctIndex,
+          })
+        ).correct,
+      ).toBe(true);
+      expect((await read()).history).toEqual([{ at: dueAt + 2, correct: true }]);
+      expect(reviewCount()).toBe(3);
+    } finally {
+      clock.mockRestore();
+    }
+  });
   it("counts only independent notebook classification after instruction", async () => {
     const { ctx, tables } = fixture();
     Object.assign(tables.lessons[0], { unitNumber: 1, orderIndex: 2, slug: "unit-1-lesson-2" });
-    tables.activities[0].componentKey = "notebook-organizer";
+    tables.activities[1].componentKey = "notebook-organizer";
+    tables.learning_evidence[0].nodeId = "math.bm2.skill.1.2";
     const evidence = tables.activity_submissions[0].submissionData;
     evidence.mode = "guided_practice";
     const read = async () => (await get(ctx, { ...request, unit: 1 })).skills[1];
@@ -186,6 +395,6 @@ describe("skill reports and individual retrieval", () => {
     expect(await answer(ctx, submission)).toBeNull();
     tables.lesson_versions[0].status = "archived";
     expect((await get(ctx, request)).skills[0].status).toBe("unseen");
-    expect(tables.learning_evidence).toHaveLength(0);
+    expect(tables.learning_evidence).toHaveLength(1);
   });
 });

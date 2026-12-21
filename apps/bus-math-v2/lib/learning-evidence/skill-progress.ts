@@ -12,7 +12,10 @@ export interface SkillProgress {
   title: string;
   lessonSlug: string;
   lesson: number;
+  taughtAt?: number;
+  teachingVersion?: string;
   status:
+    | "awaiting_instruction"
     | "unseen"
     | "pending"
     | "unscored"
@@ -39,7 +42,7 @@ interface Grade {
   finalCriteria?: { id: string; points: number; missingEvidence: boolean }[];
 }
 export interface Classwork {
-  status: "unseen" | "pending" | "unscored" | "revise" | "introduced";
+  status: "awaiting_instruction" | "unseen" | "pending" | "unscored" | "revise" | "introduced";
   at: number;
   criteria: SkillProgress["criteria"];
 }
@@ -99,7 +102,8 @@ export function skillProgress(
   attempts: SkillProgress["history"],
   now: number,
 ): SkillProgress {
-  const history = attempts.filter((e) => e.at > source.at && e.at <= now);
+  const history =
+    source.status === "introduced" ? attempts.filter((e) => e.at > source.at && e.at <= now) : [];
   const row: SkillProgress = {
     nodeId: skill.id,
     title: skill.title,
@@ -112,7 +116,7 @@ export function skillProgress(
     history,
     gaps: [],
   };
-  if (source.status !== "introduced" || history.length === 0) return row;
+  if (history.length === 0) return row;
   let card = createCard({
     studentId: "review",
     objectiveId: skill.id,
@@ -136,7 +140,8 @@ export function skillProgress(
       baselineSampleCount: 0,
     })),
   });
-  row.retention = retention;
+  // A failed check schedules another review. It does not confirm recall.
+  row.retention = latest.correct ? retention : null;
   row.dueAt = Date.parse(card.dueDate);
   row.status =
     row.dueAt <= now
