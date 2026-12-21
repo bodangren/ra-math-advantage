@@ -14,6 +14,45 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `f645646` has 976 skills, 1,155 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
+### AP independent skill checks on 22 December
+
+**Student procedure**
+
+1. Open an Advanced Placement (AP) Precalculus lesson in Topics 1.1 through 1.6. Under **Independent skill checks**, select the skill. The question opens in a new tab. Try it without help.
+2. Answer every part. Enter an exact number or fraction for a quantity. Omit units. Select **Check my work**. The result identifies each missed step.
+3. After a miss, select **Review the earlier step**. Check the prerequisite in the lesson. Close that tab to return. Select **Try another question**. The first result stays in the gradebook.
+
+**Teacher procedure**
+
+Open **Practice results** in the gradebook. Compare the responses for each part. A student can find both roots and still miss an isolated solution at a double root. Check the sign chart and the use of equality. Use **Open written checks for this skill** to check the reasoning. The gradebook shows the latest 100 practice submissions per student.
+
+| Topic | Skill rows | Parts per set | What to check |
+| --- | --- | ---: | --- |
+| 1.1 | 856, 857 | 8 | Join adjacent rises or falls. Use the area of each tank section to find the height rate and fill time. |
+| 1.2 | 858, 859, 860, 861, 862, 863 | 25 | Compare unequal intervals and local slopes. Distinguish velocity from speed. Check the axis of symmetry and the choice of quantity. |
+| 1.3 | 864, 865 | 11 | Extend a pattern backward. Check every sample before choosing a model or stating its concavity. |
+| 1.4 | 640, 866, 867, 868 | 15 | Check endpoints, ties, signed rates, reflection and cancellation of leading powers. |
+| 1.5 | 760, 870, 872 | 14 | Check sign intervals, isolated roots, conjugate factors, multiplicities and crossings. |
+| 1.6 | 874 | 4 | Find the surviving leading term after cancellation. Use its sign and degree for both limits. |
+
+The [change](../../../apps/pre-calculus/lib/practice/change-transfer.ts), [rate](../../../apps/pre-calculus/lib/practice/rates-transfer.ts) and [polynomial](../../../apps/pre-calculus/lib/practice/polynomials-transfer.ts) questions use 12 distinct sets per skill. Each set across all 18 skills has 77 parts. Attempt 13 starts the sequence again. Students see a repeat notice.
+
+The [server](../../../apps/pre-calculus/convex/transferPractice.ts) selects each question by attempt number. It sends the prompt and input choices to the student. It stores the answers and grades each part under the exact skill with the suffix `.transfer.v1`. Repeating the last submission with identical answers returns its score. A changed submission cannot replace that score.
+
+**Verification**
+
+The first tests found missing activities and student and teacher views. Independent review caught clues in the tank and rate questions. Further tests reproduced rounding errors, invalid fraction handling and overlapping tick labels. The [server tests](../../../apps/pre-calculus/__tests__/convex/transfer-practice.test.ts) checked all 216 questions and 924 scored parts. The focused tests passed 262 cases. Measured line coverage was 98.4% for the three generators, submission route, student control and server grading module.
+
+In local Chrome, the first browser check looked for the open state on the summary instead of its parent. A second run timed out at sign-in. The final run waited for page loading and checked the open practice panel. A student made one error on each of the 18 skills at phone width. Each link opened the earlier step. The student answered the next question correctly. The teacher saw all 36 attempts and the links to the correct written questions.
+
+The initial full run included six tests while they still reproduced errors. The final run passed 7,542 AP tests. The source inventory skipped one check because the local Passwater files were missing. Formatting, lint, type checks, builds and Measure Doctor passed in the isolated copy.
+
+**Release limits**
+
+The [lesson setup](../../../apps/pre-calculus/convex/seed.ts) includes `seed:seedTransferPractice`. This step adds missing practice activities with status `unreviewed`. It preserves review decisions. The student links require a published lesson and a matching activity. Rejected activities and activities that need changes stay unavailable. The new checks do not change the original Topic 1.1 publication rules. Form B remains part of the original family.
+
+Teachers must review the questions, difficulty and scoring. Verify school delivery and classroom introduction before using any work for mastery. The new scores do not update mastery, spaced review, Common Core decisions or cross-course credit. Only local accounts were used. No school deployment or production data change took place.
+
 ### Student and class changes on 22 December
 
 Use the [teacher report](../../../outputs/hs-curriculum-review.html) with one [temporary key](#temporary-review-keys-on-21-december) per student. Check the accounts against school records before you copy any rows.
