@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   The [IM1 and IM2 checkpoint questions](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#independent-work-after-an-im1-or-im2-checkpoint-on-22-december) let teachers check the method for each of 189 lessons after practice. All 189 student copies printed without answers. Verify the questions with teachers.
    The [AP checks after an error](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-checks-after-an-error-on-22-december) connect 77 scored parts to 49 earlier steps. Students can check the missed operation and return to a new question. The gradebook keeps every original score.
    The [AP independent skill checks](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-independent-skill-checks-on-22-december) add 18 problem families with 216 questions and 924 scored parts. The server records practice only. Curriculum approval and school verification remain open.
    The [student review checks](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#student-and-class-changes-on-22-december) prevent a second key for the same dated decisions. The report flags unchanged evidence after a change of test term or year. School identity checks remain open.

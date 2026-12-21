@@ -14,6 +14,26 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `f645646` has 976 skills, 1,155 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
+### Independent work after an IM1 or IM2 checkpoint on 22 December
+
+The [teacher report](../../../outputs/hs-curriculum-review.html) has a new question for each of the 93 Integrated Math 1 (IM1) and 96 Integrated Math 2 (IM2) checkpoints. The app can show a solution and then return to the original checkpoint. A student can remember the answer. Check the same method with different numbers before you recommend a change in placement.
+
+1. Open **Lessons** and select the lesson. Select **Check independent work**. For a student with current results, you can also use **Student progress**. Open the link below the attempt history. It stays available after a correct answer. The link contains only the lesson code.
+2. Select **Print student copy**. Keep the report with the teacher. Ask the student to work without help. After a correction, use the question on another day. Supply a different problem if the student has seen this one.
+3. Select **Show teacher key**. Check the result and the reasoning. Compare any error with the work on the original checkpoint. The two checks below the solution describe the original checkpoint. Use only a check that fits the new work.
+4. Ask the student to perform the suspected step separately. Follow the skill link if the operation matches. Check the earlier lesson before you teach the step. A correct response to that step can indicate a problem with the target method. Keep the original score.
+
+**Examples**
+
+- [IM1 Lesson 5.4](../../../outputs/hs-curriculum-review.html#confirm-IM1.5.4) asks the student to compare consecutive ticket sales. Check whether the student counted two equal sales figures as a decrease. A correct count cannot show that the student understands causation.
+- [IM2 Lesson 12.5](../../../outputs/hs-curriculum-review.html#confirm-IM2.12.5) asks for the missing constant in x² − 18x + c. If the student used −9 as the constant, ask for (−9)². If the student can square −9, check why the square belongs in the expression. Require the expansion of (x − 9)².
+
+**Scope.** The 378 choices include 217 references to graph skills and 161 checks of entry knowledge or work in the lesson. These counts describe choices. A skill can occur more than once. The questions check the method used in the [IM1 checkpoint](../../../apps/integrated-math-1/curriculum/lesson-practice.json) or [IM2 checkpoint](../../../apps/integrated-math-2/curriculum/questions.json). Teachers still need separate evidence for a whole standard. These paper questions do not write grades or change graph links, mastery, placement or MAP Growth results.
+
+**Verification.** The first [browser tests](./hs-report.test.mjs) found no independent question links. A second test found no earlier steps in the key. Three authors checked each other's questions. We changed repeated values and clarified how to count decreases. Local Chrome checked all 189 questions and keys at a width of 390 pixels. We verified each link after help and after a correction. We printed all 189 copies with the key open. Each copy fit one A4 page. The extracted text contained only the lesson code, heading and question.
+
+All 69 report tests passed. Formatting, lint, type checks, the package build and Measure Doctor passed in the isolated copy. Teachers must check difficulty and scoring before classroom use. School delivery remains unverified.
+
 ### AP checks after an error on 22 December
 
 In Advanced Placement (AP) Precalculus, use the [independent skill checks](#ap-independent-skill-checks-on-22-december). The server identifies incorrect parts. A missed part suggests an operation to check. It cannot establish that the student lacks an earlier skill.
