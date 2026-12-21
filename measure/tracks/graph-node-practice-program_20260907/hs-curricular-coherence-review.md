@@ -12,7 +12,7 @@ A student can complete the square correctly and still omit the imaginary unit. T
 
 The [student practice guide](#student-practice-for-every-prerequisite-on-21-december) covers the 91 prerequisite links within courses and the 34 that start in a prior course. The [inverse check](#im3-inverse-functions-on-21-december) uses the new IM2 composition placement. The [IM1 proof revision](#im1-proof-lessons-and-period-counts-on-20-december) supplies missing givens. Use the [teacher guide](#teacher-guide-to-the-34-cross-course-prerequisites) to distinguish checks from approved requirements. The student checks do not change graph status.
 
-The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `158ec57` has 976 skills, 1,155 skill placements and 3,575 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
+The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `e6fc821` has 976 skills, 1,155 skill placements and 3,592 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
 ### January 1 readiness on 22 December
 
@@ -44,6 +44,30 @@ In **Objectives**, check the following work before awarding credit.
 
 **Grading in January.** The server scores supported answers. Teachers use rubrics for work that requires judgment. The [artificial intelligence (AI) grading plan](../../archive/openrouter-sdk-ai-layer_20261114/spec.md#follow-up-work) requires a later evaluation with real work that teachers have scored. No AI score changes student mastery in these four courses.
 
+### AP classroom examples and practice generators on 22 December
+
+The [AP app graph](../../../apps/pre-calculus/curriculum/skill-graph/edges.json) now passes schema and course validation. We checked 139 examples in Units 1, 2 and 4. The earlier Unit 3 review covered 59. These 198 classroom examples include 12 original examples in Topic 1.1. The app keeps 12 more records for separate packet tasks. The [shared graph](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) also keeps earlier tasks and a partial example. Keep the original task with each student response.
+
+| Topic | What to check |
+|---|---|
+| 1.1 | Use records 014, 015 and 013 for authored examples A, B and C. Keep the original 12 examples. |
+| 1.2 | Use 007 through 010 for the four classroom examples. In packet Example 5, the vertex input is 42/17. The rate is zero there. The corrected option D starts at 2.471. |
+| 1.6 | Use 006 through 008 for the three classroom examples. Only part (a) of packet Example 5 tests polynomial end behavior. |
+| 1.14 | Use 006 for the 2008 estimate. Record 003 asks for a prediction for 2021 and a residual. |
+| 2.6 | Check construction and validation of the plant models separately. Use app records 001 and 002. The shared graph uses 003 and 004. |
+| 2.13 | Check equations and inequalities separately. Require the original logarithm domain. |
+| 4.8 | The shared record 003 covers only the dot product in part (d) of 001. Count the response once. |
+| 4.10 and 4.12 | Check matrix product order. Use the absolute value of the determinant for the area scale factor. |
+| 4.13 and 4.14 | Check the inverse when students recover an input or a previous state. The forward tank model and a steady state can use multiplication alone. |
+
+**Standards and credit.** The app has 446 nodes and 1,014 links. All 87 current skills appear in the teacher data. The app has 404 Common Core links. Of these, 104 address the stated operation directly. The other 300 cover part of a standard. We documented 18 example exceptions and nine skill exceptions. One rejected duplicate remains outside the teacher data. In Topic 3.9, the app keeps four additional links for restrictions on the original domain. Each covers a component. No example grants mastery.
+
+**Practice.** The [course tests](../../../apps/pre-calculus/__tests__/curriculum/course-graph.test.ts) exercise all 16 registered generators for skills marked ready. All 181 activity identifiers, grading rules and review settings stayed the same. The 19 Independent prompts stayed the same. The [quadratic generator](../../../packages/math-content/src/knowledge-space/generators/topic12-quadratic-negative-rate-interval-choice.ts) excludes a zero rate at the endpoint. All 10,000 answer labels matched the earlier version. The three fixed graded questions stayed the same.
+
+**Verification.** The new tests first failed on missing links, incorrect scope, old lesson text and the rate interval. The shared candidate passed 60 tests and structural validation. All 976 skill decisions and 125 prerequisite checks matched the earlier results. All 82 report tests passed. The AP suite passed 7,688 tests. The local source inventory skipped one check because the Passwater files were absent. The focused package tests covered 47 of 48 generator lines and 36 of 48 schema lines. Formatting, lint, type checks, builds and Measure Doctor passed in the isolated copy.
+
+**Before use at school.** Verify the current activities, lessons, assignments and teacher view in the school system. Check the difficulty and scoring with teachers. Keep draft activities out of automatic mastery. The classroom text and teacher keys now supply Unit 4. No Passwater packet was available for that unit. The shared candidate and all app changes remain local.
+
 ### AP Unit 3 graph and sine hint on 22 December
 
 The [student lessons](../../../apps/pre-calculus/curriculum/modules/unit-03-trigonometric-polar) contain 59 worked examples. All 59 now match the [app graph](../../../apps/pre-calculus/curriculum/skill-graph/nodes.json) and the [shared review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md). The app added seven missing records. The shared graph added three. The shared graph also retains three earlier inverse value questions. For the current inverse graph constructions in Topic 3.9, use shared records 004 through 006. The app numbers them 001 through 003.
@@ -59,7 +83,7 @@ The [student lessons](../../../apps/pre-calculus/curriculum/modules/unit-03-trig
 
 **Verification.** The [graph tests](../../../apps/pre-calculus/__tests__/curriculum/unit3-graph.test.ts) first failed for all 15 topics. We checked the 59 example texts, all 30 Worked and Guided sections, individual steps, hints, lesson links and teacher records. The 50 shared tests passed. The graph structure check passed. All 976 skill decisions and 125 prerequisite checks matched the earlier results. Two runs produced the same candidate. All 80 report tests passed before the edition change. All six affected report tests passed after it. The AP suite passed 7,639 tests. One source inventory test skipped the missing local Passwater files. The focused tests covered 16 of 18 lines in the two changed TypeScript files. Formatting, lint, type checks, builds and Measure Doctor passed in the isolated copy.
 
-**Open issues.** The [local graph](../../../apps/pre-calculus/curriculum/skill-graph/edges.json) has 381 nodes and 811 edges. It passes schema validation. The course validator still reports 86 missing alignments. Unit 1 has 13 examples and 43 skills. Unit 2 has 16 skills. Unit 4 has 14 skills. Sixteen Unit 1 skills also lack generator links. Inspect the existing generators before changing readiness. No Unit 3 record has a validation error. All changes remain local. Verify content approval, the published lesson and school access before classroom use.
+**Before the review of Units 1, 2 and 4.** The [local graph](../../../apps/pre-calculus/curriculum/skill-graph/edges.json) had 381 nodes and 811 edges. It passed schema validation. The course validator reported 86 missing alignments. Unit 1 has 13 examples and 43 skills. Unit 2 has 16 skills. Unit 4 has 14 skills. Sixteen Unit 1 skills also lacked generator links. The later classroom review resolved both findings. No Unit 3 record has a validation error. All changes remain local. Verify content approval, the published lesson and school access before classroom use.
 
 ### AP tangent practice and placement on 22 December
 
