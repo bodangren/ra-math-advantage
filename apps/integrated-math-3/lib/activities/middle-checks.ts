@@ -2161,7 +2161,807 @@ const compoundValue: StepCheck = [
   "The first period gives $306. The next gives $306 × 1.02 = $312.12.",
 ];
 
+const distinctZeros: StepCheck = [
+  "IM2 Lesson 12.3",
+  "A parabola touches the x-axis at x = 6 and meets it nowhere else. How many distinct real zeros are there?",
+  "1",
+  "0",
+  "2",
+  "Count the different inputs where y = 0.",
+  "The input 6 gives zero. A repeated root gives just one location on the axis.",
+];
+const markZero: StepCheck = [
+  "IM1 Lesson 3.4",
+  "The graph contains (0, −4), (2, 0) and (−1, 2). Which point marks a zero?",
+  "(2, 0)",
+  "(0, −4)",
+  "(−1, 2)",
+  "Look for a zero output.",
+  "The second coordinate must equal zero, so the intercept is (2, 0).",
+];
+const compareDegree: StepCheck = [
+  "IM2 Lesson 12.8",
+  "For the same data, linear, quadratic and cubic fits give R² values of 0.76, 0.88 and 0.96. Which degree gives R² closest to 1?",
+  "3",
+  "2",
+  "1",
+  "Match each model to its highest power.",
+  "The cubic has degree 3 and 0.96 is only 0.04 from 1.",
+];
+const forecastValue: StepCheck = [
+  "IM1 Lesson 3.2",
+  "The fit is P(t) = 3t² − 2t + 7. What is the estimate at t = 4?",
+  "47",
+  "23",
+  "63",
+  "Substitute 4 for both occurrences of t.",
+  "Compute 3(16) − 2(4) + 7 = 47.",
+];
+const multiplyTerm: StepCheck = [
+  "IM2 Lesson 11.2",
+  "Expand −3t(4t² − 5).",
+  "−12t³ + 15t",
+  "−12t² + 15t",
+  "−12t³ − 15t",
+  "Multiply each term by the signed monomial.",
+  "The first product uses t · t² = t³. The second is positive because both factors are negative.",
+];
+const positiveSize: StepCheck = [
+  "IM1 Lesson 6.3",
+  "A box has lengths x + 1, x and 3x − 6. Which domain gives three positive lengths?",
+  "x > 2",
+  "x ≥ 2",
+  "x > 0",
+  "All three conditions must hold.",
+  "The bounds are x > −1, x > 0 and x > 2. Use the strongest condition. At 2 one length is zero.",
+];
+const boxVolume: StepCheck = [
+  "IM2 Lesson 6.6",
+  "A rectangular prism has dimensions t, t + 3 and 2t for t > 0. Which expression gives its volume?",
+  "2t²(t + 3)",
+  "4t + 3",
+  "2t(t + 3)",
+  "Find the base area and multiply by the height.",
+  "The product t(t + 3)(2t) equals 2t²(t + 3) cubic units.",
+];
+const threeFactors: StepCheck = [
+  "IM2 Lesson 11.3",
+  "Expand x(x − 1)(x + 4).",
+  "x³ + 3x² − 4x",
+  "x³ + 3x² − 4",
+  "x³ + 5x² − 4x",
+  "Multiply the two binomials before the outer factor.",
+  "The binomials give x² + 3x − 4. Multiply every term by x.",
+];
+const scaleVolume: StepCheck = [
+  "IM1 Lesson 1.4",
+  "Find one fourth of 12x³ + 8x² − 4x.",
+  "3x³ + 2x² − x",
+  "3x³ + 8x² − 4x",
+  "3x³ + 2x² + x",
+  "Apply the fraction to the complete sum.",
+  "Divide all three signed coefficients by 4 to get 3, 2 and −1.",
+];
+const stackRatio: StepCheck = [
+  "IM1 Lesson 1.1",
+  "A second volume equals half the first volume. A third volume equals one fourth of the second. What fraction of the first volume is the third?",
+  "1/8",
+  "3/4",
+  "1/4",
+  "Multiply the two fractions in order.",
+  "One fourth of one half is (1/4)(1/2) = 1/8.",
+];
+const verifyVolume: StepCheck = [
+  "IM1 Lesson 1.2",
+  "With V(x) = 2x³ + 5x² − 4x, find V(2).",
+  "28",
+  "20",
+  "36",
+  "Use parentheses for the input in each power.",
+  "Evaluate 2(8) + 5(4) − 4(2) = 28.",
+];
+const divideMonomial: StepCheck = [
+  "IM2 Lesson 10.2",
+  "For a ≠ 0, simplify 12a³b²/(4a²).",
+  "3ab²",
+  "3a⁵b²",
+  "3ab",
+  "Divide the coefficients and subtract exponents only for the same base.",
+  "The quotient of the a powers is a. No b occurs below the fraction bar. Keep b².",
+];
+const ratioTerm: StepCheck = [
+  "IM2 Lesson 10.2",
+  "For x ≠ 0, simplify −5x⁵/(2x²).",
+  "−(5/2)x³",
+  "−3x³",
+  "(5/2)x³",
+  "Divide signed coefficients separately from the powers.",
+  "The coefficient is −5/2. The power is x raised to 5 − 2.",
+];
+const splitQuotient: StepCheck = [
+  "IM1 Lesson 1.4",
+  "For x ≠ 0, simplify (6x² − 9x)/(3x).",
+  "2x − 3",
+  "2x − 9x",
+  "2x + 3",
+  "Divide each term in the numerator by the same monomial.",
+  "The separate quotients are 2x and −3. The original divisor still excludes zero.",
+];
+const trialBase: StepCheck = [
+  "IM2 Lesson 7.1",
+  "One trial yields either A or B. Which base lists the two alternatives for a binomial expansion?",
+  "A + B",
+  "AB",
+  "A² + B²",
+  "Start with one choice per trial.",
+  "The sum A + B lets each factor contribute one of its two terms.",
+];
+const trialCount: StepCheck = [
+  "IM2 Lesson 7.5",
+  "A fair coin is tossed six times. What exponent on (H + T) counts the six ordered choices?",
+  "6",
+  "2",
+  "12",
+  "Include one factor for every toss.",
+  "The six independent tosses use six factors of H + T.",
+];
+const binomialTerms: StepCheck = [
+  "IM2 Lesson 11.3",
+  "What is the expanded form of (p + q)³?",
+  "p³ + 3p²q + 3pq² + q³",
+  "p³ + q³",
+  "p³ + 2p²q + 2pq² + q³",
+  "Multiply (p + q)² by one more factor.",
+  "Collect p³, the three products with one q, the three products with two q terms and q³.",
+];
+const successCount: StepCheck = [
+  "IM2 Lesson 7.4",
+  "How many four-toss sequences contain exactly two heads?",
+  "6",
+  "4",
+  "8",
+  "Choose the two head positions.",
+  "There are 4 · 3 ways to select two positions in order. Divide by 2 because the heads are identical.",
+];
+const allTrials: StepCheck = [
+  "IM2 Lesson 7.2",
+  "How many ordered sequences can five trials with two outcomes each produce?",
+  "32",
+  "10",
+  "25",
+  "Multiply the number of choices at each trial.",
+  "Five factors of 2 give 2⁵ = 32 sequences.",
+];
+const eventRate: StepCheck = [
+  "IM2 Lesson 7.2",
+  "A game has 12 favorable outcomes among 32 equally likely outcomes. Give the reduced probability.",
+  "3/8",
+  "3/5",
+  "8/3",
+  "Divide the favorable count by the total count.",
+  "Reduce 12/32 by dividing both numbers by 4.",
+];
+const asPercent: StepCheck = [
+  "Entry skill",
+  "Write 3/16 as an exact percent.",
+  "18.75%",
+  "0.1875%",
+  "1.875%",
+  "Multiply the fraction by 100.",
+  "The decimal 0.1875 equals 18.75%.",
+];
+const wholePercent: StepCheck = [
+  "IM1 Lesson 1.6",
+  "Round 23.68% to the nearest whole percent.",
+  "24%",
+  "23%",
+  "23.7%",
+  "Inspect the tenths digit.",
+  "The tenths digit is 6, so round 23 up to 24.",
+];
+const greatestFactor: StepCheck = [
+  "IM2 Lesson 11.5",
+  "Find the greatest common monomial factor of 12x³y and 18x²y⁵.",
+  "6x²y",
+  "6x³y⁵",
+  "3xy",
+  "Use the greatest common divisor and the smaller exponent of each variable.",
+  "Both terms contain 6, two factors of x and one factor of y.",
+];
+const cubeForm: StepCheck = [
+  "IM2 Lesson 10.1",
+  "Write 64s⁶ as a cube.",
+  "(4s²)³",
+  "(8s³)³",
+  "(4s³)³",
+  "Cube the coefficient and multiply the inner exponent by 3.",
+  "The coefficient is 4³ = 64. The variable factor is (s²)³ = s⁶.",
+];
+const linearMinus: StepCheck = [
+  "Current step",
+  "Which linear factor divides 8m³ − n³?",
+  "2m − n",
+  "2m + n",
+  "8m − n",
+  "Set the two cube bases equal.",
+  "The difference vanishes at 2m = n. Use the factor 2m − n.",
+];
+const linearPlus: StepCheck = [
+  "Current step",
+  "Which linear factor divides p³ + 125q³?",
+  "p + 5q",
+  "p − 5q",
+  "p + 125q",
+  "Find the two cube bases. Keep the plus sign.",
+  "The bases are p and 5q. Their sum is p + 5q.",
+];
+const quadraticPlus: StepCheck = [
+  "Current step",
+  "Complete a³ − b³ = (a − b)(?).",
+  "a² + ab + b²",
+  "a² − ab + b²",
+  "a² + b²",
+  "Choose the middle term that cancels both mixed powers.",
+  "The term +ab gives a²b − ab². It cancels −a²b + ab².",
+];
+const quadraticMinus: StepCheck = [
+  "Current step",
+  "Complete r³ + s³ = (r + s)(?).",
+  "r² − rs + s²",
+  "r² + rs + s²",
+  "r² − s²",
+  "Choose the middle term that cancels both mixed powers.",
+  "The term −rs gives −r²s − rs². It cancels r²s + rs².",
+];
+const groupTerms: StepCheck = [
+  "IM2 Lesson 11.5",
+  "Factor −v² out of −3pv² + qv².",
+  "−v²(3p − q)",
+  "−v²(3p + q)",
+  "−v²(−3p + q)",
+  "Divide each signed term by −v².",
+  "Both signs reverse. Multiply back to check the signs.",
+];
+const commonBlock: StepCheck = [
+  "IM2 Lesson 11.5",
+  "Factor 2s(A + B) − t(A + B).",
+  "(2s − t)(A + B)",
+  "(2s + t)(A + B)",
+  "(2s − t)(2A + 2B)",
+  "Treat the repeated sum as one factor.",
+  "The remaining factors are 2s and −t. Their sum is 2s − t.",
+];
+const squarePower: StepCheck = [
+  "IM2 Lesson 10.1",
+  "If u = t⁵, what is u²?",
+  "t¹⁰",
+  "t⁷",
+  "2t⁵",
+  "Multiply two factors of t⁵.",
+  "Their exponents add to 5 + 5 = 10.",
+];
+const formInU: StepCheck = [
+  "Current step",
+  "For u = m³, rewrite 2m⁶ + 7m³ − 1.",
+  "2u² + 7u − 1",
+  "2u⁶ + 7u³ − 1",
+  "2u² + 7u³ − 1",
+  "Replace m³ by u and m⁶ by (m³)².",
+  "The first term becomes 2u². The second becomes 7u. Keep −1.",
+];
+const highPower: StepCheck = [
+  "IM2 Lesson 11.1",
+  "Find the degree of 8 + 2x⁹ − 11x⁵.",
+  "9",
+  "11",
+  "5",
+  "Compare the exponents of x.",
+  "The exponents are 0, 9 and 5. The greatest is 9.",
+];
+const doubleMatch: StepCheck = [
+  "Current step",
+  "Which expression is quadratic in u = w³?",
+  "w⁶ + w³ + 1",
+  "w⁹ + w³ + 1",
+  "w⁶ + w² + 1",
+  "Check for one term in u and one in u².",
+  "The required powers of w are 3 and 6. The expression becomes u² + u + 1.",
+];
+const cancelMixed: StepCheck = [
+  "IM2 Lesson 11.1",
+  "Which term cancels −4a²b?",
+  "4a²b",
+  "4ab²",
+  "−4a²b",
+  "Match every exponent. Reverse the sign.",
+  "The coefficients −4 and 4 add to zero on the same variable term.",
+];
+const identityAll: StepCheck = [
+  "Current step",
+  "What proves a polynomial identity for all real inputs?",
+  "Expand and match every coefficient.",
+  "Check one input.",
+  "Find one shared zero.",
+  "A proof must cover every allowed input.",
+  "Equal coefficients give the same polynomial at every input. One input cannot establish that result.",
+];
+const readSigns: StepCheck = [
+  "IM3 Lesson 2.1",
+  "Read the signs of the nonzero coefficients of 3x⁵ − 2x³ − 7 in descending powers.",
+  "+, −, −",
+  "+, −, +",
+  "+, +, −",
+  "Skip powers with zero coefficients.",
+  "The coefficients are 3, −2 and −7 in that order.",
+];
+const reverseSigns: StepCheck = [
+  "IM2 Lesson 10.1",
+  "If g(x) = x⁴ − x³ + 2x − 9, what is g(−x)?",
+  "x⁴ + x³ − 2x − 9",
+  "−x⁴ + x³ − 2x + 9",
+  "x⁴ − x³ − 2x − 9",
+  "Only odd powers reverse sign.",
+  "The terms −x³ and 2x change signs. The even power and constant stay fixed.",
+];
+const changeCount: StepCheck = [
+  "Current step",
+  "How many sign changes occur in +, −, −, +, −?",
+  "3",
+  "4",
+  "2",
+  "Compare each sign with its neighbor.",
+  "Only the second pair has the same sign. Three of the four pairs change sign.",
+];
+const signOptions: StepCheck = [
+  "Current step",
+  "Descartes’ Rule gives four changes in f(−x). Which negative root counts does the rule permit?",
+  "4, 2, 0",
+  "4, 3, 2, 1, 0",
+  "4 only",
+  "Start at the number of changes. Subtract two each time.",
+  "Four changes permit four negative roots or fewer by an even number. Stop at zero.",
+];
+const pairCounts: StepCheck = [
+  "Current step",
+  "Positive counts can be 3 or 1. Negative counts can be 2 or 0. Which ordered pair starts an ascending table by positive count, then negative count?",
+  "(1, 0)",
+  "(3, 2)",
+  "(0, 1)",
+  "Start with the smaller value of each count.",
+  "The smallest positive count is 1. Pair it first with the smallest negative count, 0.",
+];
+const nonrealCount: StepCheck = [
+  "Current step",
+  "A degree seven polynomial has two positive roots, three negative roots and no zero root. Count multiplicities. How many roots are nonreal?",
+  "2",
+  "5",
+  "4",
+  "Subtract the real root count from the degree.",
+  "There are 2 + 3 = 5 real roots. The other 7 − 5 = 2 roots are nonreal.",
+];
+const quotientOrder: StepCheck = [
+  "IM2 Lesson 12.9",
+  "If f(x) = x + 1 and g(x) = 3x, what is (g/f)(x)?",
+  "3x/(x + 1)",
+  "(x + 1)/(3x)",
+  "3x(x + 1)",
+  "Read the function before the slash first.",
+  "The numerator is g(x) = 3x. The denominator is f(x) = x + 1.",
+];
+const excludeZero: StepCheck = [
+  "IM1 Lesson 2.2",
+  "Which input makes 1/(x + 8) undefined?",
+  "−8",
+  "8",
+  "0",
+  "Set the denominator equal to zero.",
+  "Solve x + 8 = 0. Exclude −8 because division by zero is undefined.",
+];
+const elapsedInput: StepCheck = [
+  "IM1 Lesson 3.1",
+  "If x counts years since 2015, which input represents 2018?",
+  "3",
+  "2018",
+  "4",
+  "The starting year has input zero.",
+  "Subtract the start year. The elapsed time is 2018 − 2015 = 3 years.",
+];
+const lineOutput: StepCheck = [
+  "IM1 Lesson 1.2",
+  "Find the output of y = 15x + 90 at x = 2.",
+  "120",
+  "210",
+  "107",
+  "Substitute the input before you add.",
+  "The output is 15 · 2 + 90 = 120.",
+];
+const sumMeaning: StepCheck = [
+  "IM1 Lesson 1.2",
+  "Two schools report enrollment in hundreds of students. Their combined value is 23. What does it represent?",
+  "2,300 students in both schools together",
+  "23 students in each school",
+  "230 students in both schools together",
+  "Keep the original output unit when adding.",
+  "The value represents 23 hundreds of students across the two schools. Multiply 23 by 100.",
+];
+const twoSigns: StepCheck = [
+  "IM2 Lesson 10.5",
+  "For real a, simplify ±√(81a⁴).",
+  "±9a²",
+  "9a²",
+  "±9a⁴",
+  "Keep both signs. Halve the exponent.",
+  "The principal root is 9a² because a² is nonnegative. The symbol ± keeps both signs.",
+];
+const outsideMinus: StepCheck = [
+  "IM2 Lesson 10.5",
+  "Simplify −√(49x⁸) for real x.",
+  "−7x⁴",
+  "±7x⁴",
+  "7x⁴",
+  "Apply the outside minus sign after taking the principal root.",
+  "The principal root is 7x⁴. Its opposite is −7x⁴.",
+];
+const negativeCube: StepCheck = [
+  "IM2 Lesson 10.4",
+  "Simplify ∛(−8a⁹) for real a.",
+  "−2a³",
+  "2|a³|",
+  "−2a⁶",
+  "Cube the candidate to check its sign and exponent.",
+  "The cube of −2a³ is −8a⁹. An odd root keeps the sign of the radicand.",
+];
+const complexRoot: StepCheck = [
+  "IM3 Lesson 1.3",
+  "For real t, simplify the principal square root of −9t².",
+  "3i|t|",
+  "−3|t|",
+  "±3it",
+  "Separate the negative factor and use √(t²) = |t|.",
+  "The principal root of −9 is 3i. Multiply by the nonnegative factor |t|.",
+];
+const ageExponent: StepCheck = [
+  "IM1 Lesson 1.2",
+  "Evaluate 1/n when n = 5.",
+  "1/5",
+  "5",
+  "−5",
+  "Replace only n with the given value.",
+  "The numerator stays 1. The denominator becomes 5.",
+];
+const ageInYears: StepCheck = [
+  "Entry skill",
+  "A model uses age in years. Which input represents 36 months?",
+  "3",
+  "36",
+  "432",
+  "One year has 12 months.",
+  "Divide 36 by 12 to get 3 years.",
+];
+const originalPrice: StepCheck = [
+  "IM1 Lesson 1.2",
+  "A bicycle cost 600 dollars and sold for 350 dollars. If T is resale price and P is purchase price, what is T/P?",
+  "350/600",
+  "600/350",
+  "250/600",
+  "Put the price paid at purchase in the denominator.",
+  "The resale price is 350 dollars. The original price is 600 dollars. Use 350/600.",
+];
+const boundaryStyle: StepCheck = [
+  "IM1 Lesson 6.5",
+  "What boundary style represents y < x + 2?",
+  "Dashed",
+  "Solid",
+  "No boundary",
+  "Check whether the inequality includes equality.",
+  "A strict inequality excludes the boundary. Draw it with a dashed line.",
+];
+const shadeAbove: StepCheck = [
+  "IM1 Lesson 6.5",
+  "Where do you shade for y ≥ 2x + 1?",
+  "Above the line, including the line",
+  "Below the line, including the line",
+  "Only on the line",
+  "Compare the y-values at each fixed x.",
+  "The allowed y-values equal or exceed the boundary value. Shade upward from the line.",
+];
+const allowedInput: StepCheck = [
+  "IM1 Lesson 6.1",
+  "To test a point for y < √(x − 2), which x gives a real boundary value?",
+  "3",
+  "1",
+  "−2",
+  "The radicand must be at least zero.",
+  "The inequality x − 2 ≥ 0 requires x ≥ 2. Only 3 works here.",
+];
+const testOutput: StepCheck = [
+  "IM1 Lesson 6.5",
+  "At x = 2, the boundary height is 4. Which output tests a point strictly above the boundary?",
+  "5",
+  "4",
+  "3",
+  "Compare the second coordinate with 4.",
+  "An output of 5 places the point (2, 5) above (2, 4).",
+];
+const testPoint: StepCheck = [
+  "IM1 Lesson 6.5",
+  "Does (3, 2) satisfy y > x − 1?",
+  "No, it gives equality.",
+  "Yes, it gives equality.",
+  "No, it is below the line.",
+  "Use x = 3 and y = 2 in the inequality.",
+  "The comparison is 2 > 2, which is false. The point lies on the excluded boundary.",
+];
+const centerInput: StepCheck = [
+  "IM1 Lesson 3.1",
+  "A graph has center (−4, 6). Which value is the horizontal coordinate?",
+  "−4",
+  "6",
+  "4",
+  "Read the first coordinate with its sign.",
+  "The first coordinate gives x. The center has x = −4.",
+];
+const centerOutput: StepCheck = [
+  "IM1 Lesson 3.1",
+  "A graph has center (2, −7). Which value is the vertical coordinate?",
+  "−7",
+  "2",
+  "7",
+  "Read the second coordinate with its sign.",
+  "The second coordinate gives y. The center has y = −7.",
+];
+const rootScale: StepCheck = [
+  "IM2 Lesson 8.7",
+  "The graph y = a∛x + 2 passes through (1, 7). Find a.",
+  "5",
+  "7",
+  "9",
+  "At x = 1, the parent output is 1.",
+  "Substitute to get 7 = a + 2. Subtract 2 to get a = 5.",
+];
+const likeRadicals: StepCheck = [
+  "IM2 Lesson 10.6",
+  "Combine 4√3 + 2√5 − 7√3.",
+  "−3√3 + 2√5",
+  "−√8",
+  "11√3 + 2√5",
+  "Add only coefficients of identical radicals.",
+  "Both √3 terms combine to (4 − 7)√3. Keep 2√5 separate.",
+];
+const triangleArea: StepCheck = [
+  "IM1 Lesson 11.3",
+  "A triangle has base b and perpendicular height h. Which expression gives its area?",
+  "bh/2",
+  "bh",
+  "2b + 2h",
+  "Compare the triangle with a parallelogram of the same base and height.",
+  "Two copies of the triangle form a parallelogram with area bh. One copy has area bh/2.",
+];
+const halfSum: StepCheck = [
+  "IM1 Lesson 1.4",
+  "Simplify (12 + 8√3)/2.",
+  "6 + 4√3",
+  "6 + 8√3",
+  "12 + 4√3",
+  "Divide both terms by 2.",
+  "The constant gives 12/2 = 6. The radical term gives (8/2)√3 = 4√3.",
+];
+const cubeSides: StepCheck = [
+  "IM3 Lesson 4.3",
+  "If ∛A = −3, what is A?",
+  "−27",
+  "27",
+  "−9",
+  "Cube both sides.",
+  "Three negative factors give (−3)³ = −27. Cubing undoes the cube root.",
+];
+const zeroRule: StepCheck = [
+  "IM1 Lesson 3.4",
+  "To solve h(t) = −5, which function should you graph to find the answer as a zero?",
+  "h(t) + 5",
+  "h(t) − 5",
+  "5h(t)",
+  "Rewrite the equation with zero on one side.",
+  "Add 5 to both sides. The equation becomes h(t) + 5 = 0.",
+];
+const fractionSolve: StepCheck = [
+  "IM1 Lesson 2.2",
+  "Solve 6x = −5 exactly.",
+  "−5/6",
+  "−6/5",
+  "5/6",
+  "Divide both sides by the coefficient of x.",
+  "The coefficient is 6. The result is x = −5/6.",
+];
+
 export const middleChecks: Record<string, Record<string, StepCheck>> = {
+  "2.1-5": {
+    count: distinctZeros,
+    plot: markZero,
+  },
+  "2.2-4": {
+    degree: compareDegree,
+    "fit-reason": better,
+    forecast: forecastValue,
+    plot: scatter,
+  },
+  "2.3-2": {
+    sum: add,
+  },
+  "2.3-3": {
+    difference: negate,
+  },
+  "2.3-4": {
+    product: multiplyTerm,
+  },
+  "2.3-5": {
+    product: squareProduct,
+  },
+  "2.3-7": {
+    domain: positiveSize,
+    "bottom-model": boxVolume,
+    bottom: threeFactors,
+    middle: scaleVolume,
+    top: stackRatio,
+    total: add,
+    check: verifyVolume,
+  },
+  "2.4-1": {
+    "first-term": divideMonomial,
+    "second-term": divideMonomial,
+    "third-term": ratioTerm,
+    simplified: splitQuotient,
+    "excluded-a": restriction,
+  },
+  "2.5-2": {
+    "model-base": trialBase,
+    "model-exponent": trialCount,
+    expansion: binomialTerms,
+    favorable: successCount,
+    outcomes: allTrials,
+    fraction: eventRate,
+    "exact-percent": asPercent,
+    "rounded-percent": wholePercent,
+  },
+  "3.2-1": {
+    gcf: greatestFactor,
+    "cube-difference": cubeForm,
+    "difference-linear": linearMinus,
+    "difference-quadratic": quadraticPlus,
+    "sum-gcf": greatestFactor,
+    "cube-sum": cubeForm,
+    "sum-factor": linearPlus,
+    "sum-matching-factor": quadraticMinus,
+  },
+  "3.2-2": {
+    "x-group": groupTerms,
+    "y-group": groupTerms,
+    "common-trinomial": commonBlock,
+    "difference-linear": squareProduct,
+    "sum-linear": squareProduct,
+  },
+  "3.2-3": {
+    "cube-difference": squareProduct,
+    "cube-sum": squareProduct,
+    "difference-linear": linearMinus,
+    "sum-linear": linearPlus,
+    "difference-quadratic": quadraticPlus,
+    "sum-quadratic": quadraticMinus,
+  },
+  "3.2-6": {
+    "possible-u": squarePower,
+    "possible-form": formInU,
+    "doubled-exponent": squarePower,
+    "largest-exponent": highPower,
+    "impossible-result": doubleMatch,
+  },
+  "3.3-1": {
+    "terms-from-x": multiplyTerm,
+    "terms-from-y": multiplyTerm,
+    "first-cancellation": cancelMixed,
+    "second-cancellation": cancelMixed,
+    "simplified-sum": add,
+    "identity-reason": identityAll,
+  },
+  "3.5-2": {
+    "independent-f-signs": readSigns,
+    "independent-negative-signs": reverseSigns,
+    "independent-positive-changes": changeCount,
+    "independent-negative-changes": changeCount,
+    "independent-positive-options": signOptions,
+    "independent-negative-options": signOptions,
+    "independent-row-1-positive": pairCounts,
+    "independent-row-1-negative": pairCounts,
+    "independent-row-1-nonreal": nonrealCount,
+    "independent-row-2-positive": pairCounts,
+    "independent-row-2-negative": pairCounts,
+    "independent-row-2-nonreal": nonrealCount,
+    "independent-row-3-positive": pairCounts,
+    "independent-row-3-negative": pairCounts,
+    "independent-row-3-nonreal": nonrealCount,
+    "independent-row-4-positive": pairCounts,
+    "independent-row-4-negative": pairCounts,
+    "independent-row-4-nonreal": nonrealCount,
+  },
+  "4.1-2": {
+    "independent-product": multiplyTerm,
+    "independent-numerator": quotientOrder,
+    "independent-denominator": quotientOrder,
+    "independent-excluded-input": excludeZero,
+  },
+  "4.1-3": {
+    "independent-combined-function": add,
+    "independent-point-1-x": elapsedInput,
+    "independent-point-1-y": lineOutput,
+    "independent-point-2-x": elapsedInput,
+    "independent-point-2-y": lineOutput,
+    "independent-meaning": sumMeaning,
+    plot: plot,
+  },
+  "4.3-1": {
+    "independent-both-roots": twoSigns,
+    "independent-negative-root": outsideMinus,
+    "independent-odd-root": negativeCube,
+    "independent-imaginary-root": complexRoot,
+  },
+  "4.3-4": {
+    "substituted-exponent": ageExponent,
+    "radical-form": toRadical,
+    "age-unit": ageInYears,
+    "purchase-price": originalPrice,
+  },
+  "4.4-4": {
+    curve: sqrtRule,
+    domain: sqrtDomain,
+    "boundary-style": boundaryStyle,
+    "shade-side": shadeAbove,
+    "test-x": allowedInput,
+    "test-y": testOutput,
+    "test-value": sqrtTable,
+    "test-satisfies": testPoint,
+    plot: plot,
+  },
+  "4.4-7": {
+    "root-index": parity,
+    "index-evidence": rootEvidence,
+    "center-x": centerInput,
+    "center-y": centerOutput,
+    "point-y": lookup,
+    scale: rootScale,
+    formula: cubeRule,
+    plot: plot,
+  },
+  "4.5-3": {
+    "independent-simplified-terms": reduceRoot,
+    "independent-answer": likeRadicals,
+  },
+  "4.5-5": {
+    setup: triangleArea,
+    "product-1": radProduct,
+    "simplified-1": reduceRoot,
+    "product-2": radProduct,
+    "simplified-2": reduceRoot,
+    "product-3": radProduct,
+    "simplified-3": reduceRoot,
+    "product-4": radProduct,
+    "simplified-4": reduceRoot,
+    "exact-area": halfSum,
+  },
+  "4.6-2": {
+    "independent-cubed": cubeSides,
+    "independent-candidate": solve,
+    "independent-check-left": cubeValue,
+    "independent-check-right": evalRight,
+    "independent-set": solution,
+  },
+  "4.6-5": {
+    "related-function": zeroRule,
+    "cubed-equation": cubeSides,
+    "solved-equation": solve,
+    "exact-solution": fractionSolve,
+    "approximate-solution": roundHundredth,
+    plot: markZero,
+  },
   "4.1-1": {
     "independent-sum": add,
     "independent-negated-g": negate,

@@ -1630,7 +1630,630 @@ const testRight: StepCheck = [
   "The numerator is −1 and the denominator is 3. A negative divided by a positive is negative.",
 ];
 
+const readExponent: StepCheck = [
+  "Current step",
+  "In log₆ 216 = 3, which number becomes the exponent?",
+  "3",
+  "6",
+  "216",
+  "The logarithm gives the exponent needed on the base.",
+  "The power 6³ equals 216. The exponent is 3.",
+];
+const negativeLogExponent: StepCheck = [
+  "IM2 Lesson 10.3",
+  "Which power of 4 equals 1/64?",
+  "4⁻³",
+  "4³",
+  "4⁻²",
+  "Write the denominator as a power first.",
+  "Since 64 = 4³, its reciprocal equals 4⁻³.",
+];
+const rootLogExponent: StepCheck = [
+  "IM2 Lesson 10.4",
+  "What exponent on 16 gives its positive square root?",
+  "1/2",
+  "2",
+  "−2",
+  "A square root undoes the second power.",
+  "The exponent 1/2 gives 16^(1/2) = 4. Squaring 4 returns 16.",
+];
+const toPower: StepCheck = [
+  "Current step",
+  "Which exponential equation is equivalent to log₄ u = v?",
+  "4^v = u",
+  "4^u = v",
+  "v⁴ = u",
+  "Keep 4 as the base. Use the value of the logarithm as the exponent.",
+  "Raise 4 to the exponent v to obtain the positive argument u.",
+];
+const powerBase: StepCheck = [
+  "Current step",
+  "Rewrite 9³ = 729 as a logarithm. Which number remains the base?",
+  "9",
+  "3",
+  "729",
+  "Find the number raised to the power.",
+  "The logarithm asks what exponent on 9 produces 729. Its base is 9.",
+];
+const powerArgument: StepCheck = [
+  "Current step",
+  "When you convert 6⁻² = 1/36 to logarithmic form, what goes inside the logarithm?",
+  "1/36",
+  "−2",
+  "6",
+  "Use the output of the power.",
+  "The output is 1/36. Thus log₆(1/36) = −2.",
+];
+const powerLogValue: StepCheck = [
+  "Current step",
+  "Convert 11² = 121 to a logarithm. What is the value of this logarithm?",
+  "2",
+  "121",
+  "11",
+  "Look for the exponent on 11.",
+  "The exponent on 11 is 2, so log₁₁ 121 = 2.",
+];
+const toLog: StepCheck = [
+  "Current step",
+  "If 8^r = s, which equation gives the same relationship?",
+  "log₈ s = r",
+  "log₈ r = s",
+  "log_s 8 = r",
+  "Keep the base. Put the result of the power inside the logarithm.",
+  "The number r is the exponent that gives s from base 8. Thus log₈ s = r.",
+];
+const composeLogShift: StepCheck = [
+  "IM2 Lesson 8.7",
+  "Start with f. Shift right by 3, multiply all outputs by −2 and shift up by 4. Which rule results?",
+  "−2f(x − 3) + 4",
+  "−2f(x + 3) + 4",
+  "−2[f(x − 3) + 4]",
+  "Apply the input change inside f. Add the final vertical shift last.",
+  "Right by 3 gives f(x − 3). Multiplying by −2 and then adding 4 gives −2f(x − 3) + 4.",
+];
+const signedScale: StepCheck = [
+  "IM2 Lesson 8.7",
+  "In g(x) = −4f(x + 1) + 2, what factor multiplies the original output before the final shift?",
+  "−4",
+  "4",
+  "2",
+  "Keep the sign of the multiplier.",
+  "The multiplier −4 reflects the graph in the x-axis and stretches heights by a factor of 4.",
+];
+const readHorizontal: StepCheck = [
+  "IM2 Lesson 8.7",
+  "How does replacing f(x) with f(x − 7) move the graph?",
+  "Right 7 units",
+  "Left 7 units",
+  "Down 7 units",
+  "Find the input that makes x − 7 equal to 0.",
+  "The old input 0 now occurs at x = 7. Every point moves right 7 units.",
+];
+const readVertical: StepCheck = [
+  "IM2 Lesson 8.7",
+  "In g(x) = 3f(x − 5) − 2, which movement follows the vertical stretch?",
+  "Down 2 units",
+  "Up 2 units",
+  "Left 5 units",
+  "Look at the term added outside the product.",
+  "Subtracting 2 from the output after the stretch moves the graph down 2 units.",
+];
+const transformPoint: StepCheck = [
+  "IM2 Lesson 8.7",
+  "The graph of f contains (4,−1). Which point lies on g(x) = −2f(x − 1) + 3?",
+  "(5,5)",
+  "(3,5)",
+  "(5,1)",
+  "Solve x − 1 = 4. Apply the outside operations to −1.",
+  "The new input is 5. The output is −2(−1) + 3 = 5.",
+];
+const readOrdinate: StepCheck = [
+  "IM1 Lesson 3.1",
+  "A curve passes through (2,−5). What is the output at input 2?",
+  "−5",
+  "2",
+  "5",
+  "Read the second coordinate with its sign.",
+  "The ordered pair has input 2 and output −5.",
+];
+const logAnchor: StepCheck = [
+  "Current step",
+  "If j(x) = log₃ x + k passes through (1,4), find k.",
+  "4",
+  "3",
+  "−4",
+  "Use 3⁰ = 1 to find log₃ 1.",
+  "At x = 1 the logarithm is 0. Thus 0 + k = 4.",
+];
+const verticalRule: StepCheck = [
+  "IM2 Lesson 8.7",
+  "Which rule moves the graph of f down by 6 units?",
+  "f(x) − 6",
+  "f(x − 6)",
+  "f(x) + 6",
+  "Keep each input fixed. Decrease each output.",
+  "Subtract 6 from the value of f to get f(x) − 6.",
+];
+const logFactors: StepCheck = [
+  "Entry skill",
+  "Which product gives the prime factors of 66?",
+  "2 × 3 × 11",
+  "2 × 3 × 7",
+  "3 × 7 × 7",
+  "Divide by 2 first. Factor the remaining number.",
+  "Half of 66 is 33. Since 33 = 3 × 11, the factors are 2, 3 and 11.",
+];
+const expandProduct: StepCheck = [
+  "Current step",
+  "For positive a and b, expand log₅(ab).",
+  "log₅ a + log₅ b",
+  "(log₅ a)(log₅ b)",
+  "log₅ a − log₅ b",
+  "A product of powers with the same base adds their exponents.",
+  "Write a = 5^u and b = 5^v. Then ab = 5^(u + v), so the logarithm is u + v.",
+];
+const logSumValues: StepCheck = [
+  "IM1 Lesson 1.2",
+  "Use log₁₀ 2 ≈ 0.3010 and log₁₀ 7 ≈ 0.8451. Which expression estimates log₁₀ 2 + log₁₀ 7?",
+  "0.3010 + 0.8451",
+  "0.3010 × 0.8451",
+  "2 + 7",
+  "Replace each entire logarithm with its stated value.",
+  "Substitute 0.3010 for the first logarithm and 0.8451 for the second. Keep the addition sign.",
+];
+const sumEstimates: StepCheck = [
+  "Entry skill",
+  "What is 0.6021 + 0.4771 + 0.6990 to four decimal places?",
+  "1.7782",
+  "1.0792",
+  "1.7083",
+  "Line up the decimal points. Include all three terms.",
+  "The first sum is 1.0792. Add 0.6990 to obtain 1.7782.",
+];
+const rewriteBasePower: StepCheck = [
+  "IM1 Lesson 1.1",
+  "Write 216 as a power of 6.",
+  "6³",
+  "6⁶",
+  "6²",
+  "How many factors of 6 give 216?",
+  "The product 6 × 6 × 6 is 216, so the exponent is 3.",
+];
+const expandQuotient: StepCheck = [
+  "Current step",
+  "For positive a and b, expand log₂(a/b).",
+  "log₂ a − log₂ b",
+  "log₂ b − log₂ a",
+  "log₂ a / log₂ b",
+  "The numerator supplies the first logarithm.",
+  "Dividing 2^u by 2^v gives 2^(u − v). Subtract the logarithm of the denominator from that of the numerator.",
+];
+const logDifferenceValues: StepCheck = [
+  "IM3 Lesson 6.1",
+  "For log₅ 5 − log₅ 2, use log₅ 2 ≈ 0.4307. Which estimate has the correct order?",
+  "1 − 0.4307",
+  "5 − 0.4307",
+  "0.4307 − 1",
+  "Find the exponent that gives 5 from base 5.",
+  "Since 5¹ = 5, log₅ 5 = 1. Subtract 0.4307 from 1.",
+];
+const subtractEstimates: StepCheck = [
+  "Entry skill",
+  "Evaluate 2 − 1.6837 to four decimal places.",
+  "0.3163",
+  "0.6837",
+  "−0.3163",
+  "Write 2 as 2.0000 and subtract.",
+  "The difference is positive. Check by adding 0.3163 to 1.6837 to get 2.0000.",
+];
+const expandLogPower: StepCheck = [
+  "Current step",
+  "For u > 0, expand log₇(u³).",
+  "3 log₇ u",
+  "(log₇ u)³",
+  "log₇(3u)",
+  "View u³ as three equal factors.",
+  "Three factors of u give three equal logarithms in a sum. The result is 3 log₇ u.",
+];
+const logMultipleValues: StepCheck = [
+  "IM1 Lesson 1.2",
+  "Use log₂ 7 ≈ 2.8074. What expression estimates 3 log₂ 7?",
+  "3 × 2.8074",
+  "3 + 2.8074",
+  "2.8074³",
+  "Replace the logarithm and keep the multiplier.",
+  "The coefficient 3 multiplies the value of log₂ 7. This gives 3 × 2.8074.",
+];
+const multiplyEstimate: StepCheck = [
+  "Entry skill",
+  "What is 3 × 1.2041 to four decimal places?",
+  "3.6123",
+  "3.6023",
+  "3.6120",
+  "Multiply all four decimal digits before rounding.",
+  "The product 3 × 12041 is 36123. Divide by 10000 to obtain 3.6123.",
+];
+const decadeChange: StepCheck = [
+  "IM2 Lesson 10.2",
+  "Write 10^6.2 divided by 100 as one power of 10.",
+  "10^4.2",
+  "10^8.2",
+  "10^3.1",
+  "Write the divisor as 10².",
+  "Subtract the exponents. The result is 10^(6.2 − 2) = 10^4.2.",
+];
+const commonInverse: StepCheck = [
+  "IM3 Lesson 6.1",
+  "Evaluate log₁₀(10^2.7).",
+  "2.7",
+  "27",
+  "10^2.7",
+  "Which exponent on 10 gives the argument?",
+  "The logarithm returns the exponent 2.7 because the base of the power is 10.",
+];
+const scaleMagnitude: StepCheck = [
+  "Current step",
+  "A sensor uses m = log₁₀ A for A > 0. If A increases by a factor of 10, how does m change?",
+  "It increases by 1.",
+  "It increases by 10.",
+  "It stays fixed.",
+  "Expand log₁₀(10A) as a sum.",
+  "The new reading is log₁₀ 10 + log₁₀ A = 1 + m.",
+];
+const commonKey: StepCheck = [
+  "Current step",
+  "Which calculator expression finds the common logarithm of 0.07?",
+  "log₁₀(0.07)",
+  "10^0.07",
+  "log₁₀(7)",
+  "Use the common base and the entire argument.",
+  "The base is 10. Keep the leading zeros because the argument is 0.07.",
+];
+const smallLogDisplay: StepCheck = [
+  "Current step",
+  "Which calculator result gives log₁₀(0.02) to eight decimal places?",
+  "−1.69897000",
+  "−3.91202301",
+  "1.69897000",
+  "Check the base and the sign. The argument is between 0.01 and 0.1.",
+  "The common logarithm lies between −2 and −1. Use log₁₀ 2 − 2 ≈ 0.30103000 − 2.",
+];
+const naturalEquation: StepCheck = [
+  "Current step",
+  "What natural logarithm equation is equivalent to e^p = 12?",
+  "ln 12 = p",
+  "ln p = 12",
+  "log₁₀ 12 = p",
+  "Use the base e and put the output inside the logarithm.",
+  "The natural logarithm returns the exponent on e. The exponent giving 12 is p.",
+];
+const naturalShift: StepCheck = [
+  "Current step",
+  "If e³ = u + 2, which equation uses the natural logarithm correctly?",
+  "ln(u + 2) = 3",
+  "ln u + 2 = 3",
+  "ln 3 = u + 2",
+  "Keep the entire right side as one argument.",
+  "Apply ln to both sides. Since ln(e³) = 3, the result is ln(u + 2) = 3.",
+];
+const naturalEstimate: StepCheck = [
+  "Current step",
+  "If ln r ≈ 0.61 and the displayed value is rounded, which conversion keeps the stated precision?",
+  "r ≈ e^0.61",
+  "r = e^0.61",
+  "r ≈ 10^0.61",
+  "Use the inverse of ln. Keep the approximation sign.",
+  "The exponential function with base e reverses ln. A rounded exponent gives an estimate of r.",
+];
+const expEstimate: StepCheck = [
+  "IM3 Lesson 5.3",
+  "Evaluate e^0.75 to four decimal places.",
+  "2.1170",
+  "2.1171",
+  "2.7183",
+  "Use the exponential key with base e. Inspect the fifth decimal digit.",
+  "The display gives about 2.1170000166. The fifth decimal digit is 0. Keep the final zero in 2.1170.",
+];
+const oppositeFactors: StepCheck = [
+  "IM2 Lesson 11.6",
+  "Factor t² + 2t − 15 over the integers.",
+  "(t + 5)(t − 3)",
+  "(t − 5)(t + 3)",
+  "(t + 5)(t + 3)",
+  "The constants have opposite signs. Choose the larger absolute value to be positive.",
+  "The constants 5 and −3 multiply to −15 and add to 2.",
+];
+const positiveFactors: StepCheck = [
+  "IM2 Lesson 11.6",
+  "Factor u² + 7u + 10 over the integers.",
+  "(u + 2)(u + 5)",
+  "(u − 2)(u − 5)",
+  "(u + 1)(u + 10)",
+  "Find two positive factors of 10 with sum 7.",
+  "The factors 2 and 5 give the required sum and product.",
+];
+const sharedLcd: StepCheck = [
+  "Current step",
+  "Choose the least common denominator for 1/[(x + 1)(x − 5)] and 1/[(x + 1)(x + 3)].",
+  "(x + 1)(x − 5)(x + 3)",
+  "(x + 1)²(x − 5)(x + 3)",
+  "(x − 5)(x + 3)",
+  "Keep each distinct factor to its highest power in either denominator.",
+  "The factor x + 1 occurs once in each denominator. Use it only once in the least common denominator.",
+];
+const missingBinomial: StepCheck = [
+  "IM1 Lesson 2.6",
+  "For allowed t, write 4/(t − 1) over (t − 1)(t + 6). What is the new numerator?",
+  "4(t + 6)",
+  "4(t − 1)",
+  "4 + (t + 6)",
+  "Find the extra factor in the new denominator.",
+  "Multiply top and bottom by t + 6. The numerator becomes 4(t + 6).",
+];
+const negativeBinomial: StepCheck = [
+  "IM1 Lesson 1.4",
+  "Expand the signed numerator −3(u − 5).",
+  "−3u + 15",
+  "−3u − 15",
+  "3u − 15",
+  "Multiply both terms inside the parentheses by −3.",
+  "The constant term is (−3)(−5) = 15. The other term is −3u.",
+];
+const lcdVariables: StepCheck = [
+  "Current step",
+  "For independent variables r and s, choose the least common denominator of 1/r and 1/s.",
+  "rs",
+  "r + s",
+  "r²s²",
+  "Include both distinct factors with no extra powers.",
+  "The product rs contains one factor of each variable. The sum is not a multiple of either variable.",
+];
+const scaleUnitFraction: StepCheck = [
+  "IM1 Lesson 2.6",
+  "For nonzero a and b, rewrite 1/b with denominator ab. What is the new numerator?",
+  "a",
+  "b",
+  "ab",
+  "Which factor changes b into ab?",
+  "Multiply 1/b by a/a. The result is a/(ab).",
+];
+const physicalLength: StepCheck = [
+  "Current step",
+  "A model uses 1/L, where L is the distance between two distinct points. What is the physical restriction?",
+  "L > 0",
+  "L ≠ 0 only",
+  "L ≥ 0",
+  "Check both the meaning of length and the denominator.",
+  "Lengths cannot be negative. The denominator cannot be zero. Require L > 0.",
+];
+const excludedMultiple: StepCheck = [
+  "IM3 Lesson 7.1",
+  "Which input makes 8/(−3u) undefined?",
+  "0",
+  "−3",
+  "8",
+  "Find when the denominator is zero.",
+  "Divide −3u = 0 by −3 to get u = 0. The numerator does not set the restriction.",
+];
+const excludedShift: StepCheck = [
+  "IM3 Lesson 7.1",
+  "What input must you exclude from 5/(v + 6)?",
+  "−6",
+  "6",
+  "0",
+  "Set the entire denominator equal to zero.",
+  "Subtract 6 from v + 6 = 0. At v = −6 the fraction is undefined.",
+];
+const directModel: StepCheck = [
+  "Current step",
+  "If u varies directly as v, which rule gives the relationship with constant k?",
+  "u = kv",
+  "u = k/v",
+  "u = v + k",
+  "Direct variation has a fixed ratio when v is nonzero.",
+  "The ratio u/v equals k for v ≠ 0. Thus u = kv.",
+];
+const directConstant: StepCheck = [
+  "IM1 Lesson 2.2",
+  "A model gives −18 = 6k. Find k.",
+  "−3",
+  "3",
+  "−1/3",
+  "Divide both sides by the coefficient of k.",
+  "Use k = −18/6 = −3. Multiplying by 6 checks the sign.",
+];
+const directSubstitution: StepCheck = [
+  "IM1 Lesson 1.2",
+  "In u = kv, k = −5/4. Which expression gives u when v = 12?",
+  "(−5/4)(12)",
+  "(−5/4)/12",
+  "12 − 5/4",
+  "Replace each letter with its value. Keep the multiplication.",
+  "The value of k stays fixed. Substitute 12 for v to obtain u = (−5/4)(12).",
+];
+const jointModel: StepCheck = [
+  "Current step",
+  "If w varies jointly as r and s, which equation models the relationship?",
+  "w = krs",
+  "w = k(r + s)",
+  "w = kr/s",
+  "Joint variation uses a product of the inputs.",
+  "Multiply both inputs by each other and then by k. This gives w = krs.",
+];
+const jointConstant: StepCheck = [
+  "IM1 Lesson 2.7",
+  "For y = kab with a and b nonzero, how do you isolate k?",
+  "k = y/(ab)",
+  "k = ya/b",
+  "k = yab",
+  "The coefficient of k is the entire product ab.",
+  "Divide both sides by ab. This gives k = y/(ab).",
+];
+const jointSubstitution: StepCheck = [
+  "IM1 Lesson 1.2",
+  "For u = kvw and k = −3, which expression gives u at v = 2 and w = −5?",
+  "(−3)(2)(−5)",
+  "(−3)(2 − 5)",
+  "(−3)(2)/(−5)",
+  "Use one factor for each input with its sign.",
+  "Keep k as −3. Substitute 2 and −5 for the other factors to get (−3)(2)(−5).",
+];
+const twoNegatives: StepCheck = [
+  "Entry skill",
+  "Evaluate (−4)(−3)(5).",
+  "60",
+  "−60",
+  "12",
+  "Determine the sign of the first product. Then include the last factor.",
+  "The first two factors give 12. Multiply by 5 to obtain 60.",
+];
+const inverseModel: StepCheck = [
+  "Current step",
+  "If a varies inversely as b, what stays constant as the nonzero inputs change?",
+  "The product ab",
+  "The ratio a/b",
+  "The sum a + b",
+  "In an inverse relationship, doubling the input halves the output.",
+  "From a = k/b, multiply by b to get ab = k.",
+];
+const inverseConstant: StepCheck = [
+  "IM1 Lesson 1.2",
+  "Given k = rs, find k at r = −8 and s = 9.",
+  "−72",
+  "72",
+  "−8/9",
+  "Multiply the signed values.",
+  "The factors have opposite signs, so (−8)(9) = −72.",
+];
+const inverseSubstitution: StepCheck = [
+  "IM1 Lesson 1.2",
+  "For b = k/c with k = −40, which expression gives b when c = −8?",
+  "(−40)/(−8)",
+  "(−8)/(−40)",
+  "(−40)(−8)",
+  "Keep the new input in the denominator.",
+  "Replace k with −40 and c with −8. The ratio is (−40)/(−8).",
+];
+const divideSigns: StepCheck = [
+  "Entry skill",
+  "Evaluate (−84)/(−7).",
+  "12",
+  "−12",
+  "1/12",
+  "Compare the signs before dividing the magnitudes.",
+  "Two negative numbers have a positive quotient. Divide 84 by 7 to get 12.",
+];
+const combinedModel: StepCheck = [
+  "Current step",
+  "If m varies directly as n and inversely as p, which model works?",
+  "m = kn/p",
+  "m = kp/n",
+  "m = knp",
+  "Put the direct factor above and the inverse factor below the fraction bar.",
+  "Multiply n by k and divide by p. For fixed k and n, doubling p halves m.",
+];
+const combinedConstant: StepCheck = [
+  "IM1 Lesson 2.7",
+  "Solve h = ka/b for k when a and b are nonzero.",
+  "k = hb/a",
+  "k = ha/b",
+  "k = h/(ab)",
+  "Clear the denominator before isolating k.",
+  "Multiply by b to obtain hb = ka. Divide by a to get k = hb/a.",
+];
+const combinedTarget: StepCheck = [
+  "IM1 Lesson 1.2",
+  "In a = kb/c, use k = 3/5, a = 9 and b = −10. Which equation determines c?",
+  "9 = −6/c",
+  "9 = −6c",
+  "−10 = (3/5)(9)/c",
+  "Leave the unknown c in the denominator.",
+  "Substitute a and b in their original positions. The numerator is (3/5)(−10) = −6.",
+];
+const combinedSolve: StepCheck = [
+  "IM1 Lesson 2.6",
+  "Solve 4 = −28/t with t ≠ 0.",
+  "−7",
+  "7",
+  "−1/7",
+  "Multiply both sides by t.",
+  "From 4t = −28, divide by 4 to get t = −7.",
+];
+const inverseSquareModel: StepCheck = [
+  "Current step",
+  "A signal varies jointly as A and B and inversely as the square of distance r. Which rule models its strength S?",
+  "S = kAB/r²",
+  "S = kAB/r",
+  "S = k(A + B)/r²",
+  "Multiply the direct factors and square only the inverse factor.",
+  "Use the product AB in the numerator and the square r² in the denominator.",
+];
+const inverseSquareConstant: StepCheck = [
+  "IM1 Lesson 2.7",
+  "For S = kAB/r² with positive inputs, how do you find k?",
+  "k = Sr²/(AB)",
+  "k = SAB/r²",
+  "k = Sr/(AB)",
+  "Multiply by the squared distance before dividing by the product.",
+  "The equation becomes Sr² = kAB. Divide by AB to isolate k.",
+];
+const inverseSquareEstimate: StepCheck = [
+  "IM1 Lesson 1.2",
+  "Use the rounded value k = 0.03 in S = kAB/r². Find S to two decimal places for A = 80, B = 50 and r = 7.",
+  "2.45",
+  "17.14",
+  "2.44",
+  "Square 7 before dividing. Round only the final quotient.",
+  "Compute 0.03 × 80 × 50 = 120. Then 120/49 ≈ 2.44898, which rounds to 2.45.",
+];
+const samePointDistance: StepCheck = [
+  "IM1 Lesson 10.4",
+  "What is the distance from (6,−2) to itself?",
+  "0",
+  "4",
+  "8",
+  "Subtract corresponding coordinates.",
+  "Both coordinate differences are zero. The distance is √(0² + 0²) = 0.",
+];
+const zeroSquareDenominator: StepCheck = [
+  "IM3 Lesson 7.1",
+  "Why does 15/r² fail at r = 0?",
+  "It divides by zero.",
+  "The numerator becomes zero.",
+  "It gives a negative value.",
+  "Evaluate the denominator at the proposed input.",
+  "At r = 0 the denominator is 0² = 0. No real number multiplied by 0 gives 15.",
+];
+
 export const laterChecks: Record<string, Record<string, StepCheck>> = {
+  "6.1-1": {
+    "independent-4-base": logBase,
+    "independent-4-argument": logArgument,
+    "independent-4-exponent": readExponent,
+    "independent-4-equation": toPower,
+    "independent-3-base": logBase,
+    "independent-3-argument": logArgument,
+    "independent-3-exponent": negativeLogExponent,
+    "independent-3-equation": toPower,
+    "independent-check-base": logBase,
+    "independent-check-argument": logArgument,
+    "independent-check-exponent": rootLogExponent,
+    "independent-check-equation": toPower,
+  },
+  "6.1-2": {
+    "independent-11-base": powerBase,
+    "independent-11-argument": powerArgument,
+    "independent-11-exponent": powerLogValue,
+    "independent-11-equation": toLog,
+    "independent-9-base": powerBase,
+    "independent-9-argument": powerArgument,
+    "independent-9-exponent": negativeLogExponent,
+    "independent-9-equation": toLog,
+    "independent-42-base": powerBase,
+    "independent-42-argument": powerArgument,
+    "independent-42-exponent": rootLogExponent,
+    "independent-42-equation": toLog,
+  },
   "6.1-3": {
     "independent-17-base": logBase,
     "independent-17-argument": logArgument,
@@ -1654,6 +2277,15 @@ export const laterChecks: Record<string, Record<string, StepCheck>> = {
     "second-right": logBigRight,
     plot: logPlot,
   },
+  "6.1-6": {
+    rule: composeLogShift,
+    scale: signedScale,
+    horizontal: readHorizontal,
+    vertical: readVertical,
+    asymptote: shiftBoundary,
+    domain: shiftDomain,
+    plot: transformPoint,
+  },
   "6.1-7": {
     "f-rule": shiftRule,
     "g-base": readBase,
@@ -1667,6 +2299,11 @@ export const laterChecks: Record<string, Record<string, StepCheck>> = {
     "f-right": logBigRight,
     "g-right": logBigRight,
     plot: logPlot,
+  },
+  "6.1-8": {
+    "independent-36-ordinate": readOrdinate,
+    "independent-36-k": logAnchor,
+    "independent-36-rule": verticalRule,
   },
   "6.2-1": {
     "independent-3-exponential": logExponential,
@@ -1684,6 +2321,35 @@ export const laterChecks: Record<string, Record<string, StepCheck>> = {
     "independent-12-left-large": quadraticValue,
     "independent-12-right-large": linearValue,
     "independent-12-valid": validLog,
+  },
+  "6.2-3": {
+    "independent-13-factorization": logFactors,
+    "independent-13-expand": expandProduct,
+    "independent-13-substitute": logSumValues,
+    "independent-13-approximation": sumEstimates,
+  },
+  "6.2-4": {
+    "independent-16-rewrite": rewriteBasePower,
+    "independent-16-quotient-property": expandQuotient,
+    "independent-16-substitute": logDifferenceValues,
+    "independent-16-approximation": subtractEstimates,
+  },
+  "6.2-5": {
+    "independent-23-power": rewriteBasePower,
+    "independent-23-expand": expandLogPower,
+    "independent-23-substitute": logMultipleValues,
+    "independent-23-approximation": multiplyEstimate,
+  },
+  "6.2-6": {
+    "independent-26-original-amplitude": commonLog,
+    "independent-26-new-amplitude": decadeChange,
+    "independent-26-log": commonInverse,
+    "independent-26-magnitude": scaleMagnitude,
+  },
+  "6.3-1": {
+    "independent-6-rule": commonKey,
+    "independent-6-calculator": smallLogDisplay,
+    "independent-6-rounded": roundNegative,
   },
   "6.3-2": {
     isolate: invert,
@@ -1724,6 +2390,16 @@ export const laterChecks: Record<string, Record<string, StepCheck>> = {
     "independent-28-y-coordinate": intersectY,
     "independent-28-calendar-year": calendar,
     plot: curveIntersection,
+  },
+  "6.4-1": {
+    "independent-8-natural-log": naturalEquation,
+    "independent-7-natural-log": naturalShift,
+    "independent-7-domain": shiftDomain,
+  },
+  "6.4-2": {
+    "independent-15-exponential": logExponential,
+    "independent-16-exponential": naturalEstimate,
+    "independent-16-approximation": expEstimate,
   },
   "6.4-3": {
     "independent-25-power": lnPower,
@@ -1848,6 +2524,23 @@ export const laterChecks: Record<string, Record<string, StepCheck>> = {
     "independent-25-factored-numerator": commonFactor,
     "independent-25-domain": variables,
   },
+  "7.2-2": {
+    "independent-12-factor-first": oppositeFactors,
+    "independent-12-factor-second": positiveFactors,
+    "independent-12-lcd": sharedLcd,
+    "independent-12-first": missingBinomial,
+    "independent-12-second": negativeBinomial,
+    "independent-12-result": combineTerms,
+    "independent-12-domain": nonzero,
+  },
+  "7.2-3": {
+    "independent-36-lcd": lcdVariables,
+    "independent-36-first": scaleUnitFraction,
+    "independent-36-second": scaleUnitFraction,
+    "independent-36-result": addFractions,
+    "independent-36-domain-p": physicalLength,
+    "independent-36-domain-q": physicalLength,
+  },
   "7.2-4": {
     "independent-check-top-lcd": monomialLcd,
     "independent-check-top-first-cleared": clearFactor,
@@ -1873,6 +2566,11 @@ export const laterChecks: Record<string, Record<string, StepCheck>> = {
     "independent-18-denominator-restrictions": nonzero,
     "independent-18-divisor-restriction": divisor,
     "independent-18-final-quotient": quotient,
+  },
+  "7.3-1": {
+    "independent-4-excluded": excludedMultiple,
+    "independent-3-excluded": excludedShift,
+    "independent-6-excluded": excludeLinear,
   },
   "7.3-5": {
     "independent-22-h": horizontalShift,
@@ -1925,6 +2623,39 @@ export const laterChecks: Record<string, Record<string, StepCheck>> = {
     "independent-14-table-3": rationalValue,
     "independent-14-table-4": rationalValue,
     plot: rationalPoint,
+  },
+  "7.5-1": {
+    "independent-2-model": directModel,
+    "independent-2-coefficient": directConstant,
+    "independent-2-substitution": directSubstitution,
+    "independent-2-result": linearValue,
+  },
+  "7.5-2": {
+    "independent-12-model": jointModel,
+    "independent-12-coefficient": jointConstant,
+    "independent-12-substitution": jointSubstitution,
+    "independent-12-result": twoNegatives,
+  },
+  "7.5-3": {
+    "independent-15-model": inverseModel,
+    "independent-15-coefficient": inverseConstant,
+    "independent-15-substitution": inverseSubstitution,
+    "independent-15-result": divideSigns,
+  },
+  "7.5-4": {
+    "independent-20-model": combinedModel,
+    "independent-20-constant": combinedConstant,
+    "independent-20-target-equation": combinedTarget,
+    "independent-20-result": combinedSolve,
+  },
+  "7.5-5": {
+    "independent-69-model": inverseSquareModel,
+    "independent-69-constant": inverseSquareConstant,
+    "independent-69-birmingham": inverseSquareEstimate,
+    "independent-69-indianapolis": inverseSquareEstimate,
+    "independent-69-san-francisco": inverseSquareEstimate,
+    "independent-69-same-city-distance": samePointDistance,
+    "independent-69-same-city": zeroSquareDenominator,
   },
   "7.6-1": {
     "independent-4-restrictions": nonzero,

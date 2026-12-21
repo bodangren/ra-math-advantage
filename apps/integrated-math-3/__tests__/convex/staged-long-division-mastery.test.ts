@@ -345,6 +345,33 @@ describe("isolated staged long-division evidence", () => {
     expect(setup.rows("student_competency")).toEqual([]);
   });
 
+  it("checks feasible times separately after a lost reply without awarding a held skill", async () => {
+    const setup = fixture();
+    setup.rows("activities")[0].stableActivityId = "math.im3.lesson.1.6.example-1.independent";
+    const response = {
+      "target-equation": "-16t^2+64t-48=0",
+      discriminant: "1024",
+      "negated-b": "-64",
+      denominator: "-32",
+      "time-1": "1",
+      "time-2": "3",
+      "earliest-time": "0",
+      "feasible-count": "1",
+    };
+    const result = await (await POST(submissionRequest(response))).json();
+    expect(result.receipt.score).toBe(7);
+    expect(result.receipt.writtenReview).toMatchObject({
+      partId: "feasible-count",
+      check: { source: "IM1 Lesson 3.2", answer: "Both times" },
+    });
+    expect(result.receipt.writtenReview.otherChecks).toBeUndefined();
+    expect(await (await POST(submissionRequest(response))).json()).toEqual(result);
+    expect((await (await GET(receiptRequest())).json()).receipt).toEqual(result.receipt);
+    expect(setup.rows("activity_submissions")).toHaveLength(1);
+    expect(setup.scheduled).toHaveLength(1);
+    expect(setup.rows("student_competency")).toEqual([]);
+  });
+
   for (const [lesson, examples] of [
     ["7.5", lesson75Examples],
     ["9.1", lesson91Examples],
@@ -497,6 +524,16 @@ describe("isolated staged long-division evidence", () => {
     };
     const result = await (await POST(submissionRequest(response))).json();
     expect(result.receipt.writtenReview?.step).toBe("Table outputs");
+    expect(await (await POST(submissionRequest(response))).json()).toEqual(result);
+    for (const key of ["inputs", "table", "plot"] as const) {
+      const reordered = [...response[key]];
+      [reordered[0], reordered[1]] = [reordered[1], reordered[0]];
+      const changed = await POST(submissionRequest({ ...response, [key]: reordered }));
+      expect(changed.status, key).toBe(409);
+    }
+    expect(setup.rows("activity_submissions")).toHaveLength(1);
+    expect(setup.scheduled).toHaveLength(1);
+    expect((await (await GET(receiptRequest())).json()).receipt).toEqual(result.receipt);
     const stored = setup.rows("activity_submissions")[0]
       .submissionData as PracticeSubmissionEnvelope;
     for (const [id, rawAnswer] of [
@@ -619,6 +656,8 @@ describe("isolated staged long-division evidence", () => {
           expect(result.receipt.review).toBe(review);
           if (review) expect(reviewChecks[review as keyof typeof reviewChecks]).toBeTruthy();
           expect((await (await GET(receiptRequest())).json()).receipt).toEqual(result.receipt);
+          expect(await (await POST(submissionRequest(response))).json()).toEqual(result);
+          expect(setup.scheduled).toHaveLength(1);
           expect(setup.rows("activity_submissions")).toHaveLength(1);
           expect(setup.rows("student_competency")).toEqual([]);
         },
@@ -775,7 +814,13 @@ describe("isolated staged long-division evidence", () => {
       expect(result.success).toBe(true);
       expect(result.receipt.score).toBe(0);
       expect(result.receipt.review).toBeUndefined();
-      expect(result.receipt.writtenReview).toBeUndefined();
+      expect(result.receipt.writtenReview).toMatchObject({
+        partId: fields[0].id,
+        step: fields[0].label,
+        check: { prompt: expect.stringMatching(/\S/) },
+      });
+      expect(Object.hasOwn(credit.assigned, "1.5-" + number)).toBe(false);
+      expect(setup.rows("student_competency")).toEqual([]);
     },
   );
 

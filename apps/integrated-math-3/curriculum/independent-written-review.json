@@ -1096,5 +1096,443 @@
     "The 9 km leg points north and is adjacent to the angle. The west leg is opposite. Use tan θ = 5/9.",
     "A walker goes 7 km east and 12 km south. Sketch the direct route. Give its direction from south to the nearest tenth of a degree.",
     "Check that the angle starts at the south ray. The east leg is opposite. Compute arctan(7/12) ≈ 30.3°. The direction is 30.3° east of south."
+  ],
+  "1.1-3": [
+    "A ticket costs $12. An increase of $1 lowers demand by 3 tickets from 100. Write the revenue after n increases.",
+    "Multiply the price 12 + n by the count 100 − 3n. Revenue is (12 + n)(100 − 3n) dollars.",
+    "A theater sells 180 seats at $10. Each $2 increase costs 10 sales. Use a continuous model with nonnegative increases. Find the price, sales and revenue rules, maximum, domain and range.",
+    "For x increases, price is 10 + 2x and sales are 180 − 10x. R = −20x² + 260x + 1800 = 2645 − 20(x − 6.5)². The peak is $2645 at x = 6.5 and price $23. Sales require 0 ≤ x ≤ 18. Revenue ranges from $0 to $2645. Whole increases would require a separate comparison."
+  ],
+  "1.1-6": [
+    "An annual total falls from 90 to 75 tonnes over 5 years. What is the signed average rate?",
+    "The change is 75 − 90 = −15 tonnes. Divide by 5 years to get −3 tonnes per year.",
+    "A graph shows about 50 thousand visits in 2016 and 35 thousand in 2022. Estimate the average rate. Then use the exact totals 49,200 and 34,800 to verify the estimate. Interpret the result.",
+    "The graph gives about −15/6 = −2.5 thousand visits per year. The exact rate is (34,800 − 49,200)/(2022 − 2016) = −2400 visits per year. Visits fell by 2400 per year on average from 2016 through 2022."
+  ],
+  "1.2-4": [
+    "A continuous function changes sign between 0.73 and 0.74. Which extra input helps decide the nearer hundredth for its only zero there?",
+    "The midpoint is 0.735. Compare its output sign with each endpoint. If its output is zero, the root is exactly halfway.",
+    "Use sign changes for f(x) = x² − 3. Give integer and hundredth brackets for both zeros. Test the half steps and round both zeros to the nearest hundredth.",
+    "f(±1) = −2 and f(±2) = 1. The roots lie in (−2,−1) and (1,2). At ±1.73 the value is −0.0071. At ±1.74 it is 0.0276. At ±1.735 it is 0.010225. The magnitudes lie between 1.73 and 1.735, giving −1.73 and 1.73."
+  ],
+  "1.2-5": [
+    "A ball has heights of 9 ft and −4 ft at 2 s and 3 s in a continuous model. Where should a calculator search for impact?",
+    "Set height to zero. The opposite signs bracket impact between 2 s and 3 s.",
+    "A ball starts 8 ft above ground at upward speed 32 ft/s. Use h(t) = −16t² + vt + c. Write the model. Graph it, bracket both zeros and estimate each to the nearest tenth. Interpret impact.",
+    "h = −16t² + 32t + 8. At −1, 0, 2 and 3 seconds the heights are −40, 8, 8 and −40 ft. The zeros in (−1,0) and (2,3) are 1 ± √1.5, about −0.2 and 2.2 s. Only 2.2 s is after launch."
+  ],
+  "1.3-2": [
+    "Why does (i√5)(i√7) have a negative sign?",
+    "The factor i² is −1. The product is −√35.",
+    "Simplify √(−12) times √(−45). Give each principal root first. Show the imaginary factor and simplify the final radical.",
+    "The factors are 2i√3 and 3i√5. Their product is 6i²√15 = −6√15. The radicand 15 is square-free."
+  ],
+  "1.3-4": [
+    "If a + bi = −2 + 7i for real a and b, what are the two matching values?",
+    "Compare the real and imaginary parts separately. Then a = −2 and b = 7.",
+    "For real u and v solve 4 − u + (2v + 1)i = −1 + 8i. State both matching equations. Verify the pair.",
+    "The real parts give 4 − u = −1, so u = 5. The imaginary coefficients give 2v + 1 = 8, so v = 7/2. Substitution gives −1 + 8i."
+  ],
+  "1.3-5": [
+    "Write the additive inverse of 7 − 3i and check it.",
+    "Use −7 + 3i. The real terms and imaginary terms both sum to zero.",
+    "For z = −4 + 5i and w = 3 − 6i, find z + w and z − w. Show the two signed terms of −w. Verify the difference.",
+    "The sum is −1 − i. Since −w = −3 + 6i, the difference is −7 + 11i. Adding 3 − 6i to the difference gives −4 + 5i."
+  ],
+  "1.3-6": [
+    "Simplify 6 + 2i − 3i − 4i². Which terms become real?",
+    "The last term equals 4. The real terms give 10. The imaginary terms give −i, so the result is 10 − i.",
+    "Multiply (3 + 2i)(2 − 5i). Then find voltage V = IZ for current I = 1 − 3j amperes and impedance Z = 4 + 2j ohms. Show the four products each time. Both imaginary units square to −1.",
+    "The first product is 6 − 15i + 4i − 10i² = 16 − 11i. Voltage is 4 + 2j − 12j − 6j² = 10 − 10j volts. Replace each square before adding real terms."
+  ],
+  "1.3-7": [
+    "Find the conjugate of 3 + i. What is their product?",
+    "The conjugate is 3 − i. Their product is 9 − i² = 10.",
+    "Write 6i/(2 + i) in a + bi form. Identify the conjugate. Give the numerator and denominator before reducing. Check by multiplication.",
+    "Multiply both parts by 2 − i. The numerator becomes 12i − 6i² = 6 + 12i. The denominator is 4 − i² = 5. The quotient is 6/5 + (12/5)i. Multiplying by 2 + i gives 6i."
+  ],
+  "1.4-3": [
+    "Convert 15 miles per hour to feet per second. Use 5280 ft per mile and 3600 s per hour.",
+    "15 × 5280/3600 = 22 ft/s.",
+    "A cart starts at 15 miles per hour. Its acceleration is 4 ft/s². Use d = vt + at²/2 to find when it travels 120 ft. Convert units, factor the equation, give both roots and interpret.",
+    "Use 22 ft/s. Then 120 = 22t + 2t², so 2t² + 22t − 120 = 2(t + 15)(t − 4) = 0. The candidate times are −15 and 4 s. Only 4 s is elapsed time. Check 88 + 32 = 120 ft."
+  ],
+  "1.5-6": [
+    "What is the total surface area of a cube of edge 5 cm? Explain the factor.",
+    "Six faces each have area 25 cm², so the surface area is 150 cm².",
+    "After each edge of a cube is shortened by 3 cm, its area is 384 cm². Model the area. Solve both branches. Check the original length and the reduced area.",
+    "With original length s > 3, solve 6(s − 3)² = 384. Then (s − 3)² = 64 and s = 3 ± 8. Reject −5 cm. The original length is 11 cm. The new length is 8 cm and 6 × 8² = 384 cm²."
+  ],
+  "1.5-9": [
+    "In 3(x² + 8x), what is the net change if you add 16 inside the parentheses?",
+    "The change is 3 × 16 = 48. Subtract 48 outside to preserve the value.",
+    "Rewrite y = −2x² + 12x − 5 in vertex form. Show the term added inside and the adjustment outside. Verify the constant by expansion.",
+    "Start with −2(x² − 6x) − 5. Add 9 inside and 18 outside. Then y = −2(x − 3)² + 13. The constant is −18 + 13 = −5."
+  ],
+  "1.5-11": [
+    "The axis of a height model is t = 5 s. Find the time paired with t = 1 s at the same height.",
+    "The first time is 4 s before the peak. Its partner is 4 s after the peak, at 9 s.",
+    "A flare starts 9 ft high and rises at 96 ft/s initially. Use h = −16t² + vt + c. Give standard and vertex forms, the square term and axis. When does it repeat its height at t = 2 s? Give the peak.",
+    "h = −16t² + 96t + 9. Add 9 inside −16(t² − 6t) and 144 outside. Then h = −16(t − 3)² + 153. The axis is t = 3. The height at 2 s repeats at 4 s. The peak is 153 ft at 3 s."
+  ],
+  "1.6-1": [
+    "A ball is in the air from 0 to 5 seconds. A height calculation gives −1 and 4 seconds. How many values describe the flight? Why?",
+    "Check each time in [0,5]. Only 4 seconds fits. The other solution precedes the launch.",
+    "For t ≥ 0, h = −16t² + 48t + 80 feet. Use the Quadratic Formula to find when h = 16. Give the equation, discriminant, numerator terms, denominator, candidates and feasible count.",
+    "Set −16t² + 48t + 64 = 0. The discriminant is 48² − 4(−16)(64) = 6400. Thus t = (−48 ± 80)/(−32) gives −1 or 4 s. Time starts at 0. Only 4 s is feasible. Check h(4) = −256 + 192 + 80 = 16 ft."
+  ],
+  "1.6-5": [
+    "If b² is less than 4ac, what sign does b² − 4ac have? What does that imply for real roots?",
+    "The difference is negative. No real number squares to that value, so there are no real roots.",
+    "Classify the roots of 3x² + 2x + 6 = 0. Give the discriminant, its sign, the number of distinct real roots and the type of pair. Explain each conclusion.",
+    "D = 2² − 4(3)(6) = −68. Its sign is negative, so there are zero real roots. The formula gives (−1 ± i√17)/3, two nonreal conjugates."
+  ],
+  "1.7-5": [
+    "If an area rule permits −9 ≤ x ≤ 5 but the design requires x > 0, what values can you use?",
+    "Keep only the overlap, 0 < x ≤ 5. Zero is excluded. Five is allowed.",
+    "A 3 m by 5 m rectangle gains the same positive length x on both dimensions. Its area cannot exceed 48 m². Factor the inequality. Test all regions. Draw the algebraic and feasible intervals. Give the greatest increase.",
+    "(x + 3)(x + 5) ≤ 48 gives x² + 8x − 33 = (x + 11)(x − 3) ≤ 0. The signs from left to right are +, −, +. Mark −11 and 3 closed and shade between. Require x > 0. The feasible interval is (0,3], so the maximum is 3 m. The area then is 6 × 8 = 48 m²."
+  ],
+  "1.8-4": [
+    "Revenue in thousands of dollars is R = 25 − (p − 4)². Can it meet a target of $27,000?",
+    "The maximum is $25,000 at p = 4. The line R = 27 lies above the whole graph.",
+    "A shop models revenue in thousands of dollars by R = −2p² + 24p. Price p is in dollars. Graph the model for 0 ≤ p ≤ 12 and a target of $75,000. Find the maximum, its price, the difference and all intersections.",
+    "R = 72 − 2(p − 6)². Plot the zeros at 0 and 12 and the peak (6,72). Draw R = 75 above the peak. No price reaches the target. The maximum is $72,000 at $6. The shortfall is $3000 and there are no intersections."
+  ],
+  "2.1-5": [
+    "A curve touches the horizontal axis at −5 and crosses at 2. These are its only contacts. Mark the zeros as points.",
+    "At each contact the output is zero. Mark (−5,0) and (2,0). Count the touch once.",
+    "Graph y = (x + 3)(x − 1)²(x − 4) with technology. Mark every x-intercept. Count distinct real zeros. Explain what happens at x = 1.",
+    "Check where each factor vanishes. The intercepts are (−3,0), (1,0) and (4,0). There are three distinct zeros. The squared factor has even multiplicity, so the curve touches the axis at 1 and turns back."
+  ],
+  "2.2-4": [
+    "Two models for the same data give R² values of 0.91 and 0.98. Which is closer to 1? Does this guarantee a correct forecast?",
+    "The gaps from 1 are 0.09 and 0.02. The second gives the closer fit on these observations. The pattern can change outside the data.",
+    "At hours 0 through 6 the vehicle counts are 101, 37, 23, 23, 25, 41 and 107. Plot the pairs. Use technology to fit polynomials of degrees 1 through 4. Choose by R² closest to 1. Estimate the count for hour 7 and explain a limit.",
+    "Plot the seven counts against hours 0 to 6. The degree 4 model P(t) = 20 + t + (t − 3)⁴ fits every point, so R² = 1. No lower degree fits all seven. P(7) = 27 + 256 = 283 vehicles. This forecast extends beyond the observed times."
+  ],
+  "2.3-2": [
+    "Which terms combine in 5t² + 4t − 2t² + 9? Simplify.",
+    "The terms with t² combine to give 3t². The result is 3t² + 4t + 9.",
+    "Add (4r³ − 2r + 5) + (−r³ + 7r² + 6r − 8). Show how to align like powers. Check at r = 1.",
+    "Use 0r² in the first row. Adding coefficients gives (4 − 1)r³ + (0 + 7)r² + (−2 + 6)r + 5 − 8 = 3r³ + 7r² + 4r − 3. At 1 both forms give 7 + 4 = 11."
+  ],
+  "2.3-3": [
+    "Write the additive inverse of −3x² + 6x − 4. How can you check it?",
+    "Reverse all three signs to get 3x² − 6x + 4. Adding the expressions gives zero.",
+    "Subtract (2k³ − k² − 5) − (−4k³ + 7k − 8). Write the addition step. Verify by adding the subtracted polynomial back.",
+    "Add 4k³ − 7k + 8 to the first polynomial. The difference is 6k³ − k² − 7k + 3. Adding −4k³ + 7k − 8 gives 2k³ − k² − 5."
+  ],
+  "2.3-4": [
+    "What power and sign result from (−2u²)(−5u³)?",
+    "The coefficient is positive 10. Add the exponents to get 10u⁵.",
+    "Expand −4p²q(3p − 2q² + 5). Check the signs and powers by showing the three products.",
+    "The products are −12p³q, 8p²q³ and −20p²q. The sum is −12p³q + 8p²q³ − 20p²q. Only the negative middle term gives a positive product."
+  ],
+  "2.3-5": [
+    "Expand (2z − w)(2z + w). Why is there no term in zw?",
+    "The cross terms 2zw and −2zw cancel. The result is 4z² − w².",
+    "Multiply (a + 2b)(3a − b)(a − 2b). Show which two factors you multiply first and expand the final product.",
+    "Pair a + 2b with a − 2b. The product is a² − 4b². Distribute 3a − b to get 3a³ − a²b − 12ab² + 4b³."
+  ],
+  "2.3-7": [
+    "A box has volume 8x³ + 4x. A second box has half that volume. A third has one fourth of the second. Express the third volume in terms of x.",
+    "Multiply by (1/2)(1/4) = 1/8. The third volume is x³ + x/2.",
+    "Stack three rectangular boxes. The bottom dimensions in cm are x + 1, x − 2 and 6x. The middle volume is half the bottom volume. The top volume is one third of the middle volume. Give the domain, expand each volume and add. Check the total at x = 3.",
+    "Positive lengths require x > 2. The bottom is 6x(x + 1)(x − 2) = 6x³ − 6x² − 12x. The middle is 3x³ − 3x² − 6x. The top is x³ − x² − 2x. The total is 10x³ − 10x² − 20x. At 3 this gives 72 + 36 + 12 = 120 cm³."
+  ],
+  "2.4-1": [
+    "For u ≠ 0, simplify −10u⁴v/(4u³). What happens to v?",
+    "Divide −10 by 4. Subtract the powers of u. The v stays in the numerator. The answer is −5uv/2.",
+    "Divide (12x²y³ − 6x³y + 5x⁵) by 4x². Show each quotient, simplify and state the excluded input. Check by multiplication.",
+    "For x ≠ 0, divide each term to obtain 3y³ − 3xy/2 + 5x³/4. Multiplication by 4x² gives 12x²y³, −6x³y and 5x⁵. The original divisor still excludes x = 0."
+  ],
+  "2.5-2": [
+    "Three tosses of a fair coin are independent. Which term of (H + T)³ counts exactly two heads? Find the probability.",
+    "Choose one tail position in three ways. The term is 3H²T. The probability is 3/2³ = 3/8.",
+    "A fair coin is tossed five times independently. Build and expand a binomial to count exactly three heads. Give the favorable and total counts, reduced probability, exact percent and nearest whole percent.",
+    "Use (H + T)⁵ = H⁵ + 5H⁴T + 10H³T² + 10H²T³ + 5HT⁴ + T⁵. The H³T² coefficient gives 10 favorable outcomes among 2⁵ = 32. The probability is 10/32 = 5/16 = 31.25%, or about 31%."
+  ],
+  "3.2-1": [
+    "Take out the greatest common factor of 2t⁴ − 16t. Which cubes remain?",
+    "Both terms contain 2t. The result is 2t(t³ − 8) = 2t(t³ − 2³).",
+    "Factor 27a⁵b − 8a²b⁴ and 2u⁴ + 54uv³ completely over the integers. Show the cube bases after each common factor.",
+    "The first expression is a²b[(3a)³ − (2b)³] = a²b(3a − 2b)(9a² + 6ab + 4b²). The second is 2u[u³ + (3v)³] = 2u(u + 3v)(u² − 3uv + 9v²)."
+  ],
+  "3.2-2": [
+    "Factor ax² − ay² + bx² − by² by grouping terms that contain the same square.",
+    "Group x²(a + b) − y²(a + b). The common factor gives (a + b)(x² − y²) = (a + b)(x − y)(x + y).",
+    "Factor 2pr² − 5qs² + 5qr² − 2ps² − tr² + ts² completely. Show both groups and the common trinomial.",
+    "Group r²(2p + 5q − t) − s²(2p + 5q − t). Factor out the trinomial to get (2p + 5q − t)(r² − s²). The result is (2p + 5q − t)(r − s)(r + s)."
+  ],
+  "3.2-3": [
+    "Write y⁶ − 1 as a product of two cubics. Which identity applies?",
+    "Use the difference of squares. Since y⁶ = (y³)², the product is (y³ − 1)(y³ + 1).",
+    "Factor z⁶ − 729 completely over the integers. Show the two cubic factors before you factor each one.",
+    "Use 729 = 27² to get (z³ − 27)(z³ + 27). Since 27 = 3³, the result is (z − 3)(z² + 3z + 9)(z + 3)(z² − 3z + 9)."
+  ],
+  "3.2-6": [
+    "If u = x⁴, which powers of x give the terms u and u²?",
+    "The terms are x⁴ and x⁸ because squaring x⁴ doubles its exponent.",
+    "Decide whether each expression is quadratic in a positive integer power of t. Use 4t¹⁰ + 3t⁵ − 7 and 2t⁹ − 5t⁴ + 6. Show the substitution or the exponent mismatch.",
+    "For the first, use u = t⁵. Since 2 · 5 = 10, the result is 4u² + 3u − 7. For the second, the middle power requires u = t⁴. Twice 4 is 8, but the largest exponent is 9. No such substitution works."
+  ],
+  "3.3-1": [
+    "Expand (a + b)(a − b) and identify the terms that cancel.",
+    "The expansion is a² − ab + ab − b². The two mixed terms add to zero. The result is a² − b².",
+    "Prove (2m − n)(4m² + 2mn + n²) = 8m³ − n³. Show each partial product and both cancellations. Explain why the identity holds for all real m and n.",
+    "The products are 8m³ + 4m²n + 2mn² and −4m²n − 2mn² − n³. The terms 4m²n and −4m²n cancel. The terms 2mn² and −2mn² also cancel. This leaves 8m³ − n³. Distribution and addition hold for every real m and n."
+  ],
+  "3.5-2": [
+    "Use Descartes’ Rule to list the possible positive root counts of x³ − 2x² + 5. Show the signs.",
+    "The nonzero coefficients have signs +, −, +. Two changes permit 2 or 0 positive roots.",
+    "Apply Descartes’ Rule to f(x) = x⁵ − x⁴ − 2x³ − x² − 2x + 3. Give the signs and change counts for f(x) and f(−x). Give the possible counts of positive and negative roots of f. List triples of positive, negative and nonreal root counts in ascending order by the first two counts. Count multiplicities.",
+    "For f(x), the signs +, −, −, −, −, + give 2 changes. The positive count can be 2 or 0. For f(−x), the signs −, −, +, −, +, + give 3 changes. The negative count can be 3 or 1. Zero is not a root. Subtract both real counts from 5. The possible triples are (0, 1, 4), (0, 3, 2), (2, 1, 2) and (2, 3, 0)."
+  ],
+  "4.1-2": [
+    "If g(x) = 2x − 4, what input must you exclude from f(x)/g(x)? Why?",
+    "Set 2x − 4 = 0. Exclude x = 2 because the denominator is zero.",
+    "Let f(x) = 3x² and g(x) = 2x + 7. Expand (f · g)(x). Give the numerator and denominator of (f/g)(x) and its excluded input.",
+    "Multiply to get 3x²(2x + 7) = 6x³ + 21x². The quotient is 3x²/(2x + 7). Its numerator is 3x² and its denominator is 2x + 7. Solve 2x + 7 = 0 to exclude −7/2."
+  ],
+  "4.1-3": [
+    "Two branches record weekly loans in hundreds of books. What does a sum of 18 + 12 represent?",
+    "The branches loaned 30 hundreds of books, or 3,000 books, that week.",
+    "Two libraries model monthly visits in hundreds by f(x) = 12x + 94 and g(x) = 8x + 76. Input x counts months since January. Find the combined function. Graph its line through the points for January and February. Explain the output.",
+    "Add like terms to get h(x) = 20x + 170. January gives h(0) = 170. February gives h(1) = 190. Draw the line through (0, 170) and (1, 190). The output counts hundreds of visits at both libraries together. These totals are 17,000 and 19,000 visits."
+  ],
+  "4.3-1": [
+    "For real t, explain why √(36t⁶) equals 6|t³|. Check at t = −1.",
+    "Since 36t⁶ = (6t³)², the principal root is |6t³| = 6|t³|. At −1 the value is 6.",
+    "For real a and b, simplify ±√(144a⁸b¹²), −√(25a¹⁰b⁴), ∛(−125a¹²b³) and √(−36a⁶b⁸). Use the principal square root for the last expression.",
+    "The first gives ±12a⁴b⁶. The second gives −5|a⁵|b² because the principal root is nonnegative. The odd root gives −5a⁴b because its cube is −125a¹²b³. For the last, √(−36) = 6i and √(a⁶b⁸) = |a³|b⁴. The result is 6i|a³|b⁴."
+  ],
+  "4.3-4": [
+    "For A ≥ 0, write A^(1/n) as a radical when n = 3.",
+    "Replace n with 3. The exponent 1/3 gives A^(1/3) = ∛A.",
+    "A machine cost 18,000 dollars. Its resale price after 48 months is T dollars. In the annual depreciation model 1 − (T/P)^(1/n), P is the purchase price and n is the age in years. Give n, P, the exponent and the radical form.",
+    "Convert 48 months to 48/12 = 4 years. Use n = 4 and P = 18,000 dollars. The exponent is 1/4. The rate is 1 − (T/18000)^(1/4) = 1 − ⁴√(T/18000)."
+  ],
+  "4.4-4": [
+    "For y < √(x + 2), does (2, 2) belong to the solution? Which boundary style follows?",
+    "At x = 2 the boundary height is √4 = 2. The comparison 2 < 2 is false. Draw a dashed boundary.",
+    "Graph y ≤ 3√(x − 1) − 2. Give the boundary and domain. Plot the boundary at x = 1, 2 and 5. Choose a line style and shading. Test (5, 3).",
+    "The boundary is y = 3√(x − 1) − 2 for x ≥ 1. Plot (1, −2), (2, 1) and (5, 4). Draw a solid curve through them. Shade below the curve only for x ≥ 1. At x = 5 the boundary height is 4. The point (5, 3) satisfies 3 ≤ 4."
+  ],
+  "4.4-7": [
+    "A root graph extends left and right from its center. Which parent fits, square root or cube root? Why?",
+    "Choose the cube root. Its domain is all real numbers. A square root graph has an endpoint.",
+    "A translated and vertically scaled root graph extends in both horizontal directions. It has center (2, −1) and passes through (3, 2). Choose between square root and cube root. Justify the index. Plot both points. Find the scale and rule. Sketch the curve.",
+    "The domain is all real numbers, so use index 3. Plot the center (2, −1) and the point (3, 2). In y = a∛(x − 2) − 1, the second point gives 2 = a − 1. Thus a = 3 and y = 3∛(x − 2) − 1. Draw an increasing curve through (1, −4), the center and (3, 2). It is steepest at the center."
+  ],
+  "4.5-3": [
+    "Simplify √45 − √20. Which radical remains in each term?",
+    "Use √45 = 3√5 and √20 = 2√5. The common radical is √5. The difference is √5.",
+    "For t ≥ 0, simplify √98 + 4√(3t) − 2√50. Show the three simplified terms before you combine them.",
+    "Use 98 = 49 · 2 and 50 = 25 · 2. The expression becomes 7√2 + 4√(3t) − 10√2. Combine the √2 terms to get −3√2 + 4√(3t)."
+  ],
+  "4.5-5": [
+    "Simplify (2√6)(3√3). Show the product before you extract the square factor.",
+    "Multiply coefficients and radicands to get 6√18. Since 18 = 9 · 2, the product is 18√2.",
+    "A triangle has base 2√5 + 4√2 meters and perpendicular height 3√10 + 2√5 meters. Set up the area formula. Show all four products in order. Simplify each and give the exact area.",
+    "Use A = (2√5 + 4√2)(3√10 + 2√5)/2. The products are 6√50 = 30√2, 4√25 = 20, 12√20 = 24√5 and 8√10. Divide the sum by 2. The area is 15√2 + 10 + 12√5 + 4√10 square meters."
+  ],
+  "4.6-2": [
+    "Cube both sides of ∛(r + 5) = −4. Which sign does the right side have?",
+    "Cubing gives r + 5 = (−4)³ = −64. The odd power keeps the negative sign.",
+    "Solve ∛(4t + 9) = −3. Show the equivalent equations. Evaluate both sides of the original equation at your candidate. Give the solution set.",
+    "Cube both sides to get 4t + 9 = −27. Then 4t = −36 and t = −9. The left side is ∛(4(−9) + 9) = ∛(−27) = −3. The right side is −3. The solution set is {−9}."
+  ],
+  "4.6-5": [
+    "Which function has a zero where ∛(2x − 1) = 3? Explain the vertical shift.",
+    "Subtract 3 from both sides. The graph of y = ∛(2x − 1) − 3 is the original graph shifted down 3.",
+    "Solve ∛(3v − 5) = −1 by graphing a related function. Mark the zero. Confirm the equation algebraically. Give the exact solution and a decimal to the nearest hundredth.",
+    "Graph y = ∛(3v − 5) + 1. Its increasing curve passes through (−1, −1), (5/3, 1) and (2, 2). It crosses the axis near 1.33. Set y = 0 and cube to get 3v − 5 = −1. Then 3v = 4, so v = 4/3 ≈ 1.33. Mark (4/3, 0)."
+  ],
+  "6.1-1": [
+    "In log₂₅ 5 = 1/2, identify the base, the argument and the exponent. How does the exponent act on 25?",
+    "The base is 25. The argument is 5. The exponent 1/2 takes the positive square root of 25, which is 5.",
+    "Write log₇ 343 = 3, log₆(1/216) = −3 and log₈₁ 3 = 1/4 in exponential form. Label each base, argument and exponent.",
+    "In order, the triples (base, argument, exponent) are (7,343,3), (6,1/216,−3) and (81,3,1/4). The equations are 7³ = 343, 6⁻³ = 1/216 and 81^(1/4) = 3. Check the reciprocal of 6³ and the fourth root of 81."
+  ],
+  "6.1-2": [
+    "Which number goes inside the logarithm when you rewrite 10⁻² = 0.01? Which number becomes its value?",
+    "The output 0.01 is the argument. The exponent −2 is the value, so log₁₀(0.01) = −2.",
+    "Rewrite 5⁴ = 625, 2⁻⁵ = 1/32 and 64^(1/3) = 4 as logarithms. Identify the base, argument and value in each.",
+    "The triples (base, argument, value) are (5,625,4), (2,1/32,−5) and (64,4,1/3). Thus log₅ 625 = 4, log₂(1/32) = −5 and log₆₄ 4 = 1/3. The final exponent takes the cube root."
+  ],
+  "6.1-6": [
+    "A parent graph has point (2,1). Where does that point move under y = −2f(x + 1) + 5?",
+    "The input moves left by 1. The new output is −2(1) + 5 = 3. Plot (1,3).",
+    "Graph g(x) = −2 log₅(x + 2) − 1 from parent outputs −1, 0 and 1. Identify the transformations, vertical asymptote and domain.",
+    "Use parent points (1/5,−1), (1,0) and (5,1). Subtract 2 from each input. Reflect the outputs across the x-axis, double them and shift down 1. Plot (−9/5,1), (−1,−1) and (3,−3). Draw a decreasing curve to the right of the asymptote x = −2. The domain is x > −2."
+  ],
+  "6.1-8": [
+    "What is the y-coordinate of the point at x = 1 on every parent logarithm with a valid base b? Why?",
+    "The output is 0 because b⁰ = 1. A vertical shift moves this point by the shift amount.",
+    "A graph is a vertical shift of f(x) = log₆ x. It contains (1,3) and (6,4). Find the shift, write the new rule and check the second point.",
+    "At 1 the parent gives 0, so the graph moves up 3. The rule is j(x) = log₆ x + 3. Since log₆ 6 = 1, j(6) = 4 as required."
+  ],
+  "6.2-3": [
+    "How can you express log₇ 15 as a sum using prime factors?",
+    "Use 15 = 3 × 5. The product rule gives log₇ 3 + log₇ 5.",
+    "Use the supplied estimates log₁₀ 2 ≈ 0.3010, log₁₀ 3 ≈ 0.4771 and log₁₀ 7 ≈ 0.8451 to estimate log₁₀ 42. Show the factors, expansion and sum to four decimal places.",
+    "The factors are 42 = 2 × 3 × 7. Then log₁₀ 42 = log₁₀ 2 + log₁₀ 3 + log₁₀ 7. Using the supplied values gives 0.3010 + 0.4771 + 0.8451 = 1.6232."
+  ],
+  "6.2-4": [
+    "Expand log₆(36/5). Which term can you evaluate without a calculator?",
+    "Write log₆ 36 − log₆ 5. The numerator is 6², so the first term is 2.",
+    "Estimate log₃(27/7) using log₃ 7 ≈ 1.7712. Show the power of 3, the quotient rule and the difference to four decimal places.",
+    "Since 27 = 3³, the expansion is log₃ 27 − log₃ 7 = 3 − log₃ 7. The estimate is 3 − 1.7712 = 1.2288."
+  ],
+  "6.2-5": [
+    "How can you express log₄ 125 as a multiple of log₄ 5?",
+    "Since 125 = 5³, its logarithm is 3 log₄ 5. The exponent becomes the multiplier.",
+    "Estimate log₁₀ 2401 using the given value log₁₀ 7 ≈ 0.8451. Show the power of 7 and use the power rule. Give four decimal places.",
+    "Use 2401 = 7⁴. Then log₁₀ 2401 = 4 log₁₀ 7. Using the supplied value gives 4 × 0.8451 = 3.3804."
+  ],
+  "6.2-6": [
+    "A scale uses s = log₁₀ A. If s = 5.3, what is A? Write your answer as a power of 10.",
+    "The reading is the exponent needed on 10. Thus A = 10^5.3.",
+    "A detector uses the reading s = log₁₀ R for a positive intensity ratio R. A signal has reading 6.7. A filter passes one hundredth of the original intensity. Find the two ratios and the new reading. Use the same reference intensity.",
+    "The original ratio is 10^6.7. After filtering, the ratio is 10^6.7 / 10² = 10^4.7. The new reading is log₁₀(10^4.7) = 4.7. Dividing by 100 lowers the reading by 2."
+  ],
+  "6.3-1": [
+    "Between which two consecutive integers does log₁₀(0.004) lie? Explain before using a calculator.",
+    "Since 10⁻³ < 0.004 < 10⁻² and the logarithm increases, its value lies between −3 and −2.",
+    "Use a calculator to find the common logarithm of 0.024. Show the expression, record at least eight decimal places and round to the nearest ten-thousandth.",
+    "Enter log₁₀(0.024). The display gives about −1.6197887583. The fifth decimal digit is 8, so the result to four decimal places is −1.6198."
+  ],
+  "6.4-1": [
+    "If e^a = t + 7, which expression belongs inside the natural logarithm? What restriction follows?",
+    "Use ln(t + 7) = a. The whole argument must be positive, so t + 7 > 0 and t > −7.",
+    "Rewrite e^u = 15 and e⁻² = v − 9 in natural logarithmic form. Give the domain of ln(v − 9) and check the solution for v.",
+    "The equations are ln 15 = u and ln(v − 9) = −2. Require v > 9. The solution v = 9 + e⁻² is greater than 9 and gives ln(e⁻²) = −2."
+  ],
+  "6.4-2": [
+    "If ln a = −3, write a in exponential form. How do you know the result is positive?",
+    "Use a = e⁻³ = 1/e³. The denominator is positive.",
+    "Rewrite ln(0.008) = t and ln b ≈ −0.58 in exponential form. Preserve the approximation sign. Give the estimate for b to four decimal places.",
+    "The exact equation is e^t = 0.008. The second gives b ≈ e^(−0.58) ≈ 0.55989837. Round to obtain b ≈ 0.5599."
+  ],
+  "7.2-2": [
+    "Two denominators are (t − 1)(t + 3) and (t + 3)(t + 5). Find the least common denominator. Which factor changes the second denominator into it?",
+    "Include the shared factor only once. The least common denominator is (t − 1)(t + 3)(t + 5). Multiply the second fraction by (t − 1)/(t − 1) on the allowed inputs.",
+    "Simplify 5/(x² + 3x − 10) − 2/(x² + 6x + 5). Factor both denominators. Give the least common denominator, the signed numerators and all excluded values.",
+    "Factor as (x − 2)(x + 5) and (x + 1)(x + 5). The least common denominator is D = (x − 2)(x + 5)(x + 1). The numerators are 5(x + 1) and −2(x − 2). Their sum is 3x + 9. The result is 3(x + 3)/D. Exclude 2, −5 and −1."
+  ],
+  "7.2-3": [
+    "Two workers each complete one task in a and b hours respectively. Write their separate hourly rates using the same denominator.",
+    "The rates are 1/a and 1/b. Multiply the first by b/b and the second by a/a to get b/(ab) and a/(ab) tasks per hour.",
+    "Two pumps fill one tank in r minutes and s minutes respectively when used alone. With both pumps running, write the sum of their rates as one fraction. Show the least common denominator and both numerators. State the units and physical restrictions.",
+    "The rates are 1/r and 1/s tanks per minute. With denominator rs they become s/(rs) and r/(rs). Add to get (r + s)/(rs) tanks per minute. Filling times must satisfy r > 0 and s > 0."
+  ],
+  "7.3-1": [
+    "For y = 8/(3x − 5), which equation identifies the missing input? Solve it.",
+    "The denominator must stay nonzero. Solve 3x − 5 = 0 to get x = 5/3. Exclude this input.",
+    "For each of 7/(−4x), −3/(x + 8) and 2/(5x − 11), write and solve the equation for excluded inputs. Give the three domains separately.",
+    "Solve −4x = 0, x + 8 = 0 and 5x − 11 = 0. The first domain contains all real numbers except 0. The second excludes only −8. The third excludes only 11/5."
+  ],
+  "8.1-1": [
+    "A factory numbers the boxes on a line. It checks boxes 3, 11, 19 and 27. How does it select the next box?",
+    "Each box number increases by 8. Add 8 to 27 to get 35. The selection uses a fixed interval.",
+    "A lab makes 600 lenses in one shift. An inspector randomly chooses a starting number from 1 to 12. The number is 7. She checks lens 7 and every twelfth lens after it. Identify the population, sample and sampling method. Explain.",
+    "The population is all 600 lenses from that shift. The sample consists of the 50 lenses numbered 7, 19, 31 and so on through 595. This is systematic sampling. After the random start, the inspector always advances 12 positions."
+  ],
+  "8.1-5": [
+    "A cinema wants to learn which extra showtime patrons prefer. Why is “Would you welcome our excellent new morning show?” a poor question?",
+    "The word “excellent” favors one response. The question also offers only one time. Ask for a preferred time without suggesting an answer.",
+    "A public library wants to learn which weekend activities its visitors would like and what matters most when choosing one. State the objective and population. Write one neutral question for each measure. Supply separate response choices, including other and no preference. Ask each visitor to select one choice per question.",
+    "The population is all visitors to this library. The objective is to identify activity preferences and the main factor in the choice. One example asks “Which weekend activity would you prefer?” Offer a book discussion, a craft workshop, a coding class, another activity, no new activity or no preference. Then ask “Which factor matters most when you choose an activity?” Offer the topic, starting time, cost, another factor or no preference. Accept other neutral questions with distinct choices."
+  ],
+  "8.4-1": [
+    "A counter records the number of people entering a museum in one hour. Can a result be 6.5 people? Explain.",
+    "A count includes whole people. Its possible values are separate integers, so 6.5 is impossible.",
+    "A machine fills bottles. Select a bottle at random. Let X record the exact amount of juice before rounding to the nearest milliliter. Describe X with units. Is it discrete or continuous? Explain how rounding affects the recorded values.",
+    "X is the volume of juice in the selected bottle, in milliliters. It is continuous. Any volume in a physical interval is possible. Rounding gives separate whole numbers in the record but does not change the underlying volume."
+  ],
+  "8.4-6": [
+    "For a reading of 68 with mean 76, find the signed deviation. How does the sign affect the z-value?",
+    "The deviation is 68 − 76 = −8. Dividing by a positive standard deviation keeps the sign negative.",
+    "A batch has mean mass 42.5 g and standard deviation 3.6 g. For masses 38.0 g and 49.1 g, give each signed deviation and z-value. Round the z-values to the nearest thousandth. Which mass is farther from the mean in standard deviation units?",
+    "The deviations are 38.0 − 42.5 = −4.5 g and 49.1 − 42.5 = 6.6 g. Divide by 3.6 g to get −1.250 and about 1.833. The second absolute value is larger, so 49.1 g is farther from the mean."
+  ],
+  "8.4-7": [
+    "A normal table gives left areas of 0.2119 at −0.80 and 0.8413 at 1.00. What area lies between the two inputs?",
+    "The area to the left of 1.00 includes the area to the left of −0.80. Subtract 0.2119 from 0.8413 to get 0.6294.",
+    "Use a cumulative standard normal table. Find the left areas for z = −1.25 and z = 1.80. Use the two table entries to find the area between these z-values. Give four decimal places.",
+    "The left areas are 0.1056 and 0.9641. Remove the smaller left area from the larger. The interval area from the table is 0.9641 − 0.1056 = 0.8585."
+  ],
+  "8.5-1": [
+    "For a central 90% interval under a standard normal curve, what area lies to the left of the upper cutoff?",
+    "The two tails total 0.10. The upper tail contains 0.05, leaving 0.95 to the left of its boundary.",
+    "A random sample of 400 packages has mean mass 56 g and standard deviation 4.2 g. Use the course normal approximation for a 99% confidence level. Find the positive critical z-value and the margin of error for the mean to the nearest hundredth of a gram.",
+    "The upper tail is 0.005. The cumulative area of 0.995 gives z ≈ 2.576. The estimated standard error is 4.2/√400 = 0.21 g. The margin is about 2.576 × 0.21 = 0.54096 g, or 0.54 g."
+  ],
+  "8.5-4": [
+    "Could an exact sample proportion of 0.60 come from a sample of 12? Show how you know.",
+    "Multiply the sample size by the proportion. The result 12 × 0.60 = 7.2 cannot count people.",
+    "A report gives an exact symmetric proportion interval from 0.70 to 0.84 for 20 customers. Find the center and margin. Check the implied counts of successes and failures. Can this sample have that exact proportion? Do both counts meet the course minimum of 5? Explain each decision.",
+    "The midpoint is 0.77. The margin is 0.07. The implied counts are 20(0.77) = 15.4 and 20(0.23) = 4.6. Neither is a whole number. The exact midpoint cannot come from this sample. The failure count also falls below 5, so the course condition fails."
+  ],
+  "9.2-5": [
+    "A ray points 35° below the positive x-axis. Give one positive and one negative angle in standard position that end on the ray.",
+    "Measure 35° clockwise to obtain −35°. A counterclockwise turn of 360° − 35° gives 325°.",
+    "Draw −245° in standard position. Mark the direction and terminal ray. State its quadrant and give the positive coterminal angle below 360°. Find the reference angle.",
+    "Start at the positive x-axis. Draw the arrow 245° clockwise. Adding 360° gives 115° in Quadrant II. The terminal ray lies 180° − 115° = 65° above the negative x-axis, so the reference angle is 65°."
+  ],
+  "9.2-7": [
+    "A cable joins the top of a vertical pole to level ground. For the angle between the cable and the pole, which side is the hypotenuse and which leg is adjacent?",
+    "The right angle is at the base. The cable is opposite that right angle, so it is the hypotenuse. The pole is the adjacent leg at the top.",
+    "A pole stands 18 m high on level ground. A cable from the top to the ground makes a 30° angle with the pole. A sun ray to the tip of the shadow makes a 40° angle with the ground. Draw both triangles and write separate equations for cable length and shadow length. Find both to the nearest tenth of a meter.",
+    "For cable length d, the pole is adjacent to 30° and d is the hypotenuse. Thus cos 30° = 18/d and d ≈ 20.8 m. For shadow length s, the pole is opposite 40° and the shadow is adjacent. Thus tan 40° = 18/s and s ≈ 21.5 m."
+  ],
+  "9.3-3": [
+    "A graph of a sinusoid has peaks at (−2, 4) and (6, 4) with no peak between them. Which coordinates measure the length of a cycle?",
+    "Use the horizontal coordinates. Their difference is 6 − (−2) = 8. The equal heights show that both peaks reach the same level.",
+    "A cosine curve passes through these successive landmarks with no other turn between them. The points are (0, 2), (2, 5), (4, 2), (6, −1), (8, 2), (10, 5) and (12, 2). Sketch the curve. Give the first two maximum inputs shown and use them to find the period.",
+    "Draw a smooth curve through the points. It rises to the first maximum at x = 2, falls to the minimum at x = 6 and rises to the next maximum at x = 10. The period is 10 − 2 = 8 input units."
+  ],
+  "9.3-4": [
+    "A point on a wheel travels between heights of 3 m and 15 m. What are the axle height and radius?",
+    "The axle height is (3 + 15)/2 = 9 m. The radius is half of 15 − 3, or 6 m.",
+    "A wheel turns uniformly at 5 revolutions per minute. Its diameter is 16 m. A marked seat begins at its lowest point, 2 m above the ground. Find the period in seconds, minimum, maximum and midline. Give a cosine height rule and draw one smooth cycle through five landmarks.",
+    "The period is 60/5 = 12 s. Heights run from 2 to 18 m with midline 10 m and amplitude 8 m. Start at the minimum with h(t) = 10 − 8 cos(πt/6), using radians. Join (0,2), (3,10), (6,18), (9,10) and (12,2) smoothly."
+  ],
+  "9.3-5": [
+    "What changes in the coordinates of a unit circle point when the angle increases by a full turn?",
+    "Both coordinates stay the same. In particular, the sine stays the same because it is the vertical coordinate.",
+    "Find sin 600° exactly. Give the coterminal angle in [0°, 360°). Identify the reference angle and justify the sign.",
+    "Subtract 360° to get 240°. In Quadrant III the reference angle is 240° − 180° = 60°. The vertical coordinate is negative, so sin 600° = −sin 60° = −√3/2."
+  ],
+  "9.4-1": [
+    "A wave has a maximum of 12 and a minimum of 4. How do the amplitude and the midline differ?",
+    "The amplitude is half the difference, (12 − 4)/2 = 4. The midline lies halfway between the extremes at y = (12 + 4)/2 = 8.",
+    "A sinusoid has consecutive peaks at (30°,7) and (270°,7). Its trough between them is (150°,−3). Sketch this part of the graph. Identify its amplitude, midline and period. Justify each value from the graph.",
+    "Draw one smooth cycle from peak to trough to peak. The amplitude is (7 − (−3))/2 = 5. The midline is y = (7 + (−3))/2 = 2. The graph crosses that line at 90° and 210°. The period is 270° − 30° = 240°."
+  ],
+  "9.4-2": [
+    "For y = −4 cos x, what are the maximum and minimum values? How does the negative sign affect the amplitude?",
+    "Cosine takes values from −1 to 1. Multiplication by −4 exchanges the roles of the two extremes. The maximum is 4 and the minimum is −4. The amplitude stays 4.",
+    "For y = −5 cos(3θ), with θ in degrees, find the amplitude and period. Explain which coefficient changes each quantity and why the amplitude is positive.",
+    "The outside factor −5 reflects the curve and multiplies the amplitude by 5. The amplitude is |−5| = 5. The inside factor 3 makes the angle advance three times as fast. Solve 3P = 360° to obtain P = 120°."
+  ],
+  "9.4-5": [
+    "An oscillator completes 6 cycles in 12 seconds. Find seconds per cycle and cycles per second. Explain the relationship.",
+    "The period is 12/6 = 2 seconds per cycle. The frequency is 6/12 = 0.5 cycles per second. Each is the reciprocal of the other.",
+    "A swing has angular displacement y = (π/8) cos(5t) radians, where t is elapsed time in seconds. Give the angular frequency, exact period and frequency in cycles per second to four decimal places. Interpret both time measures. State the domain from the start onward and the displacement range.",
+    "The angular frequency is 5 radians per second. Each cycle takes 2π/5 s. In one second the swing completes 5/(2π) ≈ 0.7958 cycles. Time starts at 0, so t ≥ 0. Cosine ranges from −1 to 1. The displacement ranges from −π/8 to π/8 radians, including both ends."
+  ],
+  "9.5-5": [
+    "A kite is 24 m above an observer. Its angle of elevation is θ and its distance from the observer is d. What equation relates the height and distance? Why does the distance have a lower bound?",
+    "The height is opposite θ and the distance is the hypotenuse. Thus sin θ = 24/d. The hypotenuse cannot be shorter than the vertical height. The distance reaches 24 m directly overhead.",
+    "A drone flies at height 60 m toward a ground sensor and reaches the point overhead. Let x be the angle of elevation in degrees. Derive a distance model. Give its physical domain, range, minimum and the angle at that minimum. Extend the formula to directed angles and sketch a complete mathematical cycle from 0° to 360°. Mark the period, midline, vertical asymptotes and branch extrema. Explain which branch cannot represent distance.",
+    "The height is opposite x. Thus sin x = 60/d and d = 60 csc x. For approach through overhead, 0° < x ≤ 90°. The range is d ≥ 60 m. The minimum is 60 m at 90°. The mathematical period is 360°. The midline is y = 0. Sine vanishes at 0°, 180° and 360°, giving the three asymptotes. Draw the upper branch with minimum (90°,60) and the lower branch with maximum (270°,−60). Both approach their bounding asymptotes. The lower branch gives negative outputs, so it cannot model distance."
+  ],
+  "9.6-4": [
+    "A tide ranges from 4 m to 10 m. At time 0 the water is at its highest. What amplitude and midline would you use? Which sign of cosine starts at the correct height?",
+    "The amplitude is (10 − 4)/2 = 3 m. The midline is 7 m. A positive cosine term starts at the maximum because cos 0 = 1.",
+    "A tide falls from 14 m to 8 m in 5 hours and rises to 14 m in the next 5 hours. It follows a sinusoid that starts at high tide. Give the amplitude, midline and period. Write and justify a cosine rule with t in hours. Plot one cycle with five landmarks. Estimate the depth after 7 hours to the nearest tenth of a meter.",
+    "The amplitude is 3 m and the midline is 11 m. The period is 10 h. Use d(t) = 11 + 3 cos(πt/5) with radians. At zero the cosine is 1, so the initial depth is 14 m. Join (0,14), (2.5,11), (5,8), (7.5,11) and (10,14) with a smooth curve. At t = 7, d ≈ 10.1 m."
   ]
 }

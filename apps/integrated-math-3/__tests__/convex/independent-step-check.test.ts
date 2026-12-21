@@ -6,12 +6,17 @@ import { gradeLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
 import credit from "@/curriculum/skill-graph/im3-independent-practice-credit.json";
 import written from "@/curriculum/independent-written-review.json";
 
-it("selects a short check for each scored field on every assigned paper review", () => {
+it("selects a short check for each scored field on every assigned or held paper review", () => {
   let fields = 0;
   let tasks = 0;
   const missing: string[] = [];
-  for (const key of Object.keys(credit.assigned)) {
-    if (!Object.hasOwn(written, key)) continue;
+  const held = Object.entries(AUTHORED_LESSON_EXAMPLES)
+    .flatMap(([lesson, examples]) => examples.map((e) => lesson + "-" + e.number))
+    .filter((key) => !Object.hasOwn(credit.assigned, key) && !Object.hasOwn(credit.withdrawn, key));
+  expect(held).toHaveLength(84);
+  expect(held.filter((key) => !Object.hasOwn(written, key))).toEqual([]);
+  for (const key of Object.keys(written)) {
+    expect(Object.hasOwn(credit.withdrawn, key), key).toBe(false);
     tasks++;
     const [lesson, example] = key.split("-");
     const practice = AUTHORED_LESSON_EXAMPLES[lesson].find(
@@ -98,7 +103,7 @@ it("selects a short check for each scored field on every assigned paper review",
       key,
     ).toEqual([...distinct.keys()]);
   }
-  expect({ tasks, fields }).toEqual({ tasks: 172, fields: 1354 });
+  expect({ tasks, fields }).toEqual({ tasks: 256, fields: 1804 });
   expect(missing.slice(0, 10), missing.length + " uncovered fields").toEqual([]);
 });
 
@@ -157,4 +162,24 @@ it("uses the first missed field for each written question", () => {
       check: expect.objectContaining({ prompt: expect.any(String) }),
     },
   ]);
+});
+
+it("keeps compound modeling tasks separate from mastery and excludes withdrawn tasks", () => {
+  expect(reviewErrors("1.6-1", ["feasible-count"])?.writtenReview?.check?.prompt).toBeTruthy();
+  expect(reviewErrors("1.6-1", [])).toBeUndefined();
+  for (const key of Object.keys(credit.withdrawn)) {
+    const [lesson, number] = key.split("-");
+    const practice = AUTHORED_LESSON_EXAMPLES[lesson].find(
+      (e) => e.number === Number(number),
+    )!.independent;
+    expect(reviewErrors(key, [practice.fields[0].id]), key).toBeUndefined();
+  }
+});
+
+it("checks each expression for the ticket model in IM1 before combining them", () => {
+  for (const field of ["price-rule", "sales-rule"]) {
+    const task = reviewErrors("1.1-3", [field])?.writtenReview;
+    expect(task?.partId).toBe(field);
+    expect(task?.check?.source).toBe("IM1 Lesson 1.2");
+  }
 });

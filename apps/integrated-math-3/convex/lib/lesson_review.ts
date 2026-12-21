@@ -259,7 +259,7 @@ export function lessonReview(
   if (!step) return;
   const [question, explanation, problem, solution] = written[key as keyof typeof written];
   const task = { partId: missed.partId, step, question, explanation, problem, solution };
-  const probe = assigned && paperChecks[key]?.[missed.partId];
+  const probe = paperChecks[key]?.[missed.partId];
   if (!probe) return { writtenReview: task };
   const check = writtenStep(probe);
   const prompts = new Set([check.prompt]);

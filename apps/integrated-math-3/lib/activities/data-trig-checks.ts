@@ -1153,7 +1153,572 @@ const binReason: StepCheck = [
   "The bin that begins at 6 includes 6. The previous bin excludes its upper endpoint.",
 ];
 
+const fixedInterval: StepCheck = [
+  "Current step",
+  "A technician inspects items 4, 11, 18 and 25. What makes this systematic sampling?",
+  "A fixed gap of 7 items",
+  "A different random choice each time",
+  "A sample of 7 items",
+  "Compare consecutive item numbers.",
+  "The numbers increase by 7 each time. The gap determines which item comes next.",
+];
+const preferenceMeasure: StepCheck = [
+  "IM1 Lesson 9.3",
+  "A club wants to choose a new activity. Which question measures preference without leading respondents?",
+  "Which activity would you prefer, if any?",
+  "Would you join our exciting new dance class?",
+  "How many times did you visit last month?",
+  "Find a question that asks for a choice without praising one option.",
+  "“Which activity would you prefer, if any?” lets the respondent choose an activity or decline all options. Praise can bias a response. A visit count measures attendance.",
+];
+const factorMeasure: StepCheck = [
+  "Current step",
+  "A survey asks why a rider chooses one route over another. Which response set measures the main factor?",
+  "Travel time, fare, comfort, other or no preference",
+  "Route A, Route B or Route C",
+  "Zero, one or two trips",
+  "Distinguish the reason for a choice from the choice itself.",
+  "Travel time, fare and comfort are reasons. A route name identifies the choice. A trip count measures use.",
+];
+const randomQuantity: StepCheck = [
+  "Current step",
+  "Select a bulb at random. A timer runs from switch-on until the bulb fails. What numerical variable does the timer measure?",
+  "Lifetime of the bulb in hours",
+  "Brand of the bulb",
+  "Number of bulbs in the shipment",
+  "Identify what can vary from bulb to bulb and has units of time.",
+  "The timer records elapsed time for the selected bulb. Brand is a category. Shipment size is fixed for that shipment.",
+];
+const discreteCount: StepCheck = [
+  "IM1 Lesson 9.2",
+  "Which quantity must take discrete values?",
+  "Number of visitors",
+  "Exact waiting time",
+  "Exact walking distance",
+  "Decide which result must be a whole number.",
+  "The number of visitors is a count. A time or distance can include a fractional part.",
+];
+const continuousReason: StepCheck = [
+  "Current step",
+  "Why can the exact time to run a race be continuous even if a clock displays whole seconds?",
+  "Times between consecutive seconds are possible",
+  "Every time is a count of runners",
+  "The display rules out fractional times",
+  "Separate the actual time from the rounded display.",
+  "An actual finish can occur between clock readings. Rounding changes only the record.",
+];
+const belowMean: StepCheck = [
+  "IM3 Lesson 8.3",
+  "A value is 15.2 and the mean is 18.6. What is the signed deviation from the mean?",
+  "−3.4",
+  "3.4",
+  "33.8",
+  "Subtract the mean from the observation.",
+  "15.2 − 18.6 = −3.4. The value is below the mean.",
+];
+const negativeZ: StepCheck = [
+  "Current step",
+  "The deviation from the mean is −9 and the standard deviation is 6. Find the z-value.",
+  "−1.5",
+  "1.5",
+  "−54",
+  "Divide the signed deviation by the positive standard deviation.",
+  "The calculation −9/6 = −1.5 puts the value 1.5 standard deviations below the mean.",
+];
+const aboveMean: StepCheck = [
+  "IM3 Lesson 8.3",
+  "A measurement is 12.4 cm. The mean is 9.8 cm. What is the signed deviation?",
+  "2.6 cm",
+  "−2.6 cm",
+  "22.2 cm",
+  "Decide which quantity is larger before subtracting.",
+  "Subtract 9.8 cm from 12.4 cm. The result is positive because the measurement exceeds the mean.",
+];
+const negativeTable: StepCheck = [
+  "Current step",
+  "A standard normal table gives left area 0.8849 at 1.20. What is the left area at −1.20?",
+  "0.1151",
+  "0.8849",
+  "0.3849",
+  "Reflect the negative cutoff across zero.",
+  "By symmetry the left area at −1.20 equals the right area at 1.20. Subtract 0.8849 from 1.",
+];
+const positiveTable: StepCheck = [
+  "Current step",
+  "In a cumulative normal table, rows give z to tenths and columns add hundredths. Where do you look up 1.37?",
+  "Row 1.3 and column 0.07",
+  "Row 1.7 and column 0.03",
+  "Row 1.0 and column 0.03",
+  "Separate the hundredths digit from the rest of the number.",
+  "The row gives 1.3. Add 0.07 to reach 1.37.",
+];
+const intervalArea: StepCheck = [
+  "Current step",
+  "Two cutoffs have cumulative probabilities of 0.23 and 0.81. What probability lies between them for a continuous variable?",
+  "0.58",
+  "0.19",
+  "0.77",
+  "Find the area included at the larger cutoff but missing at the smaller cutoff.",
+  "The larger cumulative region contains the smaller. Subtract 0.23 from 0.81 to get 0.58.",
+];
+const estimateCenter: StepCheck = [
+  "IM1 Lesson 10.7",
+  "A symmetric interval runs from 0.36 to 0.54. What is its center?",
+  "0.45",
+  "0.09",
+  "0.18",
+  "Use the midpoint of the endpoints.",
+  "Average the endpoints. The result (0.36 + 0.54)/2 = 0.45 is equally far from each end.",
+];
+const estimateMargin: StepCheck = [
+  "Current step",
+  "What is the margin of error for a symmetric interval from 0.42 to 0.58?",
+  "0.08",
+  "0.16",
+  "0.50",
+  "Measure from the midpoint to one endpoint.",
+  "The midpoint is 0.50. Either endpoint is 0.08 from the midpoint. The full width is twice the margin.",
+];
+const wholeCount: StepCheck = [
+  "IM1 Lesson 9.2",
+  "A sample of 18 people is reported to have exactly 30% in favor. Can that exact proportion occur?",
+  "No, because 5.4 is not a whole count",
+  "Yes, because 30% is below 100%",
+  "Yes, because 5.4 rounds to 5",
+  "An exact count must be an integer.",
+  "Multiplying 18 by 0.30 gives 5.4. Rounding it to 5 would change the stated proportion.",
+];
+const largeCount: StepCheck = [
+  "Current step",
+  "The course requires at least 5 successes and 5 failures. A survey has 19 successes and 4 failures. Does it pass?",
+  "No, because there are only 4 failures",
+  "Yes, because 19 exceeds 5",
+  "Yes, because the total exceeds 10",
+  "Check each group separately.",
+  "Both counts must reach 5. The 19 successes pass but the 4 failures do not.",
+];
+const standardDirection: StepCheck = [
+  "Current step",
+  "Start on the positive x-axis and turn 20° counterclockwise past the negative x-axis. What positive angle did you draw in one turn?",
+  "200°",
+  "160°",
+  "−200°",
+  "Measure to the negative x-axis first.",
+  "A counterclockwise half turn is +180°. Add 20° to get +200°.",
+];
+const signedRemainder: StepCheck = [
+  "Current step",
+  "A clockwise rotation measures −500°. Remove one whole turn. What signed rotation remains?",
+  "−140°",
+  "140°",
+  "−860°",
+  "Keep the direction of the original rotation.",
+  "The full clockwise turn contributes −360°. The remainder is −500° − (−360°) = −140°.",
+];
+const fullTurns: StepCheck = [
+  "Current step",
+  "How many signed complete turns occur in a rotation of −810° before the final partial turn?",
+  "−2",
+  "2",
+  "−3",
+  "Count how many 360° turns fit, then use the direction.",
+  "Two turns use 720° and leave 90°. The clockwise direction gives a signed count of −2.",
+];
+const fullMeasure: StepCheck = [
+  "Current step",
+  "A dial turns once clockwise and then 35° farther clockwise. What is the total signed angle?",
+  "−395°",
+  "−325°",
+  "395°",
+  "Combine the full and partial turns with the same sign.",
+  "Clockwise rotation is negative. Add −360° and −35° to get −395°.",
+];
+const positiveRay: StepCheck = [
+  "Current step",
+  "What positive angle below 360° ends on the same ray as −70°?",
+  "290°",
+  "70°",
+  "110°",
+  "Add a complete turn to the signed angle.",
+  "Adding 360° gives −70° + 360° = 290°. The ray does not change.",
+];
+const negativeRay: StepCheck = [
+  "Current step",
+  "Which negative angle differs from 80° by exactly one full turn?",
+  "−280°",
+  "−80°",
+  "−440°",
+  "Subtract a full turn from the given angle.",
+  "80° − 360° = −280°. The difference is 360°.",
+];
+const toRadians: StepCheck = [
+  "IM2 Lesson 5.2",
+  "Convert −120° to radians.",
+  "−2π/3",
+  "−3π/2",
+  "2π/3",
+  "Use π radians for 180° and keep the sign.",
+  "Multiply −120 by π/180 to get −120π/180 = −2π/3 radians.",
+];
+const toDegrees: StepCheck = [
+  "IM2 Lesson 5.2",
+  "How many degrees are in −5π/4 radians?",
+  "−225°",
+  "−135°",
+  "225°",
+  "Use 180° per π radians.",
+  "Cancel π in (−5π/4)(180°/π). The result is −5(45°) = −225°.",
+];
+const clockRadius: StepCheck = [
+  "IM2 Lesson 5.1",
+  "The tip of a pointer traces a circle 16 cm across. How far is the tip from the pivot at the center?",
+  "8 cm",
+  "16 cm",
+  "32 cm",
+  "Relate a diameter to a radius.",
+  "The pivot-to-tip distance is the radius. Half of 16 cm is 8 cm.",
+];
+const clockAngle: StepCheck = [
+  "IM2 Lesson 5.2",
+  "A hand turns through one third of a circle. What is the magnitude of the central angle in radians?",
+  "2π/3",
+  "π/3",
+  "3π/2",
+  "A complete circle measures 2π radians.",
+  "Divide 2π by 3. Angle magnitude is positive in either direction.",
+];
+const clockDirection: StepCheck = [
+  "Current step",
+  "The minute hand moves forward from 12 to 3 in 15 minutes. Which direction does the tip travel?",
+  "Clockwise",
+  "Counterclockwise",
+  "No rotation",
+  "Picture the tip moving from the top toward the right.",
+  "Moving from 12 through 1 and 2 to 3 is clockwise.",
+];
+const arcExact: StepCheck = [
+  "IM2 Lesson 5.2",
+  "A tip moves on a circle of radius 9 cm through π/6 radians. Find the exact arc length.",
+  "3π/2 cm",
+  "3π cm",
+  "π/54 cm",
+  "Use the radius and the angle in radians.",
+  "The length is rθ = 9(π/6) cm = 3π/2 cm.",
+];
+const arcRound: StepCheck = [
+  "IM1 Lesson 1.6",
+  "An arc is 8π/3 cm long. What is its length to the nearest hundredth?",
+  "8.38 cm",
+  "8.37 cm",
+  "8.40 cm",
+  "Keep the calculator value of π until you round the length.",
+  "The length is about 8.37758 cm. The thousandths digit 7 rounds the hundredths digit up.",
+];
+const signedDirection: StepCheck = [
+  "IM3 Lesson 9.1",
+  "From the positive x-axis, turn clockwise through 130°. Which signed rotation represents this motion?",
+  "−130°",
+  "130°",
+  "230°",
+  "Preserve the direction of the motion, even if a different rotation ends on the same ray.",
+  "The clockwise turn has a negative sign. A turn of 230° reaches the same ray in the opposite direction.",
+];
+const degreeRay: StepCheck = [
+  "IM3 Lesson 9.1",
+  "What angle between 0° and 360° has the same terminal ray as −290°?",
+  "70°",
+  "290°",
+  "110°",
+  "Add 360° to the original measure.",
+  "A complete turn leaves the ray unchanged. The sum −290° + 360° is 70°.",
+];
+const acuteReference: StepCheck = [
+  "Current step",
+  "An angle of 125° lies in Quadrant II. How far is the terminal ray from the nearest part of the x-axis?",
+  "55°",
+  "35°",
+  "125°",
+  "Use the negative x-axis as the boundary.",
+  "The negative x-axis corresponds to 180°. The acute angle between the two rays is 180° − 125° = 55°.",
+];
+const topRatio: StepCheck = [
+  "IM2 Lesson 4.5",
+  "An acute angle θ has adjacent leg 7 and hypotenuse d. Which equation uses those two sides?",
+  "cos θ = 7/d",
+  "sin θ = 7/d",
+  "tan θ = d/7",
+  "Identify the hypotenuse and the leg touching the angle.",
+  "Cosine is adjacent over hypotenuse. The ratio is 7/d.",
+];
+const hypotenuseLength: StepCheck = [
+  "IM2 Lesson 4.5",
+  "Given cos θ = 12/d and cos θ = 0.8, find d.",
+  "15",
+  "9.6",
+  "0.067",
+  "Multiply by d to remove the denominator.",
+  "Solve 0.8d = 12 by dividing 12 by 0.8. The hypotenuse is 15.",
+];
+const elevationRatio: StepCheck = [
+  "IM2 Lesson 4.6",
+  "From the end of a shadow of length s, the angle of elevation to the top of a pole of height 8 is θ. Which equation applies on level ground?",
+  "tan θ = 8/s",
+  "tan θ = s/8",
+  "sin θ = 8/s",
+  "Locate the opposite and adjacent legs from the ground angle.",
+  "The pole is opposite θ. The shadow is adjacent. Tangent gives 8/s.",
+];
+const horizontalLength: StepCheck = [
+  "IM2 Lesson 4.6",
+  "A flagpole is 10 m tall. From the ground, tan θ = 1.25 = 10/s. Find the horizontal distance s.",
+  "8 m",
+  "12.5 m",
+  "0.125 m",
+  "Solve for the unknown in the denominator.",
+  "Multiplying by s gives 1.25s = 10. Dividing by 1.25 gives 8 m.",
+];
+const peakInput: StepCheck = [
+  "IM1 Lesson 3.6",
+  "A graph has a peak at (3,8). What input gives that peak?",
+  "3",
+  "8",
+  "5",
+  "Read the horizontal coordinate.",
+  "An ordered pair lists the input first. At input 3 the output reaches 8.",
+];
+const nextPeak: StepCheck = [
+  "Current step",
+  "A sinusoid turns at (1,6), (4,−2), (7,6) and (10,−2) in order. Where is the next maximum after x = 1?",
+  "x = 7",
+  "x = 4",
+  "x = 10",
+  "Look for the next peak with the same height.",
+  "The point at x = 4 is a minimum. The height returns to 6 at x = 7.",
+];
+const peakGap: StepCheck = [
+  "Current step",
+  "Two consecutive peaks of a sinusoid occur at x = 3 and x = 13. What is its period?",
+  "10",
+  "5",
+  "16",
+  "Measure the horizontal distance between neighboring peaks.",
+  "A full cycle runs from one peak to the next. The difference is 13 − 3 = 10.",
+];
+const turnSeconds: StepCheck = [
+  "IM1 Lesson 2.7",
+  "A wheel turns uniformly at 10 revolutions per minute. How many seconds does one revolution take?",
+  "6 s",
+  "0.1 s",
+  "10 s",
+  "Convert a minute to seconds before dividing by the number of turns.",
+  "Ten turns take 60 s. One turn takes 60/10 = 6 s.",
+];
+const nearestEdge: StepCheck = [
+  "Current step",
+  "The center of a disk is 17 cm from a straight edge. The radius is 5 cm. What is the least distance from its rim to the edge?",
+  "12 cm",
+  "22 cm",
+  "7 cm",
+  "Move from the center toward the edge by one radius.",
+  "Subtract the radius once. The nearest rim point is 17 − 5 = 12 cm from the edge.",
+];
+const farthestEdge: StepCheck = [
+  "Current step",
+  "The nearest point on a disk is 7 cm from a straight edge. Its diameter is 10 cm. How far from the edge is the farthest point?",
+  "17 cm",
+  "12 cm",
+  "27 cm",
+  "The distance from nearest to farthest spans the whole disk.",
+  "Add one diameter to the minimum. The greatest distance is 7 + 10 = 17 cm.",
+];
+const extraTurn: StepCheck = [
+  "IM3 Lesson 9.1",
+  "Which angle in [0°, 360°) is coterminal with 570°?",
+  "210°",
+  "30°",
+  "150°",
+  "Remove a full turn.",
+  "Subtract 360° from 570° to get 210°. A half turn would reverse the ray.",
+];
+const positiveSine: StepCheck = [
+  "IM3 Lesson 9.2",
+  "A ray in Quadrant II has reference angle 30°. What is the sine of its angle?",
+  "1/2",
+  "−1/2",
+  "√3/2",
+  "Use the sign of the vertical coordinate and sin 30°.",
+  "The vertical coordinate is positive in Quadrant II. The sine equals sin 30° = 1/2.",
+];
+const wheelCenter: StepCheck = [
+  "Current step",
+  "A point on a turning wheel reaches 4 m and 18 m at its lowest and highest positions. What is the height of the center?",
+  "11 m",
+  "7 m",
+  "14 m",
+  "Place the center halfway between the extreme heights.",
+  "The midpoint is (4 + 18)/2 = 11 m. The radius is 7 m.",
+];
+const cosAmplitude: StepCheck = [
+  "Current step",
+  "Find the amplitude of y = −6 cos(4x).",
+  "6",
+  "−6",
+  "4",
+  "Consider the distance from the midline to a peak.",
+  "The factor −6 reflects and stretches the wave. The distance to a peak is |−6| = 6.",
+];
+const degreePeriod: StepCheck = [
+  "Current step",
+  "For y = 2 sin(4x) with x in degrees, how much must x increase for one complete cycle?",
+  "90°",
+  "180°",
+  "1440°",
+  "Use one full turn in the argument of sine.",
+  "The argument increases by 360° when 4P = 360°. Thus P = 90°.",
+];
+const angularRate: StepCheck = [
+  "Current step",
+  "In y = 7 cos(3t), the angle is in radians and t is in seconds. At what rate does the cosine argument increase?",
+  "3 rad/s",
+  "7 rad/s",
+  "2π/3 rad/s",
+  "Examine the expression inside the cosine.",
+  "When t increases by one second, 3t increases by 3 radians. The factor 7 changes the amplitude.",
+];
+const radianPeriod: StepCheck = [
+  "Current step",
+  "A model uses cos(4t), with its angle in radians. How much must t increase for one full cycle?",
+  "π/2",
+  "π/4",
+  "8π",
+  "A cosine cycle uses 2π radians.",
+  "Set 4P = 2π. Dividing by 4 gives P = π/2.",
+];
+const reciprocalTime: StepCheck = [
+  "IM1 Lesson 4.2",
+  "A vibration takes 0.25 seconds per cycle. How many cycles occur in one second?",
+  "4",
+  "0.25",
+  "2.5",
+  "Find cycles per second instead of seconds per cycle.",
+  "Divide one second by 0.25 seconds per cycle to get 4 cycles.",
+];
+const elapsedTime: StepCheck = [
+  "IM1 Lesson 3.3",
+  "A sensor runs continuously from switch-on, when t = 0. The model covers all elapsed times from that instant onward. What is the domain?",
+  "All real t ≥ 0",
+  "All real t",
+  "Positive integers only",
+  "Include the start and times between whole seconds.",
+  "Elapsed time includes zero and positive fractions. Negative times precede switch-on.",
+];
+const cosineRange: StepCheck = [
+  "IM2 Lesson 8.7",
+  "The outputs of f cover [−1,1]. What is the range of g(t) = (π/3)f(t)?",
+  "[−π/3, π/3]",
+  "[0, π/3]",
+  "[−1, 1]",
+  "Multiply both endpoints by the positive scale factor.",
+  "The output scale π/3 changes the endpoints from −1 and 1 to −π/3 and π/3.",
+];
+const physicalRange: StepCheck = [
+  "IM2 Lesson 4.6",
+  "A balloon is 35 m above level ground. For elevation angles from just above 0° through 90°, which distances d to a ground observer are possible?",
+  "d ≥ 35 m",
+  "0 < d ≤ 35 m",
+  "All real distances",
+  "Compare the line of sight with the vertical leg.",
+  "The line of sight is at least the height. It equals 35 m directly overhead and grows without bound as the elevation tends to zero.",
+];
+const overheadAngle: StepCheck = [
+  "IM3 Lesson 9.3",
+  "At which angle between 0° and 180° does sin x reach its greatest value?",
+  "90°",
+  "45°",
+  "135°",
+  "Use the highest point on the unit circle.",
+  "At 90° the point is (0,1), so sine reaches 1. A positive constant divided by sine is then smallest on this branch.",
+];
+const overheadDistance: StepCheck = [
+  "IM2 Lesson 13.1",
+  "If d = 45/sin x meters and sin x reaches 1, what is the minimum distance for positive sine?",
+  "45 m",
+  "0 m",
+  "90 m",
+  "Find the greatest possible positive denominator.",
+  "Sine is at most 1. Dividing 45 by 1 gives 45 m. A smaller positive denominator increases the distance.",
+];
+const reciprocalCenter: StepCheck = [
+  "IM2 Lesson 8.7",
+  "The graph of csc x has central line y = 0. What is the central line after multiplying every output by 7?",
+  "y = 0",
+  "y = 7",
+  "y = −7",
+  "Check the image of the central line under a vertical stretch.",
+  "Multiplying zero by 7 leaves it at zero. There is no vertical translation.",
+];
+const sineStart: StepCheck = [
+  "IM3 Lesson 9.3",
+  "For y = 1/sin x, which x in [0°,90°] gives a zero denominator?",
+  "0°",
+  "45°",
+  "90°",
+  "Read sine from the vertical coordinate on the unit circle.",
+  "The unit circle begins at (1,0). The sine at 0° is 0. Its reciprocal is undefined there.",
+];
+const sineHalf: StepCheck = [
+  "IM3 Lesson 9.3",
+  "Where does sin x vanish strictly between 0° and 360°?",
+  "180°",
+  "90°",
+  "270°",
+  "Find the other crossing of the horizontal axis on the unit circle.",
+  "At 180° the point is (−1,0). Its vertical coordinate is zero, so cosecant has a vertical asymptote.",
+];
+const sineEnd: StepCheck = [
+  "IM3 Lesson 9.1",
+  "The first zero of sine in a cycle is at 0°. What angle returns to that same ray after one positive full turn?",
+  "360°",
+  "180°",
+  "90°",
+  "The terminal side must return to the positive x-axis.",
+  "A full turn adds 360°. At 180° sine also vanishes, but the ray points the opposite way.",
+];
+const tidePeriod: StepCheck = [
+  "IM3 Lesson 9.3",
+  "Water falls from a peak to the next trough in 4 hours and rises back to a peak in another 4 hours. What is the period?",
+  "8 hours",
+  "4 hours",
+  "2 hours",
+  "Measure from one peak to the next.",
+  "Both the fall and rise are parts of one cycle. The total time is 4 + 4 = 8 hours.",
+];
+const startingMaximum: StepCheck = [
+  "IM3 Lesson 9.4",
+  "A wave with midline 6 and amplitude 2 starts at a maximum. Which rule fits?",
+  "6 + 2 cos t",
+  "6 − 2 cos t",
+  "6 + 2 sin t",
+  "Check the initial value at t = 0.",
+  "The initial value must be 8. At zero, cosine is 1 and sine is 0. Only 6 + 2 cos t gives 8.",
+];
+const cosineAtTime: StepCheck = [
+  "IM3 Lesson 9.3",
+  "Using radians, evaluate h(t) = 9 + 4 cos(πt/6) when t = 4.",
+  "7",
+  "11",
+  "5",
+  "Substitute the time before finding the cosine.",
+  "At t = 4 the argument is 2π/3. Its cosine is −1/2. The result is 9 + 4(−1/2) = 7.",
+];
+
 export const dataAndTrigChecks: Record<string, Record<string, StepCheck>> = {
+  "8.1-1": {
+    "independent-2-population": population,
+    "independent-2-sample": sample,
+    "independent-2-method": systematic,
+    "independent-2-reason": fixedInterval,
+  },
   "8.1-2": {
     "independent-5-sample": sample,
     "independent-5-population": population,
@@ -1171,6 +1736,12 @@ export const dataAndTrigChecks: Record<string, Record<string, StepCheck>> = {
     "independent-11-sample": sample,
     "independent-11-population": population,
     "independent-11-reason": treatment,
+  },
+  "8.1-5": {
+    "independent-16-objective": purpose,
+    "independent-16-population": population,
+    "independent-16-item1-measure": preferenceMeasure,
+    "independent-16-item2-measure": factorMeasure,
   },
   "8.1-6": {
     "independent-18-study-type": observe,
@@ -1234,6 +1805,11 @@ export const dataAndTrigChecks: Record<string, Record<string, StepCheck>> = {
     "independent-8-higher-mean": higher,
     "independent-8-greater-spread": spread,
   },
+  "8.4-1": {
+    "independent-3-variable": randomQuantity,
+    "independent-3-type": discreteCount,
+    "independent-3-reason": continuousReason,
+  },
   "8.4-2": {
     "independent-fresh-p0": prize,
     "independent-fresh-p1": prize,
@@ -1263,12 +1839,27 @@ export const dataAndTrigChecks: Record<string, Record<string, StepCheck>> = {
     "independent-7-upper-2-5-lower": upperLower,
     "independent-7-upper-2-5-upper": tailBound,
   },
+  "8.4-6": {
+    "independent-9-numerator": belowMean,
+    "independent-9-z": negativeZ,
+    "independent-10-numerator": aboveMean,
+    "independent-10-z": zScore,
+  },
+  "8.4-7": {
+    "independent-13-lower-table-area": negativeTable,
+    "independent-13-upper-table-area": positiveTable,
+    "independent-13-interval-area": intervalArea,
+  },
   "8.4-8": {
     "independent-14b-lower": rightCut,
     "independent-14b-region": rightTail,
     "independent-14b-z": zScore,
     "independent-14b-probability": tailProbability,
     "independent-14b-percent": percent,
+  },
+  "8.5-1": {
+    "independent-2-z": critical,
+    "independent-2-error": meanError,
   },
   "8.5-2": {
     "independent-5-z": critical,
@@ -1285,6 +1876,40 @@ export const dataAndTrigChecks: Record<string, Record<string, StepCheck>> = {
     "independent-8-lower": low,
     "independent-8-upper": high,
     "independent-8-assumption": exerciseAssumption,
+  },
+  "8.5-4": {
+    "independent-10-center": estimateCenter,
+    "independent-10-advertised-error": estimateMargin,
+    "independent-10-implied-success-count": successes,
+    "independent-10-nphat": successes,
+    "independent-10-nqhat": failures,
+    "independent-10-impossible-count": wholeCount,
+    "independent-10-large-count": largeCount,
+  },
+  "9.1-1": {
+    "terminal-angle-degrees": standardDirection,
+  },
+  "9.1-2": {
+    "terminal-angle-degrees": signedRemainder,
+    "whole-revolutions": fullTurns,
+    "full-angle-degrees": fullMeasure,
+  },
+  "9.1-3": {
+    "positive-coterminal-degrees": positiveRay,
+    "negative-coterminal-degrees": negativeRay,
+  },
+  "9.1-4": {
+    radians: toRadians,
+  },
+  "9.1-5": {
+    degrees: toDegrees,
+  },
+  "9.1-6": {
+    radius: clockRadius,
+    "central-angle": clockAngle,
+    direction: clockDirection,
+    "arc-length-exact": arcExact,
+    "arc-length-approx": arcRound,
   },
   "9.2-3": {
     radius: radius,
@@ -1307,11 +1932,23 @@ export const dataAndTrigChecks: Record<string, Record<string, StepCheck>> = {
     "undefined-reason": zeroDivide,
     plot: rayPlot,
   },
+  "9.2-5": {
+    "terminal-angle": signedDirection,
+    "coterminal-angle-degrees": degreeRay,
+    quadrant: quadrant,
+    "reference-angle-degrees": acuteReference,
+  },
   "9.2-6": {
     "coterminal-angle": coterminal,
     quadrant: quadrant,
     "reference-angle": reference,
     "trig-value": trigValue,
+  },
+  "9.2-7": {
+    "part-a-equation": topRatio,
+    "part-a-distance": hypotenuseLength,
+    "part-b-equation": elevationRatio,
+    "part-b-shadow": horizontalLength,
   },
   "9.3-1": {
     cosine: unitCos,
@@ -1325,6 +1962,32 @@ export const dataAndTrigChecks: Record<string, Record<string, StepCheck>> = {
     secant: sec,
     cotangent: cot,
   },
+  "9.3-3": {
+    "first-maximum": peakInput,
+    "next-maximum": nextPeak,
+    period: peakGap,
+  },
+  "9.3-4": {
+    period: turnSeconds,
+    minimum: nearestEdge,
+    maximum: farthestEdge,
+    midline: wheelCenter,
+    model: wheelModel,
+    plot: wavePlot,
+  },
+  "9.3-5": {
+    "coterminal-angle": extraTurn,
+    sine: positiveSine,
+  },
+  "9.4-1": {
+    "independent-4-amplitude": amplitude,
+    "independent-4-midline": midline,
+    "independent-4-period": period,
+  },
+  "9.4-2": {
+    "independent-10-amplitude": cosAmplitude,
+    "independent-10-period": degreePeriod,
+  },
   "9.4-3": {
     "independent-14-amplitude": amplitude,
     "independent-14-period": period,
@@ -1336,6 +1999,13 @@ export const dataAndTrigChecks: Record<string, Record<string, StepCheck>> = {
     "independent-15-period": period,
     "independent-15-midline": midline,
     plot: wavePlot,
+  },
+  "9.4-5": {
+    "independent-18-angular-frequency": angularRate,
+    "independent-18-period": radianPeriod,
+    "independent-18-cycle-frequency": reciprocalTime,
+    "independent-18-domain": elapsedTime,
+    "independent-18-range": cosineRange,
   },
   "9.4-6": {
     "independent-20-amplitude": wheelRadius,
@@ -1382,6 +2052,17 @@ export const dataAndTrigChecks: Record<string, Record<string, StepCheck>> = {
     "x-intercept": cotZero,
     plot: cotPlot,
   },
+  "9.5-5": {
+    period: cscPeriod,
+    range: physicalRange,
+    "minimum-angle": overheadAngle,
+    "minimum-distance": overheadDistance,
+    midline: reciprocalCenter,
+    "left-pole": sineStart,
+    "middle-pole": sineHalf,
+    "right-pole": sineEnd,
+    plot: cscPlot,
+  },
   "9.6-1": {
     "i1-amplitude": amplitude,
     "i1-period": period,
@@ -1408,6 +2089,14 @@ export const dataAndTrigChecks: Record<string, Record<string, StepCheck>> = {
     "i3-domain": domain,
     "i3-range": range,
     plot: shiftPlot,
+  },
+  "9.6-4": {
+    "i4-amplitude": amplitude,
+    "i4-midline": midline,
+    "i4-period": tidePeriod,
+    "i4-model": startingMaximum,
+    "i4-at-9": cosineAtTime,
+    plot: wavePlot,
   },
   "9.6-5": {
     "i5-shift": midline,

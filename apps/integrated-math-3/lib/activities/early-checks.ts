@@ -1531,7 +1531,785 @@ const loss = [
   "At x = 0, a loss requires y < 0. Only (0, −14) fits.",
 ] as const;
 
+const priceStep = [
+  "IM1 Lesson 1.2",
+  "A pass costs $9. Each increase is $2. What is the price after n increases?",
+  "9 + 2n",
+  "2 + 9n",
+  "9 − 2n",
+  "Separate the starting price and change per increase.",
+  "Start at 9. Add 2 for each of the n increases.",
+] as const;
+const salesStep = [
+  "IM1 Lesson 1.2",
+  "A store sells 80 passes. Each price increase reduces sales by 4. How many sell after k increases?",
+  "80 − 4k",
+  "80 + 4k",
+  "4 − 80k",
+  "The number sold falls each time.",
+  "Start at 80 and subtract 4 for each of k increases.",
+] as const;
+const revenueStep = [
+  "IM1 Lesson 2.1",
+  "Price p is in dollars per ticket. A seller sells n tickets. Which expression gives revenue in dollars?",
+  "pn",
+  "p + n",
+  "p/n",
+  "Choose an operation that cancels the ticket units.",
+  "Each of n tickets brings in p dollars. Multiply to get pn dollars.",
+] as const;
+const salesWindow = [
+  "IM1 Lesson 6.1",
+  "For x ≥ 0, sales are 150 − 6x. What inputs keep sales nonnegative?",
+  "0 ≤ x ≤ 25",
+  "x ≥ 25",
+  "0 ≤ x ≤ 150",
+  "Require both x and sales to be at least zero.",
+  "Solve 6x ≤ 150 to get x ≤ 25. Include zero sales and zero increases.",
+] as const;
+const revenueRange = [
+  "IM1 Lesson 3.5",
+  "A continuous revenue curve rises from $40 to $70 and then falls to $0. What is the range?",
+  "[0,70]",
+  "[40,70]",
+  "[0,40]",
+  "Check both ends and the peak.",
+  "All values from the smallest output $0 through the peak $70 occur.",
+] as const;
+const readFirst = [
+  "IM1 Lesson 3.1",
+  "Consumption rose from 10 in 2008 to 16 in 2012. What input starts the interval?",
+  "2008",
+  "10",
+  "2012",
+  "Identify the earlier date on the input axis.",
+  "The inputs are years. The earlier one is 2008.",
+] as const;
+const readLast = [
+  "IM1 Lesson 3.1",
+  "A plot marks 8 units in 2011 and 12 in 2019. Which input ends this interval?",
+  "2019",
+  "12",
+  "8",
+  "Find the later horizontal coordinate.",
+  "The last year is 2019. The value 12 is its output.",
+] as const;
+const rateSign = [
+  "IM1 Lesson 4.2",
+  "The average rate is −4 liters per hour. What does the sign show?",
+  "The volume fell overall",
+  "The volume rose overall",
+  "The final volume was negative",
+  "Compare the ending volume with the starting volume.",
+  "Time increases. A negative change per hour means the ending volume is smaller.",
+] as const;
+const rateUnit = [
+  "IM1 Lesson 2.7",
+  "A graph shows thousands of liters against years. What are the units of average rate?",
+  "Thousands of liters per year",
+  "Years per thousand liters",
+  "Thousands of liters",
+  "Divide the output unit by the input unit.",
+  "The numerator measures change in thousands of liters. The denominator measures elapsed years.",
+] as const;
+const midpointTest = [
+  "IM1 Lesson 10.7",
+  "Which input lies halfway between 2.36 and 2.37?",
+  "2.365",
+  "2.35",
+  "2.375",
+  "Halve the distance between the endpoints.",
+  "The gap is 0.01. Add 0.005 to 2.36.",
+] as const;
+const roundRoot = [
+  "IM2 Lesson 12.3",
+  "A zero lies strictly between 1.465 and 1.47. Round it to the nearest hundredth.",
+  "1.47",
+  "1.46",
+  "1.5",
+  "Locate the midpoint of 1.46 and 1.47.",
+  "The zero is above the midpoint 1.465, so 1.47 is nearer.",
+] as const;
+const decimalValue = [
+  "IM1 Lesson 3.2",
+  "Evaluate f(0.3) for f(x) = 2x² − 3x + 1.",
+  "0.28",
+  "0.7",
+  "−0.72",
+  "Square the decimal before multiplying by 2.",
+  "2(0.09) − 0.9 + 1 = 0.28.",
+] as const;
+const heightModel = [
+  "IM1 Lesson 3.2",
+  "A ball starts 7 ft up with upward speed 24 ft/s. In h = −16t² + vt + c, choose v and c.",
+  "v = 24, c = 7",
+  "v = 7, c = 24",
+  "v = −24, c = 7",
+  "At t = 0 only the constant remains.",
+  "The initial height gives c = 7. Upward speed gives v = 24.",
+] as const;
+const landing = [
+  "IM2 Lesson 12.3",
+  "Which equation locates the instant a ball hits the ground if h(t) is height above ground?",
+  "h(t) = 0",
+  "t = 0",
+  "h(t) = h(0)",
+  "What is the height at impact?",
+  "At impact the vertical distance above ground is zero.",
+] as const;
+const timeChoice = [
+  "IM1 Lesson 3.2",
+  "A model starts at t = 0. Its ground times are −2 s and 6 s. Which apply?",
+  "6 s only",
+  "Both times",
+  "−2 s only",
+  "An elapsed time cannot precede the start.",
+  "Only 6 satisfies t ≥ 0. A negative root is outside the model.",
+] as const;
+const unitSquared = [
+  "Current step",
+  "When i = √(−1), what is i²?",
+  "−1",
+  "1",
+  "−i",
+  "Square the defining expression.",
+  "The imaginary unit satisfies i² = −1. Replace i² before combining real terms.",
+] as const;
+const rootProduct = [
+  "Current step",
+  "Simplify (2i√3)(3i√2).",
+  "−6√6",
+  "6√6",
+  "6i√6",
+  "Multiply the two imaginary units too.",
+  "The coefficient is 6 and the radical is √6. The product includes i² = −1.",
+] as const;
+const realMatch = [
+  "Current step",
+  "If (u + 2) + vi = 7 − 3i, which equation matches the real parts?",
+  "u + 2 = 7",
+  "u + 2 = −3",
+  "v = 7",
+  "Compare the terms without i.",
+  "Equality requires equal real parts. The real terms are u + 2 and 7.",
+] as const;
+const imagMatch = [
+  "Current step",
+  "If 2 + (v − 3)i = 2 − 5i, which equation matches the imaginary coefficients?",
+  "v − 3 = −5",
+  "v − 3 = 5",
+  "v − 3 = 2",
+  "Keep the sign of the multiplier of i.",
+  "The imaginary terms are (v − 3)i and −5i. Their coefficients must agree.",
+] as const;
+const linearMatch = [
+  "IM1 Lesson 2.3",
+  "Solve 4u − 3 = −1.",
+  "1/2",
+  "−1",
+  "−1/2",
+  "Undo subtraction before dividing.",
+  "Add 3 to both sides. Then 4u = 2, so u = 1/2.",
+] as const;
+const sumReal = [
+  "Current step",
+  "Find the real part of (−4 + 3i) + (7 − i).",
+  "3",
+  "2",
+  "−11",
+  "Combine only the real terms.",
+  "The real part is −4 + 7 = 3. The imaginary terms contribute 2i.",
+] as const;
+const sumImag = [
+  "Current step",
+  "What is the coefficient of i in (2 − i) + (3 − 4i)?",
+  "−5",
+  "5",
+  "3",
+  "The coefficient of −i is −1.",
+  "Add the coefficients −1 and −4 to get −5.",
+] as const;
+const distributeMinus = [
+  "IM1 Lesson 1.4",
+  "What is −(5 − 2z)?",
+  "−5 + 2z",
+  "−5 − 2z",
+  "5 + 2z",
+  "Multiply both terms by −1.",
+  "The product with 5 is −5. The product with −2z is +2z.",
+] as const;
+const subReal = [
+  "Current step",
+  "Find the real part of (−6 + i) − (−2 + 7i).",
+  "−4",
+  "−8",
+  "4",
+  "Subtract the entire second real term.",
+  "Subtracting −2 adds 2, so −6 + 2 = −4.",
+] as const;
+const subImag = [
+  "Current step",
+  "Find the coefficient of i in (5 − 3i) − (1 − 7i).",
+  "4",
+  "−10",
+  "−4",
+  "Distribute the minus sign first.",
+  "The coefficient is −3 − (−7) = −3 + 7 = 4.",
+] as const;
+const realProduct = [
+  "IM1 Lesson 1.4",
+  "In (5 − 3z)(−2 + z), what is the product of the two constants?",
+  "−10",
+  "10",
+  "−2",
+  "Multiply the terms without z.",
+  "The constant product is 5 times −2, or −10.",
+] as const;
+const outerTerm = [
+  "IM1 Lesson 1.4",
+  "In (4 − 3z)(2 − 5z), what is the product of 4 and the second term of the other factor?",
+  "−20z",
+  "20z",
+  "−6z",
+  "Include the sign of the variable term.",
+  "Multiply 4 by −5z to get −20z.",
+] as const;
+const innerTerm = [
+  "IM1 Lesson 1.4",
+  "In (2 − 5z)(−3 + 4z), what is the product of −5z and −3?",
+  "15z",
+  "−15z",
+  "−20z²",
+  "Two factors have negative signs.",
+  "The product of −5 and −3 is 15. One factor contains z.",
+] as const;
+const squareProduct = [
+  "IM1 Lesson 1.4",
+  "In (1 − 3z)(4 + 2z), what term comes from multiplying the two variable terms?",
+  "−6z²",
+  "−6z",
+  "6z²",
+  "Multiply the signed coefficients and the variables.",
+  "The coefficients give −6 and z times z gives z².",
+] as const;
+const replaceSquare = [
+  "Current step",
+  "For i² = −1, what is the real part of 5 + 7i − 3i²?",
+  "8",
+  "2",
+  "5",
+  "Replace i² before collecting terms.",
+  "The last term is +3. The real part is 5 + 3 = 8.",
+] as const;
+const joinImag = [
+  "Current step",
+  "Find the coefficient of j in 4 + 6j − 9j, where j² = −1.",
+  "−3",
+  "3",
+  "−15",
+  "Add the signed coefficients of j.",
+  "6j − 9j = −3j. The constant 4 stays separate.",
+] as const;
+const voltageUnit = [
+  "Current step",
+  "A circuit uses j for the imaginary unit. What is 3j times 2j?",
+  "−6",
+  "6j",
+  "6",
+  "Use the defining square of the imaginary unit.",
+  "The product is 6j². Replace j² with −1 to get −6.",
+] as const;
+const conjugate = [
+  "Current step",
+  "Which factor makes (−2 + 3i) times that factor a positive real number?",
+  "−2 − 3i",
+  "2 − 3i",
+  "2 + 3i",
+  "Keep the real part and negate the imaginary coefficient.",
+  "The conjugate is −2 − 3i. The product is 4 − 9i² = 13.",
+] as const;
+const realDenom = [
+  "Current step",
+  "Find (4 − 3i)(4 + 3i).",
+  "25",
+  "7",
+  "25i",
+  "The middle terms cancel.",
+  "4² − (3i)² = 16 + 9 = 25.",
+] as const;
+const splitFraction = [
+  "IM1 Lesson 1.4",
+  "Write (6 − 9z)/12 as a sum of reduced terms.",
+  "1/2 − (3/4)z",
+  "1/2 − 9z",
+  "6 − (3/4)z",
+  "Divide both terms by 12.",
+  "6/12 is 1/2. The coefficient −9/12 reduces to −3/4.",
+] as const;
+const speedConvert = [
+  "IM1 Lesson 2.7",
+  "Use 5280 ft per mile and 3600 s per hour. Convert 30 miles per hour to feet per second.",
+  "44 ft/s",
+  "22 ft/s",
+  "158400 ft/s",
+  "Convert the distance and the time.",
+  "Multiply 30 by 5280 and divide by 3600 to get 44 ft/s.",
+] as const;
+const motionModel = [
+  "IM1 Lesson 3.2",
+  "For d = vt + at²/2, use v = 8 ft/s and a = 6 ft/s². Choose the distance rule.",
+  "8t + 3t²",
+  "8t + 6t²",
+  "4t + 6t²",
+  "Halve the acceleration term only.",
+  "Substitution gives 8t + (6/2)t² = 8t + 3t² feet.",
+] as const;
+const cubeArea = [
+  "IM1 Lesson 11.3",
+  "A cube has edge x + 2 cm. Which expression gives its total surface area?",
+  "6(x + 2)²",
+  "(x + 2)³",
+  "6x² + 2",
+  "Each of six faces has the same area.",
+  "Each face is a square with area (x + 2)² cm². Multiply by six.",
+] as const;
+const edgeLimit = [
+  "IM1 Lesson 6.1",
+  "An edge of length s loses 4 cm. What restriction makes the new edge positive?",
+  "s > 4",
+  "s ≥ 0",
+  "s < 4",
+  "The remaining length must exceed zero.",
+  "Solve s − 4 > 0 by adding 4 to both sides.",
+] as const;
+const edgeChoice = [
+  "IM1 Lesson 6.1",
+  "The algebra gives original edges 9 and 1 cm. Each must lose 5 cm. Which can form a cube?",
+  "9 cm only",
+  "Both edges",
+  "1 cm only",
+  "Check the reduced length of each candidate.",
+  "9 − 5 = 4 is positive but 1 − 5 = −4 is impossible.",
+] as const;
+const edgeCheck = [
+  "IM1 Lesson 3.2",
+  "If s = 12, what is the new length after a reduction of 3 units?",
+  "9 units",
+  "15 units",
+  "36 units",
+  "Reduction subtracts a length.",
+  "The new length is s − 3 = 12 − 3 = 9.",
+] as const;
+const squareAdd = [
+  "IM2 Lesson 12.5",
+  "What constant makes x² − 14x + c a perfect square?",
+  "49",
+  "−7",
+  "196",
+  "Halve the signed linear coefficient and square it.",
+  "Half of −14 is −7. Its square is 49, so the expression equals (x − 7)².",
+] as const;
+const outsideChange = [
+  "IM2 Lesson 12.5",
+  "Adding 9 inside −2(x² + 6x) changes its value. What adjustment outside preserves the original value?",
+  "+18",
+  "−18",
+  "−9",
+  "Account for the factor outside the parentheses.",
+  "The change is −2 × 9 = −18. Adding 18 outside cancels it.",
+] as const;
+const vertexRule = [
+  "IM2 Lesson 12.5",
+  "Rewrite 2(x² − 4x + 4) + 5 in vertex form.",
+  "2(x − 2)² + 5",
+  "2(x + 2)² + 5",
+  "2(x − 4)² + 5",
+  "Factor the perfect square without changing the outside terms.",
+  "The inside expands from (x − 2)². Keep both the factor 2 and the constant 5.",
+] as const;
+const peakAt = [
+  "IM1 Lesson 3.5",
+  "A downward parabola has vertex (3,12). At what input is the maximum attained?",
+  "3",
+  "12",
+  "−3",
+  "The vertex gives an input and its output.",
+  "The first coordinate is the input 3. The second is the maximum value 12.",
+] as const;
+const heightTarget = [
+  "IM1 Lesson 2.4",
+  "A ball has height −5t² + 20t + 2. Which equation finds the times at height 7?",
+  "−5t² + 20t − 5 = 0",
+  "−5t² + 20t + 2 = 0",
+  "−5t² + 20t + 9 = 0",
+  "Set the height equal to 7 before moving terms.",
+  "Subtract 7 from both sides. The constant changes from 2 to −5.",
+] as const;
+const findD = [
+  "IM2 Lesson 12.6",
+  "Find b² − 4ac for 2x² − 3x − 4 = 0.",
+  "41",
+  "−23",
+  "17",
+  "Use both signed coefficients in the product.",
+  "(−3)² − 4(2)(−4) = 9 + 32 = 41.",
+] as const;
+const reverseB = [
+  "IM2 Lesson 12.6",
+  "For −2x² + 7x − 3 = 0, what is −b?",
+  "−7",
+  "7",
+  "2",
+  "Identify the coefficient of x, then take its opposite.",
+  "Here b = 7. Its opposite is −7.",
+] as const;
+const twiceA = [
+  "IM2 Lesson 12.6",
+  "For −3x² + 5x + 2 = 0, what is the denominator 2a?",
+  "−6",
+  "6",
+  "−3",
+  "Keep the sign of the leading term.",
+  "The leading coefficient is −3. Doubling it gives −6.",
+] as const;
+const lesserTime = [
+  "IM2 Lesson 12.6",
+  "For t = (−10 ± 6)/(−4), which value is smaller?",
+  "1",
+  "4",
+  "−1",
+  "Evaluate both signs before ordering.",
+  "The two values are −4/(−4) = 1 and −16/(−4) = 4. The smaller value is 1.",
+] as const;
+const greaterTime = [
+  "IM2 Lesson 12.6",
+  "For t = (−12 ± 8)/(−4), which value is greater?",
+  "5",
+  "1",
+  "−5",
+  "Dividing by a negative number reverses the order.",
+  "The candidates are −4/(−4) = 1 and −20/(−4) = 5. The greater value is 5.",
+] as const;
+const countTimes = [
+  "IM1 Lesson 3.2",
+  "A flight lasts from t = 0 to t = 8 seconds. A height occurs at 2 and 6 seconds. Which times fit the model?",
+  "Both times",
+  "Only 2 seconds",
+  "Only 6 seconds",
+  "Test each time against both endpoints.",
+  "Both 2 and 6 are between 0 and 8. A ball can pass the same height on the way up and on the way down.",
+] as const;
+const negativeD = [
+  "IM3 Lesson 1.3",
+  "If D = −12, how many real values can √D have?",
+  "0",
+  "1",
+  "2",
+  "What signs can real squares have?",
+  "Every real square is nonnegative. A negative discriminant gives no real square root.",
+] as const;
+const pairType = [
+  "IM3 Lesson 1.3",
+  "For a quadratic with real coefficients, the two roots are (6 ± √(−20))/2. What kind of pair is this?",
+  "Nonreal conjugates",
+  "Two irrational real roots",
+  "A repeated real root",
+  "Rewrite the negative radical with i.",
+  "The roots are 3 + i√5 and 3 − i√5. The imaginary parts are opposite and nonzero.",
+] as const;
+const signOfD = [
+  "IM2 Lesson 12.6",
+  "If b² = 16 and 4ac = 25, what is the sign of D?",
+  "Negative",
+  "Positive",
+  "Zero",
+  "Subtract 4ac from b².",
+  "D = 16 − 25 = −9, which is negative.",
+] as const;
+const gardenRule = [
+  "IM2 Lesson 11.1",
+  "A 3 by 7 rectangle gains x on each dimension. Its area must be at most 50. Choose the constraint.",
+  "(3 + x)(7 + x) ≤ 50",
+  "21 + x ≤ 50",
+  "(3 + x)(7 + x) ≥ 50",
+  "Use the new lengths and interpret the upper limit.",
+  "Multiply both new side lengths. At most includes equality and smaller areas.",
+] as const;
+const gardenExpand = [
+  "IM2 Lesson 11.2",
+  "Put (x + 2)(x + 5) ≤ 18 in standard form with zero on the right.",
+  "x² + 7x − 8 ≤ 0",
+  "x² + 7x + 10 ≤ 0",
+  "x² + 10x − 8 ≤ 0",
+  "Expand, then subtract 18 on both sides.",
+  "The product is x² + 7x + 10. Subtracting 18 gives constant −8.",
+] as const;
+const farLeft = [
+  "IM2 Lesson 12.3",
+  "What is the sign of (x + 4)(x − 1) when x < −4?",
+  "Positive",
+  "Negative",
+  "Zero",
+  "Check the two factors separately.",
+  "Both factors are negative to the left of −4, so the product is positive.",
+] as const;
+const betweenZeros = [
+  "IM2 Lesson 12.3",
+  "What is the sign of (x + 4)(x − 1) for −4 < x < 1?",
+  "Negative",
+  "Positive",
+  "Zero",
+  "Identify the factor that changes sign at −4.",
+  "The first factor is positive and the second is negative. Their product is negative.",
+] as const;
+const farRight = [
+  "IM2 Lesson 12.3",
+  "What is the sign of (x + 4)(x − 1) when x > 1?",
+  "Positive",
+  "Negative",
+  "Zero",
+  "Compare x with each zero.",
+  "Both factors are positive to the right of 1.",
+] as const;
+const nonpositive = [
+  "IM2 Lesson 12.3",
+  "A parabola opens up with zeros at −6 and 2. Where is its height at most zero?",
+  "Between the zeros, including both",
+  "Outside the zeros only",
+  "Everywhere",
+  "Include points on or below the axis.",
+  "The graph lies below the axis between the zeros. Each zero gives equality.",
+] as const;
+const increaseOnly = [
+  "IM1 Lesson 6.1",
+  "The width must increase by a positive amount x. Which restriction fits?",
+  "x > 0",
+  "x ≥ 0",
+  "x < 0",
+  "An increase must change the width.",
+  "Zero gives no change. The amount must exceed zero.",
+] as const;
+const domainOverlap = [
+  "IM1 Lesson 6.3",
+  "Combine x > 0 with −6 ≤ x ≤ 3. Which interval satisfies both?",
+  "(0,3]",
+  "[0,3]",
+  "[−6,3]",
+  "Keep only numbers in both sets.",
+  "Discard all inputs at or below zero. Keep the upper endpoint 3.",
+] as const;
+const largestAllowed = [
+  "IM1 Lesson 6.3",
+  "What is the greatest allowed increase for 0 < x ≤ 7?",
+  "7",
+  "6",
+  "There is no greatest increase",
+  "Check whether equality is allowed at 7.",
+  "The symbol ≤ includes 7 and excludes greater numbers.",
+] as const;
+const moneyUnits = [
+  "IM1 Lesson 2.7",
+  "Revenue is in hundreds of thousands of dollars. What output represents $2.4 million?",
+  "24",
+  "2.4",
+  "240",
+  "Count groups of $100,000.",
+  "2,400,000 divided by 100,000 gives 24.",
+] as const;
+const targetGap = [
+  "IM1 Lesson 2.7",
+  "A target is 32 units and the maximum is 29 units. Each unit is $1000. How far below the target is the maximum?",
+  "$3000",
+  "$29,000",
+  "$61,000",
+  "Subtract in the same units before converting.",
+  "The shortfall is 32 − 29 = 3 units, or $3000.",
+] as const;
+const abovePeak = [
+  "IM3 Lesson 1.1",
+  "A downward parabola has maximum value 22. How many points does it share with y = 25?",
+  "0",
+  "1",
+  "2",
+  "Compare the line height with the greatest output.",
+  "Every output is at most 22. No point has height 25.",
+] as const;
+const targetPossible = [
+  "IM3 Lesson 1.1",
+  "A sales target is $12,000 and the largest predicted revenue is $11,900. Is the target reachable under the model?",
+  "No",
+  "Yes, at the vertex",
+  "Yes, at two prices",
+  "Compare the required and largest possible amounts.",
+  "Even the peak falls $100 short. The model cannot reach the target.",
+] as const;
+
 export const earlyChecks: Record<string, Record<string, StepCheck>> = {
+  "1.1-3": {
+    "price-rule": priceStep,
+    "sales-rule": salesStep,
+    model: revenueStep,
+    "optimal-x": axis,
+    price: priceStep,
+    revenue: revenueStep,
+    domain: salesWindow,
+    range: revenueRange,
+  },
+  "1.1-6": {
+    estimate: rate,
+    "exact-rate": rate,
+    "start-year": readFirst,
+    "end-year": readLast,
+    direction: rateSign,
+    units: rateUnit,
+  },
+  "1.2-4": {
+    "left-coarse": bracket,
+    "right-coarse": bracket,
+    "left-y-021": decimalValue,
+    "left-y-022": decimalValue,
+    "right-y-228": decimalValue,
+    "right-y-229": decimalValue,
+    "left-int-y0": quadraticValue,
+    "left-int-y1": quadraticValue,
+    "right-int-y2": quadraticValue,
+    "right-int-y3": quadraticValue,
+    "midpoint-1": midpointTest,
+    "midpoint-2": midpointTest,
+    "left-root": roundRoot,
+    "right-root": roundRoot,
+  },
+  "1.2-5": {
+    height: heightModel,
+    "left-bound": bracket,
+    "right-bound": bracket,
+    root: readRoots,
+    "negative-root": readRoots,
+    interpretation: timeDomain,
+    event: landing,
+  },
+  "1.3-2": {
+    "left-coefficient": extract,
+    "left-radicand": radicand,
+    "right-coefficient": extract,
+    "right-radicand": radicand,
+    "imaginary-unit-squared": unitSquared,
+    "real-coefficient": rootProduct,
+    "radical-factor": radicand,
+  },
+  "1.3-4": {
+    "real-match": realMatch,
+    "imaginary-match": imagMatch,
+    x: linearMatch,
+    y: linearMatch,
+  },
+  "1.3-5": {
+    "sum-real-part": sumReal,
+    "sum-imaginary-coefficient": sumImag,
+    "distributed-real-part": distributeMinus,
+    "distributed-imaginary-coefficient": distributeMinus,
+    "difference-real-part": subReal,
+    "difference-imaginary-coefficient": subImag,
+  },
+  "1.3-6": {
+    "product-real-term": realProduct,
+    "product-first-imaginary-term": outerTerm,
+    "product-second-imaginary-term": innerTerm,
+    "product-square-term": squareProduct,
+    "i-square": unitSquared,
+    "real-part": replaceSquare,
+    "imaginary-coefficient": sumImag,
+    "voltage-real-term": realProduct,
+    "voltage-first-imaginary-term": outerTerm,
+    "voltage-second-imaginary-term": innerTerm,
+    "voltage-square-term": squareProduct,
+    "j-square": voltageUnit,
+    "voltage-real-part": replaceSquare,
+    "voltage-imaginary-coefficient": joinImag,
+  },
+  "1.3-7": {
+    "conjugate-real-part": conjugate,
+    "conjugate-imaginary-coefficient": conjugate,
+    "real-numerator": replaceSquare,
+    "imaginary-numerator": sumImag,
+    "real-denominator": realDenom,
+    "real-part": splitFraction,
+    "imaginary-coefficient": splitFraction,
+  },
+  "1.4-3": {
+    "speed-conversion": speedConvert,
+    model: motionModel,
+    "zero-form": zeroForm,
+    factorization: trinomial,
+    "negative-time": factorRoots,
+    "positive-time": factorRoots,
+    "feasible-time": timeChoice,
+    reason: timeDomain,
+  },
+  "1.5-6": {
+    model: cubeArea,
+    "square-form": isolateSquare,
+    "candidate-positive": squareRoots,
+    "candidate-negative": squareRoots,
+    restriction: edgeLimit,
+    feasible: edgeChoice,
+    "reduced-side": edgeCheck,
+    check: cubeArea,
+  },
+  "1.5-9": {
+    "square-term": squareAdd,
+    "outside-adjustment": outsideChange,
+    "vertex-form": vertexRule,
+  },
+  "1.5-11": {
+    "standard-form": heightModel,
+    "square-term": squareAdd,
+    "vertex-form": vertexRule,
+    axis: axis,
+    "symmetric-time": symmetricInputs,
+    "peak-time": peakAt,
+    "maximum-height": peak,
+  },
+  "1.6-1": {
+    "target-equation": heightTarget,
+    discriminant: findD,
+    "negated-b": reverseB,
+    denominator: twiceA,
+    "time-1": lesserTime,
+    "time-2": greaterTime,
+    "earliest-time": timeDomain,
+    "feasible-count": countTimes,
+  },
+  "1.6-5": {
+    discriminant: findD,
+    "root-count": negativeD,
+    "root-type": pairType,
+    "discriminant-sign": signOfD,
+  },
+  "1.7-5": {
+    model: gardenRule,
+    "standard-form": gardenExpand,
+    "factored-form": trinomial,
+    "left-sign": farLeft,
+    "middle-sign": betweenZeros,
+    "right-sign": farRight,
+    region: nonpositive,
+    endpoints: closed,
+    "algebraic-interval": closedInterval,
+    domain: increaseOnly,
+    "feasible-interval": domainOverlap,
+    maximum: largestAllowed,
+    plot: zeroPoints,
+  },
+  "1.8-4": {
+    "target-units": moneyUnits,
+    "maximum-price": peakAt,
+    "maximum-units": peak,
+    "difference-units": targetGap,
+    "intersection-count": abovePeak,
+    "meets-target": targetPossible,
+    plot: twoRules,
+  },
   "1.1-1": {
     axis: axis,
     vertex: vertex,

@@ -8,7 +8,7 @@ import {
 } from "./_generated/server";
 import { internal } from "./_generated/api";
 import type { Doc, Id } from "./_generated/dataModel";
-import { ConvexError, convexToJson, v } from "convex/values";
+import { ConvexError, convexToJson, v, type Value } from "convex/values";
 import { practiceSubmissionEnvelopeValidator } from "./practice_submission";
 import {
   normalizePracticeValue,
@@ -686,6 +686,7 @@ function validateCanonicalIm3PilotSubmission(
 function sameServerOwnedRequest(
   existing: PracticeSubmissionEnvelope,
   received: PracticeSubmissionEnvelope,
+  lessonPractice = false,
 ): boolean {
   const existingKeys = Object.keys(existing.answers).sort();
   const receivedKeys = Object.keys(received.answers).sort();
@@ -697,8 +698,14 @@ function sameServerOwnedRequest(
     existingKeys.every(
       (key, index) =>
         key === receivedKeys[index] &&
-        normalizePracticeValue(existing.answers[key]) ===
-          normalizePracticeValue(received.answers[key]),
+        // Table cells and polygon vertices are graded by position. The generic
+        // comparison sorts arrays and would accept a different answer on retry.
+        (lessonPractice &&
+        (Array.isArray(existing.answers[key]) || Array.isArray(received.answers[key]))
+          ? JSON.stringify(convexToJson(existing.answers[key] as Value)) ===
+            JSON.stringify(convexToJson(received.answers[key] as Value))
+          : normalizePracticeValue(existing.answers[key]) ===
+            normalizePracticeValue(received.answers[key])),
     )
   );
 }
@@ -2488,6 +2495,7 @@ async function legacySubmitActivityHandler(ctx: MutationCtx, args: LegacySubmiss
       !sameServerOwnedRequest(
         existingSubmission.submissionData as unknown as PracticeSubmissionEnvelope,
         args.submissionData,
+        activity.componentKey === LESSON11_COMPONENT,
       )
     ) {
       throw new Error("idempotency_conflict");
