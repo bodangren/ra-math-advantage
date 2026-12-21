@@ -634,7 +634,7 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   assert.match(await standard("S-ID.B.6").innerText(), /subpart/);
   assert.equal(await decide("S-ID.B.6a", "Earlier").count(), 1);
   assert.equal(await decide("A-REI.B.4b", "Earlier").locator('option[value="M"]').count(), 0);
-  assert.equal(await decide("A-REI.B.4b", "Current").locator('option[value="M"]').count(), 1);
+  assert.equal(await decide("A-REI.B.4b", "Current").locator('option[value="M"]').count(), 0);
   assert.equal(await decide("N-CN.C.7", "Earlier").inputValue(), "U");
   assert.equal(await decide("N-CN.C.7", "Current").inputValue(), "U");
   assert.equal(await decide("F-BF.B.3", "Current").locator("option").count(), 1);
@@ -696,6 +696,26 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   assert.equal(fixtureAll.length, 289);
   await pull("Earlier cutoff (UTC)").fill("2026-12-01");
   await pull("Current cutoff (UTC)").fill("2026-12-15");
+  await evidence.fill(taskRows("2.1-3", "2026-12-05T00:00:00.000Z").join("\n"));
+  await inspect.click();
+  assert.match(await standard("A-SSE.A.1a").innerText(), /3\/3.*Component/);
+  assert.equal(await decide("A-SSE.A.1a", "Current").locator('option[value="M"]').count(), 0);
+  assert.equal(await decide("A-SSE.A.1a", "Current").inputValue(), "U");
+  const exercise = (key) => taskRows(key, "2026-12-05T00:00:00.000Z");
+  await evidence.fill([...exercise("8.4-2"), ...exercise("5.1-4"), ...exercise("5.1-2")].join("\n"));
+  await inspect.click();
+  const mastery = (code) => decide(code, "Current").locator('option[value="M"]').count();
+  for (const code of ["S-MD.A.2", "F-LE.A.2", "F-IF.C.7e"]) {
+    assert.match(await standard(code).innerText(), /Direct skill link.*limited lesson evidence/i);
+    assert.equal(await mastery(code), 0);
+    assert.equal(await decide(code, "Current").inputValue(), "U");
+  }
+  await evidence.fill([...exercise("5.3-3"), ...exercise("5.3-2")].join("\n"));
+  await inspect.click();
+  for (const code of ["F-LE.A.2", "F-IF.C.7e"]) {
+    assert.equal(await mastery(code), 1);
+    assert.equal(await decide(code, "Current").inputValue(), "U");
+  }
   await evidence.fill(fixtureAll.join("\n"));
   await inspect.click();
   assert.match(await message.innerText(), /201 tasks · 201 attempts · 289 standard links/);
@@ -1078,4 +1098,146 @@ test("separate the IM2 function checks and optional expected value work from cor
   check("628", "IM3-M08-O05", "partial_operation");
   assert.equal(skill("628")["IM3 examples without a matching lesson placement"], "");
   assert.ok(lesson("IM3.8.4")["Skill rows"].split(" | ").includes("628"));
+});
+
+test("match every Independent assignment and skill placement in both directions", () => {
+  const html = readFileSync(
+    new URL("../../../outputs/hs-curriculum-review.html", import.meta.url),
+    "utf8",
+  );
+  const { skills, lessons, objectives, standards, map } = JSON.parse(
+    html.split('<script id="data" type="application/json">')[1].split("</script>")[0],
+  );
+  const { assigned } = JSON.parse(
+    readFileSync(
+      new URL(
+        "../../../apps/integrated-math-3/curriculum/skill-graph/im3-independent-practice-credit.json",
+        import.meta.url,
+      ),
+      "utf8",
+    ),
+  );
+  const rows = (value) => value.split(" | ").filter(Boolean);
+  const byLesson = new Map(lessons.map((lesson) => [lesson.Lesson, lesson]));
+  const assignments = {};
+  let count = 0;
+  for (const [index, skill] of skills.entries()) {
+    const n = skill["Review row"];
+    assert.equal(n, String(index + 1));
+    const places = rows(skill["All lessons and evidence status"]).map((v) => v.split(" ")[0]);
+    assert.equal(places.length, new Set(places).size);
+    assert.equal(skill["First lesson"], places[0]);
+    for (const id of places) {
+      assert.ok(rows(byLesson.get(id)["Skill rows"]).includes(n), n + " at " + id);
+      count++;
+    }
+    for (const label of rows(skill["IM3 Independent examples"])) {
+      const key = label.slice(4);
+      const id = "IM3." + key.split("-")[0];
+      assert.ok(places.includes(id), label + " at row " + n);
+      assert.ok(rows(byLesson.get(id)["IM3 Independent assignments"]).includes(label), label);
+      assert.equal(assignments[key], undefined);
+      assignments[key] = skill["Skill ID"];
+    }
+    assert.ok(!skill["IM3 examples without a matching lesson placement"]);
+  }
+  assert.deepEqual(assignments, assigned);
+  assert.equal(Object.keys(assigned).length, 201);
+  assert.equal(new Set(skills.map((s) => s["Skill ID"])).size, 942);
+  assert.equal(count, 1105);
+  assert.equal(
+    lessons.reduce((sum, l) => sum + rows(l["Skill rows"]).length, 0),
+    count,
+  );
+  const assignmentLinks = new Map();
+  for (const standard of standards) {
+    for (const key of ["IM3 direct skill and lesson", "IM3 direct skill only"]) {
+      for (const id of rows(standard[key] || "")) {
+        const pair = id + " " + standard["Common Core"];
+        assert.ok(!assignmentLinks.has(pair), pair);
+        assignmentLinks.set(pair, key);
+      }
+    }
+  }
+  const expectedLinks = new Map();
+  for (const skill of skills) {
+    for (const id of rows(skill["IM3 Independent examples"])) {
+      const direct = rows(skill["All lessons and evidence status"]).includes(
+        id.split("-")[0].replace(" ", ".") + " direct",
+      );
+      for (const code of rows(skill["Direct Common Core"])) {
+        expectedLinks.set(
+          id + " " + code,
+          direct ? "IM3 direct skill and lesson" : "IM3 direct skill only",
+        );
+      }
+    }
+  }
+  assert.deepEqual(assignmentLinks, expectedLinks);
+  assert.equal(
+    [...assignmentLinks.values()].filter((v) => v === "IM3 direct skill and lesson").length,
+    72,
+  );
+  for (const objective of objectives) {
+    const links = rows(objective["Skill links by scope"]);
+    assert.equal(new Set(links).size, links.length, objective.Objective);
+    for (const entry of links) {
+      const [id, scope] = entry.split(" ");
+      const field = scope === "direct" ? "Direct skill rows" : "Other skill rows";
+      assert.ok(rows(objective[field]).includes(id), objective.Objective + " " + entry);
+    }
+  }
+  assert.equal(assignmentLinks.size, 114);
+  assert.equal(assignmentLinks.get("IM3 5.1-2 F-IF.C.7e"), "IM3 direct skill only");
+  assert.equal(assignmentLinks.get("IM3 5.3-2 F-IF.C.7e"), "IM3 direct skill and lesson");
+  assert.equal(skills[941]["Review status"], "draft");
+  assert.equal(skills[941]["Direct Common Core"], "");
+  assert.equal(skills[941]["Component Common Core"], "F-TF.A.2");
+  assert.ok(
+    rows(standards.find((s) => s["Common Core"] === "F-TF.A.2")["IM3 component rows"]).includes(
+      "942",
+    ),
+  );
+  for (const [id, n, scope] of [
+    ["IM3-M05-O01", "272", "partial_operation"],
+    ["IM3-M05-O05", "272", "direct"],
+    ["IM3-M06-O01", "904", "partial_operation"],
+    ["APPC-3.8.A", "942", "supported_step"],
+  ]) {
+    const row = objectives.find((o) => o.Objective === id);
+    assert.ok(rows(row["Skill links by scope"]).includes(n + " " + scope));
+    assert.equal(rows(row["Direct skill rows"]).includes(n), scope === "direct");
+  }
+  const entry = map.find((r) => r.Course === "IM3" && r["Common Core"] === "A-SSE.A.1a");
+  assert.equal(entry["Course decision"], "Component only");
+  assert.equal(entry["Direct skill rows"], "");
+  assert.ok(rows(entry["Component rows"]).includes("868"));
+});
+
+test("follow the shared tangent skill from the skill page and the teacher key", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
+  page.setDefaultTimeout(3500);
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", { name: "Skills", exact: true }).click();
+  await page.fill("#search", "919");
+  await page.locator("#list summary").click();
+  assert.match(await page.locator("footer").innerText(), /7cabb5f/);
+  const related = page.locator("#list [data-row='942']");
+  assert.equal(await related.count(), 1);
+  assert.match(await page.innerText("#list"), /Draft prerequisite/);
+  assert.doesNotMatch(await page.innerText("#list"), /Hard prerequisites/);
+  await related.click();
+  assert.match(await page.innerText("#list"), /IM3\.9\.3 partial_operation/);
+  assert.match(await page.innerText("#list"), /APPC\.3\.2 partial_operation/);
+  assert.match(await page.innerText("#list"), /APPC\.3\.8 supported_step/);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.getByRole("button", { name: "Prerequisites", exact: true }).click();
+  await page.selectOption("#target", "919");
+  assert.match(await page.innerText("#relation"), /IM3 9\.3 · APPC 3\.2 · APPC 3\.8/);
+  assert.equal(await page.locator("#sheet [data-row='942']:visible").count(), 0);
+  await page.locator("#showKey").click();
+  await page.locator("#sheet [data-row='942']").click();
+  assert.match(await page.innerText("#list summary"), /Evaluate tangent/);
 });
