@@ -1,4 +1,5 @@
 "use client";
+import { OptionalPracticeLink } from "./OptionalPracticeLink";
 import { parseEvidenceResponse, postPracticeJson } from "@/lib/practice/submission-client";
 
 import { useRef, useState } from "react";
@@ -123,6 +124,7 @@ export function PrecalculusTopic15PolynomialInequalityPracticePilot({
   const [attemptKey, setAttemptKey] = useState(0);
   const router = useRouter();
   const [status, setStatus] = useState<PracticeStatus>("idle");
+  const [evidenceSaved, setEvidenceSaved] = useState(false);
   const [serverScore, setServerScore] = useState<{ score: number; maxScore: 3 } | null>(null);
   const [serverFeedback, setServerFeedback] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
@@ -146,6 +148,7 @@ export function PrecalculusTopic15PolynomialInequalityPracticePilot({
     } else {
       setFeedback("Your practice was saved.");
     }
+    setEvidenceSaved(evidence.persisted && evidence.decision.exposureState === "introduced");
     setStatus("saved");
     router.refresh();
   }
@@ -234,6 +237,12 @@ export function PrecalculusTopic15PolynomialInequalityPracticePilot({
           {feedback}
         </p>
       )}
+      <OptionalPracticeLink
+        topic="1.5"
+        index={2}
+        blocked={status === "idle" && knowledgeState?.readiness === "blocked"}
+        savedScore={status === "saved" && evidenceSaved ? serverScore : null}
+      />
       {status === "error" && (
         <div className="mt-4 grid gap-3" role="alert">
           <p>{PRACTICE_ERROR}</p>
@@ -257,6 +266,7 @@ export function PrecalculusTopic15PolynomialInequalityPracticePilot({
             envelopeBodyRef.current = null;
             createKeyRef.current = null;
             submissionIdRef.current = null;
+            setEvidenceSaved(false);
             setServerScore(null);
             setServerFeedback(null);
             setFeedback(null);

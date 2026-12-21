@@ -1,9 +1,10 @@
+import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { lessonChecks } from "@/lib/lesson-checks";
 
 const stages = ["entry", "step", "retry", "returnTask"] as const;
 
-it("keeps the 12 earlier skills on the intended topics, including two separate 1.5 checks", () => {
+it("keeps all 25 checks on the intended topics", () => {
   const links = Object.fromEntries(
     Object.entries(lessonChecks).map(([topic, checks]) => [
       topic,
@@ -11,8 +12,11 @@ it("keeps the 12 earlier skills on the intended topics, including two separate 1
     ]),
   );
   expect(links).toEqual({
-    "1.2": ["Integrated Math 3, Lesson 1.1"],
-    "1.5": ["Integrated Math 3, Lesson 1.4", "Integrated Math 3, Lesson 3.5"],
+    "1.1":["Integrated Math 1, Lesson 3.5","Integrated Math 1, Lesson 4.2"],
+    "1.2":["Integrated Math 3, Lesson 1.1","Integrated Math 1, Lesson 4.2","Integrated Math 1, Lesson 4.2","Integrated Math 2, Lesson 12.1","Integrated Math 1, Lesson 4.2"],
+    "1.3":["Integrated Math 1, Lesson 4.2","Integrated Math 3, Lesson 1.1"],
+    "1.4":["Integrated Math 2, Lesson 11.1","Integrated Math 3, Lesson 2.1","Integrated Math 2, Lesson 8.3","AP Precalculus, Topic 1.3"],
+    "1.5":["Integrated Math 3, Lesson 1.4","Integrated Math 3, Lesson 3.5","Integrated Math 3, Lesson 1.4"],
     "1.6": ["Integrated Math 1, Lesson 3.5"],
     "1.7": ["Integrated Math 3, Lesson 2.1"],
     "1.8": ["Integrated Math 3, Lesson 7.4"],
@@ -42,8 +46,8 @@ it("gives a distinct entry, earlier step, retry and return with one listed key e
     expect(check.entry.answer).not.toBe(check.returnTask.answer);
     expect(check.step.answer).not.toBe(check.retry.answer);
   }
-  expect(titles.size).toBe(12);
-  expect(prompts.size).toBe(48);
+  expect(titles.size).toBe(25);
+  expect(prompts.size).toBe(100);
 });
 
 function keys(topic: string, index = 0) {
@@ -125,4 +129,26 @@ it("connects both tangent graphs to the undefined ratio at a vertical ray", () =
     expect(task.explanation).toContain("±π/2");
     expect(task.explanation).toContain("y/x is undefined");
   }
+});
+
+
+it("matches the independently reviewed keys for 13 added skill checks",()=>{
+  expect(keys("1.1",0)).toEqual(["[−6, −2], [3, 7], [−2, 3]", "It increases.", "It decreases.", "[4, 8], [−5, 0], [0, 4]"]);
+  expect(keys("1.1",1)).toEqual(["It rises in a straight line, then rises at half the initial rate.", "The height rises more slowly.", "It rises more steeply.", "2 then 6"]);
+  expect(keys("1.2",1)).toEqual(["C", "−4", "−3/2", "Q"]);
+  expect(keys("1.2",2)).toEqual(["C, A, B", "−2", "1/2", "Q, R, P"]);
+  expect(keys("1.2",3)).toEqual(["[3, 8]", "3", "x = −4", "[−2, 5]"]);
+  expect(keys("1.2",4)).toEqual(["Volume in the original tank", "Elevation falls 18 meters per kilometer.", "−7 milliliters per poster", "x = distance from the gate, y = distance to the wall"]);
+  expect(keys("1.3",0)).toEqual(["Quadratic of degree 2", "Yes. Both slopes are 3.", "No. The slopes are −2 and −1.", "Linear"]);
+  expect(keys("1.3",1)).toEqual(["Concave up because the rates increase", "−3", "4", "Concave down because the rates decrease"]);
+  expect(keys("1.4",0)).toEqual(["4 and −4", "−3x³", "5x³", "5 and 7"]);
+  expect(keys("1.4",1)).toEqual(["Left up and right down.", "6 and −8", "9 and −1", "Both go down."]);
+  expect(keys("1.4",2)).toEqual(["0 and 4", "−6", "5", "1 and −4"]);
+  expect(keys("1.4",3)).toEqual(["Positive and decreasing", "The graph is concave up.", "Concave down", "Negative and increasing"]);
+  expect(keys("1.5",2)).toEqual(["(−5, 2) ∪ (7, ∞)", "−4 and 3", "−3 and 6", "(−∞, −2] ∪ {4}"]);
+});
+it("distinguishes an endpoint comparison from a change throughout the interval",()=>{
+  const text = readFileSync("curriculum/topics/unit-1-topic-1.2.md","utf8");
+  expect(text).not.toMatch(/average rate of change indicates the function is (increasing|decreasing)/i);
+  expect(text).toContain("The average rate compares the endpoints");
 });

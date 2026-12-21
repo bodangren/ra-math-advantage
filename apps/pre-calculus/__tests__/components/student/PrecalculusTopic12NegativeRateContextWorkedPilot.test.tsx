@@ -93,6 +93,9 @@ describe("PrecalculusTopic12NegativeRateContextWorkedPilot", () => {
 
     render(<PrecalculusTopic12NegativeRateContextWorkedPilot />);
 
+    expect(screen.getByText(/record the total only when a team scores/i)).toHaveTextContent(
+      /same score can occur at different times/i,
+    );
     expect(sourceAnswer).toBe("B");
     expect(sourceVariant.prompt).toBe(SOURCE_PROMPT);
     expect(sourceVariant.options).toStrictEqual(SOURCE_OPTIONS);

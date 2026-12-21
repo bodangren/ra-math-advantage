@@ -14,15 +14,27 @@ vi.mock("@/lib/auth/server", () => ({
 }));
 vi.mock("@/lib/convex/server", () => ({
   fetchInternalQuery: query,
-  internal: { course: { getLesson: "getLesson" } },
+  internal: {
+    activities: {
+      getApprovedTopic11WorkedSource: "source",
+      getTopic11LearnerDeliveryState: "state",
+      getApprovedPrecalculusPilot: "pilot",
+      getSavedTopic11Practice: "results",
+    },
+    course: { getLesson: "getLesson" },
+  },
 }));
 
 vi.mock("@/components/course/LessonResponse", () => ({ LessonResponse: () => null }));
 vi.mock("@/components/student/PrecalculusTopic11DailyCurriculumPilot", () => ({}));
 vi.mock("@/components/student/PrecalculusMasteryAdvantagePilot", () => ({}));
 it.each([
-  ["1.5", 2],
-  ["1.05", 2],
+  ["1.1", 2],
+  ["1.2", 5],
+  ["1.3", 2],
+  ["1.4", 4],
+  ["1.5", 3],
+  ["1.05", 3],
   ["1.10", 1],
   ["2.10", 1],
   ["4.3", 1],
@@ -32,6 +44,12 @@ it.each([
     title: "Lesson",
     phases: [{ _id: "ex", title: "Explore", sections: [], responses: [] }],
   });
+  if (topic === "1.1")
+    query
+      .mockResolvedValueOnce(null)
+      .mockResolvedValueOnce(null)
+      .mockResolvedValueOnce([])
+      .mockResolvedValueOnce(null);
   render(await LessonPage({ params: Promise.resolve({ topic }) }));
   const region = screen.queryByRole("region", { name: "Optional practice" });
   if (!count) {
@@ -41,6 +59,8 @@ it.each([
   }
   expect(document.getElementById("optional-practice")).toBe(region);
   expect(region).toHaveAttribute("tabindex", "-1");
+  for (let i = 1; i <= count; i++)
+    expect(region!.querySelector("summary#optional-practice-" + i)).not.toBeNull();
   expect(within(region!).getAllByText("Try the problem")).toHaveLength(count);
   expect(region!.querySelector("a")!.hash).toBe(
     "#" + screen.getByRole("navigation", { name: "Lesson phases" }).id,

@@ -1,4 +1,5 @@
 "use client";
+import { OptionalPracticeLink } from "./OptionalPracticeLink";
 
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -58,6 +59,7 @@ export function PrecalculusTopic12PointwisePracticePilot({
   const [status, setStatus] = useState<"idle" | "saving" | "ready" | "error">("idle");
   const [feedback, setFeedback] = useState<string | null>(null);
   const [serverFeedback, setServerFeedback] = useState<string | null>(null);
+  const [evidenceSaved, setEvidenceSaved] = useState(false);
   const [serverScore, setServerScore] = useState<{ score: number; maxScore: number } | null>(null);
   const [hasOpaqueSubmission, setHasOpaqueSubmission] = useState(false);
   const envelopeRef = useRef<Record<string, unknown> | null>(null);
@@ -119,6 +121,7 @@ export function PrecalculusTopic12PointwisePracticePilot({
     } else {
       setFeedback("Your practice was saved.");
     }
+    setEvidenceSaved(evidence.persisted && evidence.decision.exposureState === "introduced");
     setStatus("ready");
     router.refresh();
   }
@@ -230,6 +233,12 @@ export function PrecalculusTopic12PointwisePracticePilot({
             .join(" ")}
         </p>
       )}
+      <OptionalPracticeLink
+        topic="1.2"
+        index={1}
+        blocked={status === "idle" && knowledgeState?.readiness === "blocked"}
+        savedScore={status === "ready" && evidenceSaved ? serverScore : null}
+      />
       {status === "error" && feedback && (
         <div className="mt-4 grid gap-3" role="alert">
           <p>{feedback}</p>
@@ -255,6 +264,7 @@ export function PrecalculusTopic12PointwisePracticePilot({
             submissionIdRef.current = null;
             setFeedback(null);
             setServerFeedback(null);
+            setEvidenceSaved(false);
             setServerScore(null);
             setHasOpaqueSubmission(false);
             setStatus("idle");

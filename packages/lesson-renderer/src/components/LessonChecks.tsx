@@ -25,7 +25,15 @@ const stages = {
   returnTask: "Try a new problem",
 };
 
-function Check({ check, returnId }: { check: LessonCheck; returnId: string }) {
+function Check({
+  check,
+  returnId,
+  number,
+}: {
+  check: LessonCheck;
+  returnId: string;
+  number: number;
+}) {
   const name = useId();
   const prompt = useRef<HTMLLegendElement>(null);
   const feedback = useRef<HTMLDivElement>(null);
@@ -61,7 +69,9 @@ function Check({ check, returnId }: { check: LessonCheck; returnId: string }) {
 
   return (
     <details className="my-3 rounded-lg border p-4 [overflow-wrap:anywhere]">
-      <summary className="cursor-pointer py-1 font-semibold">{check.title}</summary>
+      <summary id={`optional-practice-${number}`} className="cursor-pointer py-1 font-semibold">
+        {check.title}
+      </summary>
       <div className="mt-3 space-y-3">
         <p>The app does not save these answers or change your grade.</p>
         <div id={name}>
@@ -148,8 +158,8 @@ export function LessonChecks({ checks, returnId }: { checks?: LessonCheck[]; ret
   return (
     <section id="optional-practice" tabIndex={-1} aria-label="Optional practice" className="my-5">
       <h2 className="text-lg font-semibold">Optional practice</h2>
-      {checks.map((check) => (
-        <Check key={check.entry.prompt} check={check} returnId={returnId} />
+      {checks.map((check, index) => (
+        <Check number={index + 1} key={check.entry.prompt} check={check} returnId={returnId} />
       ))}
     </section>
   );

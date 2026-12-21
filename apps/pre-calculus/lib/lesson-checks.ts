@@ -1,6 +1,105 @@
 import type { LessonCheck } from "@math-platform/lesson-renderer/components";
 
 export const lessonChecks: Record<string, LessonCheck[]> = {
+  "1.1": [
+    {
+      title: "Intervals of increase, decrease and constant value",
+      earlierLesson: "Integrated Math 1, Lesson 3.5",
+      entry: {
+        prompt:
+          "Join (−6, −8), (−2, −3), (3, −3) and (7, −5) in order with line segments. Which list gives the full intervals of increase, decrease and constant value, in that order?",
+        choices: [
+          "[−6, −2], [−2, 3], [3, 7]",
+          "[−6, −2], [3, 7], [−2, 3]",
+          "[3, 7], [−6, −2], [−2, 3]",
+          "None, [−6, 7], none",
+        ],
+        answer: "[−6, −2], [3, 7], [−2, 3]",
+        explanation:
+          "Read from left to right. The output rises from −8 to −3, stays at −3 and falls to −5. Use the input coordinates to give each interval.",
+      },
+      step: {
+        prompt:
+          "A segment joins (−9, −11) to (−4, −6). How does the output change as the input increases from −9 to −4?",
+        choices: ["It decreases.", "It stays constant.", "It increases."],
+        answer: "It increases.",
+        explanation:
+          "The output changes from −11 to −6. Since −6 is greater than −11, the segment rises.",
+      },
+      retry: {
+        prompt:
+          "A graph consists of the segment from (2, −1) to (9, −7). What happens to the output from left to right?",
+        choices: ["It decreases.", "It increases.", "It stays constant."],
+        answer: "It decreases.",
+        explanation:
+          "The right endpoint has output −7. This is less than −1, so the segment falls.",
+      },
+      returnTask: {
+        prompt:
+          "Join (−5, 2), (0, −4), (4, −4) and (8, −1) in order with line segments. Which list gives the full intervals of increase, decrease and constant value, in that order?",
+        choices: [
+          "[−5, 0], [4, 8], [0, 4]",
+          "[4, 8], [−5, 4], none",
+          "[0, 4], [−5, 0], [4, 8]",
+          "[4, 8], [−5, 0], [0, 4]",
+        ],
+        answer: "[4, 8], [−5, 0], [0, 4]",
+        explanation:
+          "The output rises from −4 to −1 on [4, 8]. It falls from 2 to −4 on [−5, 0]. The middle segment stays at −4 on [0, 4].",
+      },
+    },
+    {
+      title: "Water height in a filling container",
+      earlierLesson: "Integrated Math 1, Lesson 4.2",
+      entry: {
+        prompt:
+          "Water enters an empty tank at 120 cm³ per second. The horizontal cross section has area 30 cm² in the lower section and 60 cm² in the upper section. Which graph shows water height against time?",
+        choices: [
+          "It rises in a straight line, then falls.",
+          "It rises at the same rate throughout.",
+          "It rises in a straight line, then rises at half the initial rate.",
+          "It rises in a straight line, then rises at twice the initial rate.",
+        ],
+        answer: "It rises in a straight line, then rises at half the initial rate.",
+        explanation:
+          "Divide the flow rate by each area. The water rises at 120/30 = 4 cm per second, then at 120/60 = 2 cm per second. Both slopes are positive.",
+      },
+      step: {
+        prompt:
+          "A graph shows time in seconds on the horizontal axis and water height in centimeters on the vertical axis. The first segment has slope 6. The next has slope 2. What happens in the second segment?",
+        choices: [
+          "The height rises more slowly.",
+          "The height falls.",
+          "The height rises faster.",
+          "The height stays at 2 cm.",
+        ],
+        answer: "The height rises more slowly.",
+        explanation:
+          "Both slopes are positive. The water gains 2 cm each second after it gained 6 cm each second.",
+      },
+      retry: {
+        prompt:
+          "A platform rises at 1 meter per second. It then rises at 3 meters per second. How does its height graph change as time increases?",
+        choices: [
+          "It turns downward.",
+          "It becomes horizontal.",
+          "It rises less steeply.",
+          "It rises more steeply.",
+        ],
+        answer: "It rises more steeply.",
+        explanation:
+          "Height increases in both stages. The second slope is 3 times the first slope, so the graph rises more steeply.",
+      },
+      returnTask: {
+        prompt:
+          "Water enters an empty vessel at 90 cm³ per second. The horizontal cross section has area 45 cm² in the base and 15 cm² in the neck. Which slopes, in centimeters per second, describe the graph of height against time as water fills the base and then the neck?",
+        choices: ["6 then 2", "2 then 6", "2 then −6", "45 then 15"],
+        answer: "2 then 6",
+        explanation:
+          "The height increases by 90/45 = 2 cm each second in the base. It increases by 90/15 = 6 cm each second in the narrower neck.",
+      },
+    },
+  ],
   "1.2": [
     {
       title: "Average rate of change",
@@ -56,6 +155,416 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "−8 m/s, descending",
         explanation:
           "The change in height is 18 − 90 = −72 m. Divide by 14 − 5 = 9 s to get −8 m/s. The drone ends lower.",
+      },
+    },
+    {
+      title: "Least rate at a point",
+      earlierLesson: "Integrated Math 1, Lesson 4.2",
+      entry: {
+        prompt:
+          "A, B, C and D lie inside straight segments of a graph. For each unit to the right, the graph falls 2 units at A, rises 7 at B, falls 5 at C and stays level at D. At which point is the rate of change least?",
+        choices: ["A", "B", "C", "D"],
+        answer: "C",
+        explanation:
+          "The slopes at A, B, C and D are −2, 7, −5 and 0. The least is −5 at C. The steep rise at B has a positive rate.",
+      },
+      step: {
+        prompt: "A line passes through (1, 8) and (4, −4). What is its slope?",
+        choices: ["−4", "4", "−12", "−1/4"],
+        answer: "−4",
+        explanation:
+          "The change in output is −4 − 8 = −12. The change in input is 4 − 1 = 3. The slope is −12/3 = −4.",
+      },
+      retry: {
+        prompt: "Find the slope of the line through (−2, 5) and (2, −1).",
+        choices: ["3/2", "−2/3", "−6", "−3/2"],
+        answer: "−3/2",
+        explanation: "The output falls by 6 as the input increases by 4. The slope is −6/4 = −3/2.",
+      },
+      returnTask: {
+        prompt:
+          "P, Q and R lie inside straight segments of a graph. Moving right, the segment at P falls 9 units in 6 horizontal units. At Q it falls 6 in 2 horizontal units. At R it rises 1 in 4 horizontal units. Which point has the least rate of change?",
+        choices: ["P", "Q", "R"],
+        answer: "Q",
+        explanation:
+          "The slopes are −9/6 = −1.5 at P, −6/2 = −3 at Q and 1/4 at R. The rate at Q is the least, even though the total fall is greater at P.",
+      },
+    },
+    {
+      title: "Order rates at three points",
+      earlierLesson: "Integrated Math 1, Lesson 4.2",
+      entry: {
+        prompt:
+          "A, B and C lie inside straight segments of a graph. For each unit to the right, the graph falls 1 unit at A, rises 3 at B and falls 4 at C. Order the points by rate of change from least to greatest.",
+        choices: ["A, C, B", "C, A, B", "B, A, C", "A, B, C"],
+        answer: "C, A, B",
+        explanation:
+          "The steepest fall gives the least rate, −4 at C. Next comes −1 at A. The positive rate of 3 at B is greatest.",
+      },
+      step: {
+        prompt:
+          "On a straight segment, the graph falls 10 units as you move 5 units to the right. What is the rate of change?",
+        choices: ["−1/2", "2", "−2", "−10"],
+        answer: "−2",
+        explanation: "The vertical change is −10. Divide by the horizontal change of 5 to get −2.",
+      },
+      retry: {
+        prompt:
+          "On another straight segment, the graph rises 3 units as you move 6 units to the right. What is the rate of change?",
+        choices: ["1/2", "2", "−1/2", "3"],
+        answer: "1/2",
+        explanation: "A rise gives a positive vertical change. The rate is 3/6 = 1/2.",
+      },
+      returnTask: {
+        prompt:
+          "P, Q and R lie inside straight segments of a graph. Moving right, the graph at P rises 4 units in 2 horizontal units. At Q it is level. At R it rises 6 units in 4 horizontal units. Order the points by rate of change from least to greatest.",
+        choices: ["Q, P, R", "P, R, Q", "R, Q, P", "Q, R, P"],
+        answer: "Q, R, P",
+        explanation:
+          "The slope at Q is 0. The slope at R is 6/4 = 1.5. The slope at P is 4/2 = 2. Compare these rates even though the total rise at R is larger.",
+      },
+    },
+    {
+      title: "Negative rates on a parabola",
+      earlierLesson: "Integrated Math 2, Lesson 12.1",
+      entry: {
+        prompt:
+          "For −6 ≤ x ≤ 8, let f(x) = 12 + 6x − x². Which interval has a negative average rate of change on every subinterval of positive length?",
+        choices: ["[−6, 0]", "[0, 3]", "[3, 8]", "[1, 5]"],
+        answer: "[3, 8]",
+        explanation:
+          "The graph opens down. The vertex occurs at x = −6/(−2) = 3. The graph falls from x = 3 to x = 8. The interval [1, 5] includes part of the rising branch.",
+      },
+      step: {
+        prompt:
+          "A parabola opens down. Its graph crosses the x-axis at −4 and 10. At what x-value does it turn?",
+        choices: ["3", "6", "7", "10"],
+        answer: "3",
+        explanation:
+          "Both intercepts have height zero. The axis of symmetry is halfway between them. The vertex has x-coordinate (−4 + 10)/2 = 3.",
+      },
+      retry: {
+        prompt:
+          "The graph of a quadratic function passes through (−9, 4) and (1, 4). Which line passes vertically through its vertex?",
+        choices: ["x = 4", "x = −8", "x = 5", "x = −4"],
+        answer: "x = −4",
+        explanation:
+          "The points have the same height. Their x-coordinates have midpoint (−9 + 1)/2 = −4. The vertical line x = −4 is the axis of symmetry.",
+      },
+      returnTask: {
+        prompt:
+          "For −7 ≤ t ≤ 5, let h(t) = 9 − 8t − 2t². Which interval has a negative average rate of change on every subinterval of positive length?",
+        choices: ["[−7, −2]", "[−2, 5]", "[−5, 1]", "[−6, −3]"],
+        answer: "[−2, 5]",
+        explanation:
+          "The vertex occurs at t = 8/(−4) = −2. The graph opens down and falls to the right of the vertex. Every pair of increasing inputs in [−2, 5] gives decreasing outputs.",
+      },
+    },
+    {
+      title: "Quantities that change in opposite directions",
+      earlierLesson: "Integrated Math 1, Lesson 4.2",
+      entry: {
+        prompt:
+          "A pump moves water from a full tank to an empty tank at 4 liters per minute. Neither tank leaks. Let x be the time since pumping started. Which output y has a negative rate throughout the transfer?",
+        choices: [
+          "Volume in the receiving tank",
+          "Volume in the original tank",
+          "Total volume in both tanks",
+        ],
+        answer: "Volume in the original tank",
+        explanation:
+          "Each minute the original tank loses 4 liters. Its rate is −4 liters per minute. The receiving tank gains water. The total volume stays constant.",
+      },
+      step: {
+        prompt:
+          "A trail profile gives elevation in meters as a function of distance along the trail in kilometers. A straight segment 3 kilometers long has slope −18. What happens on this segment?",
+        choices: [
+          "Elevation falls 18 meters in total.",
+          "Elevation rises 18 meters per kilometer.",
+          "Elevation falls 18 meters per kilometer.",
+        ],
+        answer: "Elevation falls 18 meters per kilometer.",
+        explanation:
+          "The sign gives the direction of change. The units are meters per kilometer. A slope of −18 means a drop of 18 meters for each kilometer traveled.",
+      },
+      retry: {
+        prompt:
+          "A printer uses 7 milliliters of ink per poster. Which slope models the ink left in the cartridge as a function of the number of posters printed?",
+        choices: [
+          "−7 milliliters per poster",
+          "7 milliliters per poster",
+          "−1/7 poster per milliliter",
+        ],
+        answer: "−7 milliliters per poster",
+        explanation:
+          "Each extra poster reduces the amount left by 7 milliliters. The change in the amount left divided by the change in poster count is −7/1.",
+      },
+      returnTask: {
+        prompt:
+          "A cart travels at a constant positive speed from a gate to a wall on a straight track. Which pair of variables gives a negative rate for y as x increases during the trip?",
+        choices: [
+          "x = time elapsed, y = speed",
+          "x = time elapsed, y = distance from the gate",
+          "x = distance from the gate, y = distance to the wall",
+          "x = distance from the gate, y = time elapsed",
+        ],
+        answer: "x = distance from the gate, y = distance to the wall",
+        explanation:
+          "For each meter the cart moves away from the gate, the distance to the wall falls by one meter. These distances add to the fixed track length.",
+      },
+    },
+  ],
+  "1.3": [
+    {
+      title: "Linear and quadratic rate patterns",
+      earlierLesson: "Integrated Math 1, Lesson 4.2",
+      entry: {
+        prompt:
+          "At inputs 1, 3, 5 and 7, the outputs are 8, 6, 12 and 26 in order. Which model fits all four points exactly?",
+        choices: ["Linear", "Neither linear nor quadratic", "Quadratic of degree 2"],
+        answer: "Quadratic of degree 2",
+        explanation:
+          "Each input interval has width 2. The rates are −2/2, 6/2 and 14/2, or −1, 3 and 7. Each rate increases by 4. This constant nonzero change gives a quadratic pattern.",
+      },
+      step: {
+        prompt:
+          "At inputs 0, 2 and 6, a function has outputs 11, 17 and 29 in order. Can a line pass through all three points?",
+        choices: [
+          "No. The output changes differ.",
+          "Yes. Both slopes are 3.",
+          "Yes. Both slopes are 6.",
+        ],
+        answer: "Yes. Both slopes are 3.",
+        explanation:
+          "The slopes are (17 − 11)/(2 − 0) = 3 and (29 − 17)/(6 − 2) = 3. Equal slopes place the three points on one line.",
+      },
+      retry: {
+        prompt:
+          "At inputs 1, 4 and 10, the outputs are 20, 14 and 8 in order. Can a line pass through all three points?",
+        choices: [
+          "No. The slopes are −2 and −1.",
+          "Yes. Both changes are −6.",
+          "No. The slopes are −3 and −6.",
+        ],
+        answer: "No. The slopes are −2 and −1.",
+        explanation:
+          "The first rate is −6/3 = −2. The second is −6/6 = −1. Equal output changes over different input widths give different slopes here.",
+      },
+      returnTask: {
+        prompt:
+          "At inputs 0, 1, 4 and 9, the outputs are 23, 21, 15 and 5 in order. Which model fits all four points exactly?",
+        choices: ["Neither linear nor quadratic", "Quadratic of degree 2", "Linear"],
+        answer: "Linear",
+        explanation:
+          "The changes in output are −2, −6 and −10. Divide by the widths 1, 3 and 5. Each rate is −2. The line y = 23 − 2x fits all four points.",
+      },
+    },
+    {
+      title: "Concavity from changing rates",
+      earlierLesson: "Integrated Math 3, Lesson 1.1",
+      entry: {
+        prompt:
+          "A quadratic function has values 31, 19, 11 and 7 at inputs 0, 2, 4 and 6 in order. How does the graph bend?",
+        choices: [
+          "Concave up because the rates increase",
+          "Concave down because all rates are negative",
+          "Concave down because the rates decrease",
+          "Neither because all rates have the same sign",
+        ],
+        answer: "Concave up because the rates increase",
+        explanation:
+          "The average rates are −12/2 = −6, −8/2 = −4 and −4/2 = −2. The rates increase toward zero. The quadratic graph is concave up even while the outputs fall.",
+      },
+      step: {
+        prompt:
+          "A table gives f(2) = 25 and f(6) = 13. What is the average rate of change on [2, 6]?",
+        choices: ["−12", "3", "−3", "−2"],
+        answer: "−3",
+        explanation:
+          "Subtract the outputs in the same order as the inputs. Divide to get (13 − 25)/(6 − 2) = −12/4 = −3.",
+      },
+      retry: {
+        prompt:
+          "A table gives g(−3) = −8 and g(2) = 12. Find the average rate of change on [−3, 2].",
+        choices: ["20", "4", "−4", "1/4"],
+        answer: "4",
+        explanation:
+          "The output change is 12 − (−8) = 20. The input change is 2 − (−3) = 5. The average rate is 20/5 = 4.",
+      },
+      returnTask: {
+        prompt:
+          "A quadratic function has values −5, 10, 19 and 22 at inputs 1, 4, 7 and 10 in order. How does the graph bend?",
+        choices: [
+          "Concave up because all rates are positive",
+          "Concave up because the rates increase",
+          "Neither because the outputs stay in increasing order",
+          "Concave down because the rates decrease",
+        ],
+        answer: "Concave down because the rates decrease",
+        explanation:
+          "The average rates are 15/3 = 5, 9/3 = 3 and 3/3 = 1. The rates decrease. The quadratic graph is concave down even while the outputs rise.",
+      },
+    },
+  ],
+  "1.4": [
+    {
+      title: "Polynomial degree and leading coefficient",
+      earlierLesson: "Integrated Math 2, Lesson 11.1",
+      entry: {
+        prompt:
+          "For p(x) = 6x⁵ + 9x² − 4x⁴ − 6x⁵ + 7, what are the degree and the leading coefficient, in that order?",
+        choices: ["5 and 6", "4 and −4", "4 and 4", "2 and 9"],
+        answer: "4 and −4",
+        explanation:
+          "The two fifth powers cancel. In standard form, p(x) = −4x⁴ + 9x² + 7. The highest remaining power is 4. Its coefficient is −4.",
+      },
+      step: {
+        prompt: "Write 8x − 3x³ + 2x² − 5 in standard form. Which term comes first?",
+        choices: ["8x", "−5", "2x²", "−3x³"],
+        answer: "−3x³",
+        explanation:
+          "Order the powers from greatest to least. The highest exponent is 3. Keep the minus sign with −3x³.",
+      },
+      retry: {
+        prompt:
+          "Combine like terms in 9x⁴ − 7x + 5x³ − 9x⁴. Which term comes first in standard form?",
+        choices: ["5x³", "9x⁴", "−7x", "−9x⁴"],
+        answer: "5x³",
+        explanation:
+          "The coefficients of x⁴ add to zero. The remaining terms in descending order are 5x³ and −7x.",
+      },
+      returnTask: {
+        prompt:
+          "For q(x) = 11 − 2x⁵ + 3x⁶ + 9x⁵ − 3x⁶, what are the degree and the leading coefficient, in that order?",
+        choices: ["6 and 3", "5 and 9", "5 and 7", "5 and −2"],
+        answer: "5 and 7",
+        explanation:
+          "The sixth powers cancel. The coefficient of x⁵ is −2 + 9 = 7. Thus q(x) = 7x⁵ + 11 has degree 5.",
+      },
+    },
+    {
+      title: "Polynomial end behavior from the leading term",
+      earlierLesson: "Integrated Math 3, Lesson 2.1",
+      entry: {
+        prompt: "For f(x) = 9x² − 5x⁷ + 4, where do the left and right ends of the graph go?",
+        choices: [
+          "Both go up.",
+          "Both go down.",
+          "Left down and right up.",
+          "Left up and right down.",
+        ],
+        answer: "Left up and right down.",
+        explanation:
+          "The term −5x⁷ controls both ends. A large negative input gives a large positive output. A large positive input gives a large negative output.",
+      },
+      step: {
+        prompt:
+          "For g(x) = 12x³ − 8x⁶ + 15, which pair gives the degree and the leading coefficient?",
+        choices: ["6 and −8", "3 and 12", "6 and 8", "−8 and 6"],
+        answer: "6 and −8",
+        explanation:
+          "The term −8x⁶ has the greatest exponent. The exponent is 6 and the signed coefficient is −8.",
+      },
+      retry: {
+        prompt:
+          "For h(x) = 7 − x⁹ + 20x⁴, which pair gives the degree and the leading coefficient?",
+        choices: ["4 and 20", "9 and 1", "9 and −1", "4 and −1"],
+        answer: "9 and −1",
+        explanation:
+          "The leading term is −x⁹. Its exponent is 9. The minus sign gives a coefficient of −1.",
+      },
+      returnTask: {
+        prompt: "For r(x) = 16x⁵ − 2x⁸ − 1, where do the left and right ends of the graph go?",
+        choices: [
+          "Left up and right down.",
+          "Both go down.",
+          "Both go up.",
+          "Left down and right up.",
+        ],
+        answer: "Both go down.",
+        explanation:
+          "The leading term is −2x⁸. The eighth power is positive for large inputs of either sign. The negative coefficient sends both ends down.",
+      },
+    },
+    {
+      title: "Relative and absolute extrema of a polynomial",
+      earlierLesson: "Integrated Math 2, Lesson 8.3",
+      entry: {
+        prompt:
+          "Both ends of a polynomial graph rise without bound. Its only turning points are (−3, −2), (0, 6) and (4, −5). Which inputs give the relative maximum and the absolute minimum, in that order?",
+        choices: ["0 and −3", "6 and −5", "0 and 4", "4 and 0"],
+        answer: "0 and 4",
+        explanation:
+          "The peak is at x = 0. The lower valley has height −5 at x = 4. Use the input at each point.",
+      },
+      step: {
+        prompt:
+          "A graph rises to (−6, 8), then falls to (2, 1). At which input does it switch from rising to falling?",
+        choices: ["8", "−6", "2", "1"],
+        answer: "−6",
+        explanation:
+          "The peak is at (−6, 8). The input is the first coordinate, −6. The height is 8.",
+      },
+      retry: {
+        prompt:
+          "A graph falls to (5, −7), then rises to (9, 2). At which input does it have the relative minimum at this turn?",
+        choices: ["−7", "9", "2", "5"],
+        answer: "5",
+        explanation: "The graph switches from falling to rising at (5, −7). The input there is 5.",
+      },
+      returnTask: {
+        prompt:
+          "Both ends of a polynomial graph fall without bound. Its only turning points are (−4, 9), (1, −3) and (3, 5). Which inputs give the relative minimum and the absolute maximum, in that order?",
+        choices: ["1 and −4", "1 and 3", "−3 and 9", "−4 and 1"],
+        answer: "1 and −4",
+        explanation:
+          "The valley occurs at x = 1. Compare the peak heights 9 and 5. The greater height occurs at x = −4.",
+      },
+    },
+    {
+      title: "Sign and trend of a rate of change",
+      earlierLesson: "AP Precalculus, Topic 1.3",
+      entry: {
+        prompt:
+          "On an open interval, a quadratic graph rises from left to right and gets less steep throughout. What are the sign and trend of its rate of change?",
+        choices: [
+          "Positive and increasing",
+          "Positive and decreasing",
+          "Negative and increasing",
+          "Negative and decreasing",
+        ],
+        answer: "Positive and decreasing",
+        explanation:
+          "The graph rises, so its slope is positive. It gets less steep, so its positive slope decreases toward zero.",
+      },
+      step: {
+        prompt:
+          "A quadratic function has average rates of −9, −5 and −1 on three consecutive intervals of equal width, from left to right. What does this show?",
+        choices: ["The graph is concave down.", "The graph is a line.", "The graph is concave up."],
+        answer: "The graph is concave up.",
+        explanation:
+          "The rate increases by 4 each time. Increasing rates on equal intervals give concave up behavior for this quadratic.",
+      },
+      retry: {
+        prompt:
+          "A quadratic function has average rates of 11, 8 and 5 on three consecutive intervals of equal width, from left to right. What is its concavity?",
+        choices: ["Concave down", "Concave up", "Neither"],
+        answer: "Concave down",
+        explanation:
+          "Each rate is 3 less than the previous rate. The decreasing rates show that the quadratic is concave down.",
+      },
+      returnTask: {
+        prompt:
+          "On an open interval, a quadratic graph falls from left to right and gets less steep throughout. What are the sign and trend of its rate of change?",
+        choices: [
+          "Positive and decreasing",
+          "Negative and decreasing",
+          "Positive and increasing",
+          "Negative and increasing",
+        ],
+        answer: "Negative and increasing",
+        explanation:
+          "The slope is negative because the graph falls. As the graph gets less steep, the slope moves closer to zero. A change from −6 to −2 is an increase.",
       },
     },
   ],
@@ -137,6 +646,39 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "6",
         explanation:
           "Include 2 − i and −3i. The double zero and two pairs give 2 + 2 + 2 = 6. The product (x + 2)²[(x − 2)² + 1](x² + 9) works.",
+      },
+    },
+    {
+      title: "Polynomial inequalities with a sign chart",
+      earlierLesson: "Integrated Math 3, Lesson 1.4",
+      entry: {
+        prompt:
+          "Use a sign chart to solve (x + 5)(x − 2)(x − 7) > 0. Which intervals form the solution?",
+        choices: ["(−5, 2) ∪ (7, ∞)", "(−∞, −5) ∪ (2, 7)", "[−5, 2] ∪ [7, ∞)", "(−5, 7)"],
+        answer: "(−5, 2) ∪ (7, ∞)",
+        explanation:
+          "The zeros are −5, 2 and 7. Test −6, 0, 3 and 8. The signs in order are −, +, − and +. Select the positive intervals. Exclude the zeros.",
+      },
+      step: {
+        prompt: "Which inputs make (2x + 8)(x − 3) equal to zero?",
+        choices: ["−8 and 3", "4 and −3", "−4 and 3", "−4 and −3"],
+        answer: "−4 and 3",
+        explanation:
+          "Set each factor equal to zero. Solve 2x + 8 = 0 to get −4. Solve x − 3 = 0 to get 3.",
+      },
+      retry: {
+        prompt: "List the distinct real zeros of (x − 6)²(3x + 9).",
+        choices: ["−9 and 6", "−3 and 6", "−6 and 3", "6 only"],
+        answer: "−3 and 6",
+        explanation:
+          "The squared factor vanishes only at 6. Solving 3x + 9 = 0 gives −3. Use each zero once to divide the number line.",
+      },
+      returnTask: {
+        prompt: "Use a sign chart to solve (x − 4)²(x + 2) ≤ 0. What is the complete solution?",
+        choices: ["[−2, 4]", "(−∞, −2]", "(−∞, 4]", "(−∞, −2] ∪ {4}"],
+        answer: "(−∞, −2] ∪ {4}",
+        explanation:
+          "The zeros are −2 and 4. The square is positive on each open interval. The product is negative left of −2 and positive on both sides of 4 near that zero. Include both zeros because equality is allowed.",
       },
     },
   ],

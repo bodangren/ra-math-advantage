@@ -1,4 +1,5 @@
 "use client";
+import { OptionalPracticeLink } from "./OptionalPracticeLink";
 
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -150,7 +151,13 @@ async function sendEvidence(submissionId: string, mode: PrecalculusPilotMode) {
   return parseEvidenceReceipt(body, mode);
 }
 
-export function SavedPrecalculusPracticeResult({ result }: { result: SavedPrecalculusPractice }) {
+export function SavedPrecalculusPracticeResult({
+  result,
+  offerReview = false,
+}: {
+  result: SavedPrecalculusPractice;
+  offerReview?: boolean;
+}) {
   const router = useRouter();
   const [deliveryState, setDeliveryState] = useState(result.deliveryState);
   const [message, setMessage] = useState<string | null>(null);
@@ -194,6 +201,13 @@ export function SavedPrecalculusPracticeResult({ result }: { result: SavedPrecal
               ? "Evidence delivery is unavailable for this saved attempt."
               : "The saved evidence receipt is invalid."}
       </p>
+      {offerReview &&
+        deliveryState === "delivered" &&
+        result.maxScore === 3 &&
+        Number.isSafeInteger(result.score) &&
+        result.score >= 0 && (
+          <OptionalPracticeLink topic="1.1" index={0} blocked={false} savedScore={result} />
+        )}
       {deliveryState === "needs_delivery" && (
         <button
           type="button"
@@ -231,6 +245,7 @@ export function PrecalculusMasteryAdvantagePilot({
   const [status, setStatus] = useState<"idle" | "saving" | "ready" | "error">("idle");
   const [feedback, setFeedback] = useState<string | null>(null);
   const [serverFeedback, setServerFeedback] = useState<string | null>(null);
+  const [evidenceSaved, setEvidenceSaved] = useState(false);
   const [serverScore, setServerScore] = useState<{ score: number; maxScore: number } | null>(null);
   const [hasOpaqueSubmission, setHasOpaqueSubmission] = useState(false);
   const [showFreshAttempt, setShowFreshAttempt] = useState(savedResult === null);
@@ -282,6 +297,7 @@ export function PrecalculusMasteryAdvantagePilot({
     } else {
       setFeedback("Your practice was saved.");
     }
+    setEvidenceSaved(evidence.persisted && evidence.decision.exposureState === "introduced");
     setStatus("ready");
     router.refresh();
   }
@@ -372,6 +388,7 @@ export function PrecalculusMasteryAdvantagePilot({
         <SavedPrecalculusPracticeResult
           key={`${savedResult.submissionId}:${savedResult.deliveryState}`}
           result={savedResult}
+          offerReview={!showFreshAttempt}
         />
       )}
       {showFreshAttempt && (
@@ -393,6 +410,12 @@ export function PrecalculusMasteryAdvantagePilot({
             .join(" ")}
         </p>
       )}
+      <OptionalPracticeLink
+        topic="1.1"
+        index={0}
+        blocked={showFreshAttempt && status === "idle" && knowledgeState?.readiness === "blocked"}
+        savedScore={status === "ready" && evidenceSaved ? serverScore : null}
+      />
       {status === "error" && feedback && (
         <div className="mt-4 grid gap-3" role="alert">
           <p>{feedback}</p>
@@ -418,6 +441,7 @@ export function PrecalculusMasteryAdvantagePilot({
             submissionIdRef.current = null;
             setFeedback(null);
             setServerFeedback(null);
+            setEvidenceSaved(false);
             setServerScore(null);
             setHasOpaqueSubmission(false);
             setStatus("idle");

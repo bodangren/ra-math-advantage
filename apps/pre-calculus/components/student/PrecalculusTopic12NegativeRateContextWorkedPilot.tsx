@@ -88,6 +88,11 @@ export function PrecalculusTopic12NegativeRateContextWorkedPilot() {
       className="mx-auto mt-10 max-w-2xl rounded-panel border border-subtle bg-surface p-6 shadow-sm"
       data-testid="precalc-topic-12-negative-rate-context-worked"
     >
+      <p className="mb-4">
+        For the basketball model, record the total only when a team scores. Assume the clock shows
+        less time at each new score. Then each recorded total has one time left. During ordinary
+        play, the same score can occur at different times.
+      </p>
       <NegativeRateContextChoiceActivity
         {...workedProps}
         activityId={PRECALCULUS_TOPIC_12_NEGATIVE_RATE_CONTEXT_WORKED_ACTIVITY_ID}

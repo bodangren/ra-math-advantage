@@ -221,7 +221,7 @@ export function PrecalculusTopic12PracticePilot({
       )}
       <OptionalPracticeLink
         topic="1.2"
-        title="Average rate of change"
+        index={0}
         blocked={status === "idle" && knowledgeState?.readiness === "blocked"}
         savedScore={status === "ready" && evidenceSaved ? serverScore : null}
       />

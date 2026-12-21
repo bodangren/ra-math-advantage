@@ -243,7 +243,7 @@ export function PrecalculusTopic15LeastPolynomialDegreePracticePilot({
       )}
       <OptionalPracticeLink
         topic="1.5"
-        title="Least polynomial degree"
+        index={1}
         blocked={status === "idle" && knowledgeState?.readiness === "blocked"}
         savedScore={status === "saved" && evidenceSaved ? serverScore : null}
       />

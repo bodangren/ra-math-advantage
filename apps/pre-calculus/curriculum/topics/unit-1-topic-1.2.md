@@ -25,7 +25,7 @@
 - EK 1.2.A.1: The average rate of change of a function f over the interval [a, b] is (f(b) - f(a)) / (b - a).
 - EK 1.2.A.2: The average rate of change can be interpreted as the slope of the secant line connecting the points (a, f(a)) and (b, f(b)) on the graph of f.
 - EK 1.2.A.3: The units of the average rate of change are the units of the output divided by the units of the input.
-- EK 1.2.A.4: A positive average rate of change indicates the function is increasing over the interval; a negative average rate of change indicates the function is decreasing.
+- EK 1.2.A.4: The average rate compares the endpoints. A positive rate means the final value is higher. A negative rate means it is lower. The sign alone does not tell you how the function changes between the endpoints.
 
 ## Passwater Scaffolding Notes
 
@@ -98,7 +98,7 @@ Use these answers only for [Version 3](../modules/unit-01-polynomial-rational/le
 
 ## Exit Ticket Key
 
-The tank holds $V(1)=74$ liters and $V(5)=50$ liters. The average rate is $(50-74)/(5-1)=-6$ liters per minute. The negative sign means the volume decreases.
+The tank holds $V(1)=74$ liters and $V(5)=50$ liters. The average rate is $(50-74)/(5-1)=-6$ liters per minute. The tank ends with 24 fewer liters. The two values alone cannot tell us whether the volume fell every minute.
 
 ## Prerequisite check
 

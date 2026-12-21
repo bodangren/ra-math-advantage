@@ -1,4 +1,5 @@
 "use client";
+import { OptionalPracticeLink } from "./OptionalPracticeLink";
 import { parseEvidenceResponse } from "@/lib/practice/submission-client";
 
 import { useRef, useState } from "react";
@@ -79,6 +80,7 @@ export function PrecalculusTopic13RatePatternClassificationPracticePilot({
   const [status, setStatus] = useState<PracticeStatus>("idle");
   const [feedback, setFeedback] = useState<string | null>(null);
   const [serverFeedback, setServerFeedback] = useState<string | null>(null);
+  const [evidenceSaved, setEvidenceSaved] = useState(false);
   const [serverScore, setServerScore] = useState<{ score: number; maxScore: number } | null>(null);
   const [hasOpaqueSubmission, setHasOpaqueSubmission] = useState(false);
   const envelopeRef = useRef<Record<string, unknown> | null>(null);
@@ -127,6 +129,7 @@ export function PrecalculusTopic13RatePatternClassificationPracticePilot({
     } else {
       setFeedback("Your practice was saved.");
     }
+    setEvidenceSaved(evidence.persisted && evidence.decision.exposureState === "introduced");
     setStatus("ready");
     router.refresh();
   }
@@ -240,6 +243,12 @@ export function PrecalculusTopic13RatePatternClassificationPracticePilot({
             .join(" ")}
         </p>
       )}
+      <OptionalPracticeLink
+        topic="1.3"
+        index={0}
+        blocked={status === "idle" && knowledgeState?.readiness === "blocked"}
+        savedScore={status === "ready" && evidenceSaved ? serverScore : null}
+      />
       {status === "error" && feedback && (
         <div className="mt-4 grid gap-3" role="alert">
           <p>{feedback}</p>
@@ -265,6 +274,7 @@ export function PrecalculusTopic13RatePatternClassificationPracticePilot({
             submissionIdRef.current = null;
             setFeedback(null);
             setServerFeedback(null);
+            setEvidenceSaved(false);
             setServerScore(null);
             setHasOpaqueSubmission(false);
             setStatus("idle");

@@ -3,6 +3,19 @@ import { expect, it, vi } from "vitest";
 import { TeacherCourse, type TeacherData } from "@/components/course/TeacherCourse";
 import { lessonChecks } from "@/lib/lesson-checks";
 import {
+  PRECALCULUS_PILOT_NODE_ID,
+  PRECALCULUS_PHYSICAL_CONTEXT_NODE_ID,
+  PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_NODE_ID,
+  PRECALCULUS_TOPIC_12_POINTWISE_COMPARISON_NODE_ID,
+  PRECALCULUS_TOPIC_12_QUADRATIC_NEGATIVE_RATE_INTERVAL_NODE_ID,
+  PRECALCULUS_TOPIC_12_NEGATIVE_RATE_CONTEXT_NODE_ID,
+  PRECALCULUS_TOPIC_13_RATE_PATTERN_CLASSIFICATION_NODE_ID,
+  PRECALCULUS_TOPIC_13_CONCAVITY_NODE_ID,
+  PRECALCULUS_TOPIC_14_POLYNOMIAL_DEGREE_LEADING_COEFFICIENT_NODE_ID,
+  PRECALCULUS_TOPIC_14_POLYNOMIAL_END_BEHAVIOR_NODE_ID,
+  PRECALCULUS_TOPIC_14_POLYNOMIAL_EXTREMA_NODE_ID,
+  PRECALCULUS_TOPIC_14_RATE_SIGN_AND_TREND_NODE_ID,
+  PRECALCULUS_TOPIC_15_POLYNOMIAL_INEQUALITY_NODE_ID,
   PRECALCULUS_TOPIC_12_NODE_ID as table,
   PRECALCULUS_TOPIC_12_GRAPH_AVERAGE_RATE_NODE_ID as graph,
   PRECALCULUS_TOPIC_15_REAL_ZEROS_AND_MULTIPLICITIES_NODE_ID as zeros,
@@ -61,6 +74,59 @@ it.each([
   [zeros, 2, "1.5", "Real zeros and graph behavior"],
   [degree, 1, "1.5", "Least polynomial degree"],
   [ends, 12, "1.6", "Limits at the ends of a graph"],
+  [PRECALCULUS_PILOT_NODE_ID, 3, "1.1", "Intervals of increase, decrease and constant value"],
+  [PRECALCULUS_PHYSICAL_CONTEXT_NODE_ID, 1, "1.1", "Water height in a filling container"],
+  [PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_NODE_ID, 1, "1.2", "Least rate at a point"],
+  [PRECALCULUS_TOPIC_12_POINTWISE_COMPARISON_NODE_ID, 1, "1.2", "Order rates at three points"],
+  [
+    PRECALCULUS_TOPIC_12_QUADRATIC_NEGATIVE_RATE_INTERVAL_NODE_ID,
+    1,
+    "1.2",
+    "Negative rates on a parabola",
+  ],
+  [
+    PRECALCULUS_TOPIC_12_NEGATIVE_RATE_CONTEXT_NODE_ID,
+    1,
+    "1.2",
+    "Quantities that change in opposite directions",
+  ],
+  [
+    PRECALCULUS_TOPIC_13_RATE_PATTERN_CLASSIFICATION_NODE_ID,
+    3,
+    "1.3",
+    "Linear and quadratic rate patterns",
+  ],
+  [PRECALCULUS_TOPIC_13_CONCAVITY_NODE_ID, 1, "1.3", "Concavity from changing rates"],
+  [
+    PRECALCULUS_TOPIC_14_POLYNOMIAL_DEGREE_LEADING_COEFFICIENT_NODE_ID,
+    6,
+    "1.4",
+    "Polynomial degree and leading coefficient",
+  ],
+  [
+    PRECALCULUS_TOPIC_14_POLYNOMIAL_END_BEHAVIOR_NODE_ID,
+    2,
+    "1.4",
+    "Polynomial end behavior from the leading term",
+  ],
+  [
+    PRECALCULUS_TOPIC_14_POLYNOMIAL_EXTREMA_NODE_ID,
+    3,
+    "1.4",
+    "Relative and absolute extrema of a polynomial",
+  ],
+  [
+    PRECALCULUS_TOPIC_14_RATE_SIGN_AND_TREND_NODE_ID,
+    2,
+    "1.4",
+    "Sign and trend of a rate of change",
+  ],
+  [
+    PRECALCULUS_TOPIC_15_POLYNOMIAL_INEQUALITY_NODE_ID,
+    3,
+    "1.5",
+    "Polynomial inequalities with a sign chart",
+  ],
 ] as const)("gives a conditional check and a return question for %s", (node, max, topic, title) => {
   const check = lessonChecks[topic].find((item) => item.title === title)!;
   show([attempt(node, 10, max - 1, max)]);

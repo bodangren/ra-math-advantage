@@ -9,6 +9,39 @@ function SubmitFixture({ onSubmit }: { onSubmit: (body: { parts: never[] }) => v
 const mocks = vi.hoisted(() => ({ refresh: vi.fn() }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: mocks.refresh }) }));
 vi.mock("@math-platform/activity-components", () => ({
+  IntervalClassificationActivity: ({
+    activityId,
+    mode,
+    onSubmit,
+  }: {
+    activityId: string;
+    mode: string;
+    onSubmit: (value: unknown) => void;
+  }) => (
+    <button
+      onClick={() =>
+        onSubmit({
+          activityId,
+          mode: mode === "guided" ? "guided_practice" : "independent_practice",
+          parts: [],
+        })
+      }
+    >
+      Submit fixture
+    </button>
+  ),
+  PhysicalContextGraphChoiceActivity: SubmitFixture,
+  PointwiseLeastRateChoiceActivity: SubmitFixture,
+  PointwiseRateOrderingActivity: SubmitFixture,
+  QuadraticNegativeRateIntervalChoiceActivity: SubmitFixture,
+  NegativeRateContextChoiceActivity: SubmitFixture,
+  RatePatternClassificationActivity: SubmitFixture,
+  ConcavityFromRateChangeActivity: SubmitFixture,
+  PolynomialDegreeLeadingCoefficientActivity: SubmitFixture,
+  PolynomialEndBehaviorActivity: SubmitFixture,
+  PolynomialExtremaFromGraphActivity: SubmitFixture,
+  RateSignAndTrendFromGraphActivity: SubmitFixture,
+  PolynomialInequalitySignChartActivity: SubmitFixture,
   TableAverageRateChoiceActivity: SubmitFixture,
   GraphAverageRateChoiceActivity: SubmitFixture,
   RealZerosAndMultiplicitiesActivity: SubmitFixture,
@@ -21,6 +54,19 @@ import { PrecalculusTopic15RealZerosAndMultiplicitiesPracticePilot } from "@/com
 import { PrecalculusTopic15LeastPolynomialDegreePracticePilot } from "@/components/student/PrecalculusTopic15LeastPolynomialDegreePracticePilot";
 import { PrecalculusTopic16EquationEndBehaviorPracticePilot } from "@/components/student/PrecalculusTopic16EquationEndBehaviorPracticePilot";
 
+import { PrecalculusMasteryAdvantagePilot } from "@/components/student/PrecalculusMasteryAdvantagePilot";
+import { PrecalculusPhysicalContextPracticePilot } from "@/components/student/PrecalculusPhysicalContextPracticePilot";
+import { PrecalculusTopic12PointwisePracticePilot } from "@/components/student/PrecalculusTopic12PointwisePracticePilot";
+import { PrecalculusTopic12PointwiseOrderingPracticePilot } from "@/components/student/PrecalculusTopic12PointwiseOrderingPracticePilot";
+import { PrecalculusTopic12QuadraticNegativeRateIntervalPracticePilot } from "@/components/student/PrecalculusTopic12QuadraticNegativeRateIntervalPracticePilot";
+import { PrecalculusTopic12NegativeRateContextPracticePilot } from "@/components/student/PrecalculusTopic12NegativeRateContextPracticePilot";
+import { PrecalculusTopic13RatePatternClassificationPracticePilot } from "@/components/student/PrecalculusTopic13RatePatternClassificationPracticePilot";
+import { PrecalculusTopic13ConcavityPracticePilot } from "@/components/student/PrecalculusTopic13ConcavityPracticePilot";
+import { PrecalculusTopic14PolynomialDegreeLeadingCoefficientPracticePilot } from "@/components/student/PrecalculusTopic14PolynomialDegreeLeadingCoefficientPracticePilot";
+import { PrecalculusTopic14PolynomialEndBehaviorPracticePilot } from "@/components/student/PrecalculusTopic14PolynomialEndBehaviorPracticePilot";
+import { PrecalculusTopic14PolynomialExtremaPracticePilot } from "@/components/student/PrecalculusTopic14PolynomialExtremaPracticePilot";
+import { PrecalculusTopic14RateSignAndTrendPracticePilot } from "@/components/student/PrecalculusTopic14RateSignAndTrendPracticePilot";
+import { PrecalculusTopic15PolynomialInequalityPracticePilot } from "@/components/student/PrecalculusTopic15PolynomialInequalityPracticePilot";
 afterEach(() => {
   vi.unstubAllGlobals();
   mocks.refresh.mockClear();
@@ -81,6 +127,67 @@ const checks = [
   ["zeros", PrecalculusTopic15RealZerosAndMultiplicitiesPracticePilot, "1.5", 0, 2],
   ["degree", PrecalculusTopic15LeastPolynomialDegreePracticePilot, "1.5", 1, 1],
   ["end behavior", PrecalculusTopic16EquationEndBehaviorPracticePilot, "1.6", 0, 12],
+  ["MasteryAdvantage", PrecalculusMasteryAdvantagePilot, "1.1", 0, 3],
+  ["PhysicalContextPractice", PrecalculusPhysicalContextPracticePilot, "1.1", 1, 1],
+  ["Topic12PointwisePractice", PrecalculusTopic12PointwisePracticePilot, "1.2", 1, 1],
+  [
+    "Topic12PointwiseOrderingPractice",
+    PrecalculusTopic12PointwiseOrderingPracticePilot,
+    "1.2",
+    2,
+    1,
+  ],
+  [
+    "Topic12QuadraticNegativeRateIntervalPractice",
+    PrecalculusTopic12QuadraticNegativeRateIntervalPracticePilot,
+    "1.2",
+    3,
+    1,
+  ],
+  [
+    "Topic12NegativeRateContextPractice",
+    PrecalculusTopic12NegativeRateContextPracticePilot,
+    "1.2",
+    4,
+    1,
+  ],
+  [
+    "Topic13RatePatternClassificationPractice",
+    PrecalculusTopic13RatePatternClassificationPracticePilot,
+    "1.3",
+    0,
+    3,
+  ],
+  ["Topic13ConcavityPractice", PrecalculusTopic13ConcavityPracticePilot, "1.3", 1, 1],
+  [
+    "Topic14PolynomialDegreeLeadingCoefficientPractice",
+    PrecalculusTopic14PolynomialDegreeLeadingCoefficientPracticePilot,
+    "1.4",
+    0,
+    6,
+  ],
+  [
+    "Topic14PolynomialEndBehaviorPractice",
+    PrecalculusTopic14PolynomialEndBehaviorPracticePilot,
+    "1.4",
+    1,
+    2,
+  ],
+  [
+    "Topic14PolynomialExtremaPractice",
+    PrecalculusTopic14PolynomialExtremaPracticePilot,
+    "1.4",
+    2,
+    3,
+  ],
+  ["Topic14RateSignAndTrendPractice", PrecalculusTopic14RateSignAndTrendPracticePilot, "1.4", 3, 2],
+  [
+    "Topic15PolynomialInequalityPractice",
+    PrecalculusTopic15PolynomialInequalityPracticePilot,
+    "1.5",
+    2,
+    3,
+  ],
 ] as const;
 
 const saved = {
@@ -118,7 +225,10 @@ function expectPracticeLink(topic: string, index: number) {
   expect(link).toHaveTextContent(/optional practice/i);
   expect(link).toHaveTextContent(lessonChecks[topic][index].title);
   expect(link).toHaveTextContent(/opens in a new tab/i);
-  expect(link).toHaveAttribute("href", "/student/lessons/" + topic + "#optional-practice");
+  expect(link).toHaveAttribute(
+    "href",
+    "/student/lessons/" + topic + "#optional-practice-" + (index + 1),
+  );
   expect(link).toHaveAttribute("target", "_blank");
   expect(link).toHaveAttribute("rel", "noopener noreferrer");
 }
@@ -178,13 +288,30 @@ it.each(checks)(
 it.each(checks)(
   "keeps a saved %s miss visible and clears the link on a fresh attempt",
   async (_, Pilot, topic, index, maxScore) => {
-    const request = respond(maxScore - 1, maxScore);
+    const interval = Pilot === PrecalculusMasteryAdvantagePilot;
+    const request = respond(
+      maxScore - 1,
+      maxScore,
+      interval
+        ? {
+            ...saved,
+            masteryApplied: true,
+            decision: {
+              ...saved.decision,
+              reason: "eligible",
+              masteryBearing: true,
+              eligible: true,
+            },
+          }
+        : saved,
+    );
     render(<Pilot mode="independent_practice" />);
     fireEvent.click(screen.getByText("Submit fixture"));
     const fresh = await screen.findByRole("button", { name: "Start new attempt" });
     expectPracticeLink(topic, index);
-    expect(screen.getByText(/Your practice was saved\./)).toBeVisible();
-    expect(screen.queryByText(/Mastery Advantage updated/)).toBeNull();
+    expect(
+      screen.getByText(interval ? /Mastery Advantage updated/ : /Your practice was saved\./),
+    ).toBeVisible();
     expect(screen.getByText("Server score: " + (maxScore - 1) + "/" + maxScore)).toBeVisible();
     expect(request).toHaveBeenCalledTimes(2);
     fireEvent.click(fresh);
@@ -249,3 +376,31 @@ it.each(checks.slice(0, 2))(
     expect(mocks.refresh).toHaveBeenCalledTimes(1);
   },
 );
+
+it("offers interval help on a delivered miss but not on pending or unavailable work", () => {
+  const result = {
+    mode: "guided_practice",
+    score: 2,
+    maxScore: 3,
+    feedback: "Check your interval.",
+    attemptOrdinal: 1,
+    submissionId: "one",
+    submittedAt: 1,
+  } as const;
+  for (const deliveryState of [
+    "needs_delivery",
+    "delivery_unavailable",
+    "invalid_receipt",
+    "delivered",
+  ] as const) {
+    const { unmount } = render(
+      <PrecalculusMasteryAdvantagePilot savedResult={{ ...result, deliveryState }} />,
+    );
+    if (deliveryState === "delivered") {
+      expectPracticeLink("1.1", 0);
+      fireEvent.click(screen.getByText("Start new attempt"));
+    }
+    expect(screen.queryByRole("link")).toBeNull();
+    unmount();
+  }
+});

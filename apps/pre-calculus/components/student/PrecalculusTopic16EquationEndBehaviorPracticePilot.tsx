@@ -245,7 +245,7 @@ export function PrecalculusTopic16EquationEndBehaviorPracticePilot({
       )}
       <OptionalPracticeLink
         topic="1.6"
-        title="Limits at the ends of a graph"
+        index={0}
         blocked={status === "idle" && knowledgeState?.readiness === "blocked"}
         savedScore={status === "saved" && evidenceSaved ? serverResult : null}
       />

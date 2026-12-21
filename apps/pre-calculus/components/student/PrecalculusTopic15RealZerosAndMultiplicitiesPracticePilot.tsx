@@ -232,7 +232,7 @@ export function PrecalculusTopic15RealZerosAndMultiplicitiesPracticePilot({
       )}
       <OptionalPracticeLink
         topic="1.5"
-        title="Real zeros and graph behavior"
+        index={0}
         blocked={status === "idle" && knowledgeState?.readiness === "blocked"}
         savedScore={status === "saved" && evidenceSaved ? serverScore : null}
       />
