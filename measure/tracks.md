@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   Business Math classroom acceptance is in progress. The direct OpenAI path passed simulated grading checks. Live grading remains unverified. See [the release criteria](./tracks/graph-node-practice-program_20260907/bm2-classroom.md). Keep the high school audit separate.
    The [AP Precalculus practice review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-precalculus-practice-and-written-evidence-on-20-december) verified two dashboard scores and a separate written grade. All 34 draft activities for 17 dashboard skills exclude new mastery credit. Keep the introduction and earlier records under review.
    Students can request an earlier step before answering. Teachers can inspect the earlier question after a partial score in five AP exercises. The complete AP run passed 6,640 tests. One source check did not run.
    The [student checks](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#student-checks-for-the-33-links-on-20-december) cover 33 links with 132 questions. The four course runs passed 16,070 tests after the AP repairs. Six tests did not run. The optional questions leave credit and placement unchanged.

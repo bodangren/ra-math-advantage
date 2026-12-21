@@ -548,6 +548,19 @@ Workers may author different course files concurrently. Workers that share a cou
 
 ## Phase 6 — Application acceptance
 
+### Business Math classroom acceptance · 21 December 2026
+
+Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from the high school changes.
+
+- [x] Task BM-A. Commit `8e7b75587`. Add direct OpenAI workbook proposals and a time limit. Check both providers without spending money.
+- [~] Task BM-B. Verify roster isolation and access to class results.
+- [~] Task BM-C. Verify the 56 individual skills. Repair the Lesson 1.1 event activity and its evidence.
+- [~] Task BM-D. Support teacher decisions by criterion, corrections, revisions and pending reviews.
+- [~] Task BM-E. Connect confirmed evidence to skill history, remediation, review and student and teacher reports.
+- [ ] Task BM-F. Check the calendar, capstone defense, accessibility and classroom load.
+- [ ] Task BM-G. Compare live grades with teacher decisions after secure setup and spending approval.
+- [ ] Task BM-H. Verify the release on a database copy. Complete the applicable publication and classroom checks.
+
 - [ ] Task 6.1: Verify every accepted row against the real app registry and server grading path.
   Execute real seed/projection consumers in suitable tests. Assert rendered behavior and stored results. Do not rely on source-text searches alone.
 - [ ] Task 6.2: Verify complete student journeys in all five apps.
