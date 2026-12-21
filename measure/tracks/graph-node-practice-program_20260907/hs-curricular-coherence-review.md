@@ -14,6 +14,34 @@ The [student checks](#student-checks-on-21-december) now cover the 34 prerequisi
 
 The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `d1c348b` has 976 skills, 1,152 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
+### AP teacher guides and scheduled work on 21 December
+
+In Advanced Placement (AP) Precalculus, open **Gradebook**. Select a student and open **Written responses**. Select **Teacher key** on an Independent Practice response. **Objectives for this work** shows the objective code, the skill, an example and a problem. Use the numbers in the student lesson. A worksheet can use different numbers.
+
+Check the original work for each objective. For example, in Topic 2.7, Problem 1 checks evaluation. Problem 2 checks construction. Problem 4 checks decomposition. A student who evaluates a composition correctly can still need help constructing one. Use the [high school report](../../../outputs/hs-curriculum-review.html) to check the required evidence. A grade for the full response does not give separate objective credit.
+
+**Coverage.** We checked the [teacher guides](../../../apps/pre-calculus/curriculum/topics) against the school's Fall 2026 AP Precalculus Course and Exam Description (CED). The guides give the learning objectives and explain the numbered Essential Knowledge (EK) statements. The [daily assignments](../../../apps/pre-calculus/curriculum/implementation/class-period-packages) and class plans now cover all 90 objectives across 176 scheduled periods. We revised 55 period records. The lesson editions and answer keys did not change.
+
+| Unit | Topics | Objectives | EK statements | Objectives with a primary day | Other objectives with a separate task |
+| --- | ---: | ---: | ---: | ---: | --- |
+| [1](../../../apps/pre-calculus/curriculum/unit-1-class-period-plan.md) | 14 | 23 | 78 | 23 | None |
+| [2](../../../apps/pre-calculus/curriculum/unit-2-class-period-plan.md) | 15 | 24 | 84 | 23 | 2.7.B on day 15 |
+| [3](../../../apps/pre-calculus/curriculum/unit-3-class-period-plan.md) | 15 | 20 | 74 | 18 | 3.8.B on day 23 and 3.12.C on days 34 and 35 |
+| [4](../../../apps/pre-calculus/curriculum/unit-4-class-period-plan.md) | 14 | 23 | 67 | 21 | 4.8.B on days 18 and 22 and 4.13.B on day 30 |
+| Total | 58 | 90 | 303 | 85 | 5 |
+
+Unit 4 is part of this course. It is outside the AP exam. The daily schedule identifies opportunities to collect evidence. It cannot establish student mastery.
+
+**Corrections.** In Topic 1.2, compare rates near two points. An average rate compares the endpoints. For the weights in Topics 1.13 and 1.14, the fitted line is W(t) = 0.185t + 3.545. At five weeks, the residual is −0.07 kg. In Topic 1.14, use the supplied percentage model for Problem 3. A line fitted to the worksheet data gives a different residual. Both estimates exceed the observed percentage. In Topic 2.13, check equations and inequalities under 2.13.A. Check inverse construction under 2.13.B. In Topic 3.6, the two successive maxima are 12 units apart. In Topic 3.7, the handle moves between heights of 1 and 5 inches. The midline is 3 inches.
+
+**Verification.** The [teacher key tests](../../../apps/pre-calculus/__tests__/curriculum/revised-teacher-keys.test.tsx) check all 58 topics in three phases. The key requires the saved edition and prompt to match. Only Independent Practice displays the objective references. The [report tests](./hs-report.test.mjs) check the codes, statements, examples, problems and scheduled work. The checks first found omissions in each unit.
+
+In a local classroom, a student submitted independent work for all 58 topics. The teacher saw all 90 objective references with the correct editions. The student saw no teacher keys. Both views fit at 390 and 1,280 pixels. In Topic 1.14, the student saw the score and feedback after reload. The report showed the matching objective and the score of 1/2. We repeated the three revised Unit 1 checks after the final corrections. The checks used disposable accounts.
+
+The isolated copy passed 6,782 AP tests and 52 report tests. One source inventory test skipped the missing files. Formatting, lint, type checks, builds and Measure Doctor passed.
+
+**Limits.** The 2026 CED supplies the objectives. The local Passwater source files for Units 1 to 3 are still unavailable for the inventory check. The local classroom does not verify the school deployment. These changes do not approve draft prerequisites, transfer student records or award mastery.
+
 ### AP objective checks on 21 December
 
 Open **Objectives** in the [high school report](../../../outputs/hs-curriculum-review.html). Select Advanced Placement (AP) Precalculus. Each of the 90 objectives now has a classroom example, an independent problem and a teacher check. The last 59 checks cover 19 objectives in Unit 1, 17 in Unit 2, 15 in Unit 3 and eight in Unit 4.
@@ -37,7 +65,7 @@ Use the [student lesson](../../../apps/pre-calculus/curriculum/modules) to find 
 
 The first full test found seven old text entries in the course graph. Six worked examples and one guided task now match the lesson text. The isolated copy passed 6,745 AP tests and 40 report tests. One test skipped the missing local Passwater files for Units 1 to 3. Formatting, lint, type checks, builds and Measure Doctor passed.
 
-**Remaining work.** Reconcile the objective headings in the teacher guides with the report. For example, Topic 1.2 lists an average rate but omits the comparison near two points. The guide for Topic 2.13 includes inverse functions under 2.13.A. It needs a separate entry for 2.13.B. Check the Unit 4 teaching notes separately. The new references do not approve graph placements, change prerequisite decisions or verify the school deployment.
+The [teacher guide review](#ap-teacher-guides-and-scheduled-work-on-21-december) reconciled the objective headings in all four units.
 
 ### AP written grades in the report on 21 December
 
