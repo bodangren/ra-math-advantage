@@ -3046,6 +3046,186 @@
       }
     },
     {
+      "id": "math.standard.ccss.a-sse-a-2",
+      "kind": "standard",
+      "title": "A-SSE.A.2: Use the structure of an expression to rewrite it.",
+      "domain": "math",
+      "description": "Use the structure of an expression to rewrite it.",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "note": "A-SSE.A.2"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "A-SSE.A.2"
+      }
+    },
+    {
+      "id": "math.standard.ccss.hsa-rei-b-4b",
+      "kind": "standard",
+      "title": "HSA-REI.B.4b: Solve a quadratic equation. Express nonreal solutions as complex numbers.",
+      "domain": "math",
+      "description": "Solve a quadratic equation. Express nonreal solutions as complex numbers.",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "note": "HSA-REI.B.4b"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "HSA-REI.B.4b"
+      }
+    },
+    {
+      "id": "math.standard.ccss.hsa-rei-d-11",
+      "kind": "standard",
+      "title": "HSA-REI.D.11: Explain why intersections solve f(x) = g(x). Estimate the solutions.",
+      "domain": "math",
+      "description": "Explain why intersections solve f(x) = g(x). Estimate the solutions.",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "note": "HSA-REI.D.11"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "HSA-REI.D.11"
+      }
+    },
+    {
+      "id": "math.standard.ccss.a-rei-d-10",
+      "kind": "standard",
+      "title": "A-REI.D.10",
+      "domain": "math",
+      "description": "Understand that the graph of an equation in two variables is the set of all its solutions plotted in the coordinate plane, often forming a curve (which could be a line).",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "note": "A-REI.D.10"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "A-REI.D.10"
+      }
+    },
+    {
+      "id": "math.standard.ccss.hsa-rei-b-4a",
+      "kind": "standard",
+      "title": "HSA-REI.B.4a",
+      "domain": "math",
+      "description": "Use the method of completing the square to transform any quadratic equation in x into an equation of the form (x – p)2 = q that has the same solutions. Derive the quadratic formula from this form.",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "note": "HSA-REI.B.4a"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "HSA-REI.B.4a"
+      }
+    },
+    {
+      "id": "math.standard.ccss.hsa-sse-b-3a",
+      "kind": "standard",
+      "title": "HSA-SSE.B.3a",
+      "domain": "math",
+      "description": "Factor a quadratic expression to reveal the zeros of the function it defines.",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "note": "HSA-SSE.B.3a"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "HSA-SSE.B.3a"
+      }
+    },
+    {
+      "id": "math.standard.ccss.hsa-sse-b-3b",
+      "kind": "standard",
+      "title": "HSA-SSE.B.3b",
+      "domain": "math",
+      "description": "Complete the square in a quadratic expression to reveal the maximum or minimum value of the function it defines.",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "note": "HSA-SSE.B.3b"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "HSA-SSE.B.3b"
+      }
+    },
+    {
+      "id": "math.standard.ccss.hsf-if-c-8a",
+      "kind": "standard",
+      "title": "HSF-IF.C.8a",
+      "domain": "math",
+      "description": "Use the process of factoring and completing the square in a quadratic function to show zeros, extreme values, and symmetry of the graph, and interpret these in terms of a context.",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "note": "HSF-IF.C.8a"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "HSF-IF.C.8a"
+      }
+    },
+    {
+      "id": "math.standard.ccss.hsn-cn-a-3",
+      "kind": "standard",
+      "title": "HSN-CN.A.3 (+)",
+      "domain": "math",
+      "description": "Find the conjugate of a complex number; use conjugates to find moduli and quotients of complex numbers.",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "note": "HSN-CN.A.3 (+)"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "HSN-CN.A.3 (+)"
+      }
+    },
+    {
+      "id": "math.standard.ccss.n-cn-a-2",
+      "kind": "standard",
+      "title": "N-CN.A.2",
+      "domain": "math",
+      "description": "Use the relation i2 = –1 and the commutative, associative, and distributive properties to add, subtract, and multiply complex numbers.",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "note": "N-CN.A.2"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "N-CN.A.2"
+      }
+    },
+    {
       "id": "math.im3.generator.m1.quadratic-graph-analysis",
       "kind": "generator",
       "title": "Quadratic Graph Analysis Generator",

@@ -24,30 +24,28 @@ It follows the planning model in `curriculum/course-spec.md`:
 
 ## Notes
 
-- This is a **planning model**, not a literal calendar.
-- Most instruction days use **2-3 worked examples**.
-- A few source examples support prerequisite recognition or broader analysis without mapping cleanly to a distinct Module 2 objective code.
-- In those cases, the example is still included, but it is treated as supporting the day's main objective rather than defining a new one.
-- This plan has been checked against the current repaired lesson source files and worked-example numbering.
+- The 10 instruction periods cover all 26 examples in the app. Use the app numbers to locate each example.
+- In Lesson 2-2, use Examples 1 and 4 in period 4. Use Examples 2, 3 and 5 in period 5.
+- Two examples provide support for other objectives. See the source notes below.
 
 ## Period-by-Period Plan
 
 | Period | Day Type | Source Textbook Lesson | Primary Objective | Worked Examples | Embedded Objectives | Notes |
 |--------|----------|------------------------|-------------------|-----------------|---------------------|-------|
-| 1 | `instruction` | `2-1` | `2a. Graph and analyze power functions.` | `2-1, Examples 1-2 — Describe End Behavior; Graph Polynomial Functions` | — | Power functions, end behavior, tables, and domain/range. |
-| 2 | `instruction` | `2-1` | `2b. Graph and analyze polynomial functions.` | `2-1, Examples 3-6 — Degree and Leading Coefficient; Real-World Applications; Real Zeros from Graphs; Compare Functions` | `2c`, `2d` | Broader polynomial-feature day: degree, leading coefficient, graph shape, zeros, and extrema comparisons. |
+| 1 | `instruction` | `2-1` | `2a. Graph and analyze power functions.` | `2-1, Examples 1-2 — Describe the end behavior of a monomial function; Graph a power function from a table` | — | Use the exponent and coefficient to predict end behavior. Check the graph against a table of values. |
+| 2 | `instruction` | `2-1` | `2b. Graph and analyze polynomial functions.` | `2-1, Examples 3-6 — Find degree and leading coefficient; Evaluate and graph a polynomial model; Count real zeros on a graph; Compare two polynomial functions` | `2c`, `2d` | Use the degree and leading coefficient to predict the shape of a graph. Compare the zeros and extrema. |
 | 3 | `mastery` | — | — | — | — | Mastery cycle on `2a-2b`. |
-| 4 | `instruction` | `2-2` | `2c. Approximate zeros by graphing polynomial functions.` | `2-2, Examples 1 and 4 — Locate Zeros Using a Table; Regression Analysis` | `2b` | Approximate zeros from tables/graphs and use technology to inspect polynomial fit behavior. |
-| 5 | `instruction` | `2-2` | `2d. Find extrema of polynomial functions.` | `2-2, Examples 2-3 — Find Extrema Using a Table; Key Features from Graphs` | `2b` | Extrema and key-feature analysis; Example 5 is included as supporting analysis, not as a separate objective code. |
+| 4 | `instruction` | `2-2` | `2c. Approximate zeros by graphing polynomial functions.` | `2-2, Examples 1 and 4 — Locate real zeros with the Location Principle; Use a polynomial function and technology to model` | `2b` | Locate zeros between inputs. Use technology to fit a polynomial model and check the fit. |
+| 5 | `instruction` | `2-2` | `2d. Find extrema of polynomial functions.` | `2-2, Examples 2-3 and 5 — Estimate relative extrema from a table and graph; Analyze a polynomial model over its relevant domain; Find average rate of change` | `2b` | Use a table and graph to estimate extrema. Use Example 5 as support to interpret the average rate of change. |
 | 6 | `jigsaw` | — | — | — | — | Stretch-problem session built from graphing, zeros, and extrema examples. |
-| 7 | `instruction` | `2-3` | `2e. Add and subtract polynomials.` | `2-3, Examples 2-3 — Add or Subtract; Add or Subtract` | — | Addition and subtraction with degree/structure check as setup. |
-| 8 | `instruction` | `2-3` | `2f. Multiply polynomials.` | `2-3, Examples 4-6 — Multiply; Multiply; Multiply` | — | Multiplication through distribution, FOIL, and applied volume modeling. |
+| 7 | `instruction` | `2-3` | `2e. Add and subtract polynomials.` | `2-3, Examples 1-3 — Identify polynomials and their degrees; Add polynomials horizontally and vertically; Subtract polynomials with an additive inverse` | — | Use Example 1 as support to identify polynomials and their degrees. Combine like terms and check subtraction signs. |
+| 8 | `instruction` | `2-3` | `2f. Multiply polynomials.` | `2-3, Examples 4-7 — Multiply a polynomial by a monomial; Multiply three binomials; Multiply two trinomials in a worksheet analog; Write and simplify a polynomial model for volume` | — | Check each partial product. Example 6 uses worksheet Problem 25 as a substitute for the unavailable online example. Use Example 7 to model volume. |
 | 9 | `mastery` | — | — | — | — | Mastery cycle on `2c-2f`. |
-| 10 | `instruction` | `2-4` | `2g. Divide polynomials by using long division.` | `2-4, Examples 1-3 — Simplify Expressions; Long Division; Long Division` | — | Quotients, remainders, and division structure. |
-| 11 | `instruction` | `2-4` | `2h. Divide polynomials by using synthetic division.` | `2-4, Examples 4-5 — Synthetic Division; Synthetic Division` | — | Synthetic division, placeholders, and divisor normalization. |
+| 10 | `instruction` | `2-4` | `2g. Divide polynomials by using long division.` | `2-4, Examples 1-3 — Divide a polynomial by a monomial; Divide a polynomial by a binomial; Divide a polynomial with a nonzero remainder` | — | Use long division to find the quotient and remainder. Check the result by multiplication and addition. |
+| 11 | `instruction` | `2-4` | `2h. Divide polynomials by using synthetic division.` | `2-4, Examples 4-5 — Divide polynomials using synthetic division; Use synthetic division with a nonmonic divisor` | — | Use zero coefficients for missing powers. Adjust the quotient when the divisor has a leading coefficient other than 1. |
 | 12 | `jigsaw` | — | — | — | — | Stretch-problem session built from operations and division examples. |
-| 13 | `instruction` | `2-5` | `2i. Expand powers of binomials by using Pascal's Triangle and the Binomial Theorem.` | `2-5, Example 1 — Use Pascal's Triangle` | — | Focus on row structure, coefficient patterns, and expansion mechanics. |
-| 14 | `instruction` | `2-5` | `2i. Expand powers of binomials by using Pascal's Triangle and the Binomial Theorem.` | `2-5, Examples 2-3 — Probability Applications; Expand Binomials` | — | Application of the theorem in probability and non-unit coefficient cases. |
+| 13 | `instruction` | `2-5` | `2i. Expand powers of binomials by using Pascal's Triangle and the Binomial Theorem.` | `2-5, Example 1 — Use Pascal's triangle to expand a binomial` | — | Match the exponent to the row in Pascal's Triangle. Check the powers of both terms in each product. |
+| 14 | `instruction` | `2-5` | `2i. Expand powers of binomials by using Pascal's Triangle and the Binomial Theorem.` | `2-5, Examples 2-3 — Use a binomial expansion to find a probability; Use the Binomial Theorem with coefficients` | — | Apply the expansion to a probability question. Include each coefficient when raising a term to a power. |
 | 15 | `mastery` | — | — | — | — | Mastery cycle on `2g-2i`. |
 | 16 | `mastery` | — | — | — | — | Module-wide differentiated SRS practice across Module 2 objectives. |
 | 17 | `review` | — | — | — | — | Module 2 review across `2a-2i`. |
@@ -61,12 +59,10 @@ All Module 2 course objectives appear as a primary objective in the plan:
 
 ## Source-Example Notes
 
-Two source examples are intentionally retained as support examples rather than treated as stand-alone objective drivers:
+Use these examples for support. Keep the existing Module 2 objective codes.
 
-- `2-2, Example 5 — Average Rate of Change`
-  This supports analysis of polynomial behavior, but it does not map to a distinct Module 2 objective code.
-- `2-3, Example 1 — Identify Polynomials`
-  This supports readiness for polynomial operations, but the module objective list does not include a separate classification objective.
+- `2-2, Example 5 — Find average rate of change` helps students interpret how a polynomial changes over an interval.
+- `2-3, Example 1 — Identify polynomials and their degrees` prepares students to add and subtract polynomials.
 
 ## Why This Split Works
 

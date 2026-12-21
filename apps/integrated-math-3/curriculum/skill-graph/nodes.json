@@ -3118,6 +3118,618 @@
       }
     },
     {
+      "id": "math.standard.ccss.a-rei-a-1",
+      "kind": "standard",
+      "title": "A-REI.A.1",
+      "domain": "math",
+      "description": "Explain each step in solving a simple equation as following from the equality of numbers asserted at the previous step, starting from the assumption that the original equation has a solution. Construct a viable argument to justify a solution method.",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "note": "A-REI.A.1"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "A-REI.A.1"
+      }
+    },
+    {
+      "id": "math.standard.ccss.a-rei-d-10",
+      "kind": "standard",
+      "title": "A-REI.D.10",
+      "domain": "math",
+      "description": "Understand that the graph of an equation in two variables is the set of all its solutions plotted in the coordinate plane, often forming a curve (which could be a line).",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "note": "A-REI.D.10"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "A-REI.D.10"
+      }
+    },
+    {
+      "id": "math.standard.ccss.f-bf-a-2",
+      "kind": "standard",
+      "title": "F-BF.A.2",
+      "domain": "math",
+      "description": "Write arithmetic and geometric sequences both recursively and with an explicit formula, use them to model situations, and translate between the two forms.",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "note": "F-BF.A.2"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "F-BF.A.2"
+      }
+    },
+    {
+      "id": "math.standard.ccss.f-if-a-1",
+      "kind": "standard",
+      "title": "F-IF.A.1",
+      "domain": "math",
+      "description": "Understand that a function from one set (called the domain) to another set (called the range) assigns to each element of the domain exactly one element of the range. If f is a function and x is an element of its domain, then f(x) denotes the output of f corresponding to the input x. The graph of f is the graph of the equation y = f(x).",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "note": "F-IF.A.1"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "F-IF.A.1"
+      }
+    },
+    {
+      "id": "math.standard.ccss.f-if-a-3",
+      "kind": "standard",
+      "title": "F-IF.A.3",
+      "domain": "math",
+      "description": "Recognize that sequences are functions, sometimes defined recursively, whose domain is a subset of the integers. For example, the Fibonacci sequence is defined recursively by f(0) = f(1) = 1, f(n+1) = f(n) + f(n-1) for n ≥ 1.",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "note": "F-IF.A.3"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "F-IF.A.3"
+      }
+    },
+    {
+      "id": "math.standard.ccss.f-tf-b-6",
+      "kind": "standard",
+      "title": "F-TF.B.6 (+)",
+      "domain": "math",
+      "description": "Understand that restricting a trigonometric function to a domain on which it is always increasing or always decreasing allows its inverse to be constructed.",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "note": "F-TF.B.6"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "F-TF.B.6"
+      }
+    },
+    {
+      "id": "math.standard.ccss.f-tf-b-7",
+      "kind": "standard",
+      "title": "F-TF.B.7 (+)",
+      "domain": "math",
+      "description": "Use inverse functions to solve trigonometric equations that arise in modeling contexts; evaluate the solutions using technology, and interpret them in terms of the context.",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "note": "F-TF.B.7"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "F-TF.B.7"
+      }
+    },
+    {
+      "id": "math.standard.ccss.g-c-b-5",
+      "kind": "standard",
+      "title": "G-C.B.5",
+      "domain": "math",
+      "description": "Derive using similarity the fact that the length of the arc intercepted by an angle is proportional to the radius, and define the radian measure of the angle as the constant of proportionality; derive the formula for the area of a sector.",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "note": "G-C.B.5"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "G-C.B.5"
+      }
+    },
+    {
+      "id": "math.standard.ccss.g-srt-c-6",
+      "kind": "standard",
+      "title": "G-SRT.C.6",
+      "domain": "math",
+      "description": "Understand that by similarity, side ratios in right triangles are properties of the angles in the triangle, leading to definitions of trigonometric ratios for acute angles.",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "note": "G-SRT.C.6"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "G-SRT.C.6"
+      }
+    },
+    {
+      "id": "math.standard.ccss.g-srt-c-8",
+      "kind": "standard",
+      "title": "G-SRT.C.8",
+      "domain": "math",
+      "description": "Use trigonometric ratios and the Pythagorean Theorem to solve right triangles in applied problems.",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "note": "G-SRT.C.8"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "G-SRT.C.8"
+      }
+    },
+    {
+      "id": "math.standard.ccss.hsa-apr-c-5",
+      "kind": "standard",
+      "title": "HSA-APR.C.5 (+)",
+      "domain": "math",
+      "description": "Know and apply the Binomial Theorem for the expansion of (x + y)n in powers of x and y for a positive integer n, where x and y are any numbers, with coefficients determined for example by Pascal’s Triangle.1",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "note": "HSA-APR.C.5 (+)"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "HSA-APR.C.5 (+)"
+      }
+    },
+    {
+      "id": "math.standard.ccss.hsa-apr-d-7",
+      "kind": "standard",
+      "title": "HSA-APR.D.7 (+)",
+      "domain": "math",
+      "description": "Understand that rational expressions form a system analogous to the rational numbers, closed under addition, subtraction, multiplication, and division by a nonzero rational expression; add, subtract, multiply, and divide rational expressions.",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "note": "HSA-APR.D.7 (+)"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "HSA-APR.D.7 (+)"
+      }
+    },
+    {
+      "id": "math.standard.ccss.hsa-rei-b-4a",
+      "kind": "standard",
+      "title": "HSA-REI.B.4a",
+      "domain": "math",
+      "description": "Use the method of completing the square to transform any quadratic equation in x into an equation of the form (x – p)2 = q that has the same solutions. Derive the quadratic formula from this form.",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "note": "HSA-REI.B.4a"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "HSA-REI.B.4a"
+      }
+    },
+    {
+      "id": "math.standard.ccss.hsa-sse-a-1a",
+      "kind": "standard",
+      "title": "HSA-SSE.A.1a",
+      "domain": "math",
+      "description": "Interpret parts of an expression, such as terms, factors, and coefficients.",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "note": "HSA-SSE.A.1a"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "HSA-SSE.A.1a"
+      }
+    },
+    {
+      "id": "math.standard.ccss.hsa-sse-b-3a",
+      "kind": "standard",
+      "title": "HSA-SSE.B.3a",
+      "domain": "math",
+      "description": "Factor a quadratic expression to reveal the zeros of the function it defines.",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "note": "HSA-SSE.B.3a"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "HSA-SSE.B.3a"
+      }
+    },
+    {
+      "id": "math.standard.ccss.hsa-sse-b-3b",
+      "kind": "standard",
+      "title": "HSA-SSE.B.3b",
+      "domain": "math",
+      "description": "Complete the square in a quadratic expression to reveal the maximum or minimum value of the function it defines.",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "note": "HSA-SSE.B.3b"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "HSA-SSE.B.3b"
+      }
+    },
+    {
+      "id": "math.standard.ccss.hsa-sse-b-4",
+      "kind": "standard",
+      "title": "HSA-SSE.B.4",
+      "domain": "math",
+      "description": "Derive the formula for the sum of a finite geometric series (when the common ratio is not 1), and use the formula to solve problems. For example, calculate mortgage payments.",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "note": "HSA-SSE.B.4"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "HSA-SSE.B.4"
+      }
+    },
+    {
+      "id": "math.standard.ccss.hsf-bf-a-1b",
+      "kind": "standard",
+      "title": "HSF-BF.A.1b",
+      "domain": "math",
+      "description": "Combine standard function types using arithmetic operations. For example, build a function that models the temperature of a cooling body by adding a constant function to a decaying exponential, and relate these functions to the model.",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "note": "HSF-BF.A.1b"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "HSF-BF.A.1b"
+      }
+    },
+    {
+      "id": "math.standard.ccss.hsf-bf-a-1c",
+      "kind": "standard",
+      "title": "HSF-BF.A.1c (+)",
+      "domain": "math",
+      "description": "Compose functions. For example, if T(y) is the temperature in the atmosphere as a function of height, and h(t) is the height of a weather balloon as a function of time, then T(h(t)) is the temperature at the location of the weather balloon as a function of time.",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "note": "HSF-BF.A.1c (+)"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "HSF-BF.A.1c (+)"
+      }
+    },
+    {
+      "id": "math.standard.ccss.hsf-bf-b-4a",
+      "kind": "standard",
+      "title": "HSF-BF.B.4a",
+      "domain": "math",
+      "description": "Solve an equation of the form f(x) = c for a simple function f that has an inverse and write an expression for the inverse. For example, f(x) =2 x3 or f(x) = (x+1)/(x–1) for x ≠ 1.",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "note": "HSF-BF.B.4a"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "HSF-BF.B.4a"
+      }
+    },
+    {
+      "id": "math.standard.ccss.hsf-bf-b-4b",
+      "kind": "standard",
+      "title": "HSF-BF.B.4b (+)",
+      "domain": "math",
+      "description": "Verify by composition that one function is the inverse of another.",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "note": "HSF-BF.B.4b (+)"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "HSF-BF.B.4b (+)"
+      }
+    },
+    {
+      "id": "math.standard.ccss.hsf-bf-b-4c",
+      "kind": "standard",
+      "title": "HSF-BF.B.4c (+)",
+      "domain": "math",
+      "description": "Read values of an inverse function from a graph or a table, given that the function has an inverse.",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "note": "HSF-BF.B.4c (+)"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "HSF-BF.B.4c (+)"
+      }
+    },
+    {
+      "id": "math.standard.ccss.hsf-bf-b-4d",
+      "kind": "standard",
+      "title": "HSF-BF.B.4d (+)",
+      "domain": "math",
+      "description": "Produce an invertible function from a non-invertible function by restricting the domain.",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "note": "HSF-BF.B.4d (+)"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "HSF-BF.B.4d (+)"
+      }
+    },
+    {
+      "id": "math.standard.ccss.hsf-if-c-8a",
+      "kind": "standard",
+      "title": "HSF-IF.C.8a",
+      "domain": "math",
+      "description": "Use the process of factoring and completing the square in a quadratic function to show zeros, extreme values, and symmetry of the graph, and interpret these in terms of a context.",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "note": "HSF-IF.C.8a"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "HSF-IF.C.8a"
+      }
+    },
+    {
+      "id": "math.standard.ccss.hsf-le-a-1c",
+      "kind": "standard",
+      "title": "HSF-LE.A.1c",
+      "domain": "math",
+      "description": "Recognize situations in which a quantity grows or decays by a constant percent rate per unit interval relative to another.",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "note": "HSF-LE.A.1c"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "HSF-LE.A.1c"
+      }
+    },
+    {
+      "id": "math.standard.ccss.hsf-tf-a-3",
+      "kind": "standard",
+      "title": "HSF-TF.A.3 (+)",
+      "domain": "math",
+      "description": "Use special triangles to determine geometrically the values of sine, cosine, tangent for π/3, π/4 and π/6, and use the unit circle to express the values of sine, cosine, and tangent for π–x, π+x, and 2π–x in terms of their values for x, where x is any real number.",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "note": "HSF-TF.A.3 (+)"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "HSF-TF.A.3 (+)"
+      }
+    },
+    {
+      "id": "math.standard.ccss.hsn-cn-a-3",
+      "kind": "standard",
+      "title": "HSN-CN.A.3 (+)",
+      "domain": "math",
+      "description": "Find the conjugate of a complex number; use conjugates to find moduli and quotients of complex numbers.",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "note": "HSN-CN.A.3 (+)"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "HSN-CN.A.3 (+)"
+      }
+    },
+    {
+      "id": "math.standard.ccss.hss-ic-a-2",
+      "kind": "standard",
+      "title": "HSS-IC.A.2",
+      "domain": "math",
+      "description": "Decide if a specified model is consistent with results from a given data-generating process, e.g., using simulation. For example, a model says a spinning coin falls heads up with probability 0.5. Would a result of 5 tails in a row cause you to question the model?",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "note": "HSS-IC.A.2"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "HSS-IC.A.2"
+      }
+    },
+    {
+      "id": "math.standard.ccss.hss-id-a-4",
+      "kind": "standard",
+      "title": "HSS-ID.A.4",
+      "domain": "math",
+      "description": "Use the mean and standard deviation of a data set to fit it to a normal distribution and to estimate population percentages. Recognize that there are data sets for which such a procedure is not appropriate. Use calculators, spreadsheets, and tables to estimate areas under the normal curve.",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "note": "HSS-ID.A.4"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "HSS-ID.A.4"
+      }
+    },
+    {
+      "id": "math.standard.ccss.hss-id-b-6a",
+      "kind": "standard",
+      "title": "HSS-ID.B.6a",
+      "domain": "math",
+      "description": "Fit a function to the data; use functions fitted to data to solve problems in the context of the data. Use given functions or choose a function suggested by the context. Emphasize linear, quadratic, and exponential models.",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "note": "HSS-ID.B.6a"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "HSS-ID.B.6a"
+      }
+    },
+    {
+      "id": "math.standard.ccss.hss-md-a-1",
+      "kind": "standard",
+      "title": "HSS-MD.A.1 (+)",
+      "domain": "math",
+      "description": "Define a random variable for a quantity of interest by assigning a numerical value to each event in a sample space; graph the corresponding probability distribution using the same graphical displays as for data distributions.",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "note": "HSS-MD.A.1 (+)"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "HSS-MD.A.1 (+)"
+      }
+    },
+    {
+      "id": "math.standard.ccss.n-cn-a-2",
+      "kind": "standard",
+      "title": "N-CN.A.2",
+      "domain": "math",
+      "description": "Use the relation i2 = –1 and the commutative, associative, and distributive properties to add, subtract, and multiply complex numbers.",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "note": "N-CN.A.2"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "N-CN.A.2"
+      }
+    },
+    {
+      "id": "math.standard.ccss.s-cp-b-9",
+      "kind": "standard",
+      "title": "S-CP.B.9 (+)",
+      "domain": "math",
+      "description": "Use permutations and combinations to compute probabilities of compound events and solve problems.",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "note": "S-CP.B.9"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "S-CP.B.9"
+      }
+    },
+    {
+      "id": "math.standard.ccss.s-id-c-9",
+      "kind": "standard",
+      "title": "S-ID.C.9",
+      "domain": "math",
+      "description": "Distinguish between correlation and causation.",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "note": "S-ID.C.9"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "S-ID.C.9"
+      }
+    },
+    {
       "id": "math.im3.generator.m1.quadratic-graph-analysis",
       "kind": "generator",
       "title": "Quadratic Graph Analysis Generator",
@@ -3368,7 +3980,7 @@
     {
       "id": "math.im3.example.2.1.001",
       "kind": "worked_example",
-      "title": "Example 1: Describe End Behavior",
+      "title": "Example 1: Describe the end behavior of a monomial function",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-1, Example 1)"
@@ -3380,13 +3992,13 @@
         "lesson": "1",
         "exampleNumber": 1,
         "sourceLesson": "2-1",
-        "rawText": "2-1, Examples 1-2 — End Behavior and Degree of a Monomial Function; Graph a Power Function by Using a Table"
+        "rawText": "2-1, Examples 1-2 — Describe the end behavior of a monomial function; Graph a power function from a table"
       }
     },
     {
       "id": "math.im3.example.2.1.002",
       "kind": "worked_example",
-      "title": "Example 2: Graph Polynomial Functions",
+      "title": "Example 2: Graph a power function from a table",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-1, Example 2)"
@@ -3398,13 +4010,13 @@
         "lesson": "1",
         "exampleNumber": 2,
         "sourceLesson": "2-1",
-        "rawText": "2-1, Examples 1-2 — End Behavior and Degree of a Monomial Function; Graph a Power Function by Using a Table"
+        "rawText": "2-1, Examples 1-2 — Describe the end behavior of a monomial function; Graph a power function from a table"
       }
     },
     {
       "id": "math.im3.example.2.1.003",
       "kind": "worked_example",
-      "title": "Example 3: Degree and Leading Coefficient",
+      "title": "Example 3: Find degree and leading coefficient",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-1, Example 3)"
@@ -3416,13 +4028,13 @@
         "lesson": "1",
         "exampleNumber": 3,
         "sourceLesson": "2-1",
-        "rawText": "2-1, Examples 3-6 — Degrees and Leading Coefficients; Evaluate and Graph a Polynomial Function; Zeros of a Polynomial Function; Compare Polynomial Functions"
+        "rawText": "2-1, Examples 3-6 — Find degree and leading coefficient; Evaluate and graph a polynomial model; Count real zeros on a graph; Compare two polynomial functions"
       }
     },
     {
       "id": "math.im3.example.2.1.004",
       "kind": "worked_example",
-      "title": "Example 4: Real-World Applications",
+      "title": "Example 4: Evaluate and graph a polynomial model",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-1, Example 4)"
@@ -3434,13 +4046,13 @@
         "lesson": "1",
         "exampleNumber": 4,
         "sourceLesson": "2-1",
-        "rawText": "2-1, Examples 3-6 — Degrees and Leading Coefficients; Evaluate and Graph a Polynomial Function; Zeros of a Polynomial Function; Compare Polynomial Functions"
+        "rawText": "2-1, Examples 3-6 — Find degree and leading coefficient; Evaluate and graph a polynomial model; Count real zeros on a graph; Compare two polynomial functions"
       }
     },
     {
       "id": "math.im3.example.2.1.005",
       "kind": "worked_example",
-      "title": "Example 5: Real Zeros from Graphs",
+      "title": "Example 5: Count real zeros on a graph",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-1, Example 5)"
@@ -3452,13 +4064,13 @@
         "lesson": "1",
         "exampleNumber": 5,
         "sourceLesson": "2-1",
-        "rawText": "2-1, Examples 3-6 — Degrees and Leading Coefficients; Evaluate and Graph a Polynomial Function; Zeros of a Polynomial Function; Compare Polynomial Functions"
+        "rawText": "2-1, Examples 3-6 — Find degree and leading coefficient; Evaluate and graph a polynomial model; Count real zeros on a graph; Compare two polynomial functions"
       }
     },
     {
       "id": "math.im3.example.2.1.006",
       "kind": "worked_example",
-      "title": "Example 6: Compare Functions",
+      "title": "Example 6: Compare two polynomial functions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-1, Example 6)"
@@ -3470,13 +4082,73 @@
         "lesson": "1",
         "exampleNumber": 6,
         "sourceLesson": "2-1",
-        "rawText": "2-1, Examples 3-6 — Degrees and Leading Coefficients; Evaluate and Graph a Polynomial Function; Zeros of a Polynomial Function; Compare Polynomial Functions"
+        "rawText": "2-1, Examples 3-6 — Find degree and leading coefficient; Evaluate and graph a polynomial model; Count real zeros on a graph; Compare two polynomial functions"
+      }
+    },
+    {
+      "id": "math.im3.example.2.2.001",
+      "kind": "worked_example",
+      "title": "Example 1: Locate real zeros with the Location Principle",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-2, Example 1)",
+        "Reveal Integrated Math III, printed p. 83, Example 1",
+        "Integrated Math III Standard Practice, Int3_0202_practice.docx, Example 1 practice group"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "2",
+        "lesson": "2",
+        "exampleNumber": 1,
+        "sourceLesson": "2-2",
+        "rawText": "2-2, Examples 1 and 4 — Locate real zeros with the Location Principle; Use a polynomial function and technology to model"
+      }
+    },
+    {
+      "id": "math.im3.example.2.2.004",
+      "kind": "worked_example",
+      "title": "Example 4: Use a polynomial function and technology to model",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-2, Example 4)",
+        "Reveal Integrated Math III, printed pp. 87–88, Example 4",
+        "Integrated Math III Standard Practice, Int3_0202_practice.docx, Example 4 practice group"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "2",
+        "lesson": "2",
+        "exampleNumber": 4,
+        "sourceLesson": "2-2",
+        "rawText": "2-2, Examples 1 and 4 — Locate real zeros with the Location Principle; Use a polynomial function and technology to model"
+      }
+    },
+    {
+      "id": "math.im3.example.2.2.005",
+      "kind": "worked_example",
+      "title": "Example 5: Find average rate of change",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-2, Example 5)",
+        "Reveal Integrated Math III, printed p. 88, Example 5",
+        "Integrated Math III Standard Practice, Int3_0202_practice.docx, Example 5 practice group"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "2",
+        "lesson": "2",
+        "exampleNumber": 5,
+        "sourceLesson": "2-2",
+        "rawText": "2-2, Examples 2-3 and 5 — Estimate relative extrema from a table and graph; Analyze a polynomial model over its relevant domain; Find average rate of change"
       }
     },
     {
       "id": "math.im3.example.2.2.007",
       "kind": "worked_example",
-      "title": "Example 2: Find Extrema Using a Table",
+      "title": "Example 2: Estimate relative extrema from a table and graph",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-2, Example 2)"
@@ -3488,13 +4160,13 @@
         "lesson": "2",
         "exampleNumber": 2,
         "sourceLesson": "2-2",
-        "rawText": "2-2, Examples 2-3 — Identify Extrema; Analyze a Polynomial Function; support from Example 5 — Find Average Rate of Change"
+        "rawText": "2-2, Examples 2-3 and 5 — Estimate relative extrema from a table and graph; Analyze a polynomial model over its relevant domain; Find average rate of change"
       }
     },
     {
       "id": "math.im3.example.2.2.008",
       "kind": "worked_example",
-      "title": "Example 3: Key Features from Graphs",
+      "title": "Example 3: Analyze a polynomial model over its relevant domain",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-2, Example 3)"
@@ -3506,13 +4178,53 @@
         "lesson": "2",
         "exampleNumber": 3,
         "sourceLesson": "2-2",
-        "rawText": "2-2, Examples 2-3 — Identify Extrema; Analyze a Polynomial Function; support from Example 5 — Find Average Rate of Change"
+        "rawText": "2-2, Examples 2-3 and 5 — Estimate relative extrema from a table and graph; Analyze a polynomial model over its relevant domain; Find average rate of change"
+      }
+    },
+    {
+      "id": "math.im3.example.2.3.001",
+      "kind": "worked_example",
+      "title": "Example 1: Identify polynomials and their degrees",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-3, Example 1)",
+        "0108_m02l03_operations-with-polynomials_p93.png, Textbook printed p. 93, Example 1",
+        "Int3_0203_practice.docx, Example 1"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "2",
+        "lesson": "3",
+        "exampleNumber": 1,
+        "sourceLesson": "2-3",
+        "rawText": "2-3, Examples 1-3 — Identify polynomials and their degrees; Add polynomials horizontally and vertically; Subtract polynomials with an additive inverse"
+      }
+    },
+    {
+      "id": "math.im3.example.2.3.007",
+      "kind": "worked_example",
+      "title": "Example 7: Write and simplify a polynomial model for volume",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-3, Example 7)",
+        "0111_m02l03_operations-with-polynomials_p96.png, Textbook printed p. 96, Example 7",
+        "Int3_0203_practice.docx, Example 7"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "2",
+        "lesson": "3",
+        "exampleNumber": 7,
+        "sourceLesson": "2-3",
+        "rawText": "2-3, Examples 4-7 — Multiply a polynomial by a monomial; Multiply three binomials; Multiply two trinomials in a worksheet analog; Write and simplify a polynomial model for volume"
       }
     },
     {
       "id": "math.im3.example.2.3.009",
       "kind": "worked_example",
-      "title": "Example 2: Add or Subtract",
+      "title": "Example 2: Add polynomials horizontally and vertically",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-3, Example 2)"
@@ -3524,13 +4236,13 @@
         "lesson": "3",
         "exampleNumber": 2,
         "sourceLesson": "2-3",
-        "rawText": "2-3, Examples 2-3 — Add Polynomials; Subtract Polynomials; support from Example 1 — Identify Polynomials"
+        "rawText": "2-3, Examples 1-3 — Identify polynomials and their degrees; Add polynomials horizontally and vertically; Subtract polynomials with an additive inverse"
       }
     },
     {
       "id": "math.im3.example.2.3.010",
       "kind": "worked_example",
-      "title": "Example 3: Add or Subtract",
+      "title": "Example 3: Subtract polynomials with an additive inverse",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-3, Example 3)"
@@ -3542,13 +4254,13 @@
         "lesson": "3",
         "exampleNumber": 3,
         "sourceLesson": "2-3",
-        "rawText": "2-3, Examples 2-3 — Add Polynomials; Subtract Polynomials; support from Example 1 — Identify Polynomials"
+        "rawText": "2-3, Examples 1-3 — Identify polynomials and their degrees; Add polynomials horizontally and vertically; Subtract polynomials with an additive inverse"
       }
     },
     {
       "id": "math.im3.example.2.3.011",
       "kind": "worked_example",
-      "title": "Example 4: Multiply",
+      "title": "Example 4: Multiply a polynomial by a monomial",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-3, Example 4)"
@@ -3560,13 +4272,13 @@
         "lesson": "3",
         "exampleNumber": 4,
         "sourceLesson": "2-3",
-        "rawText": "2-3, Examples 4-5 — Simplify by Using the Distributive Property; Multiply Binomials; support from Apply Example 7 — Write and Simplify a Polynomial Expression"
+        "rawText": "2-3, Examples 4-7 — Multiply a polynomial by a monomial; Multiply three binomials; Multiply two trinomials in a worksheet analog; Write and simplify a polynomial model for volume"
       }
     },
     {
       "id": "math.im3.example.2.3.012",
       "kind": "worked_example",
-      "title": "Example 5: Multiply",
+      "title": "Example 5: Multiply three binomials",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-3, Example 5)"
@@ -3578,13 +4290,13 @@
         "lesson": "3",
         "exampleNumber": 5,
         "sourceLesson": "2-3",
-        "rawText": "2-3, Examples 4-5 — Simplify by Using the Distributive Property; Multiply Binomials; support from Apply Example 7 — Write and Simplify a Polynomial Expression"
+        "rawText": "2-3, Examples 4-7 — Multiply a polynomial by a monomial; Multiply three binomials; Multiply two trinomials in a worksheet analog; Write and simplify a polynomial model for volume"
       }
     },
     {
       "id": "math.im3.example.2.4.013",
       "kind": "worked_example",
-      "title": "Example 1: Simplify Expressions",
+      "title": "Example 1: Divide a polynomial by a monomial",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-4, Example 1)"
@@ -3596,13 +4308,13 @@
         "lesson": "4",
         "exampleNumber": 1,
         "sourceLesson": "2-4",
-        "rawText": "2-4, Examples 1-3 — Divide a Polynomial by a Monomial; Divide a Polynomial by a Binomial; Find a Quotient with a Remainder"
+        "rawText": "2-4, Examples 1-3 — Divide a polynomial by a monomial; Divide a polynomial by a binomial; Divide a polynomial with a nonzero remainder"
       }
     },
     {
       "id": "math.im3.example.2.4.014",
       "kind": "worked_example",
-      "title": "Example 2: Long Division",
+      "title": "Example 2: Divide a polynomial by a binomial",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-4, Example 2)"
@@ -3614,13 +4326,13 @@
         "lesson": "4",
         "exampleNumber": 2,
         "sourceLesson": "2-4",
-        "rawText": "2-4, Examples 1-3 — Divide a Polynomial by a Monomial; Divide a Polynomial by a Binomial; Find a Quotient with a Remainder"
+        "rawText": "2-4, Examples 1-3 — Divide a polynomial by a monomial; Divide a polynomial by a binomial; Divide a polynomial with a nonzero remainder"
       }
     },
     {
       "id": "math.im3.example.2.4.015",
       "kind": "worked_example",
-      "title": "Example 3: Long Division",
+      "title": "Example 3: Divide a polynomial with a nonzero remainder",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-4, Example 3)"
@@ -3632,13 +4344,13 @@
         "lesson": "4",
         "exampleNumber": 3,
         "sourceLesson": "2-4",
-        "rawText": "2-4, Examples 1-3 — Divide a Polynomial by a Monomial; Divide a Polynomial by a Binomial; Find a Quotient with a Remainder"
+        "rawText": "2-4, Examples 1-3 — Divide a polynomial by a monomial; Divide a polynomial by a binomial; Divide a polynomial with a nonzero remainder"
       }
     },
     {
       "id": "math.im3.example.2.4.016",
       "kind": "worked_example",
-      "title": "Example 4: Synthetic Division",
+      "title": "Example 4: Divide polynomials using synthetic division",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-4, Example 4)"
@@ -3650,13 +4362,13 @@
         "lesson": "4",
         "exampleNumber": 4,
         "sourceLesson": "2-4",
-        "rawText": "2-4, Examples 4-5 — Use Synthetic Division; Divisor with a Coefficient Other Than 1"
+        "rawText": "2-4, Examples 4-5 — Divide polynomials using synthetic division; Use synthetic division with a nonmonic divisor"
       }
     },
     {
       "id": "math.im3.example.2.4.017",
       "kind": "worked_example",
-      "title": "Example 5: Synthetic Division",
+      "title": "Example 5: Use synthetic division with a nonmonic divisor",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-4, Example 5)"
@@ -3668,13 +4380,13 @@
         "lesson": "4",
         "exampleNumber": 5,
         "sourceLesson": "2-4",
-        "rawText": "2-4, Examples 4-5 — Use Synthetic Division; Divisor with a Coefficient Other Than 1"
+        "rawText": "2-4, Examples 4-5 — Divide polynomials using synthetic division; Use synthetic division with a nonmonic divisor"
       }
     },
     {
       "id": "math.im3.example.2.5.018",
       "kind": "worked_example",
-      "title": "Example 1: Use Pascal's Triangle",
+      "title": "Example 1: Use Pascal's triangle to expand a binomial",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-5, Example 1)"
@@ -3686,13 +4398,13 @@
         "lesson": "5",
         "exampleNumber": 1,
         "sourceLesson": "2-5",
-        "rawText": "2-5, Example 1 — Use Pascal's Triangle"
+        "rawText": "2-5, Example 1 — Use Pascal's triangle to expand a binomial"
       }
     },
     {
       "id": "math.im3.example.2.5.019",
       "kind": "worked_example",
-      "title": "Example 2: Probability Applications",
+      "title": "Example 2: Use a binomial expansion to find a probability",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-5, Example 2)"
@@ -3704,13 +4416,13 @@
         "lesson": "5",
         "exampleNumber": 2,
         "sourceLesson": "2-5",
-        "rawText": "2-5, Examples 2-3 — Use the Binomial Theorem; Coefficients Other Than 1"
+        "rawText": "2-5, Examples 2-3 — Use a binomial expansion to find a probability; Use the Binomial Theorem with coefficients"
       }
     },
     {
       "id": "math.im3.example.2.5.020",
       "kind": "worked_example",
-      "title": "Example 3: Expand Binomials",
+      "title": "Example 3: Use the Binomial Theorem with coefficients",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-5, Example 3)"
@@ -3722,7 +4434,7 @@
         "lesson": "5",
         "exampleNumber": 3,
         "sourceLesson": "2-5",
-        "rawText": "2-5, Examples 2-3 — Use the Binomial Theorem; Coefficients Other Than 1"
+        "rawText": "2-5, Examples 2-3 — Use a binomial expansion to find a probability; Use the Binomial Theorem with coefficients"
       }
     },
     {
@@ -4936,7 +5648,7 @@
     {
       "id": "math.im3.example.4.1.001",
       "kind": "worked_example",
-      "title": "Example 1: Add, Subtract, Multiply, and Divide Functions",
+      "title": "Example 1: Add and subtract polynomial functions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-1, Example 1)"
@@ -4948,16 +5660,76 @@
         "lesson": "1",
         "exampleNumber": 1,
         "sourceLesson": "4-1",
-        "rawText": "4-1, Examples 1-2 — Add and Subtract Functions; Multiply and Divide Functions"
+        "rawText": "4-1, Examples 1-3 — Add and subtract polynomial functions; Multiply and divide polynomial functions; Combine functions in a context and graph the result"
       }
     },
     {
       "id": "math.im3.example.4.1.002",
       "kind": "worked_example",
-      "title": "Example 2: Composition of Functions with Ordered Pairs",
+      "title": "Example 4: Compose functions from ordered pairs",
       "domain": "math.im3",
       "sourceRefs": [
-        "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-1, Example 2)"
+        "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-1, Example 4)"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "4",
+        "lesson": "1",
+        "exampleNumber": 4,
+        "sourceLesson": "4-1",
+        "rawText": "4-1, Examples 4-6 — Compose functions from ordered pairs; Compose polynomial functions; Apply a composition in context"
+      }
+    },
+    {
+      "id": "math.im3.example.4.1.004",
+      "kind": "worked_example",
+      "title": "Example 5: Compose polynomial functions",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-1, Example 5)",
+        "Reveal Integrated Math III, printed p. 161, Example 5",
+        "Integrated Math III Standard Practice, Int3_0401_practice.docx, Example 5 practice group"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "4",
+        "lesson": "1",
+        "exampleNumber": 5,
+        "sourceLesson": "4-1",
+        "rawText": "4-1, Examples 4-6 — Compose functions from ordered pairs; Compose polynomial functions; Apply a composition in context"
+      }
+    },
+    {
+      "id": "math.im3.example.4.1.005",
+      "kind": "worked_example",
+      "title": "Example 6: Apply a composition in context",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-1, Example 6)",
+        "Reveal Integrated Math III, printed p. 162, Example 6",
+        "Integrated Math III Standard Practice, Int3_0401_practice.docx, Example 6 practice group"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "4",
+        "lesson": "1",
+        "exampleNumber": 6,
+        "sourceLesson": "4-1",
+        "rawText": "4-1, Examples 4-6 — Compose functions from ordered pairs; Compose polynomial functions; Apply a composition in context"
+      }
+    },
+    {
+      "id": "math.im3.example.4.1.006",
+      "kind": "worked_example",
+      "title": "Example 2: Multiply and divide polynomial functions",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-1, Example 2)",
+        "0175_m04l01_operations-on-functions_p160.png, Textbook printed p. 160, Example 2",
+        "Int3_0401_practice.docx, Examples 1 and 2"
       ],
       "reviewStatus": "draft",
       "metadata": {
@@ -4966,13 +5738,13 @@
         "lesson": "1",
         "exampleNumber": 2,
         "sourceLesson": "4-1",
-        "rawText": "4-1, Examples 1-2 — Add and Subtract Functions; Multiply and Divide Functions"
+        "rawText": "4-1, Examples 1-3 — Add and subtract polynomial functions; Multiply and divide polynomial functions; Combine functions in a context and graph the result"
       }
     },
     {
       "id": "math.im3.example.4.2.003",
       "kind": "worked_example",
-      "title": "Example 1: Find the Inverse of a Relation",
+      "title": "Example 1: Find an inverse relation",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-2, Example 1)"
@@ -4984,13 +5756,13 @@
         "lesson": "2",
         "exampleNumber": 1,
         "sourceLesson": "4-2",
-        "rawText": "4-2, Examples 1-4 — Find an Inverse Relation; Inverse Functions; Inverses with Restricted Domains; Interpret Inverse Functions"
+        "rawText": "4-2, Examples 1-4 — Find an inverse relation; Find and graph a linear inverse function; Find an inverse with a restricted domain; Interpret and graph an inverse function"
       }
     },
     {
       "id": "math.im3.example.4.2.004",
       "kind": "worked_example",
-      "title": "Example 2: Find the Inverse of a Linear Function",
+      "title": "Example 2: Find and graph a linear inverse function",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-2, Example 2)"
@@ -5002,13 +5774,13 @@
         "lesson": "2",
         "exampleNumber": 2,
         "sourceLesson": "4-2",
-        "rawText": "4-2, Examples 1-4 — Find an Inverse Relation; Inverse Functions; Inverses with Restricted Domains; Interpret Inverse Functions"
+        "rawText": "4-2, Examples 1-4 — Find an inverse relation; Find and graph a linear inverse function; Find an inverse with a restricted domain; Interpret and graph an inverse function"
       }
     },
     {
       "id": "math.im3.example.4.2.005",
       "kind": "worked_example",
-      "title": "Example 3: Find the Inverse of a Quadratic Function (Restricted Domain)",
+      "title": "Example 3: Find an inverse with a restricted domain",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-2, Example 3)"
@@ -5020,13 +5792,13 @@
         "lesson": "2",
         "exampleNumber": 3,
         "sourceLesson": "4-2",
-        "rawText": "4-2, Examples 1-4 — Find an Inverse Relation; Inverse Functions; Inverses with Restricted Domains; Interpret Inverse Functions"
+        "rawText": "4-2, Examples 1-4 — Find an inverse relation; Find and graph a linear inverse function; Find an inverse with a restricted domain; Interpret and graph an inverse function"
       }
     },
     {
       "id": "math.im3.example.4.2.006",
       "kind": "worked_example",
-      "title": "Example 4: Real-World Inverse Functions",
+      "title": "Example 4: Interpret and graph an inverse function",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-2, Example 4)"
@@ -5038,13 +5810,13 @@
         "lesson": "2",
         "exampleNumber": 4,
         "sourceLesson": "4-2",
-        "rawText": "4-2, Examples 1-4 — Find an Inverse Relation; Inverse Functions; Inverses with Restricted Domains; Interpret Inverse Functions"
+        "rawText": "4-2, Examples 1-4 — Find an inverse relation; Find and graph a linear inverse function; Find an inverse with a restricted domain; Interpret and graph an inverse function"
       }
     },
     {
       "id": "math.im3.example.4.2.007",
       "kind": "worked_example",
-      "title": "Example 5: Verify Inverse Functions",
+      "title": "Example 5: Use compositions to verify inverse functions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-2, Example 5)"
@@ -5056,13 +5828,13 @@
         "lesson": "2",
         "exampleNumber": 5,
         "sourceLesson": "4-2",
-        "rawText": "4-2, Examples 5-6 — Use Compositions to Verify Inverses; Verify Inverse Functions"
+        "rawText": "4-2, Examples 5-6 — Use compositions to verify inverse functions; Verify inverse functions in geometry"
       }
     },
     {
       "id": "math.im3.example.4.2.008",
       "kind": "worked_example",
-      "title": "Example 6: Inverses of Geometric Formulas",
+      "title": "Example 6: Verify inverse functions in geometry",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-2, Example 6)"
@@ -5074,13 +5846,13 @@
         "lesson": "2",
         "exampleNumber": 6,
         "sourceLesson": "4-2",
-        "rawText": "4-2, Examples 5-6 — Use Compositions to Verify Inverses; Verify Inverse Functions"
+        "rawText": "4-2, Examples 5-6 — Use compositions to verify inverse functions; Verify inverse functions in geometry"
       }
     },
     {
       "id": "math.im3.example.4.3.009",
       "kind": "worked_example",
-      "title": "Example 1: Simplify Square Roots",
+      "title": "Example 1: Simplify square roots and other roots",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-3, Example 1)"
@@ -5092,13 +5864,13 @@
         "lesson": "3",
         "exampleNumber": 1,
         "sourceLesson": "4-3",
-        "rawText": "4-3, Examples 1-3 — Find Roots; Simplify Using Absolute Value; Radical and Exponential Forms"
+        "rawText": "4-3, Examples 1-3 — Simplify square roots and other roots; Use absolute value with even roots; Convert between rational exponents and radicals"
       }
     },
     {
       "id": "math.im3.example.4.3.010",
       "kind": "worked_example",
-      "title": "Example 2: Simplify Higher Roots",
+      "title": "Example 2: Use absolute value with even roots",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-3, Example 2)"
@@ -5110,13 +5882,13 @@
         "lesson": "3",
         "exampleNumber": 2,
         "sourceLesson": "4-3",
-        "rawText": "4-3, Examples 1-3 — Find Roots; Simplify Using Absolute Value; Radical and Exponential Forms"
+        "rawText": "4-3, Examples 1-3 — Simplify square roots and other roots; Use absolute value with even roots; Convert between rational exponents and radicals"
       }
     },
     {
       "id": "math.im3.example.4.3.011",
       "kind": "worked_example",
-      "title": "Example 3: Convert Between Radical and Exponential Forms",
+      "title": "Example 3: Convert between rational exponents and radicals",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-3, Example 3)"
@@ -5128,13 +5900,13 @@
         "lesson": "3",
         "exampleNumber": 3,
         "sourceLesson": "4-3",
-        "rawText": "4-3, Examples 1-3 — Find Roots; Simplify Using Absolute Value; Radical and Exponential Forms"
+        "rawText": "4-3, Examples 1-3 — Simplify square roots and other roots; Use absolute value with even roots; Convert between rational exponents and radicals"
       }
     },
     {
       "id": "math.im3.example.4.3.012",
       "kind": "worked_example",
-      "title": "Example 4: Real-World Applications",
+      "title": "Example 4: Write rational exponents in radical form",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-3, Example 4)"
@@ -5146,13 +5918,13 @@
         "lesson": "3",
         "exampleNumber": 4,
         "sourceLesson": "4-3",
-        "rawText": "4-3, Examples 4-6 — Use Rational Exponents; Evaluate Expressions with Rational Exponents; Simplify Expressions with Rational Exponents"
+        "rawText": "4-3, Examples 4-6 — Write rational exponents in radical form; Evaluate expressions with negative rational exponents; Simplify expressions with rational exponents"
       }
     },
     {
       "id": "math.im3.example.4.3.013",
       "kind": "worked_example",
-      "title": "Example 5: Evaluate Expressions with Rational Exponents",
+      "title": "Example 5: Evaluate expressions with negative rational exponents",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-3, Example 5)"
@@ -5164,13 +5936,13 @@
         "lesson": "3",
         "exampleNumber": 5,
         "sourceLesson": "4-3",
-        "rawText": "4-3, Examples 4-6 — Use Rational Exponents; Evaluate Expressions with Rational Exponents; Simplify Expressions with Rational Exponents"
+        "rawText": "4-3, Examples 4-6 — Write rational exponents in radical form; Evaluate expressions with negative rational exponents; Simplify expressions with rational exponents"
       }
     },
     {
       "id": "math.im3.example.4.3.014",
       "kind": "worked_example",
-      "title": "Example 6: Simplify Products and Powers",
+      "title": "Example 6: Simplify expressions with rational exponents",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-3, Example 6)"
@@ -5182,13 +5954,13 @@
         "lesson": "3",
         "exampleNumber": 6,
         "sourceLesson": "4-3",
-        "rawText": "4-3, Examples 4-6 — Use Rational Exponents; Evaluate Expressions with Rational Exponents; Simplify Expressions with Rational Exponents"
+        "rawText": "4-3, Examples 4-6 — Write rational exponents in radical form; Evaluate expressions with negative rational exponents; Simplify expressions with rational exponents"
       }
     },
     {
       "id": "math.im3.example.4.4.015",
       "kind": "worked_example",
-      "title": "Example 1: Identify Domain and Range",
+      "title": "Example 1: Find the domain and range of a square root function",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-4, Example 1)"
@@ -5200,13 +5972,13 @@
         "lesson": "4",
         "exampleNumber": 1,
         "sourceLesson": "4-4",
-        "rawText": "4-4, Examples 1-4 — Identify Domain and Range Algebraically; Graph a Transformed Square Root Function; Analyze the Graph of a Square Root Function; Graph a Square Root Inequality"
+        "rawText": "4-4, Examples 1-4 — Find the domain and range of a square root function; Graph and describe a transformed square root function; Graph and interpret a radical model; Graph a square root inequality"
       }
     },
     {
       "id": "math.im3.example.4.4.016",
       "kind": "worked_example",
-      "title": "Example 2: Graph and Describe Transformations",
+      "title": "Example 2: Graph and describe a transformed square root function",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-4, Example 2)"
@@ -5218,13 +5990,13 @@
         "lesson": "4",
         "exampleNumber": 2,
         "sourceLesson": "4-4",
-        "rawText": "4-4, Examples 1-4 — Identify Domain and Range Algebraically; Graph a Transformed Square Root Function; Analyze the Graph of a Square Root Function; Graph a Square Root Inequality"
+        "rawText": "4-4, Examples 1-4 — Find the domain and range of a square root function; Graph and describe a transformed square root function; Graph and interpret a radical model; Graph a square root inequality"
       }
     },
     {
       "id": "math.im3.example.4.4.017",
       "kind": "worked_example",
-      "title": "Example 3: Reflexes Application",
+      "title": "Example 3: Graph and interpret a radical model",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-4, Example 3)"
@@ -5236,13 +6008,13 @@
         "lesson": "4",
         "exampleNumber": 3,
         "sourceLesson": "4-4",
-        "rawText": "4-4, Examples 1-4 — Identify Domain and Range Algebraically; Graph a Transformed Square Root Function; Analyze the Graph of a Square Root Function; Graph a Square Root Inequality"
+        "rawText": "4-4, Examples 1-4 — Find the domain and range of a square root function; Graph and describe a transformed square root function; Graph and interpret a radical model; Graph a square root inequality"
       }
     },
     {
       "id": "math.im3.example.4.4.018",
       "kind": "worked_example",
-      "title": "Example 4: Graph Radical Inequalities",
+      "title": "Example 4: Graph a square root inequality",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-4, Example 4)"
@@ -5254,13 +6026,13 @@
         "lesson": "4",
         "exampleNumber": 4,
         "sourceLesson": "4-4",
-        "rawText": "4-4, Examples 1-4 — Identify Domain and Range Algebraically; Graph a Transformed Square Root Function; Analyze the Graph of a Square Root Function; Graph a Square Root Inequality"
+        "rawText": "4-4, Examples 1-4 — Find the domain and range of a square root function; Graph and describe a transformed square root function; Graph and interpret a radical model; Graph a square root inequality"
       }
     },
     {
       "id": "math.im3.example.4.4.019",
       "kind": "worked_example",
-      "title": "Example 5: Cube Root Functions",
+      "title": "Example 5: Graph cube root functions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-4, Example 5)"
@@ -5272,13 +6044,13 @@
         "lesson": "4",
         "exampleNumber": 5,
         "sourceLesson": "4-4",
-        "rawText": "4-4, Examples 5-7 — Graph Cube Root Functions; Compare Radical Functions; Write a Radical Function"
+        "rawText": "4-4, Examples 5-7 — Graph cube root functions; Compare radical functions; Write a radical function from its graph"
       }
     },
     {
       "id": "math.im3.example.4.4.020",
       "kind": "worked_example",
-      "title": "Example 6: Compare Functions to Graphs",
+      "title": "Example 6: Compare radical functions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-4, Example 6)"
@@ -5290,13 +6062,13 @@
         "lesson": "4",
         "exampleNumber": 6,
         "sourceLesson": "4-4",
-        "rawText": "4-4, Examples 5-7 — Graph Cube Root Functions; Compare Radical Functions; Write a Radical Function"
+        "rawText": "4-4, Examples 5-7 — Graph cube root functions; Compare radical functions; Write a radical function from its graph"
       }
     },
     {
       "id": "math.im3.example.4.4.021",
       "kind": "worked_example",
-      "title": "Example 7: Write Functions from Graphs",
+      "title": "Example 7: Write a radical function from its graph",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-4, Example 7)"
@@ -5308,13 +6080,13 @@
         "lesson": "4",
         "exampleNumber": 7,
         "sourceLesson": "4-4",
-        "rawText": "4-4, Examples 5-7 — Graph Cube Root Functions; Compare Radical Functions; Write a Radical Function"
+        "rawText": "4-4, Examples 5-7 — Graph cube root functions; Compare radical functions; Write a radical function from its graph"
       }
     },
     {
       "id": "math.im3.example.4.5.022",
       "kind": "worked_example",
-      "title": "Example 1: Simplify Products of Radicals",
+      "title": "Example 1: Simplify radical expressions with the product property",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-5, Example 1)"
@@ -5326,13 +6098,13 @@
         "lesson": "5",
         "exampleNumber": 1,
         "sourceLesson": "4-5",
-        "rawText": "4-5, Examples 1-2 — Simplify Expressions with the Product Property; Simplify Expressions with the Quotient Property"
+        "rawText": "4-5, Examples 1-2 — Simplify radical expressions with the product property; Simplify quotients of radicals"
       }
     },
     {
       "id": "math.im3.example.4.5.023",
       "kind": "worked_example",
-      "title": "Example 2: Simplify Quotients with Radicals",
+      "title": "Example 2: Simplify quotients of radicals",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-5, Example 2)"
@@ -5344,13 +6116,13 @@
         "lesson": "5",
         "exampleNumber": 2,
         "sourceLesson": "4-5",
-        "rawText": "4-5, Examples 1-2 — Simplify Expressions with the Product Property; Simplify Expressions with the Quotient Property"
+        "rawText": "4-5, Examples 1-2 — Simplify radical expressions with the product property; Simplify quotients of radicals"
       }
     },
     {
       "id": "math.im3.example.4.5.024",
       "kind": "worked_example",
-      "title": "Example 3: Add and Subtract Radical Expressions",
+      "title": "Example 3: Add and subtract like radicals",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-5, Example 3)"
@@ -5362,13 +6134,13 @@
         "lesson": "5",
         "exampleNumber": 3,
         "sourceLesson": "4-5",
-        "rawText": "4-5, Examples 3-5 — Add and Subtract Radicals; Multiply Radicals; Use the Distributive Property to Multiply Radicals"
+        "rawText": "4-5, Examples 3-5 — Add and subtract like radicals; Multiply radical expressions; Multiply radical expressions"
       }
     },
     {
       "id": "math.im3.example.4.5.025",
       "kind": "worked_example",
-      "title": "Example 4: Multiply Radical Expressions",
+      "title": "Example 4: Multiply radical expressions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-5, Example 4)"
@@ -5380,13 +6152,13 @@
         "lesson": "5",
         "exampleNumber": 4,
         "sourceLesson": "4-5",
-        "rawText": "4-5, Examples 3-5 — Add and Subtract Radicals; Multiply Radicals; Use the Distributive Property to Multiply Radicals"
+        "rawText": "4-5, Examples 3-5 — Add and subtract like radicals; Multiply radical expressions; Multiply radical expressions"
       }
     },
     {
       "id": "math.im3.example.4.5.026",
       "kind": "worked_example",
-      "title": "Example 5: Real-World Radical Expressions",
+      "title": "Example 5: Multiply radical expressions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-5, Example 5)"
@@ -5398,13 +6170,13 @@
         "lesson": "5",
         "exampleNumber": 5,
         "sourceLesson": "4-5",
-        "rawText": "4-5, Examples 3-5 — Add and Subtract Radicals; Multiply Radicals; Use the Distributive Property to Multiply Radicals"
+        "rawText": "4-5, Examples 3-5 — Add and subtract like radicals; Multiply radical expressions; Multiply radical expressions"
       }
     },
     {
       "id": "math.im3.example.4.5.027",
       "kind": "worked_example",
-      "title": "Example 6: Divide and Rationalize",
+      "title": "Example 6: Rationalize a radical denominator",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-5, Example 6)"
@@ -5416,13 +6188,13 @@
         "lesson": "5",
         "exampleNumber": 6,
         "sourceLesson": "4-5",
-        "rawText": "4-5, Examples 6-7 — Rationalize the Denominator; Use Conjugates to Rationalize the Denominator"
+        "rawText": "4-5, Examples 6-7 — Rationalize a radical denominator; Use conjugates to rationalize a denominator"
       }
     },
     {
       "id": "math.im3.example.4.5.028",
       "kind": "worked_example",
-      "title": "Example 7: More Complex Rationalization",
+      "title": "Example 7: Use conjugates to rationalize a denominator",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-5, Example 7)"
@@ -5434,13 +6206,13 @@
         "lesson": "5",
         "exampleNumber": 7,
         "sourceLesson": "4-5",
-        "rawText": "4-5, Examples 6-7 — Rationalize the Denominator; Use Conjugates to Rationalize the Denominator"
+        "rawText": "4-5, Examples 6-7 — Rationalize a radical denominator; Use conjugates to rationalize a denominator"
       }
     },
     {
       "id": "math.im3.example.4.6.029",
       "kind": "worked_example",
-      "title": "Example 1: Solve Square Root Equations",
+      "title": "Example 1: Solve a square root equation",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-6, Example 1)"
@@ -5452,13 +6224,13 @@
         "lesson": "6",
         "exampleNumber": 1,
         "sourceLesson": "4-6",
-        "rawText": "4-6, Examples 1-4 — Solve a Square Root Equation; Solve a Cube Root Equation; Identify Extraneous Solutions; Solve a Radical Equation"
+        "rawText": "4-6, Examples 1-4 — Solve a square root equation; Solve a cube root equation; Identify extraneous solutions; Solve a higher-index radical equation"
       }
     },
     {
       "id": "math.im3.example.4.6.030",
       "kind": "worked_example",
-      "title": "Example 2: Solve Cube Root Equations",
+      "title": "Example 2: Solve a cube root equation",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-6, Example 2)"
@@ -5470,13 +6242,13 @@
         "lesson": "6",
         "exampleNumber": 2,
         "sourceLesson": "4-6",
-        "rawText": "4-6, Examples 1-4 — Solve a Square Root Equation; Solve a Cube Root Equation; Identify Extraneous Solutions; Solve a Radical Equation"
+        "rawText": "4-6, Examples 1-4 — Solve a square root equation; Solve a cube root equation; Identify extraneous solutions; Solve a higher-index radical equation"
       }
     },
     {
       "id": "math.im3.example.4.6.031",
       "kind": "worked_example",
-      "title": "Example 3: Equations with Multiple Radicals",
+      "title": "Example 3: Identify extraneous solutions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-6, Example 3)"
@@ -5488,13 +6260,13 @@
         "lesson": "6",
         "exampleNumber": 3,
         "sourceLesson": "4-6",
-        "rawText": "4-6, Examples 1-4 — Solve a Square Root Equation; Solve a Cube Root Equation; Identify Extraneous Solutions; Solve a Radical Equation"
+        "rawText": "4-6, Examples 1-4 — Solve a square root equation; Solve a cube root equation; Identify extraneous solutions; Solve a higher-index radical equation"
       }
     },
     {
       "id": "math.im3.example.4.6.032",
       "kind": "worked_example",
-      "title": "Example 4: Equations with Rational Exponents",
+      "title": "Example 4: Solve a higher-index radical equation",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-6, Example 4)"
@@ -5506,13 +6278,13 @@
         "lesson": "6",
         "exampleNumber": 4,
         "sourceLesson": "4-6",
-        "rawText": "4-6, Examples 1-4 — Solve a Square Root Equation; Solve a Cube Root Equation; Identify Extraneous Solutions; Solve a Radical Equation"
+        "rawText": "4-6, Examples 1-4 — Solve a square root equation; Solve a cube root equation; Identify extraneous solutions; Solve a higher-index radical equation"
       }
     },
     {
       "id": "math.im3.example.4.6.033",
       "kind": "worked_example",
-      "title": "Example 5: Use a Graphing Calculator",
+      "title": "Example 5: Solve a radical equation by graphing",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-6, Example 5)"
@@ -5524,13 +6296,13 @@
         "lesson": "6",
         "exampleNumber": 5,
         "sourceLesson": "4-6",
-        "rawText": "4-6, Examples 5-7 — Solve a Radical Equation by Graphing; Solve a Radical Equation by Using a System; Confirm Solutions by Using Technology"
+        "rawText": "4-6, Examples 5-7 — Solve a radical equation by graphing; Solve a radical equation with a system; Confirm solutions with technology"
       }
     },
     {
       "id": "math.im3.example.4.6.034",
       "kind": "worked_example",
-      "title": "Example 6: Use a System of Equations",
+      "title": "Example 6: Solve a radical equation with a system",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-6, Example 6)"
@@ -5542,13 +6314,13 @@
         "lesson": "6",
         "exampleNumber": 6,
         "sourceLesson": "4-6",
-        "rawText": "4-6, Examples 5-7 — Solve a Radical Equation by Graphing; Solve a Radical Equation by Using a System; Confirm Solutions by Using Technology"
+        "rawText": "4-6, Examples 5-7 — Solve a radical equation by graphing; Solve a radical equation with a system; Confirm solutions with technology"
       }
     },
     {
       "id": "math.im3.example.4.6.035",
       "kind": "worked_example",
-      "title": "Example 7: Geometry Applications",
+      "title": "Example 7: Confirm solutions with technology",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-6, Example 7)"
@@ -5560,7 +6332,7 @@
         "lesson": "6",
         "exampleNumber": 7,
         "sourceLesson": "4-6",
-        "rawText": "4-6, Examples 5-7 — Solve a Radical Equation by Graphing; Solve a Radical Equation by Using a System; Confirm Solutions by Using Technology"
+        "rawText": "4-6, Examples 5-7 — Solve a radical equation by graphing; Solve a radical equation with a system; Confirm solutions with technology"
       }
     },
     {
@@ -6187,7 +6959,7 @@
     {
       "id": "math.im3.example.5.1.001",
       "kind": "worked_example",
-      "title": "Example 1: Graph Basic Exponential Functions",
+      "title": "Example 1: Graph an exponential growth function",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-1, Example 1)"
@@ -6199,13 +6971,13 @@
         "lesson": "1",
         "exampleNumber": 1,
         "sourceLesson": "5-1",
-        "rawText": "5-1, Examples 1-4 — Graph Exponential Growth Functions; Graph Transformations of Exponential Growth Functions; Analyze Graphs of Exponential Functions; Use Exponential Growth Functions"
+        "rawText": "5-1, Examples 1-4 — Graph an exponential growth function; Graph transformations of exponential growth functions; Analyze graphs of exponential functions; Use exponential growth models"
       }
     },
     {
       "id": "math.im3.example.5.1.002",
       "kind": "worked_example",
-      "title": "Example 2: Graph Transformed Exponential Functions",
+      "title": "Example 2: Graph transformations of exponential growth functions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-1, Example 2)"
@@ -6217,13 +6989,13 @@
         "lesson": "1",
         "exampleNumber": 2,
         "sourceLesson": "5-1",
-        "rawText": "5-1, Examples 1-4 — Graph Exponential Growth Functions; Graph Transformations of Exponential Growth Functions; Analyze Graphs of Exponential Functions; Use Exponential Growth Functions"
+        "rawText": "5-1, Examples 1-4 — Graph an exponential growth function; Graph transformations of exponential growth functions; Analyze graphs of exponential functions; Use exponential growth models"
       }
     },
     {
       "id": "math.im3.example.5.1.003",
       "kind": "worked_example",
-      "title": "Example 3: Write Functions from Graphs",
+      "title": "Example 3: Analyze graphs of exponential functions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-1, Example 3)"
@@ -6235,13 +7007,13 @@
         "lesson": "1",
         "exampleNumber": 3,
         "sourceLesson": "5-1",
-        "rawText": "5-1, Examples 1-4 — Graph Exponential Growth Functions; Graph Transformations of Exponential Growth Functions; Analyze Graphs of Exponential Functions; Use Exponential Growth Functions"
+        "rawText": "5-1, Examples 1-4 — Graph an exponential growth function; Graph transformations of exponential growth functions; Analyze graphs of exponential functions; Use exponential growth models"
       }
     },
     {
       "id": "math.im3.example.5.1.004",
       "kind": "worked_example",
-      "title": "Example 4: Real-World Exponential Models",
+      "title": "Example 4: Use exponential growth models",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-1, Example 4)"
@@ -6253,13 +7025,13 @@
         "lesson": "1",
         "exampleNumber": 4,
         "sourceLesson": "5-1",
-        "rawText": "5-1, Examples 1-4 — Graph Exponential Growth Functions; Graph Transformations of Exponential Growth Functions; Analyze Graphs of Exponential Functions; Use Exponential Growth Functions"
+        "rawText": "5-1, Examples 1-4 — Graph an exponential growth function; Graph transformations of exponential growth functions; Analyze graphs of exponential functions; Use exponential growth models"
       }
     },
     {
       "id": "math.im3.example.5.1.005",
       "kind": "worked_example",
-      "title": "Example 5: Exponential Growth vs. Decay",
+      "title": "Example 5: Identify exponential growth and decay",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-1, Example 5)"
@@ -6271,13 +7043,13 @@
         "lesson": "1",
         "exampleNumber": 5,
         "sourceLesson": "5-1",
-        "rawText": "5-1, Examples 5-8 — Interpret Exponential Functions; Graph Exponential Decay Functions; Graph Transformations of Exponential Decay Functions; Compare Exponential Functions"
+        "rawText": "5-1, Examples 5-8 — Identify exponential growth and decay; Graph an exponential decay function; Graph transformations of exponential decay functions; Compare piecewise exponential and linear functions"
       }
     },
     {
       "id": "math.im3.example.5.1.006",
       "kind": "worked_example",
-      "title": "Example 6: Decay Functions",
+      "title": "Example 6: Graph an exponential decay function",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-1, Example 6)"
@@ -6289,13 +7061,13 @@
         "lesson": "1",
         "exampleNumber": 6,
         "sourceLesson": "5-1",
-        "rawText": "5-1, Examples 5-8 — Interpret Exponential Functions; Graph Exponential Decay Functions; Graph Transformations of Exponential Decay Functions; Compare Exponential Functions"
+        "rawText": "5-1, Examples 5-8 — Identify exponential growth and decay; Graph an exponential decay function; Graph transformations of exponential decay functions; Compare piecewise exponential and linear functions"
       }
     },
     {
       "id": "math.im3.example.5.1.007",
       "kind": "worked_example",
-      "title": "Example 7: Complex Transformations with Decay",
+      "title": "Example 7: Graph transformations of exponential decay functions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-1, Example 7)"
@@ -6307,13 +7079,13 @@
         "lesson": "1",
         "exampleNumber": 7,
         "sourceLesson": "5-1",
-        "rawText": "5-1, Examples 5-8 — Interpret Exponential Functions; Graph Exponential Decay Functions; Graph Transformations of Exponential Decay Functions; Compare Exponential Functions"
+        "rawText": "5-1, Examples 5-8 — Identify exponential growth and decay; Graph an exponential decay function; Graph transformations of exponential decay functions; Compare piecewise exponential and linear functions"
       }
     },
     {
       "id": "math.im3.example.5.1.008",
       "kind": "worked_example",
-      "title": "Example 8: Piecewise Functions with Exponential Parts",
+      "title": "Example 8: Compare piecewise exponential and linear functions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-1, Example 8)"
@@ -6325,13 +7097,13 @@
         "lesson": "1",
         "exampleNumber": 8,
         "sourceLesson": "5-1",
-        "rawText": "5-1, Examples 5-8 — Interpret Exponential Functions; Graph Exponential Decay Functions; Graph Transformations of Exponential Decay Functions; Compare Exponential Functions"
+        "rawText": "5-1, Examples 5-8 — Identify exponential growth and decay; Graph an exponential decay function; Graph transformations of exponential decay functions; Compare piecewise exponential and linear functions"
       }
     },
     {
       "id": "math.im3.example.5.2.009",
       "kind": "worked_example",
-      "title": "Example 1: Solve Exponential Equations",
+      "title": "Example 1: Solve exponential equations algebraically",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-2, Example 1)"
@@ -6343,13 +7115,13 @@
         "lesson": "2",
         "exampleNumber": 1,
         "sourceLesson": "5-2",
-        "rawText": "5-2, Examples 1-3 — Solve Exponential Equations Algebraically; Solve an Exponential Equation by Graphing; Use the Compound Interest Formula"
+        "rawText": "5-2, Examples 1-3 — Solve exponential equations algebraically; Solve an exponential equation by graphing; Use the compound interest formula"
       }
     },
     {
       "id": "math.im3.example.5.2.010",
       "kind": "worked_example",
-      "title": "Example 2: Real-World Exponential Equations",
+      "title": "Example 2: Solve an exponential equation by graphing",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-2, Example 2)"
@@ -6361,13 +7133,13 @@
         "lesson": "2",
         "exampleNumber": 2,
         "sourceLesson": "5-2",
-        "rawText": "5-2, Examples 1-3 — Solve Exponential Equations Algebraically; Solve an Exponential Equation by Graphing; Use the Compound Interest Formula"
+        "rawText": "5-2, Examples 1-3 — Solve exponential equations algebraically; Solve an exponential equation by graphing; Use the compound interest formula"
       }
     },
     {
       "id": "math.im3.example.5.2.011",
       "kind": "worked_example",
-      "title": "Example 3: Compound Interest with Multiple Compounding Periods",
+      "title": "Example 3: Use the compound interest formula",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-2, Example 3)"
@@ -6379,13 +7151,13 @@
         "lesson": "2",
         "exampleNumber": 3,
         "sourceLesson": "5-2",
-        "rawText": "5-2, Examples 1-3 — Solve Exponential Equations Algebraically; Solve an Exponential Equation by Graphing; Use the Compound Interest Formula"
+        "rawText": "5-2, Examples 1-3 — Solve exponential equations algebraically; Solve an exponential equation by graphing; Use the compound interest formula"
       }
     },
     {
       "id": "math.im3.example.5.2.012",
       "kind": "worked_example",
-      "title": "Example 4: Solve Exponential Inequalities",
+      "title": "Example 4: Solve exponential inequalities algebraically",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-2, Example 4)"
@@ -6397,13 +7169,13 @@
         "lesson": "2",
         "exampleNumber": 4,
         "sourceLesson": "5-2",
-        "rawText": "5-2, Example 4 — Solve Exponential Inequalities Algebraically"
+        "rawText": "5-2, Example 4 — Solve exponential inequalities algebraically"
       }
     },
     {
       "id": "math.im3.example.5.3.013",
       "kind": "worked_example",
-      "title": "Example 1: Simplify Expressions with [e]",
+      "title": "Example 1: Simplify expressions with base e",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-3, Example 1)"
@@ -6415,13 +7187,13 @@
         "lesson": "3",
         "exampleNumber": 1,
         "sourceLesson": "5-3",
-        "rawText": "5-3, Examples 1-4 — Expressions with Base e; Graph Functions with Base e; Apply Functions with Base e; Solve an Exponential Equation by Using Technology"
+        "rawText": "5-3, Examples 1-4 — Simplify expressions with base e; Graph functions with base e; Apply functions with base e; Solve an exponential equation with technology"
       }
     },
     {
       "id": "math.im3.example.5.3.014",
       "kind": "worked_example",
-      "title": "Example 2: Graph Natural Exponential Functions",
+      "title": "Example 2: Graph functions with base e",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-3, Example 2)"
@@ -6433,13 +7205,13 @@
         "lesson": "3",
         "exampleNumber": 2,
         "sourceLesson": "5-3",
-        "rawText": "5-3, Examples 1-4 — Expressions with Base e; Graph Functions with Base e; Apply Functions with Base e; Solve an Exponential Equation by Using Technology"
+        "rawText": "5-3, Examples 1-4 — Simplify expressions with base e; Graph functions with base e; Apply functions with base e; Solve an exponential equation with technology"
       }
     },
     {
       "id": "math.im3.example.5.3.015",
       "kind": "worked_example",
-      "title": "Example 3: Continuous Compounding Applications",
+      "title": "Example 3: Apply functions with base e",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-3, Example 3)"
@@ -6451,13 +7223,13 @@
         "lesson": "3",
         "exampleNumber": 3,
         "sourceLesson": "5-3",
-        "rawText": "5-3, Examples 1-4 — Expressions with Base e; Graph Functions with Base e; Apply Functions with Base e; Solve an Exponential Equation by Using Technology"
+        "rawText": "5-3, Examples 1-4 — Simplify expressions with base e; Graph functions with base e; Apply functions with base e; Solve an exponential equation with technology"
       }
     },
     {
       "id": "math.im3.example.5.3.016",
       "kind": "worked_example",
-      "title": "Example 4: Solve Equations with [e] Using a Graphing Calculator",
+      "title": "Example 4: Solve an exponential equation with technology",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-3, Example 4)"
@@ -6469,13 +7241,13 @@
         "lesson": "3",
         "exampleNumber": 4,
         "sourceLesson": "5-3",
-        "rawText": "5-3, Examples 1-4 — Expressions with Base e; Graph Functions with Base e; Apply Functions with Base e; Solve an Exponential Equation by Using Technology"
+        "rawText": "5-3, Examples 1-4 — Simplify expressions with base e; Graph functions with base e; Apply functions with base e; Solve an exponential equation with technology"
       }
     },
     {
       "id": "math.im3.example.5.4.017",
       "kind": "worked_example",
-      "title": "Example 1: Graph Geometric Sequences",
+      "title": "Example 1: Identify geometric sequences",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-4, Example 1)"
@@ -6487,13 +7259,13 @@
         "lesson": "4",
         "exampleNumber": 1,
         "sourceLesson": "5-4",
-        "rawText": "5-4, Examples 1-3 — Identify Geometric Sequences; Graph Geometric Sequences; Find the nth Term"
+        "rawText": "5-4, Examples 1-3 — Identify geometric sequences; Graph geometric sequences; Find the nth term of a geometric sequence"
       }
     },
     {
       "id": "math.im3.example.5.4.018",
       "kind": "worked_example",
-      "title": "Example 2: Real-World Geometric Sequences",
+      "title": "Example 2: Graph geometric sequences",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-4, Example 2)"
@@ -6505,13 +7277,13 @@
         "lesson": "4",
         "exampleNumber": 2,
         "sourceLesson": "5-4",
-        "rawText": "5-4, Examples 1-3 — Identify Geometric Sequences; Graph Geometric Sequences; Find the nth Term"
+        "rawText": "5-4, Examples 1-3 — Identify geometric sequences; Graph geometric sequences; Find the nth term of a geometric sequence"
       }
     },
     {
       "id": "math.im3.example.5.4.019",
       "kind": "worked_example",
-      "title": "Example 3: Write Equations for the nth Term",
+      "title": "Example 3: Find the nth term of a geometric sequence",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-4, Example 3)"
@@ -6523,13 +7295,13 @@
         "lesson": "4",
         "exampleNumber": 3,
         "sourceLesson": "5-4",
-        "rawText": "5-4, Examples 1-3 — Identify Geometric Sequences; Graph Geometric Sequences; Find the nth Term"
+        "rawText": "5-4, Examples 1-3 — Identify geometric sequences; Graph geometric sequences; Find the nth term of a geometric sequence"
       }
     },
     {
       "id": "math.im3.example.5.4.020",
       "kind": "worked_example",
-      "title": "Example 4: Convert Between Recursive and Explicit Forms",
+      "title": "Example 4: Write an equation for the nth term",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-4, Example 4)"
@@ -6541,13 +7313,13 @@
         "lesson": "4",
         "exampleNumber": 4,
         "sourceLesson": "5-4",
-        "rawText": "5-4, Examples 4-6 — Write an Equation for the nth Term; Recursive and Explicit Formulas; Find Geometric Means"
+        "rawText": "5-4, Examples 4-6 — Write an equation for the nth term; Translate between recursive and explicit formulas; Find geometric means"
       }
     },
     {
       "id": "math.im3.example.5.4.021",
       "kind": "worked_example",
-      "title": "Example 5: Find Geometric Means",
+      "title": "Example 5: Translate between recursive and explicit formulas",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-4, Example 5)"
@@ -6559,13 +7331,13 @@
         "lesson": "4",
         "exampleNumber": 5,
         "sourceLesson": "5-4",
-        "rawText": "5-4, Examples 4-6 — Write an Equation for the nth Term; Recursive and Explicit Formulas; Find Geometric Means"
+        "rawText": "5-4, Examples 4-6 — Write an equation for the nth term; Translate between recursive and explicit formulas; Find geometric means"
       }
     },
     {
       "id": "math.im3.example.5.4.022",
       "kind": "worked_example",
-      "title": "Example 6: Geometric Series",
+      "title": "Example 6: Find geometric means",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-4, Example 6)"
@@ -6577,13 +7349,13 @@
         "lesson": "4",
         "exampleNumber": 6,
         "sourceLesson": "5-4",
-        "rawText": "5-4, Examples 4-6 — Write an Equation for the nth Term; Recursive and Explicit Formulas; Find Geometric Means"
+        "rawText": "5-4, Examples 4-6 — Write an equation for the nth term; Translate between recursive and explicit formulas; Find geometric means"
       }
     },
     {
       "id": "math.im3.example.5.4.023",
       "kind": "worked_example",
-      "title": "Example 7: Real-World Series Applications",
+      "title": "Example 7: Find the sum of a geometric series",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-4, Example 7)"
@@ -6595,13 +7367,13 @@
         "lesson": "4",
         "exampleNumber": 7,
         "sourceLesson": "5-4",
-        "rawText": "5-4, Example 7 — Find the Sum of a Geometric Series"
+        "rawText": "5-4, Example 7 — Find the sum of a geometric series"
       }
     },
     {
       "id": "math.im3.example.5.4.024",
       "kind": "worked_example",
-      "title": "Example 8: Find the First Term in a Series; Sum in Sigma Notation",
+      "title": "Example 8: Find the first term of a geometric series",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-4, Example 8)"
@@ -6613,13 +7385,13 @@
         "lesson": "4",
         "exampleNumber": 8,
         "sourceLesson": "5-4",
-        "rawText": "5-4, Examples 8-9 — Find the First Term in a Series; Sum in Sigma Notation"
+        "rawText": "5-4, Examples 8-9 — Find the first term of a geometric series; Find a sum in sigma notation"
       }
     },
     {
       "id": "math.im3.example.5.4.025",
       "kind": "worked_example",
-      "title": "Example 9: Find the First Term in a Series; Sum in Sigma Notation",
+      "title": "Example 9: Find a sum in sigma notation",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-4, Example 9)"
@@ -6631,13 +7403,40 @@
         "lesson": "4",
         "exampleNumber": 9,
         "sourceLesson": "5-4",
-        "rawText": "5-4, Examples 8-9 — Find the First Term in a Series; Sum in Sigma Notation"
+        "rawText": "5-4, Examples 8-9 — Find the first term of a geometric series; Find a sum in sigma notation"
       }
+    },
+    {
+      "id": "math.im3.example.5.4.026",
+      "domain": "math.im3",
+      "kind": "worked_example",
+      "title": "Derive the finite geometric sum",
+      "description": "Multiply the finite sum by its common ratio. Justify cancellation and treat the ratio of one separately. The mileage calculation alone does not demonstrate a derivation.",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "ra-math-advantage/apps/integrated-math-3/curriculum/lesson-5-4-revised.ts, Example 7, teacher derivation",
+        "ra-math-advantage/apps/integrated-math-3/curriculum/lesson-5-4-revised.ts, Independent proof",
+        "ra-math-advantage/apps/integrated-math-3/curriculum/modules/module-5-lesson-4, Teacher criteria for the finite sum",
+        "School AP Track/IM3 Resources/IM3 Reveal Textbook Pages/M5 Exponential Functions/0-0 Module Overview/0230_m05-overview_exponential-functions_p215.png, Printed p. 215, What Will You Learn, row 7"
+      ],
+      "metadata": {
+        "course": "im3",
+        "module": "5",
+        "lesson": "4",
+        "rawText": "### Why the finite sum formula works\n\nLet $S_n$ be the sum of the first $n$ terms. The first term is $a$. Each term is $r$ times the term before it.\n\n$$S_n = a + ar + \\cdots + ar^{n-1}$$\n\nMultiply each term by $r$. This shifts the exponents by one.\n\n$$rS_n = ar + ar^2 + \\cdots + ar^n$$\n\nSubtract the second line from the first. The terms with exponents 1 through $n-1$ cancel. The first line has an extra $a$. The second has an extra $ar^n$.\n\n$$(1-r)S_n=a-ar^n=a(1-r^n)$$\n\nFor $r\\ne 1$, divide by $1-r$ to get $S_n=a(1-r^n)/(1-r)$. For $r=1$, division would be by zero. The sum of $n$ copies of $a$ is $na$.\n\nFor the six rows of dominoes, subtract $2S_6$ from $S_6$. Only $1-64$ remains. Thus $-S_6=-63$ and $S_6=63$.",
+        "sourceLesson": "5-4"
+      },
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "The shared link to A-SSE.B.4 remains a draft. This explanation supports an existing example. Check independent work separately."
+        }
+      ]
     },
     {
       "id": "math.im3.example.5.5.026",
       "kind": "worked_example",
-      "title": "Example 1: Create and Analyze Scatter Plots",
+      "title": "Example 1: Examine scatter plots",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-5, Example 1)"
@@ -6649,13 +7448,13 @@
         "lesson": "5",
         "exampleNumber": 1,
         "sourceLesson": "5-5",
-        "rawText": "5-5, Examples 1-2 — Examine Scatter Plots; Model Data by Using Technology"
+        "rawText": "5-5, Examples 1-2 — Examine scatter plots; Model data by using technology"
       }
     },
     {
       "id": "math.im3.example.5.5.027",
       "kind": "worked_example",
-      "title": "Example 2: Regression Analysis for Real-World Data",
+      "title": "Example 2: Model data by using technology",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-5, Example 2)"
@@ -6667,7 +7466,7 @@
         "lesson": "5",
         "exampleNumber": 2,
         "sourceLesson": "5-5",
-        "rawText": "5-5, Examples 1-2 — Examine Scatter Plots; Model Data by Using Technology"
+        "rawText": "5-5, Examples 1-2 — Examine scatter plots; Model data by using technology"
       }
     },
     {
@@ -7082,7 +7881,7 @@
     {
       "id": "math.im3.example.6.1.001",
       "kind": "worked_example",
-      "title": "Example 1: Write Equations in Exponential Form",
+      "title": "Example 1: Write logarithmic equations in exponential form",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-1, Example 1)"
@@ -7094,13 +7893,13 @@
         "lesson": "1",
         "exampleNumber": 1,
         "sourceLesson": "6-1",
-        "rawText": "6-1, Examples 1-4 — Logarithmic to Exponential Form; Exponential to Logarithmic Form; Evaluate Logarithmic Expressions; Find Inverses of Exponential Functions"
+        "rawText": "6-1, Examples 1-4 — Write logarithmic equations in exponential form; Write exponential equations in logarithmic form; Evaluate logarithmic expressions; Find an inverse of an exponential model"
       }
     },
     {
       "id": "math.im3.example.6.1.002",
       "kind": "worked_example",
-      "title": "Example 2: Write Equations in Logarithmic Form",
+      "title": "Example 2: Write exponential equations in logarithmic form",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-1, Example 2)"
@@ -7112,13 +7911,13 @@
         "lesson": "1",
         "exampleNumber": 2,
         "sourceLesson": "6-1",
-        "rawText": "6-1, Examples 1-4 — Logarithmic to Exponential Form; Exponential to Logarithmic Form; Evaluate Logarithmic Expressions; Find Inverses of Exponential Functions"
+        "rawText": "6-1, Examples 1-4 — Write logarithmic equations in exponential form; Write exponential equations in logarithmic form; Evaluate logarithmic expressions; Find an inverse of an exponential model"
       }
     },
     {
       "id": "math.im3.example.6.1.003",
       "kind": "worked_example",
-      "title": "Example 3: Evaluate Logarithmic Expressions",
+      "title": "Example 3: Evaluate logarithmic expressions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-1, Example 3)"
@@ -7130,13 +7929,13 @@
         "lesson": "1",
         "exampleNumber": 3,
         "sourceLesson": "6-1",
-        "rawText": "6-1, Examples 1-4 — Logarithmic to Exponential Form; Exponential to Logarithmic Form; Evaluate Logarithmic Expressions; Find Inverses of Exponential Functions"
+        "rawText": "6-1, Examples 1-4 — Write logarithmic equations in exponential form; Write exponential equations in logarithmic form; Evaluate logarithmic expressions; Find an inverse of an exponential model"
       }
     },
     {
       "id": "math.im3.example.6.1.004",
       "kind": "worked_example",
-      "title": "Example 4: Write Equations from Real-World Contexts",
+      "title": "Example 4: Find an inverse of an exponential model",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-1, Example 4)"
@@ -7148,13 +7947,13 @@
         "lesson": "1",
         "exampleNumber": 4,
         "sourceLesson": "6-1",
-        "rawText": "6-1, Examples 1-4 — Logarithmic to Exponential Form; Exponential to Logarithmic Form; Evaluate Logarithmic Expressions; Find Inverses of Exponential Functions"
+        "rawText": "6-1, Examples 1-4 — Write logarithmic equations in exponential form; Write exponential equations in logarithmic form; Evaluate logarithmic expressions; Find an inverse of an exponential model"
       }
     },
     {
       "id": "math.im3.example.6.1.005",
       "kind": "worked_example",
-      "title": "Example 5: Graph Logarithmic Functions",
+      "title": "Example 5: Graph logarithmic functions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-1, Example 5)"
@@ -7166,13 +7965,13 @@
         "lesson": "1",
         "exampleNumber": 5,
         "sourceLesson": "6-1",
-        "rawText": "6-1, Examples 5-8 — Graph Logarithmic Functions; Graph Transformations of Logarithmic Functions; Compare Logarithmic Functions; Write Logarithmic Functions From Graphs"
+        "rawText": "6-1, Examples 5-8 — Graph logarithmic functions; Graph transformed logarithmic functions; Compare logarithmic functions; Write logarithmic rules from graphs"
       }
     },
     {
       "id": "math.im3.example.6.1.006",
       "kind": "worked_example",
-      "title": "Example 6: Graph Transformed Logarithmic Functions",
+      "title": "Example 6: Graph transformed logarithmic functions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-1, Example 6)"
@@ -7184,13 +7983,13 @@
         "lesson": "1",
         "exampleNumber": 6,
         "sourceLesson": "6-1",
-        "rawText": "6-1, Examples 5-8 — Graph Logarithmic Functions; Graph Transformations of Logarithmic Functions; Compare Logarithmic Functions; Write Logarithmic Functions From Graphs"
+        "rawText": "6-1, Examples 5-8 — Graph logarithmic functions; Graph transformed logarithmic functions; Compare logarithmic functions; Write logarithmic rules from graphs"
       }
     },
     {
       "id": "math.im3.example.6.1.007",
       "kind": "worked_example",
-      "title": "Example 7: Compare Logarithmic Functions",
+      "title": "Example 7: Compare logarithmic functions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-1, Example 7)"
@@ -7202,13 +8001,13 @@
         "lesson": "1",
         "exampleNumber": 7,
         "sourceLesson": "6-1",
-        "rawText": "6-1, Examples 5-8 — Graph Logarithmic Functions; Graph Transformations of Logarithmic Functions; Compare Logarithmic Functions; Write Logarithmic Functions From Graphs"
+        "rawText": "6-1, Examples 5-8 — Graph logarithmic functions; Graph transformed logarithmic functions; Compare logarithmic functions; Write logarithmic rules from graphs"
       }
     },
     {
       "id": "math.im3.example.6.1.008",
       "kind": "worked_example",
-      "title": "Example 8: Identify Transformations",
+      "title": "Example 8: Write logarithmic rules from graphs",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-1, Example 8)"
@@ -7220,13 +8019,13 @@
         "lesson": "1",
         "exampleNumber": 8,
         "sourceLesson": "6-1",
-        "rawText": "6-1, Examples 5-8 — Graph Logarithmic Functions; Graph Transformations of Logarithmic Functions; Compare Logarithmic Functions; Write Logarithmic Functions From Graphs"
+        "rawText": "6-1, Examples 5-8 — Graph logarithmic functions; Graph transformed logarithmic functions; Compare logarithmic functions; Write logarithmic rules from graphs"
       }
     },
     {
       "id": "math.im3.example.6.2.009",
       "kind": "worked_example",
-      "title": "Example 3: Approximate Logarithms Using Known Values",
+      "title": "Example 3: Use the Product Property of Logarithms",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-2, Example 3)"
@@ -7238,13 +8037,13 @@
         "lesson": "2",
         "exampleNumber": 3,
         "sourceLesson": "6-2",
-        "rawText": "6-2, Examples 3-5 — Product Property of Logarithms; Quotient Property of Logarithms; Power Property of Logarithms"
+        "rawText": "6-2, Examples 3-5 — Use the Product Property of Logarithms; Use the Quotient Property of Logarithms; Use the Power Property of Logarithms"
       }
     },
     {
       "id": "math.im3.example.6.2.010",
       "kind": "worked_example",
-      "title": "Example 4: Approximate Logarithms Using Known Values",
+      "title": "Example 4: Use the Quotient Property of Logarithms",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-2, Example 4)"
@@ -7256,13 +8055,13 @@
         "lesson": "2",
         "exampleNumber": 4,
         "sourceLesson": "6-2",
-        "rawText": "6-2, Examples 3-5 — Product Property of Logarithms; Quotient Property of Logarithms; Power Property of Logarithms"
+        "rawText": "6-2, Examples 3-5 — Use the Product Property of Logarithms; Use the Quotient Property of Logarithms; Use the Power Property of Logarithms"
       }
     },
     {
       "id": "math.im3.example.6.2.011",
       "kind": "worked_example",
-      "title": "Example 5: Change of Base with Different Bases",
+      "title": "Example 5: Use the Power Property of Logarithms",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-2, Example 5)"
@@ -7274,13 +8073,74 @@
         "lesson": "2",
         "exampleNumber": 5,
         "sourceLesson": "6-2",
-        "rawText": "6-2, Examples 3-5 — Product Property of Logarithms; Quotient Property of Logarithms; Power Property of Logarithms"
+        "rawText": "6-2, Examples 3-5 — Use the Product Property of Logarithms; Use the Quotient Property of Logarithms; Use the Power Property of Logarithms"
+      }
+    },
+    {
+      "id": "math.im3.example.6.2.012",
+      "kind": "worked_example",
+      "title": "Example 1: Solve logarithmic equations by using definitions",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-2, Example 1)",
+        "0284_m06l02_properties-of-logarithms_p269.png, Textbook printed p. 269, Example 1",
+        "Int3_0602_practice.docx, Example 1"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "6",
+        "lesson": "2",
+        "exampleNumber": 1,
+        "sourceLesson": "6-2",
+        "rawText": "6-2, Examples 1-2 and 6 — Solve logarithmic equations by using definitions; Solve logarithmic equations by using properties of equality; Apply logarithmic properties in context"
+      }
+    },
+    {
+      "id": "math.im3.example.6.2.013",
+      "kind": "worked_example",
+      "title": "Example 2: Solve logarithmic equations by using properties of equality",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-2, Example 2)",
+        "0284_m06l02_properties-of-logarithms_p269.png, Textbook printed p. 269, Example 2",
+        "0285_m06l02_properties-of-logarithms_p270.png, Textbook printed p. 270, Example 2",
+        "Int3_0602_practice.docx, Example 2"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "6",
+        "lesson": "2",
+        "exampleNumber": 2,
+        "sourceLesson": "6-2",
+        "rawText": "6-2, Examples 1-2 and 6 — Solve logarithmic equations by using definitions; Solve logarithmic equations by using properties of equality; Apply logarithmic properties in context"
+      }
+    },
+    {
+      "id": "math.im3.example.6.2.014",
+      "kind": "worked_example",
+      "title": "Example 6: Apply logarithmic properties in context",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-2, Example 6)",
+        "0287_m06l02_properties-of-logarithms_p272.png, Textbook printed p. 272, Example 6",
+        "Int3_0602_practice.docx, Example 6"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "6",
+        "lesson": "2",
+        "exampleNumber": 6,
+        "sourceLesson": "6-2",
+        "rawText": "6-2, Examples 1-2 and 6 — Solve logarithmic equations by using definitions; Solve logarithmic equations by using properties of equality; Apply logarithmic properties in context"
       }
     },
     {
       "id": "math.im3.example.6.3.012",
       "kind": "worked_example",
-      "title": "Example 1: Evaluate Common Logarithms with a Calculator",
+      "title": "Example 1: Find common logarithms by using technology",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-3, Example 1)"
@@ -7292,13 +8152,13 @@
         "lesson": "3",
         "exampleNumber": 1,
         "sourceLesson": "6-3",
-        "rawText": "6-3, Examples 1-4 — Find Common Logarithms by Using Technology; Solve a Logarithmic Equation by Using Exponential Form; Solve an Exponential Equation by Using Logarithms; Solve an Exponential Inequality by Using Logarithms"
+        "rawText": "6-3, Examples 1-4 — Find common logarithms by using technology; Solve logarithmic equations by using exponential form; Solve exponential equations by using logarithms; Solve exponential inequalities by using logarithms"
       }
     },
     {
       "id": "math.im3.example.6.3.013",
       "kind": "worked_example",
-      "title": "Example 2: Apply Common Logarithms to Real-World Problems",
+      "title": "Example 2: Solve logarithmic equations by using exponential form",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-3, Example 2)"
@@ -7310,13 +8170,13 @@
         "lesson": "3",
         "exampleNumber": 2,
         "sourceLesson": "6-3",
-        "rawText": "6-3, Examples 1-4 — Find Common Logarithms by Using Technology; Solve a Logarithmic Equation by Using Exponential Form; Solve an Exponential Equation by Using Logarithms; Solve an Exponential Inequality by Using Logarithms"
+        "rawText": "6-3, Examples 1-4 — Find common logarithms by using technology; Solve logarithmic equations by using exponential form; Solve exponential equations by using logarithms; Solve exponential inequalities by using logarithms"
       }
     },
     {
       "id": "math.im3.example.6.3.014",
       "kind": "worked_example",
-      "title": "Example 3: Solve Exponential Equations",
+      "title": "Example 3: Solve exponential equations by using logarithms",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-3, Example 3)"
@@ -7328,13 +8188,13 @@
         "lesson": "3",
         "exampleNumber": 3,
         "sourceLesson": "6-3",
-        "rawText": "6-3, Examples 1-4 — Find Common Logarithms by Using Technology; Solve a Logarithmic Equation by Using Exponential Form; Solve an Exponential Equation by Using Logarithms; Solve an Exponential Inequality by Using Logarithms"
+        "rawText": "6-3, Examples 1-4 — Find common logarithms by using technology; Solve logarithmic equations by using exponential form; Solve exponential equations by using logarithms; Solve exponential inequalities by using logarithms"
       }
     },
     {
       "id": "math.im3.example.6.3.015",
       "kind": "worked_example",
-      "title": "Example 4: Solve Logarithmic Inequalities",
+      "title": "Example 4: Solve exponential inequalities by using logarithms",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-3, Example 4)"
@@ -7346,13 +8206,13 @@
         "lesson": "3",
         "exampleNumber": 4,
         "sourceLesson": "6-3",
-        "rawText": "6-3, Examples 1-4 — Find Common Logarithms by Using Technology; Solve a Logarithmic Equation by Using Exponential Form; Solve an Exponential Equation by Using Logarithms; Solve an Exponential Inequality by Using Logarithms"
+        "rawText": "6-3, Examples 1-4 — Find common logarithms by using technology; Solve logarithmic equations by using exponential form; Solve exponential equations by using logarithms; Solve exponential inequalities by using logarithms"
       }
     },
     {
       "id": "math.im3.example.6.3.016",
       "kind": "worked_example",
-      "title": "Example 5: Express Logarithms in Terms of Common Logarithms",
+      "title": "Example 5: Use the Change of Base Formula",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-3, Example 5)"
@@ -7364,13 +8224,13 @@
         "lesson": "3",
         "exampleNumber": 5,
         "sourceLesson": "6-3",
-        "rawText": "6-3, Examples 5-6 — Change of Base Formula; Use the Change of Base Formula"
+        "rawText": "6-3, Examples 5-6 — Use the Change of Base Formula; Use the Change of Base Formula in context"
       }
     },
     {
       "id": "math.im3.example.6.3.017",
       "kind": "worked_example",
-      "title": "Example 6: Use Estimation in Real-World Models",
+      "title": "Example 6: Use the Change of Base Formula in context",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-3, Example 6)"
@@ -7382,13 +8242,13 @@
         "lesson": "3",
         "exampleNumber": 6,
         "sourceLesson": "6-3",
-        "rawText": "6-3, Examples 5-6 — Change of Base Formula; Use the Change of Base Formula"
+        "rawText": "6-3, Examples 5-6 — Use the Change of Base Formula; Use the Change of Base Formula in context"
       }
     },
     {
       "id": "math.im3.example.6.4.018",
       "kind": "worked_example",
-      "title": "Example 1: Write Exponential Equations in Logarithmic Form",
+      "title": "Example 1: Write equivalent logarithmic equations",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-4, Example 1)"
@@ -7400,13 +8260,13 @@
         "lesson": "4",
         "exampleNumber": 1,
         "sourceLesson": "6-4",
-        "rawText": "6-4, Examples 1-3 — Write Equivalent Logarithmic Equations; Write Equivalent Exponential Equations; Simplify Logarithmic Expressions"
+        "rawText": "6-4, Examples 1-3 — Write equivalent logarithmic equations; Write equivalent exponential equations; Simplify logarithmic expressions"
       }
     },
     {
       "id": "math.im3.example.6.4.019",
       "kind": "worked_example",
-      "title": "Example 2: Write Logarithmic Equations in Exponential Form",
+      "title": "Example 2: Write equivalent exponential equations",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-4, Example 2)"
@@ -7418,13 +8278,13 @@
         "lesson": "4",
         "exampleNumber": 2,
         "sourceLesson": "6-4",
-        "rawText": "6-4, Examples 1-3 — Write Equivalent Logarithmic Equations; Write Equivalent Exponential Equations; Simplify Logarithmic Expressions"
+        "rawText": "6-4, Examples 1-3 — Write equivalent logarithmic equations; Write equivalent exponential equations; Simplify logarithmic expressions"
       }
     },
     {
       "id": "math.im3.example.6.4.020",
       "kind": "worked_example",
-      "title": "Example 3: Write as a Single Logarithm",
+      "title": "Example 3: Simplify logarithmic expressions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-4, Example 3)"
@@ -7436,13 +8296,13 @@
         "lesson": "4",
         "exampleNumber": 3,
         "sourceLesson": "6-4",
-        "rawText": "6-4, Examples 1-3 — Write Equivalent Logarithmic Equations; Write Equivalent Exponential Equations; Simplify Logarithmic Expressions"
+        "rawText": "6-4, Examples 1-3 — Write equivalent logarithmic equations; Write equivalent exponential equations; Simplify logarithmic expressions"
       }
     },
     {
       "id": "math.im3.example.6.4.021",
       "kind": "worked_example",
-      "title": "Example 4: Solve Equations with Natural Logarithms",
+      "title": "Example 4: Solve exponential equations with base e",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-4, Example 4)"
@@ -7454,13 +8314,13 @@
         "lesson": "4",
         "exampleNumber": 4,
         "sourceLesson": "6-4",
-        "rawText": "6-4, Examples 4-5 — Solve Exponential Equations with Base \\e\\; Solve Natural Logarithmic Equations"
+        "rawText": "6-4, Examples 4-5 — Solve exponential equations with base e; Solve natural logarithmic equations"
       }
     },
     {
       "id": "math.im3.example.6.4.022",
       "kind": "worked_example",
-      "title": "Example 5: Solve Equations with [\\ln] Terms",
+      "title": "Example 5: Solve natural logarithmic equations",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-4, Example 5)"
@@ -7472,13 +8332,13 @@
         "lesson": "4",
         "exampleNumber": 5,
         "sourceLesson": "6-4",
-        "rawText": "6-4, Examples 4-5 — Solve Exponential Equations with Base \\e\\; Solve Natural Logarithmic Equations"
+        "rawText": "6-4, Examples 4-5 — Solve exponential equations with base e; Solve natural logarithmic equations"
       }
     },
     {
       "id": "math.im3.example.6.4.023",
       "kind": "worked_example",
-      "title": "Example 6: Continuously Compounded Interest",
+      "title": "Example 6: Apply Functions with Base e",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-4, Example 6)"
@@ -7490,13 +8350,13 @@
         "lesson": "4",
         "exampleNumber": 6,
         "sourceLesson": "6-4",
-        "rawText": "6-4, Examples 6-7 — Apply Functions with Base \\e\\; Examine Logarithmic Data"
+        "rawText": "6-4, Examples 6-7 — Apply Functions with Base e; Examine Logarithmic Data"
       }
     },
     {
       "id": "math.im3.example.6.4.024",
       "kind": "worked_example",
-      "title": "Example 7: Use Logarithmic Regression",
+      "title": "Example 7: Examine Logarithmic Data",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-4, Example 7)"
@@ -7508,13 +8368,13 @@
         "lesson": "4",
         "exampleNumber": 7,
         "sourceLesson": "6-4",
-        "rawText": "6-4, Examples 6-7 — Apply Functions with Base \\e\\; Examine Logarithmic Data"
+        "rawText": "6-4, Examples 6-7 — Apply Functions with Base e; Examine Logarithmic Data"
       }
     },
     {
       "id": "math.im3.example.6.5.025",
       "kind": "worked_example",
-      "title": "Example 1: Population Growth and Television Price Models",
+      "title": "Example 1: Use continuous exponential growth",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-5, Example 1)"
@@ -7526,7 +8386,49 @@
         "lesson": "5",
         "exampleNumber": 1,
         "sourceLesson": "6-5",
-        "rawText": "6-5, Example 1 — Continuous Exponential Growth (Parts A-B)"
+        "rawText": "6-5, Example 1 — Use continuous exponential growth"
+      }
+    },
+    {
+      "id": "math.im3.example.6.5.026",
+      "kind": "worked_example",
+      "title": "Example 2: Use continuous exponential decay",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-5, Example 2)",
+        "0312_m06l05_using-exponential-and-logarithmic-functions_p297.png, Textbook printed p. 297, Example 2",
+        "0313_m06l05_using-exponential-and-logarithmic-functions_p298.png, Textbook printed p. 298, Example 2",
+        "Int3_0605_practice.docx, Example 2"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "6",
+        "lesson": "5",
+        "exampleNumber": 2,
+        "sourceLesson": "6-5",
+        "rawText": "6-5, Examples 2-3 — Use continuous exponential decay; Use half-life and continuous decay"
+      }
+    },
+    {
+      "id": "math.im3.example.6.5.027",
+      "kind": "worked_example",
+      "title": "Example 3: Use half-life and continuous decay",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-5, Example 3)",
+        "0314_m06l05_using-exponential-and-logarithmic-functions_p299.png, Textbook printed p. 299, Example 3",
+        "0315_m06l05_using-exponential-and-logarithmic-functions_p300.png, Textbook printed p. 300, Example 3",
+        "Int3_0605_practice.docx, Example 3"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "6",
+        "lesson": "5",
+        "exampleNumber": 3,
+        "sourceLesson": "6-5",
+        "rawText": "6-5, Examples 2-3 — Use continuous exponential decay; Use half-life and continuous decay"
       }
     },
     {
@@ -8000,7 +8902,7 @@
     {
       "id": "math.im3.example.7.1.001",
       "kind": "worked_example",
-      "title": "Example 1: Simplify Rational Expressions (Problems 1–6)",
+      "title": "Example 1: Simplify a rational expression",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-1, Example 1)"
@@ -8012,13 +8914,13 @@
         "lesson": "1",
         "exampleNumber": 1,
         "sourceLesson": "7-1",
-        "rawText": "7-1, Examples 1-2 — Simplify a Rational Expression; Simplify by Using \\-1\\"
+        "rawText": "7-1, Examples 1-2 — Simplify a rational expression; Simplify by factoring out negative one"
       }
     },
     {
       "id": "math.im3.example.7.1.002",
       "kind": "worked_example",
-      "title": "Example 2: Simplify More Complex Rational Expressions (Problems 7–10)",
+      "title": "Example 2: Simplify by factoring out negative one",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-1, Example 2)"
@@ -8030,13 +8932,13 @@
         "lesson": "1",
         "exampleNumber": 2,
         "sourceLesson": "7-1",
-        "rawText": "7-1, Examples 1-2 — Simplify a Rational Expression; Simplify by Using \\-1\\"
+        "rawText": "7-1, Examples 1-2 — Simplify a rational expression; Simplify by factoring out negative one"
       }
     },
     {
       "id": "math.im3.example.7.1.003",
       "kind": "worked_example",
-      "title": "Example 3: Multiply and Divide with Multiple Variables (Problems 11–16)",
+      "title": "Example 3: Multiply and divide rational expressions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-1, Example 3)"
@@ -8048,13 +8950,13 @@
         "lesson": "1",
         "exampleNumber": 3,
         "sourceLesson": "7-1",
-        "rawText": "7-1, Examples 3-4 — Multiply and Divide Rational Expressions; Multiply and Divide Polynomial Expressions"
+        "rawText": "7-1, Examples 3-5 — Multiply and divide rational expressions; Multiply and Divide Polynomial Expressions; Simplify Complex Fractions"
       }
     },
     {
       "id": "math.im3.example.7.1.004",
       "kind": "worked_example",
-      "title": "Example 4: Application Problems (Problems 17–19)",
+      "title": "Example 4: Multiply and Divide Polynomial Expressions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-1, Example 4)"
@@ -8066,13 +8968,33 @@
         "lesson": "1",
         "exampleNumber": 4,
         "sourceLesson": "7-1",
-        "rawText": "7-1, Examples 3-4 — Multiply and Divide Rational Expressions; Multiply and Divide Polynomial Expressions"
+        "rawText": "7-1, Examples 3-5 — Multiply and divide rational expressions; Multiply and Divide Polynomial Expressions; Simplify Complex Fractions"
+      }
+    },
+    {
+      "id": "math.im3.example.7.1.005",
+      "kind": "worked_example",
+      "title": "Example 5: Simplify Complex Fractions",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-1, Example 5)",
+        "0329_m07l01_multiplying-and-dividing-rational-expressions_p314.png, Textbook printed p. 314, Example 5",
+        "Int3_0701_practice.docx, Example 5"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "7",
+        "lesson": "1",
+        "exampleNumber": 5,
+        "sourceLesson": "7-1",
+        "rawText": "7-1, Examples 3-5 — Multiply and divide rational expressions; Multiply and Divide Polynomial Expressions; Simplify Complex Fractions"
       }
     },
     {
       "id": "math.im3.example.7.2.005",
       "kind": "worked_example",
-      "title": "Example 1: Add and Subtract Basic Rational Expressions (Problems 1–6)",
+      "title": "Example 1: Add and subtract rational expressions with monomial denominators",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-2, Example 1)"
@@ -8084,13 +9006,13 @@
         "lesson": "2",
         "exampleNumber": 1,
         "sourceLesson": "7-2",
-        "rawText": "7-2, Examples 1-3 — Add and Subtract Rational Expressions with Monomial Denominators; Add and Subtract Rational Expressions with Polynomial Denominators; Use Addition and Subtraction of Rational Expressions"
+        "rawText": "7-2, Examples 1-3 — Add and subtract rational expressions with monomial denominators; Add and subtract rational expressions with polynomial denominators; Apply addition of rational expressions"
       }
     },
     {
       "id": "math.im3.example.7.2.006",
       "kind": "worked_example",
-      "title": "Example 2: Add and Subtract with Binomial Denominators (Problems 7–12)",
+      "title": "Example 2: Add and subtract rational expressions with polynomial denominators",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-2, Example 2)"
@@ -8102,13 +9024,13 @@
         "lesson": "2",
         "exampleNumber": 2,
         "sourceLesson": "7-2",
-        "rawText": "7-2, Examples 1-3 — Add and Subtract Rational Expressions with Monomial Denominators; Add and Subtract Rational Expressions with Polynomial Denominators; Use Addition and Subtraction of Rational Expressions"
+        "rawText": "7-2, Examples 1-3 — Add and subtract rational expressions with monomial denominators; Add and subtract rational expressions with polynomial denominators; Apply addition of rational expressions"
       }
     },
     {
       "id": "math.im3.example.7.2.007",
       "kind": "worked_example",
-      "title": "Example 3: Application Problems (Problems 13–15)",
+      "title": "Example 3: Apply addition of rational expressions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-2, Example 3)"
@@ -8120,13 +9042,13 @@
         "lesson": "2",
         "exampleNumber": 3,
         "sourceLesson": "7-2",
-        "rawText": "7-2, Examples 1-3 — Add and Subtract Rational Expressions with Monomial Denominators; Add and Subtract Rational Expressions with Polynomial Denominators; Use Addition and Subtraction of Rational Expressions"
+        "rawText": "7-2, Examples 1-3 — Add and subtract rational expressions with monomial denominators; Add and subtract rational expressions with polynomial denominators; Apply addition of rational expressions"
       }
     },
     {
       "id": "math.im3.example.7.2.008",
       "kind": "worked_example",
-      "title": "Example 4: Simplify Complex Fractions (Problems 16–19)",
+      "title": "Example 4: Simplify Complex Fractions by Using Different LCDs",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-2, Example 4)"
@@ -8144,7 +9066,7 @@
     {
       "id": "math.im3.example.7.2.009",
       "kind": "worked_example",
-      "title": "Example 5: Simplify Complex Fractions (Problems 16–19)",
+      "title": "Example 5: Simplify Complex Fractions by Using the Same LCD",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-2, Example 5)"
@@ -8162,7 +9084,7 @@
     {
       "id": "math.im3.example.7.3.010",
       "kind": "worked_example",
-      "title": "Example 1: Determine Excluded Values (Problems 1–6)",
+      "title": "Example 1: Limitations on the Domains of Reciprocal Functions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-3, Example 1)"
@@ -8180,7 +9102,7 @@
     {
       "id": "math.im3.example.7.3.011",
       "kind": "worked_example",
-      "title": "Example 2: Identify Asymptotes, Domain, Range, and Intercepts (Problems 7–10)",
+      "title": "Example 2: Graph a Reciprocal Function by Using a Table",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-3, Example 2)"
@@ -8198,7 +9120,7 @@
     {
       "id": "math.im3.example.7.3.012",
       "kind": "worked_example",
-      "title": "Example 3: Real-World Application (Problems 11–12)",
+      "title": "Example 3: Analyze a Reciprocal Function",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-3, Example 3)"
@@ -8216,7 +9138,7 @@
     {
       "id": "math.im3.example.7.3.013",
       "kind": "worked_example",
-      "title": "Example 4: Graph Transformed Reciprocal Functions (Problems 13–16)",
+      "title": "Example 4: Graph a transformed reciprocal function",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-3, Example 4)"
@@ -8228,13 +9150,13 @@
         "lesson": "3",
         "exampleNumber": 4,
         "sourceLesson": "7-3",
-        "rawText": "7-3, Examples 4-5 — Graph a Transformation of a Reciprocal Function; Write a Reciprocal Function from a Graph"
+        "rawText": "7-3, Examples 4-5 — Graph a transformed reciprocal function; Write a reciprocal function from a graph"
       }
     },
     {
       "id": "math.im3.example.7.3.014",
       "kind": "worked_example",
-      "title": "Example 5: Write Functions from Graphs (Problems 17–22)",
+      "title": "Example 5: Write a reciprocal function from a graph",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-3, Example 5)"
@@ -8246,13 +9168,13 @@
         "lesson": "3",
         "exampleNumber": 5,
         "sourceLesson": "7-3",
-        "rawText": "7-3, Examples 4-5 — Graph a Transformation of a Reciprocal Function; Write a Reciprocal Function from a Graph"
+        "rawText": "7-3, Examples 4-5 — Graph a transformed reciprocal function; Write a reciprocal function from a graph"
       }
     },
     {
       "id": "math.im3.example.7.4.015",
       "kind": "worked_example",
-      "title": "Example 1: Graph Basic Rational Functions (Problems 1–4)",
+      "title": "Example 1: Graph Rational Functions with No Horizontal Asymptote",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-4, Example 1)"
@@ -8264,13 +9186,13 @@
         "lesson": "4",
         "exampleNumber": 1,
         "sourceLesson": "7-4",
-        "rawText": "7-4, Examples 1-3 — Graph with No Horizontal Asymptotes; Use Graphs of Rational Functions; Compare Rational Functions"
+        "rawText": "7-4, Examples 1-3 — Graph Rational Functions with No Horizontal Asymptote; Graph Rational Functions in Context; Compare Rational Functions"
       }
     },
     {
       "id": "math.im3.example.7.4.016",
       "kind": "worked_example",
-      "title": "Example 2: Real-World Rational Functions (Problems 5–7)",
+      "title": "Example 2: Graph Rational Functions in Context",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-4, Example 2)"
@@ -8282,13 +9204,13 @@
         "lesson": "4",
         "exampleNumber": 2,
         "sourceLesson": "7-4",
-        "rawText": "7-4, Examples 1-3 — Graph with No Horizontal Asymptotes; Use Graphs of Rational Functions; Compare Rational Functions"
+        "rawText": "7-4, Examples 1-3 — Graph Rational Functions with No Horizontal Asymptote; Graph Rational Functions in Context; Compare Rational Functions"
       }
     },
     {
       "id": "math.im3.example.7.4.017",
       "kind": "worked_example",
-      "title": "Example 3: Compare Functions and Graphs (Problems 8–10)",
+      "title": "Example 3: Compare Rational Functions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-4, Example 3)"
@@ -8300,13 +9222,13 @@
         "lesson": "4",
         "exampleNumber": 3,
         "sourceLesson": "7-4",
-        "rawText": "7-4, Examples 1-3 — Graph with No Horizontal Asymptotes; Use Graphs of Rational Functions; Compare Rational Functions"
+        "rawText": "7-4, Examples 1-3 — Graph Rational Functions with No Horizontal Asymptote; Graph Rational Functions in Context; Compare Rational Functions"
       }
     },
     {
       "id": "math.im3.example.7.4.018",
       "kind": "worked_example",
-      "title": "Example 4: Find Zeros and Asymptotes (Problems 11–16)",
+      "title": "Example 4: Graph with Oblique Asymptotes",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-4, Example 4)"
@@ -8324,7 +9246,7 @@
     {
       "id": "math.im3.example.7.4.019",
       "kind": "worked_example",
-      "title": "Example 5: Graph Functions with Point Discontinuity (Problems 17–22)",
+      "title": "Example 5: Graph with Point Discontinuity",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-4, Example 5)"
@@ -8342,7 +9264,7 @@
     {
       "id": "math.im3.example.7.5.020",
       "kind": "worked_example",
-      "title": "Example 1: Direct Variation (Problems 1–6)",
+      "title": "Example 1: Direct Variation",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-5, Example 1)"
@@ -8360,7 +9282,7 @@
     {
       "id": "math.im3.example.7.5.021",
       "kind": "worked_example",
-      "title": "Example 2: Joint Variation (Problems 7–12)",
+      "title": "Example 2: Joint Variation",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-5, Example 2)"
@@ -8378,7 +9300,7 @@
     {
       "id": "math.im3.example.7.5.022",
       "kind": "worked_example",
-      "title": "Example 3: Inverse Variation (Problems 13–18)",
+      "title": "Example 3: Inverse Variation",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-5, Example 3)"
@@ -8390,13 +9312,13 @@
         "lesson": "5",
         "exampleNumber": 3,
         "sourceLesson": "7-5",
-        "rawText": "7-5, Examples 3-5 — Inverse Variation; Combined Variation; Write and Solve a Combined Variation"
+        "rawText": "7-5, Examples 3-5 — Inverse Variation; Combined Variation; Combined Variation in Context"
       }
     },
     {
       "id": "math.im3.example.7.5.023",
       "kind": "worked_example",
-      "title": "Example 4: Combined Variation (Problems 19–22)",
+      "title": "Example 4: Combined Variation",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-5, Example 4)"
@@ -8408,13 +9330,13 @@
         "lesson": "5",
         "exampleNumber": 4,
         "sourceLesson": "7-5",
-        "rawText": "7-5, Examples 3-5 — Inverse Variation; Combined Variation; Write and Solve a Combined Variation"
+        "rawText": "7-5, Examples 3-5 — Inverse Variation; Combined Variation; Combined Variation in Context"
       }
     },
     {
       "id": "math.im3.example.7.5.024",
       "kind": "worked_example",
-      "title": "Example 5: Application Problems (Problems 23–25)",
+      "title": "Example 5: Combined Variation in Context",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-5, Example 5)"
@@ -8426,13 +9348,13 @@
         "lesson": "5",
         "exampleNumber": 5,
         "sourceLesson": "7-5",
-        "rawText": "7-5, Examples 3-5 — Inverse Variation; Combined Variation; Write and Solve a Combined Variation"
+        "rawText": "7-5, Examples 3-5 — Inverse Variation; Combined Variation; Combined Variation in Context"
       }
     },
     {
       "id": "math.im3.example.7.6.025",
       "kind": "worked_example",
-      "title": "Example 1: Solve Rational Equations (Problems 1–6)",
+      "title": "Example 1: Solve a Rational Equation",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-6, Example 1)"
@@ -8450,7 +9372,7 @@
     {
       "id": "math.im3.example.7.6.026",
       "kind": "worked_example",
-      "title": "Example 2: Solve More Complex Rational Equations (Problems 7–12)",
+      "title": "Example 2: Solve a Rational Equation with an Extraneous Solution",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-6, Example 2)"
@@ -8468,7 +9390,7 @@
     {
       "id": "math.im3.example.7.6.027",
       "kind": "worked_example",
-      "title": "Example 3: 5 — Application Problems (Problems 13–18)",
+      "title": "Example 3: Mixture Problem",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-6, Example 3)"
@@ -8486,7 +9408,7 @@
     {
       "id": "math.im3.example.7.6.028",
       "kind": "worked_example",
-      "title": "Example 4: Example 4",
+      "title": "Example 4: Distance Problem",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-6, Example 4)"
@@ -8504,7 +9426,7 @@
     {
       "id": "math.im3.example.7.6.029",
       "kind": "worked_example",
-      "title": "Example 5: Example 5",
+      "title": "Example 5: Work Problem",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-6, Example 5)"
@@ -8518,6 +9440,73 @@
         "sourceLesson": "7-6",
         "rawText": "7-6, Examples 3-5 — Mixture Problem; Distance Problem; Work Problem"
       }
+    },
+    {
+      "id": "math.im3.example.7.6.030",
+      "kind": "worked_example",
+      "title": "Example 6: Solve a Rational Inequality",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-6, Example 6)",
+        "0374_m07l06_solving-rational-equations-and-inequalities_p359.png, Textbook printed p. 359, Example 6",
+        "Int3_0706_practice.docx, Example 6"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "7",
+        "lesson": "6",
+        "exampleNumber": 6,
+        "sourceLesson": "7-6",
+        "rawText": "7-6, Examples 6-7 — Solve a Rational Inequality; Write and Solve a Rational Inequality"
+      }
+    },
+    {
+      "id": "math.im3.example.7.6.031",
+      "kind": "worked_example",
+      "title": "Example 7: Write and Solve a Rational Inequality",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-6, Example 7)",
+        "Reveal Integrated Math III, printed p. 360, Example 7",
+        "Integrated Math III Standard Practice, Int3_0706_practice.docx, Example 7 practice group"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "7",
+        "lesson": "6",
+        "exampleNumber": 7,
+        "sourceLesson": "7-6",
+        "rawText": "7-6, Examples 6-7 — Solve a Rational Inequality; Write and Solve a Rational Inequality"
+      }
+    },
+    {
+      "id": "math.im3.example.7.6.032",
+      "domain": "math.im3",
+      "kind": "worked_example",
+      "title": "Compare the graph and the algebra for a rational equation and inequality",
+      "description": "Compare the intersection and both branches with the sign of the difference. Retain the original exclusion in both methods.",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "ra-math-advantage/apps/integrated-math-3/curriculum/lesson-7-6-revised.ts, Example 6, compare two graphs",
+        "ra-math-advantage/apps/integrated-math-3/curriculum/lesson-7-6-revised.ts, Independent graphical and algebraic solutions",
+        "ra-math-advantage/apps/integrated-math-3/curriculum/modules/module-7-lesson-6, Teacher criteria for both methods",
+        "School AP Track/IM3 Resources/IM3 Reveal Textbook Pages/M7 Rational Functions/0-0 Module Overview/0324_m07-overview_rational-functions_p309.png, Printed p. 309, What Will You Learn, row 8"
+      ],
+      "metadata": {
+        "course": "im3",
+        "module": "7",
+        "lesson": "6",
+        "rawText": "### Solve an equation and an inequality from two graphs\n\nLet $f(x)=4/(x-1)$ and $g(x)=2$. Find where $f(x)=g(x)$ and where $f(x)\\le g(x)$.\n\nExclude $x=1$. Draw the vertical asymptote there. Plot $(0,-4)$ and $(-1,-2)$ on the left branch. Plot $(2,4)$, $(3,2)$ and $(5,1)$ on the right branch. Both branches approach the horizontal axis as the distance from the asymptote increases. Draw the line $y=2$.\n\n![The two branches of the reciprocal graph lie on opposite sides of x = 1. The right branch crosses the horizontal line at (3, 2).](/im3-76-rational-comparison.svg)\n\nThe graphs intersect at $(3,2)$. The equation has solution $x=3$. The entire left branch lies below the line. The right branch is on or below the line from $x=3$ onward. Thus the inequality has solution $(-\\infty,1)\\cup[3,\\infty)$.\n\nCheck both results with algebra.\n\n$$f(x)-g(x)=\\frac{4-2(x-1)}{x-1}=\\frac{2(3-x)}{x-1}$$\n\nThe fraction equals zero at 3. Its sign is negative for $x<1$, positive for $1<x<3$ and negative for $x>3$. Include 3 because equality is allowed. Exclude 1 because the denominator is zero.",
+        "sourceLesson": "7-6"
+      },
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "The shared link to A-REI.D.11 remains a draft. This explanation supports an existing example. Check independent work separately."
+        }
+      ]
     },
     {
       "id": "math.im3.lesson.7.1",
@@ -9130,7 +10119,7 @@
     {
       "id": "math.im3.example.8.1.001",
       "kind": "worked_example",
-      "title": "Example 1: Identify and Classify Samples",
+      "title": "Example 1: Classify a Random Sample",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-1, Example 1)"
@@ -9148,7 +10137,7 @@
     {
       "id": "math.im3.example.8.1.002",
       "kind": "worked_example",
-      "title": "Example 2: Identify Biased and Unbiased Samples",
+      "title": "Example 2: Identify Sample Bias",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-1, Example 2)"
@@ -9166,7 +10155,7 @@
     {
       "id": "math.im3.example.8.1.003",
       "kind": "worked_example",
-      "title": "Example 3: Classify Study Types",
+      "title": "Example 3: Identify Biased Questions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-1, Example 3)"
@@ -9184,7 +10173,7 @@
     {
       "id": "math.im3.example.8.1.004",
       "kind": "worked_example",
-      "title": "Example 4: Design an Unbiased Survey",
+      "title": "Example 4: Classify Study Types",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-1, Example 4)"
@@ -9196,13 +10185,13 @@
         "lesson": "1",
         "exampleNumber": 4,
         "sourceLesson": "8-1",
-        "rawText": "8-1, Examples 4-7 — Classify Study Types; Design a Survey; Draw Conclusions from a Study; Identify Bias in Studies"
+        "rawText": "8-1, Examples 4-7 — Classify Study Types; Design a Neutral Survey; Draw Conclusions from Study Data; Identify and Correct Experiment Design Flaws"
       }
     },
     {
       "id": "math.im3.example.8.1.005",
       "kind": "worked_example",
-      "title": "Example 5: Draw Conclusions from a Study",
+      "title": "Example 5: Design a Neutral Survey",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-1, Example 5)"
@@ -9214,13 +10203,13 @@
         "lesson": "1",
         "exampleNumber": 5,
         "sourceLesson": "8-1",
-        "rawText": "8-1, Examples 4-7 — Classify Study Types; Design a Survey; Draw Conclusions from a Study; Identify Bias in Studies"
+        "rawText": "8-1, Examples 4-7 — Classify Study Types; Design a Neutral Survey; Draw Conclusions from Study Data; Identify and Correct Experiment Design Flaws"
       }
     },
     {
       "id": "math.im3.example.8.1.006",
       "kind": "worked_example",
-      "title": "Example 6: Identify Control and Experimental Groups",
+      "title": "Example 6: Draw Conclusions from Study Data",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-1, Example 6)"
@@ -9232,13 +10221,13 @@
         "lesson": "1",
         "exampleNumber": 6,
         "sourceLesson": "8-1",
-        "rawText": "8-1, Examples 4-7 — Classify Study Types; Design a Survey; Draw Conclusions from a Study; Identify Bias in Studies"
+        "rawText": "8-1, Examples 4-7 — Classify Study Types; Design a Neutral Survey; Draw Conclusions from Study Data; Identify and Correct Experiment Design Flaws"
       }
     },
     {
       "id": "math.im3.example.8.1.007",
       "kind": "worked_example",
-      "title": "Example 7: Classify Study Types; Design a Survey; Draw Conclusions from a Study; Identify Bias in Studies",
+      "title": "Example 7: Identify and Correct Experiment Design Flaws",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-1, Example 7)"
@@ -9250,13 +10239,13 @@
         "lesson": "1",
         "exampleNumber": 7,
         "sourceLesson": "8-1",
-        "rawText": "8-1, Examples 4-7 — Classify Study Types; Design a Survey; Draw Conclusions from a Study; Identify Bias in Studies"
+        "rawText": "8-1, Examples 4-7 — Classify Study Types; Design a Neutral Survey; Draw Conclusions from Study Data; Identify and Correct Experiment Design Flaws"
       }
     },
     {
       "id": "math.im3.example.8.2.008",
       "kind": "worked_example",
-      "title": "Example 1: Compare Theoretical and Experimental Probability",
+      "title": "Example 1: Find Theoretical and Experimental Probabilities",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-2, Example 1)"
@@ -9268,13 +10257,13 @@
         "lesson": "2",
         "exampleNumber": 1,
         "sourceLesson": "8-2",
-        "rawText": "8-2, Example 1 — Find Probabilities"
+        "rawText": "8-2, Example 1 — Find Theoretical and Experimental Probabilities"
       }
     },
     {
       "id": "math.im3.example.8.2.009",
       "kind": "worked_example",
-      "title": "Example 2: Design a Simulation",
+      "title": "Example 2: Design and Run a Simulation",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-2, Example 2)"
@@ -9292,7 +10281,7 @@
     {
       "id": "math.im3.example.8.2.010",
       "kind": "worked_example",
-      "title": "Example 3: Design and Run a Simulation; Run and Evaluate a Simulation",
+      "title": "Example 3: Run and Evaluate a Simulation",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-2, Example 3)"
@@ -9310,7 +10299,7 @@
     {
       "id": "math.im3.example.8.3.011",
       "kind": "worked_example",
-      "title": "Example 1: Calculate Standard Deviation from a Table",
+      "title": "Example 1: Find a Population Standard Deviation",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-3, Example 1)"
@@ -9322,13 +10311,13 @@
         "lesson": "3",
         "exampleNumber": 1,
         "sourceLesson": "8-3",
-        "rawText": "8-3, Examples 1-3 — Find a Standard Deviation; Calculate Statistics; Compare Distributions"
+        "rawText": "8-3, Examples 1-3 — Find a Population Standard Deviation; Use a Calculator to Find Population Statistics; Compare Population Distributions"
       }
     },
     {
       "id": "math.im3.example.8.3.012",
       "kind": "worked_example",
-      "title": "Example 2: Use Technology to Find Mean and Standard Deviation",
+      "title": "Example 2: Use a Calculator to Find Population Statistics",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-3, Example 2)"
@@ -9340,13 +10329,13 @@
         "lesson": "3",
         "exampleNumber": 2,
         "sourceLesson": "8-3",
-        "rawText": "8-3, Examples 1-3 — Find a Standard Deviation; Calculate Statistics; Compare Distributions"
+        "rawText": "8-3, Examples 1-3 — Find a Population Standard Deviation; Use a Calculator to Find Population Statistics; Compare Population Distributions"
       }
     },
     {
       "id": "math.im3.example.8.3.013",
       "kind": "worked_example",
-      "title": "Example 3: Compare Distributions Using Mean and Standard Deviation",
+      "title": "Example 3: Compare Population Distributions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-3, Example 3)"
@@ -9358,7 +10347,7 @@
         "lesson": "3",
         "exampleNumber": 3,
         "sourceLesson": "8-3",
-        "rawText": "8-3, Examples 1-3 — Find a Standard Deviation; Calculate Statistics; Compare Distributions"
+        "rawText": "8-3, Examples 1-3 — Find a Population Standard Deviation; Use a Calculator to Find Population Statistics; Compare Population Distributions"
       }
     },
     {
@@ -9376,13 +10365,13 @@
         "lesson": "4",
         "exampleNumber": 1,
         "sourceLesson": "8-4",
-        "rawText": "8-4, Examples 1-3 — Classify Random Variables; Analyze a Probability Distribution; Misleading Distributions"
+        "rawText": "8-4, Examples 1-3 — Classify Random Variables; Analyze a Probability Distribution; Identify Misleading Distributions"
       }
     },
     {
       "id": "math.im3.example.8.4.015",
       "kind": "worked_example",
-      "title": "Example 2: Construct a Probability Distribution",
+      "title": "Example 2: Analyze a Probability Distribution",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-4, Example 2)"
@@ -9394,13 +10383,13 @@
         "lesson": "4",
         "exampleNumber": 2,
         "sourceLesson": "8-4",
-        "rawText": "8-4, Examples 1-3 — Classify Random Variables; Analyze a Probability Distribution; Misleading Distributions"
+        "rawText": "8-4, Examples 1-3 — Classify Random Variables; Analyze a Probability Distribution; Identify Misleading Distributions"
       }
     },
     {
       "id": "math.im3.example.8.4.016",
       "kind": "worked_example",
-      "title": "Example 3: Determine if Data Follow a Normal Distribution",
+      "title": "Example 3: Identify Misleading Distributions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-4, Example 3)"
@@ -9412,13 +10401,13 @@
         "lesson": "4",
         "exampleNumber": 3,
         "sourceLesson": "8-4",
-        "rawText": "8-4, Examples 1-3 — Classify Random Variables; Analyze a Probability Distribution; Misleading Distributions"
+        "rawText": "8-4, Examples 1-3 — Classify Random Variables; Analyze a Probability Distribution; Identify Misleading Distributions"
       }
     },
     {
       "id": "math.im3.example.8.4.017",
       "kind": "worked_example",
-      "title": "Example 4: The Empirical Rule",
+      "title": "Example 4: Approximate Data by Using a Normal Distribution",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-4, Example 4)"
@@ -9436,7 +10425,7 @@
     {
       "id": "math.im3.example.8.4.018",
       "kind": "worked_example",
-      "title": "Example 5: Calculate z-Values",
+      "title": "Example 5: Use the Empirical Rule to Analyze Data",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-4, Example 5)"
@@ -9454,7 +10443,7 @@
     {
       "id": "math.im3.example.8.4.019",
       "kind": "worked_example",
-      "title": "Example 6: Find Areas Under the Normal Curve",
+      "title": "Example 6: Use z-Values to Locate Position",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-4, Example 6)"
@@ -9466,13 +10455,13 @@
         "lesson": "4",
         "exampleNumber": 6,
         "sourceLesson": "8-4",
-        "rawText": "8-4, Examples 6-8 — Use z-Values to Locate Position; Find Area Under the Standard Normal Curve by Using a Table; Find Area Under the Standard Normal Curve by Using a Calculator"
+        "rawText": "8-4, Examples 6-8 — Use z-Values to Locate Position; Find Areas Under the Standard Normal Curve by Using a Table; Find Area Under the Standard Normal Curve by Using a Calculator"
       }
     },
     {
       "id": "math.im3.example.8.4.020",
       "kind": "worked_example",
-      "title": "Example 7: Apply Normal Distribution to Real Data",
+      "title": "Example 7: Find Areas Under the Standard Normal Curve by Using a Table",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-4, Example 7)"
@@ -9484,13 +10473,13 @@
         "lesson": "4",
         "exampleNumber": 7,
         "sourceLesson": "8-4",
-        "rawText": "8-4, Examples 6-8 — Use z-Values to Locate Position; Find Area Under the Standard Normal Curve by Using a Table; Find Area Under the Standard Normal Curve by Using a Calculator"
+        "rawText": "8-4, Examples 6-8 — Use z-Values to Locate Position; Find Areas Under the Standard Normal Curve by Using a Table; Find Area Under the Standard Normal Curve by Using a Calculator"
       }
     },
     {
       "id": "math.im3.example.8.4.021",
       "kind": "worked_example",
-      "title": "Example 8: Use z-Values to Locate Position; Find Area Under the Standard Normal Curve by Using a Table; Find Area Under the Standard Normal Curve by Using a Calculator",
+      "title": "Example 8: Find Area Under the Standard Normal Curve by Using a Calculator",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-4, Example 8)"
@@ -9502,13 +10491,81 @@
         "lesson": "4",
         "exampleNumber": 8,
         "sourceLesson": "8-4",
-        "rawText": "8-4, Examples 6-8 — Use z-Values to Locate Position; Find Area Under the Standard Normal Curve by Using a Table; Find Area Under the Standard Normal Curve by Using a Calculator"
+        "rawText": "8-4, Examples 6-8 — Use z-Values to Locate Position; Find Areas Under the Standard Normal Curve by Using a Table; Find Area Under the Standard Normal Curve by Using a Calculator"
+      }
+    },
+    {
+      "id": "math.im3.example.8.4.022",
+      "domain": "math.im3",
+      "kind": "worked_example",
+      "title": "Classify a variable and use a distribution to find a mean",
+      "description": "Use Examples 1 and 2 together. Require a reason for the classification and a weighted mean in context.",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "ra-math-advantage/apps/integrated-math-3/curriculum/lesson-8-4-revised.ts, Example 1, identify discrete and continuous variables",
+        "ra-math-advantage/apps/integrated-math-3/curriculum/lesson-8-4-revised.ts, Example 2, construct the distribution and find its mean",
+        "ra-math-advantage/apps/integrated-math-3/curriculum/lesson-8-4-revised.ts, Token distribution",
+        "ra-math-advantage/apps/integrated-math-3/curriculum/assessment-forms.json, 8f, classify the count and interpret the mean on both forms",
+        "School AP Track/IM3 Resources/IM3 Reveal Textbook Pages/M8 Inferential Statistics/0-0 Module Overview/0384_m08-overview_inferential-statistics_p369.png, Printed p. 369, What Will You Learn, row 5"
+      ],
+      "metadata": {
+        "course": "im3",
+        "module": "8",
+        "lesson": "4",
+        "rawText": "Classify each random variable as discrete or continuous.\n\n### Step 1. Classify the number of songs.\n\nThe variable is the number of songs. It is discrete because it is countable and can take only whole-number values, such as $0,1,2,\\ldots$.\n\n### Step 2. Classify the air pressure.\n\nThe variable is air pressure. It is continuous because it can take any value in a range. A standard basketball can have an air pressure from 7.5 to 8.5 pounds per square inch.\n\n### Step 3. Apply the distinction.\n\n200-meter swim times are continuous. The number of students in a class is discrete. Individual archery scores are discrete. The amount of water in a bottle is continuous.\n\nA candy company had a promotion in which 4,000 wrappers won a cash prize. The prize counts are shown below. Construct a relative frequency table, graph the probability distribution, and find the expected prize amount for one winning wrapper.\n\n| Prize $X$ in dollars | Winning wrappers | Probability $P(X)$ |\n| ---: | ---: | ---: |\n| 5 | 1,250 | $\\frac{1250}{4000}=0.3125$ |\n| 10 | 1,000 | $\\frac{1000}{4000}=0.2500$ |\n| 20 | 750 | $\\frac{750}{4000}=0.1875$ |\n| 50 | 600 | $\\frac{600}{4000}=0.1500$ |\n| 100 | 300 | $\\frac{300}{4000}=0.0750$ |\n| 500 | 80 | $\\frac{80}{4000}=0.0200$ |\n| 1,000 | 16 | $\\frac{16}{4000}=0.0040$ |\n| 2,500 | 4 | $\\frac{4}{4000}=0.0010$ |\n\n### Step 1. Convert each frequency to a probability.\n\nDivide each winning-wrapper count by 4,000. The probabilities sum to 1.\n\n### Step 2. Graph the discrete distribution.\n\nPut prize amounts on the horizontal axis and probabilities on the vertical axis. Draw a separate bar for each prize amount. Leave a space between the bars because the distribution is discrete.\n\n### Step 3. Find the expected prize amount.\n\n$$E(X)=\\sum xP(x)$$\n\n$$\n\\begin{aligned}\nE(X)={}&5(0.3125)+10(0.25)\\\\\n    &+20(0.1875)+50(0.15)\\\\\n    &+100(0.075)+500(0.02)\\\\\n    &+1000(0.004)+2500(0.001)\n\\end{aligned}\n$$\n\n$$E(X)=39.3125$$\n\nThe expected prize amount per winning wrapper is 39.3125 dollars.",
+        "sourceLesson": "8-4"
+      },
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "The shared link to S-MD.A.2 remains a draft. This explanation supports an existing example. Check independent work separately."
+        }
+      ]
+    },
+    {
+      "id": "math.im3.example.8.5.020",
+      "kind": "worked_example",
+      "title": "Example 3: Estimate a Population Proportion",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-5, Example 3)",
+        "Reveal Integrated Math III, printed p. 406, Example 3",
+        "Integrated Math III Standard Practice, Int3_0805_practice.docx, Example 3 practice group"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "8",
+        "lesson": "5",
+        "exampleNumber": 3,
+        "sourceLesson": "8-5",
+        "rawText": "8-5, Examples 3-4 — Estimate a Population Proportion; Identify Misleading Population Estimates"
+      }
+    },
+    {
+      "id": "math.im3.example.8.5.021",
+      "kind": "worked_example",
+      "title": "Example 4: Identify Misleading Population Estimates",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-5, Example 4)",
+        "Reveal Integrated Math III, printed p. 407, Example 4",
+        "Integrated Math III Standard Practice, Int3_0805_practice.docx, Example 4 practice group"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "8",
+        "lesson": "5",
+        "exampleNumber": 4,
+        "sourceLesson": "8-5",
+        "rawText": "8-5, Examples 3-4 — Estimate a Population Proportion; Identify Misleading Population Estimates"
       }
     },
     {
       "id": "math.im3.example.8.5.022",
       "kind": "worked_example",
-      "title": "Example 1: Find Maximum Error for Means",
+      "title": "Example 1: Find the Maximum Error of the Estimate for a Mean",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-5, Example 1)"
@@ -9520,13 +10577,13 @@
         "lesson": "5",
         "exampleNumber": 1,
         "sourceLesson": "8-5",
-        "rawText": "8-5, Examples 1-2 — Find the Maximum Error of the Estimate; Estimate a Population Mean"
+        "rawText": "8-5, Examples 1-2 — Find the Maximum Error of the Estimate for a Mean; Estimate a Population Mean"
       }
     },
     {
       "id": "math.im3.example.8.5.023",
       "kind": "worked_example",
-      "title": "Example 2: Construct Confidence Intervals for Means",
+      "title": "Example 2: Estimate a Population Mean",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-5, Example 2)"
@@ -9538,7 +10595,7 @@
         "lesson": "5",
         "exampleNumber": 2,
         "sourceLesson": "8-5",
-        "rawText": "8-5, Examples 1-2 — Find the Maximum Error of the Estimate; Estimate a Population Mean"
+        "rawText": "8-5, Examples 1-2 — Find the Maximum Error of the Estimate for a Mean; Estimate a Population Mean"
       }
     },
     {
@@ -10033,7 +11090,7 @@
     {
       "id": "math.im3.example.9.1.001",
       "kind": "worked_example",
-      "title": "Example 1: Draw Angles in Standard Position",
+      "title": "Example 1: Draw an Angle in Standard Position",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-1, Example 1)"
@@ -10051,7 +11108,7 @@
     {
       "id": "math.im3.example.9.1.002",
       "kind": "worked_example",
-      "title": "Example 2: Find Coterminal Angles",
+      "title": "Example 2: Draw an Angle with More Than One Rotation",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-1, Example 2)"
@@ -10069,7 +11126,7 @@
     {
       "id": "math.im3.example.9.1.003",
       "kind": "worked_example",
-      "title": "Example 3: Convert Between Degrees and Radians",
+      "title": "Example 3: Identify Coterminal Angles",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-1, Example 3)"
@@ -10087,7 +11144,7 @@
     {
       "id": "math.im3.example.9.1.004",
       "kind": "worked_example",
-      "title": "Example 4: Arc Length Problems",
+      "title": "Example 4: Convert Degrees to Radians",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-1, Example 4)"
@@ -10105,7 +11162,7 @@
     {
       "id": "math.im3.example.9.1.005",
       "kind": "worked_example",
-      "title": "Example 5: Convert Degrees to Radians; Convert Radians to Degrees; Find Arc Length",
+      "title": "Example 5: Convert Radians to Degrees",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-1, Example 5)"
@@ -10123,7 +11180,7 @@
     {
       "id": "math.im3.example.9.1.006",
       "kind": "worked_example",
-      "title": "Example 6: Convert Degrees to Radians; Convert Radians to Degrees; Find Arc Length",
+      "title": "Example 6: Find Arc Length",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-1, Example 6)"
@@ -10141,7 +11198,7 @@
     {
       "id": "math.im3.example.9.2.007",
       "kind": "worked_example",
-      "title": "Example 1: Find Trigonometric Values from Points on the Terminal Side",
+      "title": "Example 1: Evaluate Trigonometric Functions in a Right Triangle",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-2, Example 1)"
@@ -10153,13 +11210,13 @@
         "lesson": "2",
         "exampleNumber": 1,
         "sourceLesson": "9-2",
-        "rawText": "9-2, Examples 1-2 — Evaluate Trigonometric Functions; Find Trigonometric Ratios"
+        "rawText": "9-2, Examples 1-2 — Evaluate Trigonometric Functions in a Right Triangle; Find the Other Trigonometric Ratios"
       }
     },
     {
       "id": "math.im3.example.9.2.008",
       "kind": "worked_example",
-      "title": "Example 2: Find Values Given Another Trigonometric Function",
+      "title": "Example 2: Find the Other Trigonometric Ratios",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-2, Example 2)"
@@ -10171,13 +11228,13 @@
         "lesson": "2",
         "exampleNumber": 2,
         "sourceLesson": "9-2",
-        "rawText": "9-2, Examples 1-2 — Evaluate Trigonometric Functions; Find Trigonometric Ratios"
+        "rawText": "9-2, Examples 1-2 — Evaluate Trigonometric Functions in a Right Triangle; Find the Other Trigonometric Ratios"
       }
     },
     {
       "id": "math.im3.example.9.2.009",
       "kind": "worked_example",
-      "title": "Example 3: Evaluate Trigonometric Functions Using Reference Angles",
+      "title": "Example 3: Evaluate Trigonometric Functions from a Point",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-2, Example 3)"
@@ -10189,13 +11246,13 @@
         "lesson": "2",
         "exampleNumber": 3,
         "sourceLesson": "9-2",
-        "rawText": "9-2, Examples 3-4 — Evaluate Trigonometric Functions Given a Point; Evaluate Trigonometric Functions of Quadrantal Angles"
+        "rawText": "9-2, Examples 3-4 — Evaluate Trigonometric Functions from a Point; Evaluate Trigonometric Functions of Quadrantal Angles"
       }
     },
     {
       "id": "math.im3.example.9.2.010",
       "kind": "worked_example",
-      "title": "Example 4: Exact Values at Special Angles",
+      "title": "Example 4: Evaluate Trigonometric Functions of Quadrantal Angles",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-2, Example 4)"
@@ -10207,13 +11264,13 @@
         "lesson": "2",
         "exampleNumber": 4,
         "sourceLesson": "9-2",
-        "rawText": "9-2, Examples 3-4 — Evaluate Trigonometric Functions Given a Point; Evaluate Trigonometric Functions of Quadrantal Angles"
+        "rawText": "9-2, Examples 3-4 — Evaluate Trigonometric Functions from a Point; Evaluate Trigonometric Functions of Quadrantal Angles"
       }
     },
     {
       "id": "math.im3.example.9.2.011",
       "kind": "worked_example",
-      "title": "Example 5: Real-World Trigonometry Applications",
+      "title": "Example 5: Find Reference Angles",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-2, Example 5)"
@@ -10225,13 +11282,13 @@
         "lesson": "2",
         "exampleNumber": 5,
         "sourceLesson": "9-2",
-        "rawText": "9-2, Examples 5-7 — Find Reference Angles; Use a Reference Angle to Find a Trigonometric Value; Use Trigonometric Functions"
+        "rawText": "9-2, Examples 5-7 — Find Reference Angles; Use a Reference Angle to Find a Trigonometric Value; Use Trigonometric Functions in Context"
       }
     },
     {
       "id": "math.im3.example.9.2.012",
       "kind": "worked_example",
-      "title": "Example 6: Find Reference Angles; Use a Reference Angle to Find a Trigonometric Value; Use Trigonometric Functions",
+      "title": "Example 6: Use a Reference Angle to Find a Trigonometric Value",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-2, Example 6)"
@@ -10243,13 +11300,13 @@
         "lesson": "2",
         "exampleNumber": 6,
         "sourceLesson": "9-2",
-        "rawText": "9-2, Examples 5-7 — Find Reference Angles; Use a Reference Angle to Find a Trigonometric Value; Use Trigonometric Functions"
+        "rawText": "9-2, Examples 5-7 — Find Reference Angles; Use a Reference Angle to Find a Trigonometric Value; Use Trigonometric Functions in Context"
       }
     },
     {
       "id": "math.im3.example.9.2.013",
       "kind": "worked_example",
-      "title": "Example 7: Find Reference Angles; Use a Reference Angle to Find a Trigonometric Value; Use Trigonometric Functions",
+      "title": "Example 7: Use Trigonometric Functions in Context",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-2, Example 7)"
@@ -10261,13 +11318,113 @@
         "lesson": "2",
         "exampleNumber": 7,
         "sourceLesson": "9-2",
-        "rawText": "9-2, Examples 5-7 — Find Reference Angles; Use a Reference Angle to Find a Trigonometric Value; Use Trigonometric Functions"
+        "rawText": "9-2, Examples 5-7 — Find Reference Angles; Use a Reference Angle to Find a Trigonometric Value; Use Trigonometric Functions in Context"
+      }
+    },
+    {
+      "id": "math.im3.example.9.3.010",
+      "kind": "worked_example",
+      "title": "Example 1: Find Sine and Cosine from a Unit-Circle Point",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-3, Example 1)",
+        "Reveal Integrated Math III, printed p. 436, Example 1",
+        "Integrated Math III Standard Practice, Int3_0903_practice.docx, Example 1 practice group"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "9",
+        "lesson": "3",
+        "exampleNumber": 1,
+        "sourceLesson": "9-3",
+        "rawText": "9-3, Examples 1-2 — Find Sine and Cosine from a Unit-Circle Point; Find Trigonometric Values at a Special Angle"
+      }
+    },
+    {
+      "id": "math.im3.example.9.3.011",
+      "kind": "worked_example",
+      "title": "Example 2: Find Trigonometric Values at a Special Angle",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-3, Example 2)",
+        "Reveal Integrated Math III, printed p. 436, Example 2",
+        "Integrated Math III Standard Practice, Int3_0903_practice.docx, Example 2 practice group"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "9",
+        "lesson": "3",
+        "exampleNumber": 2,
+        "sourceLesson": "9-3",
+        "rawText": "9-3, Examples 1-2 — Find Sine and Cosine from a Unit-Circle Point; Find Trigonometric Values at a Special Angle"
+      }
+    },
+    {
+      "id": "math.im3.example.9.3.012",
+      "kind": "worked_example",
+      "title": "Example 3: Identify the Period of a Function",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-3, Example 3)",
+        "Reveal Integrated Math III, printed p. 438, Example 3",
+        "Integrated Math III Standard Practice, Int3_0903_practice.docx, Example 3 practice group"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "9",
+        "lesson": "3",
+        "exampleNumber": 3,
+        "sourceLesson": "9-3",
+        "rawText": "9-3, Examples 3-5 — Identify the Period of a Function; Graph a Periodic Model; Evaluate Expressions Using Periodicity"
+      }
+    },
+    {
+      "id": "math.im3.example.9.3.013",
+      "kind": "worked_example",
+      "title": "Example 4: Graph a Periodic Model",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-3, Example 4)",
+        "Reveal Integrated Math III, printed pp. 438–439, Example 4",
+        "Integrated Math III Standard Practice, Int3_0903_practice.docx, Example 4 practice group"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "9",
+        "lesson": "3",
+        "exampleNumber": 4,
+        "sourceLesson": "9-3",
+        "rawText": "9-3, Examples 3-5 — Identify the Period of a Function; Graph a Periodic Model; Evaluate Expressions Using Periodicity"
+      }
+    },
+    {
+      "id": "math.im3.example.9.3.014",
+      "kind": "worked_example",
+      "title": "Example 5: Evaluate Expressions Using Periodicity",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-3, Example 5)",
+        "Reveal Integrated Math III, printed p. 440, Example 5",
+        "Integrated Math III Standard Practice, Int3_0903_practice.docx, Example 5 practice group"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "9",
+        "lesson": "3",
+        "exampleNumber": 5,
+        "sourceLesson": "9-3",
+        "rawText": "9-3, Examples 3-5 — Identify the Period of a Function; Graph a Periodic Model; Evaluate Expressions Using Periodicity"
       }
     },
     {
       "id": "math.im3.example.9.4.014",
       "kind": "worked_example",
-      "title": "Example 1: Identify Characteristics from Graphs",
+      "title": "Example 1: Identify Amplitude and Period from a Graph",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-4, Example 1)"
@@ -10279,13 +11436,13 @@
         "lesson": "4",
         "exampleNumber": 1,
         "sourceLesson": "9-4",
-        "rawText": "9-4, Examples 1-2 — Identify the Amplitude and Period from a Graph; Identify the Amplitude and Period from an Equation"
+        "rawText": "9-4, Examples 1-2 — Identify Amplitude and Period from a Graph; Find Amplitude and Period from an Equation"
       }
     },
     {
       "id": "math.im3.example.9.4.015",
       "kind": "worked_example",
-      "title": "Example 2: Find Amplitude and Period from Equations",
+      "title": "Example 2: Find Amplitude and Period from an Equation",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-4, Example 2)"
@@ -10297,13 +11454,13 @@
         "lesson": "4",
         "exampleNumber": 2,
         "sourceLesson": "9-4",
-        "rawText": "9-4, Examples 1-2 — Identify the Amplitude and Period from a Graph; Identify the Amplitude and Period from an Equation"
+        "rawText": "9-4, Examples 1-2 — Identify Amplitude and Period from a Graph; Find Amplitude and Period from an Equation"
       }
     },
     {
       "id": "math.im3.example.9.4.016",
       "kind": "worked_example",
-      "title": "Example 3: Graph Sine Functions",
+      "title": "Example 3: Graph a Sine Function",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-4, Example 3)"
@@ -10315,13 +11472,13 @@
         "lesson": "4",
         "exampleNumber": 3,
         "sourceLesson": "9-4",
-        "rawText": "9-4, Examples 3-5 — Graph a Sine Function; Graph a Cosine Function; Characteristics of the Sine and Cosine Functions"
+        "rawText": "9-4, Examples 3-5 — Graph a Sine Function; Graph a Cosine Function; Find Period, Frequency, Domain, and Range"
       }
     },
     {
       "id": "math.im3.example.9.4.017",
       "kind": "worked_example",
-      "title": "Example 4: Graph Cosine Functions",
+      "title": "Example 4: Graph a Cosine Function",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-4, Example 4)"
@@ -10333,13 +11490,13 @@
         "lesson": "4",
         "exampleNumber": 4,
         "sourceLesson": "9-4",
-        "rawText": "9-4, Examples 3-5 — Graph a Sine Function; Graph a Cosine Function; Characteristics of the Sine and Cosine Functions"
+        "rawText": "9-4, Examples 3-5 — Graph a Sine Function; Graph a Cosine Function; Find Period, Frequency, Domain, and Range"
       }
     },
     {
       "id": "math.im3.example.9.4.018",
       "kind": "worked_example",
-      "title": "Example 5: Real-World Modeling with Trigonometric Functions",
+      "title": "Example 5: Find Period, Frequency, Domain, and Range",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-4, Example 5)"
@@ -10351,13 +11508,13 @@
         "lesson": "4",
         "exampleNumber": 5,
         "sourceLesson": "9-4",
-        "rawText": "9-4, Examples 3-5 — Graph a Sine Function; Graph a Cosine Function; Characteristics of the Sine and Cosine Functions"
+        "rawText": "9-4, Examples 3-5 — Graph a Sine Function; Graph a Cosine Function; Find Period, Frequency, Domain, and Range"
       }
     },
     {
       "id": "math.im3.example.9.4.019",
       "kind": "worked_example",
-      "title": "Example 6: Write Functions from Real-World Situations",
+      "title": "Example 6: Model Periodic Situations",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-4, Example 6)"
@@ -10375,7 +11532,7 @@
     {
       "id": "math.im3.example.9.5.020",
       "kind": "worked_example",
-      "title": "Example 1: Graph Tangent Functions",
+      "title": "Example 1: Graph a Tangent Function",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-5, Example 1)"
@@ -10387,13 +11544,13 @@
         "lesson": "5",
         "exampleNumber": 1,
         "sourceLesson": "9-5",
-        "rawText": "9-5, Examples 1-2 — Graph a Tangent Function with a Dilation; Graph a Tangent Function with a Dilation and a Reflection"
+        "rawText": "9-5, Examples 1-2 — Graph a Tangent Function; Graph a Reflected and Dilated Tangent Function"
       }
     },
     {
       "id": "math.im3.example.9.5.021",
       "kind": "worked_example",
-      "title": "Example 2: Graph Cosecant and Secant Functions",
+      "title": "Example 2: Graph a Reflected and Dilated Tangent Function",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-5, Example 2)"
@@ -10405,13 +11562,13 @@
         "lesson": "5",
         "exampleNumber": 2,
         "sourceLesson": "9-5",
-        "rawText": "9-5, Examples 1-2 — Graph a Tangent Function with a Dilation; Graph a Tangent Function with a Dilation and a Reflection"
+        "rawText": "9-5, Examples 1-2 — Graph a Tangent Function; Graph a Reflected and Dilated Tangent Function"
       }
     },
     {
       "id": "math.im3.example.9.5.022",
       "kind": "worked_example",
-      "title": "Example 3: Graph Cotangent Functions",
+      "title": "Example 3: Graph a Cosecant Function",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-5, Example 3)"
@@ -10423,13 +11580,13 @@
         "lesson": "5",
         "exampleNumber": 3,
         "sourceLesson": "9-5",
-        "rawText": "9-5, Examples 3-5 — Graph a Cosecant Function; Graph a Cotangent Function; Apply a Reciprocal Trigonometric Function"
+        "rawText": "9-5, Examples 3-5 — Graph a Cosecant Function; Graph a Cotangent Function; Apply a Cosecant Function to a Distance"
       }
     },
     {
       "id": "math.im3.example.9.5.023",
       "kind": "worked_example",
-      "title": "Example 4: Graph Secant Functions",
+      "title": "Example 4: Graph a Cotangent Function",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-5, Example 4)"
@@ -10441,13 +11598,13 @@
         "lesson": "5",
         "exampleNumber": 4,
         "sourceLesson": "9-5",
-        "rawText": "9-5, Examples 3-5 — Graph a Cosecant Function; Graph a Cotangent Function; Apply a Reciprocal Trigonometric Function"
+        "rawText": "9-5, Examples 3-5 — Graph a Cosecant Function; Graph a Cotangent Function; Apply a Cosecant Function to a Distance"
       }
     },
     {
       "id": "math.im3.example.9.5.024",
       "kind": "worked_example",
-      "title": "Example 5: Real-World Applications",
+      "title": "Example 5: Apply a Cosecant Function to a Distance",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-5, Example 5)"
@@ -10459,13 +11616,13 @@
         "lesson": "5",
         "exampleNumber": 5,
         "sourceLesson": "9-5",
-        "rawText": "9-5, Examples 3-5 — Graph a Cosecant Function; Graph a Cotangent Function; Apply a Reciprocal Trigonometric Function"
+        "rawText": "9-5, Examples 3-5 — Graph a Cosecant Function; Graph a Cotangent Function; Apply a Cosecant Function to a Distance"
       }
     },
     {
       "id": "math.im3.example.9.6.025",
       "kind": "worked_example",
-      "title": "Example 1: Analyze Simple Translations",
+      "title": "Example 1: Graph a Phase Shift",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-6, Example 1)"
@@ -10477,13 +11634,13 @@
         "lesson": "6",
         "exampleNumber": 1,
         "sourceLesson": "9-6",
-        "rawText": "9-6, Examples 1-2 — Graph a Phase Shift; Graph a Transformation of a Trigonometric Function"
+        "rawText": "9-6, Examples 1-2 — Graph a Phase Shift; Graph a Trigonometric Function with an Amplitude Change"
       }
     },
     {
       "id": "math.im3.example.9.6.026",
       "kind": "worked_example",
-      "title": "Example 2: Analyze Functions with Amplitude Changes",
+      "title": "Example 2: Graph a Trigonometric Function with an Amplitude Change",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-6, Example 2)"
@@ -10495,13 +11652,13 @@
         "lesson": "6",
         "exampleNumber": 2,
         "sourceLesson": "9-6",
-        "rawText": "9-6, Examples 1-2 — Graph a Phase Shift; Graph a Transformation of a Trigonometric Function"
+        "rawText": "9-6, Examples 1-2 — Graph a Phase Shift; Graph a Trigonometric Function with an Amplitude Change"
       }
     },
     {
       "id": "math.im3.example.9.6.027",
       "kind": "worked_example",
-      "title": "Example 3: Functions with Vertical Shifts",
+      "title": "Example 3: Graph a Vertical Shift",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-6, Example 3)"
@@ -10519,7 +11676,7 @@
     {
       "id": "math.im3.example.9.6.028",
       "kind": "worked_example",
-      "title": "Example 4: Real-World Modeling with Translations",
+      "title": "Example 4: Model Translations of Trigonometric Functions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-6, Example 4)"
@@ -10537,7 +11694,7 @@
     {
       "id": "math.im3.example.9.6.029",
       "kind": "worked_example",
-      "title": "Example 5: Write Equations from Graphs",
+      "title": "Example 5: Write a Trigonometric Function from a Graph",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-6, Example 5)"
@@ -10555,7 +11712,7 @@
     {
       "id": "math.im3.example.9.7.030",
       "kind": "worked_example",
-      "title": "Example 1: Evaluate Inverse Trigonometric Functions",
+      "title": "Example 1: Evaluate an Inverse Trigonometric Function",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-7, Example 1)"
@@ -10567,13 +11724,13 @@
         "lesson": "7",
         "exampleNumber": 1,
         "sourceLesson": "9-7",
-        "rawText": "9-7, Examples 1-2 — Evaluate Inverse Trigonometric Functions; Find a Trigonometric Value by Using a Calculator"
+        "rawText": "9-7, Examples 1-2 — Evaluate an Inverse Trigonometric Function; Evaluate a Composite Trigonometric Expression"
       }
     },
     {
       "id": "math.im3.example.9.7.031",
       "kind": "worked_example",
-      "title": "Example 2: Evaluate Composite Expressions",
+      "title": "Example 2: Evaluate a Composite Trigonometric Expression",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-7, Example 2)"
@@ -10585,13 +11742,13 @@
         "lesson": "7",
         "exampleNumber": 2,
         "sourceLesson": "9-7",
-        "rawText": "9-7, Examples 1-2 — Evaluate Inverse Trigonometric Functions; Find a Trigonometric Value by Using a Calculator"
+        "rawText": "9-7, Examples 1-2 — Evaluate an Inverse Trigonometric Function; Evaluate a Composite Trigonometric Expression"
       }
     },
     {
       "id": "math.im3.example.9.7.032",
       "kind": "worked_example",
-      "title": "Example 3: Solve Trigonometric Equations",
+      "title": "Example 3: Find an Angle with a Calculator",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-7, Example 3)"
@@ -10603,13 +11760,13 @@
         "lesson": "7",
         "exampleNumber": 3,
         "sourceLesson": "9-7",
-        "rawText": "9-7, Examples 3-4 — Find an Angle Measure by Using a Graphing Calculator; Use Inverse Trigonometric Functions"
+        "rawText": "9-7, Examples 3-4 — Find an Angle with a Calculator; Model with an Inverse Trigonometric Function"
       }
     },
     {
       "id": "math.im3.example.9.7.033",
       "kind": "worked_example",
-      "title": "Example 4: Real-World Applications",
+      "title": "Example 4: Model with an Inverse Trigonometric Function",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-7, Example 4)"
@@ -10621,8 +11778,35 @@
         "lesson": "7",
         "exampleNumber": 4,
         "sourceLesson": "9-7",
-        "rawText": "9-7, Examples 3-4 — Find an Angle Measure by Using a Graphing Calculator; Use Inverse Trigonometric Functions"
+        "rawText": "9-7, Examples 3-4 — Find an Angle with a Calculator; Model with an Inverse Trigonometric Function"
       }
+    },
+    {
+      "id": "math.im3.example.9.7.034",
+      "domain": "math.im3",
+      "kind": "worked_example",
+      "title": "Find all solutions of a sine equation on one turn",
+      "description": "Find all angles in the given interval. Check the period and the endpoints. A principal angle alone can omit valid solutions.",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "ra-math-advantage/apps/integrated-math-3/curriculum/lesson-9-7-revised.ts, Example 3, find all solutions on one turn",
+        "ra-math-advantage/apps/integrated-math-3/curriculum/lesson-9-7-revised.ts, Independent sine and tangent equations on two turns",
+        "ra-math-advantage/apps/integrated-math-3/curriculum/modules/module-9-lesson-7, Teacher criteria for all solutions",
+        "School AP Track/IM3 Resources/IM3 Reveal Textbook Pages/M9 Trigonometric Functions/0-0 Module Overview/0430_m09-overview_trigonometric-functions_p415.png, Printed p. 415, What Will You Learn, row 9"
+      ],
+      "metadata": {
+        "course": "im3",
+        "module": "9",
+        "lesson": "7",
+        "rawText": "### Find every solution in one turn\n\nSolve $\\sin\\theta=-1/2$ for $0^\\circ\\le\\theta<360^\\circ$.\n\nThe principal angle is $\\arcsin(-1/2)=-30^\\circ$. It lies outside the interval. Add a full turn to get $330^\\circ$.\n\nOn the unit circle, sine is the vertical coordinate. Reflect the point across the vertical axis to keep the same height. This gives $180^\\circ+30^\\circ=210^\\circ$.\n\nBoth angles have sine $-1/2$. The horizontal line $y=-1/2$ meets the circle twice. Each point occurs once in this interval. The complete set is $\\{210^\\circ,330^\\circ\\}$.",
+        "sourceLesson": "9-7"
+      },
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "The shared link to F-TF.B.7 remains a draft. This explanation supports an existing example. Check independent work separately."
+        }
+      ]
     },
     {
       "id": "math.im3.lesson.9.1",

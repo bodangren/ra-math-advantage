@@ -1,477 +1,87 @@
 {
   "edges": [
     {
-      "id": "math.alignment.im3-example-2-1-001-to-ccss-hsa-apr-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.2.1.001",
-      "targetId": "math.standard.ccss.hsa-apr-a-1",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:step-by-step-solver:polynomial-arithmetic",
-        "family-objective:step-by-step-solver:binomial-expansion",
-        "family-objective:step-by-step-solver:polynomial-division",
-        "family-objective:comprehension-quiz:polynomial-vocabulary"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-1; Aligned via problem family step-by-step-solver:polynomial-arithmetic objective; Aligned via problem family step-by-step-solver:binomial-expansion objective; Aligned via problem family step-by-step-solver:polynomial-division objective; Aligned via problem family comprehension-quiz:polynomial-vocabulary objective",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-2-1-001-to-ccss-hsa-apr-b-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.2.1.001",
-      "targetId": "math.standard.ccss.hsa-apr-b-2",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:remainder-theorem",
-        "family-objective:step-by-step-solver:factor-theorem"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:remainder-theorem objective; Aligned via problem family step-by-step-solver:factor-theorem objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-2-1-001-to-ccss-hsa-apr-b-3",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.2.1.001",
-      "targetId": "math.standard.ccss.hsa-apr-b-3",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:graphing-explorer:graph-polynomial",
-        "family-objective:graphing-explorer:polynomial-turning-points",
-        "family-objective:step-by-step-solver:factor-theorem"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family graphing-explorer:graph-polynomial objective; Aligned via problem family graphing-explorer:polynomial-turning-points objective; Aligned via problem family step-by-step-solver:factor-theorem objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
       "id": "math.alignment.im3-example-2-1-001-to-ccss-hsf-if-b-4",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.2.1.001",
       "targetId": "math.standard.ccss.hsf-if-b-4",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-1",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-2-1-001-to-ccss-hsf-if-c-7c",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.2.1.001",
-      "targetId": "math.standard.ccss.hsf-if-c-7c",
       "weight": 0.5,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-1",
-          "note": "Mapped via lesson standard"
-        },
-        "family-objective:graphing-explorer:graph-polynomial",
-        "family-objective:graphing-explorer:polynomial-end-behavior",
-        "family-objective:graphing-explorer:polynomial-turning-points"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.2.1.001"
+        }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-1; Aligned via problem family graphing-explorer:graph-polynomial objective; Aligned via problem family graphing-explorer:polynomial-end-behavior objective; Aligned via problem family graphing-explorer:polynomial-turning-points objective",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-2-1-002-to-ccss-hsf-if-c-7a",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.2.1.002",
+      "targetId": "math.standard.ccss.hsf-if-c-7a",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.2.1.002"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-2-1-002-to-ccss-hsf-if-b-5",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.2.1.002",
+      "targetId": "math.standard.ccss.hsf-if-b-5",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.2.1.002"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
       "metadata": {
         "isPrimary": false,
         "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-2-1-002-to-ccss-hsa-apr-a-1",
+      "id": "math.alignment.im3-example-2-1-003-to-ccss-hsa-sse-a-1a",
       "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.2.1.002",
-      "targetId": "math.standard.ccss.hsa-apr-a-1",
+      "sourceId": "math.im3.example.2.1.003",
+      "targetId": "math.standard.ccss.hsa-sse-a-1a",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:step-by-step-solver:polynomial-arithmetic",
-        "family-objective:step-by-step-solver:binomial-expansion",
-        "family-objective:step-by-step-solver:polynomial-division",
-        "family-objective:comprehension-quiz:polynomial-vocabulary"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-1; Aligned via problem family step-by-step-solver:polynomial-arithmetic objective; Aligned via problem family step-by-step-solver:binomial-expansion objective; Aligned via problem family step-by-step-solver:polynomial-division objective; Aligned via problem family comprehension-quiz:polynomial-vocabulary objective",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-2-1-002-to-ccss-hsa-apr-b-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.2.1.002",
-      "targetId": "math.standard.ccss.hsa-apr-b-2",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:remainder-theorem",
-        "family-objective:step-by-step-solver:factor-theorem"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:remainder-theorem objective; Aligned via problem family step-by-step-solver:factor-theorem objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-2-1-002-to-ccss-hsa-apr-b-3",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.2.1.002",
-      "targetId": "math.standard.ccss.hsa-apr-b-3",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:graphing-explorer:graph-polynomial",
-        "family-objective:graphing-explorer:polynomial-turning-points",
-        "family-objective:step-by-step-solver:factor-theorem"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family graphing-explorer:graph-polynomial objective; Aligned via problem family graphing-explorer:polynomial-turning-points objective; Aligned via problem family step-by-step-solver:factor-theorem objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-2-1-002-to-ccss-hsf-if-b-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.2.1.002",
-      "targetId": "math.standard.ccss.hsf-if-b-4",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.2.1.003"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-1",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-2-1-002-to-ccss-hsf-if-c-7c",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.2.1.002",
-      "targetId": "math.standard.ccss.hsf-if-c-7c",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-1",
-          "note": "Mapped via lesson standard"
-        },
-        "family-objective:graphing-explorer:graph-polynomial",
-        "family-objective:graphing-explorer:polynomial-end-behavior",
-        "family-objective:graphing-explorer:polynomial-turning-points"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-1; Aligned via problem family graphing-explorer:graph-polynomial objective; Aligned via problem family graphing-explorer:polynomial-end-behavior objective; Aligned via problem family graphing-explorer:polynomial-turning-points objective",
-      "metadata": {
-        "isPrimary": false,
         "course": "im3"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-2-1-003-to-ccss-hsa-apr-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.2.1.003",
-      "targetId": "math.standard.ccss.hsa-apr-a-1",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:step-by-step-solver:polynomial-arithmetic",
-        "family-objective:step-by-step-solver:binomial-expansion",
-        "family-objective:step-by-step-solver:polynomial-division",
-        "family-objective:comprehension-quiz:polynomial-vocabulary"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-1; Aligned via problem family step-by-step-solver:polynomial-arithmetic objective; Aligned via problem family step-by-step-solver:binomial-expansion objective; Aligned via problem family step-by-step-solver:polynomial-division objective; Aligned via problem family comprehension-quiz:polynomial-vocabulary objective",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-2-1-003-to-ccss-hsa-apr-b-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.2.1.003",
-      "targetId": "math.standard.ccss.hsa-apr-b-2",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:remainder-theorem",
-        "family-objective:step-by-step-solver:factor-theorem"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:remainder-theorem objective; Aligned via problem family step-by-step-solver:factor-theorem objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-2-1-003-to-ccss-hsa-apr-b-3",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.2.1.003",
-      "targetId": "math.standard.ccss.hsa-apr-b-3",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:graphing-explorer:graph-polynomial",
-        "family-objective:graphing-explorer:polynomial-turning-points",
-        "family-objective:step-by-step-solver:factor-theorem"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family graphing-explorer:graph-polynomial objective; Aligned via problem family graphing-explorer:polynomial-turning-points objective; Aligned via problem family step-by-step-solver:factor-theorem objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-2-1-003-to-ccss-hsf-if-b-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.2.1.003",
-      "targetId": "math.standard.ccss.hsf-if-b-4",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-1",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-2-1-003-to-ccss-hsf-if-c-7c",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.2.1.003",
-      "targetId": "math.standard.ccss.hsf-if-c-7c",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-1",
-          "note": "Mapped via lesson standard"
-        },
-        "family-objective:graphing-explorer:graph-polynomial",
-        "family-objective:graphing-explorer:polynomial-end-behavior",
-        "family-objective:graphing-explorer:polynomial-turning-points"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-1; Aligned via problem family graphing-explorer:graph-polynomial objective; Aligned via problem family graphing-explorer:polynomial-end-behavior objective; Aligned via problem family graphing-explorer:polynomial-turning-points objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-2-1-004-to-ccss-hsa-apr-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.2.1.004",
-      "targetId": "math.standard.ccss.hsa-apr-a-1",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:step-by-step-solver:polynomial-arithmetic",
-        "family-objective:step-by-step-solver:binomial-expansion",
-        "family-objective:step-by-step-solver:polynomial-division",
-        "family-objective:comprehension-quiz:polynomial-vocabulary"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-1; Aligned via problem family step-by-step-solver:polynomial-arithmetic objective; Aligned via problem family step-by-step-solver:binomial-expansion objective; Aligned via problem family step-by-step-solver:polynomial-division objective; Aligned via problem family comprehension-quiz:polynomial-vocabulary objective",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-2-1-004-to-ccss-hsa-apr-b-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.2.1.004",
-      "targetId": "math.standard.ccss.hsa-apr-b-2",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:remainder-theorem",
-        "family-objective:step-by-step-solver:factor-theorem"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:remainder-theorem objective; Aligned via problem family step-by-step-solver:factor-theorem objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-2-1-004-to-ccss-hsa-apr-b-3",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.2.1.004",
-      "targetId": "math.standard.ccss.hsa-apr-b-3",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:graphing-explorer:graph-polynomial",
-        "family-objective:graphing-explorer:polynomial-turning-points",
-        "family-objective:step-by-step-solver:factor-theorem"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family graphing-explorer:graph-polynomial objective; Aligned via problem family graphing-explorer:polynomial-turning-points objective; Aligned via problem family step-by-step-solver:factor-theorem objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-2-1-004-to-ccss-hsf-if-b-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.2.1.004",
-      "targetId": "math.standard.ccss.hsf-if-b-4",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-1",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
       }
     },
     {
@@ -480,98 +90,61 @@
       "sourceId": "math.im3.example.2.1.004",
       "targetId": "math.standard.ccss.hsf-if-c-7c",
       "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.2.1.004"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-2-1-004-to-ccss-hsf-if-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.2.1.004",
+      "targetId": "math.standard.ccss.hsf-if-a-2",
+      "weight": 0.5,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-1",
-          "note": "Mapped via lesson standard"
-        },
-        "family-objective:graphing-explorer:graph-polynomial",
-        "family-objective:graphing-explorer:polynomial-end-behavior",
-        "family-objective:graphing-explorer:polynomial-turning-points"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.2.1.004"
+        }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-1; Aligned via problem family graphing-explorer:graph-polynomial objective; Aligned via problem family graphing-explorer:polynomial-end-behavior objective; Aligned via problem family graphing-explorer:polynomial-turning-points objective",
       "metadata": {
         "isPrimary": false,
         "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-2-1-005-to-ccss-hsa-apr-a-1",
+      "id": "math.alignment.im3-example-2-1-004-to-ccss-hsf-if-b-5",
       "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.2.1.005",
-      "targetId": "math.standard.ccss.hsa-apr-a-1",
-      "weight": 0.75,
+      "sourceId": "math.im3.example.2.1.004",
+      "targetId": "math.standard.ccss.hsf-if-b-5",
+      "weight": 0.5,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:step-by-step-solver:polynomial-arithmetic",
-        "family-objective:step-by-step-solver:binomial-expansion",
-        "family-objective:step-by-step-solver:polynomial-division",
-        "family-objective:comprehension-quiz:polynomial-vocabulary"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.2.1.004"
+        }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-1; Aligned via problem family step-by-step-solver:polynomial-arithmetic objective; Aligned via problem family step-by-step-solver:binomial-expansion objective; Aligned via problem family step-by-step-solver:polynomial-division objective; Aligned via problem family comprehension-quiz:polynomial-vocabulary objective",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-2-1-005-to-ccss-hsa-apr-b-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.2.1.005",
-      "targetId": "math.standard.ccss.hsa-apr-b-2",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:remainder-theorem",
-        "family-objective:step-by-step-solver:factor-theorem"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:remainder-theorem objective; Aligned via problem family step-by-step-solver:factor-theorem objective",
       "metadata": {
         "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-2-1-005-to-ccss-hsa-apr-b-3",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.2.1.005",
-      "targetId": "math.standard.ccss.hsa-apr-b-3",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:graphing-explorer:graph-polynomial",
-        "family-objective:graphing-explorer:polynomial-turning-points",
-        "family-objective:step-by-step-solver:factor-theorem"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family graphing-explorer:graph-polynomial objective; Aligned via problem family graphing-explorer:polynomial-turning-points objective; Aligned via problem family step-by-step-solver:factor-theorem objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -583,145 +156,37 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.2.1.005"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-1",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-2-1-005-to-ccss-hsf-if-c-7c",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.2.1.005",
-      "targetId": "math.standard.ccss.hsf-if-c-7c",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-1",
-          "note": "Mapped via lesson standard"
-        },
-        "family-objective:graphing-explorer:graph-polynomial",
-        "family-objective:graphing-explorer:polynomial-end-behavior",
-        "family-objective:graphing-explorer:polynomial-turning-points"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-1; Aligned via problem family graphing-explorer:graph-polynomial objective; Aligned via problem family graphing-explorer:polynomial-end-behavior objective; Aligned via problem family graphing-explorer:polynomial-turning-points objective",
-      "metadata": {
-        "isPrimary": false,
         "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-2-1-006-to-ccss-hsa-apr-a-1",
+      "id": "math.alignment.im3-example-2-1-006-to-ccss-hsf-if-c-9",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.2.1.006",
-      "targetId": "math.standard.ccss.hsa-apr-a-1",
+      "targetId": "math.standard.ccss.hsf-if-c-9",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:step-by-step-solver:polynomial-arithmetic",
-        "family-objective:step-by-step-solver:binomial-expansion",
-        "family-objective:step-by-step-solver:polynomial-division",
-        "family-objective:comprehension-quiz:polynomial-vocabulary"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-1; Aligned via problem family step-by-step-solver:polynomial-arithmetic objective; Aligned via problem family step-by-step-solver:binomial-expansion objective; Aligned via problem family step-by-step-solver:polynomial-division objective; Aligned via problem family comprehension-quiz:polynomial-vocabulary objective",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-2-1-006-to-ccss-hsa-apr-b-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.2.1.006",
-      "targetId": "math.standard.ccss.hsa-apr-b-2",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:remainder-theorem",
-        "family-objective:step-by-step-solver:factor-theorem"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:remainder-theorem objective; Aligned via problem family step-by-step-solver:factor-theorem objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-2-1-006-to-ccss-hsa-apr-b-3",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.2.1.006",
-      "targetId": "math.standard.ccss.hsa-apr-b-3",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:graphing-explorer:graph-polynomial",
-        "family-objective:graphing-explorer:polynomial-turning-points",
-        "family-objective:step-by-step-solver:factor-theorem"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family graphing-explorer:graph-polynomial objective; Aligned via problem family graphing-explorer:polynomial-turning-points objective; Aligned via problem family step-by-step-solver:factor-theorem objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-2-1-006-to-ccss-hsf-if-b-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.2.1.006",
-      "targetId": "math.standard.ccss.hsf-if-b-4",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.2.1.006"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-1",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -730,21 +195,16 @@
       "sourceId": "math.im3.example.2.1.006",
       "targetId": "math.standard.ccss.hsf-if-c-7c",
       "weight": 0.5,
-      "confidence": "high",
+      "confidence": "medium",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-1",
-          "note": "Mapped via lesson standard"
-        },
-        "family-objective:graphing-explorer:graph-polynomial",
-        "family-objective:graphing-explorer:polynomial-end-behavior",
-        "family-objective:graphing-explorer:polynomial-turning-points"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.2.1.006"
+        }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-1; Aligned via problem family graphing-explorer:graph-polynomial objective; Aligned via problem family graphing-explorer:polynomial-end-behavior objective; Aligned via problem family graphing-explorer:polynomial-turning-points objective",
       "metadata": {
         "isPrimary": false,
         "course": "im3"
@@ -759,20 +219,16 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.2.2.007"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-2",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -784,20 +240,58 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.2.2.008"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-2",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-2-2-008-to-ccss-hsf-if-b-5",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.2.2.008",
+      "targetId": "math.standard.ccss.hsf-if-b-5",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.2.2.008"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-2-2-008-to-ccss-hsf-if-c-7c",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.2.2.008",
+      "targetId": "math.standard.ccss.hsf-if-c-7c",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.2.2.008"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
       }
     },
     {
@@ -809,20 +303,16 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-3",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.2.3.009"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-3",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -834,20 +324,16 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-3",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.2.3.010"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-3",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -859,20 +345,16 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-3",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.2.3.011"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-3",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -884,220 +366,331 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-3",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.2.3.012"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-3",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-2-4-013-to-ccss-hsa-apr-a-1",
+      "id": "math.alignment.im3-example-2-4-013-to-ccss-hsa-apr-d-6",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.2.4.013",
-      "targetId": "math.standard.ccss.hsa-apr-a-1",
+      "targetId": "math.standard.ccss.hsa-apr-d-6",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.2.4.013"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-4",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-2-4-014-to-ccss-hsa-apr-a-1",
+      "id": "math.alignment.im3-example-2-4-014-to-ccss-hsa-apr-d-6",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.2.4.014",
-      "targetId": "math.standard.ccss.hsa-apr-a-1",
+      "targetId": "math.standard.ccss.hsa-apr-d-6",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.2.4.014"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-4",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-2-4-015-to-ccss-hsa-apr-a-1",
+      "id": "math.alignment.im3-example-2-4-015-to-ccss-hsa-apr-d-6",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.2.4.015",
-      "targetId": "math.standard.ccss.hsa-apr-a-1",
+      "targetId": "math.standard.ccss.hsa-apr-d-6",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.2.4.015"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-4",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-2-4-016-to-ccss-hsa-apr-a-1",
+      "id": "math.alignment.im3-example-2-4-016-to-ccss-hsa-apr-d-6",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.2.4.016",
-      "targetId": "math.standard.ccss.hsa-apr-a-1",
+      "targetId": "math.standard.ccss.hsa-apr-d-6",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.2.4.016"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-4",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-2-4-017-to-ccss-hsa-apr-a-1",
+      "id": "math.alignment.im3-example-2-4-017-to-ccss-hsa-apr-d-6",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.2.4.017",
-      "targetId": "math.standard.ccss.hsa-apr-a-1",
+      "targetId": "math.standard.ccss.hsa-apr-d-6",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.2.4.017"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-4",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-2-5-018-to-ccss-hsa-apr-a-1",
+      "id": "math.alignment.im3-example-2-5-018-to-ccss-hsa-apr-c-5",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.2.5.018",
-      "targetId": "math.standard.ccss.hsa-apr-a-1",
+      "targetId": "math.standard.ccss.hsa-apr-c-5",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-5",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.2.5.018"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-5",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-2-5-019-to-ccss-hsa-apr-a-1",
+      "id": "math.alignment.im3-example-2-5-019-to-ccss-hsa-apr-c-5",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.2.5.019",
-      "targetId": "math.standard.ccss.hsa-apr-a-1",
+      "targetId": "math.standard.ccss.hsa-apr-c-5",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-5",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.2.5.019"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-5",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-2-5-020-to-ccss-hsa-apr-a-1",
+      "id": "math.alignment.im3-example-2-5-019-to-ccss-s-cp-b-9",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.2.5.019",
+      "targetId": "math.standard.ccss.s-cp-b-9",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.2.5.019"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-2-5-020-to-ccss-hsa-apr-c-5",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.2.5.020",
+      "targetId": "math.standard.ccss.hsa-apr-c-5",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.2.5.020"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-2-2-001-to-ccss-hsf-if-b-4",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.2.2.001",
+      "targetId": "math.standard.ccss.hsf-if-b-4",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.2.2.001"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-2-2-004-to-ccss-hss-id-b-6a",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.2.2.004",
+      "targetId": "math.standard.ccss.hss-id-b-6a",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.2.2.004"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-2-2-005-to-ccss-hsf-if-b-6",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.2.2.005",
+      "targetId": "math.standard.ccss.hsf-if-b-6",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.2.2.005"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-2-3-001-to-ccss-hsa-sse-a-1a",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.2.3.001",
+      "targetId": "math.standard.ccss.hsa-sse-a-1a",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.2.3.001"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-2-3-007-to-ccss-hsa-apr-a-1",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.2.3.007",
       "targetId": "math.standard.ccss.hsa-apr-a-1",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-5",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.2.3.007"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-5",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-2-3-007-to-ccss-hsf-bf-a-1a",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.2.3.007",
+      "targetId": "math.standard.ccss.hsf-bf-a-1a",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.2.3.007"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
       }
     },
     {
@@ -1860,6 +1453,86 @@
       "metadata": {
         "module": "2",
         "lesson": "5"
+      }
+    },
+    {
+      "id": "math.im3.edge.2.2.001.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.2.2.001",
+      "targetId": "math.im3.lesson.2.2",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "2",
+        "lesson": "2"
+      }
+    },
+    {
+      "id": "math.im3.edge.2.2.004.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.2.2.004",
+      "targetId": "math.im3.lesson.2.2",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "2",
+        "lesson": "2"
+      }
+    },
+    {
+      "id": "math.im3.edge.2.2.005.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.2.2.005",
+      "targetId": "math.im3.lesson.2.2",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "2",
+        "lesson": "2"
+      }
+    },
+    {
+      "id": "math.im3.edge.2.3.001.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.2.3.001",
+      "targetId": "math.im3.lesson.2.3",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "2",
+        "lesson": "3"
+      }
+    },
+    {
+      "id": "math.im3.edge.2.3.007.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.2.3.007",
+      "targetId": "math.im3.lesson.2.3",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "2",
+        "lesson": "3"
       }
     },
     {
@@ -2730,6 +2403,86 @@
       "metadata": {
         "module": "2",
         "lesson": "5"
+      }
+    },
+    {
+      "id": "math.im3.edge.2.2.001.contains",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.2.2",
+      "targetId": "math.im3.example.2.2.001",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "2",
+        "lesson": "2"
+      }
+    },
+    {
+      "id": "math.im3.edge.2.2.004.contains",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.2.2",
+      "targetId": "math.im3.example.2.2.004",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "2",
+        "lesson": "2"
+      }
+    },
+    {
+      "id": "math.im3.edge.2.2.005.contains",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.2.2",
+      "targetId": "math.im3.example.2.2.005",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "2",
+        "lesson": "2"
+      }
+    },
+    {
+      "id": "math.im3.edge.2.3.001.contains",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.2.3",
+      "targetId": "math.im3.example.2.3.001",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "2",
+        "lesson": "3"
+      }
+    },
+    {
+      "id": "math.im3.edge.2.3.007.contains",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.2.3",
+      "targetId": "math.im3.example.2.3.007",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "2",
+        "lesson": "3"
       }
     },
     {

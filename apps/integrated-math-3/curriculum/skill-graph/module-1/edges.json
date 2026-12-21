@@ -1671,13 +1671,18 @@
       "id": "math.im3.edge.m1.086",
       "type": "appears_in_context",
       "sourceId": "math.im3.example.1.1.001",
-      "targetId": "math.im3.lesson.1",
-      "weight": 0.9,
+      "targetId": "math.im3.lesson.1.1",
+      "weight": 1,
       "confidence": "high",
       "reviewStatus": "draft",
       "metadata": {
         "course": "im3",
-        "module": "1"
+        "module": "1",
+        "originalSourceId": "math.im3.example.1.1.001",
+        "originalTargetId": "math.im3.lesson.1",
+        "endpointNormalization": "t5-review-remediation",
+        "originalWeight": 0.9,
+        "weightNormalization": "t5-review-remediation"
       },
       "rationale": "Example appears in lesson 1",
       "sourceRefs": [
@@ -1688,13 +1693,18 @@
       "id": "math.im3.edge.m1.087",
       "type": "appears_in_context",
       "sourceId": "math.im3.example.1.1.002",
-      "targetId": "math.im3.lesson.1",
-      "weight": 0.9,
+      "targetId": "math.im3.lesson.1.1",
+      "weight": 1,
       "confidence": "high",
       "reviewStatus": "draft",
       "metadata": {
         "course": "im3",
-        "module": "1"
+        "module": "1",
+        "originalSourceId": "math.im3.example.1.1.002",
+        "originalTargetId": "math.im3.lesson.1",
+        "endpointNormalization": "t5-review-remediation",
+        "originalWeight": 0.9,
+        "weightNormalization": "t5-review-remediation"
       },
       "rationale": "Example appears in lesson 1",
       "sourceRefs": [
@@ -1705,13 +1715,18 @@
       "id": "math.im3.edge.m1.088",
       "type": "appears_in_context",
       "sourceId": "math.im3.example.1.1.003",
-      "targetId": "math.im3.lesson.1",
-      "weight": 0.9,
+      "targetId": "math.im3.lesson.1.1",
+      "weight": 1,
       "confidence": "high",
       "reviewStatus": "draft",
       "metadata": {
         "course": "im3",
-        "module": "1"
+        "module": "1",
+        "originalSourceId": "math.im3.example.1.1.003",
+        "originalTargetId": "math.im3.lesson.1",
+        "endpointNormalization": "t5-review-remediation",
+        "originalWeight": 0.9,
+        "weightNormalization": "t5-review-remediation"
       },
       "rationale": "Example appears in lesson 1",
       "sourceRefs": [
@@ -1722,13 +1737,18 @@
       "id": "math.im3.edge.m1.089",
       "type": "appears_in_context",
       "sourceId": "math.im3.example.1.1.004",
-      "targetId": "math.im3.lesson.1",
-      "weight": 0.9,
+      "targetId": "math.im3.lesson.1.1",
+      "weight": 1,
       "confidence": "high",
       "reviewStatus": "draft",
       "metadata": {
         "course": "im3",
-        "module": "1"
+        "module": "1",
+        "originalSourceId": "math.im3.example.1.1.004",
+        "originalTargetId": "math.im3.lesson.1",
+        "endpointNormalization": "t5-review-remediation",
+        "originalWeight": 0.9,
+        "weightNormalization": "t5-review-remediation"
       },
       "rationale": "Example appears in lesson 1",
       "sourceRefs": [
@@ -1739,13 +1759,18 @@
       "id": "math.im3.edge.m1.090",
       "type": "appears_in_context",
       "sourceId": "math.im3.example.1.1.005",
-      "targetId": "math.im3.lesson.1",
-      "weight": 0.9,
+      "targetId": "math.im3.lesson.1.1",
+      "weight": 1,
       "confidence": "high",
       "reviewStatus": "draft",
       "metadata": {
         "course": "im3",
-        "module": "1"
+        "module": "1",
+        "originalSourceId": "math.im3.example.1.1.005",
+        "originalTargetId": "math.im3.lesson.1",
+        "endpointNormalization": "t5-review-remediation",
+        "originalWeight": 0.9,
+        "weightNormalization": "t5-review-remediation"
       },
       "rationale": "Example appears in lesson 1",
       "sourceRefs": [
@@ -1756,13 +1781,18 @@
       "id": "math.im3.edge.m1.091",
       "type": "appears_in_context",
       "sourceId": "math.im3.example.1.1.006",
-      "targetId": "math.im3.lesson.1",
-      "weight": 0.9,
+      "targetId": "math.im3.lesson.1.1",
+      "weight": 1,
       "confidence": "high",
       "reviewStatus": "draft",
       "metadata": {
         "course": "im3",
-        "module": "1"
+        "module": "1",
+        "originalSourceId": "math.im3.example.1.1.006",
+        "originalTargetId": "math.im3.lesson.1",
+        "endpointNormalization": "t5-review-remediation",
+        "originalWeight": 0.9,
+        "weightNormalization": "t5-review-remediation"
       },
       "rationale": "Example appears in lesson 1",
       "sourceRefs": [
@@ -1773,13 +1803,18 @@
       "id": "math.im3.edge.m1.092",
       "type": "appears_in_context",
       "sourceId": "math.im3.example.1.2.007",
-      "targetId": "math.im3.lesson.2",
-      "weight": 0.9,
+      "targetId": "math.im3.lesson.1.2",
+      "weight": 1,
       "confidence": "high",
       "reviewStatus": "draft",
       "metadata": {
         "course": "im3",
-        "module": "1"
+        "module": "1",
+        "originalSourceId": "math.im3.example.1.2.007",
+        "originalTargetId": "math.im3.lesson.2",
+        "endpointNormalization": "t5-review-remediation",
+        "originalWeight": 0.9,
+        "weightNormalization": "t5-review-remediation"
       },
       "rationale": "Example appears in lesson 2",
       "sourceRefs": [
@@ -1790,13 +1825,18 @@
       "id": "math.im3.edge.m1.093",
       "type": "appears_in_context",
       "sourceId": "math.im3.example.1.2.008",
-      "targetId": "math.im3.lesson.2",
-      "weight": 0.9,
+      "targetId": "math.im3.lesson.1.2",
+      "weight": 1,
       "confidence": "high",
       "reviewStatus": "draft",
       "metadata": {
         "course": "im3",
-        "module": "1"
+        "module": "1",
+        "originalSourceId": "math.im3.example.1.2.008",
+        "originalTargetId": "math.im3.lesson.2",
+        "endpointNormalization": "t5-review-remediation",
+        "originalWeight": 0.9,
+        "weightNormalization": "t5-review-remediation"
       },
       "rationale": "Example appears in lesson 2",
       "sourceRefs": [
@@ -1807,13 +1847,18 @@
       "id": "math.im3.edge.m1.094",
       "type": "appears_in_context",
       "sourceId": "math.im3.example.1.2.009",
-      "targetId": "math.im3.lesson.2",
-      "weight": 0.9,
+      "targetId": "math.im3.lesson.1.2",
+      "weight": 1,
       "confidence": "high",
       "reviewStatus": "draft",
       "metadata": {
         "course": "im3",
-        "module": "1"
+        "module": "1",
+        "originalSourceId": "math.im3.example.1.2.009",
+        "originalTargetId": "math.im3.lesson.2",
+        "endpointNormalization": "t5-review-remediation",
+        "originalWeight": 0.9,
+        "weightNormalization": "t5-review-remediation"
       },
       "rationale": "Example appears in lesson 2",
       "sourceRefs": [
@@ -1824,13 +1869,18 @@
       "id": "math.im3.edge.m1.095",
       "type": "appears_in_context",
       "sourceId": "math.im3.example.1.2.010",
-      "targetId": "math.im3.lesson.2",
-      "weight": 0.9,
+      "targetId": "math.im3.lesson.1.2",
+      "weight": 1,
       "confidence": "high",
       "reviewStatus": "draft",
       "metadata": {
         "course": "im3",
-        "module": "1"
+        "module": "1",
+        "originalSourceId": "math.im3.example.1.2.010",
+        "originalTargetId": "math.im3.lesson.2",
+        "endpointNormalization": "t5-review-remediation",
+        "originalWeight": 0.9,
+        "weightNormalization": "t5-review-remediation"
       },
       "rationale": "Example appears in lesson 2",
       "sourceRefs": [
@@ -1841,13 +1891,18 @@
       "id": "math.im3.edge.m1.096",
       "type": "appears_in_context",
       "sourceId": "math.im3.example.1.2.011",
-      "targetId": "math.im3.lesson.2",
-      "weight": 0.9,
+      "targetId": "math.im3.lesson.1.2",
+      "weight": 1,
       "confidence": "high",
       "reviewStatus": "draft",
       "metadata": {
         "course": "im3",
-        "module": "1"
+        "module": "1",
+        "originalSourceId": "math.im3.example.1.2.011",
+        "originalTargetId": "math.im3.lesson.2",
+        "endpointNormalization": "t5-review-remediation",
+        "originalWeight": 0.9,
+        "weightNormalization": "t5-review-remediation"
       },
       "rationale": "Example appears in lesson 2",
       "sourceRefs": [
@@ -1858,13 +1913,18 @@
       "id": "math.im3.edge.m1.097",
       "type": "appears_in_context",
       "sourceId": "math.im3.example.1.3.012",
-      "targetId": "math.im3.lesson.3",
-      "weight": 0.9,
+      "targetId": "math.im3.lesson.1.3",
+      "weight": 1,
       "confidence": "high",
       "reviewStatus": "draft",
       "metadata": {
         "course": "im3",
-        "module": "1"
+        "module": "1",
+        "originalSourceId": "math.im3.example.1.3.012",
+        "originalTargetId": "math.im3.lesson.3",
+        "endpointNormalization": "t5-review-remediation",
+        "originalWeight": 0.9,
+        "weightNormalization": "t5-review-remediation"
       },
       "rationale": "Example appears in lesson 3",
       "sourceRefs": [
@@ -1875,13 +1935,18 @@
       "id": "math.im3.edge.m1.098",
       "type": "appears_in_context",
       "sourceId": "math.im3.example.1.3.013",
-      "targetId": "math.im3.lesson.3",
-      "weight": 0.9,
+      "targetId": "math.im3.lesson.1.3",
+      "weight": 1,
       "confidence": "high",
       "reviewStatus": "draft",
       "metadata": {
         "course": "im3",
-        "module": "1"
+        "module": "1",
+        "originalSourceId": "math.im3.example.1.3.013",
+        "originalTargetId": "math.im3.lesson.3",
+        "endpointNormalization": "t5-review-remediation",
+        "originalWeight": 0.9,
+        "weightNormalization": "t5-review-remediation"
       },
       "rationale": "Example appears in lesson 3",
       "sourceRefs": [
@@ -1892,13 +1957,18 @@
       "id": "math.im3.edge.m1.099",
       "type": "appears_in_context",
       "sourceId": "math.im3.example.1.3.014",
-      "targetId": "math.im3.lesson.3",
-      "weight": 0.9,
+      "targetId": "math.im3.lesson.1.3",
+      "weight": 1,
       "confidence": "high",
       "reviewStatus": "draft",
       "metadata": {
         "course": "im3",
-        "module": "1"
+        "module": "1",
+        "originalSourceId": "math.im3.example.1.3.014",
+        "originalTargetId": "math.im3.lesson.3",
+        "endpointNormalization": "t5-review-remediation",
+        "originalWeight": 0.9,
+        "weightNormalization": "t5-review-remediation"
       },
       "rationale": "Example appears in lesson 3",
       "sourceRefs": [
@@ -1909,13 +1979,18 @@
       "id": "math.im3.edge.m1.100",
       "type": "appears_in_context",
       "sourceId": "math.im3.example.1.3.015",
-      "targetId": "math.im3.lesson.3",
-      "weight": 0.9,
+      "targetId": "math.im3.lesson.1.3",
+      "weight": 1,
       "confidence": "high",
       "reviewStatus": "draft",
       "metadata": {
         "course": "im3",
-        "module": "1"
+        "module": "1",
+        "originalSourceId": "math.im3.example.1.3.015",
+        "originalTargetId": "math.im3.lesson.3",
+        "endpointNormalization": "t5-review-remediation",
+        "originalWeight": 0.9,
+        "weightNormalization": "t5-review-remediation"
       },
       "rationale": "Example appears in lesson 3",
       "sourceRefs": [
@@ -1926,13 +2001,18 @@
       "id": "math.im3.edge.m1.101",
       "type": "appears_in_context",
       "sourceId": "math.im3.example.1.3.016",
-      "targetId": "math.im3.lesson.3",
-      "weight": 0.9,
+      "targetId": "math.im3.lesson.1.3",
+      "weight": 1,
       "confidence": "high",
       "reviewStatus": "draft",
       "metadata": {
         "course": "im3",
-        "module": "1"
+        "module": "1",
+        "originalSourceId": "math.im3.example.1.3.016",
+        "originalTargetId": "math.im3.lesson.3",
+        "endpointNormalization": "t5-review-remediation",
+        "originalWeight": 0.9,
+        "weightNormalization": "t5-review-remediation"
       },
       "rationale": "Example appears in lesson 3",
       "sourceRefs": [
@@ -1943,13 +2023,18 @@
       "id": "math.im3.edge.m1.102",
       "type": "appears_in_context",
       "sourceId": "math.im3.example.1.3.017",
-      "targetId": "math.im3.lesson.3",
-      "weight": 0.9,
+      "targetId": "math.im3.lesson.1.3",
+      "weight": 1,
       "confidence": "high",
       "reviewStatus": "draft",
       "metadata": {
         "course": "im3",
-        "module": "1"
+        "module": "1",
+        "originalSourceId": "math.im3.example.1.3.017",
+        "originalTargetId": "math.im3.lesson.3",
+        "endpointNormalization": "t5-review-remediation",
+        "originalWeight": 0.9,
+        "weightNormalization": "t5-review-remediation"
       },
       "rationale": "Example appears in lesson 3",
       "sourceRefs": [
@@ -1960,13 +2045,18 @@
       "id": "math.im3.edge.m1.103",
       "type": "appears_in_context",
       "sourceId": "math.im3.example.1.3.018",
-      "targetId": "math.im3.lesson.3",
-      "weight": 0.9,
+      "targetId": "math.im3.lesson.1.3",
+      "weight": 1,
       "confidence": "high",
       "reviewStatus": "draft",
       "metadata": {
         "course": "im3",
-        "module": "1"
+        "module": "1",
+        "originalSourceId": "math.im3.example.1.3.018",
+        "originalTargetId": "math.im3.lesson.3",
+        "endpointNormalization": "t5-review-remediation",
+        "originalWeight": 0.9,
+        "weightNormalization": "t5-review-remediation"
       },
       "rationale": "Example appears in lesson 3",
       "sourceRefs": [
@@ -1977,13 +2067,18 @@
       "id": "math.im3.edge.m1.104",
       "type": "appears_in_context",
       "sourceId": "math.im3.example.1.4.019",
-      "targetId": "math.im3.lesson.4",
-      "weight": 0.9,
+      "targetId": "math.im3.lesson.1.4",
+      "weight": 1,
       "confidence": "high",
       "reviewStatus": "draft",
       "metadata": {
         "course": "im3",
-        "module": "1"
+        "module": "1",
+        "originalSourceId": "math.im3.example.1.4.019",
+        "originalTargetId": "math.im3.lesson.4",
+        "endpointNormalization": "t5-review-remediation",
+        "originalWeight": 0.9,
+        "weightNormalization": "t5-review-remediation"
       },
       "rationale": "Example appears in lesson 4",
       "sourceRefs": [
@@ -1994,17 +2089,598 @@
       "id": "math.im3.edge.m1.105",
       "type": "appears_in_context",
       "sourceId": "math.im3.example.1.4.020",
-      "targetId": "math.im3.lesson.4",
-      "weight": 0.9,
+      "targetId": "math.im3.lesson.1.4",
+      "weight": 1,
       "confidence": "high",
       "reviewStatus": "draft",
       "metadata": {
         "course": "im3",
-        "module": "1"
+        "module": "1",
+        "originalSourceId": "math.im3.example.1.4.020",
+        "originalTargetId": "math.im3.lesson.4",
+        "endpointNormalization": "t5-review-remediation",
+        "originalWeight": 0.9,
+        "weightNormalization": "t5-review-remediation"
       },
       "rationale": "Example appears in lesson 4",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-4, Example 2)"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.4.021.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.4.021",
+      "targetId": "math.im3.lesson.1.4",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "4"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-4, Example 3)",
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=28"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.4.022.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.4.022",
+      "targetId": "math.im3.lesson.1.4",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "4"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-4, Example 4)",
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=29"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.4.023.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.4.023",
+      "targetId": "math.im3.lesson.1.4",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "4"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-4, Example 5)",
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=30"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.4.024.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.4.024",
+      "targetId": "math.im3.lesson.1.4",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "4"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-4, Example 6)",
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=30"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.4.025.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.4.025",
+      "targetId": "math.im3.lesson.1.4",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "4"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-4, Example 7)",
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=30"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.5.026.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.5.026",
+      "targetId": "math.im3.lesson.1.5",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "5"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-5, Example 1)",
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=33"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.5.027.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.5.027",
+      "targetId": "math.im3.lesson.1.5",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "5"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-5, Example 2)",
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=34"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.5.028.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.5.028",
+      "targetId": "math.im3.lesson.1.5",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "5"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-5, Example 3)",
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=34"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.5.029.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.5.029",
+      "targetId": "math.im3.lesson.1.5",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "5"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-5, Example 4)",
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=35"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.5.030.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.5.030",
+      "targetId": "math.im3.lesson.1.5",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "5"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-5, Example 5)",
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=35"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.5.031.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.5.031",
+      "targetId": "math.im3.lesson.1.5",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "5"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-5, Example 7)",
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=36"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.5.032.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.5.032",
+      "targetId": "math.im3.lesson.1.5",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "5"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-5, Example 8)",
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=36"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.5.033.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.5.033",
+      "targetId": "math.im3.lesson.1.5",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "5"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-5, Example 9)",
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=37"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.5.034.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.5.034",
+      "targetId": "math.im3.lesson.1.5",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "5"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-5, Example 10)",
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=37"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.5.035.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.5.035",
+      "targetId": "math.im3.lesson.1.5",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "5"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-5, Example 11)",
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=38"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.6.036.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.6.036",
+      "targetId": "math.im3.lesson.1.6",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "6"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-6, Example 1)",
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=43"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.6.037.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.6.037",
+      "targetId": "math.im3.lesson.1.6",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "6"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-6, Example 2)",
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=44"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.6.038.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.6.038",
+      "targetId": "math.im3.lesson.1.6",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "6"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-6, Example 3)",
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=44"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.6.039.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.6.039",
+      "targetId": "math.im3.lesson.1.6",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "6"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-6, Example 4)",
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=46"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.6.040.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.6.040",
+      "targetId": "math.im3.lesson.1.6",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "6"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-6, Example 5)",
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=46"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.7.041.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.7.041",
+      "targetId": "math.im3.lesson.1.7",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "7"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=51",
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-7, Example 1)"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.7.042.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.7.042",
+      "targetId": "math.im3.lesson.1.7",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "7"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=52",
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-7, Example 2)"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.7.043.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.7.043",
+      "targetId": "math.im3.lesson.1.7",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "7"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=53",
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-7, Example 3)"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.7.044.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.7.044",
+      "targetId": "math.im3.lesson.1.7",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "7"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=53",
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-7, Example 4)"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.7.045.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.7.045",
+      "targetId": "math.im3.lesson.1.7",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "7"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=54",
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-7, Example 5)"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.8.046.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.8.046",
+      "targetId": "math.im3.lesson.1.8",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "8"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-8, Example 1)",
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=57"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.8.047.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.8.047",
+      "targetId": "math.im3.lesson.1.8",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "8"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-8, Example 2)",
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=58"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.8.048.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.8.048",
+      "targetId": "math.im3.lesson.1.8",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "8"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-8, Example 3)",
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=58"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.8.049.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.8.049",
+      "targetId": "math.im3.lesson.1.8",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "8"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-8, Example 4)",
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=59"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.8.050.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.8.050",
+      "targetId": "math.im3.lesson.1.8",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "8"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-8, Example 5)",
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=60"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.8.051.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.8.051",
+      "targetId": "math.im3.lesson.1.8",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "8"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-8, Example 6)",
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=61"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.8.052.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.8.052",
+      "targetId": "math.im3.lesson.1.8",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "8"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-1-class-period-plan.md (1-8, Example 7)",
+        "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=62"
       ]
     },
     {

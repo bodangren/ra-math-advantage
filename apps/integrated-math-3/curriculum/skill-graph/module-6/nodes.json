@@ -25,7 +25,7 @@
     {
       "id": "math.im3.example.6.1.001",
       "kind": "worked_example",
-      "title": "Example 1: Write Equations in Exponential Form",
+      "title": "Example 1: Write logarithmic equations in exponential form",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-1, Example 1)"
@@ -37,13 +37,13 @@
         "lesson": "1",
         "exampleNumber": 1,
         "sourceLesson": "6-1",
-        "rawText": "6-1, Examples 1-4 — Logarithmic to Exponential Form; Exponential to Logarithmic Form; Evaluate Logarithmic Expressions; Find Inverses of Exponential Functions"
+        "rawText": "6-1, Examples 1-4 — Write logarithmic equations in exponential form; Write exponential equations in logarithmic form; Evaluate logarithmic expressions; Find an inverse of an exponential model"
       }
     },
     {
       "id": "math.im3.example.6.1.002",
       "kind": "worked_example",
-      "title": "Example 2: Write Equations in Logarithmic Form",
+      "title": "Example 2: Write exponential equations in logarithmic form",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-1, Example 2)"
@@ -55,13 +55,13 @@
         "lesson": "1",
         "exampleNumber": 2,
         "sourceLesson": "6-1",
-        "rawText": "6-1, Examples 1-4 — Logarithmic to Exponential Form; Exponential to Logarithmic Form; Evaluate Logarithmic Expressions; Find Inverses of Exponential Functions"
+        "rawText": "6-1, Examples 1-4 — Write logarithmic equations in exponential form; Write exponential equations in logarithmic form; Evaluate logarithmic expressions; Find an inverse of an exponential model"
       }
     },
     {
       "id": "math.im3.example.6.1.003",
       "kind": "worked_example",
-      "title": "Example 3: Evaluate Logarithmic Expressions",
+      "title": "Example 3: Evaluate logarithmic expressions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-1, Example 3)"
@@ -73,13 +73,13 @@
         "lesson": "1",
         "exampleNumber": 3,
         "sourceLesson": "6-1",
-        "rawText": "6-1, Examples 1-4 — Logarithmic to Exponential Form; Exponential to Logarithmic Form; Evaluate Logarithmic Expressions; Find Inverses of Exponential Functions"
+        "rawText": "6-1, Examples 1-4 — Write logarithmic equations in exponential form; Write exponential equations in logarithmic form; Evaluate logarithmic expressions; Find an inverse of an exponential model"
       }
     },
     {
       "id": "math.im3.example.6.1.004",
       "kind": "worked_example",
-      "title": "Example 4: Write Equations from Real-World Contexts",
+      "title": "Example 4: Find an inverse of an exponential model",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-1, Example 4)"
@@ -91,13 +91,13 @@
         "lesson": "1",
         "exampleNumber": 4,
         "sourceLesson": "6-1",
-        "rawText": "6-1, Examples 1-4 — Logarithmic to Exponential Form; Exponential to Logarithmic Form; Evaluate Logarithmic Expressions; Find Inverses of Exponential Functions"
+        "rawText": "6-1, Examples 1-4 — Write logarithmic equations in exponential form; Write exponential equations in logarithmic form; Evaluate logarithmic expressions; Find an inverse of an exponential model"
       }
     },
     {
       "id": "math.im3.example.6.1.005",
       "kind": "worked_example",
-      "title": "Example 5: Graph Logarithmic Functions",
+      "title": "Example 5: Graph logarithmic functions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-1, Example 5)"
@@ -109,13 +109,13 @@
         "lesson": "1",
         "exampleNumber": 5,
         "sourceLesson": "6-1",
-        "rawText": "6-1, Examples 5-8 — Graph Logarithmic Functions; Graph Transformations of Logarithmic Functions; Compare Logarithmic Functions; Write Logarithmic Functions From Graphs"
+        "rawText": "6-1, Examples 5-8 — Graph logarithmic functions; Graph transformed logarithmic functions; Compare logarithmic functions; Write logarithmic rules from graphs"
       }
     },
     {
       "id": "math.im3.example.6.1.006",
       "kind": "worked_example",
-      "title": "Example 6: Graph Transformed Logarithmic Functions",
+      "title": "Example 6: Graph transformed logarithmic functions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-1, Example 6)"
@@ -127,13 +127,13 @@
         "lesson": "1",
         "exampleNumber": 6,
         "sourceLesson": "6-1",
-        "rawText": "6-1, Examples 5-8 — Graph Logarithmic Functions; Graph Transformations of Logarithmic Functions; Compare Logarithmic Functions; Write Logarithmic Functions From Graphs"
+        "rawText": "6-1, Examples 5-8 — Graph logarithmic functions; Graph transformed logarithmic functions; Compare logarithmic functions; Write logarithmic rules from graphs"
       }
     },
     {
       "id": "math.im3.example.6.1.007",
       "kind": "worked_example",
-      "title": "Example 7: Compare Logarithmic Functions",
+      "title": "Example 7: Compare logarithmic functions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-1, Example 7)"
@@ -145,13 +145,13 @@
         "lesson": "1",
         "exampleNumber": 7,
         "sourceLesson": "6-1",
-        "rawText": "6-1, Examples 5-8 — Graph Logarithmic Functions; Graph Transformations of Logarithmic Functions; Compare Logarithmic Functions; Write Logarithmic Functions From Graphs"
+        "rawText": "6-1, Examples 5-8 — Graph logarithmic functions; Graph transformed logarithmic functions; Compare logarithmic functions; Write logarithmic rules from graphs"
       }
     },
     {
       "id": "math.im3.example.6.1.008",
       "kind": "worked_example",
-      "title": "Example 8: Identify Transformations",
+      "title": "Example 8: Write logarithmic rules from graphs",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-1, Example 8)"
@@ -163,13 +163,13 @@
         "lesson": "1",
         "exampleNumber": 8,
         "sourceLesson": "6-1",
-        "rawText": "6-1, Examples 5-8 — Graph Logarithmic Functions; Graph Transformations of Logarithmic Functions; Compare Logarithmic Functions; Write Logarithmic Functions From Graphs"
+        "rawText": "6-1, Examples 5-8 — Graph logarithmic functions; Graph transformed logarithmic functions; Compare logarithmic functions; Write logarithmic rules from graphs"
       }
     },
     {
       "id": "math.im3.example.6.2.009",
       "kind": "worked_example",
-      "title": "Example 3: Approximate Logarithms Using Known Values",
+      "title": "Example 3: Use the Product Property of Logarithms",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-2, Example 3)"
@@ -181,13 +181,13 @@
         "lesson": "2",
         "exampleNumber": 3,
         "sourceLesson": "6-2",
-        "rawText": "6-2, Examples 3-5 — Product Property of Logarithms; Quotient Property of Logarithms; Power Property of Logarithms"
+        "rawText": "6-2, Examples 3-5 — Use the Product Property of Logarithms; Use the Quotient Property of Logarithms; Use the Power Property of Logarithms"
       }
     },
     {
       "id": "math.im3.example.6.2.010",
       "kind": "worked_example",
-      "title": "Example 4: Approximate Logarithms Using Known Values",
+      "title": "Example 4: Use the Quotient Property of Logarithms",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-2, Example 4)"
@@ -199,13 +199,13 @@
         "lesson": "2",
         "exampleNumber": 4,
         "sourceLesson": "6-2",
-        "rawText": "6-2, Examples 3-5 — Product Property of Logarithms; Quotient Property of Logarithms; Power Property of Logarithms"
+        "rawText": "6-2, Examples 3-5 — Use the Product Property of Logarithms; Use the Quotient Property of Logarithms; Use the Power Property of Logarithms"
       }
     },
     {
       "id": "math.im3.example.6.2.011",
       "kind": "worked_example",
-      "title": "Example 5: Change of Base with Different Bases",
+      "title": "Example 5: Use the Power Property of Logarithms",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-2, Example 5)"
@@ -217,13 +217,74 @@
         "lesson": "2",
         "exampleNumber": 5,
         "sourceLesson": "6-2",
-        "rawText": "6-2, Examples 3-5 — Product Property of Logarithms; Quotient Property of Logarithms; Power Property of Logarithms"
+        "rawText": "6-2, Examples 3-5 — Use the Product Property of Logarithms; Use the Quotient Property of Logarithms; Use the Power Property of Logarithms"
+      }
+    },
+    {
+      "id": "math.im3.example.6.2.012",
+      "kind": "worked_example",
+      "title": "Example 1: Solve logarithmic equations by using definitions",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-2, Example 1)",
+        "0284_m06l02_properties-of-logarithms_p269.png, Textbook printed p. 269, Example 1",
+        "Int3_0602_practice.docx, Example 1"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "6",
+        "lesson": "2",
+        "exampleNumber": 1,
+        "sourceLesson": "6-2",
+        "rawText": "6-2, Examples 1-2 and 6 — Solve logarithmic equations by using definitions; Solve logarithmic equations by using properties of equality; Apply logarithmic properties in context"
+      }
+    },
+    {
+      "id": "math.im3.example.6.2.013",
+      "kind": "worked_example",
+      "title": "Example 2: Solve logarithmic equations by using properties of equality",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-2, Example 2)",
+        "0284_m06l02_properties-of-logarithms_p269.png, Textbook printed p. 269, Example 2",
+        "0285_m06l02_properties-of-logarithms_p270.png, Textbook printed p. 270, Example 2",
+        "Int3_0602_practice.docx, Example 2"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "6",
+        "lesson": "2",
+        "exampleNumber": 2,
+        "sourceLesson": "6-2",
+        "rawText": "6-2, Examples 1-2 and 6 — Solve logarithmic equations by using definitions; Solve logarithmic equations by using properties of equality; Apply logarithmic properties in context"
+      }
+    },
+    {
+      "id": "math.im3.example.6.2.014",
+      "kind": "worked_example",
+      "title": "Example 6: Apply logarithmic properties in context",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-2, Example 6)",
+        "0287_m06l02_properties-of-logarithms_p272.png, Textbook printed p. 272, Example 6",
+        "Int3_0602_practice.docx, Example 6"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "6",
+        "lesson": "2",
+        "exampleNumber": 6,
+        "sourceLesson": "6-2",
+        "rawText": "6-2, Examples 1-2 and 6 — Solve logarithmic equations by using definitions; Solve logarithmic equations by using properties of equality; Apply logarithmic properties in context"
       }
     },
     {
       "id": "math.im3.example.6.3.012",
       "kind": "worked_example",
-      "title": "Example 1: Evaluate Common Logarithms with a Calculator",
+      "title": "Example 1: Find common logarithms by using technology",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-3, Example 1)"
@@ -235,13 +296,13 @@
         "lesson": "3",
         "exampleNumber": 1,
         "sourceLesson": "6-3",
-        "rawText": "6-3, Examples 1-4 — Find Common Logarithms by Using Technology; Solve a Logarithmic Equation by Using Exponential Form; Solve an Exponential Equation by Using Logarithms; Solve an Exponential Inequality by Using Logarithms"
+        "rawText": "6-3, Examples 1-4 — Find common logarithms by using technology; Solve logarithmic equations by using exponential form; Solve exponential equations by using logarithms; Solve exponential inequalities by using logarithms"
       }
     },
     {
       "id": "math.im3.example.6.3.013",
       "kind": "worked_example",
-      "title": "Example 2: Apply Common Logarithms to Real-World Problems",
+      "title": "Example 2: Solve logarithmic equations by using exponential form",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-3, Example 2)"
@@ -253,13 +314,13 @@
         "lesson": "3",
         "exampleNumber": 2,
         "sourceLesson": "6-3",
-        "rawText": "6-3, Examples 1-4 — Find Common Logarithms by Using Technology; Solve a Logarithmic Equation by Using Exponential Form; Solve an Exponential Equation by Using Logarithms; Solve an Exponential Inequality by Using Logarithms"
+        "rawText": "6-3, Examples 1-4 — Find common logarithms by using technology; Solve logarithmic equations by using exponential form; Solve exponential equations by using logarithms; Solve exponential inequalities by using logarithms"
       }
     },
     {
       "id": "math.im3.example.6.3.014",
       "kind": "worked_example",
-      "title": "Example 3: Solve Exponential Equations",
+      "title": "Example 3: Solve exponential equations by using logarithms",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-3, Example 3)"
@@ -271,13 +332,13 @@
         "lesson": "3",
         "exampleNumber": 3,
         "sourceLesson": "6-3",
-        "rawText": "6-3, Examples 1-4 — Find Common Logarithms by Using Technology; Solve a Logarithmic Equation by Using Exponential Form; Solve an Exponential Equation by Using Logarithms; Solve an Exponential Inequality by Using Logarithms"
+        "rawText": "6-3, Examples 1-4 — Find common logarithms by using technology; Solve logarithmic equations by using exponential form; Solve exponential equations by using logarithms; Solve exponential inequalities by using logarithms"
       }
     },
     {
       "id": "math.im3.example.6.3.015",
       "kind": "worked_example",
-      "title": "Example 4: Solve Logarithmic Inequalities",
+      "title": "Example 4: Solve exponential inequalities by using logarithms",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-3, Example 4)"
@@ -289,13 +350,13 @@
         "lesson": "3",
         "exampleNumber": 4,
         "sourceLesson": "6-3",
-        "rawText": "6-3, Examples 1-4 — Find Common Logarithms by Using Technology; Solve a Logarithmic Equation by Using Exponential Form; Solve an Exponential Equation by Using Logarithms; Solve an Exponential Inequality by Using Logarithms"
+        "rawText": "6-3, Examples 1-4 — Find common logarithms by using technology; Solve logarithmic equations by using exponential form; Solve exponential equations by using logarithms; Solve exponential inequalities by using logarithms"
       }
     },
     {
       "id": "math.im3.example.6.3.016",
       "kind": "worked_example",
-      "title": "Example 5: Express Logarithms in Terms of Common Logarithms",
+      "title": "Example 5: Use the Change of Base Formula",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-3, Example 5)"
@@ -307,13 +368,13 @@
         "lesson": "3",
         "exampleNumber": 5,
         "sourceLesson": "6-3",
-        "rawText": "6-3, Examples 5-6 — Change of Base Formula; Use the Change of Base Formula"
+        "rawText": "6-3, Examples 5-6 — Use the Change of Base Formula; Use the Change of Base Formula in context"
       }
     },
     {
       "id": "math.im3.example.6.3.017",
       "kind": "worked_example",
-      "title": "Example 6: Use Estimation in Real-World Models",
+      "title": "Example 6: Use the Change of Base Formula in context",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-3, Example 6)"
@@ -325,13 +386,13 @@
         "lesson": "3",
         "exampleNumber": 6,
         "sourceLesson": "6-3",
-        "rawText": "6-3, Examples 5-6 — Change of Base Formula; Use the Change of Base Formula"
+        "rawText": "6-3, Examples 5-6 — Use the Change of Base Formula; Use the Change of Base Formula in context"
       }
     },
     {
       "id": "math.im3.example.6.4.018",
       "kind": "worked_example",
-      "title": "Example 1: Write Exponential Equations in Logarithmic Form",
+      "title": "Example 1: Write equivalent logarithmic equations",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-4, Example 1)"
@@ -343,13 +404,13 @@
         "lesson": "4",
         "exampleNumber": 1,
         "sourceLesson": "6-4",
-        "rawText": "6-4, Examples 1-3 — Write Equivalent Logarithmic Equations; Write Equivalent Exponential Equations; Simplify Logarithmic Expressions"
+        "rawText": "6-4, Examples 1-3 — Write equivalent logarithmic equations; Write equivalent exponential equations; Simplify logarithmic expressions"
       }
     },
     {
       "id": "math.im3.example.6.4.019",
       "kind": "worked_example",
-      "title": "Example 2: Write Logarithmic Equations in Exponential Form",
+      "title": "Example 2: Write equivalent exponential equations",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-4, Example 2)"
@@ -361,13 +422,13 @@
         "lesson": "4",
         "exampleNumber": 2,
         "sourceLesson": "6-4",
-        "rawText": "6-4, Examples 1-3 — Write Equivalent Logarithmic Equations; Write Equivalent Exponential Equations; Simplify Logarithmic Expressions"
+        "rawText": "6-4, Examples 1-3 — Write equivalent logarithmic equations; Write equivalent exponential equations; Simplify logarithmic expressions"
       }
     },
     {
       "id": "math.im3.example.6.4.020",
       "kind": "worked_example",
-      "title": "Example 3: Write as a Single Logarithm",
+      "title": "Example 3: Simplify logarithmic expressions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-4, Example 3)"
@@ -379,13 +440,13 @@
         "lesson": "4",
         "exampleNumber": 3,
         "sourceLesson": "6-4",
-        "rawText": "6-4, Examples 1-3 — Write Equivalent Logarithmic Equations; Write Equivalent Exponential Equations; Simplify Logarithmic Expressions"
+        "rawText": "6-4, Examples 1-3 — Write equivalent logarithmic equations; Write equivalent exponential equations; Simplify logarithmic expressions"
       }
     },
     {
       "id": "math.im3.example.6.4.021",
       "kind": "worked_example",
-      "title": "Example 4: Solve Equations with Natural Logarithms",
+      "title": "Example 4: Solve exponential equations with base e",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-4, Example 4)"
@@ -397,13 +458,13 @@
         "lesson": "4",
         "exampleNumber": 4,
         "sourceLesson": "6-4",
-        "rawText": "6-4, Examples 4-5 — Solve Exponential Equations with Base \\e\\; Solve Natural Logarithmic Equations"
+        "rawText": "6-4, Examples 4-5 — Solve exponential equations with base e; Solve natural logarithmic equations"
       }
     },
     {
       "id": "math.im3.example.6.4.022",
       "kind": "worked_example",
-      "title": "Example 5: Solve Equations with [\\ln] Terms",
+      "title": "Example 5: Solve natural logarithmic equations",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-4, Example 5)"
@@ -415,13 +476,13 @@
         "lesson": "4",
         "exampleNumber": 5,
         "sourceLesson": "6-4",
-        "rawText": "6-4, Examples 4-5 — Solve Exponential Equations with Base \\e\\; Solve Natural Logarithmic Equations"
+        "rawText": "6-4, Examples 4-5 — Solve exponential equations with base e; Solve natural logarithmic equations"
       }
     },
     {
       "id": "math.im3.example.6.4.023",
       "kind": "worked_example",
-      "title": "Example 6: Continuously Compounded Interest",
+      "title": "Example 6: Apply Functions with Base e",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-4, Example 6)"
@@ -433,13 +494,13 @@
         "lesson": "4",
         "exampleNumber": 6,
         "sourceLesson": "6-4",
-        "rawText": "6-4, Examples 6-7 — Apply Functions with Base \\e\\; Examine Logarithmic Data"
+        "rawText": "6-4, Examples 6-7 — Apply Functions with Base e; Examine Logarithmic Data"
       }
     },
     {
       "id": "math.im3.example.6.4.024",
       "kind": "worked_example",
-      "title": "Example 7: Use Logarithmic Regression",
+      "title": "Example 7: Examine Logarithmic Data",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-4, Example 7)"
@@ -451,13 +512,13 @@
         "lesson": "4",
         "exampleNumber": 7,
         "sourceLesson": "6-4",
-        "rawText": "6-4, Examples 6-7 — Apply Functions with Base \\e\\; Examine Logarithmic Data"
+        "rawText": "6-4, Examples 6-7 — Apply Functions with Base e; Examine Logarithmic Data"
       }
     },
     {
       "id": "math.im3.example.6.5.025",
       "kind": "worked_example",
-      "title": "Example 1: Population Growth and Television Price Models",
+      "title": "Example 1: Use continuous exponential growth",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-5, Example 1)"
@@ -469,7 +530,49 @@
         "lesson": "5",
         "exampleNumber": 1,
         "sourceLesson": "6-5",
-        "rawText": "6-5, Example 1 — Continuous Exponential Growth (Parts A-B)"
+        "rawText": "6-5, Example 1 — Use continuous exponential growth"
+      }
+    },
+    {
+      "id": "math.im3.example.6.5.026",
+      "kind": "worked_example",
+      "title": "Example 2: Use continuous exponential decay",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-5, Example 2)",
+        "0312_m06l05_using-exponential-and-logarithmic-functions_p297.png, Textbook printed p. 297, Example 2",
+        "0313_m06l05_using-exponential-and-logarithmic-functions_p298.png, Textbook printed p. 298, Example 2",
+        "Int3_0605_practice.docx, Example 2"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "6",
+        "lesson": "5",
+        "exampleNumber": 2,
+        "sourceLesson": "6-5",
+        "rawText": "6-5, Examples 2-3 — Use continuous exponential decay; Use half-life and continuous decay"
+      }
+    },
+    {
+      "id": "math.im3.example.6.5.027",
+      "kind": "worked_example",
+      "title": "Example 3: Use half-life and continuous decay",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-6-class-period-plan.md (6-5, Example 3)",
+        "0314_m06l05_using-exponential-and-logarithmic-functions_p299.png, Textbook printed p. 299, Example 3",
+        "0315_m06l05_using-exponential-and-logarithmic-functions_p300.png, Textbook printed p. 300, Example 3",
+        "Int3_0605_practice.docx, Example 3"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "6",
+        "lesson": "5",
+        "exampleNumber": 3,
+        "sourceLesson": "6-5",
+        "rawText": "6-5, Examples 2-3 — Use continuous exponential decay; Use half-life and continuous decay"
       }
     },
     {

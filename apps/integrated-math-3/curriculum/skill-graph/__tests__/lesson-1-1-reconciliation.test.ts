@@ -52,7 +52,7 @@ const EQUATION_RATE_STANDARD_ALIGNMENT_EDGE = 'math.alignment.im3-skill-1-1-calc
 const TABLE_RATE_STANDARD_ALIGNMENT_EDGE = 'math.alignment.im3-skill-1-1-calculate-average-rate-of-change-from-a-table-to-ccss-hsf-if-b-6';
 const GRAPH_RATE_STANDARD_ALIGNMENT_EDGE = 'math.alignment.im3-skill-1-1-estimate-and-verify-average-rate-of-change-from-a-graph-to-ccss-hsf-if-b-6';
 const CONTEXT_RATE_STANDARD_ALIGNMENT_EDGE = 'math.alignment.im3-skill-1-1-interpret-average-rate-of-change-in-context-to-ccss-hsf-if-b-6';
-const EQUATION_RATE_STANDARD_ORDER_ANCHOR = 'math.alignment.im3-example-9-7-033-to-ccss-hsf-tf-a-2';
+const EQUATION_RATE_STANDARD_ORDER_ANCHOR = 'math.alignment.im3-example-9-3-014-to-ccss-hsf-tf-a-2';
 const ATOMIC_RATE_STANDARD_ALIGNMENT_EDGES = [
   EQUATION_RATE_STANDARD_ALIGNMENT_EDGE,
   TABLE_RATE_STANDARD_ALIGNMENT_EDGE,

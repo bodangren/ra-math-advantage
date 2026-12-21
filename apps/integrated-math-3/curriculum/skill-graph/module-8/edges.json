@@ -9,21 +9,16 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:comprehension-quiz:sampling-methods"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.1.001"
+        }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-1; Aligned via problem family comprehension-quiz:sampling-methods objective",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -31,177 +26,20 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.8.1.001",
       "targetId": "math.standard.ccss.hss-ic-b-3",
-      "weight": 0.75,
+      "weight": 0.5,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:comprehension-quiz:sampling-methods"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.1.001"
+        }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-1; Aligned via problem family comprehension-quiz:sampling-methods objective",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-001-to-ccss-hss-ic-b-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.001",
-      "targetId": "math.standard.ccss.hss-ic-b-4",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:normal-distribution",
-        "family-objective:comprehension-quiz:confidence-intervals"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:normal-distribution objective; Aligned via problem family comprehension-quiz:confidence-intervals objective",
       "metadata": {
         "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-001-to-ccss-hss-ic-b-5",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.001",
-      "targetId": "math.standard.ccss.hss-ic-b-5",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:normal-distribution",
-        "family-objective:comprehension-quiz:confidence-intervals"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:normal-distribution objective; Aligned via problem family comprehension-quiz:confidence-intervals objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-001-to-ccss-hss-ic-b-6",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.001",
-      "targetId": "math.standard.ccss.hss-ic-b-6",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:confidence-intervals"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:confidence-intervals objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-001-to-ccss-hss-id-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.001",
-      "targetId": "math.standard.ccss.hss-id-a-1",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:probability-simulations",
-        "family-objective:graphing-explorer:statistical-graphs"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:probability-simulations objective; Aligned via problem family graphing-explorer:statistical-graphs objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-001-to-ccss-hss-id-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.001",
-      "targetId": "math.standard.ccss.hss-id-a-2",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:probability-simulations",
-        "family-objective:comprehension-quiz:data-distributions"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:probability-simulations objective; Aligned via problem family comprehension-quiz:data-distributions objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-001-to-ccss-hss-id-a-3",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.001",
-      "targetId": "math.standard.ccss.hss-id-a-3",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:data-distributions"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:data-distributions objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-001-to-ccss-hss-id-b-6",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.001",
-      "targetId": "math.standard.ccss.hss-id-b-6",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:two-variable-data",
-        "family-objective:graphing-explorer:statistical-graphs"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:two-variable-data objective; Aligned via problem family graphing-explorer:statistical-graphs objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -213,21 +51,16 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:comprehension-quiz:sampling-methods"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.1.002"
+        }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-1; Aligned via problem family comprehension-quiz:sampling-methods objective",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -235,203 +68,20 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.8.1.002",
       "targetId": "math.standard.ccss.hss-ic-b-3",
-      "weight": 0.75,
-      "confidence": "high",
+      "weight": 0.5,
+      "confidence": "medium",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:comprehension-quiz:sampling-methods"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.1.002"
+        }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-1; Aligned via problem family comprehension-quiz:sampling-methods objective",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-002-to-ccss-hss-ic-b-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.002",
-      "targetId": "math.standard.ccss.hss-ic-b-4",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:normal-distribution",
-        "family-objective:comprehension-quiz:confidence-intervals"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:normal-distribution objective; Aligned via problem family comprehension-quiz:confidence-intervals objective",
       "metadata": {
         "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-002-to-ccss-hss-ic-b-5",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.002",
-      "targetId": "math.standard.ccss.hss-ic-b-5",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:normal-distribution",
-        "family-objective:comprehension-quiz:confidence-intervals"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:normal-distribution objective; Aligned via problem family comprehension-quiz:confidence-intervals objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-002-to-ccss-hss-ic-b-6",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.002",
-      "targetId": "math.standard.ccss.hss-ic-b-6",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:confidence-intervals"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:confidence-intervals objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-002-to-ccss-hss-id-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.002",
-      "targetId": "math.standard.ccss.hss-id-a-1",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:probability-simulations",
-        "family-objective:graphing-explorer:statistical-graphs"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:probability-simulations objective; Aligned via problem family graphing-explorer:statistical-graphs objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-002-to-ccss-hss-id-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.002",
-      "targetId": "math.standard.ccss.hss-id-a-2",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:probability-simulations",
-        "family-objective:comprehension-quiz:data-distributions"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:probability-simulations objective; Aligned via problem family comprehension-quiz:data-distributions objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-002-to-ccss-hss-id-a-3",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.002",
-      "targetId": "math.standard.ccss.hss-id-a-3",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:data-distributions"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:data-distributions objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-002-to-ccss-hss-id-b-6",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.002",
-      "targetId": "math.standard.ccss.hss-id-b-6",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:two-variable-data",
-        "family-objective:graphing-explorer:statistical-graphs"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:two-variable-data objective; Aligned via problem family graphing-explorer:statistical-graphs objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-003-to-ccss-hss-ic-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.003",
-      "targetId": "math.standard.ccss.hss-ic-a-1",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:comprehension-quiz:sampling-methods"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-1; Aligned via problem family comprehension-quiz:sampling-methods objective",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -443,199 +93,16 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:comprehension-quiz:sampling-methods"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.1.003"
+        }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-1; Aligned via problem family comprehension-quiz:sampling-methods objective",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-003-to-ccss-hss-ic-b-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.003",
-      "targetId": "math.standard.ccss.hss-ic-b-4",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:normal-distribution",
-        "family-objective:comprehension-quiz:confidence-intervals"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:normal-distribution objective; Aligned via problem family comprehension-quiz:confidence-intervals objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-003-to-ccss-hss-ic-b-5",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.003",
-      "targetId": "math.standard.ccss.hss-ic-b-5",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:normal-distribution",
-        "family-objective:comprehension-quiz:confidence-intervals"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:normal-distribution objective; Aligned via problem family comprehension-quiz:confidence-intervals objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-003-to-ccss-hss-ic-b-6",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.003",
-      "targetId": "math.standard.ccss.hss-ic-b-6",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:confidence-intervals"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:confidence-intervals objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-003-to-ccss-hss-id-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.003",
-      "targetId": "math.standard.ccss.hss-id-a-1",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:probability-simulations",
-        "family-objective:graphing-explorer:statistical-graphs"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:probability-simulations objective; Aligned via problem family graphing-explorer:statistical-graphs objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-003-to-ccss-hss-id-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.003",
-      "targetId": "math.standard.ccss.hss-id-a-2",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:probability-simulations",
-        "family-objective:comprehension-quiz:data-distributions"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:probability-simulations objective; Aligned via problem family comprehension-quiz:data-distributions objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-003-to-ccss-hss-id-a-3",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.003",
-      "targetId": "math.standard.ccss.hss-id-a-3",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:data-distributions"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:data-distributions objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-003-to-ccss-hss-id-b-6",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.003",
-      "targetId": "math.standard.ccss.hss-id-b-6",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:two-variable-data",
-        "family-objective:graphing-explorer:statistical-graphs"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:two-variable-data objective; Aligned via problem family graphing-explorer:statistical-graphs objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-004-to-ccss-hss-ic-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.004",
-      "targetId": "math.standard.ccss.hss-ic-a-1",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:comprehension-quiz:sampling-methods"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-1; Aligned via problem family comprehension-quiz:sampling-methods objective",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -647,199 +114,16 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:comprehension-quiz:sampling-methods"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.1.004"
+        }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-1; Aligned via problem family comprehension-quiz:sampling-methods objective",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-004-to-ccss-hss-ic-b-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.004",
-      "targetId": "math.standard.ccss.hss-ic-b-4",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:normal-distribution",
-        "family-objective:comprehension-quiz:confidence-intervals"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:normal-distribution objective; Aligned via problem family comprehension-quiz:confidence-intervals objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-004-to-ccss-hss-ic-b-5",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.004",
-      "targetId": "math.standard.ccss.hss-ic-b-5",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:normal-distribution",
-        "family-objective:comprehension-quiz:confidence-intervals"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:normal-distribution objective; Aligned via problem family comprehension-quiz:confidence-intervals objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-004-to-ccss-hss-ic-b-6",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.004",
-      "targetId": "math.standard.ccss.hss-ic-b-6",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:confidence-intervals"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:confidence-intervals objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-004-to-ccss-hss-id-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.004",
-      "targetId": "math.standard.ccss.hss-id-a-1",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:probability-simulations",
-        "family-objective:graphing-explorer:statistical-graphs"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:probability-simulations objective; Aligned via problem family graphing-explorer:statistical-graphs objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-004-to-ccss-hss-id-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.004",
-      "targetId": "math.standard.ccss.hss-id-a-2",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:probability-simulations",
-        "family-objective:comprehension-quiz:data-distributions"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:probability-simulations objective; Aligned via problem family comprehension-quiz:data-distributions objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-004-to-ccss-hss-id-a-3",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.004",
-      "targetId": "math.standard.ccss.hss-id-a-3",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:data-distributions"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:data-distributions objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-004-to-ccss-hss-id-b-6",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.004",
-      "targetId": "math.standard.ccss.hss-id-b-6",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:two-variable-data",
-        "family-objective:graphing-explorer:statistical-graphs"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:two-variable-data objective; Aligned via problem family graphing-explorer:statistical-graphs objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-005-to-ccss-hss-ic-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.005",
-      "targetId": "math.standard.ccss.hss-ic-a-1",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:comprehension-quiz:sampling-methods"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-1; Aligned via problem family comprehension-quiz:sampling-methods objective",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -851,269 +135,37 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:comprehension-quiz:sampling-methods"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.1.005"
+        }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-1; Aligned via problem family comprehension-quiz:sampling-methods objective",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-8-1-005-to-ccss-hss-ic-b-4",
+      "id": "math.alignment.im3-example-8-1-005-to-ccss-hss-ic-a-1",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.8.1.005",
-      "targetId": "math.standard.ccss.hss-ic-b-4",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:normal-distribution",
-        "family-objective:comprehension-quiz:confidence-intervals"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:normal-distribution objective; Aligned via problem family comprehension-quiz:confidence-intervals objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-005-to-ccss-hss-ic-b-5",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.005",
-      "targetId": "math.standard.ccss.hss-ic-b-5",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:normal-distribution",
-        "family-objective:comprehension-quiz:confidence-intervals"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:normal-distribution objective; Aligned via problem family comprehension-quiz:confidence-intervals objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-005-to-ccss-hss-ic-b-6",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.005",
-      "targetId": "math.standard.ccss.hss-ic-b-6",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:confidence-intervals"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:confidence-intervals objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-005-to-ccss-hss-id-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.005",
-      "targetId": "math.standard.ccss.hss-id-a-1",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:probability-simulations",
-        "family-objective:graphing-explorer:statistical-graphs"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:probability-simulations objective; Aligned via problem family graphing-explorer:statistical-graphs objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-005-to-ccss-hss-id-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.005",
-      "targetId": "math.standard.ccss.hss-id-a-2",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:probability-simulations",
-        "family-objective:comprehension-quiz:data-distributions"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:probability-simulations objective; Aligned via problem family comprehension-quiz:data-distributions objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-005-to-ccss-hss-id-a-3",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.005",
-      "targetId": "math.standard.ccss.hss-id-a-3",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:data-distributions"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:data-distributions objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-005-to-ccss-hss-id-b-6",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.005",
-      "targetId": "math.standard.ccss.hss-id-b-6",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:two-variable-data",
-        "family-objective:graphing-explorer:statistical-graphs"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:two-variable-data objective; Aligned via problem family graphing-explorer:statistical-graphs objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-006-to-ccss-hss-ic-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.006",
       "targetId": "math.standard.ccss.hss-ic-a-1",
-      "weight": 0.75,
+      "weight": 0.5,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:comprehension-quiz:sampling-methods"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.1.005"
+        }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-1; Aligned via problem family comprehension-quiz:sampling-methods objective",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-006-to-ccss-hss-ic-b-3",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.006",
-      "targetId": "math.standard.ccss.hss-ic-b-3",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:comprehension-quiz:sampling-methods"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-1; Aligned via problem family comprehension-quiz:sampling-methods objective",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-006-to-ccss-hss-ic-b-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.006",
-      "targetId": "math.standard.ccss.hss-ic-b-4",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:normal-distribution",
-        "family-objective:comprehension-quiz:confidence-intervals"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:normal-distribution objective; Aligned via problem family comprehension-quiz:confidence-intervals objective",
       "metadata": {
         "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-006-to-ccss-hss-ic-b-5",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.006",
-      "targetId": "math.standard.ccss.hss-ic-b-5",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:normal-distribution",
-        "family-objective:comprehension-quiz:confidence-intervals"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:normal-distribution objective; Aligned via problem family comprehension-quiz:confidence-intervals objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -1121,203 +173,41 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.8.1.006",
       "targetId": "math.standard.ccss.hss-ic-b-6",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:confidence-intervals"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:confidence-intervals objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-006-to-ccss-hss-id-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.006",
-      "targetId": "math.standard.ccss.hss-id-a-1",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:probability-simulations",
-        "family-objective:graphing-explorer:statistical-graphs"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:probability-simulations objective; Aligned via problem family graphing-explorer:statistical-graphs objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-006-to-ccss-hss-id-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.006",
-      "targetId": "math.standard.ccss.hss-id-a-2",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:probability-simulations",
-        "family-objective:comprehension-quiz:data-distributions"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:probability-simulations objective; Aligned via problem family comprehension-quiz:data-distributions objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-006-to-ccss-hss-id-a-3",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.006",
-      "targetId": "math.standard.ccss.hss-id-a-3",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:data-distributions"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:data-distributions objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-006-to-ccss-hss-id-b-6",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.006",
-      "targetId": "math.standard.ccss.hss-id-b-6",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:two-variable-data",
-        "family-objective:graphing-explorer:statistical-graphs"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:two-variable-data objective; Aligned via problem family graphing-explorer:statistical-graphs objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-007-to-ccss-hss-ic-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.007",
-      "targetId": "math.standard.ccss.hss-ic-a-1",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:comprehension-quiz:sampling-methods"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.1.006"
+        }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-1; Aligned via problem family comprehension-quiz:sampling-methods objective",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-8-1-007-to-ccss-hss-ic-b-3",
+      "id": "math.alignment.im3-example-8-1-006-to-ccss-hss-ic-b-3",
       "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.007",
+      "sourceId": "math.im3.example.8.1.006",
       "targetId": "math.standard.ccss.hss-ic-b-3",
-      "weight": 0.75,
+      "weight": 0.5,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:comprehension-quiz:sampling-methods"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.1.006"
+        }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-1; Aligned via problem family comprehension-quiz:sampling-methods objective",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-007-to-ccss-hss-ic-b-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.007",
-      "targetId": "math.standard.ccss.hss-ic-b-4",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:normal-distribution",
-        "family-objective:comprehension-quiz:confidence-intervals"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:normal-distribution objective; Aligned via problem family comprehension-quiz:confidence-intervals objective",
       "metadata": {
         "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-007-to-ccss-hss-ic-b-5",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.007",
-      "targetId": "math.standard.ccss.hss-ic-b-5",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:normal-distribution",
-        "family-objective:comprehension-quiz:confidence-intervals"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:normal-distribution objective; Aligned via problem family comprehension-quiz:confidence-intervals objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -1326,275 +216,124 @@
       "sourceId": "math.im3.example.8.1.007",
       "targetId": "math.standard.ccss.hss-ic-b-6",
       "weight": 0.5,
-      "confidence": "medium",
+      "confidence": "high",
       "sourceRefs": [
-        "family-objective:comprehension-quiz:confidence-intervals"
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.1.007"
+        }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:confidence-intervals objective",
       "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
+        "isPrimary": true,
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-8-1-007-to-ccss-hss-id-a-1",
+      "id": "math.alignment.im3-example-8-1-007-to-ccss-hss-ic-b-3",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.8.1.007",
-      "targetId": "math.standard.ccss.hss-id-a-1",
+      "targetId": "math.standard.ccss.hss-ic-b-3",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.1.007"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-8-1-007-to-ccss-s-id-c-9",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.8.1.007",
+      "targetId": "math.standard.ccss.s-id-c-9",
       "weight": 0.5,
       "confidence": "medium",
       "sourceRefs": [
-        "family-objective:comprehension-quiz:probability-simulations",
-        "family-objective:graphing-explorer:statistical-graphs"
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.1.007"
+        }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:probability-simulations objective; Aligned via problem family graphing-explorer:statistical-graphs objective",
       "metadata": {
         "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-8-1-007-to-ccss-hss-id-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.007",
-      "targetId": "math.standard.ccss.hss-id-a-2",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:probability-simulations",
-        "family-objective:comprehension-quiz:data-distributions"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:probability-simulations objective; Aligned via problem family comprehension-quiz:data-distributions objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-007-to-ccss-hss-id-a-3",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.007",
-      "targetId": "math.standard.ccss.hss-id-a-3",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:data-distributions"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:data-distributions objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-1-007-to-ccss-hss-id-b-6",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.1.007",
-      "targetId": "math.standard.ccss.hss-id-b-6",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:two-variable-data",
-        "family-objective:graphing-explorer:statistical-graphs"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:two-variable-data objective; Aligned via problem family graphing-explorer:statistical-graphs objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-2-008-to-ccss-hss-ic-b-5",
+      "id": "math.alignment.im3-example-8-2-008-to-ccss-hss-ic-a-2",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.8.2.008",
-      "targetId": "math.standard.ccss.hss-ic-b-5",
-      "weight": 0.75,
-      "confidence": "high",
+      "targetId": "math.standard.ccss.hss-ic-a-2",
+      "weight": 0.5,
+      "confidence": "medium",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.2.008"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-2",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-2-008-to-ccss-hss-ic-b-6",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.2.008",
-      "targetId": "math.standard.ccss.hss-ic-b-6",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-2",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-2",
-      "metadata": {
-        "isPrimary": false,
         "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-8-2-009-to-ccss-hss-ic-b-5",
+      "id": "math.alignment.im3-example-8-2-009-to-ccss-hss-ic-a-2",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.8.2.009",
-      "targetId": "math.standard.ccss.hss-ic-b-5",
+      "targetId": "math.standard.ccss.hss-ic-a-2",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.2.009"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-2",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-2-009-to-ccss-hss-ic-b-6",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.2.009",
-      "targetId": "math.standard.ccss.hss-ic-b-6",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-2",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-2",
-      "metadata": {
-        "isPrimary": false,
         "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-8-2-010-to-ccss-hss-ic-b-5",
+      "id": "math.alignment.im3-example-8-2-010-to-ccss-hss-ic-a-2",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.8.2.010",
-      "targetId": "math.standard.ccss.hss-ic-b-5",
+      "targetId": "math.standard.ccss.hss-ic-a-2",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.2.010"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-2",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-2-010-to-ccss-hss-ic-b-6",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.2.010",
-      "targetId": "math.standard.ccss.hss-ic-b-6",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-2",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-2",
-      "metadata": {
-        "isPrimary": false,
         "course": "im3"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-3-011-to-ccss-hss-id-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.3.011",
-      "targetId": "math.standard.ccss.hss-id-a-1",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-3",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-3",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
       }
     },
     {
@@ -1606,45 +345,16 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-3",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.3.011"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-3",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-3-012-to-ccss-hss-id-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.3.012",
-      "targetId": "math.standard.ccss.hss-id-a-1",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-3",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-3",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -1656,45 +366,16 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-3",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.3.012"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-3",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-3-013-to-ccss-hss-id-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.3.013",
-      "targetId": "math.standard.ccss.hss-id-a-1",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-3",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-3",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -1706,404 +387,226 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-3",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.3.013"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-3",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-8-4-014-to-ccss-hss-id-a-3",
+      "id": "math.alignment.im3-example-8-3-013-to-ccss-hss-id-a-3",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.8.3.013",
+      "targetId": "math.standard.ccss.hss-id-a-3",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.3.013"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-8-4-014-to-ccss-hss-md-a-1",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.8.4.014",
-      "targetId": "math.standard.ccss.hss-id-a-3",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-4",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-4",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-4-014-to-ccss-hss-id-b-6",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.4.014",
-      "targetId": "math.standard.ccss.hss-id-b-6",
+      "targetId": "math.standard.ccss.hss-md-a-1",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.4.014"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-4",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-8-4-015-to-ccss-hss-id-a-3",
+      "id": "math.alignment.im3-example-8-4-015-to-ccss-hss-md-a-1",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.8.4.015",
-      "targetId": "math.standard.ccss.hss-id-a-3",
+      "targetId": "math.standard.ccss.hss-md-a-1",
       "weight": 0.5,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-4",
-          "note": "Mapped via lesson standard"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.4.015"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-4",
       "metadata": {
-        "isPrimary": false,
+        "isPrimary": true,
         "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-8-4-015-to-ccss-hss-id-b-6",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.4.015",
-      "targetId": "math.standard.ccss.hss-id-b-6",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-4",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-4-016-to-ccss-hss-id-a-3",
+      "id": "math.alignment.im3-example-8-4-016-to-ccss-hss-ic-b-6",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.8.4.016",
-      "targetId": "math.standard.ccss.hss-id-a-3",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-4",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-4",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-4-016-to-ccss-hss-id-b-6",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.4.016",
-      "targetId": "math.standard.ccss.hss-id-b-6",
+      "targetId": "math.standard.ccss.hss-ic-b-6",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.4.016"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-4",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-8-4-017-to-ccss-hss-id-a-3",
+      "id": "math.alignment.im3-example-8-4-017-to-ccss-hss-id-a-4",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.8.4.017",
-      "targetId": "math.standard.ccss.hss-id-a-3",
-      "weight": 0.5,
+      "targetId": "math.standard.ccss.hss-id-a-4",
+      "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-4",
-          "note": "Mapped via lesson standard"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.4.017"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-4",
       "metadata": {
-        "isPrimary": false,
+        "isPrimary": true,
         "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-8-4-017-to-ccss-hss-id-b-6",
+      "id": "math.alignment.im3-example-8-4-017-to-ccss-hss-id-a-1",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.8.4.017",
-      "targetId": "math.standard.ccss.hss-id-b-6",
-      "weight": 0.75,
+      "targetId": "math.standard.ccss.hss-id-a-1",
+      "weight": 0.5,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.4.017"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-4",
       "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "isPrimary": false,
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-8-4-018-to-ccss-hss-id-a-3",
+      "id": "math.alignment.im3-example-8-4-018-to-ccss-hss-id-a-4",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.8.4.018",
-      "targetId": "math.standard.ccss.hss-id-a-3",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-4",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-4",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-4-018-to-ccss-hss-id-b-6",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.4.018",
-      "targetId": "math.standard.ccss.hss-id-b-6",
+      "targetId": "math.standard.ccss.hss-id-a-4",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.4.018"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-4",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-8-4-019-to-ccss-hss-id-a-3",
+      "id": "math.alignment.im3-example-8-4-019-to-ccss-hss-id-a-4",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.8.4.019",
-      "targetId": "math.standard.ccss.hss-id-a-3",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-4",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-4",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-4-019-to-ccss-hss-id-b-6",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.4.019",
-      "targetId": "math.standard.ccss.hss-id-b-6",
+      "targetId": "math.standard.ccss.hss-id-a-4",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.4.019"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-4",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-8-4-020-to-ccss-hss-id-a-3",
+      "id": "math.alignment.im3-example-8-4-020-to-ccss-hss-id-a-4",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.8.4.020",
-      "targetId": "math.standard.ccss.hss-id-a-3",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-4",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-4",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-4-020-to-ccss-hss-id-b-6",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.4.020",
-      "targetId": "math.standard.ccss.hss-id-b-6",
+      "targetId": "math.standard.ccss.hss-id-a-4",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.4.020"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-4",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-4-021-to-ccss-hss-id-a-3",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.4.021",
-      "targetId": "math.standard.ccss.hss-id-a-3",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-4",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-4",
-      "metadata": {
-        "isPrimary": false,
         "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-8-4-021-to-ccss-hss-id-b-6",
+      "id": "math.alignment.im3-example-8-4-021-to-ccss-hss-id-a-4",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.8.4.021",
-      "targetId": "math.standard.ccss.hss-id-b-6",
+      "targetId": "math.standard.ccss.hss-id-a-4",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.4.021"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-4",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -2115,42 +618,15 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-5",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.5.022"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-5",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-8-5-022-to-ccss-hss-ic-b-6",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.5.022",
-      "targetId": "math.standard.ccss.hss-ic-b-6",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-5",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-5",
-      "metadata": {
-        "isPrimary": false,
         "course": "im3"
       }
     },
@@ -2163,40 +639,76 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-5",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.5.023"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-5",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-8-5-023-to-ccss-hss-ic-b-6",
+      "id": "math.alignment.im3-example-8-5-020-to-ccss-hss-ic-b-4",
       "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.8.5.023",
+      "sourceId": "math.im3.example.8.5.020",
+      "targetId": "math.standard.ccss.hss-ic-b-4",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.5.020"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-8-5-021-to-ccss-hss-ic-b-6",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.8.5.021",
       "targetId": "math.standard.ccss.hss-ic-b-6",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.5.021"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-8-5-021-to-ccss-hss-ic-b-4",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.8.5.021",
+      "targetId": "math.standard.ccss.hss-ic-b-4",
       "weight": 0.5,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-5",
-          "note": "Mapped via lesson standard"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.5.021"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-5",
       "metadata": {
         "isPrimary": false,
         "course": "im3"
@@ -3382,6 +1894,54 @@
       }
     },
     {
+      "id": "math.im3.edge.8.4.022.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.8.4.022",
+      "targetId": "math.im3.lesson.8.4",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "8",
+        "lesson": "4"
+      }
+    },
+    {
+      "id": "math.im3.edge.8.5.020.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.8.5.020",
+      "targetId": "math.im3.lesson.8.5",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "8",
+        "lesson": "5"
+      }
+    },
+    {
+      "id": "math.im3.edge.8.5.021.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.8.5.021",
+      "targetId": "math.im3.lesson.8.5",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "8",
+        "lesson": "5"
+      }
+    },
+    {
       "id": "math.im3.edge.m2plus.edge.0328",
       "type": "appears_in_context",
       "sourceId": "math.im3.skill.8.1.classify-sampling-methods-and-identify-bias-in-samples-and-s",
@@ -4304,6 +2864,54 @@
       "type": "contains",
       "sourceId": "math.im3.lesson.8.5",
       "targetId": "math.im3.example.8.5.023",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "8",
+        "lesson": "5"
+      }
+    },
+    {
+      "id": "math.im3.edge.8.4.022.contains",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.8.4",
+      "targetId": "math.im3.example.8.4.022",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "8",
+        "lesson": "4"
+      }
+    },
+    {
+      "id": "math.im3.edge.8.5.020.contains",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.8.5",
+      "targetId": "math.im3.example.8.5.020",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "8",
+        "lesson": "5"
+      }
+    },
+    {
+      "id": "math.im3.edge.8.5.021.contains",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.8.5",
+      "targetId": "math.im3.example.8.5.021",
       "weight": 1,
       "confidence": "high",
       "reviewStatus": "draft",

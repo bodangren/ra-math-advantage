@@ -25,7 +25,7 @@
     {
       "id": "math.im3.example.4.1.001",
       "kind": "worked_example",
-      "title": "Example 1: Add, Subtract, Multiply, and Divide Functions",
+      "title": "Example 1: Add and subtract polynomial functions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-1, Example 1)"
@@ -37,16 +37,76 @@
         "lesson": "1",
         "exampleNumber": 1,
         "sourceLesson": "4-1",
-        "rawText": "4-1, Examples 1-2 \u2014 Add and Subtract Functions; Multiply and Divide Functions"
+        "rawText": "4-1, Examples 1-3 — Add and subtract polynomial functions; Multiply and divide polynomial functions; Combine functions in a context and graph the result"
       }
     },
     {
       "id": "math.im3.example.4.1.002",
       "kind": "worked_example",
-      "title": "Example 2: Composition of Functions with Ordered Pairs",
+      "title": "Example 4: Compose functions from ordered pairs",
       "domain": "math.im3",
       "sourceRefs": [
-        "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-1, Example 2)"
+        "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-1, Example 4)"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "4",
+        "lesson": "1",
+        "exampleNumber": 4,
+        "sourceLesson": "4-1",
+        "rawText": "4-1, Examples 4-6 — Compose functions from ordered pairs; Compose polynomial functions; Apply a composition in context"
+      }
+    },
+    {
+      "id": "math.im3.example.4.1.004",
+      "kind": "worked_example",
+      "title": "Example 5: Compose polynomial functions",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-1, Example 5)",
+        "Reveal Integrated Math III, printed p. 161, Example 5",
+        "Integrated Math III Standard Practice, Int3_0401_practice.docx, Example 5 practice group"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "4",
+        "lesson": "1",
+        "exampleNumber": 5,
+        "sourceLesson": "4-1",
+        "rawText": "4-1, Examples 4-6 — Compose functions from ordered pairs; Compose polynomial functions; Apply a composition in context"
+      }
+    },
+    {
+      "id": "math.im3.example.4.1.005",
+      "kind": "worked_example",
+      "title": "Example 6: Apply a composition in context",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-1, Example 6)",
+        "Reveal Integrated Math III, printed p. 162, Example 6",
+        "Integrated Math III Standard Practice, Int3_0401_practice.docx, Example 6 practice group"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "4",
+        "lesson": "1",
+        "exampleNumber": 6,
+        "sourceLesson": "4-1",
+        "rawText": "4-1, Examples 4-6 — Compose functions from ordered pairs; Compose polynomial functions; Apply a composition in context"
+      }
+    },
+    {
+      "id": "math.im3.example.4.1.006",
+      "kind": "worked_example",
+      "title": "Example 2: Multiply and divide polynomial functions",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-1, Example 2)",
+        "0175_m04l01_operations-on-functions_p160.png, Textbook printed p. 160, Example 2",
+        "Int3_0401_practice.docx, Examples 1 and 2"
       ],
       "reviewStatus": "draft",
       "metadata": {
@@ -55,13 +115,13 @@
         "lesson": "1",
         "exampleNumber": 2,
         "sourceLesson": "4-1",
-        "rawText": "4-1, Examples 1-2 \u2014 Add and Subtract Functions; Multiply and Divide Functions"
+        "rawText": "4-1, Examples 1-3 — Add and subtract polynomial functions; Multiply and divide polynomial functions; Combine functions in a context and graph the result"
       }
     },
     {
       "id": "math.im3.example.4.2.003",
       "kind": "worked_example",
-      "title": "Example 1: Find the Inverse of a Relation",
+      "title": "Example 1: Find an inverse relation",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-2, Example 1)"
@@ -73,13 +133,13 @@
         "lesson": "2",
         "exampleNumber": 1,
         "sourceLesson": "4-2",
-        "rawText": "4-2, Examples 1-4 \u2014 Find an Inverse Relation; Inverse Functions; Inverses with Restricted Domains; Interpret Inverse Functions"
+        "rawText": "4-2, Examples 1-4 — Find an inverse relation; Find and graph a linear inverse function; Find an inverse with a restricted domain; Interpret and graph an inverse function"
       }
     },
     {
       "id": "math.im3.example.4.2.004",
       "kind": "worked_example",
-      "title": "Example 2: Find the Inverse of a Linear Function",
+      "title": "Example 2: Find and graph a linear inverse function",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-2, Example 2)"
@@ -91,13 +151,13 @@
         "lesson": "2",
         "exampleNumber": 2,
         "sourceLesson": "4-2",
-        "rawText": "4-2, Examples 1-4 \u2014 Find an Inverse Relation; Inverse Functions; Inverses with Restricted Domains; Interpret Inverse Functions"
+        "rawText": "4-2, Examples 1-4 — Find an inverse relation; Find and graph a linear inverse function; Find an inverse with a restricted domain; Interpret and graph an inverse function"
       }
     },
     {
       "id": "math.im3.example.4.2.005",
       "kind": "worked_example",
-      "title": "Example 3: Find the Inverse of a Quadratic Function (Restricted Domain)",
+      "title": "Example 3: Find an inverse with a restricted domain",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-2, Example 3)"
@@ -109,13 +169,13 @@
         "lesson": "2",
         "exampleNumber": 3,
         "sourceLesson": "4-2",
-        "rawText": "4-2, Examples 1-4 \u2014 Find an Inverse Relation; Inverse Functions; Inverses with Restricted Domains; Interpret Inverse Functions"
+        "rawText": "4-2, Examples 1-4 — Find an inverse relation; Find and graph a linear inverse function; Find an inverse with a restricted domain; Interpret and graph an inverse function"
       }
     },
     {
       "id": "math.im3.example.4.2.006",
       "kind": "worked_example",
-      "title": "Example 4: Real-World Inverse Functions",
+      "title": "Example 4: Interpret and graph an inverse function",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-2, Example 4)"
@@ -127,13 +187,13 @@
         "lesson": "2",
         "exampleNumber": 4,
         "sourceLesson": "4-2",
-        "rawText": "4-2, Examples 1-4 \u2014 Find an Inverse Relation; Inverse Functions; Inverses with Restricted Domains; Interpret Inverse Functions"
+        "rawText": "4-2, Examples 1-4 — Find an inverse relation; Find and graph a linear inverse function; Find an inverse with a restricted domain; Interpret and graph an inverse function"
       }
     },
     {
       "id": "math.im3.example.4.2.007",
       "kind": "worked_example",
-      "title": "Example 5: Verify Inverse Functions",
+      "title": "Example 5: Use compositions to verify inverse functions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-2, Example 5)"
@@ -145,13 +205,13 @@
         "lesson": "2",
         "exampleNumber": 5,
         "sourceLesson": "4-2",
-        "rawText": "4-2, Examples 5-6 \u2014 Use Compositions to Verify Inverses; Verify Inverse Functions"
+        "rawText": "4-2, Examples 5-6 — Use compositions to verify inverse functions; Verify inverse functions in geometry"
       }
     },
     {
       "id": "math.im3.example.4.2.008",
       "kind": "worked_example",
-      "title": "Example 6: Inverses of Geometric Formulas",
+      "title": "Example 6: Verify inverse functions in geometry",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-2, Example 6)"
@@ -163,13 +223,13 @@
         "lesson": "2",
         "exampleNumber": 6,
         "sourceLesson": "4-2",
-        "rawText": "4-2, Examples 5-6 \u2014 Use Compositions to Verify Inverses; Verify Inverse Functions"
+        "rawText": "4-2, Examples 5-6 — Use compositions to verify inverse functions; Verify inverse functions in geometry"
       }
     },
     {
       "id": "math.im3.example.4.3.009",
       "kind": "worked_example",
-      "title": "Example 1: Simplify Square Roots",
+      "title": "Example 1: Simplify square roots and other roots",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-3, Example 1)"
@@ -181,13 +241,13 @@
         "lesson": "3",
         "exampleNumber": 1,
         "sourceLesson": "4-3",
-        "rawText": "4-3, Examples 1-3 \u2014 Find Roots; Simplify Using Absolute Value; Radical and Exponential Forms"
+        "rawText": "4-3, Examples 1-3 — Simplify square roots and other roots; Use absolute value with even roots; Convert between rational exponents and radicals"
       }
     },
     {
       "id": "math.im3.example.4.3.010",
       "kind": "worked_example",
-      "title": "Example 2: Simplify Higher Roots",
+      "title": "Example 2: Use absolute value with even roots",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-3, Example 2)"
@@ -199,13 +259,13 @@
         "lesson": "3",
         "exampleNumber": 2,
         "sourceLesson": "4-3",
-        "rawText": "4-3, Examples 1-3 \u2014 Find Roots; Simplify Using Absolute Value; Radical and Exponential Forms"
+        "rawText": "4-3, Examples 1-3 — Simplify square roots and other roots; Use absolute value with even roots; Convert between rational exponents and radicals"
       }
     },
     {
       "id": "math.im3.example.4.3.011",
       "kind": "worked_example",
-      "title": "Example 3: Convert Between Radical and Exponential Forms",
+      "title": "Example 3: Convert between rational exponents and radicals",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-3, Example 3)"
@@ -217,13 +277,13 @@
         "lesson": "3",
         "exampleNumber": 3,
         "sourceLesson": "4-3",
-        "rawText": "4-3, Examples 1-3 \u2014 Find Roots; Simplify Using Absolute Value; Radical and Exponential Forms"
+        "rawText": "4-3, Examples 1-3 — Simplify square roots and other roots; Use absolute value with even roots; Convert between rational exponents and radicals"
       }
     },
     {
       "id": "math.im3.example.4.3.012",
       "kind": "worked_example",
-      "title": "Example 4: Real-World Applications",
+      "title": "Example 4: Write rational exponents in radical form",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-3, Example 4)"
@@ -235,13 +295,13 @@
         "lesson": "3",
         "exampleNumber": 4,
         "sourceLesson": "4-3",
-        "rawText": "4-3, Examples 4-6 \u2014 Use Rational Exponents; Evaluate Expressions with Rational Exponents; Simplify Expressions with Rational Exponents"
+        "rawText": "4-3, Examples 4-6 — Write rational exponents in radical form; Evaluate expressions with negative rational exponents; Simplify expressions with rational exponents"
       }
     },
     {
       "id": "math.im3.example.4.3.013",
       "kind": "worked_example",
-      "title": "Example 5: Evaluate Expressions with Rational Exponents",
+      "title": "Example 5: Evaluate expressions with negative rational exponents",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-3, Example 5)"
@@ -253,13 +313,13 @@
         "lesson": "3",
         "exampleNumber": 5,
         "sourceLesson": "4-3",
-        "rawText": "4-3, Examples 4-6 \u2014 Use Rational Exponents; Evaluate Expressions with Rational Exponents; Simplify Expressions with Rational Exponents"
+        "rawText": "4-3, Examples 4-6 — Write rational exponents in radical form; Evaluate expressions with negative rational exponents; Simplify expressions with rational exponents"
       }
     },
     {
       "id": "math.im3.example.4.3.014",
       "kind": "worked_example",
-      "title": "Example 6: Simplify Products and Powers",
+      "title": "Example 6: Simplify expressions with rational exponents",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-3, Example 6)"
@@ -271,13 +331,13 @@
         "lesson": "3",
         "exampleNumber": 6,
         "sourceLesson": "4-3",
-        "rawText": "4-3, Examples 4-6 \u2014 Use Rational Exponents; Evaluate Expressions with Rational Exponents; Simplify Expressions with Rational Exponents"
+        "rawText": "4-3, Examples 4-6 — Write rational exponents in radical form; Evaluate expressions with negative rational exponents; Simplify expressions with rational exponents"
       }
     },
     {
       "id": "math.im3.example.4.4.015",
       "kind": "worked_example",
-      "title": "Example 1: Identify Domain and Range",
+      "title": "Example 1: Find the domain and range of a square root function",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-4, Example 1)"
@@ -289,13 +349,13 @@
         "lesson": "4",
         "exampleNumber": 1,
         "sourceLesson": "4-4",
-        "rawText": "4-4, Examples 1-4 \u2014 Identify Domain and Range Algebraically; Graph a Transformed Square Root Function; Analyze the Graph of a Square Root Function; Graph a Square Root Inequality"
+        "rawText": "4-4, Examples 1-4 — Find the domain and range of a square root function; Graph and describe a transformed square root function; Graph and interpret a radical model; Graph a square root inequality"
       }
     },
     {
       "id": "math.im3.example.4.4.016",
       "kind": "worked_example",
-      "title": "Example 2: Graph and Describe Transformations",
+      "title": "Example 2: Graph and describe a transformed square root function",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-4, Example 2)"
@@ -307,13 +367,13 @@
         "lesson": "4",
         "exampleNumber": 2,
         "sourceLesson": "4-4",
-        "rawText": "4-4, Examples 1-4 \u2014 Identify Domain and Range Algebraically; Graph a Transformed Square Root Function; Analyze the Graph of a Square Root Function; Graph a Square Root Inequality"
+        "rawText": "4-4, Examples 1-4 — Find the domain and range of a square root function; Graph and describe a transformed square root function; Graph and interpret a radical model; Graph a square root inequality"
       }
     },
     {
       "id": "math.im3.example.4.4.017",
       "kind": "worked_example",
-      "title": "Example 3: Reflexes Application",
+      "title": "Example 3: Graph and interpret a radical model",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-4, Example 3)"
@@ -325,13 +385,13 @@
         "lesson": "4",
         "exampleNumber": 3,
         "sourceLesson": "4-4",
-        "rawText": "4-4, Examples 1-4 \u2014 Identify Domain and Range Algebraically; Graph a Transformed Square Root Function; Analyze the Graph of a Square Root Function; Graph a Square Root Inequality"
+        "rawText": "4-4, Examples 1-4 — Find the domain and range of a square root function; Graph and describe a transformed square root function; Graph and interpret a radical model; Graph a square root inequality"
       }
     },
     {
       "id": "math.im3.example.4.4.018",
       "kind": "worked_example",
-      "title": "Example 4: Graph Radical Inequalities",
+      "title": "Example 4: Graph a square root inequality",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-4, Example 4)"
@@ -343,13 +403,13 @@
         "lesson": "4",
         "exampleNumber": 4,
         "sourceLesson": "4-4",
-        "rawText": "4-4, Examples 1-4 \u2014 Identify Domain and Range Algebraically; Graph a Transformed Square Root Function; Analyze the Graph of a Square Root Function; Graph a Square Root Inequality"
+        "rawText": "4-4, Examples 1-4 — Find the domain and range of a square root function; Graph and describe a transformed square root function; Graph and interpret a radical model; Graph a square root inequality"
       }
     },
     {
       "id": "math.im3.example.4.4.019",
       "kind": "worked_example",
-      "title": "Example 5: Cube Root Functions",
+      "title": "Example 5: Graph cube root functions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-4, Example 5)"
@@ -361,13 +421,13 @@
         "lesson": "4",
         "exampleNumber": 5,
         "sourceLesson": "4-4",
-        "rawText": "4-4, Examples 5-7 \u2014 Graph Cube Root Functions; Compare Radical Functions; Write a Radical Function"
+        "rawText": "4-4, Examples 5-7 — Graph cube root functions; Compare radical functions; Write a radical function from its graph"
       }
     },
     {
       "id": "math.im3.example.4.4.020",
       "kind": "worked_example",
-      "title": "Example 6: Compare Functions to Graphs",
+      "title": "Example 6: Compare radical functions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-4, Example 6)"
@@ -379,13 +439,13 @@
         "lesson": "4",
         "exampleNumber": 6,
         "sourceLesson": "4-4",
-        "rawText": "4-4, Examples 5-7 \u2014 Graph Cube Root Functions; Compare Radical Functions; Write a Radical Function"
+        "rawText": "4-4, Examples 5-7 — Graph cube root functions; Compare radical functions; Write a radical function from its graph"
       }
     },
     {
       "id": "math.im3.example.4.4.021",
       "kind": "worked_example",
-      "title": "Example 7: Write Functions from Graphs",
+      "title": "Example 7: Write a radical function from its graph",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-4, Example 7)"
@@ -397,13 +457,13 @@
         "lesson": "4",
         "exampleNumber": 7,
         "sourceLesson": "4-4",
-        "rawText": "4-4, Examples 5-7 \u2014 Graph Cube Root Functions; Compare Radical Functions; Write a Radical Function"
+        "rawText": "4-4, Examples 5-7 — Graph cube root functions; Compare radical functions; Write a radical function from its graph"
       }
     },
     {
       "id": "math.im3.example.4.5.022",
       "kind": "worked_example",
-      "title": "Example 1: Simplify Products of Radicals",
+      "title": "Example 1: Simplify radical expressions with the product property",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-5, Example 1)"
@@ -415,13 +475,13 @@
         "lesson": "5",
         "exampleNumber": 1,
         "sourceLesson": "4-5",
-        "rawText": "4-5, Examples 1-2 \u2014 Simplify Expressions with the Product Property; Simplify Expressions with the Quotient Property"
+        "rawText": "4-5, Examples 1-2 — Simplify radical expressions with the product property; Simplify quotients of radicals"
       }
     },
     {
       "id": "math.im3.example.4.5.023",
       "kind": "worked_example",
-      "title": "Example 2: Simplify Quotients with Radicals",
+      "title": "Example 2: Simplify quotients of radicals",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-5, Example 2)"
@@ -433,13 +493,13 @@
         "lesson": "5",
         "exampleNumber": 2,
         "sourceLesson": "4-5",
-        "rawText": "4-5, Examples 1-2 \u2014 Simplify Expressions with the Product Property; Simplify Expressions with the Quotient Property"
+        "rawText": "4-5, Examples 1-2 — Simplify radical expressions with the product property; Simplify quotients of radicals"
       }
     },
     {
       "id": "math.im3.example.4.5.024",
       "kind": "worked_example",
-      "title": "Example 3: Add and Subtract Radical Expressions",
+      "title": "Example 3: Add and subtract like radicals",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-5, Example 3)"
@@ -451,13 +511,13 @@
         "lesson": "5",
         "exampleNumber": 3,
         "sourceLesson": "4-5",
-        "rawText": "4-5, Examples 3-5 \u2014 Add and Subtract Radicals; Multiply Radicals; Use the Distributive Property to Multiply Radicals"
+        "rawText": "4-5, Examples 3-5 — Add and subtract like radicals; Multiply radical expressions; Multiply radical expressions"
       }
     },
     {
       "id": "math.im3.example.4.5.025",
       "kind": "worked_example",
-      "title": "Example 4: Multiply Radical Expressions",
+      "title": "Example 4: Multiply radical expressions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-5, Example 4)"
@@ -469,13 +529,13 @@
         "lesson": "5",
         "exampleNumber": 4,
         "sourceLesson": "4-5",
-        "rawText": "4-5, Examples 3-5 \u2014 Add and Subtract Radicals; Multiply Radicals; Use the Distributive Property to Multiply Radicals"
+        "rawText": "4-5, Examples 3-5 — Add and subtract like radicals; Multiply radical expressions; Multiply radical expressions"
       }
     },
     {
       "id": "math.im3.example.4.5.026",
       "kind": "worked_example",
-      "title": "Example 5: Real-World Radical Expressions",
+      "title": "Example 5: Multiply radical expressions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-5, Example 5)"
@@ -487,13 +547,13 @@
         "lesson": "5",
         "exampleNumber": 5,
         "sourceLesson": "4-5",
-        "rawText": "4-5, Examples 3-5 \u2014 Add and Subtract Radicals; Multiply Radicals; Use the Distributive Property to Multiply Radicals"
+        "rawText": "4-5, Examples 3-5 — Add and subtract like radicals; Multiply radical expressions; Multiply radical expressions"
       }
     },
     {
       "id": "math.im3.example.4.5.027",
       "kind": "worked_example",
-      "title": "Example 6: Divide and Rationalize",
+      "title": "Example 6: Rationalize a radical denominator",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-5, Example 6)"
@@ -505,13 +565,13 @@
         "lesson": "5",
         "exampleNumber": 6,
         "sourceLesson": "4-5",
-        "rawText": "4-5, Examples 6-7 \u2014 Rationalize the Denominator; Use Conjugates to Rationalize the Denominator"
+        "rawText": "4-5, Examples 6-7 — Rationalize a radical denominator; Use conjugates to rationalize a denominator"
       }
     },
     {
       "id": "math.im3.example.4.5.028",
       "kind": "worked_example",
-      "title": "Example 7: More Complex Rationalization",
+      "title": "Example 7: Use conjugates to rationalize a denominator",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-5, Example 7)"
@@ -523,13 +583,13 @@
         "lesson": "5",
         "exampleNumber": 7,
         "sourceLesson": "4-5",
-        "rawText": "4-5, Examples 6-7 \u2014 Rationalize the Denominator; Use Conjugates to Rationalize the Denominator"
+        "rawText": "4-5, Examples 6-7 — Rationalize a radical denominator; Use conjugates to rationalize a denominator"
       }
     },
     {
       "id": "math.im3.example.4.6.029",
       "kind": "worked_example",
-      "title": "Example 1: Solve Square Root Equations",
+      "title": "Example 1: Solve a square root equation",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-6, Example 1)"
@@ -541,13 +601,13 @@
         "lesson": "6",
         "exampleNumber": 1,
         "sourceLesson": "4-6",
-        "rawText": "4-6, Examples 1-4 \u2014 Solve a Square Root Equation; Solve a Cube Root Equation; Identify Extraneous Solutions; Solve a Radical Equation"
+        "rawText": "4-6, Examples 1-4 — Solve a square root equation; Solve a cube root equation; Identify extraneous solutions; Solve a higher-index radical equation"
       }
     },
     {
       "id": "math.im3.example.4.6.030",
       "kind": "worked_example",
-      "title": "Example 2: Solve Cube Root Equations",
+      "title": "Example 2: Solve a cube root equation",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-6, Example 2)"
@@ -559,13 +619,13 @@
         "lesson": "6",
         "exampleNumber": 2,
         "sourceLesson": "4-6",
-        "rawText": "4-6, Examples 1-4 \u2014 Solve a Square Root Equation; Solve a Cube Root Equation; Identify Extraneous Solutions; Solve a Radical Equation"
+        "rawText": "4-6, Examples 1-4 — Solve a square root equation; Solve a cube root equation; Identify extraneous solutions; Solve a higher-index radical equation"
       }
     },
     {
       "id": "math.im3.example.4.6.031",
       "kind": "worked_example",
-      "title": "Example 3: Equations with Multiple Radicals",
+      "title": "Example 3: Identify extraneous solutions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-6, Example 3)"
@@ -577,13 +637,13 @@
         "lesson": "6",
         "exampleNumber": 3,
         "sourceLesson": "4-6",
-        "rawText": "4-6, Examples 1-4 \u2014 Solve a Square Root Equation; Solve a Cube Root Equation; Identify Extraneous Solutions; Solve a Radical Equation"
+        "rawText": "4-6, Examples 1-4 — Solve a square root equation; Solve a cube root equation; Identify extraneous solutions; Solve a higher-index radical equation"
       }
     },
     {
       "id": "math.im3.example.4.6.032",
       "kind": "worked_example",
-      "title": "Example 4: Equations with Rational Exponents",
+      "title": "Example 4: Solve a higher-index radical equation",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-6, Example 4)"
@@ -595,13 +655,13 @@
         "lesson": "6",
         "exampleNumber": 4,
         "sourceLesson": "4-6",
-        "rawText": "4-6, Examples 1-4 \u2014 Solve a Square Root Equation; Solve a Cube Root Equation; Identify Extraneous Solutions; Solve a Radical Equation"
+        "rawText": "4-6, Examples 1-4 — Solve a square root equation; Solve a cube root equation; Identify extraneous solutions; Solve a higher-index radical equation"
       }
     },
     {
       "id": "math.im3.example.4.6.033",
       "kind": "worked_example",
-      "title": "Example 5: Use a Graphing Calculator",
+      "title": "Example 5: Solve a radical equation by graphing",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-6, Example 5)"
@@ -613,13 +673,13 @@
         "lesson": "6",
         "exampleNumber": 5,
         "sourceLesson": "4-6",
-        "rawText": "4-6, Examples 5-7 \u2014 Solve a Radical Equation by Graphing; Solve a Radical Equation by Using a System; Confirm Solutions by Using Technology"
+        "rawText": "4-6, Examples 5-7 — Solve a radical equation by graphing; Solve a radical equation with a system; Confirm solutions with technology"
       }
     },
     {
       "id": "math.im3.example.4.6.034",
       "kind": "worked_example",
-      "title": "Example 6: Use a System of Equations",
+      "title": "Example 6: Solve a radical equation with a system",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-6, Example 6)"
@@ -631,13 +691,13 @@
         "lesson": "6",
         "exampleNumber": 6,
         "sourceLesson": "4-6",
-        "rawText": "4-6, Examples 5-7 \u2014 Solve a Radical Equation by Graphing; Solve a Radical Equation by Using a System; Confirm Solutions by Using Technology"
+        "rawText": "4-6, Examples 5-7 — Solve a radical equation by graphing; Solve a radical equation with a system; Confirm solutions with technology"
       }
     },
     {
       "id": "math.im3.example.4.6.035",
       "kind": "worked_example",
-      "title": "Example 7: Geometry Applications",
+      "title": "Example 7: Confirm solutions with technology",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-4-class-period-plan.md (4-6, Example 7)"
@@ -649,7 +709,7 @@
         "lesson": "6",
         "exampleNumber": 7,
         "sourceLesson": "4-6",
-        "rawText": "4-6, Examples 5-7 \u2014 Solve a Radical Equation by Graphing; Solve a Radical Equation by Using a System; Confirm Solutions by Using Technology"
+        "rawText": "4-6, Examples 5-7 — Solve a radical equation by graphing; Solve a radical equation with a system; Confirm solutions with technology"
       }
     },
     {

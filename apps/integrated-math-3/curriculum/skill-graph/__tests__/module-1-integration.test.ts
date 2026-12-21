@@ -251,7 +251,19 @@ describe('IM3 Module 1 integration', () => {
       ).toEqual(expectedSkillRows);
       expect(
         teacherEvidence.standards.filter((standard) => standard.standardId === standardId),
-      ).toEqual(expectedStandardRows);
+      ).toEqual(teacherEvidence === moduleProjection.teacherEvidence
+        ? expectedStandardRows
+        : [{
+            ...expectedStandardRows[0],
+            nodeIds: [
+              'math.im3.example.1.1.004',
+              'math.im3.example.1.1.005',
+              'math.im3.example.1.1.006',
+              'math.im3.example.2.2.005',
+              ...expectedStandardRows[0].nodeIds.filter((id) => id.startsWith('math.im3.skill.')),
+            ],
+            workedExampleCount: 4,
+          }]);
       expect(
         teacherEvidence.attemptArtifacts.filter((artifact) => artifact.nodeId === equationRateNodeId),
       ).toEqual(expectedAttemptArtifacts);
@@ -316,17 +328,25 @@ describe('IM3 Module 1 integration', () => {
       standardTitle: 'HSF-IF.B.5: Relate the domain of a function to its graph and, where applicable, to the quantitative relationship it describes.',
       nodeIds: [
         'math.im3.example.1.1.003',
+        'math.im3.example.2.1.002',
+        'math.im3.example.2.1.004',
+        'math.im3.example.2.2.008',
+        'math.im3.example.7.3.010',
+        'math.im3.example.7.3.011',
+        'math.im3.example.7.3.012',
+        'math.im3.example.7.4.016',
+        'math.im3.example.9.5.024',
         targetNodeId,
         'math.im3.skill.1.1.determine-the-contextual-domain-and-range-of-a-quadratic-model',
       ],
-      workedExampleCount: 1,
+      workedExampleCount: 9,
       guidedPracticeCount: 0,
       independentPracticeCount: 0,
     });
     expect(expectedRootStandardRows.find((standard) => standard.standardId === hsfIfB4)?.nodeIds)
-      .toHaveLength(21);
+      .toHaveLength(28);
     expect(expectedRootStandardRows.find((standard) => standard.standardId === hsfIfB4)).toMatchObject({
-      workedExampleCount: 11,
+      workedExampleCount: 18,
       guidedPracticeCount: 0,
       independentPracticeCount: 0,
     });
@@ -405,13 +425,16 @@ describe('IM3 Module 1 integration', () => {
       standardId: correctStandardId,
       standardTitle: 'HSF-IF.B.6: Calculate and interpret the average rate of change of a function (presented symbolically or as a table) over a specified interval. Estimate the rate of change from a graph.',
       nodeIds: [
+        'math.im3.example.1.1.004',
+        'math.im3.example.1.1.005',
+        'math.im3.example.1.1.006',
         targetNodeId,
         'math.im3.skill.1.1.calculate-average-rate-of-change-from-an-equation',
         'math.im3.skill.1.1.calculate-average-rate-of-change-from-a-table',
         'math.im3.skill.1.1.estimate-and-verify-average-rate-of-change-from-a-graph',
         'math.im3.skill.1.1.interpret-average-rate-of-change-in-context',
       ],
-      workedExampleCount: 0,
+      workedExampleCount: 3,
       guidedPracticeCount: 0,
       independentPracticeCount: 0,
     }]);
@@ -425,7 +448,19 @@ describe('IM3 Module 1 integration', () => {
         .toEqual(expectedSkillRows);
       expect(teacherEvidence.standards.filter(
         (standard) => standard.standardId === correctStandardId,
-      )).toEqual(expectedStandardRows);
+      )).toEqual(teacherEvidence === moduleProjection.teacherEvidence
+        ? expectedStandardRows
+        : [{
+            ...expectedStandardRows[0],
+            nodeIds: [
+              'math.im3.example.1.1.004',
+              'math.im3.example.1.1.005',
+              'math.im3.example.1.1.006',
+              'math.im3.example.2.2.005',
+              ...expectedStandardRows[0].nodeIds.filter((id) => id.startsWith('math.im3.skill.')),
+            ],
+            workedExampleCount: 4,
+          }]);
       for (const obsoleteStandardId of obsoleteStandardIds) {
         const obsoleteRows = teacherEvidence.standards.filter(
           (standard) => standard.standardId === obsoleteStandardId,
@@ -464,14 +499,10 @@ describe('IM3 Module 1 integration', () => {
         standardTitle:
           'HSF-IF.A.2: Use function notation, evaluate functions for inputs in their domains, and interpret statements that use function notation in terms of a context',
         nodeIds: [
-          'math.im3.example.1.1.002',
           'math.im3.example.1.1.003',
-          'math.im3.example.1.1.004',
-          'math.im3.example.1.1.005',
-          'math.im3.example.1.1.006',
           targetNodeId,
         ],
-        workedExampleCount: 5,
+        workedExampleCount: 1,
         guidedPracticeCount: 0,
         independentPracticeCount: 0,
       },
@@ -479,13 +510,17 @@ describe('IM3 Module 1 integration', () => {
         standardId: hsfIfB4,
         standardTitle: 'HSF-IF.B.4: Interpreting key features of functions from graphs and tables',
         nodeIds: [
+          'math.im3.example.1.1.002',
           'math.im3.example.1.1.003',
+          'math.im3.example.1.2.011',
+          'math.im3.example.1.5.035',
+          'math.im3.example.1.6.036',
           'math.im3.skill.1.1.identify-a-quadratic-maximum-from-its-graph',
           targetNodeId,
           'math.im3.skill.1.1.determine-the-contextual-domain-and-range-of-a-quadratic-model',
           'math.im3.skill.1.1.state-the-domain-and-range-of-a-quadratic-from-its-graph',
         ],
-        workedExampleCount: 1,
+        workedExampleCount: 5,
         guidedPracticeCount: 0,
         independentPracticeCount: 0,
       },
@@ -496,17 +531,19 @@ describe('IM3 Module 1 integration', () => {
         standardTitle:
           'HSF-IF.A.2: Use function notation, evaluate functions for inputs in their domains, and interpret statements that use function notation in terms of a context',
         nodeIds: [
-          'math.im3.example.1.1.002',
           'math.im3.example.1.1.003',
-          'math.im3.example.1.1.004',
-          'math.im3.example.1.1.005',
-          'math.im3.example.1.1.006',
-          'math.im3.example.3.1.001',
-          'math.im3.example.3.1.002',
+          'math.im3.example.2.1.004',
+          'math.im3.example.3.4.013',
+          'math.im3.example.4.2.006',
+          'math.im3.example.5.1.004',
+          'math.im3.example.5.2.011',
+          'math.im3.example.5.3.015',
+          'math.im3.example.6.3.013',
+          'math.im3.example.6.4.023',
           'math.im3.skill.3.1.solve-polynomial-equations-by-graphing',
           targetNodeId,
         ],
-        workedExampleCount: 7,
+        workedExampleCount: 9,
         guidedPracticeCount: 0,
         independentPracticeCount: 0,
       },
@@ -515,17 +552,24 @@ describe('IM3 Module 1 integration', () => {
         standardTitle: 'HSF-IF.B.4: Interpreting key features of functions from graphs and tables',
         nodeIds: [
           'math.im3.skill.1.1.identify-a-quadratic-maximum-from-its-graph',
+          'math.im3.example.1.1.002',
           'math.im3.example.1.1.003',
+          'math.im3.example.1.2.011',
+          'math.im3.example.1.5.035',
+          'math.im3.example.1.6.036',
           'math.im3.example.2.1.001',
-          'math.im3.example.2.1.002',
-          'math.im3.example.2.1.003',
-          'math.im3.example.2.1.004',
           'math.im3.example.2.1.005',
-          'math.im3.example.2.1.006',
           'math.im3.example.2.2.007',
           'math.im3.example.2.2.008',
-          'math.im3.example.4.1.001',
-          'math.im3.example.4.1.002',
+          'math.im3.example.2.2.001',
+          'math.im3.example.4.4.017',
+          'math.im3.example.7.3.012',
+          'math.im3.example.7.4.016',
+          'math.im3.example.9.4.014',
+          'math.im3.example.9.4.018',
+          'math.im3.example.9.5.024',
+          'math.im3.example.9.3.012',
+          'math.im3.example.9.3.013',
           'math.im3.skill.2.1.graph-and-analyze-polynomial-functions',
           'math.im3.skill.2.1.graph-and-analyze-power-functions',
           'math.im3.skill.2.2.approximate-zeros-by-graphing-polynomial-functions',
@@ -536,7 +580,7 @@ describe('IM3 Module 1 integration', () => {
           'math.im3.skill.1.1.state-the-domain-and-range-of-a-quadratic-from-its-graph',
           'math.im3.skill.1.1.determine-the-contextual-domain-and-range-of-a-quadratic-model',
         ],
-        workedExampleCount: 11,
+        workedExampleCount: 18,
         guidedPracticeCount: 0,
         independentPracticeCount: 0,
       },
@@ -1486,9 +1530,10 @@ describe('IM3 Module 1 integration', () => {
         standardTitle: 'HSF-BF.A.1a: Determine an explicit expression, a recursive process, or steps for calculation from a context',
         nodeIds: [
           'math.im3.example.1.1.003',
+          'math.im3.example.1.5.035',
           targetNodeId,
         ],
-        workedExampleCount: 1,
+        workedExampleCount: 2,
         guidedPracticeCount: 0,
         independentPracticeCount: 0,
       },

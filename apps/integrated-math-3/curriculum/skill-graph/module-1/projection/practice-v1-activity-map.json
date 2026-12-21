@@ -3124,6 +3124,101 @@
   "teacherEvidence": {
     "standards": [
       {
+        "standardId": "math.standard.ccss.a-rei-a-1",
+        "standardTitle": "A-REI.A.1",
+        "nodeIds": [],
+        "workedExampleCount": 0,
+        "guidedPracticeCount": 0,
+        "independentPracticeCount": 0
+      },
+      {
+        "standardId": "math.standard.ccss.a-rei-d-10",
+        "standardTitle": "A-REI.D.10",
+        "nodeIds": [
+          "math.im3.example.1.8.050"
+        ],
+        "workedExampleCount": 1,
+        "guidedPracticeCount": 0,
+        "independentPracticeCount": 0
+      },
+      {
+        "standardId": "math.standard.ccss.a-sse-a-2",
+        "standardTitle": "A-SSE.A.2: Use the structure of an expression to rewrite it.",
+        "nodeIds": [
+          "math.im3.example.1.4.023",
+          "math.im3.example.1.4.024",
+          "math.im3.example.1.4.025",
+          "math.im3.example.1.5.029"
+        ],
+        "workedExampleCount": 4,
+        "guidedPracticeCount": 0,
+        "independentPracticeCount": 0
+      },
+      {
+        "standardId": "math.standard.ccss.f-bf-a-2",
+        "standardTitle": "F-BF.A.2",
+        "nodeIds": [],
+        "workedExampleCount": 0,
+        "guidedPracticeCount": 0,
+        "independentPracticeCount": 0
+      },
+      {
+        "standardId": "math.standard.ccss.f-if-a-1",
+        "standardTitle": "F-IF.A.1",
+        "nodeIds": [],
+        "workedExampleCount": 0,
+        "guidedPracticeCount": 0,
+        "independentPracticeCount": 0
+      },
+      {
+        "standardId": "math.standard.ccss.f-if-a-3",
+        "standardTitle": "F-IF.A.3",
+        "nodeIds": [],
+        "workedExampleCount": 0,
+        "guidedPracticeCount": 0,
+        "independentPracticeCount": 0
+      },
+      {
+        "standardId": "math.standard.ccss.f-tf-b-6",
+        "standardTitle": "F-TF.B.6 (+)",
+        "nodeIds": [],
+        "workedExampleCount": 0,
+        "guidedPracticeCount": 0,
+        "independentPracticeCount": 0
+      },
+      {
+        "standardId": "math.standard.ccss.f-tf-b-7",
+        "standardTitle": "F-TF.B.7 (+)",
+        "nodeIds": [],
+        "workedExampleCount": 0,
+        "guidedPracticeCount": 0,
+        "independentPracticeCount": 0
+      },
+      {
+        "standardId": "math.standard.ccss.g-c-b-5",
+        "standardTitle": "G-C.B.5",
+        "nodeIds": [],
+        "workedExampleCount": 0,
+        "guidedPracticeCount": 0,
+        "independentPracticeCount": 0
+      },
+      {
+        "standardId": "math.standard.ccss.g-srt-c-6",
+        "standardTitle": "G-SRT.C.6",
+        "nodeIds": [],
+        "workedExampleCount": 0,
+        "guidedPracticeCount": 0,
+        "independentPracticeCount": 0
+      },
+      {
+        "standardId": "math.standard.ccss.g-srt-c-8",
+        "standardTitle": "G-SRT.C.8",
+        "nodeIds": [],
+        "workedExampleCount": 0,
+        "guidedPracticeCount": 0,
+        "independentPracticeCount": 0
+      },
+      {
         "standardId": "math.standard.ccss.hsa-apr-a-1",
         "standardTitle": "HSA-APR.A.1: Adding, subtracting, and multiplying polynomials",
         "nodeIds": [
@@ -3159,8 +3254,24 @@
         "independentPracticeCount": 0
       },
       {
+        "standardId": "math.standard.ccss.hsa-apr-c-5",
+        "standardTitle": "HSA-APR.C.5 (+)",
+        "nodeIds": [],
+        "workedExampleCount": 0,
+        "guidedPracticeCount": 0,
+        "independentPracticeCount": 0
+      },
+      {
         "standardId": "math.standard.ccss.hsa-apr-d-6",
         "standardTitle": "HSA-APR.D.6: Rewrite simple rational expressions in different forms; write a(x)/b(x) in the form q(x) + r(x)/b(x) where a, b, q, and r are polynomials",
+        "nodeIds": [],
+        "workedExampleCount": 0,
+        "guidedPracticeCount": 0,
+        "independentPracticeCount": 0
+      },
+      {
+        "standardId": "math.standard.ccss.hsa-apr-d-7",
+        "standardTitle": "HSA-APR.D.7 (+)",
         "nodeIds": [],
         "workedExampleCount": 0,
         "guidedPracticeCount": 0,
@@ -3170,8 +3281,8 @@
         "standardId": "math.standard.ccss.hsa-ced-a-1",
         "standardTitle": "HSA-CED.A.1: Creating equations in one variable",
         "nodeIds": [
-          "math.im3.example.1.7.041",
-          "math.im3.example.1.7.042",
+          "math.im3.example.1.2.008",
+          "math.im3.example.1.4.021",
           "math.im3.example.1.7.043",
           "math.im3.example.1.7.044",
           "math.im3.example.1.7.045",
@@ -3197,14 +3308,12 @@
           "math.im3.example.1.1.003",
           "math.im3.example.1.7.041",
           "math.im3.example.1.7.042",
-          "math.im3.example.1.7.043",
-          "math.im3.example.1.7.044",
           "math.im3.example.1.7.045",
           "math.im3.skill.1.7.graph-quadratic-inequalities-in-two-variables",
           "math.im3.skill.1.7.solve-quadratic-inequalities-in-one-variable-by-graphing",
           "math.im3.skill.1.1.determine-the-contextual-domain-and-range-of-a-quadratic-model"
         ],
-        "workedExampleCount": 6,
+        "workedExampleCount": 4,
         "guidedPracticeCount": 0,
         "independentPracticeCount": 0
       },
@@ -3220,37 +3329,6 @@
         "standardId": "math.standard.ccss.hsa-rei-b-4",
         "standardTitle": "HSA-REI.B.4: Solving quadratic equations in one variable",
         "nodeIds": [
-          "math.im3.example.1.1.002",
-          "math.im3.example.1.1.004",
-          "math.im3.example.1.1.005",
-          "math.im3.example.1.1.006",
-          "math.im3.example.1.2.007",
-          "math.im3.example.1.2.008",
-          "math.im3.example.1.2.009",
-          "math.im3.example.1.2.010",
-          "math.im3.example.1.2.011",
-          "math.im3.example.1.4.019",
-          "math.im3.example.1.4.020",
-          "math.im3.example.1.4.021",
-          "math.im3.example.1.4.022",
-          "math.im3.example.1.4.023",
-          "math.im3.example.1.4.024",
-          "math.im3.example.1.4.025",
-          "math.im3.example.1.5.026",
-          "math.im3.example.1.5.027",
-          "math.im3.example.1.5.028",
-          "math.im3.example.1.5.029",
-          "math.im3.example.1.5.030",
-          "math.im3.example.1.5.031",
-          "math.im3.example.1.5.032",
-          "math.im3.example.1.5.033",
-          "math.im3.example.1.5.034",
-          "math.im3.example.1.5.035",
-          "math.im3.example.1.6.036",
-          "math.im3.example.1.6.037",
-          "math.im3.example.1.6.038",
-          "math.im3.example.1.6.039",
-          "math.im3.example.1.6.040",
           "math.im3.skill.1.2.interpret-solutions-roots-in-context",
           "math.im3.skill.1.2.solve-quadratic-equations-by-graphing",
           "math.im3.skill.1.4.recognize-special-factor-patterns-gcf-trinomials-difference",
@@ -3263,7 +3341,49 @@
           "math.im3.skill.1.2.find-two-numbers-with-given-sum-and-product-by-graphing",
           "math.im3.skill.1.2.estimate-roots-by-graphing"
         ],
-        "workedExampleCount": 31,
+        "workedExampleCount": 0,
+        "guidedPracticeCount": 0,
+        "independentPracticeCount": 0
+      },
+      {
+        "standardId": "math.standard.ccss.hsa-rei-b-4a",
+        "standardTitle": "HSA-REI.B.4a",
+        "nodeIds": [
+          "math.im3.example.1.5.029",
+          "math.im3.example.1.5.030",
+          "math.im3.example.1.5.031",
+          "math.im3.example.1.5.032"
+        ],
+        "workedExampleCount": 4,
+        "guidedPracticeCount": 0,
+        "independentPracticeCount": 0
+      },
+      {
+        "standardId": "math.standard.ccss.hsa-rei-b-4b",
+        "standardTitle": "HSA-REI.B.4b: Solve a quadratic equation. Express nonreal solutions as complex numbers.",
+        "nodeIds": [
+          "math.im3.example.1.3.014",
+          "math.im3.example.1.4.019",
+          "math.im3.example.1.4.020",
+          "math.im3.example.1.4.021",
+          "math.im3.example.1.4.022",
+          "math.im3.example.1.4.023",
+          "math.im3.example.1.4.024",
+          "math.im3.example.1.4.025",
+          "math.im3.example.1.5.026",
+          "math.im3.example.1.5.027",
+          "math.im3.example.1.5.028",
+          "math.im3.example.1.5.030",
+          "math.im3.example.1.5.031",
+          "math.im3.example.1.5.032",
+          "math.im3.example.1.6.036",
+          "math.im3.example.1.6.037",
+          "math.im3.example.1.6.038",
+          "math.im3.example.1.6.039",
+          "math.im3.example.1.6.040",
+          "math.im3.example.1.8.051"
+        ],
+        "workedExampleCount": 20,
         "guidedPracticeCount": 0,
         "independentPracticeCount": 0
       },
@@ -3275,26 +3395,76 @@
           "math.im3.example.1.8.047",
           "math.im3.example.1.8.048",
           "math.im3.example.1.8.049",
-          "math.im3.example.1.8.050",
-          "math.im3.example.1.8.051",
-          "math.im3.example.1.8.052",
           "math.im3.skill.1.8.solve-systems-involving-a-linear-and-a-quadratic-equation",
           "math.im3.skill.1.8.solve-systems-of-two-quadratic-equations"
         ],
-        "workedExampleCount": 7,
+        "workedExampleCount": 4,
+        "guidedPracticeCount": 0,
+        "independentPracticeCount": 0
+      },
+      {
+        "standardId": "math.standard.ccss.hsa-rei-d-11",
+        "standardTitle": "HSA-REI.D.11: Explain why intersections solve f(x) = g(x). Estimate the solutions.",
+        "nodeIds": [
+          "math.im3.example.1.2.007",
+          "math.im3.example.1.2.008",
+          "math.im3.example.1.2.009",
+          "math.im3.example.1.2.010",
+          "math.im3.example.1.2.011",
+          "math.im3.example.1.7.043",
+          "math.im3.example.1.7.044",
+          "math.im3.example.1.8.048",
+          "math.im3.example.1.8.049",
+          "math.im3.example.1.8.052"
+        ],
+        "workedExampleCount": 10,
+        "guidedPracticeCount": 0,
+        "independentPracticeCount": 0
+      },
+      {
+        "standardId": "math.standard.ccss.hsa-sse-a-1a",
+        "standardTitle": "HSA-SSE.A.1a",
+        "nodeIds": [],
+        "workedExampleCount": 0,
         "guidedPracticeCount": 0,
         "independentPracticeCount": 0
       },
       {
         "standardId": "math.standard.ccss.hsa-sse-b-3",
         "standardTitle": "HSA-SSE.B.3: Choosing and producing equivalent forms of expressions",
+        "nodeIds": [],
+        "workedExampleCount": 0,
+        "guidedPracticeCount": 0,
+        "independentPracticeCount": 0
+      },
+      {
+        "standardId": "math.standard.ccss.hsa-sse-b-3a",
+        "standardTitle": "HSA-SSE.B.3a",
         "nodeIds": [
-          "math.im3.example.1.1.002",
-          "math.im3.example.1.1.004",
-          "math.im3.example.1.1.005",
-          "math.im3.example.1.1.006"
+          "math.im3.example.1.4.019",
+          "math.im3.example.1.4.020",
+          "math.im3.example.1.4.022"
         ],
-        "workedExampleCount": 4,
+        "workedExampleCount": 3,
+        "guidedPracticeCount": 0,
+        "independentPracticeCount": 0
+      },
+      {
+        "standardId": "math.standard.ccss.hsa-sse-b-3b",
+        "standardTitle": "HSA-SSE.B.3b",
+        "nodeIds": [
+          "math.im3.example.1.5.033",
+          "math.im3.example.1.5.034"
+        ],
+        "workedExampleCount": 2,
+        "guidedPracticeCount": 0,
+        "independentPracticeCount": 0
+      },
+      {
+        "standardId": "math.standard.ccss.hsa-sse-b-4",
+        "standardTitle": "HSA-SSE.B.4",
+        "nodeIds": [],
+        "workedExampleCount": 0,
         "guidedPracticeCount": 0,
         "independentPracticeCount": 0
       },
@@ -3311,9 +3481,26 @@
         "standardTitle": "HSF-BF.A.1a: Determine an explicit expression, a recursive process, or steps for calculation from a context",
         "nodeIds": [
           "math.im3.example.1.1.003",
+          "math.im3.example.1.5.035",
           "math.im3.skill.1.1.build-and-simplify-a-quadratic-profit-model-from-context"
         ],
-        "workedExampleCount": 1,
+        "workedExampleCount": 2,
+        "guidedPracticeCount": 0,
+        "independentPracticeCount": 0
+      },
+      {
+        "standardId": "math.standard.ccss.hsf-bf-a-1b",
+        "standardTitle": "HSF-BF.A.1b",
+        "nodeIds": [],
+        "workedExampleCount": 0,
+        "guidedPracticeCount": 0,
+        "independentPracticeCount": 0
+      },
+      {
+        "standardId": "math.standard.ccss.hsf-bf-a-1c",
+        "standardTitle": "HSF-BF.A.1c (+)",
+        "nodeIds": [],
+        "workedExampleCount": 0,
         "guidedPracticeCount": 0,
         "independentPracticeCount": 0
       },
@@ -3334,6 +3521,38 @@
         "independentPracticeCount": 0
       },
       {
+        "standardId": "math.standard.ccss.hsf-bf-b-4a",
+        "standardTitle": "HSF-BF.B.4a",
+        "nodeIds": [],
+        "workedExampleCount": 0,
+        "guidedPracticeCount": 0,
+        "independentPracticeCount": 0
+      },
+      {
+        "standardId": "math.standard.ccss.hsf-bf-b-4b",
+        "standardTitle": "HSF-BF.B.4b (+)",
+        "nodeIds": [],
+        "workedExampleCount": 0,
+        "guidedPracticeCount": 0,
+        "independentPracticeCount": 0
+      },
+      {
+        "standardId": "math.standard.ccss.hsf-bf-b-4c",
+        "standardTitle": "HSF-BF.B.4c (+)",
+        "nodeIds": [],
+        "workedExampleCount": 0,
+        "guidedPracticeCount": 0,
+        "independentPracticeCount": 0
+      },
+      {
+        "standardId": "math.standard.ccss.hsf-bf-b-4d",
+        "standardTitle": "HSF-BF.B.4d (+)",
+        "nodeIds": [],
+        "workedExampleCount": 0,
+        "guidedPracticeCount": 0,
+        "independentPracticeCount": 0
+      },
+      {
         "standardId": "math.standard.ccss.hsf-bf-b-5",
         "standardTitle": "HSF-BF.B.5: Understanding the inverse relationship between exponents and logarithms",
         "nodeIds": [],
@@ -3345,14 +3564,10 @@
         "standardId": "math.standard.ccss.hsf-if-a-2",
         "standardTitle": "HSF-IF.A.2: Use function notation, evaluate functions for inputs in their domains, and interpret statements that use function notation in terms of a context",
         "nodeIds": [
-          "math.im3.example.1.1.002",
           "math.im3.example.1.1.003",
-          "math.im3.example.1.1.004",
-          "math.im3.example.1.1.005",
-          "math.im3.example.1.1.006",
           "math.im3.skill.1.1.find-and-interpret-the-maximum-of-a-quadratic-profit-model"
         ],
-        "workedExampleCount": 5,
+        "workedExampleCount": 1,
         "guidedPracticeCount": 0,
         "independentPracticeCount": 0
       },
@@ -3360,13 +3575,17 @@
         "standardId": "math.standard.ccss.hsf-if-b-4",
         "standardTitle": "HSF-IF.B.4: Interpreting key features of functions from graphs and tables",
         "nodeIds": [
+          "math.im3.example.1.1.002",
           "math.im3.example.1.1.003",
+          "math.im3.example.1.2.011",
+          "math.im3.example.1.5.035",
+          "math.im3.example.1.6.036",
           "math.im3.skill.1.1.identify-a-quadratic-maximum-from-its-graph",
           "math.im3.skill.1.1.find-and-interpret-the-maximum-of-a-quadratic-profit-model",
           "math.im3.skill.1.1.determine-the-contextual-domain-and-range-of-a-quadratic-model",
           "math.im3.skill.1.1.state-the-domain-and-range-of-a-quadratic-from-its-graph"
         ],
-        "workedExampleCount": 1,
+        "workedExampleCount": 5,
         "guidedPracticeCount": 0,
         "independentPracticeCount": 0
       },
@@ -3386,13 +3605,16 @@
         "standardId": "math.standard.ccss.hsf-if-b-6",
         "standardTitle": "HSF-IF.B.6: Calculate and interpret the average rate of change of a function (presented symbolically or as a table) over a specified interval. Estimate the rate of change from a graph.",
         "nodeIds": [
+          "math.im3.example.1.1.004",
+          "math.im3.example.1.1.005",
+          "math.im3.example.1.1.006",
           "math.im3.skill.1.1.find-and-interpret-the-average-rate-of-change",
           "math.im3.skill.1.1.calculate-average-rate-of-change-from-an-equation",
           "math.im3.skill.1.1.calculate-average-rate-of-change-from-a-table",
           "math.im3.skill.1.1.estimate-and-verify-average-rate-of-change-from-a-graph",
           "math.im3.skill.1.1.interpret-average-rate-of-change-in-context"
         ],
-        "workedExampleCount": 0,
+        "workedExampleCount": 3,
         "guidedPracticeCount": 0,
         "independentPracticeCount": 0
       },
@@ -3419,13 +3641,8 @@
       {
         "standardId": "math.standard.ccss.hsf-if-c-7c",
         "standardTitle": "HSF-IF.C.7c: Graph polynomial functions, identifying zeros when suitable factorizations are available, and showing end behavior",
-        "nodeIds": [
-          "math.im3.example.1.1.002",
-          "math.im3.example.1.1.004",
-          "math.im3.example.1.1.005",
-          "math.im3.example.1.1.006"
-        ],
-        "workedExampleCount": 4,
+        "nodeIds": [],
+        "workedExampleCount": 0,
         "guidedPracticeCount": 0,
         "independentPracticeCount": 0
       },
@@ -3446,18 +3663,39 @@
         "independentPracticeCount": 0
       },
       {
+        "standardId": "math.standard.ccss.hsf-if-c-8a",
+        "standardTitle": "HSF-IF.C.8a",
+        "nodeIds": [
+          "math.im3.example.1.5.033",
+          "math.im3.example.1.5.034",
+          "math.im3.example.1.5.035"
+        ],
+        "workedExampleCount": 3,
+        "guidedPracticeCount": 0,
+        "independentPracticeCount": 0
+      },
+      {
         "standardId": "math.standard.ccss.hsf-if-c-9",
         "standardTitle": "HSF-IF.C.9: Compare properties of two functions each represented in a different way (algebraically, graphically, numerically in tables, or by verbal descriptions).",
         "nodeIds": [
+          "math.im3.example.1.1.002",
           "math.im3.skill.1.1.compare-maximum-values-of-quadratic-functions"
         ],
-        "workedExampleCount": 0,
+        "workedExampleCount": 1,
         "guidedPracticeCount": 0,
         "independentPracticeCount": 0
       },
       {
         "standardId": "math.standard.ccss.hsf-le-a-1",
         "standardTitle": "HSF-LE.A.1: Distinguish between situations that can be modeled with linear functions and with exponential functions",
+        "nodeIds": [],
+        "workedExampleCount": 0,
+        "guidedPracticeCount": 0,
+        "independentPracticeCount": 0
+      },
+      {
+        "standardId": "math.standard.ccss.hsf-le-a-1c",
+        "standardTitle": "HSF-LE.A.1c",
         "nodeIds": [],
         "workedExampleCount": 0,
         "guidedPracticeCount": 0,
@@ -3504,6 +3742,14 @@
         "independentPracticeCount": 0
       },
       {
+        "standardId": "math.standard.ccss.hsf-tf-a-3",
+        "standardTitle": "HSF-TF.A.3 (+)",
+        "nodeIds": [],
+        "workedExampleCount": 0,
+        "guidedPracticeCount": 0,
+        "independentPracticeCount": 0
+      },
+      {
         "standardId": "math.standard.ccss.hsf-tf-a-4",
         "standardTitle": "HSF-TF.A.4: Use the unit circle to explain symmetry and periodicity of trigonometric functions",
         "nodeIds": [],
@@ -3520,8 +3766,34 @@
         "independentPracticeCount": 0
       },
       {
+        "standardId": "math.standard.ccss.hsn-cn-a-3",
+        "standardTitle": "HSN-CN.A.3 (+)",
+        "nodeIds": [
+          "math.im3.example.1.3.018"
+        ],
+        "workedExampleCount": 1,
+        "guidedPracticeCount": 0,
+        "independentPracticeCount": 0
+      },
+      {
+        "standardId": "math.standard.ccss.hsn-cn-c-9",
+        "standardTitle": "HSN-CN.C.9 (+): Know the Fundamental Theorem of Algebra. Show that it holds for quadratic polynomials.",
+        "nodeIds": [],
+        "workedExampleCount": 0,
+        "guidedPracticeCount": 0,
+        "independentPracticeCount": 0
+      },
+      {
         "standardId": "math.standard.ccss.hss-ic-a-1",
         "standardTitle": "HSS-IC.A.1: Understand statistics as a process for making inferences about population parameters based on a random sample from that population",
+        "nodeIds": [],
+        "workedExampleCount": 0,
+        "guidedPracticeCount": 0,
+        "independentPracticeCount": 0
+      },
+      {
+        "standardId": "math.standard.ccss.hss-ic-a-2",
+        "standardTitle": "HSS-IC.A.2",
         "nodeIds": [],
         "workedExampleCount": 0,
         "guidedPracticeCount": 0,
@@ -3584,8 +3856,32 @@
         "independentPracticeCount": 0
       },
       {
+        "standardId": "math.standard.ccss.hss-id-a-4",
+        "standardTitle": "HSS-ID.A.4",
+        "nodeIds": [],
+        "workedExampleCount": 0,
+        "guidedPracticeCount": 0,
+        "independentPracticeCount": 0
+      },
+      {
         "standardId": "math.standard.ccss.hss-id-b-6",
         "standardTitle": "HSS-ID.B.6: Represent data on two quantitative variables, and describe how those variables vary together",
+        "nodeIds": [],
+        "workedExampleCount": 0,
+        "guidedPracticeCount": 0,
+        "independentPracticeCount": 0
+      },
+      {
+        "standardId": "math.standard.ccss.hss-id-b-6a",
+        "standardTitle": "HSS-ID.B.6a",
+        "nodeIds": [],
+        "workedExampleCount": 0,
+        "guidedPracticeCount": 0,
+        "independentPracticeCount": 0
+      },
+      {
+        "standardId": "math.standard.ccss.hss-md-a-1",
+        "standardTitle": "HSS-MD.A.1 (+)",
         "nodeIds": [],
         "workedExampleCount": 0,
         "guidedPracticeCount": 0,
@@ -3595,21 +3891,25 @@
         "standardId": "math.standard.ccss.n-cn-a-1",
         "standardTitle": "N-CN.A.1: Knowing the definition of complex numbers",
         "nodeIds": [
-          "math.im3.example.1.1.002",
-          "math.im3.example.1.1.004",
-          "math.im3.example.1.1.005",
-          "math.im3.example.1.1.006",
           "math.im3.example.1.3.012",
           "math.im3.example.1.3.013",
-          "math.im3.example.1.3.014",
           "math.im3.example.1.3.015",
-          "math.im3.example.1.3.016",
-          "math.im3.example.1.3.017",
-          "math.im3.example.1.3.018",
           "math.im3.skill.1.3.perform-operations-with-complex-numbers",
           "math.im3.skill.1.3.understand-and-use-the-imaginary-unit-i"
         ],
-        "workedExampleCount": 11,
+        "workedExampleCount": 3,
+        "guidedPracticeCount": 0,
+        "independentPracticeCount": 0
+      },
+      {
+        "standardId": "math.standard.ccss.n-cn-a-2",
+        "standardTitle": "N-CN.A.2",
+        "nodeIds": [
+          "math.im3.example.1.3.013",
+          "math.im3.example.1.3.016",
+          "math.im3.example.1.3.017"
+        ],
+        "workedExampleCount": 3,
         "guidedPracticeCount": 0,
         "independentPracticeCount": 0
       },
@@ -3617,21 +3917,15 @@
         "standardId": "math.standard.ccss.n-cn-c-7",
         "standardTitle": "N-CN.C.7: Solving quadratics with complex solutions",
         "nodeIds": [
-          "math.im3.example.1.1.002",
-          "math.im3.example.1.1.004",
-          "math.im3.example.1.1.005",
-          "math.im3.example.1.1.006",
-          "math.im3.example.1.3.012",
-          "math.im3.example.1.3.013",
           "math.im3.example.1.3.014",
-          "math.im3.example.1.3.015",
-          "math.im3.example.1.3.016",
-          "math.im3.example.1.3.017",
-          "math.im3.example.1.3.018",
+          "math.im3.example.1.4.025",
+          "math.im3.example.1.5.028",
+          "math.im3.example.1.5.032",
+          "math.im3.example.1.6.038",
           "math.im3.skill.1.3.perform-operations-with-complex-numbers",
           "math.im3.skill.1.3.understand-and-use-the-imaginary-unit-i"
         ],
-        "workedExampleCount": 11,
+        "workedExampleCount": 5,
         "guidedPracticeCount": 0,
         "independentPracticeCount": 0
       },
@@ -3646,6 +3940,22 @@
       {
         "standardId": "math.standard.ccss.n-rn-a-2",
         "standardTitle": "N-RN.A.2: Rewriting expressions involving radicals and rational exponents",
+        "nodeIds": [],
+        "workedExampleCount": 0,
+        "guidedPracticeCount": 0,
+        "independentPracticeCount": 0
+      },
+      {
+        "standardId": "math.standard.ccss.s-cp-b-9",
+        "standardTitle": "S-CP.B.9 (+)",
+        "nodeIds": [],
+        "workedExampleCount": 0,
+        "guidedPracticeCount": 0,
+        "independentPracticeCount": 0
+      },
+      {
+        "standardId": "math.standard.ccss.s-id-c-9",
+        "standardTitle": "S-ID.C.9",
         "nodeIds": [],
         "workedExampleCount": 0,
         "guidedPracticeCount": 0,
@@ -3928,7 +4238,9 @@
         "nodeId": "math.im3.skill.1.6.use-the-discriminant-to-determine-the-number-and-type-of-sol",
         "title": "1o: Use the discriminant to determine the number and type of solutions",
         "kind": "skill",
-        "standardsCovered": [],
+        "standardsCovered": [
+          "math.standard.ccss.hsa-rei-b-4"
+        ],
         "prerequisitesMet": true,
         "independentPracticeReady": false,
         "equivalentNodeIds": []
@@ -3937,7 +4249,9 @@
         "nodeId": "math.im3.skill.1.6.use-the-quadratic-formula-to-solve-equations",
         "title": "1n: Use the Quadratic Formula to solve equations",
         "kind": "skill",
-        "standardsCovered": [],
+        "standardsCovered": [
+          "math.standard.ccss.hsa-rei-b-4"
+        ],
         "prerequisitesMet": true,
         "independentPracticeReady": false,
         "equivalentNodeIds": []

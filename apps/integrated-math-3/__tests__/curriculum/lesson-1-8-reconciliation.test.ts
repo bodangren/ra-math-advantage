@@ -48,10 +48,6 @@ const RAW_EXAMPLES_1_TO_4 =
   "1-8, Examples 1-4 — Solve a Linear-Quadratic System by Using Substitution; Solve a Linear-Quadratic System by Using Elimination; Use a System to Solve a Quadratic Equation; Solve a Linear-Quadratic System by Graphing";
 const RAW_EXAMPLES_5_TO_7 =
   "1-8, Examples 5-7 — Solve a Quadratic-Quadratic System Graphically; Solve a Quadratic-Quadratic System Algebraically; Use a System to Solve a Quadratic Equation";
-const DRAFT_RAW_EXAMPLES_1_TO_4 =
-  "1-8, Examples 1-4 — Solve by Substitution or Elimination; Solve by Substitution or Elimination; Use Systems to Solve Quadratic Equations; Apply to Civil Engineering";
-const DRAFT_RAW_EXAMPLES_5_TO_7 =
-  "1-8, Examples 5-7 — Solve by Graphing; Solve Quadratic-Quadratic Systems Algebraically; More Systems Leading to Quadratic Equations";
 
 const examples = [
   {
@@ -231,29 +227,12 @@ describe("IM3 Lesson 1-8 catalog consistency", () => {
         const candidate = catalog.nodes.find(
           (node) => node.id === example.nodeId,
         );
-        const { rawText: canonicalRawText, ...canonicalMetadata } =
-          canonical?.metadata ?? {};
-        const { rawText: candidateRawText, ...candidateMetadata } =
-          candidate?.metadata ?? {};
-        const draftCatalog = catalog === draftNodesJson;
-        const expectedRawText =
-          example.exampleNumber <= 4
-            ? draftCatalog
-              ? DRAFT_RAW_EXAMPLES_1_TO_4
-              : RAW_EXAMPLES_1_TO_4
-            : draftCatalog
-              ? DRAFT_RAW_EXAMPLES_5_TO_7
-              : RAW_EXAMPLES_5_TO_7;
-        expect(candidateRawText).toBe(expectedRawText);
-        expect(canonicalRawText).toBe(
+        expect(canonical?.metadata?.rawText).toBe(
           example.exampleNumber <= 4
             ? RAW_EXAMPLES_1_TO_4
             : RAW_EXAMPLES_5_TO_7,
         );
-        expect({ ...candidate, metadata: candidateMetadata }).toEqual({
-          ...canonical,
-          metadata: canonicalMetadata,
-        });
+        expect(candidate).toEqual(canonical);
       }
     }
   });

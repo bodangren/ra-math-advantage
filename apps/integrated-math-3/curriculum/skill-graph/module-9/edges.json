@@ -1,129 +1,24 @@
 {
   "edges": [
     {
-      "id": "math.alignment.im3-example-9-1-001-to-ccss-hsf-tf-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.9.1.001",
-      "targetId": "math.standard.ccss.hsf-tf-a-1",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:step-by-step-solver:unit-circle-values",
-        "family-objective:step-by-step-solver:inverse-trig",
-        "family-objective:comprehension-quiz:trigonometric-vocabulary"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-1; Aligned via problem family step-by-step-solver:unit-circle-values objective; Aligned via problem family step-by-step-solver:inverse-trig objective; Aligned via problem family comprehension-quiz:trigonometric-vocabulary objective",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
       "id": "math.alignment.im3-example-9-1-001-to-ccss-hsf-tf-a-2",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.9.1.001",
       "targetId": "math.standard.ccss.hsf-tf-a-2",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:unit-circle-values",
-        "family-objective:step-by-step-solver:reference-angles",
-        "family-objective:step-by-step-solver:inverse-trig",
-        "family-objective:comprehension-quiz:trigonometric-vocabulary"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:unit-circle-values objective; Aligned via problem family step-by-step-solver:reference-angles objective; Aligned via problem family step-by-step-solver:inverse-trig objective; Aligned via problem family comprehension-quiz:trigonometric-vocabulary objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-9-1-001-to-ccss-hsf-tf-a-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.9.1.001",
-      "targetId": "math.standard.ccss.hsf-tf-a-4",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:periodic-modeling",
-        "family-objective:step-by-step-solver:symmetry-periodicity"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:periodic-modeling objective; Aligned via problem family step-by-step-solver:symmetry-periodicity objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-9-1-001-to-ccss-hsf-tf-b-5",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.9.1.001",
-      "targetId": "math.standard.ccss.hsf-tf-b-5",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:periodic-modeling",
-        "family-objective:graphing-explorer:sine-cosine-graphs",
-        "family-objective:graphing-explorer:tangent-reciprocal-graphs",
-        "family-objective:graphing-explorer:trig-transformations"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:periodic-modeling objective; Aligned via problem family graphing-explorer:sine-cosine-graphs objective; Aligned via problem family graphing-explorer:tangent-reciprocal-graphs objective; Aligned via problem family graphing-explorer:trig-transformations objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-9-1-002-to-ccss-hsf-tf-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.9.1.002",
-      "targetId": "math.standard.ccss.hsf-tf-a-1",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:step-by-step-solver:unit-circle-values",
-        "family-objective:step-by-step-solver:inverse-trig",
-        "family-objective:comprehension-quiz:trigonometric-vocabulary"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.1.001"
+        }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-1; Aligned via problem family step-by-step-solver:unit-circle-values objective; Aligned via problem family step-by-step-solver:inverse-trig objective; Aligned via problem family comprehension-quiz:trigonometric-vocabulary objective",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -131,97 +26,20 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.9.1.002",
       "targetId": "math.standard.ccss.hsf-tf-a-2",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:unit-circle-values",
-        "family-objective:step-by-step-solver:reference-angles",
-        "family-objective:step-by-step-solver:inverse-trig",
-        "family-objective:comprehension-quiz:trigonometric-vocabulary"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:unit-circle-values objective; Aligned via problem family step-by-step-solver:reference-angles objective; Aligned via problem family step-by-step-solver:inverse-trig objective; Aligned via problem family comprehension-quiz:trigonometric-vocabulary objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-9-1-002-to-ccss-hsf-tf-a-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.9.1.002",
-      "targetId": "math.standard.ccss.hsf-tf-a-4",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:periodic-modeling",
-        "family-objective:step-by-step-solver:symmetry-periodicity"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:periodic-modeling objective; Aligned via problem family step-by-step-solver:symmetry-periodicity objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-9-1-002-to-ccss-hsf-tf-b-5",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.9.1.002",
-      "targetId": "math.standard.ccss.hsf-tf-b-5",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:periodic-modeling",
-        "family-objective:graphing-explorer:sine-cosine-graphs",
-        "family-objective:graphing-explorer:tangent-reciprocal-graphs",
-        "family-objective:graphing-explorer:trig-transformations"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:periodic-modeling objective; Aligned via problem family graphing-explorer:sine-cosine-graphs objective; Aligned via problem family graphing-explorer:tangent-reciprocal-graphs objective; Aligned via problem family graphing-explorer:trig-transformations objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-9-1-003-to-ccss-hsf-tf-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.9.1.003",
-      "targetId": "math.standard.ccss.hsf-tf-a-1",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:step-by-step-solver:unit-circle-values",
-        "family-objective:step-by-step-solver:inverse-trig",
-        "family-objective:comprehension-quiz:trigonometric-vocabulary"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.1.002"
+        }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-1; Aligned via problem family step-by-step-solver:unit-circle-values objective; Aligned via problem family step-by-step-solver:inverse-trig objective; Aligned via problem family comprehension-quiz:trigonometric-vocabulary objective",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -229,23 +47,20 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.9.1.003",
       "targetId": "math.standard.ccss.hsf-tf-a-2",
-      "weight": 0.5,
-      "confidence": "medium",
+      "weight": 0.75,
+      "confidence": "high",
       "sourceRefs": [
-        "family-objective:step-by-step-solver:unit-circle-values",
-        "family-objective:step-by-step-solver:reference-angles",
-        "family-objective:step-by-step-solver:inverse-trig",
-        "family-objective:comprehension-quiz:trigonometric-vocabulary"
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.1.003"
+        }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:unit-circle-values objective; Aligned via problem family step-by-step-solver:reference-angles objective; Aligned via problem family step-by-step-solver:inverse-trig objective; Aligned via problem family comprehension-quiz:trigonometric-vocabulary objective",
       "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
+        "isPrimary": true,
+        "course": "im3"
       }
     },
     {
@@ -254,44 +69,19 @@
       "sourceId": "math.im3.example.9.1.003",
       "targetId": "math.standard.ccss.hsf-tf-a-4",
       "weight": 0.5,
-      "confidence": "medium",
+      "confidence": "high",
       "sourceRefs": [
-        "family-objective:step-by-step-solver:periodic-modeling",
-        "family-objective:step-by-step-solver:symmetry-periodicity"
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.1.003"
+        }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:periodic-modeling objective; Aligned via problem family step-by-step-solver:symmetry-periodicity objective",
       "metadata": {
         "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-9-1-003-to-ccss-hsf-tf-b-5",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.9.1.003",
-      "targetId": "math.standard.ccss.hsf-tf-b-5",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:periodic-modeling",
-        "family-objective:graphing-explorer:sine-cosine-graphs",
-        "family-objective:graphing-explorer:tangent-reciprocal-graphs",
-        "family-objective:graphing-explorer:trig-transformations"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:periodic-modeling objective; Aligned via problem family graphing-explorer:sine-cosine-graphs objective; Aligned via problem family graphing-explorer:tangent-reciprocal-graphs objective; Aligned via problem family graphing-explorer:trig-transformations objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -303,93 +93,16 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:step-by-step-solver:unit-circle-values",
-        "family-objective:step-by-step-solver:inverse-trig",
-        "family-objective:comprehension-quiz:trigonometric-vocabulary"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.1.004"
+        }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-1; Aligned via problem family step-by-step-solver:unit-circle-values objective; Aligned via problem family step-by-step-solver:inverse-trig objective; Aligned via problem family comprehension-quiz:trigonometric-vocabulary objective",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-9-1-004-to-ccss-hsf-tf-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.9.1.004",
-      "targetId": "math.standard.ccss.hsf-tf-a-2",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:unit-circle-values",
-        "family-objective:step-by-step-solver:reference-angles",
-        "family-objective:step-by-step-solver:inverse-trig",
-        "family-objective:comprehension-quiz:trigonometric-vocabulary"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:unit-circle-values objective; Aligned via problem family step-by-step-solver:reference-angles objective; Aligned via problem family step-by-step-solver:inverse-trig objective; Aligned via problem family comprehension-quiz:trigonometric-vocabulary objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-9-1-004-to-ccss-hsf-tf-a-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.9.1.004",
-      "targetId": "math.standard.ccss.hsf-tf-a-4",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:periodic-modeling",
-        "family-objective:step-by-step-solver:symmetry-periodicity"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:periodic-modeling objective; Aligned via problem family step-by-step-solver:symmetry-periodicity objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-9-1-004-to-ccss-hsf-tf-b-5",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.9.1.004",
-      "targetId": "math.standard.ccss.hsf-tf-b-5",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:periodic-modeling",
-        "family-objective:graphing-explorer:sine-cosine-graphs",
-        "family-objective:graphing-explorer:tangent-reciprocal-graphs",
-        "family-objective:graphing-explorer:trig-transformations"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:periodic-modeling objective; Aligned via problem family graphing-explorer:sine-cosine-graphs objective; Aligned via problem family graphing-explorer:tangent-reciprocal-graphs objective; Aligned via problem family graphing-explorer:trig-transformations objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -397,97 +110,20 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.9.1.005",
       "targetId": "math.standard.ccss.hsf-tf-a-1",
-      "weight": 0.75,
+      "weight": 0.5,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:step-by-step-solver:unit-circle-values",
-        "family-objective:step-by-step-solver:inverse-trig",
-        "family-objective:comprehension-quiz:trigonometric-vocabulary"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.1.005"
+        }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-1; Aligned via problem family step-by-step-solver:unit-circle-values objective; Aligned via problem family step-by-step-solver:inverse-trig objective; Aligned via problem family comprehension-quiz:trigonometric-vocabulary objective",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-9-1-005-to-ccss-hsf-tf-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.9.1.005",
-      "targetId": "math.standard.ccss.hsf-tf-a-2",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:unit-circle-values",
-        "family-objective:step-by-step-solver:reference-angles",
-        "family-objective:step-by-step-solver:inverse-trig",
-        "family-objective:comprehension-quiz:trigonometric-vocabulary"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:unit-circle-values objective; Aligned via problem family step-by-step-solver:reference-angles objective; Aligned via problem family step-by-step-solver:inverse-trig objective; Aligned via problem family comprehension-quiz:trigonometric-vocabulary objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-9-1-005-to-ccss-hsf-tf-a-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.9.1.005",
-      "targetId": "math.standard.ccss.hsf-tf-a-4",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:periodic-modeling",
-        "family-objective:step-by-step-solver:symmetry-periodicity"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:periodic-modeling objective; Aligned via problem family step-by-step-solver:symmetry-periodicity objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-9-1-005-to-ccss-hsf-tf-b-5",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.9.1.005",
-      "targetId": "math.standard.ccss.hsf-tf-b-5",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:periodic-modeling",
-        "family-objective:graphing-explorer:sine-cosine-graphs",
-        "family-objective:graphing-explorer:tangent-reciprocal-graphs",
-        "family-objective:graphing-explorer:trig-transformations"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:periodic-modeling objective; Aligned via problem family graphing-explorer:sine-cosine-graphs objective; Aligned via problem family graphing-explorer:tangent-reciprocal-graphs objective; Aligned via problem family graphing-explorer:trig-transformations objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -495,222 +131,83 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.9.1.006",
       "targetId": "math.standard.ccss.hsf-tf-a-1",
-      "weight": 0.75,
+      "weight": 0.5,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:step-by-step-solver:unit-circle-values",
-        "family-objective:step-by-step-solver:inverse-trig",
-        "family-objective:comprehension-quiz:trigonometric-vocabulary"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.1.006"
+        }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-1; Aligned via problem family step-by-step-solver:unit-circle-values objective; Aligned via problem family step-by-step-solver:inverse-trig objective; Aligned via problem family comprehension-quiz:trigonometric-vocabulary objective",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-9-1-006-to-ccss-hsf-tf-a-2",
+      "id": "math.alignment.im3-example-9-1-006-to-ccss-g-c-b-5",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.9.1.006",
-      "targetId": "math.standard.ccss.hsf-tf-a-2",
+      "targetId": "math.standard.ccss.g-c-b-5",
       "weight": 0.5,
-      "confidence": "medium",
+      "confidence": "high",
       "sourceRefs": [
-        "family-objective:step-by-step-solver:unit-circle-values",
-        "family-objective:step-by-step-solver:reference-angles",
-        "family-objective:step-by-step-solver:inverse-trig",
-        "family-objective:comprehension-quiz:trigonometric-vocabulary"
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.1.006"
+        }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:unit-circle-values objective; Aligned via problem family step-by-step-solver:reference-angles objective; Aligned via problem family step-by-step-solver:inverse-trig objective; Aligned via problem family comprehension-quiz:trigonometric-vocabulary objective",
       "metadata": {
         "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-9-1-006-to-ccss-hsf-tf-a-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.9.1.006",
-      "targetId": "math.standard.ccss.hsf-tf-a-4",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:periodic-modeling",
-        "family-objective:step-by-step-solver:symmetry-periodicity"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:periodic-modeling objective; Aligned via problem family step-by-step-solver:symmetry-periodicity objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-9-1-006-to-ccss-hsf-tf-b-5",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.9.1.006",
-      "targetId": "math.standard.ccss.hsf-tf-b-5",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:periodic-modeling",
-        "family-objective:graphing-explorer:sine-cosine-graphs",
-        "family-objective:graphing-explorer:tangent-reciprocal-graphs",
-        "family-objective:graphing-explorer:trig-transformations"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:periodic-modeling objective; Aligned via problem family graphing-explorer:sine-cosine-graphs objective; Aligned via problem family graphing-explorer:tangent-reciprocal-graphs objective; Aligned via problem family graphing-explorer:trig-transformations objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-9-2-007-to-ccss-hsf-tf-a-1",
+      "id": "math.alignment.im3-example-9-2-007-to-ccss-g-srt-c-6",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.9.2.007",
-      "targetId": "math.standard.ccss.hsf-tf-a-1",
+      "targetId": "math.standard.ccss.g-srt-c-6",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.2.007"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-2",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-9-2-007-to-ccss-hsf-tf-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.9.2.007",
-      "targetId": "math.standard.ccss.hsf-tf-a-2",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-2",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-9-2-008-to-ccss-hsf-tf-a-1",
+      "id": "math.alignment.im3-example-9-2-008-to-ccss-g-srt-c-6",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.9.2.008",
-      "targetId": "math.standard.ccss.hsf-tf-a-1",
+      "targetId": "math.standard.ccss.g-srt-c-6",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.2.008"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-2",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-9-2-008-to-ccss-hsf-tf-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.9.2.008",
-      "targetId": "math.standard.ccss.hsf-tf-a-2",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-2",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-9-2-009-to-ccss-hsf-tf-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.9.2.009",
-      "targetId": "math.standard.ccss.hsf-tf-a-1",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-2",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -722,45 +219,16 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.2.009"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-2",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-9-2-010-to-ccss-hsf-tf-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.9.2.010",
-      "targetId": "math.standard.ccss.hsf-tf-a-1",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-2",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -772,95 +240,58 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.2.010"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-2",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-9-2-011-to-ccss-hsf-tf-a-1",
+      "id": "math.alignment.im3-example-9-2-011-to-ccss-hsf-tf-a-3",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.9.2.011",
-      "targetId": "math.standard.ccss.hsf-tf-a-1",
+      "targetId": "math.standard.ccss.hsf-tf-a-3",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.2.011"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-2",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-9-2-011-to-ccss-hsf-tf-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.9.2.011",
-      "targetId": "math.standard.ccss.hsf-tf-a-2",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-2",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-9-2-012-to-ccss-hsf-tf-a-1",
+      "id": "math.alignment.im3-example-9-2-012-to-ccss-hsf-tf-a-3",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.9.2.012",
-      "targetId": "math.standard.ccss.hsf-tf-a-1",
+      "targetId": "math.standard.ccss.hsf-tf-a-3",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.2.012"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-2",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -868,49 +299,41 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.9.2.012",
       "targetId": "math.standard.ccss.hsf-tf-a-2",
-      "weight": 0.75,
-      "confidence": "high",
+      "weight": 0.5,
+      "confidence": "medium",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.2.012"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-2",
       "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "isPrimary": false,
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-9-2-013-to-ccss-hsf-tf-a-1",
+      "id": "math.alignment.im3-example-9-2-013-to-ccss-g-srt-c-8",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.9.2.013",
-      "targetId": "math.standard.ccss.hsf-tf-a-1",
+      "targetId": "math.standard.ccss.g-srt-c-8",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.2.013"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-2",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -918,284 +341,206 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.9.2.013",
       "targetId": "math.standard.ccss.hsf-tf-a-2",
-      "weight": 0.75,
-      "confidence": "high",
+      "weight": 0.5,
+      "confidence": "medium",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.2.013"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-2",
       "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "isPrimary": false,
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-9-4-014-to-ccss-hsf-tf-a-2",
+      "id": "math.alignment.im3-example-9-4-014-to-ccss-hsf-if-b-4",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.9.4.014",
-      "targetId": "math.standard.ccss.hsf-tf-a-2",
+      "targetId": "math.standard.ccss.hsf-if-b-4",
       "weight": 0.5,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-4",
-          "note": "Mapped via lesson standard"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.4.014"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-4",
       "metadata": {
-        "isPrimary": false,
+        "isPrimary": true,
         "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-9-4-014-to-ccss-hsf-tf-b-5",
+      "id": "math.alignment.im3-example-9-4-014-to-ccss-hsf-if-c-7e",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.9.4.014",
-      "targetId": "math.standard.ccss.hsf-tf-b-5",
-      "weight": 0.75,
+      "targetId": "math.standard.ccss.hsf-if-c-7e",
+      "weight": 0.5,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.4.014"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-4",
       "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "isPrimary": false,
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-9-4-015-to-ccss-hsf-tf-a-2",
+      "id": "math.alignment.im3-example-9-4-015-to-ccss-hsf-if-c-7e",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.9.4.015",
-      "targetId": "math.standard.ccss.hsf-tf-a-2",
+      "targetId": "math.standard.ccss.hsf-if-c-7e",
       "weight": 0.5,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-4",
-          "note": "Mapped via lesson standard"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.4.015"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-4",
       "metadata": {
-        "isPrimary": false,
+        "isPrimary": true,
         "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-9-4-015-to-ccss-hsf-tf-b-5",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.9.4.015",
-      "targetId": "math.standard.ccss.hsf-tf-b-5",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-4",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-9-4-016-to-ccss-hsf-tf-a-2",
+      "id": "math.alignment.im3-example-9-4-016-to-ccss-hsf-if-c-7e",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.9.4.016",
-      "targetId": "math.standard.ccss.hsf-tf-a-2",
-      "weight": 0.5,
+      "targetId": "math.standard.ccss.hsf-if-c-7e",
+      "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-4",
-          "note": "Mapped via lesson standard"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.4.016"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-4",
       "metadata": {
-        "isPrimary": false,
+        "isPrimary": true,
         "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-9-4-016-to-ccss-hsf-tf-b-5",
+      "id": "math.alignment.im3-example-9-4-016-to-ccss-hsf-bf-b-3",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.9.4.016",
-      "targetId": "math.standard.ccss.hsf-tf-b-5",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-4",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-9-4-017-to-ccss-hsf-tf-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.9.4.017",
-      "targetId": "math.standard.ccss.hsf-tf-a-2",
+      "targetId": "math.standard.ccss.hsf-bf-b-3",
       "weight": 0.5,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-4",
-          "note": "Mapped via lesson standard"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.4.016"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-4",
       "metadata": {
         "isPrimary": false,
         "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-9-4-017-to-ccss-hsf-tf-b-5",
+      "id": "math.alignment.im3-example-9-4-017-to-ccss-hsf-if-c-7e",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.9.4.017",
-      "targetId": "math.standard.ccss.hsf-tf-b-5",
+      "targetId": "math.standard.ccss.hsf-if-c-7e",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.4.017"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-4",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-9-4-018-to-ccss-hsf-tf-a-2",
+      "id": "math.alignment.im3-example-9-4-017-to-ccss-hsf-bf-b-3",
       "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.9.4.018",
-      "targetId": "math.standard.ccss.hsf-tf-a-2",
+      "sourceId": "math.im3.example.9.4.017",
+      "targetId": "math.standard.ccss.hsf-bf-b-3",
       "weight": 0.5,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-4",
-          "note": "Mapped via lesson standard"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.4.017"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-4",
       "metadata": {
         "isPrimary": false,
         "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-9-4-018-to-ccss-hsf-tf-b-5",
+      "id": "math.alignment.im3-example-9-4-018-to-ccss-hsf-if-b-4",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.9.4.018",
-      "targetId": "math.standard.ccss.hsf-tf-b-5",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-4",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-9-4-019-to-ccss-hsf-tf-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.9.4.019",
-      "targetId": "math.standard.ccss.hsf-tf-a-2",
+      "targetId": "math.standard.ccss.hsf-if-b-4",
       "weight": 0.5,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-4",
-          "note": "Mapped via lesson standard"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.4.018"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-4",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-9-4-018-to-ccss-hsf-if-c-7e",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.9.4.018",
+      "targetId": "math.standard.ccss.hsf-if-c-7e",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.4.018"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
       "metadata": {
         "isPrimary": false,
         "course": "im3"
@@ -1210,220 +555,352 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.4.019"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-4",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-9-5-020-to-ccss-hsf-tf-b-5",
+      "id": "math.alignment.im3-example-9-4-019-to-ccss-hsf-if-c-7e",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.9.4.019",
+      "targetId": "math.standard.ccss.hsf-if-c-7e",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.4.019"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-9-5-020-to-ccss-hsf-if-c-7e",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.9.5.020",
-      "targetId": "math.standard.ccss.hsf-tf-b-5",
-      "weight": 0.75,
-      "confidence": "high",
+      "targetId": "math.standard.ccss.hsf-if-c-7e",
+      "weight": 0.5,
+      "confidence": "medium",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-5",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.5.020"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-5",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-9-5-021-to-ccss-hsf-tf-b-5",
+      "id": "math.alignment.im3-example-9-5-020-to-ccss-hsf-bf-b-3",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.9.5.020",
+      "targetId": "math.standard.ccss.hsf-bf-b-3",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.5.020"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-9-5-021-to-ccss-hsf-if-c-7e",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.9.5.021",
-      "targetId": "math.standard.ccss.hsf-tf-b-5",
-      "weight": 0.75,
-      "confidence": "high",
+      "targetId": "math.standard.ccss.hsf-if-c-7e",
+      "weight": 0.5,
+      "confidence": "medium",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-5",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.5.021"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-5",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-9-5-022-to-ccss-hsf-tf-b-5",
+      "id": "math.alignment.im3-example-9-5-021-to-ccss-hsf-bf-b-3",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.9.5.021",
+      "targetId": "math.standard.ccss.hsf-bf-b-3",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.5.021"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-9-5-022-to-ccss-hsf-if-c-7e",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.9.5.022",
-      "targetId": "math.standard.ccss.hsf-tf-b-5",
-      "weight": 0.75,
-      "confidence": "high",
+      "targetId": "math.standard.ccss.hsf-if-c-7e",
+      "weight": 0.5,
+      "confidence": "medium",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-5",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.5.022"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-5",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-9-5-023-to-ccss-hsf-tf-b-5",
+      "id": "math.alignment.im3-example-9-5-023-to-ccss-hsf-if-c-7e",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.9.5.023",
-      "targetId": "math.standard.ccss.hsf-tf-b-5",
-      "weight": 0.75,
-      "confidence": "high",
+      "targetId": "math.standard.ccss.hsf-if-c-7e",
+      "weight": 0.5,
+      "confidence": "medium",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-5",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.5.023"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-5",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-9-5-024-to-ccss-hsf-tf-b-5",
+      "id": "math.alignment.im3-example-9-5-024-to-ccss-hsf-if-b-4",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.9.5.024",
-      "targetId": "math.standard.ccss.hsf-tf-b-5",
+      "targetId": "math.standard.ccss.hsf-if-b-4",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-5",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.5.024"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-5",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-9-6-025-to-ccss-hsf-tf-b-5",
+      "id": "math.alignment.im3-example-9-5-024-to-ccss-hsf-if-b-5",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.9.5.024",
+      "targetId": "math.standard.ccss.hsf-if-b-5",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.5.024"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-9-5-024-to-ccss-hsf-if-c-7e",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.9.5.024",
+      "targetId": "math.standard.ccss.hsf-if-c-7e",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.5.024"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-9-6-025-to-ccss-hsf-bf-b-3",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.9.6.025",
-      "targetId": "math.standard.ccss.hsf-tf-b-5",
+      "targetId": "math.standard.ccss.hsf-bf-b-3",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-6",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.6.025"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-6",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-9-6-026-to-ccss-hsf-tf-b-5",
+      "id": "math.alignment.im3-example-9-6-025-to-ccss-hsf-if-c-7e",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.9.6.025",
+      "targetId": "math.standard.ccss.hsf-if-c-7e",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.6.025"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-9-6-026-to-ccss-hsf-bf-b-3",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.9.6.026",
-      "targetId": "math.standard.ccss.hsf-tf-b-5",
+      "targetId": "math.standard.ccss.hsf-bf-b-3",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-6",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.6.026"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-6",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-9-6-027-to-ccss-hsf-tf-b-5",
+      "id": "math.alignment.im3-example-9-6-026-to-ccss-hsf-if-c-7e",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.9.6.026",
+      "targetId": "math.standard.ccss.hsf-if-c-7e",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.6.026"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-9-6-027-to-ccss-hsf-bf-b-3",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.9.6.027",
-      "targetId": "math.standard.ccss.hsf-tf-b-5",
+      "targetId": "math.standard.ccss.hsf-bf-b-3",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-6",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.6.027"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-6",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-9-6-027-to-ccss-hsf-if-c-7e",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.9.6.027",
+      "targetId": "math.standard.ccss.hsf-if-c-7e",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.6.027"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
       }
     },
     {
@@ -1435,145 +912,415 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-6",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.6.028"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-6",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-9-6-029-to-ccss-hsf-tf-b-5",
+      "id": "math.alignment.im3-example-9-6-028-to-ccss-hsf-bf-b-3",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.9.6.028",
+      "targetId": "math.standard.ccss.hsf-bf-b-3",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.6.028"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-9-6-028-to-ccss-hsf-if-c-7e",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.9.6.028",
+      "targetId": "math.standard.ccss.hsf-if-c-7e",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.6.028"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-9-6-029-to-ccss-hsf-bf-b-3",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.9.6.029",
-      "targetId": "math.standard.ccss.hsf-tf-b-5",
-      "weight": 0.75,
+      "targetId": "math.standard.ccss.hsf-bf-b-3",
+      "weight": 0.5,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-6",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.6.029"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-6",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-9-7-030-to-ccss-hsf-tf-a-2",
+      "id": "math.alignment.im3-example-9-7-030-to-ccss-f-tf-b-6",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.9.7.030",
-      "targetId": "math.standard.ccss.hsf-tf-a-2",
+      "targetId": "math.standard.ccss.f-tf-b-6",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-7",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.7.030"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-7",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-9-7-031-to-ccss-hsf-tf-a-2",
+      "id": "math.alignment.im3-example-9-7-030-to-ccss-f-tf-b-7",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.9.7.030",
+      "targetId": "math.standard.ccss.f-tf-b-7",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.7.030"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-9-7-031-to-ccss-hsf-bf-a-1c",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.9.7.031",
-      "targetId": "math.standard.ccss.hsf-tf-a-2",
+      "targetId": "math.standard.ccss.hsf-bf-a-1c",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-7",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.7.031"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-7",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-9-7-032-to-ccss-hsf-tf-a-2",
+      "id": "math.alignment.im3-example-9-7-031-to-ccss-f-tf-b-6",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.9.7.031",
+      "targetId": "math.standard.ccss.f-tf-b-6",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.7.031"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-9-7-032-to-ccss-f-tf-b-7",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.9.7.032",
-      "targetId": "math.standard.ccss.hsf-tf-a-2",
+      "targetId": "math.standard.ccss.f-tf-b-7",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-7",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.7.032"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-7",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-9-7-033-to-ccss-hsf-tf-a-2",
+      "id": "math.alignment.im3-example-9-7-032-to-ccss-f-tf-b-6",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.9.7.032",
+      "targetId": "math.standard.ccss.f-tf-b-6",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.7.032"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-9-7-033-to-ccss-f-tf-b-7",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.9.7.033",
+      "targetId": "math.standard.ccss.f-tf-b-7",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.7.033"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-9-7-033-to-ccss-g-srt-c-8",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.9.7.033",
+      "targetId": "math.standard.ccss.g-srt-c-8",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.7.033"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-9-3-010-to-ccss-hsf-tf-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.9.3.010",
       "targetId": "math.standard.ccss.hsf-tf-a-2",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-9-lesson-7",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.3.010"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-9-lesson-7",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-9-3-011-to-ccss-hsf-tf-a-3",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.9.3.011",
+      "targetId": "math.standard.ccss.hsf-tf-a-3",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.3.011"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-9-3-011-to-ccss-hsf-tf-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.9.3.011",
+      "targetId": "math.standard.ccss.hsf-tf-a-2",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.3.011"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-9-3-012-to-ccss-hsf-if-b-4",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.9.3.012",
+      "targetId": "math.standard.ccss.hsf-if-b-4",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.3.012"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-9-3-013-to-ccss-hsf-if-b-4",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.9.3.013",
+      "targetId": "math.standard.ccss.hsf-if-b-4",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.3.013"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-9-3-013-to-ccss-hsf-tf-b-5",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.9.3.013",
+      "targetId": "math.standard.ccss.hsf-tf-b-5",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.3.013"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-9-3-014-to-ccss-hsf-tf-a-4",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.9.3.014",
+      "targetId": "math.standard.ccss.hsf-tf-a-4",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.3.014"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-9-3-014-to-ccss-hsf-tf-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.9.3.014",
+      "targetId": "math.standard.ccss.hsf-tf-a-2",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.9.3.014"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
       }
     },
     {
@@ -2772,6 +2519,102 @@
       "id": "math.im3.edge.m2plus.edge.0208",
       "type": "appears_in_context",
       "sourceId": "math.im3.example.9.7.033",
+      "targetId": "math.im3.lesson.9.7",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "9",
+        "lesson": "7"
+      }
+    },
+    {
+      "id": "math.im3.edge.9.3.010.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.9.3.010",
+      "targetId": "math.im3.lesson.9.3",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "9",
+        "lesson": "3"
+      }
+    },
+    {
+      "id": "math.im3.edge.9.3.011.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.9.3.011",
+      "targetId": "math.im3.lesson.9.3",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "9",
+        "lesson": "3"
+      }
+    },
+    {
+      "id": "math.im3.edge.9.3.012.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.9.3.012",
+      "targetId": "math.im3.lesson.9.3",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "9",
+        "lesson": "3"
+      }
+    },
+    {
+      "id": "math.im3.edge.9.3.013.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.9.3.013",
+      "targetId": "math.im3.lesson.9.3",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "9",
+        "lesson": "3"
+      }
+    },
+    {
+      "id": "math.im3.edge.9.3.014.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.9.3.014",
+      "targetId": "math.im3.lesson.9.3",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "9",
+        "lesson": "3"
+      }
+    },
+    {
+      "id": "math.im3.edge.9.7.034.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.9.7.034",
       "targetId": "math.im3.lesson.9.7",
       "weight": 0.75,
       "confidence": "medium",
@@ -4086,6 +3929,102 @@
       "type": "contains",
       "sourceId": "math.im3.lesson.9.7",
       "targetId": "math.im3.example.9.7.033",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "9",
+        "lesson": "7"
+      }
+    },
+    {
+      "id": "math.im3.edge.9.3.010.contains",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.9.3",
+      "targetId": "math.im3.example.9.3.010",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "9",
+        "lesson": "3"
+      }
+    },
+    {
+      "id": "math.im3.edge.9.3.011.contains",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.9.3",
+      "targetId": "math.im3.example.9.3.011",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "9",
+        "lesson": "3"
+      }
+    },
+    {
+      "id": "math.im3.edge.9.3.012.contains",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.9.3",
+      "targetId": "math.im3.example.9.3.012",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "9",
+        "lesson": "3"
+      }
+    },
+    {
+      "id": "math.im3.edge.9.3.013.contains",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.9.3",
+      "targetId": "math.im3.example.9.3.013",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "9",
+        "lesson": "3"
+      }
+    },
+    {
+      "id": "math.im3.edge.9.3.014.contains",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.9.3",
+      "targetId": "math.im3.example.9.3.014",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "9",
+        "lesson": "3"
+      }
+    },
+    {
+      "id": "math.im3.edge.9.7.034.contains",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.9.7",
+      "targetId": "math.im3.example.9.7.034",
       "weight": 1,
       "confidence": "high",
       "reviewStatus": "draft",

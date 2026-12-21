@@ -25,7 +25,7 @@
     {
       "id": "math.im3.example.9.1.001",
       "kind": "worked_example",
-      "title": "Example 1: Draw Angles in Standard Position",
+      "title": "Example 1: Draw an Angle in Standard Position",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-1, Example 1)"
@@ -43,7 +43,7 @@
     {
       "id": "math.im3.example.9.1.002",
       "kind": "worked_example",
-      "title": "Example 2: Find Coterminal Angles",
+      "title": "Example 2: Draw an Angle with More Than One Rotation",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-1, Example 2)"
@@ -61,7 +61,7 @@
     {
       "id": "math.im3.example.9.1.003",
       "kind": "worked_example",
-      "title": "Example 3: Convert Between Degrees and Radians",
+      "title": "Example 3: Identify Coterminal Angles",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-1, Example 3)"
@@ -79,7 +79,7 @@
     {
       "id": "math.im3.example.9.1.004",
       "kind": "worked_example",
-      "title": "Example 4: Arc Length Problems",
+      "title": "Example 4: Convert Degrees to Radians",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-1, Example 4)"
@@ -97,7 +97,7 @@
     {
       "id": "math.im3.example.9.1.005",
       "kind": "worked_example",
-      "title": "Example 5: Convert Degrees to Radians; Convert Radians to Degrees; Find Arc Length",
+      "title": "Example 5: Convert Radians to Degrees",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-1, Example 5)"
@@ -115,7 +115,7 @@
     {
       "id": "math.im3.example.9.1.006",
       "kind": "worked_example",
-      "title": "Example 6: Convert Degrees to Radians; Convert Radians to Degrees; Find Arc Length",
+      "title": "Example 6: Find Arc Length",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-1, Example 6)"
@@ -133,7 +133,7 @@
     {
       "id": "math.im3.example.9.2.007",
       "kind": "worked_example",
-      "title": "Example 1: Find Trigonometric Values from Points on the Terminal Side",
+      "title": "Example 1: Evaluate Trigonometric Functions in a Right Triangle",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-2, Example 1)"
@@ -145,13 +145,13 @@
         "lesson": "2",
         "exampleNumber": 1,
         "sourceLesson": "9-2",
-        "rawText": "9-2, Examples 1-2 — Evaluate Trigonometric Functions; Find Trigonometric Ratios"
+        "rawText": "9-2, Examples 1-2 — Evaluate Trigonometric Functions in a Right Triangle; Find the Other Trigonometric Ratios"
       }
     },
     {
       "id": "math.im3.example.9.2.008",
       "kind": "worked_example",
-      "title": "Example 2: Find Values Given Another Trigonometric Function",
+      "title": "Example 2: Find the Other Trigonometric Ratios",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-2, Example 2)"
@@ -163,13 +163,13 @@
         "lesson": "2",
         "exampleNumber": 2,
         "sourceLesson": "9-2",
-        "rawText": "9-2, Examples 1-2 — Evaluate Trigonometric Functions; Find Trigonometric Ratios"
+        "rawText": "9-2, Examples 1-2 — Evaluate Trigonometric Functions in a Right Triangle; Find the Other Trigonometric Ratios"
       }
     },
     {
       "id": "math.im3.example.9.2.009",
       "kind": "worked_example",
-      "title": "Example 3: Evaluate Trigonometric Functions Using Reference Angles",
+      "title": "Example 3: Evaluate Trigonometric Functions from a Point",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-2, Example 3)"
@@ -181,13 +181,13 @@
         "lesson": "2",
         "exampleNumber": 3,
         "sourceLesson": "9-2",
-        "rawText": "9-2, Examples 3-4 — Evaluate Trigonometric Functions Given a Point; Evaluate Trigonometric Functions of Quadrantal Angles"
+        "rawText": "9-2, Examples 3-4 — Evaluate Trigonometric Functions from a Point; Evaluate Trigonometric Functions of Quadrantal Angles"
       }
     },
     {
       "id": "math.im3.example.9.2.010",
       "kind": "worked_example",
-      "title": "Example 4: Exact Values at Special Angles",
+      "title": "Example 4: Evaluate Trigonometric Functions of Quadrantal Angles",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-2, Example 4)"
@@ -199,13 +199,13 @@
         "lesson": "2",
         "exampleNumber": 4,
         "sourceLesson": "9-2",
-        "rawText": "9-2, Examples 3-4 — Evaluate Trigonometric Functions Given a Point; Evaluate Trigonometric Functions of Quadrantal Angles"
+        "rawText": "9-2, Examples 3-4 — Evaluate Trigonometric Functions from a Point; Evaluate Trigonometric Functions of Quadrantal Angles"
       }
     },
     {
       "id": "math.im3.example.9.2.011",
       "kind": "worked_example",
-      "title": "Example 5: Real-World Trigonometry Applications",
+      "title": "Example 5: Find Reference Angles",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-2, Example 5)"
@@ -217,13 +217,13 @@
         "lesson": "2",
         "exampleNumber": 5,
         "sourceLesson": "9-2",
-        "rawText": "9-2, Examples 5-7 — Find Reference Angles; Use a Reference Angle to Find a Trigonometric Value; Use Trigonometric Functions"
+        "rawText": "9-2, Examples 5-7 — Find Reference Angles; Use a Reference Angle to Find a Trigonometric Value; Use Trigonometric Functions in Context"
       }
     },
     {
       "id": "math.im3.example.9.2.012",
       "kind": "worked_example",
-      "title": "Example 6: Find Reference Angles; Use a Reference Angle to Find a Trigonometric Value; Use Trigonometric Functions",
+      "title": "Example 6: Use a Reference Angle to Find a Trigonometric Value",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-2, Example 6)"
@@ -235,13 +235,13 @@
         "lesson": "2",
         "exampleNumber": 6,
         "sourceLesson": "9-2",
-        "rawText": "9-2, Examples 5-7 — Find Reference Angles; Use a Reference Angle to Find a Trigonometric Value; Use Trigonometric Functions"
+        "rawText": "9-2, Examples 5-7 — Find Reference Angles; Use a Reference Angle to Find a Trigonometric Value; Use Trigonometric Functions in Context"
       }
     },
     {
       "id": "math.im3.example.9.2.013",
       "kind": "worked_example",
-      "title": "Example 7: Find Reference Angles; Use a Reference Angle to Find a Trigonometric Value; Use Trigonometric Functions",
+      "title": "Example 7: Use Trigonometric Functions in Context",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-2, Example 7)"
@@ -253,13 +253,113 @@
         "lesson": "2",
         "exampleNumber": 7,
         "sourceLesson": "9-2",
-        "rawText": "9-2, Examples 5-7 — Find Reference Angles; Use a Reference Angle to Find a Trigonometric Value; Use Trigonometric Functions"
+        "rawText": "9-2, Examples 5-7 — Find Reference Angles; Use a Reference Angle to Find a Trigonometric Value; Use Trigonometric Functions in Context"
+      }
+    },
+    {
+      "id": "math.im3.example.9.3.010",
+      "kind": "worked_example",
+      "title": "Example 1: Find Sine and Cosine from a Unit-Circle Point",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-3, Example 1)",
+        "Reveal Integrated Math III, printed p. 436, Example 1",
+        "Integrated Math III Standard Practice, Int3_0903_practice.docx, Example 1 practice group"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "9",
+        "lesson": "3",
+        "exampleNumber": 1,
+        "sourceLesson": "9-3",
+        "rawText": "9-3, Examples 1-2 — Find Sine and Cosine from a Unit-Circle Point; Find Trigonometric Values at a Special Angle"
+      }
+    },
+    {
+      "id": "math.im3.example.9.3.011",
+      "kind": "worked_example",
+      "title": "Example 2: Find Trigonometric Values at a Special Angle",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-3, Example 2)",
+        "Reveal Integrated Math III, printed p. 436, Example 2",
+        "Integrated Math III Standard Practice, Int3_0903_practice.docx, Example 2 practice group"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "9",
+        "lesson": "3",
+        "exampleNumber": 2,
+        "sourceLesson": "9-3",
+        "rawText": "9-3, Examples 1-2 — Find Sine and Cosine from a Unit-Circle Point; Find Trigonometric Values at a Special Angle"
+      }
+    },
+    {
+      "id": "math.im3.example.9.3.012",
+      "kind": "worked_example",
+      "title": "Example 3: Identify the Period of a Function",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-3, Example 3)",
+        "Reveal Integrated Math III, printed p. 438, Example 3",
+        "Integrated Math III Standard Practice, Int3_0903_practice.docx, Example 3 practice group"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "9",
+        "lesson": "3",
+        "exampleNumber": 3,
+        "sourceLesson": "9-3",
+        "rawText": "9-3, Examples 3-5 — Identify the Period of a Function; Graph a Periodic Model; Evaluate Expressions Using Periodicity"
+      }
+    },
+    {
+      "id": "math.im3.example.9.3.013",
+      "kind": "worked_example",
+      "title": "Example 4: Graph a Periodic Model",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-3, Example 4)",
+        "Reveal Integrated Math III, printed pp. 438–439, Example 4",
+        "Integrated Math III Standard Practice, Int3_0903_practice.docx, Example 4 practice group"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "9",
+        "lesson": "3",
+        "exampleNumber": 4,
+        "sourceLesson": "9-3",
+        "rawText": "9-3, Examples 3-5 — Identify the Period of a Function; Graph a Periodic Model; Evaluate Expressions Using Periodicity"
+      }
+    },
+    {
+      "id": "math.im3.example.9.3.014",
+      "kind": "worked_example",
+      "title": "Example 5: Evaluate Expressions Using Periodicity",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-3, Example 5)",
+        "Reveal Integrated Math III, printed p. 440, Example 5",
+        "Integrated Math III Standard Practice, Int3_0903_practice.docx, Example 5 practice group"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "9",
+        "lesson": "3",
+        "exampleNumber": 5,
+        "sourceLesson": "9-3",
+        "rawText": "9-3, Examples 3-5 — Identify the Period of a Function; Graph a Periodic Model; Evaluate Expressions Using Periodicity"
       }
     },
     {
       "id": "math.im3.example.9.4.014",
       "kind": "worked_example",
-      "title": "Example 1: Identify Characteristics from Graphs",
+      "title": "Example 1: Identify Amplitude and Period from a Graph",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-4, Example 1)"
@@ -271,13 +371,13 @@
         "lesson": "4",
         "exampleNumber": 1,
         "sourceLesson": "9-4",
-        "rawText": "9-4, Examples 1-2 — Identify the Amplitude and Period from a Graph; Identify the Amplitude and Period from an Equation"
+        "rawText": "9-4, Examples 1-2 — Identify Amplitude and Period from a Graph; Find Amplitude and Period from an Equation"
       }
     },
     {
       "id": "math.im3.example.9.4.015",
       "kind": "worked_example",
-      "title": "Example 2: Find Amplitude and Period from Equations",
+      "title": "Example 2: Find Amplitude and Period from an Equation",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-4, Example 2)"
@@ -289,13 +389,13 @@
         "lesson": "4",
         "exampleNumber": 2,
         "sourceLesson": "9-4",
-        "rawText": "9-4, Examples 1-2 — Identify the Amplitude and Period from a Graph; Identify the Amplitude and Period from an Equation"
+        "rawText": "9-4, Examples 1-2 — Identify Amplitude and Period from a Graph; Find Amplitude and Period from an Equation"
       }
     },
     {
       "id": "math.im3.example.9.4.016",
       "kind": "worked_example",
-      "title": "Example 3: Graph Sine Functions",
+      "title": "Example 3: Graph a Sine Function",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-4, Example 3)"
@@ -307,13 +407,13 @@
         "lesson": "4",
         "exampleNumber": 3,
         "sourceLesson": "9-4",
-        "rawText": "9-4, Examples 3-5 — Graph a Sine Function; Graph a Cosine Function; Characteristics of the Sine and Cosine Functions"
+        "rawText": "9-4, Examples 3-5 — Graph a Sine Function; Graph a Cosine Function; Find Period, Frequency, Domain, and Range"
       }
     },
     {
       "id": "math.im3.example.9.4.017",
       "kind": "worked_example",
-      "title": "Example 4: Graph Cosine Functions",
+      "title": "Example 4: Graph a Cosine Function",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-4, Example 4)"
@@ -325,13 +425,13 @@
         "lesson": "4",
         "exampleNumber": 4,
         "sourceLesson": "9-4",
-        "rawText": "9-4, Examples 3-5 — Graph a Sine Function; Graph a Cosine Function; Characteristics of the Sine and Cosine Functions"
+        "rawText": "9-4, Examples 3-5 — Graph a Sine Function; Graph a Cosine Function; Find Period, Frequency, Domain, and Range"
       }
     },
     {
       "id": "math.im3.example.9.4.018",
       "kind": "worked_example",
-      "title": "Example 5: Real-World Modeling with Trigonometric Functions",
+      "title": "Example 5: Find Period, Frequency, Domain, and Range",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-4, Example 5)"
@@ -343,13 +443,13 @@
         "lesson": "4",
         "exampleNumber": 5,
         "sourceLesson": "9-4",
-        "rawText": "9-4, Examples 3-5 — Graph a Sine Function; Graph a Cosine Function; Characteristics of the Sine and Cosine Functions"
+        "rawText": "9-4, Examples 3-5 — Graph a Sine Function; Graph a Cosine Function; Find Period, Frequency, Domain, and Range"
       }
     },
     {
       "id": "math.im3.example.9.4.019",
       "kind": "worked_example",
-      "title": "Example 6: Write Functions from Real-World Situations",
+      "title": "Example 6: Model Periodic Situations",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-4, Example 6)"
@@ -367,7 +467,7 @@
     {
       "id": "math.im3.example.9.5.020",
       "kind": "worked_example",
-      "title": "Example 1: Graph Tangent Functions",
+      "title": "Example 1: Graph a Tangent Function",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-5, Example 1)"
@@ -379,13 +479,13 @@
         "lesson": "5",
         "exampleNumber": 1,
         "sourceLesson": "9-5",
-        "rawText": "9-5, Examples 1-2 — Graph a Tangent Function with a Dilation; Graph a Tangent Function with a Dilation and a Reflection"
+        "rawText": "9-5, Examples 1-2 — Graph a Tangent Function; Graph a Reflected and Dilated Tangent Function"
       }
     },
     {
       "id": "math.im3.example.9.5.021",
       "kind": "worked_example",
-      "title": "Example 2: Graph Cosecant and Secant Functions",
+      "title": "Example 2: Graph a Reflected and Dilated Tangent Function",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-5, Example 2)"
@@ -397,13 +497,13 @@
         "lesson": "5",
         "exampleNumber": 2,
         "sourceLesson": "9-5",
-        "rawText": "9-5, Examples 1-2 — Graph a Tangent Function with a Dilation; Graph a Tangent Function with a Dilation and a Reflection"
+        "rawText": "9-5, Examples 1-2 — Graph a Tangent Function; Graph a Reflected and Dilated Tangent Function"
       }
     },
     {
       "id": "math.im3.example.9.5.022",
       "kind": "worked_example",
-      "title": "Example 3: Graph Cotangent Functions",
+      "title": "Example 3: Graph a Cosecant Function",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-5, Example 3)"
@@ -415,13 +515,13 @@
         "lesson": "5",
         "exampleNumber": 3,
         "sourceLesson": "9-5",
-        "rawText": "9-5, Examples 3-5 — Graph a Cosecant Function; Graph a Cotangent Function; Apply a Reciprocal Trigonometric Function"
+        "rawText": "9-5, Examples 3-5 — Graph a Cosecant Function; Graph a Cotangent Function; Apply a Cosecant Function to a Distance"
       }
     },
     {
       "id": "math.im3.example.9.5.023",
       "kind": "worked_example",
-      "title": "Example 4: Graph Secant Functions",
+      "title": "Example 4: Graph a Cotangent Function",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-5, Example 4)"
@@ -433,13 +533,13 @@
         "lesson": "5",
         "exampleNumber": 4,
         "sourceLesson": "9-5",
-        "rawText": "9-5, Examples 3-5 — Graph a Cosecant Function; Graph a Cotangent Function; Apply a Reciprocal Trigonometric Function"
+        "rawText": "9-5, Examples 3-5 — Graph a Cosecant Function; Graph a Cotangent Function; Apply a Cosecant Function to a Distance"
       }
     },
     {
       "id": "math.im3.example.9.5.024",
       "kind": "worked_example",
-      "title": "Example 5: Real-World Applications",
+      "title": "Example 5: Apply a Cosecant Function to a Distance",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-5, Example 5)"
@@ -451,13 +551,13 @@
         "lesson": "5",
         "exampleNumber": 5,
         "sourceLesson": "9-5",
-        "rawText": "9-5, Examples 3-5 — Graph a Cosecant Function; Graph a Cotangent Function; Apply a Reciprocal Trigonometric Function"
+        "rawText": "9-5, Examples 3-5 — Graph a Cosecant Function; Graph a Cotangent Function; Apply a Cosecant Function to a Distance"
       }
     },
     {
       "id": "math.im3.example.9.6.025",
       "kind": "worked_example",
-      "title": "Example 1: Analyze Simple Translations",
+      "title": "Example 1: Graph a Phase Shift",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-6, Example 1)"
@@ -469,13 +569,13 @@
         "lesson": "6",
         "exampleNumber": 1,
         "sourceLesson": "9-6",
-        "rawText": "9-6, Examples 1-2 — Graph a Phase Shift; Graph a Transformation of a Trigonometric Function"
+        "rawText": "9-6, Examples 1-2 — Graph a Phase Shift; Graph a Trigonometric Function with an Amplitude Change"
       }
     },
     {
       "id": "math.im3.example.9.6.026",
       "kind": "worked_example",
-      "title": "Example 2: Analyze Functions with Amplitude Changes",
+      "title": "Example 2: Graph a Trigonometric Function with an Amplitude Change",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-6, Example 2)"
@@ -487,13 +587,13 @@
         "lesson": "6",
         "exampleNumber": 2,
         "sourceLesson": "9-6",
-        "rawText": "9-6, Examples 1-2 — Graph a Phase Shift; Graph a Transformation of a Trigonometric Function"
+        "rawText": "9-6, Examples 1-2 — Graph a Phase Shift; Graph a Trigonometric Function with an Amplitude Change"
       }
     },
     {
       "id": "math.im3.example.9.6.027",
       "kind": "worked_example",
-      "title": "Example 3: Functions with Vertical Shifts",
+      "title": "Example 3: Graph a Vertical Shift",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-6, Example 3)"
@@ -511,7 +611,7 @@
     {
       "id": "math.im3.example.9.6.028",
       "kind": "worked_example",
-      "title": "Example 4: Real-World Modeling with Translations",
+      "title": "Example 4: Model Translations of Trigonometric Functions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-6, Example 4)"
@@ -529,7 +629,7 @@
     {
       "id": "math.im3.example.9.6.029",
       "kind": "worked_example",
-      "title": "Example 5: Write Equations from Graphs",
+      "title": "Example 5: Write a Trigonometric Function from a Graph",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-6, Example 5)"
@@ -547,7 +647,7 @@
     {
       "id": "math.im3.example.9.7.030",
       "kind": "worked_example",
-      "title": "Example 1: Evaluate Inverse Trigonometric Functions",
+      "title": "Example 1: Evaluate an Inverse Trigonometric Function",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-7, Example 1)"
@@ -559,13 +659,13 @@
         "lesson": "7",
         "exampleNumber": 1,
         "sourceLesson": "9-7",
-        "rawText": "9-7, Examples 1-2 — Evaluate Inverse Trigonometric Functions; Find a Trigonometric Value by Using a Calculator"
+        "rawText": "9-7, Examples 1-2 — Evaluate an Inverse Trigonometric Function; Evaluate a Composite Trigonometric Expression"
       }
     },
     {
       "id": "math.im3.example.9.7.031",
       "kind": "worked_example",
-      "title": "Example 2: Evaluate Composite Expressions",
+      "title": "Example 2: Evaluate a Composite Trigonometric Expression",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-7, Example 2)"
@@ -577,13 +677,13 @@
         "lesson": "7",
         "exampleNumber": 2,
         "sourceLesson": "9-7",
-        "rawText": "9-7, Examples 1-2 — Evaluate Inverse Trigonometric Functions; Find a Trigonometric Value by Using a Calculator"
+        "rawText": "9-7, Examples 1-2 — Evaluate an Inverse Trigonometric Function; Evaluate a Composite Trigonometric Expression"
       }
     },
     {
       "id": "math.im3.example.9.7.032",
       "kind": "worked_example",
-      "title": "Example 3: Solve Trigonometric Equations",
+      "title": "Example 3: Find an Angle with a Calculator",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-7, Example 3)"
@@ -595,13 +695,13 @@
         "lesson": "7",
         "exampleNumber": 3,
         "sourceLesson": "9-7",
-        "rawText": "9-7, Examples 3-4 — Find an Angle Measure by Using a Graphing Calculator; Use Inverse Trigonometric Functions"
+        "rawText": "9-7, Examples 3-4 — Find an Angle with a Calculator; Model with an Inverse Trigonometric Function"
       }
     },
     {
       "id": "math.im3.example.9.7.033",
       "kind": "worked_example",
-      "title": "Example 4: Real-World Applications",
+      "title": "Example 4: Model with an Inverse Trigonometric Function",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-9-class-period-plan.md (9-7, Example 4)"
@@ -613,8 +713,35 @@
         "lesson": "7",
         "exampleNumber": 4,
         "sourceLesson": "9-7",
-        "rawText": "9-7, Examples 3-4 — Find an Angle Measure by Using a Graphing Calculator; Use Inverse Trigonometric Functions"
+        "rawText": "9-7, Examples 3-4 — Find an Angle with a Calculator; Model with an Inverse Trigonometric Function"
       }
+    },
+    {
+      "id": "math.im3.example.9.7.034",
+      "domain": "math.im3",
+      "kind": "worked_example",
+      "title": "Find all solutions of a sine equation on one turn",
+      "description": "Find all angles in the given interval. Check the period and the endpoints. A principal angle alone can omit valid solutions.",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "ra-math-advantage/apps/integrated-math-3/curriculum/lesson-9-7-revised.ts, Example 3, find all solutions on one turn",
+        "ra-math-advantage/apps/integrated-math-3/curriculum/lesson-9-7-revised.ts, Independent sine and tangent equations on two turns",
+        "ra-math-advantage/apps/integrated-math-3/curriculum/modules/module-9-lesson-7, Teacher criteria for all solutions",
+        "School AP Track/IM3 Resources/IM3 Reveal Textbook Pages/M9 Trigonometric Functions/0-0 Module Overview/0430_m09-overview_trigonometric-functions_p415.png, Printed p. 415, What Will You Learn, row 9"
+      ],
+      "metadata": {
+        "course": "im3",
+        "module": "9",
+        "lesson": "7",
+        "rawText": "### Find every solution in one turn\n\nSolve $\\sin\\theta=-1/2$ for $0^\\circ\\le\\theta<360^\\circ$.\n\nThe principal angle is $\\arcsin(-1/2)=-30^\\circ$. It lies outside the interval. Add a full turn to get $330^\\circ$.\n\nOn the unit circle, sine is the vertical coordinate. Reflect the point across the vertical axis to keep the same height. This gives $180^\\circ+30^\\circ=210^\\circ$.\n\nBoth angles have sine $-1/2$. The horizontal line $y=-1/2$ meets the circle twice. Each point occurs once in this interval. The complete set is $\\{210^\\circ,330^\\circ\\}$.",
+        "sourceLesson": "9-7"
+      },
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "The shared link to F-TF.B.7 remains a draft. This explanation supports an existing example. Check independent work separately."
+        }
+      ]
     },
     {
       "id": "math.im3.lesson.9.1",

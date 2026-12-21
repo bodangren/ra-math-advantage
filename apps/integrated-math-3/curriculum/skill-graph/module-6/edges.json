@@ -9,140 +9,16 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:step-by-step-solver:logarithmic-exponential-form",
-        "family-objective:graphing-explorer:exponential-functions-log",
-        "family-objective:comprehension-quiz:logarithmic-vocabulary"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.1.001"
+        }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-1; Aligned via problem family step-by-step-solver:logarithmic-exponential-form objective; Aligned via problem family graphing-explorer:exponential-functions-log objective; Aligned via problem family comprehension-quiz:logarithmic-vocabulary objective",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-1-001-to-ccss-hsf-if-c-7e",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.1.001",
-      "targetId": "math.standard.ccss.hsf-if-c-7e",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:graphing-explorer:logarithmic-functions",
-        "family-objective:graphing-explorer:exponential-functions-log"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-1; Aligned via problem family graphing-explorer:logarithmic-functions objective; Aligned via problem family graphing-explorer:exponential-functions-log objective",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-1-001-to-ccss-hsf-le-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.1.001",
-      "targetId": "math.standard.ccss.hsf-le-a-1",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:natural-logarithms",
-        "family-objective:step-by-step-solver:compare-exponential-logarithmic"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:natural-logarithms objective; Aligned via problem family step-by-step-solver:compare-exponential-logarithmic objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-1-001-to-ccss-hsf-le-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.1.001",
-      "targetId": "math.standard.ccss.hsf-le-a-2",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:natural-logarithms",
-        "family-objective:step-by-step-solver:continuous-growth-decay",
-        "family-objective:step-by-step-solver:compare-exponential-logarithmic"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:natural-logarithms objective; Aligned via problem family step-by-step-solver:continuous-growth-decay objective; Aligned via problem family step-by-step-solver:compare-exponential-logarithmic objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-1-001-to-ccss-hsf-le-a-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.1.001",
-      "targetId": "math.standard.ccss.hsf-le-a-4",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:logarithmic-exponential-form",
-        "family-objective:step-by-step-solver:solve-logarithmic-equations",
-        "family-objective:comprehension-quiz:logarithmic-vocabulary"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:logarithmic-exponential-form objective; Aligned via problem family step-by-step-solver:solve-logarithmic-equations objective; Aligned via problem family comprehension-quiz:logarithmic-vocabulary objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-1-001-to-ccss-hsf-le-b-5",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.1.001",
-      "targetId": "math.standard.ccss.hsf-le-b-5",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:properties-of-logarithms",
-        "family-objective:step-by-step-solver:change-of-base"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:properties-of-logarithms objective; Aligned via problem family step-by-step-solver:change-of-base objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -154,140 +30,16 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:step-by-step-solver:logarithmic-exponential-form",
-        "family-objective:graphing-explorer:exponential-functions-log",
-        "family-objective:comprehension-quiz:logarithmic-vocabulary"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.1.002"
+        }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-1; Aligned via problem family step-by-step-solver:logarithmic-exponential-form objective; Aligned via problem family graphing-explorer:exponential-functions-log objective; Aligned via problem family comprehension-quiz:logarithmic-vocabulary objective",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-1-002-to-ccss-hsf-if-c-7e",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.1.002",
-      "targetId": "math.standard.ccss.hsf-if-c-7e",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:graphing-explorer:logarithmic-functions",
-        "family-objective:graphing-explorer:exponential-functions-log"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-1; Aligned via problem family graphing-explorer:logarithmic-functions objective; Aligned via problem family graphing-explorer:exponential-functions-log objective",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-1-002-to-ccss-hsf-le-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.1.002",
-      "targetId": "math.standard.ccss.hsf-le-a-1",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:natural-logarithms",
-        "family-objective:step-by-step-solver:compare-exponential-logarithmic"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:natural-logarithms objective; Aligned via problem family step-by-step-solver:compare-exponential-logarithmic objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-1-002-to-ccss-hsf-le-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.1.002",
-      "targetId": "math.standard.ccss.hsf-le-a-2",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:natural-logarithms",
-        "family-objective:step-by-step-solver:continuous-growth-decay",
-        "family-objective:step-by-step-solver:compare-exponential-logarithmic"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:natural-logarithms objective; Aligned via problem family step-by-step-solver:continuous-growth-decay objective; Aligned via problem family step-by-step-solver:compare-exponential-logarithmic objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-1-002-to-ccss-hsf-le-a-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.1.002",
-      "targetId": "math.standard.ccss.hsf-le-a-4",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:logarithmic-exponential-form",
-        "family-objective:step-by-step-solver:solve-logarithmic-equations",
-        "family-objective:comprehension-quiz:logarithmic-vocabulary"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:logarithmic-exponential-form objective; Aligned via problem family step-by-step-solver:solve-logarithmic-equations objective; Aligned via problem family comprehension-quiz:logarithmic-vocabulary objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-1-002-to-ccss-hsf-le-b-5",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.1.002",
-      "targetId": "math.standard.ccss.hsf-le-b-5",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:properties-of-logarithms",
-        "family-objective:step-by-step-solver:change-of-base"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:properties-of-logarithms objective; Aligned via problem family step-by-step-solver:change-of-base objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -299,140 +51,37 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:step-by-step-solver:logarithmic-exponential-form",
-        "family-objective:graphing-explorer:exponential-functions-log",
-        "family-objective:comprehension-quiz:logarithmic-vocabulary"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.1.003"
+        }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-1; Aligned via problem family step-by-step-solver:logarithmic-exponential-form objective; Aligned via problem family graphing-explorer:exponential-functions-log objective; Aligned via problem family comprehension-quiz:logarithmic-vocabulary objective",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-6-1-003-to-ccss-hsf-if-c-7e",
+      "id": "math.alignment.im3-example-6-1-004-to-ccss-hsf-bf-b-4a",
       "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.1.003",
-      "targetId": "math.standard.ccss.hsf-if-c-7e",
+      "sourceId": "math.im3.example.6.1.004",
+      "targetId": "math.standard.ccss.hsf-bf-b-4a",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:graphing-explorer:logarithmic-functions",
-        "family-objective:graphing-explorer:exponential-functions-log"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.1.004"
+        }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-1; Aligned via problem family graphing-explorer:logarithmic-functions objective; Aligned via problem family graphing-explorer:exponential-functions-log objective",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-1-003-to-ccss-hsf-le-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.1.003",
-      "targetId": "math.standard.ccss.hsf-le-a-1",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:natural-logarithms",
-        "family-objective:step-by-step-solver:compare-exponential-logarithmic"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:natural-logarithms objective; Aligned via problem family step-by-step-solver:compare-exponential-logarithmic objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-1-003-to-ccss-hsf-le-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.1.003",
-      "targetId": "math.standard.ccss.hsf-le-a-2",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:natural-logarithms",
-        "family-objective:step-by-step-solver:continuous-growth-decay",
-        "family-objective:step-by-step-solver:compare-exponential-logarithmic"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:natural-logarithms objective; Aligned via problem family step-by-step-solver:continuous-growth-decay objective; Aligned via problem family step-by-step-solver:compare-exponential-logarithmic objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-1-003-to-ccss-hsf-le-a-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.1.003",
-      "targetId": "math.standard.ccss.hsf-le-a-4",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:logarithmic-exponential-form",
-        "family-objective:step-by-step-solver:solve-logarithmic-equations",
-        "family-objective:comprehension-quiz:logarithmic-vocabulary"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:logarithmic-exponential-form objective; Aligned via problem family step-by-step-solver:solve-logarithmic-equations objective; Aligned via problem family comprehension-quiz:logarithmic-vocabulary objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-1-003-to-ccss-hsf-le-b-5",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.1.003",
-      "targetId": "math.standard.ccss.hsf-le-b-5",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:properties-of-logarithms",
-        "family-objective:step-by-step-solver:change-of-base"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:properties-of-logarithms objective; Aligned via problem family step-by-step-solver:change-of-base objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -440,172 +89,20 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.6.1.004",
       "targetId": "math.standard.ccss.hsf-bf-b-5",
-      "weight": 0.75,
-      "confidence": "high",
+      "weight": 0.5,
+      "confidence": "medium",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:step-by-step-solver:logarithmic-exponential-form",
-        "family-objective:graphing-explorer:exponential-functions-log",
-        "family-objective:comprehension-quiz:logarithmic-vocabulary"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.1.004"
+        }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-1; Aligned via problem family step-by-step-solver:logarithmic-exponential-form objective; Aligned via problem family graphing-explorer:exponential-functions-log objective; Aligned via problem family comprehension-quiz:logarithmic-vocabulary objective",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-1-004-to-ccss-hsf-if-c-7e",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.1.004",
-      "targetId": "math.standard.ccss.hsf-if-c-7e",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:graphing-explorer:logarithmic-functions",
-        "family-objective:graphing-explorer:exponential-functions-log"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-1; Aligned via problem family graphing-explorer:logarithmic-functions objective; Aligned via problem family graphing-explorer:exponential-functions-log objective",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-1-004-to-ccss-hsf-le-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.1.004",
-      "targetId": "math.standard.ccss.hsf-le-a-1",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:natural-logarithms",
-        "family-objective:step-by-step-solver:compare-exponential-logarithmic"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:natural-logarithms objective; Aligned via problem family step-by-step-solver:compare-exponential-logarithmic objective",
       "metadata": {
         "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-1-004-to-ccss-hsf-le-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.1.004",
-      "targetId": "math.standard.ccss.hsf-le-a-2",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:natural-logarithms",
-        "family-objective:step-by-step-solver:continuous-growth-decay",
-        "family-objective:step-by-step-solver:compare-exponential-logarithmic"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:natural-logarithms objective; Aligned via problem family step-by-step-solver:continuous-growth-decay objective; Aligned via problem family step-by-step-solver:compare-exponential-logarithmic objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-1-004-to-ccss-hsf-le-a-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.1.004",
-      "targetId": "math.standard.ccss.hsf-le-a-4",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:logarithmic-exponential-form",
-        "family-objective:step-by-step-solver:solve-logarithmic-equations",
-        "family-objective:comprehension-quiz:logarithmic-vocabulary"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:logarithmic-exponential-form objective; Aligned via problem family step-by-step-solver:solve-logarithmic-equations objective; Aligned via problem family comprehension-quiz:logarithmic-vocabulary objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-1-004-to-ccss-hsf-le-b-5",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.1.004",
-      "targetId": "math.standard.ccss.hsf-le-b-5",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:properties-of-logarithms",
-        "family-objective:step-by-step-solver:change-of-base"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:properties-of-logarithms objective; Aligned via problem family step-by-step-solver:change-of-base objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-1-005-to-ccss-hsf-bf-b-5",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.1.005",
-      "targetId": "math.standard.ccss.hsf-bf-b-5",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:step-by-step-solver:logarithmic-exponential-form",
-        "family-objective:graphing-explorer:exponential-functions-log",
-        "family-objective:comprehension-quiz:logarithmic-vocabulary"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-1; Aligned via problem family step-by-step-solver:logarithmic-exponential-form objective; Aligned via problem family graphing-explorer:exponential-functions-log objective; Aligned via problem family comprehension-quiz:logarithmic-vocabulary objective",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -617,140 +114,37 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:graphing-explorer:logarithmic-functions",
-        "family-objective:graphing-explorer:exponential-functions-log"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.1.005"
+        }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-1; Aligned via problem family graphing-explorer:logarithmic-functions objective; Aligned via problem family graphing-explorer:exponential-functions-log objective",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-6-1-005-to-ccss-hsf-le-a-1",
+      "id": "math.alignment.im3-example-6-1-005-to-ccss-hsf-bf-b-5",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.6.1.005",
-      "targetId": "math.standard.ccss.hsf-le-a-1",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:natural-logarithms",
-        "family-objective:step-by-step-solver:compare-exponential-logarithmic"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:natural-logarithms objective; Aligned via problem family step-by-step-solver:compare-exponential-logarithmic objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-1-005-to-ccss-hsf-le-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.1.005",
-      "targetId": "math.standard.ccss.hsf-le-a-2",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:natural-logarithms",
-        "family-objective:step-by-step-solver:continuous-growth-decay",
-        "family-objective:step-by-step-solver:compare-exponential-logarithmic"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:natural-logarithms objective; Aligned via problem family step-by-step-solver:continuous-growth-decay objective; Aligned via problem family step-by-step-solver:compare-exponential-logarithmic objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-1-005-to-ccss-hsf-le-a-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.1.005",
-      "targetId": "math.standard.ccss.hsf-le-a-4",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:logarithmic-exponential-form",
-        "family-objective:step-by-step-solver:solve-logarithmic-equations",
-        "family-objective:comprehension-quiz:logarithmic-vocabulary"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:logarithmic-exponential-form objective; Aligned via problem family step-by-step-solver:solve-logarithmic-equations objective; Aligned via problem family comprehension-quiz:logarithmic-vocabulary objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-1-005-to-ccss-hsf-le-b-5",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.1.005",
-      "targetId": "math.standard.ccss.hsf-le-b-5",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:properties-of-logarithms",
-        "family-objective:step-by-step-solver:change-of-base"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:properties-of-logarithms objective; Aligned via problem family step-by-step-solver:change-of-base objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-1-006-to-ccss-hsf-bf-b-5",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.1.006",
       "targetId": "math.standard.ccss.hsf-bf-b-5",
-      "weight": 0.75,
+      "weight": 0.5,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:step-by-step-solver:logarithmic-exponential-form",
-        "family-objective:graphing-explorer:exponential-functions-log",
-        "family-objective:comprehension-quiz:logarithmic-vocabulary"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.1.005"
+        }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-1; Aligned via problem family step-by-step-solver:logarithmic-exponential-form objective; Aligned via problem family graphing-explorer:exponential-functions-log objective; Aligned via problem family comprehension-quiz:logarithmic-vocabulary objective",
       "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "isPrimary": false,
+        "course": "im3"
       }
     },
     {
@@ -762,140 +156,58 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:graphing-explorer:logarithmic-functions",
-        "family-objective:graphing-explorer:exponential-functions-log"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.1.006"
+        }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-1; Aligned via problem family graphing-explorer:logarithmic-functions objective; Aligned via problem family graphing-explorer:exponential-functions-log objective",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-6-1-006-to-ccss-hsf-le-a-1",
+      "id": "math.alignment.im3-example-6-1-006-to-ccss-hsf-bf-b-3",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.6.1.006",
-      "targetId": "math.standard.ccss.hsf-le-a-1",
+      "targetId": "math.standard.ccss.hsf-bf-b-3",
       "weight": 0.5,
       "confidence": "medium",
       "sourceRefs": [
-        "family-objective:step-by-step-solver:natural-logarithms",
-        "family-objective:step-by-step-solver:compare-exponential-logarithmic"
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.1.006"
+        }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:natural-logarithms objective; Aligned via problem family step-by-step-solver:compare-exponential-logarithmic objective",
       "metadata": {
         "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-6-1-006-to-ccss-hsf-le-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.1.006",
-      "targetId": "math.standard.ccss.hsf-le-a-2",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:natural-logarithms",
-        "family-objective:step-by-step-solver:continuous-growth-decay",
-        "family-objective:step-by-step-solver:compare-exponential-logarithmic"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:natural-logarithms objective; Aligned via problem family step-by-step-solver:continuous-growth-decay objective; Aligned via problem family step-by-step-solver:compare-exponential-logarithmic objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-1-006-to-ccss-hsf-le-a-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.1.006",
-      "targetId": "math.standard.ccss.hsf-le-a-4",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:logarithmic-exponential-form",
-        "family-objective:step-by-step-solver:solve-logarithmic-equations",
-        "family-objective:comprehension-quiz:logarithmic-vocabulary"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:logarithmic-exponential-form objective; Aligned via problem family step-by-step-solver:solve-logarithmic-equations objective; Aligned via problem family comprehension-quiz:logarithmic-vocabulary objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-1-006-to-ccss-hsf-le-b-5",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.1.006",
-      "targetId": "math.standard.ccss.hsf-le-b-5",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:properties-of-logarithms",
-        "family-objective:step-by-step-solver:change-of-base"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:properties-of-logarithms objective; Aligned via problem family step-by-step-solver:change-of-base objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-1-007-to-ccss-hsf-bf-b-5",
+      "id": "math.alignment.im3-example-6-1-007-to-ccss-hsf-if-c-9",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.6.1.007",
-      "targetId": "math.standard.ccss.hsf-bf-b-5",
+      "targetId": "math.standard.ccss.hsf-if-c-9",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:step-by-step-solver:logarithmic-exponential-form",
-        "family-objective:graphing-explorer:exponential-functions-log",
-        "family-objective:comprehension-quiz:logarithmic-vocabulary"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.1.007"
+        }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-1; Aligned via problem family step-by-step-solver:logarithmic-exponential-form objective; Aligned via problem family graphing-explorer:exponential-functions-log objective; Aligned via problem family comprehension-quiz:logarithmic-vocabulary objective",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -903,261 +215,41 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.6.1.007",
       "targetId": "math.standard.ccss.hsf-if-c-7e",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.1.007"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-6-1-008-to-ccss-hsf-bf-b-3",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.6.1.008",
+      "targetId": "math.standard.ccss.hsf-bf-b-3",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:graphing-explorer:logarithmic-functions",
-        "family-objective:graphing-explorer:exponential-functions-log"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.1.008"
+        }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-1; Aligned via problem family graphing-explorer:logarithmic-functions objective; Aligned via problem family graphing-explorer:exponential-functions-log objective",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-1-007-to-ccss-hsf-le-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.1.007",
-      "targetId": "math.standard.ccss.hsf-le-a-1",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:natural-logarithms",
-        "family-objective:step-by-step-solver:compare-exponential-logarithmic"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:natural-logarithms objective; Aligned via problem family step-by-step-solver:compare-exponential-logarithmic objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-1-007-to-ccss-hsf-le-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.1.007",
-      "targetId": "math.standard.ccss.hsf-le-a-2",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:natural-logarithms",
-        "family-objective:step-by-step-solver:continuous-growth-decay",
-        "family-objective:step-by-step-solver:compare-exponential-logarithmic"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:natural-logarithms objective; Aligned via problem family step-by-step-solver:continuous-growth-decay objective; Aligned via problem family step-by-step-solver:compare-exponential-logarithmic objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-1-007-to-ccss-hsf-le-a-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.1.007",
-      "targetId": "math.standard.ccss.hsf-le-a-4",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:logarithmic-exponential-form",
-        "family-objective:step-by-step-solver:solve-logarithmic-equations",
-        "family-objective:comprehension-quiz:logarithmic-vocabulary"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:logarithmic-exponential-form objective; Aligned via problem family step-by-step-solver:solve-logarithmic-equations objective; Aligned via problem family comprehension-quiz:logarithmic-vocabulary objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-1-007-to-ccss-hsf-le-b-5",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.1.007",
-      "targetId": "math.standard.ccss.hsf-le-b-5",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:properties-of-logarithms",
-        "family-objective:step-by-step-solver:change-of-base"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:properties-of-logarithms objective; Aligned via problem family step-by-step-solver:change-of-base objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-1-008-to-ccss-hsf-bf-b-5",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.1.008",
-      "targetId": "math.standard.ccss.hsf-bf-b-5",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:step-by-step-solver:logarithmic-exponential-form",
-        "family-objective:graphing-explorer:exponential-functions-log",
-        "family-objective:comprehension-quiz:logarithmic-vocabulary"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-1; Aligned via problem family step-by-step-solver:logarithmic-exponential-form objective; Aligned via problem family graphing-explorer:exponential-functions-log objective; Aligned via problem family comprehension-quiz:logarithmic-vocabulary objective",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-1-008-to-ccss-hsf-if-c-7e",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.1.008",
-      "targetId": "math.standard.ccss.hsf-if-c-7e",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:graphing-explorer:logarithmic-functions",
-        "family-objective:graphing-explorer:exponential-functions-log"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-1; Aligned via problem family graphing-explorer:logarithmic-functions objective; Aligned via problem family graphing-explorer:exponential-functions-log objective",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-1-008-to-ccss-hsf-le-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.1.008",
-      "targetId": "math.standard.ccss.hsf-le-a-1",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:natural-logarithms",
-        "family-objective:step-by-step-solver:compare-exponential-logarithmic"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:natural-logarithms objective; Aligned via problem family step-by-step-solver:compare-exponential-logarithmic objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-1-008-to-ccss-hsf-le-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.1.008",
-      "targetId": "math.standard.ccss.hsf-le-a-2",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:natural-logarithms",
-        "family-objective:step-by-step-solver:continuous-growth-decay",
-        "family-objective:step-by-step-solver:compare-exponential-logarithmic"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:natural-logarithms objective; Aligned via problem family step-by-step-solver:continuous-growth-decay objective; Aligned via problem family step-by-step-solver:compare-exponential-logarithmic objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-1-008-to-ccss-hsf-le-a-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.1.008",
-      "targetId": "math.standard.ccss.hsf-le-a-4",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:logarithmic-exponential-form",
-        "family-objective:step-by-step-solver:solve-logarithmic-equations",
-        "family-objective:comprehension-quiz:logarithmic-vocabulary"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:logarithmic-exponential-form objective; Aligned via problem family step-by-step-solver:solve-logarithmic-equations objective; Aligned via problem family comprehension-quiz:logarithmic-vocabulary objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-1-008-to-ccss-hsf-le-b-5",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.1.008",
-      "targetId": "math.standard.ccss.hsf-le-b-5",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:properties-of-logarithms",
-        "family-objective:step-by-step-solver:change-of-base"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:properties-of-logarithms objective; Aligned via problem family step-by-step-solver:change-of-base objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -1169,20 +261,16 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.2.009"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-2",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -1194,20 +282,16 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.2.010"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-2",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -1219,20 +303,16 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.2.011"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-2",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -1240,47 +320,20 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.6.3.012",
       "targetId": "math.standard.ccss.hsf-bf-b-5",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-3",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-3",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-3-012-to-ccss-hsf-le-a-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.3.012",
-      "targetId": "math.standard.ccss.hsf-le-a-4",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-3",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.3.012"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-3",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -1288,47 +341,41 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.6.3.013",
       "targetId": "math.standard.ccss.hsf-bf-b-5",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-3",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-3",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-3-013-to-ccss-hsf-le-a-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.3.013",
-      "targetId": "math.standard.ccss.hsf-le-a-4",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-3",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.3.013"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-3",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-6-3-013-to-ccss-hsf-if-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.6.3.013",
+      "targetId": "math.standard.ccss.hsf-if-a-2",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.3.013"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
       }
     },
     {
@@ -1336,21 +383,19 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.6.3.014",
       "targetId": "math.standard.ccss.hsf-bf-b-5",
-      "weight": 0.5,
+      "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-3",
-          "note": "Mapped via lesson standard"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.3.014"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-3",
       "metadata": {
-        "isPrimary": false,
+        "isPrimary": true,
         "course": "im3"
       }
     },
@@ -1359,24 +404,20 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.6.3.014",
       "targetId": "math.standard.ccss.hsf-le-a-4",
-      "weight": 0.75,
+      "weight": 0.5,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-3",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.3.014"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-3",
       "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "isPrimary": false,
+        "course": "im3"
       }
     },
     {
@@ -1385,46 +426,40 @@
       "sourceId": "math.im3.example.6.3.015",
       "targetId": "math.standard.ccss.hsf-bf-b-5",
       "weight": 0.5,
-      "confidence": "high",
+      "confidence": "medium",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-3",
-          "note": "Mapped via lesson standard"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.3.015"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-3",
       "metadata": {
-        "isPrimary": false,
+        "isPrimary": true,
         "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-6-3-015-to-ccss-hsf-le-a-4",
+      "id": "math.alignment.im3-example-6-3-015-to-ccss-hsa-ced-a-1",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.6.3.015",
-      "targetId": "math.standard.ccss.hsf-le-a-4",
-      "weight": 0.75,
-      "confidence": "high",
+      "targetId": "math.standard.ccss.hsa-ced-a-1",
+      "weight": 0.5,
+      "confidence": "medium",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-3",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.3.015"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-3",
       "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "isPrimary": false,
+        "course": "im3"
       }
     },
     {
@@ -1432,47 +467,41 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.6.3.016",
       "targetId": "math.standard.ccss.hsf-bf-b-5",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-3",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-3",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-3-016-to-ccss-hsf-le-a-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.3.016",
-      "targetId": "math.standard.ccss.hsf-le-a-4",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-3",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.3.016"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-3",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-6-3-017-to-ccss-hsa-rei-d-11",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.6.3.017",
+      "targetId": "math.standard.ccss.hsa-rei-d-11",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.3.017"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
       }
     },
     {
@@ -1484,209 +513,99 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-3",
-          "note": "Mapped via lesson standard"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.3.017"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-3",
       "metadata": {
         "isPrimary": false,
         "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-6-3-017-to-ccss-hsf-le-a-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.3.017",
-      "targetId": "math.standard.ccss.hsf-le-a-4",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-3",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-3",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-4-018-to-ccss-hsf-if-c-7e",
+      "id": "math.alignment.im3-example-6-4-018-to-ccss-hsf-bf-b-5",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.6.4.018",
-      "targetId": "math.standard.ccss.hsf-if-c-7e",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-4",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-4",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-4-018-to-ccss-hsf-le-a-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.4.018",
-      "targetId": "math.standard.ccss.hsf-le-a-4",
+      "targetId": "math.standard.ccss.hsf-bf-b-5",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.4.018"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-4",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-6-4-019-to-ccss-hsf-if-c-7e",
+      "id": "math.alignment.im3-example-6-4-019-to-ccss-hsf-bf-b-5",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.6.4.019",
-      "targetId": "math.standard.ccss.hsf-if-c-7e",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-4",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-4",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-4-019-to-ccss-hsf-le-a-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.4.019",
-      "targetId": "math.standard.ccss.hsf-le-a-4",
+      "targetId": "math.standard.ccss.hsf-bf-b-5",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.4.019"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-4",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-4-020-to-ccss-hsf-if-c-7e",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.4.020",
-      "targetId": "math.standard.ccss.hsf-if-c-7e",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-4",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-4",
-      "metadata": {
-        "isPrimary": false,
         "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-6-4-020-to-ccss-hsf-le-a-4",
+      "id": "math.alignment.im3-example-6-4-020-to-ccss-hsf-bf-b-5",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.6.4.020",
-      "targetId": "math.standard.ccss.hsf-le-a-4",
-      "weight": 0.75,
+      "targetId": "math.standard.ccss.hsf-bf-b-5",
+      "weight": 0.5,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.4.020"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-4",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-6-4-021-to-ccss-hsf-if-c-7e",
+      "id": "math.alignment.im3-example-6-4-021-to-ccss-hsf-bf-b-5",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.6.4.021",
-      "targetId": "math.standard.ccss.hsf-if-c-7e",
-      "weight": 0.5,
+      "targetId": "math.standard.ccss.hsf-bf-b-5",
+      "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-4",
-          "note": "Mapped via lesson standard"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.4.021"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-4",
       "metadata": {
-        "isPrimary": false,
+        "isPrimary": true,
         "course": "im3"
       }
     },
@@ -1695,92 +614,59 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.6.4.021",
       "targetId": "math.standard.ccss.hsf-le-a-4",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-4",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-6-4-022-to-ccss-hsf-if-c-7e",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.4.022",
-      "targetId": "math.standard.ccss.hsf-if-c-7e",
       "weight": 0.5,
-      "confidence": "high",
+      "confidence": "medium",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-4",
-          "note": "Mapped via lesson standard"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.4.021"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-4",
       "metadata": {
         "isPrimary": false,
         "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-6-4-022-to-ccss-hsf-le-a-4",
+      "id": "math.alignment.im3-example-6-4-022-to-ccss-hsf-bf-b-5",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.6.4.022",
-      "targetId": "math.standard.ccss.hsf-le-a-4",
+      "targetId": "math.standard.ccss.hsf-bf-b-5",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.4.022"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-4",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-6-4-023-to-ccss-hsf-if-c-7e",
+      "id": "math.alignment.im3-example-6-4-022-to-ccss-a-rei-a-1",
       "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.4.023",
-      "targetId": "math.standard.ccss.hsf-if-c-7e",
+      "sourceId": "math.im3.example.6.4.022",
+      "targetId": "math.standard.ccss.a-rei-a-1",
       "weight": 0.5,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-4",
-          "note": "Mapped via lesson standard"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.4.022"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-4",
       "metadata": {
         "isPrimary": false,
         "course": "im3"
@@ -1795,68 +681,100 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.4.023"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-4",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-6-4-024-to-ccss-hsf-if-c-7e",
+      "id": "math.alignment.im3-example-6-4-023-to-ccss-hsf-bf-b-5",
       "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.6.4.024",
-      "targetId": "math.standard.ccss.hsf-if-c-7e",
+      "sourceId": "math.im3.example.6.4.023",
+      "targetId": "math.standard.ccss.hsf-bf-b-5",
       "weight": 0.5,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-4",
-          "note": "Mapped via lesson standard"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.4.023"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-4",
       "metadata": {
         "isPrimary": false,
         "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-6-4-024-to-ccss-hsf-le-a-4",
+      "id": "math.alignment.im3-example-6-4-023-to-ccss-hsf-if-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.6.4.023",
+      "targetId": "math.standard.ccss.hsf-if-a-2",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.4.023"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-6-4-024-to-ccss-hss-id-b-6a",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.6.4.024",
-      "targetId": "math.standard.ccss.hsf-le-a-4",
+      "targetId": "math.standard.ccss.hss-id-b-6a",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.4.024"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-4",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-6-5-025-to-ccss-hsf-le-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.6.5.025",
+      "targetId": "math.standard.ccss.hsf-le-a-2",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.5.025"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
       }
     },
     {
@@ -1864,24 +782,272 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.6.5.025",
       "targetId": "math.standard.ccss.hsf-le-a-4",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.5.025"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-6-5-025-to-ccss-hsf-le-b-5",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.6.5.025",
+      "targetId": "math.standard.ccss.hsf-le-b-5",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.5.025"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-6-2-012-to-ccss-hsf-bf-b-5",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.6.2.012",
+      "targetId": "math.standard.ccss.hsf-bf-b-5",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-5",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.2.012"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-5",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-6-2-013-to-ccss-hsf-bf-b-5",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.6.2.013",
+      "targetId": "math.standard.ccss.hsf-bf-b-5",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.2.013"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-6-2-013-to-ccss-a-rei-a-1",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.6.2.013",
+      "targetId": "math.standard.ccss.a-rei-a-1",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.2.013"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-6-2-014-to-ccss-hsf-bf-b-5",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.6.2.014",
+      "targetId": "math.standard.ccss.hsf-bf-b-5",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.2.014"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-6-2-014-to-ccss-hsa-ced-a-1",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.6.2.014",
+      "targetId": "math.standard.ccss.hsa-ced-a-1",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.2.014"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-6-5-026-to-ccss-hsf-le-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.6.5.026",
+      "targetId": "math.standard.ccss.hsf-le-a-2",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.5.026"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-6-5-026-to-ccss-hsf-le-a-4",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.6.5.026",
+      "targetId": "math.standard.ccss.hsf-le-a-4",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.5.026"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-6-5-026-to-ccss-hsf-le-b-5",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.6.5.026",
+      "targetId": "math.standard.ccss.hsf-le-b-5",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.5.026"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-6-5-027-to-ccss-hsf-le-a-4",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.6.5.027",
+      "targetId": "math.standard.ccss.hsf-le-a-4",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.5.027"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-6-5-027-to-ccss-hsf-bf-b-5",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.6.5.027",
+      "targetId": "math.standard.ccss.hsf-bf-b-5",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.5.027"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-6-5-027-to-ccss-hsf-le-b-5",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.6.5.027",
+      "targetId": "math.standard.ccss.hsf-le-b-5",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.6.5.027"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
       }
     },
     {
@@ -2653,6 +1819,86 @@
       "id": "math.im3.edge.m2plus.edge.0123",
       "type": "appears_in_context",
       "sourceId": "math.im3.example.6.5.025",
+      "targetId": "math.im3.lesson.6.5",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "6",
+        "lesson": "5"
+      }
+    },
+    {
+      "id": "math.im3.edge.6.2.012.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.6.2.012",
+      "targetId": "math.im3.lesson.6.2",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "6",
+        "lesson": "2"
+      }
+    },
+    {
+      "id": "math.im3.edge.6.2.013.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.6.2.013",
+      "targetId": "math.im3.lesson.6.2",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "6",
+        "lesson": "2"
+      }
+    },
+    {
+      "id": "math.im3.edge.6.2.014.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.6.2.014",
+      "targetId": "math.im3.lesson.6.2",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "6",
+        "lesson": "2"
+      }
+    },
+    {
+      "id": "math.im3.edge.6.5.026.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.6.5.026",
+      "targetId": "math.im3.lesson.6.5",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "6",
+        "lesson": "5"
+      }
+    },
+    {
+      "id": "math.im3.edge.6.5.027.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.6.5.027",
       "targetId": "math.im3.lesson.6.5",
       "weight": 0.75,
       "confidence": "medium",
@@ -3539,6 +2785,86 @@
       "type": "contains",
       "sourceId": "math.im3.lesson.6.5",
       "targetId": "math.im3.example.6.5.025",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "6",
+        "lesson": "5"
+      }
+    },
+    {
+      "id": "math.im3.edge.6.2.012.contains",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.6.2",
+      "targetId": "math.im3.example.6.2.012",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "6",
+        "lesson": "2"
+      }
+    },
+    {
+      "id": "math.im3.edge.6.2.013.contains",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.6.2",
+      "targetId": "math.im3.example.6.2.013",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "6",
+        "lesson": "2"
+      }
+    },
+    {
+      "id": "math.im3.edge.6.2.014.contains",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.6.2",
+      "targetId": "math.im3.example.6.2.014",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "6",
+        "lesson": "2"
+      }
+    },
+    {
+      "id": "math.im3.edge.6.5.026.contains",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.6.5",
+      "targetId": "math.im3.example.6.5.026",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "6",
+        "lesson": "5"
+      }
+    },
+    {
+      "id": "math.im3.edge.6.5.027.contains",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.6.5",
+      "targetId": "math.im3.example.6.5.027",
       "weight": 1,
       "confidence": "high",
       "reviewStatus": "draft",

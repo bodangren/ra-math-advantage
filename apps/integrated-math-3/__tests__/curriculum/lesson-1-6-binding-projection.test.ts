@@ -18,6 +18,7 @@ import nodesJson from '../../curriculum/skill-graph/nodes.json';
 import moduleNodesJson from '../../curriculum/skill-graph/module-1/nodes.json';
 import draftNodesJson from '../../curriculum/skill-graph/draft-nodes.json';
 import edgesJson from '../../curriculum/skill-graph/edges.json';
+import moduleStandardEdgesJson from '../../curriculum/skill-graph/module-1/standard-edges.json';
 import moduleEdgesJson from '../../curriculum/skill-graph/module-1/edges.json';
 import standardEdgesJson from '../../curriculum/skill-graph/standard-edges.json';
 import blueprintsJson from '../../curriculum/skill-graph/blueprints.json';
@@ -216,7 +217,16 @@ describe('IM3 Lesson 1-6 graph bindings', () => {
     expect(one(srs as JsonRecord[], 'nodeId', DISCRIMINANT).generatorReady).toBe(false);
 
     const teacher = projectTeacherEvidence(graphNodes, graphEdges);
-    const moduleTeacher = projectTeacherEvidence(moduleNodes, moduleEdges);
+    const moduleTeacher = projectTeacherEvidence(moduleNodes, [
+      ...moduleEdges,
+      ...(moduleStandardEdgesJson.edges as KnowledgeSpaceEdge[]).filter((edge) =>
+        OWNED.has(edge.sourceId),
+      ),
+    ]);
+    expect(ownedRows(moduleTeacher.skills).map((row) => row.standardsCovered)).toEqual([
+      ['math.standard.ccss.hsa-rei-b-4'],
+      ['math.standard.ccss.hsa-rei-b-4'],
+    ]);
     expect(ownedRows(activityMapJson.teacherEvidence.skills)).toEqual(
       ownedRows(teacher.skills),
     );

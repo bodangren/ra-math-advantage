@@ -25,7 +25,7 @@
     {
       "id": "math.im3.example.7.1.001",
       "kind": "worked_example",
-      "title": "Example 1: Simplify Rational Expressions (Problems 1–6)",
+      "title": "Example 1: Simplify a rational expression",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-1, Example 1)"
@@ -37,13 +37,13 @@
         "lesson": "1",
         "exampleNumber": 1,
         "sourceLesson": "7-1",
-        "rawText": "7-1, Examples 1-2 — Simplify a Rational Expression; Simplify by Using \\-1\\"
+        "rawText": "7-1, Examples 1-2 — Simplify a rational expression; Simplify by factoring out negative one"
       }
     },
     {
       "id": "math.im3.example.7.1.002",
       "kind": "worked_example",
-      "title": "Example 2: Simplify More Complex Rational Expressions (Problems 7–10)",
+      "title": "Example 2: Simplify by factoring out negative one",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-1, Example 2)"
@@ -55,13 +55,13 @@
         "lesson": "1",
         "exampleNumber": 2,
         "sourceLesson": "7-1",
-        "rawText": "7-1, Examples 1-2 — Simplify a Rational Expression; Simplify by Using \\-1\\"
+        "rawText": "7-1, Examples 1-2 — Simplify a rational expression; Simplify by factoring out negative one"
       }
     },
     {
       "id": "math.im3.example.7.1.003",
       "kind": "worked_example",
-      "title": "Example 3: Multiply and Divide with Multiple Variables (Problems 11–16)",
+      "title": "Example 3: Multiply and divide rational expressions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-1, Example 3)"
@@ -73,13 +73,13 @@
         "lesson": "1",
         "exampleNumber": 3,
         "sourceLesson": "7-1",
-        "rawText": "7-1, Examples 3-4 — Multiply and Divide Rational Expressions; Multiply and Divide Polynomial Expressions"
+        "rawText": "7-1, Examples 3-5 — Multiply and divide rational expressions; Multiply and Divide Polynomial Expressions; Simplify Complex Fractions"
       }
     },
     {
       "id": "math.im3.example.7.1.004",
       "kind": "worked_example",
-      "title": "Example 4: Application Problems (Problems 17–19)",
+      "title": "Example 4: Multiply and Divide Polynomial Expressions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-1, Example 4)"
@@ -91,13 +91,33 @@
         "lesson": "1",
         "exampleNumber": 4,
         "sourceLesson": "7-1",
-        "rawText": "7-1, Examples 3-4 — Multiply and Divide Rational Expressions; Multiply and Divide Polynomial Expressions"
+        "rawText": "7-1, Examples 3-5 — Multiply and divide rational expressions; Multiply and Divide Polynomial Expressions; Simplify Complex Fractions"
+      }
+    },
+    {
+      "id": "math.im3.example.7.1.005",
+      "kind": "worked_example",
+      "title": "Example 5: Simplify Complex Fractions",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-1, Example 5)",
+        "0329_m07l01_multiplying-and-dividing-rational-expressions_p314.png, Textbook printed p. 314, Example 5",
+        "Int3_0701_practice.docx, Example 5"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "7",
+        "lesson": "1",
+        "exampleNumber": 5,
+        "sourceLesson": "7-1",
+        "rawText": "7-1, Examples 3-5 — Multiply and divide rational expressions; Multiply and Divide Polynomial Expressions; Simplify Complex Fractions"
       }
     },
     {
       "id": "math.im3.example.7.2.005",
       "kind": "worked_example",
-      "title": "Example 1: Add and Subtract Basic Rational Expressions (Problems 1–6)",
+      "title": "Example 1: Add and subtract rational expressions with monomial denominators",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-2, Example 1)"
@@ -109,13 +129,13 @@
         "lesson": "2",
         "exampleNumber": 1,
         "sourceLesson": "7-2",
-        "rawText": "7-2, Examples 1-3 — Add and Subtract Rational Expressions with Monomial Denominators; Add and Subtract Rational Expressions with Polynomial Denominators; Use Addition and Subtraction of Rational Expressions"
+        "rawText": "7-2, Examples 1-3 — Add and subtract rational expressions with monomial denominators; Add and subtract rational expressions with polynomial denominators; Apply addition of rational expressions"
       }
     },
     {
       "id": "math.im3.example.7.2.006",
       "kind": "worked_example",
-      "title": "Example 2: Add and Subtract with Binomial Denominators (Problems 7–12)",
+      "title": "Example 2: Add and subtract rational expressions with polynomial denominators",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-2, Example 2)"
@@ -127,13 +147,13 @@
         "lesson": "2",
         "exampleNumber": 2,
         "sourceLesson": "7-2",
-        "rawText": "7-2, Examples 1-3 — Add and Subtract Rational Expressions with Monomial Denominators; Add and Subtract Rational Expressions with Polynomial Denominators; Use Addition and Subtraction of Rational Expressions"
+        "rawText": "7-2, Examples 1-3 — Add and subtract rational expressions with monomial denominators; Add and subtract rational expressions with polynomial denominators; Apply addition of rational expressions"
       }
     },
     {
       "id": "math.im3.example.7.2.007",
       "kind": "worked_example",
-      "title": "Example 3: Application Problems (Problems 13–15)",
+      "title": "Example 3: Apply addition of rational expressions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-2, Example 3)"
@@ -145,13 +165,13 @@
         "lesson": "2",
         "exampleNumber": 3,
         "sourceLesson": "7-2",
-        "rawText": "7-2, Examples 1-3 — Add and Subtract Rational Expressions with Monomial Denominators; Add and Subtract Rational Expressions with Polynomial Denominators; Use Addition and Subtraction of Rational Expressions"
+        "rawText": "7-2, Examples 1-3 — Add and subtract rational expressions with monomial denominators; Add and subtract rational expressions with polynomial denominators; Apply addition of rational expressions"
       }
     },
     {
       "id": "math.im3.example.7.2.008",
       "kind": "worked_example",
-      "title": "Example 4: Simplify Complex Fractions (Problems 16–19)",
+      "title": "Example 4: Simplify Complex Fractions by Using Different LCDs",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-2, Example 4)"
@@ -169,7 +189,7 @@
     {
       "id": "math.im3.example.7.2.009",
       "kind": "worked_example",
-      "title": "Example 5: Simplify Complex Fractions (Problems 16–19)",
+      "title": "Example 5: Simplify Complex Fractions by Using the Same LCD",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-2, Example 5)"
@@ -187,7 +207,7 @@
     {
       "id": "math.im3.example.7.3.010",
       "kind": "worked_example",
-      "title": "Example 1: Determine Excluded Values (Problems 1–6)",
+      "title": "Example 1: Limitations on the Domains of Reciprocal Functions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-3, Example 1)"
@@ -205,7 +225,7 @@
     {
       "id": "math.im3.example.7.3.011",
       "kind": "worked_example",
-      "title": "Example 2: Identify Asymptotes, Domain, Range, and Intercepts (Problems 7–10)",
+      "title": "Example 2: Graph a Reciprocal Function by Using a Table",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-3, Example 2)"
@@ -223,7 +243,7 @@
     {
       "id": "math.im3.example.7.3.012",
       "kind": "worked_example",
-      "title": "Example 3: Real-World Application (Problems 11–12)",
+      "title": "Example 3: Analyze a Reciprocal Function",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-3, Example 3)"
@@ -241,7 +261,7 @@
     {
       "id": "math.im3.example.7.3.013",
       "kind": "worked_example",
-      "title": "Example 4: Graph Transformed Reciprocal Functions (Problems 13–16)",
+      "title": "Example 4: Graph a transformed reciprocal function",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-3, Example 4)"
@@ -253,13 +273,13 @@
         "lesson": "3",
         "exampleNumber": 4,
         "sourceLesson": "7-3",
-        "rawText": "7-3, Examples 4-5 — Graph a Transformation of a Reciprocal Function; Write a Reciprocal Function from a Graph"
+        "rawText": "7-3, Examples 4-5 — Graph a transformed reciprocal function; Write a reciprocal function from a graph"
       }
     },
     {
       "id": "math.im3.example.7.3.014",
       "kind": "worked_example",
-      "title": "Example 5: Write Functions from Graphs (Problems 17–22)",
+      "title": "Example 5: Write a reciprocal function from a graph",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-3, Example 5)"
@@ -271,13 +291,13 @@
         "lesson": "3",
         "exampleNumber": 5,
         "sourceLesson": "7-3",
-        "rawText": "7-3, Examples 4-5 — Graph a Transformation of a Reciprocal Function; Write a Reciprocal Function from a Graph"
+        "rawText": "7-3, Examples 4-5 — Graph a transformed reciprocal function; Write a reciprocal function from a graph"
       }
     },
     {
       "id": "math.im3.example.7.4.015",
       "kind": "worked_example",
-      "title": "Example 1: Graph Basic Rational Functions (Problems 1–4)",
+      "title": "Example 1: Graph Rational Functions with No Horizontal Asymptote",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-4, Example 1)"
@@ -289,13 +309,13 @@
         "lesson": "4",
         "exampleNumber": 1,
         "sourceLesson": "7-4",
-        "rawText": "7-4, Examples 1-3 — Graph with No Horizontal Asymptotes; Use Graphs of Rational Functions; Compare Rational Functions"
+        "rawText": "7-4, Examples 1-3 — Graph Rational Functions with No Horizontal Asymptote; Graph Rational Functions in Context; Compare Rational Functions"
       }
     },
     {
       "id": "math.im3.example.7.4.016",
       "kind": "worked_example",
-      "title": "Example 2: Real-World Rational Functions (Problems 5–7)",
+      "title": "Example 2: Graph Rational Functions in Context",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-4, Example 2)"
@@ -307,13 +327,13 @@
         "lesson": "4",
         "exampleNumber": 2,
         "sourceLesson": "7-4",
-        "rawText": "7-4, Examples 1-3 — Graph with No Horizontal Asymptotes; Use Graphs of Rational Functions; Compare Rational Functions"
+        "rawText": "7-4, Examples 1-3 — Graph Rational Functions with No Horizontal Asymptote; Graph Rational Functions in Context; Compare Rational Functions"
       }
     },
     {
       "id": "math.im3.example.7.4.017",
       "kind": "worked_example",
-      "title": "Example 3: Compare Functions and Graphs (Problems 8–10)",
+      "title": "Example 3: Compare Rational Functions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-4, Example 3)"
@@ -325,13 +345,13 @@
         "lesson": "4",
         "exampleNumber": 3,
         "sourceLesson": "7-4",
-        "rawText": "7-4, Examples 1-3 — Graph with No Horizontal Asymptotes; Use Graphs of Rational Functions; Compare Rational Functions"
+        "rawText": "7-4, Examples 1-3 — Graph Rational Functions with No Horizontal Asymptote; Graph Rational Functions in Context; Compare Rational Functions"
       }
     },
     {
       "id": "math.im3.example.7.4.018",
       "kind": "worked_example",
-      "title": "Example 4: Find Zeros and Asymptotes (Problems 11–16)",
+      "title": "Example 4: Graph with Oblique Asymptotes",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-4, Example 4)"
@@ -349,7 +369,7 @@
     {
       "id": "math.im3.example.7.4.019",
       "kind": "worked_example",
-      "title": "Example 5: Graph Functions with Point Discontinuity (Problems 17–22)",
+      "title": "Example 5: Graph with Point Discontinuity",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-4, Example 5)"
@@ -367,7 +387,7 @@
     {
       "id": "math.im3.example.7.5.020",
       "kind": "worked_example",
-      "title": "Example 1: Direct Variation (Problems 1–6)",
+      "title": "Example 1: Direct Variation",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-5, Example 1)"
@@ -385,7 +405,7 @@
     {
       "id": "math.im3.example.7.5.021",
       "kind": "worked_example",
-      "title": "Example 2: Joint Variation (Problems 7–12)",
+      "title": "Example 2: Joint Variation",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-5, Example 2)"
@@ -403,7 +423,7 @@
     {
       "id": "math.im3.example.7.5.022",
       "kind": "worked_example",
-      "title": "Example 3: Inverse Variation (Problems 13–18)",
+      "title": "Example 3: Inverse Variation",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-5, Example 3)"
@@ -415,13 +435,13 @@
         "lesson": "5",
         "exampleNumber": 3,
         "sourceLesson": "7-5",
-        "rawText": "7-5, Examples 3-5 — Inverse Variation; Combined Variation; Write and Solve a Combined Variation"
+        "rawText": "7-5, Examples 3-5 — Inverse Variation; Combined Variation; Combined Variation in Context"
       }
     },
     {
       "id": "math.im3.example.7.5.023",
       "kind": "worked_example",
-      "title": "Example 4: Combined Variation (Problems 19–22)",
+      "title": "Example 4: Combined Variation",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-5, Example 4)"
@@ -433,13 +453,13 @@
         "lesson": "5",
         "exampleNumber": 4,
         "sourceLesson": "7-5",
-        "rawText": "7-5, Examples 3-5 — Inverse Variation; Combined Variation; Write and Solve a Combined Variation"
+        "rawText": "7-5, Examples 3-5 — Inverse Variation; Combined Variation; Combined Variation in Context"
       }
     },
     {
       "id": "math.im3.example.7.5.024",
       "kind": "worked_example",
-      "title": "Example 5: Application Problems (Problems 23–25)",
+      "title": "Example 5: Combined Variation in Context",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-5, Example 5)"
@@ -451,13 +471,13 @@
         "lesson": "5",
         "exampleNumber": 5,
         "sourceLesson": "7-5",
-        "rawText": "7-5, Examples 3-5 — Inverse Variation; Combined Variation; Write and Solve a Combined Variation"
+        "rawText": "7-5, Examples 3-5 — Inverse Variation; Combined Variation; Combined Variation in Context"
       }
     },
     {
       "id": "math.im3.example.7.6.025",
       "kind": "worked_example",
-      "title": "Example 1: Solve Rational Equations (Problems 1–6)",
+      "title": "Example 1: Solve a Rational Equation",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-6, Example 1)"
@@ -475,7 +495,7 @@
     {
       "id": "math.im3.example.7.6.026",
       "kind": "worked_example",
-      "title": "Example 2: Solve More Complex Rational Equations (Problems 7–12)",
+      "title": "Example 2: Solve a Rational Equation with an Extraneous Solution",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-6, Example 2)"
@@ -493,7 +513,7 @@
     {
       "id": "math.im3.example.7.6.027",
       "kind": "worked_example",
-      "title": "Example 3: 5 — Application Problems (Problems 13–18)",
+      "title": "Example 3: Mixture Problem",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-6, Example 3)"
@@ -511,7 +531,7 @@
     {
       "id": "math.im3.example.7.6.028",
       "kind": "worked_example",
-      "title": "Example 4: Example 4",
+      "title": "Example 4: Distance Problem",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-6, Example 4)"
@@ -529,7 +549,7 @@
     {
       "id": "math.im3.example.7.6.029",
       "kind": "worked_example",
-      "title": "Example 5: Example 5",
+      "title": "Example 5: Work Problem",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-6, Example 5)"
@@ -543,6 +563,73 @@
         "sourceLesson": "7-6",
         "rawText": "7-6, Examples 3-5 — Mixture Problem; Distance Problem; Work Problem"
       }
+    },
+    {
+      "id": "math.im3.example.7.6.030",
+      "kind": "worked_example",
+      "title": "Example 6: Solve a Rational Inequality",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-6, Example 6)",
+        "0374_m07l06_solving-rational-equations-and-inequalities_p359.png, Textbook printed p. 359, Example 6",
+        "Int3_0706_practice.docx, Example 6"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "7",
+        "lesson": "6",
+        "exampleNumber": 6,
+        "sourceLesson": "7-6",
+        "rawText": "7-6, Examples 6-7 — Solve a Rational Inequality; Write and Solve a Rational Inequality"
+      }
+    },
+    {
+      "id": "math.im3.example.7.6.031",
+      "kind": "worked_example",
+      "title": "Example 7: Write and Solve a Rational Inequality",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-7-class-period-plan.md (7-6, Example 7)",
+        "Reveal Integrated Math III, printed p. 360, Example 7",
+        "Integrated Math III Standard Practice, Int3_0706_practice.docx, Example 7 practice group"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "7",
+        "lesson": "6",
+        "exampleNumber": 7,
+        "sourceLesson": "7-6",
+        "rawText": "7-6, Examples 6-7 — Solve a Rational Inequality; Write and Solve a Rational Inequality"
+      }
+    },
+    {
+      "id": "math.im3.example.7.6.032",
+      "domain": "math.im3",
+      "kind": "worked_example",
+      "title": "Compare the graph and the algebra for a rational equation and inequality",
+      "description": "Compare the intersection and both branches with the sign of the difference. Retain the original exclusion in both methods.",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "ra-math-advantage/apps/integrated-math-3/curriculum/lesson-7-6-revised.ts, Example 6, compare two graphs",
+        "ra-math-advantage/apps/integrated-math-3/curriculum/lesson-7-6-revised.ts, Independent graphical and algebraic solutions",
+        "ra-math-advantage/apps/integrated-math-3/curriculum/modules/module-7-lesson-6, Teacher criteria for both methods",
+        "School AP Track/IM3 Resources/IM3 Reveal Textbook Pages/M7 Rational Functions/0-0 Module Overview/0324_m07-overview_rational-functions_p309.png, Printed p. 309, What Will You Learn, row 8"
+      ],
+      "metadata": {
+        "course": "im3",
+        "module": "7",
+        "lesson": "6",
+        "rawText": "### Solve an equation and an inequality from two graphs\n\nLet $f(x)=4/(x-1)$ and $g(x)=2$. Find where $f(x)=g(x)$ and where $f(x)\\le g(x)$.\n\nExclude $x=1$. Draw the vertical asymptote there. Plot $(0,-4)$ and $(-1,-2)$ on the left branch. Plot $(2,4)$, $(3,2)$ and $(5,1)$ on the right branch. Both branches approach the horizontal axis as the distance from the asymptote increases. Draw the line $y=2$.\n\n![The two branches of the reciprocal graph lie on opposite sides of x = 1. The right branch crosses the horizontal line at (3, 2).](/im3-76-rational-comparison.svg)\n\nThe graphs intersect at $(3,2)$. The equation has solution $x=3$. The entire left branch lies below the line. The right branch is on or below the line from $x=3$ onward. Thus the inequality has solution $(-\\infty,1)\\cup[3,\\infty)$.\n\nCheck both results with algebra.\n\n$$f(x)-g(x)=\\frac{4-2(x-1)}{x-1}=\\frac{2(3-x)}{x-1}$$\n\nThe fraction equals zero at 3. Its sign is negative for $x<1$, positive for $1<x<3$ and negative for $x>3$. Include 3 because equality is allowed. Exclude 1 because the denominator is zero.",
+        "sourceLesson": "7-6"
+      },
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "The shared link to A-REI.D.11 remains a draft. This explanation supports an existing example. Check independent work separately."
+        }
+      ]
     },
     {
       "id": "math.im3.lesson.7.1",

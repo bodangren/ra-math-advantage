@@ -25,7 +25,7 @@
     {
       "id": "math.im3.example.2.1.001",
       "kind": "worked_example",
-      "title": "Example 1: Describe End Behavior",
+      "title": "Example 1: Describe the end behavior of a monomial function",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-1, Example 1)"
@@ -37,13 +37,13 @@
         "lesson": "1",
         "exampleNumber": 1,
         "sourceLesson": "2-1",
-        "rawText": "2-1, Examples 1-2 — End Behavior and Degree of a Monomial Function; Graph a Power Function by Using a Table"
+        "rawText": "2-1, Examples 1-2 — Describe the end behavior of a monomial function; Graph a power function from a table"
       }
     },
     {
       "id": "math.im3.example.2.1.002",
       "kind": "worked_example",
-      "title": "Example 2: Graph Polynomial Functions",
+      "title": "Example 2: Graph a power function from a table",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-1, Example 2)"
@@ -55,13 +55,13 @@
         "lesson": "1",
         "exampleNumber": 2,
         "sourceLesson": "2-1",
-        "rawText": "2-1, Examples 1-2 — End Behavior and Degree of a Monomial Function; Graph a Power Function by Using a Table"
+        "rawText": "2-1, Examples 1-2 — Describe the end behavior of a monomial function; Graph a power function from a table"
       }
     },
     {
       "id": "math.im3.example.2.1.003",
       "kind": "worked_example",
-      "title": "Example 3: Degree and Leading Coefficient",
+      "title": "Example 3: Find degree and leading coefficient",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-1, Example 3)"
@@ -73,13 +73,13 @@
         "lesson": "1",
         "exampleNumber": 3,
         "sourceLesson": "2-1",
-        "rawText": "2-1, Examples 3-6 — Degrees and Leading Coefficients; Evaluate and Graph a Polynomial Function; Zeros of a Polynomial Function; Compare Polynomial Functions"
+        "rawText": "2-1, Examples 3-6 — Find degree and leading coefficient; Evaluate and graph a polynomial model; Count real zeros on a graph; Compare two polynomial functions"
       }
     },
     {
       "id": "math.im3.example.2.1.004",
       "kind": "worked_example",
-      "title": "Example 4: Real-World Applications",
+      "title": "Example 4: Evaluate and graph a polynomial model",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-1, Example 4)"
@@ -91,13 +91,13 @@
         "lesson": "1",
         "exampleNumber": 4,
         "sourceLesson": "2-1",
-        "rawText": "2-1, Examples 3-6 — Degrees and Leading Coefficients; Evaluate and Graph a Polynomial Function; Zeros of a Polynomial Function; Compare Polynomial Functions"
+        "rawText": "2-1, Examples 3-6 — Find degree and leading coefficient; Evaluate and graph a polynomial model; Count real zeros on a graph; Compare two polynomial functions"
       }
     },
     {
       "id": "math.im3.example.2.1.005",
       "kind": "worked_example",
-      "title": "Example 5: Real Zeros from Graphs",
+      "title": "Example 5: Count real zeros on a graph",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-1, Example 5)"
@@ -109,13 +109,13 @@
         "lesson": "1",
         "exampleNumber": 5,
         "sourceLesson": "2-1",
-        "rawText": "2-1, Examples 3-6 — Degrees and Leading Coefficients; Evaluate and Graph a Polynomial Function; Zeros of a Polynomial Function; Compare Polynomial Functions"
+        "rawText": "2-1, Examples 3-6 — Find degree and leading coefficient; Evaluate and graph a polynomial model; Count real zeros on a graph; Compare two polynomial functions"
       }
     },
     {
       "id": "math.im3.example.2.1.006",
       "kind": "worked_example",
-      "title": "Example 6: Compare Functions",
+      "title": "Example 6: Compare two polynomial functions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-1, Example 6)"
@@ -127,13 +127,73 @@
         "lesson": "1",
         "exampleNumber": 6,
         "sourceLesson": "2-1",
-        "rawText": "2-1, Examples 3-6 — Degrees and Leading Coefficients; Evaluate and Graph a Polynomial Function; Zeros of a Polynomial Function; Compare Polynomial Functions"
+        "rawText": "2-1, Examples 3-6 — Find degree and leading coefficient; Evaluate and graph a polynomial model; Count real zeros on a graph; Compare two polynomial functions"
+      }
+    },
+    {
+      "id": "math.im3.example.2.2.001",
+      "kind": "worked_example",
+      "title": "Example 1: Locate real zeros with the Location Principle",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-2, Example 1)",
+        "Reveal Integrated Math III, printed p. 83, Example 1",
+        "Integrated Math III Standard Practice, Int3_0202_practice.docx, Example 1 practice group"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "2",
+        "lesson": "2",
+        "exampleNumber": 1,
+        "sourceLesson": "2-2",
+        "rawText": "2-2, Examples 1 and 4 — Locate real zeros with the Location Principle; Use a polynomial function and technology to model"
+      }
+    },
+    {
+      "id": "math.im3.example.2.2.004",
+      "kind": "worked_example",
+      "title": "Example 4: Use a polynomial function and technology to model",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-2, Example 4)",
+        "Reveal Integrated Math III, printed pp. 87–88, Example 4",
+        "Integrated Math III Standard Practice, Int3_0202_practice.docx, Example 4 practice group"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "2",
+        "lesson": "2",
+        "exampleNumber": 4,
+        "sourceLesson": "2-2",
+        "rawText": "2-2, Examples 1 and 4 — Locate real zeros with the Location Principle; Use a polynomial function and technology to model"
+      }
+    },
+    {
+      "id": "math.im3.example.2.2.005",
+      "kind": "worked_example",
+      "title": "Example 5: Find average rate of change",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-2, Example 5)",
+        "Reveal Integrated Math III, printed p. 88, Example 5",
+        "Integrated Math III Standard Practice, Int3_0202_practice.docx, Example 5 practice group"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "2",
+        "lesson": "2",
+        "exampleNumber": 5,
+        "sourceLesson": "2-2",
+        "rawText": "2-2, Examples 2-3 and 5 — Estimate relative extrema from a table and graph; Analyze a polynomial model over its relevant domain; Find average rate of change"
       }
     },
     {
       "id": "math.im3.example.2.2.007",
       "kind": "worked_example",
-      "title": "Example 2: Find Extrema Using a Table",
+      "title": "Example 2: Estimate relative extrema from a table and graph",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-2, Example 2)"
@@ -145,13 +205,13 @@
         "lesson": "2",
         "exampleNumber": 2,
         "sourceLesson": "2-2",
-        "rawText": "2-2, Examples 2-3 — Identify Extrema; Analyze a Polynomial Function; support from Example 5 — Find Average Rate of Change"
+        "rawText": "2-2, Examples 2-3 and 5 — Estimate relative extrema from a table and graph; Analyze a polynomial model over its relevant domain; Find average rate of change"
       }
     },
     {
       "id": "math.im3.example.2.2.008",
       "kind": "worked_example",
-      "title": "Example 3: Key Features from Graphs",
+      "title": "Example 3: Analyze a polynomial model over its relevant domain",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-2, Example 3)"
@@ -163,13 +223,53 @@
         "lesson": "2",
         "exampleNumber": 3,
         "sourceLesson": "2-2",
-        "rawText": "2-2, Examples 2-3 — Identify Extrema; Analyze a Polynomial Function; support from Example 5 — Find Average Rate of Change"
+        "rawText": "2-2, Examples 2-3 and 5 — Estimate relative extrema from a table and graph; Analyze a polynomial model over its relevant domain; Find average rate of change"
+      }
+    },
+    {
+      "id": "math.im3.example.2.3.001",
+      "kind": "worked_example",
+      "title": "Example 1: Identify polynomials and their degrees",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-3, Example 1)",
+        "0108_m02l03_operations-with-polynomials_p93.png, Textbook printed p. 93, Example 1",
+        "Int3_0203_practice.docx, Example 1"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "2",
+        "lesson": "3",
+        "exampleNumber": 1,
+        "sourceLesson": "2-3",
+        "rawText": "2-3, Examples 1-3 — Identify polynomials and their degrees; Add polynomials horizontally and vertically; Subtract polynomials with an additive inverse"
+      }
+    },
+    {
+      "id": "math.im3.example.2.3.007",
+      "kind": "worked_example",
+      "title": "Example 7: Write and simplify a polynomial model for volume",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-3, Example 7)",
+        "0111_m02l03_operations-with-polynomials_p96.png, Textbook printed p. 96, Example 7",
+        "Int3_0203_practice.docx, Example 7"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "2",
+        "lesson": "3",
+        "exampleNumber": 7,
+        "sourceLesson": "2-3",
+        "rawText": "2-3, Examples 4-7 — Multiply a polynomial by a monomial; Multiply three binomials; Multiply two trinomials in a worksheet analog; Write and simplify a polynomial model for volume"
       }
     },
     {
       "id": "math.im3.example.2.3.009",
       "kind": "worked_example",
-      "title": "Example 2: Add or Subtract",
+      "title": "Example 2: Add polynomials horizontally and vertically",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-3, Example 2)"
@@ -181,13 +281,13 @@
         "lesson": "3",
         "exampleNumber": 2,
         "sourceLesson": "2-3",
-        "rawText": "2-3, Examples 2-3 — Add Polynomials; Subtract Polynomials; support from Example 1 — Identify Polynomials"
+        "rawText": "2-3, Examples 1-3 — Identify polynomials and their degrees; Add polynomials horizontally and vertically; Subtract polynomials with an additive inverse"
       }
     },
     {
       "id": "math.im3.example.2.3.010",
       "kind": "worked_example",
-      "title": "Example 3: Add or Subtract",
+      "title": "Example 3: Subtract polynomials with an additive inverse",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-3, Example 3)"
@@ -199,13 +299,13 @@
         "lesson": "3",
         "exampleNumber": 3,
         "sourceLesson": "2-3",
-        "rawText": "2-3, Examples 2-3 — Add Polynomials; Subtract Polynomials; support from Example 1 — Identify Polynomials"
+        "rawText": "2-3, Examples 1-3 — Identify polynomials and their degrees; Add polynomials horizontally and vertically; Subtract polynomials with an additive inverse"
       }
     },
     {
       "id": "math.im3.example.2.3.011",
       "kind": "worked_example",
-      "title": "Example 4: Multiply",
+      "title": "Example 4: Multiply a polynomial by a monomial",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-3, Example 4)"
@@ -217,13 +317,13 @@
         "lesson": "3",
         "exampleNumber": 4,
         "sourceLesson": "2-3",
-        "rawText": "2-3, Examples 4-5 — Simplify by Using the Distributive Property; Multiply Binomials; support from Apply Example 7 — Write and Simplify a Polynomial Expression"
+        "rawText": "2-3, Examples 4-7 — Multiply a polynomial by a monomial; Multiply three binomials; Multiply two trinomials in a worksheet analog; Write and simplify a polynomial model for volume"
       }
     },
     {
       "id": "math.im3.example.2.3.012",
       "kind": "worked_example",
-      "title": "Example 5: Multiply",
+      "title": "Example 5: Multiply three binomials",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-3, Example 5)"
@@ -235,13 +335,13 @@
         "lesson": "3",
         "exampleNumber": 5,
         "sourceLesson": "2-3",
-        "rawText": "2-3, Examples 4-5 — Simplify by Using the Distributive Property; Multiply Binomials; support from Apply Example 7 — Write and Simplify a Polynomial Expression"
+        "rawText": "2-3, Examples 4-7 — Multiply a polynomial by a monomial; Multiply three binomials; Multiply two trinomials in a worksheet analog; Write and simplify a polynomial model for volume"
       }
     },
     {
       "id": "math.im3.example.2.4.013",
       "kind": "worked_example",
-      "title": "Example 1: Simplify Expressions",
+      "title": "Example 1: Divide a polynomial by a monomial",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-4, Example 1)"
@@ -253,13 +353,13 @@
         "lesson": "4",
         "exampleNumber": 1,
         "sourceLesson": "2-4",
-        "rawText": "2-4, Examples 1-3 — Divide a Polynomial by a Monomial; Divide a Polynomial by a Binomial; Find a Quotient with a Remainder"
+        "rawText": "2-4, Examples 1-3 — Divide a polynomial by a monomial; Divide a polynomial by a binomial; Divide a polynomial with a nonzero remainder"
       }
     },
     {
       "id": "math.im3.example.2.4.014",
       "kind": "worked_example",
-      "title": "Example 2: Long Division",
+      "title": "Example 2: Divide a polynomial by a binomial",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-4, Example 2)"
@@ -271,13 +371,13 @@
         "lesson": "4",
         "exampleNumber": 2,
         "sourceLesson": "2-4",
-        "rawText": "2-4, Examples 1-3 — Divide a Polynomial by a Monomial; Divide a Polynomial by a Binomial; Find a Quotient with a Remainder"
+        "rawText": "2-4, Examples 1-3 — Divide a polynomial by a monomial; Divide a polynomial by a binomial; Divide a polynomial with a nonzero remainder"
       }
     },
     {
       "id": "math.im3.example.2.4.015",
       "kind": "worked_example",
-      "title": "Example 3: Long Division",
+      "title": "Example 3: Divide a polynomial with a nonzero remainder",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-4, Example 3)"
@@ -289,13 +389,13 @@
         "lesson": "4",
         "exampleNumber": 3,
         "sourceLesson": "2-4",
-        "rawText": "2-4, Examples 1-3 — Divide a Polynomial by a Monomial; Divide a Polynomial by a Binomial; Find a Quotient with a Remainder"
+        "rawText": "2-4, Examples 1-3 — Divide a polynomial by a monomial; Divide a polynomial by a binomial; Divide a polynomial with a nonzero remainder"
       }
     },
     {
       "id": "math.im3.example.2.4.016",
       "kind": "worked_example",
-      "title": "Example 4: Synthetic Division",
+      "title": "Example 4: Divide polynomials using synthetic division",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-4, Example 4)"
@@ -307,13 +407,13 @@
         "lesson": "4",
         "exampleNumber": 4,
         "sourceLesson": "2-4",
-        "rawText": "2-4, Examples 4-5 — Use Synthetic Division; Divisor with a Coefficient Other Than 1"
+        "rawText": "2-4, Examples 4-5 — Divide polynomials using synthetic division; Use synthetic division with a nonmonic divisor"
       }
     },
     {
       "id": "math.im3.example.2.4.017",
       "kind": "worked_example",
-      "title": "Example 5: Synthetic Division",
+      "title": "Example 5: Use synthetic division with a nonmonic divisor",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-4, Example 5)"
@@ -325,13 +425,13 @@
         "lesson": "4",
         "exampleNumber": 5,
         "sourceLesson": "2-4",
-        "rawText": "2-4, Examples 4-5 — Use Synthetic Division; Divisor with a Coefficient Other Than 1"
+        "rawText": "2-4, Examples 4-5 — Divide polynomials using synthetic division; Use synthetic division with a nonmonic divisor"
       }
     },
     {
       "id": "math.im3.example.2.5.018",
       "kind": "worked_example",
-      "title": "Example 1: Use Pascal's Triangle",
+      "title": "Example 1: Use Pascal's triangle to expand a binomial",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-5, Example 1)"
@@ -343,13 +443,13 @@
         "lesson": "5",
         "exampleNumber": 1,
         "sourceLesson": "2-5",
-        "rawText": "2-5, Example 1 — Use Pascal's Triangle"
+        "rawText": "2-5, Example 1 — Use Pascal's triangle to expand a binomial"
       }
     },
     {
       "id": "math.im3.example.2.5.019",
       "kind": "worked_example",
-      "title": "Example 2: Probability Applications",
+      "title": "Example 2: Use a binomial expansion to find a probability",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-5, Example 2)"
@@ -361,13 +461,13 @@
         "lesson": "5",
         "exampleNumber": 2,
         "sourceLesson": "2-5",
-        "rawText": "2-5, Examples 2-3 — Use the Binomial Theorem; Coefficients Other Than 1"
+        "rawText": "2-5, Examples 2-3 — Use a binomial expansion to find a probability; Use the Binomial Theorem with coefficients"
       }
     },
     {
       "id": "math.im3.example.2.5.020",
       "kind": "worked_example",
-      "title": "Example 3: Expand Binomials",
+      "title": "Example 3: Use the Binomial Theorem with coefficients",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-2-class-period-plan.md (2-5, Example 3)"
@@ -379,7 +479,7 @@
         "lesson": "5",
         "exampleNumber": 3,
         "sourceLesson": "2-5",
-        "rawText": "2-5, Examples 2-3 — Use the Binomial Theorem; Coefficients Other Than 1"
+        "rawText": "2-5, Examples 2-3 — Use a binomial expansion to find a probability; Use the Binomial Theorem with coefficients"
       }
     },
     {

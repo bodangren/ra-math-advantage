@@ -25,7 +25,7 @@
     {
       "id": "math.im3.example.5.1.001",
       "kind": "worked_example",
-      "title": "Example 1: Graph Basic Exponential Functions",
+      "title": "Example 1: Graph an exponential growth function",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-1, Example 1)"
@@ -37,13 +37,13 @@
         "lesson": "1",
         "exampleNumber": 1,
         "sourceLesson": "5-1",
-        "rawText": "5-1, Examples 1-4 — Graph Exponential Growth Functions; Graph Transformations of Exponential Growth Functions; Analyze Graphs of Exponential Functions; Use Exponential Growth Functions"
+        "rawText": "5-1, Examples 1-4 — Graph an exponential growth function; Graph transformations of exponential growth functions; Analyze graphs of exponential functions; Use exponential growth models"
       }
     },
     {
       "id": "math.im3.example.5.1.002",
       "kind": "worked_example",
-      "title": "Example 2: Graph Transformed Exponential Functions",
+      "title": "Example 2: Graph transformations of exponential growth functions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-1, Example 2)"
@@ -55,13 +55,13 @@
         "lesson": "1",
         "exampleNumber": 2,
         "sourceLesson": "5-1",
-        "rawText": "5-1, Examples 1-4 — Graph Exponential Growth Functions; Graph Transformations of Exponential Growth Functions; Analyze Graphs of Exponential Functions; Use Exponential Growth Functions"
+        "rawText": "5-1, Examples 1-4 — Graph an exponential growth function; Graph transformations of exponential growth functions; Analyze graphs of exponential functions; Use exponential growth models"
       }
     },
     {
       "id": "math.im3.example.5.1.003",
       "kind": "worked_example",
-      "title": "Example 3: Write Functions from Graphs",
+      "title": "Example 3: Analyze graphs of exponential functions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-1, Example 3)"
@@ -73,13 +73,13 @@
         "lesson": "1",
         "exampleNumber": 3,
         "sourceLesson": "5-1",
-        "rawText": "5-1, Examples 1-4 — Graph Exponential Growth Functions; Graph Transformations of Exponential Growth Functions; Analyze Graphs of Exponential Functions; Use Exponential Growth Functions"
+        "rawText": "5-1, Examples 1-4 — Graph an exponential growth function; Graph transformations of exponential growth functions; Analyze graphs of exponential functions; Use exponential growth models"
       }
     },
     {
       "id": "math.im3.example.5.1.004",
       "kind": "worked_example",
-      "title": "Example 4: Real-World Exponential Models",
+      "title": "Example 4: Use exponential growth models",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-1, Example 4)"
@@ -91,13 +91,13 @@
         "lesson": "1",
         "exampleNumber": 4,
         "sourceLesson": "5-1",
-        "rawText": "5-1, Examples 1-4 — Graph Exponential Growth Functions; Graph Transformations of Exponential Growth Functions; Analyze Graphs of Exponential Functions; Use Exponential Growth Functions"
+        "rawText": "5-1, Examples 1-4 — Graph an exponential growth function; Graph transformations of exponential growth functions; Analyze graphs of exponential functions; Use exponential growth models"
       }
     },
     {
       "id": "math.im3.example.5.1.005",
       "kind": "worked_example",
-      "title": "Example 5: Exponential Growth vs. Decay",
+      "title": "Example 5: Identify exponential growth and decay",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-1, Example 5)"
@@ -109,13 +109,13 @@
         "lesson": "1",
         "exampleNumber": 5,
         "sourceLesson": "5-1",
-        "rawText": "5-1, Examples 5-8 — Interpret Exponential Functions; Graph Exponential Decay Functions; Graph Transformations of Exponential Decay Functions; Compare Exponential Functions"
+        "rawText": "5-1, Examples 5-8 — Identify exponential growth and decay; Graph an exponential decay function; Graph transformations of exponential decay functions; Compare piecewise exponential and linear functions"
       }
     },
     {
       "id": "math.im3.example.5.1.006",
       "kind": "worked_example",
-      "title": "Example 6: Decay Functions",
+      "title": "Example 6: Graph an exponential decay function",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-1, Example 6)"
@@ -127,13 +127,13 @@
         "lesson": "1",
         "exampleNumber": 6,
         "sourceLesson": "5-1",
-        "rawText": "5-1, Examples 5-8 — Interpret Exponential Functions; Graph Exponential Decay Functions; Graph Transformations of Exponential Decay Functions; Compare Exponential Functions"
+        "rawText": "5-1, Examples 5-8 — Identify exponential growth and decay; Graph an exponential decay function; Graph transformations of exponential decay functions; Compare piecewise exponential and linear functions"
       }
     },
     {
       "id": "math.im3.example.5.1.007",
       "kind": "worked_example",
-      "title": "Example 7: Complex Transformations with Decay",
+      "title": "Example 7: Graph transformations of exponential decay functions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-1, Example 7)"
@@ -145,13 +145,13 @@
         "lesson": "1",
         "exampleNumber": 7,
         "sourceLesson": "5-1",
-        "rawText": "5-1, Examples 5-8 — Interpret Exponential Functions; Graph Exponential Decay Functions; Graph Transformations of Exponential Decay Functions; Compare Exponential Functions"
+        "rawText": "5-1, Examples 5-8 — Identify exponential growth and decay; Graph an exponential decay function; Graph transformations of exponential decay functions; Compare piecewise exponential and linear functions"
       }
     },
     {
       "id": "math.im3.example.5.1.008",
       "kind": "worked_example",
-      "title": "Example 8: Piecewise Functions with Exponential Parts",
+      "title": "Example 8: Compare piecewise exponential and linear functions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-1, Example 8)"
@@ -163,13 +163,13 @@
         "lesson": "1",
         "exampleNumber": 8,
         "sourceLesson": "5-1",
-        "rawText": "5-1, Examples 5-8 — Interpret Exponential Functions; Graph Exponential Decay Functions; Graph Transformations of Exponential Decay Functions; Compare Exponential Functions"
+        "rawText": "5-1, Examples 5-8 — Identify exponential growth and decay; Graph an exponential decay function; Graph transformations of exponential decay functions; Compare piecewise exponential and linear functions"
       }
     },
     {
       "id": "math.im3.example.5.2.009",
       "kind": "worked_example",
-      "title": "Example 1: Solve Exponential Equations",
+      "title": "Example 1: Solve exponential equations algebraically",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-2, Example 1)"
@@ -181,13 +181,13 @@
         "lesson": "2",
         "exampleNumber": 1,
         "sourceLesson": "5-2",
-        "rawText": "5-2, Examples 1-3 — Solve Exponential Equations Algebraically; Solve an Exponential Equation by Graphing; Use the Compound Interest Formula"
+        "rawText": "5-2, Examples 1-3 — Solve exponential equations algebraically; Solve an exponential equation by graphing; Use the compound interest formula"
       }
     },
     {
       "id": "math.im3.example.5.2.010",
       "kind": "worked_example",
-      "title": "Example 2: Real-World Exponential Equations",
+      "title": "Example 2: Solve an exponential equation by graphing",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-2, Example 2)"
@@ -199,13 +199,13 @@
         "lesson": "2",
         "exampleNumber": 2,
         "sourceLesson": "5-2",
-        "rawText": "5-2, Examples 1-3 — Solve Exponential Equations Algebraically; Solve an Exponential Equation by Graphing; Use the Compound Interest Formula"
+        "rawText": "5-2, Examples 1-3 — Solve exponential equations algebraically; Solve an exponential equation by graphing; Use the compound interest formula"
       }
     },
     {
       "id": "math.im3.example.5.2.011",
       "kind": "worked_example",
-      "title": "Example 3: Compound Interest with Multiple Compounding Periods",
+      "title": "Example 3: Use the compound interest formula",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-2, Example 3)"
@@ -217,13 +217,13 @@
         "lesson": "2",
         "exampleNumber": 3,
         "sourceLesson": "5-2",
-        "rawText": "5-2, Examples 1-3 — Solve Exponential Equations Algebraically; Solve an Exponential Equation by Graphing; Use the Compound Interest Formula"
+        "rawText": "5-2, Examples 1-3 — Solve exponential equations algebraically; Solve an exponential equation by graphing; Use the compound interest formula"
       }
     },
     {
       "id": "math.im3.example.5.2.012",
       "kind": "worked_example",
-      "title": "Example 4: Solve Exponential Inequalities",
+      "title": "Example 4: Solve exponential inequalities algebraically",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-2, Example 4)"
@@ -235,13 +235,13 @@
         "lesson": "2",
         "exampleNumber": 4,
         "sourceLesson": "5-2",
-        "rawText": "5-2, Example 4 — Solve Exponential Inequalities Algebraically"
+        "rawText": "5-2, Example 4 — Solve exponential inequalities algebraically"
       }
     },
     {
       "id": "math.im3.example.5.3.013",
       "kind": "worked_example",
-      "title": "Example 1: Simplify Expressions with [e]",
+      "title": "Example 1: Simplify expressions with base e",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-3, Example 1)"
@@ -253,13 +253,13 @@
         "lesson": "3",
         "exampleNumber": 1,
         "sourceLesson": "5-3",
-        "rawText": "5-3, Examples 1-4 — Expressions with Base e; Graph Functions with Base e; Apply Functions with Base e; Solve an Exponential Equation by Using Technology"
+        "rawText": "5-3, Examples 1-4 — Simplify expressions with base e; Graph functions with base e; Apply functions with base e; Solve an exponential equation with technology"
       }
     },
     {
       "id": "math.im3.example.5.3.014",
       "kind": "worked_example",
-      "title": "Example 2: Graph Natural Exponential Functions",
+      "title": "Example 2: Graph functions with base e",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-3, Example 2)"
@@ -271,13 +271,13 @@
         "lesson": "3",
         "exampleNumber": 2,
         "sourceLesson": "5-3",
-        "rawText": "5-3, Examples 1-4 — Expressions with Base e; Graph Functions with Base e; Apply Functions with Base e; Solve an Exponential Equation by Using Technology"
+        "rawText": "5-3, Examples 1-4 — Simplify expressions with base e; Graph functions with base e; Apply functions with base e; Solve an exponential equation with technology"
       }
     },
     {
       "id": "math.im3.example.5.3.015",
       "kind": "worked_example",
-      "title": "Example 3: Continuous Compounding Applications",
+      "title": "Example 3: Apply functions with base e",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-3, Example 3)"
@@ -289,13 +289,13 @@
         "lesson": "3",
         "exampleNumber": 3,
         "sourceLesson": "5-3",
-        "rawText": "5-3, Examples 1-4 — Expressions with Base e; Graph Functions with Base e; Apply Functions with Base e; Solve an Exponential Equation by Using Technology"
+        "rawText": "5-3, Examples 1-4 — Simplify expressions with base e; Graph functions with base e; Apply functions with base e; Solve an exponential equation with technology"
       }
     },
     {
       "id": "math.im3.example.5.3.016",
       "kind": "worked_example",
-      "title": "Example 4: Solve Equations with [e] Using a Graphing Calculator",
+      "title": "Example 4: Solve an exponential equation with technology",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-3, Example 4)"
@@ -307,13 +307,13 @@
         "lesson": "3",
         "exampleNumber": 4,
         "sourceLesson": "5-3",
-        "rawText": "5-3, Examples 1-4 — Expressions with Base e; Graph Functions with Base e; Apply Functions with Base e; Solve an Exponential Equation by Using Technology"
+        "rawText": "5-3, Examples 1-4 — Simplify expressions with base e; Graph functions with base e; Apply functions with base e; Solve an exponential equation with technology"
       }
     },
     {
       "id": "math.im3.example.5.4.017",
       "kind": "worked_example",
-      "title": "Example 1: Graph Geometric Sequences",
+      "title": "Example 1: Identify geometric sequences",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-4, Example 1)"
@@ -325,13 +325,13 @@
         "lesson": "4",
         "exampleNumber": 1,
         "sourceLesson": "5-4",
-        "rawText": "5-4, Examples 1-3 — Identify Geometric Sequences; Graph Geometric Sequences; Find the nth Term"
+        "rawText": "5-4, Examples 1-3 — Identify geometric sequences; Graph geometric sequences; Find the nth term of a geometric sequence"
       }
     },
     {
       "id": "math.im3.example.5.4.018",
       "kind": "worked_example",
-      "title": "Example 2: Real-World Geometric Sequences",
+      "title": "Example 2: Graph geometric sequences",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-4, Example 2)"
@@ -343,13 +343,13 @@
         "lesson": "4",
         "exampleNumber": 2,
         "sourceLesson": "5-4",
-        "rawText": "5-4, Examples 1-3 — Identify Geometric Sequences; Graph Geometric Sequences; Find the nth Term"
+        "rawText": "5-4, Examples 1-3 — Identify geometric sequences; Graph geometric sequences; Find the nth term of a geometric sequence"
       }
     },
     {
       "id": "math.im3.example.5.4.019",
       "kind": "worked_example",
-      "title": "Example 3: Write Equations for the nth Term",
+      "title": "Example 3: Find the nth term of a geometric sequence",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-4, Example 3)"
@@ -361,13 +361,13 @@
         "lesson": "4",
         "exampleNumber": 3,
         "sourceLesson": "5-4",
-        "rawText": "5-4, Examples 1-3 — Identify Geometric Sequences; Graph Geometric Sequences; Find the nth Term"
+        "rawText": "5-4, Examples 1-3 — Identify geometric sequences; Graph geometric sequences; Find the nth term of a geometric sequence"
       }
     },
     {
       "id": "math.im3.example.5.4.020",
       "kind": "worked_example",
-      "title": "Example 4: Convert Between Recursive and Explicit Forms",
+      "title": "Example 4: Write an equation for the nth term",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-4, Example 4)"
@@ -379,13 +379,13 @@
         "lesson": "4",
         "exampleNumber": 4,
         "sourceLesson": "5-4",
-        "rawText": "5-4, Examples 4-6 — Write an Equation for the nth Term; Recursive and Explicit Formulas; Find Geometric Means"
+        "rawText": "5-4, Examples 4-6 — Write an equation for the nth term; Translate between recursive and explicit formulas; Find geometric means"
       }
     },
     {
       "id": "math.im3.example.5.4.021",
       "kind": "worked_example",
-      "title": "Example 5: Find Geometric Means",
+      "title": "Example 5: Translate between recursive and explicit formulas",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-4, Example 5)"
@@ -397,13 +397,13 @@
         "lesson": "4",
         "exampleNumber": 5,
         "sourceLesson": "5-4",
-        "rawText": "5-4, Examples 4-6 — Write an Equation for the nth Term; Recursive and Explicit Formulas; Find Geometric Means"
+        "rawText": "5-4, Examples 4-6 — Write an equation for the nth term; Translate between recursive and explicit formulas; Find geometric means"
       }
     },
     {
       "id": "math.im3.example.5.4.022",
       "kind": "worked_example",
-      "title": "Example 6: Geometric Series",
+      "title": "Example 6: Find geometric means",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-4, Example 6)"
@@ -415,13 +415,13 @@
         "lesson": "4",
         "exampleNumber": 6,
         "sourceLesson": "5-4",
-        "rawText": "5-4, Examples 4-6 — Write an Equation for the nth Term; Recursive and Explicit Formulas; Find Geometric Means"
+        "rawText": "5-4, Examples 4-6 — Write an equation for the nth term; Translate between recursive and explicit formulas; Find geometric means"
       }
     },
     {
       "id": "math.im3.example.5.4.023",
       "kind": "worked_example",
-      "title": "Example 7: Real-World Series Applications",
+      "title": "Example 7: Find the sum of a geometric series",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-4, Example 7)"
@@ -433,13 +433,13 @@
         "lesson": "4",
         "exampleNumber": 7,
         "sourceLesson": "5-4",
-        "rawText": "5-4, Example 7 — Find the Sum of a Geometric Series"
+        "rawText": "5-4, Example 7 — Find the sum of a geometric series"
       }
     },
     {
       "id": "math.im3.example.5.4.024",
       "kind": "worked_example",
-      "title": "Example 8: Find the First Term in a Series; Sum in Sigma Notation",
+      "title": "Example 8: Find the first term of a geometric series",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-4, Example 8)"
@@ -451,13 +451,13 @@
         "lesson": "4",
         "exampleNumber": 8,
         "sourceLesson": "5-4",
-        "rawText": "5-4, Examples 8-9 — Find the First Term in a Series; Sum in Sigma Notation"
+        "rawText": "5-4, Examples 8-9 — Find the first term of a geometric series; Find a sum in sigma notation"
       }
     },
     {
       "id": "math.im3.example.5.4.025",
       "kind": "worked_example",
-      "title": "Example 9: Find the First Term in a Series; Sum in Sigma Notation",
+      "title": "Example 9: Find a sum in sigma notation",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-4, Example 9)"
@@ -469,13 +469,40 @@
         "lesson": "4",
         "exampleNumber": 9,
         "sourceLesson": "5-4",
-        "rawText": "5-4, Examples 8-9 — Find the First Term in a Series; Sum in Sigma Notation"
+        "rawText": "5-4, Examples 8-9 — Find the first term of a geometric series; Find a sum in sigma notation"
       }
+    },
+    {
+      "id": "math.im3.example.5.4.026",
+      "domain": "math.im3",
+      "kind": "worked_example",
+      "title": "Derive the finite geometric sum",
+      "description": "Multiply the finite sum by its common ratio. Justify cancellation and treat the ratio of one separately. The mileage calculation alone does not demonstrate a derivation.",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "ra-math-advantage/apps/integrated-math-3/curriculum/lesson-5-4-revised.ts, Example 7, teacher derivation",
+        "ra-math-advantage/apps/integrated-math-3/curriculum/lesson-5-4-revised.ts, Independent proof",
+        "ra-math-advantage/apps/integrated-math-3/curriculum/modules/module-5-lesson-4, Teacher criteria for the finite sum",
+        "School AP Track/IM3 Resources/IM3 Reveal Textbook Pages/M5 Exponential Functions/0-0 Module Overview/0230_m05-overview_exponential-functions_p215.png, Printed p. 215, What Will You Learn, row 7"
+      ],
+      "metadata": {
+        "course": "im3",
+        "module": "5",
+        "lesson": "4",
+        "rawText": "### Why the finite sum formula works\n\nLet $S_n$ be the sum of the first $n$ terms. The first term is $a$. Each term is $r$ times the term before it.\n\n$$S_n = a + ar + \\cdots + ar^{n-1}$$\n\nMultiply each term by $r$. This shifts the exponents by one.\n\n$$rS_n = ar + ar^2 + \\cdots + ar^n$$\n\nSubtract the second line from the first. The terms with exponents 1 through $n-1$ cancel. The first line has an extra $a$. The second has an extra $ar^n$.\n\n$$(1-r)S_n=a-ar^n=a(1-r^n)$$\n\nFor $r\\ne 1$, divide by $1-r$ to get $S_n=a(1-r^n)/(1-r)$. For $r=1$, division would be by zero. The sum of $n$ copies of $a$ is $na$.\n\nFor the six rows of dominoes, subtract $2S_6$ from $S_6$. Only $1-64$ remains. Thus $-S_6=-63$ and $S_6=63$.",
+        "sourceLesson": "5-4"
+      },
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "The shared link to A-SSE.B.4 remains a draft. This explanation supports an existing example. Check independent work separately."
+        }
+      ]
     },
     {
       "id": "math.im3.example.5.5.026",
       "kind": "worked_example",
-      "title": "Example 1: Create and Analyze Scatter Plots",
+      "title": "Example 1: Examine scatter plots",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-5, Example 1)"
@@ -487,13 +514,13 @@
         "lesson": "5",
         "exampleNumber": 1,
         "sourceLesson": "5-5",
-        "rawText": "5-5, Examples 1-2 — Examine Scatter Plots; Model Data by Using Technology"
+        "rawText": "5-5, Examples 1-2 — Examine scatter plots; Model data by using technology"
       }
     },
     {
       "id": "math.im3.example.5.5.027",
       "kind": "worked_example",
-      "title": "Example 2: Regression Analysis for Real-World Data",
+      "title": "Example 2: Model data by using technology",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-5-class-period-plan.md (5-5, Example 2)"
@@ -505,7 +532,7 @@
         "lesson": "5",
         "exampleNumber": 2,
         "sourceLesson": "5-5",
-        "rawText": "5-5, Examples 1-2 — Examine Scatter Plots; Model Data by Using Technology"
+        "rawText": "5-5, Examples 1-2 — Examine scatter plots; Model data by using technology"
       }
     },
     {

@@ -25,7 +25,7 @@
     {
       "id": "math.im3.example.8.1.001",
       "kind": "worked_example",
-      "title": "Example 1: Identify and Classify Samples",
+      "title": "Example 1: Classify a Random Sample",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-1, Example 1)"
@@ -37,13 +37,13 @@
         "lesson": "1",
         "exampleNumber": 1,
         "sourceLesson": "8-1",
-        "rawText": "8-1, Examples 1-3 \u2014 Classify a Random Sample; Identify Sample Bias; Identify Biased Questions"
+        "rawText": "8-1, Examples 1-3 — Classify a Random Sample; Identify Sample Bias; Identify Biased Questions"
       }
     },
     {
       "id": "math.im3.example.8.1.002",
       "kind": "worked_example",
-      "title": "Example 2: Identify Biased and Unbiased Samples",
+      "title": "Example 2: Identify Sample Bias",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-1, Example 2)"
@@ -55,13 +55,13 @@
         "lesson": "1",
         "exampleNumber": 2,
         "sourceLesson": "8-1",
-        "rawText": "8-1, Examples 1-3 \u2014 Classify a Random Sample; Identify Sample Bias; Identify Biased Questions"
+        "rawText": "8-1, Examples 1-3 — Classify a Random Sample; Identify Sample Bias; Identify Biased Questions"
       }
     },
     {
       "id": "math.im3.example.8.1.003",
       "kind": "worked_example",
-      "title": "Example 3: Classify Study Types",
+      "title": "Example 3: Identify Biased Questions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-1, Example 3)"
@@ -73,13 +73,13 @@
         "lesson": "1",
         "exampleNumber": 3,
         "sourceLesson": "8-1",
-        "rawText": "8-1, Examples 1-3 \u2014 Classify a Random Sample; Identify Sample Bias; Identify Biased Questions"
+        "rawText": "8-1, Examples 1-3 — Classify a Random Sample; Identify Sample Bias; Identify Biased Questions"
       }
     },
     {
       "id": "math.im3.example.8.1.004",
       "kind": "worked_example",
-      "title": "Example 4: Design an Unbiased Survey",
+      "title": "Example 4: Classify Study Types",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-1, Example 4)"
@@ -91,13 +91,13 @@
         "lesson": "1",
         "exampleNumber": 4,
         "sourceLesson": "8-1",
-        "rawText": "8-1, Examples 4-7 \u2014 Classify Study Types; Design a Survey; Draw Conclusions from a Study; Identify Bias in Studies"
+        "rawText": "8-1, Examples 4-7 — Classify Study Types; Design a Neutral Survey; Draw Conclusions from Study Data; Identify and Correct Experiment Design Flaws"
       }
     },
     {
       "id": "math.im3.example.8.1.005",
       "kind": "worked_example",
-      "title": "Example 5: Draw Conclusions from a Study",
+      "title": "Example 5: Design a Neutral Survey",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-1, Example 5)"
@@ -109,13 +109,13 @@
         "lesson": "1",
         "exampleNumber": 5,
         "sourceLesson": "8-1",
-        "rawText": "8-1, Examples 4-7 \u2014 Classify Study Types; Design a Survey; Draw Conclusions from a Study; Identify Bias in Studies"
+        "rawText": "8-1, Examples 4-7 — Classify Study Types; Design a Neutral Survey; Draw Conclusions from Study Data; Identify and Correct Experiment Design Flaws"
       }
     },
     {
       "id": "math.im3.example.8.1.006",
       "kind": "worked_example",
-      "title": "Example 6: Identify Control and Experimental Groups",
+      "title": "Example 6: Draw Conclusions from Study Data",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-1, Example 6)"
@@ -127,13 +127,13 @@
         "lesson": "1",
         "exampleNumber": 6,
         "sourceLesson": "8-1",
-        "rawText": "8-1, Examples 4-7 \u2014 Classify Study Types; Design a Survey; Draw Conclusions from a Study; Identify Bias in Studies"
+        "rawText": "8-1, Examples 4-7 — Classify Study Types; Design a Neutral Survey; Draw Conclusions from Study Data; Identify and Correct Experiment Design Flaws"
       }
     },
     {
       "id": "math.im3.example.8.1.007",
       "kind": "worked_example",
-      "title": "Example 7: Classify Study Types; Design a Survey; Draw Conclusions from a Study; Identify Bias in Studies",
+      "title": "Example 7: Identify and Correct Experiment Design Flaws",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-1, Example 7)"
@@ -145,13 +145,13 @@
         "lesson": "1",
         "exampleNumber": 7,
         "sourceLesson": "8-1",
-        "rawText": "8-1, Examples 4-7 \u2014 Classify Study Types; Design a Survey; Draw Conclusions from a Study; Identify Bias in Studies"
+        "rawText": "8-1, Examples 4-7 — Classify Study Types; Design a Neutral Survey; Draw Conclusions from Study Data; Identify and Correct Experiment Design Flaws"
       }
     },
     {
       "id": "math.im3.example.8.2.008",
       "kind": "worked_example",
-      "title": "Example 1: Compare Theoretical and Experimental Probability",
+      "title": "Example 1: Find Theoretical and Experimental Probabilities",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-2, Example 1)"
@@ -163,13 +163,13 @@
         "lesson": "2",
         "exampleNumber": 1,
         "sourceLesson": "8-2",
-        "rawText": "8-2, Example 1 \u2014 Find Probabilities"
+        "rawText": "8-2, Example 1 — Find Theoretical and Experimental Probabilities"
       }
     },
     {
       "id": "math.im3.example.8.2.009",
       "kind": "worked_example",
-      "title": "Example 2: Design a Simulation",
+      "title": "Example 2: Design and Run a Simulation",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-2, Example 2)"
@@ -181,13 +181,13 @@
         "lesson": "2",
         "exampleNumber": 2,
         "sourceLesson": "8-2",
-        "rawText": "8-2, Examples 2-3 \u2014 Design and Run a Simulation; Run and Evaluate a Simulation"
+        "rawText": "8-2, Examples 2-3 — Design and Run a Simulation; Run and Evaluate a Simulation"
       }
     },
     {
       "id": "math.im3.example.8.2.010",
       "kind": "worked_example",
-      "title": "Example 3: Design and Run a Simulation; Run and Evaluate a Simulation",
+      "title": "Example 3: Run and Evaluate a Simulation",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-2, Example 3)"
@@ -199,13 +199,13 @@
         "lesson": "2",
         "exampleNumber": 3,
         "sourceLesson": "8-2",
-        "rawText": "8-2, Examples 2-3 \u2014 Design and Run a Simulation; Run and Evaluate a Simulation"
+        "rawText": "8-2, Examples 2-3 — Design and Run a Simulation; Run and Evaluate a Simulation"
       }
     },
     {
       "id": "math.im3.example.8.3.011",
       "kind": "worked_example",
-      "title": "Example 1: Calculate Standard Deviation from a Table",
+      "title": "Example 1: Find a Population Standard Deviation",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-3, Example 1)"
@@ -217,13 +217,13 @@
         "lesson": "3",
         "exampleNumber": 1,
         "sourceLesson": "8-3",
-        "rawText": "8-3, Examples 1-3 \u2014 Find a Standard Deviation; Calculate Statistics; Compare Distributions"
+        "rawText": "8-3, Examples 1-3 — Find a Population Standard Deviation; Use a Calculator to Find Population Statistics; Compare Population Distributions"
       }
     },
     {
       "id": "math.im3.example.8.3.012",
       "kind": "worked_example",
-      "title": "Example 2: Use Technology to Find Mean and Standard Deviation",
+      "title": "Example 2: Use a Calculator to Find Population Statistics",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-3, Example 2)"
@@ -235,13 +235,13 @@
         "lesson": "3",
         "exampleNumber": 2,
         "sourceLesson": "8-3",
-        "rawText": "8-3, Examples 1-3 \u2014 Find a Standard Deviation; Calculate Statistics; Compare Distributions"
+        "rawText": "8-3, Examples 1-3 — Find a Population Standard Deviation; Use a Calculator to Find Population Statistics; Compare Population Distributions"
       }
     },
     {
       "id": "math.im3.example.8.3.013",
       "kind": "worked_example",
-      "title": "Example 3: Compare Distributions Using Mean and Standard Deviation",
+      "title": "Example 3: Compare Population Distributions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-3, Example 3)"
@@ -253,7 +253,7 @@
         "lesson": "3",
         "exampleNumber": 3,
         "sourceLesson": "8-3",
-        "rawText": "8-3, Examples 1-3 \u2014 Find a Standard Deviation; Calculate Statistics; Compare Distributions"
+        "rawText": "8-3, Examples 1-3 — Find a Population Standard Deviation; Use a Calculator to Find Population Statistics; Compare Population Distributions"
       }
     },
     {
@@ -271,13 +271,13 @@
         "lesson": "4",
         "exampleNumber": 1,
         "sourceLesson": "8-4",
-        "rawText": "8-4, Examples 1-3 \u2014 Classify Random Variables; Analyze a Probability Distribution; Misleading Distributions"
+        "rawText": "8-4, Examples 1-3 — Classify Random Variables; Analyze a Probability Distribution; Identify Misleading Distributions"
       }
     },
     {
       "id": "math.im3.example.8.4.015",
       "kind": "worked_example",
-      "title": "Example 2: Construct a Probability Distribution",
+      "title": "Example 2: Analyze a Probability Distribution",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-4, Example 2)"
@@ -289,13 +289,13 @@
         "lesson": "4",
         "exampleNumber": 2,
         "sourceLesson": "8-4",
-        "rawText": "8-4, Examples 1-3 \u2014 Classify Random Variables; Analyze a Probability Distribution; Misleading Distributions"
+        "rawText": "8-4, Examples 1-3 — Classify Random Variables; Analyze a Probability Distribution; Identify Misleading Distributions"
       }
     },
     {
       "id": "math.im3.example.8.4.016",
       "kind": "worked_example",
-      "title": "Example 3: Determine if Data Follow a Normal Distribution",
+      "title": "Example 3: Identify Misleading Distributions",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-4, Example 3)"
@@ -307,13 +307,13 @@
         "lesson": "4",
         "exampleNumber": 3,
         "sourceLesson": "8-4",
-        "rawText": "8-4, Examples 1-3 \u2014 Classify Random Variables; Analyze a Probability Distribution; Misleading Distributions"
+        "rawText": "8-4, Examples 1-3 — Classify Random Variables; Analyze a Probability Distribution; Identify Misleading Distributions"
       }
     },
     {
       "id": "math.im3.example.8.4.017",
       "kind": "worked_example",
-      "title": "Example 4: The Empirical Rule",
+      "title": "Example 4: Approximate Data by Using a Normal Distribution",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-4, Example 4)"
@@ -325,13 +325,13 @@
         "lesson": "4",
         "exampleNumber": 4,
         "sourceLesson": "8-4",
-        "rawText": "8-4, Examples 4-5 \u2014 Approximate Data by Using a Normal Distribution; Use the Empirical Rule to Analyze Data"
+        "rawText": "8-4, Examples 4-5 — Approximate Data by Using a Normal Distribution; Use the Empirical Rule to Analyze Data"
       }
     },
     {
       "id": "math.im3.example.8.4.018",
       "kind": "worked_example",
-      "title": "Example 5: Calculate z-Values",
+      "title": "Example 5: Use the Empirical Rule to Analyze Data",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-4, Example 5)"
@@ -343,13 +343,13 @@
         "lesson": "4",
         "exampleNumber": 5,
         "sourceLesson": "8-4",
-        "rawText": "8-4, Examples 4-5 \u2014 Approximate Data by Using a Normal Distribution; Use the Empirical Rule to Analyze Data"
+        "rawText": "8-4, Examples 4-5 — Approximate Data by Using a Normal Distribution; Use the Empirical Rule to Analyze Data"
       }
     },
     {
       "id": "math.im3.example.8.4.019",
       "kind": "worked_example",
-      "title": "Example 6: Find Areas Under the Normal Curve",
+      "title": "Example 6: Use z-Values to Locate Position",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-4, Example 6)"
@@ -361,13 +361,13 @@
         "lesson": "4",
         "exampleNumber": 6,
         "sourceLesson": "8-4",
-        "rawText": "8-4, Examples 6-8 \u2014 Use z-Values to Locate Position; Find Area Under the Standard Normal Curve by Using a Table; Find Area Under the Standard Normal Curve by Using a Calculator"
+        "rawText": "8-4, Examples 6-8 — Use z-Values to Locate Position; Find Areas Under the Standard Normal Curve by Using a Table; Find Area Under the Standard Normal Curve by Using a Calculator"
       }
     },
     {
       "id": "math.im3.example.8.4.020",
       "kind": "worked_example",
-      "title": "Example 7: Apply Normal Distribution to Real Data",
+      "title": "Example 7: Find Areas Under the Standard Normal Curve by Using a Table",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-4, Example 7)"
@@ -379,13 +379,13 @@
         "lesson": "4",
         "exampleNumber": 7,
         "sourceLesson": "8-4",
-        "rawText": "8-4, Examples 6-8 \u2014 Use z-Values to Locate Position; Find Area Under the Standard Normal Curve by Using a Table; Find Area Under the Standard Normal Curve by Using a Calculator"
+        "rawText": "8-4, Examples 6-8 — Use z-Values to Locate Position; Find Areas Under the Standard Normal Curve by Using a Table; Find Area Under the Standard Normal Curve by Using a Calculator"
       }
     },
     {
       "id": "math.im3.example.8.4.021",
       "kind": "worked_example",
-      "title": "Example 8: Use z-Values to Locate Position; Find Area Under the Standard Normal Curve by Using a Table; Find Area Under the Standard Normal Curve by Using a Calculator",
+      "title": "Example 8: Find Area Under the Standard Normal Curve by Using a Calculator",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-4, Example 8)"
@@ -397,13 +397,81 @@
         "lesson": "4",
         "exampleNumber": 8,
         "sourceLesson": "8-4",
-        "rawText": "8-4, Examples 6-8 \u2014 Use z-Values to Locate Position; Find Area Under the Standard Normal Curve by Using a Table; Find Area Under the Standard Normal Curve by Using a Calculator"
+        "rawText": "8-4, Examples 6-8 — Use z-Values to Locate Position; Find Areas Under the Standard Normal Curve by Using a Table; Find Area Under the Standard Normal Curve by Using a Calculator"
+      }
+    },
+    {
+      "id": "math.im3.example.8.4.022",
+      "domain": "math.im3",
+      "kind": "worked_example",
+      "title": "Classify a variable and use a distribution to find a mean",
+      "description": "Use Examples 1 and 2 together. Require a reason for the classification and a weighted mean in context.",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "ra-math-advantage/apps/integrated-math-3/curriculum/lesson-8-4-revised.ts, Example 1, identify discrete and continuous variables",
+        "ra-math-advantage/apps/integrated-math-3/curriculum/lesson-8-4-revised.ts, Example 2, construct the distribution and find its mean",
+        "ra-math-advantage/apps/integrated-math-3/curriculum/lesson-8-4-revised.ts, Token distribution",
+        "ra-math-advantage/apps/integrated-math-3/curriculum/assessment-forms.json, 8f, classify the count and interpret the mean on both forms",
+        "School AP Track/IM3 Resources/IM3 Reveal Textbook Pages/M8 Inferential Statistics/0-0 Module Overview/0384_m08-overview_inferential-statistics_p369.png, Printed p. 369, What Will You Learn, row 5"
+      ],
+      "metadata": {
+        "course": "im3",
+        "module": "8",
+        "lesson": "4",
+        "rawText": "Classify each random variable as discrete or continuous.\n\n### Step 1. Classify the number of songs.\n\nThe variable is the number of songs. It is discrete because it is countable and can take only whole-number values, such as $0,1,2,\\ldots$.\n\n### Step 2. Classify the air pressure.\n\nThe variable is air pressure. It is continuous because it can take any value in a range. A standard basketball can have an air pressure from 7.5 to 8.5 pounds per square inch.\n\n### Step 3. Apply the distinction.\n\n200-meter swim times are continuous. The number of students in a class is discrete. Individual archery scores are discrete. The amount of water in a bottle is continuous.\n\nA candy company had a promotion in which 4,000 wrappers won a cash prize. The prize counts are shown below. Construct a relative frequency table, graph the probability distribution, and find the expected prize amount for one winning wrapper.\n\n| Prize $X$ in dollars | Winning wrappers | Probability $P(X)$ |\n| ---: | ---: | ---: |\n| 5 | 1,250 | $\\frac{1250}{4000}=0.3125$ |\n| 10 | 1,000 | $\\frac{1000}{4000}=0.2500$ |\n| 20 | 750 | $\\frac{750}{4000}=0.1875$ |\n| 50 | 600 | $\\frac{600}{4000}=0.1500$ |\n| 100 | 300 | $\\frac{300}{4000}=0.0750$ |\n| 500 | 80 | $\\frac{80}{4000}=0.0200$ |\n| 1,000 | 16 | $\\frac{16}{4000}=0.0040$ |\n| 2,500 | 4 | $\\frac{4}{4000}=0.0010$ |\n\n### Step 1. Convert each frequency to a probability.\n\nDivide each winning-wrapper count by 4,000. The probabilities sum to 1.\n\n### Step 2. Graph the discrete distribution.\n\nPut prize amounts on the horizontal axis and probabilities on the vertical axis. Draw a separate bar for each prize amount. Leave a space between the bars because the distribution is discrete.\n\n### Step 3. Find the expected prize amount.\n\n$$E(X)=\\sum xP(x)$$\n\n$$\n\\begin{aligned}\nE(X)={}&5(0.3125)+10(0.25)\\\\\n    &+20(0.1875)+50(0.15)\\\\\n    &+100(0.075)+500(0.02)\\\\\n    &+1000(0.004)+2500(0.001)\n\\end{aligned}\n$$\n\n$$E(X)=39.3125$$\n\nThe expected prize amount per winning wrapper is 39.3125 dollars.",
+        "sourceLesson": "8-4"
+      },
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "The shared link to S-MD.A.2 remains a draft. This explanation supports an existing example. Check independent work separately."
+        }
+      ]
+    },
+    {
+      "id": "math.im3.example.8.5.020",
+      "kind": "worked_example",
+      "title": "Example 3: Estimate a Population Proportion",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-5, Example 3)",
+        "Reveal Integrated Math III, printed p. 406, Example 3",
+        "Integrated Math III Standard Practice, Int3_0805_practice.docx, Example 3 practice group"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "8",
+        "lesson": "5",
+        "exampleNumber": 3,
+        "sourceLesson": "8-5",
+        "rawText": "8-5, Examples 3-4 — Estimate a Population Proportion; Identify Misleading Population Estimates"
+      }
+    },
+    {
+      "id": "math.im3.example.8.5.021",
+      "kind": "worked_example",
+      "title": "Example 4: Identify Misleading Population Estimates",
+      "domain": "math.im3",
+      "sourceRefs": [
+        "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-5, Example 4)",
+        "Reveal Integrated Math III, printed p. 407, Example 4",
+        "Integrated Math III Standard Practice, Int3_0805_practice.docx, Example 4 practice group"
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "8",
+        "lesson": "5",
+        "exampleNumber": 4,
+        "sourceLesson": "8-5",
+        "rawText": "8-5, Examples 3-4 — Estimate a Population Proportion; Identify Misleading Population Estimates"
       }
     },
     {
       "id": "math.im3.example.8.5.022",
       "kind": "worked_example",
-      "title": "Example 1: Find Maximum Error for Means",
+      "title": "Example 1: Find the Maximum Error of the Estimate for a Mean",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-5, Example 1)"
@@ -415,13 +483,13 @@
         "lesson": "5",
         "exampleNumber": 1,
         "sourceLesson": "8-5",
-        "rawText": "8-5, Examples 1-2 \u2014 Find the Maximum Error of the Estimate; Estimate a Population Mean"
+        "rawText": "8-5, Examples 1-2 — Find the Maximum Error of the Estimate for a Mean; Estimate a Population Mean"
       }
     },
     {
       "id": "math.im3.example.8.5.023",
       "kind": "worked_example",
-      "title": "Example 2: Construct Confidence Intervals for Means",
+      "title": "Example 2: Estimate a Population Mean",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md (8-5, Example 2)"
@@ -433,7 +501,7 @@
         "lesson": "5",
         "exampleNumber": 2,
         "sourceLesson": "8-5",
-        "rawText": "8-5, Examples 1-2 \u2014 Find the Maximum Error of the Estimate; Estimate a Population Mean"
+        "rawText": "8-5, Examples 1-2 — Find the Maximum Error of the Estimate for a Mean; Estimate a Population Mean"
       }
     },
     {
