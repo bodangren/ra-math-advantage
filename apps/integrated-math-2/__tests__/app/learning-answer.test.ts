@@ -131,3 +131,17 @@ it.each(["not_allowed", "not_available"])(
     expect(await response.json()).toMatchObject({ error: expect.stringContaining("My lessons") });
   },
 );
+
+it("explains why a new checkpoint error requires another answer", async () => {
+  mutate.mockRejectedValueOnce(new ConvexError("complete_practice"));
+  const response = await POST(
+    new Request("http://localhost/api/learning", {
+      method: "POST",
+      body: JSON.stringify({ operation: "complete", phaseId: "phase", assignmentId: "one" }),
+    }),
+  );
+  expect(response.status).toBe(400);
+  expect(await response.json()).toMatchObject({
+    error: expect.stringContaining("latest checkpoint answer must be correct"),
+  });
+});

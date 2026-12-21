@@ -313,9 +313,26 @@ it("restores only the latest 12.5 checkpoint miss without changing completed wor
   await invoke(submitAnswer, t.ctx, { ...ids, answer: "3", submissionKey: "first" });
   expect((await read()).review).toBeUndefined();
   await attempt("6", "third");
-  expect((await read()).review).toBeDefined();
-  await invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.second });
+  const finish = () => invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.second });
+  const active = (await read()).review;
+  expect(active).toBeDefined();
+  await expect(finish()).rejects.toThrow("complete_practice");
+  expect((await read()).review).toEqual(active);
+  expect(t.tables.student_progress).toHaveLength(1);
+  await attempt("9", "fourth");
+  await expect(finish()).resolves.toBeNull();
   expect((await read()).review).toBeUndefined();
+  expect(
+    t.tables.activity_submissions
+      .filter(
+        (row) =>
+          row.userId === t.user &&
+          row.activityId === t.activity &&
+          row.phaseId === t.second &&
+          row.maxScore === 1,
+      )
+      .map((row) => row.score),
+  ).toEqual([0, 1, 0, 1]);
 });
 
 async function checkpoint(slug: keyof typeof questions) {
@@ -576,10 +593,65 @@ it("uses attempt order when the verified scores share a creation time", async ()
   history[0]._creationTime = history[1]._creationTime = 1;
   expect((await t.read()).phases[1].sections[0].review).toEqual(miss.review);
   expect(await t.submit("1/3")).toEqual(miss);
+  const finish = () => invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.second });
+  await expect(finish()).rejects.toThrow("complete_practice");
   await t.submit("2/12", "third");
   history[2]._creationTime = 1;
   expect((await t.read()).phases[1].sections[0].review).toBeUndefined();
   expect((await t.submit("1/3")).review).toBeUndefined();
+  await expect(finish()).resolves.toBeNull();
+});
+
+it("requires a new answer when two different grades have the same time and attempt number", async () => {
+  const t = await checkpoint("module-12-lesson-5");
+  const finish = () => invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.second });
+  await t.submit("9", "correct");
+  await t.submit("3");
+  const history = t.tables.activity_submissions;
+  history[0]._creationTime = history[1]._creationTime = 1;
+  (history[1].submissionData as { attemptNumber: number }).attemptNumber = 1;
+  await expect(finish()).rejects.toThrow("complete_practice");
+  expect((await t.read()).phases[1].sections[0].review).toBeUndefined();
+  await t.submit("9", "new");
+  history[2]._creationTime = 2;
+  await expect(finish()).resolves.toBeNull();
+});
+
+it("ignores an unverified miss after a correct answer and keeps completed phases closed", async () => {
+  const t = await checkpoint("module-12-lesson-5");
+  const finish = () => invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.second });
+  await t.submit("9", "correct");
+  await t.submit("3");
+  const [first, second] = t.tables.activity_submissions;
+  first._creationTime = 1;
+  second._creationTime = 2;
+  const gradedAt = second.gradedAt;
+  second.gradedAt = undefined;
+  await expect(finish()).resolves.toBeNull();
+  // A completed phase can predate the latest-answer rule.
+  second.gradedAt = gradedAt;
+  await expect(finish()).resolves.toBeNull();
+  expect((await t.read()).phases[1]).toMatchObject({ completed: true });
+  expect(t.tables.student_progress).toHaveLength(2);
+});
+
+it("does not finish on a stale success if a newer miss may lie beyond the search limit", async () => {
+  const t = await checkpoint("module-12-lesson-5");
+  const finish = () => invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.second });
+  await t.submit("9", "correct");
+  await t.submit("3");
+  const history = t.tables.activity_submissions;
+  history[0]._creationTime = 1;
+  history[1]._creationTime = 2;
+  for (let i = 0; i < 10; i++) {
+    await t.submit("3", "bad-" + i);
+    history[i + 2]._creationTime = i + 3;
+    history[i + 2].gradedAt = undefined;
+  }
+  await expect(finish()).rejects.toThrow("complete_practice");
+  await t.submit("9", "correction");
+  history[12]._creationTime = 13;
+  await expect(finish()).resolves.toBeNull();
 });
 
 it("does not restore a stale miss when later valid work may lie beyond the review limit", async () => {
@@ -658,8 +730,8 @@ it("does not recommend practice when the saved response contradicts a miss", asy
 });
 it("keeps a stale tab from adding work or restoring a review after completion", async () => {
   const t = await checkpoint("module-7-lesson-2");
-  const grade = await t.submit("1/6", "ok");
   await t.submit("1/3");
+  const grade = await t.submit("1/6", "ok");
   await invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.second });
   expect(await t.submit("1/6", "ok")).toEqual(grade);
   expect((await t.submit("1/3")).review).toBeUndefined();

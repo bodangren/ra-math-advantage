@@ -82,10 +82,12 @@ function Question({
   question,
   assignmentId,
   phaseId,
+  onCorrect,
 }: {
   question: Extract<Section, { kind: "question" }>;
   assignmentId: Lesson["assignmentId"];
   phaseId: string;
+  onCorrect: () => void;
 }) {
   const [answer, setAnswer] = useState("");
   const [message, setMessage] = useState("");
@@ -108,6 +110,7 @@ function Question({
         submissionKey: key,
       });
       if (result.maxScore === 1) {
+        if (result.score === 1) onCorrect();
         const next = result.score === 0 ? result.review : undefined;
         setReview(next);
         setMessage(next?.stage === "return" ? "" : result.feedback);
@@ -266,6 +269,7 @@ export function LearningSession({ lesson }: { lesson: Lesson }) {
                     question={section}
                     assignmentId={lesson.assignmentId}
                     phaseId={phase.id}
+                    onCorrect={() => setMessage("")}
                   />
                 ),
               )}

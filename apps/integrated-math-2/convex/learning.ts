@@ -310,7 +310,7 @@ export function checkpointPractice(base: Guide, row: Doc<"activity_submissions">
   return { review, results, guide };
 }
 const checkpointHistoryLimit = 10;
-async function latestMiss(
+async function latestCheckpoint(
   ctx: Pick<QueryCtx, "db">,
   userId: Id<"profiles">,
   activity: Doc<"activities">,
@@ -336,22 +336,24 @@ async function latestMiss(
   const verified = (row: Doc<"activity_submissions">) =>
     row.submittedAt >= scope.start && recordedCheckpoint(row, scope.lessonId, activity);
   const miss = misses.find(verified);
-  if (!miss) return null;
   const correct = successes.find(verified);
-  if (!correct) {
-    // An older, unseen success could still follow the miss if the search reached its limit.
+  if (!miss || !correct) {
+    const found = miss ?? correct;
+    if (!found) return null;
+    // The other score may have a newer verified record just beyond the search limit.
+    const other = miss ? successes : misses;
     if (
-      successes.length === checkpointHistoryLimit &&
-      successes[checkpointHistoryLimit - 1]._creationTime >= miss._creationTime
+      other.length === checkpointHistoryLimit &&
+      other[other.length - 1]._creationTime >= found._creationTime
     )
       return null;
-    return miss;
+    return found;
   }
-  return miss._creationTime > correct._creationTime ||
-    (miss._creationTime === correct._creationTime &&
-      miss.submissionData.attemptNumber > correct.submissionData.attemptNumber)
-    ? miss
-    : null;
+  if (miss._creationTime !== correct._creationTime)
+    return miss._creationTime > correct._creationTime ? miss : correct;
+  const order = miss.submissionData.attemptNumber - correct.submissionData.attemptNumber;
+  if (order === 0) return null;
+  return order > 0 ? miss : correct;
 }
 const resultValidator = v.object({
   review: reviewValidator,
@@ -415,7 +417,8 @@ export const submitAnswer = internalMutation({
         guide &&
         !completed &&
         existing.score === 0 &&
-        (await latestMiss(ctx, args.userId, activity, args.phaseId, scope))?._id === existing._id;
+        (await latestCheckpoint(ctx, args.userId, activity, args.phaseId, scope))?._id ===
+          existing._id;
       return {
         ...(restore ? { review: checkpointPractice(guide, existing)?.review } : {}),
         score: existing.score ?? 0,
@@ -522,7 +525,7 @@ export const submitReview = internalMutation({
     if (
       !guide ||
       !activity ||
-      (await latestMiss(ctx, userId, activity, phaseId, scope))?._id !== submissionId
+      (await latestCheckpoint(ctx, userId, activity, phaseId, scope))?._id !== submissionId
     )
       throw new ConvexError("replay_conflict");
     const replay = checkpointPractice(guide, row);
@@ -564,10 +567,18 @@ export const completePhase = internalMutation({
       args.phaseId,
       args.assignmentId,
     );
+    const { row: existing, completed } = await phaseProgress(ctx, args.userId, args.phaseId, scope);
+    if (completed) return null;
     for (const section of sections) {
       if (section.sectionType !== "activity") continue;
       const activityId = section.content?.activityId as Id<"activities"> | undefined;
       if (!activityId) throw new ConvexError("not_available");
+      const activity = phase.phaseType === "assessment" ? await ctx.db.get(activityId) : null;
+      if (activity && isCheckpointActivity(phase, sections, activity)) {
+        const latest = await latestCheckpoint(ctx, args.userId, activity, args.phaseId, scope);
+        if (latest?.score !== 1) throw new ConvexError("complete_practice");
+        continue;
+      }
       const correct = await ctx.db
         .query("activity_submissions")
         .withIndex("by_user_assignment_activity_phase_score_max", (q) =>
@@ -584,7 +595,6 @@ export const completePhase = internalMutation({
       if (!correct.some((row) => row.lessonId === scope.lessonId && row.submittedAt >= scope.start))
         throw new ConvexError("complete_practice");
       if (phase.phaseType === "assessment") {
-        const activity = await ctx.db.get(activityId);
         if (
           !correct.some(
             (row) =>
@@ -595,8 +605,6 @@ export const completePhase = internalMutation({
       }
     }
     const now = Date.now();
-    const { row: existing, completed } = await phaseProgress(ctx, args.userId, args.phaseId, scope);
-    if (completed) return null;
     const data = {
       assignmentId: scope.assignmentId,
       userId: args.userId,
@@ -690,8 +698,9 @@ export const getLesson = internalQuery({
           const parsed = questionSchema.safeParse(activity?.props);
           if (!activity || !parsed.success) throw new ConvexError("not_available");
           const guide = !completed && checkpoint(lesson.slug, phase, sections, activity);
-          const miss = guide && (await latestMiss(ctx, args.userId, activity, phase._id, scope));
-          const review = guide && miss && checkpointPractice(guide, miss)?.review;
+          const latest =
+            guide && (await latestCheckpoint(ctx, args.userId, activity, phase._id, scope));
+          const review = guide && latest && checkpointPractice(guide, latest)?.review;
           content.push({
             kind: "question" as const,
             id: activity._id,

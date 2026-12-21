@@ -91,6 +91,14 @@ export async function POST(request: Request) {
         { error: "Your saved work has changed. Reload the lesson before you continue." },
         { status: 409 },
       );
+    if (error instanceof ConvexError && error.data === "complete_practice")
+      return NextResponse.json(
+        {
+          error:
+            "Submit a correct answer to complete this phase. Your latest checkpoint answer must be correct.",
+        },
+        { status: 400 },
+      );
     if (error instanceof ConvexError && error.data === "invalid_answer")
       return NextResponse.json(
         { error: "Check the answer format. A fraction must have a nonzero denominator." },

@@ -407,3 +407,24 @@ it("shows the completed practice when the server returns the same missed checkpo
   expect(screen.queryByText(review.title)).toBeNull();
   expect(screen.getByRole("button", { name: "Check answer" })).toBeEnabled();
 });
+
+it("clears the phase alert only after a correct checkpoint response", async () => {
+  const error = "Your latest checkpoint answer must be correct.";
+  const request = vi
+    .fn()
+    .mockResolvedValueOnce(Response.json({ error }, { status: 400 }))
+    .mockResolvedValueOnce(Response.json({ score: 0, maxScore: 1, feedback: "Try again.", review }))
+    .mockResolvedValueOnce(Response.json({ score: 1, maxScore: 1, feedback: "Correct." }));
+  vi.stubGlobal("fetch", request);
+  showQuestion(review);
+  fireEvent.click(screen.getByRole("button", { name: "Complete this phase" }));
+  await screen.findByText(error);
+  submit("6");
+  await screen.findByText("Try again.");
+  expect(screen.getByText(error)).toBeVisible();
+  submit("9");
+  await screen.findByText("Correct.");
+  expect(screen.queryByText(error)).toBeNull();
+  expect(screen.queryByText(review.title)).toBeNull();
+  expect(request).toHaveBeenCalledTimes(3);
+});
