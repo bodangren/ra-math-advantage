@@ -2637,3 +2637,55 @@ test("check each operation on fresh within-course problems before inferring an e
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
 });
+
+test("show the student practice title for the selected prerequisite only", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 820 } });
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html#prerequisites-117", import.meta.url).href);
+  const lessons = {};
+  for (const [course, app, suffix] of [
+    ["IM1", "integrated-math-1", "-1-5"],
+    ["IM1", "integrated-math-1", "-6-9"],
+    ["IM1", "integrated-math-1", "-10-14"],
+    ["IM2", "integrated-math-2", ""],
+    ["IM3", "integrated-math-3", ""],
+    ["APPC", "pre-calculus", ""],
+  ]) {
+    const { lessonChecks } = await import("../../../apps/" + app + "/lib/lesson-checks" + suffix + ".ts");
+    for (const [key, checks] of Object.entries(lessonChecks)) {
+      const lesson = course + "." + key.match(/\d+/g).join(".");
+      assert.ok(!lessons[lesson]);
+      lessons[lesson] = checks;
+    }
+  }
+  const links = await page.evaluate(() => prerequisiteLinks.map(([s, d]) => [
+    s, d, db.skills[d - 1]["First lesson"], db.skills[s - 1]["All lessons and evidence status"]
+  ]));
+  assert.equal(links.length, 125);
+  const seen = new Set();
+  for (const [s, d, first, placements] of links) {
+    const lesson = s === 246 && d === 655 ? "IM2.9.5" : first;
+    await page.selectOption("#target", String(d));
+    await page.selectOption("#component", "entry");
+    assert.equal(await page.locator("#relation [data-practice]").count(), 0);
+    await page.selectOption("#component", String(s));
+    const label = await page.locator("#relation [data-practice]").allTextContents();
+    assert.equal(label.length, 1, s + " → " + d);
+    const check = lessons[lesson].find((c) =>
+      label[0] === lesson.replace(".", " ") + " · " + c.title);
+    assert.ok(check, label[0]);
+    assert.ok(!seen.has(check), label[0]);
+    seen.add(check);
+    const prior = check.earlierLesson.startsWith("This lesson") ? lesson : check.earlierLesson
+      .replace(/^Integrated Math (\d), Lesson /, "IM$1.")
+      .replace("AP Precalculus, Topic ", "APPC.");
+    assert.ok(placements.split(" | ").some((p) => p.startsWith(prior + " ")), label[0] + " / " + prior);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    assert.doesNotMatch(await page.locator("#sheet").innerText(), /Optional practice/);
+    if (d === 904) assert.ok((await page.innerText("#relation")).includes(lessons["APPC.2.13"][0].title));
+  }
+  await page.selectOption("#target", "954");
+  await page.selectOption("#component", "8");
+  assert.equal(await page.locator("#relation [data-practice]").count(), 0);
+});
