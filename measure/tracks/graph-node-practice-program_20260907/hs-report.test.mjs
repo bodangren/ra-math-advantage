@@ -311,7 +311,9 @@ test("show the candidate prerequisite and a separate return task without grantin
   await page.getByRole("button", { name: "Check earlier steps for 939" }).click();
   assert.equal(await page.locator("#target").inputValue(), "939");
   assert.equal(await page.locator("[data-check]").getAttribute("data-check"), "937");
-  await page.getByRole("button", { name: /Next target 940/ }).click();
+  assert.equal(await page.locator('[data-next="940"]').count(), 0);
+  await page.getByRole("button", { name: /Return to target 940/ }).click();
+  assert.equal(await page.inputValue("#component"), "confirm");
   assert.equal(await page.locator("#target").inputValue(), "940");
   await page.selectOption("#target", "919");
   assert.match(await page.locator("#relation").innerText(), /APPC 3.2/);
@@ -1613,4 +1615,54 @@ test("keep the earlier step specific to the task across courses", async (t) => {
   assert.equal(first, "IM2.8.1");
   assert.ok(rows.includes("638"));
   assert.equal(earlier, "");
+});
+
+test("return through the exact earlier steps without assigning a different skill", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
+  page.setDefaultTimeout(3000);
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html#prerequisites-774", import.meta.url).href);
+  const target = page.locator("#target");
+  const original = await page.innerText("#return > p");
+  const check = async (id) => {
+    await page.getByRole("button", { name: "Check earlier steps for " + id, exact: true }).press("Enter");
+    assert.equal(await target.inputValue(), id);
+    assert.equal(await page.locator(".key:visible").count(), 0);
+    assert.equal(await back.count(), 1);
+    assert.ok(await target.evaluate((el) => el === document.activeElement));
+  };
+  const back = page.locator("#next [data-return]");
+  const resume = async (id) => {
+    assert.equal(await back.count(), 1);
+    assert.equal(await page.locator('[data-next="' + id + '"]').count(), 0);
+    assert.match(await back.innerText(), new RegExp("Return to target " + id + " ·"));
+    await page.click("#showKey");
+    await back.click();
+    assert.equal(await target.inputValue(), id);
+    assert.equal(await page.inputValue("#component"), "confirm");
+    assert.equal(await page.locator(".key:visible, [data-check]").count(), 0);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  };
+  await page.click("#showKey");
+  await check("32");
+  const intermediate = await page.innerText("#return > p");
+  await check("4");
+  assert.equal(await page.locator("[data-check]").getAttribute("data-check"), "2");
+  await resume("32");
+  assert.equal(await page.innerText("#return > p"), intermediate);
+  await resume("774");
+  assert.equal(await page.innerText("#return > p"), original);
+  assert.equal(await back.count(), 0);
+  await page.selectOption("#component", "32");
+  await check("32");
+  await page.click('[data-next="814"]');
+  assert.equal(await target.inputValue(), "814");
+  assert.equal(await page.inputValue("#component"), "entry");
+  assert.equal(await back.count(), 0);
+  await page.selectOption("#target", "960");
+  await check("954");
+  assert.match(await page.innerText("#relation"), /Optional support/);
+  await page.selectOption("#target", "740");
+  assert.equal(await back.count(), 0);
 });

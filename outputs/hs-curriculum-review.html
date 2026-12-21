@@ -63146,6 +63146,7 @@
       );
     }
     function practiceChecks(start, prerequisites) {
+      const returnTargets = [];
       const skill = (n) => db.skills[n - 1];
       const lessons = (id) => {
         const entries = skill(id)["All lessons and evidence status"].split(" | ");
@@ -63201,7 +63202,9 @@
           const selected = checkLinks.filter(
             ([from, to]) => to === Number(n) && ids.includes(String(from)),
           );
-          const later = checkLinks.filter(([from]) => from === Number(n));
+          const later = checkLinks.filter(
+            ([from, to]) => from === Number(n) && !returnTargets.includes(String(to)),
+          );
           $("#targetName").textContent = row.Skill + " · " + lessons(n);
           if (!entry && !confirm)
             $("#relation").innerHTML += selected
@@ -63224,7 +63227,7 @@
                       "Check the ratio and a vertical ray.",
                   ) +
                   (targets.includes(from)
-                    ? ' <button data-prerequisite="' +
+                    ? ' <button data-earlier="' +
                       from +
                       '">Check earlier steps for ' +
                       from +
@@ -63233,23 +63236,32 @@
                   "</p>",
               )
               .join("");
-          $("#next").innerHTML = later
-            .map(
-              ([, to, weight, status]) =>
-                '<button data-next="' +
-                to +
-                '">Next target ' +
-                to +
-                " · " +
-                (status === "draft" ? "Draft" : "Reviewed") +
-                (weight === null ? " · Optional support" : "") +
-                " · " +
-                esc(lessons(to)) +
-                " · " +
-                esc(skill(to).Skill) +
-                "</button>",
-            )
-            .join("");
+          const previous = returnTargets.at(-1);
+          $("#next").innerHTML =
+            (previous
+              ? "<button data-return>Return to target " +
+                previous +
+                " · Independent confirmation · " +
+                esc(skill(previous).Skill) +
+                "</button>"
+              : "") +
+            later
+              .map(
+                ([, to, weight, status]) =>
+                  '<button data-next="' +
+                  to +
+                  '">Next target ' +
+                  to +
+                  " · " +
+                  (status === "draft" ? "Draft" : "Reviewed") +
+                  (weight === null ? " · Optional support" : "") +
+                  " · " +
+                  esc(lessons(to)) +
+                  " · " +
+                  esc(skill(to).Skill) +
+                  "</button>",
+              )
+              .join("");
         }
         function item(id) {
           const [prompt, answer] = entry
@@ -63293,18 +63305,34 @@
           ids.map(item).join("") +
           item("retry");
       }
-      function selectTarget(entry = false) {
+      function selectTarget(worksheet = "") {
         component.innerHTML =
           '<option value="">All checks for this target</option><option value="entry">Direct entry · Target only</option><option value="confirm">Independent confirmation · Target only</option>' +
           earlier(target.value).map(option).join("");
-        if (entry) component.value = "entry";
+        component.value = worksheet;
         draw();
       }
-      target.onchange = () => selectTarget();
+      target.onchange = () => {
+        returnTargets.length = 0;
+        selectTarget();
+      };
+      $("#relation").onclick = (event) => {
+        const { earlier } = event.target.dataset;
+        if (!earlier) return;
+        returnTargets.push(target.value);
+        target.value = earlier;
+        selectTarget();
+        target.focus();
+      };
       $("#next").onclick = (event) => {
-        if (!event.target.dataset.next) return;
-        target.value = event.target.dataset.next;
-        selectTarget(true);
+        if (event.target.hasAttribute("data-return")) {
+          target.value = returnTargets.pop();
+          selectTarget("confirm");
+        } else if (event.target.dataset.next) {
+          returnTargets.length = 0;
+          target.value = event.target.dataset.next;
+          selectTarget("entry");
+        } else return;
         target.focus();
       };
       component.onchange = draw;
