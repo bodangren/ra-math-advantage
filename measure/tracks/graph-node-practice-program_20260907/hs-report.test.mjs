@@ -39,6 +39,13 @@ test("compare dated evidence separately for every integrated math area", async (
     work.push("A,2026-08-01," + codes[0] + ",M", "A,2026-10-16," + codes[0] + ",M");
     const report = await calculate(rows, work);
     assert.ok(report.includes(label), report);
+    const matched = page.locator("#matches details");
+    assert.equal(await matched.count(), 4, label);
+    assert.match(await matched.first().locator("summary").innerText(), /A · 2026-10-15.*0%.*180 RIT/);
+    assert.match(await matched.nth(1).locator("summary").innerText(), /B · 2026-10-15.*100%.*210 RIT/);
+    assert.equal(await matched.first().locator("dt").count(), codes.length);
+    assert.match(await matched.last().locator("summary").innerText(), /Excluded.*missing/i);
+    assert.match(await matched.last().textContent(), /on or after the test/);
     assert.match(report, /1 excluded test .*3 pairs · Pearson r = 1.000/);
     assert.match(report, /Tests entered 2026-10-15 · Decisions used 2026-09-01 ·/);
     assert.match(
@@ -586,12 +593,15 @@ test("export manual decisions for a single student and match only prior in-scope
   await earlier.fill("2026-09-01");
   await current.fill("2026-09-01");
   await key.fill("case_1");
+  await page.click("#manual-prepare");
   assert.equal(await rows.inputValue(), "");
   assert.match(await page.innerText("#manual-key-message"), /earlier/i);
   await current.fill("2026-10-01");
   await key.fill("bad key");
+  await page.click("#manual-prepare");
   assert.equal(await rows.inputValue(), "");
   await key.fill("case_1");
+  await page.click("#manual-prepare");
   const exported = await rows.inputValue();
   assert.equal(exported.split("\n").length, 8);
   assert.match(exported, /case_1\t2026-09-01\tF-IF\.B\.6\tD/);
@@ -603,7 +613,7 @@ test("export manual decisions for a single student and match only prior in-scope
   assert.equal(await key.inputValue(), "");
   await earlier.fill("2026-09-01");
   await key.fill("case_2");
-  assert.match(await rows.inputValue(), /^case_2\t/);
+  assert.equal(await rows.inputValue(), "");
   assert.doesNotMatch(await rows.inputValue(), /case_1/);
   await page.fill("#standard-results", "F-IF.B.6 U U");
   assert.equal(await key.inputValue(), "");
@@ -618,6 +628,7 @@ test("export manual decisions for a single student and match only prior in-scope
   await earlier.fill("2026-09-01");
   await current.fill("2026-10-01");
   await key.fill("case_3");
+  await page.click("#manual-prepare");
   await page.click("#clear");
   for (const field of [key, earlier, current, rows]) assert.equal(await field.inputValue(), "");
   await tab("Score comparison");
@@ -704,7 +715,8 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   assert.equal(await decide("A-REI.B.4b", "Current").locator('option[value="M"]').count(), 0);
   assert.equal(await decide("N-CN.C.7", "Earlier").inputValue(), "U");
   assert.equal(await decide("N-CN.C.7", "Current").inputValue(), "U");
-  assert.equal(await decide("F-BF.B.3", "Current").locator("option").count(), 1);
+  assert.ok(await decide("F-BF.B.3", "Current").isDisabled());
+  assert.equal(await decide("F-BF.B.3", "Current").inputValue(), "-");
 
   const manual = pull("Standard results");
   await manual.fill("F-IF.B.6 D M");
@@ -718,12 +730,15 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   assert.match(await page.locator("#standard-summary").innerText(), /N-CN.C.7\s+D → M/);
   assert.match(await page.locator("#standard-summary").innerText(), /A-REI.B.4b\s+U → U/);
   await pull("Temporary student key (optional)").fill("case_1");
+  await page.click("#im3-prepare");
   const exportBox = pull("Rows for score comparison");
   const decisionRows = await exportBox.inputValue();
   assert.match(decisionRows, /case_1\t2026-12-01\tN-CN.C.7\tD/);
   assert.match(decisionRows, /case_1\t2026-12-15\tN-CN.C.7\tM/);
   assert.match(decisionRows, /case_1\t2026-12-15\tA-REI.B.4b\tU/);
   assert.doesNotMatch(decisionRows, /\tS-ID\.B\.6\t/);
+  assert.doesNotMatch(decisionRows, /2026-12-15\tF-BF\.B\.3\t/);
+  assert.match(decisionRows, /2026-12-01\tF-BF\.B\.3\tM/);
   // Use only the teacher decisions, never the raw score columns.
   await page.click("#series-review summary");
   await page.fill("#series-first", "2026-12-01");
@@ -760,6 +775,8 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   assert.equal(await decide("N-CN.C.7", "Current").inputValue(), "M");
   assert.equal(await exportBox.inputValue(), decisionRows);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await pull("Temporary student key (optional)").fill("case_2");
+  assert.equal(await exportBox.inputValue(), "");
   await pull("Temporary student key (optional)").fill("bad key");
   assert.equal(await exportBox.inputValue(), "");
   await pull("Earlier cutoff (UTC)").fill("2026-12-03");
@@ -831,7 +848,8 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
     const task = label.match(/IM3 (\d+\.\d+-\d+)/)[1];
     assert.equal(skills[Number(target.slice("#prerequisites-".length)) - 1], credit.assigned[task]);
   }
-  assert.equal(await list.locator('select:not(:has(option[value="U"]:checked))').count(), 0);
+  assert.equal(await list.locator('select:enabled:not(:has(option[value="U"]:checked))').count(), 0);
+  assert.equal(await list.locator('select:disabled:not(:has(option[value="-"]:checked))').count(), 0);
   const recovered = taskRows("1.5-8", "2026-12-12T00:00:00.000Z", 3);
   await evidence.fill([...recovered, ...current, ...earlier].join("\n"));
   await inspect.click();
@@ -851,7 +869,7 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   await page.locator("#match").click();
   await page.locator("#pick").selectOption("IM3 · Functions");
   await page.locator("#scope").fill("F-BF.B.3");
-  await page.locator("#scores").fill("case_1,2026-12-10,IM3,1.1,Fall,Functions,210");
+  await page.locator("#scores").fill("case_1,2026-12-16,IM3,1.1,Fall,Functions,210");
   await page.locator("#work").fill(decisionRows);
   await page.locator("#calc").click();
   assert.match(
@@ -1910,6 +1928,7 @@ test("trace one anonymous key across course records without moving a decision da
   await page.fill("#manual-earlier", "2025-12-02");
   await page.fill("#manual-current", "2026-01-15");
   await page.fill("#manual-key", "A_1");
+  await page.click("#manual-prepare");
   const original = await page.inputValue("#manual-export");
   await page.getByText("Compare decisions across courses", { exact: true }).click();
   const panel = page.locator("#series-review");
@@ -1953,8 +1972,8 @@ test("trace one anonymous key across course records without moving a decision da
   const report = await summary.innerText();
   assert.match(report, /F-IF\.B\.4\s+D → M/);
   assert.match(report, /F-IF\.B\.6\s+D → U/);
-  assert.match(report, /A-REI\.B\.3\s+M → U/);
-  assert.match(report, /G-CO\.D\.13\s+U → U/);
+  assert.match(report, /A-REI\.B\.3\s+M → -/);
+  assert.match(report, /G-CO\.D\.13\s+- → -/);
   assert.match(report, /1 gained · 0 to recheck/);
   assert.match(report, /Prior grade/);
   assert.match(report, /Number and Quantity \(\+\)/);
@@ -2573,6 +2592,7 @@ test("keep one temporary review key across the four courses and clear the studen
     if (course === "appc") assert.equal(await list.locator("[data-recommendation]").count(), 1);
     if (course === "im3") {
       assert.equal(await at("key").inputValue(), "A_12");
+      await page.click("#im3-prepare");
       assert.match(await at("export").inputValue(), /^A_12\t/);
       await at("use").click();
       assert.match(await page.locator("#standard-summary").innerText(), /IM3/);
@@ -2602,6 +2622,7 @@ test("keep one temporary review key across the four courses and clear the studen
   }
   await page.locator("#manual-earlier").fill("2026-12-01");
   await page.locator("#manual-current").fill("2026-12-15");
+  await page.click("#manual-prepare");
   assert.match(await page.locator("#manual-export").inputValue(), /^A_12\t/);
   assert.equal(page.url(), url.href);
   await page.getByRole("button", { name: "Clear student work", exact: true }).click();
@@ -2966,4 +2987,109 @@ test("guide rechecks after later decisions without converting a standard into a 
   assert.match(await page.innerText("#series-message"), /conflicting/i);
   assert.equal(await page.inputValue("#series-export"), "");
   assert.equal(await page.locator("[data-recheck]").count(), 0);
+});
+
+test("show the decisions used and explain missing MAP pairs without reusing an old match", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
+  page.setDefaultTimeout(3500);
+  const url = new URL("../../../outputs/hs-curriculum-review.html", import.meta.url);
+  await page.goto(url.href);
+  const tab = (name) => page.getByRole("button", { name, exact: true }).click();
+  await tab("Score comparison");
+  await tab("Match dated records");
+  await page.selectOption("#pick", "IM2 · Functions");
+  const codes = (await page.inputValue("#scope")).trim().split(/\s+/);
+  const [a, b] = codes;
+  assert.ok(a && b);
+  await page.fill("#scope", [a, b].join(" "));
+  const scores = ["Case_A", "B", "C", "D"].map((key, i) =>
+    [key, "2026-10-12", "IM2", "1.1", "Fall", "Functions", i === 2 ? "" : 201 + i].join(","),
+  );
+  const work = [
+    "Case_A,2026-10-09," + a + ",D",
+    "Case_A,2026-09-02," + a + ",M",
+    "Case_A,2026-10-12," + a + ",M",
+    "Case_A,2026-10-13," + b + ",D",
+    "Case_A,2026-09-04," + b + ",M",
+    "Case_A,2026-09-05,6.SP.B.5,M",
+    "B,2026-09-04," + a + ",M",
+    "B,2026-10-03," + a + ",U",
+    "B,2026-10-05," + b + ",D",
+    "C,2026-10-09," + a + ",D",
+    "C,2026-10-09," + b + ",D",
+    "d,2026-10-08," + a + ",M",
+    "d,2026-10-08," + b + ",M",
+  ];
+  const calc = () => tab("Calculate correlation");
+  await page.fill("#scores", scores.join("\n"));
+  await page.fill("#work", work.join("\n"));
+  await calc();
+  assert.match(await page.locator("output").innerText(), /3 excluded tests.*1 pair\./);
+  const list = page.locator("#matches");
+  assert.equal(await list.count(), 1);
+  const rows = list.locator("details");
+  assert.equal(await rows.count(), 4);
+  const first = rows.first();
+  await first.locator("summary").focus();
+  await page.keyboard.press("Enter");
+  const text = await first.innerText();
+  assert.match(text, /Included.*50%.*201 RIT/);
+  assert.match(text, /1 of 2 mastered/);
+  assert.match(text, /Developing.*2026-10-09/);
+  assert.match(text, /Mastered.*2026-09-04/);
+  assert.doesNotMatch(text, /2026-09-02|6\.SP\.B\.5/);
+  assert.match(text, /2 .*on or after the test/);
+  assert.match(text, /1 .*outside the scope/);
+  assert.deepEqual(await first.locator("dt").allTextContents(), [a, b]);
+  assert.match(await rows.nth(1).locator("summary").innerText(), /Excluded.*unknown/i);
+  assert.match(await rows.nth(1).textContent(), /Unknown.*2026-10-03/);
+  assert.match(await rows.nth(2).locator("summary").innerText(), /Excluded.*missing score/i);
+  assert.match(await rows.nth(3).textContent(), /No earlier decision/);
+  assert.match(await list.innerText(), /No matching test.*\bd\b.*2 rows/);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  assert.equal(page.url(), url.href);
+  await page.fill("#work", [...work, work[0]].join("\n"));
+  assert.equal(await list.innerText(), "");
+  await calc();
+  assert.match(await page.locator("output").innerText(), /Duplicate decision/);
+  assert.equal(await list.innerText(), "");
+  await page.fill("#work", work.join("\n"));
+  await calc();
+  await page.fill("#scope", a);
+  assert.equal(await list.innerText(), "");
+  await calc();
+  await tab("Clear");
+  assert.equal(await list.innerText(), "");
+  await tab("Use numeric pairs");
+  await page.getByLabel("Matched numeric pairs").fill("0 190\n50 200\n100 210");
+  await calc();
+  assert.match(await page.locator("output").innerText(), /Pearson r = 1.000/);
+  assert.equal(await list.innerText(), "");
+});
+
+test("keep a gap out of dated rows and clear exported work when dates change", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", { name: "Student progress" }).click();
+  await page.fill("#review-key", "key_1");
+  await page.fill("#standard-results", "F-IF.B.6 M -\nA-REI.B.3 - D\nF-IF.B.4 M U");
+  await page.click("#progress");
+  const summary = await page.innerText("#standard-summary");
+  assert.match(summary, /1 unknown.*1 gap.*Matched standards 0/);
+  await page.click("#manual-review summary");
+  await page.fill("#manual-earlier", "2026-10-01");
+  await page.fill("#manual-current", "2026-12-15");
+  await page.click("#manual-prepare");
+  const rows = await page.inputValue("#manual-export");
+  assert.equal(rows.split("\n").length, 4);
+  assert.match(rows, /key_1\t2026-10-01\tF-IF\.B\.6\tM/);
+  assert.doesNotMatch(rows, /2026-12-15\tF-IF\.B\.6|2026-10-01\tA-REI\.B\.3/);
+  assert.match(rows, /2026-12-15\tF-IF\.B\.4\tU/);
+  await page.fill("#manual-current", "2026-10-10");
+  assert.equal(await page.inputValue("#manual-export"), "");
+  assert.equal(await page.inputValue("#manual-key"), "key_1");
 });

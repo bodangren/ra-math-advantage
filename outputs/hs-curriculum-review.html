@@ -239,6 +239,12 @@
       background: #125e56;
       color: white;
     }
+    #matches {
+      overflow-wrap: anywhere;
+    }
+    .match-note {
+      margin: 0 16px 16px;
+    }
     .dark:hover {
       background: #174846;
     }
@@ -66307,6 +66313,11 @@
       return lines.join("\n");
     }
 
+    function clearDecisionRows(prefix) {
+      $("#" + prefix + "-export").value = "";
+      $("#" + prefix + "-key-message").textContent = "";
+    }
+
     function exportDecisions(prefix, rows) {
       const field = (name) => $("#" + prefix + "-" + name);
       const before = field("earlier").value;
@@ -66314,25 +66325,26 @@
       const key = field("key").value.trim();
       const message = field("key-message");
       const target = field("export");
-      target.value = "";
-      message.textContent = "";
+      clearDecisionRows(prefix);
       if (!rows.length) return;
       if (!validDate(before) || !validDate(after) || before >= after) {
-        if (key || (before && after))
-          message.textContent = "Enter both dates. The earlier date must precede the current date.";
+        message.textContent = "Enter both dates. The earlier date must precede the current date.";
         return;
       }
-      if (!key) return;
       if (!validKey(key)) {
-        message.textContent = "Use letters, numbers, underscores or hyphens in the key.";
+        message.textContent =
+          "Enter a temporary key. Use letters, numbers, underscores or hyphens.";
         return;
       }
       target.value = rows
         .flatMap(([code, start, end]) => [
-          [key, before, code, start].join("\t"),
-          [key, after, code, end].join("\t"),
+          [key, before, code, start],
+          [key, after, code, end],
         ])
+        .filter((row) => row[3] !== "-")
+        .map((row) => row.join("\t"))
         .join("\n");
+      if (!target.value) message.textContent = "No dated decisions. Both periods have gaps.";
     }
 
     function readIm3Evidence(text) {
@@ -67480,15 +67492,13 @@
         });
       }
 
-      function updateExport() {
-        exportDecisions("im3", decisions());
-      }
+      find("#im3-prepare").onclick = () => exportDecisions("im3", decisions());
 
       function clearReview() {
         list.replaceChildren();
         message.textContent = "";
         answers.hidden = true;
-        updateExport();
+        clearDecisionRows("im3");
         clearReviewed();
       }
 
@@ -67496,9 +67506,9 @@
         if (event.target === find("#im3-evidence")) alias.value = $("#review-key").value;
         clearReview();
       };
-      alias.oninput = updateExport;
+      alias.oninput = () => clearDecisionRows("im3");
       list.onchange = () => {
-        updateExport();
+        clearDecisionRows("im3");
         clearReviewed();
       };
       find("#im3-clear").onclick = () => {
@@ -67602,7 +67612,9 @@
                     title +
                     ' decision</label> <select id="' +
                     control +
-                    '"><option value="U">U · Unknown</option>' +
+                    (rows.length
+                      ? '"><option value="U">U · Unknown</option>'
+                      : '" disabled><option value="-">No decision</option>') +
                     (rows.length ? '<option value="D">D · Developing</option>' : "") +
                     (rows.some(({ scope, attempt }) => scope === "direct" && attempt.directLesson)
                       ? '<option value="M">M · Mastered</option>'
@@ -67661,7 +67673,7 @@
               "</ul></section>",
           );
         answers.hidden = byCode.size === 0;
-        updateExport();
+        clearDecisionRows("im3");
       };
     }
 
@@ -67787,8 +67799,8 @@
           addToStrand(
             groups,
             rec,
-            earlier.at(-1)?.[1].status ?? "U",
-            current.at(-1)?.[1].status ?? "U",
+            earlier.at(-1)?.[1].status ?? "-",
+            current.at(-1)?.[1].status ?? "-",
           );
           history.set(rec["Common Core"], { rec, earlier, current });
           // Only actual dated decisions belong in the score comparison.
@@ -67918,7 +67930,7 @@
         </section>
         <p>Use one student and two dates. Enter each standard in the planned scope once. Include unassessed standards. Omit names and identifiers.</p>
         <div class="panel">
-          <p>Enter a Common Core code, earlier status and current status on each line. Use M for demonstrated mastery, D for developing and U for unknown. Require verified independent evidence for M. Keep partial skills and inferred credit separate.</p>
+          <p>Enter a Common Core code, earlier status and current status on each line. Use M for demonstrated mastery, D for developing and U for a decision of unknown. Use a hyphen (-) if there was no decision in a period. A gap adds no dated row. Require verified independent evidence for M. Keep partial skills and inferred credit separate.</p>
           <p class="small">Use codes from Standards. You can also review IM2 prerequisites ${reviewOnly.join(" and ")} here. These prior-grade codes have no graph links or MAP area in this report.</p>
           <textarea id="standard-results" aria-label="Standard results" placeholder="F-IF.B.6 D M&#10;A-REI.B.3 M M&#10;G-CO.D.13 U U" rows="6" spellcheck="false" autocomplete="off"></textarea>
           <button class="dark" id="progress">Summarize evidence</button> <button id="clear">Clear</button>
@@ -67926,10 +67938,11 @@
           <details id="manual-review" hidden>
             <summary>Prepare dated decisions for score comparison</summary>
             <section class="panel">
-              <p>Use the two review dates for all the decisions above. Include only evidence available on each date. Use a temporary anonymous key for one student. Changing either date clears a separately entered key. Clear the review before changing students.</p>
+              <p>Use the two review dates for all the decisions above. Include only evidence available on each date. Use a temporary anonymous key for one student. Check the student key and both dates before you prepare the rows. Changes clear the rows. Select Clear student work before changing students.</p>
               <p><label>Earlier decision date (UTC) <input id="manual-earlier" type="date" autocomplete="off"></label></p>
               <p><label>Current decision date (UTC) <input id="manual-current" type="date" autocomplete="off"></label></p>
               <p><label>Anonymous key for these decisions <input id="manual-key" autocomplete="off" spellcheck="false"></label></p>
+              <button type="button" id="manual-prepare">Prepare manual rows</button>
               <p id="manual-key-message" role="status"></p>
               <label>Manual decision rows<textarea id="manual-export" rows="4" readonly autocomplete="off" spellcheck="false"></textarea></label>
               <p>Copy these rows into Compare decisions across courses or use them in Score comparison. Select Match dated records. Paste the rows into Reviewed independent evidence. Only decisions in the selected scope and before the test date count.</p>
@@ -67962,7 +67975,7 @@
               <button class="dark" type="submit">Compare course decisions</button>
               <button type="reset">Clear course comparison</button>
             </form>
-            <p class="small">The earlier period ends on the first date. The current period starts the next day and ends on the second date. Each period uses its latest decision. A gap counts as unknown in that period. The earlier decision keeps its original date.</p>
+            <p class="small">The earlier period ends on the first date. The current period starts the next day and ends on the second date. Each period uses its latest decision. A hyphen (-) shows a gap. A gap means there was no new decision. The earlier decision keeps its original date.</p>
             <p class="small">APPC means AP Precalculus. Course labels show curriculum coverage. Skill status describes the graph review. Check each shared skill in the original work. A partial task cannot establish a whole skill. This comparison cannot grant credit or change placement.</p>
             <p role="status" id="series-message"></p>
             <div id="series-summary"></div>
@@ -68019,11 +68032,12 @@
             </form>
             <p id="im3-message" role="status"></p>
             <div id="im3-answers" hidden>
-              <p>Review the full standard before choosing M. All decisions start at U. A direct skill link describes the whole skill. Some lessons use only one part. M is available only with a direct link for both the skill and the lesson in that period. Check the complete work and any help the student used. Use manual entry for separate evidence.</p>
+              <p>Review the full standard before choosing M. Decisions start at U for unknown. A period without work has no decision. A direct skill link describes the whole skill. Some lessons use only one part. M is available only with a direct link for both the skill and the lesson in that period. Check the complete work and any help the student used. Use manual entry for separate evidence.</p>
               <div id="im3-review-list"></div>
               <button type="button" class="dark" id="im3-use">Summarize reviewed decisions</button>
-              <p>Use a temporary anonymous key to prepare rows for Score comparison. The rows use the two cutoff dates. Copy them if the dates and decisions are correct. The score comparison uses decisions dated before the test.</p>
+              <p>Use a temporary anonymous key to prepare rows for Score comparison. Check the key and both cutoff dates before you prepare the rows. A period without work adds no row. Changes clear the rows. The score comparison uses decisions dated before the test.</p>
               <p><label>Temporary student key (optional) <input id="im3-key" type="text" autocomplete="off" spellcheck="false"></label></p>
+              <button type="button" id="im3-prepare">Prepare IM3 rows</button>
               <p id="im3-key-message" role="status"></p>
               <label>Rows for score comparison<textarea id="im3-export" rows="4" readonly spellcheck="false"></textarea></label>
             </div>
@@ -68068,6 +68082,7 @@
         out.replaceChildren();
         manual.hidden = true;
         manual.oninput = null;
+        $("#manual-prepare").onclick = null;
         for (const field of manual.querySelectorAll("input, textarea")) field.value = "";
         $("#manual-key").value = reviewKey.value;
         $("#manual-key-message").textContent = "";
@@ -68098,9 +68113,11 @@
               .split(/\s*,\s*|\s+/),
             code = codeOf(row[0]);
           const rec = reviewedStandard(code);
-          if (!rec || row.length !== 3 || !row.slice(1).every((x) => /^[MDU]$/.test(x))) {
+          if (!rec || row.length !== 3 || !row.slice(1).every((x) => /^[MDU-]$/.test(x))) {
             out.textContent =
-              "Check row " + (j + 1) + ". Use a listed code and two status letters.";
+              "Check row " +
+              (j + 1) +
+              ". Use a listed code and two entries. Use M, D, U or a hyphen for a gap.";
             return;
           }
           if (items.has(code)) {
@@ -68133,8 +68150,9 @@
           const decisions = [...groups.values()].flat();
           manual.oninput = (event) => {
             if (event.target.type === "date") $("#manual-key").value = reviewKey.value;
-            exportDecisions("manual", decisions);
+            clearDecisionRows("manual");
           };
+          $("#manual-prepare").onclick = () => exportDecisions("manual", decisions);
         }
         showStrands(out, groups);
       }
@@ -68142,7 +68160,7 @@
 
     function showStrands(out, groups, history) {
       for (const [strand, rows] of groups) {
-        const both = rows.filter((r) => r[1] !== "U" && r[2] !== "U"),
+        const both = rows.filter((r) => /^[MD]$/.test(r[1]) && /^[MD]$/.test(r[2])),
           count = (i, s, rr = rows) => rr.filter((r) => r[i] === s).length;
         const heading = document.createElement("h3");
         heading.textContent = strand;
@@ -68158,7 +68176,9 @@
           count(2, "D") +
           " developing · " +
           count(2, "U") +
-          " unknown. Matched standards " +
+          " unknown" +
+          (count(2, "-") ? " · " + count(2, "-") + (count(2, "-") === 1 ? " gap" : " gaps") : "") +
+          ". Matched standards " +
           both.length +
           " · " +
           count(1, "M", both) +
@@ -68194,6 +68214,7 @@
       if (new Set(scope).size !== scope.length || scope.some((code) => !allowed.includes(code)))
         throw Error("Check the scope. Use distinct core codes for the selected course and area.");
       const tests = new Map(),
+        unmatched = new Map(),
         seen = new Set();
       const rows = (id) => $(id).value.split(/\r?\n/).entries();
       const split = (line) => line.split(/[,\t]/).map((c) => c.trim());
@@ -68222,7 +68243,7 @@
         if (tests.has(key)) throw Error("Duplicate test key on test row " + (i + 1) + ".");
         term = t;
         year = date.slice(0, 4);
-        tests.set(key, { date, score, latest: new Map() });
+        tests.set(key, { date, score, latest: new Map(), late: 0, outside: 0 });
       }
       if (!tests.size) throw Error("Enter at least one test row.");
       let ignored = 0;
@@ -68231,6 +68252,9 @@
         const { key, date, code, status } = decisionRow(line, "evidence row " + (i + 1));
         const test = tests.get(key);
         if (!test || date >= test.date || !scope.includes(code)) {
+          if (!test) unmatched.set(key, (unmatched.get(key) ?? 0) + 1);
+          else if (date >= test.date) test.late++;
+          else test.outside++;
           ignored++;
           continue;
         }
@@ -68246,12 +68270,70 @@
       const pairs = [],
         testDates = [],
         decisionDates = [];
-      for (const { date, score, latest } of tests.values()) {
+      const labels = { M: "Mastered", D: "Developing", U: "Unknown" };
+      const matches = $("#matches");
+      matches.innerHTML =
+        "<h3>Check individual matches</h3><p>Verify each key against the school records. Uppercase and lowercase letters must match. Open a row to review the latest decision before the test for each standard.</p>";
+      const rowCount = (n) => n + (n === 1 ? " row" : " rows");
+      if (unmatched.size) {
+        const note = document.createElement("p");
+        note.className = "note";
+        note.textContent =
+          "No matching test for " +
+          [...unmatched].map(([key, n]) => key + " (" + rowCount(n) + ")").join(", ") +
+          ".";
+        matches.append(note);
+      }
+      for (const [key, { date, score, latest, late, outside }] of tests) {
         testDates.push(date);
         const decisions = scope.map((code) => latest.get(code)?.status);
-        if (!score || decisions.some((d) => !d || d === "U")) continue;
-        for (const result of latest.values()) decisionDates.push(result.date);
-        pairs.push([(100 * decisions.filter((d) => d === "M").length) / scope.length, +score]);
+        const reasons = [];
+        if (!score) reasons.push("missing score");
+        if (decisions.includes(undefined)) reasons.push("missing decision");
+        if (decisions.includes("U")) reasons.push("unknown decision");
+        let outcome = "Excluded · " + reasons.join(", ");
+        if (!reasons.length) {
+          const mastered = decisions.filter((d) => d === "M").length;
+          const percent = (100 * mastered) / scope.length;
+          for (const result of latest.values()) decisionDates.push(result.date);
+          pairs.push([percent, +score]);
+          outcome =
+            "Included · " +
+            mastered +
+            " of " +
+            scope.length +
+            " mastered (" +
+            Number(percent.toFixed(1)) +
+            "%)";
+        }
+        const card = document.createElement("details");
+        const heading = document.createElement("summary");
+        heading.textContent =
+          key + " · " + date + " · " + outcome + (score ? " · " + score + " RIT" : "");
+        const records = document.createElement("dl");
+        for (const code of scope) {
+          const entry = latest.get(code);
+          const term = document.createElement("dt");
+          term.textContent = reviewedStandard(code)["Common Core"];
+          const result = document.createElement("dd");
+          result.textContent = entry
+            ? labels[entry.status] + " · " + entry.date
+            : "No earlier decision";
+          records.append(term, result);
+        }
+        card.append(heading, records);
+        if (late || outside) {
+          const note = document.createElement("p");
+          note.className = "small match-note";
+          note.textContent = [
+            late && rowCount(late) + " on or after the test",
+            outside && rowCount(outside) + " before the test but outside the scope",
+          ]
+            .filter(Boolean)
+            .join(" · ");
+          card.append(note);
+        }
+        matches.append(card);
       }
       function range(dates) {
         if (!dates.length) return "none";
@@ -68281,13 +68363,17 @@
       main.innerHTML =
         '<h2>Compare matched scores</h2><p>Use one test version, course, area and cohort. Use one term in one calendar year. Include one pair per student. Use only evidence dated before the test. Exclude missing scores. Use temporary anonymous keys. Keep names and school identifiers out of this report.</p><div class="panel"><label>Test and instructional area <select id="pick">' +
         options(db.summary.map((r) => r[0] + " · " + r[1])) +
-        '</select></label> <button id="match" aria-pressed="false">Match dated records</button><div id="inputs"><p style="margin-top:16px">Paste two numeric columns per line. Enter the independently assessed mastery percentage first. Enter the matching MAP area score in Rasch units (RIT) second. Separate values with a space, tab or comma.</p><textarea aria-label="Matched numeric pairs" rows="6" spellcheck="false" autocomplete="off"></textarea></div><button class="dark" id="calc">Calculate correlation</button> <button id="clear">Clear</button><output aria-live="polite"></output></div><p>Use a consistent set of assessed standards for all students. Use Pearson correlation only as a descriptive association. Small samples and narrow score ranges can give unstable results. Do not interpret this result as a growth estimate or proof of causation.</p>';
+        '</select></label> <button id="match" aria-pressed="false">Match dated records</button><div id="inputs"><p style="margin-top:16px">Paste two numeric columns per line. Enter the independently assessed mastery percentage first. Enter the matching MAP area score in Rasch units (RIT) second. Separate values with a space, tab or comma.</p><textarea aria-label="Matched numeric pairs" rows="6" spellcheck="false" autocomplete="off"></textarea></div><button class="dark" id="calc">Calculate correlation</button> <button id="clear">Clear</button><output aria-live="polite"></output><div id="matches"></div></div><p>Use a consistent set of assessed standards for all students. Use Pearson correlation only as a descriptive association. Small samples and narrow score ranges can give unstable results. Do not interpret this result as a growth estimate or proof of causation.</p>';
       const inputs = $("#inputs"),
         manual = inputs.innerHTML;
       let dated = false;
       const say = (v) => ($("output").textContent = v);
-      function resetInputs() {
+      function clearResult() {
         say("");
+        $("#matches").replaceChildren();
+      }
+      function resetInputs() {
+        clearResult();
         if (!dated) {
           inputs.innerHTML = manual;
           return;
@@ -68313,8 +68399,9 @@
         resetInputs();
       };
       $("#clear").onclick = $("#pick").onchange = resetInputs;
-      inputs.oninput = () => say("");
+      inputs.oninput = clearResult;
       $("#calc").onclick = () => {
+        clearResult();
         let pairs = [],
           summary = "";
         if (dated) {
