@@ -257,6 +257,33 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
     await seed._handler({ db }, {});
     expect(rows).toEqual(firstWrite);
   }
+  if (file === "seed_lesson_9_3.ts") {
+    const activity = activities.find(
+      (row) => row.data.stableActivityId === "math.im3.lesson.9.3.example-4.independent",
+    )!;
+    const current = structuredClone(activity.data.props);
+    const condition =
+      "At time $t=0$, a point on the rim is closest to the machine edge. Its distance from the edge is $10$ inches.";
+    expect(current.prompt).toContain(condition);
+    const previous = current.prompt.replace(
+      condition,
+      "A marked point starts $10$ inches from the machine edge.",
+    );
+    const grade = { activityId: activity.id, score: 5, maxScore: 6, attemptOrdinal: 1 };
+    rows.push({ table: "activity_submissions", id: "activity_submissions:1", data: { ...grade } });
+    activity.data.props.prompt = previous;
+    await seed._handler({ db }, {});
+    expect(activity.data.props).toEqual(current);
+    expect(rows.filter((r) => r.table === "activity_submissions").map((r) => r.data)).toEqual([
+      grade,
+    ]);
+    const snapshot = structuredClone(rows);
+    await seed._handler({ db }, {});
+    expect(rows).toEqual(snapshot);
+    activity.data.props.prompt = previous.replace("$24$", "$26$");
+    await expect(seed._handler({ db }, {})).rejects.toThrow(/conflicts/);
+    activity.data.props = current;
+  }
   if (file === "seed_lesson_7_4.ts") {
     const activity = activities.find(
       (row) => row.data.stableActivityId === "math.im3.lesson.7.4.example-2.independent",

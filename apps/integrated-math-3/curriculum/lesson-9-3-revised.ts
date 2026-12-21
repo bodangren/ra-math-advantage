@@ -258,7 +258,7 @@ $$d(t)=45-25\cos\left(\frac{\pi}{3}t\right)$$`,
       ),
     },
     independent: {
-      prompt: String.raw`Use Worksheet #19. A gear has a diameter of $24$ inches and makes $15$ rotations per minute. A marked point starts $10$ inches from the machine edge. Find the period, minimum, maximum, and midline of the point's distance from the edge. Give a sinusoidal model. Graph one complete cycle with the five quarter-cycle landmarks.`,
+      prompt: String.raw`Use Worksheet #19. A gear has a diameter of $24$ inches and makes $15$ rotations per minute. At time $t=0$, a point on the rim is closest to the machine edge. Its distance from the edge is $10$ inches. Find the period, minimum, maximum, and midline of the point's distance from the edge. Give a sinusoidal model. Graph one complete cycle with the five quarter-cycle landmarks.`,
       fields: [
         numberField("period", "Period (seconds)", 4),
         numberField("minimum", "Minimum distance (inches)", 10),

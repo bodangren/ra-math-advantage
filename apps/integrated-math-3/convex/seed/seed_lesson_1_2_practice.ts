@@ -171,6 +171,19 @@ async function upsertActivity(
     const { previous, clarified } = lesson92SideLengths[mode];
     if (props.prompt === clarified) previousProps = { ...props, prompt: previous };
   }
+  if (lessonKey === "9.3" && example.number === 4 && mode === "independent") {
+    const previous =
+      "Use Worksheet #19. A gear has a diameter of $24$ inches and makes $15$ rotations per minute. A marked point starts $10$ inches from the machine edge. Find the period, minimum, maximum, and midline of the point's distance from the edge. Give a sinusoidal model. Graph one complete cycle with the five quarter-cycle landmarks.";
+    if (
+      props.prompt ===
+      previous.replace(
+        "A marked point starts $10$ inches from the machine edge.",
+        "At time $t=0$, a point on the rim is closest to the machine edge. Its distance from the edge is $10$ inches.",
+      )
+    ) {
+      previousProps = { ...props, prompt: previous };
+    }
+  }
   if (lessonKey === "7.4" && example.number === 2 && mode === "independent") {
     const fields = publicLesson11Practice(example.independent).fields;
     if (
