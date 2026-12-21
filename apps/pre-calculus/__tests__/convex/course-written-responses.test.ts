@@ -1,4 +1,4 @@
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { getLesson, getTeacherResponses, gradeResponse, saveResponse } from "@/convex/course";
 import { topic11Db } from "./topic11Db";
 
@@ -40,11 +40,11 @@ function fixture() {
       learnerId: "student",
       paginationOpts: { cursor, numItems },
     });
-  const grade = (responseId: string | null) =>
+  const grade = (responseId: string | null, score = 2) =>
     handler<null>(gradeResponse)(ctx, {
       teacherId: "teacher",
       responseId,
-      score: 2,
+      score,
       maxScore: 3,
       feedback: "Check the units.",
     });
@@ -86,6 +86,30 @@ it("accepts work while a draft is pending without granting completion, a score o
   expect(rows.student_progress).toEqual([completed]);
   expect(rows.learning_evidence).toEqual([]);
   expect(rows.student_competency ?? []).toEqual([]);
+});
+
+it("keeps the original submission time and reports only the latest grade and its time", async () => {
+  const { rows, save, page, grade } = fixture();
+  const createdAt = Date.parse("2026-12-20T23:59:59Z");
+  const clock = vi.spyOn(Date, "now").mockReturnValue(createdAt);
+  try {
+    const id = await save();
+    expect((await page()).page[0]).not.toHaveProperty("gradedAt", expect.any(Number));
+    clock.mockReturnValue(createdAt + 2000);
+    await grade(id, 0);
+    expect((await page()).page).toMatchObject([
+      { createdAt, score: 0, gradedAt: createdAt + 2000 },
+    ]);
+    clock.mockReturnValue(createdAt + 86400000);
+    await grade(id, 3);
+    const result = await page();
+    expect(result.page).toMatchObject([{ createdAt, score: 3, gradedAt: createdAt + 86400000 }]);
+    expect(result.page[0]).not.toHaveProperty("gradedBy");
+    expect(rows.learning_evidence).toEqual([]);
+    expect(rows.student_competency ?? []).toEqual([]);
+  } finally {
+    clock.mockRestore();
+  }
 });
 
 it("keeps an active teacher's access after 100 unrelated enrollments", async () => {

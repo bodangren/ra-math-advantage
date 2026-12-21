@@ -100,6 +100,8 @@ it("uses the signed teacher and renders the original version, both prompts and a
   expect(screen.getByText("Explain the units.")).toBeInTheDocument();
   expect(screen.getByText("I divided the differences.")).toBeInTheDocument();
   expect(screen.getByLabelText("Score")).toHaveValue(null);
+  expect(screen.getByText("Awaiting review")).toBeInTheDocument();
+  expect(screen.queryByText(/last graded|grading time unavailable/i)).not.toBeInTheDocument();
   expect(screen.getByRole("link", { name: "Older responses" })).toHaveAttribute(
     "href",
     "/teacher/gradebook/learner?cursor=next%2B%2F%3D",
@@ -108,6 +110,39 @@ it("uses the signed teacher and renders the original version, both prompts and a
     "href",
     "/teacher/gradebook/learner",
   );
+});
+
+it("dates the latest score separately from the submission across UTC midnight", async () => {
+  const createdAt = Date.parse("2026-12-20T23:59:59Z");
+  const row = {
+    createdAt,
+    lessonTitle: "Rate of change",
+    version: 1,
+    phaseTitle: "Independent practice",
+    response: "My solution",
+    prompts: [],
+    score: 0,
+    maxScore: 3,
+  };
+  mocks.query.mockResolvedValueOnce({
+    name: "Student",
+    username: "learner",
+    isDone: true,
+    page: [
+      { ...row, _id: "graded", gradedAt: createdAt + 2000 },
+      { ...row, _id: "missing" },
+      { ...row, _id: "reversed", gradedAt: createdAt - 1 },
+      { ...row, _id: "invalid", gradedAt: Number.MAX_VALUE },
+      { ...row, _id: "undated", createdAt: 0, gradedAt: createdAt + 2000 },
+    ],
+  });
+  render(await page());
+  expect(screen.getAllByText("Submitted 2026-12-20 23:59:59 UTC")).toHaveLength(4);
+  expect(screen.getByText("Submission time unavailable")).toBeInTheDocument();
+  expect(screen.getAllByText("Score 0/3")).toHaveLength(5);
+  expect(screen.getByText("Last graded 2026-12-21 00:00:01 UTC")).toBeInTheDocument();
+  expect(screen.getAllByText("Grading time unavailable")).toHaveLength(4);
+  expect(screen.getByText(/a regrade replaces/i)).toHaveTextContent(/decision cutoff/i);
 });
 
 it("handles an empty last page and an inaccessible page without showing grades", async () => {

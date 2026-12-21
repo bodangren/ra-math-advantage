@@ -455,6 +455,7 @@ export const getTeacherResponses = internalQuery({
       v.object({
         _id: v.id("lesson_responses"),
         createdAt: v.number(),
+        gradedAt: v.optional(v.number()),
         response: v.string(),
         lessonTitle: v.string(),
         topic: v.union(v.string(), v.null()),
@@ -512,6 +513,7 @@ export const getTeacherResponses = internalQuery({
           return {
             _id: row._id,
             createdAt: row.createdAt,
+            gradedAt: row.gradedAt,
             response: row.response,
             lessonTitle: version?.title ?? "Lesson",
             topic: lesson ? `${lesson.unitNumber}.${lesson.orderIndex}` : null,

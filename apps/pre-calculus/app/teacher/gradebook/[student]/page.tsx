@@ -6,6 +6,12 @@ import { requireTeacherSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import { teacherKey } from "./teacherKey";
 
+function utcTime(value: number) {
+  const date = new Date(value);
+  if (value <= 0 || !Number.isSafeInteger(value) || !Number.isFinite(date.getTime())) return null;
+  return date.toISOString().slice(0, 19).replace("T", " ") + " UTC";
+}
+
 export default async function TeacherResponses({
   params,
   searchParams,
@@ -44,17 +50,28 @@ export default async function TeacherResponses({
             </Link>
           )}
           {result.page.length === 0 && <p>No written responses on this page.</p>}
+          {result.page.length > 0 && (
+            <p className="my-4">
+              Times use Coordinated Universal Time (UTC). A regrade replaces the previous score and
+              grading time. Use a score only if both times are available and on or before the
+              decision cutoff. Check independent work against the full standard before you record
+              mastery.
+            </p>
+          )}
           {result.page.map((row) => {
             const key = teacherKey(row);
+            const submitted = utcTime(row.createdAt);
+            const graded =
+              submitted && row.gradedAt !== undefined && row.gradedAt >= row.createdAt
+                ? utcTime(row.gradedAt)
+                : null;
             return (
               <article key={row._id} className="rounded-panel border border-subtle p-4 my-6">
                 <h2>
                   {row.lessonTitle} — {row.phaseTitle}
                 </h2>
-                <p>
-                  {row.version === null ? "Version unavailable" : `Version ${row.version}`} ·{" "}
-                  {new Date(row.createdAt).toUTCString()}
-                </p>
+                <p>{row.version === null ? "Version unavailable" : `Version ${row.version}`}</p>
+                <p>{submitted ? `Submitted ${submitted}` : "Submission time unavailable"}</p>
                 <h3 className="mt-4">Original prompt</h3>
                 {row.prompts.length === 0 && <p>No written prompt is available for this phase.</p>}
                 {row.prompts.map((prompt, index) => (
@@ -73,6 +90,9 @@ export default async function TeacherResponses({
                     ? "Awaiting review"
                     : `Score ${row.score}/${row.maxScore}`}
                 </p>
+                {row.score !== undefined && (
+                  <p>{graded ? `Last graded ${graded}` : "Grading time unavailable"}</p>
+                )}
                 <ResponseGradeForm response={row} />
               </article>
             );
