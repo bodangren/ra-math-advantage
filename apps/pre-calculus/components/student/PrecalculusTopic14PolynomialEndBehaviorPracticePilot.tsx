@@ -1,6 +1,6 @@
 "use client";
 import { OptionalPracticeLink } from "./OptionalPracticeLink";
-import { parseEvidenceResponse } from "@/lib/practice/submission-client";
+import { canReviewScore, parseEvidenceResponse } from "@/lib/practice/submission-client";
 
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -127,7 +127,7 @@ export function PrecalculusTopic14PolynomialEndBehaviorPracticePilot({
   const [status, setStatus] = useState<PracticeStatus>("idle");
   const [feedback, setFeedback] = useState<string | null>(null);
   const [serverFeedback, setServerFeedback] = useState<string | null>(null);
-  const [evidenceSaved, setEvidenceSaved] = useState(false);
+  const [showReview, setShowReview] = useState(false);
   const [serverScore, setServerScore] = useState<{ score: number; maxScore: 2 } | null>(null);
   const envelopeRef = useRef<Record<string, unknown> | null>(null);
   const createKeyRef = useRef<string | null>(null);
@@ -154,7 +154,7 @@ export function PrecalculusTopic14PolynomialEndBehaviorPracticePilot({
     } else {
       setFeedback("Your practice was saved.");
     }
-    setEvidenceSaved(evidence.persisted && evidence.decision.exposureState === "introduced");
+    setShowReview(canReviewScore(evidence));
     setStatus("ready");
     router.refresh();
   }
@@ -251,7 +251,7 @@ export function PrecalculusTopic14PolynomialEndBehaviorPracticePilot({
         topic="1.4"
         index={1}
         blocked={status === "idle" && knowledgeState?.readiness === "blocked"}
-        savedScore={status === "ready" && evidenceSaved ? serverScore : null}
+        savedScore={status === "ready" && showReview ? serverScore : null}
       />
       {status === "error" && (
         <div className="mt-4 grid gap-3" role="alert">
@@ -278,7 +278,7 @@ export function PrecalculusTopic14PolynomialEndBehaviorPracticePilot({
             submissionIdRef.current = null;
             setFeedback(null);
             setServerFeedback(null);
-            setEvidenceSaved(false);
+            setShowReview(false);
             setServerScore(null);
             setHasOpaqueSubmission(false);
             setStatus("idle");

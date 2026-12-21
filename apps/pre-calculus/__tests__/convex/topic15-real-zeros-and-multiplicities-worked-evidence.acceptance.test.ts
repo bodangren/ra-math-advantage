@@ -266,7 +266,7 @@ function expectNoAuthority(value: unknown): void {
 }
 
 describe("Topic 1.5 real zeros and multiplicities Worked evidence", () => {
-  it("converts the real seed-0 source review into one exact ungraded teacher exposure", async () => {
+  it("converts the real seed-0 source review into one exact ungraded student review", async () => {
     const consumer = await loadConsumer();
     const harness = await createStoredSubmission();
     const stored = harness.rows.activity_submissions[0]!;
@@ -323,9 +323,9 @@ describe("Topic 1.5 real zeros and multiplicities Worked evidence", () => {
       delivery: "new",
       decision: {
         idempotency: "new",
-        exposureState: "introduced",
+        exposureState: "awaiting_teacher_exposure",
         eligible: false,
-        reason: "teacher_led",
+        reason: "awaiting_teacher_exposure",
         masteryBearing: false,
       },
     });
@@ -337,7 +337,7 @@ describe("Topic 1.5 real zeros and multiplicities Worked evidence", () => {
         nodeId: PRECALCULUS_TOPIC_15_REAL_ZEROS_AND_MULTIPLICITIES_NODE_ID,
         activityId: PRECALCULUS_TOPIC_15_REAL_ZEROS_AND_MULTIPLICITIES_WORKED_ACTIVITY_ID,
         attemptOrdinal: 1,
-        origin: "teacher_led",
+        origin: "mastery_advantage",
         mode: "worked_example",
         occurredAt: stored.submittedAt,
         gradedEvidence: undefined,
@@ -365,9 +365,9 @@ describe("Topic 1.5 real zeros and multiplicities Worked evidence", () => {
       delivery: "replay",
       decision: {
         idempotency: "replay",
-        exposureState: "introduced",
+        exposureState: "awaiting_teacher_exposure",
         eligible: false,
-        reason: "teacher_led",
+        reason: "awaiting_teacher_exposure",
         masteryBearing: false,
       },
     });

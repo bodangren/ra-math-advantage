@@ -357,7 +357,7 @@ function addTeacherExposure(h: ReturnType<typeof harness>, occurredAt: number) {
     activityId: "topic11-worked-source",
     attemptOrdinal: 1,
     origin: "teacher_led",
-    mode: "worked_example",
+    mode: "teaching",
     occurredAt,
     idempotencyKey: "teacher:verified-source",
     fingerprint: "existing",
@@ -563,6 +563,32 @@ describe("selected Topic 1.1 writer to actual evidence stores", () => {
       decision: { reason: "awaiting_teacher_exposure" },
     });
     expect(h.rows.learning_evidence).toHaveLength(0);
+    expect(h.rows.learning_evidence_receipts).toHaveLength(0);
+    expect(h.rows.srs_cards).toHaveLength(0);
+  });
+
+  it("does not use a legacy student Worked save to unlock an Independent review", async () => {
+    const h = addEvidenceTables(harness(INDEPENDENT));
+    const body = envelope(INDEPENDENT, "independent_practice");
+    body.answers = {
+      increasingIntervals: "[0,2]",
+      decreasingIntervals: "[4,8]",
+      constantIntervals: "[2,4]",
+    };
+    body.parts = Object.entries(body.answers).map(([partId, rawAnswer]) => ({ partId, rawAnswer }));
+    const created = await createStored(h, INDEPENDENT, body, "awaiting-flow");
+    addTeacherExposure(h, h.rows.activity_submissions[0].submittedAt - 1);
+    h.rows.learning_evidence[0].mode = "worked_example";
+    await expect(
+      (await evidenceHandler())(h.ctx as any, {
+        learnerId: "profiles:student" as any,
+        submissionId: created.submissionId,
+      }),
+    ).resolves.toMatchObject({
+      persisted: false,
+      decision: { reason: "awaiting_teacher_exposure" },
+    });
+    expect(h.rows.learning_evidence).toHaveLength(1);
     expect(h.rows.learning_evidence_receipts).toHaveLength(0);
     expect(h.rows.srs_cards).toHaveLength(0);
   });

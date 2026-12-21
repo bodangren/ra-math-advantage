@@ -49,9 +49,9 @@ const EVIDENCE_NEW = {
   delivery: "new",
   decision: {
     idempotency: "new",
-    exposureState: "introduced",
+    exposureState: "awaiting_teacher_exposure",
     eligible: false,
-    reason: "teacher_led",
+    reason: "awaiting_teacher_exposure",
     masteryBearing: false,
   },
 };

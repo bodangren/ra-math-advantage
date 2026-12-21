@@ -70,7 +70,7 @@ function makeTeacherEvidence(id: string, occurredAt: string, overrides: Partial<
     activityId: PRECALCULUS_TOPIC_12_WORKED_ACTIVITY_ID,
     attemptOrdinal: 1,
     origin: "teacher_led",
-    mode: "worked_example",
+    mode: "teaching",
     occurredAt: Date.parse(occurredAt),
     idempotencyKey: `teacher:${id}`,
     createdAt: 1,
@@ -340,6 +340,29 @@ describe("Precalculus bounded learning-evidence authority reads", () => {
       }
     },
   );
+  it("keeps a legacy student Worked review out of the teacher history", async () => {
+    const { ctx, rows } = createBoundedContext({
+      evidenceRows: [
+        makeTeacherEvidence("learning_evidence:student", "2026-08-19T09:59:00.000Z", {
+          mode: "worked_example",
+        }),
+      ],
+    });
+    const created = await createPhysicalSubmission(ctx, "legacy-student");
+    const result = await submitHandler(ctx, {
+      learnerId: LEARNER_ID,
+      submissionId: created.submissionId,
+    });
+    expect(result).toMatchObject({
+      persisted: false,
+      masteryApplied: false,
+      decision: { reason: "awaiting_teacher_exposure" },
+    });
+    expect(rows.learning_evidence_receipts).toHaveLength(0);
+    expect(rows.srs_cards).toHaveLength(0);
+    expect(rows.activity_submissions).toHaveLength(1);
+  });
+
   it("does not let a future or wrong-scope teacher exposure introduce a past mastery submission", async () => {
     const { ctx, calls, rows, trace } = createBoundedContext({
       evidenceRows: [
@@ -372,13 +395,14 @@ describe("Precalculus bounded learning-evidence authority reads", () => {
     expect(rows.learning_evidence).toHaveLength(3);
     expect(rows.learning_evidence_receipts).toHaveLength(0);
     expect(trace).toEqual(["activity_submissions:insert"]);
-    expect(authorityCall(calls, "by_learner_node_origin_occurred_at")).toStrictEqual({
+    expect(authorityCall(calls, "by_learner_node_origin_mode_occurred_at")).toStrictEqual({
       tableName: "learning_evidence",
-      indexName: "by_learner_node_origin_occurred_at",
+      indexName: "by_learner_node_origin_mode_occurred_at",
       predicates: [
         { kind: "eq", field: "learnerId", value: LEARNER_ID },
         { kind: "eq", field: "nodeId", value: PRECALCULUS_TOPIC_12_NODE_ID },
         { kind: "eq", field: "origin", value: "teacher_led" },
+        { kind: "eq", field: "mode", value: "teaching" },
         { kind: "lte", field: "occurredAt", value: Date.parse(CANDIDATE_OCCURRED_AT) },
       ],
       operations: ["order:desc", "first"],
@@ -432,7 +456,7 @@ describe("Precalculus bounded learning-evidence authority reads", () => {
       delivery: "new",
       decision: { exposureState: "introduced", reason: "eligible" },
     });
-    expect(authorityCall(calls, "by_learner_node_origin_occurred_at")).toMatchObject({
+    expect(authorityCall(calls, "by_learner_node_origin_mode_occurred_at")).toMatchObject({
       operations: ["order:desc", "first"],
       firstId: "learning_evidence:nearest-prior",
     });

@@ -109,6 +109,7 @@ import {
   PRECALCULUS_PHYSICAL_CONTEXT_INDEPENDENT_ACTIVITY_ID,
   PRECALCULUS_PHYSICAL_CONTEXT_NODE_ID,
   PRECALCULUS_PHYSICAL_CONTEXT_WORKED_ACTIVITY_ID,
+  isValidPrecalculusHistory,
   PRECALCULUS_LEARNING_EVIDENCE_PILOT_NODE_IDS,
   PRECALCULUS_TOPIC_12_GUIDED_ACTIVITY_ID,
   PRECALCULUS_TOPIC_12_INDEPENDENT_ACTIVITY_ID,
@@ -1232,7 +1233,7 @@ export function createPrecalculusSubmissionLearningEvidenceHandler({
       }
       const evaluatedDecision = evaluateLearningEvidenceV1({
         evidence: stored.evidence,
-        acceptedEvidence,
+        acceptedEvidence: acceptedEvidence.filter(isValidPrecalculusHistory),
         enabledNodeIds: PRECALCULUS_LEARNING_EVIDENCE_PILOT_NODE_IDS,
       });
       const decision = stored.masteryBearing
@@ -1285,7 +1286,8 @@ function toContractEvidence(document: Doc<"learning_evidence">): LearningEvidenc
     nodeId: document.nodeId,
     activityId: document.activityId,
     attemptOrdinal: document.attemptOrdinal,
-    origin: document.origin,
+    // Older student reviews used the teacher origin. Preserve their replay keys.
+    origin: document.mode === "worked_example" ? "mastery_advantage" : document.origin,
     mode: document.mode,
     occurredAt: new Date(document.occurredAt).toISOString(),
     gradedEvidence: document.gradedEvidence,
@@ -1320,11 +1322,12 @@ function createEvidenceStore(ctx: MutationCtx): PrecalculusLearningEvidenceStore
       const occurredAt = Date.parse(options.occurredAt);
       const latestTeacherQuery = ctx.db
         .query("learning_evidence")
-        .withIndex("by_learner_node_origin_occurred_at", (query) => {
+        .withIndex("by_learner_node_origin_mode_occurred_at", (query) => {
           return query
             .eq("learnerId", learnerId as Id<"profiles">)
             .eq("nodeId", nodeId)
             .eq("origin", "teacher_led")
+            .eq("mode", "teaching")
             .lte("occurredAt", occurredAt);
         })
         .order("desc");
@@ -1620,7 +1623,7 @@ function masteryProblemFamilies(nodeId: string): readonly string[] {
   if (nodeId === PRECALCULUS_PILOT_NODE_ID) {
     return [PRECALCULUS_PILOT_INDEPENDENT_ACTIVITY_ID];
   }
-  return [`${nodeId}.guided_practice`, `${nodeId}.independent_practice`];
+  return [`${nodeId}.independent_practice`];
 }
 
 async function getPracticeKnowledgeState(
@@ -1628,9 +1631,8 @@ async function getPracticeKnowledgeState(
   args: { learnerId: Id<"profiles">; now: number },
   nodeId: string,
   title: string,
-  variants: readonly string[],
-  minVariants = variants.length,
 ) {
+  const variants = masteryProblemFamilies(nodeId);
   const cards = await ctx.db
     .query("srs_cards")
     .withIndex("by_student_and_objective", (q) =>
@@ -1654,7 +1656,7 @@ async function getPracticeKnowledgeState(
   const proficiency = computeObjectiveProficiency({
     objectiveId: nodeId,
     priority: "essential",
-    minVariants,
+    minVariants: 2,
     variantEvidences,
   });
   const { state } = buildKstState(
@@ -1688,12 +1690,26 @@ export async function getPracticeReadiness(
 ): Promise<"ready" | "blocked" | "awaiting_teacher_exposure"> {
   const introduction = await ctx.db
     .query("learning_evidence")
-    .withIndex("by_learner_node_origin_occurred_at", (q) =>
-      q.eq("learnerId", learnerId).eq("nodeId", nodeId).eq("origin", "teacher_led"),
+    .withIndex("by_learner_node_origin_mode_occurred_at", (q) =>
+      q
+        .eq("learnerId", learnerId)
+        .eq("nodeId", nodeId)
+        .eq("origin", "teacher_led")
+        .eq("mode", "teaching")
+        .lte("occurredAt", now),
     )
     .order("desc")
     .take(1);
-  if (!introduction.length) return "awaiting_teacher_exposure";
+  const record = introduction[0];
+  if (
+    !record ||
+    record.origin !== "teacher_led" ||
+    record.mode !== "teaching" ||
+    record.gradedEvidence !== undefined ||
+    !Number.isFinite(record.occurredAt) ||
+    record.occurredAt > now
+  )
+    return "awaiting_teacher_exposure";
   const prerequisites = (edgesJson.edges as KnowledgeSpaceEdge[]).filter(
     (edge) =>
       edge.type === "prerequisite_for" &&
@@ -1743,8 +1759,6 @@ export async function getPrecalculusPilotKnowledgeStateHandler(
     args,
     PRECALCULUS_PILOT_NODE_ID,
     "Identify intervals of increase, decrease, and constant behavior from graphs",
-    masteryProblemFamilies(PRECALCULUS_PILOT_NODE_ID),
-    2,
   );
 }
 
@@ -1757,10 +1771,6 @@ export async function getPrecalculusPhysicalContextKnowledgeStateHandler(
     args,
     PRECALCULUS_PHYSICAL_CONTEXT_NODE_ID,
     "Select a graph that models a physical context",
-    [
-      PRECALCULUS_PHYSICAL_CONTEXT_GUIDED_ACTIVITY_ID,
-      PRECALCULUS_PHYSICAL_CONTEXT_INDEPENDENT_ACTIVITY_ID,
-    ],
   );
 }
 
@@ -1803,7 +1813,6 @@ export async function getPrecalculusTopic12KnowledgeStateHandler(
     args,
     PRECALCULUS_TOPIC_12_NODE_ID,
     "Compare average rates of change across intervals",
-    [PRECALCULUS_TOPIC_12_GUIDED_ACTIVITY_ID, PRECALCULUS_TOPIC_12_INDEPENDENT_ACTIVITY_ID],
   );
 }
 
@@ -1831,10 +1840,6 @@ export async function getPrecalculusTopic12GraphAverageRateKnowledgeStateHandler
     args,
     PRECALCULUS_TOPIC_12_GRAPH_AVERAGE_RATE_NODE_ID,
     "Compute and interpret the average rate of change",
-    [
-      PRECALCULUS_TOPIC_12_GRAPH_AVERAGE_RATE_GUIDED_ACTIVITY_ID,
-      PRECALCULUS_TOPIC_12_GRAPH_AVERAGE_RATE_INDEPENDENT_ACTIVITY_ID,
-    ],
   );
 }
 
@@ -1862,10 +1867,6 @@ export async function getPrecalculusTopic12PointwiseLeastRateKnowledgeStateHandl
     args,
     PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_NODE_ID,
     "Identify the least pointwise rate of change from graphs",
-    [
-      PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_GUIDED_ACTIVITY_ID,
-      PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_INDEPENDENT_ACTIVITY_ID,
-    ],
   );
 }
 
@@ -1893,10 +1894,6 @@ export async function getPrecalculusTopic12PointwiseRateOrderingKnowledgeStateHa
     args,
     PRECALCULUS_TOPIC_12_POINTWISE_COMPARISON_NODE_ID,
     "Compare pointwise rates of change from graphs",
-    [
-      PRECALCULUS_TOPIC_12_POINTWISE_RATE_ORDERING_GUIDED_ACTIVITY_ID,
-      PRECALCULUS_TOPIC_12_POINTWISE_RATE_ORDERING_INDEPENDENT_ACTIVITY_ID,
-    ],
   );
 }
 
@@ -1924,10 +1921,6 @@ export async function getPrecalculusTopic12NegativeRateContextKnowledgeStateHand
     args,
     PRECALCULUS_TOPIC_12_NEGATIVE_RATE_CONTEXT_NODE_ID,
     "Model negative-rate contexts",
-    [
-      PRECALCULUS_TOPIC_12_NEGATIVE_RATE_CONTEXT_GUIDED_ACTIVITY_ID,
-      PRECALCULUS_TOPIC_12_NEGATIVE_RATE_CONTEXT_INDEPENDENT_ACTIVITY_ID,
-    ],
   );
 }
 
@@ -1955,10 +1948,6 @@ export async function getPrecalculusTopic12QuadraticNegativeRateIntervalKnowledg
     args,
     PRECALCULUS_TOPIC_12_QUADRATIC_NEGATIVE_RATE_INTERVAL_NODE_ID,
     "Determine negative-rate intervals for quadratics",
-    [
-      PRECALCULUS_TOPIC_12_QUADRATIC_NEGATIVE_RATE_INTERVAL_GUIDED_ACTIVITY_ID,
-      PRECALCULUS_TOPIC_12_QUADRATIC_NEGATIVE_RATE_INTERVAL_INDEPENDENT_ACTIVITY_ID,
-    ],
   );
 }
 
@@ -1989,10 +1978,6 @@ export async function getPrecalculusTopic13RatePatternClassificationKnowledgeSta
     args,
     PRECALCULUS_TOPIC_13_RATE_PATTERN_CLASSIFICATION_NODE_ID,
     "Classify linear vs quadratic functions from rate-of-change patterns",
-    [
-      PRECALCULUS_TOPIC_13_RATE_PATTERN_CLASSIFICATION_GUIDED_ACTIVITY_ID,
-      PRECALCULUS_TOPIC_13_RATE_PATTERN_CLASSIFICATION_INDEPENDENT_ACTIVITY_ID,
-    ],
   );
 }
 
@@ -2023,10 +2008,6 @@ export async function getPrecalculusTopic13ConcavityKnowledgeStateHandler(
     args,
     PRECALCULUS_TOPIC_13_CONCAVITY_NODE_ID,
     "Determine concavity from rate-of-change behavior",
-    [
-      PRECALCULUS_TOPIC_13_CONCAVITY_GUIDED_ACTIVITY_ID,
-      PRECALCULUS_TOPIC_13_CONCAVITY_INDEPENDENT_ACTIVITY_ID,
-    ],
   );
 }
 
@@ -2054,10 +2035,6 @@ export async function getTopic14PolynomialDegreeLeadingCoefficientKnowledgeState
     args,
     PRECALCULUS_TOPIC_14_POLYNOMIAL_DEGREE_LEADING_COEFFICIENT_NODE_ID,
     "Identify polynomial degree and leading coefficient",
-    [
-      PRECALCULUS_TOPIC_14_POLYNOMIAL_DEGREE_LEADING_COEFFICIENT_GUIDED_ACTIVITY_ID,
-      PRECALCULUS_TOPIC_14_POLYNOMIAL_DEGREE_LEADING_COEFFICIENT_INDEPENDENT_ACTIVITY_ID,
-    ],
   );
 }
 
@@ -2088,10 +2065,6 @@ export async function getPrecalculusTopic14PolynomialExtremaKnowledgeStateHandle
     args,
     PRECALCULUS_TOPIC_14_POLYNOMIAL_EXTREMA_NODE_ID,
     "Identify relative and absolute extrema from graphs",
-    [
-      PRECALCULUS_TOPIC_14_POLYNOMIAL_EXTREMA_GUIDED_ACTIVITY_ID,
-      PRECALCULUS_TOPIC_14_POLYNOMIAL_EXTREMA_INDEPENDENT_ACTIVITY_ID,
-    ],
   );
 }
 
@@ -2119,10 +2092,6 @@ export async function getPrecalculusTopic14RateSignAndTrendKnowledgeStateHandler
     args,
     PRECALCULUS_TOPIC_14_RATE_SIGN_AND_TREND_NODE_ID,
     "Describe rate-of-change behavior on intervals using precise language",
-    [
-      PRECALCULUS_TOPIC_14_RATE_SIGN_AND_TREND_GUIDED_ACTIVITY_ID,
-      PRECALCULUS_TOPIC_14_RATE_SIGN_AND_TREND_INDEPENDENT_ACTIVITY_ID,
-    ],
   );
 }
 
@@ -2150,10 +2119,6 @@ export async function getPrecalculusTopic14PolynomialEndBehaviorKnowledgeStateHa
     args,
     PRECALCULUS_TOPIC_14_POLYNOMIAL_END_BEHAVIOR_NODE_ID,
     "Determine polynomial end behavior from the leading term",
-    [
-      PRECALCULUS_TOPIC_14_POLYNOMIAL_END_BEHAVIOR_GUIDED_ACTIVITY_ID,
-      PRECALCULUS_TOPIC_14_POLYNOMIAL_END_BEHAVIOR_INDEPENDENT_ACTIVITY_ID,
-    ],
   );
 }
 
@@ -2181,10 +2146,6 @@ export async function getPrecalculusTopic15RealZerosAndMultiplicitiesKnowledgeSt
     args,
     PRECALCULUS_TOPIC_15_REAL_ZEROS_AND_MULTIPLICITIES_NODE_ID,
     "Find real zeros and multiplicities from factored form",
-    [
-      PRECALCULUS_TOPIC_15_REAL_ZEROS_AND_MULTIPLICITIES_GUIDED_ACTIVITY_ID,
-      PRECALCULUS_TOPIC_15_REAL_ZEROS_AND_MULTIPLICITIES_INDEPENDENT_ACTIVITY_ID,
-    ],
   );
 }
 
@@ -2215,10 +2176,6 @@ export async function getPrecalculusTopic15LeastPolynomialDegreeKnowledgeStateHa
     args,
     PRECALCULUS_TOPIC_15_LEAST_POLYNOMIAL_DEGREE_NODE_ID,
     "Determine least polynomial degree from zeros and conjugate pairs",
-    [
-      PRECALCULUS_TOPIC_15_LEAST_POLYNOMIAL_DEGREE_GUIDED_ACTIVITY_ID,
-      PRECALCULUS_TOPIC_15_LEAST_POLYNOMIAL_DEGREE_INDEPENDENT_ACTIVITY_ID,
-    ],
   );
 }
 
@@ -2246,10 +2203,6 @@ export async function getPrecalculusTopic15PolynomialInequalityKnowledgeStateHan
     args,
     PRECALCULUS_TOPIC_15_POLYNOMIAL_INEQUALITY_NODE_ID,
     "Solve polynomial inequalities using sign charts",
-    [
-      PRECALCULUS_TOPIC_15_POLYNOMIAL_INEQUALITY_GUIDED_ACTIVITY_ID,
-      PRECALCULUS_TOPIC_15_POLYNOMIAL_INEQUALITY_INDEPENDENT_ACTIVITY_ID,
-    ],
   );
 }
 
@@ -2277,10 +2230,6 @@ export async function getPrecalculusTopic16PolynomialEquationEndBehaviorKnowledg
     args,
     PRECALCULUS_TOPIC_16_POLYNOMIAL_EQUATION_END_BEHAVIOR_NODE_ID,
     "Determine polynomial end behavior from equations",
-    [
-      PRECALCULUS_TOPIC_16_POLYNOMIAL_EQUATION_END_BEHAVIOR_GUIDED_ACTIVITY_ID,
-      PRECALCULUS_TOPIC_16_POLYNOMIAL_EQUATION_END_BEHAVIOR_INDEPENDENT_ACTIVITY_ID,
-    ],
   );
 }
 
@@ -3590,7 +3539,7 @@ export const submitTopic16EquationEndBehaviorWorkedSubmission = internalMutation
       nodeId: PRECALCULUS_TOPIC_16_POLYNOMIAL_EQUATION_END_BEHAVIOR_NODE_ID,
       activityId: PRECALCULUS_TOPIC_16_POLYNOMIAL_EQUATION_END_BEHAVIOR_WORKED_ACTIVITY_ID,
       attemptOrdinal: submission.attemptOrdinal,
-      origin: "teacher_led",
+      origin: "mastery_advantage",
       mode: "worked_example",
       occurredAt: new Date(submission.submittedAt).toISOString(),
       idempotencyKey: `precalc:topic-1-6-equation-end-behavior:teacher-led:submission:${String(args.submissionId)}`,
@@ -3667,7 +3616,7 @@ export const submitPhysicalContextWorkedSubmission = internalMutation({
       nodeId: PRECALCULUS_PHYSICAL_CONTEXT_NODE_ID,
       activityId: PRECALCULUS_PHYSICAL_CONTEXT_WORKED_ACTIVITY_ID,
       attemptOrdinal: submission.attemptOrdinal,
-      origin: "teacher_led",
+      origin: "mastery_advantage",
       mode: "worked_example",
       occurredAt: new Date(submission.submittedAt).toISOString(),
       idempotencyKey: `precalc:physical-context:teacher-led:submission:${String(args.submissionId)}`,
@@ -3744,7 +3693,7 @@ export const submitTopic12TableAverageRateWorkedSubmission = internalMutation({
       nodeId: PRECALCULUS_TOPIC_12_NODE_ID,
       activityId: PRECALCULUS_TOPIC_12_WORKED_ACTIVITY_ID,
       attemptOrdinal: submission.attemptOrdinal,
-      origin: "teacher_led",
+      origin: "mastery_advantage",
       mode: "worked_example",
       occurredAt: new Date(submission.submittedAt).toISOString(),
       idempotencyKey: `precalc:topic-1-2:teacher-led:submission:${String(args.submissionId)}`,
@@ -3824,7 +3773,7 @@ export const submitTopic12GraphAverageRateWorkedSubmission = internalMutation({
       nodeId: PRECALCULUS_TOPIC_12_GRAPH_AVERAGE_RATE_NODE_ID,
       activityId: PRECALCULUS_TOPIC_12_GRAPH_AVERAGE_RATE_WORKED_ACTIVITY_ID,
       attemptOrdinal: submission.attemptOrdinal,
-      origin: "teacher_led",
+      origin: "mastery_advantage",
       mode: "worked_example",
       occurredAt: new Date(submission.submittedAt).toISOString(),
       idempotencyKey: `precalc:topic-1-2-graph:teacher-led:submission:${String(args.submissionId)}`,
@@ -3905,7 +3854,7 @@ export const submitTopic12PointwiseLeastRateWorkedSubmission = internalMutation(
       nodeId: PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_NODE_ID,
       activityId: PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_WORKED_ACTIVITY_ID,
       attemptOrdinal: submission.attemptOrdinal,
-      origin: "teacher_led",
+      origin: "mastery_advantage",
       mode: "worked_example",
       occurredAt: new Date(submission.submittedAt).toISOString(),
       idempotencyKey: `precalc:topic-1-2-pointwise:teacher-led:submission:${String(args.submissionId)}`,
@@ -3987,7 +3936,7 @@ export const submitTopic12PointwiseRateOrderingWorkedSubmission = internalMutati
       nodeId: PRECALCULUS_TOPIC_12_POINTWISE_COMPARISON_NODE_ID,
       activityId: PRECALCULUS_TOPIC_12_POINTWISE_RATE_ORDERING_WORKED_ACTIVITY_ID,
       attemptOrdinal: submission.attemptOrdinal,
-      origin: "teacher_led",
+      origin: "mastery_advantage",
       mode: "worked_example",
       occurredAt: new Date(submission.submittedAt).toISOString(),
       idempotencyKey: `precalc:topic-1-2-pointwise-ordering:teacher-led:submission:${String(args.submissionId)}`,
@@ -4068,7 +4017,7 @@ export const submitTopic12NegativeRateContextWorkedSubmission = internalMutation
       nodeId: PRECALCULUS_TOPIC_12_NEGATIVE_RATE_CONTEXT_NODE_ID,
       activityId: PRECALCULUS_TOPIC_12_NEGATIVE_RATE_CONTEXT_WORKED_ACTIVITY_ID,
       attemptOrdinal: submission.attemptOrdinal,
-      origin: "teacher_led",
+      origin: "mastery_advantage",
       mode: "worked_example",
       occurredAt: new Date(submission.submittedAt).toISOString(),
       idempotencyKey: `precalc:topic-1-2-negative-rate-context:teacher-led:submission:${String(args.submissionId)}`,
@@ -4152,7 +4101,7 @@ export const submitTopic12QuadraticNegativeRateIntervalWorkedSubmission = intern
       nodeId: PRECALCULUS_TOPIC_12_QUADRATIC_NEGATIVE_RATE_INTERVAL_NODE_ID,
       activityId: PRECALCULUS_TOPIC_12_QUADRATIC_NEGATIVE_RATE_INTERVAL_WORKED_ACTIVITY_ID,
       attemptOrdinal: submission.attemptOrdinal,
-      origin: "teacher_led",
+      origin: "mastery_advantage",
       mode: "worked_example",
       occurredAt: new Date(submission.submittedAt).toISOString(),
       idempotencyKey: `precalc:topic-1-2-quadratic-negative-rate-interval:teacher-led:submission:${String(args.submissionId)}`,
@@ -4235,7 +4184,7 @@ export const submitTopic13RatePatternClassificationWorkedSubmission = internalMu
       nodeId: PRECALCULUS_TOPIC_13_RATE_PATTERN_CLASSIFICATION_NODE_ID,
       activityId: PRECALCULUS_TOPIC_13_RATE_PATTERN_CLASSIFICATION_WORKED_ACTIVITY_ID,
       attemptOrdinal: submission.attemptOrdinal,
-      origin: "teacher_led",
+      origin: "mastery_advantage",
       mode: "worked_example",
       occurredAt: new Date(submission.submittedAt).toISOString(),
       idempotencyKey: `precalc:topic-1-3-rate-pattern-classification:teacher-led:submission:${String(args.submissionId)}`,
@@ -4308,7 +4257,7 @@ export const submitTopic13ConcavityWorkedSubmission = internalMutation({
       nodeId: PRECALCULUS_TOPIC_13_CONCAVITY_NODE_ID,
       activityId: PRECALCULUS_TOPIC_13_CONCAVITY_WORKED_ACTIVITY_ID,
       attemptOrdinal: submission.attemptOrdinal,
-      origin: "teacher_led",
+      origin: "mastery_advantage",
       mode: "worked_example",
       occurredAt: new Date(submission.submittedAt).toISOString(),
       idempotencyKey: `precalc:topic-1-3-concavity:teacher-led:submission:${String(args.submissionId)}`,
@@ -4399,7 +4348,7 @@ export const submitTopic14PolynomialDegreeLeadingCoefficientWorkedSubmission = i
       nodeId: PRECALCULUS_TOPIC_14_POLYNOMIAL_DEGREE_LEADING_COEFFICIENT_NODE_ID,
       activityId: PRECALCULUS_TOPIC_14_POLYNOMIAL_DEGREE_LEADING_COEFFICIENT_WORKED_ACTIVITY_ID,
       attemptOrdinal: submission.attemptOrdinal,
-      origin: "teacher_led",
+      origin: "mastery_advantage",
       mode: "worked_example",
       occurredAt: new Date(submission.submittedAt).toISOString(),
       idempotencyKey: `precalc:topic-1-4-polynomial-degree-leading-coefficient:teacher-led:submission:${String(args.submissionId)}`,
@@ -4499,7 +4448,7 @@ export const submitTopic14PolynomialExtremaWorkedSubmission = internalMutation({
       nodeId: PRECALCULUS_TOPIC_14_POLYNOMIAL_EXTREMA_NODE_ID,
       activityId: PRECALCULUS_TOPIC_14_POLYNOMIAL_EXTREMA_WORKED_ACTIVITY_ID,
       attemptOrdinal: submission.attemptOrdinal,
-      origin: "teacher_led",
+      origin: "mastery_advantage",
       mode: "worked_example",
       occurredAt: new Date(submission.submittedAt).toISOString(),
       idempotencyKey: `precalc:topic-1-4-polynomial-extrema:teacher-led:submission:${String(args.submissionId)}`,
@@ -4599,7 +4548,7 @@ export const submitTopic14RateSignAndTrendWorkedSubmission = internalMutation({
       nodeId: PRECALCULUS_TOPIC_14_RATE_SIGN_AND_TREND_NODE_ID,
       activityId: PRECALCULUS_TOPIC_14_RATE_SIGN_AND_TREND_WORKED_ACTIVITY_ID,
       attemptOrdinal: submission.attemptOrdinal,
-      origin: "teacher_led",
+      origin: "mastery_advantage",
       mode: "worked_example",
       occurredAt: new Date(submission.submittedAt).toISOString(),
       idempotencyKey: `precalc:topic-1-4-rate-sign-and-trend:teacher-led:submission:${String(args.submissionId)}`,
@@ -4702,7 +4651,7 @@ export const submitTopic14PolynomialEndBehaviorWorkedSubmission = internalMutati
       nodeId: PRECALCULUS_TOPIC_14_POLYNOMIAL_END_BEHAVIOR_NODE_ID,
       activityId: PRECALCULUS_TOPIC_14_POLYNOMIAL_END_BEHAVIOR_WORKED_ACTIVITY_ID,
       attemptOrdinal: submission.attemptOrdinal,
-      origin: "teacher_led",
+      origin: "mastery_advantage",
       mode: "worked_example",
       occurredAt: new Date(submission.submittedAt).toISOString(),
       idempotencyKey: `precalc:topic-1-4-polynomial-end-behavior:teacher-led:submission:${String(args.submissionId)}`,
@@ -4805,7 +4754,7 @@ export const submitTopic15RealZerosAndMultiplicitiesWorkedSubmission = internalM
       nodeId: PRECALCULUS_TOPIC_15_REAL_ZEROS_AND_MULTIPLICITIES_NODE_ID,
       activityId: PRECALCULUS_TOPIC_15_REAL_ZEROS_AND_MULTIPLICITIES_WORKED_ACTIVITY_ID,
       attemptOrdinal: submission.attemptOrdinal,
-      origin: "teacher_led",
+      origin: "mastery_advantage",
       mode: "worked_example",
       occurredAt: new Date(submission.submittedAt).toISOString(),
       idempotencyKey: `precalc:topic-1-5-real-zeros-and-multiplicities:teacher-led:submission:${String(args.submissionId)}`,
@@ -4969,7 +4918,7 @@ export const submitTopic15LeastPolynomialDegreeWorkedSubmission = internalMutati
       nodeId: PRECALCULUS_TOPIC_15_LEAST_POLYNOMIAL_DEGREE_NODE_ID,
       activityId: PRECALCULUS_TOPIC_15_LEAST_POLYNOMIAL_DEGREE_WORKED_ACTIVITY_ID,
       attemptOrdinal: submission.attemptOrdinal,
-      origin: "teacher_led",
+      origin: "mastery_advantage",
       mode: "worked_example",
       occurredAt: new Date(submission.submittedAt).toISOString(),
       idempotencyKey: `precalc:topic-1-5-least-polynomial-degree:teacher-led:submission:${String(args.submissionId)}`,
@@ -5173,7 +5122,7 @@ export const submitTopic15PolynomialInequalityWorkedSubmission = internalMutatio
       nodeId: PRECALCULUS_TOPIC_15_POLYNOMIAL_INEQUALITY_NODE_ID,
       activityId: PRECALCULUS_TOPIC_15_POLYNOMIAL_INEQUALITY_WORKED_ACTIVITY_ID,
       attemptOrdinal: submission.attemptOrdinal,
-      origin: "teacher_led",
+      origin: "mastery_advantage",
       mode: "worked_example",
       occurredAt: new Date(submission.submittedAt).toISOString(),
       idempotencyKey: `precalc:topic-1-5-polynomial-inequality:teacher-led:submission:${String(args.submissionId)}`,

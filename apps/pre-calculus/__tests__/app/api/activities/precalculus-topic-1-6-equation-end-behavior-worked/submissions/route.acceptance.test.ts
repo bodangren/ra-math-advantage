@@ -69,9 +69,9 @@ const EXPOSURE_NEW = {
   delivery: "new",
   decision: {
     idempotency: "new",
-    exposureState: "introduced",
+    exposureState: "awaiting_teacher_exposure",
     eligible: false,
-    reason: "teacher_led",
+    reason: "awaiting_teacher_exposure",
     masteryBearing: false,
   },
 } as const;
@@ -82,9 +82,9 @@ const EXPOSURE_REPLAY = {
   delivery: "replay",
   decision: {
     idempotency: "replay",
-    exposureState: "introduced",
+    exposureState: "awaiting_teacher_exposure",
     eligible: false,
-    reason: "teacher_led",
+    reason: "awaiting_teacher_exposure",
     masteryBearing: false,
   },
 } as const;
@@ -135,6 +135,8 @@ async function expectSafeError(response: Response, status: number): Promise<void
   expect(text).not.toContain("expectedAnswer");
   expect(text).not.toContain("answerKey");
   expect(text).not.toContain("teacher_led");
+  expect(text).not.toContain("awaiting_teacher_exposure");
+  expect(text).not.toContain("ungraded_evidence");
   expect(text).not.toContain("masteryApplied");
   expect(text).not.toContain("introduced");
 }
@@ -537,10 +539,10 @@ describe("POST /api/activities/precalculus-topic-1-6-equation-end-behavior-worke
       },
     ],
     [
-      "awaiting exposure state",
+      "introduced state with a pending decision",
       {
         ...EXPOSURE_NEW,
-        decision: { ...EXPOSURE_NEW.decision, exposureState: "awaiting_teacher_exposure" },
+        decision: { ...EXPOSURE_NEW.decision, exposureState: "introduced" },
       },
     ],
     [

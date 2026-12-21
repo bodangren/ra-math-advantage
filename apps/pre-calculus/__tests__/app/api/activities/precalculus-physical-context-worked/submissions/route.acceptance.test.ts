@@ -53,9 +53,9 @@ const TEACHER_EVIDENCE_NEW = {
   delivery: "new",
   decision: {
     idempotency: "new",
-    exposureState: "introduced",
+    exposureState: "awaiting_teacher_exposure",
     eligible: false,
-    reason: "teacher_led",
+    reason: "awaiting_teacher_exposure",
     masteryBearing: false,
   },
 };
@@ -67,9 +67,9 @@ const TEACHER_EVIDENCE_REPLAY = {
   delivery: "replay",
   decision: {
     idempotency: "replay",
-    exposureState: "introduced",
+    exposureState: "awaiting_teacher_exposure",
     eligible: false,
-    reason: "teacher_led",
+    reason: "awaiting_teacher_exposure",
     masteryBearing: false,
   },
 };

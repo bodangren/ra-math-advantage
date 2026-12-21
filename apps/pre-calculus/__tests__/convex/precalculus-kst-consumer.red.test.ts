@@ -15,6 +15,12 @@ import {
   getPrecalculusTopic13RatePatternClassificationKnowledgeStateHandler,
   getTopic14PolynomialDegreeLeadingCoefficientKnowledgeStateHandler,
   getPrecalculusTopic14PolynomialExtremaKnowledgeStateHandler,
+  getPrecalculusTopic14RateSignAndTrendKnowledgeStateHandler,
+  getPrecalculusTopic14PolynomialEndBehaviorKnowledgeStateHandler,
+  getPrecalculusTopic15RealZerosAndMultiplicitiesKnowledgeStateHandler,
+  getPrecalculusTopic15LeastPolynomialDegreeKnowledgeStateHandler,
+  getPrecalculusTopic15PolynomialInequalityKnowledgeStateHandler,
+  getPrecalculusTopic16PolynomialEquationEndBehaviorKnowledgeStateHandler,
 } from "@/convex/learningEvidence";
 import {
   PRECALCULUS_PHYSICAL_CONTEXT_GUIDED_ACTIVITY_ID,
@@ -62,6 +68,12 @@ import {
   PRECALCULUS_TOPIC_14_POLYNOMIAL_EXTREMA_INDEPENDENT_ACTIVITY_ID,
   PRECALCULUS_TOPIC_14_POLYNOMIAL_EXTREMA_NODE_ID,
   PRECALCULUS_TOPIC_14_POLYNOMIAL_EXTREMA_WORKED_ACTIVITY_ID,
+  PRECALCULUS_TOPIC_14_RATE_SIGN_AND_TREND_NODE_ID,
+  PRECALCULUS_TOPIC_14_POLYNOMIAL_END_BEHAVIOR_NODE_ID,
+  PRECALCULUS_TOPIC_15_REAL_ZEROS_AND_MULTIPLICITIES_NODE_ID,
+  PRECALCULUS_TOPIC_15_LEAST_POLYNOMIAL_DEGREE_NODE_ID,
+  PRECALCULUS_TOPIC_15_POLYNOMIAL_INEQUALITY_NODE_ID,
+  PRECALCULUS_TOPIC_16_POLYNOMIAL_EQUATION_END_BEHAVIOR_NODE_ID,
 } from "@/lib/learning-evidence/precalc-pilot";
 
 const LEARNER_ID = "profiles:precalc-kst-consumer-learner" as Id<"profiles">;
@@ -374,7 +386,7 @@ describe("getPrecalculusPilotKnowledgeState", () => {
     expect(harness.writes).toEqual([]);
   });
 
-  it("accepts both physical practice variants and ignores interval and unrelated physical variants", async () => {
+  it("counts only Independent physical work and ignores interval and unrelated physical variants", async () => {
     const harness = createQueryHarness([
       makeReviewedPilotCard(),
       {
@@ -405,7 +417,7 @@ describe("getPrecalculusPilotKnowledgeState", () => {
     ).resolves.toStrictEqual({
       nodeId: PRECALCULUS_PHYSICAL_CONTEXT_NODE_ID,
       title: PHYSICAL_TITLE,
-      status: "mastered",
+      status: "in_progress",
       readiness: "ready",
     });
 
@@ -421,7 +433,7 @@ describe("getPrecalculusPilotKnowledgeState", () => {
     [
       "foreign objective",
       [
-        makeTopic12Card(PRECALCULUS_TOPIC_12_GUIDED_ACTIVITY_ID, {
+        makeTopic12Card(PRECALCULUS_TOPIC_12_INDEPENDENT_ACTIVITY_ID, {
           objectiveId: PRECALCULUS_PILOT_NODE_ID,
         }),
       ],
@@ -429,7 +441,7 @@ describe("getPrecalculusPilotKnowledgeState", () => {
     [
       "foreign learner",
       [
-        makeTopic12Card(PRECALCULUS_TOPIC_12_GUIDED_ACTIVITY_ID, {
+        makeTopic12Card(PRECALCULUS_TOPIC_12_INDEPENDENT_ACTIVITY_ID, {
           studentId: "profiles:another-learner",
         }),
       ],
@@ -454,7 +466,7 @@ describe("getPrecalculusPilotKnowledgeState", () => {
     expect(harness.writes).toEqual([]);
   });
 
-  it("accepts both Topic 1.2 practice variants, ignores other families, and is replay-stable", async () => {
+  it("counts only Independent Topic 1.2 work, ignores other families, and is replay-stable", async () => {
     const harness = createQueryHarness([
       makeTopic12Card(PRECALCULUS_TOPIC_12_GUIDED_ACTIVITY_ID),
       makeTopic12Card(PRECALCULUS_TOPIC_12_INDEPENDENT_ACTIVITY_ID, {
@@ -480,7 +492,7 @@ describe("getPrecalculusPilotKnowledgeState", () => {
     expect(first).toStrictEqual({
       nodeId: PRECALCULUS_TOPIC_12_NODE_ID,
       title: TOPIC_12_TITLE,
-      status: "mastered",
+      status: "in_progress",
       readiness: "ready",
     });
     expect(replay).toStrictEqual(first);
@@ -519,7 +531,7 @@ describe("getPrecalculusPilotKnowledgeState", () => {
     [
       "foreign objective",
       [
-        makeGraphAverageRateCard(PRECALCULUS_TOPIC_12_GRAPH_AVERAGE_RATE_GUIDED_ACTIVITY_ID, {
+        makeGraphAverageRateCard(PRECALCULUS_TOPIC_12_GRAPH_AVERAGE_RATE_INDEPENDENT_ACTIVITY_ID, {
           objectiveId: PRECALCULUS_TOPIC_12_NODE_ID,
         }),
       ],
@@ -527,7 +539,7 @@ describe("getPrecalculusPilotKnowledgeState", () => {
     [
       "foreign learner",
       [
-        makeGraphAverageRateCard(PRECALCULUS_TOPIC_12_GRAPH_AVERAGE_RATE_GUIDED_ACTIVITY_ID, {
+        makeGraphAverageRateCard(PRECALCULUS_TOPIC_12_GRAPH_AVERAGE_RATE_INDEPENDENT_ACTIVITY_ID, {
           studentId: "profiles:another-learner",
         }),
       ],
@@ -558,7 +570,7 @@ describe("getPrecalculusPilotKnowledgeState", () => {
     expect(harness.writes).toEqual([]);
   });
 
-  it("accepts both graph practice variants, ignores other cards, and is replay-stable", async () => {
+  it("counts only Independent graph work, ignores other cards, and is replay-stable", async () => {
     const harness = createQueryHarness([
       makeReviewedPilotCard(),
       makeGraphAverageRateCard(PRECALCULUS_TOPIC_12_GRAPH_AVERAGE_RATE_GUIDED_ACTIVITY_ID),
@@ -591,7 +603,7 @@ describe("getPrecalculusPilotKnowledgeState", () => {
     expect(first).toStrictEqual({
       nodeId: PRECALCULUS_TOPIC_12_GRAPH_AVERAGE_RATE_NODE_ID,
       title: GRAPH_AVERAGE_RATE_TITLE,
-      status: "mastered",
+      status: "in_progress",
       readiness: "ready",
     });
     expect(replay).toStrictEqual(first);
@@ -649,17 +661,23 @@ describe("getPrecalculusPilotKnowledgeState", () => {
     [
       "foreign objective",
       [
-        makePointwiseLeastRateCard(PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_GUIDED_ACTIVITY_ID, {
-          objectiveId: PRECALCULUS_TOPIC_12_NODE_ID,
-        }),
+        makePointwiseLeastRateCard(
+          PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_INDEPENDENT_ACTIVITY_ID,
+          {
+            objectiveId: PRECALCULUS_TOPIC_12_NODE_ID,
+          },
+        ),
       ],
     ],
     [
       "foreign learner",
       [
-        makePointwiseLeastRateCard(PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_GUIDED_ACTIVITY_ID, {
-          studentId: "profiles:another-learner",
-        }),
+        makePointwiseLeastRateCard(
+          PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_INDEPENDENT_ACTIVITY_ID,
+          {
+            studentId: "profiles:another-learner",
+          },
+        ),
       ],
     ],
   ] as const)("returns pointwise least-rate as not started for %s", async (_label, cards) => {
@@ -688,7 +706,7 @@ describe("getPrecalculusPilotKnowledgeState", () => {
     expect(harness.writes).toEqual([]);
   });
 
-  it("accepts both pointwise Guided and Independent cards, ignores other cards, and is replay-stable", async () => {
+  it("counts only Independent pointwise work, ignores other cards, and is replay-stable", async () => {
     const harness = createQueryHarness([
       makeReviewedPilotCard(),
       makePointwiseLeastRateCard(PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_GUIDED_ACTIVITY_ID),
@@ -721,7 +739,7 @@ describe("getPrecalculusPilotKnowledgeState", () => {
     expect(first).toStrictEqual({
       nodeId: PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_NODE_ID,
       title: "Identify the least pointwise rate of change from graphs",
-      status: "mastered",
+      status: "in_progress",
       readiness: "ready",
     });
     expect(replay).toStrictEqual(first);
@@ -775,7 +793,7 @@ describe("getPrecalculusPilotKnowledgeState", () => {
       "foreign objective",
       [
         makePointwiseRateOrderingCard(
-          PRECALCULUS_TOPIC_12_POINTWISE_RATE_ORDERING_GUIDED_ACTIVITY_ID,
+          PRECALCULUS_TOPIC_12_POINTWISE_RATE_ORDERING_INDEPENDENT_ACTIVITY_ID,
           {
             objectiveId: PRECALCULUS_TOPIC_12_NODE_ID,
           },
@@ -786,7 +804,7 @@ describe("getPrecalculusPilotKnowledgeState", () => {
       "foreign learner",
       [
         makePointwiseRateOrderingCard(
-          PRECALCULUS_TOPIC_12_POINTWISE_RATE_ORDERING_GUIDED_ACTIVITY_ID,
+          PRECALCULUS_TOPIC_12_POINTWISE_RATE_ORDERING_INDEPENDENT_ACTIVITY_ID,
           {
             studentId: "profiles:another-learner",
           },
@@ -819,7 +837,7 @@ describe("getPrecalculusPilotKnowledgeState", () => {
     expect(harness.writes).toEqual([]);
   });
 
-  it("accepts both pointwise ordering practice cards, ignores other cards, and is replay-stable", async () => {
+  it("counts only Independent pointwise ordering work, ignores other cards, and is replay-stable", async () => {
     const harness = createQueryHarness([
       makeReviewedPilotCard(),
       makePointwiseRateOrderingCard(
@@ -866,7 +884,7 @@ describe("getPrecalculusPilotKnowledgeState", () => {
     expect(first).toStrictEqual({
       nodeId: PRECALCULUS_TOPIC_12_POINTWISE_COMPARISON_NODE_ID,
       title: "Compare pointwise rates of change from graphs",
-      status: "mastered",
+      status: "in_progress",
       readiness: "ready",
     });
     expect(replay).toStrictEqual(first);
@@ -933,7 +951,7 @@ describe("getPrecalculusPilotKnowledgeState", () => {
     expect(harness.writes).toEqual([]);
   });
 
-  it("returns in progress for one exact Example 4 practice family", async () => {
+  it("ignores the Guided Example 4 family", async () => {
     const harness = createQueryHarness([
       makeNegativeRateContextCard(PRECALCULUS_TOPIC_12_NEGATIVE_RATE_CONTEXT_GUIDED_ACTIVITY_ID),
     ]);
@@ -946,7 +964,7 @@ describe("getPrecalculusPilotKnowledgeState", () => {
     ).resolves.toStrictEqual({
       nodeId: PRECALCULUS_TOPIC_12_NEGATIVE_RATE_CONTEXT_NODE_ID,
       title: NEGATIVE_RATE_CONTEXT_TITLE,
-      status: "in_progress",
+      status: "not_started",
       readiness: "ready",
     });
 
@@ -960,7 +978,7 @@ describe("getPrecalculusPilotKnowledgeState", () => {
     expect(harness.writes).toEqual([]);
   });
 
-  it("uses the query time for live retention on aged exact Example 4 cards", async () => {
+  it("keeps aged Example 4 work in progress with only one Independent family", async () => {
     const oldReview = "2025-08-21T12:00:00.000Z";
     const harness = createQueryHarness([
       makeNegativeRateContextCard(PRECALCULUS_TOPIC_12_NEGATIVE_RATE_CONTEXT_GUIDED_ACTIVITY_ID, {
@@ -994,7 +1012,7 @@ describe("getPrecalculusPilotKnowledgeState", () => {
     expect(harness.writes).toEqual([]);
   });
 
-  it("returns mastered for both exact fresh Example 4 practice families and is replay-stable", async () => {
+  it("counts only the Independent family with fresh Guided history and is replay-stable", async () => {
     const harness = createQueryHarness([
       makeNegativeRateContextCard(PRECALCULUS_TOPIC_12_NEGATIVE_RATE_CONTEXT_GUIDED_ACTIVITY_ID),
       makeNegativeRateContextCard(
@@ -1029,7 +1047,7 @@ describe("getPrecalculusPilotKnowledgeState", () => {
     expect(first).toStrictEqual({
       nodeId: PRECALCULUS_TOPIC_12_NEGATIVE_RATE_CONTEXT_NODE_ID,
       title: NEGATIVE_RATE_CONTEXT_TITLE,
-      status: "mastered",
+      status: "in_progress",
       readiness: "ready",
     });
     expect(replay).toStrictEqual(first);
@@ -1080,7 +1098,7 @@ describe("getPrecalculusTopic12QuadraticNegativeRateIntervalKnowledgeState", () 
       "foreign learner",
       [
         makeQuadraticNegativeRateIntervalCard(
-          PRECALCULUS_TOPIC_12_QUADRATIC_NEGATIVE_RATE_INTERVAL_GUIDED_ACTIVITY_ID,
+          PRECALCULUS_TOPIC_12_QUADRATIC_NEGATIVE_RATE_INTERVAL_INDEPENDENT_ACTIVITY_ID,
           {
             studentId: "profiles:another-learner",
           },
@@ -1113,7 +1131,7 @@ describe("getPrecalculusTopic12QuadraticNegativeRateIntervalKnowledgeState", () 
     expect(harness.writes).toEqual([]);
   });
 
-  it("returns in progress for one exact Example 5 practice family", async () => {
+  it("ignores the Guided Example 5 family", async () => {
     const harness = createQueryHarness([
       makeQuadraticNegativeRateIntervalCard(
         PRECALCULUS_TOPIC_12_QUADRATIC_NEGATIVE_RATE_INTERVAL_GUIDED_ACTIVITY_ID,
@@ -1128,7 +1146,7 @@ describe("getPrecalculusTopic12QuadraticNegativeRateIntervalKnowledgeState", () 
     ).resolves.toStrictEqual({
       nodeId: PRECALCULUS_TOPIC_12_QUADRATIC_NEGATIVE_RATE_INTERVAL_NODE_ID,
       title: QUADRATIC_NEGATIVE_RATE_INTERVAL_TITLE,
-      status: "in_progress",
+      status: "not_started",
       readiness: "ready",
     });
     expect(harness.queryConditions).toEqual([
@@ -1140,7 +1158,7 @@ describe("getPrecalculusTopic12QuadraticNegativeRateIntervalKnowledgeState", () 
     expect(harness.writes).toEqual([]);
   });
 
-  it("returns mastered for both exact fresh Example 5 practice families and is replay-stable", async () => {
+  it("counts only the Independent family with fresh Guided history and is replay-stable", async () => {
     const harness = createQueryHarness([
       makeQuadraticNegativeRateIntervalCard(
         PRECALCULUS_TOPIC_12_QUADRATIC_NEGATIVE_RATE_INTERVAL_GUIDED_ACTIVITY_ID,
@@ -1183,7 +1201,7 @@ describe("getPrecalculusTopic12QuadraticNegativeRateIntervalKnowledgeState", () 
     expect(first).toStrictEqual({
       nodeId: PRECALCULUS_TOPIC_12_QUADRATIC_NEGATIVE_RATE_INTERVAL_NODE_ID,
       title: QUADRATIC_NEGATIVE_RATE_INTERVAL_TITLE,
-      status: "mastered",
+      status: "in_progress",
       readiness: "ready",
     });
     expect(replay).toStrictEqual(first);
@@ -1206,7 +1224,7 @@ describe("getPrecalculusTopic12QuadraticNegativeRateIntervalKnowledgeState", () 
     expect(harness.writes).toEqual([]);
   });
 
-  it("uses query time for live retention on aged Example 5 cards", async () => {
+  it("keeps aged Example 5 work in progress with only one Independent family", async () => {
     const oldReview = "2025-08-21T12:00:00.000Z";
     const harness = createQueryHarness([
       makeQuadraticNegativeRateIntervalCard(
@@ -1242,7 +1260,7 @@ describe("getPrecalculusTopic12QuadraticNegativeRateIntervalKnowledgeState", () 
     expect(harness.writes).toEqual([]);
   });
 
-  it("uses stored elapsed days when lastReview is invalid", async () => {
+  it("keeps one Independent family in progress when lastReview is invalid", async () => {
     const harness = createQueryHarness([
       makeQuadraticNegativeRateIntervalCard(
         PRECALCULUS_TOPIC_12_QUADRATIC_NEGATIVE_RATE_INTERVAL_GUIDED_ACTIVITY_ID,
@@ -1269,7 +1287,7 @@ describe("getPrecalculusTopic12QuadraticNegativeRateIntervalKnowledgeState", () 
     ).resolves.toStrictEqual({
       nodeId: PRECALCULUS_TOPIC_12_QUADRATIC_NEGATIVE_RATE_INTERVAL_NODE_ID,
       title: QUADRATIC_NEGATIVE_RATE_INTERVAL_TITLE,
-      status: "mastered",
+      status: "in_progress",
       readiness: "ready",
     });
     expect(harness.writes).toEqual([]);
@@ -1303,7 +1321,7 @@ describe("getPrecalculusTopic13RatePatternClassificationKnowledgeState", () => {
       "foreign learner",
       [
         makeRatePatternClassificationCard(
-          PRECALCULUS_TOPIC_13_RATE_PATTERN_CLASSIFICATION_GUIDED_ACTIVITY_ID,
+          PRECALCULUS_TOPIC_13_RATE_PATTERN_CLASSIFICATION_INDEPENDENT_ACTIVITY_ID,
           {
             studentId: "profiles:another-learner",
           },
@@ -1339,7 +1357,7 @@ describe("getPrecalculusTopic13RatePatternClassificationKnowledgeState", () => {
   it.each([
     ["Guided", PRECALCULUS_TOPIC_13_RATE_PATTERN_CLASSIFICATION_GUIDED_ACTIVITY_ID],
     ["Independent", PRECALCULUS_TOPIC_13_RATE_PATTERN_CLASSIFICATION_INDEPENDENT_ACTIVITY_ID],
-  ] as const)("returns in progress for one exact %s family", async (_label, problemFamilyId) => {
+  ] as const)("checks progress from a single %s family", async (label, problemFamilyId) => {
     const harness = createQueryHarness([makeRatePatternClassificationCard(problemFamilyId)]);
 
     await expect(
@@ -1350,13 +1368,13 @@ describe("getPrecalculusTopic13RatePatternClassificationKnowledgeState", () => {
     ).resolves.toStrictEqual({
       nodeId: PRECALCULUS_TOPIC_13_RATE_PATTERN_CLASSIFICATION_NODE_ID,
       title: RATE_PATTERN_CLASSIFICATION_TITLE,
-      status: "in_progress",
+      status: label === "Guided" ? "not_started" : "in_progress",
       readiness: "ready",
     });
     expect(harness.writes).toEqual([]);
   });
 
-  it("returns mastered for both exact fresh families, ignores Worked and unrelated cards, and is replay-stable", async () => {
+  it("keeps one Independent family in progress across replays with Guided, Worked and unrelated cards", async () => {
     const harness = createQueryHarness([
       makeRatePatternClassificationCard(
         PRECALCULUS_TOPIC_13_RATE_PATTERN_CLASSIFICATION_GUIDED_ACTIVITY_ID,
@@ -1399,7 +1417,7 @@ describe("getPrecalculusTopic13RatePatternClassificationKnowledgeState", () => {
     expect(first).toStrictEqual({
       nodeId: PRECALCULUS_TOPIC_13_RATE_PATTERN_CLASSIFICATION_NODE_ID,
       title: RATE_PATTERN_CLASSIFICATION_TITLE,
-      status: "mastered",
+      status: "in_progress",
       readiness: "ready",
     });
     expect(replay).toStrictEqual(first);
@@ -1422,7 +1440,7 @@ describe("getPrecalculusTopic13RatePatternClassificationKnowledgeState", () => {
     expect(harness.writes).toEqual([]);
   });
 
-  it("uses query time for live retention on aged exact families", async () => {
+  it("keeps aged work in progress with only one Independent family", async () => {
     const oldReview = "2025-08-21T12:00:00.000Z";
     const harness = createQueryHarness([
       makeRatePatternClassificationCard(
@@ -1458,7 +1476,7 @@ describe("getPrecalculusTopic13RatePatternClassificationKnowledgeState", () => {
     expect(harness.writes).toEqual([]);
   });
 
-  it("uses stored elapsed days when lastReview is invalid", async () => {
+  it("keeps one Independent family in progress when lastReview is invalid", async () => {
     const harness = createQueryHarness([
       makeRatePatternClassificationCard(
         PRECALCULUS_TOPIC_13_RATE_PATTERN_CLASSIFICATION_GUIDED_ACTIVITY_ID,
@@ -1485,7 +1503,7 @@ describe("getPrecalculusTopic13RatePatternClassificationKnowledgeState", () => {
     ).resolves.toStrictEqual({
       nodeId: PRECALCULUS_TOPIC_13_RATE_PATTERN_CLASSIFICATION_NODE_ID,
       title: RATE_PATTERN_CLASSIFICATION_TITLE,
-      status: "mastered",
+      status: "in_progress",
       readiness: "ready",
     });
     expect(harness.writes).toEqual([]);
@@ -1511,7 +1529,7 @@ describe("getPrecalculusTopic13ConcavityKnowledgeState", () => {
     [
       "foreign learner",
       [
-        makeConcavityCard(PRECALCULUS_TOPIC_13_CONCAVITY_GUIDED_ACTIVITY_ID, {
+        makeConcavityCard(PRECALCULUS_TOPIC_13_CONCAVITY_INDEPENDENT_ACTIVITY_ID, {
           studentId: "profiles:another-learner",
         }),
       ],
@@ -1545,7 +1563,7 @@ describe("getPrecalculusTopic13ConcavityKnowledgeState", () => {
   it.each([
     ["Guided", PRECALCULUS_TOPIC_13_CONCAVITY_GUIDED_ACTIVITY_ID],
     ["Independent", PRECALCULUS_TOPIC_13_CONCAVITY_INDEPENDENT_ACTIVITY_ID],
-  ] as const)("returns in progress for one exact %s family", async (_label, problemFamilyId) => {
+  ] as const)("checks progress from a single %s family", async (label, problemFamilyId) => {
     const harness = createQueryHarness([makeConcavityCard(problemFamilyId)]);
 
     await expect(
@@ -1556,13 +1574,13 @@ describe("getPrecalculusTopic13ConcavityKnowledgeState", () => {
     ).resolves.toStrictEqual({
       nodeId: PRECALCULUS_TOPIC_13_CONCAVITY_NODE_ID,
       title: CONCAVITY_TITLE,
-      status: "in_progress",
+      status: label === "Guided" ? "not_started" : "in_progress",
       readiness: "ready",
     });
     expect(harness.writes).toEqual([]);
   });
 
-  it("returns mastered for both exact fresh families, ignores Worked and unrelated cards, and is replay-stable", async () => {
+  it("keeps one Independent family in progress across replays with Guided, Worked and unrelated cards", async () => {
     const harness = createQueryHarness([
       makeConcavityCard(PRECALCULUS_TOPIC_13_CONCAVITY_GUIDED_ACTIVITY_ID),
       makeConcavityCard(PRECALCULUS_TOPIC_13_CONCAVITY_INDEPENDENT_ACTIVITY_ID, {
@@ -1588,7 +1606,7 @@ describe("getPrecalculusTopic13ConcavityKnowledgeState", () => {
     expect(first).toStrictEqual({
       nodeId: PRECALCULUS_TOPIC_13_CONCAVITY_NODE_ID,
       title: CONCAVITY_TITLE,
-      status: "mastered",
+      status: "in_progress",
       readiness: "ready",
     });
     expect(replay).toStrictEqual(first);
@@ -1611,7 +1629,7 @@ describe("getPrecalculusTopic13ConcavityKnowledgeState", () => {
     expect(harness.writes).toEqual([]);
   });
 
-  it("uses query time for live retention on aged exact families", async () => {
+  it("keeps aged work in progress with only one Independent family", async () => {
     const oldReview = "2025-08-21T12:00:00.000Z";
     const harness = createQueryHarness([
       makeConcavityCard(PRECALCULUS_TOPIC_13_CONCAVITY_GUIDED_ACTIVITY_ID, {
@@ -1641,7 +1659,7 @@ describe("getPrecalculusTopic13ConcavityKnowledgeState", () => {
     expect(harness.writes).toEqual([]);
   });
 
-  it("uses stored elapsed days when lastReview is invalid", async () => {
+  it("keeps one Independent family in progress when lastReview is invalid", async () => {
     const harness = createQueryHarness([
       makeConcavityCard(PRECALCULUS_TOPIC_13_CONCAVITY_GUIDED_ACTIVITY_ID, {
         elapsedDays: 0,
@@ -1662,7 +1680,7 @@ describe("getPrecalculusTopic13ConcavityKnowledgeState", () => {
     ).resolves.toStrictEqual({
       nodeId: PRECALCULUS_TOPIC_13_CONCAVITY_NODE_ID,
       title: CONCAVITY_TITLE,
-      status: "mastered",
+      status: "in_progress",
       readiness: "ready",
     });
     expect(harness.writes).toEqual([]);
@@ -1700,7 +1718,7 @@ describe("getTopic14PolynomialDegreeLeadingCoefficientKnowledgeState", () => {
       "foreign learner",
       [
         makePolynomialDegreeLeadingCoefficientCard(
-          PRECALCULUS_TOPIC_14_POLYNOMIAL_DEGREE_LEADING_COEFFICIENT_GUIDED_ACTIVITY_ID,
+          PRECALCULUS_TOPIC_14_POLYNOMIAL_DEGREE_LEADING_COEFFICIENT_INDEPENDENT_ACTIVITY_ID,
           {
             studentId: "profiles:another-learner",
           },
@@ -1739,7 +1757,7 @@ describe("getTopic14PolynomialDegreeLeadingCoefficientKnowledgeState", () => {
       "Independent",
       PRECALCULUS_TOPIC_14_POLYNOMIAL_DEGREE_LEADING_COEFFICIENT_INDEPENDENT_ACTIVITY_ID,
     ],
-  ] as const)("returns in progress for one exact %s family", async (_label, problemFamilyId) => {
+  ] as const)("checks progress from a single %s family", async (label, problemFamilyId) => {
     const harness = createQueryHarness([
       makePolynomialDegreeLeadingCoefficientCard(problemFamilyId),
     ]);
@@ -1755,14 +1773,14 @@ describe("getTopic14PolynomialDegreeLeadingCoefficientKnowledgeState", () => {
     expect(result).toStrictEqual({
       nodeId: PRECALCULUS_TOPIC_14_POLYNOMIAL_DEGREE_LEADING_COEFFICIENT_NODE_ID,
       title: POLYNOMIAL_DEGREE_LEADING_COEFFICIENT_TITLE,
-      status: "in_progress",
+      status: label === "Guided" ? "not_started" : "in_progress",
       readiness: "ready",
     });
     expect(Object.keys(result).sort()).toEqual(["nodeId", "readiness", "status", "title"]);
     expect(harness.writes).toEqual([]);
   });
 
-  it("returns mastered for both exact fresh families, ignores Worked and unrelated cards, and is replay-stable", async () => {
+  it("keeps one Independent family in progress across replays with Guided, Worked and unrelated cards", async () => {
     const harness = createQueryHarness([
       makePolynomialDegreeLeadingCoefficientCard(
         PRECALCULUS_TOPIC_14_POLYNOMIAL_DEGREE_LEADING_COEFFICIENT_GUIDED_ACTIVITY_ID,
@@ -1805,7 +1823,7 @@ describe("getTopic14PolynomialDegreeLeadingCoefficientKnowledgeState", () => {
     expect(first).toStrictEqual({
       nodeId: PRECALCULUS_TOPIC_14_POLYNOMIAL_DEGREE_LEADING_COEFFICIENT_NODE_ID,
       title: POLYNOMIAL_DEGREE_LEADING_COEFFICIENT_TITLE,
-      status: "mastered",
+      status: "in_progress",
       readiness: "ready",
     });
     expect(replay).toStrictEqual(first);
@@ -1828,7 +1846,7 @@ describe("getTopic14PolynomialDegreeLeadingCoefficientKnowledgeState", () => {
     expect(harness.writes).toEqual([]);
   });
 
-  it("uses query time for live retention on aged exact families", async () => {
+  it("keeps aged work in progress with only one Independent family", async () => {
     const oldReview = "2025-08-21T12:00:00.000Z";
     const harness = createQueryHarness([
       makePolynomialDegreeLeadingCoefficientCard(
@@ -1864,7 +1882,7 @@ describe("getTopic14PolynomialDegreeLeadingCoefficientKnowledgeState", () => {
     expect(harness.writes).toEqual([]);
   });
 
-  it("uses stored elapsed days when lastReview is invalid", async () => {
+  it("keeps one Independent family in progress when lastReview is invalid", async () => {
     const harness = createQueryHarness([
       makePolynomialDegreeLeadingCoefficientCard(
         PRECALCULUS_TOPIC_14_POLYNOMIAL_DEGREE_LEADING_COEFFICIENT_GUIDED_ACTIVITY_ID,
@@ -1891,7 +1909,7 @@ describe("getTopic14PolynomialDegreeLeadingCoefficientKnowledgeState", () => {
     ).resolves.toStrictEqual({
       nodeId: PRECALCULUS_TOPIC_14_POLYNOMIAL_DEGREE_LEADING_COEFFICIENT_NODE_ID,
       title: POLYNOMIAL_DEGREE_LEADING_COEFFICIENT_TITLE,
-      status: "mastered",
+      status: "in_progress",
       readiness: "ready",
     });
     expect(harness.writes).toEqual([]);
@@ -1932,7 +1950,7 @@ describe("getPrecalculusTopic14PolynomialExtremaKnowledgeState", () => {
     [
       "foreign learner",
       [
-        makePolynomialExtremaCard(PRECALCULUS_TOPIC_14_POLYNOMIAL_EXTREMA_GUIDED_ACTIVITY_ID, {
+        makePolynomialExtremaCard(PRECALCULUS_TOPIC_14_POLYNOMIAL_EXTREMA_INDEPENDENT_ACTIVITY_ID, {
           studentId: "profiles:another-learner",
         }),
       ],
@@ -1966,7 +1984,7 @@ describe("getPrecalculusTopic14PolynomialExtremaKnowledgeState", () => {
   it.each([
     ["Guided", PRECALCULUS_TOPIC_14_POLYNOMIAL_EXTREMA_GUIDED_ACTIVITY_ID],
     ["Independent", PRECALCULUS_TOPIC_14_POLYNOMIAL_EXTREMA_INDEPENDENT_ACTIVITY_ID],
-  ] as const)("returns in progress for one exact %s family", async (_label, problemFamilyId) => {
+  ] as const)("checks progress from a single %s family", async (label, problemFamilyId) => {
     const harness = createQueryHarness([makePolynomialExtremaCard(problemFamilyId)]);
 
     const result = await getPrecalculusTopic14PolynomialExtremaKnowledgeStateHandler(harness.ctx, {
@@ -1977,14 +1995,14 @@ describe("getPrecalculusTopic14PolynomialExtremaKnowledgeState", () => {
     expect(result).toStrictEqual({
       nodeId: PRECALCULUS_TOPIC_14_POLYNOMIAL_EXTREMA_NODE_ID,
       title: POLYNOMIAL_EXTREMA_TITLE,
-      status: "in_progress",
+      status: label === "Guided" ? "not_started" : "in_progress",
       readiness: "ready",
     });
     expect(Object.keys(result).sort()).toEqual(["nodeId", "readiness", "status", "title"]);
     expect(harness.writes).toEqual([]);
   });
 
-  it("returns mastered for both exact fresh families, ignores Worked and unrelated cards, and is replay-stable", async () => {
+  it("keeps one Independent family in progress across replays with Guided, Worked and unrelated cards", async () => {
     const harness = createQueryHarness([
       makePolynomialExtremaCard(PRECALCULUS_TOPIC_14_POLYNOMIAL_EXTREMA_GUIDED_ACTIVITY_ID),
       makePolynomialExtremaCard(PRECALCULUS_TOPIC_14_POLYNOMIAL_EXTREMA_INDEPENDENT_ACTIVITY_ID, {
@@ -2013,7 +2031,7 @@ describe("getPrecalculusTopic14PolynomialExtremaKnowledgeState", () => {
     expect(first).toStrictEqual({
       nodeId: PRECALCULUS_TOPIC_14_POLYNOMIAL_EXTREMA_NODE_ID,
       title: POLYNOMIAL_EXTREMA_TITLE,
-      status: "mastered",
+      status: "in_progress",
       readiness: "ready",
     });
     expect(replay).toStrictEqual(first);
@@ -2036,7 +2054,7 @@ describe("getPrecalculusTopic14PolynomialExtremaKnowledgeState", () => {
     expect(harness.writes).toEqual([]);
   });
 
-  it("uses query time for live retention on aged exact families", async () => {
+  it("keeps aged work in progress with only one Independent family", async () => {
     const oldReview = "2025-08-21T12:00:00.000Z";
     const harness = createQueryHarness([
       makePolynomialExtremaCard(PRECALCULUS_TOPIC_14_POLYNOMIAL_EXTREMA_GUIDED_ACTIVITY_ID, {
@@ -2066,7 +2084,7 @@ describe("getPrecalculusTopic14PolynomialExtremaKnowledgeState", () => {
     expect(harness.writes).toEqual([]);
   });
 
-  it("uses stored elapsed days when lastReview is invalid", async () => {
+  it("keeps one Independent family in progress when lastReview is invalid", async () => {
     const harness = createQueryHarness([
       makePolynomialExtremaCard(PRECALCULUS_TOPIC_14_POLYNOMIAL_EXTREMA_GUIDED_ACTIVITY_ID, {
         elapsedDays: 0,
@@ -2087,31 +2105,104 @@ describe("getPrecalculusTopic14PolynomialExtremaKnowledgeState", () => {
     ).resolves.toStrictEqual({
       nodeId: PRECALCULUS_TOPIC_14_POLYNOMIAL_EXTREMA_NODE_ID,
       title: POLYNOMIAL_EXTREMA_TITLE,
-      status: "mastered",
+      status: "in_progress",
       readiness: "ready",
     });
     expect(harness.writes).toEqual([]);
   });
 });
 
-it("keeps repeated seed 2 reviews and duplicate card rows in one Independent family", async () => {
-  const cards = [
-    PILOT_VARIANT_KEY,
-    PILOT_INDEPENDENT_VARIANT_KEY,
-    PILOT_INDEPENDENT_VARIANT_KEY,
-  ].map((problemFamilyId, index) => ({
-    ...makeReviewedPilotCard(),
-    _id: `card-${index}`,
-    problemFamilyId,
-    stability: 30,
-    reps: 20,
-    elapsedDays: 0,
-  }));
-  const harness = createQueryHarness(cards);
-  for (const now of [NOW, NOW + 365 * 86400000]) {
-    await expect(
-      getPrecalculusPilotKnowledgeStateHandler(harness.ctx, { learnerId: LEARNER_ID, now }),
-    ).resolves.toMatchObject({ status: "in_progress" });
-  }
-  expect(harness.writes).toEqual([]);
-});
+it.each([
+  [PRECALCULUS_PILOT_NODE_ID, getPrecalculusPilotKnowledgeStateHandler],
+  [PRECALCULUS_PHYSICAL_CONTEXT_NODE_ID, getPrecalculusPhysicalContextKnowledgeStateHandler],
+  [PRECALCULUS_TOPIC_12_NODE_ID, getPrecalculusTopic12KnowledgeStateHandler],
+  [
+    PRECALCULUS_TOPIC_12_GRAPH_AVERAGE_RATE_NODE_ID,
+    getPrecalculusTopic12GraphAverageRateKnowledgeStateHandler,
+  ],
+  [
+    PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_NODE_ID,
+    getPrecalculusTopic12PointwiseLeastRateKnowledgeStateHandler,
+  ],
+  [
+    PRECALCULUS_TOPIC_12_POINTWISE_COMPARISON_NODE_ID,
+    getPrecalculusTopic12PointwiseRateOrderingKnowledgeStateHandler,
+  ],
+  [
+    PRECALCULUS_TOPIC_12_NEGATIVE_RATE_CONTEXT_NODE_ID,
+    getPrecalculusTopic12NegativeRateContextKnowledgeStateHandler,
+  ],
+  [
+    PRECALCULUS_TOPIC_12_QUADRATIC_NEGATIVE_RATE_INTERVAL_NODE_ID,
+    getPrecalculusTopic12QuadraticNegativeRateIntervalKnowledgeStateHandler,
+  ],
+  [
+    PRECALCULUS_TOPIC_13_RATE_PATTERN_CLASSIFICATION_NODE_ID,
+    getPrecalculusTopic13RatePatternClassificationKnowledgeStateHandler,
+  ],
+  [PRECALCULUS_TOPIC_13_CONCAVITY_NODE_ID, getPrecalculusTopic13ConcavityKnowledgeStateHandler],
+  [
+    PRECALCULUS_TOPIC_14_POLYNOMIAL_DEGREE_LEADING_COEFFICIENT_NODE_ID,
+    getTopic14PolynomialDegreeLeadingCoefficientKnowledgeStateHandler,
+  ],
+  [
+    PRECALCULUS_TOPIC_14_POLYNOMIAL_EXTREMA_NODE_ID,
+    getPrecalculusTopic14PolynomialExtremaKnowledgeStateHandler,
+  ],
+  [
+    PRECALCULUS_TOPIC_14_RATE_SIGN_AND_TREND_NODE_ID,
+    getPrecalculusTopic14RateSignAndTrendKnowledgeStateHandler,
+  ],
+  [
+    PRECALCULUS_TOPIC_14_POLYNOMIAL_END_BEHAVIOR_NODE_ID,
+    getPrecalculusTopic14PolynomialEndBehaviorKnowledgeStateHandler,
+  ],
+  [
+    PRECALCULUS_TOPIC_15_REAL_ZEROS_AND_MULTIPLICITIES_NODE_ID,
+    getPrecalculusTopic15RealZerosAndMultiplicitiesKnowledgeStateHandler,
+  ],
+  [
+    PRECALCULUS_TOPIC_15_LEAST_POLYNOMIAL_DEGREE_NODE_ID,
+    getPrecalculusTopic15LeastPolynomialDegreeKnowledgeStateHandler,
+  ],
+  [
+    PRECALCULUS_TOPIC_15_POLYNOMIAL_INEQUALITY_NODE_ID,
+    getPrecalculusTopic15PolynomialInequalityKnowledgeStateHandler,
+  ],
+  [
+    PRECALCULUS_TOPIC_16_POLYNOMIAL_EQUATION_END_BEHAVIOR_NODE_ID,
+    getPrecalculusTopic16PolynomialEquationEndBehaviorKnowledgeStateHandler,
+  ],
+] as const)(
+  "keeps repeated seed 2 reviews and duplicate card rows in one Independent family for %s",
+  async (nodeId, readState) => {
+    const guided = {
+      ...makeReviewedPilotCard(),
+      objectiveId: nodeId,
+      problemFamilyId: `${nodeId}.guided_practice`,
+      stability: 30,
+      reps: 20,
+    };
+    const independent = {
+      ...guided,
+      _id: "srs_cards:independent",
+      problemFamilyId: `${nodeId}.independent_practice`,
+    };
+    const duplicate = { ...independent, _id: "srs_cards:duplicate" };
+    for (const [cards, status] of [
+      [[guided], "not_started"],
+      [[independent], "in_progress"],
+      [[guided, independent], "in_progress"],
+      [[independent, duplicate], "in_progress"],
+      [[guided, independent, duplicate], "in_progress"],
+    ] as const) {
+      const harness = createQueryHarness(cards);
+      for (const now of [NOW, NOW + 365 * 86400000]) {
+        await expect(readState(harness.ctx, { learnerId: LEARNER_ID, now })).resolves.toMatchObject(
+          { nodeId, status },
+        );
+      }
+      expect(harness.writes).toEqual([]);
+    }
+  },
+);

@@ -48,9 +48,9 @@ const EVIDENCE_NEW = {
   delivery: "new",
   decision: {
     idempotency: "new",
-    exposureState: "introduced",
+    exposureState: "awaiting_teacher_exposure",
     eligible: false,
-    reason: "teacher_led",
+    reason: "awaiting_teacher_exposure",
     masteryBearing: false,
   },
 };
@@ -62,9 +62,9 @@ const EVIDENCE_REPLAY = {
   delivery: "replay",
   decision: {
     idempotency: "replay",
-    exposureState: "introduced",
+    exposureState: "awaiting_teacher_exposure",
     eligible: false,
-    reason: "teacher_led",
+    reason: "awaiting_teacher_exposure",
     masteryBearing: false,
   },
 };
@@ -328,6 +328,29 @@ describe("POST /api/activities/precalculus-topic-1-5-least-polynomial-degree-wor
   });
 
   it.each([
+    [
+      "student acknowledgement treated as a classroom introduction",
+      {
+        ...EVIDENCE_NEW,
+        decision: { ...EVIDENCE_NEW.decision, exposureState: "introduced", reason: "teacher_led" },
+      },
+    ],
+    [
+      "replayed teacher introduction",
+      {
+        ...EVIDENCE_REPLAY,
+        decision: {
+          ...EVIDENCE_REPLAY.decision,
+          exposureState: "introduced",
+          reason: "teacher_led",
+        },
+      },
+    ],
+    [
+      "ungraded decision before introduction",
+      { ...EVIDENCE_NEW, decision: { ...EVIDENCE_NEW.decision, reason: "ungraded_evidence" } },
+    ],
+    ["new delivery without persistence", { ...EVIDENCE_NEW, persisted: false }],
     ["non-record exposure", null],
     ["extra outer field", { ...EVIDENCE_NEW, extra: true }],
     ["missing outer field", { ...EVIDENCE_NEW, persisted: undefined }],
@@ -343,7 +366,7 @@ describe("POST /api/activities/precalculus-topic-1-5-least-polynomial-degree-wor
       "wrong exposure state",
       {
         ...EVIDENCE_NEW,
-        decision: { ...EVIDENCE_NEW.decision, exposureState: "awaiting_teacher_exposure" },
+        decision: { ...EVIDENCE_NEW.decision, exposureState: "introduced" },
       },
     ],
     [
@@ -371,7 +394,10 @@ describe("POST /api/activities/precalculus-topic-1-5-least-polynomial-degree-wor
       "new delivery with replay decision",
       { ...EVIDENCE_NEW, decision: { ...EVIDENCE_NEW.decision, idempotency: "replay" } },
     ],
-    ["replay delivery with new decision", { ...EVIDENCE_REPLAY, delivery: "new" }],
+    [
+      "replay delivery with new decision",
+      { ...EVIDENCE_REPLAY, decision: { ...EVIDENCE_REPLAY.decision, idempotency: "new" } },
+    ],
     ["replay persisted true", { ...EVIDENCE_REPLAY, persisted: true }],
   ] as const)("rejects %s exposure result safely", async (_label, result) => {
     mocks.fetchInternalMutation
@@ -383,6 +409,26 @@ describe("POST /api/activities/precalculus-topic-1-5-least-polynomial-degree-wor
     await expect(response.text()).resolves.not.toContain("private");
     expect(mocks.fetchInternalMutation).toHaveBeenCalledTimes(2);
   });
+
+  it.each([EVIDENCE_NEW, EVIDENCE_REPLAY])(
+    "accepts $delivery ungraded work after an earlier teacher introduction",
+    async (evidence) => {
+      mocks.fetchInternalMutation
+        .mockReset()
+        .mockResolvedValueOnce(CREATE_RESULT)
+        .mockResolvedValueOnce({
+          ...evidence,
+          decision: {
+            ...evidence.decision,
+            exposureState: "introduced",
+            reason: "ungraded_evidence",
+          },
+        });
+      const response = await POST(makeRequest(makeEnvelope()));
+      expect(response.status).toBe(200);
+      await expect(response.json()).resolves.toStrictEqual(CREATE_RESULT);
+    },
+  );
 
   it("accepts a replay exposure result and returns only the create result", async () => {
     mocks.fetchInternalMutation

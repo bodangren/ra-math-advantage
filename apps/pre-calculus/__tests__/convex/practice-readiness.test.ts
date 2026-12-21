@@ -13,6 +13,7 @@ function context(
   reviewed: boolean,
   sourceId = prerequisite,
   families = ["guided_practice", "independent_practice"],
+  record: Record<string, unknown> = {},
 ) {
   return {
     db: {
@@ -23,7 +24,7 @@ function context(
             take: async () =>
               table === "learning_evidence"
                 ? introduced
-                  ? [{ origin: "teacher_led" }]
+                  ? [{ origin: "teacher_led", mode: "teaching", occurredAt: now, ...record }]
                   : []
                 : reviewed
                   ? families.map((mode) => ({
@@ -49,8 +50,23 @@ it("requires teacher introduction", async () =>
   ));
 it("blocks a reviewed prerequisite until it is proficient", async () =>
   expect(await getPracticeReadiness(context(true, false), learnerId, target, now)).toBe("blocked"));
-it("is ready after introduction and prerequisite mastery", async () =>
-  expect(await getPracticeReadiness(context(true, true), learnerId, target, now)).toBe("ready"));
+it("requires two Independent families even after strong Guided practice", async () =>
+  expect(await getPracticeReadiness(context(true, true), learnerId, target, now)).toBe("blocked"));
+it("accepts a teacher introduction on a skill with no prior requirements", async () =>
+  expect(
+    await getPracticeReadiness(context(true, false), learnerId, PRECALCULUS_PILOT_NODE_ID, now),
+  ).toBe("ready"));
+it.each([
+  { mode: "worked_example" },
+  { mode: "independent_practice" },
+  { occurredAt: now + 1 },
+  { gradedEvidence: { score: 1, maxScore: 1 } },
+])("rejects a false teacher introduction %j", async (record) => {
+  const ctx = context(true, false, prerequisite, [], record);
+  expect(await getPracticeReadiness(ctx, learnerId, PRECALCULUS_PILOT_NODE_ID, now)).toBe(
+    "awaiting_teacher_exposure",
+  );
+});
 
 it("keeps the reviewed extrema prerequisite blocked with old Guided work and one Independent family", async () => {
   const extrema = "math.precalc.skill.1.4.identify-relative-and-absolute-extrema-from-graphs";
@@ -71,5 +87,5 @@ it("keeps Topic 1.5 degree scores separate from evidence for conjugate zeros", a
   await expect(
     readiness(context(true, true, conjugates, ["independent_practice", "independent_practice"])),
   ).resolves.toBe("blocked");
-  await expect(readiness(context(true, true, conjugates))).resolves.toBe("ready");
+  await expect(readiness(context(true, true, conjugates))).resolves.toBe("blocked");
 });

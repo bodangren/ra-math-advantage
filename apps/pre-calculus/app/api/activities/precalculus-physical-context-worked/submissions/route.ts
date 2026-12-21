@@ -1,6 +1,7 @@
 import { requireStudentRequestClaims } from "@/lib/auth/server";
 import { fetchInternalMutation, internal } from "@/lib/convex/server";
 import { PRECALCULUS_PHYSICAL_CONTEXT_WORKED_ACTIVITY_ID } from "@/lib/learning-evidence/precalc-pilot";
+import { workedReceipt } from "@/lib/practice/worked-receipt";
 
 type StudentClaims = {
   sub: string;
@@ -11,20 +12,6 @@ type PhysicalContextWorkedSubmissionResult = {
   submissionId: string;
   attemptOrdinal: number;
   submittedAt: string;
-};
-
-type TeacherLedEvidenceResult = {
-  persisted: boolean;
-  masteryApplied: false;
-  kstApplied: false;
-  delivery: "new" | "replay";
-  decision: {
-    idempotency: "new" | "replay";
-    exposureState: "introduced";
-    eligible: false;
-    reason: "teacher_led";
-    masteryBearing: false;
-  };
 };
 
 function jsonResponse(body: unknown, status: number): Response {
@@ -67,37 +54,6 @@ function validateSubmissionResult(value: unknown): PhysicalContextWorkedSubmissi
     throw new Error("Invalid server physical-context Worked submission result");
   }
   return value as unknown as PhysicalContextWorkedSubmissionResult;
-}
-
-function validateTeacherLedEvidenceResult(value: unknown): TeacherLedEvidenceResult {
-  if (!isRecord(value)) {
-    throw new Error("Invalid server physical-context Worked evidence result");
-  }
-  if (
-    Object.keys(value).sort().join("|") !== "decision|delivery|kstApplied|masteryApplied|persisted"
-  ) {
-    throw new Error("Invalid server physical-context Worked evidence result");
-  }
-  const decision = value.decision;
-  if (
-    typeof value.persisted !== "boolean" ||
-    value.masteryApplied !== false ||
-    value.kstApplied !== false ||
-    (value.delivery !== "new" && value.delivery !== "replay") ||
-    !isRecord(decision) ||
-    Object.keys(decision).sort().join("|") !==
-      "eligible|exposureState|idempotency|masteryBearing|reason" ||
-    (decision.idempotency !== "new" && decision.idempotency !== "replay") ||
-    decision.exposureState !== "introduced" ||
-    decision.eligible !== false ||
-    decision.reason !== "teacher_led" ||
-    decision.masteryBearing !== false ||
-    value.delivery !== decision.idempotency ||
-    value.persisted !== (value.delivery === "new")
-  ) {
-    throw new Error("Invalid server physical-context Worked evidence result");
-  }
-  return value as unknown as TeacherLedEvidenceResult;
 }
 
 export async function POST(request: Request): Promise<Response> {
@@ -143,7 +99,7 @@ export async function POST(request: Request): Promise<Response> {
         },
       }),
     );
-    validateTeacherLedEvidenceResult(
+    workedReceipt.parse(
       await fetchInternalMutation(internal.learningEvidence.submitPhysicalContextWorkedSubmission, {
         learnerId: claimsOrResponse.sub,
         submissionId: submission.submissionId,

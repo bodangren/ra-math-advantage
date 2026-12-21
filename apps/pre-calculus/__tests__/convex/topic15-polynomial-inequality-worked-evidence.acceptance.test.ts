@@ -257,7 +257,7 @@ function expectNoAuthority(row: Row): void {
 }
 
 describe("Topic 1.5 polynomial inequality Worked evidence", () => {
-  it("converts the C17 seed-0 source review into one exact ungraded teacher exposure", async () => {
+  it("converts the C17 seed-0 source review into one exact ungraded student review", async () => {
     const harness = await createStoredSubmission();
     const stored = harness.rows.activity_submissions[0]!;
     const storedData = stored.submissionData as SubmissionData;
@@ -333,9 +333,9 @@ describe("Topic 1.5 polynomial inequality Worked evidence", () => {
       delivery: "new",
       decision: {
         idempotency: "new",
-        exposureState: "introduced",
+        exposureState: "awaiting_teacher_exposure",
         eligible: false,
-        reason: "teacher_led",
+        reason: "awaiting_teacher_exposure",
         masteryBearing: false,
       },
     });
@@ -346,7 +346,7 @@ describe("Topic 1.5 polynomial inequality Worked evidence", () => {
         nodeId: PRECALCULUS_TOPIC_15_POLYNOMIAL_INEQUALITY_NODE_ID,
         activityId: WORKED_ID,
         attemptOrdinal: 1,
-        origin: "teacher_led",
+        origin: "mastery_advantage",
         mode: "worked_example",
         occurredAt: SERVER_NOW,
         gradedEvidence: undefined,
@@ -372,9 +372,9 @@ describe("Topic 1.5 polynomial inequality Worked evidence", () => {
       delivery: "replay",
       decision: {
         idempotency: "replay",
-        exposureState: "introduced",
+        exposureState: "awaiting_teacher_exposure",
         eligible: false,
-        reason: "teacher_led",
+        reason: "awaiting_teacher_exposure",
         masteryBearing: false,
       },
     });

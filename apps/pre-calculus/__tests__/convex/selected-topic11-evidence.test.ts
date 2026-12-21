@@ -66,7 +66,7 @@ function teacherEvidence(time = "2026-09-07T23:00:00.000Z") {
     activityId: "topic11-worked-source",
     attemptOrdinal: 1,
     origin: "teacher_led" as const,
-    mode: "worked_example" as const,
+    mode: "teaching" as const,
     occurredAt: time,
     idempotencyKey: `teacher:${time}`,
   };

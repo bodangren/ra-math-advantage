@@ -64,9 +64,9 @@ const EVIDENCE_NEW = {
   delivery: "new",
   decision: {
     idempotency: "new",
-    exposureState: "introduced",
+    exposureState: "awaiting_teacher_exposure",
     eligible: false,
-    reason: "teacher_led",
+    reason: "awaiting_teacher_exposure",
     masteryBearing: false,
   },
 };
@@ -447,7 +447,7 @@ describe("POST /api/activities/precalculus-topic-1-5-real-zeros-and-multipliciti
       "wrong exposure",
       {
         ...EVIDENCE_NEW,
-        decision: { ...EVIDENCE_NEW.decision, exposureState: "awaiting_teacher_exposure" },
+        decision: { ...EVIDENCE_NEW.decision, exposureState: "introduced" },
       },
     ],
     [

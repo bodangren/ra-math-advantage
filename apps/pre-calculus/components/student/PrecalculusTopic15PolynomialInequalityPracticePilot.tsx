@@ -1,6 +1,10 @@
 "use client";
 import { OptionalPracticeLink } from "./OptionalPracticeLink";
-import { parseEvidenceResponse, postPracticeJson } from "@/lib/practice/submission-client";
+import {
+  canReviewScore,
+  parseEvidenceResponse,
+  postPracticeJson,
+} from "@/lib/practice/submission-client";
 
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -124,7 +128,7 @@ export function PrecalculusTopic15PolynomialInequalityPracticePilot({
   const [attemptKey, setAttemptKey] = useState(0);
   const router = useRouter();
   const [status, setStatus] = useState<PracticeStatus>("idle");
-  const [evidenceSaved, setEvidenceSaved] = useState(false);
+  const [showReview, setShowReview] = useState(false);
   const [serverScore, setServerScore] = useState<{ score: number; maxScore: 3 } | null>(null);
   const [serverFeedback, setServerFeedback] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
@@ -148,7 +152,7 @@ export function PrecalculusTopic15PolynomialInequalityPracticePilot({
     } else {
       setFeedback("Your practice was saved.");
     }
-    setEvidenceSaved(evidence.persisted && evidence.decision.exposureState === "introduced");
+    setShowReview(canReviewScore(evidence));
     setStatus("saved");
     router.refresh();
   }
@@ -241,7 +245,7 @@ export function PrecalculusTopic15PolynomialInequalityPracticePilot({
         topic="1.5"
         index={2}
         blocked={status === "idle" && knowledgeState?.readiness === "blocked"}
-        savedScore={status === "saved" && evidenceSaved ? serverScore : null}
+        savedScore={status === "saved" && showReview ? serverScore : null}
       />
       {status === "error" && (
         <div className="mt-4 grid gap-3" role="alert">
@@ -266,7 +270,7 @@ export function PrecalculusTopic15PolynomialInequalityPracticePilot({
             envelopeBodyRef.current = null;
             createKeyRef.current = null;
             submissionIdRef.current = null;
-            setEvidenceSaved(false);
+            setShowReview(false);
             setServerScore(null);
             setServerFeedback(null);
             setFeedback(null);

@@ -67,9 +67,9 @@ const EVIDENCE_NEW = {
   delivery: "new",
   decision: {
     idempotency: "new",
-    exposureState: "introduced",
+    exposureState: "awaiting_teacher_exposure",
     eligible: false,
-    reason: "teacher_led",
+    reason: "awaiting_teacher_exposure",
     masteryBearing: false,
   },
 };
@@ -210,7 +210,7 @@ describe("POST /api/activities/precalculus-topic-1-4-polynomial-degree-leading-c
     },
   );
 
-  it("accepts a replay teacher-led result and calls both mutations once", async () => {
+  it("accepts a replay Worked result and calls both mutations once", async () => {
     mocks.fetchInternalMutation
       .mockReset()
       .mockResolvedValueOnce(CREATE_RESULT)

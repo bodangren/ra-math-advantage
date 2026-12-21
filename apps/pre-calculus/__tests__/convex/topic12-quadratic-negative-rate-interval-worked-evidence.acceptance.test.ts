@@ -199,7 +199,7 @@ describe("Topic 1.2 quadratic negative-rate interval Worked evidence", () => {
     expectNoEffects(harness);
   });
 
-  it("consumes the real seed-0 D review as one exact-node ungraded exposure", async () => {
+  it("consumes the real seed-0 D review as one exact-node ungraded student review", async () => {
     const consumer = await loadConsumer();
     const harness = await createStoredSubmission();
     const stored = harness.rows.activity_submissions[0]!;
@@ -228,9 +228,9 @@ describe("Topic 1.2 quadratic negative-rate interval Worked evidence", () => {
       delivery: "new",
       decision: {
         idempotency: "new",
-        exposureState: "introduced",
+        exposureState: "awaiting_teacher_exposure",
         eligible: false,
-        reason: "teacher_led",
+        reason: "awaiting_teacher_exposure",
         masteryBearing: false,
       },
     });
@@ -241,7 +241,7 @@ describe("Topic 1.2 quadratic negative-rate interval Worked evidence", () => {
         nodeId: PRECALCULUS_TOPIC_12_QUADRATIC_NEGATIVE_RATE_INTERVAL_NODE_ID,
         activityId: PRECALCULUS_TOPIC_12_QUADRATIC_NEGATIVE_RATE_INTERVAL_WORKED_ACTIVITY_ID,
         attemptOrdinal: 1,
-        origin: "teacher_led",
+        origin: "mastery_advantage",
         mode: "worked_example",
         occurredAt: stored.submittedAt,
         idempotencyKey: `precalc:topic-1-2-quadratic-negative-rate-interval:teacher-led:submission:${harness.created.submissionId}`,
@@ -274,9 +274,9 @@ describe("Topic 1.2 quadratic negative-rate interval Worked evidence", () => {
       delivery: "replay",
       decision: {
         idempotency: "replay",
-        exposureState: "introduced",
+        exposureState: "awaiting_teacher_exposure",
         eligible: false,
-        reason: "teacher_led",
+        reason: "awaiting_teacher_exposure",
         masteryBearing: false,
       },
     });

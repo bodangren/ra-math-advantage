@@ -1,5 +1,5 @@
 "use client";
-import { parseEvidenceResponse } from "@/lib/practice/submission-client";
+import { canReviewScore, parseEvidenceResponse } from "@/lib/practice/submission-client";
 
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -129,7 +129,7 @@ export function PrecalculusTopic16EquationEndBehaviorPracticePilot({
   const submissionIdRef = useRef<string | null>(null);
   const evidenceBodyRef = useRef<string | null>(null);
   const [hasOpaqueSubmission, setHasOpaqueSubmission] = useState(false);
-  const [evidenceSaved, setEvidenceSaved] = useState(false);
+  const [showReview, setShowReview] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
   const inFlightRef = useRef(false);
 
@@ -151,7 +151,7 @@ export function PrecalculusTopic16EquationEndBehaviorPracticePilot({
           ? MASTERY_MESSAGE
           : SUCCESS_MESSAGE;
     setFeedback(message);
-    setEvidenceSaved(evidence.persisted && evidence.decision.exposureState === "introduced");
+    setShowReview(canReviewScore(evidence));
     setStatus("saved");
     router.refresh();
   }
@@ -247,7 +247,7 @@ export function PrecalculusTopic16EquationEndBehaviorPracticePilot({
         topic="1.6"
         index={0}
         blocked={status === "idle" && knowledgeState?.readiness === "blocked"}
-        savedScore={status === "saved" && evidenceSaved ? serverResult : null}
+        savedScore={status === "saved" && showReview ? serverResult : null}
       />
       {status === "error" && (
         <div className="mt-4 grid gap-3" role="alert">
@@ -275,7 +275,7 @@ export function PrecalculusTopic16EquationEndBehaviorPracticePilot({
             evidenceBodyRef.current = null;
             setServerResult(null);
             setHasOpaqueSubmission(false);
-            setEvidenceSaved(false);
+            setShowReview(false);
             setFeedback(null);
             setStatus("idle");
             setAttemptKey((key) => key + 1);

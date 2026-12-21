@@ -1025,7 +1025,7 @@ function createConvexHarness(
         activityId: PRECALCULUS_TOPIC_11_SOURCE_ACTIVITY_ID,
         attemptOrdinal: 1,
         origin: "teacher_led",
-        mode: "worked_example",
+        mode: "teaching",
         occurredAt: Date.parse("2026-08-19T09:00:00.000Z"),
         idempotencyKey: "precalc-production-flow-teacher-exposure",
         createdAt: 1,
@@ -1039,7 +1039,7 @@ function createConvexHarness(
               activityId: PRECALCULUS_PHYSICAL_CONTEXT_WORKED_ACTIVITY_ID,
               attemptOrdinal: 1,
               origin: "teacher_led",
-              mode: "worked_example",
+              mode: "teaching",
               occurredAt: Date.parse("2026-08-19T09:30:00.000Z"),
               idempotencyKey: "precalc-production-flow-physical-teacher-exposure",
               createdAt: 1,
@@ -1055,7 +1055,7 @@ function createConvexHarness(
               activityId: PRECALCULUS_TOPIC_12_WORKED_ACTIVITY_ID,
               attemptOrdinal: 1,
               origin: "teacher_led",
-              mode: "worked_example",
+              mode: "teaching",
               occurredAt: Date.parse("2026-08-19T09:45:00.000Z"),
               idempotencyKey: "precalc-production-flow-topic-1-2-teacher-exposure",
               createdAt: 1,
@@ -1071,7 +1071,7 @@ function createConvexHarness(
               activityId: PRECALCULUS_TOPIC_12_GRAPH_AVERAGE_RATE_WORKED_ACTIVITY_ID,
               attemptOrdinal: 1,
               origin: "teacher_led",
-              mode: "worked_example",
+              mode: "teaching",
               occurredAt: Date.parse("2026-08-19T09:50:00.000Z"),
               idempotencyKey: "precalc-production-flow-topic-1-2-graph-teacher-exposure",
               createdAt: 1,
@@ -1087,7 +1087,7 @@ function createConvexHarness(
               activityId: PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_WORKED_ACTIVITY_ID,
               attemptOrdinal: 1,
               origin: "teacher_led",
-              mode: "worked_example",
+              mode: "teaching",
               occurredAt: Date.parse("2026-08-19T09:55:00.000Z"),
               idempotencyKey: "precalc-production-flow-topic-1-2-pointwise-teacher-exposure",
               createdAt: 1,
@@ -1103,7 +1103,7 @@ function createConvexHarness(
               activityId: PRECALCULUS_TOPIC_12_POINTWISE_RATE_ORDERING_WORKED_ACTIVITY_ID,
               attemptOrdinal: 1,
               origin: "teacher_led",
-              mode: "worked_example",
+              mode: "teaching",
               occurredAt: Date.parse("2026-08-19T10:00:00.000Z"),
               idempotencyKey:
                 "precalc-production-flow-topic-1-2-pointwise-ordering-teacher-exposure",
@@ -1812,7 +1812,7 @@ describe("Precalculus server-owned producer to opaque evidence transaction", () 
     },
   );
 
-  it("waits for a Topic 1.2 Worked exposure before persisting mastery evidence", async () => {
+  it("waits for a Topic 1.2 teacher confirmation before persisting mastery evidence", async () => {
     const producer = await loadTopic12TableSubmissionHandler();
     const { ctx, rows, trace } = createConvexHarness();
     const submissionData = makeTopic12Submission("guided_practice");
@@ -1953,7 +1953,7 @@ describe("Precalculus server-owned producer to opaque evidence transaction", () 
     },
   );
 
-  it("waits for a graph average-rate Worked exposure before persisting mastery evidence", async () => {
+  it("waits for a graph average-rate teacher confirmation before persisting mastery evidence", async () => {
     const producer = await loadTopic12GraphSubmissionHandler();
     const { ctx, rows, trace } = createConvexHarness();
     const submissionData = makeTopic12GraphSubmission("guided_practice");
@@ -2028,7 +2028,7 @@ describe("Precalculus server-owned producer to opaque evidence transaction", () 
         activityId: PRECALCULUS_TOPIC_12_NEGATIVE_RATE_CONTEXT_WORKED_ACTIVITY_ID,
         attemptOrdinal: 1,
         origin: "teacher_led",
-        mode: "worked_example",
+        mode: "teaching",
         occurredAt: Date.parse("2026-08-19T09:30:00.000Z"),
         idempotencyKey: `precalc-production-flow-negative-rate-${mode}-teacher-exposure`,
         createdAt: 1,
@@ -2377,7 +2377,7 @@ describe("Precalculus server-owned producer to opaque evidence transaction", () 
     },
   );
 
-  it("waits for a pointwise rate-ordering Worked exposure before persisting mastery evidence", async () => {
+  it("waits for a pointwise rate-ordering teacher confirmation before persisting mastery evidence", async () => {
     const producer = await loadTopic12PointwiseOrderingSubmissionHandler();
     const { ctx, rows, trace } = createConvexHarness(false, false, false, true, false);
     expect(rows.learning_evidence).toEqual(
@@ -2385,7 +2385,7 @@ describe("Precalculus server-owned producer to opaque evidence transaction", () 
         expect.objectContaining({
           nodeId: PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_NODE_ID,
           origin: "teacher_led",
-          mode: "worked_example",
+          mode: "teaching",
         }),
       ]),
     );
@@ -2430,7 +2430,7 @@ describe("Precalculus server-owned producer to opaque evidence transaction", () 
     expect(rows.srs_review_log).toHaveLength(0);
   });
 
-  it("converts the stored pointwise rate-ordering Worked review to exact-node teacher exposure without SRS effects", async () => {
+  it("saves the pointwise rate-ordering Worked review without teacher confirmation or SRS effects", async () => {
     const producer = await loadTopic12PointwiseOrderingWorkedSubmissionHandler();
     const consume = await loadTopic12PointwiseOrderingWorkedEvidenceHandler();
     const harness = createConvexHarness();
@@ -2490,9 +2490,9 @@ describe("Precalculus server-owned producer to opaque evidence transaction", () 
       delivery: "new",
       decision: {
         idempotency: "new",
-        exposureState: "introduced",
+        exposureState: "awaiting_teacher_exposure",
         eligible: false,
-        reason: "teacher_led",
+        reason: "awaiting_teacher_exposure",
         masteryBearing: false,
       },
     });
@@ -2503,7 +2503,7 @@ describe("Precalculus server-owned producer to opaque evidence transaction", () 
         nodeId: PRECALCULUS_TOPIC_12_POINTWISE_COMPARISON_NODE_ID,
         activityId: PRECALCULUS_TOPIC_12_POINTWISE_RATE_ORDERING_WORKED_ACTIVITY_ID,
         attemptOrdinal: storedSubmission.attemptOrdinal,
-        origin: "teacher_led",
+        origin: "mastery_advantage",
         mode: "worked_example",
         occurredAt: storedSubmission.submittedAt,
         idempotencyKey: `precalc:topic-1-2-pointwise-ordering:teacher-led:submission:${created.submissionId}`,
@@ -2528,9 +2528,9 @@ describe("Precalculus server-owned producer to opaque evidence transaction", () 
       delivery: "replay",
       decision: {
         idempotency: "replay",
-        exposureState: "introduced",
+        exposureState: "awaiting_teacher_exposure",
         eligible: false,
-        reason: "teacher_led",
+        reason: "awaiting_teacher_exposure",
         masteryBearing: false,
       },
     });
@@ -2716,7 +2716,7 @@ describe("Precalculus server-owned producer to opaque evidence transaction", () 
       },
     ],
   ] as const)(
-    "rejects a corrupt pointwise rate-ordering Worked review with %s before writing teacher exposure",
+    "rejects a corrupt pointwise rate-ordering Worked review with %s before writing evidence",
     async (_label, corrupt) => {
       const producer = await loadTopic12PointwiseOrderingWorkedSubmissionHandler();
       const consume = await loadTopic12PointwiseOrderingWorkedEvidenceHandler();
@@ -2742,7 +2742,7 @@ describe("Precalculus server-owned producer to opaque evidence transaction", () 
     },
   );
 
-  it("waits for a pointwise least-rate Worked exposure before persisting mastery evidence", async () => {
+  it("waits for a pointwise least-rate teacher confirmation before persisting mastery evidence", async () => {
     const producer = await loadTopic12PointwiseSubmissionHandler();
     const { ctx, rows, trace } = createConvexHarness();
     const submissionData = makeTopic12PointwiseSubmission("guided_practice");
@@ -2779,7 +2779,7 @@ describe("Precalculus server-owned producer to opaque evidence transaction", () 
     expect(rows.srs_review_log).toHaveLength(0);
   });
 
-  it("converts the stored Topic 1.2 Worked review to teacher exposure without SRS effects", async () => {
+  it("saves the Topic 1.2 Worked review without teacher confirmation or SRS effects", async () => {
     const producer = await loadTopic12WorkedSubmissionHandler();
     const consume = await loadTopic12WorkedEvidenceHandler();
     const { ctx, rows, trace } = createConvexHarness();
@@ -2802,9 +2802,9 @@ describe("Precalculus server-owned producer to opaque evidence transaction", () 
       delivery: "new",
       decision: {
         idempotency: "new",
-        exposureState: "introduced",
+        exposureState: "awaiting_teacher_exposure",
         eligible: false,
-        reason: "teacher_led",
+        reason: "awaiting_teacher_exposure",
         masteryBearing: false,
       },
     });
@@ -2815,7 +2815,7 @@ describe("Precalculus server-owned producer to opaque evidence transaction", () 
         nodeId: PRECALCULUS_TOPIC_12_NODE_ID,
         activityId: PRECALCULUS_TOPIC_12_WORKED_ACTIVITY_ID,
         attemptOrdinal: 1,
-        origin: "teacher_led",
+        origin: "mastery_advantage",
         mode: "worked_example",
         occurredAt: storedSubmission.submittedAt,
         idempotencyKey: `precalc:topic-1-2:teacher-led:submission:${created.submissionId}`,
@@ -2840,9 +2840,9 @@ describe("Precalculus server-owned producer to opaque evidence transaction", () 
       delivery: "replay",
       decision: {
         idempotency: "replay",
-        exposureState: "introduced",
+        exposureState: "awaiting_teacher_exposure",
         eligible: false,
-        reason: "teacher_led",
+        reason: "awaiting_teacher_exposure",
         masteryBearing: false,
       },
     });
@@ -2864,7 +2864,7 @@ describe("Precalculus server-owned producer to opaque evidence transaction", () 
     expect(rows.learning_evidence).toHaveLength(2);
   });
 
-  it("converts the stored graph average-rate Worked review to exact-node teacher exposure without SRS effects", async () => {
+  it("saves the graph average-rate Worked review without teacher confirmation or SRS effects", async () => {
     const producer = await loadTopic12GraphWorkedSubmissionHandler();
     const consume = await loadTopic12GraphWorkedEvidenceHandler();
     const { ctx, rows, trace } = createConvexHarness();
@@ -2913,9 +2913,9 @@ describe("Precalculus server-owned producer to opaque evidence transaction", () 
       delivery: "new",
       decision: {
         idempotency: "new",
-        exposureState: "introduced",
+        exposureState: "awaiting_teacher_exposure",
         eligible: false,
-        reason: "teacher_led",
+        reason: "awaiting_teacher_exposure",
         masteryBearing: false,
       },
     });
@@ -2926,7 +2926,7 @@ describe("Precalculus server-owned producer to opaque evidence transaction", () 
         nodeId: PRECALCULUS_TOPIC_12_GRAPH_AVERAGE_RATE_NODE_ID,
         activityId: PRECALCULUS_TOPIC_12_GRAPH_AVERAGE_RATE_WORKED_ACTIVITY_ID,
         attemptOrdinal: storedSubmission.attemptOrdinal,
-        origin: "teacher_led",
+        origin: "mastery_advantage",
         mode: "worked_example",
         occurredAt: storedSubmission.submittedAt,
         idempotencyKey: `precalc:topic-1-2-graph:teacher-led:submission:${created.submissionId}`,
@@ -2951,9 +2951,9 @@ describe("Precalculus server-owned producer to opaque evidence transaction", () 
       delivery: "replay",
       decision: {
         idempotency: "replay",
-        exposureState: "introduced",
+        exposureState: "awaiting_teacher_exposure",
         eligible: false,
-        reason: "teacher_led",
+        reason: "awaiting_teacher_exposure",
         masteryBearing: false,
       },
     });
@@ -2973,7 +2973,7 @@ describe("Precalculus server-owned producer to opaque evidence transaction", () 
     expect(rows.learning_evidence).toHaveLength(2);
   });
 
-  it("converts the stored pointwise least-rate Worked review to exact-node teacher exposure without SRS effects", async () => {
+  it("saves the pointwise least-rate Worked review without teacher confirmation or SRS effects", async () => {
     const producer = await loadTopic12PointwiseWorkedSubmissionHandler();
     const consume = await loadTopic12PointwiseWorkedEvidenceHandler();
     const { ctx, rows, trace } = createConvexHarness();
@@ -3023,9 +3023,9 @@ describe("Precalculus server-owned producer to opaque evidence transaction", () 
       delivery: "new",
       decision: {
         idempotency: "new",
-        exposureState: "introduced",
+        exposureState: "awaiting_teacher_exposure",
         eligible: false,
-        reason: "teacher_led",
+        reason: "awaiting_teacher_exposure",
         masteryBearing: false,
       },
     });
@@ -3036,7 +3036,7 @@ describe("Precalculus server-owned producer to opaque evidence transaction", () 
         nodeId: PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_NODE_ID,
         activityId: PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_WORKED_ACTIVITY_ID,
         attemptOrdinal: storedSubmission.attemptOrdinal,
-        origin: "teacher_led",
+        origin: "mastery_advantage",
         mode: "worked_example",
         occurredAt: storedSubmission.submittedAt,
         idempotencyKey: `precalc:topic-1-2-pointwise:teacher-led:submission:${created.submissionId}`,
@@ -3061,9 +3061,9 @@ describe("Precalculus server-owned producer to opaque evidence transaction", () 
       delivery: "replay",
       decision: {
         idempotency: "replay",
-        exposureState: "introduced",
+        exposureState: "awaiting_teacher_exposure",
         eligible: false,
-        reason: "teacher_led",
+        reason: "awaiting_teacher_exposure",
         masteryBearing: false,
       },
     });
@@ -3083,69 +3083,147 @@ describe("Precalculus server-owned producer to opaque evidence transaction", () 
     expect(rows.learning_evidence).toHaveLength(2);
   });
 
-  it("unlocks pointwise least-rate Guided practice after pointwise Worked exposure", async () => {
-    const workedProducer = await loadTopic12PointwiseWorkedSubmissionHandler();
-    const workedConsume = await loadTopic12PointwiseWorkedEvidenceHandler();
-    const practiceProducer = await loadTopic12PointwiseSubmissionHandler();
-    const { ctx, rows } = createConvexHarness();
-    const workedCreated = await workedProducer(ctx, {
-      userId: LEARNER_ID,
-      activityId: PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_WORKED_ACTIVITY_ID,
-      submissionData: makeTopic12PointwiseWorkedSubmission(),
-      idempotencyKey: "precalc-topic-1-2-pointwise-worked-unlock-create-1",
-    });
-    await expect(
-      workedConsume(ctx, {
-        learnerId: LEARNER_ID,
-        submissionId: workedCreated.submissionId,
-      }),
-    ).resolves.toMatchObject({
-      persisted: true,
-      decision: expect.objectContaining({ reason: "teacher_led", masteryBearing: false }),
-    });
+  it.each([false, true])(
+    "keeps a confirmed introduction when saving and replaying a Worked review (newer legacy row = %s)",
+    async (hasLegacyReview) => {
+      const producer = await loadTopic12WorkedSubmissionHandler();
+      const consume = await loadTopic12WorkedEvidenceHandler();
+      const { ctx, rows, queryEvents } = createConvexHarness(false, true);
+      if (hasLegacyReview) {
+        // Put the newer review first, as the descending history query does.
+        rows.learning_evidence.unshift({
+          _id: "learning_evidence:legacy-topic-1-2-worked",
+          learnerId: LEARNER_ID,
+          nodeId: PRECALCULUS_TOPIC_12_NODE_ID,
+          activityId: PRECALCULUS_TOPIC_12_WORKED_ACTIVITY_ID,
+          attemptOrdinal: 1,
+          origin: "teacher_led",
+          mode: "worked_example",
+          occurredAt: Date.parse("2026-08-19T10:00:00.000Z"),
+          idempotencyKey: "precalc:topic-1-2:teacher-led:submission:legacy",
+          createdAt: 1,
+        });
+      }
+      const previousCount = rows.learning_evidence.length;
+      const { submissionId } = await producer(ctx, {
+        userId: LEARNER_ID,
+        activityId: PRECALCULUS_TOPIC_12_WORKED_ACTIVITY_ID,
+        submissionData: makeTopic12WorkedSubmission(),
+        idempotencyKey: "precalc-topic-1-2-worked-after-confirmation",
+      });
 
-    const submissionData = makeTopic12PointwiseSubmission("guided_practice");
-    const practiceCreated = await practiceProducer(ctx, {
-      userId: LEARNER_ID,
-      activityId: PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_GUIDED_ACTIVITY_ID,
-      submissionData,
-      idempotencyKey: "precalc-topic-1-2-pointwise-unlock-practice-create-1",
-    });
-    const response = await opaqueRoute(ctx).POST(
-      opaqueRequest({ submissionId: practiceCreated.submissionId }),
-    );
-    expect(response.status).toBe(200);
-    await expect(response.json()).resolves.toEqual(
-      expect.objectContaining({
-        persisted: true,
-        masteryApplied: true,
+      for (const delivery of ["new", "replay"]) {
+        await expect(consume(ctx, { learnerId: LEARNER_ID, submissionId })).resolves.toMatchObject({
+          persisted: delivery === "new",
+          masteryApplied: false,
+          kstApplied: false,
+          delivery,
+          decision: {
+            idempotency: delivery,
+            exposureState: "introduced",
+            eligible: false,
+            reason: "ungraded_evidence",
+            masteryBearing: false,
+          },
+        });
+      }
+      expect(queryEvents).toContain("learning_evidence:by_learner_node_origin_mode_occurred_at");
+      expect(rows.learning_evidence).toHaveLength(previousCount + 1);
+      expect(rows.learning_evidence[previousCount]).toMatchObject({
+        origin: "mastery_advantage",
+        mode: "worked_example",
+        nodeId: PRECALCULUS_TOPIC_12_NODE_ID,
+      });
+      expect(rows.learning_evidence[previousCount]!.gradedEvidence).toBeUndefined();
+      expect(rows.srs_cards).toHaveLength(0);
+      expect(rows.srs_review_log).toHaveLength(0);
+    },
+  );
+
+  it.each([
+    ["guided_practice", false],
+    ["independent_practice", false],
+    ["guided_practice", true],
+    ["independent_practice", true],
+  ] as const)(
+    "keeps %s pending after a Worked review (legacy replay = %s)",
+    async (mode, legacy) => {
+      const workedProducer = await loadTopic12PointwiseWorkedSubmissionHandler();
+      const workedConsume = await loadTopic12PointwiseWorkedEvidenceHandler();
+      const practiceProducer = await loadTopic12PointwiseSubmissionHandler();
+      const { ctx, rows, trace } = createConvexHarness();
+      const { submissionId } = await workedProducer(ctx, {
+        userId: LEARNER_ID,
+        activityId: PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_WORKED_ACTIVITY_ID,
+        submissionData: makeTopic12PointwiseWorkedSubmission(),
+        idempotencyKey: "precalc-topic-1-2-pointwise-worked-create-1",
+      });
+      if (legacy) {
+        rows.learning_evidence.push({
+          _id: "learning_evidence:legacy-pointwise-worked",
+          learnerId: LEARNER_ID,
+          nodeId: PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_NODE_ID,
+          activityId: PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_WORKED_ACTIVITY_ID,
+          attemptOrdinal: 1,
+          origin: "teacher_led",
+          mode: "worked_example",
+          occurredAt: rows.activity_submissions[0]!.submittedAt,
+          idempotencyKey: `precalc:topic-1-2-pointwise:teacher-led:submission:${submissionId}`,
+          createdAt: 1,
+        });
+      }
+
+      const delivery = legacy ? "replay" : "new";
+      await expect(
+        workedConsume(ctx, { learnerId: LEARNER_ID, submissionId }),
+      ).resolves.toMatchObject({
+        persisted: !legacy,
+        delivery,
+        masteryApplied: false,
+        kstApplied: false,
+        decision: {
+          idempotency: delivery,
+          exposureState: "awaiting_teacher_exposure",
+          reason: "awaiting_teacher_exposure",
+          eligible: false,
+          masteryBearing: false,
+        },
+      });
+      expect(rows.learning_evidence).toHaveLength(2);
+      if (legacy) expect(trace).toEqual(["activity_submissions:insert"]);
+
+      const submissionData = makeTopic12PointwiseSubmission(mode);
+      const practiceCreated = await practiceProducer(ctx, {
+        userId: LEARNER_ID,
+        activityId:
+          mode === "guided_practice"
+            ? PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_GUIDED_ACTIVITY_ID
+            : PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_INDEPENDENT_ACTIVITY_ID,
+        submissionData,
+        idempotencyKey: "precalc-topic-1-2-pointwise-practice-create-1",
+      });
+      const response = await opaqueRoute(ctx).POST(
+        opaqueRequest({ submissionId: practiceCreated.submissionId }),
+      );
+      expect(response.status).toBe(200);
+      await expect(response.json()).resolves.toMatchObject({
+        persisted: false,
+        masteryApplied: false,
+        kstApplied: false,
         delivery: "new",
-        decision: expect.objectContaining({ reason: "eligible", masteryBearing: true }),
-      }),
-    );
-    const storedEvidence = rows.learning_evidence.find(
-      (row) => row.submissionId === practiceCreated.submissionId,
-    );
-    expect(storedEvidence).toMatchObject({
-      submissionId: practiceCreated.submissionId,
-      nodeId: PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_NODE_ID,
-      activityId: PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_GUIDED_ACTIVITY_ID,
-      mode: "guided_practice",
-      gradedEvidence: { isCorrect: true, score: 1, maxScore: 1 },
-    });
-    expect(rows.srs_cards).toHaveLength(1);
-    expect(rows.srs_cards[0]).toMatchObject({
-      objectiveId: PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_NODE_ID,
-      problemFamilyId: PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_GUIDED_ACTIVITY_ID,
-    });
-    expect(rows.srs_review_log).toHaveLength(1);
-    expect(rows.srs_review_log[0]).toMatchObject({ submissionId: practiceCreated.submissionId });
-    expect(
-      rows.learning_evidence.filter(
-        (row) => row.activityId === PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_WORKED_ACTIVITY_ID,
-      ),
-    ).toHaveLength(1);
-  });
+        decision: {
+          exposureState: "awaiting_teacher_exposure",
+          reason: "awaiting_teacher_exposure",
+          eligible: false,
+          masteryBearing: false,
+        },
+      });
+      expect(rows.learning_evidence).toHaveLength(2);
+      expect(rows.learning_evidence_receipts).toHaveLength(0);
+      expect(rows.srs_cards).toHaveLength(0);
+      expect(rows.srs_review_log).toHaveLength(0);
+    },
+  );
 
   it.each([
     [
@@ -3314,7 +3392,7 @@ describe("Precalculus server-owned producer to opaque evidence transaction", () 
       },
     ],
   ] as const)(
-    "rejects a corrupt pointwise least-rate Worked replay with %s before writing teacher exposure",
+    "rejects a corrupt pointwise least-rate Worked replay with %s before writing evidence",
     async (_label, corrupt) => {
       const producer = await loadTopic12PointwiseWorkedSubmissionHandler();
       const consume = await loadTopic12PointwiseWorkedEvidenceHandler();
@@ -3510,7 +3588,7 @@ describe("Precalculus server-owned producer to opaque evidence transaction", () 
       },
     ],
   ] as const)(
-    "rejects a corrupt graph Worked replay with %s before writing teacher exposure",
+    "rejects a corrupt graph Worked replay with %s before writing evidence",
     async (_label, corrupt) => {
       const producer = await loadTopic12GraphWorkedSubmissionHandler();
       const consume = await loadTopic12GraphWorkedEvidenceHandler();
@@ -3644,35 +3722,32 @@ describe("Precalculus server-owned producer to opaque evidence transaction", () 
         harness.rows.activity_submissions[0]!.attemptOrdinal = 0;
       },
     ],
-  ] as const)(
-    "rejects replay of %s before writing Topic 1.2 teacher exposure",
-    async (_label, corrupt) => {
-      const producer = await loadTopic12WorkedSubmissionHandler();
-      const consume = await loadTopic12WorkedEvidenceHandler();
-      const harness = createConvexHarness();
-      const created = await producer(harness.ctx, {
-        userId: LEARNER_ID,
-        activityId: PRECALCULUS_TOPIC_12_WORKED_ACTIVITY_ID,
-        submissionData: makeTopic12WorkedSubmission(),
-        idempotencyKey: `precalc-topic-1-2-worked-invalid-${_label.replaceAll(" ", "-")}`,
-      });
-      corrupt(harness);
+  ] as const)("rejects replay of %s before writing Topic 1.2 evidence", async (_label, corrupt) => {
+    const producer = await loadTopic12WorkedSubmissionHandler();
+    const consume = await loadTopic12WorkedEvidenceHandler();
+    const harness = createConvexHarness();
+    const created = await producer(harness.ctx, {
+      userId: LEARNER_ID,
+      activityId: PRECALCULUS_TOPIC_12_WORKED_ACTIVITY_ID,
+      submissionData: makeTopic12WorkedSubmission(),
+      idempotencyKey: `precalc-topic-1-2-worked-invalid-${_label.replaceAll(" ", "-")}`,
+    });
+    corrupt(harness);
 
-      await expect(
-        consume(harness.ctx, {
-          learnerId: LEARNER_ID,
-          submissionId: created.submissionId,
-        }),
-      ).resolves.toStrictEqual({
-        accepted: false,
-        reason: "submission_not_found",
-      });
-      expect(harness.rows.learning_evidence).toHaveLength(1);
-      expect(harness.rows.learning_evidence_receipts).toHaveLength(0);
-      expect(harness.rows.srs_cards).toHaveLength(0);
-      expect(harness.rows.srs_review_log).toHaveLength(0);
-    },
-  );
+    await expect(
+      consume(harness.ctx, {
+        learnerId: LEARNER_ID,
+        submissionId: created.submissionId,
+      }),
+    ).resolves.toStrictEqual({
+      accepted: false,
+      reason: "submission_not_found",
+    });
+    expect(harness.rows.learning_evidence).toHaveLength(1);
+    expect(harness.rows.learning_evidence_receipts).toHaveLength(0);
+    expect(harness.rows.srs_cards).toHaveLength(0);
+    expect(harness.rows.srs_review_log).toHaveLength(0);
+  });
 
   it("projects an Independent-only SRS card into the exact Topic 1.1 node", async () => {
     const { ctx, rows, queryEvents } = createConvexHarness();
@@ -3704,36 +3779,39 @@ describe("Precalculus server-owned producer to opaque evidence transaction", () 
     expect(state.status).not.toBe("not_started");
   });
 
-  it("ignores an unrelated SRS variant for the Topic 1.1 node", async () => {
-    const { ctx, rows } = createConvexHarness();
-    rows.srs_cards.push({
-      _id: "srs_cards:unrelated-variant",
-      studentId: LEARNER_ID,
-      objectiveId: PRECALCULUS_PILOT_NODE_ID,
-      problemFamilyId: `${PRECALCULUS_PILOT_NODE_ID}.unrelated_variant`,
-      stability: 1,
-      difficulty: 0.3,
-      state: "review",
-      dueDate: "2026-08-22T12:00:00.000Z",
-      elapsedDays: 1,
-      scheduledDays: 1,
-      reps: 1,
-      lapses: 0,
-      lastReview: "2026-08-21T12:00:00.000Z",
-      createdAt: 1,
-      updatedAt: 1,
-    });
+  it.each([PILOT_ACTIVITY_ID, `${PRECALCULUS_PILOT_NODE_ID}.unrelated_variant`])(
+    "ignores %s when checking Topic 1.1 proficiency",
+    async (problemFamilyId) => {
+      const { ctx, rows } = createConvexHarness();
+      rows.srs_cards.push({
+        _id: "srs_cards:unrelated-variant",
+        studentId: LEARNER_ID,
+        objectiveId: PRECALCULUS_PILOT_NODE_ID,
+        problemFamilyId,
+        stability: 1,
+        difficulty: 0.3,
+        state: "review",
+        dueDate: "2026-08-22T12:00:00.000Z",
+        elapsedDays: 1,
+        scheduledDays: 1,
+        reps: 1,
+        lapses: 0,
+        lastReview: "2026-08-21T12:00:00.000Z",
+        createdAt: 1,
+        updatedAt: 1,
+      });
 
-    await expect(
-      getPrecalculusPilotKnowledgeStateHandler(ctx as unknown as QueryCtx, {
-        learnerId: LEARNER_ID,
-        now: KNOWLEDGE_STATE_NOW,
-      }),
-    ).resolves.toMatchObject({
-      nodeId: PRECALCULUS_PILOT_NODE_ID,
-      status: "not_started",
-    });
-  });
+      await expect(
+        getPrecalculusPilotKnowledgeStateHandler(ctx as unknown as QueryCtx, {
+          learnerId: LEARNER_ID,
+          now: KNOWLEDGE_STATE_NOW,
+        }),
+      ).resolves.toMatchObject({
+        nodeId: PRECALCULUS_PILOT_NODE_ID,
+        status: "not_started",
+      });
+    },
+  );
 
   it.each([
     ["Guided", "guided_practice"],
@@ -3773,7 +3851,7 @@ describe("Precalculus server-owned producer to opaque evidence transaction", () 
         activityId: PRECALCULUS_TOPIC_12_QUADRATIC_NEGATIVE_RATE_INTERVAL_WORKED_ACTIVITY_ID,
         attemptOrdinal: 1,
         origin: "teacher_led",
-        mode: "worked_example",
+        mode: "teaching",
         occurredAt: Date.parse("2026-08-19T09:30:00.000Z"),
         idempotencyKey: `precalc-production-flow-quadratic-negative-rate-${mode}-teacher-exposure`,
         createdAt: 1,

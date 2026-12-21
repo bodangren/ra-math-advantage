@@ -156,7 +156,7 @@ describe("getPrecalculusTopic15LeastPolynomialDegreeKnowledgeState", () => {
     [
       "other objective",
       [
-        makeCard(PRECALCULUS_TOPIC_15_LEAST_POLYNOMIAL_DEGREE_GUIDED_ACTIVITY_ID, {
+        makeCard(PRECALCULUS_TOPIC_15_LEAST_POLYNOMIAL_DEGREE_INDEPENDENT_ACTIVITY_ID, {
           objectiveId: "math.precalc.skill.1.4.identify-relative-and-absolute-extrema-from-graphs",
         }),
       ],
@@ -164,7 +164,7 @@ describe("getPrecalculusTopic15LeastPolynomialDegreeKnowledgeState", () => {
     [
       "foreign learner",
       [
-        makeCard(PRECALCULUS_TOPIC_15_LEAST_POLYNOMIAL_DEGREE_GUIDED_ACTIVITY_ID, {
+        makeCard(PRECALCULUS_TOPIC_15_LEAST_POLYNOMIAL_DEGREE_INDEPENDENT_ACTIVITY_ID, {
           studentId: FOREIGN_LEARNER_ID,
         }),
       ],
@@ -185,7 +185,7 @@ describe("getPrecalculusTopic15LeastPolynomialDegreeKnowledgeState", () => {
   it.each([
     ["Guided", PRECALCULUS_TOPIC_15_LEAST_POLYNOMIAL_DEGREE_GUIDED_ACTIVITY_ID],
     ["Independent", PRECALCULUS_TOPIC_15_LEAST_POLYNOMIAL_DEGREE_INDEPENDENT_ACTIVITY_ID],
-  ] as const)("returns in progress for one exact %s family", async (_label, problemFamilyId) => {
+  ] as const)("checks progress from a single %s family", async (label, problemFamilyId) => {
     const harness = createQueryHarness([makeCard(problemFamilyId)]);
 
     await expect(
@@ -193,12 +193,12 @@ describe("getPrecalculusTopic15LeastPolynomialDegreeKnowledgeState", () => {
         learnerId: LEARNER_ID,
         now: NOW,
       }),
-    ).resolves.toStrictEqual(expectState("in_progress"));
+    ).resolves.toStrictEqual(expectState(label === "Guided" ? "not_started" : "in_progress"));
 
     expectReadOnlyQuery(harness);
   });
 
-  it("returns mastered for both exact fresh families, ignores Worked and unknown cards, and is replay-stable", async () => {
+  it("keeps one Independent family in progress across replays with Guided, Worked and unknown cards", async () => {
     const harness = createQueryHarness([
       makeCard(PRECALCULUS_TOPIC_15_LEAST_POLYNOMIAL_DEGREE_GUIDED_ACTIVITY_ID),
       makeCard(PRECALCULUS_TOPIC_15_LEAST_POLYNOMIAL_DEGREE_INDEPENDENT_ACTIVITY_ID, {
@@ -227,12 +227,12 @@ describe("getPrecalculusTopic15LeastPolynomialDegreeKnowledgeState", () => {
       },
     );
 
-    expect(first).toStrictEqual(expectState("mastered"));
+    expect(first).toStrictEqual(expectState("in_progress"));
     expect(replay).toStrictEqual(first);
     expectReadOnlyQuery(harness, 2);
   });
 
-  it("uses numeric and ISO lastReview values with the query time for aged cards", async () => {
+  it("keeps aged work in progress with numeric and ISO review times", async () => {
     const oldReview = NOW - 365 * DAY;
     const harness = createQueryHarness([
       makeCard(PRECALCULUS_TOPIC_15_LEAST_POLYNOMIAL_DEGREE_GUIDED_ACTIVITY_ID, {
@@ -258,7 +258,7 @@ describe("getPrecalculusTopic15LeastPolynomialDegreeKnowledgeState", () => {
     expectReadOnlyQuery(harness);
   });
 
-  it("uses stored elapsed days when lastReview is invalid", async () => {
+  it("keeps one Independent family in progress when lastReview is invalid", async () => {
     const harness = createQueryHarness([
       makeCard(PRECALCULUS_TOPIC_15_LEAST_POLYNOMIAL_DEGREE_GUIDED_ACTIVITY_ID, {
         elapsedDays: 0,
@@ -276,7 +276,7 @@ describe("getPrecalculusTopic15LeastPolynomialDegreeKnowledgeState", () => {
         learnerId: LEARNER_ID,
         now: NOW,
       }),
-    ).resolves.toStrictEqual(expectState("mastered"));
+    ).resolves.toStrictEqual(expectState("in_progress"));
 
     expectReadOnlyQuery(harness);
   });

@@ -1,6 +1,6 @@
 "use client";
 import { OptionalPracticeLink } from "./OptionalPracticeLink";
-import { parseEvidenceResponse } from "@/lib/practice/submission-client";
+import { canReviewScore, parseEvidenceResponse } from "@/lib/practice/submission-client";
 
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -76,7 +76,7 @@ export function PrecalculusTopic12QuadraticNegativeRateIntervalPracticePilot({
   const [status, setStatus] = useState<PracticeStatus>("idle");
   const [feedback, setFeedback] = useState<string | null>(null);
   const [serverFeedback, setServerFeedback] = useState<string | null>(null);
-  const [evidenceSaved, setEvidenceSaved] = useState(false);
+  const [showReview, setShowReview] = useState(false);
   const [serverScore, setServerScore] = useState<{ score: number; maxScore: number } | null>(null);
   const [hasOpaqueSubmission, setHasOpaqueSubmission] = useState(false);
   const envelopeRef = useRef<Record<string, unknown> | null>(null);
@@ -132,7 +132,7 @@ export function PrecalculusTopic12QuadraticNegativeRateIntervalPracticePilot({
     } else {
       setFeedback("Your practice was saved.");
     }
-    setEvidenceSaved(evidence.persisted && evidence.decision.exposureState === "introduced");
+    setShowReview(canReviewScore(evidence));
     setStatus("ready");
     router.refresh();
   }
@@ -251,7 +251,7 @@ export function PrecalculusTopic12QuadraticNegativeRateIntervalPracticePilot({
         topic="1.2"
         index={3}
         blocked={status === "idle" && knowledgeState?.readiness === "blocked"}
-        savedScore={status === "ready" && evidenceSaved ? serverScore : null}
+        savedScore={status === "ready" && showReview ? serverScore : null}
       />
       {status === "error" && feedback && (
         <div className="mt-4 grid gap-3" role="alert">
@@ -278,7 +278,7 @@ export function PrecalculusTopic12QuadraticNegativeRateIntervalPracticePilot({
             submissionIdRef.current = null;
             setFeedback(null);
             setServerFeedback(null);
-            setEvidenceSaved(false);
+            setShowReview(false);
             setServerScore(null);
             setHasOpaqueSubmission(false);
             setStatus("idle");

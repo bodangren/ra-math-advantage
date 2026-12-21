@@ -234,13 +234,13 @@ async function createWorkedSubmission(props = WORKED_PROPS) {
   return { ...harness, created };
 }
 
-function teacherEvidenceFromStoredRow(row: Row): LearningEvidenceV1 {
+function workedEvidenceFromStoredRow(row: Row): LearningEvidenceV1 {
   return {
     contractVersion: "learning-evidence.v1",
     nodeId: row.nodeId as string,
     activityId: row.activityId as string,
     attemptOrdinal: row.attemptOrdinal as number,
-    origin: row.origin as "teacher_led",
+    origin: row.origin as "mastery_advantage",
     mode: row.mode as "worked_example",
     occurredAt: new Date(row.occurredAt as number).toISOString(),
     idempotencyKey: row.idempotencyKey as string,
@@ -408,7 +408,7 @@ describe("Topic 1.6 evidence-node enablement", () => {
     );
   });
 
-  it("persists one exact Worked teacher event and replays without duplicate effects", async () => {
+  it("persists one student Worked review and replays without duplicate effects", async () => {
     const harness = await createWorkedSubmission();
     const consumer = await loadWorkedConsumer();
     const stored = harness.rows.activity_submissions[0]!;
@@ -425,9 +425,9 @@ describe("Topic 1.6 evidence-node enablement", () => {
       delivery: "new",
       decision: {
         idempotency: "new",
-        exposureState: "introduced",
+        exposureState: "awaiting_teacher_exposure",
         eligible: false,
-        reason: "teacher_led",
+        reason: "awaiting_teacher_exposure",
         masteryBearing: false,
       },
     });
@@ -438,7 +438,7 @@ describe("Topic 1.6 evidence-node enablement", () => {
       nodeId: PRECALCULUS_TOPIC_16_POLYNOMIAL_EQUATION_END_BEHAVIOR_NODE_ID,
       activityId: WORKED_ID,
       attemptOrdinal: 1,
-      origin: "teacher_led",
+      origin: "mastery_advantage",
       mode: "worked_example",
       occurredAt: SUBMITTED_AT,
       idempotencyKey: `precalc:topic-1-6-equation-end-behavior:teacher-led:submission:${stored._id}`,
@@ -468,9 +468,9 @@ describe("Topic 1.6 evidence-node enablement", () => {
       delivery: "replay",
       decision: {
         idempotency: "replay",
-        exposureState: "introduced",
+        exposureState: "awaiting_teacher_exposure",
         eligible: false,
-        reason: "teacher_led",
+        reason: "awaiting_teacher_exposure",
         masteryBearing: false,
       },
     });
@@ -478,7 +478,7 @@ describe("Topic 1.6 evidence-node enablement", () => {
     expect(harness.rows.learning_evidence_receipts).toHaveLength(beforeReplay.receiptCount);
     expect(harness.queryTrace.slice(beforeReplay.queryCount)).toEqual([
       "by_learner_and_idempotency_key",
-      "by_learner_node_origin_occurred_at",
+      "by_learner_node_origin_mode_occurred_at",
       "by_learner_node_activity_origin_attempt",
     ]);
     expect(harness.insertTrace.length).toBe(beforeReplay.insertCount);
@@ -490,7 +490,7 @@ describe("Topic 1.6 evidence-node enablement", () => {
   it.each([
     ["Guided", "guided_practice" as const],
     ["Independent", "independent_practice" as const],
-  ])("keeps %s gated before Worked exposure without effects", async (_label, mode) => {
+  ])("keeps %s gated before teacher confirmation without effects", async (_label, mode) => {
     const submission = makeGradedSubmission(mode);
     const harness = createGradedHarness(submission);
 
@@ -532,7 +532,7 @@ describe("Topic 1.6 evidence-node enablement", () => {
     ],
     ["Independent correct", "independent_practice" as const, sourceAnswers(2), 12],
   ])(
-    "accepts %s after the exact Worked teacher event",
+    "accepts %s only after separate teacher confirmation",
     async (_label, mode, answers, expectedScore) => {
       const worked = await createWorkedSubmission();
       const consumer = await loadWorkedConsumer();
@@ -544,11 +544,26 @@ describe("Topic 1.6 evidence-node enablement", () => {
         }),
       ).resolves.toMatchObject({
         persisted: true,
-        decision: { reason: "teacher_led" },
+        decision: { reason: "awaiting_teacher_exposure" },
       });
       expect(worked.rows.learning_evidence).toHaveLength(1);
-      const teacherEvidence = teacherEvidenceFromStoredRow(worked.rows.learning_evidence[0]!);
+      const review = workedEvidenceFromStoredRow(worked.rows.learning_evidence[0]!);
       const submission = makeGradedSubmission(mode, answers);
+      const pending = createGradedHarness(submission, review);
+      await expect(
+        pending.handler.process({ learnerId: LEARNER_ID, submissionId: submission.submissionId }),
+      ).resolves.toMatchObject({
+        persisted: false,
+        masteryApplied: false,
+        decision: { reason: "awaiting_teacher_exposure" },
+      });
+      expect(pending.masteryEffects).toEqual([]);
+      const teacherEvidence: LearningEvidenceV1 = {
+        ...review,
+        origin: "teacher_led",
+        mode: "teaching",
+        idempotencyKey: "teacher-confirmation",
+      };
       expect(Date.parse(teacherEvidence.occurredAt)).toBeLessThanOrEqual(submission.submittedAt);
       const harness = createGradedHarness(submission, teacherEvidence);
       const graded = gradeTopic16EquationEndBehavior(mode === "guided_practice" ? 1 : 2, answers);

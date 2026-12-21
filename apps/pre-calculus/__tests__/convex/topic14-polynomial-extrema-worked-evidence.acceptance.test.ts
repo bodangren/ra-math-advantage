@@ -192,7 +192,7 @@ function expectNoEffects(harness: ReturnType<typeof createHarness>): void {
 }
 
 describe("Topic 1.4 polynomial extrema Worked evidence", () => {
-  it("consumes the real seed-0 source review as one exact ungraded teacher exposure", async () => {
+  it("consumes the real seed-0 source review as one exact ungraded student review", async () => {
     const consumer = await loadConsumer();
     const harness = await createStoredSubmission();
     const stored = harness.rows.activity_submissions[0]!;
@@ -247,9 +247,9 @@ describe("Topic 1.4 polynomial extrema Worked evidence", () => {
       delivery: "new",
       decision: {
         idempotency: "new",
-        exposureState: "introduced",
+        exposureState: "awaiting_teacher_exposure",
         eligible: false,
-        reason: "teacher_led",
+        reason: "awaiting_teacher_exposure",
         masteryBearing: false,
       },
     });
@@ -260,7 +260,7 @@ describe("Topic 1.4 polynomial extrema Worked evidence", () => {
         nodeId: PRECALCULUS_TOPIC_14_POLYNOMIAL_EXTREMA_NODE_ID,
         activityId: PRECALCULUS_TOPIC_14_POLYNOMIAL_EXTREMA_WORKED_ACTIVITY_ID,
         attemptOrdinal: 1,
-        origin: "teacher_led",
+        origin: "mastery_advantage",
         mode: "worked_example",
         occurredAt: stored.submittedAt,
         idempotencyKey: `precalc:topic-1-4-polynomial-extrema:teacher-led:submission:${harness.created.submissionId}`,
@@ -272,7 +272,7 @@ describe("Topic 1.4 polynomial extrema Worked evidence", () => {
     expect(harness.rows.srs_review_log).toHaveLength(0);
   });
 
-  it("replays without a duplicate teacher exposure and preserves teacher-led gating", async () => {
+  it("replays without a duplicate student review and preserves teacher-led gating", async () => {
     const consumer = await loadConsumer();
     const harness = await createStoredSubmission();
     const input = { learnerId: LEARNER_ID, submissionId: harness.created.submissionId };
@@ -286,9 +286,9 @@ describe("Topic 1.4 polynomial extrema Worked evidence", () => {
       delivery: "replay",
       decision: {
         idempotency: "replay",
-        exposureState: "introduced",
+        exposureState: "awaiting_teacher_exposure",
         eligible: false,
-        reason: "teacher_led",
+        reason: "awaiting_teacher_exposure",
         masteryBearing: false,
       },
     });

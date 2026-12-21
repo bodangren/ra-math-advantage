@@ -1,5 +1,5 @@
 "use client";
-import { parseEvidenceResponse } from "@/lib/practice/submission-client";
+import { canReviewScore, parseEvidenceResponse } from "@/lib/practice/submission-client";
 
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -61,7 +61,7 @@ export function PrecalculusTopic12GraphPracticePilot({
   const [serverFeedback, setServerFeedback] = useState<string | null>(null);
   const [serverScore, setServerScore] = useState<{ score: number; maxScore: number } | null>(null);
   const [hasOpaqueSubmission, setHasOpaqueSubmission] = useState(false);
-  const [evidenceSaved, setEvidenceSaved] = useState(false);
+  const [showReview, setShowReview] = useState(false);
   const envelopeRef = useRef<Record<string, unknown> | null>(null);
   const createKeyRef = useRef<string | null>(null);
   const submissionIdRef = useRef<string | null>(null);
@@ -112,7 +112,7 @@ export function PrecalculusTopic12GraphPracticePilot({
     } else {
       setFeedback("Your practice was saved.");
     }
-    setEvidenceSaved(evidence.persisted && evidence.decision.exposureState === "introduced");
+    setShowReview(canReviewScore(evidence));
     setStatus("ready");
     router.refresh();
   }
@@ -225,7 +225,7 @@ export function PrecalculusTopic12GraphPracticePilot({
         topic="1.2"
         index={0}
         blocked={status === "idle" && knowledgeState?.readiness === "blocked"}
-        savedScore={status === "ready" && evidenceSaved ? serverScore : null}
+        savedScore={status === "ready" && showReview ? serverScore : null}
       />
       {status === "error" && feedback && (
         <div className="mt-4 grid gap-3" role="alert">
@@ -254,7 +254,7 @@ export function PrecalculusTopic12GraphPracticePilot({
             setServerFeedback(null);
             setServerScore(null);
             setHasOpaqueSubmission(false);
-            setEvidenceSaved(false);
+            setShowReview(false);
             setStatus("idle");
             setAttemptKey((key) => key + 1);
           }}

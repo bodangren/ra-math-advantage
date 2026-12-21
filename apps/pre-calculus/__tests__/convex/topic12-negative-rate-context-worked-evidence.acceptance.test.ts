@@ -200,7 +200,7 @@ describe("Topic 1.2 negative-rate context Worked evidence", () => {
     expect(harness.rows.srs_review_log).toHaveLength(0);
   });
 
-  it("consumes the producer row as one exact-node ungraded teacher exposure", async () => {
+  it("consumes the producer row as one exact-node ungraded student review", async () => {
     const consumer = await loadConsumer();
     const { ctx, rows, created } = await createStoredSubmission();
     const stored = rows.activity_submissions[0]!;
@@ -230,9 +230,9 @@ describe("Topic 1.2 negative-rate context Worked evidence", () => {
       delivery: "new",
       decision: {
         idempotency: "new",
-        exposureState: "introduced",
+        exposureState: "awaiting_teacher_exposure",
         eligible: false,
-        reason: "teacher_led",
+        reason: "awaiting_teacher_exposure",
         masteryBearing: false,
       },
     });
@@ -243,7 +243,7 @@ describe("Topic 1.2 negative-rate context Worked evidence", () => {
         nodeId: PRECALCULUS_TOPIC_12_NEGATIVE_RATE_CONTEXT_NODE_ID,
         activityId: PRECALCULUS_TOPIC_12_NEGATIVE_RATE_CONTEXT_WORKED_ACTIVITY_ID,
         attemptOrdinal: 1,
-        origin: "teacher_led",
+        origin: "mastery_advantage",
         mode: "worked_example",
         occurredAt: stored.submittedAt,
         idempotencyKey: `precalc:topic-1-2-negative-rate-context:teacher-led:submission:${created.submissionId}`,
@@ -270,9 +270,9 @@ describe("Topic 1.2 negative-rate context Worked evidence", () => {
       delivery: "replay",
       decision: {
         idempotency: "replay",
-        exposureState: "introduced",
+        exposureState: "awaiting_teacher_exposure",
         eligible: false,
-        reason: "teacher_led",
+        reason: "awaiting_teacher_exposure",
         masteryBearing: false,
       },
     });

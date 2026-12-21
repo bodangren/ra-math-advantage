@@ -87,7 +87,6 @@ function makeTeacherExposure(overrides: Partial<LearningEvidenceV1> = {}): Learn
     origin: "teacher_led",
     mode: "teaching",
     occurredAt: "2026-08-19T09:00:00.000Z",
-    gradedEvidence: { isCorrect: true, score: 1, maxScore: 1 },
     idempotencyKey: "precalc-trusted-teacher-exposure",
     ...overrides,
   };
@@ -376,9 +375,28 @@ describe("AP Precalculus Convex learning-evidence boundary", () => {
     expect(effectOrder).toEqual(effectsBeforeReplay);
   });
 
+  it("does not count a grade on a teaching record as classroom confirmation", async () => {
+    const { handler, teacherLedHandler, masteryBridge, receiptStore } = createSubmissionHarness();
+    const exposure = makeTeacherExposure({
+      gradedEvidence: { isCorrect: true, score: 1, maxScore: 1 },
+    });
+    await teacherLedHandler.process({ learnerId: LEARNER_ID, evidence: exposure });
+    await expect(
+      handler.process({ learnerId: LEARNER_ID, submissionId: SERVER_SUBMISSION_ID }),
+    ).resolves.toMatchObject({
+      persisted: false,
+      masteryApplied: false,
+      decision: { reason: "awaiting_teacher_exposure" },
+    });
+    expect(masteryBridge).not.toHaveBeenCalled();
+    expect(receiptStore.receipts.size).toBe(0);
+  });
+
   it("records graded trusted teacher-led exposure without a mastery effect", async () => {
     const { handler, masteryBridge, store } = createTrustedTeacherHarness();
-    const exposure = makeTeacherExposure();
+    const exposure = makeTeacherExposure({
+      gradedEvidence: { isCorrect: true, score: 1, maxScore: 1 },
+    });
 
     await expect(handler.process({ learnerId: LEARNER_ID, evidence: exposure })).resolves.toEqual({
       persisted: true,

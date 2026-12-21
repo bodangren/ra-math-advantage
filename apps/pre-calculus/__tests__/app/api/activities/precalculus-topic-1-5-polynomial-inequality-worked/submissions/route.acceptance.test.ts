@@ -53,9 +53,9 @@ const EXPOSURE_NEW = {
   delivery: "new",
   decision: {
     idempotency: "new",
-    exposureState: "introduced",
+    exposureState: "awaiting_teacher_exposure",
     eligible: false,
-    reason: "teacher_led",
+    reason: "awaiting_teacher_exposure",
     masteryBearing: false,
   },
 } as const;
@@ -67,9 +67,9 @@ const EXPOSURE_REPLAY = {
   delivery: "replay",
   decision: {
     idempotency: "replay",
-    exposureState: "introduced",
+    exposureState: "awaiting_teacher_exposure",
     eligible: false,
-    reason: "teacher_led",
+    reason: "awaiting_teacher_exposure",
     masteryBearing: false,
   },
 } as const;
@@ -123,6 +123,8 @@ async function expectSafeError(response: Response, status: number) {
   expect(text).not.toContain("private");
   expect(text).not.toContain("submissionId");
   expect(text).not.toContain("teacher_led");
+  expect(text).not.toContain("awaiting_teacher_exposure");
+  expect(text).not.toContain("ungraded_evidence");
   expect(text).not.toContain("masteryApplied");
 }
 
@@ -537,6 +539,8 @@ describe("Topic 1.5 Example 3 Worked submission route", () => {
 
     expect(responseText).not.toContain("introduced");
     expect(responseText).not.toContain("teacher_led");
+    expect(responseText).not.toContain("awaiting_teacher_exposure");
+    expect(responseText).not.toContain("ungraded_evidence");
     expect(responseText).not.toContain("masteryBearing");
     expect(mocks.fetchInternalMutation.mock.calls.map(([ref]) => ref)).toStrictEqual([
       CREATE_REF,

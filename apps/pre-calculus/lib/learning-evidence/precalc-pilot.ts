@@ -245,6 +245,13 @@ function appendIfMissing(
   return [...acceptedEvidence, existingEvidence];
 }
 
+export function isValidPrecalculusHistory(entry: LearningEvidenceV1) {
+  return (
+    entry.origin !== "teacher_led" ||
+    (entry.mode === "teaching" && entry.gradedEvidence === undefined)
+  );
+}
+
 export function createPrecalculusLearningEvidenceRuntime({
   store,
   masteryBridge,
@@ -267,15 +274,25 @@ export function createPrecalculusLearningEvidenceRuntime({
       const acceptedEvidence = appendIfMissing(acceptedByNode, existingEvidence);
       const decision = evaluateLearningEvidenceV1({
         evidence: canonicalEvidence,
-        acceptedEvidence,
+        // A replay still needs the original teacher record, even if it carries a grade.
+        acceptedEvidence:
+          canonicalEvidence.origin === "teacher_led"
+            ? acceptedEvidence
+            : acceptedEvidence.filter(isValidPrecalculusHistory),
         enabledNodeIds: PRECALCULUS_LEARNING_EVIDENCE_PILOT_NODE_IDS,
       });
 
+      const pendingStudentReview =
+        decision.reason === "awaiting_teacher_exposure" &&
+        canonicalEvidence.origin === "mastery_advantage" &&
+        canonicalEvidence.mode === "worked_example" &&
+        canonicalEvidence.gradedEvidence === undefined;
       if (
         decision.idempotency !== "new" ||
         (decision.reason !== "teacher_led" &&
           decision.reason !== "eligible" &&
-          decision.reason !== "ungraded_evidence")
+          decision.reason !== "ungraded_evidence" &&
+          !pendingStudentReview)
       ) {
         return {
           persisted: false,

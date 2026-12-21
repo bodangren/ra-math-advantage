@@ -28,6 +28,7 @@ import { v } from "convex/values";
 
 import {
   createPrecalculusLearningEvidenceRuntime,
+  isValidPrecalculusHistory,
   PRECALCULUS_LEARNING_EVIDENCE_PILOT_NODE_IDS,
   PRECALCULUS_PILOT_NODE_ID,
   type PrecalculusLearningEvidenceProcessResult,
@@ -166,7 +167,8 @@ function toContractEvidence(document: LearningEvidenceDocument): LearningEvidenc
       nodeId: document.nodeId,
       activityId: document.activityId,
       attemptOrdinal: document.attemptOrdinal,
-      origin: document.origin,
+      // Older student reviews used the teacher origin. Preserve their replay keys.
+      origin: document.mode === "worked_example" ? "mastery_advantage" : document.origin,
       mode: document.mode,
       occurredAt: new Date(document.occurredAt).toISOString(),
       gradedEvidence: document.gradedEvidence,
@@ -713,7 +715,7 @@ export function createSelectedSubmissionEvidenceHandler(deps: SelectedEvidenceDe
     }
     const evaluated = evaluateLearningEvidenceV1({
       evidence: stored.evidence,
-      acceptedEvidence: history,
+      acceptedEvidence: history.filter(isValidPrecalculusHistory),
       enabledNodeIds: PRECALCULUS_LEARNING_EVIDENCE_PILOT_NODE_IDS,
     });
     const decision = stored.masteryBearing ? evaluated : { ...evaluated, masteryBearing: false };

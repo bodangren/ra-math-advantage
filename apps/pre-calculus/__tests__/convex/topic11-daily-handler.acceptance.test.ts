@@ -192,7 +192,7 @@ function makePhysicalWorkedSubmissionData() {
 }
 
 describe("Precalculus physical Worked direct handlers", () => {
-  it("consumes an opaque physical Worked submission as teacher-led evidence only once", async () => {
+  it("consumes an opaque physical Worked submission once without confirming classroom instruction", async () => {
     const createHandler = getInternalMutationHandler(
       createPhysicalContextWorkedSubmission,
       "createPhysicalContextWorkedSubmission",
@@ -222,9 +222,9 @@ describe("Precalculus physical Worked direct handlers", () => {
         delivery: "new",
         decision: {
           idempotency: "new",
-          exposureState: "introduced",
+          exposureState: "awaiting_teacher_exposure",
           eligible: false,
-          reason: "teacher_led",
+          reason: "awaiting_teacher_exposure",
           masteryBearing: false,
         },
       });
@@ -234,7 +234,7 @@ describe("Precalculus physical Worked direct handlers", () => {
           nodeId: PRECALCULUS_PHYSICAL_CONTEXT_NODE_ID,
           activityId: PRECALCULUS_PHYSICAL_CONTEXT_WORKED_ACTIVITY_ID,
           attemptOrdinal: 1,
-          origin: "teacher_led",
+          origin: "mastery_advantage",
           mode: "worked_example",
           occurredAt: SERVER_NOW,
           idempotencyKey: `precalc:physical-context:teacher-led:submission:${submissionId}`,
@@ -254,9 +254,9 @@ describe("Precalculus physical Worked direct handlers", () => {
         delivery: "replay",
         decision: {
           idempotency: "replay",
-          exposureState: "introduced",
+          exposureState: "awaiting_teacher_exposure",
           eligible: false,
-          reason: "teacher_led",
+          reason: "awaiting_teacher_exposure",
           masteryBearing: false,
         },
       });

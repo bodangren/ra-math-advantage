@@ -290,8 +290,8 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe("Topic 1.6 equation-end-behavior Worked teacher exposure", () => {
-  it("records the exact seed-0 source row as teacher exposure", async () => {
+describe("Topic 1.6 equation-end-behavior Worked student review", () => {
+  it("records the exact seed-0 source row as student review", async () => {
     const harness = await createStoredSubmission();
     const stored = harness.rows.activity_submissions[0]!;
     const data = stored.submissionData as SubmissionData;
@@ -383,15 +383,15 @@ describe("Topic 1.6 equation-end-behavior Worked teacher exposure", () => {
       delivery: "new",
       decision: {
         idempotency: "new",
-        exposureState: "introduced",
+        exposureState: "awaiting_teacher_exposure",
         eligible: false,
-        reason: "teacher_led",
+        reason: "awaiting_teacher_exposure",
         masteryBearing: false,
       },
     });
     expect(harness.rows.learning_evidence).toHaveLength(1);
     expect(harness.rows.learning_evidence[0]).toMatchObject({
-      origin: "teacher_led",
+      origin: "mastery_advantage",
       nodeId: PRECALCULUS_TOPIC_16_POLYNOMIAL_EQUATION_END_BEHAVIOR_NODE_ID,
     });
     expect(harness.rows.kst_states).toHaveLength(0);
@@ -399,7 +399,7 @@ describe("Topic 1.6 equation-end-behavior Worked teacher exposure", () => {
     expect(harness.rows.mastery_effects).toHaveLength(0);
   });
 
-  it("records teacher exposure with a max-safe stored ordinal", async () => {
+  it("records student review with a max-safe stored ordinal", async () => {
     const harness = await createStoredSubmission();
     const stored = harness.rows.activity_submissions[0]!;
     stored.attemptOrdinal = Number.MAX_SAFE_INTEGER;
@@ -418,12 +418,12 @@ describe("Topic 1.6 equation-end-behavior Worked teacher exposure", () => {
       kstApplied: false,
       decision: {
         idempotency: "new",
-        reason: "teacher_led",
+        reason: "awaiting_teacher_exposure",
       },
     });
     expect(harness.rows.learning_evidence).toHaveLength(1);
     expect(harness.rows.learning_evidence[0]).toMatchObject({
-      origin: "teacher_led",
+      origin: "mastery_advantage",
       nodeId: PRECALCULUS_TOPIC_16_POLYNOMIAL_EQUATION_END_BEHAVIOR_NODE_ID,
     });
     expect(harness.rows.kst_states).toHaveLength(0);

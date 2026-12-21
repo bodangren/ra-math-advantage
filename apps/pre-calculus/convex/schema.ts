@@ -322,7 +322,13 @@ export default defineSchema({
     .index("by_learner", ["learnerId"])
     .index("by_learner_and_node", ["learnerId", "nodeId"])
     .index("by_learner_and_idempotency_key", ["learnerId", "idempotencyKey"])
-    .index("by_learner_node_origin_occurred_at", ["learnerId", "nodeId", "origin", "occurredAt"])
+    .index("by_learner_node_origin_mode_occurred_at", [
+      "learnerId",
+      "nodeId",
+      "origin",
+      "mode",
+      "occurredAt",
+    ])
     .index("by_learner_node_activity_origin_attempt", [
       "learnerId",
       "nodeId",

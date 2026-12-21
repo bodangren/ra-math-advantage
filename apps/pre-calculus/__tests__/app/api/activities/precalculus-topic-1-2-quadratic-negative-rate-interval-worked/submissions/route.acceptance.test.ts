@@ -50,9 +50,9 @@ const EVIDENCE_NEW = {
   delivery: "new",
   decision: {
     idempotency: "new",
-    exposureState: "introduced",
+    exposureState: "awaiting_teacher_exposure",
     eligible: false,
-    reason: "teacher_led",
+    reason: "awaiting_teacher_exposure",
     masteryBearing: false,
   },
 };
@@ -167,7 +167,7 @@ describe("POST /api/activities/precalculus-topic-1-2-quadratic-negative-rate-int
     expect(submissionData).not.toHaveProperty("attemptOrdinal");
   });
 
-  it("accepts the replay teacher-led evidence result and calls both mutations once", async () => {
+  it("accepts the replay Worked evidence result and calls both mutations once", async () => {
     mocks.fetchInternalMutation
       .mockReset()
       .mockResolvedValueOnce(CREATE_RESULT)

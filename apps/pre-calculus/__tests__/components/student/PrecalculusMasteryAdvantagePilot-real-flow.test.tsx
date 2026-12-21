@@ -306,7 +306,7 @@ function addTeacherExposure(h: ReturnType<typeof harness>, occurredAt: number) {
     activityId: "topic11-worked-source",
     attemptOrdinal: 1,
     origin: "teacher_led",
-    mode: "worked_example",
+    mode: "teaching",
     occurredAt,
     idempotencyKey: "teacher:verified-source",
     fingerprint: "existing",

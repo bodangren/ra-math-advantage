@@ -334,13 +334,73 @@ const waiting = {
   },
 };
 
+const dashboardChecks = checks.filter(([, Pilot]) => Pilot !== PrecalculusMasteryAdvantagePilot);
+
+it.each(dashboardChecks)(
+  "keeps %s help after a saved error while teacher introduction is pending",
+  async (_, Pilot, topic, index, maxScore) => {
+    for (const mode of ["guided_practice", "independent_practice"] as const) {
+      const request = respond(maxScore - 1, maxScore, waiting);
+      const { unmount } = render(
+        <Pilot
+          mode={mode}
+          knowledgeState={{ ...blocked, readiness: "awaiting_teacher_exposure" }}
+        />,
+      );
+      expect(screen.queryByRole("link")).toBeNull();
+      fireEvent.click(screen.getByText("Submit fixture"));
+      const again = await screen.findByRole("button", { name: "Start new attempt" });
+      expectPracticeLink(topic, index);
+      expect(screen.getByText(/Complete this skill with your teacher/)).toBeVisible();
+      expect(screen.getByText("Server score: " + (maxScore - 1) + "/" + maxScore)).toBeVisible();
+      expect(screen.queryByText(/Mastery Advantage updated|Your practice was saved/)).toBeNull();
+      fireEvent.click(again);
+      expect(screen.queryByRole("link")).toBeNull();
+      expect(request).toHaveBeenCalledTimes(2);
+      unmount();
+    }
+  },
+);
+
+it("keeps the selected interval activity separate while introduction is pending", async () => {
+  respond(0, 3, waiting);
+  render(<PrecalculusMasteryAdvantagePilot />);
+  fireEvent.click(screen.getByText("Submit fixture"));
+  await screen.findByRole("button", { name: "Start new attempt" });
+  expect(screen.queryByRole("link")).toBeNull();
+});
+
+it("withholds score links for inconsistent evidence flags", async () => {
+  for (const receipt of [
+    { ...waiting, persisted: true },
+    { ...waiting, masteryApplied: true },
+    { ...waiting, kstApplied: true },
+    { ...waiting, delivery: "replay" },
+    ...[
+      { idempotency: "replay" },
+      { eligible: true },
+      { masteryBearing: true },
+      { exposureState: "introduced" },
+      { reason: "ungraded_evidence" },
+    ].map((change) => ({ ...waiting, decision: { ...waiting.decision, ...change } })),
+    { ...saved, decision: { ...saved.decision, reason: "awaiting_teacher_exposure" } },
+  ]) {
+    respond(0, 1, receipt);
+    const { unmount } = render(<PrecalculusTopic15LeastPolynomialDegreePracticePilot />);
+    fireEvent.click(screen.getByText("Submit fixture"));
+    await screen.findByRole("button", { name: "Start new attempt" });
+    expect(screen.queryByRole("link")).toBeNull();
+    unmount();
+  }
+});
+
 it.each(checks)(
-  "omits %s help for full credit, bad scores and unsaved or missing evidence",
+  "omits %s help for full credit, bad scores and missing evidence",
   async (_, Pilot, _topic, _index, maxScore) => {
     for (const [score, receipt, success] of [
       [maxScore, saved, true],
       [maxScore + 1, saved, false],
-      [0, waiting, true],
+      [maxScore, waiting, true],
       [0, {}, false],
     ] as const) {
       respond(score, maxScore, receipt);

@@ -193,7 +193,7 @@ function expectNoSecondaryEffects(harness: ReturnType<typeof createHarness>): vo
 }
 
 describe("Topic 1.4 rate-sign-and-trend Worked evidence", () => {
-  it("consumes the real seed-0 source review as one exact ungraded teacher exposure", async () => {
+  it("consumes the real seed-0 source review as one exact ungraded student review", async () => {
     const consumer = await loadConsumer();
     const harness = await createStoredSubmission();
     const stored = harness.rows.activity_submissions[0]!;
@@ -275,9 +275,9 @@ describe("Topic 1.4 rate-sign-and-trend Worked evidence", () => {
       delivery: "new",
       decision: {
         idempotency: "new",
-        exposureState: "introduced",
+        exposureState: "awaiting_teacher_exposure",
         eligible: false,
-        reason: "teacher_led",
+        reason: "awaiting_teacher_exposure",
         masteryBearing: false,
       },
     });
@@ -288,7 +288,7 @@ describe("Topic 1.4 rate-sign-and-trend Worked evidence", () => {
         nodeId: PRECALCULUS_TOPIC_14_RATE_SIGN_AND_TREND_NODE_ID,
         activityId: PRECALCULUS_TOPIC_14_RATE_SIGN_AND_TREND_WORKED_ACTIVITY_ID,
         attemptOrdinal: 1,
-        origin: "teacher_led",
+        origin: "mastery_advantage",
         mode: "worked_example",
         occurredAt: stored.submittedAt,
         idempotencyKey: `precalc:topic-1-4-rate-sign-and-trend:teacher-led:submission:${harness.created.submissionId}`,
@@ -312,9 +312,9 @@ describe("Topic 1.4 rate-sign-and-trend Worked evidence", () => {
       delivery: "replay",
       decision: {
         idempotency: "replay",
-        exposureState: "introduced",
+        exposureState: "awaiting_teacher_exposure",
         eligible: false,
-        reason: "teacher_led",
+        reason: "awaiting_teacher_exposure",
         masteryBearing: false,
       },
     });
